@@ -1,0 +1,547 @@
+@file:OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
+
+package dev.highlights.tv.ui
+
+import androidx.compose.ui.graphics.vector.PathParser
+
+import androidx.compose.ui.graphics.SolidColor
+
+import androidx.compose.ui.graphics.TransformOrigin
+
+import androidx.compose.ui.graphics.graphicsLayer
+
+import androidx.compose.ui.draw.clipToBounds
+
+import androidx.activity.compose.BackHandler
+import dev.highlights.tv.R
+import androidx.compose.ui.res.stringResource
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.focusGroup
+import androidx.compose.foundation.gestures.BringIntoViewSpec
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Place
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.tv.material3.Border
+import androidx.tv.material3.Button
+import androidx.tv.material3.ButtonDefaults
+import androidx.tv.material3.Card
+import androidx.tv.material3.CardDefaults
+import androidx.tv.material3.ClickableSurfaceDefaults
+import androidx.tv.material3.Icon
+import androidx.tv.material3.Surface
+import androidx.tv.material3.Text
+import coil3.compose.AsyncImage
+import coil3.request.ImageRequest
+import coil3.request.crossfade
+import dev.highlights.tv.UiState
+import dev.highlights.tv.data.League
+import dev.highlights.tv.data.Match
+import dev.highlights.tv.data.Ranking
+import dev.highlights.tv.data.Video
+import dev.highlights.tv.data.availableIn
+import dev.highlights.tv.data.flag
+import dev.highlights.tv.data.formatDuration
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+/** A row of games: Latest, one league, or one day of a league. */
+private class Shelf(
+    val key: String,
+    val title: String,
+    val league: League?,          // colour + emoji of the header
+    val items: List<Pair<Match, Video>>,
+    val note: String? = null,     // "Best in Français: …", "3 games"
+    val showLeague: Boolean = false,
+    val latest: Boolean = false,
+)
+
+// Screen split about 40 / 30 / 30: banner (tabs + focused game), then two rows of five cards.
+private val HERO_HEIGHT = 206.dp
+private val BACKDROP_H = 300.dp  // the picture runs on behind the first row, fading out
+private val CARD_W = 150.dp
+private val CARD_GAP = 12.dp
+private val RAIL_W = 76.dp
+private val EDGE = 28.dp          // left edge of the content, right of the rail
+
+@Composable
+fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefresh: () -> Unit) {
+    val feed = state.feed ?: return EmptyHome(state, actions, onRefresh)
+    val prefs = state.prefs
+    val leagues = remember(feed) { feed.leagues.associateBy { it.key } }
+    val followed = prefs.leagues.mapNotNull { leagues[it] }
+    val ctx = LocalContext.current
+
+    // The two filters: league (rail) and length (tabs). null = all.
+    var leagueKey by rememberSaveable { mutableStateOf<String?>(null) }
+    var fmt by rememberSaveable { mutableStateOf<String?>(null) }
+    if (leagueKey != null && leagueKey !in prefs.leagues) leagueKey = null
+    BackHandler(enabled = leagueKey != null) { leagueKey = null }
+
+    val inScope = remember(feed, prefs.leagues, leagueKey) {
+        feed.matches.filter { if (leagueKey == null) it.league in prefs.leagues else it.league == leagueKey }
+    }
+    val counts = remember(inScope) {
+        Ranking.FORMATS.associateWith { f -> inScope.count { m -> m.videos.any { it.fmt == f } } }
+    }
+    val shelves = remember(feed, prefs, state.country, leagueKey, fmt) {
+        val stats = Ranking.statsIndex(feed)
+        val wanted = fmt ?: prefs.format
+        // With a length tab on, only games that have that length, and that version is the one shown.
+        fun pick(m: Match): Pair<Match, Video>? {
+            val vs = if (fmt == null) m.videos else m.videos.filter { it.fmt == fmt }
+            if (vs.isEmpty()) return null
+            return m to Ranking.rankedVideos(m.copy(videos = vs), prefs.copy(format = wanted), state.country, stats).first()
+        }
+        val picked = inScope.mapNotNull(::pick)  // newest first
+        if (leagueKey == null) buildList {
+            if (followed.size > 1 && picked.isNotEmpty()) add(Shelf("latest", ctx.getString(R.string.latest), null, picked.take(15),
+                showLeague = true, latest = true))
+            for (lg in followed) {
+                add(Shelf(lg.key, lg.name, lg, picked.filter { it.first.league == lg.key }))
+            }
+        } else {
+            val lg = leagues[leagueKey]
+            picked.groupBy { dayKey(it.first.date) }.map { (day, items) ->
+                Shelf(day, ctx.dayLabel(items.first().first.date), lg, items,
+                    ctx.resources.getQuantityString(R.plurals.games, items.size, items.size))
+            }
+        }
+    }
+    val byId = remember(shelves) { shelves.flatMap { it.items }.associateBy { it.first.id } }
+
+    // Back from YouTube or another screen: focus the game we left from (first row that has it), else the newest.
+    val all = shelves.flatMap { s -> s.items.map { s.key to it.first.id } }
+    val target = focusMatchId?.let { id -> all.firstOrNull { it.second == id } } ?: all.firstOrNull()
+    val focus = remember { FocusRequester() }
+    // Focus moves to the games on arrival and after picking a league, not when a length tab changes.
+    var focusTick by remember { mutableIntStateOf(0) }
+    LaunchedEffect(focusTick) {
+        withFrameNanos { }  // let the new rows lay out first
+        runCatching { focus.requestFocus() }
+    }
+
+    // The banner describes whichever card has focus.
+    var heroId by rememberSaveable { mutableStateOf<String?>(null) }
+    var railOpen by remember { mutableStateOf(false) }
+    val hero = heroId?.let { byId[it] } ?: target?.let { byId[it.second] }
+
+    // The focused row always sits right under the banner, title included: no half-cut row above it.
+    // Rows themselves keep the default horizontal scrolling.
+    val rowScroll = LocalBringIntoViewSpec.current
+    val headerPx = with(LocalDensity.current) { 28.dp.toPx() }
+    val pivot = remember(headerPx) {
+        object : BringIntoViewSpec {
+            override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float) = offset - headerPx
+        }
+    }
+
+    Box(Modifier.fillMaxSize()) {
+        hero?.let { (m, v) ->
+            Backdrop(v, leagues[m.league], prefs.spoilerFree,
+                Modifier.align(Alignment.TopEnd).width(820.dp).height(BACKDROP_H))
+        }
+        Column(Modifier.fillMaxSize().padding(start = RAIL_W)) {
+            Box(Modifier.fillMaxWidth().height(HERO_HEIGHT)) {
+                Column {
+                    TopBar(state, actions, fmt, counts) { fmt = it }
+                    hero?.let { (m, v) -> HeroInfo(m, v, leagues[m.league], state) }
+                }
+            }
+            if (shelves.all { it.items.isEmpty() }) {
+                val where = leagueKey?.let { leagues[it]?.name } ?: ctx.getString(R.string.your_leagues)
+                Text(fmt?.let { ctx.getString(R.string.no_highlights_fmt, ctx.fmtLabel(it), where) }
+                    ?: ctx.getString(R.string.no_highlights, where), color = Muted, fontSize = 16.sp,
+                    modifier = Modifier.padding(horizontal = EDGE, vertical = 12.dp))
+            }
+            CompositionLocalProvider(LocalBringIntoViewSpec provides pivot) { LazyColumn(
+                Modifier.weight(1f),
+                state = rememberLazyListState(),
+                contentPadding = PaddingValues(top = 4.dp, bottom = 400.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                items(shelves.filter { it.items.isNotEmpty() || leagueKey == null }, key = { it.key }) { shelf ->
+                    ShelfRow(shelf, leagues, state, actions, fmt,
+                        targetId = target?.takeIf { it.first == shelf.key }?.second, focus = focus,
+                        rowScroll = rowScroll, onFocused = { heroId = it })
+                }
+            } }
+        }
+        if (railOpen) Box(Modifier.fillMaxSize().background(Bg.copy(alpha = 0.6f)))  // dims the games behind
+        Rail(followed, leagueKey, railOpen, { railOpen = it }, actions, Modifier.align(Alignment.TopStart)) { key ->
+            leagueKey = key
+            heroId = null
+            focusTick++
+        }
+    }
+}
+
+private fun dayKey(epochSec: Long): String = SimpleDateFormat("yyyyMMdd", Locale.US).format(Date(epochSec * 1000))
+
+
+@Composable
+private fun EmptyHome(state: UiState, actions: Actions, onRefresh: () -> Unit) {
+    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically),
+        horizontalAlignment = Alignment.CenterHorizontally) {
+        Logo(44.dp)
+        Text(state.error ?: stringResource(R.string.loading), color = Muted, textAlign = TextAlign.Center, fontSize = 18.sp)
+        if (state.error != null) {
+            Text(stringResource(R.string.feed_label, state.prefs.feedUrl), color = Muted, fontSize = 14.sp)
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                val f = remember { FocusRequester() }
+                LaunchedEffect(Unit) { runCatching { f.requestFocus() } }
+                Button(onClick = onRefresh, colors = buttonColors(primary = true), modifier = Modifier.focusRequester(f)) { Text(stringResource(R.string.retry)) }
+                Button(onClick = actions.openSettings, colors = buttonColors()) { Text(stringResource(R.string.settings)) }
+            }
+        }
+    }
+}
+
+// ---------- League rail (left) ----------
+
+private fun leagueCode(lg: League) = when (lg.key) {
+    "nba" -> "NBA"; "epl" -> "PL"; "laliga" -> "LL"; "seriea" -> "SA"; "bundesliga" -> "BL"; "ligue1" -> "L1"
+    "eredivisie" -> "ED"; "ligaportugal" -> "LP"; "saudi" -> "SPL"
+    else -> lg.name.take(3).uppercase()
+}
+
+/**
+ * YouTube-TV-style side rail: icons only, it widens to show names while it has focus.
+ * Entering it lands on the league being shown. OK picks a league and goes back to the games.
+ */
+@Composable
+private fun Rail(leagues: List<League>, selected: String?, expanded: Boolean, onExpanded: (Boolean) -> Unit,
+                 actions: Actions, modifier: Modifier, onSelect: (String?) -> Unit) {
+    val current = remember { FocusRequester() }
+    Column(
+        modifier.fillMaxHeight().width(if (expanded) 260.dp else RAIL_W)
+            .background(if (expanded) Panel else Bg)
+            .onFocusChanged { onExpanded(it.hasFocus) }
+            .focusProperties { enter = { current } }
+            .focusGroup()
+            .padding(horizontal = 12.dp, vertical = 22.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Box(Modifier.height(40.dp).padding(start = 9.dp), contentAlignment = Alignment.CenterStart) {
+            Logo(34.dp, wordmark = expanded)
+        }
+        Spacer(Modifier.height(12.dp))
+        RailItem(expanded, selected == null, stringResource(R.string.all_leagues), { onSelect(null) },
+            if (selected == null) Modifier.focusRequester(current) else Modifier) {
+            Icon(Icons.Default.Home, null, modifier = Modifier.size(24.dp))
+        }
+        // Leagues scroll on their own when there are more than fit; the actions stay pinned below.
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            for (lg in leagues) {
+                RailItem(expanded, selected == lg.key, lg.name, { onSelect(lg.key) },
+                    if (selected == lg.key) Modifier.focusRequester(current) else Modifier) {
+                    Box(Modifier.size(34.dp, 26.dp).background(parseColor(lg.color), RoundedCornerShape(6.dp))
+                        .padding(horizontal = 2.dp), contentAlignment = Alignment.Center) {
+                        Text(leagueCode(lg), fontFamily = Condensed, fontSize = 13.sp, color = Color.White, maxLines = 1)
+                    }
+                }
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        RailItem(expanded, false, stringResource(R.string.best_channels), actions.openSources) {
+            Icon(Icons.Default.Star, null, modifier = Modifier.size(24.dp))
+        }
+        RailItem(expanded, false, stringResource(R.string.vpn_title), actions.openVpnGuide) {
+            Icon(Icons.Default.Lock, null, modifier = Modifier.size(24.dp))
+        }
+        RailItem(expanded, false, stringResource(R.string.settings), actions.openSettings) {
+            Icon(Icons.Default.Settings, null, modifier = Modifier.size(24.dp))
+        }
+    }
+}
+
+@Composable
+private fun RailItem(expanded: Boolean, selected: Boolean, label: String, onClick: () -> Unit,
+                     modifier: Modifier = Modifier, icon: @Composable () -> Unit) {
+    Surface(
+        onClick = onClick,
+        modifier = modifier.fillMaxWidth().height(46.dp),
+        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(12.dp)),
+        colors = ClickableSurfaceDefaults.colors(
+            containerColor = if (selected) PanelHi else Color.Transparent,
+            contentColor = if (selected) Color.White else Muted,
+            focusedContainerColor = Color.White,
+            focusedContentColor = Bg,
+            pressedContainerColor = Color.White,
+        ),
+        scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
+    ) {
+        Row(Modifier.fillMaxSize().padding(start = 9.dp, end = 10.dp), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            Box(Modifier.size(34.dp), contentAlignment = Alignment.Center) { icon() }
+            if (expanded) Text(label, fontFamily = Condensed, fontSize = 17.sp, maxLines = 1)
+        }
+        if (selected) Box(Modifier.align(Alignment.CenterStart).size(3.dp, 22.dp).background(Accent, RoundedCornerShape(2.dp)))
+    }
+}
+
+// ---------- Top bar: length tabs + VPN ----------
+
+@Composable
+private fun TopBar(state: UiState, actions: Actions, fmt: String?, counts: Map<String, Int>, onFormat: (String?) -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(start = EDGE, end = 36.dp, top = 12.dp, bottom = 2.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        // Nothing above this row: Up stays put instead of jumping into the rail.
+        val top = Modifier.focusProperties { up = FocusRequester.Cancel }
+        Chip(fmt == null, { onFormat(null) }, stringResource(R.string.all_lengths), top, check = false)
+        for (f in Ranking.FORMATS) {
+            val n = counts[f] ?: 0
+            Chip(fmt == f, { onFormat(f) }, "${LocalContext.current.fmtLabel(f)}  $n", top, check = false)
+        }
+        Text(
+            when {
+                state.refreshing -> "  " + stringResource(R.string.updating)
+                state.error != null -> "  " + stringResource(R.string.offline)
+                else -> ""
+            },
+            color = Muted, fontSize = 13.sp, modifier = Modifier.weight(1f), maxLines = 1,
+        )
+        TopButton(Icons.Default.Place, state.country?.let { "${flag(it)} $it · VPN" } ?: "VPN", actions.openVpnGuide, top)
+    }
+}
+
+@Composable
+private fun TopButton(icon: ImageVector, label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Button(
+        onClick = onClick,
+        modifier = modifier,
+        colors = buttonColors(translucent = true),
+        scale = ButtonDefaults.scale(focusedScale = 1.06f),
+        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
+    ) {
+        Icon(icon, null, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(6.dp))
+        Text(label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+    }
+}
+
+@Composable
+private fun ShelfRow(shelf: Shelf, leagues: Map<String, League>, state: UiState, actions: Actions, fmt: String?,
+                     targetId: String?, focus: FocusRequester, rowScroll: BringIntoViewSpec,
+                     onFocused: (String) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(Modifier.padding(horizontal = EDGE), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            val color = if (shelf.latest) Accent else shelf.league?.let { vivid(parseColor(it.color)) } ?: Accent
+            Box(Modifier.size(4.dp, 16.dp).background(color, RoundedCornerShape(2.dp)))
+            Text(shelf.title.uppercase(), fontFamily = Condensed, fontSize = 16.sp,
+                color = Color.White, letterSpacing = 0.8.sp)
+            if (shelf.latest) Box(Modifier.size(8.dp).background(Accent, CircleShape))
+            else if (shelf.league != null) Text(sportEmoji(shelf.league.sport), fontSize = 16.sp)
+            shelf.note?.let {
+                Text("  $it", color = Muted, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
+        if (shelf.items.isEmpty()) {
+            val ctx = LocalContext.current
+            Text(fmt?.let { ctx.getString(R.string.no_games_fmt, ctx.fmtLabel(it)) } ?: ctx.getString(R.string.no_games), color = Muted, modifier = Modifier.padding(horizontal = EDGE))
+        } else {
+            CompositionLocalProvider(LocalBringIntoViewSpec provides rowScroll) { LazyRow(
+                contentPadding = PaddingValues(horizontal = EDGE),
+                horizontalArrangement = Arrangement.spacedBy(CARD_GAP),
+            ) {
+                items(shelf.items, key = { it.first.id }) { (m, v) ->
+                    MatchCard(
+                        m, v, leagues[m.league], state,
+                        showLeague = shelf.showLeague,
+                        onClick = { actions.openMatch(m, fmt) },
+                        onFocus = { onFocused(m.id) },
+                        modifier = if (m.id == targetId) Modifier.focusRequester(focus) else Modifier,
+                    )
+                }
+            } }
+        }
+    }
+}
+
+/** Big picture on the right, fading into the background so the text on the left stays readable. */
+@Composable
+fun Backdrop(v: Video?, league: League?, spoilerFree: Boolean, modifier: Modifier) {
+    Box(modifier.clipToBounds()) {
+        if (v == null || spoilerFree) {
+            val c = vivid(parseColor(league?.color ?: "#303030"))
+            Box(Modifier.fillMaxSize().background(Brush.radialGradient(listOf(c.copy(alpha = 0.7f), Color.Transparent))))
+        } else {
+            // maxres answers 404 when missing: fall back to the smaller picture then.
+            var url by remember(v.id) { mutableStateOf(v.backdrop) }
+            AsyncImage(
+                model = ImageRequest.Builder(LocalContext.current).data(url).crossfade(180).build(),
+                contentDescription = null, contentScale = ContentScale.Crop,
+                // Many thumbnails have a coloured frame: zoom in a little so it falls outside the screen.
+                modifier = Modifier.fillMaxSize().graphicsLayer { scaleX = 1.16f; scaleY = 1.16f; transformOrigin = TransformOrigin(0f, 0.5f) },
+                onError = { if (url != v.backdropFallback) url = v.backdropFallback },
+            )
+        }
+        // Atmosphere, not content: dimmed, and solid where the text sits.
+        Box(Modifier.fillMaxSize().background(Bg.copy(alpha = 0.35f)))
+        Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(0f to Bg, 0.3f to Bg.copy(alpha = 0.85f), 0.65f to Bg.copy(alpha = 0.2f), 1f to Color.Transparent)))
+        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Bg.copy(alpha = 0.7f), 0.2f to Color.Transparent, 0.35f to Color.Transparent, 0.7f to Bg)))
+    }
+}
+
+/** The focused game as a scoreboard, with what OK will play and a reminder of the two buttons. */
+@Composable
+private fun HeroInfo(m: Match, v: Video, league: League?, state: UiState) {
+    val feed = state.feed!!
+    val src = feed.sources[v.src]
+    val available = v.availableIn(state.country)
+    // Three compact lines: league + OK hint, the fixture on one line, then the version's facts.
+    Column(Modifier.padding(start = EDGE, top = 14.dp).width(900.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            league?.let { LeagueChip(it, size = 12) }
+            Text(LocalContext.current.ago(m.date), color = Muted, fontSize = 14.sp)
+        }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            TeamLine(m.home, crest = 36.dp, size = 32)
+            Text("VS", fontFamily = Condensed, fontSize = 20.sp, color = Muted)
+            TeamLine(m.away, crest = 36.dp, size = 32)
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            // Channel, spoken language, length: each said once (the language as a voice icon and a flag).
+            val facts = Color(0xFFCCCCCC)
+            Text(src?.short ?: src?.name ?: v.src, color = facts, fontSize = 15.sp, maxLines = 1)
+            Text("·", color = Muted, fontSize = 15.sp)
+            Icon(VoiceIcon, feed.languages[v.lang] ?: v.lang, tint = facts, modifier = Modifier.size(17.dp))
+            Text(LANG_FLAGS[v.lang]?.let { flag(it) } ?: v.lang.uppercase(), fontSize = 16.sp)
+            Text("·", color = Muted, fontSize = 15.sp)
+            Text(LocalContext.current.fmtLabel(v.fmt) + formatDuration(v.dur).let { if (it.isEmpty()) "" else " $it" },
+                color = facts, fontSize = 15.sp, maxLines = 1)
+            // Only the exception is shown: "available" is the normal case and needs no badge.
+            if (available == false) Pill(stringResource(R.string.not_in, state.country ?: ""),
+                bg = Warn.copy(alpha = 0.25f), fg = Warn, icon = Icons.Default.Lock, size = 13)
+            if (m.videos.size > 1) Text(stringResource(R.string.versions_n, m.videos.size), color = Muted, fontSize = 14.sp)
+        }
+    }
+}
+
+/** YouTube-style card: rounded thumbnail that grows with a white outline on focus, text underneath. */
+@Composable
+fun MatchCard(m: Match, v: Video, league: League?, state: UiState, showLeague: Boolean,
+              onClick: () -> Unit, onFocus: () -> Unit,
+              modifier: Modifier = Modifier, width: Dp = CARD_W) {
+    var focused by remember { mutableStateOf(false) }
+    val available = v.availableIn(state.country)
+    val shape = RoundedCornerShape(12.dp)
+    Column(Modifier.width(width), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Card(
+            onClick = onClick,
+            modifier = modifier.fillMaxWidth().aspectRatio(16f / 9f)
+                .onFocusChanged { focused = it.isFocused; if (it.isFocused) onFocus() },
+            shape = CardDefaults.shape(shape),
+            colors = CardDefaults.colors(containerColor = Panel),
+            border = CardDefaults.border(focusedBorder = Border(BorderStroke(3.dp, Color.White), shape = shape)),
+            scale = CardDefaults.scale(focusedScale = 1.07f),
+        ) {
+            Box(Modifier.fillMaxSize()) {
+                if (state.prefs.spoilerFree) SpoilerArt(m, league)
+                else AsyncImage(model = v.thumbnail, contentDescription = null,
+                    contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                if (showLeague && league != null) LeagueChip(league, Modifier.align(Alignment.TopStart).padding(6.dp), size = 10)
+                if (available == false) {
+                    Box(Modifier.align(Alignment.TopEnd).padding(8.dp).size(26.dp).background(Color(0xE6B3261E), CircleShape),
+                        contentAlignment = Alignment.Center) {
+                        Icon(Icons.Default.Lock, null, tint = Color.White, modifier = Modifier.size(14.dp))
+                    }
+                }
+                if (v.dur != null) {
+                    Pill(formatDuration(v.dur), Modifier.align(Alignment.BottomEnd).padding(6.dp),
+                        bg = Color(0xCC000000), size = 11)
+                }
+            }
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text("${m.home} vs ${m.away}", maxLines = 1, overflow = TextOverflow.Ellipsis,
+                fontWeight = FontWeight.SemiBold, fontSize = 13.sp,
+                color = if (focused) Color.White else Color(0xFFDDDDDD))
+            val src = state.feed?.sources?.get(v.src)
+            Text("${src?.short ?: src?.name ?: v.src} · ${LocalContext.current.ago(m.date)}",
+                color = Muted, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}
+
+/** Spoiler-free thumbnail: league colours and the two crests, nothing else. */
+@Composable
+fun SpoilerArt(m: Match, league: League?) {
+    val c = vivid(parseColor(league?.color ?: "#303030"))
+    Box(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(c, Bg))), contentAlignment = Alignment.Center) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            Crest(m.home, 34.dp)
+            Text("VS", fontFamily = Condensed, fontSize = 14.sp, color = Color.White.copy(alpha = 0.85f))
+            Crest(m.away, 34.dp)
+        }
+    }
+}
+
+/** Material "record voice over": a head speaking. Drawn here to avoid the large extended icon set. */
+val VoiceIcon: ImageVector by lazy {
+    ImageVector.Builder("Voice", 24.dp, 24.dp, 24f, 24f).apply {
+        listOf(
+            "M9,9m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0",
+            "M9,15c-2.67,0 -8,1.34 -8,4v2h16v-2c0,-2.66 -5.33,-4 -8,-4z",
+            "M16.76,5.36l-1.68,1.69c0.84,1.18 0.84,2.71 0,3.89l1.68,1.69c2.02,-2.02 2.02,-5.07 0,-7.27z",
+            "M20.07,2l-1.63,1.63c2.77,3.02 2.77,7.56 0,10.74L20.07,16c3.9,-3.89 3.91,-9.95 0,-14z",
+        ).forEach { addPath(PathParser().parsePathString(it).toNodes(), fill = SolidColor(Color.Black)) }
+    }.build()
+}

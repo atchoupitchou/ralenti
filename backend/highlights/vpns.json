@@ -1,0 +1,11 @@
+{
+  "checked": "2026-12",
+  "note": "Ranked for TV use: ease of use, TV apps, speed, price (affiliate commission not considered). price = monthly equivalent of the 2-year plan in EUR, rounded (VPN Price Index Oct. 2026; PIA converted from USD). speed = 3 fastest .. 1 uneven (Gizmodo / Security.org tests, late 2026). tv = native apps. Check each quarter. Affiliate links are not stored here: set VPN_AFF_<KEY> in the environment that builds the feed.",
+  "offers": [
+    {"key": "nordvpn", "name": "NordVPN", "url": "https://nordvpn.com/", "price": 3.49, "devices": 10, "countries": 111, "refund_days": 30, "free_tier": false, "perk": "unblock", "speed": 3, "tv": ["android", "fire", "apple"]},
+    {"key": "surfshark", "name": "Surfshark", "url": "https://surfshark.com/", "price": 2.49, "devices": 0, "countries": 100, "refund_days": 30, "free_tier": false, "perk": "devices", "speed": 2, "tv": ["android", "fire", "apple"]},
+    {"key": "expressvpn", "name": "ExpressVPN", "url": "https://www.expressvpn.com/", "price": 2.49, "devices": 8, "countries": 105, "refund_days": 30, "free_tier": false, "perk": "simple", "speed": 3, "tv": ["android", "fire", "apple"]},
+    {"key": "protonvpn", "name": "Proton VPN", "url": "https://protonvpn.com/", "price": 3.49, "devices": 10, "countries": 110, "refund_days": 30, "free_tier": true, "perk": "privacy", "speed": 2, "tv": ["android", "apple"]},
+    {"key": "pia", "name": "PIA", "url": "https://www.privateinternetaccess.com/", "price": 1.99, "devices": 0, "countries": 91, "refund_days": 30, "free_tier": false, "perk": "cheap", "speed": 1, "tv": ["android", "fire", "apple"]}
+  ]
+}

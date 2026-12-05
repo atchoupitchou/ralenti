@@ -1,0 +1,350 @@
+package dev.highlights.tv.ui
+
+import androidx.activity.compose.BackHandler
+import dev.highlights.tv.R
+import androidx.compose.ui.res.stringResource
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.ImeAction
+import androidx.tv.material3.ClickableSurfaceDefaults
+import androidx.tv.material3.Surface
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.tv.material3.Button
+import androidx.tv.material3.Text
+import dev.highlights.tv.Launcher
+import dev.highlights.tv.UiState
+import dev.highlights.tv.data.League
+import dev.highlights.tv.data.Prefs
+import dev.highlights.tv.data.flag
+
+private val DEFAULT_LEAGUES = listOf(
+    League("nba", "NBA", "basketball", "#1D428A"),
+    League("epl", "Premier League", "football", "#3D195B"),
+    League("laliga", "LaLiga", "football", "#FF4B44"),
+    League("seriea", "Serie A", "football", "#008FD7"),
+    League("bundesliga", "Bundesliga", "football", "#D20515"),
+    League("ligue1", "Ligue 1", "football", "#091C3E"),
+    League("eredivisie", "Eredivisie", "football", "#E4002B"),
+    League("ligaportugal", "Liga Portugal", "football", "#0A2240"),
+    League("saudi", "Saudi Pro League", "football", "#00843D"),
+)
+private val DEFAULT_LANGUAGES = listOf(
+    "en" to "English", "fr" to "Français", "es" to "Español", "de" to "Deutsch", "it" to "Italiano",
+    "pt" to "Português", "nl" to "Nederlands", "tr" to "Türkçe", "ar" to "العربية",
+)
+val LANG_FLAGS = mapOf("en" to "GB", "fr" to "FR", "es" to "ES", "de" to "DE", "it" to "IT",
+    "pt" to "PT", "nl" to "NL", "tr" to "TR", "ar" to "SA")
+
+private class FormatChoice(val key: String, val length: Int, val what: Int, val bar: Float)
+
+private val FORMATS = listOf(
+    FormatChoice("short", R.string.len_short, R.string.what_short, 0.18f),
+    FormatChoice("extended", R.string.len_extended, R.string.what_extended, 0.5f),
+    FormatChoice("condensed", R.string.len_condensed, R.string.what_condensed, 1f),
+)
+
+private fun leaguesOf(state: UiState) = state.feed?.leagues ?: DEFAULT_LEAGUES
+private fun languagesOf(state: UiState) = state.feed?.languages?.toList() ?: DEFAULT_LANGUAGES
+
+// ---------- Pickers, shared by the first-run steps and Settings ----------
+
+/** Rows on the home screen follow the order of selection, so the badge shows that number. */
+@Composable
+private fun LeaguePicker(leagues: List<League>, selected: List<String>, first: FocusRequester?,
+                         height: Dp = 68.dp, onToggle: (String) -> Unit) {
+    // Low tiles, emoji beside the name: nine leagues and the buttons fit on one TV screen.
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        leagues.chunked(3).forEachIndexed { row, chunk ->
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                chunk.forEachIndexed { i, lg ->
+                    val index = selected.indexOf(lg.key)
+                    OptionTile(
+                        selected = index >= 0,
+                        onClick = { onToggle(lg.key) },
+                        modifier = if (row == 0 && i == 0 && first != null) Modifier.focusRequester(first) else Modifier,
+                        height = height,
+                        tint = parseColor(lg.color),
+                        badge = (index + 1).toString(),
+                    ) {
+                        Row(Modifier.padding(end = 30.dp), verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Text(sportEmoji(lg.sport), fontSize = 18.sp)
+                            Text(lg.name.uppercase(), fontFamily = Condensed, fontSize = 20.sp, color = Color.White, maxLines = 1)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun FormatPicker(selected: String, first: FocusRequester?, height: Dp = 140.dp, onPick: (String) -> Unit) {
+    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        FORMATS.forEachIndexed { i, f ->
+            OptionTile(
+                selected = f.key == selected,
+                onClick = { onPick(f.key) },
+                modifier = if (i == 0 && first != null) Modifier.focusRequester(first) else Modifier,
+                width = 260.dp, height = height,
+            ) {
+                Text(LocalContext.current.fmtLabel(f.key).uppercase(), fontFamily = Condensed, fontSize = 24.sp, color = Color.White)
+                Text(stringResource(f.length), color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(f.what), color = Muted, fontSize = 13.sp)
+                Spacer(Modifier.height(8.dp))
+                Box(Modifier.width(200.dp).height(6.dp).background(PanelHi, RoundedCornerShape(3.dp))) {
+                    Box(Modifier.width(200.dp * f.bar).height(6.dp).background(Accent, RoundedCornerShape(3.dp)))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun LanguagePicker(languages: List<Pair<String, String>>, selected: String, first: FocusRequester?,
+                           onPick: (String) -> Unit) {
+    // Five per row: nine languages no longer run off the screen.
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        languages.chunked(5).forEachIndexed { row, chunk ->
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                chunk.forEachIndexed { i, (code, name) ->
+                    OptionTile(
+                        selected = code == selected,
+                        onClick = { onPick(code) },
+                        modifier = if (row == 0 && i == 0 && first != null) Modifier.focusRequester(first) else Modifier,
+                        width = 150.dp, height = 84.dp,
+                    ) {
+                        Text(LANG_FLAGS[code]?.let { flag(it) } ?: "🌐", fontSize = 24.sp)
+                        Text(name, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                    }
+                }
+            }
+        }
+    }
+}
+
+// ---------- First run ----------
+
+private class Step(val title: Int, val hint: Int)
+
+private val STEPS = listOf(
+    Step(R.string.onb_leagues_t, R.string.onb_leagues_h),
+    Step(R.string.onb_length_t, R.string.onb_length_h),
+    Step(R.string.onb_lang_t, R.string.onb_lang_h),
+)
+
+@Composable
+fun OnboardingScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: () -> Unit) {
+    val p = state.prefs
+    var step by rememberSaveable { mutableIntStateOf(0) }
+    val first = remember { FocusRequester() }
+    LaunchedEffect(step) { runCatching { first.requestFocus() } }
+    BackHandler(enabled = step > 0) { step-- }
+
+    Column(Modifier.fillMaxSize().padding(horizontal = 64.dp, vertical = 40.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Logo()
+            Spacer(Modifier.weight(1f))
+            Text(stringResource(R.string.step_n, step + 1, STEPS.size) + "   ", color = Muted, fontSize = 14.sp)
+            STEPS.indices.forEach { i ->
+                Box(Modifier.padding(start = 6.dp).size(if (i == step) 26.dp else 10.dp, 10.dp)
+                    .background(if (i <= step) Accent else PanelHi, CircleShape))
+            }
+        }
+        Spacer(Modifier.height(16.dp))
+        Text(stringResource(STEPS[step].title).uppercase(), fontFamily = Condensed, fontSize = 38.sp, color = Color.White)
+        Text(stringResource(STEPS[step].hint), color = Muted, fontSize = 16.sp)
+        Spacer(Modifier.height(16.dp))
+        when (step) {
+            0 -> LeaguePicker(leaguesOf(state), p.leagues, first) { key ->
+                update { it.copy(leagues = if (key in it.leagues) it.leagues - key else it.leagues + key) }
+            }
+            1 -> FormatPicker(p.format, first) { f -> update { it.copy(format = f) } }
+            else -> LanguagePicker(languagesOf(state), p.language, first) { l -> update { it.copy(language = l) } }
+        }
+        Spacer(Modifier.weight(1f))
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (step > 0) Button(onClick = { step-- }, colors = buttonColors()) { Text(stringResource(R.string.back)) }
+            val last = step == STEPS.lastIndex
+            Button(
+                onClick = { if (last) onDone() else step++ },
+                enabled = step != 0 || p.leagues.isNotEmpty(),
+                colors = buttonColors(primary = true),
+            ) { Text(stringResource(if (last) R.string.start_watching else R.string.next), fontWeight = FontWeight.Bold) }
+            if (step == 0 && p.leagues.isEmpty()) Text(stringResource(R.string.pick_one_league), color = Muted, fontSize = 14.sp)
+        }
+    }
+}
+
+// ---------- Settings ----------
+
+/** Every change applies at once; Back or Done returns home. */
+@Composable
+fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: () -> Unit) {
+    val ctx = LocalContext.current
+    val p = state.prefs
+    val vpnApps = remember { Launcher.vpnApps(ctx) }
+    val hasSmartTube = remember { Launcher.smartTubeInstalled(ctx) }
+    val noneLabel = stringResource(R.string.none)
+    val first = remember { FocusRequester() }
+    LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
+
+    LazyColumn(
+        Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(horizontal = 64.dp, vertical = 36.dp),
+        verticalArrangement = Arrangement.spacedBy(30.dp),
+    ) {
+        item {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.settings).uppercase(), fontFamily = Condensed, fontSize = 36.sp, color = Color.White)
+                Spacer(Modifier.weight(1f))
+                Text(stringResource(R.string.changes_apply), color = Muted, fontSize = 14.sp)
+            }
+        }
+        item {
+            Section(stringResource(R.string.leagues), stringResource(R.string.leagues_h)) {
+                LeaguePicker(leaguesOf(state), p.leagues, first, height = 80.dp) { key ->
+                    update { it.copy(leagues = if (key in it.leagues) it.leagues - key else it.leagues + key) }
+                }
+            }
+        }
+        item {
+            Section(stringResource(R.string.fav_length), stringResource(R.string.fav_length_h)) {
+                FormatPicker(p.format, null, height = 124.dp) { f -> update { it.copy(format = f) } }
+            }
+        }
+        item {
+            Section(stringResource(R.string.fav_lang), stringResource(R.string.fav_lang_h)) {
+                LanguagePicker(languagesOf(state), p.language, null) { l -> update { it.copy(language = l) } }
+            }
+        }
+        item {
+            Section(stringResource(R.string.spoilers), stringResource(R.string.spoilers_h)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    SmallTile(!p.spoilerFree, stringResource(R.string.show_everything), stringResource(R.string.show_everything_h)) {
+                        update { it.copy(spoilerFree = false) }
+                    }
+                    SmallTile(p.spoilerFree, stringResource(R.string.spoiler_free), stringResource(R.string.spoiler_free_h)) { update { it.copy(spoilerFree = true) } }
+                }
+            }
+        }
+        item {
+            Section(stringResource(R.string.play_with), null) {
+                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    SmallTile(p.player == "auto", stringResource(R.string.player_builtin), stringResource(R.string.player_builtin_h)) { update { it.copy(player = "auto") } }
+                    SmallTile(p.player == "youtube", "YouTube", stringResource(R.string.official_app)) { update { it.copy(player = "youtube") } }
+                    if (hasSmartTube) SmallTile(p.player == "smarttube", "SmartTube", stringResource(R.string.installed_tv)) {
+                        update { it.copy(player = "smarttube") }
+                    }
+                }
+            }
+        }
+        item {
+            Section(stringResource(R.string.vpn_app), stringResource(if (vpnApps.isEmpty()) R.string.no_vpn else R.string.vpn_h)) {
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    items(listOf("" to noneLabel) + vpnApps.map { it.pkg to it.label }, key = { it.first }) { (pkg, label) ->
+                        Chip(selected = pkg == (p.vpnPackage ?: ""), label = label,
+                            onClick = { update { it.copy(vpnPackage = pkg.ifEmpty { null }) } })
+                    }
+                }
+            }
+        }
+        item {
+            Section(stringResource(R.string.feed_address), stringResource(R.string.feed_address_h)) {
+                var url by remember { mutableStateOf(p.feedUrl) }
+                // A plain row until OK is pressed: moving through Settings must not pop up the keyboard.
+                var editing by remember { mutableStateOf(false) }
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    if (!editing) {
+                        Surface(onClick = { editing = true }, modifier = Modifier.width(520.dp),
+                            shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
+                            colors = rowColors(), border = rowBorder(RoundedCornerShape(10.dp)),
+                            scale = ClickableSurfaceDefaults.scale(focusedScale = 1f)) {
+                            Text(url, color = Color.White, fontSize = 16.sp, maxLines = 1, modifier = Modifier.padding(14.dp))
+                        }
+                    } else {
+                        val field = remember { FocusRequester() }
+                        LaunchedEffect(Unit) { runCatching { field.requestFocus() } }
+                        BasicTextField(
+                            value = url,
+                            onValueChange = { url = it },
+                            singleLine = true,
+                            textStyle = TextStyle(color = Color.White, fontSize = 16.sp),
+                            cursorBrush = SolidColor(Accent),
+                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                            keyboardActions = KeyboardActions(onDone = {
+                                update { it.copy(feedUrl = url.trim()) }
+                                editing = false
+                            }),
+                            modifier = Modifier.width(520.dp).background(Panel, RoundedCornerShape(10.dp)).padding(14.dp)
+                                .focusRequester(field),
+                        )
+                    }
+                    Button(onClick = { update { it.copy(feedUrl = url.trim()) }; editing = false }, colors = buttonColors()) { Text(stringResource(R.string.save)) }
+                }
+            }
+        }
+        item {
+            Button(onClick = onDone, enabled = p.leagues.isNotEmpty(), colors = buttonColors(primary = true)) {
+                Text(stringResource(R.string.done), fontWeight = FontWeight.Bold)
+            }
+        }
+    }
+}
+
+@Composable
+private fun SmallTile(selected: Boolean, title: String, hint: String, onClick: () -> Unit) {
+    OptionTile(selected, onClick, width = 220.dp, height = 76.dp) {
+        Text(title, color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+        Text(hint, color = Muted, fontSize = 13.sp)
+    }
+}
+
+@Composable
+private fun Section(title: String, hint: String?, content: @Composable () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(title.uppercase(), fontFamily = Condensed, fontSize = 20.sp, color = Color.White, letterSpacing = 0.8.sp)
+        if (hint != null) Text(hint, color = Muted, fontSize = 14.sp)
+        Spacer(Modifier.height(6.dp))
+        content()
+    }
+}

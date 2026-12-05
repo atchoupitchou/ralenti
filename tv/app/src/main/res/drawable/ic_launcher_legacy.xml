@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ralenti: a play arrow leaving a slow-motion trail. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FF0033" android:fillAlpha="0.22" android:pathData="M28,38 L28,70 L55.7,54 Z" />
+    <path android:fillColor="#FF0033" android:fillAlpha="0.5" android:pathData="M39,38 L39,70 L66.7,54 Z" />
+    <path android:fillColor="#FF0033" android:pathData="M50,38 L50,70 L77.7,54 Z" />
+</vector>

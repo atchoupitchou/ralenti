@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <uses-feature android:name="android.software.leanback" android:required="true" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <!-- Apps we hand off to: YouTube (and SmartTube), and installed VPN apps. -->
+    <queries>
+        <package android:name="com.google.android.youtube.tv" />
+        <package android:name="com.google.android.youtube" />
+        <package android:name="com.teamsmart.videomanager.tv" />
+        <package android:name="com.liskovsoft.smarttubetv.beta" />
+        <!-- VPN apps whose VpnService isn't exported (see Launcher.KNOWN_VPNS) -->
+        <package android:name="com.nordvpn.android" />
+        <package android:name="com.expressvpn.vpn" />
+        <package android:name="com.surfshark.vpnclient.android" />
+        <package android:name="ch.protonvpn.android" />
+        <package android:name="com.privateinternetaccess.android" />
+        <package android:name="de.mobileconcepts.cyberghost" />
+        <package android:name="com.ixolit.ipvanish" />
+        <package android:name="net.mullvad.mullvadvpn" />
+        <package android:name="com.windscribe.vpn" />
+        <package android:name="com.tunnelbear.android" />
+        <package android:name="hotspotshield.android.vpn" />
+        <package android:name="com.gaditek.purevpnics" />
+        <package android:name="com.atlasvpn.free.android.proxy" />
+        <package android:name="com.strongvpn" />
+        <package android:name="com.vyprvpn.app" />
+        <intent>
+            <action android:name="android.net.VpnService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:banner="@drawable/banner"
+        android:localeConfig="@xml/locales_config"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Highlights"
+        android:usesCleartextTraffic="true">
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|uiMode"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

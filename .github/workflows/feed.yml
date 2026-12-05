@@ -1,0 +1,76 @@
+# Crawls the channels every 15 minutes and publishes feed.json on GitHub Pages.
+# The crawler's state (a small SQLite database) is kept on the `state` branch, force-pushed as
+# a single commit so history never grows. Secrets: YT_API_KEY, optionally VPN_AFF_<KEY> links.
+name: feed
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: feed
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get the previous state
+        run: |
+          mkdir -p backend/data
+          if git fetch -q origin state --depth=1; then
+            git show FETCH_HEAD:highlights.db > backend/data/highlights.db
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Crawl and build the feed
+        working-directory: backend
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          VPN_AFF_NORDVPN: ${{ secrets.VPN_AFF_NORDVPN }}
+          VPN_AFF_SURFSHARK: ${{ secrets.VPN_AFF_SURFSHARK }}
+          VPN_AFF_EXPRESSVPN: ${{ secrets.VPN_AFF_EXPRESSVPN }}
+          VPN_AFF_PROTONVPN: ${{ secrets.VPN_AFF_PROTONVPN }}
+          VPN_AFF_PIA: ${{ secrets.VPN_AFF_PIA }}
+        run: python -m highlights run
+
+      - name: Save the state
+        run: |
+          mkdir /tmp/state && cp backend/data/highlights.db /tmp/state/ && cd /tmp/state
+          git init -q -b state
+          git -c user.name=feed-bot -c user.email=feed-bot@users.noreply.github.com commit -qm state --allow-empty
+          git add highlights.db
+          git -c user.name=feed-bot -c user.email=feed-bot@users.noreply.github.com commit -qm "state $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" state
+
+      - name: Prepare the site
+        run: |
+          mkdir site
+          cp backend/out/feed.json backend/out/feed.json.gz site/
+          cp docs/install/index.html site/
+          # The latest released APK, served next to the install guide (short URL for the TV).
+          gh release download --repo "${{ github.repository }}" --pattern ralenti.apk --dir site || true
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,115 @@
+"""Command line: python -m highlights <command>
+
+  run       crawl new uploads, then build out/feed.json
+  serve     run every N minutes and serve the feed on the LAN
+  build     rebuild the feed from the database only (after changing rules)
+  audit     show how recent videos were classified, per source
+  resolve   print the channel id of a @handle
+"""
+
+from __future__ import annotations
+
+import argparse
+import logging
+import os
+import sys
+from contextlib import closing
+from pathlib import Path
+
+from . import build, crawl
+from .catalog import SOURCES_BY_KEY
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def _load_env():
+    env = ROOT / ".env"
+    if env.exists():
+        for line in env.read_text().splitlines():
+            if "=" in line and not line.lstrip().startswith("#"):
+                k, v = line.split("=", 1)
+                os.environ.setdefault(k.strip(), v.strip().strip('"'))
+
+
+def main(argv=None):
+    _load_env()
+    p = argparse.ArgumentParser(prog="highlights")
+    p.add_argument("--db", default=str(ROOT / "data" / "highlights.db"))
+    p.add_argument("--out", default=str(ROOT / "out"))
+    p.add_argument("-v", "--verbose", action="store_true")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("run")
+    sub.add_parser("build")
+    sv = sub.add_parser("serve")
+    sv.add_argument("--host", default="0.0.0.0")
+    sv.add_argument("--port", type=int, default=8787)
+    sv.add_argument("--interval", type=int, default=15, help="minutes between crawls")
+    au = sub.add_parser("audit")
+    au.add_argument("--source")
+    au.add_argument("--all", action="store_true", help="also show rejected videos")
+    rs = sub.add_parser("resolve")
+    rs.add_argument("handle")
+    a = p.parse_args(argv)
+
+    logging.basicConfig(level=logging.DEBUG if a.verbose else logging.INFO,
+                        format="%(asctime)s %(levelname)s %(message)s")
+    api_key = os.environ.get("YT_API_KEY") or None
+
+    if a.cmd == "resolve":
+        print(crawl.resolve_handle(a.handle) or "not found")
+        return
+
+    Path(a.db).parent.mkdir(parents=True, exist_ok=True)
+
+    def refresh():
+        # a fresh connection each time: serve() calls this from another thread
+        with closing(crawl.connect(a.db)) as db:
+            crawl.crawl(db, api_key)
+            feed = build.build_feed(db)
+        build.write_feed(feed, a.out)
+        logging.info("feed: %d matches, %d videos", len(feed["matches"]),
+                     sum(len(m["videos"]) for m in feed["matches"]))
+
+    if a.cmd == "run":
+        if not api_key:
+            logging.warning("YT_API_KEY not set: no durations or region info (see README)")
+        refresh()
+    elif a.cmd == "build":
+        with closing(crawl.connect(a.db)) as db:
+            feed = build.build_feed(db)
+        build.write_feed(feed, a.out)
+        print(f"{len(feed['matches'])} matches")
+    elif a.cmd == "serve":
+        from .serve import serve
+        serve(a.out, a.host, a.port, refresh, a.interval * 60)
+    elif a.cmd == "audit":
+        with closing(crawl.connect(a.db)) as db:
+            audit(db, a.source, a.all)
+
+
+def audit(db, source=None, show_all=False):
+    from datetime import datetime, timezone
+
+    from .classify import classify
+    q = "SELECT * FROM videos WHERE published >= strftime('%s','now','-10 days')"
+    args = []
+    if source:
+        q += " AND source=?"
+        args.append(source)
+    for r in db.execute(q + " ORDER BY source, published DESC", args):
+        src = SOURCES_BY_KEY.get(r["source"])
+        if not src:
+            continue
+        c = classify(r["title"], src, duration=r["duration"] if r["enriched"] else None,
+                     audio_lang=r["audio_lang"], description=r["description"],
+                     published=datetime.fromtimestamp(r["published"], timezone.utc))
+        dur = f"{r['duration'] // 60}:{r['duration'] % 60:02d}" if r["duration"] else "  ?  "
+        if c:
+            print(f"✔ {r['source']:13} {dur:>6} {c.league:10} {c.fmt:9} {c.lang} "
+                  f"{'-'.join(c.teams):10} {r['title'][:80]}")
+        elif show_all:
+            print(f"  {r['source']:13} {dur:>6} {'':10} {'':9} {'':2} {'':10} {r['title'][:80]}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

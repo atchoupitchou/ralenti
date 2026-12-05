@@ -1,0 +1,136 @@
+"""Leagues and YouTube sources (channels) the crawler watches.
+
+A source is a YouTube channel with a language and a country. Most broadcasters
+cover several leagues, so the league of each video is detected from its title
+(see classify.py), not from the channel. `leagues` is only a hint used to break
+ties (e.g. "Wolves vs Spurs" is both a Premier League and an NBA game).
+
+To add a channel: find its id (python -m highlights resolve @handle) and add a
+line below. Language codes are ISO 639-1; country is ISO 3166-1 alpha-2, or
+LATAM / INT for multi-country channels.
+"""
+
+from dataclasses import dataclass, field
+
+LEAGUES = [
+    {"key": "nba", "name": "NBA", "sport": "basketball", "color": "#1D428A"},
+    {"key": "epl", "name": "Premier League", "sport": "football", "color": "#3D195B"},
+    {"key": "laliga", "name": "LaLiga", "sport": "football", "color": "#FF4B44"},
+    {"key": "seriea", "name": "Serie A", "sport": "football", "color": "#008FD7"},
+    {"key": "bundesliga", "name": "Bundesliga", "sport": "football", "color": "#D20515"},
+    {"key": "ligue1", "name": "Ligue 1", "sport": "football", "color": "#091C3E"},
+    {"key": "eredivisie", "name": "Eredivisie", "sport": "football", "color": "#E4002B"},
+    {"key": "ligaportugal", "name": "Liga Portugal", "sport": "football", "color": "#0A2240"},
+    {"key": "saudi", "name": "Saudi Pro League", "sport": "football", "color": "#00843D"},
+]
+LEAGUE_KEYS = [lg["key"] for lg in LEAGUES]
+
+
+@dataclass(frozen=True)
+class Source:
+    key: str
+    name: str
+    channel_id: str
+    lang: str  # default language of the channel ("multi" = detect per video)
+    country: str
+    leagues: tuple = field(default_factory=tuple)
+    official: bool = False  # league's own channel
+
+
+SOURCES = [
+    # --- English ---------------------------------------------------------
+    Source("nba", "NBA", "UCWJ2lWNubArHWmf3FIHbfcQ", "en", "US", ("nba",), True),
+    Source("pl", "Premier League", "UCG5qGWdu8nIRZqJ_GgDwQ-w", "en", "GB", ("epl",), True),
+    Source("skyfootball", "Sky Sports Football", "UCZ7wY7MRDSygp63HIEfdQZA", "en", "GB",
+           ("bundesliga", "ligue1", "laliga", "seriea")),
+    Source("skypl", "Sky Sports Premier League", "UCNAf1k0yIjyGu3k9BwAg3lg", "en", "GB", ("epl",)),
+    Source("nbcsports", "NBC Sports", "UCqZQlzSHbVJrwrn5XvzrzcA", "en", "US", ("epl",)),
+    Source("golazo", "CBS Sports Golazo", "UCET00YnetHT7tOpu12v8jxg", "en", "US", ("seriea",)),
+    Source("beinusa", "beIN SPORTS USA", "UC0YatYmg5JRYzXJPxIdRd8g", "en", "US", ("ligue1",)),
+    Source("espnfc", "ESPN FC", "UC6c1z7bA__85CIWZ_jpCK-Q", "en", "US", ("laliga", "bundesliga")),
+    Source("daznfootball", "DAZN Football", "UCSZ21xyG8w_33KriMM69IxQ", "en", "INT",
+           ("seriea", "bundesliga")),
+    Source("bundesliga", "Bundesliga", "UC6UL29enLNe4mqwTfAyeNuw", "en", "DE", ("bundesliga",), True),
+    Source("seriea", "Serie A", "UCBJeMCIeLQos7wacox4hmLQ", "multi", "IT", ("seriea",), True),
+    Source("stansport", "Stan Sport", "UC0jPwNs4B7yJySNewHan5hQ", "en", "AU", ("epl",)),
+    Source("beinau", "beIN SPORTS Australia", "UCsY7UM8d2sGHhWP_nj7WYjQ", "en", "AU",
+           ("laliga", "seriea", "bundesliga")),
+    # --- French ----------------------------------------------------------
+    Source("beinfr", "beIN SPORTS France", "UCfj4kQ6_mYO5r4hzX5KloVw", "fr", "FR",
+           ("bundesliga", "ligue1")),
+    Source("daznfr", "DAZN France", "UC3ABnxyYGryqn2bSLyQKkYQ", "fr", "FR", ("laliga", "seriea")),
+    Source("canalsport", "CANAL+ Sport", "UC8ggH3zU61XO0nMskSQwZdA", "fr", "FR", ("epl",)),
+    Source("primefr", "Prime Video Sport France", "UCAbK-X3uoh2v9ytK4K0J3_Q", "fr", "FR", ("nba",)),
+    Source("ligue1", "Ligue 1 McDonald's", "UCQsH5XtIc9hONE1BQjucM0g", "fr", "FR", ("ligue1",), True),
+    Source("ligue1plus", "Ligue 1+", "UCnfgFDQNfFhYk6gwQ1p5oVg", "fr", "FR", ("ligue1",), True),
+    # --- Spanish ---------------------------------------------------------
+    Source("laliga", "LaLiga", "UCTv-XvfzLX3i4IGWAm4sbmA", "es", "ES", ("laliga",), True),
+    Source("dazns", "DAZN España", "UCK-mxP4hLap1t3dp4bPbSBg", "es", "ES",
+           ("laliga", "epl", "seriea", "bundesliga")),
+    Source("espnfans", "ESPN Fans (LatAm)", "UCFmMw7yTuLTCuMhpZD5dVsg", "es", "LATAM",
+           ("laliga", "seriea")),
+    # --- German ----------------------------------------------------------
+    Source("skyde", "Sky Sport DE", "UCuOwl-VgqBHOzR8hWnonBcA", "de", "DE", ("nba", "bundesliga", "epl")),
+    Source("sportschau", "Sportschau", "UCRFsyeKu07-LnHDG44O6uCA", "de", "DE", ("bundesliga",)),
+    Source("daznde", "DAZN Deutschland", "UC-xsrwf4kG4b_SZDiKIhZqw", "de", "DE", ("bundesliga",)),
+    # --- Italian ---------------------------------------------------------
+    Source("skyit", "Sky Sport Italia", "UCAvNr5DMVncoJnJAotXOjOQ", "it", "IT",
+           ("seriea", "bundesliga", "epl")),
+    # --- Portuguese ------------------------------------------------------
+    Source("sporttv", "SPORT TV", "UCINrlkmrXi4a-kOl6unb51A", "pt", "PT", ("ligaportugal",)),
+    Source("sportingcp", "Sporting CP", "UCnJj6L93JX3Jrhzv81ayywA", "pt", "PT", ("ligaportugal",)),
+    Source("benfica", "SL Benfica", "UC8zrah5cNf2c3jKKeD_Z3fw", "pt", "PT", ("ligaportugal",)),
+    Source("cazetv", "CazéTV", "UCZiYbVptd3PVPf4f6eR6UaQ", "pt", "BR", ("laliga", "ligue1", "seriea")),
+    Source("nbabrasil", "NBA Brasil", "UCsiCOcr5SZAWlJMfcw9P__w", "pt", "BR", ("nba",), True),
+    # --- Dutch -----------------------------------------------------------
+    Source("espnnl", "ESPN NL", "UCXnPiEv1DoUCDAqDUXT9shQ", "nl", "NL", ("eredivisie",)),
+    # --- Turkish ---------------------------------------------------------
+    Source("beintr", "beIN SPORTS Türkiye", "UCPe9vNjHF1kEExT5kHwc7aw", "tr", "TR", ("epl", "ligue1")),
+    Source("ssport", "S Sport", "UCpdSUUHlxMjO0c5824FGcsA", "tr", "TR", ("laliga", "nba")),
+    # --- Arabic ----------------------------------------------------------
+    Source("thmanyah", "Thmanyah Sports", "UCj-2hfXdYPPNcLqcBeW3y8g", "ar", "SA", ("saudi",)),
+]
+
+SOURCES_BY_KEY = {s.key: s for s in SOURCES}
+LANGUAGES = {"en": "English", "fr": "Français", "es": "Español", "de": "Deutsch", "it": "Italiano",
+             "pt": "Português", "nl": "Nederlands", "tr": "Türkçe", "ar": "العربية"}
+
+
+# Short names for the TV screen, where the flag and language are shown separately.
+SHORT_NAMES = {
+    "nba": "NBA",
+    "pl": "Premier League",
+    "skyfootball": "Sky Sports",
+    "skypl": "Sky Sports PL",
+    "nbcsports": "NBC Sports",
+    "golazo": "CBS Golazo",
+    "beinusa": "beIN US",
+    "espnfc": "ESPN FC",
+    "daznfootball": "DAZN",
+    "bundesliga": "Bundesliga",
+    "seriea": "Serie A",
+    "stansport": "Stan Sport",
+    "beinau": "beIN AU",
+    "beinfr": "beIN FR",
+    "daznfr": "DAZN FR",
+    "canalsport": "CANAL+",
+    "primefr": "Prime Video",
+    "ligue1": "Ligue 1",
+    "ligue1plus": "Ligue 1+",
+    "laliga": "LaLiga",
+    "dazns": "DAZN ES",
+    "espnfans": "ESPN LatAm",
+    "skyde": "Sky DE",
+    "sportschau": "Sportschau",
+    "daznde": "DAZN DE",
+    "skyit": "Sky IT",
+    "sporttv": "SPORT TV",
+    "sportingcp": "Sporting",
+    "benfica": "Benfica",
+    "cazetv": "CazéTV",
+    "nbabrasil": "NBA Brasil",
+    "espnnl": "ESPN NL",
+    "beintr": "beIN TR",
+    "ssport": "S Sport",
+    "thmanyah": "Thmanyah",
+}

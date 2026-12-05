@@ -1,0 +1,140 @@
+package dev.highlights.tv.ui
+
+import android.os.SystemClock
+import dev.highlights.tv.R
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.tv.material3.ClickableSurfaceDefaults
+import androidx.tv.material3.Surface
+import androidx.tv.material3.Text
+import coil3.compose.AsyncImage
+import dev.highlights.tv.UiState
+import dev.highlights.tv.data.Match
+import dev.highlights.tv.data.Ranking
+import dev.highlights.tv.data.availableIn
+import dev.highlights.tv.data.flag
+import dev.highlights.tv.data.formatDuration
+import java.text.DateFormat
+import java.util.Date
+
+/** Every version of one game, best first for this user, with where each can be watched. */
+@Composable
+fun MatchScreen(m: Match, fmt: String?, state: UiState, actions: Actions) {
+    val feed = state.feed!!
+    val league = feed.leagues.find { it.key == m.league }
+    // Opened from a length tab: versions of that length come first.
+    val ranked = remember(m, fmt, state.prefs, state.country) {
+        Ranking.rankedVideos(m, state.prefs.copy(format = fmt ?: state.prefs.format), state.country, Ranking.statsIndex(feed))
+            .sortedBy { if (fmt != null && it.fmt != fmt) 1 else 0 }
+    }
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
+    // The OK that opened this page can arrive more than once: ignore presses for a moment.
+    val openedAt = remember { SystemClock.uptimeMillis() }
+
+    Column(Modifier.fillMaxSize()) {
+        Box(Modifier.fillMaxWidth().height(230.dp)) {
+            Backdrop(ranked.firstOrNull(), league, state.prefs.spoilerFree,
+                Modifier.align(Alignment.TopEnd).width(640.dp).height(230.dp))
+            Column(Modifier.padding(start = 48.dp, top = 32.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    league?.let { LeagueChip(it, size = 13) }
+                    Text(sportEmoji(league?.sport) + "  " +
+                        DateFormat.getDateInstance(DateFormat.FULL).format(Date(m.date * 1000)), color = Muted, fontSize = 14.sp)
+                }
+                TeamLine(m.home, crest = 44.dp, size = 36)
+                TeamLine(m.away, crest = 44.dp, size = 36)
+                Text(LocalContext.current.resources.getQuantityString(R.plurals.match_versions, ranked.size, ranked.size),
+                    color = Muted, fontSize = 14.sp)
+            }
+        }
+        LazyColumn(
+            contentPadding = PaddingValues(start = 48.dp, end = 48.dp, top = 8.dp, bottom = 40.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            itemsIndexed(ranked, key = { _, v -> v.id }) { i, v ->
+                val src = feed.sources[v.src]
+                val available = v.availableIn(state.country)
+                Surface(
+                    onClick = { if (SystemClock.uptimeMillis() - openedAt > 1000) actions.play(m, v) },
+                    modifier = Modifier.fillMaxWidth().then(if (i == 0) Modifier.focusRequester(focus) else Modifier),
+                    shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(12.dp)),
+                    colors = rowColors(),
+                    border = rowBorder(),
+                    scale = ClickableSurfaceDefaults.scale(focusedScale = 1.02f),
+                ) {
+                    Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(18.dp)) {
+                        Box(Modifier.size(176.dp, 99.dp).clip(RoundedCornerShape(8.dp)).background(PanelHi)) {
+                            if (state.prefs.spoilerFree) {
+                                Text(flag(src?.country ?: ""), fontSize = 36.sp, modifier = Modifier.align(Alignment.Center))
+                            } else {
+                                AsyncImage(model = v.thumbnail, contentDescription = null,
+                                    contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                            }
+                            if (v.dur != null) Pill(formatDuration(v.dur), Modifier.align(Alignment.BottomEnd).padding(6.dp),
+                                bg = Color(0xCC000000), size = 12)
+                        }
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Text("${flag(src?.country ?: "")}  ${src?.name ?: v.src}",
+                                    fontWeight = FontWeight.SemiBold, fontSize = 18.sp, color = Color.White)
+                                if (i == 0) Pill(stringResource(R.string.best_for_you), bg = Accent, icon = Icons.Default.Star, size = 12)
+                                if (src?.official == true) Pill(stringResource(R.string.official), bg = Color.White.copy(alpha = 0.12f), size = 12)
+                            }
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                val glass = Color.White.copy(alpha = 0.12f)  // visible on both row colours
+                                Pill(feed.languages[v.lang] ?: v.lang.uppercase(), bg = glass, size = 12)
+                                val ctx = LocalContext.current
+                                Pill(ctx.fmtLabel(v.fmt), bg = glass, size = 12)
+                                Pill(ctx.getString(R.string.posted, ctx.ago(v.published)), bg = glass, size = 12)
+                            }
+                            when (available) {
+                                false -> Pill(stringResource(R.string.not_in, "${flag(state.country!!)} ${state.country}") +
+                                    LocalContext.current.whereAvailable(v.region),
+                                    bg = Warn.copy(alpha = 0.2f), fg = Warn, icon = Icons.Default.Lock, size = 12)
+                                true -> Text(stringResource(R.string.available_here), color = Ok, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                                null -> {}
+                            }
+                            if (!state.prefs.spoilerFree) {
+                                Text(v.title, color = Muted, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

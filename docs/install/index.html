@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ralenti — installer sur Android TV</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #0f0f0f; color: #eee; max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem; line-height: 1.55; }
+  h1 { font-size: 2.2rem; margin: 0 0 .25rem; } h2 { margin-top: 2.2rem; }
+  .btn { display: inline-block; background: #ff0033; color: #fff; font-weight: 700; font-size: 1.4rem; padding: .9rem 1.6rem; border-radius: 999px; text-decoration: none; margin: 1rem 0; }
+  code { background: #222; padding: .1rem .4rem; border-radius: 4px; }
+  .muted { color: #aaa; } li { margin: .4rem 0; }
+</style>
+</head>
+<body>
+<h1>Ralenti</h1>
+<p class="muted">Les résumés des matchs de la veille, sur ta TV, depuis les chaînes YouTube officielles des diffuseurs.</p>
+
+<a class="btn" href="ralenti.apk">Télécharger l’appli (.apk)</a>
+
+<h2>Installer sur une TV Android / Google TV</h2>
+<ol>
+  <li>Sur la TV, installe l’appli <b>Downloader</b> (par AFTVnews) depuis le Play Store.</li>
+  <li>Ouvre Downloader, et tape l’adresse de cette page dans le champ URL, puis <b>Go</b>.</li>
+  <li>Sur la page qui s’affiche, clique sur <b>Télécharger l’appli</b>.</li>
+  <li>La TV demande d’autoriser Downloader à installer des applis : accepte (Paramètres → Applis → Sécurité → Sources inconnues → Downloader).</li>
+  <li>Clique sur <b>Installer</b>, puis <b>Ouvrir</b>. Choisis tes ligues, ta durée préférée et ta langue : c’est prêt.</li>
+</ol>
+
+<h2>Autres méthodes</h2>
+<ul>
+  <li><b>Depuis un téléphone</b> : télécharge l’APK sur le téléphone puis envoie-le à la TV avec l’appli « Send Files to TV ».</li>
+  <li><b>Depuis un ordinateur</b> (avancé) : active le débogage ADB sur la TV, puis <code>adb connect IP_DE_LA_TV</code> et <code>adb install ralenti.apk</code>.</li>
+</ul>
+
+<h2>Mettre à jour</h2>
+<p>Refais la même chose : la nouvelle version remplace l’ancienne et garde tes réglages.</p>
+
+<h2>Bon à savoir</h2>
+<ul>
+  <li>Les vidéos s’ouvrent dans l’appli YouTube de la TV, ou dans <b>SmartTube</b> si tu l’as installée (Paramètres → Lire avec).</li>
+  <li>Certaines vidéos ne sont visibles que dans certains pays : l’écran <b>VPN</b> de l’appli explique comment faire et compare les offres.</li>
+  <li>Appli non affiliée aux ligues, clubs, diffuseurs ni à YouTube. Code source ouvert.</li>
+</ul>
+</body>
+</html>

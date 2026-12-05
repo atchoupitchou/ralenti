@@ -1,0 +1,106 @@
+package dev.highlights.tv
+
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.widget.Toast
+
+/** Hands off to other apps: the YouTube player, and the user's own VPN app. */
+object Launcher {
+    private const val YOUTUBE_TV = "com.google.android.youtube.tv"
+    private const val YOUTUBE = "com.google.android.youtube"
+    private val SMARTTUBE = listOf("com.teamsmart.videomanager.tv", "com.liskovsoft.smarttubetv.beta")
+
+    data class App(val pkg: String, val label: String)
+
+    fun play(ctx: Context, videoId: String, player: String) {
+        val uri = Uri.parse("https://www.youtube.com/watch?v=$videoId")
+        val order = when (player) {
+            "smarttube" -> SMARTTUBE + YOUTUBE_TV + YOUTUBE
+            else -> listOf(YOUTUBE_TV, YOUTUBE)
+        }
+        for (pkg in order.filter { installed(ctx, it) }) {
+            try {
+                ctx.startActivity(Intent(Intent.ACTION_VIEW, uri).setPackage(pkg)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                return
+            } catch (_: ActivityNotFoundException) {
+            }
+        }
+        startOrToast(ctx, Intent(Intent.ACTION_VIEW, uri))
+    }
+
+    private fun startOrToast(ctx: Context, intent: Intent) {
+        try {
+            ctx.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(ctx, R.string.install_youtube, Toast.LENGTH_LONG).show()
+        }
+    }
+
+    fun openUrl(ctx: Context, url: String, player: String) {
+        val m = Regex("v=([\\w-]{11})").find(url)
+        if (m != null) return play(ctx, m.groupValues[1], player)
+        val uri = Uri.parse(url)
+        val pkg = listOf(YOUTUBE_TV, YOUTUBE).firstOrNull { installed(ctx, it) }
+        try {
+            ctx.startActivity(Intent(Intent.ACTION_VIEW, uri).apply { pkg?.let { setPackage(it) } }
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        } catch (_: ActivityNotFoundException) {
+            startOrToast(ctx, Intent(Intent.ACTION_VIEW, uri))
+        }
+    }
+
+    fun smartTubeInstalled(ctx: Context) = SMARTTUBE.any { installed(ctx, it) }
+
+    /**
+     * Well-known VPN apps. Many (NordVPN included) keep their VpnService private, so the
+     * service query below can't see them: check these by name too. Also listed in <queries>.
+     */
+    private val KNOWN_VPNS = listOf(
+        "com.nordvpn.android",
+        "com.expressvpn.vpn",
+        "com.surfshark.vpnclient.android",
+        "ch.protonvpn.android",
+        "com.privateinternetaccess.android",
+        "de.mobileconcepts.cyberghost",
+        "com.ixolit.ipvanish",
+        "net.mullvad.mullvadvpn",
+        "com.windscribe.vpn",
+        "com.tunnelbear.android",
+        "hotspotshield.android.vpn",
+        "com.gaditek.purevpnics",
+        "com.atlasvpn.free.android.proxy",
+        "com.strongvpn",
+        "com.vyprvpn.app",
+    )
+
+    /** Installed VPN apps that can be opened from the TV launcher. */
+    fun vpnApps(ctx: Context): List<App> {
+        val pm = ctx.packageManager
+        val byService = pm.queryIntentServices(Intent("android.net.VpnService"), 0).map { it.serviceInfo.packageName }
+        return (byService + KNOWN_VPNS.filter { installed(ctx, it) })
+            .distinct()
+            .filter { launchIntent(ctx, it) != null }
+            .map { App(it, pm.getApplicationLabel(pm.getApplicationInfo(it, 0)).toString()) }
+            .sortedBy { it.label.lowercase() }
+    }
+
+    fun openApp(ctx: Context, pkg: String): Boolean {
+        val intent = launchIntent(ctx, pkg) ?: return false
+        ctx.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        return true
+    }
+
+    private fun launchIntent(ctx: Context, pkg: String): Intent? =
+        ctx.packageManager.getLeanbackLaunchIntentForPackage(pkg)
+            ?: ctx.packageManager.getLaunchIntentForPackage(pkg)
+
+    private fun installed(ctx: Context, pkg: String) = try {
+        ctx.packageManager.getPackageInfo(pkg, 0); true
+    } catch (_: PackageManager.NameNotFoundException) {
+        false
+    }
+}

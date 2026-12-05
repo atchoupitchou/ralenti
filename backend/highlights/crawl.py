@@ -1,0 +1,182 @@
+"""Fetch new uploads from every source and store them in SQLite.
+
+Discovery uses each channel's public RSS feed (free, no quota). The "UULF"
+playlist feed lists long-form uploads only, so Shorts don't push highlights out
+of the 15-entry window. With a YouTube Data API key (YT_API_KEY), new videos are
+enriched with duration, audio language and region restrictions: one quota unit
+per 50 videos.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import re
+import sqlite3
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
+
+from .catalog import SOURCES, Source
+
+log = logging.getLogger(__name__)
+
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"
+NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
+      "m": "http://search.yahoo.com/mrss/"}
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS videos (
+    id TEXT PRIMARY KEY,
+    source TEXT NOT NULL,
+    title TEXT NOT NULL,
+    description TEXT NOT NULL DEFAULT '',
+    published INTEGER NOT NULL,
+    views INTEGER,
+    duration INTEGER,
+    audio_lang TEXT,
+    region TEXT,          -- JSON {"allowed": [...]} or {"blocked": [...]}
+    live TEXT,
+    embeddable INTEGER,   -- status.embeddable: 1/0, NULL = not asked yet
+    enriched INTEGER NOT NULL DEFAULT 0,
+    first_seen INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS videos_published ON videos(published);
+"""
+
+
+def connect(path: str) -> sqlite3.Connection:
+    db = sqlite3.connect(path)
+    db.row_factory = sqlite3.Row
+    db.executescript(SCHEMA)
+    cols = {r[1] for r in db.execute("PRAGMA table_info(videos)")}
+    if "embeddable" not in cols:  # added Dec 2026: can the official embedded player show it?
+        db.execute("ALTER TABLE videos ADD COLUMN embeddable INTEGER")
+    return db
+
+
+def _get(url: str, timeout: float = 15) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def _parse_feed(xml: bytes) -> list[dict]:
+    root = ET.fromstring(xml)
+    out = []
+    for e in root.findall("a:entry", NS):
+        vid = e.findtext("yt:videoId", namespaces=NS)
+        published = e.findtext("a:published", namespaces=NS)
+        if not vid or not published:
+            continue
+        group = e.find("m:group", NS)
+        desc = group.findtext("m:description", default="", namespaces=NS) if group is not None else ""
+        stats = group.find("m:community/m:statistics", NS) if group is not None else None
+        out.append({
+            "id": vid,
+            "title": e.findtext("a:title", default="", namespaces=NS),
+            "description": desc[:500],
+            "published": int(datetime.fromisoformat(published).timestamp()),
+            "views": int(stats.get("views")) if stats is not None and stats.get("views") else None,
+        })
+    return out
+
+
+def fetch_source(src: Source) -> list[dict]:
+    uulf = "UULF" + src.channel_id[2:]
+    urls = [f"https://www.youtube.com/feeds/videos.xml?playlist_id={uulf}",
+            f"https://www.youtube.com/feeds/videos.xml?channel_id={src.channel_id}"]
+    for url in urls:
+        try:
+            entries = _parse_feed(_get(url))
+        except (urllib.error.URLError, ET.ParseError, TimeoutError) as exc:
+            log.debug("%s: %s failed: %s", src.key, url, exc)
+            continue
+        if entries:
+            return entries
+    log.info("%s: no entries", src.key)
+    return []
+
+
+def store(db: sqlite3.Connection, src: Source, entries: list[dict]) -> int:
+    now = int(time.time())
+    known = {r[0] for r in db.execute(
+        f"SELECT id FROM videos WHERE id IN ({','.join('?' * len(entries))})",
+        [e["id"] for e in entries])} if entries else set()
+    for e in entries:
+        db.execute(
+            "INSERT INTO videos (id, source, title, description, published, views, first_seen) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET "
+            "title=excluded.title, views=excluded.views",
+            (e["id"], src.key, e["title"], e["description"], e["published"], e["views"], now))
+    db.commit()
+    return len({e["id"] for e in entries} - known)
+
+
+_ISO_DUR = re.compile(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?")
+
+
+def parse_iso_duration(s: str) -> int:
+    m = _ISO_DUR.fullmatch(s or "")
+    if not m:
+        return 0
+    d, h, mi, se = (int(x or 0) for x in m.groups())
+    return d * 86400 + h * 3600 + mi * 60 + se
+
+
+def enrich(db: sqlite3.Connection, api_key: str, max_age_days: int = 21) -> int:
+    since = int(time.time()) - max_age_days * 86400
+    ids = [r[0] for r in db.execute(
+        "SELECT id FROM videos WHERE (enriched=0 OR embeddable IS NULL) AND published>=? "
+        "ORDER BY published DESC", (since,))]
+    done = 0
+    for i in range(0, len(ids), 50):
+        batch = ids[i:i + 50]
+        q = urllib.parse.urlencode({"part": "contentDetails,snippet,status", "id": ",".join(batch),
+                                    "key": api_key, "maxResults": 50})
+        try:
+            data = json.loads(_get(f"https://www.googleapis.com/youtube/v3/videos?{q}"))
+        except urllib.error.HTTPError as exc:
+            log.warning("YouTube API error %s: %s", exc.code, exc.read()[:300])
+            break
+        found = set()
+        for item in data.get("items", []):
+            cd, sn, st = item.get("contentDetails", {}), item.get("snippet", {}), item.get("status", {})
+            rr = cd.get("regionRestriction")
+            db.execute(
+                "UPDATE videos SET duration=?, audio_lang=?, region=?, live=?, embeddable=?, enriched=1 WHERE id=?",
+                (parse_iso_duration(cd.get("duration", "")),
+                 sn.get("defaultAudioLanguage") or sn.get("defaultLanguage"),
+                 json.dumps(rr) if rr else None, sn.get("liveBroadcastContent"),
+                 int(bool(st.get("embeddable", True))), item["id"]))
+            found.add(item["id"])
+        for vid in set(batch) - found:  # deleted or private
+            db.execute("UPDATE videos SET enriched=1, duration=0, embeddable=0 WHERE id=?", (vid,))
+        db.commit()
+        done += len(batch)
+    return done
+
+
+def crawl(db: sqlite3.Connection, api_key: str | None = None, sources=SOURCES) -> dict:
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(pool.map(fetch_source, sources))
+    new = {src.key: store(db, src, entries) for src, entries in zip(sources, results)}
+    enriched = enrich(db, api_key) if api_key else 0
+    log.info("crawl: %d new videos, %d enriched", sum(new.values()), enriched)
+    return {"new": new, "enriched": enriched}
+
+
+def resolve_handle(handle: str) -> str | None:
+    """@handle -> channel id (UC...), by reading the channel page's canonical link."""
+    handle = handle.lstrip("@")
+    req = urllib.request.Request(f"https://www.youtube.com/@{urllib.parse.quote(handle)}",
+                                 headers={"User-Agent": UA, "Accept-Language": "en",
+                                          "Cookie": "SOCS=CAI; CONSENT=YES+"})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        html = r.read().decode("utf-8", "replace")
+    m = re.search(r'<link rel="canonical" href="https://www\.youtube\.com/channel/(UC[\w-]+)"', html)
+    return m.group(1) if m else None

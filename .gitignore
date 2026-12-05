@@ -1,0 +1,14 @@
+.env
+*.jks
+signing.properties
+.pytest_cache/
+__pycache__/
+.venv/
+*.apk
+*.aab
+
+# Internal working notes: kept out of the public repository.
+docs/NAMING.md
+docs/PUBLICATION.md
+docs/EMBED_TEST.md
+docs/vpn-comparatif.html
