@@ -23,6 +23,9 @@ LEAGUES = [
     {"key": "ligaportugal", "name": "Liga Portugal", "sport": "football", "color": "#0A2240"},
     {"key": "saudi", "name": "Saudi Pro League", "sport": "football", "color": "#00843D"},
     {"key": "superlig", "name": "Süper Lig", "sport": "football", "color": "#E30A17"},
+    # Basketball in Europe: only counted when the title names the league (classify.KEYWORD_ONLY).
+    {"key": "betclicelite", "name": "Betclic Élite", "sport": "basketball", "color": "#1A2A5E"},
+    {"key": "euroleague", "name": "EuroLeague", "sport": "basketball", "color": "#F05A22"},
     # The UEFA cups: detected from the competition named in the title (classify.CUPS).
     {"key": "ucl", "name": "Champions League", "sport": "football", "color": "#0A1F5C"},
     {"key": "uel", "name": "Europa League", "sport": "football", "color": "#F26B1D"},
@@ -61,10 +64,12 @@ SOURCES = [
     Source("stansport", "Stan Sport", "UC0jPwNs4B7yJySNewHan5hQ", "en", "AU", ("epl",)),
     Source("beinau", "beIN SPORTS Australia", "UCsY7UM8d2sGHhWP_nj7WYjQ", "en", "AU",
            ("laliga", "seriea", "bundesliga")),
+    Source("euroleague", "EuroLeague", "UCGr3nR_XH9r6E5b09ZJAT9w", "en", "INT", ("euroleague",), True),
+    Source("skweek", "SKWEEK", "UCa1NaF2myQnKTLb-qdwstJw", "en", "INT", ("euroleague",)),
     # --- French ----------------------------------------------------------
     Source("beinfr", "beIN SPORTS France", "UCfj4kQ6_mYO5r4hzX5KloVw", "fr", "FR",
            ("bundesliga", "ligue1")),
-    Source("daznfr", "DAZN France", "UC3ABnxyYGryqn2bSLyQKkYQ", "fr", "FR", ("laliga", "seriea")),
+    Source("daznfr", "DAZN France", "UC3ABnxyYGryqn2bSLyQKkYQ", "fr", "FR", ("laliga", "seriea", "betclicelite")),
     Source("canalsport", "CANAL+ Sport", "UC8ggH3zU61XO0nMskSQwZdA", "fr", "FR", ("epl",)),
     Source("primefr", "Prime Video Sport France", "UCAbK-X3uoh2v9ytK4K0J3_Q", "fr", "FR", ("nba",)),
     Source("ligue1", "Ligue 1 McDonald's", "UCQsH5XtIc9hONE1BQjucM0g", "fr", "FR", ("ligue1",), True),
@@ -119,6 +124,8 @@ SHORT_NAMES = {
     "beinau": "beIN AU",
     "beinfr": "beIN FR",
     "daznfr": "DAZN FR",
+    "euroleague": "EuroLeague",
+    "skweek": "SKWEEK",
     "canalsport": "CANAL+",
     "primefr": "Prime Video",
     "ligue1": "Ligue 1",

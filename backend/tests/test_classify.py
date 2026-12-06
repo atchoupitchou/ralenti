@@ -45,7 +45,6 @@ def test_detects_league_and_teams(title, src, league, teams):
     ("Can Chelsea turn around season with shocking win vs. Liverpool? 👀 Previews and predictions", "espnfc", ""),
     ("REFCAM Real Sociedad vs Real Madrid", "laliga", ""),
     ("Chacho Womack, Petersburg vs. Martin Sibal, Columbus | Adidas 305 Classic", "nba", ""),
-    ("Real Madrid - Barcelona - Maç Özeti - EuroLeague 2026/27 - 15. Hafta", "ssport", ""),
     ("Samenvatting Vitesse - Willem II", "espnnl",
      "De samenvatting van Vitesse - Willem II, een wedstrijd in speelronde 18 van de Keuken Kampioen Divisie"),
     ("MELHORES MOMENTOS: VASCO 3 X 0 VITÓRIA | BRASILEIRÃO 2026 | 38ª RODADA", "cazetv", ""),
@@ -159,3 +158,33 @@ def test_super_lig_rejects(title, src):
 def test_promoted_ligue1_clubs():
     r = c("Troyes vs Lyon | HIGHLIGHTS Ligue 1 | 12/06/2026 | beIN SPORTS USA", "beinusa", duration=680)
     assert (r.league, r.teams) == ("ligue1", ("ESTAC", "OL"))
+
+
+@pytest.mark.parametrize("title,src,league,teams", [
+    ("Résumé Strasbourg - Lyon-Villeurbanne | Betclic Élite 26-27 | DAZN", "daznfr", "betclicelite", ("SIG", "ASV")),
+    ("Olympiacos - LDLC ASVEL | R15 Basketball Highlights 2026-27", "euroleague", "euroleague", ("OLY", "ASV")),
+    ("Real Madrid - Barcelona | R14 Basketball Highlights 2026-27", "euroleague", "euroleague", ("RMA", "BAR")),
+    ("FOURNIER FUELS A 15–0 RUN! OLYMPIACOS VS ASVEL | EUROLEAGUE HIGHLIGHTS", "skweek", "euroleague", ("OLY", "ASV")),
+    ("Real Madrid - Barcelona - Maç Özeti - EuroLeague 2026/27 - 15. Hafta", "ssport", "euroleague", ("RMA", "BAR")),
+])
+def test_detects_european_basketball(title, src, league, teams):
+    r = c(title, src)
+    assert r and (r.league, r.teams) == (league, teams)
+
+
+def test_basketball_never_falls_back_to_football():
+    # Clubs of both sports, but the title says Betclic Élite: never a Ligue 1 game.
+    r = c("Résumé Monaco - Paris | Betclic Élite 26-27 | DAZN", "daznfr")
+    assert r and r.league == "betclicelite"
+    # Without the league's name, a football channel's game stays football.
+    r = c("Real Madrid vs Barcelona | LaLiga Highlights", "espnfc")
+    assert r and r.league == "laliga"
+
+
+@pytest.mark.parametrize("title,src", [
+    ("Blois vs Fos-sur-Mer | Élite 2 26/27 - Journée 12 | Résumé", "daznfr"),
+    ("TOP 10 PLAYS | ALLEY-OOPS, HUGE BLOCKS! | RS ROUND 15 | EUROLEAGUE BASKETBALL", "euroleague"),
+    ("TOKO TAKES OVER KAUNAS! | Tornike Shengelia Highlights vs Zalgiris Kaunas", "euroleague"),
+])
+def test_european_basketball_rejects(title, src):
+    assert c(title, src) is None

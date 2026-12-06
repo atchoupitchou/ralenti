@@ -16,7 +16,7 @@ import unicodedata
 from dataclasses import dataclass
 from datetime import datetime
 
-from .catalog import LANGUAGES, Source
+from .catalog import LANGUAGES, LEAGUES, Source
 from .teams import EUROPE, NATIONS, TEAMS
 
 
@@ -63,8 +63,16 @@ LEAGUE_KEYWORDS = {
     "ligaportugal": ["liga portugal", "liga nos", "liga betclic", "i liga", "primeira liga"],
     "saudi": ["saudi pro league", "roshn saudi league", "spl", "دوري روشن", "الدوري السعودي"],
     "superlig": ["super lig", "superlig", "trendyol super lig", "turkish super lig"],
+    "betclicelite": ["betclic elite", "betclicelite"],
+    "euroleague": ["euroleague", "turkish airlines euroleague", "euroligue", "euroliga"],
 }
 _LEAGUE_KW_RE = {lg: _phrase_re(kws) for lg, kws in LEAGUE_KEYWORDS.items()}
+
+# Their clubs share names with football clubs (Strasbourg, Real Madrid...): such a league counts
+# only if the title names it, or on a channel dedicated to it. When the title names it, no
+# other league can claim the game ("Strasbourg - Lyon-Villeurbanne | Betclic Élite" is basket).
+KEYWORD_ONLY = {"betclicelite", "euroleague"}
+_BASKETBALL = {lg["key"] for lg in LEAGUES if lg["sport"] == "basketball"}
 
 # The UEFA cups, named in the title. "europa conference league" holds no "europa league".
 CUPS = {
@@ -111,7 +119,8 @@ _REJECTS = [
     "gecmisten gunumuze", "super ligi",  # "Basketbol Süper Ligi"
     # one goal or one moment, not the game
     "muhtesem gol", "harika gol", "klas gol", "iptal edilen", "koreografi", "tartismali",
-    "euroleague", "eurocup", "basketball champions league", "liga acb", "basketbol",
+    "eurocup", "basketball champions league", "liga acb", "basketbol",
+    "elite 2", "pro b", "nm1", "espoirs",  # French basketball below the Betclic Élite
     "maca dogru", "macin ardindan", "knvb beker", "beker", "eerste divisie", "keuken kampioen divisie", "persconferentie",
     "voorbeschouwing", "jong", "vrouwen",
     "كاس", "كاس الملك", "دوري ابطال", "ابطال اسيا", "ابطال اوروبا", "مؤتمر صحفي", "بودكاست",
@@ -206,6 +215,14 @@ def detect_teams(norm: str, hint: tuple = ()) -> tuple[str, tuple[str, str]] | N
             if key not in seen:
                 seen.append(key)
     candidates = [lg for lg, keys in per_league.items() if len(keys) >= 2]
+    named = [lg for lg in KEYWORD_ONLY if _LEAGUE_KW_RE[lg].search(norm)]
+    dedicated = hint[0] if len(hint) == 1 else None
+    if named:
+        candidates = [lg for lg in candidates if lg in named]
+    else:
+        candidates = [lg for lg in candidates if lg not in KEYWORD_ONLY or lg == dedicated]
+    if dedicated in _BASKETBALL or " basketball " in norm:
+        candidates = [lg for lg in candidates if lg in _BASKETBALL]
     if not candidates:
         return None
     if len(candidates) > 1:
@@ -235,7 +252,7 @@ def detect_cup_teams(norm: str, cup: str = "ucl") -> tuple[str, str] | None:
         # An alias shared by two clubs ("spurs") is settled by the football one; the rare tie
         # between two football clubs goes to the club of a league, listed first.
         clubs = [f"{lg}:{key}" for lg, key in _ALIASES[m.group(1)]
-                 if (lg == "nations") == national and lg != "nba"]
+                 if (lg == "nations") == national and lg not in _BASKETBALL]
         if clubs and clubs[0] not in teams:
             teams.append(clubs[0])
     return (teams[0], teams[1]) if len(teams) >= 2 else None
