@@ -267,7 +267,7 @@ private fun EmptyHome(state: UiState, actions: Actions, onRefresh: () -> Unit) {
 
 private fun leagueCode(lg: League) = when (lg.key) {
     "nba" -> "NBA"; "epl" -> "PL"; "laliga" -> "LL"; "seriea" -> "SA"; "bundesliga" -> "BL"; "ligue1" -> "L1"
-    "eredivisie" -> "ED"; "ligaportugal" -> "LP"; "saudi" -> "SPL"
+    "eredivisie" -> "ED"; "ligaportugal" -> "LP"; "saudi" -> "SPL"; "superlig" -> "SL"
     "ucl" -> "UCL"; "uel" -> "UEL"; "uecl" -> "ECL"; "unl" -> "UNL"
     else -> lg.name.take(3).uppercase()
 }

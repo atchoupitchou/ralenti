@@ -68,6 +68,7 @@ private val DEFAULT_LEAGUES = listOf(
     League("eredivisie", "Eredivisie", "football", "#E4002B"),
     League("ligaportugal", "Liga Portugal", "football", "#0A2240"),
     League("saudi", "Saudi Pro League", "football", "#00843D"),
+    League("superlig", "Süper Lig", "football", "#E30A17"),
     League("ucl", "Champions League", "football", "#0A1F5C"),
     League("uel", "Europa League", "football", "#F26B1D"),
     League("uecl", "Conference League", "football", "#16A34A"),

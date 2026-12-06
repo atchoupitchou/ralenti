@@ -28,6 +28,10 @@ MATCH_WINDOW_DAYS = 10   # matches shown in the app
 CUP_WINDOW_DAYS = {"ucl": 21, "uel": 21, "uecl": 21, "unl": 35}
 STATS_WINDOW_DAYS = 35   # history used to rank sources (and the longest match window)
 SAME_MATCH_HOURS = 60    # versions of one game are published within this span
+# Football leagues: a pair meets twice a season, months apart, and some channels repost a
+# game days later (beIN Türkiye's "13. HAFTA MAÇ ÖZETİ"). Not the cups (two legs a week
+# apart) nor the NBA (the same two teams can meet two nights in a row).
+LEAGUE_SAME_MATCH_HOURS = 6 * 24
 
 
 def _classified_videos(db: sqlite3.Connection, since: int):
@@ -46,6 +50,10 @@ def _classified_videos(db: sqlite3.Connection, since: int):
             yield r, c
 
 
+_FOOTBALL_LEAGUES = {lg["key"] for lg in LEAGUES
+                     if lg["sport"] == "football" and lg["key"] not in CUP_WINDOW_DAYS}
+
+
 def group_matches(items) -> list[dict]:
     """items: (row, Classified) sorted by published -> list of match dicts."""
     open_matches: dict[tuple, dict] = {}
@@ -53,7 +61,8 @@ def group_matches(items) -> list[dict]:
     for r, c in items:
         key = (c.league, *sorted(c.teams))
         m = open_matches.get(key)
-        if m is None or r["published"] - m["date"] > SAME_MATCH_HOURS * 3600:
+        hours = LEAGUE_SAME_MATCH_HOURS if c.league in _FOOTBALL_LEAGUES else SAME_MATCH_HOURS
+        if m is None or r["published"] - m["date"] > hours * 3600:
             day = datetime.fromtimestamp(r["published"], timezone.utc).strftime("%Y%m%d")
             m = {
                 "id": f"{c.league}-{key[1]}-{key[2]}-{day}".lower().replace(":", "."),

@@ -132,3 +132,30 @@ def test_nations_league_rejects():
     assert c("ZIDANE déçu malgré la VICTOIRE, MBAPPÉ,... Les RÉACTIONS après la soirée de LIGUE des NATIONS", "beinfr") is None
     assert c("Spain vs England | Women's Nations League | Highlights", "daznfootball") is None
     assert c("USA vs Mexico | CONCACAF Nations League Highlights", "beinusa") is None
+
+
+@pytest.mark.parametrize("title,src,teams", [
+    ("Beşiktaş - Samsunspor - Highlights/Özet | Trendyol Süper Lig - 2026/27", "beintr", ("BJK", "SAM")),
+    ("Çaykur Rizespor - Kasımpaşa | 13. HAFTA MAÇ ÖZETİ | Trendyol Süper Lig - 2026/27", "beintr", ("RIZ", "KAS")),
+    ("İstanbul Başakşehir vs Fenerbahçe | EXTENDED HIGHLIGHTS | Turkish Süper Lig | 12/05/2026 | beIN",
+     "beinusa", ("IBB", "FEN")),
+    ("Gaziantep FK - Amed SF | 13. HAFTA MAÇ ÖZETİ | Trendyol Süper Lig - 2026/27", "beintr", ("GAZ", "AMD")),
+])
+def test_detects_super_lig(title, src, teams):
+    r = c(title, src, duration=480)
+    assert (r.league, r.teams) == ("superlig", teams)
+
+
+@pytest.mark.parametrize("title,src", [
+    ("Kayserispor - Bodrum FK | 17. Hafta Maç ÖZETİ | Trendyol 1. Lig - 2026/27", "beintr"),
+    ("ÖZET | Fenerbahçe Tarfin - Trabzonspor | Türkiye Sigorta Basketbol Süper Ligi", "beintr"),
+    ("Dusan Vlahovic'den Muhteşem Gol | Beşiktaş - Galatasaray | Trendyol Süper Lig", "beintr"),
+    ("Geçmişten Günümüze Beşiktaş - Samsunspor Maçlarının Golleri | Trendyol Süper Lig", "beintr"),
+])
+def test_super_lig_rejects(title, src):
+    assert c(title, src, duration=400) is None
+
+
+def test_promoted_ligue1_clubs():
+    r = c("Troyes vs Lyon | HIGHLIGHTS Ligue 1 | 12/06/2026 | beIN SPORTS USA", "beinusa", duration=680)
+    assert (r.league, r.teams) == ("ligue1", ("ESTAC", "OL"))

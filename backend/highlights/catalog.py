@@ -22,6 +22,7 @@ LEAGUES = [
     {"key": "eredivisie", "name": "Eredivisie", "sport": "football", "color": "#E4002B"},
     {"key": "ligaportugal", "name": "Liga Portugal", "sport": "football", "color": "#0A2240"},
     {"key": "saudi", "name": "Saudi Pro League", "sport": "football", "color": "#00843D"},
+    {"key": "superlig", "name": "Süper Lig", "sport": "football", "color": "#E30A17"},
     # The UEFA cups: detected from the competition named in the title (classify.CUPS).
     {"key": "ucl", "name": "Champions League", "sport": "football", "color": "#0A1F5C"},
     {"key": "uel", "name": "Europa League", "sport": "football", "color": "#F26B1D"},
@@ -51,7 +52,7 @@ SOURCES = [
     Source("skypl", "Sky Sports Premier League", "UCNAf1k0yIjyGu3k9BwAg3lg", "en", "GB", ("epl",)),
     Source("nbcsports", "NBC Sports", "UCqZQlzSHbVJrwrn5XvzrzcA", "en", "US", ("epl",)),
     Source("golazo", "CBS Sports Golazo", "UCET00YnetHT7tOpu12v8jxg", "en", "US", ("seriea",)),
-    Source("beinusa", "beIN SPORTS USA", "UC0YatYmg5JRYzXJPxIdRd8g", "en", "US", ("ligue1",)),
+    Source("beinusa", "beIN SPORTS USA", "UC0YatYmg5JRYzXJPxIdRd8g", "en", "US", ("ligue1", "superlig")),
     Source("espnfc", "ESPN FC", "UC6c1z7bA__85CIWZ_jpCK-Q", "en", "US", ("laliga", "bundesliga")),
     Source("daznfootball", "DAZN Football", "UCSZ21xyG8w_33KriMM69IxQ", "en", "INT",
            ("seriea", "bundesliga")),
@@ -90,7 +91,7 @@ SOURCES = [
     # --- Dutch -----------------------------------------------------------
     Source("espnnl", "ESPN NL", "UCXnPiEv1DoUCDAqDUXT9shQ", "nl", "NL", ("eredivisie",)),
     # --- Turkish ---------------------------------------------------------
-    Source("beintr", "beIN SPORTS Türkiye", "UCPe9vNjHF1kEExT5kHwc7aw", "tr", "TR", ("epl", "ligue1")),
+    Source("beintr", "beIN SPORTS Türkiye", "UCPe9vNjHF1kEExT5kHwc7aw", "tr", "TR", ("superlig", "epl", "ligue1")),
     Source("ssport", "S Sport", "UCpdSUUHlxMjO0c5824FGcsA", "tr", "TR", ("laliga", "nba")),
     # --- Arabic ----------------------------------------------------------
     Source("thmanyah", "Thmanyah Sports", "UCj-2hfXdYPPNcLqcBeW3y8g", "ar", "SA", ("saudi",)),

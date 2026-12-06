@@ -25,7 +25,8 @@ _W = "a-z0-9\u0621-\u064a"  # word characters, for whole-word matching
 
 
 def normalize(text: str) -> str:
-    text = unicodedata.normalize("NFKD", text)
+    # Turkish dotless ı has no decomposition: "Kasımpaşa" must read "kasimpasa".
+    text = unicodedata.normalize("NFKD", text.replace("ı", "i"))
     text = "".join(c for c in text if not unicodedata.combining(c)).lower()
     # Arabic letters are kept (Saudi league titles); tatweel and alef/ya/ta variants folded.
     text = text.replace("\u0640", "").translate(_AR_FOLD)
@@ -61,6 +62,7 @@ LEAGUE_KEYWORDS = {
     "eredivisie": ["eredivisie"],
     "ligaportugal": ["liga portugal", "liga nos", "liga betclic", "i liga", "primeira liga"],
     "saudi": ["saudi pro league", "roshn saudi league", "spl", "دوري روشن", "الدوري السعودي"],
+    "superlig": ["super lig", "superlig", "trendyol super lig", "turkish super lig"],
 }
 _LEAGUE_KW_RE = {lg: _phrase_re(kws) for lg, kws in LEAGUE_KEYWORDS.items()}
 
@@ -100,12 +102,15 @@ _REJECTS = [
     # hashtag spellings, as found in descriptions (#Ligue2BKT, #DFBPokal...)
     "ligue2", "ligue2bkt", "2bundesliga", "dfbpokal", "serieb", "laliga2", "laligahypermotion",
     "efl", "skybetchampionship", "carabaocup", "facup", "emiratesfacup", "coupedefrance",
-    "copadelrey", "coppaitalia", "ehf", "superlig",
+    "copadelrey", "coppaitalia", "ehf",
     # Portuguese, Turkish, Dutch, Arabic
     "taca", "taca de portugal", "taca da liga", "supertaca", "liga 2",
     "segunda liga", "liga portugal 2",
     "entrevista", "flash interview", "conferencia de imprensa", "antevisao", "analise",
-    "kupa", "turkiye kupasi", "basin toplantisi", "roportaj", "super lig",
+    "kupa", "turkiye kupasi", "basin toplantisi", "roportaj", "1 lig", "trendyol 1 lig",
+    "gecmisten gunumuze", "super ligi",  # "Basketbol Süper Ligi"
+    # one goal or one moment, not the game
+    "muhtesem gol", "harika gol", "klas gol", "iptal edilen", "koreografi", "tartismali",
     "euroleague", "eurocup", "basketball champions league", "liga acb", "basketbol",
     "maca dogru", "macin ardindan", "knvb beker", "beker", "eerste divisie", "keuken kampioen divisie", "persconferentie",
     "voorbeschouwing", "jong", "vrouwen",
