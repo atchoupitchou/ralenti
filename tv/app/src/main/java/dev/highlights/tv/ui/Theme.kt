@@ -1,6 +1,11 @@
 package dev.highlights.tv.ui
 
-import android.graphics.Typeface
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.tv.material3.Typography
+import dev.highlights.tv.R
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -44,29 +49,57 @@ import androidx.tv.material3.Text
 import androidx.tv.material3.darkColorScheme
 import dev.highlights.tv.data.League
 
-// YouTube's dark palette, with a broadcast-red accent.
-val Bg = Color(0xFF0F0F0F)
-val Panel = Color(0xFF1F1F1F)
-val PanelHi = Color(0xFF303030)
-val Muted = Color(0xFFAAAAAA)
-val Accent = Color(0xFFFF0033)
+// "Pelouse de nuit": a floodlit pitch at night, with a fluorescent green accent.
+val Bg = Color(0xFF0A1610)
+val Panel = Color(0xFF15221B)
+val PanelHi = Color(0xFF26362D)
+val Muted = Color(0xFFA7B3AC)
+val Accent = Color(0xFFB6F000)
+/** Text and icons on an Accent background: the green is light, so they are dark. */
+val OnAccent = Color(0xFF0A1610)
+/** Accent as text on white (focused controls): the fluorescent green is unreadable there. */
+val AccentInk = Color(0xFF3B6A00)
 val Ok = Color(0xFF2BA640)
 val Warn = Color(0xFFFF6B6B)
 
-/** Roboto Condensed, shipped with every Android: the scoreboard face. */
-val Condensed = FontFamily(Typeface.create("sans-serif-condensed", Typeface.BOLD))
+/** Big Shoulders Display: the wordmark and scoreboard face (team names, titles, chips). */
+val Condensed = FontFamily(
+    Font(R.font.big_shoulders_extrabold, FontWeight.Normal),
+    Font(R.font.big_shoulders_bold, FontWeight.Bold),
+    Font(R.font.big_shoulders_extrabold, FontWeight.ExtraBold),
+)
+
+/** Barlow: everything else. */
+val Body = FontFamily(
+    Font(R.font.barlow_regular, FontWeight.Normal),
+    Font(R.font.barlow_medium, FontWeight.Medium),
+    Font(R.font.barlow_semibold, FontWeight.SemiBold),
+    Font(R.font.barlow_bold, FontWeight.Bold),
+)
+
+private fun bodyTypography() = Typography().run {
+    fun TextStyle.b() = copy(fontFamily = Body)
+    Typography(
+        displayLarge = displayLarge.b(), displayMedium = displayMedium.b(), displaySmall = displaySmall.b(),
+        headlineLarge = headlineLarge.b(), headlineMedium = headlineMedium.b(), headlineSmall = headlineSmall.b(),
+        titleLarge = titleLarge.b(), titleMedium = titleMedium.b(), titleSmall = titleSmall.b(),
+        bodyLarge = bodyLarge.b(), bodyMedium = bodyMedium.b(), bodySmall = bodySmall.b(),
+        labelLarge = labelLarge.b(), labelMedium = labelMedium.b(), labelSmall = labelSmall.b(),
+    )
+}
 
 @Composable
 fun HighlightsTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = darkColorScheme(
             primary = Accent,
-            onPrimary = Color.White,
+            onPrimary = OnAccent,
             background = Bg,
             surface = Panel,
             onSurface = Color.White,
             surfaceVariant = Panel,
         ),
+        typography = bodyTypography(),
         content = content,
     )
 }
@@ -124,24 +157,15 @@ fun LeagueChip(league: League, modifier: Modifier = Modifier, size: Int = 11) {
     )
 }
 
-/** App mark: a play arrow leaving a slow-motion trail, and an italic scoreboard wordmark. */
+/** App mark: a basketball and a football slowing into a play triangle, and the wordmark. */
 @Composable
 fun Logo(size: Dp = 30.dp, wordmark: Boolean = true) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Canvas(Modifier.size(width = size * 1.25f, height = size)) {
-            val h = this.size.height
-            val w = h * 0.866f
-            val step = (this.size.width - w) / 2
-            listOf(0.22f, 0.5f, 1f).forEachIndexed { i, a ->
-                val x = i * step
-                val p = Path().apply {
-                    moveTo(x, 0f); lineTo(x + w, h / 2); lineTo(x, h); close()
-                }
-                drawPath(p, Accent.copy(alpha = a))
-            }
-        }
-        if (wordmark) Text("RALENTI", fontFamily = Condensed, fontStyle = FontStyle.Italic,
-            fontSize = (size.value * 0.8f).sp, letterSpacing = 1.sp, color = Color.White)
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(size * 0.35f)) {
+        // Without the wordmark (the collapsed rail) only the compact, square mark fits.
+        if (wordmark) Image(painterResource(R.drawable.ralenti_mark), null, Modifier.size(width = size * 8f / 3f, height = size))
+        else Image(painterResource(R.drawable.ralenti_icon), null, Modifier.size(size * 1.25f))
+        if (wordmark) Text("Ralenti", fontFamily = Condensed, fontWeight = FontWeight.ExtraBold,
+            fontSize = (size.value * 1.05f).sp, color = Color.White)
     }
 }
 
@@ -219,9 +243,9 @@ fun Chip(selected: Boolean, onClick: () -> Unit, label: String, modifier: Modifi
             focusedContainerColor = Color.White,
             focusedContentColor = Bg,
             selectedContainerColor = Accent,
-            selectedContentColor = Color.White,
+            selectedContentColor = OnAccent,
             focusedSelectedContainerColor = Color.White,
-            focusedSelectedContentColor = Accent,
+            focusedSelectedContentColor = AccentInk,
         ),
     ) { Text(if (selected && check) "✓  $label" else label, fontWeight = FontWeight.SemiBold) }
 }
@@ -233,9 +257,9 @@ fun buttonColors(primary: Boolean = false, translucent: Boolean = false) = andro
         translucent -> Color.Black.copy(alpha = 0.5f)
         else -> PanelHi
     },
-    contentColor = Color.White,
+    contentColor = if (primary) OnAccent else Color.White,
     focusedContainerColor = Color.White,
-    focusedContentColor = if (primary) Accent else Bg,
+    focusedContentColor = if (primary) AccentInk else Bg,
 )
 
 @Composable
@@ -299,8 +323,8 @@ fun OptionTile(
             if (selected) {
                 Box(Modifier.align(Alignment.TopEnd).padding(8.dp).size(24.dp).background(Accent, CircleShape),
                     contentAlignment = Alignment.Center) {
-                    if (badge == null) Icon(Icons.Default.Check, null, tint = Color.White, modifier = Modifier.size(16.dp))
-                    else Text(badge, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    if (badge == null) Icon(Icons.Default.Check, null, tint = OnAccent, modifier = Modifier.size(16.dp))
+                    else Text(badge, color = OnAccent, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }

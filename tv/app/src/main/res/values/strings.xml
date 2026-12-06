@@ -23,7 +23,11 @@
     <string name="settings">Settings</string>
     <string name="all_leagues">All leagues</string>
     <string name="best_channels">Best channels</string>
-    <string name="all_lengths">All lengths</string>
+    <!-- The length tabs on the home screen: short, the row is shared with the buttons -->
+    <string name="tab_all">All</string>
+    <string name="tab_short">Goals</string>
+    <string name="tab_extended">Highlights</string>
+    <string name="tab_condensed">Condensed</string>
     <string name="updating">updating…</string>
     <string name="offline">offline · saved games</string>
     <string name="not_in">Not available in %1$s</string>
@@ -50,6 +54,9 @@
     <string name="changes_apply">Changes apply right away</string>
     <string name="leagues">Leagues</string>
     <string name="leagues_h">Rows on the home screen, in the order you pick them</string>
+    <string name="order_title">Row order</string>
+    <string name="order_h">OK on a league to pick it up, ◀ ▶ to move it, OK to drop it.</string>
+    <string name="order_moving">◀ ▶ to move · OK to drop</string>
     <string name="fav_length">Favorite length</string>
     <string name="fav_length_h">Shown first when you open a game</string>
     <string name="fav_lang">Favorite language</string>

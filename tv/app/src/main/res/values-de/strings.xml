@@ -22,7 +22,11 @@
     <string name="settings">Einstellungen</string>
     <string name="all_leagues">Alle Ligen</string>
     <string name="best_channels">Beste Kanäle</string>
-    <string name="all_lengths">Alle Längen</string>
+    <!-- The length tabs on the home screen: short, the row is shared with the buttons -->
+    <string name="tab_all">Alle</string>
+    <string name="tab_short">Tore</string>
+    <string name="tab_extended">Highlights</string>
+    <string name="tab_condensed">Kompakt</string>
     <string name="updating">wird aktualisiert…</string>
     <string name="offline">offline · gespeicherte Spiele</string>
     <string name="not_in">Nicht verfügbar in %1$s</string>
@@ -49,6 +53,9 @@
     <string name="changes_apply">Änderungen gelten sofort</string>
     <string name="leagues">Ligen</string>
     <string name="leagues_h">Reihen auf dem Startbildschirm, in der Reihenfolge deiner Auswahl</string>
+    <string name="order_title">Reihenfolge der Reihen</string>
+    <string name="order_h">OK auf einer Liga, um sie aufzunehmen, ◀ ▶ zum Verschieben, OK zum Ablegen.</string>
+    <string name="order_moving">◀ ▶ verschieben · OK ablegen</string>
     <string name="fav_length">Bevorzugte Länge</string>
     <string name="fav_length_h">Wird zuerst gezeigt, wenn du ein Spiel öffnest</string>
     <string name="fav_lang">Bevorzugte Sprache</string>

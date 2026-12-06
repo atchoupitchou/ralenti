@@ -162,8 +162,8 @@ private fun OfferTile(o: VpnOffer, pick: Boolean, modifier: Modifier) {
                 Modifier.align(Alignment.TopEnd).padding(10.dp).background(Accent, RoundedCornerShape(50)).padding(horizontal = 8.dp, vertical = 3.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                Icon(Icons.Default.Star, null, tint = Color.White, modifier = Modifier.size(12.dp))
-                Text(stringResource(R.string.vpn_pick), color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                Icon(Icons.Default.Star, null, tint = OnAccent, modifier = Modifier.size(12.dp))
+                Text(stringResource(R.string.vpn_pick), color = OnAccent, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
             }
         }
     }

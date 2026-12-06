@@ -56,6 +56,17 @@ import dev.highlights.tv.Launcher
 import dev.highlights.tv.UiState
 import dev.highlights.tv.data.League
 import dev.highlights.tv.data.Prefs
+import dev.highlights.tv.data.moveLeague
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.runtime.key
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.tv.material3.Border
 import dev.highlights.tv.data.flag
 
 private val DEFAULT_LEAGUES = listOf(
@@ -124,6 +135,67 @@ private fun LeaguePicker(leagues: List<League>, selected: List<String>, first: F
                 }
             }
         }
+    }
+}
+
+/**
+ * The home rows in order, as chips. OK picks a league up, Left/Right move it, OK or Back drops it.
+ * No long press: TV remotes make it awkward, and OK-then-arrows is discoverable from the hint.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun LeagueOrder(leagues: List<League>, order: List<String>, onMove: (String, Int) -> Unit) {
+    val byKey = leagues.associateBy { it.key }
+    val shown = order.mapNotNull { byKey[it] }
+    var held by remember { mutableStateOf<String?>(null) }
+    val requesters = remember { mutableMapOf<String, FocusRequester>() }
+    BackHandler(enabled = held != null) { held = null }
+    // The moved chip is recomposed at its new place: keep the focus on it.
+    LaunchedEffect(order) { held?.let { k -> runCatching { requesters[k]?.requestFocus() } } }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            shown.forEachIndexed { i, lg ->
+                key(lg.key) {
+                    val isHeld = held == lg.key
+                    val shape = RoundedCornerShape(10.dp)
+                    Surface(
+                        onClick = { held = if (isHeld) null else lg.key },
+                        modifier = Modifier
+                            .focusRequester(requesters.getOrPut(lg.key) { FocusRequester() })
+                            .onPreviewKeyEvent { e ->
+                                if (!isHeld || e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                                when (e.key) {
+                                    Key.DirectionLeft -> { onMove(lg.key, -1); true }
+                                    Key.DirectionRight -> { onMove(lg.key, 1); true }
+                                    Key.DirectionUp, Key.DirectionDown -> true   // stay on the chip while moving
+                                    else -> false
+                                }
+                            },
+                        shape = ClickableSurfaceDefaults.shape(shape),
+                        colors = ClickableSurfaceDefaults.colors(
+                            containerColor = if (isHeld) Accent else Panel,
+                            contentColor = if (isHeld) OnAccent else Color.White,
+                            focusedContainerColor = if (isHeld) Accent else Color.White,
+                            focusedContentColor = if (isHeld) OnAccent else Bg,
+                        ),
+                        border = ClickableSurfaceDefaults.border(
+                            focusedBorder = Border(BorderStroke(3.dp, if (isHeld) Color.White else Color.Transparent), shape = shape),
+                        ),
+                        scale = ClickableSurfaceDefaults.scale(focusedScale = if (isHeld) 1.1f else 1.05f),
+                    ) {
+                        Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            if (isHeld) Text("◀", fontSize = 13.sp)
+                            Text("${i + 1}", fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                            Box(Modifier.size(10.dp).background(vivid(parseColor(lg.color)), CircleShape))
+                            Text(lg.name.uppercase(), fontFamily = Condensed, fontSize = 18.sp, maxLines = 1)
+                            if (isHeld) Text("▶", fontSize = 13.sp)
+                        }
+                    }
+                }
+            }
+        }
+        if (held != null) Text(stringResource(R.string.order_moving), color = Accent, fontSize = 14.sp)
     }
 }
 
@@ -304,6 +376,13 @@ fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: (
             Section(stringResource(R.string.leagues), stringResource(R.string.leagues_h)) {
                 LeaguePicker(leaguesOf(state), p.leagues, first, height = 80.dp) { key ->
                     update { it.copy(leagues = if (key in it.leagues) it.leagues - key else it.leagues + key) }
+                }
+            }
+        }
+        if (p.leagues.size > 1) item {
+            Section(stringResource(R.string.order_title), stringResource(R.string.order_h)) {
+                LeagueOrder(leaguesOf(state), p.leagues) { key, dir ->
+                    update { it.copy(leagues = moveLeague(it.leagues, leaguesOf(state).map { l -> l.key }.toSet(), key, dir)) }
                 }
             }
         }

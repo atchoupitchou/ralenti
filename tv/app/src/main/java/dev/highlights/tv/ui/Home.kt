@@ -351,10 +351,13 @@ private fun TopBar(state: UiState, actions: Actions, fmt: String?, counts: Map<S
         // more: the buttons on the right always stay on screen.
         Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()).padding(vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Chip(fmt == null, { onFormat(null) }, stringResource(R.string.all_lengths), top, check = false)
+            Chip(fmt == null, { onFormat(null) }, stringResource(R.string.tab_all), top, check = false)
             for (f in Ranking.FORMATS) {
                 val n = counts[f] ?: 0
-                Chip(fmt == f, { onFormat(f) }, "${LocalContext.current.fmtLabel(f)}  $n", top, check = false)
+                val label = stringResource(when (f) {
+                    "short" -> R.string.tab_short; "extended" -> R.string.tab_extended; else -> R.string.tab_condensed
+                })
+                Chip(fmt == f, { onFormat(f) }, "$label  $n", top, check = false)
             }
             Text(
                 when {

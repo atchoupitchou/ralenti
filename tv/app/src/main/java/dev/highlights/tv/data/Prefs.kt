@@ -62,3 +62,16 @@ val CUPS = listOf("ucl", "uel", "uecl", "unl")
 /** The TV's language when the feed has channels in it, else English. */
 fun deviceLanguage(): String = java.util.Locale.getDefault().language
     .takeIf { it in setOf("en", "fr", "es", "de", "it", "pt", "nl", "tr", "ar") } ?: "en"
+
+/**
+ * Moves [key] one place left ([dir] = -1) or right (+1) among the leagues the user can see
+ * ([visible]), keeping the position of keys the feed no longer lists. Unchanged at either end.
+ */
+fun moveLeague(order: List<String>, visible: Set<String>, key: String, dir: Int): List<String> {
+    val shown = order.filter { it in visible }
+    val i = shown.indexOf(key)
+    val j = i + dir
+    if (i < 0 || j !in shown.indices) return order
+    val other = shown[j]
+    return order.map { when (it) { key -> other; other -> key; else -> it } }
+}

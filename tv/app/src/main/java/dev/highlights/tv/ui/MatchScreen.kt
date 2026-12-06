@@ -111,7 +111,7 @@ fun MatchScreen(m: Match, fmt: String?, state: UiState, actions: Actions) {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                 Text("${flag(src?.country ?: "")}  ${src?.name ?: v.src}",
                                     fontWeight = FontWeight.SemiBold, fontSize = 18.sp, color = Color.White)
-                                if (i == 0) Pill(stringResource(R.string.best_for_you), bg = Accent, icon = Icons.Default.Star, size = 12)
+                                if (i == 0) Pill(stringResource(R.string.best_for_you), bg = Accent, fg = OnAccent, icon = Icons.Default.Star, size = 12)
                                 if (src?.official == true) Pill(stringResource(R.string.official), bg = Color.White.copy(alpha = 0.12f), size = 12)
                             }
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
