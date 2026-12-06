@@ -21,8 +21,9 @@ of the published feed). **Licence:** MIT.
 ## Hosting
 
 `.github/workflows/feed.yml` runs the crawler every 15 minutes on GitHub Actions and
-publishes `feed.json`, the install page and the latest `ralenti.apk` on GitHub
-Pages. No server to run; the feed is a static file on a CDN, so the number of users
+publishes `feed.json`, the install page, `version.json` and the latest `ralenti.apk` at
+https://ralenti.app (GitHub Pages; the domain is at Cloudflare, DNS only / grey cloud).
+No server to run; the feed is a static file on a CDN, so the number of users
 doesn't matter, and the YouTube quota doesn't depend on it either.
 
 Setup, once, on a public repository:

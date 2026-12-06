@@ -31,7 +31,9 @@ class PrefsStore(context: Context) {
             spoilerFree = sp.getBoolean("spoilerFree", d.spoilerFree),
             player = sp.getString("player", d.player)!!,
             vpnPackage = sp.getString("vpnPackage", null),
-            feedUrl = sp.getString("feedUrl", d.feedUrl)!!,
+            // The feed's first home, saved by earlier versions: now the app's own domain.
+            feedUrl = sp.getString("feedUrl", d.feedUrl)!!
+                .let { if (it == "https://atchoupitchou.github.io/ralenti/feed.json") d.feedUrl else it },
         )
     }
 
