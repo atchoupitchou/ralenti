@@ -70,6 +70,18 @@ jobs:
           cp docs/install/index.html site/
           # The latest released APK, served next to the install guide (short URL for the TV).
           gh release download --repo "${{ github.repository }}" --pattern ralenti.apk --dir site || true
+          # What the app checks to offer the update itself (the APK's hash catches a cut download).
+          if [ -f site/ralenti.apk ]; then
+            gh release view --repo "${{ github.repository }}" --json tagName,body > release.json
+            python3 - <<'PY'
+          import hashlib, json, os
+          r = json.load(open("release.json"))
+          apk = open("site/ralenti.apk", "rb").read()
+          json.dump({"version": r["tagName"].lstrip("v"), "notes": r["body"], "apk": "ralenti.apk",
+                     "size": len(apk), "sha256": hashlib.sha256(apk).hexdigest()},
+                    open("site/version.json", "w"), ensure_ascii=False)
+          PY
+          fi
         env:
           GH_TOKEN: ${{ github.token }}
 

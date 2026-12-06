@@ -165,4 +165,19 @@
         <item quantity="other">+%1$d versioni</item>
     </plurals>
     <string name="player_other_version">Non disponibile qui: un\'altra versione</string>
+    <string name="update_short">Aggiorna</string>
+    <string name="update_title">Ralenti %1$s è disponibile</string>
+    <string name="update_current">Hai la versione %1$s. Le impostazioni restano.</string>
+    <string name="update_downloading">Download… %1$d %%</string>
+    <string name="update_confirm">Conferma con Aggiorna nella schermata di Android. Ralenti si chiude durante l’installazione: riaprilo dopo.</string>
+    <string name="update_failed">Aggiornamento non riuscito: %1$s</string>
+    <string name="update_permission">La prima volta Android chiede di consentire a Ralenti di installare app: attiva l’interruttore, poi torna con Indietro. L’aggiornamento prosegue da solo.</string>
+    <string name="update_retry">Riprova</string>
+    <string name="update_install">Installa ora</string>
+    <string name="update_later">Più tardi</string>
+    <string name="version">Versione</string>
+    <string name="version_h">Ralenti %1$s</string>
+    <string name="update_check">Cerca aggiornamenti</string>
+    <string name="update_checking">Ricerca…</string>
+    <string name="update_none">Hai l’ultima versione.</string>
 </resources>

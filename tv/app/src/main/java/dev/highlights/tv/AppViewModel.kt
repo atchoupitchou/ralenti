@@ -9,6 +9,9 @@ import dev.highlights.tv.data.FeedRepository
 import dev.highlights.tv.data.Geo
 import dev.highlights.tv.data.Prefs
 import dev.highlights.tv.data.PrefsStore
+import dev.highlights.tv.data.UpdateEvents
+import dev.highlights.tv.data.UpdateInfo
+import dev.highlights.tv.data.Updater
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -24,7 +27,18 @@ data class UiState(
     val vpnOn: Boolean = false,      // checked with the country, each time the app comes back
     val refreshing: Boolean = false,
     val error: String? = null,
+    val update: UpdateInfo? = null,  // a newer release
+    val updating: UpdatePhase = UpdatePhase.Idle,
 )
+
+sealed interface UpdatePhase {
+    data object Idle : UpdatePhase
+    data object Checking : UpdatePhase
+    data object UpToDate : UpdatePhase
+    data class Downloading(val progress: Float) : UpdatePhase
+    data object Installing : UpdatePhase       // Android's install screen is up
+    data class Failed(val message: String) : UpdatePhase
+}
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val prefsStore = PrefsStore(app)
@@ -41,8 +55,18 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private var refreshJob: Job? = null
     private var countryJob: Job? = null
     private var lastRefresh = 0L
+    private var lastUpdateCheck = 0L
+    private var updateJob: Job? = null
+    private var resumeInstall = false  // sent to the "unknown apps" switch: install again on return
 
     init {
+        viewModelScope.launch {
+            UpdateEvents.error.collect { msg ->
+                if (msg == null) return@collect
+                UpdateEvents.error.value = null
+                _state.update { it.copy(updating = if (msg.isEmpty()) UpdatePhase.Idle else UpdatePhase.Failed(msg)) }
+            }
+        }
         viewModelScope.launch {
             repo.loadCached()?.let { f -> _state.update { if (it.feed == null) it.copy(feed = f) else it } }
         }
@@ -52,6 +76,49 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun onStart() {
         detectCountry()
         if (System.currentTimeMillis() - lastRefresh > 30_000) refresh()
+        // Back from Android's install screen without installing (Back, or the permission switch).
+        if (_state.value.updating == UpdatePhase.Installing) _state.update { it.copy(updating = UpdatePhase.Idle) }
+        // Back from the "unknown apps" switch, now on: Android dropped that install (its "Settings"
+        // button cancels it), so start it again without a second press.
+        if (resumeInstall && Updater.allowed(getApplication()) && updateJob?.isActive != true) {
+            resumeInstall = false
+            installUpdate()
+        }
+        if (System.currentTimeMillis() - lastUpdateCheck > 6 * 3600_000L) checkUpdate()
+    }
+
+    /** [manual]: from Settings, which then says "up to date". */
+    fun checkUpdate(manual: Boolean = false) {
+        if (updateJob?.isActive == true) return
+        lastUpdateCheck = System.currentTimeMillis()
+        updateJob = viewModelScope.launch {
+            if (manual) _state.update { it.copy(updating = UpdatePhase.Checking) }
+            val info = Updater.check(client, _state.value.prefs.feedUrl)
+            _state.update {
+                it.copy(update = info ?: it.update,
+                        updating = if (manual && info == null && it.update == null) UpdatePhase.UpToDate
+                                   else if (manual) UpdatePhase.Idle else it.updating)
+            }
+        }
+    }
+
+    fun installUpdate() {
+        val info = _state.value.update ?: return
+        if (updateJob?.isActive == true) return
+        updateJob = viewModelScope.launch {
+            _state.update { it.copy(updating = UpdatePhase.Downloading(0f)) }
+            val app = getApplication<Application>()
+            resumeInstall = !Updater.allowed(app)
+            runCatching {
+                val apk = Updater.download(app, client, info) { p ->
+                    _state.update { it.copy(updating = UpdatePhase.Downloading(p)) }
+                }
+                Updater.install(app, apk)
+            }.fold(
+                onSuccess = { _state.update { it.copy(updating = UpdatePhase.Installing) } },
+                onFailure = { e -> _state.update { it.copy(updating = UpdatePhase.Failed(e.message ?: e.javaClass.simpleName)) } },
+            )
+        }
     }
 
     fun refresh() {

@@ -1,5 +1,7 @@
 package dev.highlights.tv.ui
 
+import dev.highlights.tv.UpdatePhase
+import dev.highlights.tv.BuildConfig
 import androidx.activity.compose.BackHandler
 import dev.highlights.tv.R
 import androidx.compose.ui.res.stringResource
@@ -38,6 +40,7 @@ import androidx.tv.material3.Surface
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -93,7 +96,7 @@ private fun languagesOf(state: UiState) = state.feed?.languages?.toList() ?: DEF
 /** Rows on the home screen follow the order of selection, so the badge shows that number. */
 @Composable
 private fun LeaguePicker(leagues: List<League>, selected: List<String>, first: FocusRequester?,
-                         height: Dp = 68.dp, onToggle: (String) -> Unit) {
+                         height: Dp = 68.dp, below: FocusRequester? = null, onToggle: (String) -> Unit) {
     // Low tiles, emoji beside the name: nine leagues, the three cups and the buttons fit on one TV screen.
     Column(verticalArrangement = Arrangement.spacedBy(if (height < 56.dp) 8.dp else if (height < 68.dp) 10.dp else 12.dp)) {
         leagues.chunked(3).forEachIndexed { row, chunk ->
@@ -103,7 +106,10 @@ private fun LeaguePicker(leagues: List<League>, selected: List<String>, first: F
                     OptionTile(
                         selected = index >= 0,
                         onClick = { onToggle(lg.key) },
-                        modifier = if (row == 0 && i == 0 && first != null) Modifier.focusRequester(first) else Modifier,
+                        modifier = (if (row == 0 && i == 0 && first != null) Modifier.focusRequester(first) else Modifier)
+                            // Nothing under this tile (last row, or the short row above it): Down goes to the buttons.
+                            .then(if (below != null && row * 3 + i + 3 >= leagues.size)
+                                Modifier.focusProperties { down = below } else Modifier),
                         height = height,
                         tint = parseColor(lg.color),
                         badge = (index + 1).toString(),
@@ -121,13 +127,15 @@ private fun LeaguePicker(leagues: List<League>, selected: List<String>, first: F
 }
 
 @Composable
-private fun FormatPicker(selected: String, first: FocusRequester?, height: Dp = 140.dp, onPick: (String) -> Unit) {
+private fun FormatPicker(selected: String, first: FocusRequester?, height: Dp = 140.dp, below: FocusRequester? = null,
+                         onPick: (String) -> Unit) {
     Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         FORMATS.forEachIndexed { i, f ->
             OptionTile(
                 selected = f.key == selected,
                 onClick = { onPick(f.key) },
-                modifier = if (i == 0 && first != null) Modifier.focusRequester(first) else Modifier,
+                modifier = (if (i == 0 && first != null) Modifier.focusRequester(first) else Modifier)
+                    .then(if (below != null) Modifier.focusProperties { down = below } else Modifier),
                 width = 260.dp, height = height,
             ) {
                 Text(LocalContext.current.fmtLabel(f.key).uppercase(), fontFamily = Condensed, fontSize = 24.sp, color = Color.White)
@@ -144,7 +152,7 @@ private fun FormatPicker(selected: String, first: FocusRequester?, height: Dp = 
 
 @Composable
 private fun LanguagePicker(languages: List<Pair<String, String>>, selected: String, first: FocusRequester?,
-                           onPick: (String) -> Unit) {
+                           below: FocusRequester? = null, onPick: (String) -> Unit) {
     // Five per row: nine languages no longer run off the screen.
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         languages.chunked(5).forEachIndexed { row, chunk ->
@@ -153,7 +161,9 @@ private fun LanguagePicker(languages: List<Pair<String, String>>, selected: Stri
                     OptionTile(
                         selected = code == selected,
                         onClick = { onPick(code) },
-                        modifier = if (row == 0 && i == 0 && first != null) Modifier.focusRequester(first) else Modifier,
+                        modifier = (if (row == 0 && i == 0 && first != null) Modifier.focusRequester(first) else Modifier)
+                            .then(if (below != null && row * 5 + i + 5 >= languages.size)
+                                Modifier.focusProperties { down = below } else Modifier),
                         width = 150.dp, height = 84.dp,
                     ) {
                         Text(LANG_FLAGS[code]?.let { flag(it) } ?: "🌐", fontSize = 24.sp)
@@ -222,6 +232,7 @@ fun OnboardingScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone:
     var step by rememberSaveable { mutableIntStateOf(0) }
     if (intro) return IntroScreen(onStart = { intro = false })
     val first = remember { FocusRequester() }
+    val next = remember { FocusRequester() }
     LaunchedEffect(step) { runCatching { first.requestFocus() } }
     BackHandler { if (step > 0) step-- else intro = true }
 
@@ -241,11 +252,11 @@ fun OnboardingScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone:
         Text(stringResource(STEPS[step].hint), color = Muted, fontSize = 16.sp)
         Spacer(Modifier.height(if (step == 0) 4.dp else 16.dp))
         when (step) {
-            0 -> LeaguePicker(leaguesOf(state), p.leagues, first, height = 46.dp) { key ->
+            0 -> LeaguePicker(leaguesOf(state), p.leagues, first, height = 46.dp, below = next) { key ->
                 update { it.copy(leagues = if (key in it.leagues) it.leagues - key else it.leagues + key) }
             }
-            1 -> FormatPicker(p.format, first) { f -> update { it.copy(format = f) } }
-            else -> LanguagePicker(languagesOf(state), p.language, first) { l -> update { it.copy(language = l) } }
+            1 -> FormatPicker(p.format, first, below = next) { f -> update { it.copy(format = f) } }
+            else -> LanguagePicker(languagesOf(state), p.language, first, below = next) { l -> update { it.copy(language = l) } }
         }
         Spacer(Modifier.weight(1f))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -255,6 +266,7 @@ fun OnboardingScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone:
                 onClick = { if (last) onDone() else step++ },
                 enabled = step != 0 || p.leagues.isNotEmpty(),
                 colors = buttonColors(primary = true),
+                modifier = Modifier.focusRequester(next),
             ) { Text(stringResource(if (last) R.string.start_watching else R.string.next), fontWeight = FontWeight.Bold) }
             if (step == 0 && p.leagues.isEmpty()) Text(stringResource(R.string.pick_one_league), color = Muted, fontSize = 14.sp)
         }
@@ -265,7 +277,8 @@ fun OnboardingScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone:
 
 /** Every change applies at once; Back or Done returns home. */
 @Composable
-fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: () -> Unit) {
+fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: () -> Unit,
+                   onCheckUpdate: () -> Unit = {}, onOpenUpdate: () -> Unit = {}) {
     val ctx = LocalContext.current
     val p = state.prefs
     val vpnApps = remember { Launcher.vpnApps(ctx) }
@@ -366,6 +379,23 @@ fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: (
                         )
                     }
                     Button(onClick = { update { it.copy(feedUrl = url.trim()) }; editing = false }, colors = buttonColors()) { Text(stringResource(R.string.save)) }
+                }
+            }
+        }
+        item {
+            val u = state.update
+            Section(stringResource(R.string.version), stringResource(R.string.version_h, BuildConfig.VERSION_NAME)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    // One button that changes, so it keeps the focus when an update is found.
+                    Button(onClick = if (u != null) onOpenUpdate else onCheckUpdate, colors = buttonColors(primary = u != null)) {
+                        Text(if (u != null) stringResource(R.string.update_title, u.version) else stringResource(R.string.update_check),
+                            fontWeight = if (u != null) FontWeight.Bold else null)
+                    }
+                    when (state.updating) {
+                        UpdatePhase.Checking -> Text(stringResource(R.string.update_checking), color = Muted, fontSize = 14.sp)
+                        UpdatePhase.UpToDate -> Text(stringResource(R.string.update_none), color = Muted, fontSize = 14.sp)
+                        else -> Unit
+                    }
                 }
             }
         }

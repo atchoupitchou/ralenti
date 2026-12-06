@@ -165,4 +165,19 @@
         <item quantity="other">+%1$d versions</item>
     </plurals>
     <string name="player_other_version">Indisponible ici : une autre version</string>
+    <string name="update_short">Mise à jour</string>
+    <string name="update_title">Ralenti %1$s est disponible</string>
+    <string name="update_current">Tu as la version %1$s. Tes réglages sont conservés.</string>
+    <string name="update_downloading">Téléchargement… %1$d %%</string>
+    <string name="update_confirm">Confirme avec Mettre à jour sur l’écran d’Android. Ralenti se ferme pendant l’installation : rouvre-le ensuite.</string>
+    <string name="update_failed">Mise à jour impossible : %1$s</string>
+    <string name="update_permission">La première fois, Android demande d’autoriser Ralenti à installer des applis : active l’interrupteur, puis reviens avec Retour. La mise à jour continue toute seule.</string>
+    <string name="update_retry">Réessayer</string>
+    <string name="update_install">Installer maintenant</string>
+    <string name="update_later">Plus tard</string>
+    <string name="version">Version</string>
+    <string name="version_h">Ralenti %1$s</string>
+    <string name="update_check">Rechercher une mise à jour</string>
+    <string name="update_checking">Recherche…</string>
+    <string name="update_none">Tu as la dernière version.</string>
 </resources>

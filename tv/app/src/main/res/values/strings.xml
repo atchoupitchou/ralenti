@@ -166,4 +166,19 @@
         <item quantity="other">+%1$d versions</item>
     </plurals>
     <string name="player_other_version">Not available here: another version</string>
+    <string name="update_short">Update</string>
+    <string name="update_title">Ralenti %1$s is available</string>
+    <string name="update_current">You have version %1$s. Your settings are kept.</string>
+    <string name="update_downloading">Downloading… %1$d %%</string>
+    <string name="update_confirm">Confirm with Update on Android’s screen. Ralenti closes while it installs: open it again afterwards.</string>
+    <string name="update_failed">Couldn’t update: %1$s</string>
+    <string name="update_permission">The first time, Android asks to allow Ralenti to install apps: turn the switch on, then come back with Back. The update goes on by itself.</string>
+    <string name="update_retry">Try again</string>
+    <string name="update_install">Install now</string>
+    <string name="update_later">Later</string>
+    <string name="version">Version</string>
+    <string name="version_h">Ralenti %1$s</string>
+    <string name="update_check">Check for updates</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_none">You have the latest version.</string>
 </resources>

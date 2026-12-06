@@ -2,6 +2,8 @@
 
 package dev.highlights.tv.ui
 
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.ui.graphics.vector.PathParser
 
 import androidx.compose.ui.graphics.SolidColor
@@ -345,19 +347,27 @@ private fun TopBar(state: UiState, actions: Actions, fmt: String?, counts: Map<S
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         // Nothing above this row: Up stays put instead of jumping into the rail.
         val top = Modifier.focusProperties { up = FocusRequester.Cancel }
-        Chip(fmt == null, { onFormat(null) }, stringResource(R.string.all_lengths), top, check = false)
-        for (f in Ranking.FORMATS) {
-            val n = counts[f] ?: 0
-            Chip(fmt == f, { onFormat(f) }, "${LocalContext.current.fmtLabel(f)}  $n", top, check = false)
+        // The tabs take what the buttons leave, and scroll if a language or an extra button needs
+        // more: the buttons on the right always stay on screen.
+        Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()).padding(vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Chip(fmt == null, { onFormat(null) }, stringResource(R.string.all_lengths), top, check = false)
+            for (f in Ranking.FORMATS) {
+                val n = counts[f] ?: 0
+                Chip(fmt == f, { onFormat(f) }, "${LocalContext.current.fmtLabel(f)}  $n", top, check = false)
+            }
+            Text(
+                when {
+                    state.refreshing -> stringResource(R.string.updating)
+                    state.error != null -> stringResource(R.string.offline)
+                    else -> ""
+                },
+                color = Muted, fontSize = 13.sp, maxLines = 1,
+            )
         }
-        Text(
-            when {
-                state.refreshing -> "  " + stringResource(R.string.updating)
-                state.error != null -> "  " + stringResource(R.string.offline)
-                else -> ""
-            },
-            color = Muted, fontSize = 13.sp, modifier = Modifier.weight(1f), maxLines = 1,
-        )
+        // A new version: one press to install it, no Downloader. Red, icon only: the row has no room left.
+        if (state.update != null) TopButton(Icons.Default.Refresh, stringResource(R.string.update_short), actions.openUpdate,
+            top, compact = true, highlight = true)
         TopButton(Icons.Default.Place, state.country?.let { "${flag(it)} $it · VPN" } ?: "VPN", actions.openVpnGuide, top)
         // Icons only, so the length tabs keep their room; the name shows while the button has focus.
         TopButton(Icons.Default.Star, stringResource(R.string.best_channels), actions.openSources, top, compact = true)
@@ -368,13 +378,13 @@ private fun TopBar(state: UiState, actions: Actions, fmt: String?, counts: Map<S
 
 @Composable
 private fun TopButton(icon: ImageVector, label: String, onClick: () -> Unit, modifier: Modifier = Modifier,
-                      compact: Boolean = false) {
+                      compact: Boolean = false, highlight: Boolean = false) {
     var focused by remember { mutableStateOf(false) }
     Box {
         Button(
             onClick = onClick,
             modifier = modifier.onFocusChanged { focused = it.isFocused },
-            colors = buttonColors(translucent = true),
+            colors = buttonColors(primary = highlight, translucent = !highlight),
             scale = ButtonDefaults.scale(focusedScale = 1.06f),
             contentPadding = PaddingValues(horizontal = if (compact) 10.dp else 14.dp, vertical = 6.dp),
         ) {
