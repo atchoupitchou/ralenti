@@ -22,6 +22,10 @@ LEAGUES = [
     {"key": "eredivisie", "name": "Eredivisie", "sport": "football", "color": "#E4002B"},
     {"key": "ligaportugal", "name": "Liga Portugal", "sport": "football", "color": "#0A2240"},
     {"key": "saudi", "name": "Saudi Pro League", "sport": "football", "color": "#00843D"},
+    # The UEFA cups: detected from the competition named in the title (classify.CUPS).
+    {"key": "ucl", "name": "Champions League", "sport": "football", "color": "#0A1F5C"},
+    {"key": "uel", "name": "Europa League", "sport": "football", "color": "#F26B1D"},
+    {"key": "uecl", "name": "Conference League", "sport": "football", "color": "#16A34A"},
 ]
 LEAGUE_KEYS = [lg["key"] for lg in LEAGUES]
 

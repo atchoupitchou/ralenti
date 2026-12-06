@@ -74,13 +74,18 @@ fun PlayerScreen(
     match: Match,
     video: Video,
     source: SourceInfo?,
+    /** The highlight that follows, shown at the end with a countdown; null: back to the list. */
+    next: Triple<Match, Video, SourceInfo?>?,
     onPlaying: () -> Unit,
     onFailed: () -> Unit,
+    onNext: () -> Unit,
     onClose: () -> Unit,
 ) {
     val failed by rememberUpdatedState(onFailed)
     val playingCb by rememberUpdatedState(onPlaying)
     val closeCb by rememberUpdatedState(onClose)
+    val nextCb by rememberUpdatedState(onNext)
+    val hasNext by rememberUpdatedState(next != null)
 
     var ready by remember { mutableStateOf(false) }
     var started by remember { mutableStateOf(false) }    // first frame shown: our cover goes away
@@ -90,6 +95,7 @@ fun PlayerScreen(
     var lastKey by remember { mutableLongStateOf(SystemClock.uptimeMillis()) }
     var lastToggle by remember { mutableLongStateOf(0L) }
     var done by remember { mutableStateOf(false) }       // failed or closed: ignore late events
+    var ended by remember { mutableStateOf(false) }      // "up next" card showing
 
     val ctx = LocalContext.current
     val main = remember { Handler(Looper.getMainLooper()) }
@@ -119,7 +125,8 @@ fun PlayerScreen(
                 when (s) {
                     1 -> { playing = true; if (!started) { started = true; playingCb() } }
                     2 -> playing = false
-                    0 -> { done = true; closeCb() }          // the end: back to the list
+                    // The end: the next highlight after a countdown, or back to the list.
+                    0 -> { done = true; if (hasNext) { ended = true; js("p.stopVideo()") } else closeCb() }
                 }
             }
             @JavascriptInterface fun time(p: Double, d: Double) = main.post { pos = p; if (d > 0) dur = d }
@@ -171,6 +178,20 @@ fun PlayerScreen(
                 if (e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                 val code = e.nativeKeyEvent.keyCode
                 lastKey = SystemClock.uptimeMillis()
+                if (code == KeyEvent.KEYCODE_MEDIA_NEXT) {
+                    if (next != null) { done = true; onNext() }
+                    return@onPreviewKeyEvent true
+                }
+                if (ended) return@onPreviewKeyEvent when (code) {
+                    KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER,
+                    KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, KeyEvent.KEYCODE_MEDIA_PLAY -> {
+                        // The OK that just paused the last seconds may repeat: not a "play now" yet.
+                        if (lastKey - lastToggle > 400) onNext()
+                        true
+                    }
+                    KeyEvent.KEYCODE_BACK -> false
+                    else -> true
+                }
                 when (code) {
                     KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER,
                     KeyEvent.KEYCODE_SPACE, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE -> {
@@ -203,12 +224,42 @@ fun PlayerScreen(
             }
         }
 
-        AnimatedVisibility(started && (showControls || !playing), enter = fadeIn(), exit = fadeOut(),
+        // Covers YouTube's end screen (suggestions, sometimes spoilers) with what comes next.
+        if (ended && next != null) UpNext(next, onGo = { nextCb() })
+
+        AnimatedVisibility(!ended && started && (showControls || !playing), enter = fadeIn(), exit = fadeOut(),
             modifier = Modifier.align(Alignment.BottomCenter)) {
             Controls(match, source, playing, pos, dur)
         }
     }
 }
+
+@Composable
+private fun UpNext(next: Triple<Match, Video, SourceInfo?>, onGo: () -> Unit) {
+    val (m, v, src) = next
+    var left by remember { mutableStateOf(UP_NEXT_SECONDS) }
+    LaunchedEffect(Unit) {
+        while (left > 0) { delay(1_000); left-- }
+        onGo()
+    }
+    Box(Modifier.fillMaxSize().background(Bg), contentAlignment = Alignment.Center) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(stringResource(R.string.up_next).uppercase(), fontSize = 15.sp, color = Accent, letterSpacing = 2.sp)
+            Text("${m.home} – ${m.away}", fontFamily = Condensed, fontSize = 40.sp, color = Color.White,
+                maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(listOfNotNull(src?.let { it.short ?: it.name }, formatDuration(v.dur).ifEmpty { null }).joinToString(" · "),
+                fontSize = 16.sp, color = Muted)
+            Box(Modifier.padding(top = 18.dp).size(width = 320.dp, height = 5.dp).clip(RoundedCornerShape(3.dp))
+                .background(Color.White.copy(alpha = 0.2f))) {
+                Box(Modifier.fillMaxWidth((UP_NEXT_SECONDS - left).toFloat() / UP_NEXT_SECONDS).height(5.dp).background(Accent))
+            }
+            Text(stringResource(R.string.up_next_in, left), fontSize = 16.sp, color = Color.White)
+            Text(stringResource(R.string.up_next_keys), fontSize = 14.sp, color = Muted)
+        }
+    }
+}
+
+private const val UP_NEXT_SECONDS = 6
 
 @Composable
 private fun Controls(match: Match, source: SourceInfo?, playing: Boolean, pos: Double, dur: Double) {
@@ -248,7 +299,15 @@ private fun playerHtml(id: String) = """
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 var p;
-function seek(d){ if(p&&p.getCurrentTime) p.seekTo(Math.max(0,p.getCurrentTime()+d),true); }
+// Repeated presses add up: while a seek loads, getCurrentTime() still gives the old position.
+var tgt=null,tt;
+function seek(d){
+  if(!p||!p.getCurrentTime) return;
+  var end=(p.getDuration()||1e9)-1;
+  tgt=Math.max(0,Math.min(end,(tgt!==null?tgt:p.getCurrentTime())+d));
+  p.seekTo(tgt,true);
+  clearTimeout(tt); tt=setTimeout(function(){tgt=null;},1500);
+}
 function onYouTubeIframeAPIReady(){
   p=new YT.Player('p',{videoId:'$id',
     playerVars:{autoplay:1,controls:0,disablekb:1,fs:0,rel:0,iv_load_policy:3,playsinline:1},

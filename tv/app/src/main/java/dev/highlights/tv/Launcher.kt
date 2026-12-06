@@ -77,6 +77,13 @@ object Launcher {
         "com.vyprvpn.app",
     )
 
+    /** True while the TV's traffic goes through a VPN, whichever app (or router profile) runs it. */
+    fun vpnConnected(ctx: Context): Boolean = runCatching {
+        val cm = ctx.getSystemService(android.net.ConnectivityManager::class.java)
+        cm.getNetworkCapabilities(cm.activeNetwork)
+            ?.hasTransport(android.net.NetworkCapabilities.TRANSPORT_VPN) == true
+    }.getOrDefault(false)
+
     /** Installed VPN apps that can be opened from the TV launcher. */
     fun vpnApps(ctx: Context): List<App> {
         val pm = ctx.packageManager

@@ -73,7 +73,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Border
@@ -171,9 +173,16 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
     val focus = remember { FocusRequester() }
     // Focus moves to the games on arrival and after picking a league, not when a length tab changes.
     var focusTick by remember { mutableIntStateOf(0) }
+    val column = rememberLazyListState()
     LaunchedEffect(focusTick) {
         withFrameNanos { }  // let the new rows lay out first
-        runCatching { focus.requestFocus() }
+        // The game may sit in a row below the screen (after a chain of highlights): bring it in first.
+        val row = shelves.filter { it.items.isNotEmpty() || leagueKey == null }.indexOfFirst { it.key == target?.first }
+        if (row >= 0 && column.layoutInfo.visibleItemsInfo.none { it.index == row }) column.scrollToItem(row)
+        repeat(5) {
+            withFrameNanos { }
+            if (runCatching { focus.requestFocus() }.isSuccess) return@LaunchedEffect
+        }
     }
 
     // The banner describes whichever card has focus.
@@ -211,7 +220,7 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
             }
             CompositionLocalProvider(LocalBringIntoViewSpec provides pivot) { LazyColumn(
                 Modifier.weight(1f),
-                state = rememberLazyListState(),
+                state = column,
                 contentPadding = PaddingValues(top = 4.dp, bottom = 400.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
@@ -223,7 +232,7 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
             } }
         }
         if (railOpen) Box(Modifier.fillMaxSize().background(Bg.copy(alpha = 0.6f)))  // dims the games behind
-        Rail(followed, leagueKey, railOpen, { railOpen = it }, actions, Modifier.align(Alignment.TopStart)) { key ->
+        Rail(followed, leagueKey, railOpen, { railOpen = it }, Modifier.align(Alignment.TopStart)) { key ->
             leagueKey = key
             heroId = null
             focusTick++
@@ -257,16 +266,18 @@ private fun EmptyHome(state: UiState, actions: Actions, onRefresh: () -> Unit) {
 private fun leagueCode(lg: League) = when (lg.key) {
     "nba" -> "NBA"; "epl" -> "PL"; "laliga" -> "LL"; "seriea" -> "SA"; "bundesliga" -> "BL"; "ligue1" -> "L1"
     "eredivisie" -> "ED"; "ligaportugal" -> "LP"; "saudi" -> "SPL"
+    "ucl" -> "UCL"; "uel" -> "UEL"; "uecl" -> "ECL"
     else -> lg.name.take(3).uppercase()
 }
 
 /**
  * YouTube-TV-style side rail: icons only, it widens to show names while it has focus.
+ * Leagues only: settings and the other pages are buttons at the top right.
  * Entering it lands on the league being shown. OK picks a league and goes back to the games.
  */
 @Composable
 private fun Rail(leagues: List<League>, selected: String?, expanded: Boolean, onExpanded: (Boolean) -> Unit,
-                 actions: Actions, modifier: Modifier, onSelect: (String?) -> Unit) {
+                 modifier: Modifier, onSelect: (String?) -> Unit) {
     val current = remember { FocusRequester() }
     Column(
         modifier.fillMaxHeight().width(if (expanded) 260.dp else RAIL_W)
@@ -285,7 +296,7 @@ private fun Rail(leagues: List<League>, selected: String?, expanded: Boolean, on
             if (selected == null) Modifier.focusRequester(current) else Modifier) {
             Icon(Icons.Default.Home, null, modifier = Modifier.size(24.dp))
         }
-        // Leagues scroll on their own when there are more than fit; the actions stay pinned below.
+        // Leagues scroll on their own when there are more than fit.
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(4.dp)) {
             for (lg in leagues) {
@@ -297,16 +308,6 @@ private fun Rail(leagues: List<League>, selected: String?, expanded: Boolean, on
                     }
                 }
             }
-        }
-        Spacer(Modifier.height(8.dp))
-        RailItem(expanded, false, stringResource(R.string.best_channels), actions.openSources) {
-            Icon(Icons.Default.Star, null, modifier = Modifier.size(24.dp))
-        }
-        RailItem(expanded, false, stringResource(R.string.vpn_title), actions.openVpnGuide) {
-            Icon(Icons.Default.Lock, null, modifier = Modifier.size(24.dp))
-        }
-        RailItem(expanded, false, stringResource(R.string.settings), actions.openSettings) {
-            Icon(Icons.Default.Settings, null, modifier = Modifier.size(24.dp))
         }
     }
 }
@@ -336,7 +337,7 @@ private fun RailItem(expanded: Boolean, selected: Boolean, label: String, onClic
     }
 }
 
-// ---------- Top bar: length tabs + VPN ----------
+// ---------- Top bar: length tabs, then VPN, best channels and settings at the right ----------
 
 @Composable
 private fun TopBar(state: UiState, actions: Actions, fmt: String?, counts: Map<String, Int>, onFormat: (String?) -> Unit) {
@@ -358,21 +359,43 @@ private fun TopBar(state: UiState, actions: Actions, fmt: String?, counts: Map<S
             color = Muted, fontSize = 13.sp, modifier = Modifier.weight(1f), maxLines = 1,
         )
         TopButton(Icons.Default.Place, state.country?.let { "${flag(it)} $it · VPN" } ?: "VPN", actions.openVpnGuide, top)
+        // Icons only, so the length tabs keep their room; the name shows while the button has focus.
+        TopButton(Icons.Default.Star, stringResource(R.string.best_channels), actions.openSources, top, compact = true)
+        TopButton(Icons.Default.Settings, stringResource(R.string.settings), actions.openSettings,
+            top.focusProperties { right = FocusRequester.Cancel }, compact = true)
     }
 }
 
 @Composable
-private fun TopButton(icon: ImageVector, label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Button(
-        onClick = onClick,
-        modifier = modifier,
-        colors = buttonColors(translucent = true),
-        scale = ButtonDefaults.scale(focusedScale = 1.06f),
-        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
-    ) {
-        Icon(icon, null, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.width(6.dp))
-        Text(label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+private fun TopButton(icon: ImageVector, label: String, onClick: () -> Unit, modifier: Modifier = Modifier,
+                      compact: Boolean = false) {
+    var focused by remember { mutableStateOf(false) }
+    Box {
+        Button(
+            onClick = onClick,
+            modifier = modifier.onFocusChanged { focused = it.isFocused },
+            colors = buttonColors(translucent = true),
+            scale = ButtonDefaults.scale(focusedScale = 1.06f),
+            contentPadding = PaddingValues(horizontal = if (compact) 10.dp else 14.dp, vertical = 6.dp),
+        ) {
+            Icon(icon, label, modifier = Modifier.size(18.dp))
+            if (!compact) {
+                Spacer(Modifier.width(6.dp))
+                Text(label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+            }
+        }
+        // An icon button names itself underneath while focused, without taking room in the row:
+        // the tabs keep their place whatever the language.
+        if (compact && focused) {
+            Text(label, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Color.White, maxLines = 1,
+                modifier = Modifier.align(Alignment.BottomEnd)
+                    .layout { m, c ->
+                        val pl = m.measure(c.copy(minWidth = 0, maxWidth = Constraints.Infinity))
+                        layout(0, 0) { pl.place(-pl.width, 6.dp.roundToPx()) }
+                    }
+                    .background(Color.Black.copy(alpha = 0.75f), RoundedCornerShape(6.dp))
+                    .padding(horizontal = 8.dp, vertical = 3.dp))
+        }
     }
 }
 
@@ -388,7 +411,7 @@ private fun ShelfRow(shelf: Shelf, leagues: Map<String, League>, state: UiState,
             Text(shelf.title.uppercase(), fontFamily = Condensed, fontSize = 16.sp,
                 color = Color.White, letterSpacing = 0.8.sp)
             if (shelf.latest) Box(Modifier.size(8.dp).background(Accent, CircleShape))
-            else if (shelf.league != null) Text(sportEmoji(shelf.league.sport), fontSize = 16.sp)
+            else if (shelf.league != null) Text(leagueEmoji(shelf.league), fontSize = 16.sp)
             shelf.note?.let {
                 Text("  $it", color = Muted, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
@@ -397,7 +420,15 @@ private fun ShelfRow(shelf: Shelf, leagues: Map<String, League>, state: UiState,
             val ctx = LocalContext.current
             Text(fmt?.let { ctx.getString(R.string.no_games_fmt, ctx.fmtLabel(it)) } ?: ctx.getString(R.string.no_games), color = Muted, modifier = Modifier.padding(horizontal = EDGE))
         } else {
+            val rowState = rememberLazyListState()
+            LaunchedEffect(targetId) {
+                val i = shelf.items.indexOfFirst { it.first.id == targetId }
+                if (i < 0) return@LaunchedEffect
+                withFrameNanos { }  // laid out once: only scroll when the card really is off screen
+                if ( rowState.layoutInfo.visibleItemsInfo.none { it.index == i }) rowState.scrollToItem(i)
+            }
             CompositionLocalProvider(LocalBringIntoViewSpec provides rowScroll) { LazyRow(
+                state = rowState,
                 contentPadding = PaddingValues(horizontal = EDGE),
                 horizontalArrangement = Arrangement.spacedBy(CARD_GAP),
             ) {

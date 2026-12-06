@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Same keys in every values*/strings.xml (en is the default). -->
 <resources>
-    <string name="fmt_short">Corto</string>
-    <string name="fmt_extended">Extendido</string>
-    <string name="fmt_condensed">Condensado</string>
+    <string name="fmt_short">Los goles</string>
+    <string name="fmt_extended">El resumen</string>
+    <string name="fmt_condensed">El partido condensado</string>
     <string name="just_now">ahora mismo</string>
     <string name="hours_ago">hace %1$d h</string>
     <string name="today">Hoy</string>
@@ -73,7 +73,7 @@
     <string name="len_short">menos de 6 min</string>
     <string name="len_extended">6 – 25 min</string>
     <string name="len_condensed">25 min +</string>
-    <string name="what_short">Goles y momentos clave</string>
+    <string name="what_short">Goles y grandes ocasiones</string>
     <string name="what_extended">Toda la historia del partido</string>
     <string name="what_condensed">El partido entero, sin tiempos muertos</string>
     <string name="sources_h">Últimas 4 semanas, ordenadas por partidos cubiertos, luego tu duración preferida (%1$s) y la rapidez de publicación. OK abre el canal.</string>
@@ -135,4 +135,33 @@
     <string name="player_loading">Cargando el vídeo…</string>
     <string name="player_keys">OK pausa · ◀ ▶ 10 s · Atrás para salir</string>
     <string name="player_fallback">Este canal solo se ve en YouTube: abriendo YouTube…</string>
+    <string name="up_next">A continuación</string>
+    <string name="up_next_in">En %1$d s</string>
+    <string name="up_next_keys">OK reproducir ya · Atrás para parar</string>
+    <string name="intro_title">Bienvenido a Ralenti</string>
+    <string name="intro_sub">Los resúmenes de tus partidos, sin el algoritmo.</string>
+    <string name="intro_leagues_t">Solo tus ligas</string>
+    <string name="intro_leagues">Ralenti reúne los resúmenes que las ligas y las cadenas publican en YouTube. Sin sugerencias: solo las competiciones que sigues.</string>
+    <string name="intro_length_t">La duración que prefieres</string>
+    <string name="intro_length">Un mismo partido suele tener solo los goles, el resumen o el partido condensado. Ralenti pone primero tu favorito.</string>
+    <string name="intro_lang_t">En tu idioma</string>
+    <string name="intro_lang">Cada país tiene sus comentaristas. Ralenti elige la mejor versión en tu idioma.</string>
+    <string name="intro_start">Empezar</string>
+    <string name="intro_three">Tres preguntas rápidas para configurarlo</string>
+    <string name="vpn_on_title">VPN conectada</string>
+    <string name="vpn_on_unknown">Aún no sabemos en qué país aparece la TV.</string>
+    <string name="vpn_on_all">La TV aparece en %1$s y todas las versiones de tus ligas se ven aquí.</string>
+    <string name="vpn_on_where">Los países que más desbloquean</string>
+    <string name="vpn_on_switch">Cambiar de país en %1$s</string>
+    <string name="vpn_on_offers">Comparar ofertas de VPN</string>
+    <string name="vpn_on_back">Elige el país en tu app de VPN y vuelve: Ralenti detecta el cambio solo.</string>
+    <string name="vpn_on_no_app">Cambia de país en tu app de VPN y vuelve: Ralenti detecta el cambio solo.</string>
+    <plurals name="vpn_on_blocked">
+        <item quantity="one">La TV aparece en %1$s: %2$d versión de tus ligas está bloqueada aquí.</item>
+        <item quantity="other">La TV aparece en %1$s: %2$d versiones de tus ligas están bloqueadas aquí.</item>
+    </plurals>
+    <plurals name="vpn_on_more">
+        <item quantity="one">+%1$d versión</item>
+        <item quantity="other">+%1$d versiones</item>
+    </plurals>
 </resources>

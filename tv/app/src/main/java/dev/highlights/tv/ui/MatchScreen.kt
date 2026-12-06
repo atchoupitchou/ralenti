@@ -71,7 +71,7 @@ fun MatchScreen(m: Match, fmt: String?, state: UiState, actions: Actions) {
             Column(Modifier.padding(start = 48.dp, top = 32.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     league?.let { LeagueChip(it, size = 13) }
-                    Text(sportEmoji(league?.sport) + "  " +
+                    Text((league?.let(::leagueEmoji) ?: sportEmoji(null)) + "  " +
                         DateFormat.getDateInstance(DateFormat.FULL).format(Date(m.date * 1000)), color = Muted, fontSize = 14.sp)
                 }
                 TeamLine(m.home, crest = 44.dp, size = 36)

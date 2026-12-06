@@ -21,6 +21,7 @@ data class UiState(
     val prefs: Prefs,
     val feed: Feed? = null,
     val country: String? = null,
+    val vpnOn: Boolean = false,      // checked with the country, each time the app comes back
     val refreshing: Boolean = false,
     val error: String? = null,
 )
@@ -71,6 +72,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun detectCountry() {
+        _state.update { it.copy(vpnOn = Launcher.vpnConnected(getApplication())) }
         if (countryJob?.isActive == true) return
         countryJob = viewModelScope.launch {
             Geo.country(client)?.let { cc -> _state.update { it.copy(country = cc) } }

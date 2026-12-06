@@ -11,6 +11,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -20,6 +21,7 @@ import dev.highlights.tv.AppViewModel
 import dev.highlights.tv.Launcher
 import dev.highlights.tv.R
 import dev.highlights.tv.data.Match
+import dev.highlights.tv.data.Ranking
 import dev.highlights.tv.data.Video
 import dev.highlights.tv.data.availableIn
 
@@ -29,7 +31,7 @@ sealed interface Screen {
     data object Sources : Screen
     data object Settings : Screen
     data object Vpn : Screen
-    data class Player(val matchId: String, val videoId: String) : Screen
+    data class Player(val matchId: String, val videoId: String, val chained: Boolean = false) : Screen
 }
 
 class Actions(
@@ -60,6 +62,26 @@ fun App(vm: AppViewModel) {
         if (state.prefs.player == "auto" && vm.embed.shouldTry(v)) {
             if (stack.last() !is Screen.Player) push(Screen.Player(m.id, v.id))
         } else Launcher.play(ctx, v.id, state.prefs.player)
+    }
+
+    /**
+     * What plays after [m]: the previous game of the same league (the feed is newest first), in a
+     * version the built-in player can show, so the evening goes on without leaving the app.
+     * Same channel and length as the one just watched when that game has it.
+     */
+    fun nextAfter(m: Match, v: Video): Pair<Match, Video>? {
+        val feed = state.feed ?: return null
+        if (state.prefs.player != "auto") return null
+        val stats = Ranking.statsIndex(feed)
+        val prefs = state.prefs.copy(format = v.fmt)
+        val later = feed.matches.filter { it.league == m.league }.dropWhile { it.id != m.id }.drop(1)
+        for (n in later) {
+            val ok = Ranking.rankedVideos(n, prefs, state.country, stats)
+                .filter { it.availableIn(state.country) != false && vm.embed.shouldTry(it) }
+            val pick = ok.firstOrNull { it.src == v.src && it.fmt == v.fmt } ?: ok.firstOrNull() ?: continue
+            return n to pick
+        }
+        return null
     }
 
     val actions = Actions(
@@ -104,21 +126,46 @@ fun App(vm: AppViewModel) {
                     if (m == null) stack = stack.dropLast(1) else MatchScreen(m, s.fmt, state, actions)
                 }
                 Screen.Sources -> SourcesScreen(state, actions)
-                Screen.Vpn -> VpnScreen(state)
+                // VPN already up: help to switch country; otherwise (or on request) the offers.
+                Screen.Vpn -> {
+                    var offers by rememberSaveable { mutableStateOf(false) }
+                    if (state.vpnOn && !offers) VpnSwitchScreen(state, onOffers = { offers = true }) else VpnScreen(state)
+                }
                 Screen.Settings -> SettingsScreen(state, vm::updatePrefs, onDone = { stack = stack.dropLast(1) })
                 is Screen.Player -> {
                     val m = state.feed?.matches?.find { it.id == s.matchId }
                     val v = m?.videos?.find { it.id == s.videoId }
                     if (m == null || v == null) pop() else key(v.id) {
+                        val next = remember(v.id, state.feed) { nextAfter(m, v) }
+                        // After a chain, the versions page of the first game means nothing: home, on the last one.
+                        fun close() {
+                            if (stack.last() != s) return
+                            stack = stack.dropLast(1).let { if (s.chained && it.last() is Screen.MatchDetail) it.dropLast(1) else it }
+                        }
+                        fun goNext() {
+                            if (stack.last() != s) return     // a repeated OK, or the countdown, already went
+                            val (nm, nv) = next ?: return close()
+                            lastMatchId = nm.id
+                            stack = stack.dropLast(1) + Screen.Player(nm.id, nv.id, chained = true)
+                        }
                         PlayerScreen(m, v, state.feed?.sources?.get(v.src),
+                            next = next?.let { (nm, nv) -> Triple(nm, nv, state.feed?.sources?.get(nv.src)) },
                             onPlaying = { vm.embed.worked(v) },
                             onFailed = {
                                 vm.embed.failed(v)
-                                pop()
-                                Toast.makeText(ctx, R.string.player_fallback, Toast.LENGTH_SHORT).show()
-                                Launcher.play(ctx, v.id, "youtube")
+                                if (s.chained) {
+                                    // Nobody asked for this one: skip it rather than leave the app.
+                                    val n = nextAfter(m, v)
+                                    if (n == null) close()
+                                    else { lastMatchId = n.first.id; stack = stack.dropLast(1) + Screen.Player(n.first.id, n.second.id, chained = true) }
+                                } else {
+                                    pop()
+                                    Toast.makeText(ctx, R.string.player_fallback, Toast.LENGTH_SHORT).show()
+                                    Launcher.play(ctx, v.id, "youtube")
+                                }
                             },
-                            onClose = { pop() })
+                            onNext = ::goNext,
+                            onClose = ::close)
                     }
                 }
             }

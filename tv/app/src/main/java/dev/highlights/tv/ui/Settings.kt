@@ -65,6 +65,9 @@ private val DEFAULT_LEAGUES = listOf(
     League("eredivisie", "Eredivisie", "football", "#E4002B"),
     League("ligaportugal", "Liga Portugal", "football", "#0A2240"),
     League("saudi", "Saudi Pro League", "football", "#00843D"),
+    League("ucl", "Champions League", "football", "#0A1F5C"),
+    League("uel", "Europa League", "football", "#F26B1D"),
+    League("uecl", "Conference League", "football", "#16A34A"),
 )
 private val DEFAULT_LANGUAGES = listOf(
     "en" to "English", "fr" to "Français", "es" to "Español", "de" to "Deutsch", "it" to "Italiano",
@@ -90,8 +93,8 @@ private fun languagesOf(state: UiState) = state.feed?.languages?.toList() ?: DEF
 @Composable
 private fun LeaguePicker(leagues: List<League>, selected: List<String>, first: FocusRequester?,
                          height: Dp = 68.dp, onToggle: (String) -> Unit) {
-    // Low tiles, emoji beside the name: nine leagues and the buttons fit on one TV screen.
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    // Low tiles, emoji beside the name: nine leagues, the three cups and the buttons fit on one TV screen.
+    Column(verticalArrangement = Arrangement.spacedBy(if (height < 68.dp) 10.dp else 12.dp)) {
         leagues.chunked(3).forEachIndexed { row, chunk ->
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 chunk.forEachIndexed { i, lg ->
@@ -106,7 +109,7 @@ private fun LeaguePicker(leagues: List<League>, selected: List<String>, first: F
                     ) {
                         Row(Modifier.padding(end = 30.dp), verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            Text(sportEmoji(lg.sport), fontSize = 18.sp)
+                            Text(leagueEmoji(lg), fontSize = 18.sp)
                             Text(lg.name.uppercase(), fontFamily = Condensed, fontSize = 20.sp, color = Color.White, maxLines = 1)
                         }
                     }
@@ -171,13 +174,55 @@ private val STEPS = listOf(
     Step(R.string.onb_lang_t, R.string.onb_lang_h),
 )
 
+/** What Ralenti is, before the three questions: each point says why one of them is asked. */
+private class IntroPoint(val icon: String, val title: Int, val text: Int)
+
+private val INTRO = listOf(
+    IntroPoint("🏟️", R.string.intro_leagues_t, R.string.intro_leagues),
+    IntroPoint("⏱️", R.string.intro_length_t, R.string.intro_length),
+    IntroPoint("🗣️", R.string.intro_lang_t, R.string.intro_lang),
+)
+
+@Composable
+private fun IntroScreen(onStart: () -> Unit) {
+    val start = remember { FocusRequester() }
+    LaunchedEffect(Unit) { runCatching { start.requestFocus() } }
+    Column(Modifier.fillMaxSize().padding(horizontal = 64.dp, vertical = 40.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Logo(40.dp)
+        Spacer(Modifier.height(22.dp))
+        Text(stringResource(R.string.intro_title).uppercase(), fontFamily = Condensed, fontSize = 40.sp, color = Color.White)
+        Text(stringResource(R.string.intro_sub), color = Muted, fontSize = 17.sp)
+        Spacer(Modifier.height(22.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+            INTRO.forEach { pt ->
+                Column(Modifier.width(250.dp).background(Panel, RoundedCornerShape(14.dp)).padding(18.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(pt.icon, fontSize = 26.sp)
+                    Text(stringResource(pt.title), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(pt.text), color = Muted, fontSize = 14.sp, lineHeight = 19.sp)
+                }
+            }
+        }
+        Spacer(Modifier.weight(1f))
+        Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Button(onClick = onStart, colors = buttonColors(primary = true), modifier = Modifier.focusRequester(start)) {
+                Text(stringResource(R.string.intro_start), fontWeight = FontWeight.Bold)
+            }
+            Text(stringResource(R.string.intro_three), color = Muted, fontSize = 14.sp)
+        }
+    }
+}
+
 @Composable
 fun OnboardingScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: () -> Unit) {
     val p = state.prefs
+    var intro by rememberSaveable { mutableStateOf(true) }
     var step by rememberSaveable { mutableIntStateOf(0) }
+    if (intro) return IntroScreen(onStart = { intro = false })
     val first = remember { FocusRequester() }
     LaunchedEffect(step) { runCatching { first.requestFocus() } }
-    BackHandler(enabled = step > 0) { step-- }
+    BackHandler { if (step > 0) step-- else intro = true }
 
     Column(Modifier.fillMaxSize().padding(horizontal = 64.dp, vertical = 40.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -190,12 +235,12 @@ fun OnboardingScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone:
                     .background(if (i <= step) Accent else PanelHi, CircleShape))
             }
         }
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(if (step == 0) 4.dp else 16.dp))
         Text(stringResource(STEPS[step].title).uppercase(), fontFamily = Condensed, fontSize = 38.sp, color = Color.White)
         Text(stringResource(STEPS[step].hint), color = Muted, fontSize = 16.sp)
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(if (step == 0) 4.dp else 16.dp))
         when (step) {
-            0 -> LeaguePicker(leaguesOf(state), p.leagues, first) { key ->
+            0 -> LeaguePicker(leaguesOf(state), p.leagues, first, height = 56.dp) { key ->
                 update { it.copy(leagues = if (key in it.leagues) it.leagues - key else it.leagues + key) }
             }
             1 -> FormatPicker(p.format, first) { f -> update { it.copy(format = f) } }
@@ -203,7 +248,7 @@ fun OnboardingScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone:
         }
         Spacer(Modifier.weight(1f))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (step > 0) Button(onClick = { step-- }, colors = buttonColors()) { Text(stringResource(R.string.back)) }
+            Button(onClick = { if (step > 0) step-- else intro = true }, colors = buttonColors()) { Text(stringResource(R.string.back)) }
             val last = step == STEPS.lastIndex
             Button(
                 onClick = { if (last) onDone() else step++ },

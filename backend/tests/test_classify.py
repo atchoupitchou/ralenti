@@ -74,3 +74,45 @@ def test_format():
     assert detect_format(n, 45 * 60) == "condensed"
     assert detect_format(normalize("Toulouse vs PSG | EXTENDED HIGHLIGHTS"), None) == "extended"
     assert c("Arsenal vs Chelsea | Highlights", "skypl", duration=40) is None  # a clip
+
+
+@pytest.mark.parametrize("title,src,cup,teams", [
+    ("Le résumé de Paris SG / Roma - Ligue des champions 2026-27 (J5)", "canalsport", "ucl", ("ligue1:PSG", "seriea:ROM")),
+    ("Club Brugge vs. Liverpool: Extended Highlights | UCL League Phase MD 5 | CBS Sports Golazo", "golazo", "ucl",
+     ("europe:CLB", "epl:LIV")),
+    ("Lille-Bayern Monaco 2-1: gol e highlights | Champions League", "skyit", "ucl", ("ligue1:LOSC", "bundesliga:FCB")),
+    ("Bodø/Glimt vs LASK | UEFA Champions League Highlights | Matchday 5 | 2026-2027", "daznfootball", "ucl",
+     ("europe:BOD", "europe:LASK")),
+    ("Resumo: Viktoria Plzen 4-0 Benfica - UEFA Europa League 2026/27 | sport tv", "sporttv", "uel",
+     ("europe:PLZ", "ligaportugal:SLB")),
+    ("MELHORES MOMENTOS: OLYMPIAKOS 2 x 4 MILAN | EUROPA LEAGUE 26/27 | 5ª RODADA", "cazetv", "uel",
+     ("europe:OLY", "seriea:MIL")),
+    ("Gent v Crvena Zvezda | Highlights | UEFA Europa Conference League 2026/27", "stansport", "uecl",
+     ("europe:GNT", "europe:CZV")),
+    ("Hearts v AS Monaco | Highlights | UEFA Europa Conference League 2026/27", "stansport", "uecl",
+     ("europe:HEA", "ligue1:ASM")),
+])
+def test_detects_uefa_cups(title, src, cup, teams):
+    r = c(title, src)
+    assert r and (r.league, r.teams) == (cup, teams)
+
+
+@pytest.mark.parametrize("title,src", [
+    ("Club Africain vs Young Africans | HIGHLIGHTS CAF Champions League | 12/05/2026 | beIN SPORTS", "beinusa"),
+    ("Dresdner SC–Conegliano 0–3: gli highlights | Champions League Volley", "skyit"),
+    ("Conference League, la gol collection delle partite delle 21.00 di giovedì 26 novembre", "skyit"),
+    ("Can FC Bayern and PSG still win the UCL despite their injury problems this season? | ESPN FC", "espnfc"),
+    ("Liga Europa (Liga - Jornada 5) | Viktoria Plzeň 4-0 Benfica: Flash Interview Tomás Araújo", "sporttv"),
+    # a cup game is never filed under a league, even between two clubs of one league
+    ("Arsenal vs Chelsea | UEFA Champions League Highlights | Quarter-final", "daznfootball"),
+])
+def test_cup_rejects(title, src):
+    r = c(title, src)
+    assert r is None or r.league == "ucl"
+
+
+def test_cup_team_names():
+    from highlights.classify import team_name
+    assert team_name("ucl", "europe:BOD") == "Bodø/Glimt"
+    assert team_name("ucl", "laliga:FCB") == "Barcelona"
+    assert team_name("ucl", "bundesliga:FCB") == "Bayern"

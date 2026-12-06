@@ -53,7 +53,7 @@ def group_matches(items) -> list[dict]:
         if m is None or r["published"] - m["date"] > SAME_MATCH_HOURS * 3600:
             day = datetime.fromtimestamp(r["published"], timezone.utc).strftime("%Y%m%d")
             m = {
-                "id": f"{c.league}-{key[1]}-{key[2]}-{day}".lower(),
+                "id": f"{c.league}-{key[1]}-{key[2]}-{day}".lower().replace(":", "."),
                 "league": c.league,
                 "home": team_name(c.league, c.teams[0]),
                 "away": team_name(c.league, c.teams[1]),

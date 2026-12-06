@@ -3,6 +3,10 @@
 The rules favour precision over recall: a video only counts if two teams of the
 same league are found, the title looks like a highlight, and it does not
 mention another competition (cups, lower divisions, women, previews...).
+
+The three UEFA cups are the exception: when the title names one, the game
+belongs to that cup, and its two teams may come from any league (or from the
+EUROPE list of clubs seen only in the cups).
 """
 
 from __future__ import annotations
@@ -13,7 +17,7 @@ from dataclasses import dataclass
 from datetime import datetime
 
 from .catalog import LANGUAGES, Source
-from .teams import TEAMS
+from .teams import EUROPE, TEAMS
 
 
 _AR_FOLD = str.maketrans({"\u0649": "\u064a", "\u0629": "\u0647", "\u0671": "\u0627"})
@@ -34,9 +38,9 @@ def _phrase_re(phrases) -> re.Pattern:
     return re.compile(rf"(?<![{_W}])(" + "|".join(re.escape(a) for a in alts) + rf")(?![{_W}])")
 
 
-# alias -> [(league, team_key)]
+# alias -> [(league, team_key)]; "europe" holds the cup-only clubs.
 _ALIASES: dict[str, list[tuple[str, str]]] = {}
-for _lg, _teams in TEAMS.items():
+for _lg, _teams in [*TEAMS.items(), ("europe", EUROPE)]:
     for _key, (_name, _aliases) in _teams.items():
         for _a in _aliases:
             _n = normalize(_a).strip()
@@ -60,33 +64,49 @@ LEAGUE_KEYWORDS = {
 }
 _LEAGUE_KW_RE = {lg: _phrase_re(kws) for lg, kws in LEAGUE_KEYWORDS.items()}
 
+# The UEFA cups, named in the title. "europa conference league" holds no "europa league".
+CUPS = {
+    "ucl": ["champions league", "uefa champions league", "ucl", "ligue des champions", "ldc",
+            "liga de campeones", "liga dos campeoes", "champions league uefa", "konigsklasse",
+            "sampiyonlar ligi", "uefachampionsleague", "championsleague"],
+    "uel": ["europa league", "uefa europa league", "ligue europa", "liga europa", "uel",
+            "avrupa ligi", "europaleague"],
+    "uecl": ["conference league", "europa conference league", "uefa conference league", "uecl",
+             "ligue conference", "liga conferencia", "konferans ligi", "conferenceleague"],
+}
+_CUP_RE = {cup: _phrase_re(kws) for cup, kws in CUPS.items()}
+# Rejected in league games, fine in cup games: the cups' names and their rounds.
+_CUP_TERMS = [kw for kws in CUPS.values() for kw in kws] + [
+    "quarts", "quarts de finale", "huitiemes", "demi finale", "octavos", "cuartos", "semifinal",
+    "ottavi", "quarti", "semifinale", "achtelfinale", "viertelfinale", "halbfinale",
+    "quarter final", "quarterfinal", "round of 16", "semi final", "elimine", "eliminated",
+]
+# Other "Champions Leagues" and sports that share the cups' names.
+_NOT_UEFA = ["caf", "afc", "concacaf", "conmebol", "cev", "volley", "voleibol", "pallavolo",
+             "andebol", "handball", "hoquei", "hockey", "futsal", "uwcl", "youth league", "rugby",
+             "champions cup", "asian", "acl"]
+
 # Anything that is not a league game, or not a highlight of one.
-_REJECT_RE = _phrase_re([
+_REJECTS = [
     # other competitions
     "ligue 2", "2 bundesliga", "3 liga", "serie b", "serie c", "segunda", "hypermotion",
     "laliga 2", "efl", "championship", "league one", "league two", "carabao", "fa cup",
-    "coupe de france", "copa del rey", "coppa italia", "dfb pokal", "pokal", "champions league",
-    "ligue des champions", "liga de campeones", "europa league", "conference league", "ucl",
+    "coupe de france", "copa del rey", "coppa italia", "dfb pokal", "pokal",
     "supercopa", "supercoppa", "supercup", "trophee des champions", "community shield",
     # hashtag spellings, as found in descriptions (#Ligue2BKT, #DFBPokal...)
     "ligue2", "ligue2bkt", "2bundesliga", "dfbpokal", "serieb", "laliga2", "laligahypermotion",
     "efl", "skybetchampionship", "carabaocup", "facup", "emiratesfacup", "coupedefrance",
-    "copadelrey", "coppaitalia", "championsleague", "uefachampionsleague", "europaleague",
-    "ehf", "superlig",
+    "copadelrey", "coppaitalia", "ehf", "superlig",
     # Portuguese, Turkish, Dutch, Arabic
-    "taca", "taca de portugal", "taca da liga", "supertaca", "liga dos campeoes", "liga 2",
+    "taca", "taca de portugal", "taca da liga", "supertaca", "liga 2",
     "segunda liga", "liga portugal 2",
     "entrevista", "flash interview", "conferencia de imprensa", "antevisao", "analise",
-    "kupa", "turkiye kupasi", "sampiyonlar ligi", "basin toplantisi", "roportaj", "super lig",
+    "kupa", "turkiye kupasi", "basin toplantisi", "roportaj", "super lig",
     "euroleague", "eurocup", "basketball champions league", "liga acb", "basketbol",
     "maca dogru", "macin ardindan", "knvb beker", "beker", "eerste divisie", "keuken kampioen divisie", "persconferentie",
     "voorbeschouwing", "jong", "vrouwen",
     "كاس", "كاس الملك", "دوري ابطال", "ابطال اسيا", "ابطال اوروبا", "مؤتمر صحفي", "بودكاست",
     "تحليل", "الدوري المصري", "السكندري", "للسيدات", "يلو",
-    # cup rounds
-    "quarts", "quarts de finale", "huitiemes", "demi finale", "octavos", "cuartos", "semifinal",
-    "ottavi", "quarti", "semifinale", "achtelfinale", "viertelfinale", "halbfinale",
-    "quarter final", "quarterfinal", "round of 16", "semi final", "elimine", "eliminated",
     # women / youth / exhibition
     "women", "womens", "feminine", "femenino", "femminile", "frauen", "wsl", "liga f",
     "u17", "u19", "u21", "u23", "primavera", "youth", "academy", "friendly", "amical",
@@ -99,7 +119,9 @@ _REJECT_RE = _phrase_re([
     "pressekonferenz", "preview", "predictions", "prediction", "reaction", "reacts",
     "interview", "analysis", "tactical", "podcast", "watchalong", "every goal",
     "top 10", "top 5", "best of", "compilation", "mic d up", "mic d", "film du match",
-])
+]
+_REJECT_RE = _phrase_re(_REJECTS + _CUP_TERMS)
+_CUP_REJECT_RE = _phrase_re([r for r in _REJECTS if r not in set(_CUP_TERMS)] + _NOT_UEFA)
 
 # Checked on the title only: Brazilian channels name these in every description.
 _TITLE_REJECT_RE = _phrase_re(["brasileirao", "copa do brasil", "libertadores", "sul americana", "carioca",
@@ -120,7 +142,7 @@ _CONDENSED_RE = _phrase_re([
 ])
 _EXTENDED_RE = _phrase_re([
     "extended", "resumen ampliado", "resumen extendido", "resume long", "resume complet",
-    "highlights estesi", "sintesi estesa", "lange highlights", "langversion",
+    "highlights estesi", "sintesi estesa", "sintesi lunga", "lange highlights", "langversion",
     "full game highlights", "extended highlights", "genis ozet", "uitgebreide samenvatting",
     "ملخص كامل", "ملخص موسع",
 ])
@@ -154,18 +176,23 @@ def season_start(now: datetime) -> int:
 _JOINER_RE = re.compile(r"^ *(?:vs|v|at|contre|gegen|x|y|e|et|tegen|ve|و|ضد|\d{1,3} \d{1,3})? *$")
 
 
-def detect_teams(norm: str, hint: tuple = ()) -> tuple[str, tuple[str, str]] | None:
-    per_league: dict[str, list[str]] = {}
+def _team_hits(norm: str) -> list[re.Match]:
     hits = list(_ALIAS_RE.finditer(norm))
     # A pair written side by side ("A vs B", "A 2 1 B") goes first: that's the fixture,
     # in home-away order, even if the headline named one of the teams earlier. Titles
     # put the headline first, so the last such pair wins.
     for a, b in reversed(list(zip(hits, hits[1:]))):
         if a.group(1) != b.group(1) and _JOINER_RE.match(norm[a.end():b.start()]):
-            hits = [a, b] + [h for h in hits if h is not a and h is not b]
-            break
-    for m in hits:
+            return [a, b] + [h for h in hits if h is not a and h is not b]
+    return hits
+
+
+def detect_teams(norm: str, hint: tuple = ()) -> tuple[str, tuple[str, str]] | None:
+    per_league: dict[str, list[str]] = {}
+    for m in _team_hits(norm):
         for lg, key in _ALIASES[m.group(1)]:
+            if lg == "europe":
+                continue
             seen = per_league.setdefault(lg, [])
             if key not in seen:
                 seen.append(key)
@@ -183,6 +210,23 @@ def detect_teams(norm: str, hint: tuple = ()) -> tuple[str, tuple[str, str]] | N
             return None
     lg = candidates[0]
     return lg, (per_league[lg][0], per_league[lg][1])
+
+
+def detect_cup(norm: str) -> str | None:
+    found = [cup for cup, rx in _CUP_RE.items() if rx.search(norm)]
+    return found[0] if len(found) == 1 else None
+
+
+def detect_cup_teams(norm: str) -> tuple[str, str] | None:
+    """Two football clubs from anywhere, as "league:KEY" (keys repeat across leagues: FCB)."""
+    teams: list[str] = []
+    for m in _team_hits(norm):
+        # An alias shared by two clubs ("spurs") is settled by the football one; the rare tie
+        # between two football clubs goes to the club of a league, listed first.
+        clubs = [f"{lg}:{key}" for lg, key in _ALIASES[m.group(1)] if lg != "nba"]
+        if clubs and clubs[0] not in teams:
+            teams.append(clubs[0])
+    return (teams[0], teams[1]) if len(teams) >= 2 else None
 
 
 def detect_format(norm: str, duration: int | None) -> str:
@@ -220,18 +264,24 @@ def classify(title: str, source: Source, *, duration: int | None = None,
     norm = normalize(title)
     if duration is not None and duration < MIN_DURATION:
         return None
-    if _REJECT_RE.search(norm) or _TITLE_REJECT_RE.search(norm) or not _HIGHLIGHT_RE.search(norm):
+    cup = detect_cup(norm)
+    reject = _CUP_REJECT_RE if cup else _REJECT_RE
+    if reject.search(norm) or _TITLE_REJECT_RE.search(norm) or not _HIGHLIGHT_RE.search(norm):
         return None
     # The first line of the description often names the competition.
     first_line = normalize(description.strip().split("\n", 1)[0]) if description else " "
-    if _REJECT_RE.search(first_line):
+    if reject.search(first_line):
         return None
     if published is not None:
         current = season_start(published)
         for m in _SEASON_RE.finditer(title):
             if int(m.group(1)) != current:
                 return None
-    found = detect_teams(norm, source.leagues)
+    if cup:
+        teams = detect_cup_teams(norm)
+        found = (cup, teams) if teams else None
+    else:
+        found = detect_teams(norm, source.leagues)
     if not found:
         return None
     league, teams = found
@@ -239,4 +289,7 @@ def classify(title: str, source: Source, *, duration: int | None = None,
 
 
 def team_name(league: str, key: str) -> str:
+    if ":" in key:  # a cup game: the club's own league is in the key
+        league, key = key.split(":", 1)
+        return (EUROPE if league == "europe" else TEAMS[league])[key][0]
     return TEAMS[league][key][0]

@@ -80,6 +80,10 @@ fun vivid(c: Color): Color = if (c.luminance() < 0.12f) lerp(c, Color.White, 0.3
 
 fun sportEmoji(sport: String?) = if (sport == "basketball") "🏀" else "⚽"
 
+/** A trophy for the European cups, else the sport's ball. */
+fun leagueEmoji(lg: dev.highlights.tv.data.League) =
+    if (lg.key in dev.highlights.tv.data.CUPS) "🏆" else sportEmoji(lg.sport)
+
 // ---------- Small pieces ----------
 
 /** Text on a rounded pill, like YouTube's duration and chip labels. */

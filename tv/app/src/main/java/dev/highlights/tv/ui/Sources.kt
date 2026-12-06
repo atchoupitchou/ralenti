@@ -79,7 +79,7 @@ fun SourcesScreen(state: UiState, actions: Actions) {
                     horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Box(Modifier.size(5.dp, 22.dp).background(vivid(parseColor(league.color)), RoundedCornerShape(3.dp)))
                     Text(league.name.uppercase(), fontFamily = Condensed, fontSize = 22.sp, color = Color.White)
-                    Text(sportEmoji(league.sport), fontSize = 16.sp)
+                    Text(leagueEmoji(league), fontSize = 16.sp)
                 }
                 if (ranked.isEmpty()) {
                     val others = feed.stats.filter { it.league == league.key }
