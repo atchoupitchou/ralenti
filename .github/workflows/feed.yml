@@ -7,6 +7,10 @@ on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
+    inputs:
+      pages:
+        description: "API pages of 50 uploads per channel (more to catch up on missed videos)"
+        default: "1"
 
 concurrency:
   group: feed
@@ -42,6 +46,7 @@ jobs:
         working-directory: backend
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          CRAWL_PAGES: ${{ inputs.pages || '1' }}
           VPN_AFF_NORDVPN: ${{ secrets.VPN_AFF_NORDVPN }}
           VPN_AFF_SURFSHARK: ${{ secrets.VPN_AFF_SURFSHARK }}
           VPN_AFF_EXPRESSVPN: ${{ secrets.VPN_AFF_EXPRESSVPN }}

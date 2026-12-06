@@ -116,3 +116,19 @@ def test_cup_team_names():
     assert team_name("ucl", "europe:BOD") == "Bodø/Glimt"
     assert team_name("ucl", "laliga:FCB") == "Barcelona"
     assert team_name("ucl", "bundesliga:FCB") == "Bayern"
+
+
+@pytest.mark.parametrize("title,src,teams", [
+    ("Spain vs England | UEFA Nations League | Highlights", "daznfootball", ("nations:ESP", "nations:ENG")),
+    ("Turkiye vs Belgium| UEFA Nations League | Highlights", "daznfootball", ("nations:TUR", "nations:BEL")),
+    ("Le résumé de France / Turquie - Ligue des nations 2026-27", "canalsport", ("nations:FRA", "nations:TUR")),
+])
+def test_detects_nations_league(title, src, teams):
+    r = c(title, src)
+    assert r and (r.league, r.teams) == ("unl", teams)
+
+
+def test_nations_league_rejects():
+    assert c("ZIDANE déçu malgré la VICTOIRE, MBAPPÉ,... Les RÉACTIONS après la soirée de LIGUE des NATIONS", "beinfr") is None
+    assert c("Spain vs England | Women's Nations League | Highlights", "daznfootball") is None
+    assert c("USA vs Mexico | CONCACAF Nations League Highlights", "beinusa") is None

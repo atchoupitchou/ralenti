@@ -134,7 +134,7 @@
     <string name="player_builtin">In Ralenti</string>
     <string name="player_builtin_h">No app switching. YouTube opens when a channel refuses</string>
     <string name="player_loading">Loading the video…</string>
-    <string name="player_keys">OK pause · ◀ ▶ 10 s · Back to exit</string>
+    <string name="player_keys">OK pause · ◀ ▶ seek (hold to go faster) · Back to exit</string>
     <string name="player_fallback">This channel only plays on YouTube: opening YouTube…</string>
     <string name="up_next">Up next</string>
     <string name="up_next_in">In %1$d s</string>
@@ -165,4 +165,5 @@
         <item quantity="one">+%1$d version</item>
         <item quantity="other">+%1$d versions</item>
     </plurals>
+    <string name="player_other_version">Not available here: another version</string>
 </resources>

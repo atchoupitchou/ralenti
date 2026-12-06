@@ -23,7 +23,10 @@ from .classify import classify, team_name
 
 FEED_VERSION = 1
 MATCH_WINDOW_DAYS = 10   # matches shown in the app
-STATS_WINDOW_DAYS = 28   # history used to rank sources
+# The cups play every two or three weeks (national teams every month or more): their last round
+# stays until the next one.
+CUP_WINDOW_DAYS = {"ucl": 21, "uel": 21, "uecl": 21, "unl": 35}
+STATS_WINDOW_DAYS = 35   # history used to rank sources (and the longest match window)
 SAME_MATCH_HOURS = 60    # versions of one game are published within this span
 
 
@@ -123,8 +126,9 @@ def build_feed(db: sqlite3.Connection, now: int | None = None) -> dict:
     now = now or int(time.time())
     stats_since = now - STATS_WINDOW_DAYS * 86400
     all_matches = group_matches(_classified_videos(db, stats_since))
-    shown_since = now - MATCH_WINDOW_DAYS * 86400
-    matches = [m for m in all_matches if m["date"] >= shown_since]
+    def shown(m):
+        return m["date"] >= now - CUP_WINDOW_DAYS.get(m["league"], MATCH_WINDOW_DAYS) * 86400
+    matches = [m for m in all_matches if shown(m)]
     for m in matches:
         for v in m["videos"]:
             v.pop("views", None)

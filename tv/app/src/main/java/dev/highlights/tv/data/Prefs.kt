@@ -23,8 +23,8 @@ class PrefsStore(context: Context) {
         return Prefs(
             onboarded = sp.getBoolean("onboarded", d.onboarded),
             leagues = sp.getString("leagues", null)?.split(",")?.filter { it.isNotBlank() }
-                // The European cups came after the first users picked their leagues: offered once, at the end.
-                ?.let { if (sp.getBoolean("cupsAdded", false)) it else it + CUPS.filter { c -> c !in it } }
+                // The cups came after the first users picked their leagues: each is added once, at the end.
+                ?.let { saved -> saved + CUPS.filter { it !in saved && it !in offered() } }
                 ?: d.leagues,
             format = sp.getString("format", d.format)!!,
             language = sp.getString("language", d.language)!!,
@@ -35,11 +35,15 @@ class PrefsStore(context: Context) {
         )
     }
 
+    /** Cups already added once (0.3.0 wrote a flag for the first three). */
+    private fun offered(): List<String> = sp.getString("offered", null)?.split(",")
+        ?: if (sp.getBoolean("cupsAdded", false)) listOf("ucl", "uel", "uecl") else emptyList()
+
     fun save(p: Prefs) {
         sp.edit()
             .putBoolean("onboarded", p.onboarded)
             .putString("leagues", p.leagues.joinToString(","))
-            .putBoolean("cupsAdded", true)
+            .putString("offered", CUPS.joinToString(","))
             .putString("format", p.format)
             .putString("language", p.language)
             .putBoolean("spoilerFree", p.spoilerFree)
@@ -50,8 +54,8 @@ class PrefsStore(context: Context) {
     }
 }
 
-/** The UEFA cups, in the feed's leagues like any other. */
-val CUPS = listOf("ucl", "uel", "uecl")
+/** The UEFA cups (clubs, then national teams), in the feed's leagues like any other. */
+val CUPS = listOf("ucl", "uel", "uecl", "unl")
 
 /** The TV's language when the feed has channels in it, else English. */
 fun deviceLanguage(): String = java.util.Locale.getDefault().language

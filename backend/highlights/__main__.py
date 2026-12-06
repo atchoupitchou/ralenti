@@ -64,7 +64,7 @@ def main(argv=None):
     def refresh():
         # a fresh connection each time: serve() calls this from another thread
         with closing(crawl.connect(a.db)) as db:
-            crawl.crawl(db, api_key)
+            crawl.crawl(db, api_key, pages=int(os.environ.get("CRAWL_PAGES") or 1))
             feed = build.build_feed(db)
         build.write_feed(feed, a.out)
         logging.info("feed: %d matches, %d videos", len(feed["matches"]),

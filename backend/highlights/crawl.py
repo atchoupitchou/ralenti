@@ -2,9 +2,11 @@
 
 Discovery uses each channel's public RSS feed (free, no quota). The "UULF"
 playlist feed lists long-form uploads only, so Shorts don't push highlights out
-of the 15-entry window. With a YouTube Data API key (YT_API_KEY), new videos are
-enriched with duration, audio language and region restrictions: one quota unit
-per 50 videos.
+of the 15-entry window. With a YouTube Data API key (YT_API_KEY), the same
+playlist is also read through the API, 50 uploads a page (one quota unit each):
+busy channels post more than 15 videos between two runs on cup nights. New
+videos are then enriched with duration, audio language and region restrictions:
+one quota unit per 50 videos.
 """
 
 from __future__ import annotations
@@ -102,6 +104,32 @@ def fetch_source(src: Source) -> list[dict]:
     return []
 
 
+def fetch_source_api(src: Source, api_key: str, pages: int = 1) -> list[dict]:
+    """The channel's long-form uploads through the Data API: 50 a page, newest first."""
+    out, token = [], None
+    for _ in range(pages):
+        q = {"part": "snippet", "playlistId": "UULF" + src.channel_id[2:], "maxResults": 50, "key": api_key}
+        if token:
+            q["pageToken"] = token
+        try:
+            data = json.loads(_get("https://www.googleapis.com/youtube/v3/playlistItems?" + urllib.parse.urlencode(q)))
+        except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+            log.debug("%s: API playlist failed: %s", src.key, exc)
+            break
+        for it in data.get("items", []):
+            sn = it.get("snippet", {})
+            vid = sn.get("resourceId", {}).get("videoId")
+            if not vid or not sn.get("publishedAt"):
+                continue
+            out.append({"id": vid, "title": sn.get("title", ""), "description": sn.get("description", "")[:500],
+                        "published": int(datetime.fromisoformat(sn["publishedAt"].replace("Z", "+00:00")).timestamp()),
+                        "views": None})
+        token = data.get("nextPageToken")
+        if not token:
+            break
+    return out
+
+
 def store(db: sqlite3.Connection, src: Source, entries: list[dict]) -> int:
     now = int(time.time())
     known = {r[0] for r in db.execute(
@@ -111,7 +139,7 @@ def store(db: sqlite3.Connection, src: Source, entries: list[dict]) -> int:
         db.execute(
             "INSERT INTO videos (id, source, title, description, published, views, first_seen) "
             "VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET "
-            "title=excluded.title, views=excluded.views",
+            "title=excluded.title, views=COALESCE(excluded.views, videos.views)",
             (e["id"], src.key, e["title"], e["description"], e["published"], e["views"], now))
     db.commit()
     return len({e["id"] for e in entries} - known)
@@ -161,9 +189,15 @@ def enrich(db: sqlite3.Connection, api_key: str, max_age_days: int = 21) -> int:
     return done
 
 
-def crawl(db: sqlite3.Connection, api_key: str | None = None, sources=SOURCES) -> dict:
+def crawl(db: sqlite3.Connection, api_key: str | None = None, sources=SOURCES, pages: int = 1) -> dict:
+    def fetch(src):
+        entries = fetch_source(src)
+        if api_key:  # RSS first: it carries the view counts the API listing lacks
+            seen = {e["id"] for e in entries}
+            entries += [e for e in fetch_source_api(src, api_key, pages) if e["id"] not in seen]
+        return entries
     with ThreadPoolExecutor(max_workers=8) as pool:
-        results = list(pool.map(fetch_source, sources))
+        results = list(pool.map(fetch, sources))
     new = {src.key: store(db, src, entries) for src, entries in zip(sources, results)}
     enriched = enrich(db, api_key) if api_key else 0
     log.info("crawl: %d new videos, %d enriched", sum(new.values()), enriched)

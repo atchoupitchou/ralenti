@@ -133,7 +133,7 @@
     <string name="player_builtin">Dans Ralenti</string>
     <string name="player_builtin_h">Sans changer d\'appli. YouTube prend le relais si la chaîne refuse</string>
     <string name="player_loading">Chargement de la vidéo…</string>
-    <string name="player_keys">OK pause · ◀ ▶ 10 s · Retour pour quitter</string>
+    <string name="player_keys">OK pause · ◀ ▶ avancer (maintenir pour accélérer) · Retour pour quitter</string>
     <string name="player_fallback">Cette chaîne n\'autorise que YouTube : ouverture de YouTube…</string>
     <string name="up_next">À suivre</string>
     <string name="up_next_in">Dans %1$d s</string>
@@ -164,4 +164,5 @@
         <item quantity="one">+%1$d version</item>
         <item quantity="other">+%1$d versions</item>
     </plurals>
+    <string name="player_other_version">Indisponible ici : une autre version</string>
 </resources>

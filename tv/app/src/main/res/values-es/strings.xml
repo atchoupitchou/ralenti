@@ -133,7 +133,7 @@
     <string name="player_builtin">En Ralenti</string>
     <string name="player_builtin_h">Sin cambiar de app. YouTube se abre si el canal no lo permite</string>
     <string name="player_loading">Cargando el vídeo…</string>
-    <string name="player_keys">OK pausa · ◀ ▶ 10 s · Atrás para salir</string>
+    <string name="player_keys">OK pausa · ◀ ▶ avanzar (mantén para ir más rápido) · Atrás para salir</string>
     <string name="player_fallback">Este canal solo se ve en YouTube: abriendo YouTube…</string>
     <string name="up_next">A continuación</string>
     <string name="up_next_in">En %1$d s</string>
@@ -164,4 +164,5 @@
         <item quantity="one">+%1$d versión</item>
         <item quantity="other">+%1$d versiones</item>
     </plurals>
+    <string name="player_other_version">No disponible aquí: otra versión</string>
 </resources>

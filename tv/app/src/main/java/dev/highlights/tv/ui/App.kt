@@ -159,9 +159,19 @@ fun App(vm: AppViewModel) {
                                     if (n == null) close()
                                     else { lastMatchId = n.first.id; stack = stack.dropLast(1) + Screen.Player(n.first.id, n.second.id, chained = true) }
                                 } else {
-                                    pop()
-                                    Toast.makeText(ctx, R.string.player_fallback, Toast.LENGTH_SHORT).show()
-                                    Launcher.play(ctx, v.id, "youtube")
+                                    // Often a version barred here (region, or "not on other sites"): the next
+                                    // best version of the same game first. YouTube would refuse a region block too.
+                                    val stats = state.feed?.let { Ranking.statsIndex(it) }.orEmpty()
+                                    val other = Ranking.rankedVideos(m, state.prefs, state.country, stats)
+                                        .firstOrNull { it.id != v.id && it.availableIn(state.country) != false && vm.embed.shouldTry(it) }
+                                    if (other != null) {
+                                        stack = stack.dropLast(1) + Screen.Player(m.id, other.id)
+                                        Toast.makeText(ctx, R.string.player_other_version, Toast.LENGTH_SHORT).show()
+                                    } else {
+                                        pop()
+                                        Toast.makeText(ctx, R.string.player_fallback, Toast.LENGTH_SHORT).show()
+                                        Launcher.play(ctx, v.id, "youtube")
+                                    }
                                 }
                             },
                             onNext = ::goNext,

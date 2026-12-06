@@ -26,6 +26,7 @@ LEAGUES = [
     {"key": "ucl", "name": "Champions League", "sport": "football", "color": "#0A1F5C"},
     {"key": "uel", "name": "Europa League", "sport": "football", "color": "#F26B1D"},
     {"key": "uecl", "name": "Conference League", "sport": "football", "color": "#16A34A"},
+    {"key": "unl", "name": "Nations League", "sport": "football", "color": "#1E3A8A"},
 ]
 LEAGUE_KEYS = [lg["key"] for lg in LEAGUES]
 

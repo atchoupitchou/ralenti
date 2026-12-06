@@ -32,6 +32,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
@@ -96,6 +98,12 @@ fun PlayerScreen(
     var lastToggle by remember { mutableLongStateOf(0L) }
     var done by remember { mutableStateOf(false) }       // failed or closed: ignore late events
     var ended by remember { mutableStateOf(false) }      // "up next" card showing
+    // Seeking: presses move a target on our bar at once; YouTube gets one seek when they stop,
+    // instead of reloading for every press (slow, and the bar jumped back meanwhile).
+    var scrub by remember { mutableStateOf<Double?>(null) }
+    var scrubRun by remember { mutableIntStateOf(0) }     // quick presses in a row: the step grows
+    var lastSeekKey by remember { mutableLongStateOf(0L) }
+    var seekTick by remember { mutableIntStateOf(0) }
 
     val ctx = LocalContext.current
     val main = remember { Handler(Looper.getMainLooper()) }
@@ -156,6 +164,25 @@ fun PlayerScreen(
         onDispose { lifecycle.removeObserver(obs) }
     }
 
+    fun nudge(dir: Int, held: Boolean) {
+        val now = SystemClock.uptimeMillis()
+        scrubRun = if (now - lastSeekKey < 700) scrubRun + 1 else 0
+        lastSeekKey = now
+        // 10 s a press; 20 s from the 4th quick press; 30 s from the 7th, or while the key is held.
+        val step = when { held || scrubRun >= 6 -> 30.0; scrubRun >= 3 -> 20.0; else -> 10.0 }
+        val end = if (dur > 1) dur - 1 else Double.MAX_VALUE
+        scrub = ((scrub ?: pos) + dir * step).coerceIn(0.0, end)
+        seekTick++
+    }
+    LaunchedEffect(seekTick) {
+        val t = scrub ?: return@LaunchedEffect
+        delay(450)                     // more presses coming: wait for the last one
+        js("p&&p.seekTo&&p.seekTo($t,true)")
+        pos = t
+        delay(1_500)                   // the player catches up: keep showing the target meanwhile
+        if (scrub == t) scrub = null
+    }
+
     BackHandler { done = true; onClose() }
 
     val focus = remember { FocusRequester() }
@@ -204,8 +231,8 @@ fun PlayerScreen(
                     }
                     KeyEvent.KEYCODE_MEDIA_PLAY -> { js("p.playVideo()"); true }
                     KeyEvent.KEYCODE_MEDIA_PAUSE -> { js("p.pauseVideo()"); true }
-                    KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_MEDIA_REWIND -> { js("seek(-10)"); pos = maxOf(0.0, pos - 10); true }
-                    KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> { js("seek(10)"); pos += 10; true }
+                    KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_MEDIA_REWIND -> { nudge(-1, e.nativeKeyEvent.repeatCount > 0); true }
+                    KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> { nudge(1, e.nativeKeyEvent.repeatCount > 0); true }
                     KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> true
                     else -> false
                 }
@@ -229,7 +256,7 @@ fun PlayerScreen(
 
         AnimatedVisibility(!ended && started && (showControls || !playing), enter = fadeIn(), exit = fadeOut(),
             modifier = Modifier.align(Alignment.BottomCenter)) {
-            Controls(match, source, playing, pos, dur)
+            Controls(match, source, playing, scrub ?: pos, dur, seeking = scrub != null)
         }
     }
 }
@@ -262,7 +289,7 @@ private fun UpNext(next: Triple<Match, Video, SourceInfo?>, onGo: () -> Unit) {
 private const val UP_NEXT_SECONDS = 6
 
 @Composable
-private fun Controls(match: Match, source: SourceInfo?, playing: Boolean, pos: Double, dur: Double) {
+private fun Controls(match: Match, source: SourceInfo?, playing: Boolean, pos: Double, dur: Double, seeking: Boolean) {
     Column(
         Modifier
             .fillMaxWidth()
@@ -280,12 +307,15 @@ private fun Controls(match: Match, source: SourceInfo?, playing: Boolean, pos: D
             source?.let { Text(it.short ?: it.name, fontSize = 15.sp, color = Muted) }
         }
         val frac = if (dur > 0) (pos / dur).coerceIn(0.0, 1.0).toFloat() else 0f
-        Box(Modifier.fillMaxWidth().height(5.dp).clip(RoundedCornerShape(3.dp)).background(Color.White.copy(alpha = 0.25f))) {
-            Box(Modifier.fillMaxWidth(frac).height(5.dp).background(Accent))
+        // Thicker while seeking, so the target reads from the sofa.
+        val bar = if (seeking) 9.dp else 5.dp
+        Box(Modifier.fillMaxWidth().height(bar).clip(RoundedCornerShape(4.dp)).background(Color.White.copy(alpha = 0.25f))) {
+            Box(Modifier.fillMaxWidth(frac).height(bar).background(Accent))
         }
         Row(Modifier.fillMaxWidth()) {
             Text("${formatDuration(pos.toInt()).ifEmpty { "0:00" }} / ${formatDuration(dur.toInt())}",
-                fontSize = 14.sp, color = Color.White, modifier = Modifier.weight(1f))
+                fontSize = if (seeking) 20.sp else 14.sp, color = if (seeking) Accent else Color.White,
+                fontWeight = if (seeking) FontWeight.Bold else null, modifier = Modifier.weight(1f))
             Text(stringResource(R.string.player_keys), fontSize = 14.sp, color = Muted)
         }
     }
@@ -299,15 +329,6 @@ private fun playerHtml(id: String) = """
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 var p;
-// Repeated presses add up: while a seek loads, getCurrentTime() still gives the old position.
-var tgt=null,tt;
-function seek(d){
-  if(!p||!p.getCurrentTime) return;
-  var end=(p.getDuration()||1e9)-1;
-  tgt=Math.max(0,Math.min(end,(tgt!==null?tgt:p.getCurrentTime())+d));
-  p.seekTo(tgt,true);
-  clearTimeout(tt); tt=setTimeout(function(){tgt=null;},1500);
-}
 function onYouTubeIframeAPIReady(){
   p=new YT.Player('p',{videoId:'$id',
     playerVars:{autoplay:1,controls:0,disablekb:1,fs:0,rel:0,iv_load_policy:3,playsinline:1},

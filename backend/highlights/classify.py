@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from datetime import datetime
 
 from .catalog import LANGUAGES, Source
-from .teams import EUROPE, TEAMS
+from .teams import EUROPE, NATIONS, TEAMS
 
 
 _AR_FOLD = str.maketrans({"\u0649": "\u064a", "\u0629": "\u0647", "\u0671": "\u0627"})
@@ -38,9 +38,9 @@ def _phrase_re(phrases) -> re.Pattern:
     return re.compile(rf"(?<![{_W}])(" + "|".join(re.escape(a) for a in alts) + rf")(?![{_W}])")
 
 
-# alias -> [(league, team_key)]; "europe" holds the cup-only clubs.
+# alias -> [(league, team_key)]; "europe" holds the cup-only clubs, "nations" the national teams.
 _ALIASES: dict[str, list[tuple[str, str]]] = {}
-for _lg, _teams in [*TEAMS.items(), ("europe", EUROPE)]:
+for _lg, _teams in [*TEAMS.items(), ("europe", EUROPE), ("nations", NATIONS)]:
     for _key, (_name, _aliases) in _teams.items():
         for _a in _aliases:
             _n = normalize(_a).strip()
@@ -73,7 +73,11 @@ CUPS = {
             "avrupa ligi", "europaleague"],
     "uecl": ["conference league", "europa conference league", "uefa conference league", "uecl",
              "ligue conference", "liga conferencia", "konferans ligi", "conferenceleague"],
+    # National teams, not clubs (see detect_cup_teams).
+    "unl": ["nations league", "uefa nations league", "ligue des nations", "liga de naciones", "liga das nacoes",
+            "nationenliga", "uluslar ligi", "unl", "nationsleague"],
 }
+NATIONAL_CUPS = {"unl"}
 _CUP_RE = {cup: _phrase_re(kws) for cup, kws in CUPS.items()}
 # Rejected in league games, fine in cup games: the cups' names and their rounds.
 _CUP_TERMS = [kw for kws in CUPS.values() for kw in kws] + [
@@ -191,7 +195,7 @@ def detect_teams(norm: str, hint: tuple = ()) -> tuple[str, tuple[str, str]] | N
     per_league: dict[str, list[str]] = {}
     for m in _team_hits(norm):
         for lg, key in _ALIASES[m.group(1)]:
-            if lg == "europe":
+            if lg in ("europe", "nations"):
                 continue
             seen = per_league.setdefault(lg, [])
             if key not in seen:
@@ -217,13 +221,16 @@ def detect_cup(norm: str) -> str | None:
     return found[0] if len(found) == 1 else None
 
 
-def detect_cup_teams(norm: str) -> tuple[str, str] | None:
-    """Two football clubs from anywhere, as "league:KEY" (keys repeat across leagues: FCB)."""
+def detect_cup_teams(norm: str, cup: str = "ucl") -> tuple[str, str] | None:
+    """Two football clubs from anywhere, as "league:KEY" (keys repeat across leagues: FCB);
+    two national teams for the Nations League."""
+    national = cup in NATIONAL_CUPS
     teams: list[str] = []
     for m in _team_hits(norm):
         # An alias shared by two clubs ("spurs") is settled by the football one; the rare tie
         # between two football clubs goes to the club of a league, listed first.
-        clubs = [f"{lg}:{key}" for lg, key in _ALIASES[m.group(1)] if lg != "nba"]
+        clubs = [f"{lg}:{key}" for lg, key in _ALIASES[m.group(1)]
+                 if (lg == "nations") == national and lg != "nba"]
         if clubs and clubs[0] not in teams:
             teams.append(clubs[0])
     return (teams[0], teams[1]) if len(teams) >= 2 else None
@@ -278,7 +285,7 @@ def classify(title: str, source: Source, *, duration: int | None = None,
             if int(m.group(1)) != current:
                 return None
     if cup:
-        teams = detect_cup_teams(norm)
+        teams = detect_cup_teams(norm, cup)
         found = (cup, teams) if teams else None
     else:
         found = detect_teams(norm, source.leagues)
@@ -291,5 +298,5 @@ def classify(title: str, source: Source, *, duration: int | None = None,
 def team_name(league: str, key: str) -> str:
     if ":" in key:  # a cup game: the club's own league is in the key
         league, key = key.split(":", 1)
-        return (EUROPE if league == "europe" else TEAMS[league])[key][0]
+        return {"europe": EUROPE, "nations": NATIONS}.get(league, TEAMS.get(league, {}))[key][0]
     return TEAMS[league][key][0]

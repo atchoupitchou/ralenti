@@ -68,6 +68,7 @@ private val DEFAULT_LEAGUES = listOf(
     League("ucl", "Champions League", "football", "#0A1F5C"),
     League("uel", "Europa League", "football", "#F26B1D"),
     League("uecl", "Conference League", "football", "#16A34A"),
+    League("unl", "Nations League", "football", "#1E3A8A"),
 )
 private val DEFAULT_LANGUAGES = listOf(
     "en" to "English", "fr" to "Français", "es" to "Español", "de" to "Deutsch", "it" to "Italiano",
@@ -94,7 +95,7 @@ private fun languagesOf(state: UiState) = state.feed?.languages?.toList() ?: DEF
 private fun LeaguePicker(leagues: List<League>, selected: List<String>, first: FocusRequester?,
                          height: Dp = 68.dp, onToggle: (String) -> Unit) {
     // Low tiles, emoji beside the name: nine leagues, the three cups and the buttons fit on one TV screen.
-    Column(verticalArrangement = Arrangement.spacedBy(if (height < 68.dp) 10.dp else 12.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(if (height < 56.dp) 8.dp else if (height < 68.dp) 10.dp else 12.dp)) {
         leagues.chunked(3).forEachIndexed { row, chunk ->
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 chunk.forEachIndexed { i, lg ->
@@ -236,11 +237,11 @@ fun OnboardingScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone:
             }
         }
         Spacer(Modifier.height(if (step == 0) 4.dp else 16.dp))
-        Text(stringResource(STEPS[step].title).uppercase(), fontFamily = Condensed, fontSize = 38.sp, color = Color.White)
+        Text(stringResource(STEPS[step].title).uppercase(), fontFamily = Condensed, fontSize = if (step == 0) 32.sp else 38.sp, color = Color.White)
         Text(stringResource(STEPS[step].hint), color = Muted, fontSize = 16.sp)
         Spacer(Modifier.height(if (step == 0) 4.dp else 16.dp))
         when (step) {
-            0 -> LeaguePicker(leaguesOf(state), p.leagues, first, height = 56.dp) { key ->
+            0 -> LeaguePicker(leaguesOf(state), p.leagues, first, height = 46.dp) { key ->
                 update { it.copy(leagues = if (key in it.leagues) it.leagues - key else it.leagues + key) }
             }
             1 -> FormatPicker(p.format, first) { f -> update { it.copy(format = f) } }
