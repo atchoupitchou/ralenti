@@ -21,8 +21,8 @@ android {
         applicationId = "app.ralenti.tv"
         minSdk = 23
         targetSdk = 35
-        versionCode = 9
-        versionName = "0.5.4"
+        versionCode = 10
+        versionName = "0.5.5"
         buildConfigField("String", "FEED_URL", "\"$feedUrl\"")
         resourceConfigurations += listOf("en", "fr", "es", "de", "it")  // drop other languages from libraries
     }
@@ -80,5 +80,6 @@ dependencies {
     implementation("io.coil-kt.coil3:coil-compose:3.0.4")
     implementation("io.coil-kt.coil3:coil-network-okhttp:3.0.4")
     implementation("com.google.zxing:core:3.5.3")  // QR codes for the VPN links
+    implementation("androidx.webkit:webkit:1.12.1")  // scripts injected in the player's frames
     testImplementation("junit:junit:4.13.2")
 }

@@ -47,6 +47,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -57,6 +58,8 @@ import dev.highlights.tv.UiState
 import dev.highlights.tv.data.League
 import dev.highlights.tv.data.Prefs
 import dev.highlights.tv.data.moveLeague
+import dev.highlights.tv.data.qualityLabel
+import dev.highlights.tv.data.VideoCodecs
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -80,6 +83,8 @@ private val DEFAULT_LEAGUES = listOf(
     League("ligaportugal", "Liga Portugal", "football", "#0A2240"),
     League("saudi", "Saudi Pro League", "football", "#00843D"),
     League("superlig", "Süper Lig", "football", "#E30A17"),
+    League("betclicelite", "Betclic Élite", "basketball", "#1A2A5E"),
+    League("euroleague", "EuroLeague", "basketball", "#F05A22"),
     League("ucl", "Champions League", "football", "#0A1F5C"),
     League("uel", "Europa League", "football", "#F26B1D"),
     League("uecl", "Conference League", "football", "#16A34A"),
@@ -108,10 +113,14 @@ private fun languagesOf(state: UiState) = state.feed?.languages?.toList() ?: DEF
 /** Rows on the home screen follow the order of selection, so the badge shows that number. */
 @Composable
 private fun LeaguePicker(leagues: List<League>, selected: List<String>, first: FocusRequester?,
-                         height: Dp = 68.dp, below: FocusRequester? = null, onToggle: (String) -> Unit) {
-    // Low tiles, emoji beside the name: nine leagues, the three cups and the buttons fit on one TV screen.
+                         height: Dp = 68.dp, below: FocusRequester? = null, compact: Boolean = false,
+                         onToggle: (String) -> Unit) {
+    // Low tiles, emoji beside the name: all the leagues and the buttons fit on one TV screen.
+    // Past five rows of three (16 leagues), the first run lays them out four by four.
+    val cols = if (compact && leagues.size > 15) 4 else 3
+    val narrow = cols == 4
     Column(verticalArrangement = Arrangement.spacedBy(if (height < 56.dp) 8.dp else if (height < 68.dp) 10.dp else 12.dp)) {
-        leagues.chunked(3).forEachIndexed { row, chunk ->
+        leagues.chunked(cols).forEachIndexed { row, chunk ->
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 chunk.forEachIndexed { i, lg ->
                     val index = selected.indexOf(lg.key)
@@ -120,16 +129,18 @@ private fun LeaguePicker(leagues: List<League>, selected: List<String>, first: F
                         onClick = { onToggle(lg.key) },
                         modifier = (if (row == 0 && i == 0 && first != null) Modifier.focusRequester(first) else Modifier)
                             // Nothing under this tile (last row, or the short row above it): Down goes to the buttons.
-                            .then(if (below != null && row * 3 + i + 3 >= leagues.size)
+                            .then(if (below != null && row * cols + i + cols >= leagues.size)
                                 Modifier.focusProperties { down = below } else Modifier),
+                        width = if (narrow) 196.dp else 240.dp,
                         height = height,
                         tint = parseColor(lg.color),
                         badge = (index + 1).toString(),
                     ) {
-                        Row(Modifier.padding(end = 30.dp), verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            Text(leagueEmoji(lg), fontSize = 18.sp)
-                            Text(lg.name.uppercase(), fontFamily = Condensed, fontSize = 20.sp, color = Color.White, maxLines = 1)
+                        Row(Modifier.padding(end = if (narrow) 22.dp else 30.dp), verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(if (narrow) 8.dp else 10.dp)) {
+                            Text(leagueEmoji(lg), fontSize = if (narrow) 16.sp else 18.sp)
+                            Text(lg.name.uppercase(), fontFamily = Condensed, fontSize = if (narrow) 16.sp else 20.sp,
+                                color = Color.White, maxLines = 1)
                         }
                     }
                 }
@@ -325,7 +336,7 @@ fun OnboardingScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone:
         Text(stringResource(STEPS[step].hint), color = Muted, fontSize = 16.sp)
         Spacer(Modifier.height(if (step == 0) 4.dp else 16.dp))
         when (step) {
-            0 -> LeaguePicker(leaguesOf(state), p.leagues, first, height = 46.dp, below = next) { key ->
+            0 -> LeaguePicker(leaguesOf(state), p.leagues, first, height = 46.dp, below = next, compact = true) { key ->
                 update { it.copy(leagues = if (key in it.leagues) it.leagues - key else it.leagues + key) }
             }
             1 -> FormatPicker(p.format, first, below = next) { f -> update { it.copy(format = f) } }
@@ -417,6 +428,30 @@ fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: (
                 }
             }
         }
+        if (p.player == "auto") item {
+            Section(stringResource(R.string.subtitles_title), stringResource(R.string.subtitles_h)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    SmallTile(!p.subtitles, stringResource(R.string.subtitles_off), stringResource(R.string.subtitles_off_h)) {
+                        update { it.copy(subtitles = false) }
+                    }
+                    SmallTile(p.subtitles, stringResource(R.string.subtitles_on), stringResource(R.string.subtitles_on_h)) {
+                        update { it.copy(subtitles = true) }
+                    }
+                }
+            }
+        }
+        if (p.player == "auto") item {
+            Section(stringResource(R.string.quality_title),
+                stringResource(R.string.quality_h) + "\n" + stringResource(R.string.hw_decoders, VideoCodecs.label().ifEmpty { "—" })) {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    // 4K only where the chip decodes it.
+                    listOfNotNull("auto", "hd2160".takeIf { VideoCodecs.vp9Uhd }, "hd1080", "hd720", "large").forEach { q ->
+                        Chip(selected = p.quality == q, onClick = { update { it.copy(quality = q) } },
+                            label = if (q == "auto") stringResource(R.string.quality_auto) else qualityLabel(q))
+                    }
+                }
+            }
+        }
         item {
             Section(stringResource(R.string.vpn_app), stringResource(if (vpnApps.isEmpty()) R.string.no_vpn else R.string.vpn_h)) {
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -489,9 +524,10 @@ fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: (
 
 @Composable
 private fun SmallTile(selected: Boolean, title: String, hint: String, onClick: () -> Unit) {
-    OptionTile(selected, onClick, width = 220.dp, height = 76.dp) {
+    // Room for a two-line hint, never cut.
+    OptionTile(selected, onClick, width = 220.dp, height = 88.dp) {
         Text(title, color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-        Text(hint, color = Muted, fontSize = 13.sp)
+        Text(hint, color = Muted, fontSize = 13.sp, lineHeight = 16.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
 

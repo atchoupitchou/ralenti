@@ -155,6 +155,11 @@ fun App(vm: AppViewModel) {
                             stack = stack.dropLast(1) + Screen.Player(nm.id, nv.id, chained = true)
                         }
                         PlayerScreen(m, v, state.feed?.sources?.get(v.src),
+                            quality = state.prefs.quality,
+                            onQuality = { q -> vm.updatePrefs { it.copy(quality = q) } },
+                            subtitles = state.prefs.subtitles,
+                            language = state.prefs.language,
+                            onSubtitles = { on -> vm.updatePrefs { it.copy(subtitles = on) } },
                             next = next?.let { (nm, nv) -> Triple(nm, nv, state.feed?.sources?.get(nv.src)) },
                             onPlaying = { vm.embed.worked(v) },
                             onFailed = {

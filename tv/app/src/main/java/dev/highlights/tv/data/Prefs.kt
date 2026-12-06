@@ -10,6 +10,8 @@ data class Prefs(
     val language: String = deviceLanguage(),
     val spoilerFree: Boolean = false,
     val player: String = "auto",          // auto (built-in player, YouTube app as fallback) | youtube | smarttube
+    val quality: String = "hd1080",       // built-in player: the best definition up to this one (see QUALITIES)
+    val subtitles: Boolean = false,       // built-in player: YouTube's subtitles
     val vpnPackage: String? = null,
     val feedUrl: String = BuildConfig.FEED_URL,
 )
@@ -30,6 +32,8 @@ class PrefsStore(context: Context) {
             language = sp.getString("language", d.language)!!,
             spoilerFree = sp.getBoolean("spoilerFree", d.spoilerFree),
             player = sp.getString("player", d.player)!!,
+            quality = sp.getString("quality", d.quality)!!.takeIf { it in QUALITIES } ?: d.quality,
+            subtitles = sp.getBoolean("subtitles", d.subtitles),
             vpnPackage = sp.getString("vpnPackage", null),
             // The feed's first home, saved by earlier versions: now the app's own domain.
             feedUrl = sp.getString("feedUrl", d.feedUrl)!!
@@ -50,10 +54,21 @@ class PrefsStore(context: Context) {
             .putString("language", p.language)
             .putBoolean("spoilerFree", p.spoilerFree)
             .putString("player", p.player)
+            .putString("quality", p.quality)
+            .putBoolean("subtitles", p.subtitles)
             .putString("vpnPackage", p.vpnPackage)
             .putString("feedUrl", p.feedUrl)
             .apply()
     }
+}
+
+/** Definitions the built-in player can ask YouTube for, best first; "auto" leaves it to YouTube. */
+val QUALITIES = listOf("auto", "hd2160", "hd1440", "hd1080", "hd720", "large", "medium", "small", "tiny")
+
+/** "hd1080" -> "1080p", for the screen. */
+fun qualityLabel(q: String): String = when (q) {
+    "hd2160" -> "4K"; "hd1440" -> "1440p"; "hd1080" -> "1080p"; "hd720" -> "720p"
+    "large" -> "480p"; "medium" -> "360p"; "small" -> "240p"; "tiny" -> "144p"; else -> "Auto"
 }
 
 /** The UEFA cups (clubs, then national teams), in the feed's leagues like any other. */

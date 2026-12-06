@@ -8,6 +8,8 @@ import android.view.KeyEvent
 import android.view.ViewGroup
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -64,6 +66,10 @@ import dev.highlights.tv.data.SourceInfo
 import dev.highlights.tv.data.Video
 import dev.highlights.tv.data.formatDuration
 import dev.highlights.tv.data.isVideoId
+import dev.highlights.tv.data.QUALITIES
+import dev.highlights.tv.data.qualityLabel
+import dev.highlights.tv.data.VideoCodecs
+import dev.highlights.tv.data.codecsToAvoid
 import kotlinx.coroutines.delay
 
 /**
@@ -83,6 +89,13 @@ fun PlayerScreen(
     onFailed: () -> Unit,
     onNext: () -> Unit,
     onClose: () -> Unit,
+    /** The preferred definition (Prefs.quality), changed here with Up/Down and saved by [onQuality]. */
+    quality: String = "hd1080",
+    onQuality: (String) -> Unit = {},
+    /** Subtitles (Prefs.subtitles), in [language] when the video has it; the remote's CC key toggles them. */
+    subtitles: Boolean = false,
+    language: String = "en",
+    onSubtitles: (Boolean) -> Unit = {},
 ) {
     val failed by rememberUpdatedState(onFailed)
     val playingCb by rememberUpdatedState(onPlaying)
@@ -104,6 +117,14 @@ fun PlayerScreen(
     var scrub by remember { mutableStateOf<Double?>(null) }
     var scrubRun by remember { mutableIntStateOf(0) }     // quick presses in a row: the step grows
     var lastSeekKey by remember { mutableLongStateOf(0L) }
+    // Definition: the wish (saved in Prefs), what YouTube plays, what this video offers.
+    var wantQ by remember { mutableStateOf(quality) }
+    var playingQ by remember { mutableStateOf<String?>(null) }
+    var availableQ by remember { mutableStateOf(emptyList<String>()) }
+    var qualityTouched by remember { mutableLongStateOf(-10_000L) }
+    val qualityCb by rememberUpdatedState(onQuality)
+    var wantCC by remember { mutableStateOf(subtitles) }
+    val subtitlesCb by rememberUpdatedState(onSubtitles)
     var seekTick by remember { mutableIntStateOf(0) }
 
     val ctx = LocalContext.current
@@ -119,6 +140,10 @@ fun PlayerScreen(
             @SuppressLint("SetJavaScriptEnabled")
             settings.javaScriptEnabled = true
             settings.mediaPlaybackRequiresUserGesture = false
+            // Run in YouTube's own frame (the player is an iframe our page cannot reach).
+            if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+                WebViewCompat.addDocumentStartJavaScript(this, frameScript(codecsToAvoid(VideoCodecs.hardware)), YOUTUBE_ORIGINS)
+            }
         }
     }
     fun js(code: String) = web.evaluateJavascript(code, null)
@@ -140,12 +165,18 @@ fun PlayerScreen(
             }
             @JavascriptInterface fun time(p: Double, d: Double) = main.post { pos = p; if (d > 0) dur = d }
             @JavascriptInterface fun error(code: Int) = main.post { fail() }
+            /** From YouTube's frame: the definition playing and the ones this video has (best first). */
+            @JavascriptInterface fun quality(current: String, available: String) = main.post {
+                playingQ = current
+                availableQ = available.split(",").filter { it in QUALITIES && it != "auto" }
+            }
         }, "Ralenti")
         // The id goes into the page's JavaScript: never anything but a plain YouTube id (the feed
         // is already filtered; this is the last line of defence).
         if (!isVideoId(video.id)) { main.post { fail() }; return@DisposableEffect onDispose { web.destroy() } }
         // YouTube asks embedders to identify themselves with a Referer: the page gets an https origin.
-        web.loadDataWithBaseURL("https://ralenti.app/", playerHtml(video.id), "text/html", "utf-8", null)
+        web.loadDataWithBaseURL("https://ralenti.app/", playerHtml(video.id, quality.takeIf { it in QUALITIES } ?: "hd1080", subtitles,
+            language.takeIf { Regex("[a-z]{2}").matches(it) } ?: "en"), "text/html", "utf-8", null)
         onDispose {
             done = true
             web.removeJavascriptInterface("Ralenti")
@@ -233,11 +264,33 @@ fun PlayerScreen(
                         }
                         true
                     }
+                    KeyEvent.KEYCODE_CAPTIONS -> {
+                        wantCC = !wantCC
+                        subtitlesCb(wantCC)
+                        js("setCC($wantCC)")
+                        true
+                    }
                     KeyEvent.KEYCODE_MEDIA_PLAY -> { js("p.playVideo()"); true }
                     KeyEvent.KEYCODE_MEDIA_PAUSE -> { js("p.pauseVideo()"); true }
                     KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_MEDIA_REWIND -> { nudge(-1, e.nativeKeyEvent.repeatCount > 0); true }
                     KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> { nudge(1, e.nativeKeyEvent.repeatCount > 0); true }
-                    KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> true
+                    // Up: a sharper picture, Down: a lighter one. Saved as the preference for every video.
+                    KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> {
+                        val steps = listOf("auto") + availableQ
+                        if (steps.size > 1) {
+                            val i = steps.indexOf(wantQ).takeIf { it >= 0 }
+                                ?: steps.indexOfFirst { it != "auto" && QUALITIES.indexOf(it) >= QUALITIES.indexOf(wantQ) }.takeIf { it >= 0 }
+                                ?: steps.lastIndex
+                            val j = (if (code == KeyEvent.KEYCODE_DPAD_UP) i - 1 else i + 1).coerceIn(0, steps.lastIndex)
+                            if (steps[j] != wantQ) {
+                                wantQ = steps[j]
+                                qualityCb(wantQ)
+                                js("setQ('$wantQ')")
+                            }
+                            qualityTouched = lastKey
+                        }
+                        true
+                    }
                     else -> false
                 }
             },
@@ -260,7 +313,8 @@ fun PlayerScreen(
 
         AnimatedVisibility(!ended && started && (showControls || !playing), enter = fadeIn(), exit = fadeOut(),
             modifier = Modifier.align(Alignment.BottomCenter)) {
-            Controls(match, source, playing, scrub ?: pos, dur, seeking = scrub != null)
+            Controls(match, source, playing, scrub ?: pos, dur, seeking = scrub != null,
+                quality = qualityText(wantQ, playingQ), qualityActive = lastKey - qualityTouched < 3_000)
         }
     }
 }
@@ -293,7 +347,8 @@ private fun UpNext(next: Triple<Match, Video, SourceInfo?>, onGo: () -> Unit) {
 private const val UP_NEXT_SECONDS = 6
 
 @Composable
-private fun Controls(match: Match, source: SourceInfo?, playing: Boolean, pos: Double, dur: Double, seeking: Boolean) {
+private fun Controls(match: Match, source: SourceInfo?, playing: Boolean, pos: Double, dur: Double, seeking: Boolean,
+                     quality: String? = null, qualityActive: Boolean = false) {
     Column(
         Modifier
             .fillMaxWidth()
@@ -309,6 +364,12 @@ private fun Controls(match: Match, source: SourceInfo?, playing: Boolean, pos: D
             Text("${match.home} – ${match.away}", fontFamily = Condensed, fontSize = 24.sp, color = Color.White,
                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
             source?.let { Text(it.short ?: it.name, fontSize = 15.sp, color = Muted) }
+            if (quality != null) {
+                Text(if (qualityActive) "▲ $quality ▼" else quality,
+                    modifier = Modifier.background(if (qualityActive) Accent else Color.White.copy(alpha = 0.15f), RoundedCornerShape(6.dp))
+                        .padding(horizontal = 8.dp, vertical = 3.dp),
+                    fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = if (qualityActive) OnAccent else Color.White)
+            }
         }
         val frac = if (dur > 0) (pos / dur).coerceIn(0.0, 1.0).toFloat() else 0f
         // Thicker while seeking, so the target reads from the sofa.
@@ -325,8 +386,97 @@ private fun Controls(match: Match, source: SourceInfo?, playing: Boolean, pos: D
     }
 }
 
+/** "Auto · 720p" when YouTube chooses, else what plays ("1080p"), or the wish while loading. */
+private fun qualityText(want: String, playing: String?): String? {
+    val now = playing?.takeIf { it in QUALITIES && it != "auto" }?.let { qualityLabel(it) }
+    return when {
+        want == "auto" -> listOfNotNull("Auto", now).joinToString(" · ")
+        else -> now ?: qualityLabel(want)
+    }
+}
+
+private val YOUTUBE_ORIGINS = setOf("https://www.youtube.com", "https://www.youtube-nocookie.com")
+
+/**
+ * Runs in YouTube's frame. First, the codecs this device would decode in software are said to be
+ * unsupported (see VideoCodecs): YouTube streams AV1 to any browser that claims it, and a TV's CPU
+ * decoding AV1 in software stutters (the test TV's MediaTek has hardware VP9, H.264, HEVC only).
+ * Then it takes the definition and subtitle wishes the page above sends.
+ */
+private fun frameScript(avoid: List<String>): String {
+    val pattern = avoid.mapNotNull { mapOf("av1" to "av01|av1", "vp9" to "vp09|vp9")[it] }.joinToString("|")
+    val codecs = if (pattern.isEmpty()) "" else """
+  var no=function(t){ return /$pattern/i.test(String(t||'')); };
+  [window.MediaSource, window.ManagedMediaSource].forEach(function(M){
+    if(!M||!M.isTypeSupported) return;
+    var f=M.isTypeSupported.bind(M);
+    M.isTypeSupported=function(t){ return no(t)?false:f(t); };
+  });
+  var cpt=HTMLMediaElement.prototype.canPlayType;
+  HTMLMediaElement.prototype.canPlayType=function(t){ return no(t)?'':cpt.call(this,t); };
+  var mc=navigator.mediaCapabilities;
+  if(mc&&mc.decodingInfo){
+    var d=mc.decodingInfo.bind(mc);
+    mc.decodingInfo=function(c){
+      if(c&&c.video&&no(c.video.contentType)) return Promise.resolve({supported:false,smooth:false,powerEfficient:false});
+      return d(c);
+    };
+  }"""
+    return "(function(){" + codecs + CONTROLS
+}
+
+private val CONTROLS = """
+  // Definition: the page above sends the wish; the best level up to it is fixed on the player.
+  // Asked in YouTube's frame, since the iframe API's own setPlaybackQuality no longer does anything.
+  var ORDER=['hd2160','hd1440','hd1080','hd720','large','medium','small','tiny'], want=null, done='';
+  var cc=false, lang='', ccDone='';
+  // Subtitles: off unless asked (YouTube may turn them on from its own settings); on, in the
+  // viewer's language when the video has it, else in the video's own.
+  function captions(mp, vid){
+    if(!mp.getOption) return;
+    var track=mp.getOption('captions','track')||{};
+    if(!cc){
+      if(track.languageCode){ if(mp.unloadModule){ mp.unloadModule('captions'); mp.unloadModule('cc'); } }
+      return;
+    }
+    if(ccDone===vid&&track.languageCode) return;
+    if(mp.loadModule) mp.loadModule('captions');
+    var list=mp.getOption('captions','tracklist')||[];
+    var t=list.filter(function(x){ return x.languageCode&&x.languageCode.indexOf(lang)===0; })[0]||list[0];
+    if(t){ mp.setOption('captions','track',t); ccDone=vid; }
+  }
+  function apply(){
+    var mp=document.getElementById('movie_player');
+    if(!want||!mp||!mp.getAvailableQualityLevels) return;
+    captions(mp, mp.getVideoData?mp.getVideoData().video_id:'');
+    var av=(mp.getAvailableQualityLevels()||[]).filter(function(q){ return ORDER.indexOf(q)>=0; });
+    if(!av.length) return;
+    var key=want+'|'+av.join(',')+'|'+(mp.getVideoData?mp.getVideoData().video_id:'');
+    if(key!==done){
+      done=key;
+      if(want==='auto'){ if(mp.setPlaybackQualityRange) mp.setPlaybackQualityRange('auto','auto'); }
+      else {
+        var cap=ORDER.indexOf(want), q=av.filter(function(x){ return ORDER.indexOf(x)>=cap; })[0]||av[av.length-1];
+        if(mp.setPlaybackQualityRange) mp.setPlaybackQualityRange(q,q);
+        if(mp.setPlaybackQuality) mp.setPlaybackQuality(q);
+      }
+    }
+    parent.postMessage({ralentiQ:mp.getPlaybackQuality(), ralentiQs:av}, '*');
+  }
+  window.addEventListener('message', function(e){
+    var m=e.data;
+    if(m&&typeof m.ralentiWant==='string'){
+      if(m.ralentiWant!==want) done='';
+      if(!!m.ralentiCC!==cc) ccDone='';
+      want=m.ralentiWant; cc=!!m.ralentiCC; lang=String(m.ralentiLang||'');
+      apply();
+    }
+  });
+  setInterval(apply, 1500);
+})();"""
+
 /** controls=0: our own controls. rel=0: suggestions from the same channel only. */
-private fun playerHtml(id: String) = """
+private fun playerHtml(id: String, quality: String, subtitles: Boolean, lang: String) = """
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>html,body{margin:0;background:#000;height:100%;overflow:hidden}#p{width:100vw;height:100vh}</style>
 </head><body><div id="p"></div>
@@ -343,4 +493,14 @@ function onYouTubeIframeAPIReady(){
     }});
   setInterval(function(){ if(p&&p.getCurrentTime) Ralenti.time(p.getCurrentTime()||0,p.getDuration()||0); },500);
 }
+var wantQ='$quality', wantCC=$subtitles;
+function tell(){ var f=document.querySelector('iframe'); if(f) f.contentWindow.postMessage({ralentiWant:wantQ, ralentiCC:wantCC, ralentiLang:'$lang'},'*'); }
+function setQ(q){ wantQ=q; tell(); }
+function setCC(on){ wantCC=on; tell(); }
+// The player's frame may load after onReady: keep telling it until it answers.
+var told=setInterval(tell,1000);
+window.addEventListener('message', function(e){
+  var d=e.data; if(!d||typeof d.ralentiQ!=='string') return;
+  clearInterval(told); Ralenti.quality(d.ralentiQ, (d.ralentiQs||[]).join(','));
+});
 </script></body></html>"""
