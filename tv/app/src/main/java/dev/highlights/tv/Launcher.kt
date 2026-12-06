@@ -44,6 +44,7 @@ object Launcher {
         val m = Regex("v=([\\w-]{11})").find(url)
         if (m != null) return play(ctx, m.groupValues[1], player)
         val uri = Uri.parse(url)
+        if (uri.scheme != "https") return  // links come from the feed: no http, intent: or file:
         val pkg = listOf(YOUTUBE_TV, YOUTUBE).firstOrNull { installed(ctx, it) }
         try {
             ctx.startActivity(Intent(Intent.ACTION_VIEW, uri).apply { pkg?.let { setPackage(it) } }

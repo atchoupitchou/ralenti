@@ -18,7 +18,7 @@ class FeedRepository(context: Context, private val client: OkHttpClient) {
     private val json = Json { ignoreUnknownKeys = true }
 
     suspend fun loadCached(): Feed? = withContext(Dispatchers.IO) {
-        runCatching { json.decodeFromString<Feed>(file.readText()) }.getOrNull()
+        runCatching { json.decodeFromString<Feed>(file.readText()).sanitized() }.getOrNull()
     }
 
     /** New feed, or null when unchanged since the cached one. */
@@ -30,7 +30,7 @@ class FeedRepository(context: Context, private val client: OkHttpClient) {
             if (resp.code == 304) return@withContext null
             if (!resp.isSuccessful) error("HTTP ${resp.code}")
             val body = resp.body!!.string()
-            val feed = json.decodeFromString<Feed>(body)
+            val feed = json.decodeFromString<Feed>(body).sanitized()
             val tmp = File(file.path + ".tmp")
             tmp.writeText(body)
             tmp.renameTo(file)

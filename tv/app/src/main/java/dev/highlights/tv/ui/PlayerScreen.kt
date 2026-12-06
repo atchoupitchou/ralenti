@@ -63,6 +63,7 @@ import dev.highlights.tv.data.Match
 import dev.highlights.tv.data.SourceInfo
 import dev.highlights.tv.data.Video
 import dev.highlights.tv.data.formatDuration
+import dev.highlights.tv.data.isVideoId
 import kotlinx.coroutines.delay
 
 /**
@@ -140,6 +141,9 @@ fun PlayerScreen(
             @JavascriptInterface fun time(p: Double, d: Double) = main.post { pos = p; if (d > 0) dur = d }
             @JavascriptInterface fun error(code: Int) = main.post { fail() }
         }, "Ralenti")
+        // The id goes into the page's JavaScript: never anything but a plain YouTube id (the feed
+        // is already filtered; this is the last line of defence).
+        if (!isVideoId(video.id)) { main.post { fail() }; return@DisposableEffect onDispose { web.destroy() } }
         // YouTube asks embedders to identify themselves with a Referer: the page gets an https origin.
         web.loadDataWithBaseURL("https://ralenti.app/", playerHtml(video.id), "text/html", "utf-8", null)
         onDispose {

@@ -2,6 +2,18 @@ package dev.highlights.tv.data
 
 import kotlinx.serialization.Serializable
 
+/** A YouTube video id: 11 characters, nothing else. Anything else in the feed is dropped. */
+private val VIDEO_ID = Regex("[A-Za-z0-9_-]{11}")
+fun isVideoId(id: String) = VIDEO_ID.matches(id)
+
+/**
+ * The feed with every video whose id isn't a plain YouTube id removed: ids end up in URLs and
+ * in the embedded player's JavaScript, so a tampered feed must not be able to inject anything.
+ */
+fun Feed.sanitized(): Feed = copy(matches = matches.mapNotNull { m ->
+    m.copy(videos = m.videos.filter { isVideoId(it.id) }).takeIf { it.videos.isNotEmpty() }
+})
+
 /** Mirrors backend/highlights/build.py. Unknown fields are ignored, so the feed can grow. */
 @Serializable
 data class Feed(
