@@ -79,11 +79,13 @@ def build() -> None:
     for name, text in files.items():
         (OUT / name).write_text(text, encoding="utf-8")
     # Added to an iPhone's home screen or installed from a browser: an icon and a window of its own.
-    shutil.copyfile(ROOT / "docs" / "brand" / "icon512.png", OUT / "icon.png")
+    # The app icon on the brand background (web/icon.png, made from assets/icon.svg).
+    shutil.copyfile(ROOT / "web" / "icon.png", OUT / "ralenti-icon.png")
+    (OUT / "icon.png").unlink(missing_ok=True)
     (OUT / "manifest.webmanifest").write_text(json.dumps({
         "name": "Ralenti", "short_name": "Ralenti", "start_url": "./", "scope": "./",
         "display": "standalone", "background_color": "#0A1610", "theme_color": "#0A1610",
-        "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}],
+        "icons": [{"src": "ralenti-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}],
     }, indent=1), encoding="utf-8")
     html = (SRC / "index.html").read_text(encoding="utf-8")
     for name, h in stamp.items():

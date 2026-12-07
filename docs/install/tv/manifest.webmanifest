@@ -8,7 +8,7 @@
  "theme_color": "#0A1610",
  "icons": [
   {
-   "src": "icon.png",
+   "src": "ralenti-icon.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
