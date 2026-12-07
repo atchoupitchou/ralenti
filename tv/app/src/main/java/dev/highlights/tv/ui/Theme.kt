@@ -321,10 +321,10 @@ fun OptionTile(
             Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.Center, content = content)
             if (selected) {
-                Box(Modifier.align(Alignment.TopEnd).padding(8.dp).size(24.dp).background(Accent, CircleShape),
+                Box(Modifier.align(Alignment.TopEnd).padding(7.dp).size(20.dp).background(Accent, CircleShape),
                     contentAlignment = Alignment.Center) {
-                    if (badge == null) Icon(Icons.Default.Check, null, tint = OnAccent, modifier = Modifier.size(16.dp))
-                    else Text(badge, color = OnAccent, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    if (badge == null) Icon(Icons.Default.Check, null, tint = OnAccent, modifier = Modifier.size(13.dp))
+                    else Text(badge, color = OnAccent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }

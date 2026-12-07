@@ -99,7 +99,7 @@ fun MatchScreen(m: Match, fmt: String?, state: UiState, actions: Actions) {
                         horizontalArrangement = Arrangement.spacedBy(18.dp)) {
                         Box(Modifier.size(176.dp, 99.dp).clip(RoundedCornerShape(8.dp)).background(PanelHi)) {
                             if (state.prefs.spoilerFree) {
-                                Text(flag(src?.country ?: ""), fontSize = 36.sp, modifier = Modifier.align(Alignment.Center))
+                                Text(flag(src?.country ?: ""), fontSize = 26.sp, modifier = Modifier.align(Alignment.Center))
                             } else {
                                 AsyncImage(model = v.thumbnail, contentDescription = null,
                                     contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())

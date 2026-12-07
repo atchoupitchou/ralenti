@@ -67,7 +67,7 @@ jobs:
         run: |
           mkdir site
           cp backend/out/feed.json backend/out/feed.json.gz site/
-          cp docs/install/index.html site/
+          cp -r docs/install/. site/
           # The latest released APK, served next to the install guide (short URL for the TV).
           gh release download --repo "${{ github.repository }}" --pattern ralenti.apk --dir site || true
           # What the app checks to offer the update itself (the APK's hash catches a cut download).

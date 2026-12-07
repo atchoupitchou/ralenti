@@ -297,7 +297,7 @@ private fun Rail(leagues: List<League>, selected: String?, expanded: Boolean, on
         Spacer(Modifier.height(12.dp))
         RailItem(expanded, selected == null, stringResource(R.string.all_leagues), { onSelect(null) },
             if (selected == null) Modifier.focusRequester(current) else Modifier) {
-            Icon(Icons.Default.Home, null, modifier = Modifier.size(24.dp))
+            Icon(Icons.Default.Home, null, modifier = Modifier.size(20.dp))
         }
         // Leagues scroll on their own when there are more than fit.
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()),

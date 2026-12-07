@@ -19,6 +19,17 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Place
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.tv.material3.Icon
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -114,7 +125,7 @@ private fun languagesOf(state: UiState) = state.feed?.languages?.toList() ?: DEF
 @Composable
 private fun LeaguePicker(leagues: List<League>, selected: List<String>, first: FocusRequester?,
                          height: Dp = 68.dp, below: FocusRequester? = null, compact: Boolean = false,
-                         onToggle: (String) -> Unit) {
+                         tileWidth: Dp? = null, onToggle: (String) -> Unit) {
     // Low tiles, emoji beside the name: all the leagues and the buttons fit on one TV screen.
     // Past five rows of three (16 leagues), the first run lays them out four by four.
     val cols = if (compact && leagues.size > 15) 4 else 3
@@ -131,15 +142,15 @@ private fun LeaguePicker(leagues: List<League>, selected: List<String>, first: F
                             // Nothing under this tile (last row, or the short row above it): Down goes to the buttons.
                             .then(if (below != null && row * cols + i + cols >= leagues.size)
                                 Modifier.focusProperties { down = below } else Modifier),
-                        width = if (narrow) 196.dp else 240.dp,
+                        width = tileWidth ?: if (narrow) 196.dp else 240.dp,
                         height = height,
                         tint = parseColor(lg.color),
                         badge = (index + 1).toString(),
                     ) {
                         Row(Modifier.padding(end = if (narrow) 22.dp else 30.dp), verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(if (narrow) 8.dp else 10.dp)) {
-                            Text(leagueEmoji(lg), fontSize = if (narrow) 16.sp else 18.sp)
-                            Text(lg.name.uppercase(), fontFamily = Condensed, fontSize = if (narrow) 16.sp else 20.sp,
+                            Text(leagueEmoji(lg), fontSize = if (narrow || tileWidth != null) 14.sp else 16.sp)
+                            Text(lg.name.uppercase(), fontFamily = Condensed, fontSize = if (narrow || tileWidth != null) 16.sp else 20.sp,
                                 color = Color.White, maxLines = 1)
                         }
                     }
@@ -212,6 +223,7 @@ private fun LeagueOrder(leagues: List<League>, order: List<String>, onMove: (Str
 
 @Composable
 private fun FormatPicker(selected: String, first: FocusRequester?, height: Dp = 140.dp, below: FocusRequester? = null,
+                         tileWidth: Dp = 260.dp,
                          onPick: (String) -> Unit) {
     Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         FORMATS.forEachIndexed { i, f ->
@@ -220,14 +232,14 @@ private fun FormatPicker(selected: String, first: FocusRequester?, height: Dp = 
                 onClick = { onPick(f.key) },
                 modifier = (if (i == 0 && first != null) Modifier.focusRequester(first) else Modifier)
                     .then(if (below != null) Modifier.focusProperties { down = below } else Modifier),
-                width = 260.dp, height = height,
+                width = tileWidth, height = height,
             ) {
-                Text(LocalContext.current.fmtLabel(f.key).uppercase(), fontFamily = Condensed, fontSize = 24.sp, color = Color.White)
+                Text(LocalContext.current.fmtLabel(f.key).uppercase(), fontFamily = Condensed, fontSize = if (tileWidth < 240.dp) 20.sp else 24.sp, color = Color.White, maxLines = 1)
                 Text(stringResource(f.length), color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                 Text(stringResource(f.what), color = Muted, fontSize = 13.sp)
                 Spacer(Modifier.height(8.dp))
-                Box(Modifier.width(200.dp).height(6.dp).background(PanelHi, RoundedCornerShape(3.dp))) {
-                    Box(Modifier.width(200.dp * f.bar).height(6.dp).background(Accent, RoundedCornerShape(3.dp)))
+                Box(Modifier.width(tileWidth - 60.dp).height(6.dp).background(PanelHi, RoundedCornerShape(3.dp))) {
+                    Box(Modifier.width((tileWidth - 60.dp) * f.bar).height(6.dp).background(Accent, RoundedCornerShape(3.dp)))
                 }
             }
         }
@@ -236,7 +248,7 @@ private fun FormatPicker(selected: String, first: FocusRequester?, height: Dp = 
 
 @Composable
 private fun LanguagePicker(languages: List<Pair<String, String>>, selected: String, first: FocusRequester?,
-                           below: FocusRequester? = null, onPick: (String) -> Unit) {
+                           below: FocusRequester? = null, tileWidth: Dp = 150.dp, onPick: (String) -> Unit) {
     // Five per row: nine languages no longer run off the screen.
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         languages.chunked(5).forEachIndexed { row, chunk ->
@@ -248,9 +260,9 @@ private fun LanguagePicker(languages: List<Pair<String, String>>, selected: Stri
                         modifier = (if (row == 0 && i == 0 && first != null) Modifier.focusRequester(first) else Modifier)
                             .then(if (below != null && row * 5 + i + 5 >= languages.size)
                                 Modifier.focusProperties { down = below } else Modifier),
-                        width = 150.dp, height = 84.dp,
+                        width = tileWidth, height = if (tileWidth < 150.dp) 64.dp else 84.dp,
                     ) {
-                        Text(LANG_FLAGS[code]?.let { flag(it) } ?: "🌐", fontSize = 24.sp)
+                        Text(LANG_FLAGS[code]?.let { flag(it) } ?: "🌐", fontSize = 18.sp)
                         Text(name, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
                     }
                 }
@@ -293,7 +305,7 @@ private fun IntroScreen(onStart: () -> Unit) {
             INTRO.forEach { pt ->
                 Column(Modifier.width(250.dp).background(Panel, RoundedCornerShape(14.dp)).padding(18.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(pt.icon, fontSize = 26.sp)
+                    Text(pt.icon, fontSize = 20.sp)
                     Text(stringResource(pt.title), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
                     Text(stringResource(pt.text), color = Muted, fontSize = 14.sp, lineHeight = 19.sp)
                 }
@@ -360,163 +372,236 @@ fun OnboardingScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone:
 // ---------- Settings ----------
 
 /** Every change applies at once; Back or Done returns home. */
+/** The Settings tabs, in the left menu. */
+private enum class SettingsTab(val title: Int, val icon: ImageVector) {
+    Leagues(R.string.tab_leagues, Icons.AutoMirrored.Filled.List),
+    Highlights(R.string.tab_highlights, Icons.Default.DateRange),
+    Player(R.string.tab_player, Icons.Default.PlayArrow),
+    Vpn(R.string.tab_vpn, Icons.Default.Place),
+    About(R.string.tab_about, Icons.Default.Info),
+}
+
+/**
+ * Tabs on the left, the chosen tab's settings on the right. Focusing a tab shows it; Right goes
+ * into it, Left comes back to the menu. Back leaves Settings.
+ */
 @Composable
 fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: () -> Unit,
                    onCheckUpdate: () -> Unit = {}, onOpenUpdate: () -> Unit = {}) {
-    val ctx = LocalContext.current
-    val p = state.prefs
-    val vpnApps = remember { Launcher.vpnApps(ctx) }
-    val hasSmartTube = remember { Launcher.smartTubeInstalled(ctx) }
-    val noneLabel = stringResource(R.string.none)
-    val first = remember { FocusRequester() }
-    LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
+    var tab by rememberSaveable { mutableStateOf(SettingsTab.Leagues) }
+    val tabFocus = remember { SettingsTab.entries.associateWith { FocusRequester() } }
+    var inContent by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { runCatching { tabFocus.getValue(tab).requestFocus() } }
+    // Back inside a tab goes up to the menu first.
+    BackHandler(enabled = inContent) { runCatching { tabFocus.getValue(tab).requestFocus() } }
+    // Leaving with no league would leave an empty home.
+    BackHandler(enabled = state.prefs.leagues.isEmpty()) {}
+    Row(Modifier.fillMaxSize()) {
+        Column(
+            Modifier.width(220.dp).fillMaxHeight().background(Panel).padding(horizontal = 14.dp, vertical = 32.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text(stringResource(R.string.settings), fontFamily = Condensed, fontWeight = FontWeight.ExtraBold,
+                fontSize = 32.sp, color = Color.White, modifier = Modifier.padding(start = 8.dp, bottom = 14.dp))
+            SettingsTab.entries.forEach { t ->
+                TabItem(t, selected = t == tab, onFocus = { tab = t }, modifier = Modifier.focusRequester(tabFocus.getValue(t)))
+            }
+            Spacer(Modifier.weight(1f))
+            Text(stringResource(R.string.changes_apply), color = Muted, fontSize = 13.sp, modifier = Modifier.padding(start = 8.dp))
+        }
+        LazyColumn(
+            Modifier.weight(1f).fillMaxHeight().onFocusChanged { inContent = it.hasFocus },
+            contentPadding = PaddingValues(horizontal = 36.dp, vertical = 36.dp),
+            verticalArrangement = Arrangement.spacedBy(28.dp),
+        ) {
+            when (tab) {
+                SettingsTab.Leagues -> leaguesTab(state, update)
+                SettingsTab.Highlights -> highlightsTab(state, update)
+                SettingsTab.Player -> playerTab(state, update)
+                SettingsTab.Vpn -> vpnTab(state, update)
+                SettingsTab.About -> aboutTab(state, update, onCheckUpdate, onOpenUpdate)
+            }
+        }
+    }
+}
 
-    LazyColumn(
-        Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 64.dp, vertical = 36.dp),
-        verticalArrangement = Arrangement.spacedBy(30.dp),
+@Composable
+private fun TabItem(tab: SettingsTab, selected: Boolean, onFocus: () -> Unit, modifier: Modifier = Modifier) {
+    val shape = RoundedCornerShape(10.dp)
+    Surface(
+        onClick = onFocus,
+        modifier = modifier.fillMaxWidth().onFocusChanged { if (it.isFocused) onFocus() },
+        shape = ClickableSurfaceDefaults.shape(shape),
+        colors = ClickableSurfaceDefaults.colors(
+            containerColor = Color.Transparent,
+            contentColor = if (selected) Color.White else Muted,
+            focusedContainerColor = Color.White,
+            focusedContentColor = Bg,
+        ),
+        scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
     ) {
-        item {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.settings).uppercase(), fontFamily = Condensed, fontSize = 36.sp, color = Color.White)
-                Spacer(Modifier.weight(1f))
-                Text(stringResource(R.string.changes_apply), color = Muted, fontSize = 14.sp)
+        Row(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Box(Modifier.size(3.dp, 18.dp).background(if (selected) Accent else Color.Transparent, RoundedCornerShape(2.dp)))
+            Icon(tab.icon, null, modifier = Modifier.size(18.dp))
+            Text(stringResource(tab.title), fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+        }
+    }
+}
+
+private fun LazyListScope.leaguesTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit) {
+    val p = state.prefs
+    item {
+        Section(stringResource(R.string.leagues), stringResource(R.string.leagues_h)) {
+            LeaguePicker(leaguesOf(state), p.leagues, null, height = 52.dp, tileWidth = 196.dp) { key ->
+                update { it.copy(leagues = if (key in it.leagues) it.leagues - key else it.leagues + key) }
             }
         }
-        item {
-            Section(stringResource(R.string.leagues), stringResource(R.string.leagues_h)) {
-                LeaguePicker(leaguesOf(state), p.leagues, first, height = 80.dp) { key ->
-                    update { it.copy(leagues = if (key in it.leagues) it.leagues - key else it.leagues + key) }
+    }
+    if (p.leagues.size > 1) item {
+        Section(stringResource(R.string.order_title), stringResource(R.string.order_h)) {
+            LeagueOrder(leaguesOf(state), p.leagues) { key, dir ->
+                update { it.copy(leagues = moveLeague(it.leagues, leaguesOf(state).map { l -> l.key }.toSet(), key, dir)) }
+            }
+        }
+    }
+}
+
+private fun LazyListScope.highlightsTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit) {
+    val p = state.prefs
+    item {
+        Section(stringResource(R.string.fav_length), stringResource(R.string.fav_length_h)) {
+            FormatPicker(p.format, null, height = 104.dp, tileWidth = 200.dp) { f -> update { it.copy(format = f) } }
+        }
+    }
+    item {
+        Section(stringResource(R.string.fav_lang), stringResource(R.string.fav_lang_h)) {
+            LanguagePicker(languagesOf(state), p.language, null, tileWidth = 116.dp) { l -> update { it.copy(language = l) } }
+        }
+    }
+    item {
+        Section(stringResource(R.string.spoilers), stringResource(R.string.spoilers_h)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                SmallTile(!p.spoilerFree, stringResource(R.string.show_everything), stringResource(R.string.show_everything_h)) {
+                    update { it.copy(spoilerFree = false) }
+                }
+                SmallTile(p.spoilerFree, stringResource(R.string.spoiler_free), stringResource(R.string.spoiler_free_h)) {
+                    update { it.copy(spoilerFree = true) }
                 }
             }
         }
-        if (p.leagues.size > 1) item {
-            Section(stringResource(R.string.order_title), stringResource(R.string.order_h)) {
-                LeagueOrder(leaguesOf(state), p.leagues) { key, dir ->
-                    update { it.copy(leagues = moveLeague(it.leagues, leaguesOf(state).map { l -> l.key }.toSet(), key, dir)) }
+    }
+}
+
+private fun LazyListScope.playerTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit) {
+    val p = state.prefs
+    item {
+        val hasSmartTube = Launcher.smartTubeInstalled(LocalContext.current)
+        Section(stringResource(R.string.play_with), null) {
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                SmallTile(p.player == "auto", stringResource(R.string.player_builtin), stringResource(R.string.player_builtin_h)) { update { it.copy(player = "auto") } }
+                SmallTile(p.player == "youtube", "YouTube", stringResource(R.string.official_app)) { update { it.copy(player = "youtube") } }
+                if (hasSmartTube) SmallTile(p.player == "smarttube", "SmartTube", stringResource(R.string.installed_tv)) {
+                    update { it.copy(player = "smarttube") }
                 }
             }
         }
-        item {
-            Section(stringResource(R.string.fav_length), stringResource(R.string.fav_length_h)) {
-                FormatPicker(p.format, null, height = 124.dp) { f -> update { it.copy(format = f) } }
-            }
-        }
-        item {
-            Section(stringResource(R.string.fav_lang), stringResource(R.string.fav_lang_h)) {
-                LanguagePicker(languagesOf(state), p.language, null) { l -> update { it.copy(language = l) } }
-            }
-        }
-        item {
-            Section(stringResource(R.string.spoilers), stringResource(R.string.spoilers_h)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                    SmallTile(!p.spoilerFree, stringResource(R.string.show_everything), stringResource(R.string.show_everything_h)) {
-                        update { it.copy(spoilerFree = false) }
-                    }
-                    SmallTile(p.spoilerFree, stringResource(R.string.spoiler_free), stringResource(R.string.spoiler_free_h)) { update { it.copy(spoilerFree = true) } }
+    }
+    if (p.player == "auto") item {
+        Section(stringResource(R.string.quality_title),
+            stringResource(R.string.quality_h) + "\n" + stringResource(R.string.hw_decoders, VideoCodecs.label().ifEmpty { "—" })) {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                // 4K only where the chip decodes it.
+                listOfNotNull("auto", "hd2160".takeIf { VideoCodecs.vp9Uhd }, "hd1080", "hd720", "large").forEach { q ->
+                    Chip(selected = p.quality == q, onClick = { update { it.copy(quality = q) } },
+                        label = if (q == "auto") stringResource(R.string.quality_auto) else qualityLabel(q))
                 }
             }
         }
-        item {
-            Section(stringResource(R.string.play_with), null) {
-                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                    SmallTile(p.player == "auto", stringResource(R.string.player_builtin), stringResource(R.string.player_builtin_h)) { update { it.copy(player = "auto") } }
-                    SmallTile(p.player == "youtube", "YouTube", stringResource(R.string.official_app)) { update { it.copy(player = "youtube") } }
-                    if (hasSmartTube) SmallTile(p.player == "smarttube", "SmartTube", stringResource(R.string.installed_tv)) {
-                        update { it.copy(player = "smarttube") }
-                    }
+    }
+    if (p.player == "auto") item {
+        Section(stringResource(R.string.subtitles_title), stringResource(R.string.subtitles_h)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                SmallTile(!p.subtitles, stringResource(R.string.subtitles_off), stringResource(R.string.subtitles_off_h)) {
+                    update { it.copy(subtitles = false) }
+                }
+                SmallTile(p.subtitles, stringResource(R.string.subtitles_on), stringResource(R.string.subtitles_on_h)) {
+                    update { it.copy(subtitles = true) }
                 }
             }
         }
-        if (p.player == "auto") item {
-            Section(stringResource(R.string.subtitles_title), stringResource(R.string.subtitles_h)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                    SmallTile(!p.subtitles, stringResource(R.string.subtitles_off), stringResource(R.string.subtitles_off_h)) {
-                        update { it.copy(subtitles = false) }
-                    }
-                    SmallTile(p.subtitles, stringResource(R.string.subtitles_on), stringResource(R.string.subtitles_on_h)) {
-                        update { it.copy(subtitles = true) }
-                    }
+    }
+}
+
+private fun LazyListScope.vpnTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit) {
+    val p = state.prefs
+    item {
+        val ctx = LocalContext.current
+        val vpnApps = remember { Launcher.vpnApps(ctx) }
+        val noneLabel = stringResource(R.string.none)
+        Section(stringResource(R.string.vpn_app), stringResource(if (vpnApps.isEmpty()) R.string.no_vpn else R.string.vpn_h)) {
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                items(listOf("" to noneLabel) + vpnApps.map { it.pkg to it.label }, key = { it.first }) { (pkg, label) ->
+                    Chip(selected = pkg == (p.vpnPackage ?: ""), label = label,
+                        onClick = { update { it.copy(vpnPackage = pkg.ifEmpty { null }) } })
                 }
             }
         }
-        if (p.player == "auto") item {
-            Section(stringResource(R.string.quality_title),
-                stringResource(R.string.quality_h) + "\n" + stringResource(R.string.hw_decoders, VideoCodecs.label().ifEmpty { "—" })) {
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    // 4K only where the chip decodes it.
-                    listOfNotNull("auto", "hd2160".takeIf { VideoCodecs.vp9Uhd }, "hd1080", "hd720", "large").forEach { q ->
-                        Chip(selected = p.quality == q, onClick = { update { it.copy(quality = q) } },
-                            label = if (q == "auto") stringResource(R.string.quality_auto) else qualityLabel(q))
-                    }
+    }
+}
+
+private fun LazyListScope.aboutTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit,
+                                   onCheckUpdate: () -> Unit, onOpenUpdate: () -> Unit) {
+    val p = state.prefs
+    item {
+        val u = state.update
+        Section(stringResource(R.string.version), stringResource(R.string.version_h, BuildConfig.VERSION_NAME)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                // One button that changes, so it keeps the focus when an update is found.
+                Button(onClick = if (u != null) onOpenUpdate else onCheckUpdate, colors = buttonColors(primary = u != null)) {
+                    Text(if (u != null) stringResource(R.string.update_title, u.version) else stringResource(R.string.update_check),
+                        fontWeight = if (u != null) FontWeight.Bold else null)
+                }
+                when (state.updating) {
+                    UpdatePhase.Checking -> Text(stringResource(R.string.update_checking), color = Muted, fontSize = 14.sp)
+                    UpdatePhase.UpToDate -> Text(stringResource(R.string.update_none), color = Muted, fontSize = 14.sp)
+                    else -> Unit
                 }
             }
         }
-        item {
-            Section(stringResource(R.string.vpn_app), stringResource(if (vpnApps.isEmpty()) R.string.no_vpn else R.string.vpn_h)) {
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    items(listOf("" to noneLabel) + vpnApps.map { it.pkg to it.label }, key = { it.first }) { (pkg, label) ->
-                        Chip(selected = pkg == (p.vpnPackage ?: ""), label = label,
-                            onClick = { update { it.copy(vpnPackage = pkg.ifEmpty { null }) } })
+    }
+    item {
+        Section(stringResource(R.string.feed_address), stringResource(R.string.feed_address_h)) {
+            var url by remember { mutableStateOf(p.feedUrl) }
+            // A plain row until OK is pressed: moving through Settings must not pop up the keyboard.
+            var editing by remember { mutableStateOf(false) }
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (!editing) {
+                    Surface(onClick = { editing = true }, modifier = Modifier.width(440.dp),
+                        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
+                        colors = rowColors(), border = rowBorder(RoundedCornerShape(10.dp)),
+                        scale = ClickableSurfaceDefaults.scale(focusedScale = 1f)) {
+                        Text(url, color = Color.White, fontSize = 16.sp, maxLines = 1, modifier = Modifier.padding(14.dp))
                     }
+                } else {
+                    val field = remember { FocusRequester() }
+                    LaunchedEffect(Unit) { runCatching { field.requestFocus() } }
+                    BasicTextField(
+                        value = url,
+                        onValueChange = { url = it },
+                        singleLine = true,
+                        textStyle = TextStyle(color = Color.White, fontSize = 16.sp),
+                        cursorBrush = SolidColor(Accent),
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                        keyboardActions = KeyboardActions(onDone = {
+                            update { it.copy(feedUrl = url.trim()) }
+                            editing = false
+                        }),
+                        modifier = Modifier.width(440.dp).background(Panel, RoundedCornerShape(10.dp)).padding(14.dp)
+                            .focusRequester(field),
+                    )
                 }
-            }
-        }
-        item {
-            Section(stringResource(R.string.feed_address), stringResource(R.string.feed_address_h)) {
-                var url by remember { mutableStateOf(p.feedUrl) }
-                // A plain row until OK is pressed: moving through Settings must not pop up the keyboard.
-                var editing by remember { mutableStateOf(false) }
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    if (!editing) {
-                        Surface(onClick = { editing = true }, modifier = Modifier.width(520.dp),
-                            shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
-                            colors = rowColors(), border = rowBorder(RoundedCornerShape(10.dp)),
-                            scale = ClickableSurfaceDefaults.scale(focusedScale = 1f)) {
-                            Text(url, color = Color.White, fontSize = 16.sp, maxLines = 1, modifier = Modifier.padding(14.dp))
-                        }
-                    } else {
-                        val field = remember { FocusRequester() }
-                        LaunchedEffect(Unit) { runCatching { field.requestFocus() } }
-                        BasicTextField(
-                            value = url,
-                            onValueChange = { url = it },
-                            singleLine = true,
-                            textStyle = TextStyle(color = Color.White, fontSize = 16.sp),
-                            cursorBrush = SolidColor(Accent),
-                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                            keyboardActions = KeyboardActions(onDone = {
-                                update { it.copy(feedUrl = url.trim()) }
-                                editing = false
-                            }),
-                            modifier = Modifier.width(520.dp).background(Panel, RoundedCornerShape(10.dp)).padding(14.dp)
-                                .focusRequester(field),
-                        )
-                    }
-                    Button(onClick = { update { it.copy(feedUrl = url.trim()) }; editing = false }, colors = buttonColors()) { Text(stringResource(R.string.save)) }
-                }
-            }
-        }
-        item {
-            val u = state.update
-            Section(stringResource(R.string.version), stringResource(R.string.version_h, BuildConfig.VERSION_NAME)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                    // One button that changes, so it keeps the focus when an update is found.
-                    Button(onClick = if (u != null) onOpenUpdate else onCheckUpdate, colors = buttonColors(primary = u != null)) {
-                        Text(if (u != null) stringResource(R.string.update_title, u.version) else stringResource(R.string.update_check),
-                            fontWeight = if (u != null) FontWeight.Bold else null)
-                    }
-                    when (state.updating) {
-                        UpdatePhase.Checking -> Text(stringResource(R.string.update_checking), color = Muted, fontSize = 14.sp)
-                        UpdatePhase.UpToDate -> Text(stringResource(R.string.update_none), color = Muted, fontSize = 14.sp)
-                        else -> Unit
-                    }
-                }
-            }
-        }
-        item {
-            Button(onClick = onDone, enabled = p.leagues.isNotEmpty(), colors = buttonColors(primary = true)) {
-                Text(stringResource(R.string.done), fontWeight = FontWeight.Bold)
+                Button(onClick = { update { it.copy(feedUrl = url.trim()) }; editing = false }, colors = buttonColors()) { Text(stringResource(R.string.save)) }
             }
         }
     }
@@ -525,7 +610,7 @@ fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: (
 @Composable
 private fun SmallTile(selected: Boolean, title: String, hint: String, onClick: () -> Unit) {
     // Room for a two-line hint, never cut.
-    OptionTile(selected, onClick, width = 220.dp, height = 88.dp) {
+    OptionTile(selected, onClick, width = 200.dp, height = 84.dp) {
         Text(title, color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
         Text(hint, color = Muted, fontSize = 13.sp, lineHeight = 16.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }

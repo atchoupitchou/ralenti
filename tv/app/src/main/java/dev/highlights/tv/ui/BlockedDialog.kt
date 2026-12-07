@@ -43,8 +43,8 @@ fun BlockedDialog(video: Video, country: String?, onDismiss: () -> Unit, onVpn: 
             Modifier.width(640.dp).background(Panel, RoundedCornerShape(20.dp)).padding(32.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Box(Modifier.size(52.dp).background(Accent.copy(alpha = 0.2f), CircleShape), contentAlignment = Alignment.Center) {
-                Icon(Icons.Default.Lock, null, tint = Accent, modifier = Modifier.size(26.dp))
+            Box(Modifier.size(40.dp).background(Accent.copy(alpha = 0.2f), CircleShape), contentAlignment = Alignment.Center) {
+                Icon(Icons.Default.Lock, null, tint = Accent, modifier = Modifier.size(20.dp))
             }
             val ctx = LocalContext.current
             Text(ctx.getString(R.string.not_in, country?.let { "${flag(it)} ${ctx.countryName(it)}" }

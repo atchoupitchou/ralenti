@@ -100,7 +100,7 @@ fun VpnSwitchScreen(state: UiState, onOffers: () -> Unit) {
                         // Information only: nothing to press here, the switch happens in the VPN app.
                         Column(Modifier.width(150.dp).background(if (i == 0) PanelHi else Panel, RoundedCornerShape(14.dp))
                             .padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(flag(cc), fontSize = 26.sp)
+                            Text(flag(cc), fontSize = 20.sp)
                             Text(ctx.countryName(cc), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
                             Text(pluralStringResource(R.plurals.vpn_on_more, n, n), color = if (i == 0) Accent else Muted, fontSize = 13.sp)
                         }
