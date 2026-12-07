@@ -274,7 +274,10 @@
     var cameFromApp = true;
     var r = route(); if (!r) return;
     r.cameFromApp = cameFromApp;
-    showView(r);
+    // A short cross-fade where the browser has view transitions (not on TVs, not with reduced motion).
+    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (document.startViewTransition && !TV && !calm) document.startViewTransition(function () { showView(r); });
+    else showView(r);
   });
 
   function showView(r) {

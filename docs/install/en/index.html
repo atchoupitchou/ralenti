@@ -18,92 +18,131 @@
   @font-face { font-family: "Big Shoulders"; src: url(../assets/big_shoulders_extrabold.ttf) format("truetype"); font-weight: 800; font-display: swap; }
   @font-face { font-family: "Barlow"; src: url(../assets/barlow_regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Barlow"; src: url(../assets/barlow_semibold.ttf) format("truetype"); font-weight: 600; font-display: swap; }
-  :root { --bg: #0A1610; --panel: #15221B; --line: #26362D; --muted: #A7B3AC; --accent: #B6F000; --on-accent: #0A1610; }
-  * { box-sizing: border-box; }
-  html { background: var(--bg); }
-  body { margin: 0; color: #fff; font: 400 18px/1.55 Barlow, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
-  h1, h2, h3 { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: .01em; line-height: 1; margin: 0; }
-  h2 { font-size: 2.1rem; margin: 0 0 1.2rem; }
+  :root {
+    color-scheme: dark;
+    --bg: #0A1610; --panel: #15221B; --panel2: #1C2C23; --line: #26362D; --muted: #A7B3AC; --accent: #B6F000; --on-accent: #0A1610;
+    /* Fluid sizes: one scale from a 320 px phone to a 1440 px screen, no jumps between breakpoints. */
+    --gutter: clamp(1.1rem, .6rem + 2.5vw, 2.5rem);
+    --space: clamp(2.8rem, 1.8rem + 5vw, 5.5rem);
+    --radius: clamp(12px, .5rem + .6vw, 18px);
+    --text: clamp(1rem, .94rem + .3vw, 1.125rem);
+    --h1: clamp(2.6rem, 1.4rem + 5.4vw, 5rem);
+    --h2: clamp(1.8rem, 1.3rem + 2.2vw, 2.7rem);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5rem; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { margin: 0; color: #fff; font: 400 var(--text)/1.6 Barlow, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: 74rem; margin: 0 auto; padding-left: max(var(--gutter), env(safe-area-inset-left)); padding-right: max(var(--gutter), env(safe-area-inset-right)); }
+  h1, h2, h3 { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: .01em; line-height: 1; margin: 0; text-wrap: balance; }
+  h2 { font-size: var(--h2); margin: 0 0 1.2rem; }
   h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   p { margin: 0 0 1rem; }
-  a { color: var(--accent); }
+  p, li { text-wrap: pretty; }
+  .measure { max-width: 46rem; }
+  a { color: var(--accent); text-underline-offset: .18em; }
   .muted { color: var(--muted); }
-  code { background: var(--panel); border: 1px solid var(--line); padding: .05rem .4rem; border-radius: 6px; font-size: .9em; }
+  code { background: var(--panel); border: 1px solid var(--line); padding: .05rem .4rem; border-radius: 6px; font-size: .9em; overflow-wrap: anywhere; }
+  :focus { outline: none; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-  header { padding: 2.2rem 0 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-  .brand { display: flex; align-items: center; gap: .9rem; }
-  .brand img { height: 2.6rem; }
-  .brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: 2.3rem; text-transform: uppercase; }
-  nav.langs { display: flex; gap: .25rem; }
-  nav.langs a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: .95rem; padding: .3rem .55rem; border-radius: 999px; }
-  nav.langs a:hover, nav.langs a:focus { color: #fff; background: var(--panel); outline: none; }
+  /* Header: stays on top, translucent where the browser can blur behind it. */
+  .top { position: sticky; top: 0; z-index: 10; background: rgba(10, 22, 16, .94); border-bottom: 1px solid transparent; padding-top: env(safe-area-inset-top); }
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .top { background: rgba(10, 22, 16, .72); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
+  }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: .6rem 1rem; flex-wrap: wrap; min-height: 4.2rem; padding-top: .55rem; padding-bottom: .55rem; }
+  .brand { display: flex; align-items: center; gap: .7rem; color: #fff; text-decoration: none; }
+  .brand img { height: clamp(1.8rem, 1.4rem + 1.2vw, 2.4rem); width: auto; }
+  .brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); text-transform: uppercase; line-height: 1; }
+  nav.langs { display: flex; gap: .15rem; }
+  nav.langs a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: .9rem; padding: .35rem .55rem; border-radius: 999px; min-width: 2.4rem; text-align: center; }
   nav.langs a[aria-current] { color: var(--on-accent); background: var(--accent); }
 
-  .hero { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3rem; align-items: center; padding: 3.5rem 0 4rem; }
-  .hero h1 { font-size: clamp(2.8rem, 6vw, 4.6rem); }
-  .hero h1 em { font-style: normal; color: var(--accent); }
-  .hero p { font-size: 1.15rem; color: var(--muted); margin-top: 1.2rem; max-width: 28rem; }
-  .btn { display: inline-block; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 1.2rem; padding: .85rem 1.6rem; border-radius: 999px; text-decoration: none; margin-top: .6rem; }
-  .btn:hover, .btn:focus { background: #fff; outline: none; }
-  .version { display: block; font-size: .9rem; color: var(--muted); margin-top: .7rem; }
-  .shot { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); display: block; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+  /* Buttons: at least 44 px high, side by side when they fit. */
+  .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.6rem; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3.2rem; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 1.1rem; padding: .7rem 1.5rem; border-radius: 999px; text-decoration: none; transition: background-color .15s, transform .15s; }
+  .btn.ghost { background: var(--panel); color: #fff; border: 1px solid var(--line); }
+  .btn:active { transform: scale(.98); }
+  @media (hover: hover) {
+    nav.langs a:not([aria-current]):hover { color: #fff; background: var(--panel); }
+    .btn:hover { background: #fff; color: var(--on-accent); }
+  }
+  @media (max-width: 30rem) { .actions .btn { flex: 1 1 100%; } }
+  .version { display: block; font-size: .9rem; color: var(--muted); margin-top: .8rem; }
 
-  section { padding: 3.2rem 0; border-top: 1px solid var(--line); }
-  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
-  .card { background: var(--panel); border-radius: 14px; padding: 1.4rem 1.4rem .6rem; }
+  .shot { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); display: block; box-shadow: 0 30px 80px rgba(0,0,0,.45); background: var(--panel); }
+
+  /* Two columns from tablets in landscape up; one below. */
+  .split { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 1rem + 3vw, 3.5rem); align-items: center; }
+  @media (min-width: 60rem) {
+    .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+    .split.flip > :first-child { order: 2; }
+  }
+  .hero { padding: clamp(2rem, 1rem + 4vw, 4.5rem) 0 var(--space); }
+  .hero h1 { font-size: var(--h1); }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero .lead { font-size: clamp(1.08rem, 1rem + .4vw, 1.25rem); color: var(--muted); margin-top: 1.2rem; max-width: 32rem; }
+
+  section { padding: var(--space) 0; border-top: 1px solid var(--line); }
+  /* Grids that pick their own number of columns from the room they have. */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); }
+  .card { background: var(--panel); border-radius: var(--radius); padding: 1.4rem 1.4rem .6rem; }
   .card p { color: var(--muted); font-size: 1rem; }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 2rem; }
-  .pair figure, .phones figure { margin: 0; }
-  .pair figcaption, .phones figcaption { color: var(--muted); font-size: .95rem; margin-top: .6rem; }
-  .phone { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: center; }
-  .phone p { color: var(--muted); max-width: 28rem; }
-  .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
-  .phones .shot { border-radius: 22px; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin-top: 2rem; }
+  figure { margin: 0; }
+  figcaption { color: var(--muted); font-size: .95rem; margin-top: .6rem; }
+  .split > div > p { color: var(--muted); max-width: 32rem; }
+  .phones { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.7rem, .4rem + 1vw, 1.2rem); max-width: 34rem; margin: 0 auto; width: 100%; }
+  .phones .shot { border-radius: calc(var(--radius) + 8px); }
+  .web .shot { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 
   ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; max-width: 46rem; }
-  ol.steps li { counter-increment: s; position: relative; padding: 0 0 1.1rem 3.2rem; }
+  ol.steps li { counter-increment: s; position: relative; padding: 0 0 1.1rem 3.2rem; min-height: 2.6rem; }
   ol.steps li::before { content: counter(s); position: absolute; left: 0; top: -.1rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 800 1.15rem/2.1rem "Big Shoulders", Impact, sans-serif; text-align: center; }
   ul.plain { padding-left: 1.2rem; max-width: 46rem; } ul.plain li { margin: .45rem 0; }
-  footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: .9rem; }
+  .twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 0 clamp(2rem, 1rem + 3vw, 4rem); }
+  footer { border-top: 1px solid var(--line); padding: 2rem 0 calc(3rem + env(safe-area-inset-bottom)); color: var(--muted); font-size: .9rem; }
 
-  @media (max-width: 760px) {
-    .hero, .three, .pair, .phone { grid-template-columns: 1fr; }
-    .hero, .phone { gap: 2rem; }
-    .hero { padding-top: 2.5rem; }
-  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="brand"><img src="../assets/logo.svg" alt=""><span>Ralenti</span></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="../assets/logo.svg" alt="" width="96" height="32"><span>Ralenti</span></a>
     <nav class="langs" aria-label="Language"><a href="../" hreflang="fr" lang="fr">FR</a><a href="../en/" hreflang="en" lang="en" aria-current="page">EN</a><a href="../de/" hreflang="de" lang="de">DE</a><a href="../es/" hreflang="es" lang="es">ES</a><a href="../it/" hreflang="it" lang="it">IT</a></nav>
-  </header>
+  </div>
+</header>
 
-  <div class="hero">
+<main class="wrap">
+  <div class="hero split">
     <div>
       <h1>Your games’ highlights, <em>on your TV and your phone</em></h1>
-      <p>Ralenti fetches the highlights that leagues and broadcasters put on YouTube, for the competitions you follow. No recommendations, no ads.</p>
-      <a class="btn" href="../ralenti.apk">Download the app</a>
+      <p class="lead">Ralenti fetches the highlights that leagues and broadcasters put on YouTube, for the competitions you follow. No recommendations, no ads.</p>
+      <div class="actions">
+        <a class="btn" href="../ralenti.apk">Download the app</a>
+        <a class="btn ghost" href="../tv/">Web version, nothing to install</a>
+      </div>
       <span class="version" id="version">Android TV, Google TV and Android phones · .apk file</span>
     </div>
-    <img class="shot" src="../assets/accueil.jpg" alt="Ralenti’s home screen on a TV: the latest game in large, then one row per league">
+    <img class="shot" src="../assets/accueil.jpg" alt="Ralenti’s home screen on a TV: the latest game in large, then one row per league" width="1440" height="810" fetchpriority="high">
   </div>
 
   <section>
-    <div class="three">
+    <div class="cards">
       <div class="card"><h3>Your leagues</h3><p>Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Champions League, NBA, Six Nations… In the order you choose: one row per league on the TV, one filter per league on the phone.</p></div>
       <div class="card"><h3>Your length</h3><p>A game often comes out in several formats: the goals, highlights, the condensed match. Ralenti plays the one you prefer.</p></div>
       <div class="card"><h3>Your language</h3><p>Every country has its commentators. Ralenti puts those in your language first, and offers the other versions if you want them.</p></div>
     </div>
     <div class="pair">
-      <figure><img class="shot" src="../assets/versions.jpg" alt="The versions of a game, from the best for you to the least suited" loading="lazy"><figcaption>Every version of a game, the best for you first.</figcaption></figure>
-      <figure><img class="shot" src="../assets/reglages.jpg" alt="Playback settings: player, definition, subtitles" loading="lazy"><figcaption>Videos play in the app, in 1080p, with no subtitles unless you want them.</figcaption></figure>
+      <figure><img class="shot" src="../assets/versions.jpg" alt="The versions of a game, from the best for you to the least suited" loading="lazy" width="1440" height="810"><figcaption>Every version of a game, the best for you first.</figcaption></figure>
+      <figure><img class="shot" src="../assets/reglages.jpg" alt="Playback settings: player, definition, subtitles" loading="lazy" width="1440" height="810"><figcaption>Videos play in the app, in 1080p, with no subtitles unless you want them.</figcaption></figure>
     </div>
   </section>
 
-  <section class="phone">
+  <section class="split">
     <div>
       <h2>On your phone too</h2>
       <p>The same app installs on an Android phone. The feed sorts games by day, with a filter per league and per format. On a game’s page, the video is on top and the other versions below. Turn the phone sideways to watch full screen.</p>
@@ -114,35 +153,48 @@
     </div>
   </section>
 
-  <section id="installer">
-    <h2>Install on the TV</h2>
-    <ol class="steps">
-      <li>On the TV, install the <b>Downloader</b> app (by AFTVnews) from the Play Store.</li>
-      <li>Open Downloader, type <code>ralenti.app</code> in the address field, then <b>Go</b>.</li>
-      <li>On this page, choose <b>Download the app</b>.</li>
-      <li>Android asks you to let Downloader install apps. Accept (Settings → Apps → Security → Unknown sources → Downloader).</li>
-      <li><b>Install</b>, then <b>Open</b>. Three questions (leagues, length, language) and you’re set.</li>
-    </ol>
-    <h3 style="margin-top:1.6rem">On the TV, other ways</h3>
-    <ul class="plain">
-      <li><b>From a phone</b>: download the file on the phone, then send it to the TV with the “Send Files to TV” app.</li>
-      <li><b>From a computer</b>: turn on ADB debugging on the TV, then <code>adb connect TV_IP</code> and <code>adb install ralenti.apk</code>.</li>
-    </ul>
+  <section class="split flip web" id="web">
+    <div>
+      <h2>On a Samsung or LG TV, an iPhone, a computer</h2>
+      <p>Ralenti also comes as a web version, with nothing to install. On a Samsung (Tizen) or LG (webOS) TV, open the browser and type <code>ralenti.app/tv</code>: the remote is all you need. On an iPhone or iPad, open the same address in Safari, then <b>Share → Add to Home Screen</b> to keep it like an app.</p>
+      <p class="muted">A few channels only allow their videos on YouTube: the web version then offers to open them there.</p>
+      <div class="actions"><a class="btn" href="../tv/">Open ralenti.app/tv</a></div>
+    </div>
+    <a href="../tv/" tabindex="-1"><img class="shot" src="../assets/web.jpg" alt="" loading="lazy" width="1440" height="900"></a>
   </section>
 
-  <section id="telephone">
-    <h2>Install on a phone</h2>
-    <ol class="steps">
-      <li>On the phone, open <code>ralenti.app</code> in the browser and choose <b>Download the app</b>.</li>
-      <li>Open the downloaded file. Android asks you to let the browser install apps: accept.</li>
-      <li><b>Install</b>, then <b>Open</b>. The same three questions, and you’re set.</li>
-    </ol>
+  <section id="installer">
+    <div class="twocol">
+      <div>
+        <h2>Install on the TV</h2>
+        <ol class="steps">
+          <li>On the TV, install the <b>Downloader</b> app (by AFTVnews) from the Play Store.</li>
+          <li>Open Downloader, type <code>ralenti.app</code> in the address field, then <b>Go</b>.</li>
+          <li>On this page, choose <b>Download the app</b>.</li>
+          <li>Android asks you to let Downloader install apps. Accept (Settings → Apps → Security → Unknown sources → Downloader).</li>
+          <li><b>Install</b>, then <b>Open</b>. Three questions (leagues, length, language) and you’re set.</li>
+        </ol>
+        <h3 style="margin-top:1.6rem">On the TV, other ways</h3>
+        <ul class="plain">
+          <li><b>From a phone</b>: download the file on the phone, then send it to the TV with the “Send Files to TV” app.</li>
+          <li><b>From a computer</b>: turn on ADB debugging on the TV, then <code>adb connect TV_IP</code> and <code>adb install ralenti.apk</code>.</li>
+        </ul>
+      </div>
+      <div id="telephone">
+        <h2>Install on a phone</h2>
+        <ol class="steps">
+          <li>On the phone, open <code>ralenti.app</code> in the browser and choose <b>Download the app</b>.</li>
+          <li>Open the downloaded file. Android asks you to let the browser install apps: accept.</li>
+          <li><b>Install</b>, then <b>Open</b>. The same three questions, and you’re set.</li>
+        </ol>
+      </div>
+    </div>
   </section>
 
   <section>
     <h2>Updates</h2>
-    <p style="max-width:46rem">Ralenti updates itself from the app. When a version comes out, a green button shows at the top of the home screen (or in Settings → About). Android asks you to confirm, and your settings stay. The first time, you need to let Ralenti install apps.</p>
-    <p class="muted" style="max-width:46rem">If you have a version older than 0.5, install with Downloader one last time. It replaces the old one and keeps your settings.</p>
+    <p class="measure">Ralenti updates itself from the app. When a version comes out, a green button shows at the top of the home screen (or in Settings → About). Android asks you to confirm, and your settings stay. The first time, you need to let Ralenti install apps.</p>
+    <p class="muted measure">If you have a version older than 0.5, install with Downloader one last time. It replaces the old one and keeps your settings.</p>
   </section>
 
   <section>
@@ -153,11 +205,11 @@
       <li>Ralenti is not affiliated with any league, club or broadcaster, nor with YouTube.</li>
     </ul>
   </section>
+</main>
 
-  <footer>
-    Ralenti · <a href="https://github.com/atchoupitchou/ralenti">source code</a> · Big Shoulders and Barlow fonts under the SIL Open Font License
-  </footer>
-</div>
+<footer>
+  <div class="wrap">Ralenti · <a href="../tv/">ralenti.app/tv</a> · <a href="https://github.com/atchoupitchou/ralenti">source code</a> · Big Shoulders and Barlow fonts under the SIL Open Font License</div>
+</footer>
 <script>
   // A language picked in the header is kept for the next visit to the root.
   document.querySelectorAll("nav.langs a").forEach(a => a.addEventListener("click", () => {

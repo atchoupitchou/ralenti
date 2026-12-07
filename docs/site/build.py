@@ -85,6 +85,11 @@ T: dict[str, dict[str, str]] = {
         source="code source",
         fonts="polices Big Shoulders et Barlow sous licence SIL Open Font",
         languages="Langue",
+        hero_web='Version web, sans installer',
+        web_t='Sur une TV Samsung ou LG, un iPhone, un ordinateur',
+        web='Ralenti existe aussi en version web, sans rien installer. Sur une TV Samsung (Tizen) ou LG (webOS), ouvre le navigateur et tape <code>ralenti.app/tv</code> : la télécommande suffit. Sur iPhone ou iPad, ouvre la même adresse dans Safari, puis <b>Partager → Sur l’écran d’accueil</b> pour l’avoir comme une appli.',
+        web_note='Quelques chaînes n’autorisent leurs vidéos que sur YouTube : la version web propose alors de les ouvrir là-bas.',
+        web_btn='Ouvrir ralenti.app/tv',
     ),
     "en": dict(
         title="Ralenti, your games’ highlights on Android TV and phone",
@@ -149,6 +154,11 @@ T: dict[str, dict[str, str]] = {
         source="source code",
         fonts="Big Shoulders and Barlow fonts under the SIL Open Font License",
         languages="Language",
+        hero_web='Web version, nothing to install',
+        web_t='On a Samsung or LG TV, an iPhone, a computer',
+        web='Ralenti also comes as a web version, with nothing to install. On a Samsung (Tizen) or LG (webOS) TV, open the browser and type <code>ralenti.app/tv</code>: the remote is all you need. On an iPhone or iPad, open the same address in Safari, then <b>Share → Add to Home Screen</b> to keep it like an app.',
+        web_note='A few channels only allow their videos on YouTube: the web version then offers to open them there.',
+        web_btn='Open ralenti.app/tv',
     ),
     "de": dict(
         title="Ralenti, die Highlights deiner Spiele auf Android TV und Handy",
@@ -216,6 +226,11 @@ T: dict[str, dict[str, str]] = {
         source="Quellcode",
         fonts="Schriften Big Shoulders und Barlow unter der SIL Open Font License",
         languages="Sprache",
+        hero_web='Web-Version, ohne Installation',
+        web_t='Auf einem Samsung- oder LG-Fernseher, einem iPhone, einem Computer',
+        web='Ralenti gibt es auch als Web-Version, ohne etwas zu installieren. Auf einem Samsung- (Tizen) oder LG-Fernseher (webOS) öffne den Browser und gib <code>ralenti.app/tv</code> ein: Die Fernbedienung genügt. Auf iPhone oder iPad öffne dieselbe Adresse in Safari, dann <b>Teilen → Zum Home-Bildschirm</b>, um sie wie eine App zu nutzen.',
+        web_note='Einige Kanäle erlauben ihre Videos nur auf YouTube: Die Web-Version bietet dann an, sie dort zu öffnen.',
+        web_btn='ralenti.app/tv öffnen',
     ),
     "es": dict(
         title="Ralenti, los resúmenes de tus partidos en Android TV y móvil",
@@ -280,6 +295,11 @@ T: dict[str, dict[str, str]] = {
         source="código fuente",
         fonts="fuentes Big Shoulders y Barlow bajo licencia SIL Open Font",
         languages="Idioma",
+        hero_web='Versión web, sin instalar',
+        web_t='En una tele Samsung o LG, un iPhone, un ordenador',
+        web='Ralenti también tiene versión web, sin instalar nada. En una tele Samsung (Tizen) o LG (webOS), abre el navegador y escribe <code>ralenti.app/tv</code>: basta con el mando. En iPhone o iPad, abre la misma dirección en Safari y luego <b>Compartir → Añadir a pantalla de inicio</b> para tenerla como una app.',
+        web_note='Algunos canales solo permiten sus vídeos en YouTube: la versión web te propone abrirlos allí.',
+        web_btn='Abrir ralenti.app/tv',
     ),
     "it": dict(
         title="Ralenti, gli highlights delle tue partite su Android TV e smartphone",
@@ -344,6 +364,11 @@ T: dict[str, dict[str, str]] = {
         source="codice sorgente",
         fonts="font Big Shoulders e Barlow con licenza SIL Open Font",
         languages="Lingua",
+        hero_web='Versione web, senza installare',
+        web_t='Su una TV Samsung o LG, un iPhone, un computer',
+        web='Ralenti esiste anche in versione web, senza installare nulla. Su una TV Samsung (Tizen) o LG (webOS), apri il browser e scrivi <code>ralenti.app/tv</code>: basta il telecomando. Su iPhone o iPad, apri lo stesso indirizzo in Safari, poi <b>Condividi → Aggiungi alla schermata Home</b> per averla come un’app.',
+        web_note='Alcuni canali consentono i loro video solo su YouTube: la versione web propone allora di aprirli lì.',
+        web_btn='Apri ralenti.app/tv',
     ),
 }
 
@@ -362,92 +387,131 @@ $redirect<style>
   @font-face { font-family: "Big Shoulders"; src: url(${up}assets/big_shoulders_extrabold.ttf) format("truetype"); font-weight: 800; font-display: swap; }
   @font-face { font-family: "Barlow"; src: url(${up}assets/barlow_regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Barlow"; src: url(${up}assets/barlow_semibold.ttf) format("truetype"); font-weight: 600; font-display: swap; }
-  :root { --bg: #0A1610; --panel: #15221B; --line: #26362D; --muted: #A7B3AC; --accent: #B6F000; --on-accent: #0A1610; }
-  * { box-sizing: border-box; }
-  html { background: var(--bg); }
-  body { margin: 0; color: #fff; font: 400 18px/1.55 Barlow, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
-  h1, h2, h3 { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: .01em; line-height: 1; margin: 0; }
-  h2 { font-size: 2.1rem; margin: 0 0 1.2rem; }
+  :root {
+    color-scheme: dark;
+    --bg: #0A1610; --panel: #15221B; --panel2: #1C2C23; --line: #26362D; --muted: #A7B3AC; --accent: #B6F000; --on-accent: #0A1610;
+    /* Fluid sizes: one scale from a 320 px phone to a 1440 px screen, no jumps between breakpoints. */
+    --gutter: clamp(1.1rem, .6rem + 2.5vw, 2.5rem);
+    --space: clamp(2.8rem, 1.8rem + 5vw, 5.5rem);
+    --radius: clamp(12px, .5rem + .6vw, 18px);
+    --text: clamp(1rem, .94rem + .3vw, 1.125rem);
+    --h1: clamp(2.6rem, 1.4rem + 5.4vw, 5rem);
+    --h2: clamp(1.8rem, 1.3rem + 2.2vw, 2.7rem);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5rem; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { margin: 0; color: #fff; font: 400 var(--text)/1.6 Barlow, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: 74rem; margin: 0 auto; padding-left: max(var(--gutter), env(safe-area-inset-left)); padding-right: max(var(--gutter), env(safe-area-inset-right)); }
+  h1, h2, h3 { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: .01em; line-height: 1; margin: 0; text-wrap: balance; }
+  h2 { font-size: var(--h2); margin: 0 0 1.2rem; }
   h3 { font-size: 1.35rem; margin-bottom: .4rem; }
   p { margin: 0 0 1rem; }
-  a { color: var(--accent); }
+  p, li { text-wrap: pretty; }
+  .measure { max-width: 46rem; }
+  a { color: var(--accent); text-underline-offset: .18em; }
   .muted { color: var(--muted); }
-  code { background: var(--panel); border: 1px solid var(--line); padding: .05rem .4rem; border-radius: 6px; font-size: .9em; }
+  code { background: var(--panel); border: 1px solid var(--line); padding: .05rem .4rem; border-radius: 6px; font-size: .9em; overflow-wrap: anywhere; }
+  :focus { outline: none; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-  header { padding: 2.2rem 0 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-  .brand { display: flex; align-items: center; gap: .9rem; }
-  .brand img { height: 2.6rem; }
-  .brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: 2.3rem; text-transform: uppercase; }
-  nav.langs { display: flex; gap: .25rem; }
-  nav.langs a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: .95rem; padding: .3rem .55rem; border-radius: 999px; }
-  nav.langs a:hover, nav.langs a:focus { color: #fff; background: var(--panel); outline: none; }
+  /* Header: stays on top, translucent where the browser can blur behind it. */
+  .top { position: sticky; top: 0; z-index: 10; background: rgba(10, 22, 16, .94); border-bottom: 1px solid transparent; padding-top: env(safe-area-inset-top); }
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .top { background: rgba(10, 22, 16, .72); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
+  }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: .6rem 1rem; flex-wrap: wrap; min-height: 4.2rem; padding-top: .55rem; padding-bottom: .55rem; }
+  .brand { display: flex; align-items: center; gap: .7rem; color: #fff; text-decoration: none; }
+  .brand img { height: clamp(1.8rem, 1.4rem + 1.2vw, 2.4rem); width: auto; }
+  .brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); text-transform: uppercase; line-height: 1; }
+  nav.langs { display: flex; gap: .15rem; }
+  nav.langs a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: .9rem; padding: .35rem .55rem; border-radius: 999px; min-width: 2.4rem; text-align: center; }
   nav.langs a[aria-current] { color: var(--on-accent); background: var(--accent); }
 
-  .hero { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3rem; align-items: center; padding: 3.5rem 0 4rem; }
-  .hero h1 { font-size: clamp(2.8rem, 6vw, 4.6rem); }
-  .hero h1 em { font-style: normal; color: var(--accent); }
-  .hero p { font-size: 1.15rem; color: var(--muted); margin-top: 1.2rem; max-width: 28rem; }
-  .btn { display: inline-block; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 1.2rem; padding: .85rem 1.6rem; border-radius: 999px; text-decoration: none; margin-top: .6rem; }
-  .btn:hover, .btn:focus { background: #fff; outline: none; }
-  .version { display: block; font-size: .9rem; color: var(--muted); margin-top: .7rem; }
-  .shot { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); display: block; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+  /* Buttons: at least 44 px high, side by side when they fit. */
+  .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.6rem; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3.2rem; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 1.1rem; padding: .7rem 1.5rem; border-radius: 999px; text-decoration: none; transition: background-color .15s, transform .15s; }
+  .btn.ghost { background: var(--panel); color: #fff; border: 1px solid var(--line); }
+  .btn:active { transform: scale(.98); }
+  @media (hover: hover) {
+    nav.langs a:not([aria-current]):hover { color: #fff; background: var(--panel); }
+    .btn:hover { background: #fff; color: var(--on-accent); }
+  }
+  @media (max-width: 30rem) { .actions .btn { flex: 1 1 100%; } }
+  .version { display: block; font-size: .9rem; color: var(--muted); margin-top: .8rem; }
 
-  section { padding: 3.2rem 0; border-top: 1px solid var(--line); }
-  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
-  .card { background: var(--panel); border-radius: 14px; padding: 1.4rem 1.4rem .6rem; }
+  .shot { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); display: block; box-shadow: 0 30px 80px rgba(0,0,0,.45); background: var(--panel); }
+
+  /* Two columns from tablets in landscape up; one below. */
+  .split { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 1rem + 3vw, 3.5rem); align-items: center; }
+  @media (min-width: 60rem) {
+    .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+    .split.flip > :first-child { order: 2; }
+  }
+  .hero { padding: clamp(2rem, 1rem + 4vw, 4.5rem) 0 var(--space); }
+  .hero h1 { font-size: var(--h1); }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero .lead { font-size: clamp(1.08rem, 1rem + .4vw, 1.25rem); color: var(--muted); margin-top: 1.2rem; max-width: 32rem; }
+
+  section { padding: var(--space) 0; border-top: 1px solid var(--line); }
+  /* Grids that pick their own number of columns from the room they have. */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); }
+  .card { background: var(--panel); border-radius: var(--radius); padding: 1.4rem 1.4rem .6rem; }
   .card p { color: var(--muted); font-size: 1rem; }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 2rem; }
-  .pair figure, .phones figure { margin: 0; }
-  .pair figcaption, .phones figcaption { color: var(--muted); font-size: .95rem; margin-top: .6rem; }
-  .phone { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: center; }
-  .phone p { color: var(--muted); max-width: 28rem; }
-  .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
-  .phones .shot { border-radius: 22px; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin-top: 2rem; }
+  figure { margin: 0; }
+  figcaption { color: var(--muted); font-size: .95rem; margin-top: .6rem; }
+  .split > div > p { color: var(--muted); max-width: 32rem; }
+  .phones { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.7rem, .4rem + 1vw, 1.2rem); max-width: 34rem; margin: 0 auto; width: 100%; }
+  .phones .shot { border-radius: calc(var(--radius) + 8px); }
+  .web .shot { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 
   ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; max-width: 46rem; }
-  ol.steps li { counter-increment: s; position: relative; padding: 0 0 1.1rem 3.2rem; }
+  ol.steps li { counter-increment: s; position: relative; padding: 0 0 1.1rem 3.2rem; min-height: 2.6rem; }
   ol.steps li::before { content: counter(s); position: absolute; left: 0; top: -.1rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 800 1.15rem/2.1rem "Big Shoulders", Impact, sans-serif; text-align: center; }
   ul.plain { padding-left: 1.2rem; max-width: 46rem; } ul.plain li { margin: .45rem 0; }
-  footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: .9rem; }
+  .twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 0 clamp(2rem, 1rem + 3vw, 4rem); }
+  footer { border-top: 1px solid var(--line); padding: 2rem 0 calc(3rem + env(safe-area-inset-bottom)); color: var(--muted); font-size: .9rem; }
 
-  @media (max-width: 760px) {
-    .hero, .three, .pair, .phone { grid-template-columns: 1fr; }
-    .hero, .phone { gap: 2rem; }
-    .hero { padding-top: 2.5rem; }
-  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="brand"><img src="${up}assets/logo.svg" alt=""><span>Ralenti</span></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="${up}assets/logo.svg" alt="" width="96" height="32"><span>Ralenti</span></a>
     <nav class="langs" aria-label="$languages">$switcher</nav>
-  </header>
+  </div>
+</header>
 
-  <div class="hero">
+<main class="wrap">
+  <div class="hero split">
     <div>
       <h1>$h1</h1>
-      <p>$lead</p>
-      <a class="btn" href="${up}ralenti.apk">$download</a>
+      <p class="lead">$lead</p>
+      <div class="actions">
+        <a class="btn" href="${up}ralenti.apk">$download</a>
+        <a class="btn ghost" href="${up}tv/">$hero_web</a>
+      </div>
       <span class="version" id="version">$platforms</span>
     </div>
-    <img class="shot" src="${up}assets/accueil.jpg" alt="$shot_alt">
+    <img class="shot" src="${up}assets/accueil.jpg" alt="$shot_alt" width="1440" height="810" fetchpriority="high">
   </div>
 
   <section>
-    <div class="three">
+    <div class="cards">
       <div class="card"><h3>$leagues_t</h3><p>$leagues</p></div>
       <div class="card"><h3>$length_t</h3><p>$length</p></div>
       <div class="card"><h3>$lang_t</h3><p>$lang</p></div>
     </div>
     <div class="pair">
-      <figure><img class="shot" src="${up}assets/versions.jpg" alt="$versions_alt" loading="lazy"><figcaption>$versions_cap</figcaption></figure>
-      <figure><img class="shot" src="${up}assets/reglages.jpg" alt="$player_alt" loading="lazy"><figcaption>$player_cap</figcaption></figure>
+      <figure><img class="shot" src="${up}assets/versions.jpg" alt="$versions_alt" loading="lazy" width="1440" height="810"><figcaption>$versions_cap</figcaption></figure>
+      <figure><img class="shot" src="${up}assets/reglages.jpg" alt="$player_alt" loading="lazy" width="1440" height="810"><figcaption>$player_cap</figcaption></figure>
     </div>
   </section>
 
-  <section class="phone">
+  <section class="split">
     <div>
       <h2>$phone_t</h2>
       <p>$phone</p>
@@ -458,35 +522,48 @@ $redirect<style>
     </div>
   </section>
 
-  <section id="installer">
-    <h2>$tv_t</h2>
-    <ol class="steps">
-      <li>$tv1</li>
-      <li>$tv2</li>
-      <li>$tv3</li>
-      <li>$tv4</li>
-      <li>$tv5</li>
-    </ol>
-    <h3 style="margin-top:1.6rem">$tv_other_t</h3>
-    <ul class="plain">
-      <li>$tv_other1</li>
-      <li>$tv_other2</li>
-    </ul>
+  <section class="split flip web" id="web">
+    <div>
+      <h2>$web_t</h2>
+      <p>$web</p>
+      <p class="muted">$web_note</p>
+      <div class="actions"><a class="btn" href="${up}tv/">$web_btn</a></div>
+    </div>
+    <a href="${up}tv/" tabindex="-1"><img class="shot" src="${up}assets/web.jpg" alt="" loading="lazy" width="1440" height="900"></a>
   </section>
 
-  <section id="telephone">
-    <h2>$ph_t</h2>
-    <ol class="steps">
-      <li>$ph1</li>
-      <li>$ph2</li>
-      <li>$ph3</li>
-    </ol>
+  <section id="installer">
+    <div class="twocol">
+      <div>
+        <h2>$tv_t</h2>
+        <ol class="steps">
+          <li>$tv1</li>
+          <li>$tv2</li>
+          <li>$tv3</li>
+          <li>$tv4</li>
+          <li>$tv5</li>
+        </ol>
+        <h3 style="margin-top:1.6rem">$tv_other_t</h3>
+        <ul class="plain">
+          <li>$tv_other1</li>
+          <li>$tv_other2</li>
+        </ul>
+      </div>
+      <div id="telephone">
+        <h2>$ph_t</h2>
+        <ol class="steps">
+          <li>$ph1</li>
+          <li>$ph2</li>
+          <li>$ph3</li>
+        </ol>
+      </div>
+    </div>
   </section>
 
   <section>
     <h2>$updates_t</h2>
-    <p style="max-width:46rem">$updates</p>
-    <p class="muted" style="max-width:46rem">$updates_old</p>
+    <p class="measure">$updates</p>
+    <p class="muted measure">$updates_old</p>
   </section>
 
   <section>
@@ -497,11 +574,11 @@ $redirect<style>
       <li>$good3</li>
     </ul>
   </section>
+</main>
 
-  <footer>
-    Ralenti · <a href="https://github.com/atchoupitchou/ralenti">$source</a> · $fonts
-  </footer>
-</div>
+<footer>
+  <div class="wrap">Ralenti · <a href="${up}tv/">ralenti.app/tv</a> · <a href="https://github.com/atchoupitchou/ralenti">$source</a> · $fonts</div>
+</footer>
 <script>
   // A language picked in the header is kept for the next visit to the root.
   document.querySelectorAll("nav.langs a").forEach(a => a.addEventListener("click", () => {
