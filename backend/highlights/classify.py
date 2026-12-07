@@ -152,6 +152,11 @@ _REJECTS = [
     "pressekonferenz", "preview", "predictions", "prediction", "reaction", "reacts",
     "interview", "analysis", "tactical", "podcast", "watchalong", "every goal",
     "top 10", "top 5", "best of", "compilation", "mic d up", "mic d", "film du match",
+    # clubs' own channels: youth league and other camera angles of the same game
+    "premier league 2", "pl2", "pitchside", "alt angle", "all the angles", "tunnel cam", "uncut",
+    "inside training", "training", "through the years", "archive", "more",
+    # league channels: monthly and matchday picks
+    "top buts", "top arrets", "top skills", "zapping",
 ]
 _REJECT_RE = _phrase_re(_REJECTS + _CUP_TERMS)
 # Rugby: "Nations Championship" is no EFL Championship, and its finals are played like league games.
@@ -169,6 +174,11 @@ _HIGHLIGHT_RE = _phrase_re([
     "melhores momentos", "resumo", "compacto", "golos", "gols", "jogo completo",
     "mac ozeti", "ozet", "genis ozet", "goller", "samenvatting", "doelpunten",
     "ملخص", "اهداف", "ملخص مباراه",
+])
+
+# Checked on the description's first line, for official channels only (see classify).
+_DESC_HIGHLIGHT_RE = _phrase_re([
+    "revivez les meilleurs moments", "relive the best moments", "watch the highlights",
 ])
 
 _CONDENSED_RE = _phrase_re([
@@ -317,22 +327,30 @@ def classify(title: str, source: Source, *, duration: int | None = None,
         (len(source.leagues) == 1 and source.leagues[0] in _RUGBY)
     cup = None if rugby else detect_cup(norm)
     reject = _RUGBY_REJECT_RE if rugby else _CUP_REJECT_RE if cup else _REJECT_RE
-    if reject.search(norm) or _TITLE_REJECT_RE.search(norm) or not _HIGHLIGHT_RE.search(norm):
+    if reject.search(norm) or _TITLE_REJECT_RE.search(norm):
         return None
     # The first line of the description often names the competition.
     first_line = normalize(description.strip().split("\n", 1)[0]) if description else " "
     if reject.search(first_line):
         return None
+    # A league's own channel may title its highlights like a headline ("Höjbjerg FAIT CHAVIRER
+    # l'OM ... | 13ème journée"): then its description says so and names the fixture.
+    from_desc = False
+    if not _HIGHLIGHT_RE.search(norm):
+        if not (source.official and _DESC_HIGHLIGHT_RE.search(first_line)):
+            return None
+        from_desc = True
     if published is not None:
         current = season_start(published)
         for m in _SEASON_RE.finditer(title):
             if int(m.group(1)) != current:
                 return None
+    where = first_line if from_desc else norm
     if cup:
-        teams = detect_cup_teams(norm, cup)
+        teams = detect_cup_teams(where, cup)
         found = (cup, teams) if teams else None
     else:
-        found = detect_teams(norm, source.leagues)
+        found = detect_teams(where, source.leagues)
     if not found:
         return None
     league, teams = found

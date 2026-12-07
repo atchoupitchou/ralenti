@@ -229,3 +229,65 @@ def test_rugby_rejects(title, src):
 ])
 def test_other_sports_rejected(title, src):
     assert c(title, src) is None
+
+
+# Ligue 1's own channel titles its French highlights like headlines; the description names the game.
+L1_FR = "Revivez les meilleurs moments de OLYMPIQUE DE MARSEILLE - OGC NICE (1-0)\n\nLigue 1 McDonald's - Saison 2026/2027"
+
+
+@pytest.mark.parametrize("title,desc,teams", [
+    ("Höjbjerg FAIT CHAVIRER l’OM avec un BIJOU et DOUCHE Nice | 13ème journée - Ligue 1 McDonald's 26/27",
+     L1_FR, ("OM", "OGCN")),
+    ("Sasso PIÈGE Lens, Bodart EN FEU, 1er SUCCÈS pour Le Havre | 13ème journée - Ligue 1 McDonald's 26/27",
+     "Revivez les meilleurs moments de RC LENS - LE HAVRE AC (0-1)", ("RCL", "HAC")),
+    ("OLYMPIQUE DE MARSEILLE - OGC NICE (1-0) | Week 13 - Ligue 1 McDonald's 26/27",
+     "Relive the best moments of OLYMPIQUE DE MARSEILLE - OGC NICE (1-0) in video.", ("OM", "OGCN")),
+])
+def test_official_channel_headline_titles(title, desc, teams):
+    r = c(title, "ligue1", description=desc, duration=780)
+    assert r and (r.league, r.teams) == ("ligue1", teams)
+
+
+@pytest.mark.parametrize("title,src,desc", [
+    # Not an official channel: a headline alone is not enough.
+    ("Höjbjerg FAIT CHAVIRER l’OM avec un BIJOU et DOUCHE Nice", "beinfr", L1_FR),
+    # An official channel, but the description is not a game's highlights.
+    ("PAIXÃO : « JE SUIS HEUREUX D'ÊTRE DANS UN CLUB GIGANTESQUE COMME L'OM » Nice", "ligue1",
+     "IGOR PAIXÃO : « JE ME VOIS RESTER LONGTEMPS À MARSEILLE »"),
+    ("Le TOP ARRÊTS de la 13ème journée | Ligue 1 McDonald's 26/27", "ligue1",
+     "Bienvenue sur la chaîne YouTube officielle de la Ligue 1 McDonald's."),
+    ("TOUS LES BUTS de la 13ème journée | Ligue 1 McDonald's 26/27", "ligue1",
+     "Bienvenue sur la chaîne YouTube officielle de la Ligue 1 McDonald's."),
+])
+def test_official_channel_headline_rejects(title, src, desc):
+    assert c(title, src, description=desc, duration=780) is None
+
+
+@pytest.mark.parametrize("title,src,league,teams", [
+    ("Chelsea 3-0 Liverpool | HIGHLIGHTS - Extended | Premier League 2026/27", "chelsea", "epl", ("CHE", "LIV")),
+    ("Le résumé de Tottenham vs Arsenal  - Premier League 2026-27 (J14)", "canalafr", "epl", ("TOT", "ARS")),
+    ("Résumé : SUNS @ ROCKETS, ŞENGÜN et BOOKER se livrent un DUEL XXL !", "nbaextra", "nba", ("PHX", "HOU")),
+])
+def test_new_sources(title, src, league, teams):
+    r = c(title, src, duration=600)
+    assert r and (r.league, r.teams) == (league, teams)
+
+
+@pytest.mark.parametrize("title,src", [
+    ("EMEGHA & ALONSO react post-Liverpool | Chelsea 3-0 Liverpool | Premier League 2026/27", "chelsea"),
+    ("WSL highlights | Manchester United 2-0 Palace", "manutd"),
+    ("Highlights | Chelsea 2-1 Arsenal | Premier League 2", "chelsea"),
+    ("Pitchside highlights | Fulham 1-2 AFC Bournemouth", "fulham"),
+    ("Stunning Sarr Brace 😍| Spurs 1-3 Crystal Palace | Classic Premier League Highlights", "spurs"),
+])
+def test_club_channel_rejects(title, src):
+    assert c(title, src, duration=600) is None
+
+
+@pytest.mark.parametrize("title,src", [
+    ("ARSENAL’S GABRIEL SCORES HUGE GOALS! | Spurs, Man City, Liverpool & More!", "arsenal"),
+    ("GOALS, NUTMEGS & IN THE GYM | Inside Training | Arsenal v Manchester City", "arsenal"),
+    ("Sunderland vs Tottenham Hotspur Through The Years: Archive Highlights", "sunderland"),
+])
+def test_club_channel_extras_rejected(title, src):
+    assert c(title, src, duration=600) is None
