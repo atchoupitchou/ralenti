@@ -1,0 +1,718 @@
+/*
+ * Ralenti on the web (ralenti.app/tv): the feed by day, a game page with the player and its
+ * versions, the first-run questions and the settings. Mirrors the Android app (tv/), with the
+ * same ranking. Plain ES2017 without modules, so TV browsers from Tizen 4 / webOS 4 run it.
+ */
+(function () {
+  "use strict";
+
+  // ---------- Platform ----------
+
+  var UA = navigator.userAgent;
+  var TV = /Tizen|Web0S|webOS|SMART-TV|SmartTV|NetCast|BRAVIA|HbbTV|CrKey|AFT/i.test(UA) ||
+    /[?&]tv=1/.test(location.search);
+  if (TV) document.documentElement.classList.add("tv");
+  var FEED_URL = "../feed.json";
+  var STORE = "ralenti.web";
+  var VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
+  var FORMATS = ["short", "extended", "condensed"];
+  var DEFAULT_LEAGUES = ["nba", "epl", "laliga", "seriea", "bundesliga", "ligue1"];
+  var FEED_LANGS = ["en", "fr", "es", "de", "it", "pt", "nl", "tr", "ar"];
+  // Countries offered in Settings, besides those the feed's channels come from.
+  var COUNTRIES = ["FR", "BE", "CH", "LU", "MC", "GB", "IE", "DE", "AT", "ES", "PT", "IT", "NL",
+    "US", "CA", "BR", "MX", "AR", "TR", "SA", "AE", "MA", "DZ", "TN", "AU", "JP"];
+
+  // ---------- Texts ----------
+
+  var ALL = window.RALENTI_STRINGS || {};
+  function browserLangs() { return navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]; }
+  var UI = (function () {
+    var l = browserLangs();
+    for (var i = 0; i < l.length; i++) { var c = String(l[i]).slice(0, 2).toLowerCase(); if (ALL[c]) return c; }
+    return "en";
+  })();
+  document.documentElement.lang = UI;
+  var TXT = ALL[UI] || ALL.en || {};
+
+  /** t("not_in", "France"): {1}, {2}… replaced. */
+  function t(key) {
+    var s = TXT[key]; if (s == null) s = (ALL.en || {})[key]; if (s == null) return key;
+    var args = arguments;
+    return String(s).replace(/\{(\d)\}/g, function (_, n) { return args[+n]; });
+  }
+  /** Plurals: days_ago and the like. */
+  function tn(key, n) {
+    var p = TXT[key] || (ALL.en || {})[key] || {};
+    var form = "other";
+    try { form = new Intl.PluralRules(UI).select(n); } catch (e) { form = n === 1 ? "one" : "other"; }
+    var s = p[form] || p.other || p.one || key;
+    return String(s).replace(/\{1\}/g, n);
+  }
+
+  // ---------- Preferences ----------
+
+  function localeCountry() {
+    var l = browserLangs();
+    for (var i = 0; i < l.length; i++) { var m = /-([A-Za-z]{2})$/.exec(l[i]); if (m) return m[1].toUpperCase(); }
+    return null;
+  }
+  function defaultLanguage() {
+    var l = browserLangs();
+    for (var i = 0; i < l.length; i++) { var c = String(l[i]).slice(0, 2).toLowerCase(); if (FEED_LANGS.indexOf(c) >= 0) return c; }
+    return "en";
+  }
+  var prefs = (function () {
+    var d = { onboarded: false, leagues: DEFAULT_LEAGUES.slice(), format: "extended", language: defaultLanguage(),
+      country: localeCountry(), failed: [] };
+    try {
+      var saved = JSON.parse(localStorage.getItem(STORE) || "{}");
+      for (var k in d) if (saved[k] !== undefined) d[k] = saved[k];
+    } catch (e) { /* private mode: defaults */ }
+    return d;
+  })();
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(prefs)); } catch (e) { /* ignore */ } }
+
+  /**
+   * Videos the embedded player refused here (embedding off, country), as [id, when]: tried last
+   * for a week, then given another chance (a refusal can be passing: network, a VPN switched off).
+   */
+  var FAILED_FOR = 7 * 86400 * 1000;
+  prefs.failed = (prefs.failed || []).filter(function (f) { return Array.isArray(f) && Date.now() - f[1] < FAILED_FOR; });
+  function markFailed(id) {
+    prefs.failed = prefs.failed.filter(function (f) { return f[0] !== id; }).concat([[id, Date.now()]]).slice(-300);
+    save();
+  }
+  function triable(v) {
+    if (v.embed === false) return false;
+    for (var i = 0; i < prefs.failed.length; i++) if (prefs.failed[i][0] === v.id) return false;
+    return true;
+  }
+
+  // ---------- Feed ----------
+
+  var feed = null, feedError = null, statsIndex = {}, leaguesByKey = {};
+
+  function setFeed(f) {
+    f.matches = (f.matches || []).map(function (m) {
+      m.videos = (m.videos || []).filter(function (v) { return VIDEO_ID.test(v.id); });
+      return m;
+    }).filter(function (m) { return m.videos.length; });
+    feed = f;
+    statsIndex = {};
+    (f.stats || []).forEach(function (s) {
+      var k = s.league + "|" + s.src;
+      if (!statsIndex[k] || statsIndex[k].matches < s.matches) statsIndex[k] = s;
+    });
+    leaguesByKey = {};
+    (f.leagues || []).forEach(function (l) { leaguesByKey[l.key] = l; });
+  }
+
+  var lastLoad = 0;
+  function loadFeed() {
+    lastLoad = Date.now();
+    return fetch(FEED_URL, { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (f) {
+      setFeed(f); feedError = null;
+      try { sessionStorage.setItem(STORE + ".feed", JSON.stringify(f)); } catch (e) { /* too big or private */ }
+    }).catch(function (e) { feedError = e.message || String(e); }).then(render);
+  }
+
+  // ---------- Ranking (tv/app/.../data/Ranking.kt) ----------
+
+  function availableIn(v, country) {
+    if (!country || !v.checked) return null;
+    var r = v.region;
+    if (!r) return true;
+    if (r.allowed) return r.allowed.indexOf(country) >= 0;
+    if (r.blocked) return r.blocked.indexOf(country) < 0;
+    return true;
+  }
+  function sourceScore(stat, format) {
+    var fm = stat.formats || {}, total = 0;
+    for (var k in fm) total += fm[k];
+    var share = (fm[format] || 0) / Math.max(total, 1);
+    var length = Math.min((stat.medianDur || 0) / 600, 1);
+    var speed = 1 / (1 + (stat.medianDelayH || 0) / 6);
+    return stat.coverage * 0.55 + share * 0.25 + length * 0.1 + speed * 0.1;
+  }
+  function videoScore(v, league, format) {
+    var s = v.lang === prefs.language ? 100 : v.lang === "en" ? 20 : 0;
+    var d = Math.abs(FORMATS.indexOf(v.fmt) - FORMATS.indexOf(format));
+    s += d === 0 ? 40 : d === 1 ? 15 : 0;
+    var a = availableIn(v, prefs.country);
+    s += a === true ? 25 : a === false ? -80 : 0;
+    var st = statsIndex[league + "|" + v.src];
+    if (st) s += sourceScore(st, format) * 20;
+    if (!triable(v)) s -= 60;
+    return s;
+  }
+  function ranked(m, format) {
+    var f = format || prefs.format;
+    return m.videos.slice().sort(function (a, b) { return videoScore(b, m.league, f) - videoScore(a, m.league, f); });
+  }
+
+  // ---------- Small helpers ----------
+
+  /** el("div", {class: "x", onclick: f}, child, "text", [children]): never innerHTML with feed text. */
+  function el(tag, attrs) {
+    var e = document.createElement(tag);
+    if (attrs) for (var k in attrs) {
+      var v = attrs[k];
+      if (v == null || v === false) continue;
+      if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), v);
+      else if (k === "html") e.innerHTML = v;  // only our own SVG constants
+      else e.setAttribute(k, v === true ? "" : v);
+    }
+    for (var i = 2; i < arguments.length; i++) add(e, arguments[i]);
+    return e;
+  }
+  function add(parent, c) {
+    if (c == null || c === false) return;
+    if (Array.isArray(c)) { c.forEach(function (x) { add(parent, x); }); return; }
+    parent.appendChild(typeof c === "object" ? c : document.createTextNode(String(c)));
+  }
+  function button(attrs) {
+    attrs = attrs || {};
+    attrs.class = "focusable " + (attrs.class || "");
+    attrs.type = "button";
+    var args = [ "button", attrs ].concat([].slice.call(arguments, 1));
+    return el.apply(null, args);
+  }
+  var ICON = {
+    gear: '<svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1L11 21h4l.4-2.9a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>',
+    back: '<svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>',
+    up: '<svg viewBox="0 0 24 24"><path d="M7.4 15.4 12 10.8l4.6 4.6L18 14l-6-6-6 6z"/></svg>',
+    down: '<svg viewBox="0 0 24 24"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg>',
+    lock: '<svg viewBox="0 0 24 24"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-9-2a3 3 0 0 1 6 0v2H9z"/></svg>',
+    play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'
+  };
+  function flag(cc) {
+    if (cc === "LATAM") return "🌎";
+    if (!cc || cc.length !== 2) return "🌐";
+    return String.fromCodePoint(0x1F1E6 + cc.charCodeAt(0) - 65, 0x1F1E6 + cc.charCodeAt(1) - 65);
+  }
+  var regionNames = null;
+  try { regionNames = new Intl.DisplayNames([UI], { type: "region" }); } catch (e) { /* old browser */ }
+  function countryName(cc) {
+    if (cc === "LATAM") return t("latam");
+    if (cc === "INT") return t("intl");
+    try { return regionNames ? regionNames.of(cc) : cc; } catch (e) { return cc; }
+  }
+  function sportEmoji(s) { return s === "basketball" ? "🏀" : s === "rugby" ? "🏉" : "⚽"; }
+  function duration(sec) { return sec > 0 ? Math.floor(sec / 60) + ":" + ("0" + sec % 60).slice(-2) : ""; }
+  function ago(epoch) {
+    var h = Math.floor((Date.now() / 1000 - epoch) / 3600);
+    if (h < 1) return t("just_now");
+    if (h < 24) return t("hours_ago", h);
+    return tn("days_ago", Math.floor(h / 24));
+  }
+  function dayKey(epoch) { var d = new Date(epoch * 1000); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+  function dayLabel(epoch) {
+    var k = dayKey(epoch), now = Date.now() / 1000;
+    if (k === dayKey(now)) return t("today");
+    if (k === dayKey(now - 86400)) return t("yesterday");
+    var s = new Date(epoch * 1000).toLocaleDateString(UI, { weekday: "long", day: "numeric", month: "long" });
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  function fmtLabel(f) { return t(f === "short" ? "fmt_short" : f === "condensed" ? "fmt_condensed" : "fmt_extended"); }
+  function thumb(id) { return "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg"; }
+  function source(key) { return (feed && feed.sources && feed.sources[key]) || { name: key, country: "" }; }
+  function followed() {
+    return prefs.leagues.filter(function (k) { return leaguesByKey[k]; }).map(function (k) { return leaguesByKey[k]; });
+  }
+  var toastTimer = 0;
+  function toast(msg) {
+    var e = document.getElementById("toast");
+    e.textContent = msg; e.className = "show";
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { e.className = ""; }, 3500);
+  }
+
+  // ---------- Router ----------
+
+  var view = { name: "home" }, scrollMemory = {};
+  function route() {
+    var h = location.hash.replace(/^#\/?/, "");
+    if (!prefs.onboarded && h.indexOf("welcome") !== 0) { location.replace("#/welcome"); return null; }
+    if (h.indexOf("m/") === 0) return { name: "game", id: decodeURIComponent(h.slice(2)) };
+    if (h === "settings") return { name: "settings" };
+    if (h.indexOf("welcome") === 0) return { name: "welcome", step: +(h.split("/")[1] || 0) };
+    return { name: "home" };
+  }
+  function go(hash) { location.hash = hash; }
+  function back() {
+    if (view.name === "home") return false;
+    if (history.length > 1 && view.cameFromApp) history.back(); else go("#/");
+    return true;
+  }
+  window.addEventListener("hashchange", function () {
+    scrollMemory[view.key] = window.scrollY;
+    var cameFromApp = true;
+    var r = route(); if (!r) return;
+    r.cameFromApp = cameFromApp;
+    showView(r);
+  });
+
+  function showView(r) {
+    if (view.name === "game" && r.name !== "game") destroyPlayer();
+    r.key = location.hash || "#/";
+    view = r;
+    render();
+    var y = scrollMemory[r.key];
+    window.scrollTo(0, r.name === "home" && y ? y : 0);
+    if (TV) focusFirst();
+  }
+
+  // ---------- Rendering ----------
+
+  var app = document.getElementById("app");
+  var homeFilter = { league: null, fmt: null };
+  try { homeFilter = JSON.parse(sessionStorage.getItem(STORE + ".filter")) || homeFilter; } catch (e) { /* keep */ }
+
+  function render() {
+    var focusedKey = document.activeElement && document.activeElement.getAttribute("data-key");
+    if (view.name === "game" && player.view === view.id && document.getElementById("stage")) {
+      renderGameSide(); // the player keeps running: only the text and versions are redrawn
+    } else {
+      app.textContent = "";
+      add(app, view.name === "game" ? gameView() : view.name === "settings" ? settingsView()
+        : view.name === "welcome" ? welcomeView() : homeView());
+    }
+    if (focusedKey) {
+      var again = app.querySelector('[data-key="' + focusedKey + '"]');
+      if (again) again.focus({ preventScroll: true });
+    }
+  }
+
+  function header() {
+    return el("div", { class: "top" },
+      el("div", { class: "brand" }, el("img", { src: "../assets/logo.svg", alt: "" }), el("span", null, "Ralenti")),
+      prefs.country ? el("span", { class: "where" }, flag(prefs.country) + " " + prefs.country) : null,
+      button({ class: "icon-btn", "aria-label": t("settings"), "data-key": "settings", html: ICON.gear, onclick: function () { go("#/settings"); } }));
+  }
+
+  function homeView() {
+    var root = el("div", { class: "wrap" }, header());
+    if (!feed) {
+      root.appendChild(el("div", { class: "empty" }, feedError ? t("feed_error", feedError) : t("loading"),
+        feedError ? el("div", null, button({ class: "btn", onclick: loadFeed }, t("retry"))) : null));
+      return root;
+    }
+    var leagues = followed();
+    if (homeFilter.league && prefs.leagues.indexOf(homeFilter.league) < 0) homeFilter.league = null;
+    function setFilter(k, v) {
+      homeFilter[k] = v;
+      try { sessionStorage.setItem(STORE + ".filter", JSON.stringify(homeFilter)); } catch (e) { /* ignore */ }
+      render();
+    }
+    root.appendChild(el("div", { class: "filters" },
+      el("div", { class: "chips" },
+        button({ class: "chip" + (homeFilter.league ? "" : " on"), "data-key": "lg-all", onclick: function () { setFilter("league", null); } }, t("tab_all")),
+        leagues.map(function (l) {
+          return button({ class: "chip" + (homeFilter.league === l.key ? " on" : ""), "data-key": "lg-" + l.key,
+            onclick: function () { setFilter("league", homeFilter.league === l.key ? null : l.key); } },
+            el("span", { class: "em" }, sportEmoji(l.sport)), l.name);
+        })),
+      el("div", { class: "chips" }, [[null, "tab_all"], ["short", "tab_short"], ["extended", "tab_extended"], ["condensed", "tab_condensed"]].map(function (f) {
+        return button({ class: "chip" + (homeFilter.fmt === f[0] ? " on" : ""), "data-key": "fmt-" + f[0],
+          onclick: function () { setFilter("fmt", f[0]); } }, t(f[1]));
+      }))));
+
+    var days = [], byDay = {};
+    feed.matches.slice().sort(function (a, b) { return b.date - a.date; }).forEach(function (m) {
+      if (homeFilter.league ? m.league !== homeFilter.league : prefs.leagues.indexOf(m.league) < 0) return;
+      var vs = homeFilter.fmt ? m.videos.filter(function (v) { return v.fmt === homeFilter.fmt; }) : m.videos;
+      if (!vs.length) return;
+      var best = ranked({ league: m.league, videos: vs }, homeFilter.fmt)[0];
+      var k = dayKey(m.date);
+      if (!byDay[k]) { byDay[k] = []; days.push(k); }
+      byDay[k].push([m, best]);
+    });
+    if (!days.length) {
+      var where = homeFilter.league ? leaguesByKey[homeFilter.league].name : t("your_leagues");
+      root.appendChild(el("div", { class: "empty" }, t("no_highlights", where)));
+    }
+    days.forEach(function (k) {
+      root.appendChild(el("h2", { class: "day" }, dayLabel(byDay[k][0][0].date)));
+      root.appendChild(el("div", { class: "grid" }, byDay[k].map(function (p) { return card(p[0], p[1], !homeFilter.league); })));
+    });
+    root.appendChild(footer());
+    return root;
+  }
+
+  function card(m, v, showLeague) {
+    var lg = leaguesByKey[m.league] || { name: m.league, color: "#888" };
+    var blocked = availableIn(v, prefs.country) === false;
+    var meta = [source(v.src).short || source(v.src).name, ago(v.published)];
+    if (m.videos.length > 1) meta.push(t("versions_n", m.videos.length));
+    return button({ class: "card", "data-key": "m-" + m.id, onclick: function () { go("#/m/" + encodeURIComponent(m.id)); } },
+      el("div", { class: "thumb" },
+        el("img", { src: thumb(v.id), alt: "", loading: "lazy" }),
+        v.dur ? el("span", { class: "dur" }, duration(v.dur)) : null,
+        blocked ? el("span", { class: "lock", html: ICON.lock }) : null),
+      el("div", { class: "txt" },
+        showLeague ? el("div", { class: "league" }, el("i", { style: "background:" + safeColor(lg.color) }), lg.name) : null,
+        el("div", { class: "teams" }, m.home + " – " + m.away),
+        el("div", { class: "meta" }, meta.join(" · "))));
+  }
+  function safeColor(c) { return /^#[0-9A-Fa-f]{3,8}$/.test(c || "") ? c : "#888"; }
+
+  function footer() {
+    return el("div", { class: "foot" },
+      feed ? el("span", null, t("web_updated", ago(feed.generated))) : null,
+      el("a", { href: "../", class: "focusable" }, t("web_android")),
+      el("a", { href: "https://github.com/atchoupitchou/ralenti", class: "focusable" }, t("web_source")));
+  }
+
+  // ---------- Game page and player ----------
+
+  var player = { view: null, yt: null, current: null, list: [], ready: false, wantFull: false };
+  var ytApi = null;
+  function loadYouTubeApi() {
+    if (ytApi) return ytApi;
+    ytApi = new Promise(function (resolve) {
+      if (window.YT && window.YT.Player) return resolve(window.YT);
+      var prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function () { if (prev) prev(); resolve(window.YT); };
+      document.head.appendChild(el("script", { src: "https://www.youtube.com/iframe_api", async: true }));
+    });
+    return ytApi;
+  }
+  function destroyPlayer() {
+    if (player.yt && player.yt.destroy) try { player.yt.destroy(); } catch (e) { /* gone */ }
+    player = { view: null, yt: null, current: null, list: [], ready: false, wantFull: false };
+  }
+  function findMatch(id) {
+    if (!feed) return null;
+    for (var i = 0; i < feed.matches.length; i++) if (feed.matches[i].id === id) return feed.matches[i];
+    return null;
+  }
+
+  function gameView() {
+    var m = findMatch(view.id);
+    var root = el("div", { class: "wrap" });
+    var lg = m && leaguesByKey[m.league];
+    root.appendChild(el("div", { class: "bar" },
+      button({ class: "icon-btn", "aria-label": t("back"), "data-key": "back", html: ICON.back, onclick: back }),
+      el("span", null, lg ? lg.name : "")));
+    if (!m) {
+      root.appendChild(el("div", { class: "empty" }, feed ? t("no_highlights", "") : (feedError ? t("feed_error", feedError) : t("loading"))));
+      return root;
+    }
+    player.view = m.id;
+    player.list = ranked(m);
+    var first = null;
+    for (var i = 0; i < player.list.length; i++) {
+      if (availableIn(player.list[i], prefs.country) !== false && triable(player.list[i])) { first = player.list[i]; break; }
+    }
+    player.current = first || player.list[0];
+    var stage = player.stageEl = el("div", { class: "stage", id: "stage" });
+    player.infoEl = el("div", { id: "game-info" });
+    player.listEl = el("div", { class: "versions", id: "versions" });
+    root.appendChild(el("div", { class: "game" }, el("div", null, stage, player.infoEl), player.listEl));
+    renderGameSide();
+    if (first) startPlayer(stage, first); else showPoster(stage, player.current, t("web_none_here"));
+    return root;
+  }
+
+  /** The title, actions and versions: redrawn without touching the player. */
+  function renderGameSide() {
+    var m = findMatch(player.view); if (!m) return;
+    var info = player.infoEl, list = player.listEl;
+    if (!info || !list) return;
+    var cur = player.current;
+    info.textContent = ""; list.textContent = "";
+    add(info, [
+      el("h1", null, m.home + " – " + m.away),
+      el("div", { class: "sub" }, t("versions_n", m.videos.length) + " · " + ago(m.date)),
+      el("div", { class: "actions" },
+        TV ? null : button({ class: "btn ghost", "data-key": "full", onclick: fullscreen }, t("web_fullscreen")),
+        el("a", { class: "btn ghost focusable", "data-key": "yt", href: "https://www.youtube.com/watch?v=" + cur.id, target: "_blank", rel: "noopener" }, t("web_open_youtube"))),
+      TV ? el("div", { class: "hint" }, t("web_remote")) : null
+    ]);
+    add(list, player.list.map(function (v, i) {
+      var src = source(v.src), a = availableIn(v, prefs.country);
+      return button({ class: "version" + (v.id === cur.id ? " on" : ""), "data-key": "v-" + v.id,
+        onclick: function () { switchTo(v); } },
+        el("div", { class: "thumb" }, el("img", { src: thumb(v.id), alt: "", loading: "lazy" }),
+          v.dur ? el("span", { class: "dur" }, duration(v.dur)) : null),
+        el("div", { class: "txt" },
+          el("div", { class: "name" }, flag(src.country) + " " + (src.short || src.name),
+            i === 0 ? el("span", { class: "badge" }, t("best_for_you")) : null),
+          el("div", { class: "meta" }, flag(langCountry(v.lang, src.country)) + " · " + fmtLabel(v.fmt) + " · " + ago(v.published)),
+          a === false ? el("div", { class: "blocked" }, "🔒 " + t("not_in", countryName(prefs.country))) : null,
+          v.embed === false ? el("div", { class: "blocked" }, t("web_no_embed")) : null));
+    }));
+  }
+  /** A flag for a language: the channel's own country when it speaks it, else the usual one. */
+  function langCountry(lang, srcCountry) {
+    var usual = { en: "GB", fr: "FR", es: "ES", de: "DE", it: "IT", pt: "PT", nl: "NL", tr: "TR", ar: "SA" };
+    var same = { en: ["GB", "US", "AU", "IE", "CA"], fr: ["FR", "BE", "CH", "CA"], es: ["ES", "MX", "AR", "LATAM"],
+      de: ["DE", "AT", "CH"], pt: ["PT", "BR"], ar: ["SA", "AE", "QA"] };
+    return (same[lang] || []).indexOf(srcCountry) >= 0 ? srcCountry : (usual[lang] || "INT");
+  }
+
+  function showPoster(stage, v, msg) {
+    stage = stage || player.stageEl; if (!stage) return;
+    stage.textContent = "";
+    stage.appendChild(el("div", { class: "poster", style: "background-image:url(" + thumb(v.id) + ")" },
+      msg ? el("div", { class: "msg" }, msg, el("div", null,
+        el("a", { class: "btn focusable", "data-key": "poster-yt", href: "https://www.youtube.com/watch?v=" + v.id, target: "_blank", rel: "noopener" }, t("web_open_youtube"))))
+        : el("div", { class: "play", html: ICON.play })));
+  }
+
+  function startPlayer(stage, v) {
+    stage.textContent = "";
+    var holder = el("div", { id: "yt" });
+    stage.appendChild(holder);
+    if (TV) stage.appendChild(button({ class: "shield", "data-key": "player", "aria-label": t("web_play"), onclick: togglePlay }));
+    var forView = player.view;
+    loadYouTubeApi().then(function (YT) {
+      if (player.view !== forView || !document.getElementById("yt")) return;
+      player.yt = new YT.Player("yt", {
+        videoId: v.id,
+        playerVars: { autoplay: 1, playsinline: 1, rel: 0, iv_load_policy: 3, cc_load_policy: 0,
+          controls: TV ? 0 : 1, fs: TV ? 0 : 1, disablekb: TV ? 1 : 0, hl: UI, origin: location.origin },
+        events: {
+          onReady: function (e) { player.ready = true; e.target.playVideo(); },
+          onError: function (e) { if (window.console) console.warn("YouTube error " + e.data + " on " + player.current.id); refused(e.data); }
+        }
+      });
+    });
+  }
+
+  /** YouTube refused the current version here (2 bad id, 5 HTML5, 100 gone, 101/150/153 not embeddable or blocked). */
+  function refused(code) {
+    var v = player.current;
+    markFailed(v.id);
+    var next = null;
+    for (var i = 0; i < player.list.length; i++) {
+      var o = player.list[i];
+      if (o.id !== v.id && triable(o) && availableIn(o, prefs.country) !== false) { next = o; break; }
+    }
+    if (next) { toast(t("player_other_version")); switchTo(next); }
+    else showPoster(null, v, code === 101 || code === 150 ? t("web_no_embed") : t("web_none_here"));
+  }
+
+  function switchTo(v) {
+    player.current = v;
+    var stage = player.stageEl;
+    if (!triable(v)) {
+      showPoster(stage, v, v.embed === false ? t("web_no_embed") : t("web_none_here"));
+      player.yt = null;
+    } else if (player.yt && player.ready && player.yt.loadVideoById) {
+      player.yt.loadVideoById(v.id);
+    } else {
+      startPlayer(stage, v);
+    }
+    renderGameSide();
+    window.scrollTo(0, 0);
+  }
+
+  function togglePlay() {
+    var p = player.yt; if (!p || !p.getPlayerState) return;
+    if (p.getPlayerState() === 1) p.pauseVideo(); else p.playVideo();
+  }
+  function seek(sec) {
+    var p = player.yt; if (!p || !p.getCurrentTime) return;
+    p.seekTo(Math.max(0, p.getCurrentTime() + sec), true);
+  }
+  function fullscreen() {
+    var s = player.stageEl; if (!s) return;
+    var req = s.requestFullscreen || s.webkitRequestFullscreen;
+    if (req) { req.call(s); return; }
+    // iPhone Safari has no element full screen: YouTube's own button does it (controls=1, fs=1).
+    s.classList.toggle("full");
+  }
+
+  // ---------- Settings ----------
+
+  function leagueChips(onChange) {
+    var groups = {}, order = [];
+    (feed ? feed.leagues : []).forEach(function (l) {
+      if (!groups[l.sport]) { groups[l.sport] = []; order.push(l.sport); }
+      groups[l.sport].push(l);
+    });
+    var SPORTS = ["football", "basketball", "rugby"];  // as in the app; unknown sports last
+    order.sort(function (a, b) { return (SPORTS.indexOf(a) + 99) % 99 - (SPORTS.indexOf(b) + 99) % 99; });
+    return order.map(function (sport) {
+      return [el("div", { class: "sport" }, sportEmoji(sport) + " " + t("sport_" + sport)),
+        el("div", { class: "wrapchips" }, groups[sport].map(function (l) {
+          var n = prefs.leagues.indexOf(l.key);
+          return button({ class: "chip" + (n >= 0 ? " on" : ""), "data-key": "pick-" + l.key, onclick: function () {
+            var i = prefs.leagues.indexOf(l.key);
+            if (i >= 0) prefs.leagues.splice(i, 1); else prefs.leagues.push(l.key);
+            save(); onChange();
+          } }, n >= 0 ? el("span", { class: "n" }, followed().map(function (x) { return x.key; }).indexOf(l.key) + 1) : null, l.name);
+        }))];
+    });
+  }
+  function formatOptions(onChange) {
+    return el("div", { class: "options" }, FORMATS.map(function (f) {
+      return button({ class: "option" + (prefs.format === f ? " on" : ""), "data-key": "f-" + f,
+        onclick: function () { prefs.format = f; save(); onChange(); } },
+        el("b", null, t("tab_" + f) + " · " + t("len_" + f)), el("span", null, t("what_" + f)));
+    }));
+  }
+  function languageOptions(onChange) {
+    var langs = feed && feed.languages ? feed.languages : { en: "English" };
+    return el("div", { class: "wrapchips" }, Object.keys(langs).map(function (code) {
+      return button({ class: "chip" + (prefs.language === code ? " on" : ""), "data-key": "l-" + code,
+        onclick: function () { prefs.language = code; save(); onChange(); } }, langs[code]);
+    }));
+  }
+
+  function settingsView() {
+    var page = el("div", { class: "page" });
+    page.appendChild(el("div", { class: "bar" },
+      button({ class: "icon-btn", "aria-label": t("back"), "data-key": "back", html: ICON.back, onclick: back })));
+    page.appendChild(el("h1", null, t("settings")));
+    if (!feed) { page.appendChild(el("p", { class: "muted" }, t("loading"))); return page; }
+
+    page.appendChild(el("div", { class: "section" }, el("h2", null, t("leagues")), el("p", null, t("phone_leagues_h")), leagueChips(render)));
+    var shown = followed();
+    if (shown.length > 1) {
+      page.appendChild(el("div", { class: "section" }, el("h2", null, t("order_title")),
+        el("div", { class: "order" }, shown.map(function (l, i) {
+          return el("div", { class: "row" },
+            el("span", { class: "muted" }, i + 1), el("span", { class: "lbl" }, sportEmoji(l.sport) + " " + l.name),
+            button({ class: "icon-btn", "data-key": "up-" + l.key, "aria-label": "↑", html: ICON.up, disabled: i === 0, onclick: function () { move(l.key, -1); } }),
+            button({ class: "icon-btn", "data-key": "down-" + l.key, "aria-label": "↓", html: ICON.down, disabled: i === shown.length - 1, onclick: function () { move(l.key, 1); } }));
+        }))));
+    }
+    page.appendChild(el("div", { class: "section" }, el("h2", null, t("fav_length")), formatOptions(render)));
+    page.appendChild(el("div", { class: "section" }, el("h2", null, t("fav_lang")), el("p", null, t("onb_lang_h")), languageOptions(render)));
+
+    var countries = COUNTRIES.slice();
+    Object.keys(feed.sources || {}).forEach(function (k) { var c = feed.sources[k].country; if (c && c.length === 2 && countries.indexOf(c) < 0) countries.push(c); });
+    if (prefs.country && countries.indexOf(prefs.country) < 0) countries.push(prefs.country);
+    countries.sort(function (a, b) { return countryName(a).localeCompare(countryName(b), UI); });
+    var sel = el("select", { class: "focusable", "data-key": "country", onchange: function (e) { prefs.country = e.target.value || null; save(); render(); } },
+      el("option", { value: "" }, t("web_country_unknown")),
+      countries.map(function (c) { return el("option", { value: c, selected: c === prefs.country }, flag(c) + " " + countryName(c)); }));
+    page.appendChild(el("div", { class: "section" }, el("h2", null, t("web_country")), el("p", null, t("web_country_h")), sel));
+    page.appendChild(footer());
+    return page;
+  }
+  /** Swaps a league with its visible neighbour (Prefs.kt moveLeague). */
+  function move(key, dir) {
+    var shown = followed().map(function (l) { return l.key; });
+    var i = shown.indexOf(key), j = i + dir;
+    if (i < 0 || j < 0 || j >= shown.length) return;
+    var other = shown[j];
+    prefs.leagues = prefs.leagues.map(function (k) { return k === key ? other : k === other ? key : k; });
+    save(); render();
+  }
+
+  // ---------- First run ----------
+
+  function welcomeView() {
+    var step = view.step || 0;
+    if (step === 0) {
+      return el("div", { class: "welcome" },
+        el("img", { class: "logo", src: "../assets/logo.svg", alt: "" }),
+        el("h1", null, t("intro_title")),
+        el("p", { class: "lead" }, t("intro_sub")),
+        el("div", { class: "three" },
+          el("div", null, el("b", null, t("intro_leagues_t")), el("span", null, t("intro_leagues"))),
+          el("div", null, el("b", null, t("intro_length_t")), el("span", null, t("intro_length"))),
+          el("div", null, el("b", null, t("intro_lang_t")), el("span", null, t("intro_lang")))),
+        el("div", null, button({ class: "btn", "data-key": "start", onclick: function () { go("#/welcome/1"); } }, t("intro_start")),
+          el("span", { class: "muted", style: "margin-left:14px" }, t("intro_three"))));
+    }
+    var page = el("div", { class: "page" });
+    page.appendChild(el("div", { class: "bar" }));
+    page.appendChild(el("div", { class: "step" }, t("step_n", step, 3)));
+    var titles = [null, ["onb_leagues_t", "onb_leagues_h"], ["onb_length_t", "onb_length_h"], ["onb_lang_t", "onb_lang_h"]][step];
+    page.appendChild(el("h1", null, t(titles[0])));
+    page.appendChild(el("p", { class: "muted" }, t(titles[1])));
+    if (!feed) page.appendChild(el("p", { class: "muted" }, feedError ? t("feed_error", feedError) : t("loading")));
+    else page.appendChild(step === 1 ? el("div", null, leagueChips(render)) : step === 2 ? formatOptions(render) : languageOptions(render));
+    var err = null;
+    page.appendChild(el("div", { class: "nav" },
+      button({ class: "btn ghost", "data-key": "prev", onclick: function () { history.back(); } }, t("back")),
+      button({ class: "btn", "data-key": "next", onclick: function () {
+        if (step === 1 && !followed().length) { err.textContent = t("pick_one_league"); return; }
+        if (step < 3) go("#/welcome/" + (step + 1));
+        else { prefs.onboarded = true; save(); location.replace("#/"); }
+      } }, step < 3 ? "→" : t("intro_start")),
+      err = el("span", { class: "err" })));
+    return page;
+  }
+
+  // ---------- Remote control: arrows move the focus, OK clicks, Back goes back ----------
+
+  function focusables() {
+    return [].slice.call(app.querySelectorAll(".focusable")).filter(function (e) {
+      if (e.disabled) return false;
+      var r = e.getBoundingClientRect();
+      return r.width > 0 && r.height > 0;
+    });
+  }
+  function focusFirst() {
+    var pick = app.querySelector(".card, .shield, .chip.on, .option.on, .btn, .focusable");
+    if (pick) pick.focus({ preventScroll: true });
+  }
+  function moveFocus(dir) {
+    var cur = document.activeElement;
+    var list = focusables();
+    if (!cur || list.indexOf(cur) < 0) { focusFirst(); return; }
+    var a = cur.getBoundingClientRect();
+    var ax = a.left + a.width / 2, ay = a.top + a.height / 2;
+    var best = null, bestScore = Infinity;
+    list.forEach(function (e) {
+      if (e === cur) return;
+      var b = e.getBoundingClientRect();
+      var bx = b.left + b.width / 2, by = b.top + b.height / 2;
+      var dx = bx - ax, dy = by - ay;
+      var main, side;
+      if (dir === "left") { if (b.right > a.left + 1) return; main = -dx; side = Math.abs(dy); }
+      else if (dir === "right") { if (b.left < a.right - 1) return; main = dx; side = Math.abs(dy); }
+      else if (dir === "up") { if (b.bottom > a.top + 1) return; main = -dy; side = Math.abs(dx); }
+      else { if (b.top < a.bottom - 1) return; main = dy; side = Math.abs(dx); }
+      var score = main + side * 2.5;
+      if (score < bestScore) { bestScore = score; best = e; }
+    });
+    if (best) {
+      best.focus({ preventScroll: true });
+      best.scrollIntoView({ block: "nearest", inline: "nearest" });
+      var r = best.getBoundingClientRect();
+      // Keep the sticky filters from hiding a card scrolled to the top.
+      if (r.top < 140 && !best.classList.contains("chip")) window.scrollBy(0, r.top - 160);
+    }
+  }
+  var BACK_KEYS = { 10009: 1, 461: 1, 8: 1, 27: 1, 166: 1 };  // Tizen, webOS, Backspace, Escape, BrowserBack
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    var k = e.key, code = e.keyCode;
+    var onPlayer = document.activeElement && document.activeElement.classList.contains("shield");
+    if (onPlayer && (k === "ArrowLeft" || code === 37)) { seek(-10); e.preventDefault(); return; }
+    if (onPlayer && (k === "ArrowRight" || code === 39)) { seek(10); e.preventDefault(); return; }
+    if (code === 415 || code === 19 || k === "MediaPlayPause" || k === " " && onPlayer) { togglePlay(); e.preventDefault(); return; }
+    if (code === 412) { seek(-10); return; }
+    if (code === 417) { seek(10); return; }
+    if (tag === "SELECT" && (code === 38 || code === 40)) return;  // the list itself
+    var dir = { 37: "left", 38: "up", 39: "right", 40: "down" }[code];
+    if (dir && (TV || document.activeElement !== document.body)) {
+      if (TV || e.target.classList.contains("focusable")) { moveFocus(dir); e.preventDefault(); }
+      return;
+    }
+    if (BACK_KEYS[code] || k === "GoBack" || k === "BrowserBack") {
+      if (code === 8 && tag === "SELECT") return;
+      if (back()) e.preventDefault();
+    }
+  });
+
+  // ---------- Start ----------
+
+  try { var cached = sessionStorage.getItem(STORE + ".feed"); if (cached) setFeed(JSON.parse(cached)); } catch (e) { /* ignore */ }
+  var first = route();
+  if (first) { first.key = location.hash || "#/"; view = first; render(); if (TV) focusFirst(); }
+  loadFeed();
+  // Fresh highlights when coming back to the tab, at most every five minutes.
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && Date.now() - lastLoad > 5 * 60 * 1000) loadFeed();
+  });
+})();

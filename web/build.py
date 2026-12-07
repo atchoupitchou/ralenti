@@ -1,0 +1,97 @@
+"""Builds ralenti.app/tv, the web version of Ralenti (TV browsers, iPhone, iPad, computers).
+
+The texts come from the Android app (tv/app/src/main/res/values*/strings.xml), so both speak
+alike; strings.web.json adds the few the web needs on its own. Output: docs/install/tv/.
+
+    python3 web/build.py
+"""
+import hashlib
+import json
+import re
+import shutil
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "web"
+OUT = ROOT / "docs" / "install" / "tv"
+RES = ROOT / "tv" / "app" / "src" / "main" / "res"
+LANGS = ["en", "fr", "de", "es", "it"]
+
+# The Android texts the web uses.
+KEYS = """
+back best_for_you fav_lang fav_length leagues loading no_highlights not_in onb_lang_h onb_lang_t
+onb_leagues_h onb_leagues_t onb_length_h onb_length_t order_title phone_leagues_h pick_one_league
+retry settings tab_all tab_short tab_extended tab_condensed your_leagues intro_title intro_sub
+intro_leagues_t intro_leagues intro_length_t intro_length intro_lang_t intro_lang intro_start
+intro_three step_n versions_n fmt_short fmt_extended fmt_condensed today yesterday just_now
+hours_ago days_ago player_other_version nowhere available_in latam intl len_short len_extended
+len_condensed what_short what_extended what_condensed sport_football sport_basketball sport_rugby
+feed_error tab_about player_loading
+""".split()
+
+
+def android_text(s: str) -> str:
+    """Android escapes (\\' \\" \\n) undone; %1$s and %1$d become {1}."""
+    s = re.sub(r"\\(['\"@?])", r"\1", s).replace("\\n", "\n")
+    return re.sub(r"%(\d)\$[sd]", r"{\1}", s)
+
+
+def strings(lang: str) -> dict:
+    folder = RES / ("values" if lang == "en" else f"values-{lang}")
+    found = {}
+    for e in ET.parse(folder / "strings.xml").getroot():
+        name = e.get("name")
+        if name not in KEYS:
+            continue
+        if e.tag == "string":
+            found[name] = android_text("".join(e.itertext()))
+        elif e.tag == "plurals":
+            found[name] = {i.get("quantity"): android_text(i.text or "") for i in e}
+    return found
+
+
+def build() -> None:
+    web_only = json.loads((SRC / "strings.web.json").read_text(encoding="utf-8"))
+    table = {}
+    for lang in LANGS:
+        s = strings(lang)
+        missing = [k for k in KEYS if k not in s]
+        if missing and lang == "en":
+            raise SystemExit(f"strings.xml lacks {missing}")
+        s.update(web_only[lang])
+        table[lang] = s
+    keys = set(web_only["en"])
+    for lang in LANGS:
+        if set(web_only[lang]) != keys:
+            raise SystemExit(f"strings.web.json: {lang} differs from en: {set(web_only[lang]) ^ keys}")
+
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir(parents=True)
+    files = {
+        "strings.js": "window.RALENTI_STRINGS = " + json.dumps(table, ensure_ascii=False, sort_keys=True) + ";\n",
+        "app.css": (SRC / "app.css").read_text(encoding="utf-8"),
+        "app.js": (SRC / "app.js").read_text(encoding="utf-8"),
+    }
+    # Each file's own hash in its address: a new version is never served from a stale cache.
+    stamp = {name: hashlib.sha256(text.encode()).hexdigest()[:10] for name, text in files.items()}
+    for name, text in files.items():
+        (OUT / name).write_text(text, encoding="utf-8")
+    # Added to an iPhone's home screen or installed from a browser: an icon and a window of its own.
+    shutil.copyfile(ROOT / "docs" / "brand" / "icon512.png", OUT / "icon.png")
+    (OUT / "manifest.webmanifest").write_text(json.dumps({
+        "name": "Ralenti", "short_name": "Ralenti", "start_url": "./", "scope": "./",
+        "display": "standalone", "background_color": "#0A1610", "theme_color": "#0A1610",
+        "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}],
+    }, indent=1), encoding="utf-8")
+    html = (SRC / "index.html").read_text(encoding="utf-8")
+    for name, h in stamp.items():
+        html = html.replace(f'"{name}"', f'"{name}?v={h}"')
+    (OUT / "index.html").write_text(html, encoding="utf-8")
+    for p in sorted(OUT.iterdir()):
+        print(p.relative_to(ROOT))
+
+
+if __name__ == "__main__":
+    build()

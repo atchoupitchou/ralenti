@@ -1,0 +1,72 @@
+{
+  "en": {
+    "web_country": "Country",
+    "web_country_h": "Where you watch from. Versions blocked there are marked and come last.",
+    "web_country_unknown": "Don't know",
+    "web_open_youtube": "Open on YouTube",
+    "web_no_embed": "This channel only allows its videos on YouTube.",
+    "web_none_here": "No version plays here.",
+    "web_play": "Play",
+    "web_fullscreen": "Full screen",
+    "web_updated": "Feed updated {1}",
+    "web_android": "Android app",
+    "web_source": "Source code",
+    "web_remote": "Remote: ◀ ▶ skip 10 s, OK pauses, ▼ to the versions."
+  },
+  "fr": {
+    "web_country": "Pays",
+    "web_country_h": "D’où tu regardes. Les versions bloquées dans ce pays sont signalées et passent en dernier.",
+    "web_country_unknown": "Je ne sais pas",
+    "web_open_youtube": "Ouvrir sur YouTube",
+    "web_no_embed": "Cette chaîne n’autorise ses vidéos que sur YouTube.",
+    "web_none_here": "Aucune version ne passe ici.",
+    "web_play": "Lecture",
+    "web_fullscreen": "Plein écran",
+    "web_updated": "Flux mis à jour {1}",
+    "web_android": "Appli Android",
+    "web_source": "Code source",
+    "web_remote": "Télécommande : ◀ ▶ 10 s, OK met en pause, ▼ vers les versions."
+  },
+  "de": {
+    "web_country": "Land",
+    "web_country_h": "Von wo du schaust. Dort gesperrte Versionen werden markiert und kommen zuletzt.",
+    "web_country_unknown": "Weiß nicht",
+    "web_open_youtube": "Auf YouTube öffnen",
+    "web_no_embed": "Dieser Kanal erlaubt seine Videos nur auf YouTube.",
+    "web_none_here": "Hier läuft keine Version.",
+    "web_play": "Abspielen",
+    "web_fullscreen": "Vollbild",
+    "web_updated": "Feed aktualisiert {1}",
+    "web_android": "Android-App",
+    "web_source": "Quellcode",
+    "web_remote": "Fernbedienung: ◀ ▶ 10 s, OK pausiert, ▼ zu den Versionen."
+  },
+  "es": {
+    "web_country": "País",
+    "web_country_h": "Desde dónde ves. Las versiones bloqueadas allí se marcan y van al final.",
+    "web_country_unknown": "No lo sé",
+    "web_open_youtube": "Abrir en YouTube",
+    "web_no_embed": "Este canal solo permite sus vídeos en YouTube.",
+    "web_none_here": "Ninguna versión se puede ver aquí.",
+    "web_play": "Reproducir",
+    "web_fullscreen": "Pantalla completa",
+    "web_updated": "Feed actualizado {1}",
+    "web_android": "App de Android",
+    "web_source": "Código fuente",
+    "web_remote": "Mando: ◀ ▶ 10 s, OK pausa, ▼ a las versiones."
+  },
+  "it": {
+    "web_country": "Paese",
+    "web_country_h": "Da dove guardi. Le versioni bloccate lì sono segnalate e vanno in fondo.",
+    "web_country_unknown": "Non lo so",
+    "web_open_youtube": "Apri su YouTube",
+    "web_no_embed": "Questo canale consente i suoi video solo su YouTube.",
+    "web_none_here": "Nessuna versione si vede qui.",
+    "web_play": "Riproduci",
+    "web_fullscreen": "Schermo intero",
+    "web_updated": "Feed aggiornato {1}",
+    "web_android": "App Android",
+    "web_source": "Codice sorgente",
+    "web_remote": "Telecomando: ◀ ▶ 10 s, OK mette in pausa, ▼ alle versioni."
+  }
+}
