@@ -28,6 +28,9 @@ intro_three step_n versions_n fmt_short fmt_extended fmt_condensed today yesterd
 hours_ago days_ago player_other_version nowhere available_in latam intl len_short len_extended
 len_condensed what_short what_extended what_condensed sport_football sport_basketball sport_rugby
 feed_error tab_about player_loading
+vpn_title vpn_headline vpn_per_month vpn_long_plan vpn_devices vpn_unlimited vpn_countries vpn_refund
+vpn_free_limited vpn_affiliate vpn_official vpn_checked vpn_none vpn_pick vpn_speed vpn_apps vpn_on_where
+vpn_on_more vpn_on_back perk_unblock perk_devices perk_simple perk_privacy perk_cheap
 """.split()
 
 
@@ -81,6 +84,10 @@ def build() -> None:
     # Added to an iPhone's home screen or installed from a browser: an icon and a window of its own.
     # The app icon on the brand background (web/icon.png, made from assets/icon.svg).
     shutil.copyfile(ROOT / "web" / "icon.png", OUT / "ralenti-icon.png")
+    # The VPN logos, the same as in the Android app.
+    (OUT / "vpn").mkdir(exist_ok=True)
+    for logo in sorted((RES / "drawable-nodpi").glob("vpn_*.png")):
+        shutil.copyfile(logo, OUT / "vpn" / logo.name.removeprefix("vpn_"))
     (OUT / "icon.png").unlink(missing_ok=True)
     (OUT / "manifest.webmanifest").write_text(json.dumps({
         "name": "Ralenti", "short_name": "Ralenti", "start_url": "./", "scope": "./",

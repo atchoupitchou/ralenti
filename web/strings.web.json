@@ -12,7 +12,13 @@
     "web_updated": "Feed updated {1}",
     "web_android": "Android app",
     "web_source": "Source code",
-    "web_remote": "Remote: ◀ ▶ skip 10 s, OK pauses, ▼ to the versions."
+    "web_remote": "Remote: ◀ ▶ skip 10 s, OK pauses, ▼ to the versions.",
+    "web_vpn_intro": "Some highlights only play in a few countries. With a VPN, your device appears to be in another country.",
+    "web_vpn_you_are": "You appear to be in {1}",
+    "web_vpn_see": "See the offer",
+    "web_vpn_blocked": "Some versions are blocked in {1}.",
+    "web_vpn_where_h": "Among your leagues’ versions blocked here.",
+    "web_vpn_tv": "Samsung and LG TVs have no VPN apps: set the VPN up on your router, or use its Smart DNS."
   },
   "fr": {
     "web_country": "Pays",
@@ -27,7 +33,13 @@
     "web_updated": "Flux mis à jour {1}",
     "web_android": "Appli Android",
     "web_source": "Code source",
-    "web_remote": "Télécommande : ◀ ▶ 10 s, OK met en pause, ▼ vers les versions."
+    "web_remote": "Télécommande : ◀ ▶ 10 s, OK met en pause, ▼ vers les versions.",
+    "web_vpn_intro": "Certains résumés ne passent que dans quelques pays. Avec un VPN, ton appareil se fait passer pour un autre pays.",
+    "web_vpn_you_are": "Tu apparais en {1}",
+    "web_vpn_see": "Voir l’offre",
+    "web_vpn_blocked": "Des versions sont bloquées en {1}.",
+    "web_vpn_where_h": "Parmi les versions de tes ligues bloquées ici.",
+    "web_vpn_tv": "Les TV Samsung et LG n’ont pas d’appli VPN : installe le VPN sur ton routeur, ou utilise son Smart DNS."
   },
   "de": {
     "web_country": "Land",
@@ -42,7 +54,13 @@
     "web_updated": "Feed aktualisiert {1}",
     "web_android": "Android-App",
     "web_source": "Quellcode",
-    "web_remote": "Fernbedienung: ◀ ▶ 10 s, OK pausiert, ▼ zu den Versionen."
+    "web_remote": "Fernbedienung: ◀ ▶ 10 s, OK pausiert, ▼ zu den Versionen.",
+    "web_vpn_intro": "Manche Highlights laufen nur in einigen Ländern. Mit einem VPN gibt sich dein Gerät als in einem anderen Land aus.",
+    "web_vpn_you_are": "Du erscheinst in {1}",
+    "web_vpn_see": "Zum Angebot",
+    "web_vpn_blocked": "Einige Versionen sind in {1} gesperrt.",
+    "web_vpn_where_h": "Unter den hier gesperrten Versionen deiner Ligen.",
+    "web_vpn_tv": "Samsung- und LG-Fernseher haben keine VPN-Apps: Richte das VPN im Router ein oder nutze sein Smart DNS."
   },
   "es": {
     "web_country": "País",
@@ -57,7 +75,13 @@
     "web_updated": "Feed actualizado {1}",
     "web_android": "App de Android",
     "web_source": "Código fuente",
-    "web_remote": "Mando: ◀ ▶ 10 s, OK pausa, ▼ a las versiones."
+    "web_remote": "Mando: ◀ ▶ 10 s, OK pausa, ▼ a las versiones.",
+    "web_vpn_intro": "Algunos resúmenes solo se ven en ciertos países. Con una VPN, tu dispositivo aparece en otro país.",
+    "web_vpn_you_are": "Apareces en {1}",
+    "web_vpn_see": "Ver la oferta",
+    "web_vpn_blocked": "Algunas versiones están bloqueadas en {1}.",
+    "web_vpn_where_h": "Entre las versiones de tus ligas bloqueadas aquí.",
+    "web_vpn_tv": "Las teles Samsung y LG no tienen apps de VPN: configura la VPN en tu router o usa su Smart DNS."
   },
   "it": {
     "web_country": "Paese",
@@ -72,6 +96,12 @@
     "web_updated": "Feed aggiornato {1}",
     "web_android": "App Android",
     "web_source": "Codice sorgente",
-    "web_remote": "Telecomando: ◀ ▶ 10 s, OK mette in pausa, ▼ alle versioni."
+    "web_remote": "Telecomando: ◀ ▶ 10 s, OK mette in pausa, ▼ alle versioni.",
+    "web_vpn_intro": "Alcuni highlights si vedono solo in pochi paesi. Con una VPN, il tuo dispositivo risulta in un altro paese.",
+    "web_vpn_you_are": "Risulti in {1}",
+    "web_vpn_see": "Vedi l’offerta",
+    "web_vpn_blocked": "Alcune versioni sono bloccate in {1}.",
+    "web_vpn_where_h": "Tra le versioni delle tue leghe bloccate qui.",
+    "web_vpn_tv": "Le TV Samsung e LG non hanno app VPN: configura la VPN sul router o usa il suo Smart DNS."
   }
 }
