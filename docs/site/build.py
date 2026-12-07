@@ -44,7 +44,7 @@ T: dict[str, dict[str, str]] = {
         install_tv="Installer sur ma télé",
         get_desk="Pour ta télé : tape <code>ralenti.app/tv</code> dans son navigateur (Samsung, LG), ou "
                  "installe l’appli sur Android TV.",
-        other="Un autre appareil :",
+        other="Un autre appareil ?",
         open_src="Code ouvert, à lire sur GitHub",
         shot_alt="L’accueil de Ralenti sur la TV : le dernier match en grand, puis une rangée par ligue",
         leagues="Choisis tes compétitions et leur ordre : une rangée par ligue sur la télé, un filtre par ligue"
@@ -164,7 +164,7 @@ T: dict[str, dict[str, str]] = {
         install_tv="Install on my TV",
         get_desk="For your TV: type <code>ralenti.app/tv</code> in its browser (Samsung, LG), or install the "
                  "app on Android TV.",
-        other="Another device:",
+        other="Another device?",
         open_src="Open source, on GitHub",
         shot_alt="Ralenti’s home screen on a TV: the latest game in large, then one row per league",
         leagues="Pick your competitions and their order: one row per league on the TV, one filter per league on"
@@ -283,7 +283,7 @@ T: dict[str, dict[str, str]] = {
         install_tv="Auf meinem Fernseher installieren",
         get_desk="Für deinen Fernseher: Gib <code>ralenti.app/tv</code> in seinem Browser ein (Samsung, LG) "
                  "oder installiere die App auf Android TV.",
-        other="Anderes Gerät:",
+        other="Anderes Gerät?",
         open_src="Open Source, auf GitHub",
         shot_alt="Der Startbildschirm von Ralenti auf dem Fernseher: das neueste Spiel groß, darunter eine "
                  "Reihe pro Liga",
@@ -410,7 +410,7 @@ T: dict[str, dict[str, str]] = {
         install_tv="Instalar en mi tele",
         get_desk="Para tu tele: escribe <code>ralenti.app/tv</code> en su navegador (Samsung, LG) o instala la "
                  "app en Android TV.",
-        other="Otro dispositivo:",
+        other="¿Otro dispositivo?",
         open_src="Código abierto, en GitHub",
         shot_alt="El inicio de Ralenti en la tele: el último partido en grande y una fila por liga",
         leagues="Elige tus competiciones y su orden: una fila por liga en la tele, un filtro por liga en el "
@@ -530,7 +530,7 @@ T: dict[str, dict[str, str]] = {
         install_tv="Installa sulla mia TV",
         get_desk="Per la tua TV: scrivi <code>ralenti.app/tv</code> nel suo browser (Samsung, LG) o installa "
                  "l’app su Android TV.",
-        other="Un altro dispositivo:",
+        other="Un altro dispositivo?",
         open_src="Open source, su GitHub",
         shot_alt="La home di Ralenti sulla TV: l’ultima partita in grande, poi una riga per lega",
         leagues="Scegli le tue competizioni e il loro ordine: una riga per lega sulla TV, un filtro per lega "
@@ -711,7 +711,6 @@ $redirect<style>
     .btn:hover { background: #fff; color: var(--on-accent); }
   }
   @media (max-width: 30rem) { .actions .btn { flex: 1 1 100%; } }
-  .version { display: block; font-size: .9rem; color: var(--muted); margin-top: .8rem; }
 
   .shot { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); display: block; box-shadow: 0 30px 80px rgba(0,0,0,.45); background: var(--panel); }
 
@@ -723,6 +722,8 @@ $redirect<style>
   }
   .hero { padding: clamp(2rem, 1rem + 4vw, 4.5rem) 0 var(--space); }
   .hero h1 { font-size: var(--h1); }
+  /* Side by side with the screenshot, a smaller title keeps the text column about as tall as the picture. */
+  @media (min-width: 60rem) { .hero h1 { font-size: clamp(3rem, 1rem + 3.6vw, 4.8rem); } }
   .hero h1 em { font-style: normal; color: var(--accent); }
   .hero .lead { font-size: clamp(1.08rem, 1rem + .4vw, 1.25rem); color: var(--muted); margin-top: 1.2rem; max-width: 32rem; }
 
@@ -751,19 +752,25 @@ $redirect<style>
   /* The way in for the visitor's device. Without script, the Android TV one and every set of steps show. */
   .get .actions { margin-top: 1.6rem; }
   .get .note { color: var(--muted); font-size: .98rem; margin: .8rem 0 0; max-width: 32rem; }
-  .get .note .version { display: block; font-size: .88rem; opacity: .8; margin-top: .25rem; }
+  .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
+  .get .meta .version:not(:empty)::after { content: " · "; }
+  html[data-device="tv"] .meta .version, html[data-device="ios"] .meta .version, html[data-device="desk"] .meta .version { display: none; }
+  .more { margin-top: 1.1rem; }
+  .more summary { cursor: pointer; color: var(--muted); font-size: .92rem; display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; list-style: none; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::after { content: ""; width: .45rem; height: .45rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.15rem) rotate(45deg); transition: transform .15s; }
+  .more[open] summary::after { transform: translateY(.1rem) rotate(-135deg); }
+  .more .devices { margin-top: .3rem; }
   .hv { display: none; }
   html:not([data-device]) .hv.atv { display: block; }
   .devices { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: 1.4rem; font-size: .92rem; }
-  .devices > span { color: var(--muted); margin-right: .2rem; }
   .devices a { color: #fff; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: .4rem .8rem; min-height: 2.2rem; display: inline-flex; align-items: center; }
   .devices.tabs { margin: 1.2rem 0 2rem; font-size: 1rem; }
   .devices.tabs a { padding: .55rem 1rem; min-height: 2.75rem; }
-  .src { display: inline-block; margin-top: 1.1rem; font-size: .92rem; }
   .panel h3 { margin-bottom: 1rem; }
   html:not([data-device]) .panel { margin-bottom: 2rem; }
   html[data-device] .panel h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  @media (hover: hover) { .devices a:hover { background: var(--panel); } }
+  @media (hover: hover) { .devices a:hover { background: var(--panel); } .more summary:hover { color: #fff; } }
 $device_css
 
   /* Every competition, by sport. */
@@ -792,11 +799,11 @@ $device_css
       <div class="get">
         <div class="hv atv">
           <div class="actions"><a class="btn" href="${up}ralenti.apk">$download</a><a class="btn ghost" href="#installer">$how</a></div>
-          <p class="note">$get_atv <span class="version"></span></p>
+          <p class="note">$get_atv</p>
         </div>
         <div class="hv phone">
           <div class="actions"><a class="btn" href="${up}ralenti.apk">$download</a><a class="btn ghost" href="#installer">$how</a></div>
-          <p class="note">$get_phone <span class="version"></span></p>
+          <p class="note">$get_phone</p>
         </div>
         <div class="hv tv">
           <div class="actions"><a class="btn" href="${up}tv/">$open</a></div>
@@ -810,8 +817,8 @@ $device_css
           <div class="actions"><a class="btn" href="${up}tv/">$open_web</a><a class="btn ghost" href="#installer">$install_tv</a></div>
           <p class="note">$get_desk</p>
         </div>
-        <nav class="devices" aria-label="$other"><span>$other</span>$chips</nav>
-        <a class="src" href="https://github.com/atchoupitchou/ralenti">$open_src</a>
+        <p class="meta"><span class="version"></span><a href="https://github.com/atchoupitchou/ralenti">$open_src</a></p>
+        <details class="more"><summary>$other</summary><nav class="devices" aria-label="$other">$chips</nav></details>
       </div>
     </div>
     <img class="shot" src="${up}assets/accueil.jpg" alt="$shot_alt" width="1440" height="810" fetchpriority="high">
@@ -923,6 +930,7 @@ $device_css
   document.querySelectorAll("[data-dev]").forEach(a => a.addEventListener("click", e => {
     e.preventDefault();
     document.documentElement.setAttribute("data-device", a.dataset.dev);
+    const more = a.closest("details"); if (more) more.open = false;
     try { localStorage.setItem("device", a.dataset.dev); } catch (x) {}
   }));
   // The version on offer, from the file the app itself checks.

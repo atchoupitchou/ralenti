@@ -84,7 +84,6 @@
     .btn:hover { background: #fff; color: var(--on-accent); }
   }
   @media (max-width: 30rem) { .actions .btn { flex: 1 1 100%; } }
-  .version { display: block; font-size: .9rem; color: var(--muted); margin-top: .8rem; }
 
   .shot { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); display: block; box-shadow: 0 30px 80px rgba(0,0,0,.45); background: var(--panel); }
 
@@ -96,6 +95,8 @@
   }
   .hero { padding: clamp(2rem, 1rem + 4vw, 4.5rem) 0 var(--space); }
   .hero h1 { font-size: var(--h1); }
+  /* Side by side with the screenshot, a smaller title keeps the text column about as tall as the picture. */
+  @media (min-width: 60rem) { .hero h1 { font-size: clamp(3rem, 1rem + 3.6vw, 4.8rem); } }
   .hero h1 em { font-style: normal; color: var(--accent); }
   .hero .lead { font-size: clamp(1.08rem, 1rem + .4vw, 1.25rem); color: var(--muted); margin-top: 1.2rem; max-width: 32rem; }
 
@@ -124,19 +125,25 @@
   /* The way in for the visitor's device. Without script, the Android TV one and every set of steps show. */
   .get .actions { margin-top: 1.6rem; }
   .get .note { color: var(--muted); font-size: .98rem; margin: .8rem 0 0; max-width: 32rem; }
-  .get .note .version { display: block; font-size: .88rem; opacity: .8; margin-top: .25rem; }
+  .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
+  .get .meta .version:not(:empty)::after { content: " · "; }
+  html[data-device="tv"] .meta .version, html[data-device="ios"] .meta .version, html[data-device="desk"] .meta .version { display: none; }
+  .more { margin-top: 1.1rem; }
+  .more summary { cursor: pointer; color: var(--muted); font-size: .92rem; display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; list-style: none; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::after { content: ""; width: .45rem; height: .45rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.15rem) rotate(45deg); transition: transform .15s; }
+  .more[open] summary::after { transform: translateY(.1rem) rotate(-135deg); }
+  .more .devices { margin-top: .3rem; }
   .hv { display: none; }
   html:not([data-device]) .hv.atv { display: block; }
   .devices { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: 1.4rem; font-size: .92rem; }
-  .devices > span { color: var(--muted); margin-right: .2rem; }
   .devices a { color: #fff; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: .4rem .8rem; min-height: 2.2rem; display: inline-flex; align-items: center; }
   .devices.tabs { margin: 1.2rem 0 2rem; font-size: 1rem; }
   .devices.tabs a { padding: .55rem 1rem; min-height: 2.75rem; }
-  .src { display: inline-block; margin-top: 1.1rem; font-size: .92rem; }
   .panel h3 { margin-bottom: 1rem; }
   html:not([data-device]) .panel { margin-bottom: 2rem; }
   html[data-device] .panel h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  @media (hover: hover) { .devices a:hover { background: var(--panel); } }
+  @media (hover: hover) { .devices a:hover { background: var(--panel); } .more summary:hover { color: #fff; } }
   html[data-device="atv"] .hv.atv { display: block; }
   html[data-device="atv"] .panel:not(.atv) { display: none; }
   html[data-device="atv"] .devices a[data-dev="atv"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
@@ -179,11 +186,11 @@
       <div class="get">
         <div class="hv atv">
           <div class="actions"><a class="btn" href="../ralenti.apk">Scarica l’app</a><a class="btn ghost" href="#installer">Come installarla</a></div>
-          <p class="note">Per Android TV e Google TV. Si installa dalla TV in pochi minuti. <span class="version"></span></p>
+          <p class="note">Per Android TV e Google TV. Si installa dalla TV in pochi minuti.</p>
         </div>
         <div class="hv phone">
           <div class="actions"><a class="btn" href="../ralenti.apk">Scarica l’app</a><a class="btn ghost" href="#installer">Come installarla</a></div>
-          <p class="note">Per smartphone Android. Si installa in un minuto. <span class="version"></span></p>
+          <p class="note">Per smartphone Android. Si installa in un minuto.</p>
         </div>
         <div class="hv tv">
           <div class="actions"><a class="btn" href="../tv/">Apri Ralenti</a></div>
@@ -197,8 +204,8 @@
           <div class="actions"><a class="btn" href="../tv/">Apri la versione web</a><a class="btn ghost" href="#installer">Installa sulla mia TV</a></div>
           <p class="note">Per la tua TV: scrivi <code>ralenti.app/tv</code> nel suo browser (Samsung, LG) o installa l’app su Android TV.</p>
         </div>
-        <nav class="devices" aria-label="Un altro dispositivo:"><span>Un altro dispositivo:</span><a href="#i-atv" data-dev="atv">Android TV, Google TV</a><a href="#i-tv" data-dev="tv">TV Samsung o LG</a><a href="#i-ios" data-dev="ios">iPhone, iPad</a><a href="#i-phone" data-dev="phone">Smartphone Android</a><a href="#i-desk" data-dev="desk">Computer</a></nav>
-        <a class="src" href="https://github.com/atchoupitchou/ralenti">Open source, su GitHub</a>
+        <p class="meta"><span class="version"></span><a href="https://github.com/atchoupitchou/ralenti">Open source, su GitHub</a></p>
+        <details class="more"><summary>Un altro dispositivo?</summary><nav class="devices" aria-label="Un altro dispositivo?"><a href="#i-atv" data-dev="atv">Android TV, Google TV</a><a href="#i-tv" data-dev="tv">TV Samsung o LG</a><a href="#i-ios" data-dev="ios">iPhone, iPad</a><a href="#i-phone" data-dev="phone">Smartphone Android</a><a href="#i-desk" data-dev="desk">Computer</a></nav></details>
       </div>
     </div>
     <img class="shot" src="../assets/accueil.jpg" alt="La home di Ralenti sulla TV: l’ultima partita in grande, poi una riga per lega" width="1440" height="810" fetchpriority="high">
@@ -310,6 +317,7 @@
   document.querySelectorAll("[data-dev]").forEach(a => a.addEventListener("click", e => {
     e.preventDefault();
     document.documentElement.setAttribute("data-device", a.dataset.dev);
+    const more = a.closest("details"); if (more) more.open = false;
     try { localStorage.setItem("device", a.dataset.dev); } catch (x) {}
   }));
   // The version on offer, from the file the app itself checks.
