@@ -137,13 +137,18 @@
   var lastLoad = 0;
   function loadFeed() {
     lastLoad = Date.now();
+    var firstFeed = !feed;
     return fetch(FEED_URL, { cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }).then(function (f) {
       setFeed(f); feedError = null;
       try { sessionStorage.setItem(STORE + ".feed", JSON.stringify(f)); } catch (e) { /* too big or private */ }
-    }).catch(function (e) { feedError = e.message || String(e); }).then(render);
+    }).catch(function (e) { feedError = e.message || String(e); }).then(function () {
+      render();
+      // On a TV the first games arrive after the header got the focus: the remote starts on them.
+      if (TV && firstFeed && feed) focusFirst();
+    });
   }
 
   // ---------- Ranking (tv/app/.../data/Ranking.kt) ----------
@@ -213,7 +218,8 @@
     up: '<svg viewBox="0 0 24 24"><path d="M7.4 15.4 12 10.8l4.6 4.6L18 14l-6-6-6 6z"/></svg>',
     down: '<svg viewBox="0 0 24 24"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg>',
     lock: '<svg viewBox="0 0 24 24"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-9-2a3 3 0 0 1 6 0v2H9z"/></svg>',
-    play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'
+    play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+    pin: '<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>'
   };
   function flag(cc) {
     if (cc === "LATAM") return "🌎";
@@ -319,7 +325,13 @@
   function header() {
     return el("div", { class: "top" },
       el("div", { class: "brand" }, el("img", { src: "../assets/logo.svg", alt: "" }), el("span", null, "Ralenti")),
-      prefs.country ? el("span", { class: "where" }, flag(prefs.country) + " " + prefs.country) : null,
+      // Where you appear to be, and the way to the VPN screen (the app's 📍 button).
+      hasVpnOffers()
+        ? button({ class: "where-btn", "data-key": "to-vpn-top", "aria-label": t("vpn_headline"), onclick: function () { go("#/vpn"); } },
+            el("span", { class: "pin", html: ICON.pin }),
+            prefs.country ? el("span", { class: "cc" }, flag(prefs.country), el("span", { class: "code" }, " " + prefs.country)) : null,
+            el("span", { class: "vpn" }, "VPN"))
+        : prefs.country ? el("span", { class: "where" }, flag(prefs.country) + " " + prefs.country) : null,
       button({ class: "icon-btn", "aria-label": t("settings"), "data-key": "settings", html: ICON.gear, onclick: function () { go("#/settings"); } }));
   }
 
@@ -769,8 +781,12 @@
     });
   }
   function focusFirst() {
-    var pick = app.querySelector(".card, .shield, .chip.on, .option.on, .btn, .focusable");
-    if (pick) pick.focus({ preventScroll: true });
+    // In order of preference (one selector list would pick whichever comes first on the page).
+    var order = [".card", ".shield", ".chip.on", ".option.on", ".btn", ".focusable"];
+    for (var i = 0; i < order.length; i++) {
+      var pick = app.querySelector(order[i]);
+      if (pick) { pick.focus({ preventScroll: true }); return; }
+    }
   }
   function moveFocus(dir) {
     var cur = document.activeElement;

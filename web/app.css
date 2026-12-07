@@ -47,6 +47,16 @@ html.tv .card:focus, html.tv .version:focus { transform: scale(1.03); }
 .brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: 30px; font-size: clamp(26px, 20px + 1.4vw, 38px); text-transform: uppercase; }
 html.tv .brand img { height: 2.4rem; } html.tv .brand span { font-size: 2.6rem; }
 .where { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+/* The way to the VPN screen: where you appear to be, as a pill. */
+.where-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 4px 12px 4px 8px; border: 1px solid var(--line); border-radius: 999px; font-size: .85rem; font-weight: 600; white-space: nowrap; transition: background-color .15s, border-color .15s; }
+.where-btn .pin svg { width: 18px; height: 18px; fill: var(--accent); display: block; }
+.where-btn .cc { color: var(--muted); }
+.where-btn .vpn { color: var(--accent); }
+.where-btn .cc + .vpn::before { content: "· "; color: var(--muted); }
+@media (max-width: 400px) { .top { gap: 6px; } .where-btn { padding-right: 10px; } .where-btn .code { display: none; } }
+html.tv .where-btn { min-height: 2.6rem; padding: .2rem .9rem .2rem .6rem; font-size: .95rem; }
+html.tv .where-btn .pin svg { width: 1.3rem; height: 1.3rem; }
+@media (hover: hover) and (pointer: fine) { .where-btn:hover { background: var(--panel); border-color: var(--panel2); } }
 .icon-btn { width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none; transition: background-color .15s; }
 .icon-btn svg { width: 24px; height: 24px; fill: #fff; }
 html.tv .icon-btn { width: 3.2rem; height: 3.2rem; } html.tv .icon-btn svg { width: 1.8rem; height: 1.8rem; }
