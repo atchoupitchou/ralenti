@@ -1,0 +1,12 @@
+name = "ralenti-feed-trigger"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+# No address: the Worker only runs on its schedule.
+workers_dev = false
+preview_urls = false
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[observability]
+enabled = true
