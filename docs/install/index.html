@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ralenti, les résumés de tes matchs sur Android TV et téléphone</title>
-<meta name="description" content="Ralenti rassemble les résumés que les ligues et les diffuseurs publient sur YouTube, sur ta TV et ton téléphone. Gratuit, sans pub, code ouvert.">
+<title>Ralenti, tous les résumés de tes matchs au même endroit</title>
+<meta name="description" content="Ralenti rassemble les résumés que les ligues et les diffuseurs publient sur YouTube, sur Android TV, téléphone, TV Samsung ou LG, iPhone et ordinateur. Gratuit, sans pub, sans compte.">
 <meta name="theme-color" content="#0A1610">
 <link rel="canonical" href="https://ralenti.app/">
 <link rel="alternate" hreflang="fr" href="https://ralenti.app/">
@@ -14,6 +14,20 @@
 <link rel="alternate" hreflang="it" href="https://ralenti.app/it/">
 <link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<script>
+  // Which device the visitor is on, so the page leads with its own way in. A choice made on the page wins.
+  (function () {
+    var d, u = navigator.userAgent;
+    try { d = localStorage.getItem("device"); } catch (e) {}
+    if (!/^(atv|tv|ios|phone|desk)$/.test(d || "")) {
+      if (/Tizen|Web0S|webOS|SMART-TV|SmartTV|NetCast/i.test(u)) d = "tv";
+      else if (/iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) d = "ios";
+      else if (/Android/.test(u)) d = /Mobile/.test(u) && !/\bTV\b|AFT|BRAVIA/i.test(u) ? "phone" : "atv";
+      else d = "desk";
+    }
+    document.documentElement.setAttribute("data-device", d);
+  })();
+</script>
 <script>
   (function () {
     var pages = {"fr": "./", "en": "en/", "de": "de/", "es": "es/", "it": "it/"}, pick;
@@ -116,6 +130,47 @@
   .twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 0 clamp(2rem, 1rem + 3vw, 4rem); }
   footer { border-top: 1px solid var(--line); padding: 2rem 0 calc(3rem + env(safe-area-inset-bottom)); color: var(--muted); font-size: .9rem; }
 
+  h4 { font-size: 1.05rem; margin: 1.6rem 0 .5rem; }
+
+  /* The way in for the visitor's device. Without script, the Android TV one and every set of steps show. */
+  .get .actions { margin-top: 1.6rem; }
+  .get .note { color: var(--muted); font-size: .98rem; margin: .8rem 0 0; max-width: 32rem; }
+  .get .note .version { display: block; font-size: .88rem; opacity: .8; margin-top: .25rem; }
+  .hv { display: none; }
+  html:not([data-device]) .hv.atv { display: block; }
+  .devices { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: 1.4rem; font-size: .92rem; }
+  .devices > span { color: var(--muted); margin-right: .2rem; }
+  .devices a { color: #fff; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: .4rem .8rem; min-height: 2.2rem; display: inline-flex; align-items: center; }
+  .devices.tabs { margin: 1.2rem 0 2rem; font-size: 1rem; }
+  .devices.tabs a { padding: .55rem 1rem; min-height: 2.75rem; }
+  .src { display: inline-block; margin-top: 1.1rem; font-size: .92rem; }
+  .panel h3 { margin-bottom: 1rem; }
+  html:not([data-device]) .panel { margin-bottom: 2rem; }
+  html[data-device] .panel h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (hover: hover) { .devices a:hover { background: var(--panel); } }
+  html[data-device="atv"] .hv.atv { display: block; }
+  html[data-device="atv"] .panel:not(.atv) { display: none; }
+  html[data-device="atv"] .devices a[data-dev="atv"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  html[data-device="tv"] .hv.tv { display: block; }
+  html[data-device="tv"] .panel:not(.tv) { display: none; }
+  html[data-device="tv"] .devices a[data-dev="tv"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  html[data-device="ios"] .hv.ios { display: block; }
+  html[data-device="ios"] .panel:not(.ios) { display: none; }
+  html[data-device="ios"] .devices a[data-dev="ios"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  html[data-device="phone"] .hv.phone { display: block; }
+  html[data-device="phone"] .panel:not(.phone) { display: none; }
+  html[data-device="phone"] .devices a[data-dev="phone"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  html[data-device="desk"] .hv.desk { display: block; }
+  html[data-device="desk"] .panel:not(.desk) { display: none; }
+  html[data-device="desk"] .devices a[data-dev="desk"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+
+  /* Every competition, by sport. */
+  .sports { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin-top: 1.6rem; }
+  .sport { background: var(--panel); border-radius: var(--radius); padding: 1.3rem 1.4rem; }
+  .sport ul { list-style: none; padding: 0; margin: .6rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sport li { background: var(--panel2); border-radius: 999px; padding: .25rem .75rem; font-size: .95rem; }
+  #ralenti .card { padding-top: 1.3rem; }
+
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
 </head>
@@ -130,20 +185,39 @@
 <main class="wrap">
   <div class="hero split">
     <div>
-      <h1>Les résumés de tes matchs, <em>sur ta TV et ton téléphone</em></h1>
-      <p class="lead">Ralenti va chercher les résumés que les ligues et les diffuseurs mettent sur YouTube, pour les compétitions que tu suis. Pas de recommandations, pas de pub.</p>
-      <div class="actions">
-        <a class="btn" href="ralenti.apk">Télécharger l’appli</a>
-        <a class="btn ghost" href="tv/">Version web, sans installer</a>
+      <h1>Tous les résumés de tes matchs, <em>au même endroit</em></h1>
+      <p class="lead">Plus besoin de chercher chaîne par chaîne. Ralenti rassemble les résumés que les ligues et les diffuseurs publient sur YouTube, pour les compétitions que tu suis. Gratuit, sans pub, sans compte.</p>
+      <div class="get">
+        <div class="hv atv">
+          <div class="actions"><a class="btn" href="ralenti.apk">Télécharger l’appli</a><a class="btn ghost" href="#installer">Comment l’installer</a></div>
+          <p class="note">Pour Android TV et Google TV. S’installe depuis la télé en quelques minutes. <span class="version"></span></p>
+        </div>
+        <div class="hv phone">
+          <div class="actions"><a class="btn" href="ralenti.apk">Télécharger l’appli</a><a class="btn ghost" href="#installer">Comment l’installer</a></div>
+          <p class="note">Pour les téléphones Android. S’installe en une minute. <span class="version"></span></p>
+        </div>
+        <div class="hv tv">
+          <div class="actions"><a class="btn" href="tv/">Ouvrir Ralenti</a></div>
+          <p class="note">Rien à installer : Ralenti s’ouvre dans le navigateur de la télé. Ajoute-le aux favoris pour le retrouver.</p>
+        </div>
+        <div class="hv ios">
+          <div class="actions"><a class="btn" href="tv/">Ouvrir Ralenti</a></div>
+          <p class="note">Rien à installer : ouvre Ralenti dans Safari, puis <b>Partager → Sur l’écran d’accueil</b>.</p>
+        </div>
+        <div class="hv desk">
+          <div class="actions"><a class="btn" href="tv/">Ouvrir la version web</a><a class="btn ghost" href="#installer">Installer sur ma télé</a></div>
+          <p class="note">Pour ta télé : tape <code>ralenti.app/tv</code> dans son navigateur (Samsung, LG), ou installe l’appli sur Android TV.</p>
+        </div>
+        <nav class="devices" aria-label="Un autre appareil :"><span>Un autre appareil :</span><a href="#i-atv" data-dev="atv">Android TV, Google TV</a><a href="#i-tv" data-dev="tv">TV Samsung ou LG</a><a href="#i-ios" data-dev="ios">iPhone, iPad</a><a href="#i-phone" data-dev="phone">Téléphone Android</a><a href="#i-desk" data-dev="desk">Ordinateur</a></nav>
+        <a class="src" href="https://github.com/atchoupitchou/ralenti">Code ouvert, à lire sur GitHub</a>
       </div>
-      <span class="version" id="version">Android TV, Google TV et téléphones Android · fichier .apk</span>
     </div>
     <img class="shot" src="assets/accueil.jpg" alt="L’accueil de Ralenti sur la TV : le dernier match en grand, puis une rangée par ligue" width="1440" height="810" fetchpriority="high">
   </div>
 
   <section>
     <div class="cards">
-      <div class="card"><h3>Tes ligues</h3><p>Ligue 1, Premier League, Liga, Serie A, Ligue des champions, NBA, Top 14… Dans l’ordre que tu choisis : une rangée par ligue sur la TV, un filtre par ligue sur le téléphone.</p></div>
+      <div class="card"><h3>Tes ligues</h3><p>Choisis tes compétitions et leur ordre : une rangée par ligue sur la télé, un filtre par ligue sur le téléphone.</p></div>
       <div class="card"><h3>Ta durée</h3><p>Un match sort souvent en plusieurs formats : les buts, un résumé, le match condensé. Ralenti lance celui que tu préfères.</p></div>
       <div class="card"><h3>Ta langue</h3><p>Chaque pays a ses commentateurs. Ralenti met ceux de ta langue en avant, et propose les autres versions si tu veux.</p></div>
     </div>
@@ -151,6 +225,12 @@
       <figure><img class="shot" src="assets/versions.jpg" alt="Les versions d’un match, de la meilleure pour toi à la moins adaptée" loading="lazy" width="1440" height="810"><figcaption>Toutes les versions d’un match, la meilleure pour toi en premier.</figcaption></figure>
       <figure><img class="shot" src="assets/reglages.jpg" alt="Les réglages de lecture : lecteur, définition, sous-titres" loading="lazy" width="1440" height="810"><figcaption>La lecture se fait dans l’appli, en 1080p, sans sous-titres sauf si tu les veux.</figcaption></figure>
     </div>
+  </section>
+
+  <section id="competitions">
+    <h2>Les compétitions</h2>
+    <p class="measure muted">Football, basket et rugby, pour l’instant. Tu choisis les tiennes à la première ouverture.</p>
+    <div class="sports"><div class="sport"><h3>Football</h3><ul><li>Premier League</li><li>LaLiga</li><li>Serie A</li><li>Bundesliga</li><li>Ligue 1</li><li>Eredivisie</li><li>Liga Portugal</li><li>Saudi Pro League</li><li>Süper Lig</li><li>Champions League</li><li>Europa League</li><li>Conference League</li><li>Nations League</li></ul></div><div class="sport"><h3>Basket</h3><ul><li>NBA</li><li>Betclic Élite</li><li>EuroLeague</li></ul></div><div class="sport"><h3>Rugby</h3><ul><li>Top 14</li><li>Six Nations</li><li>Nations Championship</li></ul></div></div>
   </section>
 
   <section class="split">
@@ -166,55 +246,66 @@
 
   <section class="split flip web" id="web">
     <div>
-      <h2>Sur une TV Samsung ou LG, un iPhone, un ordinateur</h2>
-      <p>Ralenti existe aussi en version web, sans rien installer. Sur une TV Samsung (Tizen) ou LG (webOS), ouvre le navigateur et tape <code>ralenti.app/tv</code> : la télécommande suffit. Sur iPhone ou iPad, ouvre la même adresse dans Safari, puis <b>Partager → Sur l’écran d’accueil</b> pour l’avoir comme une appli.</p>
-      <p class="muted">Quelques chaînes n’autorisent leurs vidéos que sur YouTube : la version web propose alors de les ouvrir là-bas.</p>
+      <h2>La version web, sans rien installer</h2>
+      <p>Sur une télé Samsung ou LG, un iPhone, un iPad ou un ordinateur, Ralenti s’ouvre dans le navigateur à l’adresse <code>ralenti.app/tv</code>. La télécommande suffit.</p>
       <div class="actions"><a class="btn" href="tv/">Ouvrir ralenti.app/tv</a></div>
     </div>
     <a href="tv/" tabindex="-1"><img class="shot" src="assets/web.jpg" alt="" loading="lazy" width="1440" height="900"></a>
   </section>
 
   <section id="installer">
-    <div class="twocol">
-      <div>
-        <h2>Installer sur la TV</h2>
-        <ol class="steps">
-          <li>Sur la TV, installe l’appli <b>Downloader</b> (par AFTVnews) depuis le Play Store.</li>
-          <li>Ouvre Downloader, tape <code>ralenti.app</code> dans le champ d’adresse, puis <b>Go</b>.</li>
-          <li>Sur cette page, choisis <b>Télécharger l’appli</b>.</li>
-          <li>Android demande d’autoriser Downloader à installer des applis. Accepte (Paramètres → Applis → Sécurité → Sources inconnues → Downloader).</li>
-          <li><b>Installer</b>, puis <b>Ouvrir</b>. Trois questions (ligues, durée, langue) et c’est prêt.</li>
-        </ol>
-        <h3 style="margin-top:1.6rem">Sur la TV, autrement</h3>
-        <ul class="plain">
-          <li><b>Depuis un téléphone</b> : télécharge le fichier sur le téléphone, puis envoie-le à la TV avec l’appli « Send Files to TV ».</li>
-          <li><b>Depuis un ordinateur</b> : active le débogage ADB sur la TV, puis <code>adb connect IP_DE_LA_TV</code> et <code>adb install ralenti.apk</code>.</li>
-        </ul>
-      </div>
-      <div id="telephone">
-        <h2>Installer sur un téléphone</h2>
-        <ol class="steps">
-          <li>Sur le téléphone, ouvre <code>ralenti.app</code> dans le navigateur et choisis <b>Télécharger l’appli</b>.</li>
-          <li>Ouvre le fichier téléchargé. Android demande d’autoriser le navigateur à installer des applis : accepte.</li>
-          <li><b>Installer</b>, puis <b>Ouvrir</b>. Les mêmes trois questions, et c’est prêt.</li>
-        </ol>
-      </div>
+    <h2>Installer Ralenti</h2>
+    <p class="muted">Choisis ton appareil, les étapes suivent.</p>
+    <nav class="devices tabs" aria-label="Installer Ralenti"><a href="#i-atv" data-dev="atv">Android TV, Google TV</a><a href="#i-tv" data-dev="tv">TV Samsung ou LG</a><a href="#i-ios" data-dev="ios">iPhone, iPad</a><a href="#i-phone" data-dev="phone">Téléphone Android</a><a href="#i-desk" data-dev="desk">Ordinateur</a></nav>
+    <div class="panel atv" id="i-atv">
+      <h3>Sur Android TV ou Google TV</h3>
+      <ol class="steps"><li>Sur la TV, installe l’appli <b>Downloader</b> (par AFTVnews) depuis le Play Store.</li><li>Ouvre Downloader, tape <code>ralenti.app</code> dans le champ d’adresse, puis <b>Go</b>.</li><li>Sur cette page, choisis <b>Télécharger l’appli</b>.</li><li>Android demande si Downloader peut installer des applis. C’est normal pour une appli hors du Play Store : accepte (Paramètres → Applis → Sécurité → Sources inconnues → Downloader).</li><li><b>Installer</b>, puis <b>Ouvrir</b>. Trois questions (ligues, durée, langue) et c’est prêt.</li></ol>
+      <h4>Sur la TV, autrement</h4>
+      <ul class="plain"><li><b>Depuis un téléphone</b> : télécharge le fichier sur le téléphone, puis envoie-le à la TV avec l’appli « Send Files to TV ».</li><li><b>Depuis un ordinateur</b> : active le débogage ADB sur la TV, puis <code>adb connect IP_DE_LA_TV</code> et <code>adb install ralenti.apk</code>.</li></ul>
+    </div>
+    <div class="panel tv" id="i-tv">
+      <h3>Sur une TV Samsung ou LG</h3>
+      <ol class="steps"><li>Ouvre le navigateur de la télé : <b>Internet</b> sur Samsung, <b>Navigateur Web</b> sur LG.</li><li>Dans la barre d’adresse, tape <code>ralenti.app/tv</code> avec la télécommande.</li><li>Ajoute la page aux favoris du navigateur. La prochaine fois, Ralenti est à deux clics.</li><li>Trois questions (ligues, durée, langue) et c’est prêt.</li></ol>
+    </div>
+    <div class="panel ios" id="i-ios">
+      <h3>Sur iPhone ou iPad</h3>
+      <ol class="steps"><li>Ouvre <code>ralenti.app/tv</code> dans Safari.</li><li>Touche <b>Partager</b>, puis <b>Sur l’écran d’accueil</b>.</li><li>Ouvre Ralenti depuis sa nouvelle icône : il s’affiche en plein écran, comme une appli.</li></ol>
+    </div>
+    <div class="panel phone" id="i-phone">
+      <h3>Sur un téléphone Android</h3>
+      <ol class="steps"><li>Sur le téléphone, ouvre <code>ralenti.app</code> dans le navigateur et choisis <b>Télécharger l’appli</b>.</li><li>Ouvre le fichier téléchargé. Android demande d’autoriser le navigateur à installer des applis : accepte.</li><li><b>Installer</b>, puis <b>Ouvrir</b>. Les mêmes trois questions, et c’est prêt.</li></ol>
+    </div>
+    <div class="panel desk" id="i-desk">
+      <h3>Sur un ordinateur</h3>
+      <ol class="steps"><li>Ouvre <code>ralenti.app/tv</code> dans ton navigateur. Rien à installer.</li><li>Pour regarder sur la télé, choisis plutôt ta télé dans la liste ci-dessus.</li></ol>
+    </div>
+    <div class="panel atv phone">
+      <h4>Mises à jour</h4>
+      <p class="measure">Ralenti se met à jour depuis l’appli. Quand une version sort, un bouton vert apparaît en haut de l’accueil (ou dans Réglages → À propos). Android demande de confirmer, et tes réglages restent. La première fois, il faut autoriser Ralenti à installer des applis.</p>
+      <p class="muted measure">Si tu as une version plus ancienne que la 0.5, refais une dernière fois l’installation avec Downloader. Elle remplace l’ancienne et garde tes réglages.</p>
     </div>
   </section>
 
-  <section>
-    <h2>Mises à jour</h2>
-    <p class="measure">Ralenti se met à jour depuis l’appli. Quand une version sort, un bouton vert apparaît en haut de l’accueil (ou dans Réglages → À propos). Android demande de confirmer, et tes réglages restent. La première fois, il faut autoriser Ralenti à installer des applis.</p>
-    <p class="muted measure">Si tu as une version plus ancienne que la 0.5, refais une dernière fois l’installation avec Downloader. Elle remplace l’ancienne et garde tes réglages.</p>
+  <section class="twocol">
+    <div>
+      <h2>Bon à savoir avant de commencer</h2>
+      <ul class="plain"><li>Ralenti n’envoie pas de notifications : tu l’ouvres quand tu veux voir les résumés du jour.</li><li>Quelques chaînes n’autorisent leurs vidéos que sur YouTube. La vidéo s’ouvre alors dans l’appli YouTube (ou SmartTube si tu l’as) ; la version web propose de l’ouvrir là-bas.</li><li>Certains résumés ne passent que dans quelques pays. Ralenti te montre d’abord ceux que tu peux regarder.</li></ul>
+    </div>
+    <div id="vpn">
+      <h2>Et le VPN, à quoi ça sert ?</h2>
+      <p>Pour la plupart des matchs, tu n’en as pas besoin. Mais certaines chaînes réservent leurs résumés à quelques pays : depuis la France, la vidéo d’une chaîne américaine peut être bloquée.</p>
+      <p>Dans ce cas, Ralenti passe à une autre version du même match s’il y en a une. Sinon, un VPN fait passer ta connexion par un autre pays, et la vidéo s’ouvre comme si tu y étais.</p>
+      <p class="muted">L’écran <b>VPN</b> de l’appli compare quelques offres. Certains liens sont affiliés : si tu t’abonnes par eux, Ralenti touche une commission. L’écran l’indique offre par offre.</p>
+    </div>
   </section>
 
-  <section>
-    <h2>Bon à savoir</h2>
-    <ul class="plain">
-      <li>Si une chaîne refuse la lecture hors de YouTube, la vidéo s’ouvre dans l’appli YouTube (ou dans SmartTube si tu l’as).</li>
-      <li>Certains résumés ne passent que dans quelques pays. L’écran <b>VPN</b> de l’appli explique quoi faire et compare les offres.</li>
-      <li>Ralenti n’est lié à aucune ligue, aucun club, aucun diffuseur, ni à YouTube.</li>
-    </ul>
+  <section id="ralenti">
+    <h2>Qui est derrière Ralenti</h2>
+    <div class="cards">
+      <div class="card"><p>Un projet indépendant, sans lien avec une ligue, un club, un diffuseur ou YouTube. Le code est ouvert : chacun peut vérifier ce que fait l’appli.</p></div>
+      <div class="card"><p>Ni compte, ni email, ni numéro. L’appli télécharge la liste des résumés depuis ralenti.app et garde tes réglages sur ton appareil. La version web demande aussi ton pays, pour savoir quels résumés passent chez toi. Les vidéos viennent de YouTube, qui applique ses propres règles.</p></div>
+      <div class="card"><p>Une question, un bug ? Écris-nous sur <a href="https://github.com/atchoupitchou/ralenti/issues">GitHub</a>.</p></div>
+    </div>
   </section>
 </main>
 
@@ -226,10 +317,16 @@
   document.querySelectorAll("nav.langs a").forEach(a => a.addEventListener("click", () => {
     try { localStorage.setItem("lang", a.hreflang); } catch (e) {}
   }));
+  // Picking another device shows its button and its steps, here and on the next visit.
+  document.querySelectorAll("[data-dev]").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    document.documentElement.setAttribute("data-device", a.dataset.dev);
+    try { localStorage.setItem("device", a.dataset.dev); } catch (x) {}
+  }));
   // The version on offer, from the file the app itself checks.
   fetch("version.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(v => {
-    if (v && v.version) document.getElementById("version").textContent =
-      "Version {v} · Android TV, Google TV et téléphones · {n} Mo".replace("{v}", v.version).replace("{n}", Math.round(v.size / 1e6));
+    if (v && v.version) document.querySelectorAll(".version").forEach(s => s.textContent =
+      "Version {v} · {n} Mo".replace("{v}", v.version).replace("{n}", Math.round(v.size / 1e6)));
   }).catch(() => {});
 </script>
 </body>
