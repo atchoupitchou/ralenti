@@ -76,7 +76,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun onStart() {
         detectCountry()
         if (System.currentTimeMillis() - lastRefresh > 30_000) refresh()
-        // Back from Android's install screen without installing (Back, or the permission switch).
+        if (System.currentTimeMillis() - lastUpdateCheck > 6 * 3600_000L) checkUpdate()
+    }
+
+    /** Every time the app is in front again, including after a dialog that covered it without
+     *  stopping it: Android's install screens are such dialogs, so onStart alone misses them. */
+    fun onResume() {
+        // Back from Android's install screen without installing (Cancel, Back, or the permission
+        // switch): Android doesn't always tell us, and the update screen would stay without its button.
         if (_state.value.updating == UpdatePhase.Installing) _state.update { it.copy(updating = UpdatePhase.Idle) }
         // Back from the "unknown apps" switch, now on: Android dropped that install (its "Settings"
         // button cancels it), so start it again without a second press.
@@ -84,7 +91,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             resumeInstall = false
             installUpdate()
         }
-        if (System.currentTimeMillis() - lastUpdateCheck > 6 * 3600_000L) checkUpdate()
     }
 
     /** [manual]: from Settings, which then says "up to date". */

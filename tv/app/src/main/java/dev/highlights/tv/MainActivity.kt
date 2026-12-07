@@ -31,4 +31,9 @@ class MainActivity : ComponentActivity() {
         super.onStart()
         vm.onStart()
     }
+
+    override fun onResume() {
+        super.onResume()
+        vm.onResume()
+    }
 }
