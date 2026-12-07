@@ -395,7 +395,7 @@ private fun qualityText(want: String, playing: String?): String? {
     }
 }
 
-private val YOUTUBE_ORIGINS = setOf("https://www.youtube.com", "https://www.youtube-nocookie.com")
+internal val YOUTUBE_ORIGINS = setOf("https://www.youtube.com", "https://www.youtube-nocookie.com")
 
 /**
  * Runs in YouTube's frame. First, the codecs this device would decode in software are said to be
@@ -403,7 +403,7 @@ private val YOUTUBE_ORIGINS = setOf("https://www.youtube.com", "https://www.yout
  * decoding AV1 in software stutters (the test TV's MediaTek has hardware VP9, H.264, HEVC only).
  * Then it takes the definition and subtitle wishes the page above sends.
  */
-private fun frameScript(avoid: List<String>): String {
+internal fun frameScript(avoid: List<String>): String {
     val pattern = avoid.mapNotNull { mapOf("av1" to "av01|av1", "vp9" to "vp09|vp9")[it] }.joinToString("|")
     val codecs = if (pattern.isEmpty()) "" else """
   var no=function(t){ return /$pattern/i.test(String(t||'')); };
@@ -476,7 +476,8 @@ private val CONTROLS = """
 })();"""
 
 /** controls=0: our own controls. rel=0: suggestions from the same channel only. */
-private fun playerHtml(id: String, quality: String, subtitles: Boolean, lang: String) = """
+/** [touch]: YouTube's own controls, for a phone; the TV draws its own and drives the player by remote. */
+internal fun playerHtml(id: String, quality: String, subtitles: Boolean, lang: String, touch: Boolean = false) = """
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>html,body{margin:0;background:#000;height:100%;overflow:hidden}#p{width:100vw;height:100vh}</style>
 </head><body><div id="p"></div>
@@ -485,7 +486,7 @@ private fun playerHtml(id: String, quality: String, subtitles: Boolean, lang: St
 var p;
 function onYouTubeIframeAPIReady(){
   p=new YT.Player('p',{videoId:'$id',
-    playerVars:{autoplay:1,controls:0,disablekb:1,fs:0,rel:0,iv_load_policy:3,playsinline:1},
+    playerVars:{autoplay:1,controls:${if (touch) 1 else 0},disablekb:1,fs:0,rel:0,iv_load_policy:3,playsinline:1},
     events:{
       onReady:function(e){ Ralenti.ready(); e.target.playVideo(); },
       onStateChange:function(e){ Ralenti.state(e.data); },

@@ -53,6 +53,7 @@
     <string name="changes_apply">Salvato man mano</string>
     <string name="leagues">Campionati</string>
     <string name="leagues_h">Una riga per lega nella home</string>
+    <string name="phone_leagues_h">Il tuo feed mostra solo queste, con un filtro per ciascuna in alto</string>
     <string name="order_title">Ordine</string>
     <string name="order_h">OK per prendere una lega, ◀ ▶ per spostarla, OK per lasciarla.</string>
     <string name="order_moving">◀ ▶ sposta · OK lascia</string>
@@ -72,7 +73,7 @@
     <string name="subtitles_off_h">Niente sullo schermo</string>
     <string name="subtitles_on">Attivati</string>
     <string name="subtitles_on_h">Nella tua lingua se possibile</string>
-    <string name="hw_decoders">Formati che la tua TV decodifica da sola: %1$s</string>
+    <string name="hw_decoders">Formati che questo dispositivo decodifica da solo: %1$s</string>
     <string name="quality_title">Risoluzione</string>
     <string name="quality_h">Ralenti prende la migliore fino a questo limite. Più alta, più banda serve. Durante la riproduzione: ▲ ▼.</string>
     <string name="quality_auto">Auto</string>

@@ -1,0 +1,277 @@
+package dev.highlights.tv.phone
+
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.tv.material3.Icon
+import androidx.tv.material3.Text
+import dev.highlights.tv.BuildConfig
+import dev.highlights.tv.R
+import dev.highlights.tv.UiState
+import dev.highlights.tv.UpdatePhase
+import dev.highlights.tv.data.League
+import dev.highlights.tv.data.Prefs
+import dev.highlights.tv.data.VideoCodecs
+import dev.highlights.tv.data.flag
+import dev.highlights.tv.data.moveLeague
+import dev.highlights.tv.data.qualityLabel
+import dev.highlights.tv.ui.Condensed
+import dev.highlights.tv.ui.LANG_FLAGS
+import dev.highlights.tv.ui.Logo
+import dev.highlights.tv.ui.Muted
+import dev.highlights.tv.ui.Panel
+import dev.highlights.tv.ui.fmtLabel
+import dev.highlights.tv.ui.languagesOf
+import dev.highlights.tv.ui.leaguesOf
+import dev.highlights.tv.ui.sportEmoji
+import dev.highlights.tv.ui.sportName
+
+private val SPORTS = listOf("football", "basketball", "rugby")
+private val LENGTHS = listOf("short" to R.string.len_short, "extended" to R.string.len_extended, "condensed" to R.string.len_condensed)
+
+/** The leagues to tap, under a heading per sport; the number is the league's place on the home screen. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun LeagueChips(leagues: List<League>, selected: List<String>, onToggle: (String) -> Unit) {
+    val groups = leagues.groupBy { it.sport }.toList()
+        .sortedBy { (sport, _) -> SPORTS.indexOf(sport).let { if (it < 0) SPORTS.size else it } }
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        groups.forEach { (sport, inSport) ->
+            Text("${sportEmoji(sport)}  ${sportName(sport)}", color = Muted, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                inSport.forEach { lg ->
+                    val i = selected.indexOf(lg.key)
+                    PChip(i >= 0, lg.name, { onToggle(lg.key) }, badge = if (i >= 0) "${i + 1}" else null)
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun LengthChips(selected: String, onPick: (String) -> Unit) {
+    val ctx = LocalContext.current
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        LENGTHS.forEach { (f, len) ->
+            PChip(selected == f, "${ctx.fmtLabel(f)} · ${stringResource(len)}", { onPick(f) })
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun LanguageChips(languages: List<Pair<String, String>>, selected: String, onPick: (String) -> Unit) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        languages.forEach { (code, name) ->
+            PChip(selected == code, name, { onPick(code) }, leading = LANG_FLAGS[code]?.let { flag(it) })
+        }
+    }
+}
+
+/** Every setting on one page to scroll; each change applies at once. */
+@OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
+@Composable
+fun PhoneSettings(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onBack: () -> Unit,
+                  onCheckUpdate: () -> Unit, onUpdate: () -> Unit) {
+    val p = state.prefs
+    val leagues = leaguesOf(state)
+    val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    LazyColumn(Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = bottom + 24.dp),
+        verticalArrangement = Arrangement.spacedBy(26.dp)) {
+        stickyHeader {
+            Row(Modifier.fillMaxWidth().background(dev.highlights.tv.ui.Bg).statusBarsPadding().height(56.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                RoundIcon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back), onClick = onBack)
+                Text(stringResource(R.string.settings), fontFamily = Condensed, fontWeight = FontWeight.ExtraBold,
+                    fontSize = 26.sp, color = Color.White)
+            }
+        }
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                PSectionTitle(stringResource(R.string.leagues), stringResource(R.string.phone_leagues_h))
+                LeagueChips(leagues, p.leagues) { key ->
+                    update { it.copy(leagues = if (key in it.leagues) it.leagues - key else it.leagues + key) }
+                }
+            }
+        }
+        val shown = p.leagues.mapNotNull { k -> leagues.find { it.key == k } }
+        if (shown.size > 1) item {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                PSectionTitle(stringResource(R.string.order_title))
+                shown.forEachIndexed { i, lg ->
+                    Row(Modifier.fillMaxWidth().background(Panel, RoundedCornerShape(12.dp)).padding(start = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        Text("${i + 1}", color = Muted, fontSize = 14.sp, fontWeight = FontWeight.Bold, modifier = Modifier.width(26.dp))
+                        Text("${sportEmoji(lg.sport)}  ${lg.name}", color = Color.White, fontSize = 15.sp, modifier = Modifier.weight(1f))
+                        val visible = leagues.map { it.key }.toSet()
+                        RoundIcon(Icons.Default.KeyboardArrowUp, null, enabled = i > 0) {
+                            update { it.copy(leagues = moveLeague(it.leagues, visible, lg.key, -1)) }
+                        }
+                        RoundIcon(Icons.Default.KeyboardArrowDown, null, enabled = i < shown.lastIndex) {
+                            update { it.copy(leagues = moveLeague(it.leagues, visible, lg.key, 1)) }
+                        }
+                    }
+                }
+            }
+        }
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                PSectionTitle(stringResource(R.string.fav_length), stringResource(R.string.fav_length_h))
+                LengthChips(p.format) { f -> update { it.copy(format = f) } }
+            }
+        }
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                PSectionTitle(stringResource(R.string.fav_lang), stringResource(R.string.fav_lang_h))
+                LanguageChips(languagesOf(state), p.language) { l -> update { it.copy(language = l) } }
+            }
+        }
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                PSectionTitle(stringResource(R.string.spoilers), stringResource(R.string.spoilers_h))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    PChip(!p.spoilerFree, stringResource(R.string.show_everything), { update { it.copy(spoilerFree = false) } })
+                    PChip(p.spoilerFree, stringResource(R.string.spoiler_free), { update { it.copy(spoilerFree = true) } })
+                }
+            }
+        }
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                PSectionTitle(stringResource(R.string.play_with))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    PChip(p.player == "auto", stringResource(R.string.player_builtin), { update { it.copy(player = "auto") } })
+                    PChip(p.player == "youtube", "YouTube", { update { it.copy(player = "youtube") } })
+                }
+            }
+        }
+        if (p.player == "auto") item {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                PSectionTitle(stringResource(R.string.quality_title),
+                    stringResource(R.string.hw_decoders, VideoCodecs.label().ifEmpty { "—" }))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOfNotNull("auto", "hd2160".takeIf { VideoCodecs.vp9Uhd }, "hd1080", "hd720", "large").forEach { q ->
+                        PChip(p.quality == q, if (q == "auto") stringResource(R.string.quality_auto) else qualityLabel(q),
+                            { update { it.copy(quality = q) } })
+                    }
+                }
+            }
+        }
+        if (p.player == "auto") item {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                PSectionTitle(stringResource(R.string.subtitles_title))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    PChip(!p.subtitles, stringResource(R.string.subtitles_off), { update { it.copy(subtitles = false) } })
+                    PChip(p.subtitles, stringResource(R.string.subtitles_on), { update { it.copy(subtitles = true) } })
+                }
+            }
+        }
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                PSectionTitle(stringResource(R.string.version), stringResource(R.string.version_h, BuildConfig.VERSION_NAME))
+                val u = state.update
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    PButton(if (u != null) stringResource(R.string.update_title, u.version) else stringResource(R.string.update_check),
+                        if (u != null) onUpdate else onCheckUpdate, primary = u != null)
+                    when (state.updating) {
+                        UpdatePhase.Checking -> Text(stringResource(R.string.update_checking), color = Muted, fontSize = 13.sp)
+                        UpdatePhase.UpToDate -> Text(stringResource(R.string.update_none), color = Muted, fontSize = 13.sp)
+                        else -> Unit
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RoundIcon(icon: ImageVector, label: String?, enabled: Boolean = true, onClick: () -> Unit) {
+    Box(Modifier.size(48.dp).clip(CircleShape).clickable(enabled = enabled, onClick = onClick), contentAlignment = Alignment.Center) {
+        Icon(icon, label, tint = if (enabled) Color.White else Muted.copy(alpha = 0.4f), modifier = Modifier.size(24.dp))
+    }
+}
+
+/** First run: what Ralenti is, then the three choices on one page to scroll, and a button that stays. */
+@Composable
+fun PhoneOnboarding(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: () -> Unit) {
+    val p = state.prefs
+    Column(Modifier.fillMaxSize()) {
+        LazyColumn(Modifier.weight(1f).fillMaxWidth(),
+            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(28.dp)) {
+            item {
+                Column(Modifier.statusBarsPadding().padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Logo(34.dp)
+                    Spacer(Modifier.height(8.dp))
+                    Text(stringResource(R.string.intro_title).uppercase(), fontFamily = Condensed, fontWeight = FontWeight.ExtraBold,
+                        fontSize = 34.sp, lineHeight = 36.sp, color = Color.White)
+                    Text(stringResource(R.string.intro_sub), color = Muted, fontSize = 16.sp)
+                }
+            }
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    PSectionTitle(stringResource(R.string.onb_leagues_t), stringResource(R.string.onb_leagues_h))
+                    LeagueChips(leaguesOf(state), p.leagues) { key ->
+                        update { it.copy(leagues = if (key in it.leagues) it.leagues - key else it.leagues + key) }
+                    }
+                }
+            }
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    PSectionTitle(stringResource(R.string.onb_length_t), stringResource(R.string.onb_length_h))
+                    LengthChips(p.format) { f -> update { it.copy(format = f) } }
+                }
+            }
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    PSectionTitle(stringResource(R.string.onb_lang_t), stringResource(R.string.onb_lang_h))
+                    LanguageChips(languagesOf(state), p.language) { l -> update { it.copy(language = l) } }
+                }
+            }
+        }
+        Column(Modifier.fillMaxWidth().background(Panel).navigationBarsPadding().padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            PButton(stringResource(R.string.start_watching), onDone, Modifier.fillMaxWidth(), enabled = p.leagues.isNotEmpty())
+            if (p.leagues.isEmpty()) Text(stringResource(R.string.pick_one_league), color = Muted, fontSize = 13.sp,
+                modifier = Modifier.align(Alignment.CenterHorizontally))
+        }
+    }
+}

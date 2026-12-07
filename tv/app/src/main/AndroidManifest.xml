@@ -7,7 +7,8 @@
     <!-- Updates from inside the app: Android still shows its own install screen. -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
-    <uses-feature android:name="android.software.leanback" android:required="true" />
+    <!-- Not required: the same app runs on phones, with a touch interface (see phone/). -->
+    <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
 
     <!-- Apps we hand off to: YouTube (and SmartTube), and installed VPN apps. -->

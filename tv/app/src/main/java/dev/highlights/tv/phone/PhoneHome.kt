@@ -1,0 +1,220 @@
+package dev.highlights.tv.phone
+
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.tv.material3.Icon
+import androidx.tv.material3.Text
+import coil3.compose.AsyncImage
+import dev.highlights.tv.R
+import dev.highlights.tv.UiState
+import dev.highlights.tv.UpdatePhase
+import dev.highlights.tv.data.League
+import dev.highlights.tv.data.Match
+import dev.highlights.tv.data.Ranking
+import dev.highlights.tv.data.Video
+import dev.highlights.tv.data.availableIn
+import dev.highlights.tv.data.flag
+import dev.highlights.tv.data.formatDuration
+import dev.highlights.tv.ui.Accent
+import dev.highlights.tv.ui.Bg
+import dev.highlights.tv.ui.Condensed
+import dev.highlights.tv.ui.Logo
+import dev.highlights.tv.ui.Muted
+import dev.highlights.tv.ui.Panel
+import dev.highlights.tv.ui.Pill
+import dev.highlights.tv.ui.SpoilerArt
+import dev.highlights.tv.ui.ago
+import dev.highlights.tv.ui.dayLabel
+import dev.highlights.tv.ui.parseColor
+import dev.highlights.tv.ui.sportEmoji
+import dev.highlights.tv.ui.vivid
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+/**
+ * One feed to scroll, newest first, by day. Two filters pinned under the title: the league
+ * (all of the user's, or one) and the length. Each game shows the version it would play.
+ */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, onRefresh: () -> Unit,
+              onUpdate: () -> Unit) {
+    val ctx = LocalContext.current
+    val feed = state.feed
+    val prefs = state.prefs
+    var leagueKey by rememberSaveable { mutableStateOf<String?>(null) }
+    var fmt by rememberSaveable { mutableStateOf<String?>(null) }
+    if (leagueKey != null && leagueKey !in prefs.leagues) leagueKey = null
+
+    val leagues = remember(feed) { feed?.leagues.orEmpty().associateBy { it.key } }
+    val followed = prefs.leagues.mapNotNull { leagues[it] }
+    val days = remember(feed, prefs, state.country, leagueKey, fmt) {
+        if (feed == null) return@remember emptyList()
+        val stats = Ranking.statsIndex(feed)
+        feed.matches
+            .filter { if (leagueKey == null) it.league in prefs.leagues else it.league == leagueKey }
+            .mapNotNull { m ->
+                val vs = if (fmt == null) m.videos else m.videos.filter { it.fmt == fmt }
+                if (vs.isEmpty()) null
+                else m to Ranking.rankedVideos(m.copy(videos = vs), prefs.copy(format = fmt ?: prefs.format), state.country, stats).first()
+            }
+            .groupBy { dayKey(it.first.date) }.toList()
+    }
+    val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+
+    // Below the status bar, so the pinned filters never slide under it.
+    LazyColumn(Modifier.fillMaxSize().statusBarsPadding(), contentPadding = PaddingValues(bottom = bottom + 24.dp)) {
+        item {
+            Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 8.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                Logo(28.dp)
+                Spacer(Modifier.weight(1f))
+                state.country?.let { cc ->
+                    Text("${flag(cc)} $cc" + if (state.vpnOn) " · VPN" else "", color = Muted, fontSize = 13.sp)
+                }
+                Box(Modifier.size(48.dp).clip(CircleShape).clickable(onClick = onSettings), contentAlignment = Alignment.Center) {
+                    Icon(Icons.Default.Settings, stringResource(R.string.settings), tint = Color.White, modifier = Modifier.size(22.dp))
+                }
+            }
+        }
+        state.update?.let { u ->
+            item {
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)
+                    .background(Panel, RoundedCornerShape(14.dp)).padding(start = 14.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    val phase = state.updating
+                    Text(when (phase) {
+                        is UpdatePhase.Downloading -> stringResource(R.string.update_downloading, (phase.progress * 100).toInt())
+                        is UpdatePhase.Failed -> stringResource(R.string.update_failed, phase.message)
+                        else -> stringResource(R.string.update_title, u.version)
+                    }, color = Color.White, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                    if (phase !is UpdatePhase.Downloading && phase !is UpdatePhase.Installing)
+                        PButton(stringResource(R.string.update_install), onUpdate)
+                }
+            }
+        }
+        // Pinned while scrolling: the two filters.
+        stickyHeader {
+            Column(Modifier.fillMaxWidth().background(Bg).padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    item { PChip(leagueKey == null, stringResource(R.string.tab_all), { leagueKey = null }) }
+                    items(followed, key = { it.key }) { lg ->
+                        PChip(leagueKey == lg.key, lg.name, { leagueKey = if (leagueKey == lg.key) null else lg.key },
+                            leading = sportEmoji(lg.sport))
+                    }
+                }
+                LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    val tabs = listOf(null to R.string.tab_all, "short" to R.string.tab_short,
+                        "extended" to R.string.tab_extended, "condensed" to R.string.tab_condensed)
+                    items(tabs, key = { it.first ?: "all" }) { (f, label) ->
+                        PChip(fmt == f, stringResource(label), { fmt = f })
+                    }
+                }
+            }
+        }
+        when {
+            feed == null -> item {
+                Column(Modifier.fillMaxWidth().padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Text(state.error ?: stringResource(R.string.loading), color = Muted, textAlign = TextAlign.Center)
+                    if (state.error != null) PButton(stringResource(R.string.retry), onRefresh)
+                }
+            }
+            days.isEmpty() -> item {
+                val where = leagueKey?.let { leagues[it]?.name } ?: stringResource(R.string.your_leagues)
+                Text(stringResource(R.string.no_highlights, where), color = Muted, modifier = Modifier.padding(24.dp))
+            }
+        }
+        days.forEach { (day, games) ->
+            item(key = "day-$day") {
+                Text(ctx.dayLabel(games.first().first.date).uppercase(), fontFamily = Condensed, fontWeight = FontWeight.ExtraBold,
+                    fontSize = 18.sp, color = Color.White, letterSpacing = 0.6.sp,
+                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 18.dp, bottom = 6.dp))
+            }
+            items(games, key = { it.first.id }) { (m, v) ->
+                GameRow(m, v, leagues[m.league], state, showLeague = leagueKey == null) { onOpen(m) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun GameRow(m: Match, v: Video, league: League?, state: UiState, showLeague: Boolean, onClick: () -> Unit) {
+    val ctx = LocalContext.current
+    val src = state.feed?.sources?.get(v.src)
+    Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.width(136.dp).height(77.dp).clip(RoundedCornerShape(10.dp)).background(Panel)) {
+            if (state.prefs.spoilerFree) SpoilerArt(m, league)
+            else AsyncImage(model = v.thumbnail, contentDescription = null, contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize())
+            if (v.dur != null) Pill(formatDuration(v.dur), Modifier.align(Alignment.BottomEnd).padding(4.dp),
+                bg = Color(0xCC000000), size = 10)
+            if (v.availableIn(state.country) == false) {
+                Box(Modifier.align(Alignment.TopEnd).padding(5.dp).size(20.dp).background(Color(0xE6B3261E), CircleShape),
+                    contentAlignment = Alignment.Center) {
+                    Icon(Icons.Default.Lock, null, tint = Color.White, modifier = Modifier.size(11.dp))
+                }
+            }
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            if (showLeague && league != null) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Box(Modifier.size(8.dp).background(vivid(parseColor(league.color)), CircleShape))
+                    Text(league.name, color = Muted, fontSize = 12.sp, maxLines = 1)
+                }
+            }
+            Text("${m.home} – ${m.away}", fontFamily = Condensed, fontWeight = FontWeight.ExtraBold, fontSize = 19.sp,
+                color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 21.sp)
+            val versions = if (m.videos.size > 1) " · " + stringResource(R.string.versions_n, m.videos.size) else ""
+            Text("${src?.short ?: src?.name ?: v.src} · ${ctx.ago(m.date)}$versions", color = Muted, fontSize = 12.sp,
+                maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}
+
+private fun dayKey(epochSec: Long): String = SimpleDateFormat("yyyyMMdd", Locale.US).format(Date(epochSec * 1000))

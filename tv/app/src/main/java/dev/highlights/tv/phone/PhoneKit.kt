@@ -1,0 +1,93 @@
+package dev.highlights.tv.phone
+
+import android.app.UiModeManager
+import android.content.Context
+import android.content.pm.PackageManager
+import android.content.res.Configuration
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.tv.material3.Icon
+import androidx.tv.material3.Text
+import dev.highlights.tv.ui.Accent
+import dev.highlights.tv.ui.Condensed
+import dev.highlights.tv.ui.Muted
+import dev.highlights.tv.ui.OnAccent
+import dev.highlights.tv.ui.Panel
+import dev.highlights.tv.ui.PanelHi
+
+/** A TV (remote, ten-foot screen) or not: phones and tablets get the touch interface. */
+fun isTv(ctx: Context): Boolean {
+    val ui = ctx.getSystemService(Context.UI_MODE_SERVICE) as? UiModeManager
+    return ui?.currentModeType == Configuration.UI_MODE_TYPE_TELEVISION ||
+        ctx.packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
+}
+
+/** A choice to tap: filled with the accent when on. 40dp tall at least, for a thumb. */
+@Composable
+fun PChip(selected: Boolean, label: String, onClick: () -> Unit, modifier: Modifier = Modifier,
+          leading: String? = null, badge: String? = null) {
+    val shape = RoundedCornerShape(20.dp)
+    Row(
+        modifier.clip(shape)
+            .background(if (selected) Accent else Panel)
+            .border(1.dp, if (selected) Accent else PanelHi, shape)
+            .clickable(onClick = onClick)
+            .heightIn(min = 40.dp)
+            .padding(horizontal = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        val fg = if (selected) OnAccent else Color.White
+        if (badge != null) {
+            Box(Modifier.size(20.dp).background(OnAccent, RoundedCornerShape(10.dp)), contentAlignment = Alignment.Center) {
+                Text(badge, color = Accent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            }
+        } else if (selected) Icon(Icons.Default.Check, null, tint = fg, modifier = Modifier.size(16.dp))
+        if (leading != null) Text(leading, fontSize = 14.sp)
+        Text(label, color = fg, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+    }
+}
+
+@Composable
+fun PButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier, primary: Boolean = true,
+            enabled: Boolean = true) {
+    val shape = RoundedCornerShape(24.dp)
+    Box(
+        modifier.clip(shape)
+            .background(if (!enabled) PanelHi else if (primary) Accent else Panel)
+            .clickable(enabled = enabled, onClick = onClick)
+            .heightIn(min = 48.dp)
+            .padding(horizontal = 22.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(label, color = if (!enabled) Muted else if (primary) OnAccent else Color.White,
+            fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+    }
+}
+
+@Composable
+fun PSectionTitle(title: String, hint: String? = null, modifier: Modifier = Modifier) {
+    androidx.compose.foundation.layout.Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(title.uppercase(), fontFamily = Condensed, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp,
+            color = Color.White, letterSpacing = 0.6.sp)
+        if (hint != null) Text(hint, color = Muted, fontSize = 13.sp, lineHeight = 17.sp)
+    }
+}

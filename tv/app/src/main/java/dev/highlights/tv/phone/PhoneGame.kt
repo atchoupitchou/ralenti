@@ -1,0 +1,291 @@
+package dev.highlights.tv.phone
+
+import android.annotation.SuppressLint
+import android.app.Activity
+import android.content.res.Configuration
+import android.os.Handler
+import android.os.Looper
+import android.view.ViewGroup
+import android.webkit.JavascriptInterface
+import android.webkit.WebView
+import android.widget.Toast
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.tv.material3.Icon
+import androidx.tv.material3.Text
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
+import coil3.compose.AsyncImage
+import dev.highlights.tv.AppViewModel
+import dev.highlights.tv.Launcher
+import dev.highlights.tv.R
+import dev.highlights.tv.UiState
+import dev.highlights.tv.data.Match
+import dev.highlights.tv.data.QUALITIES
+import dev.highlights.tv.data.Ranking
+import dev.highlights.tv.data.Video
+import dev.highlights.tv.data.VideoCodecs
+import dev.highlights.tv.data.availableIn
+import dev.highlights.tv.data.codecsToAvoid
+import dev.highlights.tv.data.flag
+import dev.highlights.tv.data.formatDuration
+import dev.highlights.tv.data.isVideoId
+import dev.highlights.tv.ui.Accent
+import dev.highlights.tv.ui.Condensed
+import dev.highlights.tv.ui.LANG_FLAGS
+import dev.highlights.tv.ui.Muted
+import dev.highlights.tv.ui.Panel
+import dev.highlights.tv.ui.Pill
+import dev.highlights.tv.ui.SpoilerArt
+import dev.highlights.tv.ui.YOUTUBE_ORIGINS
+import dev.highlights.tv.ui.ago
+import dev.highlights.tv.ui.countryName
+import dev.highlights.tv.ui.fmtLabel
+import dev.highlights.tv.ui.frameScript
+import dev.highlights.tv.ui.playerHtml
+import kotlinx.coroutines.delay
+
+/**
+ * A game: the player on top, its versions below, best for the user first. It starts on the
+ * best one; a tap on another switches. Turned sideways, the player fills the screen.
+ */
+@Composable
+fun PhoneGame(m: Match, state: UiState, vm: AppViewModel, onBack: () -> Unit) {
+    val ctx = LocalContext.current
+    val feed = state.feed
+    val league = feed?.leagues?.find { it.key == m.league }
+    val ranked = remember(m, state.prefs, state.country) {
+        Ranking.rankedVideos(m, state.prefs, state.country, feed?.let { Ranking.statsIndex(it) }.orEmpty())
+    }
+    // The best version the built-in player can show here; else simply the best (the YouTube app plays it).
+    val firstPick = remember(ranked) {
+        ranked.firstOrNull { state.prefs.player == "auto" && it.availableIn(state.country) != false && vm.embed.shouldTry(it) }
+            ?: ranked.first()
+    }
+    var currentId by rememberSaveable(m.id) { mutableStateOf(firstPick.id) }
+    val current = ranked.find { it.id == currentId } ?: ranked.first()
+    val builtIn = state.prefs.player == "auto" && vm.embed.shouldTry(current)
+
+    /** The built-in player gave up on [v]: the next version it can try, else the YouTube app. */
+    fun failed(v: Video) {
+        vm.embed.failed(v)
+        val other = ranked.firstOrNull { it.id != v.id && it.availableIn(state.country) != false && vm.embed.shouldTry(it) }
+        if (other != null) {
+            currentId = other.id
+            Toast.makeText(ctx, R.string.player_other_version, Toast.LENGTH_SHORT).show()
+        } else {
+            Toast.makeText(ctx, R.string.player_fallback, Toast.LENGTH_SHORT).show()
+            Launcher.play(ctx, v.id, "youtube")
+        }
+    }
+
+    val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+    FullScreen(landscape)
+    val player: @Composable (Modifier) -> Unit = { mod ->
+        Box(mod.background(Color.Black)) {
+            if (builtIn) key(current.id) {
+                PhonePlayer(current, state.prefs.quality, state.prefs.subtitles, state.prefs.language,
+                    onPlaying = { vm.embed.worked(current) }, onFailed = { failed(current) })
+            } else {
+                // The YouTube app plays it: the picture, and a button.
+                Box(Modifier.fillMaxSize().clickable { Launcher.play(ctx, current.id, state.prefs.player) }) {
+                    if (state.prefs.spoilerFree) SpoilerArt(m, league)
+                    else AsyncImage(model = current.thumbnail, contentDescription = null, contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize())
+                    Box(Modifier.align(Alignment.Center).size(64.dp).background(Accent, CircleShape), contentAlignment = Alignment.Center) {
+                        Icon(Icons.Default.PlayArrow, "YouTube", tint = Color.Black, modifier = Modifier.size(36.dp))
+                    }
+                }
+            }
+        }
+    }
+    // One tree whatever the orientation, so the player (and the video) survives turning the phone.
+    val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    Column(Modifier.fillMaxSize().then(if (landscape) Modifier else Modifier.statusBarsPadding())) {
+        if (!landscape) Row(Modifier.fillMaxWidth().height(52.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(48.dp).clip(CircleShape).clickable(onClick = onBack), contentAlignment = Alignment.Center) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back), tint = Color.White)
+            }
+            Text(league?.name ?: "", color = Muted, fontSize = 14.sp)
+        }
+        player(if (landscape) Modifier.fillMaxSize() else Modifier.fillMaxWidth().aspectRatio(16f / 9f))
+        if (!landscape) LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = bottom + 16.dp)) {
+            item {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("${m.home} – ${m.away}", fontFamily = Condensed, fontWeight = FontWeight.ExtraBold, fontSize = 28.sp,
+                        color = Color.White, lineHeight = 30.sp)
+                    val versions = if (m.videos.size > 1) stringResource(R.string.versions_n, m.videos.size) + " · " else ""
+                    Text(versions + ctx.ago(m.date), color = Muted, fontSize = 13.sp)
+                }
+            }
+            items(ranked, key = { it.id }) { v ->
+                VersionRow(v, v.id == current.id, state, best = v == ranked.first()) { currentId = v.id }
+            }
+        }
+    }
+}
+
+@Composable
+private fun VersionRow(v: Video, playing: Boolean, state: UiState, best: Boolean, onClick: () -> Unit) {
+    val ctx = LocalContext.current
+    val src = state.feed?.sources?.get(v.src)
+    val available = v.availableIn(state.country)
+    val shape = RoundedCornerShape(12.dp)
+    Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).clip(shape)
+        .background(if (playing) Panel else Color.Transparent)
+        .border(1.dp, if (playing) Accent else Color.Transparent, shape)
+        .clickable(onClick = onClick).padding(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.width(112.dp).height(63.dp).clip(RoundedCornerShape(8.dp)).background(Panel)) {
+            if (!state.prefs.spoilerFree) AsyncImage(model = v.thumbnail, contentDescription = null,
+                contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            if (v.dur != null) Pill(formatDuration(v.dur), Modifier.align(Alignment.BottomEnd).padding(3.dp),
+                bg = Color(0xCC000000), size = 10)
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("${flag(src?.country ?: "")} ${src?.short ?: src?.name ?: v.src}", color = Color.White,
+                    fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false))
+                if (best) Pill(stringResource(R.string.best_for_you), bg = Accent, fg = Color.Black, size = 10)
+            }
+            Text("${LANG_FLAGS[v.lang]?.let { flag(it) } ?: v.lang} · ${ctx.fmtLabel(v.fmt)} · ${ctx.ago(v.published)}",
+                color = Muted, fontSize = 12.sp, maxLines = 1)
+            if (available == false) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Icon(Icons.Default.Lock, null, tint = Color(0xFFFF8A80), modifier = Modifier.size(12.dp))
+                Text(stringResource(R.string.not_in, state.country?.let { ctx.countryName(it) } ?: ""),
+                    color = Color(0xFFFF8A80), fontSize = 12.sp)
+            }
+        }
+    }
+}
+
+/** Sideways: no status or navigation bar, the video alone. Back upright: the bars return. */
+@Composable
+private fun FullScreen(on: Boolean) {
+    val view = LocalView.current
+    val window = (LocalContext.current as? Activity)?.window ?: return
+    DisposableEffect(on) {
+        val ctl = WindowCompat.getInsetsController(window, view)
+        if (on) {
+            ctl.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            ctl.hide(WindowInsetsCompat.Type.systemBars())
+        } else ctl.show(WindowInsetsCompat.Type.systemBars())
+        onDispose { ctl.show(WindowInsetsCompat.Type.systemBars()) }
+    }
+}
+
+/**
+ * YouTube's embedded player with its own touch controls. Same page and frame script as on the
+ * TV: the codecs this phone decodes in software are refused, the definition and subtitles follow
+ * the settings.
+ */
+@SuppressLint("SetJavaScriptEnabled")
+@Composable
+private fun PhonePlayer(video: Video, quality: String, subtitles: Boolean, language: String,
+                        onPlaying: () -> Unit, onFailed: () -> Unit) {
+    val ctx = LocalContext.current
+    val main = remember { Handler(Looper.getMainLooper()) }
+    val failedCb by rememberUpdatedState(onFailed)
+    val playingCb by rememberUpdatedState(onPlaying)
+    var ready by remember { mutableStateOf(false) }
+    var done by remember { mutableStateOf(false) }
+    val web = remember {
+        WebView(ctx).apply {
+            layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+            setBackgroundColor(android.graphics.Color.BLACK)
+            settings.javaScriptEnabled = true
+            settings.mediaPlaybackRequiresUserGesture = false
+            if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+                WebViewCompat.addDocumentStartJavaScript(this, frameScript(codecsToAvoid(VideoCodecs.hardware)), YOUTUBE_ORIGINS)
+            }
+        }
+    }
+    fun fail() { if (!done) { done = true; failedCb() } }
+    DisposableEffect(Unit) {
+        var started = false
+        web.addJavascriptInterface(object {
+            @JavascriptInterface fun ready() = main.post { ready = true }
+            @JavascriptInterface fun state(s: Int) = main.post { if (s == 1 && !started) { started = true; playingCb() } }
+            @JavascriptInterface fun time(p: Double, d: Double) = Unit
+            @JavascriptInterface fun error(code: Int) = main.post { fail() }
+            @JavascriptInterface fun quality(current: String, available: String) = Unit
+        }, "Ralenti")
+        if (!isVideoId(video.id)) { main.post { fail() }; return@DisposableEffect onDispose { web.destroy() } }
+        web.loadDataWithBaseURL("https://ralenti.app/",
+            playerHtml(video.id, quality.takeIf { it in QUALITIES } ?: "hd1080", subtitles,
+                language.takeIf { Regex("[a-z]{2}").matches(it) } ?: "en", touch = true),
+            "text/html", "utf-8", null)
+        onDispose {
+            done = true
+            web.removeJavascriptInterface("Ralenti")
+            web.loadUrl("about:blank")
+            web.destroy()
+        }
+    }
+    // The page never came up: the next version, or the YouTube app.
+    LaunchedEffect(Unit) { delay(12_000); if (!ready) fail() }
+    // Leaving the app pauses the video.
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(lifecycle) {
+        val obs = LifecycleEventObserver { _, e -> if (e == Lifecycle.Event.ON_STOP) web.evaluateJavascript("p&&p.pauseVideo()", null) }
+        lifecycle.addObserver(obs)
+        onDispose { lifecycle.removeObserver(obs) }
+    }
+    AndroidView(factory = { web }, modifier = Modifier.fillMaxSize())
+}

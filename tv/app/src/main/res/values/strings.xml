@@ -54,6 +54,7 @@
     <string name="changes_apply">Saved as you go</string>
     <string name="leagues">Leagues</string>
     <string name="leagues_h">One row per league on the home screen</string>
+    <string name="phone_leagues_h">Your feed shows only these, with a filter for each at the top</string>
     <string name="order_title">Order</string>
     <string name="order_h">OK to grab a league, ◀ ▶ to move it, OK to drop it.</string>
     <string name="order_moving">◀ ▶ move · OK drop</string>
@@ -73,7 +74,7 @@
     <string name="subtitles_off_h">Nothing on screen</string>
     <string name="subtitles_on">On</string>
     <string name="subtitles_on_h">In your language if possible</string>
-    <string name="hw_decoders">Formats your TV decodes itself: %1$s</string>
+    <string name="hw_decoders">Formats this device decodes itself: %1$s</string>
     <string name="quality_title">Definition</string>
     <string name="quality_h">Ralenti takes the best up to this cap. Higher needs more bandwidth. While playing: ▲ ▼.</string>
     <string name="quality_auto">Auto</string>

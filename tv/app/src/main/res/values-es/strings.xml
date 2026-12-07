@@ -53,6 +53,7 @@
     <string name="changes_apply">Se guarda al momento</string>
     <string name="leagues">Ligas</string>
     <string name="leagues_h">Una fila por liga en el inicio</string>
+    <string name="phone_leagues_h">Tu feed muestra solo estas, con un filtro para cada una arriba</string>
     <string name="order_title">Orden</string>
     <string name="order_h">OK para coger una liga, ◀ ▶ para moverla, OK para soltarla.</string>
     <string name="order_moving">◀ ▶ mover · OK soltar</string>
@@ -72,7 +73,7 @@
     <string name="subtitles_off_h">Nada en pantalla</string>
     <string name="subtitles_on">Activados</string>
     <string name="subtitles_on_h">En tu idioma si se puede</string>
-    <string name="hw_decoders">Formatos que tu TV decodifica sola: %1$s</string>
+    <string name="hw_decoders">Formatos que este dispositivo decodifica solo: %1$s</string>
     <string name="quality_title">Resolución</string>
     <string name="quality_h">Ralenti coge la mejor hasta este tope. Cuanto más alta, más ancho de banda. Durante la reproducción: ▲ ▼.</string>
     <string name="quality_auto">Auto</string>

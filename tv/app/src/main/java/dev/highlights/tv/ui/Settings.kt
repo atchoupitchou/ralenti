@@ -121,8 +121,8 @@ private val FORMATS = listOf(
     FormatChoice("condensed", R.string.len_condensed, R.string.what_condensed, 1f),
 )
 
-private fun leaguesOf(state: UiState) = state.feed?.leagues ?: DEFAULT_LEAGUES
-private fun languagesOf(state: UiState) = state.feed?.languages?.toList() ?: DEFAULT_LANGUAGES
+internal fun leaguesOf(state: UiState) = state.feed?.leagues ?: DEFAULT_LEAGUES
+internal fun languagesOf(state: UiState) = state.feed?.languages?.toList() ?: DEFAULT_LANGUAGES
 
 // ---------- Pickers, shared by the first-run steps and Settings ----------
 
