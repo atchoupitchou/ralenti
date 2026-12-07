@@ -3,10 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ralenti, les résumés de tes matchs sur Android TV</title>
-<meta name="description" content="Ralenti rassemble sur ta TV les résumés que les ligues et les diffuseurs publient sur YouTube. Gratuit, sans pub, code ouvert.">
+<title>Ralenti, les résumés de tes matchs sur Android TV et téléphone</title>
+<meta name="description" content="Ralenti rassemble les résumés que les ligues et les diffuseurs publient sur YouTube, sur ta TV et ton téléphone. Gratuit, sans pub, code ouvert.">
 <meta name="theme-color" content="#0A1610">
+<link rel="canonical" href="https://ralenti.app/">
+<link rel="alternate" hreflang="fr" href="https://ralenti.app/">
+<link rel="alternate" hreflang="en" href="https://ralenti.app/en/">
+<link rel="alternate" hreflang="de" href="https://ralenti.app/de/">
+<link rel="alternate" hreflang="es" href="https://ralenti.app/es/">
+<link rel="alternate" hreflang="it" href="https://ralenti.app/it/">
+<link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<script>
+  (function () {
+    var pages = {"fr": "./", "en": "en/", "de": "de/", "es": "es/", "it": "it/"}, pick;
+    try { pick = localStorage.getItem("lang"); } catch (e) {}
+    if (!pick) {
+      var wanted = (navigator.languages || [navigator.language || ""]).map(function (l) { return l.slice(0, 2).toLowerCase(); });
+      pick = wanted.filter(function (l) { return l in pages; })[0] || "en";
+    }
+    if (pick !== "fr" && pick in pages) location.replace(pages[pick] + location.hash);
+  })();
+</script>
 <style>
   @font-face { font-family: "Big Shoulders"; src: url(assets/big_shoulders_extrabold.ttf) format("truetype"); font-weight: 800; font-display: swap; }
   @font-face { font-family: "Barlow"; src: url(assets/barlow_regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
@@ -24,10 +42,14 @@
   .muted { color: var(--muted); }
   code { background: var(--panel); border: 1px solid var(--line); padding: .05rem .4rem; border-radius: 6px; font-size: .9em; }
 
-  header { padding: 2.2rem 0 0; }
+  header { padding: 2.2rem 0 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
   .brand { display: flex; align-items: center; gap: .9rem; }
   .brand img { height: 2.6rem; }
   .brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: 2.3rem; text-transform: uppercase; }
+  nav.langs { display: flex; gap: .25rem; }
+  nav.langs a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: .95rem; padding: .3rem .55rem; border-radius: 999px; }
+  nav.langs a:hover, nav.langs a:focus { color: #fff; background: var(--panel); outline: none; }
+  nav.langs a[aria-current] { color: var(--on-accent); background: var(--accent); }
 
   .hero { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3rem; align-items: center; padding: 3.5rem 0 4rem; }
   .hero h1 { font-size: clamp(2.8rem, 6vw, 4.6rem); }
@@ -36,15 +58,19 @@
   .btn { display: inline-block; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 1.2rem; padding: .85rem 1.6rem; border-radius: 999px; text-decoration: none; margin-top: .6rem; }
   .btn:hover, .btn:focus { background: #fff; outline: none; }
   .version { display: block; font-size: .9rem; color: var(--muted); margin-top: .7rem; }
-  .shot { width: 100%; border-radius: 14px; border: 1px solid var(--line); display: block; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+  .shot { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); display: block; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
 
   section { padding: 3.2rem 0; border-top: 1px solid var(--line); }
   .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
   .card { background: var(--panel); border-radius: 14px; padding: 1.4rem 1.4rem .6rem; }
   .card p { color: var(--muted); font-size: 1rem; }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 2rem; }
-  .pair figure { margin: 0; }
-  .pair figcaption { color: var(--muted); font-size: .95rem; margin-top: .6rem; }
+  .pair figure, .phones figure { margin: 0; }
+  .pair figcaption, .phones figcaption { color: var(--muted); font-size: .95rem; margin-top: .6rem; }
+  .phone { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: center; }
+  .phone p { color: var(--muted); max-width: 28rem; }
+  .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .phones .shot { border-radius: 22px; }
 
   ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; max-width: 46rem; }
   ol.steps li { counter-increment: s; position: relative; padding: 0 0 1.1rem 3.2rem; }
@@ -53,8 +79,9 @@
   footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: .9rem; }
 
   @media (max-width: 760px) {
-    .hero, .three, .pair { grid-template-columns: 1fr; }
-    .hero { gap: 2rem; padding-top: 2.5rem; }
+    .hero, .three, .pair, .phone { grid-template-columns: 1fr; }
+    .hero, .phone { gap: 2rem; }
+    .hero { padding-top: 2.5rem; }
   }
 </style>
 </head>
@@ -62,27 +89,39 @@
 <div class="wrap">
   <header>
     <div class="brand"><img src="assets/logo.svg" alt=""><span>Ralenti</span></div>
+    <nav class="langs" aria-label="Langue"><a href="" hreflang="fr" lang="fr" aria-current="page">FR</a><a href="en/" hreflang="en" lang="en">EN</a><a href="de/" hreflang="de" lang="de">DE</a><a href="es/" hreflang="es" lang="es">ES</a><a href="it/" hreflang="it" lang="it">IT</a></nav>
   </header>
 
   <div class="hero">
     <div>
-      <h1>Les résumés de tes matchs, <em>sur ta TV</em></h1>
+      <h1>Les résumés de tes matchs, <em>sur ta TV et ton téléphone</em></h1>
       <p>Ralenti va chercher les résumés que les ligues et les diffuseurs mettent sur YouTube, pour les compétitions que tu suis. Pas de recommandations, pas de pub.</p>
       <a class="btn" href="ralenti.apk">Télécharger l’appli</a>
-      <span class="version" id="version">Android TV et Google TV · fichier .apk</span>
+      <span class="version" id="version">Android TV, Google TV et téléphones Android · fichier .apk</span>
     </div>
-    <img class="shot" src="assets/accueil.jpg" alt="L’accueil de Ralenti : le dernier match en grand, puis une rangée par ligue">
+    <img class="shot" src="assets/accueil.jpg" alt="L’accueil de Ralenti sur la TV : le dernier match en grand, puis une rangée par ligue">
   </div>
 
   <section>
     <div class="three">
-      <div class="card"><h3>Tes ligues</h3><p>Ligue 1, Premier League, Liga, Serie A, Ligue des champions, NBA, Betclic Élite… Une rangée par ligue, dans l’ordre que tu choisis.</p></div>
+      <div class="card"><h3>Tes ligues</h3><p>Ligue 1, Premier League, Liga, Serie A, Ligue des champions, NBA, Top 14… Dans l’ordre que tu choisis : une rangée par ligue sur la TV, un filtre par ligue sur le téléphone.</p></div>
       <div class="card"><h3>Ta durée</h3><p>Un match sort souvent en plusieurs formats : les buts, un résumé, le match condensé. Ralenti lance celui que tu préfères.</p></div>
       <div class="card"><h3>Ta langue</h3><p>Chaque pays a ses commentateurs. Ralenti met ceux de ta langue en avant, et propose les autres versions si tu veux.</p></div>
     </div>
     <div class="pair">
       <figure><img class="shot" src="assets/versions.jpg" alt="Les versions d’un match, de la meilleure pour toi à la moins adaptée" loading="lazy"><figcaption>Toutes les versions d’un match, la meilleure pour toi en premier.</figcaption></figure>
       <figure><img class="shot" src="assets/reglages.jpg" alt="Les réglages de lecture : lecteur, définition, sous-titres" loading="lazy"><figcaption>La lecture se fait dans l’appli, en 1080p, sans sous-titres sauf si tu les veux.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="phone">
+    <div>
+      <h2>Aussi sur téléphone</h2>
+      <p>La même appli s’installe sur un téléphone Android. Le fil range les matchs par jour, avec un filtre par ligue et par format. Sur la page d’un match, la vidéo est en haut et les autres versions en dessous. Tourne le téléphone pour la voir en plein écran.</p>
+    </div>
+    <div class="phones">
+      <figure><img class="shot" src="assets/tel_fil.jpg" alt="Le fil de Ralenti sur un téléphone, filtré sur la Premier League" loading="lazy" width="540" height="1105"><figcaption>Le fil, jour par jour.</figcaption></figure>
+      <figure><img class="shot" src="assets/tel_match.jpg" alt="La page d’un match sur un téléphone : la vidéo en haut, les versions en dessous" loading="lazy" width="540" height="1105"><figcaption>Un match et toutes ses versions.</figcaption></figure>
     </div>
   </section>
 
@@ -95,11 +134,20 @@
       <li>Android demande d’autoriser Downloader à installer des applis. Accepte (Paramètres → Applis → Sécurité → Sources inconnues → Downloader).</li>
       <li><b>Installer</b>, puis <b>Ouvrir</b>. Trois questions (ligues, durée, langue) et c’est prêt.</li>
     </ol>
-    <h3 style="margin-top:1.6rem">Autrement</h3>
+    <h3 style="margin-top:1.6rem">Sur la TV, autrement</h3>
     <ul class="plain">
       <li><b>Depuis un téléphone</b> : télécharge le fichier sur le téléphone, puis envoie-le à la TV avec l’appli « Send Files to TV ».</li>
       <li><b>Depuis un ordinateur</b> : active le débogage ADB sur la TV, puis <code>adb connect IP_DE_LA_TV</code> et <code>adb install ralenti.apk</code>.</li>
     </ul>
+  </section>
+
+  <section id="telephone">
+    <h2>Installer sur un téléphone</h2>
+    <ol class="steps">
+      <li>Sur le téléphone, ouvre <code>ralenti.app</code> dans le navigateur et choisis <b>Télécharger l’appli</b>.</li>
+      <li>Ouvre le fichier téléchargé. Android demande d’autoriser le navigateur à installer des applis : accepte.</li>
+      <li><b>Installer</b>, puis <b>Ouvrir</b>. Les mêmes trois questions, et c’est prêt.</li>
+    </ol>
   </section>
 
   <section>
@@ -122,10 +170,14 @@
   </footer>
 </div>
 <script>
+  // A language picked in the header is kept for the next visit to the root.
+  document.querySelectorAll("nav.langs a").forEach(a => a.addEventListener("click", () => {
+    try { localStorage.setItem("lang", a.hreflang); } catch (e) {}
+  }));
   // The version on offer, from the file the app itself checks.
   fetch("version.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(v => {
     if (v && v.version) document.getElementById("version").textContent =
-      "Version " + v.version + " · Android TV et Google TV · " + Math.round(v.size / 1e6) + " Mo";
+      "Version {v} · Android TV, Google TV et téléphones · {n} Mo".replace("{v}", v.version).replace("{n}", Math.round(v.size / 1e6));
   }).catch(() => {});
 </script>
 </body>

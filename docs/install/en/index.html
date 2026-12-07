@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ralenti, your games’ highlights on Android TV and phone</title>
+<meta name="description" content="Ralenti gathers the highlights that leagues and broadcasters post on YouTube, on your TV and your phone. Free, no ads, open source.">
+<meta name="theme-color" content="#0A1610">
+<link rel="canonical" href="https://ralenti.app/en/">
+<link rel="alternate" hreflang="fr" href="https://ralenti.app/">
+<link rel="alternate" hreflang="en" href="https://ralenti.app/en/">
+<link rel="alternate" hreflang="de" href="https://ralenti.app/de/">
+<link rel="alternate" hreflang="es" href="https://ralenti.app/es/">
+<link rel="alternate" hreflang="it" href="https://ralenti.app/it/">
+<link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Big Shoulders"; src: url(../assets/big_shoulders_extrabold.ttf) format("truetype"); font-weight: 800; font-display: swap; }
+  @font-face { font-family: "Barlow"; src: url(../assets/barlow_regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Barlow"; src: url(../assets/barlow_semibold.ttf) format("truetype"); font-weight: 600; font-display: swap; }
+  :root { --bg: #0A1610; --panel: #15221B; --line: #26362D; --muted: #A7B3AC; --accent: #B6F000; --on-accent: #0A1610; }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; color: #fff; font: 400 18px/1.55 Barlow, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
+  h1, h2, h3 { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: .01em; line-height: 1; margin: 0; }
+  h2 { font-size: 2.1rem; margin: 0 0 1.2rem; }
+  h3 { font-size: 1.35rem; margin-bottom: .4rem; }
+  p { margin: 0 0 1rem; }
+  a { color: var(--accent); }
+  .muted { color: var(--muted); }
+  code { background: var(--panel); border: 1px solid var(--line); padding: .05rem .4rem; border-radius: 6px; font-size: .9em; }
+
+  header { padding: 2.2rem 0 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: .9rem; }
+  .brand img { height: 2.6rem; }
+  .brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: 2.3rem; text-transform: uppercase; }
+  nav.langs { display: flex; gap: .25rem; }
+  nav.langs a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: .95rem; padding: .3rem .55rem; border-radius: 999px; }
+  nav.langs a:hover, nav.langs a:focus { color: #fff; background: var(--panel); outline: none; }
+  nav.langs a[aria-current] { color: var(--on-accent); background: var(--accent); }
+
+  .hero { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3rem; align-items: center; padding: 3.5rem 0 4rem; }
+  .hero h1 { font-size: clamp(2.8rem, 6vw, 4.6rem); }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p { font-size: 1.15rem; color: var(--muted); margin-top: 1.2rem; max-width: 28rem; }
+  .btn { display: inline-block; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 1.2rem; padding: .85rem 1.6rem; border-radius: 999px; text-decoration: none; margin-top: .6rem; }
+  .btn:hover, .btn:focus { background: #fff; outline: none; }
+  .version { display: block; font-size: .9rem; color: var(--muted); margin-top: .7rem; }
+  .shot { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); display: block; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+
+  section { padding: 3.2rem 0; border-top: 1px solid var(--line); }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .card { background: var(--panel); border-radius: 14px; padding: 1.4rem 1.4rem .6rem; }
+  .card p { color: var(--muted); font-size: 1rem; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 2rem; }
+  .pair figure, .phones figure { margin: 0; }
+  .pair figcaption, .phones figcaption { color: var(--muted); font-size: .95rem; margin-top: .6rem; }
+  .phone { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: center; }
+  .phone p { color: var(--muted); max-width: 28rem; }
+  .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .phones .shot { border-radius: 22px; }
+
+  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; max-width: 46rem; }
+  ol.steps li { counter-increment: s; position: relative; padding: 0 0 1.1rem 3.2rem; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: -.1rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 800 1.15rem/2.1rem "Big Shoulders", Impact, sans-serif; text-align: center; }
+  ul.plain { padding-left: 1.2rem; max-width: 46rem; } ul.plain li { margin: .45rem 0; }
+  footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: .9rem; }
+
+  @media (max-width: 760px) {
+    .hero, .three, .pair, .phone { grid-template-columns: 1fr; }
+    .hero, .phone { gap: 2rem; }
+    .hero { padding-top: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="../assets/logo.svg" alt=""><span>Ralenti</span></div>
+    <nav class="langs" aria-label="Language"><a href="../" hreflang="fr" lang="fr">FR</a><a href="../en/" hreflang="en" lang="en" aria-current="page">EN</a><a href="../de/" hreflang="de" lang="de">DE</a><a href="../es/" hreflang="es" lang="es">ES</a><a href="../it/" hreflang="it" lang="it">IT</a></nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Your games’ highlights, <em>on your TV and your phone</em></h1>
+      <p>Ralenti fetches the highlights that leagues and broadcasters put on YouTube, for the competitions you follow. No recommendations, no ads.</p>
+      <a class="btn" href="../ralenti.apk">Download the app</a>
+      <span class="version" id="version">Android TV, Google TV and Android phones · .apk file</span>
+    </div>
+    <img class="shot" src="../assets/accueil.jpg" alt="Ralenti’s home screen on a TV: the latest game in large, then one row per league">
+  </div>
+
+  <section>
+    <div class="three">
+      <div class="card"><h3>Your leagues</h3><p>Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Champions League, NBA, Six Nations… In the order you choose: one row per league on the TV, one filter per league on the phone.</p></div>
+      <div class="card"><h3>Your length</h3><p>A game often comes out in several formats: the goals, highlights, the condensed match. Ralenti plays the one you prefer.</p></div>
+      <div class="card"><h3>Your language</h3><p>Every country has its commentators. Ralenti puts those in your language first, and offers the other versions if you want them.</p></div>
+    </div>
+    <div class="pair">
+      <figure><img class="shot" src="../assets/versions.jpg" alt="The versions of a game, from the best for you to the least suited" loading="lazy"><figcaption>Every version of a game, the best for you first.</figcaption></figure>
+      <figure><img class="shot" src="../assets/reglages.jpg" alt="Playback settings: player, definition, subtitles" loading="lazy"><figcaption>Videos play in the app, in 1080p, with no subtitles unless you want them.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="phone">
+    <div>
+      <h2>On your phone too</h2>
+      <p>The same app installs on an Android phone. The feed sorts games by day, with a filter per league and per format. On a game’s page, the video is on top and the other versions below. Turn the phone sideways to watch full screen.</p>
+    </div>
+    <div class="phones">
+      <figure><img class="shot" src="../assets/tel_fil.jpg" alt="Ralenti’s feed on a phone, filtered on the Premier League" loading="lazy" width="540" height="1105"><figcaption>The feed, day by day.</figcaption></figure>
+      <figure><img class="shot" src="../assets/tel_match.jpg" alt="A game’s page on a phone: the video on top, the versions below" loading="lazy" width="540" height="1105"><figcaption>A game and all its versions.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="installer">
+    <h2>Install on the TV</h2>
+    <ol class="steps">
+      <li>On the TV, install the <b>Downloader</b> app (by AFTVnews) from the Play Store.</li>
+      <li>Open Downloader, type <code>ralenti.app</code> in the address field, then <b>Go</b>.</li>
+      <li>On this page, choose <b>Download the app</b>.</li>
+      <li>Android asks you to let Downloader install apps. Accept (Settings → Apps → Security → Unknown sources → Downloader).</li>
+      <li><b>Install</b>, then <b>Open</b>. Three questions (leagues, length, language) and you’re set.</li>
+    </ol>
+    <h3 style="margin-top:1.6rem">On the TV, other ways</h3>
+    <ul class="plain">
+      <li><b>From a phone</b>: download the file on the phone, then send it to the TV with the “Send Files to TV” app.</li>
+      <li><b>From a computer</b>: turn on ADB debugging on the TV, then <code>adb connect TV_IP</code> and <code>adb install ralenti.apk</code>.</li>
+    </ul>
+  </section>
+
+  <section id="telephone">
+    <h2>Install on a phone</h2>
+    <ol class="steps">
+      <li>On the phone, open <code>ralenti.app</code> in the browser and choose <b>Download the app</b>.</li>
+      <li>Open the downloaded file. Android asks you to let the browser install apps: accept.</li>
+      <li><b>Install</b>, then <b>Open</b>. The same three questions, and you’re set.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Updates</h2>
+    <p style="max-width:46rem">Ralenti updates itself from the app. When a version comes out, a green button shows at the top of the home screen (or in Settings → About). Android asks you to confirm, and your settings stay. The first time, you need to let Ralenti install apps.</p>
+    <p class="muted" style="max-width:46rem">If you have a version older than 0.5, install with Downloader one last time. It replaces the old one and keeps your settings.</p>
+  </section>
+
+  <section>
+    <h2>Good to know</h2>
+    <ul class="plain">
+      <li>If a channel refuses playback outside YouTube, the video opens in the YouTube app (or in SmartTube if you have it).</li>
+      <li>Some highlights only play in a few countries. The app’s <b>VPN</b> screen explains what to do and compares the offers.</li>
+      <li>Ralenti is not affiliated with any league, club or broadcaster, nor with YouTube.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Ralenti · <a href="https://github.com/atchoupitchou/ralenti">source code</a> · Big Shoulders and Barlow fonts under the SIL Open Font License
+  </footer>
+</div>
+<script>
+  // A language picked in the header is kept for the next visit to the root.
+  document.querySelectorAll("nav.langs a").forEach(a => a.addEventListener("click", () => {
+    try { localStorage.setItem("lang", a.hreflang); } catch (e) {}
+  }));
+  // The version on offer, from the file the app itself checks.
+  fetch("../version.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(v => {
+    if (v && v.version) document.getElementById("version").textContent =
+      "Version {v} · Android TV, Google TV and phones · {n} MB".replace("{v}", v.version).replace("{n}", Math.round(v.size / 1e6));
+  }).catch(() => {});
+</script>
+</body>
+</html>
