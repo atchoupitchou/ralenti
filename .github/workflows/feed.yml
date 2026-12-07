@@ -68,17 +68,30 @@ jobs:
           mkdir site
           cp backend/out/feed.json backend/out/feed.json.gz site/
           cp -r docs/install/. site/
-          # The latest released APK, served next to the install guide (short URL for the TV).
+          # The latest released APK, kept next to the install guide as a fallback: once Cloudflare
+          # proxies ralenti.app, ralenti.app/ralenti.apk (short URL for the TV) redirects to R2.
           gh release download --repo "${{ github.repository }}" --pattern ralenti.apk --dir site || true
           # What the app checks to offer the update itself (the APK's hash catches a cut download).
+          # Downloads come from R2 (dl.ralenti.app, free egress) when cloudflare/apk/upload.sh put
+          # this very APK there; otherwise from the copy above.
           if [ -f site/ralenti.apk ]; then
             gh release view --repo "${{ github.repository }}" --json tagName,body > release.json
             python3 - <<'PY'
-          import hashlib, json, os
+          import hashlib, json, urllib.request
           r = json.load(open("release.json"))
+          version = r["tagName"].lstrip("v")
           apk = open("site/ralenti.apk", "rb").read()
-          json.dump({"version": r["tagName"].lstrip("v"), "notes": r["body"], "apk": "ralenti.apk",
-                     "size": len(apk), "sha256": hashlib.sha256(apk).hexdigest()},
+          sha = hashlib.sha256(apk).hexdigest()
+          url = f"https://dl.ralenti.app/ralenti-{version}.apk"
+          try:
+              on_r2 = hashlib.sha256(urllib.request.urlopen(url, timeout=60).read()).hexdigest() == sha
+          except Exception as e:
+              print(f"::warning::{url}: {e}")
+              on_r2 = False
+          if not on_r2:
+              print(f"::warning::{url} missing or different: the apps download from GitHub Pages")
+          json.dump({"version": version, "notes": r["body"], "apk": url if on_r2 else "ralenti.apk",
+                     "size": len(apk), "sha256": sha},
                     open("site/version.json", "w"), ensure_ascii=False)
           PY
           fi
