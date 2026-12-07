@@ -136,6 +136,10 @@ _REJECTS = [
     "challenge cup", "premiership rugby", "gallagher premiership", "urc", "super rugby", "re watch", "rewatch",
     "كاس", "كاس الملك", "دوري ابطال", "ابطال اسيا", "ابطال اوروبا", "مؤتمر صحفي", "بودكاست",
     "تحليل", "الدوري المصري", "السكندري", "للسيدات", "يلو",
+    # other sports that share our clubs' cities ("Miami Dolphins @ Denver Broncos" is no Heat game)
+    "nfl", "super bowl", "college football", "ncaa", "nhl", "eishockey", "mlb", "baseball",
+    "mls", "ufc", "mma", "boxing", "boxen", "formula 1", "formel 1", "f1", "nascar", "indycar",
+    "tennis", "golf", "cricket", "ipl",
     # women / youth / exhibition
     "women", "womens", "feminine", "femenino", "femminile", "frauen", "wsl", "liga f",
     "u17", "u19", "u21", "u23", "primavera", "youth", "academy", "friendly", "amical",

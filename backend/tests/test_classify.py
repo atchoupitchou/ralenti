@@ -221,3 +221,11 @@ def test_rugby_and_football_clubs_stay_apart():
 ])
 def test_rugby_rejects(title, src):
     assert c(title, src) is None
+
+
+@pytest.mark.parametrize("title,src", [
+    ("NFL Highlights | Miami Dolphins @ Denver Broncos | Week 13 | Sky Sport NFL", "skyde"),
+    ("NHL Highlights | Boston Bruins @ Los Angeles Kings | Sky Sport", "skyde"),
+])
+def test_other_sports_rejected(title, src):
+    assert c(title, src) is None
