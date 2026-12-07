@@ -1,6 +1,7 @@
 # Crawls the channels every 15 minutes and publishes feed.json on GitHub Pages.
 # The crawler's state (a small SQLite database) is kept on the `state` branch, force-pushed as
-# a single commit so history never grows. Secrets: YT_API_KEY, optionally VPN_AFF_<KEY> links.
+# a single commit so history never grows. Secrets: YT_API_KEY, optionally VPN_AFF_<KEY> links
+# and CF_PURGE_TOKEN (Cloudflare, Cache Purge on ralenti.app only).
 name: feed
 
 on:
@@ -36,6 +37,8 @@ jobs:
           mkdir -p backend/data
           if git fetch -q origin state --depth=1; then
             git show FETCH_HEAD:highlights.db > backend/data/highlights.db
+            # The install pages last purged from Cloudflare's cache (git tree of docs/install).
+            git show FETCH_HEAD:site.tree > /tmp/site.tree 2>/dev/null || true
           fi
 
       - uses: actions/setup-python@v5
@@ -59,7 +62,8 @@ jobs:
           mkdir /tmp/state && cp backend/data/highlights.db /tmp/state/ && cd /tmp/state
           git init -q -b state
           git -c user.name=feed-bot -c user.email=feed-bot@users.noreply.github.com commit -qm state --allow-empty
-          git add highlights.db
+          cp /tmp/site.tree . 2>/dev/null || true
+          git add highlights.db site.tree 2>/dev/null || git add highlights.db
           git -c user.name=feed-bot -c user.email=feed-bot@users.noreply.github.com commit -qm "state $(date -u +%FT%TZ)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" state
 
@@ -112,3 +116,41 @@ jobs:
         run: sleep 60
       - if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
+
+      # Cloudflare keeps the pages 10 minutes. When docs/install changed since the last purge,
+      # purge those pages only: feed.json and version.json change on every run and stay cached.
+      - name: Purge the changed install pages from Cloudflare
+        continue-on-error: true
+        env:
+          CF_PURGE_TOKEN: ${{ secrets.CF_PURGE_TOKEN }}
+          CF_ZONE: d6553ef878674302f12d23307b31b83c
+        run: |
+          if [ -z "$CF_PURGE_TOKEN" ]; then echo "no CF_PURGE_TOKEN secret"; exit 0; fi
+          tree=$(git rev-parse HEAD:docs/install)
+          if [ "$tree" = "$(cat /tmp/site.tree 2>/dev/null)" ]; then echo "install pages unchanged"; exit 0; fi
+          sleep 30  # let GitHub Pages serve the new pages first, or Cloudflare would cache the old ones again
+          git ls-files docs/install > /tmp/pages.txt
+          python3 - <<'PY'
+          import json, os, sys, urllib.request
+          urls = set()
+          for path in open("/tmp/pages.txt").read().split():
+              rel = path.removeprefix("docs/install/")
+              urls.add("https://ralenti.app/" + rel)
+              if rel == "index.html" or rel.endswith("/index.html"):
+                  urls.add("https://ralenti.app/" + rel.removesuffix("index.html"))
+          urls = sorted(urls)
+          api = f"https://api.cloudflare.com/client/v4/zones/{os.environ['CF_ZONE']}/purge_cache"
+          for i in range(0, len(urls), 30):  # at most 30 URLs per call on the Free plan
+              req = urllib.request.Request(api, method="POST",
+                  data=json.dumps({"files": urls[i:i + 30]}).encode(),
+                  headers={"Authorization": "Bearer " + os.environ["CF_PURGE_TOKEN"],
+                           "Content-Type": "application/json", "User-Agent": "ralenti-feed-workflow"})
+              r = json.load(urllib.request.urlopen(req, timeout=30))
+              if not r.get("success"):
+                  sys.exit(f"purge failed: {r.get('errors')}")
+          print(f"purged {len(urls)} URLs")
+          PY
+          # Remember it: the next runs skip the purge until docs/install changes again.
+          cd /tmp/state && echo "$tree" > site.tree && git add site.tree
+          git -c user.name=feed-bot -c user.email=feed-bot@users.noreply.github.com commit -q --amend -m "state $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" state
