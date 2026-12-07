@@ -65,14 +65,22 @@ LEAGUE_KEYWORDS = {
     "superlig": ["super lig", "superlig", "trendyol super lig", "turkish super lig"],
     "betclicelite": ["betclic elite", "betclicelite"],
     "euroleague": ["euroleague", "turkish airlines euroleague", "euroligue", "euroliga"],
+    "top14": ["top 14", "top14"],
+    "sixnations": ["six nations", "6 nations", "guinness six nations", "tournoi des six nations",
+                   "tournoi des 6 nations", "sei nazioni", "6 nazioni", "seis naciones", "6 naciones"],
+    "nationschamp": ["nations championship", "world rugby nations championship", "championnat des nations",
+                     "campeonato de naciones", "campionato delle nazioni"],
 }
 _LEAGUE_KW_RE = {lg: _phrase_re(kws) for lg, kws in LEAGUE_KEYWORDS.items()}
 
 # Their clubs share names with football clubs (Strasbourg, Real Madrid...): such a league counts
 # only if the title names it, or on a channel dedicated to it. When the title names it, no
 # other league can claim the game ("Strasbourg - Lyon-Villeurbanne | Betclic Élite" is basket).
-KEYWORD_ONLY = {"betclicelite", "euroleague"}
-_BASKETBALL = {lg["key"] for lg in LEAGUES if lg["sport"] == "basketball"}
+KEYWORD_ONLY = {"betclicelite", "euroleague", "top14", "sixnations", "nationschamp"}
+SPORT = {lg["key"]: lg["sport"] for lg in LEAGUES}
+_BASKETBALL = {k for k, sp in SPORT.items() if sp == "basketball"}
+_RUGBY = {k for k, sp in SPORT.items() if sp == "rugby"}
+_NOT_FOOTBALL = {k for k, sp in SPORT.items() if sp != "football"}
 
 # The UEFA cups, named in the title. "europa conference league" holds no "europa league".
 CUPS = {
@@ -123,6 +131,9 @@ _REJECTS = [
     "elite 2", "pro b", "nm1", "espoirs",  # French basketball below the Betclic Élite
     "maca dogru", "macin ardindan", "knvb beker", "beker", "eerste divisie", "keuken kampioen divisie", "persconferentie",
     "voorbeschouwing", "jong", "vrouwen",
+    # rugby outside our competitions: second division, sevens, youth, club cups
+    "pro d2", "prod2", "svns", "sevens", "rugby a 7", "u20", "u18", "nations cup", "champions cup",
+    "challenge cup", "premiership rugby", "gallagher premiership", "urc", "super rugby", "re watch", "rewatch",
     "كاس", "كاس الملك", "دوري ابطال", "ابطال اسيا", "ابطال اوروبا", "مؤتمر صحفي", "بودكاست",
     "تحليل", "الدوري المصري", "السكندري", "للسيدات", "يلو",
     # women / youth / exhibition
@@ -139,6 +150,8 @@ _REJECTS = [
     "top 10", "top 5", "best of", "compilation", "mic d up", "mic d", "film du match",
 ]
 _REJECT_RE = _phrase_re(_REJECTS + _CUP_TERMS)
+# Rugby: "Nations Championship" is no EFL Championship, and its finals are played like league games.
+_RUGBY_REJECT_RE = _phrase_re([r for r in _REJECTS if r != "championship"])
 _CUP_REJECT_RE = _phrase_re([r for r in _REJECTS if r not in set(_CUP_TERMS)] + _NOT_UEFA)
 
 # Checked on the title only: Brazilian channels name these in every description.
@@ -221,8 +234,11 @@ def detect_teams(norm: str, hint: tuple = ()) -> tuple[str, tuple[str, str]] | N
         candidates = [lg for lg in candidates if lg in named]
     else:
         candidates = [lg for lg in candidates if lg not in KEYWORD_ONLY or lg == dedicated]
-    if dedicated in _BASKETBALL or " basketball " in norm:
-        candidates = [lg for lg in candidates if lg in _BASKETBALL]
+    # The sport of a dedicated channel, or named in the title, rules out the others.
+    sport = SPORT.get(dedicated) if dedicated else None
+    sport = sport or ("basketball" if " basketball " in norm else "rugby" if " rugby " in norm else None)
+    if sport and sport != "football":
+        candidates = [lg for lg in candidates if SPORT.get(lg) == sport]
     if not candidates:
         return None
     if len(candidates) > 1:
@@ -252,7 +268,7 @@ def detect_cup_teams(norm: str, cup: str = "ucl") -> tuple[str, str] | None:
         # An alias shared by two clubs ("spurs") is settled by the football one; the rare tie
         # between two football clubs goes to the club of a league, listed first.
         clubs = [f"{lg}:{key}" for lg, key in _ALIASES[m.group(1)]
-                 if (lg == "nations") == national and lg not in _BASKETBALL]
+                 if (lg == "nations") == national and lg not in _NOT_FOOTBALL]
         if clubs and clubs[0] not in teams:
             teams.append(clubs[0])
     return (teams[0], teams[1]) if len(teams) >= 2 else None
@@ -293,8 +309,10 @@ def classify(title: str, source: Source, *, duration: int | None = None,
     norm = normalize(title)
     if duration is not None and duration < MIN_DURATION:
         return None
-    cup = detect_cup(norm)
-    reject = _CUP_REJECT_RE if cup else _REJECT_RE
+    rugby = any(_LEAGUE_KW_RE[lg].search(norm) for lg in _RUGBY) or \
+        (len(source.leagues) == 1 and source.leagues[0] in _RUGBY)
+    cup = None if rugby else detect_cup(norm)
+    reject = _RUGBY_REJECT_RE if rugby else _CUP_REJECT_RE if cup else _REJECT_RE
     if reject.search(norm) or _TITLE_REJECT_RE.search(norm) or not _HIGHLIGHT_RE.search(norm):
         return None
     # The first line of the description often names the competition.

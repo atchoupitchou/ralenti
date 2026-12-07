@@ -313,6 +313,52 @@ TEAMS = {
     # Basketball. City names clash with football clubs (Strasbourg, Monaco, Real Madrid...):
     # these two leagues only count when the title names them, or on their own channel
     # (classify.KEYWORD_ONLY). Betclic Élite lists Élite 2 clubs too, for promotions.
+    # Rugby union. Their names are those of football clubs and national teams: these leagues count
+    # only when the title names them, or on their own channel (classify.KEYWORD_ONLY).
+    "top14": {
+        "ST": ("Toulouse", ["stade toulousain", "toulouse"]),
+        "SR": ("La Rochelle", ["stade rochelais", "la rochelle"]),
+        "UBB": ("Bordeaux-Bègles", ["union bordeaux begles", "bordeaux begles", "ubb", "bordeaux"]),
+        "R92": ("Racing 92", ["racing 92", "racing"]),
+        "SF": ("Stade Français", ["stade francais paris", "stade francais"]),
+        "RCT": ("Toulon", ["rc toulon", "rct", "toulon"]),
+        "ASM": ("Clermont", ["asm clermont auvergne", "asm clermont", "asm", "clermont"]),
+        "MHR": ("Montpellier", ["montpellier herault rugby", "mhr", "montpellier"]),
+        "CO": ("Castres", ["castres olympique", "castres"]),
+        "SP": ("Pau", ["section paloise", "pau"]),
+        "LOU": ("Lyon", ["lou rugby", "lou", "lyon"]),
+        "AB": ("Bayonne", ["aviron bayonnais", "bayonne"]),
+        "USAP": ("Perpignan", ["usa perpignan", "usap", "perpignan"]),
+        "RCV": ("Vannes", ["rc vannes", "vannes"]),
+        # Pro D2 clubs that may come up
+        "USM": ("Montauban", ["us montauban", "montauban"]),
+        "FCG": ("Grenoble", ["fc grenoble", "grenoble"]),
+        "OYO": ("Oyonnax", ["oyonnax"]),
+        "PRO": ("Provence Rugby", ["provence rugby"]),
+        "CAB": ("Brive", ["ca brive", "brive"]),
+    },
+    "sixnations": {
+        "FRA": ("France", ["france", "xv de france"]),
+        "ENG": ("England", ["england", "angleterre", "inglaterra", "inghilterra"]),
+        "IRL": ("Ireland", ["ireland", "irlande", "irlanda"]),
+        "WAL": ("Wales", ["wales", "pays de galles", "galles", "gales"]),
+        "SCO": ("Scotland", ["scotland", "ecosse", "escocia", "scozia"]),
+        "ITA": ("Italy", ["italy", "italie", "italia"]),
+    },
+    "nationschamp": {
+        "FRA": ("France", ["france", "xv de france"]),
+        "ENG": ("England", ["england", "angleterre", "inglaterra", "inghilterra"]),
+        "IRL": ("Ireland", ["ireland", "irlande", "irlanda"]),
+        "WAL": ("Wales", ["wales", "pays de galles", "galles", "gales"]),
+        "SCO": ("Scotland", ["scotland", "ecosse", "escocia", "scozia"]),
+        "ITA": ("Italy", ["italy", "italie", "italia"]),
+        "RSA": ("South Africa", ["south africa", "afrique du sud", "sudafrica", "springboks"]),
+        "NZL": ("New Zealand", ["new zealand", "nouvelle zelande", "nueva zelanda", "nuova zelanda", "all blacks"]),
+        "AUS": ("Australia", ["australia", "australie", "wallabies"]),
+        "ARG": ("Argentina", ["argentina", "argentine", "pumas", "los pumas"]),
+        "FIJ": ("Fiji", ["fiji", "fidji", "fiyi", "figi"]),
+        "JPN": ("Japan", ["japan", "japon", "giappone"]),
+    },
     "betclicelite": {
         "PAR": ("Paris", ["paris basketball", "paris"]),
         "MON": ("Monaco", ["as monaco", "monaco"]),

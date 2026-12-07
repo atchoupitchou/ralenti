@@ -31,6 +31,10 @@ LEAGUES = [
     {"key": "uel", "name": "Europa League", "sport": "football", "color": "#F26B1D"},
     {"key": "uecl", "name": "Conference League", "sport": "football", "color": "#16A34A"},
     {"key": "unl", "name": "Nations League", "sport": "football", "color": "#1E3A8A"},
+    # Rugby union: only counted when the title names the competition, or on its own channel.
+    {"key": "top14", "name": "Top 14", "sport": "rugby", "color": "#0B3D91"},
+    {"key": "sixnations", "name": "Six Nations", "sport": "rugby", "color": "#0E4C92"},
+    {"key": "nationschamp", "name": "Nations Championship", "sport": "rugby", "color": "#7A1E3A"},
 ]
 LEAGUE_KEYS = [lg["key"] for lg in LEAGUES]
 
@@ -66,6 +70,8 @@ SOURCES = [
            ("laliga", "seriea", "bundesliga")),
     Source("euroleague", "EuroLeague", "UCGr3nR_XH9r6E5b09ZJAT9w", "en", "INT", ("euroleague",), True),
     Source("skweek", "SKWEEK", "UCa1NaF2myQnKTLb-qdwstJw", "en", "INT", ("euroleague",)),
+    Source("sixnations", "Six Nations Rugby", "UCL5bAcVfbxSAs-UM5f5ncWg", "en", "INT", ("sixnations",), True),
+    Source("nationschamp", "Nations Championship", "UCMDN3VEKhM1LIJTDtGd7_Hw", "en", "INT", ("nationschamp",), True),
     # --- French ----------------------------------------------------------
     Source("beinfr", "beIN SPORTS France", "UCfj4kQ6_mYO5r4hzX5KloVw", "fr", "FR",
            ("bundesliga", "ligue1")),
@@ -74,6 +80,7 @@ SOURCES = [
     Source("primefr", "Prime Video Sport France", "UCAbK-X3uoh2v9ytK4K0J3_Q", "fr", "FR", ("nba",)),
     Source("ligue1", "Ligue 1 McDonald's", "UCQsH5XtIc9hONE1BQjucM0g", "fr", "FR", ("ligue1",), True),
     Source("ligue1plus", "Ligue 1+", "UCnfgFDQNfFhYk6gwQ1p5oVg", "fr", "FR", ("ligue1",), True),
+    Source("top14", "TOP 14", "UCWrD2VhZdO-_W8QDBxiXmeg", "fr", "FR", ("top14",), True),
     # --- Spanish ---------------------------------------------------------
     Source("laliga", "LaLiga", "UCTv-XvfzLX3i4IGWAm4sbmA", "es", "ES", ("laliga",), True),
     Source("dazns", "DAZN España", "UCK-mxP4hLap1t3dp4bPbSBg", "es", "ES",
@@ -126,6 +133,9 @@ SHORT_NAMES = {
     "daznfr": "DAZN FR",
     "euroleague": "EuroLeague",
     "skweek": "SKWEEK",
+    "sixnations": "Six Nations",
+    "nationschamp": "Nations Championship",
+    "top14": "TOP 14",
     "canalsport": "CANAL+",
     "primefr": "Prime Video",
     "ligue1": "Ligue 1",

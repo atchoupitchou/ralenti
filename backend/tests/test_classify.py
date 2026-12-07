@@ -188,3 +188,36 @@ def test_basketball_never_falls_back_to_football():
 ])
 def test_european_basketball_rejects(title, src):
     assert c(title, src) is None
+
+
+@pytest.mark.parametrize("title,src,league,teams", [
+    ("TOP 14 Saison 2026-2027 - J11 - Résumé Castres Olympique - LOU Rugby", "top14", "top14", ("CO", "LOU")),
+    ("TOP 14 Saison 2026-2027 - J11 - Résumé RC Vannes - Aviron Bayonnais", "top14", "top14", ("RCV", "AB")),
+    ("Le résumé de Toulouse / La Rochelle - TOP 14 (J11)", "canalsport", "top14", ("ST", "SR")),
+    ("HIGHLIGHTS | France v England | The Six Nations champions are crowned!", "sixnations", "sixnations", ("FRA", "ENG")),
+    ("Le résumé de France / Irlande - Tournoi des 6 Nations 2027", "canalsport", "sixnations", ("FRA", "IRL")),
+    ("HIGHLIGHTS | France v South Africa | THE GREATEST FINAL IN RUGBY'S HISTORY!", "nationschamp", "nationschamp", ("FRA", "RSA")),
+    ("England vs New Zealand | Highlights | Nations Championship 2026", "skypl", "nationschamp", ("ENG", "NZL")),
+])
+def test_detects_rugby(title, src, league, teams):
+    r = c(title, src)
+    assert r and (r.league, r.teams) == (league, teams)
+
+
+def test_rugby_and_football_clubs_stay_apart():
+    # Same cities: the competition named in the title decides.
+    assert c("Le résumé de Toulouse / Lyon - Ligue 1 2026-27 (J14)", "canalsport").league == "ligue1"
+    # National teams without a rugby competition named: neither rugby nor a football league game.
+    assert c("France - Angleterre : le résumé", "canalsport") is None
+
+
+@pytest.mark.parametrize("title,src", [
+    ("TOP 14 - Essai de Paul GRAOU (ST) - Stade Toulousain - Racing 92", "top14"),
+    ("PRO D2 Saison 2026-2027 J13 - Résumé US Montauban - Valence Romans", "top14"),
+    ("RE-WATCH | Ireland v France | 2023 | Nothing but epic tries and drama!", "sixnations"),
+    ("HIGHLIGHTS | Wales v Italy | U20 Six Nations", "sixnations"),
+    ("HIGHLIGHTS | England v France | Guinness Women's Six Nations", "sixnations"),
+    ("TROPHY LIFT | France lifts the Nations Championship trophy!", "nationschamp"),
+])
+def test_rugby_rejects(title, src):
+    assert c(title, src) is None
