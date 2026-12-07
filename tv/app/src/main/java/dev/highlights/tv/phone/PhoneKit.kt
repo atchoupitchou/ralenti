@@ -33,11 +33,15 @@ import dev.highlights.tv.ui.OnAccent
 import dev.highlights.tv.ui.Panel
 import dev.highlights.tv.ui.PanelHi
 
-/** A TV (remote, ten-foot screen) or not: phones and tablets get the touch interface. */
+/** A TV (remote, ten-foot screen) or not: phones and tablets get the touch interface.
+ *  No touchscreen counts as a TV too: cheap Android boxes often declare neither TV mode nor
+ *  leanback, and they are driven with a remote. */
 fun isTv(ctx: Context): Boolean {
     val ui = ctx.getSystemService(Context.UI_MODE_SERVICE) as? UiModeManager
+    val pm = ctx.packageManager
     return ui?.currentModeType == Configuration.UI_MODE_TYPE_TELEVISION ||
-        ctx.packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
+        pm.hasSystemFeature(PackageManager.FEATURE_LEANBACK) ||
+        !pm.hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN)
 }
 
 /** A choice to tap: filled with the accent when on. 40dp tall at least, for a thumb. */
