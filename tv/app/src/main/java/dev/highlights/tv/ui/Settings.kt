@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.material.icons.Icons
@@ -100,6 +102,9 @@ private val DEFAULT_LEAGUES = listOf(
     League("uel", "Europa League", "football", "#F26B1D"),
     League("uecl", "Conference League", "football", "#16A34A"),
     League("unl", "Nations League", "football", "#1E3A8A"),
+    League("top14", "Top 14", "rugby", "#0B3D91"),
+    League("sixnations", "Six Nations", "rugby", "#0E4C92"),
+    League("nationschamp", "Nations Championship", "rugby", "#7A1E3A"),
 )
 private val DEFAULT_LANGUAGES = listOf(
     "en" to "English", "fr" to "Français", "es" to "Español", "de" to "Deutsch", "it" to "Italiano",
@@ -121,37 +126,55 @@ private fun languagesOf(state: UiState) = state.feed?.languages?.toList() ?: DEF
 
 // ---------- Pickers, shared by the first-run steps and Settings ----------
 
-/** Rows on the home screen follow the order of selection, so the badge shows that number. */
+/** The sports in the order the pickers list them; a sport not listed here comes after. */
+private val SPORT_ORDER = listOf("football", "basketball", "rugby")
+
+@Composable
+fun sportName(sport: String): String = when (sport) {
+    "football" -> stringResource(R.string.sport_football)
+    "basketball" -> stringResource(R.string.sport_basketball)
+    "rugby" -> stringResource(R.string.sport_rugby)
+    else -> sport.replaceFirstChar { it.uppercase() }
+}
+
+/**
+ * The leagues grouped by sport, under a small heading each. Rows on the home screen follow the
+ * order of selection, so the badge shows that number.
+ */
 @Composable
 private fun LeaguePicker(leagues: List<League>, selected: List<String>, first: FocusRequester?,
                          height: Dp = 68.dp, below: FocusRequester? = null, compact: Boolean = false,
                          tileWidth: Dp? = null, onToggle: (String) -> Unit) {
-    // Low tiles, emoji beside the name: all the leagues and the buttons fit on one TV screen.
-    // Past five rows of three (16 leagues), the first run lays them out four by four.
-    val cols = if (compact && leagues.size > 15) 4 else 3
-    val narrow = cols == 4
-    Column(verticalArrangement = Arrangement.spacedBy(if (height < 56.dp) 8.dp else if (height < 68.dp) 10.dp else 12.dp)) {
-        leagues.chunked(cols).forEachIndexed { row, chunk ->
-            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                chunk.forEachIndexed { i, lg ->
-                    val index = selected.indexOf(lg.key)
-                    OptionTile(
-                        selected = index >= 0,
-                        onClick = { onToggle(lg.key) },
-                        modifier = (if (row == 0 && i == 0 && first != null) Modifier.focusRequester(first) else Modifier)
-                            // Nothing under this tile (last row, or the short row above it): Down goes to the buttons.
-                            .then(if (below != null && row * cols + i + cols >= leagues.size)
-                                Modifier.focusProperties { down = below } else Modifier),
-                        width = tileWidth ?: if (narrow) 196.dp else 240.dp,
-                        height = height,
-                        tint = parseColor(lg.color),
-                        badge = (index + 1).toString(),
-                    ) {
-                        Row(Modifier.padding(end = if (narrow) 22.dp else 30.dp), verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(if (narrow) 8.dp else 10.dp)) {
-                            Text(leagueEmoji(lg), fontSize = if (narrow || tileWidth != null) 14.sp else 16.sp)
-                            Text(lg.name.uppercase(), fontFamily = Condensed, fontSize = if (narrow || tileWidth != null) 16.sp else 20.sp,
-                                color = Color.White, maxLines = 1)
+    // The first run lays the leagues out four abreast, Settings three (it has a menu beside).
+    val cols = if (compact) 4 else 3
+    val narrow = compact || tileWidth != null
+    val groups = leagues.groupBy { it.sport }.toList()
+        .sortedBy { (sport, _) -> SPORT_ORDER.indexOf(sport).let { if (it < 0) SPORT_ORDER.size else it } }
+    val gap = if (height < 56.dp) 8.dp else 12.dp
+    Column(verticalArrangement = Arrangement.spacedBy(gap)) {
+        groups.forEachIndexed { g, (sport, inSport) ->
+            Text("${sportEmoji(sport)}  ${sportName(sport).uppercase()}", fontFamily = Condensed, fontSize = 15.sp,
+                color = Muted, letterSpacing = 0.8.sp, modifier = Modifier.padding(top = if (g == 0) 0.dp else 6.dp))
+            val rows = inSport.chunked(cols)
+            rows.forEachIndexed { row, chunk ->
+                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    chunk.forEachIndexed { i, lg ->
+                        val index = selected.indexOf(lg.key)
+                        val lastRow = g == groups.lastIndex && row * cols + i + cols >= inSport.size
+                        OptionTile(
+                            selected = index >= 0,
+                            onClick = { onToggle(lg.key) },
+                            modifier = (if (g == 0 && row == 0 && i == 0 && first != null) Modifier.focusRequester(first) else Modifier)
+                                // Nothing under this tile: Down goes to the buttons.
+                                .then(if (below != null && lastRow) Modifier.focusProperties { down = below } else Modifier),
+                            width = tileWidth ?: if (compact) 196.dp else 240.dp,
+                            height = height,
+                            tint = parseColor(lg.color),
+                            badge = (index + 1).toString(),
+                        ) {
+                            Text(lg.name.uppercase(), fontFamily = Condensed, fontSize = if (narrow) 16.sp else 20.sp,
+                                color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.padding(end = if (narrow) 22.dp else 30.dp))
                         }
                     }
                 }
@@ -347,14 +370,16 @@ fun OnboardingScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone:
         Text(stringResource(STEPS[step].title).uppercase(), fontFamily = Condensed, fontSize = if (step == 0) 32.sp else 38.sp, color = Color.White)
         Text(stringResource(STEPS[step].hint), color = Muted, fontSize = 16.sp)
         Spacer(Modifier.height(if (step == 0) 4.dp else 16.dp))
-        when (step) {
-            0 -> LeaguePicker(leaguesOf(state), p.leagues, first, height = 46.dp, below = next, compact = true) { key ->
-                update { it.copy(leagues = if (key in it.leagues) it.leagues - key else it.leagues + key) }
+        // Scrolls when the leagues outgrow the screen: the focused tile is brought into view.
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
+            when (step) {
+                0 -> LeaguePicker(leaguesOf(state), p.leagues, first, height = 46.dp, below = next, compact = true) { key ->
+                    update { it.copy(leagues = if (key in it.leagues) it.leagues - key else it.leagues + key) }
+                }
+                1 -> FormatPicker(p.format, first, below = next) { f -> update { it.copy(format = f) } }
+                else -> LanguagePicker(languagesOf(state), p.language, first, below = next) { l -> update { it.copy(language = l) } }
             }
-            1 -> FormatPicker(p.format, first, below = next) { f -> update { it.copy(format = f) } }
-            else -> LanguagePicker(languagesOf(state), p.language, first, below = next) { l -> update { it.copy(language = l) } }
         }
-        Spacer(Modifier.weight(1f))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Button(onClick = { if (step > 0) step-- else intro = true }, colors = buttonColors()) { Text(stringResource(R.string.back)) }
             val last = step == STEPS.lastIndex

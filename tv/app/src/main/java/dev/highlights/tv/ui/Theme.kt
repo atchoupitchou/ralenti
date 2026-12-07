@@ -111,7 +111,7 @@ fun parseColor(hex: String): Color = runCatching {
 /** League colours like Ligue 1's navy vanish on black: lift the dark ones. */
 fun vivid(c: Color): Color = if (c.luminance() < 0.12f) lerp(c, Color.White, 0.3f) else c
 
-fun sportEmoji(sport: String?) = if (sport == "basketball") "🏀" else "⚽"
+fun sportEmoji(sport: String?) = when (sport) { "basketball" -> "🏀"; "rugby" -> "🏉"; else -> "⚽" }
 
 /** A trophy for the European cups, else the sport's ball. */
 fun leagueEmoji(lg: dev.highlights.tv.data.League) =

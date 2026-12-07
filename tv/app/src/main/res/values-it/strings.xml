@@ -202,4 +202,7 @@
     <string name="tab_player">Riproduzione</string>
     <string name="tab_vpn">VPN</string>
     <string name="tab_about">Info</string>
+    <string name="sport_football">Calcio</string>
+    <string name="sport_basketball">Basket</string>
+    <string name="sport_rugby">Rugby</string>
 </resources>
