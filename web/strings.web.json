@@ -1,8 +1,9 @@
 {
   "en": {
     "web_country": "Country",
-    "web_country_h": "Where you watch from. Versions blocked there are marked and come last.",
+    "web_country_h": "Where you watch from, found from your connection. Versions blocked there are marked and come last. With a Smart DNS, pick the country it gives you.",
     "web_country_unknown": "Don't know",
+    "web_country_auto": "Automatic",
     "web_open_youtube": "Open on YouTube",
     "web_no_embed": "This channel only allows its videos on YouTube.",
     "web_none_here": "No version plays here.",
@@ -15,8 +16,9 @@
   },
   "fr": {
     "web_country": "Pays",
-    "web_country_h": "D’où tu regardes. Les versions bloquées dans ce pays sont signalées et passent en dernier.",
+    "web_country_h": "D’où tu regardes, d’après ta connexion. Les versions bloquées dans ce pays sont signalées et passent en dernier. Avec un Smart DNS, choisis le pays qu’il te donne.",
     "web_country_unknown": "Je ne sais pas",
+    "web_country_auto": "Automatique",
     "web_open_youtube": "Ouvrir sur YouTube",
     "web_no_embed": "Cette chaîne n’autorise ses vidéos que sur YouTube.",
     "web_none_here": "Aucune version ne passe ici.",
@@ -29,8 +31,9 @@
   },
   "de": {
     "web_country": "Land",
-    "web_country_h": "Von wo du schaust. Dort gesperrte Versionen werden markiert und kommen zuletzt.",
+    "web_country_h": "Von wo du schaust, laut deiner Verbindung. Dort gesperrte Versionen werden markiert und kommen zuletzt. Mit Smart DNS wähle das Land, das es dir gibt.",
     "web_country_unknown": "Weiß nicht",
+    "web_country_auto": "Automatisch",
     "web_open_youtube": "Auf YouTube öffnen",
     "web_no_embed": "Dieser Kanal erlaubt seine Videos nur auf YouTube.",
     "web_none_here": "Hier läuft keine Version.",
@@ -43,8 +46,9 @@
   },
   "es": {
     "web_country": "País",
-    "web_country_h": "Desde dónde ves. Las versiones bloqueadas allí se marcan y van al final.",
+    "web_country_h": "Desde dónde ves, según tu conexión. Las versiones bloqueadas allí se marcan y van al final. Con un Smart DNS, elige el país que te da.",
     "web_country_unknown": "No lo sé",
+    "web_country_auto": "Automático",
     "web_open_youtube": "Abrir en YouTube",
     "web_no_embed": "Este canal solo permite sus vídeos en YouTube.",
     "web_none_here": "Ninguna versión se puede ver aquí.",
@@ -57,8 +61,9 @@
   },
   "it": {
     "web_country": "Paese",
-    "web_country_h": "Da dove guardi. Le versioni bloccate lì sono segnalate e vanno in fondo.",
+    "web_country_h": "Da dove guardi, secondo la tua connessione. Le versioni bloccate lì sono segnalate e vanno in fondo. Con uno Smart DNS, scegli il paese che ti dà.",
     "web_country_unknown": "Non lo so",
+    "web_country_auto": "Automatico",
     "web_open_youtube": "Apri su YouTube",
     "web_no_embed": "Questo canale consente i suoi video solo su YouTube.",
     "web_none_here": "Nessuna versione si vede qui.",

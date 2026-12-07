@@ -62,15 +62,38 @@
     return "en";
   }
   var prefs = (function () {
+    // countryChoice: "auto" (geo.ralenti.app, else the browser's locale), "" (unknown) or a code.
     var d = { onboarded: false, leagues: DEFAULT_LEAGUES.slice(), format: "extended", language: defaultLanguage(),
-      country: localeCountry(), failed: [] };
+      countryChoice: "auto", geo: null, failed: [] };
     try {
       var saved = JSON.parse(localStorage.getItem(STORE) || "{}");
       for (var k in d) if (saved[k] !== undefined) d[k] = saved[k];
     } catch (e) { /* private mode: defaults */ }
     return d;
   })();
-  function save() { try { localStorage.setItem(STORE, JSON.stringify(prefs)); } catch (e) { /* ignore */ } }
+  function updateCountry() {
+    prefs.country = prefs.countryChoice === "auto" ? (prefs.geo || localeCountry()) : (prefs.countryChoice || null);
+  }
+  updateCountry();
+  function save() {
+    updateCountry();
+    var keep = {};
+    for (var k in prefs) if (k !== "country") keep[k] = prefs[k];
+    try { localStorage.setItem(STORE, JSON.stringify(keep)); } catch (e) { /* ignore */ }
+  }
+
+  /** Where Cloudflare places this connection, a VPN's exit included. Kept for the next visit. */
+  var GEO_URL = "https://geo.ralenti.app/";
+  function loadGeo() {
+    if (!window.fetch) return;
+    fetch(GEO_URL, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (g) {
+      var cc = g && typeof g.country === "string" && /^[A-Z]{2}$/.test(g.country) ? g.country : null;
+      if (!cc || cc === prefs.geo) return;
+      var before = prefs.country;
+      prefs.geo = cc; save();
+      if (prefs.country !== before) render();
+    }).catch(function () { /* offline or blocked: keep the last one */ });
+  }
 
   /**
    * Videos the embedded player refused here (embedding off, country), as [id, when]: tried last
@@ -588,9 +611,13 @@
     Object.keys(feed.sources || {}).forEach(function (k) { var c = feed.sources[k].country; if (c && c.length === 2 && countries.indexOf(c) < 0) countries.push(c); });
     if (prefs.country && countries.indexOf(prefs.country) < 0) countries.push(prefs.country);
     countries.sort(function (a, b) { return countryName(a).localeCompare(countryName(b), UI); });
-    var sel = el("select", { class: "focusable", "data-key": "country", onchange: function (e) { prefs.country = e.target.value || null; save(); render(); } },
-      el("option", { value: "" }, t("web_country_unknown")),
-      countries.map(function (c) { return el("option", { value: c, selected: c === prefs.country }, flag(c) + " " + countryName(c)); }));
+    var detected = prefs.geo || localeCountry();
+    var choice = prefs.countryChoice;
+    var sel = el("select", { class: "focusable", "data-key": "country", onchange: function (e) { prefs.countryChoice = e.target.value; save(); render(); } },
+      el("option", { value: "auto", selected: choice === "auto" },
+        t("web_country_auto") + (detected ? " · " + flag(detected) + " " + countryName(detected) : "")),
+      el("option", { value: "", selected: choice === "" }, t("web_country_unknown")),
+      countries.map(function (c) { return el("option", { value: c, selected: c === choice }, flag(c) + " " + countryName(c)); }));
     page.appendChild(el("div", { class: "section" }, el("h2", null, t("web_country")), el("p", null, t("web_country_h")), sel));
     page.appendChild(footer());
     return page;
@@ -710,9 +737,9 @@
   try { var cached = sessionStorage.getItem(STORE + ".feed"); if (cached) setFeed(JSON.parse(cached)); } catch (e) { /* ignore */ }
   var first = route();
   if (first) { first.key = location.hash || "#/"; view = first; render(); if (TV) focusFirst(); }
-  loadFeed();
+  loadFeed(); loadGeo();
   // Fresh highlights when coming back to the tab, at most every five minutes.
   document.addEventListener("visibilitychange", function () {
-    if (!document.hidden && Date.now() - lastLoad > 5 * 60 * 1000) loadFeed();
+    if (!document.hidden && Date.now() - lastLoad > 5 * 60 * 1000) { loadFeed(); loadGeo(); }
   });
 })();

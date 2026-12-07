@@ -1,0 +1,8 @@
+name = "ralenti-geo"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+
+# Its own address on our domain; Cloudflare creates the DNS record.
+routes = [{ pattern = "geo.ralenti.app", custom_domain = true }]
