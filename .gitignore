@@ -12,3 +12,6 @@ docs/NAMING.md
 docs/PUBLICATION.md
 docs/EMBED_TEST.md
 docs/vpn-comparatif.html
+
+# Claude Code worktrees (the web version lives in one).
+.claude/worktrees/
