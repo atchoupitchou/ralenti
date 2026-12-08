@@ -76,11 +76,12 @@ def fetch(db: sqlite3.Connection, token: str, now: int | None = None) -> int:
     """Refresh fd_matches for each league, at most once an hour. Returns the games stored."""
     now = now or int(time.time())
     db.executescript(SCHEMA)
-    last = db.execute("SELECT v FROM meta WHERE k='fd_fetched'").fetchone()
-    if last and now - int(last[0]) < FETCH_EVERY:
-        return 0
     stored = 0
     for league, code in COMPETITIONS.items():
+        # Per league, so a league just added is fetched on the next run.
+        last = db.execute("SELECT v FROM meta WHERE k=?", (f"fd_fetched:{league}",)).fetchone()
+        if last and now - int(last[0]) < FETCH_EVERY:
+            continue
         req = urllib.request.Request(f"{API}/competitions/{code}/matches",
                                      headers={"X-Auth-Token": token, "User-Agent": "ralenti-crawler"})
         with urllib.request.urlopen(req, timeout=30) as r:
@@ -99,8 +100,8 @@ def fetch(db: sqlite3.Connection, token: str, now: int | None = None) -> int:
                  away.get("id"), away.get("shortName") or away.get("name"), ak,
                  full.get("home"), full.get("away"), now))
             stored += 1
-    db.execute("INSERT OR REPLACE INTO meta VALUES ('fd_fetched', ?)", (str(now),))
-    db.commit()
+        db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (f"fd_fetched:{league}", str(now)))
+        db.commit()
     return stored
 
 
