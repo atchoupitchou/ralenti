@@ -1,6 +1,6 @@
 # Ce que Ralenti couvre aujourd'hui
 
-*État au 8 décembre 2026, appli 0.6.0. À tenir à jour à chaque ajout ou retrait.*
+*État au 8 décembre 2026, appli 0.7.0. À tenir à jour à chaque ajout ou retrait.*
 
 ## En une phrase
 
@@ -10,10 +10,10 @@ visible dans ton pays. Gratuit, sans pub, sans compte.
 
 ## Langues
 
-- **Interface (appli Android, appli web, site) : 8.** Français, anglais, allemand, espagnol,
-  italien, portugais (du Portugal), thaï, vietnamien. Chaque texte existe dans les huit.
-  Les traductions thaïes et vietnamiennes n'ont pas été relues par une personne de langue
-  maternelle.
+- **Interface (appli Android, appli web, site) : 9.** Français, anglais, allemand, espagnol,
+  italien, portugais du Portugal, portugais du Brésil (0.7.0), thaï, vietnamien. Chaque texte
+  existe dans les neuf. Les traductions thaïes, vietnamiennes et brésiliennes n'ont pas été
+  relues par une personne de langue maternelle.
 - **Commentaire des vidéos : 11.** Les huit ci-dessus, plus néerlandais, turc et arabe.
 - **Pages de matchs** (`ralenti.app/match/<ligue>/…`, 8 compétitions) : en français seulement, et elles répondent à la
   question « où voir ce match depuis la France ».
@@ -36,7 +36,7 @@ Samsung et LG, Roku, Apple TV.
 Les fichiers APK sont servis par `dl.ralenti.app`. Le flux (`feed.json`) est reconstruit toutes
 les 15 minutes par GitHub Actions et servi par GitHub Pages derrière Cloudflare.
 
-## Sports et compétitions : 3 sports, 22 compétitions, 63 chaînes
+## Sports et compétitions : 3 sports, 28 compétitions, 68 chaînes
 
 Mesuré dans le flux en ligne le 8 décembre 2026 (le flux garde 10 jours de matchs).
 
@@ -64,6 +64,12 @@ Mesuré dans le flux en ligne le 8 décembre 2026 (le flux garde 10 jours de mat
 | Top 14 (`top14`) | Rugby | 7 | 1 | fr |
 | Six Nations (`sixnations`) | Rugby | 0 | 0 | — |
 | Nations Championship (`nationschamp`) | Rugby | 4 | 2 | en, it |
+| Liga MX (`ligamx`) | Football | 1 (correctif en attente) | 1 | es |
+| MLS (`mls`) | Football | 9 | 1 | en |
+| Liga Profesional, Argentine (`lpf`) | Football | 8 | 2 | es |
+| Brasileirão (`brasileirao`) | Football | 8 | 1 (ge tv pas encore remonté) | pt |
+| Champions Cup (`championscup`) | Rugby | 0 (2e journée les 11-13 décembre) | 1 | en, fr |
+| Challenge Cup (`challengecup`) | Rugby | 0 | 1 | en, fr |
 
 - Les coupes (Ligue des champions, Ligue Europa, Ligue Conférence, Ligue des nations, ASEAN Cup)
   sont reconnues au nom de la compétition dans le titre, quelle que soit la chaîne.
@@ -71,6 +77,10 @@ Mesuré dans le flux en ligne le 8 décembre 2026 (le flux garde 10 jours de mat
   que si le titre nomme la compétition (leurs clubs portent les noms de clubs de foot).
 - L'ASEAN Cup a lieu tous les deux ans (2026 : du 24 juillet au 26 août) ; vide entre deux éditions.
 - Le Six Nations se joue en février et mars.
+- Ajoutés le 8 décembre 2026 (0.7.0) : Liga MX, MLS, Liga Profesional, Brasileirão, Champions Cup
+  et Challenge Cup. Les quatre championnats d'Amérique s'arrêtent de mi-décembre à fin janvier.
+  La Champions Cup et la Challenge Cup ont une seule chaîne : la version française n'est visible
+  qu'en France, la version anglaise est bloquée en France.
 - Les manches (journée, tour, série de playoffs NBA) viennent de football-data.org pour 8
   compétitions ; les dates de la NBA 2026-27 sont estimées et à vérifier au printemps.
 
@@ -78,15 +88,15 @@ Mesuré dans le flux en ligne le 8 décembre 2026 (le flux garde 10 jours de mat
 
 | Langue | Chaînes |
 |---|---|
-| English (`en`) | 31 : NBA (officielle), Premier League (officielle), Sky Sports Football, Sky Sports Premier League, NBC Sports, CBS Sports Golazo, beIN SPORTS USA, ESPN FC, DAZN Football, Bundesliga (officielle), Stan Sport, beIN SPORTS Australia, EuroLeague (officielle), SKWEEK, Six Nations Rugby (officielle), Nations Championship (officielle), Arsenal, Brentford FC, Brighton & Hove Albion, Chelsea FC, Coventry City, Everton, Fulham, Hull City, Liverpool FC, Man City, Manchester United, Newcastle United, Nottingham Forest, Sunderland AFC, Tottenham Hotspur |
+| English (`en`) | 32 : NBA (officielle), MLS (officielle), Premier League (officielle), Sky Sports Football, Sky Sports Premier League, NBC Sports, CBS Sports Golazo, beIN SPORTS USA, ESPN FC, DAZN Football, Bundesliga (officielle), Stan Sport, beIN SPORTS Australia, EuroLeague (officielle), SKWEEK, Six Nations Rugby (officielle), Nations Championship (officielle), Arsenal, Brentford FC, Brighton & Hove Albion, Chelsea FC, Coventry City, Everton, Fulham, Hull City, Liverpool FC, Man City, Manchester United, Newcastle United, Nottingham Forest, Sunderland AFC, Tottenham Hotspur |
 | Français (`fr`) | 8 : beIN SPORTS France, DAZN France, CANAL+ Sport, Prime Video Sport France, NBA Extra - beIN SPORTS France, CANAL+ Sport Afrique, Ligue 1 McDonald's (officielle), TOP 14 (officielle) |
-| Português (`pt`) | 5 : SPORT TV, Sporting CP, SL Benfica, CazéTV, NBA Brasil (officielle) |
+| Português (`pt`) | 6 : SPORT TV, Sporting CP, SL Benfica, CazéTV, NBA Brasil (officielle), ge tv |
 | ไทย (`th`) | 4 : Monomax Sports, TrueVisions, AIS PLAY, Thai League (officielle) |
-| Español (`es`) | 3 : LaLiga (officielle), DAZN España, ESPN Fans (LatAm) |
+| Español (`es`) | 5 : LaLiga (officielle), DAZN España, ESPN Fans (LatAm), Liga MX (officielle), Liga Profesional (officielle) |
 | Deutsch (`de`) | 3 : Sky Sport DE, Sportschau, DAZN Deutschland |
 | Tiếng Việt (`vi`) | 3 : FPT Bóng Đá, FPT Bóng Đá Việt, V.League (officielle) |
 | Türkçe (`tr`) | 2 : beIN SPORTS Türkiye, S Sport |
-| détectée par vidéo (`multi`) | 1 : Serie A (officielle) |
+| détectée par vidéo (`multi`) | 2 : Serie A (officielle), EPCR (officielle, Champions Cup et Challenge Cup) |
 | Italiano (`it`) | 1 : Sky Sport Italia |
 | Nederlands (`nl`) | 1 : ESPN NL |
 | العربية (`ar`) | 1 : Thmanyah Sports |
@@ -103,8 +113,10 @@ Pas encore défini noir sur blanc. Ce que l'appli suppose aujourd'hui :
   chaîne, surtout sur la télé, avec la télécommande ;
 - capable d'installer une appli hors store sur Android TV (Downloader), ou d'ouvrir une adresse
   dans le navigateur de sa TV ;
-- en France d'abord (pages de matchs), puis dans les pays des 8 langues ; la Thaïlande et le
-  Vietnam ont été ouverts le 8 décembre 2026 ;
+- en France d'abord (pages de matchs), puis dans les pays des 9 langues ; la Thaïlande et le
+  Vietnam ont été ouverts le 8 décembre 2026, le Mexique, l'Argentine, le Brésil et les
+  États-Unis le même jour (0.7.0, ligues proposées selon le pays de l'appareil ou de la
+  connexion) ;
 - éventuellement derrière un VPN pour les vidéos bloquées dans son pays (l'appli montre l'état du
   VPN et le pays, et propose de changer de pays plutôt que d'acheter un VPN).
 
