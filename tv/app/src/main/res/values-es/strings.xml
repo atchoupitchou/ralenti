@@ -230,4 +230,6 @@
     <string name="vpn_state_on">VPN activo</string>
     <string name="vpn_state_off">Sin VPN</string>
     <string name="vpn_change_country">Cambiar de país en el VPN</string>
+    <string name="older_days">Días anteriores</string>
+    <string name="older_rounds">Jornadas anteriores</string>
 </resources>

@@ -30,6 +30,7 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -111,6 +112,14 @@ fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, o
             // All leagues: by day. One league: by matchday (cup round, NBA week or series).
             .groupBy { if (leagueKey == null) "day-" + dayKey(it.first.date) else groupKey(it.first) }.toList()
     }
+    // A week of the feed, or a league's latest round, then more on demand.
+    var chunks by rememberSaveable(leagueKey, fmt) { mutableIntStateOf(1) }
+    val newest = days.firstOrNull()?.second?.first()?.first?.date
+    val shown = when {
+        newest == null -> days
+        leagueKey == null -> days.filter { (_, g) -> g.first().first.date >= newest - chunks * 7 * 86400L }
+        else -> days.take(chunks)
+    }
     val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
     // Below the status bar, so the pinned filters never slide under it.
@@ -184,7 +193,7 @@ fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, o
                     modifier = Modifier.padding(24.dp))
             }
         }
-        days.forEach { (day, games) ->
+        shown.forEach { (day, games) ->
             item(key = day) {
                 val first = games.first().first
                 Text((if (leagueKey == null) ctx.dayLabel(first.date) else ctx.roundLabel(first, leagues[first.league])).uppercase(), fontFamily = Condensed, fontWeight = FontWeight.ExtraBold,
@@ -193,6 +202,11 @@ fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, o
             }
             items(games, key = { it.first.id }) { (m, v) ->
                 GameRow(m, v, leagues[m.league], state, showLeague = leagueKey == null) { onOpen(m) }
+            }
+        }
+        if (shown.size < days.size) item(key = "older") {
+            Box(Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) {
+                PButton(stringResource(if (leagueKey == null) R.string.older_days else R.string.older_rounds), { chunks++ })
             }
         }
     }

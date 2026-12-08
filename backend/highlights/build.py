@@ -196,7 +196,7 @@ def build_feed(db: sqlite3.Connection, now: int | None = None) -> dict:
         for v in m["videos"]:
             v.pop("views", None)
     matches.sort(key=lambda m: m["date"], reverse=True)
-    used = {v["src"] for m in all_matches for v in m["videos"]}
+    used = {v["src"] for m in matches for v in m["videos"]}
     return {
         "version": FEED_VERSION,
         "generated": now,

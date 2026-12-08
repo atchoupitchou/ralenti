@@ -29,6 +29,17 @@ fun groupKey(m: Match): String {
     }
 }
 
+/**
+ * A league's games (newest first) of its latest round only: the home screen's row. Games without
+ * a round that came out since that round began stay with it (football-data.org misses a few).
+ */
+fun <T> latestRound(items: List<Pair<Match, T>>): List<Pair<Match, T>> {
+    val first = items.firstOrNull() ?: return items
+    val key = groupKey(first.first)
+    val since = items.filter { groupKey(it.first) == key }.minOf { it.first.date }
+    return items.filter { it.first.date >= since }
+}
+
 /** Start of the Tuesday-to-Monday week holding this time, local midnight, in epoch seconds. */
 fun weekStart(epochSec: Long): Long {
     val c = Calendar.getInstance().apply {

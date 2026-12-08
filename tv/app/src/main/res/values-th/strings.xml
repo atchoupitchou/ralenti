@@ -222,4 +222,6 @@
     <string name="vpn_state_on">เปิด VPN</string>
     <string name="vpn_state_off">ไม่มี VPN</string>
     <string name="vpn_change_country">เปลี่ยนประเทศใน VPN</string>
+    <string name="older_days">วันก่อนหน้า</string>
+    <string name="older_rounds">นัดก่อนหน้า</string>
 </resources>
