@@ -15,3 +15,6 @@ docs/vpn-comparatif.html
 
 # Claude Code worktrees (the web version lives in one).
 .claude/worktrees/
+
+# The scope agent's private links and notes.
+perimetre/PRIVE.md

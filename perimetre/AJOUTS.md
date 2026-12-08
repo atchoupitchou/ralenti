@@ -1,0 +1,93 @@
+# Ce que touche chaque type d'ajout
+
+Pour chiffrer une proposition avant de la lancer, et pour la passer aux autres agents sans rien
+oublier. « Android » = agent de `main` (crawler, appli Android, site, releases) ; « web » = agent
+de la branche `web`. Les versions suivent la règle du `CLAUDE.md` : le 2e chiffre pour ce que
+l'utilisateur voit, le 3e pour les corrections.
+
+## Une compétition
+
+Exemple suivi : Thai League 1, V.League 1, ASEAN Cup (8 décembre 2026, une demi-journée).
+
+**Étude (périmètre)**
+1. Chercher les chaînes : API YouTube `search` (pays, langue, depuis un mois), puis pour chaque
+   candidate ses 50 dernières vidéos : part de résumés, durée médiane, pays autorisés
+   (`regionRestriction`), intégrables (`status.embeddable`), délai de publication.
+2. Officielle ou non ; doublons entre chaînes d'un même groupe.
+3. Volume : matchs par semaine, part couverte, saison (dates de début et de fin, trêves).
+4. Quota : environ 100 unités par jour et par chaîne ajoutée, sur 10 000.
+
+**Travail (Android)**
+1. `backend/highlights/catalog.py` : la ligue (`LEAGUES` : clé, nom, sport, couleur), les
+   chaînes (`SOURCES`, `SHORT_NAMES`).
+2. `backend/highlights/teams.py` : les clubs de la saison, avec toutes les graphies vues dans les
+   titres (y compris dans d'autres écritures : thaï, arabe…).
+3. `backend/highlights/classify.py` : mots-clés de la ligue (`LEAGUE_KEYWORDS`, ou `CUPS` pour une
+   coupe), rejets (divisions inférieures, coupes nationales, jeunes, femmes, autres sports),
+   `KEYWORD_ONLY` si ses clubs portent des noms de clubs d'autres sports.
+4. `backend/highlights/rounds.py` : nombre de clubs (`SIZES`), début de saison si ce n'est pas
+   le 1er août ; `matches.py` si football-data.org la couvre (manches, pages de matchs).
+5. Tests sur de vrais titres (`backend/tests/test_classify.py`), crawl local sur une copie de la
+   base de production, vérifier le nombre de clubs trouvés.
+6. Appli : code court du rail TV (`ui/Home.kt`, `leagueCode`), liste hors ligne
+   (`ui/Settings.kt`), ligues présélectionnées si elle devient la ligue d'une langue
+   (`data/Prefs.kt`, `defaultLeagues`).
+7. Site : rien (la liste des compétitions vient du catalogue) ; README si les totaux changent.
+8. Release si l'appli change ; sinon le flux suffit (en ligne au passage suivant, 15 min).
+
+**Travail (web)** : présélection par langue si besoin ; le reste (nom, couleur, clubs) vient du
+flux.
+
+## Une langue de commentaire
+
+1. Android : `LANGUAGES` dans `catalog.py`, mots d'un résumé dans la langue
+   (`_HIGHLIGHT_RE`, `_EXTENDED_RE`…), et si l'écriture n'est pas latine, `normalize()` doit la
+   garder.
+2. Appli : `deviceLanguage()` et `defaultLeagues()` (`data/Prefs.kt`), nom et drapeau
+   (`ui/Settings.kt`).
+3. Web : même chose côté web (`FEED_LANGS`, drapeaux).
+4. Pages de matchs : nom de la langue en français (`docs/site/matches.py`, `LANG`).
+
+## Une langue d'interface
+
+Exemple suivi : thaï et vietnamien (0.6.0).
+
+1. Appli Android : `res/values-xx/strings.xml` avec toutes les clés de `values/`, `xx` dans
+   `resourceConfigurations` (`tv/app/build.gradle.kts`, sinon Android ignore les textes) et dans
+   `res/xml/locales_config.xml`.
+2. Polices : Barlow et Big Shoulders couvrent le latin et le vietnamien, pas le thaï ni l'arabe ;
+   vérifier le rendu (police système de repli, hauteur de ligne).
+3. Appli web : ses propres textes, plus ceux qu'elle reprend de l'Android.
+4. Site : un bloc de textes dans `docs/site/build.py` (`LANGS`, `T`, `LANG_HINT`), puis
+   `python3 docs/site/build.py`. Vider le cache Cloudflare de la nouvelle page.
+5. Règle du `CLAUDE.md` (« every string exists in all N »), README.
+6. Relecture par une personne de langue maternelle, avant toute communication dans le pays.
+
+## Une chaîne seule
+
+1. Étude : comme pour une compétition, points 1 et 2.
+2. Android : une ligne `Source(...)` ; si sa description commence par une pub, la marquer
+   `check_description=False` ; graphies des clubs qui manquent.
+3. Vérifier dans un crawl local que ses vidéos arrivent dans les bons matchs.
+
+## Une plateforme (TV, magasin d'applis…)
+
+1. Étude : part de marché dans les pays visés, ce que le navigateur ou le système sait lire
+   (lecteur YouTube intégré, télécommande), règles du magasin (contenu YouTube, mises à jour
+   hors magasin).
+2. Selon le cas : appli web (agent web), APK (agent Android), ou nouvelle cible.
+3. Site : une puce d'appareil et ses étapes d'installation (`docs/site/build.py`, 8 langues).
+
+## Un pays ou un marché
+
+1. Langue d'interface et de commentaire (voir plus haut).
+2. Compétitions locales, chaînes locales, et ce qui passe dans ce pays parmi les chaînes déjà
+   suivies (pays autorisés des vidéos du flux).
+3. Ligues présélectionnées pour la langue.
+4. Comment les utilisateurs de ce pays installent des applis sur leur TV.
+
+## Une façon de trouver des utilisateurs
+
+1. Étude : où sont les gens visés, ce que ça coûte, ce que ça demande à l'appli ou au site (pages
+   de matchs, référencement, liens à partager…).
+2. Rien ne part en public sans l'accord de l'utilisateur.
