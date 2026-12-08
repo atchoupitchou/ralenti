@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "web"
 OUT = ROOT / "docs" / "install" / "tv"
 RES = ROOT / "tv" / "app" / "src" / "main" / "res"
-LANGS = ["en", "fr", "de", "es", "it", "pt", "th", "vi"]
+LANGS = ["en", "fr", "de", "es", "it", "pt", "pt-BR", "th", "vi"]
 
 # The Android texts the web uses.
 KEYS = """
@@ -44,7 +44,7 @@ def android_text(s: str) -> str:
 
 
 def strings(lang: str) -> dict:
-    folder = RES / ("values" if lang == "en" else f"values-{lang}")
+    folder = RES / ("values" if lang == "en" else "values-" + lang.replace("-", "-r"))
     found = {}
     for e in ET.parse(folder / "strings.xml").getroot():
         name = e.get("name")

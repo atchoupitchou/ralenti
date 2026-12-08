@@ -19,6 +19,8 @@
   var DEFAULT_BY_LANG = { fr: ["ligue1", "ucl", "top14"], en: ["epl", "ucl"], de: ["bundesliga", "ucl"],
     es: ["laliga", "ucl"], it: ["seriea", "ucl"], pt: ["ligaportugal", "ucl"], nl: ["eredivisie", "ucl"],
     tr: ["superlig", "ucl"], ar: ["saudi", "ucl"], th: ["thaileague", "epl", "ucl"], vi: ["vleague", "epl", "ucl"] };
+  var DEFAULT_BY_COUNTRY = { MX: ["ligamx", "laliga", "ucl"], AR: ["lpf", "laliga", "ucl"], BR: ["brasileirao", "ucl"],
+    US: ["mls", "epl", "ucl"] };
   var DEFAULT_LEAGUES = (function () {
     var l = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
     for (var i = 0; i < l.length; i++) { var c = String(l[i]).slice(0, 2).toLowerCase(); if (DEFAULT_BY_LANG[c]) return DEFAULT_BY_LANG[c]; }
@@ -35,7 +37,10 @@
   function browserLangs() { return navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]; }
   var UI = (function () {
     var l = browserLangs();
-    for (var i = 0; i < l.length; i++) { var c = String(l[i]).slice(0, 2).toLowerCase(); if (ALL[c]) return c; }
+    for (var i = 0; i < l.length; i++) {
+      if (/^pt-br/i.test(l[i]) && ALL["pt-BR"]) return "pt-BR";
+      var c = String(l[i]).slice(0, 2).toLowerCase(); if (ALL[c]) return c;
+    }
     return "en";
   })();
   document.documentElement.lang = UI;
@@ -98,6 +103,7 @@
       var vpn = g && typeof g.vpn === "boolean" ? g.vpn : null;
       if (!cc || (cc === prefs.geo && vpn === prefs.geoVpn)) return;
       prefs.geo = cc; prefs.geoVpn = vpn; save();
+      countryLeagues();
       render();
     }).catch(function () { /* offline or blocked: keep the last one */ });
   }
@@ -145,6 +151,16 @@
     });
     leaguesByKey = {};
     (f.leagues || []).forEach(function (l) { leaguesByKey[l.key] = l; });
+    countryLeagues();
+  }
+  /** Before the first visit's choices: the leagues of the connection's country, if the feed has them. */
+  function countryLeagues() {
+    if (prefs.onboarded || prefs.leaguesPicked || !prefs.geo || !feed) return;
+    // A Spanish speaker in the United States: Liga MX first, as in the Android app.
+    var list = prefs.geo === "US" && /^es/i.test(String(navigator.language)) ? ["ligamx", "mls"] : DEFAULT_BY_COUNTRY[prefs.geo];
+    var want = (list || []).filter(function (k) { return leaguesByKey[k]; });
+    if (!want.length || want.join() === prefs.leagues.join()) return;
+    prefs.leagues = want; save();
   }
 
   var lastLoad = 0;
@@ -698,6 +714,7 @@
           return button({ class: "chip" + (n >= 0 ? " on" : ""), "data-key": "pick-" + l.key, onclick: function () {
             var i = prefs.leagues.indexOf(l.key);
             if (i >= 0) prefs.leagues.splice(i, 1); else prefs.leagues.push(l.key);
+            prefs.leaguesPicked = true;
             save(); onChange();
           } }, el("span", { class: "n" + (n >= 0 ? "" : " off"), "aria-hidden": "true" },
             n < 0 ? "" : plain ? "✓" : followed().map(function (x) { return x.key; }).indexOf(l.key) + 1), l.name);
