@@ -10,6 +10,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -232,11 +233,12 @@ fun TeamLine(name: String, crest: Dp = 38.dp, size: Int = 32) {
 
 /** Selected = red with a check; focused = white, so the remote's position is always obvious. */
 @Composable
-fun Chip(selected: Boolean, onClick: () -> Unit, label: String, modifier: Modifier = Modifier, check: Boolean = true) {
+fun Chip(selected: Boolean, onClick: () -> Unit, label: String, modifier: Modifier = Modifier, check: Boolean = true,
+         small: Boolean = false) {
     androidx.tv.material3.FilterChip(
         selected = selected,
         onClick = onClick,
-        modifier = modifier,
+        modifier = if (small) modifier.height(36.dp) else modifier,
         colors = androidx.tv.material3.FilterChipDefaults.colors(
             containerColor = Panel,
             contentColor = Color.White,
@@ -247,7 +249,8 @@ fun Chip(selected: Boolean, onClick: () -> Unit, label: String, modifier: Modifi
             focusedSelectedContainerColor = Color.White,
             focusedSelectedContentColor = AccentInk,
         ),
-    ) { Text(if (selected && check) "✓  $label" else label, fontWeight = FontWeight.SemiBold) }
+    ) { Text(if (selected && check) "✓  $label" else label, fontWeight = FontWeight.SemiBold,
+        fontSize = if (small) 14.sp else androidx.compose.ui.unit.TextUnit.Unspecified) }
 }
 
 @Composable

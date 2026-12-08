@@ -120,6 +120,7 @@ private class Shelf(
     val showLeague: Boolean = false,
     val latest: Boolean = false,
     val hidden: Int = 0,          // games of this row "only here" hides
+    val inLeague: Boolean = false,  // a matchday row on a league page: no emoji, the rail names the league
 )
 
 // Screen split about 40 / 30 / 30: banner (tabs + focused game), then two rows of five cards.
@@ -188,8 +189,7 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
             val lg = leagues[leagueKey]
             // One row per matchday (cup round, NBA week or series), newest first.
             picked.groupBy { groupKey(it.first) }.map { (key, items) ->
-                Shelf(key, ctx.roundLabel(items.first().first, lg), lg, byTier(items),
-                    ctx.resources.getQuantityString(R.plurals.games, items.size, items.size),
+                Shelf(key, ctx.roundLabel(items.first().first, lg), lg, byTier(items), inLeague = true,
                     hidden = hiddenGames.count { groupKey(it) == key })
             }
         }
@@ -241,7 +241,7 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
                     TopBar(state, actions, fmt, counts,
                         clubs = clubLeague?.let { lg -> ctx.clubsSummary(lg, prefs.clubs) to { actions.openClubs(lg.key) } }
                     ) { fmt = it }
-                    hero?.let { (m, v) -> HeroInfo(m, v, leagues[m.league], state) }
+                    hero?.let { (m, v) -> HeroInfo(m, v, leagues[m.league], state, inLeague = leagueKey != null) }
                 }
             }
             val noClub = leagueKey?.let { prefs.clubs[it]?.isEmpty() } == true
@@ -390,13 +390,14 @@ private fun TopBar(state: UiState, actions: Actions, fmt: String?, counts: Map<S
         // more: the buttons on the right always stay on screen.
         Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()).padding(vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Chip(fmt == null, { onFormat(null) }, stringResource(R.string.tab_all), top, check = false)
+            // Lengths with nothing to show are left out, and no counts: fewer words in the bar.
+            Chip(fmt == null, { onFormat(null) }, stringResource(R.string.tab_all), top, check = false, small = true)
             for (f in Ranking.FORMATS) {
-                val n = counts[f] ?: 0
+                if ((counts[f] ?: 0) == 0 && fmt != f) continue
                 val label = stringResource(when (f) {
                     "short" -> R.string.tab_short; "extended" -> R.string.tab_extended; else -> R.string.tab_condensed
                 })
-                Chip(fmt == f, { onFormat(f) }, "$label  $n", top, check = false)
+                Chip(fmt == f, { onFormat(f) }, label, top, check = false, small = true)
             }
             Text(
                 when {
@@ -408,7 +409,7 @@ private fun TopBar(state: UiState, actions: Actions, fmt: String?, counts: Map<S
             )
         }
         // In a league: which clubs to show.
-        clubs?.let { (label, open) -> TopButton(Icons.Default.Person, label, open, top) }
+        clubs?.let { (label, open) -> TopButton(Icons.Default.Person, label, open, top, compact = true) }
         // A new version: one press to install it, no Downloader. Red, icon only: the row has no room left.
         if (state.update != null) TopButton(Icons.Default.Refresh, stringResource(R.string.update_short), actions.openUpdate,
             top, compact = true, highlight = true)
@@ -421,7 +422,7 @@ private fun TopBar(state: UiState, actions: Actions, fmt: String?, counts: Map<S
         if (!local) {
             val vpnState = stringResource(if (state.vpnOn) R.string.vpn_state_on else R.string.vpn_state_off)
             TopButton(Icons.Default.Place, state.country?.let { "${flag(it)} $it · $vpnState" } ?: vpnState, actions.openVpnGuide, top,
-                highlight = state.vpnOn)
+                compact = true, highlight = state.vpnOn)
         }
         // Icons only, so the length tabs keep their room; the name shows while the button has focus.
         TopButton(Icons.Default.Star, stringResource(R.string.best_channels), actions.openSources, top, compact = true)
@@ -475,7 +476,7 @@ private fun ShelfRow(shelf: Shelf, leagues: Map<String, League>, state: UiState,
             Text(shelf.title.uppercase(), fontFamily = Condensed, fontSize = 16.sp,
                 color = Color.White, letterSpacing = 0.8.sp)
             if (shelf.latest) Box(Modifier.size(8.dp).background(Accent, CircleShape))
-            else if (shelf.league != null) Text(leagueEmoji(shelf.league), fontSize = 16.sp)
+            else if (shelf.league != null && !shelf.inLeague) Text(leagueEmoji(shelf.league), fontSize = 16.sp)
             shelf.note?.let {
                 Text("  $it", color = Muted, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
@@ -551,14 +552,15 @@ fun Backdrop(v: Video?, league: League?, spoilerFree: Boolean, modifier: Modifie
 
 /** The focused game as a scoreboard, with what OK will play and a reminder of the two buttons. */
 @Composable
-private fun HeroInfo(m: Match, v: Video, league: League?, state: UiState) {
+private fun HeroInfo(m: Match, v: Video, league: League?, state: UiState, inLeague: Boolean) {
     val feed = state.feed!!
     val src = feed.sources[v.src]
     val available = v.availableIn(state.country)
     // Three compact lines: league + OK hint, the fixture on one line, then the version's facts.
     Column(Modifier.padding(start = EDGE, top = 14.dp).width(900.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            league?.let { LeagueChip(it, size = 12) }
+            // In a league, the rail already says which: no badge.
+            if (!inLeague) league?.let { LeagueChip(it, size = 12) }
             Text(LocalContext.current.matchDate(m), color = Muted, fontSize = 14.sp)
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -569,8 +571,11 @@ private fun HeroInfo(m: Match, v: Video, league: League?, state: UiState) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             // Channel, spoken language, length: each said once (the language as a voice icon and a flag).
             val facts = Color(0xFFCCCCCC)
-            Text(src?.short ?: src?.name ?: v.src, color = facts, fontSize = 15.sp, maxLines = 1)
-            Text("·", color = Muted, fontSize = 15.sp)
+            // The league's own channel goes unsaid, as on the cards.
+            if (src?.official != true) {
+                Text(src?.short ?: src?.name ?: v.src, color = facts, fontSize = 15.sp, maxLines = 1)
+                Text("·", color = Muted, fontSize = 15.sp)
+            }
             Icon(VoiceIcon, feed.languages[v.lang] ?: v.lang, tint = facts, modifier = Modifier.size(17.dp))
             Text(LANG_FLAGS[v.lang]?.let { flag(it) } ?: v.lang.uppercase(), fontSize = 16.sp)
             Text("·", color = Muted, fontSize = 15.sp)
@@ -624,7 +629,9 @@ fun MatchCard(m: Match, v: Video, league: League?, state: UiState, showLeague: B
                 fontWeight = FontWeight.SemiBold, fontSize = 13.sp,
                 color = if (focused) Color.White else Color(0xFFDDDDDD))
             val src = state.feed?.sources?.get(v.src)
-            Text("${src?.short ?: src?.name ?: v.src} · ${LocalContext.current.matchDate(m)}",
+            // The league's own channel goes unsaid: the row and the picture already name the league.
+            val channel = if (src?.official == true) null else src?.short ?: src?.name ?: v.src
+            Text(listOfNotNull(channel, LocalContext.current.matchDate(m)).joinToString(" · "),
                 color = Muted, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
