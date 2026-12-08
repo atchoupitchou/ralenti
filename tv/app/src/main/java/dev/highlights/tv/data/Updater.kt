@@ -111,7 +111,11 @@ object Updater {
     }
 
     /** Can we install without first sending the user to the "unknown apps" switch? */
-    fun allowed(ctx: Context): Boolean = ctx.packageManager.canRequestPackageInstalls()
+    fun allowed(ctx: Context): Boolean =
+        if (Build.VERSION.SDK_INT >= 26) ctx.packageManager.canRequestPackageInstalls()
+        // Before Android 8 (Fire OS 6 and older), one switch for every app: "unknown sources".
+        else @Suppress("DEPRECATION") android.provider.Settings.Secure.getInt(
+            ctx.contentResolver, android.provider.Settings.Secure.INSTALL_NON_MARKET_APPS, 0) == 1
 }
 
 /** Android's answer about the install: usually "the user must confirm", so we show its screen. */
