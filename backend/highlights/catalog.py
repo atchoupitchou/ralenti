@@ -149,10 +149,13 @@ SOURCES = [
     # --- Arabic ----------------------------------------------------------
     Source("thmanyah", "Thmanyah Sports", "UCj-2hfXdYPPNcLqcBeW3y8g", "ar", "SA", ("saudi",)),
     # --- The Americas: the leagues' own channels, open everywhere; ge tv (Globo), Brazil only -------
-    Source("ligamx", "LIGA BBVA MX", "UCq8BPLXtFeiSFOvmJrknWGg", "es", "MX", ("ligamx",), True, score_titles=True),
+    # Both descriptions open with boilerplate ("... y Liga BBVA Expansión MX") or the round
+    # ("pasó a Cuartos"): the titles are enough.
+    Source("ligamx", "LIGA BBVA MX", "UCq8BPLXtFeiSFOvmJrknWGg", "es", "MX", ("ligamx",), True, score_titles=True,
+           check_description=False),
     Source("mls", "Major League Soccer", "UCSZbXT5TLLW_i-5W8FZpFsg", "en", "US", ("mls",), True),
     Source("lpf", "Liga Profesional de Fútbol", "UCJmCVoUfCBQb9lcfXIS8nXQ", "es", "AR", ("lpf",), True,
-           score_titles=True),
+           score_titles=True, check_description=False),
     Source("getv", "ge tv", "UCgCKagVhzGnZcuP9bSMgMCg", "pt", "BR", ("brasileirao",)),
     # --- Thai: most videos play in Thailand only (Monomax also in Cambodia, Laos, Myanmar) ----
     Source("monomax", "Monomax Sports", "UCRmaC25gopUxw-EOKbNm5Gg", "th", "TH", ("epl", "ligue1", "eredivisie")),

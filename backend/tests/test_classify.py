@@ -394,3 +394,14 @@ def test_americas(title, src, league, teams):
 ])
 def test_americas_rejects(title, src):
     assert classify(title, S[src], duration=500, published=datetime(2026, 12, 6, tzinfo=timezone.utc)) is None
+
+
+def test_americas_descriptions_ignored():
+    when = datetime(2026, 12, 6, tzinfo=timezone.utc)
+    r = classify("TOLUCA 2-1 CRUZ AZUL SF IDA AP26 | ¡El DIABLO hace pesar el INFIERNO!", S["ligamx"], duration=595,
+                 published=when, description="SIENTE TU LIGA también en YouTube. Suscríbete y no te pierdas detalle "
+                 "de TODO lo que pasa en la #LigaBBVAMX y Liga BBVA Expansión MX")
+    assert r and r.teams == ("TOL", "CAZ")
+    r = classify("ARGENTINOS 1 - 2 INDEPENDIENTE | Resumen del partido | #TorneoMercadoLibre Clausura 2026", S["lpf"],
+                 duration=600, published=when, description="¡El Rojo ganó en La Paternal y pasó a Cuartos de Final!")
+    assert r and r.teams == ("ARG", "IND")

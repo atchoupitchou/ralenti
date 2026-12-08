@@ -50,8 +50,12 @@ def _classified_videos(db: sqlite3.Connection, since: int):
             yield r, c
 
 
+# Leagues whose play-offs bring the same two clubs back within days (Liga MX's two legs, MLS's
+# best of three) keep the short span.
+_SERIES_LEAGUES = {"ligamx", "mls"}
 _FOOTBALL_LEAGUES = {lg["key"] for lg in LEAGUES
-                     if lg["sport"] == "football" and lg["key"] not in CUP_WINDOW_DAYS}
+                     if lg["sport"] == "football" and lg["key"] not in CUP_WINDOW_DAYS
+                     and lg["key"] not in _SERIES_LEAGUES}
 
 
 def group_matches(items) -> list[dict]:
