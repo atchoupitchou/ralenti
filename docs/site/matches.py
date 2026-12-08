@@ -92,15 +92,18 @@ def long_date(d: datetime) -> str:
 
 
 def title_conflict(m: dict) -> str | None:
-    """A video title whose score differs from the match's (either order), or None."""
+    """A video title that gives scores, none of them the match's (either order), or None.
+
+    A title may also quote a score during the game ("LO PERDÍAN 3-0 | Aston Villa 3-3"): it agrees as
+    long as the final score is among those it gives."""
     s = m.get("score")
     if not s:
         return None
     want = sorted([s["home"], s["away"]])
     for v in m["videos"]:
-        for a, b in SCORE_IN_TITLE.findall(v["title"]):
-            if sorted([int(a), int(b)]) != want:
-                return v["title"]
+        found = [sorted([int(a), int(b)]) for a, b in SCORE_IN_TITLE.findall(v["title"])]
+        if found and want not in found:
+            return v["title"]
     return None
 
 
