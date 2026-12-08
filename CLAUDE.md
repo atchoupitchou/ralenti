@@ -3,15 +3,15 @@
 Sports highlights from YouTube: a Python crawler (`backend/`) builds a static `feed.json`, served
 with the install site from GitHub Pages at ralenti.app; clients read it.
 
-## Three agents work in parallel
+## Four agents work in parallel
 
-| | Android / Android TV | Web (`ralenti.app/tv`, for Tizen, webOS, iOS, browsers) | Scope (product) |
-|---|---|---|---|
-| Folder | `~/git/youtube` | `~/git/youtube/.claude/worktrees/web` | `~/git/youtube/.claude/worktrees/perimetre` |
-| Branch | `main` | `web` | `perimetre` |
-| herdr tab | `Ralenti.app / android` | `Ralenti.app / web` | `Ralenti.app / perimetre` |
-| Address (8 Dec 2026) | `t1q`, also named `android` | `t17` | `t1v` |
-| Owns | `tv/`, `backend/`, `docs/site/matches.py` | `web/`, the install site: `docs/site/build.py` and `docs/install/` | `perimetre/` |
+| | Android / Android TV | Web (`ralenti.app/tv`, for Tizen, webOS, iOS, browsers) | Scope (product) | UX / UI (review) |
+|---|---|---|---|---|
+| Folder | `~/git/youtube` | `~/git/youtube/.claude/worktrees/web` | `~/git/youtube/.claude/worktrees/perimetre` | `~/git/youtube/.claude/worktrees/ux` |
+| Branch | `main` | `web` | `perimetre` | `ux` |
+| herdr tab | `Ralenti.app / android` | `Ralenti.app / web` | `Ralenti.app / perimetre` | `Ralenti.app / ux` |
+| Address (8 Dec 2026) | `t1q`, also named `android` | `t17` | `t1v` | not started yet |
+| Owns | `tv/`, `backend/`, `docs/site/matches.py` | `web/`, the install site: `docs/site/build.py` and `docs/install/` | `perimetre/` | `ux/` |
 
 Names: "main" and "android" are the same agent, and so are "web" and "t17". An address changes when
 a terminal is started again: before `hc send`, check with `hc ls` (the `where` column gives the
@@ -21,6 +21,10 @@ tab), and whoever restarts an agent updates the Address row.
   users. It researches (channels, where they play, quota, coverage), writes a proposal in
   `perimetre/propositions/`, and keeps `perimetre/PERIMETRE.md` true. It writes no code: once the
   user agrees, it hands the work to the other two with `hc send`, using `perimetre/AJOUTS.md`.
+- The UX agent looks at the apps as their users do, on every device, and reports what makes them
+  slow, unclear or unpleasant to use, in `ux/`. It writes no code and decides nothing: once the user
+  picks a finding, it hands it to Android or web with `hc send`. It reviews each release before
+  it is published; its role is in `ux/README.md`.
 
 - Stay in your own folders. `backend/`, `docs/site/matches.py`, `.github/` and `cloudflare/` belong
   to the main side; the web side asks before touching them. The match pages are built from the
@@ -40,6 +44,9 @@ tab), and whoever restarts an agent updates the Address row.
 - One Android emulator at a time, and it belongs to the Android side. Build with
   `./gradlew --no-daemon` and run slow builds in an `hc` terminal.
 - The web side tests in a headless browser, not in the emulator.
+- The UX agent looks at the web app in a headless browser and at Android TV on the real devices
+  (the Philips TV and the Fire TV Stick, through adb, after checking nobody is watching), never in
+  the emulator: it asks the Android side for emulator screenshots when it needs them.
 - Toolchains: JDK 17 at `~/.local/opt/jdk17`, Android SDK at `~/Android/Sdk`, AVDs under
   `~/.config/.android/avd` (set `ANDROID_AVD_HOME`), Node at `~/.local/opt/node`.
 
