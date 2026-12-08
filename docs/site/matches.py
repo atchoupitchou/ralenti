@@ -21,7 +21,18 @@ from zoneinfo import ZoneInfo
 SITE = "https://ralenti.app"
 PARIS = ZoneInfo("Europe/Paris")
 HERE = "FR"  # the pages answer "where can I watch it from France"
-LEAGUES = {"ligue1": "Ligue 1", "epl": "Premier League"}
+# Our league key -> its French name and the article it takes ("la Ligue 1", "l’Eredivisie").
+LEAGUES = {
+    "ligue1": ("Ligue 1", "la "), "epl": ("Premier League", "la "), "laliga": ("Liga", "la "),
+    "seriea": ("Serie A", "la "), "bundesliga": ("Bundesliga", "la "), "eredivisie": ("Eredivisie", "l’"),
+    "ligaportugal": ("Liga Portugal", "la "), "ucl": ("Ligue des champions", "la "),
+}
+
+
+def league_names(league: str) -> tuple[str, str]:
+    """The league's name and the same with its article: ("Eredivisie", "l’Eredivisie")."""
+    name, article = LEAGUES.get(league, (league, ""))
+    return name, article + name
 FMT = {"short": "Les buts", "extended": "Le résumé", "condensed": "Le match condensé"}
 LANG = {"fr": "français", "en": "anglais", "es": "espagnol", "pt": "portugais", "de": "allemand",
         "it": "italien", "nl": "néerlandais", "tr": "turc", "ar": "arabe"}
@@ -252,7 +263,7 @@ Football data provided by the Football-Data.org API. · <a href="/">ralenti.app<
 
 
 def match_page(m: dict, league: str, neighbours: list[dict]) -> str:
-    lname = LEAGUES.get(league, league)
+    lname, the = league_names(league)
     home, away = m["home"]["name"], m["away"]["name"]
     name = f"{home} – {away}"
     d = when(m["date"])
@@ -317,9 +328,9 @@ def match_page(m: dict, league: str, neighbours: list[dict]) -> str:
 <table><thead><tr><th>Version</th><th>Langue</th><th>Durée</th><th>Où elle passe</th><th>En France</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table>
 {f'<p class="muted" style="margin-top:.8rem;font-size:.85rem">Pays vérifiés le {long_date(checked_on)}. Une chaîne peut changer ses restrictions ou retirer une vidéo.</p>' if checked_on else ''}
-<div class="cta"><span>Tous les résumés de la {e(lname)} sur ta télé, sans chercher chaîne par chaîne.</span><a class="btn" href="/">Découvrir Ralenti</a></div>
-{f'<h2>Autres matchs de {e(lname)}</h2><ul class="games">{near}</ul>' if near else ''}
-<p style="margin-top:1.2rem"><a href="/match/{league}/">Tous les résumés de {e(lname)}</a></p>"""
+<div class="cta"><span>Tous les résumés de {e(the)} sur ta télé, sans chercher chaîne par chaîne.</span><a class="btn" href="/">Découvrir Ralenti</a></div>
+{f'<h2>Autres matchs de {e(the)}</h2><ul class="games">{near}</ul>' if near else ''}
+<p style="margin-top:1.2rem"><a href="/match/{league}/">Tous les résumés de {e(the)}</a></p>"""
 
     event = {"@context": "https://schema.org", "@type": "SportsEvent", "name": name, "sport": "Football",
              "startDate": m["date"], "url": url, "eventStatus": "https://schema.org/EventScheduled",
@@ -341,22 +352,22 @@ def match_page(m: dict, league: str, neighbours: list[dict]) -> str:
 
 
 def league_page(league: str, games: list[dict]) -> str:
-    lname = LEAGUES.get(league, league)
+    lname, the = league_names(league)
     url = f"{SITE}/match/{league}/"
     items = "".join(
         f'<li><a href="/match/{league}/{g["slug"]}/">{e(g["home"]["name"])} – {e(g["away"]["name"])}'
         + (f' ({g["score"]["home"]}-{g["score"]["away"]})' if g.get("score") else "")
         + f'<span>{long_date(when(g["date"]))} · {g["n_videos"]} versions</span></a></li>' for g in games)
     body = f"""<nav class="crumbs"><a href="/">Ralenti</a> › {e(lname)}</nav>
-<h1>Résumés de la {e(lname)}</h1>
+<h1>Résumés de {e(the)}</h1>
 <p class="sub">Chaque match, toutes ses versions vidéo, et celles qui passent en France.</p>
 <ul class="games">{items}</ul>
 <div class="cta"><span>Tous ces résumés sur ta télé, dans l’ordre de tes ligues.</span><a class="btn" href="/">Découvrir Ralenti</a></div>"""
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Ralenti", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": lname, "item": url}]}]
-    return page(f"Résumés de la {lname} : toutes les vidéos de chaque match · Ralenti",
-                f"Les résumés de chaque match de {lname}, avec toutes leurs versions et celles qui passent en France.",
+    return page(f"Résumés de {the} : toutes les vidéos de chaque match · Ralenti",
+                f"Les résumés de chaque match de {the}, avec toutes leurs versions et celles qui passent en France.",
                 url, body, ld)
 
 
