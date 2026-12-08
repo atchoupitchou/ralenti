@@ -27,7 +27,7 @@
   var FEED_LANGS = ["en", "fr", "es", "de", "it", "pt", "nl", "tr", "ar", "th", "vi"];
   // Countries offered in Settings, besides those the feed's channels come from.
   var COUNTRIES = ["FR", "BE", "CH", "LU", "MC", "GB", "IE", "DE", "AT", "ES", "PT", "IT", "NL",
-    "US", "CA", "BR", "MX", "AR", "TR", "SA", "AE", "MA", "DZ", "TN", "AU", "JP"];
+    "US", "CA", "BR", "MX", "AR", "TR", "SA", "AE", "MA", "DZ", "TN", "AU", "JP", "TH", "VN"];
 
   // ---------- Texts ----------
 
@@ -782,7 +782,7 @@
       FI: "Europe/Helsinki", GR: "Europe/Athens", RO: "Europe/Bucharest", HU: "Europe/Budapest", RS: "Europe/Belgrade",
       HR: "Europe/Zagreb", UA: "Europe/Kiev Europe/Kyiv", MA: "Africa/Casablanca", DZ: "Africa/Algiers", TN: "Africa/Tunis",
       SN: "Africa/Dakar", CI: "Africa/Abidjan", CM: "Africa/Douala", NG: "Africa/Lagos", EG: "Africa/Cairo",
-      SA: "Asia/Riyadh", AE: "Asia/Dubai", QA: "Asia/Qatar", IN: "Asia/Kolkata Asia/Calcutta", JP: "Asia/Tokyo",
+      SA: "Asia/Riyadh", AE: "Asia/Dubai", QA: "Asia/Qatar", IN: "Asia/Kolkata Asia/Calcutta", JP: "Asia/Tokyo", VN: "Asia/Ho_Chi_Minh Asia/Saigon",
       AU: "Australia/Sydney Australia/Melbourne Australia/Brisbane Australia/Perth Australia/Adelaide",
       CA: "America/Toronto America/Montreal America/Vancouver America/Edmonton America/Winnipeg America/Halifax",
       US: "America/New_York America/Chicago America/Denver America/Los_Angeles America/Phoenix America/Anchorage Pacific/Honolulu America/Detroit",
