@@ -104,8 +104,13 @@ def annotate(db: sqlite3.Connection, feed: dict, now: int) -> None:
     fd_leagues: dict[str, dict[str, str]] = defaultdict(dict)
     if _fd_table(db):
         season = {lg: season_start(lg, datetime.fromtimestamp(now, timezone.utc)) for lg in SIZES}
-        for r in db.execute("SELECT league, kickoff, matchday, stage, home_key, away_key FROM fd_matches "
-                            "WHERE home_key IS NOT NULL AND away_key IS NOT NULL"):
+        query = ("SELECT league, kickoff, matchday, stage, home_key, away_key FROM fd_matches "
+                 "WHERE home_key IS NOT NULL AND away_key IS NOT NULL")
+        if db.execute("SELECT 1 FROM sqlite_master WHERE name='ext_matches'").fetchone():
+            # The organisers' own schedules (schedules.py), for what football-data.org leaves out.
+            query += (" UNION ALL SELECT league, kickoff, matchday, stage, home_key, away_key FROM ext_matches "
+                      "WHERE home_key IS NOT NULL AND away_key IS NOT NULL")
+        for r in db.execute(query):
             by_pair[(r[0], frozenset((r[4], r[5])))].append((r[1], fd_round(r[3], r[2])))
             if r[1] >= season.get(r[0], 0):
                 for key in (r[4], r[5]):

@@ -16,7 +16,7 @@ import sys
 from contextlib import closing
 from pathlib import Path
 
-from . import build, crawl, matches, rounds
+from . import build, crawl, matches, rounds, schedules
 from .catalog import SOURCES_BY_KEY
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -66,6 +66,7 @@ def main(argv=None):
         with closing(crawl.connect(a.db)) as db:
             crawl.crawl(db, api_key, pages=int(os.environ.get("CRAWL_PAGES") or 1))
             pages = match_pages(db)  # first: it fetches the games the rounds come from
+            schedules.fetch(db)  # the rounds football-data.org leaves out
             feed = build.build_feed(db)
             rounds.annotate(db, feed, feed["generated"])
             build.trim(feed, feed["generated"])
@@ -97,6 +98,7 @@ def main(argv=None):
     elif a.cmd == "build":
         with closing(crawl.connect(a.db)) as db:
             pages = match_pages(db)  # first: it fetches the games the rounds come from
+            schedules.fetch(db)  # the rounds football-data.org leaves out
             feed = build.build_feed(db)
             rounds.annotate(db, feed, feed["generated"])
             build.trim(feed, feed["generated"])
