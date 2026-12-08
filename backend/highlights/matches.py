@@ -30,7 +30,7 @@ log = logging.getLogger(__name__)
 
 API = "https://api.football-data.org/v4"
 COMPETITIONS = {"ligue1": "FL1", "epl": "PL", "laliga": "PD", "seriea": "SA", "bundesliga": "BL1",
-                "eredivisie": "DED", "ligaportugal": "PPL", "ucl": "CL"}  # our league key -> football-data.org competition code
+                "eredivisie": "DED", "ligaportugal": "PPL", "brasileirao": "BSA", "ucl": "CL"}  # our league key -> football-data.org competition code
 FETCH_EVERY = 3600
 # Versions of a game come out from the final whistle to a few days later (weekly round-ups).
 VIDEOS_FROM = -3600

@@ -25,7 +25,8 @@ HERE = "FR"  # the pages answer "where can I watch it from France"
 LEAGUES = {
     "ligue1": ("Ligue 1", "la "), "epl": ("Premier League", "la "), "laliga": ("Liga", "la "),
     "seriea": ("Serie A", "la "), "bundesliga": ("Bundesliga", "la "), "eredivisie": ("Eredivisie", "l’"),
-    "ligaportugal": ("Liga Portugal", "la "), "ucl": ("Ligue des champions", "la "),
+    "ligaportugal": ("Liga Portugal", "la "), "brasileirao": ("Brasileirão", "le "),
+    "ucl": ("Ligue des champions", "la "),
 }
 
 
