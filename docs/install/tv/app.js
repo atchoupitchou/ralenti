@@ -1095,7 +1095,7 @@
     var foot = el("div", { class: "onb-foot" });
     if (step === 0) {
       add(body, [el("h1", null, t("web_onb_title")), el("p", { class: "lead" }, t("web_onb_sub")),
-        el("ol", { class: "onb-list" }, ["web_onb_p1", "web_onb_p2", "web_onb_p3"].map(function (k, i) {
+        el("ol", { class: "onb-list" }, ["web_onb_p1", "web_onb_p2", "web_onb_p3", "web_onb_p4"].map(function (k, i) {
           return el("li", null, el("b", null, String(i + 1)), t(k));
         })),
         el("p", { class: "onb-free" }, t("web_onb_free"))]);

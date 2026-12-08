@@ -24,7 +24,7 @@ back best_for_you fav_lang fav_length leagues loading no_highlights not_in onb_l
 onb_leagues_h onb_leagues_t onb_length_h onb_length_t order_title phone_leagues_h pick_one_league
 retry settings tab_all tab_short tab_extended tab_condensed your_leagues intro_title intro_sub
 intro_leagues_t intro_leagues intro_length_t intro_length intro_lang_t intro_lang intro_start
-intro_three step_n versions_n fmt_short fmt_extended fmt_condensed today yesterday just_now
+intro_four step_n versions_n fmt_short fmt_extended fmt_condensed today yesterday just_now
 hours_ago days_ago player_other_version nowhere available_in latam intl len_short len_extended
 len_condensed what_short what_extended what_condensed sport_football sport_basketball sport_rugby
 feed_error tab_about player_loading
