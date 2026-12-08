@@ -16,7 +16,14 @@
   var STORE = "ralenti.web";
   var VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
   var FORMATS = ["short", "extended", "condensed"];
-  var DEFAULT_LEAGUES = ["nba", "epl", "laliga", "seriea", "bundesliga", "ligue1"];
+  var DEFAULT_BY_LANG = { fr: ["ligue1", "ucl", "top14"], en: ["epl", "ucl"], de: ["bundesliga", "ucl"],
+    es: ["laliga", "ucl"], it: ["seriea", "ucl"], pt: ["ligaportugal", "ucl"], nl: ["eredivisie", "ucl"],
+    tr: ["superlig", "ucl"], ar: ["saudi", "ucl"] };
+  var DEFAULT_LEAGUES = (function () {
+    var l = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+    for (var i = 0; i < l.length; i++) { var c = String(l[i]).slice(0, 2).toLowerCase(); if (DEFAULT_BY_LANG[c]) return DEFAULT_BY_LANG[c]; }
+    return DEFAULT_BY_LANG.en;
+  })();
   var FEED_LANGS = ["en", "fr", "es", "de", "it", "pt", "nl", "tr", "ar"];
   // Countries offered in Settings, besides those the feed's channels come from.
   var COUNTRIES = ["FR", "BE", "CH", "LU", "MC", "GB", "IE", "DE", "AT", "ES", "PT", "IT", "NL",
@@ -101,8 +108,14 @@
    */
   var FAILED_FOR = 7 * 86400 * 1000;
   prefs.failed = (prefs.failed || []).filter(function (f) { return Array.isArray(f) && Date.now() - f[1] < FAILED_FOR; });
-  function markFailed(id) {
-    prefs.failed = prefs.failed.filter(function (f) { return f[0] !== id; }).concat([[id, Date.now(), prefs.country]]).slice(-300);
+  /** A version that only plays on YouTube: its channel says so, or YouTube refused to embed it here. */
+  function youtubeOnly(v) {
+    if (v.embed === false) return true;
+    for (var i = 0; i < prefs.failed.length; i++) if (prefs.failed[i][0] === v.id && (prefs.failed[i][3] === 101 || prefs.failed[i][3] === 150)) return true;
+    return false;
+  }
+  function markFailed(id, code) {
+    prefs.failed = prefs.failed.filter(function (f) { return f[0] !== id; }).concat([[id, Date.now(), prefs.country, code]]).slice(-300);
     save();
   }
   /** A refusal only counts in the country it happened in (a VPN may make the video play elsewhere). */
@@ -544,7 +557,8 @@
     player.listEl = el("div", { class: "versions", id: "versions" });
     root.appendChild(el("div", { class: "game" }, el("div", null, stage, player.infoEl), player.listEl));
     renderGameSide();
-    if (first) startPlayer(stage, first); else showPoster(stage, player.current, t("web_none_here"));
+    if (first) startPlayer(stage, first);
+    else { var yo = youtubeOnly(player.current); showPoster(stage, player.current, yo ? t("web_only_yt", source(player.current.src).name) : t("web_none_here"), yo); }
     return root;
   }
 
@@ -555,12 +569,12 @@
     if (!info || !list) return;
     var cur = player.current;
     info.textContent = ""; list.textContent = "";
-    var someBlocked = m.videos.some(function (v) { return availableIn(v, prefs.country) === false; });
+    var noneHere = m.videos.every(function (v) { return availableIn(v, prefs.country) === false; });
     add(info, [
       el("h1", null, m.home + " – " + m.away),
       el("div", { class: "sub" }, t("versions_n", m.videos.length) + " · " + ago(m.date)),
-      someBlocked && (hasVpnOffers() || vpnState() === "on") ? el("div", { class: "vpn-note" },
-        el("span", null, "🔒 " + t("web_vpn_blocked", countryName(prefs.country))),
+      noneHere && (hasVpnOffers() || vpnState() === "on") ? el("div", { class: "vpn-note" },
+        el("span", null, t("web_vpn_all_blocked", countryName(prefs.country))),
         button({ class: "btn ghost", "data-key": "to-vpn", onclick: function () { go("#/vpn"); } },
           vpnState() === "on" ? t("vpn_change_country") : t("vpn_headline"))) : null,
       el("div", { class: "actions" },
@@ -579,7 +593,7 @@
             i === 0 ? el("span", { class: "badge" }, t("best_for_you")) : null),
           el("div", { class: "meta" }, flag(langCountry(v.lang, src.country)) + " · " + fmtLabel(v.fmt) + " · " + ago(v.published)),
           a === false ? el("div", { class: "blocked" }, "🔒 " + t("not_in", countryName(prefs.country))) : null,
-          v.embed === false ? el("div", { class: "blocked" }, t("web_no_embed")) : null));
+          youtubeOnly(v) ? el("div", { class: "yt-note" }, t("web_watch_yt")) : null));
     }));
   }
   /** A flag for a language: the channel's own country when it speaks it, else the usual one. */
@@ -590,12 +604,15 @@
     return (same[lang] || []).indexOf(srcCountry) >= 0 ? srcCountry : (usual[lang] || "INT");
   }
 
-  function showPoster(stage, v, msg) {
+  function showPoster(stage, v, msg, ytOnly) {
     stage = stage || player.stageEl; if (!stage) return;
     stage.textContent = "";
-    stage.appendChild(el("div", { class: "poster", style: "background-image:url(" + thumb(v.id) + ")" },
-      msg ? el("div", { class: "msg" }, msg, el("div", null,
-        el("a", { class: "btn focusable", "data-key": "poster-yt", href: "https://www.youtube.com/watch?v=" + v.id, target: "_blank", rel: "noopener" }, t("web_open_youtube"))))
+    stage.appendChild(el("div", { class: "poster" + (ytOnly ? " yt-only" : ""), style: "background-image:url(" + thumb(v.id) + ")" },
+      msg ? el("div", { class: "msg" }, ytOnly ? el("a", { class: "btn focusable", "data-key": "poster-yt", href: "https://www.youtube.com/watch?v=" + v.id, target: "_blank", rel: "noopener" },
+          el("span", { class: "ico", html: ICON.play }), t("web_watch_yt")) : null,
+        el("div", { class: "why" }, msg),
+        ytOnly ? null : el("div", null,
+          el("a", { class: "btn focusable", "data-key": "poster-yt", href: "https://www.youtube.com/watch?v=" + v.id, target: "_blank", rel: "noopener" }, t("web_open_youtube"))))
         : el("div", { class: "play", html: ICON.play })));
   }
 
@@ -622,21 +639,21 @@
   /** YouTube refused the current version here (2 bad id, 5 HTML5, 100 gone, 101/150/153 not embeddable or blocked). */
   function refused(code) {
     var v = player.current;
-    markFailed(v.id);
+    markFailed(v.id, code);
     var next = null;
     for (var i = 0; i < player.list.length; i++) {
       var o = player.list[i];
       if (o.id !== v.id && triable(o) && availableIn(o, prefs.country) !== false) { next = o; break; }
     }
     if (next) { toast(t("player_other_version")); switchTo(next); }
-    else showPoster(null, v, code === 101 || code === 150 ? t("web_no_embed") : t("web_none_here"));
+    else showPoster(null, v, code === 101 || code === 150 ? t("web_only_yt", source(v.src).name) : t("web_none_here"), code === 101 || code === 150);
   }
 
   function switchTo(v) {
     player.current = v;
     var stage = player.stageEl;
     if (!triable(v)) {
-      showPoster(stage, v, v.embed === false ? t("web_no_embed") : t("web_none_here"));
+      showPoster(stage, v, youtubeOnly(v) ? t("web_only_yt", source(v.src).name) : t("web_none_here"), youtubeOnly(v));
       player.yt = null;
     } else if (player.yt && player.ready && player.yt.loadVideoById) {
       player.yt.loadVideoById(v.id);
@@ -682,7 +699,8 @@
             var i = prefs.leagues.indexOf(l.key);
             if (i >= 0) prefs.leagues.splice(i, 1); else prefs.leagues.push(l.key);
             save(); onChange();
-          } }, n >= 0 ? el("span", { class: "n" }, plain ? "✓" : followed().map(function (x) { return x.key; }).indexOf(l.key) + 1) : null, l.name);
+          } }, el("span", { class: "n" + (n >= 0 ? "" : " off"), "aria-hidden": "true" },
+            n < 0 ? "" : plain ? "✓" : followed().map(function (x) { return x.key; }).indexOf(l.key) + 1), l.name);
         }))];
     });
   }
@@ -840,7 +858,11 @@
       button({ class: "icon-btn", "aria-label": t("back"), "data-key": "back", html: ICON.back, onclick: back })));
     var on = vpnState() === "on";
     page.appendChild(el("h1", null, on ? t("vpn_change_country") : t("vpn_headline")));
-    page.appendChild(el("p", { class: "lead" }, on ? t("web_vpn_on_intro") : t("web_vpn_intro")));
+    if (on) page.appendChild(el("p", { class: "lead" }, t("web_vpn_on_intro")));
+    else {
+      page.appendChild(el("p", { class: "lead" }, t("web_vpn_most")));
+      page.appendChild(el("p", { class: "muted" }, t("web_vpn_intro")));
+    }
     if (prefs.country) page.appendChild(el("p", { class: "where-now" + (vpnState() ? " " + vpnState() : "") },
       t("web_vpn_you_are", flag(prefs.country) + " " + countryName(prefs.country))
       + (vpnState() ? " · " + t(on ? "vpn_state_on" : "vpn_state_off") : "")));

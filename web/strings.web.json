@@ -39,7 +39,11 @@
     "web_vpn_on_intro": "Your VPN is on. If a video is blocked, switch the country in your VPN app, then reload the page.",
     "web_vpn_on_where_h": "Where most of the versions blocked here play, in your leagues:",
     "web_vpn_on_nothing": "Nothing in your leagues is blocked from this country.",
-    "web_vpn_offers": "See VPN offers"
+    "web_vpn_offers": "See VPN offers",
+    "web_only_yt": "{1} only lets this video play on YouTube.",
+    "web_watch_yt": "Watch on YouTube",
+    "web_vpn_all_blocked": "No version of this game plays from here ({1}).",
+    "web_vpn_most": "Most highlights play without a VPN. You only need one for videos blocked in your country."
   },
   "fr": {
     "web_country": "Pays",
@@ -81,7 +85,11 @@
     "web_vpn_on_intro": "Ton VPN est actif. Si un résumé est bloqué, change le pays de sortie dans ton appli VPN, puis recharge la page.",
     "web_vpn_on_where_h": "Les pays où passent le plus de versions bloquées ici, dans tes ligues :",
     "web_vpn_on_nothing": "Rien n’est bloqué dans tes ligues depuis ce pays.",
-    "web_vpn_offers": "Voir les offres VPN"
+    "web_vpn_offers": "Voir les offres VPN",
+    "web_only_yt": "{1} ne laisse lire cette vidéo que sur YouTube.",
+    "web_watch_yt": "Regarder sur YouTube",
+    "web_vpn_all_blocked": "Aucune version de ce match ne passe depuis ce pays ({1}).",
+    "web_vpn_most": "La plupart des résumés passent sans VPN. Il ne sert que pour les vidéos bloquées dans ton pays."
   },
   "de": {
     "web_country": "Land",
@@ -123,7 +131,11 @@
     "web_vpn_on_intro": "Dein VPN ist aktiv. Ist ein Video gesperrt, wechsle in deiner VPN-App das Land und lade die Seite neu.",
     "web_vpn_on_where_h": "Wo die meisten hier gesperrten Versionen deiner Ligen laufen:",
     "web_vpn_on_nothing": "In deinen Ligen ist von diesem Land aus nichts gesperrt.",
-    "web_vpn_offers": "VPN-Angebote ansehen"
+    "web_vpn_offers": "VPN-Angebote ansehen",
+    "web_only_yt": "{1} erlaubt dieses Video nur auf YouTube.",
+    "web_watch_yt": "Auf YouTube ansehen",
+    "web_vpn_all_blocked": "Keine Version dieses Spiels läuft von hier aus ({1}).",
+    "web_vpn_most": "Die meisten Highlights laufen ohne VPN. Du brauchst eines nur für Videos, die in deinem Land gesperrt sind."
   },
   "es": {
     "web_country": "País",
@@ -165,7 +177,11 @@
     "web_vpn_on_intro": "Tu VPN está activo. Si un vídeo está bloqueado, cambia de país en tu app de VPN y recarga la página.",
     "web_vpn_on_where_h": "Dónde se ven la mayoría de las versiones bloqueadas aquí, en tus ligas:",
     "web_vpn_on_nothing": "Nada de tus ligas está bloqueado desde este país.",
-    "web_vpn_offers": "Ver ofertas de VPN"
+    "web_vpn_offers": "Ver ofertas de VPN",
+    "web_only_yt": "{1} solo deja ver este vídeo en YouTube.",
+    "web_watch_yt": "Ver en YouTube",
+    "web_vpn_all_blocked": "Ninguna versión de este partido se ve desde aquí ({1}).",
+    "web_vpn_most": "La mayoría de los resúmenes se ven sin VPN. Solo sirve para los vídeos bloqueados en tu país."
   },
   "it": {
     "web_country": "Paese",
@@ -207,7 +223,11 @@
     "web_vpn_on_intro": "La tua VPN è attiva. Se un video è bloccato, cambia paese nell’app della VPN e ricarica la pagina.",
     "web_vpn_on_where_h": "Dove si vede la maggior parte delle versioni bloccate qui, nei tuoi campionati:",
     "web_vpn_on_nothing": "Niente dei tuoi campionati è bloccato da questo paese.",
-    "web_vpn_offers": "Vedi le offerte VPN"
+    "web_vpn_offers": "Vedi le offerte VPN",
+    "web_only_yt": "{1} permette di vedere questo video solo su YouTube.",
+    "web_watch_yt": "Guarda su YouTube",
+    "web_vpn_all_blocked": "Nessuna versione di questa partita si vede da qui ({1}).",
+    "web_vpn_most": "La maggior parte degli highlights si vede senza VPN. Serve solo per i video bloccati nel tuo paese."
   },
   "pt": {
     "web_country": "País",
@@ -249,6 +269,10 @@
     "web_vpn_on_intro": "A tua VPN está ativa. Se um vídeo estiver bloqueado, muda de país na app da VPN e recarrega a página.",
     "web_vpn_on_where_h": "Onde passam a maioria das versões bloqueadas aqui, nas tuas ligas:",
     "web_vpn_on_nothing": "Nada das tuas ligas está bloqueado a partir deste país.",
-    "web_vpn_offers": "Ver ofertas de VPN"
+    "web_vpn_offers": "Ver ofertas de VPN",
+    "web_only_yt": "{1} só deixa ver este vídeo no YouTube.",
+    "web_watch_yt": "Ver no YouTube",
+    "web_vpn_all_blocked": "Nenhuma versão deste jogo passa a partir daqui ({1}).",
+    "web_vpn_most": "A maioria dos resumos passa sem VPN. Só é preciso para os vídeos bloqueados no teu país."
   }
 }
