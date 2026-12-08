@@ -123,7 +123,7 @@
         <item quantity="other">%1$d versions · best for you first · OK to play</item>
     </plurals>
     <string name="vpn_title">VPN</string>
-    <string name="vpn_intro">Some highlights only play in a few countries. With a VPN, your TV passes for another country.</string>
+    <string name="vpn_intro">Most highlights play without a VPN. You only need one for videos blocked in your country.</string>
     <string name="vpn_open_app">Open %1$s</string>
     <string name="vpn_you_are">Your TV appears in %1$s</string>
     <string name="vpn_compare">Compare</string>

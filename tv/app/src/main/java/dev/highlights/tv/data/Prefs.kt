@@ -5,7 +5,7 @@ import dev.highlights.tv.BuildConfig
 
 data class Prefs(
     val onboarded: Boolean = false,
-    val leagues: List<String> = listOf("nba", "epl", "laliga", "seriea", "bundesliga", "ligue1"),
+    val leagues: List<String> = defaultLeagues(deviceLanguage()),
     val format: String = "extended",
     val language: String = deviceLanguage(),
     val spoilerFree: Boolean = false,
@@ -95,4 +95,14 @@ fun moveLeague(order: List<String>, visible: Set<String>, key: String, dir: Int)
     if (i < 0 || j !in shown.indices) return order
     val other = shown[j]
     return order.map { when (it) { key -> other; other -> key; else -> it } }
+}
+
+/** First run: the country's league, the Champions League (and the Top 14 in French); more in Settings. */
+fun defaultLeagues(lang: String): List<String> = when (lang) {
+    "fr" -> listOf("ligue1", "ucl", "top14")
+    "de" -> listOf("bundesliga", "ucl")
+    "es" -> listOf("laliga", "ucl")
+    "it" -> listOf("seriea", "ucl")
+    "pt" -> listOf("ligaportugal", "ucl")
+    else -> listOf("epl", "ucl")
 }

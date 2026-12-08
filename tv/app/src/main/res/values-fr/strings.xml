@@ -122,7 +122,7 @@
         <item quantity="other">%1$d versions · la meilleure pour toi en premier · OK pour lancer</item>
     </plurals>
     <string name="vpn_title">VPN</string>
-    <string name="vpn_intro">Certains résumés ne passent que dans quelques pays. Avec un VPN, ta TV se fait passer pour un autre pays.</string>
+    <string name="vpn_intro">La plupart des résumés passent sans VPN. Il ne sert que pour les vidéos bloquées dans ton pays.</string>
     <string name="vpn_open_app">Ouvrir %1$s</string>
     <string name="vpn_you_are">Ta TV apparaît en %1$s</string>
     <string name="vpn_compare">Comparer</string>
