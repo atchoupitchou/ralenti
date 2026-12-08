@@ -22,11 +22,18 @@ from .catalog import LANGUAGES, LEAGUES, SOURCES_BY_KEY, SHORT_NAMES
 from .classify import classify, team_name
 
 FEED_VERSION = 1
-MATCH_WINDOW_DAYS = 10   # matches shown in the app
-# The cups play every two or three weeks (national teams every month or more): their last round
-# stays until the next one.
-CUP_WINDOW_DAYS = {"ucl": 21, "uel": 21, "uecl": 21, "unl": 35}
-STATS_WINDOW_DAYS = 35   # history used to rank sources (and the longest match window)
+# What the feed keeps (trim, once rounds.annotate has numbered the games):
+# - each league and club cup, its last 4 rounds; a round is football-data.org's matchday or
+#   stage when known, else the week the games were played (a cup's round 1 stays until round 5);
+# - the NBA, two weeks;
+# - national teams' tournaments, the whole edition, until a month after its last game.
+ROUNDS_KEPT = 4
+NBA_DAYS = 14
+TOURNAMENTS = {"unl", "aseancup", "sixnations", "nationschamp"}
+EDITION_GAP_DAYS = 45      # a longer pause starts another edition (or the Nations League's finals)
+EDITION_STAYS_DAYS = 35
+HISTORY_DAYS = 75          # the oldest game the feed may keep
+STATS_WINDOW_DAYS = 35     # history used to rank sources
 SAME_MATCH_HOURS = 60    # versions of one game are published within this span
 # Football leagues: a pair meets twice a season, months apart, and some channels repost a
 # game days later (beIN Türkiye's "13. HAFTA MAÇ ÖZETİ"). Not the cups (two legs a week
@@ -54,7 +61,7 @@ def _classified_videos(db: sqlite3.Connection, since: int):
 # best of three) keep the short span.
 _SERIES_LEAGUES = {"ligamx", "mls"}
 _FOOTBALL_LEAGUES = {lg["key"] for lg in LEAGUES
-                     if lg["sport"] == "football" and lg["key"] not in CUP_WINDOW_DAYS
+                     if lg["sport"] == "football" and lg["key"] not in ("ucl", "uel", "uecl", "unl")
                      and lg["key"] not in _SERIES_LEAGUES}
 
 
@@ -136,13 +143,55 @@ def source_stats(matches: list[dict]) -> list[dict]:
     return out
 
 
+def _round_unit(m: dict):
+    r = m.get("round")
+    if r and ("md" in r or "stage" in r):
+        return ("round", r.get("stage"), r.get("md"))
+    # Highlights of a Sunday evening's game come out on Monday: the week starts on Tuesday.
+    y, w, _ = datetime.fromtimestamp(m["date"] - 36 * 3600, timezone.utc).isocalendar()
+    return ("week", y, w)
+
+
+def trim(feed: dict, now: int) -> None:
+    """Keeps what the apps show (see ROUNDS_KEPT): run after rounds.annotate."""
+    by_league: dict[str, list[dict]] = defaultdict(list)
+    for m in feed["matches"]:
+        by_league[m["league"]].append(m)
+    kept = []
+    for lg, ms in by_league.items():
+        ms.sort(key=lambda m: m["date"], reverse=True)
+        if lg == "nba":
+            kept += [m for m in ms if m["date"] >= now - NBA_DAYS * 86400]
+        elif lg in TOURNAMENTS:
+            if ms[0]["date"] < now - EDITION_STAYS_DAYS * 86400:
+                continue
+            edition = [ms[0]]
+            for m in ms[1:]:
+                if edition[-1]["date"] - m["date"] > EDITION_GAP_DAYS * 86400:
+                    break
+                edition.append(m)
+            kept += edition
+        else:
+            units = [_round_unit(m) for m in ms]
+            if any(u[0] == "round" for u in units):  # games football-data.org missed follow the dates
+                units = [u if u[0] == "round" else None for u in units]
+            latest: list = []
+            for u in units:
+                if u is not None and u not in latest:
+                    latest.append(u)
+            latest = latest[:ROUNDS_KEPT]
+            cutoff = min(m["date"] for m, u in zip(ms, units) if u in latest)
+            kept += [m for m in ms if m["date"] >= cutoff]
+    kept.sort(key=lambda m: m["date"], reverse=True)
+    feed["matches"] = kept
+
+
 def build_feed(db: sqlite3.Connection, now: int | None = None) -> dict:
+    """Every game since HISTORY_DAYS: rounds.annotate numbers them, then trim keeps the feed's."""
     now = now or int(time.time())
     stats_since = now - STATS_WINDOW_DAYS * 86400
-    all_matches = group_matches(_classified_videos(db, stats_since))
-    def shown(m):
-        return m["date"] >= now - CUP_WINDOW_DAYS.get(m["league"], MATCH_WINDOW_DAYS) * 86400
-    matches = [m for m in all_matches if shown(m)]
+    matches = group_matches(_classified_videos(db, now - HISTORY_DAYS * 86400))
+    all_matches = [m for m in matches if m["date"] >= stats_since]
     for m in matches:
         for v in m["videos"]:
             v.pop("views", None)

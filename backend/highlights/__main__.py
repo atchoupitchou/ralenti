@@ -68,6 +68,7 @@ def main(argv=None):
             pages = match_pages(db)  # first: it fetches the games the rounds come from
             feed = build.build_feed(db)
             rounds.annotate(db, feed, feed["generated"])
+            build.trim(feed, feed["generated"])
         build.write_feed(feed, a.out)
         logging.info("feed: %d matches, %d videos", len(feed["matches"]),
                      sum(len(m["videos"]) for m in feed["matches"]))
@@ -98,6 +99,7 @@ def main(argv=None):
             pages = match_pages(db)  # first: it fetches the games the rounds come from
             feed = build.build_feed(db)
             rounds.annotate(db, feed, feed["generated"])
+            build.trim(feed, feed["generated"])
         build.write_feed(feed, a.out)
         print(f"{len(feed['matches'])} matches")
         if pages is not None:

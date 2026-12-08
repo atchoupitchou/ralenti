@@ -49,6 +49,7 @@ CREATE TABLE IF NOT EXISTS videos (
     first_seen INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS videos_published ON videos(published);
+CREATE TABLE IF NOT EXISTS backfilled (source TEXT PRIMARY KEY, at INTEGER NOT NULL);
 """
 
 
@@ -110,8 +111,9 @@ def fetch_source(src: Source) -> list[dict]:
     return []
 
 
-def fetch_source_api(src: Source, api_key: str, pages: int = 1) -> list[dict]:
-    """The channel's long-form uploads through the Data API: 50 a page, newest first."""
+def fetch_source_api(src: Source, api_key: str, pages: int = 1, until: int | None = None) -> list[dict]:
+    """The channel's long-form uploads through the Data API: 50 a page, newest first. With
+    [until], pages go on (up to [pages]) until a video older than that timestamp shows up."""
     out, token = [], None
     for _ in range(pages):
         q = {"part": "snippet", "playlistId": "UULF" + src.channel_id[2:], "maxResults": 50, "key": api_key}
@@ -131,7 +133,7 @@ def fetch_source_api(src: Source, api_key: str, pages: int = 1) -> list[dict]:
                         "published": int(datetime.fromisoformat(sn["publishedAt"].replace("Z", "+00:00")).timestamp()),
                         "views": None})
         token = data.get("nextPageToken")
-        if not token:
+        if not token or until is None or (out and out[-1]["published"] < until):
             break
     return out
 
@@ -164,7 +166,11 @@ def parse_iso_duration(s: str) -> int:
 
 RECHECK_DAYS = 7      # the match pages show each video's countries: ask again after a week
 RECHECK_WITHIN = 120  # ... for videos up to this old (a season's pages)
-BACKLOG = 500         # older or stale videos per run: 10 API units, on top of the new ones
+BACKLOG = 5000        # older or stale videos per run: 100 API units, on top of the new ones
+# A channel's history, once: the feed shows four rounds, and a tournament from its first game.
+# 1 API unit per 50 videos; the busiest channels post ~10 a day.
+BACKFILL_DAYS = 75
+BACKFILL_PAGES = 20
 
 
 def enrich(db: sqlite3.Connection, api_key: str, max_age_days: int = 21) -> int:
@@ -213,15 +219,25 @@ def enrich(db: sqlite3.Connection, api_key: str, max_age_days: int = 21) -> int:
 
 
 def crawl(db: sqlite3.Connection, api_key: str | None = None, sources=SOURCES, pages: int = 1) -> dict:
+    done = {r[0] for r in db.execute("SELECT source FROM backfilled")}
+    until = int(time.time()) - BACKFILL_DAYS * 86400
+
     def fetch(src):
         entries = fetch_source(src)
         if api_key:  # RSS first: it carries the view counts the API listing lacks
             seen = {e["id"] for e in entries}
-            entries += [e for e in fetch_source_api(src, api_key, pages) if e["id"] not in seen]
+            more = (fetch_source_api(src, api_key, pages) if src.key in done
+                    else fetch_source_api(src, api_key, BACKFILL_PAGES, until))
+            entries += [e for e in more if e["id"] not in seen]
         return entries
     with ThreadPoolExecutor(max_workers=8) as pool:
         results = list(pool.map(fetch, sources))
     new = {src.key: store(db, src, entries) for src, entries in zip(sources, results)}
+    if api_key:
+        for src, entries in zip(sources, results):
+            if src.key not in done and entries:  # an empty answer (API down) tries again next run
+                db.execute("INSERT OR REPLACE INTO backfilled VALUES (?, ?)", (src.key, int(time.time())))
+        db.commit()
     enriched = enrich(db, api_key) if api_key else 0
     log.info("crawl: %d new videos, %d enriched", sum(new.values()), enriched)
     return {"new": new, "enriched": enriched}
