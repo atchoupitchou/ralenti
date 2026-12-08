@@ -86,6 +86,7 @@ data class Match(
     val videos: List<Video>,
     val teams: List<String> = emptyList(),  // catalog keys, for the club filter ("epl:ARS" in the cups)
     val round: Round? = null,
+    val kickoff: Long? = null,  // the organiser's kick-off time, when the feed knows it (epoch seconds)
 )
 
 /** Matchday, cup stage, NBA week or playoff series: see backend/highlights/rounds.py. */

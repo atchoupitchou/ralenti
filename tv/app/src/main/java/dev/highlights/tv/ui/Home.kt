@@ -516,7 +516,7 @@ private fun HeroInfo(m: Match, v: Video, league: League?, state: UiState) {
     Column(Modifier.padding(start = EDGE, top = 14.dp).width(900.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             league?.let { LeagueChip(it, size = 12) }
-            Text(LocalContext.current.ago(m.date), color = Muted, fontSize = 14.sp)
+            Text(LocalContext.current.matchDate(m), color = Muted, fontSize = 14.sp)
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             TeamLine(m.home, crest = 36.dp, size = 32)
@@ -581,7 +581,7 @@ fun MatchCard(m: Match, v: Video, league: League?, state: UiState, showLeague: B
                 fontWeight = FontWeight.SemiBold, fontSize = 13.sp,
                 color = if (focused) Color.White else Color(0xFFDDDDDD))
             val src = state.feed?.sources?.get(v.src)
-            Text("${src?.short ?: src?.name ?: v.src} · ${LocalContext.current.ago(m.date)}",
+            Text("${src?.short ?: src?.name ?: v.src} · ${LocalContext.current.matchDate(m)}",
                 color = Muted, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }

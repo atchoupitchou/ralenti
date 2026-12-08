@@ -41,6 +41,20 @@ fun Context.countryName(cc: String): String = when (cc) {
     else -> Locale("", cc).getDisplayCountry(Locale.getDefault())
 }
 
+/**
+ * When a game was played, short: "MAR 2/12 18h00" (French), "TUE 2/12 18:00" elsewhere, in the
+ * device's time zone. Without a known kick-off, the day the first highlights came out: "MAR 2/12".
+ */
+fun Context.matchDate(m: dev.highlights.tv.data.Match): String {
+    val loc = Locale.getDefault()
+    val at = java.util.Date((m.kickoff ?: m.date) * 1000)
+    val day = SimpleDateFormat("EEE", loc).format(at).trimEnd('.').uppercase(loc) + " " +
+        SimpleDateFormat("d/M", loc).format(at)
+    if (m.kickoff == null) return day
+    val time = SimpleDateFormat(if (loc.language == "fr") "H'h'mm" else "H:mm", loc).format(at)
+    return "$day $time"
+}
+
 /** "Today", "Yesterday", else "Wednesday 3 December" in the TV's language. */
 fun Context.dayLabel(epochSec: Long): String {
     val day = Calendar.getInstance().apply { timeInMillis = epochSec * 1000 }

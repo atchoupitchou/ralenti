@@ -127,6 +127,8 @@ def annotate(db: sqlite3.Connection, feed: dict, now: int) -> None:
             games = [(k, r) for k, r in by_pair.get((m["league"], frozenset(m["teams"])), [])
                      if k + _FD_FROM <= m["date"] <= k + _FD_UNTIL]
             rnd = max(games, key=lambda g: g[0])[1] if games else None
+            if games:  # the organiser's kick-off time, for the apps' dates
+                m["kickoff"] = max(g[0] for g in games)
         if rnd:
             m["round"] = rnd
 

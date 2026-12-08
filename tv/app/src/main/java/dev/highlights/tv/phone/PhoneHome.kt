@@ -69,6 +69,7 @@ import dev.highlights.tv.ui.Panel
 import dev.highlights.tv.ui.Pill
 import dev.highlights.tv.ui.SpoilerArt
 import dev.highlights.tv.ui.ago
+import dev.highlights.tv.ui.matchDate
 import dev.highlights.tv.ui.clubsSummary
 import dev.highlights.tv.ui.dayLabel
 import dev.highlights.tv.ui.roundLabel
@@ -241,7 +242,7 @@ private fun GameRow(m: Match, v: Video, league: League?, state: UiState, showLea
             Text("${m.home} – ${m.away}", fontFamily = Condensed, fontWeight = FontWeight.ExtraBold, fontSize = 19.sp,
                 color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 21.sp)
             val versions = if (m.videos.size > 1) " · " + stringResource(R.string.versions_n, m.videos.size) else ""
-            Text("${src?.short ?: src?.name ?: v.src} · ${ctx.ago(m.date)}$versions", color = Muted, fontSize = 12.sp,
+            Text("${src?.short ?: src?.name ?: v.src} · ${ctx.matchDate(m)}$versions", color = Muted, fontSize = 12.sp,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }

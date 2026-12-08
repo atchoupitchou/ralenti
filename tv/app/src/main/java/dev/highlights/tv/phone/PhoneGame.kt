@@ -94,6 +94,7 @@ import dev.highlights.tv.ui.Pill
 import dev.highlights.tv.ui.SpoilerArt
 import dev.highlights.tv.ui.YOUTUBE_ORIGINS
 import dev.highlights.tv.ui.ago
+import dev.highlights.tv.ui.matchDate
 import dev.highlights.tv.ui.countryName
 import dev.highlights.tv.ui.fmtLabel
 import dev.highlights.tv.ui.frameScript
@@ -170,7 +171,7 @@ fun PhoneGame(m: Match, state: UiState, vm: AppViewModel, onBack: () -> Unit) {
                     Text("${m.home} – ${m.away}", fontFamily = Condensed, fontWeight = FontWeight.ExtraBold, fontSize = 28.sp,
                         color = Color.White, lineHeight = 30.sp)
                     val versions = if (m.videos.size > 1) stringResource(R.string.versions_n, m.videos.size) + " · " else ""
-                    Text(versions + ctx.ago(m.date), color = Muted, fontSize = 13.sp)
+                    Text(versions + ctx.matchDate(m), color = Muted, fontSize = 13.sp)
                 }
             }
             items(ranked, key = { it.id }) { v ->
