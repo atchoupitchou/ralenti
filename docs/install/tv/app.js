@@ -76,7 +76,7 @@
   var prefs = (function () {
     // countryChoice: "auto" (geo.ralenti.app, else the browser's locale), "" (unknown) or a code.
     var d = { onboarded: false, leagues: DEFAULT_LEAGUES.slice(), format: "extended", language: defaultLanguage(),
-      countryChoice: "auto", geo: null, geoVpn: null, failed: [], clubs: {} };
+      countryChoice: "auto", geo: null, geoVpn: null, failed: [], clubs: {}, onlyHere: false };
     try {
       var saved = JSON.parse(localStorage.getItem(STORE) || "{}");
       for (var k in d) if (saved[k] !== undefined) d[k] = saved[k];
@@ -190,6 +190,9 @@
     if (r.blocked) return r.blocked.indexOf(country) < 0;
     return true;
   }
+  /** False for a video kept for other countries while "visible here only" is on. A video whose
+   *  countries aren't known, or any video while this device's country isn't, stays. */
+  function visibleHere(v) { return !prefs.onlyHere || availableIn(v, prefs.country) !== false; }
   function sourceScore(stat, format) {
     var fm = stat.formats || {}, total = 0;
     for (var k in fm) total += fm[k];
@@ -475,14 +478,16 @@
           onclick: function () { setFilter("fmt", f[0]); } }, t(f[1]));
       }))));
 
-    var days = [], byDay = {};
+    var days = [], byDay = {}, hiddenBy = {}, hiddenAll = 0;
     feed.matches.slice().sort(function (a, b) { return b.date - a.date; }).forEach(function (m) {
       if (homeFilter.league ? m.league !== homeFilter.league : prefs.leagues.indexOf(m.league) < 0) return;
       if (!teamShown(m)) return;
       var vs = homeFilter.fmt ? m.videos.filter(function (v) { return v.fmt === homeFilter.fmt; }) : m.videos;
       if (!vs.length) return;
-      var best = ranked({ league: m.league, videos: vs }, homeFilter.fmt)[0];
       var k = homeFilter.league ? roundLabel(m) : dayKey(m.date);
+      vs = vs.filter(visibleHere);
+      if (!vs.length) { hiddenBy[k] = (hiddenBy[k] || 0) + 1; hiddenAll++; return; }
+      var best = ranked({ league: m.league, videos: vs }, homeFilter.fmt)[0];
       if (!byDay[k]) { byDay[k] = []; days.push(k); }
       byDay[k].push([m, best]);
     });
@@ -510,8 +515,20 @@
     if (!days.length) {
       var where = homeFilter.league ? leaguesByKey[homeFilter.league].name : t("your_leagues");
       var none = homeFilter.league && clubsOf(homeFilter.league) && !clubsOf(homeFilter.league).length;
-      root.appendChild(el("div", { class: "empty" }, none ? t("clubs_empty", where) : t("no_highlights", where)));
+      if (!hiddenAll) root.appendChild(el("div", { class: "empty" }, none ? t("clubs_empty", where) : t("no_highlights", where)));
     }
+    // So that an empty or thin league (under 3 games) doesn't look broken: why, and the way back. N: the
+    // games hidden in the rounds (days) shown, all of them when nothing is (Android's league rows).
+    var cardsShown = 0, hiddenShown = 0;
+    days.forEach(function (k) { cardsShown += byDay[k].length; hiddenShown += hiddenBy[k] || 0; });
+    if (!days.length) hiddenShown = hiddenAll;
+    if (hiddenShown && (!days.length || (homeFilter.league && cardsShown < 3))) root.appendChild(el("div", { class: "vpn-note hidden-here" },
+      el("span", null, "\uD83D\uDD12 " + tn("hidden_here", hiddenShown)),
+      button({ class: "btn ghost", "data-key": "to-only-here", onclick: function () {
+        go("#/settings");
+        setTimeout(function () { var b = document.querySelector('[data-key="only-here-on"]'); if (b) { b.scrollIntoView({ block: "center" }); b.focus(); } }, 50);
+      } }, t("hidden_here_action")),
+      hasVpnOffers() ? button({ class: "btn ghost", "data-key": "to-vpn", onclick: function () { go("#/vpn"); } }, t("hidden_here_vpn")) : null));
     days.forEach(function (k) {
       root.appendChild(el("h2", { class: "day" }, homeFilter.league ? k : dayLabel(byDay[k][0][0].date)));
       root.appendChild(el("div", { class: "grid" }, byDay[k].map(function (p) { return card(p[0], p[1], !homeFilter.league); })));
@@ -566,7 +583,8 @@
     var lg = leaguesByKey[m.league] || { name: m.league, color: "#888" };
     var blocked = availableIn(v, prefs.country) === false;
     var meta = [source(v.src).short || source(v.src).name];
-    if (m.videos.length > 1) meta.push(t("versions_n", m.videos.length));
+    var nHere = m.videos.filter(visibleHere).length;
+    if (nHere > 1) meta.push(t("versions_n", nHere));
     return button({ class: "card", "data-key": "m-" + m.id, onclick: function () { go("#/m/" + encodeURIComponent(m.id)); } },
       el("div", { class: "thumb" },
         el("img", { src: thumb(v.id), alt: "", loading: "lazy" }),
@@ -624,6 +642,8 @@
     }
     player.view = m.id;
     player.list = ranked(m);
+    var here = player.list.filter(visibleHere);
+    if (here.length) player.list = here;
     var first = null;
     for (var i = 0; i < player.list.length; i++) {
       if (availableIn(player.list[i], prefs.country) !== false && triable(player.list[i])) { first = player.list[i]; break; }
@@ -649,7 +669,7 @@
     var noneHere = m.videos.every(function (v) { return availableIn(v, prefs.country) === false; });
     add(info, [
       el("h1", null, m.home + " – " + m.away),
-      el("div", { class: "sub" }, el("time", { class: "kick" }, kickLabel(m)), " · " + t("versions_n", m.videos.length)),
+      el("div", { class: "sub" }, el("time", { class: "kick" }, kickLabel(m)), player.list.length > 1 ? " · " + t("versions_n", player.list.length) : null),
       noneHere && (hasVpnOffers() || vpnState() === "on") ? el("div", { class: "vpn-note" },
         el("span", null, t("web_vpn_all_blocked", countryName(prefs.country))),
         button({ class: "btn ghost", "data-key": "to-vpn", onclick: function () { go("#/vpn"); } },
@@ -868,6 +888,13 @@
       el("option", { value: "", selected: choice === "" }, t("web_country_unknown")),
       countries.map(function (c) { return el("option", { value: c, selected: c === choice }, flag(c) + " " + countryName(c)); }));
     page.appendChild(el("div", { class: "section" }, el("h2", null, t("web_country")), el("p", null, t("web_country_h")), sel));
+    page.appendChild(el("div", { class: "section" }, el("h2", null, t("only_here")), el("p", null, t("only_here_h")),
+      el("div", { class: "options" }, [false, true].map(function (on) {
+        var n = on ? blockedGames() : 0;
+        return button({ class: "option" + (prefs.onlyHere === on ? " on" : ""), "data-key": on ? "only-here-on" : "only-here-off",
+          onclick: function () { prefs.onlyHere = on; save(); render(); } },
+          el("b", null, t(on ? "only_here_on" : "only_here_off")), n ? el("span", null, tn("hidden_here", n)) : null);
+      }))));
     if (hasVpnOffers()) page.appendChild(el("div", { class: "section" }, el("h2", null, t("vpn_title")), el("p", null, t("web_vpn_intro")),
       button({ class: "btn ghost", "data-key": "to-vpn", onclick: function () { go("#/vpn"); } }, t("vpn_headline"))));
     var armed = false, note = el("span", { class: "reset-note", hidden: true }, t("reset_confirm"));
@@ -881,6 +908,14 @@
     page.appendChild(footer());
     return page;
   }
+  /** The followed games that no version plays here: what "only here" hides (or would). */
+  function blockedGames() {
+    if (!feed || !prefs.country) return 0;
+    return feed.matches.filter(function (m) {
+      return prefs.leagues.indexOf(m.league) >= 0 && teamShown(m) &&
+        m.videos.every(function (v) { return availableIn(v, prefs.country) === false; });
+    }).length;
+  }
   /** Every choice back to a first visit's, the first-run questions included. What the device found
    *  (its country, the videos that don't play here) stays. */
   function resetPrefs() {
@@ -888,7 +923,7 @@
     try { localStorage.removeItem(STORE); sessionStorage.removeItem(STORE + ".filter"); } catch (e) { /* ignore */ }
     for (var k in prefs) delete prefs[k];
     prefs.onboarded = false; prefs.leagues = DEFAULT_LEAGUES.slice(); prefs.format = "extended";
-    prefs.language = defaultLanguage(); prefs.countryChoice = "auto"; prefs.clubs = {};
+    prefs.language = defaultLanguage(); prefs.countryChoice = "auto"; prefs.clubs = {}; prefs.onlyHere = false;
     for (k in keep) prefs[k] = keep[k];
     homeFilter = { league: null, fmt: null };
     save(); countryLeagues();
