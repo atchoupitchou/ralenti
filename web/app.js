@@ -18,13 +18,13 @@
   var FORMATS = ["short", "extended", "condensed"];
   var DEFAULT_BY_LANG = { fr: ["ligue1", "ucl", "top14"], en: ["epl", "ucl"], de: ["bundesliga", "ucl"],
     es: ["laliga", "ucl"], it: ["seriea", "ucl"], pt: ["ligaportugal", "ucl"], nl: ["eredivisie", "ucl"],
-    tr: ["superlig", "ucl"], ar: ["saudi", "ucl"] };
+    tr: ["superlig", "ucl"], ar: ["saudi", "ucl"], th: ["thaileague", "epl", "ucl"], vi: ["vleague", "epl", "ucl"] };
   var DEFAULT_LEAGUES = (function () {
     var l = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
     for (var i = 0; i < l.length; i++) { var c = String(l[i]).slice(0, 2).toLowerCase(); if (DEFAULT_BY_LANG[c]) return DEFAULT_BY_LANG[c]; }
     return DEFAULT_BY_LANG.en;
   })();
-  var FEED_LANGS = ["en", "fr", "es", "de", "it", "pt", "nl", "tr", "ar"];
+  var FEED_LANGS = ["en", "fr", "es", "de", "it", "pt", "nl", "tr", "ar", "th", "vi"];
   // Countries offered in Settings, besides those the feed's channels come from.
   var COUNTRIES = ["FR", "BE", "CH", "LU", "MC", "GB", "IE", "DE", "AT", "ES", "PT", "IT", "NL",
     "US", "CA", "BR", "MX", "AR", "TR", "SA", "AE", "MA", "DZ", "TN", "AU", "JP"];
@@ -598,7 +598,7 @@
   }
   /** A flag for a language: the channel's own country when it speaks it, else the usual one. */
   function langCountry(lang, srcCountry) {
-    var usual = { en: "GB", fr: "FR", es: "ES", de: "DE", it: "IT", pt: "PT", nl: "NL", tr: "TR", ar: "SA" };
+    var usual = { en: "GB", fr: "FR", es: "ES", de: "DE", it: "IT", pt: "PT", nl: "NL", tr: "TR", ar: "SA", th: "TH", vi: "VN" };
     var same = { en: ["GB", "US", "AU", "IE", "CA"], fr: ["FR", "BE", "CH", "CA"], es: ["ES", "MX", "AR", "LATAM"],
       de: ["DE", "AT", "CH"], pt: ["PT", "BR"], ar: ["SA", "AE", "QA"] };
     return (same[lang] || []).indexOf(srcCountry) >= 0 ? srcCountry : (usual[lang] || "INT");
