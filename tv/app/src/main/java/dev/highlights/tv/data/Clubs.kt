@@ -1,0 +1,41 @@
+package dev.highlights.tv.data
+
+import java.util.Calendar
+
+/** The club filter: a game passes when one of its two clubs is picked (or the league has no filter). */
+fun Match.passes(clubs: Map<String, Set<String>>): Boolean {
+    val picked = clubs[league] ?: return true
+    return teams.isEmpty() || teams.any { it in picked }  // feeds older than the filter: shown
+}
+
+/** Picking or unpicking one club; back to "all" (no entry) once every club is picked. */
+fun toggleClub(clubs: Map<String, Set<String>>, league: League, key: String): Map<String, Set<String>> {
+    val all = league.teams.map { it[0] }.toSet()
+    val now = clubs[league.key] ?: all
+    val next = if (key in now) now - key else now + key
+    return if (next.containsAll(all)) clubs - league.key else clubs + (league.key to next)
+}
+
+/** What a league's games are grouped by: their round, else the week (Tuesday to Monday, so a
+ *  weekend round and its Monday game stay together). Same key = same group. */
+fun groupKey(m: Match): String {
+    val r = m.round
+    return when {
+        r?.series != null -> "series-${r.stage}-${r.series}"
+        r?.stage != null -> "stage-${r.stage}-${r.md ?: ""}"
+        r?.week != null -> "week-${r.week}"
+        r?.md != null -> "md-${r.md}"
+        else -> "from-${weekStart(m.date)}"
+    }
+}
+
+/** Start of the Tuesday-to-Monday week holding this time, local midnight, in epoch seconds. */
+fun weekStart(epochSec: Long): Long {
+    val c = Calendar.getInstance().apply {
+        timeInMillis = epochSec * 1000
+        set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+    }
+    val back = (c.get(Calendar.DAY_OF_WEEK) - Calendar.TUESDAY + 7) % 7
+    c.add(Calendar.DAY_OF_YEAR, -back)
+    return c.timeInMillis / 1000
+}

@@ -55,3 +55,48 @@ fun Context.dayLabel(epochSec: Long): String {
             .replaceFirstChar { it.titlecase(Locale.getDefault()) }
     }
 }
+
+/** "Matchday 13", "League phase · Matchday 5", "First round · Celtics – Heat", "Week of 1 December". */
+fun Context.roundLabel(m: dev.highlights.tv.data.Match, league: dev.highlights.tv.data.League?): String {
+    val r = m.round
+    val md = r?.md?.let { getString(R.string.round_md, it) }
+    val stage = r?.stage?.let { s ->
+        when (s) {
+            "LEAGUE_STAGE" -> R.string.stage_league_stage
+            "PLAYOFFS" -> R.string.stage_playoffs
+            "LAST_16" -> R.string.stage_last_16
+            "QUARTER_FINALS" -> R.string.stage_quarter_finals
+            "SEMI_FINALS" -> R.string.stage_semi_finals
+            "FINAL" -> R.string.stage_final
+            "PLAY_IN" -> R.string.stage_play_in
+            "FIRST_ROUND" -> R.string.stage_first_round
+            "CONF_SEMIS" -> R.string.stage_conf_semis
+            "CONF_FINALS" -> R.string.stage_conf_finals
+            "FINALS" -> R.string.stage_finals
+            else -> null
+        }?.let(::getString) ?: s
+    }
+    val names = league?.teams.orEmpty().associate { it[0] to it[1] }
+    val series = r?.series?.split("-")?.joinToString(" – ") { names[it] ?: it }
+    return when {
+        stage != null -> listOfNotNull(stage, md, series).joinToString(" · ")
+        r?.week != null -> getString(R.string.round_week, r.week)
+        md != null -> md
+        else -> getString(R.string.round_week_of, dayMonth(dev.highlights.tv.data.weekStart(m.date)))
+    }
+}
+
+/** "All teams", "3 of 18", for the club filter's button. */
+fun Context.clubsSummary(league: dev.highlights.tv.data.League, clubs: Map<String, Set<String>>): String {
+    val picked = clubs[league.key] ?: return getString(R.string.clubs)
+    return getString(R.string.clubs) + " · " + getString(R.string.clubs_count, picked.size, league.teams.size)
+}
+
+/** "1 December"; in French the first of the month is "1er décembre". */
+fun dayMonth(epochSec: Long, locale: Locale = Locale.getDefault()): String {
+    val d = java.util.Date(epochSec * 1000)
+    val c = Calendar.getInstance().apply { time = d }
+    return if (locale.language == "fr" && c.get(Calendar.DAY_OF_MONTH) == 1)
+        "1er " + SimpleDateFormat("MMMM", locale).format(d)
+    else SimpleDateFormat("d MMMM", locale).format(d)
+}

@@ -47,6 +47,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Star
@@ -100,6 +101,8 @@ import dev.highlights.tv.data.Video
 import dev.highlights.tv.data.availableIn
 import dev.highlights.tv.data.flag
 import dev.highlights.tv.data.formatDuration
+import dev.highlights.tv.data.groupKey
+import dev.highlights.tv.data.passes
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -137,8 +140,9 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
     if (leagueKey != null && leagueKey !in prefs.leagues) leagueKey = null
     BackHandler(enabled = leagueKey != null) { leagueKey = null }
 
-    val inScope = remember(feed, prefs.leagues, leagueKey) {
+    val inScope = remember(feed, prefs.leagues, prefs.clubs, leagueKey) {
         feed.matches.filter { if (leagueKey == null) it.league in prefs.leagues else it.league == leagueKey }
+            .filter { it.passes(prefs.clubs) }
     }
     val counts = remember(inScope) {
         Ranking.FORMATS.associateWith { f -> inScope.count { m -> m.videos.any { it.fmt == f } } }
@@ -161,8 +165,9 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
             }
         } else {
             val lg = leagues[leagueKey]
-            picked.groupBy { dayKey(it.first.date) }.map { (day, items) ->
-                Shelf(day, ctx.dayLabel(items.first().first.date), lg, items,
+            // One row per matchday (cup round, NBA week or series), newest first.
+            picked.groupBy { groupKey(it.first) }.map { (key, items) ->
+                Shelf(key, ctx.roundLabel(items.first().first, lg), lg, items,
                     ctx.resources.getQuantityString(R.plurals.games, items.size, items.size))
             }
         }
@@ -210,13 +215,19 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
         Column(Modifier.fillMaxSize().padding(start = RAIL_W)) {
             Box(Modifier.fillMaxWidth().height(HERO_HEIGHT)) {
                 Column {
-                    TopBar(state, actions, fmt, counts) { fmt = it }
+                    val clubLeague = leagueKey?.let { leagues[it] }?.takeIf { it.teams.isNotEmpty() }
+                    TopBar(state, actions, fmt, counts,
+                        clubs = clubLeague?.let { lg -> ctx.clubsSummary(lg, prefs.clubs) to { actions.openClubs(lg.key) } }
+                    ) { fmt = it }
                     hero?.let { (m, v) -> HeroInfo(m, v, leagues[m.league], state) }
                 }
             }
+            val noClub = leagueKey?.let { prefs.clubs[it]?.isEmpty() } == true
             if (shelves.all { it.items.isEmpty() }) {
                 val where = leagueKey?.let { leagues[it]?.name } ?: ctx.getString(R.string.your_leagues)
-                Text(fmt?.let { ctx.getString(R.string.no_highlights_fmt, ctx.fmtLabel(it), where) }
+                if (noClub) Text(ctx.getString(R.string.clubs_empty, where), color = Muted, fontSize = 16.sp,
+                    modifier = Modifier.padding(horizontal = EDGE, vertical = 12.dp))
+                else Text(fmt?.let { ctx.getString(R.string.no_highlights_fmt, ctx.fmtLabel(it), where) }
                     ?: ctx.getString(R.string.no_highlights, where), color = Muted, fontSize = 16.sp,
                     modifier = Modifier.padding(horizontal = EDGE, vertical = 12.dp))
             }
@@ -242,7 +253,6 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
     }
 }
 
-private fun dayKey(epochSec: Long): String = SimpleDateFormat("yyyyMMdd", Locale.US).format(Date(epochSec * 1000))
 
 
 @Composable
@@ -344,7 +354,8 @@ private fun RailItem(expanded: Boolean, selected: Boolean, label: String, onClic
 // ---------- Top bar: length tabs, then VPN, best channels and settings at the right ----------
 
 @Composable
-private fun TopBar(state: UiState, actions: Actions, fmt: String?, counts: Map<String, Int>, onFormat: (String?) -> Unit) {
+private fun TopBar(state: UiState, actions: Actions, fmt: String?, counts: Map<String, Int>,
+                   clubs: Pair<String, () -> Unit>? = null, onFormat: (String?) -> Unit) {
     Row(Modifier.fillMaxWidth().padding(start = EDGE, end = 36.dp, top = 12.dp, bottom = 2.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         // Nothing above this row: Up stays put instead of jumping into the rail.
@@ -370,6 +381,8 @@ private fun TopBar(state: UiState, actions: Actions, fmt: String?, counts: Map<S
                 color = Muted, fontSize = 13.sp, maxLines = 1,
             )
         }
+        // In a league: which clubs to show.
+        clubs?.let { (label, open) -> TopButton(Icons.Default.Person, label, open, top) }
         // A new version: one press to install it, no Downloader. Red, icon only: the row has no room left.
         if (state.update != null) TopButton(Icons.Default.Refresh, stringResource(R.string.update_short), actions.openUpdate,
             top, compact = true, highlight = true)

@@ -50,7 +50,8 @@ data class VpnOffer(
 }
 
 @Serializable
-data class League(val key: String, val name: String, val sport: String, val color: String)
+data class League(val key: String, val name: String, val sport: String, val color: String,
+                  val teams: List<List<String>> = emptyList())  // this season's clubs: [key, name]
 
 @Serializable
 data class SourceInfo(
@@ -83,7 +84,13 @@ data class Match(
     val away: String,
     val date: Long,
     val videos: List<Video>,
+    val teams: List<String> = emptyList(),  // catalog keys, for the club filter ("epl:ARS" in the cups)
+    val round: Round? = null,
 )
+
+/** Matchday, cup stage, NBA week or playoff series: see backend/highlights/rounds.py. */
+@Serializable
+data class Round(val md: Int? = null, val stage: String? = null, val week: Int? = null, val series: String? = null)
 
 @Serializable
 data class Video(

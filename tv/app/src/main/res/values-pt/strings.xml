@@ -206,4 +206,25 @@
     <string name="sport_football">Futebol</string>
     <string name="sport_basketball">Basquetebol</string>
     <string name="sport_rugby">Râguebi</string>
+    <!-- Rounds (feed: round) and the club filter -->
+    <string name="round_md">Jornada %1$d</string>
+    <string name="round_week">Semana %1$d</string>
+    <string name="round_week_of">Semana de %1$s</string>
+    <string name="stage_league_stage">Fase de liga</string>
+    <string name="stage_playoffs">Play-off</string>
+    <string name="stage_last_16">Oitavos de final</string>
+    <string name="stage_quarter_finals">Quartos de final</string>
+    <string name="stage_semi_finals">Meias-finais</string>
+    <string name="stage_final">Final</string>
+    <string name="stage_play_in">Play-in</string>
+    <string name="stage_first_round">Primeira ronda</string>
+    <string name="stage_conf_semis">Meias-finais de conferência</string>
+    <string name="stage_conf_finals">Finais de conferência</string>
+    <string name="stage_finals">Finais da NBA</string>
+    <string name="clubs">Equipas</string>
+    <string name="clubs_all">Todas</string>
+    <string name="clubs_none">Nenhuma</string>
+    <string name="clubs_count">%1$d de %2$d</string>
+    <string name="clubs_empty">Nenhuma equipa escolhida para %1$s.</string>
+    <string name="clubs_title">Equipas a mostrar · %1$s</string>
 </resources>

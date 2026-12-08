@@ -29,6 +29,7 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -67,7 +68,11 @@ import dev.highlights.tv.ui.Panel
 import dev.highlights.tv.ui.Pill
 import dev.highlights.tv.ui.SpoilerArt
 import dev.highlights.tv.ui.ago
+import dev.highlights.tv.ui.clubsSummary
 import dev.highlights.tv.ui.dayLabel
+import dev.highlights.tv.ui.roundLabel
+import dev.highlights.tv.data.groupKey
+import dev.highlights.tv.data.passes
 import dev.highlights.tv.ui.parseColor
 import dev.highlights.tv.ui.sportEmoji
 import dev.highlights.tv.ui.vivid
@@ -82,7 +87,7 @@ import java.util.Locale
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, onRefresh: () -> Unit,
-              onUpdate: () -> Unit) {
+              onUpdate: () -> Unit, onClubs: (String) -> Unit = {}) {
     val ctx = LocalContext.current
     val feed = state.feed
     val prefs = state.prefs
@@ -97,12 +102,14 @@ fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, o
         val stats = Ranking.statsIndex(feed)
         feed.matches
             .filter { if (leagueKey == null) it.league in prefs.leagues else it.league == leagueKey }
+            .filter { it.passes(prefs.clubs) }
             .mapNotNull { m ->
                 val vs = if (fmt == null) m.videos else m.videos.filter { it.fmt == fmt }
                 if (vs.isEmpty()) null
                 else m to Ranking.rankedVideos(m.copy(videos = vs), prefs.copy(format = fmt ?: prefs.format), state.country, stats).first()
             }
-            .groupBy { dayKey(it.first.date) }.toList()
+            // All leagues: by day. One league: by matchday (cup round, NBA week or series).
+            .groupBy { if (leagueKey == null) "day-" + dayKey(it.first.date) else groupKey(it.first) }.toList()
     }
     val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
@@ -147,13 +154,18 @@ fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, o
                             leading = sportEmoji(lg.sport))
                     }
                 }
-                LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                // A fresh row per league: the Teams chip comes in first and must start on screen.
+                key(leagueKey) { LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    // In a league: which clubs to show, first.
+                    leagueKey?.let { leagues[it] }?.takeIf { it.teams.isNotEmpty() }?.let { lg ->
+                        item(key = "clubs") { PChip(lg.key in prefs.clubs, ctx.clubsSummary(lg, prefs.clubs), { onClubs(lg.key) }) }
+                    }
                     val tabs = listOf(null to R.string.tab_all, "short" to R.string.tab_short,
                         "extended" to R.string.tab_extended, "condensed" to R.string.tab_condensed)
                     items(tabs, key = { it.first ?: "all" }) { (f, label) ->
                         PChip(fmt == f, stringResource(label), { fmt = f })
                     }
-                }
+                } }
             }
         }
         when {
@@ -166,12 +178,15 @@ fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, o
             }
             days.isEmpty() -> item {
                 val where = leagueKey?.let { leagues[it]?.name } ?: stringResource(R.string.your_leagues)
-                Text(stringResource(R.string.no_highlights, where), color = Muted, modifier = Modifier.padding(24.dp))
+                val noClub = leagueKey?.let { prefs.clubs[it]?.isEmpty() } == true
+                Text(stringResource(if (noClub) R.string.clubs_empty else R.string.no_highlights, where), color = Muted,
+                    modifier = Modifier.padding(24.dp))
             }
         }
         days.forEach { (day, games) ->
-            item(key = "day-$day") {
-                Text(ctx.dayLabel(games.first().first.date).uppercase(), fontFamily = Condensed, fontWeight = FontWeight.ExtraBold,
+            item(key = day) {
+                val first = games.first().first
+                Text((if (leagueKey == null) ctx.dayLabel(first.date) else ctx.roundLabel(first, leagues[first.league])).uppercase(), fontFamily = Condensed, fontWeight = FontWeight.ExtraBold,
                     fontSize = 18.sp, color = Color.White, letterSpacing = 0.6.sp,
                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 18.dp, bottom = 6.dp))
             }

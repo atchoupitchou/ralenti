@@ -223,7 +223,7 @@ fun PhoneSettings(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onBack: ()
 }
 
 @Composable
-private fun RoundIcon(icon: ImageVector, label: String?, enabled: Boolean = true, onClick: () -> Unit) {
+internal fun RoundIcon(icon: ImageVector, label: String?, enabled: Boolean = true, onClick: () -> Unit) {
     Box(Modifier.size(48.dp).clip(CircleShape).clickable(enabled = enabled, onClick = onClick), contentAlignment = Alignment.Center) {
         Icon(icon, label, tint = if (enabled) Color.White else Muted.copy(alpha = 0.4f), modifier = Modifier.size(24.dp))
     }
@@ -272,6 +272,42 @@ fun PhoneOnboarding(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: 
             PButton(stringResource(R.string.start_watching), onDone, Modifier.fillMaxWidth(), enabled = p.leagues.isNotEmpty())
             if (p.leagues.isEmpty()) Text(stringResource(R.string.pick_one_league), color = Muted, fontSize = 13.sp,
                 modifier = Modifier.align(Alignment.CenterHorizontally))
+        }
+    }
+}
+
+/** Which clubs of one league the lists show: All, None, then each club to tick. Saved at once. */
+@OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
+@Composable
+fun PhoneClubs(state: UiState, leagueKey: String, update: ((Prefs) -> Prefs) -> Unit, onBack: () -> Unit) {
+    val league = state.feed?.leagues?.find { it.key == leagueKey } ?: return onBack()
+    val picked = state.prefs.clubs[leagueKey]
+    val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    LazyColumn(Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = bottom + 24.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        stickyHeader {
+            Row(Modifier.fillMaxWidth().background(dev.highlights.tv.ui.Bg).statusBarsPadding().height(56.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                RoundIcon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back), onClick = onBack)
+                Text(stringResource(R.string.clubs_title, league.name), fontFamily = Condensed, fontWeight = FontWeight.ExtraBold,
+                    fontSize = 22.sp, color = Color.White, maxLines = 1)
+            }
+        }
+        item {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                PChip(picked == null, stringResource(R.string.clubs_all), { update { it.copy(clubs = it.clubs - leagueKey) } })
+                PChip(picked?.isEmpty() == true, stringResource(R.string.clubs_none),
+                    { update { it.copy(clubs = it.clubs + (leagueKey to emptySet())) } })
+            }
+        }
+        item {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                for ((key, name) in league.teams) {
+                    PChip(picked == null || key in picked, name,
+                        { update { it.copy(clubs = dev.highlights.tv.data.toggleClub(it.clubs, league, key)) } })
+                }
+            }
         }
     }
 }

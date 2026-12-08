@@ -14,6 +14,7 @@ data class Prefs(
     val subtitles: Boolean = false,       // built-in player: YouTube's subtitles
     val vpnPackage: String? = null,
     val feedUrl: String = BuildConfig.FEED_URL,
+    val clubs: Map<String, Set<String>> = emptyMap(),  // league -> clubs shown; no entry = all of them
 )
 
 /** SharedPreferences: read synchronously at startup, so the first frame already has them. */
@@ -38,6 +39,9 @@ class PrefsStore(context: Context) {
             // The feed's first home, saved by earlier versions: now the app's own domain.
             feedUrl = sp.getString("feedUrl", d.feedUrl)!!
                 .let { if (it == "https://atchoupitchou.github.io/ralenti/feed.json") d.feedUrl else it },
+            clubs = sp.getString("clubs", null).orEmpty().split(";").filter { "=" in it }.associate { e ->
+                e.substringBefore("=") to e.substringAfter("=").split(",").filter { it.isNotBlank() }.toSet()
+            },
         )
     }
 
@@ -58,6 +62,8 @@ class PrefsStore(context: Context) {
             .putBoolean("subtitles", p.subtitles)
             .putString("vpnPackage", p.vpnPackage)
             .putString("feedUrl", p.feedUrl)
+            // "ligue1=PSG,OM;ucl=ligue1:PSG": keys never hold = , or ;
+            .putString("clubs", p.clubs.entries.joinToString(";") { (lg, keys) -> lg + "=" + keys.joinToString(",") })
             .apply()
     }
 }

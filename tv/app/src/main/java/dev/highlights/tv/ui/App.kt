@@ -32,6 +32,7 @@ sealed interface Screen {
     data object Settings : Screen
     data object Vpn : Screen
     data object Update : Screen
+    data class Clubs(val league: String) : Screen
     data class Player(val matchId: String, val videoId: String, val chained: Boolean = false) : Screen
 }
 
@@ -44,6 +45,7 @@ class Actions(
     val openSettings: () -> Unit,
     val openUrl: (String) -> Unit,
     val openUpdate: () -> Unit = {},
+    val openClubs: (String) -> Unit = {},
 )
 
 @Composable
@@ -110,6 +112,7 @@ fun App(vm: AppViewModel) {
         openSettings = { push(Screen.Settings) },
         openUrl = { url -> Launcher.openUrl(ctx, url, state.prefs.player) },
         openUpdate = { if (stack.last() != Screen.Update) push(Screen.Update) },
+        openClubs = { lg -> if (stack.last() !is Screen.Clubs) push(Screen.Clubs(lg)) },
     )
 
     HighlightsTheme {
@@ -129,6 +132,7 @@ fun App(vm: AppViewModel) {
                     if (m == null) stack = stack.dropLast(1) else MatchScreen(m, s.fmt, state, actions)
                 }
                 Screen.Sources -> SourcesScreen(state, actions)
+                is Screen.Clubs -> ClubsScreen(state, s.league, vm::updatePrefs)
                 // VPN already up: help to switch country; otherwise (or on request) the offers.
                 Screen.Vpn -> {
                     var offers by rememberSaveable { mutableStateOf(false) }
