@@ -340,6 +340,10 @@
     PLAY_IN: "stage_play_in", FIRST_ROUND: "stage_first_round", CONF_SEMIS: "stage_conf_semis",
     CONF_FINALS: "stage_conf_finals", FINALS: "stage_finals" };
   /** The row a game goes in inside a league: its matchday, stage or series, else its week (Tuesday to Monday). */
+  function tierRank(m) {
+    var i = "ABCD".indexOf((m.round || {}).tier || "-");
+    return i < 0 ? 9 : i;
+  }
   function roundLabel(m) {
     var r = m.round || {};
     var stage = STAGE_KEYS[r.stage] ? t(STAGE_KEYS[r.stage]) : null;
@@ -481,6 +485,15 @@
       var k = homeFilter.league ? roundLabel(m) : dayKey(m.date);
       if (!byDay[k]) { byDay[k] = []; days.push(k); }
       byDay[k].push([m, best]);
+    });
+    // Nations League: within a round (or a day), league A first, then B, C, D, newest first in each
+    // (Clubs.kt byTier). Only the tiered games move, among their own places.
+    days.forEach(function (k) {
+      var g = byDay[k], at = [];
+      g.forEach(function (x, i) { if (tierRank(x[0]) < 9) at.push(i); });
+      var tiered = at.map(function (i) { return [g[i], i]; })
+        .sort(function (a, b) { return tierRank(a[0][0]) - tierRank(b[0][0]) || a[1] - b[1]; });
+      at.forEach(function (i, j) { g[i] = tiered[j][0]; });
     });
     // A long feed (four rounds a league) would slow a TV's browser: the last 7 days (on a league's page,
     // its last round) first, then older ones a chunk at a time.
@@ -746,7 +759,32 @@
 
   // ---------- Settings ----------
 
-  /** The leagues by sport, to tick. plain: a tick instead of the rank (the first visit doesn't talk about order). */
+  /** Where a competition is played, for the league pickers (Places.kt): a continent, then a flag. */
+  var ENGLAND = "\uD83C\uDFF4\uDB40\uDC67\uDB40\uDC62\uDB40\uDC65\uDB40\uDC6E\uDB40\uDC67\uDB40\uDC7F";
+  var PLACES = {
+    epl: ["europe", ENGLAND], laliga: ["europe", "ES"], seriea: ["europe", "IT"], bundesliga: ["europe", "DE"],
+    ligue1: ["europe", "FR"], eredivisie: ["europe", "NL"], ligaportugal: ["europe", "PT"], superlig: ["europe", "TR"],
+    ucl: ["europe", "EU"], uel: ["europe", "EU"], uecl: ["europe", "EU"], unl: ["europe", "EU"],
+    betclicelite: ["europe", "FR"], euroleague: ["europe", "EU"], top14: ["europe", "FR"],
+    championscup: ["europe", "EU"], challengecup: ["europe", "EU"], sixnations: ["europe", "EU"],
+    nba: ["americas", "US"], mls: ["americas", "US"], ligamx: ["americas", "MX"], lpf: ["americas", "AR"],
+    brasileirao: ["americas", "BR"], saudi: ["asia", "SA"], thaileague: ["asia", "TH"], vleague: ["asia", "VN"],
+    aseancup: ["asia", "\uD83C\uDF0F"], nationschamp: ["world", "\uD83C\uDF0D"] };
+  function placeOf(key) {
+    var p = PLACES[key] || ["world", "\uD83C\uDF0D"];
+    return { region: p[0], flag: p[1].length === 2 && /^[A-Z]+$/.test(p[1]) ? flag(p[1]) : p[1] };
+  }
+  var AMERICAS = "US CA MX BR AR CO CL PE UY PY BO EC VE CR PA GT HN SV NI DO CU PR JM".split(" ");
+  var ASIA = "TH VN SA AE QA KW BH OM JO ID MY SG PH KH LA MM JP KR CN TW HK IN PK BD AU NZ".split(" ");
+  /** The continents in the pickers' order: this device's own first (its country), the world-wide ones last. */
+  function regionOrder() {
+    var c = prefs.country || "", home = AMERICAS.indexOf(c) >= 0 ? "americas" : ASIA.indexOf(c) >= 0 ? "asia" : "europe";
+    return [home].concat(["europe", "americas", "asia"].filter(function (r) { return r !== home; }), ["world"]);
+  }
+
+  /** The leagues by sport, then by continent (this device's first), each with its flag; a button per
+   *  sport takes all its leagues (Settings.kt LeaguePicker). plain: a tick instead of the rank (the
+   *  first visit doesn't talk about order). */
   function leagueChips(onChange, plain) {
     var groups = {}, order = [];
     (feed ? feed.leagues : []).forEach(function (l) {
@@ -755,18 +793,31 @@
     });
     var SPORTS = ["football", "basketball", "rugby"];  // as in the app; unknown sports last
     order.sort(function (a, b) { return (SPORTS.indexOf(a) + 99) % 99 - (SPORTS.indexOf(b) + 99) % 99; });
+    var changed = function () { prefs.leaguesPicked = true; save(); onChange(); };
     return order.map(function (sport) {
-      return [el("div", { class: "sport" }, sportEmoji(sport) + " " + t("sport_" + sport)),
-        el("div", { class: "wrapchips" }, groups[sport].map(function (l) {
-          var n = prefs.leagues.indexOf(l.key);
-          return button({ class: "chip" + (n >= 0 ? " on" : ""), "data-key": "pick-" + l.key, onclick: function () {
-            var i = prefs.leagues.indexOf(l.key);
-            if (i >= 0) prefs.leagues.splice(i, 1); else prefs.leagues.push(l.key);
-            prefs.leaguesPicked = true;
-            save(); onChange();
-          } }, el("span", { class: "n" + (n >= 0 ? "" : " off"), "aria-hidden": "true" },
-            n < 0 ? "" : plain ? "✓" : followed().map(function (x) { return x.key; }).indexOf(l.key) + 1), l.name);
-        }))];
+      var inSport = groups[sport], all = inSport.every(function (l) { return prefs.leagues.indexOf(l.key) >= 0; });
+      return [el("div", { class: "sport" }, el("span", null, sportEmoji(sport) + " " + t("sport_" + sport)),
+          button({ class: "chip small", "data-key": "all-" + sport, onclick: function () {
+            var keys = inSport.map(function (l) { return l.key; });
+            if (all) prefs.leagues = prefs.leagues.filter(function (k) { return keys.indexOf(k) < 0; });
+            else keys.forEach(function (k) { if (prefs.leagues.indexOf(k) < 0) prefs.leagues.push(k); });
+            changed();
+          } }, t(all ? "sport_none" : "sport_all"))),
+        regionOrder().map(function (r) {
+          var here = inSport.filter(function (l) { return placeOf(l.key).region === r; });
+          if (!here.length) return null;
+          return el("div", { class: "region" }, el("span", { class: "rname" }, t("region_" + r)),
+            el("div", { class: "wrapchips" }, here.map(function (l) {
+              var n = prefs.leagues.indexOf(l.key);
+              return button({ class: "chip" + (n >= 0 ? " on" : ""), "data-key": "pick-" + l.key, onclick: function () {
+                var i = prefs.leagues.indexOf(l.key);
+                if (i >= 0) prefs.leagues.splice(i, 1); else prefs.leagues.push(l.key);
+                changed();
+              } }, el("span", { class: "n" + (n >= 0 ? "" : " off"), "aria-hidden": "true" },
+                n < 0 ? "" : plain ? "✓" : followed().map(function (x) { return x.key; }).indexOf(l.key) + 1),
+                el("span", { class: "fl", "aria-hidden": "true" }, placeOf(l.key).flag), l.name);
+            })));
+        })];
     });
   }
   function formatOptions(onChange) {
@@ -819,8 +870,29 @@
     page.appendChild(el("div", { class: "section" }, el("h2", null, t("web_country")), el("p", null, t("web_country_h")), sel));
     if (hasVpnOffers()) page.appendChild(el("div", { class: "section" }, el("h2", null, t("vpn_title")), el("p", null, t("web_vpn_intro")),
       button({ class: "btn ghost", "data-key": "to-vpn", onclick: function () { go("#/vpn"); } }, t("vpn_headline"))));
+    var armed = false, note = el("span", { class: "reset-note", hidden: true }, t("reset_confirm"));
+    page.appendChild(el("div", { class: "section" }, el("h2", null, t("reset_title")), el("p", null, t("reset_h")),
+      el("div", { class: "reset-row" },
+        // Two presses: a stray OK must not wipe every choice.
+        button({ class: "btn ghost", "data-key": "reset", onclick: function () {
+          if (!armed) { armed = true; note.hidden = false; return; }
+          resetPrefs();
+        }, onblur: function () { armed = false; note.hidden = true; } }, t("reset_btn")), note)));
     page.appendChild(footer());
     return page;
+  }
+  /** Every choice back to a first visit's, the first-run questions included. What the device found
+   *  (its country, the videos that don't play here) stays. */
+  function resetPrefs() {
+    var keep = { geo: prefs.geo, geoVpn: prefs.geoVpn, failed: prefs.failed };
+    try { localStorage.removeItem(STORE); sessionStorage.removeItem(STORE + ".filter"); } catch (e) { /* ignore */ }
+    for (var k in prefs) delete prefs[k];
+    prefs.onboarded = false; prefs.leagues = DEFAULT_LEAGUES.slice(); prefs.format = "extended";
+    prefs.language = defaultLanguage(); prefs.countryChoice = "auto"; prefs.clubs = {};
+    for (k in keep) prefs[k] = keep[k];
+    homeFilter = { league: null, fmt: null };
+    save(); countryLeagues();
+    location.replace("#/welcome");
   }
   /** Swaps a league with its visible neighbour (Prefs.kt moveLeague). */
   function move(key, dir) {

@@ -34,6 +34,8 @@ vpn_on_more vpn_on_back perk_unblock perk_devices perk_simple perk_privacy perk_
 round_md round_week round_week_of stage_league_stage stage_playoffs stage_last_16 stage_quarter_finals
 stage_semi_finals stage_final stage_play_in stage_first_round stage_conf_semis stage_conf_finals stage_finals
 clubs clubs_all clubs_none clubs_count clubs_empty vpn_state_on vpn_state_off vpn_change_country
+region_europe region_americas region_asia region_world sport_all sport_none
+reset_title reset_h reset_btn reset_confirm
 """.split()
 
 
