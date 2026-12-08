@@ -1,6 +1,6 @@
 # Ce que Ralenti couvre aujourd'hui
 
-*État au 8 décembre 2026, appli 0.7.0. À tenir à jour à chaque ajout ou retrait.*
+*État au 8 décembre 2026, appli 0.7.5. À tenir à jour à chaque ajout ou retrait.*
 
 ## En une phrase
 
@@ -38,38 +38,38 @@ les 15 minutes par GitHub Actions et servi par GitHub Pages derrière Cloudflare
 
 ## Sports et compétitions : 3 sports, 28 compétitions, 68 chaînes
 
-Mesuré dans le flux en ligne le 8 décembre 2026 (le flux garde 10 jours de matchs).
+Mesuré dans le flux en ligne le 8 décembre 2026, appli 0.7.5. Le flux garde 4 journées par championnat (4 semaines quand la journée n'est pas connue), 2 semaines pour la NBA, et les tournois de sélections en entier : 1 154 matchs, 1,1 Mo.
 
-| Compétition | Sport | Matchs (10 derniers jours) | Chaînes actives | Langues de commentaire |
+| Compétition | Sport | Matchs dans le flux | Chaînes actives | Langues de commentaire |
 |---|---|---|---|---|
-| NBA (`nba`) | Basket | 58 | 7 | de, en, es, fr, pt, tr |
-| Premier League (`epl`) | Football | 29 | 25 | en, es, fr, th, tr, vi |
-| LaLiga (`laliga`) | Football | 21 | 11 | en, es, fr, pt, th, tr |
-| Serie A (`seriea`) | Football | 19 | 12 | en, es, fr, it, pt, th, tr |
-| Bundesliga (`bundesliga`) | Football | 19 | 10 | en, es, fr, pt, th |
-| Ligue 1 (`ligue1`) | Football | 18 | 9 | en, es, fr, pt, th, tr |
-| Eredivisie (`eredivisie`) | Football | 16 | 3 | en, nl, tr |
-| Liga Portugal (`ligaportugal`) | Football | 19 | 6 | en, fr, pt, tr |
-| Saudi Pro League (`saudi`) | Football | 13 | 3 | ar, en, tr |
-| Süper Lig (`superlig`) | Football | 17 | 6 | en, es, fr, th, tr |
-| Thai League 1 (`thaileague`) | Football | 11 | 2 | th |
-| V.League 1 (`vleague`) | Football | 9 | 2 | vi |
-| Betclic Élite (`betclicelite`) | Basket | 7 | 1 | fr |
-| EuroLeague (`euroleague`) | Basket | 12 | 4 | en, fr, tr |
-| Champions League (`ucl`) | Football | 18 | 8 | en, fr, pt |
-| Europa League (`uel`) | Football | 18 | 5 | en, fr, pt |
-| Conference League (`uecl`) | Football | 16 | 2 | en |
-| Nations League (`unl`) | Football | 6 | 1 | en |
+| NBA (`nba`) | Basket | 81 | 7 | de, en, es, fr, pt, tr |
+| Premier League (`epl`) | Football | 40 | 25 | en, es, fr, th, tr, vi |
+| LaLiga (`laliga`) | Football | 33 | 11 | en, es, fr, pt, th, tr |
+| Serie A (`seriea`) | Football | 45 | 12 | en, es, fr, it, pt, th, tr |
+| Bundesliga (`bundesliga`) | Football | 41 | 11 | en, es, fr, pt, th |
+| Ligue 1 (`ligue1`) | Football | 38 | 9 | en, es, fr, pt, th, tr |
+| Eredivisie (`eredivisie`) | Football | 41 | 3 | en, nl, th, tr |
+| Liga Portugal (`ligaportugal`) | Football | 40 | 6 | en, fr, pt, tr |
+| Saudi Pro League (`saudi`) | Football | 41 | 3 | ar, en, tr |
+| Süper Lig (`superlig`) | Football | 39 | 6 | en, es, fr, th, tr |
+| Thai League 1 (`thaileague`) | Football | 29 | 2 | th |
+| V.League 1 (`vleague`) | Football | 27 | 2 | vi |
+| Betclic Élite (`betclicelite`) | Basket | 31 | 1 | fr |
+| EuroLeague (`euroleague`) | Basket | 42 | 4 | en, fr, tr |
+| Champions League (`ucl`) | Football | 74 | 14 | en, es, fr, it, pt, th |
+| Europa League (`uel`) | Football | 73 | 8 | en, es, fr, it, pt, th |
+| Conference League (`uecl`) | Football | 72 | 5 | en, it, pt, th |
+| Nations League (`unl`) | Football | 156 | 7 | en, es, it, pt, th |
 | ASEAN Cup (`aseancup`) | Football | 0 | 0 | — |
-| Top 14 (`top14`) | Rugby | 7 | 1 | fr |
+| Top 14 (`top14`) | Rugby | 28 | 1 | fr |
 | Six Nations (`sixnations`) | Rugby | 0 | 0 | — |
-| Nations Championship (`nationschamp`) | Rugby | 4 | 2 | en, it |
-| Liga MX (`ligamx`) | Football | 1 (correctif en attente) | 1 | es |
-| MLS (`mls`) | Football | 9 | 1 | en |
-| Liga Profesional, Argentine (`lpf`) | Football | 8 | 2 | es |
-| Brasileirão (`brasileirao`) | Football | 8 | 1 (ge tv pas encore remonté) | pt |
-| Champions Cup (`championscup`) | Rugby | 0 (2e journée les 11-13 décembre) | 1 | en, fr |
-| Challenge Cup (`challengecup`) | Rugby | 0 | 1 | en, fr |
+| Nations Championship (`nationschamp`) | Rugby | 28 | 2 | en, it |
+| Liga MX (`ligamx`) | Football | 22 | 1 | es |
+| MLS (`mls`) | Football | 40 | 3 | en, es |
+| Liga Profesional, Argentine (`lpf`) | Football | 32 | 2 | es |
+| Brasileirão (`brasileirao`) | Football | 40 | 2 | pt |
+| Champions Cup (`championscup`) | Rugby | 12 | 2 | en, fr |
+| Challenge Cup (`challengecup`) | Rugby | 9 | 1 | en, fr |
 
 - Les coupes (Ligue des champions, Ligue Europa, Ligue Conférence, Ligue des nations, ASEAN Cup)
   sont reconnues au nom de la compétition dans le titre, quelle que soit la chaîne.
@@ -81,8 +81,14 @@ Mesuré dans le flux en ligne le 8 décembre 2026 (le flux garde 10 jours de mat
   et Challenge Cup. Les quatre championnats d'Amérique s'arrêtent de mi-décembre à fin janvier.
   La Champions Cup et la Challenge Cup ont une seule chaîne : la version française n'est visible
   qu'en France, la version anglaise est bloquée en France.
-- Les manches (journée, tour, série de playoffs NBA) viennent de football-data.org pour 8
-  compétitions ; les dates de la NBA 2026-27 sont estimées et à vérifier au printemps.
+- Les journées viennent de football-data.org (8 compétitions, plus le Brasileirão), des API
+  officielles de l'UEFA, de l'EuroLeague et de la MLS, du jeu de fantasy de la Saudi Pro League,
+  et des calendriers saisis à la main (`perimetre/calendriers/`, copiés dans
+  `backend/highlights/calendars/`) pour la Süper Lig, la V.League, le Top 14, les coupes
+  d'Europe de rugby et le Six Nations. Pas encore de journées pour la Liga MX et la Liga
+  Profesional (calendriers 2027 attendus mi-décembre), ni pour la Thai League et la Betclic
+  Élite (groupées par semaine). Les dates de la NBA 2026-27 sont estimées et à vérifier au
+  printemps.
 
 ## Chaînes, par langue de commentaire
 
