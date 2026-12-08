@@ -9,7 +9,7 @@ with the install site from GitHub Pages at ralenti.app; clients read it.
 |---|---|---|---|
 | Folder | `~/git/youtube` | `~/git/youtube/.claude/worktrees/web` | `~/git/youtube/.claude/worktrees/perimetre` |
 | Branch | `main` | `web` | `perimetre` |
-| herdr tab | `ralenti / android` | `ralenti / web` | `ralenti / perimetre` |
+| herdr tab | `Ralenti.app / android` | `Ralenti.app / web` | `Ralenti.app / perimetre` |
 | Address (8 Dec 2026) | `t1q`, also named `android` | `t17` | `t1v` |
 | Owns | `tv/`, `backend/`, `docs/site/matches.py` | `web/`, the install site: `docs/site/build.py` and `docs/install/` | `perimetre/` |
 
