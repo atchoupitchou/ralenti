@@ -439,8 +439,13 @@
   function header() {
     return el("div", { class: "top" },
       el("div", { class: "brand" }, el("img", { src: "../assets/logo.svg", alt: "" }), el("span", null, "Ralenti")),
-      // Where you appear to be, and the way to the VPN screen (the app's 📍 button).
-      hasVpnOffers()
+      // Local (only what plays in the country YouTube sees us in) or international (every broadcaster):
+      // one press switches. Local is the light mode, for those without a VPN (Home.kt).
+      button({ class: "where-btn mode", "data-key": "mode", "aria-pressed": prefs.onlyHere ? "true" : "false",
+        onclick: function () { setLocal(!prefs.onlyHere); } },
+        prefs.onlyHere ? (prefs.country ? flag(prefs.country) + " " : "") + t("only_here_on") : "\uD83C\uDF0D " + t("only_here_off")),
+      // International: where you appear to be, and the way to the VPN screen (the app's 📍 button).
+      prefs.onlyHere ? null : hasVpnOffers()
         ? button({ class: "where-btn", "data-key": "to-vpn-top", "aria-label": t("vpn_headline"), onclick: function () { go("#/vpn"); } },
             el("span", { class: "pin", html: ICON.pin }),
             prefs.country ? el("span", { class: "cc" }, flag(prefs.country), el("span", { class: "code" }, " " + prefs.country)) : null,
@@ -449,6 +454,8 @@
         : prefs.country ? el("span", { class: "where" }, flag(prefs.country) + " " + prefs.country) : null,
       button({ class: "icon-btn", "aria-label": t("settings"), "data-key": "settings", html: ICON.gear, onclick: function () { go("#/settings"); } }));
   }
+
+  function setLocal(on) { prefs.onlyHere = on; save(); render(); }
 
   function homeView() {
     var root = el("div", { class: "wrap" }, header());
@@ -523,12 +530,8 @@
     days.forEach(function (k) { cardsShown += byDay[k].length; hiddenShown += hiddenBy[k] || 0; });
     if (!days.length) hiddenShown = hiddenAll;
     if (hiddenShown && (!days.length || (homeFilter.league && cardsShown < 3))) root.appendChild(el("div", { class: "vpn-note hidden-here" },
-      el("span", null, "\uD83D\uDD12 " + tn("hidden_here", hiddenShown)),
-      button({ class: "btn ghost", "data-key": "to-only-here", onclick: function () {
-        go("#/settings");
-        setTimeout(function () { var b = document.querySelector('[data-key="only-here-on"]'); if (b) { b.scrollIntoView({ block: "center" }); b.focus(); } }, 50);
-      } }, t("hidden_here_action")),
-      hasVpnOffers() ? button({ class: "btn ghost", "data-key": "to-vpn", onclick: function () { go("#/vpn"); } }, t("hidden_here_vpn")) : null));
+      el("span", null, tn("hidden_here", hiddenShown)),
+      button({ class: "btn ghost", "data-key": "to-intl", onclick: function () { setLocal(false); } }, t("hidden_here_action"))));
     days.forEach(function (k) {
       root.appendChild(el("h2", { class: "day" }, homeFilter.league ? k : dayLabel(byDay[k][0][0].date)));
       root.appendChild(el("div", { class: "grid" }, byDay[k].map(function (p) { return card(p[0], p[1], !homeFilter.league); })));
@@ -889,11 +892,12 @@
       countries.map(function (c) { return el("option", { value: c, selected: c === choice }, flag(c) + " " + countryName(c)); }));
     page.appendChild(el("div", { class: "section" }, el("h2", null, t("web_country")), el("p", null, t("web_country_h")), sel));
     page.appendChild(el("div", { class: "section" }, el("h2", null, t("only_here")), el("p", null, t("only_here_h")),
-      el("div", { class: "options" }, [false, true].map(function (on) {
-        var n = on ? blockedGames() : 0;
+      el("div", { class: "options" }, [true, false].map(function (on) {
+        var n = on ? blockedGames() : 0, sub = on
+          ? [prefs.country ? flag(prefs.country) + " " + prefs.country : null, n ? tn("hidden_here", n) : null].filter(Boolean).join(" · ")
+          : "\uD83C\uDF0D " + t("onb_vpn_yes_h");
         return button({ class: "option" + (prefs.onlyHere === on ? " on" : ""), "data-key": on ? "only-here-on" : "only-here-off",
-          onclick: function () { prefs.onlyHere = on; save(); render(); } },
-          el("b", null, t(on ? "only_here_on" : "only_here_off")), n ? el("span", null, tn("hidden_here", n)) : null);
+          onclick: function () { setLocal(on); } }, el("b", null, t(on ? "only_here_on" : "only_here_off")), sub ? el("span", null, sub) : null);
       }))));
     if (hasVpnOffers()) page.appendChild(el("div", { class: "section" }, el("h2", null, t("vpn_title")), el("p", null, t("web_vpn_intro")),
       button({ class: "btn ghost", "data-key": "to-vpn", onclick: function () { go("#/vpn"); } }, t("vpn_headline"))));
@@ -1065,11 +1069,18 @@
 
   var onbFrom = null; // the step shown last: where the bar starts from and which way the step slides in
   function onbDone() { prefs.onboarded = true; save(); location.replace("#/"); }
+  /** First run: without a VPN, local (only what plays here); with one, international (Settings.kt ModePicker). */
+  function modeOptions() {
+    return el("div", { class: "options" }, [[true, "\uD83D\uDCCD ", "onb_vpn_no"], [false, "\uD83C\uDF0D ", "onb_vpn_yes"]].map(function (o) {
+      return button({ class: "option" + (prefs.onlyHere === o[0] ? " on" : ""), "data-key": o[0] ? "mode-local" : "mode-intl",
+        onclick: function () { prefs.onlyHere = o[0]; save(); render(); } }, el("b", null, o[1] + t(o[2])), el("span", null, t(o[2] + "_h")));
+    }));
+  }
   function welcomeView() {
     var step = view.step || 0, from = onbFrom;
     onbFrom = step;
     var moved = from !== null && from !== step;
-    var pct = function (s) { return Math.round(s / 3 * 100); };
+    var pct = function (s) { return Math.round(s / 4 * 100); };
     var fill = el("i", { style: "width:" + pct(moved ? from : step) + "%" });
     if (moved) requestAnimationFrame(function () { requestAnimationFrame(function () { fill.style.width = pct(step) + "%"; }); });
     var shell = el("div", { class: "onb" + (step === 0 ? " intro" : "") });
@@ -1077,9 +1088,9 @@
       step > 0
         ? button({ class: "icon-btn", "aria-label": t("back"), "data-key": "prev", html: ICON.back, onclick: function () { history.back(); } })
         : el("img", { class: "onb-logo", src: "../assets/logo.svg", alt: "Ralenti" }),
-      el("div", { class: "onb-bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "3", "aria-valuenow": String(step),
-        "aria-label": t("step_n", step, 3) }, fill),
-      el("span", { class: "onb-count", "aria-hidden": "true" }, step ? step + " / 3" : "")));
+      el("div", { class: "onb-bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "4", "aria-valuenow": String(step),
+        "aria-label": t("step_n", step, 4) }, fill),
+      el("span", { class: "onb-count", "aria-hidden": "true" }, step ? step + " / 4" : "")));
     var body = el("div", { class: "onb-body" + (moved ? (step > from ? " fwd" : " back") : "") });
     var foot = el("div", { class: "onb-foot" });
     if (step === 0) {
@@ -1091,14 +1102,15 @@
       add(foot, [button({ class: "btn", "data-key": "start", onclick: function () { go("#/welcome/1"); } }, t("web_onb_go")),
         button({ class: "onb-skip", "data-key": "skip", onclick: onbDone }, t("web_onb_skip"))]);
     } else {
-      var keys = [null, "leagues", "length", "lang"][step];
-      add(body, [el("h1", null, t("web_onb_" + keys + "_t")), el("p", { class: "hint" }, t("web_onb_" + keys + "_h"))]);
-      if (!feed) body.appendChild(el("p", { class: "muted" }, feedError ? t("feed_error", feedError) : t("loading")));
+      var keys = [null, "web_onb_leagues", "web_onb_length", "web_onb_lang", "onb_vpn"][step];
+      add(body, [el("h1", null, t(keys + "_t")), el("p", { class: "hint" }, t(keys + "_h"))]);
+      if (step === 4) body.appendChild(modeOptions());
+      else if (!feed) body.appendChild(el("p", { class: "muted" }, feedError ? t("feed_error", feedError) : t("loading")));
       else add(body, step === 1 ? el("div", { class: "onb-leagues" }, leagueChips(render, true)) : step === 2 ? formatOptions(render) : languageOptions(render));
       var stuck = step === 1 && feed && !followed().length;
       add(foot, [button({ class: "btn" + (stuck ? " dim" : ""), "data-key": "next", "aria-disabled": stuck ? "true" : null,
-        onclick: function () { if (stuck) return; if (step < 3) go("#/welcome/" + (step + 1)); else onbDone(); } },
-        t(step < 3 ? "web_onb_next" : "web_onb_done")),
+        onclick: function () { if (stuck) return; if (step < 4) go("#/welcome/" + (step + 1)); else onbDone(); } },
+        t(step < 4 ? "web_onb_next" : "web_onb_done")),
         el("span", { class: "onb-err", role: "status" }, stuck ? t("web_onb_pick") : "")]);
     }
     shell.appendChild(body);
