@@ -2,7 +2,7 @@
 
 - **Proposée le :** 2026-12-08, par l'utilisateur
 - **Type :** ce que montre l'appli (durée de l'historique)
-- **Statut :** à l'étude
+- **Statut :** acceptée
 
 ## L'idée
 
@@ -81,4 +81,10 @@ Version : **0.8.0** (changement que les utilisateurs voient).
 
 ## Décision
 
-À venir.
+2026-12-08, l'utilisateur accepte la recommandation telle quelle :
+- 4 journées par championnat (4 semaines quand la journée n'est pas connue), 2 semaines pour la NBA ;
+- l'accueil garde la dernière journée, les précédentes sont sur la page de la ligue ;
+- les tournois de sélections restent en entier ; les coupes d'Europe de clubs gardent 4 journées ;
+- en plus : remonter la 1re journée des coupes d'Europe de rugby (16-18 octobre).
+
+Confié à l'agent Android (flux et appli) et à l'agent web (fil et page de ligue).
