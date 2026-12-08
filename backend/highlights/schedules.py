@@ -3,6 +3,7 @@
 - UEFA (uefa.com's match API, no key): Europa League, Conference League, Nations League.
 - EuroLeague (its official API): the season's games, round by round.
 - MLS (mlssoccer.com's stats API): regular season matchdays, then the playoff rounds.
+- Saudi Pro League (the league's fantasy game): gameweeks.
 
 Games land in ext_matches with the columns rounds.annotate reads from fd_matches (stage, matchday,
 our team keys), at most once an hour per competition. A failure only leaves the rounds out.
@@ -133,6 +134,16 @@ def mls(now: datetime) -> list[tuple]:
     return out
 
 
+def saudi(now: datetime) -> list[tuple]:
+    """The Saudi Pro League's fantasy game: each fixture's gameweek ("event"), game by game since
+    gameweeks overlap in midweek."""
+    base = "https://en.fantasy.spl.com.sa/api"
+    teams = {t["id"]: [t.get("name"), t.get("short_name")] for t in _get(f"{base}/bootstrap-static/")["teams"]}
+    return [(f["id"], _ts(f["kickoff_time"]), f.get("event"), None, teams.get(f["team_h"], [None, None]),
+             teams.get(f["team_a"], [None, None]))
+            for f in _get(f"{base}/fixtures/") if f.get("kickoff_time") and f.get("event")]
+
+
 def _key(league: str, names: list) -> str | None:
     lg = "ucl" if league in ("uel", "uecl") else league  # club cups: "league:KEY", as for the Champions League
     if league == "unl":
@@ -155,6 +166,7 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
     jobs = {lg: (lambda lg=lg: uefa(lg, nowdt)) for lg in UEFA}
     jobs["euroleague"] = lambda: euroleague(nowdt)
     jobs["mls"] = lambda: mls(nowdt)
+    jobs["saudi"] = lambda: saudi(nowdt)
     stored = 0
     for league, job in jobs.items():
         last = db.execute("SELECT v FROM meta WHERE k=?", (f"ext_fetched:{league}",)).fetchone()

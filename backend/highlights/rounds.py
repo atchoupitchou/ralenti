@@ -20,6 +20,7 @@ import sqlite3
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 
+from . import calendars
 from .classify import team_name
 from .teams import TEAMS
 
@@ -129,6 +130,8 @@ def annotate(db: sqlite3.Connection, feed: dict, now: int) -> None:
             rnd = max(games, key=lambda g: g[0])[1] if games else None
             if games:  # the organiser's kick-off time, for the apps' dates
                 m["kickoff"] = max(g[0] for g in games)
+        if not rnd:  # a calendar typed in by hand, for leagues no API numbers
+            rnd = calendars.round_for(m["league"], m["teams"], m["date"])
         if rnd:
             m["round"] = rnd
 
