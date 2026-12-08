@@ -1,10 +1,12 @@
 """Builds the ralenti.app install site in every language the app speaks.
 
 French lives at the root (the address people type in Downloader), the others under /en/, /de/,
-/es/, /it/. On a first visit to the root, a browser in another language is sent to its own page
-(English when we don't speak it); picking a language in the header is remembered.
+/es/, /it/. On a first visit to the root, a browser in another language is offered its own page
+(English when we don't speak it) without being moved, so search engines index the French page;
+a language picked on the site is remembered and honoured at once.
 
-    python3 docs/site/build.py     # writes docs/install/index.html and docs/install/<lang>/index.html
+    python3 docs/site/build.py     # writes docs/install/index.html, docs/install/<lang>/index.html,
+                                   # docs/install/sitemap.xml and docs/install/robots.txt
 """
 from pathlib import Path
 from string import Template
@@ -773,6 +775,11 @@ $redirect<style>
   @media (hover: hover) { .devices a:hover { background: var(--panel); } .more summary:hover { color: #fff; } }
 $device_css
 
+  /* On the root, for a browser in another language: a bar offering its own page. */
+  .lang-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem 1.2rem; background: var(--panel2); border-bottom: 1px solid var(--line); padding: .55rem var(--gutter); padding-top: calc(.55rem + env(safe-area-inset-top)); font-size: .95rem; }
+  .lang-hint a { font-weight: 600; }
+  .lang-hint button { background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; padding: .3rem .4rem; min-height: 2.2rem; }
+
   /* Every competition, by sport. */
   .sports { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin-top: 1.6rem; }
   .sport { background: var(--panel); border-radius: var(--radius); padding: 1.3rem 1.4rem; }
@@ -943,16 +950,38 @@ $device_css
 </html>
 """)
 
-# Only on the root: a first visit from a browser in another language goes to its page.
+# Only on the root. A language picked before on the site is honoured at once. Otherwise nothing moves:
+# search engines read the root in English with no stored choice, and must find the French page there, so a
+# browser in another language gets a bar offering its own page instead of a redirect.
+LANG_HINT = {
+    "en": ("Read this page in English", "No thanks"),
+    "de": ("Diese Seite auf Deutsch lesen", "Nein danke"),
+    "es": ("Leer esta página en español", "No, gracias"),
+    "it": ("Leggi questa pagina in italiano", "No, grazie"),
+}
+
 REDIRECT = Template("""<script>
   (function () {
-    var pages = $pages, pick;
+    var pages = $pages, hints = $hints, pick;
     try { pick = localStorage.getItem("lang"); } catch (e) {}
-    if (!pick) {
-      var wanted = (navigator.languages || [navigator.language || ""]).map(function (l) { return l.slice(0, 2).toLowerCase(); });
-      pick = wanted.filter(function (l) { return l in pages; })[0] || "en";
+    if (pick) {
+      if (pick !== "$root" && pick in pages) location.replace(pages[pick] + location.hash);
+      return;
     }
-    if (pick !== "$root" && pick in pages) location.replace(pages[pick] + location.hash);
+    var wanted = (navigator.languages || [navigator.language || ""]).map(function (l) { return l.slice(0, 2).toLowerCase(); });
+    if (wanted.filter(function (l) { return l in pages; })[0] === "$root") return;
+    var lang = wanted.filter(function (l) { return l in hints; })[0] || "en";
+    document.addEventListener("DOMContentLoaded", function () {
+      var bar = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
+      bar.className = "lang-hint"; bar.lang = lang;
+      go.href = pages[lang]; go.hreflang = lang; go.textContent = hints[lang][0] + " \u2192";
+      no.type = "button"; no.textContent = hints[lang][1];
+      function keep(l) { try { localStorage.setItem("lang", l); } catch (e) {} }
+      go.addEventListener("click", function () { keep(lang); });
+      no.addEventListener("click", function () { keep("$root"); bar.remove(); });
+      bar.appendChild(go); bar.appendChild(no);
+      document.body.insertBefore(bar, document.body.firstChild);
+    });
   })();
 </script>
 """)
@@ -994,7 +1023,8 @@ def build() -> list[Path]:
             f'<a href="{up}{path(l)}" hreflang="{l}" lang="{l}"' + (' aria-current="page"' if l == lang else "")
             + f">{l.upper()}</a>" for l in LANGS)
         redirect = REDIRECT.substitute(
-            pages=json.dumps({l: path(l) or "./" for l in LANGS}), root=ROOT_LANG) if lang == ROOT_LANG else ""
+            pages=json.dumps({l: path(l) or "./" for l in LANGS}), root=ROOT_LANG,
+            hints=json.dumps(LANG_HINT, ensure_ascii=False)) if lang == ROOT_LANG else ""
         strings = dict(T[lang])
         chips = "".join(f'<a href="#i-{d}" data-dev="{d}">{strings["dev_" + d]}</a>' for d in DEVICES)
         coverage = "".join(
@@ -1009,7 +1039,18 @@ def build() -> list[Path]:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")
         written.append(out)
-    return written
+    links = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="https://ralenti.app/{path(l)}"/>' for l in LANGS)
+    links += '\n    <xhtml:link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/"/>'
+    urls = [f"  <url>\n    <loc>https://ralenti.app/{path(l)}</loc>{links}\n  </url>" for l in LANGS]
+    urls.append("  <url>\n    <loc>https://ralenti.app/tv/</loc>\n  </url>")
+    sitemap = OUT / "sitemap.xml"
+    sitemap.write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+                       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                       'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n",
+                       encoding="utf-8")
+    robots = OUT / "robots.txt"
+    robots.write_text("User-agent: *\nAllow: /\n\nSitemap: https://ralenti.app/sitemap.xml\n", encoding="utf-8")
+    return written + [sitemap, robots]
 
 
 if __name__ == "__main__":

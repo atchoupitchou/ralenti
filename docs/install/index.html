@@ -30,13 +30,26 @@
 </script>
 <script>
   (function () {
-    var pages = {"fr": "./", "en": "en/", "de": "de/", "es": "es/", "it": "it/"}, pick;
+    var pages = {"fr": "./", "en": "en/", "de": "de/", "es": "es/", "it": "it/"}, hints = {"en": ["Read this page in English", "No thanks"], "de": ["Diese Seite auf Deutsch lesen", "Nein danke"], "es": ["Leer esta página en español", "No, gracias"], "it": ["Leggi questa pagina in italiano", "No, grazie"]}, pick;
     try { pick = localStorage.getItem("lang"); } catch (e) {}
-    if (!pick) {
-      var wanted = (navigator.languages || [navigator.language || ""]).map(function (l) { return l.slice(0, 2).toLowerCase(); });
-      pick = wanted.filter(function (l) { return l in pages; })[0] || "en";
+    if (pick) {
+      if (pick !== "fr" && pick in pages) location.replace(pages[pick] + location.hash);
+      return;
     }
-    if (pick !== "fr" && pick in pages) location.replace(pages[pick] + location.hash);
+    var wanted = (navigator.languages || [navigator.language || ""]).map(function (l) { return l.slice(0, 2).toLowerCase(); });
+    if (wanted.filter(function (l) { return l in pages; })[0] === "fr") return;
+    var lang = wanted.filter(function (l) { return l in hints; })[0] || "en";
+    document.addEventListener("DOMContentLoaded", function () {
+      var bar = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
+      bar.className = "lang-hint"; bar.lang = lang;
+      go.href = pages[lang]; go.hreflang = lang; go.textContent = hints[lang][0] + " →";
+      no.type = "button"; no.textContent = hints[lang][1];
+      function keep(l) { try { localStorage.setItem("lang", l); } catch (e) {} }
+      go.addEventListener("click", function () { keep(lang); });
+      no.addEventListener("click", function () { keep("fr"); bar.remove(); });
+      bar.appendChild(go); bar.appendChild(no);
+      document.body.insertBefore(bar, document.body.firstChild);
+    });
   })();
 </script>
 <style>
@@ -170,6 +183,11 @@
   html[data-device="desk"] .hv.desk { display: block; }
   html[data-device="desk"] .panel:not(.desk) { display: none; }
   html[data-device="desk"] .devices a[data-dev="desk"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+
+  /* On the root, for a browser in another language: a bar offering its own page. */
+  .lang-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem 1.2rem; background: var(--panel2); border-bottom: 1px solid var(--line); padding: .55rem var(--gutter); padding-top: calc(.55rem + env(safe-area-inset-top)); font-size: .95rem; }
+  .lang-hint a { font-weight: 600; }
+  .lang-hint button { background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; padding: .3rem .4rem; min-height: 2.2rem; }
 
   /* Every competition, by sport. */
   .sports { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin-top: 1.6rem; }

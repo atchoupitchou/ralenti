@@ -160,6 +160,11 @@
   html[data-device="desk"] .panel:not(.desk) { display: none; }
   html[data-device="desk"] .devices a[data-dev="desk"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 
+  /* On the root, for a browser in another language: a bar offering its own page. */
+  .lang-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem 1.2rem; background: var(--panel2); border-bottom: 1px solid var(--line); padding: .55rem var(--gutter); padding-top: calc(.55rem + env(safe-area-inset-top)); font-size: .95rem; }
+  .lang-hint a { font-weight: 600; }
+  .lang-hint button { background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; padding: .3rem .4rem; min-height: 2.2rem; }
+
   /* Every competition, by sport. */
   .sports { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin-top: 1.6rem; }
   .sport { background: var(--panel); border-radius: var(--radius); padding: 1.3rem 1.4rem; }

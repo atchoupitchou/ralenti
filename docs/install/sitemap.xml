@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://ralenti.app/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ralenti.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ralenti.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ralenti.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ralenti.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ralenti.app/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/"/>
+  </url>
+  <url>
+    <loc>https://ralenti.app/en/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ralenti.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ralenti.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ralenti.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ralenti.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ralenti.app/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/"/>
+  </url>
+  <url>
+    <loc>https://ralenti.app/de/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ralenti.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ralenti.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ralenti.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ralenti.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ralenti.app/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/"/>
+  </url>
+  <url>
+    <loc>https://ralenti.app/es/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ralenti.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ralenti.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ralenti.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ralenti.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ralenti.app/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/"/>
+  </url>
+  <url>
+    <loc>https://ralenti.app/it/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ralenti.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ralenti.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ralenti.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ralenti.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ralenti.app/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/"/>
+  </url>
+  <url>
+    <loc>https://ralenti.app/tv/</loc>
+  </url>
+</urlset>
