@@ -76,7 +76,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun onStart() {
         detectCountry()
         if (System.currentTimeMillis() - lastRefresh > 30_000) refresh()
-        if (System.currentTimeMillis() - lastUpdateCheck > 6 * 3600_000L) checkUpdate()
+        // Each return to the app after an hour: Android keeps it in memory, so "reopening" it is a return.
+        if (System.currentTimeMillis() - lastUpdateCheck > 3600_000L) checkUpdate()
     }
 
     /** Every time the app is in front again, including after a dialog that covered it without
