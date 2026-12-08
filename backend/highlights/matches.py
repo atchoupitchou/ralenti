@@ -23,6 +23,7 @@ from pathlib import Path
 
 from .build import _classified_videos
 from .catalog import SOURCES_BY_KEY
+from .rounds import fd_round
 from .classify import _ALIAS_RE, _ALIASES, _NOT_FOOTBALL, normalize, team_name
 
 log = logging.getLogger(__name__)
@@ -175,6 +176,7 @@ def build_pages(db: sqlite3.Connection, now: int | None = None) -> dict[str, lis
             "slug": f"{day:%Y-%m-%d}-{home['slug']}-{away['slug']}",
             "league": league, "fd_id": g["id"], "status": g["status"],
             "date": f"{day:%Y-%m-%dT%H:%M:%SZ}", "matchday": g["matchday"],
+            "round": fd_round(g["stage"], g["matchday"]),
             "home": home, "away": away,
             "score": {"home": g["score_home"], "away": g["score_away"], "source": "football-data.org"},
             "videos": sorted(videos, key=lambda v: v["published"]),
@@ -195,7 +197,7 @@ def write_pages(pages: dict[str, list[dict]], out: str | Path) -> int:
         for p in items:
             (d / f"{p['slug']}.json").write_text(json.dumps(p, ensure_ascii=False, indent=1))
             n += 1
-        index = [{"slug": p["slug"], "date": p["date"], "home": p["home"], "away": p["away"],
+        index = [{"slug": p["slug"], "date": p["date"], "round": p["round"], "home": p["home"], "away": p["away"],
                   "score": p["score"], "n_videos": len(p["videos"])} for p in items]
         (d / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1))
     return n
