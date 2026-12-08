@@ -42,17 +42,29 @@ fun Context.countryName(cc: String): String = when (cc) {
 }
 
 /**
- * When a game was played, short: "MAR 2/12 18h00" (French), "TUE 2/12 18:00" elsewhere, in the
- * device's time zone. Without a known kick-off, the day the first highlights came out: "MAR 2/12".
+ * When a game was played, in each country's usual short form, in the device's time zone:
+ * fr "DIM 6/12 17h30", de "SO 6.12. 17:30", es/it "DOM 6/12 17:30", pt "DOM 6/12 17h30",
+ * vi "CN 6/12 17h30", th "อา. 6/12 17:30", en-US "SUN 12/6 5:30 PM", else "SUN 6/12 17:30".
+ * Without a known kick-off, the day the first highlights came out, without the time.
  */
 fun Context.matchDate(m: dev.highlights.tv.data.Match): String {
     val loc = Locale.getDefault()
     val at = java.util.Date((m.kickoff ?: m.date) * 1000)
-    val day = SimpleDateFormat("EEE", loc).format(at).trimEnd('.').uppercase(loc) + " " +
-        SimpleDateFormat("d/M", loc).format(at)
-    if (m.kickoff == null) return day
-    val time = SimpleDateFormat(if (loc.language == "fr") "H'h'mm" else "H:mm", loc).format(at)
-    return "$day $time"
+    val dow = Calendar.getInstance().apply { time = at }.get(Calendar.DAY_OF_WEEK)  // Sunday = 1
+    fun f(pattern: String, l: Locale = loc) = SimpleDateFormat(pattern, l).format(at)
+    fun abbr(l: Locale) = f("EEE", l).trimEnd('.').uppercase(l)
+    val us = loc.language == "en" && loc.country == "US"
+    val (day, date, time) = when (loc.language) {
+        "fr" -> Triple(abbr(loc), f("d/M"), f("H'h'mm"))
+        "de" -> Triple(abbr(loc), f("d.M."), f("H:mm"))
+        "es", "it" -> Triple(abbr(loc), f("d/M"), f("H:mm"))
+        "pt" -> Triple(abbr(loc), f("d/M"), f("H'h'mm"))
+        "vi" -> Triple(if (dow == Calendar.SUNDAY) "CN" else "T$dow", f("d/M"), f("H'h'mm"))
+        "th" -> Triple(listOf("อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส.")[dow - 1], f("d/M"), f("H:mm"))
+        else -> Triple(abbr(Locale.ENGLISH), if (us) f("M/d") else f("d/M"),
+            if (us) f("h:mm a", Locale.US) else f("H:mm"))
+    }
+    return if (m.kickoff == null) "$day $date" else "$day $date $time"
 }
 
 /** "Today", "Yesterday", else "Wednesday 3 December" in the TV's language. */
