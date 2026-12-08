@@ -227,4 +227,7 @@
     <string name="clubs_count">%1$d su %2$d</string>
     <string name="clubs_empty">Nessuna squadra scelta per %1$s.</string>
     <string name="clubs_title">Squadre da mostrare · %1$s</string>
+    <string name="vpn_state_on">VPN attiva</string>
+    <string name="vpn_state_off">Senza VPN</string>
+    <string name="vpn_change_country">Cambia paese nella VPN</string>
 </resources>

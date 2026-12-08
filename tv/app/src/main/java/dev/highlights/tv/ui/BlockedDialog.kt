@@ -34,7 +34,7 @@ import dev.highlights.tv.data.flag
 
 /** The chosen version is region-blocked where the user appears to be. */
 @Composable
-fun BlockedDialog(video: Video, country: String?, onDismiss: () -> Unit, onVpn: () -> Unit,
+fun BlockedDialog(video: Video, country: String?, vpnOn: Boolean, onDismiss: () -> Unit, onVpn: () -> Unit,
                   onOtherVersions: () -> Unit, onPlayAnyway: () -> Unit) {
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
@@ -52,10 +52,15 @@ fun BlockedDialog(video: Video, country: String?, onDismiss: () -> Unit, onVpn: 
                 fontFamily = Condensed, fontSize = 26.sp, color = Color.White)
             Text(ctx.getString(R.string.blocked_body, ctx.whereAvailable(video.region)), color = Muted, fontSize = 15.sp)
             Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Button(onClick = onOtherVersions, modifier = Modifier.focusRequester(focus), colors = buttonColors(primary = true)) {
+                // VPN on: moving to a country where it plays comes first. Off: another version.
+                if (vpnOn) Button(onClick = onVpn, modifier = Modifier.focusRequester(focus), colors = buttonColors(primary = true)) {
+                    Text(ctx.getString(R.string.vpn_change_country), fontWeight = FontWeight.Bold)
+                }
+                Button(onClick = onOtherVersions, modifier = if (vpnOn) Modifier else Modifier.focusRequester(focus),
+                    colors = buttonColors(primary = !vpnOn)) {
                     Text(ctx.getString(R.string.other_versions), fontWeight = FontWeight.Bold)
                 }
-                Button(onClick = onVpn, colors = buttonColors()) { Text(ctx.getString(R.string.open_vpn)) }
+                if (!vpnOn) Button(onClick = onVpn, colors = buttonColors()) { Text(ctx.getString(R.string.open_vpn)) }
                 Button(onClick = onPlayAnyway, colors = buttonColors()) { Text(ctx.getString(R.string.play_anyway)) }
             }
         }

@@ -386,7 +386,10 @@ private fun TopBar(state: UiState, actions: Actions, fmt: String?, counts: Map<S
         // A new version: one press to install it, no Downloader. Red, icon only: the row has no room left.
         if (state.update != null) TopButton(Icons.Default.Refresh, stringResource(R.string.update_short), actions.openUpdate,
             top, compact = true, highlight = true)
-        TopButton(Icons.Default.Place, state.country?.let { "${flag(it)} $it · VPN" } ?: "VPN", actions.openVpnGuide, top)
+        // Where YouTube places us, and whether a VPN is on: the way to the VPN screen.
+        val vpnState = stringResource(if (state.vpnOn) R.string.vpn_state_on else R.string.vpn_state_off)
+        TopButton(Icons.Default.Place, state.country?.let { "${flag(it)} $it · $vpnState" } ?: vpnState, actions.openVpnGuide, top,
+            highlight = state.vpnOn)
         // Icons only, so the length tabs keep their room; the name shows while the button has focus.
         TopButton(Icons.Default.Star, stringResource(R.string.best_channels), actions.openSources, top, compact = true)
         TopButton(Icons.Default.Settings, stringResource(R.string.settings), actions.openSettings,

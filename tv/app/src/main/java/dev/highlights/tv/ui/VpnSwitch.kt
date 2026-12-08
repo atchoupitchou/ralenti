@@ -115,9 +115,10 @@ fun VpnSwitchScreen(state: UiState, onOffers: () -> Unit) {
                         Text(stringResource(R.string.vpn_on_switch, app.label), fontWeight = FontWeight.Bold)
                     }
                 }
-                Button(onClick = onOffers, colors = buttonColors(),
+                // A VPN is already there: other subscriptions stay a quiet last resort.
+                Button(onClick = onOffers, colors = buttonColors(translucent = true),
                     modifier = if (targets.isEmpty()) Modifier.focusRequester(first) else Modifier) {
-                    Text(stringResource(R.string.vpn_on_offers))
+                    Text(stringResource(R.string.vpn_on_offers), fontSize = 13.sp, color = Muted)
                 }
             }
             Text(stringResource(if (targets.isEmpty()) R.string.vpn_on_no_app else R.string.vpn_on_back), color = Muted, fontSize = 14.sp)

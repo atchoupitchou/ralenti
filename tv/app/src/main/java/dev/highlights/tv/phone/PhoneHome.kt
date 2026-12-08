@@ -121,7 +121,8 @@ fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, o
                 Logo(28.dp)
                 Spacer(Modifier.weight(1f))
                 state.country?.let { cc ->
-                    Text("${flag(cc)} $cc" + if (state.vpnOn) " · VPN" else "", color = Muted, fontSize = 13.sp)
+                    Text("${flag(cc)} $cc · " + stringResource(if (state.vpnOn) R.string.vpn_state_on else R.string.vpn_state_off),
+                        color = if (state.vpnOn) Accent else Muted, fontSize = 13.sp)
                 }
                 Box(Modifier.size(48.dp).clip(CircleShape).clickable(onClick = onSettings), contentAlignment = Alignment.Center) {
                     Icon(Icons.Default.Settings, stringResource(R.string.settings), tint = Color.White, modifier = Modifier.size(22.dp))

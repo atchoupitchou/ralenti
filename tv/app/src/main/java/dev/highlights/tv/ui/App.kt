@@ -196,7 +196,7 @@ fun App(vm: AppViewModel) {
             }
             blocked?.let { (m, v) ->
                 BlockedDialog(
-                    video = v, country = state.country,
+                    video = v, country = state.country, vpnOn = state.vpnOn,
                     onDismiss = { blocked = null },
                     onVpn = { blocked = null; actions.openVpn() },
                     onOtherVersions = { blocked = null; actions.openMatch(m, null) },
