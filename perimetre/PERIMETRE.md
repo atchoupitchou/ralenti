@@ -117,6 +117,7 @@ Pas encore défini noir sur blanc. Ce que l'appli suppose aujourd'hui :
 | Indonésie | Vidio Sports (Premier League) : extraits d'environ 1 min, aucun intégrable (0/50). Seule la Super League locale passe partout (Liga1Match, Indosiar). | 2026-12-08 |
 | « BÓNG ĐÁ VIỆT NAM », « TRÊN ĐỈNH TRỜI ÂU » (Vietnam) | Statut officiel non vérifié ; semblent liées à FPT. | 2026-12-08 |
 | Calendriers nba.com et ESPN | Refusent les robots ; on ne se fait pas passer pour un navigateur. Manches NBA estimées. | 2026-12 |
+| WSL (foot féminin anglais) | Chaîne officielle complète, mais l'utilisateur la garde pour un projet à part centré sur le sport féminin (Ralentie.app). | 2026-12-08 |
 | Liens affiliés VPN | Aucun aujourd'hui ; l'appli et le site le disent. | 2026-12-08 |
 
 ## Défauts connus
