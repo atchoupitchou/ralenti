@@ -16,24 +16,27 @@ import re
 import sqlite3
 import time
 import unicodedata
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
 from .build import _classified_videos
 from .catalog import SOURCES_BY_KEY
-from .classify import _ALIAS_RE, _ALIASES, normalize, team_name
+from .classify import _ALIAS_RE, _ALIASES, _NOT_FOOTBALL, normalize, team_name
 
 log = logging.getLogger(__name__)
 
 API = "https://api.football-data.org/v4"
-COMPETITIONS = {"ligue1": "FL1", "epl": "PL"}  # our league key -> football-data.org competition code
+COMPETITIONS = {"ligue1": "FL1", "epl": "PL", "laliga": "PD", "seriea": "SA", "bundesliga": "BL1",
+                "eredivisie": "DED", "ligaportugal": "PPL", "ucl": "CL"}  # our league key -> football-data.org competition code
 FETCH_EVERY = 3600
 # Versions of a game come out from the final whistle to a few days later (weekly round-ups).
 VIDEOS_FROM = -3600
 VIDEOS_UNTIL = 4 * 86400
 # football-data.org names our aliases don't cover: their team id -> our key.
-TEAM_OVERRIDES: dict[str, dict[int, str]] = {"ligue1": {}, "epl": {}}
+TEAM_OVERRIDES: dict[str, dict[int, str]] = {lg: {} for lg in COMPETITIONS}
+CUPS = {"ucl"}  # clubs from every league: keys are "league:KEY", as the classifier gives them
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS fd_matches (
@@ -66,7 +69,11 @@ def team_key(league: str, team: dict) -> str | None:
         norm = normalize(name)
         # Longest alias first, as the classifier does: "paris fc" before "paris".
         for m in _ALIAS_RE.finditer(norm):
-            keys = [k for lg, k in _ALIASES[m.group(1)] if lg == league]
+            if league in CUPS:
+                keys = [f"{lg}:{k}" for lg, k in _ALIASES[m.group(1)]
+                        if lg not in _NOT_FOOTBALL and lg != "nations"]
+            else:
+                keys = [k for lg, k in _ALIASES[m.group(1)] if lg == league]
             if keys:
                 return keys[0]
     return None
@@ -84,8 +91,15 @@ def fetch(db: sqlite3.Connection, token: str, now: int | None = None) -> int:
             continue
         req = urllib.request.Request(f"{API}/competitions/{code}/matches",
                                      headers={"X-Auth-Token": token, "User-Agent": "ralenti-crawler"})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            data = json.load(r)
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                data = json.load(r)
+        except urllib.error.HTTPError as exc:
+            # The pages are still built from the games already stored; the next run tries again.
+            log.warning("football-data %s: %s", code, exc)
+            if exc.code == 429:  # over 10 calls a minute: leave the other leagues for later
+                break
+            continue
         for m in data.get("matches", []):
             home, away, full = m["homeTeam"], m["awayTeam"], m["score"]["fullTime"]
             hk, ak = team_key(league, home), team_key(league, away)

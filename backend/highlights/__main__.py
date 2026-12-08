@@ -79,7 +79,10 @@ def main(argv=None):
         if not token:
             return None
         try:
-            matches.fetch(db, token)
+            try:
+                matches.fetch(db, token)
+            except Exception as exc:  # no network: the pages from the games already stored
+                logging.warning("football-data.org: %s", exc)
             return matches.build_pages(db)
         except Exception as exc:
             logging.warning("match pages skipped: %s", exc)
