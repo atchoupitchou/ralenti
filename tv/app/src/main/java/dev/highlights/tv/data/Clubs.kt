@@ -40,6 +40,9 @@ fun <T> latestRound(items: List<Pair<Match, T>>): List<Pair<Match, T>> {
     return items.filter { it.first.date >= since }
 }
 
+/** A round's games with the top tier first (the Nations League's A, then B, C, D), newest first in each. */
+fun <T> byTier(items: List<Pair<Match, T>>): List<Pair<Match, T>> = items.sortedBy { it.first.round?.tier ?: "~" }  // none: last
+
 /** Start of the Tuesday-to-Monday week holding this time, local midnight, in epoch seconds. */
 fun weekStart(epochSec: Long): Long {
     val c = Calendar.getInstance().apply {

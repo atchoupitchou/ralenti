@@ -224,4 +224,14 @@
     <string name="vpn_change_country">Đổi quốc gia trong VPN</string>
     <string name="older_days">Những ngày trước</string>
     <string name="older_rounds">Các vòng trước</string>
+    <string name="region_europe">Châu Âu</string>
+    <string name="region_americas">Châu Mỹ</string>
+    <string name="region_asia">Châu Á</string>
+    <string name="region_world">Thế giới</string>
+    <string name="sport_all">Chọn tất cả</string>
+    <string name="sport_none">Bỏ chọn tất cả</string>
+    <string name="reset_title">Bắt đầu lại</string>
+    <string name="reset_h">Xóa mọi lựa chọn (giải đấu, câu lạc bộ, thời lượng, ngôn ngữ, trình phát) và quay lại các câu hỏi lần đầu mở ứng dụng.</string>
+    <string name="reset_btn">Đặt lại ứng dụng</string>
+    <string name="reset_confirm">Nhấn lần nữa để xác nhận</string>
 </resources>

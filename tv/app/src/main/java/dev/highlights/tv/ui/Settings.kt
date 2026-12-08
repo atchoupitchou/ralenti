@@ -70,6 +70,7 @@ import dev.highlights.tv.Launcher
 import dev.highlights.tv.UiState
 import dev.highlights.tv.data.League
 import dev.highlights.tv.data.Prefs
+import dev.highlights.tv.data.resetPrefs
 import dev.highlights.tv.data.moveLeague
 import dev.highlights.tv.data.qualityLabel
 import dev.highlights.tv.data.VideoCodecs
@@ -84,6 +85,9 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.tv.material3.Border
 import dev.highlights.tv.data.flag
+import dev.highlights.tv.data.Continent
+import dev.highlights.tv.data.byRegion
+import dev.highlights.tv.data.placeOf
 
 private val DEFAULT_LEAGUES = listOf(
     League("nba", "NBA", "basketball", "#1D428A"),
@@ -147,44 +151,81 @@ fun sportName(sport: String): String = when (sport) {
     else -> sport.replaceFirstChar { it.uppercase() }
 }
 
+@Composable
+fun regionName(r: Continent): String = stringResource(when (r) {
+    Continent.Europe -> R.string.region_europe
+    Continent.Americas -> R.string.region_americas
+    Continent.Asia -> R.string.region_asia
+    Continent.World -> R.string.region_world
+})
+
+/** The selection with every league of a sport added (in the pickers' order), or all of them removed. */
+fun toggleSport(selected: List<String>, inSport: List<League>): List<String> {
+    val keys = inSport.map { it.key }
+    return if (keys.all { it in selected }) selected - keys.toSet() else selected + keys.filter { it !in selected }
+}
+
+/** The sports in the pickers' order, each with its leagues by continent. */
+internal fun sportsOf(leagues: List<League>) = leagues.groupBy { it.sport }.toList()
+    .sortedBy { (sport, _) -> SPORT_ORDER.indexOf(sport).let { if (it < 0) SPORT_ORDER.size else it } }
+
 /**
- * The leagues grouped by sport, under a small heading each. Rows on the home screen follow the
- * order of selection, so the badge shows that number.
+ * The leagues by sport, then by continent (the device's first), each with its flag. A button per
+ * sport takes all its leagues. Rows on the home screen follow the order of selection, so the badge
+ * shows that number.
  */
 @Composable
 private fun LeaguePicker(leagues: List<League>, selected: List<String>, first: FocusRequester?,
-                         height: Dp = 68.dp, below: FocusRequester? = null, compact: Boolean = false,
-                         tileWidth: Dp? = null, onToggle: (String) -> Unit) {
-    // The first run lays the leagues out four abreast, Settings three (it has a menu beside).
+                         below: FocusRequester? = null, compact: Boolean = false,
+                         onChange: (List<String>) -> Unit) {
+    // The first run has the whole width, Settings a menu beside.
     val cols = if (compact) 4 else 3
-    val narrow = compact || tileWidth != null
-    val groups = leagues.groupBy { it.sport }.toList()
-        .sortedBy { (sport, _) -> SPORT_ORDER.indexOf(sport).let { if (it < 0) SPORT_ORDER.size else it } }
-    val gap = if (height < 56.dp) 8.dp else 12.dp
-    Column(verticalArrangement = Arrangement.spacedBy(gap)) {
-        groups.forEachIndexed { g, (sport, inSport) ->
-            Text("${sportEmoji(sport)}  ${sportName(sport).uppercase()}", fontFamily = Condensed, fontSize = 15.sp,
-                color = Muted, letterSpacing = 0.8.sp, modifier = Modifier.padding(top = if (g == 0) 0.dp else 6.dp))
-            val rows = inSport.chunked(cols)
-            rows.forEachIndexed { row, chunk ->
-                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                    chunk.forEachIndexed { i, lg ->
-                        val index = selected.indexOf(lg.key)
-                        val lastRow = g == groups.lastIndex && row * cols + i + cols >= inSport.size
-                        OptionTile(
-                            selected = index >= 0,
-                            onClick = { onToggle(lg.key) },
-                            modifier = (if (g == 0 && row == 0 && i == 0 && first != null) Modifier.focusRequester(first) else Modifier)
-                                // Nothing under this tile: Down goes to the buttons.
-                                .then(if (below != null && lastRow) Modifier.focusProperties { down = below } else Modifier),
-                            width = tileWidth ?: if (compact) 196.dp else 240.dp,
-                            height = height,
-                            tint = parseColor(lg.color),
-                            badge = (index + 1).toString(),
-                        ) {
-                            Text(lg.name.uppercase(), fontFamily = Condensed, fontSize = if (narrow) 16.sp else 20.sp,
-                                color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.padding(end = if (narrow) 22.dp else 30.dp))
+    val tileWidth = if (compact) 178.dp else 182.dp
+    val sports = sportsOf(leagues)
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        sports.forEachIndexed { g, (sport, inSport) ->
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
+                modifier = Modifier.padding(top = if (g == 0) 0.dp else 8.dp)) {
+                Text("${sportEmoji(sport)}  ${sportName(sport).uppercase()}", fontFamily = Condensed, fontSize = 16.sp,
+                    color = Color.White, letterSpacing = 0.8.sp)
+                val all = inSport.all { it.key in selected }
+                Chip(selected = false, check = false, onClick = { onChange(toggleSport(selected, inSport)) },
+                    label = stringResource(if (all) R.string.sport_none else R.string.sport_all))
+            }
+            val regions = byRegion(inSport)
+            regions.forEachIndexed { r, (region, inRegion) ->
+                Row {
+                    Text(regionName(region), color = Muted, fontSize = 13.sp, maxLines = 1,
+                        modifier = Modifier.width(84.dp).padding(top = 10.dp))
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        inRegion.chunked(cols).forEachIndexed { row, chunk ->
+                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                chunk.forEachIndexed { i, lg ->
+                                    val index = selected.indexOf(lg.key)
+                                    val lastRow = g == sports.lastIndex && r == regions.lastIndex &&
+                                        row * cols + i + cols >= inRegion.size
+                                    val isFirst = g == 0 && r == 0 && row == 0 && i == 0
+                                    OptionTile(
+                                        selected = index >= 0,
+                                        onClick = { onChange(if (lg.key in selected) selected - lg.key else selected + lg.key) },
+                                        modifier = (if (isFirst && first != null) Modifier.focusRequester(first) else Modifier)
+                                            // Nothing under this tile: Down goes to the buttons.
+                                            .then(if (below != null && lastRow) Modifier.focusProperties { down = below } else Modifier),
+                                        width = tileWidth,
+                                        height = 40.dp,
+                                        tint = parseColor(lg.color),
+                                        badge = (index + 1).toString(),
+                                        padH = 10.dp, padV = 0.dp,
+                                    ) {
+                                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp),
+                                            modifier = Modifier.padding(end = 22.dp)) {
+                                            Text(placeOf(lg.key).flag, fontSize = 14.sp)
+                                            Text(lg.name.uppercase(), fontFamily = Condensed, fontSize = 15.sp,
+                                                color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                        }
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -293,10 +334,11 @@ private fun LanguagePicker(languages: List<Pair<String, String>>, selected: Stri
                         modifier = (if (row == 0 && i == 0 && first != null) Modifier.focusRequester(first) else Modifier)
                             .then(if (below != null && row * 5 + i + 5 >= languages.size)
                                 Modifier.focusProperties { down = below } else Modifier),
-                        width = tileWidth, height = if (tileWidth < 150.dp) 64.dp else 84.dp,
+                        width = tileWidth, height = if (tileWidth < 150.dp) 76.dp else 84.dp, padV = 8.dp,
                     ) {
-                        Text(LANG_FLAGS[code]?.let { flag(it) } ?: "🌐", fontSize = 18.sp)
-                        Text(name, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                        Text(LANG_FLAGS[code]?.let { flag(it) } ?: "🌐", fontSize = 18.sp, lineHeight = 26.sp)
+                        Text(name, color = Color.White, fontSize = if (tileWidth < 150.dp) 15.sp else 16.sp, lineHeight = 22.sp,
+                            fontWeight = FontWeight.SemiBold, maxLines = 1, softWrap = false)
                     }
                 }
             }
@@ -383,8 +425,8 @@ fun OnboardingScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone:
         // Scrolls when the leagues outgrow the screen: the focused tile is brought into view.
         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
             when (step) {
-                0 -> LeaguePicker(leaguesOf(state), p.leagues, first, height = 46.dp, below = next, compact = true) { key ->
-                    update { it.copy(leagues = if (key in it.leagues) it.leagues - key else it.leagues + key) }
+                0 -> LeaguePicker(leaguesOf(state), p.leagues, first, below = next, compact = true) { l ->
+                    update { it.copy(leagues = l) }
                 }
                 1 -> FormatPicker(p.format, first, below = next) { f -> update { it.copy(format = f) } }
                 else -> LanguagePicker(languagesOf(state), p.language, first, below = next) { l -> update { it.copy(language = l) } }
@@ -488,9 +530,7 @@ private fun LazyListScope.leaguesTab(state: UiState, update: ((Prefs) -> Prefs) 
     val p = state.prefs
     item {
         Section(stringResource(R.string.leagues), stringResource(R.string.leagues_h)) {
-            LeaguePicker(leaguesOf(state), p.leagues, null, height = 52.dp, tileWidth = 196.dp) { key ->
-                update { it.copy(leagues = if (key in it.leagues) it.leagues - key else it.leagues + key) }
-            }
+            LeaguePicker(leaguesOf(state), p.leagues, null) { l -> update { it.copy(leagues = l) } }
         }
     }
     if (p.leagues.size > 1) item {
@@ -506,7 +546,7 @@ private fun LazyListScope.highlightsTab(state: UiState, update: ((Prefs) -> Pref
     val p = state.prefs
     item {
         Section(stringResource(R.string.fav_length), stringResource(R.string.fav_length_h)) {
-            FormatPicker(p.format, null, height = 104.dp, tileWidth = 200.dp) { f -> update { it.copy(format = f) } }
+            FormatPicker(p.format, null, height = 122.dp, tileWidth = 200.dp) { f -> update { it.copy(format = f) } }
         }
     }
     item {
@@ -602,6 +642,19 @@ private fun LazyListScope.aboutTab(state: UiState, update: ((Prefs) -> Prefs) ->
                     UpdatePhase.UpToDate -> Text(stringResource(R.string.update_none), color = Muted, fontSize = 14.sp)
                     else -> Unit
                 }
+            }
+        }
+    }
+    item {
+        Section(stringResource(R.string.reset_title), stringResource(R.string.reset_h)) {
+            // Two presses: a stray OK must not wipe every choice.
+            var armed by remember { mutableStateOf(false) }
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Button(onClick = { if (armed) update { resetPrefs(it) } else armed = true }, colors = buttonColors(),
+                    modifier = Modifier.onFocusChanged { if (!it.isFocused) armed = false }) {
+                    Text(stringResource(R.string.reset_btn))
+                }
+                if (armed) Text(stringResource(R.string.reset_confirm), color = Accent, fontSize = 14.sp)
             }
         }
     }

@@ -132,6 +132,8 @@ def annotate(db: sqlite3.Connection, feed: dict, now: int) -> None:
                 m["kickoff"] = max(g[0] for g in games)
         if not rnd:  # a calendar typed in by hand, for leagues no API numbers
             rnd = calendars.round_for(m["league"], m["teams"], m["date"])
+        if rnd and (tier := calendars.tier(m["league"], m["teams"])):
+            rnd = {**rnd, "tier": tier}  # the Nations League's A to D, for the apps' order in a round
         if rnd:
             m["round"] = rnd
 

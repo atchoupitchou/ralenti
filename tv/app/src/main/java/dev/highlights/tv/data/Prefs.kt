@@ -118,3 +118,6 @@ private fun defaultLeaguesFor(lang: String): List<String> = when (lang) {
     "vi" -> listOf("vleague", "epl", "ucl")
     else -> listOf("epl", "ucl")
 }
+
+/** Every choice back to a first run's, the first-run questions included; only the feed address stays. */
+fun resetPrefs(p: Prefs) = Prefs(feedUrl = p.feedUrl)

@@ -232,4 +232,14 @@
     <string name="vpn_change_country">Land im VPN wechseln</string>
     <string name="older_days">Frühere Tage</string>
     <string name="older_rounds">Frühere Spieltage</string>
+    <string name="region_europe">Europa</string>
+    <string name="region_americas">Amerika</string>
+    <string name="region_asia">Asien</string>
+    <string name="region_world">Welt</string>
+    <string name="sport_all">Alle wählen</string>
+    <string name="sport_none">Alle abwählen</string>
+    <string name="reset_title">Neu beginnen</string>
+    <string name="reset_h">Löscht alle Einstellungen (Ligen, Vereine, Länge, Sprache, Player) und stellt die Fragen vom ersten Start erneut.</string>
+    <string name="reset_btn">App zurücksetzen</string>
+    <string name="reset_confirm">Zum Bestätigen erneut drücken</string>
 </resources>

@@ -43,6 +43,26 @@ def _calendars() -> dict[str, list[tuple[date, date, dict, list]]]:
     return out
 
 
+@lru_cache(maxsize=1)
+def _tiers() -> dict[str, dict[str, str]]:
+    """league -> team code -> its tier, from the calendars' "ligues" (the Nations League's A to D)."""
+    out: dict[str, dict[str, str]] = {}
+    for path in sorted((Path(__file__).parent / "calendars").glob("*.json")):
+        for lg, cal in json.loads(path.read_text()).items():
+            if isinstance(cal, dict) and isinstance(cal.get("ligues"), dict):
+                for tier, codes in cal["ligues"].items():
+                    for code in codes:
+                        out.setdefault(lg, {})[code] = tier
+    return out
+
+
+def tier(league: str, teams: list[str]) -> str | None:
+    """The tier a game is sorted in: the higher of its two teams' (a promotion playoff goes with
+    the higher tier). None for a league without tiers or teams we do not know."""
+    known = [t for t in (_tiers().get(league, {}).get(k.rsplit(":", 1)[-1]) for k in teams) if t]
+    return min(known) if known else None
+
+
 def _keys(league: str, text: str) -> set[str]:
     return {k for m in _ALIAS_RE.finditer(normalize(text)) for g, k in _ALIASES[m.group(1)] if g == league}
 

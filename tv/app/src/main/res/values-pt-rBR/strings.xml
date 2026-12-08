@@ -230,4 +230,14 @@
     <string name="vpn_change_country">Mudar de país na VPN</string>
     <string name="older_days">Dias anteriores</string>
     <string name="older_rounds">Rodadas anteriores</string>
+    <string name="region_europe">Europa</string>
+    <string name="region_americas">Américas</string>
+    <string name="region_asia">Ásia</string>
+    <string name="region_world">Mundo</string>
+    <string name="sport_all">Escolher todas</string>
+    <string name="sport_none">Remover todas</string>
+    <string name="reset_title">Começar do zero</string>
+    <string name="reset_h">Apaga todas as escolhas (ligas, times, duração, idioma, player) e volta às perguntas da primeira abertura.</string>
+    <string name="reset_btn">Redefinir o app</string>
+    <string name="reset_confirm">Toque de novo para confirmar</string>
 </resources>

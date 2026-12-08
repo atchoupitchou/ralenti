@@ -298,6 +298,8 @@ fun OptionTile(
     height: Dp = 104.dp,
     tint: Color? = null,
     badge: String? = null,
+    padH: Dp = 16.dp,
+    padV: Dp = 12.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val shape = RoundedCornerShape(14.dp)
@@ -318,10 +320,11 @@ fun OptionTile(
                 else Modifier
             )
         ) {
-            Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp),
+            Column(Modifier.fillMaxSize().padding(horizontal = padH, vertical = padV),
                 verticalArrangement = Arrangement.Center, content = content)
             if (selected) {
-                Box(Modifier.align(Alignment.TopEnd).padding(7.dp).size(20.dp).background(Accent, CircleShape),
+                // Small tiles centre the badge vertically.
+                Box(Modifier.align(if (height < 48.dp) Alignment.CenterEnd else Alignment.TopEnd).padding(7.dp).size(20.dp).background(Accent, CircleShape),
                     contentAlignment = Alignment.Center) {
                     if (badge == null) Icon(Icons.Default.Check, null, tint = OnAccent, modifier = Modifier.size(13.dp))
                     else Text(badge, color = OnAccent, fontSize = 12.sp, fontWeight = FontWeight.Bold)

@@ -7,6 +7,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -118,6 +119,8 @@ fun App(vm: AppViewModel) {
     HighlightsTheme {
         Box(Modifier.fillMaxSize().background(Bg)) {
             if (!state.prefs.onboarded) {
+                // After "Start over" in Settings, the first run ends on the home screen.
+                LaunchedEffect(Unit) { stack = listOf(Screen.Home) }
                 OnboardingScreen(state, vm::updatePrefs,
                     onDone = { vm.updatePrefs { it.copy(onboarded = true) } })
                 return@Box

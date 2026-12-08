@@ -30,6 +30,10 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -48,6 +52,13 @@ import dev.highlights.tv.UiState
 import dev.highlights.tv.UpdatePhase
 import dev.highlights.tv.data.League
 import dev.highlights.tv.data.Prefs
+import dev.highlights.tv.data.resetPrefs
+import dev.highlights.tv.data.byRegion
+import dev.highlights.tv.data.placeOf
+import dev.highlights.tv.ui.regionName
+import dev.highlights.tv.ui.Accent
+import dev.highlights.tv.ui.sportsOf
+import dev.highlights.tv.ui.toggleSport
 import dev.highlights.tv.data.VideoCodecs
 import dev.highlights.tv.data.flag
 import dev.highlights.tv.data.moveLeague
@@ -63,22 +74,34 @@ import dev.highlights.tv.ui.leaguesOf
 import dev.highlights.tv.ui.sportEmoji
 import dev.highlights.tv.ui.sportName
 
-private val SPORTS = listOf("football", "basketball", "rugby")
 private val LENGTHS = listOf("short" to R.string.len_short, "extended" to R.string.len_extended, "condensed" to R.string.len_condensed)
 
-/** The leagues to tap, under a heading per sport; the number is the league's place on the home screen. */
+/**
+ * The leagues to tap, by sport then by continent (the phone's first), each with its flag; a link per
+ * sport takes all its leagues. The number is the league's place on the home screen.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun LeagueChips(leagues: List<League>, selected: List<String>, onToggle: (String) -> Unit) {
-    val groups = leagues.groupBy { it.sport }.toList()
-        .sortedBy { (sport, _) -> SPORTS.indexOf(sport).let { if (it < 0) SPORTS.size else it } }
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        groups.forEach { (sport, inSport) ->
-            Text("${sportEmoji(sport)}  ${sportName(sport)}", color = Muted, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                inSport.forEach { lg ->
-                    val i = selected.indexOf(lg.key)
-                    PChip(i >= 0, lg.name, { onToggle(lg.key) }, badge = if (i >= 0) "${i + 1}" else null)
+fun LeagueChips(leagues: List<League>, selected: List<String>, onChange: (List<String>) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        sportsOf(leagues).forEachIndexed { g, (sport, inSport) ->
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = if (g == 0) 0.dp else 10.dp)) {
+                Text("${sportEmoji(sport)}  ${sportName(sport)}", color = Color.White, fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                val all = inSport.all { it.key in selected }
+                Text(stringResource(if (all) R.string.sport_none else R.string.sport_all), color = Accent, fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable { onChange(toggleSport(selected, inSport)) }
+                        .padding(horizontal = 8.dp, vertical = 6.dp))
+            }
+            byRegion(inSport).forEach { (region, inRegion) ->
+                Text(regionName(region), color = Muted, fontSize = 12.sp)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    inRegion.forEach { lg ->
+                        val i = selected.indexOf(lg.key)
+                        PChip(i >= 0, lg.name, { onChange(if (i >= 0) selected - lg.key else selected + lg.key) },
+                            leading = placeOf(lg.key).flag, badge = if (i >= 0) "${i + 1}" else null)
+                    }
                 }
             }
         }
@@ -128,9 +151,7 @@ fun PhoneSettings(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onBack: ()
         item {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 PSectionTitle(stringResource(R.string.leagues), stringResource(R.string.phone_leagues_h))
-                LeagueChips(leagues, p.leagues) { key ->
-                    update { it.copy(leagues = if (key in it.leagues) it.leagues - key else it.leagues + key) }
-                }
+                LeagueChips(leagues, p.leagues) { l -> update { it.copy(leagues = l) } }
             }
         }
         val shown = p.leagues.mapNotNull { k -> leagues.find { it.key == k } }
@@ -219,6 +240,17 @@ fun PhoneSettings(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onBack: ()
                 }
             }
         }
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                PSectionTitle(stringResource(R.string.reset_title), stringResource(R.string.reset_h))
+                // Two taps: a stray one must not wipe every choice.
+                var armed by remember { mutableStateOf(false) }
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    PButton(stringResource(R.string.reset_btn), { if (armed) update { resetPrefs(it) } else armed = true }, primary = false)
+                    if (armed) Text(stringResource(R.string.reset_confirm), color = Accent, fontSize = 13.sp)
+                }
+            }
+        }
     }
 }
 
@@ -249,9 +281,7 @@ fun PhoneOnboarding(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: 
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     PSectionTitle(stringResource(R.string.onb_leagues_t), stringResource(R.string.onb_leagues_h))
-                    LeagueChips(leaguesOf(state), p.leagues) { key ->
-                        update { it.copy(leagues = if (key in it.leagues) it.leagues - key else it.leagues + key) }
-                    }
+                    LeagueChips(leaguesOf(state), p.leagues) { l -> update { it.copy(leagues = l) } }
                 }
             }
             item {

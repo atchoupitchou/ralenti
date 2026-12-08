@@ -74,6 +74,7 @@ import dev.highlights.tv.ui.clubsSummary
 import dev.highlights.tv.ui.dayLabel
 import dev.highlights.tv.ui.roundLabel
 import dev.highlights.tv.data.groupKey
+import dev.highlights.tv.data.byTier
 import dev.highlights.tv.data.passes
 import dev.highlights.tv.ui.parseColor
 import dev.highlights.tv.ui.sportEmoji
@@ -112,6 +113,7 @@ fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, o
             }
             // All leagues: by day. One league: by matchday (cup round, NBA week or series).
             .groupBy { if (leagueKey == null) "day-" + dayKey(it.first.date) else groupKey(it.first) }.toList()
+            .map { (k, g) -> k to (if (leagueKey == null) g else byTier(g)) }
     }
     // A week of the feed, or a league's latest round, then more on demand.
     var chunks by rememberSaveable(leagueKey, fmt) { mutableIntStateOf(1) }

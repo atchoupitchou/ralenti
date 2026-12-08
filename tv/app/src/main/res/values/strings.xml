@@ -233,4 +233,14 @@
     <string name="vpn_change_country">Change country in the VPN</string>
     <string name="older_days">Earlier days</string>
     <string name="older_rounds">Earlier rounds</string>
+    <string name="region_europe">Europe</string>
+    <string name="region_americas">Americas</string>
+    <string name="region_asia">Asia</string>
+    <string name="region_world">World</string>
+    <string name="sport_all">Select all</string>
+    <string name="sport_none">Clear all</string>
+    <string name="reset_title">Start over</string>
+    <string name="reset_h">Clears every choice (leagues, clubs, length, language, player) and goes back to the first-run questions.</string>
+    <string name="reset_btn">Reset the app</string>
+    <string name="reset_confirm">Press again to confirm</string>
 </resources>

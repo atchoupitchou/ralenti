@@ -96,6 +96,7 @@ import coil3.request.crossfade
 import dev.highlights.tv.UiState
 import dev.highlights.tv.data.League
 import dev.highlights.tv.data.latestRound
+import dev.highlights.tv.data.byTier
 import dev.highlights.tv.data.Match
 import dev.highlights.tv.data.Ranking
 import dev.highlights.tv.data.Video
@@ -162,13 +163,13 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
             if (followed.size > 1 && picked.isNotEmpty()) add(Shelf("latest", ctx.getString(R.string.latest), null, picked.take(15),
                 showLeague = true, latest = true))
             for (lg in followed) {
-                add(Shelf(lg.key, lg.name, lg, latestRound(picked.filter { it.first.league == lg.key })))
+                add(Shelf(lg.key, lg.name, lg, byTier(latestRound(picked.filter { it.first.league == lg.key }))))
             }
         } else {
             val lg = leagues[leagueKey]
             // One row per matchday (cup round, NBA week or series), newest first.
             picked.groupBy { groupKey(it.first) }.map { (key, items) ->
-                Shelf(key, ctx.roundLabel(items.first().first, lg), lg, items,
+                Shelf(key, ctx.roundLabel(items.first().first, lg), lg, byTier(items),
                     ctx.resources.getQuantityString(R.plurals.games, items.size, items.size))
             }
         }
