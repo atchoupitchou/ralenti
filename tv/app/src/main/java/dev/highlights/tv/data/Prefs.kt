@@ -5,7 +5,7 @@ import dev.highlights.tv.BuildConfig
 
 data class Prefs(
     val onboarded: Boolean = false,
-    val leagues: List<String> = defaultLeagues(deviceLanguage()),
+    val leagues: List<String> = defaultLeagues(deviceLanguage(), java.util.Locale.getDefault().country),
     val format: String = "extended",
     val language: String = deviceLanguage(),
     val spoilerFree: Boolean = false,
@@ -98,7 +98,17 @@ fun moveLeague(order: List<String>, visible: Set<String>, key: String, dir: Int)
 }
 
 /** First run: the country's league, the Champions League (and the Top 14 in French); more in Settings. */
-fun defaultLeagues(lang: String): List<String> = when (lang) {
+fun defaultLeagues(lang: String, country: String = ""): List<String> = when {
+    // Where the league at home is not the language's: the device's country decides.
+    country == "MX" -> listOf("ligamx", "laliga", "ucl")
+    country == "AR" -> listOf("lpf", "laliga", "ucl")
+    country == "BR" -> listOf("brasileirao", "ucl")
+    country == "US" && lang == "es" -> listOf("ligamx", "mls")
+    country == "US" -> listOf("mls", "epl", "ucl")
+    else -> defaultLeaguesFor(lang)
+}
+
+private fun defaultLeaguesFor(lang: String): List<String> = when (lang) {
     "fr" -> listOf("ligue1", "ucl", "top14")
     "de" -> listOf("bundesliga", "ucl")
     "es" -> listOf("laliga", "ucl")
