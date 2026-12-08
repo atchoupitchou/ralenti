@@ -31,5 +31,5 @@ with the install site from GitHub Pages at ralenti.app; clients read it.
 - Commits use the GitHub noreply identity. Internal notes in `docs/` are gitignored on purpose.
 - The Android package stays `dev.highlights.tv` (applicationId `app.ralenti.tv`); the Python
   module stays `highlights`.
-- The app speaks fr, en, de, es, it: every user-facing string exists in all five.
+- The app speaks fr, en, de, es, it, pt (European Portuguese): every user-facing string exists in all six.
 - The site is generated: edit `docs/site/build.py`, then run it; never edit `docs/install/*.html`.
