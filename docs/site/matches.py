@@ -14,7 +14,7 @@ import html
 import json
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -216,6 +216,17 @@ td.no { color: var(--muted); white-space: nowrap; }
 ul.games { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
 ul.games a { display: flex; justify-content: space-between; gap: 1rem; background: var(--panel); border-radius: 12px; padding: .8rem 1rem; color: #fff; text-decoration: none; }
 ul.games a span { color: var(--muted); white-space: nowrap; }
+.rounds h2 { font-size: 1.5rem; margin: 1.8rem 0 .7rem; }
+.clubs { margin: 1.2rem 0 .4rem; background: var(--panel); border-radius: 12px; padding: .7rem 1rem; }
+.clubs summary { cursor: pointer; font-weight: 600; }
+.clubs b { color: var(--accent); }
+.clubs .acts { display: flex; gap: .5rem; margin: .8rem 0 .6rem; }
+.clubs button { font: inherit; font-weight: 600; color: #fff; background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: .3rem .9rem; cursor: pointer; }
+.clubs .boxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .35rem 1rem; }
+.clubs label { display: flex; gap: .5rem; align-items: center; cursor: pointer; }
+.clubs input { accent-color: var(--accent); width: 1.1rem; height: 1.1rem; }
+.none { color: var(--muted); }
+[hidden] { display: none !important; }
 @media (hover: hover) { ul.games a:hover { background: var(--panel2); } }
 footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); margin-top: 3rem; padding: 1.4rem 0 calc(2.4rem + env(safe-area-inset-bottom)); }
 footer a { color: var(--muted); }
@@ -357,18 +368,83 @@ def match_page(m: dict, league: str, neighbours: list[dict]) -> str:
     return page(title, desc, url, body, ld)
 
 
+STAGES = {"PLAYOFFS": "Barrages", "LAST_16": "Huitièmes de finale", "QUARTER_FINALS": "Quarts de finale",
+          "SEMI_FINALS": "Demi-finales", "FINAL": "Finale"}
+
+
+def round_label(m: dict) -> str:
+    """The group a game is listed under: its round, else the week it was played."""
+    r = m.get("round") or {}
+    stage = r.get("stage")
+    md = r.get("md") or m.get("matchday")
+    if stage in STAGES:
+        return STAGES[stage]
+    if stage == "LEAGUE_STAGE" and md:
+        return f"Phase de ligue · Journée {md}"
+    if md:
+        return f"Journée {md}"
+    d = when(m["date"])
+    tuesday = d - timedelta(days=(d.weekday() - 1) % 7)  # weeks run Tuesday to Monday, as in the app
+    return f"Semaine du {tuesday.day} {MONTHS[tuesday.month - 1]}"
+
+
+CLUBS_JS = """(function () {
+  var box = document.querySelector(".clubs"), list = document.querySelector(".rounds");
+  if (!box || !list) return;
+  var key = "ralenti.clubs." + box.dataset.league, all = [].slice.call(box.querySelectorAll("input"));
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem(key)); } catch (e) {}
+  if (Array.isArray(saved)) all.forEach(function (c) { c.checked = saved.indexOf(c.value) >= 0; });
+  function apply(store) {
+    var on = all.filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
+    var every = on.length === all.length;
+    [].forEach.call(list.querySelectorAll("li"), function (li) {
+      var t = li.dataset.t.split(" ");
+      li.hidden = !every && on.indexOf(t[0]) < 0 && on.indexOf(t[1]) < 0;
+    });
+    [].forEach.call(list.querySelectorAll("section"), function (sec) {
+      sec.hidden = !sec.querySelector("li:not([hidden])");
+    });
+    box.querySelector("summary b").textContent = every ? "toutes" : on.length ? on.length + " sur " + all.length : "aucune";
+    document.querySelector(".none").hidden = !!list.querySelector("li:not([hidden])");
+    if (store) try { every ? localStorage.removeItem(key) : localStorage.setItem(key, JSON.stringify(on)); } catch (e) {}
+  }
+  box.addEventListener("change", function () { apply(true); });
+  box.querySelector(".all").onclick = function () { all.forEach(function (c) { c.checked = true; }); apply(true); };
+  box.querySelector(".nothing").onclick = function () { all.forEach(function (c) { c.checked = false; }); apply(true); };
+  box.hidden = false;
+  apply(false);
+})();"""
+
+
 def league_page(league: str, games: list[dict]) -> str:
     lname, the = league_names(league)
     url = f"{SITE}/match/{league}/"
-    items = "".join(
-        f'<li><a href="/match/{league}/{g["slug"]}/">{e(g["home"]["name"])} – {e(g["away"]["name"])}'
-        + (f' ({g["score"]["home"]}-{g["score"]["away"]})' if g.get("score") else "")
-        + f'<span>{long_date(when(g["date"]))} · {g["n_videos"]} versions</span></a></li>' for g in games)
+    rounds: dict[str, list[dict]] = {}
+    for g in games:  # newest first, so the rounds come newest first too
+        rounds.setdefault(round_label(g), []).append(g)
+
+    def item(g: dict) -> str:
+        return (f'<li data-t="{e(g["home"]["key"])} {e(g["away"]["key"])}"><a href="/match/{league}/{g["slug"]}/">'
+                f'{e(g["home"]["name"])} – {e(g["away"]["name"])}'
+                + (f' ({g["score"]["home"]}-{g["score"]["away"]})' if g.get("score") else "")
+                + f'<span>{long_date(when(g["date"]))} · {len(g["videos"])} versions</span></a></li>')
+    sections = "".join(f'<section><h2>{e(label)}</h2><ul class="games">{"".join(item(g) for g in gs)}</ul></section>'
+                       for label, gs in rounds.items())
+    clubs = sorted({(t["key"], t["name"]) for g in games for t in (g["home"], g["away"])}, key=lambda c: c[1])
+    picker = (f'<details class="clubs" data-league="{e(league)}" hidden><summary>Équipes : <b>toutes</b></summary>'
+              '<div class="acts"><button type="button" class="all">Toutes</button>'
+              '<button type="button" class="nothing">Aucune</button></div><div class="boxes">'
+              + "".join(f'<label><input type="checkbox" value="{e(k)}" checked> {e(n)}</label>' for k, n in clubs)
+              + "</div></details>")
     body = f"""<nav class="crumbs"><a href="/">Ralenti</a> › {e(lname)}</nav>
 <h1>Résumés de {e(the)}</h1>
 <p class="sub">Chaque match, toutes ses versions vidéo, et celles qui passent en France.</p>
-<ul class="games">{items}</ul>
-<div class="cta"><span>Tous ces résumés sur ta télé, dans l’ordre de tes ligues.</span><a class="btn" href="/">Découvrir Ralenti</a></div>"""
+{picker}
+<div class="rounds">{sections}</div>
+<p class="none" hidden>Aucune équipe choisie pour {e(the)}.</p>
+<div class="cta"><span>Tous ces résumés sur ta télé, dans l’ordre de tes ligues.</span><a class="btn" href="/">Découvrir Ralenti</a></div>
+<script>{CLUBS_JS}</script>"""
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Ralenti", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": lname, "item": url}]}]
@@ -404,7 +480,8 @@ def build(data: Path, out: Path, preview: bool, min_channels: int = 1) -> int:
             written += 1
         if listed:
             (out / "match" / league).mkdir(parents=True, exist_ok=True)
-            (out / "match" / league / "index.html").write_text(league_page(league, listed), encoding="utf-8")
+            (out / "match" / league / "index.html").write_text(league_page(league, [m for _, m in games]),
+                                                                encoding="utf-8")
             urls.insert(0, (f"{SITE}/match/{league}/", max((m.get("checked") or 0) for _, m in games) or None))
     if urls:
         lines = []
