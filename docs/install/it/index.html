@@ -171,7 +171,18 @@
   .sport { background: var(--panel); border-radius: var(--radius); padding: 1.3rem 1.4rem; }
   .sport ul { list-style: none; padding: 0; margin: .6rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem; }
   .sport li { background: var(--panel2); border-radius: 999px; padding: .25rem .75rem; font-size: .95rem; }
-  #ralenti .card { padding-top: 1.3rem; }
+  .about { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.6rem, 1rem + 2vw, 3rem); align-items: start; }
+  @media (min-width: 60rem) { .about { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); } }
+  .about-head h2 { margin-bottom: .8rem; }
+  .about-head .lead { color: var(--muted); font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); margin: 0 0 1.4rem; max-width: 30rem; }
+  .promises { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.6rem 2rem; }
+  .promises li { display: flex; gap: 1rem; align-items: flex-start; }
+  .promises .ico { flex: none; width: 2.6rem; height: 2.6rem; padding: .6rem; border-radius: 50%; background: var(--panel); fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .promises b { display: block; font-size: 1.08rem; margin: .15rem 0 .3rem; }
+  .promises p { color: var(--muted); margin: 0; font-size: .98rem; }
+  .ask { margin-top: clamp(2rem, 1.4rem + 2vw, 3rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; background: var(--panel); border-radius: var(--radius); padding: 1.3rem 1.5rem; border-left: 3px solid var(--accent); }
+  .ask p { margin: 0; color: var(--muted); max-width: 40rem; }
+  .ask b { color: #fff; display: block; font-size: 1.1rem; margin-bottom: .2rem; }
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
@@ -302,11 +313,22 @@
   </section>
 
   <section id="ralenti">
-    <h2>Chi c’è dietro Ralenti</h2>
-    <div class="cards">
-      <div class="card"><p>Un progetto indipendente, senza legami con leghe, club, emittenti o con YouTube. Il codice è aperto: chiunque può verificare cosa fa l’app.</p></div>
-      <div class="card"><p>Niente account, email o numero. L’app scarica l’elenco degli highlights da ralenti.app e tiene le tue impostazioni sul tuo dispositivo. La versione web chiede anche il tuo paese, per sapere quali highlights si vedono da te. I video vengono da YouTube, che applica le sue regole.</p></div>
-      <div class="card"><p>Una domanda, un bug? Scrivici su <a href="https://github.com/atchoupitchou/ralenti/issues">GitHub</a>.</p></div>
+    <div class="about">
+      <div class="about-head">
+        <h2>Chi c’è dietro Ralenti</h2>
+        <p class="lead">Un piccolo progetto indipendente, gratuito e senza pubblicità. Ralenti non ti chiede nulla e tutto il suo codice è pubblico: puoi verificare ognuna di queste promesse.</p>
+        <a class="btn ghost" href="https://github.com/atchoupitchou/ralenti">Leggi il codice su GitHub</a>
+      </div>
+      <ul class="promises">
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg><div><b>Indipendente</b><p>Nessun legame con leghe, club, emittenti o YouTube. Nessuno paga per apparire per primo.</p></div></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>Niente su di te</b><p>Niente account, email o numero di telefono. Le tue impostazioni restano sul tuo dispositivo.</p></div></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><div><b>Il tuo paese, e basta</b><p>La versione web chiede solo il paese della tua connessione, per sapere quali highlights si vedono lì.</p></div></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg><div><b>Direttamente da YouTube</b><p>Ralenti non copia nessun video: avvia quelli che leghe ed emittenti pubblicano su YouTube, con le regole di YouTube.</p></div></li>
+      </ul>
+    </div>
+    <div class="ask">
+      <p><b>Una domanda, un bug, un’idea?</b> Scrivici su GitHub. Domande e risposte restano pubbliche, così servono a tutti.</p>
+      <a class="btn" href="https://github.com/atchoupitchou/ralenti/issues">Fai una domanda</a>
     </div>
   </section>
 </main>

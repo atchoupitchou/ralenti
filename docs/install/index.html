@@ -195,7 +195,18 @@
   .sport { background: var(--panel); border-radius: var(--radius); padding: 1.3rem 1.4rem; }
   .sport ul { list-style: none; padding: 0; margin: .6rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem; }
   .sport li { background: var(--panel2); border-radius: 999px; padding: .25rem .75rem; font-size: .95rem; }
-  #ralenti .card { padding-top: 1.3rem; }
+  .about { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.6rem, 1rem + 2vw, 3rem); align-items: start; }
+  @media (min-width: 60rem) { .about { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); } }
+  .about-head h2 { margin-bottom: .8rem; }
+  .about-head .lead { color: var(--muted); font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); margin: 0 0 1.4rem; max-width: 30rem; }
+  .promises { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.6rem 2rem; }
+  .promises li { display: flex; gap: 1rem; align-items: flex-start; }
+  .promises .ico { flex: none; width: 2.6rem; height: 2.6rem; padding: .6rem; border-radius: 50%; background: var(--panel); fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .promises b { display: block; font-size: 1.08rem; margin: .15rem 0 .3rem; }
+  .promises p { color: var(--muted); margin: 0; font-size: .98rem; }
+  .ask { margin-top: clamp(2rem, 1.4rem + 2vw, 3rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; background: var(--panel); border-radius: var(--radius); padding: 1.3rem 1.5rem; border-left: 3px solid var(--accent); }
+  .ask p { margin: 0; color: var(--muted); max-width: 40rem; }
+  .ask b { color: #fff; display: block; font-size: 1.1rem; margin-bottom: .2rem; }
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
@@ -326,11 +337,22 @@
   </section>
 
   <section id="ralenti">
-    <h2>Qui est derrière Ralenti</h2>
-    <div class="cards">
-      <div class="card"><p>Un projet indépendant, sans lien avec une ligue, un club, un diffuseur ou YouTube. Le code est ouvert : chacun peut vérifier ce que fait l’appli.</p></div>
-      <div class="card"><p>Ni compte, ni email, ni numéro. L’appli télécharge la liste des résumés depuis ralenti.app et garde tes réglages sur ton appareil. La version web demande aussi ton pays, pour savoir quels résumés passent chez toi. Les vidéos viennent de YouTube, qui applique ses propres règles.</p></div>
-      <div class="card"><p>Une question, un bug ? Écris-nous sur <a href="https://github.com/atchoupitchou/ralenti/issues">GitHub</a>.</p></div>
+    <div class="about">
+      <div class="about-head">
+        <h2>Qui est derrière Ralenti</h2>
+        <p class="lead">Un petit projet indépendant, gratuit et sans pub. Ralenti ne te demande rien, et tout son code est public : tu peux vérifier chacune de ces promesses.</p>
+        <a class="btn ghost" href="https://github.com/atchoupitchou/ralenti">Lire le code sur GitHub</a>
+      </div>
+      <ul class="promises">
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg><div><b>Indépendant</b><p>Aucun lien avec une ligue, un club, un diffuseur ou YouTube. Personne ne paie pour passer en premier.</p></div></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>Rien sur toi</b><p>Ni compte, ni email, ni numéro. Tes réglages restent sur ton appareil.</p></div></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><div><b>Ton pays, et c’est tout</b><p>La version web demande seulement le pays de ta connexion, pour savoir quels résumés passent chez toi.</p></div></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg><div><b>Direct depuis YouTube</b><p>Ralenti ne copie aucune vidéo : il lance celles que les ligues et les diffuseurs publient sur YouTube, avec les règles de YouTube.</p></div></li>
+      </ul>
+    </div>
+    <div class="ask">
+      <p><b>Une question, un bug, une idée ?</b> Écris-nous sur GitHub. Questions et réponses y restent publiques, pour servir à tout le monde.</p>
+      <a class="btn" href="https://github.com/atchoupitchou/ralenti/issues">Poser ta question</a>
     </div>
   </section>
 </main>

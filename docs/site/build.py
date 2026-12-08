@@ -127,13 +127,19 @@ T: dict[str, dict[str, str]] = {
         vpn3="L’écran <b>VPN</b> de l’appli compare quelques offres. Certains liens sont affiliés : si tu "
              "t’abonnes par eux, Ralenti touche une commission. L’écran l’indique offre par offre.",
         who_t="Qui est derrière Ralenti",
-        who1="Un projet indépendant, sans lien avec une ligue, un club, un diffuseur ou YouTube. Le code est "
-             "ouvert : chacun peut vérifier ce que fait l’appli.",
-        who2="Ni compte, ni email, ni numéro. L’appli télécharge la liste des résumés depuis ralenti.app et "
-             "garde tes réglages sur ton appareil. La version web demande aussi ton pays, pour savoir quels "
-             "résumés passent chez toi. Les vidéos viennent de YouTube, qui applique ses propres règles.",
-        who3="Une question, un bug ? Écris-nous sur <a "
-             'href="https://github.com/atchoupitchou/ralenti/issues">GitHub</a>.',
+        who_lead='Un petit projet indépendant, gratuit et sans pub. Ralenti ne te demande rien, et tout son code est public : tu peux vérifier chacune de ces promesses.',
+        who_code='Lire le code sur GitHub',
+        who_p1_t='Indépendant',
+        who_p1='Aucun lien avec une ligue, un club, un diffuseur ou YouTube. Personne ne paie pour passer en premier.',
+        who_p2_t='Rien sur toi',
+        who_p2='Ni compte, ni email, ni numéro. Tes réglages restent sur ton appareil.',
+        who_p3_t='Ton pays, et c’est tout',
+        who_p3='La version web demande seulement le pays de ta connexion, pour savoir quels résumés passent chez toi.',
+        who_p4_t='Direct depuis YouTube',
+        who_p4='Ralenti ne copie aucune vidéo : il lance celles que les ligues et les diffuseurs publient sur YouTube, avec les règles de YouTube.',
+        who_ask_t='Une question, un bug, une idée ?',
+        who_ask='Écris-nous sur GitHub. Questions et réponses y restent publiques, pour servir à tout le monde.',
+        who_ask_btn='Poser ta question',
         source="code source",
         fonts="polices Big Shoulders et Barlow sous licence SIL Open Font",
         dev_atv="Android TV, Google TV",
@@ -244,13 +250,19 @@ T: dict[str, dict[str, str]] = {
         vpn3="The app’s <b>VPN</b> screen compares a few offers. Some links are affiliate links: if you "
              "subscribe through them, Ralenti earns a commission. The screen says so, offer by offer.",
         who_t="Who is behind Ralenti",
-        who1="An independent project, with no tie to any league, club, broadcaster or to YouTube. The code is "
-             "open: anyone can check what the app does.",
-        who2="No account, no email, no phone number. The app downloads the list of highlights from ralenti.app "
-             "and keeps your settings on your device. The web version also asks for your country, to know which"
-             " highlights play where you are. The videos come from YouTube, which applies its own rules.",
-        who3="A question, a bug? Write to us on <a "
-             'href="https://github.com/atchoupitchou/ralenti/issues">GitHub</a>.',
+        who_lead='A small independent project, free and ad-free. Ralenti asks nothing of you, and all its code is public: you can check every one of these promises.',
+        who_code='Read the code on GitHub',
+        who_p1_t='Independent',
+        who_p1='No ties to any league, club, broadcaster or YouTube. Nobody pays to be shown first.',
+        who_p2_t='Nothing about you',
+        who_p2='No account, no email, no phone number. Your settings stay on your device.',
+        who_p3_t='Your country, nothing more',
+        who_p3='The web version only asks which country your connection is in, to know which highlights play there.',
+        who_p4_t='Straight from YouTube',
+        who_p4='Ralenti copies no video: it plays the ones leagues and broadcasters post on YouTube, under YouTube’s rules.',
+        who_ask_t='A question, a bug, an idea?',
+        who_ask='Write to us on GitHub. Questions and answers stay public, so they help everyone.',
+        who_ask_btn='Ask your question',
         source="source code",
         fonts="Big Shoulders and Barlow fonts under the SIL Open Font License",
         dev_atv="Android TV, Google TV",
@@ -370,14 +382,19 @@ T: dict[str, dict[str, str]] = {
              "Schließt du darüber ein Abo ab, erhält Ralenti eine Provision. Der Bildschirm sagt es bei jedem "
              "Angebot.",
         who_t="Wer hinter Ralenti steht",
-        who1="Ein unabhängiges Projekt, ohne Verbindung zu einer Liga, einem Verein, einem Sender oder zu "
-             "YouTube. Der Code ist offen: Jeder kann prüfen, was die App tut.",
-        who2="Kein Konto, keine E-Mail, keine Telefonnummer. Die App lädt die Liste der Highlights von "
-             "ralenti.app und behält deine Einstellungen auf deinem Gerät. Die Web-Version fragt außerdem dein "
-             "Land ab, um zu wissen, welche Highlights bei dir laufen. Die Videos kommen von YouTube, das seine"
-             " eigenen Regeln anwendet.",
-        who3="Eine Frage, ein Fehler? Schreib uns auf <a "
-             'href="https://github.com/atchoupitchou/ralenti/issues">GitHub</a>.',
+        who_lead='Ein kleines unabhängiges Projekt, kostenlos und ohne Werbung. Ralenti will nichts von dir, und der ganze Code ist öffentlich: Du kannst jedes dieser Versprechen nachprüfen.',
+        who_code='Code auf GitHub lesen',
+        who_p1_t='Unabhängig',
+        who_p1='Keine Verbindung zu einer Liga, einem Verein, einem Sender oder YouTube. Niemand zahlt dafür, zuerst zu erscheinen.',
+        who_p2_t='Nichts über dich',
+        who_p2='Kein Konto, keine E-Mail, keine Telefonnummer. Deine Einstellungen bleiben auf deinem Gerät.',
+        who_p3_t='Nur dein Land',
+        who_p3='Die Web-Version fragt nur, in welchem Land deine Verbindung ist, um zu wissen, welche Highlights dort laufen.',
+        who_p4_t='Direkt von YouTube',
+        who_p4='Ralenti kopiert keine Videos: Es spielt die ab, die Ligen und Sender auf YouTube veröffentlichen, nach den Regeln von YouTube.',
+        who_ask_t='Eine Frage, ein Fehler, eine Idee?',
+        who_ask='Schreib uns auf GitHub. Fragen und Antworten bleiben dort öffentlich und helfen so allen.',
+        who_ask_btn='Frage stellen',
         source="Quellcode",
         fonts="Schriften Big Shoulders und Barlow unter der SIL Open Font License",
         dev_atv="Android TV, Google TV",
@@ -490,13 +507,19 @@ T: dict[str, dict[str, str]] = {
         vpn3="La pantalla <b>VPN</b> de la app compara algunas ofertas. Algunos enlaces son de afiliado: si te "
              "suscribes con ellos, Ralenti cobra una comisión. La pantalla lo indica oferta por oferta.",
         who_t="Quién está detrás de Ralenti",
-        who1="Un proyecto independiente, sin vínculo con ninguna liga, club, cadena ni con YouTube. El código "
-             "es abierto: cualquiera puede comprobar lo que hace la app.",
-        who2="Sin cuenta, sin email, sin número. La app descarga la lista de resúmenes desde ralenti.app y "
-             "guarda tus ajustes en tu dispositivo. La versión web también pregunta tu país, para saber qué "
-             "resúmenes se ven donde estás. Los vídeos vienen de YouTube, que aplica sus propias reglas.",
-        who3="¿Una pregunta, un fallo? Escríbenos en <a "
-             'href="https://github.com/atchoupitchou/ralenti/issues">GitHub</a>.',
+        who_lead='Un pequeño proyecto independiente, gratis y sin anuncios. Ralenti no te pide nada y todo su código es público: puedes comprobar cada una de estas promesas.',
+        who_code='Leer el código en GitHub',
+        who_p1_t='Independiente',
+        who_p1='Sin vínculo con ninguna liga, club, cadena ni con YouTube. Nadie paga por salir primero.',
+        who_p2_t='Nada sobre ti',
+        who_p2='Sin cuenta, sin email, sin número de teléfono. Tus ajustes se quedan en tu dispositivo.',
+        who_p3_t='Tu país, y nada más',
+        who_p3='La versión web solo pregunta en qué país está tu conexión, para saber qué resúmenes se ven allí.',
+        who_p4_t='Directo desde YouTube',
+        who_p4='Ralenti no copia ningún vídeo: reproduce los que las ligas y las cadenas publican en YouTube, con las reglas de YouTube.',
+        who_ask_t='¿Una pregunta, un error, una idea?',
+        who_ask='Escríbenos en GitHub. Las preguntas y las respuestas quedan públicas para que sirvan a todos.',
+        who_ask_btn='Hacer una pregunta',
         source="código fuente",
         fonts="fuentes Big Shoulders y Barlow bajo licencia SIL Open Font",
         dev_atv="Android TV, Google TV",
@@ -612,13 +635,19 @@ T: dict[str, dict[str, str]] = {
              "ti abboni tramite loro, Ralenti riceve una commissione. La schermata lo indica offerta per "
              "offerta.",
         who_t="Chi c’è dietro Ralenti",
-        who1="Un progetto indipendente, senza legami con leghe, club, emittenti o con YouTube. Il codice è "
-             "aperto: chiunque può verificare cosa fa l’app.",
-        who2="Niente account, email o numero. L’app scarica l’elenco degli highlights da ralenti.app e tiene le"
-             " tue impostazioni sul tuo dispositivo. La versione web chiede anche il tuo paese, per sapere "
-             "quali highlights si vedono da te. I video vengono da YouTube, che applica le sue regole.",
-        who3="Una domanda, un bug? Scrivici su <a "
-             'href="https://github.com/atchoupitchou/ralenti/issues">GitHub</a>.',
+        who_lead='Un piccolo progetto indipendente, gratuito e senza pubblicità. Ralenti non ti chiede nulla e tutto il suo codice è pubblico: puoi verificare ognuna di queste promesse.',
+        who_code='Leggi il codice su GitHub',
+        who_p1_t='Indipendente',
+        who_p1='Nessun legame con leghe, club, emittenti o YouTube. Nessuno paga per apparire per primo.',
+        who_p2_t='Niente su di te',
+        who_p2='Niente account, email o numero di telefono. Le tue impostazioni restano sul tuo dispositivo.',
+        who_p3_t='Il tuo paese, e basta',
+        who_p3='La versione web chiede solo il paese della tua connessione, per sapere quali highlights si vedono lì.',
+        who_p4_t='Direttamente da YouTube',
+        who_p4='Ralenti non copia nessun video: avvia quelli che leghe ed emittenti pubblicano su YouTube, con le regole di YouTube.',
+        who_ask_t='Una domanda, un bug, un’idea?',
+        who_ask='Scrivici su GitHub. Domande e risposte restano pubbliche, così servono a tutti.',
+        who_ask_btn='Fai una domanda',
         source="codice sorgente",
         fonts="font Big Shoulders e Barlow con licenza SIL Open Font",
         dev_atv="Android TV, Google TV",
@@ -732,13 +761,19 @@ T: dict[str, dict[str, str]] = {
         vpn3="O ecrã <b>VPN</b> da app compara algumas ofertas. Alguns links são de afiliado: se subscreveres"
              " através deles, o Ralenti recebe uma comissão. O ecrã indica-o oferta a oferta.",
         who_t="Quem está por trás do Ralenti",
-        who1="Um projeto independente, sem ligação a nenhuma liga, clube, televisão ou ao YouTube. O código é"
-             " aberto: qualquer pessoa pode verificar o que a app faz.",
-        who2="Sem conta, sem email, sem número. A app transfere a lista de resumos de ralenti.app e guarda as"
-             " tuas definições no teu dispositivo. A versão web também pergunta o teu país, para saber que "
-             "resumos passam onde estás. Os vídeos vêm do YouTube, que aplica as suas próprias regras.",
-        who3="Uma pergunta, um erro? Escreve-nos no <a "
-             "href=\"https://github.com/atchoupitchou/ralenti/issues\">GitHub</a>.",
+        who_lead='Um pequeno projeto independente, grátis e sem anúncios. O Ralenti não te pede nada e todo o seu código é público: podes verificar cada uma destas promessas.',
+        who_code='Ler o código no GitHub',
+        who_p1_t='Independente',
+        who_p1='Sem ligação a nenhuma liga, clube, canal ou ao YouTube. Ninguém paga para aparecer primeiro.',
+        who_p2_t='Nada sobre ti',
+        who_p2='Sem conta, sem email, sem número de telefone. As tuas definições ficam no teu dispositivo.',
+        who_p3_t='O teu país, e mais nada',
+        who_p3='A versão web só pergunta em que país está a tua ligação, para saber que resumos passam aí.',
+        who_p4_t='Diretamente do YouTube',
+        who_p4='O Ralenti não copia nenhum vídeo: abre os que as ligas e os canais publicam no YouTube, com as regras do YouTube.',
+        who_ask_t='Uma pergunta, um erro, uma ideia?',
+        who_ask='Escreve-nos no GitHub. Perguntas e respostas ficam públicas, para servirem a todos.',
+        who_ask_btn='Fazer uma pergunta',
         source="código-fonte",
         fonts="tipos de letra Big Shoulders e Barlow com licença SIL Open Font",
         dev_atv="Android TV, Google TV",
@@ -905,7 +940,18 @@ $device_css
   .sport { background: var(--panel); border-radius: var(--radius); padding: 1.3rem 1.4rem; }
   .sport ul { list-style: none; padding: 0; margin: .6rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem; }
   .sport li { background: var(--panel2); border-radius: 999px; padding: .25rem .75rem; font-size: .95rem; }
-  #ralenti .card { padding-top: 1.3rem; }
+  .about { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.6rem, 1rem + 2vw, 3rem); align-items: start; }
+  @media (min-width: 60rem) { .about { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); } }
+  .about-head h2 { margin-bottom: .8rem; }
+  .about-head .lead { color: var(--muted); font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); margin: 0 0 1.4rem; max-width: 30rem; }
+  .promises { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.6rem 2rem; }
+  .promises li { display: flex; gap: 1rem; align-items: flex-start; }
+  .promises .ico { flex: none; width: 2.6rem; height: 2.6rem; padding: .6rem; border-radius: 50%; background: var(--panel); fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .promises b { display: block; font-size: 1.08rem; margin: .15rem 0 .3rem; }
+  .promises p { color: var(--muted); margin: 0; font-size: .98rem; }
+  .ask { margin-top: clamp(2rem, 1.4rem + 2vw, 3rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; background: var(--panel); border-radius: var(--radius); padding: 1.3rem 1.5rem; border-left: 3px solid var(--accent); }
+  .ask p { margin: 0; color: var(--muted); max-width: 40rem; }
+  .ask b { color: #fff; display: block; font-size: 1.1rem; margin-bottom: .2rem; }
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
@@ -1036,11 +1082,22 @@ $device_css
   </section>
 
   <section id="ralenti">
-    <h2>$who_t</h2>
-    <div class="cards">
-      <div class="card"><p>$who1</p></div>
-      <div class="card"><p>$who2</p></div>
-      <div class="card"><p>$who3</p></div>
+    <div class="about">
+      <div class="about-head">
+        <h2>$who_t</h2>
+        <p class="lead">$who_lead</p>
+        <a class="btn ghost" href="https://github.com/atchoupitchou/ralenti">$who_code</a>
+      </div>
+      <ul class="promises">
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg><div><b>$who_p1_t</b><p>$who_p1</p></div></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>$who_p2_t</b><p>$who_p2</p></div></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><div><b>$who_p3_t</b><p>$who_p3</p></div></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg><div><b>$who_p4_t</b><p>$who_p4</p></div></li>
+      </ul>
+    </div>
+    <div class="ask">
+      <p><b>$who_ask_t</b> $who_ask</p>
+      <a class="btn" href="https://github.com/atchoupitchou/ralenti/issues">$who_ask_btn</a>
     </div>
   </section>
 </main>
