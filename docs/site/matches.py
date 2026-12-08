@@ -54,6 +54,11 @@ SHORT_MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "aoû
 DAYS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 SCORE_IN_TITLE = re.compile(r"(?<![\d/.:])(\d{1,2})\s*(?:-|–|x|X)\s*(\d{1,2})(?![\d/.:])")
 
+
+def is_season(a: int, b: int) -> bool:
+    """"LALIGA 26-27" names a season, not a score: two years in a row, from 2015 on (no game ends 15-16)."""
+    return a >= 15 and b == (a + 1) % 100
+
 e = html.escape
 
 
@@ -112,7 +117,8 @@ def title_conflict(m: dict) -> str | None:
         return None
     want = sorted([s["home"], s["away"]])
     for v in m["videos"]:
-        found = [sorted([int(a), int(b)]) for a, b in SCORE_IN_TITLE.findall(v["title"])]
+        found = [sorted([int(a), int(b)]) for a, b in SCORE_IN_TITLE.findall(v["title"])
+                 if not is_season(int(a), int(b))]
         if found and want not in found:
             return v["title"]
     return None
