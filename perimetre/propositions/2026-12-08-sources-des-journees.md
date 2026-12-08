@@ -64,3 +64,19 @@ et V.League (le basket est dans une API séparée du même fournisseur). L'offre
   puis repris par l'agent Android dans le crawler.
 - La clé API-Football reste dans `backend/.env`. L'utilisateur prendra une offre payante si
   Ralenti rapporte de l'argent un jour.
+
+## Calendriers préparés (2026-12-08)
+
+Dans `perimetre/calendriers/2026-27.json` :
+- **Avec les dates de chaque journée** : Süper Lig (34 journées, d'après la page Wikipédia
+  turque qui liste chaque match avec sa journée), V.League (journées 1 à 21, plus 3 matchs
+  déplacés), Top 14 (26 journées), Champions Cup et Challenge Cup (poules et phase finale), Six
+  Nations 2027.
+- **Source automatique trouvée en cours de route** : la Saudi Pro League. Son jeu de fantasy
+  officiel (`en.fantasy.spl.com.sa/api/fixtures/`) donne chaque match avec sa journée. C'est
+  indispensable : ses journées se chevauchent en semaine.
+- **À compléter dès publication** : Liga MX Clausura 2027 (mi-décembre), Liga Profesional
+  Apertura 2027.
+- **Restent groupées par semaine** : Thai League (pas de source fiable) et Betclic Élite.
+- Nations Championship : terminé, prochaine édition en 2028.
+

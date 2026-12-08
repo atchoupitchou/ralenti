@@ -1,0 +1,581 @@
+{
+ "_lisez-moi": "Journées officielles, saisies à la main par l'agent périmètre le 2026-12-08. Un match appartient à la journée n si sa date (heure locale du pays) tombe entre start et end, bornes comprises. Sinon, regarder 'exceptions' (matchs avancés ou reportés), puis la journée la plus proche. Les dates futures sans jour fixé sont élargies au week-end (vendredi-lundi pour la Süper Lig, vendredi-dimanche pour le Top 14).",
+ "superlig": {
+  "saison": "2026-27",
+  "journees": 34,
+  "source": "tr.wikipedia.org, Şablon:2026-27 Süper Lig maçları/maçlar (chaque match avec tur et tarih, liens vers tff.org)",
+  "rounds": [
+   {
+    "n": 1,
+    "start": "2026-08-14",
+    "end": "2026-08-17"
+   },
+   {
+    "n": 2,
+    "start": "2026-08-21",
+    "end": "2026-08-24"
+   },
+   {
+    "n": 3,
+    "start": "2026-08-28",
+    "end": "2026-08-31"
+   },
+   {
+    "n": 4,
+    "start": "2026-09-04",
+    "end": "2026-09-07"
+   },
+   {
+    "n": 5,
+    "start": "2026-09-11",
+    "end": "2026-09-14"
+   },
+   {
+    "n": 6,
+    "start": "2026-09-18",
+    "end": "2026-09-20"
+   },
+   {
+    "n": 7,
+    "start": "2026-10-09",
+    "end": "2026-10-12"
+   },
+   {
+    "n": 8,
+    "start": "2026-10-16",
+    "end": "2026-10-19"
+   },
+   {
+    "n": 9,
+    "start": "2026-10-23",
+    "end": "2026-10-26"
+   },
+   {
+    "n": 10,
+    "start": "2026-10-30",
+    "end": "2026-11-02"
+   },
+   {
+    "n": 11,
+    "start": "2026-11-06",
+    "end": "2026-11-08"
+   },
+   {
+    "n": 12,
+    "start": "2026-11-21",
+    "end": "2026-11-23"
+   },
+   {
+    "n": 13,
+    "start": "2026-11-27",
+    "end": "2026-11-30"
+   },
+   {
+    "n": 14,
+    "start": "2026-12-04",
+    "end": "2026-12-07"
+   },
+   {
+    "n": 15,
+    "start": "2026-12-11",
+    "end": "2026-12-14"
+   },
+   {
+    "n": 16,
+    "start": "2026-12-18",
+    "end": "2026-12-21"
+   },
+   {
+    "n": 17,
+    "start": "2027-01-15",
+    "end": "2027-01-18"
+   },
+   {
+    "n": 18,
+    "start": "2027-01-22",
+    "end": "2027-01-25"
+   },
+   {
+    "n": 19,
+    "start": "2027-01-29",
+    "end": "2027-02-01"
+   },
+   {
+    "n": 20,
+    "start": "2027-02-05",
+    "end": "2027-02-08"
+   },
+   {
+    "n": 21,
+    "start": "2027-02-12",
+    "end": "2027-02-15"
+   },
+   {
+    "n": 22,
+    "start": "2027-02-19",
+    "end": "2027-02-22"
+   },
+   {
+    "n": 23,
+    "start": "2027-02-26",
+    "end": "2027-03-01"
+   },
+   {
+    "n": 24,
+    "start": "2027-03-05",
+    "end": "2027-03-08"
+   },
+   {
+    "n": 25,
+    "start": "2027-03-12",
+    "end": "2027-03-15"
+   },
+   {
+    "n": 26,
+    "start": "2027-03-19",
+    "end": "2027-03-22"
+   },
+   {
+    "n": 27,
+    "start": "2027-04-02",
+    "end": "2027-04-05"
+   },
+   {
+    "n": 28,
+    "start": "2027-04-09",
+    "end": "2027-04-12"
+   },
+   {
+    "n": 29,
+    "start": "2027-04-16",
+    "end": "2027-04-19"
+   },
+   {
+    "n": 30,
+    "start": "2027-04-23",
+    "end": "2027-04-26"
+   },
+   {
+    "n": 31,
+    "start": "2027-04-30",
+    "end": "2027-05-03"
+   },
+   {
+    "n": 32,
+    "start": "2027-05-07",
+    "end": "2027-05-10"
+   },
+   {
+    "n": 33,
+    "start": "2027-05-14",
+    "end": "2027-05-17"
+   },
+   {
+    "n": 34,
+    "start": "2027-05-21",
+    "end": "2027-05-24"
+   }
+  ],
+  "exceptions": []
+ },
+ "vleague": {
+  "saison": "2026-27",
+  "journees": 26,
+  "source": "vi.wikipedia.org, Giải bóng đá Vô địch Quốc gia 2026–27 (journées 1 à 21 publiées ; 22 à 26 à compléter, fin le 22 mai 2027)",
+  "rounds": [
+   {
+    "n": 1,
+    "start": "2026-09-04",
+    "end": "2026-09-06"
+   },
+   {
+    "n": 2,
+    "start": "2026-09-10",
+    "end": "2026-09-13"
+   },
+   {
+    "n": 3,
+    "start": "2026-10-09",
+    "end": "2026-10-11"
+   },
+   {
+    "n": 4,
+    "start": "2026-10-17",
+    "end": "2026-10-19"
+   },
+   {
+    "n": 5,
+    "start": "2026-10-22",
+    "end": "2026-10-25"
+   },
+   {
+    "n": 6,
+    "start": "2026-10-30",
+    "end": "2026-11-01"
+   },
+   {
+    "n": 7,
+    "start": "2026-11-06",
+    "end": "2026-11-08"
+   },
+   {
+    "n": 8,
+    "start": "2026-11-20",
+    "end": "2026-11-22"
+   },
+   {
+    "n": 9,
+    "start": "2026-11-27",
+    "end": "2026-11-29"
+   },
+   {
+    "n": 10,
+    "start": "2026-12-04",
+    "end": "2026-12-07"
+   },
+   {
+    "n": 11,
+    "start": "2026-12-11",
+    "end": "2026-12-13"
+   },
+   {
+    "n": 12,
+    "start": "2026-12-16",
+    "end": "2026-12-18"
+   },
+   {
+    "n": 13,
+    "start": "2026-12-20",
+    "end": "2026-12-22"
+   },
+   {
+    "n": 14,
+    "start": "2027-01-08",
+    "end": "2027-01-10"
+   },
+   {
+    "n": 15,
+    "start": "2027-01-15",
+    "end": "2027-01-17"
+   },
+   {
+    "n": 16,
+    "start": "2027-01-22",
+    "end": "2027-01-24"
+   },
+   {
+    "n": 17,
+    "start": "2027-02-19",
+    "end": "2027-02-21"
+   },
+   {
+    "n": 18,
+    "start": "2027-02-26",
+    "end": "2027-02-28"
+   },
+   {
+    "n": 19,
+    "start": "2027-03-06",
+    "end": "2027-03-08"
+   },
+   {
+    "n": 20,
+    "start": "2027-03-12",
+    "end": "2027-03-14"
+   },
+   {
+    "n": 21,
+    "start": "2027-03-19",
+    "end": "2027-03-21"
+   }
+  ],
+  "exceptions": [
+   {
+    "n": 3,
+    "date": "2026-09-20",
+    "match": "Đồng Nai (TPĐN) - Công an Hà Nội (CAHN)"
+   },
+   {
+    "n": 8,
+    "date": "2026-12-25",
+    "match": "Công an Hà Nội (CAHN) - Bắc Ninh (BNFC)"
+   },
+   {
+    "n": 12,
+    "date": "2026-12-25",
+    "match": "Công an TP.HCM (CAHCM) - Đồng Nai (TPĐN)"
+   }
+  ]
+ },
+ "top14": {
+  "saison": "2026-27",
+  "journees": 26,
+  "source": "fr.wikipedia.org, Championnat de France de rugby à XV 2026-2027 (Détails des résultats) ; calendrier LNR du 9 juillet 2026 ; top14.lnr.fr",
+  "rounds": [
+   {
+    "n": 1,
+    "start": "2026-09-04",
+    "end": "2026-09-06"
+   },
+   {
+    "n": 2,
+    "start": "2026-09-11",
+    "end": "2026-09-13"
+   },
+   {
+    "n": 3,
+    "start": "2026-09-18",
+    "end": "2026-09-20"
+   },
+   {
+    "n": 4,
+    "start": "2026-09-25",
+    "end": "2026-09-27"
+   },
+   {
+    "n": 5,
+    "start": "2026-10-02",
+    "end": "2026-10-04"
+   },
+   {
+    "n": 6,
+    "start": "2026-10-09",
+    "end": "2026-10-11"
+   },
+   {
+    "n": 7,
+    "start": "2026-10-23",
+    "end": "2026-10-25"
+   },
+   {
+    "n": 8,
+    "start": "2026-10-30",
+    "end": "2026-11-01"
+   },
+   {
+    "n": 9,
+    "start": "2026-11-06",
+    "end": "2026-11-08"
+   },
+   {
+    "n": 10,
+    "start": "2026-11-27",
+    "end": "2026-11-29"
+   },
+   {
+    "n": 11,
+    "start": "2026-12-04",
+    "end": "2026-12-06"
+   },
+   {
+    "n": 12,
+    "start": "2026-12-18",
+    "end": "2026-12-20"
+   },
+   {
+    "n": 13,
+    "start": "2026-12-25",
+    "end": "2026-12-27"
+   },
+   {
+    "n": 14,
+    "start": "2027-01-01",
+    "end": "2027-01-03"
+   },
+   {
+    "n": 15,
+    "start": "2027-01-22",
+    "end": "2027-01-24"
+   },
+   {
+    "n": 16,
+    "start": "2027-01-29",
+    "end": "2027-01-31"
+   },
+   {
+    "n": 17,
+    "start": "2027-02-19",
+    "end": "2027-02-21"
+   },
+   {
+    "n": 18,
+    "start": "2027-02-26",
+    "end": "2027-02-28"
+   },
+   {
+    "n": 19,
+    "start": "2027-03-19",
+    "end": "2027-03-21"
+   },
+   {
+    "n": 20,
+    "start": "2027-03-26",
+    "end": "2027-03-28"
+   },
+   {
+    "n": 21,
+    "start": "2027-04-16",
+    "end": "2027-04-18"
+   },
+   {
+    "n": 22,
+    "start": "2027-04-23",
+    "end": "2027-04-25"
+   },
+   {
+    "n": 23,
+    "start": "2027-05-07",
+    "end": "2027-05-09"
+   },
+   {
+    "n": 24,
+    "start": "2027-05-14",
+    "end": "2027-05-16"
+   },
+   {
+    "n": 25,
+    "start": "2027-05-28",
+    "end": "2027-05-30"
+   },
+   {
+    "n": 26,
+    "start": "2027-06-04",
+    "end": "2027-06-06"
+   }
+  ],
+  "exceptions": [],
+  "ensuite": "barrages, demi-finales, finale en juin 2027 (pas de numéro de journée)"
+ },
+ "championscup": {
+  "saison": "2026-27",
+  "source": "epcrugby.com (dates de la saison 2026/27) ; Planet Rugby",
+  "rounds": [
+   {
+    "n": 1,
+    "start": "2026-10-16",
+    "end": "2026-10-18"
+   },
+   {
+    "n": 2,
+    "start": "2026-12-11",
+    "end": "2026-12-13"
+   },
+   {
+    "n": 3,
+    "start": "2027-01-08",
+    "end": "2027-01-10"
+   },
+   {
+    "n": 4,
+    "start": "2027-01-15",
+    "end": "2027-01-17"
+   }
+  ],
+  "phases": [
+   {
+    "stage": "LAST_16",
+    "start": "2027-04-02",
+    "end": "2027-04-04"
+   },
+   {
+    "stage": "QUARTER_FINALS",
+    "start": "2027-04-09",
+    "end": "2027-04-11",
+    "note": "à confirmer"
+   },
+   {
+    "stage": "SEMI_FINALS",
+    "start": "2027-04-30",
+    "end": "2027-05-02"
+   },
+   {
+    "stage": "FINAL",
+    "start": "2027-05-22",
+    "end": "2027-05-22"
+   }
+  ]
+ },
+ "challengecup": {
+  "saison": "2026-27",
+  "source": "epcrugby.com",
+  "rounds": "comme championscup (mêmes week-ends de poules)",
+  "phases": [
+   {
+    "stage": "LAST_16",
+    "start": "2027-04-02",
+    "end": "2027-04-04"
+   },
+   {
+    "stage": "QUARTER_FINALS",
+    "start": "2027-04-09",
+    "end": "2027-04-11",
+    "note": "à confirmer"
+   },
+   {
+    "stage": "SEMI_FINALS",
+    "start": "2027-04-30",
+    "end": "2027-05-02"
+   },
+   {
+    "stage": "FINAL",
+    "start": "2027-05-21",
+    "end": "2027-05-21"
+   }
+  ]
+ },
+ "sixnations": {
+  "saison": "2027",
+  "source": "en.wikipedia.org, 2027 Six Nations Championship ; sixnationsrugby.com",
+  "rounds": [
+   {
+    "n": 1,
+    "start": "2027-02-05",
+    "end": "2027-02-06"
+   },
+   {
+    "n": 2,
+    "start": "2027-02-13",
+    "end": "2027-02-14"
+   },
+   {
+    "n": 3,
+    "start": "2027-02-20",
+    "end": "2027-02-21"
+   },
+   {
+    "n": 4,
+    "start": "2027-03-05",
+    "end": "2027-03-06"
+   },
+   {
+    "n": 5,
+    "start": "2027-03-13",
+    "end": "2027-03-13"
+   }
+  ]
+ },
+ "saudi": {
+  "saison": "2026-27",
+  "journees": 34,
+  "source": "AUTOMATIQUE : jeu de fantasy officiel de la ligue, https://en.fantasy.spl.com.sa/api/fixtures/ (champ event = journée, kickoff_time, team_h et team_a ; noms des clubs dans /api/bootstrap-static/, clé teams). Les journées se chevauchent en semaine : il faut ranger match par match, pas par dates."
+ },
+ "nationschamp": {
+  "saison": "2026",
+  "note": "Terminé le 29 novembre 2026. Prochaine édition en 2028 (pas d'édition l'année de la Coupe du monde 2027)."
+ },
+ "ligamx": {
+  "saison": "Clausura 2027",
+  "note": "Calendrier approuvé le 1er décembre 2026 : du vendredi 8 janvier au dimanche 30 mai 2027, 17 journées sans journée double. Les dates de chaque journée seront publiées après la finale de l'Apertura (mi-décembre) : à compléter à ce moment-là."
+ },
+ "lpf": {
+  "saison": "Apertura 2027",
+  "note": "Calendrier pas encore publié (celui de 2026 l'avait été en décembre 2025). À compléter dès sa sortie."
+ },
+ "thaileague": {
+  "saison": "2026-27",
+  "note": "Pas de source fiable trouvée : Wikipédia n'a que le classement après chaque journée, et le site officiel ne montre pas les matchs. Rester groupé par semaine."
+ },
+ "betclicelite": {
+  "note": "Rester groupé par semaine (le basket joue aussi en semaine ; site LNB rempli en JavaScript)."
+ }
+}
