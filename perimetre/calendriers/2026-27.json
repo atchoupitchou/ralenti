@@ -577,5 +577,74 @@
  },
  "betclicelite": {
   "note": "Rester groupé par semaine (le basket joue aussi en semaine ; site LNB rempli en JavaScript)."
+ },
+ "unl": {
+  "saison": "2026-27",
+  "source": "en.wikipedia.org, 2026–27 UEFA Nations League, section Seeding (tirage du 12 février 2026). Codes des sélections comme dans teams.py NATIONS.",
+  "ordre": "Dans une même journée, afficher les matchs de la ligue A, puis B, C, D. Les phases finales (quarts en mars 2027, Final Four en juin 2027) ne concernent que la ligue A ; les barrages de promotion et relégation opposent deux ligues voisines : les ranger avec la plus haute.",
+  "ligues": {
+   "A": [
+    "POR",
+    "ESP",
+    "FRA",
+    "GER",
+    "ITA",
+    "NED",
+    "DEN",
+    "CRO",
+    "SRB",
+    "BEL",
+    "ENG",
+    "NOR",
+    "WAL",
+    "CZE",
+    "GRE",
+    "TUR"
+   ],
+   "B": [
+    "SCO",
+    "HUN",
+    "POL",
+    "ISR",
+    "SUI",
+    "BIH",
+    "AUT",
+    "UKR",
+    "SVN",
+    "GEO",
+    "IRL",
+    "ROU",
+    "SWE",
+    "MKD",
+    "NIR",
+    "KOS"
+   ],
+   "C": [
+    "ISL",
+    "ALB",
+    "MNE",
+    "KAZ",
+    "FIN",
+    "SVK",
+    "BUL",
+    "ARM",
+    "BLR",
+    "FRO",
+    "CYP",
+    "EST",
+    "LVA",
+    "LUX",
+    "MDA",
+    "SMR"
+   ],
+   "D": [
+    "AZE",
+    "LTU",
+    "MLT",
+    "GIB",
+    "LIE",
+    "AND"
+   ]
+  }
  }
 }
