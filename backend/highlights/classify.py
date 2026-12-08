@@ -71,6 +71,12 @@ LEAGUE_KEYWORDS = {
     "betclicelite": ["betclic elite", "betclicelite"],
     "euroleague": ["euroleague", "turkish airlines euroleague", "euroligue", "euroliga"],
     "top14": ["top 14", "top14"],
+    "championscup": ["champions cup", "investec champions cup", "heineken champions cup"],
+    "challengecup": ["challenge cup", "epcr challenge cup"],
+    "ligamx": ["liga mx", "liga bbva mx", "ligamx"],
+    "mls": ["mls", "major league soccer", "mls cup"],
+    "lpf": ["liga profesional", "torneo mercadolibre", "torneomercadolibre", "lpf", "torneo betano"],
+    "brasileirao": ["brasileirao", "brasileirao serie a", "brasileirao betano", "campeonato brasileiro"],
     "thaileague": ["thai league", "thai league 1", "ไทยลีก", "ไทยลีก 1", "ลีกหนึ่ง", "ซิกส์ลีกหนึ่ง",
                    "ซีไลออน ซิกส์ลีกหนึ่ง", "sealion 6 league 1"],
     "vleague": ["v league", "v league 1", "vleague", "vleague 1", "lpbank v league", "lpbank vleague"],
@@ -84,7 +90,7 @@ _LEAGUE_KW_RE = {lg: _phrase_re(kws) for lg, kws in LEAGUE_KEYWORDS.items()}
 # Their clubs share names with football clubs (Strasbourg, Real Madrid...): such a league counts
 # only if the title names it, or on a channel dedicated to it. When the title names it, no
 # other league can claim the game ("Strasbourg - Lyon-Villeurbanne | Betclic Élite" is basket).
-KEYWORD_ONLY = {"betclicelite", "euroleague", "top14", "sixnations", "nationschamp"}
+KEYWORD_ONLY = {"brasileirao", "betclicelite", "euroleague", "top14", "sixnations", "nationschamp", "championscup", "challengecup"}
 SPORT = {lg["key"]: lg["sport"] for lg in LEAGUES}
 _BASKETBALL = {k for k, sp in SPORT.items() if sp == "basketball"}
 _RUGBY = {k for k, sp in SPORT.items() if sp == "rugby"}
@@ -152,7 +158,7 @@ _REJECTS = [
     "تحليل", "الدوري المصري", "السكندري", "للسيدات", "يلو",
     # other sports that share our clubs' cities ("Miami Dolphins @ Denver Broncos" is no Heat game)
     "nfl", "super bowl", "college football", "ncaa", "nhl", "eishockey", "mlb", "baseball",
-    "mls", "ufc", "mma", "boxing", "boxen", "formula 1", "formel 1", "f1", "nascar", "indycar",
+    "ufc", "mma", "boxing", "boxen", "formula 1", "formel 1", "f1", "nascar", "indycar",
     "tennis", "golf", "cricket", "ipl",
     # women / youth / exhibition
     "women", "womens", "feminine", "femenino", "femminile", "frauen", "wsl", "liga f",
@@ -174,20 +180,24 @@ _REJECTS = [
     "เอฟเอ คัพ", "ลีกคัพ", "หญิง", "ฟุตซอล", "ฟุตบอลชายหาด", "มวยไทย", "แบดมินตัน", "วอลเลย์บอล",
     "v league 2", "hang nhat", "cup quoc gia", "sieu cup", "bong da nu", "focus cam", "ban tin",
     "tong hop", "nhan dinh", "hop bao",
+    # the Americas: other cups, reserves, second divisions, Globo's other sports and lists
+    "leagues cup", "campeones cup", "campeon de campeones", "liga expansion", "expansion mx",
+    "torneo proyeccion", "torneoproyeccion", "copa argentina", "trofeo de campeones",
+    "sub 20", "sub 17", "feminino", "feminina", "listas", "superliga", "volei", "playoff rewind",
     # league channels: monthly and matchday picks
     "top buts", "top arrets", "top skills", "zapping",
 ]
 _REJECT_RE = _phrase_re(_REJECTS + _CUP_TERMS)
 # Rugby: "Nations Championship" is no EFL Championship, and its finals are played like league games.
-_RUGBY_REJECT_RE = _phrase_re([r for r in _REJECTS if r != "championship"])
+_RUGBY_REJECT_RE = _phrase_re([r for r in _REJECTS if r not in ("championship", "champions cup", "challenge cup")])
 _CUP_REJECT_RE = _phrase_re([r for r in _REJECTS if r not in set(_CUP_TERMS)] + _NOT_UEFA)
 
 # Checked on the title only: Brazilian channels name these in every description.
-_TITLE_REJECT_RE = _phrase_re(["brasileirao", "copa do brasil", "libertadores", "sul americana", "carioca",
+_TITLE_REJECT_RE = _phrase_re(["copa do brasil", "libertadores", "sul americana", "carioca",
                                "paulistao", "copa do mundo", "eliminatorias"])
 
 _HIGHLIGHT_RE = _phrase_re([
-    "highlights", "highlight", "resume", "resumen", "sintesi", "zusammenfassung", "temps forts",
+    "highlights", "highlight", "resume", "resumes video", "resumen", "sintesi", "zusammenfassung", "temps forts",
     "extended", "condensed", "full match", "full game", "partido completo", "match complet",
     "partita integrale", "goals", "goles", "tore", "gol", "buts",
     "melhores momentos", "resumo", "compacto", "golos", "gols", "jogo completo",
@@ -212,13 +222,15 @@ _EXTENDED_RE = _phrase_re([
     "ملخص كامل", "ملخص موسع",
 ])
 
+_SCORE_RE = re.compile(r"\d{1,2}\s*\)?\s*[-–]\s*\(?\s*\d{1,2}(?!\d)")  # "2-1", "2 (6)- (2) 2"
+_YEAR_RE = re.compile(r"(?<!\d)(20\d\d)(?!\d)")
 _SEASON_RE = re.compile(r"(?<!\d)(20\d\d)\s*[/-]\s*(20\d\d|\d\d)(?!\d)")
 
 _LANG_MARKERS = {
     "en": ["the", "and", "of", "with", "wins", "beats", "shocks", "stuns", "late", "from"],
     "it": ["il", "di", "e", "gol", "contro", "vince", "della", "del", "giornata", "che", "gela"],
     "es": ["el", "y", "goles", "resumen", "contra", "gana", "del", "jornada"],
-    "fr": ["le", "et", "buts", "resume", "contre", "des", "journee"],
+    "fr": ["le", "et", "buts", "resume", "resumes", "temps", "forts", "contre", "des", "journee", "essais"],
     "de": ["der", "die", "das", "und", "tore", "gegen", "spieltag"],
 }
 
@@ -356,7 +368,7 @@ def classify(title: str, source: Source, *, duration: int | None = None,
     # A league's own channel may title its highlights like a headline ("Höjbjerg FAIT CHAVIRER
     # l'OM ... | 13ème journée"): then its description says so and names the fixture.
     from_desc = False
-    if not _HIGHLIGHT_RE.search(norm):
+    if not _HIGHLIGHT_RE.search(norm) and not (source.score_titles and _SCORE_RE.search(title)):
         if not (source.official and _DESC_HIGHLIGHT_RE.search(first_line)):
             return None
         from_desc = True
@@ -365,6 +377,9 @@ def classify(title: str, source: Source, *, duration: int | None = None,
         for m in _SEASON_RE.finditer(title):
             if int(m.group(1)) != current:
                 return None
+        if source.this_season_only and any(int(y) not in (current, current + 1)
+                                           for y in _YEAR_RE.findall(title)):
+            return None
     where = first_line if from_desc else norm
     if cup:
         teams = detect_cup_teams(where, cup)

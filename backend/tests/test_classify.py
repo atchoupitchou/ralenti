@@ -47,7 +47,6 @@ def test_detects_league_and_teams(title, src, league, teams):
     ("Chacho Womack, Petersburg vs. Martin Sibal, Columbus | Adidas 305 Classic", "nba", ""),
     ("Samenvatting Vitesse - Willem II", "espnnl",
      "De samenvatting van Vitesse - Willem II, een wedstrijd in speelronde 18 van de Keuken Kampioen Divisie"),
-    ("MELHORES MOMENTOS: VASCO 3 X 0 VITÓRIA | BRASILEIRÃO 2026 | 38ª RODADA", "cazetv", ""),
     ("Highlights | #SLBenficaB 2-0 AFS | Liga Portugal 2 Meu Super", "benfica", ""),
 ])
 def test_rejects(title, src, desc):
@@ -334,3 +333,64 @@ def test_thai_and_vietnamese_normalize():
     assert normalize("แมนฯ ซิตี้") == normalize("แมน ซิตี")
     assert normalize("THANH HOÁ") == normalize("Thanh Hóa") == " thanh hoa "
     assert normalize("Đà Nẵng") == " da nang "
+
+
+@pytest.mark.parametrize("title,league,teams,lang", [
+    ("7 ESSAIS ! | ASM Clermont Auvergne - Leinster Rugby | Investec Champions Cup Résumés vidéo",
+     "championscup", ("ASM", "LEN"), "fr"),
+    ("Close contest | Stade Rochelais v 10bet Lions | Investec Champions Cup Extended Highlights",
+     "championscup", ("SR", "LIO"), "en"),
+    ("BATAILLE INTENSE | LOU Rugby v Hollywoodbets Sharks | EPCR Challenge Cup Temps forts",
+     "challengecup", ("LOU", "SHA"), "fr"),
+    ("Rewind the Madness! 🔁 | Scarlets vs. Newcastle Red Bulls | EPCR Challenge Cup Extended Highlights",
+     "challengecup", ("SCA", "NEW"), "en"),
+])
+def test_epcr(title, league, teams, lang):
+    r = classify(title, S["epcr"], duration=600, published=datetime(2026, 12, 12, tzinfo=timezone.utc))
+    assert r and (r.league, r.teams, r.lang) == (league, teams, lang), r
+
+
+@pytest.mark.parametrize("title", [
+    "A BATTLE IN FRANCE | Clermont vs Leicester 2022 | Investec Champions Cup Highlights",
+    "Cardiff Blues v Gloucester Rugby | Final Highlights 2018 | EPCR Challenge Cup",
+    "What a Throwback! | Harlequins vs Stade Français 2011 | EPCR Challenge Cup",
+    "Top 10 South African Tries vs Top 10 French Tries | Round 1 Investec Champions Cup Highlights",
+])
+def test_epcr_rejects(title):
+    assert classify(title, S["epcr"], duration=600, published=datetime(2026, 12, 12, tzinfo=timezone.utc)) is None
+
+
+@pytest.mark.parametrize("title,src,league,teams", [
+    ("CHIVAS 1-1 MONTERREY | ¡El Rebaño avanza a la Gran Final del AP26!", "ligamx", "ligamx", ("GDL", "MTY")),
+    ("CRUZ AZUL 2 (6)- (2) 2 LEÓN CF VUELTA AP26| La Máquina VA POR EL BICAMPEONATO", "ligamx", "ligamx",
+     ("CAZ", "LEO")),
+    ("RAYADOS 3-2 SANTOS J1 AP 2026 l Matías Almeyda debuta con victoria", "ligamx", "ligamx", ("MTY", "SAN")),
+    ("New England Revolution vs. Columbus Crew | Full Match Highlights | 2026 Audi MLS Cup Playoffs", "mls", "mls",
+     ("NE", "CLB")),
+    ("Inter Miami CF vs. Charlotte FC | Full Match Highlights | Decision Day Drama!", "mls", "mls", ("MIA", "CLT")),
+    ("RACING 1 - 2 INDEPENDIENTE | Resumen del partido | #TorneoMercadoLibre Clausura 2026 🏆", "lpf", "lpf",
+     ("RAC", "IND")),
+    ("ESTUDIANTES DE RÍO CUARTO 0 - 1 ESTUDIANTES | Resumen del partido | #TorneoMercadoLibre Clausura 2026",
+     "lpf", "lpf", ("ERC", "EST")),
+    ("MELHORES MOMENTOS: VASCO 3 X 0 VITÓRIA | BRASILEIRÃO 2026 | 38ª RODADA", "cazetv", "brasileirao",
+     ("VAS", "VIT")),
+    ("SANTOS 4 X 0 BOTAFOGO | MELHORES MOMENTOS | 38ª RODADA | BRASILEIRÃO 2026 | ge tv", "getv", "brasileirao",
+     ("SAN", "BOT")),
+    ("ATLÉTICO-MG 2 X 1 INTERNACIONAL | MELHORES MOMENTOS | 37ª RODADA | BRASILEIRÃO 2026 | ge.globo", "getv",
+     "brasileirao", ("CAM", "INT")),
+])
+def test_americas(title, src, league, teams):
+    r = classify(title, S[src], duration=500, published=datetime(2026, 12, 6, tzinfo=timezone.utc))
+    assert r and (r.league, r.teams) == (league, teams), r
+
+
+@pytest.mark.parametrize("title,src", [
+    ("VÉLEZ 0 - 4 BOCA I Resumen del partido I #TorneoProyección Clausura 2026", "lpf"),
+    ("LEÓN 3-0 REAL SALT LAKE | ¡La Fiera golea y está en Semifinales! | LEAGUES CUP 2026", "ligamx"),
+    ("Son Heung-Min Bags a First-Half Brace in Do-or-Die Playoff Clash! | 2026 Audi MLS Cup Playoffs", "mls"),
+    ("GRÊMIO 1 X 2 PALMEIRAS | MELHORES MOMENTOS | FINAL DA COPA DO BRASIL 2026 | ge.globo", "getv"),
+    ("TODOS OS GOLS DO ATHLETICO-PR NO BRASILEIRÃO 2026 | LISTAS | ge.globo", "getv"),
+    ("SÃO PAULO 1 X 2 ATLÉTICO-MG | MELHORES MOMENTOS | COPA DO BRASIL SUB-20 2026 | sportv", "getv"),
+])
+def test_americas_rejects(title, src):
+    assert classify(title, S[src], duration=500, published=datetime(2026, 12, 6, tzinfo=timezone.utc)) is None

@@ -21,6 +21,7 @@ from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 
 from .classify import team_name
+from .teams import TEAMS
 
 log = logging.getLogger(__name__)
 
@@ -28,11 +29,16 @@ log = logging.getLogger(__name__)
 SIZES = {"nba": 30, "epl": 20, "laliga": 20, "seriea": 20, "bundesliga": 18, "ligue1": 18,
          "eredivisie": 18, "ligaportugal": 18, "saudi": 18, "superlig": 18, "betclicelite": 16,
          "euroleague": 20, "ucl": 36, "uel": 36, "uecl": 36, "top14": 14, "sixnations": 6,
-         "nationschamp": 12, "thaileague": 16, "vleague": 14}
+         "nationschamp": 12, "thaileague": 16, "vleague": 14,
+         "ligamx": 18, "mls": 30, "lpf": 30}
 # When each season starts (month, day): a club seen since then plays this season.
 SEASON_START = {"nba": (10, 1), "ucl": (9, 15), "uel": (9, 15), "uecl": (9, 15),
-                "nationschamp": (7, 1), "sixnations": (1, 15)}
+                "nationschamp": (7, 1), "sixnations": (1, 15), "championscup": (10, 1), "challengecup": (10, 1),
+                "ligamx": (7, 1), "mls": (2, 1), "lpf": (7, 1), "brasileirao": (1, 15)}
 DEFAULT_START = (8, 1)
+# Leagues whose table in teams.py is exactly this season's clubs: their list is the table, even
+# before every club has been seen (a channel added mid-season only brings its latest videos).
+FULL_TABLES = {"thaileague", "vleague", "ligamx", "mls", "lpf"}
 
 # NBA 2026-27 (nba.com schedule): week 1 starts Tuesday 20 October; the regular season ends
 # Sunday 11 April, the play-in follows, the playoffs start on the Saturday. Dates are US Eastern.
@@ -131,7 +137,9 @@ def annotate(db: sqlite3.Connection, feed: dict, now: int) -> None:
     leagues = []
     for lg in feed["leagues"]:
         lg = dict(lg)  # the catalog's own dicts stay as they are
-        clubs = fd_leagues.get(lg["key"]) or {k: team_name(lg["key"], k) for k in seen.get(lg["key"], {})}
+        clubs = fd_leagues.get(lg["key"]) or (
+            {k: team_name(lg["key"], k) for k in TEAMS[lg["key"]]} if lg["key"] in FULL_TABLES
+            else {k: team_name(lg["key"], k) for k in seen.get(lg["key"], {})})
         if clubs:
             lg["teams"] = sorted(([k, n] for k, n in clubs.items()), key=lambda t: t[1].casefold())
             want = SIZES.get(lg["key"])

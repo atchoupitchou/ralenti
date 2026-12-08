@@ -23,6 +23,10 @@ LEAGUES = [
     {"key": "ligaportugal", "name": "Liga Portugal", "sport": "football", "color": "#0A2240"},
     {"key": "saudi", "name": "Saudi Pro League", "sport": "football", "color": "#00843D"},
     {"key": "superlig", "name": "Süper Lig", "sport": "football", "color": "#E30A17"},
+    {"key": "ligamx", "name": "Liga MX", "sport": "football", "color": "#1B3A2F"},
+    {"key": "mls", "name": "MLS", "sport": "football", "color": "#001F5B"},
+    {"key": "lpf", "name": "Liga Profesional", "sport": "football", "color": "#6CACE4"},
+    {"key": "brasileirao", "name": "Brasileirão", "sport": "football", "color": "#009C3B"},
     {"key": "thaileague", "name": "Thai League 1", "sport": "football", "color": "#1C2F6B"},
     {"key": "vleague", "name": "V.League 1", "sport": "football", "color": "#C8102E"},
     # Basketball in Europe: only counted when the title names the league (classify.KEYWORD_ONLY).
@@ -36,6 +40,8 @@ LEAGUES = [
     {"key": "aseancup", "name": "ASEAN Cup", "sport": "football", "color": "#0B6E4F"},
     # Rugby union: only counted when the title names the competition, or on its own channel.
     {"key": "top14", "name": "Top 14", "sport": "rugby", "color": "#0B3D91"},
+    {"key": "championscup", "name": "Champions Cup", "sport": "rugby", "color": "#00205B"},
+    {"key": "challengecup", "name": "Challenge Cup", "sport": "rugby", "color": "#6D2077"},
     {"key": "sixnations", "name": "Six Nations", "sport": "rugby", "color": "#0E4C92"},
     {"key": "nationschamp", "name": "Nations Championship", "sport": "rugby", "color": "#7A1E3A"},
 ]
@@ -54,6 +60,11 @@ class Source:
     # The description's first line is checked for other competitions, unless it is an ad
     # for whatever the channel streams this week (FPT: "XEM TRỌN VẸN U17 WORLD CUP...").
     check_description: bool = True
+    # Reject titles naming another year than this season's: channels that fill the gaps between
+    # rounds with old games ("Clermont vs Leicester 2022 | ... Highlights").
+    this_season_only: bool = False
+    # Titles that only give the score ("CHIVAS 1-1 MONTERREY | ..."): a score counts as "highlights".
+    score_titles: bool = False
 
 
 SOURCES = [
@@ -76,6 +87,10 @@ SOURCES = [
            ("laliga", "seriea", "bundesliga")),
     Source("euroleague", "EuroLeague", "UCGr3nR_XH9r6E5b09ZJAT9w", "en", "INT", ("euroleague",), True),
     Source("skweek", "SKWEEK", "UCa1NaF2myQnKTLb-qdwstJw", "en", "INT", ("euroleague",)),
+    # Both cups, French ("Résumés vidéo", "Temps forts": France only) and English ("Extended",
+    # "Instant Highlights": blocked in France, the US, Canada, Australia, NZ, Japan, South Africa).
+    Source("epcr", "Investec Champions Cup & EPCR Challenge Cup", "UCqn9RhigXvnvVUkKm5iAjxg", "multi", "INT",
+           ("championscup", "challengecup"), True, this_season_only=True),
     Source("sixnations", "Six Nations Rugby", "UCL5bAcVfbxSAs-UM5f5ncWg", "en", "INT", ("sixnations",), True),
     Source("nationschamp", "Nations Championship", "UCMDN3VEKhM1LIJTDtGd7_Hw", "en", "INT", ("nationschamp",), True),
     # Premier League clubs: their extended highlights are open everywhere, when the broadcasters'
@@ -133,6 +148,12 @@ SOURCES = [
     Source("ssport", "S Sport", "UCpdSUUHlxMjO0c5824FGcsA", "tr", "TR", ("laliga", "nba")),
     # --- Arabic ----------------------------------------------------------
     Source("thmanyah", "Thmanyah Sports", "UCj-2hfXdYPPNcLqcBeW3y8g", "ar", "SA", ("saudi",)),
+    # --- The Americas: the leagues' own channels, open everywhere; ge tv (Globo), Brazil only -------
+    Source("ligamx", "LIGA BBVA MX", "UCq8BPLXtFeiSFOvmJrknWGg", "es", "MX", ("ligamx",), True, score_titles=True),
+    Source("mls", "Major League Soccer", "UCSZbXT5TLLW_i-5W8FZpFsg", "en", "US", ("mls",), True),
+    Source("lpf", "Liga Profesional de Fútbol", "UCJmCVoUfCBQb9lcfXIS8nXQ", "es", "AR", ("lpf",), True,
+           score_titles=True),
+    Source("getv", "ge tv", "UCgCKagVhzGnZcuP9bSMgMCg", "pt", "BR", ("brasileirao",)),
     # --- Thai: most videos play in Thailand only (Monomax also in Cambodia, Laos, Myanmar) ----
     Source("monomax", "Monomax Sports", "UCRmaC25gopUxw-EOKbNm5Gg", "th", "TH", ("epl", "ligue1", "eredivisie")),
     Source("truevisions", "TrueVisions", "UCLFem49cKUGGzpZSUu9RhxQ", "th", "TH", ("seriea", "laliga")),
@@ -152,6 +173,10 @@ LANGUAGES = {"en": "English", "fr": "Français", "es": "Español", "de": "Deutsc
 
 # Short names for the TV screen, where the flag and language are shown separately.
 SHORT_NAMES = {
+    "ligamx": "Liga MX",
+    "mls": "MLS",
+    "lpf": "LPF",
+    "getv": "ge tv",
     "monomax": "Monomax",
     "truevisions": "TrueVisions",
     "aisplay": "AIS PLAY",
@@ -177,6 +202,7 @@ SHORT_NAMES = {
     "euroleague": "EuroLeague",
     "skweek": "SKWEEK",
     "sixnations": "Six Nations",
+    "epcr": "EPCR",
     "nationschamp": "Nations Championship",
     "top14": "TOP 14",
     "canalsport": "CANAL+",
