@@ -1,6 +1,6 @@
 # Ce que Ralenti couvre aujourd'hui
 
-*État au 8 décembre 2026, appli 0.6.0. À tenir à jour à chaque ajout ou retrait.*
+*État au 8 décembre 2026, appli 0.9.0. À tenir à jour à chaque ajout ou retrait.*
 
 ## En une phrase
 
@@ -10,10 +10,10 @@ visible dans ton pays. Gratuit, sans pub, sans compte.
 
 ## Langues
 
-- **Interface (appli Android, appli web, site) : 8.** Français, anglais, allemand, espagnol,
-  italien, portugais (du Portugal), thaï, vietnamien. Chaque texte existe dans les huit.
-  Les traductions thaïes et vietnamiennes n'ont pas été relues par une personne de langue
-  maternelle.
+- **Interface (appli Android, appli web, site) : 9.** Français, anglais, allemand, espagnol,
+  italien, portugais du Portugal, portugais du Brésil (0.7.0), thaï, vietnamien. Chaque texte
+  existe dans les neuf. Les traductions thaïes, vietnamiennes et brésiliennes n'ont pas été
+  relues par une personne de langue maternelle.
 - **Commentaire des vidéos : 11.** Les huit ci-dessus, plus néerlandais, turc et arabe.
 - **Pages de matchs** (`ralenti.app/match/<ligue>/…`, 8 compétitions) : en français seulement, et elles répondent à la
   question « où voir ce match depuis la France ».
@@ -36,34 +36,40 @@ Samsung et LG, Roku, Apple TV.
 Les fichiers APK sont servis par `dl.ralenti.app`. Le flux (`feed.json`) est reconstruit toutes
 les 15 minutes par GitHub Actions et servi par GitHub Pages derrière Cloudflare.
 
-## Sports et compétitions : 3 sports, 22 compétitions, 63 chaînes
+## Sports et compétitions : 3 sports, 28 compétitions, 68 chaînes
 
-Mesuré dans le flux en ligne le 8 décembre 2026 (le flux garde 10 jours de matchs).
+Mesuré dans le flux en ligne le 8 décembre 2026, appli 0.7.5. Le flux garde 4 journées par championnat (4 semaines quand la journée n'est pas connue), 2 semaines pour la NBA, et les tournois de sélections en entier : 1 154 matchs, 1,1 Mo.
 
-| Compétition | Sport | Matchs (10 derniers jours) | Chaînes actives | Langues de commentaire |
+| Compétition | Sport | Matchs dans le flux | Chaînes actives | Langues de commentaire |
 |---|---|---|---|---|
-| NBA (`nba`) | Basket | 58 | 7 | de, en, es, fr, pt, tr |
-| Premier League (`epl`) | Football | 29 | 25 | en, es, fr, th, tr, vi |
-| LaLiga (`laliga`) | Football | 21 | 11 | en, es, fr, pt, th, tr |
-| Serie A (`seriea`) | Football | 19 | 12 | en, es, fr, it, pt, th, tr |
-| Bundesliga (`bundesliga`) | Football | 19 | 10 | en, es, fr, pt, th |
-| Ligue 1 (`ligue1`) | Football | 18 | 9 | en, es, fr, pt, th, tr |
-| Eredivisie (`eredivisie`) | Football | 16 | 3 | en, nl, tr |
-| Liga Portugal (`ligaportugal`) | Football | 19 | 6 | en, fr, pt, tr |
-| Saudi Pro League (`saudi`) | Football | 13 | 3 | ar, en, tr |
-| Süper Lig (`superlig`) | Football | 17 | 6 | en, es, fr, th, tr |
-| Thai League 1 (`thaileague`) | Football | 11 | 2 | th |
-| V.League 1 (`vleague`) | Football | 9 | 2 | vi |
-| Betclic Élite (`betclicelite`) | Basket | 7 | 1 | fr |
-| EuroLeague (`euroleague`) | Basket | 12 | 4 | en, fr, tr |
-| Champions League (`ucl`) | Football | 18 | 8 | en, fr, pt |
-| Europa League (`uel`) | Football | 18 | 5 | en, fr, pt |
-| Conference League (`uecl`) | Football | 16 | 2 | en |
-| Nations League (`unl`) | Football | 6 | 1 | en |
+| NBA (`nba`) | Basket | 81 | 7 | de, en, es, fr, pt, tr |
+| Premier League (`epl`) | Football | 40 | 25 | en, es, fr, th, tr, vi |
+| LaLiga (`laliga`) | Football | 33 | 11 | en, es, fr, pt, th, tr |
+| Serie A (`seriea`) | Football | 45 | 12 | en, es, fr, it, pt, th, tr |
+| Bundesliga (`bundesliga`) | Football | 41 | 11 | en, es, fr, pt, th |
+| Ligue 1 (`ligue1`) | Football | 38 | 9 | en, es, fr, pt, th, tr |
+| Eredivisie (`eredivisie`) | Football | 41 | 3 | en, nl, th, tr |
+| Liga Portugal (`ligaportugal`) | Football | 40 | 6 | en, fr, pt, tr |
+| Saudi Pro League (`saudi`) | Football | 41 | 3 | ar, en, tr |
+| Süper Lig (`superlig`) | Football | 39 | 6 | en, es, fr, th, tr |
+| Thai League 1 (`thaileague`) | Football | 29 | 2 | th |
+| V.League 1 (`vleague`) | Football | 27 | 2 | vi |
+| Betclic Élite (`betclicelite`) | Basket | 31 | 1 | fr |
+| EuroLeague (`euroleague`) | Basket | 42 | 4 | en, fr, tr |
+| Champions League (`ucl`) | Football | 74 | 14 | en, es, fr, it, pt, th |
+| Europa League (`uel`) | Football | 73 | 8 | en, es, fr, it, pt, th |
+| Conference League (`uecl`) | Football | 72 | 5 | en, it, pt, th |
+| Nations League (`unl`) | Football | 156 | 7 | en, es, it, pt, th |
 | ASEAN Cup (`aseancup`) | Football | 0 | 0 | — |
-| Top 14 (`top14`) | Rugby | 7 | 1 | fr |
+| Top 14 (`top14`) | Rugby | 28 | 1 | fr |
 | Six Nations (`sixnations`) | Rugby | 0 | 0 | — |
-| Nations Championship (`nationschamp`) | Rugby | 4 | 2 | en, it |
+| Nations Championship (`nationschamp`) | Rugby | 28 | 2 | en, it |
+| Liga MX (`ligamx`) | Football | 22 | 1 | es |
+| MLS (`mls`) | Football | 40 | 3 | en, es |
+| Liga Profesional, Argentine (`lpf`) | Football | 32 | 2 | es |
+| Brasileirão (`brasileirao`) | Football | 40 | 2 | pt |
+| Champions Cup (`championscup`) | Rugby | 12 | 2 | en, fr |
+| Challenge Cup (`challengecup`) | Rugby | 9 | 1 | en, fr |
 
 - Les coupes (Ligue des champions, Ligue Europa, Ligue Conférence, Ligue des nations, ASEAN Cup)
   sont reconnues au nom de la compétition dans le titre, quelle que soit la chaîne.
@@ -71,22 +77,32 @@ Mesuré dans le flux en ligne le 8 décembre 2026 (le flux garde 10 jours de mat
   que si le titre nomme la compétition (leurs clubs portent les noms de clubs de foot).
 - L'ASEAN Cup a lieu tous les deux ans (2026 : du 24 juillet au 26 août) ; vide entre deux éditions.
 - Le Six Nations se joue en février et mars.
-- Les manches (journée, tour, série de playoffs NBA) viennent de football-data.org pour 8
-  compétitions ; les dates de la NBA 2026-27 sont estimées et à vérifier au printemps.
+- Ajoutés le 8 décembre 2026 (0.7.0) : Liga MX, MLS, Liga Profesional, Brasileirão, Champions Cup
+  et Challenge Cup. Les quatre championnats d'Amérique s'arrêtent de mi-décembre à fin janvier.
+  La Champions Cup et la Challenge Cup ont une seule chaîne : la version française n'est visible
+  qu'en France, la version anglaise est bloquée en France.
+- Les journées viennent de football-data.org (8 compétitions, plus le Brasileirão), des API
+  officielles de l'UEFA, de l'EuroLeague et de la MLS, du jeu de fantasy de la Saudi Pro League,
+  et des calendriers saisis à la main (`perimetre/calendriers/`, copiés dans
+  `backend/highlights/calendars/`) pour la Süper Lig, la V.League, le Top 14, les coupes
+  d'Europe de rugby et le Six Nations. Pas encore de journées pour la Liga MX et la Liga
+  Profesional (calendriers 2027 attendus mi-décembre), ni pour la Thai League et la Betclic
+  Élite (groupées par semaine). Les dates de la NBA 2026-27 sont estimées et à vérifier au
+  printemps.
 
 ## Chaînes, par langue de commentaire
 
 | Langue | Chaînes |
 |---|---|
-| English (`en`) | 31 : NBA (officielle), Premier League (officielle), Sky Sports Football, Sky Sports Premier League, NBC Sports, CBS Sports Golazo, beIN SPORTS USA, ESPN FC, DAZN Football, Bundesliga (officielle), Stan Sport, beIN SPORTS Australia, EuroLeague (officielle), SKWEEK, Six Nations Rugby (officielle), Nations Championship (officielle), Arsenal, Brentford FC, Brighton & Hove Albion, Chelsea FC, Coventry City, Everton, Fulham, Hull City, Liverpool FC, Man City, Manchester United, Newcastle United, Nottingham Forest, Sunderland AFC, Tottenham Hotspur |
+| English (`en`) | 32 : NBA (officielle), MLS (officielle), Premier League (officielle), Sky Sports Football, Sky Sports Premier League, NBC Sports, CBS Sports Golazo, beIN SPORTS USA, ESPN FC, DAZN Football, Bundesliga (officielle), Stan Sport, beIN SPORTS Australia, EuroLeague (officielle), SKWEEK, Six Nations Rugby (officielle), Nations Championship (officielle), Arsenal, Brentford FC, Brighton & Hove Albion, Chelsea FC, Coventry City, Everton, Fulham, Hull City, Liverpool FC, Man City, Manchester United, Newcastle United, Nottingham Forest, Sunderland AFC, Tottenham Hotspur |
 | Français (`fr`) | 8 : beIN SPORTS France, DAZN France, CANAL+ Sport, Prime Video Sport France, NBA Extra - beIN SPORTS France, CANAL+ Sport Afrique, Ligue 1 McDonald's (officielle), TOP 14 (officielle) |
-| Português (`pt`) | 5 : SPORT TV, Sporting CP, SL Benfica, CazéTV, NBA Brasil (officielle) |
+| Português (`pt`) | 6 : SPORT TV, Sporting CP, SL Benfica, CazéTV, NBA Brasil (officielle), ge tv |
 | ไทย (`th`) | 4 : Monomax Sports, TrueVisions, AIS PLAY, Thai League (officielle) |
-| Español (`es`) | 3 : LaLiga (officielle), DAZN España, ESPN Fans (LatAm) |
+| Español (`es`) | 5 : LaLiga (officielle), DAZN España, ESPN Fans (LatAm), Liga MX (officielle), Liga Profesional (officielle) |
 | Deutsch (`de`) | 3 : Sky Sport DE, Sportschau, DAZN Deutschland |
 | Tiếng Việt (`vi`) | 3 : FPT Bóng Đá, FPT Bóng Đá Việt, V.League (officielle) |
 | Türkçe (`tr`) | 2 : beIN SPORTS Türkiye, S Sport |
-| détectée par vidéo (`multi`) | 1 : Serie A (officielle) |
+| détectée par vidéo (`multi`) | 2 : Serie A (officielle), EPCR (officielle, Champions Cup et Challenge Cup) |
 | Italiano (`it`) | 1 : Sky Sport Italia |
 | Nederlands (`nl`) | 1 : ESPN NL |
 | العربية (`ar`) | 1 : Thmanyah Sports |
@@ -103,10 +119,16 @@ Pas encore défini noir sur blanc. Ce que l'appli suppose aujourd'hui :
   chaîne, surtout sur la télé, avec la télécommande ;
 - capable d'installer une appli hors store sur Android TV (Downloader), ou d'ouvrir une adresse
   dans le navigateur de sa TV ;
-- en France d'abord (pages de matchs), puis dans les pays des 8 langues ; la Thaïlande et le
-  Vietnam ont été ouverts le 8 décembre 2026 ;
-- éventuellement derrière un VPN pour les vidéos bloquées dans son pays (l'appli montre l'état du
-  VPN et le pays, et propose de changer de pays plutôt que d'acheter un VPN).
+- en France d'abord (pages de matchs), puis dans les pays des 9 langues ; la Thaïlande et le
+  Vietnam ont été ouverts le 8 décembre 2026, le Mexique, l'Argentine, le Brésil et les
+  États-Unis le même jour (0.7.0, ligues proposées selon le pays de l'appareil ou de la
+  connexion) ;
+- avec ou sans VPN. Depuis la 0.9.0, un bouton en haut à droite choisit entre **Local** (seulement
+  les résumés visibles dans le pays où YouTube nous place, sans bouton VPN) et **International**
+  (tous les diffuseurs ; l'appli montre l'état du VPN et le pays, et propose de changer de pays
+  plutôt que d'acheter un VPN). Au premier lancement, l'appli demande « As-tu un VPN ? ». Sans VPN,
+  le mode local garde de 570 à 880 matchs sur 1 155 selon le pays : les championnats presque en
+  entier, beaucoup moins de coupes d'Europe.
 
 À préciser avec l'utilisateur : profils visés, pays prioritaires, façon de les toucher.
 
@@ -117,6 +139,8 @@ Pas encore défini noir sur blanc. Ce que l'appli suppose aujourd'hui :
 | Indonésie | Vidio Sports (Premier League) : extraits d'environ 1 min, aucun intégrable (0/50). Seule la Super League locale passe partout (Liga1Match, Indosiar). | 2026-12-08 |
 | « BÓNG ĐÁ VIỆT NAM », « TRÊN ĐỈNH TRỜI ÂU » (Vietnam) | Statut officiel non vérifié ; semblent liées à FPT. | 2026-12-08 |
 | Calendriers nba.com et ESPN | Refusent les robots ; on ne se fait pas passer pour un navigateur. Manches NBA estimées. | 2026-12 |
+| WSL (foot féminin anglais) | Chaîne officielle complète, mais l'utilisateur la garde pour un projet à part centré sur le sport féminin (Ralentie.app). | 2026-12-08 |
+| Pro League belge, chaînes PSV, Feyenoord, Club Brugge, RTBF Sport, Sporza | Étudiées (Pro League : résumé nl et fr de chaque match, visible partout ; RTBF et Sporza réservées à la Belgique) ; l'utilisateur ne les ajoute pas. Aux Pays-Bas, Ziggo garde les résumés de Ligue des champions. | 2026-12-08 |
 | Liens affiliés VPN | Aucun aujourd'hui ; l'appli et le site le disent. | 2026-12-08 |
 
 ## Défauts connus
