@@ -234,4 +234,14 @@
     <string name="reset_h">ล้างตัวเลือกทั้งหมด (ลีก สโมสร ความยาว ภาษา เครื่องเล่น) แล้วกลับไปที่คำถามตอนเปิดครั้งแรก</string>
     <string name="reset_btn">รีเซ็ตแอป</string>
     <string name="reset_confirm">กดอีกครั้งเพื่อยืนยัน</string>
+    <string name="only_here">เฉพาะวิดีโอที่ดูได้ที่นี่</string>
+    <string name="only_here_h">ซ่อนวิดีโอที่ YouTube บล็อกในประเทศที่เห็นคุณอยู่ (ตาม VPN ของคุณ) แล้วซ่อนแมตช์ที่ไม่เหลือวิดีโอ</string>
+    <string name="only_here_off">แสดงทั้งหมด</string>
+    <string name="only_here_on">เฉพาะที่นี่</string>
+    <plurals name="hidden_here">
+        <item quantity="one">ซ่อน %1$d แมตช์: ดูได้เฉพาะประเทศอื่น</item>
+        <item quantity="other">ซ่อน %1$d แมตช์: ดูได้เฉพาะประเทศอื่น</item>
+    </plurals>
+    <string name="hidden_here_action">เปลี่ยนการตั้งค่านี้</string>
+    <string name="hidden_here_vpn">ดูผ่าน VPN</string>
 </resources>

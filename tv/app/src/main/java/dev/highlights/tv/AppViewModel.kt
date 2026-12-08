@@ -12,6 +12,7 @@ import dev.highlights.tv.data.PrefsStore
 import dev.highlights.tv.data.UpdateEvents
 import dev.highlights.tv.data.UpdateInfo
 import dev.highlights.tv.data.Updater
+import dev.highlights.tv.data.visibleIn
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -22,14 +23,17 @@ import java.util.concurrent.TimeUnit
 
 data class UiState(
     val prefs: Prefs,
-    val feed: Feed? = null,
+    val allFeed: Feed? = null,      // as downloaded; screens read feed, which follows "only here"
     val country: String? = null,
     val vpnOn: Boolean = false,      // checked with the country, each time the app comes back
     val refreshing: Boolean = false,
     val error: String? = null,
     val update: UpdateInfo? = null,  // a newer release
     val updating: UpdatePhase = UpdatePhase.Idle,
-)
+) {
+    /** The feed the screens show: with "only here" on, without what YouTube blocks in [country]. */
+    val feed: Feed? by lazy { if (prefs.onlyHere) allFeed?.visibleIn(country) else allFeed }
+}
 
 sealed interface UpdatePhase {
     data object Idle : UpdatePhase
@@ -68,7 +72,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             }
         }
         viewModelScope.launch {
-            repo.loadCached()?.let { f -> _state.update { if (it.feed == null) it.copy(feed = f) else it } }
+            repo.loadCached()?.let { f -> _state.update { if (it.allFeed == null) it.copy(allFeed = f) else it } }
         }
     }
 
@@ -136,7 +140,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             lastRefresh = System.currentTimeMillis()
             _state.update { s ->
                 result.fold(
-                    onSuccess = { f -> s.copy(feed = f ?: s.feed, refreshing = false, error = null) },
+                    onSuccess = { f -> s.copy(allFeed = f ?: s.allFeed, refreshing = false, error = null) },
                     onFailure = { e ->
                         s.copy(refreshing = false, error = getApplication<Application>().getString(R.string.feed_error, e.message ?: e.javaClass.simpleName))
                     },

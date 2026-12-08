@@ -242,4 +242,14 @@
     <string name="reset_h">Löscht alle Einstellungen (Ligen, Vereine, Länge, Sprache, Player) und stellt die Fragen vom ersten Start erneut.</string>
     <string name="reset_btn">App zurücksetzen</string>
     <string name="reset_confirm">Zum Bestätigen erneut drücken</string>
+    <string name="only_here">Nur Videos, die hier laufen</string>
+    <string name="only_here_h">Blendet Videos aus, die YouTube in dem Land sperrt, in dem es dich sieht (folgt deinem VPN), dann Spiele ohne Video.</string>
+    <string name="only_here_off">Alles zeigen</string>
+    <string name="only_here_on">Nur hier</string>
+    <plurals name="hidden_here">
+        <item quantity="one">%1$d Spiel ausgeblendet: nur in anderen Ländern</item>
+        <item quantity="other">%1$d Spiele ausgeblendet: nur in anderen Ländern</item>
+    </plurals>
+    <string name="hidden_here_action">Einstellung ändern</string>
+    <string name="hidden_here_vpn">Mit VPN ansehen</string>
 </resources>

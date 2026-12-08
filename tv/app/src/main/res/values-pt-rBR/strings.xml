@@ -240,4 +240,14 @@
     <string name="reset_h">Apaga todas as escolhas (ligas, times, duração, idioma, player) e volta às perguntas da primeira abertura.</string>
     <string name="reset_btn">Redefinir o app</string>
     <string name="reset_confirm">Toque de novo para confirmar</string>
+    <string name="only_here">Só os vídeos visíveis aqui</string>
+    <string name="only_here_h">Esconde os vídeos que o YouTube bloqueia no país onde ele te vê (segue sua VPN) e depois os jogos que ficam sem nenhum.</string>
+    <string name="only_here_off">Mostrar tudo</string>
+    <string name="only_here_on">Só aqui</string>
+    <plurals name="hidden_here">
+        <item quantity="one">%1$d jogo escondido: só em outros países</item>
+        <item quantity="other">%1$d jogos escondidos: só em outros países</item>
+    </plurals>
+    <string name="hidden_here_action">Mudar esta configuração</string>
+    <string name="hidden_here_vpn">Ver com uma VPN</string>
 </resources>

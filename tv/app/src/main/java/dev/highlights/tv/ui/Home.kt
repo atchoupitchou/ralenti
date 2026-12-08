@@ -17,6 +17,7 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.activity.compose.BackHandler
 import dev.highlights.tv.R
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
@@ -118,6 +119,7 @@ private class Shelf(
     val note: String? = null,     // "Best in Français: …", "3 games"
     val showLeague: Boolean = false,
     val latest: Boolean = false,
+    val hidden: Int = 0,          // games of this row "only here" hides
 )
 
 // Screen split about 40 / 30 / 30: banner (tabs + focused game), then two rows of five cards.
@@ -149,6 +151,18 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
     val counts = remember(inScope) {
         Ranking.FORMATS.associateWith { f -> inScope.count { m -> m.videos.any { it.fmt == f } } }
     }
+    // With "only here" on: the games it hides, for a word on the rows it empties.
+    val hiddenGames = remember(state.allFeed, prefs, state.country, leagueKey, fmt) {
+        val country = state.country
+        if (!prefs.onlyHere || country == null) emptyList()
+        else state.allFeed?.matches.orEmpty()
+            .filter { if (leagueKey == null) it.league in prefs.leagues else it.league == leagueKey }
+            .filter { it.passes(prefs.clubs) }
+            .filter { m ->
+                val vs = if (fmt == null) m.videos else m.videos.filter { it.fmt == fmt }
+                vs.isNotEmpty() && vs.all { it.availableIn(country) == false }
+            }
+    }
     val shelves = remember(feed, prefs, state.country, leagueKey, fmt) {
         val stats = Ranking.statsIndex(feed)
         val wanted = fmt ?: prefs.format
@@ -163,14 +177,20 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
             if (followed.size > 1 && picked.isNotEmpty()) add(Shelf("latest", ctx.getString(R.string.latest), null, picked.take(15),
                 showLeague = true, latest = true))
             for (lg in followed) {
-                add(Shelf(lg.key, lg.name, lg, byTier(latestRound(picked.filter { it.first.league == lg.key }))))
+                val items = byTier(latestRound(picked.filter { it.first.league == lg.key }))
+                val gone = hiddenGames.filter { it.league == lg.key }
+                // Hidden in the row's round; on an emptied row, in the latest round hidden.
+                val hidden = if (items.isNotEmpty()) gone.count { it.date >= items.minOf { i -> i.first.date } }
+                    else gone.firstOrNull()?.let { g -> gone.count { groupKey(it) == groupKey(g) } } ?: 0
+                add(Shelf(lg.key, lg.name, lg, items, hidden = hidden))
             }
         } else {
             val lg = leagues[leagueKey]
             // One row per matchday (cup round, NBA week or series), newest first.
             picked.groupBy { groupKey(it.first) }.map { (key, items) ->
                 Shelf(key, ctx.roundLabel(items.first().first, lg), lg, byTier(items),
-                    ctx.resources.getQuantityString(R.plurals.games, items.size, items.size))
+                    ctx.resources.getQuantityString(R.plurals.games, items.size, items.size),
+                    hidden = hiddenGames.count { groupKey(it) == key })
             }
         }
     }
@@ -232,6 +252,7 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
                 else Text(fmt?.let { ctx.getString(R.string.no_highlights_fmt, ctx.fmtLabel(it), where) }
                     ?: ctx.getString(R.string.no_highlights, where), color = Muted, fontSize = 16.sp,
                     modifier = Modifier.padding(horizontal = EDGE, vertical = 12.dp))
+                if (hiddenGames.isNotEmpty()) HiddenNote(hiddenGames.size, actions)
             }
             CompositionLocalProvider(LocalBringIntoViewSpec provides pivot) { LazyColumn(
                 Modifier.weight(1f),
@@ -452,7 +473,9 @@ private fun ShelfRow(shelf: Shelf, leagues: Map<String, League>, state: UiState,
                 Text("  $it", color = Muted, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
-        if (shelf.items.isEmpty()) {
+        if (shelf.items.isEmpty() && shelf.hidden > 0) {
+            HiddenNote(shelf.hidden, actions)
+        } else if (shelf.items.isEmpty()) {
             val ctx = LocalContext.current
             Text(fmt?.let { ctx.getString(R.string.no_games_fmt, ctx.fmtLabel(it)) } ?: ctx.getString(R.string.no_games), color = Muted, modifier = Modifier.padding(horizontal = EDGE))
         } else {
@@ -478,7 +501,20 @@ private fun ShelfRow(shelf: Shelf, leagues: Map<String, League>, state: UiState,
                     )
                 }
             } }
+            // Nearly empty: say why, so Ralenti does not look broken.
+            if (shelf.hidden > 0 && shelf.items.size < 3) HiddenNote(shelf.hidden, actions)
         }
+    }
+}
+
+/** "N games hidden: only shown in other countries", with the way to the setting and to a VPN. */
+@Composable
+private fun HiddenNote(count: Int, actions: Actions) {
+    Row(Modifier.padding(horizontal = EDGE, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text("🔒 " + pluralStringResource(R.plurals.hidden_here, count, count), color = Muted, fontSize = 15.sp)
+        Button(onClick = actions.openOnlyHere, colors = buttonColors()) { Text(stringResource(R.string.hidden_here_action)) }
+        Button(onClick = actions.openVpn, colors = buttonColors()) { Text(stringResource(R.string.hidden_here_vpn)) }
     }
 }
 

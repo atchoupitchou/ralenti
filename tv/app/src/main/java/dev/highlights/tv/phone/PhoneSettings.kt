@@ -188,6 +188,16 @@ fun PhoneSettings(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onBack: ()
         }
         item {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                PSectionTitle(stringResource(R.string.only_here), stringResource(R.string.only_here_h))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    PChip(!p.onlyHere, stringResource(R.string.only_here_off), { update { it.copy(onlyHere = false) } })
+                    PChip(p.onlyHere, stringResource(R.string.only_here_on), { update { it.copy(onlyHere = true) } },
+                        leading = state.country?.let { flag(it) })
+                }
+            }
+        }
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 PSectionTitle(stringResource(R.string.spoilers), stringResource(R.string.spoilers_h))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     PChip(!p.spoilerFree, stringResource(R.string.show_everything), { update { it.copy(spoilerFree = false) } })

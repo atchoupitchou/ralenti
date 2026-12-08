@@ -5,6 +5,7 @@ import dev.highlights.tv.BuildConfig
 import androidx.activity.compose.BackHandler
 import dev.highlights.tv.R
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -71,6 +72,7 @@ import dev.highlights.tv.UiState
 import dev.highlights.tv.data.League
 import dev.highlights.tv.data.Prefs
 import dev.highlights.tv.data.resetPrefs
+import dev.highlights.tv.data.availableIn
 import dev.highlights.tv.data.moveLeague
 import dev.highlights.tv.data.qualityLabel
 import dev.highlights.tv.data.VideoCodecs
@@ -464,8 +466,8 @@ private enum class SettingsTab(val title: Int, val icon: ImageVector) {
  */
 @Composable
 fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: () -> Unit,
-                   onCheckUpdate: () -> Unit = {}, onOpenUpdate: () -> Unit = {}) {
-    var tab by rememberSaveable { mutableStateOf(SettingsTab.Leagues) }
+                   vpnTab: Boolean = false, onCheckUpdate: () -> Unit = {}, onOpenUpdate: () -> Unit = {}) {
+    var tab by rememberSaveable { mutableStateOf(if (vpnTab) SettingsTab.Vpn else SettingsTab.Leagues) }
     val tabFocus = remember { SettingsTab.entries.associateWith { FocusRequester() } }
     var inContent by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { runCatching { tabFocus.getValue(tab).requestFocus() } }
@@ -611,6 +613,19 @@ private fun LazyListScope.playerTab(state: UiState, update: ((Prefs) -> Prefs) -
 private fun LazyListScope.vpnTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit) {
     val p = state.prefs
     item {
+        Section(stringResource(R.string.only_here), stringResource(R.string.only_here_h)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                SmallTile(!p.onlyHere, stringResource(R.string.only_here_off), state.country?.let { flag(it) + " " + it } ?: "") {
+                    update { it.copy(onlyHere = false) }
+                }
+                SmallTile(p.onlyHere, stringResource(R.string.only_here_on),
+                    hiddenCount(state).let { n -> if (n > 0) pluralStringResource(R.plurals.hidden_here, n, n) else "" }) {
+                    update { it.copy(onlyHere = true) }
+                }
+            }
+        }
+    }
+    item {
         val ctx = LocalContext.current
         val vpnApps = remember { Launcher.vpnApps(ctx) }
         val noneLabel = stringResource(R.string.none)
@@ -711,5 +726,15 @@ private fun Section(title: String, hint: String?, content: @Composable () -> Uni
         if (hint != null) Text(hint, color = Muted, fontSize = 14.sp)
         Spacer(Modifier.height(6.dp))
         content()
+    }
+}
+
+/** The games "only here" hides among the followed leagues (0 while the country is unknown). */
+internal fun hiddenCount(state: UiState, league: String? = null): Int {
+    val all = state.allFeed ?: return 0
+    val country = state.country ?: return 0
+    return all.matches.count { m ->
+        (if (league == null) m.league in state.prefs.leagues else m.league == league) &&
+            m.videos.isNotEmpty() && m.videos.all { it.availableIn(country) == false }
     }
 }

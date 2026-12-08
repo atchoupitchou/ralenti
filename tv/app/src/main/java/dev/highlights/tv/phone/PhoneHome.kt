@@ -42,6 +42,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
+import dev.highlights.tv.ui.hiddenCount
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -194,6 +196,14 @@ fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, o
                 val noClub = leagueKey?.let { prefs.clubs[it]?.isEmpty() } == true
                 Text(stringResource(if (noClub) R.string.clubs_empty else R.string.no_highlights, where), color = Muted,
                     modifier = Modifier.padding(24.dp))
+            }
+        }
+        // "Only here" emptied this page, or nearly: say why, so Ralenti does not look broken.
+        val hidden = if (feed == null || !prefs.onlyHere) 0 else hiddenCount(state, leagueKey)
+        if (hidden > 0 && shown.sumOf { it.second.size } < 3) item(key = "hidden") {
+            Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("🔒 " + pluralStringResource(R.plurals.hidden_here, hidden, hidden), color = Muted, fontSize = 14.sp)
+                PButton(stringResource(R.string.hidden_here_action), onSettings, primary = false)
             }
         }
         shown.forEach { (day, games) ->

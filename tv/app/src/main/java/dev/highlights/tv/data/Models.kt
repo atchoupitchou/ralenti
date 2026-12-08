@@ -132,3 +132,16 @@ fun Video.availableIn(country: String?): Boolean? = when {
     country == null || !checked -> null
     else -> region?.availableIn(country) ?: true
 }
+
+/**
+ * Only what YouTube shows in [country]: blocked versions out, then games left without one. A video
+ * whose countries we do not know stays; an unknown country hides nothing.
+ */
+fun Feed.visibleIn(country: String?): Feed = if (country == null) this else copy(matches = matches.mapNotNull { m ->
+    val vs = m.videos.filter { it.availableIn(country) != false }
+    when {
+        vs.isEmpty() -> null
+        vs.size == m.videos.size -> m
+        else -> m.copy(videos = vs)
+    }
+})

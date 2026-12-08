@@ -242,4 +242,14 @@
     <string name="reset_h">Cancella tutte le scelte (campionati, squadre, durata, lingua, lettore) e ripropone le domande del primo avvio.</string>
     <string name="reset_btn">Reimposta l’app</string>
     <string name="reset_confirm">Premi di nuovo per confermare</string>
+    <string name="only_here">Solo i video visibili qui</string>
+    <string name="only_here_h">Nasconde i video che YouTube blocca nel paese in cui ti vede (segue la tua VPN), poi le partite rimaste senza.</string>
+    <string name="only_here_off">Mostra tutto</string>
+    <string name="only_here_on">Solo qui</string>
+    <plurals name="hidden_here">
+        <item quantity="one">%1$d partita nascosta: solo in altri paesi</item>
+        <item quantity="other">%1$d partite nascoste: solo in altri paesi</item>
+    </plurals>
+    <string name="hidden_here_action">Cambia questa impostazione</string>
+    <string name="hidden_here_vpn">Guarda con una VPN</string>
 </resources>

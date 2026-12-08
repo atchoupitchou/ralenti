@@ -242,4 +242,14 @@
     <string name="reset_h">Borra todas tus elecciones (ligas, clubes, duración, idioma, reproductor) y vuelve a las preguntas del primer inicio.</string>
     <string name="reset_btn">Restablecer la app</string>
     <string name="reset_confirm">Pulsa otra vez para confirmar</string>
+    <string name="only_here">Solo los vídeos visibles aquí</string>
+    <string name="only_here_h">Oculta los vídeos que YouTube bloquea en el país donde te ve (sigue a tu VPN) y luego los partidos que se quedan sin ninguno.</string>
+    <string name="only_here_off">Mostrar todo</string>
+    <string name="only_here_on">Solo aquí</string>
+    <plurals name="hidden_here">
+        <item quantity="one">%1$d partido oculto: solo en otros países</item>
+        <item quantity="other">%1$d partidos ocultos: solo en otros países</item>
+    </plurals>
+    <string name="hidden_here_action">Cambiar este ajuste</string>
+    <string name="hidden_here_vpn">Ver con una VPN</string>
 </resources>

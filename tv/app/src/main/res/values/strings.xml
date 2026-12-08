@@ -243,4 +243,14 @@
     <string name="reset_h">Clears every choice (leagues, clubs, length, language, player) and goes back to the first-run questions.</string>
     <string name="reset_btn">Reset the app</string>
     <string name="reset_confirm">Press again to confirm</string>
+    <string name="only_here">Only videos I can watch here</string>
+    <string name="only_here_h">Hides the videos YouTube blocks in the country it sees you in (it follows your VPN), then the games left without any.</string>
+    <string name="only_here_off">Show everything</string>
+    <string name="only_here_on">Only here</string>
+    <plurals name="hidden_here">
+        <item quantity="one">%1$d game hidden: only shown in other countries</item>
+        <item quantity="other">%1$d games hidden: only shown in other countries</item>
+    </plurals>
+    <string name="hidden_here_action">Change this setting</string>
+    <string name="hidden_here_vpn">Watch with a VPN</string>
 </resources>

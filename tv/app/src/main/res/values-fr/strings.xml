@@ -242,4 +242,14 @@
     <string name="reset_h">Efface tous tes choix (ligues, clubs, durée, langue, lecteur) et repose les questions du premier lancement.</string>
     <string name="reset_btn">Réinitialiser l’appli</string>
     <string name="reset_confirm">Appuie encore pour confirmer</string>
+    <string name="only_here">Seulement les vidéos visibles ici</string>
+    <string name="only_here_h">Cache les vidéos que YouTube bloque dans le pays où il te voit (il suit ton VPN), puis les matchs qui n\'en ont plus.</string>
+    <string name="only_here_off">Tout afficher</string>
+    <string name="only_here_on">Seulement ici</string>
+    <plurals name="hidden_here">
+        <item quantity="one">%1$d match caché : réservé à d\'autres pays</item>
+        <item quantity="other">%1$d matchs cachés : réservés à d\'autres pays</item>
+    </plurals>
+    <string name="hidden_here_action">Changer ce réglage</string>
+    <string name="hidden_here_vpn">Voir avec un VPN</string>
 </resources>
