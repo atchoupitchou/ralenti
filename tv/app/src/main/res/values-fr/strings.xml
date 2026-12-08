@@ -164,8 +164,10 @@
     <string name="intro_length">Un match sort souvent en plusieurs formats : les buts, un résumé, le match condensé. Ralenti lance celui que tu préfères.</string>
     <string name="intro_lang_t">Ta langue</string>
     <string name="intro_lang">Chaque pays a ses commentateurs. Ralenti met ceux de ta langue en avant.</string>
+    <string name="intro_vpn_t">Ton pays</string>
+    <string name="intro_vpn">YouTube bloque certains résumés selon le pays. Sans VPN, Ralenti n\'affiche que ce que tu peux voir ; avec, tous les diffuseurs.</string>
     <string name="intro_start">Commencer</string>
-    <string name="intro_three">Trois questions et c\'est réglé</string>
+    <string name="intro_four">Quatre questions et c\'est réglé</string>
     <string name="vpn_on_title">VPN connecté</string>
     <string name="vpn_on_unknown">Impossible de savoir pour l\'instant où la TV apparaît.</string>
     <string name="vpn_on_all">La TV apparaît en %1$s. Toutes les versions de tes ligues passent ici.</string>

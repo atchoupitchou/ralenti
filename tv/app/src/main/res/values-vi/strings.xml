@@ -159,8 +159,10 @@
     <string name="intro_length">Một trận thường có nhiều bản: các bàn thắng, highlights, trận đấu rút gọn. Ralenti phát bản bạn thích.</string>
     <string name="intro_lang_t">Ngôn ngữ của bạn</string>
     <string name="intro_lang">Mỗi nước có bình luận viên riêng. Ralenti ưu tiên ngôn ngữ của bạn.</string>
+    <string name="intro_vpn_t">Quốc gia của bạn</string>
+    <string name="intro_vpn">YouTube chặn một số video highlight tùy quốc gia. Không có VPN, Ralenti chỉ hiện những gì bạn xem được; có VPN thì hiện mọi đài.</string>
     <string name="intro_start">Bắt đầu</string>
-    <string name="intro_three">Ba câu hỏi là xong</string>
+    <string name="intro_four">Bốn câu hỏi là xong</string>
     <string name="vpn_on_title">Đã kết nối VPN</string>
     <string name="vpn_on_unknown">Chưa biết TV đang hiện ở đâu.</string>
     <string name="vpn_on_all">TV đang hiện ở %1$s. Mọi bản của các giải bạn chọn đều xem được ở đây.</string>

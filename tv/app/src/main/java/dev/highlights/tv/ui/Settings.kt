@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -380,13 +381,14 @@ private fun ModePicker(local: Boolean, first: FocusRequester?, below: FocusReque
     }
 }
 
-/** What Ralenti is, before the three questions: each point says why one of them is asked. */
+/** What Ralenti is, before the four questions: each point says why one of them is asked. */
 private class IntroPoint(val icon: String, val title: Int, val text: Int)
 
 private val INTRO = listOf(
     IntroPoint("🏟️", R.string.intro_leagues_t, R.string.intro_leagues),
     IntroPoint("⏱️", R.string.intro_length_t, R.string.intro_length),
     IntroPoint("🗣️", R.string.intro_lang_t, R.string.intro_lang),
+    IntroPoint("🌍", R.string.intro_vpn_t, R.string.intro_vpn),
 )
 
 @Composable
@@ -396,17 +398,17 @@ private fun IntroScreen(onStart: () -> Unit) {
     Column(Modifier.fillMaxSize().padding(horizontal = 64.dp, vertical = 40.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Logo(40.dp)
-        Spacer(Modifier.height(22.dp))
+        Spacer(Modifier.height(12.dp))
         Text(stringResource(R.string.intro_title).uppercase(), fontFamily = Condensed, fontSize = 40.sp, color = Color.White)
         Text(stringResource(R.string.intro_sub), color = Muted, fontSize = 17.sp)
-        Spacer(Modifier.height(22.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+        Spacer(Modifier.height(12.dp))
+        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
             INTRO.forEach { pt ->
-                Column(Modifier.width(250.dp).background(Panel, RoundedCornerShape(14.dp)).padding(18.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(Modifier.weight(1f).fillMaxHeight().background(Panel, RoundedCornerShape(14.dp)).padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(pt.icon, fontSize = 20.sp)
                     Text(stringResource(pt.title), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
-                    Text(stringResource(pt.text), color = Muted, fontSize = 14.sp, lineHeight = 19.sp)
+                    Text(stringResource(pt.text), color = Muted, fontSize = 13.sp, lineHeight = 17.sp)
                 }
             }
         }
@@ -415,7 +417,7 @@ private fun IntroScreen(onStart: () -> Unit) {
             Button(onClick = onStart, colors = buttonColors(primary = true), modifier = Modifier.focusRequester(start)) {
                 Text(stringResource(R.string.intro_start), fontWeight = FontWeight.Bold)
             }
-            Text(stringResource(R.string.intro_three), color = Muted, fontSize = 14.sp)
+            Text(stringResource(R.string.intro_four), color = Muted, fontSize = 14.sp)
         }
     }
 }

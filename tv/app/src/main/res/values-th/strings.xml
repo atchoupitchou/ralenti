@@ -159,8 +159,10 @@
     <string name="intro_length">แต่ละแมตช์มักมีหลายแบบ: เฉพาะประตู ไฮไลท์ แมตช์แบบย่อ Ralenti เล่นแบบที่คุณชอบ</string>
     <string name="intro_lang_t">ภาษาของคุณ</string>
     <string name="intro_lang">แต่ละประเทศมีผู้บรรยายของตัวเอง Ralenti ให้ภาษาของคุณขึ้นก่อน</string>
+    <string name="intro_vpn_t">ประเทศของคุณ</string>
+    <string name="intro_vpn">YouTube บล็อกไฮไลต์บางรายการตามประเทศ ถ้าไม่มี VPN Ralenti จะแสดงเฉพาะที่คุณดูได้ ถ้ามี จะแสดงทุกช่อง</string>
     <string name="intro_start">เริ่มต้น</string>
-    <string name="intro_three">สามคำถามก็พร้อมใช้งาน</string>
+    <string name="intro_four">สี่คำถามก็พร้อมใช้งาน</string>
     <string name="vpn_on_title">เชื่อมต่อ VPN แล้ว</string>
     <string name="vpn_on_unknown">ยังไม่รู้ว่าทีวีอยู่ในประเทศไหน</string>
     <string name="vpn_on_all">ทีวีอยู่ใน %1$s ทุกเวอร์ชันของลีกของคุณดูได้ที่นี่</string>

@@ -164,8 +164,10 @@
     <string name="intro_length">Ein Spiel gibt es oft in mehreren Schnitten: die Tore, die Zusammenfassung, das komprimierte Spiel. Ralenti spielt den, den du magst.</string>
     <string name="intro_lang_t">Deine Sprache</string>
     <string name="intro_lang">Jedes Land hat seine Kommentatoren. Ralenti stellt deine nach vorn.</string>
+    <string name="intro_vpn_t">Dein Land</string>
+    <string name="intro_vpn">YouTube sperrt manche Zusammenfassungen je nach Land. Ohne VPN zeigt Ralenti nur, was du sehen kannst; mit VPN alle Sender.</string>
     <string name="intro_start">Los geht\'s</string>
-    <string name="intro_three">Drei Fragen, dann geht\'s los</string>
+    <string name="intro_four">Vier Fragen, dann geht\'s los</string>
     <string name="vpn_on_title">VPN verbunden</string>
     <string name="vpn_on_unknown">Noch unklar, wo der TV erscheint.</string>
     <string name="vpn_on_all">Der TV erscheint in %1$s. Alle Versionen deiner Ligen laufen hier.</string>

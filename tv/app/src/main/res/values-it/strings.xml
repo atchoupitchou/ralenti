@@ -164,8 +164,10 @@
     <string name="intro_length">Una partita esce spesso in più formati: i gol, la sintesi, la partita condensata. Ralenti fa partire quello che preferisci.</string>
     <string name="intro_lang_t">La tua lingua</string>
     <string name="intro_lang">Ogni paese ha i suoi telecronisti. Ralenti mette prima i tuoi.</string>
+    <string name="intro_vpn_t">Il tuo paese</string>
+    <string name="intro_vpn">YouTube blocca alcuni highlights a seconda del paese. Senza VPN, Ralenti mostra solo quello che puoi vedere; con una, tutte le emittenti.</string>
     <string name="intro_start">Inizia</string>
-    <string name="intro_three">Tre domande ed è fatta</string>
+    <string name="intro_four">Quattro domande ed è fatta</string>
     <string name="vpn_on_title">VPN connessa</string>
     <string name="vpn_on_unknown">Non si sa ancora dove risulta la TV.</string>
     <string name="vpn_on_all">La TV risulta in %1$s. Tutte le versioni delle tue leghe si vedono qui.</string>

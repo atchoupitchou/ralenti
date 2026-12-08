@@ -165,8 +165,10 @@
     <string name="intro_length">A game often comes in several cuts: the goals, highlights, the condensed match. Ralenti plays the one you like.</string>
     <string name="intro_lang_t">Your language</string>
     <string name="intro_lang">Every country has its commentators. Ralenti puts yours first.</string>
+    <string name="intro_vpn_t">Your country</string>
+    <string name="intro_vpn">YouTube blocks some highlights depending on the country. Without a VPN, Ralenti shows only what you can watch; with one, every broadcaster.</string>
     <string name="intro_start">Get started</string>
-    <string name="intro_three">Three questions and you\'re set</string>
+    <string name="intro_four">Four questions and you\'re set</string>
     <string name="vpn_on_title">VPN connected</string>
     <string name="vpn_on_unknown">Can\'t tell yet where the TV appears.</string>
     <string name="vpn_on_all">The TV appears in %1$s. Every version of your leagues plays here.</string>

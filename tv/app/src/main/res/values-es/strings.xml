@@ -164,8 +164,10 @@
     <string name="intro_length">Un partido suele salir en varios formatos: los goles, el resumen, el partido condensado. Ralenti pone el que prefieres.</string>
     <string name="intro_lang_t">Tu idioma</string>
     <string name="intro_lang">Cada país tiene sus narradores. Ralenti pone primero los de tu idioma.</string>
+    <string name="intro_vpn_t">Tu país</string>
+    <string name="intro_vpn">YouTube bloquea algunos resúmenes según el país. Sin VPN, Ralenti solo muestra lo que puedes ver; con una, todas las cadenas.</string>
     <string name="intro_start">Empezar</string>
-    <string name="intro_three">Tres preguntas y listo</string>
+    <string name="intro_four">Cuatro preguntas y listo</string>
     <string name="vpn_on_title">VPN conectada</string>
     <string name="vpn_on_unknown">Aún no se sabe dónde aparece la TV.</string>
     <string name="vpn_on_all">La TV aparece en %1$s. Todas las versiones de tus ligas se ven aquí.</string>
