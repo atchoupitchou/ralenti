@@ -53,6 +53,12 @@ html.tv .brand img { height: 2.4rem; } html.tv .brand span { font-size: 2.6rem; 
 .where-btn .cc { color: var(--muted); }
 .where-btn .vpn { color: var(--accent); }
 .where-btn .cc + .vpn::before { content: "· "; color: var(--muted); }
+.where-btn .vpn.off { color: var(--muted); font-weight: 500; }
+.where-btn .vpn.on::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: var(--accent); vertical-align: middle; }
+.where-now.on { color: var(--accent); }
+.offers-fold { margin-top: 28px; }
+.offers-fold summary { color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 8px 0; display: inline-block; }
+.offers-fold[open] summary { margin-bottom: 12px; }
 @media (max-width: 400px) { .top { gap: 6px; } .where-btn { padding-right: 10px; } .where-btn .code { display: none; } }
 html.tv .where-btn { min-height: 2.6rem; padding: .2rem .9rem .2rem .6rem; font-size: .95rem; }
 html.tv .where-btn .pin svg { width: 1.3rem; height: 1.3rem; }

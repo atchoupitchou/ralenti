@@ -64,7 +64,7 @@
   var prefs = (function () {
     // countryChoice: "auto" (geo.ralenti.app, else the browser's locale), "" (unknown) or a code.
     var d = { onboarded: false, leagues: DEFAULT_LEAGUES.slice(), format: "extended", language: defaultLanguage(),
-      countryChoice: "auto", geo: null, failed: [], clubs: {} };
+      countryChoice: "auto", geo: null, geoVpn: null, failed: [], clubs: {} };
     try {
       var saved = JSON.parse(localStorage.getItem(STORE) || "{}");
       for (var k in d) if (saved[k] !== undefined) d[k] = saved[k];
@@ -88,10 +88,10 @@
     if (!window.fetch) return;
     fetch(GEO_URL, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (g) {
       var cc = g && typeof g.country === "string" && /^[A-Z]{2}$/.test(g.country) ? g.country : null;
-      if (!cc || cc === prefs.geo) return;
-      var before = prefs.country;
-      prefs.geo = cc; save();
-      if (prefs.country !== before) render();
+      var vpn = g && typeof g.vpn === "boolean" ? g.vpn : null;
+      if (!cc || (cc === prefs.geo && vpn === prefs.geoVpn)) return;
+      prefs.geo = cc; prefs.geoVpn = vpn; save();
+      render();
     }).catch(function () { /* offline or blocked: keep the last one */ });
   }
 
@@ -381,7 +381,8 @@
         ? button({ class: "where-btn", "data-key": "to-vpn-top", "aria-label": t("vpn_headline"), onclick: function () { go("#/vpn"); } },
             el("span", { class: "pin", html: ICON.pin }),
             prefs.country ? el("span", { class: "cc" }, flag(prefs.country), el("span", { class: "code" }, " " + prefs.country)) : null,
-            el("span", { class: "vpn" }, "VPN"))
+            el("span", { class: "vpn" + (vpnState() ? " " + vpnState() : "") },
+              vpnState() === "on" ? t("vpn_state_on") : vpnState() === "off" ? t("vpn_state_off") : "VPN"))
         : prefs.country ? el("span", { class: "where" }, flag(prefs.country) + " " + prefs.country) : null,
       button({ class: "icon-btn", "aria-label": t("settings"), "data-key": "settings", html: ICON.gear, onclick: function () { go("#/settings"); } }));
   }
@@ -558,9 +559,10 @@
     add(info, [
       el("h1", null, m.home + " – " + m.away),
       el("div", { class: "sub" }, t("versions_n", m.videos.length) + " · " + ago(m.date)),
-      someBlocked && hasVpnOffers() ? el("div", { class: "vpn-note" },
+      someBlocked && (hasVpnOffers() || vpnState() === "on") ? el("div", { class: "vpn-note" },
         el("span", null, "🔒 " + t("web_vpn_blocked", countryName(prefs.country))),
-        button({ class: "btn ghost", "data-key": "to-vpn", onclick: function () { go("#/vpn"); } }, t("vpn_headline"))) : null,
+        button({ class: "btn ghost", "data-key": "to-vpn", onclick: function () { go("#/vpn"); } },
+          vpnState() === "on" ? t("vpn_change_country") : t("vpn_headline"))) : null,
       el("div", { class: "actions" },
         TV ? null : button({ class: "btn ghost", "data-key": "full", onclick: fullscreen }, t("web_fullscreen")),
         el("a", { class: "btn ghost focusable", "data-key": "yt", href: "https://www.youtube.com/watch?v=" + cur.id, target: "_blank", rel: "noopener" }, t("web_open_youtube"))),
@@ -752,6 +754,36 @@
   var VPN_LOGOS = { nordvpn: 1, surfshark: 1, expressvpn: 1, protonvpn: 1, pia: 1 };
   var VPN_APPS = { android: "Android TV", fire: "Fire TV", apple: "Apple TV" };
   var PERKS = { unblock: 1, devices: 1, simple: 1, privacy: 1, cheap: 1 };
+  /** The country of the device's time zone, for the main zones of the countries Ralenti covers. */
+  var TZ_COUNTRY = (function () {
+    var m = {}, list = {
+      FR: "Europe/Paris", BE: "Europe/Brussels", LU: "Europe/Luxembourg", MC: "Europe/Monaco", CH: "Europe/Zurich",
+      GB: "Europe/London", IE: "Europe/Dublin", DE: "Europe/Berlin", AT: "Europe/Vienna", ES: "Europe/Madrid Atlantic/Canary Africa/Ceuta",
+      PT: "Europe/Lisbon Atlantic/Madeira Atlantic/Azores", IT: "Europe/Rome", NL: "Europe/Amsterdam", TR: "Europe/Istanbul",
+      PL: "Europe/Warsaw", CZ: "Europe/Prague", SE: "Europe/Stockholm", NO: "Europe/Oslo", DK: "Europe/Copenhagen",
+      FI: "Europe/Helsinki", GR: "Europe/Athens", RO: "Europe/Bucharest", HU: "Europe/Budapest", RS: "Europe/Belgrade",
+      HR: "Europe/Zagreb", UA: "Europe/Kiev Europe/Kyiv", MA: "Africa/Casablanca", DZ: "Africa/Algiers", TN: "Africa/Tunis",
+      SN: "Africa/Dakar", CI: "Africa/Abidjan", CM: "Africa/Douala", NG: "Africa/Lagos", EG: "Africa/Cairo",
+      SA: "Asia/Riyadh", AE: "Asia/Dubai", QA: "Asia/Qatar", IN: "Asia/Kolkata Asia/Calcutta", JP: "Asia/Tokyo",
+      AU: "Australia/Sydney Australia/Melbourne Australia/Brisbane Australia/Perth Australia/Adelaide",
+      CA: "America/Toronto America/Montreal America/Vancouver America/Edmonton America/Winnipeg America/Halifax",
+      US: "America/New_York America/Chicago America/Denver America/Los_Angeles America/Phoenix America/Anchorage Pacific/Honolulu America/Detroit",
+      MX: "America/Mexico_City", BR: "America/Sao_Paulo", AR: "America/Argentina/Buenos_Aires America/Buenos_Aires",
+      CO: "America/Bogota", CL: "America/Santiago", PE: "America/Lima" };
+    for (var cc in list) list[cc].split(" ").forEach(function (z) { m[z] = cc; });
+    return m;
+  })();
+  /** "on": the connection looks like a VPN's (the provider says so, or the device's time zone is in
+   *  another country); "off": it doesn't; null: can't tell (no country yet, or a country picked by hand). */
+  function vpnState() {
+    if (prefs.countryChoice !== "auto" || !prefs.geo) return null;
+    if (prefs.geoVpn === true) return "on";
+    var zone = null;
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { /* old browser */ }
+    var home = zone && TZ_COUNTRY[zone];
+    if (home && home !== prefs.geo) return "on";
+    return home || prefs.geoVpn === false ? "off" : null;
+  }
   function hasVpnOffers() { return !!(feed && feed.vpns && feed.vpns.offers && feed.vpns.offers.length); }
   function httpsUrl(u) { return typeof u === "string" && /^https:\/\/[^\s"<>]+$/.test(u) ? u : null; }
   /** "2026-12" -> "décembre 2026" in the page's language. */
@@ -806,18 +838,29 @@
     var page = el("div", { class: "page vpn" });
     page.appendChild(el("div", { class: "bar" },
       button({ class: "icon-btn", "aria-label": t("back"), "data-key": "back", html: ICON.back, onclick: back })));
-    page.appendChild(el("h1", null, t("vpn_headline")));
-    page.appendChild(el("p", { class: "lead" }, t("web_vpn_intro")));
-    if (prefs.country) page.appendChild(el("p", { class: "where-now" }, t("web_vpn_you_are", flag(prefs.country) + " " + countryName(prefs.country))));
-    if (TV) page.appendChild(el("p", { class: "hint" }, t("web_vpn_tv")));
+    var on = vpnState() === "on";
+    page.appendChild(el("h1", null, on ? t("vpn_change_country") : t("vpn_headline")));
+    page.appendChild(el("p", { class: "lead" }, on ? t("web_vpn_on_intro") : t("web_vpn_intro")));
+    if (prefs.country) page.appendChild(el("p", { class: "where-now" + (vpnState() ? " " + vpnState() : "") },
+      t("web_vpn_you_are", flag(prefs.country) + " " + countryName(prefs.country))
+      + (vpnState() ? " · " + t(on ? "vpn_state_on" : "vpn_state_off") : "")));
+    if (TV && !on) page.appendChild(el("p", { class: "hint" }, t("web_vpn_tv")));
     if (!feed) { page.appendChild(el("p", { class: "muted" }, t("loading"))); return page; }
-    if (!hasVpnOffers()) { page.appendChild(el("p", { class: "muted" }, t("vpn_none"))); return page; }
 
     var where = unlockCountries();
-    if (where.length) page.appendChild(el("div", { class: "section" }, el("h2", null, t("vpn_on_where")), el("p", null, t("web_vpn_where_h")),
+    if (where.length) page.appendChild(el("div", { class: "section" }, el("h2", null, t("vpn_on_where")),
+      el("p", null, on ? t("web_vpn_on_where_h") : t("web_vpn_where_h")),
       el("div", { class: "wrapchips" }, where.map(function (w) {
         return el("span", { class: "chip static" }, flag(w[0]) + " " + countryName(w[0]), el("span", { class: "more" }, tn("vpn_on_more", w[1])));
       }))));
+    else if (on) page.appendChild(el("p", { class: "muted" }, t("web_vpn_on_nothing")));
+    if (!hasVpnOffers()) { if (!on) page.appendChild(el("p", { class: "muted" }, t("vpn_none"))); return page; }
+    // With a VPN already on, the offers stay folded: a small link, not the page.
+    if (on) {
+      page.appendChild(el("details", { class: "offers-fold" }, el("summary", { class: "focusable", tabindex: "0" }, t("web_vpn_offers")),
+        el("div", { class: "offers" }, feed.vpns.offers.map(offerCard))));
+      return page;
+    }
     page.appendChild(el("div", { class: "offers" }, feed.vpns.offers.map(offerCard)));
     page.appendChild(el("p", { class: "muted small" }, t("vpn_on_back")));
     if (feed.vpns.checked) page.appendChild(el("p", { class: "muted small" }, t("vpn_checked", monthName(feed.vpns.checked))));
