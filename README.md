@@ -1,156 +1,109 @@
 # Ralenti
 
-Sports highlights from YouTube on your Android TV, without the algorithm: pick your
-leagues, favorite format and language, then press OK. The game plays inside the app
-with YouTube's official embedded player; when a channel doesn't allow it, the YouTube
-app (or SmartTube) takes over.
+**Every sports highlight on YouTube, sorted for you.**
 
-```
-backend/   Python crawler: YouTube channel feeds → classified games → feed.json
-tv/        Android TV app (Kotlin, Compose for TV) that reads feed.json
-```
+After a game, its highlights come out on a dozen YouTube channels: the league's own, and
+broadcasters in each country, in their language, at different lengths, and often blocked
+outside their country. Ralenti gathers every version of each game into one place, picks
+the one that suits you (your language, your length, available where you are) and plays
+it. No account, no algorithm: you pick your leagues, then press OK.
 
-Leagues: NBA, Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Eredivisie,
-Liga Portugal, Saudi Pro League. About 35 channels in English, French, Spanish,
-German, Italian, Portuguese, Dutch, Turkish and Arabic (see
-`backend/highlights/catalog.py`).
-
-**Install on a TV:** follow `docs/install/index.html` (also served as the home page
-of the published feed). **Licence:** MIT.
-
-## Hosting
-
-`.github/workflows/feed.yml` runs the crawler every 15 minutes on GitHub Actions and
-publishes `feed.json`, the install page, `version.json` and the latest `ralenti.apk` at
-https://ralenti.app (GitHub Pages; the domain is at Cloudflare, DNS only / grey cloud).
-No server to run; the feed is a static file on a CDN, so the number of users
-doesn't matter, and the YouTube quota doesn't depend on it either.
-
-Setup, once, on a public repository:
-
-1. Settings → Pages → Source: **GitHub Actions**.
-2. Settings → Secrets → Actions: `YT_API_KEY`, and optionally the VPN affiliate
-   links `VPN_AFF_NORDVPN`, `VPN_AFF_SURFSHARK`, `VPN_AFF_EXPRESSVPN`,
-   `VPN_AFF_PROTONVPN`, `VPN_AFF_PIA`. Without them the app shows the
-   official sites.
-3. Run the workflow once by hand (Actions → feed → Run workflow).
-4. Publish the APK: `gh release create v0.2.0 ralenti.apk` (the file must be
-   named `ralenti.apk`); the next feed run copies it next to the install page.
-
-GitHub pauses scheduled workflows after 60 days without commits: push something
-or re-enable it in the Actions tab.
-
-VPN offers (prices, devices, countries) live in `backend/highlights/vpns.json`;
-check them every few months.
+It covers 19 competitions (NBA, the big European football leagues and cups, Top 14,
+EuroLeague…) from about 55 channels of leagues, clubs and broadcasters, in 9 languages. The apps speak English,
+French, Spanish, German, Italian and Portuguese.
 
 ## How it works
 
-1. **Crawl.** Every 15 minutes, the backend reads the public RSS feed of each
-   channel. It uses the long-form-only feed, so Shorts are skipped. RSS is free and
-   has no quota.
-2. **Classify.** Each title is matched against team dictionaries in five languages:
-   two teams of one league, a highlight keyword, and no cup / lower division /
-   preview / press-conference words. Many broadcasters cover several leagues
-   (Sky Sports, DAZN, beIN), so the league comes from the teams, not from the
-   channel.
-3. **Group.** All versions of the same game (FR, EN, ES… from different countries)
-   become one match.
-4. **Rank channels.** For each league × language, channels are scored on games
-   covered, format, length and how soon they post. This drives "Best in Français:
-   🇫🇷 CANAL+" and the **Best channels** screen.
-5. **Serve.** One `feed.json` (~6 KB gzipped), with ETag revalidation.
+```
+YouTube channels ──► crawler ──► feed.json ──► apps (Android TV & phone, web)
+                    (every 15 min,             └─► site: install pages, match pages
+                     no server)
+```
 
-The TV app shows the last saved feed instantly, then refreshes in the background.
-Every time you come back to it (from YouTube or from your VPN app), it re-detects
-which country you appear to be in and updates the 🔒 badges.
+1. **Collect.** A crawler reads the public feeds of these channels every 15 minutes.
+2. **Understand.** It reads each title: which league, which two teams, which kind of video
+   (goals, highlights, condensed game), and drops what isn't a game recap.
+3. **Group.** All versions of a game, from every country, become one match; matchdays and
+   scores are checked against football-data.org where it covers the league.
+4. **Rank.** For each league and language, channels are ranked on games covered, length and
+   speed, so the best version comes first.
+5. **Publish.** Everything ends up in one static file, `feed.json`, served from a CDN at
+   https://ralenti.app. The apps read it; there is no server to run.
 
-## Backend
+## Principles
 
-Python 3.11+, no dependencies.
+- **Official sources only.** Videos stay on YouTube and play in YouTube's own player
+  (or the YouTube app when a channel doesn't allow embedding). Ralenti hosts nothing.
+- **Facts from a reliable source.** Titles are guesses; scores, dates and matchdays come from
+  football-data.org, and a page is only published when both agree.
+- **Your choice, not an algorithm.** Leagues, teams, language and length are settings, in plain sight.
+- **Honest about blocking.** A 🔒 says when a version isn't available in your country, and
+  the app offers another one (or explains how a VPN would help).
+- **Static and cheap.** One file on a CDN: the number of users changes neither the cost nor
+  the YouTube quota.
+
+## What's in the repository
+
+| Folder | What it is |
+|---|---|
+| `backend/` | The crawler (Python, no dependencies): channels, classifier, `feed.json`, match data |
+| `tv/` | The Android app, one APK for TV (D-pad) and phone (touch) — Kotlin, Compose |
+| `web/` | The web version at ralenti.app/tv, for TVs without Android, iPhone, iPad and computers |
+| `docs/site/` | Builds the site: install pages in six languages and the match pages |
+| `.github/workflows/` | The publishing job: crawl, build, publish to ralenti.app |
+| `cloudflare/` | Small helpers: APK downloads (dl.ralenti.app), the 15-minute trigger, country lookup for the web |
+
+The channel and league catalog is `backend/highlights/catalog.py`; team names and their
+aliases are in `backend/highlights/teams.py`.
+
+## Running it
+
+**Crawler** (Python 3.11+):
 
 ```sh
 cd backend
-python3 -m highlights run        # crawl once + build out/feed.json
-python3 -m highlights serve      # crawl every 15 min, serve http://<this-pc>:8787/feed.json
-python3 -m highlights audit      # how recent videos were classified (--all to see rejects)
-python3 -m highlights resolve @SomeChannel   # channel id, to add a source
-uv run pytest                    # tests
+python3 -m highlights run       # crawl once, write out/feed.json
+python3 -m highlights serve     # crawl every 15 min and serve the feed on port 8787
+python3 -m highlights audit     # how recent videos were classified (--all shows rejects)
+uv run pytest                   # tests
 ```
 
-### YouTube API key (recommended, free)
+Put a free YouTube Data API key in `backend/.env` (`YT_API_KEY=…`): it brings video lengths
+and country restrictions (about 1 quota unit per 50 videos). `FOOTBALL_DATA_TOKEN`, from a
+free football-data.org account, adds matchdays, scores and the match pages.
 
-RSS doesn't give video length or country restrictions. With a key, the backend gets
-them for 1 quota unit per 50 videos (the free quota is 10,000 units a day). Without
-it, the format comes from the title only and 🔒 badges never show.
-
-1. https://console.cloud.google.com/ → create a project → *APIs & Services* →
-   enable **YouTube Data API v3**.
-2. *Credentials* → *Create credentials* → **API key** (restrict it to that API).
-3. `echo 'YT_API_KEY=your-key' > backend/.env`. The file is gitignored.
-
-### Run it in the background
-
-`~/.config/systemd/user/highlights.service`:
-
-```ini
-[Unit]
-Description=Highlights feed
-
-[Service]
-WorkingDirectory=%h/git/youtube/backend
-ExecStart=/usr/bin/python3 -m highlights serve
-Restart=on-failure
-
-[Install]
-WantedBy=default.target
-```
+**Android app** (JDK 17, Android SDK):
 
 ```sh
-systemctl --user enable --now highlights
-loginctl enable-linger $USER   # keep it running when you're logged out
-```
-
-## TV app
-
-```sh
-cd tv
-./gradlew assembleRelease     # feed: gradle.properties, or feedUrl=... in tv/local.properties
-adb connect <tv-ip>:5555       # on the TV: Settings → Device → Developer options → USB/Network debugging
+cd tv && ./gradlew assembleRelease
 adb install -r app/build/outputs/apk/release/app-release.apk
 ```
 
-The build needs JDK 17 and the Android SDK (`JAVA_HOME`, and `sdk.dir` in
-`tv/local.properties`). The feed address can also be changed in the app's Settings.
-Release builds are signed with the key described in
-`~/.config/highlights-signing/signing.properties` (or `$HIGHLIGHTS_SIGNING`), else
-with the debug key. Keep that key safe: updates must be signed with the same one.
+The feed address comes from `gradle.properties` (or `feedUrl=` in `tv/local.properties`).
+Release builds are signed with the key in `~/.config/highlights-signing/`; updates must
+always use that same key.
 
-- **OK** on a game opens its versions (flags, languages, lengths, availability), with
-  the one that suits you best already selected: your language first, then your
-  format, then one that's available where you are. **OK** again plays it. There is
-  no long press, and repeated OKs from a remote are ignored for a moment.
-- **Left rail** (press Left): All leagues, or one league at a time with its games
-  grouped by day. Best channels and Settings are at the bottom.
-- **Length tabs** at the top: All · Short · Extended · Condensed, with how many games
-  have that length. With a tab on, the version shown and played is that length.
-- **VPN** (rail, or **📍 FR · VPN** at the top): opens your VPN app, and compares VPN
-  offers (price, devices, countries, refund) with a QR code per offer to open on a
-  phone. Affiliate links come from the feed, never from the app's code.
-- **Languages:** English, French, Spanish, German, Italian, following the TV's language
-  (Android 13+ can also set it for this app alone). Texts are in
-  `app/src/main/res/values*/strings.xml`, with the same keys in each file.
-- **Spoiler-free** (Settings) hides thumbnails and titles and shows team names only.
-- **SmartTube** can be chosen as the player if it's installed.
+**Web version and site:** `python3 web/build.py` and `python3 docs/site/build.py` (generated
+pages; never edit `docs/install/*.html` by hand).
 
-**VPN and a backend on your PC:** many VPN apps block LAN access by default. Turn on
-"Allow LAN access" / "local network" in the VPN app. Otherwise the TV app keeps
-showing the last saved feed until the VPN is off.
+## Publishing
 
-## Store editions (later)
+The `feed` workflow runs every 15 minutes: it crawls, builds the feed, the site and the match
+pages, and publishes them to ralenti.app (GitHub Pages behind Cloudflare). Its secrets:
+`YT_API_KEY`, `FOOTBALL_DATA_TOKEN`, optionally `CF_PURGE_TOKEN` (cache purge) and the VPN
+affiliate links `VPN_AFF_*` (without them, the app links to the VPNs' own sites).
 
-A Play Store / Samsung / LG / Fire TV edition needs its own branding and none of the
-VPN, SmartTube or blocked-video features (Play Store rules on geo-unblocking and
-third-party YouTube clients).
+A new app version: raise `versionCode`/`versionName` in `tv/app/build.gradle.kts`, upload the
+APK with `cloudflare/apk/upload.sh <version> <apk>`, then
+`gh release create v<version> ralenti.apk`. The next run announces it in `version.json` and
+the apps offer to install it.
 
-**Data upkeep:** team lists change each season (promotions). Check
-`python3 -m highlights audit --all` now and then, and add channels as rights move.
+## Upkeep
+
+- Teams change every season (promotions): check `python3 -m highlights audit --all`; the
+  workflow log warns when a league doesn't have its usual number of clubs.
+- Broadcasting rights move: add or remove channels in the catalog.
+- VPN offers (`backend/highlights/vpns.json`) need a look every few months.
+
+A store edition (Play Store, Samsung, LG) would need its own branding and none of the VPN
+or third-party player features. Licence: MIT.
