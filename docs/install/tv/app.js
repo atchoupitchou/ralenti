@@ -335,7 +335,9 @@
     r.cameFromApp = cameFromApp;
     // A short cross-fade where the browser has view transitions (not on TVs, not with reduced motion).
     var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (document.startViewTransition && !TV && !calm) document.startViewTransition(function () { showView(r); });
+    // (Not between the first-visit steps: they slide in on their own.)
+    var steps = r.name === "welcome" && view.name === "welcome";
+    if (document.startViewTransition && !TV && !calm && !steps) document.startViewTransition(function () { showView(r); });
     else showView(r);
   });
 
@@ -661,7 +663,8 @@
 
   // ---------- Settings ----------
 
-  function leagueChips(onChange) {
+  /** The leagues by sport, to tick. plain: a tick instead of the rank (the first visit doesn't talk about order). */
+  function leagueChips(onChange, plain) {
     var groups = {}, order = [];
     (feed ? feed.leagues : []).forEach(function (l) {
       if (!groups[l.sport]) { groups[l.sport] = []; order.push(l.sport); }
@@ -677,7 +680,7 @@
             var i = prefs.leagues.indexOf(l.key);
             if (i >= 0) prefs.leagues.splice(i, 1); else prefs.leagues.push(l.key);
             save(); onChange();
-          } }, n >= 0 ? el("span", { class: "n" }, followed().map(function (x) { return x.key; }).indexOf(l.key) + 1) : null, l.name);
+          } }, n >= 0 ? el("span", { class: "n" }, plain ? "✓" : followed().map(function (x) { return x.key; }).indexOf(l.key) + 1) : null, l.name);
         }))];
     });
   }
@@ -823,38 +826,47 @@
 
   // ---------- First run ----------
 
+  var onbFrom = null; // the step shown last: where the bar starts from and which way the step slides in
+  function onbDone() { prefs.onboarded = true; save(); location.replace("#/"); }
   function welcomeView() {
-    var step = view.step || 0;
+    var step = view.step || 0, from = onbFrom;
+    onbFrom = step;
+    var moved = from !== null && from !== step;
+    var pct = function (s) { return Math.round(s / 3 * 100); };
+    var fill = el("i", { style: "width:" + pct(moved ? from : step) + "%" });
+    if (moved) requestAnimationFrame(function () { requestAnimationFrame(function () { fill.style.width = pct(step) + "%"; }); });
+    var shell = el("div", { class: "onb" + (step === 0 ? " intro" : "") });
+    shell.appendChild(el("div", { class: "onb-top" },
+      step > 0
+        ? button({ class: "icon-btn", "aria-label": t("back"), "data-key": "prev", html: ICON.back, onclick: function () { history.back(); } })
+        : el("img", { class: "onb-logo", src: "../assets/logo.svg", alt: "Ralenti" }),
+      el("div", { class: "onb-bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "3", "aria-valuenow": String(step),
+        "aria-label": t("step_n", step, 3) }, fill),
+      el("span", { class: "onb-count", "aria-hidden": "true" }, step ? step + " / 3" : "")));
+    var body = el("div", { class: "onb-body" + (moved ? (step > from ? " fwd" : " back") : "") });
+    var foot = el("div", { class: "onb-foot" });
     if (step === 0) {
-      return el("div", { class: "welcome" },
-        el("img", { class: "logo", src: "../assets/logo.svg", alt: "" }),
-        el("h1", null, t("intro_title")),
-        el("p", { class: "lead" }, t("intro_sub")),
-        el("div", { class: "three" },
-          el("div", null, el("b", null, t("intro_leagues_t")), el("span", null, t("intro_leagues"))),
-          el("div", null, el("b", null, t("intro_length_t")), el("span", null, t("intro_length"))),
-          el("div", null, el("b", null, t("intro_lang_t")), el("span", null, t("intro_lang")))),
-        el("div", null, button({ class: "btn", "data-key": "start", onclick: function () { go("#/welcome/1"); } }, t("intro_start")),
-          el("span", { class: "muted", style: "margin-left:14px" }, t("intro_three"))));
+      add(body, [el("h1", null, t("web_onb_title")), el("p", { class: "lead" }, t("web_onb_sub")),
+        el("ol", { class: "onb-list" }, ["web_onb_p1", "web_onb_p2", "web_onb_p3"].map(function (k, i) {
+          return el("li", null, el("b", null, String(i + 1)), t(k));
+        })),
+        el("p", { class: "onb-free" }, t("web_onb_free"))]);
+      add(foot, [button({ class: "btn", "data-key": "start", onclick: function () { go("#/welcome/1"); } }, t("web_onb_go")),
+        button({ class: "onb-skip", "data-key": "skip", onclick: onbDone }, t("web_onb_skip"))]);
+    } else {
+      var keys = [null, "leagues", "length", "lang"][step];
+      add(body, [el("h1", null, t("web_onb_" + keys + "_t")), el("p", { class: "hint" }, t("web_onb_" + keys + "_h"))]);
+      if (!feed) body.appendChild(el("p", { class: "muted" }, feedError ? t("feed_error", feedError) : t("loading")));
+      else add(body, step === 1 ? el("div", { class: "onb-leagues" }, leagueChips(render, true)) : step === 2 ? formatOptions(render) : languageOptions(render));
+      var stuck = step === 1 && feed && !followed().length;
+      add(foot, [button({ class: "btn" + (stuck ? " dim" : ""), "data-key": "next", "aria-disabled": stuck ? "true" : null,
+        onclick: function () { if (stuck) return; if (step < 3) go("#/welcome/" + (step + 1)); else onbDone(); } },
+        t(step < 3 ? "web_onb_next" : "web_onb_done")),
+        el("span", { class: "onb-err", role: "status" }, stuck ? t("web_onb_pick") : "")]);
     }
-    var page = el("div", { class: "page" });
-    page.appendChild(el("div", { class: "bar" }));
-    page.appendChild(el("div", { class: "step" }, t("step_n", step, 3)));
-    var titles = [null, ["onb_leagues_t", "onb_leagues_h"], ["onb_length_t", "onb_length_h"], ["onb_lang_t", "onb_lang_h"]][step];
-    page.appendChild(el("h1", null, t(titles[0])));
-    page.appendChild(el("p", { class: "muted" }, t(titles[1])));
-    if (!feed) page.appendChild(el("p", { class: "muted" }, feedError ? t("feed_error", feedError) : t("loading")));
-    else page.appendChild(step === 1 ? el("div", null, leagueChips(render)) : step === 2 ? formatOptions(render) : languageOptions(render));
-    var err = null;
-    page.appendChild(el("div", { class: "nav" },
-      button({ class: "btn ghost", "data-key": "prev", onclick: function () { history.back(); } }, t("back")),
-      button({ class: "btn", "data-key": "next", onclick: function () {
-        if (step === 1 && !followed().length) { err.textContent = t("pick_one_league"); return; }
-        if (step < 3) go("#/welcome/" + (step + 1));
-        else { prefs.onboarded = true; save(); location.replace("#/"); }
-      } }, step < 3 ? "→" : t("intro_start")),
-      err = el("span", { class: "err" })));
-    return page;
+    shell.appendChild(body);
+    shell.appendChild(foot);
+    return shell;
   }
 
   // ---------- Remote control: arrows move the focus, OK clicks, Back goes back ----------
