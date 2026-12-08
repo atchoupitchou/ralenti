@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "web"
 OUT = ROOT / "docs" / "install" / "tv"
 RES = ROOT / "tv" / "app" / "src" / "main" / "res"
-LANGS = ["en", "fr", "de", "es", "it"]
+LANGS = ["en", "fr", "de", "es", "it", "pt"]
 
 # The Android texts the web uses.
 KEYS = """
