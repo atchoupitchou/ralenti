@@ -1,0 +1,175 @@
+"""Match pages (prototype: Ligue 1): the games from football-data.org, with our videos.
+
+football-data.org gives what YouTube titles can't be trusted for: kick-off time, matchday,
+final score. Once an hour the season's games are fetched (one API call per league; free plan:
+10 calls a minute) and kept in the crawler's database. Each finished game is then paired with
+the videos the classifier filed under the same two teams, published from kick-off to a few
+days later, and written as one JSON file per game for docs/site/matches.py to render.
+Terms of use: the key stays out of the repository (secret FOOTBALL_DATA_TOKEN) and pages show
+"Football data provided by the Football-Data.org API" (the template does).
+"""
+from __future__ import annotations
+
+import json
+import logging
+import re
+import sqlite3
+import time
+import unicodedata
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+from .build import _classified_videos
+from .catalog import SOURCES_BY_KEY
+from .classify import _ALIAS_RE, _ALIASES, normalize, team_name
+
+log = logging.getLogger(__name__)
+
+API = "https://api.football-data.org/v4"
+COMPETITIONS = {"ligue1": "FL1"}  # our league key -> football-data.org competition code
+FETCH_EVERY = 3600
+# Versions of a game come out from the final whistle to a few days later (weekly round-ups).
+VIDEOS_FROM = -3600
+VIDEOS_UNTIL = 4 * 86400
+# football-data.org names our aliases don't cover: their team id -> our key.
+TEAM_OVERRIDES: dict[str, dict[int, str]] = {"ligue1": {}}
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS fd_matches (
+    id INTEGER PRIMARY KEY,   -- football-data.org match id
+    league TEXT NOT NULL,     -- our league key
+    kickoff INTEGER NOT NULL,
+    matchday INTEGER,
+    status TEXT NOT NULL,     -- FINISHED, SCHEDULED, POSTPONED...
+    home_id INTEGER, home_name TEXT, home_key TEXT,   -- key: ours, NULL = not recognized
+    away_id INTEGER, away_name TEXT, away_key TEXT,
+    score_home INTEGER, score_away INTEGER,
+    updated INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT);
+"""
+
+
+def slugify(text: str) -> str:
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
+
+
+def team_key(league: str, team: dict) -> str | None:
+    """Our key for a football-data.org team, from its names run through the classifier's aliases."""
+    if team.get("id") in TEAM_OVERRIDES.get(league, {}):
+        return TEAM_OVERRIDES[league][team["id"]]
+    for name in (team.get("shortName"), team.get("name")):
+        if not name:
+            continue
+        norm = normalize(name)
+        # Longest alias first, as the classifier does: "paris fc" before "paris".
+        for m in _ALIAS_RE.finditer(norm):
+            keys = [k for lg, k in _ALIASES[m.group(1)] if lg == league]
+            if keys:
+                return keys[0]
+    return None
+
+
+def fetch(db: sqlite3.Connection, token: str, now: int | None = None) -> int:
+    """Refresh fd_matches for each league, at most once an hour. Returns the games stored."""
+    now = now or int(time.time())
+    db.executescript(SCHEMA)
+    last = db.execute("SELECT v FROM meta WHERE k='fd_fetched'").fetchone()
+    if last and now - int(last[0]) < FETCH_EVERY:
+        return 0
+    stored = 0
+    for league, code in COMPETITIONS.items():
+        req = urllib.request.Request(f"{API}/competitions/{code}/matches",
+                                     headers={"X-Auth-Token": token, "User-Agent": "ralenti-crawler"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            data = json.load(r)
+        for m in data.get("matches", []):
+            home, away, full = m["homeTeam"], m["awayTeam"], m["score"]["fullTime"]
+            hk, ak = team_key(league, home), team_key(league, away)
+            for t, k in ((home, hk), (away, ak)):
+                if k is None and t.get("name"):
+                    log.warning("football-data team not recognized in %s: %s (id %s)",
+                                league, t["name"], t.get("id"))
+            db.execute(
+                "INSERT OR REPLACE INTO fd_matches VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (m["id"], league, int(datetime.fromisoformat(m["utcDate"].replace("Z", "+00:00")).timestamp()),
+                 m.get("matchday"), m["status"], home.get("id"), home.get("shortName") or home.get("name"), hk,
+                 away.get("id"), away.get("shortName") or away.get("name"), ak,
+                 full.get("home"), full.get("away"), now))
+            stored += 1
+    db.execute("INSERT OR REPLACE INTO meta VALUES ('fd_fetched', ?)", (str(now),))
+    db.commit()
+    return stored
+
+
+def _video(r: sqlite3.Row, c) -> dict:
+    src = SOURCES_BY_KEY[r["source"]]
+    return {
+        "id": r["id"], "src": r["source"], "channel": src.name, "official": src.official,
+        "title": r["title"], "lang": c.lang, "fmt": c.fmt,
+        "dur": r["duration"] or None, "published": r["published"],
+        "embed": r["embeddable"] != 0,
+        "region": json.loads(r["region"]) if r["region"] else None,
+        "region_checked": r["region_checked"],
+    }
+
+
+def build_pages(db: sqlite3.Connection, now: int | None = None) -> dict[str, list[dict]]:
+    """league -> match pages (finished games with at least one video), newest first."""
+    now = now or int(time.time())
+    db.executescript(SCHEMA)
+    games = db.execute(
+        "SELECT * FROM fd_matches WHERE status='FINISHED' AND home_key IS NOT NULL "
+        "AND away_key IS NOT NULL ORDER BY kickoff DESC").fetchall()
+    if not games:
+        return {}
+    since = min(g["kickoff"] for g in games) + VIDEOS_FROM
+    # (league, team pair) -> [(published, video)]
+    by_pair: dict[tuple, list[tuple[int, dict]]] = {}
+    for r, c in _classified_videos(db, since):
+        if c.league in COMPETITIONS:
+            by_pair.setdefault((c.league, frozenset(c.teams)), []).append((r["published"], _video(r, c)))
+    pages: dict[str, list[dict]] = {}
+    for g in games:
+        league = g["league"]
+        videos = [v for t, v in by_pair.get((league, frozenset((g["home_key"], g["away_key"]))), [])
+                  if g["kickoff"] + VIDEOS_FROM <= t <= g["kickoff"] + VIDEOS_UNTIL]
+        if not videos:
+            continue
+        day = datetime.fromtimestamp(g["kickoff"], timezone.utc)
+
+        def team(key: str) -> dict:
+            name = team_name(league, key)
+            return {"key": key, "name": name, "slug": slugify(name)}
+
+        home, away = team(g["home_key"]), team(g["away_key"])
+        pages.setdefault(league, []).append({
+            "slug": f"{day:%Y-%m-%d}-{home['slug']}-{away['slug']}",
+            "league": league, "fd_id": g["id"], "status": g["status"],
+            "date": f"{day:%Y-%m-%dT%H:%M:%SZ}", "matchday": g["matchday"],
+            "home": home, "away": away,
+            "score": {"home": g["score_home"], "away": g["score_away"], "source": "football-data.org"},
+            "videos": sorted(videos, key=lambda v: v["published"]),
+            "checked": now,
+        })
+    return pages
+
+
+def write_pages(pages: dict[str, list[dict]], out: str | Path) -> int:
+    """out/<league>/<slug>.json + out/<league>/index.json. Returns the pages written."""
+    out = Path(out)
+    n = 0
+    for league, items in pages.items():
+        d = out / league
+        d.mkdir(parents=True, exist_ok=True)
+        for old in d.glob("*.json"):  # a game whose videos all vanished loses its page
+            old.unlink()
+        for p in items:
+            (d / f"{p['slug']}.json").write_text(json.dumps(p, ensure_ascii=False, indent=1))
+            n += 1
+        index = [{"slug": p["slug"], "date": p["date"], "home": p["home"], "away": p["away"],
+                  "score": p["score"], "n_videos": len(p["videos"])} for p in items]
+        (d / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1))
+    return n

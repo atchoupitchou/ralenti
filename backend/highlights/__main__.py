@@ -16,7 +16,7 @@ import sys
 from contextlib import closing
 from pathlib import Path
 
-from . import build, crawl
+from . import build, crawl, matches
 from .catalog import SOURCES_BY_KEY
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -66,9 +66,24 @@ def main(argv=None):
         with closing(crawl.connect(a.db)) as db:
             crawl.crawl(db, api_key, pages=int(os.environ.get("CRAWL_PAGES") or 1))
             feed = build.build_feed(db)
+            pages = match_pages(db)
         build.write_feed(feed, a.out)
         logging.info("feed: %d matches, %d videos", len(feed["matches"]),
                      sum(len(m["videos"]) for m in feed["matches"]))
+        if pages is not None:
+            logging.info("match pages: %d", matches.write_pages(pages, Path(a.out) / "matches"))
+
+    def match_pages(db):
+        """The match pages' data, when a football-data.org key is set; a failure only skips them."""
+        token = os.environ.get("FOOTBALL_DATA_TOKEN")
+        if not token:
+            return None
+        try:
+            matches.fetch(db, token)
+            return matches.build_pages(db)
+        except Exception as exc:
+            logging.warning("match pages skipped: %s", exc)
+            return None
 
     if a.cmd == "run":
         if not api_key:
@@ -77,8 +92,11 @@ def main(argv=None):
     elif a.cmd == "build":
         with closing(crawl.connect(a.db)) as db:
             feed = build.build_feed(db)
+            pages = match_pages(db)
         build.write_feed(feed, a.out)
         print(f"{len(feed['matches'])} matches")
+        if pages is not None:
+            print(f"{matches.write_pages(pages, Path(a.out) / 'matches')} match pages")
     elif a.cmd == "serve":
         from .serve import serve
         serve(a.out, a.host, a.port, refresh, a.interval * 60)

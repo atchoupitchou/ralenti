@@ -44,6 +44,7 @@ CREATE TABLE IF NOT EXISTS videos (
     region TEXT,          -- JSON {"allowed": [...]} or {"blocked": [...]}
     live TEXT,
     embeddable INTEGER,   -- status.embeddable: 1/0, NULL = not asked yet
+    region_checked INTEGER,  -- when duration, region and embeddable were last asked
     enriched INTEGER NOT NULL DEFAULT 0,
     first_seen INTEGER NOT NULL
 );
@@ -58,6 +59,11 @@ def connect(path: str) -> sqlite3.Connection:
     cols = {r[1] for r in db.execute("PRAGMA table_info(videos)")}
     if "embeddable" not in cols:  # added Dec 2026: can the official embedded player show it?
         db.execute("ALTER TABLE videos ADD COLUMN embeddable INTEGER")
+    if "region_checked" not in cols:  # added Dec 2026, for the match pages ("countries checked on…")
+        db.execute("ALTER TABLE videos ADD COLUMN region_checked INTEGER")
+        # Videos are enriched within minutes of being found: first_seen is close enough.
+        db.execute("UPDATE videos SET region_checked=first_seen WHERE enriched=1")
+        db.commit()
     return db
 
 
@@ -176,11 +182,12 @@ def enrich(db: sqlite3.Connection, api_key: str, max_age_days: int = 21) -> int:
             cd, sn, st = item.get("contentDetails", {}), item.get("snippet", {}), item.get("status", {})
             rr = cd.get("regionRestriction")
             db.execute(
-                "UPDATE videos SET duration=?, audio_lang=?, region=?, live=?, embeddable=?, enriched=1 WHERE id=?",
+                "UPDATE videos SET duration=?, audio_lang=?, region=?, live=?, embeddable=?, enriched=1, "
+                "region_checked=? WHERE id=?",
                 (parse_iso_duration(cd.get("duration", "")),
                  sn.get("defaultAudioLanguage") or sn.get("defaultLanguage"),
                  json.dumps(rr) if rr else None, sn.get("liveBroadcastContent"),
-                 int(bool(st.get("embeddable", True))), item["id"]))
+                 int(bool(st.get("embeddable", True))), int(time.time()), item["id"]))
             found.add(item["id"])
         for vid in set(batch) - found:  # deleted or private
             db.execute("UPDATE videos SET enriched=1, duration=0, embeddable=0 WHERE id=?", (vid,))

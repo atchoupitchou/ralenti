@@ -1,7 +1,8 @@
 # Crawls the channels every 15 minutes and publishes feed.json on GitHub Pages.
 # The crawler's state (a small SQLite database) is kept on the `state` branch, force-pushed as
 # a single commit so history never grows. Secrets: YT_API_KEY, optionally VPN_AFF_<KEY> links
-# and CF_PURGE_TOKEN (Cloudflare, Cache Purge on ralenti.app only).
+# CF_PURGE_TOKEN (Cloudflare, Cache Purge on ralenti.app only) and FOOTBALL_DATA_TOKEN (scores
+# for the match pages).
 name: feed
 
 on:
@@ -55,6 +56,7 @@ jobs:
           VPN_AFF_EXPRESSVPN: ${{ secrets.VPN_AFF_EXPRESSVPN }}
           VPN_AFF_PROTONVPN: ${{ secrets.VPN_AFF_PROTONVPN }}
           VPN_AFF_PIA: ${{ secrets.VPN_AFF_PIA }}
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
         run: python -m highlights run
 
       - name: Save the state
@@ -72,6 +74,10 @@ jobs:
           mkdir site
           cp backend/out/feed.json backend/out/feed.json.gz site/
           cp -r docs/install/. site/
+          # Match pages (prototype: Ligue 1), after docs/install: the script adds its sitemap to robots.txt.
+          if [ -f docs/site/matches.py ] && [ -d backend/out/matches ]; then
+            python3 docs/site/matches.py --data backend/out/matches --out site
+          fi
           # The latest released APK, kept next to the install guide as a fallback: once Cloudflare
           # proxies ralenti.app, ralenti.app/ralenti.apk (short URL for the TV) redirects to R2.
           gh release download --repo "${{ github.repository }}" --pattern ralenti.apk --dir site || true
