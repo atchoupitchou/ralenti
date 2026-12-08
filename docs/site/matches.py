@@ -104,10 +104,12 @@ def title_conflict(m: dict) -> str | None:
     return None
 
 
-def publishable(m: dict, preview: bool) -> str | None:
+def publishable(m: dict, preview: bool, min_channels: int = 1) -> str | None:
     """Why the match is held back, or None."""
     if len(m["videos"]) < 2:
-        return "moins de 2 versions"
+        return "moins de 2 versions vérifiées"
+    if len({v["channel"] for v in m["videos"]}) < min_channels:
+        return f"moins de {min_channels} chaînes"
     if not preview:
         if m.get("status") != "FINISHED":
             return f"statut {m.get('status')}"
@@ -132,11 +134,13 @@ def summary(m: dict, name: str) -> str:
     channels = sorted({v["channel"] for v in vids})
     langs = [LANG.get(l, l) for l in dict.fromkeys(v["lang"] for v in vids)]
     longest = max(vids, key=lambda v: v["dur"])
+    w = where(longest)
+    long_txt = (f"La plus longue dure {minutes(longest['dur'])} ({e(longest['channel'])} ; où elle passe : "
+                f"{e(w).lower() if w.startswith('Partout') else e(w)}). ")
     here = [v for v in vids if plays_here(v)]
     s = (f"Le résumé de {name} existe en {len(vids)} versions, publiées par {len(channels)} "
          f"chaîne{'s' if len(channels) > 1 else ''} en {join(langs)}. "
-         f"La plus longue dure {minutes(longest['dur'])} ({e(longest['channel'])} ; où elle passe : "
-         f"{e(where(longest)).lower() if where(longest).startswith('Partout') else e(where(longest))}). ")
+         f"{long_txt}")
     if here:
         s += (f"Depuis la France, {len(here)} version{'s' if len(here) > 1 else ''} "
               f"passe{'nt' if len(here) > 1 else ''} sans VPN.")
@@ -355,7 +359,7 @@ def league_page(league: str, games: list[dict]) -> str:
 
 # ---------- Build ----------
 
-def build(data: Path, out: Path, preview: bool) -> int:
+def build(data: Path, out: Path, preview: bool, min_channels: int = 1) -> int:
     urls = []
     written = 0
     for folder in sorted(p for p in data.iterdir() if p.is_dir()):
@@ -364,7 +368,8 @@ def build(data: Path, out: Path, preview: bool) -> int:
         games = []
         for g in index:
             m = json.loads((folder / f"{g['slug']}.json").read_text(encoding="utf-8"))
-            why = publishable(m, preview)
+            m["videos"] = [v for v in m["videos"] if v.get("dur")]  # not enriched yet: countries unknown
+            why = publishable(m, preview, min_channels)
             if why:
                 print(f"  {league}/{g['slug']}: mis de côté ({why})", file=sys.stderr)
                 continue
@@ -402,5 +407,6 @@ if __name__ == "__main__":
     ap.add_argument("--data", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--preview", action="store_true", help="publish matches without a football-data.org score")
+    ap.add_argument("--min-channels", type=int, default=1, help="channels a match needs to be published")
     a = ap.parse_args()
-    print(f"{build(a.data, a.out, a.preview)} pages de match")
+    print(f"{build(a.data, a.out, a.preview, a.min_channels)} pages de match")
