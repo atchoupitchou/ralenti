@@ -21,7 +21,8 @@ utilisateurs.
    recommandation, pas une liste d'options.
 4. L'utilisateur décide. La fiche garde la décision, même un refus : c'est la mémoire du périmètre.
 5. Si c'est oui, l'agent envoie le travail avec `hc send` : à l'agent Android (`main` : crawler,
-   appli, site, releases) et à l'agent web (`web`), en suivant `AJOUTS.md`.
+   appli, pages de matchs, releases) et à l'agent web (`web` : appli web, site d'installation), en
+   suivant `AJOUTS.md`. Leurs adresses herdr sont dans le `CLAUDE.md`.
 6. Une fois en ligne, il met `PERIMETRE.md` à jour et vérifie dans le flux réel
    (`https://ralenti.app/feed.json`) que l'ajout tient ses promesses.
 

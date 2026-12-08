@@ -1,8 +1,9 @@
 # Ce que touche chaque type d'ajout
 
 Pour chiffrer une proposition avant de la lancer, et pour la passer aux autres agents sans rien
-oublier. « Android » = agent de `main` (crawler, appli Android, site, releases) ; « web » = agent
-de la branche `web`. Les versions suivent la règle du `CLAUDE.md` : le 2e chiffre pour ce que
+oublier. « Android » = agent de `main` (crawler, appli Android, pages de
+matchs, releases) ; « web » = agent de la branche `web` (appli web, site d'installation). Leurs
+adresses herdr sont dans le `CLAUDE.md`. Les versions suivent la règle du `CLAUDE.md` : le 2e chiffre pour ce que
 l'utilisateur voit, le 3e pour les corrections.
 
 ## Une compétition
@@ -58,8 +59,9 @@ Exemple suivi : thaï et vietnamien (0.6.0).
 2. Polices : Barlow et Big Shoulders couvrent le latin et le vietnamien, pas le thaï ni l'arabe ;
    vérifier le rendu (police système de repli, hauteur de ligne).
 3. Appli web : ses propres textes, plus ceux qu'elle reprend de l'Android.
-4. Site : un bloc de textes dans `docs/site/build.py` (`LANGS`, `T`, `LANG_HINT`), puis
-   `python3 docs/site/build.py`. Vider le cache Cloudflare de la nouvelle page.
+4. Site (agent web) : un bloc de textes dans `docs/site/build.py` (`LANGS`, `T`, `LANG_HINT`), puis
+   `python3 docs/site/build.py`. Après publication depuis `main`, vider le cache Cloudflare de
+   la nouvelle page.
 5. Règle du `CLAUDE.md` (« every string exists in all N »), README.
 6. Relecture par une personne de langue maternelle, avant toute communication dans le pays.
 
@@ -76,7 +78,7 @@ Exemple suivi : thaï et vietnamien (0.6.0).
    (lecteur YouTube intégré, télécommande), règles du magasin (contenu YouTube, mises à jour
    hors magasin).
 2. Selon le cas : appli web (agent web), APK (agent Android), ou nouvelle cible.
-3. Site : une puce d'appareil et ses étapes d'installation (`docs/site/build.py`, 8 langues).
+3. Site (agent web) : une puce d'appareil et ses étapes d'installation (`docs/site/build.py`, 8 langues).
 
 ## Un pays ou un marché
 

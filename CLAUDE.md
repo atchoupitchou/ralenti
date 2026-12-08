@@ -9,16 +9,26 @@ with the install site from GitHub Pages at ralenti.app; clients read it.
 |---|---|---|---|
 | Folder | `~/git/youtube` | `~/git/youtube/.claude/worktrees/web` | `~/git/youtube/.claude/worktrees/perimetre` |
 | Branch | `main` | `web` | `perimetre` |
-| Owns | `tv/` | `web/`, and its build output `docs/install/tv/` | `perimetre/` |
+| herdr tab | `ralenti / android` | `ralenti / web` | `ralenti / perimetre` |
+| Address (8 Dec 2026) | `t1q`, also named `android` | `t17` | `t1v` |
+| Owns | `tv/`, `backend/`, `docs/site/matches.py` | `web/`, the install site: `docs/site/build.py` and `docs/install/` | `perimetre/` |
+
+Names: "main" and "android" are the same agent, and so are "web" and "t17". An address changes when
+a terminal is started again: before `hc send`, check with `hc ls` (the `where` column gives the
+tab), and whoever restarts an agent updates the Address row.
 
 - The scope agent is where the user proposes new competitions, languages, platforms, ways to reach
   users. It researches (channels, where they play, quota, coverage), writes a proposal in
   `perimetre/propositions/`, and keeps `perimetre/PERIMETRE.md` true. It writes no code: once the
   user agrees, it hands the work to the other two with `hc send`, using `perimetre/AJOUTS.md`.
 
-- Stay in your own folders. `backend/`, `docs/site/`, `docs/install/` (outside `tv/`),
-  `.github/` and `cloudflare/` belong to the main side; the web side asks before touching them.
-- Releases, version numbers and pushes of the feed or site happen from `main` only.
+- Stay in your own folders. `backend/`, `docs/site/matches.py`, `.github/` and `cloudflare/` belong
+  to the main side; the web side asks before touching them. The match pages are built from the
+  crawler's output in the feed workflow, so they stay with main.
+- The web side owns the install site (texts, layout, devices, screenshots). Main tells it when a
+  release changes what the site must say (version, update steps, a new APK).
+- Releases, version numbers and pushes of the feed or site happen from `main` only: web commits
+  site changes on its branch, main merges and publishes them, then purges Cloudflare.
 - Versions: the middle number for something users see (a language, a league, a screen, a setting),
   the last for fixes and wording or layout touch-ups; 1.0 when the user calls the app ready to announce.
 - The web and scope branches are merged into `main` at each finished step, after the user agrees.
