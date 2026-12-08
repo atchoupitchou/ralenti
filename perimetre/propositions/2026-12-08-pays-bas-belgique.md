@@ -2,7 +2,7 @@
 
 - **Proposée le :** 2026-12-08, par l'utilisateur
 - **Type :** pays, chaîne, compétition
-- **Statut :** à l'étude
+- **Statut :** refusée
 
 ## L'idée
 L'utilisateur prépare une prise de contact avec le streamer Wiloo. Avec un VPN réglé sur les
@@ -71,3 +71,4 @@ ou de RTL. Seule la RTBF publie ses résumés sur YouTube, et seulement pour la 
    reste chez Ziggo ; ailleurs, Ralenti la couvre bien.
 
 ## Décision
+2026-12-08 : l'utilisateur refuse les deux ajouts (chaînes de clubs, RTBF Sport et Sporza ; Pro League belge). Rien n'est transmis. L'étude sert à préparer la prise de contact avec Wiloo.
