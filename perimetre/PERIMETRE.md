@@ -1,6 +1,6 @@
 # Ce que Ralenti couvre aujourd'hui
 
-*État au 8 décembre 2026, appli 0.7.5. À tenir à jour à chaque ajout ou retrait.*
+*État au 8 décembre 2026, appli 0.8.0. À tenir à jour à chaque ajout ou retrait.*
 
 ## En une phrase
 
