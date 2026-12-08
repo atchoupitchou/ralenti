@@ -1,0 +1,406 @@
+"""Builds the match pages of ralenti.app from the crawler's match files, in French.
+
+    python3 docs/site/matches.py --data backend/out/matches --out <Pages artifact folder> [--preview]
+
+For each league folder in --data (one JSON file per match, plus index.json, newest first), it writes
+/match/<league>/<slug>/index.html, the league page /match/<league>/index.html and sitemap-matches.xml,
+and adds that sitemap to robots.txt. A match is published only when it is finished, its score comes
+from football-data.org, it has at least two versions, and no video title gives another score;
+--preview lifts the first two rules to try the layout on data without scores. The pages are written
+at each publication, never committed.
+"""
+import argparse
+import html
+import json
+import re
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+SITE = "https://ralenti.app"
+PARIS = ZoneInfo("Europe/Paris")
+HERE = "FR"  # the pages answer "where can I watch it from France"
+LEAGUES = {"ligue1": "Ligue 1"}
+FMT = {"short": "Les buts", "extended": "Le résumé", "condensed": "Le match condensé"}
+LANG = {"fr": "français", "en": "anglais", "es": "espagnol", "pt": "portugais", "de": "allemand",
+        "it": "italien", "nl": "néerlandais", "tr": "turc", "ar": "arabe"}
+COUNTRY = {
+    "FR": "France", "BE": "Belgique", "CH": "Suisse", "LU": "Luxembourg", "MC": "Monaco", "GB": "Royaume-Uni",
+    "IE": "Irlande", "DE": "Allemagne", "AT": "Autriche", "ES": "Espagne", "PT": "Portugal", "IT": "Italie",
+    "NL": "Pays-Bas", "TR": "Turquie", "US": "États-Unis", "CA": "Canada", "PR": "Porto Rico", "MX": "Mexique",
+    "BR": "Brésil", "AR": "Argentine", "CL": "Chili", "CO": "Colombie", "PE": "Pérou", "UY": "Uruguay",
+    "VE": "Venezuela", "EC": "Équateur", "BO": "Bolivie", "PY": "Paraguay", "CR": "Costa Rica",
+    "DO": "République dominicaine", "GT": "Guatemala", "HN": "Honduras", "NI": "Nicaragua", "PA": "Panama",
+    "SV": "Salvador", "AU": "Australie", "NZ": "Nouvelle-Zélande", "JP": "Japon", "SA": "Arabie saoudite",
+    "AE": "Émirats arabes unis", "QA": "Qatar", "MA": "Maroc", "DZ": "Algérie", "TN": "Tunisie",
+    "SN": "Sénégal", "CI": "Côte d’Ivoire", "CM": "Cameroun", "GG": "Guernesey", "JE": "Jersey",
+    "IM": "île de Man", "GI": "Gibraltar", "IN": "Inde", "SG": "Singapour",
+}
+MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre",
+          "novembre", "décembre"]
+SHORT_MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
+DAYS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+SCORE_IN_TITLE = re.compile(r"(?<![\d/.:])(\d{1,2})\s*(?:-|–|x|X)\s*(\d{1,2})(?![\d/.:])")
+
+e = html.escape
+
+
+# ---------- Facts from the data ----------
+
+def plays_here(v: dict) -> bool:
+    r = v.get("region")
+    if not r:
+        return True
+    if "allowed" in r:
+        return HERE in r["allowed"]
+    return HERE not in r.get("blocked", [])
+
+
+def where(v: dict) -> str:
+    """Where a version plays, in a few words."""
+    r = v.get("region")
+    if not r:
+        return "Partout"
+    if "blocked" in r:
+        names = [COUNTRY.get(c, c) for c in r["blocked"]]
+        return "Partout sauf " + join(names) if len(names) <= 3 else f"Partout sauf {len(names)} pays"
+    names = [COUNTRY.get(c, c) for c in r["allowed"]]
+    if len(names) <= 3:
+        return join(names)
+    return f"{len(names)} pays ({', '.join(names[:3])}…)"
+
+
+def join(items: list[str]) -> str:
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " et " + items[-1]
+
+
+def minutes(sec: int) -> str:
+    return f"{max(1, round(sec / 60))} min"
+
+
+def iso_duration(sec: int) -> str:
+    return f"PT{sec // 60}M{sec % 60}S"
+
+
+def when(iso: str) -> datetime:
+    return datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(PARIS)
+
+
+def long_date(d: datetime) -> str:
+    return f"{DAYS[d.weekday()]} {d.day}{'er' if d.day == 1 else ''} {MONTHS[d.month - 1]} {d.year}"
+
+
+def title_conflict(m: dict) -> str | None:
+    """A video title whose score differs from the match's (either order), or None."""
+    s = m.get("score")
+    if not s:
+        return None
+    want = sorted([s["home"], s["away"]])
+    for v in m["videos"]:
+        for a, b in SCORE_IN_TITLE.findall(v["title"]):
+            if sorted([int(a), int(b)]) != want:
+                return v["title"]
+    return None
+
+
+def publishable(m: dict, preview: bool) -> str | None:
+    """Why the match is held back, or None."""
+    if len(m["videos"]) < 2:
+        return "moins de 2 versions"
+    if not preview:
+        if m.get("status") != "FINISHED":
+            return f"statut {m.get('status')}"
+        if not m.get("score") or m["score"].get("source") != "football-data.org":
+            return "pas de score football-data.org"
+    conflict = title_conflict(m)
+    return f"score contredit par « {conflict} »" if conflict else None
+
+
+def best(videos: list[dict]) -> dict | None:
+    """The version to show first from France: one that plays here, official, French, the summary."""
+    here = [v for v in videos if plays_here(v)]
+    rank = {"extended": 0, "condensed": 1, "short": 2}
+    here.sort(key=lambda v: (not v.get("embed", True), v["lang"] != "fr", not v.get("official"),
+                             rank.get(v["fmt"], 3), -v["dur"]))
+    return here[0] if here else None
+
+
+def summary(m: dict, name: str) -> str:
+    """Two or three sentences built from the data, so each page says something of its own."""
+    vids = m["videos"]
+    channels = sorted({v["channel"] for v in vids})
+    langs = [LANG.get(l, l) for l in dict.fromkeys(v["lang"] for v in vids)]
+    longest = max(vids, key=lambda v: v["dur"])
+    here = [v for v in vids if plays_here(v)]
+    s = (f"Le résumé de {name} existe en {len(vids)} versions, publiées par {len(channels)} "
+         f"chaîne{'s' if len(channels) > 1 else ''} en {join(langs)}. "
+         f"La plus longue dure {minutes(longest['dur'])} ({e(longest['channel'])} ; où elle passe : "
+         f"{e(where(longest)).lower() if where(longest).startswith('Partout') else e(where(longest))}). ")
+    if here:
+        s += (f"Depuis la France, {len(here)} version{'s' if len(here) > 1 else ''} "
+              f"passe{'nt' if len(here) > 1 else ''} sans VPN.")
+    else:
+        s += "Depuis la France, aucune version ne passe sans VPN."
+    return s
+
+
+# ---------- Pages ----------
+
+STYLE = """
+@font-face { font-family: "Big Shoulders"; src: url(/assets/big_shoulders_extrabold.ttf) format("truetype"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url(/assets/barlow_regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url(/assets/barlow_semibold.ttf) format("truetype"); font-weight: 600; font-display: swap; }
+:root { color-scheme: dark; --bg: #0A1610; --panel: #15221B; --panel2: #1C2C23; --line: #26362D; --muted: #A7B3AC; --accent: #B6F000; --on-accent: #0A1610;
+  --gutter: clamp(1.1rem, .6rem + 2.5vw, 2.5rem); --radius: clamp(12px, .5rem + .6vw, 18px); }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; color: #fff; font: 400 clamp(1rem, .94rem + .3vw, 1.125rem)/1.6 Barlow, system-ui, sans-serif; }
+a { color: var(--accent); text-underline-offset: .18em; }
+.wrap { max-width: 62rem; margin: 0 auto; padding: 0 max(var(--gutter), env(safe-area-inset-left)) 0 max(var(--gutter), env(safe-area-inset-right)); }
+h1, h2 { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; text-transform: uppercase; line-height: 1.02; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 1.4rem + 3.6vw, 3.8rem); }
+h2 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem); margin: 2.6rem 0 1rem; }
+p { margin: 0 0 1rem; text-wrap: pretty; }
+.muted { color: var(--muted); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 0; }
+.brand { display: flex; align-items: center; gap: .6rem; color: #fff; text-decoration: none; font: 800 1.7rem/1 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; }
+.brand img { height: 1.8rem; width: auto; }
+.crumbs { font-size: .9rem; color: var(--muted); margin: .6rem 0 1.2rem; }
+.crumbs a { color: var(--muted); }
+.score { font: 800 clamp(2.6rem, 1.8rem + 3.6vw, 4.4rem)/1 "Big Shoulders", Impact, sans-serif; color: var(--accent); margin: .6rem 0 .2rem; }
+.sub { color: var(--muted); margin: .4rem 0 1.6rem; }
+.here { background: var(--panel); border-radius: var(--radius); padding: clamp(1rem, .7rem + 1vw, 1.5rem); }
+.here h2 { margin-top: 0; }
+.player { position: relative; display: block; max-width: 46rem; aspect-ratio: 16 / 9; border-radius: calc(var(--radius) - 4px); overflow: hidden; background: #000; margin: .6rem 0 1rem; border: 0; padding: 0; width: 100%; cursor: pointer; }
+.player img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.player span { position: absolute; inset: 0; margin: auto; width: 4.2rem; height: 4.2rem; border-radius: 50%; background: var(--accent); }
+.player span::after { content: ""; position: absolute; left: 1.65rem; top: 1.25rem; border-style: solid; border-width: .85rem 0 .85rem 1.4rem; border-color: transparent transparent transparent var(--on-accent); }
+.player iframe { width: 100%; height: 100%; border: 0; display: block; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { text-align: left; padding: .65rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: .85rem; }
+td.ok { color: var(--accent); white-space: nowrap; }
+td.d { white-space: nowrap; }
+td.no { color: var(--muted); white-space: nowrap; }
+.tag { display: inline-block; font-size: .75rem; font-weight: 600; color: var(--on-accent); background: var(--accent); border-radius: 999px; padding: 0 .5rem; margin-left: .3rem; vertical-align: .1em; }
+.t { color: var(--muted); font-size: .85rem; display: block; }
+@media (max-width: 40rem) { thead { display: none; } tr { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); } td { border: 0; padding: .1rem 0; } td:first-child { grid-column: 1 / -1; } }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; background: var(--panel2); border-radius: var(--radius); padding: 1.2rem 1.4rem; margin: 2.6rem 0 0; }
+.btn { display: inline-flex; align-items: center; min-height: 2.9rem; background: var(--accent); color: var(--on-accent); font-weight: 600; padding: .6rem 1.3rem; border-radius: 999px; text-decoration: none; }
+ul.games { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+ul.games a { display: flex; justify-content: space-between; gap: 1rem; background: var(--panel); border-radius: 12px; padding: .8rem 1rem; color: #fff; text-decoration: none; }
+ul.games a span { color: var(--muted); white-space: nowrap; }
+@media (hover: hover) { ul.games a:hover { background: var(--panel2); } }
+footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); margin-top: 3rem; padding: 1.4rem 0 calc(2.4rem + env(safe-area-inset-bottom)); }
+footer a { color: var(--muted); }
+"""
+
+# The player stays a picture until asked for: no YouTube request, no cookie, before a click.
+PLAYER_JS = """
+document.querySelectorAll("button.player").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.id + "?autoplay=1&rel=0";
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+    f.title = b.getAttribute("aria-label");
+    var box = document.createElement("div"); box.className = "player"; box.appendChild(f);
+    b.replaceWith(box);
+  });
+});
+"""
+
+
+def page(title: str, description: str, canonical: str, body: str, ld: list[dict]) -> str:
+    ld_json = "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
+                      + "</script>\n" for x in ld)
+    return f"""<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(description)}">
+<meta name="theme-color" content="#0A1610">
+<link rel="canonical" href="{canonical}">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(description)}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:type" content="website">
+{ld_json}<style>{STYLE}</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="96" height="32">Ralenti</a><a href="/tv/">Ouvrir Ralenti</a></header>
+{body}
+<footer>Ralenti rassemble les vidéos que les ligues et les diffuseurs publient sur YouTube ; il n’en héberge aucune.
+Football data provided by the Football-Data.org API. · <a href="/">ralenti.app</a> · <a href="https://github.com/atchoupitchou/ralenti">code source</a></footer>
+</div>
+<script>{PLAYER_JS}</script>
+</body>
+</html>
+"""
+
+
+def match_page(m: dict, league: str, neighbours: list[dict]) -> str:
+    lname = LEAGUES.get(league, league)
+    home, away = m["home"]["name"], m["away"]["name"]
+    name = f"{home} – {away}"
+    d = when(m["date"])
+    s = m.get("score")
+    url = f"{SITE}/match/{league}/{m['slug']}/"
+    vids = sorted(m["videos"], key=lambda v: (not plays_here(v), v["lang"] != "fr", -v["dur"]))
+    top = best(m["videos"])
+    here = [v for v in vids if plays_here(v)]
+    day = f"{m['matchday']}e journée · " if m.get("matchday") else ""
+
+    title = f"Résumé {name}" + (f" ({s['home']}-{s['away']})" if s else "") + f" · {lname} · Ralenti"
+    desc = (f"Toutes les vidéos de {name}, {lname}, {long_date(d)} : {len(vids)} versions, leur langue, "
+            f"leur durée, et celles qui passent en France.")
+
+    if top:
+        thumb = f"https://i.ytimg.com/vi/{top['id']}/hqdefault.jpg"
+        label = f"{FMT.get(top['fmt'], 'Vidéo')} {name} · {top['channel']}"
+        if top.get("embed", True):
+            player = (f'<button class="player" type="button" data-id="{e(top["id"])}" aria-label="{e(label)}">'
+                      f'<img src="{thumb}" alt="" width="480" height="360" loading="lazy"><span></span></button>')
+        else:
+            player = (f'<a class="player" href="https://www.youtube.com/watch?v={e(top["id"])}" aria-label="{e(label)}">'
+                      f'<img src="{thumb}" alt="" width="480" height="360" loading="lazy"><span></span></a>')
+        others = len(here) - 1
+        here_html = (f'<section class="here"><h2>À voir depuis la France</h2>{player}'
+                     f'<p><b>{e(FMT.get(top["fmt"], "Vidéo"))}</b> · {e(top["channel"])}'
+                     f'{"<span class=tag>officiel</span>" if top.get("official") else ""} · {LANG.get(top["lang"], top["lang"])} · '
+                     f'{minutes(top["dur"])}</p>'
+                     + (f'<p class="muted">{others} autre{"s" if others > 1 else ""} version{"s" if others > 1 else ""} '
+                        f'passe{"nt" if others > 1 else ""} aussi en France, dans le tableau ci-dessous.</p>' if others else "")
+                     + "</section>")
+    else:
+        here_html = ('<section class="here"><h2>À voir depuis la France</h2><p>Aucune version de ce match ne passe en France '
+                     'sans VPN. Les chaînes qui l’ont publié réservent leurs vidéos à leur pays. '
+                     '<a href="/#vpn">À quoi sert un VPN ?</a></p></section>')
+
+    rows = []
+    for v in vids:
+        ok = plays_here(v)
+        rows.append(
+            f'<tr><td><a href="https://www.youtube.com/watch?v={e(v["id"])}">{e(FMT.get(v["fmt"], "Vidéo"))}</a>'
+            f' · {e(v["channel"])}{"<span class=tag>officiel</span>" if v.get("official") else ""}'
+            f'<span class="t">{e(v["title"])}</span></td>'
+            f'<td>{LANG.get(v["lang"], e(v["lang"]))}</td><td class="d">{minutes(v["dur"])}</td>'
+            f'<td>{e(where(v))}</td><td class="{"ok" if ok else "no"}">{"Oui" if ok else "Non"}</td></tr>')
+    checked = [v.get("region_checked") or m.get("checked") for v in vids]
+    checked_on = datetime.fromtimestamp(min(c for c in checked if c), timezone.utc).astimezone(PARIS) if any(checked) else None
+
+    near = "".join(
+        f'<li><a href="/match/{league}/{n["slug"]}/">{e(n["home"]["name"])} – {e(n["away"]["name"])}'
+        + (f' ({n["score"]["home"]}-{n["score"]["away"]})' if n.get("score") else "")
+        + f'<span>{when(n["date"]).day} {SHORT_MONTHS[when(n["date"]).month - 1]}</span></a></li>'
+        for n in neighbours)
+
+    body = f"""<nav class="crumbs"><a href="/">Ralenti</a> › <a href="/match/{league}/">{e(lname)}</a> › {e(name)}</nav>
+<h1>Résumé {e(name)}</h1>
+{f'<p class="score">{s["home"]} – {s["away"]}</p>' if s else ''}
+<p class="sub">{e(lname)} · {day}{long_date(d)}</p>
+{here_html}
+<h2>Toutes les versions ({len(vids)})</h2>
+<p>{summary(m, e(name))}</p>
+<table><thead><tr><th>Version</th><th>Langue</th><th>Durée</th><th>Où elle passe</th><th>En France</th></tr></thead>
+<tbody>{''.join(rows)}</tbody></table>
+{f'<p class="muted" style="margin-top:.8rem;font-size:.85rem">Pays vérifiés le {long_date(checked_on)}. Une chaîne peut changer ses restrictions ou retirer une vidéo.</p>' if checked_on else ''}
+<div class="cta"><span>Tous les résumés de la {e(lname)} sur ta télé, sans chercher chaîne par chaîne.</span><a class="btn" href="/">Découvrir Ralenti</a></div>
+{f'<h2>Autres matchs de {e(lname)}</h2><ul class="games">{near}</ul>' if near else ''}
+<p style="margin-top:1.2rem"><a href="/match/{league}/">Tous les résumés de {e(lname)}</a></p>"""
+
+    event = {"@context": "https://schema.org", "@type": "SportsEvent", "name": name, "sport": "Football",
+             "startDate": m["date"], "url": url, "eventStatus": "https://schema.org/EventScheduled",
+             "homeTeam": {"@type": "SportsTeam", "name": home}, "awayTeam": {"@type": "SportsTeam", "name": away},
+             "superEvent": {"@type": "SportsEvent", "name": lname}}
+    ld = [event,
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "Ralenti", "item": SITE + "/"},
+              {"@type": "ListItem", "position": 2, "name": lname, "item": f"{SITE}/match/{league}/"},
+              {"@type": "ListItem", "position": 3, "name": name, "item": url}]}]
+    if top:
+        ld.append({"@context": "https://schema.org", "@type": "VideoObject", "name": top["title"],
+                   "description": f"{FMT.get(top['fmt'], 'Vidéo')} de {name} ({lname}), publié par {top['channel']}.",
+                   "thumbnailUrl": f"https://i.ytimg.com/vi/{top['id']}/hqdefault.jpg",
+                   "uploadDate": datetime.fromtimestamp(top["published"], timezone.utc).isoformat(),
+                   "duration": iso_duration(top["dur"]),
+                   "embedUrl": f"https://www.youtube.com/embed/{top['id']}"})
+    return page(title, desc, url, body, ld)
+
+
+def league_page(league: str, games: list[dict]) -> str:
+    lname = LEAGUES.get(league, league)
+    url = f"{SITE}/match/{league}/"
+    items = "".join(
+        f'<li><a href="/match/{league}/{g["slug"]}/">{e(g["home"]["name"])} – {e(g["away"]["name"])}'
+        + (f' ({g["score"]["home"]}-{g["score"]["away"]})' if g.get("score") else "")
+        + f'<span>{long_date(when(g["date"]))} · {g["n_videos"]} versions</span></a></li>' for g in games)
+    body = f"""<nav class="crumbs"><a href="/">Ralenti</a> › {e(lname)}</nav>
+<h1>Résumés de la {e(lname)}</h1>
+<p class="sub">Chaque match, toutes ses versions vidéo, et celles qui passent en France.</p>
+<ul class="games">{items}</ul>
+<div class="cta"><span>Tous ces résumés sur ta télé, dans l’ordre de tes ligues.</span><a class="btn" href="/">Découvrir Ralenti</a></div>"""
+    ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Ralenti", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": lname, "item": url}]}]
+    return page(f"Résumés de la {lname} : toutes les vidéos de chaque match · Ralenti",
+                f"Les résumés de chaque match de {lname}, avec toutes leurs versions et celles qui passent en France.",
+                url, body, ld)
+
+
+# ---------- Build ----------
+
+def build(data: Path, out: Path, preview: bool) -> int:
+    urls = []
+    written = 0
+    for folder in sorted(p for p in data.iterdir() if p.is_dir()):
+        league = folder.name
+        index = json.loads((folder / "index.json").read_text(encoding="utf-8"))
+        games = []
+        for g in index:
+            m = json.loads((folder / f"{g['slug']}.json").read_text(encoding="utf-8"))
+            why = publishable(m, preview)
+            if why:
+                print(f"  {league}/{g['slug']}: mis de côté ({why})", file=sys.stderr)
+                continue
+            games.append((g, m))
+        listed = [g for g, _ in games]
+        for i, (g, m) in enumerate(games):
+            near = listed[max(0, i - 3):i] + listed[i + 1:i + 4]
+            target = out / "match" / league / m["slug"] / "index.html"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(match_page(m, league, near), encoding="utf-8")
+            urls.append((f"{SITE}/match/{league}/{m['slug']}/", m.get("checked")))
+            written += 1
+        if listed:
+            (out / "match" / league).mkdir(parents=True, exist_ok=True)
+            (out / "match" / league / "index.html").write_text(league_page(league, listed), encoding="utf-8")
+            urls.insert(0, (f"{SITE}/match/{league}/", max((m.get("checked") or 0) for _, m in games) or None))
+    if urls:
+        lines = []
+        for loc, ts in urls:
+            mod = f"<lastmod>{datetime.fromtimestamp(ts, timezone.utc).date().isoformat()}</lastmod>" if ts else ""
+            lines.append(f"  <url><loc>{loc}</loc>{mod}</url>")
+        (out / "sitemap-matches.xml").write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "\n".join(lines) + "\n</urlset>\n", encoding="utf-8")
+        robots = out / "robots.txt"
+        line = f"Sitemap: {SITE}/sitemap-matches.xml\n"
+        text = robots.read_text(encoding="utf-8") if robots.exists() else "User-agent: *\nAllow: /\n\n"
+        if line not in text:
+            robots.write_text(text.rstrip("\n") + "\n" + line, encoding="utf-8")
+    return written
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--data", type=Path, required=True)
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--preview", action="store_true", help="publish matches without a football-data.org score")
+    a = ap.parse_args()
+    print(f"{build(a.data, a.out, a.preview)} pages de match")
