@@ -136,6 +136,7 @@ Pas encore défini noir sur blanc. Ce que l'appli suppose aujourd'hui :
 | « BÓNG ĐÁ VIỆT NAM », « TRÊN ĐỈNH TRỜI ÂU » (Vietnam) | Statut officiel non vérifié ; semblent liées à FPT. | 2026-12-08 |
 | Calendriers nba.com et ESPN | Refusent les robots ; on ne se fait pas passer pour un navigateur. Manches NBA estimées. | 2026-12 |
 | WSL (foot féminin anglais) | Chaîne officielle complète, mais l'utilisateur la garde pour un projet à part centré sur le sport féminin (Ralentie.app). | 2026-12-08 |
+| Pro League belge, chaînes PSV, Feyenoord, Club Brugge, RTBF Sport, Sporza | Étudiées (Pro League : résumé nl et fr de chaque match, visible partout ; RTBF et Sporza réservées à la Belgique) ; l'utilisateur ne les ajoute pas. Aux Pays-Bas, Ziggo garde les résumés de Ligue des champions. | 2026-12-08 |
 | Liens affiliés VPN | Aucun aujourd'hui ; l'appli et le site le disent. | 2026-12-08 |
 
 ## Défauts connus
