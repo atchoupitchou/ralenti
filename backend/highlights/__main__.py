@@ -16,7 +16,7 @@ import sys
 from contextlib import closing
 from pathlib import Path
 
-from . import build, crawl, matches
+from . import build, crawl, matches, rounds
 from .catalog import SOURCES_BY_KEY
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -65,8 +65,9 @@ def main(argv=None):
         # a fresh connection each time: serve() calls this from another thread
         with closing(crawl.connect(a.db)) as db:
             crawl.crawl(db, api_key, pages=int(os.environ.get("CRAWL_PAGES") or 1))
+            pages = match_pages(db)  # first: it fetches the games the rounds come from
             feed = build.build_feed(db)
-            pages = match_pages(db)
+            rounds.annotate(db, feed, feed["generated"])
         build.write_feed(feed, a.out)
         logging.info("feed: %d matches, %d videos", len(feed["matches"]),
                      sum(len(m["videos"]) for m in feed["matches"]))
@@ -94,8 +95,9 @@ def main(argv=None):
         refresh()
     elif a.cmd == "build":
         with closing(crawl.connect(a.db)) as db:
+            pages = match_pages(db)  # first: it fetches the games the rounds come from
             feed = build.build_feed(db)
-            pages = match_pages(db)
+            rounds.annotate(db, feed, feed["generated"])
         build.write_feed(feed, a.out)
         print(f"{len(feed['matches'])} matches")
         if pages is not None:

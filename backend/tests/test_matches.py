@@ -31,8 +31,8 @@ def _video(db, vid, title, published, source="ligue1"):
 
 
 def _game(db, gid, kickoff, home, away, score=(2, 1), status="FINISHED"):
-    db.execute("INSERT INTO fd_matches VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-               (gid, "ligue1", kickoff, 13, status, 1, home, home, 2, away, away, *score, kickoff))
+    db.execute("INSERT INTO fd_matches VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+               (gid, "ligue1", kickoff, 13, status, 1, home, home, 2, away, away, *score, kickoff, "REGULAR_SEASON"))
 
 
 def test_pages_pair_videos_with_finished_games():

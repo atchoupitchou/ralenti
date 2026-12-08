@@ -48,10 +48,19 @@ CREATE TABLE IF NOT EXISTS fd_matches (
     home_id INTEGER, home_name TEXT, home_key TEXT,   -- key: ours, NULL = not recognized
     away_id INTEGER, away_name TEXT, away_key TEXT,
     score_home INTEGER, score_away INTEGER,
-    updated INTEGER NOT NULL
+    updated INTEGER NOT NULL,
+    stage TEXT                -- REGULAR_SEASON, LEAGUE_STAGE, LAST_16...
 );
 CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT);
 """
+
+
+def ensure_schema(db: sqlite3.Connection) -> None:
+    db.executescript(SCHEMA)
+    if "stage" not in {r[1] for r in db.execute("PRAGMA table_info(fd_matches)")}:
+        db.execute("ALTER TABLE fd_matches ADD COLUMN stage TEXT")  # added Dec 2026, for the rounds
+        db.execute("DELETE FROM meta WHERE k LIKE 'fd_fetched:%'")  # fetch again to fill it
+        db.commit()
 
 
 def slugify(text: str) -> str:
@@ -82,7 +91,7 @@ def team_key(league: str, team: dict) -> str | None:
 def fetch(db: sqlite3.Connection, token: str, now: int | None = None) -> int:
     """Refresh fd_matches for each league, at most once an hour. Returns the games stored."""
     now = now or int(time.time())
-    db.executescript(SCHEMA)
+    ensure_schema(db)
     stored = 0
     for league, code in COMPETITIONS.items():
         # Per league, so a league just added is fetched on the next run.
@@ -108,11 +117,13 @@ def fetch(db: sqlite3.Connection, token: str, now: int | None = None) -> int:
                     log.warning("football-data team not recognized in %s: %s (id %s)",
                                 league, t["name"], t.get("id"))
             db.execute(
-                "INSERT OR REPLACE INTO fd_matches VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                "INSERT OR REPLACE INTO fd_matches (id, league, kickoff, matchday, status, home_id, home_name, "
+                "home_key, away_id, away_name, away_key, score_home, score_away, updated, stage) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (m["id"], league, int(datetime.fromisoformat(m["utcDate"].replace("Z", "+00:00")).timestamp()),
                  m.get("matchday"), m["status"], home.get("id"), home.get("shortName") or home.get("name"), hk,
                  away.get("id"), away.get("shortName") or away.get("name"), ak,
-                 full.get("home"), full.get("away"), now))
+                 full.get("home"), full.get("away"), now, m.get("stage")))
             stored += 1
         db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (f"fd_fetched:{league}", str(now)))
         db.commit()
@@ -134,7 +145,7 @@ def _video(r: sqlite3.Row, c) -> dict:
 def build_pages(db: sqlite3.Connection, now: int | None = None) -> dict[str, list[dict]]:
     """league -> match pages (finished games with at least one video), newest first."""
     now = now or int(time.time())
-    db.executescript(SCHEMA)
+    ensure_schema(db)
     games = db.execute(
         "SELECT * FROM fd_matches WHERE status='FINISHED' AND home_key IS NOT NULL "
         "AND away_key IS NOT NULL ORDER BY kickoff DESC").fetchall()

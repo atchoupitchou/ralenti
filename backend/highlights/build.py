@@ -94,6 +94,7 @@ def group_matches(items) -> list[dict]:
         orders = m.pop("_orders")
         home, away = max(set(orders), key=orders.count)
         m["home"], m["away"] = team_name(m["league"], home), team_name(m["league"], away)
+        m["teams"] = [home, away]  # catalog keys ("league:KEY" in the cups), for the club filter
     return matches
 
 

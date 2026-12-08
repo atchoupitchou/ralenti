@@ -1,0 +1,142 @@
+"""Rounds and club lists for the feed: what the apps group games by, and filter them by.
+
+- Leagues football-data.org covers: each game gets its matchday ({"md": 14}); in the
+  Champions League the stage too ({"stage": "LEAGUE_STAGE", "md": 6}, then {"stage": "LAST_16"}).
+- NBA: the week of the regular season ({"week": 8}, the NBA's own numbering), then in the
+  postseason {"stage": "PLAY_IN"} and {"stage": "FIRST_ROUND", "series": "BOS-NYK"}...
+  The series and their round come from our own games: in the playoffs two teams only meet in
+  one series, and a team's n-th opponent is its n-th round. (nba.com and ESPN only answer
+  browsers, so their schedules are left alone.)
+- Other leagues: no round; the apps group those by week.
+
+Each league also gets its clubs this season, as [key, name]: from football-data.org's games
+when it covers the league, else the clubs of our own games since the season began. A count
+that differs from the league's size is logged: a club missing, or a stray from a misread title.
+"""
+from __future__ import annotations
+
+import logging
+import sqlite3
+from collections import Counter, defaultdict
+from datetime import date, datetime, timedelta, timezone
+
+from .classify import team_name
+
+log = logging.getLogger(__name__)
+
+# Clubs in each league this season (cups: their league phase).
+SIZES = {"nba": 30, "epl": 20, "laliga": 20, "seriea": 20, "bundesliga": 18, "ligue1": 18,
+         "eredivisie": 18, "ligaportugal": 18, "saudi": 18, "superlig": 18, "betclicelite": 16,
+         "euroleague": 20, "ucl": 36, "uel": 36, "uecl": 36, "top14": 14, "sixnations": 6,
+         "nationschamp": 12}
+# When each season starts (month, day): a club seen since then plays this season.
+SEASON_START = {"nba": (10, 1), "ucl": (9, 15), "uel": (9, 15), "uecl": (9, 15),
+                "nationschamp": (7, 1), "sixnations": (1, 15)}
+DEFAULT_START = (8, 1)
+
+# NBA 2026-27 (nba.com schedule): week 1 starts Tuesday 20 October; the regular season ends
+# Sunday 11 April, the play-in follows, the playoffs start on the Saturday. Dates are US Eastern.
+NBA_WEEK1 = date(2026, 10, 20)
+NBA_REGULAR_END = date(2027, 4, 11)
+NBA_PLAYOFFS = date(2027, 4, 17)
+NBA_ROUNDS = ["FIRST_ROUND", "CONF_SEMIS", "CONF_FINALS", "FINALS"]
+# A game's highlights come out after the final buzzer: Eastern day of tip-off, roughly.
+_ET_SHIFT = timedelta(hours=5 + 3)
+
+# football-data.org: a game's highlights come out from kick-off to a few days later.
+_FD_FROM, _FD_UNTIL = -3600, 4 * 86400
+
+
+def season_start(league: str, now: datetime) -> int:
+    month, day = SEASON_START.get(league, DEFAULT_START)
+    start = datetime(now.year, month, day, tzinfo=timezone.utc)
+    if start > now:
+        start = start.replace(year=now.year - 1)
+    return int(start.timestamp())
+
+
+def _fd_table(db: sqlite3.Connection) -> bool:
+    return db.execute("SELECT 1 FROM sqlite_master WHERE name='fd_matches'").fetchone() is not None
+
+
+def fd_round(stage: str | None, matchday: int | None) -> dict | None:
+    if stage in (None, "REGULAR_SEASON"):
+        return {"md": matchday} if matchday else None
+    r = {"stage": stage}
+    if stage == "LEAGUE_STAGE" and matchday:
+        r["md"] = matchday
+    return r
+
+
+def _et_day(ts: int) -> date:
+    return (datetime.fromtimestamp(ts, timezone.utc) - _ET_SHIFT).date()
+
+
+def nba_rounds(games: list[dict]) -> dict[str, dict]:
+    """NBA games (id, teams, date) -> round, by date; the postseason by series."""
+    out = {}
+    series_of: dict[str, list[frozenset]] = defaultdict(list)  # team -> its playoff opponents, in order
+    for g in sorted(games, key=lambda g: g["date"]):
+        day = _et_day(g["date"])
+        if day <= NBA_REGULAR_END:
+            out[g["id"]] = {"week": (day - NBA_WEEK1).days // 7 + 1} if day >= NBA_WEEK1 else None
+        elif day < NBA_PLAYOFFS:
+            out[g["id"]] = {"stage": "PLAY_IN"}
+        else:
+            pair = frozenset(g["teams"])
+            for t in pair:
+                if pair not in series_of[t]:
+                    series_of[t].append(pair)
+            n = max(series_of[t].index(pair) for t in pair)
+            out[g["id"]] = {"stage": NBA_ROUNDS[min(n, 3)], "series": "-".join(sorted(pair))}
+    return out
+
+
+def annotate(db: sqlite3.Connection, feed: dict, now: int) -> None:
+    """Adds each game's round, and each league's clubs, to a feed from build.build_feed."""
+    by_pair: dict[tuple, list[tuple[int, dict | None]]] = defaultdict(list)
+    fd_leagues: dict[str, dict[str, str]] = defaultdict(dict)
+    if _fd_table(db):
+        season = {lg: season_start(lg, datetime.fromtimestamp(now, timezone.utc)) for lg in SIZES}
+        for r in db.execute("SELECT league, kickoff, matchday, stage, home_key, away_key FROM fd_matches "
+                            "WHERE home_key IS NOT NULL AND away_key IS NOT NULL"):
+            by_pair[(r[0], frozenset((r[4], r[5])))].append((r[1], fd_round(r[3], r[2])))
+            if r[1] >= season.get(r[0], 0):
+                for key in (r[4], r[5]):
+                    fd_leagues[r[0]][key] = team_name(r[0], key)
+
+    nba = nba_rounds([m for m in feed["matches"] if m["league"] == "nba" and "teams" in m])
+    for m in feed["matches"]:
+        if "teams" not in m:
+            continue
+        if m["league"] == "nba":
+            rnd = nba.get(m["id"])
+        else:
+            # The latest game of the two clubs that kicked off before these highlights.
+            games = [(k, r) for k, r in by_pair.get((m["league"], frozenset(m["teams"])), [])
+                     if k + _FD_FROM <= m["date"] <= k + _FD_UNTIL]
+            rnd = max(games, key=lambda g: g[0])[1] if games else None
+        if rnd:
+            m["round"] = rnd
+
+    # Clubs: football-data.org's, else those of our games this season (all of them, not only
+    # the feed's ten days: the history is in the database).
+    from .build import _classified_videos
+    nowdt = datetime.fromtimestamp(now, timezone.utc)
+    seen: dict[str, Counter] = defaultdict(Counter)
+    since = min(season_start(lg, nowdt) for lg in SIZES)
+    for r, c in _classified_videos(db, since):
+        if r["published"] >= season_start(c.league, nowdt) and c.league not in fd_leagues:
+            seen[c.league].update(c.teams)
+    leagues = []
+    for lg in feed["leagues"]:
+        lg = dict(lg)  # the catalog's own dicts stay as they are
+        clubs = fd_leagues.get(lg["key"]) or {k: team_name(lg["key"], k) for k in seen.get(lg["key"], {})}
+        if clubs:
+            lg["teams"] = sorted(([k, n] for k, n in clubs.items()), key=lambda t: t[1].casefold())
+            want = SIZES.get(lg["key"])
+            if want and len(clubs) != want:
+                log.warning("%s: %d clubs this season, %d expected: %s", lg["key"], len(clubs), want,
+                            ", ".join(n for _, n in lg["teams"]))
+        leagues.append(lg)
+    feed["leagues"] = leagues
