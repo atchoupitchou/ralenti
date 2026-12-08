@@ -28,7 +28,7 @@ log = logging.getLogger(__name__)
 SIZES = {"nba": 30, "epl": 20, "laliga": 20, "seriea": 20, "bundesliga": 18, "ligue1": 18,
          "eredivisie": 18, "ligaportugal": 18, "saudi": 18, "superlig": 18, "betclicelite": 16,
          "euroleague": 20, "ucl": 36, "uel": 36, "uecl": 36, "top14": 14, "sixnations": 6,
-         "nationschamp": 12}
+         "nationschamp": 12, "thaileague": 16, "vleague": 14}
 # When each season starts (month, day): a club seen since then plays this season.
 SEASON_START = {"nba": (10, 1), "ucl": (9, 15), "uel": (9, 15), "uecl": (9, 15),
                 "nationschamp": (7, 1), "sixnations": (1, 15)}

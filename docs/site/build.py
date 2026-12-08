@@ -1,7 +1,7 @@
 """Builds the ralenti.app install site in every language the app speaks.
 
 French lives at the root (the address people type in Downloader), the others under /en/, /de/,
-/es/, /it/, /pt/. On a first visit to the root, a browser in another language is offered its own page
+/es/, /it/, /pt/, /th/, /vi/. On a first visit to the root, a browser in another language is offered its own page
 (English when we don't speak it) without being moved, so search engines index the French page;
 a language picked on the site is remembered and honoured at once.
 
@@ -12,7 +12,7 @@ from pathlib import Path
 from string import Template
 
 OUT = Path(__file__).resolve().parent.parent / "install"
-LANGS = ["fr", "en", "de", "es", "it", "pt"]
+LANGS = ["fr", "en", "de", "es", "it", "pt", "th", "vi"]
 ROOT_LANG = "fr"
 
 
@@ -789,6 +789,261 @@ T: dict[str, dict[str, str]] = {
         sport_football="Futebol",
         sport_rugby="Râguebi",
     ),
+    "th": dict(
+        title="Ralenti ไฮไลท์ทุกแมตช์ที่คุณติดตาม รวมไว้ในที่เดียว",
+        description="Ralenti รวบรวมไฮไลท์ที่ลีกและผู้ถ่ายทอดสดลงไว้บน YouTube ดูได้บน Android TV, มือถือ,"
+                    " ทีวี Samsung หรือ LG, iPhone และคอมพิวเตอร์ ฟรี ไม่มีโฆษณา ไม่ต้องสมัครบัญชี",
+        lang="แต่ละประเทศมีผู้บรรยายของตัวเอง Ralenti จะเลือกเวอร์ชันที่บรรยายภาษาของคุณขึ้นก่อน"
+             " และยังมีเวอร์ชันอื่นให้เลือกถ้าต้องการ",
+        languages="ภาษา",
+        h1="ไฮไลท์ทุกแมตช์ของคุณ <em>รวมไว้ในที่เดียว</em>",
+        lead="ไม่ต้องไล่หาทีละช่องอีกต่อไป Ralenti รวบรวมไฮไลท์ที่ลีกและผู้ถ่ายทอดสดลงไว้บน YouTube"
+             " สำหรับรายการที่คุณติดตาม ฟรี ไม่มีโฆษณา ไม่ต้องสมัครบัญชี",
+        download="ดาวน์โหลดแอป",
+        how="วิธีติดตั้ง",
+        get_atv="สำหรับ Android TV และ Google TV ติดตั้งจากทีวีได้ในไม่กี่นาที",
+        get_phone="สำหรับมือถือ Android ติดตั้งเสร็จในหนึ่งนาที",
+        open="เปิด Ralenti",
+        get_tv="ไม่ต้องติดตั้งอะไร Ralenti เปิดในเบราว์เซอร์ของทีวีได้เลย บุ๊กมาร์กไว้เพื่อกลับมาเปิดอีกครั้ง",
+        get_ios="ไม่ต้องติดตั้งอะไร เปิด Ralenti ใน Safari แล้วแตะ <b>แชร์ → เพิ่มไปยังหน้าจอโฮม</b>",
+        open_web="เปิดเวอร์ชันเว็บ",
+        install_tv="ติดตั้งบนทีวีของฉัน",
+        get_desk="สำหรับทีวี: พิมพ์ <code>ralenti.app/tv</code> ในเบราว์เซอร์ของทีวี (Samsung, LG)"
+                 " หรือติดตั้งแอปบน Android TV",
+        other="ใช้อุปกรณ์อื่นอยู่?",
+        open_src="โค้ดเปิดเผย อ่านได้บน GitHub",
+        shot_alt="หน้าแรกของ Ralenti บนทีวี: แมตช์ล่าสุดแสดงขนาดใหญ่ ตามด้วยแถวของแต่ละลีก",
+        leagues="เลือกรายการที่ติดตามและเรียงลำดับเองได้ บนทีวีมีหนึ่งแถวต่อหนึ่งลีก บนมือถือมีตัวกรองตามลีก",
+        leagues_t="ลีกของคุณ",
+        length="แต่ละแมตช์มักมีหลายรูปแบบ: เฉพาะประตู ไฮไลท์ หรือแมตช์แบบย่อ Ralenti จะเล่นแบบที่คุณชอบ",
+        length_t="ความยาวที่คุณชอบ",
+        lang_t="ภาษาของคุณ",
+        version="เวอร์ชัน {v} · {n} MB",
+        versions_alt="เวอร์ชันต่าง ๆ ของแมตช์ เรียงจากที่เหมาะกับคุณที่สุด",
+        versions_cap="ทุกเวอร์ชันของแมตช์ เวอร์ชันที่เหมาะกับคุณที่สุดขึ้นก่อน",
+        player_alt="การตั้งค่าการเล่น: เครื่องเล่น ความละเอียด คำบรรยาย",
+        player_cap="วิดีโอเล่นในแอป ความละเอียด 1080p ไม่มีคำบรรยายถ้าคุณไม่ต้องการ",
+        cov="ตอนนี้มีฟุตบอล บาสเกตบอล และรักบี้ คุณเลือกรายการที่ติดตามได้ตั้งแต่เปิดแอปครั้งแรก",
+        cov_t="รายการแข่งขัน",
+        phone="แอปเดียวกันติดตั้งบนมือถือ Android ได้ หน้าฟีดเรียงแมตช์ตามวัน มีตัวกรองตามลีกและตามรูปแบบ"
+              " ในหน้าของแต่ละแมตช์ วิดีโออยู่ด้านบน เวอร์ชันอื่นอยู่ด้านล่าง หมุนมือถือเป็นแนวนอนเพื่อดูเต็มจอ",
+        phone_t="บนมือถือก็ได้",
+        feed_alt="ฟีดของ Ralenti บนมือถือ กรองเฉพาะพรีเมียร์ลีก",
+        feed_cap="ฟีด เรียงวันต่อวัน",
+        game_alt="หน้าของแมตช์บนมือถือ: วิดีโออยู่ด้านบน เวอร์ชันอื่นอยู่ด้านล่าง",
+        game_cap="หนึ่งแมตช์กับทุกเวอร์ชัน",
+        web="บนทีวี Samsung หรือ LG, iPhone, iPad หรือคอมพิวเตอร์ Ralenti เปิดในเบราว์เซอร์ที่"
+            " <code>ralenti.app/tv</code> ใช้แค่รีโมตก็พอ",
+        web_t="เวอร์ชันเว็บ ไม่ต้องติดตั้ง",
+        web_btn="เปิด ralenti.app/tv",
+        inst_t="ติดตั้ง Ralenti",
+        inst_lead="เลือกอุปกรณ์ของคุณ แล้วทำตามขั้นตอนด้านล่าง",
+        tv_t="บน Android TV หรือ Google TV",
+        tv1="บนทีวี ติดตั้งแอป <b>Downloader</b> (โดย AFTVnews) จาก Play Store (บน Fire TV: จาก Amazon Appstore)",
+        tv1_fire="บน Fire TV ติดตั้งแอป <b>Downloader</b> (โดย AFTVnews) จาก Amazon Appstore: ค้นหาคำว่า “Downloader”",
+        tv4_fire="Fire TV จะถามว่าอนุญาตให้ Downloader ติดตั้งแอปหรือไม่ ซึ่งเป็นเรื่องปกติสำหรับแอปที่ไม่ได้มาจาก Appstore:"
+                 " กดยอมรับ (การตั้งค่า → My Fire TV → ตัวเลือกสำหรับนักพัฒนา → ติดตั้งแอปที่ไม่รู้จัก → Downloader)",
+        tv2="เปิด Downloader พิมพ์ <code>ralenti.app</code> ในช่องที่อยู่ แล้วกด <b>Go</b>",
+        tv3="ในหน้านี้ เลือก <b>ดาวน์โหลดแอป</b>",
+        tv4="Android จะถามว่าอนุญาตให้ Downloader ติดตั้งแอปหรือไม่ ซึ่งเป็นเรื่องปกติสำหรับแอปที่ไม่ได้มาจาก Play Store:"
+            " กดยอมรับ (การตั้งค่า → แอป → ความปลอดภัย → แหล่งที่มาที่ไม่รู้จัก → Downloader)",
+        tv5="กด <b>ติดตั้ง</b> แล้วกด <b>เปิด</b> ตอบสามคำถาม (ลีก ความยาว ภาษา) ก็พร้อมใช้งาน",
+        tv_other_t="วิธีอื่นสำหรับทีวี",
+        tv_other1="<b>จากมือถือ</b>: ดาวน์โหลดไฟล์ลงมือถือ แล้วส่งไปที่ทีวีด้วยแอป “Send Files to TV”",
+        tv_other2="<b>จากคอมพิวเตอร์</b>: เปิดการแก้ไขข้อบกพร่อง ADB บนทีวี แล้วใช้คำสั่ง <code>adb connect TV_IP</code>"
+                  " และ <code>adb install ralenti.apk</code>",
+        st_t="บนทีวี Samsung หรือ LG",
+        st1="เปิดเบราว์เซอร์ของทีวี: <b>Internet</b> บน Samsung, <b>Web Browser</b> บน LG",
+        st2="ในแถบที่อยู่ พิมพ์ <code>ralenti.app/tv</code> ด้วยรีโมต",
+        st3="เพิ่มหน้านี้ในบุ๊กมาร์กของเบราว์เซอร์ ครั้งต่อไปเปิด Ralenti ได้ในสองคลิก",
+        st4="ตอบสามคำถาม (ลีก ความยาว ภาษา) ก็พร้อมใช้งาน",
+        ios_t="บน iPhone หรือ iPad",
+        io1="เปิด <code>ralenti.app/tv</code> ใน Safari",
+        io2="แตะ <b>แชร์</b> แล้วแตะ <b>เพิ่มไปยังหน้าจอโฮม</b>",
+        io3="เปิด Ralenti จากไอคอนใหม่: แสดงผลเต็มจอเหมือนแอป",
+        ph_t="บนมือถือ Android",
+        ph1="บนมือถือ เปิด <code>ralenti.app</code> ในเบราว์เซอร์ แล้วเลือก <b>ดาวน์โหลดแอป</b>",
+        ph2="เปิดไฟล์ที่ดาวน์โหลดมา Android จะขอให้อนุญาตเบราว์เซอร์ติดตั้งแอป: กดยอมรับ",
+        ph3="กด <b>ติดตั้ง</b> แล้วกด <b>เปิด</b> ตอบสามคำถามเดิม ก็พร้อมใช้งาน",
+        desk_t="บนคอมพิวเตอร์",
+        dk1="เปิด <code>ralenti.app/tv</code> ในเบราว์เซอร์ ไม่ต้องติดตั้งอะไร",
+        dk2="ถ้าจะดูบนทีวี ให้เลือกทีวีของคุณจากรายการด้านบนแทน",
+        updates="Ralenti อัปเดตตัวเองจากในแอป เมื่อมีเวอร์ชันใหม่ ปุ่มสีเขียวจะปรากฏที่ด้านบนของหน้าแรก"
+                " (หรือใน การตั้งค่า → เกี่ยวกับ) Android จะขอให้ยืนยัน และการตั้งค่าของคุณยังอยู่ครบ"
+                " ครั้งแรกต้องอนุญาตให้ Ralenti ติดตั้งแอปก่อน",
+        updates_t="การอัปเดต",
+        updates_old="ถ้าคุณใช้เวอร์ชันเก่ากว่า 0.5 ให้ติดตั้งด้วย Downloader อีกครั้งเป็นครั้งสุดท้าย"
+                    " เวอร์ชันใหม่จะแทนที่ของเดิมโดยการตั้งค่ายังอยู่ครบ",
+        lim_t="ควรรู้ก่อนเริ่มใช้",
+        lim1="Ralenti ไม่ส่งการแจ้งเตือน: เปิดแอปเมื่อคุณอยากดูไฮไลท์ของวันนั้น",
+        lim2="บางช่องอนุญาตให้ดูวิดีโอได้เฉพาะบน YouTube วิดีโอนั้นจะเปิดในแอป YouTube (หรือ SmartTube ถ้ามี)"
+             " ส่วนเวอร์ชันเว็บจะเสนอให้เปิดที่นั่น",
+        lim3="ไฮไลท์บางรายการดูได้เฉพาะในบางประเทศ Ralenti จะแสดงรายการที่คุณดูได้ขึ้นก่อน",
+        vpn_t="แล้ว VPN มีไว้ทำอะไร?",
+        vpn1="แมตช์ส่วนใหญ่ไม่ต้องใช้ แต่บางช่องจำกัดไฮไลท์ไว้เฉพาะบางประเทศ: จากประเทศไทย"
+             " วิดีโอจากช่องในยุโรปหรืออเมริกาอาจถูกบล็อก",
+        vpn2="เมื่อเป็นแบบนั้น Ralenti จะเปลี่ยนไปเล่นเวอร์ชันอื่นของแมตช์เดียวกันถ้ามี ถ้าไม่มี VPN"
+             " จะส่งการเชื่อมต่อของคุณผ่านประเทศอื่น และวิดีโอจะเปิดได้เหมือนคุณอยู่ที่นั่น",
+        vpn3="หน้า <b>VPN</b> ในแอปเปรียบเทียบบริการไว้สองสามเจ้า พร้อมลิงก์ไปยังเว็บไซต์ทางการ"
+             " ตอนนี้ไม่มีลิงก์ใดเป็นลิงก์แอฟฟิลิเอต: Ralenti ไม่ได้รับเงินใด ๆ ถ้าวันหนึ่งเปลี่ยนไป"
+             " หน้านั้นจะบอกไว้ที่บริการแต่ละเจ้า",
+        who_t="ใครอยู่เบื้องหลัง Ralenti",
+        who_lead="โปรเจกต์อิสระเล็ก ๆ ฟรีและไม่มีโฆษณา Ralenti ไม่ขออะไรจากคุณ และโค้ดทั้งหมดเปิดเผย:"
+                 " คุณตรวจสอบคำสัญญาทุกข้อได้เอง",
+        who_code="อ่านโค้ดบน GitHub",
+        who_p1_t="อิสระ",
+        who_p1="ไม่มีความเกี่ยวข้องกับลีก สโมสร ผู้ถ่ายทอดสด หรือ YouTube ไม่มีใครจ่ายเงินเพื่อให้ขึ้นก่อน",
+        who_p2_t="ไม่เก็บข้อมูลของคุณ",
+        who_p2="ไม่มีบัญชี ไม่ขออีเมล ไม่ขอเบอร์โทร การตั้งค่าของคุณอยู่ในเครื่องของคุณเท่านั้น",
+        who_p3_t="แค่ประเทศ ไม่มีอะไรมากกว่านั้น",
+        who_p3="เวอร์ชันเว็บถามแค่ว่าการเชื่อมต่อของคุณอยู่ประเทศไหน เพื่อรู้ว่าไฮไลท์ใดเล่นได้",
+        who_p4_t="ตรงจาก YouTube",
+        who_p4="Ralenti ไม่คัดลอกวิดีโอใด ๆ แต่เล่นวิดีโอที่ลีกและผู้ถ่ายทอดสดลงไว้บน YouTube ตามกฎของ YouTube",
+        who_ask_t="มีคำถาม เจอบั๊ก หรือมีไอเดีย?",
+        who_ask="เขียนถึงเราบน GitHub คำถามและคำตอบเปิดเป็นสาธารณะ จึงช่วยทุกคนได้",
+        who_ask_btn="ถามคำถาม",
+        source="ซอร์สโค้ด",
+        fonts="ฟอนต์ Big Shoulders และ Barlow ภายใต้สัญญาอนุญาต SIL Open Font License",
+        dev_atv="Android TV, Google TV",
+        dev_desk="คอมพิวเตอร์",
+        dev_ios="iPhone, iPad",
+        dev_phone="มือถือ Android",
+        dev_tv="ทีวี Samsung หรือ LG",
+        sport_basketball="บาสเกตบอล",
+        sport_football="ฟุตบอล",
+        sport_rugby="รักบี้",
+    ),
+    "vi": dict(
+        title="Ralenti, mọi video highlights trận đấu của bạn ở một nơi",
+        description="Ralenti tập hợp video highlights mà các giải đấu và đài truyền hình đăng trên YouTube, xem"
+                    " trên Android TV, điện thoại, TV Samsung hoặc LG, iPhone và máy tính. Miễn phí, không quảng"
+                    " cáo, không cần tài khoản.",
+        lang="Mỗi nước có bình luận viên riêng. Ralenti ưu tiên các bản bình luận bằng ngôn ngữ của bạn, và vẫn"
+             " có các bản khác nếu bạn muốn.",
+        languages="Ngôn ngữ",
+        h1="Mọi highlights trận đấu của bạn, <em>ở cùng một nơi</em>",
+        lead="Không còn phải tìm từng kênh một. Ralenti tập hợp video highlights mà các giải đấu và đài truyền"
+             " hình đăng trên YouTube, cho các giải bạn theo dõi. Miễn phí, không quảng cáo, không cần tài khoản.",
+        download="Tải ứng dụng",
+        how="Cách cài đặt",
+        get_atv="Cho Android TV và Google TV. Cài ngay trên TV trong vài phút.",
+        get_phone="Cho điện thoại Android. Cài trong một phút.",
+        open="Mở Ralenti",
+        get_tv="Không cần cài gì: Ralenti mở trong trình duyệt của TV. Lưu dấu trang để mở lại.",
+        get_ios="Không cần cài gì: mở Ralenti trong Safari, rồi chọn <b>Chia sẻ → Thêm vào MH chính</b>.",
+        open_web="Mở bản web",
+        install_tv="Cài trên TV của tôi",
+        get_desk="Cho TV của bạn: gõ <code>ralenti.app/tv</code> trong trình duyệt của TV (Samsung, LG), hoặc"
+                 " cài ứng dụng trên Android TV.",
+        other="Thiết bị khác?",
+        open_src="Mã nguồn mở, xem trên GitHub",
+        shot_alt="Màn hình chính của Ralenti trên TV: trận mới nhất hiển thị lớn, sau đó mỗi giải một hàng",
+        leagues="Chọn các giải bạn theo dõi và thứ tự của chúng: trên TV mỗi giải một hàng, trên điện thoại"
+                " mỗi giải một bộ lọc.",
+        leagues_t="Giải đấu của bạn",
+        length="Một trận thường có nhiều định dạng: các bàn thắng, highlights, trận đấu rút gọn. Ralenti phát"
+               " định dạng bạn thích.",
+        length_t="Độ dài bạn chọn",
+        lang_t="Ngôn ngữ của bạn",
+        version="Phiên bản {v} · {n} MB",
+        versions_alt="Các bản video của một trận, từ phù hợp nhất với bạn đến ít phù hợp nhất",
+        versions_cap="Mọi bản video của một trận, bản hợp với bạn nhất ở đầu.",
+        player_alt="Cài đặt phát video: trình phát, độ phân giải, phụ đề",
+        player_cap="Video phát ngay trong ứng dụng, ở 1080p, không phụ đề trừ khi bạn muốn.",
+        cov="Hiện có bóng đá, bóng rổ và bóng bầu dục. Bạn chọn giải của mình ngay lần đầu mở ứng dụng.",
+        cov_t="Các giải đấu",
+        phone="Cùng ứng dụng đó cài được trên điện thoại Android. Bảng tin xếp các trận theo ngày, có bộ lọc theo"
+              " giải và theo định dạng. Ở trang của mỗi trận, video ở trên và các bản khác ở dưới. Xoay ngang"
+              " điện thoại để xem toàn màn hình.",
+        phone_t="Cả trên điện thoại",
+        feed_alt="Bảng tin của Ralenti trên điện thoại, lọc theo Ngoại hạng Anh",
+        feed_cap="Bảng tin, theo từng ngày.",
+        game_alt="Trang của một trận trên điện thoại: video ở trên, các bản khác ở dưới",
+        game_cap="Một trận và mọi bản video của nó.",
+        web="Trên TV Samsung hoặc LG, iPhone, iPad hoặc máy tính, Ralenti mở trong trình duyệt tại"
+            " <code>ralenti.app/tv</code>. Chỉ cần chiếc điều khiển.",
+        web_t="Bản web, không cần cài đặt",
+        web_btn="Mở ralenti.app/tv",
+        inst_t="Cài đặt Ralenti",
+        inst_lead="Chọn thiết bị của bạn, các bước ở bên dưới.",
+        tv_t="Trên Android TV hoặc Google TV",
+        tv1="Trên TV, cài ứng dụng <b>Downloader</b> (của AFTVnews) từ Play Store (trên Fire TV: từ Amazon Appstore).",
+        tv1_fire="Trên Fire TV, cài ứng dụng <b>Downloader</b> (của AFTVnews) từ Amazon Appstore: tìm “Downloader”.",
+        tv4_fire="Fire TV hỏi có cho phép Downloader cài ứng dụng không. Điều này bình thường với ứng dụng ngoài"
+                 " Appstore: hãy đồng ý (Cài đặt → My Fire TV → Tùy chọn nhà phát triển → Cài ứng dụng không rõ"
+                 " nguồn → Downloader).",
+        tv2="Mở Downloader, gõ <code>ralenti.app</code> vào ô địa chỉ, rồi chọn <b>Go</b>.",
+        tv3="Trên trang này, chọn <b>Tải ứng dụng</b>.",
+        tv4="Android hỏi có cho phép Downloader cài ứng dụng không. Điều này bình thường với ứng dụng ngoài Play"
+            " Store: hãy đồng ý (Cài đặt → Ứng dụng → Bảo mật → Nguồn không xác định → Downloader).",
+        tv5="Chọn <b>Cài đặt</b>, rồi <b>Mở</b>. Trả lời ba câu hỏi (giải đấu, độ dài, ngôn ngữ) là xong.",
+        tv_other_t="Trên TV, các cách khác",
+        tv_other1="<b>Từ điện thoại</b>: tải tệp về điện thoại, rồi gửi sang TV bằng ứng dụng “Send Files to TV”.",
+        tv_other2="<b>Từ máy tính</b>: bật gỡ lỗi ADB trên TV, rồi chạy <code>adb connect TV_IP</code> và"
+                  " <code>adb install ralenti.apk</code>.",
+        st_t="Trên TV Samsung hoặc LG",
+        st1="Mở trình duyệt của TV: <b>Internet</b> trên Samsung, <b>Web Browser</b> trên LG.",
+        st2="Trên thanh địa chỉ, dùng điều khiển gõ <code>ralenti.app/tv</code>.",
+        st3="Thêm trang vào dấu trang của trình duyệt. Lần sau, Ralenti chỉ cách hai lần bấm.",
+        st4="Trả lời ba câu hỏi (giải đấu, độ dài, ngôn ngữ) là xong.",
+        ios_t="Trên iPhone hoặc iPad",
+        io1="Mở <code>ralenti.app/tv</code> trong Safari.",
+        io2="Chạm <b>Chia sẻ</b>, rồi <b>Thêm vào MH chính</b>.",
+        io3="Mở Ralenti từ biểu tượng mới: ứng dụng hiện toàn màn hình, như một ứng dụng thật.",
+        ph_t="Trên điện thoại Android",
+        ph1="Trên điện thoại, mở <code>ralenti.app</code> trong trình duyệt và chọn <b>Tải ứng dụng</b>.",
+        ph2="Mở tệp vừa tải. Android yêu cầu cho phép trình duyệt cài ứng dụng: hãy đồng ý.",
+        ph3="Chọn <b>Cài đặt</b>, rồi <b>Mở</b>. Cũng ba câu hỏi đó là xong.",
+        desk_t="Trên máy tính",
+        dk1="Mở <code>ralenti.app/tv</code> trong trình duyệt. Không cần cài gì.",
+        dk2="Để xem trên TV, hãy chọn TV của bạn trong danh sách phía trên.",
+        updates="Ralenti tự cập nhật từ trong ứng dụng. Khi có phiên bản mới, một nút màu xanh lá hiện ở đầu màn"
+                " hình chính (hoặc trong Cài đặt → Giới thiệu). Android yêu cầu bạn xác nhận, và các cài đặt của"
+                " bạn vẫn được giữ. Lần đầu, bạn cần cho phép Ralenti cài ứng dụng.",
+        updates_t="Cập nhật",
+        updates_old="Nếu bạn đang dùng bản cũ hơn 0.5, hãy cài bằng Downloader một lần cuối. Bản mới thay bản cũ"
+                    " và giữ nguyên cài đặt của bạn.",
+        lim_t="Nên biết trước khi bắt đầu",
+        lim1="Ralenti không gửi thông báo: bạn mở ứng dụng khi muốn xem highlights trong ngày.",
+        lim2="Một số kênh chỉ cho xem video trên YouTube. Khi đó video mở trong ứng dụng YouTube (hoặc SmartTube"
+             " nếu bạn có); bản web sẽ đề nghị mở ở đó.",
+        lim3="Một số highlights chỉ xem được ở vài quốc gia. Ralenti đưa những video bạn xem được lên trước.",
+        vpn_t="Vậy VPN để làm gì?",
+        vpn1="Với hầu hết các trận, bạn không cần. Nhưng một số kênh chỉ cho xem highlights ở vài quốc gia: từ"
+             " Việt Nam, video của một kênh châu Âu hay Mỹ có thể bị chặn.",
+        vpn2="Khi đó, Ralenti chuyển sang một bản khác của cùng trận nếu có. Nếu không, VPN đưa kết nối của bạn"
+             " qua một quốc gia khác, và video mở được như thể bạn đang ở đó.",
+        vpn3="Màn hình <b>VPN</b> của ứng dụng so sánh vài dịch vụ và dẫn đến trang chính thức của họ. Hiện không"
+             " liên kết nào là liên kết tiếp thị: Ralenti không nhận được gì. Nếu điều đó thay đổi, màn hình sẽ"
+             " ghi rõ ở từng dịch vụ liên quan.",
+        who_t="Ai đứng sau Ralenti",
+        who_lead="Một dự án độc lập nhỏ, miễn phí và không quảng cáo. Ralenti không đòi hỏi gì ở bạn, và toàn bộ"
+                 " mã nguồn đều công khai: bạn có thể tự kiểm chứng từng lời hứa này.",
+        who_code="Đọc mã nguồn trên GitHub",
+        who_p1_t="Độc lập",
+        who_p1="Không liên quan đến giải đấu, câu lạc bộ, đài truyền hình hay YouTube nào. Không ai trả tiền để"
+               " được hiện trước.",
+        who_p2_t="Không gì về bạn",
+        who_p2="Không tài khoản, không email, không số điện thoại. Cài đặt của bạn ở lại trên thiết bị của bạn.",
+        who_p3_t="Chỉ quốc gia của bạn",
+        who_p3="Bản web chỉ hỏi kết nối của bạn ở quốc gia nào, để biết highlights nào xem được ở đó.",
+        who_p4_t="Lấy thẳng từ YouTube",
+        who_p4="Ralenti không sao chép video nào: ứng dụng phát các video mà giải đấu và đài truyền hình đăng"
+               " trên YouTube, theo quy định của YouTube.",
+        who_ask_t="Câu hỏi, lỗi, ý tưởng?",
+        who_ask="Hãy viết cho chúng tôi trên GitHub. Câu hỏi và câu trả lời đều công khai, nên giúp được mọi người.",
+        who_ask_btn="Đặt câu hỏi",
+        source="mã nguồn",
+        fonts="Phông chữ Big Shoulders và Barlow theo giấy phép SIL Open Font License",
+        dev_atv="Android TV, Google TV",
+        dev_desk="Máy tính",
+        dev_ios="iPhone, iPad",
+        dev_phone="Điện thoại Android",
+        dev_tv="TV Samsung hoặc LG",
+        sport_basketball="Bóng rổ",
+        sport_football="Bóng đá",
+        sport_rugby="Bóng bầu dục",
+    ),
 }
 
 PAGE = Template("""<!DOCTYPE html>
@@ -836,6 +1091,9 @@ $redirect<style>
   html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5rem; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   body { margin: 0; color: #fff; font: 400 var(--text)/1.6 Barlow, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  /* Barlow and Big Shoulders have no Thai: the system's Thai font, and room for the marks above the line. */
+  html:lang(th) body { font-family: Barlow, "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", Tahoma, sans-serif; }
+  html:lang(th) :is(h1, h2, h3) { font-family: "Big Shoulders", "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", sans-serif; line-height: 1.35; }
   img { max-width: 100%; height: auto; display: block; }
   .wrap { max-width: 74rem; margin: 0 auto; padding-left: max(var(--gutter), env(safe-area-inset-left)); padding-right: max(var(--gutter), env(safe-area-inset-right)); }
   h1, h2, h3 { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: .01em; line-height: 1; margin: 0; text-wrap: balance; }
@@ -1144,6 +1402,8 @@ LANG_HINT = {
     "es": ("Leer esta página en español", "No, gracias"),
     "it": ("Leggi questa pagina in italiano", "No, grazie"),
     "pt": ("Ler esta página em português", "Não, obrigado"),
+    "th": ("อ่านหน้านี้เป็นภาษาไทย", "ไม่เป็นไร"),
+    "vi": ("Đọc trang này bằng tiếng Việt", "Không, cảm ơn"),
 }
 
 REDIRECT = Template("""<script>

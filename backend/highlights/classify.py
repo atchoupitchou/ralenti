@@ -21,16 +21,21 @@ from .teams import EUROPE, NATIONS, TEAMS
 
 
 _AR_FOLD = str.maketrans({"\u0649": "\u064a", "\u0629": "\u0647", "\u0671": "\u0627"})
-_W = "a-z0-9\u0621-\u064a"  # word characters, for whole-word matching
+_W = "a-z0-9\u0621-\u064a\u0e01-\u0e4e"  # word characters, for whole-word matching
 
 
 def normalize(text: str) -> str:
     # Turkish dotless ı has no decomposition: "Kasımpaşa" must read "kasimpasa".
-    text = unicodedata.normalize("NFKD", text.replace("ı", "i"))
-    text = "".join(c for c in text if not unicodedata.combining(c)).lower()
+    # Vietnamese đ has none either: "Đà Nẵng" must read "da nang".
+    text = unicodedata.normalize("NFKD", text.replace("ı", "i").replace("đ", "d").replace("Đ", "D"))
+    # Thai vowel signs are combining marks too, and carry the word: they stay. Its tone marks
+    # are dropped, since titles spell them loosely (ซิตี้ / ซิตี, อาร์เซน่อล / อาร์เซนอล).
+    text = "".join(c for c in text if not unicodedata.combining(c) or "\u0e31" <= c <= "\u0e4e"
+                   and not "\u0e47" <= c <= "\u0e4b").lower()
     # Arabic letters are kept (Saudi league titles); tatweel and alef/ya/ta variants folded.
     text = text.replace("\u0640", "").translate(_AR_FOLD)
-    text = re.sub(r"[^a-z0-9\u0621-\u064a]+", " ", text)
+    # Thai letters are kept too, but not ฯ and ๆ (abbreviation and repeat marks: "แมนฯ ซิตี").
+    text = re.sub(r"[^a-z0-9\u0621-\u064a\u0e01-\u0e2e\u0e30-\u0e3a\u0e40-\u0e45\u0e47-\u0e4e]+", " ", text)
     return f" {text.strip()} "
 
 
@@ -54,18 +59,21 @@ _ALIAS_RE = _phrase_re(_ALIASES)
 
 LEAGUE_KEYWORDS = {
     "nba": ["nba"],
-    "epl": ["premier league"],
-    "laliga": ["laliga", "la liga", "liga ea sports"],
-    "seriea": ["serie a"],
-    "bundesliga": ["bundesliga"],
-    "ligue1": ["ligue 1", "ligue1"],
-    "eredivisie": ["eredivisie"],
+    "epl": ["premier league", "ngoai hang anh", "พรีเมียร์ลีก", "พรีเมียร์ลีก อังกฤษ"],
+    "laliga": ["laliga", "la liga", "liga ea sports", "ลาลีกา", "ลาลีกา สเปน"],
+    "seriea": ["serie a", "เซเรีย อา", "กัลโซ เซเรีย อา"],
+    "bundesliga": ["bundesliga", "บุนเดสลีกา"],
+    "ligue1": ["ligue 1", "ligue1", "ลีกเอิง", "ลีก เอิง"],
+    "eredivisie": ["eredivisie", "เอเรดิวิซี"],
     "ligaportugal": ["liga portugal", "liga nos", "liga betclic", "i liga", "primeira liga"],
     "saudi": ["saudi pro league", "roshn saudi league", "spl", "دوري روشن", "الدوري السعودي"],
-    "superlig": ["super lig", "superlig", "trendyol super lig", "turkish super lig"],
+    "superlig": ["เตอร์กิช ซูเปอร์ลีก", "super lig", "superlig", "trendyol super lig", "turkish super lig"],
     "betclicelite": ["betclic elite", "betclicelite"],
     "euroleague": ["euroleague", "turkish airlines euroleague", "euroligue", "euroliga"],
     "top14": ["top 14", "top14"],
+    "thaileague": ["thai league", "thai league 1", "ไทยลีก", "ไทยลีก 1", "ลีกหนึ่ง", "ซิกส์ลีกหนึ่ง",
+                   "ซีไลออน ซิกส์ลีกหนึ่ง", "sealion 6 league 1"],
+    "vleague": ["v league", "v league 1", "vleague", "vleague 1", "lpbank v league", "lpbank vleague"],
     "sixnations": ["six nations", "6 nations", "guinness six nations", "tournoi des six nations",
                    "tournoi des 6 nations", "sei nazioni", "6 nazioni", "seis naciones", "6 naciones"],
     "nationschamp": ["nations championship", "world rugby nations championship", "championnat des nations",
@@ -86,16 +94,22 @@ _NOT_FOOTBALL = {k for k, sp in SPORT.items() if sp != "football"}
 CUPS = {
     "ucl": ["champions league", "uefa champions league", "ucl", "ligue des champions", "ldc",
             "liga de campeones", "liga dos campeoes", "champions league uefa", "konigsklasse",
-            "sampiyonlar ligi", "uefachampionsleague", "championsleague"],
+            "sampiyonlar ligi", "uefachampionsleague", "championsleague", "cup c1",
+            "แชมเปี้ยนส์ ลีก", "ยูฟ่า แชมเปี้ยนส์ ลีก", "ยูฟา แชมเปียนส์ลีก"],
     "uel": ["europa league", "uefa europa league", "ligue europa", "liga europa", "uel",
-            "avrupa ligi", "europaleague"],
+            "avrupa ligi", "europaleague", "cup c2", "ยูโรปา ลีก", "ยูฟ่า ยูโรปา ลีก"],
     "uecl": ["conference league", "europa conference league", "uefa conference league", "uecl",
-             "ligue conference", "liga conferencia", "konferans ligi", "conferenceleague"],
+             "ligue conference", "liga conferencia", "konferans ligi", "conferenceleague",
+             "คอนเฟอเรนซ์ ลีก"],
     # National teams, not clubs (see detect_cup_teams).
     "unl": ["nations league", "uefa nations league", "ligue des nations", "liga de naciones", "liga das nacoes",
-            "nationenliga", "uluslar ligi", "unl", "nationsleague"],
+            "nationenliga", "uluslar ligi", "unl", "nationsleague", "เนชั่นส์ ลีก"],
+    # Southeast Asia's national teams, every two years (2026: 24 July to 26 August).
+    "aseancup": ["asean cup", "asean championship", "aff cup", "aff championship", "asean hyundai cup",
+                 "asean mitsubishi electric cup", "aff suzuki cup", "aff mitsubishi electric cup",
+                 "อาเซียน คัพ", "ชิงแชมป์อาเซียน", "ฟุตบอลชิงแชมป์อาเซียน", "อาเซียน ฮุนได คัพ"],
 }
-NATIONAL_CUPS = {"unl"}
+NATIONAL_CUPS = {"unl", "aseancup"}
 _CUP_RE = {cup: _phrase_re(kws) for cup, kws in CUPS.items()}
 # Rejected in league games, fine in cup games: the cups' names and their rounds.
 _CUP_TERMS = [kw for kws in CUPS.values() for kw in kws] + [
@@ -155,6 +169,11 @@ _REJECTS = [
     # clubs' own channels: youth league and other camera angles of the same game
     "premier league 2", "pl2", "pitchside", "alt angle", "all the angles", "tunnel cam", "uncut",
     "inside training", "training", "through the years", "archive", "more",
+    # Thai and Vietnamese: lower divisions, cups, other sports, talk
+    "ไทยลีก 2", "ไทยลีก 3", "บุนเดสลีกา 2", "ลาลีกา 2", "เซเรีย บี", "แชมเปี้ยนชิพ", "ลีกสอง", "ลีกสาม", "ไฟว์ ลีกสอง", "ดอลฟินลีกสาม", "ดอลฟิน ลีกสาม",
+    "เอฟเอ คัพ", "ลีกคัพ", "หญิง", "ฟุตซอล", "ฟุตบอลชายหาด", "มวยไทย", "แบดมินตัน", "วอลเลย์บอล",
+    "v league 2", "hang nhat", "cup quoc gia", "sieu cup", "bong da nu", "focus cam", "ban tin",
+    "tong hop", "nhan dinh", "hop bao",
     # league channels: monthly and matchday picks
     "top buts", "top arrets", "top skills", "zapping",
 ]
@@ -174,6 +193,7 @@ _HIGHLIGHT_RE = _phrase_re([
     "melhores momentos", "resumo", "compacto", "golos", "gols", "jogo completo",
     "mac ozeti", "ozet", "genis ozet", "goller", "samenvatting", "doelpunten",
     "ملخص", "اهداف", "ملخص مباراه",
+    "ไฮไลท์", "ไฮไลต์", "ไฮไลท์ฟุตบอล", "ไฮไลต์ฟุตบอล", "tom tat",
 ])
 
 # Checked on the description's first line, for official channels only (see classify).
@@ -218,7 +238,7 @@ def season_start(now: datetime) -> int:
     return now.year if now.month >= 7 else now.year - 1
 
 
-_JOINER_RE = re.compile(r"^ *(?:vs|v|at|contre|gegen|x|y|e|et|tegen|ve|و|ضد|\d{1,3} \d{1,3})? *$")
+_JOINER_RE = re.compile(r"^ *(?:vs|v|at|contre|gegen|x|y|e|et|tegen|ve|و|ضد|พบ|\d{1,3} \d{1,3})? *$")
 
 
 def _team_hits(norm: str) -> list[re.Match]:
@@ -331,7 +351,7 @@ def classify(title: str, source: Source, *, duration: int | None = None,
         return None
     # The first line of the description often names the competition.
     first_line = normalize(description.strip().split("\n", 1)[0]) if description else " "
-    if reject.search(first_line):
+    if source.check_description and reject.search(first_line):
         return None
     # A league's own channel may title its highlights like a headline ("Höjbjerg FAIT CHAVIRER
     # l'OM ... | 13ème journée"): then its description says so and names the fixture.

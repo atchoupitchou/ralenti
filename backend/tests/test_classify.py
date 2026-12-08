@@ -291,3 +291,46 @@ def test_club_channel_rejects(title, src):
 ])
 def test_club_channel_extras_rejected(title, src):
     assert c(title, src, duration=600) is None
+
+
+@pytest.mark.parametrize("title,src,league,teams", [
+    ("[Highlights] Premier League 2026/27 : สเปอร์ส vs อาร์เซน่อล (6-12-69)", "monomax", "epl", ("TOT", "ARS")),
+    ("[Highlights] Premier League 2026/27 : แมนเชสเตอร์ ซิตี้ vs ฟูแล่ม (21-11-69)", "monomax", "epl", ("MCI", "FUL")),
+    ("ไฮไลท์ฟุตบอล กัลโซ เซเรีย อา 26/27 สัปดาห์ที่ 14 : มิลาน พบ ปาร์มา", "truevisions", "seriea", ("MIL", "PAR")),
+    ("ไฮไลท์ฟุตบอล ลาลีกา 2026/27 สัปดาห์ 14 : เอลเช พบ แอต. มาดริด", "truevisions", "laliga", ("ELC", "ATM")),
+    ("ไฮไลท์ฟุตบอล ยูฟ่า แชมเปี้ยนส์ ลีก 26/27 รอบลีกเฟส นัด 5 : ลีลล์ พบ บาเยิร์น", "truevisions", "ucl",
+     ("ligue1:LOSC", "bundesliga:FCB")),
+    ("[ไฮไลต์] บาเยิร์น มิวนิค พบ พาเดอร์บอร์น 07 | บุนเดสลีกา", "aisplay", "bundesliga", ("FCB", "SCP")),
+    ("ไฮไลต์ บุรีรัมย์ ยูไนเต็ด พบ การท่าเรือ เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 6-12-2569",
+     "thaileague", "thaileague", ("BUR", "POR")),
+    ("[ไฮไลต์] ลำพูน วอริเออร์ พบ ชลบุรี เอฟซี | ไทยลีก 1", "aisplay", "thaileague", ("LAM", "CHO")),
+    ("HIGHLIGHTS: EVERTON - FULHAM | 90 PHÚT ĐẦY KỊCH TÍNH, ĐÁNH RƠI 3 ĐIỂM", "fptbongda", "epl", ("EVE", "FUL")),
+    ("HIGHLIGHTS: SHB ĐÀ NẴNG - THỂ CÔNG-VIETTEL | HIỆP 2 SÔI NỔI", "fptbongdaviet", "vleague", ("DNA", "TCV")),
+    ("[HIGHLIGHTS] CÔNG AN TP. HCM VS HOÀNG ANH GIA LAI | NGƯỢC DÒNG KHÓ TIN | LPBANK VLEAGUE 1- 2026/2027",
+     "vleague", "vleague", ("CAS", "HAG")),
+    ("HIGHLIGHTS: CÔNG AN HÀ NỘI - HÀ NỘI | DERBY THỦ ĐÔ", "fptbongdaviet", "vleague", ("CAH", "HAN")),
+    ("HIGHLIGHTS: VIỆT NAM - THÁI LAN | CHUNG KẾT ASEAN HYUNDAI CUP 2026", "fptbongdaviet", "aseancup",
+     ("nations:VIE", "nations:THA")),
+    ("ไฮไลท์ฟุตบอล อาเซียน คัพ 2026 : ไทย พบ มาเลเซีย", "truevisions", "aseancup", ("nations:THA", "nations:MAS")),
+])
+def test_southeast_asia(title, src, league, teams):
+    r = classify(title, S[src], duration=400, published=datetime(2026, 12, 6, tzinfo=timezone.utc))
+    assert r and (r.league, r.teams) == (league, teams), r
+
+
+@pytest.mark.parametrize("title,src", [
+    ("ไฮไลต์ พีที สตูล เอฟซี พบ พัทยา ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 6-12-2569", "thaileague"),
+    ("[ไฮไลต์] ชาลเก้ 04 พบ แฮร์ธา เบอร์ลิน | บุนเดสลีกา 2", "aisplay"),
+    ("HIGHLIGHTS: U17 TÂY BAN NHA - U17 PHÁP | KỊCH BẢN KHÔNG NGỜ", "fptbongda"),
+    ("ไฮไลท์มวยไทย มวยไทยพันธมิตร: สิงห์ดอย พุ่มพันธ์ม่วง พบ ดาร์กี้ เฮียตี๋โคราช", "truevisions"),
+    ("[Highlights] EFL Championship 2026/27 : Sheffield United vs West Ham United (05-12-69)", "monomax"),
+    ("TRANH CÃI CHECK VAR, NIỀM VUI ĐẾN VỚI ĐỘI CHỦ SÂN EMIRATES | FOCUS CAM", "fptbongda"),
+])
+def test_southeast_asia_rejects(title, src):
+    assert classify(title, S[src], duration=400, published=datetime(2026, 12, 6, tzinfo=timezone.utc)) is None
+
+
+def test_thai_and_vietnamese_normalize():
+    assert normalize("แมนฯ ซิตี้") == normalize("แมน ซิตี")
+    assert normalize("THANH HOÁ") == normalize("Thanh Hóa") == " thanh hoa "
+    assert normalize("Đà Nẵng") == " da nang "

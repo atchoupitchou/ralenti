@@ -82,7 +82,7 @@ val CUPS = listOf("ucl", "uel", "uecl", "unl")
 
 /** The TV's language when the feed has channels in it, else English. */
 fun deviceLanguage(): String = java.util.Locale.getDefault().language
-    .takeIf { it in setOf("en", "fr", "es", "de", "it", "pt", "nl", "tr", "ar") } ?: "en"
+    .takeIf { it in setOf("en", "fr", "es", "de", "it", "pt", "nl", "tr", "ar", "th", "vi") } ?: "en"
 
 /**
  * Moves [key] one place left ([dir] = -1) or right (+1) among the leagues the user can see
@@ -104,5 +104,7 @@ fun defaultLeagues(lang: String): List<String> = when (lang) {
     "es" -> listOf("laliga", "ucl")
     "it" -> listOf("seriea", "ucl")
     "pt" -> listOf("ligaportugal", "ucl")
+    "th" -> listOf("thaileague", "epl", "ucl")
+    "vi" -> listOf("vleague", "epl", "ucl")
     else -> listOf("epl", "ucl")
 }

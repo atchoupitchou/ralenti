@@ -8,9 +8,10 @@ outside their country. Ralenti gathers every version of each game into one place
 the one that suits you (your language, your length, available where you are) and plays
 it. No account, no algorithm: you pick your leagues, then press OK.
 
-It covers 19 competitions (NBA, the big European football leagues and cups, Top 14,
-EuroLeague…) from about 55 channels of leagues, clubs and broadcasters, in 9 languages. The apps speak English,
-French, Spanish, German, Italian and Portuguese.
+It covers 22 competitions (NBA, the big European football leagues and cups, Top 14,
+EuroLeague, Thai League, V.League, ASEAN Cup…) from about 60 channels of leagues, clubs and broadcasters,
+in 11 languages. The apps speak English, French, Spanish, German, Italian and Portuguese; the site also
+Thai and Vietnamese.
 
 ## How it works
 
@@ -49,7 +50,7 @@ YouTube channels ──► crawler ──► feed.json ──► apps (Android T
 | `backend/` | The crawler (Python, no dependencies): channels, classifier, `feed.json`, match data |
 | `tv/` | The Android app, one APK for TV (D-pad) and phone (touch) — Kotlin, Compose |
 | `web/` | The web version at ralenti.app/tv, for TVs without Android, iPhone, iPad and computers |
-| `docs/site/` | Builds the site: install pages in six languages and the match pages |
+| `docs/site/` | Builds the site: install pages in eight languages and the match pages |
 | `.github/workflows/` | The publishing job: crawl, build, publish to ralenti.app |
 | `cloudflare/` | Small helpers: APK downloads (dl.ralenti.app), the 15-minute trigger, country lookup for the web |
 

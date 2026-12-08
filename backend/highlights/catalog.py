@@ -23,6 +23,8 @@ LEAGUES = [
     {"key": "ligaportugal", "name": "Liga Portugal", "sport": "football", "color": "#0A2240"},
     {"key": "saudi", "name": "Saudi Pro League", "sport": "football", "color": "#00843D"},
     {"key": "superlig", "name": "Süper Lig", "sport": "football", "color": "#E30A17"},
+    {"key": "thaileague", "name": "Thai League 1", "sport": "football", "color": "#1C2F6B"},
+    {"key": "vleague", "name": "V.League 1", "sport": "football", "color": "#C8102E"},
     # Basketball in Europe: only counted when the title names the league (classify.KEYWORD_ONLY).
     {"key": "betclicelite", "name": "Betclic Élite", "sport": "basketball", "color": "#1A2A5E"},
     {"key": "euroleague", "name": "EuroLeague", "sport": "basketball", "color": "#F05A22"},
@@ -31,6 +33,7 @@ LEAGUES = [
     {"key": "uel", "name": "Europa League", "sport": "football", "color": "#F26B1D"},
     {"key": "uecl", "name": "Conference League", "sport": "football", "color": "#16A34A"},
     {"key": "unl", "name": "Nations League", "sport": "football", "color": "#1E3A8A"},
+    {"key": "aseancup", "name": "ASEAN Cup", "sport": "football", "color": "#0B6E4F"},
     # Rugby union: only counted when the title names the competition, or on its own channel.
     {"key": "top14", "name": "Top 14", "sport": "rugby", "color": "#0B3D91"},
     {"key": "sixnations", "name": "Six Nations", "sport": "rugby", "color": "#0E4C92"},
@@ -48,6 +51,9 @@ class Source:
     country: str
     leagues: tuple = field(default_factory=tuple)
     official: bool = False  # league's own channel
+    # The description's first line is checked for other competitions, unless it is an ad
+    # for whatever the channel streams this week (FPT: "XEM TRỌN VẸN U17 WORLD CUP...").
+    check_description: bool = True
 
 
 SOURCES = [
@@ -127,15 +133,32 @@ SOURCES = [
     Source("ssport", "S Sport", "UCpdSUUHlxMjO0c5824FGcsA", "tr", "TR", ("laliga", "nba")),
     # --- Arabic ----------------------------------------------------------
     Source("thmanyah", "Thmanyah Sports", "UCj-2hfXdYPPNcLqcBeW3y8g", "ar", "SA", ("saudi",)),
+    # --- Thai: most videos play in Thailand only (Monomax also in Cambodia, Laos, Myanmar) ----
+    Source("monomax", "Monomax Sports", "UCRmaC25gopUxw-EOKbNm5Gg", "th", "TH", ("epl", "ligue1", "eredivisie")),
+    Source("truevisions", "TrueVisions", "UCLFem49cKUGGzpZSUu9RhxQ", "th", "TH", ("seriea", "laliga")),
+    Source("aisplay", "AIS PLAY", "UCdPDNbKJEjDZMDABQlZnedg", "th", "TH", ("thaileague", "bundesliga")),
+    Source("thaileague", "Thai League", "UCHTEwXoFZY8BZTGskr53zSQ", "th", "TH", ("thaileague",), True),
+    # --- Vietnamese: FPT Play's channels, Vietnam only for the European games ------------
+    Source("fptbongda", "FPT Bóng Đá", "UC4LvrpNXujjbGOS4RDvr41g", "vi", "VN", ("epl",), check_description=False),
+    Source("fptbongdaviet", "FPT Bóng Đá Việt", "UCljFFNaQoJWeP91Bz4m_3bw", "vi", "VN", ("vleague",), check_description=False),
+    Source("vleague", "V.League", "UC8YdpweymfuTSjIeFrIg3_A", "vi", "VN", ("vleague",), True),
 ]
 
 SOURCES_BY_KEY = {s.key: s for s in SOURCES}
 LANGUAGES = {"en": "English", "fr": "Français", "es": "Español", "de": "Deutsch", "it": "Italiano",
-             "pt": "Português", "nl": "Nederlands", "tr": "Türkçe", "ar": "العربية"}
+             "pt": "Português", "nl": "Nederlands", "tr": "Türkçe", "ar": "العربية",
+             "th": "ไทย", "vi": "Tiếng Việt"}
 
 
 # Short names for the TV screen, where the flag and language are shown separately.
 SHORT_NAMES = {
+    "monomax": "Monomax",
+    "truevisions": "TrueVisions",
+    "aisplay": "AIS PLAY",
+    "thaileague": "Thai League",
+    "fptbongda": "FPT Bóng Đá",
+    "fptbongdaviet": "FPT Bóng Đá Việt",
+    "vleague": "V.League",
     "nba": "NBA",
     "pl": "Premier League",
     "skyfootball": "Sky Sports",

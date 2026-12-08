@@ -13,6 +13,8 @@
 <link rel="alternate" hreflang="es" href="https://ralenti.app/es/">
 <link rel="alternate" hreflang="it" href="https://ralenti.app/it/">
 <link rel="alternate" hreflang="pt" href="https://ralenti.app/pt/">
+<link rel="alternate" hreflang="th" href="https://ralenti.app/th/">
+<link rel="alternate" hreflang="vi" href="https://ralenti.app/vi/">
 <link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <script>
@@ -49,6 +51,9 @@
   html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5rem; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   body { margin: 0; color: #fff; font: 400 var(--text)/1.6 Barlow, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  /* Barlow and Big Shoulders have no Thai: the system's Thai font, and room for the marks above the line. */
+  html:lang(th) body { font-family: Barlow, "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", Tahoma, sans-serif; }
+  html:lang(th) :is(h1, h2, h3) { font-family: "Big Shoulders", "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", sans-serif; line-height: 1.35; }
   img { max-width: 100%; height: auto; display: block; }
   .wrap { max-width: 74rem; margin: 0 auto; padding-left: max(var(--gutter), env(safe-area-inset-left)); padding-right: max(var(--gutter), env(safe-area-inset-right)); }
   h1, h2, h3 { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: .01em; line-height: 1; margin: 0; text-wrap: balance; }
@@ -195,7 +200,7 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./"><img src="../assets/logo.svg" alt="" width="96" height="32"><span>Ralenti</span></a>
-    <nav class="langs" aria-label="Idioma"><a href="../" hreflang="fr" lang="fr">FR</a><a href="../en/" hreflang="en" lang="en">EN</a><a href="../de/" hreflang="de" lang="de">DE</a><a href="../es/" hreflang="es" lang="es" aria-current="page">ES</a><a href="../it/" hreflang="it" lang="it">IT</a><a href="../pt/" hreflang="pt" lang="pt">PT</a></nav>
+    <nav class="langs" aria-label="Idioma"><a href="../" hreflang="fr" lang="fr">FR</a><a href="../en/" hreflang="en" lang="en">EN</a><a href="../de/" hreflang="de" lang="de">DE</a><a href="../es/" hreflang="es" lang="es" aria-current="page">ES</a><a href="../it/" hreflang="it" lang="it">IT</a><a href="../pt/" hreflang="pt" lang="pt">PT</a><a href="../th/" hreflang="th" lang="th">TH</a><a href="../vi/" hreflang="vi" lang="vi">VI</a></nav>
   </div>
 </header>
 
@@ -247,7 +252,7 @@
   <section id="competitions">
     <h2>Las competiciones</h2>
     <p class="measure muted">Fútbol, baloncesto y rugby, por ahora. Eliges las tuyas la primera vez que abres la app.</p>
-    <div class="sports"><div class="sport"><h3>Fútbol</h3><ul><li>Premier League</li><li>LaLiga</li><li>Serie A</li><li>Bundesliga</li><li>Ligue 1</li><li>Eredivisie</li><li>Liga Portugal</li><li>Saudi Pro League</li><li>Süper Lig</li><li>Champions League</li><li>Europa League</li><li>Conference League</li><li>Nations League</li></ul></div><div class="sport"><h3>Baloncesto</h3><ul><li>NBA</li><li>Betclic Élite</li><li>EuroLeague</li></ul></div><div class="sport"><h3>Rugby</h3><ul><li>Top 14</li><li>Six Nations</li><li>Nations Championship</li></ul></div></div>
+    <div class="sports"><div class="sport"><h3>Fútbol</h3><ul><li>Premier League</li><li>LaLiga</li><li>Serie A</li><li>Bundesliga</li><li>Ligue 1</li><li>Eredivisie</li><li>Liga Portugal</li><li>Saudi Pro League</li><li>Süper Lig</li><li>Thai League 1</li><li>V.League 1</li><li>Champions League</li><li>Europa League</li><li>Conference League</li><li>Nations League</li><li>ASEAN Cup</li></ul></div><div class="sport"><h3>Baloncesto</h3><ul><li>NBA</li><li>Betclic Élite</li><li>EuroLeague</li></ul></div><div class="sport"><h3>Rugby</h3><ul><li>Top 14</li><li>Six Nations</li><li>Nations Championship</li></ul></div></div>
   </section>
 
   <section class="split">

@@ -96,12 +96,15 @@ private val DEFAULT_LEAGUES = listOf(
     League("ligaportugal", "Liga Portugal", "football", "#0A2240"),
     League("saudi", "Saudi Pro League", "football", "#00843D"),
     League("superlig", "Süper Lig", "football", "#E30A17"),
+    League("thaileague", "Thai League 1", "football", "#1C2F6B"),
+    League("vleague", "V.League 1", "football", "#C8102E"),
     League("betclicelite", "Betclic Élite", "basketball", "#1A2A5E"),
     League("euroleague", "EuroLeague", "basketball", "#F05A22"),
     League("ucl", "Champions League", "football", "#0A1F5C"),
     League("uel", "Europa League", "football", "#F26B1D"),
     League("uecl", "Conference League", "football", "#16A34A"),
     League("unl", "Nations League", "football", "#1E3A8A"),
+    League("aseancup", "ASEAN Cup", "football", "#0B6E4F"),
     League("top14", "Top 14", "rugby", "#0B3D91"),
     League("sixnations", "Six Nations", "rugby", "#0E4C92"),
     League("nationschamp", "Nations Championship", "rugby", "#7A1E3A"),
@@ -109,9 +112,10 @@ private val DEFAULT_LEAGUES = listOf(
 private val DEFAULT_LANGUAGES = listOf(
     "en" to "English", "fr" to "Français", "es" to "Español", "de" to "Deutsch", "it" to "Italiano",
     "pt" to "Português", "nl" to "Nederlands", "tr" to "Türkçe", "ar" to "العربية",
+    "th" to "ไทย", "vi" to "Tiếng Việt",
 )
 val LANG_FLAGS = mapOf("en" to "GB", "fr" to "FR", "es" to "ES", "de" to "DE", "it" to "IT",
-    "pt" to "PT", "nl" to "NL", "tr" to "TR", "ar" to "SA")
+    "pt" to "PT", "nl" to "NL", "tr" to "TR", "ar" to "SA", "th" to "TH", "vi" to "VN")
 
 private class FormatChoice(val key: String, val length: Int, val what: Int, val bar: Float)
 

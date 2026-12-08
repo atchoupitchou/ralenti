@@ -281,6 +281,7 @@ internal fun leagueCode(lg: League) = when (lg.key) {
     "betclicelite" -> "BE"; "euroleague" -> "EL"
     "top14" -> "T14"; "sixnations" -> "6N"; "nationschamp" -> "NC"
     "ucl" -> "UCL"; "uel" -> "UEL"; "uecl" -> "ECL"; "unl" -> "UNL"
+    "thaileague" -> "T1"; "vleague" -> "VL"; "aseancup" -> "AFF"
     else -> lg.name.take(3).uppercase()
 }
 

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ralenti ไฮไลท์ทุกแมตช์ที่คุณติดตาม รวมไว้ในที่เดียว</title>
+<meta name="description" content="Ralenti รวบรวมไฮไลท์ที่ลีกและผู้ถ่ายทอดสดลงไว้บน YouTube ดูได้บน Android TV, มือถือ, ทีวี Samsung หรือ LG, iPhone และคอมพิวเตอร์ ฟรี ไม่มีโฆษณา ไม่ต้องสมัครบัญชี">
+<meta name="theme-color" content="#0A1610">
+<link rel="canonical" href="https://ralenti.app/th/">
+<link rel="alternate" hreflang="fr" href="https://ralenti.app/">
+<link rel="alternate" hreflang="en" href="https://ralenti.app/en/">
+<link rel="alternate" hreflang="de" href="https://ralenti.app/de/">
+<link rel="alternate" hreflang="es" href="https://ralenti.app/es/">
+<link rel="alternate" hreflang="it" href="https://ralenti.app/it/">
+<link rel="alternate" hreflang="pt" href="https://ralenti.app/pt/">
+<link rel="alternate" hreflang="th" href="https://ralenti.app/th/">
+<link rel="alternate" hreflang="vi" href="https://ralenti.app/vi/">
+<link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<script>
+  // Which device the visitor is on, so the page leads with its own way in. A choice made on the page wins.
+  (function () {
+    var d, u = navigator.userAgent;
+    try { d = localStorage.getItem("device"); } catch (e) {}
+    if (!/^(atv|tv|ios|phone|desk)$/.test(d || "")) {
+      if (/Tizen|Web0S|webOS|SMART-TV|SmartTV|NetCast/i.test(u)) d = "tv";
+      else if (/iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) d = "ios";
+      else if (/Android/.test(u)) d = /\bTV\b|AFT|BRAVIA|GoogleTV|Chromecast|SHIELD|MiBOX|SmartTV|Android TV/i.test(u) ? "atv" : "phone";
+      else d = "desk";
+    }
+    document.documentElement.setAttribute("data-device", d);
+    if (/AFT[A-Z0-9]|Amazon Fire TV|FireTV/.test(u)) document.documentElement.setAttribute("data-fire", "");
+  })();
+</script>
+<style>
+  @font-face { font-family: "Big Shoulders"; src: url(../assets/big_shoulders_extrabold.ttf) format("truetype"); font-weight: 800; font-display: swap; }
+  @font-face { font-family: "Barlow"; src: url(../assets/barlow_regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Barlow"; src: url(../assets/barlow_semibold.ttf) format("truetype"); font-weight: 600; font-display: swap; }
+  :root {
+    color-scheme: dark;
+    --bg: #0A1610; --panel: #15221B; --panel2: #1C2C23; --line: #26362D; --muted: #A7B3AC; --accent: #B6F000; --on-accent: #0A1610;
+    /* Fluid sizes: one scale from a 320 px phone to a 1440 px screen, no jumps between breakpoints. */
+    --gutter: clamp(1.1rem, .6rem + 2.5vw, 2.5rem);
+    --space: clamp(2.8rem, 1.8rem + 5vw, 5.5rem);
+    --radius: clamp(12px, .5rem + .6vw, 18px);
+    --text: clamp(1rem, .94rem + .3vw, 1.125rem);
+    --h1: clamp(2.6rem, 1.4rem + 5.4vw, 5rem);
+    --h2: clamp(1.8rem, 1.3rem + 2.2vw, 2.7rem);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5rem; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { margin: 0; color: #fff; font: 400 var(--text)/1.6 Barlow, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  /* Barlow and Big Shoulders have no Thai: the system's Thai font, and room for the marks above the line. */
+  html:lang(th) body { font-family: Barlow, "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", Tahoma, sans-serif; }
+  html:lang(th) :is(h1, h2, h3) { font-family: "Big Shoulders", "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", sans-serif; line-height: 1.35; }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: 74rem; margin: 0 auto; padding-left: max(var(--gutter), env(safe-area-inset-left)); padding-right: max(var(--gutter), env(safe-area-inset-right)); }
+  h1, h2, h3 { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: .01em; line-height: 1; margin: 0; text-wrap: balance; }
+  h2 { font-size: var(--h2); margin: 0 0 1.2rem; }
+  h3 { font-size: 1.35rem; margin-bottom: .4rem; }
+  p { margin: 0 0 1rem; }
+  p, li { text-wrap: pretty; }
+  .measure { max-width: 46rem; }
+  a { color: var(--accent); text-underline-offset: .18em; }
+  .muted { color: var(--muted); }
+  code { background: var(--panel); border: 1px solid var(--line); padding: .05rem .4rem; border-radius: 6px; font-size: .9em; overflow-wrap: anywhere; }
+  :focus { outline: none; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+  /* Header: stays on top, translucent where the browser can blur behind it. */
+  .top { position: sticky; top: 0; z-index: 10; background: rgba(10, 22, 16, .94); border-bottom: 1px solid transparent; padding-top: env(safe-area-inset-top); }
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .top { background: rgba(10, 22, 16, .72); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
+  }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: .6rem 1rem; flex-wrap: wrap; min-height: 4.2rem; padding-top: .55rem; padding-bottom: .55rem; }
+  .brand { display: flex; align-items: center; gap: .7rem; color: #fff; text-decoration: none; }
+  .brand img { height: clamp(1.8rem, 1.4rem + 1.2vw, 2.4rem); width: auto; }
+  .brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); text-transform: uppercase; line-height: 1; }
+  nav.langs { display: flex; gap: .15rem; }
+  nav.langs a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: .9rem; padding: .35rem .55rem; border-radius: 999px; min-width: 2.4rem; text-align: center; }
+  nav.langs a[aria-current] { color: var(--on-accent); background: var(--accent); }
+
+  /* Buttons: at least 44 px high, side by side when they fit. */
+  .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.6rem; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3.2rem; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 1.1rem; padding: .7rem 1.5rem; border-radius: 999px; text-decoration: none; transition: background-color .15s, transform .15s; }
+  .btn.ghost { background: var(--panel); color: #fff; border: 1px solid var(--line); }
+  .btn:active { transform: scale(.98); }
+  @media (hover: hover) {
+    nav.langs a:not([aria-current]):hover { color: #fff; background: var(--panel); }
+    .btn:hover { background: #fff; color: var(--on-accent); }
+  }
+  @media (max-width: 30rem) { .actions .btn { flex: 1 1 100%; } }
+
+  .shot { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); display: block; box-shadow: 0 30px 80px rgba(0,0,0,.45); background: var(--panel); }
+
+  /* Two columns from tablets in landscape up; one below. */
+  .split { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 1rem + 3vw, 3.5rem); align-items: center; }
+  @media (min-width: 60rem) {
+    .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+    .split.flip > :first-child { order: 2; }
+  }
+  .hero { padding: clamp(2rem, 1rem + 4vw, 4.5rem) 0 var(--space); }
+  .hero h1 { font-size: var(--h1); }
+  /* Side by side with the screenshot, a smaller title keeps the text column about as tall as the picture. */
+  @media (min-width: 60rem) { .hero h1 { font-size: clamp(3rem, 1rem + 3.6vw, 3.6rem); } } /* capped: the column stops growing at 69rem */
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero .lead { font-size: clamp(1.08rem, 1rem + .4vw, 1.25rem); color: var(--muted); margin-top: 1.2rem; max-width: 32rem; }
+
+  section { padding: var(--space) 0; border-top: 1px solid var(--line); }
+  /* Grids that pick their own number of columns from the room they have. */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); }
+  .card { background: var(--panel); border-radius: var(--radius); padding: 1.4rem 1.4rem .6rem; }
+  .card p { color: var(--muted); font-size: 1rem; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin-top: 2rem; }
+  figure { margin: 0; }
+  figcaption { color: var(--muted); font-size: .95rem; margin-top: .6rem; }
+  .split > div > p { color: var(--muted); max-width: 32rem; }
+  .phones { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.7rem, .4rem + 1vw, 1.2rem); max-width: 34rem; margin: 0 auto; width: 100%; }
+  .phones .shot { border-radius: calc(var(--radius) + 8px); }
+  .web .shot { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+
+  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; max-width: 46rem; }
+  ol.steps li { counter-increment: s; position: relative; padding: 0 0 1.1rem 3.2rem; min-height: 2.6rem; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: -.1rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 800 1.15rem/2.1rem "Big Shoulders", Impact, sans-serif; text-align: center; }
+  ul.plain { padding-left: 1.2rem; max-width: 46rem; } ul.plain li { margin: .45rem 0; }
+  .twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 0 clamp(2rem, 1rem + 3vw, 4rem); }
+  footer { border-top: 1px solid var(--line); padding: 2rem 0 calc(3rem + env(safe-area-inset-bottom)); color: var(--muted); font-size: .9rem; }
+
+  h4 { font-size: 1.05rem; margin: 1.6rem 0 .5rem; }
+
+  /* The way in for the visitor's device. Without script, the Android TV one and every set of steps show. */
+  .get .actions { margin-top: 1.6rem; }
+  .get .note { color: var(--muted); font-size: .98rem; margin: .8rem 0 0; max-width: 32rem; }
+  .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
+  .get .meta .version:not(:empty)::after { content: " · "; }
+  .fi { display: none; }
+  html[data-fire] .fi { display: inline; }
+  html[data-fire] .nf { display: none; }
+  html[data-device="tv"] .meta .version, html[data-device="ios"] .meta .version, html[data-device="desk"] .meta .version { display: none; }
+  .more { margin-top: 1.1rem; }
+  .more summary { cursor: pointer; color: var(--muted); font-size: .92rem; display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; list-style: none; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::after { content: ""; width: .45rem; height: .45rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.15rem) rotate(45deg); transition: transform .15s; }
+  .more[open] summary::after { transform: translateY(.1rem) rotate(-135deg); }
+  .more .devices { margin-top: .3rem; }
+  .hv { display: none; }
+  html:not([data-device]) .hv.atv { display: block; }
+  .devices { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: 1.4rem; font-size: .92rem; }
+  .devices a { color: #fff; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: .4rem .8rem; min-height: 2.2rem; display: inline-flex; align-items: center; }
+  .devices.tabs { margin: 1.2rem 0 2rem; font-size: 1rem; }
+  .devices.tabs a { padding: .55rem 1rem; min-height: 2.75rem; }
+  .panel h3 { margin-bottom: 1rem; }
+  html:not([data-device]) .panel { margin-bottom: 2rem; }
+  html[data-device] .panel h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (hover: hover) { .devices a:hover { background: var(--panel); } .more summary:hover { color: #fff; } }
+  html[data-device="atv"] .hv.atv { display: block; }
+  html[data-device="atv"] .panel:not(.atv) { display: none; }
+  html[data-device="atv"] .devices a[data-dev="atv"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  html[data-device="tv"] .hv.tv { display: block; }
+  html[data-device="tv"] .panel:not(.tv) { display: none; }
+  html[data-device="tv"] .devices a[data-dev="tv"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  html[data-device="ios"] .hv.ios { display: block; }
+  html[data-device="ios"] .panel:not(.ios) { display: none; }
+  html[data-device="ios"] .devices a[data-dev="ios"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  html[data-device="phone"] .hv.phone { display: block; }
+  html[data-device="phone"] .panel:not(.phone) { display: none; }
+  html[data-device="phone"] .devices a[data-dev="phone"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  html[data-device="desk"] .hv.desk { display: block; }
+  html[data-device="desk"] .panel:not(.desk) { display: none; }
+  html[data-device="desk"] .devices a[data-dev="desk"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+
+  /* On the root, for a browser in another language: a bar offering its own page. */
+  .lang-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem 1.2rem; background: var(--panel2); border-bottom: 1px solid var(--line); padding: .55rem var(--gutter); padding-top: calc(.55rem + env(safe-area-inset-top)); font-size: .95rem; }
+  .lang-hint a { font-weight: 600; }
+  .lang-hint button { background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; padding: .3rem .4rem; min-height: 2.2rem; }
+
+  /* Every competition, by sport. */
+  .sports { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin-top: 1.6rem; }
+  .sport { background: var(--panel); border-radius: var(--radius); padding: 1.3rem 1.4rem; }
+  .sport ul { list-style: none; padding: 0; margin: .6rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sport li { background: var(--panel2); border-radius: 999px; padding: .25rem .75rem; font-size: .95rem; }
+  .about { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.6rem, 1rem + 2vw, 3rem); align-items: start; }
+  @media (min-width: 60rem) { .about { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); } }
+  .about-head h2 { margin-bottom: .8rem; }
+  .about-head .lead { color: var(--muted); font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); margin: 0 0 1.4rem; max-width: 30rem; }
+  .promises { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.6rem 2rem; }
+  .promises li { display: flex; gap: 1rem; align-items: flex-start; }
+  .promises .ico { flex: none; width: 2.6rem; height: 2.6rem; padding: .6rem; border-radius: 50%; background: var(--panel); fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .promises b { display: block; font-size: 1.08rem; margin: .15rem 0 .3rem; }
+  .promises p { color: var(--muted); margin: 0; font-size: .98rem; }
+  .ask { margin-top: clamp(2rem, 1.4rem + 2vw, 3rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; background: var(--panel); border-radius: var(--radius); padding: 1.3rem 1.5rem; border-left: 3px solid var(--accent); }
+  .ask p { margin: 0; color: var(--muted); max-width: 40rem; }
+  .ask b { color: #fff; display: block; font-size: 1.1rem; margin-bottom: .2rem; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="../assets/logo.svg" alt="" width="96" height="32"><span>Ralenti</span></a>
+    <nav class="langs" aria-label="ภาษา"><a href="../" hreflang="fr" lang="fr">FR</a><a href="../en/" hreflang="en" lang="en">EN</a><a href="../de/" hreflang="de" lang="de">DE</a><a href="../es/" hreflang="es" lang="es">ES</a><a href="../it/" hreflang="it" lang="it">IT</a><a href="../pt/" hreflang="pt" lang="pt">PT</a><a href="../th/" hreflang="th" lang="th" aria-current="page">TH</a><a href="../vi/" hreflang="vi" lang="vi">VI</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero split">
+    <div>
+      <h1>ไฮไลท์ทุกแมตช์ของคุณ <em>รวมไว้ในที่เดียว</em></h1>
+      <p class="lead">ไม่ต้องไล่หาทีละช่องอีกต่อไป Ralenti รวบรวมไฮไลท์ที่ลีกและผู้ถ่ายทอดสดลงไว้บน YouTube สำหรับรายการที่คุณติดตาม ฟรี ไม่มีโฆษณา ไม่ต้องสมัครบัญชี</p>
+      <div class="get">
+        <div class="hv atv">
+          <div class="actions"><a class="btn" href="../ralenti.apk">ดาวน์โหลดแอป</a><a class="btn ghost" href="#installer">วิธีติดตั้ง</a></div>
+          <p class="note">สำหรับ Android TV และ Google TV ติดตั้งจากทีวีได้ในไม่กี่นาที</p>
+        </div>
+        <div class="hv phone">
+          <div class="actions"><a class="btn" href="../ralenti.apk">ดาวน์โหลดแอป</a><a class="btn ghost" href="#installer">วิธีติดตั้ง</a></div>
+          <p class="note">สำหรับมือถือ Android ติดตั้งเสร็จในหนึ่งนาที</p>
+        </div>
+        <div class="hv tv">
+          <div class="actions"><a class="btn" href="../tv/">เปิด Ralenti</a></div>
+          <p class="note">ไม่ต้องติดตั้งอะไร Ralenti เปิดในเบราว์เซอร์ของทีวีได้เลย บุ๊กมาร์กไว้เพื่อกลับมาเปิดอีกครั้ง</p>
+        </div>
+        <div class="hv ios">
+          <div class="actions"><a class="btn" href="../tv/">เปิด Ralenti</a></div>
+          <p class="note">ไม่ต้องติดตั้งอะไร เปิด Ralenti ใน Safari แล้วแตะ <b>แชร์ → เพิ่มไปยังหน้าจอโฮม</b></p>
+        </div>
+        <div class="hv desk">
+          <div class="actions"><a class="btn" href="../tv/">เปิดเวอร์ชันเว็บ</a><a class="btn ghost" href="#installer">ติดตั้งบนทีวีของฉัน</a></div>
+          <p class="note">สำหรับทีวี: พิมพ์ <code>ralenti.app/tv</code> ในเบราว์เซอร์ของทีวี (Samsung, LG) หรือติดตั้งแอปบน Android TV</p>
+        </div>
+        <p class="meta"><span class="version"></span><a href="https://github.com/atchoupitchou/ralenti">โค้ดเปิดเผย อ่านได้บน GitHub</a></p>
+        <details class="more"><summary>ใช้อุปกรณ์อื่นอยู่?</summary><nav class="devices" aria-label="ใช้อุปกรณ์อื่นอยู่?"><a href="#i-atv" data-dev="atv">Android TV, Google TV</a><a href="#i-tv" data-dev="tv">ทีวี Samsung หรือ LG</a><a href="#i-ios" data-dev="ios">iPhone, iPad</a><a href="#i-phone" data-dev="phone">มือถือ Android</a><a href="#i-desk" data-dev="desk">คอมพิวเตอร์</a></nav></details>
+      </div>
+    </div>
+    <img class="shot" src="../assets/accueil.jpg" alt="หน้าแรกของ Ralenti บนทีวี: แมตช์ล่าสุดแสดงขนาดใหญ่ ตามด้วยแถวของแต่ละลีก" width="1440" height="810" fetchpriority="high">
+  </div>
+
+  <section>
+    <div class="cards">
+      <div class="card"><h3>ลีกของคุณ</h3><p>เลือกรายการที่ติดตามและเรียงลำดับเองได้ บนทีวีมีหนึ่งแถวต่อหนึ่งลีก บนมือถือมีตัวกรองตามลีก</p></div>
+      <div class="card"><h3>ความยาวที่คุณชอบ</h3><p>แต่ละแมตช์มักมีหลายรูปแบบ: เฉพาะประตู ไฮไลท์ หรือแมตช์แบบย่อ Ralenti จะเล่นแบบที่คุณชอบ</p></div>
+      <div class="card"><h3>ภาษาของคุณ</h3><p>แต่ละประเทศมีผู้บรรยายของตัวเอง Ralenti จะเลือกเวอร์ชันที่บรรยายภาษาของคุณขึ้นก่อน และยังมีเวอร์ชันอื่นให้เลือกถ้าต้องการ</p></div>
+    </div>
+    <div class="pair">
+      <figure><img class="shot" src="../assets/versions.jpg" alt="เวอร์ชันต่าง ๆ ของแมตช์ เรียงจากที่เหมาะกับคุณที่สุด" loading="lazy" width="1440" height="810"><figcaption>ทุกเวอร์ชันของแมตช์ เวอร์ชันที่เหมาะกับคุณที่สุดขึ้นก่อน</figcaption></figure>
+      <figure><img class="shot" src="../assets/reglages.jpg" alt="การตั้งค่าการเล่น: เครื่องเล่น ความละเอียด คำบรรยาย" loading="lazy" width="1440" height="810"><figcaption>วิดีโอเล่นในแอป ความละเอียด 1080p ไม่มีคำบรรยายถ้าคุณไม่ต้องการ</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="competitions">
+    <h2>รายการแข่งขัน</h2>
+    <p class="measure muted">ตอนนี้มีฟุตบอล บาสเกตบอล และรักบี้ คุณเลือกรายการที่ติดตามได้ตั้งแต่เปิดแอปครั้งแรก</p>
+    <div class="sports"><div class="sport"><h3>ฟุตบอล</h3><ul><li>Premier League</li><li>LaLiga</li><li>Serie A</li><li>Bundesliga</li><li>Ligue 1</li><li>Eredivisie</li><li>Liga Portugal</li><li>Saudi Pro League</li><li>Süper Lig</li><li>Thai League 1</li><li>V.League 1</li><li>Champions League</li><li>Europa League</li><li>Conference League</li><li>Nations League</li><li>ASEAN Cup</li></ul></div><div class="sport"><h3>บาสเกตบอล</h3><ul><li>NBA</li><li>Betclic Élite</li><li>EuroLeague</li></ul></div><div class="sport"><h3>รักบี้</h3><ul><li>Top 14</li><li>Six Nations</li><li>Nations Championship</li></ul></div></div>
+  </section>
+
+  <section class="split">
+    <div>
+      <h2>บนมือถือก็ได้</h2>
+      <p>แอปเดียวกันติดตั้งบนมือถือ Android ได้ หน้าฟีดเรียงแมตช์ตามวัน มีตัวกรองตามลีกและตามรูปแบบ ในหน้าของแต่ละแมตช์ วิดีโออยู่ด้านบน เวอร์ชันอื่นอยู่ด้านล่าง หมุนมือถือเป็นแนวนอนเพื่อดูเต็มจอ</p>
+    </div>
+    <div class="phones">
+      <figure><img class="shot" src="../assets/tel_fil.jpg" alt="ฟีดของ Ralenti บนมือถือ กรองเฉพาะพรีเมียร์ลีก" loading="lazy" width="540" height="1105"><figcaption>ฟีด เรียงวันต่อวัน</figcaption></figure>
+      <figure><img class="shot" src="../assets/tel_match.jpg" alt="หน้าของแมตช์บนมือถือ: วิดีโออยู่ด้านบน เวอร์ชันอื่นอยู่ด้านล่าง" loading="lazy" width="540" height="1105"><figcaption>หนึ่งแมตช์กับทุกเวอร์ชัน</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="split flip web" id="web">
+    <div>
+      <h2>เวอร์ชันเว็บ ไม่ต้องติดตั้ง</h2>
+      <p>บนทีวี Samsung หรือ LG, iPhone, iPad หรือคอมพิวเตอร์ Ralenti เปิดในเบราว์เซอร์ที่ <code>ralenti.app/tv</code> ใช้แค่รีโมตก็พอ</p>
+      <div class="actions"><a class="btn" href="../tv/">เปิด ralenti.app/tv</a></div>
+    </div>
+    <a href="../tv/" tabindex="-1"><img class="shot" src="../assets/web.jpg" alt="" loading="lazy" width="1440" height="900"></a>
+  </section>
+
+  <section id="installer">
+    <h2>ติดตั้ง Ralenti</h2>
+    <p class="muted">เลือกอุปกรณ์ของคุณ แล้วทำตามขั้นตอนด้านล่าง</p>
+    <nav class="devices tabs" aria-label="ติดตั้ง Ralenti"><a href="#i-atv" data-dev="atv">Android TV, Google TV</a><a href="#i-tv" data-dev="tv">ทีวี Samsung หรือ LG</a><a href="#i-ios" data-dev="ios">iPhone, iPad</a><a href="#i-phone" data-dev="phone">มือถือ Android</a><a href="#i-desk" data-dev="desk">คอมพิวเตอร์</a></nav>
+    <div class="panel atv" id="i-atv">
+      <h3>บน Android TV หรือ Google TV</h3>
+      <ol class="steps"><li><span class="nf">บนทีวี ติดตั้งแอป <b>Downloader</b> (โดย AFTVnews) จาก Play Store (บน Fire TV: จาก Amazon Appstore)</span><span class="fi">บน Fire TV ติดตั้งแอป <b>Downloader</b> (โดย AFTVnews) จาก Amazon Appstore: ค้นหาคำว่า “Downloader”</span></li><li>เปิด Downloader พิมพ์ <code>ralenti.app</code> ในช่องที่อยู่ แล้วกด <b>Go</b></li><li>ในหน้านี้ เลือก <b>ดาวน์โหลดแอป</b></li><li><span class="nf">Android จะถามว่าอนุญาตให้ Downloader ติดตั้งแอปหรือไม่ ซึ่งเป็นเรื่องปกติสำหรับแอปที่ไม่ได้มาจาก Play Store: กดยอมรับ (การตั้งค่า → แอป → ความปลอดภัย → แหล่งที่มาที่ไม่รู้จัก → Downloader)</span><span class="fi">Fire TV จะถามว่าอนุญาตให้ Downloader ติดตั้งแอปหรือไม่ ซึ่งเป็นเรื่องปกติสำหรับแอปที่ไม่ได้มาจาก Appstore: กดยอมรับ (การตั้งค่า → My Fire TV → ตัวเลือกสำหรับนักพัฒนา → ติดตั้งแอปที่ไม่รู้จัก → Downloader)</span></li><li>กด <b>ติดตั้ง</b> แล้วกด <b>เปิด</b> ตอบสามคำถาม (ลีก ความยาว ภาษา) ก็พร้อมใช้งาน</li></ol>
+      <h4>วิธีอื่นสำหรับทีวี</h4>
+      <ul class="plain"><li><b>จากมือถือ</b>: ดาวน์โหลดไฟล์ลงมือถือ แล้วส่งไปที่ทีวีด้วยแอป “Send Files to TV”</li><li><b>จากคอมพิวเตอร์</b>: เปิดการแก้ไขข้อบกพร่อง ADB บนทีวี แล้วใช้คำสั่ง <code>adb connect TV_IP</code> และ <code>adb install ralenti.apk</code></li></ul>
+    </div>
+    <div class="panel tv" id="i-tv">
+      <h3>บนทีวี Samsung หรือ LG</h3>
+      <ol class="steps"><li>เปิดเบราว์เซอร์ของทีวี: <b>Internet</b> บน Samsung, <b>Web Browser</b> บน LG</li><li>ในแถบที่อยู่ พิมพ์ <code>ralenti.app/tv</code> ด้วยรีโมต</li><li>เพิ่มหน้านี้ในบุ๊กมาร์กของเบราว์เซอร์ ครั้งต่อไปเปิด Ralenti ได้ในสองคลิก</li><li>ตอบสามคำถาม (ลีก ความยาว ภาษา) ก็พร้อมใช้งาน</li></ol>
+    </div>
+    <div class="panel ios" id="i-ios">
+      <h3>บน iPhone หรือ iPad</h3>
+      <ol class="steps"><li>เปิด <code>ralenti.app/tv</code> ใน Safari</li><li>แตะ <b>แชร์</b> แล้วแตะ <b>เพิ่มไปยังหน้าจอโฮม</b></li><li>เปิด Ralenti จากไอคอนใหม่: แสดงผลเต็มจอเหมือนแอป</li></ol>
+    </div>
+    <div class="panel phone" id="i-phone">
+      <h3>บนมือถือ Android</h3>
+      <ol class="steps"><li>บนมือถือ เปิด <code>ralenti.app</code> ในเบราว์เซอร์ แล้วเลือก <b>ดาวน์โหลดแอป</b></li><li>เปิดไฟล์ที่ดาวน์โหลดมา Android จะขอให้อนุญาตเบราว์เซอร์ติดตั้งแอป: กดยอมรับ</li><li>กด <b>ติดตั้ง</b> แล้วกด <b>เปิด</b> ตอบสามคำถามเดิม ก็พร้อมใช้งาน</li></ol>
+    </div>
+    <div class="panel desk" id="i-desk">
+      <h3>บนคอมพิวเตอร์</h3>
+      <ol class="steps"><li>เปิด <code>ralenti.app/tv</code> ในเบราว์เซอร์ ไม่ต้องติดตั้งอะไร</li><li>ถ้าจะดูบนทีวี ให้เลือกทีวีของคุณจากรายการด้านบนแทน</li></ol>
+    </div>
+    <div class="panel atv phone">
+      <h4>การอัปเดต</h4>
+      <p class="measure">Ralenti อัปเดตตัวเองจากในแอป เมื่อมีเวอร์ชันใหม่ ปุ่มสีเขียวจะปรากฏที่ด้านบนของหน้าแรก (หรือใน การตั้งค่า → เกี่ยวกับ) Android จะขอให้ยืนยัน และการตั้งค่าของคุณยังอยู่ครบ ครั้งแรกต้องอนุญาตให้ Ralenti ติดตั้งแอปก่อน</p>
+      <p class="muted measure">ถ้าคุณใช้เวอร์ชันเก่ากว่า 0.5 ให้ติดตั้งด้วย Downloader อีกครั้งเป็นครั้งสุดท้าย เวอร์ชันใหม่จะแทนที่ของเดิมโดยการตั้งค่ายังอยู่ครบ</p>
+    </div>
+  </section>
+
+  <section class="twocol">
+    <div>
+      <h2>ควรรู้ก่อนเริ่มใช้</h2>
+      <ul class="plain"><li>Ralenti ไม่ส่งการแจ้งเตือน: เปิดแอปเมื่อคุณอยากดูไฮไลท์ของวันนั้น</li><li>บางช่องอนุญาตให้ดูวิดีโอได้เฉพาะบน YouTube วิดีโอนั้นจะเปิดในแอป YouTube (หรือ SmartTube ถ้ามี) ส่วนเวอร์ชันเว็บจะเสนอให้เปิดที่นั่น</li><li>ไฮไลท์บางรายการดูได้เฉพาะในบางประเทศ Ralenti จะแสดงรายการที่คุณดูได้ขึ้นก่อน</li></ul>
+    </div>
+    <div id="vpn">
+      <h2>แล้ว VPN มีไว้ทำอะไร?</h2>
+      <p>แมตช์ส่วนใหญ่ไม่ต้องใช้ แต่บางช่องจำกัดไฮไลท์ไว้เฉพาะบางประเทศ: จากประเทศไทย วิดีโอจากช่องในยุโรปหรืออเมริกาอาจถูกบล็อก</p>
+      <p>เมื่อเป็นแบบนั้น Ralenti จะเปลี่ยนไปเล่นเวอร์ชันอื่นของแมตช์เดียวกันถ้ามี ถ้าไม่มี VPN จะส่งการเชื่อมต่อของคุณผ่านประเทศอื่น และวิดีโอจะเปิดได้เหมือนคุณอยู่ที่นั่น</p>
+      <p class="muted">หน้า <b>VPN</b> ในแอปเปรียบเทียบบริการไว้สองสามเจ้า พร้อมลิงก์ไปยังเว็บไซต์ทางการ ตอนนี้ไม่มีลิงก์ใดเป็นลิงก์แอฟฟิลิเอต: Ralenti ไม่ได้รับเงินใด ๆ ถ้าวันหนึ่งเปลี่ยนไป หน้านั้นจะบอกไว้ที่บริการแต่ละเจ้า</p>
+    </div>
+  </section>
+
+  <section id="ralenti">
+    <div class="about">
+      <div class="about-head">
+        <h2>ใครอยู่เบื้องหลัง Ralenti</h2>
+        <p class="lead">โปรเจกต์อิสระเล็ก ๆ ฟรีและไม่มีโฆษณา Ralenti ไม่ขออะไรจากคุณ และโค้ดทั้งหมดเปิดเผย: คุณตรวจสอบคำสัญญาทุกข้อได้เอง</p>
+        <a class="btn ghost" href="https://github.com/atchoupitchou/ralenti">อ่านโค้ดบน GitHub</a>
+      </div>
+      <ul class="promises">
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg><div><b>อิสระ</b><p>ไม่มีความเกี่ยวข้องกับลีก สโมสร ผู้ถ่ายทอดสด หรือ YouTube ไม่มีใครจ่ายเงินเพื่อให้ขึ้นก่อน</p></div></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>ไม่เก็บข้อมูลของคุณ</b><p>ไม่มีบัญชี ไม่ขออีเมล ไม่ขอเบอร์โทร การตั้งค่าของคุณอยู่ในเครื่องของคุณเท่านั้น</p></div></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><div><b>แค่ประเทศ ไม่มีอะไรมากกว่านั้น</b><p>เวอร์ชันเว็บถามแค่ว่าการเชื่อมต่อของคุณอยู่ประเทศไหน เพื่อรู้ว่าไฮไลท์ใดเล่นได้</p></div></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg><div><b>ตรงจาก YouTube</b><p>Ralenti ไม่คัดลอกวิดีโอใด ๆ แต่เล่นวิดีโอที่ลีกและผู้ถ่ายทอดสดลงไว้บน YouTube ตามกฎของ YouTube</p></div></li>
+      </ul>
+    </div>
+    <div class="ask">
+      <p><b>มีคำถาม เจอบั๊ก หรือมีไอเดีย?</b> เขียนถึงเราบน GitHub คำถามและคำตอบเปิดเป็นสาธารณะ จึงช่วยทุกคนได้</p>
+      <a class="btn" href="https://github.com/atchoupitchou/ralenti/issues">ถามคำถาม</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Ralenti · <a href="../tv/">ralenti.app/tv</a> · <a href="https://github.com/atchoupitchou/ralenti">ซอร์สโค้ด</a> · ฟอนต์ Big Shoulders และ Barlow ภายใต้สัญญาอนุญาต SIL Open Font License</div>
+</footer>
+<script>
+  // A language picked in the header is kept for the next visit to the root.
+  document.querySelectorAll("nav.langs a").forEach(a => a.addEventListener("click", () => {
+    try { localStorage.setItem("lang", a.hreflang); } catch (e) {}
+  }));
+  // Picking another device shows its button and its steps, here and on the next visit.
+  document.querySelectorAll("[data-dev]").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    document.documentElement.setAttribute("data-device", a.dataset.dev);
+    const more = a.closest("details"); if (more) more.open = false;
+    try { localStorage.setItem("device", a.dataset.dev); } catch (x) {}
+  }));
+  // The version on offer, from the file the app itself checks.
+  fetch("../version.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(v => {
+    if (v && v.version) document.querySelectorAll(".version").forEach(s => s.textContent =
+      "เวอร์ชัน {v} · {n} MB".replace("{v}", v.version).replace("{n}", Math.round(v.size / 1e6)));
+  }).catch(() => {});
+</script>
+</body>
+</html>
