@@ -13,10 +13,10 @@ belges excellents : est-ce que des diffuseurs belges publient sur YouTube ?
 ## Ce qu'on a trouvé
 
 ### Ligue des champions aux Pays-Bas : un vrai manque, mais en partie de notre fait
-- Flux du 8 décembre 2026, en ne comptant que les vidéos dont on a vérifié les pays : dans la
-  dernière journée (J5, 24-25 novembre), **2 matchs sur 18** sont visibles aux Pays-Bas, contre 49
-  sur 74 en France toutes journées confondues. Pour les journées 3 et 4, le flux dit 18 sur 18, mais
-  ces vidéos n'ont jamais été vérifiées (`region` absent) : le chiffre n'est pas fiable.
+- Flux du 8 décembre 2026 au soir, où toutes les vidéos ont maintenant leurs pays vérifiés : sur
+  les 74 matchs de Ligue des champions du flux, **13 sont visibles aux Pays-Bas**, 14 en Belgique,
+  24 en France. La plupart des résumés du flux sont réservés à leur pays (Sky Italia, Stan, CBS,
+  TrueVisions, DAZN).
 - Ziggo Sport a l'exclusivité des coupes d'Europe aux Pays-Bas de 2024 à 2027, et sans doute
   au-delà, puisqu'un nouveau contrat est annoncé. Sa chaîne YouTube ne publie aucun résumé de
   Ligue des champions : on y trouve la Serie A, la Bundesliga et la Ligue des champions des
