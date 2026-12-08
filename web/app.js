@@ -340,6 +340,10 @@
     PLAY_IN: "stage_play_in", FIRST_ROUND: "stage_first_round", CONF_SEMIS: "stage_conf_semis",
     CONF_FINALS: "stage_conf_finals", FINALS: "stage_finals" };
   /** The row a game goes in inside a league: its matchday, stage or series, else its week (Tuesday to Monday). */
+  function tierRank(m) {
+    var i = "ABCD".indexOf((m.round || {}).tier || "-");
+    return i < 0 ? 9 : i;
+  }
   function roundLabel(m) {
     var r = m.round || {};
     var stage = STAGE_KEYS[r.stage] ? t(STAGE_KEYS[r.stage]) : null;
@@ -481,6 +485,10 @@
       var k = homeFilter.league ? roundLabel(m) : dayKey(m.date);
       if (!byDay[k]) { byDay[k] = []; days.push(k); }
       byDay[k].push([m, best]);
+    });
+    // Nations League: within a round, league A first, then B, C, D (newest first in each; sort is stable).
+    if (homeFilter.league) days.forEach(function (k) {
+      byDay[k].sort(function (a, b) { return tierRank(a[0]) - tierRank(b[0]); });
     });
     // A long feed (four rounds a league) would slow a TV's browser: the last 7 days (on a league's page,
     // its last round) first, then older ones a chunk at a time.
