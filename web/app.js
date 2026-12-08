@@ -297,7 +297,10 @@
     if (r.week) return t("round_week", r.week);
     var d = new Date(m.date * 1000);
     d.setDate(d.getDate() - (d.getDay() + 5) % 7);
-    return t("round_week_of", d.toLocaleDateString(UI, { day: "numeric", month: "long" }));
+    // "1er décembre" in French on the first of the month, as the Android app writes it.
+    var dm = UI === "fr" && d.getDate() === 1 ? "1er " + d.toLocaleDateString(UI, { month: "long" })
+      : d.toLocaleDateString(UI, { day: "numeric", month: "long" });
+    return t("round_week_of", dm);
   }
   var toastTimer = 0;
   function toast(msg) {

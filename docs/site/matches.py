@@ -385,7 +385,7 @@ def round_label(m: dict) -> str:
         return f"Journée {md}"
     d = when(m["date"])
     tuesday = d - timedelta(days=(d.weekday() - 1) % 7)  # weeks run Tuesday to Monday, as in the app
-    return f"Semaine du {tuesday.day} {MONTHS[tuesday.month - 1]}"
+    return f"Semaine du {'1er' if tuesday.day == 1 else tuesday.day} {MONTHS[tuesday.month - 1]}"
 
 
 CLUBS_JS = """(function () {
