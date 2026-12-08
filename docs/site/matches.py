@@ -107,6 +107,12 @@ def long_date(d: datetime) -> str:
     return f"{DAYS[d.weekday()]} {d.day}{'er' if d.day == 1 else ''} {MONTHS[d.month - 1]} {d.year}"
 
 
+def kickoff(iso: str) -> str:
+    """"mardi 2 décembre 2026 à 20 h 30", Paris time."""
+    d = when(iso)
+    return f"{long_date(d)} à {d.hour} h {d.minute:02d}"
+
+
 def title_conflict(m: dict) -> str | None:
     """A video title that gives scores, none of them the match's (either order), or None.
 
@@ -216,6 +222,7 @@ td.no { color: var(--muted); white-space: nowrap; }
 ul.games { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
 ul.games a { display: flex; justify-content: space-between; gap: 1rem; background: var(--panel); border-radius: 12px; padding: .8rem 1rem; color: #fff; text-decoration: none; }
 ul.games a span { color: var(--muted); white-space: nowrap; }
+@media (max-width: 40rem) { ul.games a { flex-direction: column; gap: .15rem; } ul.games a span { white-space: normal; font-size: .9rem; } }
 .rounds h2 { font-size: 1.5rem; margin: 1.8rem 0 .7rem; }
 .clubs { margin: 1.2rem 0 .4rem; background: var(--panel); border-radius: 12px; padding: .7rem 1rem; }
 .clubs summary { cursor: pointer; font-weight: 600; }
@@ -332,13 +339,13 @@ def match_page(m: dict, league: str, neighbours: list[dict]) -> str:
     near = "".join(
         f'<li><a href="/match/{league}/{n["slug"]}/">{e(n["home"]["name"])} – {e(n["away"]["name"])}'
         + (f' ({n["score"]["home"]}-{n["score"]["away"]})' if n.get("score") else "")
-        + f'<span>{when(n["date"]).day} {SHORT_MONTHS[when(n["date"]).month - 1]}</span></a></li>'
+        + f'<span>{kickoff(n["date"])}</span></a></li>'
         for n in neighbours)
 
     body = f"""<nav class="crumbs"><a href="/">Ralenti</a> › <a href="/match/{league}/">{e(lname)}</a> › {e(name)}</nav>
 <h1>Résumé {e(name)}</h1>
 {f'<p class="score">{s["home"]} – {s["away"]}</p>' if s else ''}
-<p class="sub">{e(lname)} · {day}{long_date(d)}</p>
+<p class="sub">{e(lname)} · {day}{kickoff(m["date"])}</p>
 {here_html}
 <h2>Toutes les versions ({len(vids)})</h2>
 <p>{summary(m, e(name))}</p>
@@ -346,7 +353,7 @@ def match_page(m: dict, league: str, neighbours: list[dict]) -> str:
 <tbody>{''.join(rows)}</tbody></table>
 {f'<p class="muted" style="margin-top:.8rem;font-size:.85rem">Pays vérifiés le {long_date(checked_on)}. Une chaîne peut changer ses restrictions ou retirer une vidéo.</p>' if checked_on else ''}
 <div class="cta"><span>Tous les résumés de {e(the)} sur ta télé, sans chercher chaîne par chaîne.</span><a class="btn" href="/">Découvrir Ralenti</a></div>
-{f'<h2>Autres matchs de {e(the)}</h2><ul class="games">{near}</ul>' if near else ''}
+{f'<h2>{e(others_heading(m, league))}</h2><ul class="games">{near}</ul>' if near else ''}
 <p style="margin-top:1.2rem"><a href="/match/{league}/">Tous les résumés de {e(the)}</a></p>"""
 
     event = {"@context": "https://schema.org", "@type": "SportsEvent", "name": name, "sport": "Football",
@@ -370,6 +377,24 @@ def match_page(m: dict, league: str, neighbours: list[dict]) -> str:
 
 STAGES = {"PLAYOFFS": "Barrages", "LAST_16": "Huitièmes de finale", "QUARTER_FINALS": "Quarts de finale",
           "SEMI_FINALS": "Demi-finales", "FINAL": "Finale"}
+
+
+STAGES_OF = {"PLAYOFFS": "des barrages", "LAST_16": "des huitièmes de finale", "QUARTER_FINALS": "des quarts de finale",
+             "SEMI_FINALS": "des demi-finales", "FINAL": "de la finale"}
+
+
+def others_heading(m: dict, league: str) -> str:
+    """"Les autres matchs de la 14e journée de Premier League", or of the stage, or of the week."""
+    lname, the = league_names(league)
+    of = ("d’" if lname[0] in "AEIOUÉ" else "de ") + lname
+    r = m.get("round") or {}
+    md = r.get("md") or m.get("matchday")
+    nth = f"{md}{'re' if md == 1 else 'e'}" if md else ""
+    if r.get("stage") in STAGES_OF:
+        return f"Les autres matchs {STAGES_OF[r['stage']]} de {the}"
+    if md:
+        return f"Les autres matchs de la {nth} journée {of}"
+    return f"Les autres matchs {of}, {round_label(m)[0].lower() + round_label(m)[1:]}"
 
 
 def round_label(m: dict) -> str:
@@ -428,7 +453,7 @@ def league_page(league: str, games: list[dict]) -> str:
         return (f'<li data-t="{e(g["home"]["key"])} {e(g["away"]["key"])}"><a href="/match/{league}/{g["slug"]}/">'
                 f'{e(g["home"]["name"])} – {e(g["away"]["name"])}'
                 + (f' ({g["score"]["home"]}-{g["score"]["away"]})' if g.get("score") else "")
-                + f'<span>{long_date(when(g["date"]))} · {len(g["videos"])} versions</span></a></li>')
+                + f'<span>{kickoff(g["date"])} · {len(g["videos"])} versions</span></a></li>')
     sections = "".join(f'<section><h2>{e(label)}</h2><ul class="games">{"".join(item(g) for g in gs)}</ul></section>'
                        for label, gs in rounds.items())
     clubs = sorted({(t["key"], t["name"]) for g in games for t in (g["home"], g["away"])}, key=lambda c: c[1])
@@ -472,7 +497,8 @@ def build(data: Path, out: Path, preview: bool, min_channels: int = 1) -> int:
             games.append((g, m))
         listed = [g for g, _ in games]
         for i, (g, m) in enumerate(games):
-            near = listed[max(0, i - 3):i] + listed[i + 1:i + 4]
+            here = round_label(m)
+            near = sorted((o for _, o in games if o is not m and round_label(o) == here), key=lambda o: o["date"])
             target = out / "match" / league / m["slug"] / "index.html"
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(match_page(m, league, near), encoding="utf-8")
