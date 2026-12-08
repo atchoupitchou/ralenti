@@ -22,7 +22,7 @@ Tests faits le 8 décembre 2026, une requête par source, sans se faire passer p
 | **API officielle de l'EuroLeague** (`api-live.euroleague.net/v2`, publique et documentée) | EuroLeague | Fonctionne : `round` (« Round 13 ») et date de chaque match |
 | **API de la MLS** (`stats-api.mlssoccer.com`, celle du site, sans clé) | MLS, saison et playoffs | Fonctionne : `match_day` (28), et la phase (« Cup Playoffs ») |
 | **TheSportsDB** (clé gratuite) | Presque tout (Liga MX, Thai League, V.League, Saudi Pro League, Top 14…) avec `intRound` | Clé gratuite limitée à 15 matchs par saison et à 30 requêtes par minute (j'ai été bloqué deux fois). Inutilisable sans la clé payante (environ 9 $ par mois) |
-| **API-Football** (api-sports.io) | Plus de 1 000 compétitions, avec la journée (« Regular Season - 17 ») | Pas testée : il faut créer un compte (offre gratuite, 100 requêtes par jour). C'est à l'utilisateur de le faire |
+| **API-Football** (api-sports.io) | Plus de 1 000 compétitions, avec la journée (« Regular Season - 17 ») | Testée le 8 décembre avec le compte gratuit de l'utilisateur. La clé marche, mais l'offre gratuite n'ouvre que les saisons 2022 à 2024 (« Free plans do not have access to this season »). Inutilisable pour la saison en cours sans une offre payante |
 | **Wikipédia** | Liga MX : tableau de chaque journée, match par match (« Por jornada », wiki espagnol). Saudi, Thai, V.League : seulement le classement après chaque journée, pas les matchs. Top 14 (wiki français) : leader par journée. Coupes d'Europe de rugby : poules avec les dates | Utile pour vérifier, pas comme source automatique : pages écrites à la main, structure différente d'une page à l'autre, et limite de requêtes (j'ai reçu des erreurs 429) |
 | **Pages officielles** | Top 14 (top14.lnr.fr : « journée 11 »). LNB, EPCR, Liga MX, Ligue professionnelle argentine, Six Nations : pages remplies en JavaScript, ou adresses introuvables | Lisibles seulement en analysant le HTML, page par page : fragile |
 | ESPN, Sofascore, FotMob | Tout | Écartés : ces sites refusent les robots, et on ne se fait pas passer pour un navigateur (même règle que pour nba.com) |
@@ -51,9 +51,9 @@ Tests faits le 8 décembre 2026, une requête par source, sans se faire passer p
    LNB se remplit en JavaScript. Elle reste groupée par semaine, sauf si l'utilisateur ouvre un
    compte API-Football.
 
-**Option** : un compte API-Football gratuit (100 requêtes par jour) remplacerait le calendrier écrit
+**Option (payante)** : une offre API-Football payante remplacerait le calendrier écrit
 à la main par une source automatique pour Liga MX, Liga Profesional, Saudi, Süper Lig, Thai League
-et V.League (le basket est dans une API séparée du même fournisseur). Ce n'est pas indispensable.
+et V.League (le basket est dans une API séparée du même fournisseur). L'offre gratuite ne suffit pas (saisons 2022 à 2024 seulement). Ce n'est pas indispensable.
 
 ## Décision
 
