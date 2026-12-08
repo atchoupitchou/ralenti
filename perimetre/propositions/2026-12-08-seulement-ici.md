@@ -2,7 +2,7 @@
 
 - **Proposée le :** 2026-12-08, par l'utilisateur
 - **Type :** réglage
-- **Statut :** acceptée
+- **Statut :** en ligne
 
 ## L'idée
 Un réglage pour ne pas afficher les vidéos réservées à d'autres pays, et ne garder que ce qui se
@@ -43,3 +43,7 @@ Version suivante au chiffre du milieu.
 ## Décision
 2026-12-08 : l'utilisateur la demande. Confiée à Android (t1q) et web (t17) avec la
 recommandation ci-dessus.
+
+En ligne en 0.9.0 (Android et web), sous une autre forme : un bouton Local / International en haut
+à droite plutôt qu'un réglage, la question « As-tu un VPN ? » au premier lancement, et pas de
+bouton VPN en mode local.
