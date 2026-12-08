@@ -23,10 +23,11 @@
     if (!/^(atv|tv|ios|phone|desk)$/.test(d || "")) {
       if (/Tizen|Web0S|webOS|SMART-TV|SmartTV|NetCast/i.test(u)) d = "tv";
       else if (/iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) d = "ios";
-      else if (/Android/.test(u)) d = /Mobile/.test(u) && !/\bTV\b|AFT|BRAVIA/i.test(u) ? "phone" : "atv";
+      else if (/Android/.test(u)) d = /\bTV\b|AFT|BRAVIA|GoogleTV|Chromecast|SHIELD|MiBOX|SmartTV|Android TV/i.test(u) ? "atv" : "phone";
       else d = "desk";
     }
     document.documentElement.setAttribute("data-device", d);
+    if (/AFT[A-Z0-9]|Amazon Fire TV|FireTV/.test(u)) document.documentElement.setAttribute("data-fire", "");
   })();
 </script>
 <style>
@@ -128,6 +129,9 @@
   .get .note { color: var(--muted); font-size: .98rem; margin: .8rem 0 0; max-width: 32rem; }
   .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
   .get .meta .version:not(:empty)::after { content: " · "; }
+  .fi { display: none; }
+  html[data-fire] .fi { display: inline; }
+  html[data-fire] .nf { display: none; }
   html[data-device="tv"] .meta .version, html[data-device="ios"] .meta .version, html[data-device="desk"] .meta .version { display: none; }
   .more { margin-top: 1.1rem; }
   .more summary { cursor: pointer; color: var(--muted); font-size: .92rem; display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; list-style: none; }
@@ -272,7 +276,7 @@
     <nav class="devices tabs" aria-label="Instalar Ralenti"><a href="#i-atv" data-dev="atv">Android TV, Google TV</a><a href="#i-tv" data-dev="tv">Tele Samsung o LG</a><a href="#i-ios" data-dev="ios">iPhone, iPad</a><a href="#i-phone" data-dev="phone">Móvil Android</a><a href="#i-desk" data-dev="desk">Ordenador</a></nav>
     <div class="panel atv" id="i-atv">
       <h3>En Android TV o Google TV</h3>
-      <ol class="steps"><li>En la tele, instala la app <b>Downloader</b> (de AFTVnews) desde Play Store.</li><li>Abre Downloader, escribe <code>ralenti.app</code> en el campo de dirección y pulsa <b>Go</b>.</li><li>En esta página, elige <b>Descargar la app</b>.</li><li>Android pregunta si Downloader puede instalar apps. Es normal para una app fuera de Play Store: acepta (Ajustes → Aplicaciones → Seguridad → Fuentes desconocidas → Downloader).</li><li><b>Instalar</b> y luego <b>Abrir</b>. Tres preguntas (ligas, duración, idioma) y listo.</li></ol>
+      <ol class="steps"><li><span class="nf">En la tele, instala la app <b>Downloader</b> (de AFTVnews) desde Play Store (en Fire TV: Amazon Appstore).</span><span class="fi">En la Fire TV, instala la app <b>Downloader</b> (de AFTVnews) desde Amazon Appstore: busca «Downloader».</span></li><li>Abre Downloader, escribe <code>ralenti.app</code> en el campo de dirección y pulsa <b>Go</b>.</li><li>En esta página, elige <b>Descargar la app</b>.</li><li><span class="nf">Android pregunta si Downloader puede instalar apps. Es normal para una app fuera de Play Store: acepta (Ajustes → Aplicaciones → Seguridad → Fuentes desconocidas → Downloader).</span><span class="fi">Fire TV pregunta si Downloader puede instalar apps. Es normal para una app fuera de Appstore: acepta (Configuración → Mi Fire TV → Opciones para desarrolladores → Instalar aplicaciones desconocidas → Downloader).</span></li><li><b>Instalar</b> y luego <b>Abrir</b>. Tres preguntas (ligas, duración, idioma) y listo.</li></ol>
       <h4>En la tele, de otra forma</h4>
       <ul class="plain"><li><b>Desde un móvil</b>: descarga el archivo en el móvil y envíalo a la tele con la app «Send Files to TV».</li><li><b>Desde un ordenador</b>: activa la depuración ADB en la tele, luego <code>adb connect IP_DE_LA_TELE</code> y <code>adb install ralenti.apk</code>.</li></ul>
     </div>
@@ -308,7 +312,7 @@
       <h2>¿Y para qué sirve una VPN?</h2>
       <p>Para la mayoría de los partidos no la necesitas. Pero algunos canales reservan sus resúmenes a ciertos países: desde España, el vídeo de un canal estadounidense puede estar bloqueado.</p>
       <p>En ese caso, Ralenti pasa a otra versión del mismo partido si la hay. Si no, una VPN hace pasar tu conexión por otro país, y el vídeo se abre como si estuvieras allí.</p>
-      <p class="muted">La pantalla <b>VPN</b> de la app compara algunas ofertas. Algunos enlaces son de afiliado: si te suscribes con ellos, Ralenti cobra una comisión. La pantalla lo indica oferta por oferta.</p>
+      <p class="muted">La pantalla <b>VPN</b> de la app compara algunas ofertas y enlaza a sus webs oficiales. Hoy ningún enlace es de afiliado: Ralenti no cobra nada. Si eso cambia, la pantalla lo indicará en cada oferta afectada.</p>
     </div>
   </section>
 

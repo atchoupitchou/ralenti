@@ -23,10 +23,11 @@
     if (!/^(atv|tv|ios|phone|desk)$/.test(d || "")) {
       if (/Tizen|Web0S|webOS|SMART-TV|SmartTV|NetCast/i.test(u)) d = "tv";
       else if (/iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) d = "ios";
-      else if (/Android/.test(u)) d = /Mobile/.test(u) && !/\bTV\b|AFT|BRAVIA/i.test(u) ? "phone" : "atv";
+      else if (/Android/.test(u)) d = /\bTV\b|AFT|BRAVIA|GoogleTV|Chromecast|SHIELD|MiBOX|SmartTV|Android TV/i.test(u) ? "atv" : "phone";
       else d = "desk";
     }
     document.documentElement.setAttribute("data-device", d);
+    if (/AFT[A-Z0-9]|Amazon Fire TV|FireTV/.test(u)) document.documentElement.setAttribute("data-fire", "");
   })();
 </script>
 <style>
@@ -128,6 +129,9 @@
   .get .note { color: var(--muted); font-size: .98rem; margin: .8rem 0 0; max-width: 32rem; }
   .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
   .get .meta .version:not(:empty)::after { content: " · "; }
+  .fi { display: none; }
+  html[data-fire] .fi { display: inline; }
+  html[data-fire] .nf { display: none; }
   html[data-device="tv"] .meta .version, html[data-device="ios"] .meta .version, html[data-device="desk"] .meta .version { display: none; }
   .more { margin-top: 1.1rem; }
   .more summary { cursor: pointer; color: var(--muted); font-size: .92rem; display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; list-style: none; }
@@ -272,7 +276,7 @@
     <nav class="devices tabs" aria-label="Ralenti installieren"><a href="#i-atv" data-dev="atv">Android TV, Google TV</a><a href="#i-tv" data-dev="tv">Samsung- oder LG-Fernseher</a><a href="#i-ios" data-dev="ios">iPhone, iPad</a><a href="#i-phone" data-dev="phone">Android-Handy</a><a href="#i-desk" data-dev="desk">Computer</a></nav>
     <div class="panel atv" id="i-atv">
       <h3>Auf Android TV oder Google TV</h3>
-      <ol class="steps"><li>Installiere auf dem Fernseher die App <b>Downloader</b> (von AFTVnews) aus dem Play Store.</li><li>Öffne Downloader, gib <code>ralenti.app</code> ins Adressfeld ein, dann <b>Go</b>.</li><li>Wähle auf dieser Seite <b>App herunterladen</b>.</li><li>Android fragt, ob Downloader Apps installieren darf. Das ist normal für eine App außerhalb des Play Store: Erlaube es (Einstellungen → Apps → Sicherheit → Unbekannte Quellen → Downloader).</li><li><b>Installieren</b>, dann <b>Öffnen</b>. Drei Fragen (Ligen, Länge, Sprache) und fertig.</li></ol>
+      <ol class="steps"><li><span class="nf">Installiere auf dem Fernseher die App <b>Downloader</b> (von AFTVnews) aus dem Play Store (auf Fire TV: aus dem Amazon Appstore).</span><span class="fi">Installiere auf dem Fire TV die App <b>Downloader</b> (von AFTVnews) aus dem Amazon Appstore: Suche nach „Downloader“.</span></li><li>Öffne Downloader, gib <code>ralenti.app</code> ins Adressfeld ein, dann <b>Go</b>.</li><li>Wähle auf dieser Seite <b>App herunterladen</b>.</li><li><span class="nf">Android fragt, ob Downloader Apps installieren darf. Das ist normal für eine App außerhalb des Play Store: Erlaube es (Einstellungen → Apps → Sicherheit → Unbekannte Quellen → Downloader).</span><span class="fi">Fire TV fragt, ob Downloader Apps installieren darf. Das ist normal für eine App außerhalb des Appstores: Erlaube es (Einstellungen → Mein Fire TV → Entwickleroptionen → Unbekannte Apps installieren → Downloader).</span></li><li><b>Installieren</b>, dann <b>Öffnen</b>. Drei Fragen (Ligen, Länge, Sprache) und fertig.</li></ol>
       <h4>Auf dem Fernseher, andere Wege</h4>
       <ul class="plain"><li><b>Vom Handy</b>: Lade die Datei aufs Handy und schick sie mit der App „Send Files to TV“ an den Fernseher.</li><li><b>Vom Computer</b>: Aktiviere ADB-Debugging auf dem Fernseher, dann <code>adb connect IP_DES_FERNSEHERS</code> und <code>adb install ralenti.apk</code>.</li></ul>
     </div>
@@ -308,7 +312,7 @@
       <h2>Und wozu ein VPN?</h2>
       <p>Für die meisten Spiele brauchst du keins. Aber manche Kanäle zeigen ihre Highlights nur in einigen Ländern: Aus Deutschland kann das Video eines amerikanischen Kanals gesperrt sein.</p>
       <p>Dann wechselt Ralenti zu einer anderen Version desselben Spiels, wenn es eine gibt. Sonst leitet ein VPN deine Verbindung über ein anderes Land, und das Video läuft, als wärst du dort.</p>
-      <p class="muted">Der Bildschirm <b>VPN</b> der App vergleicht einige Angebote. Manche Links sind Affiliate-Links: Schließt du darüber ein Abo ab, erhält Ralenti eine Provision. Der Bildschirm sagt es bei jedem Angebot.</p>
+      <p class="muted">Der Bildschirm <b>VPN</b> der App vergleicht einige Angebote und verlinkt auf ihre offiziellen Seiten. Derzeit ist kein Link ein Affiliate-Link: Ralenti verdient nichts daran. Ändert sich das, steht es beim jeweiligen Angebot.</p>
     </div>
   </section>
 

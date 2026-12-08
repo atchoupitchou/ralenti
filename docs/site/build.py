@@ -78,7 +78,9 @@ T: dict[str, dict[str, str]] = {
         inst_t="Installer Ralenti",
         inst_lead="Choisis ton appareil, les étapes suivent.",
         tv_t="Sur Android TV ou Google TV",
-        tv1="Sur la TV, installe l’appli <b>Downloader</b> (par AFTVnews) depuis le Play Store.",
+        tv1="Sur la TV, installe l’appli <b>Downloader</b> (par AFTVnews) depuis le Play Store (sur Fire TV : l’Amazon Appstore).",
+        tv1_fire='Sur la Fire TV, installe l’appli <b>Downloader</b> (par AFTVnews) depuis l’Amazon Appstore : cherche « Downloader ».',
+        tv4_fire='Fire TV demande si Downloader peut installer des applis. C’est normal pour une appli hors de l’Appstore : accepte (Paramètres → Ma Fire TV → Options pour les développeurs → Installer des applis inconnues → Downloader).',
         tv2="Ouvre Downloader, tape <code>ralenti.app</code> dans le champ d’adresse, puis <b>Go</b>.",
         tv3="Sur cette page, choisis <b>Télécharger l’appli</b>.",
         tv4="Android demande si Downloader peut installer des applis. C’est normal pour une appli hors du Play "
@@ -124,8 +126,7 @@ T: dict[str, dict[str, str]] = {
              " à quelques pays : depuis la France, la vidéo d’une chaîne américaine peut être bloquée.",
         vpn2="Dans ce cas, Ralenti passe à une autre version du même match s’il y en a une. Sinon, un VPN fait "
              "passer ta connexion par un autre pays, et la vidéo s’ouvre comme si tu y étais.",
-        vpn3="L’écran <b>VPN</b> de l’appli compare quelques offres. Certains liens sont affiliés : si tu "
-             "t’abonnes par eux, Ralenti touche une commission. L’écran l’indique offre par offre.",
+        vpn3='L’écran <b>VPN</b> de l’appli compare quelques offres et renvoie vers leurs sites officiels. Aujourd’hui, aucun lien n’est affilié : Ralenti ne touche rien. Si cela change, l’écran l’indiquera sur chaque offre concernée.',
         who_t="Qui est derrière Ralenti",
         who_lead='Un petit projet indépendant, gratuit et sans pub. Ralenti ne te demande rien, et tout son code est public : tu peux vérifier chacune de ces promesses.',
         who_code='Lire le code sur GitHub',
@@ -204,7 +205,9 @@ T: dict[str, dict[str, str]] = {
         inst_t="Install Ralenti",
         inst_lead="Pick your device, the steps follow.",
         tv_t="On Android TV or Google TV",
-        tv1="On the TV, install the <b>Downloader</b> app (by AFTVnews) from the Play Store.",
+        tv1="On the TV, install the <b>Downloader</b> app (by AFTVnews) from the Play Store (on Fire TV: the Amazon Appstore).",
+        tv1_fire='On the Fire TV, install the <b>Downloader</b> app (by AFTVnews) from the Amazon Appstore: search for “Downloader”.',
+        tv4_fire='Fire TV asks whether Downloader may install apps. That’s normal for an app outside the Appstore: accept (Settings → My Fire TV → Developer options → Install unknown apps → Downloader).',
         tv2="Open Downloader, type <code>ralenti.app</code> in the address field, then <b>Go</b>.",
         tv3="On this page, choose <b>Download the app</b>.",
         tv4="Android asks whether Downloader may install apps. That’s normal for an app outside the Play Store:"
@@ -247,8 +250,7 @@ T: dict[str, dict[str, str]] = {
              "from France, a video from an American channel may be blocked.",
         vpn2="When that happens, Ralenti moves to another version of the same game if there is one. If not, a "
              "VPN routes your connection through another country, and the video opens as if you were there.",
-        vpn3="The app’s <b>VPN</b> screen compares a few offers. Some links are affiliate links: if you "
-             "subscribe through them, Ralenti earns a commission. The screen says so, offer by offer.",
+        vpn3='The app’s <b>VPN</b> screen compares a few offers and links to their official sites. Today none of these links is an affiliate link: Ralenti earns nothing. If that changes, the screen will say so on each offer concerned.',
         who_t="Who is behind Ralenti",
         who_lead='A small independent project, free and ad-free. Ralenti asks nothing of you, and all its code is public: you can check every one of these promises.',
         who_code='Read the code on GitHub',
@@ -330,7 +332,9 @@ T: dict[str, dict[str, str]] = {
         inst_t="Ralenti installieren",
         inst_lead="Wähle dein Gerät, die Schritte folgen.",
         tv_t="Auf Android TV oder Google TV",
-        tv1="Installiere auf dem Fernseher die App <b>Downloader</b> (von AFTVnews) aus dem Play Store.",
+        tv1="Installiere auf dem Fernseher die App <b>Downloader</b> (von AFTVnews) aus dem Play Store (auf Fire TV: aus dem Amazon Appstore).",
+        tv1_fire='Installiere auf dem Fire TV die App <b>Downloader</b> (von AFTVnews) aus dem Amazon Appstore: Suche nach „Downloader“.',
+        tv4_fire='Fire TV fragt, ob Downloader Apps installieren darf. Das ist normal für eine App außerhalb des Appstores: Erlaube es (Einstellungen → Mein Fire TV → Entwickleroptionen → Unbekannte Apps installieren → Downloader).',
         tv2="Öffne Downloader, gib <code>ralenti.app</code> ins Adressfeld ein, dann <b>Go</b>.",
         tv3="Wähle auf dieser Seite <b>App herunterladen</b>.",
         tv4="Android fragt, ob Downloader Apps installieren darf. Das ist normal für eine App außerhalb des "
@@ -378,9 +382,7 @@ T: dict[str, dict[str, str]] = {
              "einigen Ländern: Aus Deutschland kann das Video eines amerikanischen Kanals gesperrt sein.",
         vpn2="Dann wechselt Ralenti zu einer anderen Version desselben Spiels, wenn es eine gibt. Sonst leitet "
              "ein VPN deine Verbindung über ein anderes Land, und das Video läuft, als wärst du dort.",
-        vpn3="Der Bildschirm <b>VPN</b> der App vergleicht einige Angebote. Manche Links sind Affiliate-Links: "
-             "Schließt du darüber ein Abo ab, erhält Ralenti eine Provision. Der Bildschirm sagt es bei jedem "
-             "Angebot.",
+        vpn3='Der Bildschirm <b>VPN</b> der App vergleicht einige Angebote und verlinkt auf ihre offiziellen Seiten. Derzeit ist kein Link ein Affiliate-Link: Ralenti verdient nichts daran. Ändert sich das, steht es beim jeweiligen Angebot.',
         who_t="Wer hinter Ralenti steht",
         who_lead='Ein kleines unabhängiges Projekt, kostenlos und ohne Werbung. Ralenti will nichts von dir, und der ganze Code ist öffentlich: Du kannst jedes dieser Versprechen nachprüfen.',
         who_code='Code auf GitHub lesen',
@@ -461,7 +463,9 @@ T: dict[str, dict[str, str]] = {
         inst_t="Instalar Ralenti",
         inst_lead="Elige tu dispositivo y sigue los pasos.",
         tv_t="En Android TV o Google TV",
-        tv1="En la tele, instala la app <b>Downloader</b> (de AFTVnews) desde Play Store.",
+        tv1="En la tele, instala la app <b>Downloader</b> (de AFTVnews) desde Play Store (en Fire TV: Amazon Appstore).",
+        tv1_fire='En la Fire TV, instala la app <b>Downloader</b> (de AFTVnews) desde Amazon Appstore: busca «Downloader».',
+        tv4_fire='Fire TV pregunta si Downloader puede instalar apps. Es normal para una app fuera de Appstore: acepta (Configuración → Mi Fire TV → Opciones para desarrolladores → Instalar aplicaciones desconocidas → Downloader).',
         tv2="Abre Downloader, escribe <code>ralenti.app</code> en el campo de dirección y pulsa <b>Go</b>.",
         tv3="En esta página, elige <b>Descargar la app</b>.",
         tv4="Android pregunta si Downloader puede instalar apps. Es normal para una app fuera de Play Store: "
@@ -504,8 +508,7 @@ T: dict[str, dict[str, str]] = {
              "ciertos países: desde España, el vídeo de un canal estadounidense puede estar bloqueado.",
         vpn2="En ese caso, Ralenti pasa a otra versión del mismo partido si la hay. Si no, una VPN hace pasar "
              "tu conexión por otro país, y el vídeo se abre como si estuvieras allí.",
-        vpn3="La pantalla <b>VPN</b> de la app compara algunas ofertas. Algunos enlaces son de afiliado: si te "
-             "suscribes con ellos, Ralenti cobra una comisión. La pantalla lo indica oferta por oferta.",
+        vpn3='La pantalla <b>VPN</b> de la app compara algunas ofertas y enlaza a sus webs oficiales. Hoy ningún enlace es de afiliado: Ralenti no cobra nada. Si eso cambia, la pantalla lo indicará en cada oferta afectada.',
         who_t="Quién está detrás de Ralenti",
         who_lead='Un pequeño proyecto independiente, gratis y sin anuncios. Ralenti no te pide nada y todo su código es público: puedes comprobar cada una de estas promesas.',
         who_code='Leer el código en GitHub',
@@ -587,7 +590,9 @@ T: dict[str, dict[str, str]] = {
         inst_t="Installare Ralenti",
         inst_lead="Scegli il tuo dispositivo, seguono i passaggi.",
         tv_t="Su Android TV o Google TV",
-        tv1="Sulla TV, installa l’app <b>Downloader</b> (di AFTVnews) dal Play Store.",
+        tv1="Sulla TV, installa l’app <b>Downloader</b> (di AFTVnews) dal Play Store (su Fire TV: dall’Amazon Appstore).",
+        tv1_fire='Sulla Fire TV, installa l’app <b>Downloader</b> (di AFTVnews) dall’Amazon Appstore: cerca «Downloader».',
+        tv4_fire='Fire TV chiede se Downloader può installare app. È normale per un’app fuori dall’Appstore: accetta (Impostazioni → La mia Fire TV → Opzioni sviluppatore → Installa app sconosciute → Downloader).',
         tv2="Apri Downloader, scrivi <code>ralenti.app</code> nel campo dell’indirizzo, poi <b>Go</b>.",
         tv3="In questa pagina, scegli <b>Scarica l’app</b>.",
         tv4="Android chiede se Downloader può installare app. È normale per un’app fuori dal Play Store: "
@@ -631,9 +636,7 @@ T: dict[str, dict[str, str]] = {
              "pochi paesi: dall’Italia, il video di un canale americano può essere bloccato.",
         vpn2="In quel caso Ralenti passa a un’altra versione della stessa partita, se c’è. Altrimenti una VPN "
              "fa passare la tua connessione da un altro paese, e il video si apre come se fossi lì.",
-        vpn3="La schermata <b>VPN</b> dell’app confronta alcune offerte. Alcuni link sono di affiliazione: se "
-             "ti abboni tramite loro, Ralenti riceve una commissione. La schermata lo indica offerta per "
-             "offerta.",
+        vpn3='La schermata <b>VPN</b> dell’app confronta alcune offerte e rimanda ai loro siti ufficiali. Oggi nessun link è di affiliazione: Ralenti non guadagna nulla. Se cambierà, la schermata lo indicherà su ogni offerta interessata.',
         who_t="Chi c’è dietro Ralenti",
         who_lead='Un piccolo progetto indipendente, gratuito e senza pubblicità. Ralenti non ti chiede nulla e tutto il suo codice è pubblico: puoi verificare ognuna di queste promesse.',
         who_code='Leggi il codice su GitHub',
@@ -715,7 +718,9 @@ T: dict[str, dict[str, str]] = {
         inst_t="Instalar o Ralenti",
         inst_lead="Escolhe o teu dispositivo e segue os passos.",
         tv_t="Na Android TV ou Google TV",
-        tv1="Na TV, instala a app <b>Downloader</b> (da AFTVnews) a partir da Play Store.",
+        tv1="Na TV, instala a app <b>Downloader</b> (da AFTVnews) a partir da Play Store (na Fire TV: a partir da Amazon Appstore).",
+        tv1_fire='Na Fire TV, instala a app <b>Downloader</b> (da AFTVnews) a partir da Amazon Appstore: procura «Downloader».',
+        tv4_fire='A Fire TV pergunta se o Downloader pode instalar apps. É normal para uma app fora da Appstore: aceita (Definições → A minha Fire TV → Opções de programador → Instalar apps desconhecidas → Downloader).',
         tv2="Abre o Downloader, escreve <code>ralenti.app</code> no campo do endereço e depois <b>Go</b>.",
         tv3="Nesta página, escolhe <b>Transferir a app</b>.",
         tv4="O Android pergunta se o Downloader pode instalar apps. É normal para uma app fora da Play Store:"
@@ -758,8 +763,7 @@ T: dict[str, dict[str, str]] = {
              "a partir de Portugal, o vídeo de um canal americano pode estar bloqueado.",
         vpn2="Nesse caso, o Ralenti passa para outra versão do mesmo jogo, se houver. Se não houver, uma VPN "
              "faz passar a tua ligação por outro país, e o vídeo abre como se lá estivesses.",
-        vpn3="O ecrã <b>VPN</b> da app compara algumas ofertas. Alguns links são de afiliado: se subscreveres"
-             " através deles, o Ralenti recebe uma comissão. O ecrã indica-o oferta a oferta.",
+        vpn3='O ecrã <b>VPN</b> da app compara algumas ofertas e liga para os sites oficiais. Hoje nenhum link é de afiliado: o Ralenti não recebe nada. Se isso mudar, o ecrã indica-o em cada oferta em causa.',
         who_t="Quem está por trás do Ralenti",
         who_lead='Um pequeno projeto independente, grátis e sem anúncios. O Ralenti não te pede nada e todo o seu código é público: podes verificar cada uma destas promessas.',
         who_code='Ler o código no GitHub',
@@ -806,10 +810,11 @@ $alternates
     if (!/^(atv|tv|ios|phone|desk)$$/.test(d || "")) {
       if (/Tizen|Web0S|webOS|SMART-TV|SmartTV|NetCast/i.test(u)) d = "tv";
       else if (/iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) d = "ios";
-      else if (/Android/.test(u)) d = /Mobile/.test(u) && !/\\bTV\\b|AFT|BRAVIA/i.test(u) ? "phone" : "atv";
+      else if (/Android/.test(u)) d = /\\bTV\\b|AFT|BRAVIA|GoogleTV|Chromecast|SHIELD|MiBOX|SmartTV|Android TV/i.test(u) ? "atv" : "phone";
       else d = "desk";
     }
     document.documentElement.setAttribute("data-device", d);
+    if (/AFT[A-Z0-9]|Amazon Fire TV|FireTV/.test(u)) document.documentElement.setAttribute("data-fire", "");
   })();
 </script>
 $redirect<style>
@@ -911,6 +916,9 @@ $redirect<style>
   .get .note { color: var(--muted); font-size: .98rem; margin: .8rem 0 0; max-width: 32rem; }
   .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
   .get .meta .version:not(:empty)::after { content: " · "; }
+  .fi { display: none; }
+  html[data-fire] .fi { display: inline; }
+  html[data-fire] .nf { display: none; }
   html[data-device="tv"] .meta .version, html[data-device="ios"] .meta .version, html[data-device="desk"] .meta .version { display: none; }
   .more { margin-top: 1.1rem; }
   .more summary { cursor: pointer; color: var(--muted); font-size: .92rem; display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; list-style: none; }
@@ -1041,7 +1049,7 @@ $device_css
     <nav class="devices tabs" aria-label="$inst_t">$chips</nav>
     <div class="panel atv" id="i-atv">
       <h3>$tv_t</h3>
-      <ol class="steps"><li>$tv1</li><li>$tv2</li><li>$tv3</li><li>$tv4</li><li>$tv5</li></ol>
+      <ol class="steps"><li><span class="nf">$tv1</span><span class="fi">$tv1_fire</span></li><li>$tv2</li><li>$tv3</li><li><span class="nf">$tv4</span><span class="fi">$tv4_fire</span></li><li>$tv5</li></ol>
       <h4>$tv_other_t</h4>
       <ul class="plain"><li>$tv_other1</li><li>$tv_other2</li></ul>
     </div>
