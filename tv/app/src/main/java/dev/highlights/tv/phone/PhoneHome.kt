@@ -92,7 +92,7 @@ import java.util.Locale
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, onRefresh: () -> Unit,
-              onUpdate: () -> Unit, onClubs: (String) -> Unit = {}) {
+              onUpdate: () -> Unit, onClubs: (String) -> Unit = {}, onLocal: (Boolean) -> Unit = {}) {
     val ctx = LocalContext.current
     val feed = state.feed
     val prefs = state.prefs
@@ -134,10 +134,16 @@ fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, o
                 verticalAlignment = Alignment.CenterVertically) {
                 Logo(28.dp)
                 Spacer(Modifier.weight(1f))
-                state.country?.let { cc ->
+                // International: where YouTube places us and whether a VPN is on. Local stays light.
+                if (!prefs.onlyHere) state.country?.let { cc ->
                     Text("${flag(cc)} $cc · " + stringResource(if (state.vpnOn) R.string.vpn_state_on else R.string.vpn_state_off),
                         color = if (state.vpnOn) Accent else Muted, fontSize = 13.sp)
                 }
+                // Local or international: one tap switches, as on the TV.
+                Spacer(Modifier.width(8.dp))
+                PChip(false, if (prefs.onlyHere) stringResource(R.string.only_here_on) else stringResource(R.string.only_here_off),
+                    { onLocal(!prefs.onlyHere) },
+                    leading = if (prefs.onlyHere) state.country?.let { flag(it) } ?: "📍" else "🌍")
                 Box(Modifier.size(48.dp).clip(CircleShape).clickable(onClick = onSettings), contentAlignment = Alignment.Center) {
                     Icon(Icons.Default.Settings, stringResource(R.string.settings), tint = Color.White, modifier = Modifier.size(22.dp))
                 }
@@ -198,12 +204,12 @@ fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, o
                     modifier = Modifier.padding(24.dp))
             }
         }
-        // "Only here" emptied this page, or nearly: say why, so Ralenti does not look broken.
+        // Local mode emptied this page, or nearly: say why, so Ralenti does not look broken.
         val hidden = if (feed == null || !prefs.onlyHere) 0 else hiddenCount(state, leagueKey)
         if (hidden > 0 && shown.sumOf { it.second.size } < 3) item(key = "hidden") {
             Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("🔒 " + pluralStringResource(R.plurals.hidden_here, hidden, hidden), color = Muted, fontSize = 14.sp)
-                PButton(stringResource(R.string.hidden_here_action), onSettings, primary = false)
+                Text(pluralStringResource(R.plurals.hidden_here, hidden, hidden), color = Muted, fontSize = 14.sp)
+                PButton(stringResource(R.string.hidden_here_action), { onLocal(false) }, primary = false)
             }
         }
         shown.forEach { (day, games) ->

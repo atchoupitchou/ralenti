@@ -52,7 +52,8 @@ fun PhoneApp(vm: AppViewModel) {
                     PhoneHome(state, onOpen = { push(PhoneScreen.Game(it.id)) },
                         onSettings = { push(PhoneScreen.Settings) },
                         onClubs = { push(PhoneScreen.Clubs(it)) },
-                        onRefresh = vm::refresh, onUpdate = vm::installUpdate)
+                        onRefresh = vm::refresh, onUpdate = vm::installUpdate,
+                        onLocal = { on -> vm.updatePrefs { it.copy(onlyHere = on) } })
                 }
                 is PhoneScreen.Game -> {
                     val m = state.feed?.matches?.find { it.id == s.id }

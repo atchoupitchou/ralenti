@@ -242,14 +242,19 @@
     <string name="reset_h">Löscht alle Einstellungen (Ligen, Vereine, Länge, Sprache, Player) und stellt die Fragen vom ersten Start erneut.</string>
     <string name="reset_btn">App zurücksetzen</string>
     <string name="reset_confirm">Zum Bestätigen erneut drücken</string>
-    <string name="only_here">Nur Videos, die hier laufen</string>
-    <string name="only_here_h">Blendet Videos aus, die YouTube in dem Land sperrt, in dem es dich sieht (folgt deinem VPN), dann Spiele ohne Video.</string>
-    <string name="only_here_off">Alles zeigen</string>
-    <string name="only_here_on">Nur hier</string>
+    <string name="only_here">Lokal oder international</string>
+    <string name="only_here_h">Lokal: nur Zusammenfassungen, die in dem Land laufen, in dem YouTube dich sieht (folgt deinem VPN), übersichtlicher ohne VPN. International: alle Sender. Der Knopf oben rechts schaltet um.</string>
+    <string name="only_here_off">International</string>
+    <string name="only_here_on">Lokal</string>
     <plurals name="hidden_here">
         <item quantity="one">%1$d Spiel ausgeblendet: nur in anderen Ländern</item>
         <item quantity="other">%1$d Spiele ausgeblendet: nur in anderen Ländern</item>
     </plurals>
-    <string name="hidden_here_action">Einstellung ändern</string>
-    <string name="hidden_here_vpn">Mit VPN ansehen</string>
+    <string name="hidden_here_action">International ansehen</string>
+    <string name="onb_vpn_t">Hast du ein VPN?</string>
+    <string name="onb_vpn_h">Manche Zusammenfassungen sind je nach Land gesperrt. Mit dem Knopf oben rechts kannst du jederzeit umschalten.</string>
+    <string name="onb_vpn_no">Nein: lokal</string>
+    <string name="onb_vpn_no_h">Nur, was dort läuft, wo du bist</string>
+    <string name="onb_vpn_yes">Ja: international</string>
+    <string name="onb_vpn_yes_h">Alle Sender: dein VPN wählt das Land</string>
 </resources>

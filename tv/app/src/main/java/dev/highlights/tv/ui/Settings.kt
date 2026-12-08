@@ -356,7 +356,29 @@ private val STEPS = listOf(
     Step(R.string.onb_leagues_t, R.string.onb_leagues_h),
     Step(R.string.onb_length_t, R.string.onb_length_h),
     Step(R.string.onb_lang_t, R.string.onb_lang_h),
+    Step(R.string.onb_vpn_t, R.string.onb_vpn_h),
 )
+
+/** First run: without a VPN, local (only what plays here); with one, international. */
+@Composable
+private fun ModePicker(local: Boolean, first: FocusRequester?, below: FocusRequester? = null, onPick: (Boolean) -> Unit) {
+    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        listOf(true to (R.string.onb_vpn_no to R.string.onb_vpn_no_h), false to (R.string.onb_vpn_yes to R.string.onb_vpn_yes_h))
+            .forEachIndexed { i, (l, texts) ->
+                OptionTile(
+                    selected = l == local,
+                    onClick = { onPick(l) },
+                    modifier = (if (i == 0 && first != null) Modifier.focusRequester(first) else Modifier)
+                        .then(if (below != null) Modifier.focusProperties { down = below } else Modifier),
+                    width = 340.dp, height = 122.dp,
+                ) {
+                    Text(if (l) "📍" else "🌍", fontSize = 22.sp, lineHeight = 30.sp)
+                    Text(stringResource(texts.first).uppercase(), fontFamily = Condensed, fontSize = 22.sp, color = Color.White, maxLines = 1)
+                    Text(stringResource(texts.second), color = Muted, fontSize = 14.sp)
+                }
+            }
+    }
+}
 
 /** What Ralenti is, before the three questions: each point says why one of them is asked. */
 private class IntroPoint(val icon: String, val title: Int, val text: Int)
@@ -431,7 +453,8 @@ fun OnboardingScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone:
                     update { it.copy(leagues = l) }
                 }
                 1 -> FormatPicker(p.format, first, below = next) { f -> update { it.copy(format = f) } }
-                else -> LanguagePicker(languagesOf(state), p.language, first, below = next) { l -> update { it.copy(language = l) } }
+                2 -> LanguagePicker(languagesOf(state), p.language, first, below = next) { l -> update { it.copy(language = l) } }
+                else -> ModePicker(p.onlyHere, first, below = next) { l -> update { it.copy(onlyHere = l) } }
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -466,8 +489,8 @@ private enum class SettingsTab(val title: Int, val icon: ImageVector) {
  */
 @Composable
 fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: () -> Unit,
-                   vpnTab: Boolean = false, onCheckUpdate: () -> Unit = {}, onOpenUpdate: () -> Unit = {}) {
-    var tab by rememberSaveable { mutableStateOf(if (vpnTab) SettingsTab.Vpn else SettingsTab.Leagues) }
+                   onCheckUpdate: () -> Unit = {}, onOpenUpdate: () -> Unit = {}) {
+    var tab by rememberSaveable { mutableStateOf(SettingsTab.Leagues) }
     val tabFocus = remember { SettingsTab.entries.associateWith { FocusRequester() } }
     var inContent by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { runCatching { tabFocus.getValue(tab).requestFocus() } }
@@ -615,12 +638,15 @@ private fun LazyListScope.vpnTab(state: UiState, update: ((Prefs) -> Prefs) -> U
     item {
         Section(stringResource(R.string.only_here), stringResource(R.string.only_here_h)) {
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                SmallTile(!p.onlyHere, stringResource(R.string.only_here_off), state.country?.let { flag(it) + " " + it } ?: "") {
-                    update { it.copy(onlyHere = false) }
-                }
+                // Local: where YouTube sees us, and how many games that hides.
                 SmallTile(p.onlyHere, stringResource(R.string.only_here_on),
-                    hiddenCount(state).let { n -> if (n > 0) pluralStringResource(R.plurals.hidden_here, n, n) else "" }) {
+                    listOfNotNull(state.country?.let { flag(it) + " " + it },
+                        hiddenCount(state).takeIf { it > 0 }?.let { n -> pluralStringResource(R.plurals.hidden_here, n, n) })
+                        .joinToString(" · ")) {
                     update { it.copy(onlyHere = true) }
+                }
+                SmallTile(!p.onlyHere, stringResource(R.string.only_here_off), "🌍 " + stringResource(R.string.onb_vpn_yes_h)) {
+                    update { it.copy(onlyHere = false) }
                 }
             }
         }

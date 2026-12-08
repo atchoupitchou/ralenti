@@ -412,10 +412,17 @@ private fun TopBar(state: UiState, actions: Actions, fmt: String?, counts: Map<S
         // A new version: one press to install it, no Downloader. Red, icon only: the row has no room left.
         if (state.update != null) TopButton(Icons.Default.Refresh, stringResource(R.string.update_short), actions.openUpdate,
             top, compact = true, highlight = true)
-        // Where YouTube places us, and whether a VPN is on: the way to the VPN screen.
-        val vpnState = stringResource(if (state.vpnOn) R.string.vpn_state_on else R.string.vpn_state_off)
-        TopButton(Icons.Default.Place, state.country?.let { "${flag(it)} $it · $vpnState" } ?: vpnState, actions.openVpnGuide, top,
-            highlight = state.vpnOn)
+        // Local (only what plays in the country YouTube sees us in) or international (every
+        // broadcaster): one press switches. Local is the light mode, for those without a VPN.
+        val local = state.prefs.onlyHere
+        TopButton(null, if (local) (state.country?.let { flag(it) + " " } ?: "") + stringResource(R.string.only_here_on)
+            else "🌍 " + stringResource(R.string.only_here_off), { actions.setLocal(!local) }, top)
+        // International: where YouTube places us, and whether a VPN is on: the way to the VPN screen.
+        if (!local) {
+            val vpnState = stringResource(if (state.vpnOn) R.string.vpn_state_on else R.string.vpn_state_off)
+            TopButton(Icons.Default.Place, state.country?.let { "${flag(it)} $it · $vpnState" } ?: vpnState, actions.openVpnGuide, top,
+                highlight = state.vpnOn)
+        }
         // Icons only, so the length tabs keep their room; the name shows while the button has focus.
         TopButton(Icons.Default.Star, stringResource(R.string.best_channels), actions.openSources, top, compact = true)
         TopButton(Icons.Default.Settings, stringResource(R.string.settings), actions.openSettings,
@@ -424,7 +431,7 @@ private fun TopBar(state: UiState, actions: Actions, fmt: String?, counts: Map<S
 }
 
 @Composable
-private fun TopButton(icon: ImageVector, label: String, onClick: () -> Unit, modifier: Modifier = Modifier,
+private fun TopButton(icon: ImageVector?, label: String, onClick: () -> Unit, modifier: Modifier = Modifier,
                       compact: Boolean = false, highlight: Boolean = false) {
     var focused by remember { mutableStateOf(false) }
     Box {
@@ -435,9 +442,9 @@ private fun TopButton(icon: ImageVector, label: String, onClick: () -> Unit, mod
             scale = ButtonDefaults.scale(focusedScale = 1.06f),
             contentPadding = PaddingValues(horizontal = if (compact) 10.dp else 14.dp, vertical = 6.dp),
         ) {
-            Icon(icon, label, modifier = Modifier.size(18.dp))
+            if (icon != null) Icon(icon, label, modifier = Modifier.size(18.dp))
             if (!compact) {
-                Spacer(Modifier.width(6.dp))
+                if (icon != null) Spacer(Modifier.width(6.dp))
                 Text(label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
             }
         }
@@ -507,14 +514,13 @@ private fun ShelfRow(shelf: Shelf, leagues: Map<String, League>, state: UiState,
     }
 }
 
-/** "N games hidden: only shown in other countries", with the way to the setting and to a VPN. */
+/** Local mode: "N games not shown here", with the way to the international mode. */
 @Composable
 private fun HiddenNote(count: Int, actions: Actions) {
     Row(Modifier.padding(horizontal = EDGE, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("🔒 " + pluralStringResource(R.plurals.hidden_here, count, count), color = Muted, fontSize = 15.sp)
-        Button(onClick = actions.openOnlyHere, colors = buttonColors()) { Text(stringResource(R.string.hidden_here_action)) }
-        Button(onClick = actions.openVpn, colors = buttonColors()) { Text(stringResource(R.string.hidden_here_vpn)) }
+        Text(pluralStringResource(R.plurals.hidden_here, count, count), color = Muted, fontSize = 15.sp)
+        Button(onClick = { actions.setLocal(false) }, colors = buttonColors()) { Text(stringResource(R.string.hidden_here_action)) }
     }
 }
 

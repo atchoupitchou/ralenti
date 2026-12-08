@@ -242,14 +242,19 @@
     <string name="reset_h">Efface tous tes choix (ligues, clubs, durée, langue, lecteur) et repose les questions du premier lancement.</string>
     <string name="reset_btn">Réinitialiser l’appli</string>
     <string name="reset_confirm">Appuie encore pour confirmer</string>
-    <string name="only_here">Seulement les vidéos visibles ici</string>
-    <string name="only_here_h">Cache les vidéos que YouTube bloque dans le pays où il te voit (il suit ton VPN), puis les matchs qui n\'en ont plus.</string>
-    <string name="only_here_off">Tout afficher</string>
-    <string name="only_here_on">Seulement ici</string>
+    <string name="only_here">Local ou international</string>
+    <string name="only_here_h">Local : seulement les résumés visibles dans le pays où YouTube te voit (il suit ton VPN), plus léger si tu n\'as pas de VPN. International : tous les diffuseurs. Le bouton en haut à droite bascule de l\'un à l\'autre.</string>
+    <string name="only_here_off">International</string>
+    <string name="only_here_on">Local</string>
     <plurals name="hidden_here">
         <item quantity="one">%1$d match caché : réservé à d\'autres pays</item>
         <item quantity="other">%1$d matchs cachés : réservés à d\'autres pays</item>
     </plurals>
-    <string name="hidden_here_action">Changer ce réglage</string>
-    <string name="hidden_here_vpn">Voir avec un VPN</string>
+    <string name="hidden_here_action">Voir en international</string>
+    <string name="onb_vpn_t">As-tu un VPN ?</string>
+    <string name="onb_vpn_h">Certains résumés sont bloqués selon le pays. Tu pourras changer à tout moment avec le bouton en haut à droite.</string>
+    <string name="onb_vpn_no">Non : local</string>
+    <string name="onb_vpn_no_h">Seulement les résumés visibles là où tu es</string>
+    <string name="onb_vpn_yes">Oui : international</string>
+    <string name="onb_vpn_yes_h">Tous les diffuseurs : ton VPN choisit le pays</string>
 </resources>

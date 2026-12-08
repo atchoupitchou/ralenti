@@ -243,14 +243,19 @@
     <string name="reset_h">Clears every choice (leagues, clubs, length, language, player) and goes back to the first-run questions.</string>
     <string name="reset_btn">Reset the app</string>
     <string name="reset_confirm">Press again to confirm</string>
-    <string name="only_here">Only videos I can watch here</string>
-    <string name="only_here_h">Hides the videos YouTube blocks in the country it sees you in (it follows your VPN), then the games left without any.</string>
-    <string name="only_here_off">Show everything</string>
-    <string name="only_here_on">Only here</string>
+    <string name="only_here">Local or international</string>
+    <string name="only_here_h">Local: only the highlights you can watch in the country YouTube sees you in (it follows your VPN), lighter if you have no VPN. International: every broadcaster. The button at the top right switches between them.</string>
+    <string name="only_here_off">International</string>
+    <string name="only_here_on">Local</string>
     <plurals name="hidden_here">
         <item quantity="one">%1$d game hidden: only shown in other countries</item>
         <item quantity="other">%1$d games hidden: only shown in other countries</item>
     </plurals>
-    <string name="hidden_here_action">Change this setting</string>
-    <string name="hidden_here_vpn">Watch with a VPN</string>
+    <string name="hidden_here_action">See international</string>
+    <string name="onb_vpn_t">Do you have a VPN?</string>
+    <string name="onb_vpn_h">Some highlights are blocked depending on the country. You can switch any time with the button at the top right.</string>
+    <string name="onb_vpn_no">No: local</string>
+    <string name="onb_vpn_no_h">Only the highlights you can watch where you are</string>
+    <string name="onb_vpn_yes">Yes: international</string>
+    <string name="onb_vpn_yes_h">Every broadcaster: your VPN picks the country</string>
 </resources>

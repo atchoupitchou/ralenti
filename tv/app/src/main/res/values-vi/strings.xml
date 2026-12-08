@@ -234,14 +234,19 @@
     <string name="reset_h">Xóa mọi lựa chọn (giải đấu, câu lạc bộ, thời lượng, ngôn ngữ, trình phát) và quay lại các câu hỏi lần đầu mở ứng dụng.</string>
     <string name="reset_btn">Đặt lại ứng dụng</string>
     <string name="reset_confirm">Nhấn lần nữa để xác nhận</string>
-    <string name="only_here">Chỉ video xem được ở đây</string>
-    <string name="only_here_h">Ẩn các video YouTube chặn ở quốc gia nơi nó thấy bạn (theo VPN của bạn), rồi ẩn các trận không còn video nào.</string>
-    <string name="only_here_off">Hiện tất cả</string>
-    <string name="only_here_on">Chỉ ở đây</string>
+    <string name="only_here">Trong nước hay quốc tế</string>
+    <string name="only_here_h">Trong nước: chỉ các video highlight xem được ở quốc gia nơi YouTube thấy bạn (theo VPN của bạn), gọn hơn nếu bạn không có VPN. Quốc tế: mọi đài. Nút ở góc trên bên phải để chuyển qua lại.</string>
+    <string name="only_here_off">Quốc tế</string>
+    <string name="only_here_on">Trong nước</string>
     <plurals name="hidden_here">
         <item quantity="one">Đã ẩn %1$d trận: chỉ xem được ở nước khác</item>
         <item quantity="other">Đã ẩn %1$d trận: chỉ xem được ở nước khác</item>
     </plurals>
-    <string name="hidden_here_action">Đổi cài đặt này</string>
-    <string name="hidden_here_vpn">Xem bằng VPN</string>
+    <string name="hidden_here_action">Xem bản quốc tế</string>
+    <string name="onb_vpn_t">Bạn có VPN không?</string>
+    <string name="onb_vpn_h">Một số video highlight bị chặn tùy quốc gia. Bạn có thể đổi bất cứ lúc nào bằng nút ở góc trên bên phải.</string>
+    <string name="onb_vpn_no">Không: trong nước</string>
+    <string name="onb_vpn_no_h">Chỉ những gì xem được nơi bạn ở</string>
+    <string name="onb_vpn_yes">Có: quốc tế</string>
+    <string name="onb_vpn_yes_h">Mọi đài: VPN của bạn chọn quốc gia</string>
 </resources>

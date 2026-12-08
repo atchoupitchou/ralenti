@@ -31,7 +31,6 @@ sealed interface Screen {
     data class MatchDetail(val id: String, val fmt: String? = null) : Screen
     data object Sources : Screen
     data object Settings : Screen
-    data object SettingsVpn : Screen  // straight to the VPN tab, where "only here" is
     data object Vpn : Screen
     data object Update : Screen
     data class Clubs(val league: String) : Screen
@@ -48,7 +47,7 @@ class Actions(
     val openUrl: (String) -> Unit,
     val openUpdate: () -> Unit = {},
     val openClubs: (String) -> Unit = {},
-    val openOnlyHere: () -> Unit = {},
+    val setLocal: (Boolean) -> Unit = {},  // local: only what plays here; international: every broadcaster
 )
 
 @Composable
@@ -116,7 +115,7 @@ fun App(vm: AppViewModel) {
         openUrl = { url -> Launcher.openUrl(ctx, url, state.prefs.player) },
         openUpdate = { if (stack.last() != Screen.Update) push(Screen.Update) },
         openClubs = { lg -> if (stack.last() !is Screen.Clubs) push(Screen.Clubs(lg)) },
-        openOnlyHere = { push(Screen.SettingsVpn) },
+        setLocal = { on -> vm.updatePrefs { it.copy(onlyHere = on) } },
     )
 
     HighlightsTheme {
@@ -144,8 +143,7 @@ fun App(vm: AppViewModel) {
                     var offers by rememberSaveable { mutableStateOf(false) }
                     if (state.vpnOn && !offers) VpnSwitchScreen(state, onOffers = { offers = true }) else VpnScreen(state)
                 }
-                Screen.Settings, Screen.SettingsVpn -> SettingsScreen(state, vm::updatePrefs, onDone = { stack = stack.dropLast(1) },
-                    vpnTab = s == Screen.SettingsVpn,
+                Screen.Settings -> SettingsScreen(state, vm::updatePrefs, onDone = { stack = stack.dropLast(1) },
                     onCheckUpdate = { vm.checkUpdate(manual = true) }, onOpenUpdate = actions.openUpdate)
                 Screen.Update -> if (state.update == null) pop() else
                     UpdateScreen(state, onInstall = vm::installUpdate, onLater = { stack = stack.dropLast(1) })
