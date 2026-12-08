@@ -2,7 +2,7 @@
 
 - **Proposée le :** 2026-12-08, par l'utilisateur
 - **Type :** source de données (calendriers)
-- **Statut :** proposée
+- **Statut :** acceptée
 
 ## L'idée
 
@@ -57,4 +57,10 @@ et V.League (le basket est dans une API séparée du même fournisseur). L'offre
 
 ## Décision
 
-À venir.
+2026-12-08, l'utilisateur : oui aux deux.
+- Les quatre sources officielles (football-data pour le Brasileirão, UEFA, EuroLeague, MLS) :
+  confiées à l'agent Android.
+- Le calendrier saisi à la main : préparé par l'agent périmètre dans `perimetre/calendriers/`,
+  puis repris par l'agent Android dans le crawler.
+- La clé API-Football reste dans `backend/.env`. L'utilisateur prendra une offre payante si
+  Ralenti rapporte de l'argent un jour.
