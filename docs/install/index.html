@@ -12,6 +12,7 @@
 <link rel="alternate" hreflang="de" href="https://ralenti.app/de/">
 <link rel="alternate" hreflang="es" href="https://ralenti.app/es/">
 <link rel="alternate" hreflang="it" href="https://ralenti.app/it/">
+<link rel="alternate" hreflang="pt" href="https://ralenti.app/pt/">
 <link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <script>
@@ -30,7 +31,7 @@
 </script>
 <script>
   (function () {
-    var pages = {"fr": "./", "en": "en/", "de": "de/", "es": "es/", "it": "it/"}, hints = {"en": ["Read this page in English", "No thanks"], "de": ["Diese Seite auf Deutsch lesen", "Nein danke"], "es": ["Leer esta página en español", "No, gracias"], "it": ["Leggi questa pagina in italiano", "No, grazie"]}, pick;
+    var pages = {"fr": "./", "en": "en/", "de": "de/", "es": "es/", "it": "it/", "pt": "pt/"}, hints = {"en": ["Read this page in English", "No thanks"], "de": ["Diese Seite auf Deutsch lesen", "Nein danke"], "es": ["Leer esta página en español", "No, gracias"], "it": ["Leggi questa pagina in italiano", "No, grazie"], "pt": ["Ler esta página em português", "Não, obrigado"]}, pick;
     try { pick = localStorage.getItem("lang"); } catch (e) {}
     if (pick) {
       if (pick !== "fr" && pick in pages) location.replace(pages[pick] + location.hash);
@@ -203,7 +204,7 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="96" height="32"><span>Ralenti</span></a>
-    <nav class="langs" aria-label="Langue"><a href="" hreflang="fr" lang="fr" aria-current="page">FR</a><a href="en/" hreflang="en" lang="en">EN</a><a href="de/" hreflang="de" lang="de">DE</a><a href="es/" hreflang="es" lang="es">ES</a><a href="it/" hreflang="it" lang="it">IT</a></nav>
+    <nav class="langs" aria-label="Langue"><a href="" hreflang="fr" lang="fr" aria-current="page">FR</a><a href="en/" hreflang="en" lang="en">EN</a><a href="de/" hreflang="de" lang="de">DE</a><a href="es/" hreflang="es" lang="es">ES</a><a href="it/" hreflang="it" lang="it">IT</a><a href="pt/" hreflang="pt" lang="pt">PT</a></nav>
   </div>
 </header>
 

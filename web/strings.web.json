@@ -103,5 +103,26 @@
     "web_vpn_blocked": "Alcune versioni sono bloccate in {1}.",
     "web_vpn_where_h": "Tra le versioni delle tue leghe bloccate qui.",
     "web_vpn_tv": "Le TV Samsung e LG non hanno app VPN: configura la VPN sul router o usa il suo Smart DNS."
+  },
+  "pt": {
+    "web_country": "País",
+    "web_country_h": "De onde estás a ver, segundo a tua ligação. As versões bloqueadas neste país são assinaladas e ficam para o fim. Com um Smart DNS, escolhe o país que ele te dá.",
+    "web_country_unknown": "Não sei",
+    "web_country_auto": "Automático",
+    "web_open_youtube": "Abrir no YouTube",
+    "web_no_embed": "Este canal só permite os seus vídeos no YouTube.",
+    "web_none_here": "Nenhuma versão passa aqui.",
+    "web_play": "Reproduzir",
+    "web_fullscreen": "Ecrã inteiro",
+    "web_updated": "Feed atualizado {1}",
+    "web_android": "App Android",
+    "web_source": "Código-fonte",
+    "web_remote": "Comando: ◀ ▶ 10 s, OK pausa, ▼ para as versões.",
+    "web_vpn_intro": "Alguns resumos só passam em certos países. Com uma VPN, o teu dispositivo faz-se passar por outro país.",
+    "web_vpn_you_are": "Pareces estar em {1}",
+    "web_vpn_see": "Ver a oferta",
+    "web_vpn_blocked": "Há versões bloqueadas em {1}.",
+    "web_vpn_where_h": "Entre as versões das tuas ligas bloqueadas aqui.",
+    "web_vpn_tv": "As TV Samsung e LG não têm app de VPN: instala a VPN no teu router ou usa o Smart DNS dela."
   }
 }

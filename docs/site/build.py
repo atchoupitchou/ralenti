@@ -1,7 +1,7 @@
 """Builds the ralenti.app install site in every language the app speaks.
 
 French lives at the root (the address people type in Downloader), the others under /en/, /de/,
-/es/, /it/. On a first visit to the root, a browser in another language is offered its own page
+/es/, /it/, /pt/. On a first visit to the root, a browser in another language is offered its own page
 (English when we don't speak it) without being moved, so search engines index the French page;
 a language picked on the site is remembered and honoured at once.
 
@@ -12,7 +12,7 @@ from pathlib import Path
 from string import Template
 
 OUT = Path(__file__).resolve().parent.parent / "install"
-LANGS = ["fr", "en", "de", "es", "it"]
+LANGS = ["fr", "en", "de", "es", "it", "pt"]
 ROOT_LANG = "fr"
 
 
@@ -630,6 +630,126 @@ T: dict[str, dict[str, str]] = {
         sport_football="Calcio",
         sport_rugby="Rugby",
     ),
+    "pt": dict(
+        title="Ralenti, todos os resumos dos teus jogos num só lugar",
+        description="O Ralenti reúne os resumos que as ligas e as televisões publicam no YouTube, na Android "
+                    "TV, no telemóvel, em TV Samsung ou LG, no iPhone e no computador. Grátis, sem "
+                    "publicidade, sem conta.",
+        lang="Cada país tem os seus comentadores. O Ralenti põe em destaque os da tua língua e propõe as "
+             "outras versões, se quiseres.",
+        languages="Língua",
+        h1="Todos os resumos dos teus jogos, <em>num só lugar</em>",
+        lead="Acabou procurar canal a canal. O Ralenti reúne os resumos que as ligas e as televisões publicam"
+             " no YouTube, das competições que segues. Grátis, sem publicidade, sem conta.",
+        download="Transferir a app",
+        how="Como instalar",
+        get_atv="Para Android TV e Google TV. Instala-se a partir da TV em poucos minutos.",
+        get_phone="Para telemóveis Android. Instala-se num minuto.",
+        open="Abrir o Ralenti",
+        get_tv="Nada para instalar: o Ralenti abre no navegador da TV. Adiciona-o aos favoritos para o "
+               "encontrares.",
+        get_ios="Nada para instalar: abre o Ralenti no Safari e depois <b>Partilhar → Adicionar ao ecrã "
+                "principal</b>.",
+        open_web="Abrir a versão web",
+        install_tv="Instalar na minha TV",
+        get_desk="Para a tua TV: escreve <code>ralenti.app/tv</code> no navegador dela (Samsung, LG) ou "
+                 "instala a app na Android TV.",
+        other="Outro dispositivo?",
+        open_src="Código aberto, no GitHub",
+        shot_alt="O ecrã inicial do Ralenti na TV: o último jogo em destaque e uma fila por liga",
+        leagues="Escolhe as tuas competições e a ordem delas: uma fila por liga na TV, um filtro por liga no "
+                "telemóvel.",
+        leagues_t="As tuas ligas",
+        length="Um jogo sai muitas vezes em vários formatos: os golos, o resumo, o jogo condensado. O Ralenti"
+               " mostra o que preferes.",
+        length_t="A tua duração",
+        lang_t="A tua língua",
+        version="Versão {v} · {n} MB",
+        versions_alt="As versões de um jogo, da melhor para ti à menos adequada",
+        versions_cap="Todas as versões de um jogo, a melhor para ti primeiro.",
+        player_alt="As definições de reprodução: leitor, resolução, legendas",
+        player_cap="Os vídeos veem-se na app, em 1080p, sem legendas a não ser que as queiras.",
+        cov="Futebol, basquetebol e râguebi, por agora. Escolhes as tuas na primeira vez que abres a app.",
+        cov_t="As competições",
+        phone="A mesma app instala-se num telemóvel Android. O feed organiza os jogos por dia, com um filtro "
+              "por liga e por formato. Na página de um jogo, o vídeo fica em cima e as outras versões por "
+              "baixo. Roda o telemóvel para o ver em ecrã inteiro.",
+        phone_t="Também no telemóvel",
+        feed_alt="O feed do Ralenti num telemóvel, filtrado pela Premier League",
+        feed_cap="O feed, dia a dia.",
+        game_alt="A página de um jogo num telemóvel: o vídeo em cima, as versões por baixo",
+        game_cap="Um jogo e todas as suas versões.",
+        web="Numa TV Samsung ou LG, num iPhone, num iPad ou num computador, o Ralenti abre no navegador em "
+            "<code>ralenti.app/tv</code>. Basta o comando.",
+        web_t="A versão web, sem instalar nada",
+        web_btn="Abrir ralenti.app/tv",
+        inst_t="Instalar o Ralenti",
+        inst_lead="Escolhe o teu dispositivo e segue os passos.",
+        tv_t="Na Android TV ou Google TV",
+        tv1="Na TV, instala a app <b>Downloader</b> (da AFTVnews) a partir da Play Store.",
+        tv2="Abre o Downloader, escreve <code>ralenti.app</code> no campo do endereço e depois <b>Go</b>.",
+        tv3="Nesta página, escolhe <b>Transferir a app</b>.",
+        tv4="O Android pergunta se o Downloader pode instalar apps. É normal para uma app fora da Play Store:"
+            " aceita (Definições → Apps → Segurança → Fontes desconhecidas → Downloader).",
+        tv5="<b>Instalar</b> e depois <b>Abrir</b>. Três perguntas (ligas, duração, língua) e está pronto.",
+        tv_other_t="Na TV, de outra forma",
+        tv_other1="<b>A partir de um telemóvel</b>: transfere o ficheiro para o telemóvel e envia-o para a TV"
+                  " com a app «Send Files to TV».",
+        tv_other2="<b>A partir de um computador</b>: ativa a depuração ADB na TV e depois <code>adb connect "
+                  "IP_DA_TV</code> e <code>adb install ralenti.apk</code>.",
+        st_t="Numa TV Samsung ou LG",
+        st1="Abre o navegador da TV: <b>Internet</b> na Samsung, <b>Navegador Web</b> na LG.",
+        st2="Na barra de endereço, escreve <code>ralenti.app/tv</code> com o comando.",
+        st3="Adiciona a página aos favoritos do navegador. Da próxima vez, o Ralenti está a dois cliques.",
+        st4="Três perguntas (ligas, duração, língua) e está pronto.",
+        ios_t="No iPhone ou iPad",
+        io1="Abre <code>ralenti.app/tv</code> no Safari.",
+        io2="Toca em <b>Partilhar</b> e depois em <b>Adicionar ao ecrã principal</b>.",
+        io3="Abre o Ralenti a partir do novo ícone: aparece em ecrã inteiro, como uma app.",
+        ph_t="Num telemóvel Android",
+        ph1="No telemóvel, abre <code>ralenti.app</code> no navegador e escolhe <b>Transferir a app</b>.",
+        ph2="Abre o ficheiro transferido. O Android pede para autorizar o navegador a instalar apps: aceita.",
+        ph3="<b>Instalar</b> e depois <b>Abrir</b>. As mesmas três perguntas, e está pronto.",
+        desk_t="Num computador",
+        dk1="Abre <code>ralenti.app/tv</code> no teu navegador. Nada para instalar.",
+        dk2="Para ver na TV, escolhe antes a tua TV na lista acima.",
+        updates="O Ralenti atualiza-se a partir da app. Quando sai uma versão, aparece um botão verde no topo"
+                " do ecrã inicial (ou em Definições → Sobre). O Android pede para confirmar e as tuas "
+                "definições mantêm-se. Da primeira vez, é preciso autorizar o Ralenti a instalar apps.",
+        updates_t="Atualizações",
+        updates_old="Se tens uma versão anterior à 0.5, instala uma última vez com o Downloader. Substitui a "
+                    "antiga e mantém as tuas definições.",
+        lim_t="Bom saber antes de começar",
+        lim1="O Ralenti não envia notificações: abres a app quando queres ver os resumos do dia.",
+        lim2="Alguns canais só permitem os seus vídeos no YouTube. O vídeo abre então na app do YouTube (ou "
+             "no SmartTube, se o tiveres); a versão web propõe abri-lo lá.",
+        lim3="Alguns resumos só passam em certos países. O Ralenti mostra-te primeiro os que podes ver.",
+        vpn_t="E para que serve uma VPN?",
+        vpn1="Para a maioria dos jogos, não precisas. Mas alguns canais reservam os resumos a certos países: "
+             "a partir de Portugal, o vídeo de um canal americano pode estar bloqueado.",
+        vpn2="Nesse caso, o Ralenti passa para outra versão do mesmo jogo, se houver. Se não houver, uma VPN "
+             "faz passar a tua ligação por outro país, e o vídeo abre como se lá estivesses.",
+        vpn3="O ecrã <b>VPN</b> da app compara algumas ofertas. Alguns links são de afiliado: se subscreveres"
+             " através deles, o Ralenti recebe uma comissão. O ecrã indica-o oferta a oferta.",
+        who_t="Quem está por trás do Ralenti",
+        who1="Um projeto independente, sem ligação a nenhuma liga, clube, televisão ou ao YouTube. O código é"
+             " aberto: qualquer pessoa pode verificar o que a app faz.",
+        who2="Sem conta, sem email, sem número. A app transfere a lista de resumos de ralenti.app e guarda as"
+             " tuas definições no teu dispositivo. A versão web também pergunta o teu país, para saber que "
+             "resumos passam onde estás. Os vídeos vêm do YouTube, que aplica as suas próprias regras.",
+        who3="Uma pergunta, um erro? Escreve-nos no <a "
+             "href=\"https://github.com/atchoupitchou/ralenti/issues\">GitHub</a>.",
+        source="código-fonte",
+        fonts="tipos de letra Big Shoulders e Barlow com licença SIL Open Font",
+        dev_atv="Android TV, Google TV",
+        dev_desk="Computador",
+        dev_ios="iPhone, iPad",
+        dev_phone="Telemóvel Android",
+        dev_tv="TV Samsung ou LG",
+        sport_basketball="Basquetebol",
+        sport_football="Futebol",
+        sport_rugby="Râguebi",
+    ),
 }
 
 PAGE = Template("""<!DOCTYPE html>
@@ -958,6 +1078,7 @@ LANG_HINT = {
     "de": ("Diese Seite auf Deutsch lesen", "Nein danke"),
     "es": ("Leer esta página en español", "No, gracias"),
     "it": ("Leggi questa pagina in italiano", "No, grazie"),
+    "pt": ("Ler esta página em português", "Não, obrigado"),
 }
 
 REDIRECT = Template("""<script>
