@@ -21,7 +21,7 @@ from zoneinfo import ZoneInfo
 SITE = "https://ralenti.app"
 PARIS = ZoneInfo("Europe/Paris")
 HERE = "FR"  # the pages answer "where can I watch it from France"
-LEAGUES = {"ligue1": "Ligue 1"}
+LEAGUES = {"ligue1": "Ligue 1", "epl": "Premier League"}
 FMT = {"short": "Les buts", "extended": "Le résumé", "condensed": "Le match condensé"}
 LANG = {"fr": "français", "en": "anglais", "es": "espagnol", "pt": "portugais", "de": "allemand",
         "it": "italien", "nl": "néerlandais", "tr": "turc", "ar": "arabe"}

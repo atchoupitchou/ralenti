@@ -27,13 +27,13 @@ from .classify import _ALIAS_RE, _ALIASES, normalize, team_name
 log = logging.getLogger(__name__)
 
 API = "https://api.football-data.org/v4"
-COMPETITIONS = {"ligue1": "FL1"}  # our league key -> football-data.org competition code
+COMPETITIONS = {"ligue1": "FL1", "epl": "PL"}  # our league key -> football-data.org competition code
 FETCH_EVERY = 3600
 # Versions of a game come out from the final whistle to a few days later (weekly round-ups).
 VIDEOS_FROM = -3600
 VIDEOS_UNTIL = 4 * 86400
 # football-data.org names our aliases don't cover: their team id -> our key.
-TEAM_OVERRIDES: dict[str, dict[int, str]] = {"ligue1": {}}
+TEAM_OVERRIDES: dict[str, dict[int, str]] = {"ligue1": {}, "epl": {}}
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS fd_matches (
