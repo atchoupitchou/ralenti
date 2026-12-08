@@ -279,6 +279,20 @@
     if (UI === "fr" && d.getDate() === 1) s = s.replace(/\b1 /, "1er ");  // "mardi 1er décembre"
     return s.charAt(0).toUpperCase() + s.slice(1);
   }
+  /**
+   * When a game is played, short: "MAR 2/12 18h00" (fr), "TUE 2/12 18:00". The time only with a known
+   * kick-off; otherwise the day comes from the first video, close enough.
+   */
+  function kickLabel(m) {
+    var d = new Date((m.kickoff || m.date) * 1000), wd = "";
+    try { wd = d.toLocaleDateString(UI, { weekday: "short" }).replace(/\.$/, "").toUpperCase(); } catch (e) { /* old browser */ }
+    var s = (wd ? wd + " " : "") + d.getDate() + "/" + (d.getMonth() + 1);
+    if (m.kickoff) {
+      var hh = ("0" + d.getHours()).slice(-2), mm = ("0" + d.getMinutes()).slice(-2);
+      s += " " + hh + (UI === "fr" ? "h" : ":") + mm;
+    }
+    return s;
+  }
   function fmtLabel(f) { return t(f === "short" ? "fmt_short" : f === "condensed" ? "fmt_condensed" : "fmt_extended"); }
   function thumb(id) { return "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg"; }
   function source(key) { return (feed && feed.sources && feed.sources[key]) || { name: key, country: "" }; }
@@ -477,7 +491,7 @@
       root.appendChild(el("h2", { class: "day" }, homeFilter.league ? k : dayLabel(byDay[k][0][0].date)));
       root.appendChild(el("div", { class: "grid" }, byDay[k].map(function (p) { return card(p[0], p[1], !homeFilter.league); })));
     });
-    if (nextFocus) root.appendChild(el("div", { class: "more" },
+    if (nextFocus) root.appendChild(el("div", { class: "load-more" },
       button({ class: "btn ghost", "data-key": "more", onclick: function () {
         homeFilter.more = more + 1;
         try { sessionStorage.setItem(STORE + ".filter", JSON.stringify(homeFilter)); } catch (e) { /* ignore */ }
@@ -526,7 +540,7 @@
   function card(m, v, showLeague) {
     var lg = leaguesByKey[m.league] || { name: m.league, color: "#888" };
     var blocked = availableIn(v, prefs.country) === false;
-    var meta = [source(v.src).short || source(v.src).name, ago(v.published)];
+    var meta = [source(v.src).short || source(v.src).name];
     if (m.videos.length > 1) meta.push(t("versions_n", m.videos.length));
     return button({ class: "card", "data-key": "m-" + m.id, onclick: function () { go("#/m/" + encodeURIComponent(m.id)); } },
       el("div", { class: "thumb" },
@@ -534,7 +548,8 @@
         v.dur ? el("span", { class: "dur" }, duration(v.dur)) : null,
         blocked ? el("span", { class: "lock", html: ICON.lock }) : null),
       el("div", { class: "txt" },
-        showLeague ? el("div", { class: "league" }, el("i", { style: "background:" + safeColor(lg.color) }), lg.name) : null,
+        el("div", { class: "league" }, el("time", { class: "kick" }, kickLabel(m)),
+          showLeague ? [el("i", { style: "background:" + safeColor(lg.color) }), lg.name] : null),
         el("div", { class: "teams" }, m.home + " – " + m.away),
         el("div", { class: "meta" }, meta.join(" · "))));
   }
@@ -609,7 +624,7 @@
     var noneHere = m.videos.every(function (v) { return availableIn(v, prefs.country) === false; });
     add(info, [
       el("h1", null, m.home + " – " + m.away),
-      el("div", { class: "sub" }, t("versions_n", m.videos.length) + " · " + ago(m.date)),
+      el("div", { class: "sub" }, el("time", { class: "kick" }, kickLabel(m)), " · " + t("versions_n", m.videos.length)),
       noneHere && (hasVpnOffers() || vpnState() === "on") ? el("div", { class: "vpn-note" },
         el("span", null, t("web_vpn_all_blocked", countryName(prefs.country))),
         button({ class: "btn ghost", "data-key": "to-vpn", onclick: function () { go("#/vpn"); } },
