@@ -251,6 +251,7 @@
     down: '<svg viewBox="0 0 24 24"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg>',
     lock: '<svg viewBox="0 0 24 24"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-9-2a3 3 0 0 1 6 0v2H9z"/></svg>',
     play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+    person: '<svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4 0-9 2-9 5.5V21h18v-1.5C21 16 16 14 12 14z"/></svg>',
     pin: '<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>'
   };
   function flag(cc) {
@@ -446,11 +447,13 @@
         prefs.onlyHere ? (prefs.country ? flag(prefs.country) + " " : "") + t("only_here_on") : "\uD83C\uDF0D " + t("only_here_off")),
       // International: where you appear to be, and the way to the VPN screen (the app's 📍 button).
       prefs.onlyHere ? null : hasVpnOffers()
-        ? button({ class: "where-btn", "data-key": "to-vpn-top", "aria-label": t("vpn_headline"), onclick: function () { go("#/vpn"); } },
-            el("span", { class: "pin", html: ICON.pin }),
-            prefs.country ? el("span", { class: "cc" }, flag(prefs.country), el("span", { class: "code" }, " " + prefs.country)) : null,
-            el("span", { class: "vpn" + (vpnState() ? " " + vpnState() : "") },
-              vpnState() === "on" ? t("vpn_state_on") : vpnState() === "off" ? t("vpn_state_off") : "VPN"))
+        ? (function () {
+            var label = (prefs.country ? flag(prefs.country) + " " + prefs.country + " · " : "") +
+              (vpnState() === "on" ? t("vpn_state_on") : vpnState() === "off" ? t("vpn_state_off") : "VPN");
+            return button({ class: "where-btn icon-only" + (vpnState() === "on" ? " vpn-on" : ""), "data-key": "to-vpn-top",
+              "aria-label": label, title: label, onclick: function () { go("#/vpn"); } },
+              el("span", { class: "pin", html: ICON.pin }), el("span", { class: "tip", "aria-hidden": "true" }, label));
+          })()
         : prefs.country ? el("span", { class: "where" }, flag(prefs.country) + " " + prefs.country) : null,
       button({ class: "icon-btn", "aria-label": t("settings"), "data-key": "settings", html: ICON.gear, onclick: function () { go("#/settings"); } }));
   }
@@ -471,6 +474,12 @@
       try { sessionStorage.setItem(STORE + ".filter", JSON.stringify(homeFilter)); } catch (e) { /* ignore */ }
       render();
     }
+    var fmtHas = {};
+    feed.matches.forEach(function (m) {
+      if (homeFilter.league ? m.league !== homeFilter.league : prefs.leagues.indexOf(m.league) < 0) return;
+      if (!teamShown(m)) return;
+      m.videos.forEach(function (v) { if (visibleHere(v)) fmtHas[v.fmt] = true; });
+    });
     root.appendChild(el("div", { class: "filters" },
       el("div", { class: "chips" },
         button({ class: "chip" + (homeFilter.league ? "" : " on"), "data-key": "lg-all", onclick: function () { setFilter("league", null); } }, t("tab_all")),
@@ -481,6 +490,8 @@
         })),
       el("div", { class: "chips" }, teamsChip(homeFilter.league),
         [[null, "tab_all"], ["short", "tab_short"], ["extended", "tab_extended"], ["condensed", "tab_condensed"]].map(function (f) {
+        // Lengths with nothing to show are left out: fewer words in the bar (Home.kt).
+        if (f[0] && homeFilter.fmt !== f[0] && !fmtHas[f[0]]) return null;
         return button({ class: "chip" + (homeFilter.fmt === f[0] ? " on" : ""), "data-key": "fmt-" + f[0],
           onclick: function () { setFilter("fmt", f[0]); } }, t(f[1]));
       }))));
@@ -553,8 +564,10 @@
     var lg = league && leaguesByKey[league];
     if (!lg || !(lg.teams || []).length) return null;
     var c = clubsOf(league);
-    return button({ class: "chip teams-chip" + (c ? " on" : ""), "data-key": "teams", onclick: function () { go("#/teams/" + encodeURIComponent(league)); } },
-      t("clubs") + " · " + (!c ? t("clubs_all") : c.length ? t("clubs_count", c.length, lg.teams.length) : t("clubs_none")));
+    var label = t("clubs") + " · " + (!c ? t("clubs_all") : c.length ? t("clubs_count", c.length, lg.teams.length) : t("clubs_none"));
+    return button({ class: "chip teams-chip icon-only" + (c ? " on" : ""), "data-key": "teams", "aria-label": label, title: label,
+      onclick: function () { go("#/teams/" + encodeURIComponent(league)); } },
+      el("span", { class: "ic", html: ICON.person }), el("span", { class: "tip", "aria-hidden": "true" }, label));
   }
 
   function teamsView() {
@@ -585,9 +598,8 @@
   function card(m, v, showLeague) {
     var lg = leaguesByKey[m.league] || { name: m.league, color: "#888" };
     var blocked = availableIn(v, prefs.country) === false;
-    var meta = [source(v.src).short || source(v.src).name];
-    var nHere = m.videos.filter(visibleHere).length;
-    if (nHere > 1) meta.push(t("versions_n", nHere));
+    // The league's own channel goes unsaid: the picture and the row already name the league.
+    var meta = source(v.src).official ? [] : [source(v.src).short || source(v.src).name];
     return button({ class: "card", "data-key": "m-" + m.id, onclick: function () { go("#/m/" + encodeURIComponent(m.id)); } },
       el("div", { class: "thumb" },
         el("img", { src: thumb(v.id), alt: "", loading: "lazy" }),
@@ -597,7 +609,7 @@
         el("div", { class: "league" }, el("time", { class: "kick" }, kickLabel(m)),
           showLeague ? [el("i", { style: "background:" + safeColor(lg.color) }), lg.name] : null),
         el("div", { class: "teams" }, m.home + " – " + m.away),
-        el("div", { class: "meta" }, meta.join(" · "))));
+        meta.length ? el("div", { class: "meta" }, meta.join(" · ")) : null));
   }
   function safeColor(c) { return /^#[0-9A-Fa-f]{3,8}$/.test(c || "") ? c : "#888"; }
 

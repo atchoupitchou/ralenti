@@ -41,7 +41,7 @@ html.tv .focusable:focus { outline: none; box-shadow: 0 0 0 .22rem var(--accent)
 html.tv .card:focus, html.tv .version:focus { transform: scale(1.03); }
 
 /* ---------- Header and filters ---------- */
-.top { display: flex; align-items: center; gap: 12px; padding: calc(10px + var(--safe-top)) 0 6px; }
+.top { position: relative; z-index: 6; display: flex; align-items: center; gap: 12px; padding: calc(10px + var(--safe-top)) 0 6px; }
 .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
 .brand img { height: 28px; height: clamp(24px, 20px + 1vw, 34px); }
 .brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: 30px; font-size: clamp(26px, 20px + 1.4vw, 38px); text-transform: uppercase; }
@@ -343,3 +343,17 @@ html.tv .onb-body.fwd, html.tv .onb-body.back { animation: onb-fade .25s both; }
 :lang(th) body { line-height: 1.6; font-family: Barlow, "Noto Sans Thai", "Leelawadee UI", Thonburi, Tahoma, system-ui, sans-serif; }
 
 .hidden-here { margin: 16px 0; }
+
+/* Icon-only buttons (clubs, country · VPN): the name shows under the icon on focus or hover. */
+.icon-only { position: relative; justify-content: center; }
+.chip.icon-only { padding: 6px 10px; }
+.where-btn.icon-only { padding: 4px; width: 38px; }
+.icon-only .ic svg { width: 18px; height: 18px; fill: currentColor; display: block; }
+.where-btn.vpn-on::after { content: ""; position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.icon-only .tip { display: none; position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); z-index: 5;
+  padding: 4px 10px; border-radius: 8px; background: var(--panel2); color: #fff; font-size: .8rem; font-weight: 600; white-space: nowrap; pointer-events: none; }
+.icon-only:focus-visible .tip { display: block; }
+@media (hover: hover) { .icon-only:hover .tip { display: block; } }
+html.tv .icon-only:focus .tip { display: block; }
+html.tv .where-btn.icon-only { width: 2.6rem; padding: .2rem; }
+html.tv .icon-only .ic svg { width: 1.3rem; height: 1.3rem; }
