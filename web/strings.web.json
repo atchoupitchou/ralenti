@@ -43,7 +43,9 @@
     "web_only_yt": "{1} only lets this video play on YouTube.",
     "web_watch_yt": "Watch on YouTube",
     "web_vpn_all_blocked": "No version of this game plays from here ({1}).",
-    "web_vpn_most": "Most highlights play without a VPN. You only need one for videos blocked in your country."
+    "web_vpn_most": "Most highlights play without a VPN. You only need one for videos blocked in your country.",
+    "web_more_days": "Earlier days",
+    "web_more_rounds": "Earlier rounds"
   },
   "fr": {
     "web_country": "Pays",
@@ -89,7 +91,9 @@
     "web_only_yt": "{1} ne laisse lire cette vidéo que sur YouTube.",
     "web_watch_yt": "Regarder sur YouTube",
     "web_vpn_all_blocked": "Aucune version de ce match ne passe depuis ce pays ({1}).",
-    "web_vpn_most": "La plupart des résumés passent sans VPN. Il ne sert que pour les vidéos bloquées dans ton pays."
+    "web_vpn_most": "La plupart des résumés passent sans VPN. Il ne sert que pour les vidéos bloquées dans ton pays.",
+    "web_more_days": "Jours précédents",
+    "web_more_rounds": "Journées précédentes"
   },
   "de": {
     "web_country": "Land",
@@ -135,7 +139,9 @@
     "web_only_yt": "{1} erlaubt dieses Video nur auf YouTube.",
     "web_watch_yt": "Auf YouTube ansehen",
     "web_vpn_all_blocked": "Keine Version dieses Spiels läuft von hier aus ({1}).",
-    "web_vpn_most": "Die meisten Highlights laufen ohne VPN. Du brauchst eines nur für Videos, die in deinem Land gesperrt sind."
+    "web_vpn_most": "Die meisten Highlights laufen ohne VPN. Du brauchst eines nur für Videos, die in deinem Land gesperrt sind.",
+    "web_more_days": "Frühere Tage",
+    "web_more_rounds": "Frühere Spieltage"
   },
   "es": {
     "web_country": "País",
@@ -181,7 +187,9 @@
     "web_only_yt": "{1} solo deja ver este vídeo en YouTube.",
     "web_watch_yt": "Ver en YouTube",
     "web_vpn_all_blocked": "Ninguna versión de este partido se ve desde aquí ({1}).",
-    "web_vpn_most": "La mayoría de los resúmenes se ven sin VPN. Solo sirve para los vídeos bloqueados en tu país."
+    "web_vpn_most": "La mayoría de los resúmenes se ven sin VPN. Solo sirve para los vídeos bloqueados en tu país.",
+    "web_more_days": "Días anteriores",
+    "web_more_rounds": "Jornadas anteriores"
   },
   "it": {
     "web_country": "Paese",
@@ -227,7 +235,9 @@
     "web_only_yt": "{1} permette di vedere questo video solo su YouTube.",
     "web_watch_yt": "Guarda su YouTube",
     "web_vpn_all_blocked": "Nessuna versione di questa partita si vede da qui ({1}).",
-    "web_vpn_most": "La maggior parte degli highlights si vede senza VPN. Serve solo per i video bloccati nel tuo paese."
+    "web_vpn_most": "La maggior parte degli highlights si vede senza VPN. Serve solo per i video bloccati nel tuo paese.",
+    "web_more_days": "Giorni precedenti",
+    "web_more_rounds": "Giornate precedenti"
   },
   "pt": {
     "web_country": "País",
@@ -273,7 +283,9 @@
     "web_only_yt": "{1} só deixa ver este vídeo no YouTube.",
     "web_watch_yt": "Ver no YouTube",
     "web_vpn_all_blocked": "Nenhuma versão deste jogo passa a partir daqui ({1}).",
-    "web_vpn_most": "A maioria dos resumos passa sem VPN. Só é preciso para os vídeos bloqueados no teu país."
+    "web_vpn_most": "A maioria dos resumos passa sem VPN. Só é preciso para os vídeos bloqueados no teu país.",
+    "web_more_days": "Dias anteriores",
+    "web_more_rounds": "Jornadas anteriores"
   },
   "th": {
     "web_country": "ประเทศ",
@@ -319,7 +331,9 @@
     "web_only_yt": "{1} อนุญาตให้ดูวิดีโอนี้ได้เฉพาะบน YouTube",
     "web_watch_yt": "ดูบน YouTube",
     "web_vpn_all_blocked": "ไม่มีเวอร์ชันใดของแมตช์นี้ที่เล่นได้จากที่นี่ ({1})",
-    "web_vpn_most": "ไฮไลต์ส่วนใหญ่ดูได้โดยไม่ต้องใช้ VPN จำเป็นเฉพาะกับวิดีโอที่ถูกบล็อกในประเทศของคุณเท่านั้น"
+    "web_vpn_most": "ไฮไลต์ส่วนใหญ่ดูได้โดยไม่ต้องใช้ VPN จำเป็นเฉพาะกับวิดีโอที่ถูกบล็อกในประเทศของคุณเท่านั้น",
+    "web_more_days": "วันก่อนหน้า",
+    "web_more_rounds": "นัดก่อนหน้า"
   },
   "vi": {
     "web_country": "Quốc gia",
@@ -365,7 +379,9 @@
     "web_only_yt": "{1} chỉ cho phép xem video này trên YouTube.",
     "web_watch_yt": "Xem trên YouTube",
     "web_vpn_all_blocked": "Không có phiên bản nào của trận này xem được từ đây ({1}).",
-    "web_vpn_most": "Phần lớn highlight xem được mà không cần VPN. Bạn chỉ cần VPN cho những video bị chặn ở quốc gia của mình."
+    "web_vpn_most": "Phần lớn highlight xem được mà không cần VPN. Bạn chỉ cần VPN cho những video bị chặn ở quốc gia của mình.",
+    "web_more_days": "Những ngày trước",
+    "web_more_rounds": "Các vòng trước"
   },
   "pt-BR": {
     "web_country": "País",
@@ -411,6 +427,8 @@
     "web_only_yt": "{1} só libera este vídeo no YouTube.",
     "web_watch_yt": "Assistir no YouTube",
     "web_vpn_all_blocked": "Nenhuma versão deste jogo passa daqui ({1}).",
-    "web_vpn_most": "A maioria dos melhores momentos passa sem VPN. Ela só serve para os vídeos bloqueados no seu país."
+    "web_vpn_most": "A maioria dos melhores momentos passa sem VPN. Ela só serve para os vídeos bloqueados no seu país.",
+    "web_more_days": "Dias anteriores",
+    "web_more_rounds": "Rodadas anteriores"
   }
 }

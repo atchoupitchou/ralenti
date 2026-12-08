@@ -275,7 +275,8 @@
     var k = dayKey(epoch), now = Date.now() / 1000;
     if (k === dayKey(now)) return t("today");
     if (k === dayKey(now - 86400)) return t("yesterday");
-    var s = new Date(epoch * 1000).toLocaleDateString(UI, { weekday: "long", day: "numeric", month: "long" });
+    var d = new Date(epoch * 1000), s = d.toLocaleDateString(UI, { weekday: "long", day: "numeric", month: "long" });
+    if (UI === "fr" && d.getDate() === 1) s = s.replace(/\b1 /, "1er ");  // "mardi 1er décembre"
     return s.charAt(0).toUpperCase() + s.slice(1);
   }
   function fmtLabel(f) { return t(f === "short" ? "fmt_short" : f === "condensed" ? "fmt_condensed" : "fmt_extended"); }
@@ -426,7 +427,7 @@
     var leagues = followed();
     if (homeFilter.league && prefs.leagues.indexOf(homeFilter.league) < 0) homeFilter.league = null;
     function setFilter(k, v) {
-      homeFilter[k] = v;
+      homeFilter[k] = v; homeFilter.more = 0;
       try { sessionStorage.setItem(STORE + ".filter", JSON.stringify(homeFilter)); } catch (e) { /* ignore */ }
       render();
     }
@@ -455,6 +456,18 @@
       if (!byDay[k]) { byDay[k] = []; days.push(k); }
       byDay[k].push([m, best]);
     });
+    // A long feed (four rounds a league) would slow a TV's browser: the last 7 days (on a league's page,
+    // its last round) first, then older ones a chunk at a time.
+    var more = homeFilter.more || 0, shown = days.length, nextFocus = null;
+    if (homeFilter.league) shown = Math.min(days.length, 1 + more);
+    else if (days.length) {
+      var newest = byDay[days[0]][0][0].date, cutoff = Math.min(Date.now() / 1000, newest) - 7 * 86400 * (1 + more);
+      shown = 0;
+      while (shown < days.length && byDay[days[shown]][0][0].date >= cutoff) shown++;
+      shown = Math.max(shown, 1);
+    }
+    if (shown < days.length) nextFocus = "m-" + byDay[days[shown]][0][0].id;
+    days = days.slice(0, shown);
     if (!days.length) {
       var where = homeFilter.league ? leaguesByKey[homeFilter.league].name : t("your_leagues");
       var none = homeFilter.league && clubsOf(homeFilter.league) && !clubsOf(homeFilter.league).length;
@@ -464,6 +477,14 @@
       root.appendChild(el("h2", { class: "day" }, homeFilter.league ? k : dayLabel(byDay[k][0][0].date)));
       root.appendChild(el("div", { class: "grid" }, byDay[k].map(function (p) { return card(p[0], p[1], !homeFilter.league); })));
     });
+    if (nextFocus) root.appendChild(el("div", { class: "more" },
+      button({ class: "btn ghost", "data-key": "more", onclick: function () {
+        homeFilter.more = more + 1;
+        try { sessionStorage.setItem(STORE + ".filter", JSON.stringify(homeFilter)); } catch (e) { /* ignore */ }
+        render();
+        var first = document.querySelector('[data-key="' + nextFocus + '"]');
+        if (first) first.focus();
+      } }, t(homeFilter.league ? "web_more_rounds" : "web_more_days"))));
     root.appendChild(footer());
     return root;
   }

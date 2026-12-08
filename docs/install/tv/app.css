@@ -225,6 +225,7 @@ html.tv .welcome .three { grid-template-columns: repeat(3, 1fr); }
 .nav .err { color: var(--lock); }
 
 /* ---------- VPN ---------- */
+.more { display: flex; justify-content: center; margin: 26px 0 8px; }
 .vpn-note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 10px 10px 14px; margin: 14px 0 4px; }
 .vpn-note > span { flex: 1 1 14rem; color: var(--muted); }
 .chip .n.off { background: transparent; border: 1.5px solid var(--line); }
