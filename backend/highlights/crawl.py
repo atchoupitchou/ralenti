@@ -162,11 +162,26 @@ def parse_iso_duration(s: str) -> int:
     return d * 86400 + h * 3600 + mi * 60 + se
 
 
+RECHECK_DAYS = 7      # the match pages show each video's countries: ask again after a week
+RECHECK_WITHIN = 120  # ... for videos up to this old (a season's pages)
+BACKLOG = 500         # older or stale videos per run: 10 API units, on top of the new ones
+
+
 def enrich(db: sqlite3.Connection, api_key: str, max_age_days: int = 21) -> int:
-    since = int(time.time()) - max_age_days * 86400
+    now = int(time.time())
+    since = now - max_age_days * 86400
     ids = [r[0] for r in db.execute(
         "SELECT id FROM videos WHERE (enriched=0 OR embeddable IS NULL) AND published>=? "
         "ORDER BY published DESC", (since,))]
+    # Then a few hundred from the backlog: videos never asked (found before the API key, or
+    # too old for the pass above), and those whose countries were last checked a week ago.
+    # Deleted or private ones get duration 0 below, and leave the match pages.
+    ids += [r[0] for r in db.execute(
+        "SELECT id FROM videos WHERE published<? AND (enriched=0 OR embeddable IS NULL) "
+        "UNION ALL SELECT id FROM videos WHERE enriched=1 AND duration>0 AND published>=? "
+        "AND (region_checked IS NULL OR region_checked<?) LIMIT ?",
+        (since, now - RECHECK_WITHIN * 86400, now - RECHECK_DAYS * 86400, BACKLOG))]
+    ids = list(dict.fromkeys(ids))
     done = 0
     for i in range(0, len(ids), 50):
         batch = ids[i:i + 50]
@@ -190,7 +205,8 @@ def enrich(db: sqlite3.Connection, api_key: str, max_age_days: int = 21) -> int:
                  int(bool(st.get("embeddable", True))), int(time.time()), item["id"]))
             found.add(item["id"])
         for vid in set(batch) - found:  # deleted or private
-            db.execute("UPDATE videos SET enriched=1, duration=0, embeddable=0 WHERE id=?", (vid,))
+            db.execute("UPDATE videos SET enriched=1, duration=0, embeddable=0, region_checked=? WHERE id=?",
+                       (int(time.time()), vid))
         db.commit()
         done += len(batch)
     return done
