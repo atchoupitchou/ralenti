@@ -24,7 +24,7 @@ android {
         versionCode = 19
         versionName = "0.5.14"
         buildConfigField("String", "FEED_URL", "\"$feedUrl\"")
-        resourceConfigurations += listOf("en", "fr", "es", "de", "it", "pt")  // drop other languages from libraries
+        resourceConfigurations += listOf("en", "fr", "es", "de", "it", "pt", "th", "vi")  // drop other languages from libraries
     }
 
     buildFeatures {

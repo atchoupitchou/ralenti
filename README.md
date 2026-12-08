@@ -10,8 +10,8 @@ it. No account, no algorithm: you pick your leagues, then press OK.
 
 It covers 22 competitions (NBA, the big European football leagues and cups, Top 14,
 EuroLeague, Thai League, V.League, ASEAN Cup…) from about 60 channels of leagues, clubs and broadcasters,
-in 11 languages. The apps speak English, French, Spanish, German, Italian and Portuguese; the site also
-Thai and Vietnamese.
+in 11 languages. The apps and the site speak English, French, Spanish, German, Italian, Portuguese, Thai
+and Vietnamese.
 
 ## How it works
 
