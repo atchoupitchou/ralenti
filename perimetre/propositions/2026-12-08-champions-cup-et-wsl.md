@@ -2,7 +2,7 @@
 
 - **Proposée le :** 2026-12-08, par l'utilisateur (les deux pistes vérifiées du rapport d'onboarding)
 - **Type :** compétition
-- **Statut :** proposée
+- **Statut :** rugby accepté, WSL écartée de Ralenti
 
 ## L'idée
 
@@ -80,7 +80,12 @@ Version : **0.7.0** si l'appli change (nouvelles compétitions visibles), sinon 
 
 ## Décision
 
-À venir.
+2026-12-08, l'utilisateur :
+- **Champions Cup et Challenge Cup : oui.** Confié à l'agent Android, à faire avant la 2e journée
+  (11-13 décembre).
+- **WSL : non, pas dans Ralenti.** L'utilisateur pense à un projet à part, **Ralentie.app**, centré
+  sur le sport féminin. La WSL en serait une base naturelle : sa chaîne est complète et visible
+  presque partout.
 
 ## Sources
 

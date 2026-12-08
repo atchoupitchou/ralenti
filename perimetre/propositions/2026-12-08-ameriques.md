@@ -2,7 +2,7 @@
 
 - **Proposée le :** 2026-12-08, par l'utilisateur
 - **Type :** compétition (et pays)
-- **Statut :** proposée
+- **Statut :** acceptée
 
 ## L'idée
 
@@ -134,7 +134,18 @@ finales (Liga MX, Argentine, MLS), puis plus rien pendant un mois.
 
 ## Décision
 
-À venir.
+2026-12-08, l'utilisateur : **oui aux quatre, et à l'interface en portugais du Brésil tout de
+suite**, plutôt qu'en janvier comme je le proposais.
+
+Répartition du travail :
+- **Agent Android** : les quatre ligues dans le flux ; la langue `pt-BR` dans l'appli ; les
+  ligues présélectionnées selon le pays de l'appareil. Version 0.7.0.
+- **Agent web** : `pt-BR` dans l'appli web et sur le site ; la même présélection par pays (la
+  version web connaît le pays de connexion).
+- **Commentaire** : une seule langue `pt` pour le Portugal et le Brésil. Les deux se comprennent,
+  et séparer les deux diviserait des chaînes déjà peu nombreuses.
+- **Relecture** du pt-BR par une personne de langue maternelle avant toute communication au Brésil,
+  comme pour le thaï et le vietnamien.
 
 ## Sources
 
