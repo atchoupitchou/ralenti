@@ -64,7 +64,7 @@
   var prefs = (function () {
     // countryChoice: "auto" (geo.ralenti.app, else the browser's locale), "" (unknown) or a code.
     var d = { onboarded: false, leagues: DEFAULT_LEAGUES.slice(), format: "extended", language: defaultLanguage(),
-      countryChoice: "auto", geo: null, failed: [] };
+      countryChoice: "auto", geo: null, failed: [], clubs: {} };
     try {
       var saved = JSON.parse(localStorage.getItem(STORE) || "{}");
       for (var k in d) if (saved[k] !== undefined) d[k] = saved[k];
@@ -255,6 +255,50 @@
   function followed() {
     return prefs.leagues.filter(function (k) { return leaguesByKey[k]; }).map(function (k) { return leaguesByKey[k]; });
   }
+
+  // ---------- Teams and rounds ----------
+
+  /** The teams a league is narrowed to, or null for all of them (nothing saved). */
+  function clubsOf(league) {
+    var c = prefs.clubs && prefs.clubs[league];
+    return Array.isArray(c) ? c : null;
+  }
+  function teamShown(m) {
+    var c = clubsOf(m.league);
+    if (!c || !m.teams) return true;
+    return c.indexOf(m.teams[0]) >= 0 || c.indexOf(m.teams[1]) >= 0;
+  }
+  function setClubs(league, list) {
+    var lg = leaguesByKey[league];
+    if (list && lg && list.length >= (lg.teams || []).length) list = null; // every team ticked: no filter
+    prefs.clubs = prefs.clubs || {};
+    if (list) prefs.clubs[league] = list; else delete prefs.clubs[league];
+    save(); render();
+  }
+  function teamName(league, key) {
+    var hit = ((leaguesByKey[league] || {}).teams || []).filter(function (x) { return x[0] === key; })[0];
+    return hit ? hit[1] : key;
+  }
+  var STAGE_KEYS = { LEAGUE_STAGE: "stage_league_stage", PLAYOFFS: "stage_playoffs", LAST_16: "stage_last_16",
+    QUARTER_FINALS: "stage_quarter_finals", SEMI_FINALS: "stage_semi_finals", FINAL: "stage_final",
+    PLAY_IN: "stage_play_in", FIRST_ROUND: "stage_first_round", CONF_SEMIS: "stage_conf_semis",
+    CONF_FINALS: "stage_conf_finals", FINALS: "stage_finals" };
+  /** The row a game goes in inside a league: its matchday, stage or series, else its week (Tuesday to Monday). */
+  function roundLabel(m) {
+    var r = m.round || {};
+    var stage = STAGE_KEYS[r.stage] ? t(STAGE_KEYS[r.stage]) : null;
+    if (stage && r.series) {
+      var two = String(r.series).split("-");
+      return stage + " · " + teamName(m.league, two[0]) + " – " + teamName(m.league, two[1]);
+    }
+    if (stage && r.md) return stage + " · " + t("round_md", r.md);
+    if (stage) return stage;
+    if (r.md) return t("round_md", r.md);
+    if (r.week) return t("round_week", r.week);
+    var d = new Date(m.date * 1000);
+    d.setDate(d.getDate() - (d.getDay() + 5) % 7);
+    return t("round_week_of", d.toLocaleDateString(UI, { day: "numeric", month: "long" }));
+  }
   var toastTimer = 0;
   function toast(msg) {
     var e = document.getElementById("toast");
@@ -271,6 +315,7 @@
     if (h.indexOf("m/") === 0) return { name: "game", id: decodeURIComponent(h.slice(2)) };
     if (h === "settings") return { name: "settings" };
     if (h === "vpn") return { name: "vpn" };
+    if (h.indexOf("teams/") === 0) return { name: "teams", league: decodeURIComponent(h.slice(6)) };
     if (h.indexOf("welcome") === 0) return { name: "welcome", step: +(h.split("/")[1] || 0) };
     return { name: "home" };
   }
@@ -314,7 +359,8 @@
     } else {
       app.textContent = "";
       add(app, view.name === "game" ? gameView() : view.name === "settings" ? settingsView()
-        : view.name === "vpn" ? vpnView() : view.name === "welcome" ? welcomeView() : homeView());
+        : view.name === "vpn" ? vpnView() : view.name === "teams" ? teamsView()
+        : view.name === "welcome" ? welcomeView() : homeView());
     }
     if (focusedKey) {
       var again = app.querySelector('[data-key="' + focusedKey + '"]');
@@ -357,7 +403,8 @@
             onclick: function () { setFilter("league", homeFilter.league === l.key ? null : l.key); } },
             el("span", { class: "em" }, sportEmoji(l.sport)), l.name);
         })),
-      el("div", { class: "chips" }, [[null, "tab_all"], ["short", "tab_short"], ["extended", "tab_extended"], ["condensed", "tab_condensed"]].map(function (f) {
+      el("div", { class: "chips" }, teamsChip(homeFilter.league),
+        [[null, "tab_all"], ["short", "tab_short"], ["extended", "tab_extended"], ["condensed", "tab_condensed"]].map(function (f) {
         return button({ class: "chip" + (homeFilter.fmt === f[0] ? " on" : ""), "data-key": "fmt-" + f[0],
           onclick: function () { setFilter("fmt", f[0]); } }, t(f[1]));
       }))));
@@ -365,23 +412,59 @@
     var days = [], byDay = {};
     feed.matches.slice().sort(function (a, b) { return b.date - a.date; }).forEach(function (m) {
       if (homeFilter.league ? m.league !== homeFilter.league : prefs.leagues.indexOf(m.league) < 0) return;
+      if (!teamShown(m)) return;
       var vs = homeFilter.fmt ? m.videos.filter(function (v) { return v.fmt === homeFilter.fmt; }) : m.videos;
       if (!vs.length) return;
       var best = ranked({ league: m.league, videos: vs }, homeFilter.fmt)[0];
-      var k = dayKey(m.date);
+      var k = homeFilter.league ? roundLabel(m) : dayKey(m.date);
       if (!byDay[k]) { byDay[k] = []; days.push(k); }
       byDay[k].push([m, best]);
     });
     if (!days.length) {
       var where = homeFilter.league ? leaguesByKey[homeFilter.league].name : t("your_leagues");
-      root.appendChild(el("div", { class: "empty" }, t("no_highlights", where)));
+      var none = homeFilter.league && clubsOf(homeFilter.league) && !clubsOf(homeFilter.league).length;
+      root.appendChild(el("div", { class: "empty" }, none ? t("clubs_empty", where) : t("no_highlights", where)));
     }
     days.forEach(function (k) {
-      root.appendChild(el("h2", { class: "day" }, dayLabel(byDay[k][0][0].date)));
+      root.appendChild(el("h2", { class: "day" }, homeFilter.league ? k : dayLabel(byDay[k][0][0].date)));
       root.appendChild(el("div", { class: "grid" }, byDay[k].map(function (p) { return card(p[0], p[1], !homeFilter.league); })));
     });
     root.appendChild(footer());
     return root;
+  }
+
+  /** "Teams · all" on a league's page, to the team picker; nothing for a league without a team list. */
+  function teamsChip(league) {
+    var lg = league && leaguesByKey[league];
+    if (!lg || !(lg.teams || []).length) return null;
+    var c = clubsOf(league);
+    return button({ class: "chip teams-chip" + (c ? " on" : ""), "data-key": "teams", onclick: function () { go("#/teams/" + encodeURIComponent(league)); } },
+      t("clubs") + " · " + (!c ? t("clubs_all") : c.length ? t("clubs_count", c.length, lg.teams.length) : t("clubs_none")));
+  }
+
+  function teamsView() {
+    var page = el("div", { class: "page" });
+    page.appendChild(el("div", { class: "bar" },
+      button({ class: "icon-btn", "aria-label": t("back"), "data-key": "back", html: ICON.back, onclick: back })));
+    var lg = feed && leaguesByKey[view.league];
+    page.appendChild(el("h1", null, t("clubs")));
+    if (!lg) { page.appendChild(el("p", { class: "muted" }, feed ? view.league : t("loading"))); return page; }
+    var all = (lg.teams || []).map(function (x) { return x[0]; });
+    var c = clubsOf(lg.key);
+    page.appendChild(el("p", { class: "muted" }, sportEmoji(lg.sport) + " " + lg.name));
+    page.appendChild(el("div", { class: "team-acts" },
+      button({ class: "chip" + (c ? "" : " on"), "data-key": "teams-all", onclick: function () { setClubs(lg.key, null); } }, t("clubs_all")),
+      button({ class: "chip" + (c && !c.length ? " on" : ""), "data-key": "teams-none", onclick: function () { setClubs(lg.key, []); } }, t("clubs_none"))));
+    page.appendChild(el("div", { class: "team-grid" }, (lg.teams || []).map(function (x) {
+      var on = !c || c.indexOf(x[0]) >= 0;
+      return button({ class: "team" + (on ? " on" : ""), "aria-pressed": on ? "true" : "false", "data-key": "t-" + x[0],
+        onclick: function () {
+          var now = (clubsOf(lg.key) || all).slice(), i = now.indexOf(x[0]);
+          if (i >= 0) now.splice(i, 1); else now.push(x[0]);
+          setClubs(lg.key, now);
+        } }, el("span", { class: "tick", "aria-hidden": "true" }, on ? "✓" : ""), x[1]);
+    })));
+    return page;
   }
 
   function card(m, v, showLeague) {

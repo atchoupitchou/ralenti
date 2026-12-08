@@ -74,6 +74,12 @@ html.tv .chips { padding: 4px 3.2rem; margin: 0 -3.2rem; flex-wrap: wrap; }
 .chips + .chips { margin-top: 4px; }
 .chip { flex: none; min-height: 38px; display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: .95rem; white-space: nowrap; background: var(--bg); transition: background-color .15s, border-color .15s, color .15s; }
 .chip.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.teams-chip { margin-right: 14px; }
+.team-acts { display: flex; gap: 8px; margin: 18px 0 14px; }
+.team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.team { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-weight: 600; text-align: left; }
+.team .tick { flex: none; width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--line); display: grid; place-items: center; font-size: .85rem; line-height: 1; }
+.team.on .tick { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .chip .em { margin-right: 6px; }
 
 /* ---------- Feed ---------- */
