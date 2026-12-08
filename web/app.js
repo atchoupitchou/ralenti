@@ -283,13 +283,25 @@
    * When a game is played, short: "MAR 2/12 18h00" (fr), "TUE 2/12 18:00". The time only with a known
    * kick-off; otherwise the day comes from the first video, close enough.
    */
+  /**
+   * The short form each country uses for a game's date. With the time only when the kick-off is known.
+   *   fr  DIM 6/12 17h30     de  SO 6.12. 17:30    es, it  DOM 6/12 17:30
+   *   pt, pt-BR  DOM 6/12 17h30   vi  CN 6/12 17h30, T4 2/12   th  อา. 6/12 17:30
+   *   en-US  SUN 12/6 5:30 PM     other English  SUN 6/12 17:30 (also the fallback)
+   */
+  var KICK_US = UI === "en" && /^en-US/i.test(String(browserLangs()[0]));
+  var KICK_H = { fr: 1, pt: 1, "pt-BR": 1, vi: 1 };
   function kickLabel(m) {
-    var d = new Date((m.kickoff || m.date) * 1000), wd = "";
-    try { wd = d.toLocaleDateString(UI, { weekday: "short" }).replace(/\.$/, "").toUpperCase(); } catch (e) { /* old browser */ }
-    var s = (wd ? wd + " " : "") + d.getDate() + "/" + (d.getMonth() + 1);
+    var d = new Date((m.kickoff || m.date) * 1000), wd = "", day = d.getDate(), mon = d.getMonth() + 1;
+    // Thai and Vietnamese have short forms browsers don't give: อา. จ. … and CN T2 … T7.
+    if (UI === "th") wd = ["อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส."][d.getDay()];
+    else if (UI === "vi") wd = d.getDay() ? "T" + (d.getDay() + 1) : "CN";
+    else try { wd = d.toLocaleDateString(KICK_US ? "en-US" : UI, { weekday: "short" }).replace(/\.$/, "").toUpperCase(); } catch (e) { /* old browser */ }
+    var s = (wd ? wd + " " : "") + (UI === "de" ? day + "." + mon + "." : KICK_US ? mon + "/" + day : day + "/" + mon);
     if (m.kickoff) {
-      var hh = ("0" + d.getHours()).slice(-2), mm = ("0" + d.getMinutes()).slice(-2);
-      s += " " + hh + (UI === "fr" ? "h" : ":") + mm;
+      var h = d.getHours(), mm = ("0" + d.getMinutes()).slice(-2);
+      s += " " + (KICK_US ? (h % 12 || 12) + ":" + mm + (h < 12 ? " AM" : " PM")
+        : ("0" + h).slice(-2) + (KICK_H[UI] ? "h" : ":") + mm);
     }
     return s;
   }
