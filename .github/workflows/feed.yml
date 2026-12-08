@@ -88,9 +88,12 @@ jobs:
           sha = hashlib.sha256(apk).hexdigest()
           url = f"https://dl.ralenti.app/ralenti-{version}.apk"
           try:
+              # A HEAD is enough: R2's ETag is the file's MD5 (single-part upload, as upload.sh does).
+              # Downloading the whole APK every 15 minutes drowned the real downloads in the stats.
               # Cloudflare refuses Python's default User-Agent (error 1010).
-              req = urllib.request.Request(url, headers={"User-Agent": "ralenti-feed-workflow"})
-              on_r2 = hashlib.sha256(urllib.request.urlopen(req, timeout=60).read()).hexdigest() == sha
+              req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "ralenti-feed-workflow"})
+              etag = urllib.request.urlopen(req, timeout=30).headers.get("ETag", "").strip('"')
+              on_r2 = etag == hashlib.md5(apk).hexdigest()
           except Exception as e:
               print(f"::warning::{url}: {e}")
               on_r2 = False
