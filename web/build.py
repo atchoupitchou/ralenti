@@ -45,7 +45,7 @@ presets_t presets_h preset_essential preset_essential_h preset_scout preset_scou
 preset_custom preset_custom_h preset_home preset_count more_leagues phone_presets_h
 reset_title reset_h reset_btn reset_confirm_t reset_confirm_h cancel only_here only_here_off only_here_on hidden_here hidden_here_action
 mode_t mode_local_h mode_intl_h ready_t ready_h go_watch go_customize
-opens_youtube switch_to_intl switch_to_local blocked_only tab_news news_open
+opens_youtube switch_to_intl switch_to_local blocked_only tab_news
 """.split()
 
 

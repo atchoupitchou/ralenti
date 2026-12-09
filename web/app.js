@@ -1087,9 +1087,10 @@
       button({ class: "btn ghost", "data-key": "reset", onclick: confirmReset }, t("reset_btn"))));
     // What changed, version by version (Settings › News on Android), from ralenti.app/changelog.json.
     var latest = changelog && changelog[0];
-    page.appendChild(el("div", { class: "section" }, el("h2", null, t("tab_news")),
-      button({ class: "btn ghost", "data-key": "news", onclick: function () { go("#/news"); } },
-        latest ? t("news_open", latest.releases[latest.releases.length - 1] || latest.version) : t("tab_news"))));
+    // As in About on Android: the version on its own line, then a button that just says "What's new".
+    page.appendChild(el("div", { class: "section" },
+      latest ? el("p", { class: "muted" }, "Ralenti " + (latest.releases[latest.releases.length - 1] || latest.version)) : null,
+      button({ class: "btn ghost", "data-key": "news", onclick: function () { go("#/news"); } }, t("tab_news"))));
     if (!changelog) loadChangelog();
     page.appendChild(footer());
     return page;
