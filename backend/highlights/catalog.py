@@ -23,6 +23,8 @@ LEAGUES = [
     {"key": "ligaportugal", "name": "Liga Portugal", "sport": "football", "color": "#0A2240"},
     {"key": "saudi", "name": "Saudi Pro League", "sport": "football", "color": "#00843D"},
     {"key": "superlig", "name": "Süper Lig", "sport": "football", "color": "#E30A17"},
+    {"key": "proleague", "name": "Pro League", "sport": "football", "color": "#1B1F4B"},
+    {"key": "gsl", "name": "Super League", "sport": "football", "color": "#0D5EAF"},
     {"key": "ligamx", "name": "Liga MX", "sport": "football", "color": "#1B3A2F"},
     {"key": "mls", "name": "MLS", "sport": "football", "color": "#001F5B"},
     {"key": "lpf", "name": "Liga Profesional", "sport": "football", "color": "#6CACE4"},
@@ -55,7 +57,7 @@ PRESETS = {
     "essential": ["epl", "laliga", "seriea", "bundesliga", "ligue1", "ucl"],
     # Starts like Essential, so the Champions League comes before the other leagues.
     "scout": ["epl", "laliga", "seriea", "bundesliga", "ligue1", "ucl",
-              "eredivisie", "ligaportugal", "superlig",
+              "eredivisie", "ligaportugal", "superlig", "proleague", "gsl",
               "uel", "uecl", "unl",
               "saudi",
               # Every CONCACAF and CONMEBOL league.
@@ -68,7 +70,7 @@ HOME_LEAGUES = {
     "GB": ["epl"], "ES": ["laliga"], "IT": ["seriea"], "DE": ["bundesliga"], "FR": ["ligue1"],
     "TH": ["thaileague"], "VN": ["vleague"], "MX": ["ligamx"], "US": ["mls"], "CA": ["mls"],
     "BR": ["brasileirao"], "AR": ["lpf"], "PT": ["ligaportugal"], "NL": ["eredivisie"],
-    "TR": ["superlig"], "SA": ["saudi"],
+    "TR": ["superlig"], "SA": ["saudi"], "BE": ["proleague"], "GR": ["gsl"],
 }
 assert all(k in LEAGUE_KEYS for keys in [*PRESETS.values(), *HOME_LEAGUES.values()] for k in keys)
 
@@ -93,6 +95,9 @@ class Source:
     # A club's channel kept for one competition only ("ucl"): everything else it posts is dropped,
     # and so are its vlogs, warm-ups and interviews that name the competition (see classify).
     only: tuple = field(default_factory=tuple)
+    # The channel's name at the end of each title ("... - PAOK TV"), cut before reading the teams:
+    # a club's name in it would pass for the opponent.
+    tail: str = ""
 
 
 SOURCES = [
@@ -188,6 +193,19 @@ SOURCES = [
     Source("benfica", "SL Benfica", "UC8zrah5cNf2c3jKKeD_Z3fw", "pt", "PT", ("ligaportugal",)),
     Source("cazetv", "CazéTV", "UCZiYbVptd3PVPf4f6eR6UaQ", "pt", "BR", ("laliga", "ligue1", "seriea")),
     Source("nbabrasil", "NBA Brasil", "UCsiCOcr5SZAWlJMfcw9P__w", "pt", "BR", ("nba",), True),
+    # --- Belgium: the league's own channel, every game in French and Dutch, open everywhere ---
+    # (it also posts the second division, Challenger Pro League: its clubs are not in TEAMS).
+    Source("proleague", "Pro League", "UCZYeLruZnUvYvO6QRTiy88Q", "multi", "BE", ("proleague",), True),
+    # --- Greece: the rights are split club by club; about half the games, mostly in Greece -----
+    # Magenta posts every sport in Greek (Greece only): its Super League only. ΣΠΟΡ FM TV
+    # (Panathinaikos, Iraklis) also posts basketball with the same clubs' names.
+    Source("magentagr", "Magenta Sport GR", "UCgMUmr7uLDalwVk63Sf6pBw", "el", "GR", ("gsl",),
+           this_season_only=True, only=("gsl",)),
+    Source("sporfm", "ΣΠΟΡ FM TV", "UCPRkLPtgLZR1jYPxcBluZJQ", "el", "GR", ("gsl",), this_season_only=True, only=("gsl",)),
+    Source("paok", "PAOK FC", "UCInZnZ8JYwmIvs8gtNriwSQ", "el", "GR", ("gsl",), this_season_only=True, only=("gsl",),
+           tail=r"[-|\s]*PAOK TV\s*$"),
+    Source("aek", "AEK FC", "UCX8HprRO1BYnQ6Mu2nB9VsQ", "el", "GR", ("gsl",), this_season_only=True, only=("gsl",),
+           tail=r"[-|\s]*(ΑΕΚ|AEK) F\.?C\.?\s*$"),
     # --- Dutch -----------------------------------------------------------
     Source("espnnl", "ESPN NL", "UCXnPiEv1DoUCDAqDUXT9shQ", "nl", "NL", ("eredivisie",)),
     # --- Turkish ---------------------------------------------------------
@@ -218,7 +236,7 @@ SOURCES = [
 SOURCES_BY_KEY = {s.key: s for s in SOURCES}
 LANGUAGES = {"en": "English", "fr": "Français", "es": "Español", "de": "Deutsch", "it": "Italiano",
              "pt": "Português", "nl": "Nederlands", "tr": "Türkçe", "ar": "العربية",
-             "th": "ไทย", "vi": "Tiếng Việt"}
+             "th": "ไทย", "vi": "Tiếng Việt", "el": "Ελληνικά"}
 
 
 # Short names for the TV screen, where the flag and language are shown separately.
@@ -278,7 +296,8 @@ SHORT_NAMES = {
     "bayern": "FC Bayern", "leipzig": "RB Leipzig", "psg": "PSG", "realmadrid": "Real Madrid",
     "barca": "FC Barcelona", "atleti": "Atlético", "astonvilla": "Aston Villa", "losc": "LOSC",
     "galatasaray": "Galatasaray", "fenerbahce": "Fenerbahçe", "villarreal": "Villarreal", "roma": "AS Roma",
-    "slavia": "Slavia Praha", "feyenoord": "Feyenoord", "brugge": "Club Brugge",
+    "slavia": "Slavia Praha", "proleague": "Pro League", "magentagr": "Magenta GR", "sporfm": "ΣΠΟΡ FM",
+    "paok": "PAOK", "aek": "AEK", "feyenoord": "Feyenoord", "brugge": "Club Brugge",
     "laliga": "LaLiga",
     "dazns": "DAZN ES",
     "espnfans": "ESPN LatAm",

@@ -422,24 +422,12 @@ TEAMS = {
 # the title names a cup (see CUPS in classify.py), next to the clubs of the leagues above.
 # Original spellings (ø, æ, ł) are kept: normalize() turns them into the same text as the titles.
 EUROPE = {
-    "CLB": ("Club Brugge", ["club brugge", "club bruges", "brugge", "bruges", "club brujas", "brujas"]),
-    "AND": ("Anderlecht", ["anderlecht", "rsc anderlecht"]),
-    "USG": ("Union SG", ["union saint gilloise", "union st gilloise", "union sg", "usg", "saint gilloise"]),
-    "GNK": ("Genk", ["genk", "krc genk"]),
-    "GNT": ("Gent", ["gent", "kaa gent", "la gantoise", "gand"]),
-    "STV": ("Sint-Truiden", ["sint truiden", "sint truidense", "stvv", "saint trond"]),
-    "ANT": ("Antwerp", ["antwerp", "royal antwerp"]),
     "CEL": ("Celtic", ["celtic", "celtic glasgow"]),
     "RAN": ("Rangers", ["rangers", "glasgow rangers"]),
     "ABE": ("Aberdeen", ["aberdeen"]),
     "HEA": ("Hearts", ["hearts", "heart of midlothian"]),
     "HIB": ("Hibernian", ["hibernian", "hibs"]),
-    "OLY": ("Olympiacos", ["olympiacos", "olympiakos", "olympiacos piraeus", "olympiakos piraeus"]),
-    "PAO": ("Panathinaikos", ["panathinaikos"]),
-    "PAOK": ("PAOK", ["paok", "paok salonique", "paok thessaloniki"]),
-    "AEK": ("AEK Athens", ["aek", "aek athens", "aek atenas", "aek athenes", "aek atene", "aek athen"]),
     "AEL": ("AEK Larnaca", ["aek larnaca", "aek larnaka"]),
-    "OFI": ("OFI Crete", ["ofi", "ofi crete", "ofi creta"]),
     "SLA": ("Slavia Prague", ["slavia prague", "slavia praha", "slavia praga", "slavia prag", "slavia"]),
     "SPP": ("Sparta Prague", ["sparta prague", "sparta praha", "sparta praga", "sparta prag", "ac sparta"]),
     "PLZ": ("Viktoria Plzeň", ["viktoria plzen", "plzen", "viktoria pilsen", "pilsen"]),
@@ -645,6 +633,50 @@ NATIONS.update({
 
 # Thai spellings of the European clubs, as Monomax, TrueVisions and AIS PLAY title them.
 # Tone marks need not match: normalize() drops them.
+# Belgium, Jupiler Pro League 2026-27: 18 clubs (the Pro League's own channel, French and Dutch
+# titles). Reserve sides of the second division ("Jong Genk", "RSCA Futures", "Club NXT") are
+# rejected by classify.py.
+TEAMS["proleague"] = {
+    "CLB": ("Club Brugge", ["club brugge", "club bruges", "brugge", "bruges", "club brujas", "brujas"]),
+    "AND": ("Anderlecht", ["anderlecht", "rsc anderlecht"]),
+    "USG": ("Union SG", ["union saint gilloise", "union st gilloise", "union sg", "usg", "saint gilloise",
+                         "royale union saint gilloise"]),
+    "GNK": ("Genk", ["genk", "krc genk"]),
+    "GNT": ("Gent", ["gent", "kaa gent", "la gantoise", "gand"]),
+    "STV": ("Sint-Truiden", ["sint truiden", "sint truidense", "stvv", "saint trond"]),
+    "ANT": ("Antwerp", ["antwerp", "royal antwerp", "antwerp fc"]),
+    "STL": ("Standard", ["standard", "standard de liege", "standard liege", "st liege"]),
+    "LOM": ("Lommel", ["lommel", "lommel sk"]),
+    "ZWA": ("Zulte Waregem", ["zulte waregem", "zulte", "essevee"]),
+    "CHA": ("Charleroi", ["charleroi", "sporting charleroi", "sporting de charleroi"]),
+    "BEV": ("Beveren", ["beveren", "sk beveren"]),
+    "CER": ("Cercle Brugge", ["cercle", "cercle brugge", "cercle bruges"]),
+    "MEC": ("Mechelen", ["mechelen", "kv mechelen", "malines"]),
+    "WES": ("Westerlo", ["westerlo", "kvc westerlo"]),
+    "RAAL": ("La Louvière", ["raal", "la louviere", "raal la louviere"]),
+    "OHL": ("OH Leuven", ["oh leuven", "ohl", "oud heverlee leuven", "oud heverlee", "louvain"]),
+    "KOR": ("Kortrijk", ["kortrijk", "kv kortrijk", "courtrai"]),
+}
+# Greece, Stoiximan Super League 2026-27: 14 clubs. Titles are in Greek: each club also in Greek
+# letters (normalize() drops the accents; both the nominative and the genitive where titles use it).
+TEAMS["gsl"] = {
+    "OLY": ("Olympiacos", ["olympiacos", "olympiakos", "olympiacos piraeus", "olympiakos piraeus",
+                           "ολυμπιακος", "ολυμπιακου"]),
+    "PAO": ("Panathinaikos", ["panathinaikos", "παναθηναικος", "παναθηναικου"]),
+    "PAOK": ("PAOK", ["paok", "paok salonique", "paok thessaloniki", "παοκ"]),
+    "AEK": ("AEK Athens", ["aek", "aek athens", "aek atenas", "aek athenes", "aek atene", "aek athen", "αεκ"]),
+    "ARI": ("Aris", ["aris", "aris thessaloniki", "αρης", "αρη"]),
+    "OFI": ("OFI Crete", ["ofi", "ofi crete", "ofi creta", "οφη"]),
+    "PNT": ("Panetolikos", ["panetolikos", "panaitolikos", "παναιτωλικος", "παναιτωλικου"]),
+    "ATR": ("Atromitos", ["atromitos", "ατρομητος", "ατρομητου"]),
+    "LEV": ("Levadiakos", ["levadiakos", "λεβαδειακος", "λεβαδειακου", "λεβαδεικος"]),
+    "KIF": ("Kifisia", ["kifisia", "κηφισια", "κηφισιας"]),
+    "KAL": ("Kalamata", ["kalamata", "καλαματα", "καλαματας"]),
+    "VOL": ("Volos", ["volos", "βολος", "βολου"]),
+    "AST": ("Asteras Tripolis", ["asteras", "asteras tripolis", "asteras aktor", "αστερας", "αστερα"]),
+    "IRA": ("Iraklis", ["iraklis", "ηρακλης", "ηρακλη", "ποτ ηρακλης"]),
+}
+
 _THAI = {
     "epl": {"ARS": "อาร์เซนอล", "AVL": "แอสตัน วิลลา", "BOU": "บอร์นมัธ", "BRE": "เบรนท์ฟอร์ด",
             "BHA": "ไบรท์ตัน|ไบรท์ตัน แอนด์ โฮฟ อัลเบี้ยน", "BUR": "เบิร์นลีย์", "CHE": "เชลซี",
@@ -696,10 +728,12 @@ _THAI = {
     "ligaportugal": {"SLB": "เบนฟิกา", "FCP": "ปอร์โต", "SCP": "สปอร์ติง ลิสบอน|สปอร์ติง", "SCB": "บราก้า"},
     "superlig": {"GAL": "กาลาตาซาราย", "FEN": "เฟเนร์บาห์เช", "BJK": "เบซิกตัส|เบซิคตัส", "IBB": "บาซัคเซเฮียร์", "COR": "โครัม", "TRA": "แทร็บซอนสปอร์",
                  "SAM": "ซัมซุนสปอร์"},
-    "europe": {"CLB": "คลับ บรูจจ์", "SHA": "ชัคห์ตาร์|ชัคตาร์ โดเนตส์ก", "SLA": "สลาเวีย ปราก",
-               "SPP": "สปาร์ตา ปราก", "AEK": "เออีเค เอเธนส์", "BOD": "โบโด กลิมท์", "VIK": "ไวกิง เอฟเค",
+    "proleague": {"CLB": "คลับ บรูจจ์"},
+    "gsl": {"AEK": "เออีเค เอเธนส์", "OLY": "โอลิมเปียกอส"},
+    "europe": {"SHA": "ชัคห์ตาร์|ชัคตาร์ โดเนตส์ก", "SLA": "สลาเวีย ปราก",
+               "SPP": "สปาร์ตา ปราก", "BOD": "โบโด กลิมท์", "VIK": "ไวกิง เอฟเค",
                "LASK": "ลาสค์ ลินซ์|ลาสค์", "SLO": "สโลวาน บราติสลาวา", "SAB": "ซาบาห์ เอฟเค",
-               "CEL": "เซลติก", "RAN": "เรนเจอร์ส", "OLY": "โอลิมเปียกอส", "SAL": "ซัลซ์บวร์ก",
+               "CEL": "เซลติก", "RAN": "เรนเจอร์ส", "SAL": "ซัลซ์บวร์ก",
                "FCK": "โคเปนเฮเกน", "DZG": "ดินาโม ซาเกร็บ", "CZV": "เรดสตาร์ เบลเกรด", "YB": "ยัง บอยส์",
                "PAF": "ปาฟอส", "KAI": "ไคราต", "QAR": "คาราบัก"},
 }

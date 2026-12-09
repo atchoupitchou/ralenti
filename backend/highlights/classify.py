@@ -21,7 +21,7 @@ from .teams import EUROPE, NATIONS, TEAMS
 
 
 _AR_FOLD = str.maketrans({"\u0649": "\u064a", "\u0629": "\u0647", "\u0671": "\u0627"})
-_W = "a-z0-9\u0621-\u064a\u0e01-\u0e4e"  # word characters, for whole-word matching
+_W = "a-z0-9\u03b1-\u03c9\u0621-\u064a\u0e01-\u0e4e"  # word characters, for whole-word matching
 
 
 def normalize(text: str) -> str:
@@ -35,7 +35,8 @@ def normalize(text: str) -> str:
     # Arabic letters are kept (Saudi league titles); tatweel and alef/ya/ta variants folded.
     text = text.replace("\u0640", "").translate(_AR_FOLD)
     # Thai letters are kept too, but not ฯ and ๆ (abbreviation and repeat marks: "แมนฯ ซิตี").
-    text = re.sub(r"[^a-z0-9\u0621-\u064a\u0e01-\u0e2e\u0e30-\u0e3a\u0e40-\u0e45\u0e47-\u0e4e]+", " ", text)
+    # Greek letters are kept (Greek Super League titles), without their accents.
+    text = re.sub(r"[^a-z0-9\u03b1-\u03c9\u0621-\u064a\u0e01-\u0e2e\u0e30-\u0e3a\u0e40-\u0e45\u0e47-\u0e4e]+", " ", text)
     return f" {text.strip()} "
 
 
@@ -67,6 +68,8 @@ LEAGUE_KEYWORDS = {
     "eredivisie": ["eredivisie", "เอเรดิวิซี"],
     "ligaportugal": ["liga portugal", "liga nos", "liga betclic", "i liga", "primeira liga"],
     "saudi": ["saudi pro league", "roshn saudi league", "spl", "دوري روشن", "الدوري السعودي"],
+    "proleague": ["jupiler pro league"],  # not "pro league": the Saudi one too
+    "gsl": ["stoiximan super league", "super league", "super league 1", "σουπερ λιγκ"],
     "superlig": ["เตอร์กิช ซูเปอร์ลีก", "super lig", "superlig", "trendyol super lig", "turkish super lig"],
     "betclicelite": ["betclic elite", "betclicelite"],
     "euroleague": ["euroleague", "turkish airlines euroleague", "euroligue", "euroliga"],
@@ -160,6 +163,9 @@ _REJECTS = [
     "nfl", "super bowl", "college football", "ncaa", "nhl", "eishockey", "mlb", "baseball",
     "ufc", "mma", "boxing", "boxen", "formula 1", "formel 1", "f1", "nascar", "indycar",
     "tennis", "golf", "cricket", "ipl",
+    # Belgium's second division and reserve sides; Greek youth, basketball and talk
+    "challenger pro league", "challenger", "futures", "club nxt", "nxt", "wpl", "lotto wpl",
+    "k15", "k17", "k19", "gbl", "fiba", "κυπελλο", "volley", "γυναικων", "παρακαμερα", "συνεντευξη", "δηλωσεις", "προπονηση", "φιλικου", "trailer",
     # handball: same clubs' names (PSG, Nantes, Montpellier), on beIN SPORTS France
     "handball", "starligue", "daikinstarligue", "liquimolystarligue", "handextra", "hand extra", "proligue",
     # women / youth / exhibition
@@ -215,7 +221,7 @@ _HIGHLIGHT_RE = _phrase_re([
     "mac ozeti", "ozet", "genis ozet", "goller", "samenvatting", "doelpunten",
     "ملخص", "اهداف", "ملخص مباراه",
     "ไฮไลท์", "ไฮไลต์", "ไฮไลท์ฟุตบอล", "ไฮไลต์ฟุตบอล", "tom tat",
-    "match recap", "recap", "sestrih",
+    "match recap", "recap", "sestrih", "στιγμιοτυπα",
 ])
 
 # Checked on the description's first line, for official channels only (see classify).
@@ -244,6 +250,7 @@ _LANG_MARKERS = {
     "es": ["el", "y", "goles", "resumen", "contra", "gana", "del", "jornada"],
     "fr": ["le", "et", "buts", "resume", "resumes", "temps", "forts", "contre", "des", "journee", "essais"],
     "de": ["der", "die", "das", "und", "tore", "gegen", "spieltag"],
+    "nl": ["samenvatting", "doelpunten", "speeldag", "tegen", "het"],
 }
 
 FORMATS = ("short", "extended", "condensed")
@@ -364,6 +371,8 @@ def detect_lang(norm: str, source: Source, audio_lang: str | None) -> str:
 def classify(title: str, source: Source, *, duration: int | None = None,
              audio_lang: str | None = None, published: datetime | None = None,
              description: str = "") -> Classified | None:
+    if source.tail:
+        title = re.sub(source.tail, "", title)
     norm = normalize(title)
     if source.only:
         if duration is not None and not _CLUB_MIN <= duration <= _CLUB_MAX:

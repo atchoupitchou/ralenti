@@ -57,7 +57,9 @@ CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT);
 
 
 def ensure_schema(db: sqlite3.Connection) -> None:
+    from .rounds import move_clubs
     db.executescript(SCHEMA)
+    move_clubs(db)
     if "stage" not in {r[1] for r in db.execute("PRAGMA table_info(fd_matches)")}:
         db.execute("ALTER TABLE fd_matches ADD COLUMN stage TEXT")  # added Dec 2026, for the rounds
         db.execute("DELETE FROM meta WHERE k LIKE 'fd_fetched:%'")  # fetch again to fill it

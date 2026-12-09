@@ -111,6 +111,8 @@ private val DEFAULT_LEAGUES = listOf(
     League("ligaportugal", "Liga Portugal", "football", "#0A2240"),
     League("saudi", "Saudi Pro League", "football", "#00843D"),
     League("superlig", "Süper Lig", "football", "#E30A17"),
+    League("proleague", "Pro League", "football", "#1B1F4B"),
+    League("gsl", "Super League", "football", "#0D5EAF"),
     League("thaileague", "Thai League 1", "football", "#1C2F6B"),
     League("vleague", "V.League 1", "football", "#C8102E"),
     League("ligamx", "Liga MX", "football", "#1B3A2F"),
@@ -133,10 +135,10 @@ private val DEFAULT_LEAGUES = listOf(
 private val DEFAULT_LANGUAGES = listOf(
     "en" to "English", "fr" to "Français", "es" to "Español", "de" to "Deutsch", "it" to "Italiano",
     "pt" to "Português", "nl" to "Nederlands", "tr" to "Türkçe", "ar" to "العربية",
-    "th" to "ไทย", "vi" to "Tiếng Việt",
+    "th" to "ไทย", "vi" to "Tiếng Việt", "el" to "Ελληνικά",
 )
 val LANG_FLAGS = mapOf("en" to "GB", "fr" to "FR", "es" to "ES", "de" to "DE", "it" to "IT",
-    "pt" to "PT", "nl" to "NL", "tr" to "TR", "ar" to "SA", "th" to "TH", "vi" to "VN")
+    "pt" to "PT", "nl" to "NL", "tr" to "TR", "ar" to "SA", "th" to "TH", "vi" to "VN", "el" to "GR")
 
 private class FormatChoice(val key: String, val length: Int, val what: Int, val bar: Float)
 

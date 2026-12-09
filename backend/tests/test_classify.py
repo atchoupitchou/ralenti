@@ -77,16 +77,16 @@ def test_format():
 @pytest.mark.parametrize("title,src,cup,teams", [
     ("Le résumé de Paris SG / Roma - Ligue des champions 2026-27 (J5)", "canalsport", "ucl", ("ligue1:PSG", "seriea:ROM")),
     ("Club Brugge vs. Liverpool: Extended Highlights | UCL League Phase MD 5 | CBS Sports Golazo", "golazo", "ucl",
-     ("europe:CLB", "epl:LIV")),
+     ("proleague:CLB", "epl:LIV")),
     ("Lille-Bayern Monaco 2-1: gol e highlights | Champions League", "skyit", "ucl", ("ligue1:LOSC", "bundesliga:FCB")),
     ("Bodø/Glimt vs LASK | UEFA Champions League Highlights | Matchday 5 | 2026-2027", "daznfootball", "ucl",
      ("europe:BOD", "europe:LASK")),
     ("Resumo: Viktoria Plzen 4-0 Benfica - UEFA Europa League 2026/27 | sport tv", "sporttv", "uel",
      ("europe:PLZ", "ligaportugal:SLB")),
     ("MELHORES MOMENTOS: OLYMPIAKOS 2 x 4 MILAN | EUROPA LEAGUE 26/27 | 5ª RODADA", "cazetv", "uel",
-     ("europe:OLY", "seriea:MIL")),
+     ("gsl:OLY", "seriea:MIL")),
     ("Gent v Crvena Zvezda | Highlights | UEFA Europa Conference League 2026/27", "stansport", "uecl",
-     ("europe:GNT", "europe:CZV")),
+     ("proleague:GNT", "europe:CZV")),
     ("Hearts v AS Monaco | Highlights | UEFA Europa Conference League 2026/27", "stansport", "uecl",
      ("europe:HEA", "ligue1:ASM")),
 ])
@@ -419,7 +419,7 @@ def test_americas_descriptions_ignored():
     ("Maç Özeti: Shakhtar Donetsk 0-1 Fenerbahçe | UEFA Şampiyonlar Ligi 5. hafta", "fenerbahce", 107,
      ("europe:SHA", "superlig:FEN")),
     ("Le résumé vidéo de LOSC - Real Betis en Champions League (2-3) 🎬🌟", "losc", 120, ("ligue1:LOSC", "laliga:BET")),
-    ("CLUB BRUGGE - LIVERPOOL | HIGHLIGHTS | CHAMPIONS LEAGUE 2026-2027", "brugge", 120, ("europe:CLB", "epl:LIV")),
+    ("CLUB BRUGGE - LIVERPOOL | HIGHLIGHTS | CHAMPIONS LEAGUE 2026-2027", "brugge", 120, ("proleague:CLB", "epl:LIV")),
 ])
 def test_ucl_clubs(title, src, duration, teams):
     r = c(title, src, duration=duration)
@@ -449,3 +449,39 @@ def test_handball_is_not_ligue1():
              description="[📺 RÉSUMÉ VIDÉO] 🤾 #DaikinStarLigue \n👏 Le HBC Nantes s'impose") is None
     assert c("Résumé : MONTPELLIER s'offre le DERBY face à TOULOUSE !", "beinfr", duration=549,
              description="[📺RÉSUMÉ] 🤾‍♂️ #HandExtra \nLe derby d'Occitanie") is None
+
+
+# Belgium (Pro League's channel, French and Dutch) and Greece (titles in Greek).
+@pytest.mark.parametrize("title,src,teams,lang", [
+    ("Résumé | Union SG - KAA Gent - 2026-2027", "proleague", ("USG", "GNT"), "fr"),
+    ("Samenvatting | St. Liège - Club Brugge - 2026-2027", "proleague", ("STL", "CLB"), "nl"),
+    ("Résumé | KVC Westerlo - RAAL - 2026-2027", "proleague", ("WES", "RAAL"), "fr"),
+    ("Παναιτωλικός - Ατρόμητος 2 - 1 | Highlights - Stoiximan Super League - 07/12/2026 | MagentaTV", "magentagr",
+     ("PNT", "ATR"), "el"),
+    ("ΟΦΗ - ΠΟΤ Ηρακλής 2 - 0 | Highlights - Stoiximan Super League - 06/12/2026 | MagentaTV", "magentagr",
+     ("OFI", "IRA"), "el"),
+    ("Παναθηναϊκός - Άρης 2-0 | HIGHLIGHTS | Stoiximan Super League | ΣΠΟΡ FM TV", "sporfm", ("PAO", "ARI"), "el"),
+    ("Τα στιγμιότυπα του ΠΑΟΚ-Βόλος- PAOK TV", "paok", ("PAOK", "VOL"), "el"),
+    ("AEK – ΠΑΟΚ 3-2 | Highlights Super League 26/27 – MD12 | ΑΕΚ F.C.", "aek", ("AEK", "PAOK"), "el"),
+])
+def test_belgium_greece(title, src, teams, lang):
+    league = "proleague" if src == "proleague" else "gsl"
+    r = c(title, src, duration=360)
+    assert r and r.league == league and r.teams == teams and r.lang == lang
+
+
+@pytest.mark.parametrize("title,src", [
+    ("Résumé | RSCA Futures - FCV Dender  - 2026-2027", "proleague"),
+    ("Samenvatting | Jong Genk - Francs Borains - 2026-2027", "proleague"),
+    ("TOUS LES BUTS | Journée 13 - Jupiler Pro League", "proleague"),
+    ("Ντζίκι Βαρσοβίας - Ηρακλής 90 - 82 | HIGHLIGHTS | FIBA Europe Cup | ΣΠΟΡ FM TV", "sporfm"),
+    ("Μύκονος Betsson BC – Παναθηναϊκός AKTOR 72-89 | HIGHLIGHTS | Stoiximan GBL | ΣΠΟΡ FM TV", "sporfm"),
+    ("Καλαμάτα - ΠΑΟΚ 2-2 | HIGHLIGHTS |  Superbet Κύπελλο Ελλάδας | ΣΠΟΡ FM TV", "sporfm"),
+    ("Super League K17: ΑΕΚ-Καλαμάτα 6-1 | AEK F.C.", "aek"),
+    ("Η παρακάμερα του ΠΑΟΚ-Βόλος - PAOK TV", "paok"),
+    ("Τα στιγμιότυπα του ΠΑΟΚ-Παρτιζάν - PAOK TV", "paok"),
+    ("Μπάγερν Μονάχου - Σλάβια Πράγας 3-5 | Highlights - UEFA Champions League 26/27 - 8/12/26 | MagentaTV", "magentagr"),
+    ("Βιγιαρεάλ - Ρεάλ Σοσιεδάδ 3 - 1 | Highlights - LaLiga EA SPORTS 2026/27 - 05/12/2026 | MagentaTV", "magentagr"),
+])
+def test_belgium_greece_rejects(title, src):
+    assert c(title, src, duration=360) is None

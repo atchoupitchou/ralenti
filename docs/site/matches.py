@@ -40,10 +40,10 @@ def league_names(league: str) -> tuple[str, str]:
     return name, article + name
 FMT = {"short": "Les buts", "extended": "Le résumé", "condensed": "Le match condensé"}
 LANG = {"fr": "français", "en": "anglais", "es": "espagnol", "pt": "portugais", "de": "allemand",
-        "it": "italien", "nl": "néerlandais", "tr": "turc", "ar": "arabe", "th": "thaï", "vi": "vietnamien"}
+        "it": "italien", "nl": "néerlandais", "tr": "turc", "ar": "arabe", "th": "thaï", "vi": "vietnamien", "el": "grec"}
 COUNTRY = {
     "TH": "Thaïlande", "VN": "Vietnam", "KH": "Cambodge", "LA": "Laos", "MM": "Birmanie", "MY": "Malaisie",
-    "FR": "France", "BE": "Belgique", "CH": "Suisse", "LU": "Luxembourg", "MC": "Monaco", "GB": "Royaume-Uni",
+    "FR": "France", "BE": "Belgique", "GR": "Grèce", "CH": "Suisse", "LU": "Luxembourg", "MC": "Monaco", "GB": "Royaume-Uni",
     "IE": "Irlande", "DE": "Allemagne", "AT": "Autriche", "ES": "Espagne", "PT": "Portugal", "IT": "Italie",
     "NL": "Pays-Bas", "TR": "Turquie", "US": "États-Unis", "CA": "Canada", "PR": "Porto Rico", "MX": "Mexique",
     "BR": "Brésil", "AR": "Argentine", "CL": "Chili", "CO": "Colombie", "PE": "Pérou", "UY": "Uruguay",

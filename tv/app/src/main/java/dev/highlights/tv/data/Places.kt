@@ -16,6 +16,8 @@ private val PLACES = mapOf(
     "eredivisie" to Place(Continent.Europe, flag("NL")),
     "ligaportugal" to Place(Continent.Europe, flag("PT")),
     "superlig" to Place(Continent.Europe, flag("TR")),
+    "proleague" to Place(Continent.Europe, flag("BE")),
+    "gsl" to Place(Continent.Europe, flag("GR")),
     "ucl" to Place(Continent.Europe, flag("EU")),
     "uel" to Place(Continent.Europe, flag("EU")),
     "uecl" to Place(Continent.Europe, flag("EU")),
