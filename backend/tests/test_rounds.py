@@ -45,3 +45,20 @@ def test_annotate_rounds_and_clubs():
     assert feed["matches"][0]["round"] == {"md": 13}
     assert "round" not in feed["matches"][1]
     assert feed["leagues"][0]["teams"] == [["SB29", "Brest"], ["SRFC", "Rennes"]]
+
+
+def test_j1_schedule_page(monkeypatch):
+    from datetime import datetime, timezone
+    from highlights import schedules
+    page = ("<table><tr><td>2026/27</td><td>Ｊ１ </td><td>第１９節第１日</td><td>26/12/12(土)</td><td> 14:00</td>"
+            "<td>清水</td><td>vs</td><td>神戸</td><td>アイスタ</td></tr>"
+            "<tr><td>2026/27</td><td>Ｊ１ </td><td>第３８節第１日</td><td>27/06/06(日)</td><td></td>"
+            "<td>岡山</td><td>vs</td><td>福岡</td><td>ＪＦＥス</td></tr></table>")
+
+    class R:
+        def __enter__(self): return self
+        def __exit__(self, *a): pass
+        def read(self): return page.encode()
+    monkeypatch.setattr(schedules.urllib.request, "urlopen", lambda *a, **k: R())
+    games = schedules.j1(datetime(2026, 12, 10, tzinfo=timezone.utc))
+    assert games == [("19-SHI-KOB", 1797051600, 19, None, ["SHI", "清水"], ["KOB", "神戸"])]  # 12 Dec 14:00 JST
