@@ -99,3 +99,8 @@ La K League reste à transmettre en février.
 - Affluences de la J.League en 2025 : https://aboutj.jleague.jp/seasonreview2025/en/topics/attendances/
 - K League 1 en 2025 : https://www.wikiwand.com/en/articles/2025_K_League_1
 - Record de la K League en 2024 : https://www.kleagueunited.com/2024/12/news-k-league-announces-record-high.html
+
+2026-12-09, plus tard : nouvelle règle de l'utilisateur, transmise par ux (`AJOUTS.md`, étape 6). La
+langue officielle du pays d'une ligue ajoutée devient une langue de Ralenti. Donc : **japonais**
+avec la J1, maintenant ; **coréen** avec la K League, en février. Il faut des polices qui ont ces
+écritures, et une relecture par une personne de langue maternelle est conseillée.

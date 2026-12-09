@@ -23,6 +23,16 @@ Exemple suivi : Thai League 1, V.League 1, ASEAN Cup (8 décembre 2026, une demi
    Turquie et la J1 League japonaise (décidé le 9 décembre 2026) ; **Tout** = toutes. Dire aussi si elle devient « la ligue du pays » ajoutée d'office
    à L'essentiel et à Scout (exemple : TH → thaileague). Une compétition hors de ces règles (Qatar,
    Australie, Corée…) n'entre que dans Tout, sauf si l'utilisateur en décide autrement.
+6. Langue (règle de l'utilisateur du 9 décembre 2026, transmise par ux) : si la langue officielle
+   du pays de la ligue n'est pas encore une langue de Ralenti, **on crée la traduction** de l'appli
+   Android, de l'appli web et du site. Ce sont alors les étapes de « Une langue d'interface »
+   ci-dessous, avec en plus :
+   - des polices qui ont l'écriture (le grec, le japonais et le coréen manquent aux nôtres ; l'arabe
+     demande aussi une mise en page de droite à gauche) ;
+   - la mise en page des textes longs ;
+   - une relecture UX, et si possible une relecture par une personne de langue maternelle.
+
+   Le dire dans la proposition, avec son coût.
 
 **Travail (Android)**
 1. `backend/highlights/catalog.py` : la ligue (`LEAGUES` : clé, nom, sport, couleur), les
