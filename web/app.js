@@ -441,15 +441,7 @@
   function header() {
     return el("div", { class: "top" },
       el("div", { class: "brand" }, el("img", { src: "../assets/logo.svg", alt: "" }), el("span", null, "Ralenti")),
-      // Local (only what plays in the country YouTube sees us in) or international (every broadcaster):
-      // one press switches. Local is the light mode, for those without a VPN (Home.kt).
-      // Both words side by side, the active one filled: what you're in, and what a press gives.
-      button({ class: "mode-switch icon-only", "data-key": "mode", role: "switch", "aria-checked": prefs.onlyHere ? "true" : "false",
-        "aria-label": t("only_here"), onclick: function () { setLocal(!prefs.onlyHere); } },
-        el("span", { class: prefs.onlyHere ? "on" : "" }, (prefs.country ? flag(prefs.country) + " " : "") + t("only_here_on")),
-        el("span", { class: prefs.onlyHere ? "" : "on" }, "\uD83C\uDF0D " + t("only_here_off")),
-        el("span", { class: "tip", "aria-hidden": "true" }, t(prefs.onlyHere ? "switch_to_intl" : "switch_to_local"))),
-      // International: where you appear to be, and the way to the VPN screen (the app's 📍 button).
+      // International: where you appear to be, and the way to the VPN screen (the app's 📍 button). Left of the switch, so the switch doesn't slide when it appears.
       prefs.onlyHere ? null : hasVpnOffers()
         ? (function () {
             var label = (prefs.country ? flag(prefs.country) + " " + prefs.country + " · " : "") +
@@ -459,6 +451,14 @@
               el("span", { class: "pin", html: ICON.pin }), el("span", { class: "tip", "aria-hidden": "true" }, label));
           })()
         : prefs.country ? el("span", { class: "where" }, flag(prefs.country) + " " + prefs.country) : null,
+      // Local (only what plays in the country YouTube sees us in) or international (every broadcaster):
+      // one press switches. Local is the light mode, for those without a VPN (Home.kt).
+      // Both words side by side, the active one filled: what you're in, and what a press gives.
+      button({ class: "mode-switch icon-only", "data-key": "mode", role: "switch", "aria-checked": prefs.onlyHere ? "true" : "false",
+        "aria-label": t("only_here"), onclick: function () { setLocal(!prefs.onlyHere); } },
+        el("span", { class: prefs.onlyHere ? "on" : "" }, (prefs.country ? flag(prefs.country) + " " : "") + t("only_here_on")),
+        el("span", { class: prefs.onlyHere ? "" : "on" }, "\uD83C\uDF0D " + t("only_here_off")),
+        el("span", { class: "tip", "aria-hidden": "true" }, t(prefs.onlyHere ? "switch_to_intl" : "switch_to_local"))),
       button({ class: "icon-btn", "aria-label": t("settings"), "data-key": "settings", html: ICON.gear, onclick: function () { go("#/settings"); } }));
   }
 
