@@ -1,6 +1,6 @@
 # Ce que Ralenti couvre aujourd'hui
 
-*État au 8 décembre 2026, appli 0.9.0. À tenir à jour à chaque ajout ou retrait.*
+*État au 9 décembre 2026, appli 0.13.0 (Belgique, Grèce, chaînes de clubs pour la C1, journal des nouveautés, canal de test). À tenir à jour à chaque ajout ou retrait.*
 
 ## En une phrase
 
@@ -14,6 +14,9 @@ visible dans ton pays. Gratuit, sans pub, sans compte.
   italien, portugais du Portugal, portugais du Brésil (0.7.0), thaï, vietnamien. Chaque texte
   existe dans les neuf. Les traductions thaïes, vietnamiennes et brésiliennes n'ont pas été
   relues par une personne de langue maternelle.
+- **En cours (décidé le 9 décembre) :** néerlandais, turc et grec. Le site d'installation les
+  parle depuis la 0.13.0 ; l'appli web est prête ; l'appli Android suit. Le journal des nouveautés
+  est sur `ralenti.app/nouveautes/`.
 - **Commentaire des vidéos : 11.** Les huit ci-dessus, plus néerlandais, turc et arabe.
 - **Pages de matchs** (`ralenti.app/match/<ligue>/…`, 8 compétitions) : en français seulement, et elles répondent à la
   question « où voir ce match depuis la France ».
@@ -28,7 +31,7 @@ visible dans ton pays. Gratuit, sans pub, sans compte.
 | TV Samsung (Tizen), LG (webOS) | Appli web dans le navigateur de la TV : `ralenti.app/tv` | Rien à installer, marque-page |
 | iPhone, iPad | Appli web, « Sur l'écran d'accueil » depuis Safari | |
 | Ordinateur | Appli web dans le navigateur | |
-| Site | `ralenti.app`, en 8 langues ; pages de matchs en français | Généré par `docs/site/build.py` |
+| Site | `ralenti.app`, en 12 langues (nl, tr, el depuis la 0.13.0) ; pages de matchs en français | Généré par `docs/site/build.py` |
 
 Pas encore tenté : Play Store, Amazon Appstore (pour Ralenti lui-même), App Store, magasins
 Samsung et LG, Roku, Apple TV.
@@ -36,7 +39,7 @@ Samsung et LG, Roku, Apple TV.
 Les fichiers APK sont servis par `dl.ralenti.app`. Le flux (`feed.json`) est reconstruit toutes
 les 15 minutes par GitHub Actions et servi par GitHub Pages derrière Cloudflare.
 
-## Sports et compétitions : 3 sports, 28 compétitions, 68 chaînes
+## Sports et compétitions : 3 sports, 30 compétitions, 83 chaînes
 
 Mesuré dans le flux en ligne le 8 décembre 2026, appli 0.7.5. Le flux garde 4 journées par championnat (4 semaines quand la journée n'est pas connue), 2 semaines pour la NBA, et les tournois de sélections en entier : 1 154 matchs, 1,1 Mo.
 
@@ -52,11 +55,13 @@ Mesuré dans le flux en ligne le 8 décembre 2026, appli 0.7.5. Le flux garde 4 
 | Liga Portugal (`ligaportugal`) | Football | 40 | 6 | en, fr, pt, tr |
 | Saudi Pro League (`saudi`) | Football | 41 | 3 | ar, en, tr |
 | Süper Lig (`superlig`) | Football | 39 | 6 | en, es, fr, th, tr |
+| Pro League belge (`proleague`), 0.13.0 | Football | 37 | 1 | fr, nl (étiquetées en par erreur le 9 déc., corrigé par android, en ligne au prochain envoi) |
+| Super League grecque (`gsl`), 0.13.0 | Football | 18 | 4 | el |
 | Thai League 1 (`thaileague`) | Football | 29 | 2 | th |
 | V.League 1 (`vleague`) | Football | 27 | 2 | vi |
 | Betclic Élite (`betclicelite`) | Basket | 31 | 1 | fr |
 | EuroLeague (`euroleague`) | Basket | 42 | 4 | en, fr, tr |
-| Champions League (`ucl`) | Football | 74 | 14 | en, es, fr, it, pt, th |
+| Champions League (`ucl`) | Football | 69 | 27 (15 chaînes de clubs en plus le 9 déc.) | en, es, fr, it, pt, th |
 | Europa League (`uel`) | Football | 73 | 8 | en, es, fr, it, pt, th |
 | Conference League (`uecl`) | Football | 72 | 5 | en, it, pt, th |
 | Nations League (`unl`) | Football | 156 | 7 | en, es, it, pt, th |
@@ -126,7 +131,8 @@ Pas encore défini noir sur blanc. Ce que l'appli suppose aujourd'hui :
 - avec ou sans VPN. Depuis la 0.9.0, un bouton en haut à droite choisit entre **Local** (seulement
   les résumés visibles dans le pays où YouTube nous place, sans bouton VPN) et **International**
   (tous les diffuseurs ; l'appli montre l'état du VPN et le pays, et propose de changer de pays
-  plutôt que d'acheter un VPN). Au premier lancement, l'appli demande « As-tu un VPN ? ». Sans VPN,
+  plutôt que d'acheter un VPN). Depuis la 0.10.0, le premier lancement fait choisir Local (par défaut) ou International, puis
+  propose de regarder tout de suite ou de personnaliser. Sans VPN,
   le mode local garde de 570 à 880 matchs sur 1 155 selon le pays : les championnats presque en
   entier, beaucoup moins de coupes d'Europe.
 
@@ -140,7 +146,7 @@ Pas encore défini noir sur blanc. Ce que l'appli suppose aujourd'hui :
 | « BÓNG ĐÁ VIỆT NAM », « TRÊN ĐỈNH TRỜI ÂU » (Vietnam) | Statut officiel non vérifié ; semblent liées à FPT. | 2026-12-08 |
 | Calendriers nba.com et ESPN | Refusent les robots ; on ne se fait pas passer pour un navigateur. Manches NBA estimées. | 2026-12 |
 | WSL (foot féminin anglais) | Chaîne officielle complète, mais l'utilisateur la garde pour un projet à part centré sur le sport féminin (Ralentie.app). | 2026-12-08 |
-| Pro League belge, chaînes PSV, Feyenoord, Club Brugge, RTBF Sport, Sporza | Étudiées (Pro League : résumé nl et fr de chaque match, visible partout ; RTBF et Sporza réservées à la Belgique) ; l'utilisateur ne les ajoute pas. Aux Pays-Bas, Ziggo garde les résumés de Ligue des champions. | 2026-12-08 |
+| Chaînes PSV, RTBF Sport, Sporza | Étudiées le 8 décembre ; non ajoutées. La Pro League, Feyenoord et Club Brugge (pour la C1) sont entrés le 9 décembre. Aux Pays-Bas, Ziggo garde les résumés de Ligue des champions. | 2026-12-09 |
 | Liens affiliés VPN | Aucun aujourd'hui ; l'appli et le site le disent. | 2026-12-08 |
 
 ## Défauts connus

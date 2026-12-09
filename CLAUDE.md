@@ -10,7 +10,7 @@ with the install site from GitHub Pages at ralenti.app; clients read it.
 | Folder | `~/git/youtube` | `~/git/youtube/.claude/worktrees/web` | `~/git/youtube/.claude/worktrees/perimetre` | `~/git/youtube/.claude/worktrees/ux` |
 | Branch | `main` | `web` | `perimetre` | `ux` |
 | herdr tab | `Ralenti.app / android` | `Ralenti.app / web` | `Ralenti.app / perimetre` | `Ralenti.app / ux` |
-| Address (8 Dec 2026) | `t1q`, also named `android` | `t17` | `t1v` | not started yet |
+| Address (9 Dec 2026) | `t1q`, also named `android` | `t17` | `t1v` | `t1w` |
 | Owns | `tv/`, `backend/`, `docs/site/matches.py` | `web/`, the install site: `docs/site/build.py` and `docs/install/` | `perimetre/` | `ux/` |
 
 Names: "main" and "android" are the same agent, and so are "web" and "t17". An address changes when
