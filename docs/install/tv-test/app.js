@@ -27,7 +27,7 @@
   var BUILT_IN = {
     essential: ["epl", "laliga", "seriea", "bundesliga", "ligue1", "ucl"],
     scout: ["epl", "laliga", "seriea", "bundesliga", "ligue1", "ucl", "eredivisie", "ligaportugal", "superlig",
-      "proleague", "gsl", "uel", "uecl", "unl", "saudi", "mls", "ligamx", "brasileirao", "lpf"] };
+      "proleague", "gsl", "uel", "uecl", "unl", "saudi", "j1", "mls", "ligamx", "brasileirao", "lpf"] };
   /** What 0.10 and earlier picked on a first visit (by the browser's languages, then the connection's
    *  country): a saved list still equal to one of them was never chosen (Presets.kt legacyDefault). */
   function legacyDefaults(geo) {
@@ -42,7 +42,7 @@
   }
   var BUILT_IN_HOME = { GB: ["epl"], ES: ["laliga"], IT: ["seriea"], DE: ["bundesliga"], FR: ["ligue1"],
     TH: ["thaileague"], VN: ["vleague"], MX: ["ligamx"], US: ["mls"], CA: ["mls"], BR: ["brasileirao"], AR: ["lpf"],
-    PT: ["ligaportugal"], NL: ["eredivisie"], TR: ["superlig"], SA: ["saudi"], BE: ["proleague"], GR: ["gsl"] };
+    PT: ["ligaportugal"], NL: ["eredivisie"], TR: ["superlig"], SA: ["saudi"], BE: ["proleague"], GR: ["gsl"], JP: ["j1"] };
   var FEED_LANGS = ["en", "fr", "es", "de", "it", "pt", "nl", "tr", "ar", "th", "vi", "el"];
   // Countries offered in Settings, besides those the feed's channels come from.
   var COUNTRIES = ["FR", "BE", "CH", "LU", "MC", "GB", "IE", "DE", "AT", "ES", "PT", "IT", "NL",
@@ -356,6 +356,7 @@
    * The short form each country uses for a game's date. With the time only when the kick-off is known.
    *   fr  DIM 6/12 17h30     de  SO 6.12. 17:30    es, it  DOM 6/12 17:30
    *   pt, pt-BR  DOM 6/12 17h30   vi  CN 6/12 17h30, T4 2/12   th  อา. 6/12 17:30
+   *   ja  12/6(日) 17:30
    *   en-US  SUN 12/6 5:30 PM     other English  SUN 6/12 17:30 (also the fallback)
    */
   var KICK_US = UI === "en" && /^en-US/i.test(String(browserLangs()[0]));
@@ -365,8 +366,10 @@
     // Thai and Vietnamese have short forms browsers don't give: อา. จ. … and CN T2 … T7.
     if (UI === "th") wd = ["อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส."][d.getDay()];
     else if (UI === "vi") wd = d.getDay() ? "T" + (d.getDay() + 1) : "CN";
-    else try { wd = d.toLocaleDateString(KICK_US ? "en-US" : UI, { weekday: "short" }).replace(/\.$/, "").toUpperCase(); } catch (e) { /* old browser */ }
-    var s = (wd ? wd + " " : "") + (UI === "de" ? day + "." + mon + "." : KICK_US ? mon + "/" + day : day + "/" + mon);
+    else try { wd = d.toLocaleDateString(KICK_US ? "en-US" : UI, { weekday: "short" }).replace(/\.$/, "").toUpperCase();
+      if (UI === "el") wd = wd.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch (e) { /* old browser */ }
+    var s = UI === "ja" ? mon + "/" + day + (wd ? "(" + wd + ")" : "")
+      : (wd ? wd + " " : "") + (UI === "de" ? day + "." + mon + "." : KICK_US ? mon + "/" + day : day + "/" + mon);
     if (m.kickoff) {
       var h = d.getHours(), mm = ("0" + d.getMinutes()).slice(-2);
       s += " " + (KICK_US ? (h % 12 || 12) + ":" + mm + (h < 12 ? " AM" : " PM")
@@ -446,6 +449,24 @@
       : d.toLocaleDateString(UI, { day: "numeric", month: "long" });
     return t("round_week_of", dm);
   }
+  /** A game's address to send, without the # robots never read: ralenti.app/tv/m/<id>. */
+  function shareUrl(m) {
+    return location.origin + location.pathname.replace(/[^\/]*$/, "") + "m/" + encodeURIComponent(m.id);
+  }
+  /** A phone's share sheet; with a mouse, the link is copied. */
+  function canShare() { return !!navigator.share && !MOUSE; }
+  function share(m) {
+    var url = shareUrl(m);
+    if (canShare()) { navigator.share({ title: m.home + " – " + m.away, url: url }).catch(function () { /* closed */ }); return; }
+    function copied() { toast(t("web_link_copied")); }
+    function old() {
+      var a = el("textarea", { readonly: "", style: "position:fixed;opacity:0" }); a.value = url;
+      document.body.appendChild(a); a.select();
+      try { document.execCommand("copy"); copied(); } catch (e) { /* nothing more to try */ }
+      a.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(copied, old); else old();
+  }
   var toastTimer = 0;
   function toast(msg) {
     var e = document.getElementById("toast");
@@ -458,7 +479,9 @@
   var view = { name: "home" }, scrollMemory = {};
   function route() {
     var h = location.hash.replace(/^#\/?/, "");
-    if (!prefs.onboarded && h.indexOf("welcome") !== 0) { location.replace("#/welcome"); return null; }
+    // A shared game opens at once, with the defaults for the country; the first-run questions come
+    // when the visitor leaves it for the home screen.
+    if (!prefs.onboarded && h.indexOf("welcome") !== 0 && h.indexOf("m/") !== 0) { location.replace("#/welcome"); return null; }
     if (h.indexOf("m/") === 0) return { name: "game", id: decodeURIComponent(h.slice(2)) };
     if (h === "settings") return { name: "settings" };
     if (h === "vpn") return { name: "vpn" };
@@ -717,7 +740,7 @@
   }
   /** A league's short name on the cards (Home.kt leagueCode). */
   var LEAGUE_CODES = { nba: "NBA", epl: "PL", laliga: "LL", seriea: "SA", bundesliga: "BL", ligue1: "L1",
-    eredivisie: "ED", ligaportugal: "LP", saudi: "SPL", superlig: "SL", proleague: "JPL", gsl: "GSL", betclicelite: "BE", euroleague: "EL",
+    eredivisie: "ED", ligaportugal: "LP", saudi: "SPL", superlig: "SL", proleague: "JPL", gsl: "GSL", j1: "J1", betclicelite: "BE", euroleague: "EL",
     top14: "T14", sixnations: "6N", nationschamp: "NC", ucl: "UCL", uel: "UEL", uecl: "ECL", unl: "UNL",
     thaileague: "T1", vleague: "VL", aseancup: "AFF", ligamx: "MX", mls: "MLS", lpf: "LPF", brasileirao: "BR",
     championscup: "CC", challengecup: "ChC" };
@@ -809,6 +832,8 @@
           vpnState() === "on" ? t("vpn_change_country") : t("vpn_headline"))) : null,
       el("div", { class: "actions" },
         TV ? null : button({ class: "btn ghost", "data-key": "full", onclick: fullscreen }, t("web_fullscreen")),
+        TV ? null : button({ class: "btn ghost", "data-key": "share", onclick: function () { share(m); } },
+          canShare() ? t("web_share") : t("web_copy_link")),
         playing ? el("a", { class: "btn ghost focusable", "data-key": "yt", href: ytUrl(cur.id), target: TV ? null : "_blank", rel: "noopener" }, t("web_open_youtube")) : null),
       TV && playing ? el("div", { class: "hint" }, t("web_remote")) : null
     ]);
@@ -946,7 +971,7 @@
     betclicelite: ["europe", "FR"], euroleague: ["europe", "EU"], top14: ["europe", "FR"],
     championscup: ["europe", "EU"], challengecup: ["europe", "EU"], sixnations: ["europe", "EU"],
     nba: ["americas", "US"], mls: ["americas", "US"], ligamx: ["americas", "MX"], lpf: ["americas", "AR"],
-    brasileirao: ["americas", "BR"], saudi: ["middle_east", "SA"], thaileague: ["asia", "TH"], vleague: ["asia", "VN"],
+    brasileirao: ["americas", "BR"], saudi: ["middle_east", "SA"], thaileague: ["asia", "TH"], vleague: ["asia", "VN"], j1: ["asia", "JP"],
     aseancup: ["asia", "\uD83C\uDF0F"], nationschamp: ["world", "\uD83C\uDF0D"] };
   function placeOf(key) {
     var p = PLACES[key] || ["world", "\uD83C\uDF0D"];

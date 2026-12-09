@@ -7,6 +7,18 @@
 <meta name="description" content="Ralenti รวบรวมไฮไลท์ที่ลีกและผู้ถ่ายทอดสดลงไว้บน YouTube ดูได้บน Android TV, มือถือ, ทีวี Samsung หรือ LG, iPhone และคอมพิวเตอร์ ฟรี ไม่มีโฆษณา ไม่ต้องสมัครบัญชี">
 <meta name="theme-color" content="#0A1610">
 <link rel="canonical" href="https://ralenti.app/th/">
+<!-- Link previews (WhatsApp, Messages, social networks): the picture is made for each language. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ralenti">
+<meta property="og:url" content="https://ralenti.app/th/">
+<meta property="og:title" content="Ralenti ไฮไลท์ทุกแมตช์ที่คุณติดตาม รวมไว้ในที่เดียว">
+<meta property="og:description" content="Ralenti รวบรวมไฮไลท์ที่ลีกและผู้ถ่ายทอดสดลงไว้บน YouTube ดูได้บน Android TV, มือถือ, ทีวี Samsung หรือ LG, iPhone และคอมพิวเตอร์ ฟรี ไม่มีโฆษณา ไม่ต้องสมัครบัญชี">
+<meta property="og:locale" content="th_TH">
+<meta property="og:image" content="https://ralenti.app/assets/og-th.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ralenti ไฮไลท์ทุกแมตช์ที่คุณติดตาม รวมไว้ในที่เดียว">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="fr" href="https://ralenti.app/">
 <link rel="alternate" hreflang="en" href="https://ralenti.app/en/">
 <link rel="alternate" hreflang="de" href="https://ralenti.app/de/">
@@ -17,6 +29,7 @@
 <link rel="alternate" hreflang="nl" href="https://ralenti.app/nl/">
 <link rel="alternate" hreflang="tr" href="https://ralenti.app/tr/">
 <link rel="alternate" hreflang="el" href="https://ralenti.app/el/">
+<link rel="alternate" hreflang="ja" href="https://ralenti.app/ja/">
 <link rel="alternate" hreflang="th" href="https://ralenti.app/th/">
 <link rel="alternate" hreflang="vi" href="https://ralenti.app/vi/">
 <link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/">
@@ -62,6 +75,14 @@
   @font-face { font-family: "Fira Sans"; src: url(../assets/fira_sans_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
   html:lang(el) body { font-family: "Fira Sans", Barlow, system-ui, sans-serif; }
   html:lang(el) :is(h1, h2, h3) { font-family: "Fira Sans Extra Condensed", "Big Shoulders", sans-serif; }
+  /* Japanese: Noto Sans JP (OFL, cut to the characters of our Japanese texts; others come from the system),
+     Latin letters still in Barlow and Big Shoulders. Lines break between phrases, never inside a word. */
+  @font-face { font-family: "Noto Sans JP"; src: url(../assets/noto_sans_jp_regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Noto Sans JP"; src: url(../assets/noto_sans_jp_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Noto Sans JP"; src: url(../assets/noto_sans_jp_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+  html:lang(ja) body { font-family: Barlow, "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; line-height: 1.75; }
+  html:lang(ja) :is(h1, h2, h3) { font-family: "Big Shoulders", "Noto Sans JP", "Hiragino Sans", sans-serif; line-height: 1.25; letter-spacing: 0; }
+  html:lang(ja) body { word-break: auto-phrase; line-break: strict; }
   html:lang(th) body { font-family: Barlow, "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", Tahoma, sans-serif; }
   html:lang(th) :is(h1, h2, h3) { font-family: "Big Shoulders", "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", sans-serif; line-height: 1.35; }
   img { max-width: 100%; height: auto; display: block; }
@@ -227,7 +248,7 @@
     <a class="brand" href="./"><img src="../assets/logo.svg" alt="" width="96" height="32"><span>Ralenti</span></a>
     <div class="lang-pick">
       <button class="lang-btn" type="button" aria-expanded="false" aria-controls="langs" aria-label="ภาษา">TH</button>
-      <nav class="langs" id="langs" aria-label="ภาษา"><a href="../" hreflang="fr" lang="fr">FR</a><a href="../en/" hreflang="en" lang="en">EN</a><a href="../de/" hreflang="de" lang="de">DE</a><a href="../es/" hreflang="es" lang="es">ES</a><a href="../it/" hreflang="it" lang="it">IT</a><a href="../pt/" hreflang="pt" lang="pt">PT</a><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">BR</a><a href="../nl/" hreflang="nl" lang="nl">NL</a><a href="../tr/" hreflang="tr" lang="tr">TR</a><a href="../el/" hreflang="el" lang="el">EL</a><a href="../th/" hreflang="th" lang="th" aria-current="page">TH</a><a href="../vi/" hreflang="vi" lang="vi">VI</a></nav>
+      <nav class="langs" id="langs" aria-label="ภาษา"><a href="../" hreflang="fr" lang="fr">FR</a><a href="../en/" hreflang="en" lang="en">EN</a><a href="../de/" hreflang="de" lang="de">DE</a><a href="../es/" hreflang="es" lang="es">ES</a><a href="../it/" hreflang="it" lang="it">IT</a><a href="../pt/" hreflang="pt" lang="pt">PT</a><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">BR</a><a href="../nl/" hreflang="nl" lang="nl">NL</a><a href="../tr/" hreflang="tr" lang="tr">TR</a><a href="../el/" hreflang="el" lang="el">EL</a><a href="../ja/" hreflang="ja" lang="ja">JA</a><a href="../th/" hreflang="th" lang="th" aria-current="page">TH</a><a href="../vi/" hreflang="vi" lang="vi">VI</a></nav>
     </div>
   </div>
 </header>
@@ -280,7 +301,7 @@
   <section id="competitions">
     <h2>รายการแข่งขัน</h2>
     <p class="measure muted">ตอนนี้มีฟุตบอล บาสเกตบอล และรักบี้ คุณเลือกรายการที่ติดตามได้ตั้งแต่เปิดแอปครั้งแรก</p>
-    <div class="sports"><div class="sport"><h3>ฟุตบอล</h3><ul><li>Premier League</li><li>LaLiga</li><li>Serie A</li><li>Bundesliga</li><li>Ligue 1</li><li>Eredivisie</li><li>Liga Portugal</li><li>Saudi Pro League</li><li>Süper Lig</li><li>Liga MX</li><li>MLS</li><li>Liga Profesional</li><li>Brasileirão</li><li>Thai League 1</li><li>V.League 1</li><li>Champions League</li><li>Europa League</li><li>Conference League</li><li>Nations League</li><li>ASEAN Cup</li></ul></div><div class="sport"><h3>บาสเกตบอล</h3><ul><li>NBA</li><li>Betclic Élite</li><li>EuroLeague</li></ul></div><div class="sport"><h3>รักบี้</h3><ul><li>Top 14</li><li>Champions Cup</li><li>Challenge Cup</li><li>Six Nations</li><li>Nations Championship</li></ul></div></div>
+    <div class="sports"><div class="sport"><h3>ฟุตบอล</h3><ul><li>Premier League</li><li>LaLiga</li><li>Serie A</li><li>Bundesliga</li><li>Ligue 1</li><li>Eredivisie</li><li>Liga Portugal</li><li>Saudi Pro League</li><li>Süper Lig</li><li>Pro League</li><li>Super League</li><li>Liga MX</li><li>MLS</li><li>Liga Profesional</li><li>Brasileirão</li><li>J1 League</li><li>Thai League 1</li><li>V.League 1</li><li>Champions League</li><li>Europa League</li><li>Conference League</li><li>Nations League</li><li>ASEAN Cup</li></ul></div><div class="sport"><h3>บาสเกตบอล</h3><ul><li>NBA</li><li>Betclic Élite</li><li>EuroLeague</li></ul></div><div class="sport"><h3>รักบี้</h3><ul><li>Top 14</li><li>Champions Cup</li><li>Challenge Cup</li><li>Six Nations</li><li>Nations Championship</li></ul></div></div>
   </section>
 
   <section class="split">
