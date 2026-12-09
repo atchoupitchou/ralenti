@@ -661,10 +661,6 @@ fun MatchCard(m: Match, v: Video, league: League?, state: UiState, showLeague: B
                         contentAlignment = Alignment.Center) {
                         Icon(Icons.Default.Lock, null, tint = Color.White, modifier = Modifier.size(14.dp))
                     }
-                } else if (opensInYouTube(v, state)) {
-                    // Bottom left: the league badge sits top left, the length bottom right.
-                    Pill(stringResource(R.string.opens_youtube), Modifier.align(Alignment.BottomStart).padding(6.dp),
-                        bg = Color(0xCC000000), size = 10)
                 }
                 if (v.dur != null) {
                     Pill(formatDuration(v.dur), Modifier.align(Alignment.BottomEnd).padding(6.dp),
@@ -679,7 +675,9 @@ fun MatchCard(m: Match, v: Video, league: League?, state: UiState, showLeague: B
             val src = state.feed?.sources?.get(v.src)
             // The league's own channel goes unsaid: the row and the picture already name the league.
             val channel = if (src?.official == true) null else src?.short ?: src?.name ?: v.src
-            Text(listOfNotNull(channel, LocalContext.current.matchDate(m)).joinToString(" · "),
+            // A version that only opens in YouTube says so here, in place of the date (as on the web).
+            val last = if (opensInYouTube(v, state)) stringResource(R.string.opens_youtube) else LocalContext.current.matchDate(m)
+            Text(listOfNotNull(channel, last).joinToString(" · "),
                 color = Muted, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
