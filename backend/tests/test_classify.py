@@ -442,3 +442,10 @@ def test_ucl_clubs(title, src, duration, teams):
 ])
 def test_ucl_clubs_rejects(title, src, duration):
     assert c(title, src, duration=duration) is None
+
+
+def test_handball_is_not_ligue1():
+    assert c("Résumé : NANTES reste AU CONTACT DU PSG en s'imposant à NÎMES", "beinfr", duration=755,
+             description="[📺 RÉSUMÉ VIDÉO] 🤾 #DaikinStarLigue \n👏 Le HBC Nantes s'impose") is None
+    assert c("Résumé : MONTPELLIER s'offre le DERBY face à TOULOUSE !", "beinfr", duration=549,
+             description="[📺RÉSUMÉ] 🤾‍♂️ #HandExtra \nLe derby d'Occitanie") is None

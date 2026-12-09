@@ -160,6 +160,8 @@ _REJECTS = [
     "nfl", "super bowl", "college football", "ncaa", "nhl", "eishockey", "mlb", "baseball",
     "ufc", "mma", "boxing", "boxen", "formula 1", "formel 1", "f1", "nascar", "indycar",
     "tennis", "golf", "cricket", "ipl",
+    # handball: same clubs' names (PSG, Nantes, Montpellier), on beIN SPORTS France
+    "handball", "starligue", "daikinstarligue", "liquimolystarligue", "handextra", "hand extra", "proligue",
     # women / youth / exhibition
     "women", "womens", "feminine", "femenino", "femminile", "frauen", "wsl", "liga f",
     "u17", "u19", "u21", "u23", "primavera", "youth", "academy", "friendly", "amical",
