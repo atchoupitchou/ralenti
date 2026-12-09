@@ -272,6 +272,37 @@ document.querySelectorAll("button.player").forEach(function (b) {
 """
 
 
+# YouTube's thumbnails, largest first: (name, width, height). maxres (16:9) exists for most HD
+# videos; the others are 4:3 with black bands.
+THUMBS = [("maxresdefault", 1280, 720), ("sddefault", 640, 480), ("hqdefault", 480, 360)]
+_THUMB_CACHE: dict[str, tuple[str, int, int]] = {}
+
+
+def probe_thumbnails(ids: list[str]) -> None:
+    """Finds, for each video, the largest thumbnail YouTube serves (HEAD, a few at a time)."""
+    import urllib.request
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(vid: str) -> None:
+        for name, w, h in THUMBS[:-1]:
+            url = f"https://i.ytimg.com/vi/{vid}/{name}.jpg"
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=5) as r:
+                    if r.status == 200:
+                        _THUMB_CACHE[vid] = (url, w, h)
+                        return
+            except Exception:
+                pass
+        _THUMB_CACHE[vid] = (f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg", 480, 360)
+
+    with ThreadPoolExecutor(16) as pool:
+        list(pool.map(one, [v for v in set(ids) if v not in _THUMB_CACHE]))
+
+
+def thumbnail(vid: str) -> tuple[str, int, int]:
+    return _THUMB_CACHE.get(vid) or (f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg", 480, 360)
+
+
 # The site's sharing picture (1200×630), when the install site has it; set by build().
 SITE_IMAGE: str | None = None
 
@@ -406,10 +437,10 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
                    "uploadDate": datetime.fromtimestamp(top["published"], timezone.utc).isoformat(),
                    "duration": iso_duration(top["dur"]),
                    "embedUrl": f"https://www.youtube.com/embed/{top['id']}"})
-    # The preview shows the version to watch from France (else the first one): YouTube's
-    # thumbnail, which every video has in 480×360.
+    # The preview shows the version to watch from France (else the first one): YouTube's largest
+    # thumbnail (see probe_thumbnails).
     pic = top or (vids[0] if vids else None)
-    image = (f"https://i.ytimg.com/vi/{pic['id']}/hqdefault.jpg", 480, 360) if pic else None
+    image = thumbnail(pic["id"]) if pic else None
     return page(title, desc, url, body, ld, image)
 
 
@@ -1052,6 +1083,14 @@ def norm_name(s: str) -> str:
 def build(data: Path, out: Path, preview: bool, min_channels: int = 1) -> int:
     global SITE_IMAGE
     SITE_IMAGE = "/assets/og-fr.jpg" if (out / "assets" / "og-fr.jpg").exists() else None
+    # The thumbnails found by the last build (published with the site), so that only new videos
+    # are asked again.
+    try:
+        import urllib.request
+        with urllib.request.urlopen(f"{SITE}/match/thumbs.json", timeout=5) as r:
+            _THUMB_CACHE.update({k: tuple(v) for k, v in json.load(r).items()})
+    except Exception:
+        pass
     urls = []
     written = 0
     shown: list[tuple[str, dict]] = []
@@ -1079,6 +1118,7 @@ def build(data: Path, out: Path, preview: bool, min_channels: int = 1) -> int:
                     print(f"  {league}/{g['slug']}: mis de côté (une seule version)", file=sys.stderr)
             games.sort(key=lambda gm: gm[1]["date"], reverse=True)
         listed = [g for g, _ in games]
+        probe_thumbnails([(best(m["videos"]) or m["videos"][0])["id"] for _, m in games if m["videos"]])
         cur_file = folder / "current.json"
         current = json.loads(cur_file.read_text(encoding="utf-8")) if cur_file.exists() else []
         sch_file = folder / "schedule.json"
@@ -1100,6 +1140,8 @@ def build(data: Path, out: Path, preview: bool, min_channels: int = 1) -> int:
             urls.insert(0, (f"{SITE}/match/{league}/", max(((m.get("checked") or 0) for _, m in games), default=0) or None))
             shown.append({"league": league, "games": [m for _, m in games], "current": current,
                           "rounds": whole_rounds(with_schedule([m for _, m in games], schedule))})
+    (out / "match").mkdir(parents=True, exist_ok=True)
+    (out / "match" / "thumbs.json").write_text(json.dumps(_THUMB_CACHE, separators=(",", ":")), encoding="utf-8")
     if shown:
         order = list(LEAGUES)
         shown.sort(key=lambda x: order.index(x["league"]) if x["league"] in order else len(order))
