@@ -253,7 +253,12 @@ html.tv .welcome .three { grid-template-columns: repeat(3, 1fr); }
 .poster.yt-only .msg { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .poster.yt-only .btn { min-height: 52px; padding: 12px 26px; font-size: 1.05rem; gap: 8px; }
 .poster.yt-only .btn .ico svg { width: 22px; height: 22px; fill: currentColor; display: block; }
-.poster .why { max-width: 30rem; }
+.poster .why { max-width: 30rem; margin: 0 auto; }
+/* Every version blocked in the country: the picture dimmed, a lock and "Blocked here" in the middle. */
+.poster.blocked::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.5); }
+.poster.blocked .msg { position: relative; inset: auto; display: flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px; background: rgba(0,0,0,.8); font-weight: 600; }
+.poster.blocked .msg .ico svg { width: 18px; height: 18px; fill: currentColor; display: block; }
+.poster.blocked .why { margin: 0; }
 .page.vpn { max-width: 1320px; }
 .page.vpn .lead { color: var(--muted); font-size: 1.1rem; max-width: 44rem; margin: 0 0 10px; }
 .where-now { font-weight: 600; margin: 0 0 6px; }
@@ -470,3 +475,57 @@ html.tv .glink:focus { box-shadow: 0 0 0 .22rem #fff; text-decoration: none; }
 .news-card ul { margin: 6px 0 0; padding-left: 1.2em; color: var(--muted, #b9c2bd); }
 .news-card li { margin-top: 4px; }
 html.tv .news-card:focus { box-shadow: 0 0 0 .22rem #fff; }
+
+/* The page of a game (UX, match page): Ralenti on top, the context above the title, the versions kept
+   for other countries, the other games of the round, and a line about Ralenti at the bottom. */
+.bar .brand { margin-right: 4px; }
+.bar .brand img { height: 22px; height: clamp(20px, 16px + .8vw, 28px); }
+.bar .brand span { font-size: 24px; font-size: clamp(22px, 18px + 1vw, 30px); }
+.bar .sep { width: 1px; height: 24px; background: var(--line); margin: 0 4px; }
+.bar .crumb b { color: #fff; font-weight: 600; }
+@media (max-width: 599px) { .bar .crumb > span { display: none; } }
+.ctx { margin-top: 16px; color: var(--accent); font-weight: 600; font-size: .9rem; text-transform: uppercase; letter-spacing: .03em; }
+.game .ctx + h1 { margin-top: 4px; }
+.game h1 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.game h1 .score { background: var(--panel2); border-radius: 10px; padding: 2px 14px; }
+.game h1 .vs { color: var(--muted); }
+.versions-t { font-size: 1.4rem; margin: 0 0 4px; }
+html.tv .versions-t { display: none; }
+.hidden-versions { border: 1px dashed var(--line); border-radius: 14px; padding: 12px 14px; color: var(--muted); font-size: .92rem; }
+.hidden-versions > b { display: flex; align-items: center; gap: 6px; color: #fff; }
+.hidden-versions .ico svg { width: 16px; height: 16px; fill: currentColor; display: block; }
+.hidden-versions ul { margin: 6px 0 8px; padding-left: 18px; }
+.hidden-versions .link { color: var(--accent); font-weight: 600; padding: 4px 0; }
+.more-games { margin: 28px 0 8px; }
+.more-games .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+.more-games h2 { font-size: 1.5rem; }
+.more-games .hd a { color: var(--accent); font-weight: 600; white-space: nowrap; }
+.mini-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.mini { display: block; border-radius: 10px; }
+.mini .th { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: var(--panel2); }
+.mini .th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mini.bl .th img { filter: brightness(.45); }
+.mini .lk { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.mini .lk svg { width: 22px; height: 22px; fill: #fff; display: block; }
+.mini .sc { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; font-weight: 600; font-size: .92rem; }
+.mini .sc b { background: var(--panel2); border-radius: 6px; padding: 0 6px; font-family: "Big Shoulders", Impact, sans-serif; font-size: 1.05rem; }
+.mini .sc i { font-style: normal; color: var(--muted); }
+.mini .mt { color: var(--muted); font-size: .8rem; }
+@media (hover: hover) and (pointer: fine) { .mini:hover .th { outline: 2px solid var(--accent); outline-offset: 2px; } }
+/* Phones: the other games in a row that scrolls sideways. */
+@media (max-width: 599px) {
+  .mini-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad) 4px; }
+  .mini { flex: 0 0 200px; scroll-snap-align: start; }
+}
+.team-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.team-links a { border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 600; }
+@media (hover: hover) and (pointer: fine) { .team-links a:hover { background: var(--panel); } }
+.web-foot { border-top: 1px solid var(--line); margin: 20px 0 0; padding: 14px 0 calc(26px + var(--safe-bottom)); color: var(--muted); font-size: .85rem; }
+.web-foot a { color: var(--accent); }
+.bar .brand, .mini, .team-links a { color: inherit; text-decoration: none; }
+.bar .brand { color: #fff; }
+.bar .brand span { display: inline; }
+.game .sub time { font-weight: 400; }
+@media (max-width: 599px) { .mini-grid { scroll-padding-inline: var(--pad); } .more-games h2 { font-size: 1.3rem; } }
+/* Phones: the context above says which games these are; the matchday alone is enough (UX). */
+@media (max-width: 599px) { .more-games h2 .pre { display: none; } }

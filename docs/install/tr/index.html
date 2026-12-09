@@ -177,6 +177,12 @@
 
   /* The way in for the visitor's device. Without script, the Android TV one and every set of steps show. */
   .get .actions { margin-top: 1.6rem; }
+  .or-web { margin: .5rem 0 0; font-size: .98rem; }
+  /* Computer: the two buttons one under the other, as wide as the longer, in every language. */
+  .hv.desk .actions { display: inline-grid; grid-template-columns: minmax(0, max-content); }
+  @media (max-width: 30rem) { .hv.desk .actions { display: grid; grid-template-columns: 1fr; } }
+  .or-web a { color: var(--muted); text-underline-offset: .2em; }
+  .or-web a:hover { color: #fff; }
   .get .note { color: var(--muted); font-size: .98rem; margin: .8rem 0 0; max-width: 32rem; }
   .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
   .get .meta .version:not(:empty)::after { content: " · "; }
@@ -262,10 +268,12 @@
         <div class="hv atv">
           <div class="actions"><a class="btn" href="../ralenti.apk">Uygulamayı indir</a><a class="btn ghost" href="#installer">Nasıl kurulur</a></div>
           <p class="note">Android TV ve Google TV için. Televizyondan birkaç dakikada kurulur.</p>
+          <p class="or-web"><a href="../tv/">ya da tarayıcıda izle</a></p>
         </div>
         <div class="hv phone">
           <div class="actions"><a class="btn" href="../ralenti.apk">Uygulamayı indir</a><a class="btn ghost" href="#installer">Nasıl kurulur</a></div>
           <p class="note">Android telefonlar için. Bir dakikada kurulur.</p>
+          <p class="or-web"><a href="../tv/">ya da tarayıcıda izle</a></p>
         </div>
         <div class="hv tv">
           <div class="actions"><a class="btn" href="../tv/">Ralenti’yi aç</a></div>
@@ -276,7 +284,7 @@
           <p class="note">Kurulacak bir şey yok: Ralenti’yi Safari’de aç, sonra <b>Paylaş → Ana Ekrana Ekle</b>.</p>
         </div>
         <div class="hv desk">
-          <div class="actions"><a class="btn" href="../tv/">Web sürümünü aç</a><a class="btn ghost" href="#installer">Televizyonuma kur</a></div>
+          <div class="actions"><a class="btn" href="../tv/">Tarayıcıda izle</a><a class="btn ghost" href="#installer">Televizyonuma kur</a></div>
           <p class="note">Televizyonun için: tarayıcısına <code>ralenti.app/tv</code> yaz (Samsung, LG) ya da uygulamayı Android TV’ye kur.</p>
         </div>
         <p class="meta"><span class="version"></span><a href="https://github.com/atchoupitchou/ralenti">Açık kaynak, GitHub’da</a></p>
@@ -367,6 +375,7 @@
       <p>Çoğu maç için gerekmez. Ama bazı kanallar özetlerini birkaç ülkeyle sınırlar: Türkiye’den, Amerikan bir kanalın videosu engellenmiş olabilir.</p>
       <p>Böyle olduğunda Ralenti, varsa aynı maçın başka bir versiyonuna geçer. Yoksa bir VPN bağlantını başka bir ülke üzerinden geçirir ve video oradaymışsın gibi açılır.</p>
       <p class="muted">Uygulamanın <b>VPN</b> ekranı birkaç teklifi karşılaştırır ve resmî sitelerine bağlantı verir. Bugün bu bağlantıların hiçbiri satış ortaklığı bağlantısı değil: Ralenti hiçbir şey kazanmaz. Bu değişirse, ekran bunu ilgili her teklifte belirtir.</p>
+      <p><a href="../tr/vpn/">Ülkende neler açılıyor →</a></p>
     </div>
   </section>
 
@@ -392,7 +401,7 @@
 </main>
 
 <footer>
-  <div class="wrap">Ralenti · <a href="../tv/">ralenti.app/tv</a> · <a href="../nouveautes/">Yenilikler</a> · <a href="https://github.com/atchoupitchou/ralenti">kaynak kodu</a> · Big Shoulders ve Barlow yazı tipleri SIL Open Font License kapsamında</div>
+  <div class="wrap">Ralenti · <a href="../tv/">ralenti.app/tv</a> · <a href="../nouveautes/">Yenilikler</a> · <a href="../tr/vpn/">VPN</a> · <a href="../tr/a-propos/">Hakkında</a> · <a href="../tr/mentions-legales/">Yasal bilgiler</a> · <a href="../tr/confidentialite/">Gizlilik</a> · <a href="https://github.com/atchoupitchou/ralenti">kaynak kodu</a> · Big Shoulders ve Barlow yazı tipleri SIL Open Font License kapsamında</div>
 </footer>
 <script>
   // On a phone, the language button opens and closes the list; a tap elsewhere or Escape closes it.

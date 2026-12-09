@@ -202,6 +202,12 @@
 
   /* The way in for the visitor's device. Without script, the Android TV one and every set of steps show. */
   .get .actions { margin-top: 1.6rem; }
+  .or-web { margin: .5rem 0 0; font-size: .98rem; }
+  /* Computer: the two buttons one under the other, as wide as the longer, in every language. */
+  .hv.desk .actions { display: inline-grid; grid-template-columns: minmax(0, max-content); }
+  @media (max-width: 30rem) { .hv.desk .actions { display: grid; grid-template-columns: 1fr; } }
+  .or-web a { color: var(--muted); text-underline-offset: .2em; }
+  .or-web a:hover { color: #fff; }
   .get .note { color: var(--muted); font-size: .98rem; margin: .8rem 0 0; max-width: 32rem; }
   .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
   .get .meta .version:not(:empty)::after { content: " · "; }
@@ -287,10 +293,12 @@
         <div class="hv atv">
           <div class="actions"><a class="btn" href="ralenti.apk">Télécharger l’appli</a><a class="btn ghost" href="#installer">Comment l’installer</a></div>
           <p class="note">Pour Android TV et Google TV. S’installe depuis la télé en quelques minutes.</p>
+          <p class="or-web"><a href="tv/">ou regarder dans le navigateur</a></p>
         </div>
         <div class="hv phone">
           <div class="actions"><a class="btn" href="ralenti.apk">Télécharger l’appli</a><a class="btn ghost" href="#installer">Comment l’installer</a></div>
           <p class="note">Pour les téléphones Android. S’installe en une minute.</p>
+          <p class="or-web"><a href="tv/">ou regarder dans le navigateur</a></p>
         </div>
         <div class="hv tv">
           <div class="actions"><a class="btn" href="tv/">Ouvrir Ralenti</a></div>
@@ -301,7 +309,7 @@
           <p class="note">Rien à installer : ouvre Ralenti dans Safari, puis <b>Partager → Sur l’écran d’accueil</b>.</p>
         </div>
         <div class="hv desk">
-          <div class="actions"><a class="btn" href="tv/">Ouvrir la version web</a><a class="btn ghost" href="#installer">Installer sur ma télé</a></div>
+          <div class="actions"><a class="btn" href="tv/">Regarder dans le navigateur</a><a class="btn ghost" href="#installer">Installer sur ma télé</a></div>
           <p class="note">Pour ta télé : tape <code>ralenti.app/tv</code> dans son navigateur (Samsung, LG), ou installe l’appli sur Android TV.</p>
         </div>
         <p class="meta"><span class="version"></span><a href="https://github.com/atchoupitchou/ralenti">Code ouvert, à lire sur GitHub</a></p>
@@ -392,6 +400,7 @@
       <p>Pour la plupart des matchs, tu n’en as pas besoin. Mais certaines chaînes réservent leurs résumés à quelques pays : depuis la France, la vidéo d’une chaîne américaine peut être bloquée.</p>
       <p>Dans ce cas, Ralenti passe à une autre version du même match s’il y en a une. Sinon, un VPN fait passer ta connexion par un autre pays, et la vidéo s’ouvre comme si tu y étais.</p>
       <p class="muted">L’écran <b>VPN</b> de l’appli compare quelques offres et renvoie vers leurs sites officiels. Aujourd’hui, aucun lien n’est affilié : Ralenti ne touche rien. Si cela change, l’écran l’indiquera sur chaque offre concernée.</p>
+      <p><a href="vpn/">Ce qu’on voit depuis ton pays →</a></p>
     </div>
   </section>
 
@@ -417,7 +426,7 @@
 </main>
 
 <footer>
-  <div class="wrap">Ralenti · <a href="tv/">ralenti.app/tv</a> · <a href="nouveautes/">Nouveautés</a> · <a href="https://github.com/atchoupitchou/ralenti">code source</a> · polices Big Shoulders et Barlow sous licence SIL Open Font</div>
+  <div class="wrap">Ralenti · <a href="tv/">ralenti.app/tv</a> · <a href="nouveautes/">Nouveautés</a> · <a href="vpn/">VPN</a> · <a href="a-propos/">À propos</a> · <a href="mentions-legales/">Mentions légales</a> · <a href="confidentialite/">Confidentialité</a> · <a href="https://github.com/atchoupitchou/ralenti">code source</a> · polices Big Shoulders et Barlow sous licence SIL Open Font</div>
 </footer>
 <script>
   // On a phone, the language button opens and closes the list; a tap elsewhere or Escape closes it.

@@ -42,7 +42,8 @@ T: dict[str, dict[str, str]] = {
         get_tv="Rien à installer : Ralenti s’ouvre dans le navigateur de la télé. Ajoute-le aux favoris pour le"
                " retrouver.",
         get_ios="Rien à installer : ouvre Ralenti dans Safari, puis <b>Partager → Sur l’écran d’accueil</b>.",
-        open_web="Ouvrir la version web",
+        open_web="Regarder dans le navigateur",
+        or_web="ou regarder dans le navigateur",
         install_tv="Installer sur ma télé",
         get_desk="Pour ta télé : tape <code>ralenti.app/tv</code> dans son navigateur (Samsung, LG), ou "
                  "installe l’appli sur Android TV.",
@@ -170,7 +171,8 @@ T: dict[str, dict[str, str]] = {
         open="Open Ralenti",
         get_tv="Nothing to install: Ralenti opens in the TV’s browser. Bookmark it to find it again.",
         get_ios="Nothing to install: open Ralenti in Safari, then <b>Share → Add to Home Screen</b>.",
-        open_web="Open the web version",
+        open_web="Watch in the browser",
+        or_web="or watch in the browser",
         install_tv="Install on my TV",
         get_desk="For your TV: type <code>ralenti.app/tv</code> in its browser (Samsung, LG), or install the "
                  "app on Android TV.",
@@ -297,7 +299,8 @@ T: dict[str, dict[str, str]] = {
         get_tv="Nichts zu installieren: Ralenti öffnet sich im Browser des Fernsehers. Leg ein Lesezeichen an, "
                "um es wiederzufinden.",
         get_ios="Nichts zu installieren: Öffne Ralenti in Safari, dann <b>Teilen → Zum Home-Bildschirm</b>.",
-        open_web="Web-Version öffnen",
+        open_web="Im Browser ansehen",
+        or_web="oder im Browser ansehen",
         install_tv="Auf meinem Fernseher installieren",
         get_desk="Für deinen Fernseher: Gib <code>ralenti.app/tv</code> in seinem Browser ein (Samsung, LG) "
                  "oder installiere die App auf Android TV.",
@@ -430,7 +433,8 @@ T: dict[str, dict[str, str]] = {
                "encontrarlo.",
         get_ios="Nada que instalar: abre Ralenti en Safari y luego <b>Compartir → Añadir a pantalla de "
                 "inicio</b>.",
-        open_web="Abrir la versión web",
+        open_web="Ver en el navegador",
+        or_web="o ver en el navegador",
         install_tv="Instalar en mi tele",
         get_desk="Para tu tele: escribe <code>ralenti.app/tv</code> en su navegador (Samsung, LG) o instala la "
                  "app en Android TV.",
@@ -558,7 +562,8 @@ T: dict[str, dict[str, str]] = {
                "ritrovarlo.",
         get_ios="Niente da installare: apri Ralenti in Safari, poi <b>Condividi → Aggiungi alla schermata "
                 "Home</b>.",
-        open_web="Apri la versione web",
+        open_web="Guarda nel browser",
+        or_web="oppure guarda nel browser",
         install_tv="Installa sulla mia TV",
         get_desk="Per la tua TV: scrivi <code>ralenti.app/tv</code> nel suo browser (Samsung, LG) o installa "
                  "l’app su Android TV.",
@@ -687,7 +692,8 @@ T: dict[str, dict[str, str]] = {
                "encontrares.",
         get_ios="Nada para instalar: abre o Ralenti no Safari e depois <b>Partilhar → Adicionar ao ecrã "
                 "principal</b>.",
-        open_web="Abrir a versão web",
+        open_web="Ver no navegador",
+        or_web="ou ver no navegador",
         install_tv="Instalar na minha TV",
         get_desk="Para a tua TV: escreve <code>ralenti.app/tv</code> no navegador dela (Samsung, LG) ou "
                  "instala a app na Android TV.",
@@ -809,7 +815,8 @@ T: dict[str, dict[str, str]] = {
         open='Abrir o Ralenti',
         get_tv='Nada para instalar: o Ralenti abre no navegador da TV. Salve nos favoritos para achar depois.',
         get_ios='Nada para instalar: abra o Ralenti no Safari e depois <b>Compartilhar → Adicionar à Tela de Início</b>.',
-        open_web='Abrir a versão web',
+        open_web="Assistir no navegador",
+        or_web="ou assistir no navegador",
         install_tv='Instalar na minha TV',
         get_desk='Para a sua TV: digite <code>ralenti.app/tv</code> no navegador dela (Samsung, LG) ou instale o app na Android TV.',
         other='Outro aparelho?',
@@ -919,7 +926,8 @@ T: dict[str, dict[str, str]] = {
         open="เปิด Ralenti",
         get_tv="ไม่ต้องติดตั้งอะไร Ralenti เปิดในเบราว์เซอร์ของทีวีได้เลย บุ๊กมาร์กไว้เพื่อกลับมาเปิดอีกครั้ง",
         get_ios="ไม่ต้องติดตั้งอะไร เปิด Ralenti ใน Safari แล้วแตะ <b>แชร์ → เพิ่มไปยังหน้าจอโฮม</b>",
-        open_web="เปิดเวอร์ชันเว็บ",
+        open_web="ดูในเบราว์เซอร์",
+        or_web="หรือดูในเบราว์เซอร์",
         install_tv="ติดตั้งบนทีวีของฉัน",
         get_desk="สำหรับทีวี: พิมพ์ <code>ralenti.app/tv</code> ในเบราว์เซอร์ของทีวี (Samsung, LG)"
                  " หรือติดตั้งแอปบน Android TV",
@@ -1045,7 +1053,8 @@ T: dict[str, dict[str, str]] = {
         open="Mở Ralenti",
         get_tv="Không cần cài gì: Ralenti mở trong trình duyệt của TV. Lưu dấu trang để mở lại.",
         get_ios="Không cần cài gì: mở Ralenti trong Safari, rồi chọn <b>Chia sẻ → Thêm vào MH chính</b>.",
-        open_web="Mở bản web",
+        open_web="Xem trên trình duyệt",
+        or_web="hoặc xem trên trình duyệt",
         install_tv="Cài trên TV của tôi",
         get_desk="Cho TV của bạn: gõ <code>ralenti.app/tv</code> trong trình duyệt của TV (Samsung, LG), hoặc"
                  " cài ứng dụng trên Android TV.",
@@ -1178,7 +1187,8 @@ T: dict[str, dict[str, str]] = {
         get_tv="Niets te installeren: Ralenti opent in de browser van de tv. Zet hem bij je bladwijzers om "
                "hem terug te vinden.",
         get_ios="Niets te installeren: open Ralenti in Safari en kies dan <b>Deel → Zet op beginscherm</b>.",
-        open_web="Open de webversie",
+        open_web="Kijken in de browser",
+        or_web="of kijk in de browser",
         install_tv="Installeren op mijn tv",
         get_desk="Voor je tv: typ <code>ralenti.app/tv</code> in de browser van de tv (Samsung, LG), of "
                  "installeer de app op Android TV.",
@@ -1305,7 +1315,8 @@ T: dict[str, dict[str, str]] = {
         get_tv="Kurulacak bir şey yok: Ralenti televizyonun tarayıcısında açılır. Tekrar bulmak için yer "
                "imlerine ekle.",
         get_ios="Kurulacak bir şey yok: Ralenti’yi Safari’de aç, sonra <b>Paylaş → Ana Ekrana Ekle</b>.",
-        open_web="Web sürümünü aç",
+        open_web="Tarayıcıda izle",
+        or_web="ya da tarayıcıda izle",
         install_tv="Televizyonuma kur",
         get_desk="Televizyonun için: tarayıcısına <code>ralenti.app/tv</code> yaz (Samsung, LG) ya da "
                  "uygulamayı Android TV’ye kur.",
@@ -1435,7 +1446,8 @@ T: dict[str, dict[str, str]] = {
                "σελιδοδείκτες για να το ξαναβρίσκεις.",
         get_ios="Τίποτα για εγκατάσταση: άνοιξε το Ralenti στο Safari, μετά <b>Κοινοποίηση → Προσθήκη στην "
                 "οθόνη Αφετηρίας</b>.",
-        open_web="Άνοιξε την έκδοση web",
+        open_web="Δες το στον browser",
+        or_web="ή δες το στον browser",
         install_tv="Εγκατάσταση στην τηλεόρασή μου",
         get_desk="Για την τηλεόρασή σου: πληκτρολόγησε <code>ralenti.app/tv</code> στον browser της (Samsung, "
                  "LG) ή εγκατάστησε την εφαρμογή σε Android TV.",
@@ -1564,7 +1576,8 @@ T: dict[str, dict[str, str]] = {
         open="Ralentiを開く",
         get_tv="インストール不要：Ralentiはテレビのブラウザで開きます。ブックマークしておけば、すぐに戻れます。",
         get_ios="インストール不要：SafariでRalentiを開き、<b>共有 → ホーム画面に追加</b>を選びます。",
-        open_web="Web版を開く",
+        open_web="ブラウザで見る",
+        or_web="またはブラウザで見る",
         install_tv="テレビにインストール",
         get_desk="テレビで見るには：テレビのブラウザ（Samsung、LG）で<code>ralenti.app/tv</code>と入力するか、"
                  "Android TVにアプリをインストールします。",
@@ -1838,6 +1851,12 @@ $redirect<style>
 
   /* The way in for the visitor's device. Without script, the Android TV one and every set of steps show. */
   .get .actions { margin-top: 1.6rem; }
+  .or-web { margin: .5rem 0 0; font-size: .98rem; }
+  /* Computer: the two buttons one under the other, as wide as the longer, in every language. */
+  .hv.desk .actions { display: inline-grid; grid-template-columns: minmax(0, max-content); }
+  @media (max-width: 30rem) { .hv.desk .actions { display: grid; grid-template-columns: 1fr; } }
+  .or-web a { color: var(--muted); text-underline-offset: .2em; }
+  .or-web a:hover { color: #fff; }
   .get .note { color: var(--muted); font-size: .98rem; margin: .8rem 0 0; max-width: 32rem; }
   .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
   .get .meta .version:not(:empty)::after { content: " · "; }
@@ -1909,10 +1928,12 @@ $device_css
         <div class="hv atv">
           <div class="actions"><a class="btn" href="${up}ralenti.apk">$download</a><a class="btn ghost" href="#installer">$how</a></div>
           <p class="note">$get_atv</p>
+          <p class="or-web"><a href="${up}tv/">$or_web</a></p>
         </div>
         <div class="hv phone">
           <div class="actions"><a class="btn" href="${up}ralenti.apk">$download</a><a class="btn ghost" href="#installer">$how</a></div>
           <p class="note">$get_phone</p>
+          <p class="or-web"><a href="${up}tv/">$or_web</a></p>
         </div>
         <div class="hv tv">
           <div class="actions"><a class="btn" href="${up}tv/">$open</a></div>
@@ -2014,6 +2035,7 @@ $device_css
       <p>$vpn1</p>
       <p>$vpn2</p>
       <p class="muted">$vpn3</p>
+      <p><a href="${up}${self}vpn/">$vpn_more →</a></p>
     </div>
   </section>
 
@@ -2039,7 +2061,7 @@ $device_css
 </main>
 
 <footer>
-  <div class="wrap">Ralenti · <a href="${up}tv/">ralenti.app/tv</a> · <a href="${up}nouveautes/">$news</a> · <a href="https://github.com/atchoupitchou/ralenti">$source</a> · $fonts</div>
+  <div class="wrap">Ralenti · <a href="${up}tv/">ralenti.app/tv</a> · <a href="${up}nouveautes/">$news</a> · <a href="${up}${self}vpn/">VPN</a> · <a href="${up}${self}a-propos/">$about</a> · <a href="${up}${self}mentions-legales/">$legal</a> · <a href="${up}${self}confidentialite/">$privacy</a> · <a href="https://github.com/atchoupitchou/ralenti">$source</a> · $fonts</div>
 </footer>
 <script>
   // On a phone, the language button opens and closes the list; a tap elsewhere or Escape closes it.
@@ -2268,6 +2290,7 @@ def build() -> list[Path]:
             pages=json.dumps({l: path(l) or "./" for l in LANGS}), root=ROOT_LANG,
             hints=json.dumps(LANG_HINT, ensure_ascii=False)) if lang == ROOT_LANG else ""
         strings = dict(T[lang])
+        strings.update(zip(("vpn_more", "about", "legal", "privacy"), FOOT[lang]))
         chips = "".join(f'<a href="#i-{d}" data-dev="{d}">{strings["dev_" + d]}</a>' for d in DEVICES)
         coverage = "".join(
             f'<div class="sport"><h3>{strings["sport_" + s]}</h3><ul>'
@@ -2286,7 +2309,11 @@ def build() -> list[Path]:
     news.parent.mkdir(parents=True, exist_ok=True)
     news.write_text(NEWS_PAGE.replace("$$TITLES", json.dumps(NEWS_T, ensure_ascii=False)), encoding="utf-8")
     written.append(news)
-    links = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="https://ralenti.app/{path(l)}"/>' for l in LANGS)
+    # ralenti.app/samsung/: only the guide and the package lived there, so the bare address was a 404 (UX).
+    samsung = OUT / "samsung" / "index.html"
+    samsung.write_text(SAMSUNG_PAGE, encoding="utf-8")
+    written.append(samsung)
+    links ="".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="https://ralenti.app/{path(l)}"/>' for l in LANGS)
     links += '\n    <xhtml:link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/"/>'
     urls = [f"  <url>\n    <loc>https://ralenti.app/{path(l)}</loc>{links}\n  </url>" for l in LANGS]
     urls.append("  <url>\n    <loc>https://ralenti.app/tv/</loc>\n  </url>")
@@ -2299,6 +2326,52 @@ def build() -> list[Path]:
     robots = OUT / "robots.txt"
     robots.write_text("User-agent: *\nAllow: /\n\nSitemap: https://ralenti.app/sitemap.xml\n", encoding="utf-8")
     return written + [sitemap, robots]
+
+
+# The VPN and legal pages (docs/site/vpn.py, legal.py): the home's VPN section and the footer link to them.
+FOOT = {
+    "fr": ("Ce qu’on voit depuis ton pays", "À propos", "Mentions légales", "Confidentialité"),
+    "en": ("What plays in your country", "About", "Legal notice", "Privacy"),
+    "de": ("Was in deinem Land läuft", "Über Ralenti", "Impressum", "Datenschutz"),
+    "es": ("Lo que se ve desde tu país", "Acerca de", "Aviso legal", "Privacidad"),
+    "it": ("Cosa si vede dal tuo paese", "Chi siamo", "Note legali", "Privacy"),
+    "pt": ("O que se vê no teu país", "Sobre", "Informação legal", "Privacidade"),
+    "pt-BR": ("O que passa no seu país", "Sobre", "Aviso legal", "Privacidade"),
+    "nl": ("Wat er in jouw land speelt", "Over Ralenti", "Juridische informatie", "Privacy"),
+    "tr": ("Ülkende neler açılıyor", "Hakkında", "Yasal bilgiler", "Gizlilik"),
+    "el": ("Τι παίζει στη χώρα σου", "Σχετικά", "Νομικές πληροφορίες", "Απόρρητο"),
+    "ja": ("あなたの国で見られるもの", "Ralentiについて", "運営者情報", "プライバシー"),
+    "th": ("ดูอะไรได้บ้างในประเทศของคุณ", "เกี่ยวกับ", "ข้อมูลทางกฎหมาย", "ความเป็นส่วนตัว"),
+    "vi": ("Xem được gì ở nước bạn", "Giới thiệu", "Thông tin pháp lý", "Quyền riêng tư"),
+}
+
+SAMSUNG_PAGE = """<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ralenti sur une TV Samsung</title>
+<meta name="theme-color" content="#0A1610">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<style>
+  body { margin: 0; background: #0A1610; color: #fff; font: 1.1rem/1.6 system-ui, sans-serif; }
+  main { max-width: 38rem; margin: 0 auto; padding: 3rem 1.4rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 1rem; }
+  p { color: #b9c4bd; } a { color: #c6f432; } code { color: #fff; }
+</style>
+</head>
+<body>
+<main>
+<h1>Ralenti sur une TV Samsung</h1>
+<p>Pour installer Ralenti sur une TV Samsung, ouvre <a href="../tv/"><code>ralenti.app/tv</code></a> dans son navigateur,
+ou demande à Claude de suivre <a href="claude.md"><code>ralenti.app/samsung/claude.md</code></a>.</p>
+<p lang="en">To get Ralenti on a Samsung TV, open <a href="../tv/"><code>ralenti.app/tv</code></a> in its browser,
+or ask Claude to follow <a href="claude.md"><code>ralenti.app/samsung/claude.md</code></a>.</p>
+<p><a href="../">ralenti.app</a></p>
+</main>
+</body>
+</html>
+"""
 
 
 if __name__ == "__main__":

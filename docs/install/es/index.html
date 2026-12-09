@@ -177,6 +177,12 @@
 
   /* The way in for the visitor's device. Without script, the Android TV one and every set of steps show. */
   .get .actions { margin-top: 1.6rem; }
+  .or-web { margin: .5rem 0 0; font-size: .98rem; }
+  /* Computer: the two buttons one under the other, as wide as the longer, in every language. */
+  .hv.desk .actions { display: inline-grid; grid-template-columns: minmax(0, max-content); }
+  @media (max-width: 30rem) { .hv.desk .actions { display: grid; grid-template-columns: 1fr; } }
+  .or-web a { color: var(--muted); text-underline-offset: .2em; }
+  .or-web a:hover { color: #fff; }
   .get .note { color: var(--muted); font-size: .98rem; margin: .8rem 0 0; max-width: 32rem; }
   .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
   .get .meta .version:not(:empty)::after { content: " · "; }
@@ -262,10 +268,12 @@
         <div class="hv atv">
           <div class="actions"><a class="btn" href="../ralenti.apk">Descargar la app</a><a class="btn ghost" href="#installer">Cómo instalarla</a></div>
           <p class="note">Para Android TV y Google TV. Se instala desde la tele en unos minutos.</p>
+          <p class="or-web"><a href="../tv/">o ver en el navegador</a></p>
         </div>
         <div class="hv phone">
           <div class="actions"><a class="btn" href="../ralenti.apk">Descargar la app</a><a class="btn ghost" href="#installer">Cómo instalarla</a></div>
           <p class="note">Para móviles Android. Se instala en un minuto.</p>
+          <p class="or-web"><a href="../tv/">o ver en el navegador</a></p>
         </div>
         <div class="hv tv">
           <div class="actions"><a class="btn" href="../tv/">Abrir Ralenti</a></div>
@@ -276,7 +284,7 @@
           <p class="note">Nada que instalar: abre Ralenti en Safari y luego <b>Compartir → Añadir a pantalla de inicio</b>.</p>
         </div>
         <div class="hv desk">
-          <div class="actions"><a class="btn" href="../tv/">Abrir la versión web</a><a class="btn ghost" href="#installer">Instalar en mi tele</a></div>
+          <div class="actions"><a class="btn" href="../tv/">Ver en el navegador</a><a class="btn ghost" href="#installer">Instalar en mi tele</a></div>
           <p class="note">Para tu tele: escribe <code>ralenti.app/tv</code> en su navegador (Samsung, LG) o instala la app en Android TV.</p>
         </div>
         <p class="meta"><span class="version"></span><a href="https://github.com/atchoupitchou/ralenti">Código abierto, en GitHub</a></p>
@@ -367,6 +375,7 @@
       <p>Para la mayoría de los partidos no la necesitas. Pero algunos canales reservan sus resúmenes a ciertos países: desde España, el vídeo de un canal estadounidense puede estar bloqueado.</p>
       <p>En ese caso, Ralenti pasa a otra versión del mismo partido si la hay. Si no, una VPN hace pasar tu conexión por otro país, y el vídeo se abre como si estuvieras allí.</p>
       <p class="muted">La pantalla <b>VPN</b> de la app compara algunas ofertas y enlaza a sus webs oficiales. Hoy ningún enlace es de afiliado: Ralenti no cobra nada. Si eso cambia, la pantalla lo indicará en cada oferta afectada.</p>
+      <p><a href="../es/vpn/">Lo que se ve desde tu país →</a></p>
     </div>
   </section>
 
@@ -392,7 +401,7 @@
 </main>
 
 <footer>
-  <div class="wrap">Ralenti · <a href="../tv/">ralenti.app/tv</a> · <a href="../nouveautes/">Novedades</a> · <a href="https://github.com/atchoupitchou/ralenti">código fuente</a> · fuentes Big Shoulders y Barlow bajo licencia SIL Open Font</div>
+  <div class="wrap">Ralenti · <a href="../tv/">ralenti.app/tv</a> · <a href="../nouveautes/">Novedades</a> · <a href="../es/vpn/">VPN</a> · <a href="../es/a-propos/">Acerca de</a> · <a href="../es/mentions-legales/">Aviso legal</a> · <a href="../es/confidentialite/">Privacidad</a> · <a href="https://github.com/atchoupitchou/ralenti">código fuente</a> · fuentes Big Shoulders y Barlow bajo licencia SIL Open Font</div>
 </footer>
 <script>
   // On a phone, the language button opens and closes the list; a tap elsewhere or Escape closes it.
