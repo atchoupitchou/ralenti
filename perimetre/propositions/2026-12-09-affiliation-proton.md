@@ -94,7 +94,7 @@ sont à relever le jour de l'envoi :
 > days, so we declared no audience yet, and the site did not show enough VPN content. We have since
 > added it:
 >
-> – a VPN guide in 12 languages: https://ralenti.app/vpn/ (why football fans need a VPN to watch
+> – a VPN guide in 13 languages: https://ralenti.app/vpn/ (English: https://ralenti.app/en/vpn/) (why football fans need a VPN to watch
 > official highlights, how to set it up on Android TV and Fire TV, and an honest comparison in which
 > Proton VPN's free tier, Swiss jurisdiction and open-source apps are presented);
 > – "What you can watch from your country" pages (https://ralenti.app/vpn/pays/), updated daily
