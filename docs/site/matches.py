@@ -264,7 +264,19 @@ document.querySelectorAll("button.player").forEach(function (b) {
 """
 
 
-def page(title: str, description: str, canonical: str, body: str, ld: list[dict]) -> str:
+# The site's sharing picture (1200×630), when the install site has it; set by build().
+SITE_IMAGE: str | None = None
+
+
+def page(title: str, description: str, canonical: str, body: str, ld: list[dict],
+         image: tuple[str, int, int] | None = None) -> str:
+    """[image]: (url, width, height) for link previews; the site's picture without one."""
+    image = image or ((SITE + SITE_IMAGE, 1200, 630) if SITE_IMAGE else None)
+    og_image = (f'<meta property="og:image" content="{e(image[0])}">\n'
+                f'<meta property="og:image:width" content="{image[1]}">\n'
+                f'<meta property="og:image:height" content="{image[2]}">\n'
+                f'<meta name="twitter:card" content="summary_large_image">\n'
+                f'<meta name="twitter:image" content="{e(image[0])}">\n') if image else ""
     ld_json = "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
                       + "</script>\n" for x in ld)
     return f"""<!DOCTYPE html>
@@ -281,7 +293,9 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:type" content="website">
-{ld_json}<style>{STYLE}</style>
+<meta property="og:site_name" content="Ralenti">
+<meta property="og:locale" content="fr_FR">
+{og_image}{ld_json}<style>{STYLE}</style>
 </head>
 <body>
 <div class="wrap">
@@ -384,7 +398,11 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
                    "uploadDate": datetime.fromtimestamp(top["published"], timezone.utc).isoformat(),
                    "duration": iso_duration(top["dur"]),
                    "embedUrl": f"https://www.youtube.com/embed/{top['id']}"})
-    return page(title, desc, url, body, ld)
+    # The preview shows the version to watch from France (else the first one): YouTube's
+    # thumbnail, which every video has in 480×360.
+    pic = top or (vids[0] if vids else None)
+    image = (f"https://i.ytimg.com/vi/{pic['id']}/hqdefault.jpg", 480, 360) if pic else None
+    return page(title, desc, url, body, ld, image)
 
 
 STAGES = {"PLAYOFFS": "Barrages", "LAST_16": "Huitièmes de finale", "QUARTER_FINALS": "Quarts de finale",
@@ -814,6 +832,8 @@ def index_page(leagues: list[tuple[str, dict[str, list[dict]]]]) -> str:
 # ---------- Build ----------
 
 def build(data: Path, out: Path, preview: bool, min_channels: int = 1) -> int:
+    global SITE_IMAGE
+    SITE_IMAGE = "/assets/og-fr.jpg" if (out / "assets" / "og-fr.jpg").exists() else None
     urls = []
     written = 0
     shown: list[tuple[str, dict]] = []
