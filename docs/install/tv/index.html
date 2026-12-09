@@ -6,6 +6,26 @@
 <title>Ralenti</title>
 <meta name="description" content="Ralenti: your games’ highlights, nothing else.">
 <meta name="theme-color" content="#0A1610">
+<script>
+  // A shared game, ralenti.app/tv/m/<id> (the server answers with this page): the app's own address,
+  // /tv/#/m/<id>, before anything loads, so the page's files are found next to it.
+  (function () {
+    var m = /^(.*\/)m\/([^\/]+)\/?$/.exec(location.pathname);
+    if (m && history.replaceState) history.replaceState(null, "", m[1] + "#/m/" + m[2]);
+  })();
+</script>
+<!-- Link previews: in French, as the site's root (a game's own preview needs the server, the # never reaches it). -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ralenti">
+<meta property="og:url" content="https://ralenti.app/tv/">
+<meta property="og:title" content="Ralenti : les résumés de tes matchs, rien d’autre">
+<meta property="og:description" content="Les résumés que les ligues et les diffuseurs publient sur YouTube, triés pour toi. Gratuit, sans pub, sans compte.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://ralenti.app/assets/og-fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ralenti, tous les résumés de tes matchs au même endroit">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Ralenti">
@@ -13,13 +33,13 @@
 <link rel="apple-touch-icon" href="ralenti-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://i.ytimg.com">
-<link rel="stylesheet" href="app.css?v=a0175dbb0a">
+<link rel="stylesheet" href="app.css?v=86123ca2fc">
 </head>
 <body>
 <div id="app" aria-live="polite"></div>
 <div id="toast" role="status"></div>
 <noscript><p style="padding:2rem">Ralenti needs JavaScript.</p></noscript>
-<script src="strings.js?v=6c373f706a"></script>
-<script src="app.js?v=8f7113d955"></script>
+<script src="strings.js?v=506521ebff"></script>
+<script src="app.js?v=616544a343"></script>
 </body>
 </html>
