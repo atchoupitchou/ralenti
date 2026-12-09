@@ -188,7 +188,7 @@ fun PhoneSettings(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onBack: ()
         }
         item {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                PSectionTitle(stringResource(R.string.only_here), stringResource(R.string.only_here_h))
+                PSectionTitle(stringResource(R.string.only_here), stringResource(if (p.onlyHere) R.string.mode_local_h else R.string.mode_intl_h))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     PChip(p.onlyHere, stringResource(R.string.only_here_on), { update { it.copy(onlyHere = true) } },
                         leading = state.country?.let { flag(it) } ?: "📍")

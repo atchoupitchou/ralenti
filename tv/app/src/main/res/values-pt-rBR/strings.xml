@@ -232,7 +232,6 @@
     <string name="reset_h">Apaga todas as escolhas (ligas, times, duração, idioma, player) e volta às perguntas da primeira abertura.</string>
     <string name="reset_btn">Redefinir o app</string>
     <string name="only_here">Local ou internacional</string>
-    <string name="only_here_h">Local: só os resumos visíveis no país onde o YouTube te vê (segue sua VPN), mais leve se você não tem VPN. Internacional: todos os canais. O botão no canto superior direito alterna entre os dois.</string>
     <string name="only_here_off">Internacional</string>
     <string name="only_here_on">Local</string>
     <plurals name="hidden_here">

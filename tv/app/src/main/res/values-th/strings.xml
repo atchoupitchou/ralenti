@@ -226,7 +226,6 @@
     <string name="reset_h">ล้างตัวเลือกทั้งหมด (ลีก สโมสร ความยาว ภาษา เครื่องเล่น) แล้วกลับไปที่คำถามตอนเปิดครั้งแรก</string>
     <string name="reset_btn">รีเซ็ตแอป</string>
     <string name="only_here">ในประเทศหรือนานาชาติ</string>
-    <string name="only_here_h">ในประเทศ: เฉพาะไฮไลต์ที่ดูได้ในประเทศที่ YouTube เห็นคุณอยู่ (ตาม VPN ของคุณ) ดูง่ายขึ้นถ้าไม่มี VPN นานาชาติ: ทุกช่อง ปุ่มมุมขวาบนใช้สลับโหมด</string>
     <string name="only_here_off">นานาชาติ</string>
     <string name="only_here_on">ในประเทศ</string>
     <plurals name="hidden_here">

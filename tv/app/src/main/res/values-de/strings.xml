@@ -234,7 +234,6 @@
     <string name="reset_h">Löscht alle Einstellungen (Ligen, Vereine, Länge, Sprache, Player) und stellt die Fragen vom ersten Start erneut.</string>
     <string name="reset_btn">App zurücksetzen</string>
     <string name="only_here">Lokal oder international</string>
-    <string name="only_here_h">Lokal: nur Zusammenfassungen, die in dem Land laufen, in dem YouTube dich sieht (folgt deinem VPN), übersichtlicher ohne VPN. International: alle Sender. Der Knopf oben rechts schaltet um.</string>
     <string name="only_here_off">International</string>
     <string name="only_here_on">Lokal</string>
     <plurals name="hidden_here">

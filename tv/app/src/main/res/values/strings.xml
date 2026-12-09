@@ -235,7 +235,6 @@
     <string name="reset_h">Clears every choice (leagues, clubs, length, language, player) and goes back to the first-run questions.</string>
     <string name="reset_btn">Reset the app</string>
     <string name="only_here">Local or international</string>
-    <string name="only_here_h">Local: only the highlights you can watch in the country YouTube sees you in (it follows your VPN), lighter if you have no VPN. International: every broadcaster. The button at the top right switches between them.</string>
     <string name="only_here_off">International</string>
     <string name="only_here_on">Local</string>
     <plurals name="hidden_here">

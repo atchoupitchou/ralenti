@@ -690,16 +690,16 @@ private fun LazyListScope.playerTab(state: UiState, update: ((Prefs) -> Prefs) -
 private fun LazyListScope.vpnTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit) {
     val p = state.prefs
     item {
-        Section(stringResource(R.string.only_here), stringResource(R.string.only_here_h)) {
+        // The same words as the first run; above them, where YouTube sees us and what local hides.
+        val where = listOfNotNull(state.country?.let { flag(it) + " " + it },
+            hiddenCount(state).takeIf { it > 0 }?.let { n -> pluralStringResource(R.plurals.hidden_here, n, n) })
+            .joinToString(" · ").ifEmpty { null }
+        Section(stringResource(R.string.only_here), where) {
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                // Local: where YouTube sees us, and how many games that hides.
-                SmallTile(p.onlyHere, stringResource(R.string.only_here_on),
-                    listOfNotNull(state.country?.let { flag(it) + " " + it },
-                        hiddenCount(state).takeIf { it > 0 }?.let { n -> pluralStringResource(R.plurals.hidden_here, n, n) })
-                        .joinToString(" · ")) {
+                SmallTile(p.onlyHere, stringResource(R.string.only_here_on), stringResource(R.string.mode_local_h), width = 320.dp) {
                     update { it.copy(onlyHere = true) }
                 }
-                SmallTile(!p.onlyHere, stringResource(R.string.only_here_off), stringResource(R.string.mode_intl_h)) {
+                SmallTile(!p.onlyHere, stringResource(R.string.only_here_off), stringResource(R.string.mode_intl_h), width = 320.dp) {
                     update { it.copy(onlyHere = false) }
                 }
             }
@@ -786,9 +786,9 @@ private fun LazyListScope.aboutTab(state: UiState, update: ((Prefs) -> Prefs) ->
 }
 
 @Composable
-private fun SmallTile(selected: Boolean, title: String, hint: String, onClick: () -> Unit) {
+private fun SmallTile(selected: Boolean, title: String, hint: String, width: Dp = 200.dp, onClick: () -> Unit) {
     // Room for a two-line hint, never cut.
-    OptionTile(selected, onClick, width = 200.dp, height = 84.dp) {
+    OptionTile(selected, onClick, width = width, height = 84.dp) {
         Text(title, color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
         Text(hint, color = Muted, fontSize = 13.sp, lineHeight = 16.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }

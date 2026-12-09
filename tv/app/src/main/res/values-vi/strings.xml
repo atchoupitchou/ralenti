@@ -226,7 +226,6 @@
     <string name="reset_h">Xóa mọi lựa chọn (giải đấu, câu lạc bộ, thời lượng, ngôn ngữ, trình phát) và quay lại các câu hỏi lần đầu mở ứng dụng.</string>
     <string name="reset_btn">Đặt lại ứng dụng</string>
     <string name="only_here">Trong nước hay quốc tế</string>
-    <string name="only_here_h">Trong nước: chỉ các video highlight xem được ở quốc gia nơi YouTube thấy bạn (theo VPN của bạn), gọn hơn nếu bạn không có VPN. Quốc tế: mọi đài. Nút ở góc trên bên phải để chuyển qua lại.</string>
     <string name="only_here_off">Quốc tế</string>
     <string name="only_here_on">Trong nước</string>
     <plurals name="hidden_here">
