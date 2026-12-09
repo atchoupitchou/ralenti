@@ -272,4 +272,9 @@
     <string name="region_middle_east">Naher Osten</string>
     <string name="more_leagues">Mehr Wettbewerbe: Einstellungen › Ligen</string>
     <string name="phone_presets_h">Tipp auf eine Voreinstellung, um deine Ligen zu wählen. Ein Haken unten mehr oder weniger macht daraus deine eigene Liste.</string>
+    <string name="tab_news">Neuigkeiten</string>
+    <string name="news_open">Ralenti %1$s · Neuigkeiten</string>
+    <string name="test_on">Testversionen an: Ralenti bietet auch Versionen im Test an.</string>
+    <string name="test_off">Testversionen aus.</string>
+    <string name="test_badge">Test</string>
 </resources>

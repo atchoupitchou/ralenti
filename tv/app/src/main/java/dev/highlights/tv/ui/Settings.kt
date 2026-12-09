@@ -29,6 +29,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.ui.focus.onFocusChanged
@@ -43,6 +44,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.withFrameNanos
@@ -579,6 +581,7 @@ private enum class SettingsTab(val title: Int, val icon: ImageVector) {
     Highlights(R.string.tab_highlights, Icons.Default.DateRange),
     Player(R.string.tab_player, Icons.Default.PlayArrow),
     Vpn(R.string.tab_vpn, Icons.Default.Place),
+    News(R.string.tab_news, Icons.Default.Notifications),
     About(R.string.tab_about, Icons.Default.Info),
 }
 
@@ -633,7 +636,9 @@ fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: (
                 SettingsTab.Highlights -> highlightsTab(state, update)
                 SettingsTab.Player -> playerTab(state, update)
                 SettingsTab.Vpn -> vpnTab(state, update)
-                SettingsTab.About -> aboutTab(state, update, onCheckUpdate, onOpenUpdate, aboutFirst)
+                SettingsTab.News -> newsTab(state, update)
+                SettingsTab.About -> aboutTab(state, update, onCheckUpdate, onOpenUpdate, aboutFirst,
+                    onNews = { tab = SettingsTab.News; runCatching { tabFocus.getValue(SettingsTab.News).requestFocus() } })
             }
         }
     }
@@ -785,7 +790,8 @@ private fun LazyListScope.vpnTab(state: UiState, update: ((Prefs) -> Prefs) -> U
 }
 
 private fun LazyListScope.aboutTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit,
-                                   onCheckUpdate: () -> Unit, onOpenUpdate: () -> Unit, first: FocusRequester) {
+                                   onCheckUpdate: () -> Unit, onOpenUpdate: () -> Unit, first: FocusRequester,
+                                   onNews: () -> Unit) {
     val p = state.prefs
     item {
         val u = state.update
@@ -796,6 +802,10 @@ private fun LazyListScope.aboutTab(state: UiState, update: ((Prefs) -> Prefs) ->
                     modifier = Modifier.focusRequester(first)) {
                     Text(if (u != null) stringResource(R.string.update_title, u.version) else stringResource(R.string.update_check),
                         fontWeight = if (u != null) FontWeight.Bold else null)
+                }
+                // The version number leads to what changed.
+                Button(onClick = onNews, colors = buttonColors()) {
+                    Text(stringResource(R.string.news_open, versionLabel(state)))
                 }
                 when (state.updating) {
                     UpdatePhase.Checking -> Text(stringResource(R.string.update_checking), color = Muted, fontSize = 14.sp)
@@ -897,3 +907,72 @@ private fun ResetDialog(onCancel: () -> Unit, onReset: () -> Unit) {
         }
     }
 }
+
+/** "0.12.0", and "0.12.0 · test" when the test channel is on. */
+@Composable
+internal fun versionLabel(state: UiState): String =
+    BuildConfig.VERSION_NAME + if (state.prefs.testChannel) " · " + stringResource(R.string.test_badge) else ""
+
+/**
+ * What changed, newest first, one focusable card per version so the remote scrolls through them.
+ * The version line on top is also the hidden switch of the test channel: seven OKs in a row.
+ */
+private fun LazyListScope.newsTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit) {
+    item {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(stringResource(R.string.tab_news).uppercase(), fontFamily = Condensed, fontSize = 20.sp, color = Color.White, letterSpacing = 0.8.sp)
+            var presses by remember { mutableIntStateOf(0) }
+            var last by remember { mutableLongStateOf(0L) }
+            var said by remember { mutableStateOf<Boolean?>(null) }
+            Surface(
+                onClick = {
+                    val now = System.currentTimeMillis()
+                    presses = if (now - last < 1500) presses + 1 else 1
+                    last = now
+                    if (presses >= 7) {
+                        presses = 0
+                        val on = !state.prefs.testChannel
+                        update { it.copy(testChannel = on) }
+                        said = on
+                    }
+                },
+                shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(8.dp)),
+                colors = ClickableSurfaceDefaults.colors(containerColor = Color.Transparent, contentColor = Muted,
+                    focusedContainerColor = PanelHi, focusedContentColor = Color.White),
+                scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
+            ) {
+                Text(stringResource(R.string.version_h, versionLabel(state)), fontSize = 14.sp,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp))
+            }
+            said?.let { Text(stringResource(if (it) R.string.test_on else R.string.test_off), color = Accent, fontSize = 14.sp) }
+        }
+    }
+    val lang = java.util.Locale.getDefault().toLanguageTag()
+    items(state.changelog?.versions.orEmpty(), key = { it.version }) { e ->
+        val shape = RoundedCornerShape(12.dp)
+        Surface(
+            onClick = {},
+            modifier = Modifier.fillMaxWidth(),
+            shape = ClickableSurfaceDefaults.shape(shape),
+            colors = rowColors(),
+            border = ClickableSurfaceDefaults.border(focusedBorder = Border(BorderStroke(3.dp, Color.White), shape = shape)),
+            scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
+        ) {
+            Column(Modifier.padding(horizontal = 18.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(e.version, fontFamily = Condensed, fontSize = 24.sp, color = Accent)
+                    Text(listOfNotNull(newsDate(e.date), e.releases.takeIf { it.size > 1 }?.let { "${it.first()} – ${it.last()}" })
+                        .joinToString(" · "), color = Muted, fontSize = 13.sp)
+                }
+                Text(e.text(lang), color = Color.White, fontSize = 15.sp, lineHeight = 22.sp)
+            }
+        }
+    }
+}
+
+/** "2026-12-09" in the device's words ("9 déc. 2026"). */
+internal fun newsDate(iso: String): String? = runCatching {
+    // java.time needs Android 8; Ralenti runs from Android 6.
+    val d = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).parse(iso)!!
+    java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(d)
+}.getOrNull()

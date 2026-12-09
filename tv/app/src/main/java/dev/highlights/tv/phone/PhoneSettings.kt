@@ -85,6 +85,11 @@ import androidx.compose.ui.graphics.Brush
 import dev.highlights.tv.ui.OnAccent
 import dev.highlights.tv.ui.PanelHi
 import dev.highlights.tv.ui.parseColor
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.foundation.lazy.items
+import dev.highlights.tv.ui.versionLabel
+import dev.highlights.tv.ui.newsDate
 
 private val LENGTHS = listOf("short" to R.string.len_short, "extended" to R.string.len_extended, "condensed" to R.string.len_condensed)
 
@@ -254,7 +259,19 @@ fun PhoneSettings(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onBack: ()
         }
         item {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                PSectionTitle(stringResource(R.string.version), stringResource(R.string.version_h, BuildConfig.VERSION_NAME))
+                PSectionTitle(stringResource(R.string.version))
+                // Seven taps on the number switch the hidden test channel.
+                var taps by remember { mutableIntStateOf(0) }
+                var last by remember { mutableLongStateOf(0L) }
+                var said by remember { mutableStateOf<Boolean?>(null) }
+                Text(stringResource(R.string.version_h, versionLabel(state)), color = Muted, fontSize = 13.sp,
+                    modifier = Modifier.clickable {
+                        val now = System.currentTimeMillis()
+                        taps = if (now - last < 1500) taps + 1 else 1
+                        last = now
+                        if (taps >= 7) { taps = 0; val on = !state.prefs.testChannel; update { it.copy(testChannel = on) }; said = on }
+                    })
+                said?.let { Text(stringResource(if (it) R.string.test_on else R.string.test_off), color = Accent, fontSize = 13.sp) }
                 val u = state.update
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     PButton(if (u != null) stringResource(R.string.update_title, u.version) else stringResource(R.string.update_check),
@@ -265,6 +282,19 @@ fun PhoneSettings(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onBack: ()
                         else -> Unit
                     }
                 }
+            }
+        }
+        // What changed, newest first.
+        item { PSectionTitle(stringResource(R.string.tab_news)) }
+        items(state.changelog?.versions.orEmpty(), key = { "news-" + it.version }) { e ->
+            Column(Modifier.fillMaxWidth().background(Panel, RoundedCornerShape(12.dp)).padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(e.version, fontFamily = Condensed, fontSize = 20.sp, color = Accent)
+                    Text(listOfNotNull(newsDate(e.date), e.releases.takeIf { it.size > 1 }?.let { "${it.first()} – ${it.last()}" })
+                        .joinToString(" · "), color = Muted, fontSize = 12.sp)
+                }
+                Text(e.text(java.util.Locale.getDefault().toLanguageTag()), color = Color.White, fontSize = 14.sp, lineHeight = 20.sp)
             }
         }
         item {

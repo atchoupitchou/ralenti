@@ -264,4 +264,9 @@
     <string name="region_middle_east">ตะวันออกกลาง</string>
     <string name="more_leagues">รายการแข่งขันเพิ่มเติม: การตั้งค่า › ลีก</string>
     <string name="phone_presets_h">แตะชุดที่ตั้งไว้เพื่อเลือกลีก ติ๊กหรือเอาออกด้านล่างจะกลายเป็นรายการของคุณเอง</string>
+    <string name="tab_news">มีอะไรใหม่</string>
+    <string name="news_open">Ralenti %1$s · มีอะไรใหม่</string>
+    <string name="test_on">เปิดเวอร์ชันทดสอบแล้ว: Ralenti จะเสนอเวอร์ชันที่กำลังทดสอบ</string>
+    <string name="test_off">ปิดเวอร์ชันทดสอบแล้ว</string>
+    <string name="test_badge">ทดสอบ</string>
 </resources>

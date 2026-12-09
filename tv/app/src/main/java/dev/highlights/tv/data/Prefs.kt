@@ -18,6 +18,7 @@ data class Prefs(
     val feedUrl: String = BuildConfig.FEED_URL,
     val clubs: Map<String, Set<String>> = emptyMap(),  // league -> clubs shown; no entry = all of them
     val onlyHere: Boolean = true,         // local: hide what YouTube blocks in the country it sees us in
+    val testChannel: Boolean = false,     // hidden: also offer test versions (7 presses on the version number)
 )
 
 /** SharedPreferences: read synchronously at startup, so the first frame already has them. */
@@ -51,6 +52,7 @@ class PrefsStore(context: Context) {
             // Local for a new install; someone already set up who never chose stays international.
             onlyHere = if (sp.contains("only_here")) sp.getBoolean("only_here", d.onlyHere) else !sp.getBoolean("onboarded", false),
             vpnPackage = sp.getString("vpnPackage", null),
+            testChannel = sp.getBoolean("test_channel", false),
             // The feed's first home, saved by earlier versions: now the app's own domain.
             feedUrl = sp.getString("feedUrl", d.feedUrl)!!
                 .let { if (it == "https://atchoupitchou.github.io/ralenti/feed.json") d.feedUrl else it },
@@ -75,6 +77,7 @@ class PrefsStore(context: Context) {
             .putString("language", p.language)
             .putBoolean("spoilerFree", p.spoilerFree)
             .putBoolean("only_here", p.onlyHere)
+            .putBoolean("test_channel", p.testChannel)
             .putString("player", p.player)
             .putString("quality", p.quality)
             .putBoolean("subtitles", p.subtitles)
@@ -116,4 +119,4 @@ fun moveLeague(order: List<String>, visible: Set<String>, key: String, dir: Int)
 }
 
 /** Every choice back to a first run's, the first-run questions included; only the feed address stays. */
-fun resetPrefs(p: Prefs) = Prefs(feedUrl = p.feedUrl)
+fun resetPrefs(p: Prefs) = Prefs(feedUrl = p.feedUrl, testChannel = p.testChannel)

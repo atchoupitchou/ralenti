@@ -3,6 +3,8 @@ package dev.highlights.tv
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import dev.highlights.tv.data.Changelog
+import dev.highlights.tv.data.ChangelogStore
 import dev.highlights.tv.data.EmbedMemory
 import dev.highlights.tv.data.Feed
 import dev.highlights.tv.data.FeedRepository
@@ -32,6 +34,7 @@ data class UiState(
     val error: String? = null,
     val update: UpdateInfo? = null,  // a newer release
     val updating: UpdatePhase = UpdatePhase.Idle,
+    val changelog: Changelog? = null, // Settings › What's new
 ) {
     /** The feed the screens show: with "only here" on, without what YouTube blocks in [country]. */
     val feed: Feed? by lazy { if (prefs.onlyHere) allFeed?.visibleIn(country) else allFeed }
@@ -80,6 +83,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 _state.update { it.copy(updating = if (msg.isEmpty()) UpdatePhase.Idle else UpdatePhase.Failed(msg)) }
             }
         }
+        _state.update { it.copy(changelog = ChangelogStore.bundled(app)) }
         viewModelScope.launch {
             repo.loadCached()?.let { f -> _state.update { if (it.allFeed == null) withFeed(it, f) else it } }
         }
@@ -113,7 +117,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         lastUpdateCheck = System.currentTimeMillis()
         updateJob = viewModelScope.launch {
             if (manual) _state.update { it.copy(updating = UpdatePhase.Checking) }
-            val info = Updater.check(client, _state.value.prefs.feedUrl)
+            val prefs = _state.value.prefs
+            val info = Updater.check(client, prefs.feedUrl, test = prefs.testChannel)
+            // The published one may tell about newer versions; a test version knows its own entry first.
+            ChangelogStore.fetch(client, prefs.feedUrl)?.let { c ->
+                _state.update { if (c.versions.size >= (it.changelog?.versions?.size ?: 0)) it.copy(changelog = c) else it }
+            }
             _state.update {
                 it.copy(update = info ?: it.update,
                         updating = if (manual && info == null && it.update == null) UpdatePhase.UpToDate
@@ -176,6 +185,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             .let { settlePreset(it, _state.value.allFeed) }
         prefsStore.save(new)
         _state.update { it.copy(prefs = new) }
+        // The test channel switched: what is on offer changes.
+        if (new.testChannel != old.testChannel) {
+            _state.update { it.copy(update = null) }
+            updateJob?.cancel()
+            checkUpdate()
+        }
         if (new.feedUrl != old.feedUrl) {
             lastRefresh = 0
             refresh()
