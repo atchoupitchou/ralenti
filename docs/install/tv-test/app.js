@@ -1108,10 +1108,10 @@
       if (view.name === "settings" || view.name === "news") render();
     }).catch(function () { changelogLoading = false; changelog = changelog || []; if (view.name === "news") render(); });
   }
-  /** A version's text in the app's language: pt-BR reads pt, a missing language English. */
+  /** A version's text in the app's language: pt-BR its own, else pt; a missing language English. */
   function notesOf(v) {
-    var lang = UI === "pt-BR" ? "pt" : UI.split("-")[0];
-    return v.notes[lang] || v.notes.en || v.notes.fr || "";
+    var n = v.notes, base = UI.split("-")[0];
+    return n[UI] || n[base] || n.en || n.fr || "";
   }
   function shortDate(iso) {
     var d = new Date(iso + "T12:00:00");

@@ -45,7 +45,7 @@
     if (/^pt-BR$/i.test(l)) { ui = "pt-BR"; break; }
     if (T[base]) { ui = base; break; }
   }
-  var text = T[ui], notesLang = ui === "pt-BR" ? "pt" : ui;
+  var text = T[ui], notesLang = ui.split("-")[0];
   document.documentElement.lang = ui;
   document.title = "Ralenti · " + text[0];
   document.getElementById("t").textContent = text[0];
@@ -61,7 +61,7 @@
   }
   fetch("../changelog.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
     (d.versions || []).forEach(function (v) {
-      var notes = v.notes || {}, all = String(notes[notesLang] || notes.en || notes.fr || "").split("\n")
+      var notes = v.notes || {}, all = String(notes[ui] || notes[notesLang] || notes.en || notes.fr || "").split("\n")
         .map(function (l) { return l.trim(); }).filter(Boolean);
       var r = v.releases || [];
       var art = add(list, "article"), h = add(art, "h2", null, v.version);
