@@ -37,6 +37,7 @@ function tags(feed, id, url) {
   const image = best ? `https://i.ytimg.com/vi/${best.id}/hqdefault.jpg` : `${SITE}/assets/og-fr.jpg`;
   const size = best ? [480, 360] : [1200, 630];
   return {
+    video: best && best.id,
     title: league ? `${title} · ${FR[league.key] || league.name}` : title,
     description: parts.join(" · "),
     image, size, url,
@@ -63,6 +64,12 @@ export default {
     headers.set("Cache-Control", "public, max-age=300");
     const out = new Response(page.body, { status: page.ok ? 200 : page.status, headers });
     if (!t || !page.ok) return out;
+    if (t.video) {
+      // 16:9 without black bands when YouTube has it (most HD videos); else the 4:3 one.
+      const hd = `https://i.ytimg.com/vi/${t.video}/maxresdefault.jpg`;
+      const head = await fetch(hd, { method: "HEAD", cf: { cacheTtl: 86400 } }).catch(() => null);
+      if (head && head.ok) { t.image = hd; t.size = [1280, 720]; }
+    }
     const meta = [
       ["property", "og:type", "video.other"], ["property", "og:site_name", "Ralenti"],
       ["property", "og:title", t.title], ["property", "og:description", t.description],

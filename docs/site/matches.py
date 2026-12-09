@@ -515,7 +515,7 @@ def current_label(current: list[dict]) -> str:
     return f'{round_label(current[0])} · {"en cours" if started else "à venir"}'
 
 
-SOON = {"FINISHED": "résumé bientôt", "IN_PLAY": "en cours", "PAUSED": "en cours", "POSTPONED": "reporté",
+SOON = {"FINISHED": "bientôt", "IN_PLAY": "en cours", "PAUSED": "en cours", "POSTPONED": "reporté",
         "SUSPENDED": "interrompu", "CANCELLED": "annulé"}
 
 
@@ -617,10 +617,11 @@ def row(league: str, g: dict) -> str:
     aw = " w" if h is not None and a is not None and a > h else ""
     t = (f'{d.day} {SHORT_MONTHS[d.month - 1]}' if g.get("moved") else
          "" if g.get("status") == "POSTPONED" and not g.get("videos") else hm(d))
-    inner = (f'<span class="t">{WEEKDAYS_SHORT[d.weekday()]}<br>{t}</span>'
+    wd = f"{WEEKDAYS_SHORT[d.weekday()]}<br>{t}" if t else ""
+    inner = (f'<span class="t">{wd}</span>'
              f'<span class="h{hw}">{e(g["home"]["name"])}</span>'
              f'<span class="s">{h}-{a}</span>' if h is not None else
-             f'<span class="t">{WEEKDAYS_SHORT[d.weekday()]}<br>{t}</span>'
+             f'<span class="t">{wd}</span>'
              f'<span class="h">{e(g["home"]["name"])}</span><span class="s">–</span>')
     inner += f'<span class="{aw.strip()}">{e(g["away"]["name"])}</span>'
     if g.get("videos"):
