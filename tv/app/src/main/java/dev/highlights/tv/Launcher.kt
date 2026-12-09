@@ -23,7 +23,10 @@ object Launcher {
         }
         for (pkg in order.filter { installed(ctx, it) }) {
             try {
+                // Asks YouTube to close at the end of the video, back to Ralenti; not every
+                // YouTube app honours it.
                 ctx.startActivity(Intent(Intent.ACTION_VIEW, uri).setPackage(pkg)
+                    .putExtra("finish_on_ended", true).putExtra("force_fullscreen", true)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 return
             } catch (_: ActivityNotFoundException) {

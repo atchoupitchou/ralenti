@@ -159,16 +159,6 @@
     <string name="up_next_keys">OK now · Back cancel</string>
     <string name="intro_title">Welcome to Ralenti</string>
     <string name="intro_sub">Your games\' highlights, nothing else.</string>
-    <string name="intro_leagues_t">Your leagues</string>
-    <string name="intro_leagues">Ralenti picks up the highlights leagues and broadcasters put on YouTube, for the competitions you follow. No recommendations.</string>
-    <string name="intro_length_t">Your length</string>
-    <string name="intro_length">A game often comes in several cuts: the goals, highlights, the condensed match. Ralenti plays the one you like.</string>
-    <string name="intro_lang_t">Your language</string>
-    <string name="intro_lang">Every country has its commentators. Ralenti puts yours first.</string>
-    <string name="intro_vpn_t">Your country</string>
-    <string name="intro_vpn">YouTube blocks some highlights depending on the country. Without a VPN, Ralenti shows only what you can watch; with one, every broadcaster.</string>
-    <string name="intro_start">Get started</string>
-    <string name="intro_four">Four questions and you\'re set</string>
     <string name="vpn_on_title">VPN connected</string>
     <string name="vpn_on_unknown">Can\'t tell yet where the TV appears.</string>
     <string name="vpn_on_all">The TV appears in %1$s. Every version of your leagues plays here.</string>
@@ -244,7 +234,6 @@
     <string name="reset_title">Start over</string>
     <string name="reset_h">Clears every choice (leagues, clubs, length, language, player) and goes back to the first-run questions.</string>
     <string name="reset_btn">Reset the app</string>
-    <string name="reset_confirm">Press again to confirm</string>
     <string name="only_here">Local or international</string>
     <string name="only_here_h">Local: only the highlights you can watch in the country YouTube sees you in (it follows your VPN), lighter if you have no VPN. International: every broadcaster. The button at the top right switches between them.</string>
     <string name="only_here_off">International</string>
@@ -254,12 +243,6 @@
         <item quantity="other">%1$d games hidden: only shown in other countries</item>
     </plurals>
     <string name="hidden_here_action">See international</string>
-    <string name="onb_vpn_t">Do you have a VPN?</string>
-    <string name="onb_vpn_h">Some highlights are blocked depending on the country. You can switch any time with the button at the top right.</string>
-    <string name="onb_vpn_no">No: local</string>
-    <string name="onb_vpn_no_h">Only the highlights you can watch where you are</string>
-    <string name="onb_vpn_yes">Yes: international</string>
-    <string name="onb_vpn_yes_h">Every broadcaster: your VPN picks the country</string>
     <string name="mode_t">Local or international?</string>
     <string name="mode_local_h">The highlights YouTube shows in your country.</string>
     <string name="mode_intl_h">Highlights from every country; you need a VPN for those blocked where you are.</string>

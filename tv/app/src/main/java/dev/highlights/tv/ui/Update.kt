@@ -49,10 +49,16 @@ fun UpdateScreen(state: UiState, onInstall: () -> Unit, onLater: () -> Unit) {
         Logo(30.dp)
         Text(stringResource(R.string.update_title, info.version).uppercase(), fontFamily = Condensed, fontSize = 40.sp, color = Color.White)
         Text(stringResource(R.string.update_current, BuildConfig.VERSION_NAME), color = Muted, fontSize = 16.sp)
-        if (info.notes.isNotBlank()) {
-            Text(info.notes.trim(), color = Color.White, fontSize = 17.sp, lineHeight = 26.sp, maxLines = 9,
+        // The release notes' first paragraph says what changed; the rest is for the GitHub page
+        // (how to install), which means nothing here.
+        val notes = info.notes.trim().substringBefore("\n\n").trim()
+        if (notes.isNotBlank()) {
+            Text(notes, color = Color.White, fontSize = 17.sp, lineHeight = 26.sp, maxLines = 9,
                 modifier = Modifier.width(900.dp))
         }
+        // After the install the TV goes back to the app before: say Ralenti has to be opened again.
+        if (phase != UpdatePhase.Installing) Text(stringResource(R.string.update_reopen), color = Muted, fontSize = 15.sp,
+            modifier = Modifier.width(900.dp))
         when (phase) {
             is UpdatePhase.Downloading -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.update_downloading, (phase.progress * 100).toInt()), color = Color.White, fontSize = 16.sp)

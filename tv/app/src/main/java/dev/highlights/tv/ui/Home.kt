@@ -20,6 +20,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.border
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.gestures.BringIntoViewSpec
 import androidx.compose.foundation.rememberScrollState
@@ -234,6 +236,9 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
             Backdrop(v, leagues[m.league], prefs.spoilerFree,
                 Modifier.align(Alignment.TopEnd).width(820.dp).height(BACKDROP_H))
         }
+        // Dark at the top, so the buttons stay readable over the picture.
+        Box(Modifier.fillMaxWidth().height(120.dp)
+            .background(Brush.verticalGradient(listOf(Bg.copy(alpha = 0.85f), Color.Transparent))))
         Column(Modifier.fillMaxSize().padding(start = RAIL_W)) {
             Box(Modifier.fillMaxWidth().height(HERO_HEIGHT)) {
                 Column {
@@ -416,8 +421,7 @@ private fun TopBar(state: UiState, actions: Actions, fmt: String?, counts: Map<S
         // Local (only what plays in the country YouTube sees us in) or international (every
         // broadcaster): one press switches. Local is the light mode, for those without a VPN.
         val local = state.prefs.onlyHere
-        TopButton(null, if (local) (state.country?.let { flag(it) + " " } ?: "") + stringResource(R.string.only_here_on)
-            else "🌍 " + stringResource(R.string.only_here_off), { actions.setLocal(!local) }, top)
+        ModeSwitch(local, state.country, { actions.setLocal(!local) }, top)
         // International: where YouTube places us, and whether a VPN is on: the way to the VPN screen.
         if (!local) {
             val vpnState = stringResource(if (state.vpnOn) R.string.vpn_state_on else R.string.vpn_state_off)
@@ -451,17 +455,56 @@ private fun TopButton(icon: ImageVector?, label: String, onClick: () -> Unit, mo
         }
         // An icon button names itself underneath while focused, without taking room in the row:
         // the tabs keep their place whatever the language.
-        if (compact && focused) {
-            Text(label, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Color.White, maxLines = 1,
-                modifier = Modifier.align(Alignment.BottomEnd)
-                    .layout { m, c ->
-                        val pl = m.measure(c.copy(minWidth = 0, maxWidth = Constraints.Infinity))
-                        layout(0, 0) { pl.place(-pl.width, 6.dp.roundToPx()) }
-                    }
-                    .background(Color.Black.copy(alpha = 0.75f), RoundedCornerShape(6.dp))
-                    .padding(horizontal = 8.dp, vertical = 3.dp))
-        }
+        if (compact && focused) FocusCaption(label)
     }
+}
+
+/** Named underneath while focused, right-aligned, without taking room in the row. */
+@Composable
+private fun BoxScope.FocusCaption(label: String) {
+    Text(label, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Color.White, maxLines = 1,
+        modifier = Modifier.align(Alignment.BottomEnd)
+            .layout { m, c ->
+                val pl = m.measure(c.copy(minWidth = 0, maxWidth = Constraints.Infinity))
+                layout(0, 0) { pl.place(-pl.width, 6.dp.roundToPx()) }
+            }
+            .background(Color.Black.copy(alpha = 0.75f), RoundedCornerShape(6.dp))
+            .padding(horizontal = 8.dp, vertical = 3.dp))
+}
+
+/**
+ * Local and International side by side, the active one filled, the other outlined: one press
+ * switches. Focused, the caption says what the press will do.
+ */
+@Composable
+private fun ModeSwitch(local: Boolean, country: String?, onToggle: () -> Unit, modifier: Modifier = Modifier) {
+    var focused by remember { mutableStateOf(false) }
+    Box {
+        Surface(
+            onClick = onToggle,
+            modifier = modifier.onFocusChanged { focused = it.isFocused },
+            shape = ClickableSurfaceDefaults.shape(CircleShape),
+            colors = ClickableSurfaceDefaults.colors(containerColor = Color.Black.copy(alpha = 0.5f),
+                focusedContainerColor = Color.White),
+            scale = ClickableSurfaceDefaults.scale(focusedScale = 1.06f),
+        ) {
+            Row(Modifier.padding(4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                ModeSegment((country?.let { flag(it) + " " } ?: "") + stringResource(R.string.only_here_on), local, focused)
+                ModeSegment("🌍 " + stringResource(R.string.only_here_off), !local, focused)
+            }
+        }
+        if (focused) FocusCaption(stringResource(if (local) R.string.switch_to_intl else R.string.switch_to_local))
+    }
+}
+
+@Composable
+private fun ModeSegment(label: String, active: Boolean, focused: Boolean) {
+    val pill = RoundedCornerShape(50)
+    Text(label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
+        color = when { active -> OnAccent; focused -> Bg; else -> Color.White },
+        modifier = (if (active) Modifier.background(Accent, pill)
+            else Modifier.border(1.5.dp, if (focused) Bg.copy(alpha = 0.5f) else Color.White.copy(alpha = 0.45f), pill))
+            .padding(horizontal = 12.dp, vertical = 5.dp))
 }
 
 @Composable
@@ -617,6 +660,9 @@ fun MatchCard(m: Match, v: Video, league: League?, state: UiState, showLeague: B
                         contentAlignment = Alignment.Center) {
                         Icon(Icons.Default.Lock, null, tint = Color.White, modifier = Modifier.size(14.dp))
                     }
+                } else if (opensInYouTube(v, state)) {
+                    Pill(stringResource(R.string.opens_youtube), Modifier.align(Alignment.TopEnd).padding(6.dp),
+                        bg = Color(0xCC000000), size = 10)
                 }
                 if (v.dur != null) {
                     Pill(formatDuration(v.dur), Modifier.align(Alignment.BottomEnd).padding(6.dp),
@@ -661,3 +707,6 @@ val VoiceIcon: ImageVector by lazy {
         ).forEach { addPath(PathParser().parsePathString(it).toNodes(), fill = SolidColor(Color.Black)) }
     }.build()
 }
+
+/** This version will not play in Ralenti's own player: OK hands it to the YouTube app. */
+fun opensInYouTube(v: Video, state: UiState): Boolean = state.prefs.player == "auto" && !v.embed

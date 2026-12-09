@@ -32,6 +32,9 @@ object Ranking {
         s += when (d) { 0 -> 40.0; 1 -> 15.0; else -> 0.0 }
         s += when (v.availableIn(country)) { true -> 25.0; false -> -80.0; null -> 0.0 }
         stats[league to v.src]?.let { s += sourceScore(it, prefs.format) * 20 }
+        // With the built-in player: at equal language and length, one that plays in Ralenti comes
+        // first (worth more than the channel's record, less than a language or length step).
+        if (prefs.player == "auto" && !v.embed) s -= 22.0
         return s
     }
 

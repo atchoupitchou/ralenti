@@ -253,11 +253,19 @@ fun PhoneSettings(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onBack: ()
         item {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 PSectionTitle(stringResource(R.string.reset_title), stringResource(R.string.reset_h))
-                // Two taps: a stray one must not wipe every choice.
-                var armed by remember { mutableStateOf(false) }
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    PButton(stringResource(R.string.reset_btn), { if (armed) update { resetPrefs(it) } else armed = true }, primary = false)
-                    if (armed) Text(stringResource(R.string.reset_confirm), color = Accent, fontSize = 13.sp)
+                // A window to confirm, as on the TV: a stray tap must not wipe every choice.
+                var asking by remember { mutableStateOf(false) }
+                PButton(stringResource(R.string.reset_btn), { asking = true }, primary = false)
+                if (asking) androidx.compose.ui.window.Dialog(onDismissRequest = { asking = false }) {
+                    Column(Modifier.fillMaxWidth().background(Panel, androidx.compose.foundation.shape.RoundedCornerShape(16.dp)).padding(20.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text(stringResource(R.string.reset_confirm_t), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.reset_confirm_h), color = Muted, fontSize = 14.sp)
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            PButton(stringResource(R.string.cancel), { asking = false })
+                            PButton(stringResource(R.string.reset_btn), { asking = false; update { resetPrefs(it) } }, primary = false)
+                        }
+                    }
                 }
             }
         }
@@ -308,10 +316,11 @@ fun PhoneOnboarding(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: 
             }
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    PSectionTitle(stringResource(R.string.onb_vpn_t), stringResource(R.string.onb_vpn_h))
+                    PSectionTitle(stringResource(R.string.mode_t),
+                        stringResource(if (p.onlyHere) R.string.mode_local_h else R.string.mode_intl_h))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        PChip(p.onlyHere, stringResource(R.string.onb_vpn_no), { update { it.copy(onlyHere = true) } }, leading = "📍")
-                        PChip(!p.onlyHere, stringResource(R.string.onb_vpn_yes), { update { it.copy(onlyHere = false) } }, leading = "🌍")
+                        PChip(p.onlyHere, stringResource(R.string.only_here_on), { update { it.copy(onlyHere = true) } }, leading = "📍")
+                        PChip(!p.onlyHere, stringResource(R.string.only_here_off), { update { it.copy(onlyHere = false) } }, leading = "🌍")
                     }
                 }
             }

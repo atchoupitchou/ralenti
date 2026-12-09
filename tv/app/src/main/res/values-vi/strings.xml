@@ -153,16 +153,6 @@
     <string name="up_next_keys">OK xem ngay · Quay lại để hủy</string>
     <string name="intro_title">Chào mừng đến với Ralenti</string>
     <string name="intro_sub">Highlights các trận của bạn, không gì khác.</string>
-    <string name="intro_leagues_t">Giải đấu của bạn</string>
-    <string name="intro_leagues">Ralenti tập hợp highlights mà các giải đấu và đài truyền hình đăng trên YouTube, cho các giải bạn theo dõi. Không có gợi ý.</string>
-    <string name="intro_length_t">Độ dài của bạn</string>
-    <string name="intro_length">Một trận thường có nhiều bản: các bàn thắng, highlights, trận đấu rút gọn. Ralenti phát bản bạn thích.</string>
-    <string name="intro_lang_t">Ngôn ngữ của bạn</string>
-    <string name="intro_lang">Mỗi nước có bình luận viên riêng. Ralenti ưu tiên ngôn ngữ của bạn.</string>
-    <string name="intro_vpn_t">Quốc gia của bạn</string>
-    <string name="intro_vpn">YouTube chặn một số video highlight tùy quốc gia. Không có VPN, Ralenti chỉ hiện những gì bạn xem được; có VPN thì hiện mọi đài.</string>
-    <string name="intro_start">Bắt đầu</string>
-    <string name="intro_four">Bốn câu hỏi là xong</string>
     <string name="vpn_on_title">Đã kết nối VPN</string>
     <string name="vpn_on_unknown">Chưa biết TV đang hiện ở đâu.</string>
     <string name="vpn_on_all">TV đang hiện ở %1$s. Mọi bản của các giải bạn chọn đều xem được ở đây.</string>
@@ -235,7 +225,6 @@
     <string name="reset_title">Bắt đầu lại</string>
     <string name="reset_h">Xóa mọi lựa chọn (giải đấu, câu lạc bộ, thời lượng, ngôn ngữ, trình phát) và quay lại các câu hỏi lần đầu mở ứng dụng.</string>
     <string name="reset_btn">Đặt lại ứng dụng</string>
-    <string name="reset_confirm">Nhấn lần nữa để xác nhận</string>
     <string name="only_here">Trong nước hay quốc tế</string>
     <string name="only_here_h">Trong nước: chỉ các video highlight xem được ở quốc gia nơi YouTube thấy bạn (theo VPN của bạn), gọn hơn nếu bạn không có VPN. Quốc tế: mọi đài. Nút ở góc trên bên phải để chuyển qua lại.</string>
     <string name="only_here_off">Quốc tế</string>
@@ -245,12 +234,6 @@
         <item quantity="other">Đã ẩn %1$d trận: chỉ xem được ở nước khác</item>
     </plurals>
     <string name="hidden_here_action">Xem bản quốc tế</string>
-    <string name="onb_vpn_t">Bạn có VPN không?</string>
-    <string name="onb_vpn_h">Một số video highlight bị chặn tùy quốc gia. Bạn có thể đổi bất cứ lúc nào bằng nút ở góc trên bên phải.</string>
-    <string name="onb_vpn_no">Không: trong nước</string>
-    <string name="onb_vpn_no_h">Chỉ những gì xem được nơi bạn ở</string>
-    <string name="onb_vpn_yes">Có: quốc tế</string>
-    <string name="onb_vpn_yes_h">Mọi đài: VPN của bạn chọn quốc gia</string>
     <string name="mode_t">Trong nước hay quốc tế?</string>
     <string name="mode_local_h">Các video highlight mà YouTube hiển thị ở nước bạn.</string>
     <string name="mode_intl_h">Video highlight của mọi quốc gia; bạn cần VPN cho những video bị chặn ở chỗ bạn.</string>

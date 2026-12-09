@@ -153,16 +153,6 @@
     <string name="up_next_keys">OK ดูเลย · ย้อนกลับ ยกเลิก</string>
     <string name="intro_title">ยินดีต้อนรับสู่ Ralenti</string>
     <string name="intro_sub">ไฮไลท์แมตช์ของคุณ ไม่มีอย่างอื่น</string>
-    <string name="intro_leagues_t">ลีกของคุณ</string>
-    <string name="intro_leagues">Ralenti รวบรวมไฮไลท์ที่ลีกและผู้ถ่ายทอดสดลงไว้บน YouTube สำหรับรายการที่คุณติดตาม ไม่มีระบบแนะนำ</string>
-    <string name="intro_length_t">ความยาวของคุณ</string>
-    <string name="intro_length">แต่ละแมตช์มักมีหลายแบบ: เฉพาะประตู ไฮไลท์ แมตช์แบบย่อ Ralenti เล่นแบบที่คุณชอบ</string>
-    <string name="intro_lang_t">ภาษาของคุณ</string>
-    <string name="intro_lang">แต่ละประเทศมีผู้บรรยายของตัวเอง Ralenti ให้ภาษาของคุณขึ้นก่อน</string>
-    <string name="intro_vpn_t">ประเทศของคุณ</string>
-    <string name="intro_vpn">YouTube บล็อกไฮไลต์บางรายการตามประเทศ ถ้าไม่มี VPN Ralenti จะแสดงเฉพาะที่คุณดูได้ ถ้ามี จะแสดงทุกช่อง</string>
-    <string name="intro_start">เริ่มต้น</string>
-    <string name="intro_four">สี่คำถามก็พร้อมใช้งาน</string>
     <string name="vpn_on_title">เชื่อมต่อ VPN แล้ว</string>
     <string name="vpn_on_unknown">ยังไม่รู้ว่าทีวีอยู่ในประเทศไหน</string>
     <string name="vpn_on_all">ทีวีอยู่ใน %1$s ทุกเวอร์ชันของลีกของคุณดูได้ที่นี่</string>
@@ -235,7 +225,6 @@
     <string name="reset_title">เริ่มต้นใหม่</string>
     <string name="reset_h">ล้างตัวเลือกทั้งหมด (ลีก สโมสร ความยาว ภาษา เครื่องเล่น) แล้วกลับไปที่คำถามตอนเปิดครั้งแรก</string>
     <string name="reset_btn">รีเซ็ตแอป</string>
-    <string name="reset_confirm">กดอีกครั้งเพื่อยืนยัน</string>
     <string name="only_here">ในประเทศหรือนานาชาติ</string>
     <string name="only_here_h">ในประเทศ: เฉพาะไฮไลต์ที่ดูได้ในประเทศที่ YouTube เห็นคุณอยู่ (ตาม VPN ของคุณ) ดูง่ายขึ้นถ้าไม่มี VPN นานาชาติ: ทุกช่อง ปุ่มมุมขวาบนใช้สลับโหมด</string>
     <string name="only_here_off">นานาชาติ</string>
@@ -245,12 +234,6 @@
         <item quantity="other">ซ่อน %1$d แมตช์: ดูได้เฉพาะประเทศอื่น</item>
     </plurals>
     <string name="hidden_here_action">ดูแบบนานาชาติ</string>
-    <string name="onb_vpn_t">คุณมี VPN ไหม</string>
-    <string name="onb_vpn_h">ไฮไลต์บางรายการถูกบล็อกตามประเทศ คุณเปลี่ยนได้ทุกเมื่อด้วยปุ่มมุมขวาบน</string>
-    <string name="onb_vpn_no">ไม่มี: ในประเทศ</string>
-    <string name="onb_vpn_no_h">เฉพาะไฮไลต์ที่ดูได้ในที่ที่คุณอยู่</string>
-    <string name="onb_vpn_yes">มี: นานาชาติ</string>
-    <string name="onb_vpn_yes_h">ทุกช่อง: VPN ของคุณเลือกประเทศ</string>
     <string name="mode_t">ในประเทศหรือนานาชาติ</string>
     <string name="mode_local_h">ไฮไลต์ที่ YouTube แสดงในประเทศของคุณ</string>
     <string name="mode_intl_h">ไฮไลต์จากทุกประเทศ ต้องใช้ VPN สำหรับรายการที่ถูกบล็อกในที่ที่คุณอยู่</string>

@@ -34,13 +34,13 @@ import dev.highlights.tv.data.flag
 
 /** The chosen version is region-blocked where the user appears to be. */
 @Composable
-fun BlockedDialog(video: Video, country: String?, vpnOn: Boolean, onDismiss: () -> Unit, onVpn: () -> Unit,
+fun BlockedDialog(video: Video, country: String?, vpnOn: Boolean, others: Boolean, onDismiss: () -> Unit, onVpn: () -> Unit,
                   onOtherVersions: () -> Unit, onPlayAnyway: () -> Unit) {
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
     Dialog(onDismissRequest = onDismiss) {
         Column(
-            Modifier.width(640.dp).background(Panel, RoundedCornerShape(20.dp)).padding(32.dp),
+            Modifier.width(760.dp).background(Panel, RoundedCornerShape(20.dp)).padding(32.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Box(Modifier.size(40.dp).background(Accent.copy(alpha = 0.2f), CircleShape), contentAlignment = Alignment.Center) {
@@ -50,18 +50,24 @@ fun BlockedDialog(video: Video, country: String?, vpnOn: Boolean, onDismiss: () 
             Text(ctx.getString(R.string.not_in, country?.let { "${flag(it)} ${ctx.countryName(it)}" }
                 ?: ctx.getString(R.string.your_country)).uppercase(),
                 fontFamily = Condensed, fontSize = 26.sp, color = Color.White)
-            Text(ctx.getString(R.string.blocked_body, ctx.whereAvailable(video.region)), color = Muted, fontSize = 15.sp)
+            // Where it does play, by name: "Only visible from: United States 🇺🇸".
+            val allowed = video.region?.allowed
+            if (!allowed.isNullOrEmpty()) Text(ctx.getString(R.string.blocked_only,
+                if (allowed.size <= 3) allowed.joinToString(", ") { "${ctx.countryName(it)} ${flag(it)}" }
+                else allowed.take(8).joinToString(" ") { flag(it) } + if (allowed.size > 8) " +${allowed.size - 8}" else ""),
+                color = Muted, fontSize = 15.sp)
+            // Every button on one line. "Other versions" only when one of them plays here.
             Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                // VPN on: moving to a country where it plays comes first. Off: another version.
-                if (vpnOn) Button(onClick = onVpn, modifier = Modifier.focusRequester(focus), colors = buttonColors(primary = true)) {
-                    Text(ctx.getString(R.string.vpn_change_country), fontWeight = FontWeight.Bold)
+                @Composable fun Label(id: Int, bold: Boolean = false) =
+                    Text(ctx.getString(id), fontWeight = if (bold) FontWeight.Bold else null, maxLines = 1, softWrap = false)
+                val vpnFirst = vpnOn || !others
+                if (vpnFirst) Button(onClick = onVpn, modifier = Modifier.focusRequester(focus), colors = buttonColors(primary = true)) {
+                    Label(if (vpnOn) R.string.vpn_change_country else R.string.open_vpn, bold = true)
                 }
-                Button(onClick = onOtherVersions, modifier = if (vpnOn) Modifier else Modifier.focusRequester(focus),
-                    colors = buttonColors(primary = !vpnOn)) {
-                    Text(ctx.getString(R.string.other_versions), fontWeight = FontWeight.Bold)
-                }
-                if (!vpnOn) Button(onClick = onVpn, colors = buttonColors()) { Text(ctx.getString(R.string.open_vpn)) }
-                Button(onClick = onPlayAnyway, colors = buttonColors()) { Text(ctx.getString(R.string.play_anyway)) }
+                if (others) Button(onClick = onOtherVersions, modifier = if (vpnFirst) Modifier else Modifier.focusRequester(focus),
+                    colors = buttonColors(primary = !vpnFirst)) { Label(R.string.other_versions, bold = !vpnFirst) }
+                if (!vpnFirst) Button(onClick = onVpn, colors = buttonColors()) { Label(R.string.open_vpn) }
+                Button(onClick = onPlayAnyway, colors = buttonColors()) { Label(R.string.play_anyway) }
             }
         }
     }

@@ -15,7 +15,7 @@ data class Prefs(
     val vpnPackage: String? = null,
     val feedUrl: String = BuildConfig.FEED_URL,
     val clubs: Map<String, Set<String>> = emptyMap(),  // league -> clubs shown; no entry = all of them
-    val onlyHere: Boolean = false,        // hide what YouTube blocks in the country it sees us in
+    val onlyHere: Boolean = true,         // local: hide what YouTube blocks in the country it sees us in
 )
 
 /** SharedPreferences: read synchronously at startup, so the first frame already has them. */
@@ -36,7 +36,8 @@ class PrefsStore(context: Context) {
             player = sp.getString("player", d.player)!!,
             quality = sp.getString("quality", d.quality)!!.takeIf { it in QUALITIES } ?: d.quality,
             subtitles = sp.getBoolean("subtitles", d.subtitles),
-            onlyHere = sp.getBoolean("only_here", d.onlyHere),
+            // Local for a new install; someone already set up who never chose stays international.
+            onlyHere = if (sp.contains("only_here")) sp.getBoolean("only_here", d.onlyHere) else !sp.getBoolean("onboarded", false),
             vpnPackage = sp.getString("vpnPackage", null),
             // The feed's first home, saved by earlier versions: now the app's own domain.
             feedUrl = sp.getString("feedUrl", d.feedUrl)!!

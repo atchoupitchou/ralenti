@@ -158,16 +158,6 @@
     <string name="up_next_keys">OK ya · Atrás cancelar</string>
     <string name="intro_title">Bienvenido a Ralenti</string>
     <string name="intro_sub">Los resúmenes de tus partidos, nada más.</string>
-    <string name="intro_leagues_t">Tus ligas</string>
-    <string name="intro_leagues">Ralenti recoge los resúmenes que las ligas y las cadenas suben a YouTube, de las competiciones que sigues. Sin recomendaciones.</string>
-    <string name="intro_length_t">Tu duración</string>
-    <string name="intro_length">Un partido suele salir en varios formatos: los goles, el resumen, el partido condensado. Ralenti pone el que prefieres.</string>
-    <string name="intro_lang_t">Tu idioma</string>
-    <string name="intro_lang">Cada país tiene sus narradores. Ralenti pone primero los de tu idioma.</string>
-    <string name="intro_vpn_t">Tu país</string>
-    <string name="intro_vpn">YouTube bloquea algunos resúmenes según el país. Sin VPN, Ralenti solo muestra lo que puedes ver; con una, todas las cadenas.</string>
-    <string name="intro_start">Empezar</string>
-    <string name="intro_four">Cuatro preguntas y listo</string>
     <string name="vpn_on_title">VPN conectada</string>
     <string name="vpn_on_unknown">Aún no se sabe dónde aparece la TV.</string>
     <string name="vpn_on_all">La TV aparece en %1$s. Todas las versiones de tus ligas se ven aquí.</string>
@@ -243,7 +233,6 @@
     <string name="reset_title">Empezar de cero</string>
     <string name="reset_h">Borra todas tus elecciones (ligas, clubes, duración, idioma, reproductor) y vuelve a las preguntas del primer inicio.</string>
     <string name="reset_btn">Restablecer la app</string>
-    <string name="reset_confirm">Pulsa otra vez para confirmar</string>
     <string name="only_here">Local o internacional</string>
     <string name="only_here_h">Local: solo los resúmenes visibles en el país donde YouTube te ve (sigue a tu VPN), más ligero si no tienes VPN. Internacional: todas las cadenas. El botón de arriba a la derecha cambia de uno a otro.</string>
     <string name="only_here_off">Internacional</string>
@@ -253,12 +242,6 @@
         <item quantity="other">%1$d partidos ocultos: solo en otros países</item>
     </plurals>
     <string name="hidden_here_action">Ver en internacional</string>
-    <string name="onb_vpn_t">¿Tienes una VPN?</string>
-    <string name="onb_vpn_h">Algunos resúmenes están bloqueados según el país. Podrás cambiar cuando quieras con el botón de arriba a la derecha.</string>
-    <string name="onb_vpn_no">No: local</string>
-    <string name="onb_vpn_no_h">Solo los resúmenes visibles donde estás</string>
-    <string name="onb_vpn_yes">Sí: internacional</string>
-    <string name="onb_vpn_yes_h">Todas las cadenas: tu VPN elige el país</string>
     <string name="mode_t">¿Local o internacional?</string>
     <string name="mode_local_h">Los resúmenes que YouTube muestra en tu país.</string>
     <string name="mode_intl_h">Resúmenes de todos los países; necesitas una VPN para los que están bloqueados donde estás.</string>

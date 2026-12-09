@@ -158,16 +158,6 @@
     <string name="up_next_keys">OK jetzt · Zurück abbrechen</string>
     <string name="intro_title">Willkommen bei Ralenti</string>
     <string name="intro_sub">Die Zusammenfassungen deiner Spiele, sonst nichts.</string>
-    <string name="intro_leagues_t">Deine Ligen</string>
-    <string name="intro_leagues">Ralenti holt die Zusammenfassungen, die Ligen und Sender auf YouTube stellen, für die Wettbewerbe, die du verfolgst. Keine Empfehlungen.</string>
-    <string name="intro_length_t">Deine Länge</string>
-    <string name="intro_length">Ein Spiel gibt es oft in mehreren Schnitten: die Tore, die Zusammenfassung, das komprimierte Spiel. Ralenti spielt den, den du magst.</string>
-    <string name="intro_lang_t">Deine Sprache</string>
-    <string name="intro_lang">Jedes Land hat seine Kommentatoren. Ralenti stellt deine nach vorn.</string>
-    <string name="intro_vpn_t">Dein Land</string>
-    <string name="intro_vpn">YouTube sperrt manche Zusammenfassungen je nach Land. Ohne VPN zeigt Ralenti nur, was du sehen kannst; mit VPN alle Sender.</string>
-    <string name="intro_start">Los geht\'s</string>
-    <string name="intro_four">Vier Fragen, dann geht\'s los</string>
     <string name="vpn_on_title">VPN verbunden</string>
     <string name="vpn_on_unknown">Noch unklar, wo der TV erscheint.</string>
     <string name="vpn_on_all">Der TV erscheint in %1$s. Alle Versionen deiner Ligen laufen hier.</string>
@@ -243,7 +233,6 @@
     <string name="reset_title">Neu beginnen</string>
     <string name="reset_h">Löscht alle Einstellungen (Ligen, Vereine, Länge, Sprache, Player) und stellt die Fragen vom ersten Start erneut.</string>
     <string name="reset_btn">App zurücksetzen</string>
-    <string name="reset_confirm">Zum Bestätigen erneut drücken</string>
     <string name="only_here">Lokal oder international</string>
     <string name="only_here_h">Lokal: nur Zusammenfassungen, die in dem Land laufen, in dem YouTube dich sieht (folgt deinem VPN), übersichtlicher ohne VPN. International: alle Sender. Der Knopf oben rechts schaltet um.</string>
     <string name="only_here_off">International</string>
@@ -253,12 +242,6 @@
         <item quantity="other">%1$d Spiele ausgeblendet: nur in anderen Ländern</item>
     </plurals>
     <string name="hidden_here_action">International ansehen</string>
-    <string name="onb_vpn_t">Hast du ein VPN?</string>
-    <string name="onb_vpn_h">Manche Zusammenfassungen sind je nach Land gesperrt. Mit dem Knopf oben rechts kannst du jederzeit umschalten.</string>
-    <string name="onb_vpn_no">Nein: lokal</string>
-    <string name="onb_vpn_no_h">Nur, was dort läuft, wo du bist</string>
-    <string name="onb_vpn_yes">Ja: international</string>
-    <string name="onb_vpn_yes_h">Alle Sender: dein VPN wählt das Land</string>
     <string name="mode_t">Lokal oder international?</string>
     <string name="mode_local_h">Die Zusammenfassungen, die YouTube in deinem Land zeigt.</string>
     <string name="mode_intl_h">Zusammenfassungen aus allen Ländern; für die bei dir gesperrten brauchst du ein VPN.</string>

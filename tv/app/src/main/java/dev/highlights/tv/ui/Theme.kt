@@ -238,7 +238,7 @@ fun Chip(selected: Boolean, onClick: () -> Unit, label: String, modifier: Modifi
     androidx.tv.material3.FilterChip(
         selected = selected,
         onClick = onClick,
-        modifier = if (small) modifier.height(36.dp) else modifier,
+        modifier = if (small) Modifier.height(36.dp).then(modifier) else modifier,
         colors = androidx.tv.material3.FilterChipDefaults.colors(
             containerColor = Panel,
             contentColor = Color.White,
