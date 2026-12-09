@@ -82,11 +82,13 @@ T = {
         row_refund="Remboursement", row_free="Version gratuite", row_tv="Applis TV", row_site="Site officiel",
         price="{p} €", unlimited="illimité", days="{n} jours", yes="oui", no="non", visit="Voir l’offre",
         opinion_t="Notre avis, en une ligne chacun",
-        opinion={"protonvpn": "la seule offre avec une <b>version gratuite</b> sans publicité. Siège en Suisse, pas "
-                              "de journaux d’activité, applis au code ouvert. Bon premier essai, et une appli Android TV.",
-                 "surfshark": "la moins chère, et sans limite d’appareils.",
-                 "nordvpn": "rapide et très répandu, beaucoup de pays.",
-                 "expressvpn": "le plus simple à prendre en main."},
+        # One line per offer, from the feed's perk; an offer whose perk has no line is not given one.
+        opinion={"privacy": "la seule offre avec une <b>version gratuite</b> sans publicité. Siège en Suisse, pas "
+                            "de journaux d’activité, applis au code ouvert. Bon premier essai, et une appli Android TV.",
+                 "devices": "sans limite d’appareils, applis sur toutes les TV.",
+                 "unblock": "rapide et très répandu, le plus de pays.",
+                 "simple": "le plus simple à prendre en main.",
+                 "cheap": "le moins cher, sans limite d’appareils."},
         links="<b>Liens et transparence.</b> Les liens mènent aux sites officiels. <i>Aujourd’hui, aucun n’est "
               "affilié : Ralenti ne touche rien.</i> Si l’un le devient, il portera la mention « lien affilié », ici "
               "et dans l’appli. Le classement ne dépend pas de l’affiliation.",
@@ -99,9 +101,10 @@ T = {
                                              "s’ouvrent. Rien n’est envoyé ni gardé à ton sujet (voir la "
                                              "<a href=\"{up}confidentialite/\">politique de confidentialité</a>).")],
         # Countries
-        c_title="Résumés de foot visibles {from_c}",
+        c_title="Résumés de sport visibles {from_c}",
         c_lead="{From_c}, {n} des {total} matchs récents ont au moins un résumé officiel visible ({pct}\u202f%). Voici, "
                "compétition par compétition, ce qui s’ouvre chez toi et ce qui ne s’ouvre qu’ailleurs.",
+        c_better="mieux {from_c}, {n}/{total}",
         c_comp="Compétition", c_visible="Visibles", c_best="Le plus ouvert depuis",
         c_after="Pour les matchs bloqués, Ralenti indique où le résumé est visible. En voyage, ou avec un VPN réglé "
                 "sur ce pays, il s’ouvre.",
@@ -225,7 +228,17 @@ EXTRA_CSS = """
     .offer dd { margin: 0; color: #fff; }
   }
   tr.sport th { color: var(--accent); font-weight: 600; padding-top: 1.4rem; text-transform: uppercase; letter-spacing: .04em; font-size: .85rem; }
-  .doc .tbl { max-width: 60rem; }
+  .doc .tbl { max-width: 64rem; }
+  .tbl.offers table { table-layout: fixed; }
+  .tbl.offers thead th:first-child { width: 22%; }
+  .tbl.offers tbody th { white-space: normal; }
+  /* On a phone, the most open country goes under the competition's name. */
+  .alt { display: none; }
+  @media (max-width: 40rem) {
+    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3) { display: none; }
+    .alt { display: block; color: var(--muted); font-size: .85rem; margin-top: .15rem; }
+    .tbl.leagues tbody th { white-space: normal; color: #fff; }
+  }
   .chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
   .chips li { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: .2rem .7rem; color: #fff; margin: 0; font-size: .92rem; }
 """
@@ -316,15 +329,16 @@ def guide(st, lang, country, up):
     table = ("<div class=\"tbl offers\"><table><thead><tr><th></th>"
              + "".join(f"<th scope=\"col\">{escape(o['name'])}</th>" for o in offers) + "</tr></thead><tbody>"
              + "".join(f"<tr><th scope=\"row\">{t['row_' + r]}</th>"
-                       + "".join(f"<td class=\"num\">{cell(o, r)}</td>" for o in offers) + "</tr>" for r in rows)
+                       + "".join(f"<td{' class=\"num\"' if r in ('price', 'devices', 'countries', 'refund') else ''}>"
+                                 f"{cell(o, r)}</td>" for o in offers) + "</tr>" for r in rows)
              + "</tbody></table></div>")
     # On a phone, one card per offer instead of a table too wide to read.
     table += ("<div class=\"offer-cards\">" + "".join(
         f"<div class=\"offer\"><h3>{escape(o['name'])}</h3><dl>"
         + "".join(f"<dt>{t['row_' + r]}</dt><dd>{cell(o, r)}</dd>" for r in rows) + "</dl></div>" for o in offers)
         + "</div>")
-    names = {o["key"]: o["name"] for o in offers}
-    opinion = "".join(f"<li><b>{escape(names[k])}</b> : {v}</li>" for k, v in t["opinion"].items() if k in names)
+    opinion = "".join(f"<li><b>{escape(o['name'])}</b> : {t['opinion'][o['perk']]}</li>"
+                      for o in offers if o.get("perk") in t["opinion"])
     faq = "".join(f"<dt>{q}</dt><dd>{a.format(up=up)}</dd>" for q, a in t["faq"])
     today = t["today"].format(from_c=from_c(lang, country), n=num(n), total=num(total), pct=pct(n, total), ucl=ucl,
                               ucl_total=ucl_total, ucl_us=ucl_us, from_us_cap=cap(from_c(lang, "US")))
@@ -366,7 +380,9 @@ def country_page(st, lang, c, up, date):
         best = max((x for x in COUNTRIES["codes"] if x != c), key=lambda x: st.count(x, k)[0])
         bv, _ = st.count(best, k)
         alt = (f"{COUNTRIES['names'][lang][best]} ({bv}/{tot})" if bv > v else "–")
-        rows.append(f"<tr><th scope=\"row\">{escape(league_name(st.leagues[k], lang))}</th>"
+        under = (f"<span class=\"alt\">{t['c_better'].format(from_c=from_c(lang, best), n=bv, total=tot)}</span>"
+                 if bv > v else "")
+        rows.append(f"<tr><th scope=\"row\">{escape(league_name(st.leagues[k], lang))}{under}</th>"
                     f"<td class=\"num\">{v} / {tot}</td><td>{escape(alt)}</td></tr>")
     open_, closed = st.channels(c)
     chips = lambda xs: "<ul class=\"chips\">" + "".join(f"<li>{escape(x)}</li>" for x in xs) + "</ul>"  # noqa: E731
@@ -374,7 +390,7 @@ def country_page(st, lang, c, up, date):
     body = f"""<p class="crumbs"><a href="{up}vpn/">{t['back']}</a> › <a href="{up}vpn/pays/">{t['i_title']}</a></p>
 <h1>{t['c_title'].format(from_c=f)}</h1>
 <p>{t['c_lead'].format(From_c=cap(f), n=num(n), total=num(total), pct=pct(n, total))}</p>
-<div class="tbl"><table><thead><tr><th scope="col">{t['c_comp']}</th><th scope="col">{t['c_visible']}</th><th scope="col">{t['c_best']}</th></tr></thead>
+<div class="tbl leagues"><table><thead><tr><th scope="col">{t['c_comp']}</th><th scope="col">{t['c_visible']}</th><th scope="col">{t['c_best']}</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table></div>
 <p>{t['c_after']} <a href="{up}vpn/">{t['c_how']}</a></p>
 <h2>{t['c_open_t'].format(from_c=f)}</h2>

@@ -238,7 +238,17 @@
     .offer dd { margin: 0; color: #fff; }
   }
   tr.sport th { color: var(--accent); font-weight: 600; padding-top: 1.4rem; text-transform: uppercase; letter-spacing: .04em; font-size: .85rem; }
-  .doc .tbl { max-width: 60rem; }
+  .doc .tbl { max-width: 64rem; }
+  .tbl.offers table { table-layout: fixed; }
+  .tbl.offers thead th:first-child { width: 22%; }
+  .tbl.offers tbody th { white-space: normal; }
+  /* On a phone, the most open country goes under the competition's name. */
+  .alt { display: none; }
+  @media (max-width: 40rem) {
+    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3) { display: none; }
+    .alt { display: block; color: var(--muted); font-size: .85rem; margin-top: .15rem; }
+    .tbl.leagues tbody th { white-space: normal; color: #fff; }
+  }
   .chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
   .chips li { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: .2rem .7rem; color: #fff; margin: 0; font-size: .92rem; }
 </style>
