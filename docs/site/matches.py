@@ -493,7 +493,12 @@ details.old summary b { font: 800 1.15rem/1 "Big Shoulders", Impact, sans-serif;
 details.old summary span { color: var(--muted); } details.old summary em { font-style: normal; margin-left: auto; color: var(--accent); transition: transform .15s; }
 details.old[open] summary em { transform: rotate(90deg); } details.old .g { margin: 0 0 .8rem; }
 .olds { margin-top: 1rem; }
-@media (max-width: 40rem) { .days, .g { grid-template-columns: 1fr; }
+.teams { display: flex; gap: .35rem; flex-wrap: wrap; margin: -.4rem 0 1.2rem; }
+.teams button { font: 600 .78rem/1 Barlow, system-ui, sans-serif; padding: .35rem .65rem; border-radius: 99px; border: 0; background: var(--panel); color: #c9d3cd; cursor: pointer; white-space: nowrap; }
+.teams button.on { background: #fff; color: var(--bg); }
+[hidden] { display: none !important; }
+@media (max-width: 40rem) { .teams { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); } .teams::-webkit-scrollbar { display: none; }
+  .days, .g { grid-template-columns: 1fr; }
   .r { grid-template-columns: 2.4rem 1fr 2.6rem 1fr 2.2rem; gap: .35rem; font-size: .88rem; } details.old summary b { width: auto; } details.old summary .x { display: none; } }
 """
 
@@ -563,9 +568,13 @@ def row(league: str, g: dict) -> str:
     inner += f'<span class="{aw.strip()}">{e(g["away"]["name"])}</span>'
     if g.get("videos"):
         inner += f'<span class="v">{len(g["videos"])} v.</span>'
-        return f'<a class="r" href="/match/{league}/{g["slug"]}/">{inner}</a>'
+        return f'<a class="r" data-t="{tkeys(g)}" href="/match/{league}/{g["slug"]}/">{inner}</a>'
     state = SOON.get(g.get("status"), "à venir")
-    return f'<div class="r">{inner}<span class="v">{state}</span></div>'
+    return f'<div class="r" data-t="{tkeys(g)}">{inner}<span class="v">{state}</span></div>'
+
+
+def tkeys(g: dict) -> str:
+    return e(f'{g["home"]["key"]} {g["away"]["key"]}')
 
 
 def round_stats(gs: list[dict], versions: bool = True) -> str:
@@ -662,7 +671,7 @@ def current_box(league: str, current: list[dict], games: list[dict]) -> str:
         d = when(c["date"])
         days.setdefault(f"{DAYS[d.weekday()]} {d.day}", []).append(c)
     cols = "".join(f'<div class="d"><h3>{e(day)}</h3>'
-                   + "".join(f'<p><i>{hm(when(c["date"]))}</i>{e(c["home"]["name"])} – {e(c["away"]["name"])}</p>' for c in cs)
+                   + "".join(f'<p data-t="{tkeys(c)}"><i>{hm(when(c["date"]))}</i>{e(c["home"]["name"])} – {e(c["away"]["name"])}</p>' for c in cs)
                    + "</div>" for day, cs in days.items())
     body = head + eta(league, games, to_come)
     if played:
@@ -720,9 +729,10 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
 <h1>Résumés de {e(the)}</h1>
 {syn}
 <nav class="strip" aria-label="Journées">{strip}</nav>
+{team_bar(league, games, current)}
 {"".join(parts)}
 <div class="cta"><span>Tous ces résumés sur ta télé, dans l’ordre de tes ligues.</span><a class="btn" href="/">Découvrir Ralenti</a></div>
-<script>{OPEN_JS}</script>"""
+<script>{OPEN_JS}{TEAMS_JS}</script>"""
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Ralenti", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": "Matchs", "item": SITE + "/match/"},
@@ -730,6 +740,47 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
     return page(f"Résumés de {the} : toutes les vidéos de chaque match · Ralenti",
                 f"Les résumés de chaque match de {the}, journée par journée, avec toutes leurs versions et celles "
                 f"qui passent en France.", url, body, ld)
+
+
+def team_bar(league: str, games: list[dict], current: list[dict]) -> str:
+    """One line of team chips under the rounds: All first, then each club; shown by TEAMS_JS."""
+    clubs = sorted({(t["key"], t["name"]) for g in list(games) + list(current) for t in (g["home"], g["away"])
+                    if t.get("key")}, key=lambda c: c[1])
+    if len(clubs) < 3:
+        return ""
+    chips = '<button type="button" class="on" data-k="" aria-pressed="true">Toutes</button>' + "".join(
+        f'<button type="button" data-k="{e(k)}" aria-pressed="false">{e(n)}</button>' for k, n in clubs)
+    return f'<nav class="teams" data-league="{e(league)}" aria-label="Équipes" hidden>{chips}</nav>'
+
+
+# One team: only its games, every round (folded ones opened for it), and its next game only in
+# the box of the round to come. Remembered per league.
+TEAMS_JS = """(function () {
+  var bar = document.querySelector(".teams");
+  if (!bar) return;
+  var key = "ralenti.team." + bar.dataset.league, olds = [].slice.call(document.querySelectorAll("details.old"));
+  var wasOpen = olds.map(function (d) { return d.open; });
+  function has(el, k) { return el.dataset.t.split(" ").indexOf(k) >= 0; }
+  function pick(k, store) {
+    [].forEach.call(bar.children, function (b) { var on = b.dataset.k === k; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    [].forEach.call(document.querySelectorAll(".r[data-t]"), function (r) { r.hidden = !!k && !has(r, k); });
+    var next = null;
+    [].forEach.call(document.querySelectorAll(".nx .d p[data-t]"), function (p) {
+      var show = !k || (!next && has(p, k)); if (k && show) next = p; p.hidden = !show; });
+    [].forEach.call(document.querySelectorAll(".nx .d"), function (d) { d.hidden = !d.querySelector("p:not([hidden])"); });
+    [].forEach.call(document.querySelectorAll(".hl"), function (h) { h.hidden = !!k; });
+    [].forEach.call(document.querySelectorAll("section.rd"), function (s) { s.hidden = !!k && !s.querySelector(".r:not([hidden])"); });
+    olds.forEach(function (d, i) {
+      var any = !!d.querySelector(".r:not([hidden])");
+      d.hidden = !!k && !any; d.open = k ? any : wasOpen[i];
+    });
+    if (store) try { k ? localStorage.setItem(key, k) : localStorage.removeItem(key); } catch (e) {}
+  }
+  bar.addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (b) pick(b.dataset.k, true); });
+  bar.hidden = false;
+  var saved = null; try { saved = localStorage.getItem(key); } catch (e) {}
+  if (saved && bar.querySelector('[data-k="' + saved.replace(/"/g, "") + '"]')) pick(saved, false);
+})();"""
 
 
 # A link to a folded round (#j9) opens it.
