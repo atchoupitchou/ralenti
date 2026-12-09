@@ -83,9 +83,13 @@ Tableau construit à partir de `feed.json › vpns`, vérifié chaque mois. Colo
 **Notre avis, en une ligne chacun :**
 - **Proton VPN** : la seule offre avec une **version gratuite** sans publicité. Siège en Suisse, pas
   de journaux d'activité, applis au code ouvert. Bon premier essai, et une appli Android TV.
-- **Surfshark** : la moins chère, et sans limite d'appareils.
-- **NordVPN** : rapide et très répandu, beaucoup de pays.
+- **Surfshark** : sans limite d'appareils, applis sur toutes les TV.
+- **NordVPN** : rapide et très répandu, le plus de pays.
 - **ExpressVPN** : le plus simple à prendre en main.
+- **Private Internet Access** : le moins cher, sans limite d'appareils.
+
+(Les avis s'appuient sur `vpns.offers[].perk` du flux : unblock, devices, simple, privacy, cheap.
+Si une offre entre dans le flux, elle reçoit une ligne, sinon elle n'apparaît pas.)
 
 **Liens et transparence.** Les liens mènent aux sites officiels. *Aujourd'hui, aucun n'est
 affilié : Ralenti ne touche rien.* Si l'un le devient, il portera la mention « lien affilié », ici

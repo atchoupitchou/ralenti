@@ -38,7 +38,7 @@ qui ont une vidéo.
 | Allemagne | 711 / 1 285 | 43 / 74 | 36 / 40 |
 
 ## Textes de la page pays (gabarit)
-**Titre :** Résumés de foot visibles depuis {{pays}} — Ralenti
+**Titre :** Résumés de sport visibles depuis {{pays}} — Ralenti (football, basket, rugby)
 
 **Chapeau :** Depuis {{pays}}, {{n_visibles}} des {{n_total}} matchs récents ont au moins un résumé
 officiel visible ({{part}} %). Voici, compétition par compétition, ce qui s'ouvre chez toi et ce
