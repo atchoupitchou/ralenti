@@ -8,10 +8,13 @@ avis juridique. Les `[crochets]` sont à remplir par lui.
 ## `ralenti.app/mentions-legales/`
 
 **Éditeur**
-[Nom et prénom de l'éditeur, ou nom de la structure et numéro SIRET]
-[Adresse] — contact@ralenti.app
-Directeur de la publication : [nom]
+Antoine Nguyen, particulier — contact@ralenti.app
+Directeur de la publication : Antoine Nguyen
 
+> Choix du 10 décembre 2026 : l'utilisateur est l'éditeur, en son nom, comme particulier ; pas
+> d'adresse publiée (art. 6-III-2, ses coordonnées restent connues de l'hébergeur). **À revoir dès
+> le premier revenu d'affiliation** : ajouter l'adresse (ou une domiciliation) et le SIRET.
+>
 > Note pour l'utilisateur : une personne qui publie **à titre non professionnel** peut ne donner que
 > les coordonnées de l'hébergeur et garder son identité confidentielle : elle la communique à
 > l'hébergeur (loi pour la confiance dans l'économie numérique, art. 6-III-2). **Dès qu'il y a des
@@ -60,7 +63,7 @@ https://www.youtube.com/t/terms
   consulter ni à effacer chez nous. Pour toute question : contact@ralenti.app. Tu peux aussi saisir
   la CNIL (www.cnil.fr).
 
-Dernière mise à jour : [date de publication].
+Dernière mise à jour : {{date de publication, mise par le script}}.
 
 ---
 
