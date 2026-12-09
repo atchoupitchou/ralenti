@@ -42,7 +42,7 @@ Samsung et LG, Roku, Apple TV.
 Les fichiers APK sont servis par `dl.ralenti.app`. Le flux (`feed.json`) est reconstruit toutes
 les 15 minutes par GitHub Actions et servi par GitHub Pages derrière Cloudflare.
 
-## Sports et compétitions : 3 sports, 30 compétitions, 83 chaînes
+## Sports et compétitions : 3 sports, 31 compétitions, 84 chaînes
 
 Mesuré dans le flux en ligne le 8 décembre 2026, appli 0.7.5. Le flux garde 4 journées par championnat (4 semaines quand la journée n'est pas connue), 2 semaines pour la NBA, et les tournois de sélections en entier : 1 154 matchs, 1,1 Mo.
 
@@ -58,8 +58,9 @@ Mesuré dans le flux en ligne le 8 décembre 2026, appli 0.7.5. Le flux garde 4 
 | Liga Portugal (`ligaportugal`) | Football | 40 | 6 | en, fr, pt, tr |
 | Saudi Pro League (`saudi`) | Football | 41 | 3 | ar, en, tr |
 | Süper Lig (`superlig`) | Football | 39 | 6 | en, es, fr, th, tr |
-| Pro League belge (`proleague`), 0.13.0 | Football | 37 | 1 | fr, nl (étiquetées en par erreur le 9 déc., corrigé par android, en ligne au prochain envoi) |
+| Pro League belge (`proleague`), 0.13.0 | Football | 37 | 1 | fr, nl (37 sur 37 depuis le 9 déc.) |
 | Super League grecque (`gsl`), 0.13.0 | Football | 18 | 4 | el |
+| J1 League japonaise (`j1`), dans Scout, 9 déc. | Football | 37 | 1 | en |
 | Thai League 1 (`thaileague`) | Football | 29 | 2 | th |
 | V.League 1 (`vleague`) | Football | 27 | 2 | vi |
 | Betclic Élite (`betclicelite`) | Basket | 31 | 1 | fr |
