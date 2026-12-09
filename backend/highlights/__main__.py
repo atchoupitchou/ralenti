@@ -86,6 +86,7 @@ def main(argv=None):
                 matches.fetch(db, token)
             except Exception as exc:  # no network: the pages from the games already stored
                 logging.warning("football-data.org: %s", exc)
+            matches.write_current(matches.current_rounds(db), Path(a.out) / "matches")
             return matches.build_pages(db)
         except Exception as exc:
             logging.warning("match pages skipped: %s", exc)

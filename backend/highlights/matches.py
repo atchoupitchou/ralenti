@@ -185,6 +185,67 @@ def build_pages(db: sqlite3.Connection, now: int | None = None) -> dict[str, lis
     return pages
 
 
+PLAYING = ("SCHEDULED", "TIMED", "IN_PLAY", "PAUSED")
+
+
+def current_rounds(db: sqlite3.Connection, now: int | None = None) -> dict[str, list[dict]]:
+    """league -> every game of the round being played, or of the next one when the last is over.
+
+    The league pages show it whole: games played with their page or "résumé bientôt", the others
+    with their date. Rounds by number only (league stages); a postponed game is no round of its own."""
+    now = now or int(time.time())
+    ensure_schema(db)
+    out: dict[str, list[dict]] = {}
+    for league in COMPETITIONS:
+        stages = "AND COALESCE(stage, 'REGULAR_SEASON') IN ('REGULAR_SEASON', 'LEAGUE_STAGE')"
+        # The round most played in the last ten days (a game put off to a later date keeps its old
+        # round: one such game tonight is not the round of the week), while it has games to come;
+        # else the one after. After a break, the round of the next game.
+        last = db.execute(f"SELECT matchday, stage FROM fd_matches WHERE league=? AND matchday IS NOT NULL "
+                          f"AND status IN ('FINISHED', 'IN_PLAY', 'PAUSED') AND kickoff >= ? {stages} "
+                          "GROUP BY matchday ORDER BY COUNT(*) DESC, matchday DESC LIMIT 1",
+                          (league, now - 10 * 86400)).fetchone() or db.execute(
+            f"SELECT matchday, stage FROM fd_matches WHERE league=? AND matchday IS NOT NULL AND status IN "
+            f"({','.join('?' * len(PLAYING))}) AND kickoff >= ? {stages} ORDER BY kickoff LIMIT 1",
+            (league, *PLAYING, now)).fetchone()
+        if not last:
+            continue
+        left = db.execute(f"SELECT COUNT(*) FROM fd_matches WHERE league=? AND matchday=? AND status IN "
+                          f"({','.join('?' * len(PLAYING))}) {stages}", (league, last["matchday"], *PLAYING)).fetchone()[0]
+        md = last["matchday"] if left else last["matchday"] + 1
+        nxt = db.execute(f"SELECT matchday, stage FROM fd_matches WHERE league=? AND matchday=? {stages} LIMIT 1",
+                         (league, md)).fetchone()
+        if not nxt:
+            continue
+        rows = db.execute("SELECT * FROM fd_matches WHERE league=? AND matchday=? AND COALESCE(stage, '')=COALESCE(?, '') "
+                          "ORDER BY kickoff, home_name", (league, nxt["matchday"], nxt["stage"])).fetchall()
+
+        def team(key: str | None, fd_name: str) -> dict:
+            name = team_name(league, key) if key else fd_name
+            return {"key": key or "", "name": name, "slug": slugify(name)}
+
+        games = []
+        for g in rows:
+            day = datetime.fromtimestamp(g["kickoff"], timezone.utc)
+            home, away = team(g["home_key"], g["home_name"]), team(g["away_key"], g["away_name"])
+            games.append({
+                "slug": f"{day:%Y-%m-%d}-{home['slug']}-{away['slug']}",
+                "date": f"{day:%Y-%m-%dT%H:%M:%SZ}", "status": g["status"], "matchday": g["matchday"],
+                "round": fd_round(g["stage"], g["matchday"]), "home": home, "away": away,
+                "score": {"home": g["score_home"], "away": g["score_away"]} if g["status"] == "FINISHED" else None,
+            })
+        out[league] = games
+    return out
+
+
+def write_current(current: dict[str, list[dict]], out: str | Path) -> None:
+    """out/<league>/current.json: the round being played (see current_rounds)."""
+    for league, games in current.items():
+        d = Path(out) / league
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "current.json").write_text(json.dumps(games, ensure_ascii=False, indent=1))
+
+
 def write_pages(pages: dict[str, list[dict]], out: str | Path) -> int:
     """out/<league>/<slug>.json + out/<league>/index.json. Returns the pages written."""
     out = Path(out)
@@ -193,6 +254,8 @@ def write_pages(pages: dict[str, list[dict]], out: str | Path) -> int:
         d = out / league
         d.mkdir(parents=True, exist_ok=True)
         for old in d.glob("*.json"):  # a game whose videos all vanished loses its page
+            if old.name == "current.json":
+                continue
             old.unlink()
         for p in items:
             (d / f"{p['slug']}.json").write_text(json.dumps(p, ensure_ascii=False, indent=1))

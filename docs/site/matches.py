@@ -7,7 +7,9 @@ For each league folder in --data (one JSON file per match, plus index.json, newe
 competitions /match/index.html and sitemap-matches.xml, and adds that sitemap to robots.txt. A match
 is published only when it is finished, its score comes from football-data.org, it has at least two
 versions (one is enough when it completes a round), and no video title gives another score; a league
-page lists only whole rounds, one after the other (see whole_rounds);
+page lists only whole rounds, one after the other (see whole_rounds), under the round being played,
+whole too, from current.json: its games to come say when, those played without a page say
+"résumé bientôt";
 --preview lifts the first two rules to try the layout on data without scores. The pages are written
 at each publication, never committed.
 """
@@ -227,6 +229,9 @@ td.no { color: var(--muted); white-space: nowrap; }
 ul.games { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
 ul.games a { display: flex; justify-content: space-between; gap: 1rem; background: var(--panel); border-radius: 12px; padding: .8rem 1rem; color: #fff; text-decoration: none; }
 ul.games a span { color: var(--muted); white-space: nowrap; }
+ul.games .soon { display: flex; justify-content: space-between; gap: 1rem; border: 1px solid var(--panel); border-radius: 12px; padding: .8rem 1rem; color: var(--muted); }
+ul.games .soon b { font-weight: 600; color: #fff; }
+@media (max-width: 40rem) { ul.games .soon { flex-direction: column; gap: .15rem; } }
 @media (max-width: 40rem) { ul.games a { flex-direction: column; gap: .15rem; } ul.games a span { white-space: normal; font-size: .9rem; } }
 .rounds h2 { font-size: 1.5rem; margin: 1.8rem 0 .7rem; }
 .clubs { margin: 1.2rem 0 .4rem; background: var(--panel); border-radius: 12px; padding: .7rem 1rem; }
@@ -479,17 +484,51 @@ def whole_rounds(games: list[dict]) -> dict[str, list[dict]]:
     return out
 
 
-def league_page(league: str, games: list[dict]) -> str:
+def current_label(current: list[dict]) -> str:
+    """"Journée 14 · à venir" before its first game, "Journée 14 · en cours" after."""
+    started = any(c["status"] not in ("SCHEDULED", "TIMED") for c in current)
+    return f'{round_label(current[0])} · {"en cours" if started else "à venir"}'
+
+
+SOON = {"FINISHED": "résumé bientôt", "IN_PLAY": "en cours", "PAUSED": "en cours", "POSTPONED": "reporté",
+        "SUSPENDED": "interrompu", "CANCELLED": "annulé"}
+
+
+def current_section(league: str, current: list[dict], games: list[dict]) -> str:
+    """The round being played, whole: games with a page link to it; the others say when, or why not yet."""
+    if not current:
+        return ""
+    pages = {g["slug"]: g for g in games}
+    rows = []
+    for c in current:
+        g = pages.get(c["slug"])
+        if g:
+            rows.append(f'<li data-t="{e(g["home"]["key"])} {e(g["away"]["key"])}"><a href="/match/{league}/{g["slug"]}/">'
+                        f'{e(g["home"]["name"])} – {e(g["away"]["name"])}'
+                        + (f' ({g["score"]["home"]}-{g["score"]["away"]})' if g.get("score") else "")
+                        + f'<span>{kickoff(g["date"])} · {len(g["videos"])} versions</span></a></li>')
+        else:
+            state = SOON.get(c["status"], "à venir")
+            score = f' ({c["score"]["home"]}-{c["score"]["away"]})' if c.get("score") else ""
+            rows.append(f'<li data-t="{e(c["home"]["key"])} {e(c["away"]["key"])}"><div class="soon">'
+                        f'<b>{e(c["home"]["name"])} – {e(c["away"]["name"])}{score}</b>'
+                        f'<span>{kickoff(c["date"])} · {state}</span></div></li>')
+    return f'<section><h2>{e(current_label(current))}</h2><ul class="games">{"".join(rows)}</ul></section>'
+
+
+def league_page(league: str, games: list[dict], current: list[dict] | None = None) -> str:
     lname, the = league_names(league)
     url = f"{SITE}/match/{league}/"
     rounds = whole_rounds(games)
+    now_label = round_label(current[0]) if current else None
+    rounds.pop(now_label, None)  # shown whole, with what is still to come, in the section on top
 
     def item(g: dict) -> str:
         return (f'<li data-t="{e(g["home"]["key"])} {e(g["away"]["key"])}"><a href="/match/{league}/{g["slug"]}/">'
                 f'{e(g["home"]["name"])} – {e(g["away"]["name"])}'
                 + (f' ({g["score"]["home"]}-{g["score"]["away"]})' if g.get("score") else "")
                 + f'<span>{kickoff(g["date"])} · {len(g["videos"])} versions</span></a></li>')
-    sections = "".join(f'<section><h2>{e(label)}</h2><ul class="games">{"".join(item(g) for g in gs)}</ul></section>'
+    sections = current_section(league, current or [], games) + "".join(f'<section><h2>{e(label)}</h2><ul class="games">{"".join(item(g) for g in gs)}</ul></section>'
                        for label, gs in rounds.items())
     clubs = sorted({(t["key"], t["name"]) for g in games for t in (g["home"], g["away"])}, key=lambda c: c[1])
     picker = (f'<details class="clubs" data-league="{e(league)}" hidden><summary>Équipes : <b>toutes</b></summary>'
@@ -518,9 +557,9 @@ def index_page(leagues: list[tuple[str, dict[str, list[dict]]]]) -> str:
     """ralenti.app/match/: each competition, its last round listed and how many games."""
     def item(league: str, rounds: dict[str, list[dict]]) -> str:
         lname, _ = league_names(league)
-        n = sum(len(gs) for gs in rounds.values())
+        n = sum(1 for gs in rounds.values() for g in gs if g.get("videos"))  # games with a page
         last = next(iter(rounds))
-        return (f'<li><a href="/match/{league}/">{e(lname)}<span>{n} matchs · dernière : {e(last)}</span></a></li>')
+        return (f'<li><a href="/match/{league}/">{e(lname)}<span>{n} matchs · {e(last)}</span></a></li>')
     body = f"""<nav class="crumbs"><a href="/">Ralenti</a> › Matchs</nav>
 <h1>Les résumés, match par match</h1>
 <p class="sub">Chaque compétition, chaque journée, toutes les versions vidéo de chaque match, et celles qui passent en France.</p>
@@ -542,7 +581,8 @@ def build(data: Path, out: Path, preview: bool, min_channels: int = 1) -> int:
     shown: list[tuple[str, dict]] = []
     for folder in sorted(p for p in data.iterdir() if p.is_dir()):
         league = folder.name
-        index = json.loads((folder / "index.json").read_text(encoding="utf-8"))
+        index_file = folder / "index.json"
+        index = json.loads(index_file.read_text(encoding="utf-8")) if index_file.exists() else []
         games, thin = [], []
         for g in index:
             m = json.loads((folder / f"{g['slug']}.json").read_text(encoding="utf-8"))
@@ -563,7 +603,9 @@ def build(data: Path, out: Path, preview: bool, min_channels: int = 1) -> int:
                     print(f"  {league}/{g['slug']}: mis de côté (une seule version)", file=sys.stderr)
             games.sort(key=lambda gm: gm[1]["date"], reverse=True)
         listed = [g for g, _ in games]
-        has_page = bool(listed and whole_rounds([m for _, m in games]))
+        cur_file = folder / "current.json"
+        current = json.loads(cur_file.read_text(encoding="utf-8")) if cur_file.exists() else []
+        has_page = bool((listed and whole_rounds([m for _, m in games])) or current)
         for i, (g, m) in enumerate(games):
             here = round_label(m)
             near = sorted((o for _, o in games if o is not m and round_label(o) == here), key=lambda o: o["date"])
@@ -575,10 +617,11 @@ def build(data: Path, out: Path, preview: bool, min_channels: int = 1) -> int:
         # A league page only once it has a whole round to show (see whole_rounds).
         if has_page:
             (out / "match" / league).mkdir(parents=True, exist_ok=True)
-            (out / "match" / league / "index.html").write_text(league_page(league, [m for _, m in games]),
+            (out / "match" / league / "index.html").write_text(league_page(league, [m for _, m in games], current),
                                                                 encoding="utf-8")
-            urls.insert(0, (f"{SITE}/match/{league}/", max((m.get("checked") or 0) for _, m in games) or None))
-            shown.append((league, whole_rounds([m for _, m in games])))
+            urls.insert(0, (f"{SITE}/match/{league}/", max(((m.get("checked") or 0) for _, m in games), default=0) or None))
+            shown.append((league, ({current_label(current): current} if current else {})
+                           | whole_rounds([m for _, m in games])))
     if shown:
         order = list(LEAGUES)
         shown.sort(key=lambda x: order.index(x[0]) if x[0] in order else len(order))
