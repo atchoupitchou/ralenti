@@ -2,6 +2,24 @@
  "_comment": "Ralenti's changelog: one entry per public version (x.y), newest first; its fixes (x.y.z) are listed in releases and told in its notes. The first paragraph is what the update screen shows. The feed workflow publishes it as ralenti.app/changelog.json and takes version.json's notes from it.",
  "versions": [
   {
+   "version": "0.14",
+   "releases": [
+    "0.14.0"
+   ],
+   "date": "2026-12-10",
+   "notes": {
+    "fr": "Le championnat du Japon, la J1 League : chaque match en résumé d'une dizaine de minutes, commenté en anglais et visible partout.\n- Il entre dans Scout et Tout, et vient d'office au Japon.",
+    "en": "Japan's league, the J1 League: every game in highlights of about ten minutes, commentary in English, watchable everywhere.\n- It joins Scout and Everything, and comes first in Japan.",
+    "de": "Japans Liga, die J1 League: jedes Spiel als Zusammenfassung von etwa zehn Minuten, englischer Kommentar, überall zu sehen.\n- Sie kommt zu Scout und Alles und ist in Japan von selbst dabei.",
+    "es": "La liga de Japón, la J1 League: cada partido en un resumen de unos diez minutos, narrado en inglés y visible en todas partes.\n- Entra en Ojeador y Todo, y viene de serie en Japón.",
+    "it": "Il campionato giapponese, la J1 League: ogni partita in highlights di una decina di minuti, telecronaca in inglese, visibili ovunque.\n- Entra in Scout e Tutto, e in Giappone c'è già di suo.",
+    "pt": "O campeonato do Japão, a J1 League: cada jogo num resumo de uns dez minutos, comentado em inglês e visível em todo o lado.\n- Entra no Olheiro e no Tudo, e vem logo incluído no Japão.",
+    "pt-BR": "O campeonato do Japão, a J1 League: cada jogo em um resumo de uns dez minutos, narrado em inglês e visível em qualquer lugar.\n- Entra no Olheiro e no Tudo, e já vem incluído no Japão.",
+    "th": "ลีกญี่ปุ่น J1 League: ทุกนัดมีไฮไลท์ราวสิบนาที พากย์ภาษาอังกฤษ ดูได้ทุกที่\n- เพิ่มเข้าในแมวมองและทั้งหมด และมีให้เองเมื่ออยู่ในญี่ปุ่น",
+    "vi": "Giải vô địch Nhật Bản, J1 League: mỗi trận có tóm tắt khoảng mười phút, bình luận tiếng Anh, xem được ở mọi nơi.\n- Giải được thêm vào Tuyển trạch và Tất cả, và có sẵn khi ở Nhật Bản."
+   }
+  },
+  {
    "version": "0.13",
    "releases": [
     "0.13.0"
