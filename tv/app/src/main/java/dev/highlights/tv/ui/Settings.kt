@@ -795,7 +795,7 @@ private fun LazyListScope.aboutTab(state: UiState, update: ((Prefs) -> Prefs) ->
     val p = state.prefs
     item {
         val u = state.update
-        Section(stringResource(R.string.version), stringResource(R.string.version_h, BuildConfig.VERSION_NAME)) {
+        Section(stringResource(R.string.version), stringResource(R.string.version_h, versionLabel(state))) {
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 // One button that changes, so it keeps the focus when an update is found.
                 Button(onClick = if (u != null) onOpenUpdate else onCheckUpdate, colors = buttonColors(primary = u != null),
@@ -805,7 +805,8 @@ private fun LazyListScope.aboutTab(state: UiState, update: ((Prefs) -> Prefs) ->
                 }
                 // The version number leads to what changed.
                 Button(onClick = onNews, colors = buttonColors()) {
-                    Text(stringResource(R.string.news_open, versionLabel(state)))
+                    // The number is on the line above: the button only says where it goes.
+                    Text(stringResource(R.string.tab_news))
                 }
                 when (state.updating) {
                     UpdatePhase.Checking -> Text(stringResource(R.string.update_checking), color = Muted, fontSize = 14.sp)
