@@ -30,7 +30,10 @@
     pt: ["Sem ligação à Internet", "O Ralenti precisa de Internet para mostrar os resumos. Verifica a rede da TV e tenta outra vez.", "Tentar outra vez"],
     "pt-BR": ["Sem conexão com a Internet", "O Ralenti precisa de Internet para mostrar os resumos. Verifique a rede da TV e tente de novo.", "Tentar de novo"],
     th: ["ไม่มีการเชื่อมต่ออินเทอร์เน็ต", "Ralenti ต้องใช้อินเทอร์เน็ตเพื่อแสดงไฮไลต์ ตรวจสอบเครือข่ายของทีวีแล้วลองอีกครั้ง", "ลองอีกครั้ง"],
-    vi: ["Không có kết nối Internet", "Ralenti cần Internet để hiển thị video tóm tắt. Hãy kiểm tra mạng của TV rồi thử lại.", "Thử lại"]
+    vi: ["Không có kết nối Internet", "Ralenti cần Internet để hiển thị video tóm tắt. Hãy kiểm tra mạng của TV rồi thử lại.", "Thử lại"],
+    nl: ["Geen internetverbinding", "Ralenti heeft internet nodig om de samenvattingen te tonen. Controleer het netwerk van de tv en probeer het opnieuw.", "Opnieuw proberen"],
+    tr: ["İnternet bağlantısı yok", "Ralenti’nin özetleri göstermesi için internet gerekir. Televizyonun ağını kontrol et, sonra tekrar dene.", "Tekrar dene"],
+    el: ["Δεν υπάρχει σύνδεση στο Internet", "Το Ralenti χρειάζεται Internet για να δείξει τα στιγμιότυπα. Έλεγξε το δίκτυο της τηλεόρασης και δοκίμασε ξανά.", "Δοκίμασε ξανά"]
   };
   var lang = String(navigator.language || "en");
   var text = TEXTS[/^pt-BR$/i.test(lang) ? "pt-BR" : lang.split("-")[0].toLowerCase()] || TEXTS.en;

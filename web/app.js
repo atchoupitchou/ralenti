@@ -365,7 +365,8 @@
     // Thai and Vietnamese have short forms browsers don't give: อา. จ. … and CN T2 … T7.
     if (UI === "th") wd = ["อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส."][d.getDay()];
     else if (UI === "vi") wd = d.getDay() ? "T" + (d.getDay() + 1) : "CN";
-    else try { wd = d.toLocaleDateString(KICK_US ? "en-US" : UI, { weekday: "short" }).replace(/\.$/, "").toUpperCase(); } catch (e) { /* old browser */ }
+    else try { wd = d.toLocaleDateString(KICK_US ? "en-US" : UI, { weekday: "short" }).replace(/\.$/, "").toUpperCase();
+      if (UI === "el") wd = wd.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch (e) { /* old browser */ }
     var s = (wd ? wd + " " : "") + (UI === "de" ? day + "." + mon + "." : KICK_US ? mon + "/" + day : day + "/" + mon);
     if (m.kickoff) {
       var h = d.getHours(), mm = ("0" + d.getMinutes()).slice(-2);

@@ -23,7 +23,9 @@ SRC = ROOT / "web"
 TEST = "--test" in sys.argv[1:]
 OUT = ROOT / "docs" / "install" / ("tv-test" if TEST else "tv")
 RES = ROOT / "tv" / "app" / "src" / "main" / "res"
-LANGS = ["en", "fr", "de", "es", "it", "pt", "pt-BR", "th", "vi"]
+# A language joins once the Android app has its texts (values-xx/strings.xml): the web takes most of them.
+LANGS = [l for l in ["en", "fr", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "th", "vi"]
+         if (RES / ("values" if l == "en" else "values-" + l.replace("-", "-r")) / "strings.xml").exists()]
 
 # The Android texts the web uses.
 KEYS = """
@@ -90,7 +92,7 @@ def build() -> None:
             s = {k: french_spaces(v) for k, v in s.items()}
         table[lang] = s
     keys = set(web_only["en"])
-    for lang in LANGS:
+    for lang in web_only:
         if set(web_only[lang]) != keys:
             raise SystemExit(f"strings.web.json: {lang} differs from en: {set(web_only[lang]) ^ keys}")
 
