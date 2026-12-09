@@ -69,6 +69,14 @@ def strings(lang: str) -> dict:
     return found
 
 
+def french_spaces(v):
+    """A no-break space before ; : ! ? » and after « (French), so a line never starts with one."""
+    if isinstance(v, dict):
+        return {k: french_spaces(x) for k, x in v.items()}
+    v = re.sub(r" ([;:!?»])", "\u00a0\\1", v)
+    return v.replace("« ", "«\u00a0")
+
+
 def build() -> None:
     web_only = json.loads((SRC / "strings.web.json").read_text(encoding="utf-8"))
     table = {}
@@ -78,6 +86,8 @@ def build() -> None:
         if missing and lang == "en":
             raise SystemExit(f"strings.xml lacks {missing}")
         s.update(web_only[lang])
+        if lang == "fr":
+            s = {k: french_spaces(v) for k, v in s.items()}
         table[lang] = s
     keys = set(web_only["en"])
     for lang in LANGS:
