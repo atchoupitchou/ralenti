@@ -101,7 +101,7 @@ CUPS = {
     "ucl": ["champions league", "uefa champions league", "ucl", "ligue des champions", "ldc",
             "liga de campeones", "liga dos campeoes", "champions league uefa", "konigsklasse",
             "sampiyonlar ligi", "uefachampionsleague", "championsleague", "cup c1",
-            "แชมเปี้ยนส์ ลีก", "ยูฟ่า แชมเปี้ยนส์ ลีก", "ยูฟา แชมเปียนส์ลีก"],
+            "แชมเปี้ยนส์ ลีก", "ยูฟ่า แชมเปี้ยนส์ ลีก", "ยูฟา แชมเปียนส์ลีก", "liga mistru"],
     "uel": ["europa league", "uefa europa league", "ligue europa", "liga europa", "uel",
             "avrupa ligi", "europaleague", "cup c2", "ยูโรปา ลีก", "ยูฟ่า ยูโรปา ลีก"],
     "uecl": ["conference league", "europa conference league", "uefa conference league", "uecl",
@@ -196,6 +196,15 @@ _CUP_REJECT_RE = _phrase_re([r for r in _REJECTS if r not in set(_CUP_TERMS)] + 
 _TITLE_REJECT_RE = _phrase_re(["copa do brasil", "libertadores", "sul americana", "carioca",
                                "paulistao", "copa do mundo", "eliminatorias"])
 
+# Clubs kept for one competition (Source.only): what they post around a game that is not the game.
+_CLUB_REJECT_RE = _phrase_re([
+    "inside", "behind the scenes", "player cam", "warming up", "warm up", "european tour", "ucl stories",
+    "stories", "ohlasy", "vlog", "rdp", "post partido", "previa", "intervista", "interviste", "no comment",
+    "anthem", "making of", "match preview", "dans les memoires", "tiskova konference", "pred odletem",
+    "aciklamalar", "basin toplantisi",
+])
+_CLUB_MIN, _CLUB_MAX = 60, 600  # their highlights last 1 to 2 minutes; longer is a vlog or a talk
+
 _HIGHLIGHT_RE = _phrase_re([
     "highlights", "highlight", "resume", "resumes video", "resumen", "sintesi", "zusammenfassung", "temps forts",
     "extended", "condensed", "full match", "full game", "partido completo", "match complet",
@@ -204,6 +213,7 @@ _HIGHLIGHT_RE = _phrase_re([
     "mac ozeti", "ozet", "genis ozet", "goller", "samenvatting", "doelpunten",
     "ملخص", "اهداف", "ملخص مباراه",
     "ไฮไลท์", "ไฮไลต์", "ไฮไลท์ฟุตบอล", "ไฮไลต์ฟุตบอล", "tom tat",
+    "match recap", "recap", "sestrih",
 ])
 
 # Checked on the description's first line, for official channels only (see classify).
@@ -353,7 +363,12 @@ def classify(title: str, source: Source, *, duration: int | None = None,
              audio_lang: str | None = None, published: datetime | None = None,
              description: str = "") -> Classified | None:
     norm = normalize(title)
-    if duration is not None and duration < MIN_DURATION:
+    if source.only:
+        if duration is not None and not _CLUB_MIN <= duration <= _CLUB_MAX:
+            return None
+        if _CLUB_REJECT_RE.search(norm):
+            return None
+    elif duration is not None and duration < MIN_DURATION:
         return None
     rugby = any(_LEAGUE_KW_RE[lg].search(norm) for lg in _RUGBY) or \
         (len(source.leagues) == 1 and source.leagues[0] in _RUGBY)
@@ -389,6 +404,8 @@ def classify(title: str, source: Source, *, duration: int | None = None,
     if not found:
         return None
     league, teams = found
+    if source.only and league not in source.only:
+        return None
     return Classified(league, teams, detect_format(norm, duration), detect_lang(norm, source, audio_lang))
 
 

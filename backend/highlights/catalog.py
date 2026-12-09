@@ -90,6 +90,9 @@ class Source:
     this_season_only: bool = False
     # Titles that only give the score ("CHIVAS 1-1 MONTERREY | ..."): a score counts as "highlights".
     score_titles: bool = False
+    # A club's channel kept for one competition only ("ucl"): everything else it posts is dropped,
+    # and so are its vlogs, warm-ups and interviews that name the competition (see classify).
+    only: tuple = field(default_factory=tuple)
 
 
 SOURCES = [
@@ -136,6 +139,25 @@ SOURCES = [
     Source("forest", "Nottingham Forest", "UCyAxjuAr8f_BFDGCO3Htbxw", "en", "GB", ("epl",)),
     Source("sunderland", "Sunderland AFC", "UCrw-7k6yJc0EMJdf-0BAkoQ", "en", "GB", ("epl",)),
     Source("spurs", "Tottenham Hotspur", "UCEg25rdRZXg32iwai6N6l0w", "en", "GB", ("epl",)),
+    # Champions League clubs, for their C1 highlights only: 1-2 minutes, open everywhere and
+    # playable in Ralenti, when CANAL+ (all the C1 rights in France) posts one or two games a round.
+    Source("bayern", "FC Bayern", "UCZkcxFIsqW5htimoUQKA0iA", "en", "DE", ("ucl",), this_season_only=True, only=("ucl",)),
+    Source("leipzig", "RB Leipzig", "UCkZwB4IGoNBvRmVT2gaO4XA", "en", "DE", ("ucl",), this_season_only=True, only=("ucl",)),
+    # PSG titles its highlights with the score only ("... I PSG 6-1 BRATISLAVA").
+    Source("psg", "PSG", "UCt9a_qP9CqHCNwilf-iULag", "fr", "FR", ("ucl",), this_season_only=True, score_titles=True,
+           only=("ucl",)),
+    Source("realmadrid", "Real Madrid", "UCWV3obpZVGgJ3j9FVhEjF2Q", "en", "ES", ("ucl",), this_season_only=True, only=("ucl",)),
+    Source("barca", "FC Barcelona", "UC14UlmYlSNiQCBe9Eookf_A", "en", "ES", ("ucl",), this_season_only=True, only=("ucl",)),
+    Source("atleti", "Atlético de Madrid", "UCuzKFwdh7z2GHcIOX_tXgxA", "en", "ES", ("ucl",), this_season_only=True, only=("ucl",)),
+    Source("astonvilla", "Aston Villa", "UCICNP0mvtr0prFwGUQIABfQ", "en", "GB", ("ucl",), this_season_only=True, only=("ucl",)),
+    Source("losc", "LOSC", "UCae9u1pNGzaklyZC8OKkeCQ", "fr", "FR", ("ucl",), this_season_only=True, only=("ucl",)),
+    Source("galatasaray", "Galatasaray", "UCQpeujIamj2ZOKXZnrxTRhA", "tr", "TR", ("ucl",), this_season_only=True, only=("ucl",)),
+    Source("fenerbahce", "Fenerbahçe", "UCgqlho3-8a6FmDqQm7Q6gJw", "tr", "TR", ("ucl",), this_season_only=True, only=("ucl",)),
+    Source("villarreal", "Villarreal CF", "UC0MLWyQ0L7uEZY8wbkDSTkw", "es", "ES", ("ucl",), this_season_only=True, only=("ucl",)),
+    Source("roma", "AS Roma", "UCLttSYJ6kPtlcurY96kXkQw", "it", "IT", ("ucl",), this_season_only=True, only=("ucl",)),
+    Source("slavia", "SK Slavia Praha", "UCPi3_GbTljPZ6b2Laiw-Z5g", "multi", "CZ", ("ucl",), this_season_only=True, only=("ucl",)),
+    Source("feyenoord", "Feyenoord", "UCg_DGzRRIQlXpHxCrMMiAIQ", "nl", "NL", ("ucl",), this_season_only=True, only=("ucl",)),
+    Source("brugge", "Club Brugge", "UCr4sbmZGQY9T4p4KcknxSNw", "en", "BE", ("ucl",), this_season_only=True, only=("ucl",)),
     # --- French ----------------------------------------------------------
     Source("beinfr", "beIN SPORTS France", "UCfj4kQ6_mYO5r4hzX5KloVw", "fr", "FR",
            ("bundesliga", "ligue1")),
@@ -253,6 +275,10 @@ SHORT_NAMES = {
     "forest": "Nottingham Forest",
     "sunderland": "Sunderland",
     "spurs": "Tottenham",
+    "bayern": "FC Bayern", "leipzig": "RB Leipzig", "psg": "PSG", "realmadrid": "Real Madrid",
+    "barca": "FC Barcelona", "atleti": "Atlético", "astonvilla": "Aston Villa", "losc": "LOSC",
+    "galatasaray": "Galatasaray", "fenerbahce": "Fenerbahçe", "villarreal": "Villarreal", "roma": "AS Roma",
+    "slavia": "Slavia Praha", "feyenoord": "Feyenoord", "brugge": "Club Brugge",
     "laliga": "LaLiga",
     "dazns": "DAZN ES",
     "espnfans": "ESPN LatAm",

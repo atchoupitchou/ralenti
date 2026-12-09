@@ -405,3 +405,40 @@ def test_americas_descriptions_ignored():
     r = classify("ARGENTINOS 1 - 2 INDEPENDIENTE | Resumen del partido | #TorneoMercadoLibre Clausura 2026", S["lpf"],
                  duration=600, published=when, description="¡El Rojo ganó en La Paternal y pasó a Cuartos de Final!")
     assert r and r.teams == ("ARG", "IND")
+
+
+# Champions League clubs, kept for their C1 highlights only (Source.only).
+@pytest.mark.parametrize("title,src,duration,teams", [
+    ("HIGHLIGHTS | Real Madrid 4-1 RB Leipzig | Champions League", "realmadrid", 71, ("laliga:RMA", "bundesliga:RBL")),
+    ("📺 ÖZET | Galatasaray 1-0 Aston Villa (Spikersiz Doğal Ambiyans) #GSvAVL #UCL", "galatasaray", 117,
+     ("superlig:GAL", "epl:AVL")),
+    ("#UCL HIGHLIGHTS | Slavia - Arsenal 1:2", "slavia", 119, ("europe:SLA", "epl:ARS")),
+    ("Defeat at the Allianz Arena | FC Bayern vs. Slavia Praha 3-5 | Champions League Match Recap", "bayern", 120,
+     ("bundesliga:FCB", "europe:SLA")),
+    ("RETOUR EN FORCE EN LIGUE DES CHAMPIONS I PSG 6-1 BRATISLAVA", "psg", 90, ("ligue1:PSG", "europe:SLO")),
+    ("Maç Özeti: Shakhtar Donetsk 0-1 Fenerbahçe | UEFA Şampiyonlar Ligi 5. hafta", "fenerbahce", 107,
+     ("europe:SHA", "superlig:FEN")),
+    ("Le résumé vidéo de LOSC - Real Betis en Champions League (2-3) 🎬🌟", "losc", 120, ("ligue1:LOSC", "laliga:BET")),
+    ("CLUB BRUGGE - LIVERPOOL | HIGHLIGHTS | CHAMPIONS LEAGUE 2026-2027", "brugge", 120, ("europe:CLB", "epl:LIV")),
+])
+def test_ucl_clubs(title, src, duration, teams):
+    r = c(title, src, duration=duration)
+    assert r and r.league == "ucl" and r.teams == teams
+
+
+@pytest.mark.parametrize("title,src,duration", [
+    ("HIGHLIGHTS | FC BARCELONA 6 vs 0 SERVETTE WOMEN | UEFA WOMEN'S CHAMPIONS LEAGUE🔵🔴", "barca", 190),
+    ("BENFICA 2-3 ROMA | Uefa Women's Champions League 2026-27", "roma", 117),
+    ("🔥MATCH PREVIEW: FC BARCELONA vs MANCHESTER CITY 🔥| UEFA CHAMPIONS LEAGUE 26/27", "barca", 499),
+    ("Inside our trip to Lille! 🎥 | Behind the Scenes vs OSC Lille | Champions League", "bayern", 719),
+    ("WARMING-UP 🔥 | Feyenoord - FC Porto | Champions League 26/27", "feyenoord", 475),
+    ("CLUB BRUGGE | EUROPEAN TOUR | CHAMPIONS LEAGUE: PSV - CLUB BRUGGE | 2026-2027", "brugge", 148),
+    ("#UCL OHLASY | David Jurásek po Villarrealu", "slavia", 93),
+    ("Robben, Lewandowski & Co. ON FIRE! 🤯 | FC Bayern vs. Arsenal FC | Champions League Highlights 2017", "bayern", 240),
+    ("Le LOSC tenu en échec par Bodø/Glimt en Champions League (0-0) malgré un domination globale 🤝", "losc", 129),
+    # their league games: not this source's competition
+    ("Olise the difference as Bayern return top | Bayern Munich 1-0 Paderborn | Bundesliga Highlights", "bayern", 120),
+    ("VILLARREAL-SABAH | IÑIGO PÉREZ POST-PARTIDO | CHAMPIONS", "villarreal", 761),
+])
+def test_ucl_clubs_rejects(title, src, duration):
+    assert c(title, src, duration=duration) is None

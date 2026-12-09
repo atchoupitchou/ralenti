@@ -516,7 +516,7 @@ EUROPE = {
     "ZAL": ("Žalgiris", ["zalgiris", "kauno zalgiris", "zalgiris vilnius"]),
     "RFS": ("RFS Riga", ["riga", "riga fc", "rfs"]),
     "ARA": ("Ararat-Armenia", ["ararat armenia"]),
-    "SLO": ("Slovan Bratislava", ["slovan bratislava", "slovan"]),
+    "SLO": ("Slovan Bratislava", ["slovan bratislava", "slovan", "bratislava"]),
     "DRI": ("Drita", ["drita"]),
     "SHK": ("Shkëndija", ["shkendija"]),
     "NOA": ("Noah", ["fc noah"]),
