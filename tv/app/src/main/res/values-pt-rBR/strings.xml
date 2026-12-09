@@ -254,4 +254,5 @@
     <string name="switch_to_local">Mudar para local: só o seu país</string>
     <string name="blocked_only">Visível só a partir de: %1$s</string>
     <string name="update_reopen">Depois de instalar, a TV volta ao app anterior: abra o Ralenti de novo.</string>
+    <string name="vpn_auto">Automático</string>
 </resources>

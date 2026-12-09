@@ -421,13 +421,14 @@ private fun TopBar(state: UiState, actions: Actions, fmt: String?, counts: Map<S
         // Local (only what plays in the country YouTube sees us in) or international (every
         // broadcaster): one press switches. Local is the light mode, for those without a VPN.
         val local = state.prefs.onlyHere
-        ModeSwitch(local, state.country, { actions.setLocal(!local) }, top)
         // International: where YouTube places us, and whether a VPN is on: the way to the VPN screen.
+        // Left of the switch, so the switch stays put under the focus when it appears.
         if (!local) {
             val vpnState = stringResource(if (state.vpnOn) R.string.vpn_state_on else R.string.vpn_state_off)
             TopButton(Icons.Default.Place, state.country?.let { "${flag(it)} $it · $vpnState" } ?: vpnState, actions.openVpnGuide, top,
                 compact = true, highlight = state.vpnOn)
         }
+        ModeSwitch(local, state.country, { actions.setLocal(!local) }, top)
         // Icons only, so the length tabs keep their room; the name shows while the button has focus.
         TopButton(Icons.Default.Star, stringResource(R.string.best_channels), actions.openSources, top, compact = true)
         TopButton(Icons.Default.Settings, stringResource(R.string.settings), actions.openSettings,
@@ -661,7 +662,8 @@ fun MatchCard(m: Match, v: Video, league: League?, state: UiState, showLeague: B
                         Icon(Icons.Default.Lock, null, tint = Color.White, modifier = Modifier.size(14.dp))
                     }
                 } else if (opensInYouTube(v, state)) {
-                    Pill(stringResource(R.string.opens_youtube), Modifier.align(Alignment.TopEnd).padding(6.dp),
+                    // Bottom left: the league badge sits top left, the length bottom right.
+                    Pill(stringResource(R.string.opens_youtube), Modifier.align(Alignment.BottomStart).padding(6.dp),
                         bg = Color(0xCC000000), size = 10)
                 }
                 if (v.dur != null) {

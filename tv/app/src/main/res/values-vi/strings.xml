@@ -248,4 +248,5 @@
     <string name="switch_to_local">Chuyển sang trong nước: chỉ nước bạn</string>
     <string name="blocked_only">Chỉ xem được từ: %1$s</string>
     <string name="update_reopen">Sau khi cài, TV quay về ứng dụng trước: hãy mở lại Ralenti.</string>
+    <string name="vpn_auto">Tự động</string>
 </resources>

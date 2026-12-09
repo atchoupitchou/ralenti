@@ -541,12 +541,14 @@ private enum class SettingsTab(val title: Int, val icon: ImageVector) {
  * Tabs on the left, the chosen tab's settings on the right. Focusing a tab shows it; Right goes
  * into it, Left comes back to the menu. Back leaves Settings.
  */
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: () -> Unit,
                    onCheckUpdate: () -> Unit = {}, onOpenUpdate: () -> Unit = {}) {
     var tab by rememberSaveable { mutableStateOf(SettingsTab.Leagues) }
     val tabFocus = remember { SettingsTab.entries.associateWith { FocusRequester() } }
     var inContent by remember { mutableStateOf(false) }
+    val aboutFirst = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { tabFocus.getValue(tab).requestFocus() } }
     // Back inside a tab goes up to the menu first.
     BackHandler(enabled = inContent) { runCatching { tabFocus.getValue(tab).requestFocus() } }
@@ -566,7 +568,9 @@ fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: (
             Text(stringResource(R.string.changes_apply), color = Muted, fontSize = 13.sp, modifier = Modifier.padding(start = 8.dp))
         }
         LazyColumn(
-            Modifier.weight(1f).fillMaxHeight().onFocusChanged { inContent = it.hasFocus },
+            Modifier.weight(1f).fillMaxHeight().onFocusChanged { inContent = it.hasFocus }
+                // About: Right from the menu lands on the first button, not the one level with the tab.
+                .focusProperties { enter = { if (tab == SettingsTab.About) aboutFirst else FocusRequester.Default } },
             contentPadding = PaddingValues(horizontal = 36.dp, vertical = 36.dp),
             verticalArrangement = Arrangement.spacedBy(28.dp),
         ) {
@@ -575,7 +579,7 @@ fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: (
                 SettingsTab.Highlights -> highlightsTab(state, update)
                 SettingsTab.Player -> playerTab(state, update)
                 SettingsTab.Vpn -> vpnTab(state, update)
-                SettingsTab.About -> aboutTab(state, update, onCheckUpdate, onOpenUpdate)
+                SettingsTab.About -> aboutTab(state, update, onCheckUpdate, onOpenUpdate, aboutFirst)
             }
         }
     }
@@ -708,7 +712,8 @@ private fun LazyListScope.vpnTab(state: UiState, update: ((Prefs) -> Prefs) -> U
     item {
         val ctx = LocalContext.current
         val vpnApps = remember { Launcher.vpnApps(ctx) }
-        val noneLabel = stringResource(R.string.none)
+        // No choice made: Ralenti opens the VPN app it finds, so say "automatic" when there is one.
+        val noneLabel = stringResource(if (vpnApps.isEmpty()) R.string.none else R.string.vpn_auto)
         Section(stringResource(R.string.vpn_app), stringResource(if (vpnApps.isEmpty()) R.string.no_vpn else R.string.vpn_h)) {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 items(listOf("" to noneLabel) + vpnApps.map { it.pkg to it.label }, key = { it.first }) { (pkg, label) ->
@@ -721,14 +726,15 @@ private fun LazyListScope.vpnTab(state: UiState, update: ((Prefs) -> Prefs) -> U
 }
 
 private fun LazyListScope.aboutTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit,
-                                   onCheckUpdate: () -> Unit, onOpenUpdate: () -> Unit) {
+                                   onCheckUpdate: () -> Unit, onOpenUpdate: () -> Unit, first: FocusRequester) {
     val p = state.prefs
     item {
         val u = state.update
         Section(stringResource(R.string.version), stringResource(R.string.version_h, BuildConfig.VERSION_NAME)) {
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 // One button that changes, so it keeps the focus when an update is found.
-                Button(onClick = if (u != null) onOpenUpdate else onCheckUpdate, colors = buttonColors(primary = u != null)) {
+                Button(onClick = if (u != null) onOpenUpdate else onCheckUpdate, colors = buttonColors(primary = u != null),
+                    modifier = Modifier.focusRequester(first)) {
                     Text(if (u != null) stringResource(R.string.update_title, u.version) else stringResource(R.string.update_check),
                         fontWeight = if (u != null) FontWeight.Bold else null)
                 }
