@@ -14,6 +14,9 @@
 <link rel="alternate" hreflang="it" href="https://ralenti.app/it/">
 <link rel="alternate" hreflang="pt" href="https://ralenti.app/pt/">
 <link rel="alternate" hreflang="pt-BR" href="https://ralenti.app/pt-br/">
+<link rel="alternate" hreflang="nl" href="https://ralenti.app/nl/">
+<link rel="alternate" hreflang="tr" href="https://ralenti.app/tr/">
+<link rel="alternate" hreflang="el" href="https://ralenti.app/el/">
 <link rel="alternate" hreflang="th" href="https://ralenti.app/th/">
 <link rel="alternate" hreflang="vi" href="https://ralenti.app/vi/">
 <link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/">
@@ -53,6 +56,9 @@
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   body { margin: 0; color: #fff; font: 400 var(--text)/1.6 Barlow, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   /* Barlow and Big Shoulders have no Thai: the system's Thai font, and room for the marks above the line. */
+  /* Big Shoulders and Barlow have no Greek letters: system faces, narrow ones for the titles. */
+  html:lang(el) body { font-family: system-ui, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif; }
+  html:lang(el) :is(h1, h2, h3) { font-family: "Roboto Condensed", "Arial Narrow", "Noto Sans", Impact, sans-serif; font-stretch: condensed; }
   html:lang(th) body { font-family: Barlow, "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", Tahoma, sans-serif; }
   html:lang(th) :is(h1, h2, h3) { font-family: "Big Shoulders", "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", sans-serif; line-height: 1.35; }
   img { max-width: 100%; height: auto; display: block; }
@@ -78,7 +84,9 @@
   .brand { display: flex; align-items: center; gap: .7rem; color: #fff; text-decoration: none; }
   .brand img { height: clamp(1.8rem, 1.4rem + 1.2vw, 2.4rem); width: auto; }
   .brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); text-transform: uppercase; line-height: 1; }
-  nav.langs { display: flex; gap: .15rem; }
+  /* Twelve languages no longer fit on one line of a phone: they wrap, a little tighter. */
+  nav.langs { display: flex; flex-wrap: wrap; gap: .15rem; }
+  @media (max-width: 34rem) { nav.langs a { min-width: 2.1rem; padding: .3rem .4rem; } }
   nav.langs a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: .9rem; padding: .35rem .55rem; border-radius: 999px; min-width: 2.4rem; text-align: center; }
   nav.langs a[aria-current] { color: var(--on-accent); background: var(--accent); }
 
@@ -201,7 +209,7 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./"><img src="../assets/logo.svg" alt="" width="96" height="32"><span>Ralenti</span></a>
-    <nav class="langs" aria-label="Idioma"><a href="../" hreflang="fr" lang="fr">FR</a><a href="../en/" hreflang="en" lang="en">EN</a><a href="../de/" hreflang="de" lang="de">DE</a><a href="../es/" hreflang="es" lang="es" aria-current="page">ES</a><a href="../it/" hreflang="it" lang="it">IT</a><a href="../pt/" hreflang="pt" lang="pt">PT</a><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">BR</a><a href="../th/" hreflang="th" lang="th">TH</a><a href="../vi/" hreflang="vi" lang="vi">VI</a></nav>
+    <nav class="langs" aria-label="Idioma"><a href="../" hreflang="fr" lang="fr">FR</a><a href="../en/" hreflang="en" lang="en">EN</a><a href="../de/" hreflang="de" lang="de">DE</a><a href="../es/" hreflang="es" lang="es" aria-current="page">ES</a><a href="../it/" hreflang="it" lang="it">IT</a><a href="../pt/" hreflang="pt" lang="pt">PT</a><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">BR</a><a href="../nl/" hreflang="nl" lang="nl">NL</a><a href="../tr/" hreflang="tr" lang="tr">TR</a><a href="../el/" hreflang="el" lang="el">EL</a><a href="../th/" hreflang="th" lang="th">TH</a><a href="../vi/" hreflang="vi" lang="vi">VI</a></nav>
   </div>
 </header>
 

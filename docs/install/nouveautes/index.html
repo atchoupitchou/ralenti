@@ -24,6 +24,8 @@
   article p { margin: 8px 0 4px; }
   ul { margin: 6px 0 0; padding-left: 1.2em; }
   a { color: #C6F432; }
+  html:lang(el) body, html:lang(el) .when { font-family: system-ui, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif; }
+  html:lang(el) :is(h1, article h2) { font-family: "Roboto Condensed", "Arial Narrow", "Noto Sans", Impact, sans-serif; font-stretch: condensed; }
 </style>
 </head>
 <body>
@@ -35,7 +37,7 @@
 </div>
 <script>
 (function () {
-  var T = {"fr": ["Nouveautés", "Ce qui a changé dans Ralenti, version par version.", "Le journal n’a pas pu être chargé."], "en": ["What’s new", "What changed in Ralenti, version by version.", "The changelog couldn’t be loaded."], "de": ["Neuigkeiten", "Was sich in Ralenti geändert hat, Version für Version.", "Die Neuigkeiten konnten nicht geladen werden."], "es": ["Novedades", "Lo que ha cambiado en Ralenti, versión a versión.", "No se pudieron cargar las novedades."], "it": ["Novità", "Cosa è cambiato in Ralenti, versione per versione.", "Impossibile caricare le novità."], "pt": ["Novidades", "O que mudou no Ralenti, versão a versão.", "Não foi possível carregar as novidades."], "pt-BR": ["Novidades", "O que mudou no Ralenti, versão por versão.", "Não foi possível carregar as novidades."], "th": ["มีอะไรใหม่", "สิ่งที่เปลี่ยนไปใน Ralenti ในแต่ละเวอร์ชัน", "โหลดรายการอัปเดตไม่ได้"], "vi": ["Có gì mới", "Những thay đổi của Ralenti qua từng phiên bản.", "Không tải được danh sách thay đổi."]};
+  var T = {"fr": ["Nouveautés", "Ce qui a changé dans Ralenti, version par version.", "Le journal n’a pas pu être chargé."], "en": ["What’s new", "What changed in Ralenti, version by version.", "The changelog couldn’t be loaded."], "de": ["Neuigkeiten", "Was sich in Ralenti geändert hat, Version für Version.", "Die Neuigkeiten konnten nicht geladen werden."], "es": ["Novedades", "Lo que ha cambiado en Ralenti, versión a versión.", "No se pudieron cargar las novedades."], "it": ["Novità", "Cosa è cambiato in Ralenti, versione per versione.", "Impossibile caricare le novità."], "pt": ["Novidades", "O que mudou no Ralenti, versão a versão.", "Não foi possível carregar as novidades."], "pt-BR": ["Novidades", "O que mudou no Ralenti, versão por versão.", "Não foi possível carregar as novidades."], "nl": ["Wat is er nieuw", "Wat er in Ralenti veranderd is, versie per versie.", "Het overzicht kon niet worden geladen."], "tr": ["Yenilikler", "Ralenti’de neyin değiştiği, sürüm sürüm.", "Yenilikler yüklenemedi."], "el": ["Τι νέο υπάρχει", "Τι άλλαξε στο Ralenti, έκδοση προς έκδοση.", "Δεν ήταν δυνατή η φόρτωση των νέων."], "th": ["มีอะไรใหม่", "สิ่งที่เปลี่ยนไปใน Ralenti ในแต่ละเวอร์ชัน", "โหลดรายการอัปเดตไม่ได้"], "vi": ["Có gì mới", "Những thay đổi của Ralenti qua từng phiên bản.", "Không tải được danh sách thay đổi."]};
   var langs = [];
   try { var picked = localStorage.getItem("lang"); if (picked) langs.push(picked); } catch (e) {}
   langs = langs.concat(navigator.languages || [navigator.language || "fr"]);
