@@ -2,7 +2,7 @@
 
 - **Proposée le :** 2026-12-09, par l'utilisateur
 - **Type :** acquisition (revenus)
-- **Statut :** à l'étude
+- **Statut :** acceptée (pages en cours)
 
 ## L'idée
 Proton a refusé la candidature de Ralenti à son programme partenaire. L'utilisateur veut :
@@ -154,4 +154,14 @@ ci-dessus. Ces pages servent aussi pour toutes les autres demandes d'affiliation
 Samsung.
 
 ## Décision
-En attente de l'utilisateur.
+2026-12-10 : l'utilisateur lance la page VPN et les pages légales (« oui, lance les pages VPN et les
+pages légales »). Périmètre a écrit les textes dans `perimetre/textes/` :
+- `vpn.md` : la page VPN ;
+- `pays.md` : les pages par pays ;
+- `legal.md` : mentions légales, confidentialité, à propos.
+
+Web les construit, android publie. Restent à l'utilisateur :
+- l'identité de l'éditeur dans les mentions légales ;
+- la phrase « qui le fait » ;
+- le formulaire envoyé à Proton ;
+- l'envoi du recours.
