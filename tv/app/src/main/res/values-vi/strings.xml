@@ -251,4 +251,19 @@
     <string name="onb_vpn_no_h">Chỉ những gì xem được nơi bạn ở</string>
     <string name="onb_vpn_yes">Có: quốc tế</string>
     <string name="onb_vpn_yes_h">Mọi đài: VPN của bạn chọn quốc gia</string>
+    <string name="mode_t">Trong nước hay quốc tế?</string>
+    <string name="mode_local_h">Các video highlight mà YouTube hiển thị ở nước bạn.</string>
+    <string name="mode_intl_h">Video highlight của mọi quốc gia; bạn cần VPN cho những video bị chặn ở chỗ bạn.</string>
+    <string name="ready_t">Đã sẵn sàng</string>
+    <string name="ready_h">Giải đấu, độ dài và ngôn ngữ được chọn theo quốc gia của bạn. Bạn có thể đổi tất cả trong Cài đặt.</string>
+    <string name="go_watch">Xem highlight</string>
+    <string name="go_customize">Tùy chỉnh trước</string>
+    <string name="reset_confirm_t">Xóa tất cả?</string>
+    <string name="reset_confirm_h">Giải đấu, câu lạc bộ và cài đặt của bạn trở về mặc định, và các câu hỏi lần đầu sẽ hiện lại.</string>
+    <string name="cancel">Hủy</string>
+    <string name="opens_youtube">Mở trong YouTube</string>
+    <string name="switch_to_intl">Chuyển sang quốc tế: mọi quốc gia</string>
+    <string name="switch_to_local">Chuyển sang trong nước: chỉ nước bạn</string>
+    <string name="blocked_only">Chỉ xem được từ: %1$s</string>
+    <string name="update_reopen">Sau khi cài, TV quay về ứng dụng trước: hãy mở lại Ralenti.</string>
 </resources>

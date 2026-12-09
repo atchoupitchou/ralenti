@@ -259,4 +259,19 @@
     <string name="onb_vpn_no_h">Solo gli highlights visibili dove sei</string>
     <string name="onb_vpn_yes">Sì: internazionale</string>
     <string name="onb_vpn_yes_h">Tutte le emittenti: la tua VPN sceglie il paese</string>
+    <string name="mode_t">Locale o internazionale?</string>
+    <string name="mode_local_h">Gli highlights che YouTube mostra nel tuo paese.</string>
+    <string name="mode_intl_h">Highlights da tutti i paesi; ti serve una VPN per quelli bloccati da te.</string>
+    <string name="ready_t">Tutto pronto</string>
+    <string name="ready_h">Campionati, durata e lingua scelti in base al tuo paese. Puoi cambiare tutto nelle Impostazioni.</string>
+    <string name="go_watch">Guarda gli highlights</string>
+    <string name="go_customize">Prima personalizza</string>
+    <string name="reset_confirm_t">Cancellare tutto?</string>
+    <string name="reset_confirm_h">Campionati, squadre e impostazioni tornano a zero, e tornano le domande del primo avvio.</string>
+    <string name="cancel">Annulla</string>
+    <string name="opens_youtube">Si apre in YouTube</string>
+    <string name="switch_to_intl">Passa a internazionale: tutti i paesi</string>
+    <string name="switch_to_local">Passa a locale: solo il tuo paese</string>
+    <string name="blocked_only">Visibile solo da: %1$s</string>
+    <string name="update_reopen">Dopo l\'installazione la TV torna all\'app precedente: riapri Ralenti.</string>
 </resources>

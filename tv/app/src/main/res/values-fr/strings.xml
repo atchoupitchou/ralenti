@@ -259,4 +259,19 @@
     <string name="onb_vpn_no_h">Seulement les résumés visibles là où tu es</string>
     <string name="onb_vpn_yes">Oui : international</string>
     <string name="onb_vpn_yes_h">Tous les diffuseurs : ton VPN choisit le pays</string>
+    <string name="mode_t">Local ou international ?</string>
+    <string name="mode_local_h">Les résumés que YouTube montre dans ton pays.</string>
+    <string name="mode_intl_h">Les résumés de tous les pays ; il te faut un VPN pour ceux qui sont bloqués chez toi.</string>
+    <string name="ready_t">Tout est prêt</string>
+    <string name="ready_h">Ligues, durée et langue choisies d\'après ton pays. Tu pourras tout changer dans les Réglages.</string>
+    <string name="go_watch">Voir les résumés</string>
+    <string name="go_customize">Personnaliser d\'abord</string>
+    <string name="reset_confirm_t">Tout effacer ?</string>
+    <string name="reset_confirm_h">Tes ligues, tes clubs et tes réglages reviennent à zéro, et les questions du premier lancement reviennent.</string>
+    <string name="cancel">Annuler</string>
+    <string name="opens_youtube">S\'ouvre dans YouTube</string>
+    <string name="switch_to_intl">Passer en international : tous les pays</string>
+    <string name="switch_to_local">Passer en local : seulement ton pays</string>
+    <string name="blocked_only">Visible seulement depuis : %1$s</string>
+    <string name="update_reopen">Après l\'installation, la TV revient à l\'appli d\'avant : rouvre Ralenti.</string>
 </resources>

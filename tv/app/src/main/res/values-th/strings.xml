@@ -251,4 +251,19 @@
     <string name="onb_vpn_no_h">เฉพาะไฮไลต์ที่ดูได้ในที่ที่คุณอยู่</string>
     <string name="onb_vpn_yes">มี: นานาชาติ</string>
     <string name="onb_vpn_yes_h">ทุกช่อง: VPN ของคุณเลือกประเทศ</string>
+    <string name="mode_t">ในประเทศหรือนานาชาติ</string>
+    <string name="mode_local_h">ไฮไลต์ที่ YouTube แสดงในประเทศของคุณ</string>
+    <string name="mode_intl_h">ไฮไลต์จากทุกประเทศ ต้องใช้ VPN สำหรับรายการที่ถูกบล็อกในที่ที่คุณอยู่</string>
+    <string name="ready_t">พร้อมแล้ว</string>
+    <string name="ready_h">เลือกลีก ความยาว และภาษาตามประเทศของคุณแล้ว เปลี่ยนได้ทั้งหมดในการตั้งค่า</string>
+    <string name="go_watch">ดูไฮไลต์</string>
+    <string name="go_customize">ปรับแต่งก่อน</string>
+    <string name="reset_confirm_t">ลบทั้งหมดไหม</string>
+    <string name="reset_confirm_h">ลีก สโมสร และการตั้งค่าของคุณจะกลับเป็นค่าเริ่มต้น และคำถามตอนเปิดครั้งแรกจะกลับมา</string>
+    <string name="cancel">ยกเลิก</string>
+    <string name="opens_youtube">เปิดใน YouTube</string>
+    <string name="switch_to_intl">เปลี่ยนเป็นนานาชาติ: ทุกประเทศ</string>
+    <string name="switch_to_local">เปลี่ยนเป็นในประเทศ: เฉพาะประเทศของคุณ</string>
+    <string name="blocked_only">ดูได้เฉพาะจาก: %1$s</string>
+    <string name="update_reopen">หลังติดตั้ง ทีวีจะกลับไปที่แอปก่อนหน้า: เปิด Ralenti อีกครั้ง</string>
 </resources>

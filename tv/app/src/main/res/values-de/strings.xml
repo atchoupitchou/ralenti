@@ -259,4 +259,19 @@
     <string name="onb_vpn_no_h">Nur, was dort läuft, wo du bist</string>
     <string name="onb_vpn_yes">Ja: international</string>
     <string name="onb_vpn_yes_h">Alle Sender: dein VPN wählt das Land</string>
+    <string name="mode_t">Lokal oder international?</string>
+    <string name="mode_local_h">Die Zusammenfassungen, die YouTube in deinem Land zeigt.</string>
+    <string name="mode_intl_h">Zusammenfassungen aus allen Ländern; für die bei dir gesperrten brauchst du ein VPN.</string>
+    <string name="ready_t">Alles bereit</string>
+    <string name="ready_h">Ligen, Länge und Sprache nach deinem Land gewählt. Du kannst alles in den Einstellungen ändern.</string>
+    <string name="go_watch">Zusammenfassungen ansehen</string>
+    <string name="go_customize">Erst anpassen</string>
+    <string name="reset_confirm_t">Alles löschen?</string>
+    <string name="reset_confirm_h">Deine Ligen, Vereine und Einstellungen werden zurückgesetzt, und die Fragen vom ersten Start kommen wieder.</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="opens_youtube">Öffnet sich in YouTube</string>
+    <string name="switch_to_intl">Zu international wechseln: alle Länder</string>
+    <string name="switch_to_local">Zu lokal wechseln: nur dein Land</string>
+    <string name="blocked_only">Nur sichtbar aus: %1$s</string>
+    <string name="update_reopen">Nach der Installation kehrt der Fernseher zur vorherigen App zurück: öffne Ralenti erneut.</string>
 </resources>
