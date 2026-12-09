@@ -1,7 +1,7 @@
 """Builds the ralenti.app install site in every language the app speaks.
 
 French lives at the root (the address people type in Downloader), the others under /en/, /de/,
-/es/, /it/, /pt/, /pt-br/, /nl/, /tr/, /el/, /th/, /vi/. On a first visit to the root, a browser in another language is offered its own page
+/es/, /it/, /pt/, /pt-br/, /nl/, /tr/, /el/, /ja/, /th/, /vi/. On a first visit to the root, a browser in another language is offered its own page
 (English when we don't speak it) without being moved, so search engines index the French page;
 a language picked on the site is remembered and honoured at once.
 
@@ -12,7 +12,7 @@ from pathlib import Path
 from string import Template
 
 OUT = Path(__file__).resolve().parent.parent / "install"
-LANGS = ["fr", "en", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "th", "vi"]
+LANGS = ["fr", "en", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "ja", "th", "vi"]
 ROOT_LANG = "fr"
 
 
@@ -1547,6 +1547,129 @@ T: dict[str, dict[str, str]] = {
         sport_football="Ποδόσφαιρο",
         sport_rugby="Ράγκμπι",
     ),
+    "ja": dict(
+        title="Ralenti、見ている試合のハイライトをひとつの場所に",
+        description="Ralentiは、リーグや放送局がYouTubeに公開するハイライトをまとめます。Android TV、スマートフォン、"
+                    "SamsungやLGのテレビ、iPhone、パソコンで。無料、広告なし、アカウント不要。",
+        lang="国ごとに実況がいます。Ralentiはあなたの言語の実況を先に表示し、ほかの言語のバージョンも選べます。"
+             "アプリ自体はまだ日本語に対応していないため、英語で開きます。",
+        languages="言語",
+        h1="見ている試合のハイライトを、<em>ひとつの場所に</em>",
+        lead="もうチャンネルをひとつずつ探す必要はありません。Ralentiは、リーグや放送局がYouTubeに公開するハイライトを、"
+             "フォローしている大会ごとにまとめます。無料、広告なし、アカウント不要。",
+        download="アプリをダウンロード",
+        how="インストール方法",
+        get_atv="Android TVとGoogle TV向け。テレビから数分でインストールできます。",
+        get_phone="Androidスマートフォン向け。1分でインストールできます。",
+        open="Ralentiを開く",
+        get_tv="インストール不要：Ralentiはテレビのブラウザで開きます。ブックマークしておけば、すぐに戻れます。",
+        get_ios="インストール不要：SafariでRalentiを開き、<b>共有 → ホーム画面に追加</b>を選びます。",
+        open_web="Web版を開く",
+        install_tv="テレビにインストール",
+        get_desk="テレビで見るには：テレビのブラウザ（Samsung、LG）で<code>ralenti.app/tv</code>と入力するか、"
+                 "Android TVにアプリをインストールします。",
+        other="ほかのデバイス？",
+        open_src="オープンソース、GitHubで公開",
+        shot_alt="テレビでのRalentiのホーム画面：最新の試合を大きく、その下にリーグごとの列",
+        leagues="大会とその順番を選べます。テレビではリーグごとに1列、スマートフォンではリーグごとにフィルター。",
+        leagues_t="好きなリーグ",
+        length="ひとつの試合にいくつもの形式があります：ゴール集、ハイライト、短縮版のフルマッチ。"
+               "Ralentiはあなたの好きな形式を再生します。",
+        length_t="好みの長さ",
+        lang_t="実況の言語",
+        version="バージョン {v} · {n} MB",
+        versions_alt="試合のバージョン一覧。あなたに最適なものから順に",
+        versions_cap="試合のすべてのバージョン。あなたに最適なものが最初に。",
+        player_alt="再生の設定：プレーヤー、画質、字幕",
+        player_cap="動画はアプリ内で1080pで再生されます。字幕は必要なときだけ。",
+        cov="今のところサッカー、バスケットボール、ラグビー。初めてアプリを開いたときに選びます。",
+        cov_t="大会",
+        phone="同じアプリがAndroidスマートフォンにもインストールできます。フィードは試合を日ごとに並べ、"
+              "リーグと形式ごとにフィルターできます。試合のページでは、上に動画、下にほかのバージョン。"
+              "スマートフォンを横にすると全画面で見られます。",
+        phone_t="スマートフォンでも",
+        feed_alt="スマートフォンでのRalentiのフィード。プレミアリーグで絞り込み",
+        feed_cap="日ごとのフィード。",
+        game_alt="スマートフォンでの試合のページ：上に動画、下にバージョン",
+        game_cap="ひとつの試合と、そのすべてのバージョン。",
+        web="SamsungやLGのテレビ、iPhone、iPad、パソコンでは、Ralentiはブラウザで"
+            "<code>ralenti.app/tv</code>を開くだけ。操作はリモコンだけで十分です。",
+        web_t="Web版、インストール不要",
+        web_btn="ralenti.app/tvを開く",
+        inst_t="Ralentiをインストール",
+        inst_lead="デバイスを選ぶと、手順が表示されます。",
+        tv_t="Android TVまたはGoogle TV",
+        tv1="テレビで、Playストア（Fire TVではAmazonアプリストア）から<b>Downloader</b>アプリ（AFTVnews）をインストールします。",
+        tv1_fire='Fire TVで、Amazonアプリストアから<b>Downloader</b>アプリ（AFTVnews）をインストールします：「Downloader」で検索。',
+        tv4_fire='Fire TVが、Downloaderにアプリのインストールを許可するか尋ねます。アプリストア以外のアプリでは普通のことです：許可してください（設定 → マイFire TV → 開発者オプション → 不明ソースからのアプリ → Downloader）。',
+        tv2="Downloaderを開き、アドレス欄に<code>ralenti.app</code>と入力して<b>Go</b>を押します。",
+        tv3="このページで<b>アプリをダウンロード</b>を選びます。",
+        tv4="Androidが、Downloaderにアプリのインストールを許可するか尋ねます。Playストア以外のアプリでは普通のことです："
+            "許可してください（設定 → アプリ → セキュリティ → 提供元不明のアプリ → Downloader）。",
+        tv5="<b>インストール</b>、次に<b>開く</b>。3つの質問（リーグ、長さ、言語）に答えれば準備完了です。",
+        tv_other_t="テレビへのほかの方法",
+        tv_other1="<b>スマートフォンから</b>：スマートフォンでファイルをダウンロードし、「Send Files to TV」アプリでテレビに送ります。",
+        tv_other2="<b>パソコンから</b>：テレビでADBデバッグをオンにし、<code>adb connect TV_IP</code>、"
+                  "<code>adb install ralenti.apk</code>を実行します。",
+        st_t="SamsungまたはLGのテレビ",
+        st1="テレビのブラウザを開きます：Samsungは<b>Internet</b>、LGは<b>Webブラウザ</b>。",
+        st2="リモコンでアドレスバーに<code>ralenti.app/tv</code>と入力します。",
+        st3="ページをブラウザのブックマークに追加します。次からはRalentiまで2クリックです。",
+        st4="3つの質問（リーグ、長さ、言語）に答えれば準備完了です。",
+        ios_t="iPhoneまたはiPad",
+        io1="Safariで<code>ralenti.app/tv</code>を開きます。",
+        io2="<b>共有</b>をタップし、<b>ホーム画面に追加</b>を選びます。",
+        io3="新しいアイコンからRalentiを開きます：アプリのように全画面で表示されます。",
+        ph_t="Androidスマートフォン",
+        ph1="スマートフォンのブラウザで<code>ralenti.app</code>を開き、<b>アプリをダウンロード</b>を選びます。",
+        ph2="ダウンロードしたファイルを開きます。Androidがブラウザにアプリのインストールを許可するよう求めます：許可してください。",
+        ph3="<b>インストール</b>、次に<b>開く</b>。同じ3つの質問で準備完了です。",
+        desk_t="パソコン",
+        dk1="ブラウザで<code>ralenti.app/tv</code>を開きます。インストールは不要です。",
+        dk2="テレビで見るなら、上の一覧からテレビを選んでください。",
+        updates="Ralentiはアプリ内から自分で更新されます。新しいバージョンが出ると、ホーム画面の上（または設定 → 情報）に"
+                "緑のボタンが表示されます。Androidが確認を求め、設定はそのまま残ります。初回のみ、Ralentiにアプリの"
+                "インストールを許可する必要があります。",
+        updates_t="アップデート",
+        updates_old="0.5より古いバージョンをお使いなら、最後に一度だけDownloaderでインストールしてください。"
+                    "古いバージョンを置き換え、設定は残ります。",
+        lim_t="始める前に知っておくこと",
+        lim1="Ralentiは通知を送りません：その日のハイライトを見たいときに開いてください。",
+        lim2="一部のチャンネルは動画をYouTube上でしか再生させません。その場合、動画はYouTubeアプリ（あればSmartTube）で開きます。"
+             "Web版ではそこで開くよう案内します。",
+        lim3="一部のハイライトは限られた国でしか再生できません。Ralentiは見られるものを先に表示します。",
+        vpn_t="VPNは何のため？",
+        vpn1="ほとんどの試合では必要ありません。ただ、ハイライトを一部の国に限定するチャンネルがあります："
+             "日本からだと、アメリカのチャンネルの動画がブロックされることがあります。",
+        vpn2="その場合、Ralentiは同じ試合のほかのバージョンがあればそれに切り替えます。なければ、VPNが接続を別の国経由にし、"
+             "その国にいるかのように動画が開きます。",
+        vpn3='アプリの<b>VPN</b>画面では、いくつかのサービスを比較し、公式サイトへリンクしています。現在これらのリンクはどれもアフィリエイトではなく、Ralentiの収入にはなりません。変わる場合は、該当するサービスごとに画面に表示します。',
+        who_t="Ralentiをつくっているのは",
+        who_lead='小さな独立プロジェクトで、無料、広告なしです。Ralentiはあなたに何も求めず、コードはすべて公開されています：ここにある約束をひとつずつ確かめられます。',
+        who_code='GitHubでコードを読む',
+        who_p1_t='独立',
+        who_p1='リーグ、クラブ、放送局、YouTubeとの関係はありません。お金を払って上に表示されることもありません。',
+        who_p2_t='あなたについては何も',
+        who_p2='アカウントもメールアドレスも電話番号も不要です。設定はあなたのデバイスに残ります。',
+        who_p3_t='国だけ、それ以上は何も',
+        who_p3='Web版が尋ねるのは、接続がどの国からかだけです。そこで再生できるハイライトを知るためです。',
+        who_p4_t='YouTubeから直接',
+        who_p4='Ralentiは動画を一切コピーしません：リーグや放送局がYouTubeに公開した動画を、YouTubeのルールに従って再生します。',
+        who_ask_t='質問、不具合、アイデアは？',
+        who_ask='GitHubで書いてください。質問と回答は公開されるので、みんなの役に立ちます。',
+        who_ask_btn='質問する',
+        source="ソースコード",
+        fonts="フォントBig Shoulders、Barlow、Noto Sans JP（SIL Open Font License）",
+        news='新着情報',
+        dev_atv="Android TV、Google TV",
+        dev_desk="パソコン",
+        dev_ios="iPhone、iPad",
+        dev_phone="Androidスマートフォン",
+        dev_tv="SamsungまたはLGのテレビ",
+        sport_basketball="バスケットボール",
+        sport_football="サッカー",
+        sport_rugby="ラグビー",
+    ),
 }
 
 PAGE = Template("""<!DOCTYPE html>
@@ -1613,6 +1736,14 @@ $redirect<style>
   @font-face { font-family: "Fira Sans"; src: url(${up}assets/fira_sans_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
   html:lang(el) body { font-family: "Fira Sans", Barlow, system-ui, sans-serif; }
   html:lang(el) :is(h1, h2, h3) { font-family: "Fira Sans Extra Condensed", "Big Shoulders", sans-serif; }
+  /* Japanese: Noto Sans JP (OFL, cut to the characters of our Japanese texts; others come from the system),
+     Latin letters still in Barlow and Big Shoulders. Lines break between phrases, never inside a word. */
+  @font-face { font-family: "Noto Sans JP"; src: url(${up}assets/noto_sans_jp_regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Noto Sans JP"; src: url(${up}assets/noto_sans_jp_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Noto Sans JP"; src: url(${up}assets/noto_sans_jp_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+  html:lang(ja) body { font-family: Barlow, "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; line-height: 1.75; }
+  html:lang(ja) :is(h1, h2, h3) { font-family: "Big Shoulders", "Noto Sans JP", "Hiragino Sans", sans-serif; line-height: 1.25; letter-spacing: 0; }
+  html:lang(ja) body { word-break: auto-phrase; line-break: strict; }
   html:lang(th) body { font-family: Barlow, "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", Tahoma, sans-serif; }
   html:lang(th) :is(h1, h2, h3) { font-family: "Big Shoulders", "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", sans-serif; line-height: 1.35; }
   img { max-width: 100%; height: auto; display: block; }
@@ -1942,7 +2073,7 @@ $device_css
 
 # og:locale of each page.
 OG_LOCALE = {"fr": "fr_FR", "en": "en_GB", "de": "de_DE", "es": "es_ES", "it": "it_IT", "pt": "pt_PT", "pt-BR": "pt_BR",
-             "nl": "nl_NL", "tr": "tr_TR", "el": "el_GR", "th": "th_TH", "vi": "vi_VN"}
+             "nl": "nl_NL", "tr": "tr_TR", "el": "el_GR", "ja": "ja_JP", "th": "th_TH", "vi": "vi_VN"}
 
 # Only on the root. A language picked before on the site is honoured at once. Otherwise nothing moves:
 # search engines read the root in English with no stored choice, and must find the French page there, so a
@@ -1957,6 +2088,7 @@ LANG_HINT = {
     "nl": ("Lees deze pagina in het Nederlands", "Nee, bedankt"),
     "tr": ("Bu sayfayı Türkçe oku", "Hayır, teşekkürler"),
     "el": ("Διάβασε αυτή τη σελίδα στα ελληνικά", "Όχι, ευχαριστώ"),
+    "ja": ("このページを日本語で読む", "いいえ、結構です"),
     "th": ("อ่านหน้านี้เป็นภาษาไทย", "ไม่เป็นไร"),
     "vi": ("Đọc trang này bằng tiếng Việt", "Không, cảm ơn"),
 }
@@ -2012,6 +2144,7 @@ NEWS_T = {
     "nl": ["Wat is er nieuw", "Wat er in Ralenti veranderd is, versie per versie.", "Het overzicht kon niet worden geladen."],
     "tr": ["Yenilikler", "Ralenti’de neyin değiştiği, sürüm sürüm.", "Yenilikler yüklenemedi."],
     "el": ["Τι νέο υπάρχει", "Τι άλλαξε στο Ralenti, έκδοση προς έκδοση.", "Δεν ήταν δυνατή η φόρτωση των νέων."],
+    "ja": ["新着情報", "Ralentiの変更点を、バージョンごとに。", "新着情報を読み込めませんでした。"],
     "th": ["มีอะไรใหม่", "สิ่งที่เปลี่ยนไปใน Ralenti ในแต่ละเวอร์ชัน", "โหลดรายการอัปเดตไม่ได้"],
     "vi": ["Có gì mới", "Những thay đổi của Ralenti qua từng phiên bản.", "Không tải được danh sách thay đổi."],
 }
@@ -2044,6 +2177,12 @@ NEWS_PAGE = """<!DOCTYPE html>
   @font-face { font-family: "Fira Sans Extra Condensed"; src: url(../assets/fira_sans_extra_condensed_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
   @font-face { font-family: "Fira Sans"; src: url(../assets/fira_sans_regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Fira Sans"; src: url(../assets/fira_sans_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Noto Sans JP"; src: url(../assets/noto_sans_jp_regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Noto Sans JP"; src: url(../assets/noto_sans_jp_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Noto Sans JP"; src: url(../assets/noto_sans_jp_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+  html:lang(ja) body, html:lang(ja) .when { font-family: Barlow, "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; }
+  html:lang(ja) :is(h1, article h2) { font-family: "Big Shoulders", "Noto Sans JP", sans-serif; line-height: 1.25; }
+  html:lang(ja) body { word-break: auto-phrase; line-break: strict; }
   html:lang(el) body, html:lang(el) .when { font-family: "Fira Sans", Barlow, system-ui, sans-serif; }
   html:lang(el) :is(h1, article h2) { font-family: "Fira Sans Extra Condensed", "Big Shoulders", sans-serif; }
 </style>

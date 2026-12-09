@@ -13,6 +13,7 @@ const page = (lang, h1) => `<!DOCTYPE html><html lang="${lang}"><head><meta char
 @font-face { font-family: Barlow; src: url(${A}barlow_semibold.ttf); font-weight: 600; }
 @font-face { font-family: "Fira Sans Extra Condensed"; src: url(${A}fira_sans_extra_condensed_extrabold.woff2); font-weight: 800; }
 @font-face { font-family: "Fira Sans"; src: url(${A}fira_sans_semibold.woff2); font-weight: 600; }
+@font-face { font-family: "Noto Sans JP"; src: url(${A}noto_sans_jp_extrabold.woff2); font-weight: 800; }
 @font-face { font-family: "Noto Sans Thai"; src: url(file://${thai}); font-weight: 100 900; }
 html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
 body { position: relative; color: #fff; font: 600 26px Barlow, sans-serif;
@@ -27,6 +28,7 @@ h1 em { font-style: normal; color: #B6F000; }
 :lang(el) h1 { font-family: "Fira Sans Extra Condensed", sans-serif; font-size: 66px; }
 :lang(el) .url { font-family: "Fira Sans", sans-serif; }
 :lang(th) h1 { font-family: "Big Shoulders", "Noto Sans Thai", sans-serif; font-weight: 800; font-size: 60px; line-height: 1.25; }
+:lang(ja) h1 { font-family: "Big Shoulders", "Noto Sans JP", sans-serif; line-height: 1.2; word-break: auto-phrase; }
 :lang(vi) h1 { font-size: 68px; line-height: 1.05; }
 .url { position: absolute; left: 64px; bottom: 54px; color: #A7B3AC; font-size: 26px; }
 .url b { color: #B6F000; font-weight: 600; }
