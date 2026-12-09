@@ -10,6 +10,8 @@ Ce que l'utilisateur demande, avec ses mots.
 ## Ce qu'on a trouvé
 Chaînes (abonnés, rythme, durée, pays autorisés, intégrables), volume attendu par semaine,
 part des matchs couverts, concurrence, coût en quota.
+Pour une compétition : préréglages où elle entre (L'essentiel, Scout, Tout), et pays dont elle
+devient la ligue ajoutée d'office.
 
 ## Ce que ça touche
 Repris de `AJOUTS.md` : les étapes, qui les fait (Android / web), la version qui en résulte.
