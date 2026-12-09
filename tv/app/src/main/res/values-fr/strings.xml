@@ -273,7 +273,6 @@
     <string name="more_leagues">Plus de compétitions : Réglages › Ligues</string>
     <string name="phone_presets_h">Touche un préréglage pour choisir tes ligues. Cocher ou décocher en dessous en fait ta liste à toi.</string>
     <string name="tab_news">Nouveautés</string>
-    <string name="news_open">Ralenti %1$s · nouveautés</string>
     <string name="test_on">Versions de test activées : Ralenti proposera les versions en test.</string>
     <string name="test_off">Versions de test désactivées.</string>
     <string name="test_badge">test</string>

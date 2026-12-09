@@ -265,7 +265,6 @@
     <string name="more_leagues">Thêm giải đấu: Cài đặt › Giải đấu</string>
     <string name="phone_presets_h">Chạm vào một gợi ý sẵn để chọn giải đấu. Đánh dấu hay bỏ bên dưới sẽ thành danh sách riêng của bạn.</string>
     <string name="tab_news">Có gì mới</string>
-    <string name="news_open">Ralenti %1$s · có gì mới</string>
     <string name="test_on">Đã bật bản thử nghiệm: Ralenti sẽ đề xuất các bản đang thử.</string>
     <string name="test_off">Đã tắt bản thử nghiệm.</string>
     <string name="test_badge">thử nghiệm</string>

@@ -274,7 +274,6 @@
     <string name="more_leagues">More competitions: Settings › Leagues</string>
     <string name="phone_presets_h">Tap a preset to choose your leagues. Ticking or unticking below makes the list your own.</string>
     <string name="tab_news">What\'s new</string>
-    <string name="news_open">Ralenti %1$s · what\'s new</string>
     <string name="test_on">Test versions on: Ralenti will offer versions being tested.</string>
     <string name="test_off">Test versions off.</string>
     <string name="test_badge">test</string>
