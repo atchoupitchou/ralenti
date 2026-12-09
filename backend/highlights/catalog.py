@@ -53,9 +53,10 @@ LEAGUE_KEYS = [lg["key"] for lg in LEAGUES]
 # big five: the user's country's league goes right after them (HOME_LEAGUES).
 PRESETS = {
     "essential": ["epl", "laliga", "seriea", "bundesliga", "ligue1", "ucl"],
-    "scout": ["epl", "laliga", "seriea", "bundesliga", "ligue1",
+    # Starts like Essential, so the Champions League comes before the other leagues.
+    "scout": ["epl", "laliga", "seriea", "bundesliga", "ligue1", "ucl",
               "eredivisie", "ligaportugal", "superlig",
-              "ucl", "uel", "uecl", "unl",
+              "uel", "uecl", "unl",
               "saudi",
               # Every CONCACAF and CONMEBOL league.
               "mls", "ligamx", "brasileirao", "lpf"],

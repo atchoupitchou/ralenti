@@ -45,6 +45,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.text.KeyboardActions
@@ -271,10 +272,12 @@ internal fun presetHint(k: String) = when (k) {
 private fun PresetPicker(state: UiState, first: FocusRequester?, below: FocusRequester? = null, onPick: (String) -> Unit) {
     val p = state.prefs
     val names = leaguesOf(state).associate { it.key to it.name }
-    val keys = PRESETS + listOfNotNull(CUSTOM.takeIf { p.preset == CUSTOM })
+    // Custom stays offered while the user has a list of their own: OK on it gives it back.
+    val keys = PRESETS + listOfNotNull(CUSTOM.takeIf { p.preset == CUSTOM || p.customLeagues.isNotEmpty() })
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         keys.forEach { k ->
-            val plan = if (k == CUSTOM) PresetPlan(p.leagues.filter { it in names }, emptyList()) else presetLeagues(k, state.allFeed)
+            val plan = if (k == CUSTOM) PresetPlan(p.customLeagues.ifEmpty { p.leagues }.filter { it in names }, emptyList())
+                else presetLeagues(k, state.allFeed)
             var focused by remember { mutableStateOf(false) }
             val hint = stringResource(presetHint(k))
             val home = plan.added.mapNotNull { names[it] }.takeIf { it.isNotEmpty() && focused }
@@ -551,12 +554,17 @@ private enum class SettingsTab(val title: Int, val icon: ImageVector) {
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: () -> Unit,
-                   onCheckUpdate: () -> Unit = {}, onOpenUpdate: () -> Unit = {}) {
+                   onCheckUpdate: () -> Unit = {}, onOpenUpdate: () -> Unit = {}, intoLeagues: Boolean = false) {
     var tab by rememberSaveable { mutableStateOf(SettingsTab.Leagues) }
     val tabFocus = remember { SettingsTab.entries.associateWith { FocusRequester() } }
     var inContent by remember { mutableStateOf(false) }
     val aboutFirst = remember { FocusRequester() }
-    LaunchedEffect(Unit) { runCatching { tabFocus.getValue(tab).requestFocus() } }
+    val leaguesFirst = remember { FocusRequester() }   // the checked preset
+    // From the home's "More competitions": straight onto the checked preset, else the menu.
+    LaunchedEffect(Unit) {
+        if (intoLeagues) repeat(5) { withFrameNanos { }; if (runCatching { leaguesFirst.requestFocus() }.isSuccess) return@LaunchedEffect }
+        runCatching { tabFocus.getValue(tab).requestFocus() }
+    }
     // Back inside a tab goes up to the menu first.
     BackHandler(enabled = inContent) { runCatching { tabFocus.getValue(tab).requestFocus() } }
     // Leaving with no league would leave an empty home.
@@ -577,12 +585,16 @@ fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: (
         LazyColumn(
             Modifier.weight(1f).fillMaxHeight().onFocusChanged { inContent = it.hasFocus }
                 // About: Right from the menu lands on the first button, not the one level with the tab.
-                .focusProperties { enter = { if (tab == SettingsTab.About) aboutFirst else FocusRequester.Default } },
+                .focusProperties { enter = { when (tab) {
+                    SettingsTab.About -> aboutFirst
+                    SettingsTab.Leagues -> leaguesFirst
+                    else -> FocusRequester.Default
+                } } },
             contentPadding = PaddingValues(horizontal = 36.dp, vertical = 36.dp),
             verticalArrangement = Arrangement.spacedBy(28.dp),
         ) {
             when (tab) {
-                SettingsTab.Leagues -> leaguesTab(state, update)
+                SettingsTab.Leagues -> leaguesTab(state, update, leaguesFirst)
                 SettingsTab.Highlights -> highlightsTab(state, update)
                 SettingsTab.Player -> playerTab(state, update)
                 SettingsTab.Vpn -> vpnTab(state, update)
@@ -616,11 +628,11 @@ private fun TabItem(tab: SettingsTab, selected: Boolean, onFocus: () -> Unit, mo
     }
 }
 
-private fun LazyListScope.leaguesTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit) {
+private fun LazyListScope.leaguesTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit, first: FocusRequester) {
     val p = state.prefs
     item {
         Section(stringResource(R.string.presets_t), stringResource(R.string.presets_h)) {
-            PresetPicker(state, null) { k -> update { it.copy(preset = k) } }
+            PresetPicker(state, first) { k -> update { it.copy(preset = k) } }
         }
     }
     item {

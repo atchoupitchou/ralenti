@@ -10,8 +10,8 @@ const val CUSTOM = "custom"
 
 private val BUILT_IN = mapOf(
     "essential" to listOf("epl", "laliga", "seriea", "bundesliga", "ligue1", "ucl"),
-    "scout" to listOf("epl", "laliga", "seriea", "bundesliga", "ligue1", "eredivisie", "ligaportugal", "superlig",
-        "ucl", "uel", "uecl", "unl", "saudi", "mls", "ligamx", "brasileirao", "lpf"),
+    "scout" to listOf("epl", "laliga", "seriea", "bundesliga", "ligue1", "ucl", "eredivisie", "ligaportugal", "superlig",
+        "uel", "uecl", "unl", "saudi", "mls", "ligamx", "brasileirao", "lpf"),
 )
 
 private val BUILT_IN_HOME = mapOf(
@@ -48,9 +48,34 @@ fun presetLeagues(preset: String, feed: Feed?, country: String = deviceCountry()
     return PresetPlan(leagues, home.filter { it !in base })
 }
 
-/** [p] with its leagues following its preset (unchanged when the list is the user's own). */
-fun settlePreset(p: Prefs, feed: Feed?): Prefs =
-    if (p.preset == CUSTOM) p else presetLeagues(p.preset, feed).leagues.let { if (it == p.leagues) p else p.copy(leagues = it) }
+/**
+ * [p] with its leagues following its preset. On Custom they are the user's own list, kept apart
+ * so that trying a preset and coming back to Custom gives it back.
+ */
+fun settlePreset(p: Prefs, feed: Feed?): Prefs = when {
+    p.preset != CUSTOM -> presetLeagues(p.preset, feed).leagues.let { if (it == p.leagues) p else p.copy(leagues = it) }
+    p.customLeagues != p.leagues -> p.copy(customLeagues = p.leagues)
+    else -> p
+}
+
+/** What 0.10 and earlier picked on first run: a list still equal to it was never chosen. */
+fun legacyDefault(lang: String, country: String): List<String> = when {
+    country == "MX" -> listOf("ligamx", "laliga", "ucl")
+    country == "AR" -> listOf("lpf", "laliga", "ucl")
+    country == "BR" -> listOf("brasileirao", "ucl")
+    country == "US" && lang == "es" -> listOf("ligamx", "mls")
+    country == "US" -> listOf("mls", "epl", "ucl")
+    else -> when (lang) {
+        "fr" -> listOf("ligue1", "ucl", "top14")
+        "de" -> listOf("bundesliga", "ucl")
+        "es" -> listOf("laliga", "ucl")
+        "it" -> listOf("seriea", "ucl")
+        "pt" -> listOf("ligaportugal", "ucl")
+        "th" -> listOf("thaileague", "epl", "ucl")
+        "vi" -> listOf("vleague", "epl", "ucl")
+        else -> listOf("epl", "ucl")
+    }
+}
 
 /** How many games [leagues] had in the feed's last 7 days. */
 fun gamesPerWeek(feed: Feed?, leagues: Collection<String>): Int {

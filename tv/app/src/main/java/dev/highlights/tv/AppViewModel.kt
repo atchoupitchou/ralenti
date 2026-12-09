@@ -171,6 +171,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         // Ticking, unticking or moving a league of a preset makes the list the user's own.
         val new = transform(old)
             .let { if (it.leagues != old.leagues && it.preset == old.preset && old.preset != CUSTOM) it.copy(preset = CUSTOM) else it }
+            // Back to Custom from a preset: the list kept aside.
+            .let { if (it.preset == CUSTOM && old.preset != CUSTOM && it.leagues == old.leagues && it.customLeagues.isNotEmpty()) it.copy(leagues = it.customLeagues) else it }
             .let { settlePreset(it, _state.value.allFeed) }
         prefsStore.save(new)
         _state.update { it.copy(prefs = new) }

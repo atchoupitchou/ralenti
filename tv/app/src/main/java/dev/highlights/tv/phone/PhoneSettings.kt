@@ -387,11 +387,12 @@ private fun PresetChips(state: UiState, onPick: (String) -> Unit) {
     val p = state.prefs
     val names = leaguesOf(state).associate { it.key to it.name }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        (PRESETS + listOfNotNull(CUSTOM.takeIf { p.preset == CUSTOM })).forEach { k ->
+        (PRESETS + listOfNotNull(CUSTOM.takeIf { p.preset == CUSTOM || p.customLeagues.isNotEmpty() })).forEach { k ->
             PChip(k == p.preset, stringResource(presetName(k)), { onPick(k) })
         }
     }
-    val plan = if (p.preset == CUSTOM) PresetPlan(p.leagues.filter { it in names }, emptyList()) else presetLeagues(p.preset, state.allFeed)
+    val plan = if (p.preset == CUSTOM) PresetPlan(p.customLeagues.ifEmpty { p.leagues }.filter { it in names }, emptyList())
+        else presetLeagues(p.preset, state.allFeed)
     val home = plan.added.mapNotNull { names[it] }.takeIf { it.isNotEmpty() }
         ?.let { stringResource(R.string.preset_home, it.joinToString(", ")) }
     Text(listOfNotNull(stringResource(presetHint(p.preset)), home).joinToString(" "), color = Muted, fontSize = 14.sp)

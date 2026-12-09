@@ -31,6 +31,7 @@ sealed interface Screen {
     data class MatchDetail(val id: String, val fmt: String? = null) : Screen
     data object Sources : Screen
     data object Settings : Screen
+    data object LeagueSettings : Screen   // Settings, focus on the leagues' checked preset
     data object Vpn : Screen
     data object Update : Screen
     data class Clubs(val league: String) : Screen
@@ -44,6 +45,7 @@ class Actions(
     val openVpnGuide: () -> Unit,
     val openSources: () -> Unit,
     val openSettings: () -> Unit,
+    val openLeagueSettings: () -> Unit = openSettings,
     val openUrl: (String) -> Unit,
     val openUpdate: () -> Unit = {},
     val openClubs: (String) -> Unit = {},
@@ -112,6 +114,7 @@ fun App(vm: AppViewModel) {
         openVpnGuide = { if (stack.last() != Screen.Vpn) push(Screen.Vpn) },
         openSources = { push(Screen.Sources) },
         openSettings = { push(Screen.Settings) },
+        openLeagueSettings = { push(Screen.LeagueSettings) },
         openUrl = { url -> Launcher.openUrl(ctx, url, state.prefs.player) },
         openUpdate = { if (stack.last() != Screen.Update) push(Screen.Update) },
         openClubs = { lg -> if (stack.last() !is Screen.Clubs) push(Screen.Clubs(lg)) },
@@ -143,8 +146,9 @@ fun App(vm: AppViewModel) {
                     var offers by rememberSaveable { mutableStateOf(false) }
                     if (state.vpnOn && !offers) VpnSwitchScreen(state, onOffers = { offers = true }) else VpnScreen(state)
                 }
-                Screen.Settings -> SettingsScreen(state, vm::updatePrefs, onDone = { stack = stack.dropLast(1) },
-                    onCheckUpdate = { vm.checkUpdate(manual = true) }, onOpenUpdate = actions.openUpdate)
+                Screen.Settings, Screen.LeagueSettings -> SettingsScreen(state, vm::updatePrefs, onDone = { stack = stack.dropLast(1) },
+                    onCheckUpdate = { vm.checkUpdate(manual = true) }, onOpenUpdate = actions.openUpdate,
+                    intoLeagues = s == Screen.LeagueSettings)
                 Screen.Update -> if (state.update == null) pop() else
                     UpdateScreen(state, onInstall = vm::installUpdate, onLater = { stack = stack.dropLast(1) })
                 is Screen.Player -> {

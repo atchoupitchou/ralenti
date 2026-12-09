@@ -13,7 +13,7 @@ class PresetsTest {
 
     @Test fun countryLeagueInThePresetMovesAfterTheBigFive() {
         val p = presetLeagues("scout", null, "MX")
-        assertEquals(listOf("epl", "laliga", "seriea", "bundesliga", "ligue1", "ligamx", "eredivisie"), p.leagues.take(7))
+        assertEquals(listOf("epl", "laliga", "seriea", "bundesliga", "ligue1", "ligamx", "ucl", "eredivisie"), p.leagues.take(8))
         assertEquals(emptyList<String>(), p.added)
     }
 

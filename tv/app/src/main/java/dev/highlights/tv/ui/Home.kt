@@ -273,7 +273,7 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
                 // Under the last row: where the other competitions are.
                 if (leagueKey == null) item(key = "more") {
                     Surface(
-                        onClick = actions.openSettings,
+                        onClick = actions.openLeagueSettings,
                         modifier = Modifier.padding(start = EDGE - 10.dp, top = 6.dp),
                         shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(8.dp)),
                         colors = ClickableSurfaceDefaults.colors(containerColor = Color.Transparent, contentColor = Muted,
