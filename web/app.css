@@ -117,9 +117,6 @@ html.tv .lock { width: 2.6rem; height: 2.6rem; right: .6rem; top: .6rem; } html.
 @media (min-width: 560px) { .card .txt { padding: 0 14px; } }
 html.tv .card .txt { padding: 0 1rem; }
 .league { color: var(--muted); font-size: .85rem; display: flex; align-items: center; gap: 6px; }
-.league i { flex: none; width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-/* One line: a long league name ends in "…" rather than pushing the line in two. */
-.league .lname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .teams { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: 1.4rem; font-size: clamp(1.3rem, 1.15rem + .5vw, 1.6rem); line-height: 1.05; margin: 3px 0; overflow-wrap: anywhere; }
 .meta { color: var(--muted); font-size: .9rem; }
 @media (min-width: 560px) { .card .meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
@@ -170,6 +167,11 @@ html.tv .stage { margin: 0; border-radius: var(--radius); overflow: hidden; }
 html:not(.tv) .stage .shield { display: none; }
 /* The stage clips outside shadows: the player's focus ring is drawn inside. */
 html.tv .stage .shield:focus { box-shadow: inset 0 0 0 .3rem #fff; border-radius: inherit; }
+/* The browser wouldn't start the video by itself: OK will (startPlayer). */
+.stage .shield .play { display: none; }
+.stage.needs-ok .shield { background: rgba(0, 0, 0, .55); display: flex; align-items: center; justify-content: center; }
+.stage.needs-ok .shield .play { display: flex; width: 6rem; height: 6rem; border-radius: 50%; background: var(--accent); align-items: center; justify-content: center; }
+.stage.needs-ok .shield .play svg { width: 3rem; height: 3rem; fill: var(--on-accent); margin-left: .3rem; }
 .stage.full { position: fixed; inset: 0; top: 0; left: 0; right: 0; bottom: 0; z-index: 50; margin: 0; border-radius: 0; aspect-ratio: auto; padding: 0; height: auto; max-width: none; }
 /* A phone turned sideways: the video fills the screen; the rest is a scroll away. */
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 999px) {
@@ -398,3 +400,50 @@ html.tv .offer .fine, html.tv .offer .price small, html.tv .small { font-size: 1
 html.tv .dur, html.tv .badge { padding: .1rem .5rem; }
 html.tv .league { font-size: .92rem; }  /* date, dot and league on one line of a quarter-width card */
 html.tv .chip .n { width: 1.6rem; height: 1.6rem; font-size: .85rem; }  /* a number in a badge: bold, on its own disc */
+
+/* Presets (Settings › Leagues, first run): name, what it holds, its size. The country's league is
+   named only on the focused or pointed one. */
+.presets .option .count { color: var(--accent); margin-top: 4px; font-size: .85rem; }
+.presets .option .home { display: none; font-style: normal; }
+.presets .option:focus .home, .presets .option:hover .home { display: inline; }
+@media (min-width: 600px) { .presets { grid-template-columns: minmax(0, 1fr); max-width: 40rem; } }
+.onb-leagues .presets { margin-top: 8px; }
+.more-leagues { margin-top: 22px; }
+.link { background: none; border: 0; color: var(--muted); font: inherit; padding: 6px 10px; margin-left: -10px; border-radius: 8px; cursor: pointer; }
+.link:hover { color: #fff; }
+html.tv .link:focus { background: #fff; color: var(--bg); box-shadow: none; }
+html.tv .presets .option .count { font-size: 1rem; }
+
+/* Settings › Leagues: four compact tiles a row (two on a phone). Followed: the league's colour fading
+   out, a green outline, its place on the home screen; not followed: dark, a stripe of its colour. */
+.ltiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 720px) { .ltiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+html.tv .ltiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; }
+.ltile { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 40px; padding: 0 32px 0 13px;
+  border: 2px solid transparent; border-radius: 10px; background: var(--panel); color: #fff; text-align: left; cursor: pointer;
+  font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: 1.05rem; letter-spacing: .02em; text-transform: uppercase; }
+.ltile::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--c); }
+.ltile.on { border-color: var(--accent); }
+.ltile.on::before { width: 100%; opacity: .75; background: linear-gradient(90deg, var(--c), transparent); }
+.ltile .fl, .ltile .nm, .ltile .rk { position: relative; }
+.ltile .fl { flex: none; margin-right: 6px; font-family: Barlow, system-ui, sans-serif; font-size: .85rem; }
+.ltile .nm { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ltile .rk { position: absolute; right: 7px; top: 50%; margin-top: -10px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--accent); color: var(--on-accent); font: 700 .75rem/20px Barlow, system-ui, sans-serif; text-align: center; }
+@media (hover: hover) and (pointer: fine) { .ltile:hover { background-color: var(--panel2); } }
+html.tv .ltile { min-height: 2.5rem; padding-right: 2.4rem; font-size: 1.1rem; }
+html.tv .ltile:focus { transform: scale(1.05); }
+html.tv .ltile .rk { width: 1.5rem; height: 1.5rem; margin-top: -.75rem; font-size: .85rem; line-height: 1.5rem; }
+@media (max-width: 719px) { html:not(.tv) .ltile { min-height: 46px; padding-top: 4px; padding-bottom: 4px; } html:not(.tv) .ltile .nm { white-space: normal; line-height: 1.05; } }
+
+/* Flags as pictures (app.js flag): the height of the text, a hair of rounding. */
+img.flag { display: inline-block; width: auto; height: .8em; vertical-align: -.05em; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
+.flag-g { font-style: normal; }
+.ltile .fl img.flag { height: .75em; vertical-align: 0; }
+/* The league on a card: its flag and short code. */
+.card .league .lcode { white-space: nowrap; font-weight: 600; letter-spacing: .03em; }
+/* "Select all / none" of a group: a green word at the heading's height, framed only when focused. */
+.glink { background: none; border: 0; padding: 4px 8px; margin-left: -4px; border-radius: 8px; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+.glink:hover { text-decoration: underline; }
+html.tv .glink { font-size: 1rem; }
+html.tv .glink:focus { box-shadow: 0 0 0 .22rem #fff; text-decoration: none; }

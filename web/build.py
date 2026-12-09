@@ -33,7 +33,9 @@ vpn_on_more vpn_on_back perk_unblock perk_devices perk_simple perk_privacy perk_
 round_md round_week round_week_of stage_league_stage stage_playoffs stage_last_16 stage_quarter_finals
 stage_semi_finals stage_final stage_play_in stage_first_round stage_conf_semis stage_conf_finals stage_finals
 clubs clubs_all clubs_none clubs_count clubs_empty vpn_state_on vpn_state_off vpn_change_country
-region_europe region_americas region_asia region_world sport_all sport_none
+region_europe region_americas region_middle_east region_asia region_world sport_all sport_none
+presets_t presets_h preset_essential preset_essential_h preset_scout preset_scout_h preset_all preset_all_h
+preset_custom preset_custom_h preset_home preset_count more_leagues phone_presets_h
 reset_title reset_h reset_btn reset_confirm_t reset_confirm_h cancel only_here only_here_off only_here_on hidden_here hidden_here_action
 mode_t mode_local_h mode_intl_h ready_t ready_h go_watch go_customize
 opens_youtube switch_to_intl switch_to_local blocked_only
@@ -94,6 +96,8 @@ def build() -> None:
     (OUT / "vpn").mkdir(exist_ok=True)
     for logo in sorted((RES / "drawable-nodpi").glob("vpn_*.png")):
         shutil.copyfile(logo, OUT / "vpn" / logo.name.removeprefix("vpn_"))
+    # Flags as small pictures: Windows and older TVs don't draw emoji flags (flag-icons, MIT).
+    shutil.copytree(SRC / "flags", OUT / "flags")
     (OUT / "icon.png").unlink(missing_ok=True)
     (OUT / "manifest.webmanifest").write_text(json.dumps({
         "name": "Ralenti", "short_name": "Ralenti", "start_url": "./", "scope": "./",
