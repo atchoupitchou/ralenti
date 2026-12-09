@@ -477,10 +477,9 @@
   var view = { name: "home" }, scrollMemory = {};
   function route() {
     var h = location.hash.replace(/^#\/?/, "");
-    if (!prefs.onboarded && h.indexOf("welcome") !== 0) {
-      if (h.indexOf("m/") === 0) try { sessionStorage.setItem(STORE + ".after", "#/" + h); } catch (e) { /* ignore */ }
-      location.replace("#/welcome"); return null;
-    }
+    // A shared game opens at once, with the defaults for the country; the first-run questions come
+    // when the visitor leaves it for the home screen.
+    if (!prefs.onboarded && h.indexOf("welcome") !== 0 && h.indexOf("m/") !== 0) { location.replace("#/welcome"); return null; }
     if (h.indexOf("m/") === 0) return { name: "game", id: decodeURIComponent(h.slice(2)) };
     if (h === "settings") return { name: "settings" };
     if (h === "vpn") return { name: "vpn" };
@@ -1349,11 +1348,7 @@
   // ---------- First run ----------
 
   var onbFrom = null; // the step shown last: where the bar starts from and which way the step slides in
-  function onbDone() {
-    prefs.onboarded = true; save();
-    var after = null; try { after = sessionStorage.getItem(STORE + ".after"); sessionStorage.removeItem(STORE + ".after"); } catch (e) { /* ignore */ }
-    location.replace(after || "#/");
-  }
+  function onbDone() { prefs.onboarded = true; save(); location.replace("#/"); }
   /** Local (what YouTube shows in your country) or international (every country, a VPN for the rest).
    *  A tile chooses and moves on (Settings.kt ModePicker). */
   function modeOptions(onPick) {
