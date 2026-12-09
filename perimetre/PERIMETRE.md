@@ -1,6 +1,6 @@
 # Ce que Ralenti couvre aujourd'hui
 
-*État au 8 décembre 2026, appli 0.9.0. À tenir à jour à chaque ajout ou retrait.*
+*État au 8 décembre 2026, appli 0.10.0. À tenir à jour à chaque ajout ou retrait.*
 
 ## En une phrase
 
@@ -126,7 +126,8 @@ Pas encore défini noir sur blanc. Ce que l'appli suppose aujourd'hui :
 - avec ou sans VPN. Depuis la 0.9.0, un bouton en haut à droite choisit entre **Local** (seulement
   les résumés visibles dans le pays où YouTube nous place, sans bouton VPN) et **International**
   (tous les diffuseurs ; l'appli montre l'état du VPN et le pays, et propose de changer de pays
-  plutôt que d'acheter un VPN). Au premier lancement, l'appli demande « As-tu un VPN ? ». Sans VPN,
+  plutôt que d'acheter un VPN). Depuis la 0.10.0, le premier lancement fait choisir Local (par défaut) ou International, puis
+  propose de regarder tout de suite ou de personnaliser. Sans VPN,
   le mode local garde de 570 à 880 matchs sur 1 155 selon le pays : les championnats presque en
   entier, beaucoup moins de coupes d'Europe.
 
