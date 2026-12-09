@@ -170,14 +170,15 @@
     var firstFeed = !feed;
     return fetch(FEED_URL, { cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
-      return r.json();
-    }).then(function (f) {
-      setFeed(f); feedError = null;
-      try { sessionStorage.setItem(STORE + ".feed", JSON.stringify(f)); } catch (e) { /* too big or private */ }
+      return r.text();
+    }).then(function (text) {
+      setFeed(JSON.parse(text)); feedError = null;
+      // The text itself, kept for a quick start after YouTube: no second copy made by stringify.
+      try { sessionStorage.setItem(STORE + ".feed", text); } catch (e) { /* too big or private */ }
     }).catch(function (e) { feedError = e.message || String(e); }).then(function () {
       render();
       // On a TV the first games arrive after the header got the focus: the remote starts on them.
-      if (TV && firstFeed && feed) focusFirst();
+      if (TV && firstFeed && feed && !resumeFocus()) focusFirst();
     });
   }
 
@@ -312,6 +313,21 @@
   }
   function fmtLabel(f) { return t(f === "short" ? "fmt_short" : f === "condensed" ? "fmt_condensed" : "fmt_extended"); }
   function thumb(id) { return "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg"; }
+  // A thumbnail fetched when it nears the screen. TV browsers before Chromium 76 (Tizen 5.5, webOS 5)
+  // ignore loading="lazy" and would decode a hundred images at once: an observer does it for them.
+  var lazyIO = !("loading" in HTMLImageElement.prototype) && window.IntersectionObserver
+    ? new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        lazyIO.unobserve(e.target); e.target.src = e.target.getAttribute("data-src");
+      });
+    }, { rootMargin: "600px 0px" }) : null;
+  function thumbImg(id) {
+    if (!lazyIO) return el("img", { src: thumb(id), alt: "", loading: "lazy" });
+    var i = el("img", { alt: "", "data-src": thumb(id) });
+    lazyIO.observe(i);
+    return i;
+  }
   function source(key) { return (feed && feed.sources && feed.sources[key]) || { name: key, country: "" }; }
   function followed() {
     return prefs.leagues.filter(function (k) { return leaguesByKey[k]; }).map(function (k) { return leaguesByKey[k]; });
@@ -395,6 +411,7 @@
   }
   window.addEventListener("hashchange", function () {
     scrollMemory[view.key] = window.scrollY;
+    if (lastFocusKey) focusMemory[view.key] = lastFocusKey;
     var cameFromApp = true;
     var r = route(); if (!r) return;
     r.cameFromApp = cameFromApp;
@@ -406,6 +423,7 @@
     else showView(r);
   });
 
+  var lastFocusKey = null, focusMemory = {};
   function showView(r) {
     if (view.name === "game" && r.name !== "game") destroyPlayer();
     r.key = location.hash || "#/";
@@ -413,7 +431,10 @@
     render();
     var y = scrollMemory[r.key];
     window.scrollTo(0, r.name === "home" && y ? y : 0);
-    if (TV) focusFirst();
+    if (TV) {
+      var was = focusMemory[r.key] && app.querySelector('[data-key="' + focusMemory[r.key] + '"]');
+      if (was && focusables().indexOf(was) >= 0) was.focus({ preventScroll: true }); else focusFirst();
+    }
   }
 
   // ---------- Rendering ----------
@@ -606,12 +627,12 @@
     var meta = source(v.src).official ? [] : [source(v.src).short || source(v.src).name];
     return button({ class: "card", "data-key": "m-" + m.id, onclick: function () { go("#/m/" + encodeURIComponent(m.id)); } },
       el("div", { class: "thumb" },
-        el("img", { src: thumb(v.id), alt: "", loading: "lazy" }),
+        thumbImg(v.id),
         v.dur ? el("span", { class: "dur" }, duration(v.dur)) : null,
         blocked ? el("span", { class: "lock", html: ICON.lock }) : null),
       el("div", { class: "txt" },
         el("div", { class: "league" }, el("time", { class: "kick" }, kickLabel(m)),
-          showLeague ? [el("i", { style: "background:" + safeColor(lg.color) }), lg.name] : null),
+          showLeague ? [el("i", { style: "background:" + safeColor(lg.color) }), el("span", { class: "lname" }, lg.name)] : null),
         el("div", { class: "teams" }, m.home + " – " + m.away),
         youtubeOnly(v) ? el("div", { class: "yt-note" }, t("opens_youtube")) : null,
         // Opens in YouTube: that line alone, never cut (Android cards).
@@ -698,14 +719,14 @@
           vpnState() === "on" ? t("vpn_change_country") : t("vpn_headline"))) : null,
       el("div", { class: "actions" },
         TV ? null : button({ class: "btn ghost", "data-key": "full", onclick: fullscreen }, t("web_fullscreen")),
-        playing ? el("a", { class: "btn ghost focusable", "data-key": "yt", href: "https://www.youtube.com/watch?v=" + cur.id, target: "_blank", rel: "noopener" }, t("web_open_youtube")) : null),
+        playing ? el("a", { class: "btn ghost focusable", "data-key": "yt", href: "https://www.youtube.com/watch?v=" + cur.id, target: TV ? null : "_blank", rel: "noopener" }, t("web_open_youtube")) : null),
       TV && playing ? el("div", { class: "hint" }, t("web_remote")) : null
     ]);
     add(list, player.list.map(function (v, i) {
       var src = source(v.src), a = availableIn(v, prefs.country);
       return button({ class: "version" + (v.id === cur.id ? " on" : ""), "data-key": "v-" + v.id,
         onclick: function () { switchTo(v); } },
-        el("div", { class: "thumb" }, el("img", { src: thumb(v.id), alt: "", loading: "lazy" }),
+        el("div", { class: "thumb" }, thumbImg(v.id),
           v.dur ? el("span", { class: "dur" }, duration(v.dur)) : null),
         el("div", { class: "txt" },
           el("div", { class: "name" }, flag(src.country) + " " + (src.short || src.name),
@@ -735,11 +756,11 @@
     stage = stage || player.stageEl; if (!stage) return;
     stage.textContent = "";
     stage.appendChild(el("div", { class: "poster" + (ytOnly ? " yt-only" : ""), style: "background-image:url(" + thumb(v.id) + ")" },
-      msg ? el("div", { class: "msg" }, ytOnly ? el("a", { class: "btn focusable", "data-key": "poster-yt", href: "https://www.youtube.com/watch?v=" + v.id, target: "_blank", rel: "noopener" },
+      msg ? el("div", { class: "msg" }, ytOnly ? el("a", { class: "btn focusable", "data-key": "poster-yt", href: "https://www.youtube.com/watch?v=" + v.id, target: TV ? null : "_blank", rel: "noopener" },
           el("span", { class: "ico", html: ICON.play }), t("web_watch_yt")) : null,
         el("div", { class: "why" }, msg),
         ytOnly ? null : el("div", null,
-          el("a", { class: "btn focusable", "data-key": "poster-yt", href: "https://www.youtube.com/watch?v=" + v.id, target: "_blank", rel: "noopener" }, t("web_open_youtube"))))
+          el("a", { class: "btn focusable", "data-key": "poster-yt", href: "https://www.youtube.com/watch?v=" + v.id, target: TV ? null : "_blank", rel: "noopener" }, t("web_open_youtube"))))
         : el("div", { class: "play", html: ICON.play })));
   }
 
@@ -1207,6 +1228,96 @@
       if (r.top < 140 && !best.classList.contains("chip")) window.scrollBy(0, r.top - 160);
     }
   }
+  // ---------- Flexbox gap where the browser lacks it (Chromium < 84: Samsung TVs before 2022, Tizen 5.5 / 6.0) ----------
+
+  var flexGap = (function () {
+    var d = document.createElement("div");
+    d.style.cssText = "display:flex;flex-direction:column;row-gap:1px;position:absolute";
+    d.appendChild(document.createElement("div")); d.appendChild(document.createElement("div"));
+    document.documentElement.appendChild(d);
+    var ok = d.scrollHeight === 1;
+    d.parentNode.removeChild(d);
+    return ok;
+  })();
+  /** The gap of each flex box as margins on its children: before each one in a row, under each one
+   *  in a column, and right and under each one when rows wrap. Margins set in the stylesheet stay. */
+  function gapFallback(root) {
+    if (flexGap) return;
+    var all = [root].concat([].slice.call(root.querySelectorAll("*")));
+    for (var i = 0; i < all.length; i++) {
+      var box = all[i], cs = getComputedStyle(box);
+      if (cs.display !== "flex" && cs.display !== "inline-flex") continue;
+      var cg = parseFloat(cs.columnGap) || 0, rg = parseFloat(cs.rowGap) || 0;
+      if (!cg && !rg) continue;
+      var col = cs.flexDirection.indexOf("column") === 0, wrap = cs.flexWrap !== "nowrap";
+      var kids = [].filter.call(box.children, function (k) { return getComputedStyle(k).position !== "absolute" && getComputedStyle(k).display !== "none"; });
+      kids.forEach(function (k, j) {
+        var ks = getComputedStyle(k);
+        var set = function (side, v) { if (v && !parseFloat(ks["margin" + side]) && ks["margin" + side] !== "auto") k.style["margin" + side] = v + "px"; };
+        if (col) { if (j) set("Top", rg); }
+        else if (wrap) { if (j < kids.length - 1) set("Right", cg); set("Bottom", rg); }
+        else if (j) set("Left", cg);
+      });
+      // Wrapped rows: the last row's margin taken back, so the box is no taller than with gap.
+      if (!col && wrap && rg && kids.length && !box.style.marginBottom) box.style.marginBottom = (parseFloat(cs.marginBottom) || 0) - rg + "px";
+    }
+  }
+  if (!flexGap) new MutationObserver(function (ms) {
+    // Each box once, a box inside another already done skipped.
+    var boxes = [];
+    ms.forEach(function (m) { if (m.addedNodes.length && boxes.indexOf(m.target) < 0) boxes.push(m.target); });
+    boxes.forEach(function (b) {
+      if (!b.isConnected || boxes.some(function (o) { return o !== b && o.contains(b); })) return;
+      gapFallback(b);
+    });
+  }).observe(document.getElementById("app"), { childList: true, subtree: true });
+
+  // ---------- On a TV: the focus never lost, the pointer moves it, and back from YouTube where you were ----------
+
+  var lastKey = 0;
+  document.addEventListener("keydown", function () { lastKey = Date.now(); }, true);
+  if (TV) {
+    // A click on nothing, or the focused button redrawn away: the ring comes back at once.
+    document.addEventListener("focusout", function () {
+      setTimeout(function () {
+        var a = document.activeElement;
+        if (document.hidden || (a && a !== document.body && a !== document.documentElement)) return;
+        if (!resumeFocus(true)) focusFirst();
+      }, 50);
+    });
+    document.addEventListener("focusin", function (e) {
+      var k = e.target && e.target.getAttribute && e.target.getAttribute("data-key");
+      if (k) lastFocusKey = k;
+    });
+    // Samsung's pointer mode: what the pointer is on takes the focus, so the arrows go on from there.
+    // Not while keys are pressed (the page scrolling under a still pointer).
+    document.addEventListener("mousemove", function (e) {
+      if (Date.now() - lastKey < 800) return;
+      var f = e.target && e.target.closest && e.target.closest(".focusable");
+      if (f && f !== document.activeElement && focusables().indexOf(f) >= 0) f.focus({ preventScroll: true });
+    });
+    // Leaving for YouTube in the same tab: the page, button and scroll to come back to.
+    window.addEventListener("pagehide", function () {
+      try { sessionStorage.setItem(STORE + ".resume", JSON.stringify({ hash: location.hash || "#/", key: lastFocusKey, y: window.scrollY })); } catch (e) { /* ignore */ }
+    });
+    window.addEventListener("pageshow", function (e) { if (e.persisted) resumeFocus(); });
+  }
+  /** Back from YouTube (or the focus lost): the button it was on, if this page has it. */
+  function resumeFocus(lost) {
+    var want = null, y = null;
+    if (lost) want = lastFocusKey;
+    else try {
+      var r = JSON.parse(sessionStorage.getItem(STORE + ".resume") || "null");
+      if (r && r.hash === (location.hash || "#/")) { want = r.key; y = r.y; }
+    } catch (e) { /* ignore */ }
+    var t = want && app.querySelector('[data-key="' + want + '"]');
+    if (!t || focusables().indexOf(t) < 0) return false;
+    if (y != null) window.scrollTo(0, y);
+    t.focus({ preventScroll: y != null });
+    if (!lost) try { sessionStorage.removeItem(STORE + ".resume"); } catch (e) { /* ignore */ }
+    return true;
+  }
+
   var BACK_KEYS = { 10009: 1, 461: 1, 8: 1, 27: 1, 166: 1 };  // Tizen, webOS, Backspace, Escape, BrowserBack
   document.addEventListener("keydown", function (e) {
     var tag = (e.target && e.target.tagName) || "";
@@ -1215,7 +1326,7 @@
     var onPlayer = document.activeElement && document.activeElement.classList.contains("shield");
     if (onPlayer && (k === "ArrowLeft" || code === 37)) { seek(-10); e.preventDefault(); return; }
     if (onPlayer && (k === "ArrowRight" || code === 39)) { seek(10); e.preventDefault(); return; }
-    if (code === 415 || code === 19 || k === "MediaPlayPause" || k === " " && onPlayer) { togglePlay(); e.preventDefault(); return; }
+    if (code === 415 || code === 19 || code === 10252 || k === "MediaPlayPause" || k === " " && onPlayer) { togglePlay(); e.preventDefault(); return; }
     if (code === 412) { seek(-10); return; }
     if (code === 417) { seek(10); return; }
     if (tag === "SELECT" && (code === 38 || code === 40)) return;  // the list itself
@@ -1234,7 +1345,7 @@
 
   try { var cached = sessionStorage.getItem(STORE + ".feed"); if (cached) setFeed(JSON.parse(cached)); } catch (e) { /* ignore */ }
   var first = route();
-  if (first) { first.key = location.hash || "#/"; view = first; render(); if (TV) focusFirst(); }
+  if (first) { first.key = location.hash || "#/"; view = first; render(); if (TV && !resumeFocus()) focusFirst(); }
   loadFeed(); loadGeo();
   // Fresh highlights when coming back to the tab, at most every five minutes.
   document.addEventListener("visibilitychange", function () {

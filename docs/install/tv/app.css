@@ -11,11 +11,13 @@
   color-scheme: dark;
   --bg: #0A1610; --panel: #15221B; --panel2: #1C2C23; --line: #26362D; --muted: #A7B3AC;
   --accent: #B6F000; --on-accent: #0A1610; --lock: #FF8A80;
-  --pad: 16px; --pad: clamp(16px, 10px + 2vw, 40px);
-  --gap: 12px; --gap: clamp(10px, 6px + 1vw, 20px);
-  --radius: 14px; --radius: clamp(12px, 9px + .5vw, 16px);
+  --pad: 16px; --gap: 12px; --radius: 14px;
   --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px); --safe-right: env(safe-area-inset-right, 0px);
+}
+/* Fluid sizes only where clamp() exists: an older TV browser would take it in a custom property and lose every padding. */
+@supports (width: clamp(1px, 2px, 3px)) {
+  :root { --pad: clamp(16px, 10px + 2vw, 40px); --gap: clamp(10px, 6px + 1vw, 20px); --radius: clamp(12px, 9px + .5vw, 16px); }
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--bg); color: #fff; font: 400 16px/1.45 Barlow, system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
@@ -61,7 +63,7 @@ html.tv .brand img { height: 2.4rem; } html.tv .brand span { font-size: 2.6rem; 
 .offers-fold summary { color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 8px 0; display: inline-block; }
 .offers-fold[open] summary { margin-bottom: 12px; }
 @media (max-width: 400px) { .top { gap: 6px; } .where-btn { padding-right: 10px; } .where-btn .code { display: none; } }
-html.tv .where-btn { min-height: 2.6rem; padding: .2rem .9rem .2rem .6rem; font-size: .95rem; }
+html.tv .where-btn { min-height: 2.6rem; padding: .2rem .9rem .2rem .6rem; font-size: 1rem; }
 html.tv .where-btn .pin svg { width: 1.3rem; height: 1.3rem; }
 @media (hover: hover) and (pointer: fine) { .where-btn:hover { background: var(--panel); border-color: var(--panel2); } }
 .icon-btn { width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none; transition: background-color .15s; }
@@ -115,7 +117,9 @@ html.tv .lock { width: 2.6rem; height: 2.6rem; right: .6rem; top: .6rem; } html.
 @media (min-width: 560px) { .card .txt { padding: 0 14px; } }
 html.tv .card .txt { padding: 0 1rem; }
 .league { color: var(--muted); font-size: .85rem; display: flex; align-items: center; gap: 6px; }
-.league i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.league i { flex: none; width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+/* One line: a long league name ends in "…" rather than pushing the line in two. */
+.league .lname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .teams { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: 1.4rem; font-size: clamp(1.3rem, 1.15rem + .5vw, 1.6rem); line-height: 1.05; margin: 3px 0; overflow-wrap: anywhere; }
 .meta { color: var(--muted); font-size: .9rem; }
 @media (min-width: 560px) { .card .meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
@@ -162,14 +166,14 @@ html.tv .stage { margin: 0; border-radius: var(--radius); overflow: hidden; }
 .poster .msg { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px; padding-top: 48px; background: linear-gradient(transparent, rgba(0,0,0,.9)); text-align: center; text-wrap: balance; }
 .poster .msg .btn { margin-top: 10px; }
 /* On a TV the player itself takes the focus (our keys drive it); the iframe never does. */
-.stage .shield { position: absolute; inset: 0; z-index: 2; }
+.stage .shield { position: absolute; inset: 0; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; }
 html:not(.tv) .stage .shield { display: none; }
 /* The stage clips outside shadows: the player's focus ring is drawn inside. */
 html.tv .stage .shield:focus { box-shadow: inset 0 0 0 .3rem #fff; border-radius: inherit; }
 .stage.full { position: fixed; inset: 0; top: 0; left: 0; right: 0; bottom: 0; z-index: 50; margin: 0; border-radius: 0; aspect-ratio: auto; padding: 0; height: auto; max-width: none; }
 /* A phone turned sideways: the video fills the screen; the rest is a scroll away. */
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 999px) {
-  .game .stage { aspect-ratio: auto; height: 100vh; height: 100dvh; max-width: none; margin: 0 calc(-1 * max(var(--pad), var(--safe-left))) 0 calc(-1 * max(var(--pad), var(--safe-left))); border-radius: 0; }
+  .game .stage { aspect-ratio: auto; height: 100vh; height: 100dvh; max-width: none; margin: 0 calc(-1 * var(--pad)); margin: 0 calc(-1 * max(var(--pad), var(--safe-left))) 0 calc(-1 * max(var(--pad), var(--safe-left))); border-radius: 0; }
 }
 .game h1 { font-size: 2rem; font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.6rem); margin: 16px 0 4px; }
 html.tv .game h1 { font-size: 2.6rem; }
@@ -294,6 +298,7 @@ html.tv .offers { grid-template-columns: repeat(5, 1fr); }
 
 /* ---------- First visit ---------- */
 .onb { max-width: 760px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+  padding: calc(8px + var(--safe-top)) var(--pad) 0;
   padding: calc(8px + var(--safe-top)) max(var(--pad), var(--safe-right)) 0 max(var(--pad), var(--safe-left)); }
 html.tv .onb { max-width: 64rem; }
 .onb-top { display: flex; align-items: center; gap: 14px; min-height: 56px; }
@@ -366,7 +371,7 @@ html.tv .icon-only .ic svg { width: 1.3rem; height: 1.3rem; }
 .mode-switch { position: relative; display: inline-flex; align-items: center; padding: 3px; gap: 2px; min-height: 38px; border: 1px solid var(--line); border-radius: 999px; font-size: .85rem; font-weight: 600; white-space: nowrap; }
 .mode-switch span { padding: 5px 12px; border-radius: 999px; color: var(--muted); }
 .mode-switch span.on { background: var(--accent); color: var(--on-accent); }
-html.tv .mode-switch { min-height: 2.6rem; font-size: .95rem; padding: .2rem; }
+html.tv .mode-switch { min-height: 2.6rem; font-size: 1rem; padding: .2rem; }
 html.tv .mode-switch span { padding: .3rem .9rem; }
 @media (max-width: 400px) { .mode-switch span { padding: 5px 9px; } }
 
@@ -375,7 +380,7 @@ html.tv .mode-switch span { padding: .3rem .9rem; }
 .onb .mode-opts { margin-top: 22px; }
 .onb.intro .lead { margin-bottom: 6px; }
 /* Confirmation window (Reset). */
-.modal { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.66); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.modal { position: fixed; inset: 0; top: 0; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(0,0,0,.66); display: flex; align-items: center; justify-content: center; padding: 20px; }
 .modal-box { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; max-width: 30rem; width: 100%; }
 .modal-box h2 { margin: 0 0 8px; }
 .modal-box p { color: var(--muted); margin: 0 0 20px; }
@@ -385,3 +390,11 @@ html.tv .mode-switch span { padding: .3rem .9rem; }
 .option .facts { margin-top: 6px; color: #fff; font-size: .85rem; }
 /* Narrow phones: the logo alone, so the 📍, the switch and the gear fit beside it. */
 @media (max-width: 440px) { .brand span { display: none; } .top { gap: 4px; } .mode-switch span { padding: 5px 8px; } .where-btn.icon-only { width: 34px; } }
+
+/* TV: read from the sofa. Small print no smaller than Android TV's minimum (12sp, our 1rem here). */
+html.tv .meta, html.tv .yt-note, html.tv .dur, html.tv .badge, html.tv .chip, html.tv .hint, html.tv .blocked, html.tv .option span,
+html.tv .region .rname, html.tv .foot, html.tv .option .facts, html.tv .tip, html.tv .speed,
+html.tv .offer .fine, html.tv .offer .price small, html.tv .small { font-size: 1rem; }
+html.tv .dur, html.tv .badge { padding: .1rem .5rem; }
+html.tv .league { font-size: .92rem; }  /* date, dot and league on one line of a quarter-width card */
+html.tv .chip .n { width: 1.6rem; height: 1.6rem; font-size: .85rem; }  /* a number in a badge: bold, on its own disc */
