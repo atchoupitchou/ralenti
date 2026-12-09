@@ -8,6 +8,7 @@ The texts are perimetre/textes/legal.md (10 Dec 2026). The [brackets] are for th
 a draft shows them, marked, with a banner and noindex. French for now.
 """
 import re
+from datetime import date
 import sys
 from pathlib import Path
 
@@ -18,14 +19,16 @@ import vpn  # noqa: E402  (the same page frame as the VPN pages)
 ROOT = HERE.parent.parent
 # The languages the app speaks: one strings.xml each.
 N_LANGS = len(list((ROOT / "tv/app/src/main/res").glob("values*/strings.xml")))
+# A private person, no address published (LCEN art. 6-III-2). Once affiliate links earn money,
+# the publisher becomes professional and this needs a full identity.
+EDITOR = "Antoine Nguyen"
 MAIL = '<a href="mailto:contact@ralenti.app">contact@ralenti.app</a>'
 
 PAGES = {
     "mentions-legales": ("Mentions légales", "Qui édite et héberge ralenti.app.", f"""<h1>Mentions légales</h1>
 <h2>Éditeur</h2>
-<p>[Nom et prénom de l’éditeur, ou nom de la structure et numéro SIRET]<br>
-[Adresse] · {MAIL}<br>
-Directeur de la publication : [nom]</p>
+<p>{EDITOR}, particulier · {MAIL}<br>
+Directeur de la publication : {EDITOR}</p>
 <h2>Hébergement</h2>
 <ul>
 <li><b>Site et flux</b> : GitHub Pages, GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</li>
@@ -59,7 +62,7 @@ quand tu cliques. Nous ne recevons jamais ton identité.</li>
 <li><b>Tes droits (RGPD).</b> Comme nous ne gardons pas de données à ton sujet, il n’y a rien à consulter ni à effacer
 chez nous. Pour toute question : {MAIL}. Tu peux aussi saisir la <a href="https://www.cnil.fr">CNIL</a>.</li>
 </ul>
-<p class="small">Dernière mise à jour : [date de publication].</p>"""),
+<p class="small">Dernière mise à jour : {{date}}.</p>"""),
 
     "a-propos": ("À propos de Ralenti", "Une appli gratuite, sans publicité et sans compte, qui rassemble les résumés "
                  "officiels publiés sur YouTube.", f"""<h1>À propos de Ralenti</h1>
@@ -86,6 +89,12 @@ pages. Chaque lien concerné le dira, et le classement des offres n’en dépend
 <p>{MAIL}</p>"""),
 }
 
+def today_fr():
+    """The privacy page's update date: the day it is published."""
+    d = date.today()
+    return f"{d.day}{'er' if d.day == 1 else ''} {vpn.MONTHS_FR[d.month - 1]} {d.year}"
+
+
 DRAFT_CSS = """
   .draft { background: #3a2a00; border: 1px solid #b38600; color: #ffd75e; border-radius: var(--radius); padding: .8rem 1rem; margin-bottom: 1.6rem; }
   mark.todo { background: #ffd75e; color: #1a1400; border-radius: 4px; padding: 0 .25rem; }
@@ -96,7 +105,7 @@ BRACKETS = re.compile(r"\[[^\]<]+\]")
 def render(slug, draft):
     title, desc, body = PAGES[slug]
     up = "../"
-    body = body.replace("{up}", up)
+    body = body.replace("{up}", up).replace("{date}", today_fr())
     if draft:
         body = ('<p class="draft">Brouillon, non publié : les passages surlignés sont à remplir.</p>\n'
                 + BRACKETS.sub(lambda m: f'<mark class="todo">{m.group(0)}</mark>', body))
