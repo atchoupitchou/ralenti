@@ -614,7 +614,8 @@
           showLeague ? [el("i", { style: "background:" + safeColor(lg.color) }), lg.name] : null),
         el("div", { class: "teams" }, m.home + " – " + m.away),
         youtubeOnly(v) ? el("div", { class: "yt-note" }, t("opens_youtube")) : null,
-        meta.length ? el("div", { class: "meta" }, meta.join(" · ")) : null));
+        // Opens in YouTube: that line alone, never cut (Android cards).
+        meta.length && !youtubeOnly(v) ? el("div", { class: "meta" }, meta.join(" · ")) : null));
   }
   function safeColor(c) { return /^#[0-9A-Fa-f]{3,8}$/.test(c || "") ? c : "#888"; }
 
