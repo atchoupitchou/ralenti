@@ -1,10 +1,16 @@
 """Builds ralenti.app/tv, the web version of Ralenti (TV browsers, iPhone, iPad, computers).
 
 The texts come from the Android app (tv/app/src/main/res/values*/strings.xml), so both speak
-alike; strings.web.json adds the few the web needs on its own. Output: docs/install/tv/.
+alike; strings.web.json adds the few the web needs on its own.
 
-    python3 web/build.py
+    python3 web/build.py          the public version: docs/install/tv/ (ralenti.app/tv/)
+    python3 web/build.py --test   the test channel: docs/install/tv-test/ (ralenti.app/tv-test/),
+                                  marked TEST and kept out of search engines
+
+Every web change goes first to the test channel; /tv/ is built again only for a public version,
+when the user has said yes (CLAUDE.md, Versions).
 """
+import sys
 import hashlib
 import json
 import re
@@ -14,7 +20,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "web"
-OUT = ROOT / "docs" / "install" / "tv"
+TEST = "--test" in sys.argv[1:]
+OUT = ROOT / "docs" / "install" / ("tv-test" if TEST else "tv")
 RES = ROOT / "tv" / "app" / "src" / "main" / "res"
 LANGS = ["en", "fr", "de", "es", "it", "pt", "pt-BR", "th", "vi"]
 
@@ -107,6 +114,10 @@ def build() -> None:
     html = (SRC / "index.html").read_text(encoding="utf-8")
     for name, h in stamp.items():
         html = html.replace(f'"{name}"', f'"{name}?v={h}"')
+    if TEST:
+        html = html.replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
+        html = html.replace("</body>", '<div style="position:fixed;left:0;bottom:0;z-index:99;padding:2px 8px;'
+                            'background:#ff3b30;color:#fff;font:700 12px sans-serif;pointer-events:none">TEST</div>\n</body>', 1)
     (OUT / "index.html").write_text(html, encoding="utf-8")
     for p in sorted(OUT.iterdir()):
         print(p.relative_to(ROOT))
