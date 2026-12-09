@@ -55,7 +55,7 @@ Mesuré dans le flux en ligne le 8 décembre 2026, appli 0.7.5. Le flux garde 4 
 | Liga Portugal (`ligaportugal`) | Football | 40 | 6 | en, fr, pt, tr |
 | Saudi Pro League (`saudi`) | Football | 41 | 3 | ar, en, tr |
 | Süper Lig (`superlig`) | Football | 39 | 6 | en, es, fr, th, tr |
-| Pro League belge (`proleague`), 0.13.0 | Football | 37 | 1 | fr, nl (étiquetées en par erreur, signalé le 9 déc.) |
+| Pro League belge (`proleague`), 0.13.0 | Football | 37 | 1 | fr, nl (étiquetées en par erreur le 9 déc., corrigé par android, en ligne au prochain envoi) |
 | Super League grecque (`gsl`), 0.13.0 | Football | 18 | 4 | el |
 | Thai League 1 (`thaileague`) | Football | 29 | 2 | th |
 | V.League 1 (`vleague`) | Football | 27 | 2 | vi |
