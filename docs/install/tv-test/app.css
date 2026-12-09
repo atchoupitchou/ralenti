@@ -389,7 +389,7 @@ html.tv .mode-switch span { padding: .3rem .9rem; }
 .modal-acts { display: flex; gap: 12px; flex-wrap: wrap; }
 .btn.danger { color: var(--lock); }
 .card .yt-note { margin-top: 2px; }
-.option .facts { margin-top: 6px; color: #fff; font-size: .85rem; }
+.option .facts { display: block; margin-top: 6px; color: #fff; font-size: .85rem; }
 /* Narrow phones: the logo alone, so the 📍, the switch and the gear fit beside it. */
 @media (max-width: 440px) { .brand span { display: none; } .top { gap: 4px; } .mode-switch span { padding: 5px 8px; } .where-btn.icon-only { width: 34px; } }
 

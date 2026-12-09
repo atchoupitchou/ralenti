@@ -12,6 +12,8 @@
   var TV = /Tizen|Web0S|webOS|SMART-TV|SmartTV|NetCast|BRAVIA|HbbTV|CrKey|AFT/i.test(UA) ||
     /[?&]tv=1/.test(location.search);
   if (TV) document.documentElement.classList.add("tv");
+  // A mouse or a trackpad (a computer): "click", not "touch".
+  var MOUSE = !TV && !!(window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches);
   // Inside the Samsung TV app (web/tizen): the frame opens the YouTube app and leaves the app.
   var SHELL = /[?&]shell=tizen/.test(location.search) && window.parent !== window;
   function toShell(msg) { window.parent.postMessage(msg, "*"); }
@@ -1052,7 +1054,7 @@
     page.appendChild(el("h1", null, t("settings")));
     if (!feed) { page.appendChild(el("p", { class: "muted" }, t("loading"))); return page; }
 
-    page.appendChild(el("div", { class: "section" }, el("h2", null, t("presets_t")), el("p", null, t(TV ? "presets_h" : "phone_presets_h")), presetOptions(render)));
+    page.appendChild(el("div", { class: "section" }, el("h2", null, t("presets_t")), el("p", null, t(TV ? "presets_h" : MOUSE ? "web_presets_h_mouse" : "phone_presets_h")), presetOptions(render)));
     page.appendChild(el("div", { class: "section" }, el("h2", null, t("leagues")), el("p", null, t("phone_leagues_h")), leagueChips(render)));
     var shown = followed();
     if (shown.length > 1) {
