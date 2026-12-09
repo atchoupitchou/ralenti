@@ -2,7 +2,7 @@
 
 - **Proposée le :** 2026-12-09, par l'utilisateur
 - **Type :** plateforme (processus de publication) et écran
-- **Statut :** acceptée
+- **Statut :** en ligne (canal de test et journal ; 0.12.0 publique en attente du « oui »)
 
 ## L'idée
 1. « Je veux mieux maîtriser le versionning » : des versions intermédiaires qui ne partent pas chez
@@ -82,3 +82,8 @@ inaugurera la règle.
 2026-12-09 : l'utilisateur accepte (« oui, écris la proposition et confie-la à android et web »)
 et veut le journal lisible aujourd'hui. Confiée à Android (A, B, C côté appli, workflow et
 `CLAUDE.md`) et à web (appli web, `/tv-test/`, page du site).
+
+2026-12-09, plus tard (android) : 0.12.0-test.1 et test.2 sur le canal de test (`version-test.json`,
+prereleases GitHub) ; journal en 9 textes (pt-BR en plus) sur `ralenti.app/changelog.json` et
+`ralenti.app/nouveautes/` ; règle de publication ajoutée au `CLAUDE.md`. Côté web : Réglages ›
+Nouveautés et `/tv-test/`. La 0.12.0 publique attend la demande courte à l'utilisateur.
