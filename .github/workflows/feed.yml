@@ -78,6 +78,10 @@ jobs:
           if [ -f docs/site/matches.py ] && [ -d backend/out/matches ]; then
             python3 docs/site/matches.py --data backend/out/matches --out site
           fi
+          # VPN pages (what each country sees, the offers): from today's feed, never blocking the rest.
+          if [ -f docs/site/vpn.py ]; then
+            python3 docs/site/vpn.py --feed site/feed.json --out site || echo "vpn pages: failed"
+          fi
           # The latest released APK, kept next to the install guide as a fallback: once Cloudflare
           # proxies ralenti.app, ralenti.app/ralenti.apk (short URL for the TV) redirects to R2.
           gh release download --repo "${{ github.repository }}" --pattern ralenti.apk --dir site || true
