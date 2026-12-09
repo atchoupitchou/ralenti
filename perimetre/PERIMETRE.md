@@ -14,6 +14,9 @@ visible dans ton pays. Gratuit, sans pub, sans compte.
   italien, portugais du Portugal, portugais du Brésil (0.7.0), thaï, vietnamien. Chaque texte
   existe dans les neuf. Les traductions thaïes, vietnamiennes et brésiliennes n'ont pas été
   relues par une personne de langue maternelle.
+- **À venir (règle du 9 décembre : une ligue apporte la langue de son pays) :** japonais avec la
+  J1 (lancé), puis arabe pour la Saudi Pro League (après le japonais, avec une mise en page de
+  droite à gauche), puis coréen avec la K League en février.
 - **En cours (décidé le 9 décembre) :** néerlandais, turc et grec. Le site d'installation les
   parle depuis la 0.13.0 ; l'appli web est prête ; l'appli Android suit. Le journal des nouveautés
   est sur `ralenti.app/nouveautes/`.
