@@ -650,8 +650,38 @@
  "j1": {
   "saison": "2026-27",
   "journees": 38,
-  "source": "Journées 7 à 18 : dates des résumés de la chaîne J.LEAGUE International (émission « Weekly Highlights Show - Matchweek N ») ; 21 et 38 : J.League (jleague.jp/news/article/34294, 32304) ; reprise le 13 février 2027.",
+  "source": "soccergraph.com, « J1 League 2026-27 Schedule » (les 38 journées), recoupé avec les dates des résumés de la chaîne J.LEAGUE International pour les journées 7 à 18 ; reprise et fin de saison confirmées par la J.League (jleague.jp/news/article/34294, 32304).",
   "rounds": [
+   {
+    "n": 1,
+    "start": "2026-08-07",
+    "end": "2026-08-09"
+   },
+   {
+    "n": 2,
+    "start": "2026-08-14",
+    "end": "2026-08-15"
+   },
+   {
+    "n": 3,
+    "start": "2026-08-21",
+    "end": "2026-08-23"
+   },
+   {
+    "n": 4,
+    "start": "2026-08-29",
+    "end": "2026-08-29"
+   },
+   {
+    "n": 5,
+    "start": "2026-09-02",
+    "end": "2026-09-02"
+   },
+   {
+    "n": 6,
+    "start": "2026-09-05",
+    "end": "2026-09-06"
+   },
    {
     "n": 7,
     "start": "2026-09-11",
@@ -713,9 +743,99 @@
     "end": "2026-12-06"
    },
    {
+    "n": 19,
+    "start": "2026-12-12",
+    "end": "2026-12-13"
+   },
+   {
+    "n": 20,
+    "start": "2026-12-18",
+    "end": "2026-12-20"
+   },
+   {
     "n": 21,
     "start": "2027-02-13",
     "end": "2027-02-14"
+   },
+   {
+    "n": 22,
+    "start": "2027-02-19",
+    "end": "2027-02-21"
+   },
+   {
+    "n": 23,
+    "start": "2027-02-26",
+    "end": "2027-02-28"
+   },
+   {
+    "n": 24,
+    "start": "2027-03-05",
+    "end": "2027-03-07"
+   },
+   {
+    "n": 25,
+    "start": "2027-03-10",
+    "end": "2027-03-10"
+   },
+   {
+    "n": 26,
+    "start": "2027-03-13",
+    "end": "2027-03-14"
+   },
+   {
+    "n": 27,
+    "start": "2027-03-20",
+    "end": "2027-03-21"
+   },
+   {
+    "n": 28,
+    "start": "2027-04-02",
+    "end": "2027-04-04"
+   },
+   {
+    "n": 29,
+    "start": "2027-04-09",
+    "end": "2027-04-10"
+   },
+   {
+    "n": 30,
+    "start": "2027-04-16",
+    "end": "2027-04-17"
+   },
+   {
+    "n": 31,
+    "start": "2027-04-23",
+    "end": "2027-04-25"
+   },
+   {
+    "n": 32,
+    "start": "2027-04-29",
+    "end": "2027-04-29"
+   },
+   {
+    "n": 33,
+    "start": "2027-05-03",
+    "end": "2027-05-03"
+   },
+   {
+    "n": 34,
+    "start": "2027-05-07",
+    "end": "2027-05-09"
+   },
+   {
+    "n": 35,
+    "start": "2027-05-14",
+    "end": "2027-05-16"
+   },
+   {
+    "n": 36,
+    "start": "2027-05-21",
+    "end": "2027-05-23"
+   },
+   {
+    "n": 37,
+    "start": "2027-05-28",
+    "end": "2027-05-30"
    },
    {
     "n": 38,
@@ -730,6 +850,23 @@
     "end": "2027-02-12"
    }
   ],
-  "note": "Saison du 7 août 2026 au 6 juin 2027, 20 clubs. Les journées 19 et 20 se jouent en décembre avant la trêve (dates exactes à confirmer : environ 12-13 et 19-20 décembre). Les journées 22 à 37 (février à juin) sont à compléter depuis le calendrier officiel. Il y a des journées en semaine (11 le 21 octobre, 16 le 25 novembre) : on ne peut pas déduire la journée du seul week-end."
+  "note": "Saison du 7 août 2026 au 6 juin 2027, 20 clubs. Trêve du 21 décembre au 12 février. Journées en semaine : 5 (2 sept.), 11 (21 oct.), 16 (25 nov.), 25 (10 mars), 32 (29 avril, férié), 33 (3 mai, férié). Les journées futures sur un seul jour de week-end sont élargies du vendredi au dimanche. Trois matchs de la 16e se jouent le 16 décembre (exceptions). Le calendrier officiel des matchs à partir du 13 février était annoncé pour début décembre : à revérifier.",
+  "exceptions": [
+   {
+    "n": 16,
+    "date": "2026-12-16",
+    "match": "Gamba Osaka - Kashiwa Reysol"
+   },
+   {
+    "n": 16,
+    "date": "2026-12-16",
+    "match": "Kashima Antlers - Machida Zelvia"
+   },
+   {
+    "n": 16,
+    "date": "2026-12-16",
+    "match": "Kyoto Sanga - Vissel Kobe"
+   }
+  ]
  }
 }
