@@ -2035,6 +2035,7 @@ $device_css
       <p>$vpn1</p>
       <p>$vpn2</p>
       <p class="muted">$vpn3</p>
+      <p><a href="${up}${self}vpn/">$vpn_more →</a></p>
     </div>
   </section>
 
@@ -2060,7 +2061,7 @@ $device_css
 </main>
 
 <footer>
-  <div class="wrap">Ralenti · <a href="${up}tv/">ralenti.app/tv</a> · <a href="${up}nouveautes/">$news</a> · <a href="https://github.com/atchoupitchou/ralenti">$source</a> · $fonts</div>
+  <div class="wrap">Ralenti · <a href="${up}tv/">ralenti.app/tv</a> · <a href="${up}nouveautes/">$news</a> · <a href="${up}${self}vpn/">VPN</a> · <a href="${up}${self}a-propos/">$about</a> · <a href="${up}${self}mentions-legales/">$legal</a> · <a href="${up}${self}confidentialite/">$privacy</a> · <a href="https://github.com/atchoupitchou/ralenti">$source</a> · $fonts</div>
 </footer>
 <script>
   // On a phone, the language button opens and closes the list; a tap elsewhere or Escape closes it.
@@ -2289,6 +2290,7 @@ def build() -> list[Path]:
             pages=json.dumps({l: path(l) or "./" for l in LANGS}), root=ROOT_LANG,
             hints=json.dumps(LANG_HINT, ensure_ascii=False)) if lang == ROOT_LANG else ""
         strings = dict(T[lang])
+        strings.update(zip(("vpn_more", "about", "legal", "privacy"), FOOT[lang]))
         chips = "".join(f'<a href="#i-{d}" data-dev="{d}">{strings["dev_" + d]}</a>' for d in DEVICES)
         coverage = "".join(
             f'<div class="sport"><h3>{strings["sport_" + s]}</h3><ul>'
@@ -2325,6 +2327,23 @@ def build() -> list[Path]:
     robots.write_text("User-agent: *\nAllow: /\n\nSitemap: https://ralenti.app/sitemap.xml\n", encoding="utf-8")
     return written + [sitemap, robots]
 
+
+# The VPN and legal pages (docs/site/vpn.py, legal.py): the home's VPN section and the footer link to them.
+FOOT = {
+    "fr": ("Ce qu’on voit depuis ton pays", "À propos", "Mentions légales", "Confidentialité"),
+    "en": ("What plays in your country", "About", "Legal notice", "Privacy"),
+    "de": ("Was in deinem Land läuft", "Über Ralenti", "Impressum", "Datenschutz"),
+    "es": ("Lo que se ve desde tu país", "Acerca de", "Aviso legal", "Privacidad"),
+    "it": ("Cosa si vede dal tuo paese", "Chi siamo", "Note legali", "Privacy"),
+    "pt": ("O que se vê no teu país", "Sobre", "Informação legal", "Privacidade"),
+    "pt-BR": ("O que passa no seu país", "Sobre", "Aviso legal", "Privacidade"),
+    "nl": ("Wat er in jouw land speelt", "Over Ralenti", "Juridische informatie", "Privacy"),
+    "tr": ("Ülkende neler açılıyor", "Hakkında", "Yasal bilgiler", "Gizlilik"),
+    "el": ("Τι παίζει στη χώρα σου", "Σχετικά", "Νομικές πληροφορίες", "Απόρρητο"),
+    "ja": ("あなたの国で見られるもの", "Ralentiについて", "運営者情報", "プライバシー"),
+    "th": ("ดูอะไรได้บ้างในประเทศของคุณ", "เกี่ยวกับ", "ข้อมูลทางกฎหมาย", "ความเป็นส่วนตัว"),
+    "vi": ("Xem được gì ở nước bạn", "Giới thiệu", "Thông tin pháp lý", "Quyền riêng tư"),
+}
 
 SAMSUNG_PAGE = """<!DOCTYPE html>
 <html lang="fr">

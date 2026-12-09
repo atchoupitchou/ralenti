@@ -9,8 +9,8 @@ Standard library only, no network.
 
 Static HTML, readable without JavaScript, in the install site's look (its stylesheet is reused).
 A game counts as visible from a country when one of its checked videos plays there: the web
-app's availableIn rule. Only games with a checked video count. French for now; the other
-languages come with their texts.
+app's availableIn rule. Only games with a checked video count. In the site's 13 languages: French
+at /vpn/, the others at /<lang>/vpn/ (texts in vpn_texts.py).
 """
 import argparse
 import json
@@ -18,12 +18,14 @@ import sys
 from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
+from functools import lru_cache
 from string import Template
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "install"
 sys.path.insert(0, str(HERE))
 import build  # noqa: E402  (the install site: its stylesheet and fonts)
+import vpn_texts  # noqa: E402
 
 SITE = "https://ralenti.app"
 COUNTRIES = json.loads((HERE / "countries.json").read_text(encoding="utf-8"))
@@ -59,7 +61,7 @@ T = {
              "acheté les droits. Par exemple, Sky Italia pour l’Italie, CBS pour les États-Unis, CANAL+ pour la France.",
         why2="Résultat : le même match peut avoir cinq résumés officiels, et aucun visible là où tu es.",
         today="<b>Aujourd’hui, {from_c}</b>, Ralenti trouve un résumé visible pour <b>{n} matchs sur {total}</b> "
-              "({pct}\u202f%). Pour la Ligue des champions : <b>{ucl} sur {ucl_total}</b>. {from_us_cap}, c’est "
+              "({pct}). Pour la Ligue des champions : <b>{ucl} sur {ucl_total}</b>. {from_us_cap}, c’est "
               "{ucl_us} sur {ucl_total}.",
         to_countries="Ce qu’on voit pays par pays",
         app_t="Ce que fait Ralenti, sans VPN",
@@ -109,7 +111,7 @@ T = {
                                              "<a href=\"{up}confidentialite/\">politique de confidentialité</a>).")],
         # Countries
         c_title="Résumés de sport visibles {from_c}",
-        c_lead="{From_c}, {n} des {total} matchs récents ont au moins un résumé officiel visible ({pct}\u202f%). Voici, "
+        c_lead="{From_c}, {n} des {total} matchs récents ont au moins un résumé officiel visible ({pct}). Voici, "
                "compétition par compétition, ce qui s’ouvre chez toi et ce qui ne s’ouvre qu’ailleurs.",
         c_better="mieux {from_c}, {n}/{total}",
         c_comp="Compétition", c_visible="Visibles", c_best="Le plus ouvert depuis",
@@ -122,10 +124,11 @@ T = {
         i_lead="La part des matchs récents qui ont au moins un résumé officiel visible, pays par pays, et la "
                "compétition la plus bloquée.",
         i_country="Pays", i_share="Matchs visibles", i_worst="La plus bloquée",
-        back="Le guide VPN", home="Accueil",
-        lang_note="",
+        back="Le guide VPN", home="Accueil", legal="Mentions légales", privacy="Confidentialité", about="À propos",
     ),
 }
+T.update(vpn_texts.T)
+LANGS = build.LANGS
 
 
 def plays(v, country):
@@ -149,17 +152,25 @@ class Stats:
     def visible(self, m, c):
         return any(plays(v, c) for v in m["videos"])
 
+    @lru_cache(maxsize=None)
     def count(self, c, league=None):
         games = [m for m in self.games if league is None or m["league"] == league]
         return sum(1 for m in games if self.visible(m, c)), len(games)
 
+    @lru_cache(maxsize=None)
     def by_league(self, c):
         """Football first, then basketball and rugby; within a sport, the feed's order."""
         order = ["football", "basketball", "rugby"]
         keys = [k for k in self.leagues if any(m["league"] == k for m in self.games)]
         keys.sort(key=lambda k: order.index(self.leagues[k]["sport"]) if self.leagues[k]["sport"] in order else 9)
-        return [(k, *self.count(c, k)) for k in keys]
+        return tuple((k, *self.count(c, k)) for k in keys)
 
+    @lru_cache(maxsize=None)
+    def best(self, c, league):
+        """Of the other countries, the one that sees the most games of the league."""
+        return max((x for x in COUNTRIES["codes"] if x != c), key=lambda x: self.count(x, league)[0])
+
+    @lru_cache(maxsize=None)
     def channels(self, c):
         """Channels whose checked videos mostly play from c, and those mostly blocked there."""
         seen = {}
@@ -182,12 +193,22 @@ def league_name(lg, lang):
 
 
 def num(n, lang="fr"):
-    """1 285 in French (a narrow no-break space between thousands)."""
-    return f"{n:,}".replace(",", "\u202f") if lang == "fr" else f"{n:,}"
+    """1 285 in French (a narrow no-break space between thousands); each language its own way."""
+    return f"{n:,}".replace(",", "\u202f") if lang == "fr" else vpn_texts.num(lang, n)
 
 
-def pct(a, b):
-    return round(100 * a / b) if b else 0
+def pct(a, b, lang=None):
+    """The share in whole percent; with lang, written as the language does ("63 %", "%63")."""
+    p = round(100 * a / b) if b else 0
+    if lang is None:
+        return p
+    return f"{p}\u202f%" if lang == "fr" else vpn_texts.percent(lang, p)
+
+
+def date_s(lang, y, m, d=None):
+    if lang == "fr":
+        return (f"{d}{'er' if d == 1 else ''} " if d else "") + f"{MONTHS_FR[m - 1]} {y}"
+    return vpn_texts.date(lang, y, m, d)
 
 
 def styles(up):
@@ -259,12 +280,13 @@ PAGE = Template("""<!DOCTYPE html>
 <meta name="description" content="$description">
 <meta name="theme-color" content="#0A1610">
 <link rel="canonical" href="https://ralenti.app/$self">
+$alternates
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ralenti">
 <meta property="og:url" content="https://ralenti.app/$self">
 <meta property="og:title" content="$title">
 <meta property="og:description" content="$description">
-<meta property="og:image" content="https://ralenti.app/assets/og-$code.jpg">
+<meta property="og:image" content="https://ralenti.app/assets/og-$og_code.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -274,36 +296,49 @@ PAGE = Template("""<!DOCTYPE html>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="$up"><img src="${up}assets/logo.svg" alt="" width="96" height="32"><span>Ralenti</span></a>
+    <a class="brand" href="$root"><img src="${up}assets/logo.svg" alt="" width="96" height="32"><span>Ralenti</span></a>
   </div>
 </header>
 <main class="wrap doc">
 $body
 </main>
 <footer>
-  <div class="wrap">Ralenti · <a href="$up">$home</a> · <a href="${up}tv/">ralenti.app/tv</a> · <a href="${up}vpn/">VPN</a> · <a href="${up}vpn/pays/">$countries</a></div>
+  <div class="wrap">Ralenti · <a href="$root">$home</a> · <a href="${up}tv/">ralenti.app/tv</a> · <a href="${root}vpn/">VPN</a> · <a href="${root}vpn/pays/">$countries</a> · <a href="${root}a-propos/">$about</a> · <a href="${root}mentions-legales/">$legal</a> · <a href="${root}confidentialite/">$privacy</a></div>
 </footer>
 </body>
 </html>
 """)
 
 
-def page(lang, path, title, description, body, up):
+def page(lang, path, title, description, body, up, langs=None):
+    """path: from the language's root ("vpn/pays/fr/"); up: from the page to the site's root."""
     t = T[lang]
-    return PAGE.substitute(code=lang, self=path, title=escape(title), description=escape(description), up=up,
-                           css=styles(up), extra=EXTRA_CSS, body=body, home=t["home"], countries=t["i_title"])
+    langs = LANGS if langs is None else langs
+    alternates = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}/{build.path(l)}{path}">' for l in langs)
+    return PAGE.substitute(code=lang, og_code=lang.lower(), self=build.path(lang) + path, title=escape(title),
+                           description=escape(description), up=up, root=up + build.path(lang), alternates=alternates,
+                           css=styles(up), extra=EXTRA_CSS, body=body, home=t["home"], countries=t["i_title"],
+                           legal=t["legal"], privacy=t["privacy"], about=t["about"])
 
 
 def from_c(lang, c):
-    return FROM_FR[c] if lang == "fr" else COUNTRIES["names"][lang][c]
+    """"depuis la France", "in the Netherlands", "Türkiye’de": the country with what the language puts around it."""
+    return FROM_FR[c] if lang == "fr" else vpn_texts.IN[lang][c]
+
+
+def up_to_root(lang, path):
+    """The way from a page at path (from the language's root) up to the site's root."""
+    return "../" * (build.path(lang) + path).count("/")
 
 
 def cap(s):
     return s[:1].upper() + s[1:]
 
 
-def guide(st, lang, country, up):
+def guide(st, lang, country):
     t = T[lang]
+    up = up_to_root(lang, "vpn/")
+    root = up + build.path(lang)
     n, total = st.count(country)
     ucl, ucl_total = st.count(country, "ucl")
     ucl_us, _ = st.count("US", "ucl")
@@ -311,11 +346,11 @@ def guide(st, lang, country, up):
     # The written rule: a free version first, then the cheapest, then by name.
     offers = sorted(offers, key=lambda o: (not o["free_tier"], o["price"], o["name"].lower()))
     month = st.feed.get("vpns", {}).get("checked", "")
-    month_s = f"{MONTHS_FR[int(month[5:7]) - 1]} {month[:4]}" if len(month) == 7 else month
+    month_s = date_s(lang, int(month[:4]), int(month[5:7])) if len(month) == 7 else month
 
     def cell(o, row):
         if row == "price":
-            return t["price"].format(p=f"{o['price']:.2f}".replace(".", ","))
+            return t["price"].format(p=f"{o['price']:.2f}".replace(".", ",")) if lang == "fr" else vpn_texts.price(lang, o["price"])
         if row == "devices":
             return t["unlimited"] if not o["devices"] else str(o["devices"])
         if row == "countries":
@@ -344,17 +379,18 @@ def guide(st, lang, country, up):
         f"<div class=\"offer\"><h3>{escape(o['name'])}</h3><dl>"
         + "".join(f"<dt>{t['row_' + r]}</dt><dd>{cell(o, r)}</dd>" for r in rows) + "</dl></div>" for o in offers)
         + "</div>")
-    opinion = "".join(f"<li><b>{escape(o['name'])}</b> : {t['opinion'][o['perk']]}</li>"
+    colon = "\u00a0: " if lang == "fr" else ("：" if lang == "ja" else ": ")
+    opinion = "".join(f"<li><b>{escape(o['name'])}</b>{colon}{t['opinion'][o['perk']]}</li>"
                       for o in offers if o.get("perk") in t["opinion"])
-    faq = "".join(f"<dt>{q}</dt><dd>{a.format(up=up)}</dd>" for q, a in t["faq"])
-    today = t["today"].format(from_c=from_c(lang, country), n=num(n), total=num(total), pct=pct(n, total), ucl=ucl,
+    faq = "".join(f"<dt>{q}</dt><dd>{a.format(up=root)}</dd>" for q, a in t["faq"])
+    today = t["today"].format(from_c=from_c(lang, country), n=num(n, lang), total=num(total, lang), pct=pct(n, total, lang), ucl=ucl,
                               ucl_total=ucl_total, ucl_us=ucl_us, from_us_cap=cap(from_c(lang, "US")))
     body = f"""<h1>{t['h1']}</h1>
 <h2>{t['why_t']}</h2>
 <p>{t['why1']}</p>
 <p>{t['why2']}</p>
 <div class="figure"><p>{today}</p></div>
-<p><a href="{up}vpn/pays/">{t['to_countries']} →</a></p>
+<p><a href="{root}vpn/pays/">{t['to_countries']} →</a></p>
 <h2>{t['app_t']}</h2>
 <p>{t['app1']}</p>
 <p>{t['app2']}</p>
@@ -377,15 +413,18 @@ def guide(st, lang, country, up):
     return page(lang, "vpn/", t["title"], t["description"], body, up)
 
 
-def country_page(st, lang, c, up, date):
+def country_page(st, lang, c, date):
     t = T[lang]
+    path = f"vpn/pays/{c.lower()}/"
+    up = up_to_root(lang, path)
+    root = up + build.path(lang)
     n, total = st.count(c)
     rows, sport = [], None
     for k, v, tot in st.by_league(c):
         if st.leagues[k]["sport"] != sport:
             sport = st.leagues[k]["sport"]
             rows.append(f"<tr class=\"sport\"><th colspan=\"3\" scope=\"colgroup\">{build.T[lang]['sport_' + sport]}</th></tr>")
-        best = max((x for x in COUNTRIES["codes"] if x != c), key=lambda x: st.count(x, k)[0])
+        best = st.best(c, k)
         bv, _ = st.count(best, k)
         alt = (f"{COUNTRIES['names'][lang][best]} ({bv}/{tot})" if bv > v else "–")
         under = (f"<span class=\"alt\">{t['c_better'].format(from_c=from_c(lang, best), n=bv, total=tot)}</span>"
@@ -395,32 +434,34 @@ def country_page(st, lang, c, up, date):
     open_, closed = st.channels(c)
     chips = lambda xs: "<ul class=\"chips\">" + "".join(f"<li>{escape(x)}</li>" for x in xs) + "</ul>"  # noqa: E731
     f = from_c(lang, c)
-    body = f"""<p class="crumbs"><a href="{up}vpn/">{t['back']}</a> › <a href="{up}vpn/pays/">{t['i_title']}</a></p>
-<h1>{t['c_title'].format(from_c=f)}</h1>
-<p>{t['c_lead'].format(From_c=cap(f), n=num(n), total=num(total), pct=pct(n, total))}</p>
+    lead = t["c_lead"].format(From_c=cap(f), n=num(n, lang), total=num(total, lang), pct=pct(n, total, lang))
+    title = t["c_title"].format(from_c=f, From_c=cap(f))
+    body = f"""<p class="crumbs"><a href="{root}vpn/">{t['back']}</a> › <a href="{root}vpn/pays/">{t['i_title']}</a></p>
+<h1>{title}</h1>
+<p>{lead}</p>
 <div class="tbl leagues"><table><thead><tr><th scope="col">{t['c_comp']}</th><th scope="col">{t['c_visible']}</th><th scope="col">{t['c_best']}</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table></div>
-<p>{t['c_after']} <a href="{up}vpn/">{t['c_how']}</a></p>
-<h2>{t['c_open_t'].format(from_c=f)}</h2>
+<p>{t['c_after']} <a href="{root}vpn/">{t['c_how']}</a></p>
+<h2>{t['c_open_t'].format(from_c=f, From_c=cap(f))}</h2>
 {chips(open_)}
-<h2>{t['c_closed_t'].format(from_c=f)}</h2>
+<h2>{t['c_closed_t'].format(from_c=f, From_c=cap(f))}</h2>
 {chips(closed)}
 <p class="small">{t['c_foot'].format(date=date)}</p>"""
-    title = t["c_title"].format(from_c=f)
-    desc = t["c_lead"].format(From_c=cap(f), n=num(n), total=num(total), pct=pct(n, total))
-    return page(lang, f"vpn/pays/{c.lower()}/", title, desc, body, up)
+    return page(lang, path, title, lead, body, up)
 
 
-def index_page(st, lang, up, date):
+def index_page(st, lang, date):
     t = T[lang]
+    up = up_to_root(lang, "vpn/pays/")
+    root = up + build.path(lang)
     rows = []
     for c in sorted(COUNTRIES["codes"], key=lambda c: -st.count(c)[0]):
         n, total = st.count(c)
         worst = min(st.by_league(c), key=lambda r: (r[1] / r[2]) if r[2] else 1)
         rows.append(f"<tr><th scope=\"row\"><a href=\"{c.lower()}/\">{escape(COUNTRIES['names'][lang][c])}</a></th>"
-                    f"<td class=\"num\">{num(n)} / {num(total)} ({pct(n, total)}\u202f%)<span class=\"bar\" style=\"width:{pct(n, total) * 0.8:.0f}px\"></span></td>"
+                    f"<td class=\"num\">{num(n, lang)} / {num(total, lang)} ({pct(n, total, lang)})<span class=\"bar\" style=\"width:{pct(n, total) * 0.8:.0f}px\"></span></td>"
                     f"<td>{escape(league_name(st.leagues[worst[0]], lang))} ({worst[1]}/{worst[2]})</td></tr>")
-    body = f"""<p class="crumbs"><a href="{up}vpn/">{t['back']}</a></p>
+    body = f"""<p class="crumbs"><a href="{root}vpn/">{t['back']}</a></p>
 <h1>{t['i_title']}</h1>
 <p>{t['i_lead']}</p>
 <div class="tbl"><table><thead><tr><th scope="col">{t['i_country']}</th><th scope="col">{t['i_share']}</th><th scope="col">{t['i_worst']}</th></tr></thead>
@@ -433,7 +474,6 @@ def main(feed_path, out):
     feed = json.loads(Path(feed_path).read_text(encoding="utf-8"))
     st = Stats(feed)
     d = datetime.fromtimestamp(feed.get("generated", 0), timezone.utc)
-    date = f"{d.day} {MONTHS_FR[d.month - 1]} {d.year}"
     written, urls = [], []
 
     def write(rel, html):
@@ -443,10 +483,13 @@ def main(feed_path, out):
         written.append(p)
         urls.append(f"{SITE}/{rel}/")
 
-    write("vpn", guide(st, "fr", "FR", "../"))
-    write("vpn/pays", index_page(st, "fr", "../../", date))
-    for c in COUNTRIES["codes"]:
-        write(f"vpn/pays/{c.lower()}", country_page(st, "fr", c, "../../../", date))
+    for lang in LANGS:
+        base = build.path(lang)
+        day = date_s(lang, d.year, d.month, d.day)
+        write(base + "vpn", guide(st, lang, "FR" if lang == "fr" else vpn_texts.HOME[lang]))
+        write(base + "vpn/pays", index_page(st, lang, day))
+        for c in COUNTRIES["codes"]:
+            write(f"{base}vpn/pays/{c.lower()}", country_page(st, lang, c, day))
 
     # Its own sitemap, added to robots.txt as matches.py does.
     (out / "sitemap-vpn.xml").write_text(
@@ -465,4 +508,4 @@ if __name__ == "__main__":
     ap.add_argument("--feed", required=True, type=Path, help="feed.json")
     ap.add_argument("--out", required=True, type=Path, help="the assembled site (vpn/ is written in it)")
     a = ap.parse_args()
-    print(f"vpn.py: {len(main(a.feed, a.out))} pages in {a.out}/vpn")
+    print(f"vpn.py: {len(main(a.feed, a.out))} pages in {a.out}, {len(LANGS)} languages")
