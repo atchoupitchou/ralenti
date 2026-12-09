@@ -447,6 +447,24 @@
       : d.toLocaleDateString(UI, { day: "numeric", month: "long" });
     return t("round_week_of", dm);
   }
+  /** A game's address to send, without the # robots never read: ralenti.app/tv/m/<id>. */
+  function shareUrl(m) {
+    return location.origin + location.pathname.replace(/[^\/]*$/, "") + "m/" + encodeURIComponent(m.id);
+  }
+  /** A phone's share sheet; with a mouse, the link is copied. */
+  function canShare() { return !!navigator.share && !MOUSE; }
+  function share(m) {
+    var url = shareUrl(m);
+    if (canShare()) { navigator.share({ title: m.home + " – " + m.away, url: url }).catch(function () { /* closed */ }); return; }
+    function copied() { toast(t("web_link_copied")); }
+    function old() {
+      var a = el("textarea", { readonly: "", style: "position:fixed;opacity:0" }); a.value = url;
+      document.body.appendChild(a); a.select();
+      try { document.execCommand("copy"); copied(); } catch (e) { /* nothing more to try */ }
+      a.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(copied, old); else old();
+  }
   var toastTimer = 0;
   function toast(msg) {
     var e = document.getElementById("toast");
@@ -459,7 +477,10 @@
   var view = { name: "home" }, scrollMemory = {};
   function route() {
     var h = location.hash.replace(/^#\/?/, "");
-    if (!prefs.onboarded && h.indexOf("welcome") !== 0) { location.replace("#/welcome"); return null; }
+    if (!prefs.onboarded && h.indexOf("welcome") !== 0) {
+      if (h.indexOf("m/") === 0) try { sessionStorage.setItem(STORE + ".after", "#/" + h); } catch (e) { /* ignore */ }
+      location.replace("#/welcome"); return null;
+    }
     if (h.indexOf("m/") === 0) return { name: "game", id: decodeURIComponent(h.slice(2)) };
     if (h === "settings") return { name: "settings" };
     if (h === "vpn") return { name: "vpn" };
@@ -810,6 +831,8 @@
           vpnState() === "on" ? t("vpn_change_country") : t("vpn_headline"))) : null,
       el("div", { class: "actions" },
         TV ? null : button({ class: "btn ghost", "data-key": "full", onclick: fullscreen }, t("web_fullscreen")),
+        TV ? null : button({ class: "btn ghost", "data-key": "share", onclick: function () { share(m); } },
+          canShare() ? t("web_share") : t("web_copy_link")),
         playing ? el("a", { class: "btn ghost focusable", "data-key": "yt", href: ytUrl(cur.id), target: TV ? null : "_blank", rel: "noopener" }, t("web_open_youtube")) : null),
       TV && playing ? el("div", { class: "hint" }, t("web_remote")) : null
     ]);
@@ -1326,7 +1349,11 @@
   // ---------- First run ----------
 
   var onbFrom = null; // the step shown last: where the bar starts from and which way the step slides in
-  function onbDone() { prefs.onboarded = true; save(); location.replace("#/"); }
+  function onbDone() {
+    prefs.onboarded = true; save();
+    var after = null; try { after = sessionStorage.getItem(STORE + ".after"); sessionStorage.removeItem(STORE + ".after"); } catch (e) { /* ignore */ }
+    location.replace(after || "#/");
+  }
   /** Local (what YouTube shows in your country) or international (every country, a VPN for the rest).
    *  A tile chooses and moves on (Settings.kt ModePicker). */
   function modeOptions(onPick) {

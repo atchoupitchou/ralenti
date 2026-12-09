@@ -7,6 +7,14 @@
 <title>Ralenti</title>
 <meta name="description" content="Ralenti: your games’ highlights, nothing else.">
 <meta name="theme-color" content="#0A1610">
+<script>
+  // A shared game, ralenti.app/tv/m/<id> (the server answers with this page): the app's own address,
+  // /tv/#/m/<id>, before anything loads, so the page's files are found next to it.
+  (function () {
+    var m = /^(.*\/)m\/([^\/]+)\/?$/.exec(location.pathname);
+    if (m && history.replaceState) history.replaceState(null, "", m[1] + "#/m/" + m[2]);
+  })();
+</script>
 <!-- Link previews: in French, as the site's root (a game's own preview needs the server, the # never reaches it). -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ralenti">
@@ -32,8 +40,8 @@
 <div id="app" aria-live="polite"></div>
 <div id="toast" role="status"></div>
 <noscript><p style="padding:2rem">Ralenti needs JavaScript.</p></noscript>
-<script src="strings.js?v=6c373f706a"></script>
-<script src="app.js?v=7db511830b"></script>
+<script src="strings.js?v=f3a53f48a8"></script>
+<script src="app.js?v=7965ef315b"></script>
 <div style="position:fixed;left:0;bottom:0;z-index:99;padding:2px 8px;background:#ff3b30;color:#fff;font:700 12px sans-serif;pointer-events:none">TEST</div>
 </body>
 </html>

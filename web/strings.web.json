@@ -49,7 +49,10 @@
     "web_more_rounds": "Earlier rounds",
     "web_exit_t": "Leave Ralenti?",
     "web_exit_ok": "Leave",
-    "web_presets_h_mouse": "Click a preset to choose your leagues. Ticking or unticking below makes the list your own."
+    "web_presets_h_mouse": "Click a preset to choose your leagues. Ticking or unticking below makes the list your own.",
+    "web_share": "Share",
+    "web_copy_link": "Copy link",
+    "web_link_copied": "Link copied"
   },
   "fr": {
     "web_country": "Pays",
@@ -101,7 +104,10 @@
     "web_more_rounds": "Journées précédentes",
     "web_exit_t": "Quitter Ralenti ?",
     "web_exit_ok": "Quitter",
-    "web_presets_h_mouse": "Clique sur un préréglage pour choisir tes ligues. Cocher ou décocher en dessous en fait ta liste à toi."
+    "web_presets_h_mouse": "Clique sur un préréglage pour choisir tes ligues. Cocher ou décocher en dessous en fait ta liste à toi.",
+    "web_share": "Partager",
+    "web_copy_link": "Copier le lien",
+    "web_link_copied": "Lien copié"
   },
   "de": {
     "web_country": "Land",
@@ -153,7 +159,10 @@
     "web_more_rounds": "Frühere Spieltage",
     "web_exit_t": "Ralenti beenden?",
     "web_exit_ok": "Beenden",
-    "web_presets_h_mouse": "Klick auf eine Voreinstellung, um deine Ligen zu wählen. Ein Haken unten mehr oder weniger macht daraus deine eigene Liste."
+    "web_presets_h_mouse": "Klick auf eine Voreinstellung, um deine Ligen zu wählen. Ein Haken unten mehr oder weniger macht daraus deine eigene Liste.",
+    "web_share": "Teilen",
+    "web_copy_link": "Link kopieren",
+    "web_link_copied": "Link kopiert"
   },
   "es": {
     "web_country": "País",
@@ -205,7 +214,10 @@
     "web_more_rounds": "Jornadas anteriores",
     "web_exit_t": "¿Salir de Ralenti?",
     "web_exit_ok": "Salir",
-    "web_presets_h_mouse": "Haz clic en una lista predefinida para elegir tus ligas. Marcar o desmarcar abajo la convierte en tu propia lista."
+    "web_presets_h_mouse": "Haz clic en una lista predefinida para elegir tus ligas. Marcar o desmarcar abajo la convierte en tu propia lista.",
+    "web_share": "Compartir",
+    "web_copy_link": "Copiar enlace",
+    "web_link_copied": "Enlace copiado"
   },
   "it": {
     "web_country": "Paese",
@@ -257,7 +269,10 @@
     "web_more_rounds": "Giornate precedenti",
     "web_exit_t": "Uscire da Ralenti?",
     "web_exit_ok": "Esci",
-    "web_presets_h_mouse": "Clicca su una preimpostazione per scegliere le tue leghe. Spuntare o togliere qui sotto ne fa la tua lista."
+    "web_presets_h_mouse": "Clicca su una preimpostazione per scegliere le tue leghe. Spuntare o togliere qui sotto ne fa la tua lista.",
+    "web_share": "Condividi",
+    "web_copy_link": "Copia link",
+    "web_link_copied": "Link copiato"
   },
   "pt": {
     "web_country": "País",
@@ -309,7 +324,10 @@
     "web_more_rounds": "Jornadas anteriores",
     "web_exit_t": "Sair do Ralenti?",
     "web_exit_ok": "Sair",
-    "web_presets_h_mouse": "Clica numa predefinição para escolher as tuas ligas. Marcar ou desmarcar em baixo torna a lista tua."
+    "web_presets_h_mouse": "Clica numa predefinição para escolher as tuas ligas. Marcar ou desmarcar em baixo torna a lista tua.",
+    "web_share": "Partilhar",
+    "web_copy_link": "Copiar ligação",
+    "web_link_copied": "Ligação copiada"
   },
   "th": {
     "web_country": "ประเทศ",
@@ -361,7 +379,10 @@
     "web_more_rounds": "นัดก่อนหน้า",
     "web_exit_t": "ออกจาก Ralenti ไหม",
     "web_exit_ok": "ออก",
-    "web_presets_h_mouse": "คลิกชุดที่ตั้งไว้เพื่อเลือกลีก ติ๊กหรือเอาออกด้านล่างจะกลายเป็นรายการของคุณเอง"
+    "web_presets_h_mouse": "คลิกชุดที่ตั้งไว้เพื่อเลือกลีก ติ๊กหรือเอาออกด้านล่างจะกลายเป็นรายการของคุณเอง",
+    "web_share": "แชร์",
+    "web_copy_link": "คัดลอกลิงก์",
+    "web_link_copied": "คัดลอกลิงก์แล้ว"
   },
   "vi": {
     "web_country": "Quốc gia",
@@ -413,7 +434,10 @@
     "web_more_rounds": "Các vòng trước",
     "web_exit_t": "Thoát Ralenti?",
     "web_exit_ok": "Thoát",
-    "web_presets_h_mouse": "Nhấp vào một gợi ý sẵn để chọn giải đấu. Đánh dấu hay bỏ bên dưới sẽ thành danh sách riêng của bạn."
+    "web_presets_h_mouse": "Nhấp vào một gợi ý sẵn để chọn giải đấu. Đánh dấu hay bỏ bên dưới sẽ thành danh sách riêng của bạn.",
+    "web_share": "Chia sẻ",
+    "web_copy_link": "Sao chép liên kết",
+    "web_link_copied": "Đã sao chép liên kết"
   },
   "pt-BR": {
     "web_country": "País",
@@ -465,7 +489,10 @@
     "web_more_rounds": "Rodadas anteriores",
     "web_exit_t": "Sair do Ralenti?",
     "web_exit_ok": "Sair",
-    "web_presets_h_mouse": "Clique em uma predefinição para escolher suas ligas. Marcar ou desmarcar abaixo torna a lista sua."
+    "web_presets_h_mouse": "Clique em uma predefinição para escolher suas ligas. Marcar ou desmarcar abaixo torna a lista sua.",
+    "web_share": "Compartilhar",
+    "web_copy_link": "Copiar link",
+    "web_link_copied": "Link copiado"
   },
   "nl": {
     "web_country": "Land",
@@ -517,7 +544,10 @@
     "web_more_rounds": "Eerdere speelrondes",
     "web_exit_t": "Ralenti verlaten?",
     "web_exit_ok": "Verlaten",
-    "web_presets_h_mouse": "Klik op een voorinstelling om je competities te kiezen. Hieronder aan- of uitvinken maakt de lijst van jou."
+    "web_presets_h_mouse": "Klik op een voorinstelling om je competities te kiezen. Hieronder aan- of uitvinken maakt de lijst van jou.",
+    "web_share": "Delen",
+    "web_copy_link": "Link kopiëren",
+    "web_link_copied": "Link gekopieerd"
   },
   "tr": {
     "web_country": "Ülke",
@@ -569,7 +599,10 @@
     "web_more_rounds": "Önceki haftalar",
     "web_exit_t": "Ralenti’den çıkılsın mı?",
     "web_exit_ok": "Çık",
-    "web_presets_h_mouse": "Liglerini seçmek için bir hazır listeye tıkla. Aşağıda işaretlemek ya da işareti kaldırmak listeyi sana özel yapar."
+    "web_presets_h_mouse": "Liglerini seçmek için bir hazır listeye tıkla. Aşağıda işaretlemek ya da işareti kaldırmak listeyi sana özel yapar.",
+    "web_share": "Paylaş",
+    "web_copy_link": "Bağlantıyı kopyala",
+    "web_link_copied": "Bağlantı kopyalandı"
   },
   "el": {
     "web_country": "Χώρα",
@@ -621,6 +654,9 @@
     "web_more_rounds": "Προηγούμενες αγωνιστικές",
     "web_exit_t": "Έξοδος από το Ralenti;",
     "web_exit_ok": "Έξοδος",
-    "web_presets_h_mouse": "Κάνε κλικ σε μια έτοιμη λίστα για να διαλέξεις τις λίγκες σου. Αν τσεκάρεις ή ξετσεκάρεις παρακάτω, η λίστα γίνεται δική σου."
+    "web_presets_h_mouse": "Κάνε κλικ σε μια έτοιμη λίστα για να διαλέξεις τις λίγκες σου. Αν τσεκάρεις ή ξετσεκάρεις παρακάτω, η λίστα γίνεται δική σου.",
+    "web_share": "Κοινοποίηση",
+    "web_copy_link": "Αντιγραφή συνδέσμου",
+    "web_link_copied": "Ο σύνδεσμος αντιγράφηκε"
   }
 }
