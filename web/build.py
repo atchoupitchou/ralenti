@@ -24,7 +24,7 @@ TEST = "--test" in sys.argv[1:]
 OUT = ROOT / "docs" / "install" / ("tv-test" if TEST else "tv")
 RES = ROOT / "tv" / "app" / "src" / "main" / "res"
 # A language joins once the Android app has its texts (values-xx/strings.xml): the web takes most of them.
-LANGS = [l for l in ["en", "fr", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "th", "vi"]
+LANGS = [l for l in ["en", "fr", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "ja", "th", "vi"]
          if (RES / ("values" if l == "en" else "values-" + l.replace("-", "-r")) / "strings.xml").exists()]
 
 # The Android texts the web uses.

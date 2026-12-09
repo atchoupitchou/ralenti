@@ -33,6 +33,7 @@
     vi: ["Không có kết nối Internet", "Ralenti cần Internet để hiển thị video tóm tắt. Hãy kiểm tra mạng của TV rồi thử lại.", "Thử lại"],
     nl: ["Geen internetverbinding", "Ralenti heeft internet nodig om de samenvattingen te tonen. Controleer het netwerk van de tv en probeer het opnieuw.", "Opnieuw proberen"],
     tr: ["İnternet bağlantısı yok", "Ralenti’nin özetleri göstermesi için internet gerekir. Televizyonun ağını kontrol et, sonra tekrar dene.", "Tekrar dene"],
+    ja: ["インターネットに接続されていません", "Ralentiでハイライトを表示するにはインターネットが必要です。テレビのネットワークを確認して、もう一度お試しください。", "再試行"],
     el: ["Δεν υπάρχει σύνδεση στο Internet", "Το Ralenti χρειάζεται Internet για να δείξει τα στιγμιότυπα. Έλεγξε το δίκτυο της τηλεόρασης και δοκίμασε ξανά.", "Δοκίμασε ξανά"]
   };
   var lang = String(navigator.language || "en");

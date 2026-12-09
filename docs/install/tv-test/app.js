@@ -356,6 +356,7 @@
    * The short form each country uses for a game's date. With the time only when the kick-off is known.
    *   fr  DIM 6/12 17h30     de  SO 6.12. 17:30    es, it  DOM 6/12 17:30
    *   pt, pt-BR  DOM 6/12 17h30   vi  CN 6/12 17h30, T4 2/12   th  อา. 6/12 17:30
+   *   ja  12/6(日) 17:30
    *   en-US  SUN 12/6 5:30 PM     other English  SUN 6/12 17:30 (also the fallback)
    */
   var KICK_US = UI === "en" && /^en-US/i.test(String(browserLangs()[0]));
@@ -367,7 +368,8 @@
     else if (UI === "vi") wd = d.getDay() ? "T" + (d.getDay() + 1) : "CN";
     else try { wd = d.toLocaleDateString(KICK_US ? "en-US" : UI, { weekday: "short" }).replace(/\.$/, "").toUpperCase();
       if (UI === "el") wd = wd.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch (e) { /* old browser */ }
-    var s = (wd ? wd + " " : "") + (UI === "de" ? day + "." + mon + "." : KICK_US ? mon + "/" + day : day + "/" + mon);
+    var s = UI === "ja" ? mon + "/" + day + (wd ? "(" + wd + ")" : "")
+      : (wd ? wd + " " : "") + (UI === "de" ? day + "." + mon + "." : KICK_US ? mon + "/" + day : day + "/" + mon);
     if (m.kickoff) {
       var h = d.getHours(), mm = ("0" + d.getMinutes()).slice(-2);
       s += " " + (KICK_US ? (h % 12 || 12) + ":" + mm + (h < 12 ? " AM" : " PM")
