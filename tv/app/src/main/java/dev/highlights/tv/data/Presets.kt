@@ -11,7 +11,7 @@ const val CUSTOM = "custom"
 private val BUILT_IN = mapOf(
     "essential" to listOf("epl", "laliga", "seriea", "bundesliga", "ligue1", "ucl"),
     "scout" to listOf("epl", "laliga", "seriea", "bundesliga", "ligue1", "ucl", "eredivisie", "ligaportugal", "superlig",
-        "proleague", "gsl", "uel", "uecl", "unl", "saudi", "mls", "ligamx", "brasileirao", "lpf"),
+        "proleague", "gsl", "uel", "uecl", "unl", "saudi", "j1", "mls", "ligamx", "brasileirao", "lpf"),
 )
 
 private val BUILT_IN_HOME = mapOf(
@@ -20,6 +20,7 @@ private val BUILT_IN_HOME = mapOf(
     "MX" to listOf("ligamx"), "US" to listOf("mls"), "CA" to listOf("mls"), "BR" to listOf("brasileirao"),
     "AR" to listOf("lpf"), "PT" to listOf("ligaportugal"), "NL" to listOf("eredivisie"),
     "TR" to listOf("superlig"), "SA" to listOf("saudi"), "BE" to listOf("proleague"), "GR" to listOf("gsl"),
+    "JP" to listOf("j1"),
 )
 
 /** [leagues]: the home rows in order. [added]: the country's leagues the preset itself lacks. */

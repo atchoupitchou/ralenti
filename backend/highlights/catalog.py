@@ -29,6 +29,7 @@ LEAGUES = [
     {"key": "mls", "name": "MLS", "sport": "football", "color": "#001F5B"},
     {"key": "lpf", "name": "Liga Profesional", "sport": "football", "color": "#6CACE4"},
     {"key": "brasileirao", "name": "Brasileirão", "sport": "football", "color": "#009C3B"},
+    {"key": "j1", "name": "J1 League", "sport": "football", "color": "#E60012"},
     {"key": "thaileague", "name": "Thai League 1", "sport": "football", "color": "#1C2F6B"},
     {"key": "vleague", "name": "V.League 1", "sport": "football", "color": "#C8102E"},
     # Basketball in Europe: only counted when the title names the league (classify.KEYWORD_ONLY).
@@ -59,7 +60,7 @@ PRESETS = {
     "scout": ["epl", "laliga", "seriea", "bundesliga", "ligue1", "ucl",
               "eredivisie", "ligaportugal", "superlig", "proleague", "gsl",
               "uel", "uecl", "unl",
-              "saudi",
+              "saudi", "j1",
               # Every CONCACAF and CONMEBOL league.
               "mls", "ligamx", "brasileirao", "lpf"],
 }
@@ -71,6 +72,7 @@ HOME_LEAGUES = {
     "TH": ["thaileague"], "VN": ["vleague"], "MX": ["ligamx"], "US": ["mls"], "CA": ["mls"],
     "BR": ["brasileirao"], "AR": ["lpf"], "PT": ["ligaportugal"], "NL": ["eredivisie"],
     "TR": ["superlig"], "SA": ["saudi"], "BE": ["proleague"], "GR": ["gsl"],
+    "JP": ["j1"],
 }
 assert all(k in LEAGUE_KEYS for keys in [*PRESETS.values(), *HOME_LEAGUES.values()] for k in keys)
 
@@ -230,6 +232,10 @@ SOURCES = [
     Source("monomax", "Monomax Sports", "UCRmaC25gopUxw-EOKbNm5Gg", "th", "TH", ("epl", "ligue1", "eredivisie")),
     Source("truevisions", "TrueVisions", "UCLFem49cKUGGzpZSUu9RhxQ", "th", "TH", ("seriea", "laliga")),
     Source("aisplay", "AIS PLAY", "UCdPDNbKJEjDZMDABQlZnedg", "th", "TH", ("thaileague", "bundesliga")),
+    # --- Japan: the league's own international channel, every J1 game (about 10 min), in English,
+    # open everywhere. It also posts J2, J3, U21, a weekly show, full matches and shorts.
+    Source("jleague", "J.LEAGUE International", "UCmQp6ZaAejJKKkXc_Y_lh1A", "en", "JP", ("j1",), True,
+           this_season_only=True, tail=r"^[^|]*\|\s*(?=[^|]+ vs\.? [^|]+ HIGHLIGHTS)"),  # the hook before the game
     Source("thaileague", "Thai League", "UCHTEwXoFZY8BZTGskr53zSQ", "th", "TH", ("thaileague",), True),
     # --- Vietnamese: FPT Play's channels, Vietnam only for the European games ------------
     Source("fptbongda", "FPT Bóng Đá", "UC4LvrpNXujjbGOS4RDvr41g", "vi", "VN", ("epl",), check_description=False),
@@ -300,7 +306,7 @@ SHORT_NAMES = {
     "bayern": "FC Bayern", "leipzig": "RB Leipzig", "psg": "PSG", "realmadrid": "Real Madrid",
     "barca": "FC Barcelona", "atleti": "Atlético", "astonvilla": "Aston Villa", "losc": "LOSC",
     "galatasaray": "Galatasaray", "fenerbahce": "Fenerbahçe", "villarreal": "Villarreal", "roma": "AS Roma",
-    "slavia": "Slavia Praha", "proleague": "Pro League", "magentagr": "Magenta GR", "sporfm": "ΣΠΟΡ FM",
+    "slavia": "Slavia Praha", "proleague": "Pro League", "jleague": "J.League", "magentagr": "Magenta GR", "sporfm": "ΣΠΟΡ FM",
     "paok": "PAOK", "aek": "AEK", "feyenoord": "Feyenoord", "brugge": "Club Brugge",
     "laliga": "LaLiga",
     "dazns": "DAZN ES",

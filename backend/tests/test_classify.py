@@ -493,3 +493,31 @@ def test_pro_league_language_from_title():
     assert r and r.lang == "nl"
     r = c("Résumé | Union SG - KAA Gent - 2026-2027", "proleague", duration=360, audio_lang="en")
     assert r and r.lang == "fr"
+
+
+# Japan: J.LEAGUE International, English titles, often after a hook ("LATE COMEBACK! | ...").
+@pytest.mark.parametrize("title,teams", [
+    ("Urawa Reds vs Nagoya Grampus HIGHLIGHTS | J.League", ("URA", "NAG")),
+    ("LATE COMEBACK! | V-Varen Nagasaki vs Shimizu S-Pulse HIGHLIGHTS | J.League", ("NGS", "SHI")),
+    ("The Tokyo Classic DELIVERS! 🤩 | FC Machida Zelvia vs Tokyo Verdy HIGHLIGHTS | J.League", ("MAC", "VER")),
+    ("LATE DRAMA! 🤯 Yokohama F･Marinos vs Tokyo Verdy HIGHLIGHTS | J.League", ("YFM", "VER")),
+    ("The Tamagawa Clasico! 🤩 | FC TOKYO vs Kawasaki Frontale HIGHLIGHTS | J.League", ("FCT", "KAW")),
+])
+def test_j1(title, teams):
+    r = c(title, "jleague", duration=610)
+    assert r and r.league == "j1" and r.teams == teams and r.lang == "en"
+
+
+@pytest.mark.parametrize("title,dur", [
+    ("EIGHT-GOAL THRILLER! 👀 | Albirex Niigata vs Ventforet Kofu HIGHLIGHTS | J.League 2", 610),
+    ("GOALS GALORE ⚽️ | Every Goal In J3 - Match Week 21 | J.League", 677),
+    ("TIGHT MATCHES ALL AROUND! 👌 | Every Goal In U21 J.League - Match Week 9", 532),
+    ("LAST-MINUTE GOALKEEPER GOAL! 🤩 | Weekly Highlights Show - Matchweek 18 | J.League 2026/27", 842),
+    ("Sanfrecce Hiroshima v Vissel Kobe - Full Match | J.League", 6230),
+    ("KING KAZU RETURNS! 🥹 Fukushima United FC vs FC Ryukyu HIGHLIGHTS | J.League", 600),
+    ("SUPER LATE DRAMA! | Kawasaki Frontale vs. Gamba Osaka | 2024 Throwback", 874),
+    ("Yuya Osako fires Vissel Kobe ahead vs Sanfrecce Hiroshima! 👌  #jleague", 16),
+    ("10 Minutes Of The BEST Goals From The Osaka Derby 🤯 Gamba Osaka v Cerezo Osaka | J.League", 606),
+])
+def test_j1_rejects(title, dur):
+    assert c(title, "jleague", duration=dur) is None

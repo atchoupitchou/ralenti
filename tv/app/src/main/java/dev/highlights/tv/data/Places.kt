@@ -34,6 +34,7 @@ private val PLACES = mapOf(
     "lpf" to Place(Continent.Americas, flag("AR")),
     "brasileirao" to Place(Continent.Americas, flag("BR")),
     "saudi" to Place(Continent.MiddleEast, flag("SA")),
+    "j1" to Place(Continent.Asia, flag("JP")),
     "thaileague" to Place(Continent.Asia, flag("TH")),
     "vleague" to Place(Continent.Asia, flag("VN")),
     "aseancup" to Place(Continent.Asia, "🌏"),

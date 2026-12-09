@@ -646,5 +646,90 @@
     "AND"
    ]
   }
+ },
+ "j1": {
+  "saison": "2026-27",
+  "journees": 38,
+  "source": "Journées 7 à 18 : dates des résumés de la chaîne J.LEAGUE International (émission « Weekly Highlights Show - Matchweek N ») ; 21 et 38 : J.League (jleague.jp/news/article/34294, 32304) ; reprise le 13 février 2027.",
+  "rounds": [
+   {
+    "n": 7,
+    "start": "2026-09-11",
+    "end": "2026-09-13"
+   },
+   {
+    "n": 8,
+    "start": "2026-09-19",
+    "end": "2026-09-20"
+   },
+   {
+    "n": 9,
+    "start": "2026-10-09",
+    "end": "2026-10-11"
+   },
+   {
+    "n": 10,
+    "start": "2026-10-17",
+    "end": "2026-10-18"
+   },
+   {
+    "n": 11,
+    "start": "2026-10-21",
+    "end": "2026-10-21"
+   },
+   {
+    "n": 12,
+    "start": "2026-10-24",
+    "end": "2026-10-25"
+   },
+   {
+    "n": 13,
+    "start": "2026-10-31",
+    "end": "2026-11-01"
+   },
+   {
+    "n": 14,
+    "start": "2026-11-07",
+    "end": "2026-11-08"
+   },
+   {
+    "n": 15,
+    "start": "2026-11-20",
+    "end": "2026-11-21"
+   },
+   {
+    "n": 16,
+    "start": "2026-11-25",
+    "end": "2026-11-25"
+   },
+   {
+    "n": 17,
+    "start": "2026-11-28",
+    "end": "2026-11-29"
+   },
+   {
+    "n": 18,
+    "start": "2026-12-04",
+    "end": "2026-12-06"
+   },
+   {
+    "n": 21,
+    "start": "2027-02-13",
+    "end": "2027-02-14"
+   },
+   {
+    "n": 38,
+    "start": "2027-06-05",
+    "end": "2027-06-06"
+   }
+  ],
+  "phases": [
+   {
+    "nom": "trêve d'hiver",
+    "start": "2026-12-21",
+    "end": "2027-02-12"
+   }
+  ],
+  "note": "Saison du 7 août 2026 au 6 juin 2027, 20 clubs. Les journées 19 et 20 se jouent en décembre avant la trêve (dates exactes à confirmer : environ 12-13 et 19-20 décembre). Les journées 22 à 37 (février à juin) sont à compléter depuis le calendrier officiel. Il y a des journées en semaine (11 le 21 octobre, 16 le 25 novembre) : on ne peut pas déduire la journée du seul week-end."
  }
 }

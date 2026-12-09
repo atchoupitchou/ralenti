@@ -19,6 +19,6 @@ class PresetsTest {
     }
 
     @Test fun noCountryLeague() {
-        assertEquals(listOf("epl", "laliga", "seriea", "bundesliga", "ligue1", "ucl"), presetLeagues("essential", null, "JP").leagues)
+        assertEquals(listOf("epl", "laliga", "seriea", "bundesliga", "ligue1", "ucl"), presetLeagues("essential", null, "KR").leagues)
     }
 }

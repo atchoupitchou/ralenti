@@ -657,6 +657,31 @@ TEAMS["proleague"] = {
     "OHL": ("OH Leuven", ["oh leuven", "ohl", "oud heverlee leuven", "oud heverlee", "louvain"]),
     "KOR": ("Kortrijk", ["kortrijk", "kv kortrijk", "courtrai"]),
 }
+# Japan, Meiji Yasuda J1 League 2026-27 (August to June, a winter break): 20 clubs, English names
+# as the J.LEAGUE International channel titles them. Its J2, J3 and U21 games are rejected by
+# classify.py, and their clubs are not here.
+TEAMS["j1"] = {
+    "KAS": ("Kashima Antlers", ["kashima antlers", "kashima"]),
+    "KSW": ("Kashiwa Reysol", ["kashiwa reysol", "kashiwa"]),
+    "URA": ("Urawa Reds", ["urawa reds", "urawa red diamonds", "urawa"]),
+    "FCT": ("FC Tokyo", ["fc tokyo"]),
+    "VER": ("Tokyo Verdy", ["tokyo verdy", "verdy"]),
+    "MAC": ("Machida Zelvia", ["fc machida zelvia", "machida zelvia", "machida"]),
+    "KAW": ("Kawasaki Frontale", ["kawasaki frontale", "frontale"]),
+    "YFM": ("Yokohama F. Marinos", ["yokohama f marinos", "yokohama marinos", "f marinos"]),
+    "JEF": ("JEF United Chiba", ["jef united chiba", "jef united", "jef chiba"]),
+    "MIT": ("Mito HollyHock", ["mito hollyhock", "mito"]),
+    "SHI": ("Shimizu S-Pulse", ["shimizu s pulse", "shimizu"]),
+    "NAG": ("Nagoya Grampus", ["nagoya grampus", "nagoya"]),
+    "KYO": ("Kyoto Sanga", ["kyoto sanga f c", "kyoto sanga fc", "kyoto sanga", "kyoto"]),
+    "GAM": ("Gamba Osaka", ["gamba osaka", "gamba"]),
+    "CER": ("Cerezo Osaka", ["cerezo osaka", "cerezo"]),
+    "KOB": ("Vissel Kobe", ["vissel kobe", "vissel"]),
+    "OKA": ("Fagiano Okayama", ["fagiano okayama", "okayama"]),
+    "HIR": ("Sanfrecce Hiroshima", ["sanfrecce hiroshima", "sanfrecce", "hiroshima"]),
+    "FUK": ("Avispa Fukuoka", ["avispa fukuoka", "avispa"]),
+    "NGS": ("V-Varen Nagasaki", ["v varen nagasaki", "v varen", "nagasaki"]),
+}
 # Greece, Stoiximan Super League 2026-27: 14 clubs. Titles are in Greek: each club also in Greek
 # letters (normalize() drops the accents; both the nominative and the genitive where titles use it).
 TEAMS["gsl"] = {

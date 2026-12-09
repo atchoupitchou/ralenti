@@ -69,6 +69,7 @@ LEAGUE_KEYWORDS = {
     "ligaportugal": ["liga portugal", "liga nos", "liga betclic", "i liga", "primeira liga"],
     "saudi": ["saudi pro league", "roshn saudi league", "spl", "دوري روشن", "الدوري السعودي"],
     "proleague": ["jupiler pro league"],  # not "pro league": the Saudi one too
+    "j1": ["j1 league", "j league", "meiji yasuda j1"],
     "gsl": ["stoiximan super league", "super league", "super league 1", "σουπερ λιγκ"],
     "superlig": ["เตอร์กิช ซูเปอร์ลีก", "super lig", "superlig", "trendyol super lig", "turkish super lig"],
     "betclicelite": ["betclic elite", "betclicelite"],
@@ -194,6 +195,9 @@ _REJECTS = [
     "sub 20", "sub 17", "feminino", "feminina", "listas", "superliga", "volei", "playoff rewind",
     # league channels: monthly and matchday picks
     "top buts", "top arrets", "top skills", "zapping",
+    # J.League: second and third divisions, youth, the weekly show, full and live matches, old games
+    "j league 2", "j league 3", "j2", "j3", "every goal in", "every single", "weekly highlights show",
+    "full match j league", "live match j league", "throwback", "last 20 minutes", "minutes of the best", "ybc levain", "levain cup", "emperors cup",
 ]
 _REJECT_RE = _phrase_re(_REJECTS + _CUP_TERMS)
 # Rugby: "Nations Championship" is no EFL Championship, and its finals are played like league games.
