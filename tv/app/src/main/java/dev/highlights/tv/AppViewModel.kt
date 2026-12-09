@@ -13,6 +13,8 @@ import dev.highlights.tv.data.UpdateEvents
 import dev.highlights.tv.data.UpdateInfo
 import dev.highlights.tv.data.Updater
 import dev.highlights.tv.data.visibleIn
+import dev.highlights.tv.data.CUSTOM
+import dev.highlights.tv.data.settlePreset
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -54,6 +56,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val embed = EmbedMemory(app)
 
     private val _state = MutableStateFlow(UiState(prefs = prefsStore.load()))
+
+    /** A preset's leagues follow the feed: each new feed may add some. */
+    private fun withFeed(s: UiState, feed: Feed?): UiState {
+        val p = settlePreset(s.prefs, feed)
+        if (p != s.prefs) prefsStore.save(p)
+        return s.copy(allFeed = feed, prefs = p)
+    }
     val state = _state.asStateFlow()
 
     private var refreshJob: Job? = null
@@ -72,7 +81,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             }
         }
         viewModelScope.launch {
-            repo.loadCached()?.let { f -> _state.update { if (it.allFeed == null) it.copy(allFeed = f) else it } }
+            repo.loadCached()?.let { f -> _state.update { if (it.allFeed == null) withFeed(it, f) else it } }
         }
     }
 
@@ -140,7 +149,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             lastRefresh = System.currentTimeMillis()
             _state.update { s ->
                 result.fold(
-                    onSuccess = { f -> s.copy(allFeed = f ?: s.allFeed, refreshing = false, error = null) },
+                    onSuccess = { f -> withFeed(s, f ?: s.allFeed).copy(refreshing = false, error = null) },
                     onFailure = { e ->
                         s.copy(refreshing = false, error = getApplication<Application>().getString(R.string.feed_error, e.message ?: e.javaClass.simpleName))
                     },
@@ -159,7 +168,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun updatePrefs(transform: (Prefs) -> Prefs) {
         val old = _state.value.prefs
+        // Ticking, unticking or moving a league of a preset makes the list the user's own.
         val new = transform(old)
+            .let { if (it.leagues != old.leagues && it.preset == old.preset && old.preset != CUSTOM) it.copy(preset = CUSTOM) else it }
+            .let { settlePreset(it, _state.value.allFeed) }
         prefsStore.save(new)
         _state.update { it.copy(prefs = new) }
         if (new.feedUrl != old.feedUrl) {

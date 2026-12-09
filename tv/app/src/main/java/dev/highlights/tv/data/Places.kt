@@ -1,7 +1,7 @@
 package dev.highlights.tv.data
 
 /** Where a competition is played, for the league pickers: a continent, then a flag. */
-enum class Continent { Europe, Americas, Asia, World }
+enum class Continent { Europe, Americas, MiddleEast, Asia, World }
 
 class Place(val region: Continent, val flag: String)
 
@@ -31,7 +31,7 @@ private val PLACES = mapOf(
     "ligamx" to Place(Continent.Americas, flag("MX")),
     "lpf" to Place(Continent.Americas, flag("AR")),
     "brasileirao" to Place(Continent.Americas, flag("BR")),
-    "saudi" to Place(Continent.Asia, flag("SA")),
+    "saudi" to Place(Continent.MiddleEast, flag("SA")),
     "thaileague" to Place(Continent.Asia, flag("TH")),
     "vleague" to Place(Continent.Asia, flag("VN")),
     "aseancup" to Place(Continent.Asia, "🌏"),
@@ -52,7 +52,7 @@ fun regionOrder(country: String = java.util.Locale.getDefault().country): List<C
         in ASIA -> Continent.Asia
         else -> Continent.Europe
     }
-    return listOf(home) + listOf(Continent.Europe, Continent.Americas, Continent.Asia).filter { it != home } + Continent.World
+    return listOf(home) + listOf(Continent.Europe, Continent.Americas, Continent.MiddleEast, Continent.Asia).filter { it != home } + Continent.World
 }
 
 /** The leagues of one sport, grouped by continent in [regionOrder]. */

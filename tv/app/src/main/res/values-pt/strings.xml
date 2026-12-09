@@ -41,7 +41,7 @@
     <string name="available_in">disponível em: %1$s</string>
     <string name="step_n">Passo %1$d de %2$d</string>
     <string name="onb_leagues_t">Que ligas segues?</string>
-    <string name="onb_leagues_h">Escolhe quantas quiseres. O ecrã inicial mostra-as por esta ordem.</string>
+    <string name="onb_leagues_h">Uma escolha pronta para começar. Depois podes marcar as ligas uma a uma em Definições › Ligas.</string>
     <string name="onb_length_t">Que duração preferes?</string>
     <string name="onb_length_h">Quando um canal a tem, aparece primeiro.</string>
     <string name="onb_lang_t">Em que língua?</string>
@@ -257,4 +257,18 @@
     <string name="blocked_only">Visível só a partir de: %1$s</string>
     <string name="update_reopen">Depois de instalar, a TV volta à app anterior: abre o Ralenti outra vez.</string>
     <string name="vpn_auto">Automática</string>
+    <string name="presets_t">Predefinições</string>
+    <string name="presets_h">Um OK escolhe as tuas ligas. Marcar ou desmarcar em baixo torna a lista tua.</string>
+    <string name="preset_essential">O essencial</string>
+    <string name="preset_essential_h">As 5 grandes ligas e a Liga dos Campeões</string>
+    <string name="preset_scout">Olheiro</string>
+    <string name="preset_scout_h">Todo o futebol da Europa e das Américas, mais a Arábia Saudita e a Turquia</string>
+    <string name="preset_all">Tudo</string>
+    <string name="preset_all_h">Futebol, basquetebol, râguebi</string>
+    <string name="preset_custom">Personalizado</string>
+    <string name="preset_custom_h">A tua lista, marcada em baixo. As novas ligas não entram.</string>
+    <string name="preset_home">+ %1$s, a do teu país</string>
+    <string name="preset_count">%1$d competições · ~%2$d jogos por semana</string>
+    <string name="region_middle_east">Médio Oriente</string>
+    <string name="more_leagues">Mais competições: Definições › Ligas</string>
 </resources>

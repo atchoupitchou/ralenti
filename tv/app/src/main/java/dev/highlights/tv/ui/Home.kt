@@ -270,6 +270,19 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
                         targetId = target?.takeIf { it.first == shelf.key }?.second, focus = focus,
                         rowScroll = rowScroll, onFocused = { heroId = it })
                 }
+                // Under the last row: where the other competitions are.
+                if (leagueKey == null) item(key = "more") {
+                    Surface(
+                        onClick = actions.openSettings,
+                        modifier = Modifier.padding(start = EDGE - 10.dp, top = 6.dp),
+                        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(8.dp)),
+                        colors = ClickableSurfaceDefaults.colors(containerColor = Color.Transparent, contentColor = Muted,
+                            focusedContainerColor = Color.White, focusedContentColor = Bg),
+                    ) {
+                        Text(stringResource(R.string.more_leagues), fontSize = 15.sp,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp))
+                    }
+                }
             } }
         }
         if (railOpen) Box(Modifier.fillMaxSize().background(Bg.copy(alpha = 0.6f)))  // dims the games behind

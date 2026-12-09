@@ -5,7 +5,8 @@ import dev.highlights.tv.BuildConfig
 
 data class Prefs(
     val onboarded: Boolean = false,
-    val leagues: List<String> = defaultLeagues(deviceLanguage(), java.util.Locale.getDefault().country),
+    val preset: String = "essential",     // essential | scout | all (the leagues follow it) | custom (Presets.kt)
+    val leagues: List<String> = presetLeagues(preset, null).leagues,
     val format: String = "extended",
     val language: String = deviceLanguage(),
     val spoilerFree: Boolean = false,
@@ -26,6 +27,8 @@ class PrefsStore(context: Context) {
         val d = Prefs()
         return Prefs(
             onboarded = sp.getBoolean("onboarded", d.onboarded),
+            // Leagues picked before the presets stay as they were: the user's own list.
+            preset = sp.getString("preset", null) ?: if (sp.contains("leagues")) CUSTOM else d.preset,
             leagues = sp.getString("leagues", null)?.split(",")?.filter { it.isNotBlank() }
                 // The cups came after the first users picked their leagues: each is added once, at the end.
                 ?.let { saved -> saved + CUPS.filter { it !in saved && it !in offered() } }
@@ -55,6 +58,7 @@ class PrefsStore(context: Context) {
     fun save(p: Prefs) {
         sp.edit()
             .putBoolean("onboarded", p.onboarded)
+            .putString("preset", p.preset)
             .putString("leagues", p.leagues.joinToString(","))
             .putString("offered", CUPS.joinToString(","))
             .putString("format", p.format)
@@ -99,28 +103,6 @@ fun moveLeague(order: List<String>, visible: Set<String>, key: String, dir: Int)
     if (i < 0 || j !in shown.indices) return order
     val other = shown[j]
     return order.map { when (it) { key -> other; other -> key; else -> it } }
-}
-
-/** First run: the country's league, the Champions League (and the Top 14 in French); more in Settings. */
-fun defaultLeagues(lang: String, country: String = ""): List<String> = when {
-    // Where the league at home is not the language's: the device's country decides.
-    country == "MX" -> listOf("ligamx", "laliga", "ucl")
-    country == "AR" -> listOf("lpf", "laliga", "ucl")
-    country == "BR" -> listOf("brasileirao", "ucl")
-    country == "US" && lang == "es" -> listOf("ligamx", "mls")
-    country == "US" -> listOf("mls", "epl", "ucl")
-    else -> defaultLeaguesFor(lang)
-}
-
-private fun defaultLeaguesFor(lang: String): List<String> = when (lang) {
-    "fr" -> listOf("ligue1", "ucl", "top14")
-    "de" -> listOf("bundesliga", "ucl")
-    "es" -> listOf("laliga", "ucl")
-    "it" -> listOf("seriea", "ucl")
-    "pt" -> listOf("ligaportugal", "ucl")
-    "th" -> listOf("thaileague", "epl", "ucl")
-    "vi" -> listOf("vleague", "epl", "ucl")
-    else -> listOf("epl", "ucl")
 }
 
 /** Every choice back to a first run's, the first-run questions included; only the feed address stays. */

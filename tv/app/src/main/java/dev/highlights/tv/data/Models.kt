@@ -25,6 +25,8 @@ data class Feed(
     val stats: List<SourceStat>,
     val matches: List<Match>,
     val vpns: VpnGuide? = null,
+    val presets: Map<String, List<String>> = emptyMap(),   // Settings' ready-made league lists (Presets.kt)
+    @kotlinx.serialization.SerialName("home_leagues") val homeLeagues: Map<String, List<String>> = emptyMap(),
 )
 
 @Serializable

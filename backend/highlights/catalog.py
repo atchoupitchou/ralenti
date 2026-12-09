@@ -47,6 +47,30 @@ LEAGUES = [
 ]
 LEAGUE_KEYS = [lg["key"] for lg in LEAGUES]
 
+# The ready-made choices of Settings > Leagues, in the order of their home rows; "all" is every
+# league (Scout's order, then the rest). The apps follow these lists from the feed, so a league
+# added here reaches users of the preset without an app update. The first five of each are the
+# big five: the user's country's league goes right after them (HOME_LEAGUES).
+PRESETS = {
+    "essential": ["epl", "laliga", "seriea", "bundesliga", "ligue1", "ucl"],
+    "scout": ["epl", "laliga", "seriea", "bundesliga", "ligue1",
+              "eredivisie", "ligaportugal", "superlig",
+              "ucl", "uel", "uecl", "unl",
+              "saudi",
+              # Every CONCACAF and CONMEBOL league.
+              "mls", "ligamx", "brasileirao", "lpf"],
+}
+
+# The country's own league(s), by the device's country: those among the big five come first,
+# the others are added to Essential and Scout right after the big five.
+HOME_LEAGUES = {
+    "GB": ["epl"], "ES": ["laliga"], "IT": ["seriea"], "DE": ["bundesliga"], "FR": ["ligue1", "top14"],
+    "TH": ["thaileague"], "VN": ["vleague"], "MX": ["ligamx"], "US": ["mls"], "CA": ["mls"],
+    "BR": ["brasileirao"], "AR": ["lpf"], "PT": ["ligaportugal"], "NL": ["eredivisie"],
+    "TR": ["superlig"], "SA": ["saudi"],
+}
+assert all(k in LEAGUE_KEYS for keys in [*PRESETS.values(), *HOME_LEAGUES.values()] for k in keys)
+
 
 @dataclass(frozen=True)
 class Source:

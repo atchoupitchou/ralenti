@@ -62,6 +62,13 @@ import dev.highlights.tv.ui.toggleSport
 import dev.highlights.tv.data.VideoCodecs
 import dev.highlights.tv.data.flag
 import dev.highlights.tv.data.moveLeague
+import dev.highlights.tv.data.CUSTOM
+import dev.highlights.tv.data.PRESETS
+import dev.highlights.tv.data.PresetPlan
+import dev.highlights.tv.data.presetLeagues
+import dev.highlights.tv.data.gamesPerWeek
+import dev.highlights.tv.ui.presetName
+import dev.highlights.tv.ui.presetHint
 import dev.highlights.tv.data.qualityLabel
 import dev.highlights.tv.ui.Condensed
 import dev.highlights.tv.ui.LANG_FLAGS
@@ -146,6 +153,12 @@ fun PhoneSettings(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onBack: ()
                 RoundIcon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back), onClick = onBack)
                 Text(stringResource(R.string.settings), fontFamily = Condensed, fontWeight = FontWeight.ExtraBold,
                     fontSize = 26.sp, color = Color.White)
+            }
+        }
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                PSectionTitle(stringResource(R.string.presets_t), stringResource(R.string.presets_h))
+                PresetChips(state) { k -> update { it.copy(preset = k) } }
             }
         }
         item {
@@ -299,7 +312,7 @@ fun PhoneOnboarding(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: 
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     PSectionTitle(stringResource(R.string.onb_leagues_t), stringResource(R.string.onb_leagues_h))
-                    LeagueChips(leaguesOf(state), p.leagues) { l -> update { it.copy(leagues = l) } }
+                    PresetChips(state) { k -> update { it.copy(preset = k) } }
                 }
             }
             item {
@@ -368,4 +381,23 @@ fun PhoneClubs(state: UiState, leagueKey: String, update: ((Prefs) -> Prefs) -> 
             }
         }
     }
+}
+
+/** The presets as chips (Custom only when it applies), then what the chosen one holds. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PresetChips(state: UiState, onPick: (String) -> Unit) {
+    val p = state.prefs
+    val names = leaguesOf(state).associate { it.key to it.name }
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        (PRESETS + listOfNotNull(CUSTOM.takeIf { p.preset == CUSTOM })).forEach { k ->
+            PChip(k == p.preset, stringResource(presetName(k)), { onPick(k) })
+        }
+    }
+    val plan = if (p.preset == CUSTOM) PresetPlan(p.leagues.filter { it in names }, emptyList()) else presetLeagues(p.preset, state.allFeed)
+    val home = plan.added.mapNotNull { names[it] }.takeIf { it.isNotEmpty() }
+        ?.let { stringResource(R.string.preset_home, it.joinToString(", ")) }
+    Text(listOfNotNull(stringResource(presetHint(p.preset)), home).joinToString(" "), color = Muted, fontSize = 14.sp)
+    Text(stringResource(R.string.preset_count, plan.leagues.size, gamesPerWeek(state.allFeed, plan.leagues)),
+        color = Accent, fontSize = 13.sp)
 }
