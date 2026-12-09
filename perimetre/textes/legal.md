@@ -87,7 +87,9 @@ Ralenti le dit plutôt que de le contourner.
 - En {{n_langues}} langues.
 
 **Qui le fait.**
-[Une phrase de l'utilisateur : qui il est, pourquoi il a fait Ralenti.]
+Ralenti est fait par Antoine, passionné de sport, pour ceux qui n'ont pas le temps de regarder un
+match en entier et veulent trouver vite les résumés de leurs compétitions et de leurs équipes
+préférées.
 
 **Comment Ralenti pourra vivre.**
 Ralenti est gratuit. Il pourra un jour toucher une commission quand quelqu'un choisit une offre VPN
