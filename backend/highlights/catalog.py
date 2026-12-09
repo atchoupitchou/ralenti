@@ -62,10 +62,10 @@ PRESETS = {
               "mls", "ligamx", "brasileirao", "lpf"],
 }
 
-# The country's own league(s), by the device's country: those among the big five come first,
-# the others are added to Essential and Scout right after the big five.
+# The country's own football league, by the device's country: one among the big five comes first,
+# any other is added to Essential and Scout right after the big five.
 HOME_LEAGUES = {
-    "GB": ["epl"], "ES": ["laliga"], "IT": ["seriea"], "DE": ["bundesliga"], "FR": ["ligue1", "top14"],
+    "GB": ["epl"], "ES": ["laliga"], "IT": ["seriea"], "DE": ["bundesliga"], "FR": ["ligue1"],
     "TH": ["thaileague"], "VN": ["vleague"], "MX": ["ligamx"], "US": ["mls"], "CA": ["mls"],
     "BR": ["brasileirao"], "AR": ["lpf"], "PT": ["ligaportugal"], "NL": ["eredivisie"],
     "TR": ["superlig"], "SA": ["saudi"],

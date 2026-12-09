@@ -161,7 +161,7 @@ fun PhoneSettings(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onBack: ()
         }
         item {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                PSectionTitle(stringResource(R.string.presets_t), stringResource(R.string.presets_h))
+                PSectionTitle(stringResource(R.string.presets_t), stringResource(R.string.phone_presets_h))
                 PresetChips(state) { k -> update { it.copy(preset = k) } }
             }
         }

@@ -259,8 +259,9 @@
     <string name="preset_all_h">Bóng đá, bóng rổ, bóng bầu dục</string>
     <string name="preset_custom">Tùy chỉnh</string>
     <string name="preset_custom_h">Danh sách riêng của bạn, đánh dấu bên dưới. Giải mới sẽ không được thêm.</string>
-    <string name="preset_home">+ %1$s, giải của nước bạn</string>
+    <string name="preset_home">+ %1$s (nước bạn)</string>
     <string name="preset_count">%1$d giải · ~%2$d trận mỗi tuần</string>
     <string name="region_middle_east">Trung Đông</string>
     <string name="more_leagues">Thêm giải đấu: Cài đặt › Giải đấu</string>
+    <string name="phone_presets_h">Chạm vào một gợi ý sẵn để chọn giải đấu. Đánh dấu hay bỏ bên dưới sẽ thành danh sách riêng của bạn.</string>
 </resources>

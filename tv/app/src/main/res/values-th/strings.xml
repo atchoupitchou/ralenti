@@ -259,8 +259,9 @@
     <string name="preset_all_h">ฟุตบอล บาสเกตบอล รักบี้</string>
     <string name="preset_custom">กำหนดเอง</string>
     <string name="preset_custom_h">รายการของคุณเองที่ติ๊กไว้ด้านล่าง ลีกใหม่จะไม่ถูกเพิ่ม</string>
-    <string name="preset_home">+ %1$s ของประเทศคุณ</string>
+    <string name="preset_home">+ %1$s (ประเทศของคุณ)</string>
     <string name="preset_count">%1$d รายการ · ~%2$d นัดต่อสัปดาห์</string>
     <string name="region_middle_east">ตะวันออกกลาง</string>
     <string name="more_leagues">รายการแข่งขันเพิ่มเติม: การตั้งค่า › ลีก</string>
+    <string name="phone_presets_h">แตะชุดที่ตั้งไว้เพื่อเลือกลีก ติ๊กหรือเอาออกด้านล่างจะกลายเป็นรายการของคุณเอง</string>
 </resources>
