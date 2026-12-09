@@ -253,7 +253,12 @@ html.tv .welcome .three { grid-template-columns: repeat(3, 1fr); }
 .poster.yt-only .msg { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .poster.yt-only .btn { min-height: 52px; padding: 12px 26px; font-size: 1.05rem; gap: 8px; }
 .poster.yt-only .btn .ico svg { width: 22px; height: 22px; fill: currentColor; display: block; }
-.poster .why { max-width: 30rem; }
+.poster .why { max-width: 30rem; margin: 0 auto; }
+/* Every version blocked in the country: the picture dimmed, a lock and "Blocked here" in the middle. */
+.poster.blocked::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.5); }
+.poster.blocked .msg { position: relative; inset: auto; display: flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px; background: rgba(0,0,0,.8); font-weight: 600; }
+.poster.blocked .msg .ico svg { width: 18px; height: 18px; fill: currentColor; display: block; }
+.poster.blocked .why { margin: 0; }
 .page.vpn { max-width: 1320px; }
 .page.vpn .lead { color: var(--muted); font-size: 1.1rem; max-width: 44rem; margin: 0 0 10px; }
 .where-now { font-weight: 600; margin: 0 0 6px; }

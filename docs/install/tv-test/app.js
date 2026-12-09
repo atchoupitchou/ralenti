@@ -809,6 +809,7 @@
     player.listEl = el("div", { class: "versions", id: "versions" });
     root.appendChild(el("div", { class: "game" }, el("div", null, stage, player.infoEl), player.listEl));
     if (first) startPlayer(stage, first);
+    else if (availableIn(player.current, prefs.country) === false) showPoster(stage, player.current, t("web_blocked_here", countryName(prefs.country)), false, true);
     else { var yo = youtubeOnly(player.current); showPoster(stage, player.current, yo ? t("web_only_yt", source(player.current.src).name) : t("web_none_here"), yo); }
     renderGameSide();
     return root;
@@ -831,7 +832,7 @@
         button({ class: "btn ghost", "data-key": "to-vpn", onclick: function () { go("#/vpn"); } },
           vpnState() === "on" ? t("vpn_change_country") : t("vpn_headline"))) : null,
       el("div", { class: "actions" },
-        TV ? null : button({ class: "btn ghost", "data-key": "full", onclick: fullscreen }, t("web_fullscreen")),
+        TV || noneHere ? null : button({ class: "btn ghost", "data-key": "full", onclick: fullscreen }, t("web_fullscreen")),
         TV ? null : button({ class: "btn ghost", "data-key": "share", onclick: function () { share(m); } },
           canShare() ? t("web_share") : t("web_copy_link")),
         playing ? el("a", { class: "btn ghost focusable", "data-key": "yt", href: ytUrl(cur.id), target: TV ? null : "_blank", rel: "noopener" }, t("web_open_youtube")) : null),
@@ -867,15 +868,16 @@
     if (a.length <= 3) return a.map(countryName).join(", ");
     return a.slice(0, 12).map(function (c, i) { return [i ? " " : "", flag(c)]; });
   }
-  function showPoster(stage, v, msg, ytOnly) {
+  function showPoster(stage, v, msg, ytOnly, blocked) {
     stage = stage || player.stageEl; if (!stage) return;
     stage.classList.remove("needs-ok");
     stage.textContent = "";
-    stage.appendChild(el("div", { class: "poster" + (ytOnly ? " yt-only" : ""), style: "background-image:url(" + thumb(v.id) + ")" },
+    stage.appendChild(el("div", { class: "poster" + (ytOnly ? " yt-only" : "") + (blocked ? " blocked" : ""), style: "background-image:url(" + thumb(v.id) + ")" },
       msg ? el("div", { class: "msg" }, ytOnly ? el("a", { class: "btn focusable", "data-key": "poster-yt", href: ytUrl(v.id), target: TV ? null : "_blank", rel: "noopener" },
           el("span", { class: "ico", html: ICON.play }), t("web_watch_yt")) : null,
+        blocked ? el("span", { class: "ico", html: ICON.lock }) : null,
         el("div", { class: "why" }, msg),
-        ytOnly ? null : el("div", null,
+        ytOnly || blocked ? null : el("div", null,
           el("a", { class: "btn focusable", "data-key": "poster-yt", href: ytUrl(v.id), target: TV ? null : "_blank", rel: "noopener" }, t("web_open_youtube"))))
         : el("div", { class: "play", html: ICON.play })));
   }
