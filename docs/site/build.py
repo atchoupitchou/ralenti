@@ -1558,6 +1558,18 @@ PAGE = Template("""<!DOCTYPE html>
 <meta name="description" content="$description">
 <meta name="theme-color" content="#0A1610">
 <link rel="canonical" href="https://ralenti.app/$self">
+<!-- Link previews (WhatsApp, Messages, social networks): the picture is made for each language. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ralenti">
+<meta property="og:url" content="https://ralenti.app/$self">
+<meta property="og:title" content="$title">
+<meta property="og:description" content="$description">
+<meta property="og:locale" content="$og_locale">
+<meta property="og:image" content="https://ralenti.app/assets/og-$og_code.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="$title">
+<meta name="twitter:card" content="summary_large_image">
 $alternates
 <link rel="icon" href="${up}assets/icon.svg" type="image/svg+xml">
 <script>
@@ -1928,6 +1940,10 @@ $device_css
 </html>
 """)
 
+# og:locale of each page.
+OG_LOCALE = {"fr": "fr_FR", "en": "en_GB", "de": "de_DE", "es": "es_ES", "it": "it_IT", "pt": "pt_PT", "pt-BR": "pt_BR",
+             "nl": "nl_NL", "tr": "tr_TR", "el": "el_GR", "th": "th_TH", "vi": "vi_VN"}
+
 # Only on the root. A language picked before on the site is honoured at once. Otherwise nothing moves:
 # search engines read the root in English with no stored choice, and must find the French page there, so a
 # browser in another language gets a bar offering its own page instead of a redirect.
@@ -2119,7 +2135,8 @@ def build() -> list[Path]:
             + "".join(f"<li>{escape(n)}</li>" for n in names) + "</ul></div>"
             for s, names in sports.items())
         html = PAGE.substitute(
-            strings, code=lang, current="BR" if lang == "pt-BR" else lang.upper(), self=path(lang), up=up, alternates=alternates, switcher=switcher,
+            strings, code=lang, current="BR" if lang == "pt-BR" else lang.upper(),
+            og_locale=OG_LOCALE[lang], og_code=lang.lower(), self=path(lang), up=up, alternates=alternates, switcher=switcher,
             redirect=redirect, version_js=json.dumps(strings["version"], ensure_ascii=False),
             chips=chips, coverage=coverage, device_css=DEVICE_CSS)
         out = OUT / path(lang) / "index.html"
