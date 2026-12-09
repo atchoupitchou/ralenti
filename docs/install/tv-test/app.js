@@ -458,6 +458,10 @@
   function share(m) {
     var url = shareUrl(m);
     if (canShare()) { navigator.share({ title: m.home + " – " + m.away, url: url }).catch(function () { /* closed */ }); return; }
+    copyLink(m);
+  }
+  function copyLink(m) {
+    var url = shareUrl(m);
     function copied() { toast(t("web_link_copied")); }
     function old() {
       var a = el("textarea", { readonly: "", style: "position:fixed;opacity:0" }); a.value = url;
@@ -788,9 +792,13 @@
     var m = findMatch(view.id);
     var root = el("div", { class: "wrap" });
     var lg = m && leaguesByKey[m.league];
+    var stageKey = m && STAGE_KEYS[(m.round || {}).stage];
+    // Someone who opens a shared link sees where they are: Ralenti, then the way back (UX, match page).
     root.appendChild(el("div", { class: "bar" },
+      TV || SHELL ? null : el("a", { class: "brand", href: "../" }, el("img", { src: "../assets/logo.svg", alt: "" }), el("span", null, "Ralenti")),
+      TV || SHELL ? null : el("span", { class: "sep" }),
       button({ class: "icon-btn", "aria-label": t("back"), "data-key": "back", html: ICON.back, onclick: back }),
-      el("span", null, lg ? lg.name : "")));
+      el("span", { class: "crumb" }, el("b", null, lg ? lg.name : ""), stageKey ? el("span", null, " · " + t(stageKey)) : null)));
     if (!m) {
       root.appendChild(el("div", { class: "empty" }, feed ? t("no_highlights", "") : (feedError ? t("feed_error", feedError) : t("loading"))));
       return root;
@@ -808,6 +816,10 @@
     player.infoEl = el("div", { id: "game-info" });
     player.listEl = el("div", { class: "versions", id: "versions" });
     root.appendChild(el("div", { class: "game" }, el("div", null, stage, player.infoEl), player.listEl));
+    root.appendChild(moreGames(m));
+    if (!TV && !SHELL) root.appendChild(el("p", { class: "web-foot" },
+      el("a", { href: "../" }, "Ralenti"), " · " + t("web_tagline") + " · " + t("web_free_line") + " · ",
+      el("a", { href: "../#installer" }, t("web_install_tv"))));
     if (first) startPlayer(stage, first);
     else if (availableIn(player.current, prefs.country) === false) showPoster(stage, player.current, t("web_blocked_here", countryName(prefs.country)), false, true);
     else { var yo = youtubeOnly(player.current); showPoster(stage, player.current, yo ? t("web_only_yt", source(player.current.src).name) : t("web_none_here"), yo); }
@@ -824,20 +836,29 @@
     info.textContent = ""; list.textContent = "";
     var noneHere = m.videos.every(function (v) { return availableIn(v, prefs.country) === false; });
     var playing = !(player.stageEl && player.stageEl.querySelector(".poster"));
+    var lg = leaguesByKey[m.league];
+    var seen = m.videos.filter(function (v) { return availableIn(v, prefs.country) !== false; }).length;
     add(info, [
-      el("h1", null, m.home + " – " + m.away),
-      el("div", { class: "sub" }, el("time", { class: "kick" }, kickLabel(m)), player.list.length > 1 ? " · " + t("versions_n", player.list.length) : null),
+      el("div", { class: "ctx" }, (lg ? lg.name + " · " : "") + roundLabel(m)),
+      el("h1", null, el("span", null, m.home), m.score ? el("b", { class: "score" }, m.score.home + " – " + m.score.away) : el("span", { class: "vs" }, "–"), el("span", null, m.away)),
+      el("div", { class: "sub" }, el("time", null, longWhen(m)),
+        " · " + (m.videos.length > 1 ? t("versions_n", m.videos.length) : t("web_one_version"))
+        + (prefs.country && m.videos.length > 1 && seen && seen < m.videos.length
+          ? ", " + (seen === 1 ? t("web_visible_one", countryName(prefs.country)) : t("web_visible_n", seen, countryName(prefs.country))) : "")),
       noneHere && (hasVpnOffers() || vpnState() === "on") ? el("div", { class: "vpn-note" },
         el("span", null, t("web_vpn_all_blocked", countryName(prefs.country))),
         button({ class: "btn ghost", "data-key": "to-vpn", onclick: function () { go("#/vpn"); } },
           vpnState() === "on" ? t("vpn_change_country") : t("vpn_headline"))) : null,
-      el("div", { class: "actions" },
-        TV || noneHere ? null : button({ class: "btn ghost", "data-key": "full", onclick: fullscreen }, t("web_fullscreen")),
-        TV ? null : button({ class: "btn ghost", "data-key": "share", onclick: function () { share(m); } },
-          canShare() ? t("web_share") : t("web_copy_link")),
-        playing ? el("a", { class: "btn ghost focusable", "data-key": "yt", href: ytUrl(cur.id), target: TV ? null : "_blank", rel: "noopener" }, t("web_open_youtube")) : null),
+      // Share first; no Open on YouTube among the actions (the player has its own link) (UX).
+      // On a TV, as before: only YouTube, for the TVs that hand videos to their YouTube app.
+      TV ? (playing ? el("div", { class: "actions" }, el("a", { class: "btn ghost focusable", "data-key": "yt", href: ytUrl(cur.id), rel: "noopener" }, t("web_open_youtube"))) : null)
+      : el("div", { class: "actions" },
+        canShare() ? button({ class: "btn", "data-key": "share", onclick: function () { share(m); } }, t("web_share")) : null,
+        noneHere ? null : button({ class: "btn ghost", "data-key": "full", onclick: fullscreen }, t("web_fullscreen")),
+        button({ class: "btn" + (canShare() ? " ghost" : ""), "data-key": "copy", onclick: function () { copyLink(m); } }, t("web_copy_link"))),
       TV && playing ? el("div", { class: "hint" }, t("web_remote")) : null
     ]);
+    list.appendChild(el("h2", { class: "versions-t" }, t("web_versions_title")));
     add(list, player.list.map(function (v, i) {
       var src = source(v.src), a = availableIn(v, prefs.country);
       return button({ class: "version" + (v.id === cur.id ? " on" : ""), "data-key": "v-" + v.id,
@@ -851,6 +872,66 @@
           a === false ? el("div", { class: "blocked" }, "🔒 ", onlyFrom(v) ? tWith("blocked_only", onlyFrom(v)) : t("not_in", countryName(prefs.country))) : null,
           youtubeOnly(v) ? el("div", { class: "yt-note" }, t("opens_youtube")) : null));
     }));
+    // Local: the versions kept for other countries are not listed; say which, and where they play (UX).
+    var hidden = player.list.length < m.videos.length ? ranked(m).filter(function (v) { return !visibleHere(v); }) : [];
+    if (hidden.length) list.appendChild(el("div", { class: "hidden-versions" },
+      el("b", null, el("span", { class: "ico", html: ICON.lock }), hidden.length === 1 ? t("web_hidden_one", countryName(prefs.country))
+        : t("web_hidden_n", hidden.length, countryName(prefs.country))),
+      el("ul", null, hidden.map(function (v) {
+        var a = (v.region && v.region.allowed) || [];
+        return el("li", null, [source(v.src).short || source(v.src).name, fmtLabel(v.fmt).toLowerCase() + (v.dur ? " " + duration(v.dur) : "")]
+          .concat(a.length && a.length <= 3 ? [a.map(countryName).join(", ")] : []).join(" · "));
+      })),
+      hasVpnOffers() ? button({ class: "link", "data-key": "to-vpn-hidden", onclick: function () { go("#/vpn"); } }, t("vpn_headline") + " →") : null));
+  }
+
+  /** "Mardi 8 décembre, 21:00": the day in full, and the time when we know it. */
+  function longWhen(m) {
+    var d = new Date((m.kickoff || m.date) * 1000), s = "";
+    try { s = d.toLocaleDateString(UI, { weekday: "long", day: "numeric", month: "long" }); } catch (e) { s = d.toDateString(); }
+    s = s.charAt(0).toUpperCase() + s.slice(1);
+    if (m.kickoff) try { s += ", " + d.toLocaleTimeString(UI, { hour: "2-digit", minute: "2-digit" }); } catch (e) { /* old browser */ }
+    return s;
+  }
+
+  // The leagues that have pages on ralenti.app/match/ (docs/site/matches.py), in French.
+  var MATCH_PAGES = { ligue1: 1, epl: 1, laliga: 1, seriea: 1, bundesliga: 1, eredivisie: 1, ligaportugal: 1, brasileirao: 1, ucl: 1 };
+
+  /** Under the game: the other games of its round (or week), then its teams' and its league's pages (UX). */
+  function moreGames(m) {
+    var box = el("section", { class: "more-games" });
+    var label = roundLabel(m), tier = tierRank(m);
+    var same = feed.matches.filter(function (x) {
+      return x.league === m.league && x.id !== m.id && tierRank(x) === tier && roundLabel(x) === label;
+    }).sort(function (a, b) { return (a.kickoff || a.date) - (b.kickoff || b.date); });
+    // The /match/ pages are in French only: other languages keep to the grid (UX).
+    var pages = !TV && !SHELL && UI === "fr" && MATCH_PAGES[m.league];
+    if (same.length) {
+      // The round is said just above the title: here its matchday is enough ("Les autres matchs · Journée 6").
+      var md = (m.round || {}).md;
+      box.appendChild(el("div", { class: "hd" }, el("h2", null, el("span", { class: "pre" }, t("web_others") + " · "), md ? t("round_md", md) : label),
+        pages ? el("a", { href: "../match/" + m.league + "/" }, t("web_all_n", same.length + 1) + " →") : null));
+      box.appendChild(el("div", { class: "mini-grid" }, same.slice(0, 30).map(function (x) {
+        var best = ranked(x).filter(function (v) { return availableIn(v, prefs.country) !== false; })[0];
+        var blocked = !best;
+        return el("a", { class: "mini focusable" + (blocked ? " bl" : ""), href: "#/m/" + encodeURIComponent(x.id), "data-key": "mini-" + x.id },
+          el("div", { class: "th" }, thumbImg((best || ranked(x)[0]).id), blocked ? el("span", { class: "lk", html: ICON.lock }) : null),
+          el("div", { class: "sc" }, el("span", null, x.home),
+            x.score ? el("b", null, x.score.home + "–" + x.score.away) : el("i", null, "–"), el("span", null, x.away)),
+          el("div", { class: "mt" }, kickLabel(x) + " · " + (x.videos.length > 1 ? t("versions_n", x.videos.length) : t("web_one_version"))
+            + (blocked ? " · " + t("web_blocked_short") : "")));
+      })));
+    }
+    if (pages) {
+      var lg = leaguesByKey[m.league];
+      var links = (m.teams || []).map(function (k, i) {
+        return el("a", { href: "../match/" + m.league + "/?equipe=" + encodeURIComponent(String(k).split(":").pop()) },
+          t("web_team_games", i ? m.away : m.home));
+      });
+      links.push(el("a", { href: "../match/" + m.league + "/" }, t("web_all_rounds", lg ? lg.name : m.league) + " →"));
+      box.appendChild(el("div", { class: "team-links" }, links));
+    }
+    return box;
   }
   /** A flag for a language: the channel's own country when it speaks it, else the usual one. */
   function langCountry(lang, srcCountry) {
