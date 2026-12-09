@@ -917,13 +917,14 @@
       el("option", { value: "", selected: choice === "" }, t("web_country_unknown")),
       countries.map(function (c) { return el("option", { value: c, selected: c === choice }, flag(c) + " " + countryName(c)); }));
     page.appendChild(el("div", { class: "section" }, el("h2", null, t("web_country")), el("p", null, t("web_country_h")), sel));
-    page.appendChild(el("div", { class: "section" }, el("h2", null, t("only_here")), el("p", null, t("only_here_h")),
+    page.appendChild(el("div", { class: "section" }, el("h2", null, t("only_here")),
       el("div", { class: "options" }, [true, false].map(function (on) {
-        var n = on ? blockedGames() : 0, sub = on
-          ? [prefs.country ? flag(prefs.country) + " " + prefs.country : null, n ? tn("hidden_here", n) : null].filter(Boolean).join(" · ")
-          : "\uD83C\uDF0D " + t("onb_vpn_yes_h");
+        var n = on ? blockedGames() : 0, facts = on
+          ? [prefs.country ? flag(prefs.country) + " " + prefs.country : null, n ? tn("hidden_here", n) : null].filter(Boolean).join(" · ") : "";
         return button({ class: "option" + (prefs.onlyHere === on ? " on" : ""), "data-key": on ? "only-here-on" : "only-here-off",
-          onclick: function () { setLocal(on); } }, el("b", null, t(on ? "only_here_on" : "only_here_off")), sub ? el("span", null, sub) : null);
+          onclick: function () { setLocal(on); } },
+          el("b", null, (on ? (prefs.country ? flag(prefs.country) : "\uD83D\uDCCD") : "\uD83C\uDF0D") + " " + t(on ? "only_here_on" : "only_here_off")),
+          el("span", null, t(on ? "mode_local_h" : "mode_intl_h")), facts ? el("span", { class: "facts" }, facts) : null);
       }))));
     if (hasVpnOffers()) page.appendChild(el("div", { class: "section" }, el("h2", null, t("vpn_title")), el("p", null, t("web_vpn_intro")),
       button({ class: "btn ghost", "data-key": "to-vpn", onclick: function () { go("#/vpn"); } }, t("vpn_headline"))));
@@ -1187,13 +1188,14 @@
       if (e === cur) return;
       var b = e.getBoundingClientRect();
       var bx = b.left + b.width / 2, by = b.top + b.height / 2;
-      var dx = bx - ax, dy = by - ay;
-      var main, side;
-      if (dir === "left") { if (b.right > a.left + 1) return; main = -dx; side = Math.abs(dy); }
-      else if (dir === "right") { if (b.left < a.right - 1) return; main = dx; side = Math.abs(dy); }
-      else if (dir === "up") { if (b.bottom > a.top + 1) return; main = -dy; side = Math.abs(dx); }
-      else { if (b.top < a.bottom - 1) return; main = dy; side = Math.abs(dx); }
-      var score = main + side * 2.5;
+      // Gaps between the edges (0 when the two overlap on that axis); centres only break ties.
+      var gx = Math.max(0, b.left - a.right, a.left - b.right), gy = Math.max(0, b.top - a.bottom, a.top - b.bottom);
+      var main, side, off;
+      if (dir === "left") { if (b.right > a.left + 1) return; main = gx; side = gy; off = Math.abs(by - ay); }
+      else if (dir === "right") { if (b.left < a.right - 1) return; main = gx; side = gy; off = Math.abs(by - ay); }
+      else if (dir === "up") { if (b.bottom > a.top + 1) return; main = gy; side = gx; off = Math.abs(bx - ax); }
+      else { if (b.top < a.bottom - 1) return; main = gy; side = gx; off = Math.abs(bx - ax); }
+      var score = main + side * 1.5 + off * 0.1;
       if (score < bestScore) { bestScore = score; best = e; }
     });
     if (best) {
