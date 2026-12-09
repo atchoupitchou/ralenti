@@ -2307,7 +2307,11 @@ def build() -> list[Path]:
     news.parent.mkdir(parents=True, exist_ok=True)
     news.write_text(NEWS_PAGE.replace("$$TITLES", json.dumps(NEWS_T, ensure_ascii=False)), encoding="utf-8")
     written.append(news)
-    links = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="https://ralenti.app/{path(l)}"/>' for l in LANGS)
+    # ralenti.app/samsung/: only the guide and the package lived there, so the bare address was a 404 (UX).
+    samsung = OUT / "samsung" / "index.html"
+    samsung.write_text(SAMSUNG_PAGE, encoding="utf-8")
+    written.append(samsung)
+    links ="".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="https://ralenti.app/{path(l)}"/>' for l in LANGS)
     links += '\n    <xhtml:link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/"/>'
     urls = [f"  <url>\n    <loc>https://ralenti.app/{path(l)}</loc>{links}\n  </url>" for l in LANGS]
     urls.append("  <url>\n    <loc>https://ralenti.app/tv/</loc>\n  </url>")
@@ -2320,6 +2324,35 @@ def build() -> list[Path]:
     robots = OUT / "robots.txt"
     robots.write_text("User-agent: *\nAllow: /\n\nSitemap: https://ralenti.app/sitemap.xml\n", encoding="utf-8")
     return written + [sitemap, robots]
+
+
+SAMSUNG_PAGE = """<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ralenti sur une TV Samsung</title>
+<meta name="theme-color" content="#0A1610">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<style>
+  body { margin: 0; background: #0A1610; color: #fff; font: 1.1rem/1.6 system-ui, sans-serif; }
+  main { max-width: 38rem; margin: 0 auto; padding: 3rem 1.4rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 1rem; }
+  p { color: #b9c4bd; } a { color: #c6f432; } code { color: #fff; }
+</style>
+</head>
+<body>
+<main>
+<h1>Ralenti sur une TV Samsung</h1>
+<p>Pour installer Ralenti sur une TV Samsung, ouvre <a href="../tv/"><code>ralenti.app/tv</code></a> dans son navigateur,
+ou demande à Claude de suivre <a href="claude.md"><code>ralenti.app/samsung/claude.md</code></a>.</p>
+<p lang="en">To get Ralenti on a Samsung TV, open <a href="../tv/"><code>ralenti.app/tv</code></a> in its browser,
+or ask Claude to follow <a href="claude.md"><code>ralenti.app/samsung/claude.md</code></a>.</p>
+<p><a href="../">ralenti.app</a></p>
+</main>
+</body>
+</html>
+"""
 
 
 if __name__ == "__main__":
