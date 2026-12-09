@@ -712,7 +712,7 @@ def french(games: list[dict], upcoming: list[dict]) -> dict | None:
         at = about(lag)
         short = at.replace(" environ", "") + " après le match"
     if part:
-        short += f", {k} match{'s' if k > 1 else ''} par journée"
+        short += f", pour {k} match{'s' if k > 1 else ''} par journée"
     return {"when": at, "short": short, "at_once": at_once and not part, "who": who, "part": part, "k": k,
             "covered": covered}
 
@@ -1013,7 +1013,7 @@ def index_page(leagues: list[dict]) -> str:
         if cs:
             fr = french(x["games"], to_come[lg])
             nxt = (f'<i>{e(short_label(round_label(cs[0])))}</i> · {date_span(cs)}'
-                   f'<small>{"FR : " + e(fr["short"]) if fr else "rien de visible en France"}</small>')
+                   f'<small>{"FR : " + e(fr["short"]) if fr else "Pas de résumé visible en France"}</small>')
         else:
             nxt = '<span style="color:#9aa59f">Saison terminée</span>'
         n = sum(1 for gs in x["rounds"].values() for g in gs if g.get("videos"))
