@@ -460,6 +460,7 @@
     if (h.indexOf("m/") === 0) return { name: "game", id: decodeURIComponent(h.slice(2)) };
     if (h === "settings") return { name: "settings" };
     if (h === "vpn") return { name: "vpn" };
+    if (h === "news") return { name: "news" };
     if (h.indexOf("teams/") === 0) return { name: "teams", league: decodeURIComponent(h.slice(6)) };
     if (h.indexOf("welcome") === 0) return { name: "welcome", step: +(h.split("/")[1] || 0) };
     return { name: "home" };
@@ -517,7 +518,7 @@
     } else {
       app.textContent = "";
       add(app, view.name === "game" ? gameView() : view.name === "settings" ? settingsView()
-        : view.name === "vpn" ? vpnView() : view.name === "teams" ? teamsView()
+        : view.name === "vpn" ? vpnView() : view.name === "teams" ? teamsView() : view.name === "news" ? newsView()
         : view.name === "welcome" ? welcomeView() : homeView());
     }
     if (focusedKey) {
@@ -1084,7 +1085,60 @@
       button({ class: "btn ghost", "data-key": "to-vpn", onclick: function () { go("#/vpn"); } }, t("vpn_headline"))));
     page.appendChild(el("div", { class: "section" }, el("h2", null, t("reset_title")), el("p", null, t("reset_h")),
       button({ class: "btn ghost", "data-key": "reset", onclick: confirmReset }, t("reset_btn"))));
+    // What changed, version by version (Settings › News on Android), from ralenti.app/changelog.json.
+    var latest = changelog && changelog[0];
+    // As in About on Android: the version on its own line, then a button that just says "What's new".
+    page.appendChild(el("div", { class: "section" },
+      latest ? el("p", { class: "muted" }, "Ralenti " + (latest.releases[latest.releases.length - 1] || latest.version)) : null,
+      button({ class: "btn ghost", "data-key": "news", onclick: function () { go("#/news"); } }, t("tab_news"))));
+    if (!changelog) loadChangelog();
     page.appendChild(footer());
+    return page;
+  }
+
+  // ---------- News ----------
+
+  var changelog = null, changelogLoading = false;
+  /** The public versions, newest first: {version, releases, date, notes {lang: text}}. */
+  function loadChangelog() {
+    if (changelogLoading) return;
+    changelogLoading = true;
+    fetch("../changelog.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      changelogLoading = false;
+      changelog = d && Array.isArray(d.versions) ? d.versions.filter(function (v) { return v && v.version && v.notes; }) : [];
+      if (view.name === "settings" || view.name === "news") render();
+    }).catch(function () { changelogLoading = false; changelog = changelog || []; if (view.name === "news") render(); });
+  }
+  /** A version's text in the app's language: pt-BR its own, else pt; a missing language English. */
+  function notesOf(v) {
+    var n = v.notes, base = UI.split("-")[0];
+    return n[UI] || n[base] || n.en || n.fr || "";
+  }
+  function shortDate(iso) {
+    var d = new Date(iso + "T12:00:00");
+    if (isNaN(d)) return iso || "";
+    try { return d.toLocaleDateString(UI, { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return iso; }
+  }
+  function newsView() {
+    var page = el("div", { class: "page news" });
+    page.appendChild(el("div", { class: "bar" },
+      button({ class: "icon-btn", "aria-label": t("back"), "data-key": "back", html: ICON.back, onclick: back })));
+    page.appendChild(el("h1", null, t("tab_news")));
+    if (!changelog) { loadChangelog(); page.appendChild(el("p", { class: "muted" }, t("loading"))); return page; }
+    if (!changelog.length) { page.appendChild(el("p", { class: "muted" }, t("feed_error"))); return page; }
+    changelog.forEach(function (v) {
+      var r = v.releases || [];
+      // The summary first, then lines starting with "- ".
+      var all = notesOf(v).split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
+      var lines = all.filter(function (l) { return /^[-•]\s/.test(l); });
+      var parts = [all.filter(function (l) { return !/^[-•]\s/.test(l); }).join(" ")];
+      // Focusable, so the remote scrolls through the versions one by one.
+      page.appendChild(el("div", { class: "news-card focusable", tabindex: "0", "data-key": "v-" + v.version },
+        el("div", { class: "news-head" }, el("b", null, v.version),
+          el("span", { class: "muted" }, [shortDate(v.date), r.length > 1 ? r[0] + " – " + r[r.length - 1] : null].filter(Boolean).join(" · "))),
+        el("p", { class: "lead" }, parts[0].trim()),
+        lines.length ? el("ul", null, lines.map(function (l) { return el("li", null, l.replace(/^[-•]\s*/, "")); })) : null));
+    });
     return page;
   }
   /** The followed games that no version plays here: what "only here" hides (or would). */
