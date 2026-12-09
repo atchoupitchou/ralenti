@@ -38,8 +38,11 @@ Nos atouts, invisibles aujourd'hui pour Proton :
 - 12 langues, sans compte, sans publicité, et la transparence déjà écrite sur les liens
   d'affiliation.
 
-On ne sait pas ce qui a été déclaré dans le formulaire de candidature (adresse du site, trafic,
-façon de promouvoir). **À fournir par l'utilisateur**, car le recours devra être cohérent avec.
+**Le formulaire de candidature (d'après l'utilisateur, 10 décembre) :**
+- adresse du site : `ralenti.app` ;
+- audience : aucune déclarée, car le site avait deux jours.
+
+Le recours peut donc donner un premier chiffre d'audience, sans contredire le formulaire.
 
 ## Plan d'action pour le recours
 
@@ -78,22 +81,26 @@ de contact avec Wiloo peut en apporter : on peut l'envoyer avant ou après le re
 qualité suffit souvent à passer le filtre, et le chiffre d'audience se donnera honnêtement.
 
 ### 3. Le message de recours (à partners@proton.me)
-Court, en anglais, avec les liens des nouvelles pages. Brouillon, à adapter au formulaire déjà
-envoyé :
+Court, en anglais, avec les liens des nouvelles pages. Brouillon. Les chiffres entre `{{ }}`
+sont à relever le jour de l'envoi :
+- la page France ;
+- les visiteurs par semaine dans Cloudflare Web Analytics.
 
 > Subject: Re-evaluation request – Ralenti (ralenti.app)
 >
 > Hello Proton Partners team,
 >
-> Thank you for reviewing our application. We understand our site did not show enough VPN content
-> at the time, and we have since added it:
+> Thank you for reviewing our application. When we applied, ralenti.app had been live for two
+> days, so we declared no audience yet, and the site did not show enough VPN content. We have since
+> added it:
 >
 > – a VPN guide in 12 languages: https://ralenti.app/vpn/ (why football fans need a VPN to watch
 > official highlights, how to set it up on Android TV and Fire TV, and an honest comparison in which
 > Proton VPN's free tier, Swiss jurisdiction and open-source apps are presented);
-> – "What you can watch from your country" pages, built from our own data: for example, from France
-> only 1 of 9 Champions League games on 8 December had official highlights available; from other
-> countries, most of them did;
+> – "What you can watch from your country" pages (https://ralenti.app/vpn/pays/), updated daily
+> from our own data for 30 countries. For example, from France, official highlights are available
+> for {{45}} of {{74}} recent Champions League games, against {{72}} from the United States. For the
+> Nations League it is {{3}} of {{143}};
 > – legal notice, privacy policy and an About page.
 >
 > Ralenti is a free, ad-free app for TVs, phones and browsers. It gathers official match highlights
@@ -101,10 +108,12 @@ envoyé :
 > video is blocked in the viewer's country, we explain why and how a VPN helps. Affiliate links are
 > clearly disclosed.
 >
+> Ralenti now has {{n}} visitors a week, from {{n}} countries, and is growing.
+>
 > Could you take another look at our application?
 >
 > Best regards,
-> [prénom], Ralenti – contact@ralenti.app
+> Antoine, Ralenti – contact@ralenti.app
 
 ## Base pour les prochaines demandes d'affiliation
 Avant de postuler où que ce soit, Ralenti doit avoir :
