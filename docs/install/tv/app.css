@@ -36,8 +36,9 @@ p { text-wrap: pretty; }
 
 /* Focus: obvious for a remote and a keyboard, invisible after a tap or a click. */
 :focus { outline: none; }
-.focusable:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-html.tv .focusable:focus { outline: none; box-shadow: 0 0 0 .22rem var(--accent); }
+.focusable:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+/* Focus is white, apart from the green of what is ticked (UX review 0.9). */
+html.tv .focusable:focus { outline: none; box-shadow: 0 0 0 .22rem #fff; }
 html.tv .card:focus, html.tv .version:focus { transform: scale(1.03); }
 
 /* ---------- Header and filters ---------- */
@@ -107,8 +108,9 @@ html.tv .card .thumb { width: 100%; max-width: none; border-radius: 0; }
 html.tv .card { overflow: hidden; }
 .thumb img { position: absolute; inset: 0; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
 .dur { position: absolute; right: 6px; bottom: 6px; background: rgba(0,0,0,.78); border-radius: 6px; padding: 1px 6px; font-size: .8rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.lock { position: absolute; right: 6px; top: 6px; width: 24px; height: 24px; border-radius: 50%; background: rgba(0,0,0,.7); display: flex; align-items: center; justify-content: center; }
-.lock svg { width: 14px; height: 14px; fill: var(--lock); }
+.lock { position: absolute; right: 8px; top: 8px; width: 36px; height: 36px; border-radius: 50%; background: rgba(0,0,0,.7); display: flex; align-items: center; justify-content: center; }
+.lock svg { width: 20px; height: 20px; fill: var(--lock); }
+html.tv .lock { width: 2.6rem; height: 2.6rem; right: .6rem; top: .6rem; } html.tv .lock svg { width: 1.5rem; height: 1.5rem; }
 .card .txt { min-width: 0; flex: 1; }
 @media (min-width: 560px) { .card .txt { padding: 0 14px; } }
 html.tv .card .txt { padding: 0 1rem; }
@@ -357,3 +359,24 @@ html.tv .onb-body.fwd, html.tv .onb-body.back { animation: onb-fade .25s both; }
 html.tv .icon-only:focus .tip { display: block; }
 html.tv .where-btn.icon-only { width: 2.6rem; padding: .2rem; }
 html.tv .icon-only .ic svg { width: 1.3rem; height: 1.3rem; }
+
+/* Local / International: one button, two words, the active one filled, the other hollow. */
+.mode-switch { position: relative; display: inline-flex; align-items: center; padding: 3px; gap: 2px; min-height: 38px; border: 1px solid var(--line); border-radius: 999px; font-size: .85rem; font-weight: 600; white-space: nowrap; }
+.mode-switch span { padding: 5px 12px; border-radius: 999px; color: var(--muted); }
+.mode-switch span.on { background: var(--accent); color: var(--on-accent); }
+html.tv .mode-switch { min-height: 2.6rem; font-size: .95rem; padding: .2rem; }
+html.tv .mode-switch span { padding: .3rem .9rem; }
+@media (max-width: 400px) { .mode-switch span { padding: 5px 9px; } }
+
+/* First run, screen 1: the two modes, large. */
+.onb-space { flex: 1; }
+.onb .mode-opts { margin-top: 22px; }
+.onb.intro .lead { margin-bottom: 6px; }
+/* Confirmation window (Reset). */
+.modal { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.66); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.modal-box { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; max-width: 30rem; width: 100%; }
+.modal-box h2 { margin: 0 0 8px; }
+.modal-box p { color: var(--muted); margin: 0 0 20px; }
+.modal-acts { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn.danger { color: var(--lock); }
+.card .yt-note { margin-top: 2px; }

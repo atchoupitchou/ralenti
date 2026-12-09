@@ -79,6 +79,7 @@
       countryChoice: "auto", geo: null, geoVpn: null, failed: [], clubs: {}, onlyHere: false };
     try {
       var saved = JSON.parse(localStorage.getItem(STORE) || "{}");
+      d.onlyHere = !Object.keys(saved).length;
       for (var k in d) if (saved[k] !== undefined) d[k] = saved[k];
     } catch (e) { /* private mode: defaults */ }
     return d;
@@ -442,9 +443,12 @@
       el("div", { class: "brand" }, el("img", { src: "../assets/logo.svg", alt: "" }), el("span", null, "Ralenti")),
       // Local (only what plays in the country YouTube sees us in) or international (every broadcaster):
       // one press switches. Local is the light mode, for those without a VPN (Home.kt).
-      button({ class: "where-btn mode", "data-key": "mode", "aria-pressed": prefs.onlyHere ? "true" : "false",
-        onclick: function () { setLocal(!prefs.onlyHere); } },
-        prefs.onlyHere ? (prefs.country ? flag(prefs.country) + " " : "") + t("only_here_on") : "\uD83C\uDF0D " + t("only_here_off")),
+      // Both words side by side, the active one filled: what you're in, and what a press gives.
+      button({ class: "mode-switch icon-only", "data-key": "mode", role: "switch", "aria-checked": prefs.onlyHere ? "true" : "false",
+        "aria-label": t("only_here"), onclick: function () { setLocal(!prefs.onlyHere); } },
+        el("span", { class: prefs.onlyHere ? "on" : "" }, (prefs.country ? flag(prefs.country) + " " : "") + t("only_here_on")),
+        el("span", { class: prefs.onlyHere ? "" : "on" }, "\uD83C\uDF0D " + t("only_here_off")),
+        el("span", { class: "tip", "aria-hidden": "true" }, t(prefs.onlyHere ? "switch_to_intl" : "switch_to_local"))),
       // International: where you appear to be, and the way to the VPN screen (the app's 📍 button).
       prefs.onlyHere ? null : hasVpnOffers()
         ? (function () {
@@ -609,6 +613,7 @@
         el("div", { class: "league" }, el("time", { class: "kick" }, kickLabel(m)),
           showLeague ? [el("i", { style: "background:" + safeColor(lg.color) }), lg.name] : null),
         el("div", { class: "teams" }, m.home + " – " + m.away),
+        youtubeOnly(v) ? el("div", { class: "yt-note" }, t("opens_youtube")) : null,
         meta.length ? el("div", { class: "meta" }, meta.join(" · ")) : null));
   }
   function safeColor(c) { return /^#[0-9A-Fa-f]{3,8}$/.test(c || "") ? c : "#888"; }
@@ -668,9 +673,9 @@
     player.infoEl = el("div", { id: "game-info" });
     player.listEl = el("div", { class: "versions", id: "versions" });
     root.appendChild(el("div", { class: "game" }, el("div", null, stage, player.infoEl), player.listEl));
-    renderGameSide();
     if (first) startPlayer(stage, first);
     else { var yo = youtubeOnly(player.current); showPoster(stage, player.current, yo ? t("web_only_yt", source(player.current.src).name) : t("web_none_here"), yo); }
+    renderGameSide();
     return root;
   }
 
@@ -682,6 +687,7 @@
     var cur = player.current;
     info.textContent = ""; list.textContent = "";
     var noneHere = m.videos.every(function (v) { return availableIn(v, prefs.country) === false; });
+    var playing = !(player.stageEl && player.stageEl.querySelector(".poster"));
     add(info, [
       el("h1", null, m.home + " – " + m.away),
       el("div", { class: "sub" }, el("time", { class: "kick" }, kickLabel(m)), player.list.length > 1 ? " · " + t("versions_n", player.list.length) : null),
@@ -691,8 +697,8 @@
           vpnState() === "on" ? t("vpn_change_country") : t("vpn_headline"))) : null,
       el("div", { class: "actions" },
         TV ? null : button({ class: "btn ghost", "data-key": "full", onclick: fullscreen }, t("web_fullscreen")),
-        el("a", { class: "btn ghost focusable", "data-key": "yt", href: "https://www.youtube.com/watch?v=" + cur.id, target: "_blank", rel: "noopener" }, t("web_open_youtube"))),
-      TV ? el("div", { class: "hint" }, t("web_remote")) : null
+        playing ? el("a", { class: "btn ghost focusable", "data-key": "yt", href: "https://www.youtube.com/watch?v=" + cur.id, target: "_blank", rel: "noopener" }, t("web_open_youtube")) : null),
+      TV && playing ? el("div", { class: "hint" }, t("web_remote")) : null
     ]);
     add(list, player.list.map(function (v, i) {
       var src = source(v.src), a = availableIn(v, prefs.country);
@@ -702,10 +708,10 @@
           v.dur ? el("span", { class: "dur" }, duration(v.dur)) : null),
         el("div", { class: "txt" },
           el("div", { class: "name" }, flag(src.country) + " " + (src.short || src.name),
-            i === 0 ? el("span", { class: "badge" }, t("best_for_you")) : null),
+            i === 0 && player.list.length > 1 && a !== false && triable(v) ? el("span", { class: "badge" }, t("best_for_you")) : null),
           el("div", { class: "meta" }, flag(langCountry(v.lang, src.country)) + " · " + fmtLabel(v.fmt) + " · " + ago(v.published)),
-          a === false ? el("div", { class: "blocked" }, "🔒 " + t("not_in", countryName(prefs.country))) : null,
-          youtubeOnly(v) ? el("div", { class: "yt-note" }, t("web_watch_yt")) : null));
+          a === false ? el("div", { class: "blocked" }, "🔒 " + (onlyFrom(v) ? t("blocked_only", onlyFrom(v)) : t("not_in", countryName(prefs.country)))) : null,
+          youtubeOnly(v) ? el("div", { class: "yt-note" }, t("opens_youtube")) : null));
     }));
   }
   /** A flag for a language: the channel's own country when it speaks it, else the usual one. */
@@ -716,6 +722,14 @@
     return (same[lang] || []).indexOf(srcCountry) >= 0 ? srcCountry : (usual[lang] || "INT");
   }
 
+  /** "United States 🇺🇸", "France, Belgium, Switzerland", flags only past three; null when not a short list. */
+  function onlyFrom(v) {
+    var a = v.region && v.region.allowed;
+    if (!a || !a.length) return null;
+    if (a.length === 1) return countryName(a[0]) + " " + flag(a[0]);
+    if (a.length <= 3) return a.map(countryName).join(", ");
+    return a.slice(0, 12).map(flag).join(" ");
+  }
   function showPoster(stage, v, msg, ytOnly) {
     stage = stage || player.stageEl; if (!stage) return;
     stage.textContent = "";
@@ -758,7 +772,7 @@
       if (o.id !== v.id && triable(o) && availableIn(o, prefs.country) !== false) { next = o; break; }
     }
     if (next) { toast(t("player_other_version")); switchTo(next); }
-    else showPoster(null, v, code === 101 || code === 150 ? t("web_only_yt", source(v.src).name) : t("web_none_here"), code === 101 || code === 150);
+    else { showPoster(null, v, code === 101 || code === 150 ? t("web_only_yt", source(v.src).name) : t("web_none_here"), code === 101 || code === 150); renderGameSide(); }
   }
 
   function switchTo(v) {
@@ -913,14 +927,8 @@
       }))));
     if (hasVpnOffers()) page.appendChild(el("div", { class: "section" }, el("h2", null, t("vpn_title")), el("p", null, t("web_vpn_intro")),
       button({ class: "btn ghost", "data-key": "to-vpn", onclick: function () { go("#/vpn"); } }, t("vpn_headline"))));
-    var armed = false, note = el("span", { class: "reset-note", hidden: true }, t("reset_confirm"));
     page.appendChild(el("div", { class: "section" }, el("h2", null, t("reset_title")), el("p", null, t("reset_h")),
-      el("div", { class: "reset-row" },
-        // Two presses: a stray OK must not wipe every choice.
-        button({ class: "btn ghost", "data-key": "reset", onclick: function () {
-          if (!armed) { armed = true; note.hidden = false; return; }
-          resetPrefs();
-        }, onblur: function () { armed = false; note.hidden = true; } }, t("reset_btn")), note)));
+      button({ class: "btn ghost", "data-key": "reset", onclick: confirmReset }, t("reset_btn"))));
     page.appendChild(footer());
     return page;
   }
@@ -932,6 +940,20 @@
         m.videos.every(function (v) { return availableIn(v, prefs.country) === false; });
     }).length;
   }
+  /** "Erase everything?": Cancel has the focus, so a double OK from a remote erases nothing. */
+  function confirmReset() {
+    var back = document.activeElement;
+    var close = function () { document.removeEventListener("keydown", esc, true); box.remove(); if (back) back.focus(); };
+    var esc = function (e) { if (e.key === "Escape" || e.key === "Backspace" || e.keyCode === 10009 || e.keyCode === 461) { e.preventDefault(); e.stopPropagation(); close(); } };
+    var cancel = button({ class: "btn", "data-key": "reset-cancel", onclick: close }, t("cancel"));
+    var box = el("div", { class: "modal", role: "dialog", "aria-modal": "true", "aria-labelledby": "reset-t" },
+      el("div", { class: "modal-box" }, el("h2", { id: "reset-t" }, t("reset_confirm_t")), el("p", null, t("reset_confirm_h")),
+        el("div", { class: "modal-acts" }, cancel,
+          button({ class: "btn ghost danger", "data-key": "reset-ok", onclick: function () { close(); resetPrefs(); } }, t("reset_btn")))));
+    app.appendChild(box);  // inside #app: the remote's arrows move between its buttons
+    document.addEventListener("keydown", esc, true);
+    cancel.focus();
+  }
   /** Every choice back to a first visit's, the first-run questions included. What the device found
    *  (its country, the videos that don't play here) stays. */
   function resetPrefs() {
@@ -939,7 +961,7 @@
     try { localStorage.removeItem(STORE); sessionStorage.removeItem(STORE + ".filter"); } catch (e) { /* ignore */ }
     for (var k in prefs) delete prefs[k];
     prefs.onboarded = false; prefs.leagues = DEFAULT_LEAGUES.slice(); prefs.format = "extended";
-    prefs.language = defaultLanguage(); prefs.countryChoice = "auto"; prefs.clubs = {}; prefs.onlyHere = false;
+    prefs.language = defaultLanguage(); prefs.countryChoice = "auto"; prefs.clubs = {}; prefs.onlyHere = true;
     for (k in keep) prefs[k] = keep[k];
     homeFilter = { league: null, fmt: null };
     save(); countryLeagues();
@@ -1081,49 +1103,55 @@
 
   var onbFrom = null; // the step shown last: where the bar starts from and which way the step slides in
   function onbDone() { prefs.onboarded = true; save(); location.replace("#/"); }
-  /** First run: without a VPN, local (only what plays here); with one, international (Settings.kt ModePicker). */
-  function modeOptions() {
-    return el("div", { class: "options" }, [[true, "\uD83D\uDCCD ", "onb_vpn_no"], [false, "\uD83C\uDF0D ", "onb_vpn_yes"]].map(function (o) {
+  /** Local (what YouTube shows in your country) or international (every country, a VPN for the rest).
+   *  A tile chooses and moves on (Settings.kt ModePicker). */
+  function modeOptions(onPick) {
+    return el("div", { class: "options mode-opts" }, [[true, "only_here_on", "mode_local_h"], [false, "only_here_off", "mode_intl_h"]].map(function (o) {
       return button({ class: "option" + (prefs.onlyHere === o[0] ? " on" : ""), "data-key": o[0] ? "mode-local" : "mode-intl",
-        onclick: function () { prefs.onlyHere = o[0]; save(); render(); } }, el("b", null, o[1] + t(o[2])), el("span", null, t(o[2] + "_h")));
+        onclick: function () { prefs.onlyHere = o[0]; save(); onPick(); } },
+        el("b", null, (o[0] ? (prefs.country ? flag(prefs.country) : "\uD83D\uDCCD") : "\uD83C\uDF0D") + " " + t(o[1])), el("span", null, t(o[2])));
     }));
   }
+  /** First run, as on Android TV (0.10.0): 0 local or international, 1 ready (watch, or customize first),
+   *  2-4 leagues, length, language. */
   function welcomeView() {
     var step = view.step || 0, from = onbFrom;
     onbFrom = step;
     var moved = from !== null && from !== step;
-    var pct = function (s) { return Math.round(s / 4 * 100); };
-    var fill = el("i", { style: "width:" + pct(moved ? from : step) + "%" });
-    if (moved) requestAnimationFrame(function () { requestAnimationFrame(function () { fill.style.width = pct(step) + "%"; }); });
-    var shell = el("div", { class: "onb" + (step === 0 ? " intro" : "") });
+    var custom = step >= 2, n = step - 1;  // customizing: 1 to 3
+    var shell = el("div", { class: "onb" + (custom ? "" : " intro") });
+    var fill = null;
+    if (custom) {
+      var pct = function (k) { return Math.round(Math.max(k, 0) / 3 * 100); };
+      fill = el("i", { style: "width:" + pct(moved && from >= 2 ? from - 1 : n) + "%" });
+      if (moved) requestAnimationFrame(function () { requestAnimationFrame(function () { fill.style.width = pct(n) + "%"; }); });
+    }
     shell.appendChild(el("div", { class: "onb-top" },
       step > 0
         ? button({ class: "icon-btn", "aria-label": t("back"), "data-key": "prev", html: ICON.back, onclick: function () { history.back(); } })
         : el("img", { class: "onb-logo", src: "../assets/logo.svg", alt: "Ralenti" }),
-      el("div", { class: "onb-bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "4", "aria-valuenow": String(step),
-        "aria-label": t("step_n", step, 4) }, fill),
-      el("span", { class: "onb-count", "aria-hidden": "true" }, step ? step + " / 4" : "")));
+      custom ? el("div", { class: "onb-bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "3", "aria-valuenow": String(n),
+        "aria-label": t("step_n", n, 3) }, fill) : el("div", { class: "onb-space" }),
+      el("span", { class: "onb-count", "aria-hidden": "true" }, custom ? n + " / 3" : "")));
     var body = el("div", { class: "onb-body" + (moved ? (step > from ? " fwd" : " back") : "") });
     var foot = el("div", { class: "onb-foot" });
     if (step === 0) {
-      add(body, [el("h1", null, t("web_onb_title")), el("p", { class: "lead" }, t("web_onb_sub")),
-        el("ol", { class: "onb-list" }, ["web_onb_p1", "web_onb_p2", "web_onb_p3", "web_onb_p4"].map(function (k, i) {
-          return el("li", null, el("b", null, String(i + 1)), t(k));
-        })),
-        el("p", { class: "onb-free" }, t("web_onb_free"))]);
-      add(foot, [button({ class: "btn", "data-key": "start", onclick: function () { go("#/welcome/1"); } }, t("web_onb_go")),
-        button({ class: "onb-skip", "data-key": "skip", onclick: onbDone }, t("web_onb_skip"))]);
+      add(body, [el("p", { class: "lead" }, t("intro_sub")), el("h1", null, t("mode_t")),
+        modeOptions(function () { go("#/welcome/1"); })]);
+    } else if (step === 1) {
+      add(body, [el("h1", null, t("ready_t")), el("p", { class: "lead" }, t("ready_h"))]);
+      add(foot, [button({ class: "btn", "data-key": "go-watch", onclick: onbDone }, t("go_watch")),
+        button({ class: "btn ghost", "data-key": "go-customize", onclick: function () { go("#/welcome/2"); } }, t("go_customize"))]);
     } else {
-      var keys = [null, "web_onb_leagues", "web_onb_length", "web_onb_lang", "onb_vpn"][step];
+      var keys = [null, null, "onb_leagues", "onb_length", "onb_lang"][step];
       add(body, [el("h1", null, t(keys + "_t")), el("p", { class: "hint" }, t(keys + "_h"))]);
-      if (step === 4) body.appendChild(modeOptions());
-      else if (!feed) body.appendChild(el("p", { class: "muted" }, feedError ? t("feed_error", feedError) : t("loading")));
-      else add(body, step === 1 ? el("div", { class: "onb-leagues" }, leagueChips(render, true)) : step === 2 ? formatOptions(render) : languageOptions(render));
-      var stuck = step === 1 && feed && !followed().length;
+      if (!feed) body.appendChild(el("p", { class: "muted" }, feedError ? t("feed_error", feedError) : t("loading")));
+      else add(body, step === 2 ? el("div", { class: "onb-leagues" }, leagueChips(render, true)) : step === 3 ? formatOptions(render) : languageOptions(render));
+      var stuck = step === 2 && feed && !followed().length;
       add(foot, [button({ class: "btn" + (stuck ? " dim" : ""), "data-key": "next", "aria-disabled": stuck ? "true" : null,
         onclick: function () { if (stuck) return; if (step < 4) go("#/welcome/" + (step + 1)); else onbDone(); } },
-        t(step < 4 ? "web_onb_next" : "web_onb_done")),
-        el("span", { class: "onb-err", role: "status" }, stuck ? t("web_onb_pick") : "")]);
+        t(step < 4 ? "next" : "start_watching")),
+        el("span", { class: "onb-err", role: "status" }, stuck ? t("pick_one_league") : "")]);
     }
     shell.appendChild(body);
     shell.appendChild(foot);
@@ -1133,7 +1161,8 @@
   // ---------- Remote control: arrows move the focus, OK clicks, Back goes back ----------
 
   function focusables() {
-    return [].slice.call(app.querySelectorAll(".focusable")).filter(function (e) {
+    var scope = app.querySelector(".modal") || app;  // a window open: only its buttons
+    return [].slice.call(scope.querySelectorAll(".focusable")).filter(function (e) {
       if (e.disabled) return false;
       var r = e.getBoundingClientRect();
       return r.width > 0 && r.height > 0;

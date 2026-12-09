@@ -22,9 +22,8 @@ LANGS = ["en", "fr", "de", "es", "it", "pt", "pt-BR", "th", "vi"]
 KEYS = """
 back best_for_you fav_lang fav_length leagues loading no_highlights not_in onb_lang_h onb_lang_t
 onb_leagues_h onb_leagues_t onb_length_h onb_length_t order_title phone_leagues_h pick_one_league
-retry settings tab_all tab_short tab_extended tab_condensed your_leagues intro_title intro_sub
-intro_leagues_t intro_leagues intro_length_t intro_length intro_lang_t intro_lang intro_start
-intro_four step_n versions_n fmt_short fmt_extended fmt_condensed today yesterday just_now
+retry settings tab_all tab_short tab_extended tab_condensed your_leagues intro_sub next start_watching
+step_n versions_n fmt_short fmt_extended fmt_condensed today yesterday just_now
 hours_ago days_ago player_other_version nowhere available_in latam intl len_short len_extended
 len_condensed what_short what_extended what_condensed sport_football sport_basketball sport_rugby
 feed_error tab_about player_loading
@@ -35,8 +34,9 @@ round_md round_week round_week_of stage_league_stage stage_playoffs stage_last_1
 stage_semi_finals stage_final stage_play_in stage_first_round stage_conf_semis stage_conf_finals stage_finals
 clubs clubs_all clubs_none clubs_count clubs_empty vpn_state_on vpn_state_off vpn_change_country
 region_europe region_americas region_asia region_world sport_all sport_none
-reset_title reset_h reset_btn reset_confirm only_here only_here_h only_here_off only_here_on hidden_here hidden_here_action
-onb_vpn_t onb_vpn_h onb_vpn_no onb_vpn_no_h onb_vpn_yes onb_vpn_yes_h
+reset_title reset_h reset_btn reset_confirm_t reset_confirm_h cancel only_here only_here_h only_here_off only_here_on hidden_here hidden_here_action
+onb_vpn_yes_h mode_t mode_local_h mode_intl_h ready_t ready_h go_watch go_customize
+opens_youtube switch_to_intl switch_to_local blocked_only
 """.split()
 
 
