@@ -62,7 +62,11 @@ export default {
     const headers = new Headers(page.headers);
     headers.set("Content-Type", "text/html; charset=utf-8");
     headers.set("Cache-Control", "public, max-age=300");
-    const out = new Response(page.body, { status: page.ok ? 200 : page.status, headers });
+    // The page's own files are relative (app.js, app.css…): from /tv/m/<id> they must still come
+    // from /tv/.
+    const out = new HTMLRewriter()
+      .on("head", { element: (el) => el.prepend(`<base href="/${m[1]}/">`, { html: true }) })
+      .transform(new Response(page.body, { status: page.ok ? 200 : page.status, headers }));
     if (!t || !page.ok) return out;
     if (t.video) {
       // 16:9 without black bands when YouTube has it (most HD videos); else the 4:3 one.
