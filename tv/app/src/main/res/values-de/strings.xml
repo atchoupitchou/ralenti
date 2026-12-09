@@ -265,7 +265,7 @@
     <string name="preset_scout_h">Der ganze Fußball Europas und Amerikas, dazu Saudi-Arabien und die Türkei</string>
     <string name="preset_all">Alles</string>
     <string name="preset_all_h">Fußball, Basketball, Rugby</string>
-    <string name="preset_custom">Eigene</string>
+    <string name="preset_custom">Eigene Auswahl</string>
     <string name="preset_custom_h">Deine eigene Liste, unten abgehakt. Neue Ligen kommen nicht dazu.</string>
     <string name="preset_home">+ %1$s aus deinem Land</string>
     <string name="preset_count">%1$d Wettbewerbe · ~%2$d Spiele pro Woche</string>

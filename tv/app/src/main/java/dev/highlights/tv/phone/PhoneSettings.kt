@@ -77,6 +77,14 @@ import dev.highlights.tv.ui.fmtLabel
 import dev.highlights.tv.ui.languagesOf
 import dev.highlights.tv.ui.leaguesOf
 import dev.highlights.tv.ui.sportEmoji
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.graphics.Brush
+import dev.highlights.tv.ui.OnAccent
+import dev.highlights.tv.ui.PanelHi
+import dev.highlights.tv.ui.parseColor
 
 private val LENGTHS = listOf("short" to R.string.len_short, "extended" to R.string.len_extended, "condensed" to R.string.len_condensed)
 
@@ -104,8 +112,7 @@ fun LeagueChips(state: UiState, selected: List<String>, onChange: (List<String>)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 group.leagues.forEach { lg ->
                     val i = selected.indexOf(lg.key)
-                    PChip(i >= 0, lg.name, { onChange(if (i >= 0) selected - lg.key else selected + lg.key) },
-                        leading = placeOf(lg.key).flag, badge = if (i >= 0) "${i + 1}" else null)
+                    LeagueChip(lg, i) { onChange(if (i >= 0) selected - lg.key else selected + lg.key) }
                 }
             }
         }
@@ -398,4 +405,35 @@ private fun PresetChips(state: UiState, onPick: (String) -> Unit) {
     Text(listOfNotNull(stringResource(presetHint(p.preset)), home).joinToString(" "), color = Muted, fontSize = 14.sp)
     Text(stringResource(R.string.preset_count, plan.leagues.size, gamesPerWeek(state.allFeed, plan.leagues)),
         color = Accent, fontSize = 13.sp)
+}
+
+/**
+ * A league to tap, as on TV: followed, its colour, the green outline and its place on the home
+ * screen; not followed, dark with a thin stripe of its colour on the left. Thumb-sized.
+ */
+@Composable
+private fun LeagueChip(lg: League, index: Int, onClick: () -> Unit) {
+    val on = index >= 0
+    val tint = parseColor(lg.color)
+    // Less round than the other chips: a pill's curve would hide the stripe.
+    val shape = RoundedCornerShape(10.dp)
+    Box(
+        Modifier.clip(shape)
+            .background(Panel)
+            .then(if (on) Modifier.background(Brush.horizontalGradient(listOf(tint.copy(alpha = 0.75f), Color.Transparent))) else Modifier)
+            .border(if (on) 2.dp else 1.dp, if (on) Accent else PanelHi, shape)
+            .clickable(onClick = onClick)
+            .heightIn(min = 40.dp)
+            .height(IntrinsicSize.Min),
+    ) {
+        if (!on) Box(Modifier.align(Alignment.CenterStart).fillMaxHeight().width(3.dp).background(tint))
+        Row(Modifier.align(Alignment.CenterStart).padding(horizontal = 14.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (on) Box(Modifier.size(20.dp).background(Accent, RoundedCornerShape(10.dp)), contentAlignment = Alignment.Center) {
+                Text("${index + 1}", color = OnAccent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            }
+            Text(placeOf(lg.key).flag, fontSize = 14.sp)
+            Text(lg.name, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+        }
+    }
 }

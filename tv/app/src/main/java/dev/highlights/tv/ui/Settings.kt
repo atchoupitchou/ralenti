@@ -59,6 +59,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
@@ -207,8 +208,9 @@ internal fun leagueGroups(state: UiState): List<LeagueGroup> {
 @Composable
 private fun LeaguePicker(state: UiState, selected: List<String>, first: FocusRequester?,
                          below: FocusRequester? = null, onChange: (List<String>) -> Unit) {
-    val cols = 3
-    val tileWidth = 196.dp
+    // Four compact tiles a row: the 28 leagues nearly fit one screen, no name cut.
+    val cols = 4
+    val tileWidth = 160.dp
     val groups = leagueGroups(state)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         groups.forEachIndexed { g, group ->
@@ -223,32 +225,54 @@ private fun LeaguePicker(state: UiState, selected: List<String>, first: FocusReq
                 }
             }
             group.leagues.chunked(cols).forEachIndexed { row, chunk ->
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     chunk.forEachIndexed { i, lg ->
-                        val index = selected.indexOf(lg.key)
                         val lastRow = g == groups.lastIndex && row * cols + i + cols >= group.leagues.size
                         val isFirst = g == 0 && row == 0 && i == 0
-                        OptionTile(
-                            selected = index >= 0,
+                        LeagueTile(lg, selected.indexOf(lg.key), tileWidth,
                             onClick = { onChange(if (lg.key in selected) selected - lg.key else selected + lg.key) },
                             modifier = (if (isFirst && first != null) Modifier.focusRequester(first) else Modifier)
                                 // Nothing under this tile: Down goes to the buttons.
-                                .then(if (below != null && lastRow) Modifier.focusProperties { down = below } else Modifier),
-                            width = tileWidth,
-                            height = 40.dp,
-                            tint = parseColor(lg.color),
-                            badge = (index + 1).toString(),
-                            padH = 10.dp, padV = 0.dp,
-                        ) {
-                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp),
-                                modifier = Modifier.padding(end = 22.dp)) {
-                                Text(placeOf(lg.key).flag, fontSize = 14.sp)
-                                Text(lg.name.uppercase(), fontFamily = Condensed, fontSize = 15.sp,
-                                    color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            }
-                        }
+                                .then(if (below != null && lastRow) Modifier.focusProperties { down = below } else Modifier))
                     }
                 }
+            }
+        }
+    }
+}
+
+/**
+ * A league of the checklist. Followed ([index] >= 0): its colour, the green outline and its place
+ * on the home screen. Not followed: dark, with a thin stripe of its colour on the left.
+ */
+@Composable
+private fun LeagueTile(lg: League, index: Int, width: Dp, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val on = index >= 0
+    val tint = parseColor(lg.color)
+    val shape = RoundedCornerShape(10.dp)
+    Surface(
+        onClick = onClick,
+        modifier = modifier.size(width, 29.dp),
+        shape = ClickableSurfaceDefaults.shape(shape),
+        colors = rowColors(),
+        border = ClickableSurfaceDefaults.border(
+            border = if (on) Border(BorderStroke(2.dp, Accent), shape = shape) else Border.None,
+            focusedBorder = Border(BorderStroke(3.dp, Color.White), shape = shape),
+        ),
+        scale = ClickableSurfaceDefaults.scale(focusedScale = 1.05f),
+    ) {
+        Box(Modifier.fillMaxSize().then(
+            if (on) Modifier.background(Brush.horizontalGradient(listOf(tint.copy(alpha = 0.75f), Color.Transparent))) else Modifier)) {
+            if (!on) Box(Modifier.align(Alignment.CenterStart).fillMaxHeight().width(3.dp).background(tint))
+            Row(Modifier.fillMaxSize().padding(start = 9.dp, end = if (on) 22.dp else 6.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                Text(placeOf(lg.key).flag, fontSize = 11.sp)
+                Text(lg.name.uppercase(), fontFamily = Condensed, fontWeight = FontWeight.Bold, fontSize = 12.5.sp,
+                    color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            if (on) Box(Modifier.align(Alignment.CenterEnd).padding(end = 5.dp).size(15.dp).background(Accent, CircleShape),
+                contentAlignment = Alignment.Center) {
+                Text("${index + 1}", color = OnAccent, fontSize = 9.sp, fontWeight = FontWeight.Bold)
             }
         }
     }
