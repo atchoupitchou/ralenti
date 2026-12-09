@@ -27,7 +27,7 @@
   var BUILT_IN = {
     essential: ["epl", "laliga", "seriea", "bundesliga", "ligue1", "ucl"],
     scout: ["epl", "laliga", "seriea", "bundesliga", "ligue1", "ucl", "eredivisie", "ligaportugal", "superlig",
-      "uel", "uecl", "unl", "saudi", "mls", "ligamx", "brasileirao", "lpf"] };
+      "proleague", "gsl", "uel", "uecl", "unl", "saudi", "mls", "ligamx", "brasileirao", "lpf"] };
   /** What 0.10 and earlier picked on a first visit (by the browser's languages, then the connection's
    *  country): a saved list still equal to one of them was never chosen (Presets.kt legacyDefault). */
   function legacyDefaults(geo) {
@@ -42,11 +42,11 @@
   }
   var BUILT_IN_HOME = { GB: ["epl"], ES: ["laliga"], IT: ["seriea"], DE: ["bundesliga"], FR: ["ligue1"],
     TH: ["thaileague"], VN: ["vleague"], MX: ["ligamx"], US: ["mls"], CA: ["mls"], BR: ["brasileirao"], AR: ["lpf"],
-    PT: ["ligaportugal"], NL: ["eredivisie"], TR: ["superlig"], SA: ["saudi"] };
-  var FEED_LANGS = ["en", "fr", "es", "de", "it", "pt", "nl", "tr", "ar", "th", "vi"];
+    PT: ["ligaportugal"], NL: ["eredivisie"], TR: ["superlig"], SA: ["saudi"], BE: ["proleague"], GR: ["gsl"] };
+  var FEED_LANGS = ["en", "fr", "es", "de", "it", "pt", "nl", "tr", "ar", "th", "vi", "el"];
   // Countries offered in Settings, besides those the feed's channels come from.
   var COUNTRIES = ["FR", "BE", "CH", "LU", "MC", "GB", "IE", "DE", "AT", "ES", "PT", "IT", "NL",
-    "US", "CA", "BR", "MX", "AR", "TR", "SA", "AE", "MA", "DZ", "TN", "AU", "JP", "TH", "VN"];
+    "GR", "US", "CA", "BR", "MX", "AR", "TR", "SA", "AE", "MA", "DZ", "TN", "AU", "JP", "TH", "VN"];
 
   // ---------- Texts ----------
 
@@ -717,7 +717,7 @@
   }
   /** A league's short name on the cards (Home.kt leagueCode). */
   var LEAGUE_CODES = { nba: "NBA", epl: "PL", laliga: "LL", seriea: "SA", bundesliga: "BL", ligue1: "L1",
-    eredivisie: "ED", ligaportugal: "LP", saudi: "SPL", superlig: "SL", betclicelite: "BE", euroleague: "EL",
+    eredivisie: "ED", ligaportugal: "LP", saudi: "SPL", superlig: "SL", proleague: "JPL", gsl: "GSL", betclicelite: "BE", euroleague: "EL",
     top14: "T14", sixnations: "6N", nationschamp: "NC", ucl: "UCL", uel: "UEL", uecl: "ECL", unl: "UNL",
     thaileague: "T1", vleague: "VL", aseancup: "AFF", ligamx: "MX", mls: "MLS", lpf: "LPF", brasileirao: "BR",
     championscup: "CC", challengecup: "ChC" };
@@ -828,7 +828,7 @@
   }
   /** A flag for a language: the channel's own country when it speaks it, else the usual one. */
   function langCountry(lang, srcCountry) {
-    var usual = { en: "GB", fr: "FR", es: "ES", de: "DE", it: "IT", pt: "PT", nl: "NL", tr: "TR", ar: "SA", th: "TH", vi: "VN" };
+    var usual = { en: "GB", fr: "FR", es: "ES", de: "DE", it: "IT", pt: "PT", nl: "NL", tr: "TR", ar: "SA", th: "TH", vi: "VN", el: "GR" };
     var same = { en: ["GB", "US", "AU", "IE", "CA"], fr: ["FR", "BE", "CH", "CA"], es: ["ES", "MX", "AR", "LATAM"],
       de: ["DE", "AT", "CH"], pt: ["PT", "BR"], ar: ["SA", "AE", "QA"] };
     return (same[lang] || []).indexOf(srcCountry) >= 0 ? srcCountry : (usual[lang] || "INT");
@@ -941,6 +941,7 @@
   var PLACES = {
     epl: ["europe", "GB-ENG"], laliga: ["europe", "ES"], seriea: ["europe", "IT"], bundesliga: ["europe", "DE"],
     ligue1: ["europe", "FR"], eredivisie: ["europe", "NL"], ligaportugal: ["europe", "PT"], superlig: ["europe", "TR"],
+    proleague: ["europe", "BE"], gsl: ["europe", "GR"],
     ucl: ["europe", "EU"], uel: ["europe", "EU"], uecl: ["europe", "EU"], unl: ["europe", "EU"],
     betclicelite: ["europe", "FR"], euroleague: ["europe", "EU"], top14: ["europe", "FR"],
     championscup: ["europe", "EU"], challengecup: ["europe", "EU"], sixnations: ["europe", "EU"],
