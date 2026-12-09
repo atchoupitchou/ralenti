@@ -177,6 +177,12 @@
 
   /* The way in for the visitor's device. Without script, the Android TV one and every set of steps show. */
   .get .actions { margin-top: 1.6rem; }
+  .or-web { margin: .5rem 0 0; font-size: .98rem; }
+  /* Computer: the two buttons one under the other, as wide as the longer, in every language. */
+  .hv.desk .actions { display: inline-grid; grid-template-columns: minmax(0, max-content); }
+  @media (max-width: 30rem) { .hv.desk .actions { display: grid; grid-template-columns: 1fr; } }
+  .or-web a { color: var(--muted); text-underline-offset: .2em; }
+  .or-web a:hover { color: #fff; }
   .get .note { color: var(--muted); font-size: .98rem; margin: .8rem 0 0; max-width: 32rem; }
   .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
   .get .meta .version:not(:empty)::after { content: " · "; }
@@ -262,10 +268,12 @@
         <div class="hv atv">
           <div class="actions"><a class="btn" href="../ralenti.apk">Tải ứng dụng</a><a class="btn ghost" href="#installer">Cách cài đặt</a></div>
           <p class="note">Cho Android TV và Google TV. Cài ngay trên TV trong vài phút.</p>
+          <p class="or-web"><a href="../tv/">hoặc xem trên trình duyệt</a></p>
         </div>
         <div class="hv phone">
           <div class="actions"><a class="btn" href="../ralenti.apk">Tải ứng dụng</a><a class="btn ghost" href="#installer">Cách cài đặt</a></div>
           <p class="note">Cho điện thoại Android. Cài trong một phút.</p>
+          <p class="or-web"><a href="../tv/">hoặc xem trên trình duyệt</a></p>
         </div>
         <div class="hv tv">
           <div class="actions"><a class="btn" href="../tv/">Mở Ralenti</a></div>
@@ -276,7 +284,7 @@
           <p class="note">Không cần cài gì: mở Ralenti trong Safari, rồi chọn <b>Chia sẻ → Thêm vào MH chính</b>.</p>
         </div>
         <div class="hv desk">
-          <div class="actions"><a class="btn" href="../tv/">Mở bản web</a><a class="btn ghost" href="#installer">Cài trên TV của tôi</a></div>
+          <div class="actions"><a class="btn" href="../tv/">Xem trên trình duyệt</a><a class="btn ghost" href="#installer">Cài trên TV của tôi</a></div>
           <p class="note">Cho TV của bạn: gõ <code>ralenti.app/tv</code> trong trình duyệt của TV (Samsung, LG), hoặc cài ứng dụng trên Android TV.</p>
         </div>
         <p class="meta"><span class="version"></span><a href="https://github.com/atchoupitchou/ralenti">Mã nguồn mở, xem trên GitHub</a></p>

@@ -177,6 +177,12 @@
 
   /* The way in for the visitor's device. Without script, the Android TV one and every set of steps show. */
   .get .actions { margin-top: 1.6rem; }
+  .or-web { margin: .5rem 0 0; font-size: .98rem; }
+  /* Computer: the two buttons one under the other, as wide as the longer, in every language. */
+  .hv.desk .actions { display: inline-grid; grid-template-columns: minmax(0, max-content); }
+  @media (max-width: 30rem) { .hv.desk .actions { display: grid; grid-template-columns: 1fr; } }
+  .or-web a { color: var(--muted); text-underline-offset: .2em; }
+  .or-web a:hover { color: #fff; }
   .get .note { color: var(--muted); font-size: .98rem; margin: .8rem 0 0; max-width: 32rem; }
   .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
   .get .meta .version:not(:empty)::after { content: " · "; }
@@ -262,10 +268,12 @@
         <div class="hv atv">
           <div class="actions"><a class="btn" href="../ralenti.apk">ดาวน์โหลดแอป</a><a class="btn ghost" href="#installer">วิธีติดตั้ง</a></div>
           <p class="note">สำหรับ Android TV และ Google TV ติดตั้งจากทีวีได้ในไม่กี่นาที</p>
+          <p class="or-web"><a href="../tv/">หรือดูในเบราว์เซอร์</a></p>
         </div>
         <div class="hv phone">
           <div class="actions"><a class="btn" href="../ralenti.apk">ดาวน์โหลดแอป</a><a class="btn ghost" href="#installer">วิธีติดตั้ง</a></div>
           <p class="note">สำหรับมือถือ Android ติดตั้งเสร็จในหนึ่งนาที</p>
+          <p class="or-web"><a href="../tv/">หรือดูในเบราว์เซอร์</a></p>
         </div>
         <div class="hv tv">
           <div class="actions"><a class="btn" href="../tv/">เปิด Ralenti</a></div>
@@ -276,7 +284,7 @@
           <p class="note">ไม่ต้องติดตั้งอะไร เปิด Ralenti ใน Safari แล้วแตะ <b>แชร์ → เพิ่มไปยังหน้าจอโฮม</b></p>
         </div>
         <div class="hv desk">
-          <div class="actions"><a class="btn" href="../tv/">เปิดเวอร์ชันเว็บ</a><a class="btn ghost" href="#installer">ติดตั้งบนทีวีของฉัน</a></div>
+          <div class="actions"><a class="btn" href="../tv/">ดูในเบราว์เซอร์</a><a class="btn ghost" href="#installer">ติดตั้งบนทีวีของฉัน</a></div>
           <p class="note">สำหรับทีวี: พิมพ์ <code>ralenti.app/tv</code> ในเบราว์เซอร์ของทีวี (Samsung, LG) หรือติดตั้งแอปบน Android TV</p>
         </div>
         <p class="meta"><span class="version"></span><a href="https://github.com/atchoupitchou/ralenti">โค้ดเปิดเผย อ่านได้บน GitHub</a></p>

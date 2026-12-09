@@ -177,6 +177,12 @@
 
   /* The way in for the visitor's device. Without script, the Android TV one and every set of steps show. */
   .get .actions { margin-top: 1.6rem; }
+  .or-web { margin: .5rem 0 0; font-size: .98rem; }
+  /* Computer: the two buttons one under the other, as wide as the longer, in every language. */
+  .hv.desk .actions { display: inline-grid; grid-template-columns: minmax(0, max-content); }
+  @media (max-width: 30rem) { .hv.desk .actions { display: grid; grid-template-columns: 1fr; } }
+  .or-web a { color: var(--muted); text-underline-offset: .2em; }
+  .or-web a:hover { color: #fff; }
   .get .note { color: var(--muted); font-size: .98rem; margin: .8rem 0 0; max-width: 32rem; }
   .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
   .get .meta .version:not(:empty)::after { content: " · "; }
@@ -262,10 +268,12 @@
         <div class="hv atv">
           <div class="actions"><a class="btn" href="../ralenti.apk">Download de app</a><a class="btn ghost" href="#installer">Zo installeer je hem</a></div>
           <p class="note">Voor Android TV en Google TV. Installeer hem in een paar minuten vanaf de tv.</p>
+          <p class="or-web"><a href="../tv/">of kijk in de browser</a></p>
         </div>
         <div class="hv phone">
           <div class="actions"><a class="btn" href="../ralenti.apk">Download de app</a><a class="btn ghost" href="#installer">Zo installeer je hem</a></div>
           <p class="note">Voor Android-telefoons. Installeren duurt een minuut.</p>
+          <p class="or-web"><a href="../tv/">of kijk in de browser</a></p>
         </div>
         <div class="hv tv">
           <div class="actions"><a class="btn" href="../tv/">Open Ralenti</a></div>
@@ -276,7 +284,7 @@
           <p class="note">Niets te installeren: open Ralenti in Safari en kies dan <b>Deel → Zet op beginscherm</b>.</p>
         </div>
         <div class="hv desk">
-          <div class="actions"><a class="btn" href="../tv/">Open de webversie</a><a class="btn ghost" href="#installer">Installeren op mijn tv</a></div>
+          <div class="actions"><a class="btn" href="../tv/">Kijken in de browser</a><a class="btn ghost" href="#installer">Installeren op mijn tv</a></div>
           <p class="note">Voor je tv: typ <code>ralenti.app/tv</code> in de browser van de tv (Samsung, LG), of installeer de app op Android TV.</p>
         </div>
         <p class="meta"><span class="version"></span><a href="https://github.com/atchoupitchou/ralenti">Open source, op GitHub</a></p>
