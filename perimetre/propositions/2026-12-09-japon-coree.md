@@ -2,7 +2,7 @@
 
 - **Proposée le :** 2026-12-09, par l'utilisateur (« regarde jleague et corée du sud stp »)
 - **Type :** compétition
-- **Statut :** proposée
+- **Statut :** acceptée
 
 ## L'idée
 Étudier les championnats du Japon et de la Corée du Sud : leurs résumés, leur marché, et s'ils ont
@@ -85,7 +85,14 @@ Une chaîne par championnat, environ 200 unités de quota par jour pour les deux
   vient de finir : l'ajouter maintenant ne montrerait que des matchs terminés.
 
 ## Décision
-En attente de l'utilisateur.
+2026-12-09 : l'utilisateur décide :
+- **la J1 maintenant, dans Scout** (et Tout ; ligue du pays pour JP) ;
+- **la K League 1 en février**, pour la reprise de mars.
+
+La J1 est confiée à android. Son calendrier (journées 7 à 18, 21 et 38, et la trêve du 21 décembre
+au 12 février) est dans `perimetre/calendriers/2026-27.json` ; les journées 19-20 et 22-37 sont à
+compléter. Le préréglage Scout est mis à jour dans `AJOUTS.md`, et l'agent ux est prévenu.
+La K League reste à transmettre en février.
 
 ## Sources
 - API YouTube Data v3, le 9 décembre 2026 (chaînes ci-dessus).
