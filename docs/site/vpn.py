@@ -1,0 +1,430 @@
+"""The VPN pages of ralenti.app, built from feed.json each time the feed is published.
+
+    python3 docs/site/vpn.py FEED.json     # writes docs/install/vpn/index.html (the guide, with the
+                                           # offers and today's figures) and docs/install/vpn/pays/
+                                           # (every country, then one page per country)
+
+Static HTML, readable without JavaScript, in the install site's look (its stylesheet is reused).
+A game counts as visible from a country when one of its checked videos plays there: the web
+app's availableIn rule. Only games with a checked video count. French for now; the other
+languages come with their texts.
+"""
+import json
+import sys
+from datetime import datetime, timezone
+from html import escape
+from pathlib import Path
+from string import Template
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE.parent / "install"
+sys.path.insert(0, str(HERE))
+import build  # noqa: E402  (the install site: its stylesheet and fonts)
+
+COUNTRIES = json.loads((HERE / "countries.json").read_text(encoding="utf-8"))
+
+# "depuis la France": French needs the article each country takes.
+FROM_FR = {
+    "FR": "depuis la France", "BE": "depuis la Belgique", "CH": "depuis la Suisse", "LU": "depuis le Luxembourg",
+    "MC": "depuis Monaco", "CA": "depuis le Canada", "US": "depuis les États-Unis", "GB": "depuis le Royaume-Uni",
+    "IE": "depuis l’Irlande", "DE": "depuis l’Allemagne", "AT": "depuis l’Autriche", "ES": "depuis l’Espagne",
+    "PT": "depuis le Portugal", "IT": "depuis l’Italie", "NL": "depuis les Pays-Bas", "BR": "depuis le Brésil",
+    "MX": "depuis le Mexique", "AR": "depuis l’Argentine", "MA": "depuis le Maroc", "DZ": "depuis l’Algérie",
+    "TN": "depuis la Tunisie", "SN": "depuis le Sénégal", "CI": "depuis la Côte d’Ivoire", "JP": "depuis le Japon",
+    "TH": "depuis la Thaïlande", "VN": "depuis le Vietnam", "TR": "depuis la Turquie", "GR": "depuis la Grèce",
+    "SA": "depuis l’Arabie saoudite", "AU": "depuis l’Australie",
+}
+# The app's French names where the feed's differ.
+LEAGUE_FR = {"ucl": "Ligue des champions", "uel": "Ligue Europa", "uecl": "Ligue Conférence",
+             "unl": "Ligue des nations", "sixnations": "Tournoi des Six Nations"}
+MONTHS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre",
+             "novembre", "décembre"]
+TV_NAMES = {"android": "Android TV", "fire": "Fire TV", "apple": "Apple TV"}
+
+# The guide's texts (perimetre/textes/vpn.md). {placeholders} are filled from the feed.
+T = {
+    "fr": dict(
+        title="VPN et résumés de foot : pourquoi certaines vidéos sont bloquées, et comment les voir",
+        description="Les chaînes officielles réservent une partie de leurs résumés à certains pays. Ce qu’on voit "
+                    "depuis ton pays, quand un VPN aide, et quelles offres marchent sur la TV.",
+        h1="VPN et résumés : <em>ce qui s’ouvre chez toi</em>",
+        why_t="Pourquoi certains résumés sont bloqués chez toi",
+        why1="Les résumés que montre Ralenti sont publiés sur YouTube par les ligues, les clubs et les chaînes de "
+             "télé qui ont les droits. Beaucoup de ces chaînes n’ouvrent leurs vidéos que dans le pays où elles ont "
+             "acheté les droits. Par exemple, Sky Italia pour l’Italie, CBS pour les États-Unis, CANAL+ pour la France.",
+        why2="Résultat : le même match peut avoir cinq résumés officiels, et aucun visible là où tu es.",
+        today="<b>Aujourd’hui, {from_c}</b>, Ralenti trouve un résumé visible pour <b>{n} matchs sur {total}</b> "
+              "({pct}\u202f%). Pour la Ligue des champions : <b>{ucl} sur {ucl_total}</b>. {from_us_cap}, c’est "
+              "{ucl_us} sur {ucl_total}.",
+        to_countries="Ce qu’on voit pays par pays",
+        app_t="Ce que fait Ralenti, sans VPN",
+        app1="Pour chaque match, Ralenti cherche d’abord une version <b>visible dans ton pays</b>, dans ta langue si "
+             "possible. Le réglage <b>Local</b> (par défaut) ne montre que les matchs que tu peux regarder là où tu es. "
+             "Le réglage <b>International</b> montre tout, et signale par un cadenas les vidéos bloquées chez toi.",
+        app2="Ralenti ne contourne rien lui-même. Il ne montre que des vidéos officielles, jamais de copie piratée.",
+        help_t="Quand un VPN aide",
+        help1="Un VPN fait passer ta connexion par un serveur dans un autre pays. YouTube te voit alors là-bas, et "
+              "les résumés réservés à ce pays s’ouvrent.",
+        help2="C’est utile :",
+        help_li=["<b>en voyage</b>, pour retrouver les résumés de chez toi ;",
+                 "<b>quand ton pays n’a pas de chaîne officielle</b> pour une compétition ;",
+                 "<b>pour un résumé plus long ou dans une autre langue</b> que celui publié chez toi."],
+        help3="Avant de t’abonner, vérifie que l’usage d’un VPN est permis là où tu vis, et que les conditions des "
+              "services que tu regardes l’acceptent.",
+        tv_t="Sur la TV, en trois étapes",
+        tv_li=["Installe l’appli du VPN sur ta TV Android, ta Google TV ou ton Fire TV (toutes les offres ci-dessous "
+               "en ont une), ou sur ta box ou ton routeur.",
+               "Choisis un pays, par exemple les États-Unis pour la Ligue des champions ou l’Italie pour la Serie A.",
+               "Ouvre Ralenti : il détecte le pays de ta connexion et propose les résumés qui s’y ouvrent."],
+        offers_t="Les offres comparées",
+        offers_h="Vérifié en {month}. Prix mensuel sur la durée la plus longue.",
+        row_price="Prix par mois", row_devices="Appareils en même temps", row_countries="Pays des serveurs",
+        row_refund="Remboursement", row_free="Version gratuite", row_tv="Applis TV", row_site="Site officiel",
+        price="{p} €", unlimited="illimité", days="{n} jours", yes="oui", no="non", visit="Voir l’offre",
+        opinion_t="Notre avis, en une ligne chacun",
+        opinion={"protonvpn": "la seule offre avec une <b>version gratuite</b> sans publicité. Siège en Suisse, pas "
+                              "de journaux d’activité, applis au code ouvert. Bon premier essai, et une appli Android TV.",
+                 "surfshark": "la moins chère, et sans limite d’appareils.",
+                 "nordvpn": "rapide et très répandu, beaucoup de pays.",
+                 "expressvpn": "le plus simple à prendre en main."},
+        links="<b>Liens et transparence.</b> Les liens mènent aux sites officiels. <i>Aujourd’hui, aucun n’est "
+              "affilié : Ralenti ne touche rien.</i> Si l’un le devient, il portera la mention « lien affilié », ici "
+              "et dans l’appli. Le classement ne dépend pas de l’affiliation.",
+        affiliate="lien affilié",
+        faq_t="Questions",
+        faq=[("Ralenti est-il gratuit ?", "Oui, sans pub et sans compte. Un VPN n’est pas nécessaire pour l’utiliser."),
+             ("Est-ce légal ?", "Ralenti ne montre que des vidéos publiées par leurs ayants droit. L’usage d’un VPN est "
+                                "légal dans la plupart des pays ; certains services l’interdisent dans leurs conditions."),
+             ("Ralenti sait-il où je suis ?", "Il lit seulement le pays de ta connexion, pour savoir quelles vidéos "
+                                             "s’ouvrent. Rien n’est envoyé ni gardé à ton sujet (voir la "
+                                             "<a href=\"{up}confidentialite/\">politique de confidentialité</a>).")],
+        # Countries
+        c_title="Résumés de foot visibles {from_c}",
+        c_lead="{From_c}, {n} des {total} matchs récents ont au moins un résumé officiel visible ({pct}\u202f%). Voici, "
+               "compétition par compétition, ce qui s’ouvre chez toi et ce qui ne s’ouvre qu’ailleurs.",
+        c_comp="Compétition", c_visible="Visibles", c_best="Le plus ouvert depuis",
+        c_after="Pour les matchs bloqués, Ralenti indique où le résumé est visible. En voyage, ou avec un VPN réglé "
+                "sur ce pays, il s’ouvre.",
+        c_how="Comment faire sur la TV",
+        c_open_t="Chaînes visibles {from_c}", c_closed_t="Chaînes bloquées {from_c}",
+        c_foot="Calculé chaque jour à partir des vidéos officielles que suit Ralenti. Dernière mise à jour : {date}.",
+        i_title="Ce qu’on voit depuis chaque pays",
+        i_lead="La part des matchs récents qui ont au moins un résumé officiel visible, pays par pays, et la "
+               "compétition la plus bloquée.",
+        i_country="Pays", i_share="Matchs visibles", i_worst="La plus bloquée",
+        back="Le guide VPN", home="Accueil",
+        lang_note="",
+    ),
+}
+
+
+def plays(v, country):
+    """The web app's availableIn: None when unknown (not checked yet)."""
+    if not v.get("checked"):
+        return None
+    r = v.get("region") or {}
+    if r.get("allowed") is not None:
+        return country in r["allowed"]
+    if r.get("blocked") is not None:
+        return country not in r["blocked"]
+    return True
+
+
+class Stats:
+    def __init__(self, feed):
+        self.feed = feed
+        self.games = [m for m in feed.get("matches", []) if any(v.get("checked") for v in m.get("videos", []))]
+        self.leagues = {lg["key"]: lg for lg in feed.get("leagues", [])}
+
+    def visible(self, m, c):
+        return any(plays(v, c) for v in m["videos"])
+
+    def count(self, c, league=None):
+        games = [m for m in self.games if league is None or m["league"] == league]
+        return sum(1 for m in games if self.visible(m, c)), len(games)
+
+    def by_league(self, c):
+        """Football first, then basketball and rugby; within a sport, the feed's order."""
+        order = ["football", "basketball", "rugby"]
+        keys = [k for k in self.leagues if any(m["league"] == k for m in self.games)]
+        keys.sort(key=lambda k: order.index(self.leagues[k]["sport"]) if self.leagues[k]["sport"] in order else 9)
+        return [(k, *self.count(c, k)) for k in keys]
+
+    def channels(self, c):
+        """Channels whose checked videos mostly play from c, and those mostly blocked there."""
+        seen = {}
+        for m in self.games:
+            for v in m["videos"]:
+                p = plays(v, c)
+                if p is None:
+                    continue
+                o, n = seen.get(v["src"], (0, 0))
+                seen[v["src"]] = (o + bool(p), n + 1)
+        names = self.feed.get("sources", {})
+        name = lambda s: (names.get(s) or {}).get("name", s)  # noqa: E731
+        open_ = sorted((name(s) for s, (o, n) in seen.items() if o * 2 >= n), key=str.lower)
+        closed = sorted((name(s) for s, (o, n) in seen.items() if o * 2 < n), key=str.lower)
+        return open_, closed
+
+
+def league_name(lg, lang):
+    return LEAGUE_FR.get(lg["key"], lg["name"]) if lang == "fr" else lg["name"]
+
+
+def num(n, lang="fr"):
+    """1 285 in French (a narrow no-break space between thousands)."""
+    return f"{n:,}".replace(",", "\u202f") if lang == "fr" else f"{n:,}"
+
+
+def pct(a, b):
+    return round(100 * a / b) if b else 0
+
+
+def styles(up):
+    """The install site's stylesheet, as its pages have it."""
+    src = build.PAGE.template
+    css = src[src.index("<style>") + len("<style>"):src.index("</style>")]
+    return Template(css).safe_substitute(up=up, device_css="")
+
+
+EXTRA_CSS = """
+  .doc { padding-top: clamp(2rem, 1rem + 3vw, 3.5rem); padding-bottom: var(--space); }
+  /* Text in a reading column; the tables may use the page's whole width. */
+  .doc > :not(.tbl) { max-width: 46rem; }
+  .doc h1 { font-size: clamp(2.4rem, 1.4rem + 4vw, 4rem); margin: 0 0 1rem; }
+  .doc h1 em { font-style: normal; color: var(--accent); }
+  .doc h2 { font-size: var(--h2); margin: 2.6rem 0 .8rem; }
+  .doc p, .doc li { color: var(--muted); }
+  .doc p b, .doc li b { color: #fff; font-weight: 600; }
+  .doc ol, .doc ul { padding-left: 1.3rem; }
+  .doc li { margin: .4rem 0; }
+  .figure { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.3rem; color: #fff; }
+  .figure p { color: #fff; margin: 0; }
+  .tbl { width: 100%; overflow-x: auto; margin: 1rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .98rem; }
+  th, td { text-align: left; padding: .6rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { color: #fff; font-weight: 600; white-space: nowrap; }
+  tbody th { color: var(--muted); font-weight: 400; white-space: nowrap; }
+  td { color: #fff; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar { display: inline-block; height: .5rem; border-radius: 99px; background: var(--accent); vertical-align: middle; margin-left: .5rem; }
+  .small { font-size: .9rem; }
+  .crumbs { color: var(--muted); font-size: .95rem; margin: 0 0 1.4rem; }
+  .crumbs a { color: var(--muted); }
+  dl.faq dt { color: #fff; font-weight: 600; margin-top: 1.2rem; }
+  dl.faq dd { margin: .3rem 0 0; color: var(--muted); }
+  .doc .chips { padding-left: 0; }
+  .offer-cards { display: none; }
+  @media (max-width: 40rem) {
+    .tbl.offers { display: none; }
+    .offer-cards { display: grid; gap: .8rem; margin: 1rem 0; }
+    .offer { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; }
+    .offer h3 { font-size: 1.5rem; margin: 0 0 .5rem; }
+    .offer dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; margin: 0; }
+    .offer dt { color: var(--muted); }
+    .offer dd { margin: 0; color: #fff; }
+  }
+  tr.sport th { color: var(--accent); font-weight: 600; padding-top: 1.4rem; text-transform: uppercase; letter-spacing: .04em; font-size: .85rem; }
+  .doc .tbl { max-width: 60rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
+  .chips li { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: .2rem .7rem; color: #fff; margin: 0; font-size: .92rem; }
+"""
+
+PAGE = Template("""<!DOCTYPE html>
+<html lang="$code">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title · Ralenti</title>
+<meta name="description" content="$description">
+<meta name="theme-color" content="#0A1610">
+<link rel="canonical" href="https://ralenti.app/$self">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ralenti">
+<meta property="og:url" content="https://ralenti.app/$self">
+<meta property="og:title" content="$title">
+<meta property="og:description" content="$description">
+<meta property="og:image" content="https://ralenti.app/assets/og-$code.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${up}assets/icon.svg" type="image/svg+xml">
+<style>$css$extra</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="$up"><img src="${up}assets/logo.svg" alt="" width="96" height="32"><span>Ralenti</span></a>
+  </div>
+</header>
+<main class="wrap doc">
+$body
+</main>
+<footer>
+  <div class="wrap">Ralenti · <a href="$up">$home</a> · <a href="${up}tv/">ralenti.app/tv</a> · <a href="${up}vpn/">VPN</a> · <a href="${up}vpn/pays/">$countries</a></div>
+</footer>
+</body>
+</html>
+""")
+
+
+def page(lang, path, title, description, body, up):
+    t = T[lang]
+    return PAGE.substitute(code=lang, self=path, title=escape(title), description=escape(description), up=up,
+                           css=styles(up), extra=EXTRA_CSS, body=body, home=t["home"], countries=t["i_title"])
+
+
+def from_c(lang, c):
+    return FROM_FR[c] if lang == "fr" else COUNTRIES["names"][lang][c]
+
+
+def cap(s):
+    return s[:1].upper() + s[1:]
+
+
+def guide(st, lang, country, up):
+    t = T[lang]
+    n, total = st.count(country)
+    ucl, ucl_total = st.count(country, "ucl")
+    ucl_us, _ = st.count("US", "ucl")
+    offers = st.feed.get("vpns", {}).get("offers", [])
+    order = ["protonvpn", "surfshark", "nordvpn", "expressvpn"]
+    offers = sorted(offers, key=lambda o: order.index(o["key"]) if o["key"] in order else len(order))
+    month = st.feed.get("vpns", {}).get("checked", "")
+    month_s = f"{MONTHS_FR[int(month[5:7]) - 1]} {month[:4]}" if len(month) == 7 else month
+
+    def cell(o, row):
+        if row == "price":
+            return t["price"].format(p=f"{o['price']:.2f}".replace(".", ","))
+        if row == "devices":
+            return t["unlimited"] if not o["devices"] else str(o["devices"])
+        if row == "countries":
+            return str(o["countries"])
+        if row == "refund":
+            return t["days"].format(n=o["refund_days"])
+        if row == "free":
+            return t["yes"] if o["free_tier"] else t["no"]
+        if row == "tv":
+            return ", ".join(TV_NAMES.get(x, x) for x in o.get("tv", []))
+        if row == "site":
+            href = o.get("affiliate") or o["url"]
+            mark = f' <span class="small">({t["affiliate"]})</span>' if o.get("affiliate") else ""
+            rel = "sponsored noopener" if o.get("affiliate") else "noopener"
+            return f'<a href="{escape(href)}" rel="{rel}">{t["visit"]}</a>{mark}'
+
+    rows = ["price", "devices", "countries", "refund", "free", "tv", "site"]
+    table = ("<div class=\"tbl offers\"><table><thead><tr><th></th>"
+             + "".join(f"<th scope=\"col\">{escape(o['name'])}</th>" for o in offers) + "</tr></thead><tbody>"
+             + "".join(f"<tr><th scope=\"row\">{t['row_' + r]}</th>"
+                       + "".join(f"<td class=\"num\">{cell(o, r)}</td>" for o in offers) + "</tr>" for r in rows)
+             + "</tbody></table></div>")
+    # On a phone, one card per offer instead of a table too wide to read.
+    table += ("<div class=\"offer-cards\">" + "".join(
+        f"<div class=\"offer\"><h3>{escape(o['name'])}</h3><dl>"
+        + "".join(f"<dt>{t['row_' + r]}</dt><dd>{cell(o, r)}</dd>" for r in rows) + "</dl></div>" for o in offers)
+        + "</div>")
+    names = {o["key"]: o["name"] for o in offers}
+    opinion = "".join(f"<li><b>{escape(names[k])}</b> : {v}</li>" for k, v in t["opinion"].items() if k in names)
+    faq = "".join(f"<dt>{q}</dt><dd>{a.format(up=up)}</dd>" for q, a in t["faq"])
+    today = t["today"].format(from_c=from_c(lang, country), n=num(n), total=num(total), pct=pct(n, total), ucl=ucl,
+                              ucl_total=ucl_total, ucl_us=ucl_us, from_us_cap=cap(from_c(lang, "US")))
+    body = f"""<h1>{t['h1']}</h1>
+<h2>{t['why_t']}</h2>
+<p>{t['why1']}</p>
+<p>{t['why2']}</p>
+<div class="figure"><p>{today}</p></div>
+<p><a href="{up}vpn/pays/">{t['to_countries']} →</a></p>
+<h2>{t['app_t']}</h2>
+<p>{t['app1']}</p>
+<p>{t['app2']}</p>
+<h2>{t['help_t']}</h2>
+<p>{t['help1']}</p>
+<p>{t['help2']}</p>
+<ul>{''.join(f'<li>{x}</li>' for x in t['help_li'])}</ul>
+<p>{t['help3']}</p>
+<h2>{t['tv_t']}</h2>
+<ol>{''.join(f'<li>{x}</li>' for x in t['tv_li'])}</ol>
+<h2 id="offres">{t['offers_t']}</h2>
+<p class="small">{t['offers_h'].format(month=month_s)}</p>
+{table}
+<h2>{t['opinion_t']}</h2>
+<ul>{opinion}</ul>
+<p>{t['links']}</p>
+<h2>{t['faq_t']}</h2>
+<dl class="faq">{faq}</dl>"""
+    return page(lang, "vpn/", t["title"], t["description"], body, up)
+
+
+def country_page(st, lang, c, up, date):
+    t = T[lang]
+    n, total = st.count(c)
+    rows, sport = [], None
+    for k, v, tot in st.by_league(c):
+        if st.leagues[k]["sport"] != sport:
+            sport = st.leagues[k]["sport"]
+            rows.append(f"<tr class=\"sport\"><th colspan=\"3\" scope=\"colgroup\">{build.T[lang]['sport_' + sport]}</th></tr>")
+        best = max((x for x in COUNTRIES["codes"] if x != c), key=lambda x: st.count(x, k)[0])
+        bv, _ = st.count(best, k)
+        alt = (f"{COUNTRIES['names'][lang][best]} ({bv}/{tot})" if bv > v else "–")
+        rows.append(f"<tr><th scope=\"row\">{escape(league_name(st.leagues[k], lang))}</th>"
+                    f"<td class=\"num\">{v} / {tot}</td><td>{escape(alt)}</td></tr>")
+    open_, closed = st.channels(c)
+    chips = lambda xs: "<ul class=\"chips\">" + "".join(f"<li>{escape(x)}</li>" for x in xs) + "</ul>"  # noqa: E731
+    f = from_c(lang, c)
+    body = f"""<p class="crumbs"><a href="{up}vpn/">{t['back']}</a> › <a href="{up}vpn/pays/">{t['i_title']}</a></p>
+<h1>{t['c_title'].format(from_c=f)}</h1>
+<p>{t['c_lead'].format(From_c=cap(f), n=num(n), total=num(total), pct=pct(n, total))}</p>
+<div class="tbl"><table><thead><tr><th scope="col">{t['c_comp']}</th><th scope="col">{t['c_visible']}</th><th scope="col">{t['c_best']}</th></tr></thead>
+<tbody>{''.join(rows)}</tbody></table></div>
+<p>{t['c_after']} <a href="{up}vpn/">{t['c_how']}</a></p>
+<h2>{t['c_open_t'].format(from_c=f)}</h2>
+{chips(open_)}
+<h2>{t['c_closed_t'].format(from_c=f)}</h2>
+{chips(closed)}
+<p class="small">{t['c_foot'].format(date=date)}</p>"""
+    title = t["c_title"].format(from_c=f)
+    desc = t["c_lead"].format(From_c=cap(f), n=num(n), total=num(total), pct=pct(n, total))
+    return page(lang, f"vpn/pays/{c.lower()}/", title, desc, body, up)
+
+
+def index_page(st, lang, up, date):
+    t = T[lang]
+    rows = []
+    for c in sorted(COUNTRIES["codes"], key=lambda c: -st.count(c)[0]):
+        n, total = st.count(c)
+        worst = min(st.by_league(c), key=lambda r: (r[1] / r[2]) if r[2] else 1)
+        rows.append(f"<tr><th scope=\"row\"><a href=\"{c.lower()}/\">{escape(COUNTRIES['names'][lang][c])}</a></th>"
+                    f"<td class=\"num\">{num(n)} / {num(total)} ({pct(n, total)}\u202f%)<span class=\"bar\" style=\"width:{pct(n, total) * 0.8:.0f}px\"></span></td>"
+                    f"<td>{escape(league_name(st.leagues[worst[0]], lang))} ({worst[1]}/{worst[2]})</td></tr>")
+    body = f"""<p class="crumbs"><a href="{up}vpn/">{t['back']}</a></p>
+<h1>{t['i_title']}</h1>
+<p>{t['i_lead']}</p>
+<div class="tbl"><table><thead><tr><th scope="col">{t['i_country']}</th><th scope="col">{t['i_share']}</th><th scope="col">{t['i_worst']}</th></tr></thead>
+<tbody>{''.join(rows)}</tbody></table></div>
+<p class="small">{t['c_foot'].format(date=date)}</p>"""
+    return page(lang, "vpn/pays/", t["i_title"], t["i_lead"], body, up)
+
+
+def main(feed_path):
+    feed = json.loads(Path(feed_path).read_text(encoding="utf-8"))
+    st = Stats(feed)
+    d = datetime.fromtimestamp(feed.get("generated", 0), timezone.utc)
+    date = f"{d.day} {MONTHS_FR[d.month - 1]} {d.year}"
+    written = []
+
+    def write(rel, html):
+        p = OUT / rel / "index.html"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(html, encoding="utf-8")
+        written.append(p)
+
+    write("vpn", guide(st, "fr", "FR", "../"))
+    write("vpn/pays", index_page(st, "fr", "../../", date))
+    for c in COUNTRIES["codes"]:
+        write(f"vpn/pays/{c.lower()}", country_page(st, "fr", c, "../../../", date))
+    return written
+
+
+if __name__ == "__main__":
+    for p in main(sys.argv[1] if len(sys.argv) > 1 else OUT / "feed.json"):
+        print(p.relative_to(OUT.parent.parent))
