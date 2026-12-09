@@ -650,7 +650,7 @@
  "j1": {
   "saison": "2026-27",
   "journees": 38,
-  "source": "soccergraph.com, « J1 League 2026-27 Schedule » (les 38 journées), recoupé avec les dates des résumés de la chaîne J.LEAGUE International pour les journées 7 à 18 ; reprise et fin de saison confirmées par la J.League (jleague.jp/news/article/34294, 32304).",
+  "source": "Officielle : J.League Data Site, https://data.j-league.or.jp/SFMS01/search?competition_years=2026&competition_frame_ids=1 (chaque match : journée, date, heure de coup d'envoi en heure du Japon, domicile, extérieur, stade), vérifiée le 9 décembre 2026 : les 38 journées concordent. Première saisie depuis soccergraph.com et les dates des résumés de J.LEAGUE International.",
   "rounds": [
    {
     "n": 1,
@@ -850,7 +850,7 @@
     "end": "2027-02-12"
    }
   ],
-  "note": "Saison du 7 août 2026 au 6 juin 2027, 20 clubs. Trêve du 21 décembre au 12 février. Journées en semaine : 5 (2 sept.), 11 (21 oct.), 16 (25 nov.), 25 (10 mars), 32 (29 avril, férié), 33 (3 mai, férié). Les journées futures sur un seul jour de week-end sont élargies du vendredi au dimanche. Trois matchs de la 16e se jouent le 16 décembre (exceptions). Le calendrier officiel des matchs à partir du 13 février était annoncé pour début décembre : à revérifier.",
+  "note": "Saison du 7 août 2026 au 6 juin 2027, 20 clubs. Trêve du 21 décembre au 12 février. Journées en semaine : 5 (2 sept.), 11 (21 oct.), 16 (25 nov.), 25 (10 mars), 32 (29 avril, férié), 33 (3 mai, férié). Les journées futures sur un seul jour de week-end sont élargies du vendredi au dimanche. Trois matchs de la 16e se jouent le 16 décembre (exceptions). Les heures de coup d'envoi sont sur le J.League Data Site ; 153 matchs futurs n'ont pas encore d'heure (affichées quand la J.League les fixe).",
   "exceptions": [
    {
     "n": 16,
