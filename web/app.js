@@ -467,7 +467,11 @@
   }
   function go(hash) { location.hash = hash; }
   function back() {
-    if (view.name === "home") { if (SHELL) { toShell({ ralenti: "exit" }); return true; } return false; }
+    if (view.name === "home") {
+      if (!SHELL) return false;
+      confirmDialog("exit", t("web_exit_t"), null, t("web_exit_ok"), function () { toShell({ ralenti: "exit" }); });
+      return true;
+    }
     if (history.length > 1 && view.cameFromApp) history.back(); else go("#/");
     return true;
   }
@@ -746,6 +750,7 @@
   }
   function destroyPlayer() {
     if (player.yt && player.yt.destroy) try { player.yt.destroy(); } catch (e) { /* gone */ }
+    if (SHELL) toShell({ ralenti: "playing", on: false });
     player = { view: null, yt: null, current: null, list: [], ready: false, wantFull: false };
   }
   function findMatch(id) {
@@ -874,7 +879,10 @@
               if (player.yt === p && st !== 1 && st !== 2 && st !== 0) stage.classList.add("needs-ok");
             }, 3000);
           },
-          onStateChange: function (e) { if (e.data === 1) stage.classList.remove("needs-ok"); },
+          onStateChange: function (e) {
+            if (e.data === 1) stage.classList.remove("needs-ok");
+            if (SHELL) toShell({ ralenti: "playing", on: e.data === 1 || e.data === 3 });
+          },
           onError: function (e) { if (window.console) console.warn("YouTube error " + e.data + " on " + player.current.id); refused(e.data); }
         }
       });
@@ -1150,19 +1158,22 @@
     }).length;
   }
   /** "Erase everything?": Cancel has the focus, so a double OK from a remote erases nothing. */
-  function confirmReset() {
+  /** A question with Cancel (focused) and a button that does it; Return closes it. */
+  function confirmDialog(id, title, text, okLabel, onOk) {
+    if (document.getElementById(id + "-t")) return;
     var back = document.activeElement;
     var close = function () { document.removeEventListener("keydown", esc, true); box.remove(); if (back) back.focus(); };
     var esc = function (e) { if (e.key === "Escape" || e.key === "Backspace" || e.keyCode === 10009 || e.keyCode === 461) { e.preventDefault(); e.stopPropagation(); close(); } };
-    var cancel = button({ class: "btn", "data-key": "reset-cancel", onclick: close }, t("cancel"));
-    var box = el("div", { class: "modal", role: "dialog", "aria-modal": "true", "aria-labelledby": "reset-t" },
-      el("div", { class: "modal-box" }, el("h2", { id: "reset-t" }, t("reset_confirm_t")), el("p", null, t("reset_confirm_h")),
+    var cancel = button({ class: "btn", "data-key": id + "-cancel", onclick: close }, t("cancel"));
+    var box = el("div", { class: "modal", role: "dialog", "aria-modal": "true", "aria-labelledby": id + "-t" },
+      el("div", { class: "modal-box" }, el("h2", { id: id + "-t" }, title), text ? el("p", null, text) : null,
         el("div", { class: "modal-acts" }, cancel,
-          button({ class: "btn ghost danger", "data-key": "reset-ok", onclick: function () { close(); resetPrefs(); } }, t("reset_btn")))));
+          button({ class: "btn ghost danger", "data-key": id + "-ok", onclick: function () { close(); onOk(); } }, okLabel))));
     app.appendChild(box);  // inside #app: the remote's arrows move between its buttons
     document.addEventListener("keydown", esc, true);
     cancel.focus();
   }
+  function confirmReset() { confirmDialog("reset", t("reset_confirm_t"), t("reset_confirm_h"), t("reset_btn"), resetPrefs); }
   /** Every choice back to a first visit's, the first-run questions included. What the device found
    *  (its country, the videos that don't play here) stays. */
   function resetPrefs() {
@@ -1537,12 +1548,27 @@
     toShell({ ralenti: "youtube", id: m[1] });
   }, true);
 
+  if (SHELL) {
+    var pausedByHide = false;
+    var onHidden = function (hidden) {
+      var p = player.yt;
+      if (!p || !p.getPlayerState) return;
+      if (hidden && p.getPlayerState() === 1) { p.pauseVideo(); pausedByHide = true; }
+      else if (!hidden && pausedByHide) { pausedByHide = false; p.playVideo(); }
+    };
+    document.addEventListener("visibilitychange", function () { onHidden(document.hidden); });
+    window.addEventListener("message", function (e) {
+      if (e.source === window.parent && e.data && e.data.ralenti === "visibility") onHidden(!!e.data.hidden);
+    });
+  }
+
   // ---------- Start ----------
 
   try { var cached = sessionStorage.getItem(STORE + ".feed"); if (cached) setFeed(JSON.parse(cached)); } catch (e) { /* ignore */ }
   var first = route();
   if (first) { first.key = location.hash || "#/"; view = first; render(); if (TV && !resumeFocus()) focusFirst(); }
   loadFeed(); loadGeo();
+  if (SHELL) toShell({ ralenti: "ready" });
   // Fresh highlights when coming back to the tab, at most every five minutes.
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) return;

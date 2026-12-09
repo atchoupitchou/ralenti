@@ -33,6 +33,7 @@ def main() -> None:
         src.mkdir()
         (src / "config.xml").write_text((HERE / "config.xml").read_text().replace("@VERSION@", a.version))
         (src / "index.html").write_text((HERE / "index.html").read_text())
+        (src / "shell.css").write_text((HERE / "shell.css").read_text())
         (src / "shell.js").write_text((HERE / "shell.js").read_text()
                                       .replace("@APP_URL@", a.url).replace("@YOUTUBE_APP@", a.youtube))
         shutil.copyfile(HERE.parent / "icon.png", src / "icon.png")

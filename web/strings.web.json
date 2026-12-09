@@ -46,7 +46,9 @@
     "web_vpn_all_blocked": "No version of this game plays from here ({1}).",
     "web_vpn_most": "Most highlights play without a VPN. You only need one for videos blocked in your country.",
     "web_more_days": "Earlier days",
-    "web_more_rounds": "Earlier rounds"
+    "web_more_rounds": "Earlier rounds",
+    "web_exit_t": "Leave Ralenti?",
+    "web_exit_ok": "Leave"
   },
   "fr": {
     "web_country": "Pays",
@@ -95,7 +97,9 @@
     "web_vpn_all_blocked": "Aucune version de ce match ne passe depuis ce pays ({1}).",
     "web_vpn_most": "La plupart des résumés passent sans VPN. Il ne sert que pour les vidéos bloquées dans ton pays.",
     "web_more_days": "Jours précédents",
-    "web_more_rounds": "Journées précédentes"
+    "web_more_rounds": "Journées précédentes",
+    "web_exit_t": "Quitter Ralenti ?",
+    "web_exit_ok": "Quitter"
   },
   "de": {
     "web_country": "Land",
@@ -144,7 +148,9 @@
     "web_vpn_all_blocked": "Keine Version dieses Spiels läuft von hier aus ({1}).",
     "web_vpn_most": "Die meisten Highlights laufen ohne VPN. Du brauchst eines nur für Videos, die in deinem Land gesperrt sind.",
     "web_more_days": "Frühere Tage",
-    "web_more_rounds": "Frühere Spieltage"
+    "web_more_rounds": "Frühere Spieltage",
+    "web_exit_t": "Ralenti beenden?",
+    "web_exit_ok": "Beenden"
   },
   "es": {
     "web_country": "País",
@@ -193,7 +199,9 @@
     "web_vpn_all_blocked": "Ninguna versión de este partido se ve desde aquí ({1}).",
     "web_vpn_most": "La mayoría de los resúmenes se ven sin VPN. Solo sirve para los vídeos bloqueados en tu país.",
     "web_more_days": "Días anteriores",
-    "web_more_rounds": "Jornadas anteriores"
+    "web_more_rounds": "Jornadas anteriores",
+    "web_exit_t": "¿Salir de Ralenti?",
+    "web_exit_ok": "Salir"
   },
   "it": {
     "web_country": "Paese",
@@ -242,7 +250,9 @@
     "web_vpn_all_blocked": "Nessuna versione di questa partita si vede da qui ({1}).",
     "web_vpn_most": "La maggior parte degli highlights si vede senza VPN. Serve solo per i video bloccati nel tuo paese.",
     "web_more_days": "Giorni precedenti",
-    "web_more_rounds": "Giornate precedenti"
+    "web_more_rounds": "Giornate precedenti",
+    "web_exit_t": "Uscire da Ralenti?",
+    "web_exit_ok": "Esci"
   },
   "pt": {
     "web_country": "País",
@@ -291,7 +301,9 @@
     "web_vpn_all_blocked": "Nenhuma versão deste jogo passa a partir daqui ({1}).",
     "web_vpn_most": "A maioria dos resumos passa sem VPN. Só é preciso para os vídeos bloqueados no teu país.",
     "web_more_days": "Dias anteriores",
-    "web_more_rounds": "Jornadas anteriores"
+    "web_more_rounds": "Jornadas anteriores",
+    "web_exit_t": "Sair do Ralenti?",
+    "web_exit_ok": "Sair"
   },
   "th": {
     "web_country": "ประเทศ",
@@ -340,7 +352,9 @@
     "web_vpn_all_blocked": "ไม่มีเวอร์ชันใดของแมตช์นี้ที่เล่นได้จากที่นี่ ({1})",
     "web_vpn_most": "ไฮไลต์ส่วนใหญ่ดูได้โดยไม่ต้องใช้ VPN จำเป็นเฉพาะกับวิดีโอที่ถูกบล็อกในประเทศของคุณเท่านั้น",
     "web_more_days": "วันก่อนหน้า",
-    "web_more_rounds": "นัดก่อนหน้า"
+    "web_more_rounds": "นัดก่อนหน้า",
+    "web_exit_t": "ออกจาก Ralenti ไหม",
+    "web_exit_ok": "ออก"
   },
   "vi": {
     "web_country": "Quốc gia",
@@ -389,7 +403,9 @@
     "web_vpn_all_blocked": "Không có phiên bản nào của trận này xem được từ đây ({1}).",
     "web_vpn_most": "Phần lớn highlight xem được mà không cần VPN. Bạn chỉ cần VPN cho những video bị chặn ở quốc gia của mình.",
     "web_more_days": "Những ngày trước",
-    "web_more_rounds": "Các vòng trước"
+    "web_more_rounds": "Các vòng trước",
+    "web_exit_t": "Thoát Ralenti?",
+    "web_exit_ok": "Thoát"
   },
   "pt-BR": {
     "web_country": "País",
@@ -438,6 +454,8 @@
     "web_vpn_all_blocked": "Nenhuma versão deste jogo passa daqui ({1}).",
     "web_vpn_most": "A maioria dos melhores momentos passa sem VPN. Ela só serve para os vídeos bloqueados no seu país.",
     "web_more_days": "Dias anteriores",
-    "web_more_rounds": "Rodadas anteriores"
+    "web_more_rounds": "Rodadas anteriores",
+    "web_exit_t": "Sair do Ralenti?",
+    "web_exit_ok": "Sair"
   }
 }
