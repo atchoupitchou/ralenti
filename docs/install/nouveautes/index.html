@@ -24,8 +24,11 @@
   article p { margin: 8px 0 4px; }
   ul { margin: 6px 0 0; padding-left: 1.2em; }
   a { color: #C6F432; }
-  html:lang(el) body, html:lang(el) .when { font-family: system-ui, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif; }
-  html:lang(el) :is(h1, article h2) { font-family: "Roboto Condensed", "Arial Narrow", "Noto Sans", Impact, sans-serif; font-stretch: condensed; }
+  @font-face { font-family: "Fira Sans Extra Condensed"; src: url(../assets/fira_sans_extra_condensed_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+  @font-face { font-family: "Fira Sans"; src: url(../assets/fira_sans_regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Fira Sans"; src: url(../assets/fira_sans_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  html:lang(el) body, html:lang(el) .when { font-family: "Fira Sans", Barlow, system-ui, sans-serif; }
+  html:lang(el) :is(h1, article h2) { font-family: "Fira Sans Extra Condensed", "Big Shoulders", sans-serif; }
 </style>
 </head>
 <body>
