@@ -49,9 +49,9 @@ https://www.youtube.com/t/terms
 - **Vidéos.** Les vidéos sont lues avec le lecteur de YouTube, ou dans l'appli YouTube. Pendant la
   lecture, c'est la politique de confidentialité de Google qui s'applique :
   https://policies.google.com/privacy
-- **Mesure d'audience du site.** Le site peut compter les visites avec Cloudflare Web Analytics,
-  sans cookie et sans suivre personne d'un site à l'autre. [à confirmer par web : outil actif ou
-  non, et sur quelles pages]
+- **Mesure d'audience du site.** Le site (`ralenti.app` et l'appli web `/tv`) compte les visites
+  avec Cloudflare Web Analytics : un petit script, ajouté par Cloudflare, sans cookie, qui ne suit
+  personne d'un site à l'autre et ne garde pas l'adresse IP. L'appli Android n'en a pas.
 - **Journaux techniques.** Nos hébergeurs (GitHub, Cloudflare) gardent, comme tout serveur, des
   journaux d'accès techniques (adresse IP, heure) pour la sécurité. Nous n'en tirons aucun profil.
 - **Liens vers des offres VPN.** Si un lien devient affilié, le fournisseur peut savoir que tu
