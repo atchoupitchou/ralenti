@@ -251,7 +251,7 @@
     <string name="reset_confirm_t">Alles löschen?</string>
     <string name="reset_confirm_h">Deine Ligen, Vereine und Einstellungen werden zurückgesetzt, und die Fragen vom ersten Start kommen wieder.</string>
     <string name="cancel">Abbrechen</string>
-    <string name="opens_youtube">Öffnet sich in YouTube</string>
+    <string name="opens_youtube">Öffnet in YouTube</string>
     <string name="switch_to_intl">Zu international wechseln: alle Länder</string>
     <string name="switch_to_local">Zu lokal wechseln: nur dein Land</string>
     <string name="blocked_only">Nur sichtbar aus: %1$s</string>

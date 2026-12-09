@@ -675,9 +675,11 @@ fun MatchCard(m: Match, v: Video, league: League?, state: UiState, showLeague: B
             val src = state.feed?.sources?.get(v.src)
             // The league's own channel goes unsaid: the row and the picture already name the league.
             val channel = if (src?.official == true) null else src?.short ?: src?.name ?: v.src
-            // A version that only opens in YouTube says so here, in place of the date (as on the web).
-            val last = if (opensInYouTube(v, state)) stringResource(R.string.opens_youtube) else LocalContext.current.matchDate(m)
-            Text(listOfNotNull(channel, last).joinToString(" · "),
+            // A version that only opens in YouTube says so here, in place of the channel and date.
+            // On its own, so it is never cut: the banner above already names the channel.
+            val line = if (opensInYouTube(v, state)) listOf(stringResource(R.string.opens_youtube))
+                else listOfNotNull(channel, LocalContext.current.matchDate(m))
+            Text(line.joinToString(" · "),
                 color = Muted, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
