@@ -143,6 +143,7 @@ T: dict[str, dict[str, str]] = {
         who_ask_btn='Poser ta question',
         source="code source",
         fonts="polices Big Shoulders et Barlow sous licence SIL Open Font",
+        news='Nouveautés',
         dev_atv="Android TV, Google TV",
         dev_desk="Ordinateur",
         dev_ios="iPhone, iPad",
@@ -267,6 +268,7 @@ T: dict[str, dict[str, str]] = {
         who_ask_btn='Ask your question',
         source="source code",
         fonts="Big Shoulders and Barlow fonts under the SIL Open Font License",
+        news='What’s new',
         dev_atv="Android TV, Google TV",
         dev_desk="Computer",
         dev_ios="iPhone, iPad",
@@ -399,6 +401,7 @@ T: dict[str, dict[str, str]] = {
         who_ask_btn='Frage stellen',
         source="Quellcode",
         fonts="Schriften Big Shoulders und Barlow unter der SIL Open Font License",
+        news='Neuigkeiten',
         dev_atv="Android TV, Google TV",
         dev_desk="Computer",
         dev_ios="iPhone, iPad",
@@ -525,6 +528,7 @@ T: dict[str, dict[str, str]] = {
         who_ask_btn='Hacer una pregunta',
         source="código fuente",
         fonts="fuentes Big Shoulders y Barlow bajo licencia SIL Open Font",
+        news='Novedades',
         dev_atv="Android TV, Google TV",
         dev_desk="Ordenador",
         dev_ios="iPhone, iPad",
@@ -653,6 +657,7 @@ T: dict[str, dict[str, str]] = {
         who_ask_btn='Fai una domanda',
         source="codice sorgente",
         fonts="font Big Shoulders e Barlow con licenza SIL Open Font",
+        news='Novità',
         dev_atv="Android TV, Google TV",
         dev_desk="Computer",
         dev_ios="iPhone, iPad",
@@ -780,6 +785,7 @@ T: dict[str, dict[str, str]] = {
         who_ask_btn='Fazer uma pergunta',
         source="código-fonte",
         fonts="tipos de letra Big Shoulders e Barlow com licença SIL Open Font",
+        news='Novidades',
         dev_atv="Android TV, Google TV",
         dev_desk="Computador",
         dev_ios="iPhone, iPad",
@@ -886,6 +892,7 @@ T: dict[str, dict[str, str]] = {
         who_ask_btn='Fazer uma pergunta',
         source='código-fonte',
         fonts='fontes Big Shoulders e Barlow sob licença SIL Open Font',
+        news='Novidades',
         dev_atv='Android TV, Google TV',
         dev_desk='Computador',
         dev_ios='iPhone, iPad',
@@ -1010,6 +1017,7 @@ T: dict[str, dict[str, str]] = {
         who_ask_btn="ถามคำถาม",
         source="ซอร์สโค้ด",
         fonts="ฟอนต์ Big Shoulders และ Barlow ภายใต้สัญญาอนุญาต SIL Open Font License",
+        news='มีอะไรใหม่',
         dev_atv="Android TV, Google TV",
         dev_desk="คอมพิวเตอร์",
         dev_ios="iPhone, iPad",
@@ -1141,6 +1149,7 @@ T: dict[str, dict[str, str]] = {
         who_ask_btn="Đặt câu hỏi",
         source="mã nguồn",
         fonts="Phông chữ Big Shoulders và Barlow theo giấy phép SIL Open Font License",
+        news='Có gì mới',
         dev_atv="Android TV, Google TV",
         dev_desk="Máy tính",
         dev_ios="iPhone, iPad",
@@ -1475,7 +1484,7 @@ $device_css
 </main>
 
 <footer>
-  <div class="wrap">Ralenti · <a href="${up}tv/">ralenti.app/tv</a> · <a href="https://github.com/atchoupitchou/ralenti">$source</a> · $fonts</div>
+  <div class="wrap">Ralenti · <a href="${up}tv/">ralenti.app/tv</a> · <a href="${up}nouveautes/">$news</a> · <a href="https://github.com/atchoupitchou/ralenti">$source</a> · $fonts</div>
 </footer>
 <script>
   // A language picked in the header is kept for the next visit to the root.
@@ -1551,6 +1560,99 @@ DEVICE_CSS = "\n".join(
     for d in DEVICES)
 
 
+# ralenti.app/nouveautes/: what changed, version by version, read from the published changelog.json
+# (only public versions are in it), in the language picked on the site, else the browser's.
+NEWS_T = {
+    "fr": ["Nouveautés", "Ce qui a changé dans Ralenti, version par version.", "Le journal n’a pas pu être chargé."],
+    "en": ["What’s new", "What changed in Ralenti, version by version.", "The changelog couldn’t be loaded."],
+    "de": ["Neuigkeiten", "Was sich in Ralenti geändert hat, Version für Version.", "Die Neuigkeiten konnten nicht geladen werden."],
+    "es": ["Novedades", "Lo que ha cambiado en Ralenti, versión a versión.", "No se pudieron cargar las novedades."],
+    "it": ["Novità", "Cosa è cambiato in Ralenti, versione per versione.", "Impossibile caricare le novità."],
+    "pt": ["Novidades", "O que mudou no Ralenti, versão a versão.", "Não foi possível carregar as novidades."],
+    "pt-BR": ["Novidades", "O que mudou no Ralenti, versão por versão.", "Não foi possível carregar as novidades."],
+    "th": ["มีอะไรใหม่", "สิ่งที่เปลี่ยนไปใน Ralenti ในแต่ละเวอร์ชัน", "โหลดรายการอัปเดตไม่ได้"],
+    "vi": ["Có gì mới", "Những thay đổi của Ralenti qua từng phiên bản.", "Không tải được danh sách thay đổi."],
+}
+NEWS_PAGE = """<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ralenti · Nouveautés</title>
+<meta name="description" content="Ce qui a changé dans Ralenti, version par version.">
+<meta name="theme-color" content="#0A1610">
+<link rel="canonical" href="https://ralenti.app/nouveautes/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Big Shoulders"; src: url("../assets/big_shoulders_extrabold.ttf"); font-weight: 800; font-display: swap; }
+  @font-face { font-family: Barlow; src: url("../assets/barlow_regular.ttf"); font-display: swap; }
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0A1610; color: #fff; font: 17px/1.5 Barlow, system-ui, sans-serif; }
+  .wrap { max-width: 46rem; margin: 0 auto; padding: 24px 20px 60px; }
+  .home { color: #fff; text-decoration: none; font: 800 1.6rem "Big Shoulders", Impact, sans-serif; letter-spacing: .02em; }
+  .home img { height: 22px; vertical-align: -3px; margin-right: 8px; }
+  h1 { font: 800 clamp(2.4rem, 6vw, 3.6rem)/1 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; margin: 32px 0 6px; }
+  .sub, .when, li { color: #A7B3AC; }
+  article { background: #15221B; border-radius: 14px; padding: 16px 20px; margin-top: 16px; }
+  article h2 { display: flex; align-items: baseline; gap: 12px; margin: 0; font: 800 1.7rem "Big Shoulders", Impact, sans-serif; }
+  .when { font: 400 .95rem Barlow, system-ui, sans-serif; }
+  article p { margin: 8px 0 4px; }
+  ul { margin: 6px 0 0; padding-left: 1.2em; }
+  a { color: #C6F432; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="../"><img src="../assets/logo.svg" alt="">Ralenti</a>
+  <h1 id="t">Nouveautés</h1>
+  <p class="sub" id="s">Ce qui a changé dans Ralenti, version par version.</p>
+  <main id="list"></main>
+</div>
+<script>
+(function () {
+  var T = $$TITLES;
+  var langs = [];
+  try { var picked = localStorage.getItem("lang"); if (picked) langs.push(picked); } catch (e) {}
+  langs = langs.concat(navigator.languages || [navigator.language || "fr"]);
+  var ui = "en";
+  for (var i = 0; i < langs.length; i++) {
+    var l = String(langs[i]), base = l.split("-")[0].toLowerCase();
+    if (/^pt-BR$/i.test(l)) { ui = "pt-BR"; break; }
+    if (T[base]) { ui = base; break; }
+  }
+  var text = T[ui], notesLang = ui === "pt-BR" ? "pt" : ui;
+  document.documentElement.lang = ui;
+  document.title = "Ralenti · " + text[0];
+  document.getElementById("t").textContent = text[0];
+  document.getElementById("s").textContent = text[1];
+  var list = document.getElementById("list");
+  function add(parent, tag, cls, txt) {
+    var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt;
+    parent.appendChild(e); return e;
+  }
+  function day(iso) {
+    var d = new Date(iso + "T12:00:00");
+    try { return isNaN(d) ? iso : d.toLocaleDateString(ui, { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return iso; }
+  }
+  fetch("../changelog.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+    (d.versions || []).forEach(function (v) {
+      var notes = v.notes || {}, all = String(notes[notesLang] || notes.en || notes.fr || "").split("\\n")
+        .map(function (l) { return l.trim(); }).filter(Boolean);
+      var r = v.releases || [];
+      var art = add(list, "article"), h = add(art, "h2", null, v.version);
+      add(h, "span", "when", [day(v.date), r.length > 1 ? r[0] + " – " + r[r.length - 1] : ""].filter(Boolean).join(" · "));
+      add(art, "p", null, all.filter(function (l) { return !/^[-•]\\s/.test(l); }).join(" "));
+      var items = all.filter(function (l) { return /^[-•]\\s/.test(l); });
+      if (items.length) { var ul = add(art, "ul"); items.forEach(function (l) { add(ul, "li", null, l.replace(/^[-•]\\s*/, "")); }); }
+    });
+  }).catch(function () { add(list, "p", "sub", text[2]); });
+})();
+</script>
+</body>
+</html>
+"""
+
+
 def leagues_by_sport() -> dict[str, list[str]]:
     """The competitions the crawler follows, from its own catalog, so the page never lags behind it."""
     import sys
@@ -1593,10 +1695,15 @@ def build() -> list[Path]:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")
         written.append(out)
+    news = OUT / "nouveautes" / "index.html"
+    news.parent.mkdir(parents=True, exist_ok=True)
+    news.write_text(NEWS_PAGE.replace("$$TITLES", json.dumps(NEWS_T, ensure_ascii=False)), encoding="utf-8")
+    written.append(news)
     links = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="https://ralenti.app/{path(l)}"/>' for l in LANGS)
     links += '\n    <xhtml:link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/"/>'
     urls = [f"  <url>\n    <loc>https://ralenti.app/{path(l)}</loc>{links}\n  </url>" for l in LANGS]
     urls.append("  <url>\n    <loc>https://ralenti.app/tv/</loc>\n  </url>")
+    urls.append("  <url>\n    <loc>https://ralenti.app/nouveautes/</loc>\n  </url>")
     sitemap = OUT / "sitemap.xml"
     sitemap.write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
