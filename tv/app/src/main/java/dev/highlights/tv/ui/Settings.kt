@@ -220,8 +220,19 @@ private fun LeaguePicker(state: UiState, selected: List<String>, first: FocusReq
                     fontSize = 16.sp, color = Color.White, letterSpacing = 0.8.sp)
                 if (group.leagues.size > 1) {
                     val all = group.leagues.all { it.key in selected }
-                    Chip(selected = false, check = false, small = true, onClick = { onChange(toggleSport(selected, group.leagues)) },
-                        label = stringResource(if (all) R.string.sport_none else R.string.sport_all))
+                    // A green word, framed only with the focus: the group's title is what reads first.
+                    val shape = RoundedCornerShape(8.dp)
+                    Surface(
+                        onClick = { onChange(toggleSport(selected, group.leagues)) },
+                        shape = ClickableSurfaceDefaults.shape(shape),
+                        colors = ClickableSurfaceDefaults.colors(containerColor = Color.Transparent, contentColor = Accent,
+                            focusedContainerColor = Color.Transparent, focusedContentColor = Accent),
+                        border = ClickableSurfaceDefaults.border(focusedBorder = Border(BorderStroke(3.dp, Color.White), shape = shape)),
+                        scale = ClickableSurfaceDefaults.scale(focusedScale = 1.05f),
+                    ) {
+                        Text(stringResource(if (all) R.string.sport_none else R.string.sport_all), fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp))
+                    }
                 }
             }
             group.leagues.chunked(cols).forEachIndexed { row, chunk ->

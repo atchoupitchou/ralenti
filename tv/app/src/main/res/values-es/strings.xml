@@ -257,7 +257,7 @@
     <string name="blocked_only">Solo visible desde: %1$s</string>
     <string name="update_reopen">Tras la instalación, la TV vuelve a la app anterior: abre Ralenti otra vez.</string>
     <string name="vpn_auto">Automática</string>
-    <string name="presets_t">Ajustes rápidos</string>
+    <string name="presets_t">Listas predefinidas</string>
     <string name="presets_h">Un OK elige tus ligas. Marcar o desmarcar abajo la convierte en tu propia lista.</string>
     <string name="preset_essential">Lo esencial</string>
     <string name="preset_essential_h">Las 5 grandes ligas y la Champions League</string>
@@ -271,5 +271,5 @@
     <string name="preset_count">%1$d competiciones · ~%2$d partidos por semana</string>
     <string name="region_middle_east">Oriente Medio</string>
     <string name="more_leagues">Más competiciones: Ajustes › Ligas</string>
-    <string name="phone_presets_h">Toca un ajuste rápido para elegir tus ligas. Marcar o desmarcar abajo la convierte en tu propia lista.</string>
+    <string name="phone_presets_h">Toca una lista predefinida para elegir tus ligas. Marcar o desmarcar abajo la convierte en tu propia lista.</string>
 </resources>
