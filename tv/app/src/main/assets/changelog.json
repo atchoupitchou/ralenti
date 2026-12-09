@@ -2,21 +2,21 @@
  "_comment": "Ralenti's changelog: one entry per public version (x.y), newest first; its fixes (x.y.z) are listed in releases and told in its notes. The first paragraph is what the update screen shows. The feed workflow publishes it as ralenti.app/changelog.json and takes version.json's notes from it.",
  "versions": [
   {
-   "version": "0.12",
+   "version": "0.13",
    "releases": [
-    "0.12.0"
+    "0.13.0"
    ],
    "date": "2026-12-09",
    "notes": {
-    "fr": "Ce qui change dans Ralenti se lit maintenant dans l'appli : Réglages › Nouveautés, version par version. Le numéro de version, dans À propos, y mène aussi.",
-    "en": "What changes in Ralenti can now be read in the app: Settings › What's new, version by version. The version number, in About, leads there too.",
-    "de": "Was sich in Ralenti ändert, steht jetzt in der App: Einstellungen › Neuigkeiten, Version für Version. Auch die Versionsnummer unter Info führt dorthin.",
-    "es": "Lo que cambia en Ralenti se lee ahora en la app: Ajustes › Novedades, versión a versión. El número de versión, en Acerca de, también lleva ahí.",
-    "it": "Cosa cambia in Ralenti ora si legge nell'app: Impostazioni › Novità, versione per versione. Anche il numero di versione, in Info, porta lì.",
-    "pt": "O que muda no Ralenti lê-se agora na app: Definições › Novidades, versão a versão. O número da versão, em Sobre, também leva lá.",
-    "pt-BR": "O que muda no Ralenti agora pode ser lido no app: Configurações › Novidades, versão por versão. O número da versão, em Sobre, também leva até lá.",
-    "th": "ดูสิ่งที่เปลี่ยนใน Ralenti ได้ในแอปแล้ว: การตั้งค่า › มีอะไรใหม่ ทีละเวอร์ชัน หมายเลขเวอร์ชันในหน้าเกี่ยวกับก็พาไปที่นั่นได้",
-    "vi": "Giờ bạn có thể đọc những thay đổi của Ralenti ngay trong ứng dụng: Cài đặt › Có gì mới, từng phiên bản một. Số phiên bản trong mục Giới thiệu cũng dẫn tới đó."
+    "fr": "Deux championnats de plus : la Pro League belge, chaque match en français et en néerlandais, et la Super League grecque (environ la moitié des matchs, surtout visibles en Grèce).\n- Les soirs de Ligue des champions, les résumés de 15 clubs (Bayern, PSG, Real Madrid, Barça…), visibles presque partout.\n- Réglages › Nouveautés raconte ce qui change, version par version ; le numéro de version, dans À propos, y mène.",
+    "en": "Two more leagues: Belgium's Pro League, every game in French and Dutch, and Greece's Super League (about half the games, mostly watchable in Greece).\n- On Champions League nights, highlights from 15 clubs (Bayern, PSG, Real Madrid, Barça…), watchable almost everywhere.\n- Settings › What's new tells what changes, version by version; the version number, in About, leads there.",
+    "de": "Zwei Ligen mehr: die belgische Pro League, jedes Spiel auf Französisch und Niederländisch, und die griechische Super League (etwa die Hälfte der Spiele, meist nur in Griechenland zu sehen).\n- An Champions-League-Abenden die Zusammenfassungen von 15 Klubs (Bayern, PSG, Real Madrid, Barça…), fast überall zu sehen.\n- Einstellungen › Neuigkeiten erzählt, was sich ändert, Version für Version; die Versionsnummer unter Info führt dorthin.",
+    "es": "Dos ligas más: la Pro League belga, cada partido en francés y en neerlandés, y la Super League griega (cerca de la mitad de los partidos, sobre todo visibles en Grecia).\n- Las noches de Champions, los resúmenes de 15 clubes (Bayern, PSG, Real Madrid, Barça…), visibles casi en todas partes.\n- Ajustes › Novedades cuenta lo que cambia, versión a versión; el número de versión, en Acerca de, lleva ahí.",
+    "it": "Due campionati in più: la Pro League belga, ogni partita in francese e in olandese, e la Super League greca (circa metà delle partite, visibili soprattutto in Grecia).\n- Nelle serate di Champions, gli highlights di 15 club (Bayern, PSG, Real Madrid, Barça…), visibili quasi ovunque.\n- Impostazioni › Novità racconta cosa cambia, versione per versione; il numero di versione, in Info, porta lì.",
+    "pt": "Mais dois campeonatos: a Pro League belga, cada jogo em francês e em neerlandês, e a Super League grega (cerca de metade dos jogos, sobretudo visíveis na Grécia).\n- Nas noites de Liga dos Campeões, os resumos de 15 clubes (Bayern, PSG, Real Madrid, Barça…), visíveis quase em todo o lado.\n- Definições › Novidades conta o que muda, versão a versão; o número da versão, em Sobre, leva lá.",
+    "pt-BR": "Mais dois campeonatos: a Pro League belga, cada jogo em francês e em holandês, e a Super League grega (cerca de metade dos jogos, principalmente visíveis na Grécia).\n- Nas noites de Champions League, os resumos de 15 clubes (Bayern, PSG, Real Madrid, Barça…), visíveis em quase todo lugar.\n- Configurações › Novidades conta o que muda, versão por versão; o número da versão, em Sobre, leva até lá.",
+    "th": "เพิ่มอีกสองลีก: โปรลีกเบลเยียม ทุกนัดมีทั้งภาษาฝรั่งเศสและดัตช์ และซูเปอร์ลีกกรีซ (ราวครึ่งหนึ่งของนัดทั้งหมด ส่วนใหญ่ดูได้ในกรีซ)\n- คืนแชมเปี้ยนส์ลีก มีไฮไลท์จาก 15 สโมสร (บาเยิร์น, เปแอสเช, เรอัล มาดริด, บาร์ซา…) ดูได้แทบทุกที่\n- การตั้งค่า › มีอะไรใหม่ บอกสิ่งที่เปลี่ยนทีละเวอร์ชัน หมายเลขเวอร์ชันในหน้าเกี่ยวกับก็พาไปที่นั่น",
+    "vi": "Thêm hai giải: Pro League của Bỉ, mỗi trận có bản tiếng Pháp và tiếng Hà Lan, và Super League của Hy Lạp (khoảng một nửa số trận, chủ yếu xem được ở Hy Lạp).\n- Những đêm Champions League có tóm tắt từ 15 câu lạc bộ (Bayern, PSG, Real Madrid, Barça…), xem được gần như ở mọi nơi.\n- Cài đặt › Có gì mới kể lại những thay đổi, từng phiên bản một; số phiên bản trong mục Giới thiệu cũng dẫn tới đó."
    }
   },
   {

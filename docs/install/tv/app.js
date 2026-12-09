@@ -12,6 +12,8 @@
   var TV = /Tizen|Web0S|webOS|SMART-TV|SmartTV|NetCast|BRAVIA|HbbTV|CrKey|AFT/i.test(UA) ||
     /[?&]tv=1/.test(location.search);
   if (TV) document.documentElement.classList.add("tv");
+  // A mouse or a trackpad (a computer): "click", not "touch".
+  var MOUSE = !TV && !!(window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches);
   // Inside the Samsung TV app (web/tizen): the frame opens the YouTube app and leaves the app.
   var SHELL = /[?&]shell=tizen/.test(location.search) && window.parent !== window;
   function toShell(msg) { window.parent.postMessage(msg, "*"); }
@@ -25,7 +27,7 @@
   var BUILT_IN = {
     essential: ["epl", "laliga", "seriea", "bundesliga", "ligue1", "ucl"],
     scout: ["epl", "laliga", "seriea", "bundesliga", "ligue1", "ucl", "eredivisie", "ligaportugal", "superlig",
-      "uel", "uecl", "unl", "saudi", "mls", "ligamx", "brasileirao", "lpf"] };
+      "proleague", "gsl", "uel", "uecl", "unl", "saudi", "mls", "ligamx", "brasileirao", "lpf"] };
   /** What 0.10 and earlier picked on a first visit (by the browser's languages, then the connection's
    *  country): a saved list still equal to one of them was never chosen (Presets.kt legacyDefault). */
   function legacyDefaults(geo) {
@@ -40,11 +42,11 @@
   }
   var BUILT_IN_HOME = { GB: ["epl"], ES: ["laliga"], IT: ["seriea"], DE: ["bundesliga"], FR: ["ligue1"],
     TH: ["thaileague"], VN: ["vleague"], MX: ["ligamx"], US: ["mls"], CA: ["mls"], BR: ["brasileirao"], AR: ["lpf"],
-    PT: ["ligaportugal"], NL: ["eredivisie"], TR: ["superlig"], SA: ["saudi"] };
-  var FEED_LANGS = ["en", "fr", "es", "de", "it", "pt", "nl", "tr", "ar", "th", "vi"];
+    PT: ["ligaportugal"], NL: ["eredivisie"], TR: ["superlig"], SA: ["saudi"], BE: ["proleague"], GR: ["gsl"] };
+  var FEED_LANGS = ["en", "fr", "es", "de", "it", "pt", "nl", "tr", "ar", "th", "vi", "el"];
   // Countries offered in Settings, besides those the feed's channels come from.
   var COUNTRIES = ["FR", "BE", "CH", "LU", "MC", "GB", "IE", "DE", "AT", "ES", "PT", "IT", "NL",
-    "US", "CA", "BR", "MX", "AR", "TR", "SA", "AE", "MA", "DZ", "TN", "AU", "JP", "TH", "VN"];
+    "GR", "US", "CA", "BR", "MX", "AR", "TR", "SA", "AE", "MA", "DZ", "TN", "AU", "JP", "TH", "VN"];
 
   // ---------- Texts ----------
 
@@ -460,13 +462,18 @@
     if (h.indexOf("m/") === 0) return { name: "game", id: decodeURIComponent(h.slice(2)) };
     if (h === "settings") return { name: "settings" };
     if (h === "vpn") return { name: "vpn" };
+    if (h === "news") return { name: "news" };
     if (h.indexOf("teams/") === 0) return { name: "teams", league: decodeURIComponent(h.slice(6)) };
     if (h.indexOf("welcome") === 0) return { name: "welcome", step: +(h.split("/")[1] || 0) };
     return { name: "home" };
   }
   function go(hash) { location.hash = hash; }
   function back() {
-    if (view.name === "home") { if (SHELL) { toShell({ ralenti: "exit" }); return true; } return false; }
+    if (view.name === "home") {
+      if (!SHELL) return false;
+      confirmDialog("exit", t("web_exit_t"), null, t("web_exit_ok"), function () { toShell({ ralenti: "exit" }); });
+      return true;
+    }
     if (history.length > 1 && view.cameFromApp) history.back(); else go("#/");
     return true;
   }
@@ -517,7 +524,7 @@
     } else {
       app.textContent = "";
       add(app, view.name === "game" ? gameView() : view.name === "settings" ? settingsView()
-        : view.name === "vpn" ? vpnView() : view.name === "teams" ? teamsView()
+        : view.name === "vpn" ? vpnView() : view.name === "teams" ? teamsView() : view.name === "news" ? newsView()
         : view.name === "welcome" ? welcomeView() : homeView());
     }
     if (focusedKey) {
@@ -710,7 +717,7 @@
   }
   /** A league's short name on the cards (Home.kt leagueCode). */
   var LEAGUE_CODES = { nba: "NBA", epl: "PL", laliga: "LL", seriea: "SA", bundesliga: "BL", ligue1: "L1",
-    eredivisie: "ED", ligaportugal: "LP", saudi: "SPL", superlig: "SL", betclicelite: "BE", euroleague: "EL",
+    eredivisie: "ED", ligaportugal: "LP", saudi: "SPL", superlig: "SL", proleague: "JPL", gsl: "GSL", betclicelite: "BE", euroleague: "EL",
     top14: "T14", sixnations: "6N", nationschamp: "NC", ucl: "UCL", uel: "UEL", uecl: "ECL", unl: "UNL",
     thaileague: "T1", vleague: "VL", aseancup: "AFF", ligamx: "MX", mls: "MLS", lpf: "LPF", brasileirao: "BR",
     championscup: "CC", challengecup: "ChC" };
@@ -745,6 +752,7 @@
   }
   function destroyPlayer() {
     if (player.yt && player.yt.destroy) try { player.yt.destroy(); } catch (e) { /* gone */ }
+    if (SHELL) toShell({ ralenti: "playing", on: false });
     player = { view: null, yt: null, current: null, list: [], ready: false, wantFull: false };
   }
   function findMatch(id) {
@@ -820,7 +828,7 @@
   }
   /** A flag for a language: the channel's own country when it speaks it, else the usual one. */
   function langCountry(lang, srcCountry) {
-    var usual = { en: "GB", fr: "FR", es: "ES", de: "DE", it: "IT", pt: "PT", nl: "NL", tr: "TR", ar: "SA", th: "TH", vi: "VN" };
+    var usual = { en: "GB", fr: "FR", es: "ES", de: "DE", it: "IT", pt: "PT", nl: "NL", tr: "TR", ar: "SA", th: "TH", vi: "VN", el: "GR" };
     var same = { en: ["GB", "US", "AU", "IE", "CA"], fr: ["FR", "BE", "CH", "CA"], es: ["ES", "MX", "AR", "LATAM"],
       de: ["DE", "AT", "CH"], pt: ["PT", "BR"], ar: ["SA", "AE", "QA"] };
     return (same[lang] || []).indexOf(srcCountry) >= 0 ? srcCountry : (usual[lang] || "INT");
@@ -873,7 +881,10 @@
               if (player.yt === p && st !== 1 && st !== 2 && st !== 0) stage.classList.add("needs-ok");
             }, 3000);
           },
-          onStateChange: function (e) { if (e.data === 1) stage.classList.remove("needs-ok"); },
+          onStateChange: function (e) {
+            if (e.data === 1) stage.classList.remove("needs-ok");
+            if (SHELL) toShell({ ralenti: "playing", on: e.data === 1 || e.data === 3 });
+          },
           onError: function (e) { if (window.console) console.warn("YouTube error " + e.data + " on " + player.current.id); refused(e.data); }
         }
       });
@@ -930,6 +941,7 @@
   var PLACES = {
     epl: ["europe", "GB-ENG"], laliga: ["europe", "ES"], seriea: ["europe", "IT"], bundesliga: ["europe", "DE"],
     ligue1: ["europe", "FR"], eredivisie: ["europe", "NL"], ligaportugal: ["europe", "PT"], superlig: ["europe", "TR"],
+    proleague: ["europe", "BE"], gsl: ["europe", "GR"],
     ucl: ["europe", "EU"], uel: ["europe", "EU"], uecl: ["europe", "EU"], unl: ["europe", "EU"],
     betclicelite: ["europe", "FR"], euroleague: ["europe", "EU"], top14: ["europe", "FR"],
     championscup: ["europe", "EU"], challengecup: ["europe", "EU"], sixnations: ["europe", "EU"],
@@ -1043,7 +1055,7 @@
     page.appendChild(el("h1", null, t("settings")));
     if (!feed) { page.appendChild(el("p", { class: "muted" }, t("loading"))); return page; }
 
-    page.appendChild(el("div", { class: "section" }, el("h2", null, t("presets_t")), el("p", null, t(TV ? "presets_h" : "phone_presets_h")), presetOptions(render)));
+    page.appendChild(el("div", { class: "section" }, el("h2", null, t("presets_t")), el("p", null, t(TV ? "presets_h" : MOUSE ? "web_presets_h_mouse" : "phone_presets_h")), presetOptions(render)));
     page.appendChild(el("div", { class: "section" }, el("h2", null, t("leagues")), el("p", null, t("phone_leagues_h")), leagueChips(render)));
     var shown = followed();
     if (shown.length > 1) {
@@ -1084,7 +1096,60 @@
       button({ class: "btn ghost", "data-key": "to-vpn", onclick: function () { go("#/vpn"); } }, t("vpn_headline"))));
     page.appendChild(el("div", { class: "section" }, el("h2", null, t("reset_title")), el("p", null, t("reset_h")),
       button({ class: "btn ghost", "data-key": "reset", onclick: confirmReset }, t("reset_btn"))));
+    // What changed, version by version (Settings › News on Android), from ralenti.app/changelog.json.
+    var latest = changelog && changelog[0];
+    // As in About on Android: the version on its own line, then a button that just says "What's new".
+    page.appendChild(el("div", { class: "section" },
+      latest ? el("p", { class: "muted" }, "Ralenti " + (latest.releases[latest.releases.length - 1] || latest.version)) : null,
+      button({ class: "btn ghost", "data-key": "news", onclick: function () { go("#/news"); } }, t("tab_news"))));
+    if (!changelog) loadChangelog();
     page.appendChild(footer());
+    return page;
+  }
+
+  // ---------- News ----------
+
+  var changelog = null, changelogLoading = false;
+  /** The public versions, newest first: {version, releases, date, notes {lang: text}}. */
+  function loadChangelog() {
+    if (changelogLoading) return;
+    changelogLoading = true;
+    fetch("../changelog.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      changelogLoading = false;
+      changelog = d && Array.isArray(d.versions) ? d.versions.filter(function (v) { return v && v.version && v.notes; }) : [];
+      if (view.name === "settings" || view.name === "news") render();
+    }).catch(function () { changelogLoading = false; changelog = changelog || []; if (view.name === "news") render(); });
+  }
+  /** A version's text in the app's language: pt-BR its own, else pt; a missing language English. */
+  function notesOf(v) {
+    var n = v.notes, base = UI.split("-")[0];
+    return n[UI] || n[base] || n.en || n.fr || "";
+  }
+  function shortDate(iso) {
+    var d = new Date(iso + "T12:00:00");
+    if (isNaN(d)) return iso || "";
+    try { return d.toLocaleDateString(UI, { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return iso; }
+  }
+  function newsView() {
+    var page = el("div", { class: "page news" });
+    page.appendChild(el("div", { class: "bar" },
+      button({ class: "icon-btn", "aria-label": t("back"), "data-key": "back", html: ICON.back, onclick: back })));
+    page.appendChild(el("h1", null, t("tab_news")));
+    if (!changelog) { loadChangelog(); page.appendChild(el("p", { class: "muted" }, t("loading"))); return page; }
+    if (!changelog.length) { page.appendChild(el("p", { class: "muted" }, t("feed_error"))); return page; }
+    changelog.forEach(function (v) {
+      var r = v.releases || [];
+      // The summary first, then lines starting with "- ".
+      var all = notesOf(v).split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
+      var lines = all.filter(function (l) { return /^[-•]\s/.test(l); });
+      var parts = [all.filter(function (l) { return !/^[-•]\s/.test(l); }).join(" ")];
+      // Focusable, so the remote scrolls through the versions one by one.
+      page.appendChild(el("div", { class: "news-card focusable", tabindex: "0", "data-key": "v-" + v.version },
+        el("div", { class: "news-head" }, el("b", null, v.version),
+          el("span", { class: "muted" }, [shortDate(v.date), r.length > 1 ? r[0] + " – " + r[r.length - 1] : null].filter(Boolean).join(" · "))),
+        el("p", { class: "lead" }, parts[0].trim()),
+        lines.length ? el("ul", null, lines.map(function (l) { return el("li", null, l.replace(/^[-•]\s*/, "")); })) : null));
+    });
     return page;
   }
   /** The followed games that no version plays here: what "only here" hides (or would). */
@@ -1096,19 +1161,22 @@
     }).length;
   }
   /** "Erase everything?": Cancel has the focus, so a double OK from a remote erases nothing. */
-  function confirmReset() {
+  /** A question with Cancel (focused) and a button that does it; Return closes it. */
+  function confirmDialog(id, title, text, okLabel, onOk) {
+    if (document.getElementById(id + "-t")) return;
     var back = document.activeElement;
     var close = function () { document.removeEventListener("keydown", esc, true); box.remove(); if (back) back.focus(); };
     var esc = function (e) { if (e.key === "Escape" || e.key === "Backspace" || e.keyCode === 10009 || e.keyCode === 461) { e.preventDefault(); e.stopPropagation(); close(); } };
-    var cancel = button({ class: "btn", "data-key": "reset-cancel", onclick: close }, t("cancel"));
-    var box = el("div", { class: "modal", role: "dialog", "aria-modal": "true", "aria-labelledby": "reset-t" },
-      el("div", { class: "modal-box" }, el("h2", { id: "reset-t" }, t("reset_confirm_t")), el("p", null, t("reset_confirm_h")),
+    var cancel = button({ class: "btn", "data-key": id + "-cancel", onclick: close }, t("cancel"));
+    var box = el("div", { class: "modal", role: "dialog", "aria-modal": "true", "aria-labelledby": id + "-t" },
+      el("div", { class: "modal-box" }, el("h2", { id: id + "-t" }, title), text ? el("p", null, text) : null,
         el("div", { class: "modal-acts" }, cancel,
-          button({ class: "btn ghost danger", "data-key": "reset-ok", onclick: function () { close(); resetPrefs(); } }, t("reset_btn")))));
+          button({ class: "btn ghost danger", "data-key": id + "-ok", onclick: function () { close(); onOk(); } }, okLabel))));
     app.appendChild(box);  // inside #app: the remote's arrows move between its buttons
     document.addEventListener("keydown", esc, true);
     cancel.focus();
   }
+  function confirmReset() { confirmDialog("reset", t("reset_confirm_t"), t("reset_confirm_h"), t("reset_btn"), resetPrefs); }
   /** Every choice back to a first visit's, the first-run questions included. What the device found
    *  (its country, the videos that don't play here) stays. */
   function resetPrefs() {
@@ -1483,12 +1551,27 @@
     toShell({ ralenti: "youtube", id: m[1] });
   }, true);
 
+  if (SHELL) {
+    var pausedByHide = false;
+    var onHidden = function (hidden) {
+      var p = player.yt;
+      if (!p || !p.getPlayerState) return;
+      if (hidden && p.getPlayerState() === 1) { p.pauseVideo(); pausedByHide = true; }
+      else if (!hidden && pausedByHide) { pausedByHide = false; p.playVideo(); }
+    };
+    document.addEventListener("visibilitychange", function () { onHidden(document.hidden); });
+    window.addEventListener("message", function (e) {
+      if (e.source === window.parent && e.data && e.data.ralenti === "visibility") onHidden(!!e.data.hidden);
+    });
+  }
+
   // ---------- Start ----------
 
   try { var cached = sessionStorage.getItem(STORE + ".feed"); if (cached) setFeed(JSON.parse(cached)); } catch (e) { /* ignore */ }
   var first = route();
   if (first) { first.key = location.hash || "#/"; view = first; render(); if (TV && !resumeFocus()) focusFirst(); }
   loadFeed(); loadGeo();
+  if (SHELL) toShell({ ralenti: "ready" });
   // Fresh highlights when coming back to the tab, at most every five minutes.
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) return;

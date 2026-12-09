@@ -389,7 +389,7 @@ html.tv .mode-switch span { padding: .3rem .9rem; }
 .modal-acts { display: flex; gap: 12px; flex-wrap: wrap; }
 .btn.danger { color: var(--lock); }
 .card .yt-note { margin-top: 2px; }
-.option .facts { margin-top: 6px; color: #fff; font-size: .85rem; }
+.option .facts { display: block; margin-top: 6px; color: #fff; font-size: .85rem; }
 /* Narrow phones: the logo alone, so the 📍, the switch and the gear fit beside it. */
 @media (max-width: 440px) { .brand span { display: none; } .top { gap: 4px; } .mode-switch span { padding: 5px 8px; } .where-btn.icon-only { width: 34px; } }
 
@@ -447,3 +447,12 @@ img.flag { display: inline-block; width: auto; height: .8em; vertical-align: -.0
 .glink:hover { text-decoration: underline; }
 html.tv .glink { font-size: 1rem; }
 html.tv .glink:focus { box-shadow: 0 0 0 .22rem #fff; text-decoration: none; }
+
+/* News: one card per version, newest first. */
+.news-card { background: var(--panel); border-radius: var(--radius, 12px); padding: 16px 18px; margin-top: 14px; max-width: 46rem; outline: none; }
+.news-head { display: flex; align-items: baseline; gap: 12px; }
+.news-head b { font-family: "Big Shoulders", Impact, sans-serif; font-size: 1.6rem; font-weight: 800; }
+.news-card .lead { margin: 8px 0 4px; }
+.news-card ul { margin: 6px 0 0; padding-left: 1.2em; color: var(--muted, #b9c2bd); }
+.news-card li { margin-top: 4px; }
+html.tv .news-card:focus { box-shadow: 0 0 0 .22rem #fff; }
