@@ -1,14 +1,18 @@
 """The VPN pages of ralenti.app, built from feed.json each time the feed is published.
 
-    python3 docs/site/vpn.py FEED.json     # writes docs/install/vpn/index.html (the guide, with the
-                                           # offers and today's figures) and docs/install/vpn/pays/
-                                           # (every country, then one page per country)
+    python3 docs/site/vpn.py --feed site/feed.json --out site
+        # writes site/vpn/ (the guide, with the offers and today's figures), site/vpn/pays/ (every
+        # country, then one page per country) and site/sitemap-vpn.xml, added to robots.txt
+
+The feed workflow runs it on the assembled site, after matches.py: the pages are never committed.
+Standard library only, no network.
 
 Static HTML, readable without JavaScript, in the install site's look (its stylesheet is reused).
 A game counts as visible from a country when one of its checked videos plays there: the web
 app's availableIn rule. Only games with a checked video count. French for now; the other
 languages come with their texts.
 """
+import argparse
 import json
 import sys
 from datetime import datetime, timezone
@@ -21,6 +25,7 @@ OUT = HERE.parent / "install"
 sys.path.insert(0, str(HERE))
 import build  # noqa: E402  (the install site: its stylesheet and fonts)
 
+SITE = "https://ralenti.app"
 COUNTRIES = json.loads((HERE / "countries.json").read_text(encoding="utf-8"))
 
 # "depuis la France": French needs the article each country takes.
@@ -78,6 +83,8 @@ T = {
                "Ouvre Ralenti : il détecte le pays de ta connexion et propose les résumés qui s’y ouvrent."],
         offers_t="Les offres comparées",
         offers_h="Vérifié en {month}. Prix mensuel sur la durée la plus longue.",
+        offers_order="Rangées ainsi : d’abord les offres avec une version gratuite, pour essayer sans payer, puis "
+                     "de la moins chère à la plus chère.",
         row_price="Prix par mois", row_devices="Appareils en même temps", row_countries="Pays des serveurs",
         row_refund="Remboursement", row_free="Version gratuite", row_tv="Applis TV", row_site="Site officiel",
         price="{p} €", unlimited="illimité", days="{n} jours", yes="oui", no="non", visit="Voir l’offre",
@@ -301,8 +308,8 @@ def guide(st, lang, country, up):
     ucl, ucl_total = st.count(country, "ucl")
     ucl_us, _ = st.count("US", "ucl")
     offers = st.feed.get("vpns", {}).get("offers", [])
-    order = ["protonvpn", "surfshark", "nordvpn", "expressvpn"]
-    offers = sorted(offers, key=lambda o: order.index(o["key"]) if o["key"] in order else len(order))
+    # The written rule: a free version first, then the cheapest, then by name.
+    offers = sorted(offers, key=lambda o: (not o["free_tier"], o["price"], o["name"].lower()))
     month = st.feed.get("vpns", {}).get("checked", "")
     month_s = f"{MONTHS_FR[int(month[5:7]) - 1]} {month[:4]}" if len(month) == 7 else month
 
@@ -361,6 +368,7 @@ def guide(st, lang, country, up):
 <h2 id="offres">{t['offers_t']}</h2>
 <p class="small">{t['offers_h'].format(month=month_s)}</p>
 {table}
+<p class="small">{t['offers_order']}</p>
 <h2>{t['opinion_t']}</h2>
 <ul>{opinion}</ul>
 <p>{t['links']}</p>
@@ -421,26 +429,40 @@ def index_page(st, lang, up, date):
     return page(lang, "vpn/pays/", t["i_title"], t["i_lead"], body, up)
 
 
-def main(feed_path):
+def main(feed_path, out):
     feed = json.loads(Path(feed_path).read_text(encoding="utf-8"))
     st = Stats(feed)
     d = datetime.fromtimestamp(feed.get("generated", 0), timezone.utc)
     date = f"{d.day} {MONTHS_FR[d.month - 1]} {d.year}"
-    written = []
+    written, urls = [], []
 
     def write(rel, html):
-        p = OUT / rel / "index.html"
+        p = out / rel / "index.html"
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(html, encoding="utf-8")
         written.append(p)
+        urls.append(f"{SITE}/{rel}/")
 
     write("vpn", guide(st, "fr", "FR", "../"))
     write("vpn/pays", index_page(st, "fr", "../../", date))
     for c in COUNTRIES["codes"]:
         write(f"vpn/pays/{c.lower()}", country_page(st, "fr", c, "../../../", date))
+
+    # Its own sitemap, added to robots.txt as matches.py does.
+    (out / "sitemap-vpn.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    robots = out / "robots.txt"
+    line = f"Sitemap: {SITE}/sitemap-vpn.xml\n"
+    text = robots.read_text(encoding="utf-8") if robots.exists() else "User-agent: *\nAllow: /\n\n"
+    if line not in text:
+        robots.write_text(text.rstrip("\n") + "\n" + line, encoding="utf-8")
     return written
 
 
 if __name__ == "__main__":
-    for p in main(sys.argv[1] if len(sys.argv) > 1 else OUT / "feed.json"):
-        print(p.relative_to(OUT.parent.parent))
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--feed", required=True, type=Path, help="feed.json")
+    ap.add_argument("--out", required=True, type=Path, help="the assembled site (vpn/ is written in it)")
+    a = ap.parse_args()
+    print(f"vpn.py: {len(main(a.feed, a.out))} pages in {a.out}/vpn")
