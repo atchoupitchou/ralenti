@@ -80,6 +80,12 @@ Tableau construit à partir de `feed.json › vpns`, vérifié chaque mois. Colo
 |---|---|---|---|---|
 | … | (valeurs du flux) | | | |
 
+**Ordre des offres (tableau et avis) :** d'abord celles qui ont une version gratuite, puis du
+moins cher au plus cher ; à prix égal, ordre alphabétique. Calculé depuis le flux. Phrase sous le
+tableau : « Rangées ainsi : d'abord les offres avec une version gratuite, pour essayer sans payer,
+puis de la moins chère à la plus chère. » Le 10 décembre 2026, ça donne : Proton VPN (gratuit),
+Private Internet Access (1,99), ExpressVPN (2,49), Surfshark (2,49), NordVPN (3,49).
+
 **Notre avis, en une ligne chacun :**
 - **Proton VPN** : la seule offre avec une **version gratuite** sans publicité. Siège en Suisse, pas
   de journaux d'activité, applis au code ouvert. Bon premier essai, et une appli Android TV.
