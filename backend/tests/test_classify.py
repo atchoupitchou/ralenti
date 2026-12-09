@@ -485,3 +485,11 @@ def test_belgium_greece(title, src, teams, lang):
 ])
 def test_belgium_greece_rejects(title, src):
     assert c(title, src, duration=360) is None
+
+
+def test_pro_league_language_from_title():
+    # YouTube says "en" for both versions: the title's word decides.
+    r = c("Samenvatting | Union SG - KAA Gent - 2026-2027", "proleague", duration=360, audio_lang="en")
+    assert r and r.lang == "nl"
+    r = c("Résumé | Union SG - KAA Gent - 2026-2027", "proleague", duration=360, audio_lang="en")
+    assert r and r.lang == "fr"

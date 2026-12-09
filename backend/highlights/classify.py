@@ -356,6 +356,9 @@ def detect_format(norm: str, duration: int | None) -> str:
 
 
 def detect_lang(norm: str, source: Source, audio_lang: str | None) -> str:
+    for word, lang in source.title_langs.items():
+        if f" {word} " in norm:
+            return lang
     if audio_lang:
         code = audio_lang[:2].lower()
         if code in LANGUAGES:

@@ -98,6 +98,9 @@ class Source:
     # The channel's name at the end of each title ("... - PAOK TV"), cut before reading the teams:
     # a club's name in it would pass for the opponent.
     tail: str = ""
+    # A channel posting each game in several languages: a word of the title gives the language,
+    # before YouTube's audio language (often "en", whatever is spoken). {"samenvatting": "nl"}
+    title_langs: dict = field(default_factory=dict)
 
 
 SOURCES = [
@@ -195,7 +198,8 @@ SOURCES = [
     Source("nbabrasil", "NBA Brasil", "UCsiCOcr5SZAWlJMfcw9P__w", "pt", "BR", ("nba",), True),
     # --- Belgium: the league's own channel, every game in French and Dutch, open everywhere ---
     # (it also posts the second division, Challenger Pro League: its clubs are not in TEAMS).
-    Source("proleague", "Pro League", "UCZYeLruZnUvYvO6QRTiy88Q", "multi", "BE", ("proleague",), True),
+    Source("proleague", "Pro League", "UCZYeLruZnUvYvO6QRTiy88Q", "multi", "BE", ("proleague",), True,
+           title_langs={"samenvatting": "nl", "doelpunten": "nl", "resume": "fr", "buts": "fr"}),
     # --- Greece: the rights are split club by club; about half the games, mostly in Greece -----
     # Magenta posts every sport in Greek (Greece only): its Super League only. ΣΠΟΡ FM TV
     # (Panathinaikos, Iraklis) also posts basketball with the same clubs' names.
