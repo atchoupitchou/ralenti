@@ -1098,7 +1098,7 @@
       return root;
     }
     tvOpenedAt = Date.now();
-    tvPrepare();
+    tvPrepare(ranked(m).filter(function (x) { return triable(x) && visibleHere(x); })[0]);
     var lg = leaguesByKey[m.league] || { name: m.league, color: "#888" };
     // Local: only what plays here, as on Android TV (the count too).
     var list = ranked(m).filter(visibleHere);
@@ -1160,19 +1160,30 @@
   /** The full-screen player lives outside the pages, made once and kept: re-creating YouTube's frame
    *  for each video took longer than a TV browser keeps a key press valid, so nothing started alone. */
   var tvHost = null;
-  function tvHostStage() {
+  function tvHostStage(cue) {
     if (!tvHost) {
       tvHost = el("div", { class: "tvp", id: "tvp-host" });
       var stage = el("div", { class: "stage tvp-stage", id: "stage" });
       tvHost.appendChild(stage);
       document.body.appendChild(tvHost);
-      startPlayer(stage, null);
+      startPlayer(stage, null, cue);
     }
     return tvHost.firstChild;
   }
+  /** The kept player never got ready (UX, Tizen 10: "Loading…" for good): a new one for this video. */
+  function tvRebuild(v) {
+    var stage = tvHostStage();
+    if (player.yt && player.yt.destroy) try { player.yt.destroy(); } catch (e) { /* gone */ }
+    player.yt = null; player.ready = false; player.pending = null;
+    player.rebuilt = (player.rebuilt || 0) + 1;
+    startPlayer(stage, v);
+    var m = findMatch(player.view); if (m) tvPlayerChrome(stage, m, v);
+    // Without a key press it will likely wait for one: say so now (gone as soon as it plays).
+    stage.classList.add("needs-ok");
+  }
   function tvAlive() { var f = document.getElementById("yt"); return !!(player.yt && player.ready && f && f.tagName === "IFRAME" && tvHost && tvHost.contains(f)); }
   /** Made while the versions page shows, so OK finds it ready. */
-  function tvPrepare() { if (TV) tvHostStage(); }
+  function tvPrepare(cue) { if (TV) tvHostStage(cue); }
   /** Plays v full screen; gesture: called from the key press itself. */
   function tvStart(m, v, gesture) {
     var stage = tvHostStage();
@@ -1192,10 +1203,15 @@
       if (gesture || tvSoundOk) p.unMute(); else p.mute();
       p.loadVideoById(v.id);
       startWatch(p, stage);
-    } else player.pending = v.id;  // played when the frame is ready
+    } else {
+      player.pending = v.id;  // played when the frame is ready
+      clearTimeout(player.readyTimer);
+      player.readyTimer = setTimeout(function () { if (!player.ready && player.current === v && !tvOff()) tvRebuild(v); }, 4000);
+    }
   }
   function tvStop() {
     if (!tvHost) return;
+    clearTimeout(player.readyTimer);
     tvHost.classList.remove("on");
     clearTvp();
     player.pending = null;
@@ -1286,8 +1302,9 @@
     var top = el("div", { class: "tvp-top" }), mid = el("div", { class: "tvp-mid" });
     stage.appendChild(top); stage.appendChild(mid); stage.appendChild(cover); stage.appendChild(ctl);
     tvp = { m: m, v: v, stage: stage, ctl: ctl, bar: bar, fill: fill, time: time, icon: icon, cover: cover, top: top, mid: mid,
-      pos: 0, dur: v.dur || 0, scrub: null, run: 0, lastSeek: 0, started: false, ended: false };
+      at: Date.now(), pos: 0, dur: v.dur || 0, scrub: null, run: 0, lastSeek: 0, started: false, ended: false };
     tvp.tick = setInterval(tvpUpdate, 500);
+    tvp.stall = setTimeout(function () { if (tvp && !tvp.started) stage.classList.add("needs-ok"); }, 8000);
     tvpShow();
   }
   function clearTvp() {
@@ -1307,6 +1324,12 @@
       // YouTube's own start screen showed through).
       if (!tvp.started && tvpPlaying() && tvp.pos > 0) { tvp.started = true; tvp.cover.remove(); }
       tvp.cover.classList.toggle("ok", tvp.stage.classList.contains("needs-ok"));
+    }
+    // Test builds: what the player says, on the cover, for the reports from the TVs.
+    if (window.RALENTI_TEST && tvp.cover.parentNode) {
+      var dg = tvp.cover.querySelector(".dg") || tvp.cover.appendChild(el("i", { class: "dg" }));
+      dg.textContent = "api " + (window.YT && window.YT.Player ? "✓" : "✗") + " · ready " + (player.ready ? "✓" : "✗") + " · state " + (p && p.getPlayerState ? p.getPlayerState() : "–")
+        + " · muted " + (p && p.isMuted ? (p.isMuted() ? "✓" : "✗") : "–") + " · rebuilt " + (player.rebuilt || 0) + " · " + Math.round((Date.now() - tvp.at) / 1000) + " s";
     }
     var at = tvp.scrub != null ? tvp.scrub : tvp.pos;
     tvp.fill.style.width = (tvp.dur > 0 ? Math.max(0, Math.min(1, at / tvp.dur)) * 100 : 0) + "%";
@@ -1553,7 +1576,7 @@
         : el("div", { class: "play", html: ICON.play })));
   }
 
-  function startPlayer(stage, v) {
+  function startPlayer(stage, v, cue) {
     stage.textContent = ""; stage.classList.remove("needs-ok");
     var holder = el("div", { id: "yt" });
     stage.appendChild(holder);
@@ -1563,7 +1586,7 @@
     loadYouTubeApi().then(function (YT) {
       if ((v && player.view !== forView) || !document.getElementById("yt")) return;
       player.yt = new YT.Player("yt", {
-        videoId: v ? v.id : undefined,
+        videoId: v ? v.id : cue ? cue.id : undefined,
         playerVars: { autoplay: v ? 1 : 0, playsinline: 1, rel: 0, iv_load_policy: 3, cc_load_policy: 0, mute: TV && view.name === "play" && !tvSoundOk ? 1 : 0,
           controls: TV ? 0 : 1, fs: TV ? 0 : 1, disablekb: TV ? 1 : 0, hl: UI, origin: location.origin },
         events: {
@@ -1571,6 +1594,7 @@
             player.ready = true;
             if (!v) {
               // The kept TV player: a video was chosen before it was ready.
+              clearTimeout(player.readyTimer);
               if (player.pending) { var id = player.pending; player.pending = null; if (!tvSoundOk) e.target.mute(); e.target.loadVideoById(id); startWatch(e.target, stage); }
               return;
             }
@@ -1671,7 +1695,9 @@
     }, 1200);
   }
   function togglePlay() {
-    var p = player.yt; if (!p || !p.getPlayerState) return;
+    var p = player.yt;
+    if (TV && tvHost && view.name === "play" && player.current && !(p && player.ready && p.getPlayerState)) { tvRebuild(player.current); return; }
+    if (!p || !p.getPlayerState) return;
     // Muted by the browser's rule: this OK is the gesture that brings the sound.
     if (player.needsSound && p.unMute) {
       player.needsSound = false; p.unMute(); player.stageEl && player.stageEl.classList.remove("muted");

@@ -840,7 +840,8 @@ html.tv .tvsrc-row.focusable:focus { background: var(--panel2); box-shadow: 0 0 
 .tvp .stage > .tvp-top { bottom: auto; height: calc(110 * var(--dp)); }
 .tvp .stage > .tvp-mid { inset: auto; left: 50%; top: 50%; width: calc(130 * var(--dp)); height: calc(130 * var(--dp)); }
 #tvp-host { z-index: 50; }
-#tvp-host:not(.on) { visibility: hidden; }
+/* Waiting on screen but transparent: a hidden frame may never get ready (Tizen 10). */
+#tvp-host:not(.on) { opacity: 0; pointer-events: none; }
 .tvp-ph { position: fixed; inset: 0; background: #000; }
 /* YouTube's own title, "More videos", logo and share sit in bands above and below the picture: the frame
    is taller than the screen, the video stays 16:9 full width, the bands fall outside. */
@@ -855,3 +856,4 @@ html.tv .tvp .stage > iframe { top: -14%; height: 128%; }
 .tvp-mid.ff::before, .tvp-mid.rw::before { content: "\25B6\25B6"; position: absolute; inset: 0; display: grid; place-items: center; color: #fff;
   font-size: calc(34 * var(--dp)); letter-spacing: calc(-6 * var(--dp)); }
 .tvp-mid.rw::before { content: "\25C0\25C0"; }
+.tvp-cover .dg { position: absolute; left: 0; right: 0; bottom: calc(150 * var(--dp)); text-align: center; font-style: normal; color: var(--muted); font-size: calc(12 * var(--dp)); }
