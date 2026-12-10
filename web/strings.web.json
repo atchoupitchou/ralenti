@@ -49,7 +49,8 @@
     "web_install_tv": "Install on your TV",
     "web_blocked_short": "blocked here",
     "web_reset_h": "Clears every choice (leagues, clubs, length, language, country) and goes back to the first-run questions.",
-    "web_news_none": "What's new couldn't be loaded. Try again later."
+    "web_news_none": "What's new couldn't be loaded. Try again later.",
+    "web_player_keys": "OK pause · ◀ ▶ back, forward · Back exit"
   },
   "fr": {
     "web_country": "Pays",
@@ -101,7 +102,8 @@
     "web_install_tv": "Installer sur ta télé",
     "web_blocked_short": "bloqué ici",
     "web_reset_h": "Efface tous tes choix (ligues, clubs, durée, langue, pays) et repose les questions du premier lancement.",
-    "web_news_none": "Les nouveautés n'ont pas pu être chargées. Réessaie plus tard."
+    "web_news_none": "Les nouveautés n'ont pas pu être chargées. Réessaie plus tard.",
+    "web_player_keys": "OK pause · ◀ ▶ reculer, avancer · Retour quitter"
   },
   "de": {
     "web_country": "Land",
@@ -153,7 +155,8 @@
     "web_install_tv": "Auf dem Fernseher installieren",
     "web_blocked_short": "hier gesperrt",
     "web_reset_h": "Löscht alle Einstellungen (Ligen, Vereine, Länge, Sprache, Land) und stellt die Fragen vom ersten Start erneut.",
-    "web_news_none": "Die Neuigkeiten konnten nicht geladen werden. Versuch es später noch einmal."
+    "web_news_none": "Die Neuigkeiten konnten nicht geladen werden. Versuch es später noch einmal.",
+    "web_player_keys": "OK Pause · ◀ ▶ zurück, vor · Zurück beenden"
   },
   "es": {
     "web_country": "País",
@@ -205,7 +208,8 @@
     "web_install_tv": "Instalar en tu tele",
     "web_blocked_short": "bloqueado aquí",
     "web_reset_h": "Borra todas tus elecciones (ligas, clubes, duración, idioma, país) y vuelve a las preguntas del primer inicio.",
-    "web_news_none": "No se han podido cargar las novedades. Inténtalo más tarde."
+    "web_news_none": "No se han podido cargar las novedades. Inténtalo más tarde.",
+    "web_player_keys": "OK pausa · ◀ ▶ retroceder, avanzar · Atrás salir"
   },
   "it": {
     "web_country": "Paese",
@@ -257,7 +261,8 @@
     "web_install_tv": "Installa sulla TV",
     "web_blocked_short": "bloccato qui",
     "web_reset_h": "Cancella tutte le scelte (campionati, squadre, durata, lingua, paese) e ripropone le domande del primo avvio.",
-    "web_news_none": "Non è stato possibile caricare le novità. Riprova più tardi."
+    "web_news_none": "Non è stato possibile caricare le novità. Riprova più tardi.",
+    "web_player_keys": "OK pausa · ◀ ▶ indietro, avanti · Indietro esci"
   },
   "pt": {
     "web_country": "País",
@@ -309,7 +314,8 @@
     "web_install_tv": "Instalar na tua TV",
     "web_blocked_short": "bloqueado aqui",
     "web_reset_h": "Apaga todas as escolhas (ligas, clubes, duração, idioma, país) e volta às perguntas do primeiro arranque.",
-    "web_news_none": "Não foi possível carregar as novidades. Tenta mais tarde."
+    "web_news_none": "Não foi possível carregar as novidades. Tenta mais tarde.",
+    "web_player_keys": "OK pausa · ◀ ▶ recuar, avançar · Voltar sair"
   },
   "th": {
     "web_country": "ประเทศ",
@@ -361,7 +367,8 @@
     "web_install_tv": "ติดตั้งบนทีวี",
     "web_blocked_short": "ถูกบล็อกที่นี่",
     "web_reset_h": "ล้างตัวเลือกทั้งหมด (ลีก สโมสร ความยาว ภาษา ประเทศ) แล้วกลับไปที่คำถามตอนเปิดครั้งแรก",
-    "web_news_none": "โหลดสิ่งใหม่ไม่ได้ ลองใหม่อีกครั้งภายหลัง"
+    "web_news_none": "โหลดสิ่งใหม่ไม่ได้ ลองใหม่อีกครั้งภายหลัง",
+    "web_player_keys": "OK หยุดชั่วคราว · ◀ ▶ ย้อน, ข้าม · ย้อนกลับ ออก"
   },
   "vi": {
     "web_country": "Quốc gia",
@@ -413,7 +420,8 @@
     "web_install_tv": "Cài trên TV",
     "web_blocked_short": "bị chặn ở đây",
     "web_reset_h": "Xóa mọi lựa chọn (giải đấu, câu lạc bộ, thời lượng, ngôn ngữ, quốc gia) và quay lại các câu hỏi lần đầu mở ứng dụng.",
-    "web_news_none": "Không tải được phần có gì mới. Hãy thử lại sau."
+    "web_news_none": "Không tải được phần có gì mới. Hãy thử lại sau.",
+    "web_player_keys": "OK tạm dừng · ◀ ▶ lùi, tới · Quay lại thoát"
   },
   "pt-BR": {
     "web_country": "País",
@@ -465,7 +473,8 @@
     "web_install_tv": "Instalar na sua TV",
     "web_blocked_short": "bloqueado aqui",
     "web_reset_h": "Apaga todas as escolhas (ligas, times, duração, idioma, país) e volta às perguntas da primeira abertura.",
-    "web_news_none": "Não foi possível carregar as novidades. Tente de novo mais tarde."
+    "web_news_none": "Não foi possível carregar as novidades. Tente de novo mais tarde.",
+    "web_player_keys": "OK pausa · ◀ ▶ voltar, avançar · Voltar sair"
   },
   "nl": {
     "web_country": "Land",
@@ -517,7 +526,8 @@
     "web_install_tv": "Installeren op je tv",
     "web_blocked_short": "hier geblokkeerd",
     "web_reset_h": "Wist al je keuzes (competities, clubs, lengte, taal, land) en stelt de vragen van de eerste start opnieuw.",
-    "web_news_none": "Het nieuws kon niet worden geladen. Probeer het later opnieuw."
+    "web_news_none": "Het nieuws kon niet worden geladen. Probeer het later opnieuw.",
+    "web_player_keys": "OK pauze · ◀ ▶ terug, vooruit · Terug stoppen"
   },
   "tr": {
     "web_country": "Ülke",
@@ -569,7 +579,8 @@
     "web_install_tv": "Televizyonuna kur",
     "web_blocked_short": "burada engelli",
     "web_reset_h": "Tüm seçimlerini (ligler, kulüpler, süre, dil, ülke) siler ve ilk açılıştaki sorulara geri döner.",
-    "web_news_none": "Yenilikler yüklenemedi. Daha sonra yeniden dene."
+    "web_news_none": "Yenilikler yüklenemedi. Daha sonra yeniden dene.",
+    "web_player_keys": "OK duraklat · ◀ ▶ geri, ileri · Geri çık"
   },
   "el": {
     "web_country": "Χώρα",
@@ -621,7 +632,8 @@
     "web_install_tv": "Εγκατάσταση στην τηλεόραση",
     "web_blocked_short": "μπλοκαρισμένο εδώ",
     "web_reset_h": "Διαγράφει όλες τις επιλογές σου (πρωταθλήματα, ομάδες, διάρκεια, γλώσσα, χώρα) και ξανακάνει τις ερωτήσεις της πρώτης εκκίνησης.",
-    "web_news_none": "Δεν ήταν δυνατή η φόρτωση των νέων. Δοκίμασε ξανά αργότερα."
+    "web_news_none": "Δεν ήταν δυνατή η φόρτωση των νέων. Δοκίμασε ξανά αργότερα.",
+    "web_player_keys": "OK παύση · ◀ ▶ πίσω, μπροστά · Πίσω έξοδος"
   },
   "ja": {
     "web_country": "国",
@@ -673,6 +685,7 @@
     "web_install_tv": "テレビにインストール",
     "web_blocked_short": "ここでは見られません",
     "web_reset_h": "すべての選択（リーグ、クラブ、長さ、言語、国）を消して、最初の起動時の質問に戻ります。",
-    "web_news_none": "新着情報を読み込めませんでした。しばらくしてからもう一度お試しください。"
+    "web_news_none": "新着情報を読み込めませんでした。しばらくしてからもう一度お試しください。",
+    "web_player_keys": "OK 一時停止 · ◀ ▶ 戻す・進める · 戻る 終了"
   }
 }

@@ -789,8 +789,38 @@ html.tv .tvsrc-row.focusable:focus { background: var(--panel2); box-shadow: 0 0 
 .tvsrc .langs .chip { flex: none; }
 
 /* TV full screen: paused, a pause sign in the middle; muted by the browser, a speaker to say OK gives the sound (UX). */
-.tvp .stage.paused .shield, .tvp .stage.muted .shield { display: flex; align-items: center; justify-content: center; }
-.tvp .stage.paused .shield::before { content: "\275A\275A"; font-size: calc(40 * var(--dp)); letter-spacing: calc(4 * var(--dp)); color: #fff;
-  width: calc(96 * var(--dp)); height: calc(96 * var(--dp)); border-radius: 50%; background: rgba(0,0,0,.55); display: grid; place-items: center; }
-.tvp .stage.muted:not(.paused) .shield::before { content: "\1F507  OK"; position: absolute; left: calc(32 * var(--dp)); bottom: calc(32 * var(--dp));
+.tvp .stage.muted .shield { display: flex; align-items: center; justify-content: center; }
+.tvp .stage.muted .shield::before { content: "\1F507  OK"; position: absolute; left: calc(48 * var(--dp)); top: calc(32 * var(--dp));
   font-size: calc(18 * var(--dp)); color: #fff; background: rgba(0,0,0,.6); border-radius: 999px; padding: calc(6 * var(--dp)) calc(14 * var(--dp)); }
+
+/* TV player (PlayerScreen.kt): Ralenti's bar, the cover until the first frame, what's next. */
+.tvp-cover, .tvp-next { position: absolute; inset: 0; z-index: 3; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(14 * var(--dp)); }
+.tvp-cover img { height: calc(34 * var(--dp)); }
+.tvp-cover b, .tvp-next b { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; text-transform: uppercase; font-size: calc(26 * var(--dp)); color: #fff; }
+.tvp-cover span { color: var(--muted); font-size: calc(14 * var(--dp)); }
+.tvp-next b { font-size: calc(40 * var(--dp)); }
+.tvp-next .k { color: var(--accent); font-size: calc(15 * var(--dp)); letter-spacing: .15em; text-transform: uppercase; }
+.tvp-next .m { color: var(--muted); font-size: calc(16 * var(--dp)); }
+.tvp-next .in { color: #fff; font-size: calc(16 * var(--dp)); }
+.tvp-next .bar { width: calc(320 * var(--dp)); height: calc(5 * var(--dp)); border-radius: 3px; background: rgba(255,255,255,.2); margin-top: calc(18 * var(--dp)); overflow: hidden; }
+.tvp-next .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 1s linear; }
+.tvp-ctl { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: linear-gradient(transparent, rgba(0,0,0,.85)); padding: calc(60 * var(--dp)) calc(48 * var(--dp)) calc(64 * var(--dp));
+  display: flex; flex-direction: column; gap: calc(10 * var(--dp)); }
+.tvp-ctl.show { opacity: 1; }
+.tvp-ctl .row { display: flex; align-items: center; gap: calc(12 * var(--dp)); }
+.tvp-ctl .ti { flex: 1; min-width: 0; font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; text-transform: uppercase; font-size: calc(24 * var(--dp));
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tvp-ctl .src, .tvp-ctl .keys { color: var(--muted); font-size: calc(15 * var(--dp)); }
+.tvp-ctl .keys { font-size: calc(14 * var(--dp)); }
+.tvp-ctl .time { flex: 1; font-size: calc(14 * var(--dp)); }
+.tvp-ctl.seeking .time { font-size: calc(20 * var(--dp)); color: var(--accent); font-weight: 600; }
+.tvp-ctl .bar { height: calc(5 * var(--dp)); border-radius: 4px; background: rgba(255,255,255,.25); overflow: hidden; }
+.tvp-ctl.seeking .bar { height: calc(9 * var(--dp)); }
+.tvp-ctl .bar i { display: block; height: 100%; width: 0; background: var(--accent); }
+.tvp-ctl .pp { width: calc(30 * var(--dp)); height: calc(30 * var(--dp)); flex: none; position: relative; }
+.tvp-ctl .pp::before { content: ""; position: absolute; left: calc(9 * var(--dp)); top: calc(6 * var(--dp)); border-style: solid; border-color: transparent transparent transparent #fff;
+  border-width: calc(9 * var(--dp)) 0 calc(9 * var(--dp)) calc(15 * var(--dp)); }
+.tvp-ctl .pp.on::before { left: calc(8 * var(--dp)); top: calc(7 * var(--dp)); width: calc(5 * var(--dp)); height: calc(16 * var(--dp)); border: 0; background: #fff;
+  box-shadow: calc(9 * var(--dp)) 0 0 #fff; }
+.tvp .stage > .tvp-ctl { top: auto; height: auto; }
