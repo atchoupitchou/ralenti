@@ -2,6 +2,7 @@
 /a-propos/, and the same under each language's folder).
 
     python3 docs/site/legal.py OUT_DIR        # writes the drafts under OUT_DIR, to read them
+    python3 docs/site/legal.py --publish [--anonymous]   # --anonymous: the notice without the name
     python3 docs/site/legal.py --publish      # writes them into docs/install (only once the
                                               # [brackets] are filled: it refuses otherwise)
 
@@ -23,6 +24,8 @@ N_LANGS = len(list((ROOT / "tv/app/src/main/res").glob("values*/strings.xml")))
 # A private person, no address published (LCEN art. 6-III-2). Once affiliate links earn money,
 # the publisher becomes professional and this needs a full identity.
 EDITOR = "Antoine Nguyen"
+# --anonymous: the same notice without the name (allowed while the publishing is not professional).
+ANONYMOUS = "--anonymous" in sys.argv
 MAIL = '<a href="mailto:contact@ralenti.app">contact@ralenti.app</a>'
 
 # The day the texts last changed: the privacy page shows it. Move it when a text changes.
@@ -39,8 +42,7 @@ def pages(lang):
     colon = "\u00a0: " if lang == "fr" else ("：" if lang == "ja" else ": ")
     legal = f"""<h1>{t['legal_title']}</h1>
 <h2>{t['editor_h']}</h2>
-<p>{fill(t['editor'])}<br>
-{fill(t['director'])}</p>
+<p>{fill(t['editor_anon'] if ANONYMOUS else t['editor'])}{'' if ANONYMOUS else '<br>' + chr(10) + fill(t['director'])}</p>
 <h2>{t['host_h']}</h2>
 <ul>
 <li><b>{t['host_site']}</b>{colon}GitHub Pages, {gh}.</li>
@@ -92,6 +94,7 @@ def render(lang, slug, draft):
 
 
 def main(argv):
+    argv = [a for a in argv if a != "--anonymous"]
     publish = argv[:1] == ["--publish"]
     if publish:
         left = sorted({f"{lang}:{s}" for lang in vpn.LANGS for s, (_, _, b) in pages(lang).items() if BRACKETS.search(b)})
