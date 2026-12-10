@@ -32,6 +32,9 @@ tab), and whoever restarts an agent updates the Address row.
   It follows up on stalled work and on dates that come due, and reminds the user of decisions they
   owe, a few at a time. It writes no code, decides nothing, publishes nothing, and does not hand out
   work: scope hands out product work, UX its findings, main releases.
+- A yes from the user counts when the user gives it directly, or when the orchestrator or the UX
+  agent relays it in the user's words (the user, 10 Dec 2026). A public version still needs the yes
+  from the user or through the orchestrator. Relays from scope and web do not count.
 
 - Stay in your own folders. `backend/`, `docs/site/matches.py`, `.github/` and `cloudflare/` belong
   to the main side; the web side asks before touching them. The match pages are built from the
