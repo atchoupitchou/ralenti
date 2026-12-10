@@ -16,7 +16,6 @@ Dernière mise à jour : 11 décembre 2026, par l'orchestrateur (t1z).
 ## En attente de l'utilisateur
 | Sujet | Ce qu'il faut | Depuis | Détail |
 |---|---|---|---|
-| Fiches d'info des pages /match/ avec leurs données structurées (android, 71726fd, en local) | accord pour les publier ; relues par périmètre : conformes, avis favorable | 11 déc. | `perimetre/propositions/2026-12-10-fiches-match.md` |
 | Être recommandé par les assistants : mentions ailleurs | les publier (AlternativeTo, Product Hunt, AFTVnews ; textes par périmètre) quand tu le voudras | 10 déc. | `perimetre/propositions/2026-12-10-visibilite-ia.md` |
 | Étude juridique (forme de l'entreprise, domiciliation) | la faire maintenant, ou après la réponse de Proton | 10 déc. | — |
 | Store Samsung | forme de l'entreprise, compte Seller Office, sauvegarde du certificat d'auteur, écran VPN dans la version store | 9 déc. | `perimetre/propositions/2026-12-09-store-samsung.md` |
@@ -27,6 +26,7 @@ Dernière mise à jour : 11 décembre 2026, par l'orchestrateur (t1z).
 ## En cours
 | Sujet | Qui | État |
 |---|---|---|
+| Fiches d'info des pages /match/ avec données structurées et titres (71726fd, avis favorable de périmètre, accord de l'utilisateur le 11 déc.) | android | publication demandée le 11 déc. |
 | Être recommandé par les assistants : IndexNow dans le workflow du flux (accord de l'utilisateur le 11 déc.) | android | commencé le 11 déc. |
 | Déclencheur du flux : passages de 02:30 et 02:45 UTC sautés le 11 déc., flux lancé à la main | android | sous surveillance |
 | Nouvelle appli /tv/ copiée d'Android TV, pour la 0.16 : réglages, versions et lecture TV, écran Meilleures chaînes (l'accueil est fait) | web, puis ux et android | repris le 11 déc. ; /web/ est déjà en ligne |
