@@ -2,7 +2,7 @@
 
 - **Proposée le :** 2026-12-10, par l'utilisateur (transmise par l'orchestrateur)
 - **Type :** acquisition
-- **Statut :** proposée
+- **Statut :** acceptée (pages /match/ en cours chez android)
 
 ## L'idée
 Pour chaque match, une fiche d'informations **générée automatiquement**, sans rédaction à la main :
@@ -79,4 +79,8 @@ payante tant que l'audience ne le justifie pas : à revoir après un mois de Sea
 applis ensuite, en respectant le mode sans spoiler.
 
 ## Décision
-En attente de l'utilisateur.
+2026-12-10 : « oui, je suis la recommandation » (transmis par l'orchestrateur).
+- Version gratuite sur les pages `/match/`, faite par android, menée avec les données
+  structurées et les titres de la proposition « visibilité dans les assistants ».
+- Pas d'offre payante : à revoir après un mois de Search Console, vers le 10 janvier 2027.
+- Les applis ensuite, en respectant le mode sans spoiler.

@@ -57,3 +57,7 @@ recueillir son accord pour le reste et attribuer Google Search Console.
 inscrit, et il a été importé dans Bing Webmaster Tools. Les 3 plans du site sont déclarés dans les
 deux outils. Restent IndexNow, les données structurées, les pages par compétition, l'accueil et
 `llms.txt`, en attente de son accord.
+
+2026-12-10 : les données structurées des pages de match (`SportsEvent`, `VideoObject`) et les
+titres sont lancés avec les fiches de match (`2026-12-10-fiches-match.md`). IndexNow, l'accueil,
+`llms.txt` et les pages par compétition restent en attente de l'accord de l'utilisateur.
