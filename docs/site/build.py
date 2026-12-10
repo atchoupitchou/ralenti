@@ -2471,6 +2471,15 @@ def build() -> list[Path]:
     # The site's 404 (GitHub Pages serves it for any missing address). Links shared from the app before
     # 0.15, ralenti.app/tv/m/<id>, went to /m/<id> (the share Worker) once that answered: sent on here.
     (OUT / "404.html").write_text(NOT_FOUND_PAGE, encoding="utf-8")
+    # Addresses people type that were 404s (scope, from Cloudflare): /en/tv, /en/web/ (a language before the app)
+    # and /mentions. GitHub Pages has no redirects: a page that sends on at once, keeping the #/… part.
+    moved = {path(l) + app: app + "/" for l in LANGS if path(l) for app in ("tv", "web")}
+    moved["mentions"] = "mentions-legales/"
+    for src, dst in moved.items():
+        page = OUT / src / "index.html"
+        page.parent.mkdir(parents=True, exist_ok=True)
+        page.write_text(MOVED_PAGE.replace("$to", "/" + dst), encoding="utf-8")
+        written.append(page)
     # For AI assistants: what Ralenti is, in plain text (llmstxt.org).
     (OUT / "llms.txt").write_text(llms_txt(), encoding="utf-8")
     written.append(OUT / "llms.txt")
@@ -2538,6 +2547,21 @@ or ask Claude to follow <a href="claude.md"><code>ralenti.app/samsung/claude.md<
 </html>
 """
 
+
+# An address that moved: sent on at once, with its ?… and #/… (the web apps' screens), kept out of search engines.
+MOVED_PAGE = """<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://ralenti.app$to">
+<meta http-equiv="refresh" content="0; url=$to">
+<script>location.replace("$to" + location.search + location.hash);</script>
+<title>Ralenti</title>
+</head>
+<body><p><a href="$to">ralenti.app$to</a></p></body>
+</html>
+"""
 
 NOT_FOUND_PAGE = """<!DOCTYPE html>
 <html lang="fr">
