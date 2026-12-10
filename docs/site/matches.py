@@ -43,7 +43,10 @@ def set_lang(lang: str) -> None:
 def T(key: str, **kw) -> str:
     """A text of the page's language (not French), filled with kw."""
     v = TEXTS[L][key]
-    return v.format(**kw) if kw else v
+    v = v.format(**kw) if kw else v
+    for a, b in TEXTS[L].get("contract", []):  # "de el Brasileirão" -> "del Brasileirão"
+        v = v.replace(a, b)
+    return v
 
 
 def plural(key: str, n: int, **kw) -> str:
@@ -188,16 +191,18 @@ def region_attr(v: dict) -> str:
 COUNTRY_NAMES = json.loads((Path(__file__).resolve().parent / "country_names.json").read_text(encoding="utf-8"))
 
 
-def places(codes: list[str]) -> list[str]:
-    """The countries' names, a country with its territories said once ("the US and its territories")."""
+def places(codes: list[str]) -> list[list[str]]:
+    """The countries' names, in units: a country with its territories is one unit ("the US and its
+    territories"; or ["the UK", "Ireland", "the Channel Islands"], said in the list), the others one each."""
     cs, out = list(dict.fromkeys(codes)), []
     for need, extra, label in TEXTS[L].get("country_groups", []):
         if set(need) <= set(cs) and set(extra) & set(cs):
-            out.append(label)
+            out.append(list(label) if isinstance(label, (list, tuple)) else [label])
             cs = [c for c in cs if c not in need and c not in extra]
     names = COUNTRY_NAMES.get(L, COUNTRY_NAMES["en"])
     fix = TEXTS[L].get("country_fix", {})
-    return out + sorted((fix.get(c) or names.get(c, c) for c in cs), key=lambda n: norm_name(n.removeprefix("the ")))
+    return out + [[n] for n in sorted((fix.get(c) or names.get(c, c) for c in cs),
+                                      key=lambda n: norm_name(n.removeprefix("the ")))]
 
 
 def where_parts(v: dict) -> tuple[str, str]:
@@ -206,14 +211,14 @@ def where_parts(v: dict) -> tuple[str, str]:
     if everywhere(v):
         return T("everywhere"), ""
     key = "all_but" if r.get("blocked") else "plays_in"
-    ps = places(r.get("blocked") or r["allowed"])
+    units = places(r.get("blocked") or r["allowed"])
+    ps = [n for u in units for n in u]
     whole = join(ps)
-    if len(ps) > 1 and any(T("and") in x for x in ps[:-1]):  # "the UK, Ireland and the Channel Islands, and Gibraltar"
-        whole = ", ".join(ps[:-1]) + TEXTS[L].get("and_again", T("and")) + ps[-1]
-    if len(ps) <= 3:
+    if len(units) <= 3:
         return T(key, places=whole), ""
-    if len(ps) <= 6:
-        return T(key, places=T("more", list=", ".join(ps[:3]), n=len(ps) - 3)), whole
+    if len(units) <= 6:
+        shown = [n for u in units[:3] for n in u]
+        return T(key, places=T("more", list=", ".join(shown), n=len(ps) - len(shown))), whole
     return T(key + "_n", n=len(ps)), whole
 
 
@@ -1379,7 +1384,7 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
     if len(rounds) >= 1:
         parts.append("</div>")
     matches = "Matchs" if fr else T("matches")
-    h1 = f"Résumés {e(de(the))}" if fr else e(T("league_h1", name=lname))
+    h1 = f"Résumés {e(de(the))}" if fr else e(T("league_h1", name=lname, the=the))
     cta, disc = (("Tous ces résumés sur ta télé, dans l’ordre de tes ligues.", "Découvrir Ralenti") if fr else
                  (T("cta_list"), T("discover")))
     body = f"""<style>{LEAGUE_CSS}</style>
@@ -1395,7 +1400,7 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
         {"@type": "ListItem", "position": 2, "name": matches, "item": f"{SITE}{P()}/match/"},
         {"@type": "ListItem", "position": 3, "name": lname, "item": url}]}]
     if not fr:
-        return page(T("league_title", name=lname), T("league_desc", name=lname), url, body, ld)
+        return page(T("league_title", name=lname, the=the), T("league_desc", name=lname, the=the), url, body, ld)
     return page(f"Résumés {de(the)} : toutes les vidéos de chaque match · Ralenti",
                 f"Les résumés de chaque match {de(the)}, journée par journée, avec toutes leurs versions et celles "
                 f"qui passent en France.", url, body, ld)
