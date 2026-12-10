@@ -9,6 +9,8 @@ vient d'être fait, tous agents confondus.
 - Le détail reste dans les propositions (`perimetre/propositions/`), les études et les commits.
   Ici, une ligne par sujet et un lien.
 
+Jalons d'audience (100 à 10 millions d'utilisateurs par jour, avec des probabilités) : `orchestre/JALONS.md`.
+
 Dernière mise à jour : 11 décembre 2026, par l'orchestrateur (t1z).
 
 ## En attente de l'utilisateur
