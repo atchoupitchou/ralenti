@@ -61,3 +61,8 @@ deux outils. Restent IndexNow, les données structurées, les pages par compéti
 2026-12-10 : les données structurées des pages de match (`SportsEvent`, `VideoObject`) et les
 titres sont lancés avec les fiches de match (`2026-12-10-fiches-match.md`). IndexNow, l'accueil,
 `llms.txt` et les pages par compétition restent en attente de l'accord de l'utilisateur.
+
+2026-12-10 : « oui pour IndexNow, llms.txt et l'accueil ». IndexNow est confié à android (workflow
+du flux). L'accueil (`WebApplication`) et `llms.txt` sont confiés à web ; le texte de `llms.txt`
+est dans `perimetre/textes/llms.txt`. Les pages par compétition existent déjà
+(`/match/<ligue>/`, par exemple « Résumés de la Liga Portugal ») : rien à ajouter pour l'instant.
