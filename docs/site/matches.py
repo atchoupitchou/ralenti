@@ -545,6 +545,17 @@ def crumbs_nav(items: list[tuple[str, str | None]]) -> str:
     return f'<nav class="crumbs" aria-label="{"Fil d’Ariane" if L == "fr" else T("crumbs")}"><ol>{"".join(li)}</ol></nav>'
 
 
+SHARED: dict[str, str] = {}  # the shared files' paths under the site → their content
+
+
+def shared(text: str, ext: str) -> str:
+    """The path of a shared file holding text, named after its content so that a cache never serves an old one."""
+    import hashlib
+    path = f"/match/s/{hashlib.sha256(text.encode()).hexdigest()[:12]}.{ext}"
+    SHARED[path] = text
+    return path
+
+
 def page(title: str, description: str, canonical: str, body: str, ld: list[dict],
          image: tuple[str, int, int] | None = None) -> str:
     """[image]: (url, width, height) for link previews; the site's picture without one."""
@@ -571,9 +582,18 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
         foot = T("footer", home=home())
     ld_json = "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
                       + "</script>\n" for x in ld)
+    # The stylesheet and scripts in shared files (one per language and kind of page, named after their
+    # content): a page weighs a third of what it did and the browser keeps them from page to page.
+    body_css = "".join(re.findall(r"<style>(.*?)</style>", body, re.S))
+    body = re.sub(r"<style>.*?</style>\n?", "", body, flags=re.S)
     css = STYLE + FACTS_CSS + ("" if L == "fr" else TEXTS[L].get("css", ""))
     if rtl():  # the page's mirror under html[dir=rtl] (web/rtl_css.py); the bar brings its own
         css += sitebar._mirror(css)
+    css += bar_css + body_css  # in the order they had in the page
+    if rtl() and body_css:
+        css += sitebar._mirror(body_css)
+    css_url = shared(css, "css")
+    js_url = shared(PLAYER_JS + ("" if L == "fr" else GEO_JS), "js")
     out = f"""<!DOCTYPE html>
 <html lang="{"fr" if L == "fr" else TEXTS[L]["html_lang"]}"{' dir="rtl"' if rtl() else ""}>
 <head>
@@ -590,7 +610,7 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ralenti">
 <meta property="og:locale" content="{"fr_FR" if L == "fr" else TEXTS[L]["og_locale"]}">
-{og_image}{ld_json}<style>{css}{bar_css}</style>
+{og_image}{ld_json}<link rel="stylesheet" href="{css_url}">
 </head>
 <body>
 {bar_html}
@@ -598,7 +618,7 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
 {body}
 <footer>{foot}</footer>
 </div>
-<script>{PLAYER_JS}{"" if L == "fr" else GEO_JS}</script>
+<script src="{js_url}" defer></script>
 </body>
 </html>
 """
@@ -1770,6 +1790,10 @@ def build(data: Path, out: Path, preview: bool, min_channels: int = 1) -> int:
         set_lang(lang)
         written += build_lang(data, out, preview, min_channels)
     set_lang("fr")
+    for path, text in SHARED.items():
+        f = out / path.lstrip("/")
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(text, encoding="utf-8")
     (out / "match").mkdir(parents=True, exist_ok=True)
     (out / "match" / "thumbs.json").write_text(json.dumps(_THUMB_CACHE, separators=(",", ":")), encoding="utf-8")
     return written
