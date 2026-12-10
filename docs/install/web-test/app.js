@@ -71,6 +71,8 @@
     var args = arguments;
     return String(s).replace(/\{(\d)\}/g, function (_, n) { return args[+n]; });
   }
+  /** « en France », « aux États-Unis »: the country's "in" form in the app's language, or null. */
+  function inPlace(cc) { return (TXT._in || {})[cc || prefs.country || ""] || null; }
   /** « Indisponible en France » / « Indisponible · 🇨🇮 CI » (country_in.json, a form per language). */
   function notInHere(cc) {
     cc = cc || prefs.country || "";
@@ -298,7 +300,7 @@
     if (typeof v.views !== "number") return null;
     // As YouTube writes them (UX): « 120.000 » in Italian until a million; « 1,2 M » in European Portuguese.
     var n = v.views, txt, loc = UI === "pt" ? "pt-PT" : UI, from = UI === "it" ? 1e6 : 10000;
-    try { txt = new Intl.NumberFormat(loc, n >= from ? { notation: "compact", maximumFractionDigits: 1 } : {}).format(n); }
+    try { txt = new Intl.NumberFormat(loc, n >= from ? { notation: "compact", maximumFractionDigits: n >= 1e6 ? 1 : 0 } : {}).format(n); }
     catch (e) { txt = String(n); }
     // Millions take "de" in some languages: « 1,2 M de vues », but « 15,6 k vues ».
     if (n >= 1e6) return t("views_millions", txt);
@@ -1090,7 +1092,7 @@
       el("a", { href: "../" }, "Ralenti"), " · " + t("web_tagline") + " · " + t("web_free_line") + " · ",
       el("a", { href: "../#installer" }, t("web_install_tv"))));
     if (first) startPlayer(stage, first);
-    else if (availableIn(player.current, prefs.country) === false) showPoster(stage, player.current, t("web_blocked_here", countryName(prefs.country)), false, true);
+    else if (availableIn(player.current, prefs.country) === false) showPoster(stage, player.current, notInHere(), false, true);
     else { var yo = youtubeOnly(player.current); showPoster(stage, player.current, yo ? t("web_only_yt", source(player.current.src).name) : t("web_none_here"), yo); }
     renderGameSide();
     return root;
@@ -1506,10 +1508,10 @@
       el("h1", null, el("span", null, m.home), m.score ? el("b", { class: "score" }, m.score.home + " – " + m.score.away) : el("span", { class: "vs" }, "–"), el("span", null, m.away)),
       el("div", { class: "sub" }, el("time", null, longWhen(m)),
         " · " + (m.videos.length > 1 ? t("versions_n", m.videos.length) : t("web_one_version"))
-        + (prefs.country && m.videos.length > 1 && seen && seen < m.videos.length
-          ? ", " + (seen === 1 ? t("web_visible_one", countryName(prefs.country)) : t("web_visible_n", seen, countryName(prefs.country))) : "")),
+        + (inPlace() && m.videos.length > 1 && seen && seen < m.videos.length
+          ? ", " + (seen === 1 ? t("web_visible_one", inPlace()) : t("web_visible_n", seen, inPlace())) : "")),
       noneHere && (hasVpnOffers() || vpnState() === "on") ? el("div", { class: "vpn-note" },
-        el("span", null, t("web_vpn_all_blocked", countryName(prefs.country))),
+        el("span", null, inPlace() ? t("web_none_in", inPlace()) : t("web_none_here")),
         button({ class: "btn ghost", "data-key": "to-vpn", onclick: function () { go("#/vpn"); } },
           vpnState() === "on" ? t("vpn_change_country") : t("vpn_headline"))) : null,
       // Share first; no Open on YouTube among the actions (the player has its own link) (UX).
@@ -2274,15 +2276,6 @@
 
   var onbFrom = null; // the step shown last: where the bar starts from and which way the step slides in
   function onbDone() { prefs.onboarded = true; save(); location.replace("#/"); }
-  /** Local (what YouTube shows in your country) or international (every country, a VPN for the rest).
-   *  A tile chooses and moves on (Settings.kt ModePicker). */
-  function modeOptions(onPick) {
-    return el("div", { class: "options mode-opts" }, [[true, "only_here_on", "mode_local_h"], [false, "only_here_off", "mode_intl_h"]].map(function (o) {
-      return button({ class: "option" + (prefs.onlyHere === o[0] ? " on" : ""), "data-key": o[0] ? "mode-local" : "mode-intl",
-        onclick: function () { prefs.onlyHere = o[0]; save(); onPick(); } },
-        el("b", null, o[0] ? (prefs.country ? flag(prefs.country) : "\uD83D\uDCCD") : "\uD83C\uDF0D", " " + t(o[1])), el("span", null, t(o[2])));
-    }));
-  }
   /** First run, as on Android TV (0.10.0): 0 local or international, 1 ready (watch, or customize first),
    *  2-4 leagues, length, language. */
   function welcomeView() {
@@ -2307,8 +2300,9 @@
     var body = el("div", { class: "onb-body" + (moved ? (step > from ? " fwd" : " back") : "") });
     var foot = el("div", { class: "onb-foot" });
     if (step === 0) {
-      add(body, [el("p", { class: "lead" }, t("intro_sub")), el("h1", null, t("mode_t")),
-        modeOptions(function () { go("#/welcome/1"); })]);
+      add(body, [el("p", { class: "lead" }, t("intro_sub")), el("h1", null, t("country_what")),
+        el("div", { class: "onb-scope" }, scopeSwitch("big")), el("p", { class: "hint" }, t(prefs.onlyHere ? "switch_mine_h" : "switch_all_h"))]);
+      add(foot, button({ class: "btn", "data-key": "next", onclick: function () { go("#/welcome/1"); } }, t("next")));
     } else if (step === 1) {
       add(body, [el("h1", null, t("ready_t")), el("p", { class: "lead" }, t("ready_h"))]);
       add(foot, [button({ class: "btn", "data-key": "go-watch", onclick: onbDone }, t("go_watch")),
