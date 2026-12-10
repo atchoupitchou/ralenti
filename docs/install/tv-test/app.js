@@ -671,14 +671,21 @@
       if (!teamShown(m)) return;
       m.videos.forEach(function (v) { if (visibleHere(v)) fmtHas[v.fmt] = true; });
     });
-    root.appendChild(el("div", { class: "filters" },
-      el("div", { class: "chips" },
+    // With the rows (wide screens), the competitions that played in the last 7 days first, the resting ones last.
+    var chipLeagues = leagues;
+    if (WIDE.matches) {
+      var since = Date.now() / 1000 - 7 * 86400, played = {};
+      feed.matches.forEach(function (m) { if (m.date >= since) played[m.league] = true; });
+      chipLeagues = leagues.filter(function (l) { return played[l.key]; }).concat(leagues.filter(function (l) { return !played[l.key]; }));
+    }
+    var chipTrack = el("div", { class: "chips" },
         button({ class: "chip" + (homeFilter.league ? "" : " on"), "data-key": "lg-all", onclick: function () { setFilter("league", null); } }, t("tab_all")),
-        leagues.map(function (l) {
+        chipLeagues.map(function (l) {
           return button({ class: "chip" + (homeFilter.league === l.key ? " on" : ""), "data-key": "lg-" + l.key,
             onclick: function () { setFilter("league", homeFilter.league === l.key ? null : l.key); } },
             el("span", { class: "em" }, sportEmoji(l.sport)), l.name);
-        })),
+        }));
+    root.appendChild(el("div", { class: "filters" }, scrollRow(chipTrack, "chips-row"),
       el("div", { class: "chips" }, teamsChip(homeFilter.league))));
 
     // Tablet and computer: the rows of the TV home (track A); phones and a competition's page: by day.
@@ -759,6 +766,21 @@
   /** From 520 px wide: the home in rows, as on TVs. */
   var WIDE = window.matchMedia ? window.matchMedia("(min-width: 520px)") : { matches: false };
   if (!TV && WIDE.addEventListener) WIDE.addEventListener("change", function () { if (view.name === "home") render(); });
+  /** A track that scrolls sideways (trackpad, finger), with ‹ › discs on hover, hidden at either end. */
+  function scrollRow(track, cls) {
+    var arrow = function (dir) {
+      return button({ class: "hrow-arrow " + (dir < 0 ? "prev" : "next"), "aria-label": dir < 0 ? "‹" : "›", tabindex: "-1",
+        onclick: function () { track.scrollBy({ left: dir * track.clientWidth * 0.8, behavior: "smooth" }); } }, dir < 0 ? "‹" : "›");
+    };
+    var row = el("div", { class: "hrow" + (cls ? " " + cls : "") }, arrow(-1), track, arrow(1));
+    var ends = function () {
+      row.classList.toggle("at-start", track.scrollLeft <= 2);
+      row.classList.toggle("at-end", track.scrollLeft + track.clientWidth >= track.scrollWidth - 2);
+    };
+    track.addEventListener("scroll", ends, { passive: true });
+    requestAnimationFrame(ends);
+    return row;
+  }
   function webRows(root) {
     var data = tvShelves(true);
     data.shelves.forEach(function (s) {
@@ -777,18 +799,7 @@
           : el("p", { class: "muted" }, t("no_highlights", s.title)));
         return;
       }
-      var track = el("div", { class: "hrow-track" + (s.tiles ? " tiles" : "") }, items);
-      var arrow = function (dir) {
-        return button({ class: "hrow-arrow " + (dir < 0 ? "prev" : "next"), "aria-label": dir < 0 ? "‹" : "›", tabindex: "-1",
-          onclick: function () { track.scrollBy({ left: dir * track.clientWidth * 0.8, behavior: "smooth" }); } }, dir < 0 ? "‹" : "›");
-      };
-      var row = el("div", { class: "hrow" }, arrow(-1), track, arrow(1));
-      var ends = function () {
-        row.classList.toggle("at-start", track.scrollLeft <= 2);
-        row.classList.toggle("at-end", track.scrollLeft + track.clientWidth >= track.scrollWidth - 2);
-      };
-      track.addEventListener("scroll", ends, { passive: true });
-      requestAnimationFrame(ends);
+      var row = scrollRow(el("div", { class: "hrow-track" + (s.tiles ? " tiles" : "") }, items));
       root.appendChild(el("section", { class: "home-row", "data-shelf": s.key }, head, row));
     });
     if (data.resting) root.appendChild(el("p", { class: "muted resting" }, t("home_rest")));
