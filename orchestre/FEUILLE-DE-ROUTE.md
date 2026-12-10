@@ -25,6 +25,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## En cours
 | Sujet | Qui | État |
 |---|---|---|
+| Cookies : l'utilisateur est-il en règle (bandeau, mention), appli Android comprise ? | périmètre | demandé le 10 déc. |
 | Publier /web/ seul (web jusqu'à 78ba1ef, build --app web, /tv/ inchangé jusqu'à la 0.16), accord de l'utilisateur le 10 déc. | android | demandé le 10 déc. ; phrase du site sur les TV corrigée par web pour aujourd'hui (1953643, 13 langues), rétablie en 0.16 |
 | Version publique 0.15.0 (APK Android seul, /tv/ inchangé) | android | publiée (release GitHub, APK, 4581c64) ; reste : publication du site, purge, vérification de version.json |
 | Séparation /web/ et /tv/ (web jusqu'à eec013f), accord de l'utilisateur le 10 déc. | web, puis android | en test (/web-test/, /tv-test/) ; en public avec la 0.16, après les écrans TV restants de web (réglages, versions, lecture) ; les liens /tv/m/ restent cassés jusque-là |
