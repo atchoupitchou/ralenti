@@ -52,3 +52,8 @@ Dans l'ordre :
 ## Décision
 2026-12-10 : l'utilisateur se charge de Bing ; il confie la suite à l'orchestrateur, qui doit
 recueillir son accord pour le reste et attribuer Google Search Console.
+
+2026-12-10 : fait par l'utilisateur. Le site est dans Google Search Console, où il était déjà
+inscrit, et il a été importé dans Bing Webmaster Tools. Les 3 plans du site sont déclarés dans les
+deux outils. Restent IndexNow, les données structurées, les pages par compétition, l'accueil et
+`llms.txt`, en attente de son accord.
