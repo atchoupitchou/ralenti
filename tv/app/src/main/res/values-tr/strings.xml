@@ -51,7 +51,7 @@
     <string name="pick_one_league">En az bir lig seç</string>
     <string name="changes_apply">Anında kaydedilir</string>
     <string name="leagues">Ligler</string>
-    <string name="leagues_h">Bu hafta oynayan her lig ana ekranda bir sıra alır</string>
+    <string name="leagues_h">Bu hafta oynayan her turnuva ana ekranda bir sıra alır</string>
     <string name="phone_leagues_h">Akışın yalnızca bunları gösterir, üstte her biri için bir filtreyle</string>
     <string name="order_title">Sıra</string>
     <string name="order_h">Bir ligi tutmak için OK, taşımak için ◀ ▶, bırakmak için OK.</string>
