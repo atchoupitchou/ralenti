@@ -12,6 +12,32 @@ Ralenti covers $competitions competitions, among them the Premier League, LaLiga
 ## Match pages
 - [All matches](https://ralenti.app/match/): one page per game with every official highlight, its length, its language and the countries where it plays
 - [Match sitemap](https://ralenti.app/sitemap-matches.xml)
+- [All matches, in English](https://ralenti.app/en/match/): the same pages in English, saying where each version plays
+- [Match sitemap, English](https://ralenti.app/sitemap-matches-en.xml)
+- [All matches, in Spanish](https://ralenti.app/es/match/)
+- [Match sitemap, Spanish](https://ralenti.app/sitemap-matches-es.xml)
+- [All matches, in Portuguese](https://ralenti.app/pt/match/)
+- [Match sitemap, Portuguese](https://ralenti.app/sitemap-matches-pt.xml)
+- [All matches, in Brazilian Portuguese](https://ralenti.app/pt-br/match/)
+- [Match sitemap, Brazilian Portuguese](https://ralenti.app/sitemap-matches-pt-br.xml)
+- [All matches, in German](https://ralenti.app/de/match/)
+- [Match sitemap, German](https://ralenti.app/sitemap-matches-de.xml)
+- [All matches, in Italian](https://ralenti.app/it/match/)
+- [Match sitemap, Italian](https://ralenti.app/sitemap-matches-it.xml)
+- [All matches, in Dutch](https://ralenti.app/nl/match/)
+- [Match sitemap, Dutch](https://ralenti.app/sitemap-matches-nl.xml)
+- [All matches, in Turkish](https://ralenti.app/tr/match/)
+- [Match sitemap, Turkish](https://ralenti.app/sitemap-matches-tr.xml)
+- [All matches, in Japanese](https://ralenti.app/ja/match/)
+- [Match sitemap, Japanese](https://ralenti.app/sitemap-matches-ja.xml)
+- [All matches, in Thai](https://ralenti.app/th/match/)
+- [Match sitemap, Thai](https://ralenti.app/sitemap-matches-th.xml)
+- [All matches, in Vietnamese](https://ralenti.app/vi/match/)
+- [Match sitemap, Vietnamese](https://ralenti.app/sitemap-matches-vi.xml)
+- [All matches, in Greek](https://ralenti.app/el/match/)
+- [Match sitemap, Greek](https://ralenti.app/sitemap-matches-el.xml)
+- [All matches, in Arabic](https://ralenti.app/ar/match/)
+- [Match sitemap, Arabic](https://ralenti.app/sitemap-matches-ar.xml)
 
 ## Why a highlight is blocked in your country
 - [VPN guide](https://ralenti.app/en/vpn/): why official channels restrict highlights to some countries, and how to watch on a TV

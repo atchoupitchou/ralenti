@@ -340,7 +340,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 <body>
 <header class="sb" data-lang="fr">
   <div class="sb-row">
-    <a class="sb-brand" href="../"><img src="../assets/logo.svg" alt="" width="96" height="32"><span>Ralenti</span></a>
+    <a class="sb-brand" href="../"><img src="../assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="../match/">Matchs</a><a href="../#installer">Installer</a><a href="../vpn/">VPN</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
@@ -385,7 +385,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
     a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
   });
   // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
-  var pages = {"fr": "../mentions-legales/", "en": "../en/mentions-legales/", "de": "../de/mentions-legales/", "es": "../es/mentions-legales/", "it": "../it/mentions-legales/", "pt": "../pt/mentions-legales/", "pt-BR": "../pt-br/mentions-legales/", "nl": "../nl/mentions-legales/", "tr": "../tr/mentions-legales/", "el": "../el/mentions-legales/", "ja": "../ja/mentions-legales/", "th": "../th/mentions-legales/", "vi": "../vi/mentions-legales/", "ar": "../ar/mentions-legales/"}, hints = {"en": ["This site is also in English", "Switch"], "de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "es": ["Este sitio también está en español", "Cambiar"], "it": ["Questo sito è anche in italiano", "Passa"], "pt": ["Este site também está em português", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"]}, pick;
+  var pages = {"fr": "../mentions-legales/", "en": "../en/mentions-legales/", "de": "../de/mentions-legales/", "es": "../es/mentions-legales/", "it": "../it/mentions-legales/", "pt": "../pt/mentions-legales/", "pt-BR": "../pt-br/mentions-legales/", "nl": "../nl/mentions-legales/", "tr": "../tr/mentions-legales/", "el": "../el/mentions-legales/", "ja": "../ja/mentions-legales/", "th": "../th/mentions-legales/", "vi": "../vi/mentions-legales/", "ar": "../ar/mentions-legales/"}, hints = {"en": ["This site is also in English", "Switch"], "de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "es": ["Este sitio también está en español", "Cambiar"], "it": ["Questo sito è anche in italiano", "Passa"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"]}, pick;
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {

@@ -290,7 +290,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 <body>
 <header class="sb" data-lang="de">
   <div class="sb-row">
-    <a class="sb-brand" href="../de/"><img src="../assets/logo.svg" alt="" width="96" height="32"><span>Ralenti</span></a>
+    <a class="sb-brand" href="../de/"><img src="../assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="../de/match/">Spiele</a><a href="../de/#installer">Installieren</a><a href="../de/vpn/">VPN</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
@@ -335,7 +335,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
     a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
   });
   // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
-  var pages = {"de": "../de/", "en": "../en/", "es": "../es/", "fr": "../", "it": "../it/", "nl": "../nl/", "pt": "../pt/", "pt-BR": "../pt-br/", "vi": "../vi/", "tr": "../tr/", "el": "../el/", "ar": "../ar/", "th": "../th/", "ja": "../ja/"}, hints = {"en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  var pages = {"de": "../de/", "en": "../en/", "es": "../es/", "fr": "../", "it": "../it/", "nl": "../nl/", "pt": "../pt/", "pt-BR": "../pt-br/", "vi": "../vi/", "tr": "../tr/", "el": "../el/", "ar": "../ar/", "th": "../th/", "ja": "../ja/"}, hints = {"en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
