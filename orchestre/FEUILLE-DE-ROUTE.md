@@ -26,9 +26,9 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 | Sujet | Qui | État |
 |---|---|---|
 | Pages de match : « Les autres matchs de la journée » au format des pages de compétition (journée entière, match mis en évidence, lien vers la journée suivante) ; oui direct de l'utilisateur à android | android | poussé, validé par ux sur captures ; en ligne à la prochaine publication |
-| Fusion dans main de orchestre, perimetre et ux (branches sans code, règle du 10 déc.) | android | demandée le 10 déc., à sa prochaine publication |
+| Fusion dans main de orchestre (df66aa2), perimetre (d05cfc6) et ux (8df2406) | android | faites en local, poussées après la vérification d'IndexNow ; de ux, seul ux/ est pris (ses copies de CLAUDE.md et perimetre/ dataient du 8 déc.) |
 | Guide Samsung : Apps2Samsung en voie principale (web 9dcc19e, accord de l'utilisateur le 10 déc.) | android | fusion et publication demandées le 10 déc. |
-| IndexNow dans le workflow du flux (accord de l'utilisateur le 10 déc.) | android | accord transmis le 10 déc. |
+| IndexNow dans le workflow du flux (accord de l'utilisateur le 10 déc.) | android | poussé (1ca8120) ; premier envoi refusé (403, la clé partait dans la même publication), 1 139 pages renvoyées au passage suivant ; android prévient l'utilisateur quand il passe |
 | Pages des 9 matchs de Ligue des champions du 9 déc. (stade et buteurs UEFA prêts) ; classement dans les fiches | android | attendent football-data (statut TIMED côté GitHub, quota) ; viennent au prochain passage |
 | Déclencheur du flux : passages de 02:30 et 02:45 UTC sautés le 10 déc., flux lancé à la main | android | sous surveillance |
 | Nouvelle appli /tv/ copiée d'Android TV, pour la 0.16 : réglages, versions et lecture TV, écran Meilleures chaînes (l'accueil est fait) | web, puis ux et android | repris le 10 déc. ; /web/ est déjà en ligne |
