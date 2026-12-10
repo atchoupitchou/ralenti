@@ -264,7 +264,8 @@ def where_parts(v: dict) -> tuple[str, str]:
     if len(units) <= 6:
         shown = [n for u in units[:3] for n in u]
         return T(key, places=T("more", list=TEXTS[L].get("sep", ", ").join(shown), n=len(ps) - len(shown))), whole
-    return T(key + "_n", n=len(ps)), whole
+    n = key + "_n"  # Arabic counts its countries in four forms (« 9 بلدان », « 28 بلدًا »)
+    return (plural(n, len(ps)) if isinstance(TEXTS[L][n], tuple) else T(n, n=len(ps))), whole
 
 
 def where_html(v: dict) -> str:
@@ -633,7 +634,10 @@ def facts(m: dict, league: str, nxt: dict) -> str:
     st = m.get("stadium")
     if st:
         city = st.get("city") if fr or not st.get("city") else city_name(st["city"])
-        rows.append(("Stade" if fr else T("stadium"), e(st["name"] + (f", {city}" if city else ""))))
+        if city and rtl():  # each side isolated, the Arabic comma between them
+            city = "\u2068" + city + "\u2069"
+        comma = ", " if fr else TEXTS[L].get("comma", ", ")
+        rows.append(("Stade" if fr else T("stadium"), e(st["name"] + (f"{comma}{city}" if city else ""))))
     if m.get("referee"):
         rows.append(("Arbitre" if fr else T("referee"), e(m["referee"])))
     ht = m.get("halftime")
