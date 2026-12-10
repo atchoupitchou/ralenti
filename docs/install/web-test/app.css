@@ -892,3 +892,6 @@ html.tv .place-btn:focus, html.tv .scope-switch:focus { outline: none; border-co
   .scope-switch .knob { width: 30px; height: 18px; } .scope-switch .knob i { width: 12px; height: 12px; }
   .scope-switch.all .knob i { left: 15px; }
 }
+/* Muted for a while: the « 🔇 OK pour le son » pill alone, bottom left, above YouTube's bottom row. */
+.tvp-ctl.mini { background: none; }
+.tvp-ctl.mini > :not(:first-child), .tvp-ctl.mini .pp, .tvp-ctl.mini .ti, .tvp-ctl.mini .src { display: none; }
