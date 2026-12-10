@@ -60,6 +60,11 @@ def T(key: str, **kw) -> str:
     return v
 
 
+def lang_in(name: str) -> str:
+    """A language's name inside a sentence: lower case where the language writes it so (Greek « στα αγγλικά »)."""
+    return name.lower() if L != "fr" and TEXTS[L].get("lang_lower") else name
+
+
 def lower(text: str) -> str:
     """The first letter lowered, inside a sentence; German keeps its nouns' capital."""
     return text if TEXTS[L].get("keep_case") else text[0].lower() + text[1:]
@@ -354,7 +359,7 @@ def summary(m: dict, name: str) -> str:
     """Two or three sentences built from the data, so each page says something of its own."""
     vids = m["videos"]
     channels = sorted({v["channel"] for v in vids})
-    langs = [LANG.get(l, l) for l in dict.fromkeys(v["lang"] for v in vids)]
+    langs = [lang_in(LANG.get(l, l)) for l in dict.fromkeys(v["lang"] for v in vids)]
     longest = max(vids, key=lambda v: v["dur"])
     w = where(longest)
     if L != "fr":
@@ -1311,7 +1316,7 @@ def eta(games: list[dict], upcoming: list[dict], fr: dict | None) -> str:
     langs: dict[str, int] = {}
     for _, v in firsts:
         langs[v["lang"]] = langs.get(v["lang"], 0) + 1
-    lang = LANG.get(max(langs, key=langs.get), "")
+    lang = lang_in(LANG.get(max(langs, key=langs.get), ""))
     here = sum(plays_here(v) for _, v in firsts) > len(firsts) / 2
     if L != "fr":
         return f'<p class="eta">{T("eta_others" if fr else "eta_first", lang=lang, after=lag_phrase(lag, "kickoff"))}</p>'
