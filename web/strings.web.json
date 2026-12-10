@@ -34,8 +34,8 @@
     "web_visible_one": "1 watchable {1}",
     "web_visible_n": "{1} watchable {2}",
     "web_versions_title": "Versions",
-    "web_hidden_one": "1 more version, blocked in {1}",
-    "web_hidden_n": "{1} more versions, blocked in {2}",
+    "web_hidden_one": "1 more version, unavailable {1}",
+    "web_hidden_n": "{1} more versions, unavailable {2}",
     "web_others": "Other games",
     "web_all_n": "All {1} games",
     "web_team_games": "All {1} games",
@@ -53,7 +53,8 @@
     "web_none_in": "No version is visible {1}.",
     "home_rest_web": "Your competitions are resting this week · find them all in the top line",
     "web_app_lang_auto": "Same as the browser ({1})",
-    "web_ready_h": "Leagues picked from your country. Ralenti speaks your browser’s language. Change anything in Settings."
+    "web_ready_h": "Leagues picked from your country. Ralenti speaks your browser’s language. Change anything in Settings.",
+    "web_here_in": "here"
   },
   "fr": {
     "web_country": "Pays",
@@ -90,8 +91,8 @@
     "web_visible_one": "1 visible {1}",
     "web_visible_n": "{1} visibles {2}",
     "web_versions_title": "Les versions",
-    "web_hidden_one": "1 autre version, bloquée en {1}",
-    "web_hidden_n": "{1} autres versions, bloquées en {2}",
+    "web_hidden_one": "1 autre version, indisponible {1}",
+    "web_hidden_n": "{1} autres versions, indisponibles {2}",
     "web_others": "Les autres matchs",
     "web_all_n": "Les {1} matchs",
     "web_team_games": "Tous les matchs de {1}",
@@ -109,7 +110,8 @@
     "web_none_in": "Aucune version n'est visible {1}.",
     "home_rest_web": "Tes compétitions sont au repos cette semaine · retrouve-les toutes dans la ligne du haut",
     "web_app_lang_auto": "Comme le navigateur ({1})",
-    "web_ready_h": "Ligues choisies d’après ton pays. Ralenti parle la langue de ton navigateur. Tu changes tout dans les Réglages."
+    "web_ready_h": "Ligues choisies d’après ton pays. Ralenti parle la langue de ton navigateur. Tu changes tout dans les Réglages.",
+    "web_here_in": "ici"
   },
   "de": {
     "web_country": "Land",
@@ -146,8 +148,8 @@
     "web_visible_one": "1 läuft {1}",
     "web_visible_n": "{1} laufen {2}",
     "web_versions_title": "Die Versionen",
-    "web_hidden_one": "1 weitere Version, gesperrt in {1}",
-    "web_hidden_n": "{1} weitere Versionen, gesperrt in {2}",
+    "web_hidden_one": "1 weitere Version, {1} nicht verfügbar",
+    "web_hidden_n": "{1} weitere Versionen, {2} nicht verfügbar",
     "web_others": "Die anderen Spiele",
     "web_all_n": "Alle {1} Spiele",
     "web_team_games": "Alle Spiele von {1}",
@@ -165,7 +167,8 @@
     "web_none_in": "Keine Version läuft {1}.",
     "home_rest_web": "Deine Wettbewerbe pausieren diese Woche · du findest sie alle in der oberen Zeile",
     "web_app_lang_auto": "Wie der Browser ({1})",
-    "web_ready_h": "Ligen nach deinem Land gewählt. Ralenti spricht die Sprache deines Browsers. Alles änderst du in den Einstellungen."
+    "web_ready_h": "Ligen nach deinem Land gewählt. Ralenti spricht die Sprache deines Browsers. Alles änderst du in den Einstellungen.",
+    "web_here_in": "hier"
   },
   "es": {
     "web_country": "País",
@@ -202,8 +205,8 @@
     "web_visible_one": "1 visible {1}",
     "web_visible_n": "{1} visibles {2}",
     "web_versions_title": "Las versiones",
-    "web_hidden_one": "1 versión más, bloqueada en {1}",
-    "web_hidden_n": "{1} versiones más, bloqueadas en {2}",
+    "web_hidden_one": "1 versión más, no disponible {1}",
+    "web_hidden_n": "{1} versiones más, no disponibles {2}",
     "web_others": "Los otros partidos",
     "web_all_n": "Los {1} partidos",
     "web_team_games": "Todos los partidos del {1}",
@@ -221,7 +224,8 @@
     "web_none_in": "Ninguna versión se ve {1}.",
     "home_rest_web": "Tus competiciones descansan esta semana · las tienes todas en la línea de arriba",
     "web_app_lang_auto": "Como el navegador ({1})",
-    "web_ready_h": "Ligas elegidas según tu país. Ralenti habla el idioma de tu navegador. Lo cambias todo en Ajustes."
+    "web_ready_h": "Ligas elegidas según tu país. Ralenti habla el idioma de tu navegador. Lo cambias todo en Ajustes.",
+    "web_here_in": "aquí"
   },
   "it": {
     "web_country": "Paese",
@@ -258,8 +262,8 @@
     "web_visible_one": "1 visibile {1}",
     "web_visible_n": "{1} visibili {2}",
     "web_versions_title": "Le versioni",
-    "web_hidden_one": "1 altra versione, bloccata in {1}",
-    "web_hidden_n": "Altre {1} versioni, bloccate in {2}",
+    "web_hidden_one": "1 altra versione, non disponibile {1}",
+    "web_hidden_n": "{1} altre versioni, non disponibili {2}",
     "web_others": "Le altre partite",
     "web_all_n": "Tutte le {1} partite",
     "web_team_games": "Tutte le partite di {1}",
@@ -277,7 +281,8 @@
     "web_none_in": "Nessuna versione è visibile {1}.",
     "home_rest_web": "Le tue competizioni sono in pausa questa settimana · le trovi tutte nella riga in alto",
     "web_app_lang_auto": "Come il browser ({1})",
-    "web_ready_h": "Leghe scelte in base al tuo paese. Ralenti parla la lingua del tuo browser. Cambi tutto nelle Impostazioni."
+    "web_ready_h": "Leghe scelte in base al tuo paese. Ralenti parla la lingua del tuo browser. Cambi tutto nelle Impostazioni.",
+    "web_here_in": "qui"
   },
   "pt": {
     "web_country": "País",
@@ -314,8 +319,8 @@
     "web_visible_one": "1 visível {1}",
     "web_visible_n": "{1} visíveis {2}",
     "web_versions_title": "As versões",
-    "web_hidden_one": "Mais 1 versão, bloqueada em {1}",
-    "web_hidden_n": "Mais {1} versões, bloqueadas em {2}",
+    "web_hidden_one": "Mais 1 versão, indisponível {1}",
+    "web_hidden_n": "Mais {1} versões, indisponíveis {2}",
     "web_others": "Os outros jogos",
     "web_all_n": "Os {1} jogos",
     "web_team_games": "Todos os jogos do {1}",
@@ -333,7 +338,8 @@
     "web_none_in": "Nenhuma versão é visível {1}.",
     "home_rest_web": "As tuas competições estão em pausa esta semana · encontras todas na linha de cima",
     "web_app_lang_auto": "Como o navegador ({1})",
-    "web_ready_h": "Ligas escolhidas a partir do teu país. O Ralenti fala a língua do teu navegador. Mudas tudo nas Definições."
+    "web_ready_h": "Ligas escolhidas a partir do teu país. O Ralenti fala a língua do teu navegador. Mudas tudo nas Definições.",
+    "web_here_in": "aqui"
   },
   "th": {
     "web_country": "ประเทศ",
@@ -370,8 +376,8 @@
     "web_visible_one": "ดูได้{1} 1 เวอร์ชัน",
     "web_visible_n": "ดูได้{2} {1} เวอร์ชัน",
     "web_versions_title": "เวอร์ชัน",
-    "web_hidden_one": "อีก 1 เวอร์ชัน ถูกบล็อกใน{1}",
-    "web_hidden_n": "อีก {1} เวอร์ชัน ถูกบล็อกใน{2}",
+    "web_hidden_one": "อีก 1 เวอร์ชัน ดูไม่ได้{1}",
+    "web_hidden_n": "อีก {1} เวอร์ชัน ดูไม่ได้{2}",
     "web_others": "แมตช์อื่น",
     "web_all_n": "ทั้ง {1} แมตช์",
     "web_team_games": "ทุกแมตช์ของ {1}",
@@ -389,7 +395,8 @@
     "web_none_in": "ไม่มีเวอร์ชันที่ดูได้{1}",
     "home_rest_web": "รายการของคุณพักสัปดาห์นี้ · ดูทั้งหมดได้ที่แถวด้านบน",
     "web_app_lang_auto": "ตามเบราว์เซอร์ ({1})",
-    "web_ready_h": "เลือกลีกตามประเทศของคุณแล้ว Ralenti ใช้ภาษาเดียวกับเบราว์เซอร์ เปลี่ยนทุกอย่างได้ในการตั้งค่า"
+    "web_ready_h": "เลือกลีกตามประเทศของคุณแล้ว Ralenti ใช้ภาษาเดียวกับเบราว์เซอร์ เปลี่ยนทุกอย่างได้ในการตั้งค่า",
+    "web_here_in": "ที่นี่"
   },
   "vi": {
     "web_country": "Quốc gia",
@@ -426,8 +433,8 @@
     "web_visible_one": "1 xem được {1}",
     "web_visible_n": "{1} xem được {2}",
     "web_versions_title": "Các phiên bản",
-    "web_hidden_one": "Thêm 1 phiên bản, bị chặn tại {1}",
-    "web_hidden_n": "Thêm {1} phiên bản, bị chặn tại {2}",
+    "web_hidden_one": "Thêm 1 phiên bản, không xem được {1}",
+    "web_hidden_n": "Thêm {1} phiên bản, không xem được {2}",
     "web_others": "Các trận khác",
     "web_all_n": "Cả {1} trận",
     "web_team_games": "Mọi trận của {1}",
@@ -445,7 +452,8 @@
     "web_none_in": "Không có phiên bản nào xem được {1}.",
     "home_rest_web": "Các giải của bạn nghỉ tuần này · xem tất cả ở dòng trên cùng",
     "web_app_lang_auto": "Theo trình duyệt ({1})",
-    "web_ready_h": "Giải đấu được chọn theo quốc gia của bạn. Ralenti dùng ngôn ngữ của trình duyệt. Bạn đổi mọi thứ trong Cài đặt."
+    "web_ready_h": "Giải đấu được chọn theo quốc gia của bạn. Ralenti dùng ngôn ngữ của trình duyệt. Bạn đổi mọi thứ trong Cài đặt.",
+    "web_here_in": "ở đây"
   },
   "pt-BR": {
     "web_country": "País",
@@ -482,8 +490,8 @@
     "web_visible_one": "1 disponível {1}",
     "web_visible_n": "{1} disponíveis {2}",
     "web_versions_title": "As versões",
-    "web_hidden_one": "Mais 1 versão, bloqueada em {1}",
-    "web_hidden_n": "Mais {1} versões, bloqueadas em {2}",
+    "web_hidden_one": "Mais 1 versão, indisponível {1}",
+    "web_hidden_n": "Mais {1} versões, indisponíveis {2}",
     "web_others": "Os outros jogos",
     "web_all_n": "Os {1} jogos",
     "web_team_games": "Todos os jogos do {1}",
@@ -501,7 +509,8 @@
     "web_none_in": "Nenhuma versão está disponível {1}.",
     "home_rest_web": "Suas competições estão em pausa esta semana · você encontra todas na linha de cima",
     "web_app_lang_auto": "Igual ao navegador ({1})",
-    "web_ready_h": "Ligas escolhidas a partir do seu país. O Ralenti fala o idioma do seu navegador. Você muda tudo nas Configurações."
+    "web_ready_h": "Ligas escolhidas a partir do seu país. O Ralenti fala o idioma do seu navegador. Você muda tudo nas Configurações.",
+    "web_here_in": "aqui"
   },
   "nl": {
     "web_country": "Land",
@@ -538,8 +547,8 @@
     "web_visible_one": "1 speelt {1}",
     "web_visible_n": "{1} spelen {2}",
     "web_versions_title": "De versies",
-    "web_hidden_one": "Nog 1 versie, geblokkeerd in {1}",
-    "web_hidden_n": "Nog {1} versies, geblokkeerd in {2}",
+    "web_hidden_one": "Nog 1 versie, niet beschikbaar {1}",
+    "web_hidden_n": "Nog {1} versies, niet beschikbaar {2}",
     "web_others": "De andere wedstrijden",
     "web_all_n": "Alle {1} wedstrijden",
     "web_team_games": "Alle wedstrijden van {1}",
@@ -557,7 +566,8 @@
     "web_none_in": "Geen enkele versie is zichtbaar {1}.",
     "home_rest_web": "Je competities rusten deze week · je vindt ze allemaal in de bovenste regel",
     "web_app_lang_auto": "Zoals de browser ({1})",
-    "web_ready_h": "Competities gekozen op basis van je land. Ralenti spreekt de taal van je browser. Je verandert alles in Instellingen."
+    "web_ready_h": "Competities gekozen op basis van je land. Ralenti spreekt de taal van je browser. Je verandert alles in Instellingen.",
+    "web_here_in": "hier"
   },
   "tr": {
     "web_country": "Ülke",
@@ -594,8 +604,8 @@
     "web_visible_one": "{1} 1 izlenebilir",
     "web_visible_n": "{2} {1} izlenebilir",
     "web_versions_title": "Sürümler",
-    "web_hidden_one": "1 sürüm daha, engelli: {1}",
-    "web_hidden_n": "{1} sürüm daha, engelli: {2}",
+    "web_hidden_one": "1 sürüm daha, {1} izlenemiyor",
+    "web_hidden_n": "{1} sürüm daha, {2} izlenemiyor",
     "web_others": "Diğer maçlar",
     "web_all_n": "{1} maçın tümü",
     "web_team_games": "{1} maçlarının tümü",
@@ -613,7 +623,8 @@
     "web_none_in": "{1} hiçbir sürüm izlenemiyor.",
     "home_rest_web": "Turnuvaların bu hafta ara veriyor · hepsini üst satırda bulabilirsin",
     "web_app_lang_auto": "Tarayıcı ile aynı ({1})",
-    "web_ready_h": "Turnuvalar ülkene göre seçildi. Ralenti tarayıcının dilini konuşur. Her şeyi Ayarlar’dan değiştirebilirsin."
+    "web_ready_h": "Turnuvalar ülkene göre seçildi. Ralenti tarayıcının dilini konuşur. Her şeyi Ayarlar’dan değiştirebilirsin.",
+    "web_here_in": "burada"
   },
   "el": {
     "web_country": "Χώρα",
@@ -650,8 +661,8 @@
     "web_visible_one": "1 παίζει {1}",
     "web_visible_n": "{1} παίζουν {2}",
     "web_versions_title": "Οι εκδόσεις",
-    "web_hidden_one": "1 ακόμη έκδοση, μπλοκαρισμένη: {1}",
-    "web_hidden_n": "{1} ακόμη εκδόσεις, μπλοκαρισμένες: {2}",
+    "web_hidden_one": "1 ακόμη έκδοση, μη διαθέσιμη {1}",
+    "web_hidden_n": "{1} ακόμη εκδόσεις, μη διαθέσιμες {2}",
     "web_others": "Οι άλλοι αγώνες",
     "web_all_n": "Όλοι οι {1} αγώνες",
     "web_team_games": "Όλοι οι αγώνες: {1}",
@@ -669,7 +680,8 @@
     "web_none_in": "Καμία έκδοση δεν είναι διαθέσιμη {1}.",
     "home_rest_web": "Οι διοργανώσεις σου έχουν διακοπή αυτή την εβδομάδα · τις βρίσκεις όλες στην πάνω γραμμή",
     "web_app_lang_auto": "Όπως το πρόγραμμα περιήγησης ({1})",
-    "web_ready_h": "Διοργανώσεις επιλεγμένες με βάση τη χώρα σου. Το Ralenti μιλά τη γλώσσα του προγράμματος περιήγησής σου. Αλλάζεις τα πάντα στις Ρυθμίσεις."
+    "web_ready_h": "Διοργανώσεις επιλεγμένες με βάση τη χώρα σου. Το Ralenti μιλά τη γλώσσα του προγράμματος περιήγησής σου. Αλλάζεις τα πάντα στις Ρυθμίσεις.",
+    "web_here_in": "εδώ"
   },
   "ja": {
     "web_country": "国",
@@ -706,8 +718,8 @@
     "web_visible_one": "{1}見られるのは1本",
     "web_visible_n": "{2}見られるのは{1}本",
     "web_versions_title": "動画",
-    "web_hidden_one": "ほか1本は{1}では見られません",
-    "web_hidden_n": "ほか{1}本は{2}では見られません",
+    "web_hidden_one": "{1}見られないバージョンがあと1つ",
+    "web_hidden_n": "{2}見られないバージョンがあと{1}つ",
     "web_others": "ほかの試合",
     "web_all_n": "全{1}試合",
     "web_team_games": "{1}の全試合",
@@ -725,7 +737,8 @@
     "web_none_in": "{1}視聴できる動画はありません。",
     "home_rest_web": "フォロー中の大会は今週試合なし · 上の列からすべて見られます",
     "web_app_lang_auto": "ブラウザと同じ（{1}）",
-    "web_ready_h": "リーグは国に合わせて選ばれています。Ralentiはブラウザの言語で表示されます。すべて設定から変更できます。"
+    "web_ready_h": "リーグは国に合わせて選ばれています。Ralentiはブラウザの言語で表示されます。すべて設定から変更できます。",
+    "web_here_in": "ここで"
   },
   "ar": {
     "web_country": "البلد",
@@ -762,8 +775,8 @@
     "web_visible_one": "نسخة واحدة متاحة للمشاهدة {1}",
     "web_visible_n": "{1} نسخ متاحة للمشاهدة {2}",
     "web_versions_title": "النسخ",
-    "web_hidden_one": "نسخة أخرى، محجوبة في {1}",
-    "web_hidden_n": "{1} نسخ أخرى، محجوبة في {2}",
+    "web_hidden_one": "نسخة أخرى، غير متاحة {1}",
+    "web_hidden_n": "{1} نسخ أخرى، غير متاحة {2}",
     "web_others": "مباريات أخرى",
     "web_all_n": "كل المباريات ({1})",
     "web_team_games": "كل مباريات {1}",
@@ -781,6 +794,7 @@
     "web_none_in": "لا توجد نسخة متاحة {1}.",
     "home_rest_web": "مسابقاتك متوقفة هذا الأسبوع · تجدها كلها في السطر العلوي",
     "web_app_lang_auto": "مثل المتصفح ({1})",
-    "web_ready_h": "الدوريات مختارة حسب بلدك. Ralenti يتحدث لغة متصفحك. غيّر ما تشاء من الإعدادات."
+    "web_ready_h": "الدوريات مختارة حسب بلدك. Ralenti يتحدث لغة متصفحك. غيّر ما تشاء من الإعدادات.",
+    "web_here_in": "هنا"
   }
 }
