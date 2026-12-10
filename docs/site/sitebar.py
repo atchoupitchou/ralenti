@@ -64,7 +64,7 @@ def home(lang: str) -> str:
 
 # The languages that have their own match pages (matches.py): there, « Matchs » leads to <lang>/match/, elsewhere to
 # the French ones at /match/. Add a language once its pages are online.
-MATCH_LANGS = {"fr", "en", "es", "pt", "pt-BR", "de", "it", "nl", "tr", "ja"}
+MATCH_LANGS = {"fr", "en", "es", "pt", "pt-BR", "de", "it", "nl", "tr", "ja", "th"}
 
 
 def site_bar(lang: str, up: str, pages: dict = None) -> tuple:

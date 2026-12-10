@@ -285,7 +285,7 @@ def when(iso: str) -> datetime:
 
 def long_date(d: datetime) -> str:
     if L != "fr":
-        return T("long_date", wd=day_name(d), d=d.day, month=TEXTS[L]["months"][d.month - 1], y=d.year)
+        return T("long_date", wd=day_name(d), d=d.day, month=TEXTS[L]["months"][d.month - 1], y=d.year + TEXTS[L].get("era", 0))
     return f"{DAYS[d.weekday()]} {d.day}{'er' if d.day == 1 else ''} {MONTHS[d.month - 1]} {d.year}"
 
 
@@ -709,7 +709,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
         desc = (f"Toutes les vidéos de {name}, {lname}, {long_date(d)} : {len(vids)} versions, leur langue, "
                 f"leur durée, et celles qui passent en France.")
     else:
-        date = T("date", d=d.day, month=TEXTS[L]["months"][d.month - 1], y=d.year)
+        date = T("date", d=d.day, month=TEXTS[L]["months"][d.month - 1], y=d.year + TEXTS[L].get("era", 0))
         title = T("title_official" if official else "title", name=name, league=lname, date=date,
                   score=f" ({s['home']}-{s['away']})" if s else "")
         desc = T("desc", name=name, league=lname, date=long_date(d), n=len(vids))
@@ -1147,7 +1147,13 @@ def numbered(label: str) -> bool:
 def anchor(label: str) -> str:
     """#j14 for a numbered round, in every language (the round's id on the league page)."""
     m = re.search(r"(\d+)(?!.*\d)", label) if numbered(label) else None
-    return f"j{m.group(1)}" if m else slug_of(label)
+    if m:
+        return f"j{m.group(1)}"
+    months = [] if L == "fr" else TEXTS[L]["months_short"]
+    if months and not months[0].isascii():  # month names the slug would drop: their numbers instead
+        for i, mon in sorted(enumerate(months, 1), key=lambda x: -len(x[1])):
+            label = label.replace(mon, f" {i} ")
+    return slug_of(label)
 
 
 def slug_of(text: str) -> str:
