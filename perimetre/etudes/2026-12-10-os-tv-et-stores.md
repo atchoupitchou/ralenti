@@ -148,3 +148,27 @@ passer outre.
    (`/tv` tel quel), et c'est en croissance en Europe.
 7. **Pas de Roku ni d'Apple TV**, faute de lecteur YouTube possible. iPhone et iPad restent sur
    `/web`, en appli installable (PWA), tant que l'audience ne justifie pas une appli native.
+
+## Décision de l'utilisateur sur les VPN (10 décembre 2026, en direct)
+> « On garde tel qu'on est aujourd'hui. Notre identité, notre offre, notre valeur ajoutée
+> s'articulent aujourd'hui autour des résumés issus de partout. Quand on passera aux applications
+> officielles, on commencera à diluer le message, afin d'être dans les clous du store
+> d'applications. Chez eux, leurs règles. Pas le choix. Enfin, si on commence à avoir le regard
+> insistant des diffuseurs et de youtube sur tout, on retirera alors toute mention aux VPNs. »
+>
+> « Seconde solution : Ralenti.app reste le projet open-source et passionnel. L'application sur le
+> store prend un autre nom, est un fork de ralenti, mais devient une société et un projet
+> parallèle. »
+
+**Ce qui en découle :**
+- **`ralenti.app`, le site et les applis actuelles :** rien ne change. Guide VPN, liens des pages
+  de match et affiliation restent en place. Le recours Proton reste possible.
+- **Les versions de magasin :** sans promotion de VPN, conformes aux règles de chaque magasin
+  (section 3). Elles seront peut-être une appli à part, sous un autre nom, portée par une société :
+  un fork de Ralenti.
+- **Le signal de retrait :** une plainte ou une demande d'un diffuseur, d'une ligue ou de YouTube.
+  Dans ce cas, on retire toute mention des VPN.
+- **Conseillé quoi qu'il arrive :**
+  - passer le projet de l'API YouTube du Gmail personnel de l'utilisateur à un compte dédié
+    (aujourd'hui `contact@ralenti.app`, et le compte de la société pour un fork) ;
+  - rester dans le quota gratuit de l'API, pour éviter une relecture de l'appli par YouTube.
