@@ -521,3 +521,22 @@ def test_j1(title, teams):
 ])
 def test_j1_rejects(title, dur):
     assert c(title, "jleague", duration=dur) is None
+
+
+# The J.League's Japanese channel: J1 kept, J2, J3 and the U-21 sides of J1 clubs dropped;
+# "vs" glued to a Latin name (vsＦＣ東京, vsV・ファーレン).
+@pytest.mark.parametrize("title,teams", [
+    ("【公式】ハイライト：ＦＣ町田ゼルビアvsファジアーノ岡山 明治安田Ｊ１リーグ 第18節 2026/12/6", ("MAC", "OKA")),
+    ("【公式】ハイライト：横浜Ｆ・マリノスvsＦＣ東京 明治安田Ｊ１リーグ 第17節 2026/11/29", ("YFM", "FCT")),
+    ("【公式】ハイライト：水戸ホーリーホックvsV・ファーレン長崎 明治安田Ｊ１リーグ 第17節 2026/11/29", ("MIT", "NGS")),
+    ("【公式】ハイライト：東京ヴェルディvs京都サンガF.C. 明治安田Ｊ１リーグ 第18節 2026/12/5", ("VER", "KYO")),
+    ("【公式】ハイライト：U-21 浦和レッズvsU-21 ガンバ大阪 Ｕ－２１ Ｊリーグ 交流戦ラウンド 第3節 2026/11/29", None),
+    ("【公式】ハイライト：ベガルタ仙台vs湘南ベルマーレ 明治安田Ｊ２リーグ 第21節 2026/12/6", None),
+    ("【公式】ハイライト：レノファ山口ＦＣvsロアッソ熊本 明治安田Ｊ３リーグ 第21節 2026/12/9", None),
+])
+def test_j1_japanese(title, teams):
+    r = c(title, "jleagueja", duration=185)
+    if teams is None:
+        assert r is None
+    else:
+        assert (r.league, r.teams, r.lang) == ("j1", teams, "ja")

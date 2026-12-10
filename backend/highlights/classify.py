@@ -21,7 +21,8 @@ from .teams import EUROPE, NATIONS, TEAMS
 
 
 _AR_FOLD = str.maketrans({"\u0649": "\u064a", "\u0629": "\u0647", "\u0671": "\u0627"})
-_W = "a-z0-9\u03b1-\u03c9\u0621-\u064a\u0e01-\u0e4e"  # word characters, for whole-word matching
+_JA = "\u3041-\u3096\u30a1-\u30fa\u30fc\u4e00-\u9fff"  # kana, the long-vowel mark, kanji
+_W = "a-z0-9\u03b1-\u03c9\u0621-\u064a\u0e01-\u0e4e" + _JA  # word characters, for whole-word matching
 
 
 def normalize(text: str) -> str:
@@ -36,7 +37,13 @@ def normalize(text: str) -> str:
     text = text.replace("\u0640", "").translate(_AR_FOLD)
     # Thai letters are kept too, but not ฯ and ๆ (abbreviation and repeat marks: "แมนฯ ซิตี").
     # Greek letters are kept (Greek Super League titles), without their accents.
-    text = re.sub(r"[^a-z0-9\u03b1-\u03c9\u0621-\u064a\u0e01-\u0e2e\u0e30-\u0e3a\u0e40-\u0e45\u0e47-\u0e4e]+", " ", text)
+    # Japanese is kept too (J1 titles): NFKD has already turned full-width Ｊ１ into j1 and split
+    # the voiced kana (ゼ is セ once its mark is dropped, the same in titles and aliases). Japanese
+    # has no spaces: one goes where it meets Latin letters or digits (アントラーズvsＦＣ町田).
+    text = re.sub(rf"[^a-z0-9\u03b1-\u03c9\u0621-\u064a\u0e01-\u0e2e\u0e30-\u0e3a\u0e40-\u0e45\u0e47-\u0e4e{_JA}]+", " ", text)
+    # "vs" right after a Japanese name is glued to a Latin one after it: マリノスvsＦＣ東京.
+    text = re.sub(rf"(?<=[{_JA}])vs(?=[a-z0-9])", "vs ", text)
+    text = re.sub(rf"(?<=[{_JA}])(?=[a-z0-9])|(?<=[a-z0-9])(?=[{_JA}])", " ", text)
     return f" {text.strip()} "
 
 
@@ -225,7 +232,7 @@ _HIGHLIGHT_RE = _phrase_re([
     "mac ozeti", "ozet", "genis ozet", "goller", "samenvatting", "doelpunten",
     "ملخص", "اهداف", "ملخص مباراه",
     "ไฮไลท์", "ไฮไลต์", "ไฮไลท์ฟุตบอล", "ไฮไลต์ฟุตบอล", "tom tat",
-    "match recap", "recap", "sestrih", "στιγμιοτυπα",
+    "match recap", "recap", "sestrih", "στιγμιοτυπα", "ハイライト",
 ])
 
 # Checked on the description's first line, for official channels only (see classify).
@@ -422,6 +429,8 @@ def classify(title: str, source: Source, *, duration: int | None = None,
     if not found:
         return None
     league, teams = found
+    if source.title_must and not re.search(source.title_must, norm):
+        return None
     if source.only and league not in source.only:
         return None
     return Classified(league, teams, detect_format(norm, duration), detect_lang(norm, source, audio_lang))
