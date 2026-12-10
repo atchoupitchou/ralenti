@@ -1987,14 +1987,20 @@
   /** « Langue de l'appli »: [code, label, chosen]; null follows the TV's or the browser's. */
   var UI_NAMES = { pt: "Português (Portugal)", "pt-BR": "Português (Brasil)" };
   function uiName(code) { return UI_NAMES[code] || OWN_NAMES[code] || code; }
+  /** Both lists in one order (UX): by the name shown, Latin scripts first; others after. */
+  var LANG_ORDER = ["de", "en", "es", "fr", "it", "nl", "pt", "pt-BR", "vi", "tr", "el", "ar", "th", "ja"];
+  function byLangOrder(a, b) {
+    var i = LANG_ORDER.indexOf(a), j = LANG_ORDER.indexOf(b);
+    return (i < 0 ? 99 : i) - (j < 0 ? 99 : j) || (a < b ? -1 : a > b ? 1 : 0);
+  }
   function appLangChoices() {
     var auto = t(TV ? "app_lang_auto" : "web_app_lang_auto", uiName(AUTO_UI));
-    return [[null, auto, !prefs.uiLang, AUTO_UI]].concat(Object.keys(ALL).map(function (code) { return [code, uiName(code), prefs.uiLang === code]; }));
+    return [[null, auto, !prefs.uiLang, AUTO_UI]].concat(Object.keys(ALL).sort(byLangOrder).map(function (code) { return [code, uiName(code), prefs.uiLang === code]; }));
   }
   /** « Résumés en premier dans »: null follows the app's language. */
   function vidLangChoices() {
     var langs = commentaryLanguages();
-    return [[null, t("vid_lang_app"), !prefs.language, UI]].concat(Object.keys(langs).map(function (code) { return [code, langs[code], prefs.language === code]; }));
+    return [[null, t("vid_lang_app"), !prefs.language, UI]].concat(Object.keys(langs).sort(byLangOrder).map(function (code) { return [code, langs[code], prefs.language === code]; }));
   }
   function setUiLang(code) {
     if ((prefs.uiLang || null) === code) return;
@@ -2008,8 +2014,8 @@
         return button({ class: "chip" + (c[2] ? " on" : ""), "data-key": key + (c[0] || "auto"), onclick: function () { pick(c[0]); } }, c[1]);
       }));
     };
-    return [el("h3", null, t("app_lang")), row(appLangChoices(), setUiLang, "ui-"),
-      el("h3", null, t("vid_lang")), row(vidLangChoices(), function (c) { setVidLang(c, onChange); }, "l-")];
+    return [el("div", { class: "section lang" }, el("h2", null, t("app_lang")), row(appLangChoices(), setUiLang, "ui-")),
+      el("div", { class: "section lang" }, el("h2", null, t("vid_lang")), row(vidLangChoices(), function (c) { setVidLang(c, onChange); }, "l-"))];
   }
 
   /** Where YouTube sees the visitor: found from the network, none, or a country picked by hand. */
@@ -2046,7 +2052,7 @@
             button({ class: "icon-btn", "data-key": "down-" + l.key, "aria-label": "↓", html: ICON.down, disabled: i === shown.length - 1, onclick: function () { move(l.key, 1); } }));
         }))));
     }
-    page.appendChild(el("div", { class: "section lang" }, el("h2", null, t("lang_t")), languageChips(render)));
+    languageChips(render).forEach(function (sec) { page.appendChild(sec); });
 
     page.appendChild(el("div", { class: "section" }, el("h2", null, t("web_country")), el("p", null, t("web_country_h")), countrySelect()));
     if (hasVpnOffers()) page.appendChild(el("div", { class: "section" }, el("h2", null, t("vpn_title")), el("p", null, t("web_vpn_intro")),

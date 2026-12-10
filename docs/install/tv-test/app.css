@@ -950,5 +950,3 @@ html.tv .tvc.tvl:focus .t2 { color: #555; }
 /* 0.18, Settings › Langue on TVs: the « follow » choice over two columns, long names on two lines. */
 .tvs-lang.auto { grid-column: span 2; }
 .tvs .tvs-lang b { white-space: normal; line-height: 1.15; }
-/* In the browser: the two choices under the panel's title. */
-.section.lang h3 { margin: 14px 0 8px; font-size: 14px; color: var(--muted); font-weight: 600; }
