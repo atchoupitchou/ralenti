@@ -224,7 +224,7 @@ def where_parts(v: dict) -> tuple[str, str]:
     units = places(r.get("blocked") or r["allowed"])
     ps = [n for u in units for n in u]
     whole = join(ps)
-    if len(units) <= 3:
+    if len(units) <= 4:  # « and 1 more » would hide one name for nothing
         return T(key, places=whole), ""
     if len(units) <= 6:
         shown = [n for u in units[:3] for n in u]
