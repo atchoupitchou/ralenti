@@ -40,6 +40,11 @@ def set_lang(lang: str) -> None:
     L = lang
 
 
+def bar_code(lang: str) -> str:
+    """The language's code for the site's bar and hreflang ("pt-BR" for the folder "pt-br")."""
+    return "fr" if lang == "fr" else TEXTS[lang]["html_lang"]
+
+
 def T(key: str, **kw) -> str:
     """A text of the page's language (not French), filled with kw."""
     v = TEXTS[L][key]
@@ -508,12 +513,11 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
                 f'<meta name="twitter:image" content="{e(image[0])}">\n') if image else ""
     # The same page in each language: hreflang both ways, x-default to English (scope), the bar's menu.
     path = canonical[len(SITE) + len(P()):]
-    pages = {l: ("" if l == "fr" else "/" + l) + path for l in LANGS}
-    alt = "".join(f'<link rel="alternate" hreflang="{"fr" if l == "fr" else TEXTS[l]["html_lang"]}" href="{SITE}{u}">\n'
-                  for l, u in pages.items())
+    pages = {bar_code(l): ("" if l == "fr" else "/" + l) + path for l in LANGS}
+    alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{u}">\n' for l, u in pages.items())
     if "en" in pages:
         alt += f'<link rel="alternate" hreflang="x-default" href="{SITE}{pages["en"]}">\n'
-    bar_html, bar_css = sitebar.site_bar(L, "/", pages=pages)
+    bar_html, bar_css = sitebar.site_bar(bar_code(L), "/", pages=pages)
     ld = ld + [{"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": canonical,
                 "inLanguage": "fr" if L == "fr" else TEXTS[L]["html_lang"]}]
     if L == "fr":
