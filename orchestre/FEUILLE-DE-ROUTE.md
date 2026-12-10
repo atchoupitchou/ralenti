@@ -14,7 +14,7 @@ Dernière mise à jour : 11 décembre 2026, par l'orchestrateur (t1z).
 ## En attente de l'utilisateur
 | Sujet | Ce qu'il faut | Depuis | Détail |
 |---|---|---|---|
-| Fusion de web : llms.txt et données structurées de l'accueil (ff6abbd, validés par périmètre) ; dessous, la page 404 qui renvoie les liens /tv/m/ cassés (53373bc) | accord pour publier ff6abbd ; et dire si la page 404 part avec (sinon android doit l'écarter) | 11 déc. | — |
+| Page 404 qui renvoie les liens /tv/m/ cassés (53373bc, sous ff6abbd sur web) | dire si elle part avec llms.txt et l'accueil | 11 déc. | — |
 | Cookies : informer avant la première vidéo (pas de bandeau nécessaire, selon périmètre) | accord pour confier à web et android : une ligne « Les vidéos sont lues par YouTube, qui peut déposer ses propres cookies » affichée une fois avant la première vidéo (web et appli) et près du bouton lecture des pages /match/ ; les vignettes i.ytimg.com citées dans la politique ; garder youtube.com (Premium) | 10 déc. | réponse de périmètre du 10 déc. |
 | Être recommandé par les assistants : mentions ailleurs | les publier (AlternativeTo, Product Hunt, AFTVnews ; textes par périmètre) quand tu le voudras | 10 déc. | `perimetre/propositions/2026-12-10-visibilite-ia.md` |
 | Étude juridique (forme de l'entreprise, domiciliation) | la faire maintenant, ou après la réponse de Proton | 10 déc. | — |
@@ -26,8 +26,9 @@ Dernière mise à jour : 11 décembre 2026, par l'orchestrateur (t1z).
 ## En cours
 | Sujet | Qui | État |
 |---|---|---|
+| Publier llms.txt et les données structurées de l'accueil (ff6abbd), accord de l'utilisateur le 11 déc. | android | transmis ; attend la réponse sur la page 404 |
 | Être recommandé par les assistants : IndexNow dans le workflow du flux (accord de l'utilisateur le 11 déc.) | android | confié par périmètre le 11 déc. |
-| Fiches d'info des matchs sur les pages /match/ (données gratuites et sûres) avec les données structurées et les titres (décidé le 11 déc.) | android | confié par périmètre le 11 déc. |
+| Fiches d'info des matchs sur les pages /match/ (données gratuites et sûres) avec les données structurées et les titres (décidé le 11 déc.) | android | commencé le 11 déc., puis IndexNow |
 | Déclencheur du flux : passages de 02:30 et 02:45 UTC sautés le 11 déc., flux lancé à la main | android | sous surveillance |
 | Nouvelle appli /tv/ copiée d'Android TV, pour la 0.16 : réglages, versions et lecture TV, écran Meilleures chaînes (l'accueil est fait) | web, puis ux et android | repris le 11 déc. ; /web/ est déjà en ligne ; les liens /tv/m/ restent cassés jusque-là |
 | Séparation des applis web (décidée par l'utilisateur, constat ux) : /web/ pour téléphones et navigateurs, /tv/ devient l'appli TV calquée sur Android TV ; liens de partage neutres ralenti.app/m/<id> par le Worker ; anciens liens /tv/m/ cassés, accepté | web (les applis), android (le Worker), ux relit | web : accueil TV (15e41b5, validé par ux) et construction en deux applis avec renvois et liens du site vers /web/ (eec013f) faits ; suite : réglages TV, versions et lecture TV, écran Meilleures chaînes ; android : Worker /m/<id> prêt, déployé quand /web-test/ existera |
