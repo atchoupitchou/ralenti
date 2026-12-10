@@ -54,6 +54,11 @@ def T(key: str, **kw) -> str:
     return v
 
 
+def lower(text: str) -> str:
+    """The first letter lowered, inside a sentence; German keeps its nouns' capital."""
+    return text if TEXTS[L].get("keep_case") else text[0].lower() + text[1:]
+
+
 def plural(key: str, n: int, **kw) -> str:
     one, many = TEXTS[L][key]
     return (one if n == 1 else many).format(n=n, **kw)
@@ -348,7 +353,7 @@ def summary(m: dict, name: str) -> str:
         free = sum(1 for v in vids if everywhere(v))
         return (T("summary", name=name, versions=plural("n_versions", len(vids)),
                   channels=plural("n_channels", len(channels)), langs=join(langs), dur=minutes(longest["dur"]),
-                  channel=e(longest["channel"]), where=e(w[0].lower() + w[1:]))
+                  channel=e(longest["channel"]), where=e(lower(w)))
                 + (plural("free", free) if free else T("free_none")))
     long_txt = (f"La plus longue dure {minutes(longest['dur'])} ({e(longest['channel'])} ; où elle passe : "
                 f"{e(w).lower() if w.startswith('Partout') else e(w)}). ")
@@ -830,7 +835,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
         fmt = FMT.get(v["fmt"], "Vidéo" if fr else T("video"))
         ld.append({"@context": "https://schema.org", "@type": "VideoObject", "name": v["title"],
                    "description": (f"{fmt} de {name} ({lname}), publié par {v['channel']}." if fr else
-                                   T("video_desc", name=name, league=lname, fmt=fmt.lower(), channel=v["channel"])),
+                                   T("video_desc", name=name, league=lname, fmt=lower(fmt), channel=v["channel"])),
                    "thumbnailUrl": f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg",
                    "uploadDate": datetime.fromtimestamp(v["published"], timezone.utc).isoformat(),
                    "duration": iso_duration(v["dur"]), "inLanguage": v["lang"],
@@ -1112,8 +1117,8 @@ def game_name(g: dict, score: bool = True) -> str:
 
 def short_label(label: str) -> str:
     """"Phase de ligue · Journée 6" -> "J6"; other labels as they are."""
-    m = re.search(r"(\d+)$", label)
-    if not m or label in ROUND_NAMES():
+    m = re.search(r"(\d+)(?!.*\d)", label) if numbered(label) else None
+    if not m:
         return label
     return f"J{m.group(1)}" if L == "fr" else T("md_short", n=m.group(1))
 
@@ -1125,12 +1130,12 @@ def ROUND_NAMES() -> set[str]:
 def numbered(label: str) -> bool:
     """A round with a number ("Journée 14", "Matchday 14"), not a week or a stage."""
     week = TEXTS[L]["week_of"].split("{")[0] if L != "fr" else "Semaine du "
-    return bool(re.search(r"\d+$", label)) and not label.startswith(week) and label not in ROUND_NAMES()
+    return bool(re.search(r"\d", label)) and not label.startswith(week) and label not in ROUND_NAMES()
 
 
 def anchor(label: str) -> str:
     """#j14 for a numbered round, in every language (the round's id on the league page)."""
-    m = re.search(r"(\d+)$", label) if numbered(label) else None
+    m = re.search(r"(\d+)(?!.*\d)", label) if numbered(label) else None
     return f"j{m.group(1)}" if m else slug_of(label)
 
 
