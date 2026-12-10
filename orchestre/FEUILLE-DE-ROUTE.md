@@ -25,7 +25,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 | Sujet | Qui | État |
 |---|---|---|
 | Appli Samsung hors store (paquet 0.13.0 et guide sur ralenti.app/samsung/) : premier essai sur une vraie TV ; à vérifier : ouverture de l'appli YouTube, TizenBrew Installer sur les TV 2025-26, nouvelle signature d'un .wgt déjà signé ; paquet à reconstruire pour l'écran hors connexion en japonais | web | attend l'essai d'un ami de l'utilisateur ; testé seulement sur l'émulateur Tizen 10 |
-| Filtre ?equipe= sur les pages de compétition (demandé par web) | android | transmis par ux |
+| Refonte du haut des pages de compétition /match/<ligue>/ : frise des journées, filtre d'équipe (?equipe=), journée à venir sur une ligne (décidée par l'utilisateur, constat ux) | android | commencée le 10 déc. ; ux relit ensuite |
 | Japonais dans l'appli (ja) | android, web | le site est en japonais ; Android : prochaine étape, avec la police Noto Sans JP, dans la version de test 0.15.0-test.1 ; web : tout est prêt (textes web, police, dates), attend values-ja sur main, puis reconstruit /tv-test/ |
 | Néerlandais, turc, grec dans l'appli (nl, tr, el) | android, web | le site est traduit ; Android : pas commencés, à faire avec ja dans 0.15.0-test.1 ; web : prêt, attend values-nl/tr/el, puis retire « l'appli s'ouvre en anglais pour l'instant » des sites |
 
