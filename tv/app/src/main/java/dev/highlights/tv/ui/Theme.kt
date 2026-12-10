@@ -346,7 +346,8 @@ fun OptionTile(
     val shape = RoundedCornerShape(14.dp)
     Surface(
         onClick = onClick,
-        modifier = modifier.size(width, height),
+        // Arabic's lines are taller (Noto Sans Arabic): 15 % more room, or a tile's last line is cut.
+        modifier = modifier.size(width, if (arabic()) height * 1.15f else height),
         shape = ClickableSurfaceDefaults.shape(shape),
         colors = rowColors(),
         border = ClickableSurfaceDefaults.border(

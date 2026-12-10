@@ -136,7 +136,7 @@
     <string name="vpn_apps">التطبيقات: %1$s</string>
     <string name="vpn_free_limited">مجاني، لكن دون اختيار البلد</string>
     <string name="player_builtin">داخل Ralenti</string>
-    <string name="player_builtin_h">يبقى في التطبيق (وإلا YouTube)</string>
+    <string name="player_builtin_h">يبقى في التطبيق، وإلا ففي YouTube</string>
     <string name="player_loading">جارٍ التحميل…</string>
     <string name="player_keys">OK إيقاف مؤقت · ◀ ▶ تقديم وترجيع · ▲ ▼ الدقة · Back خروج</string>
     <string name="player_keys_paused">OK تشغيل · ◀ ▶ تقديم وترجيع · ▲ ▼ الدقة · Back خروج</string>

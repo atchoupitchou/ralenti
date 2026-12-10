@@ -434,7 +434,7 @@ private fun LanguagePicker(choices: List<LangChoice>, selected: String?, first: 
                         onClick = { onPick(c.code) },
                         // Into the tab: on the checked one, as the presets (UX).
                         modifier = if (first != null && c.code == selected) Modifier.focusRequester(first) else Modifier,
-                        width = tileWidth * span + gap * (span - 1), height = if (arabic()) 100.dp else 88.dp, padV = 8.dp,
+                        width = tileWidth * span + gap * (span - 1), height = 88.dp, padV = 8.dp,
                     ) {
                         Text(langFlag(c.flagOf), fontSize = 18.sp, lineHeight = 26.sp)
                         // « Português (Portugal) » on two lines rather than cut.
@@ -887,7 +887,8 @@ private fun SmallTile(selected: Boolean, title: String, hint: String, width: Dp 
     // Room for a two-line hint, never cut.
     OptionTile(selected, onClick, modifier = modifier, width = width, height = 84.dp) {
         Text(title, color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-        Text(hint, color = Muted, fontSize = 13.sp, lineHeight = 16.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        // No ellipsis: with Arabic's taller lines Compose cut the hint to one line when the tile is tight.
+        Text(hint, color = Muted, fontSize = 13.sp, lineHeight = 16.sp, maxLines = 2)
     }
 }
 
