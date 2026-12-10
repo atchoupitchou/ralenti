@@ -42,6 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
@@ -358,8 +359,12 @@ private fun Controls(match: Match, source: SourceInfo?, playing: Boolean, pos: D
             // stops at our bar and never covers it.
             .padding(bottom = 52.dp)
             // Dark enough to read the help line and the channel on a white picture (UX, 10 Dec 2026).
-            .background(Brush.verticalGradient(0f to Color.Transparent, 0.4f to Color.Black.copy(alpha = 0.72f),
-                1f to Color.Black.copy(alpha = 0.9f)))
+            // ... and fades out over its last 20 dp instead of ending on a straight edge.
+            .drawBehind {
+                val fade = (20.dp.toPx() / size.height).coerceIn(0f, 0.3f)
+                drawRect(Brush.verticalGradient(0f to Color.Transparent, 0.4f to Color.Black.copy(alpha = 0.72f),
+                    (1f - fade) to Color.Black.copy(alpha = 0.9f), 1f to Color.Transparent))
+            }
             .padding(start = 48.dp, end = 48.dp, top = 60.dp, bottom = 12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {

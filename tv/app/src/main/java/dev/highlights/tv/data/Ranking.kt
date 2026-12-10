@@ -43,7 +43,7 @@ object Ranking {
         // language, then the most watched (the user's yes, 10 Dec 2026).
         if (usual.size < 2 || usual.any { it.views == null } || usual.maxOf { it.views!! } < VIEWS_MIN) return usual
         return usual.sortedWith(compareByDescending<Video> { it.availableIn(country) != false }
-            .thenByDescending { when (it.lang) { prefs.language -> 2; "en" -> 1; else -> 0 } }
+            .thenByDescending { it.lang == prefs.language }  // English is no second language here (UX, as /tv and /web)
             .thenByDescending { it.views })
     }
 
