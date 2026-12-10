@@ -20,12 +20,11 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 | CLAUDE.md | la ligne « un seul émulateur à la fois, Android ou Tizen » | 9 déc. | — |
 | Étude de l'accueil (ux) | choisir entre les pistes A, B et C pour ~30 compétitions (les préréglages qui en sont sortis sont livrés, de 0.11 à 0.14) | 9 déc. | https://claude.ai/artifact/DJdimuuwmR7snYWrv3hkhf |
 | Mentions légales | garder le nom ou passer à la variante anonyme, prête sur la branche web (4c846b7, `legal.py --anonymous`) | 10 déc. | — |
-| Fusion dans main des branches perimetre et orchestre | accord pour qu'android fusionne (CLAUDE.md avec le rôle d'orchestrateur, feuille de route déplacée) | 10 déc. | — |
+| Fusion dans main des branches perimetre, orchestre et web | accord pour qu'android fusionne : CLAUDE.md avec le rôle d'orchestrateur et feuille de route déplacée ; sur web, 77c5ceb (« prix en euros, relevés depuis la France » sous le tableau VPN, 13 langues) et 4c846b7 (variante anonyme des mentions, en réserve, rien de publié) | 10 déc. | — |
 
 ## En cours
 | Sujet | Qui | État |
 |---|---|---|
-| Remarque de l'agent UX sur la devise des pages /vpn/ | web | transmise le 10 déc. |
 | Filtre ?equipe= sur les pages de compétition (demandé par web) | android | transmis par ux |
 | Japonais dans l'appli (ja) | android, web | le site est en japonais ; Android : prochaine étape, avec la police Noto Sans JP, dans la version de test 0.15.0-test.1 ; web : tout est prêt (textes web, police, dates), attend values-ja sur main, puis reconstruit /tv-test/ |
 | Néerlandais, turc, grec dans l'appli (nl, tr, el) | android, web | le site est traduit ; Android : pas commencés, à faire avec ja dans 0.15.0-test.1 ; web : prêt, attend values-nl/tr/el, puis retire « l'appli s'ouvre en anglais pour l'instant » des sites |
@@ -50,6 +49,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## Fait récemment
 | Date | Quoi |
 |---|---|
+| 10 déc. | Remarque UX sur la devise traitée par web : « prix en euros, relevés depuis la France » sous le tableau VPN (77c5ceb, sur la branche web) |
 | 10 déc. | Relecture UX en ligne : liens et pages /vpn/ traduites, /samsung/, « Regarder dans le navigateur » : bons |
 | 10 déc. | Branche web fusionnée et en ligne (4f0ba0d) : page d'un match dans l'appli web (/tv-test/), lecteur pour match bloqué, /samsung/, bouton « Regarder dans le navigateur », liens vers /vpn/ |
 | 10 déc. | Heures de coup d'envoi de la J1 dans le feed (champ kickoff, 37 matchs), lues une fois par jour sur data.j-league.or.jp |
