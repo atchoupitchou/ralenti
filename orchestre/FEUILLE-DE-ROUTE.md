@@ -1,0 +1,65 @@
+# Feuille de route de Ralenti
+
+Une page pour savoir ce qui est en cours, ce qui attend l'utilisateur, ce qui est prévu et ce qui
+vient d'être fait, tous agents confondus.
+
+**Règles de tenue :**
+- Mise à jour à chaque étape qui commence ou qui finit.
+- Les agents signalent leurs étapes avec `hc send`.
+- Le détail reste dans les propositions (`perimetre/propositions/`), les études et les commits.
+  Ici, une ligne par sujet et un lien.
+
+Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
+
+## En attente de l'utilisateur
+| Sujet | Ce qu'il faut | Depuis | Détail |
+|---|---|---|---|
+| Fusion dans main des branches perimetre et orchestre | la confirmer directement à android (t1q), qui te le demande | 10 déc. | — |
+| Étude visibilité des résumés et droits TV (périmètre) | la lire et l'annoter | 10 déc. | https://claude.ai/artifact/DhC97P38FxgaPQkaMpSqgk |
+| Étude juridique (forme de l'entreprise, domiciliation) | la faire maintenant, ou après la réponse de Proton | 10 déc. | — |
+| Store Samsung | forme de l'entreprise, compte Seller Office, sauvegarde du certificat d'auteur, écran VPN dans la version store | 9 déc. | `perimetre/propositions/2026-12-09-store-samsung.md` |
+| CLAUDE.md | la ligne « un seul émulateur à la fois, Android ou Tizen » | 9 déc. | — |
+| Étude de l'accueil (ux) | choisir entre les pistes A, B et C pour ~30 compétitions (les préréglages qui en sont sortis sont livrés, de 0.11 à 0.14) | 9 déc. | https://claude.ai/artifact/DJdimuuwmR7snYWrv3hkhf |
+| Mentions légales | garder le nom ou passer à la variante anonyme, prête sur la branche web (4c846b7, `legal.py --anonymous`) | 10 déc. | — |
+
+## En cours
+| Sujet | Qui | État |
+|---|---|---|
+| Filtre ?equipe= sur les pages de compétition (demandé par web) | android | transmis par ux |
+| Japonais dans l'appli (ja) | android, web | le site est en japonais ; Android : prochaine étape, avec la police Noto Sans JP, dans la version de test 0.15.0-test.1 ; web : tout est prêt (textes web, police, dates), attend values-ja sur main, puis reconstruit /tv-test/ |
+| Néerlandais, turc, grec dans l'appli (nl, tr, el) | android, web | le site est traduit ; Android : pas commencés, à faire avec ja dans 0.15.0-test.1 ; web : prêt, attend values-nl/tr/el, puis retire « l'appli s'ouvre en anglais pour l'instant » des sites |
+
+## Prévu
+| Quand | Sujet | Qui | Détail |
+|---|---|---|---|
+| après 0.15.0-test.1 | score de chaque match dans le feed, seulement quand il est sûr (source : football-data), demandé par web et ux, pour la page d'un match | android | — |
+| mi-décembre | calendriers Liga MX Clausura 2027 et LPF Apertura 2027 | périmètre | `perimetre/calendriers/2026-27.json` |
+| lundi 14 déc. | refaire l'étude de trafic (page France, Web Analytics) et redonner à l'utilisateur le texte du recours Proton à jour | périmètre | `perimetre/etudes/2026-12-09-trafic.md` |
+| lundi 14 déc. | recours Proton : l'utilisateur l'envoie à partners@proton.me (décidé le 10 déc. : attendre que l'audience progresse) ; l'orchestrateur le lui rappelle | utilisateur | `perimetre/propositions/2026-12-09-affiliation-proton.md` |
+| à fixer | prise de contact avec Wiloo (Ligue des champions visible en France) | utilisateur | `perimetre/propositions/2026-12-09-c1-en-france.md` |
+| quand le japonais est en ligne dans l'appli | arabe (ar, de droite à gauche), pour la Saudi Pro League ; périmètre le transmet alors | android, web | `perimetre/AJOUTS.md`, étape 6 |
+| après Proton | autres affiliations : Surfshark, NordVPN, ExpressVPN | périmètre, puis l'utilisateur | `perimetre/propositions/2026-12-09-affiliation-proton.md` |
+| quand le score est dans le feed | relecture en ligne de la page d'un match (fr + une autre langue) | ux | — |
+| à la prochaine version de test | relecture : nl, tr, el et ja dans l'appli, heures de la J1 sur les cartes (sur la Philips) | ux | — |
+| après la page d'un match sur le web | page des versions sur TV (score, journée, autres matchs), à proposer à l'utilisateur | ux | — |
+| février 2027 | K League 1, et le coréen (ko) | périmètre, puis android et web | `perimetre/propositions/2026-12-09-japon-coree.md` |
+| février 2027 | Eliteserien (Norvège), qui reprend en mars | périmètre | — |
+| début février 2027 | rappeler à l'utilisateur K League 1 + coréen et Eliteserien | orchestrateur | — |
+| à décider | prochains championnats : Écosse, Autriche, Croatie, Tchéquie, Hongrie | utilisateur | `perimetre/propositions/2026-12-09-uefa-11-20.md` |
+
+## Fait récemment
+| Date | Quoi |
+|---|---|
+| 10 déc. | Branche web fusionnée et publiée (02d1b25), cache purgé : « Prix en euros, relevés depuis la France » en ligne sous le tableau /vpn/ ; variante anonyme des mentions en réserve |
+| 10 déc. | Étude « visibilité des résumés sur YouTube et droits TV par championnat », demandée par l'utilisateur (`perimetre/etudes/2026-12-10-visibilite-et-droits.md`, 77f644b, sur la branche perimetre) |
+| 10 déc. | Remarque UX sur la devise traitée par web : « prix en euros, relevés depuis la France » sous le tableau VPN (77c5ceb, sur la branche web) |
+| 10 déc. | Relecture UX en ligne : liens et pages /vpn/ traduites, /samsung/, « Regarder dans le navigateur » : bons |
+| 10 déc. | Branche web fusionnée et en ligne (4f0ba0d) : page d'un match dans l'appli web (/tv-test/), lecteur pour match bloqué, /samsung/, bouton « Regarder dans le navigateur », liens vers /vpn/ |
+| 10 déc. | Heures de coup d'envoi de la J1 dans le feed (champ kickoff, 37 matchs), lues une fois par jour sur data.j-league.or.jp |
+| 10 déc. | Version 0.14.0 publique : J1 League dans Scout |
+| 10 déc. | Site : page VPN, pages « ce qu'on voit depuis ton pays » (30 pays), mentions légales, confidentialité et à propos, en 13 langues |
+| 9 déc. | Analyse du refus de Proton, plan de recours, liste de contrôle pour les affiliations |
+| 9 déc. | Ligue des champions visible en France grâce aux chaînes officielles des clubs (15 chaînes) |
+| 9 déc. | Pro League (Belgique) et Super League (Grèce) ; site en néerlandais, turc et grec |
+| 9 déc. | Canal de test, accord de l'utilisateur avant chaque version publique, page des nouveautés |
+| 9 déc. | Études : store Samsung, indice UEFA, championnats classés 11 à 20, Qatar, Japon et Corée |

@@ -9,8 +9,8 @@ with the install site from GitHub Pages at ralenti.app; clients read it.
 |---|---|---|---|---|---|
 | Folder | `~/git/youtube` | `~/git/youtube/.claude/worktrees/web` | `~/git/youtube/.claude/worktrees/perimetre` | `~/git/youtube/.claude/worktrees/ux` | `~/git/youtube/.claude/worktrees/orchestre` |
 | Branch | `main` | `web` | `perimetre` | `ux` | `orchestre` |
-| herdr tab | `Ralenti.app / android` | `Ralenti.app / web` | `Ralenti.app / perimetre` | `Ralenti.app / ux` | `Ralenti.app / orchestrateur` |
-| Address (9 Dec 2026) | `t1q`, also named `android` | `t17` | `t1v` | `t1w` | (to fill in when started) |
+| herdr tab | `Ralenti.app / android` | `Ralenti.app / web` | `Ralenti.app / perimetre` | `Ralenti.app / ux` | `Ralenti.app / orchestre` |
+| Address (10 Dec 2026) | `t1q`, also named `android` | `t17` | `t1v` | `t1w` | `t1z` |
 | Owns | `tv/`, `backend/`, `docs/site/matches.py` | `web/`, the install site: `docs/site/build.py` and `docs/install/` | `perimetre/` | `ux/` | `orchestre/`, with `orchestre/FEUILLE-DE-ROUTE.md` |
 
 Names: "main" and "android" are the same agent, and so are "web" and "t17". An address changes when
