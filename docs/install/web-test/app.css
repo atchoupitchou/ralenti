@@ -950,3 +950,22 @@ html.tv .tvc.tvl:focus .t2 { color: #555; }
 /* 0.18, Settings › Langue on TVs: the « follow » choice over two columns, long names on two lines. */
 .tvs-lang.auto { grid-column: span 2; }
 .tvs .tvs-lang b { white-space: normal; line-height: 1.15; }
+/* « Sans spoilers »: the two teams' codes on their colours in place of a thumbnail; the mark by the switch. */
+.nospoil { position: absolute; inset: 0; display: flex; }
+.nospoil > span { flex: 1; display: grid; place-items: center; color: #fff; font-family: "Big Shoulders", Impact, sans-serif;
+  font-weight: 800; font-size: 24px; font-size: clamp(16px, 16cqw, 56px); letter-spacing: .02em; text-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.nospoil > span.light { color: #111; text-shadow: none; }
+.pic, .thumb, .th, .tvh-bd, .tvm-bd, .poster { container-type: inline-size; }
+.tvh-bd .nospoil, .tvm-bd .nospoil { opacity: .55; }
+.tvh-bd .nospoil > span, .tvm-bd .nospoil > span { font-size: 14cqw; }
+.poster.spoilfree .nospoil { z-index: 0; }
+.poster.spoilfree > :not(.nospoil) { position: relative; z-index: 1; }
+.spoil-mark { border: 1px solid var(--line, rgba(255,255,255,.18)); background: none; color: var(--muted); border-radius: 999px;
+  padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; margin-right: 8px; }
+.spoil-mark:hover, .spoil-mark:focus { color: #fff; }
+html.tv .spoil-mark { font-size: calc(15 * var(--dp)); padding: calc(8 * var(--dp)) calc(14 * var(--dp)); border-radius: calc(20 * var(--dp)); margin-right: calc(10 * var(--dp)); }
+html.tv .spoil-mark:focus { background: #fff; color: #111; outline: none; }
+.tvs-spoil .option { align-items: flex-start; }
+.tvs-spoil .sub { display: block; color: var(--muted); font-size: calc(13 * var(--dp)); margin-top: calc(4 * var(--dp)); }
+.tvs-spoil .option.tvs-lang { grid-column: span 2; }
+@media (max-width: 519px) { .spoil-mark { padding: 4px 8px; font-size: 12px; margin-right: 4px; } }
