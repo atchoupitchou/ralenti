@@ -23,15 +23,14 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## En cours
 | Sujet | Qui | État |
 |---|---|---|
-| Fusion de perimetre (jusqu'à f3f0a7c) puis web (c955921, aa53746) dans main, publication du site : table des droits et colonne « Diffuseur en {pays} » (accord de l'utilisateur le 10 déc.) | android | demandée le 10 déc. |
 | Appli Samsung hors store (paquet 0.13.0 et guide sur ralenti.app/samsung/) : premier essai sur une vraie TV ; à vérifier : ouverture de l'appli YouTube, TizenBrew Installer sur les TV 2025-26, nouvelle signature d'un .wgt déjà signé ; paquet à reconstruire pour l'écran hors connexion en japonais | web | attend l'essai d'un ami de l'utilisateur ; testé seulement sur l'émulateur Tizen 10 |
-| Refonte du haut des pages de compétition /match/<ligue>/ : frise des journées, filtre d'équipe (?equipe=), journée à venir sur une ligne (décidée par l'utilisateur, constat ux) | android | commencée le 10 déc. ; ux relit ensuite |
-| Japonais dans l'appli (ja) | android, web | le site est en japonais ; Android : prochaine étape, avec la police Noto Sans JP, dans la version de test 0.15.0-test.1 ; web : tout est prêt (textes web, police, dates), attend values-ja sur main, puis reconstruit /tv-test/ |
-| Néerlandais, turc, grec dans l'appli (nl, tr, el) | android, web | le site est traduit ; Android : pas commencés, à faire avec ja dans 0.15.0-test.1 ; web : prêt, attend values-nl/tr/el, puis retire « l'appli s'ouvre en anglais pour l'instant » des sites |
+| Japonais dans l'appli (ja) | android, web | le site est en japonais ; Android : commencé le 10 déc., avec la police Noto Sans JP, dans la version de test 0.15.0-test.1 ; web : tout est prêt (textes web, police, dates), attend values-ja sur main, puis reconstruit /tv-test/ |
+| Néerlandais, turc, grec dans l'appli (nl, tr, el) | android, web | le site est traduit ; Android : commencés le 10 déc., à faire avec ja dans 0.15.0-test.1 ; web : prêt, attend values-nl/tr/el, puis retire « l'appli s'ouvre en anglais pour l'instant » des sites |
 
 ## Prévu
 | Quand | Sujet | Qui | Détail |
 |---|---|---|---|
+| maintenant | relecture en ligne du nouveau haut des pages /match/<ligue>/ | ux | — |
 | après le premier contrôle mensuel de la table | ligne sur l'écran « Bloqué ici » de l'appli (qui diffuse chez toi, d'où vient le résumé), avec l'avis d'ux ; version mineure | android, web, ux | `perimetre/propositions/2026-12-10-detenteurs-droits.md` |
 | après 0.15.0-test.1 | score de chaque match dans le feed, seulement quand il est sûr (source : football-data), demandé par web et ux, pour la page d'un match | android | — |
 | mi-décembre | calendriers Liga MX Clausura 2027 et LPF Apertura 2027 | périmètre | `perimetre/calendriers/2026-27.json` |
@@ -51,6 +50,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## Fait récemment
 | Date | Quoi |
 |---|---|
+| 10 déc. | En ligne (62ba903, cache purgé) : colonne « Diffuseur en {pays} » sur /vpn/pays/ avec la table des droits ; nouveau haut des pages /match/<ligue>/ (titre et chiffres, « Filtrer par équipe », frise des journées, journée à venir sur une ligne) |
 | 10 déc. | Colonne « Diffuseur en {pays} » des pages /vpn/pays/, 13 langues (c955921, aa53746, sur la branche web) |
 | 10 déc. | État de l'appli Samsung hors store envoyé à l'utilisateur par web |
 | 10 déc. | Table des détenteurs de droits TV (`perimetre/droits/2026-27.json`) : 120 cases, 79 affichables (59 de source officielle, 20 de presse), 12 indices du flux non affichés, 29 vides |
