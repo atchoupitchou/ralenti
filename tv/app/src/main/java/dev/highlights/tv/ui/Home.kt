@@ -643,6 +643,7 @@ private fun HeroInfo(m: Match, v: Video, league: League?, state: UiState, inLeag
             // Only the exception is shown: "available" is the normal case and needs no badge.
             if (available == false) Pill(stringResource(R.string.not_in, state.country ?: ""),
                 bg = Warn.copy(alpha = 0.25f), fg = Warn, icon = Icons.Default.Lock, size = 13)
+            else if (opensInYouTube(v, state)) Pill(stringResource(R.string.opens_youtube), bg = Color(0x33FFFFFF), size = 13)
             if (m.videos.size > 1) Text(stringResource(R.string.versions_n, m.videos.size), color = Muted, fontSize = 14.sp)
         }
     }
