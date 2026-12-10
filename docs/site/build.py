@@ -53,9 +53,8 @@ T: dict[str, dict[str, str]] = {
         leagues="Choisis tes compétitions et leur ordre : une rangée par ligue sur la télé, un filtre par ligue"
                 " sur le téléphone.",
         leagues_t="Tes ligues",
-        length="Un match sort souvent en plusieurs formats : les buts, un résumé, le match condensé. Ralenti "
-               "lance celui que tu préfères.",
-        length_t="Ta durée",
+        length="Ralenti voit d’où tu regardes. « Mon pays » montre ce qui passe chez toi, « Partout » ajoute le reste, avec un cadenas.",
+        length_t="Ton pays",
         lang_t="Ta langue",
         version="Version {v} · {n} Mo",
         versions_alt="Les versions d’un match, de la meilleure pour toi à la moins adaptée",
@@ -181,9 +180,8 @@ T: dict[str, dict[str, str]] = {
         leagues="Pick your competitions and their order: one row per league on the TV, one filter per league on"
                 " the phone.",
         leagues_t="Your leagues",
-        length="A game often comes out in several formats: the goals, highlights, the condensed match. Ralenti "
-               "plays the one you prefer.",
-        length_t="Your length",
+        length="Ralenti sees where you watch from. “My country” shows what plays where you are, “Everywhere” adds the rest, with a lock.",
+        length_t="Your country",
         lang_t="Your language",
         version="Version {v} · {n} MB",
         versions_alt="The versions of a game, from the best for you to the least suited",
@@ -309,9 +307,8 @@ T: dict[str, dict[str, str]] = {
         leagues="Wähle deine Wettbewerbe und ihre Reihenfolge: eine Reihe pro Liga auf dem Fernseher, ein "
                 "Filter pro Liga auf dem Handy.",
         leagues_t="Deine Ligen",
-        length="Ein Spiel erscheint oft in mehreren Formaten: die Tore, die Highlights, das ganze Spiel "
-               "kompakt. Ralenti spielt das ab, das du am liebsten magst.",
-        length_t="Deine Länge",
+        length="Ralenti sieht, von wo du schaust. „Mein Land“ zeigt, was bei dir läuft, „Überall“ zeigt den Rest dazu, mit einem Schloss.",
+        length_t="Dein Land",
         lang_t="Deine Sprache",
         version="Version {v} · {n} MB",
         versions_alt="Die Versionen eines Spiels, von der besten für dich bis zur am wenigsten passenden",
@@ -441,9 +438,8 @@ T: dict[str, dict[str, str]] = {
         leagues="Elige tus competiciones y su orden: una fila por liga en la tele, un filtro por liga en el "
                 "móvil.",
         leagues_t="Tus ligas",
-        length="Un partido suele salir en varios formatos: los goles, el resumen, el partido condensado. "
-               "Ralenti pone el que prefieres.",
-        length_t="Tu duración",
+        length="Ralenti ve desde dónde miras. «Mi país» muestra lo que se ve donde estás, «Todo» añade el resto, con un candado.",
+        length_t="Tu país",
         lang_t="Tu idioma",
         version="Versión {v} · {n} MB",
         versions_alt="Las versiones de un partido, de la mejor para ti a la menos adecuada",
@@ -569,9 +565,8 @@ T: dict[str, dict[str, str]] = {
         leagues="Scegli le tue competizioni e il loro ordine: una riga per lega sulla TV, un filtro per lega "
                 "sullo smartphone.",
         leagues_t="Le tue leghe",
-        length="Una partita esce spesso in più formati: i gol, la sintesi, la partita condensata. Ralenti fa "
-               "partire quello che preferisci.",
-        length_t="La tua durata",
+        length="Ralenti vede da dove guardi. «Il mio paese» mostra ciò che si vede da te, «Ovunque» aggiunge il resto, con un lucchetto.",
+        length_t="Il tuo paese",
         lang_t="La tua lingua",
         version="Versione {v} · {n} MB",
         versions_alt="Le versioni di una partita, dalla migliore per te alla meno adatta",
@@ -601,7 +596,7 @@ T: dict[str, dict[str, str]] = {
         tv3="In questa pagina, scegli <b>Scarica l’app</b>.",
         tv4="Android chiede se Downloader può installare app. È normale per un’app fuori dal Play Store: "
             "accetta (Impostazioni → App → Sicurezza → Origini sconosciute → Downloader).",
-        tv5="<b>Installa</b>, poi <b>Apri</b>. Una domanda ed è pronto: leghe e lingua sono scelte in base al tuo paese. Puoi cambiare tutto quando vuoi.",
+        tv5="<b>Installa</b>, poi <b>Apri</b>. Una domanda e sei pronto: leghe e lingua sono scelte in base al tuo paese. Puoi cambiare tutto quando vuoi.",
         tv_other_t="Sulla TV, in altro modo",
         tv_other1="<b>Da uno smartphone</b>: scarica il file sullo smartphone, poi invialo alla TV con l’app "
                   "«Send Files to TV».",
@@ -611,7 +606,7 @@ T: dict[str, dict[str, str]] = {
         st1="Apri il browser della TV: <b>Internet</b> su Samsung, <b>Browser web</b> su LG.",
         st2="Nella barra degli indirizzi, scrivi <code>ralenti.app/tv</code> con il telecomando.",
         st3="Aggiungi la pagina ai preferiti del browser. La prossima volta Ralenti è a due clic.",
-        st4="Una domanda ed è pronto: leghe e lingua sono scelte in base al tuo paese. Puoi cambiare tutto quando vuoi.",
+        st4="Una domanda e sei pronto: leghe e lingua sono scelte in base al tuo paese. Puoi cambiare tutto quando vuoi.",
         ios_t="Su iPhone o iPad",
         io1="Apri <code>ralenti.app/web</code> in Safari.",
         io2="Tocca <b>Condividi</b>, poi <b>Aggiungi alla schermata Home</b>.",
@@ -698,9 +693,8 @@ T: dict[str, dict[str, str]] = {
         leagues="Escolhe as tuas competições e a ordem delas: uma fila por liga na TV, um filtro por liga no "
                 "telemóvel.",
         leagues_t="As tuas ligas",
-        length="Um jogo sai muitas vezes em vários formatos: os golos, o resumo, o jogo condensado. O Ralenti"
-               " mostra o que preferes.",
-        length_t="A tua duração",
+        length="O Ralenti vê de onde estás a ver. «O meu país» mostra o que dá onde estás, «Tudo» junta o resto, com um cadeado.",
+        length_t="O teu país",
         lang_t="A tua língua",
         version="Versão {v} · {n} MB",
         versions_alt="As versões de um jogo, da melhor para ti à menos adequada",
@@ -818,8 +812,8 @@ T: dict[str, dict[str, str]] = {
         shot_alt='A tela inicial do Ralenti na TV: o último jogo em destaque e uma fileira por liga',
         leagues='Escolha suas competições e a ordem delas: uma fileira por liga na TV, um filtro por liga no celular.',
         leagues_t='Suas ligas',
-        length='Um jogo costuma sair em vários formatos: os gols, os melhores momentos, o jogo compacto. O Ralenti mostra o que você prefere.',
-        length_t='Sua duração',
+        length="O Ralenti vê de onde você assiste. “Meu país” mostra o que passa onde você está, “Tudo” acrescenta o resto, com um cadeado.",
+        length_t="Seu país",
         lang_t='Seu idioma',
         version='Versão {v} · {n} MB',
         versions_alt='As versões de um jogo, da melhor para você à menos adequada',
@@ -930,8 +924,8 @@ T: dict[str, dict[str, str]] = {
         shot_alt="หน้าแรกของ Ralenti บนทีวี: แมตช์ล่าสุดแสดงขนาดใหญ่ ตามด้วยแถวของแต่ละลีก",
         leagues="เลือกรายการที่ติดตามและเรียงลำดับเองได้ บนทีวีมีหนึ่งแถวต่อหนึ่งลีก บนมือถือมีตัวกรองตามลีก",
         leagues_t="ลีกของคุณ",
-        length="แต่ละแมตช์มักมีหลายรูปแบบ: เฉพาะประตู ไฮไลท์ หรือแมตช์แบบย่อ Ralenti จะเล่นแบบที่คุณชอบ",
-        length_t="ความยาวที่คุณชอบ",
+        length="Ralenti รู้ว่าคุณดูจากที่ไหน «ประเทศของฉัน» แสดงสิ่งที่ดูได้ในประเทศคุณ «ทุกที่» เพิ่มส่วนที่เหลือพร้อมรูปกุญแจ",
+        length_t="ประเทศของคุณ",
         lang_t="ภาษาของคุณ",
         version="เวอร์ชัน {v} · {n} MB",
         versions_alt="เวอร์ชันต่าง ๆ ของแมตช์ เรียงจากที่เหมาะกับคุณที่สุด",
@@ -1057,9 +1051,8 @@ T: dict[str, dict[str, str]] = {
         leagues="Chọn các giải bạn theo dõi và thứ tự của chúng: trên TV mỗi giải một hàng, trên điện thoại"
                 " mỗi giải một bộ lọc.",
         leagues_t="Giải đấu của bạn",
-        length="Một trận thường có nhiều định dạng: các bàn thắng, highlights, trận đấu rút gọn. Ralenti phát"
-               " định dạng bạn thích.",
-        length_t="Độ dài bạn chọn",
+        length="Ralenti biết bạn xem từ đâu. « Nước tôi » hiện những gì xem được chỗ bạn, « Mọi nơi » thêm phần còn lại, kèm ổ khóa.",
+        length_t="Quốc gia của bạn",
         lang_t="Ngôn ngữ của bạn",
         version="Phiên bản {v} · {n} MB",
         versions_alt="Các bản video của một trận, từ phù hợp nhất với bạn đến ít phù hợp nhất",
@@ -1190,9 +1183,8 @@ T: dict[str, dict[str, str]] = {
         leagues="Kies je competities en hun volgorde: een rij per competitie op de tv, een filter per competitie"
                 " op de telefoon.",
         leagues_t="Jouw competities",
-        length="Van een wedstrijd verschijnen vaak meerdere vormen: de doelpunten, de samenvatting, de "
-               "ingekorte wedstrijd. Ralenti speelt de vorm af die jij het liefst ziet.",
-        length_t="Jouw lengte",
+        length="Ralenti ziet waar je vandaan kijkt. „Mijn land” toont wat bij jou speelt, „Overal” voegt de rest toe, met een slotje.",
+        length_t="Je land",
         lang_t="Jouw taal",
         version="Versie {v} · {n} MB",
         versions_alt="De versies van een wedstrijd, van de beste voor jou tot de minst geschikte",
@@ -1317,9 +1309,8 @@ T: dict[str, dict[str, str]] = {
         leagues="Turnuvalarını ve sıralarını seç: televizyonda her turnuva için bir satır, telefonda her turnuva için "
                 "bir filtre.",
         leagues_t="Senin turnuvaların",
-        length="Bir maç çoğu zaman birkaç biçimde yayınlanır: goller, özet, kısaltılmış maç. Ralenti senin "
-               "tercih ettiğini oynatır.",
-        length_t="Senin süren",
+        length="Ralenti nereden izlediğini görür. « Ülkem » senin ülkende oynayanları gösterir, « Her yer » geri kalanını da ekler, kilit simgesiyle.",
+        length_t="Ülken",
         lang_t="Senin dilin",
         version="Sürüm {v} · {n} MB",
         versions_alt="Bir maçın versiyonları, sana en uygun olandan en az uygun olana",
@@ -1447,9 +1438,8 @@ T: dict[str, dict[str, str]] = {
         leagues="Διάλεξε τις διοργανώσεις σου και τη σειρά τους: μία σειρά ανά λίγκα στην τηλεόραση, ένα "
                 "φίλτρο ανά λίγκα στο κινητό.",
         leagues_t="Οι λίγκες σου",
-        length="Ένας αγώνας βγαίνει συχνά σε πολλές μορφές: τα γκολ, τα στιγμιότυπα, ο συμπτυγμένος αγώνας. "
-               "Το Ralenti παίζει αυτή που προτιμάς.",
-        length_t="Η διάρκειά σου",
+        length="Το Ralenti βλέπει από πού παρακολουθείς. «Η χώρα μου» δείχνει ό,τι παίζει εκεί που είσαι, το «Παντού» προσθέτει τα υπόλοιπα, με λουκέτο.",
+        length_t="Η χώρα σου",
         lang_t="Η γλώσσα σου",
         version="Έκδοση {v} · {n} MB",
         versions_alt="Οι εκδόσεις ενός αγώνα, από την καλύτερη για σένα ως τη λιγότερο κατάλληλη",
@@ -1574,9 +1564,8 @@ T: dict[str, dict[str, str]] = {
         shot_alt="テレビでのRalentiのホーム画面：最新の試合を大きく、その下にリーグごとの列",
         leagues="大会とその順番を選べます。テレビではリーグごとに1列、スマートフォンではリーグごとにフィルター。",
         leagues_t="好きなリーグ",
-        length="ひとつの試合にいくつもの形式があります：ゴール集、ハイライト、短縮版のフルマッチ。"
-               "Ralentiはあなたの好きな形式を再生します。",
-        length_t="好みの長さ",
+        length="Ralentiはどこから見ているかを判別します。「自分の国」はあなたの国で見られる動画を、「すべて」はそれ以外も鍵マーク付きで表示します。",
+        length_t="あなたの国",
         lang_t="実況の言語",
         version="バージョン {v} · {n} MB",
         versions_alt="試合のバージョン一覧。あなたに最適なものから順に",
