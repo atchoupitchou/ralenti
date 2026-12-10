@@ -370,7 +370,7 @@ private fun Rail(leagues: List<League>, selected: String?, expanded: Boolean, on
                     if (selected == lg.key) Modifier.focusRequester(current) else Modifier) {
                     Box(Modifier.size(34.dp, 26.dp).background(parseColor(lg.color), RoundedCornerShape(6.dp))
                         .padding(horizontal = 2.dp), contentAlignment = Alignment.Center) {
-                        Text(leagueCode(lg), fontFamily = Condensed, fontSize = 13.sp, color = Color.White, maxLines = 1)
+                        Text(leagueCode(lg), fontFamily = Scoreboard, fontSize = 13.sp, color = Color.White, maxLines = 1)
                     }
                 }
             }
@@ -432,7 +432,7 @@ private fun TopBar(state: UiState, actions: Actions, clubs: Pair<String, () -> U
         // Icons only; the name shows while the button has focus.
         TopButton(Icons.Default.Star, stringResource(R.string.best_channels), actions.openSources, top, compact = true)
         TopButton(Icons.Default.Settings, stringResource(R.string.settings), actions.openSettings,
-            top.focusProperties { right = FocusRequester.Cancel }, compact = true)
+            top.focusProperties { end = FocusRequester.Cancel }, compact = true)
     }
 }
 
@@ -528,7 +528,7 @@ private fun ShelfRow(shelf: Shelf, leagues: Map<String, League>, state: UiState,
             horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             val color = if (shelf.latest) Accent else shelf.league?.let { vivid(parseColor(it.color)) } ?: Accent
             Box(Modifier.size(4.dp, 16.dp).background(color, RoundedCornerShape(2.dp)))
-            Text((if (shelf.league != null && !shelf.inLeague) shelf.title.uppercase() else shelf.title.caps()), fontFamily = Condensed, fontSize = 16.sp,
+            Text((if (shelf.league != null && !shelf.inLeague) shelf.title.uppercase() else shelf.title.caps()), fontFamily = if (shelf.league != null && !shelf.inLeague) Scoreboard else Condensed, fontSize = 16.sp,
                 color = Color.White, letterSpacing = 0.8.sp)
             if (shelf.latest) Box(Modifier.size(8.dp).background(Accent, CircleShape))
             else if (shelf.league != null && !shelf.inLeague) Text(leagueEmoji(shelf.league), fontSize = 16.sp)
@@ -593,7 +593,7 @@ private fun LeagueTileCard(t: LeagueTile, onClick: () -> Unit) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Box(Modifier.size(34.dp, 26.dp).background(parseColor(t.league.color), RoundedCornerShape(6.dp))
                     .padding(horizontal = 2.dp), contentAlignment = Alignment.Center) {
-                    Text(leagueCode(t.league), fontFamily = Condensed, fontSize = 13.sp, color = Color.White, maxLines = 1)
+                    Text(leagueCode(t.league), fontFamily = Scoreboard, fontSize = 13.sp, color = Color.White, maxLines = 1)
                 }
                 Text(t.league.name, fontFamily = Condensed, fontSize = 17.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
@@ -652,11 +652,12 @@ private fun HeroInfo(m: Match, v: Video, league: League?, state: UiState, inLeag
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             // In a league, the rail already says which: no badge.
             if (!inLeague) league?.let { LeagueChip(it, size = 12) }
-            Text(LocalContext.current.matchDate(m), color = Muted, fontSize = 14.sp)
+            // Line heights set: Noto Sans Arabic's taller lines would push the facts onto the row title.
+            Text(LocalContext.current.matchDate(m), color = Muted, fontSize = 14.sp, lineHeight = 18.sp)
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             TeamLine(m.home, crest = 36.dp, size = 32)
-            Text("VS", fontFamily = Condensed, fontSize = 20.sp, color = Muted)
+            Text("VS", fontFamily = Scoreboard, fontSize = 20.sp, color = Muted)
             TeamLine(m.away, crest = 36.dp, size = 32)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -664,14 +665,14 @@ private fun HeroInfo(m: Match, v: Video, league: League?, state: UiState, inLeag
             val facts = Color(0xFFCCCCCC)
             // The league's own channel goes unsaid, as on the cards.
             if (src?.official != true) {
-                Text(src?.short ?: src?.name ?: v.src, color = facts, fontSize = 15.sp, maxLines = 1)
+                Text(src?.short ?: src?.name ?: v.src, color = facts, fontSize = 15.sp, lineHeight = 20.sp, maxLines = 1)
                 Text("·", color = Muted, fontSize = 15.sp)
             }
             Icon(VoiceIcon, feed.languages[v.lang] ?: v.lang, tint = facts, modifier = Modifier.size(17.dp))
             Text(LANG_FLAGS[v.lang]?.let { flag(it) } ?: v.lang.uppercase(), fontSize = 16.sp)
             Text("·", color = Muted, fontSize = 15.sp)
             Text(LocalContext.current.fmtLabel(v.fmt) + formatDuration(v.dur).let { if (it.isEmpty()) "" else " $it" },
-                color = facts, fontSize = 15.sp, maxLines = 1)
+                color = facts, fontSize = 15.sp, lineHeight = 20.sp, maxLines = 1)
             // Only the exception is shown: "available" is the normal case and needs no badge.
             if (available == false) Pill(LocalContext.current.notIn(state.country),
                 bg = Warn.copy(alpha = 0.25f), fg = Warn, icon = Icons.Default.Lock, size = 13)
@@ -731,7 +732,8 @@ fun MatchCard(m: Match, v: Video, league: League?, state: UiState, showLeague: B
             // The league's own channel goes unsaid: the row and the picture already name the league.
             val channel = if (src?.official == true) null else src?.short ?: src?.name ?: v.src
             // Channel and day for every card; one that only opens in YouTube has the mark on its picture.
-            val line = listOfNotNull(channel, LocalContext.current.matchDate(m))
+            // The channel isolated: « CANAL+ » would read « +CANAL » inside an Arabic line.
+            val line = listOfNotNull(channel?.let { "\u2068$it\u2069" }, LocalContext.current.matchDate(m))
             Text(line.joinToString(" · "),
                 color = Muted, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
@@ -745,7 +747,7 @@ fun SpoilerArt(m: Match, league: League?) {
     Box(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(c, Bg))), contentAlignment = Alignment.Center) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             Crest(m.home, 34.dp)
-            Text("VS", fontFamily = Condensed, fontSize = 14.sp, color = Color.White.copy(alpha = 0.85f))
+            Text("VS", fontFamily = Scoreboard, fontSize = 14.sp, color = Color.White.copy(alpha = 0.85f))
             Crest(m.away, 34.dp)
         }
     }

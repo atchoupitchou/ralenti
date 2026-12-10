@@ -66,6 +66,7 @@ import dev.highlights.tv.data.formatDuration
 import dev.highlights.tv.ui.Accent
 import dev.highlights.tv.ui.Bg
 import dev.highlights.tv.ui.Condensed
+import dev.highlights.tv.ui.Scoreboard
 import dev.highlights.tv.ui.Logo
 import dev.highlights.tv.ui.Muted
 import dev.highlights.tv.ui.Panel
@@ -249,7 +250,7 @@ private fun GameRow(m: Match, v: Video, league: League?, state: UiState, showLea
                     Text(league.name, color = Muted, fontSize = 12.sp, maxLines = 1)
                 }
             }
-            Text("${m.home} – ${m.away}", fontFamily = Condensed, fontWeight = FontWeight.ExtraBold, fontSize = 19.sp,
+            Text("${m.home} – ${m.away}", fontFamily = Scoreboard, fontWeight = FontWeight.ExtraBold, fontSize = 19.sp,
                 color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 21.sp)
             val versions = if (m.videos.size > 1) " · " + stringResource(R.string.versions_n, m.videos.size) else ""
             Text("${src?.short ?: src?.name ?: v.src} · ${ctx.matchDate(m)}$versions", color = Muted, fontSize = 12.sp,

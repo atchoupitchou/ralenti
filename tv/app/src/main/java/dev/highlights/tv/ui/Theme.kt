@@ -64,19 +64,47 @@ val Ok = Color(0xFF2BA640)
 val Warn = Color(0xFFFF6B6B)
 
 /** Big Shoulders Display: the wordmark and scoreboard face (team names, titles, chips). */
-val Condensed = FontFamily(
+private val Shoulders = FontFamily(
     Font(R.font.big_shoulders_extrabold, FontWeight.Normal),
     Font(R.font.big_shoulders_bold, FontWeight.Bold),
     Font(R.font.big_shoulders_extrabold, FontWeight.ExtraBold),
 )
 
 /** Barlow: everything else. */
-val Body = FontFamily(
+private val Barlow = FontFamily(
     Font(R.font.barlow_regular, FontWeight.Normal),
     Font(R.font.barlow_medium, FontWeight.Medium),
     Font(R.font.barlow_semibold, FontWeight.SemiBold),
     Font(R.font.barlow_bold, FontWeight.Bold),
 )
+
+/**
+ * Arabic (0.19): neither face has Arabic letters. Noto Kufi Arabic for what Big Shoulders draws,
+ * Noto Sans Arabic for the rest; Latin team names then come from the system font.
+ */
+private val KufiArabic = FontFamily(
+    Font(R.font.noto_kufi_arabic_bold, FontWeight.Normal),
+    Font(R.font.noto_kufi_arabic_bold, FontWeight.Bold),
+    Font(R.font.noto_kufi_arabic_bold, FontWeight.ExtraBold),
+)
+private val SansArabic = FontFamily(
+    Font(R.font.noto_sans_arabic_regular, FontWeight.Normal),
+    Font(R.font.noto_sans_arabic_regular, FontWeight.Medium),
+    Font(R.font.noto_sans_arabic_semibold, FontWeight.SemiBold),
+    Font(R.font.noto_sans_arabic_bold, FontWeight.Bold),
+)
+
+/** True while the app speaks Arabic (read at each use: the language can change without a restart). */
+fun arabic(): Boolean = java.util.Locale.getDefault().language == "ar"
+
+val Condensed: FontFamily get() = if (arabic()) KufiArabic else Shoulders
+val Body: FontFamily get() = if (arabic()) SansArabic else Barlow
+
+/** Names that stay in Latin letters in every language (teams, leagues, their codes): always Big Shoulders. */
+val Scoreboard: FontFamily get() = Shoulders
+
+/** Language names, each in its own script: Barlow for the Latin ones in every language (the system font is wider). */
+val NamesFace: FontFamily get() = Barlow
 
 private fun bodyTypography() = Typography().run {
     fun TextStyle.b() = copy(fontFamily = Body)
@@ -154,7 +182,7 @@ fun LeagueChip(league: League, modifier: Modifier = Modifier, size: Int = 11) {
             .background(parseColor(league.color), RoundedCornerShape(5.dp))
             .border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(5.dp))
             .padding(horizontal = 7.dp, vertical = 2.dp),
-        color = Color.White, fontFamily = Condensed, fontSize = size.sp, letterSpacing = 0.6.sp,
+        color = Color.White, fontFamily = Scoreboard, fontSize = size.sp, letterSpacing = 0.6.sp,
     )
 }
 
@@ -165,7 +193,7 @@ fun Logo(size: Dp = 30.dp, wordmark: Boolean = true) {
         // Without the wordmark (the collapsed rail) only the compact, square mark fits.
         if (wordmark) Image(painterResource(R.drawable.ralenti_mark), null, Modifier.size(width = size * 8f / 3f, height = size))
         else Image(painterResource(R.drawable.ralenti_icon), null, Modifier.size(size * 1.25f))
-        if (wordmark) Text("Ralenti", fontFamily = Condensed, fontWeight = FontWeight.ExtraBold,
+        if (wordmark) Text("Ralenti", fontFamily = Scoreboard, fontWeight = FontWeight.ExtraBold,
             fontSize = (size.value * 1.05f).sp, color = Color.White)
     }
 }
@@ -224,7 +252,7 @@ fun Crest(name: String, size: Dp) {
             .border(2.dp, Color.White.copy(alpha = 0.3f), CircleShape),
         contentAlignment = Alignment.Center,
     ) {
-        Text(teamAbbrev(name), fontFamily = Condensed, fontSize = fs,
+        Text(teamAbbrev(name), fontFamily = Scoreboard, fontSize = fs,
             color = if (c.luminance() > 0.5f) Color.Black else Color.White)
     }
 }
@@ -234,7 +262,7 @@ fun Crest(name: String, size: Dp) {
 fun TeamLine(name: String, crest: Dp = 38.dp, size: Int = 32) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Crest(name, crest)
-        Text(name.uppercase(), fontFamily = Condensed, fontSize = size.sp, color = Color.White,
+        Text(name.uppercase(), fontFamily = Scoreboard, fontSize = size.sp, color = Color.White,
             maxLines = 1, letterSpacing = 0.5.sp)
     }
 }

@@ -78,7 +78,7 @@ fun SourcesScreen(state: UiState, actions: Actions) {
                 Row(Modifier.padding(top = 16.dp), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Box(Modifier.size(5.dp, 22.dp).background(vivid(parseColor(league.color)), RoundedCornerShape(3.dp)))
-                    Text(league.name.uppercase(), fontFamily = Condensed, fontSize = 22.sp, color = Color.White)
+                    Text(league.name.uppercase(), fontFamily = Scoreboard, fontSize = 22.sp, color = Color.White)
                     Text(leagueEmoji(league), fontSize = 16.sp)
                 }
                 if (ranked.isEmpty()) {
