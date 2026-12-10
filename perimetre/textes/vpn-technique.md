@@ -61,8 +61,8 @@ YouTube voit alors l'adresse de ce serveur, et c'est ce pays qui compte.
 
 ## Les réglages utiles
 
-- **Le protocole.** WireGuard (NordLynx chez NordVPN, Lightway chez ExpressVPN) est le plus
-  rapide, et le meilleur choix pour la vidéo. OpenVPN est plus ancien et plus lent, mais il marche
+- **Le protocole.** WireGuard (NordLynx chez NordVPN, qui en dérive) et Lightway (chez
+  ExpressVPN) sont les plus rapides, et les meilleurs choix pour la vidéo. OpenVPN est plus ancien et plus lent, mais il marche
   sur presque tous les routeurs.
 - **L'arrêt d'urgence (kill switch).** Il coupe Internet si le VPN tombe, pour que rien ne sorte
   avec ta vraie adresse.
@@ -70,7 +70,7 @@ YouTube voit alors l'adresse de ce serveur, et c'est ce pays qui compte.
   exemple Ralenti par l'Italie, la banque et la télé de rattrapage par la France.
 - **Le DNS intelligent (Smart DNS),** proposé par certains VPN. Il change seulement les questions
   DNS, pas l'adresse. C'est plus rapide et ça se règle sur une TV Samsung ou LG, mais ça ne suffit
-  pas pour YouTube, qui regarde l'adresse de connexion.
+  souvent pas pour YouTube, qui regarde l'adresse de connexion.
 
 ## Le VPN sur le routeur, en pratique
 
