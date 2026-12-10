@@ -139,10 +139,15 @@ private val DEFAULT_LANGUAGES = listOf(
     "th" to "ไทย", "vi" to "Tiếng Việt", "el" to "Ελληνικά",
 )
 val LANG_FLAGS = mapOf("en" to "GB", "fr" to "FR", "es" to "ES", "de" to "DE", "it" to "IT",
-    "pt" to "PT", "nl" to "NL", "tr" to "TR", "ar" to "SA", "th" to "TH", "vi" to "VN", "el" to "GR")
+    "pt" to "PT", "nl" to "NL", "tr" to "TR", "ar" to "SA", "th" to "TH", "vi" to "VN", "el" to "GR", "ja" to "JP")
 
 internal fun leaguesOf(state: UiState) = state.feed?.leagues ?: DEFAULT_LEAGUES
-internal fun languagesOf(state: UiState) = state.feed?.languages?.toList() ?: DEFAULT_LANGUAGES
+internal fun languagesOf(state: UiState): List<Pair<String, String>> {
+    val all = state.feed?.languages?.toList() ?: DEFAULT_LANGUAGES
+    // The app's own language is always offered, even before the feed has videos in it (Japanese, UX).
+    val ui = java.util.Locale.getDefault().language
+    return if (ui == "ja" && all.none { it.first == "ja" }) all + ("ja" to "日本語") else all
+}
 
 // ---------- Pickers, shared by the first-run steps and Settings ----------
 
