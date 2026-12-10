@@ -166,7 +166,3 @@ fun dayMonth(epochSec: Long, locale: Locale = Locale.getDefault()): String {
         "1er " + SimpleDateFormat("MMMM", locale).format(d)
     else SimpleDateFormat("d MMMM", locale).format(d)
 }
-
-/** « Home vs Away » with each team isolated: in Arabic the home team then reads first, on the right, as in the
- *  hero; left to right nothing changes (UX). */
-fun versus(home: String, away: String, sep: String = "vs") = "\u2068$home\u2069 $sep \u2068$away\u2069"

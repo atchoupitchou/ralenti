@@ -725,7 +725,7 @@ fun MatchCard(m: Match, v: Video, league: League?, state: UiState, showLeague: B
             }
         }
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(versus(m.home, m.away), maxLines = 1, overflow = TextOverflow.Ellipsis,
+            Text("${m.home} vs ${m.away}", maxLines = 1, overflow = TextOverflow.Ellipsis,
                 fontWeight = FontWeight.SemiBold, fontSize = 13.sp,
                 color = if (focused) Color.White else Color(0xFFDDDDDD))
             val src = state.feed?.sources?.get(v.src)

@@ -171,7 +171,7 @@ fun PhoneGame(m: Match, state: UiState, vm: AppViewModel, onBack: () -> Unit) {
         if (!landscape) LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = bottom + 16.dp)) {
             item {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(dev.highlights.tv.ui.versus(m.home, m.away, "–"), fontFamily = Scoreboard, fontWeight = FontWeight.ExtraBold, fontSize = 28.sp,
+                    Text("${m.home} – ${m.away}", fontFamily = Scoreboard, fontWeight = FontWeight.ExtraBold, fontSize = 28.sp,
                         color = Color.White, lineHeight = 30.sp)
                     val versions = if (m.videos.size > 1) stringResource(R.string.versions_n, m.videos.size) + " · " else ""
                     Text(versions + ctx.matchDate(m), color = Muted, fontSize = 13.sp)
