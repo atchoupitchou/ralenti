@@ -11,7 +11,7 @@ vient d'être fait, tous agents confondus.
 
 Jalons d'audience (100 à 10 millions d'utilisateurs par jour, avec des probabilités) : `orchestre/JALONS.md`.
 
-Dernière mise à jour : 11 décembre 2026, par l'orchestrateur (t1z).
+Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 
 ## En attente de l'utilisateur
 | Sujet | Ce qu'il faut | Depuis | Détail |
@@ -26,11 +26,11 @@ Dernière mise à jour : 11 décembre 2026, par l'orchestrateur (t1z).
 ## En cours
 | Sujet | Qui | État |
 |---|---|---|
-| Guide Samsung : Apps2Samsung en voie principale (web 9dcc19e, accord de l'utilisateur le 11 déc.) | android | fusion et publication demandées le 11 déc. |
-| IndexNow dans le workflow du flux (accord de l'utilisateur le 11 déc.) | android | accord transmis le 11 déc. |
+| Guide Samsung : Apps2Samsung en voie principale (web 9dcc19e, accord de l'utilisateur le 10 déc.) | android | fusion et publication demandées le 10 déc. |
+| IndexNow dans le workflow du flux (accord de l'utilisateur le 10 déc.) | android | accord transmis le 10 déc. |
 | Pages des 9 matchs de Ligue des champions du 9 déc. (stade et buteurs UEFA prêts) ; classement dans les fiches | android | attendent football-data (statut TIMED côté GitHub, quota) ; viennent au prochain passage |
-| Déclencheur du flux : passages de 02:30 et 02:45 UTC sautés le 11 déc., flux lancé à la main | android | sous surveillance |
-| Nouvelle appli /tv/ copiée d'Android TV, pour la 0.16 : réglages, versions et lecture TV, écran Meilleures chaînes (l'accueil est fait) | web, puis ux et android | repris le 11 déc. ; /web/ est déjà en ligne |
+| Déclencheur du flux : passages de 02:30 et 02:45 UTC sautés le 10 déc., flux lancé à la main | android | sous surveillance |
+| Nouvelle appli /tv/ copiée d'Android TV, pour la 0.16 : réglages, versions et lecture TV, écran Meilleures chaînes (l'accueil est fait) | web, puis ux et android | repris le 10 déc. ; /web/ est déjà en ligne |
 | Appli Samsung hors store (paquet 0.13.0 et guide sur ralenti.app/samsung/) : premier essai sur une vraie TV ; à vérifier : ouverture de l'appli YouTube, TizenBrew Installer sur les TV 2025-26, nouvelle signature d'un .wgt déjà signé ; paquet à reconstruire pour l'écran hors connexion en japonais | web | attend l'essai d'un ami de l'utilisateur ; testé seulement sur l'émulateur Tizen 10 |
 | Japonais dans l'appli (ja) | android, web | le site est en japonais ; Android : commencé le 10 déc., avec la police Noto Sans JP, pour une prochaine version de test (pas dans 0.15.0) ; web : tout est prêt (textes web, police, dates), attend values-ja sur main, puis reconstruit /tv-test/ |
 | Néerlandais, turc, grec dans l'appli (nl, tr, el) | android, web | le site est traduit ; Android : commencés le 10 déc., à faire avec ja (pas dans 0.15.0) ; web : prêt, attend values-nl/tr/el, puis retire « l'appli s'ouvre en anglais pour l'instant » des sites |
@@ -38,7 +38,7 @@ Dernière mise à jour : 11 décembre 2026, par l'orchestrateur (t1z).
 ## Prévu
 | Quand | Sujet | Qui | Détail |
 |---|---|---|---|
-| à 10 000 utilisateurs (décidé le 11 déc.) | cookies : phrase « Les vidéos sont lues par YouTube, qui peut déposer ses propres cookies » avant la première vidéo, et vignettes i.ytimg.com dans la politique de confidentialité ; l'orchestrateur le rappelle | utilisateur, puis périmètre | réponse de périmètre du 10 déc. |
+| à 10 000 utilisateurs (décidé le 10 déc.) | cookies : phrase « Les vidéos sont lues par YouTube, qui peut déposer ses propres cookies » avant la première vidéo, et vignettes i.ytimg.com dans la politique de confidentialité ; l'orchestrateur le rappelle | utilisateur, puis périmètre | réponse de périmètre du 10 déc. |
 | un mois après Search Console (vers le 10 janv. 2027) | revoir l'offre payante d'API-Football (buteurs partout, ~19 $/mois) selon l'audience | périmètre, puis l'utilisateur | `perimetre/propositions/2026-12-10-fiches-match.md` |
 | quand la Philips est allumée | APK 0.15 sur la TV Philips | ux | — |
 | chaque mois | mesure de la recommandation par les assistants : 10 questions fixes à Gemini, ChatGPT et Perplexity, robots d'IA et visites venues des assistants dans Cloudflare | périmètre | `perimetre/propositions/2026-12-10-visibilite-ia.md` |
@@ -62,11 +62,11 @@ Dernière mise à jour : 11 décembre 2026, par l'orchestrateur (t1z).
 ## Fait récemment
 | Date | Quoi |
 |---|---|
-| 11 déc. | Fiches d'info des pages /match/ en ligne (c6c220b, cache purgé) : arbitre, mi-temps, prochain match, diffuseur, titres avec le score, données structurées |
-| 11 déc. | En ligne (ef08a99, cache purgé) : llms.txt, données structurées des accueils, page 404 qui renvoie les liens /tv/m/<id> vers /m/<id> |
-| 11 déc. | Relecture ux en ligne de la 0.15.0 (note juste dans les 9 langues) et de /web/ (ouverture, liens du site, liens m/ sur iPhone et sur télé) : bon |
-| 11 déc. | /web/ vérifié en ligne par web : appli sur téléphone, télés renvoyées vers /tv/, liens m/<id>, liens du site |
-| 11 déc. | Version 0.15.0 publique (APK seul : marque YouTube, chaîne et jour sur les cartes) ; /web/ en ligne seul, /tv/ inchangé jusqu'à la 0.16 ; liens m/ vers /web/ sur téléphone ; « Ouvrir Ralenti » des pages /match/ vers /web/ (f71ff41, cache purgé) |
+| 10 déc. | Fiches d'info des pages /match/ en ligne (c6c220b, cache purgé) : arbitre, mi-temps, prochain match, diffuseur, titres avec le score, données structurées |
+| 10 déc. | En ligne (ef08a99, cache purgé) : llms.txt, données structurées des accueils, page 404 qui renvoie les liens /tv/m/<id> vers /m/<id> |
+| 10 déc. | Relecture ux en ligne de la 0.15.0 (note juste dans les 9 langues) et de /web/ (ouverture, liens du site, liens m/ sur iPhone et sur télé) : bon |
+| 10 déc. | /web/ vérifié en ligne par web : appli sur téléphone, télés renvoyées vers /tv/, liens m/<id>, liens du site |
+| 10 déc. | Version 0.15.0 publique (APK seul : marque YouTube, chaîne et jour sur les cartes) ; /web/ en ligne seul, /tv/ inchangé jusqu'à la 0.16 ; liens m/ vers /web/ sur téléphone ; « Ouvrir Ralenti » des pages /match/ vers /web/ (f71ff41, cache purgé) |
 | 10 déc. | Cookies vérifiés par périmètre : pas de bandeau nécessaire ; rester sur youtube.com pour garder Premium |
 | 10 déc. | Bloquant ux réglé : tant que /web/ n'est pas public, le Worker envoie les navigateurs vers /tv/ |
 | 10 déc. | L'utilisateur ne recrée pas les routes /tv/m/* : les liens partagés depuis l'appli publique restent cassés jusqu'à la 0.15.0 publique (moins de 100 utilisateurs) |

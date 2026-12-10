@@ -1,6 +1,6 @@
 # Jalons d'audience : de 100 à 10 millions d'utilisateurs par jour
 
-Écrit par l'orchestrateur le 11 décembre 2026, à la demande de l'utilisateur. Ce n'est pas un
+Écrit par l'orchestrateur le 10 décembre 2026, à la demande de l'utilisateur. Ce n'est pas un
 plan décidé : c'est une hypothèse éclairée, à faire affiner par périmètre.
 
 **Point de départ** (`perimetre/etudes/2026-12-09-trafic.md`) : 10 à 20 vrais visiteurs par jour,
