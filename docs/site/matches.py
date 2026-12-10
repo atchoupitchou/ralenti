@@ -456,11 +456,9 @@ def round_box(m: dict, league: str, neighbours: list[dict], current: list[dict])
     links = []
     if current and round_label(current[0]) != round_label(m):
         started = any(c["status"] not in ("SCHEDULED", "TIMED") for c in current)
-        nl = round_heading(current[0])
-        nl = nl.replace("La ", "", 1) if nl.startswith("La ") else nl
-        label = f"La {nl}" if nl.endswith("journée") else nl
         md = (current[0].get("round") or {}).get("md") or current[0].get("matchday")
-        label = f"La journée {md}" if md and (current[0].get("round") or {}).get("stage") in (None, "LEAGUE_STAGE") else label
+        stage = (current[0].get("round") or {}).get("stage")
+        label = f"La journée {md}" if md and stage in (None, "LEAGUE_STAGE") else round_heading(current[0])
         links.append(f'<a href="/match/{league}/#{anchor(round_label(current[0]))}">{e(label)} · '
                      f'{"en cours" if started else "à venir"} {date_span(current)} →</a>')
     links.append(f'<a href="/match/{league}/">Tous les résumés {e(de(the))} →</a>')
