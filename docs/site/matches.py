@@ -400,15 +400,15 @@ def facts(m: dict, league: str, nxt: dict) -> str:
             return f'{pos}{"er" if pos == 1 else "e"}, {t["points"]} pts'
         rows.append(("Classement", f'{e(home)} {rank(tb["home"])} · {e(away)} {rank(tb["away"])}'))
     nx = []
-    for k, n in (("home", home), ("away", away)):
+    for k in ("home", "away"):
         g = nxt.get(k)
-        if not g:
+        if not g or (k == "away" and g is nxt.get("home")):
             continue
         d = when(g["date"])
         what = f'{e(g["home"]["name"])} – {e(g["away"]["name"])}'
         if g.get("page"):
             what = f'<a href="/match/{g["league"]}/{g["slug"]}/">{what}</a>'
-        nx.append(f'{e(n)} : {what}, {WEEKDAYS_SHORT[d.weekday()]} {d.day} {SHORT_MONTHS[d.month - 1]}')
+        nx.append(f'{what}, {WEEKDAYS_SHORT[d.weekday()]} {d.day} {SHORT_MONTHS[d.month - 1]}')
     if nx:
         rows.append(("Prochain match", "<br>".join(nx)))
     b = broadcaster(league, when(m["date"]))
