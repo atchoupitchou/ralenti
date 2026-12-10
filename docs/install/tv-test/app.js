@@ -296,10 +296,13 @@
   /** « 120 k vues », « 8 400 vues »: compact from 10,000 on, in the app's language; null without a count. */
   function viewsLabel(v) {
     if (typeof v.views !== "number") return null;
-    var n = v.views, txt;
-    try { txt = new Intl.NumberFormat(UI, n >= 10000 ? { notation: "compact", maximumFractionDigits: 1 } : {}).format(n); }
+    // As YouTube writes them (UX): « 120.000 » in Italian until a million; « 1,2 M » in European Portuguese.
+    var n = v.views, txt, loc = UI === "pt" ? "pt-PT" : UI, from = UI === "it" ? 1e6 : 10000;
+    try { txt = new Intl.NumberFormat(loc, n >= from ? { notation: "compact", maximumFractionDigits: 1 } : {}).format(n); }
     catch (e) { txt = String(n); }
-    var p = TXT.views_n || (ALL.en || {}).views_n || {}, form = "other";
+    // Millions take "de" in some languages: « 1,2 M de vues », but « 15,6 k vues ».
+    var key = n >= 1e6 ? "views_m" : "views_n";
+    var p = TXT[key] || (ALL.en || {})[key] || {}, form = "other";
     try { form = new Intl.PluralRules(UI).select(n); } catch (e) { form = n === 1 ? "one" : "other"; }
     return String(p[form] || p.other || "{1}").replace("{1}", txt);
   }

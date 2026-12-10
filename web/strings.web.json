@@ -75,6 +75,10 @@
     "views_n": {
       "one": "{1} view",
       "other": "{1} views"
+    },
+    "views_m": {
+      "one": "{1} view",
+      "other": "{1} views"
     }
   },
   "fr": {
@@ -153,6 +157,9 @@
     "views_n": {
       "one": "{1} vue",
       "other": "{1} vues"
+    },
+    "views_m": {
+      "other": "{1} de vues"
     }
   },
   "de": {
@@ -229,6 +236,10 @@
     },
     "web_country_from": "Du erscheinst in",
     "views_n": {
+      "one": "{1} Aufruf",
+      "other": "{1} Aufrufe"
+    },
+    "views_m": {
       "one": "{1} Aufruf",
       "other": "{1} Aufrufe"
     }
@@ -309,6 +320,9 @@
     "views_n": {
       "one": "{1} visualización",
       "other": "{1} visualizaciones"
+    },
+    "views_m": {
+      "other": "{1} de visualizaciones"
     }
   },
   "it": {
@@ -387,6 +401,9 @@
     "views_n": {
       "one": "{1} visualizzazione",
       "other": "{1} visualizzazioni"
+    },
+    "views_m": {
+      "other": "{1} di visualizzazioni"
     }
   },
   "pt": {
@@ -465,6 +482,9 @@
     "views_n": {
       "one": "{1} visualização",
       "other": "{1} visualizações"
+    },
+    "views_m": {
+      "other": "{1} de visualizações"
     }
   },
   "th": {
@@ -541,6 +561,10 @@
     },
     "web_country_from": "คุณกำลังดูจาก",
     "views_n": {
+      "one": "ดู {1} ครั้ง",
+      "other": "ดู {1} ครั้ง"
+    },
+    "views_m": {
       "one": "ดู {1} ครั้ง",
       "other": "ดู {1} ครั้ง"
     }
@@ -621,6 +645,10 @@
     "views_n": {
       "one": "{1} lượt xem",
       "other": "{1} lượt xem"
+    },
+    "views_m": {
+      "one": "{1} lượt xem",
+      "other": "{1} lượt xem"
     }
   },
   "pt-BR": {
@@ -699,6 +727,9 @@
     "views_n": {
       "one": "{1} visualização",
       "other": "{1} visualizações"
+    },
+    "views_m": {
+      "other": "{1} de visualizações"
     }
   },
   "nl": {
@@ -775,6 +806,10 @@
     },
     "web_country_from": "Je kijkt vanuit",
     "views_n": {
+      "one": "{1} weergave",
+      "other": "{1} weergaven"
+    },
+    "views_m": {
       "one": "{1} weergave",
       "other": "{1} weergaven"
     }
@@ -855,6 +890,10 @@
     "views_n": {
       "one": "{1} görüntüleme",
       "other": "{1} görüntüleme"
+    },
+    "views_m": {
+      "one": "{1} görüntüleme",
+      "other": "{1} görüntüleme"
     }
   },
   "el": {
@@ -933,6 +972,10 @@
     "views_n": {
       "one": "{1} προβολή",
       "other": "{1} προβολές"
+    },
+    "views_m": {
+      "one": "{1} προβολή",
+      "other": "{1} προβολές"
     }
   },
   "ja": {
@@ -1009,6 +1052,10 @@
     },
     "web_country_from": "視聴地域",
     "views_n": {
+      "one": "{1} 回視聴",
+      "other": "{1} 回視聴"
+    },
+    "views_m": {
       "one": "{1} 回視聴",
       "other": "{1} 回視聴"
     }
