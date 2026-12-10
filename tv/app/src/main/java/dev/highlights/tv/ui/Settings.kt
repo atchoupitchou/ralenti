@@ -619,6 +619,7 @@ fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: (
         intoSpoilers -> SettingsTab.Player
         else -> SettingsTab.Leagues
     }) }
+    val startTab = remember { tab }
     LaunchedEffect(Unit) { AppLanguage.reopen = false }
     val tabFocus = remember { SettingsTab.entries.associateWith { FocusRequester() } }
     var inContent by remember { mutableStateOf(false) }
@@ -631,7 +632,9 @@ fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: (
         if (intoLeagues) repeat(5) { withFrameNanos { }; if (runCatching { leaguesFirst.requestFocus() }.isSuccess) return@LaunchedEffect }
         // From the home's « Spoiler-free » mark: onto the checked spoilers choice.
         if (intoSpoilers) repeat(5) { withFrameNanos { }; if (runCatching { spoilersFirst.requestFocus() }.isSuccess) return@LaunchedEffect }
-        runCatching { tabFocus.getValue(tab).requestFocus() }
+        // A few frames, as above: on Android 7 (Fire OS 6) the first try came too early, the focus fell on the
+        // first rail item and the tab followed it (Leagues after a language change, UX).
+        repeat(5) { withFrameNanos { }; if (runCatching { tabFocus.getValue(startTab).requestFocus() }.isSuccess) return@LaunchedEffect }
     }
     // Back inside a tab goes up to the menu first.
     BackHandler(enabled = inContent) { runCatching { tabFocus.getValue(tab).requestFocus() } }
