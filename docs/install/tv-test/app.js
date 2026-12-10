@@ -883,13 +883,11 @@
   /** « Sans spoilers » (Settings › Lecture): no YouTube thumbnail, title or score, since they often give it away. */
   function noSpoil() { return prefs.spoilers === "free"; }
   function teamColor(name) { return CREST_PALETTE[(javaHash(name) & 0x7fffffff) % CREST_PALETTE.length]; }
-  /** The two teams' codes on their colours, in place of a thumbnail. */
+  /** In place of a thumbnail, as on Android TV: the league's colour, darkened, and the two teams' badges with « VS ». */
   function spoilerPic(m) {
-    var side = function (name, cls) {
-      var c = teamColor(name);
-      return el("span", { class: cls + (c === "#FDD835" ? " light" : ""), style: "background:" + c }, teamAbbrev(name));
-    };
-    return el("div", { class: "nospoil", "aria-hidden": "true" }, side(m.home, "h"), side(m.away, "a"));
+    var lg = leaguesByKey[m.league] || { color: "#445" };
+    return el("div", { class: "nospoil", style: "background-color:" + safeColor(lg.color), "aria-hidden": "true" },
+      el("div", { class: "vs" }, crest(m.home), el("i", null, "VS"), crest(m.away)));
   }
   var matchOfVideo = null;
   function matchOf(id) {
@@ -963,8 +961,7 @@
       backdrop.textContent = ""; heroBox.textContent = "";
       if (!p) return;
       var m = p[0], v = p[1], lg = leaguesByKey[m.league] || { name: m.league, color: "#888" };
-      if (noSpoil()) backdrop.appendChild(spoilerPic(m));
-      else {
+      if (!noSpoil()) {
         var img = el("img", { alt: "", src: maxres(v.id) });
         img.onerror = function () { if (img.src !== thumb(v.id)) img.src = thumb(v.id); };
         backdrop.appendChild(img);
@@ -1247,8 +1244,7 @@
     var list = ranked(m).filter(visibleHere);
     var top = list[0] || ranked(m)[0];
     var bd = el("div", { class: "tvm-bd" });
-    if (top && noSpoil()) bd.appendChild(spoilerPic(m));
-    else if (top) {
+    if (top && !noSpoil()) {
       var img = el("img", { alt: "", src: maxres(top.id) });
       img.onerror = function () { if (img.src !== thumb(top.id)) img.src = thumb(top.id); };
       bd.appendChild(img);
@@ -1671,8 +1667,8 @@
     // Local: the versions kept for other countries are not listed; say which, and where they play (UX).
     var hidden = player.list.length < m.videos.length ? ranked(m).filter(function (v) { return !visibleHere(v); }) : [];
     if (hidden.length) list.appendChild(el("div", { class: "hidden-versions" },
-      el("b", null, el("span", { class: "ico", html: ICON.lock }), hidden.length === 1 ? t("web_hidden_one", countryName(prefs.country))
-        : t("web_hidden_n", hidden.length, countryName(prefs.country))),
+      el("b", null, el("span", { class: "ico", html: ICON.lock }), hidden.length === 1 ? t("web_hidden_one", inPlace() || t("web_here_in"))
+        : t("web_hidden_n", hidden.length, inPlace() || t("web_here_in"))),
       el("ul", null, hidden.map(function (v) {
         var a = (v.region && v.region.allowed) || [];
         return el("li", null, [source(v.src).short || source(v.src).name, fmtLabel(v.fmt).toLowerCase() + (v.dur ? " " + duration(v.dur) : "")]
@@ -2042,7 +2038,7 @@
   function spoilerMark(cls) {
     if (!noSpoil()) return null;
     return button({ class: "spoil-mark " + (cls || ""), "data-key": "spoil-mark",
-      onclick: function () { if (TV) { tvTab = "player"; focusOnShow = "sp-free"; } else focusOnShow = "sp-free"; go("#/settings"); } }, "🙈 " + t("spoiler_free"));
+      onclick: function () { if (TV) { tvTab = "player"; focusOnShow = "sp-free"; } else focusOnShow = "sp-free"; go("#/settings"); } }, t("spoiler_free"));
   }
   function setVidLang(code, onChange) { prefs.language = code; save(); onChange(); }
   function languageChips(onChange) {
