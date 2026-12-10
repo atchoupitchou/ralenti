@@ -62,7 +62,12 @@ export default {
     const m = url.pathname.match(/^\/(m|m-test|tv\/m|tv-test\/m)\/([^/]+)\/?$/);
     if (!m) return fetch(request);
     const id = decodeURIComponent(m[2]);
-    const app = APPS[m[1]][TV.test(request.headers.get("User-Agent") || "") ? "tv" : "web"];
+    let app = APPS[m[1]][TV.test(request.headers.get("User-Agent") || "") ? "tv" : "web"];
+    // Until the web app has its own address in public, /tv/ is still the web app.
+    if (app === "web") {
+      const web = await fetch(`${SITE}/web/index.html`, { method: "HEAD", cf: { cacheTtl: 300 } }).catch(() => null);
+      if (!web || !web.ok) app = "tv";
+    }
     const to = `/${app}/#/m/${encodeURIComponent(id)}`;
     let t = null;
     try {
