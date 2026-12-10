@@ -1166,7 +1166,7 @@ T: dict[str, dict[str, str]] = {
                     "Android TV, telefoon, Samsung- of LG-tv, iPhone en computer. Gratis, zonder reclame, "
                     "zonder account.",
         lang="Elk land heeft zijn commentatoren. Ralenti zet die in jouw taal vooraan en biedt de andere "
-             "versies aan als je wilt. De app zelf spreekt nog geen Nederlands: hij opent in het Engels.",
+             "versies aan als je wilt.",
         languages="Taal",
         h1="Alle samenvattingen van je wedstrijden, <em>op één plek</em>",
         lead="Nooit meer kanaal voor kanaal zoeken. Ralenti verzamelt de samenvattingen die competities en "
@@ -1293,7 +1293,7 @@ T: dict[str, dict[str, str]] = {
                     "TV, telefon, Samsung veya LG televizyon, iPhone ve bilgisayarda. Ücretsiz, reklamsız, "
                     "hesapsız.",
         lang="Her ülkenin kendi spikerleri var. Ralenti senin dilindekileri öne çıkarır, istersen diğer "
-             "versiyonları da sunar. Uygulamanın kendisi henüz Türkçe değil: İngilizce açılır.",
+             "versiyonları da sunar.",
         languages="Dil",
         h1="Maçlarının tüm özetleri, <em>tek bir yerde</em>",
         lead="Artık kanal kanal aramak yok. Ralenti, liglerin ve yayıncıların YouTube’a yüklediği özetleri, "
@@ -1313,10 +1313,10 @@ T: dict[str, dict[str, str]] = {
                  "uygulamayı Android TV’ye kur.",
         other="Başka bir cihaz mı?",
         open_src="Açık kaynak, GitHub’da",
-        shot_alt="Ralenti’nin televizyondaki ana ekranı: en son maç büyük, ardından her lig için bir satır",
-        leagues="Turnuvalarını ve sıralarını seç: televizyonda her lig için bir satır, telefonda her lig için "
+        shot_alt="Ralenti’nin televizyondaki ana ekranı: en son maç büyük, ardından her turnuva için bir satır",
+        leagues="Turnuvalarını ve sıralarını seç: televizyonda her turnuva için bir satır, telefonda her turnuva için "
                 "bir filtre.",
-        leagues_t="Senin liglerin",
+        leagues_t="Senin turnuvaların",
         length="Bir maç çoğu zaman birkaç biçimde yayınlanır: goller, özet, kısaltılmış maç. Ralenti senin "
                "tercih ettiğini oynatır.",
         length_t="Senin süren",
@@ -1328,7 +1328,7 @@ T: dict[str, dict[str, str]] = {
         player_cap="Videolar uygulamada, 1080p’de, sen istemedikçe altyazısız oynar.",
         cov="Şimdilik futbol, basketbol ve ragbi. Uygulamayı ilk açtığında kendi turnuvalarını seçersin.",
         cov_t="Turnuvalar",
-        phone="Aynı uygulama Android telefona da kurulur. Akış maçları güne göre sıralar, her lig ve her biçim "
+        phone="Aynı uygulama Android telefona da kurulur. Akış maçları güne göre sıralar, her turnuva ve her biçim "
               "için bir filtreyle. Bir maçın sayfasında video üstte, diğer versiyonlar altta. Tam ekran izlemek "
               "için telefonu yan çevir.",
         phone_t="Telefonunda da",
@@ -1420,8 +1420,7 @@ T: dict[str, dict[str, str]] = {
                     "σταθμοί, σε Android TV, κινητό, τηλεόραση Samsung ή LG, iPhone και υπολογιστή. Δωρεάν, "
                     "χωρίς διαφημίσεις, χωρίς λογαριασμό.",
         lang="Κάθε χώρα έχει τους σχολιαστές της. Το Ralenti βάζει πρώτους αυτούς στη γλώσσα σου και σου "
-             "προτείνει τις άλλες εκδοχές, αν τις θέλεις. Η ίδια η εφαρμογή δεν μιλά ακόμη ελληνικά: ανοίγει "
-             "στα αγγλικά.",
+             "προτείνει τις άλλες εκδόσεις, αν τις θέλεις.",
         languages="Γλώσσα",
         h1="Όλα τα στιγμιότυπα των αγώνων σου, <em>σε ένα σημείο</em>",
         lead="Τέλος το ψάξιμο κανάλι με κανάλι. Το Ralenti συγκεντρώνει τα στιγμιότυπα που ανεβάζουν στο "
@@ -1453,8 +1452,8 @@ T: dict[str, dict[str, str]] = {
         length_t="Η διάρκειά σου",
         lang_t="Η γλώσσα σου",
         version="Έκδοση {v} · {n} MB",
-        versions_alt="Οι εκδοχές ενός αγώνα, από την καλύτερη για σένα ως τη λιγότερο κατάλληλη",
-        versions_cap="Όλες οι εκδοχές ενός αγώνα, πρώτα η καλύτερη για σένα.",
+        versions_alt="Οι εκδόσεις ενός αγώνα, από την καλύτερη για σένα ως τη λιγότερο κατάλληλη",
+        versions_cap="Όλες οι εκδόσεις ενός αγώνα, πρώτα η καλύτερη για σένα.",
         player_alt="Ρυθμίσεις αναπαραγωγής: πρόγραμμα αναπαραγωγής, ανάλυση, υπότιτλοι",
         player_cap="Τα βίντεο παίζουν μέσα στην εφαρμογή, σε 1080p, χωρίς υπότιτλους εκτός αν τους θέλεις.",
         cov="Ποδόσφαιρο, μπάσκετ και ράγκμπι, προς το παρόν. Διαλέγεις τα δικά σου την πρώτη φορά που ανοίγεις "
@@ -1462,12 +1461,12 @@ T: dict[str, dict[str, str]] = {
         cov_t="Οι διοργανώσεις",
         phone="Η ίδια εφαρμογή εγκαθίσταται σε κινητό Android. Η ροή ταξινομεί τους αγώνες ανά ημέρα, με ένα "
               "φίλτρο ανά λίγκα και ανά μορφή. Στη σελίδα ενός αγώνα, το βίντεο είναι πάνω και οι άλλες "
-              "εκδοχές από κάτω. Γύρισε το κινητό οριζόντια για πλήρη οθόνη.",
+              "εκδόσεις από κάτω. Γύρισε το κινητό οριζόντια για πλήρη οθόνη.",
         phone_t="Και στο κινητό σου",
         feed_alt="Η ροή του Ralenti σε κινητό, φιλτραρισμένη στην Premier League",
         feed_cap="Η ροή, μέρα με τη μέρα.",
-        game_alt="Η σελίδα ενός αγώνα σε κινητό: το βίντεο πάνω, οι εκδοχές από κάτω",
-        game_cap="Ένας αγώνας και όλες οι εκδοχές του.",
+        game_alt="Η σελίδα ενός αγώνα σε κινητό: το βίντεο πάνω, οι εκδόσεις από κάτω",
+        game_cap="Ένας αγώνας και όλες οι εκδόσεις του.",
         web='Σε τηλεόραση Samsung ή LG, άνοιξε τον browser και πληκτρολόγησε <code>ralenti.app/tv</code>: το Ralenti ανοίγει, με το τηλεχειριστήριο. Σε iPhone, κινητό ή υπολογιστή, είναι το <code>ralenti.app/web</code>.',
         web_t="Η έκδοση web, τίποτα για εγκατάσταση",
         web_btn="Άνοιξε το ralenti.app/web",
@@ -1519,7 +1518,7 @@ T: dict[str, dict[str, str]] = {
         vpn_t="Και σε τι χρησιμεύει ένα VPN;",
         vpn1="Για τους περισσότερους αγώνες, δεν το χρειάζεσαι. Όμως ορισμένα κανάλια κρατούν τα στιγμιότυπά "
              "τους για λίγες χώρες: από την Ελλάδα, ένα βίντεο αμερικανικού καναλιού μπορεί να είναι μπλοκαρισμένο.",
-        vpn2="Όταν συμβαίνει αυτό, το Ralenti περνά σε άλλη εκδοχή του ίδιου αγώνα, αν υπάρχει. Αλλιώς, ένα VPN "
+        vpn2="Όταν συμβαίνει αυτό, το Ralenti περνά σε άλλη έκδοση του ίδιου αγώνα, αν υπάρχει. Αλλιώς, ένα VPN "
              "περνά τη σύνδεσή σου από άλλη χώρα και το βίντεο ανοίγει σαν να ήσουν εκεί.",
         vpn3='Η οθόνη <b>VPN</b> της εφαρμογής συγκρίνει μερικές προσφορές και παραπέμπει στους επίσημους ιστότοπούς τους. Σήμερα κανένας από αυτούς τους συνδέσμους δεν είναι σύνδεσμος συνεργάτη: το Ralenti δεν κερδίζει τίποτα. Αν αυτό αλλάξει, η οθόνη θα το λέει σε κάθε σχετική προσφορά.',
         who_t="Ποιος είναι πίσω από το Ralenti",
