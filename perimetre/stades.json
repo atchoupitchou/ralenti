@@ -1,0 +1,438 @@
+{
+ "regle": "Le stade d'un match est celui du club qui reçoit, d'après football-data.org (/v4/competitions/{code}/teams, champ venue). Cette table le remplace quand il est faux ou périmé ; \"stade\": null veut dire « ne rien afficher ». La table « matchs » sert aux matchs joués ailleurs (terrain neutre, délocalisation), un par un. Pour la Ligue des champions, l'API de l'UEFA passe avant tout.",
+ "clubs": [
+  {
+   "fd_id": 102,
+   "club": "Atalanta",
+   "ligue_fd": "SA",
+   "stade": "New Balance Arena",
+   "ville": "Bergamo",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 104,
+   "club": "Cagliari",
+   "ligue_fd": "SA",
+   "stade": "Unipol Domus",
+   "ville": "Cagliari",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 113,
+   "club": "Napoli",
+   "ligue_fd": "SA",
+   "stade": "Stadio Diego Armando Maradona",
+   "ville": "Naples",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 115,
+   "club": "Udinese",
+   "ligue_fd": "SA",
+   "stade": "Bluenergy Stadium",
+   "ville": "Udine",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 586,
+   "club": "Torino",
+   "ligue_fd": "SA",
+   "stade": "Stadio Olimpico Grande Torino",
+   "ville": "Turin",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 471,
+   "club": "Sassuolo",
+   "ligue_fd": "SA",
+   "stade": "Mapei Stadium – Città del Tricolore",
+   "ville": "Reggio Emilia",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 511,
+   "club": "Toulouse",
+   "ligue_fd": "FL1",
+   "stade": "Stadium de Toulouse",
+   "ville": "Toulouse",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 1045,
+   "club": "Paris FC",
+   "ligue_fd": "FL1",
+   "stade": "Stade Jean-Bouin",
+   "ville": "Paris",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 522,
+   "club": "Nice",
+   "ligue_fd": "FL1",
+   "stade": "Allianz Riviera",
+   "ville": "Nice",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 516,
+   "club": "Marseille",
+   "ligue_fd": "FL1",
+   "stade": "Stade Vélodrome",
+   "ville": "Marseille",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 535,
+   "club": "Le Mans",
+   "ligue_fd": "FL1",
+   "stade": "Stade Marie-Marvingt",
+   "ville": "Le Mans",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 548,
+   "club": "Monaco",
+   "ligue_fd": "FL1",
+   "stade": "Stade Louis-II",
+   "ville": "Monaco",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 523,
+   "club": "Olympique Lyon",
+   "ligue_fd": "FL1",
+   "stade": "Groupama Stadium",
+   "ville": "Décines-Charpieu",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 521,
+   "club": "Lille",
+   "ligue_fd": "FL1",
+   "stade": "Stade Pierre-Mauroy",
+   "ville": "Villeneuve-d'Ascq",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 62,
+   "club": "Everton",
+   "ligue_fd": "PL",
+   "stade": "Hill Dickinson Stadium",
+   "ville": "Liverpool",
+   "source": "premierleague.com ; Wikipedia, saison 2026-27",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 402,
+   "club": "Brentford",
+   "ligue_fd": "PL",
+   "stade": "Gtech Community Stadium",
+   "ville": "Londres",
+   "source": "premierleague.com ; Wikipedia, saison 2026-27",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 322,
+   "club": "Hull City",
+   "ligue_fd": "PL",
+   "stade": "MKM Stadium",
+   "ville": "Hull",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 397,
+   "club": "Brighton Hove",
+   "ligue_fd": "PL",
+   "stade": "American Express Stadium",
+   "ville": "Falmer",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 78,
+   "club": "Atleti",
+   "ligue_fd": "PD",
+   "stade": "Riyadh Air Metropolitano",
+   "ville": "Madrid",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 90,
+   "club": "Real Betis",
+   "ligue_fd": "PD",
+   "stade": "Estadio La Cartuja",
+   "ville": "Séville",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades) ; le Benito Villamarín est en travaux",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 92,
+   "club": "Real Sociedad",
+   "ligue_fd": "PD",
+   "stade": "Reale Arena",
+   "ville": "Saint-Sébastien",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 81,
+   "club": "Barça",
+   "ligue_fd": "PD",
+   "stade": "Spotify Camp Nou",
+   "ville": "Barcelone",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 80,
+   "club": "Espanyol",
+   "ligue_fd": "PD",
+   "stade": "Estadi Cornellà-El Prat",
+   "ville": "Cornellà de Llobregat",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 87,
+   "club": "Rayo Vallecano",
+   "ligue_fd": "PD",
+   "stade": null,
+   "ville": null,
+   "source": "Wikipedia, saison 2026-27 (tableau des stades) : matchs partagés entre Butarque et Vallecas, stade non affiché",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 2,
+   "club": "Hoffenheim",
+   "ligue_fd": "BL1",
+   "stade": "SNP Arena",
+   "ville": "Sinsheim",
+   "source": "bundesliga.com, page des clubs (10 déc. 2026)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 10,
+   "club": "Stuttgart",
+   "ligue_fd": "BL1",
+   "stade": "MHPArena",
+   "ville": "Stuttgart",
+   "source": "bundesliga.com ; Wikipedia, saison 2026-27",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 15,
+   "club": "Mainz",
+   "ligue_fd": "BL1",
+   "stade": "MEWA Arena",
+   "ville": "Mayence",
+   "source": "bundesliga.com ; Wikipedia, saison 2026-27",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 17,
+   "club": "Freiburg",
+   "ligue_fd": "BL1",
+   "stade": "Europa-Park Stadion",
+   "ville": "Fribourg-en-Brisgau",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 29,
+   "club": "SC Paderborn",
+   "ligue_fd": "BL1",
+   "stade": "Home Deluxe Arena",
+   "ville": "Paderborn",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 680,
+   "club": "Den Haag",
+   "ligue_fd": "DED",
+   "stade": "Werktalent Stadion",
+   "ville": "La Haye",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 677,
+   "club": "Groningen",
+   "ligue_fd": "DED",
+   "stade": "Euroborg",
+   "ville": "Groningue",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 1909,
+   "club": "Cambuur",
+   "ligue_fd": "DED",
+   "stade": "Kooi Stadion",
+   "ville": "Leeuwarden",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 1912,
+   "club": "Telstar",
+   "ligue_fd": "DED",
+   "stade": "BUKO Stadion",
+   "ville": "Velsen",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 675,
+   "club": "Feyenoord",
+   "ligue_fd": "DED",
+   "stade": "De Kuip",
+   "ville": "Rotterdam",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 6618,
+   "club": "Casa Pia",
+   "ligue_fd": "PPL",
+   "stade": "Estádio Municipal de Rio Maior",
+   "ville": "Rio Maior",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 5530,
+   "club": "Santa Clara",
+   "ligue_fd": "PPL",
+   "stade": "Estádio de São Miguel",
+   "ville": "Ponta Delgada",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 9136,
+   "club": "Amadora",
+   "ligue_fd": "PPL",
+   "stade": "Estádio José Gomes",
+   "ville": "Amadora",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 496,
+   "club": "Rio Ave",
+   "ligue_fd": "PPL",
+   "stade": "Estádio dos Arcos",
+   "ville": "Vila do Conde",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 1903,
+   "club": "SL Benfica",
+   "ligue_fd": "PPL",
+   "stade": "Estádio da Luz",
+   "ville": "Lisbonne",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 5575,
+   "club": "Marítimo",
+   "ligue_fd": "PPL",
+   "stade": "Estádio do Marítimo",
+   "ville": "Funchal",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 1766,
+   "club": "Mineiro",
+   "ligue_fd": "BSA",
+   "stade": "Arena MRV",
+   "ville": "Belo Horizonte",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 1769,
+   "club": "Palmeiras",
+   "ligue_fd": "BSA",
+   "stade": "Nubank Parque",
+   "ville": "São Paulo",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 4286,
+   "club": "Bragantino",
+   "ligue_fd": "BSA",
+   "stade": "Estádio Cícero de Souza Marques",
+   "ville": "Bragança Paulista",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 1776,
+   "club": "São Paulo",
+   "ligue_fd": "BSA",
+   "stade": "MorumBIS",
+   "ville": "São Paulo",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 1765,
+   "club": "Fluminense",
+   "ligue_fd": "BSA",
+   "stade": "Maracanã",
+   "ville": "Rio de Janeiro",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 1783,
+   "club": "Flamengo",
+   "ligue_fd": "BSA",
+   "stade": "Maracanã",
+   "ville": "Rio de Janeiro",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 1777,
+   "club": "Bahia",
+   "ligue_fd": "BSA",
+   "stade": "Arena Fonte Nova",
+   "ville": "Salvador",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 6684,
+   "club": "Internacional",
+   "ligue_fd": "BSA",
+   "stade": "Beira-Rio",
+   "ville": "Porto Alegre",
+   "source": "Wikipedia, saison 2026-27 (tableau des stades)",
+   "verifie": "2026-12-10"
+  }
+ ],
+ "matchs": []
+}
