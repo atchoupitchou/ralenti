@@ -81,10 +81,12 @@ de contact avec Wiloo peut en apporter : on peut l'envoyer avant ou après le re
 qualité suffit souvent à passer le filtre, et le chiffre d'audience se donnera honnêtement.
 
 ### 3. Le message de recours (à partners@proton.me)
-Court, en anglais, avec les liens des nouvelles pages. Brouillon. Les chiffres entre `{{ }}`
-sont à relever le jour de l'envoi :
-- la page France ;
-- les visiteurs par semaine dans Cloudflare Web Analytics.
+Court, en anglais, avec les liens des nouvelles pages. Version finale du 10 décembre 2026 : les
+chiffres sont ceux de la page France en ligne ce jour-là.
+
+L'audience n'y figure pas. Web Analytics comptait 49 visites du 7 au 9 décembre, depuis 9 pays,
+dont 27 de France (l'utilisateur compris). Ce chiffre n'aide pas le dossier, et Proton ne l'a pas
+demandé. On le donnera s'ils le demandent.
 
 > Subject: Re-evaluation request – Ralenti (ralenti.app)
 >
@@ -97,18 +99,16 @@ sont à relever le jour de l'envoi :
 > – a VPN guide in 13 languages: https://ralenti.app/vpn/ (English: https://ralenti.app/en/vpn/) (why football fans need a VPN to watch
 > official highlights, how to set it up on Android TV and Fire TV, and an honest comparison in which
 > Proton VPN's free tier, Swiss jurisdiction and open-source apps are presented);
-> – "What you can watch from your country" pages (https://ralenti.app/vpn/pays/), updated daily
+> – "What you can watch from your country" pages (https://ralenti.app/en/vpn/pays/), updated daily
 > from our own data for 30 countries. For example, from France, official highlights are available
-> for {{45}} of {{74}} recent Champions League games, against {{72}} from the United States. For the
-> Nations League it is {{3}} of {{143}};
+> for 45 of 74 recent Champions League games, against 72 from the United States, and for 4 of 73
+> Europa League games, against 72 from Australia (https://ralenti.app/en/vpn/pays/fr/);
 > – legal notice, privacy policy and an About page.
 >
 > Ralenti is a free, ad-free app for TVs, phones and browsers. It gathers official match highlights
 > published on YouTube by leagues, clubs and broadcasters, and never shows pirated content. When a
 > video is blocked in the viewer's country, we explain why and how a VPN helps. Affiliate links are
 > clearly disclosed.
->
-> Ralenti now has {{n}} visitors a week, from {{n}} countries, and is growing.
 >
 > Could you take another look at our application?
 >
