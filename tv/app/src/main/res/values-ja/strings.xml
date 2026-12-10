@@ -3,7 +3,7 @@
 <resources>
     <string name="fmt_short">ゴール集</string>
     <string name="fmt_extended">ハイライト</string>
-    <string name="fmt_condensed">試合ダイジェスト</string>
+    <string name="fmt_condensed">ロングハイライト</string>
     <string name="just_now">たった今</string>
     <string name="hours_ago">%1$d時間前</string>
     <string name="today">今日</string>
@@ -25,7 +25,7 @@
     <string name="tab_all">すべて</string>
     <string name="tab_short">ゴール</string>
     <string name="tab_extended">ハイライト</string>
-    <string name="tab_condensed">ダイジェスト</string>
+    <string name="tab_condensed">ロング</string>
     <string name="updating">更新中…</string>
     <string name="offline">オフライン · 前回読み込んだ試合</string>
     <string name="not_in">%1$sでは視聴できません</string>
@@ -271,8 +271,8 @@
     <string name="test_badge">テスト</string>
     <string name="switch_mine">自分の国</string>
     <string name="switch_all">すべて</string>
-    <string name="switch_mine_h">ここで見られるものだけ。</string>
-    <string name="switch_all_h">すべて。ここでブロックされているものには鍵。</string>
+    <string name="switch_mine_h">この国で見られる動画だけ。</string>
+    <string name="switch_all_h">すべて表示。この国で見られない動画には鍵マーク。</string>
     <string name="country_from">テレビの視聴地域</string>
     <string name="country_via">%1$s 経由</string>
     <string name="country_what">表示する動画</string>
@@ -285,8 +285,8 @@
         <item quantity="other">鍵付きの試合 %1$d 件</item>
     </plurals>
     <plurals name="views">
-        <item quantity="other">%1$s 回視聴</item>
+        <item quantity="other">%1$s回視聴</item>
     </plurals>
-    <string name="views_millions">%1$s 回視聴</string>
+    <string name="views_millions">%1$s回視聴</string>
     <string name="available_only">%1$s のみ</string>
 </resources>
