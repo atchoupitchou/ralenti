@@ -1,0 +1,1146 @@
+{
+ "saison": "2026-27",
+ "regle": "Afficher seulement niveau officiel ou presse, si jusqua n'est pas passée et si depuis (quand il existe) est atteinte et verifie a moins de 12 mois. Niveau flux = indice tiré des résumés publiés sur YouTube, non affiché, à confirmer. Les noms suivent la marque du diffuseur (CANAL+ en capitales). « langues » donne, quand les droits se partagent par langue, la langue de chaque diffuseur (code ISO 639-1), à afficher entre parenthèses dans la langue de la page.",
+ "pays": [
+  "FR",
+  "BE",
+  "CH",
+  "CA",
+  "US",
+  "GB",
+  "DE",
+  "ES",
+  "IT",
+  "PT",
+  "NL",
+  "BR",
+  "MA",
+  "JP",
+  "TH"
+ ],
+ "ligues": [
+  "epl",
+  "laliga",
+  "seriea",
+  "bundesliga",
+  "ligue1",
+  "ucl",
+  "uel",
+  "nba"
+ ],
+ "cases": [
+  {
+   "ligue": "ucl",
+   "pays": "FR",
+   "diffuseurs": [
+    "CANAL+"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-broadcast-partners-list/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "ucl",
+   "pays": "BE",
+   "diffuseurs": [
+    "DPG Media",
+    "RTL Belgium",
+    "Proximus",
+    "Telenet"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-broadcast-partners-list/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "ucl",
+   "pays": "CH",
+   "diffuseurs": [
+    "blue",
+    "SRG"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-broadcast-partners-list/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "ucl",
+   "pays": "CA",
+   "diffuseurs": [
+    "DAZN",
+    "OneSoccer"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-broadcast-partners-list/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "ucl",
+   "pays": "US",
+   "diffuseurs": [
+    "Paramount+",
+    "TUDN",
+    "DAZN"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-broadcast-partners-list/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "ucl",
+   "pays": "GB",
+   "diffuseurs": [
+    "TNT Sports",
+    "Amazon Prime Video"
+   ],
+   "resumes": [
+    "BBC"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-broadcast-partners-list/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "ucl",
+   "pays": "DE",
+   "diffuseurs": [
+    "DAZN",
+    "Amazon Prime Video"
+   ],
+   "resumes": [
+    "ZDF"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-broadcast-partners-list/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "ucl",
+   "pays": "ES",
+   "diffuseurs": [
+    "Movistar (Telefónica)"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-broadcast-partners-list/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "ucl",
+   "pays": "IT",
+   "diffuseurs": [
+    "Sky",
+    "Amazon Prime Video"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-broadcast-partners-list/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "ucl",
+   "pays": "PT",
+   "diffuseurs": [
+    "Sport TV",
+    "DAZN",
+    "LiveMode"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-broadcast-partners-list/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "ucl",
+   "pays": "NL",
+   "diffuseurs": [
+    "Ziggo Sport"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-broadcast-partners-list/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "ucl",
+   "pays": "BR",
+   "diffuseurs": [
+    "TNT Sports",
+    "SBT"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-broadcast-partners-list/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "ucl",
+   "pays": "JP",
+   "diffuseurs": [
+    "WOWOW"
+   ],
+   "resumes": [
+    "Lemino",
+    "U-NEXT"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-broadcast-partners-list/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "ucl",
+   "pays": "TH",
+   "diffuseurs": [
+    "beIN SPORTS"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-broadcast-partners-list/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "ucl",
+   "pays": "MA",
+   "diffuseurs": [
+    "beIN SPORTS"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-broadcast-partners-list/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30",
+   "note": "liste par région : « Moyen-Orient et Afrique du Nord », le Maroc n'est pas nommé"
+  },
+  {
+   "ligue": "uel",
+   "pays": "FR",
+   "diffuseurs": [
+    "CANAL+"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/",
+   "verifie": "2026-12-10",
+   "jusqua": "2026-12-31",
+   "note": "CANAL+ cède la Ligue Europa à beIN SPORTS à partir de janvier 2027"
+  },
+  {
+   "ligue": "uel",
+   "pays": "FR",
+   "diffuseurs": [
+    "beIN SPORTS"
+   ],
+   "resumes": [
+    "CANAL+"
+   ],
+   "niveau": "presse",
+   "source": "https://www.cbnews.fr/medias/canal-cede-bein-sports-les-droits-tv-europa-league-conference-league",
+   "verifie": "2026-12-10",
+   "depuis": "2027-01-01",
+   "jusqua": "2030-06-30",
+   "note": "sous-licence de CANAL+, janvier 2027 à 2030"
+  },
+  {
+   "ligue": "uel",
+   "pays": "BE",
+   "diffuseurs": [
+    "RTBF",
+    "Telenet",
+    "BeTV",
+    "VRT"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "uel",
+   "pays": "CH",
+   "diffuseurs": [
+    "blue",
+    "SRG"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "uel",
+   "pays": "CA",
+   "diffuseurs": [
+    "DAZN",
+    "OneSoccer"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "uel",
+   "pays": "US",
+   "diffuseurs": [
+    "Paramount+",
+    "DAZN",
+    "TUDN"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "uel",
+   "pays": "GB",
+   "diffuseurs": [
+    "TNT Sports"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "uel",
+   "pays": "DE",
+   "diffuseurs": [
+    "RTL",
+    "Sky"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "uel",
+   "pays": "ES",
+   "diffuseurs": [
+    "Movistar (Telefónica)"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "uel",
+   "pays": "IT",
+   "diffuseurs": [
+    "Sky"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "uel",
+   "pays": "PT",
+   "diffuseurs": [
+    "Sport TV",
+    "DAZN"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "uel",
+   "pays": "NL",
+   "diffuseurs": [
+    "Ziggo Sport"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "uel",
+   "pays": "BR",
+   "diffuseurs": [
+    "CazéTV",
+    "CNN Esportes",
+    "Itatiaia Esporte"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "uel",
+   "pays": "JP",
+   "diffuseurs": [
+    "WOWOW"
+   ],
+   "resumes": [
+    "U-NEXT",
+    "Lemino"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "uel",
+   "pays": "TH",
+   "diffuseurs": [
+    "beIN SPORTS"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "uel",
+   "pays": "MA",
+   "diffuseurs": [
+    "beIN SPORTS"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30",
+   "note": "liste par région : « Moyen-Orient et Afrique du Nord », le Maroc n'est pas nommé"
+  },
+  {
+   "ligue": "epl",
+   "pays": "FR",
+   "diffuseurs": [
+    "CANAL+"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "epl",
+   "pays": "BE",
+   "diffuseurs": [
+    "Telenet"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "epl",
+   "pays": "CH",
+   "diffuseurs": [
+    "CANAL+",
+    "Sky Deutschland",
+    "Sky Italia"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30",
+   "langues": {
+    "CANAL+": "fr",
+    "Sky Deutschland": "de",
+    "Sky Italia": "it"
+   }
+  },
+  {
+   "ligue": "epl",
+   "pays": "CA",
+   "diffuseurs": [
+    "Fubo"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "epl",
+   "pays": "US",
+   "diffuseurs": [
+    "NBC Sports"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "epl",
+   "pays": "GB",
+   "diffuseurs": [
+    "Sky Sports",
+    "TNT Sports"
+   ],
+   "resumes": [
+    "BBC"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "epl",
+   "pays": "DE",
+   "diffuseurs": [
+    "Sky Deutschland"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "epl",
+   "pays": "ES",
+   "diffuseurs": [
+    "DAZN"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "epl",
+   "pays": "IT",
+   "diffuseurs": [
+    "Sky Italia"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "epl",
+   "pays": "PT",
+   "diffuseurs": [
+    "DAZN"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "epl",
+   "pays": "NL",
+   "diffuseurs": [
+    "Viaplay"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "epl",
+   "pays": "BR",
+   "diffuseurs": [
+    "ESPN"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "epl",
+   "pays": "JP",
+   "diffuseurs": [
+    "U-NEXT"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "epl",
+   "pays": "TH",
+   "diffuseurs": [
+    "Mono (Jasmine International)"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "epl",
+   "pays": "MA",
+   "diffuseurs": [
+    "beIN SPORTS"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30",
+   "note": "liste par région : « Moyen-Orient et Afrique du Nord », le Maroc n'est pas nommé"
+  },
+  {
+   "ligue": "laliga",
+   "pays": "FR",
+   "diffuseurs": [
+    "DAZN",
+    "Disney+"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.laliga.com/en-FR/where-to-watch-laliga-easports",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30",
+   "note": "page officielle par pays ; noms lus dans les liens des logos"
+  },
+  {
+   "ligue": "laliga",
+   "pays": "BE",
+   "diffuseurs": [
+    "DAZN",
+    "Eleven"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.laliga.com/en-BE/where-to-watch-laliga-easports",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30",
+   "note": "page officielle par pays ; noms lus dans les liens des logos"
+  },
+  {
+   "ligue": "laliga",
+   "pays": "CH",
+   "diffuseurs": [
+    "DAZN"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.laliga.com/en-CH/where-to-watch-laliga-easports",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30",
+   "note": "page officielle par pays ; noms lus dans les liens des logos"
+  },
+  {
+   "ligue": "laliga",
+   "pays": "CA",
+   "diffuseurs": [
+    "TSN",
+    "RDS"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.laliga.com/en-CA/where-to-watch-laliga-easports",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30",
+   "note": "page officielle par pays ; noms lus dans les liens des logos"
+  },
+  {
+   "ligue": "laliga",
+   "pays": "GB",
+   "diffuseurs": [
+    "Disney+",
+    "Premier Sports"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.laliga.com/en-GB/where-to-watch-laliga-easports",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30",
+   "note": "page officielle par pays ; noms lus dans les liens des logos"
+  },
+  {
+   "ligue": "laliga",
+   "pays": "DE",
+   "diffuseurs": [
+    "DAZN"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.laliga.com/en-DE/where-to-watch-laliga-easports",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30",
+   "note": "page officielle par pays ; noms lus dans les liens des logos"
+  },
+  {
+   "ligue": "laliga",
+   "pays": "IT",
+   "diffuseurs": [
+    "DAZN"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.laliga.com/en-IT/where-to-watch-laliga-easports",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30",
+   "note": "page officielle par pays ; noms lus dans les liens des logos"
+  },
+  {
+   "ligue": "laliga",
+   "pays": "PT",
+   "diffuseurs": [
+    "DAZN"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.laliga.com/en-PT/where-to-watch-laliga-easports",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30",
+   "note": "page officielle par pays ; noms lus dans les liens des logos"
+  },
+  {
+   "ligue": "laliga",
+   "pays": "NL",
+   "diffuseurs": [
+    "Ziggo Sport"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.laliga.com/en-NL/where-to-watch-laliga-easports",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30",
+   "note": "page officielle par pays ; noms lus dans les liens des logos"
+  },
+  {
+   "ligue": "laliga",
+   "pays": "MA",
+   "diffuseurs": [
+    "beIN SPORTS"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.laliga.com/en-MA/where-to-watch-laliga-easports",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30",
+   "note": "page officielle par pays ; noms lus dans les liens des logos"
+  },
+  {
+   "ligue": "laliga",
+   "pays": "JP",
+   "diffuseurs": [
+    "DAZN",
+    "U-NEXT"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.laliga.com/en-JP/where-to-watch-laliga-easports",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30",
+   "note": "page officielle par pays ; noms lus dans les liens des logos"
+  },
+  {
+   "ligue": "laliga",
+   "pays": "TH",
+   "diffuseurs": [
+    "PPTV",
+    "beIN SPORTS"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.laliga.com/en-TH/where-to-watch-laliga-easports",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30",
+   "note": "page officielle par pays ; noms lus dans les liens des logos"
+  },
+  {
+   "ligue": "laliga",
+   "pays": "US",
+   "diffuseurs": [
+    "ESPN"
+   ],
+   "niveau": "presse",
+   "source": "https://www.laliga.com/en-US/news/disney-and-dazn-become-the-new-home-of-laliga-ea-sports-in-france",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30",
+   "note": "accord ESPN jusqu'en 2028-29"
+  },
+  {
+   "ligue": "laliga",
+   "pays": "ES",
+   "diffuseurs": [
+    "DAZN",
+    "Movistar"
+   ],
+   "niveau": "presse",
+   "source": "https://www.sportbusiness.com/news/slew-of-tv-deals-in-europe-for-laliga-season-start/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "laliga",
+   "pays": "BR",
+   "diffuseurs": [
+    "CazéTV"
+   ],
+   "niveau": "flux",
+   "source": "feed.json",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "ligue1",
+   "pays": "FR",
+   "diffuseurs": [
+    "Ligue 1+"
+   ],
+   "niveau": "presse",
+   "source": "https://www.psg.fr/content/ligue-1plus-offres-et-tarifs-pour-suivre-la-l1-2026-2027/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30",
+   "note": "100 % des matchs en exclusivité"
+  },
+  {
+   "ligue": "ligue1",
+   "pays": "DE",
+   "diffuseurs": [
+    "DAZN"
+   ],
+   "niveau": "presse",
+   "source": "https://www.sportcal.com/media/ligue-1-adds-india-indonesia-to-rights-mix-with-last-minute-media-deals/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "ligue1",
+   "pays": "CH",
+   "diffuseurs": [
+    "DAZN"
+   ],
+   "niveau": "presse",
+   "source": "https://www.sportcal.com/media/ligue-1-adds-india-indonesia-to-rights-mix-with-last-minute-media-deals/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "ligue1",
+   "pays": "ES",
+   "diffuseurs": [
+    "DAZN"
+   ],
+   "niveau": "presse",
+   "source": "https://www.sportcal.com/media/ligue-1-adds-india-indonesia-to-rights-mix-with-last-minute-media-deals/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "ligue1",
+   "pays": "GB",
+   "diffuseurs": [],
+   "resumes": [
+    "Sky Sports"
+   ],
+   "niveau": "presse",
+   "source": "https://www.sportcal.com/media/ligue-1-adds-india-indonesia-to-rights-mix-with-last-minute-media-deals/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30",
+   "note": "résumés seulement"
+  },
+  {
+   "ligue": "ligue1",
+   "pays": "BR",
+   "diffuseurs": [
+    "CazéTV",
+    "XSports"
+   ],
+   "niveau": "presse",
+   "source": "https://www.sportcal.com/media/ligue-1-adds-india-indonesia-to-rights-mix-with-last-minute-media-deals/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "ligue1",
+   "pays": "US",
+   "diffuseurs": [
+    "beIN SPORTS"
+   ],
+   "niveau": "presse",
+   "source": "https://cybernews.com/stream-online/how-to-watch-ligue-1-2026-27-season-from-anywhere/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30",
+   "note": "confirmé par le flux : beIN SPORTS USA publie les résumés"
+  },
+  {
+   "ligue": "ligue1",
+   "pays": "TH",
+   "diffuseurs": [
+    "Mono"
+   ],
+   "niveau": "flux",
+   "source": "feed.json",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "bundesliga",
+   "pays": "US",
+   "diffuseurs": [
+    "USA Network / Fandango (Versant)",
+    "Telemundo"
+   ],
+   "niveau": "officiel",
+   "source": "https://www.bundesliga.com/en/bundesliga/news/bundesliga-broadens-broadcast-accessibility-for-fans-in-us-with-new-deals-versants-usa-sports-and-nbcuniversals-telemundo-38268",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "bundesliga",
+   "pays": "DE",
+   "diffuseurs": [
+    "DAZN",
+    "Sky"
+   ],
+   "niveau": "presse",
+   "source": "https://matchcast.tv/guides/how-to-watch-bundesliga-2026-27-in-germany",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "bundesliga",
+   "pays": "JP",
+   "diffuseurs": [
+    "DAZN",
+    "Abema"
+   ],
+   "niveau": "presse",
+   "source": "https://www.sportcal.com/newsletters/abema-retains-fta-rights-for-2026-27-bundesliga-season-in-japan",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "bundesliga",
+   "pays": "BR",
+   "diffuseurs": [
+    "SporTV",
+    "CazéTV",
+    "XSports",
+    "Canal Goat"
+   ],
+   "niveau": "presse",
+   "source": "https://www.sportcal.com/newsletters/bundesliga-extends-expansive-brazil-rights-mix-with-globo-cazetv-and-more",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "bundesliga",
+   "pays": "CA",
+   "diffuseurs": [
+    "DAZN"
+   ],
+   "niveau": "presse",
+   "source": "https://www.fourfourtwo.com/us/competition/watch-bundesliga-2026-27-free",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30",
+   "note": "jusqu'en 2027-28 ; confirmé par le flux"
+  },
+  {
+   "ligue": "bundesliga",
+   "pays": "FR",
+   "diffuseurs": [
+    "beIN SPORTS"
+   ],
+   "niveau": "presse",
+   "source": "https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30",
+   "note": "exclusivité jusqu'en 2028-29, tous les matchs"
+  },
+  {
+   "ligue": "bundesliga",
+   "pays": "ES",
+   "diffuseurs": [
+    "DAZN"
+   ],
+   "niveau": "flux",
+   "source": "feed.json",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "bundesliga",
+   "pays": "TH",
+   "diffuseurs": [
+    "AIS PLAY"
+   ],
+   "niveau": "flux",
+   "source": "feed.json",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "seriea",
+   "pays": "GB",
+   "diffuseurs": [
+    "DAZN",
+    "TNT Sports",
+    "BBC"
+   ],
+   "niveau": "presse",
+   "source": "https://www.sportcal.com/news/dazn-extends-with-serie-a-in-uk-and-ireland-deals-with-livemode-tv/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "seriea",
+   "pays": "FR",
+   "diffuseurs": [
+    "DAZN"
+   ],
+   "niveau": "presse",
+   "source": "https://www.sportcal.com/news/dazn-extends-french-deal-for-serie-a-through-2028-29/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "seriea",
+   "pays": "DE",
+   "diffuseurs": [
+    "DAZN"
+   ],
+   "niveau": "presse",
+   "source": "https://www.sportcal.com/newsletters/dazn-extends-serie-a-rights-across-germany-austria-switzerland",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "seriea",
+   "pays": "CH",
+   "diffuseurs": [
+    "DAZN"
+   ],
+   "niveau": "presse",
+   "source": "https://www.sportcal.com/newsletters/dazn-extends-serie-a-rights-across-germany-austria-switzerland",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "seriea",
+   "pays": "US",
+   "diffuseurs": [
+    "CBS Sports",
+    "Telemundo"
+   ],
+   "niveau": "officiel",
+   "source": "https://en.legaseriea.it/serie-a/news/telemundo-acquires-exclusive-u-s-spanish-language-rights-to-the-serie-a-championship-coppa-italia-and-supercoppa-italiana",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30",
+   "note": "CBS en anglais et en italien, Telemundo en espagnol"
+  },
+  {
+   "ligue": "seriea",
+   "pays": "IT",
+   "diffuseurs": [
+    "DAZN",
+    "Sky"
+   ],
+   "niveau": "presse",
+   "source": "https://www.broadcastnow.co.uk/broadcasting/dazn-renews-uk-and-ireland-serie-a-rights/5219619.article",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30",
+   "note": "DAZN tous les matchs, Sky trois par journée"
+  },
+  {
+   "ligue": "seriea",
+   "pays": "ES",
+   "diffuseurs": [
+    "DAZN"
+   ],
+   "niveau": "flux",
+   "source": "feed.json",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "seriea",
+   "pays": "TH",
+   "diffuseurs": [
+    "TrueVisions"
+   ],
+   "niveau": "flux",
+   "source": "feed.json",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "seriea",
+   "pays": "BR",
+   "diffuseurs": [
+    "CazéTV"
+   ],
+   "niveau": "flux",
+   "source": "feed.json",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "seriea",
+   "pays": "CA",
+   "diffuseurs": [
+    "DAZN"
+   ],
+   "niveau": "flux",
+   "source": "feed.json",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "nba",
+   "pays": "CA",
+   "diffuseurs": [
+    "Sportsnet",
+    "TSN",
+    "Prime Video"
+   ],
+   "niveau": "presse",
+   "source": "https://www.sportbusiness.com/news/sportsnet-tsn-renew-nba-rights-to-2036/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "nba",
+   "pays": "PT",
+   "diffuseurs": [
+    "Disney+"
+   ],
+   "niveau": "presse",
+   "source": "https://www.sportcal.com/media/disney-widens-nba-net-sweeping-up-rights-in-11-european-markets/",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30",
+   "note": "à côté du diffuseur principal, non nommé"
+  },
+  {
+   "ligue": "nba",
+   "pays": "FR",
+   "diffuseurs": [
+    "beIN SPORTS",
+    "Prime Video"
+   ],
+   "niveau": "flux",
+   "source": "feed.json",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "nba",
+   "pays": "DE",
+   "diffuseurs": [
+    "Sky"
+   ],
+   "niveau": "flux",
+   "source": "feed.json",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  },
+  {
+   "ligue": "nba",
+   "pays": "ES",
+   "diffuseurs": [
+    "DAZN"
+   ],
+   "niveau": "flux",
+   "source": "feed.json",
+   "verifie": "2026-12-10",
+   "jusqua": "2027-06-30"
+  }
+ ]
+}

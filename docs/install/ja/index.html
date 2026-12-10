@@ -19,6 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ralenti、見ている試合のハイライトをひとつの場所に">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Ralenti", "url": "https://ralenti.app/ja/", "applicationCategory": "SportsApplication", "operatingSystem": "Android TV, Google TV, Fire OS, Android, Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "inLanguage": "ja", "description": "もうチャンネルをひとつずつ探す必要はありません。Ralentiは、リーグや放送局がYouTubeに公開するハイライトを、フォローしている大会ごとにまとめます。無料、広告なし、アカウント不要。", "publisher": {"@id": "https://ralenti.app/#org"}}, {"@context": "https://schema.org", "@type": "Organization", "@id": "https://ralenti.app/#org", "name": "Ralenti", "url": "https://ralenti.app/", "email": "contact@ralenti.app", "logo": "https://ralenti.app/assets/icon.svg"}]</script>
 <link rel="alternate" hreflang="fr" href="https://ralenti.app/">
 <link rel="alternate" hreflang="en" href="https://ralenti.app/en/">
 <link rel="alternate" hreflang="de" href="https://ralenti.app/de/">
@@ -268,23 +269,23 @@
         <div class="hv atv">
           <div class="actions"><a class="btn" href="../ralenti.apk">アプリをダウンロード</a><a class="btn ghost" href="#installer">インストール方法</a></div>
           <p class="note">Android TVとGoogle TV向け。テレビから数分でインストールできます。</p>
-          <p class="or-web"><a href="../tv/">またはブラウザで見る</a></p>
+          <p class="or-web"><a href="../web/">またはブラウザで見る</a></p>
         </div>
         <div class="hv phone">
           <div class="actions"><a class="btn" href="../ralenti.apk">アプリをダウンロード</a><a class="btn ghost" href="#installer">インストール方法</a></div>
           <p class="note">Androidスマートフォン向け。1分でインストールできます。</p>
-          <p class="or-web"><a href="../tv/">またはブラウザで見る</a></p>
+          <p class="or-web"><a href="../web/">またはブラウザで見る</a></p>
         </div>
         <div class="hv tv">
           <div class="actions"><a class="btn" href="../tv/">Ralentiを開く</a></div>
           <p class="note">インストール不要：Ralentiはテレビのブラウザで開きます。ブックマークしておけば、すぐに戻れます。</p>
         </div>
         <div class="hv ios">
-          <div class="actions"><a class="btn" href="../tv/">Ralentiを開く</a></div>
+          <div class="actions"><a class="btn" href="../web/">Ralentiを開く</a></div>
           <p class="note">インストール不要：SafariでRalentiを開き、<b>共有 → ホーム画面に追加</b>を選びます。</p>
         </div>
         <div class="hv desk">
-          <div class="actions"><a class="btn" href="../tv/">ブラウザで見る</a><a class="btn ghost" href="#installer">テレビにインストール</a></div>
+          <div class="actions"><a class="btn" href="../web/">ブラウザで見る</a><a class="btn ghost" href="#installer">テレビにインストール</a></div>
           <p class="note">テレビで見るには：テレビのブラウザ（Samsung、LG）で<code>ralenti.app/tv</code>と入力するか、Android TVにアプリをインストールします。</p>
         </div>
         <p class="meta"><span class="version"></span><a href="https://github.com/atchoupitchou/ralenti">オープンソース、GitHubで公開</a></p>
@@ -326,10 +327,10 @@
   <section class="split flip web" id="web">
     <div>
       <h2>Web版、インストール不要</h2>
-      <p>SamsungやLGのテレビ、iPhone、iPad、パソコンでは、Ralentiはブラウザで<code>ralenti.app/tv</code>を開くだけ。操作はリモコンだけで十分です。</p>
-      <div class="actions"><a class="btn" href="../tv/">ralenti.app/tvを開く</a></div>
+      <p>SamsungやLGのテレビでは、ブラウザを開いて<code>ralenti.app/tv</code>と入力すると、Ralentiがリモコンで使えます。iPhone、スマートフォン、パソコンでは<code>ralenti.app/web</code>です。</p>
+      <div class="actions"><a class="btn" href="../web/">ralenti.app/webを開く</a></div>
     </div>
-    <a href="../tv/" tabindex="-1"><img class="shot" src="../assets/web.jpg" alt="" loading="lazy" width="1440" height="900"></a>
+    <a href="../web/" tabindex="-1"><img class="shot" src="../assets/web.jpg" alt="" loading="lazy" width="1440" height="900"></a>
   </section>
 
   <section id="installer">
@@ -348,7 +349,7 @@
     </div>
     <div class="panel ios" id="i-ios">
       <h3>iPhoneまたはiPad</h3>
-      <ol class="steps"><li>Safariで<code>ralenti.app/tv</code>を開きます。</li><li><b>共有</b>をタップし、<b>ホーム画面に追加</b>を選びます。</li><li>新しいアイコンからRalentiを開きます：アプリのように全画面で表示されます。</li></ol>
+      <ol class="steps"><li>Safariで<code>ralenti.app/web</code>を開きます。</li><li><b>共有</b>をタップし、<b>ホーム画面に追加</b>を選びます。</li><li>新しいアイコンからRalentiを開きます：アプリのように全画面で表示されます。</li></ol>
     </div>
     <div class="panel phone" id="i-phone">
       <h3>Androidスマートフォン</h3>
@@ -356,7 +357,7 @@
     </div>
     <div class="panel desk" id="i-desk">
       <h3>パソコン</h3>
-      <ol class="steps"><li>ブラウザで<code>ralenti.app/tv</code>を開きます。インストールは不要です。</li><li>テレビで見るなら、上の一覧からテレビを選んでください。</li></ol>
+      <ol class="steps"><li>ブラウザで<code>ralenti.app/web</code>を開きます。インストールは不要です。</li><li>テレビで見るなら、上の一覧からテレビを選んでください。</li></ol>
     </div>
     <div class="panel atv phone">
       <h4>アップデート</h4>
@@ -401,7 +402,7 @@
 </main>
 
 <footer>
-  <div class="wrap">Ralenti · <a href="../tv/">ralenti.app/tv</a> · <a href="../nouveautes/">新着情報</a> · <a href="../ja/vpn/">VPN</a> · <a href="../ja/a-propos/">Ralentiについて</a> · <a href="../ja/mentions-legales/">運営者情報</a> · <a href="../ja/confidentialite/">プライバシー</a> · <a href="https://github.com/atchoupitchou/ralenti">ソースコード</a> · フォントBig Shoulders、Barlow、Noto Sans JP（SIL Open Font License）</div>
+  <div class="wrap">Ralenti · <a href="../web/">ralenti.app/web</a> · <a href="../nouveautes/">新着情報</a> · <a href="../ja/vpn/">VPN</a> · <a href="../ja/a-propos/">Ralentiについて</a> · <a href="../ja/mentions-legales/">運営者情報</a> · <a href="../ja/confidentialite/">プライバシー</a> · <a href="https://github.com/atchoupitchou/ralenti">ソースコード</a> · フォントBig Shoulders、Barlow、Noto Sans JP（SIL Open Font License）</div>
 </footer>
 <script>
   // On a phone, the language button opens and closes the list; a tap elsewhere or Escape closes it.

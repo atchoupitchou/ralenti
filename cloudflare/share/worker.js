@@ -1,7 +1,8 @@
-// ralenti.app/tv/m/<id>: a game shared from the web app. Answers the app's own page (/tv/ or
-// /tv-test/), whose script turns the address into /tv/#/m/<id> and opens the game, with link
-// preview tags for that game (title, date, versions, YouTube thumbnail), read from feed.json.
-// An id the feed doesn't know: the page as it is. Nothing is logged or kept.
+// ralenti.app/m/<id>: a game shared from Ralenti (ralenti.app/m-test/<id> from the test channel).
+// A neutral address: link previews get the game's tags (title, date, versions, YouTube thumbnail,
+// read from feed.json), then a person is sent on to the app that suits the device: the TV app
+// (/tv/) on a television, the web app (/web/) anywhere else, opened on the game (#/m/<id>).
+// The links made before (/tv/m/<id>) still open the game. Nothing is logged or kept.
 
 const SITE = "https://ralenti.app";
 // The app's French names where the feed's differ.
@@ -49,32 +50,37 @@ async function getFeed() {
   return res.ok ? res.json() : null;
 }
 
+// Televisions: Samsung (Tizen), LG (webOS), Android TV and Fire TV, Philips, Sony, HbbTV sets.
+const TV = /Tizen|Web0S|webOS|SMART-?TV|SmartTV|HbbTV|Android TV|GoogleTV|AFT[A-Z]|BRAVIA|NetCast|Philips|VIDAA|Roku|CrKey/i;
+const APPS = { m: { tv: "tv", web: "web" }, "m-test": { tv: "tv-test", web: "web-test" },
+  // The links the apps made before ralenti.app/m/: /tv/ sends a browser on to /web/ by itself.
+  "tv/m": { tv: "tv", web: "tv" }, "tv-test/m": { tv: "tv-test", web: "tv-test" } };
+
 export default {
   async fetch(request) {
     const url = new URL(request.url);
-    const m = url.pathname.match(/^\/(tv|tv-test)\/m\/([^/]+)\/?$/);
+    const m = url.pathname.match(/^\/(m|m-test|tv\/m|tv-test\/m)\/([^/]+)\/?$/);
     if (!m) return fetch(request);
-    const page = await fetch(`${SITE}/${m[1]}/index.html`, { cf: { cacheTtl: 60 } });
+    const id = decodeURIComponent(m[2]);
+    let app = APPS[m[1]][TV.test(request.headers.get("User-Agent") || "") ? "tv" : "web"];
+    // Until the web app has its own address in public, /tv/ is still the web app.
+    if (app === "web") {
+      const web = await fetch(`${SITE}/web/index.html`, { method: "HEAD", cf: { cacheTtl: 300 } }).catch(() => null);
+      if (!web || !web.ok) app = "tv";
+    }
+    const to = `/${app}/#/m/${encodeURIComponent(id)}`;
     let t = null;
     try {
-      t = tags(await getFeed(), decodeURIComponent(m[2]), `${SITE}/${m[1]}/m/${m[2]}`);
+      t = tags(await getFeed(), id, `${SITE}/${m[1]}/${m[2]}`);
     } catch (e) {}
-    const headers = new Headers(page.headers);
-    headers.set("Content-Type", "text/html; charset=utf-8");
-    headers.set("Cache-Control", "public, max-age=300");
-    // The page's own files are relative (app.js, app.css…): from /tv/m/<id> they must still come
-    // from /tv/.
-    const out = new HTMLRewriter()
-      .on("head", { element: (el) => el.prepend(`<base href="/${m[1]}/">`, { html: true }) })
-      .transform(new Response(page.body, { status: page.ok ? 200 : page.status, headers }));
-    if (!t || !page.ok) return out;
-    if (t.video) {
+    if (t && t.video) {
       // 16:9 without black bands when YouTube has it (most HD videos); else the 4:3 one.
       const hd = `https://i.ytimg.com/vi/${t.video}/maxresdefault.jpg`;
       const head = await fetch(hd, { method: "HEAD", cf: { cacheTtl: 86400 } }).catch(() => null);
       if (head && head.ok) { t.image = hd; t.size = [1280, 720]; }
     }
-    const meta = [
+    const title = t ? t.title : "Ralenti";
+    const meta = t ? [
       ["property", "og:type", "video.other"], ["property", "og:site_name", "Ralenti"],
       ["property", "og:title", t.title], ["property", "og:description", t.description],
       ["property", "og:url", t.url], ["property", "og:image", t.image],
@@ -82,11 +88,17 @@ export default {
       ["name", "twitter:card", "summary_large_image"], ["name", "twitter:title", t.title],
       ["name", "twitter:description", t.description], ["name", "twitter:image", t.image],
       ["name", "description", t.description],
-    ].map(([k, n, v]) => `<meta ${k}="${n}" content="${esc(v)}">`).join("\n");
-    return new HTMLRewriter()
-      .on('meta[property^="og:"], meta[name^="twitter:"], meta[name="description"]', { element: (el) => el.remove() })
-      .on("title", { element: (el) => el.setInnerContent(`${t.title} · Ralenti`) })
-      .on("head", { element: (el) => el.append(meta, { html: true }) })
-      .transform(out);
+    ].map(([k, n, v]) => `<meta ${k}="${n}" content="${esc(v)}">`).join("\n") : "";
+    const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>${esc(title)} · Ralenti</title>
+${meta}
+<meta http-equiv="refresh" content="0; url=${esc(to)}">
+<script>location.replace(${JSON.stringify(to)});</script>
+</head><body style="background:#0a160f;color:#eef3ee;font-family:system-ui,sans-serif">
+<p><a href="${esc(to)}" style="color:#b6f000">${esc(title)}</a></p></body></html>`;
+    // The answer depends on the device: caches keep one per User-Agent.
+    return new Response(html, { headers: {
+      "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300", "Vary": "User-Agent" } });
   },
 };

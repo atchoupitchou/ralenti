@@ -72,10 +72,9 @@ T: dict[str, dict[str, str]] = {
         feed_cap="Le fil, jour par jour.",
         game_alt="La page d’un match sur un téléphone : la vidéo en haut, les versions en dessous",
         game_cap="Un match et toutes ses versions.",
-        web="Sur une télé Samsung ou LG, un iPhone, un iPad ou un ordinateur, Ralenti s’ouvre dans le "
-            "navigateur à l’adresse <code>ralenti.app/tv</code>. La télécommande suffit.",
+        web='Sur une télé Samsung ou LG, ouvre le navigateur et tape <code>ralenti.app/tv</code> : Ralenti s’ouvre, à la télécommande. Sur un iPhone, un téléphone ou un ordinateur, c’est <code>ralenti.app/web</code>.',
         web_t="La version web, sans rien installer",
-        web_btn="Ouvrir ralenti.app/tv",
+        web_btn="Ouvrir ralenti.app/web",
         inst_t="Installer Ralenti",
         inst_lead="Choisis ton appareil, les étapes suivent.",
         tv_t="Sur Android TV ou Google TV",
@@ -98,7 +97,7 @@ T: dict[str, dict[str, str]] = {
         st3="Ajoute la page aux favoris du navigateur. La prochaine fois, Ralenti est à deux clics.",
         st4="Trois questions (ligues, durée, langue) et c’est prêt.",
         ios_t="Sur iPhone ou iPad",
-        io1="Ouvre <code>ralenti.app/tv</code> dans Safari.",
+        io1="Ouvre <code>ralenti.app/web</code> dans Safari.",
         io2="Touche <b>Partager</b>, puis <b>Sur l’écran d’accueil</b>.",
         io3="Ouvre Ralenti depuis sa nouvelle icône : il s’affiche en plein écran, comme une appli.",
         ph_t="Sur un téléphone Android",
@@ -108,7 +107,7 @@ T: dict[str, dict[str, str]] = {
             "accepte.",
         ph3="<b>Installer</b>, puis <b>Ouvrir</b>. Les mêmes trois questions, et c’est prêt.",
         desk_t="Sur un ordinateur",
-        dk1="Ouvre <code>ralenti.app/tv</code> dans ton navigateur. Rien à installer.",
+        dk1="Ouvre <code>ralenti.app/web</code> dans ton navigateur. Rien à installer.",
         dk2="Pour regarder sur la télé, choisis plutôt ta télé dans la liste ci-dessus.",
         updates="Ralenti se met à jour depuis l’appli. Quand une version sort, un bouton vert apparaît en haut "
                 "de l’accueil (ou dans Réglages → À propos). Android demande de confirmer, et tes réglages "
@@ -201,10 +200,9 @@ T: dict[str, dict[str, str]] = {
         feed_cap="The feed, day by day.",
         game_alt="A game’s page on a phone: the video on top, the versions below",
         game_cap="A game and all its versions.",
-        web="On a Samsung or LG TV, an iPhone, an iPad or a computer, Ralenti opens in the browser at "
-            "<code>ralenti.app/tv</code>. The remote is all you need.",
+        web='On a Samsung or LG TV, open the browser and type <code>ralenti.app/tv</code>: Ralenti opens, with the remote. On an iPhone, a phone or a computer, it’s <code>ralenti.app/web</code>.',
         web_t="The web version, nothing to install",
-        web_btn="Open ralenti.app/tv",
+        web_btn="Open ralenti.app/web",
         inst_t="Install Ralenti",
         inst_lead="Pick your device, the steps follow.",
         tv_t="On Android TV or Google TV",
@@ -227,7 +225,7 @@ T: dict[str, dict[str, str]] = {
         st3="Add the page to the browser’s bookmarks. Next time, Ralenti is two clicks away.",
         st4="Three questions (leagues, length, language) and you’re set.",
         ios_t="On iPhone or iPad",
-        io1="Open <code>ralenti.app/tv</code> in Safari.",
+        io1="Open <code>ralenti.app/web</code> in Safari.",
         io2="Tap <b>Share</b>, then <b>Add to Home Screen</b>.",
         io3="Open Ralenti from its new icon: it shows full screen, like an app.",
         ph_t="On an Android phone",
@@ -235,7 +233,7 @@ T: dict[str, dict[str, str]] = {
         ph2="Open the downloaded file. Android asks you to let the browser install apps: accept.",
         ph3="<b>Install</b>, then <b>Open</b>. The same three questions, and you’re set.",
         desk_t="On a computer",
-        dk1="Open <code>ralenti.app/tv</code> in your browser. Nothing to install.",
+        dk1="Open <code>ralenti.app/web</code> in your browser. Nothing to install.",
         dk2="To watch on the TV, pick your TV in the list above instead.",
         updates="Ralenti updates itself from the app. When a version comes out, a green button shows at the top"
                 " of the home screen (or in Settings → About). Android asks you to confirm, and your settings "
@@ -330,10 +328,9 @@ T: dict[str, dict[str, str]] = {
         feed_cap="Der Feed, Tag für Tag.",
         game_alt="Die Seite eines Spiels auf einem Handy: das Video oben, die Versionen darunter",
         game_cap="Ein Spiel und alle seine Versionen.",
-        web="Auf einem Samsung- oder LG-Fernseher, einem iPhone, einem iPad oder einem Computer öffnet sich "
-            "Ralenti im Browser unter <code>ralenti.app/tv</code>. Die Fernbedienung genügt.",
+        web='Auf einem Samsung- oder LG-Fernseher öffnest du den Browser und gibst <code>ralenti.app/tv</code> ein: Ralenti öffnet sich, mit der Fernbedienung. Auf einem iPhone, einem Handy oder einem Computer ist es <code>ralenti.app/web</code>.',
         web_t="Die Web-Version, ohne Installation",
-        web_btn="ralenti.app/tv öffnen",
+        web_btn="ralenti.app/web öffnen",
         inst_t="Ralenti installieren",
         inst_lead="Wähle dein Gerät, die Schritte folgen.",
         tv_t="Auf Android TV oder Google TV",
@@ -357,7 +354,7 @@ T: dict[str, dict[str, str]] = {
             "entfernt.",
         st4="Drei Fragen (Ligen, Länge, Sprache) und fertig.",
         ios_t="Auf iPhone oder iPad",
-        io1="Öffne <code>ralenti.app/tv</code> in Safari.",
+        io1="Öffne <code>ralenti.app/web</code> in Safari.",
         io2="Tippe auf <b>Teilen</b>, dann auf <b>Zum Home-Bildschirm</b>.",
         io3="Öffne Ralenti über sein neues Symbol: Es läuft im Vollbild, wie eine App.",
         ph_t="Auf einem Android-Handy",
@@ -366,7 +363,7 @@ T: dict[str, dict[str, str]] = {
             "es.",
         ph3="<b>Installieren</b>, dann <b>Öffnen</b>. Dieselben drei Fragen, und fertig.",
         desk_t="Auf einem Computer",
-        dk1="Öffne <code>ralenti.app/tv</code> in deinem Browser. Nichts zu installieren.",
+        dk1="Öffne <code>ralenti.app/web</code> in deinem Browser. Nichts zu installieren.",
         dk2="Um auf dem Fernseher zu schauen, wähle oben lieber deinen Fernseher.",
         updates="Ralenti aktualisiert sich aus der App. Wenn eine Version erscheint, zeigt sich oben auf dem "
                 "Startbildschirm ein grüner Knopf (oder unter Einstellungen → Info). Android fragt nach einer "
@@ -463,10 +460,9 @@ T: dict[str, dict[str, str]] = {
         feed_cap="El feed, día a día.",
         game_alt="La página de un partido en un móvil: el vídeo arriba, las versiones debajo",
         game_cap="Un partido y todas sus versiones.",
-        web="En una tele Samsung o LG, un iPhone, un iPad o un ordenador, Ralenti se abre en el navegador en "
-            "<code>ralenti.app/tv</code>. Basta con el mando.",
+        web='En una tele Samsung o LG, abre el navegador y escribe <code>ralenti.app/tv</code>: Ralenti se abre, con el mando. En un iPhone, un móvil o un ordenador, es <code>ralenti.app/web</code>.',
         web_t="La versión web, sin instalar nada",
-        web_btn="Abrir ralenti.app/tv",
+        web_btn="Abrir ralenti.app/web",
         inst_t="Instalar Ralenti",
         inst_lead="Elige tu dispositivo y sigue los pasos.",
         tv_t="En Android TV o Google TV",
@@ -489,7 +485,7 @@ T: dict[str, dict[str, str]] = {
         st3="Añade la página a los favoritos del navegador. La próxima vez, Ralenti está a dos clics.",
         st4="Tres preguntas (ligas, duración, idioma) y listo.",
         ios_t="En iPhone o iPad",
-        io1="Abre <code>ralenti.app/tv</code> en Safari.",
+        io1="Abre <code>ralenti.app/web</code> en Safari.",
         io2="Toca <b>Compartir</b> y luego <b>Añadir a pantalla de inicio</b>.",
         io3="Abre Ralenti desde su nuevo icono: se ve a pantalla completa, como una app.",
         ph_t="En un móvil Android",
@@ -497,7 +493,7 @@ T: dict[str, dict[str, str]] = {
         ph2="Abre el archivo descargado. Android pide permitir que el navegador instale apps: acepta.",
         ph3="<b>Instalar</b> y luego <b>Abrir</b>. Las mismas tres preguntas, y listo.",
         desk_t="En un ordenador",
-        dk1="Abre <code>ralenti.app/tv</code> en tu navegador. Nada que instalar.",
+        dk1="Abre <code>ralenti.app/web</code> en tu navegador. Nada que instalar.",
         dk2="Para verlo en la tele, elige mejor tu tele en la lista de arriba.",
         updates="Ralenti se actualiza desde la app. Cuando sale una versión, aparece un botón verde arriba en "
                 "el inicio (o en Ajustes → Acerca de). Android pide confirmar y tus ajustes se mantienen. La "
@@ -592,10 +588,9 @@ T: dict[str, dict[str, str]] = {
         feed_cap="Il feed, giorno per giorno.",
         game_alt="La pagina di una partita su uno smartphone: il video in alto, le versioni sotto",
         game_cap="Una partita e tutte le sue versioni.",
-        web="Su una TV Samsung o LG, un iPhone, un iPad o un computer, Ralenti si apre nel browser "
-            "all’indirizzo <code>ralenti.app/tv</code>. Basta il telecomando.",
+        web='Su una TV Samsung o LG, apri il browser e scrivi <code>ralenti.app/tv</code>: Ralenti si apre, con il telecomando. Su un iPhone, uno smartphone o un computer, è <code>ralenti.app/web</code>.',
         web_t="La versione web, senza installare nulla",
-        web_btn="Apri ralenti.app/tv",
+        web_btn="Apri ralenti.app/web",
         inst_t="Installare Ralenti",
         inst_lead="Scegli il tuo dispositivo, seguono i passaggi.",
         tv_t="Su Android TV o Google TV",
@@ -618,7 +613,7 @@ T: dict[str, dict[str, str]] = {
         st3="Aggiungi la pagina ai preferiti del browser. La prossima volta Ralenti è a due clic.",
         st4="Tre domande (leghe, durata, lingua) ed è pronto.",
         ios_t="Su iPhone o iPad",
-        io1="Apri <code>ralenti.app/tv</code> in Safari.",
+        io1="Apri <code>ralenti.app/web</code> in Safari.",
         io2="Tocca <b>Condividi</b>, poi <b>Aggiungi alla schermata Home</b>.",
         io3="Apri Ralenti dalla sua nuova icona: si vede a schermo intero, come un’app.",
         ph_t="Su uno smartphone Android",
@@ -626,7 +621,7 @@ T: dict[str, dict[str, str]] = {
         ph2="Apri il file scaricato. Android chiede di permettere al browser di installare app: accetta.",
         ph3="<b>Installa</b>, poi <b>Apri</b>. Le stesse tre domande, ed è pronto.",
         desk_t="Su un computer",
-        dk1="Apri <code>ralenti.app/tv</code> nel tuo browser. Niente da installare.",
+        dk1="Apri <code>ralenti.app/web</code> nel tuo browser. Niente da installare.",
         dk2="Per guardare sulla TV, scegli piuttosto la tua TV nell’elenco qui sopra.",
         updates="Ralenti si aggiorna dall’app. Quando esce una versione, compare un pulsante verde in alto "
                 "nella home (o in Impostazioni → Info). Android chiede di confermare e le tue impostazioni "
@@ -722,10 +717,9 @@ T: dict[str, dict[str, str]] = {
         feed_cap="O feed, dia a dia.",
         game_alt="A página de um jogo num telemóvel: o vídeo em cima, as versões por baixo",
         game_cap="Um jogo e todas as suas versões.",
-        web="Numa TV Samsung ou LG, num iPhone, num iPad ou num computador, o Ralenti abre no navegador em "
-            "<code>ralenti.app/tv</code>. Basta o comando.",
+        web='Numa TV Samsung ou LG, abre o navegador e escreve <code>ralenti.app/tv</code>: o Ralenti abre, com o comando. Num iPhone, num telemóvel ou num computador, é <code>ralenti.app/web</code>.',
         web_t="A versão web, sem instalar nada",
-        web_btn="Abrir ralenti.app/tv",
+        web_btn="Abrir ralenti.app/web",
         inst_t="Instalar o Ralenti",
         inst_lead="Escolhe o teu dispositivo e segue os passos.",
         tv_t="Na Android TV ou Google TV",
@@ -748,7 +742,7 @@ T: dict[str, dict[str, str]] = {
         st3="Adiciona a página aos favoritos do navegador. Da próxima vez, o Ralenti está a dois cliques.",
         st4="Três perguntas (ligas, duração, língua) e está pronto.",
         ios_t="No iPhone ou iPad",
-        io1="Abre <code>ralenti.app/tv</code> no Safari.",
+        io1="Abre <code>ralenti.app/web</code> no Safari.",
         io2="Toca em <b>Partilhar</b> e depois em <b>Adicionar ao ecrã principal</b>.",
         io3="Abre o Ralenti a partir do novo ícone: aparece em ecrã inteiro, como uma app.",
         ph_t="Num telemóvel Android",
@@ -756,7 +750,7 @@ T: dict[str, dict[str, str]] = {
         ph2="Abre o ficheiro transferido. O Android pede para autorizar o navegador a instalar apps: aceita.",
         ph3="<b>Instalar</b> e depois <b>Abrir</b>. As mesmas três perguntas, e está pronto.",
         desk_t="Num computador",
-        dk1="Abre <code>ralenti.app/tv</code> no teu navegador. Nada para instalar.",
+        dk1="Abre <code>ralenti.app/web</code> no teu navegador. Nada para instalar.",
         dk2="Para ver na TV, escolhe antes a tua TV na lista acima.",
         updates="O Ralenti atualiza-se a partir da app. Quando sai uma versão, aparece um botão verde no topo"
                 " do ecrã inicial (ou em Definições → Sobre). O Android pede para confirmar e as tuas "
@@ -840,9 +834,9 @@ T: dict[str, dict[str, str]] = {
         feed_cap='O feed, dia a dia.',
         game_alt='A página de um jogo em um celular: o vídeo em cima, as versões embaixo',
         game_cap='Um jogo e todas as suas versões.',
-        web='Em uma TV Samsung ou LG, em um iPhone, um iPad ou um computador, o Ralenti abre no navegador em <code>ralenti.app/tv</code>. Basta o controle remoto.',
+        web='Em uma TV Samsung ou LG, abra o navegador e digite <code>ralenti.app/tv</code>: o Ralenti abre, com o controle remoto. Em um iPhone, um celular ou um computador, é <code>ralenti.app/web</code>.',
         web_t='A versão web, sem instalar nada',
-        web_btn='Abrir ralenti.app/tv',
+        web_btn='Abrir ralenti.app/web',
         inst_t='Instalar o Ralenti',
         inst_lead='Escolha seu aparelho e siga os passos.',
         tv_t='Na Android TV ou Google TV',
@@ -862,7 +856,7 @@ T: dict[str, dict[str, str]] = {
         st3='Salve a página nos favoritos do navegador. Na próxima vez, o Ralenti está a dois cliques.',
         st4='Três perguntas (ligas, duração, idioma) e pronto.',
         ios_t='No iPhone ou iPad',
-        io1='Abra <code>ralenti.app/tv</code> no Safari.',
+        io1='Abra <code>ralenti.app/web</code> no Safari.',
         io2='Toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.',
         io3='Abra o Ralenti pelo novo ícone: ele aparece em tela cheia, como um app.',
         ph_t='Em um celular Android',
@@ -870,7 +864,7 @@ T: dict[str, dict[str, str]] = {
         ph2='Abra o arquivo baixado. O Android pede para autorizar o navegador a instalar apps: aceite.',
         ph3='<b>Instalar</b> e depois <b>Abrir</b>. As mesmas três perguntas, e pronto.',
         desk_t='No computador',
-        dk1='Abra <code>ralenti.app/tv</code> no seu navegador. Nada para instalar.',
+        dk1='Abra <code>ralenti.app/web</code> no seu navegador. Nada para instalar.',
         dk2='Para assistir na TV, escolha antes a sua TV na lista acima.',
         updates='O Ralenti se atualiza pelo próprio app. Quando sai uma versão nova, aparece um botão verde no topo da tela inicial (ou em Configurações → Sobre). O Android pede para confirmar e suas configurações são mantidas. Na primeira vez, é preciso autorizar o Ralenti a instalar apps.',
         updates_t='Atualizações',
@@ -953,10 +947,9 @@ T: dict[str, dict[str, str]] = {
         feed_cap="ฟีด เรียงวันต่อวัน",
         game_alt="หน้าของแมตช์บนมือถือ: วิดีโออยู่ด้านบน เวอร์ชันอื่นอยู่ด้านล่าง",
         game_cap="หนึ่งแมตช์กับทุกเวอร์ชัน",
-        web="บนทีวี Samsung หรือ LG, iPhone, iPad หรือคอมพิวเตอร์ Ralenti เปิดในเบราว์เซอร์ที่"
-            " <code>ralenti.app/tv</code> ใช้แค่รีโมตก็พอ",
+        web='บนทีวี Samsung หรือ LG เปิดเบราว์เซอร์แล้วพิมพ์ <code>ralenti.app/tv</code> Ralenti จะเปิดขึ้น ใช้รีโมตได้เลย บน iPhone โทรศัพท์ หรือคอมพิวเตอร์ ใช้ <code>ralenti.app/web</code>',
         web_t="เวอร์ชันเว็บ ไม่ต้องติดตั้ง",
-        web_btn="เปิด ralenti.app/tv",
+        web_btn="เปิด ralenti.app/web",
         inst_t="ติดตั้ง Ralenti",
         inst_lead="เลือกอุปกรณ์ของคุณ แล้วทำตามขั้นตอนด้านล่าง",
         tv_t="บน Android TV หรือ Google TV",
@@ -979,7 +972,7 @@ T: dict[str, dict[str, str]] = {
         st3="เพิ่มหน้านี้ในบุ๊กมาร์กของเบราว์เซอร์ ครั้งต่อไปเปิด Ralenti ได้ในสองคลิก",
         st4="ตอบสามคำถาม (ลีก ความยาว ภาษา) ก็พร้อมใช้งาน",
         ios_t="บน iPhone หรือ iPad",
-        io1="เปิด <code>ralenti.app/tv</code> ใน Safari",
+        io1="เปิด <code>ralenti.app/web</code> ใน Safari",
         io2="แตะ <b>แชร์</b> แล้วแตะ <b>เพิ่มไปยังหน้าจอโฮม</b>",
         io3="เปิด Ralenti จากไอคอนใหม่: แสดงผลเต็มจอเหมือนแอป",
         ph_t="บนมือถือ Android",
@@ -987,7 +980,7 @@ T: dict[str, dict[str, str]] = {
         ph2="เปิดไฟล์ที่ดาวน์โหลดมา Android จะขอให้อนุญาตเบราว์เซอร์ติดตั้งแอป: กดยอมรับ",
         ph3="กด <b>ติดตั้ง</b> แล้วกด <b>เปิด</b> ตอบสามคำถามเดิม ก็พร้อมใช้งาน",
         desk_t="บนคอมพิวเตอร์",
-        dk1="เปิด <code>ralenti.app/tv</code> ในเบราว์เซอร์ ไม่ต้องติดตั้งอะไร",
+        dk1="เปิด <code>ralenti.app/web</code> ในเบราว์เซอร์ ไม่ต้องติดตั้งอะไร",
         dk2="ถ้าจะดูบนทีวี ให้เลือกทีวีของคุณจากรายการด้านบนแทน",
         updates="Ralenti อัปเดตตัวเองจากในแอป เมื่อมีเวอร์ชันใหม่ ปุ่มสีเขียวจะปรากฏที่ด้านบนของหน้าแรก"
                 " (หรือใน การตั้งค่า → เกี่ยวกับ) Android จะขอให้ยืนยัน และการตั้งค่าของคุณยังอยู่ครบ"
@@ -1083,10 +1076,9 @@ T: dict[str, dict[str, str]] = {
         feed_cap="Bảng tin, theo từng ngày.",
         game_alt="Trang của một trận trên điện thoại: video ở trên, các bản khác ở dưới",
         game_cap="Một trận và mọi bản video của nó.",
-        web="Trên TV Samsung hoặc LG, iPhone, iPad hoặc máy tính, Ralenti mở trong trình duyệt tại"
-            " <code>ralenti.app/tv</code>. Chỉ cần chiếc điều khiển.",
+        web='Trên TV Samsung hoặc LG, mở trình duyệt và gõ <code>ralenti.app/tv</code>: Ralenti mở ra, dùng điều khiển. Trên iPhone, điện thoại hoặc máy tính, hãy dùng <code>ralenti.app/web</code>.',
         web_t="Bản web, không cần cài đặt",
-        web_btn="Mở ralenti.app/tv",
+        web_btn="Mở ralenti.app/web",
         inst_t="Cài đặt Ralenti",
         inst_lead="Chọn thiết bị của bạn, các bước ở bên dưới.",
         tv_t="Trên Android TV hoặc Google TV",
@@ -1110,7 +1102,7 @@ T: dict[str, dict[str, str]] = {
         st3="Thêm trang vào dấu trang của trình duyệt. Lần sau, Ralenti chỉ cách hai lần bấm.",
         st4="Trả lời ba câu hỏi (giải đấu, độ dài, ngôn ngữ) là xong.",
         ios_t="Trên iPhone hoặc iPad",
-        io1="Mở <code>ralenti.app/tv</code> trong Safari.",
+        io1="Mở <code>ralenti.app/web</code> trong Safari.",
         io2="Chạm <b>Chia sẻ</b>, rồi <b>Thêm vào MH chính</b>.",
         io3="Mở Ralenti từ biểu tượng mới: ứng dụng hiện toàn màn hình, như một ứng dụng thật.",
         ph_t="Trên điện thoại Android",
@@ -1118,7 +1110,7 @@ T: dict[str, dict[str, str]] = {
         ph2="Mở tệp vừa tải. Android yêu cầu cho phép trình duyệt cài ứng dụng: hãy đồng ý.",
         ph3="Chọn <b>Cài đặt</b>, rồi <b>Mở</b>. Cũng ba câu hỏi đó là xong.",
         desk_t="Trên máy tính",
-        dk1="Mở <code>ralenti.app/tv</code> trong trình duyệt. Không cần cài gì.",
+        dk1="Mở <code>ralenti.app/web</code> trong trình duyệt. Không cần cài gì.",
         dk2="Để xem trên TV, hãy chọn TV của bạn trong danh sách phía trên.",
         updates="Ralenti tự cập nhật từ trong ứng dụng. Khi có phiên bản mới, một nút màu xanh lá hiện ở đầu màn"
                 " hình chính (hoặc trong Cài đặt → Giới thiệu). Android yêu cầu bạn xác nhận, và các cài đặt của"
@@ -1217,10 +1209,9 @@ T: dict[str, dict[str, str]] = {
         feed_cap="De feed, dag per dag.",
         game_alt="De pagina van een wedstrijd op een telefoon: de video bovenaan, de versies eronder",
         game_cap="Een wedstrijd en al zijn versies.",
-        web="Op een Samsung- of LG-tv, een iPhone, een iPad of een computer opent Ralenti in de browser op "
-            "<code>ralenti.app/tv</code>. De afstandsbediening is alles wat je nodig hebt.",
+        web='Op een Samsung- of LG-tv open je de browser en typ je <code>ralenti.app/tv</code>: Ralenti opent, met de afstandsbediening. Op een iPhone, een telefoon of een computer is het <code>ralenti.app/web</code>.',
         web_t="De webversie, niets te installeren",
-        web_btn="Open ralenti.app/tv",
+        web_btn="Open ralenti.app/web",
         inst_t="Ralenti installeren",
         inst_lead="Kies je apparaat, de stappen volgen.",
         tv_t="Op Android TV of Google TV",
@@ -1243,7 +1234,7 @@ T: dict[str, dict[str, str]] = {
         st3="Zet de pagina bij de bladwijzers van de browser. De volgende keer is Ralenti twee klikken ver.",
         st4="Drie vragen (competities, lengte, taal) en je bent klaar.",
         ios_t="Op iPhone of iPad",
-        io1="Open <code>ralenti.app/tv</code> in Safari.",
+        io1="Open <code>ralenti.app/web</code> in Safari.",
         io2="Tik op <b>Deel</b> en dan op <b>Zet op beginscherm</b>.",
         io3="Open Ralenti met het nieuwe icoon: hij opent op volledig scherm, als een app.",
         ph_t="Op een Android-telefoon",
@@ -1251,7 +1242,7 @@ T: dict[str, dict[str, str]] = {
         ph2="Open het gedownloade bestand. Android vraagt je de browser apps te laten installeren: sta het toe.",
         ph3="<b>Installeren</b>, dan <b>Openen</b>. Dezelfde drie vragen, en je bent klaar.",
         desk_t="Op een computer",
-        dk1="Open <code>ralenti.app/tv</code> in je browser. Niets te installeren.",
+        dk1="Open <code>ralenti.app/web</code> in je browser. Niets te installeren.",
         dk2="Om op de tv te kijken, kies je hierboven liever je tv in de lijst.",
         updates="Ralenti werkt zichzelf bij vanuit de app. Als er een versie uitkomt, verschijnt bovenaan het "
                 "startscherm een groene knop (of in Instellingen → Over). Android vraagt je te bevestigen, en je "
@@ -1345,10 +1336,9 @@ T: dict[str, dict[str, str]] = {
         feed_cap="Akış, gün gün.",
         game_alt="Telefonda bir maçın sayfası: video üstte, versiyonlar altta",
         game_cap="Bir maç ve tüm versiyonları.",
-        web="Samsung veya LG televizyonda, iPhone’da, iPad’de ya da bilgisayarda Ralenti tarayıcıda "
-            "<code>ralenti.app/tv</code> adresinde açılır. Kumanda yeterli.",
+        web='Samsung veya LG televizyonda tarayıcıyı açıp <code>ralenti.app/tv</code> yaz: Ralenti kumandayla açılır. iPhone’da, telefonda ya da bilgisayarda adres <code>ralenti.app/web</code>.',
         web_t="Web sürümü, kurulacak bir şey yok",
-        web_btn="ralenti.app/tv’yi aç",
+        web_btn="ralenti.app/web’yi aç",
         inst_t="Ralenti’yi kur",
         inst_lead="Cihazını seç, adımlar ardından gelir.",
         tv_t="Android TV veya Google TV’de",
@@ -1371,7 +1361,7 @@ T: dict[str, dict[str, str]] = {
         st3="Sayfayı tarayıcının yer imlerine ekle. Bir dahaki sefere Ralenti iki tık uzağında.",
         st4="Üç soru (ligler, süre, dil) ve hazırsın.",
         ios_t="iPhone veya iPad’de",
-        io1="Safari’de <code>ralenti.app/tv</code> adresini aç.",
+        io1="Safari’de <code>ralenti.app/web</code> adresini aç.",
         io2="<b>Paylaş</b>’a, sonra <b>Ana Ekrana Ekle</b>’ye dokun.",
         io3="Ralenti’yi yeni simgesinden aç: bir uygulama gibi tam ekran açılır.",
         ph_t="Android telefonda",
@@ -1379,7 +1369,7 @@ T: dict[str, dict[str, str]] = {
         ph2="İndirilen dosyayı aç. Android, tarayıcının uygulama kurmasına izin vermeni ister: kabul et.",
         ph3="<b>Yükle</b>, sonra <b>Aç</b>. Aynı üç soru ve hazırsın.",
         desk_t="Bilgisayarda",
-        dk1="Tarayıcında <code>ralenti.app/tv</code> adresini aç. Kurulacak bir şey yok.",
+        dk1="Tarayıcında <code>ralenti.app/web</code> adresini aç. Kurulacak bir şey yok.",
         dk2="Televizyonda izlemek için yukarıdaki listeden televizyonunu seç.",
         updates="Ralenti kendini uygulamanın içinden günceller. Yeni bir sürüm çıktığında ana ekranın üstünde "
                 "(veya Ayarlar → Hakkında’da) yeşil bir düğme belirir. Android onaylamanı ister ve ayarların "
@@ -1478,10 +1468,9 @@ T: dict[str, dict[str, str]] = {
         feed_cap="Η ροή, μέρα με τη μέρα.",
         game_alt="Η σελίδα ενός αγώνα σε κινητό: το βίντεο πάνω, οι εκδοχές από κάτω",
         game_cap="Ένας αγώνας και όλες οι εκδοχές του.",
-        web="Σε τηλεόραση Samsung ή LG, iPhone, iPad ή υπολογιστή, το Ralenti ανοίγει στον browser στη "
-            "διεύθυνση <code>ralenti.app/tv</code>. Αρκεί το τηλεχειριστήριο.",
+        web='Σε τηλεόραση Samsung ή LG, άνοιξε τον browser και πληκτρολόγησε <code>ralenti.app/tv</code>: το Ralenti ανοίγει, με το τηλεχειριστήριο. Σε iPhone, κινητό ή υπολογιστή, είναι το <code>ralenti.app/web</code>.',
         web_t="Η έκδοση web, τίποτα για εγκατάσταση",
-        web_btn="Άνοιξε το ralenti.app/tv",
+        web_btn="Άνοιξε το ralenti.app/web",
         inst_t="Εγκατάσταση του Ralenti",
         inst_lead="Διάλεξε τη συσκευή σου, τα βήματα ακολουθούν.",
         tv_t="Σε Android TV ή Google TV",
@@ -1504,7 +1493,7 @@ T: dict[str, dict[str, str]] = {
         st3="Πρόσθεσε τη σελίδα στους σελιδοδείκτες του browser. Την επόμενη φορά, το Ralenti είναι δύο κλικ μακριά.",
         st4="Τρεις ερωτήσεις (λίγκες, διάρκεια, γλώσσα) και είσαι έτοιμος.",
         ios_t="Σε iPhone ή iPad",
-        io1="Άνοιξε το <code>ralenti.app/tv</code> στο Safari.",
+        io1="Άνοιξε το <code>ralenti.app/web</code> στο Safari.",
         io2="Πάτησε <b>Κοινοποίηση</b>, μετά <b>Προσθήκη στην οθόνη Αφετηρίας</b>.",
         io3="Άνοιξε το Ralenti από το νέο του εικονίδιο: εμφανίζεται σε πλήρη οθόνη, σαν εφαρμογή.",
         ph_t="Σε κινητό Android",
@@ -1513,7 +1502,7 @@ T: dict[str, dict[str, str]] = {
             "εφαρμογές: αποδέξου.",
         ph3="<b>Εγκατάσταση</b>, μετά <b>Άνοιγμα</b>. Οι ίδιες τρεις ερωτήσεις και είσαι έτοιμος.",
         desk_t="Σε υπολογιστή",
-        dk1="Άνοιξε το <code>ralenti.app/tv</code> στον browser σου. Τίποτα για εγκατάσταση.",
+        dk1="Άνοιξε το <code>ralenti.app/web</code> στον browser σου. Τίποτα για εγκατάσταση.",
         dk2="Για να βλέπεις στην τηλεόραση, διάλεξε καλύτερα την τηλεόρασή σου στη λίστα παραπάνω.",
         updates="Το Ralenti ενημερώνεται μόνο του μέσα από την εφαρμογή. Όταν βγαίνει νέα έκδοση, ένα πράσινο "
                 "κουμπί εμφανίζεται πάνω στην αρχική οθόνη (ή στις Ρυθμίσεις → Σχετικά). Το Android σού ζητά "
@@ -1605,10 +1594,9 @@ T: dict[str, dict[str, str]] = {
         feed_cap="日ごとのフィード。",
         game_alt="スマートフォンでの試合のページ：上に動画、下にバージョン",
         game_cap="ひとつの試合と、そのすべてのバージョン。",
-        web="SamsungやLGのテレビ、iPhone、iPad、パソコンでは、Ralentiはブラウザで"
-            "<code>ralenti.app/tv</code>を開くだけ。操作はリモコンだけで十分です。",
+        web='SamsungやLGのテレビでは、ブラウザを開いて<code>ralenti.app/tv</code>と入力すると、Ralentiがリモコンで使えます。iPhone、スマートフォン、パソコンでは<code>ralenti.app/web</code>です。',
         web_t="Web版、インストール不要",
-        web_btn="ralenti.app/tvを開く",
+        web_btn="ralenti.app/webを開く",
         inst_t="Ralentiをインストール",
         inst_lead="デバイスを選ぶと、手順が表示されます。",
         tv_t="Android TVまたはGoogle TV",
@@ -1630,7 +1618,7 @@ T: dict[str, dict[str, str]] = {
         st3="ページをブラウザのブックマークに追加します。次からはRalentiまで2クリックです。",
         st4="3つの質問（リーグ、長さ、言語）に答えれば準備完了です。",
         ios_t="iPhoneまたはiPad",
-        io1="Safariで<code>ralenti.app/tv</code>を開きます。",
+        io1="Safariで<code>ralenti.app/web</code>を開きます。",
         io2="<b>共有</b>をタップし、<b>ホーム画面に追加</b>を選びます。",
         io3="新しいアイコンからRalentiを開きます：アプリのように全画面で表示されます。",
         ph_t="Androidスマートフォン",
@@ -1638,7 +1626,7 @@ T: dict[str, dict[str, str]] = {
         ph2="ダウンロードしたファイルを開きます。Androidがブラウザにアプリのインストールを許可するよう求めます：許可してください。",
         ph3="<b>インストール</b>、次に<b>開く</b>。同じ3つの質問で準備完了です。",
         desk_t="パソコン",
-        dk1="ブラウザで<code>ralenti.app/tv</code>を開きます。インストールは不要です。",
+        dk1="ブラウザで<code>ralenti.app/web</code>を開きます。インストールは不要です。",
         dk2="テレビで見るなら、上の一覧からテレビを選んでください。",
         updates="Ralentiはアプリ内から自分で更新されます。新しいバージョンが出ると、ホーム画面の上（または設定 → 情報）に"
                 "緑のボタンが表示されます。Androidが確認を求め、設定はそのまま残ります。初回のみ、Ralentiにアプリの"
@@ -1706,6 +1694,7 @@ PAGE = Template("""<!DOCTYPE html>
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="$title">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">$jsonld</script>
 $alternates
 <link rel="icon" href="${up}assets/icon.svg" type="image/svg+xml">
 <script>
@@ -1928,23 +1917,23 @@ $device_css
         <div class="hv atv">
           <div class="actions"><a class="btn" href="${up}ralenti.apk">$download</a><a class="btn ghost" href="#installer">$how</a></div>
           <p class="note">$get_atv</p>
-          <p class="or-web"><a href="${up}tv/">$or_web</a></p>
+          <p class="or-web"><a href="${up}web/">$or_web</a></p>
         </div>
         <div class="hv phone">
           <div class="actions"><a class="btn" href="${up}ralenti.apk">$download</a><a class="btn ghost" href="#installer">$how</a></div>
           <p class="note">$get_phone</p>
-          <p class="or-web"><a href="${up}tv/">$or_web</a></p>
+          <p class="or-web"><a href="${up}web/">$or_web</a></p>
         </div>
         <div class="hv tv">
           <div class="actions"><a class="btn" href="${up}tv/">$open</a></div>
           <p class="note">$get_tv</p>
         </div>
         <div class="hv ios">
-          <div class="actions"><a class="btn" href="${up}tv/">$open</a></div>
+          <div class="actions"><a class="btn" href="${up}web/">$open</a></div>
           <p class="note">$get_ios</p>
         </div>
         <div class="hv desk">
-          <div class="actions"><a class="btn" href="${up}tv/">$open_web</a><a class="btn ghost" href="#installer">$install_tv</a></div>
+          <div class="actions"><a class="btn" href="${up}web/">$open_web</a><a class="btn ghost" href="#installer">$install_tv</a></div>
           <p class="note">$get_desk</p>
         </div>
         <p class="meta"><span class="version"></span><a href="https://github.com/atchoupitchou/ralenti">$open_src</a></p>
@@ -1987,9 +1976,9 @@ $device_css
     <div>
       <h2>$web_t</h2>
       <p>$web</p>
-      <div class="actions"><a class="btn" href="${up}tv/">$web_btn</a></div>
+      <div class="actions"><a class="btn" href="${up}web/">$web_btn</a></div>
     </div>
-    <a href="${up}tv/" tabindex="-1"><img class="shot" src="${up}assets/web.jpg" alt="" loading="lazy" width="1440" height="900"></a>
+    <a href="${up}web/" tabindex="-1"><img class="shot" src="${up}assets/web.jpg" alt="" loading="lazy" width="1440" height="900"></a>
   </section>
 
   <section id="installer">
@@ -2061,7 +2050,7 @@ $device_css
 </main>
 
 <footer>
-  <div class="wrap">Ralenti · <a href="${up}tv/">ralenti.app/tv</a> · <a href="${up}nouveautes/">$news</a> · <a href="${up}${self}vpn/">VPN</a> · <a href="${up}${self}a-propos/">$about</a> · <a href="${up}${self}mentions-legales/">$legal</a> · <a href="${up}${self}confidentialite/">$privacy</a> · <a href="https://github.com/atchoupitchou/ralenti">$source</a> · $fonts</div>
+  <div class="wrap">Ralenti · <a href="${up}web/">ralenti.app/web</a> · <a href="${up}nouveautes/">$news</a> · <a href="${up}${self}vpn/">VPN</a> · <a href="${up}${self}a-propos/">$about</a> · <a href="${up}${self}mentions-legales/">$legal</a> · <a href="${up}${self}confidentialite/">$privacy</a> · <a href="https://github.com/atchoupitchou/ralenti">$source</a> · $fonts</div>
 </footer>
 <script>
   // On a phone, the language button opens and closes the list; a tap elsewhere or Escape closes it.
@@ -2272,6 +2261,45 @@ def leagues_by_sport() -> dict[str, list[str]]:
     return sports
 
 
+def app_languages() -> int:
+    """How many languages the app speaks: the Android app's strings.xml (the web app takes its texts)."""
+    res = Path(__file__).resolve().parents[2] / "tv" / "app" / "src" / "main" / "res"
+    return sum(1 for d in res.glob("values*") if (d / "strings.xml").exists())
+
+
+def structured_data(lang: str, strings: dict) -> str:
+    """The home page described for search engines and AI assistants (scope): the app, free, on which
+    systems, in the page's language, and who publishes it. Inside <script>: no "</" can close it."""
+    import json
+    import re
+    url = "https://ralenti.app/" + path(lang)
+    data = [{
+        "@context": "https://schema.org", "@type": "WebApplication", "name": "Ralenti", "url": url,
+        "applicationCategory": "SportsApplication",
+        "operatingSystem": "Android TV, Google TV, Fire OS, Android, Web",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+        "inLanguage": lang, "description": re.sub(r"<[^>]+>", "", strings["lead"]),
+        "publisher": {"@id": "https://ralenti.app/#org"},
+    }, {
+        "@context": "https://schema.org", "@type": "Organization", "@id": "https://ralenti.app/#org",
+        "name": "Ralenti", "url": "https://ralenti.app/", "email": "contact@ralenti.app",
+        "logo": "https://ralenti.app/assets/icon.svg",
+    }]
+    return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+
+
+def llms_txt() -> str:
+    """ralenti.app/llms.txt (scope's text, docs/site/llms.txt), its counts taken from the sources."""
+    import json
+    from string import Template as T_
+    here = Path(__file__).resolve().parent
+    rights = sorted((here.parents[1] / "perimetre" / "droits").glob("*.json"))
+    return T_((here / "llms.txt").read_text(encoding="utf-8")).substitute(
+        competitions=sum(len(v) for v in leagues_by_sport().values()), languages=app_languages(),
+        countries=len(json.loads((here / "countries.json").read_text(encoding="utf-8"))["codes"]),
+        rights=len(json.loads(rights[-1].read_text(encoding="utf-8"))["pays"]) if rights else 15)
+
+
 def build() -> list[Path]:
     import json
     from html import escape
@@ -2300,7 +2328,7 @@ def build() -> list[Path]:
             strings, code=lang, current="BR" if lang == "pt-BR" else lang.upper(),
             og_locale=OG_LOCALE[lang], og_code=lang.lower(), self=path(lang), up=up, alternates=alternates, switcher=switcher,
             redirect=redirect, version_js=json.dumps(strings["version"], ensure_ascii=False),
-            chips=chips, coverage=coverage, device_css=DEVICE_CSS)
+            chips=chips, coverage=coverage, device_css=DEVICE_CSS, jsonld=structured_data(lang, strings))
         out = OUT / path(lang) / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")
@@ -2313,9 +2341,17 @@ def build() -> list[Path]:
     samsung = OUT / "samsung" / "index.html"
     samsung.write_text(SAMSUNG_PAGE, encoding="utf-8")
     written.append(samsung)
+    # The site's 404 (GitHub Pages serves it for any missing address). Links shared from the app before
+    # 0.15, ralenti.app/tv/m/<id>, went to /m/<id> (the share Worker) once that answered: sent on here.
+    (OUT / "404.html").write_text(NOT_FOUND_PAGE, encoding="utf-8")
+    # For AI assistants: what Ralenti is, in plain text (llmstxt.org).
+    (OUT / "llms.txt").write_text(llms_txt(), encoding="utf-8")
+    written.append(OUT / "llms.txt")
+    written.append(OUT / "404.html")
     links ="".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="https://ralenti.app/{path(l)}"/>' for l in LANGS)
     links += '\n    <xhtml:link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/"/>'
     urls = [f"  <url>\n    <loc>https://ralenti.app/{path(l)}</loc>{links}\n  </url>" for l in LANGS]
+    urls.append("  <url>\n    <loc>https://ralenti.app/web/</loc>\n  </url>")
     urls.append("  <url>\n    <loc>https://ralenti.app/tv/</loc>\n  </url>")
     urls.append("  <url>\n    <loc>https://ralenti.app/nouveautes/</loc>\n  </url>")
     sitemap = OUT / "sitemap.xml"
@@ -2373,6 +2409,39 @@ or ask Claude to follow <a href="claude.md"><code>ralenti.app/samsung/claude.md<
 </html>
 """
 
+
+NOT_FOUND_PAGE = """<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ralenti</title>
+<meta name="theme-color" content="#0A1610">
+<script>
+  // An old shared link, /tv/m/<id> or /tv-test/m/<id>: the game's address now is /m/<id> (m-test/).
+  (function () {
+    var m = /^\\/tv(-test)?\\/m\\/([^\\/]+)\\/?$/.exec(location.pathname);
+    if (m) location.replace((m[1] ? "/m-test/" : "/m/") + m[2]);
+  })();
+</script>
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<style>
+  body { margin: 0; background: #0A1610; color: #fff; font: 1.1rem/1.6 system-ui, sans-serif; }
+  main { max-width: 38rem; margin: 0 auto; padding: 3rem 1.4rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 1rem; }
+  p { color: #b9c4bd; } a { color: #c6f432; }
+</style>
+</head>
+<body>
+<main>
+<h1>Page introuvable</h1>
+<p>Cette adresse n’existe pas, ou plus. <a href="/">Retour à ralenti.app</a></p>
+<p lang="en">This address doesn’t exist, or no longer does. <a href="/en/">Back to ralenti.app</a></p>
+</main>
+</body>
+</html>
+"""
 
 if __name__ == "__main__":
     assert all(T[l].keys() == T[ROOT_LANG].keys() for l in LANGS), "a language misses a string"

@@ -1,13 +1,17 @@
-"""Builds ralenti.app/tv, the web version of Ralenti (TV browsers, iPhone, iPad, computers).
+"""Builds the two web apps of Ralenti from the same source (web/):
+    ralenti.app/web/  for phones, tablets and computers;
+    ralenti.app/tv/   for TVs (Samsung and LG frames, a TV's browser), screen for screen as Android TV.
+Each sends a device that belongs to the other there, with the same #/… (index.html).
 
 The texts come from the Android app (tv/app/src/main/res/values*/strings.xml), so both speak
 alike; strings.web.json adds the few the web needs on its own.
 
-    python3 web/build.py          the public version: docs/install/tv/ (ralenti.app/tv/)
-    python3 web/build.py --test   the test channel: docs/install/tv-test/ (ralenti.app/tv-test/),
+    python3 web/build.py          the public versions: docs/install/web/ and docs/install/tv/
+    python3 web/build.py --test   the test channel: docs/install/web-test/ and docs/install/tv-test/,
                                   marked TEST and kept out of search engines
+    python3 web/build.py --app web [--test]   only one of the two
 
-Every web change goes first to the test channel; /tv/ is built again only for a public version,
+Every web change goes first to the test channel; /web/ and /tv/ are built again only for a public version,
 when the user has said yes (CLAUDE.md, Versions).
 """
 import sys
@@ -21,7 +25,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "web"
 TEST = "--test" in sys.argv[1:]
-OUT = ROOT / "docs" / "install" / ("tv-test" if TEST else "tv")
+# --app web (or tv): build only that one, the other's folder left as it is (/web/ published before the
+# TV screens are done, for instance).
+_only = sys.argv[sys.argv.index("--app") + 1] if "--app" in sys.argv[1:-1] else None
+APPS = (_only,) if _only in ("web", "tv") else ("web", "tv")
+OUT = ROOT / "docs" / "install"  # each app in OUT/<app>[-test]
 RES = ROOT / "tv" / "app" / "src" / "main" / "res"
 # A language joins once the Android app has its texts (values-xx/strings.xml): the web takes most of them.
 LANGS = [l for l in ["en", "fr", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "ja", "th", "vi"]
@@ -47,7 +55,7 @@ presets_t presets_h preset_essential preset_essential_h preset_scout preset_scou
 preset_custom preset_custom_h preset_home preset_count more_leagues phone_presets_h
 reset_title reset_h reset_btn reset_confirm_t reset_confirm_h cancel only_here only_here_off only_here_on hidden_here hidden_here_action
 mode_t mode_local_h mode_intl_h ready_t ready_h go_watch go_customize
-opens_youtube switch_to_intl switch_to_local blocked_only tab_news
+opens_youtube switch_to_intl switch_to_local blocked_only tab_news latest all_leagues best_channels
 """.split()
 
 
@@ -80,6 +88,13 @@ def french_spaces(v):
 
 
 def build() -> None:
+    for app in APPS:
+        build_app(app)
+
+
+def build_app(app: str) -> None:
+    out = OUT / (app + ("-test" if TEST else ""))
+    other = ("tv" if app == "web" else "web") + ("-test" if TEST else "")
     web_only = json.loads((SRC / "strings.web.json").read_text(encoding="utf-8"))
     table = {}
     for lang in LANGS:
@@ -96,9 +111,9 @@ def build() -> None:
         if set(web_only[lang]) != keys:
             raise SystemExit(f"strings.web.json: {lang} differs from en: {set(web_only[lang]) ^ keys}")
 
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    OUT.mkdir(parents=True)
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
     files = {
         "strings.js": "window.RALENTI_STRINGS = " + json.dumps(table, ensure_ascii=False, sort_keys=True) + ";\n",
         "app.css": (SRC / "app.css").read_text(encoding="utf-8"),
@@ -107,31 +122,32 @@ def build() -> None:
     # Each file's own hash in its address: a new version is never served from a stale cache.
     stamp = {name: hashlib.sha256(text.encode()).hexdigest()[:10] for name, text in files.items()}
     for name, text in files.items():
-        (OUT / name).write_text(text, encoding="utf-8")
+        (out / name).write_text(text, encoding="utf-8")
     # Added to an iPhone's home screen or installed from a browser: an icon and a window of its own.
     # The app icon on the brand background (web/icon.png, made from assets/icon.svg).
-    shutil.copyfile(ROOT / "web" / "icon.png", OUT / "ralenti-icon.png")
+    shutil.copyfile(ROOT / "web" / "icon.png", out / "ralenti-icon.png")
     # The VPN logos, the same as in the Android app.
-    (OUT / "vpn").mkdir(exist_ok=True)
+    (out / "vpn").mkdir(exist_ok=True)
     for logo in sorted((RES / "drawable-nodpi").glob("vpn_*.png")):
-        shutil.copyfile(logo, OUT / "vpn" / logo.name.removeprefix("vpn_"))
+        shutil.copyfile(logo, out / "vpn" / logo.name.removeprefix("vpn_"))
     # Flags as small pictures: Windows and older TVs don't draw emoji flags (flag-icons, MIT).
-    shutil.copytree(SRC / "flags", OUT / "flags")
-    (OUT / "icon.png").unlink(missing_ok=True)
-    (OUT / "manifest.webmanifest").write_text(json.dumps({
+    shutil.copytree(SRC / "flags", out / "flags")
+    (out / "icon.png").unlink(missing_ok=True)
+    (out / "manifest.webmanifest").write_text(json.dumps({
         "name": "Ralenti", "short_name": "Ralenti", "start_url": "./", "scope": "./",
         "display": "standalone", "background_color": "#0A1610", "theme_color": "#0A1610",
         "icons": [{"src": "ralenti-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}],
     }, indent=1), encoding="utf-8")
     html = (SRC / "index.html").read_text(encoding="utf-8")
+    html = html.replace("@APP@", app).replace("@OTHER@", other).replace("@SELF@", out.name)
     for name, h in stamp.items():
         html = html.replace(f'"{name}"', f'"{name}?v={h}"')
     if TEST:
         html = html.replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
         html = html.replace("</body>", '<div style="position:fixed;left:0;bottom:0;z-index:99;padding:2px 8px;'
                             'background:#ff3b30;color:#fff;font:700 12px sans-serif;pointer-events:none">TEST</div>\n</body>', 1)
-    (OUT / "index.html").write_text(html, encoding="utf-8")
-    for p in sorted(OUT.iterdir()):
+    (out / "index.html").write_text(html, encoding="utf-8")
+    for p in sorted(out.iterdir()):
         print(p.relative_to(ROOT))
 
 

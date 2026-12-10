@@ -61,3 +61,50 @@ def test_write_pages(tmp_path):
     assert matches.write_pages(matches.build_pages(db), tmp_path) == 1
     index = json.loads((tmp_path / "ligue1" / "index.json").read_text())
     assert index[0]["n_videos"] == 1 and index[0]["home"]["slug"] == "rennes"
+
+
+def test_current_round_moves_on_when_statuses_lag(tmp_path):
+    """Games over 3 h after kick-off count as played even while football-data still says TIMED."""
+    import sqlite3
+    from highlights import matches
+    db = sqlite3.connect(tmp_path / "t.db")
+    db.row_factory = sqlite3.Row
+    matches.ensure_schema(db)
+    now = 1_800_000_000
+    rows = [(1, now - 30 * 3600, 6, "FINISHED"), (2, now - 26 * 3600, 6, "TIMED"),
+            (3, now + 30 * 86400, 7, "TIMED")]
+    for i, ko, md, st in rows:
+        db.execute("INSERT INTO fd_matches (id, league, kickoff, matchday, status, home_name, away_name, stage, updated) "
+                   "VALUES (?, 'ucl', ?, ?, ?, 'A', 'B', 'LEAGUE_STAGE', 0)", (i, ko, md, st))
+    cur = matches.current_rounds(db, now)
+    assert [g["matchday"] for g in cur["ucl"]] == [7]
+    # Within 3 h of kick-off, the round is still being played.
+    assert [g["matchday"] for g in matches.current_rounds(db, now - 25 * 3600)["ucl"]] == [6, 6]
+
+
+def test_facts_only_what_is_sure(tmp_path):
+    """Half-time and referee as given; scorers only when they add up to the score; the table only
+    while it has counted exactly the games up to this one."""
+    import json
+    import sqlite3
+    from highlights import matches
+    db = sqlite3.connect(tmp_path / "t.db")
+    db.row_factory = sqlite3.Row
+    matches.ensure_schema(db)
+    ins = ("INSERT INTO fd_matches (id, league, kickoff, matchday, status, home_key, away_key, home_name, away_name, "
+           "score_home, score_away, ht_home, ht_away, referee, stage, updated) "
+           "VALUES (?, 'ligue1', ?, ?, 'FINISHED', ?, ?, 'A', 'B', ?, ?, ?, ?, ?, 'REGULAR_SEASON', 0)")
+    db.execute(ins, (1, 1000, 1, "A", "B", 2, 1, 1, 0, "Ref One"))
+    db.execute(ins, (2, 2000, 2, "B", "A", 0, 0, None, None, None))
+    for k, pos, pts in (("A", 1, 4), ("B", 2, 1)):
+        db.execute("INSERT INTO fd_standings VALUES ('ligue1', ?, ?, ?, 2, 0)", (k, pos, pts))
+    db.execute("INSERT INTO org_details VALUES (1, 'Stade', 'Ville', ?, 0)",
+               (json.dumps([{"side": "home", "name": "X", "minute": "3", "type": "SCORED"}]),))
+    g1, g2 = (db.execute("SELECT * FROM fd_matches WHERE id=?", (i,)).fetchone() for i in (1, 2))
+    f1, f2 = matches._facts(db, g1), matches._facts(db, g2)
+    assert f1["halftime"] == {"home": 1, "away": 0} and f1["referee"] == "Ref One"
+    assert f1["stadium"] == {"name": "Stade", "city": "Ville"}
+    assert "scorers" not in f1  # one goal listed for three scored
+    assert "table" not in f1  # both teams played again since
+    assert f2["table"] == {"home": {"position": 2, "points": 1}, "away": {"position": 1, "points": 4}}
+    assert "halftime" not in f2 and "referee" not in f2

@@ -128,6 +128,9 @@ T = {
         c_lead="{From_c}, {n} of the {total} recent games have at least one official highlight you can watch ({pct}). "
                "Here, competition by competition, is what plays there and what only plays elsewhere.",
         c_better="better {from_c}, {n}/{total}",
+        r_col='Broadcaster {in_c}', r_highlights='{name} (highlights)', r_mena='(Middle East and North Africa)',
+        r_foot='Broadcasters checked in {month}, for the main competitions. An empty cell hasn’t been checked yet.',
+        r_under='Broadcaster: {x}', r_paren='{name} ({what})', r_langs=dict(fr='French', de='German', it='Italian'),
         c_comp="Competition", c_visible="Watchable", c_best="Most open in",
         c_after="For blocked games, Ralenti says where the highlight plays. When you travel there, or with a VPN set "
                 "to that country, it opens.",
@@ -203,6 +206,9 @@ T = {
         c_lead="{From_c} haben {n} der {total} letzten Spiele mindestens ein offizielles Highlight, das läuft ({pct}). "
                "Hier, Wettbewerb für Wettbewerb, was dort läuft und was nur anderswo.",
         c_better="besser {from_c}, {n}/{total}",
+        r_col='Sender {in_c}', r_highlights='{name} (Zusammenfassungen)', r_mena='(Nahost und Nordafrika)',
+        r_foot='Sender geprüft im {month}, für die wichtigsten Wettbewerbe. Ein leeres Feld ist noch nicht geprüft.',
+        r_under='Sender: {x}', r_paren='{name} ({what})', r_langs=dict(fr='Französisch', de='Deutsch', it='Italienisch'),
         c_comp="Wettbewerb", c_visible="Laufen", c_best="Am offensten in",
         c_after="Bei gesperrten Spielen sagt Ralenti, wo das Highlight läuft. Auf Reisen dort oder mit einem VPN in "
                 "diesem Land öffnet es sich.",
@@ -278,6 +284,9 @@ T = {
         c_lead="{From_c}, {n} de los {total} partidos recientes tienen al menos un resumen oficial visible ({pct}). "
                "Aquí, competición por competición, lo que se ve y lo que solo se ve en otros países.",
         c_better="mejor {from_c}, {n}/{total}",
+        r_col='Emisora en {country}', r_highlights='{name} (resúmenes)', r_mena='(Oriente Medio y Norte de África)',
+        r_foot='Emisoras comprobadas en {month}, para las principales competiciones. Una casilla vacía aún no se ha comprobado.',
+        r_under='Emisora: {x}', r_paren='{name} ({what})', r_langs=dict(fr='francés', de='alemán', it='italiano'),
         c_comp="Competición", c_visible="Visibles", c_best="Más abierto desde",
         c_after="Para los partidos bloqueados, Ralenti indica dónde se ve el resumen. De viaje allí, o con un VPN en ese "
                 "país, se abre.",
@@ -353,6 +362,9 @@ T = {
         c_lead="{From_c}, {n} delle {total} partite recenti hanno almeno un highlight ufficiale visibile ({pct}). "
                "Ecco, competizione per competizione, cosa si vede lì e cosa solo altrove.",
         c_better="meglio {from_c}, {n}/{total}",
+        r_col='Emittente {in_c}', r_highlights='{name} (highlights)', r_mena='(Medio Oriente e Nord Africa)',
+        r_foot='Emittenti verificate a {month}, per le principali competizioni. Una casella vuota non è ancora stata verificata.',
+        r_under='Emittente: {x}', r_paren='{name} ({what})', r_langs=dict(fr='francese', de='tedesco', it='italiano'),
         c_comp="Competizione", c_visible="Visibili", c_best="Più aperto in",
         c_after="Per le partite bloccate, Ralenti indica dove si vede l’highlight. In viaggio lì, o con una VPN su quel "
                 "paese, si apre.",
@@ -428,6 +440,9 @@ T = {
         c_lead="{From_c}, {n} dos {total} jogos recentes têm pelo menos um resumo oficial visível ({pct}). Eis, "
                "competição a competição, o que se vê lá e o que só se vê noutros países.",
         c_better="melhor {from_c}, {n}/{total}",
+        r_col='Emissora {in_c}', r_highlights='{name} (resumos)', r_mena='(Médio Oriente e Norte de África)',
+        r_foot='Emissoras verificadas em {month}, para as principais competições. Uma célula vazia ainda não foi verificada.',
+        r_under='Emissora: {x}', r_paren='{name} ({what})', r_langs=dict(fr='francês', de='alemão', it='italiano'),
         c_comp="Competição", c_visible="Visíveis", c_best="Mais aberto em",
         c_after="Nos jogos bloqueados, o Ralenti indica onde o resumo se vê. Em viagem lá, ou com uma VPN nesse país, "
                 "abre-se.",
@@ -503,6 +518,9 @@ T = {
         c_lead="{From_c}, {n} dos {total} jogos recentes têm pelo menos um resumo oficial disponível ({pct}). Veja, "
                "competição por competição, o que passa lá e o que só passa em outros países.",
         c_better="melhor {from_c}, {n}/{total}",
+        r_col='Emissora {in_c}', r_highlights='{name} (resumos)', r_mena='(Oriente Médio e Norte da África)',
+        r_foot='Emissoras verificadas em {month}, para as principais competições. Uma célula vazia ainda não foi verificada.',
+        r_under='Emissora: {x}', r_paren='{name} ({what})', r_langs=dict(fr='francês', de='alemão', it='italiano'),
         c_comp="Competição", c_visible="Disponíveis", c_best="Mais aberto em",
         c_after="Nos jogos bloqueados, o Ralenti mostra onde o resumo passa. Viajando para lá, ou com uma VPN nesse "
                 "país, ele é liberado.",
@@ -578,6 +596,9 @@ T = {
         c_lead="{From_c} hebben {n} van de {total} recente wedstrijden minstens één officiële samenvatting die speelt "
                "({pct}). Hier per competitie wat er speelt en wat alleen elders speelt.",
         c_better="beter {from_c}, {n}/{total}",
+        r_col='Zender {in_c}', r_highlights='{name} (samenvattingen)', r_mena='(Midden-Oosten en Noord-Afrika)',
+        r_foot='Zenders gecontroleerd in {month}, voor de belangrijkste competities. Een leeg vak is nog niet gecontroleerd.',
+        r_under='Zender: {x}', r_paren='{name} ({what})', r_langs=dict(fr='Frans', de='Duits', it='Italiaans'),
         c_comp="Competitie", c_visible="Spelen", c_best="Meest open in",
         c_after="Bij geblokkeerde wedstrijden zegt Ralenti waar de samenvatting speelt. Op reis daar, of met een VPN op "
                 "dat land, gaat ze open.",
@@ -654,6 +675,9 @@ T = {
         c_lead="{From_c}, son {total} maçın {n} tanesinin en az bir izlenebilir resmî özeti var ({pct}). İşte turnuva "
                "turnuva orada neyin açıldığı ve neyin yalnızca başka yerde açıldığı.",
         c_better="{from_c} daha iyi, {n}/{total}",
+        r_col='{country} yayıncısı', r_highlights='{name} (özetler)', r_mena='(Orta Doğu ve Kuzey Afrika)',
+        r_foot='Yayıncılar {month} itibarıyla, başlıca turnuvalar için kontrol edildi. Boş bir hücre henüz kontrol edilmedi.',
+        r_under='Yayıncı: {x}', r_paren='{name} ({what})', r_langs=dict(fr='Fransızca', de='Almanca', it='İtalyanca'),
         c_comp="Turnuva", c_visible="İzlenebilir", c_best="En açık olduğu ülke",
         c_after="Engelli maçlarda Ralenti özetin nerede açıldığını söyler. Oraya seyahatte ya da o ülkeye ayarlı bir "
                 "VPN ile açılır.",
@@ -730,6 +754,9 @@ T = {
         c_lead="{From_c}, {n} από τους {total} πρόσφατους αγώνες έχουν τουλάχιστον μία επίσημη περίληψη που παίζει "
                "({pct}). Ανά διοργάνωση, τι παίζει εκεί και τι παίζει μόνο αλλού.",
         c_better="καλύτερα {from_c}, {n}/{total}",
+        r_col='Κανάλι {in_c}', r_highlights='{name} (στιγμιότυπα)', r_mena='(Μέση Ανατολή και Βόρεια Αφρική)',
+        r_foot='Τα κανάλια ελέγχθηκαν τον {month}, για τις κύριες διοργανώσεις. Ένα κενό κελί δεν έχει ελεγχθεί ακόμη.',
+        r_under='Κανάλι: {x}', r_paren='{name} ({what})', r_langs=dict(fr='γαλλικά', de='γερμανικά', it='ιταλικά'),
         c_comp="Διοργάνωση", c_visible="Παίζουν", c_best="Πιο ανοιχτά σε",
         c_after="Για τους μπλοκαρισμένους αγώνες, το Ralenti λέει πού παίζει η περίληψη. Σε ταξίδι εκεί, ή με VPN σε "
                 "εκείνη τη χώρα, ανοίγει.",
@@ -799,6 +826,9 @@ T = {
         c_lead="{From_c}は、最近の{total}試合のうち{n}試合に、見られる公式ハイライトが少なくとも1本あります（{pct}）。"
                "大会ごとに、そこで見られるものと、ほかの国でしか見られないものをまとめました。",
         c_better="{from_c}は{n}/{total}",
+        r_sep="、", r_col="{country}の放送局", r_highlights='{name}（ハイライト）', r_mena='（中東・北アフリカ）',
+        r_foot='放送局は{month}に、主な大会について確認しました。空欄はまだ確認していません。',
+        r_under='放送局：{x}', r_paren='{name}（{what}）', r_langs=dict(fr='フランス語', de='ドイツ語', it='イタリア語'),
         c_comp="大会", c_visible="見られる", c_best="いちばん見られる国",
         c_after="見られない試合では、Ralentiがハイライトの見られる国を表示します。その国に旅行中、またはその国に設定したVPNで見られます。",
         c_how="テレビでの方法",
@@ -868,6 +898,9 @@ T = {
         c_lead="{From_c} {n} จาก {total} แมตช์ล่าสุดมีไฮไลต์ทางการที่ดูได้อย่างน้อยหนึ่งคลิป ({pct}) "
                "นี่คือสิ่งที่ดูได้ที่นั่น และสิ่งที่ดูได้เฉพาะที่อื่น แยกตามรายการแข่งขัน",
         c_better="ดีกว่า{from_c} {n}/{total}",
+        r_col='ผู้ถ่ายทอด{in_c}', r_highlights='{name} (ไฮไลท์)', r_mena='(ตะวันออกกลางและแอฟริกาเหนือ)',
+        r_foot='ตรวจสอบผู้ถ่ายทอดเมื่อ{month} สำหรับรายการหลัก ช่องที่ว่างอยู่ยังไม่ได้ตรวจสอบ',
+        r_under='ผู้ถ่ายทอด: {x}', r_paren='{name} ({what})', r_langs=dict(fr='ภาษาฝรั่งเศส', de='ภาษาเยอรมัน', it='ภาษาอิตาลี'),
         c_comp="รายการแข่งขัน", c_visible="ดูได้", c_best="เปิดมากที่สุดใน",
         c_after="สำหรับแมตช์ที่ถูกบล็อก Ralenti จะบอกว่าไฮไลต์ดูได้ที่ไหน ถ้าเดินทางไปที่นั่น หรือใช้ VPN "
                 "ตั้งเป็นประเทศนั้น ก็จะดูได้",
@@ -940,6 +973,9 @@ T = {
         c_lead="{From_c}, {n} trên {total} trận gần đây có ít nhất một video tóm tắt chính thức xem được ({pct}). "
                "Dưới đây, theo từng giải, là những gì xem được ở đó và những gì chỉ xem được ở nơi khác.",
         c_better="tốt hơn {from_c}, {n}/{total}",
+        r_col='Đài phát sóng {in_c}', r_highlights='{name} (tóm tắt)', r_mena='(Trung Đông và Bắc Phi)',
+        r_foot='Các đài được kiểm tra vào {month}, cho các giải đấu chính. Ô trống là chưa được kiểm tra.',
+        r_under='Đài: {x}', r_paren='{name} ({what})', r_langs=dict(fr='tiếng Pháp', de='tiếng Đức', it='tiếng Ý'),
         c_comp="Giải đấu", c_visible="Xem được", c_best="Mở nhiều nhất tại",
         c_after="Với các trận bị chặn, Ralenti cho biết video tóm tắt xem được ở đâu. Khi đi du lịch tới đó, hoặc dùng "
                 "VPN đặt ở quốc gia đó, video sẽ mở.",

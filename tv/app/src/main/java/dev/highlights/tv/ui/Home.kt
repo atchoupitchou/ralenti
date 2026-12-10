@@ -50,6 +50,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Settings
@@ -642,6 +643,7 @@ private fun HeroInfo(m: Match, v: Video, league: League?, state: UiState, inLeag
             // Only the exception is shown: "available" is the normal case and needs no badge.
             if (available == false) Pill(stringResource(R.string.not_in, state.country ?: ""),
                 bg = Warn.copy(alpha = 0.25f), fg = Warn, icon = Icons.Default.Lock, size = 13)
+            else if (opensInYouTube(v, state)) Pill(stringResource(R.string.opens_youtube), bg = Color(0x33FFFFFF), size = 13)
             if (m.videos.size > 1) Text(stringResource(R.string.versions_n, m.videos.size), color = Muted, fontSize = 14.sp)
         }
     }
@@ -675,6 +677,13 @@ fun MatchCard(m: Match, v: Video, league: League?, state: UiState, showLeague: B
                         contentAlignment = Alignment.Center) {
                         Icon(Icons.Default.Lock, null, tint = Color.White, modifier = Modifier.size(14.dp))
                     }
+                } else if (opensInYouTube(v, state)) {
+                    // Only opens in YouTube: YouTube's red play mark in the corner, as the lock is.
+                    Box(Modifier.align(Alignment.TopEnd).padding(8.dp).size(width = 28.dp, height = 20.dp)
+                        .background(Color(0xFFFF0033), RoundedCornerShape(6.dp)), contentAlignment = Alignment.Center) {
+                        Icon(Icons.Default.PlayArrow, stringResource(R.string.opens_youtube), tint = Color.White,
+                            modifier = Modifier.size(16.dp))
+                    }
                 }
                 if (v.dur != null) {
                     Pill(formatDuration(v.dur), Modifier.align(Alignment.BottomEnd).padding(6.dp),
@@ -689,10 +698,8 @@ fun MatchCard(m: Match, v: Video, league: League?, state: UiState, showLeague: B
             val src = state.feed?.sources?.get(v.src)
             // The league's own channel goes unsaid: the row and the picture already name the league.
             val channel = if (src?.official == true) null else src?.short ?: src?.name ?: v.src
-            // A version that only opens in YouTube says so here, in place of the channel and date.
-            // On its own, so it is never cut: the banner above already names the channel.
-            val line = if (opensInYouTube(v, state)) listOf(stringResource(R.string.opens_youtube))
-                else listOfNotNull(channel, LocalContext.current.matchDate(m))
+            // Channel and day for every card; one that only opens in YouTube has the mark on its picture.
+            val line = listOfNotNull(channel, LocalContext.current.matchDate(m))
             Text(line.joinToString(" · "),
                 color = Muted, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
