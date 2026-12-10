@@ -22,13 +22,13 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 | CLAUDE.md | la ligne « un seul émulateur à la fois, Android ou Tizen » | 9 déc. | — |
 | Accès d'un agent à Search Console : l'ajout du compte de service est refusé (« user not found », défaut connu de Google pour les comptes de service récents) | choisir : s'en tenir au test public de Google, ou passer par une connexion OAuth avec ton propre compte | 10 déc. | — |
 | Search Console, rapport « Événements » : la correction est en ligne | cliquer « Valider la correction » sur les erreurs « location » et « startDate » ; les stades sont en ligne depuis le 10 déc., rappel fait | 10 déc. | — |
+| Résumés de J1 en japonais : chaîne officielle « Jリーグ公式ハイライト動画チャンネル » (un résumé de ~3 min par match, le soir même, visible au Japon seulement ; à filtrer : J2, J3, U-21) | oui ou non pour l'ajouter avec la 0.17 (une source, un filtre, les noms japonais des 20 clubs, ~100 unités de quota par jour) | 10 déc. | `perimetre/propositions/2026-12-10-j1-japonais.md` |
 | Étude de l'accueil (ux) | choisir entre les pistes A, B et C pour ~30 compétitions ; reprise avec ux le 10 déc. (les préréglages qui en sont sortis sont livrés, de 0.11 à 0.14) | 9 déc. | https://claude.ai/artifact/DJdimuuwmR7snYWrv3hkhf |
 
 ## En cours
 | Sujet | Qui | État |
 |---|---|---|
 | Indexation par Google (Search Console, 10 déc.) : 49 pages « explorées, actuellement non indexées » (dont l'accueil, /tv/, les accueils en, de, it, es, pt, 3 index de ligue et 39 pages de match, explorées les 8 et 9 déc.) ; 1 « page avec redirection » (normal) | périmètre | vu par périmètre le 10 déc. : état normal d'un domaine de quelques jours (pages en 200, canonical et hreflang en place, aucun noindex) ; rien à faire, ne pas cliquer « Valider la correction » ; suivi lundi 14 déc. dans l'étude de trafic, puis chaque semaine ; liste dans ~/search-console/2026-12-10-export.csv |
-| Chaîne japonaise pour les résumés de J1 League (signalé par ux) | périmètre | commencé le 10 déc. |
 | Fire TV Stick : réinstaller Ralenti pour qu'elle ait une icône d'application (demande de l'utilisateur, 10 déc.) | android | demandé à android le 10 déc. |
 | Déclencheur du flux : passages de 02:30 et 02:45 UTC sautés le 10 déc., flux lancé à la main | android | sous surveillance |
 | Appli Samsung hors store (paquet 0.13.0 et guide sur ralenti.app/samsung/) : méthode A du guide : Apps2Samsung (depuis le 10 déc. ; TizenBrew Installer et Tizen Studio en repli) ; premier essai sur une vraie TV ; à vérifier : installation par Apps2Samsung, ouverture de l'appli YouTube, nouvelle signature d'un .wgt déjà signé ; paquet à reconstruire pour l'écran hors connexion en japonais | web | attend l'essai d'un ami de l'utilisateur ; testé seulement sur l'émulateur Tizen 10 |
