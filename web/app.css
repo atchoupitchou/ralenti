@@ -922,3 +922,16 @@ html.tv .place-btn:focus, html.tv .scope-switch:focus { outline: none; border-co
 .card.comp-tile .thumb { display: grid; place-items: center; aspect-ratio: 16 / 9; width: 100%; }
 .card.comp-tile .code { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: 40px; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
 .resting { margin: 14px 0; }
+/* The competition chips on one line that scrolls, also on wide screens (UX), with the rows' discs, smaller. */
+@media (min-width: 1000px) { html:not(.tv) .chips-row .chips { flex-wrap: nowrap; -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--pad), #000 calc(100% - var(--pad)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--pad), #000 calc(100% - var(--pad)), transparent); } }
+.chips-row .hrow-arrow { top: 50%; transform: translateY(-50%); width: 36px; height: 36px; font-size: 24px; }
+.chips-row .hrow-arrow.prev { left: -4px; }
+.chips-row .hrow-arrow.next { right: -4px; }
+.row-h .row-title.link { margin-left: 0; }
+/* A dark fade of 48 px under each disc, so the chip it sits on fades out instead of reading « S›per Lig » (UX). */
+.chips-row::before, .chips-row::after { content: ""; position: absolute; top: 0; bottom: 0; width: 56px; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .15s; }
+.chips-row::before { left: calc(-1 * var(--pad)); width: calc(56px + var(--pad)); background: linear-gradient(90deg, var(--bg) 65%, transparent); }
+.chips-row::after { right: calc(-1 * var(--pad)); width: calc(56px + var(--pad)); background: linear-gradient(270deg, var(--bg) 65%, transparent); }
+.chips-row:hover::before, .chips-row:hover::after { opacity: 1; }
+.chips-row.at-start::before, .chips-row.at-end::after { opacity: 0; }
+@media (hover: none) { .chips-row::before, .chips-row::after { display: none; } }
