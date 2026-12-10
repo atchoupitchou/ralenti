@@ -31,8 +31,31 @@ Un bot qui publie chaque match noierait n'importe quel fil. Il faut donc trier :
 Pour X, à 0,20 $ par message avec lien, 10 messages par jour coûtent environ 60 $ par mois. Un
 seul récapitulatif par jour en coûte 6.
 
+## Les audiences (estimations, décembre 2026)
+| | Utilisateurs par mois | Utilisateurs par jour | Tendance |
+|---|---|---|---|
+| **Threads** | ~500 M (Meta, juin 2026) ; **41 M dans l'UE** (chiffre DSA, 1er semestre 2026) | ~150 M (Meta, octobre 2025) | en hausse ; dépasse X en usage quotidien sur mobile depuis janvier 2026 |
+| **X** | ~550 M en comptant Grok (dépôt S-1 de SpaceX, mars 2026) ; ~300 M pour l'appli (Similarweb) | ~124 M sur mobile (Similarweb, juillet 2026) | stable ou en léger recul |
+| **Bluesky** | ~10 M sur mobile (Similarweb, juin 2026) ; 46 M de comptes créés | ~3 M | **en baisse** : −27 % sur un an, moitié de son pic de fin 2024 |
+
+Sources :
+- [Engadget, Threads à 150 M par jour](https://www.engadget.com/social-media/threads-reaches-150-million-daily-users-and-is-ramping-up-ads-214259945.html) ;
+- [MacRumors, Threads devant X sur mobile](https://www.macrumors.com/2026/01/19/threads-usage-overtakes-x-on-mobile/) ;
+- [eMarketer sur X](https://www.emarketer.com/content/x-outlasting-its-would-be-replacements) ;
+- [Gigazine sur Bluesky](https://gigazine.net/gsc_news/en/20260812-blueskys-active-user/).
+
+Aucun de ces chiffres n'est audité : Meta ne publie pas de compte vérifié, et Bluesky ne publie
+pas ses actifs.
+
+**Ce que ça change :** Threads touche environ 50 fois plus de monde par jour que Bluesky. Il
+devient la cible principale. Bluesky reste un essai presque gratuit, puisque le même script
+publie sur les deux.
+
 ## Ce que je propose
-1. **Bluesky, d'abord :** gratuit, sans validation, accueillant pour les bots. Un compte `ralenti`
+1. **Threads et Bluesky ensemble :** le même script publie sur les deux. Threads apporte
+   l'audience, mais demande un compte Instagram et la validation de l'appli par Meta, ce qui
+   prend du temps. Bluesky démarre tout de suite : gratuit, sans validation, accueillant pour les
+   bots. Un compte `ralenti`
    en français et un en anglais, avec deux sortes de messages :
    - une affiche par message, pour les grandes compétitions (L'essentiel : 5 championnats et la
      Ligue des champions) : « Résumé Rennes – Brest, Ligue 1 : 6 versions, celle qui passe en
@@ -41,16 +64,14 @@ seul récapitulatif par jour en coûte 6.
      journée.
 
    C'est un banc d'essai pour régler le ton, le volume et les spoilers.
-2. **Threads, ensuite,** avec les mêmes messages, une fois Bluesky réglé. Il faut un compte
-   Instagram et la validation de l'appli par Meta.
-3. **Discord, un petit serveur :**
+2. **Discord, un petit serveur :**
    - un salon par compétition, rempli par un webhook (on rejoint les salons de ses ligues) ;
    - un salon « retours » et un salon « testeurs » pour le canal de test.
 
    Le Discord sert surtout à trouver **des testeurs et des relecteurs de langue maternelle** :
    arabe, japonais, thaï, vietnamien, grec. Ce manque revient dans chaque proposition de langue.
    La modération est la charge réelle : commencer petit, sur invitation depuis l'appli et le site.
-4. **X, plus tard, et peu :** au plus un récapitulatif par jour, à cause du prix des liens. À
+3. **X, plus tard, et peu :** au plus un récapitulatif par jour, à cause du prix des liens. À
    revoir si les autres plateformes montrent que ça prend.
 
 ## Règles des messages
@@ -80,9 +101,10 @@ seul récapitulatif par jour en coûte 6.
 - **ux :** relire la carte et le ton.
 
 ## Recommandation
-Commencer par **Bluesky et un petit Discord**, sans frais, avec des messages sans score et une
-carte d'aperçu à nous. Juger après un mois sur les clics dans Cloudflare, puis ajouter Threads, et
-X seulement si les chiffres le justifient.
+Viser **Threads** pour l'audience, en démarrant **Bluesky** pendant la validation de Meta, et ouvrir
+un **petit Discord** pour les testeurs et les relecteurs. Tout cela sans frais, avec des messages
+sans score et une carte d'aperçu à nous. Juger après un mois sur les clics dans Cloudflare. X
+seulement si les chiffres le justifient.
 
 ## Décision
 En attente de l'utilisateur.
