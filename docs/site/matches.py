@@ -1602,18 +1602,22 @@ def index_page(leagues: list[dict]) -> str:
     if firsts:
         start = min(firsts)
         end = start + timedelta(days=4)
-        rows, span, any_own = [], [], False
+        rows, span, any_own, week_span = [], [], False, []
         for x in leagues:
             cs = [c for c in to_come[x["league"]] if when(c["date"]) < end]
             if not cs:
                 continue
-            span += cs
+            week_span += cs
             own = french(x["games"], to_come[x["league"]])
             any_own = any_own or bool(own)
+            if not fr and not own:  # outside French, only the leagues with a time in the page's language (UX)
+                continue
+            span += cs
             what = ((f'Résumés en français : <em>{e(own["short"])}</em>' if own else "Pas de résumé visible en France")
                     if fr else T("own_short", w=e(own["short"])) if own else "")
             rows.append(f'<div>{badge(x["league"])}<span><b style="color:#fff">{e(league_names(x["league"])[0])}</b> · '
                         f'{e(short_label(round_label(cs[0])))} · {date_span(cs)}</span><span>{what}</span></div>')
+        span = span if fr else week_span  # the heading: the whole week's dates
         weekend = any(when(c["date"]).weekday() >= 5 for c in span)
         if fr:
             week = (f'<section class="wk"><h2>{"Ce week-end" if weekend else "Cette semaine"} · {date_span(span)}</h2>'

@@ -457,7 +457,7 @@ DE.update({
                   "brasileirao": "Brasilien", "ucl": "Europa", "uel": "Europa", "uecl": "Europa"},
     # Countries take an article in German too (in der Schweiz, in den USA): a list after a colon.
     "everywhere": "Überall verfügbar", "plays_in": "Länder: {places}", "plays_in_n": "In {n} Ländern verfügbar",
-    "all_but": "Überall außer: {places}", "all_but_n": "Überall außer in {n} Ländern",
+    "all_but": "Überall außer in {places}", "all_but_n": "Überall außer in {n} Ländern",
     "more": "{list} und {n} weitere",
     "country_fix": {"US": "USA", "CG": "Kongo", "CD": "DR Kongo"},
     "country_groups": [(["US"], ["GU", "MP", "PR", "VI", "AS", "UM"], "USA und Außengebiete"),
