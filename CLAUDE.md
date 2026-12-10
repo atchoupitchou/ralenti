@@ -50,9 +50,11 @@ tab), and whoever restarts an agent updates the Address row.
   - What changed lives in `tv/app/src/main/assets/changelog.json` (one entry per x.y, in the eight
     languages): the app shows it, the workflow publishes it as `ralenti.app/changelog.json` and
     takes `version.json`'s notes from it, and `tv/release_notes.py X.Y.Z` writes the release body.
-- The web branch is merged into `main` at each finished step, after the user agrees. A request to
-  publish says exactly what goes (branch, commits), who reviewed it, and what else sits below it on
-  the branch that the user has not agreed to.
+- The web branch is merged into `main` at each finished step. For the test channel only
+  (`/tv-test/`, `/web-test/`, `version-test.json`) no yes is needed (the user, 10 Dec 2026): web
+  asks main, main merges and publishes, and both tell the orchestrator. Anything public still waits
+  for the user's yes. A request to publish says exactly what goes (branch, commits), who reviewed
+  it, and what else sits below it on the branch that the user has not agreed to.
 - The scope, UX and orchestrator branches hold no code: main merges them at each publication
   without asking the user again, as long as they touch only their own folders and `CLAUDE.md`.
 - Tell the other agents about anything that crosses over (feed format, strings, site), with
