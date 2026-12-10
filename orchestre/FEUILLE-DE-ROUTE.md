@@ -14,7 +14,6 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## En attente de l'utilisateur
 | Sujet | Ce qu'il faut | Depuis | Détail |
 |---|---|---|---|
-| Routes Cloudflare m/* et m-test/* (liens de partage ralenti.app/m/<id>) | les créer dans Cloudflare : le Worker est déployé, il ne répond qu'une fois les routes posées | 10 déc. | — |
 | Être recommandé par les assistants : la suite | accord, étape par étape : IndexNow + données structurées des pages de match (android) ; WebApplication + llms.txt (web) ; pages par compétition ; mentions ailleurs (utilisateur, textes par périmètre) | 10 déc. | idem |
 | Étude juridique (forme de l'entreprise, domiciliation) | la faire maintenant, ou après la réponse de Proton | 10 déc. | — |
 | Store Samsung | forme de l'entreprise, compte Seller Office, sauvegarde du certificat d'auteur, écran VPN dans la version store | 9 déc. | `perimetre/propositions/2026-12-09-store-samsung.md` |
@@ -55,6 +54,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## Fait récemment
 | Date | Quoi |
 |---|---|
+| 10 déc. | Routes Cloudflare m/* et m-test/* créées par l'utilisateur : les liens de partage répondent (/web/ attend la 0.15.0 publique) |
 | 10 déc. | Google Search Console et Bing Webmaster Tools en place, les 3 plans du site déclarés dans les deux (par l'utilisateur) |
 | 10 déc. | Version de test 0.15.0-test.1 : marque YouTube sur les cartes, /web-test/ et /tv-test/ séparés (web eec013f), Worker de partage m/ déployé |
 | 10 déc. | Correctif « journée en cours » en ligne (9ad8cf2, publié avec 1df1532, cache purgé) : /match/ucl/ montre la J7 à venir |
