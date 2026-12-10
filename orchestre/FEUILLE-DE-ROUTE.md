@@ -16,7 +16,7 @@ Dernière mise à jour : 11 décembre 2026, par l'orchestrateur (t1z).
 ## En attente de l'utilisateur
 | Sujet | Ce qu'il faut | Depuis | Détail |
 |---|---|---|---|
-| Fiches d'info des pages /match/ avec leurs données structurées (android, 71726fd, en local) | accord pour les publier ; captures chez périmètre pour relecture | 11 déc. | `perimetre/propositions/2026-12-10-fiches-match.md` |
+| Fiches d'info des pages /match/ avec leurs données structurées (android, 71726fd, en local) | accord pour les publier ; relues par périmètre : conformes, avis favorable | 11 déc. | `perimetre/propositions/2026-12-10-fiches-match.md` |
 | Être recommandé par les assistants : mentions ailleurs | les publier (AlternativeTo, Product Hunt, AFTVnews ; textes par périmètre) quand tu le voudras | 10 déc. | `perimetre/propositions/2026-12-10-visibilite-ia.md` |
 | Étude juridique (forme de l'entreprise, domiciliation) | la faire maintenant, ou après la réponse de Proton | 10 déc. | — |
 | Store Samsung | forme de l'entreprise, compte Seller Office, sauvegarde du certificat d'auteur, écran VPN dans la version store | 9 déc. | `perimetre/propositions/2026-12-09-store-samsung.md` |
