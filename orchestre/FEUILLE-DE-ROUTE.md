@@ -25,7 +25,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## En cours
 | Sujet | Qui | État |
 |---|---|---|
-| Séparation /web/ et /tv/ (web jusqu'à eec013f), accord de l'utilisateur le 10 déc. | android | en test dans 0.15.0-test.1 (/web-test/, /tv-test/) ; le reste de web attend la 0.15.0 publique |
+| Séparation /web/ et /tv/ (web jusqu'à eec013f), accord de l'utilisateur le 10 déc. | android | en test dans 0.15.0-test.1 (/web-test/, /tv-test/) ; le reste de web attend la 0.15.0 publique ; avis d'ux : pas en public avant les écrans TV restants (réglages, versions, lecture) |
 | Séparation des applis web (décidée par l'utilisateur, constat ux) : /web/ pour téléphones et navigateurs, /tv/ devient l'appli TV calquée sur Android TV ; liens de partage neutres ralenti.app/m/<id> par le Worker ; anciens liens /tv/m/ cassés, accepté | web (les applis), android (le Worker), ux relit | web : accueil TV (15e41b5, validé par ux) et construction en deux applis avec renvois et liens du site vers /web/ (eec013f) faits ; suite : réglages TV, versions et lecture TV, écran Meilleures chaînes ; android : Worker /m/<id> prêt, déployé quand /web-test/ existera |
 | Appli Samsung hors store (paquet 0.13.0 et guide sur ralenti.app/samsung/) : premier essai sur une vraie TV ; à vérifier : ouverture de l'appli YouTube, TizenBrew Installer sur les TV 2025-26, nouvelle signature d'un .wgt déjà signé ; paquet à reconstruire pour l'écran hors connexion en japonais | web | attend l'essai d'un ami de l'utilisateur ; testé seulement sur l'émulateur Tizen 10 |
 | Japonais dans l'appli (ja) | android, web | le site est en japonais ; Android : commencé le 10 déc., avec la police Noto Sans JP, dans la version de test 0.15.0-test.1 ; web : tout est prêt (textes web, police, dates), attend values-ja sur main, puis reconstruit /tv-test/ |
@@ -55,6 +55,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## Fait récemment
 | Date | Quoi |
 |---|---|
+| 10 déc. | Relecture ux de 0.15.0-test.1 : un bloquant (liens /m/ sur téléphone vers /web/, en 404 tant que /web/ n'est pas public), envoyé à android ; avis : pas de /tv/ et /web/ séparés en public avant les écrans TV restants de web (réglages, versions, lecture) |
 | 10 déc. | Routes Cloudflare m/* et m-test/* créées par l'utilisateur : les liens de partage répondent (/web/ attend la 0.15.0 publique) |
 | 10 déc. | Google Search Console et Bing Webmaster Tools en place, les 3 plans du site déclarés dans les deux (par l'utilisateur) |
 | 10 déc. | Version de test 0.15.0-test.1 : marque YouTube sur les cartes, /web-test/ et /tv-test/ séparés (web eec013f), Worker de partage m/ déployé |
