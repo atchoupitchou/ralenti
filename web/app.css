@@ -928,3 +928,10 @@ html.tv .place-btn:focus, html.tv .scope-switch:focus { outline: none; border-co
 .chips-row .hrow-arrow.prev { left: -4px; }
 .chips-row .hrow-arrow.next { right: -4px; }
 .row-h .row-title.link { margin-left: 0; }
+/* A dark fade of 48 px under each disc, so the chip it sits on fades out instead of reading « S›per Lig » (UX). */
+.chips-row::before, .chips-row::after { content: ""; position: absolute; top: 0; bottom: 0; width: 56px; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .15s; }
+.chips-row::before { left: calc(-1 * var(--pad)); width: calc(56px + var(--pad)); background: linear-gradient(90deg, var(--bg) 65%, transparent); }
+.chips-row::after { right: calc(-1 * var(--pad)); width: calc(56px + var(--pad)); background: linear-gradient(270deg, var(--bg) 65%, transparent); }
+.chips-row:hover::before, .chips-row:hover::after { opacity: 1; }
+.chips-row.at-start::before, .chips-row.at-end::after { opacity: 0; }
+@media (hover: none) { .chips-row::before, .chips-row::after { display: none; } }
