@@ -1,6 +1,6 @@
 {
  "saison": "2026-27",
- "regle": "Afficher seulement niveau officiel ou presse, si jusqua n'est pas passée et verifie a moins de 12 mois. Niveau flux = indice tiré des résumés publiés sur YouTube, non affiché, à confirmer. Les noms suivent la marque du diffuseur (CANAL+ en capitales). « langues » donne, quand les droits se partagent par langue, la langue de chaque diffuseur (code ISO 639-1), à afficher entre parenthèses dans la langue de la page.",
+ "regle": "Afficher seulement niveau officiel ou presse, si jusqua n'est pas passée et si depuis (quand il existe) est atteinte et verifie a moins de 12 mois. Niveau flux = indice tiré des résumés publiés sur YouTube, non affiché, à confirmer. Les noms suivent la marque du diffuseur (CANAL+ en capitales). « langues » donne, quand les droits se partagent par langue, la langue de chaque diffuseur (code ISO 639-1), à afficher entre parenthèses dans la langue de la page.",
  "pays": [
   "FR",
   "BE",
@@ -227,7 +227,24 @@
    "niveau": "officiel",
    "source": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/",
    "verifie": "2026-12-10",
-   "jusqua": "2027-06-30"
+   "jusqua": "2026-12-31",
+   "note": "CANAL+ cède la Ligue Europa à beIN SPORTS à partir de janvier 2027"
+  },
+  {
+   "ligue": "uel",
+   "pays": "FR",
+   "diffuseurs": [
+    "beIN SPORTS"
+   ],
+   "resumes": [
+    "CANAL+"
+   ],
+   "niveau": "presse",
+   "source": "https://www.cbnews.fr/medias/canal-cede-bein-sports-les-droits-tv-europa-league-conference-league",
+   "verifie": "2026-12-10",
+   "depuis": "2027-01-01",
+   "jusqua": "2030-06-30",
+   "note": "sous-licence de CANAL+, janvier 2027 à 2030"
   },
   {
    "ligue": "uel",
@@ -922,10 +939,11 @@
    "diffuseurs": [
     "beIN SPORTS"
    ],
-   "niveau": "flux",
-   "source": "feed.json",
+   "niveau": "presse",
+   "source": "https://www.tv-direct.fr/actualites/bundesliga-2026-2027-diffusion-tv-en-france-calendrier/",
    "verifie": "2026-12-10",
-   "jusqua": "2027-06-30"
+   "jusqua": "2027-06-30",
+   "note": "exclusivité jusqu'en 2028-29, tous les matchs"
   },
   {
    "ligue": "bundesliga",
