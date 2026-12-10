@@ -16,6 +16,7 @@ Dernière mise à jour : 11 décembre 2026, par l'orchestrateur (t1z).
 ## En attente de l'utilisateur
 | Sujet | Ce qu'il faut | Depuis | Détail |
 |---|---|---|---|
+| Guide Samsung (ralenti.app/samsung/claude.md) : Apps2Samsung en voie principale, puis TizenBrew Installer, puis Tizen Studio (ton choix ; 9dcc19e sur web) | accord pour qu'android fusionne web et publie | 11 déc. | — |
 | Être recommandé par les assistants : mentions ailleurs | les publier (AlternativeTo, Product Hunt, AFTVnews ; textes par périmètre) quand tu le voudras | 10 déc. | `perimetre/propositions/2026-12-10-visibilite-ia.md` |
 | Étude juridique (forme de l'entreprise, domiciliation) | la faire maintenant, ou après la réponse de Proton | 10 déc. | — |
 | Store Samsung | forme de l'entreprise, compte Seller Office, sauvegarde du certificat d'auteur, écran VPN dans la version store | 9 déc. | `perimetre/propositions/2026-12-09-store-samsung.md` |
