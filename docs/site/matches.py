@@ -1477,7 +1477,7 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
             parts.append(f'<details class="old" id="{anchor(label)}"><summary><b>{e(phase_strip(label))}</b>'
                          f'<span>{round_stats(gs, versions=False)}</span>'
                          + (f'<span class="x">{miss} {e(game_name(best_g))}</span>' if best_g else "")
-                         + f'<em aria-hidden="true">›</em></summary>{grid}</details>')
+                         + f'<em aria-hidden="true">{"‹" if rtl() else "›"}</em></summary>{grid}</details>')
     if len(rounds) >= 1:
         parts.append("</div>")
     matches = "Matchs" if fr else T("matches")
@@ -1584,9 +1584,11 @@ FRISE_JS = """(function () {
   var fr = document.querySelector(".fr");
   if (!fr) return;
   var cards = fr.querySelector(".cards"), back = fr.querySelector(".bk");
-  cards.scrollLeft = cards.scrollWidth;
-  function show() { back.hidden = cards.scrollLeft < 4; }
-  back.addEventListener("click", function () { cards.scrollBy({ left: -cards.clientWidth * .8, behavior: "smooth" }); });
+  // right to left (Arabic), the latest round is at the left end and scrollLeft counts down from 0
+  var dir = getComputedStyle(cards).direction === "rtl" ? -1 : 1;
+  cards.scrollLeft = dir * cards.scrollWidth;
+  function show() { back.hidden = Math.abs(cards.scrollLeft) < 4; }
+  back.addEventListener("click", function () { cards.scrollBy({ left: -dir * cards.clientWidth * .8, behavior: "smooth" }); });
   cards.addEventListener("scroll", show); show();
 })();"""
 
@@ -1733,7 +1735,7 @@ def index_page(leagues: list[dict]) -> str:
         n = sum(1 for gs in x["rounds"].values() for g in gs if g.get("videos"))
         return (f'<a class="tb" href="{P()}/match/{lg}/">{badge(lg)}<span><b>{e(lname)}</b><small>{e(country)}</small></span>'
                 f'<span class="x">{miss}</span><span class="nx2">{nxt}</span><span class="n">{f"{n} matchs" if fr else plural("n_games", n)}</span>'
-                '<span class="ar" aria-hidden="true">›</span></a>')
+                f'<span class="ar" aria-hidden="true">{"‹" if rtl() else "›"}</span></a>')
 
     gn = ["Championnats", "Coupes d’Europe", "Saison terminée"] if fr else TEXTS[L]["groups"]
     groups = [(gn[0], [x for x in leagues if x["league"] not in CUPS and x["current"]]),
