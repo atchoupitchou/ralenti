@@ -25,7 +25,7 @@ EN = {
     "about_hm": "about {h} hr {m} min", "about_h": "about {h} hr", "about_m": "about {m} min",
     "clock_midnight": "around midnight UTC", "clock": "around {h:02d}:00 UTC",
     # Words.
-    "and": " and ", "fmt": {"short": "Goals", "extended": "Highlights", "condensed": "Condensed game"},
+    "and": " and ", "and_again": ", and ", "fmt": {"short": "Goals", "extended": "Highlights", "condensed": "Condensed game"},
     "video": "Video",
     "lang": {"fr": "French", "en": "English", "es": "Spanish", "pt": "Portuguese", "de": "German",
              "it": "Italian", "nl": "Dutch", "tr": "Turkish", "ar": "Arabic", "th": "Thai", "vi": "Vietnamese",
@@ -41,8 +41,18 @@ EN = {
                   "bundesliga": "Germany", "eredivisie": "Netherlands", "ligaportugal": "Portugal",
                   "brasileirao": "Brazil", "ucl": "Europe", "uel": "Europe", "uecl": "Europe"},
     # Where a version plays.
-    "everywhere": "Plays everywhere", "plays_in": "Plays in {flags}", "plays_in_n": "Plays in {n} countries",
-    "all_but": "Everywhere but {flags}", "all_but_n": "Everywhere but {n} countries",
+    "everywhere": "Plays everywhere", "plays_in": "Plays in {places}", "plays_in_n": "Plays in {n} countries",
+    "all_but": "Everywhere but {places}", "all_but_n": "Everywhere but {n} countries",
+    "more": "{list} and {n} more",
+    # Countries said as English says them in a sentence (the others: country_names.json).
+    "country_fix": {"US": "the US", "GB": "the UK", "NL": "the Netherlands", "DO": "the Dominican Republic",
+                    "CF": "the Central African Republic", "CD": "DR Congo", "CG": "Congo", "AE": "the UAE",
+                    "PH": "the Philippines", "BS": "the Bahamas", "GM": "the Gambia"},
+    # A country and its territories, said once: (all of these, any of these, the words).
+    "country_groups": [(["US"], ["GU", "MP", "PR", "VI", "AS", "UM"], "the US and its territories"),
+                       (["GB", "IE"], ["GG", "JE", "IM"], "the UK, Ireland and the Channel Islands"),
+                       (["FR"], ["GF", "GP", "MQ", "RE", "YT", "PM", "BL", "MF", "NC", "PF", "WF", "TF"],
+                        "France and its overseas territories")],
     # Rounds.
     "matchday": "Matchday {n}", "md_short": "MD{n}", "league_phase": "League phase · Matchday {n}",
     "week_of": "Week of {date}",
@@ -65,8 +75,8 @@ EN = {
     "others": ("{n} other version is in the table below.", "{n} other versions are in the table below."),
     "nowhere_all": 'Each version plays in some countries only: the channels keep their videos to their own. '
                    '<a href="{vpn}">What is a VPN for?</a>',
-    "geo_some": ("In your country ({c}), {k} of these versions plays.", "In your country ({c}), {k} of these versions play."),
-    "geo_none": 'None of these versions plays in your country ({c}). <a href="{vpn}">What is a VPN for?</a>',
+    "geo_some": ("{k} of the {n} versions plays in {c}.", "{k} of the {n} versions play in {c}."),
+    "geo_none": 'None of the {n} versions plays in {c}. <a href="{vpn}">What is a VPN for?</a>',
     "geo_tag": "your country",
     "all_versions": "All versions ({n})",
     "th": ["Version", "Language", "Length", "Where it plays"],

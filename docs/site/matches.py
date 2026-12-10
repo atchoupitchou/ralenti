@@ -168,10 +168,6 @@ def plays_here(v: dict) -> bool:
     return HERE not in r.get("blocked", [])
 
 
-def flag(cc: str) -> str:
-    return "".join(chr(0x1F1E6 + ord(c) - 65) for c in cc) if len(cc) == 2 and cc.isalpha() else cc
-
-
 def everywhere(v: dict) -> bool:
     r = v.get("region")
     return not r or not (r.get("allowed") or r.get("blocked"))
@@ -187,17 +183,50 @@ def region_attr(v: dict) -> str:
     return ""
 
 
+# The countries' names in each language but French, from ICU (country_names.json, made with Node's
+# Intl.DisplayNames): flags need an emoji font that Windows and many Linux lack (UX).
+COUNTRY_NAMES = json.loads((Path(__file__).resolve().parent / "country_names.json").read_text(encoding="utf-8"))
+
+
+def places(codes: list[str]) -> list[str]:
+    """The countries' names, a country with its territories said once ("the US and its territories")."""
+    cs, out = list(dict.fromkeys(codes)), []
+    for need, extra, label in TEXTS[L].get("country_groups", []):
+        if set(need) <= set(cs) and set(extra) & set(cs):
+            out.append(label)
+            cs = [c for c in cs if c not in need and c not in extra]
+    names = COUNTRY_NAMES.get(L, COUNTRY_NAMES["en"])
+    fix = TEXTS[L].get("country_fix", {})
+    return out + sorted((fix.get(c) or names.get(c, c) for c in cs), key=lambda n: norm_name(n.removeprefix("the ")))
+
+
+def where_parts(v: dict) -> tuple[str, str]:
+    """(the words, the whole list when the words cut it short) of where a version plays."""
+    r = v.get("region")
+    if everywhere(v):
+        return T("everywhere"), ""
+    key = "all_but" if r.get("blocked") else "plays_in"
+    ps = places(r.get("blocked") or r["allowed"])
+    whole = join(ps)
+    if len(ps) > 1 and any(T("and") in x for x in ps[:-1]):  # "the UK, Ireland and the Channel Islands, and Gibraltar"
+        whole = ", ".join(ps[:-1]) + TEXTS[L].get("and_again", T("and")) + ps[-1]
+    if len(ps) <= 3:
+        return T(key, places=whole), ""
+    if len(ps) <= 6:
+        return T(key, places=T("more", list=", ".join(ps[:3]), n=len(ps) - 3)), whole
+    return T(key + "_n", n=len(ps)), whole
+
+
+def where_html(v: dict) -> str:
+    """The table's cell: the words, and the whole list in a title when they cut it short."""
+    text, whole = where_parts(v) if L != "fr" else (where(v), "")
+    return f'<span title="{e(whole)}">{e(text)}</span>' if whole else e(text)
+
+
 def where(v: dict) -> str:
     """Where a version plays, in a few words."""
     if L != "fr":
-        r = v.get("region")
-        if everywhere(v):
-            return T("everywhere")
-        if r.get("blocked"):
-            cs = r["blocked"]
-            return T("all_but", flags=" ".join(flag(c) for c in cs)) if len(cs) <= 6 else T("all_but_n", n=len(cs))
-        cs = r["allowed"]
-        return T("plays_in", flags=" ".join(flag(c) for c in cs)) if len(cs) <= 6 else T("plays_in_n", n=len(cs))
+        return where_parts(v)[0]
     r = v.get("region")
     if not r:
         return "Partout"
@@ -715,7 +744,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
                  f' · {e(v["channel"])}{" <span class=tag>" + ("officiel" if fr else T("official")) + "</span>" if v.get("official") else ""}'
                  f'<span class="t">{e(v["title"])}</span></td>'
                  f'<td>{LANG.get(v["lang"], e(v["lang"]))}</td><td class="d">{minutes(v["dur"])}</td>'
-                 f'<td>{e(where(v))}</td>')
+                 f'<td>{where_html(v)}</td>')
         if fr:
             rows.append(f'<tr>{cells}<td class="{"ok" if ok else "no"}">{"Oui" if ok else "Non"}</td></tr>')
         else:
@@ -824,8 +853,8 @@ GEO_JS = """
     var ok = rows.filter(function (tr) { return plays(tr.dataset.r, cc); });
     ok.forEach(function (tr) { var t = document.createElement("span"); t.className = "tag"; t.textContent = T.tag; tr.cells[3].appendChild(t); });
     var p = document.createElement("p"); p.className = "geo";
-    if (ok.length) p.textContent = (ok.length === 1 ? T.one : T.many).replace("{c}", name).replace("{k}", ok.length);
-    else p.innerHTML = T.none.replace("{c}", name.replace(/[&<>"]/g, ""));
+    if (ok.length) p.textContent = (ok.length === 1 ? T.one : T.many).replace("{c}", name).replace("{k}", ok.length).replace("{n}", rows.length);
+    else p.innerHTML = T.none.replace("{c}", name.replace(/[&<>"]/g, "")).replace("{n}", rows.length);
     var after = box.querySelector(".top");
     if (after) after.after(p); else box.appendChild(p);
     var pl = box.querySelector(".player"), alt = ok.filter(function (tr) { return tr.dataset.embed === "1"; })[0];
