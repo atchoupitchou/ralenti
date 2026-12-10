@@ -257,10 +257,15 @@
   .tbl.offers tbody th { white-space: normal; }
   /* On a phone, the most open country goes under the competition's name. */
   .alt { display: none; }
+  @media (min-width: 40.01rem) { .tbl.rights table { table-layout: fixed; } }
+  .tbl.rights td:nth-child(4) { white-space: normal; }
   @media (max-width: 40rem) {
-    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3) { display: none; }
+    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3), .tbl.leagues th:nth-child(4), .tbl.leagues td:nth-child(4) { display: none; }
     .alt { display: block; color: var(--muted); font-size: .85rem; margin-top: .15rem; }
     .tbl.leagues tbody th { white-space: normal; color: #fff; }
+    /* The country list: the most blocked competition goes under the country. */
+    .tbl.countries th:nth-child(3), .tbl.countries td:nth-child(3) { display: none; }
+    .tbl.countries tbody th { white-space: normal; }
   }
   .chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
   .chips li { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: .2rem .7rem; color: #fff; margin: 0; font-size: .92rem; }
@@ -277,10 +282,10 @@
 <div class="figure"><p><b>要するに：Ralentiはあなたに何も求めず、あなたを知らず、あなたについて何も保存しません。</b></p></div>
 <ul>
 <li><b>アカウントなし、広告なし、広告トラッカーなし。</b></li>
-<li><b>設定はあなたの端末に残ります</b>：言語、リーグ、好みの長さ、ローカルかインターナショナルか。アプリ（Android）またはブラウザ（<code>localStorage</code>）のメモリに保存されます。どこにも送信されず、「リセット」で消えます。</li>
+<li><b>設定はあなたの端末に残ります</b>：アプリの言語、動画の言語、リーグ、「自分の国」か「すべて」か。アプリ（Android）またはブラウザ（<code>localStorage</code>）のメモリに保存されます。どこにも送信されず、「リセット」で消えます。</li>
 <li><b>接続の国。</b>どの動画が見られるかを知るため、RalentiはYouTubeがあなたの接続を置いている国を読み取ります。詳しい住所は読み取らず、その国もあなたの端末にしか保存しません。</li>
 <li><b>動画。</b>動画はYouTubeのプレーヤーまたはYouTubeアプリで再生されます。再生中は<a href="https://policies.google.com/privacy">Googleのプライバシーポリシー</a>が適用されます。</li>
-<li><b>サイトのアクセス解析。</b>サイト（<code>ralenti.app</code>とウェブアプリ<code>/tv</code>）は、Cloudflare Web Analyticsで訪問数を数えています。Cloudflareが追加する小さなスクリプトで、Cookieを使わず、サイトをまたいで人を追跡せず、IPアドレスも保存しません。Androidアプリにはありません。</li>
+<li><b>サイトのアクセス解析。</b>サイト（<code>ralenti.app</code>とウェブアプリ<code>/web</code>・<code>/tv</code>）は、Cloudflare Web Analyticsで訪問数を数えています。Cloudflareが追加する小さなスクリプトで、Cookieを使わず、サイトをまたいで人を追跡せず、IPアドレスも保存しません。Androidアプリにはありません。</li>
 <li><b>技術的なログ。</b>ホスティング事業者（GitHub、Cloudflare）は、どのサーバーとも同じく、セキュリティのために技術的なアクセスログ（IPアドレス、時刻）を保存します。そこからプロファイルを作ることはありません。</li>
 <li><b>VPNサービスへのリンク。</b>リンクがアフィリエイトになった場合、クリックするとRalentiから来たことが事業者にわかることがあります。あなたの身元を受け取ることはありません。</li>
 <li><b>あなたの権利（GDPR）。</b>あなたについてのデータを保存していないため、こちらで閲覧・削除するものはありません。ご質問は<a href="mailto:contact@ralenti.app">contact@ralenti.app</a>まで。フランスのデータ保護機関<a href="https://www.cnil.fr">CNIL</a>に申し立てることもできます。</li>

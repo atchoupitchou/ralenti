@@ -257,10 +257,15 @@
   .tbl.offers tbody th { white-space: normal; }
   /* On a phone, the most open country goes under the competition's name. */
   .alt { display: none; }
+  @media (min-width: 40.01rem) { .tbl.rights table { table-layout: fixed; } }
+  .tbl.rights td:nth-child(4) { white-space: normal; }
   @media (max-width: 40rem) {
-    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3) { display: none; }
+    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3), .tbl.leagues th:nth-child(4), .tbl.leagues td:nth-child(4) { display: none; }
     .alt { display: block; color: var(--muted); font-size: .85rem; margin-top: .15rem; }
     .tbl.leagues tbody th { white-space: normal; color: #fff; }
+    /* The country list: the most blocked competition goes under the country. */
+    .tbl.countries th:nth-child(3), .tbl.countries td:nth-child(3) { display: none; }
+    .tbl.countries tbody th { white-space: normal; }
   }
   .chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
   .chips li { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: .2rem .7rem; color: #fff; margin: 0; font-size: .92rem; }
@@ -277,10 +282,10 @@
 <div class="figure"><p><b>Kort gezegd: Ralenti vraagt je niets, kent je niet en bewaart niets over je.</b></p></div>
 <ul>
 <li><b>Geen account, geen reclame, geen advertentietrackers.</b></li>
-<li><b>Je instellingen blijven op je apparaat</b>: talen, competities, voorkeursduur, Lokaal of Internationaal. Ze staan in het geheugen van de app (Android) of de browser (<code>localStorage</code>). Ze worden nergens heen gestuurd, en „Resetten” wist ze.</li>
+<li><b>Je instellingen blijven op je apparaat</b>: taal van de app, taal van de samenvattingen, competities, Mijn land of Overal. Ze staan in het geheugen van de app (Android) of de browser (<code>localStorage</code>). Ze worden nergens heen gestuurd, en „Resetten” wist ze.</li>
 <li><b>Land van je verbinding.</b> Om te weten welke video’s bij jou spelen, leest Ralenti het land waar YouTube je verbinding plaatst. Het leest niet je precieze adres en bewaart dat land alleen op je apparaat.</li>
 <li><b>Video’s.</b> De video’s spelen in de speler van YouTube of in de YouTube-app. Tijdens het afspelen geldt het <a href="https://policies.google.com/privacy">privacybeleid van Google</a>.</li>
-<li><b>Bezoekersstatistiek van de site.</b> De site (<code>ralenti.app</code> en de web-app <code>/tv</code>) telt bezoeken met Cloudflare Web Analytics: een klein script, toegevoegd door Cloudflare, zonder cookies, dat niemand van site naar site volgt en geen IP-adressen bewaart. De Android-app heeft het niet.</li>
+<li><b>Bezoekersstatistiek van de site.</b> De site (<code>ralenti.app</code> en de web-apps <code>/web</code> en <code>/tv</code>) telt bezoeken met Cloudflare Web Analytics: een klein script, toegevoegd door Cloudflare, zonder cookies, dat niemand van site naar site volgt en geen IP-adressen bewaart. De Android-app heeft het niet.</li>
 <li><b>Technische logs.</b> Onze hosts (GitHub, Cloudflare) bewaren, zoals elke server, technische toegangslogs (IP-adres, tijd) voor de veiligheid. Wij maken er geen profiel van.</li>
 <li><b>Links naar VPN-aanbiedingen.</b> Wordt een link een affiliatelink, dan kan de aanbieder bij een klik zien dat je van Ralenti komt. Wij krijgen nooit je identiteit.</li>
 <li><b>Je rechten (AVG).</b> Omdat we geen gegevens over je bewaren, valt er bij ons niets in te zien of te wissen. Vragen: <a href="mailto:contact@ralenti.app">contact@ralenti.app</a>. Je kunt ook terecht bij de Franse privacytoezichthouder, de <a href="https://www.cnil.fr">CNIL</a>.</li>

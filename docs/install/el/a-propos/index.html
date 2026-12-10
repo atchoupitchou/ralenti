@@ -257,10 +257,15 @@
   .tbl.offers tbody th { white-space: normal; }
   /* On a phone, the most open country goes under the competition's name. */
   .alt { display: none; }
+  @media (min-width: 40.01rem) { .tbl.rights table { table-layout: fixed; } }
+  .tbl.rights td:nth-child(4) { white-space: normal; }
   @media (max-width: 40rem) {
-    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3) { display: none; }
+    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3), .tbl.leagues th:nth-child(4), .tbl.leagues td:nth-child(4) { display: none; }
     .alt { display: block; color: var(--muted); font-size: .85rem; margin-top: .15rem; }
     .tbl.leagues tbody th { white-space: normal; color: #fff; }
+    /* The country list: the most blocked competition goes under the country. */
+    .tbl.countries th:nth-child(3), .tbl.countries td:nth-child(3) { display: none; }
+    .tbl.countries tbody th { white-space: normal; }
   }
   .chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
   .chips li { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: .2rem .7rem; color: #fff; margin: 0; font-size: .92rem; }
@@ -275,11 +280,11 @@
 <main class="wrap doc">
 <h1>Σχετικά με το Ralenti</h1>
 <h2>Τι είναι το Ralenti;</h2>
-<p>Μια δωρεάν εφαρμογή, χωρίς διαφημίσεις και χωρίς λογαριασμό, που συγκεντρώνει τις <b>επίσημες περιλήψεις</b> ποδοσφαίρου, μπάσκετ και ράγκμπι από το YouTube. Τις οργανώνει ανά αγώνα και αγωνιστική, και παίζει την εκδοχή που σου ταιριάζει: στη γλώσσα σου, στη διάρκεια που προτιμάς, διαθέσιμη στη χώρα σου.</p>
+<p>Μια δωρεάν εφαρμογή, χωρίς διαφημίσεις και χωρίς λογαριασμό, που συγκεντρώνει τις <b>επίσημες περιλήψεις</b> ποδοσφαίρου, μπάσκετ και ράγκμπι από το YouTube. Τις οργανώνει ανά αγώνα και αγωνιστική, και παίζει την έκδοση που σου ταιριάζει: στη γλώσσα σου, διαθέσιμη στη χώρα σου.</p>
 <h2>Μόνο επίσημες πηγές</h2>
 <p>Το Ralenti δείχνει μόνο βίντεο που ανεβάζουν οι λίγκες, οι σύλλογοι και τα κανάλια με τα δικαιώματα. Ποτέ αντίγραφο, ποτέ πειρατικός σύνδεσμος. Όταν μια περίληψη προορίζεται για άλλη χώρα, το Ralenti το λέει αντί να το παρακάμψει.</p>
 <h2>Πού το χρησιμοποιείς</h2>
-<ul><li>Σε Android TV, Google TV και Fire TV.</li><li>Σε κινητό Android.</li><li>Στον browser μιας τηλεόρασης Samsung ή LG, ενός iPhone ή ενός υπολογιστή: <a href="../../tv/">ralenti.app/tv</a>.</li><li>Σε 9 γλώσσες.</li></ul>
+<ul><li>Σε Android TV, Google TV και Fire TV.</li><li>Σε κινητό Android.</li><li>Στον browser μιας τηλεόρασης Samsung ή LG, ενός iPhone ή ενός υπολογιστή: <a href="../../tv/">ralenti.app/tv</a>.</li><li>Σε 13 γλώσσες.</li></ul>
 <h2>Ποιος το φτιάχνει</h2>
 <p>Το Ralenti το φτιάχνει ο Antoine, λάτρης του αθλητισμού, για όσους δεν έχουν χρόνο να δουν ολόκληρο αγώνα και θέλουν να βρίσκουν γρήγορα τις περιλήψεις των αγαπημένων τους διοργανώσεων και ομάδων.</p>
 <h2>Πώς θα μπορεί να ζήσει το Ralenti</h2>

@@ -19,8 +19,8 @@ import vpn  # noqa: E402  (the same page frame as the VPN pages)
 import legal_texts  # noqa: E402
 
 ROOT = HERE.parent.parent
-# The languages the app speaks: one strings.xml each.
-N_LANGS = len(list((ROOT / "tv/app/src/main/res").glob("values*/strings.xml")))
+# How many languages Ralenti speaks, as the site lists them.
+N_LANGS = len(vpn.LANGS)  # the languages the site and the app speak in public (Arabic with 0.19, on site-019)
 # A private person, no address published (LCEN art. 6-III-2). Once affiliate links earn money,
 # the publisher becomes professional and this needs a full identity.
 EDITOR = "Antoine Nguyen"

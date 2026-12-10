@@ -257,10 +257,15 @@
   .tbl.offers tbody th { white-space: normal; }
   /* On a phone, the most open country goes under the competition's name. */
   .alt { display: none; }
+  @media (min-width: 40.01rem) { .tbl.rights table { table-layout: fixed; } }
+  .tbl.rights td:nth-child(4) { white-space: normal; }
   @media (max-width: 40rem) {
-    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3) { display: none; }
+    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3), .tbl.leagues th:nth-child(4), .tbl.leagues td:nth-child(4) { display: none; }
     .alt { display: block; color: var(--muted); font-size: .85rem; margin-top: .15rem; }
     .tbl.leagues tbody th { white-space: normal; color: #fff; }
+    /* The country list: the most blocked competition goes under the country. */
+    .tbl.countries th:nth-child(3), .tbl.countries td:nth-child(3) { display: none; }
+    .tbl.countries tbody th { white-space: normal; }
   }
   .chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
   .chips li { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: .2rem .7rem; color: #fff; margin: 0; font-size: .92rem; }
@@ -277,10 +282,10 @@
 <div class="figure"><p><b>Με λίγα λόγια: το Ralenti δεν σου ζητά τίποτα, δεν σε ξέρει και δεν κρατά τίποτα για σένα.</b></p></div>
 <ul>
 <li><b>Χωρίς λογαριασμό, χωρίς διαφημίσεις, χωρίς διαφημιστικούς ιχνηλάτες.</b></li>
-<li><b>Οι ρυθμίσεις σου μένουν στη συσκευή σου</b>: γλώσσες, λίγκες, προτιμώμενη διάρκεια, Τοπικά ή Διεθνώς. Φυλάσσονται στη μνήμη της εφαρμογής (Android) ή του browser (<code>localStorage</code>). Δεν στέλνονται πουθενά, και η «Επαναφορά» τις σβήνει.</li>
+<li><b>Οι ρυθμίσεις σου μένουν στη συσκευή σου</b>: γλώσσα της εφαρμογής, γλώσσα των στιγμιότυπων, διοργανώσεις, Η χώρα μου ή Παντού. Φυλάσσονται στη μνήμη της εφαρμογής (Android) ή του browser (<code>localStorage</code>). Δεν στέλνονται πουθενά, και η «Επαναφορά» τις σβήνει.</li>
 <li><b>Χώρα της σύνδεσής σου.</b> Για να ξέρει ποια βίντεο παίζουν για σένα, το Ralenti διαβάζει τη χώρα όπου το YouTube τοποθετεί τη σύνδεσή σου. Δεν διαβάζει την ακριβή διεύθυνσή σου και κρατά αυτή τη χώρα μόνο στη συσκευή σου.</li>
 <li><b>Βίντεο.</b> Τα βίντεο παίζουν στο πρόγραμμα αναπαραγωγής του YouTube ή στην εφαρμογή YouTube. Κατά την αναπαραγωγή ισχύει η <a href="https://policies.google.com/privacy">πολιτική απορρήτου της Google</a>.</li>
-<li><b>Μέτρηση επισκεψιμότητας.</b> Ο ιστότοπος (<code>ralenti.app</code> και η web εφαρμογή <code>/tv</code>) μετρά τις επισκέψεις με το Cloudflare Web Analytics: ένα μικρό script, που προσθέτει η Cloudflare, χωρίς cookies, που δεν ακολουθεί κανέναν από ιστότοπο σε ιστότοπο και δεν κρατά τη διεύθυνση IP. Η εφαρμογή Android δεν το έχει.</li>
+<li><b>Μέτρηση επισκεψιμότητας.</b> Ο ιστότοπος (<code>ralenti.app</code> και οι web εφαρμογές <code>/web</code> και <code>/tv</code>) μετρά τις επισκέψεις με το Cloudflare Web Analytics: ένα μικρό script, που προσθέτει η Cloudflare, χωρίς cookies, που δεν ακολουθεί κανέναν από ιστότοπο σε ιστότοπο και δεν κρατά τη διεύθυνση IP. Η εφαρμογή Android δεν το έχει.</li>
 <li><b>Τεχνικά αρχεία καταγραφής.</b> Οι πάροχοι φιλοξενίας μας (GitHub, Cloudflare) κρατούν, όπως κάθε διακομιστής, τεχνικά αρχεία πρόσβασης (διεύθυνση IP, ώρα) για λόγους ασφαλείας. Δεν φτιάχνουμε κανένα προφίλ από αυτά.</li>
 <li><b>Σύνδεσμοι σε προσφορές VPN.</b> Αν ένας σύνδεσμος γίνει σύνδεσμος συνεργάτη, ο πάροχος μπορεί να ξέρει ότι έρχεσαι από το Ralenti όταν πατάς. Δεν λαμβάνουμε ποτέ την ταυτότητά σου.</li>
 <li><b>Τα δικαιώματά σου (ΓΚΠΔ).</b> Αφού δεν κρατάμε δεδομένα για σένα, δεν υπάρχει τίποτα να δεις ή να σβήσεις σε εμάς. Για κάθε ερώτηση: <a href="mailto:contact@ralenti.app">contact@ralenti.app</a>. Μπορείς επίσης να απευθυνθείς στη γαλλική αρχή προστασίας δεδομένων, την <a href="https://www.cnil.fr">CNIL</a>.</li>

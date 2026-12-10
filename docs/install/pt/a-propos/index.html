@@ -257,10 +257,15 @@
   .tbl.offers tbody th { white-space: normal; }
   /* On a phone, the most open country goes under the competition's name. */
   .alt { display: none; }
+  @media (min-width: 40.01rem) { .tbl.rights table { table-layout: fixed; } }
+  .tbl.rights td:nth-child(4) { white-space: normal; }
   @media (max-width: 40rem) {
-    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3) { display: none; }
+    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3), .tbl.leagues th:nth-child(4), .tbl.leagues td:nth-child(4) { display: none; }
     .alt { display: block; color: var(--muted); font-size: .85rem; margin-top: .15rem; }
     .tbl.leagues tbody th { white-space: normal; color: #fff; }
+    /* The country list: the most blocked competition goes under the country. */
+    .tbl.countries th:nth-child(3), .tbl.countries td:nth-child(3) { display: none; }
+    .tbl.countries tbody th { white-space: normal; }
   }
   .chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
   .chips li { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: .2rem .7rem; color: #fff; margin: 0; font-size: .92rem; }
@@ -275,11 +280,11 @@
 <main class="wrap doc">
 <h1>Sobre o Ralenti</h1>
 <h2>O que é o Ralenti?</h2>
-<p>Uma app gratuita, sem publicidade e sem conta, que reúne os <b>resumos oficiais</b> de futebol, basquetebol e râguebi publicados no YouTube. Organiza-os por jogo e por jornada, e põe a versão que te convém: na tua língua, com a duração que preferes, visível no teu país.</p>
+<p>Uma app gratuita, sem publicidade e sem conta, que reúne os <b>resumos oficiais</b> de futebol, basquetebol e râguebi publicados no YouTube. Organiza-os por jogo e por jornada, e põe a versão que te convém: na tua língua, visível no teu país.</p>
 <h2>Só fontes oficiais</h2>
 <p>O Ralenti só mostra vídeos publicados pelas ligas, pelos clubes e pelos canais que têm os direitos. Nunca uma cópia, nunca uma ligação pirata. Quando um resumo está reservado a outro país, o Ralenti diz isso em vez de o contornar.</p>
 <h2>Onde o usar</h2>
-<ul><li>Em Android TV, Google TV e Fire TV.</li><li>Num telemóvel Android.</li><li>No navegador de uma TV Samsung ou LG, de um iPhone ou de um computador: <a href="../../tv/">ralenti.app/tv</a>.</li><li>Em 9 línguas.</li></ul>
+<ul><li>Em Android TV, Google TV e Fire TV.</li><li>Num telemóvel Android.</li><li>No navegador de uma TV Samsung ou LG, de um iPhone ou de um computador: <a href="../../tv/">ralenti.app/tv</a>.</li><li>Em 13 línguas.</li></ul>
 <h2>Quem o faz</h2>
 <p>O Ralenti é feito pelo Antoine, apaixonado por desporto, para quem não tem tempo de ver um jogo inteiro e quer encontrar depressa os resumos das suas competições e equipas preferidas.</p>
 <h2>Como o Ralenti poderá viver</h2>

@@ -32,7 +32,7 @@ T = {
                ("Vidéos.", " Les vidéos sont lues avec le lecteur de YouTube, ou dans l’appli YouTube. Pendant la "
                 "lecture, c’est la <a href=\"https://policies.google.com/privacy\">politique de confidentialité de "
                 "Google</a> qui s’applique."),
-               ("Mesure d’audience du site.", " Le site (<code>ralenti.app</code> et l’appli web <code>/tv</code>) "
+               ("Mesure d’audience du site.", " Le site (<code>ralenti.app</code> et les applis web <code>/web</code> et <code>/tv</code>) "
                 "compte les visites avec Cloudflare Web Analytics : un petit script, ajouté par Cloudflare, sans cookie, "
                 "qui ne suit personne d’un site à l’autre et ne garde pas l’adresse IP. L’appli Android n’en a pas."),
                ("Journaux techniques.", " Nos hébergeurs (GitHub, Cloudflare) gardent, comme tout serveur, des "
@@ -86,7 +86,7 @@ T = {
                 "nowhere but on your device."),
                ("Videos.", " Videos play in YouTube’s player, or in the YouTube app. While they play, "
                 "<a href=\"https://policies.google.com/privacy\">Google’s privacy policy</a> applies."),
-               ("Site analytics.", " The site (<code>ralenti.app</code> and the web app <code>/tv</code>) counts "
+               ("Site analytics.", " The site (<code>ralenti.app</code> and the web apps <code>/web</code> and <code>/tv</code>) counts "
                 "visits with Cloudflare Web Analytics: a small script, added by Cloudflare, without cookies, that "
                 "follows nobody from one site to another and doesn’t keep IP addresses. The Android app has none."),
                ("Technical logs.", " Our hosts (GitHub, Cloudflare) keep, like any server, technical access logs (IP "
@@ -139,8 +139,8 @@ T = {
                 "auf deinem Gerät."),
                ("Videos.", " Die Videos laufen im YouTube-Player oder in der YouTube-App. Währenddessen gilt die "
                 "<a href=\"https://policies.google.com/privacy\">Datenschutzerklärung von Google</a>."),
-               ("Besuchsstatistik der Website.", " Die Website (<code>ralenti.app</code> und die Web-App "
-                "<code>/tv</code>) zählt Besuche mit Cloudflare Web Analytics: ein kleines Skript, von Cloudflare "
+               ("Besuchsstatistik der Website.", " Die Website (<code>ralenti.app</code> und die Web-Apps "
+                "<code>/web</code> und <code>/tv</code>) zählt Besuche mit Cloudflare Web Analytics: ein kleines Skript, von Cloudflare "
                 "eingefügt, ohne Cookies, das niemandem von Website zu Website folgt und keine IP-Adressen speichert. "
                 "Die Android-App hat keins."),
                ("Technische Protokolle.", " Unsere Hoster (GitHub, Cloudflare) speichern wie jeder Server technische "
@@ -195,7 +195,7 @@ T = {
                ("Vídeos.", " Los vídeos se reproducen con el reproductor de YouTube o en la app de YouTube. Durante la "
                 "reproducción se aplica la <a href=\"https://policies.google.com/privacy\">política de privacidad de "
                 "Google</a>."),
-               ("Medición de audiencia del sitio.", " El sitio (<code>ralenti.app</code> y la app web <code>/tv</code>) "
+               ("Medición de audiencia del sitio.", " El sitio (<code>ralenti.app</code> y las apps web <code>/web</code> y <code>/tv</code>) "
                 "cuenta las visitas con Cloudflare Web Analytics: un pequeño script, añadido por Cloudflare, sin "
                 "cookies, que no sigue a nadie de un sitio a otro y no guarda la dirección IP. La app de Android no lo "
                 "tiene."),
@@ -251,7 +251,7 @@ T = {
                ("Video.", " I video sono riprodotti con il player di YouTube o nell’app YouTube. Durante la "
                 "riproduzione si applica l’<a href=\"https://policies.google.com/privacy\">informativa sulla privacy "
                 "di Google</a>."),
-               ("Statistiche del sito.", " Il sito (<code>ralenti.app</code> e l’app web <code>/tv</code>) conta le "
+               ("Statistiche del sito.", " Il sito (<code>ralenti.app</code> e le app web <code>/web</code> e <code>/tv</code>) conta le "
                 "visite con Cloudflare Web Analytics: un piccolo script, aggiunto da Cloudflare, senza cookie, che non "
                 "segue nessuno da un sito all’altro e non conserva l’indirizzo IP. L’app Android non ne ha."),
                ("Log tecnici.", " I nostri fornitori di hosting (GitHub, Cloudflare) conservano, come ogni server, log "
@@ -304,7 +304,7 @@ T = {
                ("Vídeos.", " Os vídeos são reproduzidos com o leitor do YouTube ou na app do YouTube. Durante a "
                 "reprodução aplica-se a <a href=\"https://policies.google.com/privacy\">política de privacidade da "
                 "Google</a>."),
-               ("Medição de audiência do site.", " O site (<code>ralenti.app</code> e a app web <code>/tv</code>) conta "
+               ("Medição de audiência do site.", " O site (<code>ralenti.app</code> e as apps web <code>/web</code> e <code>/tv</code>) conta "
                 "as visitas com o Cloudflare Web Analytics: um pequeno script, acrescentado pela Cloudflare, sem "
                 "cookies, que não segue ninguém de um site para outro e não guarda o endereço IP. A app Android não o tem."),
                ("Registos técnicos.", " Os nossos alojamentos (GitHub, Cloudflare) guardam, como qualquer servidor, "
@@ -357,7 +357,7 @@ T = {
                 "coloca a sua conexão. Ele não lê seu endereço exato e só guarda esse país no seu aparelho."),
                ("Vídeos.", " Os vídeos tocam no player do YouTube ou no app do YouTube. Durante a reprodução vale a "
                 "<a href=\"https://policies.google.com/privacy\">política de privacidade do Google</a>."),
-               ("Medição de audiência do site.", " O site (<code>ralenti.app</code> e o app web <code>/tv</code>) conta "
+               ("Medição de audiência do site.", " O site (<code>ralenti.app</code> e os apps web <code>/web</code> e <code>/tv</code>) conta "
                 "as visitas com o Cloudflare Web Analytics: um pequeno script, adicionado pela Cloudflare, sem cookies, "
                 "que não segue ninguém de um site para outro e não guarda o endereço IP. O app Android não tem."),
                ("Registros técnicos.", " Nossas hospedagens (GitHub, Cloudflare) guardam, como qualquer servidor, "
@@ -410,7 +410,7 @@ T = {
                 "YouTube je verbinding plaatst. Het leest niet je precieze adres en bewaart dat land alleen op je apparaat."),
                ("Video’s.", " De video’s spelen in de speler van YouTube of in de YouTube-app. Tijdens het afspelen geldt "
                 "het <a href=\"https://policies.google.com/privacy\">privacybeleid van Google</a>."),
-               ("Bezoekersstatistiek van de site.", " De site (<code>ralenti.app</code> en de web-app <code>/tv</code>) "
+               ("Bezoekersstatistiek van de site.", " De site (<code>ralenti.app</code> en de web-apps <code>/web</code> en <code>/tv</code>) "
                 "telt bezoeken met Cloudflare Web Analytics: een klein script, toegevoegd door Cloudflare, zonder "
                 "cookies, dat niemand van site naar site volgt en geen IP-adressen bewaart. De Android-app heeft het niet."),
                ("Technische logs.", " Onze hosts (GitHub, Cloudflare) bewaren, zoals elke server, technische "
@@ -463,7 +463,7 @@ T = {
                 "yerleştirdiği ülkeyi okur. Tam adresini okumaz ve bu ülkeyi yalnızca cihazında tutar."),
                ("Videolar.", " Videolar YouTube oynatıcısıyla ya da YouTube uygulamasında oynatılır. Oynatma sırasında "
                 "<a href=\"https://policies.google.com/privacy\">Google’ın gizlilik politikası</a> geçerlidir."),
-               ("Site ziyaret ölçümü.", " Site (<code>ralenti.app</code> ve web uygulaması <code>/tv</code>) ziyaretleri "
+               ("Site ziyaret ölçümü.", " Site (<code>ralenti.app</code> ve web uygulamaları <code>/web</code> ve <code>/tv</code>) ziyaretleri "
                 "Cloudflare Web Analytics ile sayar: Cloudflare’in eklediği, çerezsiz, kimseyi siteden siteye izlemeyen "
                 "ve IP adresini saklamayan küçük bir betik. Android uygulamasında yoktur."),
                ("Teknik kayıtlar.", " Barındırıcılarımız (GitHub, Cloudflare) her sunucu gibi güvenlik için teknik "
@@ -519,7 +519,7 @@ T = {
                ("Βίντεο.", " Τα βίντεο παίζουν στο πρόγραμμα αναπαραγωγής του YouTube ή στην εφαρμογή YouTube. Κατά την "
                 "αναπαραγωγή ισχύει η <a href=\"https://policies.google.com/privacy\">πολιτική απορρήτου της "
                 "Google</a>."),
-               ("Μέτρηση επισκεψιμότητας.", " Ο ιστότοπος (<code>ralenti.app</code> και η web εφαρμογή <code>/tv</code>) "
+               ("Μέτρηση επισκεψιμότητας.", " Ο ιστότοπος (<code>ralenti.app</code> και οι web εφαρμογές <code>/web</code> και <code>/tv</code>) "
                 "μετρά τις επισκέψεις με το Cloudflare Web Analytics: ένα μικρό script, που προσθέτει η Cloudflare, "
                 "χωρίς cookies, που δεν ακολουθεί κανέναν από ιστότοπο σε ιστότοπο και δεν κρατά τη διεύθυνση IP. Η "
                 "εφαρμογή Android δεν το έχει."),
@@ -572,7 +572,7 @@ T = {
                 "اتصالك. لا يقرأ عنوانك الدقيق ولا يحفظ هذا البلد في أي مكان سوى جهازك."),
                ("الفيديوهات.", " تعمل الفيديوهات في مشغّل YouTube، أو في تطبيق YouTube. أثناء تشغيلها، تنطبق "
                 "<a href=\"https://policies.google.com/privacy\">سياسة خصوصية Google</a>."),
-               ("إحصاءات الموقع.", " يحصي الموقع (<code>ralenti.app</code> وتطبيق الويب <code>/tv</code>) "
+               ("إحصاءات الموقع.", " يحصي الموقع (<code>ralenti.app</code> وتطبيقا الويب <code>/web</code> و<code>/tv</code>) "
                 "الزيارات باستخدام Cloudflare Web Analytics: سكربت صغير تضيفه Cloudflare، بلا ملفات تعريف ارتباط، "
                 "لا يتتبّع أحدًا من موقع إلى آخر ولا يحتفظ بعناوين IP. تطبيق Android لا يحتوي على شيء من ذلك."),
                ("السجلات التقنية.", " تحتفظ جهات الاستضافة لدينا (GitHub، Cloudflare)، مثل أي خادم، بسجلات وصول "
@@ -623,7 +623,7 @@ T = {
                 "詳しい住所は読み取らず、その国もあなたの端末にしか保存しません。"),
                ("動画。", "動画はYouTubeのプレーヤーまたはYouTubeアプリで再生されます。再生中は"
                 "<a href=\"https://policies.google.com/privacy\">Googleのプライバシーポリシー</a>が適用されます。"),
-               ("サイトのアクセス解析。", "サイト（<code>ralenti.app</code>とウェブアプリ<code>/tv</code>）は、Cloudflare "
+               ("サイトのアクセス解析。", "サイト（<code>ralenti.app</code>とウェブアプリ<code>/web</code>・<code>/tv</code>）は、Cloudflare "
                 "Web Analyticsで訪問数を数えています。Cloudflareが追加する小さなスクリプトで、Cookieを使わず、"
                 "サイトをまたいで人を追跡せず、IPアドレスも保存しません。Androidアプリにはありません。"),
                ("技術的なログ。", "ホスティング事業者（GitHub、Cloudflare）は、どのサーバーとも同じく、"
@@ -672,7 +672,7 @@ T = {
                 "ไม่อ่านที่อยู่ที่แน่นอน และเก็บประเทศนั้นไว้บนอุปกรณ์ของคุณเท่านั้น"),
                ("วิดีโอ", " วิดีโอเล่นด้วยเครื่องเล่นของ YouTube หรือในแอป YouTube ระหว่างเล่นจะใช้"
                 "<a href=\"https://policies.google.com/privacy\">นโยบายความเป็นส่วนตัวของ Google</a>"),
-               ("การวัดผู้เข้าชมเว็บไซต์", " เว็บไซต์ (<code>ralenti.app</code> และเว็บแอป <code>/tv</code>) นับการเข้าชมด้วย "
+               ("การวัดผู้เข้าชมเว็บไซต์", " เว็บไซต์ (<code>ralenti.app</code> และเว็บแอป <code>/web</code> กับ <code>/tv</code>) นับการเข้าชมด้วย "
                 "Cloudflare Web Analytics: สคริปต์เล็ก ๆ ที่ Cloudflare เพิ่ม ไม่มีคุกกี้ ไม่ติดตามใครข้ามเว็บไซต์ "
                 "และไม่เก็บที่อยู่ IP แอป Android ไม่มีสคริปต์นี้"),
                ("บันทึกทางเทคนิค", " ผู้ให้บริการโฮสต์ของเรา (GitHub, Cloudflare) เก็บบันทึกการเข้าถึงทางเทคนิค "
@@ -722,7 +722,7 @@ T = {
                 "cho kết nối của bạn. Ứng dụng không đọc địa chỉ chính xác và chỉ lưu quốc gia đó trên thiết bị của bạn."),
                ("Video.", " Video được phát bằng trình phát của YouTube hoặc trong ứng dụng YouTube. Khi phát, "
                 "<a href=\"https://policies.google.com/privacy\">chính sách quyền riêng tư của Google</a> được áp dụng."),
-               ("Đo lượng truy cập trang web.", " Trang web (<code>ralenti.app</code> và ứng dụng web <code>/tv</code>) "
+               ("Đo lượng truy cập trang web.", " Trang web (<code>ralenti.app</code> và các ứng dụng web <code>/web</code> và <code>/tv</code>) "
                 "đếm lượt truy cập bằng Cloudflare Web Analytics: một đoạn script nhỏ do Cloudflare thêm vào, không dùng "
                 "cookie, không theo dõi ai từ trang này sang trang khác và không lưu địa chỉ IP. Ứng dụng Android không có."),
                ("Nhật ký kỹ thuật.", " Các nhà cung cấp lưu trữ (GitHub, Cloudflare) giữ nhật ký truy cập kỹ thuật "

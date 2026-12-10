@@ -257,10 +257,15 @@
   .tbl.offers tbody th { white-space: normal; }
   /* On a phone, the most open country goes under the competition's name. */
   .alt { display: none; }
+  @media (min-width: 40.01rem) { .tbl.rights table { table-layout: fixed; } }
+  .tbl.rights td:nth-child(4) { white-space: normal; }
   @media (max-width: 40rem) {
-    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3) { display: none; }
+    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3), .tbl.leagues th:nth-child(4), .tbl.leagues td:nth-child(4) { display: none; }
     .alt { display: block; color: var(--muted); font-size: .85rem; margin-top: .15rem; }
     .tbl.leagues tbody th { white-space: normal; color: #fff; }
+    /* The country list: the most blocked competition goes under the country. */
+    .tbl.countries th:nth-child(3), .tbl.countries td:nth-child(3) { display: none; }
+    .tbl.countries tbody th { white-space: normal; }
   }
   .chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
   .chips li { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: .2rem .7rem; color: #fff; margin: 0; font-size: .92rem; }
@@ -277,10 +282,10 @@
 <div class="figure"><p><b>Tóm lại: Ralenti không đòi hỏi gì, không biết bạn là ai và không lưu gì về bạn.</b></p></div>
 <ul>
 <li><b>Không tài khoản, không quảng cáo, không trình theo dõi quảng cáo.</b></li>
-<li><b>Cài đặt của bạn nằm trên thiết bị của bạn</b>: ngôn ngữ, giải đấu, độ dài ưa thích, Trong nước hay Quốc tế. Chúng được lưu trong bộ nhớ của ứng dụng (Android) hoặc trình duyệt (<code>localStorage</code>). Không gửi đi đâu cả, và «Đặt lại» sẽ xóa chúng.</li>
+<li><b>Cài đặt của bạn nằm trên thiết bị của bạn</b>: ngôn ngữ ứng dụng, ngôn ngữ video, giải đấu, Nước tôi hay Mọi nơi. Chúng được lưu trong bộ nhớ của ứng dụng (Android) hoặc trình duyệt (<code>localStorage</code>). Không gửi đi đâu cả, và «Đặt lại» sẽ xóa chúng.</li>
 <li><b>Quốc gia của kết nối.</b> Để biết video nào xem được ở chỗ bạn, Ralenti đọc quốc gia mà YouTube gán cho kết nối của bạn. Ứng dụng không đọc địa chỉ chính xác và chỉ lưu quốc gia đó trên thiết bị của bạn.</li>
 <li><b>Video.</b> Video được phát bằng trình phát của YouTube hoặc trong ứng dụng YouTube. Khi phát, <a href="https://policies.google.com/privacy">chính sách quyền riêng tư của Google</a> được áp dụng.</li>
-<li><b>Đo lượng truy cập trang web.</b> Trang web (<code>ralenti.app</code> và ứng dụng web <code>/tv</code>) đếm lượt truy cập bằng Cloudflare Web Analytics: một đoạn script nhỏ do Cloudflare thêm vào, không dùng cookie, không theo dõi ai từ trang này sang trang khác và không lưu địa chỉ IP. Ứng dụng Android không có.</li>
+<li><b>Đo lượng truy cập trang web.</b> Trang web (<code>ralenti.app</code> và các ứng dụng web <code>/web</code> và <code>/tv</code>) đếm lượt truy cập bằng Cloudflare Web Analytics: một đoạn script nhỏ do Cloudflare thêm vào, không dùng cookie, không theo dõi ai từ trang này sang trang khác và không lưu địa chỉ IP. Ứng dụng Android không có.</li>
 <li><b>Nhật ký kỹ thuật.</b> Các nhà cung cấp lưu trữ (GitHub, Cloudflare) giữ nhật ký truy cập kỹ thuật (địa chỉ IP, thời gian) để bảo mật, như mọi máy chủ. Chúng tôi không tạo hồ sơ nào từ đó.</li>
 <li><b>Liên kết tới dịch vụ VPN.</b> Nếu một liên kết trở thành liên kết tiếp thị, nhà cung cấp có thể biết bạn đến từ Ralenti khi bạn nhấn. Chúng tôi không bao giờ nhận danh tính của bạn.</li>
 <li><b>Quyền của bạn (GDPR).</b> Vì chúng tôi không lưu dữ liệu về bạn, không có gì để xem hay xóa. Mọi câu hỏi: <a href="mailto:contact@ralenti.app">contact@ralenti.app</a>. Bạn cũng có thể liên hệ cơ quan bảo vệ dữ liệu của Pháp, <a href="https://www.cnil.fr">CNIL</a>.</li>

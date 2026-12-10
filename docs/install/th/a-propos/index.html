@@ -257,10 +257,15 @@
   .tbl.offers tbody th { white-space: normal; }
   /* On a phone, the most open country goes under the competition's name. */
   .alt { display: none; }
+  @media (min-width: 40.01rem) { .tbl.rights table { table-layout: fixed; } }
+  .tbl.rights td:nth-child(4) { white-space: normal; }
   @media (max-width: 40rem) {
-    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3) { display: none; }
+    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3), .tbl.leagues th:nth-child(4), .tbl.leagues td:nth-child(4) { display: none; }
     .alt { display: block; color: var(--muted); font-size: .85rem; margin-top: .15rem; }
     .tbl.leagues tbody th { white-space: normal; color: #fff; }
+    /* The country list: the most blocked competition goes under the country. */
+    .tbl.countries th:nth-child(3), .tbl.countries td:nth-child(3) { display: none; }
+    .tbl.countries tbody th { white-space: normal; }
   }
   .chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
   .chips li { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: .2rem .7rem; color: #fff; margin: 0; font-size: .92rem; }
@@ -275,11 +280,11 @@
 <main class="wrap doc">
 <h1>เกี่ยวกับ Ralenti</h1>
 <h2>Ralenti คืออะไร</h2>
-<p>แอปฟรี ไม่มีโฆษณา ไม่ต้องมีบัญชี ที่รวม<b>ไฮไลต์ทางการ</b>ของฟุตบอล บาสเกตบอล และรักบี้ที่เผยแพร่บน YouTube จัดเรียงตามแมตช์และนัด แล้วเปิดเวอร์ชันที่เหมาะกับคุณ: เป็นภาษาของคุณ ความยาวที่คุณชอบ และดูได้ในประเทศของคุณ</p>
+<p>แอปฟรี ไม่มีโฆษณา ไม่ต้องมีบัญชี ที่รวม<b>ไฮไลต์ทางการ</b>ของฟุตบอล บาสเกตบอล และรักบี้ที่เผยแพร่บน YouTube จัดเรียงตามแมตช์และนัด แล้วเปิดเวอร์ชันที่เหมาะกับคุณ: เป็นภาษาของคุณ และดูได้ในประเทศของคุณ</p>
 <h2>แหล่งทางการเท่านั้น</h2>
 <p>Ralenti แสดงเฉพาะวิดีโอที่ลีก สโมสร และช่องที่ถือลิขสิทธิ์เผยแพร่ ไม่มีคลิปก๊อปปี้ ไม่มีลิงก์เถื่อน ถ้าไฮไลต์สงวนไว้ให้ประเทศอื่น Ralenti จะบอก แทนที่จะหลบเลี่ยง</p>
 <h2>ใช้ได้ที่ไหน</h2>
-<ul><li>บน Android TV, Google TV และ Fire TV</li><li>บนมือถือ Android</li><li>ในเบราว์เซอร์ของทีวี Samsung หรือ LG, iPhone หรือคอมพิวเตอร์: <a href="../../tv/">ralenti.app/tv</a></li><li>รองรับ 9 ภาษา</li></ul>
+<ul><li>บน Android TV, Google TV และ Fire TV</li><li>บนมือถือ Android</li><li>ในเบราว์เซอร์ของทีวี Samsung หรือ LG, iPhone หรือคอมพิวเตอร์: <a href="../../tv/">ralenti.app/tv</a></li><li>รองรับ 13 ภาษา</li></ul>
 <h2>ใครเป็นคนทำ</h2>
 <p>Ralenti ทำโดย Antoine คนที่หลงใหลกีฬา สำหรับคนที่ไม่มีเวลาดูแมตช์เต็ม ๆ และอยากหาไฮไลต์ของรายการแข่งขันและทีมที่ชอบได้อย่างรวดเร็ว</p>
 <h2>Ralenti จะอยู่ได้อย่างไร</h2>

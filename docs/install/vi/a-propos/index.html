@@ -257,10 +257,15 @@
   .tbl.offers tbody th { white-space: normal; }
   /* On a phone, the most open country goes under the competition's name. */
   .alt { display: none; }
+  @media (min-width: 40.01rem) { .tbl.rights table { table-layout: fixed; } }
+  .tbl.rights td:nth-child(4) { white-space: normal; }
   @media (max-width: 40rem) {
-    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3) { display: none; }
+    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3), .tbl.leagues th:nth-child(4), .tbl.leagues td:nth-child(4) { display: none; }
     .alt { display: block; color: var(--muted); font-size: .85rem; margin-top: .15rem; }
     .tbl.leagues tbody th { white-space: normal; color: #fff; }
+    /* The country list: the most blocked competition goes under the country. */
+    .tbl.countries th:nth-child(3), .tbl.countries td:nth-child(3) { display: none; }
+    .tbl.countries tbody th { white-space: normal; }
   }
   .chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
   .chips li { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: .2rem .7rem; color: #fff; margin: 0; font-size: .92rem; }
@@ -275,11 +280,11 @@
 <main class="wrap doc">
 <h1>Giới thiệu Ralenti</h1>
 <h2>Ralenti là gì?</h2>
-<p>Một ứng dụng miễn phí, không quảng cáo, không cần tài khoản, tập hợp <b>video tóm tắt chính thức</b> bóng đá, bóng rổ và bóng bầu dục đăng trên YouTube. Ứng dụng sắp xếp theo trận và theo vòng đấu, và mở phiên bản hợp với bạn: bằng ngôn ngữ của bạn, độ dài bạn thích, xem được ở quốc gia của bạn.</p>
+<p>Một ứng dụng miễn phí, không quảng cáo, không cần tài khoản, tập hợp <b>video tóm tắt chính thức</b> bóng đá, bóng rổ và bóng bầu dục đăng trên YouTube. Ứng dụng sắp xếp theo trận và theo vòng đấu, và mở phiên bản hợp với bạn: bằng ngôn ngữ của bạn, xem được ở quốc gia của bạn.</p>
 <h2>Chỉ nguồn chính thức</h2>
 <p>Ralenti chỉ hiện video do các giải đấu, câu lạc bộ và kênh có bản quyền đăng. Không bao giờ có bản sao, không bao giờ có liên kết lậu. Khi một video tóm tắt chỉ dành cho nước khác, Ralenti nói rõ thay vì tìm cách vượt qua.</p>
 <h2>Dùng ở đâu</h2>
-<ul><li>Trên Android TV, Google TV và Fire TV.</li><li>Trên điện thoại Android.</li><li>Trong trình duyệt của TV Samsung hoặc LG, iPhone hoặc máy tính: <a href="../../tv/">ralenti.app/tv</a>.</li><li>Bằng 9 ngôn ngữ.</li></ul>
+<ul><li>Trên Android TV, Google TV và Fire TV.</li><li>Trên điện thoại Android.</li><li>Trong trình duyệt của TV Samsung hoặc LG, iPhone hoặc máy tính: <a href="../../tv/">ralenti.app/tv</a>.</li><li>Bằng 13 ngôn ngữ.</li></ul>
 <h2>Ai làm ra</h2>
 <p>Ralenti do Antoine làm, một người mê thể thao, dành cho những ai không có thời gian xem trọn một trận và muốn tìm nhanh video tóm tắt của các giải đấu và đội bóng yêu thích.</p>
 <h2>Ralenti sẽ duy trì thế nào</h2>
