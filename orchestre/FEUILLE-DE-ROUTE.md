@@ -14,6 +14,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## En attente de l'utilisateur
 | Sujet | Ce qu'il faut | Depuis | Détail |
 |---|---|---|---|
+| Routes Cloudflare m/* et m-test/* (liens de partage ralenti.app/m/<id>) | les créer dans Cloudflare : le Worker est déployé, il ne répond qu'une fois les routes posées | 10 déc. | — |
 | Être recommandé par les assistants : plans du site | déclarer les 3 plans (sitemap.xml, sitemap-matches.xml, sitemap-vpn.xml) dans Google Search Console (site déjà à toi) et dans Bing Webmaster Tools (import en cours) | 10 déc. | `perimetre/propositions/2026-12-10-visibilite-ia.md` |
 | Être recommandé par les assistants : la suite | accord, étape par étape : IndexNow + données structurées des pages de match (android) ; WebApplication + llms.txt (web) ; pages par compétition ; mentions ailleurs (utilisateur, textes par périmètre) | 10 déc. | idem |
 | Étude juridique (forme de l'entreprise, domiciliation) | la faire maintenant, ou après la réponse de Proton | 10 déc. | — |
@@ -25,8 +26,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## En cours
 | Sujet | Qui | État |
 |---|---|---|
-| Fusion de web (15e41b5, eec013f : séparation /web/ et /tv/) lors d'une version publique intermédiaire, accord de l'utilisateur le 10 déc. | android | demandée le 10 déc. |
-| Correctif « journée en cours » (909ab67 : plus « en cours » 3 h après le dernier coup d'envoi), accord de l'utilisateur le 10 déc. | android | publication demandée le 10 déc. |
+| Séparation /web/ et /tv/ (web jusqu'à eec013f), accord de l'utilisateur le 10 déc. | android | en test dans 0.15.0-test.1 (/web-test/, /tv-test/) ; le reste de web attend la 0.15.0 publique |
 | Séparation des applis web (décidée par l'utilisateur, constat ux) : /web/ pour téléphones et navigateurs, /tv/ devient l'appli TV calquée sur Android TV ; liens de partage neutres ralenti.app/m/<id> par le Worker ; anciens liens /tv/m/ cassés, accepté | web (les applis), android (le Worker), ux relit | web : accueil TV (15e41b5, validé par ux) et construction en deux applis avec renvois et liens du site vers /web/ (eec013f) faits ; suite : réglages TV, versions et lecture TV, écran Meilleures chaînes ; android : Worker /m/<id> prêt, déployé quand /web-test/ existera |
 | Appli Samsung hors store (paquet 0.13.0 et guide sur ralenti.app/samsung/) : premier essai sur une vraie TV ; à vérifier : ouverture de l'appli YouTube, TizenBrew Installer sur les TV 2025-26, nouvelle signature d'un .wgt déjà signé ; paquet à reconstruire pour l'écran hors connexion en japonais | web | attend l'essai d'un ami de l'utilisateur ; testé seulement sur l'émulateur Tizen 10 |
 | Japonais dans l'appli (ja) | android, web | le site est en japonais ; Android : commencé le 10 déc., avec la police Noto Sans JP, dans la version de test 0.15.0-test.1 ; web : tout est prêt (textes web, police, dates), attend values-ja sur main, puis reconstruit /tv-test/ |
@@ -56,6 +56,8 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## Fait récemment
 | Date | Quoi |
 |---|---|
+| 10 déc. | Version de test 0.15.0-test.1 : marque YouTube sur les cartes, /web-test/ et /tv-test/ séparés (web eec013f), Worker de partage m/ déployé |
+| 10 déc. | Correctif « journée en cours » en ligne (9ad8cf2, publié avec 1df1532, cache purgé) : /match/ucl/ montre la J7 à venir |
 | 10 déc. | Colonne « Diffuseur en {pays} » vérifiée en ligne par périmètre (/vpn/pays/fr/, /en/vpn/pays/gb/, /vpn/pays/ch/) |
 | 10 déc. | En ligne (a630a1a, cache purgé) : diffuseurs corrigés sur /vpn/pays/ (Ligue Europa en France : CANAL+, puis beIN le 1er janvier) et liste des pays sur téléphone |
 | 10 déc. | Relecture ux en ligne de 62ba903 : haut des pages de compétition bon, deux défauts et des noms de diffuseurs à vérifier |
