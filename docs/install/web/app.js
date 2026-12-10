@@ -671,16 +671,31 @@
       if (!teamShown(m)) return;
       m.videos.forEach(function (v) { if (visibleHere(v)) fmtHas[v.fmt] = true; });
     });
-    root.appendChild(el("div", { class: "filters" },
-      el("div", { class: "chips" },
+    // With the rows (wide screens), the competitions that played in the last 7 days first, the resting ones last.
+    var chipLeagues = leagues;
+    if (WIDE.matches) {
+      var since = Date.now() / 1000 - 7 * 86400, played = {};
+      feed.matches.forEach(function (m) { if (m.date >= since) played[m.league] = true; });
+      chipLeagues = leagues.filter(function (l) { return played[l.key]; }).concat(leagues.filter(function (l) { return !played[l.key]; }));
+    }
+    var chipTrack = el("div", { class: "chips" },
         button({ class: "chip" + (homeFilter.league ? "" : " on"), "data-key": "lg-all", onclick: function () { setFilter("league", null); } }, t("tab_all")),
-        leagues.map(function (l) {
+        chipLeagues.map(function (l) {
           return button({ class: "chip" + (homeFilter.league === l.key ? " on" : ""), "data-key": "lg-" + l.key,
             onclick: function () { setFilter("league", homeFilter.league === l.key ? null : l.key); } },
             el("span", { class: "em" }, sportEmoji(l.sport)), l.name);
-        })),
+        }));
+    root.appendChild(el("div", { class: "filters" }, scrollRow(chipTrack, "chips-row"),
       el("div", { class: "chips" }, teamsChip(homeFilter.league))));
 
+    // Tablet and computer: the rows of the TV home (track A); phones and a competition's page: by day.
+    if (!homeFilter.league && WIDE.matches) {
+      webRows(root);
+      root.appendChild(el("div", { class: "more-leagues" },
+        button({ class: "link", "data-key": "more-leagues", onclick: function () { focusOnShow = "preset-" + prefs.preset; tvTab = "leagues"; go("#/settings"); } }, t("more_leagues"))));
+      root.appendChild(footer());
+      return root;
+    }
     var days = [], byDay = {}, hiddenBy = {}, hiddenAll = 0;
     feed.matches.slice().sort(function (a, b) { return b.date - a.date; }).forEach(function (m) {
       if (homeFilter.league ? m.league !== homeFilter.league : prefs.leagues.indexOf(m.league) < 0) return;
@@ -748,6 +763,61 @@
   }
 
 
+  /** From 520 px wide: the home in rows, as on TVs. */
+  var WIDE = window.matchMedia ? window.matchMedia("(min-width: 520px)") : { matches: false };
+  if (!TV && WIDE.addEventListener) WIDE.addEventListener("change", function () { if (view.name === "home") render(); });
+  /** A track that scrolls sideways (trackpad, finger), with ‹ › discs on hover, hidden at either end. */
+  function scrollRow(track, cls) {
+    var arrow = function (dir) {
+      return button({ class: "hrow-arrow " + (dir < 0 ? "prev" : "next"), "aria-label": dir < 0 ? "‹" : "›", tabindex: "-1",
+        onclick: function () { track.scrollBy({ left: dir * track.clientWidth * 0.8, behavior: "smooth" }); } }, dir < 0 ? "‹" : "›");
+    };
+    var row = el("div", { class: "hrow" + (cls ? " " + cls : "") }, arrow(-1), track, arrow(1));
+    var ends = function () {
+      row.classList.toggle("at-start", track.scrollLeft <= 2);
+      row.classList.toggle("at-end", track.scrollLeft + track.clientWidth >= track.scrollWidth - 2);
+    };
+    track.addEventListener("scroll", ends, { passive: true });
+    requestAnimationFrame(ends);
+    return row;
+  }
+  function webRows(root) {
+    var data = tvShelves(true);
+    data.shelves.forEach(function (s) {
+      var pick = function () { homeFilter.league = s.league.key; homeFilter.more = 0;
+        try { sessionStorage.setItem(STORE + ".filter", JSON.stringify(homeFilter)); } catch (e) { /* ignore */ } render(); scrollTo(0, 0); };
+      var head = el("h2", { class: "row-h" }, s.league && !s.tiles
+        ? button({ class: "link row-title", "data-key": "row-" + s.key, onclick: pick }, s.title, " ›") : s.title);
+      var items = s.tiles
+        ? s.tiles.map(function (x) { return webLeagueTile(x[0], x[1]); })
+        : s.items.map(function (p) { return card(p[0], p[1], s.showLeague); });
+      if (!items.length) {
+        root.appendChild(head);
+        root.appendChild(s.hidden
+          ? el("div", { class: "vpn-note hidden-here" }, el("span", null, tn("hidden_here", s.hidden)),
+            button({ class: "btn ghost", "data-key": "intl-" + s.key, onclick: function () { setLocal(false); } }, t("hidden_here_action")))
+          : el("p", { class: "muted" }, t("no_highlights", s.title)));
+        return;
+      }
+      var row = scrollRow(el("div", { class: "hrow-track" + (s.tiles ? " tiles" : "") }, items));
+      root.appendChild(el("section", { class: "home-row", "data-shelf": s.key }, head, row));
+    });
+    if (data.resting) root.appendChild(el("p", { class: "muted resting" }, t("home_rest_web")));
+  }
+  /** « Tes autres compétitions » in the browser: a tile per competition, opening its page. */
+  function webLeagueTile(lg, games) {
+    games = games.slice().sort(function (a, b) { return b.date - a.date; });
+    var last = games[0];
+    return button({ class: "card comp-tile", "data-key": "lt-" + lg.key, onclick: function () {
+        homeFilter.league = lg.key; homeFilter.more = 0;
+        try { sessionStorage.setItem(STORE + ".filter", JSON.stringify(homeFilter)); } catch (e) { /* ignore */ }
+        render(); scrollTo(0, 0);
+      } },
+      el("div", { class: "txt" }, el("div", { class: "teams" }, el("span", { class: "code", style: "background:" + safeColor(lg.color) }, leagueCode(lg.key, lg.name)), el("span", { class: "nm" }, lg.name)),
+        el("div", { class: "meta" }, gameDay(last)),
+        el("div", { class: "meta" }, [roundLabel(last), tn("games", games.length)].filter(Boolean).join(" · "))));
+  }
+
   // ---------- The TV home (ralenti.app/tv): Android TV's Home.kt, screen for screen ----------
   // A rail of leagues on the left, the focused game large at the top over its picture, then a row
   // per league that scrolls sideways (Derniers matchs first). Sizes in Android's dp: --dp is 1/960
@@ -802,9 +872,10 @@
   }
   function maxres(id) { return "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg"; }
 
-  function tvShelves() {
+  var TV_ROWS_MAX = 8;
+  function tvShelves(home) {
     tvState.fmt = null;  // no length filter any more
-    var leagues = followed(), lk = tvState.league, fmt = null;
+    var leagues = followed(), lk = home ? null : tvState.league, fmt = null;
     var inScope = feed.matches.slice().sort(function (a, b) { return b.date - a.date; }).filter(function (m) {
       return (lk ? m.league === lk : prefs.leagues.indexOf(m.league) >= 0) && teamShown(m);
     });
@@ -820,10 +891,20 @@
     var shelves = [];
     if (!lk) {
       if (leagues.length > 1 && picked.length) shelves.push({ key: "latest", title: t("latest"), items: picked.slice(0, 15), latest: true, showLeague: true });
-      leagues.forEach(function (lg) {
+      // A row per competition that played in the last 7 days (the game's date), in the rail's order; the others keep
+      // their place in the rail only. At most 8 rows: past that, the last row has a tile per remaining competition.
+      var since = Date.now() / 1000 - 7 * 86400, recent = {};
+      inScope.forEach(function (m) { if (m.date >= since) (recent[m.league] = recent[m.league] || []).push(m); });
+      var active = leagues.filter(function (lg) { return recent[lg.key]; });
+      var room = TV_ROWS_MAX - shelves.length, rest = [];
+      if (active.length > room) { rest = active.slice(room - 1); active = active.slice(0, room - 1); }
+      active.forEach(function (lg) {
         shelves.push({ key: lg.key, title: lg.name, league: lg, hidden: hidden[lg.key] || 0,
           items: byTier(latestRound(picked.filter(function (p) { return p[0].league === lg.key; }))) });
       });
+      if (rest.length) shelves.push({ key: "others", title: t("home_more_t"), items: [],
+        tiles: rest.map(function (lg) { return [lg, recent[lg.key]]; }) });
+      if (!active.length && !rest.length) shelves.resting = true;
     } else {
       var groups = [], byKey = {};
       picked.forEach(function (p) {
@@ -833,7 +914,7 @@
       });
       groups.forEach(function (k) { shelves.push({ key: k, title: k, league: leaguesByKey[lk], items: byTier(byKey[k]), inLeague: true }); });
     }
-    return { shelves: shelves, counts: counts };
+    return { shelves: shelves, counts: counts, resting: !!shelves.resting };
   }
 
   function tvHomeView() {
@@ -893,6 +974,11 @@
 
     var rows = el("div", { class: "tvh-rows" });
     shelves.forEach(function (s) {
+      if (s.tiles) {
+        rows.appendChild(el("section", { class: "tvh-shelf", "data-shelf": s.key }, el("h2", null, el("b", { style: "background:var(--muted)" }), s.title),
+          el("div", { class: "tvh-row" }, s.tiles.map(function (x) { return tvLeagueTile(x[0], x[1]); }))));
+        return;
+      }
       if (!s.items.length && tvState.league) return;
       var color = s.latest ? "var(--accent)" : vivid(s.league && s.league.color);
       var box = el("section", { class: "tvh-shelf", "data-shelf": s.key },
@@ -905,6 +991,7 @@
       else box.appendChild(el("div", { class: "tvh-row" }, s.items.map(function (p) { return tvCard(p[0], p[1], s.showLeague); })));
       rows.appendChild(box);
     });
+    if (data.resting) rows.appendChild(el("div", { class: "tvh-note" }, t("home_rest")));
     if (!tvState.league) rows.appendChild(el("div", { class: "tvh-more" },
       button({ class: "link", "data-key": "more-leagues", onclick: function () { focusOnShow = "preset-" + prefs.preset; tvTab = "leagues"; go("#/settings"); } }, t("more_leagues"))));
 
@@ -941,6 +1028,21 @@
     return root;
   }
 
+  /** « Tes autres compétitions »: the code on its colour, the name, the last game's date, then the round and games in 7 days;
+   *  OK opens the competition, as its rail item does. */
+  /** The day of a game, short and without its time: « MAR 8/12 ». */
+  function gameDay(m) { return kickLabel({ date: m.kickoff || m.date }); }
+  function tvLeagueTile(lg, games) {
+    games = games.slice().sort(function (a, b) { return b.date - a.date; });
+    var last = games[0], round = roundLabel(last);
+    return button({ class: "tvc tvl", "data-key": "lt-" + lg.key, onclick: function () {
+        tvState.league = lg.key; tvState.hero = null; tvSave(); render();
+        var c = app.querySelector(".tvc"); if (c) c.focus();
+      } },
+      el("div", { class: "t1" }, el("span", { class: "code", style: "background:" + safeColor(lg.color) }, leagueCode(lg.key, lg.name)), el("span", { class: "nm" }, lg.name)),
+      el("div", { class: "t2" }, gameDay(last)),
+      el("div", { class: "t2" }, [round, tn("games", games.length)].filter(Boolean).join(" · ")));
+  }
   /** A card as on Android TV: the picture with its length (and the league on Derniers matchs), then the teams and one line. */
   function tvCard(m, v, showLeague) {
     var lg = leaguesByKey[m.league] || { name: m.league, color: "#888" };
@@ -1600,7 +1702,7 @@
   }
   /** A flag for a language: the channel's own country when it speaks it, else the usual one. */
   function langCountry(lang, srcCountry) {
-    var usual = { en: "GB", fr: "FR", es: "ES", de: "DE", it: "IT", pt: "PT", nl: "NL", tr: "TR", ar: "SA", th: "TH", vi: "VN", el: "GR" };
+    var usual = { en: "GB", fr: "FR", es: "ES", de: "DE", it: "IT", pt: "PT", nl: "NL", tr: "TR", ar: "SA", th: "TH", vi: "VN", el: "GR", ja: "JP", ko: "KR" };
     var same = { en: ["GB", "US", "AU", "IE", "CA"], fr: ["FR", "BE", "CH", "CA"], es: ["ES", "MX", "AR", "LATAM"],
       de: ["DE", "AT", "CH"], pt: ["PT", "BR"], ar: ["SA", "AE", "QA"] };
     return (same[lang] || []).indexOf(srcCountry) >= 0 ? srcCountry : (usual[lang] || "INT");
@@ -1867,8 +1969,17 @@
         el("span", { class: "count" }, t("preset_count", plan.leagues.length, gamesPerWeek(plan.leagues))));
     }));
   }
+  /** The feed's commentary languages, and the app's own even with no video in it yet. */
+  var OWN_NAMES = { en: "English", fr: "Français", de: "Deutsch", es: "Español", it: "Italiano", pt: "Português", nl: "Nederlands",
+    tr: "Türkçe", el: "Ελληνικά", ja: "日本語", th: "ไทย", vi: "Tiếng Việt" };
+  function commentaryLanguages() {
+    var langs = {}, from = feed && feed.languages ? feed.languages : { en: "English" }, own = UI.slice(0, 2);
+    for (var k in from) langs[k] = from[k];
+    if (!langs[own] && OWN_NAMES[own]) langs[own] = OWN_NAMES[own];
+    return langs;
+  }
   function languageOptions(onChange) {
-    var langs = feed && feed.languages ? feed.languages : { en: "English" };
+    var langs = commentaryLanguages();
     return el("div", { class: "wrapchips" }, Object.keys(langs).map(function (code) {
       return button({ class: "chip" + (prefs.language === code ? " on" : ""), "data-key": "l-" + code,
         onclick: function () { prefs.language = code; save(); onChange(); } }, langs[code]);
@@ -1962,7 +2073,7 @@
     })), tvHeld ? el("p", { class: "tvs-moving" }, t("order_moving")) : null);
   }
   function tvLanguages() {
-    var langs = feed && feed.languages ? feed.languages : { en: "English" };
+    var langs = commentaryLanguages();
     return el("div", { class: "tvs-langs" }, Object.keys(langs).map(function (code) {
       var cc = langCountry(code);
       if (cc === "INT") cc = null;
@@ -2277,7 +2388,7 @@
   var onbFrom = null; // the step shown last: where the bar starts from and which way the step slides in
   function onbDone() { prefs.onboarded = true; save(); location.replace("#/"); }
   /** First run, as on Android TV (0.10.0): 0 local or international, 1 ready (watch, or customize first),
-   *  2-4 leagues, length, language. */
+   *  2-3 leagues and language, only if asked for. */
   function welcomeView() {
     var step = view.step || 0, from = onbFrom;
     onbFrom = step;
