@@ -260,6 +260,7 @@ footer a { color: var(--muted); }
 # The player stays a picture until asked for: no YouTube request, no cookie, before a click.
 ROUND_CSS = """
 .rd .r.me { background: #ffffff14; border-radius: 6px; }
+.cta + .rd { margin-top: 2.6rem; }
 .rd .more { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin: 1rem 0 0; }
 .rd .more a { color: var(--accent); font-weight: 600; text-decoration: none; } .rd .more a:hover { text-decoration: underline; }
 """
