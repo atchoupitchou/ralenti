@@ -259,7 +259,8 @@ def join(items: list[str]) -> str:
 
 
 def minutes(sec: int) -> str:
-    return f"{max(1, round(sec / 60))} min"
+    n = max(1, round(sec / 60))
+    return f"{n} min" if L == "fr" else T("min", n=n)
 
 
 def iso_duration(sec: int) -> str:
@@ -1601,13 +1602,14 @@ def index_page(leagues: list[dict]) -> str:
     if firsts:
         start = min(firsts)
         end = start + timedelta(days=4)
-        rows, span = [], []
+        rows, span, any_own = [], [], False
         for x in leagues:
             cs = [c for c in to_come[x["league"]] if when(c["date"]) < end]
             if not cs:
                 continue
             span += cs
             own = french(x["games"], to_come[x["league"]])
+            any_own = any_own or bool(own)
             what = ((f'Résumés en français : <em>{e(own["short"])}</em>' if own else "Pas de résumé visible en France")
                     if fr else T("own_short", w=e(own["short"])) if own else "")
             rows.append(f'<div>{badge(x["league"])}<span><b style="color:#fff">{e(league_names(x["league"])[0])}</b> · '
@@ -1618,7 +1620,8 @@ def index_page(leagues: list[dict]) -> str:
                     '<p>Quand arrivent les résumés visibles en France</p>' + "".join(rows) + "</section>")
         else:
             week = (f'<section class="wk"><h2>{T("weekend") if weekend else T("week")} · {date_span(span)}</h2>'
-                    f'<p>{T("week_sub")}</p>' + "".join(rows) + "</section>")
+                    # No league with times in the page's language this week: no promise, a plain line (UX).
+                    f'<p>{T("week_sub") if any_own else T("week_none")}</p>' + "".join(rows) + "</section>")
 
     def line(x: dict) -> str:
         lg = x["league"]
