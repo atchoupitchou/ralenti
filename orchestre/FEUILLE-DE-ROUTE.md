@@ -14,6 +14,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## En attente de l'utilisateur
 | Sujet | Ce qu'il faut | Depuis | Détail |
 |---|---|---|---|
+| Cookies : informer avant la première vidéo (pas de bandeau nécessaire, selon périmètre) | accord pour confier à web et android : une ligne « Les vidéos sont lues par YouTube, qui peut déposer ses propres cookies » affichée une fois avant la première vidéo (web et appli) et près du bouton lecture des pages /match/ ; les vignettes i.ytimg.com citées dans la politique ; garder youtube.com (Premium) | 10 déc. | réponse de périmètre du 10 déc. |
 | Liens /tv/m/ cassés d'ici la 0.16 | publier ou non le renvoi par la page 404 du site (cd188e0 sur web, sans aperçu WhatsApp), ou recréer les routes Cloudflare | 10 déc. | — |
 | Être recommandé par les assistants : la suite | accord, étape par étape : IndexNow + données structurées des pages de match (android) ; WebApplication + llms.txt (web) ; pages par compétition ; mentions ailleurs (utilisateur, textes par périmètre) | 10 déc. | idem |
 | Étude juridique (forme de l'entreprise, domiciliation) | la faire maintenant, ou après la réponse de Proton | 10 déc. | — |
@@ -25,7 +26,6 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## En cours
 | Sujet | Qui | État |
 |---|---|---|
-| Cookies : l'utilisateur est-il en règle (bandeau, mention), appli Android comprise ? | périmètre | demandé le 10 déc. |
 | Publier /web/ seul (web jusqu'à 78ba1ef, build --app web, /tv/ inchangé jusqu'à la 0.16), accord de l'utilisateur le 10 déc. | android | demandé le 10 déc. ; phrase du site sur les TV corrigée par web pour aujourd'hui (1953643, 13 langues), rétablie en 0.16 |
 | Version publique 0.15.0 (APK Android seul, /tv/ inchangé) | android | publiée (release GitHub, APK, 4581c64) ; reste : publication du site, purge, vérification de version.json |
 | Séparation /web/ et /tv/ (web jusqu'à eec013f), accord de l'utilisateur le 10 déc. | web, puis android | en test (/web-test/, /tv-test/) ; en public avec la 0.16, après les écrans TV restants de web (réglages, versions, lecture) ; les liens /tv/m/ restent cassés jusque-là |
@@ -58,6 +58,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## Fait récemment
 | Date | Quoi |
 |---|---|
+| 10 déc. | Cookies vérifiés par périmètre : pas de bandeau nécessaire ; rester sur youtube.com pour garder Premium |
 | 10 déc. | Bloquant ux réglé : tant que /web/ n'est pas public, le Worker envoie les navigateurs vers /tv/ |
 | 10 déc. | L'utilisateur ne recrée pas les routes /tv/m/* : les liens partagés depuis l'appli publique restent cassés jusqu'à la 0.15.0 publique (moins de 100 utilisateurs) |
 | 10 déc. | Relecture ux de 0.15.0-test.1 : un bloquant (liens /m/ sur téléphone vers /web/, en 404 tant que /web/ n'est pas public), envoyé à android ; avis : pas de /tv/ et /web/ séparés en public avant les écrans TV restants de web (réglages, versions, lecture) |
