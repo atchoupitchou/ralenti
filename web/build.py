@@ -59,6 +59,7 @@ opens_youtube switch_to_intl switch_to_local blocked_only tab_news latest all_le
 tab_leagues tab_highlights tab_vpn changes_apply leagues_h order_h order_moving fav_length_h fav_lang_h version
 match_versions official posted available_here player_fallback
 sources_h no_channel_in available_langs mostly first_to_post after_first games_of
+up_next up_next_in up_next_keys
 """.split()
 
 

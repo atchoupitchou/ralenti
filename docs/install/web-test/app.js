@@ -517,6 +517,13 @@
       confirmDialog("exit", t("web_exit_t"), null, t("web_exit_ok"), function () { toShell({ ralenti: "exit" }); });
       return true;
     }
+    if (view.name === "play" && tvChained) {
+      tvChained = false;
+      // Over the list it came from, when that list was opened in the app; else home in place of the player.
+      if (tvListFromApp) history.go(-2); else location.replace("#/");
+      return true;
+    }
+    tvChained = false;
     if (history.length > 1 && view.cameFromApp) history.back(); else go("#/");
     return true;
   }
@@ -537,6 +544,7 @@
   // focusOnShow: the button the next page opens on ("More competitions" → the chosen preset).
   var lastFocusKey = null, focusMemory = {}, focusOnShow = null;
   function showView(r) {
+    if (r.name === "game") tvListFromApp = !!r.cameFromApp;
     if ((view.name === "game" || view.name === "play") && r.name !== view.name) destroyPlayer();
     r.key = location.hash || "#/";
     view = r;
@@ -1024,6 +1032,7 @@
     return ytApi;
   }
   function destroyPlayer() {
+    clearTvp();
     if (player.yt && player.yt.destroy) try { player.yt.destroy(); } catch (e) { /* gone */ }
     if (SHELL) toShell({ ralenti: "playing", on: false });
     player = { view: null, yt: null, current: null, list: [], ready: false, wantFull: false };
@@ -1160,6 +1169,7 @@
     var stage = player.stageEl = el("div", { class: "stage tvp-stage", id: "stage" });
     root.appendChild(stage);
     startPlayer(stage, v);
+    tvPlayerChrome(stage, m, v);
     return root;
   }
 
@@ -1209,6 +1219,143 @@
       });
     });
     return root;
+  }
+
+  // ---------- TV player controls (PlayerScreen.kt): Ralenti's bar, seeking that speeds up, what's next ----------
+
+  var tvp = null, tvChained = false, tvListFromApp = false;  // chained: playing what came next, Back goes home (App.kt)  // { m, v, stage, ctl, bar, fill, time, icon, pos, dur, scrub, run, lastSeek, seekTimer, hideTimer, tick, started, ended, next, left }
+  /** Ralenti's own bar over the video, a cover until the first frame (no spoiling title card), and
+   *  at the end the next game of the league with a countdown. */
+  function tvPlayerChrome(stage, m, v) {
+    clearTvp();
+    var cover = el("div", { class: "tvp-cover" }, el("img", { src: "../assets/logo.svg", alt: "" }),
+      el("b", null, m.home + " – " + m.away), el("span", null, t("player_loading")));
+    var icon = el("span", { class: "pp" });
+    var fill = el("i"), bar = el("div", { class: "bar" }, fill), time = el("span", { class: "time" });
+    var src = source(v.src);
+    var ctl = el("div", { class: "tvp-ctl" },
+      el("div", { class: "row" }, icon, el("b", { class: "ti" }, m.home + " – " + m.away), el("span", { class: "src" }, src.short || src.name)),
+      bar, el("div", { class: "row" }, time, el("span", { class: "keys" }, t("web_player_keys"))));
+    stage.appendChild(cover); stage.appendChild(ctl);
+    tvp = { m: m, v: v, stage: stage, ctl: ctl, bar: bar, fill: fill, time: time, icon: icon, cover: cover,
+      pos: 0, dur: v.dur || 0, scrub: null, run: 0, lastSeek: 0, started: false, ended: false };
+    tvp.tick = setInterval(tvpUpdate, 500);
+    tvpShow();
+  }
+  function clearTvp() {
+    if (!tvp) return;
+    clearInterval(tvp.tick); clearInterval(tvp.count); clearTimeout(tvp.hideTimer); clearTimeout(tvp.seekTimer); clearTimeout(tvp.stall);
+    tvp = null;
+  }
+  function tvpPlaying() { var p = player.yt; return !!(p && p.getPlayerState && p.getPlayerState() === 1); }
+  function tvpUpdate() {
+    if (!tvp) return;
+    // Built before the page shows it: gone only once it was there.
+    if (!document.body.contains(tvp.stage)) { if (tvp.seen) clearTvp(); return; }
+    tvp.seen = true;
+    var p = player.yt;
+    if (p && p.getCurrentTime) {
+      tvp.pos = p.getCurrentTime() || 0;
+      var d = p.getDuration && p.getDuration(); if (d > 0) tvp.dur = d;
+      // The cover goes at the first frame, or when the browser waits for an OK to start.
+      if (!tvp.started && ((tvpPlaying() && tvp.pos > 0) || tvp.stage.classList.contains("needs-ok"))) { tvp.started = true; tvp.cover.remove(); }
+    }
+    var at = tvp.scrub != null ? tvp.scrub : tvp.pos;
+    tvp.fill.style.width = (tvp.dur > 0 ? Math.max(0, Math.min(1, at / tvp.dur)) * 100 : 0) + "%";
+    tvp.time.textContent = (duration(Math.floor(at)) || "0:00") + " / " + duration(Math.floor(tvp.dur));
+    tvp.ctl.classList.toggle("seeking", tvp.scrub != null);
+    tvp.icon.className = "pp" + (tvpPlaying() ? " on" : "");
+    if (!tvpPlaying()) tvp.ctl.classList.add("show");
+  }
+  /** Any key shows the bar; it hides 3 s later while playing. */
+  function tvpShow() {
+    if (!tvp) return;
+    tvp.ctl.classList.add("show");
+    clearTimeout(tvp.hideTimer);
+    tvp.hideTimer = setTimeout(function () { if (tvp && tvpPlaying() && tvp.scrub == null) tvp.ctl.classList.remove("show"); }, 3000);
+    tvpUpdate();
+  }
+  /** 10 s a press; 20 s from the 4th quick press; 30 s from the 7th or while held. The bar moves at
+   *  once; YouTube gets one seek when the presses stop (PlayerScreen.kt nudge). */
+  function tvpSeek(dir, held) {
+    if (!tvp) return;
+    var now = Date.now();
+    tvp.run = now - tvp.lastSeek < 700 ? tvp.run + 1 : 0;
+    tvp.lastSeek = now;
+    var step = held || tvp.run >= 6 ? 30 : tvp.run >= 3 ? 20 : 10;
+    var end = tvp.dur > 1 ? tvp.dur - 1 : 1e9;
+    tvp.scrub = Math.max(0, Math.min(end, (tvp.scrub != null ? tvp.scrub : tvp.pos) + dir * step));
+    tvpShow();
+    clearTimeout(tvp.seekTimer);
+    tvp.seekTimer = setTimeout(function () {
+      if (!tvp) return;
+      var target = tvp.scrub, p = player.yt;
+      if (p && p.seekTo) p.seekTo(target, true);
+      tvp.pos = target;
+      tvp.seekTimer = setTimeout(function () { if (tvp && tvp.scrub === target) { tvp.scrub = null; tvpShow(); } }, 1500);
+    }, 450);
+  }
+  /** The previous game of the same league, in a version the player can show; same channel and length
+   *  when that game has it (App.kt nextAfter). */
+  function nextAfter(m, v) {
+    var later = feed.matches.filter(function (x) { return x.league === m.league; });
+    later = later.slice(later.indexOf(m) + 1);
+    for (var i = 0; i < later.length; i++) {
+      var ok = ranked(later[i], v.fmt).filter(function (x) { return availableIn(x, prefs.country) !== false && triable(x) && visibleHere(x); });
+      var pick = ok.filter(function (x) { return x.src === v.src && x.fmt === v.fmt; })[0] || ok[0];
+      if (pick) return [later[i], pick];
+    }
+    return null;
+  }
+  /** The end: what's next, covering YouTube's end screen, then it plays after 6 s; else back to the list. */
+  function tvpEnded() {
+    if (!tvp || tvp.ended) return;
+    var n = nextAfter(tvp.m, tvp.v);
+    if (!n) { back(); return; }
+    tvp.ended = true; tvp.next = n; tvp.left = 6;
+    var src = source(n[1].src);
+    var fill = el("i"), left = el("span", { class: "in" }, t("up_next_in", tvp.left));
+    var card = el("div", { class: "tvp-next" }, el("span", { class: "k" }, t("up_next")),
+      el("b", null, n[0].home + " – " + n[0].away),
+      el("span", { class: "m" }, [src.short || src.name, n[1].dur ? duration(n[1].dur) : null].filter(Boolean).join(" · ")),
+      el("div", { class: "bar" }, fill), left, el("span", { class: "m" }, t("up_next_keys")));
+    tvp.stage.appendChild(card);
+    tvp.endedAt = Date.now();
+    tvp.count = setInterval(function () {
+      if (!tvp) return;
+      tvp.left--;
+      fill.style.width = (6 - tvp.left) / 6 * 100 + "%";
+      left.textContent = t("up_next_in", Math.max(0, tvp.left));
+      if (tvp.left <= 0) tvpGoNext();
+    }, 1000);
+  }
+  function tvpGoNext() {
+    if (!tvp || !tvp.next) return;
+    var n = tvp.next;
+    clearTvp();
+    tvChained = true;
+    // In place of this one: Back from the next game returns to the list it came from.
+    location.replace("#/m/" + encodeURIComponent(n[0].id) + "/p/" + encodeURIComponent(n[1].id));
+  }
+  /** The remote on the full-screen player. True when the key was used. */
+  function tvpKey(e, code, k) {
+    if (!tvp) return false;
+    var ok = code === 13 || k === "Enter" || code === 415 || code === 10252 || k === "MediaPlayPause" || k === " ";
+    if (tvp.ended) {
+      if (ok) { if (Date.now() - tvp.endedAt > 400) tvpGoNext(); e.preventDefault(); return true; }
+      return !(BACK_KEYS[code] || k === "GoBack" || k === "BrowserBack");
+    }
+    var now = Date.now();
+    if (ok) {
+      tvpShow();
+      // A remote that repeats OK must not pause and resume at once.
+      if (now - (tvp.lastToggle || 0) > 400) { tvp.lastToggle = now; togglePlay(); }
+      e.preventDefault(); return true;
+    }
+    if (code === 37 || code === 412 || k === "ArrowLeft") { tvpSeek(-1, e.repeat); e.preventDefault(); return true; }
+    if (code === 39 || code === 417 || k === "ArrowRight") { tvpSeek(1, e.repeat); e.preventDefault(); return true; }
+    if (code === 38 || code === 40) { tvpShow(); e.preventDefault(); return true; }
+    return false;
   }
 
   /** The title, actions and versions: redrawn without touching the player. */
@@ -1358,11 +1505,12 @@
       if (player.view !== forView || !document.getElementById("yt")) return;
       player.yt = new YT.Player("yt", {
         videoId: v.id,
-        playerVars: { autoplay: 1, playsinline: 1, rel: 0, iv_load_policy: 3, cc_load_policy: 0,
+        playerVars: { autoplay: 1, playsinline: 1, rel: 0, iv_load_policy: 3, cc_load_policy: 0, mute: TV && view.name === "play" ? 1 : 0,
           controls: TV ? 0 : 1, fs: TV ? 0 : 1, disablekb: TV ? 1 : 0, hl: UI, origin: location.origin },
         events: {
           onReady: function (e) {
             player.ready = true; e.target.playVideo();
+            noCaptions(e.target);
             // A TV browser may refuse to start a video by itself (Samsung's, even after keys were
             // pressed): with YouTube's controls hidden, nothing would show it. A play sign on the
             // player then says OK starts it.
@@ -1375,7 +1523,16 @@
           },
           onStateChange: function (e) {
             if (e.data === 1) stage.classList.remove("needs-ok");
-            if (e.data === 0 && view.name === "play") back();
+            if (TV) {
+              stage.classList.toggle("paused", e.data === 2);
+              if (e.data === 1) { noCaptions(e.target); soundBack(e.target, stage); }
+              // The sound back made the browser pause it (no gesture yet): muted again, and OK gives the sound.
+              if (e.data === 2 && player.unmutedAt && Date.now() - player.unmutedAt < 1500) {
+                player.unmutedAt = 0; player.needsSound = true;
+                e.target.mute(); e.target.playVideo(); stage.classList.add("muted");
+              }
+            }
+            if (e.data === 0 && view.name === "play") tvpEnded();
             if (SHELL) toShell({ ralenti: "playing", on: e.data === 1 || e.data === 3 });
           },
           onError: function (e) { if (window.console) console.warn("YouTube error " + e.data + " on " + player.current.id); refused(e.data); }
@@ -1401,6 +1558,7 @@
     player.current = v;
     // Full screen on a TV: the address follows the version playing (render() then keeps the player).
     if (view.name === "play") location.replace("#/m/" + encodeURIComponent(player.view) + "/p/" + encodeURIComponent(v.id));
+    if (tvp) tvp.v = v;
     var stage = player.stageEl;
     if (!triable(v)) {
       showPoster(stage, v, youtubeOnly(v) ? t("web_only_yt", source(v.src).name) : t("web_none_here"), youtubeOnly(v));
@@ -1414,8 +1572,21 @@
     window.scrollTo(0, 0);
   }
 
+  /** Subtitles off, as on Android TV, whatever YouTube remembers (UX: English ones showed on Tizen). */
+  function noCaptions(p) {
+    try { if (p.unloadModule) { p.unloadModule("captions"); p.unloadModule("cc"); } } catch (e) { /* not loaded */ }
+  }
+  /** Started muted to be allowed to start: the sound back once it plays. */
+  function soundBack(p, stage) {
+    if (player.needsSound || !p.isMuted || !p.isMuted()) return;
+    player.unmutedAt = Date.now();
+    p.unMute();
+    stage.classList.remove("muted");
+  }
   function togglePlay() {
     var p = player.yt; if (!p || !p.getPlayerState) return;
+    // Muted by the browser's rule: this OK is the gesture that brings the sound.
+    if (player.needsSound && p.unMute) { player.needsSound = false; p.unMute(); player.stageEl && player.stageEl.classList.remove("muted"); return; }
     if (p.getPlayerState() === 1) p.pauseVideo(); else p.playVideo();
   }
   function seek(sec) {
@@ -2159,11 +2330,18 @@
     return true;
   }
 
+  if (TV) window.addEventListener("blur", function () {
+    setTimeout(function () {
+      var sh = view.name === "play" && app.querySelector(".shield");
+      if (sh && document.activeElement && document.activeElement.tagName === "IFRAME") sh.focus({ preventScroll: true });
+    }, 0);
+  });
   var BACK_KEYS = { 10009: 1, 461: 1, 8: 1, 27: 1, 166: 1 };  // Tizen, webOS, Backspace, Escape, BrowserBack
   document.addEventListener("keydown", function (e) {
     var tag = (e.target && e.target.tagName) || "";
     if (tag === "INPUT" || tag === "TEXTAREA") return;
     var k = e.key, code = e.keyCode;
+    if (TV && view.name === "play" && !app.querySelector(".poster") && tvpKey(e, code, k)) return;
     var onPlayer = document.activeElement && document.activeElement.classList.contains("shield");
     if (onPlayer && (k === "ArrowLeft" || code === 37)) { seek(-10); e.preventDefault(); return; }
     if (onPlayer && (k === "ArrowRight" || code === 39)) { seek(10); e.preventDefault(); return; }
