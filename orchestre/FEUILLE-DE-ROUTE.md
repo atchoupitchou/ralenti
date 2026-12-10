@@ -28,7 +28,6 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 | Étude ux « où suis-je, changer le pays du VPN, local ou tout » : bouton 📍, bascule Local/International, onglet VPN des réglages, cadenas (demande de l'utilisateur : « plus clair, plus évident ») | ux | commencée le 10 déc. ; propositions dans le document d'étude d'abord |
 | Pages de match : « Les autres matchs de la journée » au format des pages de compétition (journée entière, match mis en évidence, lien vers la journée suivante) ; oui direct de l'utilisateur à android | android | poussé, validé par ux sur captures ; en ligne à la prochaine publication |
 | IndexNow dans le workflow du flux (accord de l'utilisateur le 10 déc.) | android | en ligne (1ca8120, correctif dans b4d6f99) ; Bing répond encore « SiteVerificationNotCompleted » (vérification de la clé chez eux) ; chaque passage du flux réessaie ; android prévient quand ça passe |
-| Pages des 9 matchs de Ligue des champions du 9 déc. (stade et buteurs UEFA prêts) ; classement dans les fiches | android | attendent football-data (statut TIMED côté GitHub, quota) ; viennent au prochain passage |
 | Déclencheur du flux : passages de 02:30 et 02:45 UTC sautés le 10 déc., flux lancé à la main | android | sous surveillance |
 | Nouvelle appli /tv/ copiée d'Android TV, pour la 0.16 (visée : vendredi 11 déc. à la mi-journée) : accueil, réglages, versions avec lecture, Meilleures chaînes et corrections ux (web d5643e8, 420d6f6, 3cc973a, e999dfd) fusionnés et poussés pour le canal de test (« oui, mets-les en test ») ; restent : la mise en ligne sur /tv-test/, l'essai de la lecture sur Tizen par ux, le lecteur TV chez web (commandes, définition, sous-titres, résumé suivant) | android (canal de test), ux, web | mise en ligne de test en cours ; /web/ est déjà en ligne |
 | Appli Samsung hors store (paquet 0.13.0 et guide sur ralenti.app/samsung/) : premier essai sur une vraie TV ; à vérifier : ouverture de l'appli YouTube, TizenBrew Installer sur les TV 2025-26, nouvelle signature d'un .wgt déjà signé ; paquet à reconstruire pour l'écran hors connexion en japonais | web | attend l'essai d'un ami de l'utilisateur ; testé seulement sur l'émulateur Tizen 10 |
@@ -62,6 +61,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## Fait récemment
 | Date | Quoi |
 |---|---|
+| 10 déc. | Pages des 9 matchs de Ligue des champions du 9 déc. en ligne, et classement dans les fiches de match (vérifié par l'orchestrateur) |
 | 10 déc. | Guide Samsung en ligne : Apps2Samsung en voie principale, puis TizenBrew Installer, puis Tizen Studio (vérifié par l'orchestrateur) |
 | 10 déc. | Branches orchestre, perimetre et ux fusionnées dans main (b4d6f99) : CLAUDE.md avec les trois règles, feuille de route à jour, revues ux |
 | 10 déc. | Trois règles de coordination dans CLAUDE.md (décisions directes signalées à l'orchestrateur, demandes de publication précises, branches sans code fusionnées à chaque publication) ; tournée de l'orchestrateur chaque heure |
