@@ -171,6 +171,11 @@ def build_app(app: str) -> None:
     # The Android app's version (tv/app/build.gradle.kts): the web app shows it under Settings › About.
     gradle = (ROOT / "tv" / "app" / "build.gradle.kts").read_text(encoding="utf-8")
     version = re.search(r'versionName = "([0-9A-Za-z.+-]+)"', gradle).group(1)
+    # Without JavaScript the page can't tell the visitor's language: the sentence in each, English first.
+    from html import escape
+    html = html.replace("@NOSCRIPT@", '<div style="padding:2rem;line-height:1.5">' + "".join(
+        f'<p lang="{l}"{" dir=rtl" if l in RTL else ""} style="margin:0 0 .6rem">{escape(table[l]["web_noscript"])}</p>'
+        for l in ["en"] + [x for x in LANGS if x != "en"]) + "</div>")
     html = html.replace("@VERSION@", version).replace("@APP@", app).replace("@OTHER@", other).replace("@SELF@", out.name)
     for name, h in stamp.items():
         html = html.replace(f'"{name}"', f'"{name}?v={h}"')

@@ -984,3 +984,9 @@ html.tv .spoil-mark:focus { background: #fff; color: #111; outline: none; }
 .tvs-spoil .sub { display: block; color: var(--muted); font-size: calc(13 * var(--dp)); margin-top: calc(4 * var(--dp)); }
 .tvs-spoil .option.tvs-lang { grid-column: span 2; }
 @media (max-width: 519px) { .spoil-mark { padding: 4px 8px; font-size: 12px; margin-right: 4px; } }
+
+/* Touch (UX, 390 px): the country button, the Mon pays / Partout switch and the league chips are drawn 31-38 px
+   high; an invisible band makes each 44 px to the finger, the drawing unchanged. */
+html:not(.tv) .place-btn, html:not(.tv) .scope-switch, html:not(.tv) .chips .chip { position: relative; }
+html:not(.tv) .place-btn::before, html:not(.tv) .scope-switch::before, html:not(.tv) .chips .chip::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; margin-top: -22px; }
