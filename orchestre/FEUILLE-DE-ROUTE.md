@@ -14,7 +14,6 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## En attente de l'utilisateur
 | Sujet | Ce qu'il faut | Depuis | Détail |
 |---|---|---|---|
-| Fusion des branches perimetre et web dans main, puis publication du site | accord pour qu'android fusionne : perimetre jusqu'à f3f0a7c (table des droits), puis web (c955921, aa53746 : colonne « Diffuseur en {pays} » des pages /vpn/pays/ en 13 langues, relue par périmètre, traductions non relues par un natif) | 10 déc. | — |
 | Étude juridique (forme de l'entreprise, domiciliation) | la faire maintenant, ou après la réponse de Proton | 10 déc. | — |
 | Store Samsung | forme de l'entreprise, compte Seller Office, sauvegarde du certificat d'auteur, écran VPN dans la version store | 9 déc. | `perimetre/propositions/2026-12-09-store-samsung.md` |
 | CLAUDE.md | la ligne « un seul émulateur à la fois, Android ou Tizen » | 9 déc. | — |
@@ -24,6 +23,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## En cours
 | Sujet | Qui | État |
 |---|---|---|
+| Fusion de perimetre (jusqu'à f3f0a7c) puis web (c955921, aa53746) dans main, publication du site : table des droits et colonne « Diffuseur en {pays} » (accord de l'utilisateur le 10 déc.) | android | demandée le 10 déc. |
 | Appli Samsung hors store (paquet 0.13.0 et guide sur ralenti.app/samsung/) : premier essai sur une vraie TV ; à vérifier : ouverture de l'appli YouTube, TizenBrew Installer sur les TV 2025-26, nouvelle signature d'un .wgt déjà signé ; paquet à reconstruire pour l'écran hors connexion en japonais | web | attend l'essai d'un ami de l'utilisateur ; testé seulement sur l'émulateur Tizen 10 |
 | Refonte du haut des pages de compétition /match/<ligue>/ : frise des journées, filtre d'équipe (?equipe=), journée à venir sur une ligne (décidée par l'utilisateur, constat ux) | android | commencée le 10 déc. ; ux relit ensuite |
 | Japonais dans l'appli (ja) | android, web | le site est en japonais ; Android : prochaine étape, avec la police Noto Sans JP, dans la version de test 0.15.0-test.1 ; web : tout est prêt (textes web, police, dates), attend values-ja sur main, puis reconstruit /tv-test/ |
