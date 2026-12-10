@@ -104,6 +104,9 @@ def site_bar(lang: str, up: str, pages: dict = None) -> tuple:
 SCRIPT = """
 (function () {
   var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  // A link to an anchor lands below the bar, whatever its height (one line or two).
+  function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
+  pad(); window.addEventListener("resize", pad);
   function close(d, focus) { if (d.open) { d.open = false; if (focus) d.querySelector("summary").focus(); } }
   [].forEach.call(all, function (d) {
     d.addEventListener("toggle", function () {
@@ -142,7 +145,8 @@ SCRIPT = """
   no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
   no.addEventListener("click", function () { try { localStorage.setItem("lang", "$lang"); } catch (e) {} line.remove(); });
   line.appendChild(go); line.appendChild(no);
-  bar.insertBefore(line, bar.firstChild);
+  bar.insertBefore(line, bar.firstChild); pad();
+  no.addEventListener("click", pad);
 })();
 """
 
