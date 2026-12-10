@@ -572,7 +572,7 @@ IT.update({
                   "brasileirao": "Brasile", "ucl": "Europa", "uel": "Europa", "uecl": "Europa"},
     # Countries take an article in Italian (negli Stati Uniti, nel Regno Unito): a list after a colon.
     "everywhere": "Disponibile ovunque", "plays_in": "Paesi: {places}", "plays_in_n": "Disponibile in {n} paesi",
-    "all_but": "Ovunque tranne: {places}", "all_but_n": "Ovunque tranne {n} paesi",
+    "all_but": "Ovunque tranne in {places}", "all_but_n": "Ovunque tranne {n} paesi",
     "more": "{list} e altri {n}",
     "country_fix": {"CG": "Congo", "CD": "RD del Congo"},
     "country_groups": [(["US"], ["GU", "MP", "PR", "VI", "AS", "UM"], "Stati Uniti e territori"),
