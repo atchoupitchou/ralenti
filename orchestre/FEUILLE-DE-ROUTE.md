@@ -16,6 +16,7 @@ Dernière mise à jour : 11 décembre 2026, par l'orchestrateur (t1z).
 ## En attente de l'utilisateur
 | Sujet | Ce qu'il faut | Depuis | Détail |
 |---|---|---|---|
+| IndexNow (prévenir Bing de chaque nouvelle page de match, dans le workflow du flux) | confirmer l'accord à l'orchestrateur ou à android : périmètre l'a noté, android attend un oui direct | 11 déc. | `perimetre/propositions/2026-12-10-visibilite-ia.md` |
 | Être recommandé par les assistants : mentions ailleurs | les publier (AlternativeTo, Product Hunt, AFTVnews ; textes par périmètre) quand tu le voudras | 10 déc. | `perimetre/propositions/2026-12-10-visibilite-ia.md` |
 | Étude juridique (forme de l'entreprise, domiciliation) | la faire maintenant, ou après la réponse de Proton | 10 déc. | — |
 | Store Samsung | forme de l'entreprise, compte Seller Office, sauvegarde du certificat d'auteur, écran VPN dans la version store | 9 déc. | `perimetre/propositions/2026-12-09-store-samsung.md` |
@@ -26,8 +27,7 @@ Dernière mise à jour : 11 décembre 2026, par l'orchestrateur (t1z).
 ## En cours
 | Sujet | Qui | État |
 |---|---|---|
-| Fiches d'info des pages /match/ avec données structurées et titres (71726fd, avis favorable de périmètre, accord de l'utilisateur le 11 déc.) | android | publication demandée le 11 déc. |
-| Être recommandé par les assistants : IndexNow dans le workflow du flux (accord de l'utilisateur le 11 déc.) | android | commencé le 11 déc. |
+| Pages des 9 matchs de Ligue des champions du 9 déc. (stade et buteurs UEFA prêts) ; classement dans les fiches | android | attendent football-data (statut TIMED côté GitHub, quota) ; viennent au prochain passage |
 | Déclencheur du flux : passages de 02:30 et 02:45 UTC sautés le 11 déc., flux lancé à la main | android | sous surveillance |
 | Nouvelle appli /tv/ copiée d'Android TV, pour la 0.16 : réglages, versions et lecture TV, écran Meilleures chaînes (l'accueil est fait) | web, puis ux et android | repris le 11 déc. ; /web/ est déjà en ligne |
 | Appli Samsung hors store (paquet 0.13.0 et guide sur ralenti.app/samsung/) : premier essai sur une vraie TV ; à vérifier : ouverture de l'appli YouTube, TizenBrew Installer sur les TV 2025-26, nouvelle signature d'un .wgt déjà signé ; paquet à reconstruire pour l'écran hors connexion en japonais | web | attend l'essai d'un ami de l'utilisateur ; testé seulement sur l'émulateur Tizen 10 |
@@ -61,6 +61,7 @@ Dernière mise à jour : 11 décembre 2026, par l'orchestrateur (t1z).
 ## Fait récemment
 | Date | Quoi |
 |---|---|
+| 11 déc. | Fiches d'info des pages /match/ en ligne (c6c220b, cache purgé) : arbitre, mi-temps, prochain match, diffuseur, titres avec le score, données structurées |
 | 11 déc. | En ligne (ef08a99, cache purgé) : llms.txt, données structurées des accueils, page 404 qui renvoie les liens /tv/m/<id> vers /m/<id> |
 | 11 déc. | Relecture ux en ligne de la 0.15.0 (note juste dans les 9 langues) et de /web/ (ouverture, liens du site, liens m/ sur iPhone et sur télé) : bon |
 | 11 déc. | /web/ vérifié en ligne par web : appli sur téléphone, télés renvoyées vers /tv/, liens m/<id>, liens du site |
