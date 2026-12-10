@@ -847,8 +847,8 @@ T = {
     "ja": dict(
         title="VPNとサッカーのハイライト：見られない動画がある理由と、見る方法",
         description="公式チャンネルはハイライトの一部を特定の国だけに公開しています。今いる国で何が見られるか、VPNが役立つとき、テレビで使えるサービス。",
-        h1="VPNとハイライト：<em>今いる場所で見られるもの</em>",
-        why_t="一部のハイライトが見られない理由",
+        h1="VPNとハイライト：<wbr><em>今いる場所で<wbr>見られるもの</em>",
+        why_t="一部のハイライトが<wbr>見られない理由",
         why1="Ralentiが表示するハイライトは、放映権を持つリーグ、クラブ、テレビ局がYouTubeに公開したものです。"
              "多くのチャンネルは、放映権を買った国でしか動画を公開しません。たとえばイタリアならSky Italia、"
              "アメリカならCBS、フランスならCANAL+です。",
@@ -856,7 +856,7 @@ T = {
         today="<b>今日、{from_c}</b>見られるハイライトがあるのは<b>{total}試合中{n}試合</b>（{pct}）。"
               "チャンピオンズリーグでは<b>{ucl_total}試合中{ucl}試合</b>。{from_us_cap}は{ucl_total}試合中{ucl_us}試合です。",
         to_countries="国ごとに見られるもの",
-        app_t="VPNなしでRalentiがすること",
+        app_t="VPNなしで<wbr>Ralentiが<wbr>すること",
         app1="Ralentiは試合ごとに、まず<b>あなたの国で見られる</b>動画を、できればあなたの言語で探します。"
              "<b>自分の国</b>設定（初期設定）では、今いる場所で見られる試合だけを表示します。"
              "<b>すべて</b>設定ではすべてを表示し、見られない動画には鍵のマークを付けます。",
@@ -897,7 +897,7 @@ T = {
              ("Ralentiは私の居場所を知っている？", "どの動画が見られるかを知るために、接続の国だけを読み取ります。"
                                                "あなたについての情報は送信も保存もしません（"
                                                "<a href=\"{up}confidentialite/\">プライバシーポリシー</a>）。")],
-        c_title="{from_c}見られるスポーツのハイライト",
+        c_title="{from_c}<wbr>見られる<wbr>スポーツの<wbr>ハイライト",
         c_lead="{From_c}は、最近の{total}試合のうち{n}試合に、見られる公式ハイライトが少なくとも1本あります（{pct}）。"
                "大会ごとに、そこで見られるものと、ほかの国でしか見られないものをまとめました。",
         c_better="{from_c}は{n}/{total}",
@@ -907,9 +907,9 @@ T = {
         c_comp="大会", c_visible="見られる", c_best="いちばん見られる国",
         c_after="見られない試合では、Ralentiがハイライトの見られる国を表示します。その国に旅行中、またはその国に設定したVPNで見られます。",
         c_how="テレビでの方法",
-        c_open_t="{from_c}見られるチャンネル", c_closed_t="{from_c}見られないチャンネル",
+        c_open_t="{from_c}<wbr>見られる<wbr>チャンネル", c_closed_t="{from_c}<wbr>見られない<wbr>チャンネル",
         c_foot="Ralentiが追っている公式動画から毎日計算しています。最終更新：{date}。",
-        i_title="国ごとに見られるもの",
+        i_title="国ごとに<wbr>見られるもの",
         i_lead="国ごとの、見られる公式ハイライトが少なくとも1本ある最近の試合の割合と、いちばん見られない大会。",
         i_country="国", i_share="見られる試合", i_worst="いちばん見られない大会",
         back="VPNガイド", home="ホーム", legal="運営者情報", privacy="プライバシー", about="Ralentiについて",
@@ -1119,3 +1119,224 @@ def price(lang, p):
     if lang in _COMMA_DECIMAL:
         return ("€ " if lang == "nl" else "") + s.replace(".", ",") + ("" if lang == "nl" else " €")
     return "€" + s
+
+
+# « Sur ordinateur, avec ralenti.app/web » (perimetre/textes/vpn-ordinateur.md, 160eb44): right after the TV steps.
+# {web}: the link to ralenti.app/web; {nord} {surf} {express}: the offers' links, as in the table; {tv}: the TV steps.
+# Tried by the user: the NordVPN extension in Chrome works well; Firefox's VPN, Mozilla VPN and Brave are not named.
+PC = {
+    "fr": dict(
+        pc_t="Sur ordinateur, avec ralenti.app/web",
+        pc1="Sur un ordinateur, pas besoin d’installer un VPN pour tout l’appareil : <b>un VPN dans le navigateur "
+            "suffit</b>. Le lecteur YouTube de Ralenti tourne dans la page. YouTube et Ralenti voient donc le pays "
+            "que tu as choisi dans le navigateur.",
+        pc_li=["Installe l’extension de ton VPN dans le navigateur, active-la et choisis un pays.",
+               "Ouvre {web} dans ce navigateur. En haut, 📍 affiche le pays choisi.",
+               "Les résumés réservés à ce pays s’ouvrent."],
+        pc_with="<b>Avec quoi :</b> l’extension de ton VPN. {nord}, {surf} et {express} en ont une pour Chrome, "
+                "Firefox et Edge, comprise dans le même abonnement que leur appli TV. Choisis le pays dans "
+                "l’extension, puis ouvre {web}.",
+        pc_know_t="Bon à savoir :",
+        pc_know=["<b>Le VPN du navigateur ne sert que dans ce navigateur.</b> Il ne change rien pour l’appli Ralenti "
+                 "sur Android TV, Google TV ou Fire TV, ni pour le navigateur d’une TV Samsung ou LG. Pour la TV, "
+                 "voir « {tv} ».",
+                 "<b>Ferme et rouvre {web}</b> après avoir changé de pays, pour que la liste des résumés se mette à jour."]),
+    "en": dict(
+        pc_t="On a computer, with ralenti.app/web",
+        pc1="On a computer, you don’t need a VPN for the whole device: <b>a VPN in the browser is enough</b>. "
+            "Ralenti’s YouTube player runs inside the page, so YouTube and Ralenti both see the country you picked "
+            "in the browser.",
+        pc_li=["Install your VPN’s extension in the browser, turn it on and pick a country.",
+               "Open {web} in that browser. At the top, 📍 shows the country you picked.",
+               "The highlights kept for that country open."],
+        pc_with="<b>What to use:</b> your VPN’s extension. {nord}, {surf} and {express} have one for Chrome, Firefox "
+                "and Edge, included in the same subscription as their TV app. Pick the country in the extension, "
+                "then open {web}.",
+        pc_know_t="Good to know:",
+        pc_know=["<b>A browser VPN only works in that browser.</b> It changes nothing for the Ralenti app on "
+                 "Android TV, Google TV or Fire TV, nor for the browser of a Samsung or LG TV. For the TV, see "
+                 "“{tv}”.",
+                 "<b>Close and reopen {web}</b> after changing country, so the list of highlights updates."]),
+    "de": dict(
+        pc_t="Am Computer, mit ralenti.app/web",
+        pc1="Am Computer brauchst du kein VPN für das ganze Gerät: <b>ein VPN im Browser reicht</b>. Der "
+            "YouTube-Player von Ralenti läuft in der Seite. YouTube und Ralenti sehen also das Land, das du im "
+            "Browser gewählt hast.",
+        pc_li=["Installiere die Erweiterung deines VPN im Browser, schalte sie ein und wähle ein Land.",
+               "Öffne {web} in diesem Browser. Oben zeigt 📍 das gewählte Land.",
+               "Die Highlights, die diesem Land vorbehalten sind, laufen."],
+        pc_with="<b>Womit:</b> mit der Erweiterung deines VPN. {nord}, {surf} und {express} haben eine für Chrome, "
+                "Firefox und Edge, im selben Abo wie ihre TV-App enthalten. Wähle das Land in der Erweiterung und "
+                "öffne dann {web}.",
+        pc_know_t="Gut zu wissen:",
+        pc_know=["<b>Das VPN des Browsers wirkt nur in diesem Browser.</b> Für die Ralenti-App auf Android TV, "
+                 "Google TV oder Fire TV ändert es nichts, auch nicht für den Browser eines Samsung- oder LG-Fernsehers. "
+                 "Für den Fernseher siehe „{tv}“.",
+                 "<b>Schließe {web} und öffne es neu</b>, nachdem du das Land gewechselt hast, damit sich die Liste "
+                 "der Highlights aktualisiert."]),
+    "es": dict(
+        pc_t="En el ordenador, con ralenti.app/web",
+        pc1="En un ordenador no hace falta instalar un VPN para todo el equipo: <b>basta con un VPN en el "
+            "navegador</b>. El reproductor de YouTube de Ralenti funciona dentro de la página. Así, YouTube y "
+            "Ralenti ven el país que elegiste en el navegador.",
+        pc_li=["Instala la extensión de tu VPN en el navegador, actívala y elige un país.",
+               "Abre {web} en ese navegador. Arriba, 📍 muestra el país elegido.",
+               "Se abren los resúmenes reservados a ese país."],
+        pc_with="<b>Con qué:</b> la extensión de tu VPN. {nord}, {surf} y {express} tienen una para Chrome, Firefox "
+                "y Edge, incluida en la misma suscripción que su app de tele. Elige el país en la extensión y "
+                "luego abre {web}.",
+        pc_know_t="Conviene saber:",
+        pc_know=["<b>El VPN del navegador solo sirve en ese navegador.</b> No cambia nada para la app de Ralenti en "
+                 "Android TV, Google TV o Fire TV, ni para el navegador de una tele Samsung o LG. Para la tele, "
+                 "mira «{tv}».",
+                 "<b>Cierra y vuelve a abrir {web}</b> después de cambiar de país, para que se actualice la lista "
+                 "de resúmenes."]),
+    "it": dict(
+        pc_t="Sul computer, con ralenti.app/web",
+        pc1="Sul computer non serve installare una VPN per tutto il dispositivo: <b>basta una VPN nel "
+            "browser</b>. Il player YouTube di Ralenti gira dentro la pagina. YouTube e Ralenti vedono quindi il "
+            "paese che hai scelto nel browser.",
+        pc_li=["Installa l’estensione della tua VPN nel browser, attivala e scegli un paese.",
+               "Apri {web} in quel browser. In alto, 📍 mostra il paese scelto.",
+               "Si aprono gli highlights riservati a quel paese."],
+        pc_with="<b>Con cosa:</b> l’estensione della tua VPN. {nord}, {surf} ed {express} ne hanno una per Chrome, "
+                "Firefox ed Edge, compresa nello stesso abbonamento della loro app per la TV. Scegli il paese "
+                "nell’estensione, poi apri {web}.",
+        pc_know_t="Buono a sapersi:",
+        pc_know=["<b>La VPN del browser vale solo in quel browser.</b> Non cambia nulla per l’app Ralenti su Android "
+                 "TV, Google TV o Fire TV, né per il browser di una TV Samsung o LG. Per la TV, vedi «{tv}».",
+                 "<b>Chiudi e riapri {web}</b> dopo aver cambiato paese, perché l’elenco degli highlights si "
+                 "aggiorni."]),
+    "pt": dict(
+        pc_t="No computador, com ralenti.app/web",
+        pc1="No computador não precisas de instalar uma VPN para o aparelho todo: <b>basta uma VPN no "
+            "navegador</b>. O leitor do YouTube do Ralenti funciona dentro da página. Assim, o YouTube e o Ralenti "
+            "veem o país que escolheste no navegador.",
+        pc_li=["Instala a extensão da tua VPN no navegador, ativa-a e escolhe um país.",
+               "Abre {web} nesse navegador. No topo, 📍 mostra o país escolhido.",
+               "Abrem-se os resumos reservados a esse país."],
+        pc_with="<b>Com quê:</b> a extensão da tua VPN. A {nord}, a {surf} e a {express} têm uma para Chrome, "
+                "Firefox e Edge, incluída na mesma subscrição que a app de TV. Escolhe o país na extensão e depois "
+                "abre {web}.",
+        pc_know_t="Bom saber:",
+        pc_know=["<b>A VPN do navegador só funciona nesse navegador.</b> Não muda nada na app Ralenti em Android TV, "
+                 "Google TV ou Fire TV, nem no navegador de uma TV Samsung ou LG. Para a TV, vê «{tv}».",
+                 "<b>Fecha e volta a abrir {web}</b> depois de mudares de país, para a lista de resumos se "
+                 "atualizar."]),
+    "pt-BR": dict(
+        pc_t="No computador, com ralenti.app/web",
+        pc1="No computador, você não precisa instalar uma VPN no aparelho todo: <b>uma VPN no navegador "
+            "basta</b>. O player do YouTube do Ralenti roda dentro da página. Assim, o YouTube e o Ralenti veem o "
+            "país que você escolheu no navegador.",
+        pc_li=["Instale a extensão da sua VPN no navegador, ative-a e escolha um país.",
+               "Abra {web} nesse navegador. No topo, 📍 mostra o país escolhido.",
+               "Os resumos reservados a esse país abrem."],
+        pc_with="<b>Com o quê:</b> a extensão da sua VPN. {nord}, {surf} e {express} têm uma para Chrome, Firefox "
+                "e Edge, incluída na mesma assinatura do app de TV. Escolha o país na extensão e depois abra {web}.",
+        pc_know_t="Bom saber:",
+        pc_know=["<b>A VPN do navegador só vale nesse navegador.</b> Não muda nada no app Ralenti em Android TV, "
+                 "Google TV ou Fire TV, nem no navegador de uma TV Samsung ou LG. Para a TV, veja “{tv}”.",
+                 "<b>Feche e abra de novo {web}</b> depois de trocar de país, para a lista se atualizar."]),
+    "nl": dict(
+        pc_t="Op de computer, met ralenti.app/web",
+        pc1="Op een computer hoef je geen VPN voor het hele apparaat te installeren: <b>een VPN in de browser is "
+            "genoeg</b>. De YouTube-speler van Ralenti draait in de pagina. YouTube en Ralenti zien dus het land dat "
+            "je in de browser hebt gekozen.",
+        pc_li=["Installeer de extensie van je VPN in de browser, zet hem aan en kies een land.",
+               "Open {web} in die browser. Bovenaan toont 📍 het gekozen land.",
+               "De samenvattingen die voor dat land bestemd zijn, gaan open."],
+        pc_with="<b>Waarmee:</b> de extensie van je VPN. {nord}, {surf} en {express} hebben er een voor Chrome, "
+                "Firefox en Edge, inbegrepen in hetzelfde abonnement als hun tv-app. Kies het land in de extensie "
+                "en open dan {web}.",
+        pc_know_t="Goed om te weten:",
+        pc_know=["<b>De VPN van de browser werkt alleen in die browser.</b> Voor de Ralenti-app op Android TV, "
+                 "Google TV of Fire TV verandert er niets, net zomin als voor de browser van een Samsung- of LG-tv. "
+                 "Voor de tv: zie ‘{tv}’.",
+                 "<b>Sluit {web} en open het opnieuw</b> nadat je van land bent gewisseld, zodat de lijst wordt "
+                 "bijgewerkt."]),
+    "tr": dict(
+        pc_t="Bilgisayarda, ralenti.app/web ile",
+        pc1="Bilgisayarda tüm cihaz için VPN kurmana gerek yok: <b>tarayıcıdaki bir VPN yeterli</b>. Ralenti’nin "
+            "YouTube oynatıcısı sayfanın içinde çalışır. Yani YouTube ve Ralenti, tarayıcıda seçtiğin ülkeyi görür.",
+        pc_li=["VPN’inin eklentisini tarayıcıya kur, aç ve bir ülke seç.",
+               "{web} adresini bu tarayıcıda aç. Üstte 📍 seçtiğin ülkeyi gösterir.",
+               "O ülkeye ayrılmış özetler açılır."],
+        pc_with="<b>Ne ile:</b> VPN’inin eklentisiyle. {nord}, {surf} ve {express}’in Chrome, Firefox ve Edge için "
+                "eklentisi var; TV uygulamalarıyla aynı aboneliğe dahil. Ülkeyi eklentide seç, sonra {web} "
+                "adresini aç.",
+        pc_know_t="Bilmekte fayda var:",
+        pc_know=["<b>Tarayıcının VPN’i yalnızca o tarayıcıda işe yarar.</b> Android TV, Google TV ya da Fire TV’deki "
+                 "Ralenti uygulamasında ve Samsung ya da LG bir TV’nin tarayıcısında hiçbir şeyi değiştirmez. TV "
+                 "için “{tv}” bölümüne bak.",
+                 "Ülkeyi değiştirdikten sonra <b>{web} sayfasını kapatıp yeniden aç</b>, özet listesi güncellensin."]),
+    "el": dict(
+        pc_t="Στον υπολογιστή, με το ralenti.app/web",
+        pc1="Στον υπολογιστή δεν χρειάζεται VPN για όλη τη συσκευή: <b>αρκεί ένα VPN στον browser</b>. Το πρόγραμμα "
+            "αναπαραγωγής YouTube του Ralenti τρέχει μέσα στη σελίδα. Έτσι το YouTube και το Ralenti βλέπουν τη "
+            "χώρα που διάλεξες στον browser.",
+        pc_li=["Εγκατάστησε την επέκταση του VPN σου στον browser, ενεργοποίησέ την και διάλεξε χώρα.",
+               "Άνοιξε το {web} σε αυτόν τον browser. Πάνω, το 📍 δείχνει τη χώρα που διάλεξες.",
+               "Παίζουν οι περιλήψεις που προορίζονται για αυτή τη χώρα."],
+        pc_with="<b>Με τι:</b> με την επέκταση του VPN σου. Τα {nord}, {surf} και {express} έχουν επέκταση για "
+                "Chrome, Firefox και Edge, μέσα στην ίδια συνδρομή με την εφαρμογή τους για TV. Διάλεξε τη χώρα "
+                "στην επέκταση και μετά άνοιξε το {web}.",
+        pc_know_t="Καλό να ξέρεις:",
+        pc_know=["<b>Το VPN του browser ισχύει μόνο σε αυτόν τον browser.</b> Δεν αλλάζει τίποτα για την εφαρμογή "
+                 "Ralenti σε Android TV, Google TV ή Fire TV, ούτε για τον browser μιας τηλεόρασης Samsung ή LG. "
+                 "Για την τηλεόραση, δες «{tv}».",
+                 "<b>Κλείσε και ξανάνοιξε το {web}</b> αφού αλλάξεις χώρα, για να ενημερωθεί η λίστα."]),
+    "ar": dict(
+        pc_t="على الكمبيوتر، مع ralenti.app/web",
+        pc1="على الكمبيوتر لا تحتاج إلى VPN للجهاز كله: <b>يكفي VPN داخل المتصفح</b>. مشغّل YouTube في Ralenti "
+            "يعمل داخل الصفحة، لذلك يرى YouTube وRalenti البلد الذي اخترته في المتصفح.",
+        pc_li=["ثبّت إضافة الـVPN الخاصة بك في المتصفح، وشغّلها واختر بلدًا.",
+               "افتح {web} في هذا المتصفح. في الأعلى يعرض 📍 البلد الذي اخترته.",
+               "تُفتح الملخصات المخصّصة لهذا البلد."],
+        pc_with="<b>بماذا:</b> بإضافة الـVPN الخاصة بك. لدى {nord} و{surf} و{express} إضافة لـChrome وFirefox "
+                "وEdge، ضمن الاشتراك نفسه مع تطبيق التلفزيون. اختر البلد في الإضافة، ثم افتح {web}.",
+        pc_know_t="من المفيد أن تعرف:",
+        pc_know=["<b>VPN المتصفح يعمل في هذا المتصفح فقط.</b> لا يغيّر شيئًا في تطبيق Ralenti على Android TV أو "
+                 "Google TV أو Fire TV، ولا في متصفح تلفزيون Samsung أو LG. للتلفزيون، انظر «{tv}».",
+                 "<b>أغلق {web} وافتحه من جديد</b> بعد تغيير البلد، لتتحدّث قائمة الملخصات."]),
+    "ja": dict(
+        pc_t="パソコンでは ralenti.app/web で",
+        pc1="パソコンなら、端末全体にVPNを入れる必要はありません。<b>ブラウザのVPNだけで足ります</b>。RalentiのYouTube"
+            "プレーヤーはページの中で動くので、YouTubeもRalentiも、ブラウザで選んだ国を見ます。",
+        pc_li=["VPNの拡張機能をブラウザに入れてオンにし、国を選びます。",
+               "そのブラウザで {web} を開きます。上の📍に、選んだ国が出ます。",
+               "その国向けのハイライトが開きます。"],
+        pc_with="<b>使うもの：</b>VPNの拡張機能。{nord}、{surf}、{express}にはChrome、Firefox、Edge用の拡張機能があり、"
+                "テレビ用アプリと同じ契約で使えます。拡張機能で国を選んでから、{web} を開きます。",
+        pc_know_t="知っておくと便利：",
+        pc_know=["<b>ブラウザのVPNが効くのは、そのブラウザの中だけです。</b>Android TV、Google TV、Fire TVのRalentiアプリにも、"
+                 "SamsungやLGのテレビのブラウザにも関係しません。テレビは「{tv}」をご覧ください。",
+                 "国を変えたら<b>{web} を閉じて開き直して</b>ください。ハイライトの一覧が更新されます。"]),
+    "th": dict(
+        pc_t="บนคอมพิวเตอร์ ด้วย ralenti.app/web",
+        pc1="บนคอมพิวเตอร์ ไม่ต้องติดตั้ง VPN ให้ทั้งเครื่อง <b>ใช้ VPN ในเบราว์เซอร์ก็พอ</b> เครื่องเล่น YouTube ของ "
+            "Ralenti ทำงานอยู่ในหน้าเว็บ YouTube และ Ralenti จึงเห็นประเทศที่คุณเลือกในเบราว์เซอร์",
+        pc_li=["ติดตั้งส่วนขยายของ VPN ในเบราว์เซอร์ เปิดใช้งาน แล้วเลือกประเทศ",
+               "เปิด {web} ในเบราว์เซอร์นั้น ด้านบน 📍 จะแสดงประเทศที่เลือก",
+               "ไฮไลต์ที่สงวนไว้สำหรับประเทศนั้นจะเปิดได้"],
+        pc_with="<b>ใช้อะไร:</b> ส่วนขยายของ VPN ที่คุณใช้ {nord}, {surf} และ {express} มีส่วนขยายสำหรับ Chrome, Firefox "
+                "และ Edge รวมอยู่ในสมาชิกเดียวกับแอปบนทีวี เลือกประเทศในส่วนขยาย แล้วเปิด {web}",
+        pc_know_t="ควรรู้:",
+        pc_know=["<b>VPN ของเบราว์เซอร์ใช้ได้เฉพาะในเบราว์เซอร์นั้น</b> ไม่มีผลกับแอป Ralenti บน Android TV, Google TV หรือ "
+                 "Fire TV และไม่มีผลกับเบราว์เซอร์ของทีวี Samsung หรือ LG สำหรับทีวี ดู “{tv}”",
+                 "<b>ปิดแล้วเปิด {web} ใหม่</b> หลังเปลี่ยนประเทศ เพื่อให้รายการไฮไลต์อัปเดต"]),
+    "vi": dict(
+        pc_t="Trên máy tính, với ralenti.app/web",
+        pc1="Trên máy tính, bạn không cần cài VPN cho cả máy: <b>chỉ cần VPN trong trình duyệt</b>. Trình phát "
+            "YouTube của Ralenti chạy ngay trong trang, nên YouTube và Ralenti thấy quốc gia bạn đã chọn trong "
+            "trình duyệt.",
+        pc_li=["Cài tiện ích mở rộng của VPN vào trình duyệt, bật lên và chọn một quốc gia.",
+               "Mở {web} trong trình duyệt đó. Ở trên cùng, 📍 hiện quốc gia đã chọn.",
+               "Các video tóm tắt dành riêng cho quốc gia đó sẽ mở được."],
+        pc_with="<b>Dùng gì:</b> tiện ích mở rộng của VPN. {nord}, {surf} và {express} có tiện ích cho Chrome, Firefox "
+                "và Edge, nằm trong cùng gói với ứng dụng TV. Chọn quốc gia trong tiện ích, rồi mở {web}.",
+        pc_know_t="Nên biết:",
+        pc_know=["<b>VPN của trình duyệt chỉ có tác dụng trong trình duyệt đó.</b> Nó không thay đổi gì với ứng dụng "
+                 "Ralenti trên Android TV, Google TV hay Fire TV, cũng như trình duyệt của TV Samsung hoặc LG. Với "
+                 "TV, xem “{tv}”.",
+                 "<b>Đóng rồi mở lại {web}</b> sau khi đổi quốc gia, để danh sách tóm tắt được cập nhật."]),
+}
