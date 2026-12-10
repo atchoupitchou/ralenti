@@ -280,7 +280,31 @@
   }
   function ranked(m, format) {
     var f = format || null;
-    return m.videos.slice().sort(function (a, b) { return videoScore(b, m.league, f) - videoScore(a, m.league, f); });
+    var byScore = function (a, b) { return videoScore(b, m.league, f) - videoScore(a, m.league, f); };
+    // By views (user's yes, 10 Dec. 2026): what plays here, then the user's language, then the most viewed;
+    // while a version has no count or the most viewed has under 5,000, the order stays as it was.
+    var vs = m.videos, top = 0, all = vs.every(function (v) { if (typeof v.views === "number") { top = Math.max(top, v.views); return true; } return false; });
+    if (!all || top < 5000) return vs.slice().sort(byScore);
+    return vs.slice().sort(function (a, b) {
+      var ha = availableIn(a, prefs.country) !== false, hb = availableIn(b, prefs.country) !== false;
+      if (ha !== hb) return ha ? -1 : 1;
+      var la = a.lang === prefs.language, lb = b.lang === prefs.language;
+      if (la !== lb) return la ? -1 : 1;
+      return b.views - a.views || byScore(a, b);
+    });
+  }
+  /** « 120 k vues », « 8 400 vues »: compact from 10,000 on, in the app's language; null without a count. */
+  function viewsLabel(v) {
+    if (typeof v.views !== "number") return null;
+    // As YouTube writes them (UX): « 120.000 » in Italian until a million; « 1,2 M » in European Portuguese.
+    var n = v.views, txt, loc = UI === "pt" ? "pt-PT" : UI, from = UI === "it" ? 1e6 : 10000;
+    try { txt = new Intl.NumberFormat(loc, n >= from ? { notation: "compact", maximumFractionDigits: 1 } : {}).format(n); }
+    catch (e) { txt = String(n); }
+    // Millions take "de" in some languages: « 1,2 M de vues », but « 15,6 k vues ».
+    var key = n >= 1e6 ? "views_m" : "views_n";
+    var p = TXT[key] || (ALL.en || {})[key] || {}, form = "other";
+    try { form = new Intl.PluralRules(UI).select(n); } catch (e) { form = n === 1 ? "one" : "other"; }
+    return String(p[form] || p.other || "{1}").replace("{1}", txt);
   }
 
   // ---------- Small helpers ----------
@@ -1119,6 +1143,7 @@
             src.official ? el("span", { class: "pill" }, t("official")) : null),
           el("div", { class: "pills" }, el("span", { class: "pill" }, langName), el("span", { class: "pill" }, fmtLabel(v.fmt)),
             el("span", { class: "pill" }, t("posted", ago(v.published))),
+            viewsLabel(v) ? el("span", { class: "pill" }, viewsLabel(v)) : null,
             !triable(v) ? el("span", { class: "pill" }, t("opens_youtube")) : null),
           a === false ? el("div", null, el("span", { class: "pill warn" }, el("span", { class: "ico", html: ICON.lock }),
               notInHere(), whereAvailable(v)))
@@ -1505,7 +1530,7 @@
         el("div", { class: "txt" },
           el("div", { class: "name" }, flag(src.country), " " + (src.short || src.name),
             i === 0 && player.list.length > 1 && a !== false && triable(v) ? el("span", { class: "badge" }, t("best_for_you")) : null),
-          el("div", { class: "meta" }, flag(langCountry(v.lang, src.country)), " · " + fmtLabel(v.fmt) + " · " + ago(v.published)),
+          el("div", { class: "meta" }, flag(langCountry(v.lang, src.country)), " · " + fmtLabel(v.fmt) + " · " + ago(v.published) + (viewsLabel(v) ? " · " + viewsLabel(v) : "")),
           a === false ? el("div", { class: "blocked" }, "🔒 ", onlyFrom(v) ? tWith("blocked_only", onlyFrom(v)) : notInHere()) : null,
           youtubeOnly(v) ? el("div", { class: "yt-note" }, t("opens_youtube")) : null));
     }));
