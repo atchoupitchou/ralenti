@@ -18,6 +18,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 |---|---|---|---|
 | Être recommandé par les assistants : mentions ailleurs | les publier (AlternativeTo, Product Hunt, AFTVnews ; textes par périmètre) quand tu le voudras | 10 déc. | `perimetre/propositions/2026-12-10-visibilite-ia.md` |
 | Étude juridique (forme de l'entreprise, domiciliation) | la faire maintenant, ou après la réponse de Proton | 10 déc. | — |
+| Fire TV récents sous Vega OS (depuis le Fire TV Stick 4K Select) : ils ne lisent pas les APK, l'appli ne marche que sur les Fire TV plus anciens ; piste Amazon Appstore notée par périmètre (signal d'ux) | dire quand lancer l'étude de périmètre (Vega OS et magasin Amazon) ; sans urgence | 10 déc. | `perimetre/PERIMETRE.md` |
 | Store Samsung | forme de l'entreprise, compte Seller Office, sauvegarde du certificat d'auteur, écran VPN dans la version store | 9 déc. | `perimetre/propositions/2026-12-09-store-samsung.md` |
 | CLAUDE.md | la ligne « un seul émulateur à la fois, Android ou Tizen » | 9 déc. | — |
 | Accès d'un agent à Search Console : l'ajout du compte de service est refusé (« user not found », défaut connu de Google pour les comptes de service récents) | choisir : s'en tenir au test public de Google, ou passer par une connexion OAuth avec ton propre compte | 10 déc. | — |
