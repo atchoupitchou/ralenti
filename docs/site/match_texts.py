@@ -1332,7 +1332,7 @@ EL.update({
     "discover": "Γνωρίστε το Ralenti",
     "video_desc": "{name} ({league}): {fmt}, από {channel}.",
     "the_game": "Ο αγώνας", "stadium": "Γήπεδο", "referee": "Διαιτητής", "halftime": "Ημίχρονο",
-    "scorers": "Σκόρερ", "table": "Βαθμολογία", "next": "Επόμενος αγώνας", "rank": "{pos}η θέση, {pts} β.",
+    "scorers": "Σκόρερ", "table": "Βαθμολογία", "next": "Επόμενος αγώνας", "rank": "{pos} θέση, {pts} β.",
     "goal_kind": {"PENALTY": " (πέν.)", "OWN_GOAL": " (αυτ.)"},
     "dont_miss": "Μην το χάσετε:", "all_of": "Όλα τα στιγμιότυπα {the}",
     "own_line": "Στιγμιότυπα στα ελληνικά <em>{w}</em>",
