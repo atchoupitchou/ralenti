@@ -1193,8 +1193,14 @@
   /** Cues v in the kept player while it waits off screen. */
   function tvCue(v) {
     if (!v || !tvAlive() || !tvOff() || player.cued === v.id || !triable(v)) return;
-    try { player.yt.cueVideoById(v.id); player.cued = v.id; } catch (e) { /* not now */ }
+    tvPreload(v.id);
   }
+  /** Loads id muted in the kept player and holds it at the start (paused if the browser lets it play). */
+  function tvPreload(id) {
+    try { player.yt.mute(); player.yt.loadVideoById(id); player.cued = id; } catch (e) { /* not now */ }
+  }
+  /** A preloaded video that started by itself, off screen or behind what's next: held at the start. */
+  function tvHolding() { return tvOff() || !!(tvp && tvp.ended); }
   var tvCueTimer = null;
   function tvCueSoon(v) { clearTimeout(tvCueTimer); tvCueTimer = setTimeout(function () { tvCue(v); }, 250); }
   /** Plays v full screen; gesture: called from the key press itself. */
@@ -1321,7 +1327,6 @@
     tvp = { m: m, v: v, stage: stage, ctl: ctl, bar: bar, fill: fill, time: time, icon: icon, cover: cover, top: top, mid: mid,
       at: Date.now(), pos: 0, dur: v.dur || 0, scrub: null, run: 0, lastSeek: 0, started: false, ended: false };
     tvp.tick = setInterval(tvpUpdate, 500);
-    tvp.stall = setTimeout(function () { if (tvp && !tvp.started) stage.classList.add("needs-ok"); }, 8000);
     tvpShow();
   }
   function clearTvp() {
@@ -1340,6 +1345,7 @@
       // The cover goes at the first frame; if the browser waits for an OK, the cover says so (UX:
       // YouTube's own start screen showed through).
       if (!tvp.started && tvpPlaying() && tvp.pos > 0) { tvp.started = true; tvp.cover.remove(); }
+      if (!tvp.started && Date.now() - tvp.at > 2500 && !tvpPlaying()) tvp.stage.classList.add("needs-ok");
       tvp.cover.classList.toggle("ok", tvp.stage.classList.contains("needs-ok"));
     }
     // Test builds: what the player says, on the cover, for the reports from the TVs.
@@ -1415,7 +1421,7 @@
       el("div", { class: "prog" }, fill), left, el("span", { class: "m" }, t("up_next_keys")));
     tvp.stage.appendChild(card);
     tvp.card = card;
-    if (tvAlive()) try { player.yt.cueVideoById(n[1].id); player.cued = n[1].id; } catch (e) { /* not now */ }
+    if (tvAlive()) tvPreload(n[1].id);
     tvp.endedAt = Date.now();
     tvp.count = setInterval(function () {
       if (!tvp) return;
@@ -1613,6 +1619,7 @@
             if (!v) {
               // The kept TV player: a video was chosen before it was ready.
               clearTimeout(player.readyTimer);
+              if (!player.pending && cue && tvOff()) tvPreload(cue.id);
               if (player.pending) { var id = player.pending; player.pending = null; if (!tvSoundOk) e.target.mute(); e.target.loadVideoById(id); startWatch(e.target, stage); }
               return;
             }
@@ -1624,6 +1631,7 @@
             if (e.data === 1) stage.classList.remove("needs-ok");
             if (TV) {
               stage.classList.toggle("paused", e.data === 2);
+              if (e.data === 1 && tvHost && tvHost.contains(stage) && tvHolding()) { e.target.pauseVideo(); e.target.seekTo(0, true); return; }
               if (e.data === 1) { player.userPaused = false; noCaptions(e.target); soundBack(e.target, stage); }
             }
             if (e.data === 0 && view.name === "play" && tvp) tvpEnded();
