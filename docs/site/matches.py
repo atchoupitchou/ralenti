@@ -636,7 +636,7 @@ def facts(m: dict, league: str, nxt: dict) -> str:
         city = st.get("city") if fr or not st.get("city") else city_name(st["city"])
         if city and rtl():  # each side isolated, the Arabic comma between them
             city = "\u2068" + city + "\u2069"
-        comma = ", " if fr else TEXTS[L].get("comma", ", ")
+        comma = ", " if fr else TEXTS[L].get("stadium_sep", TEXTS[L].get("comma", ", "))
         rows.append(("Stade" if fr else T("stadium"), e(st["name"] + (f"{comma}{city}" if city else ""))))
     if m.get("referee"):
         rows.append(("Arbitre" if fr else T("referee"), e(m["referee"])))
@@ -829,7 +829,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
         cta, h1 = e(T("cta_match", the=the)), e(T("h1", name=name))
         all_v, disc = T("all_versions", n=len(vids)), T("discover")
     body = f"""{crumbs_nav(crumbs)}
-<h1>{h1}</h1>
+<h1>{h1.replace(" – ", "\u00a0– ")}</h1>
 {f'<p class="score">{s["home"]} – {s["away"]}</p>' if s else ''}
 <p class="sub">{e(lname)} · {day}{kickoff(m["date"])}</p>
 {here_html}
