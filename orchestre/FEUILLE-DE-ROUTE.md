@@ -14,7 +14,6 @@ Dernière mise à jour : 11 décembre 2026, par l'orchestrateur (t1z).
 ## En attente de l'utilisateur
 | Sujet | Ce qu'il faut | Depuis | Détail |
 |---|---|---|---|
-| Cookies : informer avant la première vidéo (pas de bandeau nécessaire, selon périmètre) | accord pour confier à web et android : une ligne « Les vidéos sont lues par YouTube, qui peut déposer ses propres cookies » affichée une fois avant la première vidéo (web et appli) et près du bouton lecture des pages /match/ ; les vignettes i.ytimg.com citées dans la politique ; garder youtube.com (Premium) | 10 déc. | réponse de périmètre du 10 déc. |
 | Être recommandé par les assistants : mentions ailleurs | les publier (AlternativeTo, Product Hunt, AFTVnews ; textes par périmètre) quand tu le voudras | 10 déc. | `perimetre/propositions/2026-12-10-visibilite-ia.md` |
 | Étude juridique (forme de l'entreprise, domiciliation) | la faire maintenant, ou après la réponse de Proton | 10 déc. | — |
 | Store Samsung | forme de l'entreprise, compte Seller Office, sauvegarde du certificat d'auteur, écran VPN dans la version store | 9 déc. | `perimetre/propositions/2026-12-09-store-samsung.md` |
@@ -38,6 +37,7 @@ Dernière mise à jour : 11 décembre 2026, par l'orchestrateur (t1z).
 ## Prévu
 | Quand | Sujet | Qui | Détail |
 |---|---|---|---|
+| à 10 000 utilisateurs (décidé le 11 déc.) | cookies : phrase « Les vidéos sont lues par YouTube, qui peut déposer ses propres cookies » avant la première vidéo, et vignettes i.ytimg.com dans la politique de confidentialité ; l'orchestrateur le rappelle | utilisateur, puis périmètre | réponse de périmètre du 10 déc. |
 | un mois après Search Console (vers le 10 janv. 2027) | revoir l'offre payante d'API-Football (buteurs partout, ~19 $/mois) selon l'audience | périmètre, puis l'utilisateur | `perimetre/propositions/2026-12-10-fiches-match.md` |
 | quand la Philips est allumée | APK 0.15 sur la TV Philips | ux | — |
 | chaque mois | mesure de la recommandation par les assistants : 10 questions fixes à Gemini, ChatGPT et Perplexity, robots d'IA et visites venues des assistants dans Cloudflare | périmètre | `perimetre/propositions/2026-12-10-visibilite-ia.md` |
