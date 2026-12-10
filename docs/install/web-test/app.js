@@ -2388,7 +2388,7 @@
   var onbFrom = null; // the step shown last: where the bar starts from and which way the step slides in
   function onbDone() { prefs.onboarded = true; save(); location.replace("#/"); }
   /** First run, as on Android TV (0.10.0): 0 local or international, 1 ready (watch, or customize first),
-   *  2-4 leagues, length, language. */
+   *  2-3 leagues and language, only if asked for. */
   function welcomeView() {
     var step = view.step || 0, from = onbFrom;
     onbFrom = step;
