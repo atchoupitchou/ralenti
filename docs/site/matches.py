@@ -1130,8 +1130,11 @@ def ROUND_NAMES() -> set[str]:
 
 def numbered(label: str) -> bool:
     """A round with a number ("Journée 14", "Matchday 14"), not a week or a stage."""
-    week = TEXTS[L]["week_of"].split("{")[0] if L != "fr" else "Semaine du "
-    return bool(re.search(r"\d", label)) and not label.startswith(week) and label not in ROUND_NAMES()
+    if L == "fr":
+        week = label.startswith("Semaine du ")
+    else:  # the week's label, wherever its date goes ("Week of 7 Dec", "7 Ara. haftası")
+        week = bool(re.fullmatch(re.escape(TEXTS[L]["week_of"]).replace(re.escape("{date}"), ".+"), label))
+    return bool(re.search(r"\d", label)) and not week and label not in ROUND_NAMES()
 
 
 def anchor(label: str) -> str:
