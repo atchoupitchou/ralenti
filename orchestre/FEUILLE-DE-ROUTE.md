@@ -19,15 +19,15 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 | Store Samsung | forme de l'entreprise, compte Seller Office, sauvegarde du certificat d'auteur, écran VPN dans la version store | 9 déc. | `perimetre/propositions/2026-12-09-store-samsung.md` |
 | CLAUDE.md | la ligne « un seul émulateur à la fois, Android ou Tizen » | 9 déc. | — |
 | Étude de l'accueil (ux) | choisir entre les pistes A, B et C pour ~30 compétitions (les préréglages qui en sont sortis sont livrés, de 0.11 à 0.14) | 9 déc. | https://claude.ai/artifact/DJdimuuwmR7snYWrv3hkhf |
+| Mentions légales | garder le nom ou passer à la variante anonyme, prête sur la branche web (4c846b7, `legal.py --anonymous`) | 10 déc. | — |
 | Fusion dans main des branches perimetre et orchestre | accord pour qu'android fusionne (CLAUDE.md avec le rôle d'orchestrateur, feuille de route déplacée) | 10 déc. | — |
 
 ## En cours
 | Sujet | Qui | État |
 |---|---|---|
-| Constats ux pour le web : page d'un match refaite, lecteur pour match bloqué (sans « Plein écran »), page /samsung/, bouton « Regarder dans le navigateur » sur l'accueil du site, liens vers /vpn/ | web, puis android pour la fusion | sur la branche web, attendent la prochaine fusion (à confirmer par web) ; ux relit ensuite |
 | Filtre ?equipe= sur les pages de compétition (demandé par web) | android | transmis par ux |
-| Japonais dans l'appli (ja) | android, web | le site est en japonais ; Android : prochaine étape, avec la police Noto Sans JP, dans la version de test 0.15.0-test.1 ; android prévient web quand values-ja est sur main ; web : à confirmer |
-| Néerlandais, turc, grec dans l'appli (nl, tr, el) | android, web | le site est traduit ; Android : pas commencés, à faire avec ja dans 0.15.0-test.1 ; web : à confirmer |
+| Japonais dans l'appli (ja) | android, web | le site est en japonais ; Android : prochaine étape, avec la police Noto Sans JP, dans la version de test 0.15.0-test.1 ; web : tout est prêt (textes web, police, dates), attend values-ja sur main, puis reconstruit /tv-test/ |
+| Néerlandais, turc, grec dans l'appli (nl, tr, el) | android, web | le site est traduit ; Android : pas commencés, à faire avec ja dans 0.15.0-test.1 ; web : prêt, attend values-nl/tr/el, puis retire « l'appli s'ouvre en anglais pour l'instant » des sites |
 
 ## Prévu
 | Quand | Sujet | Qui | Détail |
@@ -38,6 +38,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 | à fixer | prise de contact avec Wiloo (Ligue des champions visible en France) | utilisateur | `perimetre/propositions/2026-12-09-c1-en-france.md` |
 | quand le japonais est en ligne dans l'appli | arabe (ar, de droite à gauche), pour la Saudi Pro League ; périmètre le transmet alors | android, web | `perimetre/AJOUTS.md`, étape 6 |
 | après Proton | autres affiliations : Surfshark, NordVPN, ExpressVPN | périmètre, puis l'utilisateur | `perimetre/propositions/2026-12-09-affiliation-proton.md` |
+| quand le score est dans le feed | relecture en ligne de la page d'un match (fr + une autre langue) et des liens /vpn/ | ux | — |
 | à la prochaine version de test | relecture : nl, tr, el et ja dans l'appli, heures de la J1 sur les cartes (sur la Philips) | ux | — |
 | après la page d'un match sur le web | page des versions sur TV (score, journée, autres matchs), à proposer à l'utilisateur | ux | — |
 | février 2027 | K League 1, et le coréen (ko) | périmètre, puis android et web | `perimetre/propositions/2026-12-09-japon-coree.md` |
@@ -48,6 +49,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## Fait récemment
 | Date | Quoi |
 |---|---|
+| 10 déc. | Branche web fusionnée et en ligne (4f0ba0d) : page d'un match dans l'appli web (/tv-test/), lecteur pour match bloqué, /samsung/, bouton « Regarder dans le navigateur », liens vers /vpn/ |
 | 10 déc. | Heures de coup d'envoi de la J1 dans le feed (champ kickoff, 37 matchs), lues une fois par jour sur data.j-league.or.jp |
 | 10 déc. | Version 0.14.0 publique : J1 League dans Scout |
 | 10 déc. | Site : page VPN, pages « ce qu'on voit depuis ton pays » (30 pays), mentions légales, confidentialité et à propos, en 13 langues |
