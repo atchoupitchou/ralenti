@@ -65,6 +65,25 @@
   })();
   var UI = CHOSEN_UI && ALL[CHOSEN_UI] ? CHOSEN_UI : AUTO_UI;
   document.documentElement.lang = UI;
+  /** Arabic: written right to left (app.css's mirror, made by rtl_css.py); digits stay Latin, as team names. */
+  var RTL = /^(ar|he|fa|ur)$/.test(UI);
+  document.documentElement.dir = RTL ? "rtl" : "ltr";
+  var LOC = RTL ? UI + "-u-nu-latn" : UI;
+  /** « Voir tout → » points forward, whichever way the language runs (‹ › need nothing: browsers mirror them). */
+  var FWD = RTL ? " ←" : " →";
+  /** How far a row is scrolled from its start (right to left: browsers count scrollLeft three ways). */
+  var RTL_SCROLL = !RTL ? "ltr" : (function () {
+    var d = document.createElement("div"), c = document.createElement("div");
+    d.dir = "rtl"; d.style.cssText = "position:absolute;top:-99px;width:4px;height:1px;overflow:scroll";
+    c.style.cssText = "width:8px;height:1px"; d.appendChild(c); document.documentElement.appendChild(d);
+    var kind = d.scrollLeft > 0 ? "default" : (d.scrollLeft = 1, d.scrollLeft === 0 ? "negative" : "reverse");
+    d.parentNode.removeChild(d);
+    return kind;
+  })();
+  function fromStart(el) {
+    var x = el.scrollLeft, max = el.scrollWidth - el.clientWidth;
+    return RTL_SCROLL === "negative" ? -x : RTL_SCROLL === "default" ? max - x : x;
+  }
   var TXT = ALL[UI] || ALL.en || {};
 
   /** « Indisponible ici » inside a line: « … · indisponible ici ». */
@@ -307,7 +326,7 @@
   function viewsLabel(v) {
     if (typeof v.views !== "number") return null;
     // As YouTube writes them (UX): « 120.000 » in Italian until a million; « 1,2 M » in European Portuguese.
-    var n = v.views, txt, loc = UI === "pt" ? "pt-PT" : UI, from = UI === "it" ? 1e6 : 10000;
+    var n = v.views, txt, loc = UI === "pt" ? "pt-PT" : LOC, from = UI === "it" ? 1e6 : 10000;
     try { txt = new Intl.NumberFormat(loc, n >= from ? { notation: "compact", maximumFractionDigits: n >= 1e6 ? 1 : 0 } : {}).format(n); }
     catch (e) { txt = String(n); }
     // Millions take "de" in some languages: « 1,2 M de vues », but « 15,6 k vues ».
@@ -393,7 +412,7 @@
     var k = dayKey(epoch), now = Date.now() / 1000;
     if (k === dayKey(now)) return t("today");
     if (k === dayKey(now - 86400)) return t("yesterday");
-    var d = new Date(epoch * 1000), s = d.toLocaleDateString(UI, { weekday: "long", day: "numeric", month: "long" });
+    var d = new Date(epoch * 1000), s = d.toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long" });
     if (UI === "fr" && d.getDate() === 1) s = s.replace(/\b1 /, "1er ");  // "mardi 1er décembre"
     return s.charAt(0).toUpperCase() + s.slice(1);
   }
@@ -415,7 +434,7 @@
     // Thai and Vietnamese have short forms browsers don't give: อา. จ. … and CN T2 … T7.
     if (UI === "th") wd = ["อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส."][d.getDay()];
     else if (UI === "vi") wd = d.getDay() ? "T" + (d.getDay() + 1) : "CN";
-    else try { wd = d.toLocaleDateString(KICK_US ? "en-US" : UI, { weekday: "short" }).replace(/\.$/, "").toUpperCase();
+    else try { wd = d.toLocaleDateString(KICK_US ? "en-US" : LOC, { weekday: "short" }).replace(/\.$/, "").toUpperCase();
       if (UI === "el") wd = wd.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch (e) { /* old browser */ }
     var s = UI === "ja" ? mon + "/" + day + (wd ? "(" + wd + ")" : "")
       : (wd ? wd + " " : "") + (UI === "de" ? day + "." + mon + "." : KICK_US ? mon + "/" + day : day + "/" + mon);
@@ -495,8 +514,8 @@
     var d = new Date(m.date * 1000);
     d.setDate(d.getDate() - (d.getDay() + 5) % 7);
     // "1er décembre" in French on the first of the month, as the Android app writes it.
-    var dm = UI === "fr" && d.getDate() === 1 ? "1er " + d.toLocaleDateString(UI, { month: "long" })
-      : d.toLocaleDateString(UI, { day: "numeric", month: "long" });
+    var dm = UI === "fr" && d.getDate() === 1 ? "1er " + d.toLocaleDateString(LOC, { month: "long" })
+      : d.toLocaleDateString(LOC, { day: "numeric", month: "long" });
     return t("round_week_of", dm);
   }
   /** A game's address to send, the same for both apps: ralenti.app/m/<id> (m-test/ from a test
@@ -778,13 +797,14 @@
   /** A track that scrolls sideways (trackpad, finger), with ‹ › discs on hover, hidden at either end. */
   function scrollRow(track, cls) {
     var arrow = function (dir) {
-      return button({ class: "hrow-arrow " + (dir < 0 ? "prev" : "next"), "aria-label": dir < 0 ? "‹" : "›", tabindex: "-1",
-        onclick: function () { track.scrollBy({ left: dir * track.clientWidth * 0.8, behavior: "smooth" }); } }, dir < 0 ? "‹" : "›");
+      var glyph = dir < 0 ? "‹" : "›";
+      return button({ class: "hrow-arrow " + (dir < 0 ? "prev" : "next"), "aria-label": glyph, tabindex: "-1",
+        onclick: function () { track.scrollBy({ left: (RTL ? -dir : dir) * track.clientWidth * 0.8, behavior: "smooth" }); } }, glyph);
     };
     var row = el("div", { class: "hrow" + (cls ? " " + cls : "") }, arrow(-1), track, arrow(1));
     var ends = function () {
-      row.classList.toggle("at-start", track.scrollLeft <= 2);
-      row.classList.toggle("at-end", track.scrollLeft + track.clientWidth >= track.scrollWidth - 2);
+      row.classList.toggle("at-start", fromStart(track) <= 2);
+      row.classList.toggle("at-end", fromStart(track) + track.clientWidth >= track.scrollWidth - 2);
     };
     track.addEventListener("scroll", ends, { passive: true });
     requestAnimationFrame(ends);
@@ -1026,9 +1046,10 @@
       var shelf = e.target.closest && e.target.closest(".tvh-shelf");
       if (shelf) rows.scrollTop = shelf.offsetTop - rows.offsetTop;
       if (!c) return;
-      var row = c.parentNode, pad = row.firstChild.offsetLeft;
-      if (c.offsetLeft - row.scrollLeft < pad || c.offsetLeft + c.offsetWidth - row.scrollLeft > row.clientWidth - pad)
-        row.scrollLeft = c.offsetLeft - pad;
+      var row = c.parentNode, rr = row.getBoundingClientRect(), cr = c.getBoundingClientRect();
+      var cs = getComputedStyle(row), pad = parseFloat(RTL ? cs.paddingRight : cs.paddingLeft) || 0;
+      if (cr.left < rr.left + pad || cr.right > rr.right - pad)
+        row.scrollLeft += RTL ? cr.right - (rr.right - pad) : cr.left - (rr.left + pad);
       var id = c.getAttribute("data-id");
       if (id !== tvState.hero && byId[id]) { tvState.hero = id; tvSave(); showHero(byId[id]); }
     });
@@ -1251,7 +1272,7 @@
     }
     bd.appendChild(el("div", { class: "shade" }));
     var d = new Date(m.date * 1000), day;
-    try { day = d.toLocaleDateString(UI, { weekday: "long", day: "numeric", month: "long", year: "numeric" }); } catch (e) { day = d.toDateString(); }
+    try { day = d.toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long", year: "numeric" }); } catch (e) { day = d.toDateString(); }
     var head = el("div", { class: "tvm-head" }, bd,
       el("div", { class: "tvm-id" },
         el("div", { class: "l1" }, el("span", { class: "lchip", style: "background:" + safeColor(lg.color) }, lg.name),
@@ -1674,13 +1695,13 @@
         return el("li", null, [source(v.src).short || source(v.src).name, fmtLabel(v.fmt).toLowerCase() + (v.dur ? " " + duration(v.dur) : "")]
           .concat(a.length && a.length <= 3 ? [a.map(countryName).join(", ")] : []).join(" · "));
       })),
-      hasVpnOffers() ? button({ class: "link", "data-key": "to-vpn-hidden", onclick: function () { go("#/vpn"); } }, t("vpn_headline") + " →") : null));
+      hasVpnOffers() ? button({ class: "link", "data-key": "to-vpn-hidden", onclick: function () { go("#/vpn"); } }, t("vpn_headline") + FWD) : null));
   }
 
   /** "Mardi 8 décembre, 21:00": the day in full, and the time when we know it. */
   function longWhen(m) {
     var d = new Date((m.kickoff || m.date) * 1000), s = "";
-    try { s = d.toLocaleDateString(UI, { weekday: "long", day: "numeric", month: "long" }); } catch (e) { s = d.toDateString(); }
+    try { s = d.toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long" }); } catch (e) { s = d.toDateString(); }
     s = s.charAt(0).toUpperCase() + s.slice(1);
     if (m.kickoff) try { s += ", " + d.toLocaleTimeString(UI, { hour: "2-digit", minute: "2-digit" }); } catch (e) { /* old browser */ }
     return s;
@@ -1702,7 +1723,7 @@
       // The round is said just above the title: here its matchday is enough ("Les autres matchs · Journée 6").
       var md = (m.round || {}).md;
       box.appendChild(el("div", { class: "hd" }, el("h2", null, el("span", { class: "pre" }, t("web_others") + " · "), md ? t("round_md", md) : label),
-        pages ? el("a", { href: "../match/" + m.league + "/" }, t("web_all_n", same.length + 1) + " →") : null));
+        pages ? el("a", { href: "../match/" + m.league + "/" }, t("web_all_n", same.length + 1) + FWD) : null));
       box.appendChild(el("div", { class: "mini-grid" }, same.slice(0, 30).map(function (x) {
         var best = ranked(x).filter(function (v) { return availableIn(v, prefs.country) !== false; })[0];
         var blocked = !best;
@@ -1720,7 +1741,7 @@
         return el("a", { href: "../match/" + m.league + "/?equipe=" + encodeURIComponent(String(k).split(":").pop()) },
           t("web_team_games", i ? m.away : m.home));
       });
-      links.push(el("a", { href: "../match/" + m.league + "/" }, t("web_all_rounds", lg ? lg.name : m.league) + " →"));
+      links.push(el("a", { href: "../match/" + m.league + "/" }, t("web_all_rounds", lg ? lg.name : m.league) + FWD));
       box.appendChild(el("div", { class: "team-links" }, links));
     }
     return box;
@@ -1998,7 +2019,7 @@
   }
   /** The feed's commentary languages, and the app's own even with no video in it yet. */
   var OWN_NAMES = { en: "English", fr: "Français", de: "Deutsch", es: "Español", it: "Italiano", pt: "Português", nl: "Nederlands",
-    tr: "Türkçe", el: "Ελληνικά", ja: "日本語", th: "ไทย", vi: "Tiếng Việt" };
+    tr: "Türkçe", el: "Ελληνικά", ja: "日本語", th: "ไทย", vi: "Tiếng Việt", ar: "العربية" };
   function commentaryLanguages() {
     var langs = {}, from = feed && feed.languages ? feed.languages : { en: "English" }, own = UI.slice(0, 2);
     for (var k in from) langs[k] = from[k];
@@ -2203,7 +2224,7 @@
     var isBack = BACK_KEYS[code] || k === "GoBack" || k === "BrowserBack";
     if (app.querySelector(".modal")) return false;
     if (tvHeld) {
-      if (dir === "left" || dir === "right") { move(tvHeld, dir === "left" ? -1 : 1); focusKey("ord-" + tvHeld); }
+      if (dir === "left" || dir === "right") { move(tvHeld, (dir === "left") !== RTL ? -1 : 1); focusKey("ord-" + tvHeld); }
       else if (isBack) { tvHeld = null; render(); }
       else if (!dir) return false;
       e.preventDefault(); return true;
@@ -2251,7 +2272,7 @@
   function shortDate(iso) {
     var d = new Date(iso + "T12:00:00");
     if (isNaN(d)) return iso || "";
-    try { return d.toLocaleDateString(UI, { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return iso; }
+    try { return d.toLocaleDateString(LOC, { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return iso; }
   }
   function newsView() {
     var page = el("div", { class: "page news" });
@@ -2369,7 +2390,7 @@
   function monthName(yyyyMm) {
     var m = /^(\d{4})-(\d{2})$/.exec(yyyyMm || "");
     if (!m) return yyyyMm || "";
-    try { return new Date(+m[1], +m[2] - 1, 1).toLocaleDateString(UI, { month: "long", year: "numeric" }); } catch (e) { return yyyyMm; }
+    try { return new Date(+m[1], +m[2] - 1, 1).toLocaleDateString(LOC, { month: "long", year: "numeric" }); } catch (e) { return yyyyMm; }
   }
   /** The countries where most versions of the followed leagues blocked here would play (from allow lists). */
   function unlockCountries() {
