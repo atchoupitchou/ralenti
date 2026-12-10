@@ -22,6 +22,9 @@ import shutil
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import rtl_css  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "web"
 TEST = "--test" in sys.argv[1:]
@@ -32,7 +35,7 @@ APPS = (_only,) if _only in ("web", "tv") else ("web", "tv")
 OUT = ROOT / "docs" / "install"  # each app in OUT/<app>[-test]
 RES = ROOT / "tv" / "app" / "src" / "main" / "res"
 # A language joins once the Android app has its texts (values-xx/strings.xml): the web takes most of them.
-LANGS = [l for l in ["en", "fr", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "ja", "th", "vi"]
+LANGS = [l for l in ["en", "fr", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "ja", "th", "vi", "ar"]
          if (RES / ("values" if l == "en" else "values-" + l.replace("-", "-r")) / "strings.xml").exists()]
 
 # The Android texts the web uses.
@@ -100,6 +103,17 @@ def build() -> None:
         build_app(app)
 
 
+RTL = {"ar", "he", "fa", "ur"}
+
+
+def app_css() -> str:
+    """app.css, and its right-to-left mirror once a language written right to left is built (rtl_css.py)."""
+    css = (SRC / "app.css").read_text(encoding="utf-8")
+    if RTL & set(LANGS):
+        css += "\n/* Right to left: made by web/rtl_css.py from the rules above. */\n" + rtl_css.mirror(css)
+    return css
+
+
 def build_app(app: str) -> None:
     out = OUT / (app + ("-test" if TEST else ""))
     other = ("tv" if app == "web" else "web") + ("-test" if TEST else "")
@@ -129,7 +143,7 @@ def build_app(app: str) -> None:
     out.mkdir(parents=True)
     files = {
         "strings.js": "window.RALENTI_STRINGS = " + json.dumps(table, ensure_ascii=False, sort_keys=True) + ";\n",
-        "app.css": (SRC / "app.css").read_text(encoding="utf-8"),
+        "app.css": app_css(),
         "app.js": (SRC / "app.js").read_text(encoding="utf-8"),
     }
     # Each file's own hash in its address: a new version is never served from a stale cache.

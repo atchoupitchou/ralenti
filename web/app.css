@@ -369,7 +369,18 @@ html.tv .onb-body.fwd, html.tv .onb-body.back { animation: onb-fade .25s both; }
 @font-face { font-family: "Noto Sans JP"; src: url(../assets/noto_sans_jp_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
 :lang(ja) body { font-family: Barlow, "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; word-break: auto-phrase; line-break: strict; }
 :lang(ja) h1, :lang(ja) h2, :lang(ja) h3, :lang(ja) .display, :lang(ja) .teams, :lang(ja) .welcome .three b, :lang(ja) .ltile, :lang(ja) .news-head b { font-family: "Big Shoulders", "Noto Sans JP", "Hiragino Sans", sans-serif; line-height: 1.25; }
-:lang(th) h1, :lang(th) h2, :lang(th) h3, :lang(th) .display, :lang(th) .teams { font-family: "Big Shoulders", "Noto Sans Thai", "Leelawadee UI", Tahoma, sans-serif; line-height: 1.3; }
+/* Arabic: Noto Kufi Arabic for titles and Noto Sans Arabic for text (OFL, cut to the Arabic letters), under our
+   families' names for those letters only: every rule naming Big Shoulders or Barlow draws Arabic with them, the
+   Latin letters (team names) and digits stay ours, and the files load only on a page with Arabic text. */
+@font-face { font-family: "Big Shoulders"; src: url(../assets/noto_kufi_arabic_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; size-adjust: 78%; }
+@font-face { font-family: "Barlow"; src: url(../assets/noto_sans_arabic_regular.woff2) format("woff2"); font-weight: 400; font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Barlow"; src: url(../assets/noto_sans_arabic_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+/* Spaced letters would break Arabic's joins. */
+:lang(ar) * { letter-spacing: normal !important; }
+:lang(th) h1, :lang(th) h2,:lang(th) h3, :lang(th) .display, :lang(th) .teams { font-family: "Big Shoulders", "Noto Sans Thai", "Leelawadee UI", Tahoma, sans-serif; line-height: 1.3; }
 :lang(th) body { line-height: 1.6; font-family: Barlow, "Noto Sans Thai", "Leelawadee UI", Thonburi, Tahoma, system-ui, sans-serif; }
 
 .hidden-here { margin: 16px 0; }
