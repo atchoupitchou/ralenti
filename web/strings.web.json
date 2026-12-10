@@ -53,7 +53,9 @@
     "web_ok_to_start": "OK to start",
     "web_ok_for_sound": "🔇 OK for sound",
     "web_country_from": "You are watching from",
-    "web_none_in": "No version is visible {1}."
+    "web_none_in": "No version is visible {1}.",
+    "home_more_t": "Your other competitions",
+    "home_rest": "Your competitions are resting · the rail keeps them all"
   },
   "fr": {
     "web_country": "Pays",
@@ -109,7 +111,9 @@
     "web_ok_to_start": "OK pour lancer",
     "web_ok_for_sound": "🔇 OK pour le son",
     "web_country_from": "Tu regardes depuis",
-    "web_none_in": "Aucune version n'est visible {1}."
+    "web_none_in": "Aucune version n'est visible {1}.",
+    "home_more_t": "Tes autres compétitions",
+    "home_rest": "Tes compétitions sont au repos · le rail les garde toutes"
   },
   "de": {
     "web_country": "Land",
@@ -165,7 +169,9 @@
     "web_ok_to_start": "OK zum Starten",
     "web_ok_for_sound": "🔇 OK für Ton",
     "web_country_from": "Du erscheinst in",
-    "web_none_in": "Keine Version läuft {1}."
+    "web_none_in": "Keine Version läuft {1}.",
+    "home_more_t": "Deine anderen Wettbewerbe",
+    "home_rest": "Deine Wettbewerbe pausieren · die Leiste behält sie alle"
   },
   "es": {
     "web_country": "País",
@@ -221,7 +227,9 @@
     "web_ok_to_start": "OK para empezar",
     "web_ok_for_sound": "🔇 OK para el sonido",
     "web_country_from": "Estás viendo desde",
-    "web_none_in": "Ninguna versión se ve {1}."
+    "web_none_in": "Ninguna versión se ve {1}.",
+    "home_more_t": "Tus otras competiciones",
+    "home_rest": "Tus competiciones descansan · la barra las guarda todas"
   },
   "it": {
     "web_country": "Paese",
@@ -277,7 +285,9 @@
     "web_ok_to_start": "OK per avviare",
     "web_ok_for_sound": "🔇 OK per l'audio",
     "web_country_from": "Stai guardando da",
-    "web_none_in": "Nessuna versione è visibile {1}."
+    "web_none_in": "Nessuna versione è visibile {1}.",
+    "home_more_t": "Le tue altre competizioni",
+    "home_rest": "Le tue competizioni sono ferme · la barra le tiene tutte"
   },
   "pt": {
     "web_country": "País",
@@ -333,7 +343,9 @@
     "web_ok_to_start": "OK para começar",
     "web_ok_for_sound": "🔇 OK para o som",
     "web_country_from": "Estás a ver a partir de",
-    "web_none_in": "Nenhuma versão é visível {1}."
+    "web_none_in": "Nenhuma versão é visível {1}.",
+    "home_more_t": "As tuas outras competições",
+    "home_rest": "As tuas competições estão em pausa · a barra guarda-as todas"
   },
   "th": {
     "web_country": "ประเทศ",
@@ -389,7 +401,9 @@
     "web_ok_to_start": "กด OK เพื่อเริ่ม",
     "web_ok_for_sound": "🔇 กด OK เพื่อเปิดเสียง",
     "web_country_from": "คุณกำลังดูจาก",
-    "web_none_in": "ไม่มีเวอร์ชันที่ดูได้{1}"
+    "web_none_in": "ไม่มีเวอร์ชันที่ดูได้{1}",
+    "home_more_t": "รายการอื่นของคุณ",
+    "home_rest": "รายการของคุณพักอยู่ · แถบด้านข้างยังเก็บไว้ทั้งหมด"
   },
   "vi": {
     "web_country": "Quốc gia",
@@ -445,7 +459,9 @@
     "web_ok_to_start": "OK để phát",
     "web_ok_for_sound": "🔇 OK để bật tiếng",
     "web_country_from": "Bạn đang xem từ",
-    "web_none_in": "Không có phiên bản nào xem được {1}."
+    "web_none_in": "Không có phiên bản nào xem được {1}.",
+    "home_more_t": "Các giải khác của bạn",
+    "home_rest": "Các giải của bạn đang nghỉ · thanh bên vẫn giữ tất cả"
   },
   "pt-BR": {
     "web_country": "País",
@@ -501,7 +517,9 @@
     "web_ok_to_start": "OK para começar",
     "web_ok_for_sound": "🔇 OK para o som",
     "web_country_from": "Você aparece em",
-    "web_none_in": "Nenhuma versão está disponível {1}."
+    "web_none_in": "Nenhuma versão está disponível {1}.",
+    "home_more_t": "Suas outras competições",
+    "home_rest": "Suas competições estão em pausa · a barra guarda todas"
   },
   "nl": {
     "web_country": "Land",
@@ -557,7 +575,9 @@
     "web_ok_to_start": "OK om te starten",
     "web_ok_for_sound": "🔇 OK voor geluid",
     "web_country_from": "Je kijkt vanuit",
-    "web_none_in": "Geen enkele versie is zichtbaar {1}."
+    "web_none_in": "Geen enkele versie is zichtbaar {1}.",
+    "home_more_t": "Je andere competities",
+    "home_rest": "Je competities rusten · de balk bewaart ze allemaal"
   },
   "tr": {
     "web_country": "Ülke",
@@ -613,7 +633,9 @@
     "web_ok_to_start": "Başlatmak için OK",
     "web_ok_for_sound": "🔇 Ses için OK",
     "web_country_from": "Şuradan izliyorsun",
-    "web_none_in": "{1} hiçbir sürüm izlenemiyor."
+    "web_none_in": "{1} hiçbir sürüm izlenemiyor.",
+    "home_more_t": "Diğer turnuvaların",
+    "home_rest": "Turnuvaların ara verdi · kenar çubuğu hepsini tutuyor"
   },
   "el": {
     "web_country": "Χώρα",
@@ -669,7 +691,9 @@
     "web_ok_to_start": "OK για έναρξη",
     "web_ok_for_sound": "🔇 OK για ήχο",
     "web_country_from": "Βλέπεις από",
-    "web_none_in": "Καμία έκδοση δεν είναι διαθέσιμη {1}."
+    "web_none_in": "Καμία έκδοση δεν είναι διαθέσιμη {1}.",
+    "home_more_t": "Οι άλλες διοργανώσεις σου",
+    "home_rest": "Οι διοργανώσεις σου έχουν διακοπή · η στήλη τις κρατά όλες"
   },
   "ja": {
     "web_country": "国",
@@ -725,6 +749,8 @@
     "web_ok_to_start": "OKで再生",
     "web_ok_for_sound": "🔇 OKで音声オン",
     "web_country_from": "視聴地域",
-    "web_none_in": "{1}視聴できる動画はありません。"
+    "web_none_in": "{1}視聴できる動画はありません。",
+    "home_more_t": "その他の大会",
+    "home_rest": "大会はお休み中 · サイドバーにすべて残っています"
   }
 }

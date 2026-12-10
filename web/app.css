@@ -895,3 +895,6 @@ html.tv .place-btn:focus, html.tv .scope-switch:focus { outline: none; border-co
 /* Muted for a while: the « 🔇 OK pour le son » pill alone, bottom left, above YouTube's bottom row. */
 .tvp-ctl.mini { background: none; }
 .tvp-ctl.mini > :not(:first-child), .tvp-ctl.mini .pp, .tvp-ctl.mini .ti, .tvp-ctl.mini .src { display: none; }
+/* « Tes autres compétitions »: a tile per competition, its code on its colour. */
+.tvc.tvl .pic { display: grid; place-items: center; }
+.tvc.tvl .code { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: calc(34 * var(--dp)); color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
