@@ -1,7 +1,8 @@
 /*
- * Ralenti on the web (ralenti.app/tv): the feed by day, a game page with the player and its
- * versions, the first-run questions and the settings. Mirrors the Android app (tv/), with the
- * same ranking. Plain ES2017 without modules, so TV browsers from Tizen 4 / webOS 4 run it.
+ * Ralenti on the web, two apps from this file (web/build.py): ralenti.app/web for phones and computers
+ * (the feed by day, a game page with the player and its versions, the first-run questions, the
+ * settings) and ralenti.app/tv for TVs, screen for screen as Android TV. Mirrors the Android app (tv/),
+ * with the same ranking. Plain ES2017 without modules, so TV browsers from Tizen 4 / webOS 4 run it.
  */
 (function () {
   "use strict";
@@ -9,8 +10,9 @@
   // ---------- Platform ----------
 
   var UA = navigator.userAgent;
-  var TV = /Tizen|Web0S|webOS|SMART-TV|SmartTV|NetCast|BRAVIA|HbbTV|CrKey|AFT/i.test(UA) ||
-    /[?&]tv=1/.test(location.search);
+  // Which of the two apps this is (web/build.py writes it in index.html); without it, the device decides.
+  var TV = window.RALENTI_APP ? window.RALENTI_APP === "tv"
+    : /Tizen|Web0S|webOS|SMART-TV|SmartTV|NetCast|BRAVIA|HbbTV|CrKey|AFT/i.test(UA) || /[?&]tv=1/.test(location.search);
   if (TV) document.documentElement.classList.add("tv");
   // A mouse or a trackpad (a computer): "click", not "touch".
   var MOUSE = !TV && !!(window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches);
@@ -310,6 +312,9 @@
     lock: '<svg viewBox="0 0 24 24"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-9-2a3 3 0 0 1 6 0v2H9z"/></svg>',
     play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
     person: '<svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4 0-9 2-9 5.5V21h18v-1.5C21 16 16 14 12 14z"/></svg>',
+    voice: '<svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="4"/><path d="M9 15c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm7.76-9.64-1.68 1.69c.84 1.18.84 2.71 0 3.89l1.68 1.69c2.02-2.02 2.02-5.07 0-7.27zM20.07 2l-1.63 1.63c2.77 3.02 2.77 7.56 0 10.74L20.07 16c3.9-3.89 3.91-9.95 0-14z"/></svg>',
+    home: '<svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>',
+    star: '<svg viewBox="0 0 24 24"><path d="M12 17.3 18.2 21l-1.6-7L22 9.2l-7.2-.6L12 2 9.2 8.6 2 9.2 7.5 14l-1.7 7z"/></svg>',
     pin: '<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>'
   };
   /** A country's flag as a small picture (flags/, flag-icons): Windows and older TVs don't draw
@@ -449,9 +454,10 @@
       : d.toLocaleDateString(UI, { day: "numeric", month: "long" });
     return t("round_week_of", dm);
   }
-  /** A game's address to send, without the # robots never read: ralenti.app/tv/m/<id>. */
+  /** A game's address to send, the same for both apps: ralenti.app/m/<id> (m-test/ from a test
+   *  build). The server sends a TV to /tv/ and anything else to /web/, and gives the link its preview. */
   function shareUrl(m) {
-    return location.origin + location.pathname.replace(/[^\/]*$/, "") + "m/" + encodeURIComponent(m.id);
+    return location.origin + (/-test\//.test(location.pathname) ? "/m-test/" : "/m/") + encodeURIComponent(m.id);
   }
   /** A phone's share sheet; with a mouse, the link is copied. */
   function canShare() { return !!navigator.share && !MOUSE; }
@@ -552,7 +558,7 @@
       app.textContent = "";
       add(app, view.name === "game" ? gameView() : view.name === "settings" ? settingsView()
         : view.name === "vpn" ? vpnView() : view.name === "teams" ? teamsView() : view.name === "news" ? newsView()
-        : view.name === "welcome" ? welcomeView() : homeView());
+        : view.name === "welcome" ? welcomeView() : TV ? tvHomeView() : homeView());
     }
     if (focusedKey) {
       var again = app.querySelector('[data-key="' + focusedKey + '"]');
@@ -686,6 +692,225 @@
       button({ class: "link", "data-key": "more-leagues", onclick: function () { focusOnShow = "preset-" + prefs.preset; go("#/settings"); } }, t("more_leagues"))));
     root.appendChild(footer());
     return root;
+  }
+
+
+  // ---------- The TV home (ralenti.app/tv): Android TV's Home.kt, screen for screen ----------
+  // A rail of leagues on the left, the focused game large at the top over its picture, then a row
+  // per league that scrolls sideways (Derniers matchs first). Sizes in Android's dp: --dp is 1/960
+  // of the screen's width, as a 1080p TV draws Android's 960 dp.
+
+  var tvState = { league: null, fmt: null, hero: null };
+  try { var tvSaved = JSON.parse(sessionStorage.getItem(STORE + ".tvhome")); if (tvSaved) tvState = tvSaved; } catch (e) { /* keep */ }
+  function tvSave() { try { sessionStorage.setItem(STORE + ".tvhome", JSON.stringify(tvState)); } catch (e) { /* ignore */ } }
+
+  /** The newest round of a league's games (Clubs.kt latestRound): its round label, else its day. */
+  function latestRound(items) {
+    if (!items.length) return items;
+    var k = roundLabel(items[0][0]) || dayKey(items[0][0].date);
+    return items.filter(function (p) { return (roundLabel(p[0]) || dayKey(p[0].date)) === k; });
+  }
+  function byTier(items) {
+    return items.map(function (p, i) { return [p, i]; })
+      .sort(function (a, b) { return tierRank(a[0][0]) - tierRank(b[0][0]) || a[1] - b[1]; })
+      .map(function (x) { return x[0]; });
+  }
+  /** Theme.kt vivid: a dark league colour lightened so it shows on the background. */
+  function vivid(c) {
+    c = safeColor(c);
+    var h = c.length === 4 ? c.replace(/^#(.)(.)(.)$/, "#$1$1$2$2$3$3") : c.slice(0, 7);
+    var rgb = [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); });
+    var lin = rgb.map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    if (0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2] >= 0.12) return h;
+    return "rgb(" + rgb.map(function (v) { return Math.round(v + (255 - v) * 0.3); }).join(",") + ")";
+  }
+  var CUPS = ["ucl", "uel", "uecl", "unl"];
+  // Theme.kt Crest: not the club's badge, a coloured roundel with its short name, the colour picked
+  // from the name as Android does (Java's String.hashCode), so a club has the same colour on both.
+  var CREST_PALETTE = ["#E53935", "#1E88E5", "#43A047", "#FB8C00", "#8E24AA", "#00ACC1",
+    "#FDD835", "#6D4C41", "#3949AB", "#D81B60", "#00897B", "#546E7A"];
+  var NOISE = ["fc", "cf", "ac", "as", "sc", "ss", "de", "la", "le", "the", "al"];
+  var NBA_CODES = { Hawks: "ATL", Celtics: "BOS", Nets: "BKN", Hornets: "CHA", Bulls: "CHI", Cavaliers: "CLE", Mavericks: "DAL",
+    Nuggets: "DEN", Pistons: "DET", Warriors: "GSW", Rockets: "HOU", Pacers: "IND", Clippers: "LAC", Lakers: "LAL", Grizzlies: "MEM",
+    Heat: "MIA", Bucks: "MIL", Timberwolves: "MIN", Pelicans: "NOP", Knicks: "NYK", Thunder: "OKC", Magic: "ORL", "76ers": "PHI",
+    Suns: "PHX", "Trail Blazers": "POR", Kings: "SAC", Spurs: "SAS", Raptors: "TOR", Jazz: "UTA", Wizards: "WAS" };
+  function javaHash(str) { var h = 0; for (var i = 0; i < str.length; i++) h = (Math.imul(h, 31) + str.charCodeAt(i)) | 0; return h; }
+  function teamAbbrev(name) {
+    if (NBA_CODES[name]) return NBA_CODES[name];
+    var w = name.split(/[ -]/).filter(function (x) { return x && NOISE.indexOf(x.toLowerCase()) < 0; });
+    var a = !w.length ? name.slice(0, 3) : w.length === 1 ? w[0].slice(0, 3) : w.length === 2 ? w[0].slice(0, 1) + w[1].slice(0, 2)
+      : w.slice(0, 3).map(function (x) { return x.slice(0, 1); }).join("");
+    return a.toUpperCase();
+  }
+  function crest(name) {
+    var c = CREST_PALETTE[(javaHash(name) & 0x7fffffff) % CREST_PALETTE.length];
+    var light = c === "#FDD835";
+    return el("span", { class: "crest" + (light ? " light" : ""), style: "--c:" + c, "aria-hidden": "true" }, teamAbbrev(name));
+  }
+  function maxres(id) { return "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg"; }
+
+  function tvShelves() {
+    var leagues = followed(), lk = tvState.league, fmt = tvState.fmt;
+    var inScope = feed.matches.slice().sort(function (a, b) { return b.date - a.date; }).filter(function (m) {
+      return (lk ? m.league === lk : prefs.leagues.indexOf(m.league) >= 0) && teamShown(m);
+    });
+    var counts = {}, hidden = {}, picked = [];
+    inScope.forEach(function (m) {
+      var vs = fmt ? m.videos.filter(function (v) { return v.fmt === fmt; }) : m.videos;
+      m.videos.forEach(function (v) { if (visibleHere(v)) counts[v.fmt] = (counts[v.fmt] || 0) + 1; });
+      if (!vs.length) return;
+      var here = vs.filter(visibleHere);
+      if (!here.length) { hidden[m.league] = (hidden[m.league] || 0) + 1; return; }
+      picked.push([m, ranked({ league: m.league, videos: here }, fmt)[0]]);
+    });
+    var shelves = [];
+    if (!lk) {
+      if (leagues.length > 1 && picked.length) shelves.push({ key: "latest", title: t("latest"), items: picked.slice(0, 15), latest: true, showLeague: true });
+      leagues.forEach(function (lg) {
+        shelves.push({ key: lg.key, title: lg.name, league: lg, hidden: hidden[lg.key] || 0,
+          items: byTier(latestRound(picked.filter(function (p) { return p[0].league === lg.key; }))) });
+      });
+    } else {
+      var groups = [], byKey = {};
+      picked.forEach(function (p) {
+        var k = roundLabel(p[0]) || dayLabel(p[0].date);
+        if (!byKey[k]) { byKey[k] = []; groups.push(k); }
+        byKey[k].push(p);
+      });
+      groups.forEach(function (k) { shelves.push({ key: k, title: k, league: leaguesByKey[lk], items: byTier(byKey[k]), inLeague: true }); });
+    }
+    return { shelves: shelves, counts: counts };
+  }
+
+  function tvHomeView() {
+    var root = el("div", { class: "tvh" });
+    if (!feed) {
+      root.appendChild(el("div", { class: "tvh-empty" }, el("img", { src: "../assets/logo.svg", alt: "" }),
+        el("p", null, feedError ? t("feed_error", feedError) : t("loading")),
+        feedError ? button({ class: "btn", onclick: loadFeed }, t("retry")) : null));
+      return root;
+    }
+    if (tvState.league && prefs.leagues.indexOf(tvState.league) < 0) tvState.league = null;
+    var data = tvShelves(), shelves = data.shelves;
+    var byId = {};
+    shelves.forEach(function (s) { s.items.forEach(function (p) { byId[p[0].id] = p; }); });
+    var first = shelves.filter(function (s) { return s.items.length; })[0];
+    var hero = (tvState.hero && byId[tvState.hero]) || (first && first.items[0]);
+
+    var backdrop = el("div", { class: "tvh-bd" });
+    var heroBox = el("div", { class: "tvh-hero" });
+    function showHero(p) {
+      backdrop.textContent = ""; heroBox.textContent = "";
+      if (!p) return;
+      var m = p[0], v = p[1], lg = leaguesByKey[m.league] || { name: m.league, color: "#888" };
+      var img = el("img", { alt: "", src: maxres(v.id) });
+      img.onerror = function () { if (img.src !== thumb(v.id)) img.src = thumb(v.id); };
+      backdrop.appendChild(img);
+      backdrop.appendChild(el("div", { class: "shade" }));
+      var src = source(v.src), blocked = availableIn(v, prefs.country) === false;
+      heroBox.appendChild(el("div", { class: "l1" },
+        tvState.league ? null : el("span", { class: "lchip", style: "background:" + safeColor(lg.color) }, lg.name),
+        el("span", { class: "when" }, kickLabel(m))));
+      heroBox.appendChild(el("div", { class: "l2" }, crest(m.home), el("span", null, m.home), el("i", null, "VS"), crest(m.away), el("span", null, m.away)));
+      // Channel, spoken language (a voice and a flag), length: a dot only between two of them (UX).
+      var facts = [src.official ? null : el("span", null, src.short || src.name),
+        v.lang ? el("span", { class: "lang", title: (feed.languages || {})[v.lang] || v.lang },
+          el("span", { class: "voice", html: ICON.voice }), flag(langCountry(v.lang, src.country) || "")) : null,
+        el("span", null, fmtLabel(v.fmt) + (v.dur ? " " + duration(v.dur) : ""))].filter(Boolean);
+      heroBox.appendChild(el("div", { class: "l3" },
+        facts.map(function (f, i) { return i ? [el("i", null, "·"), f] : f; }),
+        blocked ? el("span", { class: "pill warn" }, el("span", { class: "ico", html: ICON.lock }), t("not_in", prefs.country || "")) : null,
+        m.videos.length > 1 ? el("span", { class: "muted" }, t("versions_n", m.videos.length)) : null));
+    }
+    showHero(hero);
+
+    // Top bar: the lengths, then (International) where you are, Local/International, favourites, settings.
+    var local = prefs.onlyHere;
+    function topBtn(key, icon, label, onclick, extra) {
+      return button({ class: "tvh-tb icon-only" + (extra || ""), "data-key": key, "aria-label": label, onclick: onclick },
+        el("span", { class: "ic", html: icon }), el("span", { class: "tip", "aria-hidden": "true" }, label));
+    }
+    var bar = el("div", { class: "tvh-top" },
+      el("div", { class: "tabs" },
+        [[null, "tab_all"], ["short", "tab_short"], ["extended", "tab_extended"], ["condensed", "tab_condensed"]].map(function (f) {
+          if (f[0] && !data.counts[f[0]] && tvState.fmt !== f[0]) return null;
+          return button({ class: "tvh-tab" + (tvState.fmt === f[0] ? " on" : ""), "data-key": "fmt-" + f[0],
+            onclick: function () { tvState.fmt = f[0]; tvState.hero = null; tvSave(); render(); } }, t(f[1]));
+        })),
+      local || !hasVpnOffers() ? null : topBtn("to-vpn-top", ICON.pin,
+        (prefs.country ? prefs.country + " · " : "") + t(vpnState() === "on" ? "vpn_state_on" : "vpn_state_off"),
+        function () { go("#/vpn"); }, vpnState() === "on" ? " hi" : ""),
+      button({ class: "tvh-mode icon-only", "data-key": "mode", role: "switch", "aria-checked": local ? "true" : "false",
+        "aria-label": t("only_here"), onclick: function () { setLocal(!local); } },
+        el("span", { class: local ? "on" : "" }, prefs.country ? [flag(prefs.country), " "] : null, t("only_here_on")),
+        el("span", { class: local ? "" : "on" }, "🌍 " + t("only_here_off")),
+        el("span", { class: "tip", "aria-hidden": "true" }, t(local ? "switch_to_intl" : "switch_to_local"))),
+      topBtn("sources", ICON.star, t("best_channels"), function () { go("#/sources"); }),
+      topBtn("settings", ICON.gear, t("settings"), function () { go("#/settings"); }));
+
+    var rows = el("div", { class: "tvh-rows" });
+    shelves.forEach(function (s) {
+      if (!s.items.length && tvState.league) return;
+      var color = s.latest ? "var(--accent)" : vivid(s.league && s.league.color);
+      var box = el("section", { class: "tvh-shelf", "data-shelf": s.key },
+        el("h2", null, el("b", { style: "background:" + color }), s.title,
+          s.latest ? el("i", { class: "dot" }) : s.league && !s.inLeague ? el("span", { class: "em" }, CUPS.indexOf(s.league.key) >= 0 ? "\uD83C\uDFC6" : sportEmoji(s.league.sport)) : null));
+      if (!s.items.length) box.appendChild(s.hidden
+        ? el("div", { class: "tvh-note" }, tn("hidden_here", s.hidden),
+          button({ class: "btn ghost", "data-key": "intl-" + s.key, onclick: function () { setLocal(false); } }, t("hidden_here_action")))
+        : el("div", { class: "tvh-note" }, t("no_highlights", s.title)));
+      else box.appendChild(el("div", { class: "tvh-row" }, s.items.map(function (p) { return tvCard(p[0], p[1], s.showLeague); })));
+      rows.appendChild(box);
+    });
+    if (!tvState.league) rows.appendChild(el("div", { class: "tvh-more" },
+      button({ class: "link", "data-key": "more-leagues", onclick: function () { focusOnShow = "preset-" + prefs.preset; go("#/settings"); } }, t("more_leagues"))));
+
+    // The focused card: the banner describes it, its row scrolls to it, and the rows put it right under the banner.
+    rows.addEventListener("focusin", function (e) {
+      var c = e.target.closest && e.target.closest(".tvc");
+      var shelf = e.target.closest && e.target.closest(".tvh-shelf");
+      if (shelf) rows.scrollTop = shelf.offsetTop - rows.offsetTop;
+      if (!c) return;
+      var row = c.parentNode, pad = row.firstChild.offsetLeft;
+      if (c.offsetLeft - row.scrollLeft < pad || c.offsetLeft + c.offsetWidth - row.scrollLeft > row.clientWidth - pad)
+        row.scrollLeft = c.offsetLeft - pad;
+      var id = c.getAttribute("data-id");
+      if (id !== tvState.hero && byId[id]) { tvState.hero = id; tvSave(); showHero(byId[id]); }
+    });
+
+    var rail = el("nav", { class: "tvh-rail" },
+      el("div", { class: "logo" }, el("img", { src: "../assets/logo.svg", alt: "Ralenti" })),
+      railItem(null, el("span", { class: "ic", html: ICON.home }), t("all_leagues")),
+      el("div", { class: "leagues" }, followed().map(function (lg) {
+        return railItem(lg.key, el("span", { class: "code", style: "background:" + safeColor(lg.color) }, leagueCode(lg.key, lg.name)), lg.name);
+      })));
+    function railItem(key, icon, label) {
+      return button({ class: "tvh-ri" + (tvState.league === key ? " on" : ""), "data-key": "rail-" + (key || "all"), "aria-label": label,
+        onclick: function () {
+          tvState.league = key; tvState.hero = null; tvSave(); render();
+          var c = app.querySelector(".tvc"); if (c) c.focus();
+        } }, icon, el("span", { class: "name" }, label));
+    }
+
+    root.appendChild(backdrop);
+    root.appendChild(el("div", { class: "tvh-main" }, el("div", { class: "tvh-head" }, bar, heroBox), rows));
+    root.appendChild(rail);
+    return root;
+  }
+
+  /** A card as on Android TV: the picture with its length (and the league on Derniers matchs), then the teams and one line. */
+  function tvCard(m, v, showLeague) {
+    var lg = leaguesByKey[m.league] || { name: m.league, color: "#888" };
+    var blocked = availableIn(v, prefs.country) === false;
+    var src = source(v.src);
+    var line = youtubeOnly(v) ? t("opens_youtube") : (src.official ? [] : [src.short || src.name]).concat([kickLabel(m)]).join(" · ");
+    return button({ class: "tvc", "data-key": "m-" + m.id, "data-id": m.id, onclick: function () { go("#/m/" + encodeURIComponent(m.id)); } },
+      el("div", { class: "pic" }, thumbImg(v.id),
+        showLeague ? el("span", { class: "lchip", style: "background:" + safeColor(lg.color) }, lg.name) : null,
+        blocked ? el("span", { class: "lock", html: ICON.lock }) : null,
+        v.dur ? el("span", { class: "dur" }, duration(v.dur)) : null),
+      el("div", { class: "t1" }, m.home + " vs " + m.away),
+      el("div", { class: "t2" }, line));
   }
 
   /** "Teams · all" on a league's page, to the team picker; nothing for a league without a team list. */
@@ -1501,7 +1726,7 @@
   }
   function focusFirst() {
     // In order of preference (one selector list would pick whichever comes first on the page).
-    var order = [".card", ".shield", ".option.on", ".chip.on", ".btn", ".focusable"];
+    var order = [".tvc", ".card", ".shield", ".option.on", ".chip.on", ".btn", ".focusable"];
     for (var i = 0; i < order.length; i++) {
       var pick = app.querySelector(order[i]);
       if (pick) { pick.focus({ preventScroll: true }); return; }
@@ -1528,6 +1753,8 @@
       var score = main + side * 1.5 + off * 0.1;
       if (score < bestScore) { bestScore = score; best = e; }
     });
+    var rail = best && best.closest && best.closest(".tvh-rail");
+    if (rail && !rail.contains(cur)) best = rail.querySelector(".tvh-ri.on") || best;
     if (best) {
       best.focus({ preventScroll: true });
       best.scrollIntoView({ block: "nearest", inline: "nearest" });

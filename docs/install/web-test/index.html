@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ralenti</title>
+<meta name="description" content="Ralenti: your games’ highlights, nothing else.">
+<meta name="theme-color" content="#0A1610">
+<script>
+  // Two apps: /web/ (phones, computers) and /tv/ (TVs, as Android TV). A device in the wrong one goes
+  // to the other before anything loads, with the same #/… (saved links and home-screen icons keep
+  // working); ?tv=1 keeps a computer in /tv/ for tests.
+  window.RALENTI_APP = "web";
+  (function () {
+    var tv = /Tizen|Web0S|webOS|SMART-TV|SmartTV|NetCast|BRAVIA|HbbTV|CrKey|AFT/i.test(navigator.userAgent) || /[?&]tv=1/.test(location.search);
+    if (tv === (window.RALENTI_APP === "tv")) return;
+    var to = location.pathname.replace(/\/web-test\/.*$/, "/tv-test/");
+    if (to !== location.pathname) location.replace(to + location.search + location.hash);
+  })();
+</script>
+<!-- Link previews: in French, as the site's root (a game's own preview needs the server, the # never reaches it). -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ralenti">
+<meta property="og:url" content="https://ralenti.app/web/">
+<meta property="og:title" content="Ralenti : les résumés de tes matchs, rien d’autre">
+<meta property="og:description" content="Les résumés que les ligues et les diffuseurs publient sur YouTube, triés pour toi. Gratuit, sans pub, sans compte.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://ralenti.app/assets/og-fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ralenti, tous les résumés de tes matchs au même endroit">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ralenti">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ralenti-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="stylesheet" href="app.css?v=4c9ea707d3">
+</head>
+<body>
+<div id="app" aria-live="polite"></div>
+<div id="toast" role="status"></div>
+<noscript><p style="padding:2rem">Ralenti needs JavaScript.</p></noscript>
+<script src="strings.js?v=300d3a6991"></script>
+<script src="app.js?v=92b7d37271"></script>
+<div style="position:fixed;left:0;bottom:0;z-index:99;padding:2px 8px;background:#ff3b30;color:#fff;font:700 12px sans-serif;pointer-events:none">TEST</div>
+</body>
+</html>
