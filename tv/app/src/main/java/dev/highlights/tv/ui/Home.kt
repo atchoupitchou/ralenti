@@ -50,6 +50,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Settings
@@ -675,6 +676,13 @@ fun MatchCard(m: Match, v: Video, league: League?, state: UiState, showLeague: B
                         contentAlignment = Alignment.Center) {
                         Icon(Icons.Default.Lock, null, tint = Color.White, modifier = Modifier.size(14.dp))
                     }
+                } else if (opensInYouTube(v, state)) {
+                    // Only opens in YouTube: YouTube's red play mark in the corner, as the lock is.
+                    Box(Modifier.align(Alignment.TopEnd).padding(8.dp).size(width = 28.dp, height = 20.dp)
+                        .background(Color(0xFFFF0033), RoundedCornerShape(6.dp)), contentAlignment = Alignment.Center) {
+                        Icon(Icons.Default.PlayArrow, stringResource(R.string.opens_youtube), tint = Color.White,
+                            modifier = Modifier.size(16.dp))
+                    }
                 }
                 if (v.dur != null) {
                     Pill(formatDuration(v.dur), Modifier.align(Alignment.BottomEnd).padding(6.dp),
@@ -689,10 +697,8 @@ fun MatchCard(m: Match, v: Video, league: League?, state: UiState, showLeague: B
             val src = state.feed?.sources?.get(v.src)
             // The league's own channel goes unsaid: the row and the picture already name the league.
             val channel = if (src?.official == true) null else src?.short ?: src?.name ?: v.src
-            // A version that only opens in YouTube says so here, in place of the channel and date.
-            // On its own, so it is never cut: the banner above already names the channel.
-            val line = if (opensInYouTube(v, state)) listOf(stringResource(R.string.opens_youtube))
-                else listOfNotNull(channel, LocalContext.current.matchDate(m))
+            // Channel and day for every card; one that only opens in YouTube has the mark on its picture.
+            val line = listOfNotNull(channel, LocalContext.current.matchDate(m))
             Text(line.joinToString(" · "),
                 color = Muted, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
