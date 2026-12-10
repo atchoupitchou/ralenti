@@ -3,15 +3,15 @@
 Sports highlights from YouTube: a Python crawler (`backend/`) builds a static `feed.json`, served
 with the install site from GitHub Pages at ralenti.app; clients read it.
 
-## Four agents work in parallel
+## Five agents work in parallel
 
-| | Android / Android TV | Web (`ralenti.app/tv`, for Tizen, webOS, iOS, browsers) | Scope (product) | UX / UI (review) |
-|---|---|---|---|---|
-| Folder | `~/git/youtube` | `~/git/youtube/.claude/worktrees/web` | `~/git/youtube/.claude/worktrees/perimetre` | `~/git/youtube/.claude/worktrees/ux` |
-| Branch | `main` | `web` | `perimetre` | `ux` |
-| herdr tab | `Ralenti.app / android` | `Ralenti.app / web` | `Ralenti.app / perimetre` | `Ralenti.app / ux` |
-| Address (9 Dec 2026) | `t1q`, also named `android` | `t17` | `t1v` | `t1w` |
-| Owns | `tv/`, `backend/`, `docs/site/matches.py` | `web/`, the install site: `docs/site/build.py` and `docs/install/` | `perimetre/` | `ux/` |
+| | Android / Android TV | Web (`ralenti.app/tv`, for Tizen, webOS, iOS, browsers) | Scope (product) | UX / UI (review) | Orchestrator |
+|---|---|---|---|---|---|
+| Folder | `~/git/youtube` | `~/git/youtube/.claude/worktrees/web` | `~/git/youtube/.claude/worktrees/perimetre` | `~/git/youtube/.claude/worktrees/ux` | `~/git/youtube/.claude/worktrees/orchestre` |
+| Branch | `main` | `web` | `perimetre` | `ux` | `orchestre` |
+| herdr tab | `Ralenti.app / android` | `Ralenti.app / web` | `Ralenti.app / perimetre` | `Ralenti.app / ux` | `Ralenti.app / orchestrateur` |
+| Address (9 Dec 2026) | `t1q`, also named `android` | `t17` | `t1v` | `t1w` | (to fill in when started) |
+| Owns | `tv/`, `backend/`, `docs/site/matches.py` | `web/`, the install site: `docs/site/build.py` and `docs/install/` | `perimetre/` | `ux/` | `orchestre/`, with `orchestre/FEUILLE-DE-ROUTE.md` |
 
 Names: "main" and "android" are the same agent, and so are "web" and "t17". An address changes when
 a terminal is started again: before `hc send`, check with `hc ls` (the `where` column gives the
@@ -25,6 +25,12 @@ tab), and whoever restarts an agent updates the Address row.
   slow, unclear or unpleasant to use, in `ux/`. It writes no code and decides nothing: once the user
   picks a finding, it hands it to Android or web with `hc send`. It reviews each release before
   it is published; its role is in `ux/README.md`.
+- The orchestrator keeps `orchestre/FEUILLE-DE-ROUTE.md` true: what is waiting on the user, what
+  is in progress and by whom, what is planned and when, what was done lately. It is the user's one
+  page to see the whole project. The other agents tell it with `hc send` when a step starts or ends.
+  It follows up on stalled work and on dates that come due, and reminds the user of decisions they
+  owe, a few at a time. It writes no code, decides nothing, publishes nothing, and does not hand out
+  work: scope hands out product work, UX its findings, main releases.
 
 - Stay in your own folders. `backend/`, `docs/site/matches.py`, `.github/` and `cloudflare/` belong
   to the main side; the web side asks before touching them. The match pages are built from the
@@ -43,7 +49,7 @@ tab), and whoever restarts an agent updates the Address row.
   - What changed lives in `tv/app/src/main/assets/changelog.json` (one entry per x.y, in the eight
     languages): the app shows it, the workflow publishes it as `ralenti.app/changelog.json` and
     takes `version.json`'s notes from it, and `tv/release_notes.py X.Y.Z` writes the release body.
-- The web and scope branches are merged into `main` at each finished step, after the user agrees.
+- The web, scope, UX and orchestrator branches are merged into `main` at each finished step, after the user agrees.
 - Tell the other agents about anything that crosses over (feed format, strings, site), with
   `hc send <terminal> "…"` (herdr; `hc ls` shows who is where).
 
