@@ -1600,7 +1600,7 @@
   }
   /** A flag for a language: the channel's own country when it speaks it, else the usual one. */
   function langCountry(lang, srcCountry) {
-    var usual = { en: "GB", fr: "FR", es: "ES", de: "DE", it: "IT", pt: "PT", nl: "NL", tr: "TR", ar: "SA", th: "TH", vi: "VN", el: "GR" };
+    var usual = { en: "GB", fr: "FR", es: "ES", de: "DE", it: "IT", pt: "PT", nl: "NL", tr: "TR", ar: "SA", th: "TH", vi: "VN", el: "GR", ja: "JP", ko: "KR" };
     var same = { en: ["GB", "US", "AU", "IE", "CA"], fr: ["FR", "BE", "CH", "CA"], es: ["ES", "MX", "AR", "LATAM"],
       de: ["DE", "AT", "CH"], pt: ["PT", "BR"], ar: ["SA", "AE", "QA"] };
     return (same[lang] || []).indexOf(srcCountry) >= 0 ? srcCountry : (usual[lang] || "INT");
@@ -1867,8 +1867,17 @@
         el("span", { class: "count" }, t("preset_count", plan.leagues.length, gamesPerWeek(plan.leagues))));
     }));
   }
+  /** The feed's commentary languages, and the app's own even with no video in it yet. */
+  var OWN_NAMES = { en: "English", fr: "Français", de: "Deutsch", es: "Español", it: "Italiano", pt: "Português", nl: "Nederlands",
+    tr: "Türkçe", el: "Ελληνικά", ja: "日本語", th: "ไทย", vi: "Tiếng Việt" };
+  function commentaryLanguages() {
+    var langs = {}, from = feed && feed.languages ? feed.languages : { en: "English" }, own = UI.slice(0, 2);
+    for (var k in from) langs[k] = from[k];
+    if (!langs[own] && OWN_NAMES[own]) langs[own] = OWN_NAMES[own];
+    return langs;
+  }
   function languageOptions(onChange) {
-    var langs = feed && feed.languages ? feed.languages : { en: "English" };
+    var langs = commentaryLanguages();
     return el("div", { class: "wrapchips" }, Object.keys(langs).map(function (code) {
       return button({ class: "chip" + (prefs.language === code ? " on" : ""), "data-key": "l-" + code,
         onclick: function () { prefs.language = code; save(); onChange(); } }, langs[code]);
@@ -1962,7 +1971,7 @@
     })), tvHeld ? el("p", { class: "tvs-moving" }, t("order_moving")) : null);
   }
   function tvLanguages() {
-    var langs = feed && feed.languages ? feed.languages : { en: "English" };
+    var langs = commentaryLanguages();
     return el("div", { class: "tvs-langs" }, Object.keys(langs).map(function (code) {
       var cc = langCountry(code);
       if (cc === "INT") cc = null;
