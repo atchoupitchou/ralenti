@@ -67,6 +67,8 @@
   document.documentElement.lang = UI;
   var TXT = ALL[UI] || ALL.en || {};
 
+  /** « Indisponible ici » inside a line: « … · indisponible ici ». */
+  function lowerFirst(str) { return str ? str.charAt(0).toLocaleLowerCase(UI) + str.slice(1) : str; }
   /** t("not_in", "France"): {1}, {2}… replaced. */
   function t(key) {
     var s = TXT[key]; if (s == null) s = (ALL.en || {})[key]; if (s == null) return key;
@@ -1713,7 +1715,7 @@
           el("div", { class: "sc" }, el("span", null, x.home),
             x.score && !noSpoil() ? el("b", null, x.score.home + "–" + x.score.away) : el("i", null, "–"), el("span", null, x.away)),
           el("div", { class: "mt" }, kickLabel(x) + " · " + (x.videos.length > 1 ? t("versions_n", x.videos.length) : t("web_one_version"))
-            + (blocked ? " · " + t("web_blocked_short") : "")));
+            + (blocked ? " · " + lowerFirst(t("not_here")) : "")));
       })));
     }
     if (pages) {
