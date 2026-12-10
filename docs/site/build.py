@@ -1694,6 +1694,7 @@ PAGE = Template("""<!DOCTYPE html>
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="$title">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">$jsonld</script>
 $alternates
 <link rel="icon" href="${up}assets/icon.svg" type="image/svg+xml">
 <script>
@@ -2260,6 +2261,45 @@ def leagues_by_sport() -> dict[str, list[str]]:
     return sports
 
 
+def app_languages() -> int:
+    """How many languages the app speaks: the Android app's strings.xml (the web app takes its texts)."""
+    res = Path(__file__).resolve().parents[2] / "tv" / "app" / "src" / "main" / "res"
+    return sum(1 for d in res.glob("values*") if (d / "strings.xml").exists())
+
+
+def structured_data(lang: str, strings: dict) -> str:
+    """The home page described for search engines and AI assistants (scope): the app, free, on which
+    systems, in the page's language, and who publishes it. Inside <script>: no "</" can close it."""
+    import json
+    import re
+    url = "https://ralenti.app/" + path(lang)
+    data = [{
+        "@context": "https://schema.org", "@type": "WebApplication", "name": "Ralenti", "url": url,
+        "applicationCategory": "SportsApplication",
+        "operatingSystem": "Android TV, Google TV, Fire OS, Android, Web",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+        "inLanguage": lang, "description": re.sub(r"<[^>]+>", "", strings["lead"]),
+        "publisher": {"@id": "https://ralenti.app/#org"},
+    }, {
+        "@context": "https://schema.org", "@type": "Organization", "@id": "https://ralenti.app/#org",
+        "name": "Ralenti", "url": "https://ralenti.app/", "email": "contact@ralenti.app",
+        "logo": "https://ralenti.app/assets/icon.svg",
+    }]
+    return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+
+
+def llms_txt() -> str:
+    """ralenti.app/llms.txt (scope's text, docs/site/llms.txt), its counts taken from the sources."""
+    import json
+    from string import Template as T_
+    here = Path(__file__).resolve().parent
+    rights = sorted((here.parents[1] / "perimetre" / "droits").glob("*.json"))
+    return T_((here / "llms.txt").read_text(encoding="utf-8")).substitute(
+        competitions=sum(len(v) for v in leagues_by_sport().values()), languages=app_languages(),
+        countries=len(json.loads((here / "countries.json").read_text(encoding="utf-8"))["codes"]),
+        rights=len(json.loads(rights[-1].read_text(encoding="utf-8"))["pays"]) if rights else 15)
+
+
 def build() -> list[Path]:
     import json
     from html import escape
@@ -2288,7 +2328,7 @@ def build() -> list[Path]:
             strings, code=lang, current="BR" if lang == "pt-BR" else lang.upper(),
             og_locale=OG_LOCALE[lang], og_code=lang.lower(), self=path(lang), up=up, alternates=alternates, switcher=switcher,
             redirect=redirect, version_js=json.dumps(strings["version"], ensure_ascii=False),
-            chips=chips, coverage=coverage, device_css=DEVICE_CSS)
+            chips=chips, coverage=coverage, device_css=DEVICE_CSS, jsonld=structured_data(lang, strings))
         out = OUT / path(lang) / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")
@@ -2301,6 +2341,13 @@ def build() -> list[Path]:
     samsung = OUT / "samsung" / "index.html"
     samsung.write_text(SAMSUNG_PAGE, encoding="utf-8")
     written.append(samsung)
+    # The site's 404 (GitHub Pages serves it for any missing address). Links shared from the app before
+    # 0.15, ralenti.app/tv/m/<id>, went to /m/<id> (the share Worker) once that answered: sent on here.
+    (OUT / "404.html").write_text(NOT_FOUND_PAGE, encoding="utf-8")
+    # For AI assistants: what Ralenti is, in plain text (llmstxt.org).
+    (OUT / "llms.txt").write_text(llms_txt(), encoding="utf-8")
+    written.append(OUT / "llms.txt")
+    written.append(OUT / "404.html")
     links ="".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="https://ralenti.app/{path(l)}"/>' for l in LANGS)
     links += '\n    <xhtml:link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/"/>'
     urls = [f"  <url>\n    <loc>https://ralenti.app/{path(l)}</loc>{links}\n  </url>" for l in LANGS]
@@ -2362,6 +2409,39 @@ or ask Claude to follow <a href="claude.md"><code>ralenti.app/samsung/claude.md<
 </html>
 """
 
+
+NOT_FOUND_PAGE = """<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ralenti</title>
+<meta name="theme-color" content="#0A1610">
+<script>
+  // An old shared link, /tv/m/<id> or /tv-test/m/<id>: the game's address now is /m/<id> (m-test/).
+  (function () {
+    var m = /^\\/tv(-test)?\\/m\\/([^\\/]+)\\/?$/.exec(location.pathname);
+    if (m) location.replace((m[1] ? "/m-test/" : "/m/") + m[2]);
+  })();
+</script>
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<style>
+  body { margin: 0; background: #0A1610; color: #fff; font: 1.1rem/1.6 system-ui, sans-serif; }
+  main { max-width: 38rem; margin: 0 auto; padding: 3rem 1.4rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 1rem; }
+  p { color: #b9c4bd; } a { color: #c6f432; }
+</style>
+</head>
+<body>
+<main>
+<h1>Page introuvable</h1>
+<p>Cette adresse n’existe pas, ou plus. <a href="/">Retour à ralenti.app</a></p>
+<p lang="en">This address doesn’t exist, or no longer does. <a href="/en/">Back to ralenti.app</a></p>
+</main>
+</body>
+</html>
+"""
 
 if __name__ == "__main__":
     assert all(T[l].keys() == T[ROOT_LANG].keys() for l in LANGS), "a language misses a string"
