@@ -15,6 +15,7 @@ import hashlib
 import json
 import sys
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -36,7 +37,9 @@ def pages(site: Path) -> dict[str, Path]:
 
 def previous() -> dict:
     try:
-        with urllib.request.urlopen(f"{SITE}/indexnow.json", timeout=10) as r:
+        # Cloudflare turns away Python's own User-Agent (error 1010)
+        req = urllib.request.Request(f"{SITE}/indexnow.json", headers={"User-Agent": "ralenti-site"})
+        with urllib.request.urlopen(req, timeout=10) as r:
             return json.load(r)
     except Exception:
         return {}
@@ -50,6 +53,9 @@ def send(urls: list[str]) -> bool:
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             return r.status in (200, 202)
+    except urllib.error.HTTPError as exc:
+        print(f"indexnow: {exc} {exc.read()[:300].decode(errors='replace')}", file=sys.stderr)
+        return False
     except Exception as exc:
         print(f"indexnow: {exc}", file=sys.stderr)
         return False
