@@ -52,33 +52,7 @@
     "web_player_keys_paused": "OK play · ◀ ▶ seek · Back exit",
     "web_ok_to_start": "OK to start",
     "web_ok_for_sound": "🔇 OK for sound",
-    "switch_mine": "My country",
-    "switch_all": "Everywhere",
-    "country_from": "Your TV is watching from",
-    "country_via": "via {1}",
-    "country_what": "What you see",
-    "country_more": "To see more, switch country",
-    "country_pick_vpn": "Choose a VPN",
-    "switch_mine_h": "Only what plays here.",
-    "switch_all_h": "Everything, with a lock on what is blocked here.",
-    "not_in_place": "Unavailable {1}",
-    "not_in_code": "Unavailable · {1}",
-    "not_here": "Unavailable here",
-    "hidden_here_action": "See everywhere",
-    "hidden_locked": {
-      "one": "{1} match with a lock",
-      "other": "{1} matches with a lock"
-    },
     "web_country_from": "You are watching from",
-    "views": {
-      "one": "{1} view",
-      "other": "{1} views"
-    },
-    "views_millions": "{1} views",
-    "available_only": "{1} only",
-    "available_in": "visible in {1}",
-    "ready_h": "Leagues and language picked from your country. You can change everything in Settings.",
-    "sources_h": "Over 4 weeks. Ranked by games covered, then how fast they post. OK opens the channel.",
     "web_none_in": "No version is visible {1}."
   },
   "fr": {
@@ -134,33 +108,7 @@
     "web_player_keys_paused": "OK lecture · ◀ ▶ reculer, avancer · Retour quitter",
     "web_ok_to_start": "OK pour lancer",
     "web_ok_for_sound": "🔇 OK pour le son",
-    "switch_mine": "Mon pays",
-    "switch_all": "Partout",
-    "country_from": "Ta TV regarde depuis",
-    "country_via": "via {1}",
-    "country_what": "Ce que tu vois",
-    "country_more": "Pour en voir plus, change de pays",
-    "country_pick_vpn": "Choisir un VPN",
-    "switch_mine_h": "Seulement ce qui passe ici.",
-    "switch_all_h": "Tout, avec un cadenas sur ce qui est bloqué ici.",
-    "not_in_place": "Indisponible {1}",
-    "not_in_code": "Indisponible · {1}",
-    "not_here": "Indisponible ici",
-    "hidden_here_action": "Voir partout",
-    "hidden_locked": {
-      "one": "{1} match avec un cadenas",
-      "other": "{1} matchs avec un cadenas"
-    },
     "web_country_from": "Tu regardes depuis",
-    "views": {
-      "one": "{1} vue",
-      "other": "{1} vues"
-    },
-    "views_millions": "{1} de vues",
-    "available_only": "{1} seulement",
-    "available_in": "visible dans {1}",
-    "ready_h": "Ligues et langue choisies d'après ton pays. Tu pourras tout changer dans les Réglages.",
-    "sources_h": "Sur 4 semaines. Classées par matchs couverts, puis par vitesse de mise en ligne. OK ouvre la chaîne.",
     "web_none_in": "Aucune version n'est visible {1}."
   },
   "de": {
@@ -216,33 +164,7 @@
     "web_player_keys_paused": "OK Wiedergabe · ◀ ▶ spulen · Zurück beenden",
     "web_ok_to_start": "OK zum Starten",
     "web_ok_for_sound": "🔇 OK für Ton",
-    "switch_mine": "Mein Land",
-    "switch_all": "Überall",
-    "country_from": "Dein Fernseher erscheint in",
-    "country_via": "über {1}",
-    "country_what": "Was du siehst",
-    "country_more": "Für mehr: Land wechseln",
-    "country_pick_vpn": "VPN auswählen",
-    "switch_mine_h": "Nur was hier läuft.",
-    "switch_all_h": "Alles, mit einem Schloss an dem, was hier gesperrt ist.",
-    "not_in_place": "Nicht verfügbar {1}",
-    "not_in_code": "Nicht verfügbar · {1}",
-    "not_here": "Hier nicht verfügbar",
-    "hidden_here_action": "Überall ansehen",
-    "hidden_locked": {
-      "one": "{1} Spiel mit Schloss",
-      "other": "{1} Spiele mit Schloss"
-    },
     "web_country_from": "Du erscheinst in",
-    "views": {
-      "one": "{1} Aufruf",
-      "other": "{1} Aufrufe"
-    },
-    "views_millions": "{1} Aufrufe",
-    "available_only": "nur {1}",
-    "available_in": "sichtbar in {1}",
-    "ready_h": "Ligen und Sprache nach deinem Land gewählt. Du kannst alles in den Einstellungen ändern.",
-    "sources_h": "Über 4 Wochen. Sortiert nach abgedeckten Spielen, dann wie schnell sie posten. OK öffnet den Kanal.",
     "web_none_in": "Keine Version läuft {1}."
   },
   "es": {
@@ -298,33 +220,7 @@
     "web_player_keys_paused": "OK reproducir · ◀ ▶ retroceder, avanzar · Atrás salir",
     "web_ok_to_start": "OK para empezar",
     "web_ok_for_sound": "🔇 OK para el sonido",
-    "switch_mine": "Mi país",
-    "switch_all": "Todo",
-    "country_from": "Tu tele mira desde",
-    "country_via": "con {1}",
-    "country_what": "Lo que ves",
-    "country_more": "Para ver más, cambia de país",
-    "country_pick_vpn": "Elegir una VPN",
-    "switch_mine_h": "Solo lo que se ve aquí.",
-    "switch_all_h": "Todo, con un candado en lo que está bloqueado aquí.",
-    "not_in_place": "No disponible {1}",
-    "not_in_code": "No disponible · {1}",
-    "not_here": "No disponible aquí",
-    "hidden_here_action": "Ver en todas partes",
-    "hidden_locked": {
-      "one": "{1} partido con candado",
-      "other": "{1} partidos con candado"
-    },
     "web_country_from": "Estás viendo desde",
-    "views": {
-      "one": "{1} visualización",
-      "other": "{1} visualizaciones"
-    },
-    "views_millions": "{1} de visualizaciones",
-    "available_only": "solo {1}",
-    "available_in": "visible en {1}",
-    "ready_h": "Ligas e idioma elegidos según tu país. Puedes cambiarlo todo en Ajustes.",
-    "sources_h": "En 4 semanas. Ordenados por partidos cubiertos, luego por lo rápido que publican. OK abre el canal.",
     "web_none_in": "Ninguna versión se ve {1}."
   },
   "it": {
@@ -380,33 +276,7 @@
     "web_player_keys_paused": "OK riproduci · ◀ ▶ indietro, avanti · Indietro esci",
     "web_ok_to_start": "OK per avviare",
     "web_ok_for_sound": "🔇 OK per l'audio",
-    "switch_mine": "Il mio paese",
-    "switch_all": "Ovunque",
-    "country_from": "La tua TV guarda da",
-    "country_via": "tramite {1}",
-    "country_what": "Cosa vedi",
-    "country_more": "Per vedere di più, cambia paese",
-    "country_pick_vpn": "Scegli una VPN",
-    "switch_mine_h": "Solo ciò che si vede qui.",
-    "switch_all_h": "Tutto, con un lucchetto su ciò che è bloccato qui.",
-    "not_in_place": "Non disponibile {1}",
-    "not_in_code": "Non disponibile · {1}",
-    "not_here": "Non disponibile qui",
-    "hidden_here_action": "Vedi ovunque",
-    "hidden_locked": {
-      "one": "{1} partita con lucchetto",
-      "other": "{1} partite con lucchetto"
-    },
     "web_country_from": "Stai guardando da",
-    "views": {
-      "one": "{1} visualizzazione",
-      "other": "{1} visualizzazioni"
-    },
-    "views_millions": "{1} di visualizzazioni",
-    "available_only": "solo {1}",
-    "available_in": "visibile in {1}",
-    "ready_h": "Campionati e lingua scelti in base al tuo paese. Puoi cambiare tutto nelle Impostazioni.",
-    "sources_h": "Su 4 settimane. Ordinati per partite coperte, poi per velocità di pubblicazione. OK apre il canale.",
     "web_none_in": "Nessuna versione è visibile {1}."
   },
   "pt": {
@@ -462,33 +332,7 @@
     "web_player_keys_paused": "OK reproduzir · ◀ ▶ recuar, avançar · Voltar sair",
     "web_ok_to_start": "OK para começar",
     "web_ok_for_sound": "🔇 OK para o som",
-    "switch_mine": "O meu país",
-    "switch_all": "Tudo",
-    "country_from": "A tua TV vê a partir de",
-    "country_via": "via {1}",
-    "country_what": "O que vês",
-    "country_more": "Para ver mais, muda de país",
-    "country_pick_vpn": "Escolher uma VPN",
-    "switch_mine_h": "Só o que passa aqui.",
-    "switch_all_h": "Tudo, com um cadeado no que está bloqueado aqui.",
-    "not_in_place": "Indisponível {1}",
-    "not_in_code": "Indisponível · {1}",
-    "not_here": "Indisponível aqui",
-    "hidden_here_action": "Ver em todo o lado",
-    "hidden_locked": {
-      "one": "{1} jogo com cadeado",
-      "other": "{1} jogos com cadeado"
-    },
     "web_country_from": "Estás a ver a partir de",
-    "views": {
-      "one": "{1} visualização",
-      "other": "{1} visualizações"
-    },
-    "views_millions": "{1} de visualizações",
-    "available_only": "só {1}",
-    "available_in": "visível em {1}",
-    "ready_h": "Ligas e língua escolhidas pelo teu país. Podes mudar tudo nas Definições.",
-    "sources_h": "Em 4 semanas. Ordenados por jogos cobertos, depois pela rapidez de publicação. OK abre o canal.",
     "web_none_in": "Nenhuma versão é visível {1}."
   },
   "th": {
@@ -544,33 +388,7 @@
     "web_player_keys_paused": "OK เล่น · ◀ ▶ เลื่อน · ย้อนกลับ ออก",
     "web_ok_to_start": "กด OK เพื่อเริ่ม",
     "web_ok_for_sound": "🔇 กด OK เพื่อเปิดเสียง",
-    "switch_mine": "ประเทศของฉัน",
-    "switch_all": "ทุกที่",
-    "country_from": "ทีวีของคุณดูจาก",
-    "country_via": "ผ่าน {1}",
-    "country_what": "สิ่งที่คุณเห็น",
-    "country_more": "หากต้องการดูเพิ่ม ให้เปลี่ยนประเทศ",
-    "country_pick_vpn": "เลือก VPN",
-    "switch_mine_h": "เฉพาะที่ดูได้ที่นี่",
-    "switch_all_h": "ทั้งหมด พร้อมแม่กุญแจบนสิ่งที่ถูกบล็อกที่นี่",
-    "not_in_place": "ดูไม่ได้{1}",
-    "not_in_code": "ดูไม่ได้ · {1}",
-    "not_here": "ดูไม่ได้ที่นี่",
-    "hidden_here_action": "ดูทุกที่",
-    "hidden_locked": {
-      "one": "{1} แมตช์ที่มีแม่กุญแจ",
-      "other": "{1} แมตช์ที่มีแม่กุญแจ"
-    },
     "web_country_from": "คุณกำลังดูจาก",
-    "views": {
-      "one": "ดู {1} ครั้ง",
-      "other": "ดู {1} ครั้ง"
-    },
-    "views_millions": "ดู {1} ครั้ง",
-    "available_only": "เฉพาะ {1}",
-    "available_in": "ดูได้ใน {1}",
-    "ready_h": "เลือกลีกและภาษาตามประเทศของคุณแล้ว เปลี่ยนได้ทั้งหมดในการตั้งค่า",
-    "sources_h": "ในช่วง 4 สัปดาห์ เรียงตามจำนวนแมตช์ที่มี แล้วตามความเร็วในการลง OK เพื่อเปิดช่อง",
     "web_none_in": "ไม่มีเวอร์ชันที่ดูได้{1}"
   },
   "vi": {
@@ -626,33 +444,7 @@
     "web_player_keys_paused": "OK phát · ◀ ▶ tua · Quay lại để thoát",
     "web_ok_to_start": "OK để phát",
     "web_ok_for_sound": "🔇 OK để bật tiếng",
-    "switch_mine": "Nước tôi",
-    "switch_all": "Mọi nơi",
-    "country_from": "TV của bạn xem từ",
-    "country_via": "qua {1}",
-    "country_what": "Những gì bạn thấy",
-    "country_more": "Để xem thêm, hãy đổi quốc gia",
-    "country_pick_vpn": "Chọn VPN",
-    "switch_mine_h": "Chỉ những gì xem được ở đây.",
-    "switch_all_h": "Tất cả, có ổ khóa trên những gì bị chặn ở đây.",
-    "not_in_place": "Không xem được {1}",
-    "not_in_code": "Không xem được · {1}",
-    "not_here": "Không xem được ở đây",
-    "hidden_here_action": "Xem mọi nơi",
-    "hidden_locked": {
-      "one": "{1} trận có ổ khóa",
-      "other": "{1} trận có ổ khóa"
-    },
     "web_country_from": "Bạn đang xem từ",
-    "views": {
-      "one": "{1} lượt xem",
-      "other": "{1} lượt xem"
-    },
-    "views_millions": "{1} lượt xem",
-    "available_only": "chỉ {1}",
-    "available_in": "xem được ở {1}",
-    "ready_h": "Giải đấu và ngôn ngữ được chọn theo quốc gia của bạn. Bạn có thể đổi tất cả trong Cài đặt.",
-    "sources_h": "Trong 4 tuần. Xếp theo số trận có, rồi theo tốc độ đăng. OK để mở kênh.",
     "web_none_in": "Không có phiên bản nào xem được {1}."
   },
   "pt-BR": {
@@ -708,33 +500,7 @@
     "web_player_keys_paused": "OK reproduzir · ◀ ▶ voltar, avançar · Voltar sair",
     "web_ok_to_start": "OK para começar",
     "web_ok_for_sound": "🔇 OK para o som",
-    "switch_mine": "Meu país",
-    "switch_all": "Tudo",
-    "country_from": "Sua TV aparece em",
-    "country_via": "via {1}",
-    "country_what": "O que você vê",
-    "country_more": "Para ver mais, mude de país",
-    "country_pick_vpn": "Escolher uma VPN",
-    "switch_mine_h": "Só o que passa aqui.",
-    "switch_all_h": "Tudo, com um cadeado no que está bloqueado aqui.",
-    "not_in_place": "Indisponível {1}",
-    "not_in_code": "Indisponível · {1}",
-    "not_here": "Indisponível aqui",
-    "hidden_here_action": "Ver em todo lugar",
-    "hidden_locked": {
-      "one": "{1} jogo com cadeado",
-      "other": "{1} jogos com cadeado"
-    },
     "web_country_from": "Você aparece em",
-    "views": {
-      "one": "{1} visualização",
-      "other": "{1} visualizações"
-    },
-    "views_millions": "{1} de visualizações",
-    "available_only": "só {1}",
-    "available_in": "visível em {1}",
-    "ready_h": "Ligas e idioma escolhidos pelo seu país. Você pode mudar tudo nas Configurações.",
-    "sources_h": "Em 4 semanas. Ordenados por jogos cobertos, depois pela rapidez da publicação. OK abre o canal.",
     "web_none_in": "Nenhuma versão está disponível {1}."
   },
   "nl": {
@@ -790,33 +556,7 @@
     "web_player_keys_paused": "OK afspelen · ◀ ▶ terug, vooruit · Terug stoppen",
     "web_ok_to_start": "OK om te starten",
     "web_ok_for_sound": "🔇 OK voor geluid",
-    "switch_mine": "Mijn land",
-    "switch_all": "Overal",
-    "country_from": "Je tv kijkt vanuit",
-    "country_via": "via {1}",
-    "country_what": "Wat je ziet",
-    "country_more": "Wil je meer zien, kies een ander land",
-    "country_pick_vpn": "Kies een vpn",
-    "switch_mine_h": "Alleen wat hier speelt.",
-    "switch_all_h": "Alles, met een slot op wat hier geblokkeerd is.",
-    "not_in_place": "Niet beschikbaar {1}",
-    "not_in_code": "Niet beschikbaar · {1}",
-    "not_here": "Hier niet beschikbaar",
-    "hidden_here_action": "Overal bekijken",
-    "hidden_locked": {
-      "one": "{1} wedstrijd met een slot",
-      "other": "{1} wedstrijden met een slot"
-    },
     "web_country_from": "Je kijkt vanuit",
-    "views": {
-      "one": "{1} weergave",
-      "other": "{1} weergaven"
-    },
-    "views_millions": "{1} weergaven",
-    "available_only": "alleen {1}",
-    "available_in": "zichtbaar in {1}",
-    "ready_h": "Competities en taal gekozen op basis van je land. Je kunt alles wijzigen in Instellingen.",
-    "sources_h": "Over 4 weken. Gerangschikt op gedekte wedstrijden, dan op uploadsnelheid. OK opent het kanaal.",
     "web_none_in": "Geen enkele versie is zichtbaar {1}."
   },
   "tr": {
@@ -872,33 +612,7 @@
     "web_player_keys_paused": "OK oynat · ◀ ▶ geri, ileri · Geri çık",
     "web_ok_to_start": "Başlatmak için OK",
     "web_ok_for_sound": "🔇 Ses için OK",
-    "switch_mine": "Ülkem",
-    "switch_all": "Her yer",
-    "country_from": "TV'n şuradan izliyor",
-    "country_via": "{1} ile",
-    "country_what": "Gördüklerin",
-    "country_more": "Daha fazlası için ülke değiştir",
-    "country_pick_vpn": "VPN seç",
-    "switch_mine_h": "Yalnızca burada oynayanlar.",
-    "switch_all_h": "Hepsi, burada engellenenlerde kilitle.",
-    "not_in_place": "{1} izlenemez",
-    "not_in_code": "İzlenemez · {1}",
-    "not_here": "Burada izlenemez",
-    "hidden_here_action": "Her yeri gör",
-    "hidden_locked": {
-      "one": "Kilitli {1} maç",
-      "other": "Kilitli {1} maç"
-    },
     "web_country_from": "Şuradan izliyorsun",
-    "views": {
-      "one": "{1} görüntüleme",
-      "other": "{1} görüntüleme"
-    },
-    "views_millions": "{1} görüntüleme",
-    "available_only": "yalnızca {1}",
-    "available_in": "izlenebilir: {1}",
-    "ready_h": "Ligler ve dil ülkene göre seçildi. Hepsini Ayarlar'dan değiştirebilirsin.",
-    "sources_h": "4 hafta üzerinden. Önce kapsanan maçlara, sonra yükleme hızına göre sıralı. OK kanalı açar.",
     "web_none_in": "{1} hiçbir sürüm izlenemiyor."
   },
   "el": {
@@ -954,33 +668,7 @@
     "web_player_keys_paused": "OK αναπαραγωγή · ◀ ▶ πίσω, μπροστά · Πίσω έξοδος",
     "web_ok_to_start": "OK για έναρξη",
     "web_ok_for_sound": "🔇 OK για ήχο",
-    "switch_mine": "Η χώρα μου",
-    "switch_all": "Παντού",
-    "country_from": "Η τηλεόρασή σου βλέπει από",
-    "country_via": "μέσω {1}",
-    "country_what": "Τι βλέπεις",
-    "country_more": "Για περισσότερα, άλλαξε χώρα",
-    "country_pick_vpn": "Διάλεξε VPN",
-    "switch_mine_h": "Μόνο ό,τι παίζει εδώ.",
-    "switch_all_h": "Όλα, με λουκέτο σε ό,τι είναι μπλοκαρισμένο εδώ.",
-    "not_in_place": "Μη διαθέσιμο {1}",
-    "not_in_code": "Μη διαθέσιμο · {1}",
-    "not_here": "Μη διαθέσιμο εδώ",
-    "hidden_here_action": "Δες παντού",
-    "hidden_locked": {
-      "one": "{1} αγώνας με λουκέτο",
-      "other": "{1} αγώνες με λουκέτο"
-    },
     "web_country_from": "Βλέπεις από",
-    "views": {
-      "one": "{1} προβολή",
-      "other": "{1} προβολές"
-    },
-    "views_millions": "{1} προβολές",
-    "available_only": "μόνο {1}",
-    "available_in": "διαθέσιμο σε {1}",
-    "ready_h": "Πρωταθλήματα και γλώσσα επιλεγμένα με βάση τη χώρα σου. Μπορείς να τα αλλάξεις όλα στις Ρυθμίσεις.",
-    "sources_h": "Σε 4 εβδομάδες. Ταξινόμηση κατά αγώνες που καλύπτονται, μετά κατά ταχύτητα ανάρτησης. Το OK ανοίγει το κανάλι.",
     "web_none_in": "Καμία έκδοση δεν είναι διαθέσιμη {1}."
   },
   "ja": {
@@ -1036,33 +724,7 @@
     "web_player_keys_paused": "OK 再生 · ◀ ▶ 戻す・進める · 戻る 終了",
     "web_ok_to_start": "OKで再生",
     "web_ok_for_sound": "🔇 OKで音声オン",
-    "switch_mine": "自分の国",
-    "switch_all": "すべて",
-    "country_from": "テレビの視聴地域",
-    "country_via": "{1} 経由",
-    "country_what": "表示する動画",
-    "country_more": "もっと見るには国を変更",
-    "country_pick_vpn": "VPN を選ぶ",
-    "switch_mine_h": "ここで見られるものだけ。",
-    "switch_all_h": "すべて。ここでブロックされているものには鍵。",
-    "not_in_place": "{1}視聴不可",
-    "not_in_code": "視聴不可 · {1}",
-    "not_here": "ここでは視聴不可",
-    "hidden_here_action": "すべての国で見る",
-    "hidden_locked": {
-      "one": "鍵付きの試合 {1} 件",
-      "other": "鍵付きの試合 {1} 件"
-    },
     "web_country_from": "視聴地域",
-    "views": {
-      "one": "{1} 回視聴",
-      "other": "{1} 回視聴"
-    },
-    "views_millions": "{1} 回視聴",
-    "available_only": "{1} のみ",
-    "available_in": "{1} で視聴可",
-    "ready_h": "リーグと言語はあなたの国に合わせて選びました。すべて設定で変更できます。",
-    "sources_h": "4週間の集計。対応した試合数、次に公開の速さで並べています。OK でチャンネルを開きます。",
     "web_none_in": "{1}視聴できる動画はありません。"
   }
 }

@@ -1,0 +1,87 @@
+{
+  "_": "Texts under Android's keys for the languages Android doesn't have yet, reviewed by UX: for android when it adds them. Not read by the build.",
+  "nl": {
+    "switch_mine": "Mijn land",
+    "switch_all": "Overal",
+    "switch_mine_h": "Alleen wat hier speelt.",
+    "switch_all_h": "Alles, met een slot op wat hier geblokkeerd is.",
+    "country_from": "Je tv kijkt vanuit",
+    "country_via": "via {1}",
+    "country_what": "Wat je ziet",
+    "country_more": "Wil je meer zien, kies een ander land",
+    "country_pick_vpn": "Kies een vpn",
+    "not_in_place": "Niet beschikbaar {1}",
+    "not_in_code": "Niet beschikbaar · {1}",
+    "not_here": "Hier niet beschikbaar",
+    "hidden_here_action": "Overal bekijken",
+    "hidden_locked": {
+      "one": "{1} wedstrijd met een slot",
+      "other": "{1} wedstrijden met een slot"
+    },
+    "views": {
+      "one": "{1} weergave",
+      "other": "{1} weergaven"
+    },
+    "views_millions": "{1} weergaven",
+    "available_only": "alleen {1}",
+    "available_in": "zichtbaar in {1}",
+    "ready_h": "Competities en taal gekozen op basis van je land. Je kunt alles wijzigen in Instellingen.",
+    "sources_h": "Over 4 weken. Gerangschikt op gedekte wedstrijden, dan op uploadsnelheid. OK opent het kanaal."
+  },
+  "tr": {
+    "switch_mine": "Ülkem",
+    "switch_all": "Her yer",
+    "switch_mine_h": "Yalnızca burada oynayanlar.",
+    "switch_all_h": "Hepsi, burada engellenenlerde kilitle.",
+    "country_from": "TV'n şuradan izliyor",
+    "country_via": "{1} ile",
+    "country_what": "Gördüklerin",
+    "country_more": "Daha fazlası için ülke değiştir",
+    "country_pick_vpn": "VPN seç",
+    "not_in_place": "{1} izlenemez",
+    "not_in_code": "İzlenemez · {1}",
+    "not_here": "Burada izlenemez",
+    "hidden_here_action": "Her yeri gör",
+    "hidden_locked": {
+      "one": "Kilitli {1} maç",
+      "other": "Kilitli {1} maç"
+    },
+    "views": {
+      "one": "{1} görüntüleme",
+      "other": "{1} görüntüleme"
+    },
+    "views_millions": "{1} görüntüleme",
+    "available_only": "yalnızca {1}",
+    "available_in": "izlenebilir: {1}",
+    "ready_h": "Ligler ve dil ülkene göre seçildi. Hepsini Ayarlar'dan değiştirebilirsin.",
+    "sources_h": "4 hafta üzerinden. Önce kapsanan maçlara, sonra yükleme hızına göre sıralı. OK kanalı açar."
+  },
+  "el": {
+    "switch_mine": "Η χώρα μου",
+    "switch_all": "Παντού",
+    "switch_mine_h": "Μόνο ό,τι παίζει εδώ.",
+    "switch_all_h": "Όλα, με λουκέτο σε ό,τι είναι μπλοκαρισμένο εδώ.",
+    "country_from": "Η τηλεόρασή σου βλέπει από",
+    "country_via": "μέσω {1}",
+    "country_what": "Τι βλέπεις",
+    "country_more": "Για περισσότερα, άλλαξε χώρα",
+    "country_pick_vpn": "Διάλεξε VPN",
+    "not_in_place": "Μη διαθέσιμο {1}",
+    "not_in_code": "Μη διαθέσιμο · {1}",
+    "not_here": "Μη διαθέσιμο εδώ",
+    "hidden_here_action": "Δες παντού",
+    "hidden_locked": {
+      "one": "{1} αγώνας με λουκέτο",
+      "other": "{1} αγώνες με λουκέτο"
+    },
+    "views": {
+      "one": "{1} προβολή",
+      "other": "{1} προβολές"
+    },
+    "views_millions": "{1} προβολές",
+    "available_only": "μόνο {1}",
+    "available_in": "διαθέσιμο σε {1}",
+    "ready_h": "Πρωταθλήματα και γλώσσα επιλεγμένα με βάση τη χώρα σου. Μπορείς να τα αλλάξεις όλα στις Ρυθμίσεις.",
+    "sources_h": "Σε 4 εβδομάδες. Ταξινόμηση κατά αγώνες που καλύπτονται, μετά κατά ταχύτητα ανάρτησης. Το OK ανοίγει το κανάλι."
+  }
+}
