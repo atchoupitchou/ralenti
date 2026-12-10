@@ -14,7 +14,6 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## En attente de l'utilisateur
 | Sujet | Ce qu'il faut | Depuis | Détail |
 |---|---|---|---|
-| Recours Proton | envoyer le texte final à partners@proton.me | 10 déc. | `perimetre/propositions/2026-12-09-affiliation-proton.md` |
 | Étude juridique (forme de l'entreprise, domiciliation) | la faire maintenant, ou après la réponse de Proton | 10 déc. | — |
 | Store Samsung | forme de l'entreprise, compte Seller Office, sauvegarde du certificat d'auteur, écran VPN dans la version store | 9 déc. | `perimetre/propositions/2026-12-09-store-samsung.md` |
 | CLAUDE.md | la ligne « un seul émulateur à la fois, Android ou Tizen » | 9 déc. | — |
@@ -34,7 +33,8 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 |---|---|---|---|
 | après 0.15.0-test.1 | score de chaque match dans le feed, seulement quand il est sûr (source : football-data), demandé par web et ux, pour la page d'un match | android | — |
 | mi-décembre | calendriers Liga MX Clausura 2027 et LPF Apertura 2027 | périmètre | `perimetre/calendriers/2026-27.json` |
-| semaine du 14 déc. | refaire l'étude de trafic | périmètre | `perimetre/etudes/2026-12-09-trafic.md` |
+| lundi 14 déc. | refaire l'étude de trafic (page France, Web Analytics) et redonner à l'utilisateur le texte du recours Proton à jour | périmètre | `perimetre/etudes/2026-12-09-trafic.md` |
+| lundi 14 déc. | recours Proton : l'utilisateur l'envoie à partners@proton.me (décidé le 10 déc. : attendre que l'audience progresse) ; l'orchestrateur le lui rappelle | utilisateur | `perimetre/propositions/2026-12-09-affiliation-proton.md` |
 | à fixer | prise de contact avec Wiloo (Ligue des champions visible en France) | utilisateur | `perimetre/propositions/2026-12-09-c1-en-france.md` |
 | quand le japonais est en ligne dans l'appli | arabe (ar, de droite à gauche), pour la Saudi Pro League ; périmètre le transmet alors | android, web | `perimetre/AJOUTS.md`, étape 6 |
 | après Proton | autres affiliations : Surfshark, NordVPN, ExpressVPN | périmètre, puis l'utilisateur | `perimetre/propositions/2026-12-09-affiliation-proton.md` |
