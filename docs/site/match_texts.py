@@ -794,6 +794,7 @@ TR.update({
     "long_date": "{d} {month} {y} {wd}",          # 13 Aralık 2026 Pazar
     "date": "{d} {month} {y}",
     "wd_day_mon": "{d} {mon} {wd}", "wd_day": "{wd}, {d}",
+    "min": "{n} dk",
     "about_hm": "yaklaşık {h} sa {m} dk", "about_h": "yaklaşık {h} saat", "about_m": "yaklaşık {m} dakika",
     "clock_midnight": "gece yarısı civarı (UTC)", "clock": "saat {h:02d}:00 civarı (UTC)",
     "and": " ve ",
@@ -845,7 +846,7 @@ TR.update({
     "geo_tag": "senin ülken",
     "all_versions": "Tüm versiyonlar ({n})",
     "th": ["Versiyon", "Dil", "Süre", "Nerede izlenebilir"],
-    "summary": "{name} maç özetinin {versions} var; {channels} tarafından yayımlandı, dilleri: {langs}. "
+    "summary": "{name} maç özeti için {versions} var; {channels} tarafından yayımlandı, dilleri: {langs}. "
                "En uzunu {dur} ({channel}; {where}). ",
     "free": ("Bunlardan {n} tanesi her yerde izlenebilir.", "Bunlardan {n} tanesi her yerde izlenebilir."),
     "free_none": "Her biri yalnızca bazı ülkelerde izlenebilir.",
