@@ -76,7 +76,7 @@ def site_bar(lang: str, up: str, pages: dict = None) -> tuple:
         cur = ' aria-current="page"' if l == lang else ""
         sep = ' class="sb-sep"' if l == FIRST_NON_LATIN else ""
         d = ' dir="rtl"' if l in RTL else ""
-        items.append(f'<li{sep}><a href="{escape(pages[l])}" hreflang="{l}" lang="{l}"{d}{cur}>{escape(name)}</a></li>')
+        items.append(f'<li{sep}><a href="{escape(pages[l])}" hreflang="{l}" lang="{l}"{cur}><span{d}>{escape(name)}</span></a></li>')
     name = dict(NAMES)[lang]
     hints = {l: T[l][5:7] for l in pages if l != lang}
     html = f"""<header class="sb" data-lang="{lang}">
