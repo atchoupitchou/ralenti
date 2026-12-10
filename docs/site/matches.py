@@ -71,8 +71,32 @@ def lower(text: str) -> str:
 
 
 def plural(key: str, n: int, **kw) -> str:
-    one, many = TEXTS[L][key]
-    return (one if n == 1 else many).format(n=n, **kw)
+    forms = TEXTS[L][key]
+    if len(forms) == 4:  # Arabic: 1, 2, 3 to 10, 11 and more
+        form = forms[0 if n == 1 else 1 if n == 2 else 2 if 3 <= n % 100 <= 10 else 3]
+    else:
+        form = forms[0] if n == 1 else forms[1]
+    return form.format(n=n, **kw)
+
+
+def rtl() -> bool:
+    return L != "fr" and TEXTS[L].get("dir") == "rtl"
+
+
+def isolate(data):
+    """Right to left, the Latin names (teams, stadiums, referees, channels, titles) between U+2068 and U+2069,
+    so that « Tottenham – Arsenal » keeps its order inside an Arabic sentence (bidiName in the web app)."""
+    if isinstance(data, list):
+        return [isolate(x) for x in data]
+    if isinstance(data, dict):
+        return {k: ("\u2068" + v + "\u2069" if k in ("name", "referee", "channel", "title") and isinstance(v, str)
+                    and v and v[0] != "\u2068" else isolate(v)) for k, v in data.items()}
+    return data
+
+
+def load(path: Path):
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return isolate(data) if rtl() else data
 
 
 def P() -> str:
@@ -223,7 +247,7 @@ def places(codes: list[str]) -> list[list[str]]:
     names = COUNTRY_NAMES.get(L, COUNTRY_NAMES["en"])
     fix = TEXTS[L].get("country_fix", {})
     return out + [[n] for n in sorted((fix.get(c) or names.get(c, c) for c in cs),
-                                      key=lambda n: norm_name(n.removeprefix("the ")))]
+                                      key=lambda n: sort_name(n))]
 
 
 def where_parts(v: dict) -> tuple[str, str]:
@@ -546,8 +570,11 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
         foot = T("footer", home=home())
     ld_json = "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
                       + "</script>\n" for x in ld)
-    return f"""<!DOCTYPE html>
-<html lang="{"fr" if L == "fr" else TEXTS[L]["html_lang"]}">
+    css = STYLE + FACTS_CSS + ("" if L == "fr" else TEXTS[L].get("css", ""))
+    if rtl():  # the page's mirror under html[dir=rtl] (web/rtl_css.py); the bar brings its own
+        css += sitebar._mirror(css)
+    out = f"""<!DOCTYPE html>
+<html lang="{"fr" if L == "fr" else TEXTS[L]["html_lang"]}"{' dir="rtl"' if rtl() else ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -562,7 +589,7 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ralenti">
 <meta property="og:locale" content="{"fr_FR" if L == "fr" else TEXTS[L]["og_locale"]}">
-{og_image}{ld_json}<style>{STYLE}{FACTS_CSS}{bar_css}{"" if L == "fr" else TEXTS[L].get("css", "")}</style>
+{og_image}{ld_json}<style>{css}{bar_css}</style>
 </head>
 <body>
 {bar_html}
@@ -574,6 +601,7 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
 </body>
 </html>
 """
+    return out.replace("→", "←") if rtl() else out  # browsers do not turn « go on » arrows round
 
 
 RIGHTS_CACHE: dict = {}
@@ -1710,6 +1738,12 @@ def index_page(leagues: list[dict]) -> str:
                 "et celles qui passent en France.", SITE + "/match/", body, ld)
 
 
+def sort_name(name: str) -> tuple:
+    """A country's place in a list: by its Latin letters, then (other scripts) by its own, without the article."""
+    name = name.removeprefix("the ").removeprefix("ال")
+    return norm_name(name), name
+
+
 def norm_name(s: str) -> str:
     import unicodedata
     return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
@@ -1749,10 +1783,10 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
     for folder in sorted(p for p in data.iterdir() if p.is_dir()):
         league = folder.name
         index_file = folder / "index.json"
-        index = json.loads(index_file.read_text(encoding="utf-8")) if index_file.exists() else []
+        index = load(index_file) if index_file.exists() else []
         games, thin = [], []
         for g in index:
-            m = json.loads((folder / f"{g['slug']}.json").read_text(encoding="utf-8"))
+            m = load(folder / f"{g['slug']}.json")
             m["videos"] = [v for v in m["videos"] if v.get("dur")]  # not enriched yet: countries unknown
             why = publishable(m, preview, min_channels, min_versions=1)
             if why:
@@ -1773,9 +1807,9 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
         listed = [g for g, _ in games]
         probe_thumbnails([(best(m["videos"]) or m["videos"][0])["id"] for _, m in games if m["videos"]])
         cur_file = folder / "current.json"
-        current = json.loads(cur_file.read_text(encoding="utf-8")) if cur_file.exists() else []
+        current = load(cur_file) if cur_file.exists() else []
         sch_file = folder / "schedule.json"
-        schedule = json.loads(sch_file.read_text(encoding="utf-8")) if sch_file.exists() else []
+        schedule = load(sch_file) if sch_file.exists() else []
         has_page = bool((listed and whole_rounds([m for _, m in games])) or current)
         # Every game known, for each team's next one: the pages, the round to come, past rounds.
         pages = {m["slug"] for _, m in games}
