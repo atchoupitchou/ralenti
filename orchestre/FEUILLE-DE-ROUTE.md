@@ -21,6 +21,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 | Store Samsung | forme de l'entreprise, compte Seller Office, sauvegarde du certificat d'auteur, écran VPN dans la version store | 9 déc. | `perimetre/propositions/2026-12-09-store-samsung.md` |
 | CLAUDE.md | la ligne « un seul émulateur à la fois, Android ou Tizen » | 9 déc. | — |
 | Grand ▶ de pause sur Android TV (ton oui de ce matin, en test depuis 0.16.0-test.1) : ux veut le retirer, car sur la Philips il entoure le ▶ que YouTube affiche lui-même au centre en pause (double emploi, et il touche un élément de YouTube) | oui ou non pour le retirer ; ta règle YouTube visait /tv, et ceci défait un de tes oui | 10 déc. | — |
+| Classement des versions par vues YouTube et nombre de vues affiché : android demande la confirmation de ton oui donné à ux | le confirmer à l'orchestrateur (vues dans le flux, ordre des versions par vues, étiquette « 120 k vues ») | 10 déc. | — |
 | Étude de l'accueil (ux) | choisir entre les pistes A, B et C pour ~30 compétitions (les préréglages qui en sont sortis sont livrés, de 0.11 à 0.14) | 9 déc. | https://claude.ai/artifact/DJdimuuwmR7snYWrv3hkhf |
 
 ## En cours
