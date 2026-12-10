@@ -1219,11 +1219,13 @@
     if (tvAlive()) {
       var p = player.yt;
       // With a key press the sound is allowed; else muted, which browsers allow (unmuted once it plays).
-      if (gesture || tvSoundOk) p.unMute(); else p.mute();
-      // Cued already: play, which starts at once; else load.
+      // Preloaded already: play, which starts at once; else load. Started muted (always allowed), the
+      // sound given in the same key press, as OK on 🔇 does (UX, 7th test: unmuted first, it stayed muted).
       var st = p.getPlayerState ? p.getPlayerState() : -1;
+      p.mute();
       if (player.cued === v.id && st !== 0 && st !== 1) p.playVideo(); else p.loadVideoById(v.id);
       player.cued = null;
+      if (gesture || tvSoundOk) p.unMute();
       startWatch(p, stage);
     } else {
       player.pending = v.id;  // played when the frame is ready
@@ -1360,6 +1362,9 @@
     tvp.ctl.classList.toggle("seeking", tvp.scrub != null);
     tvp.icon.className = "pp" + (tvpPlaying() ? " on" : "");
     if (!tvpPlaying()) tvp.ctl.classList.add("show");
+    // The keys always reach the app: the shield takes the focus back from wherever it went.
+    var sh = tvp.stage.querySelector(".shield"), ae = document.activeElement;
+    if (sh && ae !== sh && view.name === "play" && !tvp.stage.querySelector(".poster")) sh.focus({ preventScroll: true });
     var st = p && p.getPlayerState ? p.getPlayerState() : -1;
     // YouTube shows its title and a big sign while paused, buffering or seeking: covered by ours.
     var seekDir = tvp.scrub == null ? 0 : tvp.seekDir;
@@ -1616,6 +1621,7 @@
         events: {
           onReady: function (e) {
             player.ready = true;
+            if (TV) { var fr = e.target.getIframe && e.target.getIframe(); if (fr) { fr.setAttribute("tabindex", "-1"); fr.setAttribute("inert", ""); } }
             if (!v) {
               // The kept TV player: a video was chosen before it was ready.
               clearTimeout(player.readyTimer);
