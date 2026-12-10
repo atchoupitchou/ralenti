@@ -25,7 +25,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## En cours
 | Sujet | Qui | État |
 |---|---|---|
-| Publier /web/ seul (web jusqu'à 78ba1ef, build --app web, /tv/ inchangé jusqu'à la 0.16), accord de l'utilisateur le 10 déc. | android | demandé le 10 déc. ; à vérifier : la phrase du site sur les TV (702aaf2) |
+| Publier /web/ seul (web jusqu'à 78ba1ef, build --app web, /tv/ inchangé jusqu'à la 0.16), accord de l'utilisateur le 10 déc. | android | demandé le 10 déc. ; phrase du site sur les TV corrigée par web pour aujourd'hui (1953643, 13 langues), rétablie en 0.16 |
 | Version publique 0.15.0 (APK Android seul, /tv/ inchangé) | android | publiée (release GitHub, APK, 4581c64) ; reste : publication du site, purge, vérification de version.json |
 | Séparation /web/ et /tv/ (web jusqu'à eec013f), accord de l'utilisateur le 10 déc. | web, puis android | en test (/web-test/, /tv-test/) ; en public avec la 0.16, après les écrans TV restants de web (réglages, versions, lecture) ; les liens /tv/m/ restent cassés jusque-là |
 | Séparation des applis web (décidée par l'utilisateur, constat ux) : /web/ pour téléphones et navigateurs, /tv/ devient l'appli TV calquée sur Android TV ; liens de partage neutres ralenti.app/m/<id> par le Worker ; anciens liens /tv/m/ cassés, accepté | web (les applis), android (le Worker), ux relit | web : accueil TV (15e41b5, validé par ux) et construction en deux applis avec renvois et liens du site vers /web/ (eec013f) faits ; suite : réglages TV, versions et lecture TV, écran Meilleures chaînes ; android : Worker /m/<id> prêt, déployé quand /web-test/ existera |
