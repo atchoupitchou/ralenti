@@ -20,7 +20,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 | Étude juridique (forme de l'entreprise, domiciliation) | la faire maintenant, ou après la réponse de Proton | 10 déc. | — |
 | Store Samsung | forme de l'entreprise, compte Seller Office, sauvegarde du certificat d'auteur, écran VPN dans la version store | 9 déc. | `perimetre/propositions/2026-12-09-store-samsung.md` |
 | CLAUDE.md | la ligne « un seul émulateur à la fois, Android ou Tizen » | 9 déc. | — |
-| Search Console : ajouter le compte de service search-console@ralenti-517312.iam.gserviceaccount.com à la propriété ralenti.app | Paramètres › Utilisateurs et autorisations › Ajouter un utilisateur (« Restreinte » suffit d'après android ; « Complète » par sûreté) | 10 déc. | — |
+| Accès d'un agent à Search Console : l'ajout du compte de service est refusé (« user not found », défaut connu de Google pour les comptes de service récents) | choisir : s'en tenir au test public de Google, ou passer par une connexion OAuth avec ton propre compte | 10 déc. | — |
 | Correction des données structurées des pages de match (alerte Search Console) : prête chez android, non poussée | oui pour la publier sur le site public : plus de superEvent sans date ni lieu ; événement décrit seulement quand le stade est connu (91 pages sur 722), avec endDate (+2 h), description, image, performer | 10 déc. | — |
 | Étude de l'accueil (ux) | choisir entre les pistes A, B et C pour ~30 compétitions (les préréglages qui en sont sortis sont livrés, de 0.11 à 0.14) | 9 déc. | https://claude.ai/artifact/DJdimuuwmR7snYWrv3hkhf |
 
