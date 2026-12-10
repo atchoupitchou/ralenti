@@ -21,13 +21,13 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 | Store Samsung | forme de l'entreprise, compte Seller Office, sauvegarde du certificat d'auteur, écran VPN dans la version store | 9 déc. | `perimetre/propositions/2026-12-09-store-samsung.md` |
 | CLAUDE.md | la ligne « un seul émulateur à la fois, Android ou Tizen » | 9 déc. | — |
 | Phrase du site sur l'appli web : « comme sur Android TV » (prévu pour la 0.16) | la garder ou l'abandonner, maintenant qu'Android TV n'est plus la référence (web propose de l'abandonner) | 10 déc. | — |
+| Grand ▶ au centre en pause sur Android TV (comme sur /tv, mieux vu du canapé ; proposition d'ux) | oui ou non ; ux n'envoie rien à android avant | 10 déc. | — |
 | Étude de l'accueil (ux) | choisir entre les pistes A, B et C pour ~30 compétitions (les préréglages qui en sont sortis sont livrés, de 0.11 à 0.14) | 9 déc. | https://claude.ai/artifact/DJdimuuwmR7snYWrv3hkhf |
 
 ## En cours
 | Sujet | Qui | État |
 |---|---|---|
 | Étude ux « où suis-je, changer le pays du VPN, local ou tout » : bouton 📍, bascule Local/International, onglet VPN des réglages, cadenas (demande de l'utilisateur : « plus clair, plus évident ») | ux | commencée le 10 déc. ; l'utilisateur penche pour la solution B, avec peut-être « Partout » plutôt que « Toutes » , puis choisit de creuser B4 (l'interrupteur : orange à gauche sur « Géo-bloquée » ou un terme proche, vert sur « Partout »)  ; choix de l'utilisateur le 10 déc. : B4 variante 4, interrupteur « Mon pays ● Partout » (orange à gauche, vert à droite) et « 🔒 Indisponible en France » sur ce qui est bloqué, avec sa question « est-ce que c'est trop long dans l'interface ? » à laquelle ux répond ; rien n'est envoyé à android ni à web |
-| Écarts entre interfaces à trancher par ux (signalés par web le 10 déc., dans /tv seulement, sur /tv-test/) : disque central ▶ en pause et ◀◀ ▶▶ pendant l'avance (Android TV ne l'a pas) ; « ▶ OK » et « 🔇 OK » (propres aux navigateurs de TV) ; cadre YouTube agrandi ; ligne de diagnostic (test seulement). Dans Android TV seulement : choix de la définition ▲ ▼ (impossible sur le web) | ux | signalés à ux le 10 déc. |
 | Suppression du tri par durée (l'utilisateur, 10 déc. : « n'apporte pas assez de confort et prend trop de place », un écran de choix en moins au début) : ux décrit ce que ça change sur Android et web | ux | commencé le 10 déc. ; rien n'est encore envoyé à android ni à web |
 | Pages de match : « Les autres matchs de la journée » au format des pages de compétition (journée entière, match mis en évidence, lien vers la journée suivante) ; oui direct de l'utilisateur à android | android | poussé, validé par ux sur captures ; en ligne à la prochaine publication |
 | Déclencheur du flux : passages de 02:30 et 02:45 UTC sautés le 10 déc., flux lancé à la main | android | sous surveillance |
@@ -63,6 +63,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## Fait récemment
 | Date | Quoi |
 |---|---|
+| 10 déc. | Écarts entre interfaces vus par ux : ◀◀ ▶▶ du disque central, « ▶ OK » et « 🔇 OK », cadre YouTube agrandi : propres au web, rien à porter ; définition ▲ ▼ sur Android TV seulement : justifié ; ligne de diagnostic : ux vérifiera qu'elle n'est pas sur /tv public à la revue de la 0.16 |
 | 10 déc. | Décision : Android TV n'est plus l'interface dont il faut se rapprocher ; Android TV, /tv et /web restent cohérentes de style et de sens, une bonne idée peut venir de n'importe laquelle, ux ou l'orchestrateur vérifie qu'elle arrive dans les autres (transmis aux quatre agents) |
 | 10 déc. | Décision : les mises en ligne sur le canal de test se font sans le oui de l'utilisateur (règle dans CLAUDE.md) ; les versions publiques l'attendent toujours |
 | 10 déc. | IndexNow fonctionne : Bing a vérifié la clé, 1 148 pages envoyées (matchs et VPN), puis seulement les pages qui changent |
