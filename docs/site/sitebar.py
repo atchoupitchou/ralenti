@@ -28,7 +28,7 @@ T = {
     "de": ("Spiele", "Installieren", "Ralenti öffnen", "Sprache", "Menü", "Diese Seite gibt es auch auf Deutsch", "Wechseln"),
     "es": ("Partidos", "Instalar", "Abrir Ralenti", "Idioma", "Menú", "Este sitio también está en español", "Cambiar"),
     "it": ("Partite", "Installa", "Apri Ralenti", "Lingua", "Menu", "Questo sito è anche in italiano", "Passa"),
-    "pt": ("Jogos", "Instalar", "Abrir o Ralenti", "Língua", "Menu", "Este site também está em português", "Mudar"),
+    "pt": ("Jogos", "Instalar", "Abrir o Ralenti", "Língua", "Menu", "Este site também está em português de Portugal", "Mudar"),
     "pt-BR": ("Jogos", "Instalar", "Abrir o Ralenti", "Idioma", "Menu", "Este site também está em português do Brasil", "Mudar"),
     "nl": ("Wedstrijden", "Installeren", "Ralenti openen", "Taal", "Menu", "Deze site is er ook in het Nederlands", "Wisselen"),
     "tr": ("Maçlar", "Yükle", "Ralenti’yi aç", "Dil", "Menü", "Bu site Türkçe olarak da var", "Geç"),
