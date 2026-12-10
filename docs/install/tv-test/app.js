@@ -839,7 +839,7 @@
         facts.map(function (f, i) { return i ? [el("i", null, "·"), f] : f; }),
         blocked ? el("span", { class: "pill warn" }, el("span", { class: "ico", html: ICON.lock }), t("not_in", prefs.country || ""))
           : youtubeOnly(v) ? el("span", { class: "pill" }, t("opens_youtube")) : null,
-        m.videos.length > 1 ? el("span", { class: "muted" }, t("versions_n", m.videos.length)) : null));
+        m.videos.filter(visibleHere).length > 1 ? el("span", { class: "muted" }, t("versions_n", m.videos.filter(visibleHere).length)) : null));
     }
     showHero(hero);
 
@@ -1087,8 +1087,9 @@
     }
     tvOpenedAt = Date.now();
     var lg = leaguesByKey[m.league] || { name: m.league, color: "#888" };
-    var list = ranked(m);
-    var top = list[0];
+    // Local: only what plays here, as on Android TV (the count too).
+    var list = ranked(m).filter(visibleHere);
+    var top = list[0] || ranked(m)[0];
     var bd = el("div", { class: "tvm-bd" });
     if (top) {
       var img = el("img", { alt: "", src: maxres(top.id) });
@@ -1176,7 +1177,7 @@
     root.appendChild(el("p", { class: "h" }, t("sources_h", fmtLabel(prefs.format))));
     root.appendChild(el("div", { class: "langs" }, Object.keys(langs).map(function (code) {
       return button({ class: "chip" + (code === lang ? " on" : ""), "data-key": "sl-" + code,
-        onclick: function () { srcLang = code; render(); } }, langs[code]);
+        onclick: function () { srcLang = code; render(); } }, code === lang ? "\u2713 " + langs[code] : langs[code]);
     })));
     var order = function (k) { var i = prefs.leagues.indexOf(k); return i < 0 ? 99 : i; };
     feed.leagues.slice().sort(function (a, b) { return order(a.key) - order(b.key); }).forEach(function (lg) {
@@ -1592,7 +1593,7 @@
       }))));
     if (hasVpnOffers()) page.appendChild(el("div", { class: "section" }, el("h2", null, t("vpn_title")), el("p", null, t("web_vpn_intro")),
       button({ class: "btn ghost", "data-key": "to-vpn", onclick: function () { go("#/vpn"); } }, t("vpn_headline"))));
-    page.appendChild(el("div", { class: "section" }, el("h2", null, t("reset_title")), el("p", null, t("reset_h")),
+    page.appendChild(el("div", { class: "section" }, el("h2", null, t("reset_title")), el("p", null, t("web_reset_h")),
       button({ class: "btn ghost", "data-key": "reset", onclick: confirmReset }, t("reset_btn"))));
     // What changed, version by version (Settings › News on Android), from ralenti.app/changelog.json.
     var latest = changelog && changelog[0];
@@ -1644,7 +1645,7 @@
     return el("div", { class: "tvs-row" }, FORMATS.map(function (f) {
       return button({ class: "option tvs-fmt" + (prefs.format === f ? " on" : ""), "data-key": "f-" + f,
         onclick: function () { prefs.format = f; save(); render(); } },
-        el("b", { class: "fmt" }, t("tab_" + f)), el("b", null, t("len_" + f)), el("span", null, t("what_" + f)),
+        el("b", { class: "fmt" }, fmtLabel(f)), el("b", null, t("len_" + f)), el("span", null, t("what_" + f)),
         el("i", { class: "fbar" }, el("i", { style: "width:" + BAR[f] * 100 + "%" })));
     }));
   }
@@ -1682,12 +1683,13 @@
     }
     if (tvTab === "news") {
       if (!changelog) { loadChangelog(); return [el("p", { class: "muted" }, t("loading"))]; }
+      if (!changelog.length) return [tvSection(t("tab_news"), t("web_news_none"), null)];
       return [el("div", { class: "tvs-sec" }, el("h2", null, t("tab_news")), el("p", null, versionLine()))].concat(newsCards());
     }
     if (!changelog) loadChangelog();
-    return [tvSection(t("version"), versionLine(), el("div", { class: "tvs-row" },
+    return [tvSection(t("version"), changelog && changelog.length ? versionLine() : t("web_news_none"), el("div", { class: "tvs-row" },
         button({ class: "btn ghost", "data-key": "about-news", onclick: function () { setTvTab("news"); focusKey("tab-news"); } }, t("tab_news")))),
-      tvSection(t("reset_title"), t("reset_h"), el("div", { class: "tvs-row" },
+      tvSection(t("reset_title"), t("web_reset_h"), el("div", { class: "tvs-row" },
         button({ class: "btn ghost", "data-key": "reset", onclick: confirmReset }, t("reset_btn"))))];
   }
   function versionLine() {
