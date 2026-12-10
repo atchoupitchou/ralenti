@@ -1316,6 +1316,7 @@
    *  at the end the next game of the league with a countdown. */
   function tvPlayerChrome(stage, m, v) {
     clearTvp();
+    var tvKeysEl;
     var cover = el("div", { class: "tvp-cover" }, el("img", { src: "../assets/logo.svg", alt: "" }),
       el("b", null, m.home + " – " + m.away), el("span", null, t("player_loading")));
     var icon = el("span", { class: "pp" });
@@ -1323,10 +1324,10 @@
     var src = source(v.src);
     var ctl = el("div", { class: "tvp-ctl" },
       el("div", { class: "row" }, icon, el("b", { class: "ti" }, m.home + " – " + m.away), el("span", { class: "src" }, src.short || src.name)),
-      bar, el("div", { class: "row" }, time, el("span", { class: "keys" }, t("web_player_keys"))));
+      bar, el("div", { class: "row" }, time, tvKeysEl = el("span", { class: "keys" }, t("web_player_keys"))));
     var top = el("div", { class: "tvp-top" }), mid = el("div", { class: "tvp-mid" });
     stage.appendChild(top); stage.appendChild(mid); stage.appendChild(cover); stage.appendChild(ctl);
-    tvp = { m: m, v: v, stage: stage, ctl: ctl, bar: bar, fill: fill, time: time, icon: icon, cover: cover, top: top, mid: mid,
+    tvp = { keys: tvKeysEl, m: m, v: v, stage: stage, ctl: ctl, bar: bar, fill: fill, time: time, icon: icon, cover: cover, top: top, mid: mid,
       at: Date.now(), pos: 0, dur: v.dur || 0, scrub: null, run: 0, lastSeek: 0, started: false, ended: false };
     tvp.tick = setInterval(tvpUpdate, 500);
     tvpShow();
@@ -1361,6 +1362,9 @@
     tvp.time.textContent = (duration(Math.floor(at)) || "0:00") + " / " + duration(Math.floor(tvp.dur));
     tvp.ctl.classList.toggle("seeking", tvp.scrub != null);
     tvp.icon.className = "pp" + (tvpPlaying() ? " on" : "");
+    // Paused, OK plays (Android TV, 0.16.0-test.2).
+    var keys = t(tvpPlaying() || !tvp.started ? "web_player_keys" : "web_player_keys_paused");
+    if (tvp.keys.textContent !== keys) tvp.keys.textContent = keys;
     if (!tvpPlaying()) tvp.ctl.classList.add("show");
     // The keys always reach the app: the shield takes the focus back from wherever it went.
     var sh = tvp.stage.querySelector(".shield"), ae = document.activeElement;
