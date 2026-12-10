@@ -26,9 +26,20 @@ je ne publie rien et je ne distribue pas le travail.
 - La feuille : toute ligne « En cours » sans nouvelle depuis une journée → demander où ça en est ;
   toute date de « Prévu » à moins de deux jours → la rappeler à qui de droit.
 - Ce qui attend l'utilisateur : lui en présenter deux au plus, les plus bloquantes d'abord.
+- Les trois interfaces (Android TV, `/tv`, `/web`) : ce qui a changé pour l'utilisateur dans l'une
+  depuis la dernière tournée est-il prévu dans les autres ? Sinon, le signaler à ux, qui tranche.
 
 ## Ce que je demande aux agents
 - Début et fin de chaque étape, avec le commit et la branche.
 - Toute décision que l'utilisateur leur donne directement, dès qu'elle est prise.
 - Pour une demande de publication : ce qui part exactement, qui l'a relu, ce qui reste dessous
   sur la branche.
+
+## Cohérence entre les interfaces (l'utilisateur, 10 déc. 2026)
+« que toutes les interfaces aient une cohérence stylistique et sémantique, c'est normal. mais il va
+arriver que certaines bonnes idées soient appliquées dans Android TV ou dans /tv ou /web et je
+compte sur ux ou orchestre pour vérifier cela. la version Android TV n'est plus celle dont il faut
+se rapprocher. »
+- Aucune interface n'est le modèle : une bonne idée peut naître dans n'importe laquelle.
+- Je tiens dans la feuille, pour chaque changement visible, où il est fait et où il manque.
+- Je ne tranche pas le sens de l'alignement : je signale l'écart à ux et à l'utilisateur.
