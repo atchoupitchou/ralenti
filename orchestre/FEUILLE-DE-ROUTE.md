@@ -14,8 +14,8 @@ Dernière mise à jour : 11 décembre 2026, par l'orchestrateur (t1z).
 ## En attente de l'utilisateur
 | Sujet | Ce qu'il faut | Depuis | Détail |
 |---|---|---|---|
+| Fusion de web : llms.txt et données structurées de l'accueil (ff6abbd, validés par périmètre) ; dessous, la page 404 qui renvoie les liens /tv/m/ cassés (53373bc) | accord pour publier ff6abbd ; et dire si la page 404 part avec (sinon android doit l'écarter) | 11 déc. | — |
 | Cookies : informer avant la première vidéo (pas de bandeau nécessaire, selon périmètre) | accord pour confier à web et android : une ligne « Les vidéos sont lues par YouTube, qui peut déposer ses propres cookies » affichée une fois avant la première vidéo (web et appli) et près du bouton lecture des pages /match/ ; les vignettes i.ytimg.com citées dans la politique ; garder youtube.com (Premium) | 10 déc. | réponse de périmètre du 10 déc. |
-| Liens /tv/m/ cassés d'ici la 0.16 | publier ou non le renvoi par la page 404 du site (cd188e0 sur web, sans aperçu WhatsApp), ou recréer les routes Cloudflare | 10 déc. | — |
 | Être recommandé par les assistants : mentions ailleurs | les publier (AlternativeTo, Product Hunt, AFTVnews ; textes par périmètre) quand tu le voudras | 10 déc. | `perimetre/propositions/2026-12-10-visibilite-ia.md` |
 | Étude juridique (forme de l'entreprise, domiciliation) | la faire maintenant, ou après la réponse de Proton | 10 déc. | — |
 | Store Samsung | forme de l'entreprise, compte Seller Office, sauvegarde du certificat d'auteur, écran VPN dans la version store | 9 déc. | `perimetre/propositions/2026-12-09-store-samsung.md` |
@@ -27,7 +27,6 @@ Dernière mise à jour : 11 décembre 2026, par l'orchestrateur (t1z).
 | Sujet | Qui | État |
 |---|---|---|
 | Être recommandé par les assistants : IndexNow dans le workflow du flux (accord de l'utilisateur le 11 déc.) | android | confié par périmètre le 11 déc. |
-| Être recommandé par les assistants : llms.txt (texte de périmètre) et données structurées WebApplication de l'accueil (accord le 11 déc.) | web | confié par périmètre le 11 déc. |
 | Fiches d'info des matchs sur les pages /match/ (données gratuites et sûres) avec les données structurées et les titres (décidé le 11 déc.) | android | confié par périmètre le 11 déc. |
 | Déclencheur du flux : passages de 02:30 et 02:45 UTC sautés le 11 déc., flux lancé à la main | android | sous surveillance |
 | Nouvelle appli /tv/ copiée d'Android TV, pour la 0.16 : réglages, versions et lecture TV, écran Meilleures chaînes (l'accueil est fait) | web, puis ux et android | repris le 11 déc. ; /web/ est déjà en ligne ; les liens /tv/m/ restent cassés jusque-là |
