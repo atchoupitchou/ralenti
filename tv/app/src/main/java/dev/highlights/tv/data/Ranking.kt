@@ -33,9 +33,19 @@ object Ranking {
         return s
     }
 
+    /** Below this, the most watched version says little: the usual order stays. */
+    const val VIEWS_MIN = 5_000L
+
     fun rankedVideos(m: Match, prefs: Prefs, country: String?,
-                     stats: Map<Pair<String, String>, SourceStat>): List<Video> =
-        m.videos.sortedByDescending { videoScore(it, prefs, country, stats, m.league) }
+                     stats: Map<Pair<String, String>, SourceStat>): List<Video> {
+        val usual = m.videos.sortedByDescending { videoScore(it, prefs, country, stats, m.league) }
+        // Once every version has a count and one is past VIEWS_MIN: what plays here, then the
+        // language, then the most watched (the user's yes, 10 Dec 2026).
+        if (usual.size < 2 || usual.any { it.views == null } || usual.maxOf { it.views!! } < VIEWS_MIN) return usual
+        return usual.sortedWith(compareByDescending<Video> { it.availableIn(country) != false }
+            .thenByDescending { when (it.lang) { prefs.language -> 2; "en" -> 1; else -> 0 } }
+            .thenByDescending { it.views })
+    }
 
     fun statsIndex(feed: Feed): Map<Pair<String, String>, SourceStat> =
         feed.stats.groupBy { it.league to it.src }.mapValues { (_, l) -> l.maxBy { it.matches } }

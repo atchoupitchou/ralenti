@@ -31,6 +31,20 @@ class RankingTest {
         assertEquals("ext", best(m.copy(videos = m.videos.reversed()), prefs, "FR"))
     }
 
+    @Test fun viewsRankWithinLanguage() {
+        fun w(id: String, lang: String, views: Long?, region: Region? = null) =
+            Video(id, "src", "t", lang, "short", 0, 300, region, checked = true, views = views)
+        val m = Match("m", "epl", "A", "B", 0, listOf(w("fr-few", "fr", 6_000), w("en-many", "en", 900_000),
+            w("fr-most", "fr", 80_000), w("fr-blocked", "fr", 2_000_000, Region(allowed = listOf("US")))))
+        assertEquals(listOf("fr-most", "fr-few", "en-many", "fr-blocked"),
+            Ranking.rankedVideos(m, prefs, "FR", emptyMap()).map { it.id })
+        // A missing count, or too few views: the usual order.
+        val missing = m.copy(videos = listOf(w("fr-few", "fr", 6_000), w("fr-most", "fr", null)))
+        assertEquals("fr-few", best(missing, prefs, "FR"))
+        val few = m.copy(videos = listOf(w("fr-a", "fr", 100), w("fr-b", "fr", 4_000)))
+        assertEquals("fr-a", best(few, prefs, "FR"))
+    }
+
     @Test fun blockedVersionLosesWhenSomethingElsePlays() {
         val m = Match("m", "epl", "A", "B", 0, listOf(
             v("fr-us-only", "fr", "extended", Region(allowed = listOf("US"))),

@@ -110,6 +110,8 @@ data class Video(
     val checked: Boolean = false,
     /** false when the uploader disabled the embedded player: hand off to the YouTube app. */
     val embed: Boolean = true,
+    /** YouTube's view count; null when unknown or hidden by the channel. */
+    val views: Long? = null,
 ) {
     val thumbnail get() = "https://i.ytimg.com/vi/$id/hqdefault.jpg"  // 4:3 with bars, cropped to 16:9 by the cards
     /** 480x360 with letterbox bars: cropped to 16:9 the bars disappear. */

@@ -294,4 +294,9 @@
         <item quantity="one">%1$d match avec un cadenas</item>
         <item quantity="other">%1$d matchs avec un cadenas</item>
     </plurals>
+    <plurals name="views">
+        <item quantity="one">%1$s vue</item>
+        <item quantity="other">%1$s vues</item>
+    </plurals>
+    <string name="views_millions">%1$s de vues</string>
 </resources>

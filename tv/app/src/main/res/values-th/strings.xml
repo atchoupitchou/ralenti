@@ -285,4 +285,8 @@
     <plurals name="hidden_locked">
         <item quantity="other">%1$d แมตช์ที่มีแม่กุญแจ</item>
     </plurals>
+    <plurals name="views">
+        <item quantity="other">ดู %1$s ครั้ง</item>
+    </plurals>
+    <string name="views_millions">ดู %1$s ครั้ง</string>
 </resources>

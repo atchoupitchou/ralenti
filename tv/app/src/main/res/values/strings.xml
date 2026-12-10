@@ -295,4 +295,9 @@
         <item quantity="one">%1$d game with a lock</item>
         <item quantity="other">%1$d games with a lock</item>
     </plurals>
+    <plurals name="views">
+        <item quantity="one">%1$s view</item>
+        <item quantity="other">%1$s views</item>
+    </plurals>
+    <string name="views_millions">%1$s views</string>
 </resources>

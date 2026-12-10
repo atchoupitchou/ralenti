@@ -294,4 +294,9 @@
         <item quantity="one">%1$d partido con candado</item>
         <item quantity="other">%1$d partidos con candado</item>
     </plurals>
+    <plurals name="views">
+        <item quantity="one">%1$s visualización</item>
+        <item quantity="other">%1$s visualizaciones</item>
+    </plurals>
+    <string name="views_millions">%1$s de visualizaciones</string>
 </resources>

@@ -122,6 +122,7 @@ fun MatchScreen(m: Match, fmt: String?, state: UiState, actions: Actions) {
                                 val ctx = LocalContext.current
                                 Pill(ctx.fmtLabel(v.fmt), bg = glass, size = 12)
                                 Pill(ctx.getString(R.string.posted, ctx.ago(v.published)), bg = glass, size = 12)
+                                if (v.views != null) Pill(ctx.viewsLabel(v.views), bg = glass, size = 12)
                                 if (opensInYouTube(v, state)) Pill(stringResource(R.string.opens_youtube), bg = glass, size = 12)
                             }
                             when (available) {

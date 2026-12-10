@@ -48,6 +48,19 @@ fun Context.inCountry(cc: String): String? {
 }
 
 /** "Indisponible en France"; a country without its form: "Indisponible · 🇦🇪 AE"; unknown: "Indisponible ici". */
+/** « 9 870 vues », « 120 k vues », « 1,2 M de vues »: whole under 10 000, then the short form
+ *  (as on /tv and /web, UX's words); millions take their own string (fr, es, it, pt say « de »). */
+fun Context.viewsLabel(n: Long): String {
+    val loc = java.util.Locale.getDefault()
+    // Italian stays whole up to the million (« 120.000 visualizzazioni », as YouTube writes it).
+    val whole = if (loc.language == "it") 1_000_000 else 10_000
+    val num = if (n >= whole && android.os.Build.VERSION.SDK_INT >= 24)
+        android.icu.text.CompactDecimalFormat.getInstance(loc, android.icu.text.CompactDecimalFormat.CompactStyle.SHORT).format(n)
+    else java.text.NumberFormat.getIntegerInstance(loc).format(n)
+    return if (n >= 1_000_000) getString(R.string.views_millions, num)
+    else resources.getQuantityString(R.plurals.views, n.toInt(), num)
+}
+
 fun Context.notIn(cc: String?): String = when {
     cc == null -> getString(R.string.not_here)
     else -> inCountry(cc)?.let { getString(R.string.not_in_place, it) } ?: getString(R.string.not_in_code, "${flag(cc)} $cc")

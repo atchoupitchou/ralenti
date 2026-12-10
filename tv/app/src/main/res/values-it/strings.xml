@@ -294,4 +294,9 @@
         <item quantity="one">%1$d partita con il lucchetto</item>
         <item quantity="other">%1$d partite con il lucchetto</item>
     </plurals>
+    <plurals name="views">
+        <item quantity="one">%1$s visualizzazione</item>
+        <item quantity="other">%1$s visualizzazioni</item>
+    </plurals>
+    <string name="views_millions">%1$s di visualizzazioni</string>
 </resources>

@@ -294,4 +294,9 @@
         <item quantity="one">%1$d jogo com cadeado</item>
         <item quantity="other">%1$d jogos com cadeado</item>
     </plurals>
+    <plurals name="views">
+        <item quantity="one">%1$s visualização</item>
+        <item quantity="other">%1$s visualizações</item>
+    </plurals>
+    <string name="views_millions">%1$s de visualizações</string>
 </resources>

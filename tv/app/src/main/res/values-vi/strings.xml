@@ -285,4 +285,8 @@
     <plurals name="hidden_locked">
         <item quantity="other">%1$d trận có ổ khóa</item>
     </plurals>
+    <plurals name="views">
+        <item quantity="other">%1$s lượt xem</item>
+    </plurals>
+    <string name="views_millions">%1$s lượt xem</string>
 </resources>

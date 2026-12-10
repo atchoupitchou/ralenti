@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
@@ -312,13 +311,7 @@ fun PlayerScreen(
         // Covers YouTube's end screen (suggestions, sometimes spoilers) with what comes next.
         if (ended && next != null) UpNext(next, onGo = { nextCb() })
 
-        // Paused: a big ▶ in the middle, as on the web TV app; nothing while playing or seeking.
-        AnimatedVisibility(!ended && started && !playing && scrub == null, enter = fadeIn(), exit = fadeOut(),
-            modifier = Modifier.align(Alignment.Center)) {
-            Box(Modifier.size(120.dp).background(Color.Black.copy(alpha = 0.55f), CircleShape), contentAlignment = Alignment.Center) {
-                Icon(Icons.Filled.PlayArrow, null, tint = Color.White, modifier = Modifier.size(72.dp))
-            }
-        }
+        // Paused: no ▶ of ours in the middle, YouTube shows its own (the user, 10 Dec 2026); ours is in the bar.
 
         AnimatedVisibility(!ended && started && (showControls || !playing), enter = fadeIn(), exit = fadeOut(),
             modifier = Modifier.align(Alignment.BottomCenter)) {
