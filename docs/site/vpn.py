@@ -5,6 +5,8 @@
         # country, then one page per country) and site/sitemap-vpn.xml, added to robots.txt
 
 The feed workflow runs it on the assembled site, after matches.py: the pages are never committed.
+The country pages also say who holds the rights there, from the scope's perimetre/droits/<season>.json
+(--rights, else the newest one in the repository; without one, no column).
 Standard library only, no network.
 
 Static HTML, readable without JavaScript, in the install site's look (its stylesheet is reused).
@@ -28,6 +30,55 @@ import build  # noqa: E402  (the install site: its stylesheet and fonts)
 import vpn_texts  # noqa: E402
 
 SITE = "https://ralenti.app"
+ROOT = HERE.parent.parent
+
+# "Diffuseur en France": French needs the preposition each country takes (the rights file's 15 countries).
+IN_FR = {
+    "FR": "en France", "BE": "en Belgique", "CH": "en Suisse", "CA": "au Canada", "US": "aux États-Unis",
+    "GB": "au Royaume-Uni", "DE": "en Allemagne", "ES": "en Espagne", "IT": "en Italie", "PT": "au Portugal",
+    "NL": "aux Pays-Bas", "BR": "au Brésil", "MA": "au Maroc", "JP": "au Japon", "TH": "en Thaïlande",
+}
+
+
+def load_rights(path, day):
+    """The scope's rights file, kept to what may be shown on `day`: (cases by (league, country), countries,
+    the oldest check date shown). Only niveau officiel or presse; not past jusqua; checked within 12 months."""
+    if path is None:
+        found = sorted((ROOT / "perimetre" / "droits").glob("*.json"))
+        path = found[-1] if found else None
+    if path is None or not Path(path).exists():
+        return {}, set(), None
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    year_ago = f"{day.year - 1}-{day.month:02d}-{day.day:02d}"
+    today = day.isoformat()
+    cases = {}
+    for c in data.get("cases", []):
+        if c.get("niveau") not in ("officiel", "presse"):
+            continue  # "flux" is a hint from the highlights published, not confirmed
+        if c.get("jusqua") and c["jusqua"] < today:
+            continue
+        if not c.get("verifie") or c["verifie"] < year_ago:
+            continue
+        cases[(c["ligue"], c["pays"])] = c
+    oldest = min((c["verifie"] for c in cases.values()), default=None)
+    return cases, set(data.get("pays", [])), oldest
+
+
+def rights_cell(case, t):
+    """« CANAL+ (français), BBC (résumés) », or empty when not checked yet (never a dash: it would read
+    as « no broadcaster »)."""
+    if not case:
+        return ""
+    langs = case.get("langues", {})
+
+    def named(x):
+        code = langs.get(x)
+        return t["r_paren"].format(name=x, what=t["r_langs"][code]) if code in t["r_langs"] else x
+    names = [named(x) for x in case.get("diffuseurs", [])] + [t["r_highlights"].format(name=x) for x in case.get("resumes", [])]
+    text = t.get("r_sep", ", ").join(names)
+    if "Moyen-Orient" in case.get("note", ""):
+        text += " " + t["r_mena"]
+    return text
 COUNTRIES = json.loads((HERE / "countries.json").read_text(encoding="utf-8"))
 
 # "depuis la France": French needs the article each country takes.
@@ -116,6 +167,10 @@ T = {
                "compétition par compétition, ce qui s’ouvre chez toi et ce qui ne s’ouvre qu’ailleurs.",
         c_better="mieux {from_c}, {n}/{total}",
         c_comp="Compétition", c_visible="Visibles", c_best="Le plus ouvert depuis",
+        r_col="Diffuseur {in_c}", r_highlights="{name} (résumés)", r_mena="(Moyen-Orient et Afrique du Nord)",
+        r_foot="Diffuseurs vérifiés en {month}, pour les principales compétitions. Une case vide n’a pas encore été vérifiée.",
+        r_under="Diffuseur : {x}", r_paren="{name} ({what})",
+        r_langs=dict(fr="français", de="allemand", it="italien"),
         c_after="Pour les matchs bloqués, Ralenti indique où le résumé est visible. En voyage, ou avec un VPN réglé "
                 "sur ce pays, il s’ouvre.",
         c_how="Comment faire sur la TV",
@@ -263,8 +318,10 @@ EXTRA_CSS = """
   .tbl.offers tbody th { white-space: normal; }
   /* On a phone, the most open country goes under the competition's name. */
   .alt { display: none; }
+  @media (min-width: 40.01rem) { .tbl.rights table { table-layout: fixed; } }
+  .tbl.rights td:nth-child(4) { white-space: normal; }
   @media (max-width: 40rem) {
-    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3) { display: none; }
+    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3), .tbl.leagues th:nth-child(4), .tbl.leagues td:nth-child(4) { display: none; }
     .alt { display: block; color: var(--muted); font-size: .85rem; margin-top: .15rem; }
     .tbl.leagues tbody th { white-space: normal; color: #fff; }
   }
@@ -414,8 +471,12 @@ def guide(st, lang, country):
     return page(lang, "vpn/", t["title"], t["description"], body, up)
 
 
-def country_page(st, lang, c, date):
+def country_page(st, lang, c, date, rights=({}, set(), None)):
     t = T[lang]
+    cases, covered, _ = rights
+    # The broadcaster column: only in the countries the scope checked, once the language has its texts.
+    show_rights = c in covered and "r_col" in t
+    shown = []
     path = f"vpn/pays/{c.lower()}/"
     up = up_to_root(lang, path)
     root = up + build.path(lang)
@@ -424,25 +485,37 @@ def country_page(st, lang, c, date):
     for k, v, tot in st.by_league(c):
         if st.leagues[k]["sport"] != sport:
             sport = st.leagues[k]["sport"]
-            rows.append(f"<tr class=\"sport\"><th colspan=\"3\" scope=\"colgroup\">{build.T[lang]['sport_' + sport]}</th></tr>")
+            rows.append(f"<tr class=\"sport\"><th colspan=\"{4 if show_rights else 3}\" scope=\"colgroup\">{build.T[lang]['sport_' + sport]}</th></tr>")
         best = st.best(c, k)
         bv, _ = st.count(best, k)
         alt = (f"{COUNTRIES['names'][lang][best]} ({bv}/{tot})" if bv > v else "–")
         under = (f"<span class=\"alt\">{t['c_better'].format(from_c=from_c(lang, best), n=bv, total=tot)}</span>"
                  if bv > v else "")
+        case = cases.get((k, c)) if show_rights else None
+        if case:
+            shown.append(case["verifie"])
+        rcell = rights_cell(case, t) if show_rights else ""
+        if rcell:
+            under += f"<span class=\"alt r\">{escape(t['r_under'].format(x=rcell))}</span>"
         rows.append(f"<tr><th scope=\"row\">{escape(league_name(st.leagues[k], lang))}{under}</th>"
-                    f"<td class=\"num\">{v} / {tot}</td><td>{escape(alt)}</td></tr>")
+                    f"<td class=\"num\">{v} / {tot}</td><td>{escape(alt)}</td>"
+                    + (f"<td>{escape(rcell)}</td>" if show_rights else "") + "</tr>")
     open_, closed = st.channels(c)
     chips = lambda xs: "<ul class=\"chips\">" + "".join(f"<li>{escape(x)}</li>" for x in xs) + "</ul>"  # noqa: E731
     f = from_c(lang, c)
     lead = t["c_lead"].format(From_c=cap(f), n=num(n, lang), total=num(total, lang), pct=pct(n, total, lang))
     title = t["c_title"].format(from_c=f, From_c=cap(f))
+    rhead = (f"<th scope=\"col\">{t['r_col'].format(in_c=IN_FR[c] if lang == 'fr' else vpn_texts.IN[lang][c], country=COUNTRIES['names'][lang][c])}</th>"
+             if show_rights else "")
+    oldest = min(shown, default=None)
+    rfoot = (f"<p class=\"small\">{t['r_foot'].format(month=date_s(lang, int(oldest[:4]), int(oldest[5:7])))}</p>\n"
+             if oldest else "")
     body = f"""<p class="crumbs"><a href="{root}vpn/">{t['back']}</a> › <a href="{root}vpn/pays/">{t['i_title']}</a></p>
 <h1>{title}</h1>
 <p>{lead}</p>
-<div class="tbl leagues"><table><thead><tr><th scope="col">{t['c_comp']}</th><th scope="col">{t['c_visible']}</th><th scope="col">{t['c_best']}</th></tr></thead>
+<div class="tbl leagues{' rights' if show_rights else ''}"><table><thead><tr><th scope="col">{t['c_comp']}</th><th scope="col">{t['c_visible']}</th><th scope="col">{t['c_best']}</th>{rhead}</tr></thead>
 <tbody>{''.join(rows)}</tbody></table></div>
-<p>{t['c_after']} <a href="{root}vpn/">{t['c_how']}</a></p>
+{rfoot}<p>{t['c_after']} <a href="{root}vpn/">{t['c_how']}</a></p>
 <h2>{t['c_open_t'].format(from_c=f, From_c=cap(f))}</h2>
 {chips(open_)}
 <h2>{t['c_closed_t'].format(from_c=f, From_c=cap(f))}</h2>
@@ -471,10 +544,11 @@ def index_page(st, lang, date):
     return page(lang, "vpn/pays/", t["i_title"], t["i_lead"], body, up)
 
 
-def main(feed_path, out):
+def main(feed_path, out, rights_path=None):
     feed = json.loads(Path(feed_path).read_text(encoding="utf-8"))
     st = Stats(feed)
     d = datetime.fromtimestamp(feed.get("generated", 0), timezone.utc)
+    rights = load_rights(rights_path, d.date())
     written, urls = [], []
 
     def write(rel, html):
@@ -490,7 +564,7 @@ def main(feed_path, out):
         write(base + "vpn", guide(st, lang, "FR" if lang == "fr" else vpn_texts.HOME[lang]))
         write(base + "vpn/pays", index_page(st, lang, day))
         for c in COUNTRIES["codes"]:
-            write(f"{base}vpn/pays/{c.lower()}", country_page(st, lang, c, day))
+            write(f"{base}vpn/pays/{c.lower()}", country_page(st, lang, c, day, rights))
 
     # Its own sitemap, added to robots.txt as matches.py does.
     (out / "sitemap-vpn.xml").write_text(
@@ -508,5 +582,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--feed", required=True, type=Path, help="feed.json")
     ap.add_argument("--out", required=True, type=Path, help="the assembled site (vpn/ is written in it)")
+    ap.add_argument("--rights", type=Path, help="the scope's rights file (default: the newest perimetre/droits/*.json)")
     a = ap.parse_args()
-    print(f"vpn.py: {len(main(a.feed, a.out))} pages in {a.out}, {len(LANGS)} languages")
+    print(f"vpn.py: {len(main(a.feed, a.out, a.rights))} pages in {a.out}, {len(LANGS)} languages")
