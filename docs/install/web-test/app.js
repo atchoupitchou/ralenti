@@ -681,6 +681,14 @@
         })),
       el("div", { class: "chips" }, teamsChip(homeFilter.league))));
 
+    // Tablet and computer: the rows of the TV home (track A); phones and a competition's page: by day.
+    if (!homeFilter.league && WIDE.matches) {
+      webRows(root);
+      root.appendChild(el("div", { class: "more-leagues" },
+        button({ class: "link", "data-key": "more-leagues", onclick: function () { focusOnShow = "preset-" + prefs.preset; tvTab = "leagues"; go("#/settings"); } }, t("more_leagues"))));
+      root.appendChild(footer());
+      return root;
+    }
     var days = [], byDay = {}, hiddenBy = {}, hiddenAll = 0;
     feed.matches.slice().sort(function (a, b) { return b.date - a.date; }).forEach(function (m) {
       if (homeFilter.league ? m.league !== homeFilter.league : prefs.leagues.indexOf(m.league) < 0) return;
@@ -748,6 +756,58 @@
   }
 
 
+  /** From 520 px wide: the home in rows, as on TVs. */
+  var WIDE = window.matchMedia ? window.matchMedia("(min-width: 520px)") : { matches: false };
+  if (!TV && WIDE.addEventListener) WIDE.addEventListener("change", function () { if (view.name === "home") render(); });
+  function webRows(root) {
+    var data = tvShelves(true);
+    data.shelves.forEach(function (s) {
+      var pick = function () { homeFilter.league = s.league.key; homeFilter.more = 0;
+        try { sessionStorage.setItem(STORE + ".filter", JSON.stringify(homeFilter)); } catch (e) { /* ignore */ } render(); scrollTo(0, 0); };
+      var head = el("h2", { class: "row-h" }, s.league && !s.tiles
+        ? button({ class: "link row-title", "data-key": "row-" + s.key, onclick: pick }, s.title, " ›") : s.title);
+      var items = s.tiles
+        ? s.tiles.map(function (x) { return webLeagueTile(x[0], x[1]); })
+        : s.items.map(function (p) { return card(p[0], p[1], s.showLeague); });
+      if (!items.length) {
+        root.appendChild(head);
+        root.appendChild(s.hidden
+          ? el("div", { class: "vpn-note hidden-here" }, el("span", null, tn("hidden_here", s.hidden)),
+            button({ class: "btn ghost", "data-key": "intl-" + s.key, onclick: function () { setLocal(false); } }, t("hidden_here_action")))
+          : el("p", { class: "muted" }, t("no_highlights", s.title)));
+        return;
+      }
+      var track = el("div", { class: "hrow-track" + (s.tiles ? " tiles" : "") }, items);
+      var arrow = function (dir) {
+        return button({ class: "hrow-arrow " + (dir < 0 ? "prev" : "next"), "aria-label": dir < 0 ? "‹" : "›", tabindex: "-1",
+          onclick: function () { track.scrollBy({ left: dir * track.clientWidth * 0.8, behavior: "smooth" }); } }, dir < 0 ? "‹" : "›");
+      };
+      var row = el("div", { class: "hrow" }, arrow(-1), track, arrow(1));
+      var ends = function () {
+        row.classList.toggle("at-start", track.scrollLeft <= 2);
+        row.classList.toggle("at-end", track.scrollLeft + track.clientWidth >= track.scrollWidth - 2);
+      };
+      track.addEventListener("scroll", ends, { passive: true });
+      requestAnimationFrame(ends);
+      root.appendChild(el("section", { class: "home-row", "data-shelf": s.key }, head, row));
+    });
+    if (data.resting) root.appendChild(el("p", { class: "muted resting" }, t("home_rest")));
+  }
+  /** « Tes autres compétitions » in the browser: a tile per competition, opening its page. */
+  function webLeagueTile(lg, games) {
+    games = games.slice().sort(function (a, b) { return b.date - a.date; });
+    var last = games[0];
+    return button({ class: "card comp-tile", "data-key": "lt-" + lg.key, onclick: function () {
+        homeFilter.league = lg.key; homeFilter.more = 0;
+        try { sessionStorage.setItem(STORE + ".filter", JSON.stringify(homeFilter)); } catch (e) { /* ignore */ }
+        render(); scrollTo(0, 0);
+      } },
+      el("div", { class: "thumb", style: "background:" + safeColor(lg.color) }, el("span", { class: "code" }, leagueCode(lg.key, lg.name))),
+      el("div", { class: "txt" }, el("div", { class: "teams" }, lg.name),
+        el("div", { class: "meta" }, kickLabel(last)),
+        el("div", { class: "meta" }, [roundLabel(last), tn("games", games.length)].filter(Boolean).join(" · "))));
+  }
+
   // ---------- The TV home (ralenti.app/tv): Android TV's Home.kt, screen for screen ----------
   // A rail of leagues on the left, the focused game large at the top over its picture, then a row
   // per league that scrolls sideways (Derniers matchs first). Sizes in Android's dp: --dp is 1/960
@@ -803,9 +863,9 @@
   function maxres(id) { return "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg"; }
 
   var TV_ROWS_MAX = 8;
-  function tvShelves() {
+  function tvShelves(home) {
     tvState.fmt = null;  // no length filter any more
-    var leagues = followed(), lk = tvState.league, fmt = null;
+    var leagues = followed(), lk = home ? null : tvState.league, fmt = null;
     var inScope = feed.matches.slice().sort(function (a, b) { return b.date - a.date; }).filter(function (m) {
       return (lk ? m.league === lk : prefs.leagues.indexOf(m.league) >= 0) && teamShown(m);
     });
@@ -958,7 +1018,7 @@
     return root;
   }
 
-  /** « Tes autres compétitions »: the code on its colour, the name, the round, games in 7 days and the last one's date;
+  /** « Tes autres compétitions »: the code on its colour, the name, the last game's date, then the round and games in 7 days;
    *  OK opens the competition, as its rail item does. */
   function tvLeagueTile(lg, games) {
     games = games.slice().sort(function (a, b) { return b.date - a.date; });
@@ -969,7 +1029,8 @@
       } },
       el("div", { class: "pic", style: "background:" + safeColor(lg.color) }, el("span", { class: "code" }, leagueCode(lg.key, lg.name))),
       el("div", { class: "t1" }, lg.name),
-      el("div", { class: "t2" }, [round, tn("games", games.length), kickLabel(last)].filter(Boolean).join(" · ")));
+      el("div", { class: "t2" }, kickLabel(last)),
+      el("div", { class: "t2" }, [round, tn("games", games.length)].filter(Boolean).join(" · ")));
   }
   /** A card as on Android TV: the picture with its length (and the league on Derniers matchs), then the teams and one line. */
   function tvCard(m, v, showLeague) {
