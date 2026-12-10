@@ -88,6 +88,22 @@ Pour chaque parcours, note :
 - les temps d'attente, les écrans vides, les sauts et les clignotements ;
 - les écarts entre appareils pour un même parcours.
 
+## La cohérence entre les trois interfaces
+
+Android TV, `/tv` et `/web` doivent rester cohérents dans le style et dans le sens. Depuis le
+10 décembre 2026, Android TV n'est plus la référence dont les autres se rapprochent : une bonne
+idée peut naître dans n'importe laquelle des trois. Les mots de l'utilisateur : « il va arriver
+que certaines bonnes idées soient appliquées dans Android TV ou dans /tv ou /web et je compte sur
+ux ou orchestre pour vérifier cela. »
+
+À chaque revue, et à chaque fois qu'android ou web annonce un changement visible fait dans une
+seule interface :
+- dis si le changement est une bonne idée à porter dans les autres, ou un écart à corriger ;
+- s'il faut le porter, propose-le à l'utilisateur comme une trouvaille ordinaire, puis passe-le
+  à l'agent concerné et préviens l'orchestrateur (`hc send t1z`) ;
+- quand Android et le web diffèrent, ne donne pas raison à Android par défaut : garde la version
+  la plus claire.
+
 ## Les textes traduits
 
 Personne d'autre ne relit les traductions à l'écran : c'est à toi. À chaque revue, passe sur
