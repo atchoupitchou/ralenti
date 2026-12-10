@@ -21,11 +21,12 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 | Store Samsung | forme de l'entreprise, compte Seller Office, sauvegarde du certificat d'auteur, écran VPN dans la version store | 9 déc. | `perimetre/propositions/2026-12-09-store-samsung.md` |
 | CLAUDE.md | la ligne « un seul émulateur à la fois, Android ou Tizen » | 9 déc. | — |
 | Étude de l'accueil (ux) | choisir entre les pistes A, B et C pour ~30 compétitions (les préréglages qui en sont sortis sont livrés, de 0.11 à 0.14) | 9 déc. | https://claude.ai/artifact/DJdimuuwmR7snYWrv3hkhf |
-| Mentions légales | garder le nom ou passer à la variante anonyme, prête sur la branche web (4c846b7, `legal.py --anonymous`) | 10 déc. | — |
 
 ## En cours
 | Sujet | Qui | État |
 |---|---|---|
+| Pages de match : « Les autres matchs de la journée » au format des pages de compétition (journée entière, match mis en évidence, lien vers la journée suivante) ; oui direct de l'utilisateur à android | android | poussé, validé par ux sur captures ; en ligne à la prochaine publication |
+| Fusion dans main de orchestre, perimetre et ux (branches sans code, règle du 10 déc.) | android | demandée le 10 déc., à sa prochaine publication |
 | Guide Samsung : Apps2Samsung en voie principale (web 9dcc19e, accord de l'utilisateur le 10 déc.) | android | fusion et publication demandées le 10 déc. |
 | IndexNow dans le workflow du flux (accord de l'utilisateur le 10 déc.) | android | accord transmis le 10 déc. |
 | Pages des 9 matchs de Ligue des champions du 9 déc. (stade et buteurs UEFA prêts) ; classement dans les fiches | android | attendent football-data (statut TIMED côté GitHub, quota) ; viennent au prochain passage |
@@ -40,7 +41,6 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 |---|---|---|---|
 | à 10 000 utilisateurs (décidé le 10 déc.) | cookies : phrase « Les vidéos sont lues par YouTube, qui peut déposer ses propres cookies » avant la première vidéo, et vignettes i.ytimg.com dans la politique de confidentialité ; l'orchestrateur le rappelle | utilisateur, puis périmètre | réponse de périmètre du 10 déc. |
 | un mois après Search Console (vers le 10 janv. 2027) | revoir l'offre payante d'API-Football (buteurs partout, ~19 $/mois) selon l'audience | périmètre, puis l'utilisateur | `perimetre/propositions/2026-12-10-fiches-match.md` |
-| quand la Philips est allumée | APK 0.15 sur la TV Philips | ux | — |
 | chaque mois | mesure de la recommandation par les assistants : 10 questions fixes à Gemini, ChatGPT et Perplexity, robots d'IA et visites venues des assistants dans Cloudflare | périmètre | `perimetre/propositions/2026-12-10-visibilite-ia.md` |
 | vers le 10 janv. 2027 | premier contrôle mensuel de la table des droits, puis compléter les cases vides ; l'orchestrateur le rappelle à périmètre | périmètre | `perimetre/droits/2026-27.json` |
 | après le premier contrôle mensuel de la table | ligne sur l'écran « Bloqué ici » de l'appli (qui diffuse chez toi, d'où vient le résumé), avec l'avis d'ux ; version mineure | android, web, ux | `perimetre/propositions/2026-12-10-detenteurs-droits.md` |
@@ -62,6 +62,9 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## Fait récemment
 | Date | Quoi |
 |---|---|
+| 10 déc. | Trois règles de coordination dans CLAUDE.md (décisions directes signalées à l'orchestrateur, demandes de publication précises, branches sans code fusionnées à chaque publication) ; tournée de l'orchestrateur chaque heure |
+| 10 déc. | 0.15.0 vérifiée par ux sur la TV Philips (marque YouTube sur les cartes ; VPN de la télé passé des États-Unis à la France) |
+| 10 déc. | Mentions légales : l'utilisateur garde son nom (« oui, le nom est bon, tu peux publier ») ; la variante anonyme reste en réserve |
 | 10 déc. | Fiches d'info des pages /match/ en ligne (c6c220b, cache purgé) : arbitre, mi-temps, prochain match, diffuseur, titres avec le score, données structurées |
 | 10 déc. | En ligne (ef08a99, cache purgé) : llms.txt, données structurées des accueils, page 404 qui renvoie les liens /tv/m/<id> vers /m/<id> |
 | 10 déc. | Relecture ux en ligne de la 0.15.0 (note juste dans les 9 langues) et de /web/ (ouverture, liens du site, liens m/ sur iPhone et sur télé) : bon |
