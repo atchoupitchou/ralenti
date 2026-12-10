@@ -39,6 +39,21 @@ visible dans ton pays. Gratuit, sans pub, sans compte.
 Pas encore tenté : Play Store, Amazon Appstore (pour Ralenti lui-même), App Store, magasins
 Samsung et LG, Roku, Apple TV.
 
+Amazon Appstore, piste notée le 10 décembre 2026 sur un signal d'ux :
+- **Pourquoi :** sur Fire TV, une appli installée hors magasin n'a que son icône carrée entre deux
+  bandes grises ; une appli du magasin remplit la tuile. Le magasin est aussi un canal pour toucher
+  les utilisateurs de Fire TV.
+- **À étudier avant :**
+  1. **Vega OS.** Depuis le Fire TV Stick 4K Select, les nouvelles clés Fire TV tournent sous
+     Vega OS, un système Linux qui ne lit pas les APK, même installés à la main
+     ([Amazon](https://developer.amazon.com/apps-and-games/blogs/2026/10/port-your-tv-app-to-react-native-with-adbt)).
+     Notre APK ne marche que sur les Fire TV plus anciens (Fire OS). Pour Vega, il faudrait une
+     appli React Native, ou une appli web si Vega en accepte.
+  2. **La politique du magasin** sur les applis qui montrent des vidéos YouTube : la propriété
+     intellectuelle et le contenu publié par des utilisateurs
+     ([politique de contenu](https://developer.amazon.com/docs/policy-center/understanding-content-policy)).
+  3. **Le compte développeur,** à faire avec la décision sur la forme de l'entreprise.
+
 Les fichiers APK sont servis par `dl.ralenti.app`. Le flux (`feed.json`) est reconstruit toutes
 les 15 minutes par GitHub Actions et servi par GitHub Pages derrière Cloudflare.
 
