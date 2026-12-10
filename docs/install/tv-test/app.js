@@ -1687,14 +1687,15 @@
       return [el("div", { class: "tvs-sec" }, el("h2", null, t("tab_news")), el("p", null, versionLine()))].concat(newsCards());
     }
     if (!changelog) loadChangelog();
-    return [tvSection(t("version"), changelog && changelog.length ? versionLine() : t("web_news_none"), el("div", { class: "tvs-row" },
+    return [tvSection(t("version"), versionLine(), el("div", { class: "tvs-row" },
         button({ class: "btn ghost", "data-key": "about-news", onclick: function () { setTvTab("news"); focusKey("tab-news"); } }, t("tab_news")))),
       tvSection(t("reset_title"), t("web_reset_h"), el("div", { class: "tvs-row" },
         button({ class: "btn ghost", "data-key": "reset", onclick: confirmReset }, t("reset_btn"))))];
   }
   function versionLine() {
     var latest = changelog && changelog[0];
-    return "Ralenti " + (latest ? latest.releases[latest.releases.length - 1] || latest.version : "");
+    var v = /^\d/.test(window.RALENTI_VERSION || "") ? window.RALENTI_VERSION : latest ? latest.releases[latest.releases.length - 1] || latest.version : "";
+    return "Ralenti " + v;
   }
   function focusKey(k) { var e = app.querySelector('[data-key="' + k + '"]'); if (e) e.focus({ preventScroll: true }); }
   function tvSettingsView() {

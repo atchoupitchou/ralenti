@@ -142,7 +142,10 @@ def build_app(app: str) -> None:
         "icons": [{"src": "ralenti-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}],
     }, indent=1), encoding="utf-8")
     html = (SRC / "index.html").read_text(encoding="utf-8")
-    html = html.replace("@APP@", app).replace("@OTHER@", other).replace("@SELF@", out.name)
+    # The Android app's version (tv/app/build.gradle.kts): the web app shows it under Settings › About.
+    gradle = (ROOT / "tv" / "app" / "build.gradle.kts").read_text(encoding="utf-8")
+    version = re.search(r'versionName = "([0-9A-Za-z.+-]+)"', gradle).group(1)
+    html = html.replace("@VERSION@", version).replace("@APP@", app).replace("@OTHER@", other).replace("@SELF@", out.name)
     for name, h in stamp.items():
         html = html.replace(f'"{name}"', f'"{name}?v={h}"')
     if TEST:
