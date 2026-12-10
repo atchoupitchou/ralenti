@@ -542,17 +542,31 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
 <style>{LEAGUE_CSS}{ROUND_CSS}</style>
 {round_box(m, league, neighbours, current or [])}"""
 
-    event = {"@context": "https://schema.org", "@type": "SportsEvent", "name": name, "sport": "Football",
-             "startDate": m["date"], "url": url, "eventStatus": "https://schema.org/EventScheduled",
-             "homeTeam": {"@type": "SportsTeam", "name": home}, "awayTeam": {"@type": "SportsTeam", "name": away},
-             "superEvent": {"@type": "SportsEvent", "name": lname}}
+    # Google's Events report wants a place and a date on every event (Search Console, 10 Dec 2026):
+    # the game is described only where its stadium is known, and the league is no longer a second,
+    # dateless event (superEvent). EventScheduled stays for played games: schema.org has no "played".
+    pic = top or (vids[0] if vids else None)
+    image = thumbnail(pic["id"]) if pic else None
+    event = None
     if m.get("stadium"):
-        event["location"] = {"@type": "Place", "name": m["stadium"]["name"]}
+        teams = [{"@type": "SportsTeam", "name": home}, {"@type": "SportsTeam", "name": away}]
+        start = datetime.fromisoformat(m["date"].replace("Z", "+00:00"))
+        event = {"@context": "https://schema.org", "@type": "SportsEvent", "name": name, "sport": "Football",
+                 "startDate": m["date"], "endDate": (start + timedelta(hours=2)).isoformat().replace("+00:00", "Z"),
+                 "url": url, "eventStatus": "https://schema.org/EventScheduled",
+                 "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+                 "description": f"{name}, {lname}.", "homeTeam": teams[0], "awayTeam": teams[1], "performer": teams,
+                 "location": {"@type": "Place", "name": m["stadium"]["name"]}}
         if m["stadium"].get("city"):
-            event["location"]["address"] = m["stadium"]["city"]
-    if m.get("referee"):
-        event["referee"] = {"@type": "Person", "name": m["referee"]}
-    ld = [event,
+            event["location"]["address"] = {"@type": "PostalAddress", "addressLocality": m["stadium"]["city"]}
+        if image:
+            event["image"] = [image[0]]
+        # Who runs the competition: UEFA for its cups, else the league itself.
+        event["organizer"] = ({"@type": "Organization", "name": "UEFA", "url": "https://www.uefa.com"}
+                              if league in ("ucl", "uel", "uecl", "unl") else {"@type": "Organization", "name": lname})
+        if m.get("referee"):
+            event["referee"] = {"@type": "Person", "name": m["referee"]}
+    ld = ([event] if event else []) + [
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Ralenti", "item": SITE + "/"},
               {"@type": "ListItem", "position": 2, "name": "Matchs", "item": SITE + "/match/"}]
@@ -567,9 +581,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
                    "duration": iso_duration(v["dur"]),
                    "embedUrl": f"https://www.youtube.com/embed/{v['id']}"})
     # The preview shows the version to watch from France (else the first one): YouTube's largest
-    # thumbnail (see probe_thumbnails).
-    pic = top or (vids[0] if vids else None)
-    image = thumbnail(pic["id"]) if pic else None
+    # thumbnail (see probe_thumbnails), picked above.
     return page(title, desc, url, body, ld, image)
 
 
