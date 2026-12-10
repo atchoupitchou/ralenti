@@ -787,3 +787,10 @@ html.tv .tvsrc-row.focusable:focus { background: var(--panel2); box-shadow: 0 0 
 .tvsrc .langs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-64 * var(--dp)); padding-left: calc(64 * var(--dp)); padding-right: calc(64 * var(--dp)); scroll-padding: 0 calc(64 * var(--dp)); }
 .tvsrc .langs::-webkit-scrollbar { display: none; }
 .tvsrc .langs .chip { flex: none; }
+
+/* TV full screen: paused, a pause sign in the middle; muted by the browser, a speaker to say OK gives the sound (UX). */
+.tvp .stage.paused .shield, .tvp .stage.muted .shield { display: flex; align-items: center; justify-content: center; }
+.tvp .stage.paused .shield::before { content: "\275A\275A"; font-size: calc(40 * var(--dp)); letter-spacing: calc(4 * var(--dp)); color: #fff;
+  width: calc(96 * var(--dp)); height: calc(96 * var(--dp)); border-radius: 50%; background: rgba(0,0,0,.55); display: grid; place-items: center; }
+.tvp .stage.muted:not(.paused) .shield::before { content: "\1F507  OK"; position: absolute; left: calc(32 * var(--dp)); bottom: calc(32 * var(--dp));
+  font-size: calc(18 * var(--dp)); color: #fff; background: rgba(0,0,0,.6); border-radius: 999px; padding: calc(6 * var(--dp)) calc(14 * var(--dp)); }

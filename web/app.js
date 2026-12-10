@@ -1358,11 +1358,12 @@
       if (player.view !== forView || !document.getElementById("yt")) return;
       player.yt = new YT.Player("yt", {
         videoId: v.id,
-        playerVars: { autoplay: 1, playsinline: 1, rel: 0, iv_load_policy: 3, cc_load_policy: 0,
+        playerVars: { autoplay: 1, playsinline: 1, rel: 0, iv_load_policy: 3, cc_load_policy: 0, mute: TV && view.name === "play" ? 1 : 0,
           controls: TV ? 0 : 1, fs: TV ? 0 : 1, disablekb: TV ? 1 : 0, hl: UI, origin: location.origin },
         events: {
           onReady: function (e) {
             player.ready = true; e.target.playVideo();
+            noCaptions(e.target);
             // A TV browser may refuse to start a video by itself (Samsung's, even after keys were
             // pressed): with YouTube's controls hidden, nothing would show it. A play sign on the
             // player then says OK starts it.
@@ -1375,6 +1376,15 @@
           },
           onStateChange: function (e) {
             if (e.data === 1) stage.classList.remove("needs-ok");
+            if (TV) {
+              stage.classList.toggle("paused", e.data === 2);
+              if (e.data === 1) { noCaptions(e.target); soundBack(e.target, stage); }
+              // The sound back made the browser pause it (no gesture yet): muted again, and OK gives the sound.
+              if (e.data === 2 && player.unmutedAt && Date.now() - player.unmutedAt < 1500) {
+                player.unmutedAt = 0; player.needsSound = true;
+                e.target.mute(); e.target.playVideo(); stage.classList.add("muted");
+              }
+            }
             if (e.data === 0 && view.name === "play") back();
             if (SHELL) toShell({ ralenti: "playing", on: e.data === 1 || e.data === 3 });
           },
@@ -1414,8 +1424,21 @@
     window.scrollTo(0, 0);
   }
 
+  /** Subtitles off, as on Android TV, whatever YouTube remembers (UX: English ones showed on Tizen). */
+  function noCaptions(p) {
+    try { if (p.unloadModule) { p.unloadModule("captions"); p.unloadModule("cc"); } } catch (e) { /* not loaded */ }
+  }
+  /** Started muted to be allowed to start: the sound back once it plays. */
+  function soundBack(p, stage) {
+    if (player.needsSound || !p.isMuted || !p.isMuted()) return;
+    player.unmutedAt = Date.now();
+    p.unMute();
+    stage.classList.remove("muted");
+  }
   function togglePlay() {
     var p = player.yt; if (!p || !p.getPlayerState) return;
+    // Muted by the browser's rule: this OK is the gesture that brings the sound.
+    if (player.needsSound && p.unMute) { player.needsSound = false; p.unMute(); player.stageEl && player.stageEl.classList.remove("muted"); return; }
     if (p.getPlayerState() === 1) p.pauseVideo(); else p.playVideo();
   }
   function seek(sec) {
@@ -2159,6 +2182,12 @@
     return true;
   }
 
+  if (TV) window.addEventListener("blur", function () {
+    setTimeout(function () {
+      var sh = view.name === "play" && app.querySelector(".shield");
+      if (sh && document.activeElement && document.activeElement.tagName === "IFRAME") sh.focus({ preventScroll: true });
+    }, 0);
+  });
   var BACK_KEYS = { 10009: 1, 461: 1, 8: 1, 27: 1, 166: 1 };  // Tizen, webOS, Backspace, Escape, BrowserBack
   document.addEventListener("keydown", function (e) {
     var tag = (e.target && e.target.tagName) || "";
