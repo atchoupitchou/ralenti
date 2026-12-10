@@ -80,6 +80,8 @@
     d.parentNode.removeChild(d);
     return kind;
   })();
+  /** A Latin name inside an Arabic line, kept whole: « CANAL+ » would otherwise read « +CANAL » (FSI … PDI, as <bdi>). */
+  function bidiName(name) { return RTL && name && name.charAt(0) !== "\u2068" ? "\u2068" + name + "\u2069" : name; }
   function fromStart(el) {
     var x = el.scrollLeft, max = el.scrollWidth - el.clientWidth;
     return RTL_SCROLL === "negative" ? -x : RTL_SCROLL === "default" ? max - x : x;
@@ -205,6 +207,11 @@
       m.videos = (m.videos || []).filter(function (v) { return VIDEO_ID.test(v.id); });
       return m;
     }).filter(function (m) { return m.videos.length; });
+    if (RTL) Object.keys(f.sources || {}).forEach(function (k) {
+      var src = f.sources[k];
+      if (src.name) src.name = bidiName(src.name);
+      if (src.short) src.short = bidiName(src.short);
+    });
     feed = f;
     statsIndex = {};
     (f.stats || []).forEach(function (s) {
@@ -527,7 +534,7 @@
   function canShare() { return !!navigator.share && !MOUSE; }
   function share(m) {
     var url = shareUrl(m);
-    if (canShare()) { navigator.share({ title: m.home + " – " + m.away, url: url }).catch(function () { /* closed */ }); return; }
+    if (canShare()) { navigator.share({ title: bidiName(m.home) + " – " + bidiName(m.away), url: url }).catch(function () { /* closed */ }); return; }
     copyLink(m);
   }
   function copyLink(m) {
@@ -1100,7 +1107,7 @@
         showLeague ? el("span", { class: "lchip", style: "background:" + safeColor(lg.color) }, lg.name) : null,
         blocked ? el("span", { class: "lock", html: ICON.lock }) : youtubeOnly(v) ? ytMark() : null,
         v.dur ? el("span", { class: "dur" }, duration(v.dur)) : null),
-      el("div", { class: "t1" }, m.home + " vs " + m.away),
+      el("div", { class: "t1" }, bidiName(m.home) + " vs " + bidiName(m.away)),
       el("div", { class: "t2" }, line));
   }
 
@@ -1153,7 +1160,7 @@
       el("div", { class: "txt" },
         el("div", { class: "league" }, el("time", { class: "kick" }, kickLabel(m)),
           showLeague ? el("span", { class: "lcode", title: lg.name }, placeOf(m.league).flag, " " + leagueCode(m.league, lg.name)) : null),
-        el("div", { class: "teams" }, m.home + " – " + m.away),
+        el("div", { class: "teams" }, bidiName(m.home) + " – " + bidiName(m.away)),
         meta.length ? el("div", { class: "meta" }, meta.join(" · ")) : null));
   }
   /** Only opens in YouTube: YouTube's red play mark in the picture's corner, where the lock goes (Home.kt). */
@@ -1481,14 +1488,14 @@
     clearTvp();
     var tvKeysEl;
     var cover = el("div", { class: "tvp-cover" }, el("img", { src: "../assets/logo.svg", alt: "" }),
-      el("b", null, m.home + " – " + m.away), el("span", null, t("player_loading")));
+      el("b", null, bidiName(m.home) + " – " + bidiName(m.away)), el("span", null, t("player_loading")));
     var icon = el("span", { class: "pp" });
     // Muted by the browser's rule: in our bar, not over YouTube's title.
     var sndEl = el("span", { class: "snd" }, t("web_ok_for_sound"));
     var fill = el("i"), bar = el("div", { class: "prog" }, fill), time = el("span", { class: "time" });
     var src = source(v.src);
     var ctl = el("div", { class: "tvp-ctl" },
-      el("div", { class: "row" }, icon, el("b", { class: "ti" }, m.home + " – " + m.away), sndEl, el("span", { class: "src" }, src.short || src.name)),
+      el("div", { class: "row" }, icon, el("b", { class: "ti" }, bidiName(m.home) + " – " + bidiName(m.away)), sndEl, el("span", { class: "src" }, src.short || src.name)),
       bar, el("div", { class: "row" }, time, tvKeysEl = el("span", { class: "keys" }, t("web_player_keys"))));
     stage.appendChild(cover); stage.appendChild(ctl);
     tvp = { keys: tvKeysEl, snd: sndEl, m: m, v: v, stage: stage, ctl: ctl, bar: bar, fill: fill, time: time, icon: icon, cover: cover,
