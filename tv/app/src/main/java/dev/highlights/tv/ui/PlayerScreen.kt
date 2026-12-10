@@ -354,9 +354,13 @@ private fun Controls(match: Match, source: SourceInfo?, playing: Boolean, pos: D
     Column(
         Modifier
             .fillMaxWidth()
-            .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.85f))))
-            // Above YouTube's own bottom row (logo, "More videos"), which must stay visible.
-            .padding(start = 48.dp, end = 48.dp, top = 60.dp, bottom = 64.dp),
+            // Above YouTube's own bottom row (logo, "More videos"), which must stay visible: the shade
+            // stops at our bar and never covers it.
+            .padding(bottom = 52.dp)
+            // Dark enough to read the help line and the channel on a white picture (UX, 10 Dec 2026).
+            .background(Brush.verticalGradient(0f to Color.Transparent, 0.4f to Color.Black.copy(alpha = 0.72f),
+                1f to Color.Black.copy(alpha = 0.9f)))
+            .padding(start = 48.dp, end = 48.dp, top = 60.dp, bottom = 12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {

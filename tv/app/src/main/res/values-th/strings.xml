@@ -289,4 +289,5 @@
         <item quantity="other">ดู %1$s ครั้ง</item>
     </plurals>
     <string name="views_millions">ดู %1$s ครั้ง</string>
+    <string name="available_only">เฉพาะ %1$s</string>
 </resources>

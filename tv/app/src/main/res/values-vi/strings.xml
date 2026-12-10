@@ -289,4 +289,5 @@
         <item quantity="other">%1$s lượt xem</item>
     </plurals>
     <string name="views_millions">%1$s lượt xem</string>
+    <string name="available_only">chỉ %1$s</string>
 </resources>

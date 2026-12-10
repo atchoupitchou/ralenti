@@ -31,6 +31,8 @@ fun Context.ago(epochSec: Long, nowMs: Long = System.currentTimeMillis()): Strin
 fun Context.whereAvailable(region: Region?): String {
     val allowed = region?.allowed ?: return ""
     if (allowed.isEmpty()) return " · " + getString(R.string.nowhere)
+    // « 🇺🇸 seulement », or « visible dans 🇧🇫 🇧🇮 … +19 »: never a colon before a lone flag (UX).
+    if (allowed.size == 1) return " · " + getString(R.string.available_only, flag(allowed[0]))
     val shown = allowed.take(8).joinToString(" ") { flag(it) } + if (allowed.size > 8) " +${allowed.size - 8}" else ""
     return " · " + getString(R.string.available_in, shown)
 }

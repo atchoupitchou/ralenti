@@ -38,7 +38,7 @@
     <string name="official">Officiel</string>
     <string name="posted">publié %1$s</string>
     <string name="nowhere">disponible nulle part</string>
-    <string name="available_in">disponible dans : %1$s</string>
+    <string name="available_in">visible dans %1$s</string>
     <string name="step_n">Étape %1$d sur %2$d</string>
     <string name="onb_leagues_t">Tu suis quelles ligues ?</string>
     <string name="onb_leagues_h">Un choix tout fait pour commencer. Tu pourras cocher les ligues une à une dans Réglages › Ligues.</string>
@@ -299,4 +299,5 @@
         <item quantity="other">%1$s vues</item>
     </plurals>
     <string name="views_millions">%1$s de vues</string>
+    <string name="available_only">%1$s seulement</string>
 </resources>

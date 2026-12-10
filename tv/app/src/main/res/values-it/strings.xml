@@ -38,7 +38,7 @@
     <string name="official">Ufficiale</string>
     <string name="posted">pubblicato %1$s</string>
     <string name="nowhere">non disponibile da nessuna parte</string>
-    <string name="available_in">disponibile in: %1$s</string>
+    <string name="available_in">visibile in %1$s</string>
     <string name="step_n">Passo %1$d di %2$d</string>
     <string name="onb_leagues_t">Quali leghe segui?</string>
     <string name="onb_leagues_h">Una scelta pronta per iniziare. Potrai spuntare le leghe una per una in Impostazioni › Leghe.</string>
@@ -299,4 +299,5 @@
         <item quantity="other">%1$s visualizzazioni</item>
     </plurals>
     <string name="views_millions">%1$s di visualizzazioni</string>
+    <string name="available_only">solo %1$s</string>
 </resources>

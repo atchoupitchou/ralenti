@@ -38,7 +38,7 @@
     <string name="official">Oficial</string>
     <string name="posted">publicado %1$s</string>
     <string name="nowhere">não disponível em lado nenhum</string>
-    <string name="available_in">disponível em: %1$s</string>
+    <string name="available_in">visível em %1$s</string>
     <string name="step_n">Passo %1$d de %2$d</string>
     <string name="onb_leagues_t">Que ligas segues?</string>
     <string name="onb_leagues_h">Uma escolha pronta para começar. Depois podes marcar as ligas uma a uma em Definições › Ligas.</string>
@@ -299,4 +299,5 @@
         <item quantity="other">%1$s visualizações</item>
     </plurals>
     <string name="views_millions">%1$s de visualizações</string>
+    <string name="available_only">só %1$s</string>
 </resources>

@@ -39,7 +39,7 @@
     <string name="official">Official</string>
     <string name="posted">posted %1$s</string>
     <string name="nowhere">not available anywhere</string>
-    <string name="available_in">available in %1$s</string>
+    <string name="available_in">visible in %1$s</string>
     <string name="step_n">Step %1$d of %2$d</string>
     <string name="onb_leagues_t">Which leagues do you follow?</string>
     <string name="onb_leagues_h">Pick a ready-made list to start. You can tick leagues one by one later in Settings › Leagues.</string>
@@ -300,4 +300,5 @@
         <item quantity="other">%1$s views</item>
     </plurals>
     <string name="views_millions">%1$s views</string>
+    <string name="available_only">%1$s only</string>
 </resources>
