@@ -65,11 +65,17 @@ def load_rights(path, day):
 
 
 def rights_cell(case, t):
-    """« Canal+, beIN SPORTS (résumés) », or « – » when nothing may be shown."""
+    """« CANAL+ (français), BBC (résumés) », or empty when not checked yet (never a dash: it would read
+    as « no broadcaster »)."""
     if not case:
-        return "–"
-    names = list(case.get("diffuseurs", [])) + [t["r_highlights"].format(name=x) for x in case.get("resumes", [])]
-    text = ", ".join(names) or "–"
+        return ""
+    langs = case.get("langues", {})
+
+    def named(x):
+        code = langs.get(x)
+        return t["r_paren"].format(name=x, what=t["r_langs"][code]) if code in t["r_langs"] else x
+    names = [named(x) for x in case.get("diffuseurs", [])] + [t["r_highlights"].format(name=x) for x in case.get("resumes", [])]
+    text = t.get("r_sep", ", ").join(names)
     if "Moyen-Orient" in case.get("note", ""):
         text += " " + t["r_mena"]
     return text
@@ -162,7 +168,9 @@ T = {
         c_better="mieux {from_c}, {n}/{total}",
         c_comp="Compétition", c_visible="Visibles", c_best="Le plus ouvert depuis",
         r_col="Diffuseur {in_c}", r_highlights="{name} (résumés)", r_mena="(Moyen-Orient et Afrique du Nord)",
-        r_foot="Diffuseurs vérifiés en {month}.", r_label="Diffuseur",
+        r_foot="Diffuseurs vérifiés en {month}, pour les principales compétitions. Une case vide n’a pas encore été vérifiée.",
+        r_under="Diffuseur : {x}", r_paren="{name} ({what})",
+        r_langs=dict(fr="français", de="allemand", it="italien"),
         c_after="Pour les matchs bloqués, Ralenti indique où le résumé est visible. En voyage, ou avec un VPN réglé "
                 "sur ce pays, il s’ouvre.",
         c_how="Comment faire sur la TV",
@@ -487,9 +495,8 @@ def country_page(st, lang, c, date, rights=({}, set(), None)):
         if case:
             shown.append(case["verifie"])
         rcell = rights_cell(case, t) if show_rights else ""
-        if show_rights and case:
-            under += f"<span class=\"alt r\">{t['r_label']} : {escape(rcell)}</span>" if lang == "fr" else \
-                f"<span class=\"alt r\">{t['r_label']}: {escape(rcell)}</span>"
+        if rcell:
+            under += f"<span class=\"alt r\">{escape(t['r_under'].format(x=rcell))}</span>"
         rows.append(f"<tr><th scope=\"row\">{escape(league_name(st.leagues[k], lang))}{under}</th>"
                     f"<td class=\"num\">{v} / {tot}</td><td>{escape(alt)}</td>"
                     + (f"<td>{escape(rcell)}</td>" if show_rights else "") + "</tr>")
@@ -498,7 +505,7 @@ def country_page(st, lang, c, date, rights=({}, set(), None)):
     f = from_c(lang, c)
     lead = t["c_lead"].format(From_c=cap(f), n=num(n, lang), total=num(total, lang), pct=pct(n, total, lang))
     title = t["c_title"].format(from_c=f, From_c=cap(f))
-    rhead = (f"<th scope=\"col\">{t['r_col'].format(in_c=IN_FR[c] if lang == 'fr' else vpn_texts.IN[lang][c])}</th>"
+    rhead = (f"<th scope=\"col\">{t['r_col'].format(in_c=IN_FR[c] if lang == 'fr' else vpn_texts.IN[lang][c], country=COUNTRIES['names'][lang][c])}</th>"
              if show_rights else "")
     oldest = min(shown, default=None)
     rfoot = (f"<p class=\"small\">{t['r_foot'].format(month=date_s(lang, int(oldest[:4]), int(oldest[5:7])))}</p>\n"
