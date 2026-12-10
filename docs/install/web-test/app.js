@@ -1124,7 +1124,7 @@
     list.forEach(function (v, i) {
       var src = source(v.src), a = availableIn(v, prefs.country);
       var langName = (feed.languages || {})[v.lang] || String(v.lang || "").toUpperCase();
-      rows.appendChild(button({ class: "tvm-row", "data-key": "v-" + v.id, onclick: function () { tvPlay(m, v); } },
+      rows.appendChild(button({ class: "tvm-row", "data-key": "v-" + v.id, onclick: function () { tvPlay(m, v); }, onfocus: function () { tvCueSoon(v); } },
         el("div", { class: "pic" }, thumbImg(v.id), v.dur ? el("span", { class: "dur" }, duration(v.dur)) : null),
         el("div", { class: "txt" },
           el("div", { class: "nm" }, flag(src.country), el("span", null, src.name || v.src),
@@ -1167,6 +1167,7 @@
       tvHost.appendChild(stage);
       document.body.appendChild(tvHost);
       startPlayer(stage, null, cue);
+      player.cued = cue ? cue.id : null;
     }
     return tvHost.firstChild;
   }
@@ -1174,7 +1175,7 @@
   function tvRebuild(v) {
     var stage = tvHostStage();
     if (player.yt && player.yt.destroy) try { player.yt.destroy(); } catch (e) { /* gone */ }
-    player.yt = null; player.ready = false; player.pending = null;
+    player.yt = null; player.ready = false; player.pending = null; player.cued = null;
     player.rebuilt = (player.rebuilt || 0) + 1;
     startPlayer(stage, v);
     var m = findMatch(player.view); if (m) tvPlayerChrome(stage, m, v);
@@ -1183,7 +1184,19 @@
   }
   function tvAlive() { var f = document.getElementById("yt"); return !!(player.yt && player.ready && f && f.tagName === "IFRAME" && tvHost && tvHost.contains(f)); }
   /** Made while the versions page shows, so OK finds it ready. */
-  function tvPrepare(cue) { if (TV) tvHostStage(cue); }
+  function tvPrepare(cue) {
+    if (!TV) return;
+    var had = !!tvHost;
+    tvHostStage(cue);
+    if (had && cue) tvCue(cue);
+  }
+  /** Cues v in the kept player while it waits off screen. */
+  function tvCue(v) {
+    if (!v || !tvAlive() || !tvOff() || player.cued === v.id || !triable(v)) return;
+    try { player.yt.cueVideoById(v.id); player.cued = v.id; } catch (e) { /* not now */ }
+  }
+  var tvCueTimer = null;
+  function tvCueSoon(v) { clearTimeout(tvCueTimer); tvCueTimer = setTimeout(function () { tvCue(v); }, 250); }
   /** Plays v full screen; gesture: called from the key press itself. */
   function tvStart(m, v, gesture) {
     var stage = tvHostStage();
@@ -1201,7 +1214,10 @@
       var p = player.yt;
       // With a key press the sound is allowed; else muted, which browsers allow (unmuted once it plays).
       if (gesture || tvSoundOk) p.unMute(); else p.mute();
-      p.loadVideoById(v.id);
+      // Cued already: play, which starts at once; else load.
+      var st = p.getPlayerState ? p.getPlayerState() : -1;
+      if (player.cued === v.id && st !== 0 && st !== 1) p.playVideo(); else p.loadVideoById(v.id);
+      player.cued = null;
       startWatch(p, stage);
     } else {
       player.pending = v.id;  // played when the frame is ready
@@ -1211,6 +1227,7 @@
   }
   function tvStop() {
     if (!tvHost) return;
+    player.cued = null;
     clearTimeout(player.readyTimer);
     tvHost.classList.remove("on");
     clearTvp();
@@ -1398,6 +1415,7 @@
       el("div", { class: "prog" }, fill), left, el("span", { class: "m" }, t("up_next_keys")));
     tvp.stage.appendChild(card);
     tvp.card = card;
+    if (tvAlive()) try { player.yt.cueVideoById(n[1].id); player.cued = n[1].id; } catch (e) { /* not now */ }
     tvp.endedAt = Date.now();
     tvp.count = setInterval(function () {
       if (!tvp) return;
@@ -1671,10 +1689,9 @@
         var st = p.getPlayerState();
         if (st === 1 || st === 0 || (st === 2 && player.userPaused)) return;
         tries++;
-        if (p.isMuted && !p.isMuted()) { muteToPlay(p, stage); check(); }
-        else if (tries < 3) { p.playVideo(); check(); }
+        if (p.isMuted && !p.isMuted() && tries === 1) { muteToPlay(p, stage); check(); }
         else stage.classList.add("needs-ok");
-      }, 1500);
+      }, 2000);
     })();
   }
   function muteToPlay(p, stage) {
