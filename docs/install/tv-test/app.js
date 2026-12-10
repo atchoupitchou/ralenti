@@ -71,6 +71,13 @@
     var args = arguments;
     return String(s).replace(/\{(\d)\}/g, function (_, n) { return args[+n]; });
   }
+  /** « Indisponible en France » / « Indisponible · 🇨🇮 CI » (country_in.json, a form per language). */
+  function notInHere(cc) {
+    cc = cc || prefs.country || "";
+    if (!cc) return t("not_here");
+    var f = (TXT._in || {})[cc];
+    return f ? t("not_in_place", f) : tWith("not_in_code", [flag(cc), " " + cc]);
+  }
   /** Plurals: days_ago and the like. */
   function tn(key, n) {
     var p = TXT[key] || (ALL.en || {})[key] || {};
@@ -256,15 +263,14 @@
   function sourceScore(stat, format) {
     var fm = stat.formats || {}, total = 0;
     for (var k in fm) total += fm[k];
-    var share = (fm[format] || 0) / Math.max(total, 1);
+    var share = format ? (fm[format] || 0) / Math.max(total, 1) : 0;
     var length = Math.min((stat.medianDur || 0) / 600, 1);
     var speed = 1 / (1 + (stat.medianDelayH || 0) / 6);
     return stat.coverage * 0.55 + share * 0.25 + length * 0.1 + speed * 0.1;
   }
   function videoScore(v, league, format) {
     var s = v.lang === prefs.language ? 100 : v.lang === "en" ? 20 : 0;
-    var d = Math.abs(FORMATS.indexOf(v.fmt) - FORMATS.indexOf(format));
-    s += d === 0 ? 40 : d === 1 ? 15 : 0;
+    if (format) { var d = Math.abs(FORMATS.indexOf(v.fmt) - FORMATS.indexOf(format)); s += d === 0 ? 40 : d === 1 ? 15 : 0; }
     var a = availableIn(v, prefs.country);
     s += a === true ? 25 : a === false ? -80 : 0;
     var st = statsIndex[league + "|" + v.src];
@@ -273,7 +279,7 @@
     return s;
   }
   function ranked(m, format) {
-    var f = format || prefs.format;
+    var f = format || null;
     return m.videos.slice().sort(function (a, b) { return videoScore(b, m.league, f) - videoScore(a, m.league, f); });
   }
 
@@ -598,28 +604,25 @@
   function header() {
     return el("div", { class: "top" },
       el("div", { class: "brand" }, el("img", { src: "../assets/logo.svg", alt: "" }), el("span", null, "Ralenti")),
-      // International: where you appear to be, and the way to the VPN screen (the app's 📍 button). Left of the switch, so the switch doesn't slide when it appears.
-      prefs.onlyHere ? null : hasVpnOffers()
-        ? (function () {
-            var label = (prefs.country ? prefs.country + " · " : "") +
-              (vpnState() === "on" ? t("vpn_state_on") : vpnState() === "off" ? t("vpn_state_off") : "VPN");
-            return button({ class: "where-btn icon-only" + (vpnState() === "on" ? " vpn-on" : ""), "data-key": "to-vpn-top",
-              "aria-label": label, title: label, onclick: function () { go("#/vpn"); } },
-              el("span", { class: "pin", html: ICON.pin }), el("span", { class: "tip", "aria-hidden": "true" }, label));
-          })()
-        : prefs.country ? el("span", { class: "where" }, flag(prefs.country), " " + prefs.country) : null,
-      // Local (only what plays in the country YouTube sees us in) or international (every broadcaster):
-      // one press switches. Local is the light mode, for those without a VPN (Home.kt).
-      // Both words side by side, the active one filled: what you're in, and what a press gives.
-      button({ class: "mode-switch icon-only", "data-key": "mode", role: "switch", "aria-checked": prefs.onlyHere ? "true" : "false",
-        "aria-label": t("only_here"), onclick: function () { setLocal(!prefs.onlyHere); } },
-        el("span", { class: prefs.onlyHere ? "on" : "" }, prefs.country ? [flag(prefs.country), " "] : null, t("only_here_on")),
-        el("span", { class: prefs.onlyHere ? "" : "on" }, "\uD83C\uDF0D " + t("only_here_off")),
-        el("span", { class: "tip", "aria-hidden": "true" }, t(prefs.onlyHere ? "switch_to_intl" : "switch_to_local"))),
+      placeBtn(), el("span", { class: "grow" }), scopeSwitch(),
       button({ class: "icon-btn", "aria-label": t("settings"), "data-key": "settings", html: ICON.gear, onclick: function () { go("#/settings"); } }));
   }
 
   function setLocal(on) { prefs.onlyHere = on; save(); render(); }
+  /** 📍 🇫🇷 France: where YouTube sees the TV, VPN included; OK opens the country screen. */
+  function placeBtn(cls) {
+    var cc = prefs.country;
+    return button({ class: "place-btn" + (cls ? " " + cls : "") + (vpnState() === "on" ? " vpn-on" : ""), "data-key": "place", onclick: function () { go("#/vpn"); } },
+      "\uD83D\uDCCD ", cc ? [flag(cc), el("span", { class: "name" }, " " + countryName(cc)), el("span", { class: "cc" }, " " + cc)] : "?");
+  }
+  /** Mon pays ● Partout: off (orange), only what plays here; on (green), everything, locks included. */
+  function scopeSwitch(cls) {
+    var all = !prefs.onlyHere;
+    return button({ class: "scope-switch" + (all ? " all" : "") + (cls ? " " + cls : ""), "data-key": "mode", role: "switch",
+      "aria-checked": all ? "true" : "false", onclick: function () { setLocal(!prefs.onlyHere); } },
+      el("span", { class: "mine" }, t("switch_mine")), el("span", { class: "knob", "aria-hidden": "true" }, el("i")),
+      el("span", { class: "everywhere" }, t("switch_all")));
+  }
 
   function homeView() {
     var root = el("div", { class: "wrap" }, header());
@@ -629,6 +632,7 @@
       return root;
     }
     var leagues = followed();
+    homeFilter.fmt = null;  // no length filter any more
     if (homeFilter.league && prefs.leagues.indexOf(homeFilter.league) < 0) homeFilter.league = null;
     function setFilter(k, v) {
       homeFilter[k] = v; homeFilter.more = 0;
@@ -649,13 +653,7 @@
             onclick: function () { setFilter("league", homeFilter.league === l.key ? null : l.key); } },
             el("span", { class: "em" }, sportEmoji(l.sport)), l.name);
         })),
-      el("div", { class: "chips" }, teamsChip(homeFilter.league),
-        [[null, "tab_all"], ["short", "tab_short"], ["extended", "tab_extended"], ["condensed", "tab_condensed"]].map(function (f) {
-        // Lengths with nothing to show are left out: fewer words in the bar (Home.kt).
-        if (f[0] && homeFilter.fmt !== f[0] && !fmtHas[f[0]]) return null;
-        return button({ class: "chip" + (homeFilter.fmt === f[0] ? " on" : ""), "data-key": "fmt-" + f[0],
-          onclick: function () { setFilter("fmt", f[0]); } }, t(f[1]));
-      }))));
+      el("div", { class: "chips" }, teamsChip(homeFilter.league))));
 
     var days = [], byDay = {}, hiddenBy = {}, hiddenAll = 0;
     feed.matches.slice().sort(function (a, b) { return b.date - a.date; }).forEach(function (m) {
@@ -779,7 +777,8 @@
   function maxres(id) { return "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg"; }
 
   function tvShelves() {
-    var leagues = followed(), lk = tvState.league, fmt = tvState.fmt;
+    tvState.fmt = null;  // no length filter any more
+    var leagues = followed(), lk = tvState.league, fmt = null;
     var inScope = feed.matches.slice().sort(function (a, b) { return b.date - a.date; }).filter(function (m) {
       return (lk ? m.league === lk : prefs.leagues.indexOf(m.league) >= 0) && teamShown(m);
     });
@@ -848,7 +847,7 @@
         el("span", null, fmtLabel(v.fmt) + (v.dur ? " " + duration(v.dur) : ""))].filter(Boolean);
       heroBox.appendChild(el("div", { class: "l3" },
         facts.map(function (f, i) { return i ? [el("i", null, "·"), f] : f; }),
-        blocked ? el("span", { class: "pill warn" }, el("span", { class: "ico", html: ICON.lock }), t("not_in", prefs.country || ""))
+        blocked ? el("span", { class: "pill warn" }, el("span", { class: "ico", html: ICON.lock }), notInHere())
           : youtubeOnly(v) ? el("span", { class: "pill" }, t("opens_youtube")) : null,
         m.videos.filter(visibleHere).length > 1 ? el("span", { class: "muted" }, t("versions_n", m.videos.filter(visibleHere).length)) : null));
     }
@@ -861,20 +860,8 @@
         el("span", { class: "ic", html: icon }), el("span", { class: "tip", "aria-hidden": "true" }, label));
     }
     var bar = el("div", { class: "tvh-top" },
-      el("div", { class: "tabs" },
-        [[null, "tab_all"], ["short", "tab_short"], ["extended", "tab_extended"], ["condensed", "tab_condensed"]].map(function (f) {
-          if (f[0] && !data.counts[f[0]] && tvState.fmt !== f[0]) return null;
-          return button({ class: "tvh-tab" + (tvState.fmt === f[0] ? " on" : ""), "data-key": "fmt-" + f[0],
-            onclick: function () { tvState.fmt = f[0]; tvState.hero = null; tvSave(); render(); } }, t(f[1]));
-        })),
-      local || !hasVpnOffers() ? null : topBtn("to-vpn-top", ICON.pin,
-        (prefs.country ? prefs.country + " · " : "") + t(vpnState() === "on" ? "vpn_state_on" : "vpn_state_off"),
-        function () { go("#/vpn"); }, vpnState() === "on" ? " hi" : ""),
-      button({ class: "tvh-mode icon-only", "data-key": "mode", role: "switch", "aria-checked": local ? "true" : "false",
-        "aria-label": t("only_here"), onclick: function () { setLocal(!local); } },
-        el("span", { class: local ? "on" : "" }, prefs.country ? [flag(prefs.country), " "] : null, t("only_here_on")),
-        el("span", { class: local ? "" : "on" }, "🌍 " + t("only_here_off")),
-        el("span", { class: "tip", "aria-hidden": "true" }, t(local ? "switch_to_intl" : "switch_to_local"))),
+      el("div", { class: "tabs" }, placeBtn("tvh-place")),
+      scopeSwitch("tvh-scope"),
       topBtn("sources", ICON.star, t("best_channels"), function () { go("#/sources"); }),
       topBtn("settings", ICON.gear, t("settings"), function () { go("#/settings"); }));
 
@@ -1134,7 +1121,7 @@
             el("span", { class: "pill" }, t("posted", ago(v.published))),
             !triable(v) ? el("span", { class: "pill" }, t("opens_youtube")) : null),
           a === false ? el("div", null, el("span", { class: "pill warn" }, el("span", { class: "ico", html: ICON.lock }),
-              tWith("not_in", [flag(prefs.country), " " + prefs.country]), whereAvailable(v)))
+              notInHere(), whereAvailable(v)))
             : a === true ? el("div", { class: "ok" }, t("available_here")) : null,
           el("div", { class: "ti" }, v.title || ""))));
     });
@@ -1272,7 +1259,7 @@
     if (!feed) { root.appendChild(el("p", { class: "muted" }, t("loading"))); return root; }
     var lang = srcLang || prefs.language, langs = feed.languages || {}, stats = feed.stats || [];
     root.appendChild(el("h1", null, t("best_channels")));
-    root.appendChild(el("p", { class: "h" }, t("sources_h", fmtLabel(prefs.format))));
+    root.appendChild(el("p", { class: "h" }, t("sources_h")));
     root.appendChild(el("div", { class: "langs" }, Object.keys(langs).map(function (code) {
       return button({ class: "chip" + (code === lang ? " on" : ""), "data-key": "sl-" + code,
         onclick: function () { srcLang = code; render(); } }, code === lang ? "\u2713 " + langs[code] : langs[code]);
@@ -1280,12 +1267,12 @@
     var order = function (k) { var i = prefs.leagues.indexOf(k); return i < 0 ? 99 : i; };
     feed.leagues.slice().sort(function (a, b) { return order(a.key) - order(b.key); }).forEach(function (lg) {
       var ranked = stats.filter(function (s) { return s.league === lg.key && s.lang === lang; })
-        .sort(function (a, b) { return sourceScore(b, prefs.format) - sourceScore(a, prefs.format); });
+        .sort(function (a, b) { return sourceScore(b) - sourceScore(a); });
       root.appendChild(el("h2", null, el("i", { style: "background:" + vivid(lg.color) }), el("span", null, lg.name),
         el("span", { class: "em" }, CUPS.indexOf(lg.key) >= 0 ? "🏆" : sportEmoji(lg.sport))));
       if (!ranked.length) {
         var seen = {}, others = stats.filter(function (s) { return s.league === lg.key; })
-          .sort(function (a, b) { return sourceScore(b, prefs.format) - sourceScore(a, prefs.format); })
+          .sort(function (a, b) { return sourceScore(b) - sourceScore(a); })
           .map(function (s) { return s.lang; }).filter(function (l) { return !seen[l] && (seen[l] = 1); }).slice(0, 3)
           .map(function (l) { return langs[l] || l; });
         root.appendChild(el("p", { class: "none" }, t("no_channel_in", langs[lang] || lang) + (others.length ? " " + t("available_langs", others.join(", ")) : "")));
@@ -1514,7 +1501,7 @@
           el("div", { class: "name" }, flag(src.country), " " + (src.short || src.name),
             i === 0 && player.list.length > 1 && a !== false && triable(v) ? el("span", { class: "badge" }, t("best_for_you")) : null),
           el("div", { class: "meta" }, flag(langCountry(v.lang, src.country)), " · " + fmtLabel(v.fmt) + " · " + ago(v.published)),
-          a === false ? el("div", { class: "blocked" }, "🔒 ", onlyFrom(v) ? tWith("blocked_only", onlyFrom(v)) : t("not_in", countryName(prefs.country))) : null,
+          a === false ? el("div", { class: "blocked" }, "🔒 ", onlyFrom(v) ? tWith("blocked_only", onlyFrom(v)) : notInHere()) : null,
           youtubeOnly(v) ? el("div", { class: "yt-note" }, t("opens_youtube")) : null));
     }));
     // Local: the versions kept for other countries are not listed; say which, and where they play (UX).
@@ -1590,8 +1577,8 @@
   function onlyFrom(v) {
     var a = v.region && v.region.allowed;
     if (!a || !a.length) return null;
-    if (a.length === 1) return [countryName(a[0]) + " ", flag(a[0])];
-    if (a.length <= 3) return a.map(countryName).join(", ");
+    // The flag before the name (UX): « Visible seulement depuis : 🇹🇷 Turquie ».
+    if (a.length <= 3) return a.map(function (c, i) { return [i ? ", " : "", flag(c), " " + countryName(c)]; });
     return a.slice(0, 12).map(function (c, i) { return [i ? " " : "", flag(c)]; });
   }
   function showPoster(stage, v, msg, ytOnly, blocked) {
@@ -1854,13 +1841,6 @@
         el("span", { class: "count" }, t("preset_count", plan.leagues.length, gamesPerWeek(plan.leagues))));
     }));
   }
-  function formatOptions(onChange) {
-    return el("div", { class: "options" }, FORMATS.map(function (f) {
-      return button({ class: "option" + (prefs.format === f ? " on" : ""), "data-key": "f-" + f,
-        onclick: function () { prefs.format = f; save(); onChange(); } },
-        el("b", null, t("tab_" + f) + " · " + t("len_" + f)), el("span", null, t("what_" + f)));
-    }));
-  }
   function languageOptions(onChange) {
     var langs = feed && feed.languages ? feed.languages : { en: "English" };
     return el("div", { class: "wrapchips" }, Object.keys(langs).map(function (code) {
@@ -1903,20 +1883,9 @@
             button({ class: "icon-btn", "data-key": "down-" + l.key, "aria-label": "↓", html: ICON.down, disabled: i === shown.length - 1, onclick: function () { move(l.key, 1); } }));
         }))));
     }
-    page.appendChild(el("div", { class: "section" }, el("h2", null, t("fav_length")), formatOptions(render)));
     page.appendChild(el("div", { class: "section" }, el("h2", null, t("fav_lang")), el("p", null, t("onb_lang_h")), languageOptions(render)));
 
     page.appendChild(el("div", { class: "section" }, el("h2", null, t("web_country")), el("p", null, t("web_country_h")), countrySelect()));
-    page.appendChild(el("div", { class: "section" }, el("h2", null, t("only_here")),
-      el("div", { class: "options" }, [true, false].map(function (on) {
-        var n = on ? blockedGames() : 0, facts = on
-          ? [prefs.country ? [flag(prefs.country), " " + prefs.country] : null, n ? tn("hidden_here", n) : null].filter(Boolean)
-            .map(function (x, i) { return [i ? " · " : "", x]; }) : null;
-        return button({ class: "option" + (prefs.onlyHere === on ? " on" : ""), "data-key": on ? "only-here-on" : "only-here-off",
-          onclick: function () { setLocal(on); } },
-          el("b", null, on ? (prefs.country ? flag(prefs.country) : "\uD83D\uDCCD") : "\uD83C\uDF0D", " " + t(on ? "only_here_on" : "only_here_off")),
-          el("span", null, t(on ? "mode_local_h" : "mode_intl_h")), facts && facts.length ? el("span", { class: "facts" }, facts) : null);
-      }))));
     if (hasVpnOffers()) page.appendChild(el("div", { class: "section" }, el("h2", null, t("vpn_title")), el("p", null, t("web_vpn_intro")),
       button({ class: "btn ghost", "data-key": "to-vpn", onclick: function () { go("#/vpn"); } }, t("vpn_headline"))));
     page.appendChild(el("div", { class: "section" }, el("h2", null, t("reset_title")), el("p", null, t("web_reset_h")),
@@ -1966,15 +1935,6 @@
         held ? el("span", { class: "ar" }, "▶") : null);
     })), tvHeld ? el("p", { class: "tvs-moving" }, t("order_moving")) : null);
   }
-  function tvFormats() {
-    var BAR = { short: 0.18, extended: 0.5, condensed: 1 };
-    return el("div", { class: "tvs-row" }, FORMATS.map(function (f) {
-      return button({ class: "option tvs-fmt" + (prefs.format === f ? " on" : ""), "data-key": "f-" + f,
-        onclick: function () { prefs.format = f; save(); render(); } },
-        el("b", { class: "fmt" }, fmtLabel(f)), el("b", null, t("len_" + f)), el("span", null, t("what_" + f)),
-        el("i", { class: "fbar" }, el("i", { style: "width:" + BAR[f] * 100 + "%" })));
-    }));
-  }
   function tvLanguages() {
     var langs = feed && feed.languages ? feed.languages : { en: "English" };
     return el("div", { class: "tvs-langs" }, Object.keys(langs).map(function (code) {
@@ -1993,16 +1953,9 @@
       if (followed().length > 1) out.push(tvSection(t("order_title"), t("order_h"), tvOrder()));
       return out;
     }
-    if (tvTab === "highlights") return [tvSection(t("fav_length"), t("fav_length_h"), tvFormats()),
-      tvSection(t("fav_lang"), t("fav_lang_h"), tvLanguages())];
+    if (tvTab === "highlights") return [tvSection(t("fav_lang"), t("fav_lang_h"), tvLanguages())];
     if (tvTab === "vpn") {
-      var n = blockedGames();
-      var where = [prefs.country ? [flag(prefs.country), " " + prefs.country] : null, n ? tn("hidden_here", n) : null].filter(Boolean)
-        .map(function (x, i) { return [i ? " · " : "", x]; });
-      var secs = [tvSection(t("only_here"), where || null, el("div", { class: "tvs-row" },
-        tvTile("only-here-on", prefs.onlyHere, t("only_here_on"), t("mode_local_h"), function () { setLocal(true); }, true),
-        tvTile("only-here-off", !prefs.onlyHere, t("only_here_off"), t("mode_intl_h"), function () { setLocal(false); }, true)))];
-      secs.push(tvSection(t("web_country"), t("web_country_h"), countrySelect()));
+      var secs = [tvSection(t("web_country"), t("web_country_h"), countrySelect())];
       if (hasVpnOffers()) secs.push(tvSection(t("vpn_title"), t("web_vpn_intro"),
         button({ class: "btn ghost", "data-key": "to-vpn", onclick: function () { go("#/vpn"); } }, t("vpn_headline"))));
       return secs;
@@ -2211,13 +2164,16 @@
   /** The countries where most versions of the followed leagues blocked here would play (from allow lists). */
   function unlockCountries() {
     if (!prefs.country || !feed) return [];
+    // One count, in matches (UX): the matches with a version blocked here that plays there.
     var count = {};
     feed.matches.forEach(function (m) {
       if (prefs.leagues.indexOf(m.league) < 0) return;
+      var here = {};
       m.videos.forEach(function (v) {
         if (availableIn(v, prefs.country) !== false || !v.region || !v.region.allowed) return;
-        v.region.allowed.forEach(function (c) { if (/^[A-Z]{2}$/.test(c)) count[c] = (count[c] || 0) + 1; });
+        v.region.allowed.forEach(function (c) { if (/^[A-Z]{2}$/.test(c)) here[c] = 1; });
       });
+      Object.keys(here).forEach(function (c) { count[c] = (count[c] || 0) + 1; });
     });
     return Object.keys(count).sort(function (a, b) { return count[b] - count[a]; }).slice(0, 3)
       .map(function (c) { return [c, count[c]]; });
@@ -2254,24 +2210,25 @@
     var page = el("div", { class: "page vpn" });
     page.appendChild(el("div", { class: "bar" },
       button({ class: "icon-btn", "aria-label": t("back"), "data-key": "back", html: ICON.back, onclick: back })));
-    var on = vpnState() === "on";
-    page.appendChild(el("h1", null, on ? t("vpn_change_country") : t("vpn_headline")));
-    if (on) page.appendChild(el("p", { class: "lead" }, t("web_vpn_on_intro")));
-    else {
-      page.appendChild(el("p", { class: "lead" }, t("web_vpn_most")));
-      page.appendChild(el("p", { class: "muted" }, t("web_vpn_intro")));
-    }
-    if (prefs.country) page.appendChild(el("p", { class: "where-now" + (vpnState() ? " " + vpnState() : "") },
-      tWith("web_vpn_you_are", [flag(prefs.country), " " + countryName(prefs.country)]),
-      vpnState() ? " · " + t(on ? "vpn_state_on" : "vpn_state_off") : null));
-    if (TV && !on) page.appendChild(el("p", { class: "hint" }, t("web_vpn_tv")));
+    var on = vpnState() === "on", cc = prefs.country;
+    // Where the TV watches from: the country on its own line, so no preposition to agree.
+    page.appendChild(el("p", { class: "country-from" }, t(TV ? "country_from" : "web_country_from")));
+    page.appendChild(el("h1", { class: "country-now" }, cc ? [flag(cc), " " + countryName(cc)] : "\uD83D\uDCCD ?"));
+    if (vpnState()) page.appendChild(el("p", { class: "country-via" + (on ? " on" : "") }, t(on ? "vpn_state_on" : "vpn_state_off")));
+    // What you see: the bar's switch, and what each side means.
+    var what = el("div", { class: "section" }, el("h2", null, t("country_what")), scopeSwitch("big"),
+      el("p", { class: "muted" }, t(prefs.onlyHere ? "switch_mine_h" : "switch_all_h")));
+    page.appendChild(what);
     if (!feed) { page.appendChild(el("p", { class: "muted" }, t("loading"))); return page; }
+    // The count stays in both states (UX): hidden with My country, with a lock with Everywhere.
+    var nb = blockedGames();
+    if (nb) what.appendChild(el("p", { class: "country-count" }, tn(prefs.onlyHere ? "hidden_here" : "locked_here", nb)));
 
     var where = unlockCountries();
-    if (where.length) page.appendChild(el("div", { class: "section" }, el("h2", null, t("vpn_on_where")),
+    if (where.length) page.appendChild(el("div", { class: "section" }, el("h2", null, t("country_more")),
       el("p", null, on ? t("web_vpn_on_where_h") : t("web_vpn_where_h")),
       el("div", { class: "wrapchips" }, where.map(function (w) {
-        return el("span", { class: "chip static" }, flag(w[0]), " " + countryName(w[0]), el("span", { class: "more" }, tn("vpn_on_more", w[1])));
+        return el("span", { class: "chip static" }, flag(w[0]), " " + countryName(w[0]), el("span", { class: "more" }, "+" + tn("games", w[1])));
       }))));
     else if (on) page.appendChild(el("p", { class: "muted" }, t("web_vpn_on_nothing")));
     if (!hasVpnOffers()) { if (!on) page.appendChild(el("p", { class: "muted" }, t("vpn_none"))); return page; }
@@ -2281,6 +2238,8 @@
         el("div", { class: "offers" }, feed.vpns.offers.map(offerCard))));
       return page;
     }
+    page.appendChild(el("div", { class: "section" }, el("h2", null, t("country_pick_vpn")),
+      TV ? el("p", { class: "hint" }, t("web_vpn_tv")) : el("p", { class: "muted" }, t("web_vpn_intro"))));
     page.appendChild(el("div", { class: "offers" }, feed.vpns.offers.map(offerCard)));
     page.appendChild(el("p", { class: "muted small" }, t("vpn_on_back")));
     if (feed.vpns.checked) page.appendChild(el("p", { class: "muted small" }, t("vpn_checked", monthName(feed.vpns.checked))));
@@ -2310,7 +2269,7 @@
     var shell = el("div", { class: "onb" + (custom ? "" : " intro") });
     var fill = null;
     if (custom) {
-      var pct = function (k) { return Math.round(Math.max(k, 0) / 3 * 100); };
+      var pct = function (k) { return Math.round(Math.max(k, 0) / 2 * 100); };
       fill = el("i", { style: "width:" + pct(moved && from >= 2 ? from - 1 : n) + "%" });
       if (moved) requestAnimationFrame(function () { requestAnimationFrame(function () { fill.style.width = pct(n) + "%"; }); });
     }
@@ -2318,9 +2277,9 @@
       step > 0
         ? button({ class: "icon-btn", "aria-label": t("back"), "data-key": "prev", html: ICON.back, onclick: function () { history.back(); } })
         : el("img", { class: "onb-logo", src: "../assets/logo.svg", alt: "Ralenti" }),
-      custom ? el("div", { class: "onb-bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "3", "aria-valuenow": String(n),
-        "aria-label": t("step_n", n, 3) }, fill) : el("div", { class: "onb-space" }),
-      el("span", { class: "onb-count", "aria-hidden": "true" }, custom ? n + " / 3" : "")));
+      custom ? el("div", { class: "onb-bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "2", "aria-valuenow": String(n),
+        "aria-label": t("step_n", n, 2) }, fill) : el("div", { class: "onb-space" }),
+      el("span", { class: "onb-count", "aria-hidden": "true" }, custom ? n + " / 2" : "")));
     var body = el("div", { class: "onb-body" + (moved ? (step > from ? " fwd" : " back") : "") });
     var foot = el("div", { class: "onb-foot" });
     if (step === 0) {
@@ -2331,14 +2290,14 @@
       add(foot, [button({ class: "btn", "data-key": "go-watch", onclick: onbDone }, t("go_watch")),
         button({ class: "btn ghost", "data-key": "go-customize", onclick: function () { go("#/welcome/2"); } }, t("go_customize"))]);
     } else {
-      var keys = [null, null, "onb_leagues", "onb_length", "onb_lang"][step];
+      var keys = [null, null, "onb_leagues", "onb_lang"][step];
       add(body, [el("h1", null, t(keys + "_t")), el("p", { class: "hint" }, t(keys + "_h"))]);
       if (!feed) body.appendChild(el("p", { class: "muted" }, feedError ? t("feed_error", feedError) : t("loading")));
-      else add(body, step === 2 ? el("div", { class: "onb-leagues" }, presetOptions(render)) : step === 3 ? formatOptions(render) : languageOptions(render));
+      else add(body, step === 2 ? el("div", { class: "onb-leagues" }, presetOptions(render)) : languageOptions(render));
       var stuck = step === 2 && feed && !followed().length;
       add(foot, [button({ class: "btn" + (stuck ? " dim" : ""), "data-key": "next", "aria-disabled": stuck ? "true" : null,
-        onclick: function () { if (stuck) return; if (step < 4) go("#/welcome/" + (step + 1)); else onbDone(); } },
-        t(step < 4 ? "next" : "start_watching")),
+        onclick: function () { if (stuck) return; if (step < 3) go("#/welcome/" + (step + 1)); else onbDone(); } },
+        t(step < 3 ? "next" : "start_watching")),
         el("span", { class: "onb-err", role: "status" }, stuck ? t("pick_one_league") : "")]);
     }
     shell.appendChild(body);
@@ -2358,7 +2317,7 @@
   }
   function focusFirst() {
     // In order of preference (one selector list would pick whichever comes first on the page).
-    var order = [".tvs-tab.on", ".tvm-row", ".tvsrc .chip.on", ".tvc", ".card", ".shield", ".option.on", ".chip.on", ".btn", ".focusable"];
+    var order = [".tvs-tab.on", ".page.vpn .scope-switch", ".tvm-row", ".tvsrc .chip.on", ".tvc", ".card", ".shield", ".option.on", ".chip.on", ".btn", ".focusable"];
     for (var i = 0; i < order.length; i++) {
       var pick = app.querySelector(order[i]);
       if (pick) { pick.focus({ preventScroll: true }); return; }
@@ -2368,6 +2327,9 @@
     var cur = document.activeElement;
     var list = focusables();
     if (!cur || list.indexOf(cur) < 0) { focusFirst(); return; }
+    // In the TV home's top bar, ◀ ▶ stay in the bar: from 📍 to the switch, not down into the cards.
+    var topBar = (dir === "left" || dir === "right") && cur.closest && cur.closest(".tvh-top");
+    if (topBar) list = list.filter(function (e) { return topBar.contains(e); });
     var a = cur.getBoundingClientRect();
     var ax = a.left + a.width / 2, ay = a.top + a.height / 2;
     var best = null, bestScore = Infinity;

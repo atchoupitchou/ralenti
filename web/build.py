@@ -37,7 +37,7 @@ LANGS = [l for l in ["en", "fr", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "e
 
 # The Android texts the web uses.
 KEYS = """
-back best_for_you fav_lang fav_length leagues loading no_highlights not_in onb_lang_h onb_lang_t
+back games best_for_you fav_lang fav_length leagues loading no_highlights not_in onb_lang_h onb_lang_t
 onb_leagues_h onb_leagues_t onb_length_h onb_length_t order_title phone_leagues_h pick_one_league
 retry settings tab_all tab_short tab_extended tab_condensed your_leagues intro_sub next start_watching
 step_n versions_n fmt_short fmt_extended fmt_condensed today yesterday just_now
@@ -100,6 +100,9 @@ def build_app(app: str) -> None:
     out = OUT / (app + ("-test" if TEST else ""))
     other = ("tv" if app == "web" else "web") + ("-test" if TEST else "")
     web_only = json.loads((SRC / "strings.web.json").read_text(encoding="utf-8"))
+    # Android's copy once it is on main (tv/app/src/main/assets), else the web's.
+    ci = ROOT / "tv" / "app" / "src" / "main" / "assets" / "country_in.json"
+    country_in = json.loads((ci if ci.exists() else SRC / "country_in.json").read_text(encoding="utf-8"))
     table = {}
     for lang in LANGS:
         s = strings(lang)
@@ -108,7 +111,9 @@ def build_app(app: str) -> None:
             raise SystemExit(f"strings.xml lacks {missing}")
         s.update(web_only[lang])
         if lang == "fr":
-            s = {k: french_spaces(v) for k, v in s.items()}
+            s = {k: {f: french_spaces(w) for f, w in v.items()} if isinstance(v, dict) else french_spaces(v) for k, v in s.items()}
+        # « en France », « aux États-Unis »…: the country's "in" form, for « Indisponible en France ».
+        s["_in"] = country_in.get(lang, {})
         table[lang] = s
     keys = set(web_only["en"])
     for lang in web_only:
