@@ -93,7 +93,8 @@ import java.util.Locale
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, onRefresh: () -> Unit,
-              onUpdate: () -> Unit, onClubs: (String) -> Unit = {}, onLocal: (Boolean) -> Unit = {}) {
+              onUpdate: () -> Unit, onClubs: (String) -> Unit = {}, onLocal: (Boolean) -> Unit = {},
+              onSpoilers: () -> Unit = onSettings) {
     val ctx = LocalContext.current
     val feed = state.feed
     val prefs = state.prefs
@@ -162,6 +163,9 @@ fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, o
         stickyHeader {
             Column(Modifier.fillMaxWidth().background(Bg).padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    // Spoiler-free on: said first, else the plain thumbnails look like they don't load (UX);
+                    // the header has no room left on a phone. A tap opens the setting.
+                    if (prefs.spoilerFree) item { PChip(false, stringResource(R.string.spoiler_free), onSpoilers, leading = "🙈") }
                     item { PChip(leagueKey == null, stringResource(R.string.tab_all), { leagueKey = null }) }
                     items(followed, key = { it.key }) { lg ->
                         PChip(leagueKey == lg.key, lg.name, { leagueKey = if (leagueKey == lg.key) null else lg.key },

@@ -1,5 +1,6 @@
 package dev.highlights.tv.phone
 
+import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -21,6 +22,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
@@ -153,11 +155,25 @@ fun LanguageChips(choices: List<LangChoice>, selected: String?, onPick: (String?
 @OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
 @Composable
 fun PhoneSettings(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onBack: () -> Unit,
-                  onCheckUpdate: () -> Unit, onUpdate: () -> Unit) {
+                  onCheckUpdate: () -> Unit, onUpdate: () -> Unit, toSpoilers: Boolean = false) {
     val p = state.prefs
+    // From the home's « Spoiler-free » pill: down to that setting (lazy items: scroll until it is laid out).
+    val list = androidx.compose.foundation.lazy.rememberLazyListState()
+    // Below the sticky header (status bar + 56 dp), not under it.
+    val headerPx = with(androidx.compose.ui.platform.LocalDensity.current) {
+        (WindowInsets.statusBars.getTop(this) + 64.dp.roundToPx())
+    }
+    androidx.compose.runtime.LaunchedEffect(toSpoilers) {
+        if (!toSpoilers) return@LaunchedEffect
+        repeat(20) {
+            list.layoutInfo.visibleItemsInfo.firstOrNull { it.key == "spoilers" }?.let { list.animateScrollToItem(it.index, -headerPx); return@LaunchedEffect }
+            if (!list.canScrollForward) return@LaunchedEffect
+            list.scrollBy(600f)
+        }
+    }
     val leagues = leaguesOf(state)
     val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-    LazyColumn(Modifier.fillMaxSize(),
+    LazyColumn(Modifier.fillMaxSize(), state = list,
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = bottom + 24.dp),
         verticalArrangement = Arrangement.spacedBy(26.dp)) {
         stickyHeader {
@@ -223,7 +239,7 @@ fun PhoneSettings(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onBack: ()
                 }
             }
         }
-        item {
+        item(key = "spoilers") {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 PSectionTitle(stringResource(R.string.spoilers), stringResource(R.string.spoilers_h))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -22,6 +22,7 @@ sealed interface PhoneScreen {
     data object Home : PhoneScreen
     data class Game(val id: String) : PhoneScreen
     data object Settings : PhoneScreen
+    data object SpoilerSettings : PhoneScreen  // Settings, scrolled to Spoilers
     data class Clubs(val league: String) : PhoneScreen
 }
 
@@ -51,6 +52,7 @@ fun PhoneApp(vm: AppViewModel) {
                 PhoneScreen.Home -> holder.SaveableStateProvider("home") {
                     PhoneHome(state, onOpen = { push(PhoneScreen.Game(it.id)) },
                         onSettings = { push(PhoneScreen.Settings) },
+                        onSpoilers = { push(PhoneScreen.SpoilerSettings) },
                         onClubs = { push(PhoneScreen.Clubs(it)) },
                         onRefresh = vm::refresh, onUpdate = vm::installUpdate,
                         onLocal = { on -> vm.updatePrefs { it.copy(onlyHere = on) } })
@@ -60,8 +62,9 @@ fun PhoneApp(vm: AppViewModel) {
                     if (m == null) pop() else PhoneGame(m, state, vm, onBack = ::pop)
                 }
                 is PhoneScreen.Clubs -> PhoneClubs(state, s.league, vm::updatePrefs, onBack = ::pop)
-                PhoneScreen.Settings -> PhoneSettings(state, vm::updatePrefs, onBack = ::pop,
-                    onCheckUpdate = { vm.checkUpdate(manual = true) }, onUpdate = vm::installUpdate)
+                PhoneScreen.Settings, PhoneScreen.SpoilerSettings -> PhoneSettings(state, vm::updatePrefs, onBack = ::pop,
+                    onCheckUpdate = { vm.checkUpdate(manual = true) }, onUpdate = vm::installUpdate,
+                    toSpoilers = s == PhoneScreen.SpoilerSettings)
             }
         }
     }
