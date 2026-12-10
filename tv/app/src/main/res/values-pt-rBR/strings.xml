@@ -150,8 +150,8 @@
     <string name="player_builtin">No Ralenti</string>
     <string name="player_builtin_h">Fica no app (senão, no YouTube)</string>
     <string name="player_loading">Carregando…</string>
-    <string name="player_keys">OK pausar · ◀ ▶ avançar, voltar · ▲ ▼ resolução · Voltar sair</string>
-    <string name="player_keys_paused">OK reproduzir · ◀ ▶ avançar, voltar · ▲ ▼ resolução · Voltar sair</string>
+    <string name="player_keys">OK pausar · ◀ ▶ voltar, avançar · ▲ ▼ resolução · Voltar sair</string>
+    <string name="player_keys_paused">OK reproduzir · ◀ ▶ voltar, avançar · ▲ ▼ resolução · Voltar sair</string>
     <string name="player_fallback">Este canal só permite o YouTube. Abrindo o YouTube…</string>
     <string name="up_next">A seguir</string>
     <string name="up_next_in">Em %1$d s</string>
