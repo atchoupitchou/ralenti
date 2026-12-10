@@ -1,7 +1,7 @@
 # Systèmes des TV connectées : parts de marché, magasins, ajustements, applis mobiles
 
 - **Demandée le :** 2026-12-10, par l'utilisateur, en direct
-- **Statut :** étude ; présentation à part (lien dans le message à l'utilisateur)
+- **Statut :** étude terminée ; présentation : https://claude.ai/artifact/628gVyQuptGVgUsgFahgPj
 
 **Légende.** **[S]** : sourcé (lien). **[D]** : déduit par nous, à partir des parts des marques ou
 de la règle d'un magasin. Les chiffres de parts de marché ne sont **pas audités**. Ils mesurent
