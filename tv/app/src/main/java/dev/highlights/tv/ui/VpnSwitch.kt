@@ -94,7 +94,7 @@ fun CountryScreen(state: UiState, onScope: (Boolean) -> Unit, onOffers: () -> Un
             Text(via, color = if (state.vpnOn) Accent else Muted, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
 
             Spacer(Modifier.height(14.dp))
-            Text(stringResource(R.string.country_what).uppercase(), fontFamily = Condensed, fontSize = 20.sp,
+            Text(stringResource(R.string.country_what).caps(), fontFamily = Condensed, fontSize = 20.sp,
                 color = Color.White, letterSpacing = 0.8.sp)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 ScopeSwitch(all, { onScope(!all) }, Modifier.focusRequester(first))
@@ -106,7 +106,7 @@ fun CountryScreen(state: UiState, onScope: (Boolean) -> Unit, onOffers: () -> Un
 
             if (best.isNotEmpty()) {
                 Spacer(Modifier.height(14.dp))
-                Text(stringResource(R.string.country_more).uppercase(), fontFamily = Condensed, fontSize = 20.sp,
+                Text(stringResource(R.string.country_more).caps(), fontFamily = Condensed, fontSize = 20.sp,
                     color = Color.White, letterSpacing = 0.8.sp)
                 Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     best.forEachIndexed { i, (cc, n) ->

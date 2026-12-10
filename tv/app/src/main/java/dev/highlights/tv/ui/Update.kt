@@ -48,7 +48,7 @@ fun UpdateScreen(state: UiState, onInstall: () -> Unit, onLater: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(18.dp),
     ) {
         Logo(30.dp)
-        Text(stringResource(R.string.update_title, info.version).uppercase(), fontFamily = Condensed, fontSize = 40.sp, color = Color.White)
+        Text(stringResource(R.string.update_title, info.version).caps(), fontFamily = Condensed, fontSize = 40.sp, color = Color.White)
         Text(stringResource(R.string.update_current, BuildConfig.VERSION_NAME), color = Muted, fontSize = 16.sp)
         // The release notes' first paragraph says what changed; the rest is for the GitHub page
         // (how to install), which means nothing here.

@@ -526,7 +526,7 @@ private fun ShelfRow(shelf: Shelf, leagues: Map<String, League>, state: UiState,
             horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             val color = if (shelf.latest) Accent else shelf.league?.let { vivid(parseColor(it.color)) } ?: Accent
             Box(Modifier.size(4.dp, 16.dp).background(color, RoundedCornerShape(2.dp)))
-            Text(shelf.title.uppercase(), fontFamily = Condensed, fontSize = 16.sp,
+            Text((if (shelf.league != null && !shelf.inLeague) shelf.title.uppercase() else shelf.title.caps()), fontFamily = Condensed, fontSize = 16.sp,
                 color = Color.White, letterSpacing = 0.8.sp)
             if (shelf.latest) Box(Modifier.size(8.dp).background(Accent, CircleShape))
             else if (shelf.league != null && !shelf.inLeague) Text(leagueEmoji(shelf.league), fontSize = 16.sp)

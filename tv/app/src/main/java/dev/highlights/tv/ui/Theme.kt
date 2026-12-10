@@ -192,6 +192,16 @@ private val NBA_CODES = mapOf(
 )
 
 /** "Man City" -> MCI, "Lakers" -> LAL, "Nottingham Forest" -> NFO. */
+/** Capitals in the TV's language for our own words: Turkish i → İ, Greek capitals without accents (ΑΓΩΝΕΣ).
+ * Names of leagues and teams keep plain capitals: CHAMPIONS LEAGUE, not CHAMPİONS. */
+fun String.caps(): String {
+    val loc = java.util.Locale.getDefault()
+    val up = uppercase(loc)
+    return if (loc.language != "el") up
+    else java.text.Normalizer.normalize(up, java.text.Normalizer.Form.NFD).replace(Regex("\\p{Mn}"), "")
+        .let { java.text.Normalizer.normalize(it, java.text.Normalizer.Form.NFC) }
+}
+
 fun teamAbbrev(name: String): String {
     NBA_CODES[name]?.let { return it }
     val w = name.split(' ', '-').filter { it.isNotBlank() && it.lowercase() !in NOISE }

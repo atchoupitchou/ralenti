@@ -49,7 +49,7 @@ fun BlockedDialog(video: Video, country: String?, vpnOn: Boolean, others: Boolea
                 Icon(Icons.Default.Lock, null, tint = Accent, modifier = Modifier.size(20.dp))
             }
             val ctx = LocalContext.current
-            Text(ctx.notIn(country).uppercase(),
+            Text(ctx.notIn(country).caps(),
                 fontFamily = Condensed, fontSize = 26.sp, color = Color.White)
             // Where it does play, by name: "Only visible from: United States 🇺🇸".
             val allowed = video.region?.allowed

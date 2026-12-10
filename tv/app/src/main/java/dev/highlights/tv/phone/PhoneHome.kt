@@ -43,6 +43,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.pluralStringResource
+import dev.highlights.tv.ui.caps
 import dev.highlights.tv.ui.hiddenCount
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -202,7 +203,7 @@ fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, o
         shown.forEach { (day, games) ->
             item(key = day) {
                 val first = games.first().first
-                Text((if (leagueKey == null) ctx.dayLabel(first.date) else ctx.roundLabel(first, leagues[first.league])).uppercase(), fontFamily = Condensed, fontWeight = FontWeight.ExtraBold,
+                Text((if (leagueKey == null) ctx.dayLabel(first.date) else ctx.roundLabel(first, leagues[first.league])).caps(), fontFamily = Condensed, fontWeight = FontWeight.ExtraBold,
                     fontSize = 18.sp, color = Color.White, letterSpacing = 0.6.sp,
                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 18.dp, bottom = 6.dp))
             }

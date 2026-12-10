@@ -95,6 +95,11 @@ fun Context.matchDate(m: dev.highlights.tv.data.Match): String {
         "vi" -> Triple(if (dow == Calendar.SUNDAY) "CN" else "T$dow", f("d/M"), f("H'h'mm"))
         "th" -> Triple(listOf("อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส.")[dow - 1], f("d/M"), f("H:mm"))
         "ja" -> Triple(f("M/d"), "(" + f("E") + ")", f("H:mm"))  // 12/6(日) 17:30
+        "nl" -> Triple(abbr(loc), f("d/M"), f("H:mm"))  // ZO 6/12 20:45
+        "tr" -> Triple(abbr(loc), f("d.M"), f("H:mm"))  // PAZ 6.12 20:45
+        // Greek capitals drop their accents: ΚΥΡ, not ΚΥΡ with a tonos.
+        "el" -> Triple(java.text.Normalizer.normalize(abbr(loc), java.text.Normalizer.Form.NFD)
+            .replace(Regex("\\p{Mn}"), ""), f("d/M"), f("H:mm"))
         else -> Triple(abbr(Locale.ENGLISH), if (us) f("M/d") else f("d/M"),
             if (us) f("h:mm a", Locale.US) else f("H:mm"))
     }

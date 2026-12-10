@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
+import dev.highlights.tv.ui.caps
 import dev.highlights.tv.ui.Accent
 import dev.highlights.tv.ui.Condensed
 import dev.highlights.tv.ui.Muted
@@ -90,7 +91,7 @@ fun PButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier, p
 @Composable
 fun PSectionTitle(title: String, hint: String? = null, modifier: Modifier = Modifier) {
     androidx.compose.foundation.layout.Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(title.uppercase(), fontFamily = Condensed, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp,
+        Text(title.caps(), fontFamily = Condensed, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp,
             color = Color.White, letterSpacing = 0.6.sp)
         if (hint != null) Text(hint, color = Muted, fontSize = 13.sp, lineHeight = 17.sp)
     }

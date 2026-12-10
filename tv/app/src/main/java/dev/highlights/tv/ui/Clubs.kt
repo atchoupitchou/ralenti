@@ -33,7 +33,7 @@ fun ClubsScreen(state: UiState, leagueKey: String, onPrefs: ((Prefs) -> Prefs) -
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
     Column(Modifier.fillMaxSize().padding(horizontal = 64.dp, vertical = 36.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text(stringResource(R.string.clubs_title, league.name).uppercase(), fontFamily = Condensed, fontSize = 34.sp,
+        Text(stringResource(R.string.clubs_title, league.name).caps(), fontFamily = Condensed, fontSize = 34.sp,
             color = Color.White)
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Chip(picked == null, { onPrefs { it.copy(clubs = it.clubs - leagueKey) } },

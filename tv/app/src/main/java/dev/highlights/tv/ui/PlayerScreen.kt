@@ -332,7 +332,7 @@ private fun UpNext(next: Triple<Match, Video, SourceInfo?>, onGo: () -> Unit) {
     }
     Box(Modifier.fillMaxSize().background(Bg), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(stringResource(R.string.up_next).uppercase(), fontSize = 15.sp, color = Accent, letterSpacing = 2.sp)
+            Text(stringResource(R.string.up_next).caps(), fontSize = 15.sp, color = Accent, letterSpacing = 2.sp)
             Text("${m.home} – ${m.away}", fontFamily = Condensed, fontSize = 40.sp, color = Color.White,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(listOfNotNull(src?.let { it.short ?: it.name }, formatDuration(v.dur).ifEmpty { null }).joinToString(" · "),

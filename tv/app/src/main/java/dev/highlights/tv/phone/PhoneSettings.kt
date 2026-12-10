@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
+import dev.highlights.tv.ui.caps
 import dev.highlights.tv.BuildConfig
 import dev.highlights.tv.R
 import dev.highlights.tv.UiState
@@ -332,7 +333,7 @@ fun PhoneOnboarding(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: 
                 Column(Modifier.statusBarsPadding().padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Logo(34.dp)
                     Spacer(Modifier.height(8.dp))
-                    Text(stringResource(R.string.intro_title).uppercase(), fontFamily = Condensed, fontWeight = FontWeight.ExtraBold,
+                    Text(stringResource(R.string.intro_title).caps(), fontFamily = Condensed, fontWeight = FontWeight.ExtraBold,
                         fontSize = 34.sp, lineHeight = 36.sp, color = Color.White)
                     Text(stringResource(R.string.intro_sub), color = Muted, fontSize = 16.sp)
                 }

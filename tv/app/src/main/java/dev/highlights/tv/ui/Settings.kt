@@ -141,12 +141,16 @@ private val DEFAULT_LANGUAGES = listOf(
 val LANG_FLAGS = mapOf("en" to "GB", "fr" to "FR", "es" to "ES", "de" to "DE", "it" to "IT",
     "pt" to "PT", "nl" to "NL", "tr" to "TR", "ar" to "SA", "th" to "TH", "vi" to "VN", "el" to "GR", "ja" to "JP")
 
+/** Languages the app speaks that the feed may not have videos in yet, by their own name. */
+private val OWN_LANGUAGES = mapOf("ja" to "日本語", "nl" to "Nederlands", "tr" to "Türkçe", "el" to "Ελληνικά")
+
 internal fun leaguesOf(state: UiState) = state.feed?.leagues ?: DEFAULT_LEAGUES
 internal fun languagesOf(state: UiState): List<Pair<String, String>> {
     val all = state.feed?.languages?.toList() ?: DEFAULT_LANGUAGES
     // The app's own language is always offered, even before the feed has videos in it (Japanese, UX).
     val ui = java.util.Locale.getDefault().language
-    return if (ui == "ja" && all.none { it.first == "ja" }) all + ("ja" to "日本語") else all
+    val own = OWN_LANGUAGES[ui]
+    return if (own != null && all.none { it.first == ui }) all + (ui to own) else all
 }
 
 // ---------- Pickers, shared by the first-run steps and Settings ----------
@@ -218,7 +222,7 @@ private fun LeaguePicker(state: UiState, selected: List<String>, first: FocusReq
         groups.forEachIndexed { g, group ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
                 modifier = Modifier.padding(top = if (g == 0) 0.dp else 8.dp)) {
-                Text(listOfNotNull(group.emoji, group.label.uppercase()).joinToString("  "), fontFamily = Condensed,
+                Text(listOfNotNull(group.emoji, group.label.caps()).joinToString("  "), fontFamily = Condensed,
                     fontSize = 16.sp, color = Color.White, letterSpacing = 0.8.sp)
                 if (group.leagues.size > 1) {
                     val all = group.leagues.all { it.key in selected }
@@ -448,7 +452,7 @@ private fun ModeScreen(local: Boolean, onPick: (Boolean) -> Unit) {
         Logo(40.dp)
         Text(stringResource(R.string.intro_sub), color = Muted, fontSize = 17.sp)
         Spacer(Modifier.height(36.dp))
-        Text(stringResource(R.string.country_what).uppercase(), fontFamily = Condensed, fontSize = 38.sp, color = Color.White)
+        Text(stringResource(R.string.country_what).caps(), fontFamily = Condensed, fontSize = 38.sp, color = Color.White)
         Spacer(Modifier.height(16.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
             listOf(true to (R.string.switch_mine to R.string.switch_mine_h), false to (R.string.switch_all to R.string.switch_all_h))
@@ -460,7 +464,7 @@ private fun ModeScreen(local: Boolean, onPick: (Boolean) -> Unit) {
                         width = 380.dp, height = 150.dp,
                     ) {
                         Text(if (l) "📍" else "🌍", fontSize = 22.sp, lineHeight = 30.sp)
-                        Text(stringResource(texts.first).uppercase(), fontFamily = Condensed, fontSize = 24.sp, color = Color.White, maxLines = 1)
+                        Text(stringResource(texts.first).caps(), fontFamily = Condensed, fontSize = 24.sp, color = Color.White, maxLines = 1)
                         Text(stringResource(texts.second), color = Muted, fontSize = 15.sp, lineHeight = 20.sp)
                     }
                 }
@@ -478,7 +482,7 @@ private fun ReadyScreen(onWatch: () -> Unit, onCustomize: () -> Unit) {
         Logo(40.dp)
         Text(stringResource(R.string.intro_sub), color = Muted, fontSize = 17.sp)
         Spacer(Modifier.height(36.dp))
-        Text(stringResource(R.string.ready_t).uppercase(), fontFamily = Condensed, fontSize = 38.sp, color = Color.White)
+        Text(stringResource(R.string.ready_t).caps(), fontFamily = Condensed, fontSize = 38.sp, color = Color.White)
         Text(stringResource(R.string.ready_h), color = Muted, fontSize = 16.sp)
         Spacer(Modifier.height(24.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -512,7 +516,7 @@ fun OnboardingScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone:
         verticalArrangement = Arrangement.spacedBy(4.dp)) {
         // Title and progress on one line: the leagues need the room.
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(STEPS[step].title).uppercase(), fontFamily = Condensed, fontSize = 30.sp, color = Color.White)
+            Text(stringResource(STEPS[step].title).caps(), fontFamily = Condensed, fontSize = 30.sp, color = Color.White)
             Spacer(Modifier.weight(1f))
             Text(stringResource(R.string.step_n, step + 1, STEPS.size) + "   ", color = Muted, fontSize = 14.sp)
             STEPS.indices.forEach { i ->
@@ -824,7 +828,7 @@ private fun SmallTile(selected: Boolean, title: String, hint: String, width: Dp 
 @Composable
 private fun Section(title: String, hint: String?, content: @Composable () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(title.uppercase(), fontFamily = Condensed, fontSize = 20.sp, color = Color.White, letterSpacing = 0.8.sp)
+        Text(title.caps(), fontFamily = Condensed, fontSize = 20.sp, color = Color.White, letterSpacing = 0.8.sp)
         if (hint != null) Text(hint, color = Muted, fontSize = 14.sp)
         Spacer(Modifier.height(6.dp))
         content()
@@ -848,7 +852,7 @@ private fun ResetDialog(onCancel: () -> Unit, onReset: () -> Unit) {
     androidx.compose.ui.window.Dialog(onDismissRequest = onCancel) {
         Column(Modifier.width(600.dp).background(Panel, RoundedCornerShape(20.dp)).padding(32.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(stringResource(R.string.reset_confirm_t).uppercase(), fontFamily = Condensed, fontSize = 26.sp, color = Color.White)
+            Text(stringResource(R.string.reset_confirm_t).caps(), fontFamily = Condensed, fontSize = 26.sp, color = Color.White)
             Text(stringResource(R.string.reset_confirm_h), color = Muted, fontSize = 15.sp)
             Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Button(onClick = onCancel, colors = buttonColors(primary = true), modifier = Modifier.focusRequester(focus)) {
@@ -872,7 +876,7 @@ internal fun versionLabel(state: UiState): String =
 private fun LazyListScope.newsTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit) {
     item {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(stringResource(R.string.tab_news).uppercase(), fontFamily = Condensed, fontSize = 20.sp, color = Color.White, letterSpacing = 0.8.sp)
+            Text(stringResource(R.string.tab_news).caps(), fontFamily = Condensed, fontSize = 20.sp, color = Color.White, letterSpacing = 0.8.sp)
             var presses by remember { mutableIntStateOf(0) }
             var last by remember { mutableLongStateOf(0L) }
             var said by remember { mutableStateOf<Boolean?>(null) }

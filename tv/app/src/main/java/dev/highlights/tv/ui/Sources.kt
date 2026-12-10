@@ -60,7 +60,7 @@ fun SourcesScreen(state: UiState, actions: Actions) {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text(stringResource(R.string.best_channels).uppercase(), fontFamily = Condensed, fontSize = 36.sp, color = Color.White)
+            Text(stringResource(R.string.best_channels).caps(), fontFamily = Condensed, fontSize = 36.sp, color = Color.White)
             Text(stringResource(R.string.sources_h),
                 color = Muted, fontSize = 15.sp)
         }
