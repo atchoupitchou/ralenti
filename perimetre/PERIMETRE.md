@@ -22,7 +22,7 @@ visible dans ton pays. Gratuit, sans pub, sans compte.
   par une personne de langue maternelle. Le journal des nouveautés est sur `ralenti.app/nouveautes/`.
 - **À venir (règle du 9 décembre : une ligue apporte la langue de son pays) :**
   - le coréen, avec la K League, en février.
-- **Commentaire des vidéos : 12.** Les langues de l'interface sauf le grec, plus l'arabe :
+- **Commentaire des vidéos : 12.** Les langues de l'interface sauf le grec et le portugais du Brésil (compté avec le portugais) :
   français, anglais, allemand, espagnol, italien, portugais, thaï, vietnamien, néerlandais, turc,
   japonais (J1, 0.17.0), arabe.
 - **Pages de matchs** (`ralenti.app/match/<ligue>/…`, 8 compétitions) : en français seulement, et elles répondent à la
