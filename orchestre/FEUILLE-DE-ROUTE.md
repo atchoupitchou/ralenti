@@ -14,10 +14,9 @@ Dernière mise à jour : 11 décembre 2026, par l'orchestrateur (t1z).
 ## En attente de l'utilisateur
 | Sujet | Ce qu'il faut | Depuis | Détail |
 |---|---|---|---|
-| Fiches d'info des matchs | décider : recommandation de périmètre = enrichir les pages /match/ avec des données gratuites et sûres (mi-temps, arbitre, stade, classement, prochain match, diffuseur ; buteurs là où l'organisateur les donne), en même temps que les données structurées (android) ; applis ensuite ; pas d'offre payante pour l'instant | 11 déc. | `perimetre/propositions/2026-12-10-fiches-match.md` |
 | Cookies : informer avant la première vidéo (pas de bandeau nécessaire, selon périmètre) | accord pour confier à web et android : une ligne « Les vidéos sont lues par YouTube, qui peut déposer ses propres cookies » affichée une fois avant la première vidéo (web et appli) et près du bouton lecture des pages /match/ ; les vignettes i.ytimg.com citées dans la politique ; garder youtube.com (Premium) | 10 déc. | réponse de périmètre du 10 déc. |
 | Liens /tv/m/ cassés d'ici la 0.16 | publier ou non le renvoi par la page 404 du site (cd188e0 sur web, sans aperçu WhatsApp), ou recréer les routes Cloudflare | 10 déc. | — |
-| Être recommandé par les assistants : la suite | accord, étape par étape : IndexNow + données structurées des pages de match (android) ; WebApplication + llms.txt (web) ; pages par compétition ; mentions ailleurs (utilisateur, textes par périmètre) | 10 déc. | idem |
+| Être recommandé par les assistants : la suite | accord, étape par étape : IndexNow (android) ; WebApplication + llms.txt (web) ; pages par compétition ; mentions ailleurs (utilisateur, textes par périmètre) — les données structurées des pages de match sont lancées avec les fiches | 10 déc. | `perimetre/propositions/2026-12-10-visibilite-ia.md` |
 | Étude juridique (forme de l'entreprise, domiciliation) | la faire maintenant, ou après la réponse de Proton | 10 déc. | — |
 | Store Samsung | forme de l'entreprise, compte Seller Office, sauvegarde du certificat d'auteur, écran VPN dans la version store | 9 déc. | `perimetre/propositions/2026-12-09-store-samsung.md` |
 | CLAUDE.md | la ligne « un seul émulateur à la fois, Android ou Tizen » | 9 déc. | — |
@@ -27,6 +26,7 @@ Dernière mise à jour : 11 décembre 2026, par l'orchestrateur (t1z).
 ## En cours
 | Sujet | Qui | État |
 |---|---|---|
+| Fiches d'info des matchs sur les pages /match/ (données gratuites et sûres) avec les données structurées et les titres (décidé le 11 déc.) | périmètre confie à android | décision transmise le 11 déc. |
 | Déclencheur du flux : passages de 02:30 et 02:45 UTC sautés le 11 déc., flux lancé à la main | android | sous surveillance |
 | Nouvelle appli /tv/ copiée d'Android TV, pour la 0.16 : réglages, versions et lecture TV, écran Meilleures chaînes (l'accueil est fait) | web, puis ux et android | repris le 11 déc. ; /web/ est déjà en ligne ; les liens /tv/m/ restent cassés jusque-là |
 | Séparation des applis web (décidée par l'utilisateur, constat ux) : /web/ pour téléphones et navigateurs, /tv/ devient l'appli TV calquée sur Android TV ; liens de partage neutres ralenti.app/m/<id> par le Worker ; anciens liens /tv/m/ cassés, accepté | web (les applis), android (le Worker), ux relit | web : accueil TV (15e41b5, validé par ux) et construction en deux applis avec renvois et liens du site vers /web/ (eec013f) faits ; suite : réglages TV, versions et lecture TV, écran Meilleures chaînes ; android : Worker /m/<id> prêt, déployé quand /web-test/ existera |
@@ -37,6 +37,7 @@ Dernière mise à jour : 11 décembre 2026, par l'orchestrateur (t1z).
 ## Prévu
 | Quand | Sujet | Qui | Détail |
 |---|---|---|---|
+| un mois après Search Console (vers le 10 janv. 2027) | revoir l'offre payante d'API-Football (buteurs partout, ~19 $/mois) selon l'audience | périmètre, puis l'utilisateur | `perimetre/propositions/2026-12-10-fiches-match.md` |
 | quand la Philips est allumée | APK 0.15 sur la TV Philips | ux | — |
 | chaque mois | mesure de la recommandation par les assistants : 10 questions fixes à Gemini, ChatGPT et Perplexity, robots d'IA et visites venues des assistants dans Cloudflare | périmètre | `perimetre/propositions/2026-12-10-visibilite-ia.md` |
 | vers le 10 janv. 2027 | premier contrôle mensuel de la table des droits, puis compléter les cases vides ; l'orchestrateur le rappelle à périmètre | périmètre | `perimetre/droits/2026-27.json` |
