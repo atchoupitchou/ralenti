@@ -305,6 +305,10 @@
     return el.apply(null, args);
   }
   var ICON = {
+    list: '<svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>',
+    cal: '<svg viewBox="0 0 24 24"><path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg>',
+    bell: '<svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.630 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>',
+    info: '<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>',
     gear: '<svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1L11 21h4l.4-2.9a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>',
     back: '<svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>',
     up: '<svg viewBox="0 0 24 24"><path d="M7.4 15.4 12 10.8l4.6 4.6L18 14l-6-6-6 6z"/></svg>',
@@ -495,7 +499,7 @@
     if (h.indexOf("m/") === 0) return { name: "game", id: decodeURIComponent(h.slice(2)) };
     if (h === "settings") return { name: "settings" };
     if (h === "vpn") return { name: "vpn" };
-    if (h === "news") return { name: "news" };
+    if (h === "news") { if (TV) tvTab = "news"; return { name: TV ? "settings" : "news" }; }
     if (h.indexOf("teams/") === 0) return { name: "teams", league: decodeURIComponent(h.slice(6)) };
     if (h.indexOf("welcome") === 0) return { name: "welcome", step: +(h.split("/")[1] || 0) };
     return { name: "home" };
@@ -534,7 +538,8 @@
     var y = scrollMemory[r.key];
     window.scrollTo(0, r.name === "home" && y ? y : 0);
     if (TV) {
-      var want = focusOnShow || focusMemory[r.key];
+      // TV settings open on the menu, as on Android TV (the home's "More competitions" goes to the preset).
+      var want = focusOnShow || (r.name === "settings" ? "tab-" + tvTab : focusMemory[r.key]);
       var was = want && app.querySelector('[data-key="' + want + '"]');
       if (was && focusables().indexOf(was) >= 0) was.focus({ preventScroll: true }); else focusFirst();
     } else if (focusOnShow) {
@@ -552,17 +557,22 @@
 
   function render() {
     var focusedKey = document.activeElement && document.activeElement.getAttribute("data-key");
+    // TV settings: the tab keeps its scroll when a choice redraws it.
+    var tvBody = app.querySelector(".tvs-body"), tvScroll = tvBody ? [tvBody.getAttribute("data-tab"), tvBody.scrollTop] : null;
     if (view.name === "game" && player.view === view.id && document.getElementById("stage")) {
       renderGameSide(); // the player keeps running: only the text and versions are redrawn
     } else {
       app.textContent = "";
-      add(app, view.name === "game" ? gameView() : view.name === "settings" ? settingsView()
-        : view.name === "vpn" ? vpnView() : view.name === "teams" ? teamsView() : view.name === "news" ? newsView()
+      add(app, view.name === "game" ? gameView() : view.name === "settings" ? (TV ? tvSettingsView() : settingsView())
+        : view.name === "vpn" ? vpnView() : view.name === "teams" ? teamsView() : view.name === "news" ? (TV ? tvSettingsView() : newsView())
         : view.name === "welcome" ? welcomeView() : TV ? tvHomeView() : homeView());
     }
+    tvBody = app.querySelector(".tvs-body");
+    if (tvBody && tvScroll && tvScroll[0] === tvBody.getAttribute("data-tab")) tvBody.scrollTop = tvScroll[1];
     if (focusedKey) {
       var again = app.querySelector('[data-key="' + focusedKey + '"]');
       if (again) again.focus({ preventScroll: true });
+      if (again && tvBody && tvBody.contains(again)) again.scrollIntoView({ block: "nearest" });
     }
   }
 
@@ -689,7 +699,7 @@
       } }, t(homeFilter.league ? "web_more_rounds" : "web_more_days"))));
     // Under the last day: where the other competitions are (Home.kt).
     if (!homeFilter.league) root.appendChild(el("div", { class: "more-leagues" },
-      button({ class: "link", "data-key": "more-leagues", onclick: function () { focusOnShow = "preset-" + prefs.preset; go("#/settings"); } }, t("more_leagues"))));
+      button({ class: "link", "data-key": "more-leagues", onclick: function () { focusOnShow = "preset-" + prefs.preset; tvTab = "leagues"; go("#/settings"); } }, t("more_leagues"))));
     root.appendChild(footer());
     return root;
   }
@@ -864,7 +874,7 @@
       rows.appendChild(box);
     });
     if (!tvState.league) rows.appendChild(el("div", { class: "tvh-more" },
-      button({ class: "link", "data-key": "more-leagues", onclick: function () { focusOnShow = "preset-" + prefs.preset; go("#/settings"); } }, t("more_leagues"))));
+      button({ class: "link", "data-key": "more-leagues", onclick: function () { focusOnShow = "preset-" + prefs.preset; tvTab = "leagues"; go("#/settings"); } }, t("more_leagues"))));
 
     // The focused card: the banner describes it, its row scrolls to it, and the rows put it right under the banner.
     rows.addEventListener("focusin", function (e) {
@@ -1384,6 +1394,21 @@
     }));
   }
 
+  /** Where YouTube sees the visitor: found from the network, none, or a country picked by hand. */
+  function countrySelect() {
+    var countries = COUNTRIES.slice();
+    Object.keys(feed.sources || {}).forEach(function (k) { var c = feed.sources[k].country; if (c && c.length === 2 && countries.indexOf(c) < 0) countries.push(c); });
+    if (prefs.country && countries.indexOf(prefs.country) < 0) countries.push(prefs.country);
+    countries.sort(function (a, b) { return countryName(a).localeCompare(countryName(b), UI); });
+    var detected = prefs.geo || localeCountry();
+    var choice = prefs.countryChoice;
+    var sel = el("select", { class: "focusable", "data-key": "country", onchange: function (e) { prefs.countryChoice = e.target.value; save(); render(); } },
+      el("option", { value: "auto", selected: choice === "auto" },
+        t("web_country_auto") + (detected ? " · " + countryName(detected) : "")),
+      el("option", { value: "", selected: choice === "" }, t("web_country_unknown")),
+      countries.map(function (c) { return el("option", { value: c, selected: c === choice }, countryName(c)); }));
+    return sel;
+  }
   function settingsView() {
     var page = el("div", { class: "page" });
     page.appendChild(el("div", { class: "bar" },
@@ -1406,18 +1431,7 @@
     page.appendChild(el("div", { class: "section" }, el("h2", null, t("fav_length")), formatOptions(render)));
     page.appendChild(el("div", { class: "section" }, el("h2", null, t("fav_lang")), el("p", null, t("onb_lang_h")), languageOptions(render)));
 
-    var countries = COUNTRIES.slice();
-    Object.keys(feed.sources || {}).forEach(function (k) { var c = feed.sources[k].country; if (c && c.length === 2 && countries.indexOf(c) < 0) countries.push(c); });
-    if (prefs.country && countries.indexOf(prefs.country) < 0) countries.push(prefs.country);
-    countries.sort(function (a, b) { return countryName(a).localeCompare(countryName(b), UI); });
-    var detected = prefs.geo || localeCountry();
-    var choice = prefs.countryChoice;
-    var sel = el("select", { class: "focusable", "data-key": "country", onchange: function (e) { prefs.countryChoice = e.target.value; save(); render(); } },
-      el("option", { value: "auto", selected: choice === "auto" },
-        t("web_country_auto") + (detected ? " · " + countryName(detected) : "")),
-      el("option", { value: "", selected: choice === "" }, t("web_country_unknown")),
-      countries.map(function (c) { return el("option", { value: c, selected: c === choice }, countryName(c)); }));
-    page.appendChild(el("div", { class: "section" }, el("h2", null, t("web_country")), el("p", null, t("web_country_h")), sel));
+    page.appendChild(el("div", { class: "section" }, el("h2", null, t("web_country")), el("p", null, t("web_country_h")), countrySelect()));
     page.appendChild(el("div", { class: "section" }, el("h2", null, t("only_here")),
       el("div", { class: "options" }, [true, false].map(function (on) {
         var n = on ? blockedGames() : 0, facts = on
@@ -1441,6 +1455,140 @@
     if (!changelog) loadChangelog();
     page.appendChild(footer());
     return page;
+  }
+
+  // ---------- TV settings (Settings.kt): the menu on the left, the chosen tab on the right ----------
+
+  // No Lecture tab: the web app plays in YouTube's own player, with nothing to choose (no SmartTube,
+  // no quality or subtitles of its own). Focusing a tab shows it; Right goes in, Left and Back come back.
+  var TV_TABS = [["leagues", "tab_leagues", "list"], ["highlights", "tab_highlights", "cal"], ["vpn", "tab_vpn", "pin"],
+    ["news", "tab_news", "bell"], ["about", "tab_about", "info"]];
+  var tvTab = "leagues", tvHeld = null, tvPassing = false;
+  try { tvTab = sessionStorage.getItem(STORE + ".tvtab") || tvTab; } catch (e) { /* ignore */ }
+  function setTvTab(k) {
+    if (tvTab === k) return;
+    tvTab = k; tvHeld = null;
+    try { sessionStorage.setItem(STORE + ".tvtab", k); } catch (e) { /* ignore */ }
+    render();
+  }
+  function tvSection(title, hint, body) {
+    return el("div", { class: "tvs-sec" }, el("h2", null, title), hint && hint.length ? el("p", null, hint) : null, body);
+  }
+  /** A tile with a title and a two-line hint (Settings.kt SmallTile). */
+  function tvTile(key, on, title, hint, onClick, wide) {
+    return button({ class: "option tvs-tile" + (on ? " on" : "") + (wide ? " wide" : ""), "data-key": key,
+      "aria-pressed": on ? "true" : "false", onclick: onClick }, el("b", null, title), el("span", null, hint));
+  }
+  /** The home rows in order: OK picks a league up, ◀ ▶ move it, OK or Back drops it (Settings.kt LeagueOrder). */
+  function tvOrder() {
+    var shown = followed();
+    return el("div", null, el("div", { class: "tvs-order" }, shown.map(function (l, i) {
+      var held = tvHeld === l.key;
+      return button({ class: "tvs-ord" + (held ? " held" : ""), "data-key": "ord-" + l.key,
+        onclick: function () { tvHeld = held ? null : l.key; render(); } },
+        held ? el("span", { class: "ar" }, "◀") : null, el("b", null, String(i + 1)),
+        el("span", { class: "dot", style: "background:" + vivid(l.color) }), el("span", { class: "nm" }, l.name),
+        held ? el("span", { class: "ar" }, "▶") : null);
+    })), tvHeld ? el("p", { class: "tvs-moving" }, t("order_moving")) : null);
+  }
+  function tvFormats() {
+    var BAR = { short: 0.18, extended: 0.5, condensed: 1 };
+    return el("div", { class: "tvs-row" }, FORMATS.map(function (f) {
+      return button({ class: "option tvs-fmt" + (prefs.format === f ? " on" : ""), "data-key": "f-" + f,
+        onclick: function () { prefs.format = f; save(); render(); } },
+        el("b", { class: "fmt" }, t("tab_" + f)), el("b", null, t("len_" + f)), el("span", null, t("what_" + f)),
+        el("i", { class: "fbar" }, el("i", { style: "width:" + BAR[f] * 100 + "%" })));
+    }));
+  }
+  function tvLanguages() {
+    var langs = feed && feed.languages ? feed.languages : { en: "English" };
+    return el("div", { class: "tvs-langs" }, Object.keys(langs).map(function (code) {
+      var cc = langCountry(code);
+      if (cc === "INT") cc = null;
+      return button({ class: "option tvs-lang" + (prefs.language === code ? " on" : ""), "data-key": "l-" + code,
+        onclick: function () { prefs.language = code; save(); render(); } },
+        el("span", { class: "fl" }, cc ? flag(cc) : "🌐"), el("b", null, langs[code]));
+    }));
+  }
+  function tvTabBody() {
+    if (!feed) return [el("p", { class: "muted" }, feedError ? t("feed_error", feedError) : t("loading"))];
+    if (tvTab === "leagues") {
+      var out = [tvSection(t("presets_t"), t("presets_h"), presetOptions(render)),
+        tvSection(t("leagues"), t("leagues_h"), el("div", { class: "tvs-leagues" }, leagueChips(render)))];
+      if (followed().length > 1) out.push(tvSection(t("order_title"), t("order_h"), tvOrder()));
+      return out;
+    }
+    if (tvTab === "highlights") return [tvSection(t("fav_length"), t("fav_length_h"), tvFormats()),
+      tvSection(t("fav_lang"), t("fav_lang_h"), tvLanguages())];
+    if (tvTab === "vpn") {
+      var n = blockedGames();
+      var where = [prefs.country ? [flag(prefs.country), " " + prefs.country] : null, n ? tn("hidden_here", n) : null].filter(Boolean)
+        .map(function (x, i) { return [i ? " · " : "", x]; });
+      var secs = [tvSection(t("only_here"), where || null, el("div", { class: "tvs-row" },
+        tvTile("only-here-on", prefs.onlyHere, t("only_here_on"), t("mode_local_h"), function () { setLocal(true); }, true),
+        tvTile("only-here-off", !prefs.onlyHere, t("only_here_off"), t("mode_intl_h"), function () { setLocal(false); }, true)))];
+      secs.push(tvSection(t("web_country"), t("web_country_h"), countrySelect()));
+      if (hasVpnOffers()) secs.push(tvSection(t("vpn_title"), t("web_vpn_intro"),
+        button({ class: "btn ghost", "data-key": "to-vpn", onclick: function () { go("#/vpn"); } }, t("vpn_headline"))));
+      return secs;
+    }
+    if (tvTab === "news") {
+      if (!changelog) { loadChangelog(); return [el("p", { class: "muted" }, t("loading"))]; }
+      return [el("div", { class: "tvs-sec" }, el("h2", null, t("tab_news")), el("p", null, versionLine()))].concat(newsCards());
+    }
+    if (!changelog) loadChangelog();
+    return [tvSection(t("version"), versionLine(), el("div", { class: "tvs-row" },
+        button({ class: "btn ghost", "data-key": "about-news", onclick: function () { setTvTab("news"); focusKey("tab-news"); } }, t("tab_news")))),
+      tvSection(t("reset_title"), t("reset_h"), el("div", { class: "tvs-row" },
+        button({ class: "btn ghost", "data-key": "reset", onclick: confirmReset }, t("reset_btn"))))];
+  }
+  function versionLine() {
+    var latest = changelog && changelog[0];
+    return "Ralenti " + (latest ? latest.releases[latest.releases.length - 1] || latest.version : "");
+  }
+  function focusKey(k) { var e = app.querySelector('[data-key="' + k + '"]'); if (e) e.focus({ preventScroll: true }); }
+  function tvSettingsView() {
+    var menu = el("div", { class: "tvs-menu" }, el("h1", null, t("settings")),
+      TV_TABS.map(function (x) {
+        return button({ class: "tvs-tab" + (x[0] === tvTab ? " on" : ""), "data-key": "tab-" + x[0],
+          onfocus: function () { if (!tvPassing) setTvTab(x[0]); }, onclick: function () { setTvTab(x[0]); } },
+          el("i", { class: "mark" }), el("span", { class: "ic", html: ICON[x[2]] }), el("span", null, t(x[1])));
+      }), el("p", { class: "tvs-saved" }, t("changes_apply")));
+    return el("div", { class: "tvs" }, menu, el("div", { class: "tvs-body", "data-tab": tvTab }, tvTabBody()));
+  }
+  /** The remote in TV settings: a held league moves with ◀ ▶ and stays put on ▲ ▼; Right from the
+   *  menu enters the tab; Left into the menu and Back inside a tab land on the tab; Back on the menu
+   *  leaves, unless no league is followed (an empty home). True when the key was used. */
+  function tvSettingsKey(dir, code, k, e) {
+    var cur = document.activeElement, inMenu = cur && cur.closest && cur.closest(".tvs-menu");
+    var isBack = BACK_KEYS[code] || k === "GoBack" || k === "BrowserBack";
+    if (app.querySelector(".modal")) return false;
+    if (tvHeld) {
+      if (dir === "left" || dir === "right") { move(tvHeld, dir === "left" ? -1 : 1); focusKey("ord-" + tvHeld); }
+      else if (isBack) { tvHeld = null; render(); }
+      else if (!dir) return false;
+      e.preventDefault(); return true;
+    }
+    if (inMenu && dir === "right") { if (tvSettingsEnter()) e.preventDefault(); return true; }
+    if (!inMenu && isBack && cur && cur !== document.body) { focusKey("tab-" + tvTab); e.preventDefault(); return true; }
+    if (inMenu && isBack && !prefs.leagues.length) { e.preventDefault(); return true; }
+    if (!inMenu && dir === "left") {
+      // Passing into the menu lands on the open tab, without opening the one level with the focus.
+      tvPassing = true;
+      moveFocus("left");
+      tvPassing = false;
+      var now = document.activeElement;
+      if (now !== cur && now.closest && now.closest(".tvs-menu")) focusKey("tab-" + tvTab);
+      e.preventDefault(); return true;
+    }
+    return false;
+  }
+  /** Right from the menu: the tab's checked choice (the preset in use), else its first button. */
+  function tvSettingsEnter() {
+    var body = app.querySelector(".tvs-body");
+    var to = body && (body.querySelector(".option.on") || body.querySelector(".focusable"));
+    if (to) { to.focus({ preventScroll: true }); to.scrollIntoView({ block: "nearest" }); }
+    return !!to;
   }
 
   // ---------- News ----------
@@ -1473,20 +1621,24 @@
     page.appendChild(el("h1", null, t("tab_news")));
     if (!changelog) { loadChangelog(); page.appendChild(el("p", { class: "muted" }, t("loading"))); return page; }
     if (!changelog.length) { page.appendChild(el("p", { class: "muted" }, t("feed_error"))); return page; }
-    changelog.forEach(function (v) {
+    add(page, newsCards());
+    return page;
+  }
+  /** One focusable card per version, newest first, so the remote scrolls through them. */
+  function newsCards() {
+    return changelog.map(function (v) {
       var r = v.releases || [];
       // The summary first, then lines starting with "- ".
       var all = notesOf(v).split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
       var lines = all.filter(function (l) { return /^[-•]\s/.test(l); });
       var parts = [all.filter(function (l) { return !/^[-•]\s/.test(l); }).join(" ")];
       // Focusable, so the remote scrolls through the versions one by one.
-      page.appendChild(el("div", { class: "news-card focusable", tabindex: "0", "data-key": "v-" + v.version },
+      return el("div", { class: "news-card focusable", tabindex: "0", "data-key": "v-" + v.version },
         el("div", { class: "news-head" }, el("b", null, v.version),
           el("span", { class: "muted" }, [shortDate(v.date), r.length > 1 ? r[0] + " – " + r[r.length - 1] : null].filter(Boolean).join(" · "))),
         el("p", { class: "lead" }, parts[0].trim()),
-        lines.length ? el("ul", null, lines.map(function (l) { return el("li", null, l.replace(/^[-•]\s*/, "")); })) : null));
+        lines.length ? el("ul", null, lines.map(function (l) { return el("li", null, l.replace(/^[-•]\s*/, "")); })) : null);
     });
-    return page;
   }
   /** The followed games that no version plays here: what "only here" hides (or would). */
   function blockedGames() {
@@ -1729,7 +1881,7 @@
   }
   function focusFirst() {
     // In order of preference (one selector list would pick whichever comes first on the page).
-    var order = [".tvc", ".card", ".shield", ".option.on", ".chip.on", ".btn", ".focusable"];
+    var order = [".tvs-tab.on", ".tvc", ".card", ".shield", ".option.on", ".chip.on", ".btn", ".focusable"];
     for (var i = 0; i < order.length; i++) {
       var pick = app.querySelector(order[i]);
       if (pick) { pick.focus({ preventScroll: true }); return; }
@@ -1869,6 +2021,7 @@
     if (code === 417) { seek(10); return; }
     if (tag === "SELECT" && (code === 38 || code === 40)) return;  // the list itself
     var dir = { 37: "left", 38: "up", 39: "right", 40: "down" }[code];
+    if (TV && view.name === "settings" && tvSettingsKey(dir, code, k, e)) return;
     if (dir && (TV || document.activeElement !== document.body)) {
       if (TV || e.target.classList.contains("focusable")) { moveFocus(dir); e.preventDefault(); }
       return;
