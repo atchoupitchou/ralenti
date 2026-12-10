@@ -45,6 +45,12 @@ def bar_code(lang: str) -> str:
     return "fr" if lang == "fr" else TEXTS[lang]["html_lang"]
 
 
+def city_name(city: str) -> str:
+    """A stadium's city (given in French) in the page's language; English names for the scripts
+    without a table of their own (ja, th, el: the stadiums' names are in Latin letters too)."""
+    return TEXTS[L].get("cities", TEXTS["en"]["cities"]).get(city, TEXTS["en"]["cities"].get(city, city))
+
+
 def T(key: str, **kw) -> str:
     """A text of the page's language (not French), filled with kw."""
     v = TEXTS[L][key]
@@ -228,7 +234,7 @@ def where_parts(v: dict) -> tuple[str, str]:
         return T(key, places=whole), ""
     if len(units) <= 6:
         shown = [n for u in units[:3] for n in u]
-        return T(key, places=T("more", list=", ".join(shown), n=len(ps) - len(shown))), whole
+        return T(key, places=T("more", list=TEXTS[L].get("sep", ", ").join(shown), n=len(ps) - len(shown))), whole
     return T(key + "_n", n=len(ps)), whole
 
 
@@ -255,7 +261,8 @@ def where(v: dict) -> str:
 
 
 def join(items: list[str]) -> str:
-    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + (" et " if L == "fr" else T("and")) + items[-1]
+    sep = ", " if L == "fr" else TEXTS[L].get("sep", ", ")
+    return items[0] if len(items) == 1 else sep.join(items[:-1]) + (" et " if L == "fr" else T("and")) + items[-1]
 
 
 def minutes(sec: int) -> str:
@@ -550,7 +557,7 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ralenti">
 <meta property="og:locale" content="{"fr_FR" if L == "fr" else TEXTS[L]["og_locale"]}">
-{og_image}{ld_json}<style>{STYLE}{FACTS_CSS}{bar_css}</style>
+{og_image}{ld_json}<style>{STYLE}{FACTS_CSS}{bar_css}{"" if L == "fr" else TEXTS[L].get("css", "")}</style>
 </head>
 <body>
 {bar_html}
@@ -592,7 +599,7 @@ def facts(m: dict, league: str, nxt: dict) -> str:
     rows = []
     st = m.get("stadium")
     if st:
-        city = st.get("city") if fr or not st.get("city") else TEXTS[L].get("cities", {}).get(st["city"], st["city"])
+        city = st.get("city") if fr or not st.get("city") else city_name(st["city"])
         rows.append(("Stade" if fr else T("stadium"), e(st["name"] + (f", {city}" if city else ""))))
     if m.get("referee"):
         rows.append(("Arbitre" if fr else T("referee"), e(m["referee"])))
@@ -817,7 +824,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
         if m["stadium"].get("city"):
             city = m["stadium"]["city"]
             event["location"]["address"] = {"@type": "PostalAddress", "addressLocality":
-                                            city if fr else TEXTS[L].get("cities", {}).get(city, city)}
+                                            city if fr else city_name(city)}
         if image:
             event["image"] = [image[0]]
         # Who runs the competition: UEFA for its cups, else the league itself.
@@ -1145,7 +1152,8 @@ def anchor(label: str) -> str:
 
 def slug_of(text: str) -> str:
     import unicodedata
-    t = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
+    t = "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
+    t = re.sub(r"[^\x00-\x7f]+", "-", t).lower()  # other scripts: a separator ("12月8日の週" -> "12-8")
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
 
 
