@@ -147,6 +147,7 @@
     <string name="player_builtin_h">เล่นในแอป (ไม่งั้นเปิด YouTube)</string>
     <string name="player_loading">กำลังโหลด…</string>
     <string name="player_keys">OK หยุดชั่วคราว · ◀ ▶ เลื่อน · ▲ ▼ ความละเอียด · ย้อนกลับ ออก</string>
+    <string name="player_keys_paused">OK เล่น · ◀ ▶ เลื่อน · ▲ ▼ ความละเอียด · ย้อนกลับ ออก</string>
     <string name="player_fallback">ช่องนี้อนุญาตเฉพาะ YouTube กำลังเปิด YouTube…</string>
     <string name="up_next">ถัดไป</string>
     <string name="up_next_in">ใน %1$d วินาที</string>

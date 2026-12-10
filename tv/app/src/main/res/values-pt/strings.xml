@@ -152,6 +152,7 @@
     <string name="player_builtin_h">Fica na app (senão, no YouTube)</string>
     <string name="player_loading">A carregar…</string>
     <string name="player_keys">OK pausa · ◀ ▶ avançar, recuar · ▲ ▼ resolução · Voltar sair</string>
+    <string name="player_keys_paused">OK reproduzir · ◀ ▶ avançar, recuar · ▲ ▼ resolução · Voltar sair</string>
     <string name="player_fallback">Este canal só permite o YouTube. A abrir o YouTube…</string>
     <string name="up_next">A seguir</string>
     <string name="up_next_in">Em %1$d s</string>

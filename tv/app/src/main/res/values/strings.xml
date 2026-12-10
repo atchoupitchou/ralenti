@@ -153,6 +153,7 @@
     <string name="player_builtin_h">Stays in the app (else YouTube)</string>
     <string name="player_loading">Loading…</string>
     <string name="player_keys">OK pause · ◀ ▶ seek · ▲ ▼ definition · Back exit</string>
+    <string name="player_keys_paused">OK play · ◀ ▶ seek · ▲ ▼ definition · Back exit</string>
     <string name="player_fallback">This channel only allows YouTube. Opening YouTube…</string>
     <string name="up_next">Up next</string>
     <string name="up_next_in">In %1$d s</string>

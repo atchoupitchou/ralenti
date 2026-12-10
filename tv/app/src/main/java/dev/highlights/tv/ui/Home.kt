@@ -419,15 +419,14 @@ private fun TopBar(state: UiState, actions: Actions, fmt: String?, counts: Map<S
                 })
                 Chip(fmt == f, { onFormat(f) }, label, top, check = false, small = true)
             }
-            Text(
-                when {
-                    state.refreshing -> stringResource(R.string.updating)
-                    state.error != null -> stringResource(R.string.offline)
-                    else -> ""
-                },
-                color = Muted, fontSize = 13.sp, maxLines = 1,
-            )
         }
+        // Outside the scrolling tabs, so it is never cut: the tabs give way instead.
+        val status = when {
+            state.refreshing -> stringResource(R.string.updating)
+            state.error != null -> stringResource(R.string.offline)
+            else -> null
+        }
+        status?.let { Text(it, color = Muted, fontSize = 13.sp, maxLines = 1, softWrap = false) }
         // In a league: which clubs to show.
         clubs?.let { (label, open) -> TopButton(Icons.Default.Person, label, open, top, compact = true) }
         // A new version: one press to install it, no Downloader. Red, icon only: the row has no room left.

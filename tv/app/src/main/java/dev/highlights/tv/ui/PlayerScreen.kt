@@ -390,7 +390,7 @@ private fun Controls(match: Match, source: SourceInfo?, playing: Boolean, pos: D
             Text("${formatDuration(pos.toInt()).ifEmpty { "0:00" }} / ${formatDuration(dur.toInt())}",
                 fontSize = if (seeking) 20.sp else 14.sp, color = if (seeking) Accent else Color.White,
                 fontWeight = if (seeking) FontWeight.Bold else null, modifier = Modifier.weight(1f))
-            Text(stringResource(R.string.player_keys), fontSize = 14.sp, color = Muted)
+            Text(stringResource(if (playing) R.string.player_keys else R.string.player_keys_paused), fontSize = 14.sp, color = Muted)
         }
     }
 }

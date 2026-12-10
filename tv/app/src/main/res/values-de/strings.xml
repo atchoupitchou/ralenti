@@ -152,6 +152,7 @@
     <string name="player_builtin_h">Bleibt in der App (sonst YouTube)</string>
     <string name="player_loading">Lädt…</string>
     <string name="player_keys">OK Pause · ◀ ▶ spulen · ▲ ▼ Auflösung · Zurück beenden</string>
+    <string name="player_keys_paused">OK Wiedergabe · ◀ ▶ spulen · ▲ ▼ Auflösung · Zurück beenden</string>
     <string name="player_fallback">Dieser Kanal erlaubt nur YouTube. YouTube wird geöffnet…</string>
     <string name="up_next">Als Nächstes</string>
     <string name="up_next_in">In %1$d s</string>

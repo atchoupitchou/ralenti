@@ -147,6 +147,7 @@
     <string name="player_builtin_h">Ở lại trong ứng dụng (nếu không thì YouTube)</string>
     <string name="player_loading">Đang tải…</string>
     <string name="player_keys">OK tạm dừng · ◀ ▶ tua · ▲ ▼ độ phân giải · Quay lại để thoát</string>
+    <string name="player_keys_paused">OK phát · ◀ ▶ tua · ▲ ▼ độ phân giải · Quay lại để thoát</string>
     <string name="player_fallback">Kênh này chỉ cho xem trên YouTube. Đang mở YouTube…</string>
     <string name="up_next">Tiếp theo</string>
     <string name="up_next_in">Sau %1$d giây</string>

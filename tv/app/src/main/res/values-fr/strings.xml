@@ -152,6 +152,7 @@
     <string name="player_builtin_h">Reste dans l\'appli (sinon YouTube)</string>
     <string name="player_loading">Chargement…</string>
     <string name="player_keys">OK pause · ◀ ▶ avancer, reculer · ▲ ▼ définition · Retour quitter</string>
+    <string name="player_keys_paused">OK lecture · ◀ ▶ avancer, reculer · ▲ ▼ définition · Retour quitter</string>
     <string name="player_fallback">Cette chaîne n\'autorise que YouTube. Ouverture de YouTube…</string>
     <string name="up_next">À suivre</string>
     <string name="up_next_in">Dans %1$d s</string>
