@@ -26,9 +26,8 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 | Sujet | Qui | État |
 |---|---|---|
 | Pages de match : « Les autres matchs de la journée » au format des pages de compétition (journée entière, match mis en évidence, lien vers la journée suivante) ; oui direct de l'utilisateur à android | android | poussé, validé par ux sur captures ; en ligne à la prochaine publication |
-| Fusion dans main de orchestre (df66aa2), perimetre (d05cfc6) et ux (8df2406) | android | faites en local, poussées après la vérification d'IndexNow ; de ux, seul ux/ est pris (ses copies de CLAUDE.md et perimetre/ dataient du 8 déc.) |
 | Guide Samsung : Apps2Samsung en voie principale (web 9dcc19e, accord de l'utilisateur le 10 déc.) | android | fusion et publication demandées le 10 déc. |
-| IndexNow dans le workflow du flux (accord de l'utilisateur le 10 déc.) | android | poussé (1ca8120) ; premier envoi refusé (403, la clé partait dans la même publication), 1 139 pages renvoyées au passage suivant ; android prévient l'utilisateur quand il passe |
+| IndexNow dans le workflow du flux (accord de l'utilisateur le 10 déc.) | android | en ligne (1ca8120, correctif dans b4d6f99) ; Bing répond encore « SiteVerificationNotCompleted » (vérification de la clé chez eux) ; chaque passage du flux réessaie ; android prévient quand ça passe |
 | Pages des 9 matchs de Ligue des champions du 9 déc. (stade et buteurs UEFA prêts) ; classement dans les fiches | android | attendent football-data (statut TIMED côté GitHub, quota) ; viennent au prochain passage |
 | Déclencheur du flux : passages de 02:30 et 02:45 UTC sautés le 10 déc., flux lancé à la main | android | sous surveillance |
 | Nouvelle appli /tv/ copiée d'Android TV, pour la 0.16 : l'accueil est fait ; réglages TV en deux colonnes (copie de Settings.kt) commencés le 10 déc. sur /tv-test/ (« vas-y pour l'écran réglages TV ») ; restent versions et lecture TV, Meilleures chaînes | web, puis ux et android | en cours ; /web/ est déjà en ligne |
@@ -62,6 +61,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## Fait récemment
 | Date | Quoi |
 |---|---|
+| 10 déc. | Branches orchestre, perimetre et ux fusionnées dans main (b4d6f99) : CLAUDE.md avec les trois règles, feuille de route à jour, revues ux |
 | 10 déc. | Trois règles de coordination dans CLAUDE.md (décisions directes signalées à l'orchestrateur, demandes de publication précises, branches sans code fusionnées à chaque publication) ; tournée de l'orchestrateur chaque heure |
 | 10 déc. | 0.15.0 vérifiée par ux sur la TV Philips (marque YouTube sur les cartes ; VPN de la télé passé des États-Unis à la France) |
 | 10 déc. | Mentions légales : l'utilisateur garde son nom (« oui, le nom est bon, tu peux publier ») ; la variante anonyme reste en réserve |
