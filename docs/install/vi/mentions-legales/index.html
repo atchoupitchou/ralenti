@@ -259,10 +259,9 @@ html[dir=rtl] .doc .chips { padding-left: 0; padding-right: 0; }
 </style>
 <style>
   /* The site's bar (sitebar.py). */
-  .sb { position: sticky; top: 0; z-index: 10; background: rgba(10, 22, 16, .94); padding-top: env(safe-area-inset-top); font-family: Barlow, system-ui, sans-serif; }
-  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-    .sb { background: rgba(10, 22, 16, .72); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
-  }
+  /* A solid ground over its whole height, language line included: nothing shows through when the page scrolls (UX). */
+  .sb { position: sticky; top: 0; z-index: 10; background: #0A1610; border-bottom: 1px solid var(--line, #2C3D33);
+    padding-top: env(safe-area-inset-top); font-family: Barlow, system-ui, sans-serif; }
   .sb-row { max-width: 74rem; margin: 0 auto; box-sizing: border-box; min-height: 4.2rem; display: flex; align-items: center; gap: .6rem 1.5rem;
     padding: .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-right)) .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-left)); }
   .sb-brand { display: flex; align-items: center; gap: .7rem; min-height: 2.75rem; color: #fff; text-decoration: none; flex: none; }
