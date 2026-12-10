@@ -72,14 +72,11 @@
       "other": "{1} matches with a lock"
     },
     "web_country_from": "You are watching from",
-    "views_n": {
+    "views": {
       "one": "{1} view",
       "other": "{1} views"
     },
-    "views_m": {
-      "one": "{1} view",
-      "other": "{1} views"
-    }
+    "views_millions": "{1} views"
   },
   "fr": {
     "web_country": "Pays",
@@ -154,13 +151,11 @@
       "other": "{1} matchs avec un cadenas"
     },
     "web_country_from": "Tu regardes depuis",
-    "views_n": {
+    "views": {
       "one": "{1} vue",
       "other": "{1} vues"
     },
-    "views_m": {
-      "other": "{1} de vues"
-    }
+    "views_millions": "{1} de vues"
   },
   "de": {
     "web_country": "Land",
@@ -235,14 +230,11 @@
       "other": "{1} Spiele mit Schloss"
     },
     "web_country_from": "Du erscheinst in",
-    "views_n": {
+    "views": {
       "one": "{1} Aufruf",
       "other": "{1} Aufrufe"
     },
-    "views_m": {
-      "one": "{1} Aufruf",
-      "other": "{1} Aufrufe"
-    }
+    "views_millions": "{1} Aufrufe"
   },
   "es": {
     "web_country": "País",
@@ -317,13 +309,11 @@
       "other": "{1} partidos con candado"
     },
     "web_country_from": "Estás viendo desde",
-    "views_n": {
+    "views": {
       "one": "{1} visualización",
       "other": "{1} visualizaciones"
     },
-    "views_m": {
-      "other": "{1} de visualizaciones"
-    }
+    "views_millions": "{1} de visualizaciones"
   },
   "it": {
     "web_country": "Paese",
@@ -398,13 +388,11 @@
       "other": "{1} partite con lucchetto"
     },
     "web_country_from": "Stai guardando da",
-    "views_n": {
+    "views": {
       "one": "{1} visualizzazione",
       "other": "{1} visualizzazioni"
     },
-    "views_m": {
-      "other": "{1} di visualizzazioni"
-    }
+    "views_millions": "{1} di visualizzazioni"
   },
   "pt": {
     "web_country": "País",
@@ -479,13 +467,11 @@
       "other": "{1} jogos com cadeado"
     },
     "web_country_from": "Estás a ver a partir de",
-    "views_n": {
+    "views": {
       "one": "{1} visualização",
       "other": "{1} visualizações"
     },
-    "views_m": {
-      "other": "{1} de visualizações"
-    }
+    "views_millions": "{1} de visualizações"
   },
   "th": {
     "web_country": "ประเทศ",
@@ -560,14 +546,11 @@
       "other": "{1} แมตช์ที่มีแม่กุญแจ"
     },
     "web_country_from": "คุณกำลังดูจาก",
-    "views_n": {
+    "views": {
       "one": "ดู {1} ครั้ง",
       "other": "ดู {1} ครั้ง"
     },
-    "views_m": {
-      "one": "ดู {1} ครั้ง",
-      "other": "ดู {1} ครั้ง"
-    }
+    "views_millions": "ดู {1} ครั้ง"
   },
   "vi": {
     "web_country": "Quốc gia",
@@ -642,14 +625,11 @@
       "other": "{1} trận có ổ khóa"
     },
     "web_country_from": "Bạn đang xem từ",
-    "views_n": {
+    "views": {
       "one": "{1} lượt xem",
       "other": "{1} lượt xem"
     },
-    "views_m": {
-      "one": "{1} lượt xem",
-      "other": "{1} lượt xem"
-    }
+    "views_millions": "{1} lượt xem"
   },
   "pt-BR": {
     "web_country": "País",
@@ -724,13 +704,11 @@
       "other": "{1} jogos com cadeado"
     },
     "web_country_from": "Você aparece em",
-    "views_n": {
+    "views": {
       "one": "{1} visualização",
       "other": "{1} visualizações"
     },
-    "views_m": {
-      "other": "{1} de visualizações"
-    }
+    "views_millions": "{1} de visualizações"
   },
   "nl": {
     "web_country": "Land",
@@ -805,14 +783,11 @@
       "other": "{1} wedstrijden met een slot"
     },
     "web_country_from": "Je kijkt vanuit",
-    "views_n": {
+    "views": {
       "one": "{1} weergave",
       "other": "{1} weergaven"
     },
-    "views_m": {
-      "one": "{1} weergave",
-      "other": "{1} weergaven"
-    }
+    "views_millions": "{1} weergaven"
   },
   "tr": {
     "web_country": "Ülke",
@@ -887,14 +862,11 @@
       "other": "Kilitli {1} maç"
     },
     "web_country_from": "Şuradan izliyorsun",
-    "views_n": {
+    "views": {
       "one": "{1} görüntüleme",
       "other": "{1} görüntüleme"
     },
-    "views_m": {
-      "one": "{1} görüntüleme",
-      "other": "{1} görüntüleme"
-    }
+    "views_millions": "{1} görüntüleme"
   },
   "el": {
     "web_country": "Χώρα",
@@ -969,14 +941,11 @@
       "other": "{1} αγώνες με λουκέτο"
     },
     "web_country_from": "Βλέπεις από",
-    "views_n": {
+    "views": {
       "one": "{1} προβολή",
       "other": "{1} προβολές"
     },
-    "views_m": {
-      "one": "{1} προβολή",
-      "other": "{1} προβολές"
-    }
+    "views_millions": "{1} προβολές"
   },
   "ja": {
     "web_country": "国",
@@ -1051,13 +1020,10 @@
       "other": "鍵付きの試合 {1} 件"
     },
     "web_country_from": "視聴地域",
-    "views_n": {
+    "views": {
       "one": "{1} 回視聴",
       "other": "{1} 回視聴"
     },
-    "views_m": {
-      "one": "{1} 回視聴",
-      "other": "{1} 回視聴"
-    }
+    "views_millions": "{1} 回視聴"
   }
 }
