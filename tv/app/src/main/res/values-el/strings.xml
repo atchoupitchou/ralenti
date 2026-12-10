@@ -31,8 +31,8 @@
     <string name="not_in">Μη διαθέσιμο σε %1$s</string>
     <string name="available_here">✓ Διαθέσιμο εδώ</string>
     <string name="watch">Δες</string>
-    <string name="watch_pick">Δες · %1$d εκδοχές</string>
-    <string name="versions_n">%1$d εκδοχές</string>
+    <string name="watch_pick">Δες · %1$d εκδόσεις</string>
+    <string name="versions_n">%1$d εκδόσεις</string>
     <string name="best_for_you">Για σένα</string>
     <string name="official">Επίσημο</string>
     <string name="posted">ανέβηκε %1$s</string>
@@ -44,7 +44,7 @@
     <string name="onb_length_t">Πόσο μεγάλα τα θέλεις;</string>
     <string name="onb_length_h">Όταν ένα κανάλι το έχει, έρχεται πρώτο.</string>
     <string name="onb_lang_t">Ποια γλώσσα;</string>
-    <string name="onb_lang_h">Οι εκδοχές στη γλώσσα σου έρχονται πρώτες.</string>
+    <string name="onb_lang_h">Οι εκδόσεις στη γλώσσα σου έρχονται πρώτες.</string>
     <string name="back">Πίσω</string>
     <string name="next">Επόμενο</string>
     <string name="start_watching">Ξεκίνα να βλέπεις</string>
@@ -103,8 +103,8 @@
     <string name="latam">Λατινική Αμερική</string>
     <string name="intl">Διεθνές</string>
     <string name="your_country">τη χώρα σου</string>
-    <string name="blocked_body">Αυτή η εκδοχή παίζει μόνο σε ορισμένες χώρες%1$s.</string>
-    <string name="other_versions">Άλλες εκδοχές</string>
+    <string name="blocked_body">Αυτή η έκδοση παίζει μόνο σε ορισμένες χώρες%1$s.</string>
+    <string name="other_versions">Άλλες εκδόσεις</string>
     <string name="open_vpn">Άνοιξε την εφαρμογή VPN</string>
     <string name="play_anyway">Παίξε το ούτως ή άλλως</string>
     <string name="install_youtube">Χρειάζεσαι την εφαρμογή YouTube για να παίξεις αυτό το βίντεο</string>
@@ -117,8 +117,8 @@
         <item quantity="other">%1$d αγώνες</item>
     </plurals>
     <plurals name="match_versions">
-        <item quantity="one">%1$d εκδοχή · OK για αναπαραγωγή</item>
-        <item quantity="other">%1$d εκδοχές · η καλύτερη για σένα πρώτη · OK για αναπαραγωγή</item>
+        <item quantity="one">%1$d έκδοση · OK για αναπαραγωγή</item>
+        <item quantity="other">%1$d εκδόσεις · η καλύτερη για σένα πρώτη · OK για αναπαραγωγή</item>
     </plurals>
     <string name="vpn_title">VPN</string>
     <string name="vpn_intro">Τα περισσότερα στιγμιότυπα παίζουν χωρίς VPN. Χρειάζεσαι ένα μόνο για βίντεο μπλοκαρισμένα στη χώρα σου.</string>
@@ -160,21 +160,21 @@
     <string name="intro_sub">Τα στιγμιότυπα των αγώνων σου, τίποτε άλλο.</string>
     <string name="vpn_on_title">VPN συνδεδεμένο</string>
     <string name="vpn_on_unknown">Δεν φαίνεται ακόμα πού εμφανίζεται η τηλεόραση.</string>
-    <string name="vpn_on_all">Η τηλεόραση φαίνεται να είναι σε: %1$s. Κάθε εκδοχή των πρωταθλημάτων σου παίζει εδώ.</string>
+    <string name="vpn_on_all">Η τηλεόραση φαίνεται να είναι σε: %1$s. Κάθε έκδοση των πρωταθλημάτων σου παίζει εδώ.</string>
     <string name="vpn_on_where">Χώρες που ξεκλειδώνουν τα περισσότερα</string>
     <string name="vpn_on_switch">Άλλαξε χώρα στο %1$s</string>
     <string name="vpn_on_offers">Σύγκρινε προσφορές VPN</string>
     <string name="vpn_on_back">Άλλαξε χώρα στην εφαρμογή VPN και γύρνα πίσω, το Ralenti θα το καταλάβει.</string>
     <string name="vpn_on_no_app">Άλλαξε χώρα στην εφαρμογή VPN και γύρνα πίσω, το Ralenti θα το καταλάβει.</string>
     <plurals name="vpn_on_blocked">
-        <item quantity="one">Η τηλεόραση φαίνεται να είναι σε: %1$s. %2$d εκδοχή των πρωταθλημάτων σου είναι μπλοκαρισμένη εδώ.</item>
-        <item quantity="other">Η τηλεόραση φαίνεται να είναι σε: %1$s. %2$d εκδοχές των πρωταθλημάτων σου είναι μπλοκαρισμένες εδώ.</item>
+        <item quantity="one">Η τηλεόραση φαίνεται να είναι σε: %1$s. %2$d έκδοση των πρωταθλημάτων σου είναι μπλοκαρισμένη εδώ.</item>
+        <item quantity="other">Η τηλεόραση φαίνεται να είναι σε: %1$s. %2$d εκδόσεις των πρωταθλημάτων σου είναι μπλοκαρισμένες εδώ.</item>
     </plurals>
     <plurals name="vpn_on_more">
-        <item quantity="one">+%1$d εκδοχή</item>
-        <item quantity="other">+%1$d εκδοχές</item>
+        <item quantity="one">+%1$d έκδοση</item>
+        <item quantity="other">+%1$d εκδόσεις</item>
     </plurals>
-    <string name="player_other_version">Μη διαθέσιμο εδώ: άλλη εκδοχή</string>
+    <string name="player_other_version">Μη διαθέσιμο εδώ: άλλη έκδοση</string>
     <string name="update_short">Ενημέρωση</string>
     <string name="update_title">Το Ralenti %1$s είναι διαθέσιμο</string>
     <string name="update_current">Έχεις την έκδοση %1$s. Οι ρυθμίσεις σου διατηρούνται.</string>
@@ -279,7 +279,7 @@
     <string name="switch_all">Παντού</string>
     <string name="switch_mine_h">Μόνο ό,τι παίζει εδώ.</string>
     <string name="switch_all_h">Όλα, με λουκέτο σε ό,τι είναι μπλοκαρισμένο εδώ.</string>
-    <string name="country_from">Η τηλεόρασή σου βλέπει από</string>
+    <string name="country_from">Η τηλεόρασή σου βρίσκεται σε</string>
     <string name="country_via">μέσω %1$s</string>
     <string name="country_what">Τι βλέπεις</string>
     <string name="country_more">Για περισσότερα, άλλαξε χώρα</string>
