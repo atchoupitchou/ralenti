@@ -257,10 +257,15 @@
   .tbl.offers tbody th { white-space: normal; }
   /* On a phone, the most open country goes under the competition's name. */
   .alt { display: none; }
+  @media (min-width: 40.01rem) { .tbl.rights table { table-layout: fixed; } }
+  .tbl.rights td:nth-child(4) { white-space: normal; }
   @media (max-width: 40rem) {
-    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3) { display: none; }
+    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3), .tbl.leagues th:nth-child(4), .tbl.leagues td:nth-child(4) { display: none; }
     .alt { display: block; color: var(--muted); font-size: .85rem; margin-top: .15rem; }
     .tbl.leagues tbody th { white-space: normal; color: #fff; }
+    /* The country list: the most blocked competition goes under the country. */
+    .tbl.countries th:nth-child(3), .tbl.countries td:nth-child(3) { display: none; }
+    .tbl.countries tbody th { white-space: normal; }
   }
   .chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
   .chips li { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: .2rem .7rem; color: #fff; margin: 0; font-size: .92rem; }
@@ -275,11 +280,11 @@
 <main class="wrap doc">
 <h1>Ralentiについて</h1>
 <h2>Ralentiとは？</h2>
-<p>YouTubeで公開されたサッカー、バスケットボール、ラグビーの<b>公式ハイライト</b>をまとめる、無料で広告なし、アカウント不要のアプリです。試合と節ごとに整理し、あなたに合ったものを再生します：あなたの言語で、好みの長さで、あなたの国で見られるものを。</p>
+<p>YouTubeで公開されたサッカー、バスケットボール、ラグビーの<b>公式ハイライト</b>をまとめる、無料で広告なし、アカウント不要のアプリです。試合と節ごとに整理し、あなたに合ったものを再生します：あなたの言語で、あなたの国で見られるものを。</p>
 <h2>公式のものだけ</h2>
 <p>Ralentiは、権利を持つリーグ、クラブ、チャンネルが公開した動画だけを表示します。コピーや海賊版のリンクは一切ありません。ハイライトがほかの国向けのときは、回避せずにそう伝えます。</p>
 <h2>使える場所</h2>
-<ul><li>Android TV、Google TV、Fire TV。</li><li>Androidスマートフォン。</li><li>SamsungやLGのテレビ、iPhone、パソコンのブラウザ：<a href="../../tv/">ralenti.app/tv</a>。</li><li>9言語に対応。</li></ul>
+<ul><li>Android TV、Google TV、Fire TV。</li><li>Androidスマートフォン。</li><li>SamsungやLGのテレビのブラウザ：<a href="../../tv/">ralenti.app/tv</a>・iPhone、iPad、パソコンのブラウザ：<a href="../../web/">ralenti.app/web</a>。</li><li>13言語に対応。</li></ul>
 <h2>作っている人</h2>
 <p>Ralentiを作っているのは、スポーツが大好きなAntoineです。試合を最初から最後まで見る時間はないけれど、好きな大会やチームのハイライトをすぐに見つけたい人のために作っています。</p>
 <h2>Ralentiの続け方</h2>

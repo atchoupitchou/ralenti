@@ -257,10 +257,15 @@
   .tbl.offers tbody th { white-space: normal; }
   /* On a phone, the most open country goes under the competition's name. */
   .alt { display: none; }
+  @media (min-width: 40.01rem) { .tbl.rights table { table-layout: fixed; } }
+  .tbl.rights td:nth-child(4) { white-space: normal; }
   @media (max-width: 40rem) {
-    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3) { display: none; }
+    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3), .tbl.leagues th:nth-child(4), .tbl.leagues td:nth-child(4) { display: none; }
     .alt { display: block; color: var(--muted); font-size: .85rem; margin-top: .15rem; }
     .tbl.leagues tbody th { white-space: normal; color: #fff; }
+    /* The country list: the most blocked competition goes under the country. */
+    .tbl.countries th:nth-child(3), .tbl.countries td:nth-child(3) { display: none; }
+    .tbl.countries tbody th { white-space: normal; }
   }
   .chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
   .chips li { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: .2rem .7rem; color: #fff; margin: 0; font-size: .92rem; }
@@ -277,10 +282,10 @@
 <div class="figure"><p><b>Resumindo: o Ralenti não pede nada, não conhece você e não guarda nada sobre você.</b></p></div>
 <ul>
 <li><b>Sem conta, sem anúncios, sem rastreadores de publicidade.</b></li>
-<li><b>Seus ajustes ficam no seu aparelho</b>: idiomas, ligas, duração preferida, Local ou Internacional. Eles ficam na memória do app (Android) ou do navegador (<code>localStorage</code>). Não são enviados para lugar nenhum, e “Redefinir” apaga tudo.</li>
+<li><b>Seus ajustes ficam no seu aparelho</b>: idioma do app, idioma dos resumos, ligas, Meu país ou Tudo. Eles ficam na memória do app (Android) ou do navegador (<code>localStorage</code>). Não são enviados para lugar nenhum, e “Redefinir” apaga tudo.</li>
 <li><b>País da sua conexão.</b> Para saber quais vídeos passam no seu país, o Ralenti lê o país onde o YouTube coloca a sua conexão. Ele não lê seu endereço exato e só guarda esse país no seu aparelho.</li>
 <li><b>Vídeos.</b> Os vídeos tocam no player do YouTube ou no app do YouTube. Durante a reprodução vale a <a href="https://policies.google.com/privacy">política de privacidade do Google</a>.</li>
-<li><b>Medição de audiência do site.</b> O site (<code>ralenti.app</code> e o app web <code>/tv</code>) conta as visitas com o Cloudflare Web Analytics: um pequeno script, adicionado pela Cloudflare, sem cookies, que não segue ninguém de um site para outro e não guarda o endereço IP. O app Android não tem.</li>
+<li><b>Medição de audiência do site.</b> O site (<code>ralenti.app</code> e os apps web <code>/web</code> e <code>/tv</code>) conta as visitas com o Cloudflare Web Analytics: um pequeno script, adicionado pela Cloudflare, sem cookies, que não segue ninguém de um site para outro e não guarda o endereço IP. O app Android não tem.</li>
 <li><b>Registros técnicos.</b> Nossas hospedagens (GitHub, Cloudflare) guardam, como qualquer servidor, registros técnicos de acesso (endereço IP, horário) por segurança. Não criamos nenhum perfil com eles.</li>
 <li><b>Links para ofertas de VPN.</b> Se um link virar link de afiliado, o fornecedor pode saber que você veio do Ralenti ao clicar. Nunca recebemos a sua identidade.</li>
 <li><b>Seus direitos.</b> Como não guardamos dados sobre você, não há nada para consultar nem apagar. Para qualquer dúvida: <a href="mailto:contact@ralenti.app">contact@ralenti.app</a>. Você também pode recorrer à autoridade francesa de proteção de dados, a <a href="https://www.cnil.fr">CNIL</a>.</li>

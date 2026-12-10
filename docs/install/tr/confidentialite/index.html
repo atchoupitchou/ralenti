@@ -257,10 +257,15 @@
   .tbl.offers tbody th { white-space: normal; }
   /* On a phone, the most open country goes under the competition's name. */
   .alt { display: none; }
+  @media (min-width: 40.01rem) { .tbl.rights table { table-layout: fixed; } }
+  .tbl.rights td:nth-child(4) { white-space: normal; }
   @media (max-width: 40rem) {
-    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3) { display: none; }
+    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3), .tbl.leagues th:nth-child(4), .tbl.leagues td:nth-child(4) { display: none; }
     .alt { display: block; color: var(--muted); font-size: .85rem; margin-top: .15rem; }
     .tbl.leagues tbody th { white-space: normal; color: #fff; }
+    /* The country list: the most blocked competition goes under the country. */
+    .tbl.countries th:nth-child(3), .tbl.countries td:nth-child(3) { display: none; }
+    .tbl.countries tbody th { white-space: normal; }
   }
   .chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
   .chips li { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: .2rem .7rem; color: #fff; margin: 0; font-size: .92rem; }
@@ -277,10 +282,10 @@
 <div class="figure"><p><b>Kısacası: Ralenti senden hiçbir şey istemez, seni tanımaz ve hakkında hiçbir şey saklamaz.</b></p></div>
 <ul>
 <li><b>Hesap yok, reklam yok, reklam izleyicisi yok.</b></li>
-<li><b>Ayarların cihazında kalır</b>: diller, ligler, tercih ettiğin süre, Yerel ya da Uluslararası. Uygulamanın (Android) ya da tarayıcının (<code>localStorage</code>) belleğinde tutulur. Hiçbir yere gönderilmez ve «Sıfırla» onları siler.</li>
+<li><b>Ayarların cihazında kalır</b>: uygulama dili, özetlerin dili, turnuvalar, Ülkem ya da Her yer. Uygulamanın (Android) ya da tarayıcının (<code>localStorage</code>) belleğinde tutulur. Hiçbir yere gönderilmez ve «Sıfırla» onları siler.</li>
 <li><b>Bağlantının ülkesi.</b> Hangi videoların sende açıldığını bilmek için Ralenti, YouTube’un bağlantını yerleştirdiği ülkeyi okur. Tam adresini okumaz ve bu ülkeyi yalnızca cihazında tutar.</li>
 <li><b>Videolar.</b> Videolar YouTube oynatıcısıyla ya da YouTube uygulamasında oynatılır. Oynatma sırasında <a href="https://policies.google.com/privacy">Google’ın gizlilik politikası</a> geçerlidir.</li>
-<li><b>Site ziyaret ölçümü.</b> Site (<code>ralenti.app</code> ve web uygulaması <code>/tv</code>) ziyaretleri Cloudflare Web Analytics ile sayar: Cloudflare’in eklediği, çerezsiz, kimseyi siteden siteye izlemeyen ve IP adresini saklamayan küçük bir betik. Android uygulamasında yoktur.</li>
+<li><b>Site ziyaret ölçümü.</b> Site (<code>ralenti.app</code> ve web uygulamaları <code>/web</code> ve <code>/tv</code>) ziyaretleri Cloudflare Web Analytics ile sayar: Cloudflare’in eklediği, çerezsiz, kimseyi siteden siteye izlemeyen ve IP adresini saklamayan küçük bir betik. Android uygulamasında yoktur.</li>
 <li><b>Teknik kayıtlar.</b> Barındırıcılarımız (GitHub, Cloudflare) her sunucu gibi güvenlik için teknik erişim kayıtları (IP adresi, saat) tutar. Bunlardan hiçbir profil çıkarmayız.</li>
 <li><b>VPN tekliflerine bağlantılar.</b> Bir bağlantı ortaklık bağlantısına dönüşürse, tıkladığında sağlayıcı Ralenti’den geldiğini bilebilir. Kimliğini asla almayız.</li>
 <li><b>Hakların (GDPR).</b> Hakkında veri saklamadığımız için bizde görülecek ya da silinecek bir şey yok. Her türlü soru için: <a href="mailto:contact@ralenti.app">contact@ralenti.app</a>. Fransız veri koruma kurumu <a href="https://www.cnil.fr">CNIL</a>’e de başvurabilirsin.</li>

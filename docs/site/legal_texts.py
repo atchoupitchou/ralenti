@@ -2,7 +2,7 @@
 
 French is the source (perimetre/textes/legal.md); the others are translations. The French legal
 notice answers French law (LCEN); the translations say the same thing for readers of other languages.
-In the texts: {editor}, {mail}, {tv} (the web app's link), {n} (how many languages the app speaks).
+In the texts: {editor}, {mail}, {tv} and {web} (the web apps' links), {n} (how many languages the app speaks).
 """
 
 T = {
@@ -32,7 +32,7 @@ T = {
                ("Vidéos.", " Les vidéos sont lues avec le lecteur de YouTube, ou dans l’appli YouTube. Pendant la "
                 "lecture, c’est la <a href=\"https://policies.google.com/privacy\">politique de confidentialité de "
                 "Google</a> qui s’applique."),
-               ("Mesure d’audience du site.", " Le site (<code>ralenti.app</code> et l’appli web <code>/tv</code>) "
+               ("Mesure d’audience du site.", " Le site (<code>ralenti.app</code> et les applis web <code>/web</code> et <code>/tv</code>) "
                 "compte les visites avec Cloudflare Web Analytics : un petit script, ajouté par Cloudflare, sans cookie, "
                 "qui ne suit personne d’un site à l’autre et ne garde pas l’adresse IP. L’appli Android n’en a pas."),
                ("Journaux techniques.", " Nos hébergeurs (GitHub, Cloudflare) gardent, comme tout serveur, des "
@@ -55,7 +55,7 @@ T = {
                  "plutôt que de le contourner.",
         where_t="Où l’utiliser",
         where=["Sur Android TV, Google TV et Fire TV.", "Sur un téléphone Android.",
-               "Dans le navigateur d’une TV Samsung ou LG, d’un iPhone ou d’un ordinateur : {tv}.", "En {n} langues."],
+               "Dans le navigateur d’une TV Samsung ou LG : {tv} · d’un iPhone, d’un iPad ou d’un ordinateur : {web}.", "En {n} langues."],
         who_t="Qui le fait",
         who="Ralenti est fait par Antoine, passionné de sport, pour ceux qui n’ont pas le temps de regarder un match en "
             "entier et veulent trouver vite les résumés de leurs compétitions et de leurs équipes préférées.",
@@ -86,7 +86,7 @@ T = {
                 "nowhere but on your device."),
                ("Videos.", " Videos play in YouTube’s player, or in the YouTube app. While they play, "
                 "<a href=\"https://policies.google.com/privacy\">Google’s privacy policy</a> applies."),
-               ("Site analytics.", " The site (<code>ralenti.app</code> and the web app <code>/tv</code>) counts "
+               ("Site analytics.", " The site (<code>ralenti.app</code> and the web apps <code>/web</code> and <code>/tv</code>) counts "
                 "visits with Cloudflare Web Analytics: a small script, added by Cloudflare, without cookies, that "
                 "follows nobody from one site to another and doesn’t keep IP addresses. The Android app has none."),
                ("Technical logs.", " Our hosts (GitHub, Cloudflare) keep, like any server, technical access logs (IP "
@@ -109,7 +109,7 @@ T = {
                  "rather than getting around it.",
         where_t="Where to use it",
         where=["On Android TV, Google TV and Fire TV.", "On an Android phone.",
-               "In the browser of a Samsung or LG TV, an iPhone or a computer: {tv}.", "In {n} languages."],
+               "In the browser of a Samsung or LG TV: {tv} · of an iPhone, an iPad or a computer: {web}.", "In {n} languages."],
         who_t="Who makes it",
         who="Ralenti is made by Antoine, a sports fan, for people who don’t have time to watch a whole game and want to "
             "find the highlights of their favourite competitions and teams quickly.",
@@ -139,8 +139,8 @@ T = {
                 "auf deinem Gerät."),
                ("Videos.", " Die Videos laufen im YouTube-Player oder in der YouTube-App. Währenddessen gilt die "
                 "<a href=\"https://policies.google.com/privacy\">Datenschutzerklärung von Google</a>."),
-               ("Besuchsstatistik der Website.", " Die Website (<code>ralenti.app</code> und die Web-App "
-                "<code>/tv</code>) zählt Besuche mit Cloudflare Web Analytics: ein kleines Skript, von Cloudflare "
+               ("Besuchsstatistik der Website.", " Die Website (<code>ralenti.app</code> und die Web-Apps "
+                "<code>/web</code> und <code>/tv</code>) zählt Besuche mit Cloudflare Web Analytics: ein kleines Skript, von Cloudflare "
                 "eingefügt, ohne Cookies, das niemandem von Website zu Website folgt und keine IP-Adressen speichert. "
                 "Die Android-App hat keins."),
                ("Technische Protokolle.", " Unsere Hoster (GitHub, Cloudflare) speichern wie jeder Server technische "
@@ -163,7 +163,7 @@ T = {
                  "es zu umgehen.",
         where_t="Wo du es nutzt",
         where=["Auf Android TV, Google TV und Fire TV.", "Auf einem Android-Handy.",
-               "Im Browser eines Samsung- oder LG-Fernsehers, eines iPhones oder eines Computers: {tv}.", "In {n} Sprachen."],
+               "Im Browser eines Samsung- oder LG-Fernsehers: {tv} · eines iPhones, iPads oder Computers: {web}.", "In {n} Sprachen."],
         who_t="Wer es macht",
         who="Ralenti wird von Antoine gemacht, einem Sportbegeisterten, für alle, die keine Zeit für ein ganzes Spiel "
             "haben und schnell die Highlights ihrer Lieblingswettbewerbe und -teams finden wollen.",
@@ -195,7 +195,7 @@ T = {
                ("Vídeos.", " Los vídeos se reproducen con el reproductor de YouTube o en la app de YouTube. Durante la "
                 "reproducción se aplica la <a href=\"https://policies.google.com/privacy\">política de privacidad de "
                 "Google</a>."),
-               ("Medición de audiencia del sitio.", " El sitio (<code>ralenti.app</code> y la app web <code>/tv</code>) "
+               ("Medición de audiencia del sitio.", " El sitio (<code>ralenti.app</code> y las apps web <code>/web</code> y <code>/tv</code>) "
                 "cuenta las visitas con Cloudflare Web Analytics: un pequeño script, añadido por Cloudflare, sin "
                 "cookies, que no sigue a nadie de un sitio a otro y no guarda la dirección IP. La app de Android no lo "
                 "tiene."),
@@ -220,7 +220,7 @@ T = {
                  "Ralenti lo dice en lugar de saltárselo.",
         where_t="Dónde usarlo",
         where=["En Android TV, Google TV y Fire TV.", "En un móvil Android.",
-               "En el navegador de una tele Samsung o LG, de un iPhone o de un ordenador: {tv}.", "En {n} idiomas."],
+               "En el navegador de una tele Samsung o LG: {tv} · de un iPhone, un iPad o un ordenador: {web}.", "En {n} idiomas."],
         who_t="Quién lo hace",
         who="Ralenti lo hace Antoine, apasionado del deporte, para quienes no tienen tiempo de ver un partido entero y "
             "quieren encontrar rápido los resúmenes de sus competiciones y equipos favoritos.",
@@ -251,7 +251,7 @@ T = {
                ("Video.", " I video sono riprodotti con il player di YouTube o nell’app YouTube. Durante la "
                 "riproduzione si applica l’<a href=\"https://policies.google.com/privacy\">informativa sulla privacy "
                 "di Google</a>."),
-               ("Statistiche del sito.", " Il sito (<code>ralenti.app</code> e l’app web <code>/tv</code>) conta le "
+               ("Statistiche del sito.", " Il sito (<code>ralenti.app</code> e le app web <code>/web</code> e <code>/tv</code>) conta le "
                 "visite con Cloudflare Web Analytics: un piccolo script, aggiunto da Cloudflare, senza cookie, che non "
                 "segue nessuno da un sito all’altro e non conserva l’indirizzo IP. L’app Android non ne ha."),
                ("Log tecnici.", " I nostri fornitori di hosting (GitHub, Cloudflare) conservano, come ogni server, log "
@@ -273,7 +273,7 @@ T = {
                  "mai link pirata. Quando un highlight è riservato a un altro paese, Ralenti lo dice invece di aggirarlo.",
         where_t="Dove usarlo",
         where=["Su Android TV, Google TV e Fire TV.", "Su un telefono Android.",
-               "Nel browser di una TV Samsung o LG, di un iPhone o di un computer: {tv}.", "In {n} lingue."],
+               "Nel browser di una TV Samsung o LG: {tv} · di un iPhone, un iPad o un computer: {web}.", "In {n} lingue."],
         who_t="Chi lo fa",
         who="Ralenti è fatto da Antoine, appassionato di sport, per chi non ha tempo di guardare una partita intera e "
             "vuole trovare in fretta gli highlights delle sue competizioni e squadre preferite.",
@@ -304,7 +304,7 @@ T = {
                ("Vídeos.", " Os vídeos são reproduzidos com o leitor do YouTube ou na app do YouTube. Durante a "
                 "reprodução aplica-se a <a href=\"https://policies.google.com/privacy\">política de privacidade da "
                 "Google</a>."),
-               ("Medição de audiência do site.", " O site (<code>ralenti.app</code> e a app web <code>/tv</code>) conta "
+               ("Medição de audiência do site.", " O site (<code>ralenti.app</code> e as apps web <code>/web</code> e <code>/tv</code>) conta "
                 "as visitas com o Cloudflare Web Analytics: um pequeno script, acrescentado pela Cloudflare, sem "
                 "cookies, que não segue ninguém de um site para outro e não guarda o endereço IP. A app Android não o tem."),
                ("Registos técnicos.", " Os nossos alojamentos (GitHub, Cloudflare) guardam, como qualquer servidor, "
@@ -327,7 +327,7 @@ T = {
                  "diz isso em vez de o contornar.",
         where_t="Onde o usar",
         where=["Em Android TV, Google TV e Fire TV.", "Num telemóvel Android.",
-               "No navegador de uma TV Samsung ou LG, de um iPhone ou de um computador: {tv}.", "Em {n} línguas."],
+               "No navegador de uma TV Samsung ou LG: {tv} · de um iPhone, iPad ou computador: {web}.", "Em {n} línguas."],
         who_t="Quem o faz",
         who="O Ralenti é feito pelo Antoine, apaixonado por desporto, para quem não tem tempo de ver um jogo inteiro e "
             "quer encontrar depressa os resumos das suas competições e equipas preferidas.",
@@ -357,7 +357,7 @@ T = {
                 "coloca a sua conexão. Ele não lê seu endereço exato e só guarda esse país no seu aparelho."),
                ("Vídeos.", " Os vídeos tocam no player do YouTube ou no app do YouTube. Durante a reprodução vale a "
                 "<a href=\"https://policies.google.com/privacy\">política de privacidade do Google</a>."),
-               ("Medição de audiência do site.", " O site (<code>ralenti.app</code> e o app web <code>/tv</code>) conta "
+               ("Medição de audiência do site.", " O site (<code>ralenti.app</code> e os apps web <code>/web</code> e <code>/tv</code>) conta "
                 "as visitas com o Cloudflare Web Analytics: um pequeno script, adicionado pela Cloudflare, sem cookies, "
                 "que não segue ninguém de um site para outro e não guarda o endereço IP. O app Android não tem."),
                ("Registros técnicos.", " Nossas hospedagens (GitHub, Cloudflare) guardam, como qualquer servidor, "
@@ -380,7 +380,7 @@ T = {
                  "vez de burlar.",
         where_t="Onde usar",
         where=["Na Android TV, Google TV e Fire TV.", "Num celular Android.",
-               "No navegador de uma TV Samsung ou LG, de um iPhone ou de um computador: {tv}.", "Em {n} idiomas."],
+               "No navegador de uma TV Samsung ou LG: {tv} · de um iPhone, iPad ou computador: {web}.", "Em {n} idiomas."],
         who_t="Quem faz",
         who="O Ralenti é feito pelo Antoine, apaixonado por esporte, para quem não tem tempo de ver um jogo inteiro e "
             "quer achar rápido os resumos das suas competições e times favoritos.",
@@ -410,7 +410,7 @@ T = {
                 "YouTube je verbinding plaatst. Het leest niet je precieze adres en bewaart dat land alleen op je apparaat."),
                ("Video’s.", " De video’s spelen in de speler van YouTube of in de YouTube-app. Tijdens het afspelen geldt "
                 "het <a href=\"https://policies.google.com/privacy\">privacybeleid van Google</a>."),
-               ("Bezoekersstatistiek van de site.", " De site (<code>ralenti.app</code> en de web-app <code>/tv</code>) "
+               ("Bezoekersstatistiek van de site.", " De site (<code>ralenti.app</code> en de web-apps <code>/web</code> en <code>/tv</code>) "
                 "telt bezoeken met Cloudflare Web Analytics: een klein script, toegevoegd door Cloudflare, zonder "
                 "cookies, dat niemand van site naar site volgt en geen IP-adressen bewaart. De Android-app heeft het niet."),
                ("Technische logs.", " Onze hosts (GitHub, Cloudflare) bewaren, zoals elke server, technische "
@@ -433,7 +433,7 @@ T = {
                  "in plaats van het te omzeilen.",
         where_t="Waar je het gebruikt",
         where=["Op Android TV, Google TV en Fire TV.", "Op een Android-telefoon.",
-               "In de browser van een Samsung- of LG-tv, een iPhone of een computer: {tv}.", "In {n} talen."],
+               "In de browser van een Samsung- of LG-tv: {tv} · van een iPhone, iPad of computer: {web}.", "In {n} talen."],
         who_t="Wie het maakt",
         who="Ralenti wordt gemaakt door Antoine, sportliefhebber, voor wie geen tijd heeft om een hele wedstrijd te "
             "kijken en snel de samenvattingen van zijn favoriete competities en teams wil vinden.",
@@ -463,7 +463,7 @@ T = {
                 "yerleştirdiği ülkeyi okur. Tam adresini okumaz ve bu ülkeyi yalnızca cihazında tutar."),
                ("Videolar.", " Videolar YouTube oynatıcısıyla ya da YouTube uygulamasında oynatılır. Oynatma sırasında "
                 "<a href=\"https://policies.google.com/privacy\">Google’ın gizlilik politikası</a> geçerlidir."),
-               ("Site ziyaret ölçümü.", " Site (<code>ralenti.app</code> ve web uygulaması <code>/tv</code>) ziyaretleri "
+               ("Site ziyaret ölçümü.", " Site (<code>ralenti.app</code> ve web uygulamaları <code>/web</code> ve <code>/tv</code>) ziyaretleri "
                 "Cloudflare Web Analytics ile sayar: Cloudflare’in eklediği, çerezsiz, kimseyi siteden siteye izlemeyen "
                 "ve IP adresini saklamayan küçük bir betik. Android uygulamasında yoktur."),
                ("Teknik kayıtlar.", " Barındırıcılarımız (GitHub, Cloudflare) her sunucu gibi güvenlik için teknik "
@@ -486,7 +486,7 @@ T = {
                  "söyler.",
         where_t="Nerede kullanılır",
         where=["Android TV, Google TV ve Fire TV’de.", "Bir Android telefonda.",
-               "Samsung ya da LG televizyonun, iPhone’un ya da bilgisayarın tarayıcısında: {tv}.", "{n} dilde."],
+               "Samsung ya da LG televizyonun tarayıcısında: {tv} · iPhone, iPad ya da bilgisayarın tarayıcısında: {web}.", "{n} dilde."],
         who_t="Kim yapıyor",
         who="Ralenti’yi, bir maçın tamamını izlemeye vakti olmayan ve en sevdiği turnuvaların ve takımların özetlerini "
             "hızla bulmak isteyenler için, sporu çok seven Antoine yapıyor.",
@@ -519,7 +519,7 @@ T = {
                ("Βίντεο.", " Τα βίντεο παίζουν στο πρόγραμμα αναπαραγωγής του YouTube ή στην εφαρμογή YouTube. Κατά την "
                 "αναπαραγωγή ισχύει η <a href=\"https://policies.google.com/privacy\">πολιτική απορρήτου της "
                 "Google</a>."),
-               ("Μέτρηση επισκεψιμότητας.", " Ο ιστότοπος (<code>ralenti.app</code> και η web εφαρμογή <code>/tv</code>) "
+               ("Μέτρηση επισκεψιμότητας.", " Ο ιστότοπος (<code>ralenti.app</code> και οι web εφαρμογές <code>/web</code> και <code>/tv</code>) "
                 "μετρά τις επισκέψεις με το Cloudflare Web Analytics: ένα μικρό script, που προσθέτει η Cloudflare, "
                 "χωρίς cookies, που δεν ακολουθεί κανέναν από ιστότοπο σε ιστότοπο και δεν κρατά τη διεύθυνση IP. Η "
                 "εφαρμογή Android δεν το έχει."),
@@ -544,7 +544,7 @@ T = {
                  "λέει αντί να το παρακάμψει.",
         where_t="Πού το χρησιμοποιείς",
         where=["Σε Android TV, Google TV και Fire TV.", "Σε κινητό Android.",
-               "Στον browser μιας τηλεόρασης Samsung ή LG, ενός iPhone ή ενός υπολογιστή: {tv}.", "Σε {n} γλώσσες."],
+               "Στον browser μιας τηλεόρασης Samsung ή LG: {tv} · ενός iPhone, iPad ή υπολογιστή: {web}.", "Σε {n} γλώσσες."],
         who_t="Ποιος το φτιάχνει",
         who="Το Ralenti το φτιάχνει ο Antoine, λάτρης του αθλητισμού, για όσους δεν έχουν χρόνο να δουν ολόκληρο αγώνα "
             "και θέλουν να βρίσκουν γρήγορα τις περιλήψεις των αγαπημένων τους διοργανώσεων και ομάδων.",
@@ -572,7 +572,7 @@ T = {
                 "اتصالك. لا يقرأ عنوانك الدقيق ولا يحفظ هذا البلد في أي مكان سوى جهازك."),
                ("الفيديوهات.", " تعمل الفيديوهات في مشغّل YouTube، أو في تطبيق YouTube. أثناء تشغيلها، تنطبق "
                 "<a href=\"https://policies.google.com/privacy\">سياسة خصوصية Google</a>."),
-               ("إحصاءات الموقع.", " يحصي الموقع (<code>ralenti.app</code> وتطبيق الويب <code>/tv</code>) "
+               ("إحصاءات الموقع.", " يحصي الموقع (<code>ralenti.app</code> وتطبيقا الويب <code>/web</code> و<code>/tv</code>) "
                 "الزيارات باستخدام Cloudflare Web Analytics: سكربت صغير تضيفه Cloudflare، بلا ملفات تعريف ارتباط، "
                 "لا يتتبّع أحدًا من موقع إلى آخر ولا يحتفظ بعناوين IP. تطبيق Android لا يحتوي على شيء من ذلك."),
                ("السجلات التقنية.", " تحتفظ جهات الاستضافة لدينا (GitHub، Cloudflare)، مثل أي خادم، بسجلات وصول "
@@ -594,7 +594,7 @@ T = {
                  "أبدًا، ولا روابط مقرصنة أبدًا. عندما يكون ملخص ما مخصصًا لبلد آخر، يقول Ralenti ذلك بدل التحايل عليه.",
         where_t="أين تستخدمه",
         where=["على Android TV وGoogle TV وFire TV.", "على هاتف Android.",
-               "في متصفح تلفزيون Samsung أو LG أو iPhone أو حاسوب: {tv}.", "بـ{n} لغة."],
+               "في متصفح تلفزيون Samsung أو LG: {tv} · وفي متصفح iPhone أو iPad أو الحاسوب: {web}.", "بـ{n} لغة."],
         who_t="من يصنعه",
         who="يصنع Ralenti أنطوان، وهو محبّ للرياضة، لمن لا يملكون وقتًا لمشاهدة مباراة كاملة ويريدون العثور "
             "بسرعة على ملخصات مسابقاتهم وفرقهم المفضلة.",
@@ -623,7 +623,7 @@ T = {
                 "詳しい住所は読み取らず、その国もあなたの端末にしか保存しません。"),
                ("動画。", "動画はYouTubeのプレーヤーまたはYouTubeアプリで再生されます。再生中は"
                 "<a href=\"https://policies.google.com/privacy\">Googleのプライバシーポリシー</a>が適用されます。"),
-               ("サイトのアクセス解析。", "サイト（<code>ralenti.app</code>とウェブアプリ<code>/tv</code>）は、Cloudflare "
+               ("サイトのアクセス解析。", "サイト（<code>ralenti.app</code>とウェブアプリ<code>/web</code>・<code>/tv</code>）は、Cloudflare "
                 "Web Analyticsで訪問数を数えています。Cloudflareが追加する小さなスクリプトで、Cookieを使わず、"
                 "サイトをまたいで人を追跡せず、IPアドレスも保存しません。Androidアプリにはありません。"),
                ("技術的なログ。", "ホスティング事業者（GitHub、Cloudflare）は、どのサーバーとも同じく、"
@@ -643,7 +643,7 @@ T = {
                  "ハイライトがほかの国向けのときは、回避せずにそう伝えます。",
         where_t="使える場所",
         where=["Android TV、Google TV、Fire TV。", "Androidスマートフォン。",
-               "SamsungやLGのテレビ、iPhone、パソコンのブラウザ：{tv}。", "{n}言語に対応。"],
+               "SamsungやLGのテレビのブラウザ：{tv}・iPhone、iPad、パソコンのブラウザ：{web}。", "{n}言語に対応。"],
         who_t="作っている人",
         who="Ralentiを作っているのは、スポーツが大好きなAntoineです。試合を最初から最後まで見る時間はないけれど、"
             "好きな大会やチームのハイライトをすぐに見つけたい人のために作っています。",
@@ -672,7 +672,7 @@ T = {
                 "ไม่อ่านที่อยู่ที่แน่นอน และเก็บประเทศนั้นไว้บนอุปกรณ์ของคุณเท่านั้น"),
                ("วิดีโอ", " วิดีโอเล่นด้วยเครื่องเล่นของ YouTube หรือในแอป YouTube ระหว่างเล่นจะใช้"
                 "<a href=\"https://policies.google.com/privacy\">นโยบายความเป็นส่วนตัวของ Google</a>"),
-               ("การวัดผู้เข้าชมเว็บไซต์", " เว็บไซต์ (<code>ralenti.app</code> และเว็บแอป <code>/tv</code>) นับการเข้าชมด้วย "
+               ("การวัดผู้เข้าชมเว็บไซต์", " เว็บไซต์ (<code>ralenti.app</code> และเว็บแอป <code>/web</code> กับ <code>/tv</code>) นับการเข้าชมด้วย "
                 "Cloudflare Web Analytics: สคริปต์เล็ก ๆ ที่ Cloudflare เพิ่ม ไม่มีคุกกี้ ไม่ติดตามใครข้ามเว็บไซต์ "
                 "และไม่เก็บที่อยู่ IP แอป Android ไม่มีสคริปต์นี้"),
                ("บันทึกทางเทคนิค", " ผู้ให้บริการโฮสต์ของเรา (GitHub, Cloudflare) เก็บบันทึกการเข้าถึงทางเทคนิค "
@@ -692,7 +692,7 @@ T = {
                  "ถ้าไฮไลต์สงวนไว้ให้ประเทศอื่น Ralenti จะบอก แทนที่จะหลบเลี่ยง",
         where_t="ใช้ได้ที่ไหน",
         where=["บน Android TV, Google TV และ Fire TV", "บนมือถือ Android",
-               "ในเบราว์เซอร์ของทีวี Samsung หรือ LG, iPhone หรือคอมพิวเตอร์: {tv}", "รองรับ {n} ภาษา"],
+               "ในเบราว์เซอร์ของทีวี Samsung หรือ LG: {tv} · ของ iPhone, iPad หรือคอมพิวเตอร์: {web}", "รองรับ {n} ภาษา"],
         who_t="ใครเป็นคนทำ",
         who="Ralenti ทำโดย Antoine คนที่หลงใหลกีฬา สำหรับคนที่ไม่มีเวลาดูแมตช์เต็ม ๆ "
             "และอยากหาไฮไลต์ของรายการแข่งขันและทีมที่ชอบได้อย่างรวดเร็ว",
@@ -722,7 +722,7 @@ T = {
                 "cho kết nối của bạn. Ứng dụng không đọc địa chỉ chính xác và chỉ lưu quốc gia đó trên thiết bị của bạn."),
                ("Video.", " Video được phát bằng trình phát của YouTube hoặc trong ứng dụng YouTube. Khi phát, "
                 "<a href=\"https://policies.google.com/privacy\">chính sách quyền riêng tư của Google</a> được áp dụng."),
-               ("Đo lượng truy cập trang web.", " Trang web (<code>ralenti.app</code> và ứng dụng web <code>/tv</code>) "
+               ("Đo lượng truy cập trang web.", " Trang web (<code>ralenti.app</code> và các ứng dụng web <code>/web</code> và <code>/tv</code>) "
                 "đếm lượt truy cập bằng Cloudflare Web Analytics: một đoạn script nhỏ do Cloudflare thêm vào, không dùng "
                 "cookie, không theo dõi ai từ trang này sang trang khác và không lưu địa chỉ IP. Ứng dụng Android không có."),
                ("Nhật ký kỹ thuật.", " Các nhà cung cấp lưu trữ (GitHub, Cloudflare) giữ nhật ký truy cập kỹ thuật "
@@ -745,7 +745,7 @@ T = {
                  "vì tìm cách vượt qua.",
         where_t="Dùng ở đâu",
         where=["Trên Android TV, Google TV và Fire TV.", "Trên điện thoại Android.",
-               "Trong trình duyệt của TV Samsung hoặc LG, iPhone hoặc máy tính: {tv}.", "Bằng {n} ngôn ngữ."],
+               "Trong trình duyệt của TV Samsung hoặc LG: {tv} · của iPhone, iPad hoặc máy tính: {web}.", "Bằng {n} ngôn ngữ."],
         who_t="Ai làm ra",
         who="Ralenti do Antoine làm, một người mê thể thao, dành cho những ai không có thời gian xem trọn một trận và "
             "muốn tìm nhanh video tóm tắt của các giải đấu và đội bóng yêu thích.",

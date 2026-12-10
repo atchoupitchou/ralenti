@@ -257,10 +257,15 @@
   .tbl.offers tbody th { white-space: normal; }
   /* On a phone, the most open country goes under the competition's name. */
   .alt { display: none; }
+  @media (min-width: 40.01rem) { .tbl.rights table { table-layout: fixed; } }
+  .tbl.rights td:nth-child(4) { white-space: normal; }
   @media (max-width: 40rem) {
-    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3) { display: none; }
+    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3), .tbl.leagues th:nth-child(4), .tbl.leagues td:nth-child(4) { display: none; }
     .alt { display: block; color: var(--muted); font-size: .85rem; margin-top: .15rem; }
     .tbl.leagues tbody th { white-space: normal; color: #fff; }
+    /* The country list: the most blocked competition goes under the country. */
+    .tbl.countries th:nth-child(3), .tbl.countries td:nth-child(3) { display: none; }
+    .tbl.countries tbody th { white-space: normal; }
   }
   .chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
   .chips li { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: .2rem .7rem; color: #fff; margin: 0; font-size: .92rem; }
@@ -275,11 +280,11 @@
 <main class="wrap doc">
 <h1>Über Ralenti</h1>
 <h2>Was ist Ralenti?</h2>
-<p>Eine kostenlose App ohne Werbung und ohne Konto, die die <b>offiziellen Highlights</b> aus Fußball, Basketball und Rugby von YouTube sammelt. Sie ordnet sie nach Spiel und Spieltag und startet die Version, die zu dir passt: in deiner Sprache, in der Länge, die du magst, in deinem Land abspielbar.</p>
+<p>Eine kostenlose App ohne Werbung und ohne Konto, die die <b>offiziellen Highlights</b> aus Fußball, Basketball und Rugby von YouTube sammelt. Sie ordnet sie nach Spiel und Spieltag und startet die Version, die zu dir passt: in deiner Sprache, in deinem Land abspielbar.</p>
 <h2>Nur offizielle Quellen</h2>
 <p>Ralenti zeigt nur Videos, die Ligen, Vereine und Sender mit den Rechten veröffentlicht haben. Nie eine Kopie, nie ein Piratenlink. Ist ein Highlight einem anderen Land vorbehalten, sagt Ralenti das, statt es zu umgehen.</p>
 <h2>Wo du es nutzt</h2>
-<ul><li>Auf Android TV, Google TV und Fire TV.</li><li>Auf einem Android-Handy.</li><li>Im Browser eines Samsung- oder LG-Fernsehers, eines iPhones oder eines Computers: <a href="../../tv/">ralenti.app/tv</a>.</li><li>In 9 Sprachen.</li></ul>
+<ul><li>Auf Android TV, Google TV und Fire TV.</li><li>Auf einem Android-Handy.</li><li>Im Browser eines Samsung- oder LG-Fernsehers: <a href="../../tv/">ralenti.app/tv</a> · eines iPhones, iPads oder Computers: <a href="../../web/">ralenti.app/web</a>.</li><li>In 13 Sprachen.</li></ul>
 <h2>Wer es macht</h2>
 <p>Ralenti wird von Antoine gemacht, einem Sportbegeisterten, für alle, die keine Zeit für ein ganzes Spiel haben und schnell die Highlights ihrer Lieblingswettbewerbe und -teams finden wollen.</p>
 <h2>Wie Ralenti sich tragen kann</h2>

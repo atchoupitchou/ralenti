@@ -2347,9 +2347,9 @@ def leagues_by_sport() -> dict[str, list[str]]:
 
 
 def app_languages() -> int:
-    """How many languages the app speaks: the Android app's strings.xml (the web app takes its texts)."""
-    res = Path(__file__).resolve().parents[2] / "tv" / "app" / "src" / "main" / "res"
-    return sum(1 for d in res.glob("values*") if (d / "strings.xml").exists())
+    """How many languages Ralenti speaks in public: the site's (a language joins the site with its public version,
+    while Android's strings for it are on main from its test versions on)."""
+    return len(LANGS)
 
 
 def structured_data(lang: str, strings: dict) -> str:

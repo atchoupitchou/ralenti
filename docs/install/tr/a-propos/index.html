@@ -257,10 +257,15 @@
   .tbl.offers tbody th { white-space: normal; }
   /* On a phone, the most open country goes under the competition's name. */
   .alt { display: none; }
+  @media (min-width: 40.01rem) { .tbl.rights table { table-layout: fixed; } }
+  .tbl.rights td:nth-child(4) { white-space: normal; }
   @media (max-width: 40rem) {
-    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3) { display: none; }
+    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3), .tbl.leagues th:nth-child(4), .tbl.leagues td:nth-child(4) { display: none; }
     .alt { display: block; color: var(--muted); font-size: .85rem; margin-top: .15rem; }
     .tbl.leagues tbody th { white-space: normal; color: #fff; }
+    /* The country list: the most blocked competition goes under the country. */
+    .tbl.countries th:nth-child(3), .tbl.countries td:nth-child(3) { display: none; }
+    .tbl.countries tbody th { white-space: normal; }
   }
   .chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
   .chips li { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: .2rem .7rem; color: #fff; margin: 0; font-size: .92rem; }
@@ -275,11 +280,11 @@
 <main class="wrap doc">
 <h1>Ralenti hakkında</h1>
 <h2>Ralenti nedir?</h2>
-<p>YouTube’da yayınlanan futbol, basketbol ve ragbi <b>resmî özetlerini</b> bir araya getiren ücretsiz, reklamsız ve hesapsız bir uygulama. Onları maça ve haftaya göre sıralar ve sana uyan sürümü açar: senin dilinde, sevdiğin uzunlukta, ülkende izlenebilir.</p>
+<p>YouTube’da yayınlanan futbol, basketbol ve ragbi <b>resmî özetlerini</b> bir araya getiren ücretsiz, reklamsız ve hesapsız bir uygulama. Onları maça ve haftaya göre sıralar ve sana uyan sürümü açar: senin dilinde, ülkende izlenebilir.</p>
 <h2>Yalnızca resmî kaynaklar</h2>
 <p>Ralenti yalnızca hakları olan liglerin, kulüplerin ve kanalların yayınladığı videoları gösterir. Asla kopya yok, asla korsan bağlantı yok. Bir özet başka bir ülkeye ayrılmışsa, Ralenti bunu aşmak yerine söyler.</p>
 <h2>Nerede kullanılır</h2>
-<ul><li>Android TV, Google TV ve Fire TV’de.</li><li>Bir Android telefonda.</li><li>Samsung ya da LG televizyonun, iPhone’un ya da bilgisayarın tarayıcısında: <a href="../../tv/">ralenti.app/tv</a>.</li><li>9 dilde.</li></ul>
+<ul><li>Android TV, Google TV ve Fire TV’de.</li><li>Bir Android telefonda.</li><li>Samsung ya da LG televizyonun tarayıcısında: <a href="../../tv/">ralenti.app/tv</a> · iPhone, iPad ya da bilgisayarın tarayıcısında: <a href="../../web/">ralenti.app/web</a>.</li><li>13 dilde.</li></ul>
 <h2>Kim yapıyor</h2>
 <p>Ralenti’yi, bir maçın tamamını izlemeye vakti olmayan ve en sevdiği turnuvaların ve takımların özetlerini hızla bulmak isteyenler için, sporu çok seven Antoine yapıyor.</p>
 <h2>Ralenti nasıl ayakta kalabilir</h2>
