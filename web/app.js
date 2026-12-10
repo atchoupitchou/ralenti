@@ -1,7 +1,8 @@
 /*
- * Ralenti on the web (ralenti.app/tv): the feed by day, a game page with the player and its
- * versions, the first-run questions and the settings. Mirrors the Android app (tv/), with the
- * same ranking. Plain ES2017 without modules, so TV browsers from Tizen 4 / webOS 4 run it.
+ * Ralenti on the web, two apps from this file (web/build.py): ralenti.app/web for phones and computers
+ * (the feed by day, a game page with the player and its versions, the first-run questions, the
+ * settings) and ralenti.app/tv for TVs, screen for screen as Android TV. Mirrors the Android app (tv/),
+ * with the same ranking. Plain ES2017 without modules, so TV browsers from Tizen 4 / webOS 4 run it.
  */
 (function () {
   "use strict";
@@ -9,8 +10,9 @@
   // ---------- Platform ----------
 
   var UA = navigator.userAgent;
-  var TV = /Tizen|Web0S|webOS|SMART-TV|SmartTV|NetCast|BRAVIA|HbbTV|CrKey|AFT/i.test(UA) ||
-    /[?&]tv=1/.test(location.search);
+  // Which of the two apps this is (web/build.py writes it in index.html); without it, the device decides.
+  var TV = window.RALENTI_APP ? window.RALENTI_APP === "tv"
+    : /Tizen|Web0S|webOS|SMART-TV|SmartTV|NetCast|BRAVIA|HbbTV|CrKey|AFT/i.test(UA) || /[?&]tv=1/.test(location.search);
   if (TV) document.documentElement.classList.add("tv");
   // A mouse or a trackpad (a computer): "click", not "touch".
   var MOUSE = !TV && !!(window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches);
@@ -452,9 +454,10 @@
       : d.toLocaleDateString(UI, { day: "numeric", month: "long" });
     return t("round_week_of", dm);
   }
-  /** A game's address to send, without the # robots never read: ralenti.app/tv/m/<id>. */
+  /** A game's address to send, the same for both apps: ralenti.app/m/<id> (m-test/ from a test
+   *  build). The server sends a TV to /tv/ and anything else to /web/, and gives the link its preview. */
   function shareUrl(m) {
-    return location.origin + location.pathname.replace(/[^\/]*$/, "") + "m/" + encodeURIComponent(m.id);
+    return location.origin + (/-test\//.test(location.pathname) ? "/m-test/" : "/m/") + encodeURIComponent(m.id);
   }
   /** A phone's share sheet; with a mouse, the link is copied. */
   function canShare() { return !!navigator.share && !MOUSE; }

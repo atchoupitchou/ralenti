@@ -1,0 +1,17 @@
+{
+ "name": "Ralenti",
+ "short_name": "Ralenti",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0A1610",
+ "theme_color": "#0A1610",
+ "icons": [
+  {
+   "src": "ralenti-icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
