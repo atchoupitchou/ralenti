@@ -1142,7 +1142,7 @@ TH.update({
 VI = dict(EN)
 VI.update({
     "html_lang": "vi", "og_locale": "vi_VN", "home": "/vi/", "vpn": "/vi/vpn/",
-    "keep_case": True, "cities": EN["cities"],
+    "keep_case": False, "cities": EN["cities"],  # « (NBC Sports; xem được ở: Mỹ …) »
     "days": ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ Nhật"],
     "days_short": ["T2", "T3", "T4", "T5", "T6", "T7", "CN"],
     "months": [f"tháng {i}" for i in range(1, 13)], "months_short": [f"thg {i}" for i in range(1, 13)],
