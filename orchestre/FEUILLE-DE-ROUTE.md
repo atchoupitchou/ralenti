@@ -16,7 +16,6 @@ Dernière mise à jour : 11 décembre 2026, par l'orchestrateur (t1z).
 ## En attente de l'utilisateur
 | Sujet | Ce qu'il faut | Depuis | Détail |
 |---|---|---|---|
-| IndexNow (prévenir Bing de chaque nouvelle page de match, dans le workflow du flux) | confirmer l'accord à l'orchestrateur ou à android : périmètre l'a noté, android attend un oui direct | 11 déc. | `perimetre/propositions/2026-12-10-visibilite-ia.md` |
 | Être recommandé par les assistants : mentions ailleurs | les publier (AlternativeTo, Product Hunt, AFTVnews ; textes par périmètre) quand tu le voudras | 10 déc. | `perimetre/propositions/2026-12-10-visibilite-ia.md` |
 | Étude juridique (forme de l'entreprise, domiciliation) | la faire maintenant, ou après la réponse de Proton | 10 déc. | — |
 | Store Samsung | forme de l'entreprise, compte Seller Office, sauvegarde du certificat d'auteur, écran VPN dans la version store | 9 déc. | `perimetre/propositions/2026-12-09-store-samsung.md` |
@@ -27,6 +26,7 @@ Dernière mise à jour : 11 décembre 2026, par l'orchestrateur (t1z).
 ## En cours
 | Sujet | Qui | État |
 |---|---|---|
+| IndexNow dans le workflow du flux (accord de l'utilisateur le 11 déc.) | android | accord transmis le 11 déc. |
 | Pages des 9 matchs de Ligue des champions du 9 déc. (stade et buteurs UEFA prêts) ; classement dans les fiches | android | attendent football-data (statut TIMED côté GitHub, quota) ; viennent au prochain passage |
 | Déclencheur du flux : passages de 02:30 et 02:45 UTC sautés le 11 déc., flux lancé à la main | android | sous surveillance |
 | Nouvelle appli /tv/ copiée d'Android TV, pour la 0.16 : réglages, versions et lecture TV, écran Meilleures chaînes (l'accueil est fait) | web, puis ux et android | repris le 11 déc. ; /web/ est déjà en ligne |
