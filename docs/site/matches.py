@@ -629,7 +629,7 @@ def facts(m: dict, league: str, nxt: dict) -> str:
         if g.get("page"):
             what = f'<a href="{P()}/match/{g["league"]}/{g["slug"]}/">{what}</a>'
         nx.append(f'{what}, {WEEKDAYS_SHORT[d.weekday()]} {d.day} {SHORT_MONTHS[d.month - 1]}' if fr else
-                  f'{what}, {T("wd_day_mon", wd=day_short(d), d=d.day, mon=short_month(d))}')
+                  f'{what}{TEXTS[L].get("comma", ", ")}{T("wd_day_mon", wd=day_short(d), d=d.day, mon=short_month(d))}')
     if nx:
         rows.append(("Prochain match" if fr else T("next"), "<br>".join(nx)))
     b = broadcaster(league, when(m["date"])) if fr else None  # the French broadcaster: French pages only
@@ -1604,7 +1604,7 @@ def index_page(leagues: list[dict]) -> str:
                "recensées · mis à jour toutes les 15 min</p>")
     else:
         syn = (f'<p class="syn2"><b>{plural("n_competitions", len(leagues))}</b> · <b>{plural("n_games", n_games)}</b> · '
-               f'<b>{plural("n_versions", n_versions)}</b> {T("listed")}</p>')
+               f'<b>{plural("n_versions", n_versions)}</b>{"" if L == "fr" else TEXTS[L].get("gap", " ")}{T("listed")}</p>')
 
     # Every club, for the finder: name, key, competition, competition's name.
     clubs = sorted({(t["name"], t["key"], x["league"], league_names(x["league"])[0])

@@ -913,6 +913,7 @@ JA = dict(EN)
 JA.update({
     "html_lang": "ja", "og_locale": "ja_JP", "home": "/ja/", "vpn": "/ja/vpn/", "css": CSS_JA,
     "keep_case": True, "sep": "、", "cities": EN["cities"],
+    "gap": "", "comma": " ",  # « 3953バージョンを掲載 », « Hull City – Tottenham 12月14日（月） »
     "days": ["月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日", "日曜日"],
     "days_short": ["月", "火", "水", "木", "金", "土", "日"],
     "months": [f"{i}月" for i in range(1, 13)], "months_short": [f"{i}月" for i in range(1, 13)],
