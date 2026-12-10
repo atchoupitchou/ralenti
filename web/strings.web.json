@@ -54,7 +54,7 @@
     "web_ok_for_sound": "🔇 OK for sound",
     "web_country_from": "You are watching from",
     "web_none_in": "No version is visible {1}.",
-    "home_rest_web": "Your competitions are resting · find them all in the top line"
+    "home_rest_web": "Your competitions are resting this week · find them all in the top line"
   },
   "fr": {
     "web_country": "Pays",
@@ -111,7 +111,7 @@
     "web_ok_for_sound": "🔇 OK pour le son",
     "web_country_from": "Tu regardes depuis",
     "web_none_in": "Aucune version n'est visible {1}.",
-    "home_rest_web": "Tes compétitions sont au repos · retrouve-les toutes dans la ligne du haut"
+    "home_rest_web": "Tes compétitions sont au repos cette semaine · retrouve-les toutes dans la ligne du haut"
   },
   "de": {
     "web_country": "Land",
@@ -168,7 +168,7 @@
     "web_ok_for_sound": "🔇 OK für Ton",
     "web_country_from": "Du erscheinst in",
     "web_none_in": "Keine Version läuft {1}.",
-    "home_rest_web": "Deine Wettbewerbe ruhen · du findest sie alle in der oberen Zeile"
+    "home_rest_web": "Deine Wettbewerbe pausieren diese Woche · du findest sie alle in der oberen Zeile"
   },
   "es": {
     "web_country": "País",
@@ -225,7 +225,7 @@
     "web_ok_for_sound": "🔇 OK para el sonido",
     "web_country_from": "Estás viendo desde",
     "web_none_in": "Ninguna versión se ve {1}.",
-    "home_rest_web": "Tus competiciones están en pausa · las encuentras todas en la línea de arriba"
+    "home_rest_web": "Tus competiciones descansan esta semana · las tienes todas en la línea de arriba"
   },
   "it": {
     "web_country": "Paese",
@@ -282,7 +282,7 @@
     "web_ok_for_sound": "🔇 OK per l'audio",
     "web_country_from": "Stai guardando da",
     "web_none_in": "Nessuna versione è visibile {1}.",
-    "home_rest_web": "Le tue competizioni sono ferme · le trovi tutte nella riga in alto"
+    "home_rest_web": "Le tue competizioni sono in pausa questa settimana · le trovi tutte nella riga in alto"
   },
   "pt": {
     "web_country": "País",
@@ -339,7 +339,7 @@
     "web_ok_for_sound": "🔇 OK para o som",
     "web_country_from": "Estás a ver a partir de",
     "web_none_in": "Nenhuma versão é visível {1}.",
-    "home_rest_web": "As tuas competições estão em pausa · encontra-as todas na linha de cima"
+    "home_rest_web": "As tuas competições estão em pausa esta semana · encontras todas na linha de cima"
   },
   "th": {
     "web_country": "ประเทศ",
@@ -396,7 +396,7 @@
     "web_ok_for_sound": "🔇 กด OK เพื่อเปิดเสียง",
     "web_country_from": "คุณกำลังดูจาก",
     "web_none_in": "ไม่มีเวอร์ชันที่ดูได้{1}",
-    "home_rest_web": "รายการของคุณพักอยู่ · ดูทั้งหมดได้ที่แถวด้านบน"
+    "home_rest_web": "รายการของคุณพักสัปดาห์นี้ · ดูทั้งหมดได้ที่แถวด้านบน"
   },
   "vi": {
     "web_country": "Quốc gia",
@@ -453,7 +453,7 @@
     "web_ok_for_sound": "🔇 OK để bật tiếng",
     "web_country_from": "Bạn đang xem từ",
     "web_none_in": "Không có phiên bản nào xem được {1}.",
-    "home_rest_web": "Các giải của bạn đang nghỉ · xem tất cả ở dòng trên cùng"
+    "home_rest_web": "Các giải của bạn nghỉ tuần này · xem tất cả ở dòng trên cùng"
   },
   "pt-BR": {
     "web_country": "País",
@@ -510,7 +510,7 @@
     "web_ok_for_sound": "🔇 OK para o som",
     "web_country_from": "Você aparece em",
     "web_none_in": "Nenhuma versão está disponível {1}.",
-    "home_rest_web": "Suas competições estão em pausa · encontre todas na linha de cima"
+    "home_rest_web": "Suas competições estão em pausa esta semana · você encontra todas na linha de cima"
   },
   "nl": {
     "web_country": "Land",
@@ -567,7 +567,7 @@
     "web_ok_for_sound": "🔇 OK voor geluid",
     "web_country_from": "Je kijkt vanuit",
     "web_none_in": "Geen enkele versie is zichtbaar {1}.",
-    "home_rest_web": "Je competities rusten · je vindt ze allemaal in de bovenste regel"
+    "home_rest_web": "Je competities rusten deze week · je vindt ze allemaal in de bovenste regel"
   },
   "tr": {
     "web_country": "Ülke",
@@ -624,7 +624,7 @@
     "web_ok_for_sound": "🔇 Ses için OK",
     "web_country_from": "Şuradan izliyorsun",
     "web_none_in": "{1} hiçbir sürüm izlenemiyor.",
-    "home_rest_web": "Turnuvaların ara verdi · hepsini üst satırda bulabilirsin"
+    "home_rest_web": "Turnuvaların bu hafta ara verdi · hepsini üst satırda bulabilirsin"
   },
   "el": {
     "web_country": "Χώρα",
@@ -681,7 +681,7 @@
     "web_ok_for_sound": "🔇 OK για ήχο",
     "web_country_from": "Βλέπεις από",
     "web_none_in": "Καμία έκδοση δεν είναι διαθέσιμη {1}.",
-    "home_rest_web": "Οι διοργανώσεις σου έχουν διακοπή · τις βρίσκεις όλες στην πάνω γραμμή"
+    "home_rest_web": "Οι διοργανώσεις σου έχουν διακοπή αυτή την εβδομάδα · τις βρίσκεις όλες στην πάνω γραμμή"
   },
   "ja": {
     "web_country": "国",
@@ -738,6 +738,6 @@
     "web_ok_for_sound": "🔇 OKで音声オン",
     "web_country_from": "視聴地域",
     "web_none_in": "{1}視聴できる動画はありません。",
-    "home_rest_web": "フォロー中の大会は今週試合なし · 上の列ですべて見られます"
+    "home_rest_web": "フォロー中の大会は今週試合なし · 上の列からすべて見られます"
   }
 }
