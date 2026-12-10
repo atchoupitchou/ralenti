@@ -23,7 +23,7 @@ T = {
         privacy_desc="Ralenti ne te demande rien, ne te connaît pas, et ne garde rien sur toi.",
         brief="En bref : Ralenti ne te demande rien, ne te connaît pas, et ne garde rien sur toi.",
         items=[("Pas de compte, pas de publicité, aucun traceur publicitaire.", ""),
-               ("Tes réglages restent sur ton appareil", " : langues, ligues, durée préférée, Local ou International. "
+               ("Tes réglages restent sur ton appareil", " : langue de l’appli, langue des résumés, ligues, Mon pays ou Partout. "
                 "Ils sont gardés dans la mémoire de l’appli (Android) ou du navigateur (<code>localStorage</code>). Ils "
                 "ne sont envoyés nulle part, et « Réinitialiser » les efface."),
                ("Pays de ta connexion.", " Pour savoir quelles vidéos s’ouvrent chez toi, Ralenti lit le pays où "
@@ -48,7 +48,7 @@ T = {
         what_t="Ralenti, c’est quoi ?",
         what="Une appli gratuite, sans publicité et sans compte, qui rassemble les <b>résumés officiels</b> de football, "
              "de basket et de rugby publiés sur YouTube. Elle les range par match et par journée, et lance la version "
-             "qui te convient : dans ta langue, à la durée que tu préfères, visible dans ton pays.",
+             "qui te convient : dans ta langue, visible dans ton pays.",
         official_t="Uniquement des sources officielles",
         official="Ralenti ne montre que des vidéos publiées par les ligues, les clubs et les chaînes qui ont les droits. "
                  "Jamais de copie, jamais de lien pirate. Quand un résumé est réservé à un autre pays, Ralenti le dit "
@@ -78,7 +78,7 @@ T = {
         privacy_title="Privacy", privacy_desc="Ralenti asks you nothing, doesn’t know you, and keeps nothing about you.",
         brief="In short: Ralenti asks you nothing, doesn’t know you, and keeps nothing about you.",
         items=[("No account, no ads, no advertising trackers.", ""),
-               ("Your settings stay on your device", ": languages, leagues, preferred length, Local or International. "
+               ("Your settings stay on your device", ": app language, highlights language, leagues, My country or Everywhere. "
                 "They are kept in the app’s memory (Android) or the browser’s (<code>localStorage</code>). They are "
                 "sent nowhere, and “Reset” erases them."),
                ("Your connection’s country.", " To know which videos play where you are, Ralenti reads the country "
@@ -102,7 +102,7 @@ T = {
         what_t="What is Ralenti?",
         what="A free app, without ads or an account, that gathers the <b>official highlights</b> of football, "
              "basketball and rugby published on YouTube. It sorts them by game and by matchday, and plays the version "
-             "that suits you: in your language, at the length you prefer, watchable in your country.",
+             "that suits you: in your language, watchable in your country.",
         official_t="Only official sources",
         official="Ralenti only shows videos published by the leagues, the clubs and the channels that hold the rights. "
                  "Never a copy, never a pirate link. When a highlight is kept for another country, Ralenti says so "
@@ -132,8 +132,7 @@ T = {
         privacy_title="Datenschutz", privacy_desc="Ralenti fragt dich nichts, kennt dich nicht und speichert nichts über dich.",
         brief="Kurz gesagt: Ralenti fragt dich nichts, kennt dich nicht und speichert nichts über dich.",
         items=[("Kein Konto, keine Werbung, keine Werbetracker.", ""),
-               ("Deine Einstellungen bleiben auf deinem Gerät", ": Sprachen, Ligen, bevorzugte Länge, Lokal oder "
-                "International. Sie liegen im Speicher der App (Android) oder des Browsers (<code>localStorage</code>). "
+               ("Deine Einstellungen bleiben auf deinem Gerät", ": Sprache der App, Sprache der Zusammenfassungen, Ligen, Mein Land oder Überall. Sie liegen im Speicher der App (Android) oder des Browsers (<code>localStorage</code>). "
                 "Sie werden nirgendwohin gesendet, und „Zurücksetzen“ löscht sie."),
                ("Land deiner Verbindung.", " Um zu wissen, welche Videos bei dir laufen, liest Ralenti das Land, in dem "
                 "YouTube deine Verbindung verortet. Es liest nicht deine genaue Adresse und speichert dieses Land nur "
@@ -157,7 +156,7 @@ T = {
         what_t="Was ist Ralenti?",
         what="Eine kostenlose App ohne Werbung und ohne Konto, die die <b>offiziellen Highlights</b> aus Fußball, "
              "Basketball und Rugby von YouTube sammelt. Sie ordnet sie nach Spiel und Spieltag und startet die Version, "
-             "die zu dir passt: in deiner Sprache, in der Länge, die du magst, in deinem Land abspielbar.",
+             "die zu dir passt: in deiner Sprache, in deinem Land abspielbar.",
         official_t="Nur offizielle Quellen",
         official="Ralenti zeigt nur Videos, die Ligen, Vereine und Sender mit den Rechten veröffentlicht haben. Nie eine "
                  "Kopie, nie ein Piratenlink. Ist ein Highlight einem anderen Land vorbehalten, sagt Ralenti das, statt "
@@ -188,7 +187,7 @@ T = {
         privacy_title="Privacidad", privacy_desc="Ralenti no te pide nada, no te conoce y no guarda nada sobre ti.",
         brief="En resumen: Ralenti no te pide nada, no te conoce y no guarda nada sobre ti.",
         items=[("Sin cuenta, sin anuncios, sin rastreadores publicitarios.", ""),
-               ("Tus ajustes se quedan en tu dispositivo", ": idiomas, ligas, duración preferida, Local o Internacional. "
+               ("Tus ajustes se quedan en tu dispositivo", ": idioma de la app, idioma de los resúmenes, ligas, Mi país o Todo. "
                 "Se guardan en la memoria de la app (Android) o del navegador (<code>localStorage</code>). No se envían "
                 "a ningún sitio, y «Restablecer» los borra."),
                ("País de tu conexión.", " Para saber qué vídeos se ven en tu país, Ralenti lee el país donde YouTube "
@@ -214,7 +213,7 @@ T = {
         what_t="¿Qué es Ralenti?",
         what="Una app gratuita, sin anuncios y sin cuenta, que reúne los <b>resúmenes oficiales</b> de fútbol, "
              "baloncesto y rugby publicados en YouTube. Los ordena por partido y por jornada, y pone la versión que te "
-             "conviene: en tu idioma, con la duración que prefieras, visible en tu país.",
+             "conviene: en tu idioma, visible en tu país.",
         official_t="Solo fuentes oficiales",
         official="Ralenti solo muestra vídeos publicados por las ligas, los clubes y las cadenas que tienen los "
                  "derechos. Nunca una copia, nunca un enlace pirata. Cuando un resumen está reservado a otro país, "
@@ -244,8 +243,7 @@ T = {
         privacy_title="Privacy", privacy_desc="Ralenti non ti chiede niente, non ti conosce e non conserva niente su di te.",
         brief="In breve: Ralenti non ti chiede niente, non ti conosce e non conserva niente su di te.",
         items=[("Nessun account, nessuna pubblicità, nessun tracker pubblicitario.", ""),
-               ("Le tue impostazioni restano sul tuo dispositivo", ": lingue, leghe, durata preferita, Locale o "
-                "Internazionale. Sono salvate nella memoria dell’app (Android) o del browser (<code>localStorage</code>). "
+               ("Le tue impostazioni restano sul tuo dispositivo", ": lingua dell’app, lingua delle sintesi, leghe, Il mio paese o Ovunque. Sono salvate nella memoria dell’app (Android) o del browser (<code>localStorage</code>). "
                 "Non vengono inviate da nessuna parte, e «Ripristina» le cancella."),
                ("Paese della connessione.", " Per sapere quali video si vedono da te, Ralenti legge il paese in cui "
                 "YouTube colloca la tua connessione. Non legge il tuo indirizzo preciso e conserva quel paese solo sul "
@@ -269,7 +267,7 @@ T = {
         what_t="Cos’è Ralenti?",
         what="Un’app gratuita, senza pubblicità e senza account, che raccoglie gli <b>highlights ufficiali</b> di "
              "calcio, basket e rugby pubblicati su YouTube. Li ordina per partita e per giornata, e avvia la versione "
-             "giusta per te: nella tua lingua, della durata che preferisci, visibile nel tuo paese.",
+             "giusta per te: nella tua lingua, visibile nel tuo paese.",
         official_t="Solo fonti ufficiali",
         official="Ralenti mostra solo video pubblicati dalle leghe, dai club e dai canali che hanno i diritti. Mai copie, "
                  "mai link pirata. Quando un highlight è riservato a un altro paese, Ralenti lo dice invece di aggirarlo.",
@@ -299,8 +297,7 @@ T = {
         privacy_title="Privacidade", privacy_desc="O Ralenti não te pede nada, não te conhece e não guarda nada sobre ti.",
         brief="Em resumo: o Ralenti não te pede nada, não te conhece e não guarda nada sobre ti.",
         items=[("Sem conta, sem publicidade, sem rastreadores publicitários.", ""),
-               ("As tuas definições ficam no teu aparelho", ": línguas, ligas, duração preferida, Local ou "
-                "Internacional. Ficam guardadas na memória da app (Android) ou do navegador (<code>localStorage</code>). "
+               ("As tuas definições ficam no teu aparelho", ": língua da app, língua dos resumos, ligas, O meu país ou Tudo. Ficam guardadas na memória da app (Android) ou do navegador (<code>localStorage</code>). "
                 "Não são enviadas para lado nenhum, e «Repor» apaga-as."),
                ("País da tua ligação.", " Para saber que vídeos se veem no teu país, o Ralenti lê o país onde o YouTube "
                 "situa a tua ligação. Não lê a tua morada exata e só guarda esse país no teu aparelho."),
@@ -323,7 +320,7 @@ T = {
         what_t="O que é o Ralenti?",
         what="Uma app gratuita, sem publicidade e sem conta, que reúne os <b>resumos oficiais</b> de futebol, "
              "basquetebol e râguebi publicados no YouTube. Organiza-os por jogo e por jornada, e põe a versão que te "
-             "convém: na tua língua, com a duração que preferes, visível no teu país.",
+             "convém: na tua língua, visível no teu país.",
         official_t="Só fontes oficiais",
         official="O Ralenti só mostra vídeos publicados pelas ligas, pelos clubes e pelos canais que têm os direitos. "
                  "Nunca uma cópia, nunca uma ligação pirata. Quando um resumo está reservado a outro país, o Ralenti "
@@ -353,7 +350,7 @@ T = {
         privacy_title="Privacidade", privacy_desc="O Ralenti não pede nada, não conhece você e não guarda nada sobre você.",
         brief="Resumindo: o Ralenti não pede nada, não conhece você e não guarda nada sobre você.",
         items=[("Sem conta, sem anúncios, sem rastreadores de publicidade.", ""),
-               ("Seus ajustes ficam no seu aparelho", ": idiomas, ligas, duração preferida, Local ou Internacional. Eles "
+               ("Seus ajustes ficam no seu aparelho", ": idioma do app, idioma dos resumos, ligas, Meu país ou Tudo. Eles "
                 "ficam na memória do app (Android) ou do navegador (<code>localStorage</code>). Não são enviados para "
                 "lugar nenhum, e “Redefinir” apaga tudo."),
                ("País da sua conexão.", " Para saber quais vídeos passam no seu país, o Ralenti lê o país onde o YouTube "
@@ -376,7 +373,7 @@ T = {
         what_t="O que é o Ralenti?",
         what="Um app gratuito, sem anúncios e sem conta, que reúne os <b>resumos oficiais</b> de futebol, basquete e "
              "rúgbi publicados no YouTube. Ele organiza tudo por jogo e por rodada, e toca a versão certa para você: no "
-             "seu idioma, na duração que você prefere, disponível no seu país.",
+             "seu idioma, disponível no seu país.",
         official_t="Só fontes oficiais",
         official="O Ralenti só mostra vídeos publicados pelas ligas, pelos clubes e pelos canais que têm os direitos. "
                  "Nunca uma cópia, nunca um link pirata. Quando um resumo é reservado a outro país, o Ralenti avisa em "
@@ -406,7 +403,7 @@ T = {
         privacy_title="Privacy", privacy_desc="Ralenti vraagt je niets, kent je niet en bewaart niets over je.",
         brief="Kort gezegd: Ralenti vraagt je niets, kent je niet en bewaart niets over je.",
         items=[("Geen account, geen reclame, geen advertentietrackers.", ""),
-               ("Je instellingen blijven op je apparaat", ": talen, competities, voorkeursduur, Lokaal of Internationaal. "
+               ("Je instellingen blijven op je apparaat", ": taal van de app, taal van de samenvattingen, competities, Mijn land of Overal. "
                 "Ze staan in het geheugen van de app (Android) of de browser (<code>localStorage</code>). Ze worden "
                 "nergens heen gestuurd, en „Resetten” wist ze."),
                ("Land van je verbinding.", " Om te weten welke video’s bij jou spelen, leest Ralenti het land waar "
@@ -429,7 +426,7 @@ T = {
         what_t="Wat is Ralenti?",
         what="Een gratis app, zonder reclame en zonder account, die de <b>officiële samenvattingen</b> van voetbal, "
              "basketbal en rugby van YouTube verzamelt. Ze ordent ze per wedstrijd en per speelronde, en start de versie "
-             "die bij je past: in jouw taal, in de lengte die je wilt, te zien in jouw land.",
+             "die bij je past: in jouw taal, te zien in jouw land.",
         official_t="Alleen officiële bronnen",
         official="Ralenti toont alleen video’s van de competities, clubs en zenders die de rechten hebben. Nooit een "
                  "kopie, nooit een illegale link. Is een samenvatting voor een ander land bedoeld, dan zegt Ralenti dat "
@@ -459,7 +456,7 @@ T = {
         privacy_title="Gizlilik", privacy_desc="Ralenti senden hiçbir şey istemez, seni tanımaz ve hakkında hiçbir şey saklamaz.",
         brief="Kısacası: Ralenti senden hiçbir şey istemez, seni tanımaz ve hakkında hiçbir şey saklamaz.",
         items=[("Hesap yok, reklam yok, reklam izleyicisi yok.", ""),
-               ("Ayarların cihazında kalır", ": diller, ligler, tercih ettiğin süre, Yerel ya da Uluslararası. "
+               ("Ayarların cihazında kalır", ": uygulama dili, özetlerin dili, turnuvalar, Ülkem ya da Her yer. "
                 "Uygulamanın (Android) ya da tarayıcının (<code>localStorage</code>) belleğinde tutulur. Hiçbir yere "
                 "gönderilmez ve «Sıfırla» onları siler."),
                ("Bağlantının ülkesi.", " Hangi videoların sende açıldığını bilmek için Ralenti, YouTube’un bağlantını "
@@ -482,7 +479,7 @@ T = {
         what_t="Ralenti nedir?",
         what="YouTube’da yayınlanan futbol, basketbol ve ragbi <b>resmî özetlerini</b> bir araya getiren ücretsiz, "
              "reklamsız ve hesapsız bir uygulama. Onları maça ve haftaya göre sıralar ve sana uyan sürümü açar: senin "
-             "dilinde, sevdiğin uzunlukta, ülkende izlenebilir.",
+             "dilinde, ülkende izlenebilir.",
         official_t="Yalnızca resmî kaynaklar",
         official="Ralenti yalnızca hakları olan liglerin, kulüplerin ve kanalların yayınladığı videoları gösterir. Asla "
                  "kopya yok, asla korsan bağlantı yok. Bir özet başka bir ülkeye ayrılmışsa, Ralenti bunu aşmak yerine "
@@ -513,7 +510,7 @@ T = {
         privacy_title="Απόρρητο", privacy_desc="Το Ralenti δεν σου ζητά τίποτα, δεν σε ξέρει και δεν κρατά τίποτα για σένα.",
         brief="Με λίγα λόγια: το Ralenti δεν σου ζητά τίποτα, δεν σε ξέρει και δεν κρατά τίποτα για σένα.",
         items=[("Χωρίς λογαριασμό, χωρίς διαφημίσεις, χωρίς διαφημιστικούς ιχνηλάτες.", ""),
-               ("Οι ρυθμίσεις σου μένουν στη συσκευή σου", ": γλώσσες, λίγκες, προτιμώμενη διάρκεια, Τοπικά ή Διεθνώς. "
+               ("Οι ρυθμίσεις σου μένουν στη συσκευή σου", ": γλώσσα της εφαρμογής, γλώσσα των στιγμιότυπων, διοργανώσεις, Η χώρα μου ή Παντού. "
                 "Φυλάσσονται στη μνήμη της εφαρμογής (Android) ή του browser (<code>localStorage</code>). Δεν "
                 "στέλνονται πουθενά, και η «Επαναφορά» τις σβήνει."),
                ("Χώρα της σύνδεσής σου.", " Για να ξέρει ποια βίντεο παίζουν για σένα, το Ralenti διαβάζει τη χώρα όπου "
@@ -540,7 +537,7 @@ T = {
         what_t="Τι είναι το Ralenti;",
         what="Μια δωρεάν εφαρμογή, χωρίς διαφημίσεις και χωρίς λογαριασμό, που συγκεντρώνει τις <b>επίσημες "
              "περιλήψεις</b> ποδοσφαίρου, μπάσκετ και ράγκμπι από το YouTube. Τις οργανώνει ανά αγώνα και αγωνιστική, "
-             "και παίζει την εκδοχή που σου ταιριάζει: στη γλώσσα σου, στη διάρκεια που προτιμάς, διαθέσιμη στη χώρα σου.",
+             "και παίζει την έκδοση που σου ταιριάζει: στη γλώσσα σου, διαθέσιμη στη χώρα σου.",
         official_t="Μόνο επίσημες πηγές",
         official="Το Ralenti δείχνει μόνο βίντεο που ανεβάζουν οι λίγκες, οι σύλλογοι και τα κανάλια με τα δικαιώματα. "
                  "Ποτέ αντίγραφο, ποτέ πειρατικός σύνδεσμος. Όταν μια περίληψη προορίζεται για άλλη χώρα, το Ralenti το "
@@ -619,7 +616,7 @@ T = {
         privacy_title="プライバシー", privacy_desc="Ralentiはあなたに何も求めず、あなたを知らず、あなたについて何も保存しません。",
         brief="要するに：Ralentiはあなたに何も求めず、あなたを知らず、あなたについて何も保存しません。",
         items=[("アカウントなし、広告なし、広告トラッカーなし。", ""),
-               ("設定はあなたの端末に残ります", "：言語、リーグ、好みの長さ、ローカルかインターナショナルか。"
+               ("設定はあなたの端末に残ります", "：アプリの言語、動画の言語、リーグ、「自分の国」か「すべて」か。"
                 "アプリ（Android）またはブラウザ（<code>localStorage</code>）のメモリに保存されます。どこにも送信されず、"
                 "「リセット」で消えます。"),
                ("接続の国。", "どの動画が見られるかを知るため、RalentiはYouTubeがあなたの接続を置いている国を読み取ります。"
@@ -640,8 +637,7 @@ T = {
         about_desc="YouTubeで公開された公式ハイライトをまとめる、無料で広告なし、アカウント不要のアプリ。",
         what_t="Ralentiとは？",
         what="YouTubeで公開されたサッカー、バスケットボール、ラグビーの<b>公式ハイライト</b>をまとめる、無料で広告なし、"
-             "アカウント不要のアプリです。試合と節ごとに整理し、あなたに合ったものを再生します：あなたの言語で、"
-             "好みの長さで、あなたの国で見られるものを。",
+             "アカウント不要のアプリです。試合と節ごとに整理し、あなたに合ったものを再生します：あなたの言語で、あなたの国で見られるものを。",
         official_t="公式のものだけ",
         official="Ralentiは、権利を持つリーグ、クラブ、チャンネルが公開した動画だけを表示します。コピーや海賊版のリンクは一切ありません。"
                  "ハイライトがほかの国向けのときは、回避せずにそう伝えます。",
@@ -669,7 +665,7 @@ T = {
         privacy_title="ความเป็นส่วนตัว", privacy_desc="Ralenti ไม่ขออะไรจากคุณ ไม่รู้จักคุณ และไม่เก็บอะไรเกี่ยวกับคุณ",
         brief="สรุปสั้น ๆ: Ralenti ไม่ขออะไรจากคุณ ไม่รู้จักคุณ และไม่เก็บอะไรเกี่ยวกับคุณ",
         items=[("ไม่มีบัญชี ไม่มีโฆษณา ไม่มีตัวติดตามโฆษณา", ""),
-               ("การตั้งค่าของคุณอยู่บนอุปกรณ์ของคุณ", ": ภาษา ลีก ความยาวที่ชอบ ในประเทศหรือต่างประเทศ "
+               ("การตั้งค่าของคุณอยู่บนอุปกรณ์ของคุณ", ": ภาษาของแอป ภาษาของไฮไลต์ ลีก ประเทศของฉันหรือทุกที่ "
                 "เก็บไว้ในหน่วยความจำของแอป (Android) หรือเบราว์เซอร์ (<code>localStorage</code>) ไม่ถูกส่งไปที่ไหน "
                 "และ «รีเซ็ต» จะลบทั้งหมด"),
                ("ประเทศของการเชื่อมต่อ", " เพื่อรู้ว่าวิดีโอไหนดูได้ Ralenti อ่านประเทศที่ YouTube ระบุให้การเชื่อมต่อของคุณ "
@@ -690,7 +686,7 @@ T = {
         about_desc="แอปฟรี ไม่มีโฆษณา ไม่ต้องมีบัญชี ที่รวมไฮไลต์ทางการที่เผยแพร่บน YouTube",
         what_t="Ralenti คืออะไร",
         what="แอปฟรี ไม่มีโฆษณา ไม่ต้องมีบัญชี ที่รวม<b>ไฮไลต์ทางการ</b>ของฟุตบอล บาสเกตบอล และรักบี้ที่เผยแพร่บน YouTube "
-             "จัดเรียงตามแมตช์และนัด แล้วเปิดเวอร์ชันที่เหมาะกับคุณ: เป็นภาษาของคุณ ความยาวที่คุณชอบ และดูได้ในประเทศของคุณ",
+             "จัดเรียงตามแมตช์และนัด แล้วเปิดเวอร์ชันที่เหมาะกับคุณ: เป็นภาษาของคุณ และดูได้ในประเทศของคุณ",
         official_t="แหล่งทางการเท่านั้น",
         official="Ralenti แสดงเฉพาะวิดีโอที่ลีก สโมสร และช่องที่ถือลิขสิทธิ์เผยแพร่ ไม่มีคลิปก๊อปปี้ ไม่มีลิงก์เถื่อน "
                  "ถ้าไฮไลต์สงวนไว้ให้ประเทศอื่น Ralenti จะบอก แทนที่จะหลบเลี่ยง",
@@ -720,8 +716,7 @@ T = {
         privacy_title="Quyền riêng tư", privacy_desc="Ralenti không đòi hỏi gì, không biết bạn là ai và không lưu gì về bạn.",
         brief="Tóm lại: Ralenti không đòi hỏi gì, không biết bạn là ai và không lưu gì về bạn.",
         items=[("Không tài khoản, không quảng cáo, không trình theo dõi quảng cáo.", ""),
-               ("Cài đặt của bạn nằm trên thiết bị của bạn", ": ngôn ngữ, giải đấu, độ dài ưa thích, Trong nước hay "
-                "Quốc tế. Chúng được lưu trong bộ nhớ của ứng dụng (Android) hoặc trình duyệt (<code>localStorage</code>). "
+               ("Cài đặt của bạn nằm trên thiết bị của bạn", ": ngôn ngữ ứng dụng, ngôn ngữ video, giải đấu, Nước tôi hay Mọi nơi. Chúng được lưu trong bộ nhớ của ứng dụng (Android) hoặc trình duyệt (<code>localStorage</code>). "
                 "Không gửi đi đâu cả, và «Đặt lại» sẽ xóa chúng."),
                ("Quốc gia của kết nối.", " Để biết video nào xem được ở chỗ bạn, Ralenti đọc quốc gia mà YouTube gán "
                 "cho kết nối của bạn. Ứng dụng không đọc địa chỉ chính xác và chỉ lưu quốc gia đó trên thiết bị của bạn."),
@@ -743,7 +738,7 @@ T = {
         what_t="Ralenti là gì?",
         what="Một ứng dụng miễn phí, không quảng cáo, không cần tài khoản, tập hợp <b>video tóm tắt chính thức</b> bóng "
              "đá, bóng rổ và bóng bầu dục đăng trên YouTube. Ứng dụng sắp xếp theo trận và theo vòng đấu, và mở phiên "
-             "bản hợp với bạn: bằng ngôn ngữ của bạn, độ dài bạn thích, xem được ở quốc gia của bạn.",
+             "bản hợp với bạn: bằng ngôn ngữ của bạn, xem được ở quốc gia của bạn.",
         official_t="Chỉ nguồn chính thức",
         official="Ralenti chỉ hiện video do các giải đấu, câu lạc bộ và kênh có bản quyền đăng. Không bao giờ có bản "
                  "sao, không bao giờ có liên kết lậu. Khi một video tóm tắt chỉ dành cho nước khác, Ralenti nói rõ thay "

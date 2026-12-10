@@ -324,7 +324,7 @@
     <div class="cards">
       <div class="card"><h3>Tes ligues</h3><p>Choisis tes compétitions et leur ordre : sur la télé, une rangée sur l’accueil pour celles qui ont joué cette semaine ; sur le téléphone, un filtre par compétition.</p></div>
       <div class="card"><h3>Ton pays</h3><p>Ralenti voit d’où tu regardes. « Mon pays » montre ce qui passe chez toi, « Partout » ajoute le reste, avec un cadenas.</p></div>
-      <div class="card"><h3>Ta langue</h3><p>Chaque pays a ses commentateurs. Ralenti met ceux de ta langue en avant, et propose les autres versions si tu veux.</p></div>
+      <div class="card"><h3>Ta langue</h3><p>Ralenti parle celle de ta TV et met en premier les résumés dans cette langue. Les deux se changent dans les Réglages.</p></div>
     </div>
     <div class="pair">
       <figure><img class="shot" src="assets/versions.jpg" alt="Les versions d’un match, de la meilleure pour toi à la moins adaptée" loading="lazy" width="1440" height="810"><figcaption>Toutes les versions d’un match, la meilleure pour toi en premier.</figcaption></figure>
@@ -364,13 +364,13 @@
     <nav class="devices tabs" aria-label="Installer Ralenti"><a href="#i-atv" data-dev="atv">Android TV, Google TV</a><a href="#i-tv" data-dev="tv">TV Samsung ou LG</a><a href="#i-ios" data-dev="ios">iPhone, iPad</a><a href="#i-phone" data-dev="phone">Téléphone Android</a><a href="#i-desk" data-dev="desk">Ordinateur</a></nav>
     <div class="panel atv" id="i-atv">
       <h3>Sur Android TV ou Google TV</h3>
-      <ol class="steps"><li><span class="nf">Sur la TV, installe l’appli <b>Downloader</b> (par AFTVnews) depuis le Play Store (sur Fire TV : l’Amazon Appstore).</span><span class="fi">Sur la Fire TV, installe l’appli <b>Downloader</b> (par AFTVnews) depuis l’Amazon Appstore : cherche « Downloader ».</span></li><li>Ouvre Downloader, tape <code>ralenti.app</code> dans le champ d’adresse, puis <b>Go</b>.</li><li>Sur cette page, choisis <b>Télécharger l’appli</b>.</li><li><span class="nf">Android demande si Downloader peut installer des applis. C’est normal pour une appli hors du Play Store : accepte (Paramètres → Applis → Sécurité → Sources inconnues → Downloader).</span><span class="fi">Fire TV demande si Downloader peut installer des applis. C’est normal pour une appli hors de l’Appstore : accepte (Paramètres → Ma Fire TV → Options pour les développeurs → Installer des applis inconnues → Downloader).</span></li><li><b>Installer</b>, puis <b>Ouvrir</b>. Une question, et c’est prêt : tes ligues et ta langue sont choisies d’après ton pays. Tu changes tout quand tu veux.</li></ol>
+      <ol class="steps"><li><span class="nf">Sur la TV, installe l’appli <b>Downloader</b> (par AFTVnews) depuis le Play Store (sur Fire TV : l’Amazon Appstore).</span><span class="fi">Sur la Fire TV, installe l’appli <b>Downloader</b> (par AFTVnews) depuis l’Amazon Appstore : cherche « Downloader ».</span></li><li>Ouvre Downloader, tape <code>ralenti.app</code> dans le champ d’adresse, puis <b>Go</b>.</li><li>Sur cette page, choisis <b>Télécharger l’appli</b>.</li><li><span class="nf">Android demande si Downloader peut installer des applis. C’est normal pour une appli hors du Play Store : accepte (Paramètres → Applis → Sécurité → Sources inconnues → Downloader).</span><span class="fi">Fire TV demande si Downloader peut installer des applis. C’est normal pour une appli hors de l’Appstore : accepte (Paramètres → Ma Fire TV → Options pour les développeurs → Installer des applis inconnues → Downloader).</span></li><li><b>Installer</b>, puis <b>Ouvrir</b>. Une question, et c’est prêt : tes ligues sont choisies d’après ton pays, et Ralenti parle ta langue. Tu changes tout quand tu veux.</li></ol>
       <h4>Sur la TV, autrement</h4>
       <ul class="plain"><li><b>Depuis un téléphone</b> : télécharge le fichier sur le téléphone, puis envoie-le à la TV avec l’appli « Send Files to TV ».</li><li><b>Depuis un ordinateur</b> : active le débogage ADB sur la TV, puis <code>adb connect IP_DE_LA_TV</code> et <code>adb install ralenti.apk</code>.</li></ul>
     </div>
     <div class="panel tv" id="i-tv">
       <h3>Sur une TV Samsung ou LG</h3>
-      <ol class="steps"><li>Ouvre le navigateur de la télé : <b>Internet</b> sur Samsung, <b>Navigateur Web</b> sur LG.</li><li>Dans la barre d’adresse, tape <code>ralenti.app/tv</code> avec la télécommande.</li><li>Ajoute la page aux favoris du navigateur. La prochaine fois, Ralenti est à deux clics.</li><li>Une question, et c’est prêt : tes ligues et ta langue sont choisies d’après ton pays. Tu changes tout quand tu veux.</li></ol>
+      <ol class="steps"><li>Ouvre le navigateur de la télé : <b>Internet</b> sur Samsung, <b>Navigateur Web</b> sur LG.</li><li>Dans la barre d’adresse, tape <code>ralenti.app/tv</code> avec la télécommande.</li><li>Ajoute la page aux favoris du navigateur. La prochaine fois, Ralenti est à deux clics.</li><li>Une question, et c’est prêt : tes ligues sont choisies d’après ton pays, et Ralenti parle ta langue. Tu changes tout quand tu veux.</li></ol>
     </div>
     <div class="panel ios" id="i-ios">
       <h3>Sur iPhone ou iPad</h3>
@@ -378,7 +378,7 @@
     </div>
     <div class="panel phone" id="i-phone">
       <h3>Sur un téléphone Android</h3>
-      <ol class="steps"><li>Sur le téléphone, ouvre <code>ralenti.app</code> dans le navigateur et choisis <b>Télécharger l’appli</b>.</li><li>Ouvre le fichier téléchargé. Android demande d’autoriser le navigateur à installer des applis : accepte.</li><li><b>Installer</b>, puis <b>Ouvrir</b>. Les mêmes trois questions, et c’est prêt.</li></ol>
+      <ol class="steps"><li>Sur le téléphone, ouvre <code>ralenti.app</code> dans le navigateur et choisis <b>Télécharger l’appli</b>.</li><li>Ouvre le fichier téléchargé. Android demande d’autoriser le navigateur à installer des applis : accepte.</li><li><b>Installer</b>, puis <b>Ouvrir</b>. La même question, et c’est prêt.</li></ol>
     </div>
     <div class="panel desk" id="i-desk">
       <h3>Sur un ordinateur</h3>

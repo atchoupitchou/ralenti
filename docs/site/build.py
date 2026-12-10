@@ -27,8 +27,7 @@ T: dict[str, dict[str, str]] = {
         description="Ralenti rassemble les résumés que les ligues et les diffuseurs publient sur YouTube, sur"
                     " Android TV, téléphone, TV Samsung ou LG, iPhone et ordinateur. Gratuit, sans pub, sans "
                     "compte.",
-        lang="Chaque pays a ses commentateurs. Ralenti met ceux de ta langue en avant, et propose les autres "
-             "versions si tu veux.",
+        lang="Ralenti parle celle de ta TV et met en premier les résumés dans cette langue. Les deux se changent dans les Réglages.",
         languages="Langue",
         h1="Tous les résumés de tes matchs, <em>au même endroit</em>",
         lead="Plus besoin de chercher chaîne par chaîne. Ralenti rassemble les résumés que les ligues et les "
@@ -83,7 +82,7 @@ T: dict[str, dict[str, str]] = {
         tv3="Sur cette page, choisis <b>Télécharger l’appli</b>.",
         tv4="Android demande si Downloader peut installer des applis. C’est normal pour une appli hors du Play "
             "Store : accepte (Paramètres → Applis → Sécurité → Sources inconnues → Downloader).",
-        tv5="<b>Installer</b>, puis <b>Ouvrir</b>. Une question, et c’est prêt : tes ligues et ta langue sont choisies d’après ton pays. Tu changes tout quand tu veux.",
+        tv5="<b>Installer</b>, puis <b>Ouvrir</b>. Une question, et c’est prêt : tes ligues sont choisies d’après ton pays, et Ralenti parle ta langue. Tu changes tout quand tu veux.",
         tv_other_t="Sur la TV, autrement",
         tv_other1="<b>Depuis un téléphone</b> : télécharge le fichier sur le téléphone, puis envoie-le à la TV "
                   "avec l’appli « Send Files to TV ».",
@@ -93,7 +92,7 @@ T: dict[str, dict[str, str]] = {
         st1="Ouvre le navigateur de la télé : <b>Internet</b> sur Samsung, <b>Navigateur Web</b> sur LG.",
         st2="Dans la barre d’adresse, tape <code>ralenti.app/tv</code> avec la télécommande.",
         st3="Ajoute la page aux favoris du navigateur. La prochaine fois, Ralenti est à deux clics.",
-        st4="Une question, et c’est prêt : tes ligues et ta langue sont choisies d’après ton pays. Tu changes tout quand tu veux.",
+        st4="Une question, et c’est prêt : tes ligues sont choisies d’après ton pays, et Ralenti parle ta langue. Tu changes tout quand tu veux.",
         ios_t="Sur iPhone ou iPad",
         io1="Ouvre <code>ralenti.app/web</code> dans Safari.",
         io2="Touche <b>Partager</b>, puis <b>Sur l’écran d’accueil</b>.",
@@ -103,7 +102,7 @@ T: dict[str, dict[str, str]] = {
             "l’appli</b>.",
         ph2="Ouvre le fichier téléchargé. Android demande d’autoriser le navigateur à installer des applis : "
             "accepte.",
-        ph3="<b>Installer</b>, puis <b>Ouvrir</b>. Les mêmes trois questions, et c’est prêt.",
+        ph3="<b>Installer</b>, puis <b>Ouvrir</b>. La même question, et c’est prêt.",
         desk_t="Sur un ordinateur",
         dk1="Ouvre <code>ralenti.app/web</code> dans ton navigateur. Rien à installer.",
         dk2="Pour regarder sur la télé, choisis plutôt ta télé dans la liste ci-dessus.",
@@ -155,8 +154,7 @@ T: dict[str, dict[str, str]] = {
         title="Ralenti, all your games’ highlights in one place",
         description="Ralenti gathers the highlights that leagues and broadcasters post on YouTube, on Android"
                     " TV, phones, Samsung or LG TVs, iPhone and computers. Free, no ads, no account.",
-        lang="Every country has its commentators. Ralenti puts those in your language first, and offers the "
-             "other versions if you want them.",
+        lang="Ralenti speaks your TV’s language and puts highlights in it first. You can change both in Settings.",
         languages="Language",
         h1="All your games’ highlights, <em>in one place</em>",
         lead="No more searching channel by channel. Ralenti gathers the highlights that leagues and "
@@ -209,7 +207,7 @@ T: dict[str, dict[str, str]] = {
         tv3="On this page, choose <b>Download the app</b>.",
         tv4="Android asks whether Downloader may install apps. That’s normal for an app outside the Play Store:"
             " accept (Settings → Apps → Security → Unknown sources → Downloader).",
-        tv5="<b>Install</b>, then <b>Open</b>. One question and you’re set: your leagues and language are picked from your country. Change anything whenever you like.",
+        tv5="<b>Install</b>, then <b>Open</b>. One question and you’re set: your leagues are picked from your country, and Ralenti speaks your language. Change anything whenever you like.",
         tv_other_t="On the TV, other ways",
         tv_other1="<b>From a phone</b>: download the file on the phone, then send it to the TV with the “Send "
                   "Files to TV” app.",
@@ -219,7 +217,7 @@ T: dict[str, dict[str, str]] = {
         st1="Open the TV’s browser: <b>Internet</b> on Samsung, <b>Web Browser</b> on LG.",
         st2="In the address bar, type <code>ralenti.app/tv</code> with the remote.",
         st3="Add the page to the browser’s bookmarks. Next time, Ralenti is two clicks away.",
-        st4="One question and you’re set: your leagues and language are picked from your country. Change anything whenever you like.",
+        st4="One question and you’re set: your leagues are picked from your country, and Ralenti speaks your language. Change anything whenever you like.",
         ios_t="On iPhone or iPad",
         io1="Open <code>ralenti.app/web</code> in Safari.",
         io2="Tap <b>Share</b>, then <b>Add to Home Screen</b>.",
@@ -227,7 +225,7 @@ T: dict[str, dict[str, str]] = {
         ph_t="On an Android phone",
         ph1="On the phone, open <code>ralenti.app</code> in the browser and choose <b>Download the app</b>.",
         ph2="Open the downloaded file. Android asks you to let the browser install apps: accept.",
-        ph3="<b>Install</b>, then <b>Open</b>. The same three questions, and you’re set.",
+        ph3="<b>Install</b>, then <b>Open</b>. The same question, and you’re set.",
         desk_t="On a computer",
         dk1="Open <code>ralenti.app/web</code> in your browser. Nothing to install.",
         dk2="To watch on the TV, pick your TV in the list above instead.",
@@ -279,8 +277,7 @@ T: dict[str, dict[str, str]] = {
         description="Ralenti sammelt die Highlights, die Ligen und Sender auf YouTube veröffentlichen, auf "
                     "Android TV, Handy, Samsung- oder LG-Fernseher, iPhone und Computer. Kostenlos, ohne "
                     "Werbung, ohne Konto.",
-        lang="Jedes Land hat seine Kommentatoren. Ralenti zeigt die in deiner Sprache zuerst und bietet die "
-             "anderen Versionen an, wenn du willst.",
+        lang="Ralenti spricht die deines Fernsehers und zeigt Zusammenfassungen in dieser Sprache zuerst. Beides änderst du in den Einstellungen.",
         languages="Sprache",
         h1="Alle Highlights deiner Spiele, <em>an einem Ort</em>",
         lead="Nie mehr Kanal für Kanal suchen. Ralenti sammelt die Highlights, die Ligen und Sender auf YouTube"
@@ -335,7 +332,7 @@ T: dict[str, dict[str, str]] = {
         tv3="Wähle auf dieser Seite <b>App herunterladen</b>.",
         tv4="Android fragt, ob Downloader Apps installieren darf. Das ist normal für eine App außerhalb des "
             "Play Store: Erlaube es (Einstellungen → Apps → Sicherheit → Unbekannte Quellen → Downloader).",
-        tv5="<b>Installieren</b>, dann <b>Öffnen</b>. Eine Frage, und fertig: Ligen und Sprache werden nach deinem Land gewählt. Ändern kannst du alles jederzeit.",
+        tv5="<b>Installieren</b>, dann <b>Öffnen</b>. Eine Frage, und fertig: Deine Ligen werden nach deinem Land gewählt, und Ralenti spricht deine Sprache. Ändern kannst du alles jederzeit.",
         tv_other_t="Auf dem Fernseher, andere Wege",
         tv_other1="<b>Vom Handy</b>: Lade die Datei aufs Handy und schick sie mit der App „Send Files to TV“ an"
                   " den Fernseher.",
@@ -346,7 +343,7 @@ T: dict[str, dict[str, str]] = {
         st2="Gib in der Adressleiste <code>ralenti.app/tv</code> mit der Fernbedienung ein.",
         st3="Füge die Seite zu den Lesezeichen des Browsers hinzu. Beim nächsten Mal ist Ralenti zwei Klicks "
             "entfernt.",
-        st4="Eine Frage, und fertig: Ligen und Sprache werden nach deinem Land gewählt. Ändern kannst du alles jederzeit.",
+        st4="Eine Frage, und fertig: Deine Ligen werden nach deinem Land gewählt, und Ralenti spricht deine Sprache. Ändern kannst du alles jederzeit.",
         ios_t="Auf iPhone oder iPad",
         io1="Öffne <code>ralenti.app/web</code> in Safari.",
         io2="Tippe auf <b>Teilen</b>, dann auf <b>Zum Home-Bildschirm</b>.",
@@ -355,7 +352,7 @@ T: dict[str, dict[str, str]] = {
         ph1="Öffne auf dem Handy <code>ralenti.app</code> im Browser und wähle <b>App herunterladen</b>.",
         ph2="Öffne die heruntergeladene Datei. Android fragt, ob der Browser Apps installieren darf: erlaube "
             "es.",
-        ph3="<b>Installieren</b>, dann <b>Öffnen</b>. Dieselben drei Fragen, und fertig.",
+        ph3="<b>Installieren</b>, dann <b>Öffnen</b>. Dieselbe Frage, und fertig.",
         desk_t="Auf einem Computer",
         dk1="Öffne <code>ralenti.app/web</code> in deinem Browser. Nichts zu installieren.",
         dk2="Um auf dem Fernseher zu schauen, wähle oben lieber deinen Fernseher.",
@@ -409,8 +406,7 @@ T: dict[str, dict[str, str]] = {
         title="Ralenti, todos los resúmenes de tus partidos en un solo sitio",
         description="Ralenti reúne los resúmenes que las ligas y las cadenas publican en YouTube, en Android "
                     "TV, móvil, tele Samsung o LG, iPhone y ordenador. Gratis, sin anuncios, sin cuenta.",
-        lang="Cada país tiene sus comentaristas. Ralenti destaca los de tu idioma y te ofrece las otras "
-             "versiones si quieres.",
+        lang="Ralenti habla el de tu tele y pone primero los resúmenes en ese idioma. Los dos se cambian en Ajustes.",
         languages="Idioma",
         h1="Todos los resúmenes de tus partidos, <em>en un solo sitio</em>",
         lead="Se acabó buscar canal por canal. Ralenti reúne los resúmenes que las ligas y las cadenas publican"
@@ -465,7 +461,7 @@ T: dict[str, dict[str, str]] = {
         tv3="En esta página, elige <b>Descargar la app</b>.",
         tv4="Android pregunta si Downloader puede instalar apps. Es normal para una app fuera de Play Store: "
             "acepta (Ajustes → Aplicaciones → Seguridad → Fuentes desconocidas → Downloader).",
-        tv5="<b>Instalar</b> y luego <b>Abrir</b>. Una pregunta y listo: tus ligas y tu idioma se eligen según tu país. Lo cambias todo cuando quieras.",
+        tv5="<b>Instalar</b> y luego <b>Abrir</b>. Una pregunta y listo: tus ligas se eligen según tu país, y Ralenti habla tu idioma. Lo cambias todo cuando quieras.",
         tv_other_t="En la tele, de otra forma",
         tv_other1="<b>Desde un móvil</b>: descarga el archivo en el móvil y envíalo a la tele con la app «Send "
                   "Files to TV».",
@@ -475,7 +471,7 @@ T: dict[str, dict[str, str]] = {
         st1="Abre el navegador de la tele: <b>Internet</b> en Samsung, <b>Navegador web</b> en LG.",
         st2="En la barra de direcciones, escribe <code>ralenti.app/tv</code> con el mando.",
         st3="Añade la página a los favoritos del navegador. La próxima vez, Ralenti está a dos clics.",
-        st4="Una pregunta y listo: tus ligas y tu idioma se eligen según tu país. Lo cambias todo cuando quieras.",
+        st4="Una pregunta y listo: tus ligas se eligen según tu país, y Ralenti habla tu idioma. Lo cambias todo cuando quieras.",
         ios_t="En iPhone o iPad",
         io1="Abre <code>ralenti.app/web</code> en Safari.",
         io2="Toca <b>Compartir</b> y luego <b>Añadir a pantalla de inicio</b>.",
@@ -483,7 +479,7 @@ T: dict[str, dict[str, str]] = {
         ph_t="En un móvil Android",
         ph1="En el móvil, abre <code>ralenti.app</code> en el navegador y elige <b>Descargar la app</b>.",
         ph2="Abre el archivo descargado. Android pide permitir que el navegador instale apps: acepta.",
-        ph3="<b>Instalar</b> y luego <b>Abrir</b>. Las mismas tres preguntas, y listo.",
+        ph3="<b>Instalar</b> y luego <b>Abrir</b>. La misma pregunta, y listo.",
         desk_t="En un ordenador",
         dk1="Abre <code>ralenti.app/web</code> en tu navegador. Nada que instalar.",
         dk2="Para verlo en la tele, elige mejor tu tele en la lista de arriba.",
@@ -535,8 +531,7 @@ T: dict[str, dict[str, str]] = {
         description="Ralenti raccoglie gli highlights che leghe ed emittenti pubblicano su YouTube, su "
                     "Android TV, smartphone, TV Samsung o LG, iPhone e computer. Gratis, senza pubblicità, "
                     "senza account.",
-        lang="Ogni paese ha i suoi telecronisti. Ralenti mette in evidenza quelli nella tua lingua e ti propone"
-             " le altre versioni se vuoi.",
+        lang="Ralenti parla quella della tua TV e mette prima le sintesi in quella lingua. Entrambe si cambiano nelle Impostazioni.",
         languages="Lingua",
         h1="Tutti gli highlights delle tue partite, <em>in un solo posto</em>",
         lead="Basta cercare canale per canale. Ralenti raccoglie gli highlights che leghe ed emittenti "
@@ -591,7 +586,7 @@ T: dict[str, dict[str, str]] = {
         tv3="In questa pagina, scegli <b>Scarica l’app</b>.",
         tv4="Android chiede se Downloader può installare app. È normale per un’app fuori dal Play Store: "
             "accetta (Impostazioni → App → Sicurezza → Origini sconosciute → Downloader).",
-        tv5="<b>Installa</b>, poi <b>Apri</b>. Una domanda e sei pronto: leghe e lingua sono scelte in base al tuo paese. Puoi cambiare tutto quando vuoi.",
+        tv5="<b>Installa</b>, poi <b>Apri</b>. Una domanda e sei pronto: le leghe sono scelte in base al tuo paese, e Ralenti parla la tua lingua. Puoi cambiare tutto quando vuoi.",
         tv_other_t="Sulla TV, in altro modo",
         tv_other1="<b>Da uno smartphone</b>: scarica il file sullo smartphone, poi invialo alla TV con l’app "
                   "«Send Files to TV».",
@@ -601,7 +596,7 @@ T: dict[str, dict[str, str]] = {
         st1="Apri il browser della TV: <b>Internet</b> su Samsung, <b>Browser web</b> su LG.",
         st2="Nella barra degli indirizzi, scrivi <code>ralenti.app/tv</code> con il telecomando.",
         st3="Aggiungi la pagina ai preferiti del browser. La prossima volta Ralenti è a due clic.",
-        st4="Una domanda e sei pronto: leghe e lingua sono scelte in base al tuo paese. Puoi cambiare tutto quando vuoi.",
+        st4="Una domanda e sei pronto: le leghe sono scelte in base al tuo paese, e Ralenti parla la tua lingua. Puoi cambiare tutto quando vuoi.",
         ios_t="Su iPhone o iPad",
         io1="Apri <code>ralenti.app/web</code> in Safari.",
         io2="Tocca <b>Condividi</b>, poi <b>Aggiungi alla schermata Home</b>.",
@@ -609,7 +604,7 @@ T: dict[str, dict[str, str]] = {
         ph_t="Su uno smartphone Android",
         ph1="Sullo smartphone, apri <code>ralenti.app</code> nel browser e scegli <b>Scarica l’app</b>.",
         ph2="Apri il file scaricato. Android chiede di permettere al browser di installare app: accetta.",
-        ph3="<b>Installa</b>, poi <b>Apri</b>. Le stesse tre domande, ed è pronto.",
+        ph3="<b>Installa</b>, poi <b>Apri</b>. La stessa domanda, e sei pronto.",
         desk_t="Su un computer",
         dk1="Apri <code>ralenti.app/web</code> nel tuo browser. Niente da installare.",
         dk2="Per guardare sulla TV, scegli piuttosto la tua TV nell’elenco qui sopra.",
@@ -662,8 +657,7 @@ T: dict[str, dict[str, str]] = {
         description="O Ralenti reúne os resumos que as ligas e as televisões publicam no YouTube, na Android "
                     "TV, no telemóvel, em TV Samsung ou LG, no iPhone e no computador. Grátis, sem "
                     "publicidade, sem conta.",
-        lang="Cada país tem os seus comentadores. O Ralenti põe em destaque os da tua língua e propõe as "
-             "outras versões, se quiseres.",
+        lang="O Ralenti fala a da tua TV e põe primeiro os resumos nessa língua. As duas mudam-se nas Definições.",
         languages="Língua",
         h1="Todos os resumos dos teus jogos, <em>num só lugar</em>",
         lead="Acabou procurar canal a canal. O Ralenti reúne os resumos que as ligas e as televisões publicam"
@@ -718,7 +712,7 @@ T: dict[str, dict[str, str]] = {
         tv3="Nesta página, escolhe <b>Transferir a app</b>.",
         tv4="O Android pergunta se o Downloader pode instalar apps. É normal para uma app fora da Play Store:"
             " aceita (Definições → Apps → Segurança → Fontes desconhecidas → Downloader).",
-        tv5="<b>Instalar</b> e depois <b>Abrir</b>. Uma pergunta e está pronto: as tuas ligas e a tua língua são escolhidas a partir do teu país. Mudas tudo quando quiseres.",
+        tv5="<b>Instalar</b> e depois <b>Abrir</b>. Uma pergunta e está pronto: as tuas ligas são escolhidas a partir do teu país, e o Ralenti fala a tua língua. Mudas tudo quando quiseres.",
         tv_other_t="Na TV, de outra forma",
         tv_other1="<b>A partir de um telemóvel</b>: transfere o ficheiro para o telemóvel e envia-o para a TV"
                   " com a app «Send Files to TV».",
@@ -728,7 +722,7 @@ T: dict[str, dict[str, str]] = {
         st1="Abre o navegador da TV: <b>Internet</b> na Samsung, <b>Navegador Web</b> na LG.",
         st2="Na barra de endereço, escreve <code>ralenti.app/tv</code> com o comando.",
         st3="Adiciona a página aos favoritos do navegador. Da próxima vez, o Ralenti está a dois cliques.",
-        st4="Uma pergunta e está pronto: as tuas ligas e a tua língua são escolhidas a partir do teu país. Mudas tudo quando quiseres.",
+        st4="Uma pergunta e está pronto: as tuas ligas são escolhidas a partir do teu país, e o Ralenti fala a tua língua. Mudas tudo quando quiseres.",
         ios_t="No iPhone ou iPad",
         io1="Abre <code>ralenti.app/web</code> no Safari.",
         io2="Toca em <b>Partilhar</b> e depois em <b>Adicionar ao ecrã principal</b>.",
@@ -736,7 +730,7 @@ T: dict[str, dict[str, str]] = {
         ph_t="Num telemóvel Android",
         ph1="No telemóvel, abre <code>ralenti.app</code> no navegador e escolhe <b>Transferir a app</b>.",
         ph2="Abre o ficheiro transferido. O Android pede para autorizar o navegador a instalar apps: aceita.",
-        ph3="<b>Instalar</b> e depois <b>Abrir</b>. As mesmas três perguntas, e está pronto.",
+        ph3="<b>Instalar</b> e depois <b>Abrir</b>. A mesma pergunta, e está pronto.",
         desk_t="Num computador",
         dk1="Abre <code>ralenti.app/web</code> no teu navegador. Nada para instalar.",
         dk2="Para ver na TV, escolhe antes a tua TV na lista acima.",
@@ -786,7 +780,7 @@ T: dict[str, dict[str, str]] = {
     "pt-BR": dict(
         title='Ralenti, todos os melhores momentos dos seus jogos em um só lugar',
         description='O Ralenti reúne os melhores momentos que as ligas e os canais publicam no YouTube, na Android TV, no celular, em TV Samsung ou LG, no iPhone e no computador. Grátis, sem anúncios, sem conta.',
-        lang='Cada país tem seus narradores. O Ralenti destaca os do seu idioma e mostra as outras versões, se você quiser.',
+        lang="O Ralenti fala o da sua TV e mostra primeiro os resumos nesse idioma. Você muda os dois nas Configurações.",
         languages='Idioma',
         h1='Todos os melhores momentos dos seus jogos, <em>em um só lugar</em>',
         lead='Chega de procurar canal por canal. O Ralenti reúne os melhores momentos que as ligas e os canais publicam no YouTube, das competições que você acompanha. Grátis, sem anúncios, sem conta.',
@@ -808,7 +802,7 @@ T: dict[str, dict[str, str]] = {
         leagues_t='Suas ligas',
         length="O Ralenti vê de onde você assiste. “Meu país” mostra o que passa onde você está, “Tudo” acrescenta o resto, com um cadeado.",
         length_t="Seu país",
-        lang_t='Seu idioma',
+        lang_t="Seu idioma",
         version='Versão {v} · {n} MB',
         versions_alt='As versões de um jogo, da melhor para você à menos adequada',
         versions_cap='Todas as versões de um jogo, a melhor para você primeiro.',
@@ -834,7 +828,7 @@ T: dict[str, dict[str, str]] = {
         tv2='Abra o Downloader, digite <code>ralenti.app</code> no campo de endereço e depois <b>Go</b>.',
         tv3='Nesta página, escolha <b>Baixar o app</b>.',
         tv4='O Android pergunta se o Downloader pode instalar apps. É normal para um app de fora da Play Store: aceite (Configurações → Apps → Segurança → Fontes desconhecidas → Downloader).',
-        tv5='<b>Instalar</b> e depois <b>Abrir</b>. Uma pergunta e pronto: suas ligas e seu idioma são escolhidos a partir do seu país. Você muda tudo quando quiser.',
+        tv5='<b>Instalar</b> e depois <b>Abrir</b>. Uma pergunta e pronto: suas ligas são escolhidas a partir do seu país, e o Ralenti fala o seu idioma. Você muda tudo quando quiser.',
         tv_other_t='Na TV, de outro jeito',
         tv_other1='<b>Pelo celular</b>: baixe o arquivo no celular e envie para a TV com o app “Send Files to TV”.',
         tv_other2='<b>Pelo computador</b>: ative a depuração ADB na TV e depois <code>adb connect IP_DA_TV</code> e <code>adb install ralenti.apk</code>.',
@@ -842,7 +836,7 @@ T: dict[str, dict[str, str]] = {
         st1='Abra o navegador da TV: <b>Internet</b> na Samsung, <b>Navegador Web</b> na LG.',
         st2='Na barra de endereço, digite <code>ralenti.app/tv</code> com o controle remoto.',
         st3='Salve a página nos favoritos do navegador. Na próxima vez, o Ralenti está a dois cliques.',
-        st4='Uma pergunta e pronto: suas ligas e seu idioma são escolhidos a partir do seu país. Você muda tudo quando quiser.',
+        st4='Uma pergunta e pronto: suas ligas são escolhidas a partir do seu país, e o Ralenti fala o seu idioma. Você muda tudo quando quiser.',
         ios_t='No iPhone ou iPad',
         io1='Abra <code>ralenti.app/web</code> no Safari.',
         io2='Toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.',
@@ -850,7 +844,7 @@ T: dict[str, dict[str, str]] = {
         ph_t='Em um celular Android',
         ph1='No celular, abra <code>ralenti.app</code> no navegador e escolha <b>Baixar o app</b>.',
         ph2='Abra o arquivo baixado. O Android pede para autorizar o navegador a instalar apps: aceite.',
-        ph3='<b>Instalar</b> e depois <b>Abrir</b>. As mesmas três perguntas, e pronto.',
+        ph3='<b>Instalar</b> e depois <b>Abrir</b>. A mesma pergunta, e pronto.',
         desk_t='No computador',
         dk1='Abra <code>ralenti.app/web</code> no seu navegador. Nada para instalar.',
         dk2='Para assistir na TV, escolha antes a sua TV na lista acima.',
@@ -895,8 +889,7 @@ T: dict[str, dict[str, str]] = {
         title="Ralenti ไฮไลท์ทุกแมตช์ที่คุณติดตาม รวมไว้ในที่เดียว",
         description="Ralenti รวบรวมไฮไลท์ที่ลีกและผู้ถ่ายทอดสดลงไว้บน YouTube ดูได้บน Android TV, มือถือ,"
                     " ทีวี Samsung หรือ LG, iPhone และคอมพิวเตอร์ ฟรี ไม่มีโฆษณา ไม่ต้องสมัครบัญชี",
-        lang="แต่ละประเทศมีผู้บรรยายของตัวเอง Ralenti จะเลือกเวอร์ชันที่บรรยายภาษาของคุณขึ้นก่อน"
-             " และยังมีเวอร์ชันอื่นให้เลือกถ้าต้องการ",
+        lang="Ralenti ใช้ภาษาเดียวกับทีวีของคุณ และแสดงไฮไลต์ในภาษานั้นก่อน เปลี่ยนทั้งสองอย่างได้ในการตั้งค่า",
         languages="ภาษา",
         h1="ไฮไลท์ทุกแมตช์ของคุณ <em>รวมไว้ในที่เดียว</em>",
         lead="ไม่ต้องไล่หาทีละช่องอีกต่อไป Ralenti รวบรวมไฮไลท์ที่ลีกและผู้ถ่ายทอดสดลงไว้บน YouTube"
@@ -949,7 +942,7 @@ T: dict[str, dict[str, str]] = {
         tv3="ในหน้านี้ เลือก <b>ดาวน์โหลดแอป</b>",
         tv4="Android จะถามว่าอนุญาตให้ Downloader ติดตั้งแอปหรือไม่ ซึ่งเป็นเรื่องปกติสำหรับแอปที่ไม่ได้มาจาก Play Store:"
             " กดยอมรับ (การตั้งค่า → แอป → ความปลอดภัย → แหล่งที่มาที่ไม่รู้จัก → Downloader)",
-        tv5="กด <b>ติดตั้ง</b> แล้วกด <b>เปิด</b> ตอบคำถามเดียวก็พร้อมใช้งาน ลีกและภาษาจะเลือกให้ตามประเทศของคุณ เปลี่ยนได้ทุกเมื่อ",
+        tv5="กด <b>ติดตั้ง</b> แล้วกด <b>เปิด</b> ตอบคำถามเดียวก็พร้อมใช้งาน ลีกจะเลือกให้ตามประเทศของคุณ และ Ralenti ใช้ภาษาของคุณ เปลี่ยนได้ทุกเมื่อ",
         tv_other_t="วิธีอื่นสำหรับทีวี",
         tv_other1="<b>จากมือถือ</b>: ดาวน์โหลดไฟล์ลงมือถือ แล้วส่งไปที่ทีวีด้วยแอป “Send Files to TV”",
         tv_other2="<b>จากคอมพิวเตอร์</b>: เปิดการแก้ไขข้อบกพร่อง ADB บนทีวี แล้วใช้คำสั่ง <code>adb connect TV_IP</code>"
@@ -958,7 +951,7 @@ T: dict[str, dict[str, str]] = {
         st1="เปิดเบราว์เซอร์ของทีวี: <b>Internet</b> บน Samsung, <b>Web Browser</b> บน LG",
         st2="ในแถบที่อยู่ พิมพ์ <code>ralenti.app/tv</code> ด้วยรีโมต",
         st3="เพิ่มหน้านี้ในบุ๊กมาร์กของเบราว์เซอร์ ครั้งต่อไปเปิด Ralenti ได้ในสองคลิก",
-        st4="ตอบคำถามเดียวก็พร้อมใช้งาน ลีกและภาษาจะเลือกให้ตามประเทศของคุณ เปลี่ยนได้ทุกเมื่อ",
+        st4="ตอบคำถามเดียวก็พร้อมใช้งาน ลีกจะเลือกให้ตามประเทศของคุณ และ Ralenti ใช้ภาษาของคุณ เปลี่ยนได้ทุกเมื่อ",
         ios_t="บน iPhone หรือ iPad",
         io1="เปิด <code>ralenti.app/web</code> ใน Safari",
         io2="แตะ <b>แชร์</b> แล้วแตะ <b>เพิ่มไปยังหน้าจอโฮม</b>",
@@ -966,7 +959,7 @@ T: dict[str, dict[str, str]] = {
         ph_t="บนมือถือ Android",
         ph1="บนมือถือ เปิด <code>ralenti.app</code> ในเบราว์เซอร์ แล้วเลือก <b>ดาวน์โหลดแอป</b>",
         ph2="เปิดไฟล์ที่ดาวน์โหลดมา Android จะขอให้อนุญาตเบราว์เซอร์ติดตั้งแอป: กดยอมรับ",
-        ph3="กด <b>ติดตั้ง</b> แล้วกด <b>เปิด</b> ตอบสามคำถามเดิม ก็พร้อมใช้งาน",
+        ph3="กด <b>ติดตั้ง</b> แล้วกด <b>เปิด</b> ตอบคำถามเดิมข้อเดียว ก็พร้อมใช้งาน",
         desk_t="บนคอมพิวเตอร์",
         dk1="เปิด <code>ralenti.app/web</code> ในเบราว์เซอร์ ไม่ต้องติดตั้งอะไร",
         dk2="ถ้าจะดูบนทีวี ให้เลือกทีวีของคุณจากรายการด้านบนแทน",
@@ -1021,8 +1014,7 @@ T: dict[str, dict[str, str]] = {
         description="Ralenti tập hợp video highlights mà các giải đấu và đài truyền hình đăng trên YouTube, xem"
                     " trên Android TV, điện thoại, TV Samsung hoặc LG, iPhone và máy tính. Miễn phí, không quảng"
                     " cáo, không cần tài khoản.",
-        lang="Mỗi nước có bình luận viên riêng. Ralenti ưu tiên các bản bình luận bằng ngôn ngữ của bạn, và vẫn"
-             " có các bản khác nếu bạn muốn.",
+        lang="Ralenti dùng ngôn ngữ của TV và ưu tiên video bằng ngôn ngữ đó. Cả hai đổi được trong Cài đặt.",
         languages="Ngôn ngữ",
         h1="Mọi highlights trận đấu của bạn, <em>ở cùng một nơi</em>",
         lead="Không còn phải tìm từng kênh một. Ralenti tập hợp video highlights mà các giải đấu và đài truyền"
@@ -1077,7 +1069,7 @@ T: dict[str, dict[str, str]] = {
         tv3="Trên trang này, chọn <b>Tải ứng dụng</b>.",
         tv4="Android hỏi có cho phép Downloader cài ứng dụng không. Điều này bình thường với ứng dụng ngoài Play"
             " Store: hãy đồng ý (Cài đặt → Ứng dụng → Bảo mật → Nguồn không xác định → Downloader).",
-        tv5="Chọn <b>Cài đặt</b>, rồi <b>Mở</b>. Một câu hỏi là xong: giải đấu và ngôn ngữ được chọn theo quốc gia của bạn. Bạn đổi lúc nào cũng được.",
+        tv5="Chọn <b>Cài đặt</b>, rồi <b>Mở</b>. Một câu hỏi là xong: giải đấu được chọn theo quốc gia của bạn, và Ralenti dùng ngôn ngữ của bạn. Bạn đổi lúc nào cũng được.",
         tv_other_t="Trên TV, các cách khác",
         tv_other1="<b>Từ điện thoại</b>: tải tệp về điện thoại, rồi gửi sang TV bằng ứng dụng “Send Files to TV”.",
         tv_other2="<b>Từ máy tính</b>: bật gỡ lỗi ADB trên TV, rồi chạy <code>adb connect TV_IP</code> và"
@@ -1086,7 +1078,7 @@ T: dict[str, dict[str, str]] = {
         st1="Mở trình duyệt của TV: <b>Internet</b> trên Samsung, <b>Web Browser</b> trên LG.",
         st2="Trên thanh địa chỉ, dùng điều khiển gõ <code>ralenti.app/tv</code>.",
         st3="Thêm trang vào dấu trang của trình duyệt. Lần sau, Ralenti chỉ cách hai lần bấm.",
-        st4="Một câu hỏi là xong: giải đấu và ngôn ngữ được chọn theo quốc gia của bạn. Bạn đổi lúc nào cũng được.",
+        st4="Một câu hỏi là xong: giải đấu được chọn theo quốc gia của bạn, và Ralenti dùng ngôn ngữ của bạn. Bạn đổi lúc nào cũng được.",
         ios_t="Trên iPhone hoặc iPad",
         io1="Mở <code>ralenti.app/web</code> trong Safari.",
         io2="Chạm <b>Chia sẻ</b>, rồi <b>Thêm vào MH chính</b>.",
@@ -1094,7 +1086,7 @@ T: dict[str, dict[str, str]] = {
         ph_t="Trên điện thoại Android",
         ph1="Trên điện thoại, mở <code>ralenti.app</code> trong trình duyệt và chọn <b>Tải ứng dụng</b>.",
         ph2="Mở tệp vừa tải. Android yêu cầu cho phép trình duyệt cài ứng dụng: hãy đồng ý.",
-        ph3="Chọn <b>Cài đặt</b>, rồi <b>Mở</b>. Cũng ba câu hỏi đó là xong.",
+        ph3="Chọn <b>Cài đặt</b>, rồi <b>Mở</b>. Cũng một câu hỏi đó là xong.",
         desk_t="Trên máy tính",
         dk1="Mở <code>ralenti.app/web</code> trong trình duyệt. Không cần cài gì.",
         dk2="Để xem trên TV, hãy chọn TV của bạn trong danh sách phía trên.",
@@ -1151,8 +1143,7 @@ T: dict[str, dict[str, str]] = {
         description="Ralenti verzamelt de samenvattingen die competities en zenders op YouTube zetten, op "
                     "Android TV, telefoon, Samsung- of LG-tv, iPhone en computer. Gratis, zonder reclame, "
                     "zonder account.",
-        lang="Elk land heeft zijn commentatoren. Ralenti zet die in jouw taal vooraan en biedt de andere "
-             "versies aan als je wilt.",
+        lang="Ralenti spreekt die van je tv en zet samenvattingen in die taal vooraan. Beide verander je in Instellingen.",
         languages="Taal",
         h1="Alle samenvattingen van je wedstrijden, <em>op één plek</em>",
         lead="Nooit meer kanaal voor kanaal zoeken. Ralenti verzamelt de samenvattingen die competities en "
@@ -1206,7 +1197,7 @@ T: dict[str, dict[str, str]] = {
         tv3="Kies op deze pagina <b>Download de app</b>.",
         tv4="Android vraagt of Downloader apps mag installeren. Dat is normaal voor een app van buiten de Play "
             "Store: sta het toe (Instellingen → Apps → Beveiliging → Onbekende bronnen → Downloader).",
-        tv5="<b>Installeren</b>, dan <b>Openen</b>. Eén vraag en je bent klaar: je competities en je taal worden gekozen op basis van je land. Je verandert alles wanneer je wilt.",
+        tv5="<b>Installeren</b>, dan <b>Openen</b>. Eén vraag en je bent klaar: je competities worden gekozen op basis van je land, en Ralenti spreekt jouw taal. Je verandert alles wanneer je wilt.",
         tv_other_t="Op de tv, andere manieren",
         tv_other1="<b>Vanaf een telefoon</b>: download het bestand op de telefoon en stuur het naar de tv met de "
                   "app “Send Files to TV”.",
@@ -1216,7 +1207,7 @@ T: dict[str, dict[str, str]] = {
         st1="Open de browser van de tv: <b>Internet</b> op Samsung, <b>Webbrowser</b> op LG.",
         st2="Typ met de afstandsbediening <code>ralenti.app/tv</code> in de adresbalk.",
         st3="Zet de pagina bij de bladwijzers van de browser. De volgende keer is Ralenti twee klikken ver.",
-        st4="Eén vraag en je bent klaar: je competities en je taal worden gekozen op basis van je land. Je verandert alles wanneer je wilt.",
+        st4="Eén vraag en je bent klaar: je competities worden gekozen op basis van je land, en Ralenti spreekt jouw taal. Je verandert alles wanneer je wilt.",
         ios_t="Op iPhone of iPad",
         io1="Open <code>ralenti.app/web</code> in Safari.",
         io2="Tik op <b>Deel</b> en dan op <b>Zet op beginscherm</b>.",
@@ -1224,7 +1215,7 @@ T: dict[str, dict[str, str]] = {
         ph_t="Op een Android-telefoon",
         ph1="Open op de telefoon <code>ralenti.app</code> in de browser en kies <b>Download de app</b>.",
         ph2="Open het gedownloade bestand. Android vraagt je de browser apps te laten installeren: sta het toe.",
-        ph3="<b>Installeren</b>, dan <b>Openen</b>. Dezelfde drie vragen, en je bent klaar.",
+        ph3="<b>Installeren</b>, dan <b>Openen</b>. Dezelfde vraag, en je bent klaar.",
         desk_t="Op een computer",
         dk1="Open <code>ralenti.app/web</code> in je browser. Niets te installeren.",
         dk2="Om op de tv te kijken, kies je hierboven liever je tv in de lijst.",
@@ -1276,8 +1267,7 @@ T: dict[str, dict[str, str]] = {
         description="Ralenti, liglerin ve yayıncıların YouTube’a yüklediği özetleri bir araya getirir: Android "
                     "TV, telefon, Samsung veya LG televizyon, iPhone ve bilgisayarda. Ücretsiz, reklamsız, "
                     "hesapsız.",
-        lang="Her ülkenin kendi spikerleri var. Ralenti senin dilindekileri öne çıkarır, istersen diğer "
-             "versiyonları da sunar.",
+        lang="Ralenti TV’nin dilini konuşur ve önce o dildeki özetleri gösterir. İkisi de Ayarlar’dan değişir.",
         languages="Dil",
         h1="Maçlarının tüm özetleri, <em>tek bir yerde</em>",
         lead="Artık kanal kanal aramak yok. Ralenti, liglerin ve yayıncıların YouTube’a yüklediği özetleri, "
@@ -1331,7 +1321,7 @@ T: dict[str, dict[str, str]] = {
         tv3="Bu sayfada <b>Uygulamayı indir</b>’i seç.",
         tv4="Android, Downloader’ın uygulama kurmasına izin verip vermediğini sorar. Play Store dışından bir "
             "uygulama için bu normaldir: kabul et (Ayarlar → Uygulamalar → Güvenlik → Bilinmeyen kaynaklar → Downloader).",
-        tv5="<b>Yükle</b>, sonra <b>Aç</b>. Tek soru ve hazırsın: turnuvaların ve dilin ülkene göre seçilir. İstediğin zaman hepsini değiştirebilirsin.",
+        tv5="<b>Yükle</b>, sonra <b>Aç</b>. Tek soru ve hazırsın: turnuvaların ülkene göre seçilir, Ralenti de senin dilini konuşur. İstediğin zaman hepsini değiştirebilirsin.",
         tv_other_t="Televizyonda başka yollar",
         tv_other1="<b>Telefondan</b>: dosyayı telefona indir, sonra “Send Files to TV” uygulamasıyla "
                   "televizyona gönder.",
@@ -1341,7 +1331,7 @@ T: dict[str, dict[str, str]] = {
         st1="Televizyonun tarayıcısını aç: Samsung’da <b>Internet</b>, LG’de <b>Web Tarayıcı</b>.",
         st2="Adres çubuğuna kumandayla <code>ralenti.app/tv</code> yaz.",
         st3="Sayfayı tarayıcının yer imlerine ekle. Bir dahaki sefere Ralenti iki tık uzağında.",
-        st4="Tek soru ve hazırsın: turnuvaların ve dilin ülkene göre seçilir. İstediğin zaman hepsini değiştirebilirsin.",
+        st4="Tek soru ve hazırsın: turnuvaların ülkene göre seçilir, Ralenti de senin dilini konuşur. İstediğin zaman hepsini değiştirebilirsin.",
         ios_t="iPhone veya iPad’de",
         io1="Safari’de <code>ralenti.app/web</code> adresini aç.",
         io2="<b>Paylaş</b>’a, sonra <b>Ana Ekrana Ekle</b>’ye dokun.",
@@ -1349,7 +1339,7 @@ T: dict[str, dict[str, str]] = {
         ph_t="Android telefonda",
         ph1="Telefonda tarayıcıda <code>ralenti.app</code> adresini aç ve <b>Uygulamayı indir</b>’i seç.",
         ph2="İndirilen dosyayı aç. Android, tarayıcının uygulama kurmasına izin vermeni ister: kabul et.",
-        ph3="<b>Yükle</b>, sonra <b>Aç</b>. Aynı üç soru ve hazırsın.",
+        ph3="<b>Yükle</b>, sonra <b>Aç</b>. Aynı soru ve hazırsın.",
         desk_t="Bilgisayarda",
         dk1="Tarayıcında <code>ralenti.app/web</code> adresini aç. Kurulacak bir şey yok.",
         dk2="Televizyonda izlemek için yukarıdaki listeden televizyonunu seç.",
@@ -1401,8 +1391,7 @@ T: dict[str, dict[str, str]] = {
         description="Το Ralenti συγκεντρώνει τα στιγμιότυπα που ανεβάζουν στο YouTube οι λίγκες και οι "
                     "σταθμοί, σε Android TV, κινητό, τηλεόραση Samsung ή LG, iPhone και υπολογιστή. Δωρεάν, "
                     "χωρίς διαφημίσεις, χωρίς λογαριασμό.",
-        lang="Κάθε χώρα έχει τους σχολιαστές της. Το Ralenti βάζει πρώτους αυτούς στη γλώσσα σου και σου "
-             "προτείνει τις άλλες εκδόσεις, αν τις θέλεις.",
+        lang="Το Ralenti μιλά τη γλώσσα της τηλεόρασής σου και βάζει πρώτα τα στιγμιότυπα σε αυτή τη γλώσσα. Και τα δύο αλλάζουν στις Ρυθμίσεις.",
         languages="Γλώσσα",
         h1="Όλα τα στιγμιότυπα των αγώνων σου, <em>σε ένα σημείο</em>",
         lead="Τέλος το ψάξιμο κανάλι με κανάλι. Το Ralenti συγκεντρώνει τα στιγμιότυπα που ανεβάζουν στο "
@@ -1460,7 +1449,7 @@ T: dict[str, dict[str, str]] = {
         tv3="Σε αυτή τη σελίδα, διάλεξε <b>Κατέβασε την εφαρμογή</b>.",
         tv4="Το Android ρωτά αν το Downloader μπορεί να εγκαθιστά εφαρμογές. Είναι φυσιολογικό για εφαρμογή "
             "εκτός Play Store: αποδέξου (Ρυθμίσεις → Εφαρμογές → Ασφάλεια → Άγνωστες πηγές → Downloader).",
-        tv5="<b>Εγκατάσταση</b>, μετά <b>Άνοιγμα</b>. Μία ερώτηση και είσαι έτοιμος: οι διοργανώσεις και η γλώσσα σου επιλέγονται με βάση τη χώρα σου. Αλλάζεις ό,τι θέλεις, όποτε θέλεις.",
+        tv5="<b>Εγκατάσταση</b>, μετά <b>Άνοιγμα</b>. Μία ερώτηση και είσαι έτοιμος: οι διοργανώσεις σου επιλέγονται με βάση τη χώρα σου, και το Ralenti μιλά τη γλώσσα σου. Αλλάζεις ό,τι θέλεις, όποτε θέλεις.",
         tv_other_t="Στην τηλεόραση, άλλοι τρόποι",
         tv_other1="<b>Από κινητό</b>: κατέβασε το αρχείο στο κινητό και στείλ’ το στην τηλεόραση με την "
                   "εφαρμογή «Send Files to TV».",
@@ -1470,7 +1459,7 @@ T: dict[str, dict[str, str]] = {
         st1="Άνοιξε τον browser της τηλεόρασης: <b>Internet</b> στη Samsung, <b>Web Browser</b> στην LG.",
         st2="Στη γραμμή διευθύνσεων, πληκτρολόγησε <code>ralenti.app/tv</code> με το τηλεχειριστήριο.",
         st3="Πρόσθεσε τη σελίδα στους σελιδοδείκτες του browser. Την επόμενη φορά, το Ralenti είναι δύο κλικ μακριά.",
-        st4="Μία ερώτηση και είσαι έτοιμος: οι διοργανώσεις και η γλώσσα σου επιλέγονται με βάση τη χώρα σου. Αλλάζεις ό,τι θέλεις, όποτε θέλεις.",
+        st4="Μία ερώτηση και είσαι έτοιμος: οι διοργανώσεις σου επιλέγονται με βάση τη χώρα σου, και το Ralenti μιλά τη γλώσσα σου. Αλλάζεις ό,τι θέλεις, όποτε θέλεις.",
         ios_t="Σε iPhone ή iPad",
         io1="Άνοιξε το <code>ralenti.app/web</code> στο Safari.",
         io2="Πάτησε <b>Κοινοποίηση</b>, μετά <b>Προσθήκη στην οθόνη Αφετηρίας</b>.",
@@ -1479,7 +1468,7 @@ T: dict[str, dict[str, str]] = {
         ph1="Στο κινητό, άνοιξε το <code>ralenti.app</code> στον browser και διάλεξε <b>Κατέβασε την εφαρμογή</b>.",
         ph2="Άνοιξε το αρχείο που κατέβηκε. Το Android σού ζητά να επιτρέψεις στον browser να εγκαθιστά "
             "εφαρμογές: αποδέξου.",
-        ph3="<b>Εγκατάσταση</b>, μετά <b>Άνοιγμα</b>. Οι ίδιες τρεις ερωτήσεις και είσαι έτοιμος.",
+        ph3="<b>Εγκατάσταση</b>, μετά <b>Άνοιγμα</b>. Η ίδια ερώτηση και είσαι έτοιμος.",
         desk_t="Σε υπολογιστή",
         dk1="Άνοιξε το <code>ralenti.app/web</code> στον browser σου. Τίποτα για εγκατάσταση.",
         dk2="Για να βλέπεις στην τηλεόραση, διάλεξε καλύτερα την τηλεόρασή σου στη λίστα παραπάνω.",
@@ -1531,7 +1520,7 @@ T: dict[str, dict[str, str]] = {
         title="Ralenti، كل ملخصات مبارياتك في مكان واحد",
         description="يجمع Ralenti الملخصات التي تنشرها الدوريات والقنوات على YouTube، على Android TV والهواتف"
                     " وتلفزيونات Samsung وLG وiPhone والحواسيب. مجاني، بلا إعلانات، بلا حساب.",
-        lang="لكل بلد معلّقوه. يضع Ralenti المعلّقين بلغتك أولًا، ويعرض عليك النسخ الأخرى إن أردتها.",
+        lang="يتحدث Ralenti لغة تلفزيونك ويعرض الملخصات بهذه اللغة أولًا. يمكنك تغيير الاثنين من الإعدادات.",
         languages="اللغة",
         h1="كل ملخصات مبارياتك، <em>في مكان واحد</em>",
         lead="لا مزيد من البحث قناةً قناة. يجمع Ralenti الملخصات التي تنشرها الدوريات والقنوات على YouTube، "
@@ -1583,7 +1572,7 @@ T: dict[str, dict[str, str]] = {
         tv3="في هذه الصفحة، اختر <b>حمّل التطبيق</b>.",
         tv4="يسأل Android إن كان مسموحًا لـDownloader بتثبيت التطبيقات. هذا طبيعي لتطبيق من خارج Play Store:"
             " وافق (الإعدادات ← التطبيقات ← الأمان ← مصادر غير معروفة ← Downloader).",
-        tv5="<b>تثبيت</b>، ثم <b>فتح</b>. سؤال واحد وكل شيء جاهز: دورياتك ولغتك مختارة حسب بلدك. غيّر ما تشاء متى شئت.",
+        tv5="<b>تثبيت</b>، ثم <b>فتح</b>. سؤال واحد وكل شيء جاهز: دورياتك مختارة حسب بلدك، وRalenti يتحدث لغتك. غيّر ما تشاء متى شئت.",
         tv_other_t="على التلفزيون، طرق أخرى",
         tv_other1="<b>من هاتف</b>: حمّل الملف على الهاتف، ثم أرسله إلى التلفزيون بتطبيق «Send Files to TV».",
         tv_other2="<b>من حاسوب</b>: فعّل تصحيح ADB على التلفزيون، ثم <code>adb connect TV_IP</code>"
@@ -1592,7 +1581,7 @@ T: dict[str, dict[str, str]] = {
         st1="افتح متصفح التلفزيون: <b>Internet</b> على Samsung، <b>Web Browser</b> على LG.",
         st2="في شريط العنوان، اكتب <code>ralenti.app/tv</code> بجهاز التحكم.",
         st3="أضف الصفحة إلى مفضلة المتصفح. في المرة القادمة، Ralenti على بُعد نقرتين.",
-        st4="سؤال واحد وكل شيء جاهز: دورياتك ولغتك مختارة حسب بلدك. غيّر ما تشاء متى شئت.",
+        st4="سؤال واحد وكل شيء جاهز: دورياتك مختارة حسب بلدك، وRalenti يتحدث لغتك. غيّر ما تشاء متى شئت.",
         ios_t="على iPhone أو iPad",
         io1="افتح <code>ralenti.app/web</code> في Safari.",
         io2="اضغط <b>مشاركة</b>، ثم <b>إضافة إلى الشاشة الرئيسية</b>.",
@@ -1650,8 +1639,7 @@ T: dict[str, dict[str, str]] = {
         title="Ralenti、見ている試合のハイライトをひとつの場所に",
         description="Ralentiは、リーグや放送局がYouTubeに公開するハイライトをまとめます。Android TV、スマートフォン、"
                     "SamsungやLGのテレビ、iPhone、パソコンで。無料、広告なし、アカウント不要。",
-        lang="国ごとに実況がいます。Ralentiはあなたの言語の実況を先に表示し、ほかの言語のバージョンも選べます。"
-             "アプリ自体はまだ日本語に対応していないため、英語で開きます。",
+        lang="Ralentiはテレビと同じ言語で表示され、その言語の動画を優先します。どちらも設定で変更できます。",
         languages="言語",
         h1="見ている試合のハイライトを、<em>ひとつの場所に</em>",
         lead="もうチャンネルをひとつずつ探す必要はありません。Ralentiは、リーグや放送局がYouTubeに公開するハイライトを、"
@@ -1675,7 +1663,7 @@ T: dict[str, dict[str, str]] = {
         leagues_t="好きなリーグ",
         length="Ralentiはどこから見ているかを判別します。「自分の国」はあなたの国で見られる動画を、「すべて」はそれ以外も鍵マーク付きで表示します。",
         length_t="あなたの国",
-        lang_t="実況の言語",
+        lang_t="あなたの言語",
         version="バージョン {v} · {n} MB",
         versions_alt="試合のバージョン一覧。あなたに最適なものから順に",
         versions_cap="試合のすべてのバージョン。あなたに最適なものが最初に。",
@@ -1704,7 +1692,7 @@ T: dict[str, dict[str, str]] = {
         tv3="このページで<b>アプリをダウンロード</b>を選びます。",
         tv4="Androidが、Downloaderにアプリのインストールを許可するか尋ねます。Playストア以外のアプリでは普通のことです："
             "許可してください（設定 → アプリ → セキュリティ → 提供元不明のアプリ → Downloader）。",
-        tv5="<b>インストール</b>、次に<b>開く</b>。質問は1つだけで準備完了。リーグと言語はあなたの国に合わせて選ばれます。あとからいつでも変更できます。",
+        tv5="<b>インストール</b>、次に<b>開く</b>。質問は1つだけで準備完了。リーグはあなたの国に合わせて選ばれ、Ralentiはあなたの言語で表示されます。あとからいつでも変更できます。",
         tv_other_t="テレビへのほかの方法",
         tv_other1="<b>スマートフォンから</b>：スマートフォンでファイルをダウンロードし、「Send Files to TV」アプリでテレビに送ります。",
         tv_other2="<b>パソコンから</b>：テレビでADBデバッグをオンにし、<code>adb connect TV_IP</code>、"
@@ -1713,7 +1701,7 @@ T: dict[str, dict[str, str]] = {
         st1="テレビのブラウザを開きます：Samsungは<b>Internet</b>、LGは<b>Webブラウザ</b>。",
         st2="リモコンでアドレスバーに<code>ralenti.app/tv</code>と入力します。",
         st3="ページをブラウザのブックマークに追加します。次からはRalentiまで2クリックです。",
-        st4="質問は1つだけで準備完了。リーグと言語はあなたの国に合わせて選ばれます。あとからいつでも変更できます。",
+        st4="質問は1つだけで準備完了。リーグはあなたの国に合わせて選ばれ、Ralentiはあなたの言語で表示されます。あとからいつでも変更できます。",
         ios_t="iPhoneまたはiPad",
         io1="Safariで<code>ralenti.app/web</code>を開きます。",
         io2="<b>共有</b>をタップし、<b>ホーム画面に追加</b>を選びます。",
@@ -1721,7 +1709,7 @@ T: dict[str, dict[str, str]] = {
         ph_t="Androidスマートフォン",
         ph1="スマートフォンのブラウザで<code>ralenti.app</code>を開き、<b>アプリをダウンロード</b>を選びます。",
         ph2="ダウンロードしたファイルを開きます。Androidがブラウザにアプリのインストールを許可するよう求めます：許可してください。",
-        ph3="<b>インストール</b>、次に<b>開く</b>。同じ3つの質問で準備完了です。",
+        ph3="<b>インストール</b>、次に<b>開く</b>。同じ1つの質問で準備完了です。",
         desk_t="パソコン",
         dk1="ブラウザで<code>ralenti.app/web</code>を開きます。インストールは不要です。",
         dk2="テレビで見るなら、上の一覧からテレビを選んでください。",
