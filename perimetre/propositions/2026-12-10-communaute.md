@@ -3,7 +3,7 @@
 - **Proposée le :** 2026-12-10, à la demande de l'utilisateur (« stratégie de communauté, réfléchis
   à un bot sur twitter, sur thread ou encore un discord »)
 - **Type :** acquisition
-- **Statut :** proposée
+- **Statut :** acceptée : Threads et Bluesky la semaine du 14 décembre (Threads peut-être avant), puis Discord
 
 ## Ce qu'on a à publier
 Le flux sait, chaque quart d'heure, qu'un résumé officiel vient de sortir, pour quel match, dans
@@ -107,4 +107,20 @@ sans score et une carte d'aperçu à nous. Juger après un mois sur les clics da
 seulement si les chiffres le justifient.
 
 ## Décision
-En attente de l'utilisateur.
+2026-12-10, l'utilisateur en direct : « oui, threads et bluesky d'abord, puis le discord. semaine
+prochaine. peut-être avant pour threads ».
+
+**Ordre de marche :**
+1. **L'utilisateur :**
+   - crée le compte Instagram et Threads « Ralenti » ;
+   - crée le compte Bluesky ;
+   - crée l'appli sur developers.facebook.com, pour l'accès à l'API Threads.
+
+   La validation par Meta est le délai le plus long : c'est pour cela que Threads peut partir
+   plus tôt.
+2. **Périmètre :** les modèles de messages et la liste des grosses affiches
+   (`perimetre/textes/reseaux.md`).
+3. **Android :**
+   - le script de publication dans le workflow du flux, avec les clés dans les secrets GitHub ;
+   - la carte d'aperçu `og:image` des pages de match.
+4. **Le Discord** ensuite.
