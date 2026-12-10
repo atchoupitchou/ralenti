@@ -1223,7 +1223,7 @@
 
   // ---------- TV player controls (PlayerScreen.kt): Ralenti's bar, seeking that speeds up, what's next ----------
 
-  var tvp = null, tvChained = false, tvListFromApp = false;  // chained: playing what came next, Back goes home (App.kt)  // { m, v, stage, ctl, bar, fill, time, icon, pos, dur, scrub, run, lastSeek, seekTimer, hideTimer, tick, started, ended, next, left }
+  var tvp = null, tvChained = false, tvListFromApp = false, tvSoundOk = false;  // chained: playing what came next, Back goes home (App.kt)  // { m, v, stage, ctl, bar, fill, time, icon, pos, dur, scrub, run, lastSeek, seekTimer, hideTimer, tick, started, ended, next, left }
   /** Ralenti's own bar over the video, a cover until the first frame (no spoiling title card), and
    *  at the end the next game of the league with a countdown. */
   function tvPlayerChrome(stage, m, v) {
@@ -1231,13 +1231,14 @@
     var cover = el("div", { class: "tvp-cover" }, el("img", { src: "../assets/logo.svg", alt: "" }),
       el("b", null, m.home + " – " + m.away), el("span", null, t("player_loading")));
     var icon = el("span", { class: "pp" });
-    var fill = el("i"), bar = el("div", { class: "bar" }, fill), time = el("span", { class: "time" });
+    var fill = el("i"), bar = el("div", { class: "prog" }, fill), time = el("span", { class: "time" });
     var src = source(v.src);
     var ctl = el("div", { class: "tvp-ctl" },
       el("div", { class: "row" }, icon, el("b", { class: "ti" }, m.home + " – " + m.away), el("span", { class: "src" }, src.short || src.name)),
       bar, el("div", { class: "row" }, time, el("span", { class: "keys" }, t("web_player_keys"))));
-    stage.appendChild(cover); stage.appendChild(ctl);
-    tvp = { m: m, v: v, stage: stage, ctl: ctl, bar: bar, fill: fill, time: time, icon: icon, cover: cover,
+    var top = el("div", { class: "tvp-top" }), mid = el("div", { class: "tvp-mid" });
+    stage.appendChild(top); stage.appendChild(mid); stage.appendChild(cover); stage.appendChild(ctl);
+    tvp = { m: m, v: v, stage: stage, ctl: ctl, bar: bar, fill: fill, time: time, icon: icon, cover: cover, top: top, mid: mid,
       pos: 0, dur: v.dur || 0, scrub: null, run: 0, lastSeek: 0, started: false, ended: false };
     tvp.tick = setInterval(tvpUpdate, 500);
     tvpShow();
@@ -1257,8 +1258,10 @@
     if (p && p.getCurrentTime) {
       tvp.pos = p.getCurrentTime() || 0;
       var d = p.getDuration && p.getDuration(); if (d > 0) tvp.dur = d;
-      // The cover goes at the first frame, or when the browser waits for an OK to start.
-      if (!tvp.started && ((tvpPlaying() && tvp.pos > 0) || tvp.stage.classList.contains("needs-ok"))) { tvp.started = true; tvp.cover.remove(); }
+      // The cover goes at the first frame; if the browser waits for an OK, the cover says so (UX:
+      // YouTube's own start screen showed through).
+      if (!tvp.started && tvpPlaying() && tvp.pos > 0) { tvp.started = true; tvp.cover.remove(); }
+      tvp.cover.classList.toggle("ok", tvp.stage.classList.contains("needs-ok"));
     }
     var at = tvp.scrub != null ? tvp.scrub : tvp.pos;
     tvp.fill.style.width = (tvp.dur > 0 ? Math.max(0, Math.min(1, at / tvp.dur)) * 100 : 0) + "%";
@@ -1266,13 +1269,17 @@
     tvp.ctl.classList.toggle("seeking", tvp.scrub != null);
     tvp.icon.className = "pp" + (tvpPlaying() ? " on" : "");
     if (!tvpPlaying()) tvp.ctl.classList.add("show");
+    var st = p && p.getPlayerState ? p.getPlayerState() : -1;
+    // YouTube shows its title and a big sign while paused, buffering or seeking: covered by ours.
+    tvp.mid.className = "tvp-mid" + (tvp.started && !tvp.ended && (st === 2 || st === 3 || tvp.scrub != null) ? " show" + (st === 2 && tvp.scrub == null ? " paused" : "") : "");
+    tvp.top.classList.toggle("show", tvp.ctl.classList.contains("show") || st !== 1);
   }
   /** Any key shows the bar; it hides 3 s later while playing. */
   function tvpShow() {
     if (!tvp) return;
     tvp.ctl.classList.add("show");
     clearTimeout(tvp.hideTimer);
-    tvp.hideTimer = setTimeout(function () { if (tvp && tvpPlaying() && tvp.scrub == null) tvp.ctl.classList.remove("show"); }, 3000);
+    tvp.hideTimer = setTimeout(function () { if (tvp && tvpPlaying() && tvp.scrub == null) { tvp.ctl.classList.remove("show"); tvpUpdate(); } }, 3000);
     tvpUpdate();
   }
   /** 10 s a press; 20 s from the 4th quick press; 30 s from the 7th or while held. The bar moves at
@@ -1318,7 +1325,7 @@
     var card = el("div", { class: "tvp-next" }, el("span", { class: "k" }, t("up_next")),
       el("b", null, n[0].home + " – " + n[0].away),
       el("span", { class: "m" }, [src.short || src.name, n[1].dur ? duration(n[1].dur) : null].filter(Boolean).join(" · ")),
-      el("div", { class: "bar" }, fill), left, el("span", { class: "m" }, t("up_next_keys")));
+      el("div", { class: "prog" }, fill), left, el("span", { class: "m" }, t("up_next_keys")));
     tvp.stage.appendChild(card);
     tvp.endedAt = Date.now();
     tvp.count = setInterval(function () {
@@ -1505,32 +1512,19 @@
       if (player.view !== forView || !document.getElementById("yt")) return;
       player.yt = new YT.Player("yt", {
         videoId: v.id,
-        playerVars: { autoplay: 1, playsinline: 1, rel: 0, iv_load_policy: 3, cc_load_policy: 0, mute: TV && view.name === "play" ? 1 : 0,
+        playerVars: { autoplay: 1, playsinline: 1, rel: 0, iv_load_policy: 3, cc_load_policy: 0, mute: TV && view.name === "play" && !tvSoundOk ? 1 : 0,
           controls: TV ? 0 : 1, fs: TV ? 0 : 1, disablekb: TV ? 1 : 0, hl: UI, origin: location.origin },
         events: {
           onReady: function (e) {
             player.ready = true; e.target.playVideo();
             noCaptions(e.target);
-            // A TV browser may refuse to start a video by itself (Samsung's, even after keys were
-            // pressed): with YouTube's controls hidden, nothing would show it. A play sign on the
-            // player then says OK starts it.
-            var p = e.target;
-            setTimeout(function () {
-              var st = p.getPlayerState ? p.getPlayerState() : -1;
-              // Blocked shows as unstarted or as endless buffering (Tizen 10).
-              if (player.yt === p && st !== 1 && st !== 2 && st !== 0) stage.classList.add("needs-ok");
-            }, 3000);
+            startWatch(e.target, stage);
           },
           onStateChange: function (e) {
             if (e.data === 1) stage.classList.remove("needs-ok");
             if (TV) {
               stage.classList.toggle("paused", e.data === 2);
-              if (e.data === 1) { noCaptions(e.target); soundBack(e.target, stage); }
-              // The sound back made the browser pause it (no gesture yet): muted again, and OK gives the sound.
-              if (e.data === 2 && player.unmutedAt && Date.now() - player.unmutedAt < 1500) {
-                player.unmutedAt = 0; player.needsSound = true;
-                e.target.mute(); e.target.playVideo(); stage.classList.add("muted");
-              }
+              if (e.data === 1) { player.userPaused = false; noCaptions(e.target); soundBack(e.target, stage); }
             }
             if (e.data === 0 && view.name === "play") tvpEnded();
             if (SHELL) toShell({ ralenti: "playing", on: e.data === 1 || e.data === 3 });
@@ -1565,6 +1559,7 @@
       player.yt = null;
     } else if (player.yt && player.ready && player.yt.loadVideoById) {
       player.yt.loadVideoById(v.id);
+      if (TV) startWatch(player.yt, player.stageEl);
     } else {
       startPlayer(stage, v);
     }
@@ -1576,18 +1571,56 @@
   function noCaptions(p) {
     try { if (p.unloadModule) { p.unloadModule("captions"); p.unloadModule("cc"); } } catch (e) { /* not loaded */ }
   }
-  /** Started muted to be allowed to start: the sound back once it plays. */
+  /** A TV browser may refuse to start a video by itself, and reports it as unstarted, cued, endless
+   *  buffering or paused, depending on the browser (Tizen 10 left YouTube's start screen). So: look
+   *  at what plays. Not playing with the sound: muted, which browsers allow; still not: the cover
+   *  says OK starts it. */
+  function startWatch(p, stage) {
+    if (!TV) {
+      setTimeout(function () { var st = p.getPlayerState ? p.getPlayerState() : -1; if (player.yt === p && st !== 1 && st !== 2 && st !== 0) stage.classList.add("needs-ok"); }, 3000);
+      return;
+    }
+    clearTimeout(player.watch);
+    var tries = 0;
+    (function check() {
+      player.watch = setTimeout(function () {
+        if (player.yt !== p || !p.getPlayerState) return;
+        var st = p.getPlayerState();
+        if (st === 1 || st === 0 || (st === 2 && player.userPaused)) return;
+        tries++;
+        if (p.isMuted && !p.isMuted()) { muteToPlay(p, stage); check(); }
+        else if (tries < 3) { p.playVideo(); check(); }
+        else stage.classList.add("needs-ok");
+      }, 1500);
+    })();
+  }
+  function muteToPlay(p, stage) {
+    tvSoundOk = false;
+    player.needsSound = true;
+    p.mute(); p.playVideo();
+    stage.classList.add("muted");
+  }
+  /** Started muted to be allowed to start: the sound back once it plays; if that stops it, muted
+   *  again and OK gives the sound. Once the sound played, the next videos start with it. */
   function soundBack(p, stage) {
     if (player.needsSound || !p.isMuted || !p.isMuted()) return;
-    player.unmutedAt = Date.now();
     p.unMute();
     stage.classList.remove("muted");
+    setTimeout(function () {
+      if (player.yt !== p || !p.getPlayerState) return;
+      if (p.getPlayerState() === 1) tvSoundOk = true; else if (!player.userPaused) muteToPlay(p, stage);
+    }, 1200);
   }
   function togglePlay() {
     var p = player.yt; if (!p || !p.getPlayerState) return;
     // Muted by the browser's rule: this OK is the gesture that brings the sound.
-    if (player.needsSound && p.unMute) { player.needsSound = false; p.unMute(); player.stageEl && player.stageEl.classList.remove("muted"); return; }
-    if (p.getPlayerState() === 1) p.pauseVideo(); else p.playVideo();
+    if (player.needsSound && p.unMute) {
+      player.needsSound = false; p.unMute(); player.stageEl && player.stageEl.classList.remove("muted");
+      if (p.getPlayerState() !== 1) p.playVideo();
+      return;
+    }
+    if (player.stageEl) player.stageEl.classList.remove("needs-ok");
+    if (p.getPlayerState() === 1) { player.userPaused = true; p.pauseVideo(); } else { player.userPaused = false; p.playVideo(); }
   }
   function seek(sec) {
     var p = player.yt; if (!p || !p.getCurrentTime) return;

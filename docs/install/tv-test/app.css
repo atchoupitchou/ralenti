@@ -802,8 +802,8 @@ html.tv .tvsrc-row.focusable:focus { background: var(--panel2); box-shadow: 0 0 
 .tvp-next .k { color: var(--accent); font-size: calc(15 * var(--dp)); letter-spacing: .15em; text-transform: uppercase; }
 .tvp-next .m { color: var(--muted); font-size: calc(16 * var(--dp)); }
 .tvp-next .in { color: #fff; font-size: calc(16 * var(--dp)); }
-.tvp-next .bar { width: calc(320 * var(--dp)); height: calc(5 * var(--dp)); border-radius: 3px; background: rgba(255,255,255,.2); margin-top: calc(18 * var(--dp)); overflow: hidden; }
-.tvp-next .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 1s linear; }
+.tvp-next .prog { width: calc(320 * var(--dp)); height: calc(5 * var(--dp)); border-radius: 3px; background: rgba(255,255,255,.2); margin-top: calc(18 * var(--dp)); overflow: hidden; }
+.tvp-next .prog i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 1s linear; }
 .tvp-ctl { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .3s;
   background: linear-gradient(transparent, rgba(0,0,0,.85)); padding: calc(60 * var(--dp)) calc(48 * var(--dp)) calc(64 * var(--dp));
   display: flex; flex-direction: column; gap: calc(10 * var(--dp)); }
@@ -815,12 +815,27 @@ html.tv .tvsrc-row.focusable:focus { background: var(--panel2); box-shadow: 0 0 
 .tvp-ctl .keys { font-size: calc(14 * var(--dp)); }
 .tvp-ctl .time { flex: 1; font-size: calc(14 * var(--dp)); }
 .tvp-ctl.seeking .time { font-size: calc(20 * var(--dp)); color: var(--accent); font-weight: 600; }
-.tvp-ctl .bar { height: calc(5 * var(--dp)); border-radius: 4px; background: rgba(255,255,255,.25); overflow: hidden; }
-.tvp-ctl.seeking .bar { height: calc(9 * var(--dp)); }
-.tvp-ctl .bar i { display: block; height: 100%; width: 0; background: var(--accent); }
+.tvp-ctl .prog { height: calc(5 * var(--dp)); border-radius: 4px; background: rgba(255,255,255,.25); overflow: hidden; }
+.tvp-ctl.seeking .prog { height: calc(9 * var(--dp)); }
+.tvp-ctl .prog i { display: block; height: 100%; width: 0; background: var(--accent); }
 .tvp-ctl .pp { width: calc(30 * var(--dp)); height: calc(30 * var(--dp)); flex: none; position: relative; }
 .tvp-ctl .pp::before { content: ""; position: absolute; left: calc(9 * var(--dp)); top: calc(6 * var(--dp)); border-style: solid; border-color: transparent transparent transparent #fff;
   border-width: calc(9 * var(--dp)) 0 calc(9 * var(--dp)) calc(15 * var(--dp)); }
 .tvp-ctl .pp.on::before { left: calc(8 * var(--dp)); top: calc(7 * var(--dp)); width: calc(5 * var(--dp)); height: calc(16 * var(--dp)); border: 0; background: #fff;
   box-shadow: calc(9 * var(--dp)) 0 0 #fff; }
 .tvp .stage > .tvp-ctl { top: auto; height: auto; }
+.tvp-top { position: absolute; left: 0; right: 0; top: 0; height: calc(110 * var(--dp)); z-index: 2; pointer-events: none; opacity: 0; transition: opacity .2s;
+  background: linear-gradient(rgba(0,0,0,.97) 55%, transparent); }
+.tvp-top.show { opacity: 1; }
+.tvp-mid { position: absolute; left: 50%; top: 50%; width: calc(130 * var(--dp)); height: calc(130 * var(--dp)); margin: calc(-65 * var(--dp)) 0 0 calc(-65 * var(--dp));
+  z-index: 2; border-radius: 50%; background: rgba(8,8,14,.96); display: none; pointer-events: none; }
+.tvp-mid.show { display: block; }
+.tvp-mid.paused::before, .tvp-mid.paused::after { content: ""; position: absolute; top: calc(43 * var(--dp)); width: calc(12 * var(--dp)); height: calc(44 * var(--dp)); background: #fff; border-radius: 2px; }
+.tvp-mid.paused::before { left: calc(45 * var(--dp)); }
+.tvp-mid.paused::after { right: calc(45 * var(--dp)); }
+.tvp-cover.ok span { display: none; }
+.tvp-cover.ok::after { content: "\25B6  OK"; margin-top: calc(10 * var(--dp)); padding: calc(10 * var(--dp)) calc(26 * var(--dp)); border-radius: calc(30 * var(--dp));
+  background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: calc(20 * var(--dp)); }
+.tvp .stage.muted .shield { z-index: 4; }
+.tvp .stage > .tvp-top { bottom: auto; height: calc(110 * var(--dp)); }
+.tvp .stage > .tvp-mid { inset: auto; left: 50%; top: 50%; width: calc(130 * var(--dp)); height: calc(130 * var(--dp)); }
