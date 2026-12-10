@@ -1,6 +1,6 @@
 {
  "saison": "2026-27",
- "regle": "Afficher seulement niveau officiel ou presse, si jusqua n'est pas passée et verifie a moins de 12 mois. Niveau flux = indice tiré des résumés publiés sur YouTube, non affiché, à confirmer.",
+ "regle": "Afficher seulement niveau officiel ou presse, si jusqua n'est pas passée et verifie a moins de 12 mois. Niveau flux = indice tiré des résumés publiés sur YouTube, non affiché, à confirmer. Les noms suivent la marque du diffuseur (CANAL+ en capitales). « langues » donne, quand les droits se partagent par langue, la langue de chaque diffuseur (code ISO 639-1), à afficher entre parenthèses dans la langue de la page.",
  "pays": [
   "FR",
   "BE",
@@ -33,7 +33,7 @@
    "ligue": "ucl",
    "pays": "FR",
    "diffuseurs": [
-    "Canal+"
+    "CANAL+"
    ],
    "niveau": "officiel",
    "source": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-broadcast-partners-list/",
@@ -222,7 +222,7 @@
    "ligue": "uel",
    "pays": "FR",
    "diffuseurs": [
-    "Canal+"
+    "CANAL+"
    ],
    "niveau": "officiel",
    "source": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-europa-league-tv-broadcast-partners-live/",
@@ -433,7 +433,11 @@
    "source": "https://www.premierleague.com/en/news/3703577/premier-league-broadcast-deals-for-2025-2028",
    "verifie": "2026-12-10",
    "jusqua": "2027-06-30",
-   "note": "selon la langue : CANAL+ en français, Sky Deutschland en allemand, Sky Italia en italien"
+   "langues": {
+    "CANAL+": "fr",
+    "Sky Deutschland": "de",
+    "Sky Italia": "it"
+   }
   },
   {
    "ligue": "epl",
