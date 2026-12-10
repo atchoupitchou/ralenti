@@ -583,8 +583,44 @@ details.old[open] summary em { transform: rotate(90deg); } details.old .g { marg
 .teams button { font: 600 .78rem/1 Barlow, system-ui, sans-serif; padding: .35rem .65rem; border-radius: 99px; border: 0; background: var(--panel); color: #c9d3cd; cursor: pointer; white-space: nowrap; }
 .teams button.on { background: #fff; color: var(--bg); }
 [hidden] { display: none !important; }
+.find { position: relative; margin: 0 0 1.4rem; }
+.find input { width: 100%; box-sizing: border-box; font: inherit; padding: .75rem 1rem; border-radius: 12px;
+  border: 1px solid #ffffff1f; background: var(--panel); color: #fff; }
+.find ul { list-style: none; margin: .3rem 0 0; padding: 0; position: absolute; left: 0; right: 0; z-index: 2;
+  background: #111a16; border: 1px solid #ffffff1f; border-radius: 12px; max-height: 20rem; overflow: auto; }
+.find li a { display: flex; gap: .6rem; align-items: center; padding: .55rem .9rem; color: #fff; text-decoration: none; }
+.find li a:hover, .find li a:focus { background: #ffffff12; }
+.find li small { color: #9aa59f; margin-left: auto; }
+.lt { font-size: 3rem; line-height: 1; margin: .4rem 0 .3rem; }
+.hd { display: flex; justify-content: space-between; align-items: center; gap: 1.2rem; } .hd .syn { margin: 0; }
+.tf input { padding-right: 2.6rem; } .tf input::-webkit-search-cancel-button { display: none; }
+.tf .clr { position: absolute; right: .35rem; top: .35rem; width: 2.1rem; height: 2.1rem; border: 0; border-radius: 8px; background: #ffffff14; color: #fff; font: 600 1.1rem/1 Barlow, system-ui, sans-serif; cursor: pointer; }
+.tf .clr:hover { background: #ffffff26; }
+.tf { width: 19rem; flex: none; margin: 0; } .tf ul { max-height: 18rem; } .tf li a { padding: .45rem .9rem; }
+.tf details summary { cursor: pointer; color: var(--accent); font-weight: 600; } .tf details ul { position: static; }
+.fr { display: flex; gap: .5rem; margin: 1.3rem 0 .9rem; }
+.fr .bk { flex: 0 0 2.6rem; border: 0; border-radius: 12px; background: var(--panel); color: #fff; font: 700 1.2rem/1 Barlow, system-ui, sans-serif; cursor: pointer; }
+.cards { display: flex; gap: .5rem; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; flex: 1; }
+.cards::-webkit-scrollbar { display: none; }
+.fc { flex: 0 0 calc((100% - 2.5rem) / 6); box-sizing: border-box; scroll-snap-align: end; display: flex; flex-direction: column; padding: .6rem .75rem; border-radius: 12px; background: var(--panel); color: var(--muted); font-size: .8rem; line-height: 1.35; text-decoration: none; border: 1.5px solid transparent; }
+.fc b { font: 800 1.4rem/1.1 "Big Shoulders", Impact, sans-serif; color: #fff; }
+.fc.on { background: #eef3ee; color: #3a4a40; } .fc.on b { color: var(--bg); }
+.fc.up { background: none; border-color: var(--accent); color: var(--accent); } .fc.up b { color: var(--accent); }
+a.fc:hover { border-color: #ffffff40; } a.fc.up:hover { border-color: var(--accent); }
+details.nx { padding: 0; }
+details.nx summary { display: flex; align-items: center; gap: .9rem; padding: .75rem 1.1rem; cursor: pointer; list-style: none; flex-wrap: wrap; }
+details.nx summary::-webkit-details-marker { display: none; }
+details.nx summary b { font: 800 1.25rem/1.1 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; }
+details.nx summary .e { color: #d8e2dc; font-size: .92rem; } details.nx summary em { font-style: normal; color: var(--accent); font-weight: 600; }
+details.nx summary .more { margin-left: auto; color: var(--accent); font-weight: 600; font-size: .92rem; }
+details.nx summary .more::after { content: " ▾"; } details.nx[open] summary .more::after { content: " ▴"; }
+details.nx .pg { padding: 0 1.1rem .8rem; } details.nx .eta { margin: 0 0 .7rem; font-size: .8rem; color: var(--muted); }
 @media (max-width: 40rem) { .teams { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); } .teams::-webkit-scrollbar { display: none; }
   .days, .g { grid-template-columns: 1fr; }
+  .hd { display: block; } .lt { font-size: 2.3rem; } .tf { width: auto; margin-top: .9rem; }
+  .fr .bk { display: none; } .fc { flex-basis: 30%; }
+  .cards { margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); scroll-padding-right: var(--gutter); }
+  details.nx summary { gap: .25rem .7rem; } details.nx summary .more { margin-left: 0; }
   .r { grid-template-columns: 2.4rem 1fr 2.6rem 1fr 2.2rem; gap: .35rem; font-size: .88rem; } details.old summary b { width: auto; } details.old summary .x { display: none; } }
 """
 
@@ -738,51 +774,45 @@ def french(games: list[dict], upcoming: list[dict]) -> dict | None:
         out = datetime.fromtimestamp(last.timestamp() + lag, PARIS)
         day = out - timedelta(hours=1) if out.hour == 0 else out
         at, short = f"{DAYS[day.weekday()]} {day.day} {clock(out)}", f"{DAYS[day.weekday()][:3]}. {clock(out)}"
+        line = f"{DAYS[day.weekday()][:3]}. {day.day} {clock(out)}"
     else:
         lag = median([v["published"] - when(g["date"]).timestamp() for g, v in pairs])
         at = about(lag)
         short = at.replace(" environ", "") + " après le match"
+        line = short
     if part:
         short += f", pour {k} match{'s' if k > 1 else ''} par journée"
-    return {"when": at, "short": short, "at_once": at_once and not part, "who": who, "part": part, "k": k,
-            "covered": covered}
+        line = short
+    return {"when": at, "short": short, "line": line, "at_once": at_once and not part, "who": who, "part": part,
+            "k": k, "covered": covered}
 
 
-def eta(league: str, games: list[dict], upcoming: list[dict]) -> str:
-    """When the highlights of the round to come should be out (see french), and the first
-    version of the others, wherever it plays."""
+def eta(games: list[dict], upcoming: list[dict], fr: dict | None) -> str:
+    """Under the strip, in small: when the first version of the other games comes, wherever it plays
+    ("Hors de France, en anglais : 2 h 30 environ après le coup d’envoi")."""
     if not upcoming:
         return ""
-    lines = []
-    fr = french(games, upcoming)
-    by_src, part, covered = bool(fr), bool(fr and fr["part"]), fr["covered"] if fr else set()
-    if fr:
-        who = fr["who"] + (f", pour {fr['k']} match{'s' if fr['k'] > 1 else ''} environ par journée" if part else "")
-        if fr["at_once"]:
-            lines.append(f"Résumés en français, visibles en France : <b>{fr['when']}</b>, "
-                         f"toute la journée d’un coup ({e(who)}).")
-        else:
-            lines.append(f"Résumés en français, visibles en France : <b>{fr['when']}</b> après le coup d’envoi ({e(who)}).")
-    # The first version of each game, wherever it plays.
-    others = [g for g in games if g["videos"] and not (by_src and part and id(g) in covered)]
+    part, covered = bool(fr and fr["part"]), fr["covered"] if fr else set()
+    others = [g for g in games if g["videos"] and not (part and id(g) in covered)]
     firsts = [(g, min(g["videos"], key=lambda v: v.get("published") or 1 << 40)) for g in others]
     firsts = [(g, v) for g, v in firsts if v.get("published")]
-    if firsts:
-        lag = median([v["published"] - when(g["date"]).timestamp() for g, v in firsts])
-        langs = {}
-        for _, v in firsts:
-            langs[v["lang"]] = langs.get(v["lang"], 0) + 1
-        lang = max(langs, key=langs.get)
-        here = sum(plays_here(v) for _, v in firsts) > len(firsts) / 2
-        fmt = "Les buts" if sum(v.get("fmt") == "short" for _, v in firsts) >= len(firsts) / 2 else "Les résumés"
-        what = "Les premières vidéos" if not by_src else f"Les autres : {fmt.lower()}" if part else fmt
-        lines.append(f"{what}, en {LANG.get(lang, lang)}{'' if here else ' et hors de France'} : "
-                     f"<b>{about(lag)}</b> après le coup d’envoi.")
-    return '<div class="eta">' + "<br>".join(lines) + "</div>" if lines else ""
+    if not firsts:
+        return ""
+    lag = median([v["published"] - when(g["date"]).timestamp() for g, v in firsts])
+    langs: dict[str, int] = {}
+    for _, v in firsts:
+        langs[v["lang"]] = langs.get(v["lang"], 0) + 1
+    lang = LANG.get(max(langs, key=langs.get), "")
+    here = sum(plays_here(v) for _, v in firsts) > len(firsts) / 2
+    what = (f"Hors de France, en {lang}" if not here else
+            f"Les autres versions, en {lang}" if fr else f"Les premières vidéos, en {lang}")
+    return f'<p class="eta">{what} : {about(lag)} après le coup d’envoi</p>'
 
 
 def current_box(league: str, current: list[dict], games: list[dict]) -> str:
-    """The round to come, or being played: games to come by day, those played as thin lines."""
+    """The round to come, or being played, on one line ringed in green: its dates, its games, when
+    the French highlights come; the programme (games by day, those played as thin lines) folded
+    under it, open while the round is being played."""
     if not current:
         return ""
     pages = {g["slug"]: g for g in games}
@@ -791,8 +821,13 @@ def current_box(league: str, current: list[dict], games: list[dict]) -> str:
     to_come = [c for c in current if c["status"] in ("SCHEDULED", "TIMED") and c not in late]
     label = round_label(current[0])
     started = bool(played)
-    head = (f'<div class="rh"><h2>{e(label)}</h2><span>{"en cours" if started else "à venir"} · '
-            f'{date_span(current)}</span></div>')
+    fr = french(games, to_come)
+    n = len(current) - len(late)
+    what = (f'résumés en français <em>{e(fr["line"])}</em>' if fr and to_come else
+            "" if not to_come else "pas de résumé visible en France")
+    bits = [f"{n} match{'s' if n > 1 else ''}"] + (["en cours"] if started else []) + ([what] if what else [])
+    head = (f'<summary><b>{e(short_label(label))} · {date_span(current)}</b>'
+            f'<span class="e">{" · ".join(bits)}</span><span class="more">Le programme</span></summary>')
     days: dict[str, list[dict]] = {}
     for c in to_come:
         d = when(c["date"])
@@ -800,7 +835,7 @@ def current_box(league: str, current: list[dict], games: list[dict]) -> str:
     cols = "".join(f'<div class="d"><h3>{e(day)}</h3>'
                    + "".join(f'<p data-t="{tkeys(c)}"><i>{hm(when(c["date"]))}</i>{e(c["home"]["name"])} – {e(c["away"]["name"])}</p>' for c in cs)
                    + "</div>" for day, cs in days.items())
-    body = head + eta(league, games, to_come)
+    body = eta(games, to_come, fr)
     if played:
         body += '<div class="g">' + "".join(row(league, g) for g in sorted(played, key=lambda g: g["date"])) + "</div>"
     if cols:
@@ -809,7 +844,8 @@ def current_box(league: str, current: list[dict], games: list[dict]) -> str:
         d = when(c["date"])
         body += (f'<p class="late" data-t="{tkeys(c)}">{e(c["home"]["name"])} – {e(c["away"]["name"])} : '
                  f'reporté au {d.day} {SHORT_MONTHS[d.month - 1]}</p>')
-    return f'<section class="nx" id="{anchor(label)}">{body}</section>'
+    return (f'<details class="nx" id="{anchor(label)}"{" open" if started else ""}>{head}'
+            f'<div class="pg">{body}</div></details>')
 
 
 def league_page(league: str, games: list[dict], current: list[dict] | None = None,
@@ -826,23 +862,27 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
     rounds.pop(now_label, None)  # shown whole, with what is still to come, in the box on top
     shown = [g for gs in rounds.values() for g in gs if g["videos"]]
     n, nv = len(shown), sum(len(g["videos"]) for g in shown)
-    here = sum(1 for g in shown if any(plays_here(v) for v in g["videos"]))
+    here = sum(1 for g in shown for v in g["videos"] if plays_here(v))
     first = min((when(g["date"]) for g in games), default=None)
     season = ""
     if first:
         y = first.year if first.month >= 7 else first.year - 1
         season = f"Saison {y}-{str(y + 1)[2:]} · " if league != "brasileirao" else f"Saison {first.year} · "
-    syn = (f'<p class="syn">{season}<b>{n} matchs</b> en {len(rounds)} journée{"s" if len(rounds) > 1 else ""} · '
-           f'<b>{nv} versions</b> · '
-           + ("chaque match visible en France" if n and here == n else f"{here} visibles en France") + "</p>")
+    syn = (f'<p class="syn">{season}<b>{n} matchs</b> · <b>{nv} versions</b>'
+           + (f", dont {here} visibles en France" if here < nv else ", toutes visibles en France") + "</p>")
     labels = list(rounds)
     latest = labels[0] if labels else None
-    strip = "".join(f'<a href="#{anchor(l)}"{" class=on" if l == latest else ""}>{e(short_label(l))}</a>'
+
+    def card(label: str, gs: list[dict], cls: str, last: str) -> str:
+        return (f'<a class="fc{cls}" href="#{anchor(label)}"><b>{e(short_label(label))}</b>'
+                f'<span>{date_span(gs)}</span><span>{last}</span></a>')
+    cards = "".join(card(l, rounds[l], " on" if l == latest else "", f"{sum(goals(g) for g in rounds[l])} buts")
                     for l in reversed(labels))
     if current:
         started = any(c["status"] not in ("SCHEDULED", "TIMED") for c in current)
-        strip += (f'<a class="up" href="#{anchor(now_label)}">{e(short_label(now_label))} · '
-                  f'{"en cours" if started else "à venir"}</a>')
+        cards += card(now_label, current, " up", "en cours" if started else "à venir")
+    frise = (f'<div class="fr"><button type="button" class="bk" aria-label="Journées précédentes" hidden>‹</button>'
+             f'<nav class="cards" aria-label="Journées">{cards}</nav></div>') if cards else ""
     parts = [current_box(league, current, games)]
     for k, (label, gs) in enumerate(rounds.items()):
         best_g = must_see(gs)
@@ -862,13 +902,12 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
         parts.append("</div>")
     body = f"""<style>{LEAGUE_CSS}</style>
 <nav class="crumbs"><a href="/">Ralenti</a> › <a href="/match/">Matchs</a> › {e(lname)}</nav>
-<h1>Résumés {e(de(the))}</h1>
-{syn}
-<nav class="strip" aria-label="Journées">{strip}</nav>
-{team_bar(league, games, current)}
+<h1 class="lt">Résumés {e(de(the))}</h1>
+<div class="hd">{syn}{team_bar(league, games, current)}</div>
+{frise}
 {"".join(parts)}
 <div class="cta"><span>Tous ces résumés sur ta télé, dans l’ordre de tes ligues.</span><a class="btn" href="/">Découvrir Ralenti</a></div>
-<script>{OPEN_JS}{TEAMS_JS}</script>"""
+<script>{OPEN_JS}{TEAMS_JS}{FRISE_JS}</script>"""
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Ralenti", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": "Matchs", "item": SITE + "/match/"},
@@ -879,31 +918,41 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
 
 
 def team_bar(league: str, games: list[dict], current: list[dict]) -> str:
-    """One line of team chips under the rounds: All first, then each club; shown by TEAMS_JS."""
+    """"Filtrer par équipe…", the same field as on /match/; without JavaScript, a "Choisir une équipe"
+    link opening the list (?equipe=KEY keeps the choice)."""
     clubs = sorted({(t["key"], t["name"]) for g in list(games) + list(current) for t in (g["home"], g["away"])
-                    if t.get("key")}, key=lambda c: c[1])
+                    if t.get("key")}, key=lambda c: norm_name(c[1]))
     if len(clubs) < 3:
         return ""
-    chips = '<button type="button" class="on" data-k="" aria-pressed="true">Toutes</button>' + "".join(
-        f'<button type="button" data-k="{e(k)}" aria-pressed="false">{e(n)}</button>' for k, n in clubs)
-    return f'<nav class="teams" data-league="{e(league)}" aria-label="Équipes" hidden>{chips}</nav>'
+    items = "".join(f'<li><a href="?equipe={e(k)}" data-k="{e(k)}">{e(n)}</a></li>' for k, n in clubs)
+    return (f'<div class="find tf" data-league="{e(league)}">'
+            '<input type="search" aria-label="Filtrer par équipe" placeholder="⌕ Filtrer par équipe…" hidden>'
+            '<button type="button" class="clr" aria-label="Toutes les équipes" hidden>×</button>'
+            f'<details><summary>Choisir une équipe</summary><ul>{items}</ul></details></div>')
 
 
 # One team: only its games, every round (folded ones opened for it), and its next game only in
-# the box of the round to come. Remembered per league.
+# the programme of the round to come. Remembered per league; ?equipe=KEY picks it.
 TEAMS_JS = """(function () {
-  var bar = document.querySelector(".teams");
-  if (!bar) return;
-  var key = "ralenti.team." + bar.dataset.league, olds = [].slice.call(document.querySelectorAll("details.old"));
-  var wasOpen = olds.map(function (d) { return d.open; });
+  var box = document.querySelector(".tf");
+  if (!box) return;
+  var input = box.querySelector("input"), det = box.querySelector("details"), list = box.querySelector("ul");
+  var links = [].slice.call(list.querySelectorAll("a")), names = {};
+  links.forEach(function (a) { names[a.dataset.k] = a.textContent; });
+  var key = "ralenti.team." + box.dataset.league, olds = [].slice.call(document.querySelectorAll("details.old"));
+  var wasOpen = olds.map(function (d) { return d.open; }), nx = document.querySelector("details.nx");
+  var nxOpen = nx && nx.open;
+  function norm(s) { return s.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase(); }
   function has(el, k) { return el.dataset.t.split(" ").indexOf(k) >= 0; }
+  var clr = box.querySelector(".clr");
   function pick(k, store) {
-    [].forEach.call(bar.children, function (b) { var on = b.dataset.k === k; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    input.value = k ? names[k] : ""; clr.hidden = !k;
     [].forEach.call(document.querySelectorAll(".r[data-t]"), function (r) { r.hidden = !!k && !has(r, k); });
     var next = null;
     [].forEach.call(document.querySelectorAll(".nx .d p[data-t]"), function (p) {
       var show = !k || (!next && has(p, k)); if (k && show) next = p; p.hidden = !show; });
     [].forEach.call(document.querySelectorAll(".nx .d"), function (d) { d.hidden = !d.querySelector("p:not([hidden])"); });
+    if (nx) nx.open = k ? !!next || !!nx.querySelector(".r:not([hidden])") : nxOpen;
     [].forEach.call(document.querySelectorAll(".hl"), function (h) { h.hidden = !!k; });
     [].forEach.call(document.querySelectorAll("section.rd"), function (s) { s.hidden = !!k && !s.querySelector(".r:not([hidden])"); });
     olds.forEach(function (d, i) {
@@ -912,12 +961,42 @@ TEAMS_JS = """(function () {
     });
     if (store) try { k ? localStorage.setItem(key, k) : localStorage.removeItem(key); } catch (e) {}
   }
-  bar.addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (b) pick(b.dataset.k, true); });
-  bar.hidden = false;
+  // The field: typing shows the clubs that match; picking one filters the page, emptying it shows all.
+  box.removeChild(det); box.appendChild(list); list.hidden = true; input.hidden = false;
+  input.addEventListener("input", function () {
+    var q = norm(input.value.trim()), n = 0;
+    clr.hidden = !q;
+    if (!q) { pick("", true); list.hidden = true; return; }
+    links.forEach(function (a) { var on = norm(a.textContent).indexOf(q) >= 0; a.parentNode.hidden = !on; n += on; });
+    list.hidden = !n;
+  });
+  input.addEventListener("focus", function () { if (!input.value) { links.forEach(function (a) { a.parentNode.hidden = false; }); list.hidden = false; } });
+  input.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { var a = links.filter(function (a) { return !a.parentNode.hidden; })[0]; if (a && !list.hidden) a.click(); } });
+  document.addEventListener("click", function (ev) { if (!box.contains(ev.target)) list.hidden = true; });
+  list.addEventListener("click", function (ev) {
+    var a = ev.target.closest("a"); if (!a) return;
+    ev.preventDefault(); list.hidden = true; pick(a.dataset.k, true); input.blur();
+    try { history.replaceState(null, "", "?equipe=" + encodeURIComponent(a.dataset.k)); } catch (e) {}
+  });
+  clr.addEventListener("click", function () {
+    pick("", true); list.hidden = true; try { history.replaceState(null, "", location.pathname); } catch (e) {} });
+  input.addEventListener("search", function () { if (!input.value) { pick("", true); try { history.replaceState(null, "", location.pathname); } catch (e) {} } });
   var asked = new URLSearchParams(location.search).get("equipe");
   var saved = null; try { saved = localStorage.getItem(key); } catch (e) {}
-  if (asked && bar.querySelector('[data-k="' + asked.replace(/"/g, "") + '"]')) pick(asked, true);
-  else if (saved && bar.querySelector('[data-k="' + saved.replace(/"/g, "") + '"]')) pick(saved, false);
+  if (asked && names[asked]) pick(asked, true);
+  else if (saved && names[saved]) pick(saved, false);
+})();"""
+
+
+# The rounds as cards: open on the latest, ‹ scrolls back to the older ones.
+FRISE_JS = """(function () {
+  var fr = document.querySelector(".fr");
+  if (!fr) return;
+  var cards = fr.querySelector(".cards"), back = fr.querySelector(".bk");
+  cards.scrollLeft = cards.scrollWidth;
+  function show() { back.hidden = cards.scrollLeft < 4; }
+  back.addEventListener("click", function () { cards.scrollBy({ left: -cards.clientWidth * .8, behavior: "smooth" }); });
+  cards.addEventListener("scroll", show); show();
 })();"""
 
 
@@ -940,14 +1019,6 @@ CUPS = {"ucl", "uel", "uecl"}
 
 INDEX_CSS = """
 .syn2 { color: #9aa59f; margin: .2rem 0 1.2rem; } .syn2 b { color: #fff; }
-.find { position: relative; margin: 0 0 1.4rem; }
-.find input { width: 100%; box-sizing: border-box; font: inherit; padding: .75rem 1rem; border-radius: 12px;
-  border: 1px solid #ffffff1f; background: var(--panel); color: #fff; }
-.find ul { list-style: none; margin: .3rem 0 0; padding: 0; position: absolute; left: 0; right: 0; z-index: 2;
-  background: #111a16; border: 1px solid #ffffff1f; border-radius: 12px; max-height: 20rem; overflow: auto; }
-.find li a { display: flex; gap: .6rem; align-items: center; padding: .55rem .9rem; color: #fff; text-decoration: none; }
-.find li a:hover, .find li a:focus { background: #ffffff12; }
-.find li small { color: #9aa59f; margin-left: auto; }
 .bd { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 8px; color: #fff;
   font: 700 .72rem/1 Barlow, system-ui, sans-serif; flex: none; }
 .wk { border: 1.5px solid var(--accent); border-radius: 14px; padding: .9rem 1rem .4rem; margin-bottom: 1.6rem;
