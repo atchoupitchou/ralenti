@@ -27,9 +27,9 @@ BATCH = 10000  # IndexNow's limit per call
 
 
 def pages(site: Path) -> dict[str, Path]:
-    """url -> file, for the match pages and the VPN pages (every language)."""
+    """url -> file, for the match pages and the VPN pages (every language of each)."""
     out = {}
-    for f in sorted(site.glob("match/**/index.html")) + sorted(site.glob("vpn/**/index.html")) + sorted(site.glob("*/vpn/**/index.html")):
+    for f in sorted(site.glob("match/**/index.html")) + sorted(site.glob("*/match/**/index.html")) + sorted(site.glob("vpn/**/index.html")) + sorted(site.glob("*/vpn/**/index.html")):
         rel = f.parent.relative_to(site).as_posix()
         out[f"{SITE}/{rel}/"] = f
     return out
