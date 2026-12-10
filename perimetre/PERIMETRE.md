@@ -1,6 +1,6 @@
 # Ce que Ralenti couvre aujourd'hui
 
-*État au 9 décembre 2026, appli 0.13.0 (Belgique, Grèce, chaînes de clubs pour la C1, journal des nouveautés, canal de test). À tenir à jour à chaque ajout ou retrait.*
+*État au 10 décembre 2026, appli 0.17.0 (13 langues, J1 en japonais) ; avant : 0.13.0 (Belgique, Grèce, chaînes de clubs pour la C1, journal des nouveautés, canal de test). À tenir à jour à chaque ajout ou retrait.*
 
 ## En une phrase
 
@@ -10,20 +10,22 @@ visible dans ton pays. Gratuit, sans pub, sans compte.
 
 ## Langues
 
-- **Interface (appli Android, appli web, site) : 9.** Français, anglais, allemand, espagnol,
-  italien, portugais du Portugal, portugais du Brésil (0.7.0), thaï, vietnamien. Chaque texte
-  existe dans les neuf. Les traductions thaïes, vietnamiennes et brésiliennes n'ont pas été
-  relues par une personne de langue maternelle.
-- **À venir (règle du 9 décembre : une ligue apporte la langue de son pays) :** japonais avec la
-  J1 (lancé), puis arabe pour la Saudi Pro League (après le japonais, avec une mise en page de
-  droite à gauche), puis coréen avec la K League en février.
-- **En cours (décidé le 9 décembre) :** néerlandais, turc et grec. Le site d'installation les
-  parle depuis la 0.13.0, et l'appli web est prête. Dans l'appli Android, ils sont en test depuis
-  la 0.17.0-test.5 (10 décembre) : le grec s'affiche dans la police du système, car nos polices
-  n'ont pas de grec. Ils sortiront en public dans la 0.17.0, d'un bloc avec le japonais et la
-  chaîne japonaise de J1 (décision de l'utilisateur). Le journal des nouveautés
-  est sur `ralenti.app/nouveautes/`.
-- **Commentaire des vidéos : 11.** Les huit ci-dessus, plus néerlandais, turc et arabe.
+- **Interface (appli Android, appli web, site) : 13** depuis la 0.17.0 (10 décembre 2026) :
+  - français, anglais, allemand, espagnol, italien ;
+  - portugais du Portugal, portugais du Brésil (0.7.0) ;
+  - thaï, vietnamien ;
+  - japonais, néerlandais, turc, grec (0.17.0).
+
+  Le grec s'affiche dans la police du système, car nos polices n'ont pas de grec. Les traductions
+  thaïe, vietnamienne, brésilienne, japonaise, néerlandaise, turque et grecque n'ont pas été relues
+  par une personne de langue maternelle. Le journal des nouveautés est sur `ralenti.app/nouveautes/`.
+- **À venir (règle du 9 décembre : une ligue apporte la langue de son pays) :**
+  - l'arabe, pour la Saudi Pro League, avec une mise en page de droite à gauche
+    (`perimetre/propositions/2026-12-10-arabe.md`) ;
+  - le coréen, avec la K League, en février.
+- **Commentaire des vidéos : 12.** Les langues de l'interface sauf le grec, plus l'arabe :
+  français, anglais, allemand, espagnol, italien, portugais, thaï, vietnamien, néerlandais, turc,
+  japonais (J1, 0.17.0), arabe.
 - **Pages de matchs** (`ralenti.app/match/<ligue>/…`, 8 compétitions) : en français seulement, et elles répondent à la
   question « où voir ce match depuis la France ».
 
