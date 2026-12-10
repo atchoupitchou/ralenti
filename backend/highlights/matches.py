@@ -53,7 +53,21 @@ CREATE TABLE IF NOT EXISTS fd_matches (
     stage TEXT                -- REGULAR_SEASON, LEAGUE_STAGE, LAST_16...
 );
 CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT);
+-- The table now, from football-data.org (one call per league and hour, when the quota allows).
+CREATE TABLE IF NOT EXISTS fd_standings (
+    league TEXT NOT NULL, team_key TEXT NOT NULL,
+    position INTEGER NOT NULL, points INTEGER NOT NULL, played INTEGER NOT NULL,
+    updated INTEGER NOT NULL,
+    PRIMARY KEY (league, team_key)
+);
+-- What the organiser's own API adds to a game (UEFA for the Champions League): stadium, scorers.
+CREATE TABLE IF NOT EXISTS org_details (
+    fd_id INTEGER PRIMARY KEY, stadium TEXT, city TEXT, scorers TEXT, updated INTEGER NOT NULL
+);
 """
+# The organiser's API for a competition with match pages: UEFA's competition id.
+UEFA_DETAILS = {"ucl": 1}
+CALLS_PER_RUN = 9  # football-data.org: 10 calls a minute on the free plan
 
 
 def ensure_schema(db: sqlite3.Connection) -> None:
@@ -63,6 +77,12 @@ def ensure_schema(db: sqlite3.Connection) -> None:
     if "stage" not in {r[1] for r in db.execute("PRAGMA table_info(fd_matches)")}:
         db.execute("ALTER TABLE fd_matches ADD COLUMN stage TEXT")  # added Dec 2026, for the rounds
         db.execute("DELETE FROM meta WHERE k LIKE 'fd_fetched:%'")  # fetch again to fill it
+        db.commit()
+    cols = {r[1] for r in db.execute("PRAGMA table_info(fd_matches)")}
+    if "referee" not in cols:  # added Dec 2026, for the match facts
+        for c in ("ht_home INTEGER", "ht_away INTEGER", "referee TEXT"):
+            db.execute(f"ALTER TABLE fd_matches ADD COLUMN {c}")
+        db.execute("DELETE FROM meta WHERE k LIKE 'fd_fetched:%'")
         db.commit()
 
 
@@ -95,12 +115,15 @@ def fetch(db: sqlite3.Connection, token: str, now: int | None = None) -> int:
     """Refresh fd_matches for each league, at most once an hour. Returns the games stored."""
     now = now or int(time.time())
     ensure_schema(db)
-    stored = 0
+    stored, calls = 0, 0
     for league, code in COMPETITIONS.items():
         # Per league, so a league just added is fetched on the next run.
         last = db.execute("SELECT v FROM meta WHERE k=?", (f"fd_fetched:{league}",)).fetchone()
         if last and now - int(last[0]) < FETCH_EVERY:
             continue
+        if calls >= CALLS_PER_RUN:
+            break
+        calls += 1
         req = urllib.request.Request(f"{API}/competitions/{code}/matches",
                                      headers={"X-Auth-Token": token, "User-Agent": "ralenti-crawler"})
         try:
@@ -114,6 +137,8 @@ def fetch(db: sqlite3.Connection, token: str, now: int | None = None) -> int:
             continue
         for m in data.get("matches", []):
             home, away, full = m["homeTeam"], m["awayTeam"], m["score"]["fullTime"]
+            half = m["score"].get("halfTime") or {}
+            ref = next((r.get("name") for r in m.get("referees") or [] if r.get("type") == "REFEREE"), None)
             hk, ak = team_key(league, home), team_key(league, away)
             for t, k in ((home, hk), (away, ak)):
                 if k is None and t.get("name"):
@@ -121,16 +146,111 @@ def fetch(db: sqlite3.Connection, token: str, now: int | None = None) -> int:
                                 league, t["name"], t.get("id"))
             db.execute(
                 "INSERT OR REPLACE INTO fd_matches (id, league, kickoff, matchday, status, home_id, home_name, "
-                "home_key, away_id, away_name, away_key, score_home, score_away, updated, stage) "
-                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                "home_key, away_id, away_name, away_key, score_home, score_away, updated, stage, "
+                "ht_home, ht_away, referee) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (m["id"], league, int(datetime.fromisoformat(m["utcDate"].replace("Z", "+00:00")).timestamp()),
                  m.get("matchday"), m["status"], home.get("id"), home.get("shortName") or home.get("name"), hk,
                  away.get("id"), away.get("shortName") or away.get("name"), ak,
-                 full.get("home"), full.get("away"), now, m.get("stage")))
+                 full.get("home"), full.get("away"), now, m.get("stage"), half.get("home"), half.get("away"), ref))
             stored += 1
         db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (f"fd_fetched:{league}", str(now)))
         db.commit()
+    # The tables, with the calls left this run: games come first, the tables wait for a quieter run.
+    for league, code in COMPETITIONS.items():
+        if calls >= CALLS_PER_RUN:
+            break
+        last = db.execute("SELECT v FROM meta WHERE k=?", (f"fd_standings:{league}",)).fetchone()
+        if last and now - int(last[0]) < FETCH_EVERY:
+            continue
+        calls += 1
+        try:
+            fetch_standings(db, league, code, token, now)
+        except urllib.error.HTTPError as exc:
+            log.warning("football-data standings %s: %s", code, exc)
+            if exc.code == 429:
+                break
     return stored
+
+
+def fetch_standings(db: sqlite3.Connection, league: str, code: str, token: str, now: int) -> None:
+    """The league's whole table now (TOTAL; the Champions League's league phase is one table)."""
+    req = urllib.request.Request(f"{API}/competitions/{code}/standings",
+                                 headers={"X-Auth-Token": token, "User-Agent": "ralenti-crawler"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        data = json.load(r)
+    tables = [t for t in data.get("standings", []) if t.get("type") == "TOTAL"]
+    if len(tables) != 1:  # groups or none: no single table to quote
+        return
+    db.execute("DELETE FROM fd_standings WHERE league=?", (league,))
+    for row in tables[0]["table"]:
+        key = team_key(league, row["team"])
+        if key:
+            db.execute("INSERT OR REPLACE INTO fd_standings VALUES (?,?,?,?,?,?)",
+                       (league, key, row["position"], row["points"], row["playedGames"], now))
+    db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (f"fd_standings:{league}", str(now)))
+    db.commit()
+
+
+def fetch_details(db: sqlite3.Connection, now: int | None = None) -> int:
+    """Stadium and scorers from the organiser's API (UEFA for the Champions League), once an
+    hour, matched to football-data's games by kick-off and teams. Returns the games filled."""
+    now = now or int(time.time())
+    ensure_schema(db)
+    filled = 0
+    for league, comp in UEFA_DETAILS.items():
+        last = db.execute("SELECT v FROM meta WHERE k=?", (f"org_fetched:{league}",)).fetchone()
+        if last and now - int(last[0]) < FETCH_EVERY:
+            continue
+        games = {(g["kickoff"], g["home_key"], g["away_key"]): g["id"] for g in db.execute(
+            "SELECT id, kickoff, home_key, away_key FROM fd_matches WHERE league=?", (league,))}
+        year = datetime.fromtimestamp(now, timezone.utc)
+        season = year.year + 1 if year.month >= 7 else year.year
+        offset = 0
+        while True:
+            url = (f"https://match.uefa.com/v5/matches?competitionId={comp}&seasonYear={season}"
+                   f"&limit=200&offset={offset}&order=ASC")
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (ralenti)", "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                page = json.load(r)
+            for m in page:
+                filled += _uefa_details(db, league, m, games, now)
+            if len(page) < 200:
+                break
+            offset += 200
+        db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (f"org_fetched:{league}", str(now)))
+        db.commit()
+    return filled
+
+
+def _uefa_details(db, league: str, m: dict, games: dict, now: int) -> int:
+    def key(t: dict) -> str | None:
+        return team_key(league, {"name": t.get("internationalName"),
+                                 "shortName": ((t.get("translations") or {}).get("displayName") or {}).get("EN")})
+    home, away = m.get("homeTeam") or {}, m.get("awayTeam") or {}
+    ko = int(datetime.fromisoformat(m["kickOffTime"]["dateTime"].replace("Z", "+00:00")).timestamp())
+    hk, ak = key(home), key(away)
+    fd_id = next((i for (k, h, a), i in games.items() if abs(k - ko) <= 600 and h == hk and a == ak), None)
+    if not fd_id or not hk or not ak:
+        return 0
+    st = m.get("stadium") or {}
+    names = (st.get("translations") or {}).get("officialName") or {}
+    city = ((st.get("city") or {}).get("translations") or {}).get("name") or {}
+    scorers = []
+    for g in ((m.get("playerEvents") or {}).get("scorers") or []):
+        t = g.get("time") or {}
+        if t.get("minute") is None:
+            continue
+        side = "home" if str(g.get("teamId")) == str(home.get("id")) else "away" if str(g.get("teamId")) == str(away.get("id")) else None
+        if side is None:
+            continue
+        minute = f'{t["minute"]}+{t["injuryMinute"]}' if t.get("injuryMinute") else str(t["minute"])
+        scorers.append({"side": side, "name": (g.get("player") or {}).get("internationalName"),
+                        "minute": minute, "type": g.get("goalType")})
+    db.execute("INSERT OR REPLACE INTO org_details VALUES (?,?,?,?,?)",
+               (fd_id, (names.get("FR") or names.get("EN") or "").strip() or None,
+                (city.get("FR") or city.get("EN") or "").strip() or None,
+                json.dumps(scorers, ensure_ascii=False) if m.get("status") == "FINISHED" else None, now))
+    return 1
 
 
 def _video(r: sqlite3.Row, c) -> dict:
@@ -174,7 +294,8 @@ def build_pages(db: sqlite3.Connection, now: int | None = None) -> dict[str, lis
             return {"key": key, "name": name, "slug": slugify(name)}
 
         home, away = team(g["home_key"]), team(g["away_key"])
-        pages.setdefault(league, []).append({
+        facts = _facts(db, g)
+        pages.setdefault(league, []).append({**facts,
             "slug": f"{day:%Y-%m-%d}-{home['slug']}-{away['slug']}",
             "league": league, "fd_id": g["id"], "status": g["status"],
             "date": f"{day:%Y-%m-%dT%H:%M:%SZ}", "matchday": g["matchday"],
@@ -185,6 +306,45 @@ def build_pages(db: sqlite3.Connection, now: int | None = None) -> dict[str, lis
             "checked": now,
         })
     return pages
+
+
+def _facts(db: sqlite3.Connection, g: sqlite3.Row) -> dict:
+    """A finished game's sure facts, each only when its source has it: half-time score and
+    referee (football-data.org), stadium and scorers (the organiser), and each team's rank and
+    points just after this game (only while the table has counted exactly the games up to it)."""
+    out: dict = {}
+    if g["ht_home"] is not None and g["ht_away"] is not None:
+        out["halftime"] = {"home": g["ht_home"], "away": g["ht_away"]}
+    if g["referee"]:
+        out["referee"] = g["referee"]
+    d = db.execute("SELECT * FROM org_details WHERE fd_id=?", (g["id"],)).fetchone()
+    if d:
+        if d["stadium"]:
+            out["stadium"] = {"name": d["stadium"], "city": d["city"]}
+        if d["scorers"]:
+            sc = json.loads(d["scorers"])
+            # Only when they add up to the final score: a missing goal would make the list wrong.
+            if (sum(1 for x in sc if x["side"] == "home"), sum(1 for x in sc if x["side"] == "away")) == (g["score_home"], g["score_away"]):
+                out["scorers"] = sc
+    table = {}
+    for side in ("home", "away"):
+        key = g[f"{side}_key"]
+        row = db.execute("SELECT * FROM fd_standings WHERE league=? AND team_key=?", (g["league"], key)).fetchone()
+        if not row:
+            continue
+        played = db.execute(
+            "SELECT COUNT(*) FROM fd_matches WHERE league=? AND status='FINISHED' AND kickoff<=? "
+            "AND COALESCE(stage, 'REGULAR_SEASON') IN ('REGULAR_SEASON', 'LEAGUE_STAGE') "
+            "AND (home_key=? OR away_key=?)", (g["league"], g["kickoff"], key, key)).fetchone()[0]
+        later = db.execute(
+            "SELECT COUNT(*) FROM fd_matches WHERE league=? AND status='FINISHED' AND kickoff>? "
+            "AND COALESCE(stage, 'REGULAR_SEASON') IN ('REGULAR_SEASON', 'LEAGUE_STAGE') "
+            "AND (home_key=? OR away_key=?)", (g["league"], g["kickoff"], key, key)).fetchone()[0]
+        if not later and played == row["played"]:
+            table[side] = {"position": row["position"], "points": row["points"]}
+    if len(table) == 2 and (g["stage"] or "REGULAR_SEASON") in ("REGULAR_SEASON", "LEAGUE_STAGE"):
+        out["table"] = table
+    return out
 
 
 PLAYING = ("SCHEDULED", "TIMED", "IN_PLAY", "PAUSED")

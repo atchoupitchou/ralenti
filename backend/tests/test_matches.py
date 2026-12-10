@@ -80,3 +80,31 @@ def test_current_round_moves_on_when_statuses_lag(tmp_path):
     assert [g["matchday"] for g in cur["ucl"]] == [7]
     # Within 3 h of kick-off, the round is still being played.
     assert [g["matchday"] for g in matches.current_rounds(db, now - 25 * 3600)["ucl"]] == [6, 6]
+
+
+def test_facts_only_what_is_sure(tmp_path):
+    """Half-time and referee as given; scorers only when they add up to the score; the table only
+    while it has counted exactly the games up to this one."""
+    import json
+    import sqlite3
+    from highlights import matches
+    db = sqlite3.connect(tmp_path / "t.db")
+    db.row_factory = sqlite3.Row
+    matches.ensure_schema(db)
+    ins = ("INSERT INTO fd_matches (id, league, kickoff, matchday, status, home_key, away_key, home_name, away_name, "
+           "score_home, score_away, ht_home, ht_away, referee, stage, updated) "
+           "VALUES (?, 'ligue1', ?, ?, 'FINISHED', ?, ?, 'A', 'B', ?, ?, ?, ?, ?, 'REGULAR_SEASON', 0)")
+    db.execute(ins, (1, 1000, 1, "A", "B", 2, 1, 1, 0, "Ref One"))
+    db.execute(ins, (2, 2000, 2, "B", "A", 0, 0, None, None, None))
+    for k, pos, pts in (("A", 1, 4), ("B", 2, 1)):
+        db.execute("INSERT INTO fd_standings VALUES ('ligue1', ?, ?, ?, 2, 0)", (k, pos, pts))
+    db.execute("INSERT INTO org_details VALUES (1, 'Stade', 'Ville', ?, 0)",
+               (json.dumps([{"side": "home", "name": "X", "minute": "3", "type": "SCORED"}]),))
+    g1, g2 = (db.execute("SELECT * FROM fd_matches WHERE id=?", (i,)).fetchone() for i in (1, 2))
+    f1, f2 = matches._facts(db, g1), matches._facts(db, g2)
+    assert f1["halftime"] == {"home": 1, "away": 0} and f1["referee"] == "Ref One"
+    assert f1["stadium"] == {"name": "Stade", "city": "Ville"}
+    assert "scorers" not in f1  # one goal listed for three scored
+    assert "table" not in f1  # both teams played again since
+    assert f2["table"] == {"home": {"position": 2, "points": 1}, "away": {"position": 1, "points": 4}}
+    assert "halftime" not in f2 and "referee" not in f2
