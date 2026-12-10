@@ -14,6 +14,8 @@ Directeur de la publication : Antoine Nguyen
 > Choix du 10 décembre 2026 : l'utilisateur est l'éditeur, en son nom, comme particulier ; pas
 > d'adresse publiée (art. 6-III-2, ses coordonnées restent connues de l'hébergeur). **À revoir dès
 > le premier revenu d'affiliation** : ajouter l'adresse (ou une domiciliation) et le SIRET.
+> 10 décembre 2026 : nom publié et gardé « pour l'instant » ; l'utilisateur dira s'il repasse sous
+> pseudonyme. Variante sans nom prête chez web (`legal.py --publish --anonymous`), non publiée.
 >
 > Note pour l'utilisateur : une personne qui publie **à titre non professionnel** peut ne donner que
 > les coordonnées de l'hébergeur et garder son identité confidentielle : elle la communique à
