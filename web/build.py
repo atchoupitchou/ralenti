@@ -62,6 +62,7 @@ sources_h no_channel_in available_langs mostly first_to_post after_first games_o
 up_next up_next_in up_next_keys
 switch_mine switch_all switch_mine_h switch_all_h country_from country_via country_what country_more country_pick_vpn not_in_place not_in_code not_here hidden_locked views views_millions available_only
 home_more_t home_rest
+spoilers spoilers_h show_everything show_everything_h spoiler_free spoiler_free_h tab_player
 """.split()
 
 

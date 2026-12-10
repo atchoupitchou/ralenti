@@ -67,6 +67,8 @@
   document.documentElement.lang = UI;
   var TXT = ALL[UI] || ALL.en || {};
 
+  /** « Indisponible ici » inside a line: « … · indisponible ici ». */
+  function lowerFirst(str) { return str ? str.charAt(0).toLocaleLowerCase(UI) + str.slice(1) : str; }
   /** t("not_in", "France"): {1}, {2}… replaced. */
   function t(key) {
     var s = TXT[key]; if (s == null) s = (ALL.en || {})[key]; if (s == null) return key;
@@ -107,7 +109,7 @@
   }
   var prefs = (function () {
     // countryChoice: "auto" (geo.ralenti.app, else the browser's locale), "" (unknown) or a code.
-    var d = { onboarded: false, preset: "essential", leagues: BUILT_IN.essential.slice(), customLeagues: [], format: "extended", language: null, uiLang: null,
+    var d = { onboarded: false, preset: "essential", leagues: BUILT_IN.essential.slice(), customLeagues: [], format: "extended", language: null, uiLang: null, spoilers: "all",
       countryChoice: "auto", geo: null, geoVpn: null, failed: [], clubs: {}, onlyHere: false };
     try {
       var saved = JSON.parse(localStorage.getItem(STORE) || "{}");
@@ -435,7 +437,8 @@
         lazyIO.unobserve(e.target); e.target.src = e.target.getAttribute("data-src");
       });
     }, { rootMargin: "600px 0px" }) : null;
-  function thumbImg(id) {
+  function thumbImg(id, m) {
+    if (noSpoil() && (m = m || matchOf(id))) return spoilerPic(m);
     if (!lazyIO) return el("img", { src: thumb(id), alt: "", loading: "lazy" });
     var i = el("img", { alt: "", "data-src": thumb(id) });
     lazyIO.observe(i);
@@ -636,7 +639,7 @@
   function header() {
     return el("div", { class: "top" },
       el("div", { class: "brand" }, el("img", { src: "../assets/logo.svg", alt: "" }), el("span", null, "Ralenti")),
-      placeBtn(), el("span", { class: "grow" }), scopeSwitch(),
+      placeBtn(), el("span", { class: "grow" }), spoilerMark(), scopeSwitch(),
       button({ class: "icon-btn", "aria-label": t("settings"), "data-key": "settings", html: ICON.gear, onclick: function () { go("#/settings"); } }));
   }
 
@@ -877,6 +880,22 @@
     return el("span", { class: "crest" + (light ? " light" : ""), style: "--c:" + c, "aria-hidden": "true" }, teamAbbrev(name));
   }
   function maxres(id) { return "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg"; }
+  /** « Sans spoilers » (Settings › Lecture): no YouTube thumbnail, title or score, since they often give it away. */
+  function noSpoil() { return prefs.spoilers === "free"; }
+  function teamColor(name) { return CREST_PALETTE[(javaHash(name) & 0x7fffffff) % CREST_PALETTE.length]; }
+  /** The two teams' codes on their colours, in place of a thumbnail. */
+  function spoilerPic(m) {
+    var side = function (name, cls) {
+      var c = teamColor(name);
+      return el("span", { class: cls + (c === "#FDD835" ? " light" : ""), style: "background:" + c }, teamAbbrev(name));
+    };
+    return el("div", { class: "nospoil", "aria-hidden": "true" }, side(m.home, "h"), side(m.away, "a"));
+  }
+  var matchOfVideo = null;
+  function matchOf(id) {
+    if (!matchOfVideo) { matchOfVideo = {}; (feed ? feed.matches : []).forEach(function (m) { m.videos.forEach(function (v) { matchOfVideo[v.id] = m; }); }); }
+    return matchOfVideo[id] || null;
+  }
 
   var TV_ROWS_MAX = 8;
   function tvShelves(home) {
@@ -944,9 +963,12 @@
       backdrop.textContent = ""; heroBox.textContent = "";
       if (!p) return;
       var m = p[0], v = p[1], lg = leaguesByKey[m.league] || { name: m.league, color: "#888" };
-      var img = el("img", { alt: "", src: maxres(v.id) });
-      img.onerror = function () { if (img.src !== thumb(v.id)) img.src = thumb(v.id); };
-      backdrop.appendChild(img);
+      if (noSpoil()) backdrop.appendChild(spoilerPic(m));
+      else {
+        var img = el("img", { alt: "", src: maxres(v.id) });
+        img.onerror = function () { if (img.src !== thumb(v.id)) img.src = thumb(v.id); };
+        backdrop.appendChild(img);
+      }
       backdrop.appendChild(el("div", { class: "shade" }));
       var src = source(v.src), blocked = availableIn(v, prefs.country) === false;
       heroBox.appendChild(el("div", { class: "l1" },
@@ -974,7 +996,7 @@
     }
     var bar = el("div", { class: "tvh-top" },
       el("div", { class: "tabs" }, placeBtn("tvh-place")),
-      scopeSwitch("tvh-scope"),
+      spoilerMark("tvh-spoil"), scopeSwitch("tvh-scope"),
       topBtn("sources", ICON.star, t("best_channels"), function () { go("#/sources"); }),
       topBtn("settings", ICON.gear, t("settings"), function () { go("#/settings"); }));
 
@@ -1056,7 +1078,7 @@
     var src = source(v.src);
     var line = (src.official ? [] : [src.short || src.name]).concat([kickLabel(m)]).join(" · ");
     return button({ class: "tvc", "data-key": "m-" + m.id, "data-id": m.id, onclick: function () { go("#/m/" + encodeURIComponent(m.id)); } },
-      el("div", { class: "pic" }, thumbImg(v.id),
+      el("div", { class: "pic" }, thumbImg(v.id, m),
         showLeague ? el("span", { class: "lchip", style: "background:" + safeColor(lg.color) }, lg.name) : null,
         blocked ? el("span", { class: "lock", html: ICON.lock }) : youtubeOnly(v) ? ytMark() : null,
         v.dur ? el("span", { class: "dur" }, duration(v.dur)) : null),
@@ -1107,7 +1129,7 @@
     var meta = source(v.src).official ? [] : [source(v.src).short || source(v.src).name];
     return button({ class: "card", "data-key": "m-" + m.id, onclick: function () { go("#/m/" + encodeURIComponent(m.id)); } },
       el("div", { class: "thumb" },
-        thumbImg(v.id),
+        thumbImg(v.id, m),
         v.dur ? el("span", { class: "dur" }, duration(v.dur)) : null,
         blocked ? el("span", { class: "lock", html: ICON.lock }) : youtubeOnly(v) ? ytMark() : null),
       el("div", { class: "txt" },
@@ -1225,7 +1247,8 @@
     var list = ranked(m).filter(visibleHere);
     var top = list[0] || ranked(m)[0];
     var bd = el("div", { class: "tvm-bd" });
-    if (top) {
+    if (top && noSpoil()) bd.appendChild(spoilerPic(m));
+    else if (top) {
       var img = el("img", { alt: "", src: maxres(top.id) });
       img.onerror = function () { if (img.src !== thumb(top.id)) img.src = thumb(top.id); };
       bd.appendChild(img);
@@ -1237,8 +1260,8 @@
       el("div", { class: "tvm-id" },
         el("div", { class: "l1" }, el("span", { class: "lchip", style: "background:" + safeColor(lg.color) }, lg.name),
           el("span", { class: "when" }, (CUPS.indexOf(lg.key) >= 0 ? "\uD83C\uDFC6" : sportEmoji(lg.sport)) + "  " + day)),
-        el("div", { class: "tm" }, crest(m.home), el("span", null, m.home), m.score ? el("b", null, m.score.home) : null),
-        el("div", { class: "tm" }, crest(m.away), el("span", null, m.away), m.score ? el("b", null, m.score.away) : null),
+        el("div", { class: "tm" }, crest(m.home), el("span", null, m.home), m.score && !noSpoil() ? el("b", null, m.score.home) : null),
+        el("div", { class: "tm" }, crest(m.away), el("span", null, m.away), m.score && !noSpoil() ? el("b", null, m.score.away) : null),
         el("div", { class: "n" }, tn("match_versions", list.length))));
     root.appendChild(head);
     var rows = el("div", { class: "tvm-rows" });
@@ -1246,7 +1269,7 @@
       var src = source(v.src), a = availableIn(v, prefs.country);
       var langName = (feed.languages || {})[v.lang] || String(v.lang || "").toUpperCase();
       rows.appendChild(button({ class: "tvm-row", "data-key": "v-" + v.id, onclick: function () { tvPlay(m, v); }, onfocus: function () { tvCueSoon(v); } },
-        el("div", { class: "pic" }, thumbImg(v.id), v.dur ? el("span", { class: "dur" }, duration(v.dur)) : null),
+        el("div", { class: "pic" }, thumbImg(v.id, m), v.dur ? el("span", { class: "dur" }, duration(v.dur)) : null),
         el("div", { class: "txt" },
           el("div", { class: "nm" }, flag(src.country), el("span", null, src.name || v.src),
             i === 0 && list.length > 1 && a !== false ? el("span", { class: "pill best" }, "★ " + t("best_for_you")) : null,
@@ -1258,7 +1281,7 @@
           a === false ? el("div", null, el("span", { class: "pill warn" }, el("span", { class: "ico", html: ICON.lock }),
               notInHere(), whereAvailable(v)))
             : a === true ? el("div", { class: "ok" }, t("available_here")) : null,
-          el("div", { class: "ti" }, v.title || ""))));
+          noSpoil() ? null : el("div", { class: "ti" }, v.title || ""))));
     });
     root.appendChild(rows);
     return root;
@@ -1613,7 +1636,7 @@
     var seen = m.videos.filter(function (v) { return availableIn(v, prefs.country) !== false; }).length;
     add(info, [
       el("div", { class: "ctx" }, (lg ? lg.name + " · " : "") + roundLabel(m)),
-      el("h1", null, el("span", null, m.home), m.score ? el("b", { class: "score" }, m.score.home + " – " + m.score.away) : el("span", { class: "vs" }, "–"), el("span", null, m.away)),
+      el("h1", null, el("span", null, m.home), m.score && !noSpoil() ? el("b", { class: "score" }, m.score.home + " – " + m.score.away) : el("span", { class: "vs" }, "–"), el("span", null, m.away)),
       el("div", { class: "sub" }, el("time", null, longWhen(m)),
         " · " + (m.videos.length > 1 ? t("versions_n", m.videos.length) : t("web_one_version"))
         + (inPlace() && m.videos.length > 1 && seen && seen < m.videos.length
@@ -1636,7 +1659,7 @@
       var src = source(v.src), a = availableIn(v, prefs.country);
       return button({ class: "version" + (v.id === cur.id ? " on" : ""), "data-key": "v-" + v.id,
         onclick: function () { switchTo(v); } },
-        el("div", { class: "thumb" }, thumbImg(v.id),
+        el("div", { class: "thumb" }, thumbImg(v.id, m),
           v.dur ? el("span", { class: "dur" }, duration(v.dur)) : null),
         el("div", { class: "txt" },
           el("div", { class: "name" }, flag(src.country), " " + (src.short || src.name),
@@ -1688,11 +1711,11 @@
         var best = ranked(x).filter(function (v) { return availableIn(v, prefs.country) !== false; })[0];
         var blocked = !best;
         return el("a", { class: "mini focusable" + (blocked ? " bl" : ""), href: "#/m/" + encodeURIComponent(x.id), "data-key": "mini-" + x.id },
-          el("div", { class: "th" }, thumbImg((best || ranked(x)[0]).id), blocked ? el("span", { class: "lk", html: ICON.lock }) : null),
+          el("div", { class: "th" }, thumbImg((best || ranked(x)[0]).id, x), blocked ? el("span", { class: "lk", html: ICON.lock }) : null),
           el("div", { class: "sc" }, el("span", null, x.home),
-            x.score ? el("b", null, x.score.home + "–" + x.score.away) : el("i", null, "–"), el("span", null, x.away)),
+            x.score && !noSpoil() ? el("b", null, x.score.home + "–" + x.score.away) : el("i", null, "–"), el("span", null, x.away)),
           el("div", { class: "mt" }, kickLabel(x) + " · " + (x.videos.length > 1 ? t("versions_n", x.videos.length) : t("web_one_version"))
-            + (blocked ? " · " + t("web_blocked_short") : "")));
+            + (blocked ? " · " + lowerFirst(t("not_here")) : "")));
       })));
     }
     if (pages) {
@@ -1722,7 +1745,9 @@
       clearTvp(); [].slice.call(stage.querySelectorAll(".poster")).forEach(function (x) { x.remove(); });
       if (tvAlive()) try { player.yt.stopVideo(); } catch (e) { /* gone */ }
     } else stage.textContent = "";
-    stage.appendChild(el("div", { class: "poster" + (ytOnly ? " yt-only" : "") + (blocked ? " blocked" : ""), style: "background-image:url(" + thumb(v.id) + ")" },
+    var pm = noSpoil() ? matchOf(v.id) : null;
+    stage.appendChild(el("div", { class: "poster" + (ytOnly ? " yt-only" : "") + (blocked ? " blocked" : "") + (pm ? " spoilfree" : ""), style: pm ? null : "background-image:url(" + thumb(v.id) + ")" },
+      pm ? spoilerPic(pm) : null,
       msg ? el("div", { class: "msg" }, ytOnly ? el("a", { class: "btn focusable", "data-key": "poster-yt", href: ytUrl(v.id), target: TV ? null : "_blank", rel: "noopener" },
           el("span", { class: "ico", html: ICON.play }), t("web_watch_yt")) : null,
         blocked ? el("span", { class: "ico", html: ICON.lock }) : null,
@@ -2007,6 +2032,18 @@
     prefs.uiLang = code; save();
     location.reload();  // every text is read once, at start
   }
+  function spoilerChoices() {
+    return [["all", t("show_everything"), t("show_everything_h")], ["free", t("spoiler_free"), t("spoiler_free_h")]].map(function (c) {
+      return c.concat([prefs.spoilers === c[0]]);
+    });
+  }
+  function setSpoilers(v, onChange) { prefs.spoilers = v; save(); onChange(); }
+  /** Shown while spoiler-free, by the switch, so missing thumbnails don't look like a fault; opens the setting. */
+  function spoilerMark(cls) {
+    if (!noSpoil()) return null;
+    return button({ class: "spoil-mark " + (cls || ""), "data-key": "spoil-mark",
+      onclick: function () { if (TV) { tvTab = "player"; focusOnShow = "sp-free"; } else focusOnShow = "sp-free"; go("#/settings"); } }, "🙈 " + t("spoiler_free"));
+  }
   function setVidLang(code, onChange) { prefs.language = code; save(); onChange(); }
   function languageChips(onChange) {
     var row = function (choices, pick, key) {
@@ -2015,7 +2052,11 @@
       }));
     };
     return [el("div", { class: "section lang" }, el("h2", null, t("app_lang")), row(appLangChoices(), setUiLang, "ui-")),
-      el("div", { class: "section lang" }, el("h2", null, t("vid_lang")), row(vidLangChoices(), function (c) { setVidLang(c, onChange); }, "l-"))];
+      el("div", { class: "section lang" }, el("h2", null, t("vid_lang")), row(vidLangChoices(), function (c) { setVidLang(c, onChange); }, "l-")),
+      el("div", { class: "section spoilers" }, el("h2", null, t("spoilers")), el("p", null, t("spoilers_h")),
+        el("div", { class: "wrapchips" }, spoilerChoices().map(function (c) {
+          return button({ class: "chip" + (c[3] ? " on" : ""), "data-key": "sp-" + c[0], onclick: function () { setSpoilers(c[0], onChange); } }, c[1]);
+        })))];
   }
 
   /** Where YouTube sees the visitor: found from the network, none, or a country picked by hand. */
@@ -2074,7 +2115,7 @@
 
   // No Lecture tab: the web app plays in YouTube's own player, with nothing to choose (no SmartTube,
   // no quality or subtitles of its own). Focusing a tab shows it; Right goes in, Left and Back come back.
-  var TV_TABS = [["leagues", "tab_leagues", "list"], ["highlights", "lang_t", "voice"], ["vpn", "tab_vpn", "pin"],
+  var TV_TABS = [["leagues", "tab_leagues", "list"], ["highlights", "lang_t", "voice"], ["player", "tab_player", "play"], ["vpn", "tab_vpn", "pin"],
     ["news", "tab_news", "bell"], ["about", "tab_about", "info"]];
   var tvTab = "leagues", tvHeld = null, tvPassing = false;
   try { tvTab = sessionStorage.getItem(STORE + ".tvtab") || tvTab; } catch (e) { /* ignore */ }
@@ -2122,6 +2163,10 @@
     }
     if (tvTab === "highlights") return [tvSection(t("app_lang"), null, tvLanguages(appLangChoices(), setUiLang, "ui-")),
       tvSection(t("vid_lang"), null, tvLanguages(vidLangChoices(), function (c) { setVidLang(c, render); }, "l-"))];
+    if (tvTab === "player") return [tvSection(t("spoilers"), t("spoilers_h"), el("div", { class: "tvs-langs tvs-spoil" }, spoilerChoices().map(function (c) {
+      return button({ class: "option tvs-lang" + (c[3] ? " on" : ""), "data-key": "sp-" + c[0], onclick: function () { setSpoilers(c[0], render); } },
+        el("b", null, c[1]), el("span", { class: "sub" }, c[2]));
+    })))];
     if (tvTab === "vpn") {
       var secs = [tvSection(t("web_country"), t("web_country_h"), countrySelect())];
       if (hasVpnOffers()) secs.push(tvSection(t("vpn_title"), t("web_vpn_intro"),
