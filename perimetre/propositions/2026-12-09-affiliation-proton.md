@@ -107,8 +107,8 @@ demandé. On le donnera s'ils le demandent.
 >
 > Ralenti is a free, ad-free app for TVs, phones and browsers. It gathers official match highlights
 > published on YouTube by leagues, clubs and broadcasters, and never shows pirated content. When a
-> video is blocked in the viewer's country, we explain why and how a VPN helps. Affiliate links are
-> clearly disclosed.
+> video is blocked in the viewer's country, we explain why and how a VPN helps. Affiliate links will be clearly
+> disclosed: none is affiliated today, and the page says so.
 >
 > Could you take another look at our application?
 >
