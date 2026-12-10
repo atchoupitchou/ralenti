@@ -12,7 +12,7 @@ from pathlib import Path
 from string import Template
 
 OUT = Path(__file__).resolve().parent.parent / "install"
-LANGS = ["fr", "en", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "ja", "th", "vi"]
+LANGS = ["fr", "en", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "ja", "th", "vi", "ar"]
 ROOT_LANG = "fr"
 
 
@@ -2187,6 +2187,7 @@ LANG_HINT = {
     "ja": ("このページを日本語で読む", "いいえ、結構です"),
     "th": ("อ่านหน้านี้เป็นภาษาไทย", "ไม่เป็นไร"),
     "vi": ("Đọc trang này bằng tiếng Việt", "Không, cảm ơn"),
+    "ar": ("اقرأ هذه الصفحة بالعربية", "لا، شكرًا"),
 }
 
 REDIRECT = Template("""<script>
@@ -2203,8 +2204,8 @@ REDIRECT = Template("""<script>
     var lang = wanted.filter(function (l) { return l in hints; })[0] || "en";
     document.addEventListener("DOMContentLoaded", function () {
       var bar = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
-      bar.className = "lang-hint"; bar.lang = lang;
-      go.href = pages[lang]; go.hreflang = lang; go.textContent = hints[lang][0] + " \u2192";
+      bar.className = "lang-hint"; bar.lang = lang; if (lang === "ar") bar.dir = "rtl";
+      go.href = pages[lang]; go.hreflang = lang; go.textContent = hints[lang][0] + (lang === "ar" ? " \u2190" : " \u2192");
       no.type = "button"; no.textContent = hints[lang][1];
       function keep(l) { try { localStorage.setItem("lang", l); } catch (e) {} }
       go.addEventListener("click", function () { keep(lang); });
@@ -2243,6 +2244,7 @@ NEWS_T = {
     "ja": ["新着情報", "Ralentiの変更点を、バージョンごとに。", "新着情報を読み込めませんでした。"],
     "th": ["มีอะไรใหม่", "สิ่งที่เปลี่ยนไปใน Ralenti ในแต่ละเวอร์ชัน", "โหลดรายการอัปเดตไม่ได้"],
     "vi": ["Có gì mới", "Những thay đổi của Ralenti qua từng phiên bản.", "Không tải được danh sách thay đổi."],
+    "ar": ["الجديد", "ما تغيّر في Ralenti، إصدارًا بعد إصدار.", "تعذّر تحميل سجل التغييرات."],
 }
 NEWS_PAGE = """<!DOCTYPE html>
 <html lang="fr">
@@ -2304,6 +2306,7 @@ NEWS_PAGE = """<!DOCTYPE html>
   }
   var text = T[ui], notesLang = ui.split("-")[0];
   document.documentElement.lang = ui;
+  if (ui === "ar") document.documentElement.dir = "rtl";
   document.title = "Ralenti · " + text[0];
   document.getElementById("t").textContent = text[0];
   document.getElementById("s").textContent = text[1];
@@ -2385,6 +2388,44 @@ def llms_txt() -> str:
         rights=len(json.loads(rights[-1].read_text(encoding="utf-8"))["pays"]) if rights else 15)
 
 
+# Right to left (Arabic): the pages get dir="rtl", the stylesheet its mirror behind html[dir=rtl] (web/rtl_css.py).
+RTL = {"ar"}
+import sys  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "web"))
+import rtl_css  # noqa: E402
+
+
+def rtl_html(html: str, lang: str) -> str:
+    """dir="rtl", and the arrows that say « go on » pointing that way (→ is not mirrored by browsers)."""
+    if lang not in RTL:
+        return html
+    return html.replace(f'<html lang="{lang}">', f'<html lang="{lang}" dir="rtl">', 1).replace("→", "←")
+
+
+def with_mirror(template: str) -> str:
+    """A page template whose <style> gets the Arabic fonts and its right-to-left mirror."""
+    a, b = template.index("<style>") + len("<style>"), template.index("</style>")
+    css = Template(template[a:b]).safe_substitute(up="", device_css="").replace("$$", "$")
+    return template[:b] + FONTS_AR + rtl_css.mirror(css).replace("$", "$$") + template[b:]
+
+
+FONTS_AR = """
+  /* Arabic: Noto Kufi Arabic (titles) and Noto Sans Arabic (text), OFL, cut to the Arabic letters, under our families'
+     names for those letters only, as in the web app: Latin letters and digits stay ours. */
+  @font-face { font-family: "Big Shoulders"; src: url(${up}assets/noto_kufi_arabic_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; size-adjust: 78%; }
+  @font-face { font-family: "Barlow"; src: url(${up}assets/noto_sans_arabic_regular.woff2) format("woff2"); font-weight: 400; font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+  @font-face { font-family: "Barlow"; src: url(${up}assets/noto_sans_arabic_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+  :lang(ar) * { letter-spacing: normal !important; }
+"""
+PAGE = Template(with_mirror(PAGE.template))
+# The news page (a plain string, its own stylesheet): the same.
+_a, _b = NEWS_PAGE.index("<style>") + len("<style>"), NEWS_PAGE.index("</style>")
+NEWS_PAGE = NEWS_PAGE[:_b] + FONTS_AR.replace("${up}", "../") + rtl_css.mirror(NEWS_PAGE[_a:_b]) + NEWS_PAGE[_b:]
+
+
 def build() -> list[Path]:
     import json
     from html import escape
@@ -2414,6 +2455,7 @@ def build() -> list[Path]:
             og_locale=OG_LOCALE[lang], og_code=lang.lower(), self=path(lang), up=up, alternates=alternates, switcher=switcher,
             redirect=redirect, version_js=json.dumps(strings["version"], ensure_ascii=False),
             chips=chips, coverage=coverage, device_css=DEVICE_CSS, jsonld=structured_data(lang, strings))
+        html = rtl_html(html, lang)
         out = OUT / path(lang) / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")
@@ -2467,12 +2509,6 @@ FOOT = {
     "ar": ("ما يعمل في بلدك", "حول", "معلومات قانونية", "الخصوصية"),
 }
 
-# Arabic, step 2 only (0.19, with the right-to-left layout): LANG_HINT and NEWS_T are written into the pages
-# whole, so these go in when "ar" joins LANGS, not before.
-AR_STEP2 = {
-    "LANG_HINT": ("اقرأ هذه الصفحة بالعربية", "لا، شكرًا"),
-    "NEWS_T": ["الجديد", "ما تغيّر في Ralenti، إصدارًا بعد إصدار.", "تعذّر تحميل سجل التغييرات."],
-}
 
 SAMSUNG_PAGE = """<!DOCTYPE html>
 <html lang="fr">

@@ -33,6 +33,7 @@
 <link rel="alternate" hreflang="ja" href="https://ralenti.app/ja/">
 <link rel="alternate" hreflang="th" href="https://ralenti.app/th/">
 <link rel="alternate" hreflang="vi" href="https://ralenti.app/vi/">
+<link rel="alternate" hreflang="ar" href="https://ralenti.app/ar/">
 <link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <script>
@@ -52,7 +53,7 @@
 </script>
 <script>
   (function () {
-    var pages = {"fr": "./", "en": "en/", "de": "de/", "es": "es/", "it": "it/", "pt": "pt/", "pt-BR": "pt-br/", "nl": "nl/", "tr": "tr/", "el": "el/", "ja": "ja/", "th": "th/", "vi": "vi/"}, hints = {"en": ["Read this page in English", "No thanks"], "de": ["Diese Seite auf Deutsch lesen", "Nein danke"], "es": ["Leer esta página en español", "No, gracias"], "it": ["Leggi questa pagina in italiano", "No, grazie"], "pt": ["Ler esta página em português", "Não, obrigado"], "pt-BR": ["Ler esta página em português do Brasil", "Não, obrigado"], "nl": ["Lees deze pagina in het Nederlands", "Nee, bedankt"], "tr": ["Bu sayfayı Türkçe oku", "Hayır, teşekkürler"], "el": ["Διάβασε αυτή τη σελίδα στα ελληνικά", "Όχι, ευχαριστώ"], "ja": ["このページを日本語で読む", "いいえ、結構です"], "th": ["อ่านหน้านี้เป็นภาษาไทย", "ไม่เป็นไร"], "vi": ["Đọc trang này bằng tiếng Việt", "Không, cảm ơn"]}, pick;
+    var pages = {"fr": "./", "en": "en/", "de": "de/", "es": "es/", "it": "it/", "pt": "pt/", "pt-BR": "pt-br/", "nl": "nl/", "tr": "tr/", "el": "el/", "ja": "ja/", "th": "th/", "vi": "vi/", "ar": "ar/"}, hints = {"en": ["Read this page in English", "No thanks"], "de": ["Diese Seite auf Deutsch lesen", "Nein danke"], "es": ["Leer esta página en español", "No, gracias"], "it": ["Leggi questa pagina in italiano", "No, grazie"], "pt": ["Ler esta página em português", "Não, obrigado"], "pt-BR": ["Ler esta página em português do Brasil", "Não, obrigado"], "nl": ["Lees deze pagina in het Nederlands", "Nee, bedankt"], "tr": ["Bu sayfayı Türkçe oku", "Hayır, teşekkürler"], "el": ["Διάβασε αυτή τη σελίδα στα ελληνικά", "Όχι, ευχαριστώ"], "ja": ["このページを日本語で読む", "いいえ、結構です"], "th": ["อ่านหน้านี้เป็นภาษาไทย", "ไม่เป็นไร"], "vi": ["Đọc trang này bằng tiếng Việt", "Không, cảm ơn"], "ar": ["اقرأ هذه الصفحة بالعربية", "لا، شكرًا"]}, pick;
     try { pick = localStorage.getItem("lang"); } catch (e) {}
     if (pick) {
       if (pick !== "fr" && pick in pages) location.replace(pages[pick] + location.hash);
@@ -64,8 +65,8 @@
     var lang = wanted.filter(function (l) { return l in hints; })[0] || "en";
     document.addEventListener("DOMContentLoaded", function () {
       var bar = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
-      bar.className = "lang-hint"; bar.lang = lang;
-      go.href = pages[lang]; go.hreflang = lang; go.textContent = hints[lang][0] + " →";
+      bar.className = "lang-hint"; bar.lang = lang; if (lang === "ar") bar.dir = "rtl";
+      go.href = pages[lang]; go.hreflang = lang; go.textContent = hints[lang][0] + (lang === "ar" ? " ←" : " →");
       no.type = "button"; no.textContent = hints[lang][1];
       function keep(l) { try { localStorage.setItem("lang", l); } catch (e) {} }
       go.addEventListener("click", function () { keep(lang); });
@@ -272,6 +273,23 @@
   .ask b { color: #fff; display: block; font-size: 1.1rem; margin-bottom: .2rem; }
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+  /* Arabic: Noto Kufi Arabic (titles) and Noto Sans Arabic (text), OFL, cut to the Arabic letters, under our families'
+     names for those letters only, as in the web app: Latin letters and digits stay ours. */
+  @font-face { font-family: "Big Shoulders"; src: url(assets/noto_kufi_arabic_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; size-adjust: 78%; }
+  @font-face { font-family: "Barlow"; src: url(assets/noto_sans_arabic_regular.woff2) format("woff2"); font-weight: 400; font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+  @font-face { font-family: "Barlow"; src: url(assets/noto_sans_arabic_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+  :lang(ar) * { letter-spacing: normal !important; }
+html[dir=rtl] .wrap { padding-left: max(var(--gutter), env(safe-area-inset-right)); padding-right: max(var(--gutter), env(safe-area-inset-left)); }
+@media (max-width: 52rem) {
+html[dir=rtl][data-device] nav.langs { left: 0; right: auto; }
+}
+html[dir=rtl] ol.steps li { padding-left: 0; padding-right: 3.2rem; }
+html[dir=rtl] ol.steps li::before { left: auto; right: 0; }
+html[dir=rtl] ul.plain { padding-left: 0; padding-right: 1.2rem; }
 </style>
 </head>
 <body>
@@ -280,7 +298,7 @@
     <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="96" height="32"><span>Ralenti</span></a>
     <div class="lang-pick">
       <button class="lang-btn" type="button" aria-expanded="false" aria-controls="langs" aria-label="Langue">FR</button>
-      <nav class="langs" id="langs" aria-label="Langue"><a href="" hreflang="fr" lang="fr" aria-current="page">FR</a><a href="en/" hreflang="en" lang="en">EN</a><a href="de/" hreflang="de" lang="de">DE</a><a href="es/" hreflang="es" lang="es">ES</a><a href="it/" hreflang="it" lang="it">IT</a><a href="pt/" hreflang="pt" lang="pt">PT</a><a href="pt-br/" hreflang="pt-BR" lang="pt-BR">BR</a><a href="nl/" hreflang="nl" lang="nl">NL</a><a href="tr/" hreflang="tr" lang="tr">TR</a><a href="el/" hreflang="el" lang="el">EL</a><a href="ja/" hreflang="ja" lang="ja">JA</a><a href="th/" hreflang="th" lang="th">TH</a><a href="vi/" hreflang="vi" lang="vi">VI</a></nav>
+      <nav class="langs" id="langs" aria-label="Langue"><a href="" hreflang="fr" lang="fr" aria-current="page">FR</a><a href="en/" hreflang="en" lang="en">EN</a><a href="de/" hreflang="de" lang="de">DE</a><a href="es/" hreflang="es" lang="es">ES</a><a href="it/" hreflang="it" lang="it">IT</a><a href="pt/" hreflang="pt" lang="pt">PT</a><a href="pt-br/" hreflang="pt-BR" lang="pt-BR">BR</a><a href="nl/" hreflang="nl" lang="nl">NL</a><a href="tr/" hreflang="tr" lang="tr">TR</a><a href="el/" hreflang="el" lang="el">EL</a><a href="ja/" hreflang="ja" lang="ja">JA</a><a href="th/" hreflang="th" lang="th">TH</a><a href="vi/" hreflang="vi" lang="vi">VI</a><a href="ar/" hreflang="ar" lang="ar">AR</a></nav>
     </div>
   </div>
 </header>

@@ -20,6 +20,7 @@
 <link rel="alternate" hreflang="ja" href="https://ralenti.app/ja/a-propos/">
 <link rel="alternate" hreflang="th" href="https://ralenti.app/th/a-propos/">
 <link rel="alternate" hreflang="vi" href="https://ralenti.app/vi/a-propos/">
+<link rel="alternate" hreflang="ar" href="https://ralenti.app/ar/a-propos/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ralenti">
 <meta property="og:url" content="https://ralenti.app/pt-br/a-propos/">
@@ -214,6 +215,23 @@
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 
+  /* Arabic: Noto Kufi Arabic (titles) and Noto Sans Arabic (text), OFL, cut to the Arabic letters, under our families'
+     names for those letters only, as in the web app: Latin letters and digits stay ours. */
+  @font-face { font-family: "Big Shoulders"; src: url(../../assets/noto_kufi_arabic_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; size-adjust: 78%; }
+  @font-face { font-family: "Barlow"; src: url(../../assets/noto_sans_arabic_regular.woff2) format("woff2"); font-weight: 400; font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+  @font-face { font-family: "Barlow"; src: url(../../assets/noto_sans_arabic_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+  :lang(ar) * { letter-spacing: normal !important; }
+html[dir=rtl] .wrap { padding-left: max(var(--gutter), env(safe-area-inset-right)); padding-right: max(var(--gutter), env(safe-area-inset-left)); }
+@media (max-width: 52rem) {
+html[dir=rtl][data-device] nav.langs { left: 0; right: auto; }
+}
+html[dir=rtl] ol.steps li { padding-left: 0; padding-right: 3.2rem; }
+html[dir=rtl] ol.steps li::before { left: auto; right: 0; }
+html[dir=rtl] ul.plain { padding-left: 0; padding-right: 1.2rem; }
+
   .doc { padding-top: clamp(2rem, 1rem + 3vw, 3.5rem); padding-bottom: var(--space); }
   /* Text in a reading column; the tables may use the page's whole width. */
   .doc > :not(.tbl) { max-width: 46rem; }
@@ -269,6 +287,10 @@
   }
   .chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
   .chips li { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: .2rem .7rem; color: #fff; margin: 0; font-size: .92rem; }
+html[dir=rtl] .doc ol, html[dir=rtl] .doc ul { padding-left: 0; padding-right: 1.3rem; }
+html[dir=rtl] th, html[dir=rtl] td { text-align: right; }
+html[dir=rtl] .bar { margin-left: 0; margin-right: .5rem; }
+html[dir=rtl] .doc .chips { padding-left: 0; padding-right: 0; }
 </style>
 </head>
 <body>
@@ -284,7 +306,7 @@
 <h2>Só fontes oficiais</h2>
 <p>O Ralenti só mostra vídeos publicados pelas ligas, pelos clubes e pelos canais que têm os direitos. Nunca uma cópia, nunca um link pirata. Quando um resumo é reservado a outro país, o Ralenti avisa em vez de burlar.</p>
 <h2>Onde usar</h2>
-<ul><li>Na Android TV, Google TV e Fire TV.</li><li>Num celular Android.</li><li>No navegador de uma TV Samsung ou LG: <a href="../../tv/">ralenti.app/tv</a> · de um iPhone, iPad ou computador: <a href="../../web/">ralenti.app/web</a>.</li><li>Em 13 idiomas.</li></ul>
+<ul><li>Na Android TV, Google TV e Fire TV.</li><li>Num celular Android.</li><li>No navegador de uma TV Samsung ou LG: <a href="../../tv/">ralenti.app/tv</a> · de um iPhone, iPad ou computador: <a href="../../web/">ralenti.app/web</a>.</li><li>Em 14 idiomas.</li></ul>
 <h2>Quem faz</h2>
 <p>O Ralenti é feito pelo Antoine, apaixonado por esporte, para quem não tem tempo de ver um jogo inteiro e quer achar rápido os resumos das suas competições e times favoritos.</p>
 <h2>Como o Ralenti vai se manter</h2>

@@ -8,7 +8,9 @@ const [h1Path, assets, out, thai, ...only] = process.argv.slice(2);
 const H1 = JSON.parse(fs.readFileSync(h1Path, "utf8"));
 if (H1.th) H1.th = '<span style="white-space:nowrap">ไฮไลท์ทุกแมตช์</span><br><span style="white-space:nowrap">ของคุณ <em>รวมไว้ในที่เดียว</em></span>';
 const A = "file://" + assets + "/";
-const page = (lang, h1) => `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><style>
+const page = (lang, h1) => `<!DOCTYPE html><html lang="${lang}"${lang === "ar" ? ' dir="rtl"' : ""}><head><meta charset="utf-8"><style>
+@font-face { font-family: "Big Shoulders"; src: url(${A}noto_kufi_arabic_extrabold.woff2); font-weight: 800; unicode-range: U+0600-06FF, U+FB50-FDFF, U+FE70-FEFF; size-adjust: 78%; }
+@font-face { font-family: Barlow; src: url(${A}noto_sans_arabic_semibold.woff2); font-weight: 600; unicode-range: U+0600-06FF, U+FB50-FDFF, U+FE70-FEFF; }
 @font-face { font-family: "Big Shoulders"; src: url(${A}big_shoulders_extrabold.ttf); font-weight: 800; }
 @font-face { font-family: Barlow; src: url(${A}barlow_semibold.ttf); font-weight: 600; }
 @font-face { font-family: "Fira Sans Extra Condensed"; src: url(${A}fira_sans_extra_condensed_extrabold.woff2); font-weight: 800; }
@@ -30,6 +32,10 @@ h1 em { font-style: normal; color: #B6F000; }
 :lang(th) h1 { font-family: "Big Shoulders", "Noto Sans Thai", sans-serif; font-weight: 800; font-size: 60px; line-height: 1.25; }
 :lang(ja) h1 { font-family: "Big Shoulders", "Noto Sans JP", sans-serif; line-height: 1.2; word-break: auto-phrase; }
 :lang(vi) h1 { font-size: 68px; line-height: 1.05; }
+:lang(ar) h1 { left: auto; right: 64px; line-height: 1.3; letter-spacing: 0; }
+:lang(ar) .brand { left: auto; right: 64px; }
+:lang(ar) .url { left: auto; right: 64px; }
+:lang(ar) .shot { left: -200px; }
 .url { position: absolute; left: 64px; bottom: 54px; color: #A7B3AC; font-size: 26px; }
 .url b { color: #B6F000; font-weight: 600; }
 .shot { position: absolute; left: 640px; top: 112px; width: 760px; border-radius: 16px; border: 1px solid #26362D;

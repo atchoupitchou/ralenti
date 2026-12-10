@@ -33,6 +33,7 @@
 <link rel="alternate" hreflang="ja" href="https://ralenti.app/ja/">
 <link rel="alternate" hreflang="th" href="https://ralenti.app/th/">
 <link rel="alternate" hreflang="vi" href="https://ralenti.app/vi/">
+<link rel="alternate" hreflang="ar" href="https://ralenti.app/ar/">
 <link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <script>
@@ -247,6 +248,23 @@
   .ask b { color: #fff; display: block; font-size: 1.1rem; margin-bottom: .2rem; }
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+  /* Arabic: Noto Kufi Arabic (titles) and Noto Sans Arabic (text), OFL, cut to the Arabic letters, under our families'
+     names for those letters only, as in the web app: Latin letters and digits stay ours. */
+  @font-face { font-family: "Big Shoulders"; src: url(../assets/noto_kufi_arabic_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; size-adjust: 78%; }
+  @font-face { font-family: "Barlow"; src: url(../assets/noto_sans_arabic_regular.woff2) format("woff2"); font-weight: 400; font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+  @font-face { font-family: "Barlow"; src: url(../assets/noto_sans_arabic_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+  :lang(ar) * { letter-spacing: normal !important; }
+html[dir=rtl] .wrap { padding-left: max(var(--gutter), env(safe-area-inset-right)); padding-right: max(var(--gutter), env(safe-area-inset-left)); }
+@media (max-width: 52rem) {
+html[dir=rtl][data-device] nav.langs { left: 0; right: auto; }
+}
+html[dir=rtl] ol.steps li { padding-left: 0; padding-right: 3.2rem; }
+html[dir=rtl] ol.steps li::before { left: auto; right: 0; }
+html[dir=rtl] ul.plain { padding-left: 0; padding-right: 1.2rem; }
 </style>
 </head>
 <body>
@@ -255,7 +273,7 @@
     <a class="brand" href="./"><img src="../assets/logo.svg" alt="" width="96" height="32"><span>Ralenti</span></a>
     <div class="lang-pick">
       <button class="lang-btn" type="button" aria-expanded="false" aria-controls="langs" aria-label="Γλώσσα">EL</button>
-      <nav class="langs" id="langs" aria-label="Γλώσσα"><a href="../" hreflang="fr" lang="fr">FR</a><a href="../en/" hreflang="en" lang="en">EN</a><a href="../de/" hreflang="de" lang="de">DE</a><a href="../es/" hreflang="es" lang="es">ES</a><a href="../it/" hreflang="it" lang="it">IT</a><a href="../pt/" hreflang="pt" lang="pt">PT</a><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">BR</a><a href="../nl/" hreflang="nl" lang="nl">NL</a><a href="../tr/" hreflang="tr" lang="tr">TR</a><a href="../el/" hreflang="el" lang="el" aria-current="page">EL</a><a href="../ja/" hreflang="ja" lang="ja">JA</a><a href="../th/" hreflang="th" lang="th">TH</a><a href="../vi/" hreflang="vi" lang="vi">VI</a></nav>
+      <nav class="langs" id="langs" aria-label="Γλώσσα"><a href="../" hreflang="fr" lang="fr">FR</a><a href="../en/" hreflang="en" lang="en">EN</a><a href="../de/" hreflang="de" lang="de">DE</a><a href="../es/" hreflang="es" lang="es">ES</a><a href="../it/" hreflang="it" lang="it">IT</a><a href="../pt/" hreflang="pt" lang="pt">PT</a><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">BR</a><a href="../nl/" hreflang="nl" lang="nl">NL</a><a href="../tr/" hreflang="tr" lang="tr">TR</a><a href="../el/" hreflang="el" lang="el" aria-current="page">EL</a><a href="../ja/" hreflang="ja" lang="ja">JA</a><a href="../th/" hreflang="th" lang="th">TH</a><a href="../vi/" hreflang="vi" lang="vi">VI</a><a href="../ar/" hreflang="ar" lang="ar">AR</a></nav>
     </div>
   </div>
 </header>
