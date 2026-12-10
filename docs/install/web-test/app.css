@@ -627,3 +627,10 @@ html.tv .tvh-ri:focus { background: #fff; color: var(--bg); box-shadow: none; }
 .tvh-hero .crest.light { color: #000; }
 .tvh-hero .lang { display: inline-flex; align-items: center; gap: calc(6 * var(--dp)); }
 .tvh-hero .voice svg { width: calc(17 * var(--dp)); height: calc(17 * var(--dp)); fill: #ccc; display: block; }
+/* Only opens in YouTube: the red play mark in the corner (Home.kt). */
+.ytmark { position: absolute; right: 8px; top: 8px; width: 28px; height: 20px; border-radius: 6px; background: #FF0033; display: grid; place-items: center; }
+.ytmark svg { width: 16px; height: 16px; fill: #fff; display: block; }
+html.tv .card .ytmark { width: 2.4rem; height: 1.7rem; right: .6rem; top: .6rem; } html.tv .card .ytmark svg { width: 1.3rem; height: 1.3rem; }
+.tvc .ytmark { right: calc(8 * var(--dp)); top: calc(8 * var(--dp)); width: calc(28 * var(--dp)); height: calc(20 * var(--dp)); border-radius: calc(6 * var(--dp)); }
+.tvc .ytmark svg { width: calc(16 * var(--dp)); height: calc(16 * var(--dp)); }
+.tvh-hero .pill:not(.warn) { background: rgba(255,255,255,.2); color: #fff; border-radius: 999px; padding: calc(2 * var(--dp)) calc(10 * var(--dp)); font-size: calc(13 * var(--dp)); }
