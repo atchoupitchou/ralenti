@@ -1202,6 +1202,16 @@ def about(sec: float) -> str:
     return f"{h} h {m:02d} environ" if h and m else f"{h} h environ" if h else f"{m} min environ"
 
 
+def lag_phrase(sec: float, after: str) -> str:
+    """"about 4 hr after the game"; past a day, in days ("the next day", "about 2 days after kick-off"), as
+    a number of hours reads badly (UX). after: "game" or "kickoff". Not for French."""
+    if sec < 24 * 3600:
+        return T("after_" + after, about=about(sec))
+    if sec < 36 * 3600:
+        return T("next_day")
+    return T("days_" + after, d=round(sec / 86400))
+
+
 def clock(d: datetime) -> str:
     if d.hour == 0 and d.minute < 30 or d.hour == 23 and d.minute >= 30:
         return "vers minuit" if L == "fr" else T("clock_midnight")
@@ -1260,7 +1270,7 @@ def french(games: list[dict], upcoming: list[dict]) -> dict | None:
     else:
         lag = median([v["published"] - when(g["date"]).timestamp() for g, v in pairs])
         at = about(lag)
-        short = at.replace(" environ", "") + " après le match" if L == "fr" else T("after_game", about=at)
+        short = at.replace(" environ", "") + " après le match" if L == "fr" else lag_phrase(lag, "game")
         line = short
     if part:
         short += f", pour {k} match{'s' if k > 1 else ''} par journée" if L == "fr" else plural("per_round", k, k=k)
@@ -1287,7 +1297,7 @@ def eta(games: list[dict], upcoming: list[dict], fr: dict | None) -> str:
     lang = LANG.get(max(langs, key=langs.get), "")
     here = sum(plays_here(v) for _, v in firsts) > len(firsts) / 2
     if L != "fr":
-        return f'<p class="eta">{T("eta_others" if fr else "eta_first", lang=lang, about=about(lag))}</p>'
+        return f'<p class="eta">{T("eta_others" if fr else "eta_first", lang=lang, after=lag_phrase(lag, "kickoff"))}</p>'
     what = (f"Hors de France, en {lang}" if not here else
             f"Les autres versions, en {lang}" if fr else f"Les premières vidéos, en {lang}")
     return f'<p class="eta">{what} : {about(lag)} après le coup d’envoi</p>'
