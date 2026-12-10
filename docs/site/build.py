@@ -2301,6 +2301,10 @@ def build() -> list[Path]:
     samsung = OUT / "samsung" / "index.html"
     samsung.write_text(SAMSUNG_PAGE, encoding="utf-8")
     written.append(samsung)
+    # The site's 404 (GitHub Pages serves it for any missing address). Links shared from the app before
+    # 0.15, ralenti.app/tv/m/<id>, went to /m/<id> (the share Worker) once that answered: sent on here.
+    (OUT / "404.html").write_text(NOT_FOUND_PAGE, encoding="utf-8")
+    written.append(OUT / "404.html")
     links ="".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="https://ralenti.app/{path(l)}"/>' for l in LANGS)
     links += '\n    <xhtml:link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/"/>'
     urls = [f"  <url>\n    <loc>https://ralenti.app/{path(l)}</loc>{links}\n  </url>" for l in LANGS]
@@ -2362,6 +2366,39 @@ or ask Claude to follow <a href="claude.md"><code>ralenti.app/samsung/claude.md<
 </html>
 """
 
+
+NOT_FOUND_PAGE = """<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ralenti</title>
+<meta name="theme-color" content="#0A1610">
+<script>
+  // An old shared link, /tv/m/<id> or /tv-test/m/<id>: the game's address now is /m/<id> (m-test/).
+  (function () {
+    var m = /^\\/tv(-test)?\\/m\\/([^\\/]+)\\/?$/.exec(location.pathname);
+    if (m) location.replace((m[1] ? "/m-test/" : "/m/") + m[2]);
+  })();
+</script>
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<style>
+  body { margin: 0; background: #0A1610; color: #fff; font: 1.1rem/1.6 system-ui, sans-serif; }
+  main { max-width: 38rem; margin: 0 auto; padding: 3rem 1.4rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 1rem; }
+  p { color: #b9c4bd; } a { color: #c6f432; }
+</style>
+</head>
+<body>
+<main>
+<h1>Page introuvable</h1>
+<p>Cette adresse n’existe pas, ou plus. <a href="/">Retour à ralenti.app</a></p>
+<p lang="en">This address doesn’t exist, or no longer does. <a href="/en/">Back to ralenti.app</a></p>
+</main>
+</body>
+</html>
+"""
 
 if __name__ == "__main__":
     assert all(T[l].keys() == T[ROOT_LANG].keys() for l in LANGS), "a language misses a string"
