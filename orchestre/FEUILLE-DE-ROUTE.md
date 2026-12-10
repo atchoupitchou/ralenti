@@ -27,7 +27,6 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 |---|---|---|
 | Étude ux « où suis-je, changer le pays du VPN, local ou tout » : bouton 📍, bascule Local/International, onglet VPN des réglages, cadenas (demande de l'utilisateur : « plus clair, plus évident ») | ux | commencée le 10 déc. ; propositions dans le document d'étude d'abord |
 | Pages de match : « Les autres matchs de la journée » au format des pages de compétition (journée entière, match mis en évidence, lien vers la journée suivante) ; oui direct de l'utilisateur à android | android | poussé, validé par ux sur captures ; en ligne à la prochaine publication |
-| Guide Samsung : Apps2Samsung en voie principale (web 9dcc19e, accord de l'utilisateur le 10 déc.) | android | fusion et publication demandées le 10 déc. |
 | IndexNow dans le workflow du flux (accord de l'utilisateur le 10 déc.) | android | en ligne (1ca8120, correctif dans b4d6f99) ; Bing répond encore « SiteVerificationNotCompleted » (vérification de la clé chez eux) ; chaque passage du flux réessaie ; android prévient quand ça passe |
 | Pages des 9 matchs de Ligue des champions du 9 déc. (stade et buteurs UEFA prêts) ; classement dans les fiches | android | attendent football-data (statut TIMED côté GitHub, quota) ; viennent au prochain passage |
 | Déclencheur du flux : passages de 02:30 et 02:45 UTC sautés le 10 déc., flux lancé à la main | android | sous surveillance |
@@ -63,6 +62,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## Fait récemment
 | Date | Quoi |
 |---|---|
+| 10 déc. | Guide Samsung en ligne : Apps2Samsung en voie principale, puis TizenBrew Installer, puis Tizen Studio (vérifié par l'orchestrateur) |
 | 10 déc. | Branches orchestre, perimetre et ux fusionnées dans main (b4d6f99) : CLAUDE.md avec les trois règles, feuille de route à jour, revues ux |
 | 10 déc. | Trois règles de coordination dans CLAUDE.md (décisions directes signalées à l'orchestrateur, demandes de publication précises, branches sans code fusionnées à chaque publication) ; tournée de l'orchestrateur chaque heure |
 | 10 déc. | 0.15.0 vérifiée par ux sur la TV Philips (marque YouTube sur les cartes ; VPN de la télé passé des États-Unis à la France) |
