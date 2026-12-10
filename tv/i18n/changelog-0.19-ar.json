@@ -1,0 +1,4 @@
+{
+ "_comment": "Draft of the 0.19 changelog entry's Arabic notes (step 1). At step 2 it joins the 0.19 entry of tv/app/src/main/assets/changelog.json, with the other 13 languages.",
+ "ar": "Ralenti يتحدث العربية: على تلفزيون مضبوط على العربية، يظهر التطبيق كله بالعربية، من اليمين إلى اليسار. يمكنك أيضًا اختيارها في الإعدادات › اللغة.\n\nأسماء الفرق تبقى بالحروف اللاتينية، كما في القائمة."
+}
