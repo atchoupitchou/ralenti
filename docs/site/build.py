@@ -1694,6 +1694,7 @@ PAGE = Template("""<!DOCTYPE html>
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="$title">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">$jsonld</script>
 $alternates
 <link rel="icon" href="${up}assets/icon.svg" type="image/svg+xml">
 <script>
@@ -2260,6 +2261,45 @@ def leagues_by_sport() -> dict[str, list[str]]:
     return sports
 
 
+def app_languages() -> int:
+    """How many languages the app speaks: the Android app's strings.xml (the web app takes its texts)."""
+    res = Path(__file__).resolve().parents[2] / "tv" / "app" / "src" / "main" / "res"
+    return sum(1 for d in res.glob("values*") if (d / "strings.xml").exists())
+
+
+def structured_data(lang: str, strings: dict) -> str:
+    """The home page described for search engines and AI assistants (scope): the app, free, on which
+    systems, in the page's language, and who publishes it. Inside <script>: no "</" can close it."""
+    import json
+    import re
+    url = "https://ralenti.app/" + path(lang)
+    data = [{
+        "@context": "https://schema.org", "@type": "WebApplication", "name": "Ralenti", "url": url,
+        "applicationCategory": "SportsApplication",
+        "operatingSystem": "Android TV, Google TV, Fire OS, Android, Web",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+        "inLanguage": lang, "description": re.sub(r"<[^>]+>", "", strings["lead"]),
+        "publisher": {"@id": "https://ralenti.app/#org"},
+    }, {
+        "@context": "https://schema.org", "@type": "Organization", "@id": "https://ralenti.app/#org",
+        "name": "Ralenti", "url": "https://ralenti.app/", "email": "contact@ralenti.app",
+        "logo": "https://ralenti.app/assets/icon.svg",
+    }]
+    return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+
+
+def llms_txt() -> str:
+    """ralenti.app/llms.txt (scope's text, docs/site/llms.txt), its counts taken from the sources."""
+    import json
+    from string import Template as T_
+    here = Path(__file__).resolve().parent
+    rights = sorted((here.parents[1] / "perimetre" / "droits").glob("*.json"))
+    return T_((here / "llms.txt").read_text(encoding="utf-8")).substitute(
+        competitions=sum(len(v) for v in leagues_by_sport().values()), languages=app_languages(),
+        countries=len(json.loads((here / "countries.json").read_text(encoding="utf-8"))["codes"]),
+        rights=len(json.loads(rights[-1].read_text(encoding="utf-8"))["pays"]) if rights else 15)
+
+
 def build() -> list[Path]:
     import json
     from html import escape
@@ -2288,7 +2328,7 @@ def build() -> list[Path]:
             strings, code=lang, current="BR" if lang == "pt-BR" else lang.upper(),
             og_locale=OG_LOCALE[lang], og_code=lang.lower(), self=path(lang), up=up, alternates=alternates, switcher=switcher,
             redirect=redirect, version_js=json.dumps(strings["version"], ensure_ascii=False),
-            chips=chips, coverage=coverage, device_css=DEVICE_CSS)
+            chips=chips, coverage=coverage, device_css=DEVICE_CSS, jsonld=structured_data(lang, strings))
         out = OUT / path(lang) / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")
@@ -2304,6 +2344,9 @@ def build() -> list[Path]:
     # The site's 404 (GitHub Pages serves it for any missing address). Links shared from the app before
     # 0.15, ralenti.app/tv/m/<id>, went to /m/<id> (the share Worker) once that answered: sent on here.
     (OUT / "404.html").write_text(NOT_FOUND_PAGE, encoding="utf-8")
+    # For AI assistants: what Ralenti is, in plain text (llmstxt.org).
+    (OUT / "llms.txt").write_text(llms_txt(), encoding="utf-8")
+    written.append(OUT / "llms.txt")
     written.append(OUT / "404.html")
     links ="".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="https://ralenti.app/{path(l)}"/>' for l in LANGS)
     links += '\n    <xhtml:link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/"/>'
