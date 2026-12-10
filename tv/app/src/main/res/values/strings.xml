@@ -242,7 +242,7 @@
         <item quantity="one">%1$d game hidden: only shown in other countries</item>
         <item quantity="other">%1$d games hidden: only shown in other countries</item>
     </plurals>
-    <string name="hidden_here_action">See everything</string>
+    <string name="hidden_here_action">See everywhere</string>
     <string name="mode_t">Local or international?</string>
     <string name="mode_local_h">The highlights YouTube shows in your country.</string>
     <string name="mode_intl_h">Highlights from every country; you need a VPN for those blocked where you are.</string>
@@ -291,4 +291,8 @@
     <string name="not_in_place">Unavailable %1$s</string>
     <string name="not_in_code">Unavailable · %1$s</string>
     <string name="not_here">Unavailable here</string>
+    <plurals name="hidden_locked">
+        <item quantity="one">%1$d game with a lock</item>
+        <item quantity="other">%1$d games with a lock</item>
+    </plurals>
 </resources>

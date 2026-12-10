@@ -54,7 +54,7 @@ fun BlockedDialog(video: Video, country: String?, vpnOn: Boolean, others: Boolea
             // Where it does play, by name: "Only visible from: United States 🇺🇸".
             val allowed = video.region?.allowed
             if (!allowed.isNullOrEmpty()) Text(ctx.getString(R.string.blocked_only,
-                if (allowed.size <= 3) allowed.joinToString(", ") { "${ctx.countryName(it)} ${flag(it)}" }
+                if (allowed.size <= 3) allowed.joinToString(", ") { "${flag(it)} ${ctx.countryName(it)}" }
                 else allowed.take(8).joinToString(" ") { flag(it) } + if (allowed.size > 8) " +${allowed.size - 8}" else ""),
                 color = Muted, fontSize = 15.sp)
             // The buttons wrap onto a second line rather than run off the window (long languages).

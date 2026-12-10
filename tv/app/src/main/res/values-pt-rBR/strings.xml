@@ -280,7 +280,7 @@
     <string name="switch_all">Tudo</string>
     <string name="switch_mine_h">Só o que passa aqui.</string>
     <string name="switch_all_h">Tudo, com um cadeado no que está bloqueado aqui.</string>
-    <string name="country_from">Sua TV assiste de</string>
+    <string name="country_from">Sua TV aparece em</string>
     <string name="country_via">via %1$s</string>
     <string name="country_what">O que você vê</string>
     <string name="country_more">Para ver mais, mude de país</string>
@@ -288,4 +288,8 @@
     <string name="not_in_place">Indisponível %1$s</string>
     <string name="not_in_code">Indisponível · %1$s</string>
     <string name="not_here">Indisponível aqui</string>
+    <plurals name="hidden_locked">
+        <item quantity="one">%1$d jogo com cadeado</item>
+        <item quantity="other">%1$d jogos com cadeado</item>
+    </plurals>
 </resources>

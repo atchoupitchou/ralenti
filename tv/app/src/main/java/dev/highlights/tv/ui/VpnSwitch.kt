@@ -96,7 +96,9 @@ fun CountryScreen(state: UiState, onScope: (Boolean) -> Unit, onOffers: () -> Un
                 ScopeSwitch(all, { onScope(!all) }, Modifier.focusRequester(first))
                 Text(stringResource(if (all) R.string.switch_all_h else R.string.switch_mine_h), color = Muted, fontSize = 15.sp)
             }
-            if (!all && locked > 0) Text(pluralStringResource(R.plurals.hidden_here, locked, locked), color = Muted, fontSize = 14.sp)
+            // In both states, so nothing moves when the switch flips: hidden here, or shown with a lock.
+            if (locked > 0) Text(if (all) pluralStringResource(R.plurals.hidden_locked, locked, locked)
+                else pluralStringResource(R.plurals.hidden_here, locked, locked), color = Muted, fontSize = 14.sp)
 
             if (best.isNotEmpty()) {
                 Spacer(Modifier.height(14.dp))

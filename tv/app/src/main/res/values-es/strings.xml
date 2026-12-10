@@ -241,7 +241,7 @@
         <item quantity="one">%1$d partido oculto: solo en otros países</item>
         <item quantity="other">%1$d partidos ocultos: solo en otros países</item>
     </plurals>
-    <string name="hidden_here_action">Verlo todo</string>
+    <string name="hidden_here_action">Ver todo</string>
     <string name="mode_t">¿Local o internacional?</string>
     <string name="mode_local_h">Los resúmenes que YouTube muestra en tu país.</string>
     <string name="mode_intl_h">Resúmenes de todos los países; necesitas una VPN para los que están bloqueados donde estás.</string>
@@ -290,4 +290,8 @@
     <string name="not_in_place">No disponible %1$s</string>
     <string name="not_in_code">No disponible · %1$s</string>
     <string name="not_here">No disponible aquí</string>
+    <plurals name="hidden_locked">
+        <item quantity="one">%1$d partido con candado</item>
+        <item quantity="other">%1$d partidos con candado</item>
+    </plurals>
 </resources>

@@ -241,7 +241,7 @@
         <item quantity="one">%1$d Spiel ausgeblendet: nur in anderen Ländern</item>
         <item quantity="other">%1$d Spiele ausgeblendet: nur in anderen Ländern</item>
     </plurals>
-    <string name="hidden_here_action">Alles ansehen</string>
+    <string name="hidden_here_action">Überall ansehen</string>
     <string name="mode_t">Lokal oder international?</string>
     <string name="mode_local_h">Die Zusammenfassungen, die YouTube in deinem Land zeigt.</string>
     <string name="mode_intl_h">Zusammenfassungen aus allen Ländern; für die bei dir gesperrten brauchst du ein VPN.</string>
@@ -282,7 +282,7 @@
     <string name="switch_all">Überall</string>
     <string name="switch_mine_h">Nur was hier läuft.</string>
     <string name="switch_all_h">Alles, mit einem Schloss an dem, was hier gesperrt ist.</string>
-    <string name="country_from">Dein Fernseher schaut aus</string>
+    <string name="country_from">Dein Fernseher erscheint in</string>
     <string name="country_via">über %1$s</string>
     <string name="country_what">Was du siehst</string>
     <string name="country_more">Für mehr: Land wechseln</string>
@@ -290,4 +290,8 @@
     <string name="not_in_place">Nicht verfügbar %1$s</string>
     <string name="not_in_code">Nicht verfügbar · %1$s</string>
     <string name="not_here">Hier nicht verfügbar</string>
+    <plurals name="hidden_locked">
+        <item quantity="one">%1$d Spiel mit Schloss</item>
+        <item quantity="other">%1$d Spiele mit Schloss</item>
+    </plurals>
 </resources>

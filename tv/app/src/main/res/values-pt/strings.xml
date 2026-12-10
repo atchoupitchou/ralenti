@@ -290,4 +290,8 @@
     <string name="not_in_place">Indisponível %1$s</string>
     <string name="not_in_code">Indisponível · %1$s</string>
     <string name="not_here">Indisponível aqui</string>
+    <plurals name="hidden_locked">
+        <item quantity="one">%1$d jogo com cadeado</item>
+        <item quantity="other">%1$d jogos com cadeado</item>
+    </plurals>
 </resources>

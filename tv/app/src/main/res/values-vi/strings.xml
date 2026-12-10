@@ -233,7 +233,7 @@
         <item quantity="one">Đã ẩn %1$d trận: chỉ xem được ở nước khác</item>
         <item quantity="other">Đã ẩn %1$d trận: chỉ xem được ở nước khác</item>
     </plurals>
-    <string name="hidden_here_action">Xem tất cả</string>
+    <string name="hidden_here_action">Xem mọi nơi</string>
     <string name="mode_t">Trong nước hay quốc tế?</string>
     <string name="mode_local_h">Các video highlight mà YouTube hiển thị ở nước bạn.</string>
     <string name="mode_intl_h">Video highlight của mọi quốc gia; bạn cần VPN cho những video bị chặn ở chỗ bạn.</string>
@@ -282,4 +282,7 @@
     <string name="not_in_place">Không xem được %1$s</string>
     <string name="not_in_code">Không xem được · %1$s</string>
     <string name="not_here">Không xem được ở đây</string>
+    <plurals name="hidden_locked">
+        <item quantity="other">%1$d trận có ổ khóa</item>
+    </plurals>
 </resources>

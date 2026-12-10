@@ -233,7 +233,7 @@
         <item quantity="one">ซ่อน %1$d แมตช์: ดูได้เฉพาะประเทศอื่น</item>
         <item quantity="other">ซ่อน %1$d แมตช์: ดูได้เฉพาะประเทศอื่น</item>
     </plurals>
-    <string name="hidden_here_action">ดูทั้งหมด</string>
+    <string name="hidden_here_action">ดูทุกที่</string>
     <string name="mode_t">ในประเทศหรือนานาชาติ</string>
     <string name="mode_local_h">ไฮไลต์ที่ YouTube แสดงในประเทศของคุณ</string>
     <string name="mode_intl_h">ไฮไลต์จากทุกประเทศ ต้องใช้ VPN สำหรับรายการที่ถูกบล็อกในที่ที่คุณอยู่</string>
@@ -282,4 +282,7 @@
     <string name="not_in_place">ดูไม่ได้%1$s</string>
     <string name="not_in_code">ดูไม่ได้ · %1$s</string>
     <string name="not_here">ดูไม่ได้ที่นี่</string>
+    <plurals name="hidden_locked">
+        <item quantity="other">%1$d แมตช์ที่มีแม่กุญแจ</item>
+    </plurals>
 </resources>

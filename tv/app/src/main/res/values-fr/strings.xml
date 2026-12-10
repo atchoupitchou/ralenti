@@ -241,7 +241,7 @@
         <item quantity="one">%1$d match caché : réservé à d\'autres pays</item>
         <item quantity="other">%1$d matchs cachés : réservés à d\'autres pays</item>
     </plurals>
-    <string name="hidden_here_action">Tout voir</string>
+    <string name="hidden_here_action">Voir partout</string>
     <string name="mode_t">Local ou international ?</string>
     <string name="mode_local_h">Les résumés que YouTube montre dans ton pays.</string>
     <string name="mode_intl_h">Les résumés de tous les pays ; il te faut un VPN pour ceux qui sont bloqués chez toi.</string>
@@ -290,4 +290,8 @@
     <string name="not_in_place">Indisponible %1$s</string>
     <string name="not_in_code">Indisponible · %1$s</string>
     <string name="not_here">Indisponible ici</string>
+    <plurals name="hidden_locked">
+        <item quantity="one">%1$d match avec un cadenas</item>
+        <item quantity="other">%1$d matchs avec un cadenas</item>
+    </plurals>
 </resources>

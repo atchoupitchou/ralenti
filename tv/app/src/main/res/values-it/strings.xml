@@ -241,7 +241,7 @@
         <item quantity="one">%1$d partita nascosta: solo in altri paesi</item>
         <item quantity="other">%1$d partite nascoste: solo in altri paesi</item>
     </plurals>
-    <string name="hidden_here_action">Vedi tutto</string>
+    <string name="hidden_here_action">Vedi ovunque</string>
     <string name="mode_t">Locale o internazionale?</string>
     <string name="mode_local_h">Gli highlights che YouTube mostra nel tuo paese.</string>
     <string name="mode_intl_h">Highlights da tutti i paesi; ti serve una VPN per quelli bloccati da te.</string>
@@ -290,4 +290,8 @@
     <string name="not_in_place">Non disponibile %1$s</string>
     <string name="not_in_code">Non disponibile · %1$s</string>
     <string name="not_here">Non disponibile qui</string>
+    <plurals name="hidden_locked">
+        <item quantity="one">%1$d partita con il lucchetto</item>
+        <item quantity="other">%1$d partite con il lucchetto</item>
+    </plurals>
 </resources>
