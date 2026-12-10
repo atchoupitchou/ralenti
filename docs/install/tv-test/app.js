@@ -802,6 +802,7 @@
   }
   function maxres(id) { return "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg"; }
 
+  var TV_ROWS_MAX = 8;
   function tvShelves() {
     tvState.fmt = null;  // no length filter any more
     var leagues = followed(), lk = tvState.league, fmt = null;
@@ -820,10 +821,20 @@
     var shelves = [];
     if (!lk) {
       if (leagues.length > 1 && picked.length) shelves.push({ key: "latest", title: t("latest"), items: picked.slice(0, 15), latest: true, showLeague: true });
-      leagues.forEach(function (lg) {
+      // A row per competition that played in the last 7 days (the game's date), in the rail's order; the others keep
+      // their place in the rail only. At most 8 rows: past that, the last row has a tile per remaining competition.
+      var since = Date.now() / 1000 - 7 * 86400, recent = {};
+      inScope.forEach(function (m) { if (m.date >= since) (recent[m.league] = recent[m.league] || []).push(m); });
+      var active = leagues.filter(function (lg) { return recent[lg.key]; });
+      var room = TV_ROWS_MAX - shelves.length, rest = [];
+      if (active.length > room) { rest = active.slice(room - 1); active = active.slice(0, room - 1); }
+      active.forEach(function (lg) {
         shelves.push({ key: lg.key, title: lg.name, league: lg, hidden: hidden[lg.key] || 0,
           items: byTier(latestRound(picked.filter(function (p) { return p[0].league === lg.key; }))) });
       });
+      if (rest.length) shelves.push({ key: "others", title: t("home_more_t"), items: [],
+        tiles: rest.map(function (lg) { return [lg, recent[lg.key]]; }) });
+      if (!active.length && !rest.length) shelves.resting = true;
     } else {
       var groups = [], byKey = {};
       picked.forEach(function (p) {
@@ -833,7 +844,7 @@
       });
       groups.forEach(function (k) { shelves.push({ key: k, title: k, league: leaguesByKey[lk], items: byTier(byKey[k]), inLeague: true }); });
     }
-    return { shelves: shelves, counts: counts };
+    return { shelves: shelves, counts: counts, resting: !!shelves.resting };
   }
 
   function tvHomeView() {
@@ -893,6 +904,11 @@
 
     var rows = el("div", { class: "tvh-rows" });
     shelves.forEach(function (s) {
+      if (s.tiles) {
+        rows.appendChild(el("section", { class: "tvh-shelf", "data-shelf": s.key }, el("h2", null, el("b", { style: "background:var(--muted)" }), s.title),
+          el("div", { class: "tvh-row" }, s.tiles.map(function (x) { return tvLeagueTile(x[0], x[1]); }))));
+        return;
+      }
       if (!s.items.length && tvState.league) return;
       var color = s.latest ? "var(--accent)" : vivid(s.league && s.league.color);
       var box = el("section", { class: "tvh-shelf", "data-shelf": s.key },
@@ -905,6 +921,7 @@
       else box.appendChild(el("div", { class: "tvh-row" }, s.items.map(function (p) { return tvCard(p[0], p[1], s.showLeague); })));
       rows.appendChild(box);
     });
+    if (data.resting) rows.appendChild(el("div", { class: "tvh-note" }, t("home_rest")));
     if (!tvState.league) rows.appendChild(el("div", { class: "tvh-more" },
       button({ class: "link", "data-key": "more-leagues", onclick: function () { focusOnShow = "preset-" + prefs.preset; tvTab = "leagues"; go("#/settings"); } }, t("more_leagues"))));
 
@@ -941,6 +958,19 @@
     return root;
   }
 
+  /** « Tes autres compétitions »: the code on its colour, the name, the round, games in 7 days and the last one's date;
+   *  OK opens the competition, as its rail item does. */
+  function tvLeagueTile(lg, games) {
+    games = games.slice().sort(function (a, b) { return b.date - a.date; });
+    var last = games[0], round = roundLabel(last);
+    return button({ class: "tvc tvl", "data-key": "lt-" + lg.key, onclick: function () {
+        tvState.league = lg.key; tvState.hero = null; tvSave(); render();
+        var c = app.querySelector(".tvc"); if (c) c.focus();
+      } },
+      el("div", { class: "pic", style: "background:" + safeColor(lg.color) }, el("span", { class: "code" }, leagueCode(lg.key, lg.name))),
+      el("div", { class: "t1" }, lg.name),
+      el("div", { class: "t2" }, [round, tn("games", games.length), kickLabel(last)].filter(Boolean).join(" · ")));
+  }
   /** A card as on Android TV: the picture with its length (and the league on Derniers matchs), then the teams and one line. */
   function tvCard(m, v, showLeague) {
     var lg = leaguesByKey[m.league] || { name: m.league, color: "#888" };
