@@ -18,14 +18,15 @@ YouTube voit alors l'adresse de ce serveur, et c'est ce pays qui compte.
 |---|---|---|
 | **Une extension dans le navigateur** (Chrome, Firefox, Edge) | Seulement ce navigateur, tous ses onglets | Les autres navigateurs, les applis et les autres appareils gardent ton adresse |
 | **Le logiciel installé sur l'appareil** (ordinateur, téléphone, TV Android, Fire TV) | Tout l'appareil : navigateurs et applis | Les autres appareils de la maison gardent ton adresse |
-| **La box ou le routeur** | Tous les appareils branchés dessus, même ceux qui n'ont pas d'appli VPN | Rien : toute la maison sort par le pays choisi |
+| **Le routeur** (ou une box qui le permet) | Tout le trafic Internet de la maison : chaque appareil branché dessus, même ceux qui n'ont pas d'appli VPN, comme une TV Samsung ou LG | Rien : toute la maison sort par le pays choisi |
 
 **Ce que ça veut dire pour Ralenti :**
 - **Sur ordinateur, avec `/web` :** l'extension suffit.
 - **Sur une TV Android, une Google TV ou un Fire TV :** installe le logiciel du VPN sur la TV
   elle-même. Le VPN de ton téléphone ou de ton ordinateur ne change rien pour la TV.
-- **Sur une TV Samsung ou LG :** elles n'ont pas d'appli VPN. Il faut passer par un routeur
-  compatible, ou brancher un boîtier Android TV ou Fire TV.
+- **Sur une TV Samsung ou LG :** elles n'ont pas d'appli VPN. La solution est le VPN installé sur
+  le routeur : la TV passe par lui sans rien régler, comme tout le reste de la maison. L'autre
+  solution est de brancher un boîtier Android TV ou Fire TV et d'y installer le VPN.
 
 **Bon à savoir :**
 - **Ce qui est masqué :** ton adresse, donc ton pays, pour les sites que tu visites. Ton
