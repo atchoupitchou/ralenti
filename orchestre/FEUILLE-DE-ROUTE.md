@@ -16,7 +16,6 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## En attente de l'utilisateur
 | Sujet | Ce qu'il faut | Depuis | Détail |
 |---|---|---|---|
-| Lecture et lecteur TV sur le canal de test (web f10e8e5 : 4 points de l'essai Tizen d'ux ; c13b3d3 : barre Ralenti, avance accélérée, résumé suivant avec compte à rebours) | accord pour qu'android les mette en test ; et dire si les mises en test peuvent se passer de ton oui à l'avenir | 10 déc. | — |
 | Être recommandé par les assistants : mentions ailleurs | les publier (AlternativeTo, Product Hunt, AFTVnews ; textes par périmètre) quand tu le voudras | 10 déc. | `perimetre/propositions/2026-12-10-visibilite-ia.md` |
 | Étude juridique (forme de l'entreprise, domiciliation) | la faire maintenant, ou après la réponse de Proton | 10 déc. | — |
 | Store Samsung | forme de l'entreprise, compte Seller Office, sauvegarde du certificat d'auteur, écran VPN dans la version store | 9 déc. | `perimetre/propositions/2026-12-09-store-samsung.md` |
@@ -29,7 +28,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 | Étude ux « où suis-je, changer le pays du VPN, local ou tout » : bouton 📍, bascule Local/International, onglet VPN des réglages, cadenas (demande de l'utilisateur : « plus clair, plus évident ») | ux | commencée le 10 déc. ; propositions dans le document d'étude d'abord |
 | Pages de match : « Les autres matchs de la journée » au format des pages de compétition (journée entière, match mis en évidence, lien vers la journée suivante) ; oui direct de l'utilisateur à android | android | poussé, validé par ux sur captures ; en ligne à la prochaine publication |
 | Déclencheur du flux : passages de 02:30 et 02:45 UTC sautés le 10 déc., flux lancé à la main | android | sous surveillance |
-| Nouvelle appli /tv/ copiée d'Android TV, pour la 0.16 (visée : vendredi 11 déc. à la mi-journée) : écrans en ligne sur /tv-test/ ; lecteur TV fait sur web (f10e8e5, c13b3d3), sans le choix de la définition (l'API YouTube ne le permet plus) ; restent : la mise en test (attend l'utilisateur), l'essai d'ux sur l'émulateur Tizen, la demande de version publique | android, ux | attend le oui pour la mise en test ; /tv/ et /web/ inchangés |
+| Nouvelle appli /tv/ copiée d'Android TV, pour la 0.16 (visée : vendredi 11 déc. à la mi-journée) : écrans en ligne sur /tv-test/ ; lecteur TV fait sur web (f10e8e5, c13b3d3), sans le choix de la définition (l'API YouTube ne le permet plus) ; oui de l'utilisateur le 10 déc. pour la mise en test, transmis à android ; restent : la mise en test par android, l'essai d'ux sur l'émulateur Tizen, la demande de version publique | android, ux | oui donné le 10 déc. ; /tv/ et /web/ inchangés |
 | Appli Samsung hors store (paquet 0.13.0 et guide sur ralenti.app/samsung/) : premier essai sur une vraie TV ; à vérifier : ouverture de l'appli YouTube, TizenBrew Installer sur les TV 2025-26, nouvelle signature d'un .wgt déjà signé ; paquet à reconstruire pour l'écran hors connexion en japonais | web | attend l'essai d'un ami de l'utilisateur ; testé seulement sur l'émulateur Tizen 10 |
 | Japonais dans l'appli (ja) | android, web | le site est en japonais ; Android : commencé le 10 déc., avec la police Noto Sans JP, pour une prochaine version de test (pas dans 0.15.0) ; web : tout est prêt (textes web, police, dates), attend values-ja sur main, puis reconstruit /tv-test/ |
 | Néerlandais, turc, grec dans l'appli (nl, tr, el) | android, web | le site est traduit ; Android : commencés le 10 déc., à faire avec ja (pas dans 0.15.0) ; web : prêt, attend values-nl/tr/el, puis retire « l'appli s'ouvre en anglais pour l'instant » des sites |
@@ -61,6 +60,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## Fait récemment
 | Date | Quoi |
 |---|---|
+| 10 déc. | Décision : les mises en ligne sur le canal de test se font sans le oui de l'utilisateur (règle dans CLAUDE.md) ; les versions publiques l'attendent toujours |
 | 10 déc. | IndexNow fonctionne : Bing a vérifié la clé, 1 148 pages envoyées (matchs et VPN), puis seulement les pages qui changent |
 | 10 déc. | Écrans TV de la nouvelle appli en ligne sur /tv-test/ (bce31e3, cache purgé) |
 | 10 déc. | Pages des 9 matchs de Ligue des champions du 9 déc. en ligne, et classement dans les fiches de match (vérifié par l'orchestrateur) |
