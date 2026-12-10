@@ -1364,10 +1364,15 @@
     var muted = !!(player.needsSound && tvp.started && st === 1 && !tvp.ended);
     tvp.ctl.classList.toggle("snd", muted);
     if (muted) tvp.ctl.classList.add("show");
+    // Muted 5 s with no key: only the pill stays, so the bar doesn't sit on the video's lower third (UX).
+    if (!muted) tvp.mutedAt = 0; else if (!tvp.mutedAt) tvp.mutedAt = Date.now();
+    var quiet = Date.now() - Math.max(tvp.mutedAt || 0, tvp.keyAt || 0);
+    tvp.ctl.classList.toggle("mini", muted && quiet > 5000 && tvp.scrub == null);
   }
   /** Any key shows the bar; it hides 3 s later while playing. */
   function tvpShow() {
     if (!tvp) return;
+    tvp.keyAt = Date.now();
     tvp.ctl.classList.add("show");
     clearTimeout(tvp.hideTimer);
     tvp.hideTimer = setTimeout(function () { if (tvp && tvpPlaying() && tvp.scrub == null && !tvp.ctl.classList.contains("snd")) { tvp.ctl.classList.remove("show"); tvpUpdate(); } }, 3000);
@@ -2222,7 +2227,7 @@
     if (!feed) { page.appendChild(el("p", { class: "muted" }, t("loading"))); return page; }
     // The count stays in both states (UX): hidden with My country, with a lock with Everywhere.
     var nb = blockedGames();
-    if (nb) what.appendChild(el("p", { class: "country-count" }, tn(prefs.onlyHere ? "hidden_here" : "locked_here", nb)));
+    if (nb) what.appendChild(el("p", { class: "country-count" }, tn(prefs.onlyHere ? "hidden_here" : "hidden_locked", nb)));
 
     var where = unlockCountries();
     if (where.length) page.appendChild(el("div", { class: "section" }, el("h2", null, t("country_more")),

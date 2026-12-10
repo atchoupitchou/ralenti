@@ -67,7 +67,7 @@
     "not_in_code": "Unavailable · {1}",
     "not_here": "Unavailable here",
     "hidden_here_action": "See everywhere",
-    "locked_here": {
+    "hidden_locked": {
       "one": "{1} match with a lock",
       "other": "{1} matches with a lock"
     },
@@ -141,7 +141,7 @@
     "not_in_code": "Indisponible · {1}",
     "not_here": "Indisponible ici",
     "hidden_here_action": "Voir partout",
-    "locked_here": {
+    "hidden_locked": {
       "one": "{1} match avec un cadenas",
       "other": "{1} matchs avec un cadenas"
     },
@@ -215,7 +215,7 @@
     "not_in_code": "Nicht verfügbar · {1}",
     "not_here": "Hier nicht verfügbar",
     "hidden_here_action": "Überall ansehen",
-    "locked_here": {
+    "hidden_locked": {
       "one": "{1} Spiel mit Schloss",
       "other": "{1} Spiele mit Schloss"
     },
@@ -289,7 +289,7 @@
     "not_in_code": "No disponible · {1}",
     "not_here": "No disponible aquí",
     "hidden_here_action": "Ver en todas partes",
-    "locked_here": {
+    "hidden_locked": {
       "one": "{1} partido con candado",
       "other": "{1} partidos con candado"
     },
@@ -363,7 +363,7 @@
     "not_in_code": "Non disponibile · {1}",
     "not_here": "Non disponibile qui",
     "hidden_here_action": "Vedi ovunque",
-    "locked_here": {
+    "hidden_locked": {
       "one": "{1} partita con lucchetto",
       "other": "{1} partite con lucchetto"
     },
@@ -437,7 +437,7 @@
     "not_in_code": "Indisponível · {1}",
     "not_here": "Indisponível aqui",
     "hidden_here_action": "Ver em todo o lado",
-    "locked_here": {
+    "hidden_locked": {
       "one": "{1} jogo com cadeado",
       "other": "{1} jogos com cadeado"
     },
@@ -511,7 +511,7 @@
     "not_in_code": "ดูไม่ได้ · {1}",
     "not_here": "ดูไม่ได้ที่นี่",
     "hidden_here_action": "ดูทุกที่",
-    "locked_here": {
+    "hidden_locked": {
       "one": "{1} แมตช์ที่มีแม่กุญแจ",
       "other": "{1} แมตช์ที่มีแม่กุญแจ"
     },
@@ -585,7 +585,7 @@
     "not_in_code": "Không xem được · {1}",
     "not_here": "Không xem được ở đây",
     "hidden_here_action": "Xem mọi nơi",
-    "locked_here": {
+    "hidden_locked": {
       "one": "{1} trận có ổ khóa",
       "other": "{1} trận có ổ khóa"
     },
@@ -659,7 +659,7 @@
     "not_in_code": "Indisponível · {1}",
     "not_here": "Indisponível aqui",
     "hidden_here_action": "Ver em todo lugar",
-    "locked_here": {
+    "hidden_locked": {
       "one": "{1} jogo com cadeado",
       "other": "{1} jogos com cadeado"
     },
@@ -733,7 +733,7 @@
     "not_in_code": "Niet beschikbaar · {1}",
     "not_here": "Hier niet beschikbaar",
     "hidden_here_action": "Overal bekijken",
-    "locked_here": {
+    "hidden_locked": {
       "one": "{1} wedstrijd met een slot",
       "other": "{1} wedstrijden met een slot"
     },
@@ -807,7 +807,7 @@
     "not_in_code": "İzlenemez · {1}",
     "not_here": "Burada izlenemez",
     "hidden_here_action": "Her yeri gör",
-    "locked_here": {
+    "hidden_locked": {
       "one": "Kilitli {1} maç",
       "other": "Kilitli {1} maç"
     },
@@ -881,7 +881,7 @@
     "not_in_code": "Μη διαθέσιμο · {1}",
     "not_here": "Μη διαθέσιμο εδώ",
     "hidden_here_action": "Δες παντού",
-    "locked_here": {
+    "hidden_locked": {
       "one": "{1} αγώνας με λουκέτο",
       "other": "{1} αγώνες με λουκέτο"
     },
@@ -955,7 +955,7 @@
     "not_in_code": "視聴不可 · {1}",
     "not_here": "ここでは視聴不可",
     "hidden_here_action": "すべての国で見る",
-    "locked_here": {
+    "hidden_locked": {
       "one": "鍵付きの試合 {1} 件",
       "other": "鍵付きの試合 {1} 件"
     },
