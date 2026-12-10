@@ -52,7 +52,7 @@
     <string name="pick_one_league">Scegli almeno una lega</string>
     <string name="changes_apply">Salvato man mano</string>
     <string name="leagues">Campionati</string>
-    <string name="leagues_h">Una riga per lega nella home</string>
+    <string name="leagues_h">Una riga nella home per quelle che hanno giocato questa settimana</string>
     <string name="phone_leagues_h">Il tuo feed mostra solo queste, con un filtro per ciascuna in alto</string>
     <string name="order_title">Ordine</string>
     <string name="order_h">OK per prendere una lega, ◀ ▶ per spostarla, OK per lasciarla.</string>
@@ -300,4 +300,6 @@
     </plurals>
     <string name="views_millions">%1$s di visualizzazioni</string>
     <string name="available_only">solo %1$s</string>
+    <string name="home_more_t">Le tue altre competizioni</string>
+    <string name="home_rest">Le tue competizioni sono ferme · la barra laterale le tiene tutte</string>
 </resources>

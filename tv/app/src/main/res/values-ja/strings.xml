@@ -51,7 +51,7 @@
     <string name="pick_one_league">リーグを1つ以上選んでください</string>
     <string name="changes_apply">変更はすぐに保存されます</string>
     <string name="leagues">リーグ</string>
-    <string name="leagues_h">ホーム画面にリーグごとに1列</string>
+    <string name="leagues_h">今週試合のあった大会はホームに1列ずつ表示されます</string>
     <string name="phone_leagues_h">フィードにはこれらだけが表示され、上部にそれぞれのフィルターがあります</string>
     <string name="order_title">並び順</string>
     <string name="order_h">OKでリーグをつかみ、◀ ▶で動かし、OKで置きます。</string>
@@ -289,4 +289,6 @@
     </plurals>
     <string name="views_millions">%1$s回視聴</string>
     <string name="available_only">%1$s のみ</string>
+    <string name="home_more_t">ほかの大会</string>
+    <string name="home_rest">フォロー中の大会は今週試合なし · サイドバーにはすべて残っています</string>
 </resources>

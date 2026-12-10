@@ -50,7 +50,7 @@
     <string name="pick_one_league">Chọn ít nhất một giải</string>
     <string name="changes_apply">Tự động lưu</string>
     <string name="leagues">Giải đấu</string>
-    <string name="leagues_h">Mỗi giải một hàng trên màn hình chính</string>
+    <string name="leagues_h">Giải nào đá trong tuần này có một hàng ở trang chủ</string>
     <string name="phone_leagues_h">Bảng tin chỉ hiện các giải này, mỗi giải có một bộ lọc ở trên</string>
     <string name="order_title">Thứ tự</string>
     <string name="order_h">OK để chọn giải, ◀ ▶ để di chuyển, OK để thả.</string>
@@ -290,4 +290,6 @@
     </plurals>
     <string name="views_millions">%1$s lượt xem</string>
     <string name="available_only">chỉ %1$s</string>
+    <string name="home_more_t">Các giải khác của bạn</string>
+    <string name="home_rest">Các giải của bạn đang nghỉ · thanh bên vẫn giữ tất cả</string>
 </resources>

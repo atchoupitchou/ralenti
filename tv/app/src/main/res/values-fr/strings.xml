@@ -52,7 +52,7 @@
     <string name="pick_one_league">Coche au moins une ligue</string>
     <string name="changes_apply">Enregistré au fur et à mesure</string>
     <string name="leagues">Ligues</string>
-    <string name="leagues_h">Une rangée par ligue sur l\'accueil</string>
+    <string name="leagues_h">Une rangée sur l\'accueil pour celles qui ont joué cette semaine</string>
     <string name="phone_leagues_h">Ton fil ne montre que celles-ci, avec un filtre pour chacune en haut</string>
     <string name="order_title">Ordre</string>
     <string name="order_h">OK pour attraper une ligue, ◀ ▶ pour la déplacer, OK pour la lâcher.</string>
@@ -300,4 +300,6 @@
     </plurals>
     <string name="views_millions">%1$s de vues</string>
     <string name="available_only">%1$s seulement</string>
+    <string name="home_more_t">Tes autres compétitions</string>
+    <string name="home_rest">Tes compétitions sont au repos · le rail les garde toutes</string>
 </resources>

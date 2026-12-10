@@ -98,6 +98,7 @@ import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import dev.highlights.tv.UiState
+import dev.highlights.tv.data.HomeRows
 import dev.highlights.tv.data.League
 import dev.highlights.tv.data.latestRound
 import dev.highlights.tv.data.byTier
@@ -124,7 +125,11 @@ private class Shelf(
     val latest: Boolean = false,
     val hidden: Int = 0,          // games of this row "only here" hides
     val inLeague: Boolean = false,  // a matchday row on a league page: no emoji, the rail names the league
+    val others: List<LeagueTile> = emptyList(),  // "Your other competitions": one tile per competition
 )
+
+/** A tile of "Your other competitions": its last game, its round, its games of the week. */
+private class LeagueTile(val league: League, val last: Match, val games: Int)
 
 // Screen split about 40 / 30 / 30: banner (tabs + focused game), then two rows of five cards.
 private val HERO_HEIGHT = 206.dp
@@ -168,7 +173,11 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
         if (leagueKey == null) buildList {
             if (followed.size > 1 && picked.isNotEmpty()) add(Shelf("latest", ctx.getString(R.string.latest), null, picked.take(15),
                 showLeague = true, latest = true))
-            for (lg in followed) {
+            val weekAgo = System.currentTimeMillis() / 1000 - HomeRows.WEEK
+            val plan = HomeRows.plan(followed) { lg ->
+                inScope.any { it.league == lg.key && it.date >= weekAgo } || hiddenGames.any { it.league == lg.key && it.date >= weekAgo }
+            }
+            for (lg in plan.rows) {
                 val items = byTier(latestRound(picked.filter { it.first.league == lg.key }))
                 val gone = hiddenGames.filter { it.league == lg.key }
                 // Hidden in the row's round; on an emptied row, in the latest round hidden.
@@ -176,6 +185,11 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
                     else gone.firstOrNull()?.let { g -> gone.count { groupKey(it) == groupKey(g) } } ?: 0
                 add(Shelf(lg.key, lg.name, lg, items, hidden = hidden))
             }
+            if (plan.others.isNotEmpty()) add(Shelf("others", ctx.getString(R.string.home_more_t), null, emptyList(),
+                others = plan.others.mapNotNull { lg ->
+                    val games = inScope.filter { it.league == lg.key }
+                    games.maxByOrNull { it.date }?.let { LeagueTile(lg, it, games.count { g -> g.date >= weekAgo }) }
+                }))
         } else {
             val lg = leagues[leagueKey]
             // One row per matchday (cup round, NBA week or series), newest first.
@@ -255,7 +269,13 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
                 items(shelves.filter { it.items.isNotEmpty() || leagueKey == null }, key = { it.key }) { shelf ->
                     ShelfRow(shelf, leagues, state, actions,
                         targetId = target?.takeIf { it.first == shelf.key }?.second, focus = focus,
-                        rowScroll = rowScroll, onFocused = { heroId = it })
+                        rowScroll = rowScroll, onFocused = { heroId = it },
+                        onLeague = { key -> leagueKey = key; heroId = null; focusTick++ })
+                }
+                // No followed competition has played for a week: say so, the rail still has them all.
+                if (leagueKey == null && followed.isNotEmpty() && shelves.none { !it.latest }) item(key = "rest") {
+                    Text(stringResource(R.string.home_rest), color = Muted, fontSize = 15.sp,
+                        modifier = Modifier.padding(horizontal = EDGE, vertical = 4.dp))
                 }
                 // Under the last row: where the other competitions are.
                 if (leagueKey == null) item(key = "more") {
@@ -500,7 +520,7 @@ val MINE = Color(0xFFFF9F43)
 @Composable
 private fun ShelfRow(shelf: Shelf, leagues: Map<String, League>, state: UiState, actions: Actions,
                      targetId: String?, focus: FocusRequester, rowScroll: BringIntoViewSpec,
-                     onFocused: (String) -> Unit) {
+                     onFocused: (String) -> Unit, onLeague: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(Modifier.padding(horizontal = EDGE), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -514,7 +534,14 @@ private fun ShelfRow(shelf: Shelf, leagues: Map<String, League>, state: UiState,
                 Text("  $it", color = Muted, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
-        if (shelf.items.isEmpty() && shelf.hidden > 0) {
+        if (shelf.others.isNotEmpty()) {
+            CompositionLocalProvider(LocalBringIntoViewSpec provides rowScroll) { LazyRow(
+                contentPadding = PaddingValues(horizontal = EDGE),
+                horizontalArrangement = Arrangement.spacedBy(CARD_GAP),
+            ) {
+                items(shelf.others, key = { it.league.key }) { t -> LeagueTileCard(t) { onLeague(t.league.key) } }
+            } }
+        } else if (shelf.items.isEmpty() && shelf.hidden > 0) {
             HiddenNote(shelf.hidden, actions)
         } else if (shelf.items.isEmpty()) {
             val ctx = LocalContext.current
@@ -544,6 +571,35 @@ private fun ShelfRow(shelf: Shelf, leagues: Map<String, League>, state: UiState,
             } }
             // Nearly empty: say why, so Ralenti does not look broken.
             if (shelf.hidden > 0 && shelf.items.size < 3) HiddenNote(shelf.hidden, actions)
+        }
+    }
+}
+
+/** Code on its colour and name, then two lines: the last game's day, then « Matchday 15 · 8 games ». */
+@Composable
+private fun LeagueTileCard(t: LeagueTile, onClick: () -> Unit) {
+    val ctx = LocalContext.current
+    Surface(
+        onClick = onClick,
+        modifier = Modifier.width(CARD_W * 1.5f + CARD_GAP / 2),
+        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
+        colors = ClickableSurfaceDefaults.colors(containerColor = Panel, contentColor = Color.White,
+            focusedContainerColor = Color.White, focusedContentColor = Bg),
+        scale = ClickableSurfaceDefaults.scale(focusedScale = 1.04f),
+    ) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Box(Modifier.size(34.dp, 26.dp).background(parseColor(t.league.color), RoundedCornerShape(6.dp))
+                    .padding(horizontal = 2.dp), contentAlignment = Alignment.Center) {
+                    Text(leagueCode(t.league), fontFamily = Condensed, fontSize = 13.sp, color = Color.White, maxLines = 1)
+                }
+                Text(t.league.name, fontFamily = Condensed, fontSize = 17.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            Text(ctx.matchDate(t.last.copy(kickoff = null)), fontSize = 14.sp, maxLines = 1,
+                modifier = Modifier.graphicsLayer { alpha = 0.75f })
+            Text(ctx.roundLabel(t.last, t.league) + " · " +
+                ctx.resources.getQuantityString(R.plurals.games, t.games, t.games),
+                fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.graphicsLayer { alpha = 0.75f })
         }
     }
 }

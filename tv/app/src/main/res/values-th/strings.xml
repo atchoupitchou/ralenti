@@ -50,7 +50,7 @@
     <string name="pick_one_league">เลือกอย่างน้อยหนึ่งลีก</string>
     <string name="changes_apply">บันทึกให้อัตโนมัติ</string>
     <string name="leagues">ลีก</string>
-    <string name="leagues_h">หนึ่งแถวต่อหนึ่งลีกในหน้าแรก</string>
+    <string name="leagues_h">รายการที่แข่งสัปดาห์นี้มีแถวของตัวเองในหน้าแรก</string>
     <string name="phone_leagues_h">ฟีดของคุณแสดงเฉพาะลีกเหล่านี้ พร้อมตัวกรองของแต่ละลีกด้านบน</string>
     <string name="order_title">ลำดับ</string>
     <string name="order_h">กด OK เพื่อจับลีก ◀ ▶ เพื่อย้าย แล้วกด OK เพื่อวาง</string>
@@ -290,4 +290,6 @@
     </plurals>
     <string name="views_millions">ดู %1$s ครั้ง</string>
     <string name="available_only">เฉพาะ %1$s</string>
+    <string name="home_more_t">รายการอื่นของคุณ</string>
+    <string name="home_rest">รายการของคุณพักอยู่ · แถบด้านข้างยังเก็บไว้ทั้งหมด</string>
 </resources>

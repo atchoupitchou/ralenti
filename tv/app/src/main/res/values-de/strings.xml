@@ -52,7 +52,7 @@
     <string name="pick_one_league">Wähl mindestens eine Liga</string>
     <string name="changes_apply">Wird sofort gespeichert</string>
     <string name="leagues">Ligen</string>
-    <string name="leagues_h">Eine Reihe pro Liga auf dem Startbildschirm</string>
+    <string name="leagues_h">Eine Reihe auf der Startseite für alle, die diese Woche gespielt haben</string>
     <string name="phone_leagues_h">Dein Feed zeigt nur diese, oben mit je einem Filter</string>
     <string name="order_title">Reihenfolge</string>
     <string name="order_h">OK zum Greifen, ◀ ▶ zum Verschieben, OK zum Ablegen.</string>
@@ -300,4 +300,6 @@
     </plurals>
     <string name="views_millions">%1$s Aufrufe</string>
     <string name="available_only">nur %1$s</string>
+    <string name="home_more_t">Deine anderen Wettbewerbe</string>
+    <string name="home_rest">Deine Wettbewerbe ruhen · die Leiste behält sie alle</string>
 </resources>

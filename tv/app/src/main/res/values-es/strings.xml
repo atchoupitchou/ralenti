@@ -52,7 +52,7 @@
     <string name="pick_one_league">Marca al menos una liga</string>
     <string name="changes_apply">Se guarda al momento</string>
     <string name="leagues">Ligas</string>
-    <string name="leagues_h">Una fila por liga en el inicio</string>
+    <string name="leagues_h">Una fila en el inicio para las que han jugado esta semana</string>
     <string name="phone_leagues_h">Tu feed muestra solo estas, con un filtro para cada una arriba</string>
     <string name="order_title">Orden</string>
     <string name="order_h">OK para coger una liga, ◀ ▶ para moverla, OK para soltarla.</string>
@@ -300,4 +300,6 @@
     </plurals>
     <string name="views_millions">%1$s de visualizaciones</string>
     <string name="available_only">solo %1$s</string>
+    <string name="home_more_t">Tus otras competiciones</string>
+    <string name="home_rest">Tus competiciones están en pausa · el menú lateral las guarda todas</string>
 </resources>
