@@ -119,8 +119,8 @@ T = {
         to_countries="Ce qu’on voit pays par pays",
         app_t="Ce que fait Ralenti, sans VPN",
         app1="Pour chaque match, Ralenti cherche d’abord une version <b>visible dans ton pays</b>, dans ta langue si "
-             "possible. Le réglage <b>Local</b> (par défaut) ne montre que les matchs que tu peux regarder là où tu es. "
-             "Le réglage <b>International</b> montre tout, et signale par un cadenas les vidéos bloquées chez toi.",
+             "possible. Le réglage <b>Mon pays</b> (par défaut) ne montre que les matchs que tu peux regarder là où tu es. "
+             "Le réglage <b>Partout</b> montre tout, et signale par un cadenas les vidéos bloquées chez toi.",
         app2="Ralenti ne contourne rien lui-même. Il ne montre que des vidéos officielles, jamais de copie piratée.",
         help_t="Quand un VPN aide",
         help1="Un VPN fait passer ta connexion par un serveur dans un autre pays. YouTube te voit alors là-bas, et "

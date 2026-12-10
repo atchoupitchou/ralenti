@@ -82,8 +82,8 @@ T = {
         to_countries="What plays country by country",
         app_t="What Ralenti does, without a VPN",
         app1="For every game, Ralenti first looks for a version <b>you can watch in your country</b>, in your language "
-             "if it can. The <b>Local</b> setting (the default) only shows the games you can watch where you are. The "
-             "<b>International</b> setting shows everything, with a lock on the videos blocked where you are.",
+             "if it can. The <b>My country</b> setting (the default) only shows the games you can watch where you are. The "
+             "<b>Everywhere</b> setting shows everything, with a lock on the videos blocked where you are.",
         app2="Ralenti doesn’t get around anything itself. It only shows official videos, never a pirated copy.",
         help_t="When a VPN helps",
         help1="A VPN sends your connection through a server in another country. YouTube then sees you there, and the "
@@ -160,8 +160,8 @@ T = {
         to_countries="Was in welchem Land läuft",
         app_t="Was Ralenti ohne VPN macht",
         app1="Für jedes Spiel sucht Ralenti zuerst eine Version, <b>die in deinem Land läuft</b>, wenn möglich in deiner "
-             "Sprache. Die Einstellung <b>Lokal</b> (Standard) zeigt nur die Spiele, die du dort sehen kannst, wo du "
-             "bist. <b>International</b> zeigt alles und markiert die bei dir gesperrten Videos mit einem Schloss.",
+             "Sprache. Die Einstellung <b>Mein Land</b> (Standard) zeigt nur die Spiele, die du dort sehen kannst, wo du "
+             "bist. <b>Überall</b> zeigt alles und markiert die bei dir gesperrten Videos mit einem Schloss.",
         app2="Ralenti umgeht selbst nichts. Es zeigt nur offizielle Videos, nie eine Raubkopie.",
         help_t="Wann ein VPN hilft",
         help1="Ein VPN leitet deine Verbindung über einen Server in einem anderen Land. YouTube sieht dich dann dort, "
@@ -238,8 +238,8 @@ T = {
         to_countries="Lo que se ve país por país",
         app_t="Lo que hace Ralenti, sin VPN",
         app1="Para cada partido, Ralenti busca primero una versión <b>visible en tu país</b>, en tu idioma si puede. El "
-             "ajuste <b>Local</b> (por defecto) solo muestra los partidos que puedes ver donde estás. El ajuste "
-             "<b>Internacional</b> lo muestra todo, con un candado en los vídeos bloqueados en tu país.",
+             "ajuste <b>Mi país</b> (por defecto) solo muestra los partidos que puedes ver donde estás. El ajuste "
+             "<b>Todo</b> lo muestra todo, con un candado en los vídeos bloqueados en tu país.",
         app2="Ralenti no se salta nada por sí mismo. Solo muestra vídeos oficiales, nunca una copia pirata.",
         help_t="Cuándo ayuda un VPN",
         help1="Un VPN hace pasar tu conexión por un servidor en otro país. YouTube te ve entonces allí y se abren los "
@@ -316,8 +316,8 @@ T = {
         to_countries="Cosa si vede paese per paese",
         app_t="Cosa fa Ralenti, senza VPN",
         app1="Per ogni partita, Ralenti cerca prima una versione <b>visibile nel tuo paese</b>, nella tua lingua se può. "
-             "L’impostazione <b>Locale</b> (predefinita) mostra solo le partite che puoi vedere dove sei. "
-             "<b>Internazionale</b> mostra tutto, con un lucchetto sui video bloccati da te.",
+             "L’impostazione <b>Il mio paese</b> (predefinita) mostra solo le partite che puoi vedere dove sei. "
+             "<b>Ovunque</b> mostra tutto, con un lucchetto sui video bloccati da te.",
         app2="Ralenti non aggira niente da solo. Mostra solo video ufficiali, mai copie pirata.",
         help_t="Quando serve una VPN",
         help1="Una VPN fa passare la tua connessione da un server in un altro paese. YouTube ti vede lì, e si aprono gli "
@@ -394,8 +394,8 @@ T = {
         to_countries="O que se vê país a país",
         app_t="O que o Ralenti faz, sem VPN",
         app1="Para cada jogo, o Ralenti procura primeiro uma versão <b>visível no teu país</b>, na tua língua se "
-             "possível. A definição <b>Local</b> (por omissão) só mostra os jogos que podes ver onde estás. "
-             "<b>Internacional</b> mostra tudo, com um cadeado nos vídeos bloqueados no teu país.",
+             "possível. A definição <b>O meu país</b> (por omissão) só mostra os jogos que podes ver onde estás. "
+             "<b>Tudo</b> mostra tudo, com um cadeado nos vídeos bloqueados no teu país.",
         app2="O Ralenti não contorna nada sozinho. Só mostra vídeos oficiais, nunca cópias piratas.",
         help_t="Quando uma VPN ajuda",
         help1="Uma VPN faz passar a tua ligação por um servidor noutro país. O YouTube vê-te então lá, e abrem-se os "
@@ -472,8 +472,8 @@ T = {
         to_countries="O que passa em cada país",
         app_t="O que o Ralenti faz, sem VPN",
         app1="Para cada jogo, o Ralenti procura primeiro uma versão <b>disponível no seu país</b>, no seu idioma se "
-             "der. O ajuste <b>Local</b> (padrão) só mostra os jogos que você pode assistir onde está. "
-             "<b>Internacional</b> mostra tudo, com um cadeado nos vídeos bloqueados no seu país.",
+             "der. O ajuste <b>Meu país</b> (padrão) só mostra os jogos que você pode assistir onde está. "
+             "<b>Tudo</b> mostra tudo, com um cadeado nos vídeos bloqueados no seu país.",
         app2="O Ralenti não burla nada sozinho. Só mostra vídeos oficiais, nunca cópia pirata.",
         help_t="Quando uma VPN ajuda",
         help1="Uma VPN faz sua conexão passar por um servidor em outro país. O YouTube vê você lá, e os resumos "
@@ -550,8 +550,8 @@ T = {
         to_countries="Wat er per land speelt",
         app_t="Wat Ralenti doet, zonder VPN",
         app1="Voor elke wedstrijd zoekt Ralenti eerst een versie <b>die in jouw land speelt</b>, in jouw taal als het "
-             "kan. De instelling <b>Lokaal</b> (standaard) toont alleen de wedstrijden die je kunt zien waar je bent. "
-             "<b>Internationaal</b> toont alles, met een slotje op de video’s die bij jou geblokkeerd zijn.",
+             "kan. De instelling <b>Mijn land</b> (standaard) toont alleen de wedstrijden die je kunt zien waar je bent. "
+             "<b>Overal</b> toont alles, met een slotje op de video’s die bij jou geblokkeerd zijn.",
         app2="Ralenti omzeilt zelf niets. Het toont alleen officiële video’s, nooit een illegale kopie.",
         help_t="Wanneer een VPN helpt",
         help1="Een VPN stuurt je verbinding via een server in een ander land. YouTube ziet je dan daar, en de "
@@ -627,8 +627,8 @@ T = {
               "{ucl_total} maçta {ucl_us}.",
         to_countries="Ülke ülke neler açılıyor",
         app_t="Ralenti VPN olmadan ne yapar",
-        app1="Ralenti her maç için önce <b>ülkende açılan</b> bir sürüm arar, mümkünse senin dilinde. <b>Yerel</b> "
-             "ayarı (varsayılan) yalnızca bulunduğun yerde izleyebileceğin maçları gösterir. <b>Uluslararası</b> "
+        app1="Ralenti her maç için önce <b>ülkende açılan</b> bir sürüm arar, mümkünse senin dilinde. <b>Ülkem</b> "
+             "ayarı (varsayılan) yalnızca bulunduğun yerde izleyebileceğin maçları gösterir. <b>Her yer</b> "
              "ayarı her şeyi gösterir ve sende engelli videoları kilitle işaretler.",
         app2="Ralenti kendisi hiçbir engeli aşmaz. Yalnızca resmî videoları gösterir, asla korsan kopya değil.",
         help_t="VPN ne zaman işe yarar",
@@ -705,9 +705,9 @@ T = {
               "{ucl_us} από {ucl_total}.",
         to_countries="Τι παίζει σε κάθε χώρα",
         app_t="Τι κάνει το Ralenti, χωρίς VPN",
-        app1="Για κάθε αγώνα, το Ralenti ψάχνει πρώτα μια εκδοχή <b>που παίζει στη χώρα σου</b>, στη γλώσσα σου αν "
-             "γίνεται. Η ρύθμιση <b>Τοπικά</b> (προεπιλογή) δείχνει μόνο τους αγώνες που μπορείς να δεις εκεί που "
-             "είσαι. Η ρύθμιση <b>Διεθνώς</b> δείχνει τα πάντα, με λουκέτο στα βίντεο που είναι μπλοκαρισμένα για σένα.",
+        app1="Για κάθε αγώνα, το Ralenti ψάχνει πρώτα μια έκδοση <b>που παίζει στη χώρα σου</b>, στη γλώσσα σου αν "
+             "γίνεται. Η ρύθμιση <b>Η χώρα μου</b> (προεπιλογή) δείχνει μόνο τους αγώνες που μπορείς να δεις εκεί που "
+             "είσαι. Η ρύθμιση <b>Παντού</b> δείχνει τα πάντα, με λουκέτο στα βίντεο που είναι μπλοκαρισμένα για σένα.",
         app2="Το Ralenti δεν παρακάμπτει τίποτα μόνο του. Δείχνει μόνο επίσημα βίντεο, ποτέ πειρατικά αντίγραφα.",
         help_t="Πότε βοηθά ένα VPN",
         help1="Ένα VPN περνά τη σύνδεσή σου από έναν διακομιστή σε άλλη χώρα. Το YouTube σε βλέπει τότε εκεί, και "
@@ -858,8 +858,8 @@ T = {
         to_countries="国ごとに見られるもの",
         app_t="VPNなしでRalentiがすること",
         app1="Ralentiは試合ごとに、まず<b>あなたの国で見られる</b>動画を、できればあなたの言語で探します。"
-             "<b>ローカル</b>設定（初期設定）では、今いる場所で見られる試合だけを表示します。"
-             "<b>インターナショナル</b>設定ではすべてを表示し、見られない動画には鍵のマークを付けます。",
+             "<b>自分の国</b>設定（初期設定）では、今いる場所で見られる試合だけを表示します。"
+             "<b>すべて</b>設定ではすべてを表示し、見られない動画には鍵のマークを付けます。",
         app2="Ralenti自身は制限を回避しません。公式動画だけを表示し、海賊版は一切表示しません。",
         help_t="VPNが役立つとき",
         help1="VPNは、あなたの接続を別の国のサーバー経由にします。するとYouTubeからはその国にいるように見え、"
@@ -929,8 +929,8 @@ T = {
         to_countries="ดูอะไรได้บ้างในแต่ละประเทศ",
         app_t="Ralenti ทำอะไรได้บ้างโดยไม่ต้องใช้ VPN",
         app1="สำหรับทุกแมตช์ Ralenti จะหาเวอร์ชันที่<b>ดูได้ในประเทศของคุณ</b>ก่อน และเป็นภาษาของคุณถ้าทำได้ "
-             "การตั้งค่า <b>ในประเทศ</b> (ค่าเริ่มต้น) แสดงเฉพาะแมตช์ที่ดูได้ในที่ที่คุณอยู่ "
-             "การตั้งค่า <b>ต่างประเทศ</b> แสดงทั้งหมด และติดรูปแม่กุญแจที่คลิปที่ถูกบล็อก",
+             "การตั้งค่า <b>ประเทศของฉัน</b> (ค่าเริ่มต้น) แสดงเฉพาะแมตช์ที่ดูได้ในที่ที่คุณอยู่ "
+             "การตั้งค่า <b>ทุกที่</b> แสดงทั้งหมด และติดรูปแม่กุญแจที่คลิปที่ถูกบล็อก",
         app2="Ralenti ไม่หลบเลี่ยงอะไรเอง แสดงเฉพาะคลิปทางการ ไม่มีคลิปละเมิดลิขสิทธิ์",
         help_t="VPN ช่วยได้เมื่อไร",
         help1="VPN ส่งการเชื่อมต่อของคุณผ่านเซิร์ฟเวอร์ในอีกประเทศ YouTube จะเห็นว่าคุณอยู่ที่นั่น "
@@ -1003,8 +1003,8 @@ T = {
         to_countries="Xem được gì ở từng quốc gia",
         app_t="Ralenti làm gì khi không có VPN",
         app1="Với mỗi trận, Ralenti tìm trước một phiên bản <b>xem được ở quốc gia của bạn</b>, bằng ngôn ngữ của bạn "
-             "nếu có. Chế độ <b>Trong nước</b> (mặc định) chỉ hiện các trận bạn xem được ở nơi bạn ở. Chế độ "
-             "<b>Quốc tế</b> hiện tất cả, kèm biểu tượng ổ khóa ở các video bị chặn.",
+             "nếu có. Chế độ <b>Nước tôi</b> (mặc định) chỉ hiện các trận bạn xem được ở nơi bạn ở. Chế độ "
+             "<b>Mọi nơi</b> hiện tất cả, kèm biểu tượng ổ khóa ở các video bị chặn.",
         app2="Ralenti không tự vượt rào gì cả. Ứng dụng chỉ hiện video chính thức, không bao giờ có bản lậu.",
         help_t="Khi nào VPN có ích",
         help1="VPN đưa kết nối của bạn đi qua một máy chủ ở quốc gia khác. YouTube sẽ thấy bạn ở đó, và các video tóm "
