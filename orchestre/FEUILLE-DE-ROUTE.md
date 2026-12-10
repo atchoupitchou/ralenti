@@ -14,8 +14,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## En attente de l'utilisateur
 | Sujet | Ce qu'il faut | Depuis | Détail |
 |---|---|---|---|
-| Être recommandé par les assistants : Bing Webmaster Tools + 3 plans du site | le faire (pris par l'utilisateur) | 10 déc. | `perimetre/propositions/2026-12-10-visibilite-ia.md` |
-| Être recommandé par les assistants : Google Search Console | dire qui le fait (l'utilisateur, ou android avec le jeton Cloudflare) | 10 déc. | idem |
+| Être recommandé par les assistants : plans du site | déclarer les 3 plans (sitemap.xml, sitemap-matches.xml, sitemap-vpn.xml) dans Google Search Console (site déjà à toi) et dans Bing Webmaster Tools (import en cours) | 10 déc. | `perimetre/propositions/2026-12-10-visibilite-ia.md` |
 | Être recommandé par les assistants : la suite | accord, étape par étape : IndexNow + données structurées des pages de match (android) ; WebApplication + llms.txt (web) ; pages par compétition ; mentions ailleurs (utilisateur, textes par périmètre) | 10 déc. | idem |
 | Étude juridique (forme de l'entreprise, domiciliation) | la faire maintenant, ou après la réponse de Proton | 10 déc. | — |
 | Store Samsung | forme de l'entreprise, compte Seller Office, sauvegarde du certificat d'auteur, écran VPN dans la version store | 9 déc. | `perimetre/propositions/2026-12-09-store-samsung.md` |
