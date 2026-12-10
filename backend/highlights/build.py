@@ -192,9 +192,6 @@ def build_feed(db: sqlite3.Connection, now: int | None = None) -> dict:
     stats_since = now - STATS_WINDOW_DAYS * 86400
     matches = group_matches(_classified_videos(db, now - HISTORY_DAYS * 86400))
     all_matches = [m for m in matches if m["date"] >= stats_since]
-    for m in matches:
-        for v in m["videos"]:
-            v.pop("views", None)
     matches.sort(key=lambda m: m["date"], reverse=True)
     used = {v["src"] for m in matches for v in m["videos"]}
     return {
