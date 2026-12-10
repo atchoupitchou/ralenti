@@ -18,7 +18,10 @@ visible dans ton pays. Gratuit, sans pub, sans compte.
   J1 (lancé), puis arabe pour la Saudi Pro League (après le japonais, avec une mise en page de
   droite à gauche), puis coréen avec la K League en février.
 - **En cours (décidé le 9 décembre) :** néerlandais, turc et grec. Le site d'installation les
-  parle depuis la 0.13.0 ; l'appli web est prête ; l'appli Android suit. Le journal des nouveautés
+  parle depuis la 0.13.0, et l'appli web est prête. Dans l'appli Android, ils sont en test depuis
+  la 0.17.0-test.5 (10 décembre) : le grec s'affiche dans la police du système, car nos polices
+  n'ont pas de grec. Ils sortiront en public dans la 0.17.0, d'un bloc avec le japonais et la
+  chaîne japonaise de J1 (décision de l'utilisateur). Le journal des nouveautés
   est sur `ralenti.app/nouveautes/`.
 - **Commentaire des vidéos : 11.** Les huit ci-dessus, plus néerlandais, turc et arabe.
 - **Pages de matchs** (`ralenti.app/match/<ligue>/…`, 8 compétitions) : en français seulement, et elles répondent à la
