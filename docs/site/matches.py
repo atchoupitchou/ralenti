@@ -338,7 +338,7 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
 </head>
 <body>
 <div class="wrap">
-<header><a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="96" height="32">Ralenti</a><a href="/tv/">Ouvrir Ralenti</a></header>
+<header><a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="96" height="32">Ralenti</a><a href="/web/">Ouvrir Ralenti</a></header>
 {body}
 <footer>Ralenti rassemble les vidéos que les ligues et les diffuseurs publient sur YouTube ; il n’en héberge aucune.
 Données foot : <a href="https://www.football-data.org/">Football-Data.org</a>. · <a href="/">ralenti.app</a> · <a href="https://github.com/atchoupitchou/ralenti">code source</a></footer>
