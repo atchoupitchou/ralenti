@@ -396,10 +396,10 @@ def page(lang, path, title, description, body, up, langs=None):
     title, description = title.replace("<wbr>", ""), description.replace("<wbr>", "")  # break points: titles only
     alternates = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}/{build.path(l)}{path}">' for l in langs)
     bar, bar_css = build.sitebar.site_bar(lang, up, {l: up + build.path(l) + path for l in langs})
-    return build.rtl_html(PAGE.substitute(sitebar=bar, sitebar_css=bar_css, code=lang, og_code=lang.lower(), self=build.path(lang) + path, title=escape(title),
+    return build.latin_name(build.rtl_html(PAGE.substitute(sitebar=bar, sitebar_css=bar_css, code=lang, og_code=lang.lower(), self=build.path(lang) + path, title=escape(title),
                            description=escape(description), up=up, root=up + build.path(lang), alternates=alternates,
                            css=styles(up), extra=EXTRA_CSS, body=body, home=t["home"], countries=t["i_title"],
-                           legal=t["legal"], privacy=t["privacy"], about=t["about"]), lang)
+                           legal=t["legal"], privacy=t["privacy"], about=t["about"]), lang), lang)
 
 
 def from_c(lang, c):

@@ -2318,6 +2318,17 @@ import rtl_css  # noqa: E402
 import sitebar  # noqa: E402  (the bar on top of every page)
 
 
+def latin_name(html: str, lang: str) -> str:
+    """In Turkish, uppercase turns i into İ: « Ralenti » in a title (h1–h3, uppercased) is marked as a name in English,
+    so it reads RALENTI while a Turkish word keeps its İ (UX)."""
+    if lang != "tr":
+        return html
+    import re
+    return re.sub(r"<(h[1-3])\b[^>]*>.*?</\1>",
+                  lambda m: re.sub(r"(?<![\w\"=/.-])([Rr]alenti(?:\.app(?:/[a-z]+)?)?)(?![\w\"])", r'<span lang="en">\1</span>', m.group(0)),
+                  html, flags=re.S)
+
+
 def rtl_html(html: str, lang: str) -> str:
     """dir="rtl", and the arrows that say « go on » pointing that way (→ is not mirrored by browsers)."""
     if lang not in RTL:
@@ -2376,7 +2387,7 @@ def build() -> list[Path]:
             og_locale=OG_LOCALE[lang], og_code=lang.lower(), self=path(lang), up=up, alternates=alternates,
             redirect=redirect, version_js=json.dumps(strings["version"], ensure_ascii=False),
             chips=chips, coverage=coverage, device_css=DEVICE_CSS, jsonld=structured_data(lang, strings))
-        html = rtl_html(html, lang)
+        html = latin_name(rtl_html(html, lang), lang)
         out = OUT / path(lang) / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")

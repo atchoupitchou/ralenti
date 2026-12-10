@@ -28,7 +28,7 @@ T = {
     "de": ("Spiele", "Installieren", "Ralenti öffnen", "Sprache", "Menü", "Diese Seite gibt es auch auf Deutsch", "Wechseln"),
     "es": ("Partidos", "Instalar", "Abrir Ralenti", "Idioma", "Menú", "Este sitio también está en español", "Cambiar"),
     "it": ("Partite", "Installa", "Apri Ralenti", "Lingua", "Menu", "Questo sito è anche in italiano", "Passa"),
-    "pt": ("Jogos", "Instalar", "Abrir o Ralenti", "Língua", "Menu", "Este site também está em português", "Mudar"),
+    "pt": ("Jogos", "Instalar", "Abrir o Ralenti", "Língua", "Menu", "Este site também está em português de Portugal", "Mudar"),
     "pt-BR": ("Jogos", "Instalar", "Abrir o Ralenti", "Idioma", "Menu", "Este site também está em português do Brasil", "Mudar"),
     "nl": ("Wedstrijden", "Installeren", "Ralenti openen", "Taal", "Menu", "Deze site is er ook in het Nederlands", "Wisselen"),
     "tr": ("Maçlar", "Yükle", "Ralenti’yi aç", "Dil", "Menü", "Bu site Türkçe olarak da var", "Geç"),
@@ -86,7 +86,7 @@ def site_bar(lang: str, up: str, pages: dict = None) -> tuple:
     hints = {l: T[l][5:7] for l in pages if l != lang}
     html = f"""<header class="sb" data-lang="{lang}">
   <div class="sb-row">
-    <a class="sb-brand" href="{up}{home(lang)}"><img src="{up}assets/logo.svg" alt="" width="96" height="32"><span>Ralenti</span></a>
+    <a class="sb-brand" href="{up}{home(lang)}"><img src="{up}assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti">{links}</nav>
     <div class="sb-end">
       <details class="sb-lang">

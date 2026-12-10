@@ -283,8 +283,13 @@ def _devices(t, n):
             [(t["samsung"], None, True), (t["phone"], None, True), (t["computer"], None, True)]][n]
 
 
+def _upper(s, lang):
+    """Capitals as the language writes them: Turkish i is İ."""
+    return (s.replace("i", "İ") if lang == "tr" else s).upper()
+
+
 def _home(t, lang):
-    return t["home"] if lang in WIDE_SCRIPT or lang == "el" else t["home"].upper()
+    return t["home"] if lang in WIDE_SCRIPT or lang == "el" else _upper(t["home"], lang)
 
 
 def wide(lang, n, rtl):
@@ -293,7 +298,7 @@ def wide(lang, n, rtl):
     s = _Svg(1080, rtl, lang, f"w{n}{lang}")
     s.rect(10, 20, 540, 300, r=22, fill=FRAME, stroke="#24352B")
     s.text(34, 52, _home(t, lang), 17, color=MUTED, anchor="start", spacing=True)
-    s.text(790, 52, t["net"] if lang in WIDE_SCRIPT or lang == "el" else t["net"].upper(), 17, color=MUTED, spacing=True)
+    s.text(790, 52, t["net"] if lang in WIDE_SCRIPT or lang == "el" else _upper(t["net"], lang), 17, color=MUTED, spacing=True)
     router = n == 2
     s.box(400, 140, 130, 90, t["router"] if router else t["box"], t["plus"] if router else None, on=router, fs=21, sub_fs=17)
     s.box(600, 70, 190, 84, t["srv"], t["vpn"], on=True, fs=21, sub_fs=17)
@@ -337,7 +342,7 @@ def tall(lang, n, rtl):
         s.box(18, y, 184, dh, label, sub, on=bool(sub), fs=17, sub_fs=14)
         s.line([(202, y + dh / 2), (220, y + dh / 2), (220, ey), (238, ey)], vpn)
     f = 8 + frame_h
-    s.text(18, f + 30, t["net"] if lang in WIDE_SCRIPT or lang == "el" else t["net"].upper(), 14, color=MUTED, anchor="start", spacing=True)
+    s.text(18, f + 30, t["net"] if lang in WIDE_SCRIPT or lang == "el" else _upper(t["net"], lang), 14, color=MUTED, anchor="start", spacing=True)
     vy, yy, h = f + 44, f + 150, 64
     s.box(18, vy, 196, h, t["srv"], t["vpn"], on=True, fs=17, sub_fs=14)
     s.box(18, yy, 196, h, "YouTube", fs=17)
