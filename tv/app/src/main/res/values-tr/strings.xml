@@ -267,9 +267,9 @@
     <string name="preset_custom">Özel</string>
     <string name="preset_custom_h">Aşağıda işaretlediğin kendi listen. Yeni ligler eklenmez.</string>
     <string name="preset_home">+ %1$s (ülken)</string>
-    <string name="preset_count">%1$d organizasyon · haftada ~%2$d maç</string>
+    <string name="preset_count">%1$d turnuva · haftada ~%2$d maç</string>
     <string name="region_middle_east">Orta Doğu</string>
-    <string name="more_leagues">Daha fazla lig: Ayarlar › Ligler</string>
+    <string name="more_leagues">Daha fazla turnuva: Ayarlar › Ligler</string>
     <string name="phone_presets_h">Liglerini seçmek için bir hazır listeye dokun. Aşağıda işaretlemek ya da kaldırmak listeyi senin yapar.</string>
     <string name="tab_news">Yenilikler</string>
     <string name="test_on">Test sürümleri açık: Ralenti test edilen sürümleri önerecek.</string>
@@ -278,8 +278,8 @@
     <string name="switch_mine">Ülkem</string>
     <string name="switch_all">Her yer</string>
     <string name="switch_mine_h">Yalnızca burada oynayanlar.</string>
-    <string name="switch_all_h">Hepsi, burada engellenenlerde kilitle.</string>
-    <string name="country_from">TV\'n şuradan izliyor</string>
+    <string name="switch_all_h">Hepsi; burada engellenenlerde kilit simgesi.</string>
+    <string name="country_from">TV\'nin bulunduğu ülke</string>
     <string name="country_via">%1$s ile</string>
     <string name="country_what">Gördüklerin</string>
     <string name="country_more">Daha fazlası için ülke değiştir</string>
@@ -297,6 +297,6 @@
     </plurals>
     <string name="views_millions">%1$s görüntüleme</string>
     <string name="available_only">yalnızca %1$s</string>
-    <string name="home_more_t">Diğer liglerin</string>
-    <string name="home_rest">Liglerin bu hafta dinlenmede · hepsini solda bulursun</string>
+    <string name="home_more_t">Diğer turnuvaların</string>
+    <string name="home_rest">Turnuvaların bu hafta ara veriyor · hepsini solda bulursun</string>
 </resources>
