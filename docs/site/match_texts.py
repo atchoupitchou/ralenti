@@ -1168,7 +1168,7 @@ VI.update({
                 "uecl": ("Conference League", "Conference League")},
     "countries": {"ligue1": "Pháp", "epl": "Anh", "laliga": "Tây Ban Nha", "seriea": "Ý",
                   "bundesliga": "Đức", "eredivisie": "Hà Lan", "ligaportugal": "Bồ Đào Nha",
-                  "brasileirao": "Brazil", "ucl": "châu Âu", "uel": "châu Âu", "uecl": "châu Âu"},
+                  "brasileirao": "Brazil", "ucl": "Châu Âu", "uel": "Châu Âu", "uecl": "Châu Âu"},
     "everywhere": "Xem được ở mọi nơi", "plays_in": "Xem được ở: {places}", "plays_in_n": "Xem được ở {n} quốc gia",
     "all_but": "Xem được ở mọi nơi trừ {places}", "all_but_n": "Xem được ở mọi nơi trừ {n} quốc gia",
     "more": "{list} và {n} quốc gia khác",
