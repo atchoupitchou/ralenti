@@ -1158,6 +1158,7 @@
     var a = v.region && v.region.allowed;
     if (!a) return null;
     if (!a.length) return " · " + t("nowhere");
+    if (a.length === 1) return [" · ", tWith("available_only", [flag(a[0])])];
     return [" · ", tWith("available_in", a.slice(0, 8).map(function (c, i) { return [i ? " " : "", flag(c)]; })), a.length > 8 ? " +" + (a.length - 8) : ""];
   }
   /** OK on a version: the built-in player, or YouTube when the channel allows only YouTube. The OK
@@ -1531,7 +1532,7 @@
           el("div", { class: "name" }, flag(src.country), " " + (src.short || src.name),
             i === 0 && player.list.length > 1 && a !== false && triable(v) ? el("span", { class: "badge" }, t("best_for_you")) : null),
           el("div", { class: "meta" }, flag(langCountry(v.lang, src.country)), " · " + fmtLabel(v.fmt) + " · " + ago(v.published) + (viewsLabel(v) ? " · " + viewsLabel(v) : "")),
-          a === false ? el("div", { class: "blocked" }, "🔒 ", onlyFrom(v) ? tWith("blocked_only", onlyFrom(v)) : notInHere()) : null,
+          a === false ? el("div", { class: "blocked" }, "🔒 ", notInHere(), whereAvailable(v)) : null,
           youtubeOnly(v) ? el("div", { class: "yt-note" }, t("opens_youtube")) : null));
     }));
     // Local: the versions kept for other countries are not listed; say which, and where they play (UX).
@@ -1604,13 +1605,6 @@
   }
 
   /** "United States 🇺🇸", "France, Belgium, Switzerland", flags only past three; null when not a short list. */
-  function onlyFrom(v) {
-    var a = v.region && v.region.allowed;
-    if (!a || !a.length) return null;
-    // The flag before the name (UX): « Visible seulement depuis : 🇹🇷 Turquie ».
-    if (a.length <= 3) return a.map(function (c, i) { return [i ? ", " : "", flag(c), " " + countryName(c)]; });
-    return a.slice(0, 12).map(function (c, i) { return [i ? " " : "", flag(c)]; });
-  }
   function showPoster(stage, v, msg, ytOnly, blocked) {
     stage = stage || player.stageEl; if (!stage) return;
     stage.classList.remove("needs-ok");
