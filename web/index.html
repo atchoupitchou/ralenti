@@ -7,17 +7,21 @@
 <meta name="description" content="Ralenti: your games’ highlights, nothing else.">
 <meta name="theme-color" content="#0A1610">
 <script>
-  // A shared game, ralenti.app/tv/m/<id> (the server answers with this page): the app's own address,
-  // /tv/#/m/<id>, before anything loads, so the page's files are found next to it.
+  // Two apps: /web/ (phones, computers) and /tv/ (TVs, as Android TV). A device in the wrong one goes
+  // to the other before anything loads, with the same #/… (saved links and home-screen icons keep
+  // working); ?tv=1 keeps a computer in /tv/ for tests.
+  window.RALENTI_APP = "@APP@";
   (function () {
-    var m = /^(.*\/)m\/([^\/]+)\/?$/.exec(location.pathname);
-    if (m && history.replaceState) history.replaceState(null, "", m[1] + "#/m/" + m[2]);
+    var tv = /Tizen|Web0S|webOS|SMART-TV|SmartTV|NetCast|BRAVIA|HbbTV|CrKey|AFT/i.test(navigator.userAgent) || /[?&]tv=1/.test(location.search);
+    if (tv === (window.RALENTI_APP === "tv")) return;
+    var to = location.pathname.replace(/\/@SELF@\/.*$/, "/@OTHER@/");
+    if (to !== location.pathname) location.replace(to + location.search + location.hash);
   })();
 </script>
 <!-- Link previews: in French, as the site's root (a game's own preview needs the server, the # never reaches it). -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ralenti">
-<meta property="og:url" content="https://ralenti.app/tv/">
+<meta property="og:url" content="https://ralenti.app/@APP@/">
 <meta property="og:title" content="Ralenti : les résumés de tes matchs, rien d’autre">
 <meta property="og:description" content="Les résumés que les ligues et les diffuseurs publient sur YouTube, triés pour toi. Gratuit, sans pub, sans compte.">
 <meta property="og:locale" content="fr_FR">

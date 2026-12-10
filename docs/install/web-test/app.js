@@ -819,7 +819,8 @@
         el("span", null, fmtLabel(v.fmt) + (v.dur ? " " + duration(v.dur) : ""))].filter(Boolean);
       heroBox.appendChild(el("div", { class: "l3" },
         facts.map(function (f, i) { return i ? [el("i", null, "·"), f] : f; }),
-        blocked ? el("span", { class: "pill warn" }, el("span", { class: "ico", html: ICON.lock }), t("not_in", prefs.country || "")) : null,
+        blocked ? el("span", { class: "pill warn" }, el("span", { class: "ico", html: ICON.lock }), t("not_in", prefs.country || ""))
+          : youtubeOnly(v) ? el("span", { class: "pill" }, t("opens_youtube")) : null,
         m.videos.length > 1 ? el("span", { class: "muted" }, t("versions_n", m.videos.length)) : null));
     }
     showHero(hero);
@@ -903,11 +904,11 @@
     var lg = leaguesByKey[m.league] || { name: m.league, color: "#888" };
     var blocked = availableIn(v, prefs.country) === false;
     var src = source(v.src);
-    var line = youtubeOnly(v) ? t("opens_youtube") : (src.official ? [] : [src.short || src.name]).concat([kickLabel(m)]).join(" · ");
+    var line = (src.official ? [] : [src.short || src.name]).concat([kickLabel(m)]).join(" · ");
     return button({ class: "tvc", "data-key": "m-" + m.id, "data-id": m.id, onclick: function () { go("#/m/" + encodeURIComponent(m.id)); } },
       el("div", { class: "pic" }, thumbImg(v.id),
         showLeague ? el("span", { class: "lchip", style: "background:" + safeColor(lg.color) }, lg.name) : null,
-        blocked ? el("span", { class: "lock", html: ICON.lock }) : null,
+        blocked ? el("span", { class: "lock", html: ICON.lock }) : youtubeOnly(v) ? ytMark() : null,
         v.dur ? el("span", { class: "dur" }, duration(v.dur)) : null),
       el("div", { class: "t1" }, m.home + " vs " + m.away),
       el("div", { class: "t2" }, line));
@@ -958,14 +959,16 @@
       el("div", { class: "thumb" },
         thumbImg(v.id),
         v.dur ? el("span", { class: "dur" }, duration(v.dur)) : null,
-        blocked ? el("span", { class: "lock", html: ICON.lock }) : null),
+        blocked ? el("span", { class: "lock", html: ICON.lock }) : youtubeOnly(v) ? ytMark() : null),
       el("div", { class: "txt" },
         el("div", { class: "league" }, el("time", { class: "kick" }, kickLabel(m)),
           showLeague ? el("span", { class: "lcode", title: lg.name }, placeOf(m.league).flag, " " + leagueCode(m.league, lg.name)) : null),
         el("div", { class: "teams" }, m.home + " – " + m.away),
-        youtubeOnly(v) ? el("div", { class: "yt-note" }, t("opens_youtube")) : null,
-        // Opens in YouTube: that line alone, never cut (Android cards).
-        meta.length && !youtubeOnly(v) ? el("div", { class: "meta" }, meta.join(" · ")) : null));
+        meta.length ? el("div", { class: "meta" }, meta.join(" · ")) : null));
+  }
+  /** Only opens in YouTube: YouTube's red play mark in the picture's corner, where the lock goes (Home.kt). */
+  function ytMark() {
+    return el("span", { class: "ytmark", role: "img", "aria-label": t("opens_youtube"), title: t("opens_youtube"), html: ICON.play });
   }
   /** A league's short name on the cards (Home.kt leagueCode). */
   var LEAGUE_CODES = { nba: "NBA", epl: "PL", laliga: "LL", seriea: "SA", bundesliga: "BL", ligue1: "L1",
