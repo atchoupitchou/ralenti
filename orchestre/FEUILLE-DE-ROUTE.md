@@ -22,13 +22,13 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## En cours
 | Sujet | Qui | État |
 |---|---|---|
-| Japonais dans l'appli (ja) | android, web | le site est en japonais ; l'appli Android : à confirmer |
-| Néerlandais, turc, grec dans l'appli (nl, tr, el) | android, web | le site est traduit ; l'appli : à confirmer |
-| Heures de coup d'envoi de la J1 | android | lues sur data.j-league.or.jp ; publiées : à confirmer |
+| Japonais dans l'appli (ja) | android, web | le site est en japonais ; Android : prochaine étape, avec la police Noto Sans JP, dans la version de test 0.15.0-test.1 ; android prévient web quand values-ja est sur main ; web : à confirmer |
+| Néerlandais, turc, grec dans l'appli (nl, tr, el) | android, web | le site est traduit ; Android : pas commencés, à faire avec ja dans 0.15.0-test.1 ; web : à confirmer |
 
 ## Prévu
 | Quand | Sujet | Qui | Détail |
 |---|---|---|---|
+| après 0.15.0-test.1 | score de chaque match dans le feed, seulement quand il est sûr (source : football-data), demandé par web et ux | android | — |
 | mi-décembre | calendriers Liga MX Clausura 2027 et LPF Apertura 2027 | périmètre | `perimetre/calendriers/2026-27.json` |
 | semaine du 14 déc. | refaire l'étude de trafic | périmètre | `perimetre/etudes/2026-12-09-trafic.md` |
 | à fixer | prise de contact avec Wiloo (Ligue des champions visible en France) | utilisateur | `perimetre/propositions/2026-12-09-c1-en-france.md` |
@@ -41,6 +41,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## Fait récemment
 | Date | Quoi |
 |---|---|
+| 10 déc. | Heures de coup d'envoi de la J1 dans le feed (champ kickoff, 37 matchs), lues une fois par jour sur data.j-league.or.jp |
 | 10 déc. | Version 0.14.0 publique : J1 League dans Scout |
 | 10 déc. | Site : page VPN, pages « ce qu'on voit depuis ton pays » (30 pays), mentions légales, confidentialité et à propos, en 13 langues |
 | 9 déc. | Analyse du refus de Proton, plan de recours, liste de contrôle pour les affiliations |
