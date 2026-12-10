@@ -8,6 +8,7 @@ In the texts: {editor}, {mail}, {tv} (the web app's link), {n} (how many languag
 T = {
     "fr": dict(
         legal_title="Mentions légales", legal_desc="Qui édite et héberge ralenti.app.",
+        editor_anon='Un particulier, qui a communiqué son identité à l’hébergeur, comme la loi le permet (LCEN, art. 6-III-2) · {mail}',
         editor_h="Éditeur", editor="{editor}, particulier · {mail}", director="Directeur de la publication : {editor}",
         host_h="Hébergement", host_site="Site et flux", host_cdn="Diffusion et fichiers d’installation",
         usa="États-Unis",
@@ -65,6 +66,7 @@ T = {
     ),
     "en": dict(
         legal_title="Legal notice", legal_desc="Who publishes and hosts ralenti.app.",
+        editor_anon='A private individual, who has given their identity to the host, as French law allows (LCEN, art. 6-III-2) · {mail}',
         editor_h="Publisher", editor="{editor}, private individual · {mail}", director="Publication director: {editor}",
         host_h="Hosting", host_site="Site and feed", host_cdn="Delivery and install files", usa="United States",
         content_h="Content",
@@ -118,6 +120,7 @@ T = {
     ),
     "de": dict(
         legal_title="Impressum", legal_desc="Wer ralenti.app herausgibt und hostet.",
+        editor_anon='Eine Privatperson, die ihre Identität dem Hoster mitgeteilt hat, wie es das französische Recht erlaubt (LCEN, Art. 6-III-2) · {mail}',
         editor_h="Herausgeber", editor="{editor}, Privatperson · {mail}", director="Verantwortlich für den Inhalt: {editor}",
         host_h="Hosting", host_site="Website und Feed", host_cdn="Auslieferung und Installationsdateien", usa="USA",
         content_h="Inhalte",
@@ -172,6 +175,7 @@ T = {
     ),
     "es": dict(
         legal_title="Aviso legal", legal_desc="Quién edita y aloja ralenti.app.",
+        editor_anon='Un particular, que ha comunicado su identidad al proveedor de alojamiento, como permite la ley francesa (LCEN, art. 6-III-2) · {mail}',
         editor_h="Editor", editor="{editor}, particular · {mail}", director="Director de la publicación: {editor}",
         host_h="Alojamiento", host_site="Web y feed", host_cdn="Distribución y archivos de instalación", usa="Estados Unidos",
         content_h="Contenidos",
@@ -228,6 +232,7 @@ T = {
     ),
     "it": dict(
         legal_title="Note legali", legal_desc="Chi pubblica e ospita ralenti.app.",
+        editor_anon='Un privato, che ha comunicato la propria identità al fornitore di hosting, come consente la legge francese (LCEN, art. 6-III-2) · {mail}',
         editor_h="Editore", editor="{editor}, privato · {mail}", director="Direttore della pubblicazione: {editor}",
         host_h="Hosting", host_site="Sito e feed", host_cdn="Distribuzione e file di installazione", usa="Stati Uniti",
         content_h="Contenuti",
@@ -281,6 +286,7 @@ T = {
     ),
     "pt": dict(
         legal_title="Informação legal", legal_desc="Quem edita e aloja ralenti.app.",
+        editor_anon='Um particular, que comunicou a sua identidade ao alojamento, como a lei francesa permite (LCEN, art. 6-III-2) · {mail}',
         editor_h="Editor", editor="{editor}, particular · {mail}", director="Diretor da publicação: {editor}",
         host_h="Alojamento", host_site="Site e feed", host_cdn="Distribuição e ficheiros de instalação", usa="Estados Unidos",
         content_h="Conteúdos",
@@ -335,6 +341,7 @@ T = {
     ),
     "pt-BR": dict(
         legal_title="Aviso legal", legal_desc="Quem publica e hospeda ralenti.app.",
+        editor_anon='Uma pessoa física, que informou sua identidade à hospedagem, como a lei francesa permite (LCEN, art. 6-III-2) · {mail}',
         editor_h="Editor", editor="{editor}, pessoa física · {mail}", director="Responsável pela publicação: {editor}",
         host_h="Hospedagem", host_site="Site e feed", host_cdn="Distribuição e arquivos de instalação", usa="Estados Unidos",
         content_h="Conteúdo",
@@ -387,6 +394,7 @@ T = {
     ),
     "nl": dict(
         legal_title="Juridische informatie", legal_desc="Wie ralenti.app uitgeeft en host.",
+        editor_anon='Een particulier, die zijn identiteit aan de host heeft doorgegeven, zoals de Franse wet toestaat (LCEN, art. 6-III-2) · {mail}',
         editor_h="Uitgever", editor="{editor}, particulier · {mail}", director="Verantwoordelijk uitgever: {editor}",
         host_h="Hosting", host_site="Site en feed", host_cdn="Levering en installatiebestanden", usa="Verenigde Staten",
         content_h="Inhoud",
@@ -439,6 +447,7 @@ T = {
     ),
     "tr": dict(
         legal_title="Yasal bilgiler", legal_desc="ralenti.app’i kim yayınlıyor ve barındırıyor.",
+        editor_anon='Kimliğini, Fransız yasasının izin verdiği gibi barındırıcıya bildirmiş bir birey (LCEN, md. 6-III-2) · {mail}',
         editor_h="Yayıncı", editor="{editor}, bireysel · {mail}", director="Yayın sorumlusu: {editor}",
         host_h="Barındırma", host_site="Site ve akış", host_cdn="Dağıtım ve kurulum dosyaları", usa="ABD",
         content_h="İçerik",
@@ -491,6 +500,7 @@ T = {
     ),
     "el": dict(
         legal_title="Νομικές πληροφορίες", legal_desc="Ποιος εκδίδει και φιλοξενεί το ralenti.app.",
+        editor_anon='Ιδιώτης, που έχει δηλώσει την ταυτότητά του στον πάροχο φιλοξενίας, όπως επιτρέπει ο γαλλικός νόμος (LCEN, άρθ. 6-III-2) · {mail}',
         editor_h="Εκδότης", editor="{editor}, ιδιώτης · {mail}", director="Υπεύθυνος δημοσίευσης: {editor}",
         host_h="Φιλοξενία", host_site="Ιστότοπος και ροή", host_cdn="Διανομή και αρχεία εγκατάστασης", usa="ΗΠΑ",
         content_h="Περιεχόμενο",
@@ -548,6 +558,7 @@ T = {
     ),
     "ja": dict(
         legal_title="運営者情報", legal_desc="ralenti.appの運営者とホスティング。",
+        editor_anon='個人（フランス法LCEN第6条III-2に基づき、身元はホスティング事業者に届け出ています）· {mail}',
         editor_h="運営者", editor="{editor}（個人）· {mail}", director="編集責任者：{editor}",
         host_h="ホスティング", host_site="サイトとフィード", host_cdn="配信とインストール用ファイル", usa="アメリカ合衆国",
         content_h="コンテンツ",
@@ -597,6 +608,7 @@ T = {
     ),
     "th": dict(
         legal_title="ข้อมูลทางกฎหมาย", legal_desc="ใครเป็นผู้เผยแพร่และโฮสต์ ralenti.app",
+        editor_anon='บุคคลธรรมดา ซึ่งแจ้งตัวตนไว้กับผู้ให้บริการโฮสต์ ตามที่กฎหมายฝรั่งเศสอนุญาต (LCEN มาตรา 6-III-2) · {mail}',
         editor_h="ผู้เผยแพร่", editor="{editor} บุคคลธรรมดา · {mail}", director="ผู้รับผิดชอบการเผยแพร่: {editor}",
         host_h="โฮสติ้ง", host_site="เว็บไซต์และฟีด", host_cdn="การส่งข้อมูลและไฟล์ติดตั้ง", usa="สหรัฐอเมริกา",
         content_h="เนื้อหา",
@@ -645,6 +657,7 @@ T = {
     ),
     "vi": dict(
         legal_title="Thông tin pháp lý", legal_desc="Ai xuất bản và lưu trữ ralenti.app.",
+        editor_anon='Một cá nhân, đã cung cấp danh tính cho nhà cung cấp lưu trữ, như luật Pháp cho phép (LCEN, điều 6-III-2) · {mail}',
         editor_h="Người xuất bản", editor="{editor}, cá nhân · {mail}", director="Người chịu trách nhiệm xuất bản: {editor}",
         host_h="Lưu trữ", host_site="Trang web và nguồn dữ liệu", host_cdn="Phân phối và tệp cài đặt", usa="Hoa Kỳ",
         content_h="Nội dung",

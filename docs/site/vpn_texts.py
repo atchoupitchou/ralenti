@@ -100,6 +100,7 @@ T = {
                "Open Ralenti: it sees your connection’s country and offers the highlights that play there."],
         offers_t="The offers compared",
         offers_h="Checked in {month}. Monthly price on the longest plan.",
+        prices_where='Prices in euros, as seen from France: from elsewhere they may differ, and come in another currency.',
         offers_order="In this order: first the offers with a free version, to try without paying, then from the "
                      "cheapest to the most expensive.",
         row_price="Price a month", row_devices="Devices at once", row_countries="Server countries",
@@ -174,6 +175,7 @@ T = {
                "Öffne Ralenti: Es erkennt das Land deiner Verbindung und zeigt die Highlights, die dort laufen."],
         offers_t="Die Angebote im Vergleich",
         offers_h="Geprüft im {month}. Monatspreis bei der längsten Laufzeit.",
+        prices_where='Preise in Euro, von Frankreich aus abgerufen: anderswo können sie abweichen und in einer anderen Währung erscheinen.',
         offers_order="Reihenfolge: zuerst die Angebote mit Gratisversion, zum Testen ohne zu zahlen, dann vom "
                      "günstigsten zum teuersten.",
         row_price="Preis pro Monat", row_devices="Geräte gleichzeitig", row_countries="Serverländer",
@@ -248,6 +250,7 @@ T = {
                "Abre Ralenti: detecta el país de tu conexión y propone los resúmenes que se ven allí."],
         offers_t="Las ofertas comparadas",
         offers_h="Comprobado en {month}. Precio mensual en el plan más largo.",
+        prices_where='Precios en euros, consultados desde Francia: desde otro país pueden cambiar y aparecer en otra moneda.',
         offers_order="En este orden: primero las ofertas con versión gratuita, para probar sin pagar, luego de la más "
                      "barata a la más cara.",
         row_price="Precio al mes", row_devices="Dispositivos a la vez", row_countries="Países con servidores",
@@ -322,6 +325,7 @@ T = {
                "Apri Ralenti: riconosce il paese della connessione e propone gli highlights che si vedono lì."],
         offers_t="Le offerte a confronto",
         offers_h="Verificato a {month}. Prezzo mensile sul piano più lungo.",
+        prices_where='Prezzi in euro, rilevati dalla Francia: da altri paesi possono cambiare ed essere in un’altra valuta.',
         offers_order="In quest’ordine: prima le offerte con una versione gratuita, per provare senza pagare, poi dalla "
                      "più economica alla più cara.",
         row_price="Prezzo al mese", row_devices="Dispositivi insieme", row_countries="Paesi dei server",
@@ -396,6 +400,7 @@ T = {
                "Abre o Ralenti: deteta o país da tua ligação e propõe os resumos que lá se veem."],
         offers_t="As ofertas comparadas",
         offers_h="Verificado em {month}. Preço mensal no plano mais longo.",
+        prices_where='Preços em euros, consultados a partir de França: noutro país podem mudar e aparecer noutra moeda.',
         offers_order="Por esta ordem: primeiro as ofertas com versão gratuita, para experimentar sem pagar, depois da "
                      "mais barata para a mais cara.",
         row_price="Preço por mês", row_devices="Aparelhos ao mesmo tempo", row_countries="Países dos servidores",
@@ -470,6 +475,7 @@ T = {
                "Abra o Ralenti: ele detecta o país da sua conexão e mostra os resumos que passam lá."],
         offers_t="As ofertas comparadas",
         offers_h="Verificado em {month}. Preço mensal no plano mais longo.",
+        prices_where='Preços em euros, consultados a partir da França: em outro país podem mudar e aparecer em outra moeda.',
         offers_order="Nesta ordem: primeiro as ofertas com versão gratuita, para testar sem pagar, depois da mais "
                      "barata para a mais cara.",
         row_price="Preço por mês", row_devices="Aparelhos ao mesmo tempo", row_countries="Países dos servidores",
@@ -544,6 +550,7 @@ T = {
                "Open Ralenti: het ziet het land van je verbinding en toont de samenvattingen die daar spelen."],
         offers_t="De aanbiedingen vergeleken",
         offers_h="Gecontroleerd in {month}. Maandprijs bij het langste abonnement.",
+        prices_where='Prijzen in euro, bekeken vanuit Frankrijk: vanuit een ander land kunnen ze anders zijn, en in een andere munt.',
         offers_order="In deze volgorde: eerst de aanbiedingen met een gratis versie, om zonder betalen te proberen, "
                      "dan van goedkoop naar duur.",
         row_price="Prijs per maand", row_devices="Apparaten tegelijk", row_countries="Serverlanden",
@@ -618,6 +625,7 @@ T = {
                "Ralenti’yi aç: bağlantının ülkesini algılar ve orada açılan özetleri gösterir."],
         offers_t="Tekliflerin karşılaştırması",
         offers_h="{month} itibarıyla kontrol edildi. En uzun planda aylık fiyat.",
+        prices_where='Fiyatlar euro cinsinden, Fransa’dan bakılarak alındı: başka bir ülkeden farklı olabilir ve başka bir para biriminde görünebilir.',
         offers_order="Sıralama: önce ödemeden denemek için ücretsiz sürümü olan teklifler, sonra en ucuzdan en "
                      "pahalıya.",
         row_price="Aylık fiyat", row_devices="Aynı anda cihaz", row_countries="Sunucu ülkeleri",
@@ -692,6 +700,7 @@ T = {
                "Άνοιξε το Ralenti: βλέπει τη χώρα της σύνδεσής σου και προτείνει τις περιλήψεις που παίζουν εκεί."],
         offers_t="Οι προσφορές συγκριτικά",
         offers_h="Ελέγχθηκε τον {month}. Μηνιαία τιμή στο μεγαλύτερο πρόγραμμα.",
+        prices_where='Τιμές σε ευρώ, όπως φαίνονται από τη Γαλλία: από άλλη χώρα μπορεί να διαφέρουν και να εμφανίζονται σε άλλο νόμισμα.',
         offers_order="Με αυτή τη σειρά: πρώτα οι προσφορές με δωρεάν έκδοση, για να δοκιμάσεις χωρίς να πληρώσεις, "
                      "μετά από τη φθηνότερη στην ακριβότερη.",
         row_price="Τιμή τον μήνα", row_devices="Συσκευές ταυτόχρονα", row_countries="Χώρες διακομιστών",
@@ -764,6 +773,7 @@ T = {
                "Ralentiを開きます。接続の国を判定し、その国で見られるハイライトを表示します。"],
         offers_t="サービスの比較",
         offers_h="{month}に確認。最長プランの月額料金。",
+        prices_where='価格はフランスから確認したユーロ建てです。ほかの国からは金額や通貨が異なる場合があります。',
         offers_order="並び順：まず無料版のあるサービス（お金を払わずに試せます）、次に安い順。",
         row_price="月額", row_devices="同時接続台数", row_countries="サーバーのある国", row_refund="返金",
         row_free="無料版", row_tv="テレビ用アプリ", row_site="公式サイト",
@@ -831,6 +841,7 @@ T = {
                "เปิด Ralenti: แอปจะรู้ประเทศของการเชื่อมต่อ และแสดงไฮไลต์ที่ดูได้ที่นั่น"],
         offers_t="เปรียบเทียบบริการ",
         offers_h="ตรวจสอบเมื่อ{month} ราคาต่อเดือนของแพ็กเกจที่ยาวที่สุด",
+        prices_where='ราคาเป็นยูโร ตรวจสอบจากฝรั่งเศส จากประเทศอื่นราคาอาจต่างไปและแสดงเป็นสกุลเงินอื่น',
         offers_order="เรียงลำดับดังนี้: บริการที่มีเวอร์ชันฟรีก่อน เพื่อลองโดยไม่ต้องจ่าย จากนั้นเรียงจากถูกไปแพง",
         row_price="ราคาต่อเดือน", row_devices="อุปกรณ์พร้อมกัน", row_countries="ประเทศที่มีเซิร์ฟเวอร์",
         row_refund="คืนเงิน", row_free="เวอร์ชันฟรี", row_tv="แอปทีวี", row_site="เว็บไซต์ทางการ",
@@ -902,6 +913,7 @@ T = {
                "Mở Ralenti: ứng dụng nhận ra quốc gia của kết nối và đề xuất các video tóm tắt xem được ở đó."],
         offers_t="So sánh các dịch vụ",
         offers_h="Kiểm tra vào {month}. Giá mỗi tháng của gói dài nhất.",
+        prices_where='Giá tính bằng euro, xem từ Pháp: từ nước khác giá có thể khác và hiển thị bằng loại tiền khác.',
         offers_order="Thứ tự: trước hết là các dịch vụ có bản miễn phí, để thử không mất tiền, rồi từ rẻ đến đắt.",
         row_price="Giá mỗi tháng", row_devices="Thiết bị cùng lúc", row_countries="Quốc gia có máy chủ",
         row_refund="Hoàn tiền", row_free="Bản miễn phí", row_tv="Ứng dụng TV", row_site="Trang chính thức",

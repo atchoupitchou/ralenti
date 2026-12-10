@@ -85,6 +85,7 @@ T = {
                "Ouvre Ralenti : il détecte le pays de ta connexion et propose les résumés qui s’y ouvrent."],
         offers_t="Les offres comparées",
         offers_h="Vérifié en {month}. Prix mensuel sur la durée la plus longue.",
+        prices_where='Prix en euros, relevés depuis la France : depuis un autre pays, ils peuvent changer et s’afficher dans une autre monnaie.',
         offers_order="Rangées ainsi : d’abord les offres avec une version gratuite, pour essayer sans payer, puis "
                      "de la moins chère à la plus chère.",
         row_price="Prix par mois", row_devices="Appareils en même temps", row_countries="Pays des serveurs",
@@ -404,7 +405,7 @@ def guide(st, lang, country):
 <h2 id="offres">{t['offers_t']}</h2>
 <p class="small">{t['offers_h'].format(month=month_s)}</p>
 {table}
-<p class="small">{t['offers_order']}</p>
+<p class="small">{t['offers_order']}{'' if lang == 'ja' else ' '}{t['prices_where']}</p>
 <h2>{t['opinion_t']}</h2>
 <ul>{opinion}</ul>
 <p>{t['links']}</p>

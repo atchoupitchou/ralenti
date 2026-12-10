@@ -174,3 +174,9 @@ Web les construit, android publie. Restent à l'utilisateur :
 - la phrase « qui le fait » ;
 - le formulaire envoyé à Proton ;
 - l'envoi du recours.
+
+2026-12-10 : l'utilisateur envoie le recours **en début de semaine prochaine (lundi 14 décembre)**,
+pour laisser l'audience progresser d'elle-même. Ce jour-là, périmètre :
+- relève de nouveau les chiffres de la page France ;
+- relève l'audience dans Web Analytics, en même temps que l'étude de trafic ;
+- ajoute au texte une ligne d'audience si le chiffre aide le dossier.
