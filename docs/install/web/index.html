@@ -11,6 +11,7 @@
   // to the other before anything loads, with the same #/… (saved links and home-screen icons keep
   // working); ?tv=1 keeps a computer in /tv/ for tests.
   window.RALENTI_APP = "web";
+  window.RALENTI_VERSION = "0.16.0";
   (function () {
     var tv = /Tizen|Web0S|webOS|SMART-TV|SmartTV|NetCast|BRAVIA|HbbTV|CrKey|AFT/i.test(navigator.userAgent) || /[?&]tv=1/.test(location.search);
     if (tv === (window.RALENTI_APP === "tv")) return;
@@ -37,13 +38,13 @@
 <link rel="apple-touch-icon" href="ralenti-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://i.ytimg.com">
-<link rel="stylesheet" href="app.css?v=9f023d39e0">
+<link rel="stylesheet" href="app.css?v=061a8a2760">
 </head>
 <body>
 <div id="app" aria-live="polite"></div>
 <div id="toast" role="status"></div>
 <noscript><p style="padding:2rem">Ralenti needs JavaScript.</p></noscript>
-<script src="strings.js?v=300d3a6991"></script>
-<script src="app.js?v=0e8fa7f103"></script>
+<script src="strings.js?v=54a385f2e7"></script>
+<script src="app.js?v=b48711d383"></script>
 </body>
 </html>

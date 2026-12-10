@@ -2,6 +2,43 @@
  "_comment": "Ralenti's changelog: one entry per public version (x.y), newest first; its fixes (x.y.z) are listed in releases and told in its notes. The first paragraph is what the update screen shows. The feed workflow publishes it as ralenti.app/changelog.json and takes version.json's notes from it.",
  "versions": [
   {
+   "version": "0.17",
+   "releases": [
+    "0.17.0"
+   ],
+   "date": "2026-12-10",
+   "notes": {
+    "fr": "Ralenti parle japonais : sur une TV réglée en japonais, toute l'appli s'affiche dans cette langue.",
+    "en": "Ralenti speaks Japanese: on a TV set to Japanese, the whole app shows in that language.",
+    "de": "Ralenti spricht Japanisch: Auf einem Fernseher in Japanisch erscheint die ganze App in dieser Sprache.",
+    "es": "Ralenti habla japonés: en una tele configurada en japonés, toda la app aparece en ese idioma.",
+    "it": "Ralenti parla giapponese: su una TV impostata in giapponese, tutta l'app appare in questa lingua.",
+    "pt": "O Ralenti fala japonês: numa TV configurada em japonês, toda a app aparece nessa língua.",
+    "pt-BR": "O Ralenti fala japonês: numa TV configurada em japonês, todo o app aparece nesse idioma.",
+    "th": "Ralenti รองรับภาษาญี่ปุ่นแล้ว: บนทีวีที่ตั้งเป็นภาษาญี่ปุ่น ทั้งแอปจะแสดงเป็นภาษานั้น",
+    "vi": "Ralenti nói tiếng Nhật: trên TV đặt tiếng Nhật, cả ứng dụng hiển thị bằng ngôn ngữ đó.",
+    "ja": "Ralentiが日本語に対応しました。テレビの言語を日本語にすると、アプリ全体が日本語で表示されます。"
+   }
+  },
+  {
+   "version": "0.16",
+   "releases": [
+    "0.16.0"
+   ],
+   "date": "2026-12-10",
+   "notes": {
+    "fr": "En haut à gauche, le pays d'où ta TV regarde, VPN compris ; à droite, « Mon pays ● Partout » choisit ce que tu vois. Le tri par durée disparaît, chaque vidéo garde sa durée. Les versions d'un match vont de la plus vue à la moins vue, avec leur nombre de vues.",
+    "en": "Top left, the country your TV watches from, VPN included; on the right, « My country ● Everywhere » picks what you see. Sorting by length is gone; every video keeps its length. A game's versions go from most to least watched, with their view counts.",
+    "de": "Oben links das Land, aus dem dein Fernseher schaut, VPN inklusive; rechts wählt « Mein Land ● Überall », was du siehst. Die Sortierung nach Länge entfällt, jedes Video zeigt weiter seine Länge. Die Versionen eines Spiels stehen nach Aufrufen geordnet, mit ihrer Zahl.",
+    "es": "Arriba a la izquierda, el país desde el que mira tu tele, VPN incluida; a la derecha, « Mi país ● Todo » elige lo que ves. Desaparece el orden por duración; cada vídeo conserva su duración. Las versiones de un partido van de la más vista a la menos, con sus visualizaciones.",
+    "it": "In alto a sinistra, il paese da cui guarda la tua TV, VPN compresa; a destra, « Il mio paese ● Ovunque » sceglie cosa vedi. L'ordine per durata sparisce, ogni video mantiene la sua durata. Le versioni di una partita vanno dalla più vista alla meno vista, con le visualizzazioni.",
+    "pt": "Em cima à esquerda, o país a partir do qual a tua TV vê, VPN incluída; à direita, « O meu país ● Tudo » escolhe o que vês. A ordenação por duração desaparece; cada vídeo mantém a sua duração. As versões de um jogo vão da mais vista à menos vista, com as visualizações.",
+    "pt-BR": "No alto à esquerda, o país de onde sua TV assiste, VPN incluída; à direita, « Meu país ● Tudo » escolhe o que você vê. A ordenação por duração some; cada vídeo mantém sua duração. As versões de um jogo vão da mais vista à menos vista, com as visualizações.",
+    "th": "มุมซ้ายบนคือประเทศที่ทีวีของคุณดูจาก รวม VPN ด้วย ทางขวา « ประเทศของฉัน ● ทุกที่ » เลือกสิ่งที่คุณเห็น การเรียงตามความยาวถูกนำออก แต่ละวิดีโอยังแสดงความยาวเหมือนเดิม คลิปของแต่ละแมตช์เรียงจากยอดดูมากไปน้อย พร้อมจำนวนการดู",
+    "vi": "Góc trên bên trái là quốc gia TV của bạn đang xem từ đó, kể cả VPN; bên phải, « Nước tôi ● Mọi nơi » chọn những gì bạn thấy. Bỏ sắp xếp theo độ dài; mỗi video vẫn hiện độ dài của nó. Các phiên bản của một trận xếp từ nhiều đến ít lượt xem, kèm số lượt xem."
+   }
+  },
+  {
    "version": "0.15",
    "releases": [
     "0.15.0"

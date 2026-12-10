@@ -96,6 +96,8 @@ import dev.highlights.tv.ui.YOUTUBE_ORIGINS
 import dev.highlights.tv.ui.ago
 import dev.highlights.tv.ui.matchDate
 import dev.highlights.tv.ui.countryName
+import dev.highlights.tv.ui.notIn
+import dev.highlights.tv.ui.viewsLabel
 import dev.highlights.tv.ui.fmtLabel
 import dev.highlights.tv.ui.frameScript
 import dev.highlights.tv.ui.playerHtml
@@ -205,11 +207,12 @@ private fun VersionRow(v: Video, playing: Boolean, state: UiState, best: Boolean
                     modifier = Modifier.weight(1f, fill = false))
                 if (best) Pill(stringResource(R.string.best_for_you), bg = Accent, fg = Color.Black, size = 10)
             }
-            Text("${LANG_FLAGS[v.lang]?.let { flag(it) } ?: v.lang} · ${ctx.fmtLabel(v.fmt)} · ${ctx.ago(v.published)}",
+            Text("${LANG_FLAGS[v.lang]?.let { flag(it) } ?: v.lang} · ${ctx.fmtLabel(v.fmt)} · ${ctx.ago(v.published)}" +
+                (v.views?.let { " · ${ctx.viewsLabel(it)}" } ?: ""),
                 color = Muted, fontSize = 12.sp, maxLines = 1)
             if (available == false) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 Icon(Icons.Default.Lock, null, tint = Color(0xFFFF8A80), modifier = Modifier.size(12.dp))
-                Text(stringResource(R.string.not_in, state.country?.let { ctx.countryName(it) } ?: ""),
+                Text(ctx.notIn(state.country),
                     color = Color(0xFFFF8A80), fontSize = 12.sp)
             }
         }

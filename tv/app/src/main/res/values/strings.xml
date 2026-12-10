@@ -39,7 +39,7 @@
     <string name="official">Official</string>
     <string name="posted">posted %1$s</string>
     <string name="nowhere">not available anywhere</string>
-    <string name="available_in">available in %1$s</string>
+    <string name="available_in">visible in %1$s</string>
     <string name="step_n">Step %1$d of %2$d</string>
     <string name="onb_leagues_t">Which leagues do you follow?</string>
     <string name="onb_leagues_h">Pick a ready-made list to start. You can tick leagues one by one later in Settings › Leagues.</string>
@@ -95,7 +95,7 @@
     <string name="what_short">Goals and big chances</string>
     <string name="what_extended">The game, told</string>
     <string name="what_condensed">The whole game, stoppages cut</string>
-    <string name="sources_h">Over 4 weeks. Ranked by games covered, then your length (%1$s), then how fast they post. OK opens the channel.</string>
+    <string name="sources_h">Over 4 weeks. Ranked by games covered, then how fast they post. OK opens the channel.</string>
     <string name="no_channel_in">No channel in %1$s yet.</string>
     <string name="available_langs">Available in: %1$s.</string>
     <string name="mostly">mostly %1$s</string>
@@ -153,6 +153,7 @@
     <string name="player_builtin_h">Stays in the app (else YouTube)</string>
     <string name="player_loading">Loading…</string>
     <string name="player_keys">OK pause · ◀ ▶ seek · ▲ ▼ definition · Back exit</string>
+    <string name="player_keys_paused">OK play · ◀ ▶ seek · ▲ ▼ definition · Back exit</string>
     <string name="player_fallback">This channel only allows YouTube. Opening YouTube…</string>
     <string name="up_next">Up next</string>
     <string name="up_next_in">In %1$d s</string>
@@ -232,7 +233,7 @@
     <string name="sport_all">Select all</string>
     <string name="sport_none">Clear all</string>
     <string name="reset_title">Start over</string>
-    <string name="reset_h">Clears every choice (leagues, clubs, length, language, player) and goes back to the first-run questions.</string>
+    <string name="reset_h">Clears every choice (leagues, clubs, language, player) and goes back to the first-run questions.</string>
     <string name="reset_btn">Reset the app</string>
     <string name="only_here">Local or international</string>
     <string name="only_here_off">International</string>
@@ -241,12 +242,12 @@
         <item quantity="one">%1$d game hidden: only shown in other countries</item>
         <item quantity="other">%1$d games hidden: only shown in other countries</item>
     </plurals>
-    <string name="hidden_here_action">See international</string>
+    <string name="hidden_here_action">See everywhere</string>
     <string name="mode_t">Local or international?</string>
     <string name="mode_local_h">The highlights YouTube shows in your country.</string>
     <string name="mode_intl_h">Highlights from every country; you need a VPN for those blocked where you are.</string>
     <string name="ready_t">All set</string>
-    <string name="ready_h">Leagues, length and language picked from your country. You can change everything in Settings.</string>
+    <string name="ready_h">Leagues and language picked from your country. You can change everything in Settings.</string>
     <string name="go_watch">Watch highlights</string>
     <string name="go_customize">Customise first</string>
     <string name="reset_confirm_t">Erase everything?</string>
@@ -277,4 +278,27 @@
     <string name="test_on">Test versions on: Ralenti will offer versions being tested.</string>
     <string name="test_off">Test versions off.</string>
     <string name="test_badge">test</string>
+    <!-- 0.16: the country and what you see -->
+    <string name="switch_mine">My country</string>
+    <string name="switch_all">Everywhere</string>
+    <string name="switch_mine_h">Only what plays here.</string>
+    <string name="switch_all_h">Everything, with a lock on what is blocked here.</string>
+    <string name="country_from">Your TV is watching from</string>
+    <string name="country_via">via %1$s</string>
+    <string name="country_what">What you see</string>
+    <string name="country_more">To see more, switch country</string>
+    <string name="country_pick_vpn">Choose a VPN</string>
+    <string name="not_in_place">Unavailable %1$s</string>
+    <string name="not_in_code">Unavailable · %1$s</string>
+    <string name="not_here">Unavailable here</string>
+    <plurals name="hidden_locked">
+        <item quantity="one">%1$d game with a lock</item>
+        <item quantity="other">%1$d games with a lock</item>
+    </plurals>
+    <plurals name="views">
+        <item quantity="one">%1$s view</item>
+        <item quantity="other">%1$s views</item>
+    </plurals>
+    <string name="views_millions">%1$s views</string>
+    <string name="available_only">%1$s only</string>
 </resources>

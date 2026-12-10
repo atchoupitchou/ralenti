@@ -56,7 +56,7 @@ fun MatchScreen(m: Match, fmt: String?, state: UiState, actions: Actions) {
     val league = feed.leagues.find { it.key == m.league }
     // Opened from a length tab: versions of that length come first.
     val ranked = remember(m, fmt, state.prefs, state.country) {
-        Ranking.rankedVideos(m, state.prefs.copy(format = fmt ?: state.prefs.format), state.country, Ranking.statsIndex(feed))
+        Ranking.rankedVideos(m, state.prefs, state.country, Ranking.statsIndex(feed))
             .sortedBy { if (fmt != null && it.fmt != fmt) 1 else 0 }
     }
     val focus = remember { FocusRequester() }
@@ -122,10 +122,11 @@ fun MatchScreen(m: Match, fmt: String?, state: UiState, actions: Actions) {
                                 val ctx = LocalContext.current
                                 Pill(ctx.fmtLabel(v.fmt), bg = glass, size = 12)
                                 Pill(ctx.getString(R.string.posted, ctx.ago(v.published)), bg = glass, size = 12)
+                                if (v.views != null) Pill(ctx.viewsLabel(v.views), bg = glass, size = 12)
                                 if (opensInYouTube(v, state)) Pill(stringResource(R.string.opens_youtube), bg = glass, size = 12)
                             }
                             when (available) {
-                                false -> Pill(stringResource(R.string.not_in, "${flag(state.country!!)} ${state.country}") +
+                                false -> Pill(LocalContext.current.notIn(state.country) +
                                     LocalContext.current.whereAvailable(v.region),
                                     bg = Warn.copy(alpha = 0.2f), fg = Warn, icon = Icons.Default.Lock, size = 12)
                                 true -> Text(stringResource(R.string.available_here), color = Ok, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)

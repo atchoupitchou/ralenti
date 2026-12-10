@@ -198,23 +198,17 @@ fun PhoneSettings(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onBack: ()
         }
         item {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                PSectionTitle(stringResource(R.string.fav_length), stringResource(R.string.fav_length_h))
-                LengthChips(p.format) { f -> update { it.copy(format = f) } }
-            }
-        }
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 PSectionTitle(stringResource(R.string.fav_lang), stringResource(R.string.fav_lang_h))
                 LanguageChips(languagesOf(state), p.language) { l -> update { it.copy(language = l) } }
             }
         }
         item {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                PSectionTitle(stringResource(R.string.only_here), stringResource(if (p.onlyHere) R.string.mode_local_h else R.string.mode_intl_h))
+                PSectionTitle(stringResource(R.string.country_what), stringResource(if (p.onlyHere) R.string.switch_mine_h else R.string.switch_all_h))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    PChip(p.onlyHere, stringResource(R.string.only_here_on), { update { it.copy(onlyHere = true) } },
+                    PChip(p.onlyHere, stringResource(R.string.switch_mine), { update { it.copy(onlyHere = true) } },
                         leading = state.country?.let { flag(it) } ?: "📍")
-                    PChip(!p.onlyHere, stringResource(R.string.only_here_off), { update { it.copy(onlyHere = false) } }, leading = "🌍")
+                    PChip(!p.onlyHere, stringResource(R.string.switch_all), { update { it.copy(onlyHere = false) } }, leading = "🌍")
                 }
             }
         }
@@ -351,23 +345,17 @@ fun PhoneOnboarding(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: 
             }
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    PSectionTitle(stringResource(R.string.onb_length_t), stringResource(R.string.onb_length_h))
-                    LengthChips(p.format) { f -> update { it.copy(format = f) } }
-                }
-            }
-            item {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     PSectionTitle(stringResource(R.string.onb_lang_t), stringResource(R.string.onb_lang_h))
                     LanguageChips(languagesOf(state), p.language) { l -> update { it.copy(language = l) } }
                 }
             }
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    PSectionTitle(stringResource(R.string.mode_t),
-                        stringResource(if (p.onlyHere) R.string.mode_local_h else R.string.mode_intl_h))
+                    PSectionTitle(stringResource(R.string.country_what),
+                        stringResource(if (p.onlyHere) R.string.switch_mine_h else R.string.switch_all_h))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        PChip(p.onlyHere, stringResource(R.string.only_here_on), { update { it.copy(onlyHere = true) } }, leading = "📍")
-                        PChip(!p.onlyHere, stringResource(R.string.only_here_off), { update { it.copy(onlyHere = false) } }, leading = "🌍")
+                        PChip(p.onlyHere, stringResource(R.string.switch_mine), { update { it.copy(onlyHere = true) } }, leading = "📍")
+                        PChip(!p.onlyHere, stringResource(R.string.switch_all), { update { it.copy(onlyHere = false) } }, leading = "🌍")
                     }
                 }
             }

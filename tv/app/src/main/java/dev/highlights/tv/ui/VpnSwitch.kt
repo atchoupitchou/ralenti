@@ -1,6 +1,8 @@
 package dev.highlights.tv.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -41,68 +43,79 @@ import dev.highlights.tv.data.availableIn
 import dev.highlights.tv.data.flag
 
 /**
- * Where to point the VPN: for the user's leagues, the countries that unlock the most versions
- * blocked where the TV appears now. Pure, from the feed's region data.
+ * Where to point the VPN: for the user's leagues, the countries that unlock the most games
+ * hidden where the TV appears now (no version plays here). Counted in games, as everywhere.
+ * Pure, from the feed's region data.
  */
 internal fun unlockingCountries(feed: Feed, leagues: List<String>, here: String?): Pair<Int, List<Pair<String, Int>>> {
-    val videos = feed.matches.filter { it.league in leagues }.flatMap { it.videos }
-    val locked = videos.filter { it.availableIn(here) == false }
+    val locked = feed.matches.filter { m ->
+        m.league in leagues && m.videos.isNotEmpty() && m.videos.all { it.availableIn(here) == false }
+    }
     if (locked.isEmpty()) return 0 to emptyList()
-    val candidates = (locked.flatMap { it.region?.allowed.orEmpty() } +
+    val candidates = (locked.flatMap { m -> m.videos.flatMap { it.region?.allowed.orEmpty() } } +
         feed.sources.values.map { it.country } + listOf("GB", "US", "FR", "DE", "ES", "IT", "CA", "AU"))
         .filter { it.length == 2 && it != here }.distinct()
-    val ranked = candidates.map { c -> c to locked.count { it.availableIn(c) != false } }
+    val ranked = candidates.map { c -> c to locked.count { m -> m.videos.any { it.availableIn(c) != false } } }
         .filter { it.second > 0 }
         .sortedWith(compareByDescending<Pair<String, Int>> { it.second }.thenBy { it.first })
     return locked.size to ranked.take(5)
 }
 
 /**
- * The VPN page when a VPN is already up: no offers, just where the TV appears, which countries
- * would unlock more, and the way back to the user's VPN app to switch. Ralenti sees the new
- * country by itself when it comes back to the front.
+ * The country screen (📍 in the top bar): where the TV watches from, VPN or not; what you see
+ * (the same switch as the bar); the countries that would show more; and the way to the VPN app
+ * to switch, or to the VPN offers. Ralenti sees a new country by itself when it comes back.
  */
 @Composable
-fun VpnSwitchScreen(state: UiState, onOffers: () -> Unit) {
+fun CountryScreen(state: UiState, onScope: (Boolean) -> Unit, onOffers: () -> Unit) {
     val ctx = LocalContext.current
     val apps = remember { Launcher.vpnApps(ctx) }
     // The app chosen in Settings first, else every VPN app found on the TV.
     val targets = apps.filter { it.pkg == state.prefs.vpnPackage }.ifEmpty { apps }.take(3)
-    val (locked, best) = remember(state.feed, state.prefs.leagues, state.country) {
-        state.feed?.let { unlockingCountries(it, state.prefs.leagues, state.country) } ?: (0 to emptyList())
+    val (locked, best) = remember(state.allFeed, state.feed, state.prefs.leagues, state.country) {
+        (state.allFeed ?: state.feed)?.let { unlockingCountries(it, state.prefs.leagues, state.country) } ?: (0 to emptyList())
     }
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
-    val here = state.country?.let { "${flag(it)} ${ctx.countryName(it)}" }
+    val all = !state.prefs.onlyHere
 
     Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF0F2A1C), Bg), endY = 700f))) {
-        Column(Modifier.fillMaxSize().padding(horizontal = 64.dp, vertical = 40.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Box(Modifier.size(30.dp).background(Color(0xFF22A559), CircleShape), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Default.Check, null, tint = Color.White, modifier = Modifier.size(20.dp))
-                }
-                Text(stringResource(R.string.vpn_on_title).uppercase(), fontFamily = Condensed, fontSize = 34.sp, color = Color.White)
+        // Scrolls when a language's taller lines push the last button off the screen (Japanese).
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 64.dp, vertical = 36.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.country_from), color = Muted, fontSize = 17.sp)
+            Text(state.country?.let { "${flag(it)} ${ctx.countryName(it)}" } ?: "📍 ?",
+                fontFamily = Condensed, fontSize = 44.sp, color = Color.White)
+            val via = when {
+                !state.vpnOn -> stringResource(R.string.vpn_state_off)
+                targets.size == 1 -> stringResource(R.string.country_via, targets[0].label)
+                else -> stringResource(R.string.vpn_state_on)
             }
-            Text(
-                when {
-                    here == null -> stringResource(R.string.vpn_on_unknown)
-                    locked == 0 -> stringResource(R.string.vpn_on_all, here)
-                    else -> pluralStringResource(R.plurals.vpn_on_blocked, locked, here, locked)
-                },
-                color = Color(0xFFCCCCCC), fontSize = 17.sp,
-            )
+            Text(via, color = if (state.vpnOn) Accent else Muted, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+
+            Spacer(Modifier.height(14.dp))
+            Text(stringResource(R.string.country_what).uppercase(), fontFamily = Condensed, fontSize = 20.sp,
+                color = Color.White, letterSpacing = 0.8.sp)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                ScopeSwitch(all, { onScope(!all) }, Modifier.focusRequester(first))
+                Text(stringResource(if (all) R.string.switch_all_h else R.string.switch_mine_h), color = Muted, fontSize = 15.sp)
+            }
+            // In both states, so nothing moves when the switch flips: hidden here, or shown with a lock.
+            if (locked > 0) Text(if (all) pluralStringResource(R.plurals.hidden_locked, locked, locked)
+                else pluralStringResource(R.plurals.hidden_here, locked, locked), color = Muted, fontSize = 14.sp)
+
             if (best.isNotEmpty()) {
-                Spacer(Modifier.height(10.dp))
-                Text(stringResource(R.string.vpn_on_where).uppercase(), fontFamily = Condensed, fontSize = 18.sp,
+                Spacer(Modifier.height(14.dp))
+                Text(stringResource(R.string.country_more).uppercase(), fontFamily = Condensed, fontSize = 20.sp,
                     color = Color.White, letterSpacing = 0.8.sp)
                 Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     best.forEachIndexed { i, (cc, n) ->
-                        // Information only: nothing to press here, the switch happens in the VPN app.
-                        Column(Modifier.width(150.dp).background(if (i == 0) PanelHi else Panel, RoundedCornerShape(14.dp))
+                        // Information only: the switch happens in the VPN app.
+                        Column(Modifier.width(160.dp).background(if (i == 0) PanelHi else Panel, RoundedCornerShape(14.dp))
                             .padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(flag(cc), fontSize = 20.sp)
                             Text(ctx.countryName(cc), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
-                            Text(pluralStringResource(R.plurals.vpn_on_more, n, n), color = if (i == 0) Accent else Muted, fontSize = 13.sp)
+                            Text("+" + pluralStringResource(R.plurals.games, n, n), color = if (i == 0) Accent else Muted, fontSize = 13.sp)
                         }
                     }
                 }
@@ -110,18 +123,17 @@ fun VpnSwitchScreen(state: UiState, onOffers: () -> Unit) {
             Spacer(Modifier.weight(1f))
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 targets.forEachIndexed { i, app ->
-                    Button(onClick = { Launcher.openApp(ctx, app.pkg) }, colors = buttonColors(primary = i == 0),
-                        modifier = if (i == 0) Modifier.focusRequester(first) else Modifier) {
-                        Text(stringResource(R.string.vpn_on_switch, app.label), fontWeight = FontWeight.Bold)
+                    Button(onClick = { Launcher.openApp(ctx, app.pkg) }, colors = buttonColors(primary = i == 0)) {
+                        Text(stringResource(R.string.vpn_on_switch, app.label), fontWeight = if (i == 0) FontWeight.Bold else null)
                     }
                 }
-                // A VPN is already there: other subscriptions stay a quiet last resort.
-                Button(onClick = onOffers, colors = buttonColors(translucent = true),
-                    modifier = if (targets.isEmpty()) Modifier.focusRequester(first) else Modifier) {
-                    Text(stringResource(R.string.vpn_on_offers), fontSize = 13.sp, color = Muted)
+                // No VPN app on the TV: the offers are the way; with one, a quiet last resort.
+                Button(onClick = onOffers, colors = if (targets.isEmpty()) buttonColors(primary = true) else buttonColors(translucent = true)) {
+                    Text(stringResource(R.string.country_pick_vpn), fontWeight = if (targets.isEmpty()) FontWeight.Bold else null,
+                        color = if (targets.isEmpty()) Color.Unspecified else Muted)
                 }
             }
-            Text(stringResource(if (targets.isEmpty()) R.string.vpn_on_no_app else R.string.vpn_on_back), color = Muted, fontSize = 14.sp)
+            if (targets.isNotEmpty()) Text(stringResource(R.string.vpn_on_back), color = Muted, fontSize = 14.sp)
         }
     }
 }

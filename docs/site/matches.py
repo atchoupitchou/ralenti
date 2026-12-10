@@ -258,6 +258,19 @@ footer a { color: var(--muted); }
 """
 
 # The player stays a picture until asked for: no YouTube request, no cookie, before a click.
+ROUND_CSS = """
+.rd .r.me { background: #ffffff14; border-radius: 6px; }
+.cta ~ .rd { margin-top: 2.6rem; }
+.rd .more { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin: 1rem 0 0; }
+.rd .more a { color: var(--accent); font-weight: 600; text-decoration: none; } .rd .more a:hover { text-decoration: underline; }
+"""
+
+FACTS_CSS = """
+.facts dl { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1.2rem; margin: .4rem 0 0; font-size: .95rem; }
+.facts dt { color: var(--muted); } .facts dd { margin: 0; } .facts a { color: #fff; }
+@media (max-width: 40rem) { .facts dl { grid-template-columns: 1fr; gap: 0; } .facts dd { margin-bottom: .45rem; } }
+"""
+
 PLAYER_JS = """
 document.querySelectorAll("button.player").forEach(function (b) {
   b.addEventListener("click", function () {
@@ -334,7 +347,7 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ralenti">
 <meta property="og:locale" content="fr_FR">
-{og_image}{ld_json}<style>{STYLE}</style>
+{og_image}{ld_json}<style>{STYLE}{FACTS_CSS}</style>
 </head>
 <body>
 <div class="wrap">
@@ -349,7 +362,113 @@ Données foot : <a href="https://www.football-data.org/">Football-Data.org</a>. 
 """
 
 
-def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True) -> str:
+RIGHTS_CACHE: dict = {}
+
+
+def broadcaster(league: str, d: datetime) -> str | None:
+    """Who held the rights in France on the game's day, from the scope's table (vpn.py's rules:
+    official or press cases only, within depuis/jusqua, checked within a year); else None."""
+    day = d.date()
+    if day not in RIGHTS_CACHE:
+        try:
+            from vpn import load_rights
+            RIGHTS_CACHE[day] = load_rights(None, day)[0]
+        except Exception:
+            RIGHTS_CACHE[day] = {}
+    case = RIGHTS_CACHE[day].get((league, "FR"))
+    return ", ".join(case.get("diffuseurs", [])) or None if case else None
+
+
+GOAL_KIND = {"PENALTY": " (pén.)", "OWN_GOAL": " (csc)"}
+
+
+def facts(m: dict, league: str, nxt: dict) -> str:
+    """The game's sheet: short labelled facts, each only when a source gives it (nothing written
+    by hand, nothing guessed)."""
+    home, away = m["home"]["name"], m["away"]["name"]
+    rows = []
+    st = m.get("stadium")
+    if st:
+        rows.append(("Stade", e(st["name"] + (f", {st['city']}" if st.get("city") else ""))))
+    if m.get("referee"):
+        rows.append(("Arbitre", e(m["referee"])))
+    ht = m.get("halftime")
+    if ht and m.get("status") == "FINISHED":
+        rows.append(("Mi-temps", f'{e(home)} {ht["home"]} – {ht["away"]} {e(away)}'))
+    sc = m.get("scorers")
+    if sc and m.get("status") == "FINISHED":
+        def side(k: str) -> str:
+            return ", ".join(f'{e(x["name"])} {x["minute"]}’{GOAL_KIND.get(x.get("type"), "")}' for x in sc if x["side"] == k)
+        rows.append(("Buteurs", "<br>".join(f"{e(n)} : {side(k)}" for k, n in (("home", home), ("away", away)) if side(k))))
+    tb = m.get("table")
+    if tb:
+        def rank(t: dict) -> str:
+            pos = t["position"]
+            return f'{pos}{"er" if pos == 1 else "e"}, {t["points"]} pts'
+        rows.append(("Classement", f'{e(home)} {rank(tb["home"])} · {e(away)} {rank(tb["away"])}'))
+    nx = []
+    for k in ("home", "away"):
+        g = nxt.get(k)
+        if not g or (k == "away" and g is nxt.get("home")):
+            continue
+        d = when(g["date"])
+        what = f'{e(g["home"]["name"])} – {e(g["away"]["name"])}'
+        if g.get("page"):
+            what = f'<a href="/match/{g["league"]}/{g["slug"]}/">{what}</a>'
+        nx.append(f'{what}, {WEEKDAYS_SHORT[d.weekday()]} {d.day} {SHORT_MONTHS[d.month - 1]}')
+    if nx:
+        rows.append(("Prochain match", "<br>".join(nx)))
+    b = broadcaster(league, when(m["date"]))
+    if b:
+        rows.append(("Diffuseur en France", e(b)))
+    if not rows:
+        return ""
+    return ('<section class="facts"><h2>Le match</h2><dl>'
+            + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows) + "</dl></section>")
+
+
+def round_heading(m: dict) -> str:
+    """"La 13e journée", "Les huitièmes de finale", "Phase de ligue · Journée 6"; else the week."""
+    r = m.get("round") or {}
+    md = r.get("md") or m.get("matchday")
+    if r.get("stage") in STAGES:
+        return STAGES[r["stage"]]
+    if r.get("stage") != "LEAGUE_STAGE" and md:
+        return f"La {md}{'re' if md == 1 else 'e'} journée"
+    return round_label(m)
+
+
+def round_box(m: dict, league: str, neighbours: list[dict], current: list[dict]) -> str:
+    """The whole round, as on the competition page: two columns of thin lines, the must-see game,
+    this page's game marked (no link); then the round to come and the competition."""
+    lname, the = league_names(league)
+    gs = sorted(neighbours + [m], key=lambda g: g["date"])
+    best_g = must_see(gs)
+    lines = []
+    for g in gs:
+        r = row(league, g)
+        if g is m:  # this page: shown, lit, without a link to itself
+            r = re.sub(r'^<a class="r"([^>]*) href="[^"]*">', r'<div class="r me"\1 aria-current="page">', r)
+            r = re.sub(r"</a>$", "</div>", r)
+        lines.append(r)
+    hl = (f'<p class="hl">À ne pas rater : <a href="/match/{league}/{best_g["slug"]}/">{e(game_name(best_g))}</a></p>'
+          if best_g and best_g is not m else
+          f'<p class="hl">À ne pas rater : <b>{e(game_name(best_g))}</b></p>' if best_g else "")
+    links = []
+    if current and round_label(current[0]) != round_label(m):
+        started = any(c["status"] not in ("SCHEDULED", "TIMED") for c in current)
+        md = (current[0].get("round") or {}).get("md") or current[0].get("matchday")
+        stage = (current[0].get("round") or {}).get("stage")
+        label = f"La journée {md}" if md and stage in (None, "LEAGUE_STAGE") else round_heading(current[0])
+        links.append(f'<a href="/match/{league}/#{anchor(round_label(current[0]))}">{e(label)} · '
+                     f'{"en cours" if started else "à venir"} {date_span(current)} →</a>')
+    links.append(f'<a href="/match/{league}/">Tous les résumés {e(de(the))} →</a>')
+    return (f'<section class="rd"><div class="rh"><h2>{e(round_heading(m))}</h2><span>{round_stats(gs, versions=False)}</span></div>'
+            f'{hl}<div class="g">{"".join(lines)}</div><p class="more">{"".join(links)}</p></section>')
+
+
+def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True, nxt: dict | None = None,
+               current: list[dict] | None = None) -> str:
     lname, the = league_names(league)
     home, away = m["home"]["name"], m["away"]["name"]
     name = f"{home} – {away}"
@@ -361,7 +480,9 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
     here = [v for v in vids if plays_here(v)]
     day = f"{m['matchday']}e journée · " if m.get("matchday") else ""
 
-    title = f"Résumé {name}" + (f" ({s['home']}-{s['away']})" if s else "") + f" · {lname} · Ralenti"
+    official = [v for v in m["videos"] if v.get("official")]
+    title = (f"{name}" + (f" ({s['home']}-{s['away']})" if s else "")
+             + f", résumé vidéo{' officiel' if official else ''}, {d.day} {MONTHS[d.month - 1]} {d.year} · {lname}")
     desc = (f"Toutes les vidéos de {name}, {lname}, {long_date(d)} : {len(vids)} versions, leur langue, "
             f"leur durée, et celles qui passent en France.")
 
@@ -411,36 +532,56 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
 {f'<p class="score">{s["home"]} – {s["away"]}</p>' if s else ''}
 <p class="sub">{e(lname)} · {day}{kickoff(m["date"])}</p>
 {here_html}
+{facts(m, league, nxt or {})}
 <h2>Toutes les versions ({len(vids)})</h2>
 <p>{summary(m, e(name))}</p>
 <table><thead><tr><th>Version</th><th>Langue</th><th>Durée</th><th>Où elle passe</th><th>En France</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table>
 {f'<p class="muted" style="margin-top:.8rem;font-size:.85rem">Pays vérifiés le {long_date(checked_on)}. Une chaîne peut changer ses restrictions ou retirer une vidéo.</p>' if checked_on else ''}
 <div class="cta"><span>Tous les résumés {e(de(the))} sur ta télé, sans chercher chaîne par chaîne.</span><a class="btn" href="/">Découvrir Ralenti</a></div>
-{f'<h2>{e(others_heading(m, league))}</h2><ul class="games">{near}</ul>' if near else ''}
-<p style="margin-top:1.2rem"><a href="/match/{league}/">Tous les résumés {e(de(the))}</a></p>"""
+<style>{LEAGUE_CSS}{ROUND_CSS}</style>
+{round_box(m, league, neighbours, current or [])}"""
 
-    event = {"@context": "https://schema.org", "@type": "SportsEvent", "name": name, "sport": "Football",
-             "startDate": m["date"], "url": url, "eventStatus": "https://schema.org/EventScheduled",
-             "homeTeam": {"@type": "SportsTeam", "name": home}, "awayTeam": {"@type": "SportsTeam", "name": away},
-             "superEvent": {"@type": "SportsEvent", "name": lname}}
-    ld = [event,
+    # Google's Events report wants a place and a date on every event (Search Console, 10 Dec 2026):
+    # the game is described only where its stadium is known, and the league is no longer a second,
+    # dateless event (superEvent). EventScheduled stays for played games: schema.org has no "played".
+    pic = top or (vids[0] if vids else None)
+    image = thumbnail(pic["id"]) if pic else None
+    event = None
+    if m.get("stadium"):
+        teams = [{"@type": "SportsTeam", "name": home}, {"@type": "SportsTeam", "name": away}]
+        start = datetime.fromisoformat(m["date"].replace("Z", "+00:00"))
+        event = {"@context": "https://schema.org", "@type": "SportsEvent", "name": name, "sport": "Football",
+                 "startDate": m["date"], "endDate": (start + timedelta(hours=2)).isoformat().replace("+00:00", "Z"),
+                 "url": url, "eventStatus": "https://schema.org/EventScheduled",
+                 "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+                 "description": f"{name}, {lname}.", "homeTeam": teams[0], "awayTeam": teams[1], "performer": teams,
+                 "location": {"@type": "Place", "name": m["stadium"]["name"]}}
+        if m["stadium"].get("city"):
+            event["location"]["address"] = {"@type": "PostalAddress", "addressLocality": m["stadium"]["city"]}
+        if image:
+            event["image"] = [image[0]]
+        # Who runs the competition: UEFA for its cups, else the league itself.
+        event["organizer"] = ({"@type": "Organization", "name": "UEFA", "url": "https://www.uefa.com"}
+                              if league in ("ucl", "uel", "uecl", "unl") else {"@type": "Organization", "name": lname})
+        if m.get("referee"):
+            event["referee"] = {"@type": "Person", "name": m["referee"]}
+    ld = ([event] if event else []) + [
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Ralenti", "item": SITE + "/"},
               {"@type": "ListItem", "position": 2, "name": "Matchs", "item": SITE + "/match/"}]
           + ([{"@type": "ListItem", "position": 3, "name": lname, "item": f"{SITE}/match/{league}/"}] if listed else [])
           + [{"@type": "ListItem", "position": 4 if listed else 3, "name": name, "item": url}]}]
-    if top:
-        ld.append({"@context": "https://schema.org", "@type": "VideoObject", "name": top["title"],
-                   "description": f"{FMT.get(top['fmt'], 'Vidéo')} de {name} ({lname}), publié par {top['channel']}.",
-                   "thumbnailUrl": f"https://i.ytimg.com/vi/{top['id']}/hqdefault.jpg",
-                   "uploadDate": datetime.fromtimestamp(top["published"], timezone.utc).isoformat(),
-                   "duration": iso_duration(top["dur"]),
-                   "embedUrl": f"https://www.youtube.com/embed/{top['id']}"})
+    # The version to watch from France, then each video of the league's own channel.
+    for v in ([top] if top else []) + [v for v in official if not top or v["id"] != top["id"]]:
+        ld.append({"@context": "https://schema.org", "@type": "VideoObject", "name": v["title"],
+                   "description": f"{FMT.get(v['fmt'], 'Vidéo')} de {name} ({lname}), publié par {v['channel']}.",
+                   "thumbnailUrl": f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg",
+                   "uploadDate": datetime.fromtimestamp(v["published"], timezone.utc).isoformat(),
+                   "duration": iso_duration(v["dur"]),
+                   "embedUrl": f"https://www.youtube.com/embed/{v['id']}"})
     # The preview shows the version to watch from France (else the first one): YouTube's largest
-    # thumbnail (see probe_thumbnails).
-    pic = top or (vids[0] if vids else None)
-    image = thumbnail(pic["id"]) if pic else None
+    # thumbnail (see probe_thumbnails), picked above.
     return page(title, desc, url, body, ld, image)
 
 
@@ -1195,12 +1336,21 @@ def build(data: Path, out: Path, preview: bool, min_channels: int = 1) -> int:
         sch_file = folder / "schedule.json"
         schedule = json.loads(sch_file.read_text(encoding="utf-8")) if sch_file.exists() else []
         has_page = bool((listed and whole_rounds([m for _, m in games])) or current)
+        # Every game known, for each team's next one: the pages, the round to come, past rounds.
+        pages = {m["slug"] for _, m in games}
+        pool = {x["slug"]: {**x, "league": league, "page": x["slug"] in pages}
+                for x in [m for _, m in games] + current + schedule if x.get("home", {}).get("key")}
+        by_date = sorted(pool.values(), key=lambda x: x["date"])
+
+        def next_of(key: str, after: str) -> dict | None:
+            return next((x for x in by_date if x["date"] > after and key in (x["home"]["key"], x["away"]["key"])), None)
         for i, (g, m) in enumerate(games):
             here = round_label(m)
             near = sorted((o for _, o in games if o is not m and round_label(o) == here), key=lambda o: o["date"])
             target = out / "match" / league / m["slug"] / "index.html"
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(match_page(m, league, near, has_page), encoding="utf-8")
+            nxt = {k: next_of(m[k]["key"], m["date"]) for k in ("home", "away")}
+            target.write_text(match_page(m, league, near, has_page, nxt, current), encoding="utf-8")
             urls.append((f"{SITE}/match/{league}/{m['slug']}/", m.get("checked")))
             written += 1
         # A league page only once it has a whole round to show (see whole_rounds).

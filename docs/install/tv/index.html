@@ -7,11 +7,16 @@
 <meta name="description" content="Ralenti: your games’ highlights, nothing else.">
 <meta name="theme-color" content="#0A1610">
 <script>
-  // A shared game, ralenti.app/tv/m/<id> (the server answers with this page): the app's own address,
-  // /tv/#/m/<id>, before anything loads, so the page's files are found next to it.
+  // Two apps: /web/ (phones, computers) and /tv/ (TVs, as Android TV). A device in the wrong one goes
+  // to the other before anything loads, with the same #/… (saved links and home-screen icons keep
+  // working); ?tv=1 keeps a computer in /tv/ for tests.
+  window.RALENTI_APP = "tv";
+  window.RALENTI_VERSION = "0.16.0";
   (function () {
-    var m = /^(.*\/)m\/([^\/]+)\/?$/.exec(location.pathname);
-    if (m && history.replaceState) history.replaceState(null, "", m[1] + "#/m/" + m[2]);
+    var tv = /Tizen|Web0S|webOS|SMART-TV|SmartTV|NetCast|BRAVIA|HbbTV|CrKey|AFT/i.test(navigator.userAgent) || /[?&]tv=1/.test(location.search);
+    if (tv === (window.RALENTI_APP === "tv")) return;
+    var to = location.pathname.replace(/\/tv\/.*$/, "/web/");
+    if (to !== location.pathname) location.replace(to + location.search + location.hash);
   })();
 </script>
 <!-- Link previews: in French, as the site's root (a game's own preview needs the server, the # never reaches it). -->
@@ -33,13 +38,13 @@
 <link rel="apple-touch-icon" href="ralenti-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://i.ytimg.com">
-<link rel="stylesheet" href="app.css?v=86123ca2fc">
+<link rel="stylesheet" href="app.css?v=061a8a2760">
 </head>
 <body>
 <div id="app" aria-live="polite"></div>
 <div id="toast" role="status"></div>
 <noscript><p style="padding:2rem">Ralenti needs JavaScript.</p></noscript>
-<script src="strings.js?v=506521ebff"></script>
-<script src="app.js?v=616544a343"></script>
+<script src="strings.js?v=54a385f2e7"></script>
+<script src="app.js?v=b48711d383"></script>
 </body>
 </html>

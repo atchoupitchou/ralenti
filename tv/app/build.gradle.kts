@@ -21,10 +21,10 @@ android {
         applicationId = "app.ralenti.tv"
         minSdk = 23
         targetSdk = 35
-        versionCode = 34
-        versionName = "0.15.0"
+        versionCode = 44
+        versionName = "0.17.0-test.1"
         buildConfigField("String", "FEED_URL", "\"$feedUrl\"")
-        resourceConfigurations += listOf("en", "fr", "es", "de", "it", "pt", "pt-rBR", "th", "vi")  // drop other languages from libraries
+        resourceConfigurations += listOf("en", "fr", "es", "de", "it", "pt", "pt-rBR", "th", "vi", "ja")  // drop other languages from libraries
     }
 
     buildFeatures {

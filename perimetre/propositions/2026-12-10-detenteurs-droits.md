@@ -2,7 +2,7 @@
 
 - **Proposée le :** 2026-12-10, par l'utilisateur (transmise par l'orchestrateur)
 - **Type :** pays
-- **Statut :** acceptée (table en cours)
+- **Statut :** en ligne (pages par pays, 10 décembre 2026)
 
 ## L'idée
 Le visiteur doit savoir qui détient les droits TV de quel championnat dans son pays, par exemple
@@ -119,3 +119,12 @@ l'orchestrateur). Le plan :
    cases périmées.
 3. La ligne sur l'écran « Bloqué ici » de l'appli vient après un premier contrôle mensuel et l'avis
    d'ux.
+
+2026-12-10 : en ligne, publié par android (commit a630a1a, qui fusionne perimetre 1207e9c et web
+30c476b). Vérifié en ligne sur `/vpn/pays/fr/`, `/en/vpn/pays/gb/` et `/vpn/pays/ch/`. La Ligue
+Europa en France passe d'elle-même de CANAL+ à beIN SPORTS le 1er janvier 2027.
+
+Suite :
+- contrôle mensuel à partir du flux, le premier vers le 10 janvier 2027 ;
+- compléter les 29 cases vides ;
+- ensuite, la ligne sur l'écran « Bloqué ici », avec l'avis d'ux.

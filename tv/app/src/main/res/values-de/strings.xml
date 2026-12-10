@@ -38,7 +38,7 @@
     <string name="official">Offiziell</string>
     <string name="posted">veröffentlicht %1$s</string>
     <string name="nowhere">nirgends verfügbar</string>
-    <string name="available_in">verfügbar in: %1$s</string>
+    <string name="available_in">sichtbar in %1$s</string>
     <string name="step_n">Schritt %1$d von %2$d</string>
     <string name="onb_leagues_t">Welche Ligen verfolgst du?</string>
     <string name="onb_leagues_h">Eine fertige Auswahl für den Anfang. Einzelne Ligen kannst du später unter Einstellungen › Ligen abhaken.</string>
@@ -94,7 +94,7 @@
     <string name="what_short">Tore und Großchancen</string>
     <string name="what_extended">Das Spiel erzählt</string>
     <string name="what_condensed">Das ganze Spiel, ohne Unterbrechungen</string>
-    <string name="sources_h">Über 4 Wochen. Sortiert nach abgedeckten Spielen, dann deiner Länge (%1$s), dann wie schnell sie posten. OK öffnet den Kanal.</string>
+    <string name="sources_h">Über 4 Wochen. Sortiert nach abgedeckten Spielen, dann wie schnell sie posten. OK öffnet den Kanal.</string>
     <string name="no_channel_in">Noch kein Kanal auf %1$s.</string>
     <string name="available_langs">Verfügbar auf: %1$s.</string>
     <string name="mostly">meist %1$s</string>
@@ -152,6 +152,7 @@
     <string name="player_builtin_h">Bleibt in der App (sonst YouTube)</string>
     <string name="player_loading">Lädt…</string>
     <string name="player_keys">OK Pause · ◀ ▶ spulen · ▲ ▼ Auflösung · Zurück beenden</string>
+    <string name="player_keys_paused">OK Wiedergabe · ◀ ▶ spulen · ▲ ▼ Auflösung · Zurück beenden</string>
     <string name="player_fallback">Dieser Kanal erlaubt nur YouTube. YouTube wird geöffnet…</string>
     <string name="up_next">Als Nächstes</string>
     <string name="up_next_in">In %1$d s</string>
@@ -231,7 +232,7 @@
     <string name="sport_all">Alle wählen</string>
     <string name="sport_none">Alle abwählen</string>
     <string name="reset_title">Neu beginnen</string>
-    <string name="reset_h">Löscht alle Einstellungen (Ligen, Vereine, Länge, Sprache, Player) und stellt die Fragen vom ersten Start erneut.</string>
+    <string name="reset_h">Löscht alle Einstellungen (Ligen, Vereine, Sprache, Player) und stellt die Fragen vom ersten Start erneut.</string>
     <string name="reset_btn">App zurücksetzen</string>
     <string name="only_here">Lokal oder international</string>
     <string name="only_here_off">International</string>
@@ -240,12 +241,12 @@
         <item quantity="one">%1$d Spiel ausgeblendet: nur in anderen Ländern</item>
         <item quantity="other">%1$d Spiele ausgeblendet: nur in anderen Ländern</item>
     </plurals>
-    <string name="hidden_here_action">International ansehen</string>
+    <string name="hidden_here_action">Überall ansehen</string>
     <string name="mode_t">Lokal oder international?</string>
     <string name="mode_local_h">Die Zusammenfassungen, die YouTube in deinem Land zeigt.</string>
     <string name="mode_intl_h">Zusammenfassungen aus allen Ländern; für die bei dir gesperrten brauchst du ein VPN.</string>
     <string name="ready_t">Alles bereit</string>
-    <string name="ready_h">Ligen, Länge und Sprache nach deinem Land gewählt. Du kannst alles in den Einstellungen ändern.</string>
+    <string name="ready_h">Ligen und Sprache nach deinem Land gewählt. Du kannst alles in den Einstellungen ändern.</string>
     <string name="go_watch">Zusammenfassungen ansehen</string>
     <string name="go_customize">Erst anpassen</string>
     <string name="reset_confirm_t">Alles löschen?</string>
@@ -276,4 +277,27 @@
     <string name="test_on">Testversionen an: Ralenti bietet auch Versionen im Test an.</string>
     <string name="test_off">Testversionen aus.</string>
     <string name="test_badge">Test</string>
+    <!-- 0.16: the country and what you see -->
+    <string name="switch_mine">Mein Land</string>
+    <string name="switch_all">Überall</string>
+    <string name="switch_mine_h">Nur was hier läuft.</string>
+    <string name="switch_all_h">Alles, mit einem Schloss an dem, was hier gesperrt ist.</string>
+    <string name="country_from">Dein Fernseher erscheint in</string>
+    <string name="country_via">über %1$s</string>
+    <string name="country_what">Was du siehst</string>
+    <string name="country_more">Für mehr: Land wechseln</string>
+    <string name="country_pick_vpn">VPN auswählen</string>
+    <string name="not_in_place">Nicht verfügbar %1$s</string>
+    <string name="not_in_code">Nicht verfügbar · %1$s</string>
+    <string name="not_here">Hier nicht verfügbar</string>
+    <plurals name="hidden_locked">
+        <item quantity="one">%1$d Spiel mit Schloss</item>
+        <item quantity="other">%1$d Spiele mit Schloss</item>
+    </plurals>
+    <plurals name="views">
+        <item quantity="one">%1$s Aufruf</item>
+        <item quantity="other">%1$s Aufrufe</item>
+    </plurals>
+    <string name="views_millions">%1$s Aufrufe</string>
+    <string name="available_only">nur %1$s</string>
 </resources>

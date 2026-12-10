@@ -38,7 +38,7 @@
     <string name="official">Ufficiale</string>
     <string name="posted">pubblicato %1$s</string>
     <string name="nowhere">non disponibile da nessuna parte</string>
-    <string name="available_in">disponibile in: %1$s</string>
+    <string name="available_in">visibile in %1$s</string>
     <string name="step_n">Passo %1$d di %2$d</string>
     <string name="onb_leagues_t">Quali leghe segui?</string>
     <string name="onb_leagues_h">Una scelta pronta per iniziare. Potrai spuntare le leghe una per una in Impostazioni › Leghe.</string>
@@ -94,7 +94,7 @@
     <string name="what_short">Gol e grandi occasioni</string>
     <string name="what_extended">La partita raccontata</string>
     <string name="what_condensed">Tutta la partita, senza pause</string>
-    <string name="sources_h">Su 4 settimane. Ordinati per partite coperte, poi la tua durata (%1$s), poi la velocità di pubblicazione. OK apre il canale.</string>
+    <string name="sources_h">Su 4 settimane. Ordinati per partite coperte, poi per velocità di pubblicazione. OK apre il canale.</string>
     <string name="no_channel_in">Ancora nessun canale in %1$s.</string>
     <string name="available_langs">Disponibile in: %1$s.</string>
     <string name="mostly">soprattutto %1$s</string>
@@ -151,7 +151,8 @@
     <string name="player_builtin">In Ralenti</string>
     <string name="player_builtin_h">Resta nell\'app (altrimenti YouTube)</string>
     <string name="player_loading">Caricamento…</string>
-    <string name="player_keys">OK pausa · ◀ ▶ avanti, indietro · ▲ ▼ risoluzione · Indietro esci</string>
+    <string name="player_keys">OK pausa · ◀ ▶ indietro, avanti · ▲ ▼ risoluzione · Indietro esci</string>
+    <string name="player_keys_paused">OK riproduci · ◀ ▶ indietro, avanti · ▲ ▼ risoluzione · Indietro esci</string>
     <string name="player_fallback">Questo canale consente solo YouTube. Apro YouTube…</string>
     <string name="up_next">A seguire</string>
     <string name="up_next_in">Tra %1$d s</string>
@@ -231,7 +232,7 @@
     <string name="sport_all">Scegli tutte</string>
     <string name="sport_none">Togli tutte</string>
     <string name="reset_title">Ricomincia da zero</string>
-    <string name="reset_h">Cancella tutte le scelte (campionati, squadre, durata, lingua, lettore) e ripropone le domande del primo avvio.</string>
+    <string name="reset_h">Cancella tutte le scelte (campionati, squadre, lingua, lettore) e ripropone le domande del primo avvio.</string>
     <string name="reset_btn">Reimposta l’app</string>
     <string name="only_here">Locale o internazionale</string>
     <string name="only_here_off">Internazionale</string>
@@ -240,12 +241,12 @@
         <item quantity="one">%1$d partita nascosta: solo in altri paesi</item>
         <item quantity="other">%1$d partite nascoste: solo in altri paesi</item>
     </plurals>
-    <string name="hidden_here_action">Vedi in internazionale</string>
+    <string name="hidden_here_action">Vedi ovunque</string>
     <string name="mode_t">Locale o internazionale?</string>
     <string name="mode_local_h">Gli highlights che YouTube mostra nel tuo paese.</string>
     <string name="mode_intl_h">Highlights da tutti i paesi; ti serve una VPN per quelli bloccati da te.</string>
     <string name="ready_t">Tutto pronto</string>
-    <string name="ready_h">Campionati, durata e lingua scelti in base al tuo paese. Puoi cambiare tutto nelle Impostazioni.</string>
+    <string name="ready_h">Campionati e lingua scelti in base al tuo paese. Puoi cambiare tutto nelle Impostazioni.</string>
     <string name="go_watch">Guarda gli highlights</string>
     <string name="go_customize">Prima personalizza</string>
     <string name="reset_confirm_t">Cancellare tutto?</string>
@@ -276,4 +277,27 @@
     <string name="test_on">Versioni di prova attive: Ralenti proporrà le versioni in prova.</string>
     <string name="test_off">Versioni di prova disattivate.</string>
     <string name="test_badge">prova</string>
+    <!-- 0.16: the country and what you see -->
+    <string name="switch_mine">Il mio paese</string>
+    <string name="switch_all">Ovunque</string>
+    <string name="switch_mine_h">Solo ciò che si vede qui.</string>
+    <string name="switch_all_h">Tutto, con un lucchetto su ciò che è bloccato qui.</string>
+    <string name="country_from">La tua TV guarda da</string>
+    <string name="country_via">tramite %1$s</string>
+    <string name="country_what">Cosa vedi</string>
+    <string name="country_more">Per vedere di più, cambia paese</string>
+    <string name="country_pick_vpn">Scegli una VPN</string>
+    <string name="not_in_place">Non disponibile %1$s</string>
+    <string name="not_in_code">Non disponibile · %1$s</string>
+    <string name="not_here">Non disponibile qui</string>
+    <plurals name="hidden_locked">
+        <item quantity="one">%1$d partita con il lucchetto</item>
+        <item quantity="other">%1$d partite con il lucchetto</item>
+    </plurals>
+    <plurals name="views">
+        <item quantity="one">%1$s visualizzazione</item>
+        <item quantity="other">%1$s visualizzazioni</item>
+    </plurals>
+    <string name="views_millions">%1$s di visualizzazioni</string>
+    <string name="available_only">solo %1$s</string>
 </resources>

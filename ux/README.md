@@ -83,11 +83,49 @@ téléphone et navigateur, compte les touchers ou les clics.
 
 Pour chaque parcours, note :
 - le nombre d'appuis, et où l'on hésite ;
-- les textes peu clairs, trop longs, ou mal traduits (l'appli parle neuf langues : fr, en, de,
-  es, it, pt, pt-BR, th, vi) ;
+- les textes peu clairs, trop longs, ou mal traduits (voir « Les textes traduits ») ;
 - la lisibilité à 3 mètres sur TV : taille des textes, contraste, focus visible ;
 - les temps d'attente, les écrans vides, les sauts et les clignotements ;
 - les écarts entre appareils pour un même parcours.
+
+## La cohérence entre les trois interfaces
+
+Android TV, `/tv` et `/web` doivent rester cohérents dans le style et dans le sens. Depuis le
+10 décembre 2026, Android TV n'est plus la référence dont les autres se rapprochent : une bonne
+idée peut naître dans n'importe laquelle des trois. Les mots de l'utilisateur : « il va arriver
+que certaines bonnes idées soient appliquées dans Android TV ou dans /tv ou /web et je compte sur
+ux ou orchestre pour vérifier cela. »
+
+À chaque revue, et à chaque fois qu'android ou web annonce un changement visible fait dans une
+seule interface :
+- dis si le changement est une bonne idée à porter dans les autres, ou un écart à corriger ;
+- s'il faut le porter, propose-le à l'utilisateur comme une trouvaille ordinaire, puis passe-le
+  à l'agent concerné et préviens l'orchestrateur (`hc send t1z`) ;
+- quand Android et le web diffèrent, ne donne pas raison à Android par défaut : garde la version
+  la plus claire.
+
+## Les textes traduits
+
+Personne d'autre ne relit les traductions à l'écran : c'est à toi. À chaque revue, passe sur
+tous les textes ajoutés ou changés depuis la version précédente, dans chaque langue de
+l'interface (aujourd'hui en, fr, de, es, it, pt, pt-BR, th, vi). Pour les trouver, compare les
+`strings.xml` des deux versions (`git diff <ancienne>..<nouvelle> -- tv/app/src/main/res/`) et
+les fichiers de textes du web.
+
+Pour chaque texte, vérifie :
+- **le sens** : il dit la même chose que le français, sans contresens ni mot laissé en suspens
+  (« Eigene » seul au lieu de « Eigene Auswahl ») ;
+- **le ton** : le tutoiement et le ton direct du français, là où la langue le permet ;
+- **l'appareil** : pas de mot de télécommande sur téléphone (« Un OK… »), ni de mot de toucher
+  sur TV ;
+- **la place** : affiche l'écran dans les langues les plus longues (de, pt, es) et vérifie
+  qu'aucun texte n'est coupé, ne déborde ni ne fait grandir une carte au focus ;
+- **les noms propres** : noms de compétitions, de préréglages et de boutons identiques d'un
+  écran à l'autre et entre Android et le web.
+
+Tu juges toi-même les langues européennes. Pour le thaï et le vietnamien, ton jugement est moins
+sûr : signale les doutes, et propose à l'utilisateur de faire relire de temps en temps par une
+personne dont c'est la langue. Range les constats de traduction dans la revue, avec les autres.
 
 ## Principes
 

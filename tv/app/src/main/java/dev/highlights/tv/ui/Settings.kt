@@ -141,14 +141,6 @@ private val DEFAULT_LANGUAGES = listOf(
 val LANG_FLAGS = mapOf("en" to "GB", "fr" to "FR", "es" to "ES", "de" to "DE", "it" to "IT",
     "pt" to "PT", "nl" to "NL", "tr" to "TR", "ar" to "SA", "th" to "TH", "vi" to "VN", "el" to "GR")
 
-private class FormatChoice(val key: String, val length: Int, val what: Int, val bar: Float)
-
-private val FORMATS = listOf(
-    FormatChoice("short", R.string.len_short, R.string.what_short, 0.18f),
-    FormatChoice("extended", R.string.len_extended, R.string.what_extended, 0.5f),
-    FormatChoice("condensed", R.string.len_condensed, R.string.what_condensed, 1f),
-)
-
 internal fun leaguesOf(state: UiState) = state.feed?.leagues ?: DEFAULT_LEAGUES
 internal fun languagesOf(state: UiState) = state.feed?.languages?.toList() ?: DEFAULT_LANGUAGES
 
@@ -402,33 +394,6 @@ private fun LeagueOrder(leagues: List<League>, order: List<String>, onMove: (Str
 }
 
 @Composable
-private fun FormatPicker(selected: String, first: FocusRequester?, height: Dp = 140.dp, below: FocusRequester? = null,
-                         tileWidth: Dp = 260.dp,
-                         onPick: (String) -> Unit) {
-    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        FORMATS.forEachIndexed { i, f ->
-            OptionTile(
-                selected = f.key == selected,
-                onClick = { onPick(f.key) },
-                // Focus starts on the checked option, not the first one.
-                modifier = (if (first != null && (f.key == selected || (i == 0 && FORMATS.none { it.key == selected })))
-                    Modifier.focusRequester(first) else Modifier)
-                    .then(if (below != null) Modifier.focusProperties { down = below } else Modifier),
-                width = tileWidth, height = height,
-            ) {
-                Text(LocalContext.current.fmtLabel(f.key).uppercase(), fontFamily = Condensed, fontSize = if (tileWidth < 240.dp) 20.sp else 24.sp, color = Color.White, maxLines = 1)
-                Text(stringResource(f.length), color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                Text(stringResource(f.what), color = Muted, fontSize = 13.sp)
-                Spacer(Modifier.height(8.dp))
-                Box(Modifier.width(tileWidth - 60.dp).height(6.dp).background(PanelHi, RoundedCornerShape(3.dp))) {
-                    Box(Modifier.width((tileWidth - 60.dp) * f.bar).height(6.dp).background(Accent, RoundedCornerShape(3.dp)))
-                }
-            }
-        }
-    }
-}
-
-@Composable
 private fun LanguagePicker(languages: List<Pair<String, String>>, selected: String, first: FocusRequester?,
                            below: FocusRequester? = null, tileWidth: Dp = 150.dp, onPick: (String) -> Unit) {
     // Five per row: nine languages no longer run off the screen.
@@ -459,10 +424,9 @@ private fun LanguagePicker(languages: List<Pair<String, String>>, selected: Stri
 
 private class Step(val title: Int, val hint: Int)
 
-/** "Customise first": the three choices, each already guessed from the country. */
+/** "Customise first": the two choices, each already guessed from the country. */
 private val STEPS = listOf(
     Step(R.string.onb_leagues_t, R.string.onb_leagues_h),
-    Step(R.string.onb_length_t, R.string.onb_length_h),
     Step(R.string.onb_lang_t, R.string.onb_lang_h),
 )
 
@@ -479,10 +443,10 @@ private fun ModeScreen(local: Boolean, onPick: (Boolean) -> Unit) {
         Logo(40.dp)
         Text(stringResource(R.string.intro_sub), color = Muted, fontSize = 17.sp)
         Spacer(Modifier.height(36.dp))
-        Text(stringResource(R.string.mode_t).uppercase(), fontFamily = Condensed, fontSize = 38.sp, color = Color.White)
+        Text(stringResource(R.string.country_what).uppercase(), fontFamily = Condensed, fontSize = 38.sp, color = Color.White)
         Spacer(Modifier.height(16.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-            listOf(true to (R.string.only_here_on to R.string.mode_local_h), false to (R.string.only_here_off to R.string.mode_intl_h))
+            listOf(true to (R.string.switch_mine to R.string.switch_mine_h), false to (R.string.switch_all to R.string.switch_all_h))
                 .forEach { (l, texts) ->
                     OptionTile(
                         selected = l == local,
@@ -557,7 +521,6 @@ fun OnboardingScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone:
             when (step) {
                 // The presets only: leagues one by one are in Settings, which the hint names.
                 0 -> PresetPicker(state, first, below = next) { k -> update { it.copy(preset = k) } }
-                1 -> FormatPicker(p.format, first, below = next) { f -> update { it.copy(format = f) } }
                 else -> LanguagePicker(languagesOf(state), p.language, first, below = next) { l -> update { it.copy(language = l) } }
             }
         }
@@ -695,11 +658,6 @@ private fun LazyListScope.leaguesTab(state: UiState, update: ((Prefs) -> Prefs) 
 private fun LazyListScope.highlightsTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit) {
     val p = state.prefs
     item {
-        Section(stringResource(R.string.fav_length), stringResource(R.string.fav_length_h)) {
-            FormatPicker(p.format, null, height = 122.dp, tileWidth = 200.dp) { f -> update { it.copy(format = f) } }
-        }
-    }
-    item {
         Section(stringResource(R.string.fav_lang), stringResource(R.string.fav_lang_h)) {
             LanguagePicker(languagesOf(state), p.language, null, tileWidth = 116.dp) { l -> update { it.copy(language = l) } }
         }
@@ -760,22 +718,7 @@ private fun LazyListScope.playerTab(state: UiState, update: ((Prefs) -> Prefs) -
 
 private fun LazyListScope.vpnTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit) {
     val p = state.prefs
-    item {
-        // The same words as the first run; above them, where YouTube sees us and what local hides.
-        val where = listOfNotNull(state.country?.let { flag(it) + " " + it },
-            hiddenCount(state).takeIf { it > 0 }?.let { n -> pluralStringResource(R.plurals.hidden_here, n, n) })
-            .joinToString(" · ").ifEmpty { null }
-        Section(stringResource(R.string.only_here), where) {
-            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                SmallTile(p.onlyHere, stringResource(R.string.only_here_on), stringResource(R.string.mode_local_h), width = 320.dp) {
-                    update { it.copy(onlyHere = true) }
-                }
-                SmallTile(!p.onlyHere, stringResource(R.string.only_here_off), stringResource(R.string.mode_intl_h), width = 320.dp) {
-                    update { it.copy(onlyHere = false) }
-                }
-            }
-        }
-    }
+    // My country or everywhere: on the country screen (📍 in the top bar), no longer here.
     item {
         val ctx = LocalContext.current
         val vpnApps = remember { Launcher.vpnApps(ctx) }

@@ -167,6 +167,7 @@ def parse_iso_duration(s: str) -> int:
 RECHECK_DAYS = 7      # the match pages show each video's countries: ask again after a week
 RECHECK_WITHIN = 120  # ... for videos up to this old (a season's pages)
 BACKLOG = 5000        # older or stale videos per run: 100 API units, on top of the new ones
+VIEWS_FRESH_H = 72    # the view counts of videos up to this old are asked again every hour (the apps rank by them)
 # A channel's history, once: the feed shows four rounds, and a tournament from its first game.
 # 1 API unit per 50 videos; the busiest channels post ~10 a day.
 BACKFILL_DAYS = 75
@@ -187,11 +188,19 @@ def enrich(db: sqlite3.Connection, api_key: str, max_age_days: int = 21) -> int:
         "UNION ALL SELECT id FROM videos WHERE enriched=1 AND duration>0 AND published>=? "
         "AND (region_checked IS NULL OR region_checked<?) LIMIT ?",
         (since, now - RECHECK_WITHIN * 86400, now - RECHECK_DAYS * 86400, BACKLOG))]
+    # The view counts move fast the first days: those videos are asked again once an hour (about
+    # 25 units a time; the channels' listings already take most of the daily quota).
+    db.execute("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)")
+    last = db.execute("SELECT v FROM meta WHERE k='views_refreshed'").fetchone()
+    if last is None or now - int(last[0]) >= 3600:
+        ids += [r[0] for r in db.execute(
+            "SELECT id FROM videos WHERE enriched=1 AND duration>0 AND published>=?", (now - VIEWS_FRESH_H * 3600,))]
+        db.execute("INSERT OR REPLACE INTO meta VALUES ('views_refreshed', ?)", (str(now),))
     ids = list(dict.fromkeys(ids))
     done = 0
     for i in range(0, len(ids), 50):
         batch = ids[i:i + 50]
-        q = urllib.parse.urlencode({"part": "contentDetails,snippet,status", "id": ",".join(batch),
+        q = urllib.parse.urlencode({"part": "contentDetails,snippet,status,statistics", "id": ",".join(batch),
                                     "key": api_key, "maxResults": 50})
         try:
             data = json.loads(_get(f"https://www.googleapis.com/youtube/v3/videos?{q}"))
@@ -201,14 +210,16 @@ def enrich(db: sqlite3.Connection, api_key: str, max_age_days: int = 21) -> int:
         found = set()
         for item in data.get("items", []):
             cd, sn, st = item.get("contentDetails", {}), item.get("snippet", {}), item.get("status", {})
+            views = item.get("statistics", {}).get("viewCount")  # absent when the uploader hides it
             rr = cd.get("regionRestriction")
             db.execute(
                 "UPDATE videos SET duration=?, audio_lang=?, region=?, live=?, embeddable=?, enriched=1, "
-                "region_checked=? WHERE id=?",
+                "region_checked=?, views=COALESCE(?, views) WHERE id=?",
                 (parse_iso_duration(cd.get("duration", "")),
                  sn.get("defaultAudioLanguage") or sn.get("defaultLanguage"),
                  json.dumps(rr) if rr else None, sn.get("liveBroadcastContent"),
-                 int(bool(st.get("embeddable", True))), int(time.time()), item["id"]))
+                 int(bool(st.get("embeddable", True))), int(time.time()),
+                 int(views) if views is not None else None, item["id"]))
             found.add(item["id"])
         for vid in set(batch) - found:  # deleted or private
             db.execute("UPDATE videos SET enriched=1, duration=0, embeddable=0, region_checked=? WHERE id=?",

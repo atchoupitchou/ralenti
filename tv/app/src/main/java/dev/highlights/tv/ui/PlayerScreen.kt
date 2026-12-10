@@ -42,6 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
@@ -311,6 +312,8 @@ fun PlayerScreen(
         // Covers YouTube's end screen (suggestions, sometimes spoilers) with what comes next.
         if (ended && next != null) UpNext(next, onGo = { nextCb() })
 
+        // Paused: no ▶ of ours in the middle, YouTube shows its own (the user, 10 Dec 2026); ours is in the bar.
+
         AnimatedVisibility(!ended && started && (showControls || !playing), enter = fadeIn(), exit = fadeOut(),
             modifier = Modifier.align(Alignment.BottomCenter)) {
             Controls(match, source, playing, scrub ?: pos, dur, seeking = scrub != null,
@@ -352,9 +355,17 @@ private fun Controls(match: Match, source: SourceInfo?, playing: Boolean, pos: D
     Column(
         Modifier
             .fillMaxWidth()
-            .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.85f))))
-            // Above YouTube's own bottom row (logo, "More videos"), which must stay visible.
-            .padding(start = 48.dp, end = 48.dp, top = 60.dp, bottom = 64.dp),
+            // Above YouTube's own bottom row (logo, "More videos"), which must stay visible: the shade
+            // stops at our bar and never covers it.
+            .padding(bottom = 52.dp)
+            // Dark enough to read the help line and the channel on a white picture (UX, 10 Dec 2026).
+            // ... and fades out over its last 20 dp instead of ending on a straight edge.
+            .drawBehind {
+                val fade = (20.dp.toPx() / size.height).coerceIn(0f, 0.3f)
+                drawRect(Brush.verticalGradient(0f to Color.Transparent, 0.4f to Color.Black.copy(alpha = 0.72f),
+                    (1f - fade) to Color.Black.copy(alpha = 0.9f), 1f to Color.Transparent))
+            }
+            .padding(start = 48.dp, end = 48.dp, top = 60.dp, bottom = 12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -381,7 +392,7 @@ private fun Controls(match: Match, source: SourceInfo?, playing: Boolean, pos: D
             Text("${formatDuration(pos.toInt()).ifEmpty { "0:00" }} / ${formatDuration(dur.toInt())}",
                 fontSize = if (seeking) 20.sp else 14.sp, color = if (seeking) Accent else Color.White,
                 fontWeight = if (seeking) FontWeight.Bold else null, modifier = Modifier.weight(1f))
-            Text(stringResource(R.string.player_keys), fontSize = 14.sp, color = Muted)
+            Text(stringResource(if (playing) R.string.player_keys else R.string.player_keys_paused), fontSize = 14.sp, color = Muted)
         }
     }
 }

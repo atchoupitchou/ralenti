@@ -92,7 +92,7 @@
     <string name="what_short">ประตูและจังหวะสำคัญ</string>
     <string name="what_extended">เล่าเรื่องทั้งแมตช์</string>
     <string name="what_condensed">ทั้งแมตช์ ตัดช่วงหยุดเกมออก</string>
-    <string name="sources_h">ในช่วง 4 สัปดาห์ เรียงตามจำนวนแมตช์ที่มี แล้วตามความยาวของคุณ (%1$s) แล้วตามความเร็วในการลง OK เพื่อเปิดช่อง</string>
+    <string name="sources_h">ในช่วง 4 สัปดาห์ เรียงตามจำนวนแมตช์ที่มี แล้วตามความเร็วในการลง OK เพื่อเปิดช่อง</string>
     <string name="no_channel_in">ยังไม่มีช่องภาษา%1$s</string>
     <string name="available_langs">มีในภาษา: %1$s</string>
     <string name="mostly">ส่วนใหญ่%1$s</string>
@@ -147,6 +147,7 @@
     <string name="player_builtin_h">เล่นในแอป (ไม่งั้นเปิด YouTube)</string>
     <string name="player_loading">กำลังโหลด…</string>
     <string name="player_keys">OK หยุดชั่วคราว · ◀ ▶ เลื่อน · ▲ ▼ ความละเอียด · ย้อนกลับ ออก</string>
+    <string name="player_keys_paused">OK เล่น · ◀ ▶ เลื่อน · ▲ ▼ ความละเอียด · ย้อนกลับ ออก</string>
     <string name="player_fallback">ช่องนี้อนุญาตเฉพาะ YouTube กำลังเปิด YouTube…</string>
     <string name="up_next">ถัดไป</string>
     <string name="up_next_in">ใน %1$d วินาที</string>
@@ -223,7 +224,7 @@
     <string name="sport_all">เลือกทั้งหมด</string>
     <string name="sport_none">ยกเลิกทั้งหมด</string>
     <string name="reset_title">เริ่มต้นใหม่</string>
-    <string name="reset_h">ล้างตัวเลือกทั้งหมด (ลีก สโมสร ความยาว ภาษา เครื่องเล่น) แล้วกลับไปที่คำถามตอนเปิดครั้งแรก</string>
+    <string name="reset_h">ล้างตัวเลือกทั้งหมด (ลีก สโมสร ภาษา เครื่องเล่น) แล้วกลับไปที่คำถามตอนเปิดครั้งแรก</string>
     <string name="reset_btn">รีเซ็ตแอป</string>
     <string name="only_here">ในประเทศหรือนานาชาติ</string>
     <string name="only_here_off">นานาชาติ</string>
@@ -232,12 +233,12 @@
         <item quantity="one">ซ่อน %1$d แมตช์: ดูได้เฉพาะประเทศอื่น</item>
         <item quantity="other">ซ่อน %1$d แมตช์: ดูได้เฉพาะประเทศอื่น</item>
     </plurals>
-    <string name="hidden_here_action">ดูแบบนานาชาติ</string>
+    <string name="hidden_here_action">ดูทุกที่</string>
     <string name="mode_t">ในประเทศหรือนานาชาติ</string>
     <string name="mode_local_h">ไฮไลต์ที่ YouTube แสดงในประเทศของคุณ</string>
     <string name="mode_intl_h">ไฮไลต์จากทุกประเทศ ต้องใช้ VPN สำหรับรายการที่ถูกบล็อกในที่ที่คุณอยู่</string>
     <string name="ready_t">พร้อมแล้ว</string>
-    <string name="ready_h">เลือกลีก ความยาว และภาษาตามประเทศของคุณแล้ว เปลี่ยนได้ทั้งหมดในการตั้งค่า</string>
+    <string name="ready_h">เลือกลีกและภาษาตามประเทศของคุณแล้ว เปลี่ยนได้ทั้งหมดในการตั้งค่า</string>
     <string name="go_watch">ดูไฮไลต์</string>
     <string name="go_customize">ปรับแต่งก่อน</string>
     <string name="reset_confirm_t">ลบทั้งหมดไหม</string>
@@ -268,4 +269,25 @@
     <string name="test_on">เปิดเวอร์ชันทดสอบแล้ว: Ralenti จะเสนอเวอร์ชันที่กำลังทดสอบ</string>
     <string name="test_off">ปิดเวอร์ชันทดสอบแล้ว</string>
     <string name="test_badge">ทดสอบ</string>
+    <!-- 0.16: the country and what you see -->
+    <string name="switch_mine">ประเทศของฉัน</string>
+    <string name="switch_all">ทุกที่</string>
+    <string name="switch_mine_h">เฉพาะที่ดูได้ที่นี่</string>
+    <string name="switch_all_h">ทั้งหมด พร้อมแม่กุญแจบนสิ่งที่ถูกบล็อกที่นี่</string>
+    <string name="country_from">ทีวีของคุณดูจาก</string>
+    <string name="country_via">ผ่าน %1$s</string>
+    <string name="country_what">สิ่งที่คุณเห็น</string>
+    <string name="country_more">หากต้องการดูเพิ่ม ให้เปลี่ยนประเทศ</string>
+    <string name="country_pick_vpn">เลือก VPN</string>
+    <string name="not_in_place">ดูไม่ได้%1$s</string>
+    <string name="not_in_code">ดูไม่ได้ · %1$s</string>
+    <string name="not_here">ดูไม่ได้ที่นี่</string>
+    <plurals name="hidden_locked">
+        <item quantity="other">%1$d แมตช์ที่มีแม่กุญแจ</item>
+    </plurals>
+    <plurals name="views">
+        <item quantity="other">ดู %1$s ครั้ง</item>
+    </plurals>
+    <string name="views_millions">ดู %1$s ครั้ง</string>
+    <string name="available_only">เฉพาะ %1$s</string>
 </resources>

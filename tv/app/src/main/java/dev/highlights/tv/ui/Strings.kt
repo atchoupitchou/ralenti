@@ -31,8 +31,41 @@ fun Context.ago(epochSec: Long, nowMs: Long = System.currentTimeMillis()): Strin
 fun Context.whereAvailable(region: Region?): String {
     val allowed = region?.allowed ?: return ""
     if (allowed.isEmpty()) return " · " + getString(R.string.nowhere)
+    // « 🇺🇸 seulement », or « visible dans 🇧🇫 🇧🇮 … +19 »: never a colon before a lone flag (UX).
+    if (allowed.size == 1) return " · " + getString(R.string.available_only, flag(allowed[0]))
     val shown = allowed.take(8).joinToString(" ") { flag(it) } + if (allowed.size > 8) " +${allowed.size - 8}" else ""
     return " · " + getString(R.string.available_in, shown)
+}
+
+/** "en France", "in den USA"… from assets/country_in.json (shared with the web app), in the app's language. */
+private var countryIn: org.json.JSONObject? = null
+
+fun Context.inCountry(cc: String): String? {
+    val all = countryIn ?: runCatching {
+        org.json.JSONObject(assets.open("country_in.json").bufferedReader().use { it.readText() })
+    }.getOrNull()?.also { countryIn = it } ?: return null
+    val loc = Locale.getDefault()
+    return listOf("${loc.language}-${loc.country}", loc.language)
+        .firstNotNullOfOrNull { all.optJSONObject(it)?.optString(cc)?.takeIf { s -> s.isNotEmpty() } }
+}
+
+/** "Indisponible en France"; a country without its form: "Indisponible · 🇦🇪 AE"; unknown: "Indisponible ici". */
+/** « 9 870 vues », « 120 k vues », « 1,2 M de vues »: whole under 10 000, then the short form
+ *  (as on /tv and /web, UX's words); millions take their own string (fr, es, it, pt say « de »). */
+fun Context.viewsLabel(n: Long): String {
+    val loc = java.util.Locale.getDefault()
+    // Italian stays whole up to the million (« 120.000 visualizzazioni », as YouTube writes it).
+    val whole = if (loc.language == "it") 1_000_000 else 10_000
+    val num = if (n >= whole && android.os.Build.VERSION.SDK_INT >= 24)
+        android.icu.text.CompactDecimalFormat.getInstance(loc, android.icu.text.CompactDecimalFormat.CompactStyle.SHORT).format(n)
+    else java.text.NumberFormat.getIntegerInstance(loc).format(n)
+    return if (n >= 1_000_000) getString(R.string.views_millions, num)
+    else resources.getQuantityString(R.plurals.views, n.toInt(), num)
+}
+
+fun Context.notIn(cc: String?): String = when {
+    cc == null -> getString(R.string.not_here)
+    else -> inCountry(cc)?.let { getString(R.string.not_in_place, it) } ?: getString(R.string.not_in_code, "${flag(cc)} $cc")
 }
 
 fun Context.countryName(cc: String): String = when (cc) {
@@ -44,7 +77,7 @@ fun Context.countryName(cc: String): String = when (cc) {
 /**
  * When a game was played, in each country's usual short form, in the device's time zone:
  * fr "DIM 6/12 17h30", de "SO 6.12. 17:30", es/it "DOM 6/12 17:30", pt "DOM 6/12 17h30",
- * vi "CN 6/12 17h30", th "อา. 6/12 17:30", en-US "SUN 12/6 5:30 PM", else "SUN 6/12 17:30".
+ * vi "CN 6/12 17h30", th "อา. 6/12 17:30", ja "12/6 (日) 17:30", en-US "SUN 12/6 5:30 PM", else "SUN 6/12 17:30".
  * Without a known kick-off, the day the first highlights came out, without the time.
  */
 fun Context.matchDate(m: dev.highlights.tv.data.Match): String {
@@ -61,6 +94,7 @@ fun Context.matchDate(m: dev.highlights.tv.data.Match): String {
         "pt" -> Triple(abbr(loc), f("d/M"), f("H'h'mm"))
         "vi" -> Triple(if (dow == Calendar.SUNDAY) "CN" else "T$dow", f("d/M"), f("H'h'mm"))
         "th" -> Triple(listOf("อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส.")[dow - 1], f("d/M"), f("H:mm"))
+        "ja" -> Triple(f("M/d"), "(" + f("E") + ")", f("H:mm"))  // 12/6(日) 17:30
         else -> Triple(abbr(Locale.ENGLISH), if (us) f("M/d") else f("d/M"),
             if (us) f("h:mm a", Locale.US) else f("H:mm"))
     }

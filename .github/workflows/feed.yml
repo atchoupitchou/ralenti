@@ -82,6 +82,10 @@ jobs:
           if [ -f docs/site/vpn.py ]; then
             python3 docs/site/vpn.py --feed site/feed.json --out site || echo "vpn pages: failed"
           fi
+          # IndexNow: the match pages new or changed, the VPN pages once a day; never blocking.
+          if [ -f docs/site/indexnow.py ]; then
+            python3 docs/site/indexnow.py --site site || echo "indexnow: failed"
+          fi
           # The latest released APK, kept next to the install guide as a fallback: once Cloudflare
           # proxies ralenti.app, ralenti.app/ralenti.apk (short URL for the TV) redirects to R2.
           gh release download --repo "${{ github.repository }}" --pattern ralenti.apk --dir site || true

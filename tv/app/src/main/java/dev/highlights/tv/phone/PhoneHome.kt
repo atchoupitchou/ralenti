@@ -97,28 +97,25 @@ fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, o
     val feed = state.feed
     val prefs = state.prefs
     var leagueKey by rememberSaveable { mutableStateOf<String?>(null) }
-    var fmt by rememberSaveable { mutableStateOf<String?>(null) }
     if (leagueKey != null && leagueKey !in prefs.leagues) leagueKey = null
 
     val leagues = remember(feed) { feed?.leagues.orEmpty().associateBy { it.key } }
     val followed = prefs.leagues.mapNotNull { leagues[it] }
-    val days = remember(feed, prefs, state.country, leagueKey, fmt) {
+    val days = remember(feed, prefs, state.country, leagueKey) {
         if (feed == null) return@remember emptyList()
         val stats = Ranking.statsIndex(feed)
         feed.matches
             .filter { if (leagueKey == null) it.league in prefs.leagues else it.league == leagueKey }
             .filter { it.passes(prefs.clubs) }
             .mapNotNull { m ->
-                val vs = if (fmt == null) m.videos else m.videos.filter { it.fmt == fmt }
-                if (vs.isEmpty()) null
-                else m to Ranking.rankedVideos(m.copy(videos = vs), prefs.copy(format = fmt ?: prefs.format), state.country, stats).first()
+                if (m.videos.isEmpty()) null else m to Ranking.rankedVideos(m, prefs, state.country, stats).first()
             }
             // All leagues: by day. One league: by matchday (cup round, NBA week or series).
             .groupBy { if (leagueKey == null) "day-" + dayKey(it.first.date) else groupKey(it.first) }.toList()
             .map { (k, g) -> k to (if (leagueKey == null) g else byTier(g)) }
     }
     // A week of the feed, or a league's latest round, then more on demand.
-    var chunks by rememberSaveable(leagueKey, fmt) { mutableIntStateOf(1) }
+    var chunks by rememberSaveable(leagueKey) { mutableIntStateOf(1) }
     val newest = days.firstOrNull()?.second?.first()?.first?.date
     val shown = when {
         newest == null -> days
@@ -134,16 +131,11 @@ fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, o
                 verticalAlignment = Alignment.CenterVertically) {
                 Logo(28.dp)
                 Spacer(Modifier.weight(1f))
-                // International: where YouTube places us and whether a VPN is on. Local stays light.
-                if (!prefs.onlyHere) state.country?.let { cc ->
-                    Text("${flag(cc)} $cc · " + stringResource(if (state.vpnOn) R.string.vpn_state_on else R.string.vpn_state_off),
-                        color = if (state.vpnOn) Accent else Muted, fontSize = 13.sp)
-                }
-                // Local or international: one tap switches, as on the TV.
+                // Where YouTube places us (VPN included), always; then my country or everywhere, one tap.
+                state.country?.let { cc -> Text("📍 ${flag(cc)} $cc", color = if (state.vpnOn) Accent else Muted, fontSize = 13.sp) }
                 Spacer(Modifier.width(8.dp))
-                PChip(false, if (prefs.onlyHere) stringResource(R.string.only_here_on) else stringResource(R.string.only_here_off),
-                    { onLocal(!prefs.onlyHere) },
-                    leading = if (prefs.onlyHere) state.country?.let { flag(it) } ?: "📍" else "🌍")
+                PChip(false, stringResource(if (prefs.onlyHere) R.string.switch_mine else R.string.switch_all),
+                    { onLocal(!prefs.onlyHere) }, leading = if (prefs.onlyHere) "🟠" else "🟢")
                 Box(Modifier.size(48.dp).clip(CircleShape).clickable(onClick = onSettings), contentAlignment = Alignment.Center) {
                     Icon(Icons.Default.Settings, stringResource(R.string.settings), tint = Color.White, modifier = Modifier.size(22.dp))
                 }
@@ -180,11 +172,6 @@ fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, o
                     // In a league: which clubs to show, first.
                     leagueKey?.let { leagues[it] }?.takeIf { it.teams.isNotEmpty() }?.let { lg ->
                         item(key = "clubs") { PChip(lg.key in prefs.clubs, ctx.clubsSummary(lg, prefs.clubs), { onClubs(lg.key) }) }
-                    }
-                    val tabs = listOf(null to R.string.tab_all, "short" to R.string.tab_short,
-                        "extended" to R.string.tab_extended, "condensed" to R.string.tab_condensed)
-                    items(tabs, key = { it.first ?: "all" }) { (f, label) ->
-                        PChip(fmt == f, stringResource(label), { fmt = f })
                     }
                 } }
             }
