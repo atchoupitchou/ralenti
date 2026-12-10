@@ -42,7 +42,7 @@ IN_FR = {
 
 def load_rights(path, day):
     """The scope's rights file, kept to what may be shown on `day`: (cases by (league, country), countries,
-    the oldest check date shown). Only niveau officiel or presse; not past jusqua; checked within 12 months."""
+    the oldest check date shown). Only niveau officiel or presse; between depuis (if any) and jusqua; checked within 12 months."""
     if path is None:
         found = sorted((ROOT / "perimetre" / "droits").glob("*.json"))
         path = found[-1] if found else None
@@ -57,6 +57,8 @@ def load_rights(path, day):
             continue  # "flux" is a hint from the highlights published, not confirmed
         if c.get("jusqua") and c["jusqua"] < today:
             continue
+        if c.get("depuis") and c["depuis"] > today:
+            continue  # a deal that hasn't started yet: the case for [depuis, jusqua] holding today wins
         if not c.get("verifie") or c["verifie"] < year_ago:
             continue
         cases[(c["ligue"], c["pays"])] = c
@@ -324,6 +326,9 @@ EXTRA_CSS = """
     .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3), .tbl.leagues th:nth-child(4), .tbl.leagues td:nth-child(4) { display: none; }
     .alt { display: block; color: var(--muted); font-size: .85rem; margin-top: .15rem; }
     .tbl.leagues tbody th { white-space: normal; color: #fff; }
+    /* The country list: the most blocked competition goes under the country. */
+    .tbl.countries th:nth-child(3), .tbl.countries td:nth-child(3) { display: none; }
+    .tbl.countries tbody th { white-space: normal; }
   }
   .chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
   .chips li { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: .2rem .7rem; color: #fff; margin: 0; font-size: .92rem; }
@@ -532,13 +537,16 @@ def index_page(st, lang, date):
     for c in sorted(COUNTRIES["codes"], key=lambda c: -st.count(c)[0]):
         n, total = st.count(c)
         worst = min(st.by_league(c), key=lambda r: (r[1] / r[2]) if r[2] else 1)
-        rows.append(f"<tr><th scope=\"row\"><a href=\"{c.lower()}/\">{escape(COUNTRIES['names'][lang][c])}</a></th>"
+        worst_s = f"{league_name(st.leagues[worst[0]], lang)} ({worst[1]}/{worst[2]})"
+        colon = " : " if lang == "fr" else "：" if lang == "ja" else ": "
+        rows.append(f"<tr><th scope=\"row\"><a href=\"{c.lower()}/\">{escape(COUNTRIES['names'][lang][c])}</a>"
+                    f"<span class=\"alt\">{escape(t['i_worst'] + colon + worst_s)}</span></th>"
                     f"<td class=\"num\">{num(n, lang)} / {num(total, lang)} ({pct(n, total, lang)})<span class=\"bar\" style=\"width:{pct(n, total) * 0.8:.0f}px\"></span></td>"
-                    f"<td>{escape(league_name(st.leagues[worst[0]], lang))} ({worst[1]}/{worst[2]})</td></tr>")
+                    f"<td>{escape(worst_s)}</td></tr>")
     body = f"""<p class="crumbs"><a href="{root}vpn/">{t['back']}</a></p>
 <h1>{t['i_title']}</h1>
 <p>{t['i_lead']}</p>
-<div class="tbl"><table><thead><tr><th scope="col">{t['i_country']}</th><th scope="col">{t['i_share']}</th><th scope="col">{t['i_worst']}</th></tr></thead>
+<div class="tbl countries"><table><thead><tr><th scope="col">{t['i_country']}</th><th scope="col">{t['i_share']}</th><th scope="col">{t['i_worst']}</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table></div>
 <p class="small">{t['c_foot'].format(date=date)}</p>"""
     return page(lang, "vpn/pays/", t["i_title"], t["i_lead"], body, up)
