@@ -61,6 +61,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## Fait récemment
 | Date | Quoi |
 |---|---|
+| 10 déc. | Décision : Android TV n'est plus l'interface dont il faut se rapprocher ; Android TV, /tv et /web restent cohérentes de style et de sens, une bonne idée peut venir de n'importe laquelle, ux ou l'orchestrateur vérifie qu'elle arrive dans les autres (transmis aux quatre agents) |
 | 10 déc. | Décision : les mises en ligne sur le canal de test se font sans le oui de l'utilisateur (règle dans CLAUDE.md) ; les versions publiques l'attendent toujours |
 | 10 déc. | IndexNow fonctionne : Bing a vérifié la clé, 1 148 pages envoyées (matchs et VPN), puis seulement les pages qui changent |
 | 10 déc. | Écrans TV de la nouvelle appli en ligne sur /tv-test/ (bce31e3, cache purgé) |
