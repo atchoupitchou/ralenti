@@ -14,7 +14,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## En attente de l'utilisateur
 | Sujet | Ce qu'il faut | Depuis | Détail |
 |---|---|---|---|
-| Fusion des branches perimetre et web dans main, puis publication du site | accord pour qu'android fusionne : table des droits (`perimetre/droits/`) et colonne « Diffuseur en {pays} » des pages /vpn/pays/ en 13 langues (c955921, aa53746 sur web) | 10 déc. | — |
+| Fusion des branches perimetre et web dans main, puis publication du site | accord pour qu'android fusionne : perimetre jusqu'à f3f0a7c (table des droits), puis web (c955921, aa53746 : colonne « Diffuseur en {pays} » des pages /vpn/pays/ en 13 langues, relue par périmètre, traductions non relues par un natif) | 10 déc. | — |
 | Étude juridique (forme de l'entreprise, domiciliation) | la faire maintenant, ou après la réponse de Proton | 10 déc. | — |
 | Store Samsung | forme de l'entreprise, compte Seller Office, sauvegarde du certificat d'auteur, écran VPN dans la version store | 9 déc. | `perimetre/propositions/2026-12-09-store-samsung.md` |
 | CLAUDE.md | la ligne « un seul émulateur à la fois, Android ou Tizen » | 9 déc. | — |
