@@ -50,8 +50,7 @@ T: dict[str, dict[str, str]] = {
         other="Un autre appareil ?",
         open_src="Code ouvert, à lire sur GitHub",
         shot_alt="L’accueil de Ralenti sur la TV : le dernier match en grand, puis une rangée par ligue",
-        leagues="Choisis tes compétitions et leur ordre : une rangée par ligue sur la télé, un filtre par ligue"
-                " sur le téléphone.",
+        leagues="Choisis tes compétitions et leur ordre : sur la télé, une rangée sur l’accueil pour celles qui ont joué cette semaine ; sur le téléphone, un filtre par compétition.",
         leagues_t="Tes ligues",
         length="Ralenti voit d’où tu regardes. « Mon pays » montre ce qui passe chez toi, « Partout » ajoute le reste, avec un cadenas.",
         length_t="Ton pays",
@@ -177,8 +176,7 @@ T: dict[str, dict[str, str]] = {
         other="Another device?",
         open_src="Open source, on GitHub",
         shot_alt="Ralenti’s home screen on a TV: the latest game in large, then one row per league",
-        leagues="Pick your competitions and their order: one row per league on the TV, one filter per league on"
-                " the phone.",
+        leagues="Pick your competitions and their order: on the TV, a row on the home screen for those that played this week; on the phone, one filter per competition.",
         leagues_t="Your leagues",
         length="Ralenti sees where you watch from. “My country” shows what plays where you are, “Everywhere” adds the rest, with a lock.",
         length_t="Your country",
@@ -304,8 +302,7 @@ T: dict[str, dict[str, str]] = {
         open_src="Open Source, auf GitHub",
         shot_alt="Der Startbildschirm von Ralenti auf dem Fernseher: das neueste Spiel groß, darunter eine "
                  "Reihe pro Liga",
-        leagues="Wähle deine Wettbewerbe und ihre Reihenfolge: eine Reihe pro Liga auf dem Fernseher, ein "
-                "Filter pro Liga auf dem Handy.",
+        leagues="Wähle deine Wettbewerbe und ihre Reihenfolge: auf dem Fernseher eine Reihe auf der Startseite für alle, die diese Woche gespielt haben; auf dem Handy ein Filter pro Wettbewerb.",
         leagues_t="Deine Ligen",
         length="Ralenti sieht, von wo du schaust. „Mein Land“ zeigt, was bei dir läuft, „Überall“ zeigt den Rest dazu, mit einem Schloss.",
         length_t="Dein Land",
@@ -435,8 +432,7 @@ T: dict[str, dict[str, str]] = {
         other="¿Otro dispositivo?",
         open_src="Código abierto, en GitHub",
         shot_alt="El inicio de Ralenti en la tele: el último partido en grande y una fila por liga",
-        leagues="Elige tus competiciones y su orden: una fila por liga en la tele, un filtro por liga en el "
-                "móvil.",
+        leagues="Elige tus competiciones y su orden: en la tele, una fila en el inicio para las que han jugado esta semana; en el móvil, un filtro por competición.",
         leagues_t="Tus ligas",
         length="Ralenti ve desde dónde miras. «Mi país» muestra lo que se ve donde estás, «Todo» añade el resto, con un candado.",
         length_t="Tu país",
@@ -562,8 +558,7 @@ T: dict[str, dict[str, str]] = {
         other="Un altro dispositivo?",
         open_src="Open source, su GitHub",
         shot_alt="La home di Ralenti sulla TV: l’ultima partita in grande, poi una riga per lega",
-        leagues="Scegli le tue competizioni e il loro ordine: una riga per lega sulla TV, un filtro per lega "
-                "sullo smartphone.",
+        leagues="Scegli le tue competizioni e il loro ordine: sulla TV, una riga nella home per quelle che hanno giocato questa settimana; sullo smartphone, un filtro per competizione.",
         leagues_t="Le tue leghe",
         length="Ralenti vede da dove guardi. «Il mio paese» mostra ciò che si vede da te, «Ovunque» aggiunge il resto, con un lucchetto.",
         length_t="Il tuo paese",
@@ -690,8 +685,7 @@ T: dict[str, dict[str, str]] = {
         other="Outro dispositivo?",
         open_src="Código aberto, no GitHub",
         shot_alt="O ecrã inicial do Ralenti na TV: o último jogo em destaque e uma fila por liga",
-        leagues="Escolhe as tuas competições e a ordem delas: uma fila por liga na TV, um filtro por liga no "
-                "telemóvel.",
+        leagues="Escolhe as tuas competições e a ordem delas: na TV, uma fila no início para as que jogaram esta semana; no telemóvel, um filtro por competição.",
         leagues_t="As tuas ligas",
         length="O Ralenti vê de onde estás a ver. «O meu país» mostra o que dá onde estás, «Tudo» junta o resto, com um cadeado.",
         length_t="O teu país",
@@ -810,7 +804,7 @@ T: dict[str, dict[str, str]] = {
         other='Outro aparelho?',
         open_src='Código aberto, no GitHub',
         shot_alt='A tela inicial do Ralenti na TV: o último jogo em destaque e uma fileira por liga',
-        leagues='Escolha suas competições e a ordem delas: uma fileira por liga na TV, um filtro por liga no celular.',
+        leagues="Escolha suas competições e a ordem delas: na TV, uma fileira no início para as que jogaram esta semana; no celular, um filtro por competição.",
         leagues_t='Suas ligas',
         length="O Ralenti vê de onde você assiste. “Meu país” mostra o que passa onde você está, “Tudo” acrescenta o resto, com um cadeado.",
         length_t="Seu país",
@@ -922,7 +916,7 @@ T: dict[str, dict[str, str]] = {
         other="ใช้อุปกรณ์อื่นอยู่?",
         open_src="โค้ดเปิดเผย อ่านได้บน GitHub",
         shot_alt="หน้าแรกของ Ralenti บนทีวี: แมตช์ล่าสุดแสดงขนาดใหญ่ ตามด้วยแถวของแต่ละลีก",
-        leagues="เลือกรายการที่ติดตามและเรียงลำดับเองได้ บนทีวีมีหนึ่งแถวต่อหนึ่งลีก บนมือถือมีตัวกรองตามลีก",
+        leagues="เลือกรายการที่ติดตามและเรียงลำดับเองได้ บนทีวี รายการที่แข่งสัปดาห์นี้มีแถวของตัวเองในหน้าแรก บนมือถือมีตัวกรองตามรายการ",
         leagues_t="ลีกของคุณ",
         length="Ralenti รู้ว่าคุณดูจากที่ไหน «ประเทศของฉัน» แสดงสิ่งที่ดูได้ในประเทศคุณ «ทุกที่» เพิ่มส่วนที่เหลือพร้อมรูปกุญแจ",
         length_t="ประเทศของคุณ",
@@ -1048,8 +1042,7 @@ T: dict[str, dict[str, str]] = {
         other="Thiết bị khác?",
         open_src="Mã nguồn mở, xem trên GitHub",
         shot_alt="Màn hình chính của Ralenti trên TV: trận mới nhất hiển thị lớn, sau đó mỗi giải một hàng",
-        leagues="Chọn các giải bạn theo dõi và thứ tự của chúng: trên TV mỗi giải một hàng, trên điện thoại"
-                " mỗi giải một bộ lọc.",
+        leagues="Chọn các giải bạn theo dõi và thứ tự của chúng: trên TV, giải nào đá trong tuần này có một hàng ở trang chủ; trên điện thoại, mỗi giải một bộ lọc.",
         leagues_t="Giải đấu của bạn",
         length="Ralenti biết bạn xem từ đâu. « Nước tôi » hiện những gì xem được chỗ bạn, « Mọi nơi » thêm phần còn lại, kèm ổ khóa.",
         length_t="Quốc gia của bạn",
@@ -1180,8 +1173,7 @@ T: dict[str, dict[str, str]] = {
         other="Een ander apparaat?",
         open_src="Open source, op GitHub",
         shot_alt="Het startscherm van Ralenti op een tv: de laatste wedstrijd groot, daarna een rij per competitie",
-        leagues="Kies je competities en hun volgorde: een rij per competitie op de tv, een filter per competitie"
-                " op de telefoon.",
+        leagues="Kies je competities en hun volgorde: op de tv een rij op het startscherm voor de competities die deze week speelden, op de telefoon een filter per competitie.",
         leagues_t="Jouw competities",
         length="Ralenti ziet waar je vandaan kijkt. „Mijn land” toont wat bij jou speelt, „Overal” voegt de rest toe, met een slotje.",
         length_t="Je land",
@@ -1306,8 +1298,7 @@ T: dict[str, dict[str, str]] = {
         other="Başka bir cihaz mı?",
         open_src="Açık kaynak, GitHub’da",
         shot_alt="Ralenti’nin televizyondaki ana ekranı: en son maç büyük, ardından her turnuva için bir satır",
-        leagues="Turnuvalarını ve sıralarını seç: televizyonda her turnuva için bir satır, telefonda her turnuva için "
-                "bir filtre.",
+        leagues="Turnuvalarını ve sıralarını seç: televizyonda bu hafta oynayan her turnuva ana ekranda bir sıra alır, telefonda her turnuva için bir filtre var.",
         leagues_t="Senin turnuvaların",
         length="Ralenti nereden izlediğini görür. « Ülkem » senin ülkende oynayanları gösterir, « Her yer » geri kalanını da ekler, kilit simgesiyle.",
         length_t="Ülken",
@@ -1435,8 +1426,7 @@ T: dict[str, dict[str, str]] = {
         open_src="Ανοιχτός κώδικας, στο GitHub",
         shot_alt="Η αρχική οθόνη του Ralenti σε τηλεόραση: ο τελευταίος αγώνας σε μεγάλο μέγεθος, μετά μία "
                  "σειρά ανά λίγκα",
-        leagues="Διάλεξε τις διοργανώσεις σου και τη σειρά τους: μία σειρά ανά λίγκα στην τηλεόραση, ένα "
-                "φίλτρο ανά λίγκα στο κινητό.",
+        leagues="Διάλεξε τις διοργανώσεις σου και τη σειρά τους: στην τηλεόραση, μια σειρά στην αρχική για όσες έπαιξαν αυτή την εβδομάδα· στο κινητό, ένα φίλτρο ανά διοργάνωση.",
         leagues_t="Οι λίγκες σου",
         length="Το Ralenti βλέπει από πού παρακολουθείς. «Η χώρα μου» δείχνει ό,τι παίζει εκεί που είσαι, το «Παντού» προσθέτει τα υπόλοιπα, με λουκέτο.",
         length_t="Η χώρα σου",
@@ -1562,7 +1552,7 @@ T: dict[str, dict[str, str]] = {
         other="ほかのデバイス？",
         open_src="オープンソース、GitHubで公開",
         shot_alt="テレビでのRalentiのホーム画面：最新の試合を大きく、その下にリーグごとの列",
-        leagues="大会とその順番を選べます。テレビではリーグごとに1列、スマートフォンではリーグごとにフィルター。",
+        leagues="大会とその順番を選べます。テレビでは今週試合のあった大会がホームに1列ずつ表示され、スマートフォンでは大会ごとにフィルターがあります。",
         leagues_t="好きなリーグ",
         length="Ralentiはどこから見ているかを判別します。「自分の国」はあなたの国で見られる動画を、「すべて」はそれ以外も鍵マーク付きで表示します。",
         length_t="あなたの国",
