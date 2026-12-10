@@ -120,7 +120,9 @@ def build_app(app: str) -> None:
     web_only = json.loads((SRC / "strings.web.json").read_text(encoding="utf-8"))
     # Android's copy once it is on main (tv/app/src/main/assets), else the web's.
     ci = ROOT / "tv" / "app" / "src" / "main" / "assets" / "country_in.json"
-    country_in = json.loads((ci if ci.exists() else SRC / "country_in.json").read_text(encoding="utf-8"))
+    country_in = json.loads((SRC / "country_in.json").read_text(encoding="utf-8"))
+    if ci.exists():  # Android's languages from its copy, a language it lacks yet (Arabic before 0.19) from the web's
+        country_in.update(json.loads(ci.read_text(encoding="utf-8")))
     table = {}
     for lang in LANGS:
         s = strings(lang)
