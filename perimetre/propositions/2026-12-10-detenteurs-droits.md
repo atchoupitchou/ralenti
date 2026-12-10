@@ -2,7 +2,7 @@
 
 - **Proposée le :** 2026-12-10, par l'utilisateur (transmise par l'orchestrateur)
 - **Type :** pays
-- **Statut :** proposée
+- **Statut :** acceptée (table en cours)
 
 ## L'idée
 Le visiteur doit savoir qui détient les droits TV de quel championnat dans son pays, par exemple
@@ -111,4 +111,11 @@ mesurer la tenue des données sur une saison. La ligne dans l'appli vient ensuit
 passé un premier contrôle mensuel, avec l'avis d'ux.
 
 ## Décision
-En attente de l'utilisateur.
+2026-12-10 : l'utilisateur suit la recommandation (« je suis la recommandation », transmis par
+l'orchestrateur). Le plan :
+1. Périmètre fait la table datée `perimetre/droits/2026-27.json` : 8 grandes compétitions × 15 pays,
+   sans logo ni lien d'abonnement.
+2. Web l'affiche dans les pages par pays, dans une colonne « Diffuseur en {pays} », en sautant les
+   cases périmées.
+3. La ligne sur l'écran « Bloqué ici » de l'appli vient après un premier contrôle mensuel et l'avis
+   d'ux.
