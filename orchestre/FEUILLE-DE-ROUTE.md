@@ -19,6 +19,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 | Être recommandé par les assistants : mentions ailleurs | les publier (AlternativeTo, Product Hunt, AFTVnews ; textes par périmètre) quand tu le voudras | 10 déc. | `perimetre/propositions/2026-12-10-visibilite-ia.md` |
 | Étude juridique (forme de l'entreprise, domiciliation) | la faire maintenant, ou après la réponse de Proton | 10 déc. | — |
 | Fire TV sous Vega OS et magasin Amazon (étude de périmètre finie le 10 déc., 5ae672a) : les clés récentes n'installent rien hors magasin, Ralenti n'y est pas installable | choisir parmi : (1) prévenir sur le site (web, sans frais) ; (2) soumettre l'APK actuel au magasin Amazon (compte développeur, lié à la question de l'entreprise) ; (3) coquille Vega vers /tv, testée sur une vraie clé (~35 €) | 10 déc. | `perimetre/etudes/2026-12-10-vega-os-amazon.md` |
+| Arabe dans l'appli et sur le site (pour la Saudi Pro League) : proposition de périmètre | oui ou non pour la 0.19, après la 0.18 : traductions pendant la 0.18, puis mise en page de droite à gauche (web et site : dir=rtl), police Noto Arabic, relecture d'ux et si possible d'un arabophone | 10 déc. | `perimetre/propositions/2026-12-10-arabe.md` |
 | Store Samsung | forme de l'entreprise, compte Seller Office, sauvegarde du certificat d'auteur, écran VPN dans la version store | 9 déc. | `perimetre/propositions/2026-12-09-store-samsung.md` |
 | CLAUDE.md | la ligne « un seul émulateur à la fois, Android ou Tizen » | 9 déc. | — |
 | Accès d'un agent à Search Console : l'ajout du compte de service est refusé (« user not found », défaut connu de Google pour les comptes de service récents) | choisir : s'en tenir au test public de Google, ou passer par une connexion OAuth avec ton propre compte | 10 déc. | — |
@@ -46,7 +47,6 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 | lundi 14 déc. | refaire l'étude de trafic (page France, Web Analytics) et redonner à l'utilisateur le texte du recours Proton à jour | périmètre | `perimetre/etudes/2026-12-09-trafic.md` |
 | lundi 14 déc. | recours Proton : l'utilisateur l'envoie à partners@proton.me (décidé le 10 déc. : attendre que l'audience progresse) ; l'orchestrateur le lui rappelle | utilisateur | `perimetre/propositions/2026-12-09-affiliation-proton.md` |
 | à fixer | prise de contact avec Wiloo (Ligue des champions visible en France) | utilisateur | `perimetre/propositions/2026-12-09-c1-en-france.md` |
-| dès maintenant (le japonais est en ligne depuis la 0.17.0, 10 déc. ; rappelé à périmètre) | arabe (ar, de droite à gauche), pour la Saudi Pro League ; périmètre le transmet alors | android, web | `perimetre/AJOUTS.md`, étape 6 |
 | après Proton | autres affiliations : Surfshark, NordVPN, ExpressVPN | périmètre, puis l'utilisateur | `perimetre/propositions/2026-12-09-affiliation-proton.md` |
 | quand le score est dans le feed | relecture en ligne de la page d'un match (fr + une autre langue) | ux | — |
 | après la page d'un match sur le web | page des versions sur TV (score, journée, autres matchs), à proposer à l'utilisateur | ux | — |
