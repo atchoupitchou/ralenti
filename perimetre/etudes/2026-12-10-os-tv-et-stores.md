@@ -172,3 +172,12 @@ passer outre.
   - passer le projet de l'API YouTube du Gmail personnel de l'utilisateur à un compte dédié
     (aujourd'hui `contact@ralenti.app`, et le compte de la société pour un fork) ;
   - rester dans le quota gratuit de l'API, pour éviter une relecture de l'appli par YouTube.
+
+**Migration de l'API YouTube, reportée au jeudi 17 décembre 2026** (« reprogramme cela dans une
+semaine »). La clé actuelle vit dans le projet Google Cloud d'une autre activité de
+l'utilisateur.
+1. Créer un projet neuf `ralenti` sous `contact@ralenti.app`, activer YouTube Data API v3, puis
+   créer une clé limitée à cette API.
+2. L'utilisateur met la clé lui-même dans le secret GitHub `YT_API_KEY` et dans `backend/.env`.
+3. Périmètre teste la clé et surveille le passage suivant du flux.
+4. Ensuite seulement, supprimer l'ancienne clé dans l'autre projet.
