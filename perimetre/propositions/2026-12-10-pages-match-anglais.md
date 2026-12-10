@@ -3,7 +3,7 @@
 - **Décision de l'utilisateur** (10 décembre 2026, relayée par t1z) : « oui, asap. »
 - **Confié à :** android (t1q), qui possède `docs/site/matches.py`. La barre de site
   (`docs/site/sitebar.py`) est partagée avec web, qui est prévenu.
-- **Statut :** confié.
+- **Statut :** en cours chez android (10 décembre 2026).
 
 ## Pourquoi
 Les ~720 pages `/match/` n'existent qu'en français (`<html lang="fr">`, textes en dur). Or on y
