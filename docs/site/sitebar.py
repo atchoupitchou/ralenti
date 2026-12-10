@@ -86,7 +86,7 @@ def site_bar(lang: str, up: str, pages: dict = None) -> tuple:
     hints = {l: T[l][5:7] for l in pages if l != lang}
     html = f"""<header class="sb" data-lang="{lang}">
   <div class="sb-row">
-    <a class="sb-brand" href="{up}{home(lang)}"><img src="{up}assets/logo.svg" alt="" width="96" height="32"><span>Ralenti</span></a>
+    <a class="sb-brand" href="{up}{home(lang)}"><img src="{up}assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti">{links}</nav>
     <div class="sb-end">
       <details class="sb-lang">
