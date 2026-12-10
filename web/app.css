@@ -896,8 +896,16 @@ html.tv .place-btn:focus, html.tv .scope-switch:focus { outline: none; border-co
 .tvp-ctl.mini { background: none; }
 .tvp-ctl.mini > :not(:first-child), .tvp-ctl.mini .pp, .tvp-ctl.mini .ti, .tvp-ctl.mini .src { display: none; }
 /* « Tes autres compétitions »: a tile per competition, its code on its colour. */
-.tvc.tvl .pic { display: grid; place-items: center; }
-.tvc.tvl .code { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: calc(34 * var(--dp)); color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
+/* As Android TV draws them (UX): a low panel; white when focused. */
+.tvc.tvl { width: calc(230 * var(--dp)); background: var(--panel); border-radius: calc(12 * var(--dp)); padding: calc(12 * var(--dp)) calc(12 * var(--dp)) calc(10 * var(--dp)); }
+.tvc.tvl .t1 { margin: 0 0 calc(4 * var(--dp)); display: flex; align-items: center; gap: calc(8 * var(--dp)); font-family: "Big Shoulders", Impact, sans-serif;
+  font-weight: 800; font-size: calc(19 * var(--dp)); color: #fff; }
+.tvc.tvl .t1 .nm { overflow: hidden; text-overflow: ellipsis; }
+.tvc.tvl .code { flex: none; border-radius: calc(6 * var(--dp)); padding: calc(3 * var(--dp)) calc(7 * var(--dp)); font-size: calc(14 * var(--dp)); color: #fff; }
+.tvc.tvl .t2 { font-size: calc(13 * var(--dp)); margin-top: calc(2 * var(--dp)); }
+html.tv .tvc.tvl:focus { background: #fff; transform: scale(1.04); }
+html.tv .tvc.tvl:focus .t1 .nm { color: #111; }
+html.tv .tvc.tvl:focus .t2 { color: #555; }
 /* The browser home in rows (from 520 px, track A): each row scrolls sideways, arrows on hover. */
 .home-row { margin: 18px 0 8px; }
 .row-h { margin: 0 0 10px; }
@@ -919,8 +927,12 @@ html.tv .place-btn:focus, html.tv .scope-switch:focus { outline: none; border-co
 .hrow:hover .hrow-arrow { opacity: 1; }
 .hrow.at-start .hrow-arrow.prev, .hrow.at-end .hrow-arrow.next { opacity: 0; pointer-events: none; }
 @media (hover: none) { .hrow-arrow { display: none; } }
-.card.comp-tile .thumb { display: grid; place-items: center; aspect-ratio: 16 / 9; width: 100%; }
-.card.comp-tile .code { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: 40px; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
+/* The same low panel in the browser. */
+.card.comp-tile .teams { display: flex; align-items: center; gap: 8px; }
+.card.comp-tile .teams .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card.comp-tile .code { flex: none; border-radius: 6px; padding: 2px 7px; font-size: 15px; color: #fff; }
+.hrow-track.tiles { align-items: flex-start; }
+.card.comp-tile .txt { padding: 12px 14px; }
 .resting { margin: 14px 0; }
 /* The competition chips on one line that scrolls, also on wide screens (UX), with the rows' discs, smaller. */
 @media (min-width: 1000px) { html:not(.tv) .chips-row .chips { flex-wrap: nowrap; -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--pad), #000 calc(100% - var(--pad)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--pad), #000 calc(100% - var(--pad)), transparent); } }

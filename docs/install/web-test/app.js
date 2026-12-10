@@ -802,7 +802,7 @@
       var row = scrollRow(el("div", { class: "hrow-track" + (s.tiles ? " tiles" : "") }, items));
       root.appendChild(el("section", { class: "home-row", "data-shelf": s.key }, head, row));
     });
-    if (data.resting) root.appendChild(el("p", { class: "muted resting" }, t("home_rest")));
+    if (data.resting) root.appendChild(el("p", { class: "muted resting" }, t("home_rest_web")));
   }
   /** « Tes autres compétitions » in the browser: a tile per competition, opening its page. */
   function webLeagueTile(lg, games) {
@@ -813,9 +813,8 @@
         try { sessionStorage.setItem(STORE + ".filter", JSON.stringify(homeFilter)); } catch (e) { /* ignore */ }
         render(); scrollTo(0, 0);
       } },
-      el("div", { class: "thumb", style: "background:" + safeColor(lg.color) }, el("span", { class: "code" }, leagueCode(lg.key, lg.name))),
-      el("div", { class: "txt" }, el("div", { class: "teams" }, lg.name),
-        el("div", { class: "meta" }, kickLabel(last)),
+      el("div", { class: "txt" }, el("div", { class: "teams" }, el("span", { class: "code", style: "background:" + safeColor(lg.color) }, leagueCode(lg.key, lg.name)), el("span", { class: "nm" }, lg.name)),
+        el("div", { class: "meta" }, gameDay(last)),
         el("div", { class: "meta" }, [roundLabel(last), tn("games", games.length)].filter(Boolean).join(" · "))));
   }
 
@@ -1031,6 +1030,8 @@
 
   /** « Tes autres compétitions »: the code on its colour, the name, the last game's date, then the round and games in 7 days;
    *  OK opens the competition, as its rail item does. */
+  /** The day of a game, short and without its time: « MAR 8/12 ». */
+  function gameDay(m) { return kickLabel({ date: m.kickoff || m.date }); }
   function tvLeagueTile(lg, games) {
     games = games.slice().sort(function (a, b) { return b.date - a.date; });
     var last = games[0], round = roundLabel(last);
@@ -1038,9 +1039,8 @@
         tvState.league = lg.key; tvState.hero = null; tvSave(); render();
         var c = app.querySelector(".tvc"); if (c) c.focus();
       } },
-      el("div", { class: "pic", style: "background:" + safeColor(lg.color) }, el("span", { class: "code" }, leagueCode(lg.key, lg.name))),
-      el("div", { class: "t1" }, lg.name),
-      el("div", { class: "t2" }, kickLabel(last)),
+      el("div", { class: "t1" }, el("span", { class: "code", style: "background:" + safeColor(lg.color) }, leagueCode(lg.key, lg.name)), el("span", { class: "nm" }, lg.name)),
+      el("div", { class: "t2" }, gameDay(last)),
       el("div", { class: "t2" }, [round, tn("games", games.length)].filter(Boolean).join(" · ")));
   }
   /** A card as on Android TV: the picture with its length (and the league on Derniers matchs), then the teams and one line. */
