@@ -3,9 +3,13 @@
     python3 docs/site/matches.py --data backend/out/matches --out <Pages artifact folder> [--preview]
 
 For each league folder in --data (one JSON file per match, plus index.json, newest first), it writes
-/match/<league>/<slug>/index.html, the league page /match/<league>/index.html and sitemap-matches.xml,
-and adds that sitemap to robots.txt. A match is published only when it is finished, its score comes
-from football-data.org, it has at least two versions, and no video title gives another score;
+/match/<league>/<slug>/index.html, the league page /match/<league>/index.html, the list of
+competitions /match/index.html and sitemap-matches.xml, and adds that sitemap to robots.txt. A match
+is published only when it is finished, its score comes from football-data.org, it has at least two
+versions (one is enough when it completes a round), and no video title gives another score; a league
+page lists only whole rounds, one after the other (see whole_rounds), under the round being played,
+whole too, from current.json: its games to come say when, those played without a page say
+"résumé bientôt";
 --preview lifts the first two rules to try the layout on data without scores. The pages are written
 at each publication, never committed.
 """
@@ -30,16 +34,24 @@ LEAGUES = {
 }
 
 
+def de(the: str) -> str:
+    """"de" before a league with its article: "du Brasileirão", "de la Liga", "de l’Eredivisie"."""
+    for art, out in (("le ", "du "), ("les ", "des ")):
+        if the.startswith(art):
+            return out + the[len(art):]
+    return "de " + the
+
+
 def league_names(league: str) -> tuple[str, str]:
     """The league's name and the same with its article: ("Eredivisie", "l’Eredivisie")."""
     name, article = LEAGUES.get(league, (league, ""))
     return name, article + name
 FMT = {"short": "Les buts", "extended": "Le résumé", "condensed": "Le match condensé"}
 LANG = {"fr": "français", "en": "anglais", "es": "espagnol", "pt": "portugais", "de": "allemand",
-        "it": "italien", "nl": "néerlandais", "tr": "turc", "ar": "arabe", "th": "thaï", "vi": "vietnamien"}
+        "it": "italien", "nl": "néerlandais", "tr": "turc", "ar": "arabe", "th": "thaï", "vi": "vietnamien", "el": "grec"}
 COUNTRY = {
     "TH": "Thaïlande", "VN": "Vietnam", "KH": "Cambodge", "LA": "Laos", "MM": "Birmanie", "MY": "Malaisie",
-    "FR": "France", "BE": "Belgique", "CH": "Suisse", "LU": "Luxembourg", "MC": "Monaco", "GB": "Royaume-Uni",
+    "FR": "France", "BE": "Belgique", "GR": "Grèce", "CH": "Suisse", "LU": "Luxembourg", "MC": "Monaco", "GB": "Royaume-Uni",
     "IE": "Irlande", "DE": "Allemagne", "AT": "Autriche", "ES": "Espagne", "PT": "Portugal", "IT": "Italie",
     "NL": "Pays-Bas", "TR": "Turquie", "US": "États-Unis", "CA": "Canada", "PR": "Porto Rico", "MX": "Mexique",
     "BR": "Brésil", "AR": "Argentine", "CL": "Chili", "CO": "Colombie", "PE": "Pérou", "UY": "Uruguay",
@@ -54,7 +66,8 @@ MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "ao�
           "novembre", "décembre"]
 SHORT_MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
 DAYS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
-SCORE_IN_TITLE = re.compile(r"(?<![\d/.:])(\d{1,2})\s*(?:-|–|x|X)\s*(\d{1,2})(?![\d/.:])")
+# Not a date: Thai channels write "(6-12-69)" (day-month-Buddhist year), which holds "6-12" and "12-69".
+SCORE_IN_TITLE = re.compile(r"(?<![\d/.:\-–])(\d{1,2})\s*(?:-|–|x|X)\s*(\d{1,2})(?![\d/.:])(?!\s*[-–]\s*\d)")
 
 
 def is_season(a: int, b: int) -> bool:
@@ -132,10 +145,10 @@ def title_conflict(m: dict) -> str | None:
     return None
 
 
-def publishable(m: dict, preview: bool, min_channels: int = 1) -> str | None:
+def publishable(m: dict, preview: bool, min_channels: int = 1, min_versions: int = 2) -> str | None:
     """Why the match is held back, or None."""
-    if len(m["videos"]) < 2:
-        return "moins de 2 versions vérifiées"
+    if len(m["videos"]) < min_versions:
+        return f"moins de {min_versions} versions vérifiées"
     if len({v["channel"] for v in m["videos"]}) < min_channels:
         return f"moins de {min_channels} chaînes"
     if not preview:
@@ -224,6 +237,9 @@ td.no { color: var(--muted); white-space: nowrap; }
 ul.games { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
 ul.games a { display: flex; justify-content: space-between; gap: 1rem; background: var(--panel); border-radius: 12px; padding: .8rem 1rem; color: #fff; text-decoration: none; }
 ul.games a span { color: var(--muted); white-space: nowrap; }
+ul.games .soon { display: flex; justify-content: space-between; gap: 1rem; border: 1px solid var(--panel); border-radius: 12px; padding: .8rem 1rem; color: var(--muted); }
+ul.games .soon b { font-weight: 600; color: #fff; }
+@media (max-width: 40rem) { ul.games .soon { flex-direction: column; gap: .15rem; } }
 @media (max-width: 40rem) { ul.games a { flex-direction: column; gap: .15rem; } ul.games a span { white-space: normal; font-size: .9rem; } }
 .rounds h2 { font-size: 1.5rem; margin: 1.8rem 0 .7rem; }
 .clubs { margin: 1.2rem 0 .4rem; background: var(--panel); border-radius: 12px; padding: .7rem 1rem; }
@@ -256,7 +272,50 @@ document.querySelectorAll("button.player").forEach(function (b) {
 """
 
 
-def page(title: str, description: str, canonical: str, body: str, ld: list[dict]) -> str:
+# YouTube's thumbnails, largest first: (name, width, height). maxres (16:9) exists for most HD
+# videos; the others are 4:3 with black bands.
+THUMBS = [("maxresdefault", 1280, 720), ("sddefault", 640, 480), ("hqdefault", 480, 360)]
+_THUMB_CACHE: dict[str, tuple[str, int, int]] = {}
+
+
+def probe_thumbnails(ids: list[str]) -> None:
+    """Finds, for each video, the largest thumbnail YouTube serves (HEAD, a few at a time)."""
+    import urllib.request
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(vid: str) -> None:
+        for name, w, h in THUMBS[:-1]:
+            url = f"https://i.ytimg.com/vi/{vid}/{name}.jpg"
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=5) as r:
+                    if r.status == 200:
+                        _THUMB_CACHE[vid] = (url, w, h)
+                        return
+            except Exception:
+                pass
+        _THUMB_CACHE[vid] = (f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg", 480, 360)
+
+    with ThreadPoolExecutor(16) as pool:
+        list(pool.map(one, [v for v in set(ids) if v not in _THUMB_CACHE]))
+
+
+def thumbnail(vid: str) -> tuple[str, int, int]:
+    return _THUMB_CACHE.get(vid) or (f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg", 480, 360)
+
+
+# The site's sharing picture (1200×630), when the install site has it; set by build().
+SITE_IMAGE: str | None = None
+
+
+def page(title: str, description: str, canonical: str, body: str, ld: list[dict],
+         image: tuple[str, int, int] | None = None) -> str:
+    """[image]: (url, width, height) for link previews; the site's picture without one."""
+    image = image or ((SITE + SITE_IMAGE, 1200, 630) if SITE_IMAGE else None)
+    og_image = (f'<meta property="og:image" content="{e(image[0])}">\n'
+                f'<meta property="og:image:width" content="{image[1]}">\n'
+                f'<meta property="og:image:height" content="{image[2]}">\n'
+                f'<meta name="twitter:card" content="summary_large_image">\n'
+                f'<meta name="twitter:image" content="{e(image[0])}">\n') if image else ""
     ld_json = "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
                       + "</script>\n" for x in ld)
     return f"""<!DOCTYPE html>
@@ -273,14 +332,16 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:type" content="website">
-{ld_json}<style>{STYLE}</style>
+<meta property="og:site_name" content="Ralenti">
+<meta property="og:locale" content="fr_FR">
+{og_image}{ld_json}<style>{STYLE}</style>
 </head>
 <body>
 <div class="wrap">
 <header><a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="96" height="32">Ralenti</a><a href="/tv/">Ouvrir Ralenti</a></header>
 {body}
 <footer>Ralenti rassemble les vidéos que les ligues et les diffuseurs publient sur YouTube ; il n’en héberge aucune.
-Football data provided by the Football-Data.org API. · <a href="/">ralenti.app</a> · <a href="https://github.com/atchoupitchou/ralenti">code source</a></footer>
+Données foot : <a href="https://www.football-data.org/">Football-Data.org</a>. · <a href="/">ralenti.app</a> · <a href="https://github.com/atchoupitchou/ralenti">code source</a></footer>
 </div>
 <script>{PLAYER_JS}</script>
 </body>
@@ -288,7 +349,7 @@ Football data provided by the Football-Data.org API. · <a href="/">ralenti.app<
 """
 
 
-def match_page(m: dict, league: str, neighbours: list[dict]) -> str:
+def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True) -> str:
     lname, the = league_names(league)
     home, away = m["home"]["name"], m["away"]["name"]
     name = f"{home} – {away}"
@@ -316,7 +377,7 @@ def match_page(m: dict, league: str, neighbours: list[dict]) -> str:
         others = len(here) - 1
         here_html = (f'<section class="here"><h2>À voir depuis la France</h2>{player}'
                      f'<p><b>{e(FMT.get(top["fmt"], "Vidéo"))}</b> · {e(top["channel"])}'
-                     f'{"<span class=tag>officiel</span>" if top.get("official") else ""} · {LANG.get(top["lang"], top["lang"])} · '
+                     f'{" <span class=tag>officiel</span>" if top.get("official") else ""} · {LANG.get(top["lang"], top["lang"])} · '
                      f'{minutes(top["dur"])}</p>'
                      + (f'<p class="muted">{others} autre{"s" if others > 1 else ""} version{"s" if others > 1 else ""} '
                         f'passe{"nt" if others > 1 else ""} aussi en France, dans le tableau ci-dessous.</p>' if others else "")
@@ -331,7 +392,7 @@ def match_page(m: dict, league: str, neighbours: list[dict]) -> str:
         ok = plays_here(v)
         rows.append(
             f'<tr><td><a href="https://www.youtube.com/watch?v={e(v["id"])}">{e(FMT.get(v["fmt"], "Vidéo"))}</a>'
-            f' · {e(v["channel"])}{"<span class=tag>officiel</span>" if v.get("official") else ""}'
+            f' · {e(v["channel"])}{" <span class=tag>officiel</span>" if v.get("official") else ""}'
             f'<span class="t">{e(v["title"])}</span></td>'
             f'<td>{LANG.get(v["lang"], e(v["lang"]))}</td><td class="d">{minutes(v["dur"])}</td>'
             f'<td>{e(where(v))}</td><td class="{"ok" if ok else "no"}">{"Oui" if ok else "Non"}</td></tr>')
@@ -344,7 +405,8 @@ def match_page(m: dict, league: str, neighbours: list[dict]) -> str:
         + f'<span>{kickoff(n["date"])}</span></a></li>'
         for n in neighbours)
 
-    body = f"""<nav class="crumbs"><a href="/">Ralenti</a> › <a href="/match/{league}/">{e(lname)}</a> › {e(name)}</nav>
+    crumb = f'<a href="/match/{league}/">{e(lname)}</a>' if listed else e(lname)
+    body = f"""<nav class="crumbs"><a href="/">Ralenti</a> › <a href="/match/">Matchs</a> › {crumb} › {e(name)}</nav>
 <h1>Résumé {e(name)}</h1>
 {f'<p class="score">{s["home"]} – {s["away"]}</p>' if s else ''}
 <p class="sub">{e(lname)} · {day}{kickoff(m["date"])}</p>
@@ -354,9 +416,9 @@ def match_page(m: dict, league: str, neighbours: list[dict]) -> str:
 <table><thead><tr><th>Version</th><th>Langue</th><th>Durée</th><th>Où elle passe</th><th>En France</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table>
 {f'<p class="muted" style="margin-top:.8rem;font-size:.85rem">Pays vérifiés le {long_date(checked_on)}. Une chaîne peut changer ses restrictions ou retirer une vidéo.</p>' if checked_on else ''}
-<div class="cta"><span>Tous les résumés de {e(the)} sur ta télé, sans chercher chaîne par chaîne.</span><a class="btn" href="/">Découvrir Ralenti</a></div>
+<div class="cta"><span>Tous les résumés {e(de(the))} sur ta télé, sans chercher chaîne par chaîne.</span><a class="btn" href="/">Découvrir Ralenti</a></div>
 {f'<h2>{e(others_heading(m, league))}</h2><ul class="games">{near}</ul>' if near else ''}
-<p style="margin-top:1.2rem"><a href="/match/{league}/">Tous les résumés de {e(the)}</a></p>"""
+<p style="margin-top:1.2rem"><a href="/match/{league}/">Tous les résumés {e(de(the))}</a></p>"""
 
     event = {"@context": "https://schema.org", "@type": "SportsEvent", "name": name, "sport": "Football",
              "startDate": m["date"], "url": url, "eventStatus": "https://schema.org/EventScheduled",
@@ -365,8 +427,9 @@ def match_page(m: dict, league: str, neighbours: list[dict]) -> str:
     ld = [event,
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Ralenti", "item": SITE + "/"},
-              {"@type": "ListItem", "position": 2, "name": lname, "item": f"{SITE}/match/{league}/"},
-              {"@type": "ListItem", "position": 3, "name": name, "item": url}]}]
+              {"@type": "ListItem", "position": 2, "name": "Matchs", "item": SITE + "/match/"}]
+          + ([{"@type": "ListItem", "position": 3, "name": lname, "item": f"{SITE}/match/{league}/"}] if listed else [])
+          + [{"@type": "ListItem", "position": 4 if listed else 3, "name": name, "item": url}]}]
     if top:
         ld.append({"@context": "https://schema.org", "@type": "VideoObject", "name": top["title"],
                    "description": f"{FMT.get(top['fmt'], 'Vidéo')} de {name} ({lname}), publié par {top['channel']}.",
@@ -374,7 +437,11 @@ def match_page(m: dict, league: str, neighbours: list[dict]) -> str:
                    "uploadDate": datetime.fromtimestamp(top["published"], timezone.utc).isoformat(),
                    "duration": iso_duration(top["dur"]),
                    "embedUrl": f"https://www.youtube.com/embed/{top['id']}"})
-    return page(title, desc, url, body, ld)
+    # The preview shows the version to watch from France (else the first one): YouTube's largest
+    # thumbnail (see probe_thumbnails).
+    pic = top or (vids[0] if vids else None)
+    image = thumbnail(pic["id"]) if pic else None
+    return page(title, desc, url, body, ld, image)
 
 
 STAGES = {"PLAYOFFS": "Barrages", "LAST_16": "Huitièmes de finale", "QUARTER_FINALS": "Quarts de finale",
@@ -393,7 +460,7 @@ def others_heading(m: dict, league: str) -> str:
     md = r.get("md") or m.get("matchday")
     nth = f"{md}{'re' if md == 1 else 'e'}" if md else ""
     if r.get("stage") in STAGES_OF:
-        return f"Les autres matchs {STAGES_OF[r['stage']]} de {the}"
+        return f"Les autres matchs {STAGES_OF[r['stage']]} {de(the)}"
     if md:
         return f"Les autres matchs de la {nth} journée {of}"
     return f"Les autres matchs {of}, {round_label(m)[0].lower() + round_label(m)[1:]}"
@@ -415,102 +482,671 @@ def round_label(m: dict) -> str:
     return f"Semaine du {'1er' if tuesday.day == 1 else tuesday.day} {MONTHS[tuesday.month - 1]}"
 
 
-CLUBS_JS = """(function () {
-  var box = document.querySelector(".clubs"), list = document.querySelector(".rounds");
-  if (!box || !list) return;
-  var key = "ralenti.clubs." + box.dataset.league, all = [].slice.call(box.querySelectorAll("input"));
-  var saved = null;
-  try { saved = JSON.parse(localStorage.getItem(key)); } catch (e) {}
-  if (Array.isArray(saved)) all.forEach(function (c) { c.checked = saved.indexOf(c.value) >= 0; });
-  function apply(store) {
-    var on = all.filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
-    var every = on.length === all.length;
-    [].forEach.call(list.querySelectorAll("li"), function (li) {
-      var t = li.dataset.t.split(" ");
-      li.hidden = !every && on.indexOf(t[0]) < 0 && on.indexOf(t[1]) < 0;
+def with_schedule(games: list[dict], schedule: list[dict]) -> list[dict]:
+    """The games with a page, and the other games of the rounds they mostly fill (from
+    schedule.json), so that a played round is listed whole: those without a page say "résumé
+    bientôt", or "reporté". Rounds with less than half their games on a page are left as they are."""
+    if not schedule:
+        return games
+    def md(g):
+        r = g.get("round") or {}
+        return r.get("md") or g.get("matchday")
+    pairs = {(md(g), frozenset((g["home"]["key"], g["away"]["key"]))) for g in games}
+    have: dict[int, int] = {}
+    for g in games:
+        have[md(g)] = have.get(md(g), 0) + 1
+    size: dict[int, int] = {}
+    for g in schedule:
+        size[md(g)] = size.get(md(g), 0) + 1
+    extra = [dict(g, videos=[]) for g in schedule
+             if (md(g), frozenset((g["home"]["key"], g["away"]["key"]))) not in pairs
+             and have.get(md(g), 0) * 2 >= size[md(g)]]
+    return sorted(games + extra, key=lambda g: g["date"], reverse=True)
+
+
+def moved(g: dict, gs: list[dict]) -> bool:
+    """A game put off far from the rest of its round (more than four days after its usual day)."""
+    ds = sorted(when(o["date"]) for o in gs)
+    return when(g["date"]) - ds[len(ds) // 2] > timedelta(days=4)
+
+
+def whole_rounds(games: list[dict]) -> dict[str, list[dict]]:
+    """The rounds a league page lists, newest first: every game of each, and no round skipped.
+
+    A round counts as whole when it has as many games as half the clubs seen in the league
+    (Ligue 1: 18 clubs, 9 games). The newest rounds still being played are left out until they
+    are whole; going back, the list stops at the first round with a game missing. Games outside
+    a numbered round (knockout stages, weeks) are listed as before, after nothing is cut."""
+    numbered: dict[int, list[dict]] = {}
+    other: dict[str, list[dict]] = {}
+    for g in games:  # newest first
+        r = g.get("round") or {}
+        md = (r.get("md") or g.get("matchday")) if r.get("stage") in (None, "REGULAR_SEASON", "LEAGUE_STAGE") else None
+        if md:
+            numbered.setdefault(int(md), []).append(g)
+        else:
+            other.setdefault(round_label(g), []).append(g)
+    clubs = {t["key"] for gs in numbered.values() for g in gs for t in (g["home"], g["away"])}
+    size = len(clubs) // 2
+    out: dict[str, list[dict]] = dict(other)
+    started = False
+    for md in sorted(numbered, reverse=True):
+        gs = numbered[md]
+        if len(gs) >= size:
+            started = True
+            out[round_label(gs[0])] = sorted(gs, key=lambda g: g["date"])
+        elif started:
+            break
+    return out
+
+
+def current_label(current: list[dict]) -> str:
+    """"Journée 14 · à venir" before its first game, "Journée 14 · en cours" after."""
+    started = any(c["status"] not in ("SCHEDULED", "TIMED") for c in current)
+    return f'{round_label(current[0])} · {"en cours" if started else "à venir"}'
+
+
+SOON = {"FINISHED": "bientôt", "IN_PLAY": "en cours", "PAUSED": "en cours", "POSTPONED": "reporté",
+        "SUSPENDED": "interrompu", "CANCELLED": "annulé"}
+
+
+LEAGUE_CSS = """
+.syn { color: var(--muted); font-size: .95rem; margin: .4rem 0 0; } .syn b { color: #fff; font-weight: 600; }
+.strip { display: flex; gap: .4rem; flex-wrap: wrap; margin: 1rem 0 1.2rem; }
+.strip a { font-weight: 600; font-size: .85rem; padding: .3rem .7rem; border-radius: 99px; background: var(--panel); color: #c9d3cd; text-decoration: none; }
+.strip a.on { background: #fff; color: var(--bg); } .strip a.up { border: 1px solid var(--accent); color: var(--accent); background: none; }
+.nx { border: 1.5px solid var(--accent); border-radius: 14px; padding: .9rem 1rem .8rem; margin-bottom: 1.3rem; background: linear-gradient(#B6F00010, #B6F00000); }
+.rh { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+.rh h2 { font-size: 1.6rem; margin: 0; } .rh span { color: var(--muted); font-size: .85rem; }
+.nx .rh span { color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.eta { margin: .5rem 0 .7rem; font-size: .92rem; color: #d8e2dc; line-height: 1.45; } .eta b { color: var(--accent); font-weight: 600; }
+.days { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; }
+.d h3 { margin: 0 0 .25rem; font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+.d p { margin: 0; padding: .2rem 0; font-size: .92rem; display: flex; gap: .5rem; } .d p i { font-style: normal; color: var(--muted); width: 2.6rem; flex: none; }
+.rd { margin-top: .4rem; } .rd > .rh { padding: .6rem 0 .4rem; border-bottom: 1px solid var(--line); }
+.hl { font-size: .85rem; margin: .5rem 0 .4rem; color: var(--muted); } .hl a { color: #fff; font-weight: 600; text-decoration: none; }
+.g { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
+.r { display: grid; grid-template-columns: 3rem 1fr 3rem 1fr 4.6rem; align-items: center; gap: .5rem; padding: .4rem .25rem; border-bottom: 1px solid var(--panel); font-size: .92rem; color: #b9c4be; text-decoration: none; }
+a.r:hover { background: var(--panel); }
+.r .t { color: var(--muted); font-size: .75rem; line-height: 1.2; } .r .h { text-align: right; }
+.r .s { font: 800 1.05rem/1.3 "Big Shoulders", Impact, sans-serif; text-align: center; background: var(--panel); border-radius: 6px; color: #fff; }
+.r .v { color: var(--muted); font-size: .75rem; text-align: right; } .r .w { font-weight: 600; color: #fff; }
+details.old { border-bottom: 1px solid var(--line); }
+details.old summary { display: flex; align-items: center; gap: .8rem; padding: .65rem .25rem; font-size: .9rem; cursor: pointer; list-style: none; }
+details.old summary::-webkit-details-marker { display: none; }
+details.old summary b { font: 800 1.15rem/1 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; width: 7.5rem; flex: none; }
+details.old summary span { color: var(--muted); } details.old summary em { font-style: normal; margin-left: auto; color: var(--accent); transition: transform .15s; }
+details.old[open] summary em { transform: rotate(90deg); } details.old .g { margin: 0 0 .8rem; }
+.olds { margin-top: 1rem; }
+.nx .late { margin: .6rem 0 0; color: #9aa59f; font-size: .9rem; }
+.teams { display: flex; gap: .35rem; flex-wrap: wrap; margin: -.4rem 0 1.2rem; }
+.teams button { font: 600 .78rem/1 Barlow, system-ui, sans-serif; padding: .35rem .65rem; border-radius: 99px; border: 0; background: var(--panel); color: #c9d3cd; cursor: pointer; white-space: nowrap; }
+.teams button.on { background: #fff; color: var(--bg); }
+[hidden] { display: none !important; }
+@media (max-width: 40rem) { .teams { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); } .teams::-webkit-scrollbar { display: none; }
+  .days, .g { grid-template-columns: 1fr; }
+  .r { grid-template-columns: 2.4rem 1fr 2.6rem 1fr 2.2rem; gap: .35rem; font-size: .88rem; } details.old summary b { width: auto; } details.old summary .x { display: none; } }
+"""
+
+WEEKDAYS_SHORT = ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."]
+
+
+def hm(d: datetime) -> str:
+    return f"{d.hour:02d}:{d.minute:02d}"
+
+
+def date_span(games: list[dict]) -> str:
+    """"4 – 6 déc.", "30 oct. – 2 nov.", "9 déc."; games put off far away left out (see moved)."""
+    ds = sorted(when(g["date"]) for g in games if not moved(g, games)) or sorted(when(g["date"]) for g in games)
+    a, b = ds[0], ds[-1]
+    if a.date() == b.date():
+        return f"{a.day} {SHORT_MONTHS[a.month - 1]}"
+    if a.month == b.month:
+        return f"{a.day} – {b.day} {SHORT_MONTHS[b.month - 1]}"
+    return f"{a.day} {SHORT_MONTHS[a.month - 1]} – {b.day} {SHORT_MONTHS[b.month - 1]}"
+
+
+def goals(g: dict) -> int:
+    sc = g.get("score") or {}
+    return (sc.get("home") or 0) + (sc.get("away") or 0)
+
+
+def must_see(games: list[dict]) -> dict | None:
+    """The game with the most goals; on a tie, the most versions."""
+    scored = [g for g in games if g.get("score") and g.get("videos")]
+    return max(scored, key=lambda g: (goals(g), len(g["videos"]))) if scored else None
+
+
+def game_name(g: dict, score: bool = True) -> str:
+    sc = g.get("score")
+    return f'{g["home"]["name"]} – {g["away"]["name"]}' + (f' {sc["home"]}-{sc["away"]}' if score and sc else "")
+
+
+def short_label(label: str) -> str:
+    """"Phase de ligue · Journée 6" -> "J6"; other labels as they are."""
+    m = re.search(r"Journée (\d+)$", label)
+    return f"J{m.group(1)}" if m else label
+
+
+def anchor(label: str) -> str:
+    m = re.search(r"Journée (\d+)$", label)
+    return f"j{m.group(1)}" if m else slug_of(label)
+
+
+def slug_of(text: str) -> str:
+    import unicodedata
+    t = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+def row(league: str, g: dict) -> str:
+    """One thin line: day and time, home, score, away, versions; the winner in bold; a link to the page."""
+    d = when(g["date"])
+    sc = g.get("score") or {}
+    h, a = sc.get("home"), sc.get("away")
+    hw = " w" if h is not None and a is not None and h > a else ""
+    aw = " w" if h is not None and a is not None and a > h else ""
+    t = (f'{d.day} {SHORT_MONTHS[d.month - 1]}' if g.get("moved") else
+         "" if g.get("status") == "POSTPONED" and not g.get("videos") else hm(d))
+    wd = f"{WEEKDAYS_SHORT[d.weekday()]}<br>{t}" if t else ""
+    inner = (f'<span class="t">{wd}</span>'
+             f'<span class="h{hw}">{e(g["home"]["name"])}</span>'
+             f'<span class="s">{h}-{a}</span>' if h is not None else
+             f'<span class="t">{wd}</span>'
+             f'<span class="h">{e(g["home"]["name"])}</span><span class="s">–</span>')
+    inner += f'<span class="{aw.strip()}">{e(g["away"]["name"])}</span>'
+    if g.get("videos"):
+        inner += f'<span class="v">{len(g["videos"])} v.</span>'
+        return f'<a class="r" data-t="{tkeys(g)}" href="/match/{league}/{g["slug"]}/">{inner}</a>'
+    state = SOON.get(g.get("status"), "à venir")
+    if g.get("moved") and g.get("status") not in ("FINISHED", "IN_PLAY", "PAUSED"):
+        state = f"reporté au {d.day} {SHORT_MONTHS[d.month - 1]}"
+    return f'<div class="r" data-t="{tkeys(g)}">{inner}<span class="v">{state}</span></div>'
+
+
+def tkeys(g: dict) -> str:
+    return e(f'{g["home"]["key"]} {g["away"]["key"]}')
+
+
+def round_stats(gs: list[dict], versions: bool = True) -> str:
+    n = len(gs)
+    parts = [date_span(gs), f"{n} match{'s' if n > 1 else ''}", f"{sum(goals(g) for g in gs)} buts"]
+    if versions:
+        parts.append(f"{sum(len(g.get('videos', [])) for g in gs)} versions")
+    return " · ".join(parts)
+
+
+def median(xs: list[float]) -> float | None:
+    xs = sorted(xs)
+    return xs[len(xs) // 2] if xs else None
+
+
+def about(sec: float) -> str:
+    """2 h 30 environ, rounded to a quarter of an hour."""
+    q = max(1, round(sec / 900))
+    h, m = divmod(q * 15, 60)
+    return f"{h} h {m:02d} environ" if h and m else f"{h} h environ" if h else f"{m} min environ"
+
+
+def clock(d: datetime) -> str:
+    if d.hour == 0 and d.minute < 30 or d.hour == 23 and d.minute >= 30:
+        return "vers minuit"
+    hh = d.hour + (1 if d.minute >= 30 else 0)
+    return f"vers {hh} h"
+
+
+def rounds_of(games: list[dict]) -> dict[str, list[dict]]:
+    out: dict[str, list[dict]] = {}
+    for g in games:
+        out.setdefault(round_label(g), []).append(g)
+    return out
+
+
+def french(games: list[dict], upcoming: list[dict]) -> dict | None:
+    """The French highlights that play in France, from what their main channel did before (median
+    over this league's past games): {"when": "dimanche 13 vers minuit" or "2 h 15 environ",
+    "short": the same for the /match/ table, "at_once", "who", "part": under 80 % of the games
+    covered, "k": games a round then, "covered": ids of the games it covered}. None without any."""
+    by_src: dict[str, list[tuple[dict, dict]]] = {}
+    for g in games:
+        for v in g["videos"]:
+            if v["lang"] == "fr" and plays_here(v) and v.get("published"):
+                by_src.setdefault(v["src"], []).append((g, v))
+    if not by_src or not upcoming:
+        return None
+    src, pairs = max(by_src.items(), key=lambda kv: len(kv[1]))
+    channel = pairs[0][1]["channel"]
+    official = pairs[0][1].get("official")
+    rounds: dict[str, list[tuple[dict, dict]]] = {}
+    for g, v in pairs:
+        rounds.setdefault(round_label(g), []).append((g, v))
+    # Whether the channel posts a whole round at once (its videos of a round all out within 3 h).
+    batch = [r for r in rounds.values() if len(r) >= 3]
+    at_once = bool(batch) and sum(1 for r in batch if max(v["published"] for _, v in r)
+                                  - min(v["published"] for _, v in r) < 3 * 3600) > len(batch) / 2
+    who = f"chaîne officielle {channel}" if official else channel
+    # Only promise for the games the channel really covers: under 80 %, say how many a round.
+    per_round = sorted(sum(1 for g in gs if any(v["src"] == src for v in g["videos"]))
+                       for gs in rounds_of(games).values())
+    covered = {id(g) for g, _ in pairs}
+    part = len(covered) < 0.8 * len([g for g in games if g["videos"]])
+    k = max(1, median(per_round) or 1)
+    if at_once and not part:
+        # Hours after the round's last kick-off, then the same for the round to come.
+        lag = median([min(v["published"] for _, v in r) - max(when(g["date"]).timestamp() for g, _ in r) for r in batch])
+        last = max(when(g["date"]) for g in upcoming)
+        out = datetime.fromtimestamp(last.timestamp() + lag, PARIS)
+        day = out - timedelta(hours=1) if out.hour == 0 else out
+        at, short = f"{DAYS[day.weekday()]} {day.day} {clock(out)}", f"{DAYS[day.weekday()][:3]}. {clock(out)}"
+    else:
+        lag = median([v["published"] - when(g["date"]).timestamp() for g, v in pairs])
+        at = about(lag)
+        short = at.replace(" environ", "") + " après le match"
+    if part:
+        short += f", pour {k} match{'s' if k > 1 else ''} par journée"
+    return {"when": at, "short": short, "at_once": at_once and not part, "who": who, "part": part, "k": k,
+            "covered": covered}
+
+
+def eta(league: str, games: list[dict], upcoming: list[dict]) -> str:
+    """When the highlights of the round to come should be out (see french), and the first
+    version of the others, wherever it plays."""
+    if not upcoming:
+        return ""
+    lines = []
+    fr = french(games, upcoming)
+    by_src, part, covered = bool(fr), bool(fr and fr["part"]), fr["covered"] if fr else set()
+    if fr:
+        who = fr["who"] + (f", pour {fr['k']} match{'s' if fr['k'] > 1 else ''} environ par journée" if part else "")
+        if fr["at_once"]:
+            lines.append(f"Résumés en français, visibles en France : <b>{fr['when']}</b>, "
+                         f"toute la journée d’un coup ({e(who)}).")
+        else:
+            lines.append(f"Résumés en français, visibles en France : <b>{fr['when']}</b> après le coup d’envoi ({e(who)}).")
+    # The first version of each game, wherever it plays.
+    others = [g for g in games if g["videos"] and not (by_src and part and id(g) in covered)]
+    firsts = [(g, min(g["videos"], key=lambda v: v.get("published") or 1 << 40)) for g in others]
+    firsts = [(g, v) for g, v in firsts if v.get("published")]
+    if firsts:
+        lag = median([v["published"] - when(g["date"]).timestamp() for g, v in firsts])
+        langs = {}
+        for _, v in firsts:
+            langs[v["lang"]] = langs.get(v["lang"], 0) + 1
+        lang = max(langs, key=langs.get)
+        here = sum(plays_here(v) for _, v in firsts) > len(firsts) / 2
+        fmt = "Les buts" if sum(v.get("fmt") == "short" for _, v in firsts) >= len(firsts) / 2 else "Les résumés"
+        what = "Les premières vidéos" if not by_src else f"Les autres : {fmt.lower()}" if part else fmt
+        lines.append(f"{what}, en {LANG.get(lang, lang)}{'' if here else ' et hors de France'} : "
+                     f"<b>{about(lag)}</b> après le coup d’envoi.")
+    return '<div class="eta">' + "<br>".join(lines) + "</div>" if lines else ""
+
+
+def current_box(league: str, current: list[dict], games: list[dict]) -> str:
+    """The round to come, or being played: games to come by day, those played as thin lines."""
+    if not current:
+        return ""
+    pages = {g["slug"]: g for g in games}
+    late = [c for c in current if c["status"] in ("SCHEDULED", "TIMED", "POSTPONED") and moved(c, current)]
+    played = [pages.get(c["slug"], c) for c in current if c["status"] not in ("SCHEDULED", "TIMED") and c not in late]
+    to_come = [c for c in current if c["status"] in ("SCHEDULED", "TIMED") and c not in late]
+    label = round_label(current[0])
+    started = bool(played)
+    head = (f'<div class="rh"><h2>{e(label)}</h2><span>{"en cours" if started else "à venir"} · '
+            f'{date_span(current)}</span></div>')
+    days: dict[str, list[dict]] = {}
+    for c in to_come:
+        d = when(c["date"])
+        days.setdefault(f"{DAYS[d.weekday()]} {d.day}", []).append(c)
+    cols = "".join(f'<div class="d"><h3>{e(day)}</h3>'
+                   + "".join(f'<p data-t="{tkeys(c)}"><i>{hm(when(c["date"]))}</i>{e(c["home"]["name"])} – {e(c["away"]["name"])}</p>' for c in cs)
+                   + "</div>" for day, cs in days.items())
+    body = head + eta(league, games, to_come)
+    if played:
+        body += '<div class="g">' + "".join(row(league, g) for g in sorted(played, key=lambda g: g["date"])) + "</div>"
+    if cols:
+        body += f'<div class="days">{cols}</div>'
+    for c in late:
+        d = when(c["date"])
+        body += (f'<p class="late" data-t="{tkeys(c)}">{e(c["home"]["name"])} – {e(c["away"]["name"])} : '
+                 f'reporté au {d.day} {SHORT_MONTHS[d.month - 1]}</p>')
+    return f'<section class="nx" id="{anchor(label)}">{body}</section>'
+
+
+def league_page(league: str, games: list[dict], current: list[dict] | None = None,
+                schedule: list[dict] | None = None) -> str:
+    lname, the = league_names(league)
+    url = f"{SITE}/match/{league}/"
+    current = current or []
+    rounds = whole_rounds(with_schedule(games, schedule or []))
+    for gs in rounds.values():
+        for g in gs:
+            if moved(g, gs):
+                g["moved"] = True
+    now_label = round_label(current[0]) if current else None
+    rounds.pop(now_label, None)  # shown whole, with what is still to come, in the box on top
+    shown = [g for gs in rounds.values() for g in gs if g["videos"]]
+    n, nv = len(shown), sum(len(g["videos"]) for g in shown)
+    here = sum(1 for g in shown if any(plays_here(v) for v in g["videos"]))
+    first = min((when(g["date"]) for g in games), default=None)
+    season = ""
+    if first:
+        y = first.year if first.month >= 7 else first.year - 1
+        season = f"Saison {y}-{str(y + 1)[2:]} · " if league != "brasileirao" else f"Saison {first.year} · "
+    syn = (f'<p class="syn">{season}<b>{n} matchs</b> en {len(rounds)} journée{"s" if len(rounds) > 1 else ""} · '
+           f'<b>{nv} versions</b> · '
+           + ("chaque match visible en France" if n and here == n else f"{here} visibles en France") + "</p>")
+    labels = list(rounds)
+    latest = labels[0] if labels else None
+    strip = "".join(f'<a href="#{anchor(l)}"{" class=on" if l == latest else ""}>{e(short_label(l))}</a>'
+                    for l in reversed(labels))
+    if current:
+        started = any(c["status"] not in ("SCHEDULED", "TIMED") for c in current)
+        strip += (f'<a class="up" href="#{anchor(now_label)}">{e(short_label(now_label))} · '
+                  f'{"en cours" if started else "à venir"}</a>')
+    parts = [current_box(league, current, games)]
+    for k, (label, gs) in enumerate(rounds.items()):
+        best_g = must_see(gs)
+        hl = (f'<a href="/match/{league}/{best_g["slug"]}/">{e(game_name(best_g))}</a>' if best_g else "")
+        grid = '<div class="g">' + "".join(row(league, g) for g in gs) + "</div>"
+        if k == 0:
+            parts.append(f'<section class="rd" id="{anchor(label)}"><div class="rh"><h2>{e(label)}</h2>'
+                         f'<span>{round_stats(gs)}</span></div>'
+                         + (f'<p class="hl">À ne pas rater : {hl}</p>' if hl else "") + grid + "</section>")
+            parts.append('<div class="olds">')
+        else:
+            parts.append(f'<details class="old" id="{anchor(label)}"><summary><b>{e(label.replace("Phase de ligue · ", ""))}</b>'
+                         f'<span>{round_stats(gs, versions=False)}</span>'
+                         + (f'<span class="x">À ne pas rater : {e(game_name(best_g))}</span>' if best_g else "")
+                         + f'<em aria-hidden="true">›</em></summary>{grid}</details>')
+    if len(rounds) >= 1:
+        parts.append("</div>")
+    body = f"""<style>{LEAGUE_CSS}</style>
+<nav class="crumbs"><a href="/">Ralenti</a> › <a href="/match/">Matchs</a> › {e(lname)}</nav>
+<h1>Résumés {e(de(the))}</h1>
+{syn}
+<nav class="strip" aria-label="Journées">{strip}</nav>
+{team_bar(league, games, current)}
+{"".join(parts)}
+<div class="cta"><span>Tous ces résumés sur ta télé, dans l’ordre de tes ligues.</span><a class="btn" href="/">Découvrir Ralenti</a></div>
+<script>{OPEN_JS}{TEAMS_JS}</script>"""
+    ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Ralenti", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Matchs", "item": SITE + "/match/"},
+        {"@type": "ListItem", "position": 3, "name": lname, "item": url}]}]
+    return page(f"Résumés {de(the)} : toutes les vidéos de chaque match · Ralenti",
+                f"Les résumés de chaque match {de(the)}, journée par journée, avec toutes leurs versions et celles "
+                f"qui passent en France.", url, body, ld)
+
+
+def team_bar(league: str, games: list[dict], current: list[dict]) -> str:
+    """One line of team chips under the rounds: All first, then each club; shown by TEAMS_JS."""
+    clubs = sorted({(t["key"], t["name"]) for g in list(games) + list(current) for t in (g["home"], g["away"])
+                    if t.get("key")}, key=lambda c: c[1])
+    if len(clubs) < 3:
+        return ""
+    chips = '<button type="button" class="on" data-k="" aria-pressed="true">Toutes</button>' + "".join(
+        f'<button type="button" data-k="{e(k)}" aria-pressed="false">{e(n)}</button>' for k, n in clubs)
+    return f'<nav class="teams" data-league="{e(league)}" aria-label="Équipes" hidden>{chips}</nav>'
+
+
+# One team: only its games, every round (folded ones opened for it), and its next game only in
+# the box of the round to come. Remembered per league.
+TEAMS_JS = """(function () {
+  var bar = document.querySelector(".teams");
+  if (!bar) return;
+  var key = "ralenti.team." + bar.dataset.league, olds = [].slice.call(document.querySelectorAll("details.old"));
+  var wasOpen = olds.map(function (d) { return d.open; });
+  function has(el, k) { return el.dataset.t.split(" ").indexOf(k) >= 0; }
+  function pick(k, store) {
+    [].forEach.call(bar.children, function (b) { var on = b.dataset.k === k; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    [].forEach.call(document.querySelectorAll(".r[data-t]"), function (r) { r.hidden = !!k && !has(r, k); });
+    var next = null;
+    [].forEach.call(document.querySelectorAll(".nx .d p[data-t]"), function (p) {
+      var show = !k || (!next && has(p, k)); if (k && show) next = p; p.hidden = !show; });
+    [].forEach.call(document.querySelectorAll(".nx .d"), function (d) { d.hidden = !d.querySelector("p:not([hidden])"); });
+    [].forEach.call(document.querySelectorAll(".hl"), function (h) { h.hidden = !!k; });
+    [].forEach.call(document.querySelectorAll("section.rd"), function (s) { s.hidden = !!k && !s.querySelector(".r:not([hidden])"); });
+    olds.forEach(function (d, i) {
+      var any = !!d.querySelector(".r:not([hidden])");
+      d.hidden = !!k && !any; d.open = k ? any : wasOpen[i];
     });
-    [].forEach.call(list.querySelectorAll("section"), function (sec) {
-      sec.hidden = !sec.querySelector("li:not([hidden])");
-    });
-    box.querySelector("summary b").textContent = every ? "toutes" : on.length ? on.length + " sur " + all.length : "aucune";
-    document.querySelector(".none").hidden = !!list.querySelector("li:not([hidden])");
-    if (store) try { every ? localStorage.removeItem(key) : localStorage.setItem(key, JSON.stringify(on)); } catch (e) {}
+    if (store) try { k ? localStorage.setItem(key, k) : localStorage.removeItem(key); } catch (e) {}
   }
-  box.addEventListener("change", function () { apply(true); });
-  box.querySelector(".all").onclick = function () { all.forEach(function (c) { c.checked = true; }); apply(true); };
-  box.querySelector(".nothing").onclick = function () { all.forEach(function (c) { c.checked = false; }); apply(true); };
-  box.hidden = false;
-  apply(false);
+  bar.addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (b) pick(b.dataset.k, true); });
+  bar.hidden = false;
+  var asked = new URLSearchParams(location.search).get("equipe");
+  var saved = null; try { saved = localStorage.getItem(key); } catch (e) {}
+  if (asked && bar.querySelector('[data-k="' + asked.replace(/"/g, "") + '"]')) pick(asked, true);
+  else if (saved && bar.querySelector('[data-k="' + saved.replace(/"/g, "") + '"]')) pick(saved, false);
 })();"""
 
 
-def league_page(league: str, games: list[dict]) -> str:
-    lname, the = league_names(league)
-    url = f"{SITE}/match/{league}/"
-    rounds: dict[str, list[dict]] = {}
-    for g in games:  # newest first, so the rounds come newest first too
-        rounds.setdefault(round_label(g), []).append(g)
+# A link to a folded round (#j9) opens it.
+OPEN_JS = """(function () {
+  function open() { var t = location.hash && document.getElementById(location.hash.slice(1));
+    if (t && t.tagName === "DETAILS") t.open = true; }
+  window.addEventListener("hashchange", open); open();
+})();"""
 
-    def item(g: dict) -> str:
-        return (f'<li data-t="{e(g["home"]["key"])} {e(g["away"]["key"])}"><a href="/match/{league}/{g["slug"]}/">'
-                f'{e(g["home"]["name"])} – {e(g["away"]["name"])}'
-                + (f' ({g["score"]["home"]}-{g["score"]["away"]})' if g.get("score") else "")
-                + f'<span>{kickoff(g["date"])} · {len(g["videos"])} versions</span></a></li>')
-    sections = "".join(f'<section><h2>{e(label)}</h2><ul class="games">{"".join(item(g) for g in gs)}</ul></section>'
-                       for label, gs in rounds.items())
-    clubs = sorted({(t["key"], t["name"]) for g in games for t in (g["home"], g["away"])}, key=lambda c: c[1])
-    picker = (f'<details class="clubs" data-league="{e(league)}" hidden><summary>Équipes : <b>toutes</b></summary>'
-              '<div class="acts"><button type="button" class="all">Toutes</button>'
-              '<button type="button" class="nothing">Aucune</button></div><div class="boxes">'
-              + "".join(f'<label><input type="checkbox" value="{e(k)}" checked> {e(n)}</label>' for k, n in clubs)
-              + "</div></details>")
-    body = f"""<nav class="crumbs"><a href="/">Ralenti</a> › {e(lname)}</nav>
-<h1>Résumés de {e(the)}</h1>
-<p class="sub">Chaque match, toutes ses versions vidéo, et celles qui passent en France.</p>
-{picker}
-<div class="rounds">{sections}</div>
-<p class="none" hidden>Aucune équipe choisie pour {e(the)}.</p>
+
+# The app's codes and colours (Home.kt, catalog.py), and the country under each name.
+BADGES = {"ligue1": ("L1", "#091C3E", "France"), "epl": ("PL", "#3D195B", "Angleterre"),
+          "laliga": ("LL", "#FF4B44", "Espagne"), "seriea": ("SA", "#008FD7", "Italie"),
+          "bundesliga": ("BL", "#D20515", "Allemagne"), "eredivisie": ("ED", "#E4002B", "Pays-Bas"),
+          "ligaportugal": ("LP", "#0A2240", "Portugal"), "brasileirao": ("BR", "#009C3B", "Brésil"),
+          "ucl": ("UCL", "#0A1F5C", "Europe"), "uel": ("UEL", "#F26B1D", "Europe"),
+          "uecl": ("ECL", "#16A34A", "Europe")}
+CUPS = {"ucl", "uel", "uecl"}
+
+INDEX_CSS = """
+.syn2 { color: #9aa59f; margin: .2rem 0 1.2rem; } .syn2 b { color: #fff; }
+.find { position: relative; margin: 0 0 1.4rem; }
+.find input { width: 100%; box-sizing: border-box; font: inherit; padding: .75rem 1rem; border-radius: 12px;
+  border: 1px solid #ffffff1f; background: var(--panel); color: #fff; }
+.find ul { list-style: none; margin: .3rem 0 0; padding: 0; position: absolute; left: 0; right: 0; z-index: 2;
+  background: #111a16; border: 1px solid #ffffff1f; border-radius: 12px; max-height: 20rem; overflow: auto; }
+.find li a { display: flex; gap: .6rem; align-items: center; padding: .55rem .9rem; color: #fff; text-decoration: none; }
+.find li a:hover, .find li a:focus { background: #ffffff12; }
+.find li small { color: #9aa59f; margin-left: auto; }
+.bd { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 8px; color: #fff;
+  font: 700 .72rem/1 Barlow, system-ui, sans-serif; flex: none; }
+.wk { border: 1.5px solid var(--accent); border-radius: 14px; padding: .9rem 1rem .4rem; margin-bottom: 1.6rem;
+  background: linear-gradient(#B6F00010, #B6F00000); }
+.wk h2 { margin: 0; } .wk > p { margin: .1rem 0 .5rem; color: #9aa59f; font-size: .9rem; }
+.wk div { display: grid; grid-template-columns: 2.6rem 1fr 1fr; gap: .8rem; align-items: center;
+  padding: .55rem 0; border-top: 1px solid #ffffff14; }
+.wk span { color: #9aa59f; font-size: .92rem; } .wk .bd { color: #fff; font-size: .72rem; } .wk em { font-style: normal; color: var(--accent); }
+.grp { color: var(--accent); text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; font-weight: 600;
+  margin: 1.4rem 0 .3rem; }
+.tb { display: grid; grid-template-columns: 2.6rem minmax(9rem, 1.2fr) 2fr 1.6fr 5.5rem 1rem; gap: .8rem;
+  align-items: center; padding: .55rem .3rem; border-bottom: 1px solid #ffffff14; color: #fff; text-decoration: none; }
+a.tb:hover { background: #ffffff08; }
+.tb small { display: block; color: #9aa59f; font-size: .78rem; }
+.tb .n { color: #9aa59f; text-align: right; font-size: .9rem; } .tb .ar { color: var(--accent); }
+.tb b { font-weight: 600; } .tb i { font-style: normal; color: var(--accent); font-weight: 600; }
+@media (max-width: 40rem) {
+  .tb { grid-template-columns: 2.6rem 1fr 1rem; } .tb .x, .tb .nx2, .tb .n { display: none; }
+  .wk div { grid-template-columns: 2.6rem 1fr; row-gap: .15rem; } .wk div > span:last-child { grid-column: 2; }
+}
+"""
+
+FIND_JS = """(function () {
+  var box = document.querySelector(".find"), input = box.querySelector("input"), list = box.querySelector("ul");
+  var teams = JSON.parse(box.dataset.teams);
+  function norm(s) { return s.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase(); }
+  box.hidden = false;
+  input.addEventListener("input", function () {
+    var q = norm(input.value.trim()); list.innerHTML = "";
+    if (!q) { list.hidden = true; return; }
+    teams.filter(function (t) { return norm(t[0]).indexOf(q) >= 0; }).slice(0, 12).forEach(function (t) {
+      var li = document.createElement("li"), a = document.createElement("a");
+      a.href = "/match/" + t[2] + "/?equipe=" + encodeURIComponent(t[1]);
+      a.textContent = t[0];
+      var sm = document.createElement("small"); sm.textContent = t[3]; a.appendChild(sm);
+      li.appendChild(a); list.appendChild(li);
+    });
+    list.hidden = !list.children.length;
+  });
+})();"""
+
+
+def index_page(leagues: list[dict]) -> str:
+    """ralenti.app/match/: a team finder, the games of the coming days by competition, then every
+    competition, grouped: leagues, European cups, seasons over."""
+    def badge(lg: str) -> str:
+        code, color, _ = BADGES.get(lg, (lg[:3].upper(), "#333", ""))
+        return f'<span class="bd" style="background:{color}" aria-hidden="true">{e(code)}</span>'
+
+    n_games = sum(sum(1 for gs in x["rounds"].values() for g in gs if g.get("videos")) for x in leagues)
+    n_versions = sum(len(g["videos"]) for x in leagues for gs in x["rounds"].values() for g in gs if g.get("videos"))
+    syn = (f'<p class="syn2"><b>{len(leagues)} compétitions</b> · <b>{n_games} matchs</b> · <b>{n_versions} versions</b> '
+           "recensées · mis à jour toutes les 15 min</p>")
+
+    # Every club, for the finder: name, key, competition, competition's name.
+    clubs = sorted({(t["name"], t["key"], x["league"], league_names(x["league"])[0])
+                    for x in leagues for gs in x["rounds"].values() for g in gs for t in (g["home"], g["away"])
+                    if t.get("key")}, key=lambda c: (norm_name(c[0]), c[3]))
+    find = (f'<div class="find" hidden data-teams="{e(json.dumps([list(c) for c in clubs], ensure_ascii=False))}">'
+            '<input type="search" aria-label="Cherche ton équipe" placeholder="⌕ Cherche ton équipe : PSG, Arsenal, Inter…">'
+            '<ul hidden></ul></div>')
+
+    # The coming days: from the next game anywhere, four days.
+    to_come = {x["league"]: [c for c in x["current"] if c["status"] in ("SCHEDULED", "TIMED") and not moved(c, x["current"])]
+               for x in leagues}
+    firsts = [when(c["date"]) for cs in to_come.values() for c in cs]
+    week = ""
+    if firsts:
+        start = min(firsts)
+        end = start + timedelta(days=4)
+        rows, span = [], []
+        for x in leagues:
+            cs = [c for c in to_come[x["league"]] if when(c["date"]) < end]
+            if not cs:
+                continue
+            span += cs
+            fr = french(x["games"], to_come[x["league"]])
+            what = (f'Résumés en français : <em>{e(fr["short"])}</em>' if fr else "Pas de résumé visible en France")
+            rows.append(f'<div>{badge(x["league"])}<span><b style="color:#fff">{e(league_names(x["league"])[0])}</b> · '
+                        f'{e(short_label(round_label(cs[0])))} · {date_span(cs)}</span><span>{what}</span></div>')
+        weekend = any(when(c["date"]).weekday() >= 5 for c in span)
+        week = (f'<section class="wk"><h2>{"Ce week-end" if weekend else "Cette semaine"} · {date_span(span)}</h2>'
+                '<p>Quand arrivent les résumés visibles en France</p>' + "".join(rows) + "</section>")
+
+    def line(x: dict) -> str:
+        lg = x["league"]
+        lname, _ = league_names(lg)
+        country = BADGES.get(lg, ("", "", ""))[2]
+        past = [(l, gs) for l, gs in x["rounds"].items() if any(g.get("videos") for g in gs)
+                and not (x["current"] and l == round_label(x["current"][0]))]
+        best = must_see(past[0][1]) if past else None
+        miss = (f'{e(short_label(past[0][0]))} · <b>{e(game_name(best))}</b>' if best else "")
+        cs = x["current"]
+        if cs:
+            fr = french(x["games"], to_come[lg])
+            nxt = (f'<i>{e(short_label(round_label(cs[0])))}</i> · {date_span(cs)}'
+                   f'<small>{"FR : " + e(fr["short"]) if fr else "Pas de résumé visible en France"}</small>')
+        else:
+            nxt = '<span style="color:#9aa59f">Saison terminée</span>'
+        n = sum(1 for gs in x["rounds"].values() for g in gs if g.get("videos"))
+        return (f'<a class="tb" href="/match/{lg}/">{badge(lg)}<span><b>{e(lname)}</b><small>{e(country)}</small></span>'
+                f'<span class="x">{miss}</span><span class="nx2">{nxt}</span><span class="n">{n} matchs</span>'
+                '<span class="ar" aria-hidden="true">›</span></a>')
+
+    groups = [("Championnats", [x for x in leagues if x["league"] not in CUPS and x["current"]]),
+              ("Coupes d’Europe", [x for x in leagues if x["league"] in CUPS]),
+              ("Saison terminée", [x for x in leagues if x["league"] not in CUPS and not x["current"]])]
+    table = "".join(f'<h2 class="grp">{g}</h2>' + "".join(line(x) for x in xs) for g, xs in groups if xs)
+    body = f"""<style>{LEAGUE_CSS}{INDEX_CSS}</style>
+<nav class="crumbs"><a href="/">Ralenti</a> › Matchs</nav>
+<h1>Les résumés, match par match</h1>
+{syn}
+{find}
+{week}
+{table}
 <div class="cta"><span>Tous ces résumés sur ta télé, dans l’ordre de tes ligues.</span><a class="btn" href="/">Découvrir Ralenti</a></div>
-<script>{CLUBS_JS}</script>"""
+<script>{FIND_JS}</script>"""
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Ralenti", "item": SITE + "/"},
-        {"@type": "ListItem", "position": 2, "name": lname, "item": url}]}]
-    return page(f"Résumés de {the} : toutes les vidéos de chaque match · Ralenti",
-                f"Les résumés de chaque match de {the}, avec toutes leurs versions et celles qui passent en France.",
-                url, body, ld)
+        {"@type": "ListItem", "position": 2, "name": "Matchs", "item": SITE + "/match/"}]}]
+    return page("Les résumés de foot, match par match · Ralenti",
+                "Ligue 1, Premier League, Liga, Ligue des champions… chaque match avec toutes ses versions vidéo, "
+                "et celles qui passent en France.", SITE + "/match/", body, ld)
+
+
+def norm_name(s: str) -> str:
+    import unicodedata
+    return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
 
 
 # ---------- Build ----------
 
 def build(data: Path, out: Path, preview: bool, min_channels: int = 1) -> int:
+    global SITE_IMAGE
+    SITE_IMAGE = "/assets/og-fr.jpg" if (out / "assets" / "og-fr.jpg").exists() else None
+    # The thumbnails found by the last build (published with the site), so that only new videos
+    # are asked again.
+    try:
+        import urllib.request
+        with urllib.request.urlopen(f"{SITE}/match/thumbs.json", timeout=5) as r:
+            _THUMB_CACHE.update({k: tuple(v) for k, v in json.load(r).items()})
+    except Exception:
+        pass
     urls = []
     written = 0
+    shown: list[tuple[str, dict]] = []
     for folder in sorted(p for p in data.iterdir() if p.is_dir()):
         league = folder.name
-        index = json.loads((folder / "index.json").read_text(encoding="utf-8"))
-        games = []
+        index_file = folder / "index.json"
+        index = json.loads(index_file.read_text(encoding="utf-8")) if index_file.exists() else []
+        games, thin = [], []
         for g in index:
             m = json.loads((folder / f"{g['slug']}.json").read_text(encoding="utf-8"))
             m["videos"] = [v for v in m["videos"] if v.get("dur")]  # not enriched yet: countries unknown
-            why = publishable(m, preview, min_channels)
+            why = publishable(m, preview, min_channels, min_versions=1)
             if why:
                 print(f"  {league}/{g['slug']}: mis de côté ({why})", file=sys.stderr)
                 continue
-            games.append((g, m))
+            (thin if len(m["videos"]) < 2 else games).append((g, m))
+        # A game with one version only gets a page when it fills a round that is otherwise whole:
+        # a round with a hole in it is never shown.
+        if thin:
+            whole = {id(x) for gs in whole_rounds([m for _, m in games + thin]).values() for x in gs}
+            for g, m in thin:
+                if id(m) in whole:
+                    games.append((g, m))
+                else:
+                    print(f"  {league}/{g['slug']}: mis de côté (une seule version)", file=sys.stderr)
+            games.sort(key=lambda gm: gm[1]["date"], reverse=True)
         listed = [g for g, _ in games]
+        probe_thumbnails([(best(m["videos"]) or m["videos"][0])["id"] for _, m in games if m["videos"]])
+        cur_file = folder / "current.json"
+        current = json.loads(cur_file.read_text(encoding="utf-8")) if cur_file.exists() else []
+        sch_file = folder / "schedule.json"
+        schedule = json.loads(sch_file.read_text(encoding="utf-8")) if sch_file.exists() else []
+        has_page = bool((listed and whole_rounds([m for _, m in games])) or current)
         for i, (g, m) in enumerate(games):
             here = round_label(m)
             near = sorted((o for _, o in games if o is not m and round_label(o) == here), key=lambda o: o["date"])
             target = out / "match" / league / m["slug"] / "index.html"
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(match_page(m, league, near), encoding="utf-8")
+            target.write_text(match_page(m, league, near, has_page), encoding="utf-8")
             urls.append((f"{SITE}/match/{league}/{m['slug']}/", m.get("checked")))
             written += 1
-        if listed:
+        # A league page only once it has a whole round to show (see whole_rounds).
+        if has_page:
             (out / "match" / league).mkdir(parents=True, exist_ok=True)
-            (out / "match" / league / "index.html").write_text(league_page(league, [m for _, m in games]),
+            (out / "match" / league / "index.html").write_text(league_page(league, [m for _, m in games], current, schedule),
                                                                 encoding="utf-8")
-            urls.insert(0, (f"{SITE}/match/{league}/", max((m.get("checked") or 0) for _, m in games) or None))
+            urls.insert(0, (f"{SITE}/match/{league}/", max(((m.get("checked") or 0) for _, m in games), default=0) or None))
+            shown.append({"league": league, "games": [m for _, m in games], "current": current,
+                          "rounds": whole_rounds(with_schedule([m for _, m in games], schedule))})
+    (out / "match").mkdir(parents=True, exist_ok=True)
+    (out / "match" / "thumbs.json").write_text(json.dumps(_THUMB_CACHE, separators=(",", ":")), encoding="utf-8")
+    if shown:
+        order = list(LEAGUES)
+        shown.sort(key=lambda x: order.index(x["league"]) if x["league"] in order else len(order))
+        (out / "match" / "index.html").write_text(index_page(shown), encoding="utf-8")
+        urls.insert(0, (f"{SITE}/match/", None))
     if urls:
         lines = []
         for loc, ts in urls:

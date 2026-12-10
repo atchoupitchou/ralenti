@@ -1,0 +1,237 @@
+{
+ "_comment": "Ralenti's changelog: one entry per public version (x.y), newest first; its fixes (x.y.z) are listed in releases and told in its notes. The first paragraph is what the update screen shows. The feed workflow publishes it as ralenti.app/changelog.json and takes version.json's notes from it.",
+ "versions": [
+  {
+   "version": "0.14",
+   "releases": [
+    "0.14.0"
+   ],
+   "date": "2026-12-10",
+   "notes": {
+    "fr": "Le championnat du Japon, la J1 League : chaque match en résumé d'une dizaine de minutes, commenté en anglais et visible partout.\n- Il entre dans Scout et Tout, et vient d'office au Japon.",
+    "en": "Japan's league, the J1 League: every game in highlights of about ten minutes, commentary in English, watchable everywhere.\n- It joins Scout and Everything, and is included from the start in Japan.",
+    "de": "Japans Liga, die J1 League: jedes Spiel als Zusammenfassung von etwa zehn Minuten, englischer Kommentar, überall zu sehen.\n- Sie kommt zu Scout und Alles und ist in Japan von selbst dabei.",
+    "es": "La liga de Japón, la J1 League: cada partido en un resumen de unos diez minutos, narrado en inglés y visible en todas partes.\n- Entra en Ojeador y Todo, y viene de serie en Japón.",
+    "it": "Il campionato giapponese, la J1 League: ogni partita in highlights di una decina di minuti, telecronaca in inglese, visibili ovunque.\n- Entra in Scout e Tutto, e in Giappone c'è già di suo.",
+    "pt": "O campeonato do Japão, a J1 League: cada jogo num resumo de uns dez minutos, comentado em inglês e visível em todo o lado.\n- Entra no Olheiro e no Tudo, e vem logo incluído no Japão.",
+    "pt-BR": "O campeonato do Japão, a J1 League: cada jogo em um resumo de uns dez minutos, narrado em inglês e visível em qualquer lugar.\n- Entra no Olheiro e no Tudo, e já vem incluído no Japão.",
+    "th": "ลีกญี่ปุ่น J1 League: ทุกนัดมีไฮไลท์ราวสิบนาที พากย์ภาษาอังกฤษ ดูได้ทุกที่\n- เพิ่มเข้าในแมวมองและทั้งหมด และมีให้เองเมื่ออยู่ในญี่ปุ่น",
+    "vi": "Giải vô địch Nhật Bản, J1 League: mỗi trận có tóm tắt khoảng mười phút, bình luận tiếng Anh, xem được ở mọi nơi.\n- Giải được thêm vào Tuyển trạch và Tất cả, và có sẵn khi ở Nhật Bản."
+   }
+  },
+  {
+   "version": "0.13",
+   "releases": [
+    "0.13.0"
+   ],
+   "date": "2026-12-09",
+   "notes": {
+    "fr": "Deux championnats de plus : la Pro League belge, chaque match en français et en néerlandais, et la Super League grecque (environ la moitié des matchs, surtout visibles en Grèce).\n- Les soirs de Ligue des champions, les résumés de 15 clubs (Bayern, PSG, Real Madrid, Barça…), visibles presque partout.\n- Réglages › Nouveautés raconte ce qui change, version par version ; le numéro de version, dans À propos, y mène.",
+    "en": "Two more leagues: Belgium's Pro League, every game in French and Dutch, and Greece's Super League (about half the games, mostly watchable in Greece).\n- On Champions League nights, highlights from 15 clubs (Bayern, PSG, Real Madrid, Barça…), watchable almost everywhere.\n- Settings › What's new tells what changes, version by version; the version number, in About, leads there.",
+    "de": "Zwei Ligen mehr: die belgische Pro League, jedes Spiel auf Französisch und Niederländisch, und die griechische Super League (etwa die Hälfte der Spiele, meist nur in Griechenland zu sehen).\n- An Champions-League-Abenden die Zusammenfassungen von 15 Klubs (Bayern, PSG, Real Madrid, Barça…), fast überall zu sehen.\n- Einstellungen › Neuigkeiten erzählt, was sich ändert, Version für Version; die Versionsnummer unter Info führt dorthin.",
+    "es": "Dos ligas más: la Pro League belga, cada partido en francés y en neerlandés, y la Super League griega (cerca de la mitad de los partidos, sobre todo visibles en Grecia).\n- Las noches de Champions, los resúmenes de 15 clubes (Bayern, PSG, Real Madrid, Barça…), visibles casi en todas partes.\n- Ajustes › Novedades cuenta lo que cambia, versión a versión; el número de versión, en Acerca de, lleva ahí.",
+    "it": "Due campionati in più: la Pro League belga, ogni partita in francese e in olandese, e la Super League greca (circa metà delle partite, visibili soprattutto in Grecia).\n- Nelle serate di Champions, gli highlights di 15 club (Bayern, PSG, Real Madrid, Barça…), visibili quasi ovunque.\n- Impostazioni › Novità racconta cosa cambia, versione per versione; il numero di versione, in Info, porta lì.",
+    "pt": "Mais dois campeonatos: a Pro League belga, cada jogo em francês e em neerlandês, e a Super League grega (cerca de metade dos jogos, sobretudo visíveis na Grécia).\n- Nas noites de Liga dos Campeões, os resumos de 15 clubes (Bayern, PSG, Real Madrid, Barça…), visíveis quase em todo o lado.\n- Definições › Novidades conta o que muda, versão a versão; o número da versão, em Sobre, leva lá.",
+    "pt-BR": "Mais dois campeonatos: a Pro League belga, cada jogo em francês e em holandês, e a Super League grega (cerca de metade dos jogos, principalmente visíveis na Grécia).\n- Nas noites de Champions League, os resumos de 15 clubes (Bayern, PSG, Real Madrid, Barça…), visíveis em quase todo lugar.\n- Configurações › Novidades conta o que muda, versão por versão; o número da versão, em Sobre, leva até lá.",
+    "th": "เพิ่มอีกสองลีก: โปรลีกเบลเยียม ทุกนัดมีทั้งภาษาฝรั่งเศสและดัตช์ และซูเปอร์ลีกกรีซ (ราวครึ่งหนึ่งของนัดทั้งหมด ส่วนใหญ่ดูได้ในกรีซ)\n- คืนแชมเปี้ยนส์ลีก มีไฮไลท์จาก 15 สโมสร (บาเยิร์น, เปแอสเช, เรอัล มาดริด, บาร์ซา…) ดูได้แทบทุกที่\n- การตั้งค่า › มีอะไรใหม่ บอกสิ่งที่เปลี่ยนทีละเวอร์ชัน หมายเลขเวอร์ชันในหน้าเกี่ยวกับก็พาไปที่นั่น",
+    "vi": "Thêm hai giải: Pro League của Bỉ, mỗi trận có bản tiếng Pháp và tiếng Hà Lan, và Super League của Hy Lạp (khoảng một nửa số trận, chủ yếu xem được ở Hy Lạp).\n- Những đêm Champions League có tóm tắt từ 15 câu lạc bộ (Bayern, PSG, Real Madrid, Barça…), xem được gần như ở mọi nơi.\n- Cài đặt › Có gì mới kể lại những thay đổi, từng phiên bản một; số phiên bản trong mục Giới thiệu cũng dẫn tới đó."
+   }
+  },
+  {
+   "version": "0.11",
+   "releases": [
+    "0.11.0"
+   ],
+   "date": "2026-12-09",
+   "notes": {
+    "fr": "Choisis tes ligues en un geste : L'essentiel (les 5 grands championnats et la Ligue des champions, plus la ligue de ton pays), Scout (tout le foot d'Europe et d'Amérique) ou Tout.\n- Tu peux toujours cocher les ligues une à une dans Réglages › Ligues, rangées par région et plus compactes.\n- Une ligue ajoutée à Ralenti rejoint d'elle-même les préréglages qui la concernent.",
+    "en": "Pick your leagues in one go: The essentials (the big five leagues and the Champions League, plus your country's league), Scout (all the football of Europe and the Americas) or Everything.\n- You can still tick leagues one by one in Settings › Leagues, now grouped by region and more compact.\n- A league added to Ralenti joins the presets it belongs to on its own.",
+    "de": "Wähl deine Ligen mit einem Griff: Das Wichtigste (die fünf großen Ligen und die Champions League, dazu die Liga deines Landes), Scout (der ganze Fußball Europas und Amerikas) oder Alles.\n- Einzelne Ligen kannst du weiter unter Einstellungen › Ligen abhaken, jetzt nach Regionen geordnet und kompakter.\n- Eine neue Liga in Ralenti kommt von selbst in die passenden Voreinstellungen.",
+    "es": "Elige tus ligas de una vez: Lo esencial (las 5 grandes ligas y la Champions League, más la liga de tu país), Ojeador (todo el fútbol de Europa y América) o Todo.\n- Sigues pudiendo marcar las ligas una a una en Ajustes › Ligas, ahora agrupadas por región y más compactas.\n- Una liga nueva en Ralenti entra sola en las listas que le corresponden.",
+    "it": "Scegli le tue leghe in un gesto: L'essenziale (i 5 grandi campionati e la Champions League, più il campionato del tuo paese), Scout (tutto il calcio d'Europa e d'America) o Tutto.\n- Puoi sempre spuntare le leghe una per una in Impostazioni › Leghe, ora raggruppate per regione e più compatte.\n- Una lega aggiunta a Ralenti entra da sola nelle preimpostazioni giuste.",
+    "pt": "Escolhe as tuas ligas de uma vez: O essencial (as 5 grandes ligas e a Liga dos Campeões, mais a liga do teu país), Olheiro (todo o futebol da Europa e das Américas) ou Tudo.\n- Podes sempre marcar as ligas uma a uma em Definições › Ligas, agora agrupadas por região e mais compactas.\n- Uma liga nova no Ralenti entra sozinha nas predefinições a que pertence.",
+    "pt-BR": "Escolha suas ligas de uma vez: O essencial (as 5 grandes ligas e a Champions League, mais a liga do seu país), Olheiro (todo o futebol da Europa e das Américas) ou Tudo.\n- Você ainda pode marcar as ligas uma a uma em Configurações › Ligas, agora agrupadas por região e mais compactas.\n- Uma liga nova no Ralenti entra sozinha nas predefinições a que pertence.",
+    "th": "เลือกลีกได้ในครั้งเดียว: ลีกหลัก (5 ลีกใหญ่และแชมเปียนส์ลีก รวมลีกของประเทศคุณ), แมวมอง (ฟุตบอลทั้งหมดของยุโรปและอเมริกา) หรือ ทั้งหมด\n- ยังเลือกทีละลีกได้ที่ การตั้งค่า › ลีก ซึ่งตอนนี้จัดกลุ่มตามภูมิภาคและกะทัดรัดขึ้น\n- ลีกใหม่ใน Ralenti จะเข้าไปอยู่ในชุดที่เกี่ยวข้องเอง",
+    "vi": "Chọn giải đấu chỉ trong một lần: Cốt lõi (5 giải hàng đầu châu Âu và Champions League, thêm giải của nước bạn), Tuyển trạch (toàn bộ bóng đá châu Âu và châu Mỹ) hoặc Tất cả.\n- Bạn vẫn có thể chọn từng giải trong Cài đặt › Giải đấu, nay được xếp theo khu vực và gọn hơn.\n- Một giải mới trong Ralenti sẽ tự vào các bộ gợi ý phù hợp."
+   }
+  },
+  {
+   "version": "0.10",
+   "releases": [
+    "0.10.0"
+   ],
+   "date": "2026-12-09",
+   "notes": {
+    "fr": "Un premier lancement en deux écrans : Local ou International, puis regarder tout de suite ou personnaliser.\n- Le bouton Local / International montre les deux mots.\n- Les vidéos qui s'ouvrent dans YouTube le disent avant qu'on les lance.\n- La fenêtre « pas disponible ici » nomme les pays où la vidéo passe.\n- Repartir de zéro demande confirmation.",
+    "en": "A first run in two screens: Local or International, then watch right away or customise.\n- The Local / International switch shows both words.\n- Videos that open in YouTube say so before you start them.\n- The \"not available here\" window names the countries where the video plays.\n- Starting over asks first.",
+    "de": "Der erste Start in zwei Schritten: Lokal oder International, dann gleich schauen oder anpassen.\n- Der Schalter Lokal / International zeigt beide Wörter.\n- Videos, die sich in YouTube öffnen, sagen es vorher.\n- Das Fenster „hier nicht verfügbar\" nennt die Länder, in denen das Video läuft.\n- „Neu beginnen\" fragt vorher nach.",
+    "es": "Un primer arranque en dos pantallas: Local o Internacional, y luego ver enseguida o personalizar.\n- El botón Local / Internacional muestra las dos palabras.\n- Los vídeos que se abren en YouTube lo avisan antes.\n- La ventana «no disponible aquí» nombra los países donde se ve el vídeo.\n- Empezar de cero pide confirmación.",
+    "it": "Un primo avvio in due schermate: Locale o Internazionale, poi guardare subito o personalizzare.\n- Il pulsante Locale / Internazionale mostra entrambe le parole.\n- I video che si aprono in YouTube lo dicono prima.\n- La finestra «non disponibile qui» indica i paesi dove il video si vede.\n- Ricominciare da zero chiede conferma.",
+    "pt": "Um primeiro arranque em dois ecrãs: Local ou Internacional, depois ver já ou personalizar.\n- O botão Local / Internacional mostra as duas palavras.\n- Os vídeos que abrem no YouTube avisam antes.\n- A janela «indisponível aqui» indica os países onde o vídeo passa.\n- Recomeçar do zero pede confirmação.",
+    "pt-BR": "Uma primeira abertura em duas telas: Local ou Internacional, depois assistir na hora ou personalizar.\n- O botão Local / Internacional mostra as duas palavras.\n- Os vídeos que abrem no YouTube avisam antes.\n- A janela \"indisponível aqui\" mostra os países onde o vídeo passa.\n- Começar do zero pede confirmação.",
+    "th": "เปิดครั้งแรกในสองหน้าจอ: ในประเทศหรือนานาชาติ แล้วดูทันทีหรือปรับแต่งก่อน\n- ปุ่ม ในประเทศ / นานาชาติ แสดงทั้งสองคำ\n- วิดีโอที่จะเปิดใน YouTube บอกไว้ก่อนเล่น\n- หน้าต่าง \"ดูที่นี่ไม่ได้\" บอกชื่อประเทศที่ดูได้\n- การเริ่มใหม่ทั้งหมดจะถามยืนยันก่อน",
+    "vi": "Lần mở đầu tiên gồm hai màn hình: Trong nước hay Quốc tế, rồi xem ngay hoặc tùy chỉnh.\n- Nút Trong nước / Quốc tế hiện cả hai chữ.\n- Video sẽ mở trong YouTube được báo trước.\n- Cửa sổ \"không xem được ở đây\" nêu tên các nước xem được video.\n- Bắt đầu lại từ đầu sẽ hỏi xác nhận."
+   }
+  },
+  {
+   "version": "0.9",
+   "releases": [
+    "0.9.0",
+    "0.9.1"
+   ],
+   "date": "2026-12-08",
+   "notes": {
+    "fr": "Local ou international : un bouton en haut à droite. En local, Ralenti n'affiche que les résumés visibles dans ton pays ; en international, ceux de tous les diffuseurs.\n- Un accueil plus léger : onglets de durée sans chiffres, boutons Équipes et VPN réduits à leur icône, la chaîne officielle d'une ligue n'est plus répétée sous chaque match.",
+    "en": "Local or international: a switch at the top right. Local shows only the highlights you can watch in your country; international shows every broadcaster's.\n- A lighter home screen: length tabs without numbers, Teams and VPN buttons down to their icon, a league's official channel no longer repeated under each game.",
+    "de": "Lokal oder international: ein Schalter oben rechts. Lokal zeigt nur die Zusammenfassungen, die in deinem Land laufen; international die aller Sender.\n- Ein leichterer Startbildschirm: Längen-Tabs ohne Zahlen, Teams- und VPN-Knopf nur als Symbol, der offizielle Kanal einer Liga steht nicht mehr unter jedem Spiel.",
+    "es": "Local o internacional: un botón arriba a la derecha. En local, Ralenti solo muestra los resúmenes que se ven en tu país; en internacional, los de todas las cadenas.\n- Un inicio más ligero: pestañas de duración sin cifras, botones Equipos y VPN reducidos a su icono, el canal oficial de una liga ya no se repite bajo cada partido.",
+    "it": "Locale o internazionale: un pulsante in alto a destra. In locale Ralenti mostra solo gli highlights visibili nel tuo paese; in internazionale, quelli di tutte le emittenti.\n- Una home più leggera: schede di durata senza numeri, pulsanti Squadre e VPN ridotti all'icona, il canale ufficiale di una lega non è più ripetuto sotto ogni partita.",
+    "pt": "Local ou internacional: um botão no canto superior direito. Em local, o Ralenti só mostra os resumos que se veem no teu país; em internacional, os de todos os canais.\n- Um ecrã inicial mais leve: separadores de duração sem números, botões Equipas e VPN reduzidos ao ícone, o canal oficial de uma liga já não se repete por baixo de cada jogo.",
+    "pt-BR": "Local ou internacional: um botão no canto superior direito. No modo local, o Ralenti só mostra os resumos que dá para ver no seu país; no internacional, os de todos os canais.\n- Uma tela inicial mais leve: abas de duração sem números, botões Times e VPN reduzidos ao ícone, o canal oficial de uma liga não se repete mais embaixo de cada jogo.",
+    "th": "ในประเทศหรือนานาชาติ: ปุ่มที่มุมขวาบน โหมดในประเทศแสดงเฉพาะไฮไลต์ที่ดูได้ในประเทศคุณ ส่วนนานาชาติแสดงของทุกช่อง\n- หน้าแรกโล่งขึ้น: แท็บความยาวไม่มีตัวเลข ปุ่มทีมและ VPN เหลือแค่ไอคอน ไม่แสดงช่องทางการของลีกซ้ำใต้ทุกแมตช์",
+    "vi": "Trong nước hay quốc tế: một nút ở góc trên bên phải. Trong nước chỉ hiện các tóm tắt xem được ở nước bạn; quốc tế hiện của mọi đài.\n- Màn hình chính nhẹ hơn: thẻ thời lượng không còn số, nút Đội và VPN chỉ còn biểu tượng, kênh chính thức của giải không lặp lại dưới mỗi trận."
+   }
+  },
+  {
+   "version": "0.8",
+   "releases": [
+    "0.8.0"
+   ],
+   "date": "2026-12-08",
+   "notes": {
+    "fr": "Les ligues se choisissent par sport puis par continent, avec un drapeau pour chaque compétition.\n- Un bouton prend toutes les compétitions d'un sport.\n- Réglages : « Repartir de zéro » efface tous les choix.\n- Ligue des nations : la ligue A d'abord, puis B, C et D.",
+    "en": "Leagues are picked by sport, then by continent, with a flag for each competition.\n- One button takes every competition of a sport.\n- Settings: \"Start over\" clears every choice.\n- Nations League: league A first, then B, C and D.",
+    "de": "Ligen werden nach Sportart, dann nach Kontinent gewählt, mit einer Flagge für jeden Wettbewerb.\n- Ein Knopf nimmt alle Wettbewerbe einer Sportart.\n- Einstellungen: „Neu beginnen\" löscht alle Entscheidungen.\n- Nations League: zuerst Liga A, dann B, C und D.",
+    "es": "Las ligas se eligen por deporte y luego por continente, con una bandera para cada competición.\n- Un botón elige todas las competiciones de un deporte.\n- Ajustes: «Empezar de cero» borra todas las elecciones.\n- Nations League: primero la liga A, luego B, C y D.",
+    "it": "Le leghe si scelgono per sport e poi per continente, con una bandiera per ogni competizione.\n- Un pulsante prende tutte le competizioni di uno sport.\n- Impostazioni: «Ricomincia da zero» cancella tutte le scelte.\n- Nations League: prima la lega A, poi B, C e D.",
+    "pt": "As ligas escolhem-se por desporto e depois por continente, com uma bandeira para cada competição.\n- Um botão escolhe todas as competições de um desporto.\n- Definições: «Recomeçar do zero» apaga todas as escolhas.\n- Liga das Nações: primeiro a liga A, depois B, C e D.",
+    "pt-BR": "As ligas são escolhidas por esporte e depois por continente, com uma bandeira para cada competição.\n- Um botão escolhe todas as competições de um esporte.\n- Configurações: \"Começar do zero\" apaga todas as escolhas.\n- Liga das Nações: primeiro a liga A, depois B, C e D.",
+    "th": "เลือกลีกตามกีฬาแล้วตามทวีป พร้อมธงของแต่ละรายการ\n- ปุ่มเดียวเลือกทุกรายการของกีฬานั้น\n- การตั้งค่า: \"เริ่มใหม่ทั้งหมด\" ล้างทุกตัวเลือก\n- เนชันส์ลีก: ลีก A ก่อน แล้วจึง B, C และ D",
+    "vi": "Chọn giải theo môn thể thao rồi theo châu lục, mỗi giải có lá cờ riêng.\n- Một nút chọn mọi giải của một môn.\n- Cài đặt: \"Bắt đầu lại\" xóa mọi lựa chọn.\n- Nations League: hạng A trước, rồi B, C và D."
+   }
+  },
+  {
+   "version": "0.7",
+   "releases": [
+    "0.7.0",
+    "0.7.5"
+   ],
+   "date": "2026-12-08",
+   "notes": {
+    "fr": "Les Amériques arrivent : Liga MX, MLS, Liga Profesional et Brasileirão, avec les coupes d'Europe de rugby (Champions Cup, Challenge Cup). Ralenti parle aussi portugais du Brésil.\n- Chaque ligue garde ses quatre dernières journées.\n- L'heure du coup d'envoi s'affiche quand elle est connue.",
+    "en": "The Americas arrive: Liga MX, MLS, Liga Profesional and Brasileirão, along with European rugby's Champions Cup and Challenge Cup. Ralenti also speaks Brazilian Portuguese.\n- Each league keeps its last four rounds.\n- Kick-off times show when they are known.",
+    "de": "Amerika kommt dazu: Liga MX, MLS, Liga Profesional und Brasileirão, dazu die Rugby-Europapokale Champions Cup und Challenge Cup. Ralenti spricht auch brasilianisches Portugiesisch.\n- Jede Liga behält ihre letzten vier Spieltage.\n- Die Anstoßzeit steht da, wenn sie bekannt ist.",
+    "es": "Llega América: Liga MX, MLS, Liga Profesional y Brasileirão, junto con las copas europeas de rugby (Champions Cup y Challenge Cup). Ralenti también habla portugués de Brasil.\n- Cada liga guarda sus cuatro últimas jornadas.\n- La hora del partido aparece cuando se conoce.",
+    "it": "Arrivano le Americhe: Liga MX, MLS, Liga Profesional e Brasileirão, insieme alle coppe europee di rugby (Champions Cup e Challenge Cup). Ralenti parla anche portoghese brasiliano.\n- Ogni lega tiene le sue ultime quattro giornate.\n- L'orario del calcio d'inizio compare quando è noto.",
+    "pt": "Chegam as Américas: Liga MX, MLS, Liga Profesional e Brasileirão, com as taças europeias de râguebi (Champions Cup e Challenge Cup). O Ralenti também fala português do Brasil.\n- Cada liga guarda as suas quatro últimas jornadas.\n- A hora do pontapé de saída aparece quando é conhecida.",
+    "pt-BR": "Chegam as Américas: Liga MX, MLS, Liga Profesional e Brasileirão, com as copas europeias de rúgbi (Champions Cup e Challenge Cup). O Ralenti também fala português do Brasil.\n- Cada liga guarda suas quatro últimas rodadas.\n- O horário do início do jogo aparece quando é conhecido.",
+    "th": "อเมริกามาแล้ว: Liga MX, MLS, Liga Profesional และ Brasileirão พร้อมถ้วยยุโรปของรักบี้ (Champions Cup และ Challenge Cup) และ Ralenti พูดภาษาโปรตุเกสแบบบราซิลด้วย\n- แต่ละลีกเก็บ 4 นัดล่าสุดไว้\n- แสดงเวลาเริ่มแข่งเมื่อทราบ",
+    "vi": "Châu Mỹ đến: Liga MX, MLS, Liga Profesional và Brasileirão, cùng các cúp bóng bầu dục châu Âu (Champions Cup và Challenge Cup). Ralenti cũng nói tiếng Bồ Đào Nha Brazil.\n- Mỗi giải giữ bốn vòng gần nhất.\n- Giờ bóng lăn hiện khi đã biết."
+   }
+  },
+  {
+   "version": "0.6",
+   "releases": [
+    "0.6.0"
+   ],
+   "date": "2026-12-08",
+   "notes": {
+    "fr": "Ralenti parle thaï et vietnamien.",
+    "en": "Ralenti speaks Thai and Vietnamese.",
+    "de": "Ralenti spricht Thai und Vietnamesisch.",
+    "es": "Ralenti habla tailandés y vietnamita.",
+    "it": "Ralenti parla thailandese e vietnamita.",
+    "pt": "O Ralenti fala tailandês e vietnamita.",
+    "pt-BR": "O Ralenti fala tailandês e vietnamita.",
+    "th": "Ralenti พูดภาษาไทยและภาษาเวียดนาม",
+    "vi": "Ralenti nói tiếng Thái và tiếng Việt."
+   }
+  },
+  {
+   "version": "0.5",
+   "releases": [
+    "0.5.0",
+    "0.5.1",
+    "0.5.2",
+    "0.5.3",
+    "0.5.4",
+    "0.5.5",
+    "0.5.6",
+    "0.5.7",
+    "0.5.8",
+    "0.5.9",
+    "0.5.10",
+    "0.5.11",
+    "0.5.12",
+    "0.5.13",
+    "0.5.14"
+   ],
+   "date": "2026-12-08",
+   "notes": {
+    "fr": "La mise à jour se fait depuis l'appli, et Ralenti a son adresse : ralenti.app.\n- Nouvelles compétitions : Süper Lig, Betclic Élite, EuroLeague, Top 14, Tournoi des 6 Nations, Nations Championship, Thai League 1, V.League 1 et ASEAN Cup.\n- Ralenti s'installe aussi sur téléphone, et parle portugais.\n- Nouvelle tête verte « pelouse de nuit », réglages rangés en onglets.\n- Lecteur plus fluide, en 1080p par défaut.\n- Choisis les équipes à suivre dans chaque championnat ; les résumés sont rangés par journée.\n- Ton pays et l'état du VPN s'affichent en haut de l'écran.\n- Corrections pour Fire TV et les boîtiers Android.",
+    "en": "Updates now come from within the app, and Ralenti has its own address: ralenti.app.\n- New competitions: Süper Lig, Betclic Élite, EuroLeague, Top 14, Six Nations, Nations Championship, Thai League 1, V.League 1 and ASEAN Cup.\n- Ralenti installs on phones too, and speaks Portuguese.\n- A new \"pitch at night\" green look, settings in tabs.\n- A smoother player, in 1080p by default.\n- Pick the teams to follow in each league; highlights are grouped by round.\n- Your country and the VPN's state show at the top of the screen.\n- Fixes for Fire TV and Android boxes.",
+    "de": "Updates kommen jetzt aus der App, und Ralenti hat eine eigene Adresse: ralenti.app.\n- Neue Wettbewerbe: Süper Lig, Betclic Élite, EuroLeague, Top 14, Six Nations, Nations Championship, Thai League 1, V.League 1 und ASEAN Cup.\n- Ralenti läuft auch auf dem Handy und spricht Portugiesisch.\n- Ein neues Grün wie „Rasen bei Nacht\", Einstellungen in Tabs.\n- Ein flüssigerer Player, standardmäßig in 1080p.\n- Wähl die Teams, die du in jeder Liga sehen willst; Zusammenfassungen nach Spieltag geordnet.\n- Dein Land und der VPN-Status stehen oben auf dem Bildschirm.\n- Korrekturen für Fire TV und Android-Boxen.",
+    "es": "Las actualizaciones llegan desde la app, y Ralenti tiene su dirección: ralenti.app.\n- Nuevas competiciones: Süper Lig, Betclic Élite, EuroLeague, Top 14, Seis Naciones, Nations Championship, Thai League 1, V.League 1 y ASEAN Cup.\n- Ralenti se instala también en el móvil y habla portugués.\n- Un nuevo verde «césped de noche», ajustes en pestañas.\n- Un reproductor más fluido, en 1080p por defecto.\n- Elige los equipos a seguir en cada liga; los resúmenes se ordenan por jornada.\n- Tu país y el estado del VPN aparecen arriba de la pantalla.\n- Correcciones para Fire TV y los boxes Android.",
+    "it": "Gli aggiornamenti arrivano dall'app, e Ralenti ha il suo indirizzo: ralenti.app.\n- Nuove competizioni: Süper Lig, Betclic Élite, EuroLeague, Top 14, Sei Nazioni, Nations Championship, Thai League 1, V.League 1 e ASEAN Cup.\n- Ralenti si installa anche sul telefono e parla portoghese.\n- Un nuovo verde «prato di notte», impostazioni in schede.\n- Un player più fluido, in 1080p di base.\n- Scegli le squadre da seguire in ogni campionato; gli highlights sono ordinati per giornata.\n- Il tuo paese e lo stato della VPN compaiono in alto.\n- Correzioni per Fire TV e i box Android.",
+    "pt": "As atualizações chegam pela app, e o Ralenti tem o seu endereço: ralenti.app.\n- Novas competições: Süper Lig, Betclic Élite, EuroLeague, Top 14, Seis Nações, Nations Championship, Thai League 1, V.League 1 e ASEAN Cup.\n- O Ralenti instala-se também no telemóvel e fala português.\n- Um novo verde «relvado à noite», definições em separadores.\n- Um leitor mais fluido, em 1080p por omissão.\n- Escolhe as equipas a seguir em cada liga; os resumos ficam arrumados por jornada.\n- O teu país e o estado da VPN aparecem no topo do ecrã.\n- Correções para Fire TV e boxes Android.",
+    "pt-BR": "As atualizações chegam pelo app, e o Ralenti tem seu endereço: ralenti.app.\n- Novas competições: Süper Lig, Betclic Élite, EuroLeague, Top 14, Seis Nações, Nations Championship, Thai League 1, V.League 1 e ASEAN Cup.\n- O Ralenti também pode ser instalado no celular e fala português.\n- Um novo verde \"gramado à noite\", configurações em abas.\n- Um player mais fluido, em 1080p por padrão.\n- Escolha os times a seguir em cada liga; os resumos ficam organizados por rodada.\n- Seu país e o estado da VPN aparecem no topo da tela.\n- Correções para Fire TV e TV boxes Android.",
+    "th": "อัปเดตได้จากในแอป และ Ralenti มีที่อยู่ของตัวเอง: ralenti.app\n- รายการใหม่: Süper Lig, Betclic Élite, EuroLeague, Top 14, Six Nations, Nations Championship, Thai League 1, V.League 1 และ ASEAN Cup\n- ติดตั้งบนโทรศัพท์ได้ด้วย และพูดภาษาโปรตุเกส\n- โฉมใหม่สีเขียว \"สนามยามค่ำ\" การตั้งค่าเป็นแท็บ\n- เครื่องเล่นลื่นขึ้น ความละเอียด 1080p เป็นค่าเริ่มต้น\n- เลือกทีมที่จะติดตามในแต่ละลีก ไฮไลต์จัดเรียงตามนัด\n- ประเทศของคุณและสถานะ VPN แสดงที่ด้านบนของหน้าจอ\n- แก้ไขสำหรับ Fire TV และกล่อง Android",
+    "vi": "Cập nhật ngay trong ứng dụng, và Ralenti có địa chỉ riêng: ralenti.app.\n- Giải mới: Süper Lig, Betclic Élite, EuroLeague, Top 14, Six Nations, Nations Championship, Thai League 1, V.League 1 và ASEAN Cup.\n- Ralenti cài được cả trên điện thoại, và nói tiếng Bồ Đào Nha.\n- Giao diện xanh \"sân cỏ về đêm\" mới, cài đặt chia thẻ.\n- Trình phát mượt hơn, mặc định 1080p.\n- Chọn đội muốn theo dõi ở mỗi giải; tóm tắt xếp theo vòng đấu.\n- Nước của bạn và trạng thái VPN hiện ở đầu màn hình.\n- Sửa lỗi cho Fire TV và các hộp Android."
+   }
+  },
+  {
+   "version": "0.4",
+   "releases": [
+    "0.4.0"
+   ],
+   "date": "2026-12-06",
+   "notes": {
+    "fr": "La Ligue des nations, et des coupes d'Europe bien plus complètes.\n- La disponibilité par pays est demandée à YouTube lui-même.\n- Si le lecteur refuse une vidéo, Ralenti essaie une autre version du même match.\n- Avance rapide plus fluide.",
+    "en": "The Nations League, and far more complete European cups.\n- Availability by country is asked of YouTube itself.\n- If the player refuses a video, Ralenti tries another version of the same game.\n- Smoother fast-forward.",
+    "de": "Die Nations League und viel vollständigere Europapokale.\n- Die Verfügbarkeit pro Land wird bei YouTube selbst abgefragt.\n- Lehnt der Player ein Video ab, versucht Ralenti eine andere Version desselben Spiels.\n- Flüssigeres Vorspulen.",
+    "es": "La Nations League, y copas europeas mucho más completas.\n- La disponibilidad por país se le pregunta al propio YouTube.\n- Si el reproductor rechaza un vídeo, Ralenti prueba otra versión del mismo partido.\n- Avance rápido más fluido.",
+    "it": "La Nations League e coppe europee molto più complete.\n- La disponibilità per paese viene chiesta direttamente a YouTube.\n- Se il player rifiuta un video, Ralenti prova un'altra versione della stessa partita.\n- Avanzamento rapido più fluido.",
+    "pt": "A Liga das Nações, e taças europeias muito mais completas.\n- A disponibilidade por país é perguntada ao próprio YouTube.\n- Se o leitor recusar um vídeo, o Ralenti tenta outra versão do mesmo jogo.\n- Avanço rápido mais fluido.",
+    "pt-BR": "A Liga das Nações, e copas europeias muito mais completas.\n- A disponibilidade por país é perguntada ao próprio YouTube.\n- Se o player recusar um vídeo, o Ralenti tenta outra versão do mesmo jogo.\n- Avanço rápido mais fluido.",
+    "th": "เนชันส์ลีก และถ้วยยุโรปที่ครบขึ้นมาก\n- ถาม YouTube โดยตรงว่าดูได้ในประเทศใดบ้าง\n- ถ้าเครื่องเล่นไม่ยอมเล่นวิดีโอ Ralenti จะลองเวอร์ชันอื่นของแมตช์เดียวกัน\n- กรอไปข้างหน้าลื่นขึ้น",
+    "vi": "Nations League, và các cúp châu Âu đầy đủ hơn nhiều.\n- Hỏi thẳng YouTube video xem được ở nước nào.\n- Nếu trình phát từ chối một video, Ralenti thử bản khác của cùng trận.\n- Tua nhanh mượt hơn."
+   }
+  },
+  {
+   "version": "0.3",
+   "releases": [
+    "0.3.0"
+   ],
+   "date": "2026-12-06",
+   "notes": {
+    "fr": "Les coupes d'Europe, un écran d'accueil, et le changement de pays dans ton VPN.",
+    "en": "The European cups, a welcome screen, and switching country in your VPN.",
+    "de": "Die Europapokale, ein Begrüßungsbildschirm und der Länderwechsel in deinem VPN.",
+    "es": "Las copas europeas, una pantalla de bienvenida y el cambio de país en tu VPN.",
+    "it": "Le coppe europee, una schermata di benvenuto e il cambio di paese nella tua VPN.",
+    "pt": "As taças europeias, um ecrã de boas-vindas e a mudança de país na tua VPN.",
+    "pt-BR": "As copas europeias, uma tela de boas-vindas e a troca de país na sua VPN.",
+    "th": "ถ้วยยุโรป หน้าต้อนรับ และการเปลี่ยนประเทศใน VPN ของคุณ",
+    "vi": "Các cúp châu Âu, màn hình chào mừng, và đổi nước trong VPN của bạn."
+   }
+  },
+  {
+   "version": "0.2",
+   "releases": [
+    "0.2.0"
+   ],
+   "date": "2026-12-05",
+   "notes": {
+    "fr": "Première version de Ralenti pour Android TV : les résumés de 9 championnats depuis une trentaine de chaînes YouTube officielles, sans algorithme, dans un lecteur intégré.",
+    "en": "Ralenti's first version for Android TV: highlights of 9 leagues from some thirty official YouTube channels, no algorithm, in a built-in player.",
+    "de": "Die erste Version von Ralenti für Android TV: Zusammenfassungen von 9 Ligen aus rund dreißig offiziellen YouTube-Kanälen, ohne Algorithmus, in einem eingebauten Player.",
+    "es": "Primera versión de Ralenti para Android TV: los resúmenes de 9 ligas desde una treintena de canales oficiales de YouTube, sin algoritmo, en un reproductor integrado.",
+    "it": "La prima versione di Ralenti per Android TV: gli highlights di 9 campionati da una trentina di canali YouTube ufficiali, senza algoritmo, in un player integrato.",
+    "pt": "A primeira versão do Ralenti para Android TV: os resumos de 9 ligas a partir de cerca de trinta canais oficiais do YouTube, sem algoritmo, num leitor integrado.",
+    "pt-BR": "A primeira versão do Ralenti para Android TV: os resumos de 9 ligas a partir de uns trinta canais oficiais do YouTube, sem algoritmo, num player integrado.",
+    "th": "Ralenti เวอร์ชันแรกสำหรับ Android TV: ไฮไลต์ 9 ลีกจากช่อง YouTube ทางการราวสามสิบช่อง ไม่มีอัลกอริทึม ในเครื่องเล่นในตัว",
+    "vi": "Phiên bản đầu tiên của Ralenti cho Android TV: tóm tắt 9 giải từ khoảng ba mươi kênh YouTube chính thức, không thuật toán, trong trình phát tích hợp."
+   }
+  }
+ ]
+}

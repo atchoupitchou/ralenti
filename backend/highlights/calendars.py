@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo
 
 from .classify import _ALIAS_RE, _ALIASES, normalize
 
-TZ = {"superlig": "Europe/Istanbul", "vleague": "Asia/Ho_Chi_Minh", "top14": "Europe/Paris",
+TZ = {"superlig": "Europe/Istanbul", "j1": "Asia/Tokyo", "vleague": "Asia/Ho_Chi_Minh", "top14": "Europe/Paris",
       "championscup": "Europe/Paris", "challengecup": "Europe/Paris", "sixnations": "Europe/London"}
 LATE_DAYS = 3      # highlights published up to this many days after a round's last game
 NEAREST_DAYS = 10  # beyond this from every round, the game is left without one
@@ -35,7 +35,7 @@ def _calendars() -> dict[str, list[tuple[date, date, dict, list]]]:
                 rounds = next((c.get("rounds") for k, c in data.items() if k in rounds.split() and isinstance(c, dict)),
                               None)
             units = [(r["start"], r["end"], {"md": r["n"]}) for r in rounds or [] if isinstance(r, dict)]
-            units += [(p["start"], p["end"], {"stage": p["stage"]}) for p in cal.get("phases", [])]
+            units += [(p["start"], p["end"], {"stage": p["stage"]}) for p in cal.get("phases", []) if p.get("stage")]
             if units:
                 out.setdefault(lg, []).extend(
                     (date.fromisoformat(s), date.fromisoformat(e), rnd, cal.get("exceptions", []))
@@ -80,6 +80,12 @@ def round_for(league: str, teams: list[str], when: int) -> dict | None:
     inside = [u for u in units if u[0] <= day <= u[1] + timedelta(days=LATE_DAYS)]
     if inside:
         return max(inside, key=lambda u: u[0])[2]
-    dist, rnd = min(((min(abs((day - u[0]).days), abs((day - u[1]).days)), u[2]) for u in units),
-                    key=lambda x: x[0])
+    dist, unit = min(((min(abs((day - u[0]).days), abs((day - u[1]).days)), u) for u in units),
+                     key=lambda x: x[0])
+    rnd = unit[2]
+    # Between a known round and one whose dates aren't typed in yet (J1: 19 and 20): no guess.
+    known = {u[2]["md"] for u in units if "md" in u[2]}
+    side = rnd.get("md", 0) + (1 if day > unit[1] else -1)
+    if "md" in rnd and side not in known and min(known) < side < max(known):
+        return None
     return rnd if dist <= NEAREST_DAYS else None

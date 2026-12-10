@@ -270,6 +270,19 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
                         targetId = target?.takeIf { it.first == shelf.key }?.second, focus = focus,
                         rowScroll = rowScroll, onFocused = { heroId = it })
                 }
+                // Under the last row: where the other competitions are.
+                if (leagueKey == null) item(key = "more") {
+                    Surface(
+                        onClick = actions.openLeagueSettings,
+                        modifier = Modifier.padding(start = EDGE - 10.dp, top = 6.dp),
+                        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(8.dp)),
+                        colors = ClickableSurfaceDefaults.colors(containerColor = Color.Transparent, contentColor = Muted,
+                            focusedContainerColor = Color.White, focusedContentColor = Bg),
+                    ) {
+                        Text(stringResource(R.string.more_leagues), fontSize = 15.sp,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp))
+                    }
+                }
             } }
         }
         if (railOpen) Box(Modifier.fillMaxSize().background(Bg.copy(alpha = 0.6f)))  // dims the games behind
@@ -306,10 +319,11 @@ private fun EmptyHome(state: UiState, actions: Actions, onRefresh: () -> Unit) {
 internal fun leagueCode(lg: League) = when (lg.key) {
     "nba" -> "NBA"; "epl" -> "PL"; "laliga" -> "LL"; "seriea" -> "SA"; "bundesliga" -> "BL"; "ligue1" -> "L1"
     "eredivisie" -> "ED"; "ligaportugal" -> "LP"; "saudi" -> "SPL"; "superlig" -> "SL"
+    "proleague" -> "JPL"; "gsl" -> "GSL"
     "betclicelite" -> "BE"; "euroleague" -> "EL"
     "top14" -> "T14"; "sixnations" -> "6N"; "nationschamp" -> "NC"
     "ucl" -> "UCL"; "uel" -> "UEL"; "uecl" -> "ECL"; "unl" -> "UNL"
-    "thaileague" -> "T1"; "vleague" -> "VL"; "aseancup" -> "AFF"
+    "j1" -> "J1"; "thaileague" -> "T1"; "vleague" -> "VL"; "aseancup" -> "AFF"
     "ligamx" -> "MX"; "mls" -> "MLS"; "lpf" -> "LPF"; "brasileirao" -> "BR"
     "championscup" -> "CC"; "challengecup" -> "ChC"
     else -> lg.name.take(3).uppercase()

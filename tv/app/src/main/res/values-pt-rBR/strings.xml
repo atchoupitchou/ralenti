@@ -40,7 +40,7 @@
     <string name="available_in">disponível em: %1$s</string>
     <string name="step_n">Passo %1$d de %2$d</string>
     <string name="onb_leagues_t">Quais ligas você acompanha?</string>
-    <string name="onb_leagues_h">Escolha quantas quiser. A tela inicial mostra nesta ordem.</string>
+    <string name="onb_leagues_h">Uma escolha pronta para começar. Depois você pode marcar as ligas uma a uma em Configurações › Ligas.</string>
     <string name="onb_length_t">Qual duração você prefere?</string>
     <string name="onb_length_h">Quando um canal tem, ela aparece primeiro.</string>
     <string name="onb_lang_t">Em qual idioma?</string>
@@ -255,4 +255,23 @@
     <string name="blocked_only">Visível só a partir de: %1$s</string>
     <string name="update_reopen">Depois de instalar, a TV volta ao app anterior: abra o Ralenti de novo.</string>
     <string name="vpn_auto">Automático</string>
+    <string name="presets_t">Predefinições</string>
+    <string name="presets_h">Um OK escolhe suas ligas. Marcar ou desmarcar abaixo torna a lista sua.</string>
+    <string name="preset_essential">O essencial</string>
+    <string name="preset_essential_h">As 5 grandes ligas e a Champions League</string>
+    <string name="preset_scout">Olheiro</string>
+    <string name="preset_scout_h">Todo o futebol da Europa e das Américas, mais Arábia Saudita e Japão</string>
+    <string name="preset_all">Tudo</string>
+    <string name="preset_all_h">Futebol, basquete, rúgbi</string>
+    <string name="preset_custom">Personalizado</string>
+    <string name="preset_custom_h">Sua própria lista, marcada abaixo. Ligas novas não entram.</string>
+    <string name="preset_home">+ %1$s (seu país)</string>
+    <string name="preset_count">%1$d competições · ~%2$d jogos por semana</string>
+    <string name="region_middle_east">Oriente Médio</string>
+    <string name="more_leagues">Mais competições: Configurações › Ligas</string>
+    <string name="phone_presets_h">Toque em uma predefinição para escolher suas ligas. Marcar ou desmarcar abaixo torna a lista sua.</string>
+    <string name="tab_news">Novidades</string>
+    <string name="test_on">Versões de teste ativadas: o Ralenti vai oferecer as versões em teste.</string>
+    <string name="test_off">Versões de teste desativadas.</string>
+    <string name="test_badge">teste</string>
 </resources>

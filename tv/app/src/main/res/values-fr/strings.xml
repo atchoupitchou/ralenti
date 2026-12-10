@@ -41,7 +41,7 @@
     <string name="available_in">disponible dans : %1$s</string>
     <string name="step_n">Étape %1$d sur %2$d</string>
     <string name="onb_leagues_t">Tu suis quelles ligues ?</string>
-    <string name="onb_leagues_h">Coche-en autant que tu veux. L\'accueil les affiche dans cet ordre.</string>
+    <string name="onb_leagues_h">Un choix tout fait pour commencer. Tu pourras cocher les ligues une à une dans Réglages › Ligues.</string>
     <string name="onb_length_t">Tu préfères quelle durée ?</string>
     <string name="onb_length_h">Quand une chaîne la propose, elle passe en premier.</string>
     <string name="onb_lang_t">Dans quelle langue ?</string>
@@ -257,4 +257,23 @@
     <string name="blocked_only">Visible seulement depuis : %1$s</string>
     <string name="update_reopen">Après l\'installation, la TV revient à l\'appli d\'avant : rouvre Ralenti.</string>
     <string name="vpn_auto">Automatique</string>
+    <string name="presets_t">Préréglages</string>
+    <string name="presets_h">Un OK choisit tes ligues. Cocher ou décocher en dessous en fait ta liste à toi.</string>
+    <string name="preset_essential">L\'essentiel</string>
+    <string name="preset_essential_h">Les 5 grands championnats et la Ligue des champions</string>
+    <string name="preset_scout">Scout</string>
+    <string name="preset_scout_h">Tout le foot d\'Europe et d\'Amérique, plus l\'Arabie saoudite et le Japon</string>
+    <string name="preset_all">Tout</string>
+    <string name="preset_all_h">Foot, basket, rugby</string>
+    <string name="preset_custom">Personnalisé</string>
+    <string name="preset_custom_h">Ta liste à toi, cochée en dessous. Les nouvelles ligues n\'y entrent pas.</string>
+    <string name="preset_home">+ %1$s (ton pays)</string>
+    <string name="preset_count">%1$d compétitions · ~%2$d matchs par semaine</string>
+    <string name="region_middle_east">Moyen-Orient</string>
+    <string name="more_leagues">Plus de compétitions : Réglages › Ligues</string>
+    <string name="phone_presets_h">Touche un préréglage pour choisir tes ligues. Cocher ou décocher en dessous en fait ta liste à toi.</string>
+    <string name="tab_news">Nouveautés</string>
+    <string name="test_on">Versions de test activées : Ralenti proposera les versions en test.</string>
+    <string name="test_off">Versions de test désactivées.</string>
+    <string name="test_badge">test</string>
 </resources>

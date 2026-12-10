@@ -4,6 +4,7 @@
 - EuroLeague (its official API): the season's games, round by round.
 - MLS (mlssoccer.com's stats API): regular season matchdays, then the playoff rounds.
 - Saudi Pro League (the league's fantasy game): gameweeks.
+- J1 League (data.j-league.or.jp, one page for the season): rounds and kick-off times (JST).
 
 Games land in ext_matches with the columns rounds.annotate reads from fd_matches (stage, matchday,
 our team keys), at most once an hour per competition. A failure only leaves the rounds out.
@@ -24,6 +25,7 @@ from .matches import ensure_schema, team_key
 log = logging.getLogger(__name__)
 
 FETCH_EVERY = 3600
+EVERY = {"j1": 86400}  # the J.League's site: once a day is plenty
 UA = "ralenti-crawler"
 
 SCHEMA = """
@@ -144,7 +146,46 @@ def saudi(now: datetime) -> list[tuple]:
             for f in _get(f"{base}/fixtures/") if f.get("kickoff_time") and f.get("event")]
 
 
+# data.j-league.or.jp's short names (full-width letters as it writes them) -> teams.py keys.
+J1_CLUBS = {"鹿島": "KAS", "柏": "KSW", "浦和": "URA", "FC東京": "FCT", "東京Ｖ": "VER", "町田": "MAC",
+            "川崎Ｆ": "KAW", "横浜FM": "YFM", "千葉": "JEF", "水戸": "MIT", "清水": "SHI", "名古屋": "NAG",
+            "京都": "KYO", "Ｇ大阪": "GAM", "Ｃ大阪": "CER", "神戸": "KOB", "岡山": "OKA", "広島": "HIR",
+            "福岡": "FUK", "長崎": "NGS"}
+
+
+def j1(now: datetime) -> list[tuple]:
+    """The J.League's data site: every J1 game of the season, its round ("第１９節第１日") and, once
+    set, its kick-off in Japan's time. Games without a time yet are left to the calendar."""
+    import html
+    import re
+    import unicodedata
+    year = now.year if now.month >= 7 else now.year - 1
+    req = urllib.request.Request(f"https://data.j-league.or.jp/SFMS01/search?competition_years={year}"
+                                 "&competition_frame_ids=1", headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        page = r.read().decode("utf-8", "replace")
+    jst = timezone(timedelta(hours=9))
+    out = []
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S):
+        cells = [html.unescape(re.sub(r"<[^>]+>", "", c)).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+        if len(cells) < 8 or "節" not in cells[2]:
+            continue
+        md = re.search(r"第(\d+)節", unicodedata.normalize("NFKC", cells[2]))
+        day = re.match(r"(\d\d)/(\d\d)/(\d\d)", cells[3])
+        hm = re.match(r"(\d{1,2}):(\d\d)", cells[4])
+        if not (md and day and hm):
+            continue
+        y, mo, d = (int(x) for x in day.groups())
+        kickoff = int(datetime(2000 + y, mo, d, int(hm.group(1)), int(hm.group(2)), tzinfo=jst).timestamp())
+        home, away = J1_CLUBS.get(cells[5]), J1_CLUBS.get(cells[7])
+        out.append((f"{md.group(1)}-{home or cells[5]}-{away or cells[7]}", kickoff, int(md.group(1)), None,
+                    [home, cells[5]], [away, cells[7]]))
+    return out
+
+
 def _key(league: str, names: list) -> str | None:
+    if league == "j1":
+        return names[0]  # j1() gives the key itself
     lg = "ucl" if league in ("uel", "uecl") else league  # club cups: "league:KEY", as for the Champions League
     if league == "unl":
         from .classify import _ALIAS_RE, _ALIASES, normalize
@@ -167,10 +208,11 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
     jobs["euroleague"] = lambda: euroleague(nowdt)
     jobs["mls"] = lambda: mls(nowdt)
     jobs["saudi"] = lambda: saudi(nowdt)
+    jobs["j1"] = lambda: j1(nowdt)
     stored = 0
     for league, job in jobs.items():
         last = db.execute("SELECT v FROM meta WHERE k=?", (f"ext_fetched:{league}",)).fetchone()
-        if last and now - int(last[0]) < FETCH_EVERY:
+        if last and now - int(last[0]) < EVERY.get(league, FETCH_EVERY):
             continue
         try:
             games = job()
@@ -181,8 +223,8 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
         for gid, kickoff, md, stage, home, away in games:
             hk, ak = _key(league, home), _key(league, away)
             for k, n in ((hk, home), (ak, away)):
-                if k is None and n[0] and "TBC" not in n[0]:
-                    missed.add(n[0])
+                if k is None and (n[0] or n[-1]) and "TBC" not in (n[0] or n[-1]):
+                    missed.add(n[0] or n[-1])
             db.execute("INSERT OR REPLACE INTO ext_matches VALUES (?,?,?,?,?,?,?,?)",
                        (f"{league}:{gid}", league, kickoff, md, stage, hk, ak, now))
             stored += 1

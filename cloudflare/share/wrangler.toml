@@ -1,0 +1,11 @@
+name = "ralenti-share"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+
+# Shared links to a game: ralenti.app/tv/m/<id> (and the test channel's /tv-test/m/<id>).
+routes = [
+  { pattern = "ralenti.app/tv/m/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/tv-test/m/*", zone_name = "ralenti.app" },
+]

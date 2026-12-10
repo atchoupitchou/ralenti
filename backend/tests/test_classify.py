@@ -77,16 +77,16 @@ def test_format():
 @pytest.mark.parametrize("title,src,cup,teams", [
     ("Le résumé de Paris SG / Roma - Ligue des champions 2026-27 (J5)", "canalsport", "ucl", ("ligue1:PSG", "seriea:ROM")),
     ("Club Brugge vs. Liverpool: Extended Highlights | UCL League Phase MD 5 | CBS Sports Golazo", "golazo", "ucl",
-     ("europe:CLB", "epl:LIV")),
+     ("proleague:CLB", "epl:LIV")),
     ("Lille-Bayern Monaco 2-1: gol e highlights | Champions League", "skyit", "ucl", ("ligue1:LOSC", "bundesliga:FCB")),
     ("Bodø/Glimt vs LASK | UEFA Champions League Highlights | Matchday 5 | 2026-2027", "daznfootball", "ucl",
      ("europe:BOD", "europe:LASK")),
     ("Resumo: Viktoria Plzen 4-0 Benfica - UEFA Europa League 2026/27 | sport tv", "sporttv", "uel",
      ("europe:PLZ", "ligaportugal:SLB")),
     ("MELHORES MOMENTOS: OLYMPIAKOS 2 x 4 MILAN | EUROPA LEAGUE 26/27 | 5ª RODADA", "cazetv", "uel",
-     ("europe:OLY", "seriea:MIL")),
+     ("gsl:OLY", "seriea:MIL")),
     ("Gent v Crvena Zvezda | Highlights | UEFA Europa Conference League 2026/27", "stansport", "uecl",
-     ("europe:GNT", "europe:CZV")),
+     ("proleague:GNT", "europe:CZV")),
     ("Hearts v AS Monaco | Highlights | UEFA Europa Conference League 2026/27", "stansport", "uecl",
      ("europe:HEA", "ligue1:ASM")),
 ])
@@ -405,3 +405,119 @@ def test_americas_descriptions_ignored():
     r = classify("ARGENTINOS 1 - 2 INDEPENDIENTE | Resumen del partido | #TorneoMercadoLibre Clausura 2026", S["lpf"],
                  duration=600, published=when, description="¡El Rojo ganó en La Paternal y pasó a Cuartos de Final!")
     assert r and r.teams == ("ARG", "IND")
+
+
+# Champions League clubs, kept for their C1 highlights only (Source.only).
+@pytest.mark.parametrize("title,src,duration,teams", [
+    ("HIGHLIGHTS | Real Madrid 4-1 RB Leipzig | Champions League", "realmadrid", 71, ("laliga:RMA", "bundesliga:RBL")),
+    ("📺 ÖZET | Galatasaray 1-0 Aston Villa (Spikersiz Doğal Ambiyans) #GSvAVL #UCL", "galatasaray", 117,
+     ("superlig:GAL", "epl:AVL")),
+    ("#UCL HIGHLIGHTS | Slavia - Arsenal 1:2", "slavia", 119, ("europe:SLA", "epl:ARS")),
+    ("Defeat at the Allianz Arena | FC Bayern vs. Slavia Praha 3-5 | Champions League Match Recap", "bayern", 120,
+     ("bundesliga:FCB", "europe:SLA")),
+    ("RETOUR EN FORCE EN LIGUE DES CHAMPIONS I PSG 6-1 BRATISLAVA", "psg", 90, ("ligue1:PSG", "europe:SLO")),
+    ("Maç Özeti: Shakhtar Donetsk 0-1 Fenerbahçe | UEFA Şampiyonlar Ligi 5. hafta", "fenerbahce", 107,
+     ("europe:SHA", "superlig:FEN")),
+    ("Le résumé vidéo de LOSC - Real Betis en Champions League (2-3) 🎬🌟", "losc", 120, ("ligue1:LOSC", "laliga:BET")),
+    ("CLUB BRUGGE - LIVERPOOL | HIGHLIGHTS | CHAMPIONS LEAGUE 2026-2027", "brugge", 120, ("proleague:CLB", "epl:LIV")),
+])
+def test_ucl_clubs(title, src, duration, teams):
+    r = c(title, src, duration=duration)
+    assert r and r.league == "ucl" and r.teams == teams
+
+
+@pytest.mark.parametrize("title,src,duration", [
+    ("HIGHLIGHTS | FC BARCELONA 6 vs 0 SERVETTE WOMEN | UEFA WOMEN'S CHAMPIONS LEAGUE🔵🔴", "barca", 190),
+    ("BENFICA 2-3 ROMA | Uefa Women's Champions League 2026-27", "roma", 117),
+    ("🔥MATCH PREVIEW: FC BARCELONA vs MANCHESTER CITY 🔥| UEFA CHAMPIONS LEAGUE 26/27", "barca", 499),
+    ("Inside our trip to Lille! 🎥 | Behind the Scenes vs OSC Lille | Champions League", "bayern", 719),
+    ("WARMING-UP 🔥 | Feyenoord - FC Porto | Champions League 26/27", "feyenoord", 475),
+    ("CLUB BRUGGE | EUROPEAN TOUR | CHAMPIONS LEAGUE: PSV - CLUB BRUGGE | 2026-2027", "brugge", 148),
+    ("#UCL OHLASY | David Jurásek po Villarrealu", "slavia", 93),
+    ("Robben, Lewandowski & Co. ON FIRE! 🤯 | FC Bayern vs. Arsenal FC | Champions League Highlights 2017", "bayern", 240),
+    ("Le LOSC tenu en échec par Bodø/Glimt en Champions League (0-0) malgré un domination globale 🤝", "losc", 129),
+    # their league games: not this source's competition
+    ("Olise the difference as Bayern return top | Bayern Munich 1-0 Paderborn | Bundesliga Highlights", "bayern", 120),
+    ("VILLARREAL-SABAH | IÑIGO PÉREZ POST-PARTIDO | CHAMPIONS", "villarreal", 761),
+])
+def test_ucl_clubs_rejects(title, src, duration):
+    assert c(title, src, duration=duration) is None
+
+
+def test_handball_is_not_ligue1():
+    assert c("Résumé : NANTES reste AU CONTACT DU PSG en s'imposant à NÎMES", "beinfr", duration=755,
+             description="[📺 RÉSUMÉ VIDÉO] 🤾 #DaikinStarLigue \n👏 Le HBC Nantes s'impose") is None
+    assert c("Résumé : MONTPELLIER s'offre le DERBY face à TOULOUSE !", "beinfr", duration=549,
+             description="[📺RÉSUMÉ] 🤾‍♂️ #HandExtra \nLe derby d'Occitanie") is None
+
+
+# Belgium (Pro League's channel, French and Dutch) and Greece (titles in Greek).
+@pytest.mark.parametrize("title,src,teams,lang", [
+    ("Résumé | Union SG - KAA Gent - 2026-2027", "proleague", ("USG", "GNT"), "fr"),
+    ("Samenvatting | St. Liège - Club Brugge - 2026-2027", "proleague", ("STL", "CLB"), "nl"),
+    ("Résumé | KVC Westerlo - RAAL - 2026-2027", "proleague", ("WES", "RAAL"), "fr"),
+    ("Παναιτωλικός - Ατρόμητος 2 - 1 | Highlights - Stoiximan Super League - 07/12/2026 | MagentaTV", "magentagr",
+     ("PNT", "ATR"), "el"),
+    ("ΟΦΗ - ΠΟΤ Ηρακλής 2 - 0 | Highlights - Stoiximan Super League - 06/12/2026 | MagentaTV", "magentagr",
+     ("OFI", "IRA"), "el"),
+    ("Παναθηναϊκός - Άρης 2-0 | HIGHLIGHTS | Stoiximan Super League | ΣΠΟΡ FM TV", "sporfm", ("PAO", "ARI"), "el"),
+    ("Τα στιγμιότυπα του ΠΑΟΚ-Βόλος- PAOK TV", "paok", ("PAOK", "VOL"), "el"),
+    ("AEK – ΠΑΟΚ 3-2 | Highlights Super League 26/27 – MD12 | ΑΕΚ F.C.", "aek", ("AEK", "PAOK"), "el"),
+])
+def test_belgium_greece(title, src, teams, lang):
+    league = "proleague" if src == "proleague" else "gsl"
+    r = c(title, src, duration=360)
+    assert r and r.league == league and r.teams == teams and r.lang == lang
+
+
+@pytest.mark.parametrize("title,src", [
+    ("Résumé | RSCA Futures - FCV Dender  - 2026-2027", "proleague"),
+    ("Samenvatting | Jong Genk - Francs Borains - 2026-2027", "proleague"),
+    ("TOUS LES BUTS | Journée 13 - Jupiler Pro League", "proleague"),
+    ("Ντζίκι Βαρσοβίας - Ηρακλής 90 - 82 | HIGHLIGHTS | FIBA Europe Cup | ΣΠΟΡ FM TV", "sporfm"),
+    ("Μύκονος Betsson BC – Παναθηναϊκός AKTOR 72-89 | HIGHLIGHTS | Stoiximan GBL | ΣΠΟΡ FM TV", "sporfm"),
+    ("Καλαμάτα - ΠΑΟΚ 2-2 | HIGHLIGHTS |  Superbet Κύπελλο Ελλάδας | ΣΠΟΡ FM TV", "sporfm"),
+    ("Super League K17: ΑΕΚ-Καλαμάτα 6-1 | AEK F.C.", "aek"),
+    ("Η παρακάμερα του ΠΑΟΚ-Βόλος - PAOK TV", "paok"),
+    ("Τα στιγμιότυπα του ΠΑΟΚ-Παρτιζάν - PAOK TV", "paok"),
+    ("Μπάγερν Μονάχου - Σλάβια Πράγας 3-5 | Highlights - UEFA Champions League 26/27 - 8/12/26 | MagentaTV", "magentagr"),
+    ("Βιγιαρεάλ - Ρεάλ Σοσιεδάδ 3 - 1 | Highlights - LaLiga EA SPORTS 2026/27 - 05/12/2026 | MagentaTV", "magentagr"),
+])
+def test_belgium_greece_rejects(title, src):
+    assert c(title, src, duration=360) is None
+
+
+def test_pro_league_language_from_title():
+    # YouTube says "en" for both versions: the title's word decides.
+    r = c("Samenvatting | Union SG - KAA Gent - 2026-2027", "proleague", duration=360, audio_lang="en")
+    assert r and r.lang == "nl"
+    r = c("Résumé | Union SG - KAA Gent - 2026-2027", "proleague", duration=360, audio_lang="en")
+    assert r and r.lang == "fr"
+
+
+# Japan: J.LEAGUE International, English titles, often after a hook ("LATE COMEBACK! | ...").
+@pytest.mark.parametrize("title,teams", [
+    ("Urawa Reds vs Nagoya Grampus HIGHLIGHTS | J.League", ("URA", "NAG")),
+    ("LATE COMEBACK! | V-Varen Nagasaki vs Shimizu S-Pulse HIGHLIGHTS | J.League", ("NGS", "SHI")),
+    ("The Tokyo Classic DELIVERS! 🤩 | FC Machida Zelvia vs Tokyo Verdy HIGHLIGHTS | J.League", ("MAC", "VER")),
+    ("LATE DRAMA! 🤯 Yokohama F･Marinos vs Tokyo Verdy HIGHLIGHTS | J.League", ("YFM", "VER")),
+    ("The Tamagawa Clasico! 🤩 | FC TOKYO vs Kawasaki Frontale HIGHLIGHTS | J.League", ("FCT", "KAW")),
+])
+def test_j1(title, teams):
+    r = c(title, "jleague", duration=610)
+    assert r and r.league == "j1" and r.teams == teams and r.lang == "en"
+
+
+@pytest.mark.parametrize("title,dur", [
+    ("EIGHT-GOAL THRILLER! 👀 | Albirex Niigata vs Ventforet Kofu HIGHLIGHTS | J.League 2", 610),
+    ("GOALS GALORE ⚽️ | Every Goal In J3 - Match Week 21 | J.League", 677),
+    ("TIGHT MATCHES ALL AROUND! 👌 | Every Goal In U21 J.League - Match Week 9", 532),
+    ("LAST-MINUTE GOALKEEPER GOAL! 🤩 | Weekly Highlights Show - Matchweek 18 | J.League 2026/27", 842),
+    ("Sanfrecce Hiroshima v Vissel Kobe - Full Match | J.League", 6230),
+    ("KING KAZU RETURNS! 🥹 Fukushima United FC vs FC Ryukyu HIGHLIGHTS | J.League", 600),
+    ("SUPER LATE DRAMA! | Kawasaki Frontale vs. Gamba Osaka | 2024 Throwback", 874),
+    ("Yuya Osako fires Vissel Kobe ahead vs Sanfrecce Hiroshima! 👌  #jleague", 16),
+    ("10 Minutes Of The BEST Goals From The Osaka Derby 🤯 Gamba Osaka v Cerezo Osaka | J.League", 606),
+])
+def test_j1_rejects(title, dur):
+    assert c(title, "jleague", duration=dur) is None

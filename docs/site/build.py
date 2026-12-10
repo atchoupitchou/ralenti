@@ -1,7 +1,7 @@
 """Builds the ralenti.app install site in every language the app speaks.
 
 French lives at the root (the address people type in Downloader), the others under /en/, /de/,
-/es/, /it/, /pt/, /pt-br/, /th/, /vi/. On a first visit to the root, a browser in another language is offered its own page
+/es/, /it/, /pt/, /pt-br/, /nl/, /tr/, /el/, /ja/, /th/, /vi/. On a first visit to the root, a browser in another language is offered its own page
 (English when we don't speak it) without being moved, so search engines index the French page;
 a language picked on the site is remembered and honoured at once.
 
@@ -12,7 +12,7 @@ from pathlib import Path
 from string import Template
 
 OUT = Path(__file__).resolve().parent.parent / "install"
-LANGS = ["fr", "en", "de", "es", "it", "pt", "pt-BR", "th", "vi"]
+LANGS = ["fr", "en", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "ja", "th", "vi"]
 ROOT_LANG = "fr"
 
 
@@ -42,7 +42,8 @@ T: dict[str, dict[str, str]] = {
         get_tv="Rien à installer : Ralenti s’ouvre dans le navigateur de la télé. Ajoute-le aux favoris pour le"
                " retrouver.",
         get_ios="Rien à installer : ouvre Ralenti dans Safari, puis <b>Partager → Sur l’écran d’accueil</b>.",
-        open_web="Ouvrir la version web",
+        open_web="Regarder dans le navigateur",
+        or_web="ou regarder dans le navigateur",
         install_tv="Installer sur ma télé",
         get_desk="Pour ta télé : tape <code>ralenti.app/tv</code> dans son navigateur (Samsung, LG), ou "
                  "installe l’appli sur Android TV.",
@@ -143,6 +144,7 @@ T: dict[str, dict[str, str]] = {
         who_ask_btn='Poser ta question',
         source="code source",
         fonts="polices Big Shoulders et Barlow sous licence SIL Open Font",
+        news='Nouveautés',
         dev_atv="Android TV, Google TV",
         dev_desk="Ordinateur",
         dev_ios="iPhone, iPad",
@@ -169,7 +171,8 @@ T: dict[str, dict[str, str]] = {
         open="Open Ralenti",
         get_tv="Nothing to install: Ralenti opens in the TV’s browser. Bookmark it to find it again.",
         get_ios="Nothing to install: open Ralenti in Safari, then <b>Share → Add to Home Screen</b>.",
-        open_web="Open the web version",
+        open_web="Watch in the browser",
+        or_web="or watch in the browser",
         install_tv="Install on my TV",
         get_desk="For your TV: type <code>ralenti.app/tv</code> in its browser (Samsung, LG), or install the "
                  "app on Android TV.",
@@ -267,6 +270,7 @@ T: dict[str, dict[str, str]] = {
         who_ask_btn='Ask your question',
         source="source code",
         fonts="Big Shoulders and Barlow fonts under the SIL Open Font License",
+        news='What’s new',
         dev_atv="Android TV, Google TV",
         dev_desk="Computer",
         dev_ios="iPhone, iPad",
@@ -295,7 +299,8 @@ T: dict[str, dict[str, str]] = {
         get_tv="Nichts zu installieren: Ralenti öffnet sich im Browser des Fernsehers. Leg ein Lesezeichen an, "
                "um es wiederzufinden.",
         get_ios="Nichts zu installieren: Öffne Ralenti in Safari, dann <b>Teilen → Zum Home-Bildschirm</b>.",
-        open_web="Web-Version öffnen",
+        open_web="Im Browser ansehen",
+        or_web="oder im Browser ansehen",
         install_tv="Auf meinem Fernseher installieren",
         get_desk="Für deinen Fernseher: Gib <code>ralenti.app/tv</code> in seinem Browser ein (Samsung, LG) "
                  "oder installiere die App auf Android TV.",
@@ -399,6 +404,7 @@ T: dict[str, dict[str, str]] = {
         who_ask_btn='Frage stellen',
         source="Quellcode",
         fonts="Schriften Big Shoulders und Barlow unter der SIL Open Font License",
+        news='Neuigkeiten',
         dev_atv="Android TV, Google TV",
         dev_desk="Computer",
         dev_ios="iPhone, iPad",
@@ -427,7 +433,8 @@ T: dict[str, dict[str, str]] = {
                "encontrarlo.",
         get_ios="Nada que instalar: abre Ralenti en Safari y luego <b>Compartir → Añadir a pantalla de "
                 "inicio</b>.",
-        open_web="Abrir la versión web",
+        open_web="Ver en el navegador",
+        or_web="o ver en el navegador",
         install_tv="Instalar en mi tele",
         get_desk="Para tu tele: escribe <code>ralenti.app/tv</code> en su navegador (Samsung, LG) o instala la "
                  "app en Android TV.",
@@ -525,6 +532,7 @@ T: dict[str, dict[str, str]] = {
         who_ask_btn='Hacer una pregunta',
         source="código fuente",
         fonts="fuentes Big Shoulders y Barlow bajo licencia SIL Open Font",
+        news='Novedades',
         dev_atv="Android TV, Google TV",
         dev_desk="Ordenador",
         dev_ios="iPhone, iPad",
@@ -554,7 +562,8 @@ T: dict[str, dict[str, str]] = {
                "ritrovarlo.",
         get_ios="Niente da installare: apri Ralenti in Safari, poi <b>Condividi → Aggiungi alla schermata "
                 "Home</b>.",
-        open_web="Apri la versione web",
+        open_web="Guarda nel browser",
+        or_web="oppure guarda nel browser",
         install_tv="Installa sulla mia TV",
         get_desk="Per la tua TV: scrivi <code>ralenti.app/tv</code> nel suo browser (Samsung, LG) o installa "
                  "l’app su Android TV.",
@@ -653,6 +662,7 @@ T: dict[str, dict[str, str]] = {
         who_ask_btn='Fai una domanda',
         source="codice sorgente",
         fonts="font Big Shoulders e Barlow con licenza SIL Open Font",
+        news='Novità',
         dev_atv="Android TV, Google TV",
         dev_desk="Computer",
         dev_ios="iPhone, iPad",
@@ -682,7 +692,8 @@ T: dict[str, dict[str, str]] = {
                "encontrares.",
         get_ios="Nada para instalar: abre o Ralenti no Safari e depois <b>Partilhar → Adicionar ao ecrã "
                 "principal</b>.",
-        open_web="Abrir a versão web",
+        open_web="Ver no navegador",
+        or_web="ou ver no navegador",
         install_tv="Instalar na minha TV",
         get_desk="Para a tua TV: escreve <code>ralenti.app/tv</code> no navegador dela (Samsung, LG) ou "
                  "instala a app na Android TV.",
@@ -780,6 +791,7 @@ T: dict[str, dict[str, str]] = {
         who_ask_btn='Fazer uma pergunta',
         source="código-fonte",
         fonts="tipos de letra Big Shoulders e Barlow com licença SIL Open Font",
+        news='Novidades',
         dev_atv="Android TV, Google TV",
         dev_desk="Computador",
         dev_ios="iPhone, iPad",
@@ -803,7 +815,8 @@ T: dict[str, dict[str, str]] = {
         open='Abrir o Ralenti',
         get_tv='Nada para instalar: o Ralenti abre no navegador da TV. Salve nos favoritos para achar depois.',
         get_ios='Nada para instalar: abra o Ralenti no Safari e depois <b>Compartilhar → Adicionar à Tela de Início</b>.',
-        open_web='Abrir a versão web',
+        open_web="Assistir no navegador",
+        or_web="ou assistir no navegador",
         install_tv='Instalar na minha TV',
         get_desk='Para a sua TV: digite <code>ralenti.app/tv</code> no navegador dela (Samsung, LG) ou instale o app na Android TV.',
         other='Outro aparelho?',
@@ -886,6 +899,7 @@ T: dict[str, dict[str, str]] = {
         who_ask_btn='Fazer uma pergunta',
         source='código-fonte',
         fonts='fontes Big Shoulders e Barlow sob licença SIL Open Font',
+        news='Novidades',
         dev_atv='Android TV, Google TV',
         dev_desk='Computador',
         dev_ios='iPhone, iPad',
@@ -912,7 +926,8 @@ T: dict[str, dict[str, str]] = {
         open="เปิด Ralenti",
         get_tv="ไม่ต้องติดตั้งอะไร Ralenti เปิดในเบราว์เซอร์ของทีวีได้เลย บุ๊กมาร์กไว้เพื่อกลับมาเปิดอีกครั้ง",
         get_ios="ไม่ต้องติดตั้งอะไร เปิด Ralenti ใน Safari แล้วแตะ <b>แชร์ → เพิ่มไปยังหน้าจอโฮม</b>",
-        open_web="เปิดเวอร์ชันเว็บ",
+        open_web="ดูในเบราว์เซอร์",
+        or_web="หรือดูในเบราว์เซอร์",
         install_tv="ติดตั้งบนทีวีของฉัน",
         get_desk="สำหรับทีวี: พิมพ์ <code>ralenti.app/tv</code> ในเบราว์เซอร์ของทีวี (Samsung, LG)"
                  " หรือติดตั้งแอปบน Android TV",
@@ -1010,6 +1025,7 @@ T: dict[str, dict[str, str]] = {
         who_ask_btn="ถามคำถาม",
         source="ซอร์สโค้ด",
         fonts="ฟอนต์ Big Shoulders และ Barlow ภายใต้สัญญาอนุญาต SIL Open Font License",
+        news='มีอะไรใหม่',
         dev_atv="Android TV, Google TV",
         dev_desk="คอมพิวเตอร์",
         dev_ios="iPhone, iPad",
@@ -1037,7 +1053,8 @@ T: dict[str, dict[str, str]] = {
         open="Mở Ralenti",
         get_tv="Không cần cài gì: Ralenti mở trong trình duyệt của TV. Lưu dấu trang để mở lại.",
         get_ios="Không cần cài gì: mở Ralenti trong Safari, rồi chọn <b>Chia sẻ → Thêm vào MH chính</b>.",
-        open_web="Mở bản web",
+        open_web="Xem trên trình duyệt",
+        or_web="hoặc xem trên trình duyệt",
         install_tv="Cài trên TV của tôi",
         get_desk="Cho TV của bạn: gõ <code>ralenti.app/tv</code> trong trình duyệt của TV (Samsung, LG), hoặc"
                  " cài ứng dụng trên Android TV.",
@@ -1141,6 +1158,7 @@ T: dict[str, dict[str, str]] = {
         who_ask_btn="Đặt câu hỏi",
         source="mã nguồn",
         fonts="Phông chữ Big Shoulders và Barlow theo giấy phép SIL Open Font License",
+        news='Có gì mới',
         dev_atv="Android TV, Google TV",
         dev_desk="Máy tính",
         dev_ios="iPhone, iPad",
@@ -1149,6 +1167,521 @@ T: dict[str, dict[str, str]] = {
         sport_basketball="Bóng rổ",
         sport_football="Bóng đá",
         sport_rugby="Bóng bầu dục",
+    ),
+    "nl": dict(
+        title="Ralenti, alle samenvattingen van je wedstrijden op één plek",
+        description="Ralenti verzamelt de samenvattingen die competities en zenders op YouTube zetten, op "
+                    "Android TV, telefoon, Samsung- of LG-tv, iPhone en computer. Gratis, zonder reclame, "
+                    "zonder account.",
+        lang="Elk land heeft zijn commentatoren. Ralenti zet die in jouw taal vooraan en biedt de andere "
+             "versies aan als je wilt. De app zelf spreekt nog geen Nederlands: hij opent in het Engels.",
+        languages="Taal",
+        h1="Alle samenvattingen van je wedstrijden, <em>op één plek</em>",
+        lead="Nooit meer kanaal voor kanaal zoeken. Ralenti verzamelt de samenvattingen die competities en "
+             "zenders op YouTube zetten, voor de competities die jij volgt. Gratis, zonder reclame, zonder account.",
+        download="Download de app",
+        how="Zo installeer je hem",
+        get_atv="Voor Android TV en Google TV. Installeer hem in een paar minuten vanaf de tv.",
+        get_phone="Voor Android-telefoons. Installeren duurt een minuut.",
+        open="Open Ralenti",
+        get_tv="Niets te installeren: Ralenti opent in de browser van de tv. Zet hem bij je bladwijzers om "
+               "hem terug te vinden.",
+        get_ios="Niets te installeren: open Ralenti in Safari en kies dan <b>Deel → Zet op beginscherm</b>.",
+        open_web="Kijken in de browser",
+        or_web="of kijk in de browser",
+        install_tv="Installeren op mijn tv",
+        get_desk="Voor je tv: typ <code>ralenti.app/tv</code> in de browser van de tv (Samsung, LG), of "
+                 "installeer de app op Android TV.",
+        other="Een ander apparaat?",
+        open_src="Open source, op GitHub",
+        shot_alt="Het startscherm van Ralenti op een tv: de laatste wedstrijd groot, daarna een rij per competitie",
+        leagues="Kies je competities en hun volgorde: een rij per competitie op de tv, een filter per competitie"
+                " op de telefoon.",
+        leagues_t="Jouw competities",
+        length="Van een wedstrijd verschijnen vaak meerdere vormen: de doelpunten, de samenvatting, de "
+               "ingekorte wedstrijd. Ralenti speelt de vorm af die jij het liefst ziet.",
+        length_t="Jouw lengte",
+        lang_t="Jouw taal",
+        version="Versie {v} · {n} MB",
+        versions_alt="De versies van een wedstrijd, van de beste voor jou tot de minst geschikte",
+        versions_cap="Alle versies van een wedstrijd, de beste voor jou eerst.",
+        player_alt="Afspeelinstellingen: speler, resolutie, ondertitels",
+        player_cap="Video’s spelen in de app af, in 1080p, zonder ondertitels tenzij je ze wilt.",
+        cov="Voetbal, basketbal en rugby, voorlopig. Je kiest de jouwe de eerste keer dat je de app opent.",
+        cov_t="De competities",
+        phone="Dezelfde app werkt op een Android-telefoon. De feed zet de wedstrijden per dag, met een filter "
+              "per competitie en per vorm. Op de pagina van een wedstrijd staat de video bovenaan en de andere "
+              "versies eronder. Draai de telefoon om op volledig scherm te kijken.",
+        phone_t="Ook op je telefoon",
+        feed_alt="De feed van Ralenti op een telefoon, gefilterd op de Premier League",
+        feed_cap="De feed, dag per dag.",
+        game_alt="De pagina van een wedstrijd op een telefoon: de video bovenaan, de versies eronder",
+        game_cap="Een wedstrijd en al zijn versies.",
+        web="Op een Samsung- of LG-tv, een iPhone, een iPad of een computer opent Ralenti in de browser op "
+            "<code>ralenti.app/tv</code>. De afstandsbediening is alles wat je nodig hebt.",
+        web_t="De webversie, niets te installeren",
+        web_btn="Open ralenti.app/tv",
+        inst_t="Ralenti installeren",
+        inst_lead="Kies je apparaat, de stappen volgen.",
+        tv_t="Op Android TV of Google TV",
+        tv1="Installeer op de tv de app <b>Downloader</b> (van AFTVnews) uit de Play Store (op Fire TV: de Amazon Appstore).",
+        tv1_fire='Installeer op de Fire TV de app <b>Downloader</b> (van AFTVnews) uit de Amazon Appstore: zoek op “Downloader”.',
+        tv4_fire='Fire TV vraagt of Downloader apps mag installeren. Dat is normaal voor een app van buiten de Appstore: sta het toe (Instellingen → Mijn Fire TV → Opties voor ontwikkelaars → Onbekende apps installeren → Downloader).',
+        tv2="Open Downloader, typ <code>ralenti.app</code> in het adresveld en kies <b>Go</b>.",
+        tv3="Kies op deze pagina <b>Download de app</b>.",
+        tv4="Android vraagt of Downloader apps mag installeren. Dat is normaal voor een app van buiten de Play "
+            "Store: sta het toe (Instellingen → Apps → Beveiliging → Onbekende bronnen → Downloader).",
+        tv5="<b>Installeren</b>, dan <b>Openen</b>. Drie vragen (competities, lengte, taal) en je bent klaar.",
+        tv_other_t="Op de tv, andere manieren",
+        tv_other1="<b>Vanaf een telefoon</b>: download het bestand op de telefoon en stuur het naar de tv met de "
+                  "app “Send Files to TV”.",
+        tv_other2="<b>Vanaf een computer</b>: zet ADB-foutopsporing aan op de tv, dan <code>adb connect TV_IP</code>"
+                  " en <code>adb install ralenti.apk</code>.",
+        st_t="Op een Samsung- of LG-tv",
+        st1="Open de browser van de tv: <b>Internet</b> op Samsung, <b>Webbrowser</b> op LG.",
+        st2="Typ met de afstandsbediening <code>ralenti.app/tv</code> in de adresbalk.",
+        st3="Zet de pagina bij de bladwijzers van de browser. De volgende keer is Ralenti twee klikken ver.",
+        st4="Drie vragen (competities, lengte, taal) en je bent klaar.",
+        ios_t="Op iPhone of iPad",
+        io1="Open <code>ralenti.app/tv</code> in Safari.",
+        io2="Tik op <b>Deel</b> en dan op <b>Zet op beginscherm</b>.",
+        io3="Open Ralenti met het nieuwe icoon: hij opent op volledig scherm, als een app.",
+        ph_t="Op een Android-telefoon",
+        ph1="Open op de telefoon <code>ralenti.app</code> in de browser en kies <b>Download de app</b>.",
+        ph2="Open het gedownloade bestand. Android vraagt je de browser apps te laten installeren: sta het toe.",
+        ph3="<b>Installeren</b>, dan <b>Openen</b>. Dezelfde drie vragen, en je bent klaar.",
+        desk_t="Op een computer",
+        dk1="Open <code>ralenti.app/tv</code> in je browser. Niets te installeren.",
+        dk2="Om op de tv te kijken, kies je hierboven liever je tv in de lijst.",
+        updates="Ralenti werkt zichzelf bij vanuit de app. Als er een versie uitkomt, verschijnt bovenaan het "
+                "startscherm een groene knop (of in Instellingen → Over). Android vraagt je te bevestigen, en je "
+                "instellingen blijven. De eerste keer moet je Ralenti toestaan apps te installeren.",
+        updates_t="Updates",
+        updates_old="Heb je een versie ouder dan 0.5, installeer dan nog één keer met Downloader. Die vervangt "
+                    "de oude en houdt je instellingen.",
+        lim_t="Goed om te weten voor je begint",
+        lim1="Ralenti stuurt geen meldingen: je opent hem wanneer je de samenvattingen van de dag wilt zien.",
+        lim2="Een paar kanalen staan hun video’s alleen op YouTube toe. De video opent dan in de YouTube-app (of "
+             "SmartTube als je die hebt); de webversie stelt voor hem daar te openen.",
+        lim3="Sommige samenvattingen spelen maar in een paar landen. Ralenti laat je eerst zien wat je kunt bekijken.",
+        vpn_t="En waar dient een vpn voor?",
+        vpn1="Voor de meeste wedstrijden heb je er geen nodig. Maar sommige kanalen houden hun samenvattingen "
+             "voor een paar landen: vanuit Nederland kan een video van een Amerikaans kanaal geblokkeerd zijn.",
+        vpn2="Als dat gebeurt, gaat Ralenti naar een andere versie van dezelfde wedstrijd als die er is. Zo niet,"
+             " dan stuurt een vpn je verbinding via een ander land, en opent de video alsof je daar was.",
+        vpn3='Het scherm <b>VPN</b> van de app vergelijkt een paar aanbiedingen en linkt naar hun officiële sites. Vandaag is geen van die links een affiliatelink: Ralenti verdient er niets aan. Verandert dat, dan zegt het scherm het bij elke betrokken aanbieding.',
+        who_t="Wie zit er achter Ralenti",
+        who_lead='Een klein onafhankelijk project, gratis en zonder reclame. Ralenti vraagt je niets, en al zijn code is openbaar: je kunt elk van deze beloftes nagaan.',
+        who_code='Lees de code op GitHub',
+        who_p1_t='Onafhankelijk',
+        who_p1='Geen banden met een competitie, club, zender of YouTube. Niemand betaalt om vooraan te staan.',
+        who_p2_t='Niets over jou',
+        who_p2='Geen account, geen e-mail, geen telefoonnummer. Je instellingen blijven op je apparaat.',
+        who_p3_t='Je land, meer niet',
+        who_p3='De webversie vraagt alleen in welk land je verbinding is, om te weten welke samenvattingen daar spelen.',
+        who_p4_t='Rechtstreeks van YouTube',
+        who_p4='Ralenti kopieert geen enkele video: hij speelt die af die competities en zenders op YouTube zetten, volgens de regels van YouTube.',
+        who_ask_t='Een vraag, een bug, een idee?',
+        who_ask='Schrijf ons op GitHub. Vragen en antwoorden blijven openbaar, zo helpen ze iedereen.',
+        who_ask_btn='Stel je vraag',
+        source="broncode",
+        fonts="Lettertypen Big Shoulders en Barlow onder de SIL Open Font License",
+        news='Wat is er nieuw',
+        dev_atv="Android TV, Google TV",
+        dev_desk="Computer",
+        dev_ios="iPhone, iPad",
+        dev_phone="Android-telefoon",
+        dev_tv="Samsung- of LG-tv",
+        sport_basketball="Basketbal",
+        sport_football="Voetbal",
+        sport_rugby="Rugby",
+    ),
+    "tr": dict(
+        title="Ralenti, maçlarının tüm özetleri tek bir yerde",
+        description="Ralenti, liglerin ve yayıncıların YouTube’a yüklediği özetleri bir araya getirir: Android "
+                    "TV, telefon, Samsung veya LG televizyon, iPhone ve bilgisayarda. Ücretsiz, reklamsız, "
+                    "hesapsız.",
+        lang="Her ülkenin kendi spikerleri var. Ralenti senin dilindekileri öne çıkarır, istersen diğer "
+             "versiyonları da sunar. Uygulamanın kendisi henüz Türkçe değil: İngilizce açılır.",
+        languages="Dil",
+        h1="Maçlarının tüm özetleri, <em>tek bir yerde</em>",
+        lead="Artık kanal kanal aramak yok. Ralenti, liglerin ve yayıncıların YouTube’a yüklediği özetleri, "
+             "takip ettiğin turnuvalar için bir araya getirir. Ücretsiz, reklamsız, hesapsız.",
+        download="Uygulamayı indir",
+        how="Nasıl kurulur",
+        get_atv="Android TV ve Google TV için. Televizyondan birkaç dakikada kurulur.",
+        get_phone="Android telefonlar için. Bir dakikada kurulur.",
+        open="Ralenti’yi aç",
+        get_tv="Kurulacak bir şey yok: Ralenti televizyonun tarayıcısında açılır. Tekrar bulmak için yer "
+               "imlerine ekle.",
+        get_ios="Kurulacak bir şey yok: Ralenti’yi Safari’de aç, sonra <b>Paylaş → Ana Ekrana Ekle</b>.",
+        open_web="Tarayıcıda izle",
+        or_web="ya da tarayıcıda izle",
+        install_tv="Televizyonuma kur",
+        get_desk="Televizyonun için: tarayıcısına <code>ralenti.app/tv</code> yaz (Samsung, LG) ya da "
+                 "uygulamayı Android TV’ye kur.",
+        other="Başka bir cihaz mı?",
+        open_src="Açık kaynak, GitHub’da",
+        shot_alt="Ralenti’nin televizyondaki ana ekranı: en son maç büyük, ardından her lig için bir satır",
+        leagues="Turnuvalarını ve sıralarını seç: televizyonda her lig için bir satır, telefonda her lig için "
+                "bir filtre.",
+        leagues_t="Senin liglerin",
+        length="Bir maç çoğu zaman birkaç biçimde yayınlanır: goller, özet, kısaltılmış maç. Ralenti senin "
+               "tercih ettiğini oynatır.",
+        length_t="Senin süren",
+        lang_t="Senin dilin",
+        version="Sürüm {v} · {n} MB",
+        versions_alt="Bir maçın versiyonları, sana en uygun olandan en az uygun olana",
+        versions_cap="Bir maçın tüm versiyonları, sana en uygun olan önce.",
+        player_alt="Oynatma ayarları: oynatıcı, çözünürlük, altyazı",
+        player_cap="Videolar uygulamada, 1080p’de, sen istemedikçe altyazısız oynar.",
+        cov="Şimdilik futbol, basketbol ve ragbi. Uygulamayı ilk açtığında kendi turnuvalarını seçersin.",
+        cov_t="Turnuvalar",
+        phone="Aynı uygulama Android telefona da kurulur. Akış maçları güne göre sıralar, her lig ve her biçim "
+              "için bir filtreyle. Bir maçın sayfasında video üstte, diğer versiyonlar altta. Tam ekran izlemek "
+              "için telefonu yan çevir.",
+        phone_t="Telefonunda da",
+        feed_alt="Ralenti’nin telefondaki akışı, Premier League’e göre filtrelenmiş",
+        feed_cap="Akış, gün gün.",
+        game_alt="Telefonda bir maçın sayfası: video üstte, versiyonlar altta",
+        game_cap="Bir maç ve tüm versiyonları.",
+        web="Samsung veya LG televizyonda, iPhone’da, iPad’de ya da bilgisayarda Ralenti tarayıcıda "
+            "<code>ralenti.app/tv</code> adresinde açılır. Kumanda yeterli.",
+        web_t="Web sürümü, kurulacak bir şey yok",
+        web_btn="ralenti.app/tv’yi aç",
+        inst_t="Ralenti’yi kur",
+        inst_lead="Cihazını seç, adımlar ardından gelir.",
+        tv_t="Android TV veya Google TV’de",
+        tv1="Televizyonda Play Store’dan (Fire TV’de: Amazon Appstore) <b>Downloader</b> uygulamasını (AFTVnews) kur.",
+        tv1_fire='Fire TV’de Amazon Appstore’dan <b>Downloader</b> uygulamasını (AFTVnews) kur: “Downloader” diye ara.',
+        tv4_fire='Fire TV, Downloader’ın uygulama kurmasına izin verip vermediğini sorar. Appstore dışından bir uygulama için bu normaldir: kabul et (Ayarlar → Fire TV’m → Geliştirici seçenekleri → Bilinmeyen uygulamaları yükle → Downloader).',
+        tv2="Downloader’ı aç, adres alanına <code>ralenti.app</code> yaz, sonra <b>Go</b>.",
+        tv3="Bu sayfada <b>Uygulamayı indir</b>’i seç.",
+        tv4="Android, Downloader’ın uygulama kurmasına izin verip vermediğini sorar. Play Store dışından bir "
+            "uygulama için bu normaldir: kabul et (Ayarlar → Uygulamalar → Güvenlik → Bilinmeyen kaynaklar → Downloader).",
+        tv5="<b>Yükle</b>, sonra <b>Aç</b>. Üç soru (ligler, süre, dil) ve hazırsın.",
+        tv_other_t="Televizyonda başka yollar",
+        tv_other1="<b>Telefondan</b>: dosyayı telefona indir, sonra “Send Files to TV” uygulamasıyla "
+                  "televizyona gönder.",
+        tv_other2="<b>Bilgisayardan</b>: televizyonda ADB hata ayıklamayı aç, sonra <code>adb connect TV_IP</code>"
+                  " ve <code>adb install ralenti.apk</code>.",
+        st_t="Samsung veya LG televizyonda",
+        st1="Televizyonun tarayıcısını aç: Samsung’da <b>Internet</b>, LG’de <b>Web Tarayıcı</b>.",
+        st2="Adres çubuğuna kumandayla <code>ralenti.app/tv</code> yaz.",
+        st3="Sayfayı tarayıcının yer imlerine ekle. Bir dahaki sefere Ralenti iki tık uzağında.",
+        st4="Üç soru (ligler, süre, dil) ve hazırsın.",
+        ios_t="iPhone veya iPad’de",
+        io1="Safari’de <code>ralenti.app/tv</code> adresini aç.",
+        io2="<b>Paylaş</b>’a, sonra <b>Ana Ekrana Ekle</b>’ye dokun.",
+        io3="Ralenti’yi yeni simgesinden aç: bir uygulama gibi tam ekran açılır.",
+        ph_t="Android telefonda",
+        ph1="Telefonda tarayıcıda <code>ralenti.app</code> adresini aç ve <b>Uygulamayı indir</b>’i seç.",
+        ph2="İndirilen dosyayı aç. Android, tarayıcının uygulama kurmasına izin vermeni ister: kabul et.",
+        ph3="<b>Yükle</b>, sonra <b>Aç</b>. Aynı üç soru ve hazırsın.",
+        desk_t="Bilgisayarda",
+        dk1="Tarayıcında <code>ralenti.app/tv</code> adresini aç. Kurulacak bir şey yok.",
+        dk2="Televizyonda izlemek için yukarıdaki listeden televizyonunu seç.",
+        updates="Ralenti kendini uygulamanın içinden günceller. Yeni bir sürüm çıktığında ana ekranın üstünde "
+                "(veya Ayarlar → Hakkında’da) yeşil bir düğme belirir. Android onaylamanı ister ve ayarların "
+                "korunur. İlk seferde Ralenti’nin uygulama kurmasına izin vermen gerekir.",
+        updates_t="Güncellemeler",
+        updates_old="0.5’ten eski bir sürümün varsa, son bir kez Downloader ile kur. Eskisinin yerine geçer ve "
+                    "ayarlarını korur.",
+        lim_t="Başlamadan önce bilmen gerekenler",
+        lim1="Ralenti bildirim göndermez: günün özetlerini görmek istediğinde onu açarsın.",
+        lim2="Birkaç kanal videolarına yalnızca YouTube’da izin verir. Video o zaman YouTube uygulamasında (ya da "
+             "varsa SmartTube’da) açılır; web sürümü onu orada açmayı önerir.",
+        lim3="Bazı özetler yalnızca birkaç ülkede oynar. Ralenti önce izleyebileceklerini gösterir.",
+        vpn_t="Peki VPN ne işe yarar?",
+        vpn1="Çoğu maç için gerekmez. Ama bazı kanallar özetlerini birkaç ülkeyle sınırlar: Türkiye’den, "
+             "Amerikan bir kanalın videosu engellenmiş olabilir.",
+        vpn2="Böyle olduğunda Ralenti, varsa aynı maçın başka bir versiyonuna geçer. Yoksa bir VPN bağlantını "
+             "başka bir ülke üzerinden geçirir ve video oradaymışsın gibi açılır.",
+        vpn3='Uygulamanın <b>VPN</b> ekranı birkaç teklifi karşılaştırır ve resmî sitelerine bağlantı verir. Bugün bu bağlantıların hiçbiri satış ortaklığı bağlantısı değil: Ralenti hiçbir şey kazanmaz. Bu değişirse, ekran bunu ilgili her teklifte belirtir.',
+        who_t="Ralenti’nin arkasında kim var",
+        who_lead='Küçük, bağımsız, ücretsiz ve reklamsız bir proje. Ralenti senden hiçbir şey istemez ve tüm kodu herkese açıktır: bu sözlerin her birini kontrol edebilirsin.',
+        who_code='Kodu GitHub’da oku',
+        who_p1_t='Bağımsız',
+        who_p1='Hiçbir lig, kulüp, yayıncı ya da YouTube ile bağı yok. Kimse önde görünmek için para ödemez.',
+        who_p2_t='Senin hakkında hiçbir şey',
+        who_p2='Hesap yok, e-posta yok, telefon numarası yok. Ayarların cihazında kalır.',
+        who_p3_t='Ülken, o kadar',
+        who_p3='Web sürümü yalnızca bağlantının hangi ülkede olduğunu sorar, orada hangi özetlerin oynadığını bilmek için.',
+        who_p4_t='Doğrudan YouTube’dan',
+        who_p4='Ralenti hiçbir videoyu kopyalamaz: liglerin ve yayıncıların YouTube’a yüklediklerini, YouTube’un kurallarına göre oynatır.',
+        who_ask_t='Bir soru, bir hata, bir fikir mi?',
+        who_ask='Bize GitHub’da yaz. Sorular ve yanıtlar herkese açık kalır, böylece herkese yardımcı olur.',
+        who_ask_btn='Sorunu sor',
+        source="kaynak kodu",
+        fonts="Big Shoulders ve Barlow yazı tipleri SIL Open Font License kapsamında",
+        news='Yenilikler',
+        dev_atv="Android TV, Google TV",
+        dev_desk="Bilgisayar",
+        dev_ios="iPhone, iPad",
+        dev_phone="Android telefon",
+        dev_tv="Samsung veya LG TV",
+        sport_basketball="Basketbol",
+        sport_football="Futbol",
+        sport_rugby="Ragbi",
+    ),
+    "el": dict(
+        title="Ralenti, όλα τα στιγμιότυπα των αγώνων σου σε ένα σημείο",
+        description="Το Ralenti συγκεντρώνει τα στιγμιότυπα που ανεβάζουν στο YouTube οι λίγκες και οι "
+                    "σταθμοί, σε Android TV, κινητό, τηλεόραση Samsung ή LG, iPhone και υπολογιστή. Δωρεάν, "
+                    "χωρίς διαφημίσεις, χωρίς λογαριασμό.",
+        lang="Κάθε χώρα έχει τους σχολιαστές της. Το Ralenti βάζει πρώτους αυτούς στη γλώσσα σου και σου "
+             "προτείνει τις άλλες εκδοχές, αν τις θέλεις. Η ίδια η εφαρμογή δεν μιλά ακόμη ελληνικά: ανοίγει "
+             "στα αγγλικά.",
+        languages="Γλώσσα",
+        h1="Όλα τα στιγμιότυπα των αγώνων σου, <em>σε ένα σημείο</em>",
+        lead="Τέλος το ψάξιμο κανάλι με κανάλι. Το Ralenti συγκεντρώνει τα στιγμιότυπα που ανεβάζουν στο "
+             "YouTube οι λίγκες και οι σταθμοί, για τις διοργανώσεις που παρακολουθείς. Δωρεάν, χωρίς "
+             "διαφημίσεις, χωρίς λογαριασμό.",
+        download="Κατέβασε την εφαρμογή",
+        how="Πώς να την εγκαταστήσεις",
+        get_atv="Για Android TV και Google TV. Εγκαθίσταται από την τηλεόραση σε λίγα λεπτά.",
+        get_phone="Για κινητά Android. Εγκαθίσταται σε ένα λεπτό.",
+        open="Άνοιξε το Ralenti",
+        get_tv="Τίποτα για εγκατάσταση: το Ralenti ανοίγει στον browser της τηλεόρασης. Βάλ’ το στους "
+               "σελιδοδείκτες για να το ξαναβρίσκεις.",
+        get_ios="Τίποτα για εγκατάσταση: άνοιξε το Ralenti στο Safari, μετά <b>Κοινοποίηση → Προσθήκη στην "
+                "οθόνη Αφετηρίας</b>.",
+        open_web="Δες το στον browser",
+        or_web="ή δες το στον browser",
+        install_tv="Εγκατάσταση στην τηλεόρασή μου",
+        get_desk="Για την τηλεόρασή σου: πληκτρολόγησε <code>ralenti.app/tv</code> στον browser της (Samsung, "
+                 "LG) ή εγκατάστησε την εφαρμογή σε Android TV.",
+        other="Άλλη συσκευή;",
+        open_src="Ανοιχτός κώδικας, στο GitHub",
+        shot_alt="Η αρχική οθόνη του Ralenti σε τηλεόραση: ο τελευταίος αγώνας σε μεγάλο μέγεθος, μετά μία "
+                 "σειρά ανά λίγκα",
+        leagues="Διάλεξε τις διοργανώσεις σου και τη σειρά τους: μία σειρά ανά λίγκα στην τηλεόραση, ένα "
+                "φίλτρο ανά λίγκα στο κινητό.",
+        leagues_t="Οι λίγκες σου",
+        length="Ένας αγώνας βγαίνει συχνά σε πολλές μορφές: τα γκολ, τα στιγμιότυπα, ο συμπτυγμένος αγώνας. "
+               "Το Ralenti παίζει αυτή που προτιμάς.",
+        length_t="Η διάρκειά σου",
+        lang_t="Η γλώσσα σου",
+        version="Έκδοση {v} · {n} MB",
+        versions_alt="Οι εκδοχές ενός αγώνα, από την καλύτερη για σένα ως τη λιγότερο κατάλληλη",
+        versions_cap="Όλες οι εκδοχές ενός αγώνα, πρώτα η καλύτερη για σένα.",
+        player_alt="Ρυθμίσεις αναπαραγωγής: πρόγραμμα αναπαραγωγής, ανάλυση, υπότιτλοι",
+        player_cap="Τα βίντεο παίζουν μέσα στην εφαρμογή, σε 1080p, χωρίς υπότιτλους εκτός αν τους θέλεις.",
+        cov="Ποδόσφαιρο, μπάσκετ και ράγκμπι, προς το παρόν. Διαλέγεις τα δικά σου την πρώτη φορά που ανοίγεις "
+            "την εφαρμογή.",
+        cov_t="Οι διοργανώσεις",
+        phone="Η ίδια εφαρμογή εγκαθίσταται σε κινητό Android. Η ροή ταξινομεί τους αγώνες ανά ημέρα, με ένα "
+              "φίλτρο ανά λίγκα και ανά μορφή. Στη σελίδα ενός αγώνα, το βίντεο είναι πάνω και οι άλλες "
+              "εκδοχές από κάτω. Γύρισε το κινητό οριζόντια για πλήρη οθόνη.",
+        phone_t="Και στο κινητό σου",
+        feed_alt="Η ροή του Ralenti σε κινητό, φιλτραρισμένη στην Premier League",
+        feed_cap="Η ροή, μέρα με τη μέρα.",
+        game_alt="Η σελίδα ενός αγώνα σε κινητό: το βίντεο πάνω, οι εκδοχές από κάτω",
+        game_cap="Ένας αγώνας και όλες οι εκδοχές του.",
+        web="Σε τηλεόραση Samsung ή LG, iPhone, iPad ή υπολογιστή, το Ralenti ανοίγει στον browser στη "
+            "διεύθυνση <code>ralenti.app/tv</code>. Αρκεί το τηλεχειριστήριο.",
+        web_t="Η έκδοση web, τίποτα για εγκατάσταση",
+        web_btn="Άνοιξε το ralenti.app/tv",
+        inst_t="Εγκατάσταση του Ralenti",
+        inst_lead="Διάλεξε τη συσκευή σου, τα βήματα ακολουθούν.",
+        tv_t="Σε Android TV ή Google TV",
+        tv1="Στην τηλεόραση, εγκατάστησε την εφαρμογή <b>Downloader</b> (της AFTVnews) από το Play Store (σε Fire TV: το Amazon Appstore).",
+        tv1_fire='Στο Fire TV, εγκατάστησε την εφαρμογή <b>Downloader</b> (της AFTVnews) από το Amazon Appstore: αναζήτησε «Downloader».',
+        tv4_fire='Το Fire TV ρωτά αν το Downloader μπορεί να εγκαθιστά εφαρμογές. Είναι φυσιολογικό για εφαρμογή εκτός Appstore: αποδέξου (Ρυθμίσεις → Το Fire TV μου → Επιλογές για προγραμματιστές → Εγκατάσταση άγνωστων εφαρμογών → Downloader).',
+        tv2="Άνοιξε το Downloader, πληκτρολόγησε <code>ralenti.app</code> στο πεδίο διεύθυνσης και πάτησε <b>Go</b>.",
+        tv3="Σε αυτή τη σελίδα, διάλεξε <b>Κατέβασε την εφαρμογή</b>.",
+        tv4="Το Android ρωτά αν το Downloader μπορεί να εγκαθιστά εφαρμογές. Είναι φυσιολογικό για εφαρμογή "
+            "εκτός Play Store: αποδέξου (Ρυθμίσεις → Εφαρμογές → Ασφάλεια → Άγνωστες πηγές → Downloader).",
+        tv5="<b>Εγκατάσταση</b>, μετά <b>Άνοιγμα</b>. Τρεις ερωτήσεις (λίγκες, διάρκεια, γλώσσα) και είσαι έτοιμος.",
+        tv_other_t="Στην τηλεόραση, άλλοι τρόποι",
+        tv_other1="<b>Από κινητό</b>: κατέβασε το αρχείο στο κινητό και στείλ’ το στην τηλεόραση με την "
+                  "εφαρμογή «Send Files to TV».",
+        tv_other2="<b>Από υπολογιστή</b>: ενεργοποίησε τον εντοπισμό σφαλμάτων ADB στην τηλεόραση, μετά "
+                  "<code>adb connect TV_IP</code> και <code>adb install ralenti.apk</code>.",
+        st_t="Σε τηλεόραση Samsung ή LG",
+        st1="Άνοιξε τον browser της τηλεόρασης: <b>Internet</b> στη Samsung, <b>Web Browser</b> στην LG.",
+        st2="Στη γραμμή διευθύνσεων, πληκτρολόγησε <code>ralenti.app/tv</code> με το τηλεχειριστήριο.",
+        st3="Πρόσθεσε τη σελίδα στους σελιδοδείκτες του browser. Την επόμενη φορά, το Ralenti είναι δύο κλικ μακριά.",
+        st4="Τρεις ερωτήσεις (λίγκες, διάρκεια, γλώσσα) και είσαι έτοιμος.",
+        ios_t="Σε iPhone ή iPad",
+        io1="Άνοιξε το <code>ralenti.app/tv</code> στο Safari.",
+        io2="Πάτησε <b>Κοινοποίηση</b>, μετά <b>Προσθήκη στην οθόνη Αφετηρίας</b>.",
+        io3="Άνοιξε το Ralenti από το νέο του εικονίδιο: εμφανίζεται σε πλήρη οθόνη, σαν εφαρμογή.",
+        ph_t="Σε κινητό Android",
+        ph1="Στο κινητό, άνοιξε το <code>ralenti.app</code> στον browser και διάλεξε <b>Κατέβασε την εφαρμογή</b>.",
+        ph2="Άνοιξε το αρχείο που κατέβηκε. Το Android σού ζητά να επιτρέψεις στον browser να εγκαθιστά "
+            "εφαρμογές: αποδέξου.",
+        ph3="<b>Εγκατάσταση</b>, μετά <b>Άνοιγμα</b>. Οι ίδιες τρεις ερωτήσεις και είσαι έτοιμος.",
+        desk_t="Σε υπολογιστή",
+        dk1="Άνοιξε το <code>ralenti.app/tv</code> στον browser σου. Τίποτα για εγκατάσταση.",
+        dk2="Για να βλέπεις στην τηλεόραση, διάλεξε καλύτερα την τηλεόρασή σου στη λίστα παραπάνω.",
+        updates="Το Ralenti ενημερώνεται μόνο του μέσα από την εφαρμογή. Όταν βγαίνει νέα έκδοση, ένα πράσινο "
+                "κουμπί εμφανίζεται πάνω στην αρχική οθόνη (ή στις Ρυθμίσεις → Σχετικά). Το Android σού ζητά "
+                "επιβεβαίωση, και οι ρυθμίσεις σου μένουν. Την πρώτη φορά, πρέπει να επιτρέψεις στο Ralenti να "
+                "εγκαθιστά εφαρμογές.",
+        updates_t="Ενημερώσεις",
+        updates_old="Αν έχεις έκδοση παλαιότερη από την 0.5, εγκατάστησε με το Downloader μία τελευταία φορά. "
+                    "Αντικαθιστά την παλιά και κρατά τις ρυθμίσεις σου.",
+        lim_t="Καλό να ξέρεις πριν ξεκινήσεις",
+        lim1="Το Ralenti δεν στέλνει ειδοποιήσεις: το ανοίγεις όταν θέλεις να δεις τα στιγμιότυπα της ημέρας.",
+        lim2="Λίγα κανάλια επιτρέπουν τα βίντεό τους μόνο στο YouTube. Το βίντεο ανοίγει τότε στην εφαρμογή "
+             "YouTube (ή στο SmartTube αν το έχεις)· η έκδοση web προτείνει να το ανοίξεις εκεί.",
+        lim3="Ορισμένα στιγμιότυπα παίζουν μόνο σε λίγες χώρες. Το Ralenti σού δείχνει πρώτα αυτά που μπορείς να δεις.",
+        vpn_t="Και σε τι χρησιμεύει ένα VPN;",
+        vpn1="Για τους περισσότερους αγώνες, δεν το χρειάζεσαι. Όμως ορισμένα κανάλια κρατούν τα στιγμιότυπά "
+             "τους για λίγες χώρες: από την Ελλάδα, ένα βίντεο αμερικανικού καναλιού μπορεί να είναι μπλοκαρισμένο.",
+        vpn2="Όταν συμβαίνει αυτό, το Ralenti περνά σε άλλη εκδοχή του ίδιου αγώνα, αν υπάρχει. Αλλιώς, ένα VPN "
+             "περνά τη σύνδεσή σου από άλλη χώρα και το βίντεο ανοίγει σαν να ήσουν εκεί.",
+        vpn3='Η οθόνη <b>VPN</b> της εφαρμογής συγκρίνει μερικές προσφορές και παραπέμπει στους επίσημους ιστότοπούς τους. Σήμερα κανένας από αυτούς τους συνδέσμους δεν είναι σύνδεσμος συνεργάτη: το Ralenti δεν κερδίζει τίποτα. Αν αυτό αλλάξει, η οθόνη θα το λέει σε κάθε σχετική προσφορά.',
+        who_t="Ποιος είναι πίσω από το Ralenti",
+        who_lead='Ένα μικρό ανεξάρτητο έργο, δωρεάν και χωρίς διαφημίσεις. Το Ralenti δεν σου ζητά τίποτα, και όλος ο κώδικάς του είναι δημόσιος: μπορείς να ελέγξεις καθεμιά από αυτές τις υποσχέσεις.',
+        who_code='Διάβασε τον κώδικα στο GitHub',
+        who_p1_t='Ανεξάρτητο',
+        who_p1='Κανένας δεσμός με λίγκα, ομάδα, σταθμό ή το YouTube. Κανείς δεν πληρώνει για να εμφανίζεται πρώτος.',
+        who_p2_t='Τίποτα για σένα',
+        who_p2='Χωρίς λογαριασμό, χωρίς email, χωρίς αριθμό τηλεφώνου. Οι ρυθμίσεις σου μένουν στη συσκευή σου.',
+        who_p3_t='Η χώρα σου, τίποτε άλλο',
+        who_p3='Η έκδοση web ρωτά μόνο σε ποια χώρα είναι η σύνδεσή σου, για να ξέρει ποια στιγμιότυπα παίζουν εκεί.',
+        who_p4_t='Κατευθείαν από το YouTube',
+        who_p4='Το Ralenti δεν αντιγράφει κανένα βίντεο: παίζει αυτά που ανεβάζουν στο YouTube οι λίγκες και οι σταθμοί, σύμφωνα με τους κανόνες του YouTube.',
+        who_ask_t='Μια ερώτηση, ένα σφάλμα, μια ιδέα;',
+        who_ask='Γράψε μας στο GitHub. Οι ερωτήσεις και οι απαντήσεις μένουν δημόσιες, έτσι βοηθούν όλους.',
+        who_ask_btn='Κάνε την ερώτησή σου',
+        source="πηγαίος κώδικας",
+        fonts="Γραμματοσειρές Big Shoulders και Barlow με άδεια SIL Open Font License",
+        news='Τι νέο υπάρχει',
+        dev_atv="Android TV, Google TV",
+        dev_desk="Υπολογιστής",
+        dev_ios="iPhone, iPad",
+        dev_phone="Κινητό Android",
+        dev_tv="Τηλεόραση Samsung ή LG",
+        sport_basketball="Μπάσκετ",
+        sport_football="Ποδόσφαιρο",
+        sport_rugby="Ράγκμπι",
+    ),
+    "ja": dict(
+        title="Ralenti、見ている試合のハイライトをひとつの場所に",
+        description="Ralentiは、リーグや放送局がYouTubeに公開するハイライトをまとめます。Android TV、スマートフォン、"
+                    "SamsungやLGのテレビ、iPhone、パソコンで。無料、広告なし、アカウント不要。",
+        lang="国ごとに実況がいます。Ralentiはあなたの言語の実況を先に表示し、ほかの言語のバージョンも選べます。"
+             "アプリ自体はまだ日本語に対応していないため、英語で開きます。",
+        languages="言語",
+        h1="見ている試合のハイライトを、<em>ひとつの場所に</em>",
+        lead="もうチャンネルをひとつずつ探す必要はありません。Ralentiは、リーグや放送局がYouTubeに公開するハイライトを、"
+             "フォローしている大会ごとにまとめます。無料、広告なし、アカウント不要。",
+        download="アプリをダウンロード",
+        how="インストール方法",
+        get_atv="Android TVとGoogle TV向け。テレビから数分でインストールできます。",
+        get_phone="Androidスマートフォン向け。1分でインストールできます。",
+        open="Ralentiを開く",
+        get_tv="インストール不要：Ralentiはテレビのブラウザで開きます。ブックマークしておけば、すぐに戻れます。",
+        get_ios="インストール不要：SafariでRalentiを開き、<b>共有 → ホーム画面に追加</b>を選びます。",
+        open_web="ブラウザで見る",
+        or_web="またはブラウザで見る",
+        install_tv="テレビにインストール",
+        get_desk="テレビで見るには：テレビのブラウザ（Samsung、LG）で<code>ralenti.app/tv</code>と入力するか、"
+                 "Android TVにアプリをインストールします。",
+        other="ほかのデバイス？",
+        open_src="オープンソース、GitHubで公開",
+        shot_alt="テレビでのRalentiのホーム画面：最新の試合を大きく、その下にリーグごとの列",
+        leagues="大会とその順番を選べます。テレビではリーグごとに1列、スマートフォンではリーグごとにフィルター。",
+        leagues_t="好きなリーグ",
+        length="ひとつの試合にいくつもの形式があります：ゴール集、ハイライト、短縮版のフルマッチ。"
+               "Ralentiはあなたの好きな形式を再生します。",
+        length_t="好みの長さ",
+        lang_t="実況の言語",
+        version="バージョン {v} · {n} MB",
+        versions_alt="試合のバージョン一覧。あなたに最適なものから順に",
+        versions_cap="試合のすべてのバージョン。あなたに最適なものが最初に。",
+        player_alt="再生の設定：プレーヤー、画質、字幕",
+        player_cap="動画はアプリ内で1080pで再生されます。字幕は必要なときだけ。",
+        cov="今のところサッカー、バスケットボール、ラグビー。初めてアプリを開いたときに選びます。",
+        cov_t="大会",
+        phone="同じアプリがAndroidスマートフォンにもインストールできます。フィードは試合を日ごとに並べ、"
+              "リーグと形式ごとにフィルターできます。試合のページでは、上に動画、下にほかのバージョン。"
+              "スマートフォンを横にすると全画面で見られます。",
+        phone_t="スマートフォンでも",
+        feed_alt="スマートフォンでのRalentiのフィード。プレミアリーグで絞り込み",
+        feed_cap="日ごとのフィード。",
+        game_alt="スマートフォンでの試合のページ：上に動画、下にバージョン",
+        game_cap="ひとつの試合と、そのすべてのバージョン。",
+        web="SamsungやLGのテレビ、iPhone、iPad、パソコンでは、Ralentiはブラウザで"
+            "<code>ralenti.app/tv</code>を開くだけ。操作はリモコンだけで十分です。",
+        web_t="Web版、インストール不要",
+        web_btn="ralenti.app/tvを開く",
+        inst_t="Ralentiをインストール",
+        inst_lead="デバイスを選ぶと、手順が表示されます。",
+        tv_t="Android TVまたはGoogle TV",
+        tv1="テレビで、Playストア（Fire TVではAmazonアプリストア）から<b>Downloader</b>アプリ（AFTVnews）をインストールします。",
+        tv1_fire='Fire TVで、Amazonアプリストアから<b>Downloader</b>アプリ（AFTVnews）をインストールします：「Downloader」で検索。',
+        tv4_fire='Fire TVが、Downloaderにアプリのインストールを許可するか尋ねます。アプリストア以外のアプリでは普通のことです：許可してください（設定 → マイFire TV → 開発者オプション → 不明ソースからのアプリ → Downloader）。',
+        tv2="Downloaderを開き、アドレス欄に<code>ralenti.app</code>と入力して<b>Go</b>を押します。",
+        tv3="このページで<b>アプリをダウンロード</b>を選びます。",
+        tv4="Androidが、Downloaderにアプリのインストールを許可するか尋ねます。Playストア以外のアプリでは普通のことです："
+            "許可してください（設定 → アプリ → セキュリティ → 提供元不明のアプリ → Downloader）。",
+        tv5="<b>インストール</b>、次に<b>開く</b>。3つの質問（リーグ、長さ、言語）に答えれば準備完了です。",
+        tv_other_t="テレビへのほかの方法",
+        tv_other1="<b>スマートフォンから</b>：スマートフォンでファイルをダウンロードし、「Send Files to TV」アプリでテレビに送ります。",
+        tv_other2="<b>パソコンから</b>：テレビでADBデバッグをオンにし、<code>adb connect TV_IP</code>、"
+                  "<code>adb install ralenti.apk</code>を実行します。",
+        st_t="SamsungまたはLGのテレビ",
+        st1="テレビのブラウザを開きます：Samsungは<b>Internet</b>、LGは<b>Webブラウザ</b>。",
+        st2="リモコンでアドレスバーに<code>ralenti.app/tv</code>と入力します。",
+        st3="ページをブラウザのブックマークに追加します。次からはRalentiまで2クリックです。",
+        st4="3つの質問（リーグ、長さ、言語）に答えれば準備完了です。",
+        ios_t="iPhoneまたはiPad",
+        io1="Safariで<code>ralenti.app/tv</code>を開きます。",
+        io2="<b>共有</b>をタップし、<b>ホーム画面に追加</b>を選びます。",
+        io3="新しいアイコンからRalentiを開きます：アプリのように全画面で表示されます。",
+        ph_t="Androidスマートフォン",
+        ph1="スマートフォンのブラウザで<code>ralenti.app</code>を開き、<b>アプリをダウンロード</b>を選びます。",
+        ph2="ダウンロードしたファイルを開きます。Androidがブラウザにアプリのインストールを許可するよう求めます：許可してください。",
+        ph3="<b>インストール</b>、次に<b>開く</b>。同じ3つの質問で準備完了です。",
+        desk_t="パソコン",
+        dk1="ブラウザで<code>ralenti.app/tv</code>を開きます。インストールは不要です。",
+        dk2="テレビで見るなら、上の一覧からテレビを選んでください。",
+        updates="Ralentiはアプリ内から自分で更新されます。新しいバージョンが出ると、ホーム画面の上（または設定 → 情報）に"
+                "緑のボタンが表示されます。Androidが確認を求め、設定はそのまま残ります。初回のみ、Ralentiにアプリの"
+                "インストールを許可する必要があります。",
+        updates_t="アップデート",
+        updates_old="0.5より古いバージョンをお使いなら、最後に一度だけDownloaderでインストールしてください。"
+                    "古いバージョンを置き換え、設定は残ります。",
+        lim_t="始める前に知っておくこと",
+        lim1="Ralentiは通知を送りません：その日のハイライトを見たいときに開いてください。",
+        lim2="一部のチャンネルは動画をYouTube上でしか再生させません。その場合、動画はYouTubeアプリ（あればSmartTube）で開きます。"
+             "Web版ではそこで開くよう案内します。",
+        lim3="一部のハイライトは限られた国でしか再生できません。Ralentiは見られるものを先に表示します。",
+        vpn_t="VPNは何のため？",
+        vpn1="ほとんどの試合では必要ありません。ただ、ハイライトを一部の国に限定するチャンネルがあります："
+             "日本からだと、アメリカのチャンネルの動画がブロックされることがあります。",
+        vpn2="その場合、Ralentiは同じ試合のほかのバージョンがあればそれに切り替えます。なければ、VPNが接続を別の国経由にし、"
+             "その国にいるかのように動画が開きます。",
+        vpn3='アプリの<b>VPN</b>画面では、いくつかのサービスを比較し、公式サイトへリンクしています。現在これらのリンクはどれもアフィリエイトではなく、Ralentiの収入にはなりません。変わる場合は、該当するサービスごとに画面に表示します。',
+        who_t="Ralentiをつくっているのは",
+        who_lead='小さな独立プロジェクトで、無料、広告なしです。Ralentiはあなたに何も求めず、コードはすべて公開されています：ここにある約束をひとつずつ確かめられます。',
+        who_code='GitHubでコードを読む',
+        who_p1_t='独立',
+        who_p1='リーグ、クラブ、放送局、YouTubeとの関係はありません。お金を払って上に表示されることもありません。',
+        who_p2_t='あなたについては何も',
+        who_p2='アカウントもメールアドレスも電話番号も不要です。設定はあなたのデバイスに残ります。',
+        who_p3_t='国だけ、それ以上は何も',
+        who_p3='Web版が尋ねるのは、接続がどの国からかだけです。そこで再生できるハイライトを知るためです。',
+        who_p4_t='YouTubeから直接',
+        who_p4='Ralentiは動画を一切コピーしません：リーグや放送局がYouTubeに公開した動画を、YouTubeのルールに従って再生します。',
+        who_ask_t='質問、不具合、アイデアは？',
+        who_ask='GitHubで書いてください。質問と回答は公開されるので、みんなの役に立ちます。',
+        who_ask_btn='質問する',
+        source="ソースコード",
+        fonts="フォントBig Shoulders、Barlow、Noto Sans JP（SIL Open Font License）",
+        news='新着情報',
+        dev_atv="Android TV、Google TV",
+        dev_desk="パソコン",
+        dev_ios="iPhone、iPad",
+        dev_phone="Androidスマートフォン",
+        dev_tv="SamsungまたはLGのテレビ",
+        sport_basketball="バスケットボール",
+        sport_football="サッカー",
+        sport_rugby="ラグビー",
     ),
 }
 
@@ -1161,6 +1694,18 @@ PAGE = Template("""<!DOCTYPE html>
 <meta name="description" content="$description">
 <meta name="theme-color" content="#0A1610">
 <link rel="canonical" href="https://ralenti.app/$self">
+<!-- Link previews (WhatsApp, Messages, social networks): the picture is made for each language. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ralenti">
+<meta property="og:url" content="https://ralenti.app/$self">
+<meta property="og:title" content="$title">
+<meta property="og:description" content="$description">
+<meta property="og:locale" content="$og_locale">
+<meta property="og:image" content="https://ralenti.app/assets/og-$og_code.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="$title">
+<meta name="twitter:card" content="summary_large_image">
 $alternates
 <link rel="icon" href="${up}assets/icon.svg" type="image/svg+xml">
 <script>
@@ -1198,6 +1743,20 @@ $redirect<style>
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   body { margin: 0; color: #fff; font: 400 var(--text)/1.6 Barlow, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   /* Barlow and Big Shoulders have no Thai: the system's Thai font, and room for the marks above the line. */
+  /* Big Shoulders and Barlow have no Greek letters: Fira Sans (Extra Condensed for the titles) has them, OFL too. */
+  @font-face { font-family: "Fira Sans Extra Condensed"; src: url(${up}assets/fira_sans_extra_condensed_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+  @font-face { font-family: "Fira Sans"; src: url(${up}assets/fira_sans_regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Fira Sans"; src: url(${up}assets/fira_sans_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  html:lang(el) body { font-family: "Fira Sans", Barlow, system-ui, sans-serif; }
+  html:lang(el) :is(h1, h2, h3) { font-family: "Fira Sans Extra Condensed", "Big Shoulders", sans-serif; }
+  /* Japanese: Noto Sans JP (OFL, cut to the characters of our Japanese texts; others come from the system),
+     Latin letters still in Barlow and Big Shoulders. Lines break between phrases, never inside a word. */
+  @font-face { font-family: "Noto Sans JP"; src: url(${up}assets/noto_sans_jp_regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Noto Sans JP"; src: url(${up}assets/noto_sans_jp_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Noto Sans JP"; src: url(${up}assets/noto_sans_jp_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+  html:lang(ja) body { font-family: Barlow, "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; line-height: 1.75; }
+  html:lang(ja) :is(h1, h2, h3) { font-family: "Big Shoulders", "Noto Sans JP", "Hiragino Sans", sans-serif; line-height: 1.25; letter-spacing: 0; }
+  html:lang(ja) body { word-break: auto-phrase; line-break: strict; }
   html:lang(th) body { font-family: Barlow, "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", Tahoma, sans-serif; }
   html:lang(th) :is(h1, h2, h3) { font-family: "Big Shoulders", "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", sans-serif; line-height: 1.35; }
   img { max-width: 100%; height: auto; display: block; }
@@ -1224,6 +1783,21 @@ $redirect<style>
   .brand img { height: clamp(1.8rem, 1.4rem + 1.2vw, 2.4rem); width: auto; }
   .brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); text-transform: uppercase; line-height: 1; }
   nav.langs { display: flex; gap: .15rem; }
+  .lang-pick { position: relative; }
+  .lang-btn { display: none; }
+  /* On a phone the twelve languages don't fit on a line: one button with the current one opens the list.
+     Only once the head script has run (data-device), so without scripts the links still wrap in view. */
+  @media (max-width: 52rem) {
+    nav.langs { flex-wrap: wrap; }
+    html[data-device] .lang-btn { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; padding: 0 .9rem; border-radius: 999px;
+      background: var(--panel); color: #fff; border: 1px solid var(--line); font: 600 .95rem Barlow, system-ui, sans-serif; cursor: pointer; }
+    html[data-device] .lang-btn::after { content: ""; width: .4rem; height: .4rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.12rem) rotate(45deg); }
+    html[data-device] .lang-pick.open .lang-btn::after { transform: translateY(.1rem) rotate(-135deg); }
+    html[data-device] nav.langs { position: absolute; right: 0; top: calc(100% + .4rem); z-index: 20; width: 13.5rem;
+      display: none; grid-template-columns: repeat(3, 1fr); gap: .3rem; padding: .5rem; background: #13241B; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 50px rgba(0,0,0,.5); }
+    html[data-device] .lang-pick.open nav.langs { display: grid; }
+    html[data-device] nav.langs a { min-height: 2.75rem; display: flex; align-items: center; justify-content: center; }
+  }
   nav.langs a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: .9rem; padding: .35rem .55rem; border-radius: 999px; min-width: 2.4rem; text-align: center; }
   nav.langs a[aria-current] { color: var(--on-accent); background: var(--accent); }
 
@@ -1277,6 +1851,12 @@ $redirect<style>
 
   /* The way in for the visitor's device. Without script, the Android TV one and every set of steps show. */
   .get .actions { margin-top: 1.6rem; }
+  .or-web { margin: .5rem 0 0; font-size: .98rem; }
+  /* Computer: the two buttons one under the other, as wide as the longer, in every language. */
+  .hv.desk .actions { display: inline-grid; grid-template-columns: minmax(0, max-content); }
+  @media (max-width: 30rem) { .hv.desk .actions { display: grid; grid-template-columns: 1fr; } }
+  .or-web a { color: var(--muted); text-underline-offset: .2em; }
+  .or-web a:hover { color: #fff; }
   .get .note { color: var(--muted); font-size: .98rem; margin: .8rem 0 0; max-width: 32rem; }
   .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
   .get .meta .version:not(:empty)::after { content: " · "; }
@@ -1332,7 +1912,10 @@ $device_css
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./"><img src="${up}assets/logo.svg" alt="" width="96" height="32"><span>Ralenti</span></a>
-    <nav class="langs" aria-label="$languages">$switcher</nav>
+    <div class="lang-pick">
+      <button class="lang-btn" type="button" aria-expanded="false" aria-controls="langs" aria-label="$languages">$current</button>
+      <nav class="langs" id="langs" aria-label="$languages">$switcher</nav>
+    </div>
   </div>
 </header>
 
@@ -1345,10 +1928,12 @@ $device_css
         <div class="hv atv">
           <div class="actions"><a class="btn" href="${up}ralenti.apk">$download</a><a class="btn ghost" href="#installer">$how</a></div>
           <p class="note">$get_atv</p>
+          <p class="or-web"><a href="${up}tv/">$or_web</a></p>
         </div>
         <div class="hv phone">
           <div class="actions"><a class="btn" href="${up}ralenti.apk">$download</a><a class="btn ghost" href="#installer">$how</a></div>
           <p class="note">$get_phone</p>
+          <p class="or-web"><a href="${up}tv/">$or_web</a></p>
         </div>
         <div class="hv tv">
           <div class="actions"><a class="btn" href="${up}tv/">$open</a></div>
@@ -1450,6 +2035,7 @@ $device_css
       <p>$vpn1</p>
       <p>$vpn2</p>
       <p class="muted">$vpn3</p>
+      <p><a href="${up}${self}vpn/">$vpn_more →</a></p>
     </div>
   </section>
 
@@ -1475,9 +2061,17 @@ $device_css
 </main>
 
 <footer>
-  <div class="wrap">Ralenti · <a href="${up}tv/">ralenti.app/tv</a> · <a href="https://github.com/atchoupitchou/ralenti">$source</a> · $fonts</div>
+  <div class="wrap">Ralenti · <a href="${up}tv/">ralenti.app/tv</a> · <a href="${up}nouveautes/">$news</a> · <a href="${up}${self}vpn/">VPN</a> · <a href="${up}${self}a-propos/">$about</a> · <a href="${up}${self}mentions-legales/">$legal</a> · <a href="${up}${self}confidentialite/">$privacy</a> · <a href="https://github.com/atchoupitchou/ralenti">$source</a> · $fonts</div>
 </footer>
 <script>
+  // On a phone, the language button opens and closes the list; a tap elsewhere or Escape closes it.
+  (function () {
+    var pick = document.querySelector(".lang-pick"), btn = pick.querySelector(".lang-btn");
+    function set(open) { pick.classList.toggle("open", open); btn.setAttribute("aria-expanded", open); }
+    btn.addEventListener("click", function (e) { e.stopPropagation(); set(!pick.classList.contains("open")); });
+    document.addEventListener("click", function (e) { if (!pick.contains(e.target)) set(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && pick.classList.contains("open")) { set(false); btn.focus(); } });
+  })();
   // A language picked in the header is kept for the next visit to the root.
   document.querySelectorAll("nav.langs a").forEach(a => a.addEventListener("click", () => {
     try { localStorage.setItem("lang", a.hreflang); } catch (e) {}
@@ -1499,6 +2093,10 @@ $device_css
 </html>
 """)
 
+# og:locale of each page.
+OG_LOCALE = {"fr": "fr_FR", "en": "en_GB", "de": "de_DE", "es": "es_ES", "it": "it_IT", "pt": "pt_PT", "pt-BR": "pt_BR",
+             "nl": "nl_NL", "tr": "tr_TR", "el": "el_GR", "ja": "ja_JP", "th": "th_TH", "vi": "vi_VN"}
+
 # Only on the root. A language picked before on the site is honoured at once. Otherwise nothing moves:
 # search engines read the root in English with no stored choice, and must find the French page there, so a
 # browser in another language gets a bar offering its own page instead of a redirect.
@@ -1509,6 +2107,10 @@ LANG_HINT = {
     "it": ("Leggi questa pagina in italiano", "No, grazie"),
     "pt": ("Ler esta página em português", "Não, obrigado"),
     "pt-BR": ("Ler esta página em português do Brasil", "Não, obrigado"),
+    "nl": ("Lees deze pagina in het Nederlands", "Nee, bedankt"),
+    "tr": ("Bu sayfayı Türkçe oku", "Hayır, teşekkürler"),
+    "el": ("Διάβασε αυτή τη σελίδα στα ελληνικά", "Όχι, ευχαριστώ"),
+    "ja": ("このページを日本語で読む", "いいえ、結構です"),
     "th": ("อ่านหน้านี้เป็นภาษาไทย", "ไม่เป็นไร"),
     "vi": ("Đọc trang này bằng tiếng Việt", "Không, cảm ơn"),
 }
@@ -1551,6 +2153,114 @@ DEVICE_CSS = "\n".join(
     for d in DEVICES)
 
 
+# ralenti.app/nouveautes/: what changed, version by version, read from the published changelog.json
+# (only public versions are in it), in the language picked on the site, else the browser's.
+NEWS_T = {
+    "fr": ["Nouveautés", "Ce qui a changé dans Ralenti, version par version.", "Le journal n’a pas pu être chargé."],
+    "en": ["What’s new", "What changed in Ralenti, version by version.", "The changelog couldn’t be loaded."],
+    "de": ["Neuigkeiten", "Was sich in Ralenti geändert hat, Version für Version.", "Die Neuigkeiten konnten nicht geladen werden."],
+    "es": ["Novedades", "Lo que ha cambiado en Ralenti, versión a versión.", "No se pudieron cargar las novedades."],
+    "it": ["Novità", "Cosa è cambiato in Ralenti, versione per versione.", "Impossibile caricare le novità."],
+    "pt": ["Novidades", "O que mudou no Ralenti, versão a versão.", "Não foi possível carregar as novidades."],
+    "pt-BR": ["Novidades", "O que mudou no Ralenti, versão por versão.", "Não foi possível carregar as novidades."],
+    "nl": ["Wat is er nieuw", "Wat er in Ralenti veranderd is, versie per versie.", "Het overzicht kon niet worden geladen."],
+    "tr": ["Yenilikler", "Ralenti’de neyin değiştiği, sürüm sürüm.", "Yenilikler yüklenemedi."],
+    "el": ["Τι νέο υπάρχει", "Τι άλλαξε στο Ralenti, έκδοση προς έκδοση.", "Δεν ήταν δυνατή η φόρτωση των νέων."],
+    "ja": ["新着情報", "Ralentiの変更点を、バージョンごとに。", "新着情報を読み込めませんでした。"],
+    "th": ["มีอะไรใหม่", "สิ่งที่เปลี่ยนไปใน Ralenti ในแต่ละเวอร์ชัน", "โหลดรายการอัปเดตไม่ได้"],
+    "vi": ["Có gì mới", "Những thay đổi của Ralenti qua từng phiên bản.", "Không tải được danh sách thay đổi."],
+}
+NEWS_PAGE = """<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ralenti · Nouveautés</title>
+<meta name="description" content="Ce qui a changé dans Ralenti, version par version.">
+<meta name="theme-color" content="#0A1610">
+<link rel="canonical" href="https://ralenti.app/nouveautes/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Big Shoulders"; src: url("../assets/big_shoulders_extrabold.ttf"); font-weight: 800; font-display: swap; }
+  @font-face { font-family: Barlow; src: url("../assets/barlow_regular.ttf"); font-display: swap; }
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0A1610; color: #fff; font: 17px/1.5 Barlow, system-ui, sans-serif; }
+  .wrap { max-width: 46rem; margin: 0 auto; padding: 24px 20px 60px; }
+  .home { color: #fff; text-decoration: none; font: 800 1.6rem "Big Shoulders", Impact, sans-serif; letter-spacing: .02em; }
+  .home img { height: 22px; vertical-align: -3px; margin-right: 8px; }
+  h1 { font: 800 clamp(2.4rem, 6vw, 3.6rem)/1 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; margin: 32px 0 6px; }
+  .sub, .when, li { color: #A7B3AC; }
+  article { background: #15221B; border-radius: 14px; padding: 16px 20px; margin-top: 16px; }
+  article h2 { display: flex; align-items: baseline; gap: 12px; margin: 0; font: 800 1.7rem "Big Shoulders", Impact, sans-serif; }
+  .when { font: 400 .95rem Barlow, system-ui, sans-serif; }
+  article p { margin: 8px 0 4px; }
+  ul { margin: 6px 0 0; padding-left: 1.2em; }
+  a { color: #C6F432; }
+  @font-face { font-family: "Fira Sans Extra Condensed"; src: url(../assets/fira_sans_extra_condensed_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+  @font-face { font-family: "Fira Sans"; src: url(../assets/fira_sans_regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Fira Sans"; src: url(../assets/fira_sans_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Noto Sans JP"; src: url(../assets/noto_sans_jp_regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Noto Sans JP"; src: url(../assets/noto_sans_jp_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Noto Sans JP"; src: url(../assets/noto_sans_jp_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+  html:lang(ja) body, html:lang(ja) .when { font-family: Barlow, "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; }
+  html:lang(ja) :is(h1, article h2) { font-family: "Big Shoulders", "Noto Sans JP", sans-serif; line-height: 1.25; }
+  html:lang(ja) body { word-break: auto-phrase; line-break: strict; }
+  html:lang(el) body, html:lang(el) .when { font-family: "Fira Sans", Barlow, system-ui, sans-serif; }
+  html:lang(el) :is(h1, article h2) { font-family: "Fira Sans Extra Condensed", "Big Shoulders", sans-serif; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="../"><img src="../assets/logo.svg" alt="">Ralenti</a>
+  <h1 id="t">Nouveautés</h1>
+  <p class="sub" id="s">Ce qui a changé dans Ralenti, version par version.</p>
+  <main id="list"></main>
+</div>
+<script>
+(function () {
+  var T = $$TITLES;
+  var langs = [];
+  try { var picked = localStorage.getItem("lang"); if (picked) langs.push(picked); } catch (e) {}
+  langs = langs.concat(navigator.languages || [navigator.language || "fr"]);
+  var ui = "en";
+  for (var i = 0; i < langs.length; i++) {
+    var l = String(langs[i]), base = l.split("-")[0].toLowerCase();
+    if (/^pt-BR$/i.test(l)) { ui = "pt-BR"; break; }
+    if (T[base]) { ui = base; break; }
+  }
+  var text = T[ui], notesLang = ui.split("-")[0];
+  document.documentElement.lang = ui;
+  document.title = "Ralenti · " + text[0];
+  document.getElementById("t").textContent = text[0];
+  document.getElementById("s").textContent = text[1];
+  var list = document.getElementById("list");
+  function add(parent, tag, cls, txt) {
+    var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt;
+    parent.appendChild(e); return e;
+  }
+  function day(iso) {
+    var d = new Date(iso + "T12:00:00");
+    try { return isNaN(d) ? iso : d.toLocaleDateString(ui, { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return iso; }
+  }
+  fetch("../changelog.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+    (d.versions || []).forEach(function (v) {
+      var notes = v.notes || {}, all = String(notes[ui] || notes[notesLang] || notes.en || notes.fr || "").split("\\n")
+        .map(function (l) { return l.trim(); }).filter(Boolean);
+      var r = v.releases || [];
+      var art = add(list, "article"), h = add(art, "h2", null, v.version);
+      add(h, "span", "when", [day(v.date), r.length > 1 ? r[0] + " – " + r[r.length - 1] : ""].filter(Boolean).join(" · "));
+      add(art, "p", null, all.filter(function (l) { return !/^[-•]\\s/.test(l); }).join(" "));
+      var items = all.filter(function (l) { return /^[-•]\\s/.test(l); });
+      if (items.length) { var ul = add(art, "ul"); items.forEach(function (l) { add(ul, "li", null, l.replace(/^[-•]\\s*/, "")); }); }
+    });
+  }).catch(function () { add(list, "p", "sub", text[2]); });
+})();
+</script>
+</body>
+</html>
+"""
+
+
 def leagues_by_sport() -> dict[str, list[str]]:
     """The competitions the crawler follows, from its own catalog, so the page never lags behind it."""
     import sys
@@ -1580,23 +2290,34 @@ def build() -> list[Path]:
             pages=json.dumps({l: path(l) or "./" for l in LANGS}), root=ROOT_LANG,
             hints=json.dumps(LANG_HINT, ensure_ascii=False)) if lang == ROOT_LANG else ""
         strings = dict(T[lang])
+        strings.update(zip(("vpn_more", "about", "legal", "privacy"), FOOT[lang]))
         chips = "".join(f'<a href="#i-{d}" data-dev="{d}">{strings["dev_" + d]}</a>' for d in DEVICES)
         coverage = "".join(
             f'<div class="sport"><h3>{strings["sport_" + s]}</h3><ul>'
             + "".join(f"<li>{escape(n)}</li>" for n in names) + "</ul></div>"
             for s, names in sports.items())
         html = PAGE.substitute(
-            strings, code=lang, self=path(lang), up=up, alternates=alternates, switcher=switcher,
+            strings, code=lang, current="BR" if lang == "pt-BR" else lang.upper(),
+            og_locale=OG_LOCALE[lang], og_code=lang.lower(), self=path(lang), up=up, alternates=alternates, switcher=switcher,
             redirect=redirect, version_js=json.dumps(strings["version"], ensure_ascii=False),
             chips=chips, coverage=coverage, device_css=DEVICE_CSS)
         out = OUT / path(lang) / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")
         written.append(out)
-    links = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="https://ralenti.app/{path(l)}"/>' for l in LANGS)
+    news = OUT / "nouveautes" / "index.html"
+    news.parent.mkdir(parents=True, exist_ok=True)
+    news.write_text(NEWS_PAGE.replace("$$TITLES", json.dumps(NEWS_T, ensure_ascii=False)), encoding="utf-8")
+    written.append(news)
+    # ralenti.app/samsung/: only the guide and the package lived there, so the bare address was a 404 (UX).
+    samsung = OUT / "samsung" / "index.html"
+    samsung.write_text(SAMSUNG_PAGE, encoding="utf-8")
+    written.append(samsung)
+    links ="".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="https://ralenti.app/{path(l)}"/>' for l in LANGS)
     links += '\n    <xhtml:link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/"/>'
     urls = [f"  <url>\n    <loc>https://ralenti.app/{path(l)}</loc>{links}\n  </url>" for l in LANGS]
     urls.append("  <url>\n    <loc>https://ralenti.app/tv/</loc>\n  </url>")
+    urls.append("  <url>\n    <loc>https://ralenti.app/nouveautes/</loc>\n  </url>")
     sitemap = OUT / "sitemap.xml"
     sitemap.write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -1605,6 +2326,52 @@ def build() -> list[Path]:
     robots = OUT / "robots.txt"
     robots.write_text("User-agent: *\nAllow: /\n\nSitemap: https://ralenti.app/sitemap.xml\n", encoding="utf-8")
     return written + [sitemap, robots]
+
+
+# The VPN and legal pages (docs/site/vpn.py, legal.py): the home's VPN section and the footer link to them.
+FOOT = {
+    "fr": ("Ce qu’on voit depuis ton pays", "À propos", "Mentions légales", "Confidentialité"),
+    "en": ("What plays in your country", "About", "Legal notice", "Privacy"),
+    "de": ("Was in deinem Land läuft", "Über Ralenti", "Impressum", "Datenschutz"),
+    "es": ("Lo que se ve desde tu país", "Acerca de", "Aviso legal", "Privacidad"),
+    "it": ("Cosa si vede dal tuo paese", "Chi siamo", "Note legali", "Privacy"),
+    "pt": ("O que se vê no teu país", "Sobre", "Informação legal", "Privacidade"),
+    "pt-BR": ("O que passa no seu país", "Sobre", "Aviso legal", "Privacidade"),
+    "nl": ("Wat er in jouw land speelt", "Over Ralenti", "Juridische informatie", "Privacy"),
+    "tr": ("Ülkende neler açılıyor", "Hakkında", "Yasal bilgiler", "Gizlilik"),
+    "el": ("Τι παίζει στη χώρα σου", "Σχετικά", "Νομικές πληροφορίες", "Απόρρητο"),
+    "ja": ("あなたの国で見られるもの", "Ralentiについて", "運営者情報", "プライバシー"),
+    "th": ("ดูอะไรได้บ้างในประเทศของคุณ", "เกี่ยวกับ", "ข้อมูลทางกฎหมาย", "ความเป็นส่วนตัว"),
+    "vi": ("Xem được gì ở nước bạn", "Giới thiệu", "Thông tin pháp lý", "Quyền riêng tư"),
+}
+
+SAMSUNG_PAGE = """<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ralenti sur une TV Samsung</title>
+<meta name="theme-color" content="#0A1610">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<style>
+  body { margin: 0; background: #0A1610; color: #fff; font: 1.1rem/1.6 system-ui, sans-serif; }
+  main { max-width: 38rem; margin: 0 auto; padding: 3rem 1.4rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 1rem; }
+  p { color: #b9c4bd; } a { color: #c6f432; } code { color: #fff; }
+</style>
+</head>
+<body>
+<main>
+<h1>Ralenti sur une TV Samsung</h1>
+<p>Pour installer Ralenti sur une TV Samsung, ouvre <a href="../tv/"><code>ralenti.app/tv</code></a> dans son navigateur,
+ou demande à Claude de suivre <a href="claude.md"><code>ralenti.app/samsung/claude.md</code></a>.</p>
+<p lang="en">To get Ralenti on a Samsung TV, open <a href="../tv/"><code>ralenti.app/tv</code></a> in its browser,
+or ask Claude to follow <a href="claude.md"><code>ralenti.app/samsung/claude.md</code></a>.</p>
+<p><a href="../">ralenti.app</a></p>
+</main>
+</body>
+</html>
+"""
 
 
 if __name__ == "__main__":

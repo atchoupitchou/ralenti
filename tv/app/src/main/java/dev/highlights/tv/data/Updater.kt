@@ -22,6 +22,7 @@ import java.security.MessageDigest
 data class UpdateInfo(
     val version: String,
     val notes: String = "",
+    val texts: Map<String, String> = emptyMap(),   // the notes in each language (from the changelog)
     val apk: String = "ralenti.apk",
     val size: Long = 0,
     val sha256: String = "",
@@ -37,10 +38,13 @@ data class UpdateInfo(
 object Updater {
     private val json = Json { ignoreUnknownKeys = true }
 
-    /** A newer release than this one, or null (up to date, or no answer). */
-    suspend fun check(client: OkHttpClient, feedUrl: String): UpdateInfo? = withContext(Dispatchers.IO) {
+    /**
+     * A newer release than this one, or null (up to date, or no answer). [test]: the test channel
+     * (version-test.json), which also carries the public version when it is the newest.
+     */
+    suspend fun check(client: OkHttpClient, feedUrl: String, test: Boolean = false): UpdateInfo? = withContext(Dispatchers.IO) {
         val base = feedUrl.toHttpUrlOrNull() ?: return@withContext null
-        val url = base.resolve("version.json") ?: return@withContext null
+        val url = base.resolve(if (test) "version-test.json" else "version.json") ?: return@withContext null
         runCatching {
             client.newCall(Request.Builder().url(url).header("Cache-Control", "no-cache").build()).execute().use { r ->
                 if (!r.isSuccessful) return@use null
@@ -51,15 +55,20 @@ object Updater {
         }.getOrNull()
     }
 
-    /** "0.10.0" > "0.9.1"; a suffix like "-debug" is ignored. */
+    /**
+     * "0.10.0" > "0.9.1"; a test version comes before its public one: "0.12.0-test.2" >
+     * "0.12.0-test.1", "0.12.0" > "0.12.0-test.3". Another suffix, like "-debug", is ignored.
+     */
     fun newer(a: String, b: String): Boolean {
         fun parts(v: String) = v.substringBefore('-').split('.').map { it.toIntOrNull() ?: 0 }
+        // The public version ranks after all its tests.
+        fun test(v: String) = Regex("-test\\.(\\d+)").find(v)?.groupValues?.get(1)?.toIntOrNull() ?: Int.MAX_VALUE
         val x = parts(a); val y = parts(b)
         for (i in 0 until maxOf(x.size, y.size)) {
             val d = x.getOrElse(i) { 0 } - y.getOrElse(i) { 0 }
             if (d != 0) return d > 0
         }
-        return false
+        return test(a) > test(b)
     }
 
     /** Downloads the APK into the cache, checking its size and hash; [progress] gets 0..1. */

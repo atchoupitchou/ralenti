@@ -53,15 +53,20 @@ import dev.highlights.tv.UpdatePhase
 import dev.highlights.tv.data.League
 import dev.highlights.tv.data.Prefs
 import dev.highlights.tv.data.resetPrefs
-import dev.highlights.tv.data.byRegion
 import dev.highlights.tv.data.placeOf
-import dev.highlights.tv.ui.regionName
 import dev.highlights.tv.ui.Accent
-import dev.highlights.tv.ui.sportsOf
 import dev.highlights.tv.ui.toggleSport
 import dev.highlights.tv.data.VideoCodecs
 import dev.highlights.tv.data.flag
 import dev.highlights.tv.data.moveLeague
+import dev.highlights.tv.data.CUSTOM
+import dev.highlights.tv.data.PRESETS
+import dev.highlights.tv.data.PresetPlan
+import dev.highlights.tv.data.presetLeagues
+import dev.highlights.tv.data.gamesPerWeek
+import dev.highlights.tv.ui.presetName
+import dev.highlights.tv.ui.presetHint
+import dev.highlights.tv.ui.leagueGroups
 import dev.highlights.tv.data.qualityLabel
 import dev.highlights.tv.ui.Condensed
 import dev.highlights.tv.ui.LANG_FLAGS
@@ -72,36 +77,47 @@ import dev.highlights.tv.ui.fmtLabel
 import dev.highlights.tv.ui.languagesOf
 import dev.highlights.tv.ui.leaguesOf
 import dev.highlights.tv.ui.sportEmoji
-import dev.highlights.tv.ui.sportName
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.graphics.Brush
+import dev.highlights.tv.ui.OnAccent
+import dev.highlights.tv.ui.PanelHi
+import dev.highlights.tv.ui.parseColor
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.foundation.lazy.items
+import dev.highlights.tv.ui.versionLabel
+import dev.highlights.tv.ui.newsDate
 
 private val LENGTHS = listOf("short" to R.string.len_short, "extended" to R.string.len_extended, "condensed" to R.string.len_condensed)
 
 /**
- * The leagues to tap, by sport then by continent (the phone's first), each with its flag; a link per
- * sport takes all its leagues. The number is the league's place on the home screen.
+ * The leagues to tap, in the TV's groups (L'essentiel, the other football by continent, then each
+ * other sport), each with its flag; a link per group takes all its leagues. The number is the
+ * league's place on the home screen.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun LeagueChips(leagues: List<League>, selected: List<String>, onChange: (List<String>) -> Unit) {
+fun LeagueChips(state: UiState, selected: List<String>, onChange: (List<String>) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        sportsOf(leagues).forEachIndexed { g, (sport, inSport) ->
+        leagueGroups(state).forEachIndexed { g, group ->
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = if (g == 0) 0.dp else 10.dp)) {
-                Text("${sportEmoji(sport)}  ${sportName(sport)}", color = Color.White, fontSize = 15.sp,
+                Text(listOfNotNull(group.emoji, group.label).joinToString("  "), color = Color.White, fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                val all = inSport.all { it.key in selected }
-                Text(stringResource(if (all) R.string.sport_none else R.string.sport_all), color = Accent, fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable { onChange(toggleSport(selected, inSport)) }
-                        .padding(horizontal = 8.dp, vertical = 6.dp))
+                if (group.leagues.size > 1) {
+                    val all = group.leagues.all { it.key in selected }
+                    Text(stringResource(if (all) R.string.sport_none else R.string.sport_all), color = Accent, fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable { onChange(toggleSport(selected, group.leagues)) }
+                            .padding(horizontal = 8.dp, vertical = 6.dp))
+                }
             }
-            byRegion(inSport).forEach { (region, inRegion) ->
-                Text(regionName(region), color = Muted, fontSize = 12.sp)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    inRegion.forEach { lg ->
-                        val i = selected.indexOf(lg.key)
-                        PChip(i >= 0, lg.name, { onChange(if (i >= 0) selected - lg.key else selected + lg.key) },
-                            leading = placeOf(lg.key).flag, badge = if (i >= 0) "${i + 1}" else null)
-                    }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                group.leagues.forEach { lg ->
+                    val i = selected.indexOf(lg.key)
+                    LeagueChip(lg, i) { onChange(if (i >= 0) selected - lg.key else selected + lg.key) }
                 }
             }
         }
@@ -150,8 +166,14 @@ fun PhoneSettings(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onBack: ()
         }
         item {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                PSectionTitle(stringResource(R.string.presets_t), stringResource(R.string.phone_presets_h))
+                PresetChips(state) { k -> update { it.copy(preset = k) } }
+            }
+        }
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 PSectionTitle(stringResource(R.string.leagues), stringResource(R.string.phone_leagues_h))
-                LeagueChips(leagues, p.leagues) { l -> update { it.copy(leagues = l) } }
+                LeagueChips(state, p.leagues) { l -> update { it.copy(leagues = l) } }
             }
         }
         val shown = p.leagues.mapNotNull { k -> leagues.find { it.key == k } }
@@ -237,7 +259,19 @@ fun PhoneSettings(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onBack: ()
         }
         item {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                PSectionTitle(stringResource(R.string.version), stringResource(R.string.version_h, BuildConfig.VERSION_NAME))
+                PSectionTitle(stringResource(R.string.version))
+                // Seven taps on the number switch the hidden test channel.
+                var taps by remember { mutableIntStateOf(0) }
+                var last by remember { mutableLongStateOf(0L) }
+                var said by remember { mutableStateOf<Boolean?>(null) }
+                Text(stringResource(R.string.version_h, versionLabel(state)), color = Muted, fontSize = 13.sp,
+                    modifier = Modifier.clickable {
+                        val now = System.currentTimeMillis()
+                        taps = if (now - last < 1500) taps + 1 else 1
+                        last = now
+                        if (taps >= 7) { taps = 0; val on = !state.prefs.testChannel; update { it.copy(testChannel = on) }; said = on }
+                    })
+                said?.let { Text(stringResource(if (it) R.string.test_on else R.string.test_off), color = Accent, fontSize = 13.sp) }
                 val u = state.update
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     PButton(if (u != null) stringResource(R.string.update_title, u.version) else stringResource(R.string.update_check),
@@ -248,6 +282,19 @@ fun PhoneSettings(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onBack: ()
                         else -> Unit
                     }
                 }
+            }
+        }
+        // What changed, newest first.
+        item { PSectionTitle(stringResource(R.string.tab_news)) }
+        items(state.changelog?.versions.orEmpty(), key = { "news-" + it.version }) { e ->
+            Column(Modifier.fillMaxWidth().background(Panel, RoundedCornerShape(12.dp)).padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(e.version, fontFamily = Condensed, fontSize = 20.sp, color = Accent)
+                    Text(listOfNotNull(newsDate(e.date), e.releases.takeIf { it.size > 1 }?.let { "${it.first()} – ${it.last()}" })
+                        .joinToString(" · "), color = Muted, fontSize = 12.sp)
+                }
+                Text(e.text(java.util.Locale.getDefault().toLanguageTag()), color = Color.White, fontSize = 14.sp, lineHeight = 20.sp)
             }
         }
         item {
@@ -299,7 +346,7 @@ fun PhoneOnboarding(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: 
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     PSectionTitle(stringResource(R.string.onb_leagues_t), stringResource(R.string.onb_leagues_h))
-                    LeagueChips(leaguesOf(state), p.leagues) { l -> update { it.copy(leagues = l) } }
+                    PresetChips(state) { k -> update { it.copy(preset = k) } }
                 }
             }
             item {
@@ -366,6 +413,57 @@ fun PhoneClubs(state: UiState, leagueKey: String, update: ((Prefs) -> Prefs) -> 
                         { update { it.copy(clubs = dev.highlights.tv.data.toggleClub(it.clubs, league, key)) } })
                 }
             }
+        }
+    }
+}
+
+/** The presets as chips (Custom only when it applies), then what the chosen one holds. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PresetChips(state: UiState, onPick: (String) -> Unit) {
+    val p = state.prefs
+    val names = leaguesOf(state).associate { it.key to it.name }
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        (PRESETS + listOfNotNull(CUSTOM.takeIf { p.preset == CUSTOM || p.customLeagues.isNotEmpty() })).forEach { k ->
+            PChip(k == p.preset, stringResource(presetName(k)), { onPick(k) })
+        }
+    }
+    val plan = if (p.preset == CUSTOM) PresetPlan(p.customLeagues.ifEmpty { p.leagues }.filter { it in names }, emptyList())
+        else presetLeagues(p.preset, state.allFeed)
+    val home = plan.added.mapNotNull { names[it] }.takeIf { it.isNotEmpty() }
+        ?.let { stringResource(R.string.preset_home, it.joinToString(", ")) }
+    Text(listOfNotNull(stringResource(presetHint(p.preset)), home).joinToString(" "), color = Muted, fontSize = 14.sp)
+    Text(stringResource(R.string.preset_count, plan.leagues.size, gamesPerWeek(state.allFeed, plan.leagues)),
+        color = Accent, fontSize = 13.sp)
+}
+
+/**
+ * A league to tap, as on TV: followed, its colour, the green outline and its place on the home
+ * screen; not followed, dark with a thin stripe of its colour on the left. Thumb-sized.
+ */
+@Composable
+private fun LeagueChip(lg: League, index: Int, onClick: () -> Unit) {
+    val on = index >= 0
+    val tint = parseColor(lg.color)
+    // Less round than the other chips: a pill's curve would hide the stripe.
+    val shape = RoundedCornerShape(10.dp)
+    Box(
+        Modifier.clip(shape)
+            .background(Panel)
+            .then(if (on) Modifier.background(Brush.horizontalGradient(listOf(tint.copy(alpha = 0.75f), Color.Transparent))) else Modifier)
+            .border(if (on) 2.dp else 1.dp, if (on) Accent else PanelHi, shape)
+            .clickable(onClick = onClick)
+            .heightIn(min = 40.dp)
+            .height(IntrinsicSize.Min),
+    ) {
+        if (!on) Box(Modifier.align(Alignment.CenterStart).fillMaxHeight().width(3.dp).background(tint))
+        Row(Modifier.align(Alignment.CenterStart).padding(horizontal = 14.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (on) Box(Modifier.size(20.dp).background(Accent, RoundedCornerShape(10.dp)), contentAlignment = Alignment.Center) {
+                Text("${index + 1}", color = OnAccent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            }
+            Text(placeOf(lg.key).flag, fontSize = 14.sp)
+            Text(lg.name, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
         }
     }
 }

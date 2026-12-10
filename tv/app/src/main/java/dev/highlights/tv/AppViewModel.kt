@@ -3,6 +3,8 @@ package dev.highlights.tv
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import dev.highlights.tv.data.Changelog
+import dev.highlights.tv.data.ChangelogStore
 import dev.highlights.tv.data.EmbedMemory
 import dev.highlights.tv.data.Feed
 import dev.highlights.tv.data.FeedRepository
@@ -13,6 +15,8 @@ import dev.highlights.tv.data.UpdateEvents
 import dev.highlights.tv.data.UpdateInfo
 import dev.highlights.tv.data.Updater
 import dev.highlights.tv.data.visibleIn
+import dev.highlights.tv.data.CUSTOM
+import dev.highlights.tv.data.settlePreset
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -30,6 +34,7 @@ data class UiState(
     val error: String? = null,
     val update: UpdateInfo? = null,  // a newer release
     val updating: UpdatePhase = UpdatePhase.Idle,
+    val changelog: Changelog? = null, // Settings › What's new
 ) {
     /** The feed the screens show: with "only here" on, without what YouTube blocks in [country]. */
     val feed: Feed? by lazy { if (prefs.onlyHere) allFeed?.visibleIn(country) else allFeed }
@@ -54,6 +59,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val embed = EmbedMemory(app)
 
     private val _state = MutableStateFlow(UiState(prefs = prefsStore.load()))
+
+    /** A preset's leagues follow the feed: each new feed may add some. */
+    private fun withFeed(s: UiState, feed: Feed?): UiState {
+        val p = settlePreset(s.prefs, feed)
+        if (p != s.prefs) prefsStore.save(p)
+        return s.copy(allFeed = feed, prefs = p)
+    }
     val state = _state.asStateFlow()
 
     private var refreshJob: Job? = null
@@ -71,8 +83,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 _state.update { it.copy(updating = if (msg.isEmpty()) UpdatePhase.Idle else UpdatePhase.Failed(msg)) }
             }
         }
+        _state.update { it.copy(changelog = ChangelogStore.bundled(app)) }
         viewModelScope.launch {
-            repo.loadCached()?.let { f -> _state.update { if (it.allFeed == null) it.copy(allFeed = f) else it } }
+            repo.loadCached()?.let { f -> _state.update { if (it.allFeed == null) withFeed(it, f) else it } }
         }
     }
 
@@ -104,7 +117,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         lastUpdateCheck = System.currentTimeMillis()
         updateJob = viewModelScope.launch {
             if (manual) _state.update { it.copy(updating = UpdatePhase.Checking) }
-            val info = Updater.check(client, _state.value.prefs.feedUrl)
+            val prefs = _state.value.prefs
+            val info = Updater.check(client, prefs.feedUrl, test = prefs.testChannel)
+            // The published one may tell about newer versions; a test version knows its own entry first.
+            ChangelogStore.fetch(client, prefs.feedUrl)?.let { c ->
+                _state.update { if (c.versions.size >= (it.changelog?.versions?.size ?: 0)) it.copy(changelog = c) else it }
+            }
             _state.update {
                 it.copy(update = info ?: it.update,
                         updating = if (manual && info == null && it.update == null) UpdatePhase.UpToDate
@@ -140,7 +158,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             lastRefresh = System.currentTimeMillis()
             _state.update { s ->
                 result.fold(
-                    onSuccess = { f -> s.copy(allFeed = f ?: s.allFeed, refreshing = false, error = null) },
+                    onSuccess = { f -> withFeed(s, f ?: s.allFeed).copy(refreshing = false, error = null) },
                     onFailure = { e ->
                         s.copy(refreshing = false, error = getApplication<Application>().getString(R.string.feed_error, e.message ?: e.javaClass.simpleName))
                     },
@@ -159,9 +177,20 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun updatePrefs(transform: (Prefs) -> Prefs) {
         val old = _state.value.prefs
+        // Ticking, unticking or moving a league of a preset makes the list the user's own.
         val new = transform(old)
+            .let { if (it.leagues != old.leagues && it.preset == old.preset && old.preset != CUSTOM) it.copy(preset = CUSTOM) else it }
+            // Back to Custom from a preset: the list kept aside.
+            .let { if (it.preset == CUSTOM && old.preset != CUSTOM && it.leagues == old.leagues && it.customLeagues.isNotEmpty()) it.copy(leagues = it.customLeagues) else it }
+            .let { settlePreset(it, _state.value.allFeed) }
         prefsStore.save(new)
         _state.update { it.copy(prefs = new) }
+        // The test channel switched: what is on offer changes.
+        if (new.testChannel != old.testChannel) {
+            _state.update { it.copy(update = null) }
+            updateJob?.cancel()
+            checkUpdate()
+        }
         if (new.feedUrl != old.feedUrl) {
             lastRefresh = 0
             refresh()

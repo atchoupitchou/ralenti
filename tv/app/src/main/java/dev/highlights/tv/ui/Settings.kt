@@ -29,6 +29,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.ui.focus.onFocusChanged
@@ -43,8 +44,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.text.KeyboardActions
@@ -58,6 +61,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
@@ -75,6 +79,11 @@ import dev.highlights.tv.data.Prefs
 import dev.highlights.tv.data.resetPrefs
 import dev.highlights.tv.data.availableIn
 import dev.highlights.tv.data.moveLeague
+import dev.highlights.tv.data.CUSTOM
+import dev.highlights.tv.data.PRESETS
+import dev.highlights.tv.data.PresetPlan
+import dev.highlights.tv.data.presetLeagues
+import dev.highlights.tv.data.gamesPerWeek
 import dev.highlights.tv.data.qualityLabel
 import dev.highlights.tv.data.VideoCodecs
 import androidx.compose.foundation.BorderStroke
@@ -89,7 +98,6 @@ import androidx.compose.ui.input.key.type
 import androidx.tv.material3.Border
 import dev.highlights.tv.data.flag
 import dev.highlights.tv.data.Continent
-import dev.highlights.tv.data.byRegion
 import dev.highlights.tv.data.placeOf
 
 private val DEFAULT_LEAGUES = listOf(
@@ -103,6 +111,9 @@ private val DEFAULT_LEAGUES = listOf(
     League("ligaportugal", "Liga Portugal", "football", "#0A2240"),
     League("saudi", "Saudi Pro League", "football", "#00843D"),
     League("superlig", "Süper Lig", "football", "#E30A17"),
+    League("proleague", "Pro League", "football", "#1B1F4B"),
+    League("gsl", "Super League", "football", "#0D5EAF"),
+    League("j1", "J1 League", "football", "#E60012"),
     League("thaileague", "Thai League 1", "football", "#1C2F6B"),
     League("vleague", "V.League 1", "football", "#C8102E"),
     League("ligamx", "Liga MX", "football", "#1B3A2F"),
@@ -125,10 +136,10 @@ private val DEFAULT_LEAGUES = listOf(
 private val DEFAULT_LANGUAGES = listOf(
     "en" to "English", "fr" to "Français", "es" to "Español", "de" to "Deutsch", "it" to "Italiano",
     "pt" to "Português", "nl" to "Nederlands", "tr" to "Türkçe", "ar" to "العربية",
-    "th" to "ไทย", "vi" to "Tiếng Việt",
+    "th" to "ไทย", "vi" to "Tiếng Việt", "el" to "Ελληνικά",
 )
 val LANG_FLAGS = mapOf("en" to "GB", "fr" to "FR", "es" to "ES", "de" to "DE", "it" to "IT",
-    "pt" to "PT", "nl" to "NL", "tr" to "TR", "ar" to "SA", "th" to "TH", "vi" to "VN")
+    "pt" to "PT", "nl" to "NL", "tr" to "TR", "ar" to "SA", "th" to "TH", "vi" to "VN", "el" to "GR")
 
 private class FormatChoice(val key: String, val length: Int, val what: Int, val bar: Float)
 
@@ -158,6 +169,7 @@ fun sportName(sport: String): String = when (sport) {
 fun regionName(r: Continent): String = stringResource(when (r) {
     Continent.Europe -> R.string.region_europe
     Continent.Americas -> R.string.region_americas
+    Continent.MiddleEast -> R.string.region_middle_east
     Continent.Asia -> R.string.region_asia
     Continent.World -> R.string.region_world
 })
@@ -172,64 +184,72 @@ fun toggleSport(selected: List<String>, inSport: List<League>): List<String> {
 internal fun sportsOf(leagues: List<League>) = leagues.groupBy { it.sport }.toList()
     .sortedBy { (sport, _) -> SPORT_ORDER.indexOf(sport).let { if (it < 0) SPORT_ORDER.size else it } }
 
+/** A heading of the league checklist and its leagues. */
+internal class LeagueGroup(val label: String, val emoji: String?, val leagues: List<League>)
+
 /**
- * The leagues by sport, then by continent (the device's first), each with its flag. A button per
- * sport takes all its leagues. Rows on the home screen follow the order of selection, so the badge
- * shows that number.
+ * The checklist's groups: L'essentiel, then the other football by continent (Europe, Americas,
+ * Middle East, Asia), then one group per other sport.
  */
 @Composable
-private fun LeaguePicker(leagues: List<League>, selected: List<String>, first: FocusRequester?,
-                         below: FocusRequester? = null, compact: Boolean = false,
-                         onChange: (List<String>) -> Unit) {
-    if (compact) return DenseLeaguePicker(leagues, selected, first, below, onChange)
-    val cols = 3
-    val tileWidth = 182.dp
-    val sports = sportsOf(leagues)
+internal fun leagueGroups(state: UiState): List<LeagueGroup> {
+    val leagues = leaguesOf(state)
+    val essential = presetLeagues("essential", state.allFeed, country = "").leagues
+    val football = leagues.filter { it.sport == "football" }
+    val ess = essential.mapNotNull { k -> football.firstOrNull { it.key == k } }
+    val byContinent = (football - ess.toSet()).groupBy { placeOf(it.key).region }
+    val groups = mutableListOf<LeagueGroup>()
+    if (ess.isNotEmpty()) groups += LeagueGroup(stringResource(R.string.preset_essential), sportEmoji("football"), ess)
+    for (c in Continent.entries) byContinent[c]?.let { groups += LeagueGroup(regionName(c), null, it) }
+    for ((sport, inSport) in sportsOf(leagues)) if (sport != "football")
+        groups += LeagueGroup(sportName(sport), sportEmoji(sport), inSport)
+    return groups
+}
+
+/**
+ * Settings: the leagues in [leagueGroups], each with its flag; a button per group takes all its
+ * leagues. Rows on the home screen follow the order of selection, so the badge shows that number.
+ */
+@Composable
+private fun LeaguePicker(state: UiState, selected: List<String>, first: FocusRequester?,
+                         below: FocusRequester? = null, onChange: (List<String>) -> Unit) {
+    // Four compact tiles a row: the 28 leagues nearly fit one screen, no name cut.
+    val cols = 4
+    val tileWidth = 160.dp
+    val groups = leagueGroups(state)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        sports.forEachIndexed { g, (sport, inSport) ->
+        groups.forEachIndexed { g, group ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
                 modifier = Modifier.padding(top = if (g == 0) 0.dp else 8.dp)) {
-                Text("${sportEmoji(sport)}  ${sportName(sport).uppercase()}", fontFamily = Condensed, fontSize = 16.sp,
-                    color = Color.White, letterSpacing = 0.8.sp)
-                val all = inSport.all { it.key in selected }
-                Chip(selected = false, check = false, onClick = { onChange(toggleSport(selected, inSport)) },
-                    label = stringResource(if (all) R.string.sport_none else R.string.sport_all))
+                Text(listOfNotNull(group.emoji, group.label.uppercase()).joinToString("  "), fontFamily = Condensed,
+                    fontSize = 16.sp, color = Color.White, letterSpacing = 0.8.sp)
+                if (group.leagues.size > 1) {
+                    val all = group.leagues.all { it.key in selected }
+                    // A green word, framed only with the focus: the group's title is what reads first.
+                    val shape = RoundedCornerShape(8.dp)
+                    Surface(
+                        onClick = { onChange(toggleSport(selected, group.leagues)) },
+                        shape = ClickableSurfaceDefaults.shape(shape),
+                        colors = ClickableSurfaceDefaults.colors(containerColor = Color.Transparent, contentColor = Accent,
+                            focusedContainerColor = Color.Transparent, focusedContentColor = Accent),
+                        border = ClickableSurfaceDefaults.border(focusedBorder = Border(BorderStroke(3.dp, Color.White), shape = shape)),
+                        scale = ClickableSurfaceDefaults.scale(focusedScale = 1.05f),
+                    ) {
+                        Text(stringResource(if (all) R.string.sport_none else R.string.sport_all), fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp))
+                    }
+                }
             }
-            val regions = byRegion(inSport)
-            regions.forEachIndexed { r, (region, inRegion) ->
-                Row {
-                    Text(regionName(region), color = Muted, fontSize = 13.sp, maxLines = 1,
-                        modifier = Modifier.width(84.dp).padding(top = 10.dp))
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        inRegion.chunked(cols).forEachIndexed { row, chunk ->
-                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                chunk.forEachIndexed { i, lg ->
-                                    val index = selected.indexOf(lg.key)
-                                    val lastRow = g == sports.lastIndex && r == regions.lastIndex &&
-                                        row * cols + i + cols >= inRegion.size
-                                    val isFirst = g == 0 && r == 0 && row == 0 && i == 0
-                                    OptionTile(
-                                        selected = index >= 0,
-                                        onClick = { onChange(if (lg.key in selected) selected - lg.key else selected + lg.key) },
-                                        modifier = (if (isFirst && first != null) Modifier.focusRequester(first) else Modifier)
-                                            // Nothing under this tile: Down goes to the buttons.
-                                            .then(if (below != null && lastRow) Modifier.focusProperties { down = below } else Modifier),
-                                        width = tileWidth,
-                                        height = 40.dp,
-                                        tint = parseColor(lg.color),
-                                        badge = (index + 1).toString(),
-                                        padH = 10.dp, padV = 0.dp,
-                                    ) {
-                                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp),
-                                            modifier = Modifier.padding(end = 22.dp)) {
-                                            Text(placeOf(lg.key).flag, fontSize = 14.sp)
-                                            Text(lg.name.uppercase(), fontFamily = Condensed, fontSize = 15.sp,
-                                                color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                        }
-                                    }
-                                }
-                            }
-                        }
+            group.leagues.chunked(cols).forEachIndexed { row, chunk ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    chunk.forEachIndexed { i, lg ->
+                        val lastRow = g == groups.lastIndex && row * cols + i + cols >= group.leagues.size
+                        val isFirst = g == 0 && row == 0 && i == 0
+                        LeagueTile(lg, selected.indexOf(lg.key), tileWidth,
+                            onClick = { onChange(if (lg.key in selected) selected - lg.key else selected + lg.key) },
+                            modifier = (if (isFirst && first != null) Modifier.focusRequester(first) else Modifier)
+                                // Nothing under this tile: Down goes to the buttons.
+                                .then(if (below != null && lastRow) Modifier.focusProperties { down = below } else Modifier))
                     }
                 }
             }
@@ -238,52 +258,83 @@ private fun LeaguePicker(leagues: List<League>, selected: List<String>, first: F
 }
 
 /**
- * First run: every league on one screen, no scrolling. Five per row, continents in order (the flag
- * says which) rather than labelled, whole names on two lines. Focus starts on the first checked one.
+ * A league of the checklist. Followed ([index] >= 0): its colour, the green outline and its place
+ * on the home screen. Not followed: dark, with a thin stripe of its colour on the left.
  */
 @Composable
-private fun DenseLeaguePicker(leagues: List<League>, selected: List<String>, first: FocusRequester?,
-                              below: FocusRequester?, onChange: (List<String>) -> Unit) {
-    val cols = 5
-    val sports = sportsOf(leagues)
-    val ordered = sports.flatMap { (_, inSport) -> byRegion(inSport).flatMap { it.second } }
-    val focusKey = ordered.firstOrNull { it.key in selected }?.key ?: ordered.firstOrNull()?.key
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        sports.forEachIndexed { g, (sport, inSport) ->
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier.padding(top = if (g == 0) 0.dp else 6.dp)) {
-                Text("${sportEmoji(sport)}  ${sportName(sport).uppercase()}", fontFamily = Condensed, fontSize = 15.sp,
-                    color = Color.White, letterSpacing = 0.8.sp)
-                val all = inSport.all { it.key in selected }
-                Chip(selected = false, check = false, small = true, modifier = Modifier.height(30.dp), onClick = { onChange(toggleSport(selected, inSport)) },
-                    label = stringResource(if (all) R.string.sport_none else R.string.sport_all))
+private fun LeagueTile(lg: League, index: Int, width: Dp, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val on = index >= 0
+    val tint = parseColor(lg.color)
+    val shape = RoundedCornerShape(10.dp)
+    Surface(
+        onClick = onClick,
+        modifier = modifier.size(width, 29.dp),
+        shape = ClickableSurfaceDefaults.shape(shape),
+        colors = rowColors(),
+        border = ClickableSurfaceDefaults.border(
+            border = if (on) Border(BorderStroke(2.dp, Accent), shape = shape) else Border.None,
+            focusedBorder = Border(BorderStroke(3.dp, Color.White), shape = shape),
+        ),
+        scale = ClickableSurfaceDefaults.scale(focusedScale = 1.05f),
+    ) {
+        Box(Modifier.fillMaxSize().then(
+            if (on) Modifier.background(Brush.horizontalGradient(listOf(tint.copy(alpha = 0.75f), Color.Transparent))) else Modifier)) {
+            if (!on) Box(Modifier.align(Alignment.CenterStart).fillMaxHeight().width(3.dp).background(tint))
+            Row(Modifier.fillMaxSize().padding(start = 9.dp, end = if (on) 22.dp else 6.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                Text(placeOf(lg.key).flag, fontSize = 11.sp)
+                Text(lg.name.uppercase(), fontFamily = Condensed, fontWeight = FontWeight.Bold, fontSize = 12.5.sp,
+                    color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            val inOrder = byRegion(inSport).flatMap { it.second }
-            inOrder.chunked(cols).forEachIndexed { row, chunk ->
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    chunk.forEachIndexed { i, lg ->
-                        val index = selected.indexOf(lg.key)
-                        val lastRow = g == sports.lastIndex && row * cols + i + cols >= inOrder.size
-                        OptionTile(
-                            selected = index >= 0,
-                            onClick = { onChange(if (lg.key in selected) selected - lg.key else selected + lg.key) },
-                            modifier = (if (lg.key == focusKey && first != null) Modifier.focusRequester(first) else Modifier)
-                                .then(if (below != null && lastRow) Modifier.focusProperties { down = below } else Modifier),
-                            width = 158.dp,
-                            height = 34.dp,
-                            tint = parseColor(lg.color),
-                            badge = (index + 1).toString(),
-                            padH = 8.dp, padV = 0.dp,
-                        ) {
-                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                modifier = Modifier.padding(end = if (index >= 0) 22.dp else 0.dp)) {
-                                Text(placeOf(lg.key).flag, fontSize = 13.sp)
-                                Text(lg.name.uppercase(), fontFamily = Condensed, fontSize = 13.sp, lineHeight = 14.sp,
-                                    color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                            }
-                        }
-                    }
-                }
+            if (on) Box(Modifier.align(Alignment.CenterEnd).padding(end = 5.dp).size(15.dp).background(Accent, CircleShape),
+                contentAlignment = Alignment.Center) {
+                Text("${index + 1}", color = OnAccent, fontSize = 9.sp, fontWeight = FontWeight.Bold)
+            }
+        }
+    }
+}
+
+internal fun presetName(k: String) = when (k) {
+    "essential" -> R.string.preset_essential; "scout" -> R.string.preset_scout
+    "all" -> R.string.preset_all; else -> R.string.preset_custom
+}
+
+internal fun presetHint(k: String) = when (k) {
+    "essential" -> R.string.preset_essential_h; "scout" -> R.string.preset_scout_h
+    "all" -> R.string.preset_all_h; else -> R.string.preset_custom_h
+}
+
+/**
+ * The presets, the current one marked, and Custom when the list is the user's own. OK applies one
+ * at once. Each says what it holds; the focused one also names the country's league it adds.
+ */
+@Composable
+private fun PresetPicker(state: UiState, first: FocusRequester?, below: FocusRequester? = null, onPick: (String) -> Unit) {
+    val p = state.prefs
+    val names = leaguesOf(state).associate { it.key to it.name }
+    // Custom stays offered while the user has a list of their own: OK on it gives it back.
+    val keys = PRESETS + listOfNotNull(CUSTOM.takeIf { p.preset == CUSTOM || p.customLeagues.isNotEmpty() })
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        keys.forEach { k ->
+            val plan = if (k == CUSTOM) PresetPlan(p.customLeagues.ifEmpty { p.leagues }.filter { it in names }, emptyList())
+                else presetLeagues(k, state.allFeed)
+            var focused by remember { mutableStateOf(false) }
+            val hint = stringResource(presetHint(k))
+            val home = plan.added.mapNotNull { names[it] }.takeIf { it.isNotEmpty() && focused }
+                ?.let { stringResource(R.string.preset_home, it.joinToString(", ")) }
+            OptionTile(
+                selected = k == p.preset,
+                onClick = { onPick(k) },
+                modifier = (if (k == p.preset && first != null) Modifier.focusRequester(first) else Modifier)
+                    .then(if (below != null && k == keys.last()) Modifier.focusProperties { down = below } else Modifier)
+                    .onFocusChanged { focused = it.isFocused },
+                width = 600.dp, height = 84.dp, padV = 8.dp,
+            ) {
+                Text(stringResource(presetName(k)), color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                Text(listOfNotNull(hint, home).joinToString(" "), color = Muted, fontSize = 13.sp, lineHeight = 16.sp,
+                    maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.preset_count, plan.leagues.size, gamesPerWeek(state.allFeed, plan.leagues)),
+                    color = Accent, fontSize = 12.sp, maxLines = 1)
             }
         }
     }
@@ -504,9 +555,8 @@ fun OnboardingScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone:
         // Room above and around for the focused tile to grow without being cut.
         Box(Modifier.weight(1f).fillMaxWidth().padding(top = 8.dp)) {
             when (step) {
-                0 -> LeaguePicker(leaguesOf(state), p.leagues, first, below = next, compact = true) { l ->
-                    update { it.copy(leagues = l) }
-                }
+                // The presets only: leagues one by one are in Settings, which the hint names.
+                0 -> PresetPicker(state, first, below = next) { k -> update { it.copy(preset = k) } }
                 1 -> FormatPicker(p.format, first, below = next) { f -> update { it.copy(format = f) } }
                 else -> LanguagePicker(languagesOf(state), p.language, first, below = next) { l -> update { it.copy(language = l) } }
             }
@@ -534,6 +584,7 @@ private enum class SettingsTab(val title: Int, val icon: ImageVector) {
     Highlights(R.string.tab_highlights, Icons.Default.DateRange),
     Player(R.string.tab_player, Icons.Default.PlayArrow),
     Vpn(R.string.tab_vpn, Icons.Default.Place),
+    News(R.string.tab_news, Icons.Default.Notifications),
     About(R.string.tab_about, Icons.Default.Info),
 }
 
@@ -544,12 +595,17 @@ private enum class SettingsTab(val title: Int, val icon: ImageVector) {
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: () -> Unit,
-                   onCheckUpdate: () -> Unit = {}, onOpenUpdate: () -> Unit = {}) {
+                   onCheckUpdate: () -> Unit = {}, onOpenUpdate: () -> Unit = {}, intoLeagues: Boolean = false) {
     var tab by rememberSaveable { mutableStateOf(SettingsTab.Leagues) }
     val tabFocus = remember { SettingsTab.entries.associateWith { FocusRequester() } }
     var inContent by remember { mutableStateOf(false) }
     val aboutFirst = remember { FocusRequester() }
-    LaunchedEffect(Unit) { runCatching { tabFocus.getValue(tab).requestFocus() } }
+    val leaguesFirst = remember { FocusRequester() }   // the checked preset
+    // From the home's "More competitions": straight onto the checked preset, else the menu.
+    LaunchedEffect(Unit) {
+        if (intoLeagues) repeat(5) { withFrameNanos { }; if (runCatching { leaguesFirst.requestFocus() }.isSuccess) return@LaunchedEffect }
+        runCatching { tabFocus.getValue(tab).requestFocus() }
+    }
     // Back inside a tab goes up to the menu first.
     BackHandler(enabled = inContent) { runCatching { tabFocus.getValue(tab).requestFocus() } }
     // Leaving with no league would leave an empty home.
@@ -570,16 +626,22 @@ fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: (
         LazyColumn(
             Modifier.weight(1f).fillMaxHeight().onFocusChanged { inContent = it.hasFocus }
                 // About: Right from the menu lands on the first button, not the one level with the tab.
-                .focusProperties { enter = { if (tab == SettingsTab.About) aboutFirst else FocusRequester.Default } },
+                .focusProperties { enter = { when (tab) {
+                    SettingsTab.About -> aboutFirst
+                    SettingsTab.Leagues -> leaguesFirst
+                    else -> FocusRequester.Default
+                } } },
             contentPadding = PaddingValues(horizontal = 36.dp, vertical = 36.dp),
             verticalArrangement = Arrangement.spacedBy(28.dp),
         ) {
             when (tab) {
-                SettingsTab.Leagues -> leaguesTab(state, update)
+                SettingsTab.Leagues -> leaguesTab(state, update, leaguesFirst)
                 SettingsTab.Highlights -> highlightsTab(state, update)
                 SettingsTab.Player -> playerTab(state, update)
                 SettingsTab.Vpn -> vpnTab(state, update)
-                SettingsTab.About -> aboutTab(state, update, onCheckUpdate, onOpenUpdate, aboutFirst)
+                SettingsTab.News -> newsTab(state, update)
+                SettingsTab.About -> aboutTab(state, update, onCheckUpdate, onOpenUpdate, aboutFirst,
+                    onNews = { tab = SettingsTab.News; runCatching { tabFocus.getValue(SettingsTab.News).requestFocus() } })
             }
         }
     }
@@ -609,11 +671,16 @@ private fun TabItem(tab: SettingsTab, selected: Boolean, onFocus: () -> Unit, mo
     }
 }
 
-private fun LazyListScope.leaguesTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit) {
+private fun LazyListScope.leaguesTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit, first: FocusRequester) {
     val p = state.prefs
     item {
+        Section(stringResource(R.string.presets_t), stringResource(R.string.presets_h)) {
+            PresetPicker(state, first) { k -> update { it.copy(preset = k) } }
+        }
+    }
+    item {
         Section(stringResource(R.string.leagues), stringResource(R.string.leagues_h)) {
-            LeaguePicker(leaguesOf(state), p.leagues, null) { l -> update { it.copy(leagues = l) } }
+            LeaguePicker(state, p.leagues, null) { l -> update { it.copy(leagues = l) } }
         }
     }
     if (p.leagues.size > 1) item {
@@ -726,17 +793,23 @@ private fun LazyListScope.vpnTab(state: UiState, update: ((Prefs) -> Prefs) -> U
 }
 
 private fun LazyListScope.aboutTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit,
-                                   onCheckUpdate: () -> Unit, onOpenUpdate: () -> Unit, first: FocusRequester) {
+                                   onCheckUpdate: () -> Unit, onOpenUpdate: () -> Unit, first: FocusRequester,
+                                   onNews: () -> Unit) {
     val p = state.prefs
     item {
         val u = state.update
-        Section(stringResource(R.string.version), stringResource(R.string.version_h, BuildConfig.VERSION_NAME)) {
+        Section(stringResource(R.string.version), stringResource(R.string.version_h, versionLabel(state))) {
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 // One button that changes, so it keeps the focus when an update is found.
                 Button(onClick = if (u != null) onOpenUpdate else onCheckUpdate, colors = buttonColors(primary = u != null),
                     modifier = Modifier.focusRequester(first)) {
                     Text(if (u != null) stringResource(R.string.update_title, u.version) else stringResource(R.string.update_check),
                         fontWeight = if (u != null) FontWeight.Bold else null)
+                }
+                // The version number leads to what changed.
+                Button(onClick = onNews, colors = buttonColors()) {
+                    // The number is on the line above: the button only says where it goes.
+                    Text(stringResource(R.string.tab_news))
                 }
                 when (state.updating) {
                     UpdatePhase.Checking -> Text(stringResource(R.string.update_checking), color = Muted, fontSize = 14.sp)
@@ -838,3 +911,72 @@ private fun ResetDialog(onCancel: () -> Unit, onReset: () -> Unit) {
         }
     }
 }
+
+/** "0.12.0", and "0.12.0 · test" when the test channel is on. */
+@Composable
+internal fun versionLabel(state: UiState): String =
+    BuildConfig.VERSION_NAME + if (state.prefs.testChannel) " · " + stringResource(R.string.test_badge) else ""
+
+/**
+ * What changed, newest first, one focusable card per version so the remote scrolls through them.
+ * The version line on top is also the hidden switch of the test channel: seven OKs in a row.
+ */
+private fun LazyListScope.newsTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit) {
+    item {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(stringResource(R.string.tab_news).uppercase(), fontFamily = Condensed, fontSize = 20.sp, color = Color.White, letterSpacing = 0.8.sp)
+            var presses by remember { mutableIntStateOf(0) }
+            var last by remember { mutableLongStateOf(0L) }
+            var said by remember { mutableStateOf<Boolean?>(null) }
+            Surface(
+                onClick = {
+                    val now = System.currentTimeMillis()
+                    presses = if (now - last < 1500) presses + 1 else 1
+                    last = now
+                    if (presses >= 7) {
+                        presses = 0
+                        val on = !state.prefs.testChannel
+                        update { it.copy(testChannel = on) }
+                        said = on
+                    }
+                },
+                shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(8.dp)),
+                colors = ClickableSurfaceDefaults.colors(containerColor = Color.Transparent, contentColor = Muted,
+                    focusedContainerColor = PanelHi, focusedContentColor = Color.White),
+                scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
+            ) {
+                Text(stringResource(R.string.version_h, versionLabel(state)), fontSize = 14.sp,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp))
+            }
+            said?.let { Text(stringResource(if (it) R.string.test_on else R.string.test_off), color = Accent, fontSize = 14.sp) }
+        }
+    }
+    val lang = java.util.Locale.getDefault().toLanguageTag()
+    items(state.changelog?.versions.orEmpty(), key = { it.version }) { e ->
+        val shape = RoundedCornerShape(12.dp)
+        Surface(
+            onClick = {},
+            modifier = Modifier.fillMaxWidth(),
+            shape = ClickableSurfaceDefaults.shape(shape),
+            colors = rowColors(),
+            border = ClickableSurfaceDefaults.border(focusedBorder = Border(BorderStroke(3.dp, Color.White), shape = shape)),
+            scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
+        ) {
+            Column(Modifier.padding(horizontal = 18.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(e.version, fontFamily = Condensed, fontSize = 24.sp, color = Accent)
+                    Text(listOfNotNull(newsDate(e.date), e.releases.takeIf { it.size > 1 }?.let { "${it.first()} – ${it.last()}" })
+                        .joinToString(" · "), color = Muted, fontSize = 13.sp)
+                }
+                Text(e.text(lang), color = Color.White, fontSize = 15.sp, lineHeight = 22.sp)
+            }
+        }
+    }
+}
+
+/** "2026-12-09" in the device's words ("9 déc. 2026"). */
+internal fun newsDate(iso: String): String? = runCatching {
+    // java.time needs Android 8; Ralenti runs from Android 6.
+    val d = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).parse(iso)!!
+    java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(d)
+}.getOrNull()

@@ -28,7 +28,7 @@ log = logging.getLogger(__name__)
 
 # Clubs in each league this season (cups: their league phase).
 SIZES = {"nba": 30, "epl": 20, "laliga": 20, "seriea": 20, "bundesliga": 18, "ligue1": 18,
-         "eredivisie": 18, "ligaportugal": 18, "saudi": 18, "superlig": 18, "betclicelite": 16,
+         "eredivisie": 18, "ligaportugal": 18, "saudi": 18, "superlig": 18, "proleague": 18, "gsl": 14, "j1": 20, "betclicelite": 16,
          "euroleague": 20, "ucl": 36, "uel": 36, "uecl": 36, "top14": 14, "sixnations": 6,
          "nationschamp": 12, "thaileague": 16, "vleague": 14,
          "ligamx": 18, "mls": 30, "lpf": 30, "brasileirao": 20}
@@ -39,7 +39,7 @@ SEASON_START = {"nba": (10, 1), "ucl": (9, 15), "uel": (9, 15), "uecl": (9, 15),
 DEFAULT_START = (8, 1)
 # Leagues whose table in teams.py is exactly this season's clubs: their list is the table, even
 # before every club has been seen (a channel added mid-season only brings its latest videos).
-FULL_TABLES = {"thaileague", "vleague", "ligamx", "mls", "lpf"}
+FULL_TABLES = {"thaileague", "vleague", "ligamx", "mls", "lpf", "proleague", "gsl", "j1"}
 
 # NBA 2026-27 (nba.com schedule): week 1 starts Tuesday 20 October; the regular season ends
 # Sunday 11 April, the play-in follows, the playoffs start on the Saturday. Dates are US Eastern.
@@ -99,8 +99,26 @@ def nba_rounds(games: list[dict]) -> dict[str, dict]:
     return out
 
 
+# Clubs once met only in the cups ("europe:CLB"), now in a league of their own (Dec 2026).
+MOVED = {"proleague": ["CLB", "AND", "USG", "GNK", "GNT", "STV", "ANT"],
+         "gsl": ["OLY", "PAO", "PAOK", "AEK", "OFI"]}
+
+
+def move_clubs(db: sqlite3.Connection) -> None:
+    """Stored games keep the keys they were given: rename the moved clubs' (see MOVED)."""
+    tables = [t for t in ("fd_matches", "ext_matches")
+              if db.execute("SELECT 1 FROM sqlite_master WHERE name=?", (t,)).fetchone()]
+    for table in tables:
+        for league, keys in MOVED.items():
+            for key in keys:
+                for col in ("home_key", "away_key"):
+                    db.execute(f"UPDATE {table} SET {col}=? WHERE {col}=?", (f"{league}:{key}", f"europe:{key}"))
+    db.commit()
+
+
 def annotate(db: sqlite3.Connection, feed: dict, now: int) -> None:
     """Adds each game's round, and each league's clubs, to a feed from build.build_feed."""
+    move_clubs(db)
     by_pair: dict[tuple, list[tuple[int, dict | None]]] = defaultdict(list)
     fd_leagues: dict[str, dict[str, str]] = defaultdict(dict)
     if _fd_table(db):

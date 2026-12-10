@@ -31,6 +31,7 @@ import dev.highlights.tv.R
 import dev.highlights.tv.UiState
 import dev.highlights.tv.UpdatePhase
 import dev.highlights.tv.data.Updater
+import dev.highlights.tv.data.pickLanguage
 
 /** A newer Ralenti: what changed, and one button that downloads and installs it. */
 @Composable
@@ -51,7 +52,8 @@ fun UpdateScreen(state: UiState, onInstall: () -> Unit, onLater: () -> Unit) {
         Text(stringResource(R.string.update_current, BuildConfig.VERSION_NAME), color = Muted, fontSize = 16.sp)
         // The release notes' first paragraph says what changed; the rest is for the GitHub page
         // (how to install), which means nothing here.
-        val notes = info.notes.trim().substringBefore("\n\n").trim()
+        val notes = (if (info.texts.isNotEmpty()) pickLanguage(info.texts, java.util.Locale.getDefault().toLanguageTag()) else info.notes)
+            .trim().substringBefore("\n\n").trim()
         if (notes.isNotBlank()) {
             Text(notes, color = Color.White, fontSize = 17.sp, lineHeight = 26.sp, maxLines = 9,
                 modifier = Modifier.width(900.dp))

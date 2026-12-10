@@ -1,10 +1,16 @@
 """Builds ralenti.app/tv, the web version of Ralenti (TV browsers, iPhone, iPad, computers).
 
 The texts come from the Android app (tv/app/src/main/res/values*/strings.xml), so both speak
-alike; strings.web.json adds the few the web needs on its own. Output: docs/install/tv/.
+alike; strings.web.json adds the few the web needs on its own.
 
-    python3 web/build.py
+    python3 web/build.py          the public version: docs/install/tv/ (ralenti.app/tv/)
+    python3 web/build.py --test   the test channel: docs/install/tv-test/ (ralenti.app/tv-test/),
+                                  marked TEST and kept out of search engines
+
+Every web change goes first to the test channel; /tv/ is built again only for a public version,
+when the user has said yes (CLAUDE.md, Versions).
 """
+import sys
 import hashlib
 import json
 import re
@@ -14,9 +20,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "web"
-OUT = ROOT / "docs" / "install" / "tv"
+TEST = "--test" in sys.argv[1:]
+OUT = ROOT / "docs" / "install" / ("tv-test" if TEST else "tv")
 RES = ROOT / "tv" / "app" / "src" / "main" / "res"
-LANGS = ["en", "fr", "de", "es", "it", "pt", "pt-BR", "th", "vi"]
+# A language joins once the Android app has its texts (values-xx/strings.xml): the web takes most of them.
+LANGS = [l for l in ["en", "fr", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "ja", "th", "vi"]
+         if (RES / ("values" if l == "en" else "values-" + l.replace("-", "-r")) / "strings.xml").exists()]
 
 # The Android texts the web uses.
 KEYS = """
@@ -33,10 +42,12 @@ vpn_on_more vpn_on_back perk_unblock perk_devices perk_simple perk_privacy perk_
 round_md round_week round_week_of stage_league_stage stage_playoffs stage_last_16 stage_quarter_finals
 stage_semi_finals stage_final stage_play_in stage_first_round stage_conf_semis stage_conf_finals stage_finals
 clubs clubs_all clubs_none clubs_count clubs_empty vpn_state_on vpn_state_off vpn_change_country
-region_europe region_americas region_asia region_world sport_all sport_none
+region_europe region_americas region_middle_east region_asia region_world sport_all sport_none
+presets_t presets_h preset_essential preset_essential_h preset_scout preset_scout_h preset_all preset_all_h
+preset_custom preset_custom_h preset_home preset_count more_leagues phone_presets_h
 reset_title reset_h reset_btn reset_confirm_t reset_confirm_h cancel only_here only_here_off only_here_on hidden_here hidden_here_action
 mode_t mode_local_h mode_intl_h ready_t ready_h go_watch go_customize
-opens_youtube switch_to_intl switch_to_local blocked_only
+opens_youtube switch_to_intl switch_to_local blocked_only tab_news
 """.split()
 
 
@@ -60,6 +71,14 @@ def strings(lang: str) -> dict:
     return found
 
 
+def french_spaces(v):
+    """A no-break space before ; : ! ? » and after « (French), so a line never starts with one."""
+    if isinstance(v, dict):
+        return {k: french_spaces(x) for k, x in v.items()}
+    v = re.sub(r" ([;:!?»])", "\u00a0\\1", v)
+    return v.replace("« ", "«\u00a0")
+
+
 def build() -> None:
     web_only = json.loads((SRC / "strings.web.json").read_text(encoding="utf-8"))
     table = {}
@@ -69,9 +88,11 @@ def build() -> None:
         if missing and lang == "en":
             raise SystemExit(f"strings.xml lacks {missing}")
         s.update(web_only[lang])
+        if lang == "fr":
+            s = {k: french_spaces(v) for k, v in s.items()}
         table[lang] = s
     keys = set(web_only["en"])
-    for lang in LANGS:
+    for lang in web_only:
         if set(web_only[lang]) != keys:
             raise SystemExit(f"strings.web.json: {lang} differs from en: {set(web_only[lang]) ^ keys}")
 
@@ -94,6 +115,8 @@ def build() -> None:
     (OUT / "vpn").mkdir(exist_ok=True)
     for logo in sorted((RES / "drawable-nodpi").glob("vpn_*.png")):
         shutil.copyfile(logo, OUT / "vpn" / logo.name.removeprefix("vpn_"))
+    # Flags as small pictures: Windows and older TVs don't draw emoji flags (flag-icons, MIT).
+    shutil.copytree(SRC / "flags", OUT / "flags")
     (OUT / "icon.png").unlink(missing_ok=True)
     (OUT / "manifest.webmanifest").write_text(json.dumps({
         "name": "Ralenti", "short_name": "Ralenti", "start_url": "./", "scope": "./",
@@ -103,6 +126,10 @@ def build() -> None:
     html = (SRC / "index.html").read_text(encoding="utf-8")
     for name, h in stamp.items():
         html = html.replace(f'"{name}"', f'"{name}?v={h}"')
+    if TEST:
+        html = html.replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
+        html = html.replace("</body>", '<div style="position:fixed;left:0;bottom:0;z-index:99;padding:2px 8px;'
+                            'background:#ff3b30;color:#fff;font:700 12px sans-serif;pointer-events:none">TEST</div>\n</body>', 1)
     (OUT / "index.html").write_text(html, encoding="utf-8")
     for p in sorted(OUT.iterdir()):
         print(p.relative_to(ROOT))

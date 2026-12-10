@@ -42,7 +42,7 @@
     <string name="available_in">available in %1$s</string>
     <string name="step_n">Step %1$d of %2$d</string>
     <string name="onb_leagues_t">Which leagues do you follow?</string>
-    <string name="onb_leagues_h">Pick as many as you like. The home screen shows them in this order.</string>
+    <string name="onb_leagues_h">Pick a ready-made list to start. You can tick leagues one by one later in Settings › Leagues.</string>
     <string name="onb_length_t">How long do you like them?</string>
     <string name="onb_length_h">When a channel has it, it comes first.</string>
     <string name="onb_lang_t">Which language?</string>
@@ -258,4 +258,23 @@
     <string name="blocked_only">Only visible from: %1$s</string>
     <string name="update_reopen">After installing, the TV goes back to the previous app: open Ralenti again.</string>
     <string name="vpn_auto">Automatic</string>
+    <string name="presets_t">Presets</string>
+    <string name="presets_h">One OK sets your leagues. Ticking or unticking below makes the list your own.</string>
+    <string name="preset_essential">The essentials</string>
+    <string name="preset_essential_h">The big five leagues and the Champions League</string>
+    <string name="preset_scout">Scout</string>
+    <string name="preset_scout_h">All the football of Europe and the Americas, plus Saudi Arabia and Japan</string>
+    <string name="preset_all">Everything</string>
+    <string name="preset_all_h">Football, basketball, rugby</string>
+    <string name="preset_custom">Custom</string>
+    <string name="preset_custom_h">Your own list, as ticked below. New leagues don\'t join it.</string>
+    <string name="preset_home">+ %1$s (your country)</string>
+    <string name="preset_count">%1$d competitions · ~%2$d games a week</string>
+    <string name="region_middle_east">Middle East</string>
+    <string name="more_leagues">More competitions: Settings › Leagues</string>
+    <string name="phone_presets_h">Tap a preset to choose your leagues. Ticking or unticking below makes the list your own.</string>
+    <string name="tab_news">What\'s new</string>
+    <string name="test_on">Test versions on: Ralenti will offer versions being tested.</string>
+    <string name="test_off">Test versions off.</string>
+    <string name="test_badge">test</string>
 </resources>

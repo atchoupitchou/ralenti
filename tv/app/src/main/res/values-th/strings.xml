@@ -39,7 +39,7 @@
     <string name="available_in">ดูได้ใน %1$s</string>
     <string name="step_n">ขั้นตอน %1$d จาก %2$d</string>
     <string name="onb_leagues_t">คุณติดตามลีกไหนบ้าง?</string>
-    <string name="onb_leagues_h">เลือกได้มากเท่าที่ต้องการ หน้าแรกจะแสดงตามลำดับนี้</string>
+    <string name="onb_leagues_h">เลือกชุดสำเร็จรูปเพื่อเริ่มต้น เลือกทีละลีกได้ภายหลังที่ การตั้งค่า › ลีก</string>
     <string name="onb_length_t">ชอบดูยาวแค่ไหน?</string>
     <string name="onb_length_h">ถ้าช่องมีแบบนี้ จะขึ้นก่อน</string>
     <string name="onb_lang_t">ภาษาไหน?</string>
@@ -249,4 +249,23 @@
     <string name="blocked_only">ดูได้เฉพาะจาก: %1$s</string>
     <string name="update_reopen">หลังติดตั้ง ทีวีจะกลับไปที่แอปก่อนหน้า: เปิด Ralenti อีกครั้ง</string>
     <string name="vpn_auto">อัตโนมัติ</string>
+    <string name="presets_t">ชุดที่ตั้งไว้</string>
+    <string name="presets_h">กด OK ครั้งเดียวเพื่อเลือกลีก ติ๊กหรือเอาออกด้านล่างจะกลายเป็นรายการของคุณเอง</string>
+    <string name="preset_essential">ลีกหลัก</string>
+    <string name="preset_essential_h">5 ลีกใหญ่และแชมเปียนส์ลีก</string>
+    <string name="preset_scout">แมวมอง</string>
+    <string name="preset_scout_h">ฟุตบอลทั้งหมดของยุโรปและอเมริกา รวมซาอุดีอาระเบียและญี่ปุ่น</string>
+    <string name="preset_all">ทั้งหมด</string>
+    <string name="preset_all_h">ฟุตบอล บาสเกตบอล รักบี้</string>
+    <string name="preset_custom">กำหนดเอง</string>
+    <string name="preset_custom_h">รายการของคุณเองที่ติ๊กไว้ด้านล่าง ลีกใหม่จะไม่ถูกเพิ่ม</string>
+    <string name="preset_home">+ %1$s (ประเทศของคุณ)</string>
+    <string name="preset_count">%1$d รายการ · ~%2$d นัดต่อสัปดาห์</string>
+    <string name="region_middle_east">ตะวันออกกลาง</string>
+    <string name="more_leagues">รายการแข่งขันเพิ่มเติม: การตั้งค่า › ลีก</string>
+    <string name="phone_presets_h">แตะชุดที่ตั้งไว้เพื่อเลือกลีก ติ๊กหรือเอาออกด้านล่างจะกลายเป็นรายการของคุณเอง</string>
+    <string name="tab_news">มีอะไรใหม่</string>
+    <string name="test_on">เปิดเวอร์ชันทดสอบแล้ว: Ralenti จะเสนอเวอร์ชันที่กำลังทดสอบ</string>
+    <string name="test_off">ปิดเวอร์ชันทดสอบแล้ว</string>
+    <string name="test_badge">ทดสอบ</string>
 </resources>

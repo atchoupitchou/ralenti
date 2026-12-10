@@ -78,37 +78,17 @@ jobs:
           if [ -f docs/site/matches.py ] && [ -d backend/out/matches ]; then
             python3 docs/site/matches.py --data backend/out/matches --out site
           fi
+          # VPN pages (what each country sees, the offers): from today's feed, never blocking the rest.
+          if [ -f docs/site/vpn.py ]; then
+            python3 docs/site/vpn.py --feed site/feed.json --out site || echo "vpn pages: failed"
+          fi
           # The latest released APK, kept next to the install guide as a fallback: once Cloudflare
           # proxies ralenti.app, ralenti.app/ralenti.apk (short URL for the TV) redirects to R2.
           gh release download --repo "${{ github.repository }}" --pattern ralenti.apk --dir site || true
-          # What the app checks to offer the update itself (the APK's hash catches a cut download).
-          # Downloads come from R2 (dl.ralenti.app, free egress) when cloudflare/apk/upload.sh put
-          # this very APK there; otherwise from the copy above.
+          # What the apps check to offer the update (version.json, and version-test.json for the
+          # test channel), with the notes from the changelog, which the site also serves.
           if [ -f site/ralenti.apk ]; then
-            gh release view --repo "${{ github.repository }}" --json tagName,body > release.json
-            python3 - <<'PY'
-          import hashlib, json, urllib.request
-          r = json.load(open("release.json"))
-          version = r["tagName"].lstrip("v")
-          apk = open("site/ralenti.apk", "rb").read()
-          sha = hashlib.sha256(apk).hexdigest()
-          url = f"https://dl.ralenti.app/ralenti-{version}.apk"
-          try:
-              # A HEAD is enough: R2's ETag is the file's MD5 (single-part upload, as upload.sh does).
-              # Downloading the whole APK every 15 minutes drowned the real downloads in the stats.
-              # Cloudflare refuses Python's default User-Agent (error 1010).
-              req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "ralenti-feed-workflow"})
-              etag = urllib.request.urlopen(req, timeout=30).headers.get("ETag", "").strip('"')
-              on_r2 = etag == hashlib.md5(apk).hexdigest()
-          except Exception as e:
-              print(f"::warning::{url}: {e}")
-              on_r2 = False
-          if not on_r2:
-              print(f"::warning::{url} missing or different: the apps download from GitHub Pages")
-          json.dump({"version": version, "notes": r["body"], "apk": url if on_r2 else "ralenti.apk",
-                     "size": len(apk), "sha256": sha},
-                    open("site/version.json", "w"), ensure_ascii=False)
-          PY
+            python3 .github/version_files.py "${{ github.repository }}" site
           fi
         env:
           GH_TOKEN: ${{ github.token }}

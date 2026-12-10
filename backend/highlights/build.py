@@ -18,7 +18,7 @@ import time
 from collections import defaultdict
 from datetime import datetime, timezone
 
-from .catalog import LANGUAGES, LEAGUES, SOURCES_BY_KEY, SHORT_NAMES
+from .catalog import HOME_LEAGUES, LANGUAGES, LEAGUES, PRESETS, SOURCES_BY_KEY, SHORT_NAMES
 from .classify import classify, team_name
 
 FEED_VERSION = 1
@@ -201,6 +201,8 @@ def build_feed(db: sqlite3.Connection, now: int | None = None) -> dict:
         "version": FEED_VERSION,
         "generated": now,
         "leagues": LEAGUES,
+        "presets": PRESETS,
+        "home_leagues": HOME_LEAGUES,
         "languages": LANGUAGES,
         "sources": {k: {"name": s.name, "short": SHORT_NAMES.get(k, s.name), "country": s.country, "official": s.official,
                         "channel": s.channel_id}

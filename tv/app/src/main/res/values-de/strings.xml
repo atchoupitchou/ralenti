@@ -41,7 +41,7 @@
     <string name="available_in">verfügbar in: %1$s</string>
     <string name="step_n">Schritt %1$d von %2$d</string>
     <string name="onb_leagues_t">Welche Ligen verfolgst du?</string>
-    <string name="onb_leagues_h">Wähl so viele du willst. Der Startbildschirm zeigt sie in dieser Reihenfolge.</string>
+    <string name="onb_leagues_h">Eine fertige Auswahl für den Anfang. Einzelne Ligen kannst du später unter Einstellungen › Ligen abhaken.</string>
     <string name="onb_length_t">Welche Länge magst du?</string>
     <string name="onb_length_h">Wenn ein Kanal sie hat, kommt sie zuerst.</string>
     <string name="onb_lang_t">Welche Sprache?</string>
@@ -257,4 +257,23 @@
     <string name="blocked_only">Nur sichtbar aus: %1$s</string>
     <string name="update_reopen">Nach der Installation kehrt der Fernseher zur vorherigen App zurück: öffne Ralenti erneut.</string>
     <string name="vpn_auto">Automatisch</string>
+    <string name="presets_t">Voreinstellungen</string>
+    <string name="presets_h">Ein OK wählt deine Ligen. Ein Haken unten mehr oder weniger macht daraus deine eigene Liste.</string>
+    <string name="preset_essential">Das Wichtigste</string>
+    <string name="preset_essential_h">Die fünf großen Ligen und die Champions League</string>
+    <string name="preset_scout">Scout</string>
+    <string name="preset_scout_h">Der ganze Fußball Europas und Amerikas, dazu Saudi-Arabien und Japan</string>
+    <string name="preset_all">Alles</string>
+    <string name="preset_all_h">Fußball, Basketball, Rugby</string>
+    <string name="preset_custom">Eigene Auswahl</string>
+    <string name="preset_custom_h">Deine eigene Liste, unten abgehakt. Neue Ligen kommen nicht dazu.</string>
+    <string name="preset_home">+ %1$s (dein Land)</string>
+    <string name="preset_count">%1$d Wettbewerbe · ~%2$d Spiele pro Woche</string>
+    <string name="region_middle_east">Naher Osten</string>
+    <string name="more_leagues">Mehr Wettbewerbe: Einstellungen › Ligen</string>
+    <string name="phone_presets_h">Tipp auf eine Voreinstellung, um deine Ligen zu wählen. Ein Haken unten mehr oder weniger macht daraus deine eigene Liste.</string>
+    <string name="tab_news">Neuigkeiten</string>
+    <string name="test_on">Testversionen an: Ralenti bietet auch Versionen im Test an.</string>
+    <string name="test_off">Testversionen aus.</string>
+    <string name="test_badge">Test</string>
 </resources>

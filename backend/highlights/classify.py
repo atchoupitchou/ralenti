@@ -21,7 +21,7 @@ from .teams import EUROPE, NATIONS, TEAMS
 
 
 _AR_FOLD = str.maketrans({"\u0649": "\u064a", "\u0629": "\u0647", "\u0671": "\u0627"})
-_W = "a-z0-9\u0621-\u064a\u0e01-\u0e4e"  # word characters, for whole-word matching
+_W = "a-z0-9\u03b1-\u03c9\u0621-\u064a\u0e01-\u0e4e"  # word characters, for whole-word matching
 
 
 def normalize(text: str) -> str:
@@ -35,7 +35,8 @@ def normalize(text: str) -> str:
     # Arabic letters are kept (Saudi league titles); tatweel and alef/ya/ta variants folded.
     text = text.replace("\u0640", "").translate(_AR_FOLD)
     # Thai letters are kept too, but not ฯ and ๆ (abbreviation and repeat marks: "แมนฯ ซิตี").
-    text = re.sub(r"[^a-z0-9\u0621-\u064a\u0e01-\u0e2e\u0e30-\u0e3a\u0e40-\u0e45\u0e47-\u0e4e]+", " ", text)
+    # Greek letters are kept (Greek Super League titles), without their accents.
+    text = re.sub(r"[^a-z0-9\u03b1-\u03c9\u0621-\u064a\u0e01-\u0e2e\u0e30-\u0e3a\u0e40-\u0e45\u0e47-\u0e4e]+", " ", text)
     return f" {text.strip()} "
 
 
@@ -67,6 +68,9 @@ LEAGUE_KEYWORDS = {
     "eredivisie": ["eredivisie", "เอเรดิวิซี"],
     "ligaportugal": ["liga portugal", "liga nos", "liga betclic", "i liga", "primeira liga"],
     "saudi": ["saudi pro league", "roshn saudi league", "spl", "دوري روشن", "الدوري السعودي"],
+    "proleague": ["jupiler pro league"],  # not "pro league": the Saudi one too
+    "j1": ["j1 league", "j league", "meiji yasuda j1"],
+    "gsl": ["stoiximan super league", "super league", "super league 1", "σουπερ λιγκ"],
     "superlig": ["เตอร์กิช ซูเปอร์ลีก", "super lig", "superlig", "trendyol super lig", "turkish super lig"],
     "betclicelite": ["betclic elite", "betclicelite"],
     "euroleague": ["euroleague", "turkish airlines euroleague", "euroligue", "euroliga"],
@@ -101,7 +105,7 @@ CUPS = {
     "ucl": ["champions league", "uefa champions league", "ucl", "ligue des champions", "ldc",
             "liga de campeones", "liga dos campeoes", "champions league uefa", "konigsklasse",
             "sampiyonlar ligi", "uefachampionsleague", "championsleague", "cup c1",
-            "แชมเปี้ยนส์ ลีก", "ยูฟ่า แชมเปี้ยนส์ ลีก", "ยูฟา แชมเปียนส์ลีก"],
+            "แชมเปี้ยนส์ ลีก", "ยูฟ่า แชมเปี้ยนส์ ลีก", "ยูฟา แชมเปียนส์ลีก", "liga mistru"],
     "uel": ["europa league", "uefa europa league", "ligue europa", "liga europa", "uel",
             "avrupa ligi", "europaleague", "cup c2", "ยูโรปา ลีก", "ยูฟ่า ยูโรปา ลีก"],
     "uecl": ["conference league", "europa conference league", "uefa conference league", "uecl",
@@ -160,6 +164,11 @@ _REJECTS = [
     "nfl", "super bowl", "college football", "ncaa", "nhl", "eishockey", "mlb", "baseball",
     "ufc", "mma", "boxing", "boxen", "formula 1", "formel 1", "f1", "nascar", "indycar",
     "tennis", "golf", "cricket", "ipl",
+    # Belgium's second division and reserve sides; Greek youth, basketball and talk
+    "challenger pro league", "challenger", "futures", "club nxt", "nxt", "wpl", "lotto wpl",
+    "k15", "k17", "k19", "gbl", "fiba", "κυπελλο", "volley", "γυναικων", "παρακαμερα", "συνεντευξη", "δηλωσεις", "προπονηση", "φιλικου", "trailer",
+    # handball: same clubs' names (PSG, Nantes, Montpellier), on beIN SPORTS France
+    "handball", "starligue", "daikinstarligue", "liquimolystarligue", "handextra", "hand extra", "proligue",
     # women / youth / exhibition
     "women", "womens", "feminine", "femenino", "femminile", "frauen", "wsl", "liga f",
     "u17", "u19", "u21", "u23", "primavera", "youth", "academy", "friendly", "amical",
@@ -186,6 +195,9 @@ _REJECTS = [
     "sub 20", "sub 17", "feminino", "feminina", "listas", "superliga", "volei", "playoff rewind",
     # league channels: monthly and matchday picks
     "top buts", "top arrets", "top skills", "zapping",
+    # J.League: second and third divisions, youth, the weekly show, full and live matches, old games
+    "j league 2", "j league 3", "j2", "j3", "every goal in", "every single", "weekly highlights show",
+    "full match j league", "live match j league", "throwback", "last 20 minutes", "minutes of the best", "ybc levain", "levain cup", "emperors cup",
 ]
 _REJECT_RE = _phrase_re(_REJECTS + _CUP_TERMS)
 # Rugby: "Nations Championship" is no EFL Championship, and its finals are played like league games.
@@ -196,6 +208,15 @@ _CUP_REJECT_RE = _phrase_re([r for r in _REJECTS if r not in set(_CUP_TERMS)] + 
 _TITLE_REJECT_RE = _phrase_re(["copa do brasil", "libertadores", "sul americana", "carioca",
                                "paulistao", "copa do mundo", "eliminatorias"])
 
+# Clubs kept for one competition (Source.only): what they post around a game that is not the game.
+_CLUB_REJECT_RE = _phrase_re([
+    "inside", "behind the scenes", "player cam", "warming up", "warm up", "european tour", "ucl stories",
+    "stories", "ohlasy", "vlog", "rdp", "post partido", "previa", "intervista", "interviste", "no comment",
+    "anthem", "making of", "match preview", "dans les memoires", "tiskova konference", "pred odletem",
+    "aciklamalar", "basin toplantisi",
+])
+_CLUB_MIN, _CLUB_MAX = 60, 600  # their highlights last 1 to 2 minutes; longer is a vlog or a talk
+
 _HIGHLIGHT_RE = _phrase_re([
     "highlights", "highlight", "resume", "resumes video", "resumen", "sintesi", "zusammenfassung", "temps forts",
     "extended", "condensed", "full match", "full game", "partido completo", "match complet",
@@ -204,6 +225,7 @@ _HIGHLIGHT_RE = _phrase_re([
     "mac ozeti", "ozet", "genis ozet", "goller", "samenvatting", "doelpunten",
     "ملخص", "اهداف", "ملخص مباراه",
     "ไฮไลท์", "ไฮไลต์", "ไฮไลท์ฟุตบอล", "ไฮไลต์ฟุตบอล", "tom tat",
+    "match recap", "recap", "sestrih", "στιγμιοτυπα",
 ])
 
 # Checked on the description's first line, for official channels only (see classify).
@@ -232,6 +254,7 @@ _LANG_MARKERS = {
     "es": ["el", "y", "goles", "resumen", "contra", "gana", "del", "jornada"],
     "fr": ["le", "et", "buts", "resume", "resumes", "temps", "forts", "contre", "des", "journee", "essais"],
     "de": ["der", "die", "das", "und", "tore", "gegen", "spieltag"],
+    "nl": ["samenvatting", "doelpunten", "speeldag", "tegen", "het"],
 }
 
 FORMATS = ("short", "extended", "condensed")
@@ -337,6 +360,9 @@ def detect_format(norm: str, duration: int | None) -> str:
 
 
 def detect_lang(norm: str, source: Source, audio_lang: str | None) -> str:
+    for word, lang in source.title_langs.items():
+        if f" {word} " in norm:
+            return lang
     if audio_lang:
         code = audio_lang[:2].lower()
         if code in LANGUAGES:
@@ -352,8 +378,15 @@ def detect_lang(norm: str, source: Source, audio_lang: str | None) -> str:
 def classify(title: str, source: Source, *, duration: int | None = None,
              audio_lang: str | None = None, published: datetime | None = None,
              description: str = "") -> Classified | None:
+    if source.tail:
+        title = re.sub(source.tail, "", title)
     norm = normalize(title)
-    if duration is not None and duration < MIN_DURATION:
+    if source.only:
+        if duration is not None and not _CLUB_MIN <= duration <= _CLUB_MAX:
+            return None
+        if _CLUB_REJECT_RE.search(norm):
+            return None
+    elif duration is not None and duration < MIN_DURATION:
         return None
     rugby = any(_LEAGUE_KW_RE[lg].search(norm) for lg in _RUGBY) or \
         (len(source.leagues) == 1 and source.leagues[0] in _RUGBY)
@@ -389,6 +422,8 @@ def classify(title: str, source: Source, *, duration: int | None = None,
     if not found:
         return None
     league, teams = found
+    if source.only and league not in source.only:
+        return None
     return Classified(league, teams, detect_format(norm, duration), detect_lang(norm, source, audio_lang))
 
 

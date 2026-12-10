@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ralenti · Nouveautés</title>
+<meta name="description" content="Ce qui a changé dans Ralenti, version par version.">
+<meta name="theme-color" content="#0A1610">
+<link rel="canonical" href="https://ralenti.app/nouveautes/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Big Shoulders"; src: url("../assets/big_shoulders_extrabold.ttf"); font-weight: 800; font-display: swap; }
+  @font-face { font-family: Barlow; src: url("../assets/barlow_regular.ttf"); font-display: swap; }
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0A1610; color: #fff; font: 17px/1.5 Barlow, system-ui, sans-serif; }
+  .wrap { max-width: 46rem; margin: 0 auto; padding: 24px 20px 60px; }
+  .home { color: #fff; text-decoration: none; font: 800 1.6rem "Big Shoulders", Impact, sans-serif; letter-spacing: .02em; }
+  .home img { height: 22px; vertical-align: -3px; margin-right: 8px; }
+  h1 { font: 800 clamp(2.4rem, 6vw, 3.6rem)/1 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; margin: 32px 0 6px; }
+  .sub, .when, li { color: #A7B3AC; }
+  article { background: #15221B; border-radius: 14px; padding: 16px 20px; margin-top: 16px; }
+  article h2 { display: flex; align-items: baseline; gap: 12px; margin: 0; font: 800 1.7rem "Big Shoulders", Impact, sans-serif; }
+  .when { font: 400 .95rem Barlow, system-ui, sans-serif; }
+  article p { margin: 8px 0 4px; }
+  ul { margin: 6px 0 0; padding-left: 1.2em; }
+  a { color: #C6F432; }
+  @font-face { font-family: "Fira Sans Extra Condensed"; src: url(../assets/fira_sans_extra_condensed_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+  @font-face { font-family: "Fira Sans"; src: url(../assets/fira_sans_regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Fira Sans"; src: url(../assets/fira_sans_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Noto Sans JP"; src: url(../assets/noto_sans_jp_regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Noto Sans JP"; src: url(../assets/noto_sans_jp_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Noto Sans JP"; src: url(../assets/noto_sans_jp_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+  html:lang(ja) body, html:lang(ja) .when { font-family: Barlow, "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; }
+  html:lang(ja) :is(h1, article h2) { font-family: "Big Shoulders", "Noto Sans JP", sans-serif; line-height: 1.25; }
+  html:lang(ja) body { word-break: auto-phrase; line-break: strict; }
+  html:lang(el) body, html:lang(el) .when { font-family: "Fira Sans", Barlow, system-ui, sans-serif; }
+  html:lang(el) :is(h1, article h2) { font-family: "Fira Sans Extra Condensed", "Big Shoulders", sans-serif; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="../"><img src="../assets/logo.svg" alt="">Ralenti</a>
+  <h1 id="t">Nouveautés</h1>
+  <p class="sub" id="s">Ce qui a changé dans Ralenti, version par version.</p>
+  <main id="list"></main>
+</div>
+<script>
+(function () {
+  var T = {"fr": ["Nouveautés", "Ce qui a changé dans Ralenti, version par version.", "Le journal n’a pas pu être chargé."], "en": ["What’s new", "What changed in Ralenti, version by version.", "The changelog couldn’t be loaded."], "de": ["Neuigkeiten", "Was sich in Ralenti geändert hat, Version für Version.", "Die Neuigkeiten konnten nicht geladen werden."], "es": ["Novedades", "Lo que ha cambiado en Ralenti, versión a versión.", "No se pudieron cargar las novedades."], "it": ["Novità", "Cosa è cambiato in Ralenti, versione per versione.", "Impossibile caricare le novità."], "pt": ["Novidades", "O que mudou no Ralenti, versão a versão.", "Não foi possível carregar as novidades."], "pt-BR": ["Novidades", "O que mudou no Ralenti, versão por versão.", "Não foi possível carregar as novidades."], "nl": ["Wat is er nieuw", "Wat er in Ralenti veranderd is, versie per versie.", "Het overzicht kon niet worden geladen."], "tr": ["Yenilikler", "Ralenti’de neyin değiştiği, sürüm sürüm.", "Yenilikler yüklenemedi."], "el": ["Τι νέο υπάρχει", "Τι άλλαξε στο Ralenti, έκδοση προς έκδοση.", "Δεν ήταν δυνατή η φόρτωση των νέων."], "ja": ["新着情報", "Ralentiの変更点を、バージョンごとに。", "新着情報を読み込めませんでした。"], "th": ["มีอะไรใหม่", "สิ่งที่เปลี่ยนไปใน Ralenti ในแต่ละเวอร์ชัน", "โหลดรายการอัปเดตไม่ได้"], "vi": ["Có gì mới", "Những thay đổi của Ralenti qua từng phiên bản.", "Không tải được danh sách thay đổi."]};
+  var langs = [];
+  try { var picked = localStorage.getItem("lang"); if (picked) langs.push(picked); } catch (e) {}
+  langs = langs.concat(navigator.languages || [navigator.language || "fr"]);
+  var ui = "en";
+  for (var i = 0; i < langs.length; i++) {
+    var l = String(langs[i]), base = l.split("-")[0].toLowerCase();
+    if (/^pt-BR$/i.test(l)) { ui = "pt-BR"; break; }
+    if (T[base]) { ui = base; break; }
+  }
+  var text = T[ui], notesLang = ui.split("-")[0];
+  document.documentElement.lang = ui;
+  document.title = "Ralenti · " + text[0];
+  document.getElementById("t").textContent = text[0];
+  document.getElementById("s").textContent = text[1];
+  var list = document.getElementById("list");
+  function add(parent, tag, cls, txt) {
+    var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt;
+    parent.appendChild(e); return e;
+  }
+  function day(iso) {
+    var d = new Date(iso + "T12:00:00");
+    try { return isNaN(d) ? iso : d.toLocaleDateString(ui, { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return iso; }
+  }
+  fetch("../changelog.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+    (d.versions || []).forEach(function (v) {
+      var notes = v.notes || {}, all = String(notes[ui] || notes[notesLang] || notes.en || notes.fr || "").split("\n")
+        .map(function (l) { return l.trim(); }).filter(Boolean);
+      var r = v.releases || [];
+      var art = add(list, "article"), h = add(art, "h2", null, v.version);
+      add(h, "span", "when", [day(v.date), r.length > 1 ? r[0] + " – " + r[r.length - 1] : ""].filter(Boolean).join(" · "));
+      add(art, "p", null, all.filter(function (l) { return !/^[-•]\s/.test(l); }).join(" "));
+      var items = all.filter(function (l) { return /^[-•]\s/.test(l); });
+      if (items.length) { var ul = add(art, "ul"); items.forEach(function (l) { add(ul, "li", null, l.replace(/^[-•]\s*/, "")); }); }
+    });
+  }).catch(function () { add(list, "p", "sub", text[2]); });
+})();
+</script>
+</body>
+</html>

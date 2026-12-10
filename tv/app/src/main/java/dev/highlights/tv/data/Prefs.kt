@@ -5,7 +5,9 @@ import dev.highlights.tv.BuildConfig
 
 data class Prefs(
     val onboarded: Boolean = false,
-    val leagues: List<String> = defaultLeagues(deviceLanguage(), java.util.Locale.getDefault().country),
+    val preset: String = "essential",     // essential | scout | all (the leagues follow it) | custom (Presets.kt)
+    val leagues: List<String> = presetLeagues(preset, null).leagues,
+    val customLeagues: List<String> = emptyList(),  // the user's own list, kept while trying a preset
     val format: String = "extended",
     val language: String = deviceLanguage(),
     val spoilerFree: Boolean = false,
@@ -16,6 +18,7 @@ data class Prefs(
     val feedUrl: String = BuildConfig.FEED_URL,
     val clubs: Map<String, Set<String>> = emptyMap(),  // league -> clubs shown; no entry = all of them
     val onlyHere: Boolean = true,         // local: hide what YouTube blocks in the country it sees us in
+    val testChannel: Boolean = false,     // hidden: also offer test versions (7 presses on the version number)
 )
 
 /** SharedPreferences: read synchronously at startup, so the first frame already has them. */
@@ -24,12 +27,22 @@ class PrefsStore(context: Context) {
 
     fun load(): Prefs {
         val d = Prefs()
+        val saved = sp.getString("leagues", null)?.split(",")?.filter { it.isNotBlank() }
+            // The cups came after the first users picked their leagues: each is added once, at the end.
+            ?.let { s -> s + CUPS.filter { it !in s && it !in offered() } }
+        // Before the presets (0.10): a list still equal to the first run's guess was never chosen,
+        // so it becomes Essential; any other is the user's own.
+        val preset = sp.getString("preset", null) ?: when {
+            saved == null -> d.preset
+            saved.toSet() == legacyDefault(deviceLanguage(), deviceCountry()).toSet() -> d.preset
+            else -> CUSTOM
+        }
         return Prefs(
             onboarded = sp.getBoolean("onboarded", d.onboarded),
-            leagues = sp.getString("leagues", null)?.split(",")?.filter { it.isNotBlank() }
-                // The cups came after the first users picked their leagues: each is added once, at the end.
-                ?.let { saved -> saved + CUPS.filter { it !in saved && it !in offered() } }
-                ?: d.leagues,
+            preset = preset,
+            leagues = saved ?: d.leagues,
+            customLeagues = sp.getString("custom_leagues", null)?.split(",")?.filter { it.isNotBlank() }
+                ?: saved?.takeIf { preset == CUSTOM }.orEmpty(),
             format = sp.getString("format", d.format)!!,
             language = sp.getString("language", d.language)!!,
             spoilerFree = sp.getBoolean("spoilerFree", d.spoilerFree),
@@ -39,6 +52,7 @@ class PrefsStore(context: Context) {
             // Local for a new install; someone already set up who never chose stays international.
             onlyHere = if (sp.contains("only_here")) sp.getBoolean("only_here", d.onlyHere) else !sp.getBoolean("onboarded", false),
             vpnPackage = sp.getString("vpnPackage", null),
+            testChannel = sp.getBoolean("test_channel", false),
             // The feed's first home, saved by earlier versions: now the app's own domain.
             feedUrl = sp.getString("feedUrl", d.feedUrl)!!
                 .let { if (it == "https://atchoupitchou.github.io/ralenti/feed.json") d.feedUrl else it },
@@ -55,12 +69,15 @@ class PrefsStore(context: Context) {
     fun save(p: Prefs) {
         sp.edit()
             .putBoolean("onboarded", p.onboarded)
+            .putString("preset", p.preset)
+            .putString("custom_leagues", p.customLeagues.joinToString(","))
             .putString("leagues", p.leagues.joinToString(","))
             .putString("offered", CUPS.joinToString(","))
             .putString("format", p.format)
             .putString("language", p.language)
             .putBoolean("spoilerFree", p.spoilerFree)
             .putBoolean("only_here", p.onlyHere)
+            .putBoolean("test_channel", p.testChannel)
             .putString("player", p.player)
             .putString("quality", p.quality)
             .putBoolean("subtitles", p.subtitles)
@@ -101,27 +118,5 @@ fun moveLeague(order: List<String>, visible: Set<String>, key: String, dir: Int)
     return order.map { when (it) { key -> other; other -> key; else -> it } }
 }
 
-/** First run: the country's league, the Champions League (and the Top 14 in French); more in Settings. */
-fun defaultLeagues(lang: String, country: String = ""): List<String> = when {
-    // Where the league at home is not the language's: the device's country decides.
-    country == "MX" -> listOf("ligamx", "laliga", "ucl")
-    country == "AR" -> listOf("lpf", "laliga", "ucl")
-    country == "BR" -> listOf("brasileirao", "ucl")
-    country == "US" && lang == "es" -> listOf("ligamx", "mls")
-    country == "US" -> listOf("mls", "epl", "ucl")
-    else -> defaultLeaguesFor(lang)
-}
-
-private fun defaultLeaguesFor(lang: String): List<String> = when (lang) {
-    "fr" -> listOf("ligue1", "ucl", "top14")
-    "de" -> listOf("bundesliga", "ucl")
-    "es" -> listOf("laliga", "ucl")
-    "it" -> listOf("seriea", "ucl")
-    "pt" -> listOf("ligaportugal", "ucl")
-    "th" -> listOf("thaileague", "epl", "ucl")
-    "vi" -> listOf("vleague", "epl", "ucl")
-    else -> listOf("epl", "ucl")
-}
-
 /** Every choice back to a first run's, the first-run questions included; only the feed address stays. */
-fun resetPrefs(p: Prefs) = Prefs(feedUrl = p.feedUrl)
+fun resetPrefs(p: Prefs) = Prefs(feedUrl = p.feedUrl, testChannel = p.testChannel)
