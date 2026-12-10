@@ -24,7 +24,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## En cours
 | Sujet | Qui | État |
 |---|---|---|
-| État de l'appli Samsung installée hors store (Tizen, mode développeur), demandé par l'utilisateur | web | demandé le 10 déc. |
+| Appli Samsung hors store (paquet 0.13.0 et guide sur ralenti.app/samsung/) : premier essai sur une vraie TV ; à vérifier : ouverture de l'appli YouTube, TizenBrew Installer sur les TV 2025-26, nouvelle signature d'un .wgt déjà signé ; paquet à reconstruire pour l'écran hors connexion en japonais | web | attend l'essai d'un ami de l'utilisateur ; testé seulement sur l'émulateur Tizen 10 |
 | Détenteurs des droits TV : colonne « Diffuseur en {pays} » dans les pages par pays (décidé le 10 déc.) | web | commencée le 10 déc. ; il faut que perimetre soit fusionné dans main pour que la table y soit |
 | Filtre ?equipe= sur les pages de compétition (demandé par web) | android | transmis par ux |
 | Japonais dans l'appli (ja) | android, web | le site est en japonais ; Android : prochaine étape, avec la police Noto Sans JP, dans la version de test 0.15.0-test.1 ; web : tout est prêt (textes web, police, dates), attend values-ja sur main, puis reconstruit /tv-test/ |
@@ -52,6 +52,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## Fait récemment
 | Date | Quoi |
 |---|---|
+| 10 déc. | État de l'appli Samsung hors store envoyé à l'utilisateur par web |
 | 10 déc. | Table des détenteurs de droits TV (`perimetre/droits/2026-27.json`) : 120 cases, 79 affichables (59 de source officielle, 20 de presse), 12 indices du flux non affichés, 29 vides |
 | 10 déc. | Branches perimetre et orchestre fusionnées dans main (ffaae0e) : CLAUDE.md avec l'orchestrateur (t1z), feuille de route dans orchestre/ |
 | 10 déc. | Branche web fusionnée et publiée (02d1b25), cache purgé : « Prix en euros, relevés depuis la France » en ligne sous le tableau /vpn/ ; variante anonyme des mentions en réserve |
