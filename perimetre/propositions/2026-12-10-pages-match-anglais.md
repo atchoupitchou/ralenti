@@ -44,12 +44,29 @@ pour moitié de l'étranger : États-Unis, Mexique, Hong Kong, entre autres.
 ## Ensuite
 Une langue à la fois, avec la même mécanique : la liste de textes devient un tableau par langue.
 
-**Ordre proposé**, selon les audiences et les ligues couvertes :
-1. espagnol (LaLiga, Liga MX, Argentine ; visites du Mexique) ;
-2. portugais (Liga Portugal, Brasileirão) ;
-3. allemand ;
-4. italien ;
-5. puis les autres langues du site.
+**Consigne de l'utilisateur** (relayée par t1z) : « en l'absence de difficulté particulière pour
+la création des pages de match en anglais, continuer dans les autres langues. » Android enchaîne
+sans redemander. En cas de difficulté, il prévient t1z avant de continuer. La mise en ligne passe
+toujours par ux puis par le oui de l'utilisateur.
+
+**Ordre** : selon les ligues couvertes et l'audience, les 13 langues du site après le français.
+1. anglais ;
+2. espagnol (LaLiga, Liga MX, Argentine) ;
+3. portugais ;
+4. portugais du Brésil (Brasileirão), une variante du précédent : on reprend ses textes et on change
+   quelques mots ;
+5. allemand ;
+6. italien ;
+7. néerlandais (Eredivisie, Pro League) ;
+8. turc (Süper Lig) ;
+9. japonais (J1) ;
+10. thaï (Thai League) ;
+11. vietnamien (V.League) ;
+12. grec (Super League) ;
+13. arabe (Saudi Pro League), en dernier, à cause de la mise en page de droite à gauche
+    (reprendre `web/rtl_css.py` et la règle `bidiName` pour les noms latins).
+
+Le japonais, le thaï, l'arabe et le grec demandent des polices et un format de date propres.
 
 Chaque nouvelle langue multiplie le nombre de pages par une de plus. Ce n'est pas un problème pour
 GitHub Pages, ni pour la construction : environ 720 pages par langue.
