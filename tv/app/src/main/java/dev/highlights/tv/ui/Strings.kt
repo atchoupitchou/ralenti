@@ -77,7 +77,7 @@ fun Context.countryName(cc: String): String = when (cc) {
 /**
  * When a game was played, in each country's usual short form, in the device's time zone:
  * fr "DIM 6/12 17h30", de "SO 6.12. 17:30", es/it "DOM 6/12 17:30", pt "DOM 6/12 17h30",
- * vi "CN 6/12 17h30", th "อา. 6/12 17:30", en-US "SUN 12/6 5:30 PM", else "SUN 6/12 17:30".
+ * vi "CN 6/12 17h30", th "อา. 6/12 17:30", ja "12/6 (日) 17:30", en-US "SUN 12/6 5:30 PM", else "SUN 6/12 17:30".
  * Without a known kick-off, the day the first highlights came out, without the time.
  */
 fun Context.matchDate(m: dev.highlights.tv.data.Match): String {
@@ -94,6 +94,7 @@ fun Context.matchDate(m: dev.highlights.tv.data.Match): String {
         "pt" -> Triple(abbr(loc), f("d/M"), f("H'h'mm"))
         "vi" -> Triple(if (dow == Calendar.SUNDAY) "CN" else "T$dow", f("d/M"), f("H'h'mm"))
         "th" -> Triple(listOf("อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส.")[dow - 1], f("d/M"), f("H:mm"))
+        "ja" -> Triple(f("M/d"), "(" + f("E") + ")", f("H:mm"))  // 12/6(日) 17:30
         else -> Triple(abbr(Locale.ENGLISH), if (us) f("M/d") else f("d/M"),
             if (us) f("h:mm a", Locale.US) else f("H:mm"))
     }

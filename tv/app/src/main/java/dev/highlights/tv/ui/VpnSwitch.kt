@@ -1,6 +1,8 @@
 package dev.highlights.tv.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -78,7 +80,9 @@ fun CountryScreen(state: UiState, onScope: (Boolean) -> Unit, onOffers: () -> Un
     val all = !state.prefs.onlyHere
 
     Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF0F2A1C), Bg), endY = 700f))) {
-        Column(Modifier.fillMaxSize().padding(horizontal = 64.dp, vertical = 36.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Scrolls when a language's taller lines push the last button off the screen (Japanese).
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 64.dp, vertical = 36.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.country_from), color = Muted, fontSize = 17.sp)
             Text(state.country?.let { "${flag(it)} ${ctx.countryName(it)}" } ?: "📍 ?",
                 fontFamily = Condensed, fontSize = 44.sp, color = Color.White)

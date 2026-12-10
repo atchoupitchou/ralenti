@@ -2,6 +2,25 @@
  "_comment": "Ralenti's changelog: one entry per public version (x.y), newest first; its fixes (x.y.z) are listed in releases and told in its notes. The first paragraph is what the update screen shows. The feed workflow publishes it as ralenti.app/changelog.json and takes version.json's notes from it.",
  "versions": [
   {
+   "version": "0.17",
+   "releases": [
+    "0.17.0"
+   ],
+   "date": "2026-12-10",
+   "notes": {
+    "fr": "Ralenti parle japonais : sur une TV réglée en japonais, toute l'appli s'affiche dans cette langue.",
+    "en": "Ralenti speaks Japanese: on a TV set to Japanese, the whole app shows in that language.",
+    "de": "Ralenti spricht Japanisch: Auf einem Fernseher in Japanisch erscheint die ganze App in dieser Sprache.",
+    "es": "Ralenti habla japonés: en una tele configurada en japonés, toda la app aparece en ese idioma.",
+    "it": "Ralenti parla giapponese: su una TV impostata in giapponese, tutta l'app appare in questa lingua.",
+    "pt": "O Ralenti fala japonês: numa TV configurada em japonês, toda a app aparece nessa língua.",
+    "pt-BR": "O Ralenti fala japonês: numa TV configurada em japonês, todo o app aparece nesse idioma.",
+    "th": "Ralenti รองรับภาษาญี่ปุ่นแล้ว: บนทีวีที่ตั้งเป็นภาษาญี่ปุ่น ทั้งแอปจะแสดงเป็นภาษานั้น",
+    "vi": "Ralenti nói tiếng Nhật: trên TV đặt tiếng Nhật, cả ứng dụng hiển thị bằng ngôn ngữ đó.",
+    "ja": "Ralentiが日本語に対応しました。テレビの言語を日本語にすると、アプリ全体が日本語で表示されます。"
+   }
+  },
+  {
    "version": "0.16",
    "releases": [
     "0.16.0"
