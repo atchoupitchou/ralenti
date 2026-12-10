@@ -28,6 +28,7 @@ OUT = HERE.parent / "install"
 sys.path.insert(0, str(HERE))
 import build  # noqa: E402  (the install site: its stylesheet and fonts)
 import vpn_texts  # noqa: E402
+import vpn_tech_texts  # noqa: E402  (the page « Comment marche un VPN, à la maison »)
 
 SITE = "https://ralenti.app"
 ROOT = HERE.parent.parent
@@ -315,6 +316,16 @@ EXTRA_CSS = """
     .offer dt { color: var(--muted); }
     .offer dd { margin: 0; color: #fff; }
   }
+  .tbl.how table { table-layout: fixed; }
+  .tbl.how th, .tbl.how td { white-space: normal; }
+  .tbl.how tbody th { color: #fff; }
+  @media (max-width: 40rem) {
+    .tbl.how thead { display: none; }
+    .tbl.how tr, .tbl.how th, .tbl.how td { display: block; }
+    .tbl.how tr { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: .6rem .9rem; margin-bottom: .8rem; }
+    .tbl.how th, .tbl.how td { border: 0; padding: .3rem 0; }
+    .tbl.how td::before { content: attr(data-l); display: block; color: var(--muted); font-size: .85rem; }
+  }
   tr.sport th { color: var(--accent); font-weight: 600; padding-top: 1.4rem; text-transform: uppercase; letter-spacing: .04em; font-size: .85rem; }
   .doc .tbl { max-width: 64rem; }
   .tbl.offers table { table-layout: fixed; }
@@ -480,6 +491,7 @@ def guide(st, lang, country):
 <p>{t['help2']}</p>
 <ul>{''.join(f'<li>{x}</li>' for x in t['help_li'])}</ul>
 <p>{t['help3']}</p>
+<p><a href="{root}vpn/technique/">{vpn_tech_texts.T[lang]['link']} →</a></p>
 <h2 id="tv">{t['tv_t']}</h2>
 <ol>{''.join(f'<li>{x}</li>' for x in t['tv_li'])}</ol>
 <h2 id="ordinateur">{t['pc_t']}</h2>
@@ -498,6 +510,41 @@ def guide(st, lang, country):
 <h2>{t['faq_t']}</h2>
 <dl class="faq">{faq}</dl>"""
     return page(lang, "vpn/", t["title"], t["description"], body, up)
+
+
+def tech_page(lang):
+    """« Comment marche un VPN, à la maison »: browser, device or router, leaks, settings, the router in practice."""
+    t, k = vpn_tech_texts.T[lang], T[lang]
+    up = up_to_root(lang, "vpn/technique/")
+    root = up + build.path(lang)
+    web = f'<a href="{up}web/"><code>ralenti.app/web</code></a>'
+    cols = t["how_cols"]
+
+    def ul(items):
+        return "<ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
+
+    table = ('<div class="tbl how"><table><thead><tr>' + "".join(f'<th scope="col">{c}</th>' for c in cols)
+             + "</tr></thead><tbody>"
+             + "".join(f'<tr><th scope="row">{a}</th><td data-l="{escape(cols[1])}">{b}</td><td data-l="{escape(cols[2])}">{c}</td></tr>'
+                       for a, b, c in t["how_rows"])
+             + "</tbody></table></div>")
+    body = f"""<p class="crumbs"><a href="{root}vpn/">{t['back']}</a></p>
+<h1>{t['h1']}</h1>
+<p>{t['how1']}</p>
+<p><b>{t['how_by']}</b></p>
+{table}
+<h2>{t['how_r_t'].rstrip(' :：:')}</h2>
+{ul(x.format(web=web) for x in t['how_r'])}
+<p>{k['pc_know_t']}</p>
+{ul(t['how_know'])}
+<h2>{t['leak_t']}</h2>
+{ul(t['leak'])}
+<h2>{t['set_t']}</h2>
+{ul(t['set'])}
+<h2>{t['rt_t']}</h2>
+{ul(t['rt'])}
+<p><a href="{root}vpn/">{t['back']} →</a></p>"""
+    return page(lang, "vpn/technique/", t["title"], t["description"], body, up)
 
 
 def country_page(st, lang, c, date, rights=({}, set(), None)):
@@ -595,6 +642,7 @@ def main(feed_path, out, rights_path=None):
         day = date_s(lang, d.year, d.month, d.day)
         write(base + "vpn", guide(st, lang, "FR" if lang == "fr" else vpn_texts.HOME[lang]))
         write(base + "vpn/pays", index_page(st, lang, day))
+        write(base + "vpn/technique", tech_page(lang))
         for c in COUNTRIES["codes"]:
             write(f"{base}vpn/pays/{c.lower()}", country_page(st, lang, c, day, rights))
 
