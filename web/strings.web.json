@@ -51,7 +51,9 @@
     "web_reset_h": "Clears every choice (leagues, clubs, length, language, country) and goes back to the first-run questions.",
     "web_news_none": "What's new couldn't be loaded. Try again later.",
     "web_player_keys": "OK pause · ◀ ▶ seek · Back exit",
-    "web_player_keys_paused": "OK play · ◀ ▶ seek · Back exit"
+    "web_player_keys_paused": "OK play · ◀ ▶ seek · Back exit",
+    "web_ok_to_start": "OK to start",
+    "web_ok_for_sound": "🔇 OK for sound"
   },
   "fr": {
     "web_country": "Pays",
@@ -105,7 +107,9 @@
     "web_reset_h": "Efface tous tes choix (ligues, clubs, durée, langue, pays) et repose les questions du premier lancement.",
     "web_news_none": "Les nouveautés n'ont pas pu être chargées. Réessaie plus tard.",
     "web_player_keys": "OK pause · ◀ ▶ reculer, avancer · Retour quitter",
-    "web_player_keys_paused": "OK lecture · ◀ ▶ reculer, avancer · Retour quitter"
+    "web_player_keys_paused": "OK lecture · ◀ ▶ reculer, avancer · Retour quitter",
+    "web_ok_to_start": "OK pour lancer",
+    "web_ok_for_sound": "🔇 OK pour le son"
   },
   "de": {
     "web_country": "Land",
@@ -159,7 +163,9 @@
     "web_reset_h": "Löscht alle Einstellungen (Ligen, Vereine, Länge, Sprache, Land) und stellt die Fragen vom ersten Start erneut.",
     "web_news_none": "Die Neuigkeiten konnten nicht geladen werden. Versuch es später noch einmal.",
     "web_player_keys": "OK Pause · ◀ ▶ spulen · Zurück beenden",
-    "web_player_keys_paused": "OK Wiedergabe · ◀ ▶ spulen · Zurück beenden"
+    "web_player_keys_paused": "OK Wiedergabe · ◀ ▶ spulen · Zurück beenden",
+    "web_ok_to_start": "OK zum Starten",
+    "web_ok_for_sound": "🔇 OK für Ton"
   },
   "es": {
     "web_country": "País",
@@ -213,7 +219,9 @@
     "web_reset_h": "Borra todas tus elecciones (ligas, clubes, duración, idioma, país) y vuelve a las preguntas del primer inicio.",
     "web_news_none": "No se han podido cargar las novedades. Inténtalo más tarde.",
     "web_player_keys": "OK pausa · ◀ ▶ retroceder, avanzar · Atrás salir",
-    "web_player_keys_paused": "OK reproducir · ◀ ▶ retroceder, avanzar · Atrás salir"
+    "web_player_keys_paused": "OK reproducir · ◀ ▶ retroceder, avanzar · Atrás salir",
+    "web_ok_to_start": "OK para empezar",
+    "web_ok_for_sound": "🔇 OK para el sonido"
   },
   "it": {
     "web_country": "Paese",
@@ -267,7 +275,9 @@
     "web_reset_h": "Cancella tutte le scelte (campionati, squadre, durata, lingua, paese) e ripropone le domande del primo avvio.",
     "web_news_none": "Non è stato possibile caricare le novità. Riprova più tardi.",
     "web_player_keys": "OK pausa · ◀ ▶ indietro, avanti · Indietro esci",
-    "web_player_keys_paused": "OK riproduci · ◀ ▶ indietro, avanti · Indietro esci"
+    "web_player_keys_paused": "OK riproduci · ◀ ▶ indietro, avanti · Indietro esci",
+    "web_ok_to_start": "OK per avviare",
+    "web_ok_for_sound": "🔇 OK per l'audio"
   },
   "pt": {
     "web_country": "País",
@@ -321,7 +331,9 @@
     "web_reset_h": "Apaga todas as escolhas (ligas, clubes, duração, idioma, país) e volta às perguntas do primeiro arranque.",
     "web_news_none": "Não foi possível carregar as novidades. Tenta mais tarde.",
     "web_player_keys": "OK pausa · ◀ ▶ recuar, avançar · Voltar sair",
-    "web_player_keys_paused": "OK reproduzir · ◀ ▶ recuar, avançar · Voltar sair"
+    "web_player_keys_paused": "OK reproduzir · ◀ ▶ recuar, avançar · Voltar sair",
+    "web_ok_to_start": "OK para começar",
+    "web_ok_for_sound": "🔇 OK para o som"
   },
   "th": {
     "web_country": "ประเทศ",
@@ -375,7 +387,9 @@
     "web_reset_h": "ล้างตัวเลือกทั้งหมด (ลีก สโมสร ความยาว ภาษา ประเทศ) แล้วกลับไปที่คำถามตอนเปิดครั้งแรก",
     "web_news_none": "โหลดสิ่งใหม่ไม่ได้ ลองใหม่อีกครั้งภายหลัง",
     "web_player_keys": "OK หยุดชั่วคราว · ◀ ▶ เลื่อน · ย้อนกลับ ออก",
-    "web_player_keys_paused": "OK เล่น · ◀ ▶ เลื่อน · ย้อนกลับ ออก"
+    "web_player_keys_paused": "OK เล่น · ◀ ▶ เลื่อน · ย้อนกลับ ออก",
+    "web_ok_to_start": "กด OK เพื่อเริ่ม",
+    "web_ok_for_sound": "🔇 กด OK เพื่อเปิดเสียง"
   },
   "vi": {
     "web_country": "Quốc gia",
@@ -429,7 +443,9 @@
     "web_reset_h": "Xóa mọi lựa chọn (giải đấu, câu lạc bộ, thời lượng, ngôn ngữ, quốc gia) và quay lại các câu hỏi lần đầu mở ứng dụng.",
     "web_news_none": "Không tải được phần có gì mới. Hãy thử lại sau.",
     "web_player_keys": "OK tạm dừng · ◀ ▶ tua · Quay lại để thoát",
-    "web_player_keys_paused": "OK phát · ◀ ▶ tua · Quay lại để thoát"
+    "web_player_keys_paused": "OK phát · ◀ ▶ tua · Quay lại để thoát",
+    "web_ok_to_start": "OK để phát",
+    "web_ok_for_sound": "🔇 OK để bật tiếng"
   },
   "pt-BR": {
     "web_country": "País",
@@ -483,7 +499,9 @@
     "web_reset_h": "Apaga todas as escolhas (ligas, times, duração, idioma, país) e volta às perguntas da primeira abertura.",
     "web_news_none": "Não foi possível carregar as novidades. Tente de novo mais tarde.",
     "web_player_keys": "OK pausar · ◀ ▶ voltar, avançar · Voltar sair",
-    "web_player_keys_paused": "OK reproduzir · ◀ ▶ voltar, avançar · Voltar sair"
+    "web_player_keys_paused": "OK reproduzir · ◀ ▶ voltar, avançar · Voltar sair",
+    "web_ok_to_start": "OK para começar",
+    "web_ok_for_sound": "🔇 OK para o som"
   },
   "nl": {
     "web_country": "Land",
@@ -537,7 +555,9 @@
     "web_reset_h": "Wist al je keuzes (competities, clubs, lengte, taal, land) en stelt de vragen van de eerste start opnieuw.",
     "web_news_none": "Het nieuws kon niet worden geladen. Probeer het later opnieuw.",
     "web_player_keys": "OK pauze · ◀ ▶ terug, vooruit · Terug stoppen",
-    "web_player_keys_paused": "OK afspelen · ◀ ▶ terug, vooruit · Terug stoppen"
+    "web_player_keys_paused": "OK afspelen · ◀ ▶ terug, vooruit · Terug stoppen",
+    "web_ok_to_start": "OK om te starten",
+    "web_ok_for_sound": "🔇 OK voor geluid"
   },
   "tr": {
     "web_country": "Ülke",
@@ -591,7 +611,9 @@
     "web_reset_h": "Tüm seçimlerini (ligler, kulüpler, süre, dil, ülke) siler ve ilk açılıştaki sorulara geri döner.",
     "web_news_none": "Yenilikler yüklenemedi. Daha sonra yeniden dene.",
     "web_player_keys": "OK duraklat · ◀ ▶ geri, ileri · Geri çık",
-    "web_player_keys_paused": "OK oynat · ◀ ▶ geri, ileri · Geri çık"
+    "web_player_keys_paused": "OK oynat · ◀ ▶ geri, ileri · Geri çık",
+    "web_ok_to_start": "Başlatmak için OK",
+    "web_ok_for_sound": "🔇 Ses için OK"
   },
   "el": {
     "web_country": "Χώρα",
@@ -645,7 +667,9 @@
     "web_reset_h": "Διαγράφει όλες τις επιλογές σου (πρωταθλήματα, ομάδες, διάρκεια, γλώσσα, χώρα) και ξανακάνει τις ερωτήσεις της πρώτης εκκίνησης.",
     "web_news_none": "Δεν ήταν δυνατή η φόρτωση των νέων. Δοκίμασε ξανά αργότερα.",
     "web_player_keys": "OK παύση · ◀ ▶ πίσω, μπροστά · Πίσω έξοδος",
-    "web_player_keys_paused": "OK αναπαραγωγή · ◀ ▶ πίσω, μπροστά · Πίσω έξοδος"
+    "web_player_keys_paused": "OK αναπαραγωγή · ◀ ▶ πίσω, μπροστά · Πίσω έξοδος",
+    "web_ok_to_start": "OK για έναρξη",
+    "web_ok_for_sound": "🔇 OK για ήχο"
   },
   "ja": {
     "web_country": "国",
@@ -699,6 +723,8 @@
     "web_reset_h": "すべての選択（リーグ、クラブ、長さ、言語、国）を消して、最初の起動時の質問に戻ります。",
     "web_news_none": "新着情報を読み込めませんでした。しばらくしてからもう一度お試しください。",
     "web_player_keys": "OK 一時停止 · ◀ ▶ 戻す・進める · 戻る 終了",
-    "web_player_keys_paused": "OK 再生 · ◀ ▶ 戻す・進める · 戻る 終了"
+    "web_player_keys_paused": "OK 再生 · ◀ ▶ 戻す・進める · 戻る 終了",
+    "web_ok_to_start": "OKで再生",
+    "web_ok_for_sound": "🔇 OKで音声オン"
   }
 }

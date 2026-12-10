@@ -1320,14 +1320,15 @@
     var cover = el("div", { class: "tvp-cover" }, el("img", { src: "../assets/logo.svg", alt: "" }),
       el("b", null, m.home + " – " + m.away), el("span", null, t("player_loading")));
     var icon = el("span", { class: "pp" });
+    // Muted by the browser's rule: in our bar, not over YouTube's title.
+    var sndEl = el("span", { class: "snd" }, t("web_ok_for_sound"));
     var fill = el("i"), bar = el("div", { class: "prog" }, fill), time = el("span", { class: "time" });
     var src = source(v.src);
     var ctl = el("div", { class: "tvp-ctl" },
-      el("div", { class: "row" }, icon, el("b", { class: "ti" }, m.home + " – " + m.away), el("span", { class: "src" }, src.short || src.name)),
+      el("div", { class: "row" }, icon, el("b", { class: "ti" }, m.home + " – " + m.away), sndEl, el("span", { class: "src" }, src.short || src.name)),
       bar, el("div", { class: "row" }, time, tvKeysEl = el("span", { class: "keys" }, t("web_player_keys"))));
-    var top = el("div", { class: "tvp-top" }), mid = el("div", { class: "tvp-mid" });
-    stage.appendChild(top); stage.appendChild(mid); stage.appendChild(cover); stage.appendChild(ctl);
-    tvp = { keys: tvKeysEl, m: m, v: v, stage: stage, ctl: ctl, bar: bar, fill: fill, time: time, icon: icon, cover: cover, top: top, mid: mid,
+    stage.appendChild(cover); stage.appendChild(ctl);
+    tvp = { keys: tvKeysEl, snd: sndEl, m: m, v: v, stage: stage, ctl: ctl, bar: bar, fill: fill, time: time, icon: icon, cover: cover,
       at: Date.now(), pos: 0, dur: v.dur || 0, scrub: null, run: 0, lastSeek: 0, started: false, ended: false };
     tvp.tick = setInterval(tvpUpdate, 500);
     tvpShow();
@@ -1335,7 +1336,7 @@
   function clearTvp() {
     if (!tvp) return;
     clearInterval(tvp.tick); clearInterval(tvp.count); clearTimeout(tvp.hideTimer); clearTimeout(tvp.seekTimer); clearTimeout(tvp.stall);
-    [tvp.cover, tvp.ctl, tvp.top, tvp.mid, tvp.card].forEach(function (x) { if (x && x.parentNode) x.remove(); });
+    [tvp.cover, tvp.ctl, tvp.card].forEach(function (x) { if (x && x.parentNode) x.remove(); });
     tvp = null;
   }
   function tvpPlaying() { var p = player.yt; return !!(p && p.getPlayerState && p.getPlayerState() === 1); }
@@ -1347,9 +1348,11 @@
       var d = p.getDuration && p.getDuration(); if (d > 0) tvp.dur = d;
       // The cover goes at the first frame; if the browser waits for an OK, the cover says so (UX:
       // YouTube's own start screen showed through).
-      if (!tvp.started && tvpPlaying() && tvp.pos > 0) { tvp.started = true; tvp.cover.remove(); }
+      if (!tvp.started && tvpPlaying() && tvp.pos > 0) tvp.started = true;
       if (!tvp.started && Date.now() - tvp.at > 2500 && !tvpPlaying()) tvp.stage.classList.add("needs-ok");
-      tvp.cover.classList.toggle("ok", tvp.stage.classList.contains("needs-ok"));
+      // The cover only until YouTube shows its player for this video; then YouTube's player as it is.
+      var st0 = p.getPlayerState ? p.getPlayerState() : -1;
+      if (tvp.cover.parentNode && (tvp.started || st0 !== -1 || tvp.stage.classList.contains("needs-ok"))) tvp.cover.remove();
     }
     // Test builds: what the player says, on the cover, for the reports from the TVs.
     if (window.RALENTI_TEST && tvp.cover.parentNode) {
@@ -1363,7 +1366,7 @@
     tvp.ctl.classList.toggle("seeking", tvp.scrub != null);
     tvp.icon.className = "pp" + (tvpPlaying() ? " on" : "");
     // Paused, OK plays (Android TV, 0.16.0-test.2).
-    var keys = t(tvpPlaying() || !tvp.started ? "web_player_keys" : "web_player_keys_paused");
+    var keys = t(tvp.stage.classList.contains("needs-ok") ? "web_ok_to_start" : tvpPlaying() || !tvp.started ? "web_player_keys" : "web_player_keys_paused");
     if (tvp.keys.textContent !== keys) tvp.keys.textContent = keys;
     if (!tvpPlaying()) tvp.ctl.classList.add("show");
     // The keys always reach the app: the shield takes the focus back from wherever it went.
@@ -1371,17 +1374,16 @@
     if (sh && ae !== sh && view.name === "play" && !tvp.stage.querySelector(".poster")) sh.focus({ preventScroll: true });
     var st = p && p.getPlayerState ? p.getPlayerState() : -1;
     // YouTube shows its title and a big sign while paused, buffering or seeking: covered by ours.
-    var seekDir = tvp.scrub == null ? 0 : tvp.seekDir;
-    tvp.mid.className = "tvp-mid" + (tvp.started && !tvp.ended && (st === 2 || st === 3 || seekDir) ? " show" + (seekDir < 0 ? " rw" : seekDir > 0 ? " ff" : st === 2 ? " paused" : "") : "");
-    tvp.stage.classList.toggle("snd", !!(player.needsSound && tvp.started && st === 1 && !tvp.ended));
-    tvp.top.classList.toggle("show", tvp.ctl.classList.contains("show") || st !== 1);
+    var muted = !!(player.needsSound && tvp.started && st === 1 && !tvp.ended);
+    tvp.ctl.classList.toggle("snd", muted);
+    if (muted) tvp.ctl.classList.add("show");
   }
   /** Any key shows the bar; it hides 3 s later while playing. */
   function tvpShow() {
     if (!tvp) return;
     tvp.ctl.classList.add("show");
     clearTimeout(tvp.hideTimer);
-    tvp.hideTimer = setTimeout(function () { if (tvp && tvpPlaying() && tvp.scrub == null) { tvp.ctl.classList.remove("show"); tvpUpdate(); } }, 3000);
+    tvp.hideTimer = setTimeout(function () { if (tvp && tvpPlaying() && tvp.scrub == null && !tvp.ctl.classList.contains("snd")) { tvp.ctl.classList.remove("show"); tvpUpdate(); } }, 3000);
     tvpUpdate();
   }
   /** 10 s a press; 20 s from the 4th quick press; 30 s from the 7th or while held. The bar moves at
