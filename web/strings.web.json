@@ -104,8 +104,8 @@
     "web_blocked_short": "bloqué ici",
     "web_reset_h": "Efface tous tes choix (ligues, clubs, durée, langue, pays) et repose les questions du premier lancement.",
     "web_news_none": "Les nouveautés n'ont pas pu être chargées. Réessaie plus tard.",
-    "web_player_keys": "OK pause · ◀ ▶ avancer, reculer · Retour quitter",
-    "web_player_keys_paused": "OK lecture · ◀ ▶ avancer, reculer · Retour quitter"
+    "web_player_keys": "OK pause · ◀ ▶ reculer, avancer · Retour quitter",
+    "web_player_keys_paused": "OK lecture · ◀ ▶ reculer, avancer · Retour quitter"
   },
   "de": {
     "web_country": "Land",
@@ -212,8 +212,8 @@
     "web_blocked_short": "bloqueado aquí",
     "web_reset_h": "Borra todas tus elecciones (ligas, clubes, duración, idioma, país) y vuelve a las preguntas del primer inicio.",
     "web_news_none": "No se han podido cargar las novedades. Inténtalo más tarde.",
-    "web_player_keys": "OK pausa · ◀ ▶ avanzar, retroceder · Atrás salir",
-    "web_player_keys_paused": "OK reproducir · ◀ ▶ avanzar, retroceder · Atrás salir"
+    "web_player_keys": "OK pausa · ◀ ▶ retroceder, avanzar · Atrás salir",
+    "web_player_keys_paused": "OK reproducir · ◀ ▶ retroceder, avanzar · Atrás salir"
   },
   "it": {
     "web_country": "Paese",
@@ -266,8 +266,8 @@
     "web_blocked_short": "bloccato qui",
     "web_reset_h": "Cancella tutte le scelte (campionati, squadre, durata, lingua, paese) e ripropone le domande del primo avvio.",
     "web_news_none": "Non è stato possibile caricare le novità. Riprova più tardi.",
-    "web_player_keys": "OK pausa · ◀ ▶ avanti, indietro · Indietro esci",
-    "web_player_keys_paused": "OK riproduci · ◀ ▶ avanti, indietro · Indietro esci"
+    "web_player_keys": "OK pausa · ◀ ▶ indietro, avanti · Indietro esci",
+    "web_player_keys_paused": "OK riproduci · ◀ ▶ indietro, avanti · Indietro esci"
   },
   "pt": {
     "web_country": "País",
@@ -320,8 +320,8 @@
     "web_blocked_short": "bloqueado aqui",
     "web_reset_h": "Apaga todas as escolhas (ligas, clubes, duração, idioma, país) e volta às perguntas do primeiro arranque.",
     "web_news_none": "Não foi possível carregar as novidades. Tenta mais tarde.",
-    "web_player_keys": "OK pausa · ◀ ▶ avançar, recuar · Voltar sair",
-    "web_player_keys_paused": "OK reproduzir · ◀ ▶ avançar, recuar · Voltar sair"
+    "web_player_keys": "OK pausa · ◀ ▶ recuar, avançar · Voltar sair",
+    "web_player_keys_paused": "OK reproduzir · ◀ ▶ recuar, avançar · Voltar sair"
   },
   "th": {
     "web_country": "ประเทศ",
@@ -482,8 +482,8 @@
     "web_blocked_short": "bloqueado aqui",
     "web_reset_h": "Apaga todas as escolhas (ligas, times, duração, idioma, país) e volta às perguntas da primeira abertura.",
     "web_news_none": "Não foi possível carregar as novidades. Tente de novo mais tarde.",
-    "web_player_keys": "OK pausar · ◀ ▶ avançar, voltar · Voltar sair",
-    "web_player_keys_paused": "OK reproduzir · ◀ ▶ avançar, voltar · Voltar sair"
+    "web_player_keys": "OK pausar · ◀ ▶ voltar, avançar · Voltar sair",
+    "web_player_keys_paused": "OK reproduzir · ◀ ▶ voltar, avançar · Voltar sair"
   },
   "nl": {
     "web_country": "Land",
@@ -536,8 +536,8 @@
     "web_blocked_short": "hier geblokkeerd",
     "web_reset_h": "Wist al je keuzes (competities, clubs, lengte, taal, land) en stelt de vragen van de eerste start opnieuw.",
     "web_news_none": "Het nieuws kon niet worden geladen. Probeer het later opnieuw.",
-    "web_player_keys": "OK pauze · ◀ ▶ vooruit, terug · Terug stoppen",
-    "web_player_keys_paused": "OK afspelen · ◀ ▶ vooruit, terug · Terug stoppen"
+    "web_player_keys": "OK pauze · ◀ ▶ terug, vooruit · Terug stoppen",
+    "web_player_keys_paused": "OK afspelen · ◀ ▶ terug, vooruit · Terug stoppen"
   },
   "tr": {
     "web_country": "Ülke",
@@ -590,8 +590,8 @@
     "web_blocked_short": "burada engelli",
     "web_reset_h": "Tüm seçimlerini (ligler, kulüpler, süre, dil, ülke) siler ve ilk açılıştaki sorulara geri döner.",
     "web_news_none": "Yenilikler yüklenemedi. Daha sonra yeniden dene.",
-    "web_player_keys": "OK duraklat · ◀ ▶ ileri, geri · Geri çık",
-    "web_player_keys_paused": "OK oynat · ◀ ▶ ileri, geri · Geri çık"
+    "web_player_keys": "OK duraklat · ◀ ▶ geri, ileri · Geri çık",
+    "web_player_keys_paused": "OK oynat · ◀ ▶ geri, ileri · Geri çık"
   },
   "el": {
     "web_country": "Χώρα",
@@ -644,8 +644,8 @@
     "web_blocked_short": "μπλοκαρισμένο εδώ",
     "web_reset_h": "Διαγράφει όλες τις επιλογές σου (πρωταθλήματα, ομάδες, διάρκεια, γλώσσα, χώρα) και ξανακάνει τις ερωτήσεις της πρώτης εκκίνησης.",
     "web_news_none": "Δεν ήταν δυνατή η φόρτωση των νέων. Δοκίμασε ξανά αργότερα.",
-    "web_player_keys": "OK παύση · ◀ ▶ μπροστά, πίσω · Πίσω έξοδος",
-    "web_player_keys_paused": "OK αναπαραγωγή · ◀ ▶ μπροστά, πίσω · Πίσω έξοδος"
+    "web_player_keys": "OK παύση · ◀ ▶ πίσω, μπροστά · Πίσω έξοδος",
+    "web_player_keys_paused": "OK αναπαραγωγή · ◀ ▶ πίσω, μπροστά · Πίσω έξοδος"
   },
   "ja": {
     "web_country": "国",
@@ -698,7 +698,7 @@
     "web_blocked_short": "ここでは見られません",
     "web_reset_h": "すべての選択（リーグ、クラブ、長さ、言語、国）を消して、最初の起動時の質問に戻ります。",
     "web_news_none": "新着情報を読み込めませんでした。しばらくしてからもう一度お試しください。",
-    "web_player_keys": "OK 一時停止 · ◀ ▶ 進める・戻す · 戻る 終了",
-    "web_player_keys_paused": "OK 再生 · ◀ ▶ 進める・戻す · 戻る 終了"
+    "web_player_keys": "OK 一時停止 · ◀ ▶ 戻す・進める · 戻る 終了",
+    "web_player_keys_paused": "OK 再生 · ◀ ▶ 戻す・進める · 戻る 終了"
   }
 }
