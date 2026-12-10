@@ -54,7 +54,8 @@
     "home_rest_web": "Your competitions are resting this week · find them all in the top line",
     "web_app_lang_auto": "Same as the browser ({1})",
     "web_ready_h": "Leagues picked from your country. Ralenti speaks your browser’s language. Change anything in Settings.",
-    "web_here_in": "here"
+    "web_here_in": "here",
+    "web_noscript": "Ralenti needs JavaScript to show highlights. Turn it on in your browser."
   },
   "fr": {
     "web_country": "Pays",
@@ -111,7 +112,8 @@
     "home_rest_web": "Tes compétitions sont au repos cette semaine · retrouve-les toutes dans la ligne du haut",
     "web_app_lang_auto": "Comme le navigateur ({1})",
     "web_ready_h": "Ligues choisies d’après ton pays. Ralenti parle la langue de ton navigateur. Tu changes tout dans les Réglages.",
-    "web_here_in": "ici"
+    "web_here_in": "ici",
+    "web_noscript": "Ralenti a besoin de JavaScript pour afficher les résumés. Active-le dans ton navigateur."
   },
   "de": {
     "web_country": "Land",
@@ -168,7 +170,8 @@
     "home_rest_web": "Deine Wettbewerbe pausieren diese Woche · du findest sie alle in der oberen Zeile",
     "web_app_lang_auto": "Wie der Browser ({1})",
     "web_ready_h": "Ligen nach deinem Land gewählt. Ralenti spricht die Sprache deines Browsers. Alles änderst du in den Einstellungen.",
-    "web_here_in": "hier"
+    "web_here_in": "hier",
+    "web_noscript": "Ralenti braucht JavaScript, um Zusammenfassungen anzuzeigen. Aktiviere es in deinem Browser."
   },
   "es": {
     "web_country": "País",
@@ -225,7 +228,8 @@
     "home_rest_web": "Tus competiciones descansan esta semana · las tienes todas en la línea de arriba",
     "web_app_lang_auto": "Como el navegador ({1})",
     "web_ready_h": "Ligas elegidas según tu país. Ralenti habla el idioma de tu navegador. Lo cambias todo en Ajustes.",
-    "web_here_in": "aquí"
+    "web_here_in": "aquí",
+    "web_noscript": "Ralenti necesita JavaScript para mostrar los resúmenes. Actívalo en tu navegador."
   },
   "it": {
     "web_country": "Paese",
@@ -282,7 +286,8 @@
     "home_rest_web": "Le tue competizioni sono in pausa questa settimana · le trovi tutte nella riga in alto",
     "web_app_lang_auto": "Come il browser ({1})",
     "web_ready_h": "Leghe scelte in base al tuo paese. Ralenti parla la lingua del tuo browser. Cambi tutto nelle Impostazioni.",
-    "web_here_in": "qui"
+    "web_here_in": "qui",
+    "web_noscript": "Ralenti ha bisogno di JavaScript per mostrare le sintesi. Attivalo nel tuo browser."
   },
   "pt": {
     "web_country": "País",
@@ -339,7 +344,8 @@
     "home_rest_web": "As tuas competições estão em pausa esta semana · encontras todas na linha de cima",
     "web_app_lang_auto": "Como o navegador ({1})",
     "web_ready_h": "Ligas escolhidas a partir do teu país. O Ralenti fala a língua do teu navegador. Mudas tudo nas Definições.",
-    "web_here_in": "aqui"
+    "web_here_in": "aqui",
+    "web_noscript": "O Ralenti precisa de JavaScript para mostrar os resumos. Ativa-o no teu navegador."
   },
   "th": {
     "web_country": "ประเทศ",
@@ -396,7 +402,8 @@
     "home_rest_web": "รายการของคุณพักสัปดาห์นี้ · ดูทั้งหมดได้ที่แถวด้านบน",
     "web_app_lang_auto": "ตามเบราว์เซอร์ ({1})",
     "web_ready_h": "เลือกลีกตามประเทศของคุณแล้ว Ralenti ใช้ภาษาเดียวกับเบราว์เซอร์ เปลี่ยนทุกอย่างได้ในการตั้งค่า",
-    "web_here_in": "ที่นี่"
+    "web_here_in": "ที่นี่",
+    "web_noscript": "Ralenti ต้องใช้ JavaScript เพื่อแสดงไฮไลต์ เปิดใช้งานในเบราว์เซอร์ของคุณ"
   },
   "vi": {
     "web_country": "Quốc gia",
@@ -453,7 +460,8 @@
     "home_rest_web": "Các giải của bạn nghỉ tuần này · xem tất cả ở dòng trên cùng",
     "web_app_lang_auto": "Theo trình duyệt ({1})",
     "web_ready_h": "Giải đấu được chọn theo quốc gia của bạn. Ralenti dùng ngôn ngữ của trình duyệt. Bạn đổi mọi thứ trong Cài đặt.",
-    "web_here_in": "ở đây"
+    "web_here_in": "ở đây",
+    "web_noscript": "Ralenti cần JavaScript để hiển thị video tóm tắt. Hãy bật nó trong trình duyệt của bạn."
   },
   "pt-BR": {
     "web_country": "País",
@@ -510,7 +518,8 @@
     "home_rest_web": "Suas competições estão em pausa esta semana · você encontra todas na linha de cima",
     "web_app_lang_auto": "Igual ao navegador ({1})",
     "web_ready_h": "Ligas escolhidas a partir do seu país. O Ralenti fala o idioma do seu navegador. Você muda tudo nas Configurações.",
-    "web_here_in": "aqui"
+    "web_here_in": "aqui",
+    "web_noscript": "O Ralenti precisa de JavaScript para mostrar os resumos. Ative-o no seu navegador."
   },
   "nl": {
     "web_country": "Land",
@@ -567,7 +576,8 @@
     "home_rest_web": "Je competities rusten deze week · je vindt ze allemaal in de bovenste regel",
     "web_app_lang_auto": "Zoals de browser ({1})",
     "web_ready_h": "Competities gekozen op basis van je land. Ralenti spreekt de taal van je browser. Je verandert alles in Instellingen.",
-    "web_here_in": "hier"
+    "web_here_in": "hier",
+    "web_noscript": "Ralenti heeft JavaScript nodig om samenvattingen te tonen. Zet het aan in je browser."
   },
   "tr": {
     "web_country": "Ülke",
@@ -624,7 +634,8 @@
     "home_rest_web": "Turnuvaların bu hafta ara veriyor · hepsini üst satırda bulabilirsin",
     "web_app_lang_auto": "Tarayıcı ile aynı ({1})",
     "web_ready_h": "Turnuvalar ülkene göre seçildi. Ralenti tarayıcının dilini konuşur. Her şeyi Ayarlar’dan değiştirebilirsin.",
-    "web_here_in": "burada"
+    "web_here_in": "burada",
+    "web_noscript": "Ralenti özetleri göstermek için JavaScript’e ihtiyaç duyar. Tarayıcında etkinleştir."
   },
   "el": {
     "web_country": "Χώρα",
@@ -681,7 +692,8 @@
     "home_rest_web": "Οι διοργανώσεις σου έχουν διακοπή αυτή την εβδομάδα · τις βρίσκεις όλες στην πάνω γραμμή",
     "web_app_lang_auto": "Όπως το πρόγραμμα περιήγησης ({1})",
     "web_ready_h": "Διοργανώσεις επιλεγμένες με βάση τη χώρα σου. Το Ralenti μιλά τη γλώσσα του προγράμματος περιήγησής σου. Αλλάζεις τα πάντα στις Ρυθμίσεις.",
-    "web_here_in": "εδώ"
+    "web_here_in": "εδώ",
+    "web_noscript": "Το Ralenti χρειάζεται JavaScript για να δείξει τα στιγμιότυπα. Ενεργοποίησέ το στον browser σου."
   },
   "ja": {
     "web_country": "国",
@@ -738,7 +750,8 @@
     "home_rest_web": "フォロー中の大会は今週試合なし · 上の列からすべて見られます",
     "web_app_lang_auto": "ブラウザと同じ（{1}）",
     "web_ready_h": "リーグは国に合わせて選ばれています。Ralentiはブラウザの言語で表示されます。すべて設定から変更できます。",
-    "web_here_in": "ここで"
+    "web_here_in": "ここで",
+    "web_noscript": "Ralentiでハイライトを表示するにはJavaScriptが必要です。ブラウザで有効にしてください。"
   },
   "ar": {
     "web_country": "البلد",
@@ -795,6 +808,7 @@
     "home_rest_web": "مسابقاتك متوقفة هذا الأسبوع · تجدها كلها في السطر العلوي",
     "web_app_lang_auto": "مثل المتصفح ({1})",
     "web_ready_h": "الدوريات مختارة حسب بلدك. Ralenti يتحدث لغة متصفحك. غيّر ما تشاء من الإعدادات.",
-    "web_here_in": "هنا"
+    "web_here_in": "هنا",
+    "web_noscript": "يحتاج Ralenti إلى JavaScript لعرض الملخصات. فعّله في متصفحك."
   }
 }
