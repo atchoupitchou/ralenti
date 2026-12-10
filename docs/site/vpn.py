@@ -186,6 +186,8 @@ T = {
     ),
 }
 T.update(vpn_texts.T)
+for _l, _pc in vpn_texts.PC.items():  # « Sur ordinateur, avec ralenti.app/web »
+    T[_l].update(_pc)
 LANGS = build.LANGS
 
 
@@ -430,6 +432,22 @@ def guide(st, lang, country):
             rel = "sponsored noopener" if o.get("affiliate") else "noopener"
             return f'<a href="{escape(href)}" rel="{rel}">{t["visit"]}</a>{mark}'
 
+    def offer_link(name):
+        """An offer's name, linked as in the table (its affiliate link, if it has one, marked so)."""
+        o = next((o for o in offers if o["name"] == name), None)
+        if not o:
+            return escape(name)
+        href = o.get("affiliate") or o["url"]
+        mark = f' <span class="small">({t["affiliate"]})</span>' if o.get("affiliate") else ""
+        rel = "sponsored noopener" if o.get("affiliate") else "noopener"
+        return f'<a href="{escape(href)}" rel="{rel}">{escape(name)}</a>{mark}'
+
+    def pc(text):
+        """The computer paragraph's placeholders: ralenti.app/web, the offers, the TV steps."""
+        return text.format(web=f'<a href="{up}web/"><code>ralenti.app/web</code></a>', nord=offer_link("NordVPN"),
+                           surf=offer_link("Surfshark"), express=offer_link("ExpressVPN"),
+                           tv=f'<a href="#tv">{t["tv_t"]}</a>')
+
     rows = ["price", "devices", "countries", "refund", "free", "tv", "site"]
     table = ("<div class=\"tbl offers\"><table><thead><tr><th></th>"
              + "".join(f"<th scope=\"col\">{escape(o['name'])}</th>" for o in offers) + "</tr></thead><tbody>"
@@ -462,8 +480,14 @@ def guide(st, lang, country):
 <p>{t['help2']}</p>
 <ul>{''.join(f'<li>{x}</li>' for x in t['help_li'])}</ul>
 <p>{t['help3']}</p>
-<h2>{t['tv_t']}</h2>
+<h2 id="tv">{t['tv_t']}</h2>
 <ol>{''.join(f'<li>{x}</li>' for x in t['tv_li'])}</ol>
+<h2 id="ordinateur">{t['pc_t']}</h2>
+<p>{pc(t['pc1'])}</p>
+<ol>{''.join(f'<li>{pc(x)}</li>' for x in t['pc_li'])}</ol>
+<p>{pc(t['pc_with'])}</p>
+<p>{t['pc_know_t']}</p>
+<ul>{''.join(f'<li>{pc(x)}</li>' for x in t['pc_know'])}</ul>
 <h2 id="offres">{t['offers_t']}</h2>
 <p class="small">{t['offers_h'].format(month=month_s)}</p>
 {table}
