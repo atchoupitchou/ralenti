@@ -244,7 +244,7 @@
     <string name="mode_local_h">Τα στιγμιότυπα που δείχνει το YouTube στη χώρα σου.</string>
     <string name="mode_intl_h">Στιγμιότυπα από κάθε χώρα· χρειάζεσαι VPN για όσα είναι μπλοκαρισμένα εκεί που είσαι.</string>
     <string name="ready_t">Έτοιμο</string>
-    <string name="ready_h">Πρωταθλήματα και γλώσσα επιλεγμένα με βάση τη χώρα σου. Μπορείς να τα αλλάξεις όλα στις Ρυθμίσεις.</string>
+    <string name="ready_h">Διοργανώσεις επιλεγμένες με βάση τη χώρα σου. Το Ralenti μιλά τη γλώσσα της τηλεόρασής σου. Αλλάζεις τα πάντα στις Ρυθμίσεις.</string>
     <string name="go_watch">Δες στιγμιότυπα</string>
     <string name="go_customize">Πρώτα προσαρμογή</string>
     <string name="reset_confirm_t">Να σβηστούν όλα;</string>
@@ -299,4 +299,9 @@
     <string name="available_only">μόνο %1$s</string>
     <string name="home_more_t">Οι άλλες διοργανώσεις σου</string>
     <string name="home_rest">Οι διοργανώσεις σου ξεκουράζονται αυτή την εβδομάδα · θα τις βρεις όλες αριστερά</string>
+    <string name="lang_t">Γλώσσα</string>
+    <string name="app_lang">Γλώσσα της εφαρμογής</string>
+    <string name="app_lang_auto">Όπως η τηλεόραση (%1$s)</string>
+    <string name="vid_lang">Πρώτα τα στιγμιότυπα στα</string>
+    <string name="vid_lang_app">Τη γλώσσα της εφαρμογής</string>
 </resources>

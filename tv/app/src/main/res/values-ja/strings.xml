@@ -238,7 +238,7 @@
     <string name="mode_local_h">あなたの国でYouTubeが表示するハイライト。</string>
     <string name="mode_intl_h">すべての国のハイライト。ここでブロックされているものにはVPNが必要です。</string>
     <string name="ready_t">準備完了</string>
-    <string name="ready_h">リーグと言語はあなたの国に合わせて選びました。すべて設定で変更できます。</string>
+    <string name="ready_h">リーグは国に合わせて選ばれています。Ralentiはテレビの言語で表示されます。すべて設定から変更できます。</string>
     <string name="go_watch">ハイライトを見る</string>
     <string name="go_customize">先にカスタマイズ</string>
     <string name="reset_confirm_t">すべて消去しますか？</string>
@@ -291,4 +291,9 @@
     <string name="available_only">%1$s のみ</string>
     <string name="home_more_t">ほかの大会</string>
     <string name="home_rest">フォロー中の大会は今週試合なし · 左のメニューからすべて見られます</string>
+    <string name="lang_t">言語</string>
+    <string name="app_lang">アプリの言語</string>
+    <string name="app_lang_auto">テレビと同じ（%1$s）</string>
+    <string name="vid_lang">優先する動画の言語</string>
+    <string name="vid_lang_app">アプリの言語</string>
 </resources>

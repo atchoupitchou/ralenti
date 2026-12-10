@@ -246,7 +246,7 @@
     <string name="mode_local_h">Los resúmenes que YouTube muestra en tu país.</string>
     <string name="mode_intl_h">Resúmenes de todos los países; necesitas una VPN para los que están bloqueados donde estás.</string>
     <string name="ready_t">Todo listo</string>
-    <string name="ready_h">Ligas e idioma elegidos según tu país. Puedes cambiarlo todo en Ajustes.</string>
+    <string name="ready_h">Ligas elegidas según tu país. Ralenti habla el idioma de tu tele. Lo cambias todo en Ajustes.</string>
     <string name="go_watch">Ver los resúmenes</string>
     <string name="go_customize">Personalizar primero</string>
     <string name="reset_confirm_t">¿Borrarlo todo?</string>
@@ -302,4 +302,9 @@
     <string name="available_only">solo %1$s</string>
     <string name="home_more_t">Tus otras competiciones</string>
     <string name="home_rest">Tus competiciones descansan esta semana · las tienes todas a la izquierda</string>
+    <string name="lang_t">Idioma</string>
+    <string name="app_lang">Idioma de la app</string>
+    <string name="app_lang_auto">Como la tele (%1$s)</string>
+    <string name="vid_lang">Resúmenes primero en</string>
+    <string name="vid_lang_app">El idioma de la app</string>
 </resources>

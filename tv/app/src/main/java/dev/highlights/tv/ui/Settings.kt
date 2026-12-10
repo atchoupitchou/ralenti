@@ -76,6 +76,7 @@ import dev.highlights.tv.Launcher
 import dev.highlights.tv.UiState
 import dev.highlights.tv.data.League
 import dev.highlights.tv.data.Prefs
+import dev.highlights.tv.data.AppLanguage
 import dev.highlights.tv.data.resetPrefs
 import dev.highlights.tv.data.availableIn
 import dev.highlights.tv.data.moveLeague
@@ -402,26 +403,39 @@ private fun LeagueOrder(leagues: List<League>, order: List<String>, onMove: (Str
     }
 }
 
+/** One tile of a language list: [code] null is the default, which follows [flagOf]'s language. */
+class LangChoice(val code: String?, val label: String, val flagOf: String)
+
+internal fun langFlag(code: String): String =
+    (if (code == "pt-BR") "BR" else LANG_FLAGS[code.substringBefore("-")])?.let { flag(it) } ?: "🌐"
+
+/**
+ * A language list on the TV: the default first, as wide as two tiles with the flag of the language
+ * it follows (UX), then the others five to a row.
+ */
 @Composable
-private fun LanguagePicker(languages: List<Pair<String, String>>, selected: String, first: FocusRequester?,
-                           below: FocusRequester? = null, tileWidth: Dp = 150.dp, onPick: (String) -> Unit) {
-    // Five per row: nine languages no longer run off the screen.
+private fun LanguagePicker(choices: List<LangChoice>, selected: String?, tileWidth: Dp = 116.dp, onPick: (String?) -> Unit) {
+    val gap = 16.dp
+    val rows = mutableListOf<MutableList<Pair<LangChoice, Int>>>(mutableListOf())
+    choices.forEachIndexed { i, c ->
+        val span = if (i == 0) 2 else 1
+        if (rows.last().sumOf { it.second } + span > 5) rows += mutableListOf<Pair<LangChoice, Int>>()
+        rows.last() += c to span
+    }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        languages.chunked(5).forEachIndexed { row, chunk ->
-            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                chunk.forEachIndexed { i, (code, name) ->
+        rows.forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
+                row.forEach { (c, span) ->
                     OptionTile(
-                        selected = code == selected,
-                        onClick = { onPick(code) },
-                        modifier = (if (first != null && (code == selected || (row == 0 && i == 0 && languages.none { it.first == selected })))
-                            Modifier.focusRequester(first) else Modifier)
-                            .then(if (below != null && row * 5 + i + 5 >= languages.size)
-                                Modifier.focusProperties { down = below } else Modifier),
-                        width = tileWidth, height = if (tileWidth < 150.dp) 76.dp else 84.dp, padV = 8.dp,
+                        selected = c.code == selected,
+                        onClick = { onPick(c.code) },
+                        width = tileWidth * span + gap * (span - 1), height = 88.dp, padV = 8.dp,
                     ) {
-                        Text(LANG_FLAGS[code]?.let { flag(it) } ?: "🌐", fontSize = 18.sp, lineHeight = 26.sp)
-                        Text(name, color = Color.White, fontSize = if (tileWidth < 150.dp) 15.sp else 16.sp, lineHeight = 22.sp,
-                            fontWeight = FontWeight.SemiBold, maxLines = 1, softWrap = false)
+                        Text(langFlag(c.flagOf), fontSize = 18.sp, lineHeight = 26.sp)
+                        // « Português (Portugal) » on two lines rather than cut.
+                        Text(c.label, color = Color.White, fontSize = 15.sp, lineHeight = 19.sp,
+                            fontWeight = FontWeight.SemiBold, maxLines = 2,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                     }
                 }
             }
@@ -429,14 +443,37 @@ private fun LanguagePicker(languages: List<Pair<String, String>>, selected: Stri
     }
 }
 
+/** « Langue de l'appli »: as the TV, then the languages the app speaks. */
+@Composable
+internal fun appLangChoices(): List<LangChoice> {
+    val tv = AppLanguage.followed()
+    return listOf(LangChoice(null, stringResource(R.string.app_lang_auto, AppLanguage.NAMES[tv] ?: tv), tv)) +
+        AppLanguage.CHOICES.map { LangChoice(it, AppLanguage.NAMES[it] ?: it, it) }
+}
+
+/** « Résumés en premier dans »: the app's language, then the languages the feed has highlights in. */
+@Composable
+internal fun vidLangChoices(state: UiState): List<LangChoice> =
+    listOf(LangChoice(null, stringResource(R.string.vid_lang_app), java.util.Locale.getDefault().let {
+        if (it.language == "pt" && it.country == "BR") "pt-BR" else it.language })) +
+        languagesOf(state).sortedBy { AppLanguage.order(it.first) }.map { (code, name) -> LangChoice(code, name, code) }
+
+/** A new app language: saved, then the screen drawn again in it. */
+internal fun pickAppLang(context: android.content.Context, code: String?, update: ((Prefs) -> Prefs) -> Unit) {
+    update { it.copy(appLang = code) }
+    AppLanguage.reopen = true
+    var c = context
+    while (c is android.content.ContextWrapper && c !is android.app.Activity) c = c.baseContext
+    (c as? android.app.Activity)?.recreate()
+}
+
 // ---------- First run ----------
 
 private class Step(val title: Int, val hint: Int)
 
-/** "Customise first": the two choices, each already guessed from the country. */
+/** "Customise first": the leagues, guessed from the country (the language follows the TV's since 0.18). */
 private val STEPS = listOf(
     Step(R.string.onb_leagues_t, R.string.onb_leagues_h),
-    Step(R.string.onb_lang_t, R.string.onb_lang_h),
 )
 
 /**
@@ -518,10 +555,12 @@ fun OnboardingScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone:
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(STEPS[step].title).caps(), fontFamily = Condensed, fontSize = 30.sp, color = Color.White)
             Spacer(Modifier.weight(1f))
-            Text(stringResource(R.string.step_n, step + 1, STEPS.size) + "   ", color = Muted, fontSize = 14.sp)
-            STEPS.indices.forEach { i ->
-                Box(Modifier.padding(start = 6.dp).size(if (i == step) 26.dp else 10.dp, 10.dp)
-                    .background(if (i <= step) Accent else PanelHi, CircleShape))
+            if (STEPS.size > 1) {
+                Text(stringResource(R.string.step_n, step + 1, STEPS.size) + "   ", color = Muted, fontSize = 14.sp)
+                STEPS.indices.forEach { i ->
+                    Box(Modifier.padding(start = 6.dp).size(if (i == step) 26.dp else 10.dp, 10.dp)
+                        .background(if (i <= step) Accent else PanelHi, CircleShape))
+                }
             }
         }
         Text(stringResource(STEPS[step].hint), color = Muted, fontSize = 15.sp)
@@ -529,8 +568,7 @@ fun OnboardingScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone:
         Box(Modifier.weight(1f).fillMaxWidth().padding(top = 8.dp)) {
             when (step) {
                 // The presets only: leagues one by one are in Settings, which the hint names.
-                0 -> PresetPicker(state, first, below = next) { k -> update { it.copy(preset = k) } }
-                else -> LanguagePicker(languagesOf(state), p.language, first, below = next) { l -> update { it.copy(language = l) } }
+                else -> PresetPicker(state, first, below = next) { k -> update { it.copy(preset = k) } }
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -553,7 +591,7 @@ fun OnboardingScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone:
 /** The Settings tabs, in the left menu. */
 private enum class SettingsTab(val title: Int, val icon: ImageVector) {
     Leagues(R.string.tab_leagues, Icons.AutoMirrored.Filled.List),
-    Highlights(R.string.tab_highlights, Icons.Default.DateRange),
+    Highlights(R.string.lang_t, VoiceIcon),
     Player(R.string.tab_player, Icons.Default.PlayArrow),
     Vpn(R.string.tab_vpn, Icons.Default.Place),
     News(R.string.tab_news, Icons.Default.Notifications),
@@ -568,7 +606,8 @@ private enum class SettingsTab(val title: Int, val icon: ImageVector) {
 @Composable
 fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: () -> Unit,
                    onCheckUpdate: () -> Unit = {}, onOpenUpdate: () -> Unit = {}, intoLeagues: Boolean = false) {
-    var tab by rememberSaveable { mutableStateOf(SettingsTab.Leagues) }
+    var tab by rememberSaveable { mutableStateOf(if (AppLanguage.reopen) SettingsTab.Highlights else SettingsTab.Leagues) }
+    LaunchedEffect(Unit) { AppLanguage.reopen = false }
     val tabFocus = remember { SettingsTab.entries.associateWith { FocusRequester() } }
     var inContent by remember { mutableStateOf(false) }
     val aboutFirst = remember { FocusRequester() }
@@ -667,10 +706,21 @@ private fun LazyListScope.leaguesTab(state: UiState, update: ((Prefs) -> Prefs) 
 private fun LazyListScope.highlightsTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit) {
     val p = state.prefs
     item {
-        Section(stringResource(R.string.fav_lang), stringResource(R.string.fav_lang_h)) {
-            LanguagePicker(languagesOf(state), p.language, null, tileWidth = 116.dp) { l -> update { it.copy(language = l) } }
+        val ctx = LocalContext.current
+        Section(stringResource(R.string.app_lang), null) {
+            LanguagePicker(appLangChoices(), p.appLang) { c -> if (c != p.appLang) pickAppLang(ctx, c, update) }
         }
     }
+    item {
+        Section(stringResource(R.string.vid_lang), null) {
+            LanguagePicker(vidLangChoices(state), p.language) { c -> update { it.copy(language = c) } }
+        }
+    }
+}
+
+private fun LazyListScope.playerTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit) {
+    val p = state.prefs
+    // The scores, with what is played: the tab before is the language panel since 0.18.
     item {
         Section(stringResource(R.string.spoilers), stringResource(R.string.spoilers_h)) {
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -683,10 +733,6 @@ private fun LazyListScope.highlightsTab(state: UiState, update: ((Prefs) -> Pref
             }
         }
     }
-}
-
-private fun LazyListScope.playerTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit) {
-    val p = state.prefs
     item {
         val hasSmartTube = Launcher.smartTubeInstalled(LocalContext.current)
         Section(stringResource(R.string.play_with), null) {

@@ -238,7 +238,7 @@
     <string name="mode_local_h">Các video highlight mà YouTube hiển thị ở nước bạn.</string>
     <string name="mode_intl_h">Video highlight của mọi quốc gia; bạn cần VPN cho những video bị chặn ở chỗ bạn.</string>
     <string name="ready_t">Đã sẵn sàng</string>
-    <string name="ready_h">Giải đấu và ngôn ngữ được chọn theo quốc gia của bạn. Bạn có thể đổi tất cả trong Cài đặt.</string>
+    <string name="ready_h">Giải đấu được chọn theo quốc gia của bạn. Ralenti dùng ngôn ngữ của TV. Bạn đổi mọi thứ trong Cài đặt.</string>
     <string name="go_watch">Xem highlight</string>
     <string name="go_customize">Tùy chỉnh trước</string>
     <string name="reset_confirm_t">Xóa tất cả?</string>
@@ -292,4 +292,9 @@
     <string name="available_only">chỉ %1$s</string>
     <string name="home_more_t">Các giải khác của bạn</string>
     <string name="home_rest">Các giải của bạn nghỉ tuần này · xem tất cả ở bên trái</string>
+    <string name="lang_t">Ngôn ngữ</string>
+    <string name="app_lang">Ngôn ngữ ứng dụng</string>
+    <string name="app_lang_auto">Theo TV (%1$s)</string>
+    <string name="vid_lang">Ưu tiên video bằng</string>
+    <string name="vid_lang_app">Ngôn ngữ của ứng dụng</string>
 </resources>

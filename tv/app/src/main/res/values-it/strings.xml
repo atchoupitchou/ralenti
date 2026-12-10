@@ -246,7 +246,7 @@
     <string name="mode_local_h">Gli highlights che YouTube mostra nel tuo paese.</string>
     <string name="mode_intl_h">Highlights da tutti i paesi; ti serve una VPN per quelli bloccati da te.</string>
     <string name="ready_t">Tutto pronto</string>
-    <string name="ready_h">Campionati e lingua scelti in base al tuo paese. Puoi cambiare tutto nelle Impostazioni.</string>
+    <string name="ready_h">Leghe scelte in base al tuo paese. Ralenti parla la lingua della tua TV. Cambi tutto nelle Impostazioni.</string>
     <string name="go_watch">Guarda gli highlights</string>
     <string name="go_customize">Prima personalizza</string>
     <string name="reset_confirm_t">Cancellare tutto?</string>
@@ -302,4 +302,9 @@
     <string name="available_only">solo %1$s</string>
     <string name="home_more_t">Le tue altre competizioni</string>
     <string name="home_rest">Le tue competizioni sono in pausa questa settimana · le trovi tutte a sinistra</string>
+    <string name="lang_t">Lingua</string>
+    <string name="app_lang">Lingua dell’app</string>
+    <string name="app_lang_auto">Come la TV (%1$s)</string>
+    <string name="vid_lang">Sintesi prima in</string>
+    <string name="vid_lang_app">La lingua dell’app</string>
 </resources>

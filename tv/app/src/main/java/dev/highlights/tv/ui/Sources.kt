@@ -49,7 +49,7 @@ private val MEDALS = listOf(Color(0xFFFFC94D), Color(0xFFCFD8DC), Color(0xFFD7A1
 @Composable
 fun SourcesScreen(state: UiState, actions: Actions) {
     val feed = state.feed ?: return
-    var lang by remember { mutableStateOf(state.prefs.language) }
+    var lang by remember { mutableStateOf(state.prefs.videoLang) }
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
     val ctx = LocalContext.current
@@ -68,7 +68,7 @@ fun SourcesScreen(state: UiState, actions: Actions) {
             LazyRow(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 items(feed.languages.entries.toList(), key = { it.key }) { (code, name) ->
                     Chip(selected = code == lang, onClick = { lang = code }, label = name,
-                        modifier = if (code == state.prefs.language) Modifier.focusRequester(first) else Modifier)
+                        modifier = if (code == state.prefs.videoLang) Modifier.focusRequester(first) else Modifier)
                 }
             }
         }

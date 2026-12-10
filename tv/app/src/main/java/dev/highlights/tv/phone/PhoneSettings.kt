@@ -76,6 +76,11 @@ import dev.highlights.tv.ui.Muted
 import dev.highlights.tv.ui.Panel
 import dev.highlights.tv.ui.fmtLabel
 import dev.highlights.tv.ui.languagesOf
+import dev.highlights.tv.ui.LangChoice
+import dev.highlights.tv.ui.langFlag
+import dev.highlights.tv.ui.appLangChoices
+import dev.highlights.tv.ui.vidLangChoices
+import dev.highlights.tv.ui.pickAppLang
 import dev.highlights.tv.ui.leaguesOf
 import dev.highlights.tv.ui.sportEmoji
 import androidx.compose.foundation.border
@@ -138,11 +143,9 @@ fun LengthChips(selected: String, onPick: (String) -> Unit) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun LanguageChips(languages: List<Pair<String, String>>, selected: String, onPick: (String) -> Unit) {
+fun LanguageChips(choices: List<LangChoice>, selected: String?, onPick: (String?) -> Unit) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        languages.forEach { (code, name) ->
-            PChip(selected == code, name, { onPick(code) }, leading = LANG_FLAGS[code]?.let { flag(it) })
-        }
+        choices.forEach { c -> PChip(selected == c.code, c.label, { onPick(c.code) }, leading = langFlag(c.flagOf)) }
     }
 }
 
@@ -198,9 +201,16 @@ fun PhoneSettings(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onBack: ()
             }
         }
         item {
+            val ctx = LocalContext.current
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                PSectionTitle(stringResource(R.string.fav_lang), stringResource(R.string.fav_lang_h))
-                LanguageChips(languagesOf(state), p.language) { l -> update { it.copy(language = l) } }
+                PSectionTitle(stringResource(R.string.app_lang), null)
+                LanguageChips(appLangChoices(), p.appLang) { c -> if (c != p.appLang) pickAppLang(ctx, c, update) }
+            }
+        }
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                PSectionTitle(stringResource(R.string.vid_lang), null)
+                LanguageChips(vidLangChoices(state), p.language) { c -> update { it.copy(language = c) } }
             }
         }
         item {
@@ -342,12 +352,6 @@ fun PhoneOnboarding(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: 
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     PSectionTitle(stringResource(R.string.onb_leagues_t), stringResource(R.string.onb_leagues_h))
                     PresetChips(state) { k -> update { it.copy(preset = k) } }
-                }
-            }
-            item {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    PSectionTitle(stringResource(R.string.onb_lang_t), stringResource(R.string.onb_lang_h))
-                    LanguageChips(languagesOf(state), p.language) { l -> update { it.copy(language = l) } }
                 }
             }
             item {

@@ -33,7 +33,7 @@ sealed interface PhoneScreen {
 @Composable
 fun PhoneApp(vm: AppViewModel) {
     val state by vm.state.collectAsStateWithLifecycle()
-    var stack by remember { mutableStateOf(listOf<PhoneScreen>(PhoneScreen.Home)) }
+    var stack by remember { mutableStateOf(if (dev.highlights.tv.data.AppLanguage.reopen) listOf(PhoneScreen.Home, PhoneScreen.Settings) else listOf<PhoneScreen>(PhoneScreen.Home)) }
     val holder = rememberSaveableStateHolder()
     fun push(s: PhoneScreen) { if (stack.last() != s) stack = stack + s }
     fun pop() { stack = stack.dropLast(1) }

@@ -247,7 +247,7 @@
     <string name="mode_local_h">The highlights YouTube shows in your country.</string>
     <string name="mode_intl_h">Highlights from every country; you need a VPN for those blocked where you are.</string>
     <string name="ready_t">All set</string>
-    <string name="ready_h">Leagues and language picked from your country. You can change everything in Settings.</string>
+    <string name="ready_h">Leagues picked from your country. Ralenti speaks your TV’s language. Change anything in Settings.</string>
     <string name="go_watch">Watch highlights</string>
     <string name="go_customize">Customise first</string>
     <string name="reset_confirm_t">Erase everything?</string>
@@ -303,4 +303,9 @@
     <string name="available_only">%1$s only</string>
     <string name="home_more_t">Your other competitions</string>
     <string name="home_rest">Your competitions are resting this week · find them all on the left</string>
+    <string name="lang_t">Language</string>
+    <string name="app_lang">App language</string>
+    <string name="app_lang_auto">Same as the TV (%1$s)</string>
+    <string name="vid_lang">Highlights first in</string>
+    <string name="vid_lang_app">The app’s language</string>
 </resources>

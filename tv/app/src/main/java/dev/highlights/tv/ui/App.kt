@@ -58,7 +58,8 @@ class Actions(
 fun App(vm: AppViewModel) {
     val state by vm.state.collectAsStateWithLifecycle()
     val ctx = LocalContext.current
-    var stack by remember { mutableStateOf(listOf<Screen>(Screen.Home)) }
+    // Back from a new app language: still in Settings › Language.
+    var stack by remember { mutableStateOf(if (dev.highlights.tv.data.AppLanguage.reopen) listOf(Screen.Home, Screen.Settings) else listOf<Screen>(Screen.Home)) }
     var blocked by remember { mutableStateOf<Pair<Match, Video>?>(null) }
     var lastMatchId by remember { mutableStateOf<String?>(null) }
     val holder = rememberSaveableStateHolder()
@@ -172,7 +173,7 @@ fun App(vm: AppViewModel) {
                             quality = state.prefs.quality,
                             onQuality = { q -> vm.updatePrefs { it.copy(quality = q) } },
                             subtitles = state.prefs.subtitles,
-                            language = state.prefs.language,
+                            language = state.prefs.videoLang,
                             onSubtitles = { on -> vm.updatePrefs { it.copy(subtitles = on) } },
                             next = next?.let { (nm, nv) -> Triple(nm, nv, state.feed?.sources?.get(nv.src)) },
                             onPlaying = { vm.embed.worked(v) },

@@ -2,6 +2,28 @@
  "_comment": "Ralenti's changelog: one entry per public version (x.y), newest first; its fixes (x.y.z) are listed in releases and told in its notes. The first paragraph is what the update screen shows. The feed workflow publishes it as ralenti.app/changelog.json and takes version.json's notes from it.",
  "versions": [
   {
+   "version": "0.18",
+   "releases": [
+    "0.18.0"
+   ],
+   "date": "2026-12-10",
+   "notes": {
+    "fr": "Ralenti parle la langue de ta TV, sans question au premier lancement. Réglages › Langue : « Langue de l’appli » (comme la TV, ou l’une des 13) et « Résumés en premier dans » (la langue de l’appli, ou une autre).\n\nLe réglage « Spoilers » passe dans l’onglet Lecture.",
+    "en": "Ralenti speaks your TV’s language, with no question on first launch. Settings › Language: « App language » (as the TV, or any of the 13) and « Highlights first in » (the app’s language, or another).\n\nThe « Spoilers » setting moves to the Playback tab.",
+    "de": "Ralenti spricht die Sprache deines Fernsehers, ohne Frage beim ersten Start. Einstellungen › Sprache: « Sprache der App » (wie der Fernseher oder eine der 13) und « Zusammenfassungen zuerst auf » (die Sprache der App oder eine andere).\n\nDie Einstellung « Spoiler » ist jetzt im Tab Wiedergabe.",
+    "es": "Ralenti habla el idioma de tu tele, sin preguntas al abrirla por primera vez. Ajustes › Idioma: « Idioma de la app » (como la tele, o uno de los 13) y « Resúmenes primero en » (el idioma de la app, u otro).\n\nEl ajuste « Spoilers » pasa a la pestaña Reproducción.",
+    "it": "Ralenti parla la lingua della tua TV, senza domande al primo avvio. Impostazioni › Lingua: « Lingua dell’app » (come la TV, o una delle 13) e « Sintesi prima in » (la lingua dell’app, o un’altra).\n\nL’impostazione « Spoiler » passa nella scheda Riproduzione.",
+    "pt": "O Ralenti fala a língua da tua TV, sem perguntas na primeira abertura. Definições › Língua: « Língua da app » (como a TV, ou uma das 13) e « Resumos primeiro em » (a língua da app, ou outra).\n\nA definição « Spoilers » passa para o separador Reprodução.",
+    "pt-BR": "O Ralenti fala o idioma da sua TV, sem perguntas na primeira abertura. Configurações › Idioma: « Idioma do app » (igual à TV, ou um dos 13) e « Resumos primeiro em » (o idioma do app, ou outro).\n\nA configuração « Spoilers » passa para a aba Reprodução.",
+    "th": "Ralenti ใช้ภาษาเดียวกับทีวี โดยไม่ถามตอนเปิดครั้งแรก การตั้งค่า › ภาษา: « ภาษาของแอป » (ตามทีวี หรือหนึ่งใน 13 ภาษา) และ « แสดงไฮไลต์ภาษานี้ก่อน » (ภาษาของแอป หรือภาษาอื่น)\n\nการตั้งค่า « สปอยล์ » ย้ายไปอยู่ในแท็บการเล่น",
+    "vi": "Ralenti dùng ngôn ngữ của TV, không hỏi gì khi mở lần đầu. Cài đặt › Ngôn ngữ: « Ngôn ngữ ứng dụng » (theo TV, hoặc một trong 13 ngôn ngữ) và « Ưu tiên video bằng » (ngôn ngữ của ứng dụng, hoặc ngôn ngữ khác).\n\nTùy chọn « Lộ kết quả » chuyển sang thẻ Phát video.",
+    "ja": "Ralentiはテレビの言語で表示され、初回起動時の質問はなくなりました。設定 › 言語：「アプリの言語」（テレビと同じ、または13言語から）と「優先する動画の言語」（アプリの言語、またはほかの言語）。\n\n「ネタバレ」の設定は「再生」タブに移りました。",
+    "nl": "Ralenti spreekt de taal van je tv, zonder vraag bij de eerste start. Instellingen › Taal: « Taal van de app » (zoals de tv, of een van de 13) en « Samenvattingen eerst in » (de taal van de app, of een andere).\n\nDe instelling « Spoilers » staat nu bij Afspelen.",
+    "tr": "Ralenti TV’nin dilini konuşur, ilk açılışta soru sormaz. Ayarlar › Dil: « Uygulama dili » (TV ile aynı ya da 13 dilden biri) ve « Önce bu dildeki özetler » (uygulamanın dili ya da başka biri).\n\n« Spoiler » ayarı Oynatma sekmesine taşındı.",
+    "el": "Το Ralenti μιλά τη γλώσσα της τηλεόρασής σου, χωρίς ερώτηση στο πρώτο άνοιγμα. Ρυθμίσεις › Γλώσσα: « Γλώσσα της εφαρμογής » (όπως η τηλεόραση ή μία από τις 13) και « Πρώτα τα στιγμιότυπα στα » (τη γλώσσα της εφαρμογής ή άλλη).\n\nΗ ρύθμιση « Spoiler » μεταφέρθηκε στην καρτέλα Αναπαραγωγή."
+   }
+  },
+  {
    "version": "0.17",
    "releases": [
     "0.17.0"

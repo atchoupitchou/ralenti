@@ -244,7 +244,7 @@
     <string name="mode_local_h">De samenvattingen die YouTube in je land toont.</string>
     <string name="mode_intl_h">Samenvattingen uit alle landen; voor wat bij jou geblokkeerd is heb je een vpn nodig.</string>
     <string name="ready_t">Klaar</string>
-    <string name="ready_h">Competities en taal gekozen op basis van je land. Je kunt alles wijzigen in Instellingen.</string>
+    <string name="ready_h">Competities gekozen op basis van je land. Ralenti spreekt de taal van je tv. Je verandert alles in Instellingen.</string>
     <string name="go_watch">Samenvattingen kijken</string>
     <string name="go_customize">Eerst aanpassen</string>
     <string name="reset_confirm_t">Alles wissen?</string>
@@ -299,4 +299,9 @@
     <string name="available_only">alleen %1$s</string>
     <string name="home_more_t">Je andere competities</string>
     <string name="home_rest">Je competities rusten deze week · je vindt ze allemaal links</string>
+    <string name="lang_t">Taal</string>
+    <string name="app_lang">Taal van de app</string>
+    <string name="app_lang_auto">Zoals de tv (%1$s)</string>
+    <string name="vid_lang">Samenvattingen eerst in</string>
+    <string name="vid_lang_app">De taal van de app</string>
 </resources>

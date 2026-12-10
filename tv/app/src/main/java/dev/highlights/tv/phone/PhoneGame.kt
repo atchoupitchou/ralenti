@@ -142,7 +142,7 @@ fun PhoneGame(m: Match, state: UiState, vm: AppViewModel, onBack: () -> Unit) {
     val player: @Composable (Modifier) -> Unit = { mod ->
         Box(mod.background(Color.Black)) {
             if (builtIn) key(current.id) {
-                PhonePlayer(current, state.prefs.quality, state.prefs.subtitles, state.prefs.language,
+                PhonePlayer(current, state.prefs.quality, state.prefs.subtitles, state.prefs.videoLang,
                     onPlaying = { vm.embed.worked(current) }, onFailed = { failed(current) })
             } else {
                 // The YouTube app plays it: the picture, and a button.

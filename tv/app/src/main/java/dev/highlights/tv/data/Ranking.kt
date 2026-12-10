@@ -21,7 +21,7 @@ object Ranking {
                    league: String): Double {
         var s = 0.0
         s += when (v.lang) {
-            prefs.language -> 100.0
+            prefs.videoLang -> 100.0
             "en" -> 20.0
             else -> 0.0
         }
@@ -43,7 +43,7 @@ object Ranking {
         // language, then the most watched (the user's yes, 10 Dec 2026).
         if (usual.size < 2 || usual.any { it.views == null } || usual.maxOf { it.views!! } < VIEWS_MIN) return usual
         return usual.sortedWith(compareByDescending<Video> { it.availableIn(country) != false }
-            .thenByDescending { it.lang == prefs.language }  // English is no second language here (UX, as /tv and /web)
+            .thenByDescending { it.lang == prefs.videoLang }  // English is no second language here (UX, as /tv and /web)
             .thenByDescending { it.views })
     }
 

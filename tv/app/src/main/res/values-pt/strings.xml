@@ -246,7 +246,7 @@
     <string name="mode_local_h">Os resumos que o YouTube mostra no teu país.</string>
     <string name="mode_intl_h">Resumos de todos os países; precisas de uma VPN para os que estão bloqueados aí.</string>
     <string name="ready_t">Tudo pronto</string>
-    <string name="ready_h">Ligas e língua escolhidas pelo teu país. Podes mudar tudo nas Definições.</string>
+    <string name="ready_h">Ligas escolhidas a partir do teu país. O Ralenti fala a língua da tua TV. Mudas tudo nas Definições.</string>
     <string name="go_watch">Ver os resumos</string>
     <string name="go_customize">Personalizar primeiro</string>
     <string name="reset_confirm_t">Apagar tudo?</string>
@@ -302,4 +302,9 @@
     <string name="available_only">só %1$s</string>
     <string name="home_more_t">As tuas outras competições</string>
     <string name="home_rest">As tuas competições estão em pausa esta semana · encontras todas à esquerda</string>
+    <string name="lang_t">Língua</string>
+    <string name="app_lang">Língua da app</string>
+    <string name="app_lang_auto">Como a TV (%1$s)</string>
+    <string name="vid_lang">Resumos primeiro em</string>
+    <string name="vid_lang_app">A língua da app</string>
 </resources>

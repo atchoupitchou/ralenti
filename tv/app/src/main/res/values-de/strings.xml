@@ -246,7 +246,7 @@
     <string name="mode_local_h">Die Zusammenfassungen, die YouTube in deinem Land zeigt.</string>
     <string name="mode_intl_h">Zusammenfassungen aus allen Ländern; für die bei dir gesperrten brauchst du ein VPN.</string>
     <string name="ready_t">Alles bereit</string>
-    <string name="ready_h">Ligen und Sprache nach deinem Land gewählt. Du kannst alles in den Einstellungen ändern.</string>
+    <string name="ready_h">Ligen nach deinem Land gewählt. Ralenti spricht die Sprache deines Fernsehers. Alles änderst du in den Einstellungen.</string>
     <string name="go_watch">Zusammenfassungen ansehen</string>
     <string name="go_customize">Erst anpassen</string>
     <string name="reset_confirm_t">Alles löschen?</string>
@@ -302,4 +302,9 @@
     <string name="available_only">nur %1$s</string>
     <string name="home_more_t">Deine anderen Wettbewerbe</string>
     <string name="home_rest">Deine Wettbewerbe pausieren diese Woche · du findest sie alle links</string>
+    <string name="lang_t">Sprache</string>
+    <string name="app_lang">Sprache der App</string>
+    <string name="app_lang_auto">Wie der Fernseher (%1$s)</string>
+    <string name="vid_lang">Zusammenfassungen zuerst auf</string>
+    <string name="vid_lang_app">Die Sprache der App</string>
 </resources>

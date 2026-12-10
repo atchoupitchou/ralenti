@@ -244,7 +244,7 @@
     <string name="mode_local_h">YouTube\'un ülkende gösterdiği özetler.</string>
     <string name="mode_intl_h">Her ülkeden özetler; bulunduğun yerde engellenenler için VPN gerekir.</string>
     <string name="ready_t">Hazır</string>
-    <string name="ready_h">Ligler ve dil ülkene göre seçildi. Hepsini Ayarlar\'dan değiştirebilirsin.</string>
+    <string name="ready_h">Turnuvalar ülkene göre seçildi. Ralenti TV’nin dilini konuşur. Her şeyi Ayarlar’dan değiştirebilirsin.</string>
     <string name="go_watch">Özetleri izle</string>
     <string name="go_customize">Önce özelleştir</string>
     <string name="reset_confirm_t">Her şey silinsin mi?</string>
@@ -299,4 +299,9 @@
     <string name="available_only">yalnızca %1$s</string>
     <string name="home_more_t">Diğer turnuvaların</string>
     <string name="home_rest">Turnuvaların bu hafta ara veriyor · hepsini solda bulursun</string>
+    <string name="lang_t">Dil</string>
+    <string name="app_lang">Uygulama dili</string>
+    <string name="app_lang_auto">TV ile aynı (%1$s)</string>
+    <string name="vid_lang">Önce bu dildeki özetler</string>
+    <string name="vid_lang_app">Uygulamanın dili</string>
 </resources>

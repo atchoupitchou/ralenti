@@ -9,7 +9,8 @@ data class Prefs(
     val leagues: List<String> = presetLeagues(preset, null).leagues,
     val customLeagues: List<String> = emptyList(),  // the user's own list, kept while trying a preset
     val format: String = "extended",
-    val language: String = deviceLanguage(),
+    val language: String? = null,         // « Résumés en premier dans »: null follows the app's language
+    val appLang: String? = null,          // « Langue de l'appli »: null follows the TV's (AppLanguage.kt)
     val spoilerFree: Boolean = false,
     val player: String = "auto",          // auto (built-in player, YouTube app as fallback) | youtube | smarttube
     val quality: String = "hd1080",       // built-in player: the best definition up to this one (see QUALITIES)
@@ -19,7 +20,10 @@ data class Prefs(
     val clubs: Map<String, Set<String>> = emptyMap(),  // league -> clubs shown; no entry = all of them
     val onlyHere: Boolean = true,         // local: hide what YouTube blocks in the country it sees us in
     val testChannel: Boolean = false,     // hidden: also offer test versions (7 presses on the version number)
-)
+) {
+    /** The language whose highlights come first: the chosen one, else the app's. */
+    val videoLang: String get() = language ?: java.util.Locale.getDefault().language
+}
 
 /** SharedPreferences: read synchronously at startup, so the first frame already has them. */
 class PrefsStore(context: Context) {
@@ -44,7 +48,9 @@ class PrefsStore(context: Context) {
             customLeagues = sp.getString("custom_leagues", null)?.split(",")?.filter { it.isNotBlank() }
                 ?: saved?.takeIf { preset == CUSTOM }.orEmpty(),
             format = sp.getString("format", d.format)!!,
-            language = sp.getString("language", d.language)!!,
+            // Before 0.18 the language was always saved, the TV's by default: that one now follows the app's.
+            language = sp.getString("language", null)?.takeIf { it != deviceLanguage() },
+            appLang = sp.getString(AppLanguage.KEY, null),
             spoilerFree = sp.getBoolean("spoilerFree", d.spoilerFree),
             player = sp.getString("player", d.player)!!,
             quality = sp.getString("quality", d.quality)!!.takeIf { it in QUALITIES } ?: d.quality,
@@ -75,6 +81,7 @@ class PrefsStore(context: Context) {
             .putString("offered", CUPS.joinToString(","))
             .putString("format", p.format)
             .putString("language", p.language)
+            .putString(AppLanguage.KEY, p.appLang)
             .putBoolean("spoilerFree", p.spoilerFree)
             .putBoolean("only_here", p.onlyHere)
             .putBoolean("test_channel", p.testChannel)

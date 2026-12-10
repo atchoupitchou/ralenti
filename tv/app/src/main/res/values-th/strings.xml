@@ -238,7 +238,7 @@
     <string name="mode_local_h">ไฮไลต์ที่ YouTube แสดงในประเทศของคุณ</string>
     <string name="mode_intl_h">ไฮไลต์จากทุกประเทศ ต้องใช้ VPN สำหรับรายการที่ถูกบล็อกในที่ที่คุณอยู่</string>
     <string name="ready_t">พร้อมแล้ว</string>
-    <string name="ready_h">เลือกลีกและภาษาตามประเทศของคุณแล้ว เปลี่ยนได้ทั้งหมดในการตั้งค่า</string>
+    <string name="ready_h">เลือกลีกตามประเทศของคุณแล้ว Ralenti ใช้ภาษาเดียวกับทีวี เปลี่ยนทุกอย่างได้ในการตั้งค่า</string>
     <string name="go_watch">ดูไฮไลต์</string>
     <string name="go_customize">ปรับแต่งก่อน</string>
     <string name="reset_confirm_t">ลบทั้งหมดไหม</string>
@@ -292,4 +292,9 @@
     <string name="available_only">เฉพาะ %1$s</string>
     <string name="home_more_t">รายการอื่นของคุณ</string>
     <string name="home_rest">รายการของคุณพักสัปดาห์นี้ · ดูทั้งหมดได้ทางซ้าย</string>
+    <string name="lang_t">ภาษา</string>
+    <string name="app_lang">ภาษาของแอป</string>
+    <string name="app_lang_auto">ตามทีวี (%1$s)</string>
+    <string name="vid_lang">แสดงไฮไลต์ภาษานี้ก่อน</string>
+    <string name="vid_lang_app">ภาษาของแอป</string>
 </resources>
