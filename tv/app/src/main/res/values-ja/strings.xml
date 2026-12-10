@@ -290,5 +290,5 @@
     <string name="views_millions">%1$s回視聴</string>
     <string name="available_only">%1$s のみ</string>
     <string name="home_more_t">ほかの大会</string>
-    <string name="home_rest">フォロー中の大会は今週試合なし · サイドバーにはすべて残っています</string>
+    <string name="home_rest">フォロー中の大会は今週試合なし · 左のメニューからすべて見られます</string>
 </resources>

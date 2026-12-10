@@ -301,5 +301,5 @@
     <string name="views_millions">%1$s de visualizaciones</string>
     <string name="available_only">solo %1$s</string>
     <string name="home_more_t">Tus otras competiciones</string>
-    <string name="home_rest">Tus competiciones están en pausa · el menú lateral las guarda todas</string>
+    <string name="home_rest">Tus competiciones descansan esta semana · las tienes todas a la izquierda</string>
 </resources>

@@ -299,5 +299,5 @@
     <string name="views_millions">%1$s de visualizações</string>
     <string name="available_only">só %1$s</string>
     <string name="home_more_t">Suas outras competições</string>
-    <string name="home_rest">Suas competições estão em pausa · a barra lateral guarda todas</string>
+    <string name="home_rest">Suas competições estão em pausa esta semana · você encontra todas à esquerda</string>
 </resources>

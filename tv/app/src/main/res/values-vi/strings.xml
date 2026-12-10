@@ -291,5 +291,5 @@
     <string name="views_millions">%1$s lượt xem</string>
     <string name="available_only">chỉ %1$s</string>
     <string name="home_more_t">Các giải khác của bạn</string>
-    <string name="home_rest">Các giải của bạn đang nghỉ · thanh bên vẫn giữ tất cả</string>
+    <string name="home_rest">Các giải của bạn nghỉ tuần này · xem tất cả ở bên trái</string>
 </resources>

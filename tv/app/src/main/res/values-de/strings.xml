@@ -301,5 +301,5 @@
     <string name="views_millions">%1$s Aufrufe</string>
     <string name="available_only">nur %1$s</string>
     <string name="home_more_t">Deine anderen Wettbewerbe</string>
-    <string name="home_rest">Deine Wettbewerbe ruhen · die Leiste behält sie alle</string>
+    <string name="home_rest">Deine Wettbewerbe pausieren diese Woche · du findest sie alle links</string>
 </resources>
