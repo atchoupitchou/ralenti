@@ -258,6 +258,12 @@ footer a { color: var(--muted); }
 """
 
 # The player stays a picture until asked for: no YouTube request, no cookie, before a click.
+ROUND_CSS = """
+.rd .r.me { background: #ffffff14; border-radius: 6px; }
+.rd .more { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin: 1rem 0 0; }
+.rd .more a { color: var(--accent); font-weight: 600; text-decoration: none; } .rd .more a:hover { text-decoration: underline; }
+"""
+
 FACTS_CSS = """
 .facts dl { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1.2rem; margin: .4rem 0 0; font-size: .95rem; }
 .facts dt { color: var(--muted); } .facts dd { margin: 0; } .facts a { color: #fff; }
@@ -420,7 +426,50 @@ def facts(m: dict, league: str, nxt: dict) -> str:
             + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows) + "</dl></section>")
 
 
-def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True, nxt: dict | None = None) -> str:
+def round_heading(m: dict) -> str:
+    """"La 13e journée", "Les huitièmes de finale", "Phase de ligue · Journée 6"; else the week."""
+    r = m.get("round") or {}
+    md = r.get("md") or m.get("matchday")
+    if r.get("stage") in STAGES:
+        return STAGES[r["stage"]]
+    if r.get("stage") != "LEAGUE_STAGE" and md:
+        return f"La {md}{'re' if md == 1 else 'e'} journée"
+    return round_label(m)
+
+
+def round_box(m: dict, league: str, neighbours: list[dict], current: list[dict]) -> str:
+    """The whole round, as on the competition page: two columns of thin lines, the must-see game,
+    this page's game marked (no link); then the round to come and the competition."""
+    lname, the = league_names(league)
+    gs = sorted(neighbours + [m], key=lambda g: g["date"])
+    best_g = must_see(gs)
+    lines = []
+    for g in gs:
+        r = row(league, g)
+        if g is m:  # this page: shown, lit, without a link to itself
+            r = re.sub(r'^<a class="r"([^>]*) href="[^"]*">', r'<div class="r me"\1 aria-current="page">', r)
+            r = re.sub(r"</a>$", "</div>", r)
+        lines.append(r)
+    hl = (f'<p class="hl">À ne pas rater : <a href="/match/{league}/{best_g["slug"]}/">{e(game_name(best_g))}</a></p>'
+          if best_g and best_g is not m else
+          f'<p class="hl">À ne pas rater : <b>{e(game_name(best_g))}</b></p>' if best_g else "")
+    links = []
+    if current and round_label(current[0]) != round_label(m):
+        started = any(c["status"] not in ("SCHEDULED", "TIMED") for c in current)
+        nl = round_heading(current[0])
+        nl = nl.replace("La ", "", 1) if nl.startswith("La ") else nl
+        label = f"La {nl}" if nl.endswith("journée") else nl
+        md = (current[0].get("round") or {}).get("md") or current[0].get("matchday")
+        label = f"La journée {md}" if md and (current[0].get("round") or {}).get("stage") in (None, "LEAGUE_STAGE") else label
+        links.append(f'<a href="/match/{league}/#{anchor(round_label(current[0]))}">{e(label)} · '
+                     f'{"en cours" if started else "à venir"} {date_span(current)} →</a>')
+    links.append(f'<a href="/match/{league}/">Tous les résumés {e(de(the))} →</a>')
+    return (f'<section class="rd"><div class="rh"><h2>{e(round_heading(m))}</h2><span>{round_stats(gs, versions=False)}</span></div>'
+            f'{hl}<div class="g">{"".join(lines)}</div><p class="more">{"".join(links)}</p></section>')
+
+
+def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True, nxt: dict | None = None,
+               current: list[dict] | None = None) -> str:
     lname, the = league_names(league)
     home, away = m["home"]["name"], m["away"]["name"]
     name = f"{home} – {away}"
@@ -491,8 +540,8 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
 <tbody>{''.join(rows)}</tbody></table>
 {f'<p class="muted" style="margin-top:.8rem;font-size:.85rem">Pays vérifiés le {long_date(checked_on)}. Une chaîne peut changer ses restrictions ou retirer une vidéo.</p>' if checked_on else ''}
 <div class="cta"><span>Tous les résumés {e(de(the))} sur ta télé, sans chercher chaîne par chaîne.</span><a class="btn" href="/">Découvrir Ralenti</a></div>
-{f'<h2>{e(others_heading(m, league))}</h2><ul class="games">{near}</ul>' if near else ''}
-<p style="margin-top:1.2rem"><a href="/match/{league}/">Tous les résumés {e(de(the))}</a></p>"""
+<style>{LEAGUE_CSS}{ROUND_CSS}</style>
+{round_box(m, league, neighbours, current or [])}"""
 
     event = {"@context": "https://schema.org", "@type": "SportsEvent", "name": name, "sport": "Football",
              "startDate": m["date"], "url": url, "eventStatus": "https://schema.org/EventScheduled",
@@ -1290,7 +1339,7 @@ def build(data: Path, out: Path, preview: bool, min_channels: int = 1) -> int:
             target = out / "match" / league / m["slug"] / "index.html"
             target.parent.mkdir(parents=True, exist_ok=True)
             nxt = {k: next_of(m[k]["key"], m["date"]) for k in ("home", "away")}
-            target.write_text(match_page(m, league, near, has_page, nxt), encoding="utf-8")
+            target.write_text(match_page(m, league, near, has_page, nxt, current), encoding="utf-8")
             urls.append((f"{SITE}/match/{league}/{m['slug']}/", m.get("checked")))
             written += 1
         # A league page only once it has a whole round to show (see whole_rounds).
