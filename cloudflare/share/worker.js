@@ -2,7 +2,7 @@
 // A neutral address: link previews get the game's tags (title, date, versions, YouTube thumbnail,
 // read from feed.json), then a person is sent on to the app that suits the device: the TV app
 // (/tv/) on a television, the web app (/web/) anywhere else, opened on the game (#/m/<id>).
-// The old /tv/m/<id> links are no longer answered (beta). Nothing is logged or kept.
+// The links made before (/tv/m/<id>) still open the game. Nothing is logged or kept.
 
 const SITE = "https://ralenti.app";
 // The app's French names where the feed's differ.
@@ -52,12 +52,14 @@ async function getFeed() {
 
 // Televisions: Samsung (Tizen), LG (webOS), Android TV and Fire TV, Philips, Sony, HbbTV sets.
 const TV = /Tizen|Web0S|webOS|SMART-?TV|SmartTV|HbbTV|Android TV|GoogleTV|AFT[A-Z]|BRAVIA|NetCast|Philips|VIDAA|Roku|CrKey/i;
-const APPS = { m: { tv: "tv", web: "web" }, "m-test": { tv: "tv-test", web: "web-test" } };
+const APPS = { m: { tv: "tv", web: "web" }, "m-test": { tv: "tv-test", web: "web-test" },
+  // The links the apps made before ralenti.app/m/: /tv/ sends a browser on to /web/ by itself.
+  "tv/m": { tv: "tv", web: "tv" }, "tv-test/m": { tv: "tv-test", web: "tv-test" } };
 
 export default {
   async fetch(request) {
     const url = new URL(request.url);
-    const m = url.pathname.match(/^\/(m|m-test)\/([^/]+)\/?$/);
+    const m = url.pathname.match(/^\/(m|m-test|tv\/m|tv-test\/m)\/([^/]+)\/?$/);
     if (!m) return fetch(request);
     const id = decodeURIComponent(m[2]);
     const app = APPS[m[1]][TV.test(request.headers.get("User-Agent") || "") ? "tv" : "web"];

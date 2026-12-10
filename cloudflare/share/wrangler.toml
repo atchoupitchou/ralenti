@@ -8,4 +8,6 @@ preview_urls = false
 routes = [
   { pattern = "ralenti.app/m/*", zone_name = "ralenti.app" },
   { pattern = "ralenti.app/m-test/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/tv/m/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/tv-test/m/*", zone_name = "ralenti.app" },
 ]
