@@ -12,7 +12,7 @@
   // to the other before anything loads, with the same #/… (saved links and home-screen icons keep
   // working); ?tv=1 keeps a computer in /tv/ for tests.
   window.RALENTI_APP = "web";
-  window.RALENTI_VERSION = "0.17.0-test.6";
+  window.RALENTI_VERSION = "0.18.0-test.3";
   (function () {
     var tv = /Tizen|Web0S|webOS|SMART-TV|SmartTV|NetCast|BRAVIA|HbbTV|CrKey|AFT/i.test(navigator.userAgent) || /[?&]tv=1/.test(location.search);
     if (tv === (window.RALENTI_APP === "tv")) return;
@@ -46,7 +46,7 @@
 <div id="app" aria-live="polite"></div>
 <div id="toast" role="status"></div>
 <noscript><p style="padding:2rem">Ralenti needs JavaScript.</p></noscript>
-<script src="strings.js?v=c68f483180"></script>
+<script src="strings.js?v=450d9b5b44"></script>
 <script src="app.js?v=b2ebd8f152"></script>
 <div style="position:fixed;left:0;bottom:0;z-index:99;padding:2px 8px;background:#ff3b30;color:#fff;font:700 12px sans-serif;pointer-events:none">TEST</div>
 </body>

@@ -37,7 +37,7 @@ LANGS = [l for l in ["en", "fr", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "e
 
 # The Android texts the web uses.
 KEYS = """
-back games best_for_you fav_lang fav_length leagues loading no_highlights not_in onb_lang_h onb_lang_t
+back games best_for_you  fav_length leagues loading no_highlights not_in  
 onb_leagues_h onb_leagues_t onb_length_h onb_length_t order_title phone_leagues_h pick_one_league
 retry settings tab_all tab_short tab_extended tab_condensed your_leagues intro_sub next start_watching
 step_n versions_n fmt_short fmt_extended fmt_condensed today yesterday just_now
@@ -56,13 +56,14 @@ preset_custom preset_custom_h preset_home preset_count more_leagues phone_preset
 reset_title reset_h reset_btn reset_confirm_t reset_confirm_h cancel only_here only_here_off only_here_on hidden_here hidden_here_action
 mode_t mode_local_h mode_intl_h ready_t ready_h go_watch go_customize
 opens_youtube switch_to_intl switch_to_local blocked_only tab_news latest all_leagues best_channels
-tab_leagues tab_highlights tab_vpn changes_apply leagues_h order_h order_moving fav_length_h fav_lang_h version
+tab_leagues tab_highlights tab_vpn changes_apply leagues_h order_h order_moving fav_length_h  version
 match_versions official posted available_here player_fallback
 sources_h no_channel_in available_langs mostly first_to_post after_first games_of
 up_next up_next_in up_next_keys
 switch_mine switch_all switch_mine_h switch_all_h country_from country_via country_what country_more country_pick_vpn not_in_place not_in_code not_here hidden_locked views views_millions available_only
 home_more_t home_rest
 spoilers spoilers_h show_everything show_everything_h spoiler_free spoiler_free_h tab_player
+lang_t app_lang app_lang_auto vid_lang vid_lang_app
 """.split()
 
 
