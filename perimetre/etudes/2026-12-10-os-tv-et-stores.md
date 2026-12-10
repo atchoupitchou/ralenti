@@ -181,3 +181,8 @@ l'utilisateur.
 2. L'utilisateur met la clé lui-même dans le secret GitHub `YT_API_KEY` et dans `backend/.env`.
 3. Périmètre teste la clé et surveille le passage suivant du flux.
 4. Ensuite seulement, supprimer l'ancienne clé dans l'autre projet.
+
+**Google Play, précision de l'utilisateur (10 décembre 2026, relayée par t1z) :** « je réfléchis à
+forker une entité commerciale séparée, afin de pouvoir proposer une appli sans mention de vpn et
+qui ne se trouvera pas attaqué par google ou les diffuseurs s'ils voient que le site web en fait la
+promotion. » C'est une réflexion, rien n'est lancé.
