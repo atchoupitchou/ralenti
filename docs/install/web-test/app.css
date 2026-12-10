@@ -789,9 +789,6 @@ html.tv .tvsrc-row.focusable:focus { background: var(--panel2); box-shadow: 0 0 
 .tvsrc .langs .chip { flex: none; }
 
 /* TV full screen: paused, a pause sign in the middle; muted by the browser, a speaker to say OK gives the sound (UX). */
-.tvp .stage.snd .shield { display: flex; align-items: center; justify-content: center; }
-.tvp .stage.snd .shield::before { content: "\1F507  OK"; position: absolute; left: calc(48 * var(--dp)); top: calc(32 * var(--dp));
-  font-size: calc(18 * var(--dp)); color: #fff; background: rgba(0,0,0,.6); border-radius: 999px; padding: calc(6 * var(--dp)) calc(14 * var(--dp)); }
 
 /* TV player (PlayerScreen.kt): Ralenti's bar, the cover until the first frame, what's next. */
 .tvp-cover, .tvp-next { position: absolute; inset: 0; z-index: 3; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(14 * var(--dp)); }
@@ -804,8 +801,8 @@ html.tv .tvsrc-row.focusable:focus { background: var(--panel2); box-shadow: 0 0 
 .tvp-next .in { color: #fff; font-size: calc(16 * var(--dp)); }
 .tvp-next .prog { width: calc(320 * var(--dp)); height: calc(5 * var(--dp)); border-radius: 3px; background: rgba(255,255,255,.2); margin-top: calc(18 * var(--dp)); overflow: hidden; }
 .tvp-next .prog i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 1s linear; }
-.tvp-ctl { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .3s;
-  background: linear-gradient(transparent, rgba(0,0,0,.85)); padding: calc(60 * var(--dp)) calc(48 * var(--dp)) calc(64 * var(--dp));
+.tvp-ctl { position: absolute; left: 0; right: 0; bottom: calc(96 * var(--dp)); z-index: 3; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: linear-gradient(transparent, rgba(0,0,0,.7) 45%, rgba(0,0,0,.7) 80%, transparent); padding: calc(40 * var(--dp)) calc(48 * var(--dp)) calc(18 * var(--dp));
   display: flex; flex-direction: column; gap: calc(10 * var(--dp)); }
 .tvp-ctl.show { opacity: 1; }
 .tvp-ctl .row { display: flex; align-items: center; gap: calc(12 * var(--dp)); }
@@ -823,7 +820,7 @@ html.tv .tvsrc-row.focusable:focus { background: var(--panel2); box-shadow: 0 0 
   border-width: calc(9 * var(--dp)) 0 calc(9 * var(--dp)) calc(15 * var(--dp)); }
 .tvp-ctl .pp.on::before { left: calc(8 * var(--dp)); top: calc(7 * var(--dp)); width: calc(5 * var(--dp)); height: calc(16 * var(--dp)); border: 0; background: #fff;
   box-shadow: calc(9 * var(--dp)) 0 0 #fff; }
-.tvp .stage > .tvp-ctl { top: auto; height: auto; }
+.tvp .stage > .tvp-ctl { top: auto; height: auto; bottom: calc(96 * var(--dp)); }
 .tvp-top { position: absolute; left: 0; right: 0; top: 0; height: calc(110 * var(--dp)); z-index: 2; pointer-events: none; opacity: 0; transition: opacity .2s;
   background: linear-gradient(rgba(0,0,0,.97) 55%, transparent); }
 .tvp-top.show { opacity: 1; }
@@ -836,7 +833,6 @@ html.tv .tvsrc-row.focusable:focus { background: var(--panel2); box-shadow: 0 0 
 .tvp-cover.ok span { display: none; }
 .tvp-cover.ok::after { content: "\25B6  OK"; margin-top: calc(10 * var(--dp)); padding: calc(10 * var(--dp)) calc(26 * var(--dp)); border-radius: calc(30 * var(--dp));
   background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: calc(20 * var(--dp)); }
-.tvp .stage.snd .shield { z-index: 4; }
 .tvp .stage > .tvp-top { bottom: auto; height: calc(110 * var(--dp)); }
 .tvp .stage > .tvp-mid { inset: auto; left: 50%; top: 50%; width: calc(130 * var(--dp)); height: calc(130 * var(--dp)); }
 #tvp-host { z-index: 50; }
@@ -846,7 +842,6 @@ html.tv .tvsrc-row.focusable:focus { background: var(--panel2); box-shadow: 0 0 
 /* YouTube's own title, "More videos", logo and share sit in bands above and below the picture: the frame
    is taller than the screen, the video stays 16:9 full width, the bands fall outside. */
 html.tv .tvp .stage { overflow: hidden; }
-html.tv .tvp .stage > iframe { top: -14%; height: 128%; }
 /* One prompt: the cover's ▶ OK, not the shield's too. */
 .tvp .stage.needs-ok .shield { background: none; }
 .tvp .stage.needs-ok .shield .play { display: none; }
@@ -857,3 +852,8 @@ html.tv .tvp .stage > iframe { top: -14%; height: 128%; }
   font-size: calc(34 * var(--dp)); letter-spacing: calc(-6 * var(--dp)); }
 .tvp-mid.rw::before { content: "\25C0\25C0"; }
 .tvp-cover .dg { position: absolute; left: 0; right: 0; bottom: calc(150 * var(--dp)); text-align: center; font-style: normal; color: var(--muted); font-size: calc(12 * var(--dp)); }
+/* Within YouTube's rules: nothing over its title, signs or bottom row. */
+.tvp-top, .tvp-mid { display: none !important; }
+.tvp-ctl .snd { display: none; flex: none; color: #fff; background: rgba(0,0,0,.6); border: 1px solid rgba(255,255,255,.35); border-radius: 999px;
+  font-size: calc(16 * var(--dp)); padding: calc(4 * var(--dp)) calc(12 * var(--dp)); }
+.tvp-ctl.snd .snd { display: inline-block; }
