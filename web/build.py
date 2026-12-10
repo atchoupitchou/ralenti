@@ -151,6 +151,7 @@ def build_app(app: str) -> None:
         html = html.replace(f'"{name}"', f'"{name}?v={h}"')
     if TEST:
         html = html.replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
+        html = html.replace("</head>", "<script>window.RALENTI_TEST = true;</script>\n</head>", 1)
         html = html.replace("</body>", '<div style="position:fixed;left:0;bottom:0;z-index:99;padding:2px 8px;'
                             'background:#ff3b30;color:#fff;font:700 12px sans-serif;pointer-events:none">TEST</div>\n</body>', 1)
     (out / "index.html").write_text(html, encoding="utf-8")
