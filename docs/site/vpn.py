@@ -29,6 +29,7 @@ sys.path.insert(0, str(HERE))
 import build  # noqa: E402  (the install site: its stylesheet and fonts)
 import vpn_texts  # noqa: E402
 import vpn_tech_texts  # noqa: E402  (the page « Comment marche un VPN, à la maison »)
+import vpn_schemas  # noqa: E402  (its three diagrams)
 
 SITE = "https://ralenti.app"
 ROOT = HERE.parent.parent
@@ -348,6 +349,7 @@ EXTRA_CSS = """
   .chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
   .chips li { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: .2rem .7rem; color: #fff; margin: 0; font-size: .92rem; }
 """
+EXTRA_CSS += vpn_schemas.CSS
 EXTRA_CSS += build.rtl_css.mirror(EXTRA_CSS)  # right to left (Arabic)
 
 
@@ -536,6 +538,7 @@ def tech_page(lang):
 <p>{t['how1']}</p>
 <p><b>{t['how_by']}</b></p>
 {table}
+{vpn_schemas.figures(lang, lang in build.RTL)}
 <h2>{t['how_r_t'].rstrip(' :：:')}</h2>
 {ul(x.format(web=web) for x in t['how_r'])}
 <p>{k['pc_know_t']}</p>
