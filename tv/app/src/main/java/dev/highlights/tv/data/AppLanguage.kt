@@ -1,6 +1,8 @@
 package dev.highlights.tv.data
 
 import android.content.Context
+import android.content.ContextWrapper
+import android.content.res.Resources
 import android.content.res.Configuration
 import android.os.Build
 import java.util.Locale
@@ -58,7 +60,29 @@ object AppLanguage {
         Locale.setDefault(locale)
         if (tag == null && !latnDigits) return base
         val conf = Configuration(base.resources.configuration)
+        if (locale.language == "ar" && Build.VERSION.SDK_INT < 28) {
+            // Before Android 9 the resources can't read « ar-u-nu-latn »: they fell back to English (only the
+            // direction turned, UX on a Fire TV Stick, Fire OS 6). Plain « ar » for them, and Latin digits
+            // kept by formatting strings' numbers with the default locale, which still carries nu-latn.
+            conf.setLocale(Locale(locale.language, locale.country))
+            return LatnDigits(base.createConfigurationContext(conf))
+        }
         conf.setLocale(locale)
         return base.createConfigurationContext(conf)
     }
+}
+
+/** Resources whose formatted strings take their digits from Locale.getDefault() (Arabic before Android 9). */
+private class LatnDigits(base: Context) : ContextWrapper(base) {
+    private val res: Resources by lazy {
+        val r = base.resources
+        @Suppress("DEPRECATION")
+        object : Resources(r.assets, r.displayMetrics, r.configuration) {
+            override fun getString(id: Int, vararg formatArgs: Any?): String =
+                String.format(Locale.getDefault(), getString(id), *formatArgs)
+            override fun getQuantityString(id: Int, quantity: Int, vararg formatArgs: Any?): String =
+                String.format(Locale.getDefault(), getQuantityString(id, quantity), *formatArgs)
+        }
+    }
+    override fun getResources(): Resources = res
 }
