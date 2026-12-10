@@ -22,6 +22,12 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sitebar  # noqa: E402  the site's bar, one source with the install site (web)
+
+# The match pages are in French; the bar's links go from the root.
+BAR_HTML, BAR_CSS = sitebar.site_bar("fr", "/")
+
 SITE = "https://ralenti.app"
 PARIS = ZoneInfo("Europe/Paris")
 HERE = "FR"  # the pages answer "where can I watch it from France"
@@ -209,11 +215,11 @@ h2 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem); margin: 2.6rem 0 1rem; }
 p { margin: 0 0 1rem; text-wrap: pretty; }
 .muted { color: var(--muted); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 0; }
-.brand { display: flex; align-items: center; gap: .6rem; color: #fff; text-decoration: none; font: 800 1.7rem/1 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; }
-.brand img { height: 1.8rem; width: auto; }
 .crumbs { font-size: .9rem; color: var(--muted); margin: .6rem 0 1.2rem; }
+.crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; }
+.crumbs li + li::before { content: "›"; margin: 0 .45em; }
 .crumbs a { color: var(--muted); }
+.crumbs [aria-current] { color: #fff; }
 .score { font: 800 clamp(2.6rem, 1.8rem + 3.6vw, 4.4rem)/1 "Big Shoulders", Impact, sans-serif; color: var(--accent); margin: .6rem 0 .2rem; }
 .sub { color: var(--muted); margin: .4rem 0 1.6rem; }
 .here { background: var(--panel); border-radius: var(--radius); padding: clamp(1rem, .7rem + 1vw, 1.5rem); }
@@ -320,6 +326,14 @@ def thumbnail(vid: str) -> tuple[str, int, int]:
 SITE_IMAGE: str | None = None
 
 
+def crumbs_nav(items: list[tuple[str, str | None]]) -> str:
+    """The breadcrumb (UX): each level a link but the last, the page itself, marked as such."""
+    li = [f'<li><a href="{href}">{e(label)}</a></li>' if href else f'<li><span>{e(label)}</span></li>'
+          for label, href in items[:-1]]
+    li.append(f'<li aria-current="page">{e(items[-1][0])}</li>')
+    return f'<nav class="crumbs" aria-label="Fil d’Ariane"><ol>{"".join(li)}</ol></nav>'
+
+
 def page(title: str, description: str, canonical: str, body: str, ld: list[dict],
          image: tuple[str, int, int] | None = None) -> str:
     """[image]: (url, width, height) for link previews; the site's picture without one."""
@@ -347,11 +361,11 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ralenti">
 <meta property="og:locale" content="fr_FR">
-{og_image}{ld_json}<style>{STYLE}{FACTS_CSS}</style>
+{og_image}{ld_json}<style>{STYLE}{FACTS_CSS}{BAR_CSS}</style>
 </head>
 <body>
+{BAR_HTML}
 <div class="wrap">
-<header><a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="96" height="32">Ralenti</a><a href="/web/">Ouvrir Ralenti</a></header>
 {body}
 <footer>Ralenti rassemble les vidéos que les ligues et les diffuseurs publient sur YouTube ; il n’en héberge aucune.
 Données foot : <a href="https://www.football-data.org/">Football-Data.org</a>. · <a href="/">ralenti.app</a> · <a href="https://github.com/atchoupitchou/ralenti">code source</a></footer>
@@ -468,7 +482,7 @@ def round_box(m: dict, league: str, neighbours: list[dict], current: list[dict])
 
 
 def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True, nxt: dict | None = None,
-               current: list[dict] | None = None) -> str:
+               current: list[dict] | None = None, rounds_shown: set[str] | None = None) -> str:
     lname, the = league_names(league)
     home, away = m["home"]["name"], m["away"]["name"]
     name = f"{home} – {away}"
@@ -526,8 +540,11 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
         + f'<span>{kickoff(n["date"])}</span></a></li>'
         for n in neighbours)
 
-    crumb = f'<a href="/match/{league}/">{e(lname)}</a>' if listed else e(lname)
-    body = f"""<nav class="crumbs"><a href="/">Ralenti</a> › <a href="/match/">Matchs</a> › {crumb} › {e(name)}</nav>
+    rl = round_label(m)
+    crumbs = [("Ralenti", "/"), ("Matchs", "/match/"), (lname, f"/match/{league}/" if listed else None),
+              (rl.removeprefix("Phase de ligue · "),
+               f"/match/{league}/#{anchor(rl)}" if listed and anchor(rl) in (rounds_shown or ()) else None), (name, None)]
+    body = f"""{crumbs_nav(crumbs)}
 <h1>Résumé {e(name)}</h1>
 {f'<p class="score">{s["home"]} – {s["away"]}</p>' if s else ''}
 <p class="sub">{e(lname)} · {day}{kickoff(m["date"])}</p>
@@ -1042,7 +1059,7 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
     if len(rounds) >= 1:
         parts.append("</div>")
     body = f"""<style>{LEAGUE_CSS}</style>
-<nav class="crumbs"><a href="/">Ralenti</a> › <a href="/match/">Matchs</a> › {e(lname)}</nav>
+{crumbs_nav([("Ralenti", "/"), ("Matchs", "/match/"), (lname, None)])}
 <h1 class="lt">Résumés {e(de(the))}</h1>
 <div class="hd">{syn}{team_bar(league, games, current)}</div>
 {frise}
@@ -1269,7 +1286,7 @@ def index_page(leagues: list[dict]) -> str:
               ("Saison terminée", [x for x in leagues if x["league"] not in CUPS and not x["current"]])]
     table = "".join(f'<h2 class="grp">{g}</h2>' + "".join(line(x) for x in xs) for g, xs in groups if xs)
     body = f"""<style>{LEAGUE_CSS}{INDEX_CSS}</style>
-<nav class="crumbs"><a href="/">Ralenti</a> › Matchs</nav>
+{crumbs_nav([("Ralenti", "/"), ("Matchs", None)])}
 <h1>Les résumés, match par match</h1>
 {syn}
 {find}
@@ -1344,19 +1361,22 @@ def build(data: Path, out: Path, preview: bool, min_channels: int = 1) -> int:
 
         def next_of(key: str, after: str) -> dict | None:
             return next((x for x in by_date if x["date"] > after and key in (x["home"]["key"], x["away"]["key"])), None)
+        # The league page first: the breadcrumb links a round only if that page shows it (older rounds drop off).
+        lpage = league_page(league, [m for _, m in games], current, schedule) if has_page else ""
+        shown_ids = set(re.findall(r'id="([^"]+)"', lpage))
         for i, (g, m) in enumerate(games):
             here = round_label(m)
             near = sorted((o for _, o in games if o is not m and round_label(o) == here), key=lambda o: o["date"])
             target = out / "match" / league / m["slug"] / "index.html"
             target.parent.mkdir(parents=True, exist_ok=True)
             nxt = {k: next_of(m[k]["key"], m["date"]) for k in ("home", "away")}
-            target.write_text(match_page(m, league, near, has_page, nxt, current), encoding="utf-8")
+            target.write_text(match_page(m, league, near, has_page, nxt, current, shown_ids), encoding="utf-8")
             urls.append((f"{SITE}/match/{league}/{m['slug']}/", m.get("checked")))
             written += 1
         # A league page only once it has a whole round to show (see whole_rounds).
         if has_page:
             (out / "match" / league).mkdir(parents=True, exist_ok=True)
-            (out / "match" / league / "index.html").write_text(league_page(league, [m for _, m in games], current, schedule),
+            (out / "match" / league / "index.html").write_text(lpage,
                                                                 encoding="utf-8")
             urls.insert(0, (f"{SITE}/match/{league}/", max(((m.get("checked") or 0) for _, m in games), default=0) or None))
             shown.append({"league": league, "games": [m for _, m in games], "current": current,
