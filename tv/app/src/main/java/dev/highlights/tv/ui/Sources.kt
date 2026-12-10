@@ -61,7 +61,7 @@ fun SourcesScreen(state: UiState, actions: Actions) {
     ) {
         item {
             Text(stringResource(R.string.best_channels).uppercase(), fontFamily = Condensed, fontSize = 36.sp, color = Color.White)
-            Text(stringResource(R.string.sources_h, ctx.fmtLabel(state.prefs.format)),
+            Text(stringResource(R.string.sources_h),
                 color = Muted, fontSize = 15.sp)
         }
         item {
@@ -73,7 +73,7 @@ fun SourcesScreen(state: UiState, actions: Actions) {
             }
         }
         for (league in feed.leagues.sortedBy { state.prefs.leagues.indexOf(it.key).let { i -> if (i < 0) 99 else i } }) {
-            val ranked = Ranking.bestSources(feed, league.key, lang, state.prefs.format)
+            val ranked = Ranking.bestSources(feed, league.key, lang)
             item(key = league.key) {
                 Row(Modifier.padding(top = 16.dp), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -83,7 +83,7 @@ fun SourcesScreen(state: UiState, actions: Actions) {
                 }
                 if (ranked.isEmpty()) {
                     val others = feed.stats.filter { it.league == league.key }
-                        .sortedByDescending { Ranking.sourceScore(it, state.prefs.format) }
+                        .sortedByDescending { Ranking.sourceScore(it) }
                         .map { it.lang }.distinct().take(3)
                         .joinToString(", ") { feed.languages[it] ?: it }
                     Text(ctx.getString(R.string.no_channel_in, feed.languages[lang] ?: lang) +

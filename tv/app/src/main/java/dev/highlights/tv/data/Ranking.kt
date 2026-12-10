@@ -1,24 +1,21 @@
 package dev.highlights.tv.data
 
-import kotlin.math.abs
 import kotlin.math.min
 
 /** Picks which version of a game to play, and which channels are best per league. Pure logic. */
 object Ranking {
     val FORMATS = listOf("short", "extended", "condensed")
 
-    /** How good a channel is for a league: coverage first, then the wanted format, then length. */
-    fun sourceScore(stat: SourceStat, format: String): Double {
-        val total = stat.formats.values.sum().coerceAtLeast(1)
-        val formatShare = (stat.formats[format] ?: 0).toDouble() / total
+    /** How good a channel is for a league: coverage first, then length, then speed (no preferred length since 0.16). */
+    fun sourceScore(stat: SourceStat): Double {
         val length = min((stat.medianDur ?: 0) / 600.0, 1.0)
         val speed = 1.0 / (1.0 + stat.medianDelayH / 6.0)
-        return stat.coverage * 0.55 + formatShare * 0.25 + length * 0.1 + speed * 0.1
+        return stat.coverage * 0.55 + length * 0.1 + speed * 0.1
     }
 
-    fun bestSources(feed: Feed, league: String, lang: String, format: String): List<SourceStat> =
+    fun bestSources(feed: Feed, league: String, lang: String): List<SourceStat> =
         feed.stats.filter { it.league == league && it.lang == lang }
-            .sortedByDescending { sourceScore(it, format) }
+            .sortedByDescending { sourceScore(it) }
 
     fun videoScore(v: Video, prefs: Prefs, country: String?, stats: Map<Pair<String, String>, SourceStat>,
                    league: String): Double {
@@ -28,12 +25,10 @@ object Ranking {
             "en" -> 20.0
             else -> 0.0
         }
-        val d = abs(FORMATS.indexOf(v.fmt) - FORMATS.indexOf(prefs.format))
-        s += when (d) { 0 -> 40.0; 1 -> 15.0; else -> 0.0 }
         s += when (v.availableIn(country)) { true -> 25.0; false -> -80.0; null -> 0.0 }
-        stats[league to v.src]?.let { s += sourceScore(it, prefs.format) * 20 }
+        stats[league to v.src]?.let { s += sourceScore(it) * 20 }
         // With the built-in player: at equal language and length, one that plays in Ralenti comes
-        // first (worth more than the channel's record, less than a language or length step).
+        // first (worth more than the channel's record, less than a language step).
         if (prefs.player == "auto" && !v.embed) s -= 22.0
         return s
     }

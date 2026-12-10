@@ -35,6 +35,24 @@ fun Context.whereAvailable(region: Region?): String {
     return " · " + getString(R.string.available_in, shown)
 }
 
+/** "en France", "in den USA"… from assets/country_in.json (shared with the web app), in the app's language. */
+private var countryIn: org.json.JSONObject? = null
+
+fun Context.inCountry(cc: String): String? {
+    val all = countryIn ?: runCatching {
+        org.json.JSONObject(assets.open("country_in.json").bufferedReader().use { it.readText() })
+    }.getOrNull()?.also { countryIn = it } ?: return null
+    val loc = Locale.getDefault()
+    return listOf("${loc.language}-${loc.country}", loc.language)
+        .firstNotNullOfOrNull { all.optJSONObject(it)?.optString(cc)?.takeIf { s -> s.isNotEmpty() } }
+}
+
+/** "Indisponible en France"; a country without its form: "Indisponible · 🇦🇪 AE"; unknown: "Indisponible ici". */
+fun Context.notIn(cc: String?): String = when {
+    cc == null -> getString(R.string.not_here)
+    else -> inCountry(cc)?.let { getString(R.string.not_in_place, it) } ?: getString(R.string.not_in_code, "${flag(cc)} $cc")
+}
+
 fun Context.countryName(cc: String): String = when (cc) {
     "LATAM" -> getString(R.string.latam)
     "INT" -> getString(R.string.intl)

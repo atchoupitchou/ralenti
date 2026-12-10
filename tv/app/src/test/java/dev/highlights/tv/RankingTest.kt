@@ -19,14 +19,16 @@ class RankingTest {
 
     private val prefs = Prefs(language = "fr", format = "extended", feedUrl = "x")
 
-    @Test fun languageBeatsFormat() {
+    @Test fun languageFirst() {
         val m = Match("m", "epl", "A", "B", 0, listOf(v("en-ext", "en", "extended"), v("fr-short", "fr", "short")))
         assertEquals("fr-short", best(m, prefs, "FR"))
     }
 
-    @Test fun formatBreaksTiesWithinLanguage() {
+    @Test fun lengthNoLongerRanks() {
+        // No preferred length since 0.16: at equal language, the feed's order stays.
         val m = Match("m", "epl", "A", "B", 0, listOf(v("short", "fr", "short"), v("ext", "fr", "extended")))
-        assertEquals("ext", best(m, prefs, "FR"))
+        assertEquals("short", best(m, prefs, "FR"))
+        assertEquals("ext", best(m.copy(videos = m.videos.reversed()), prefs, "FR"))
     }
 
     @Test fun blockedVersionLosesWhenSomethingElsePlays() {

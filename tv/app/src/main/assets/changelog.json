@@ -8,15 +8,15 @@
    ],
    "date": "2026-12-10",
    "notes": {
-    "fr": "En pause, un grand ▶ au milieu de l'écran, qu'on voit bien depuis le canapé.",
-    "en": "When paused, a big ▶ in the middle of the screen, easy to see from the sofa.",
-    "de": "Bei Pause ein großes ▶ in der Bildmitte, gut sichtbar vom Sofa aus.",
-    "es": "En pausa, un gran ▶ en el centro de la pantalla, que se ve bien desde el sofá.",
-    "it": "In pausa, un grande ▶ al centro dello schermo, ben visibile dal divano.",
-    "pt": "Em pausa, um grande ▶ no meio do ecrã, que se vê bem do sofá.",
-    "pt-BR": "Na pausa, um grande ▶ no meio da tela, que dá para ver bem do sofá.",
-    "th": "เมื่อหยุดชั่วคราว จะมีปุ่ม ▶ ขนาดใหญ่กลางจอ มองเห็นได้ชัดจากโซฟา",
-    "vi": "Khi tạm dừng, một nút ▶ lớn ở giữa màn hình, nhìn rõ từ ghế sofa."
+    "fr": "En haut à gauche, le pays d'où ta TV regarde, VPN compris ; à droite, « Mon pays ● Partout » choisit ce que tu vois. Le tri par durée disparaît, chaque vidéo garde sa durée.",
+    "en": "Top left, the country your TV watches from, VPN included; on the right, « My country ● Everywhere » picks what you see. Sorting by length is gone; every video keeps its length.",
+    "de": "Oben links das Land, aus dem dein Fernseher schaut, VPN inklusive; rechts wählt « Mein Land ● Überall », was du siehst. Die Sortierung nach Länge entfällt, jedes Video zeigt weiter seine Länge.",
+    "es": "Arriba a la izquierda, el país desde el que mira tu tele, VPN incluida; a la derecha, « Mi país ● Todo » elige lo que ves. Desaparece el orden por duración; cada vídeo conserva su duración.",
+    "it": "In alto a sinistra, il paese da cui guarda la tua TV, VPN compresa; a destra, « Il mio paese ● Ovunque » sceglie cosa vedi. L'ordine per durata sparisce, ogni video mantiene la sua durata.",
+    "pt": "Em cima à esquerda, o país a partir do qual a tua TV vê, VPN incluída; à direita, « O meu país ● Tudo » escolhe o que vês. A ordenação por duração desaparece; cada vídeo mantém a sua duração.",
+    "pt-BR": "No alto à esquerda, o país de onde sua TV assiste, VPN incluída; à direita, « Meu país ● Tudo » escolhe o que você vê. A ordenação por duração some; cada vídeo mantém sua duração.",
+    "th": "มุมซ้ายบนคือประเทศที่ทีวีของคุณดูจาก รวม VPN ด้วย ทางขวา « ประเทศของฉัน ● ทุกที่ » เลือกสิ่งที่คุณเห็น การเรียงตามความยาวถูกนำออก แต่ละวิดีโอยังแสดงความยาวเหมือนเดิม",
+    "vi": "Góc trên bên trái là quốc gia TV của bạn đang xem từ đó, kể cả VPN; bên phải, « Nước tôi ● Mọi nơi » chọn những gì bạn thấy. Bỏ sắp xếp theo độ dài; mỗi video vẫn hiện độ dài của nó."
    }
   },
   {

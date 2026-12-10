@@ -94,7 +94,7 @@
     <string name="what_short">Os golos e as grandes oportunidades</string>
     <string name="what_extended">O jogo contado</string>
     <string name="what_condensed">O jogo todo, sem as paragens</string>
-    <string name="sources_h">Em 4 semanas. Ordenados por jogos cobertos, depois pela tua duração (%1$s), depois pela rapidez de publicação. OK abre o canal.</string>
+    <string name="sources_h">Em 4 semanas. Ordenados por jogos cobertos, depois pela rapidez de publicação. OK abre o canal.</string>
     <string name="no_channel_in">Ainda não há canal em %1$s.</string>
     <string name="available_langs">Disponível em: %1$s.</string>
     <string name="mostly">sobretudo %1$s</string>
@@ -232,7 +232,7 @@
     <string name="sport_all">Escolher todas</string>
     <string name="sport_none">Retirar todas</string>
     <string name="reset_title">Recomeçar do zero</string>
-    <string name="reset_h">Apaga todas as escolhas (ligas, clubes, duração, idioma, leitor) e volta às perguntas do primeiro arranque.</string>
+    <string name="reset_h">Apaga todas as escolhas (ligas, clubes, idioma, leitor) e volta às perguntas do primeiro arranque.</string>
     <string name="reset_btn">Repor a aplicação</string>
     <string name="only_here">Local ou internacional</string>
     <string name="only_here_off">Internacional</string>
@@ -241,12 +241,12 @@
         <item quantity="one">%1$d jogo escondido: só noutros países</item>
         <item quantity="other">%1$d jogos escondidos: só noutros países</item>
     </plurals>
-    <string name="hidden_here_action">Ver em internacional</string>
+    <string name="hidden_here_action">Ver tudo</string>
     <string name="mode_t">Local ou internacional?</string>
     <string name="mode_local_h">Os resumos que o YouTube mostra no teu país.</string>
     <string name="mode_intl_h">Resumos de todos os países; precisas de uma VPN para os que estão bloqueados aí.</string>
     <string name="ready_t">Tudo pronto</string>
-    <string name="ready_h">Ligas, duração e língua escolhidas pelo teu país. Podes mudar tudo nas Definições.</string>
+    <string name="ready_h">Ligas e língua escolhidas pelo teu país. Podes mudar tudo nas Definições.</string>
     <string name="go_watch">Ver os resumos</string>
     <string name="go_customize">Personalizar primeiro</string>
     <string name="reset_confirm_t">Apagar tudo?</string>
@@ -277,4 +277,17 @@
     <string name="test_on">Versões de teste ativadas: o Ralenti vai propor as versões em teste.</string>
     <string name="test_off">Versões de teste desativadas.</string>
     <string name="test_badge">teste</string>
+    <!-- 0.16: the country and what you see -->
+    <string name="switch_mine">O meu país</string>
+    <string name="switch_all">Tudo</string>
+    <string name="switch_mine_h">Só o que passa aqui.</string>
+    <string name="switch_all_h">Tudo, com um cadeado no que está bloqueado aqui.</string>
+    <string name="country_from">A tua TV vê a partir de</string>
+    <string name="country_via">via %1$s</string>
+    <string name="country_what">O que vês</string>
+    <string name="country_more">Para ver mais, muda de país</string>
+    <string name="country_pick_vpn">Escolher uma VPN</string>
+    <string name="not_in_place">Indisponível %1$s</string>
+    <string name="not_in_code">Indisponível · %1$s</string>
+    <string name="not_here">Indisponível aqui</string>
 </resources>

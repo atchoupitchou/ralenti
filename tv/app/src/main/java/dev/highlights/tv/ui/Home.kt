@@ -142,9 +142,8 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
     val followed = prefs.leagues.mapNotNull { leagues[it] }
     val ctx = LocalContext.current
 
-    // The two filters: league (rail) and length (tabs). null = all.
+    // The league filter (rail). null = all.
     var leagueKey by rememberSaveable { mutableStateOf<String?>(null) }
-    var fmt by rememberSaveable { mutableStateOf<String?>(null) }
     if (leagueKey != null && leagueKey !in prefs.leagues) leagueKey = null
     BackHandler(enabled = leagueKey != null) { leagueKey = null }
 
@@ -152,30 +151,19 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
         feed.matches.filter { if (leagueKey == null) it.league in prefs.leagues else it.league == leagueKey }
             .filter { it.passes(prefs.clubs) }
     }
-    val counts = remember(inScope) {
-        Ranking.FORMATS.associateWith { f -> inScope.count { m -> m.videos.any { it.fmt == f } } }
-    }
     // With "only here" on: the games it hides, for a word on the rows it empties.
-    val hiddenGames = remember(state.allFeed, prefs, state.country, leagueKey, fmt) {
+    val hiddenGames = remember(state.allFeed, prefs, state.country, leagueKey) {
         val country = state.country
         if (!prefs.onlyHere || country == null) emptyList()
         else state.allFeed?.matches.orEmpty()
             .filter { if (leagueKey == null) it.league in prefs.leagues else it.league == leagueKey }
             .filter { it.passes(prefs.clubs) }
-            .filter { m ->
-                val vs = if (fmt == null) m.videos else m.videos.filter { it.fmt == fmt }
-                vs.isNotEmpty() && vs.all { it.availableIn(country) == false }
-            }
+            .filter { m -> m.videos.isNotEmpty() && m.videos.all { it.availableIn(country) == false } }
     }
-    val shelves = remember(feed, prefs, state.country, leagueKey, fmt) {
+    val shelves = remember(feed, prefs, state.country, leagueKey) {
         val stats = Ranking.statsIndex(feed)
-        val wanted = fmt ?: prefs.format
-        // With a length tab on, only games that have that length, and that version is the one shown.
-        fun pick(m: Match): Pair<Match, Video>? {
-            val vs = if (fmt == null) m.videos else m.videos.filter { it.fmt == fmt }
-            if (vs.isEmpty()) return null
-            return m to Ranking.rankedVideos(m.copy(videos = vs), prefs.copy(format = wanted), state.country, stats).first()
-        }
+        fun pick(m: Match): Pair<Match, Video>? =
+            if (m.videos.isEmpty()) null else m to Ranking.rankedVideos(m, prefs, state.country, stats).first()
         val picked = inScope.mapNotNull(::pick)  // newest first
         if (leagueKey == null) buildList {
             if (followed.size > 1 && picked.isNotEmpty()) add(Shelf("latest", ctx.getString(R.string.latest), null, picked.take(15),
@@ -203,7 +191,7 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
     val all = shelves.flatMap { s -> s.items.map { s.key to it.first.id } }
     val target = focusMatchId?.let { id -> all.firstOrNull { it.second == id } } ?: all.firstOrNull()
     val focus = remember { FocusRequester() }
-    // Focus moves to the games on arrival and after picking a league, not when a length tab changes.
+    // Focus moves to the games on arrival and after picking a league.
     var focusTick by remember { mutableIntStateOf(0) }
     val column = rememberLazyListState()
     LaunchedEffect(focusTick) {
@@ -244,9 +232,8 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
             Box(Modifier.fillMaxWidth().height(HERO_HEIGHT)) {
                 Column {
                     val clubLeague = leagueKey?.let { leagues[it] }?.takeIf { it.teams.isNotEmpty() }
-                    TopBar(state, actions, fmt, counts,
-                        clubs = clubLeague?.let { lg -> ctx.clubsSummary(lg, prefs.clubs) to { actions.openClubs(lg.key) } }
-                    ) { fmt = it }
+                    TopBar(state, actions,
+                        clubs = clubLeague?.let { lg -> ctx.clubsSummary(lg, prefs.clubs) to { actions.openClubs(lg.key) } })
                     hero?.let { (m, v) -> HeroInfo(m, v, leagues[m.league], state, inLeague = leagueKey != null) }
                 }
             }
@@ -255,8 +242,7 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
                 val where = leagueKey?.let { leagues[it]?.name } ?: ctx.getString(R.string.your_leagues)
                 if (noClub) Text(ctx.getString(R.string.clubs_empty, where), color = Muted, fontSize = 16.sp,
                     modifier = Modifier.padding(horizontal = EDGE, vertical = 12.dp))
-                else Text(fmt?.let { ctx.getString(R.string.no_highlights_fmt, ctx.fmtLabel(it), where) }
-                    ?: ctx.getString(R.string.no_highlights, where), color = Muted, fontSize = 16.sp,
+                else Text(ctx.getString(R.string.no_highlights, where), color = Muted, fontSize = 16.sp,
                     modifier = Modifier.padding(horizontal = EDGE, vertical = 12.dp))
                 if (hiddenGames.isNotEmpty()) HiddenNote(hiddenGames.size, actions)
             }
@@ -267,7 +253,7 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 items(shelves.filter { it.items.isNotEmpty() || leagueKey == null }, key = { it.key }) { shelf ->
-                    ShelfRow(shelf, leagues, state, actions, fmt,
+                    ShelfRow(shelf, leagues, state, actions,
                         targetId = target?.takeIf { it.first == shelf.key }?.second, focus = focus,
                         rowScroll = rowScroll, onFocused = { heroId = it })
                 }
@@ -397,56 +383,46 @@ private fun RailItem(expanded: Boolean, selected: Boolean, label: String, onClic
     }
 }
 
-// ---------- Top bar: length tabs, then VPN, best channels and settings at the right ----------
+// ---------- Top bar: the country at the left; what you see, best channels and settings at the right ----------
 
 @Composable
-private fun TopBar(state: UiState, actions: Actions, fmt: String?, counts: Map<String, Int>,
-                   clubs: Pair<String, () -> Unit>? = null, onFormat: (String?) -> Unit) {
+private fun TopBar(state: UiState, actions: Actions, clubs: Pair<String, () -> Unit>? = null) {
     Row(Modifier.fillMaxWidth().padding(start = EDGE, end = 36.dp, top = 12.dp, bottom = 2.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         // Nothing above this row: Up stays put instead of jumping into the rail.
         val top = Modifier.focusProperties { up = FocusRequester.Cancel }
-        // The tabs take what the buttons leave, and scroll if a language or an extra button needs
-        // more: the buttons on the right always stay on screen.
-        Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()).padding(vertical = 6.dp),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            // Lengths with nothing to show are left out, and no counts: fewer words in the bar.
-            Chip(fmt == null, { onFormat(null) }, stringResource(R.string.tab_all), top, check = false, small = true)
-            for (f in Ranking.FORMATS) {
-                if ((counts[f] ?: 0) == 0 && fmt != f) continue
-                val label = stringResource(when (f) {
-                    "short" -> R.string.tab_short; "extended" -> R.string.tab_extended; else -> R.string.tab_condensed
-                })
-                Chip(fmt == f, { onFormat(f) }, label, top, check = false, small = true)
-            }
-        }
-        // Outside the scrolling tabs, so it is never cut: the tabs give way instead.
+        // Where YouTube sees the TV (VPN included), always: OK opens the country screen.
+        CountryButton(state, actions.openCountry, top.padding(vertical = 6.dp))
         val status = when {
             state.refreshing -> stringResource(R.string.updating)
             state.error != null -> stringResource(R.string.offline)
             else -> null
         }
         status?.let { Text(it, color = Muted, fontSize = 13.sp, maxLines = 1, softWrap = false) }
+        Spacer(Modifier.weight(1f))
         // In a league: which clubs to show.
         clubs?.let { (label, open) -> TopButton(Icons.Default.Person, label, open, top, compact = true) }
         // A new version: one press to install it, no Downloader. Red, icon only: the row has no room left.
         if (state.update != null) TopButton(Icons.Default.Refresh, stringResource(R.string.update_short), actions.openUpdate,
             top, compact = true, highlight = true)
-        // Local (only what plays in the country YouTube sees us in) or international (every
-        // broadcaster): one press switches. Local is the light mode, for those without a VPN.
-        val local = state.prefs.onlyHere
-        // International: where YouTube places us, and whether a VPN is on: the way to the VPN screen.
-        // Left of the switch, so the switch stays put under the focus when it appears.
-        if (!local) {
-            val vpnState = stringResource(if (state.vpnOn) R.string.vpn_state_on else R.string.vpn_state_off)
-            TopButton(Icons.Default.Place, state.country?.let { "${flag(it)} $it · $vpnState" } ?: vpnState, actions.openVpnGuide, top,
-                compact = true, highlight = state.vpnOn)
-        }
-        ModeSwitch(local, state.country, { actions.setLocal(!local) }, top)
-        // Icons only, so the length tabs keep their room; the name shows while the button has focus.
+        // My country (only what plays where YouTube sees us) or everywhere (locks included): one press switches.
+        ScopeSwitch(!state.prefs.onlyHere, { actions.setLocal(!state.prefs.onlyHere) }, top)
+        // Icons only; the name shows while the button has focus.
         TopButton(Icons.Default.Star, stringResource(R.string.best_channels), actions.openSources, top, compact = true)
         TopButton(Icons.Default.Settings, stringResource(R.string.settings), actions.openSettings,
             top.focusProperties { right = FocusRequester.Cancel }, compact = true)
+    }
+}
+
+/** "📍 🇫🇷 France": where the TV appears to YouTube. */
+@Composable
+private fun CountryButton(state: UiState, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val ctx = LocalContext.current
+    val label = state.country?.let { "${flag(it)} ${ctx.countryName(it)}" } ?: "?"
+    Button(onClick = onClick, modifier = modifier, colors = buttonColors(translucent = true),
+        scale = ButtonDefaults.scale(focusedScale = 1.06f),
+        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)) {
+        Text("📍 $label", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, softWrap = false)
     }
 }
 
@@ -488,42 +464,41 @@ private fun BoxScope.FocusCaption(label: String) {
 }
 
 /**
- * Local and International side by side, the active one filled, the other outlined: one press
- * switches. Focused, the caption says what the press will do.
+ * "Mon pays ● Partout": a switch. Off, the knob sits left in orange and « Mon pays » is lit (only
+ * what plays here); on, it sits right in green and « Partout » is lit (everything, locks included).
+ * Both words always show, so it says where you are and what the press will do.
  */
 @Composable
-private fun ModeSwitch(local: Boolean, country: String?, onToggle: () -> Unit, modifier: Modifier = Modifier) {
-    var focused by remember { mutableStateOf(false) }
-    Box {
-        Surface(
-            onClick = onToggle,
-            modifier = modifier.onFocusChanged { focused = it.isFocused },
-            shape = ClickableSurfaceDefaults.shape(CircleShape),
-            colors = ClickableSurfaceDefaults.colors(containerColor = Color.Black.copy(alpha = 0.5f),
-                focusedContainerColor = Color.White),
-            scale = ClickableSurfaceDefaults.scale(focusedScale = 1.06f),
-        ) {
-            Row(Modifier.padding(4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                ModeSegment((country?.let { flag(it) + " " } ?: "") + stringResource(R.string.only_here_on), local, focused)
-                ModeSegment("🌍 " + stringResource(R.string.only_here_off), !local, focused)
+fun ScopeSwitch(all: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier) {
+    val on = if (all) Accent else MINE
+    Surface(
+        onClick = onToggle,
+        modifier = modifier,
+        shape = ClickableSurfaceDefaults.shape(CircleShape),
+        colors = ClickableSurfaceDefaults.colors(containerColor = Color.Black.copy(alpha = 0.5f),
+            focusedContainerColor = Color.Black.copy(alpha = 0.75f)),
+        border = ClickableSurfaceDefaults.border(focusedBorder = Border(BorderStroke(2.dp, Color.White), shape = CircleShape)),
+        scale = ClickableSurfaceDefaults.scale(focusedScale = 1.06f),
+    ) {
+        Row(Modifier.padding(horizontal = 14.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(stringResource(R.string.switch_mine), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
+                color = if (all) Color.White.copy(alpha = 0.5f) else MINE)
+            Box(Modifier.size(width = 38.dp, height = 22.dp).background(on.copy(alpha = 0.3f), CircleShape).padding(3.dp),
+                contentAlignment = if (all) Alignment.CenterEnd else Alignment.CenterStart) {
+                Box(Modifier.size(16.dp).background(on, CircleShape))
             }
+            Text(stringResource(R.string.switch_all), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
+                color = if (all) Accent else Color.White.copy(alpha = 0.5f))
         }
-        if (focused) FocusCaption(stringResource(if (local) R.string.switch_to_intl else R.string.switch_to_local))
     }
 }
 
-@Composable
-private fun ModeSegment(label: String, active: Boolean, focused: Boolean) {
-    val pill = RoundedCornerShape(50)
-    Text(label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
-        color = when { active -> OnAccent; focused -> Bg; else -> Color.White },
-        modifier = (if (active) Modifier.background(Accent, pill)
-            else Modifier.border(1.5.dp, if (focused) Bg.copy(alpha = 0.5f) else Color.White.copy(alpha = 0.45f), pill))
-            .padding(horizontal = 12.dp, vertical = 5.dp))
-}
+/** The orange of « Mon pays ». */
+val MINE = Color(0xFFFF9F43)
 
 @Composable
-private fun ShelfRow(shelf: Shelf, leagues: Map<String, League>, state: UiState, actions: Actions, fmt: String?,
+private fun ShelfRow(shelf: Shelf, leagues: Map<String, League>, state: UiState, actions: Actions,
                      targetId: String?, focus: FocusRequester, rowScroll: BringIntoViewSpec,
                      onFocused: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -543,7 +518,7 @@ private fun ShelfRow(shelf: Shelf, leagues: Map<String, League>, state: UiState,
             HiddenNote(shelf.hidden, actions)
         } else if (shelf.items.isEmpty()) {
             val ctx = LocalContext.current
-            Text(fmt?.let { ctx.getString(R.string.no_games_fmt, ctx.fmtLabel(it)) } ?: ctx.getString(R.string.no_games), color = Muted, modifier = Modifier.padding(horizontal = EDGE))
+            Text(ctx.getString(R.string.no_games), color = Muted, modifier = Modifier.padding(horizontal = EDGE))
         } else {
             val rowState = rememberLazyListState()
             LaunchedEffect(targetId) {
@@ -561,7 +536,7 @@ private fun ShelfRow(shelf: Shelf, leagues: Map<String, League>, state: UiState,
                     MatchCard(
                         m, v, leagues[m.league], state,
                         showLeague = shelf.showLeague,
-                        onClick = { actions.openMatch(m, fmt) },
+                        onClick = { actions.openMatch(m, null) },
                         onFocus = { onFocused(m.id) },
                         modifier = if (m.id == targetId) Modifier.focusRequester(focus) else Modifier,
                     )
@@ -640,7 +615,7 @@ private fun HeroInfo(m: Match, v: Video, league: League?, state: UiState, inLeag
             Text(LocalContext.current.fmtLabel(v.fmt) + formatDuration(v.dur).let { if (it.isEmpty()) "" else " $it" },
                 color = facts, fontSize = 15.sp, maxLines = 1)
             // Only the exception is shown: "available" is the normal case and needs no badge.
-            if (available == false) Pill(stringResource(R.string.not_in, state.country ?: ""),
+            if (available == false) Pill(LocalContext.current.notIn(state.country),
                 bg = Warn.copy(alpha = 0.25f), fg = Warn, icon = Icons.Default.Lock, size = 13)
             else if (opensInYouTube(v, state)) Pill(stringResource(R.string.opens_youtube), bg = Color(0x33FFFFFF), size = 13)
             if (m.videos.size > 1) Text(stringResource(R.string.versions_n, m.videos.size), color = Muted, fontSize = 14.sp)

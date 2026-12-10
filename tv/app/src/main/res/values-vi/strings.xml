@@ -92,7 +92,7 @@
     <string name="what_short">Bàn thắng và cơ hội lớn</string>
     <string name="what_extended">Diễn biến trận đấu</string>
     <string name="what_condensed">Cả trận, cắt bỏ thời gian chết</string>
-    <string name="sources_h">Trong 4 tuần. Xếp theo số trận có, rồi theo độ dài bạn chọn (%1$s), rồi theo tốc độ đăng. OK để mở kênh.</string>
+    <string name="sources_h">Trong 4 tuần. Xếp theo số trận có, rồi theo tốc độ đăng. OK để mở kênh.</string>
     <string name="no_channel_in">Chưa có kênh nào bằng %1$s.</string>
     <string name="available_langs">Có bằng: %1$s.</string>
     <string name="mostly">chủ yếu %1$s</string>
@@ -224,7 +224,7 @@
     <string name="sport_all">Chọn tất cả</string>
     <string name="sport_none">Bỏ chọn tất cả</string>
     <string name="reset_title">Bắt đầu lại</string>
-    <string name="reset_h">Xóa mọi lựa chọn (giải đấu, câu lạc bộ, thời lượng, ngôn ngữ, trình phát) và quay lại các câu hỏi lần đầu mở ứng dụng.</string>
+    <string name="reset_h">Xóa mọi lựa chọn (giải đấu, câu lạc bộ, ngôn ngữ, trình phát) và quay lại các câu hỏi lần đầu mở ứng dụng.</string>
     <string name="reset_btn">Đặt lại ứng dụng</string>
     <string name="only_here">Trong nước hay quốc tế</string>
     <string name="only_here_off">Quốc tế</string>
@@ -233,12 +233,12 @@
         <item quantity="one">Đã ẩn %1$d trận: chỉ xem được ở nước khác</item>
         <item quantity="other">Đã ẩn %1$d trận: chỉ xem được ở nước khác</item>
     </plurals>
-    <string name="hidden_here_action">Xem bản quốc tế</string>
+    <string name="hidden_here_action">Xem tất cả</string>
     <string name="mode_t">Trong nước hay quốc tế?</string>
     <string name="mode_local_h">Các video highlight mà YouTube hiển thị ở nước bạn.</string>
     <string name="mode_intl_h">Video highlight của mọi quốc gia; bạn cần VPN cho những video bị chặn ở chỗ bạn.</string>
     <string name="ready_t">Đã sẵn sàng</string>
-    <string name="ready_h">Giải đấu, độ dài và ngôn ngữ được chọn theo quốc gia của bạn. Bạn có thể đổi tất cả trong Cài đặt.</string>
+    <string name="ready_h">Giải đấu và ngôn ngữ được chọn theo quốc gia của bạn. Bạn có thể đổi tất cả trong Cài đặt.</string>
     <string name="go_watch">Xem highlight</string>
     <string name="go_customize">Tùy chỉnh trước</string>
     <string name="reset_confirm_t">Xóa tất cả?</string>
@@ -269,4 +269,17 @@
     <string name="test_on">Đã bật bản thử nghiệm: Ralenti sẽ đề xuất các bản đang thử.</string>
     <string name="test_off">Đã tắt bản thử nghiệm.</string>
     <string name="test_badge">thử nghiệm</string>
+    <!-- 0.16: the country and what you see -->
+    <string name="switch_mine">Nước tôi</string>
+    <string name="switch_all">Mọi nơi</string>
+    <string name="switch_mine_h">Chỉ những gì xem được ở đây.</string>
+    <string name="switch_all_h">Tất cả, có ổ khóa trên những gì bị chặn ở đây.</string>
+    <string name="country_from">TV của bạn xem từ</string>
+    <string name="country_via">qua %1$s</string>
+    <string name="country_what">Những gì bạn thấy</string>
+    <string name="country_more">Để xem thêm, hãy đổi quốc gia</string>
+    <string name="country_pick_vpn">Chọn VPN</string>
+    <string name="not_in_place">Không xem được %1$s</string>
+    <string name="not_in_code">Không xem được · %1$s</string>
+    <string name="not_here">Không xem được ở đây</string>
 </resources>

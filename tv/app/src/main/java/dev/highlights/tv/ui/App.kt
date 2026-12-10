@@ -32,7 +32,8 @@ sealed interface Screen {
     data object Sources : Screen
     data object Settings : Screen
     data object LeagueSettings : Screen   // Settings, focus on the leagues' checked preset
-    data object Vpn : Screen
+    data object Vpn : Screen         // the VPN offers
+    data object Country : Screen     // where the TV watches from, and what you see
     data object Update : Screen
     data class Clubs(val league: String) : Screen
     data class Player(val matchId: String, val videoId: String, val chained: Boolean = false) : Screen
@@ -49,7 +50,8 @@ class Actions(
     val openUrl: (String) -> Unit,
     val openUpdate: () -> Unit = {},
     val openClubs: (String) -> Unit = {},
-    val setLocal: (Boolean) -> Unit = {},  // local: only what plays here; international: every broadcaster
+    val setLocal: (Boolean) -> Unit = {},  // my country: only what plays here; everywhere: locks included
+    val openCountry: () -> Unit = {},
 )
 
 @Composable
@@ -109,7 +111,7 @@ fun App(vm: AppViewModel) {
         },
         openVpn = {
             val pkg = state.prefs.vpnPackage ?: Launcher.vpnApps(ctx).singleOrNull()?.pkg
-            if (pkg == null || !Launcher.openApp(ctx, pkg)) push(Screen.Vpn)
+            if (pkg == null || !Launcher.openApp(ctx, pkg)) push(Screen.Country)
         },
         openVpnGuide = { if (stack.last() != Screen.Vpn) push(Screen.Vpn) },
         openSources = { push(Screen.Sources) },
@@ -119,6 +121,7 @@ fun App(vm: AppViewModel) {
         openUpdate = { if (stack.last() != Screen.Update) push(Screen.Update) },
         openClubs = { lg -> if (stack.last() !is Screen.Clubs) push(Screen.Clubs(lg)) },
         setLocal = { on -> vm.updatePrefs { it.copy(onlyHere = on) } },
+        openCountry = { if (stack.last() != Screen.Country) push(Screen.Country) },
     )
 
     HighlightsTheme {
@@ -141,11 +144,9 @@ fun App(vm: AppViewModel) {
                 }
                 Screen.Sources -> SourcesScreen(state, actions)
                 is Screen.Clubs -> ClubsScreen(state, s.league, vm::updatePrefs)
-                // VPN already up: help to switch country; otherwise (or on request) the offers.
-                Screen.Vpn -> {
-                    var offers by rememberSaveable { mutableStateOf(false) }
-                    if (state.vpnOn && !offers) VpnSwitchScreen(state, onOffers = { offers = true }) else VpnScreen(state)
-                }
+                Screen.Vpn -> VpnScreen(state)
+                Screen.Country -> CountryScreen(state, onScope = { all -> vm.updatePrefs { it.copy(onlyHere = !all) } },
+                    onOffers = { push(Screen.Vpn) })
                 Screen.Settings, Screen.LeagueSettings -> SettingsScreen(state, vm::updatePrefs, onDone = { stack = stack.dropLast(1) },
                     onCheckUpdate = { vm.checkUpdate(manual = true) }, onOpenUpdate = actions.openUpdate,
                     intoLeagues = s == Screen.LeagueSettings)
