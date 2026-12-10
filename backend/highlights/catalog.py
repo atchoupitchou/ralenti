@@ -253,7 +253,7 @@ SOURCES = [
 SOURCES_BY_KEY = {s.key: s for s in SOURCES}
 LANGUAGES = {"en": "English", "fr": "Français", "es": "Español", "de": "Deutsch", "it": "Italiano",
              "pt": "Português", "nl": "Nederlands", "tr": "Türkçe", "ar": "العربية",
-             "th": "ไทย", "vi": "Tiếng Việt", "el": "Ελληνικά"}
+             "th": "ไทย", "vi": "Tiếng Việt", "el": "Ελληνικά", "ja": "日本語"}
 
 
 # Short names for the TV screen, where the flag and language are shown separately.
