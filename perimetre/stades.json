@@ -1,5 +1,5 @@
 {
- "regle": "Le stade d'un match est celui du club qui reçoit, d'après football-data.org (/v4/competitions/{code}/teams, champ venue). Cette table le remplace quand il est faux ou périmé ; \"stade\": null veut dire « ne rien afficher ». La table « matchs » sert aux matchs joués ailleurs (terrain neutre, délocalisation), un par un. Pour la Ligue des champions, l'API de l'UEFA passe avant tout.",
+ "regle": "Le stade d'un match est celui du club qui reçoit, d'après football-data.org (/v4/competitions/{code}/teams, champ venue). Cette table donne, pour les 152 clubs, le stade et la ville ; elle passe avant football-data (noms corrigés pour 48 clubs) ; \"stade\": null veut dire « ne rien afficher ». La table « matchs » sert aux matchs joués ailleurs (terrain neutre, délocalisation), un par un. Pour la Ligue des champions, l'API de l'UEFA passe avant tout.",
  "clubs": [
   {
    "fd_id": 102,
@@ -432,7 +432,944 @@
    "ville": "Porto Alegre",
    "source": "Wikipedia, saison 2026-27 (tableau des stades)",
    "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 98,
+   "club": "Milan",
+   "ligue_fd": "SA",
+   "stade": "San Siro",
+   "ville": "Milan",
+   "source": "football-data.org (nom du stade), nom courant ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 99,
+   "club": "Fiorentina",
+   "ligue_fd": "SA",
+   "stade": "Stadio Artemio Franchi",
+   "ville": "Florence",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 100,
+   "club": "Roma",
+   "ligue_fd": "SA",
+   "stade": "Stadio Olimpico",
+   "ville": "Rome",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 103,
+   "club": "Bologna",
+   "ligue_fd": "SA",
+   "stade": "Stadio Renato Dall'Ara",
+   "ville": "Bologne",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 107,
+   "club": "Genoa",
+   "ligue_fd": "SA",
+   "stade": "Stadio Comunale Luigi Ferraris",
+   "ville": "Gênes",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 108,
+   "club": "Inter",
+   "ligue_fd": "SA",
+   "stade": "San Siro",
+   "ville": "Milan",
+   "source": "football-data.org (nom du stade), nom courant ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 109,
+   "club": "Juventus",
+   "ligue_fd": "SA",
+   "stade": "Allianz Stadium",
+   "ville": "Turin",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 110,
+   "club": "Lazio",
+   "ligue_fd": "SA",
+   "stade": "Stadio Olimpico",
+   "ville": "Rome",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 112,
+   "club": "Parma",
+   "ligue_fd": "SA",
+   "stade": "Stadio Ennio Tardini",
+   "ville": "Parme",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 454,
+   "club": "Venezia FC",
+   "ligue_fd": "SA",
+   "stade": "Stadio Pierluigi Penzo",
+   "ville": "Venise",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 470,
+   "club": "Frosinone",
+   "ligue_fd": "SA",
+   "stade": "Stadio Benito Stirpe",
+   "ville": "Frosinone",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 5890,
+   "club": "Lecce",
+   "ligue_fd": "SA",
+   "stade": "Stadio Comunale Via Del Mare",
+   "ville": "Lecce",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 5911,
+   "club": "Monza",
+   "ligue_fd": "SA",
+   "stade": "Stadio Comunale Brianteo",
+   "ville": "Monza",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 7397,
+   "club": "Como 1907",
+   "ligue_fd": "SA",
+   "stade": "Stadio Giuseppe Sinigaglia",
+   "ville": "Côme",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 512,
+   "club": "Brest",
+   "ligue_fd": "FL1",
+   "stade": "Stade Francis-Le Blé",
+   "ville": "Brest",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 519,
+   "club": "Auxerre",
+   "ligue_fd": "FL1",
+   "stade": "Stade de l'Abbé Deschamps",
+   "ville": "Auxerre",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 524,
+   "club": "PSG",
+   "ligue_fd": "FL1",
+   "stade": "Parc des Princes",
+   "ville": "Paris",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 525,
+   "club": "Lorient",
+   "ligue_fd": "FL1",
+   "stade": "Stade Yves Allainmat - Le Moustoir",
+   "ville": "Lorient",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 529,
+   "club": "Stade Rennais",
+   "ligue_fd": "FL1",
+   "stade": "Roazhon Park",
+   "ville": "Rennes",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 531,
+   "club": "Troyes",
+   "ligue_fd": "FL1",
+   "stade": "Stade de l'Aube",
+   "ville": "Troyes",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 532,
+   "club": "Angers SCO",
+   "ligue_fd": "FL1",
+   "stade": "Stade Raymond Kopa",
+   "ville": "Angers",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 533,
+   "club": "Le Havre",
+   "ligue_fd": "FL1",
+   "stade": "Stade Océane",
+   "ville": "Le Havre",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 546,
+   "club": "RC Lens",
+   "ligue_fd": "FL1",
+   "stade": "Stade Bollaert-Delelis",
+   "ville": "Lens",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 576,
+   "club": "Strasbourg",
+   "ligue_fd": "FL1",
+   "stade": "Stade de la Meinau",
+   "ville": "Strasbourg",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 57,
+   "club": "Arsenal",
+   "ligue_fd": "PL",
+   "stade": "Emirates Stadium",
+   "ville": "Londres",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 58,
+   "club": "Aston Villa",
+   "ligue_fd": "PL",
+   "stade": "Villa Park",
+   "ville": "Birmingham",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 61,
+   "club": "Chelsea",
+   "ligue_fd": "PL",
+   "stade": "Stamford Bridge",
+   "ville": "Londres",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 63,
+   "club": "Fulham",
+   "ligue_fd": "PL",
+   "stade": "Craven Cottage",
+   "ville": "Londres",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 64,
+   "club": "Liverpool",
+   "ligue_fd": "PL",
+   "stade": "Anfield",
+   "ville": "Liverpool",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 65,
+   "club": "Man City",
+   "ligue_fd": "PL",
+   "stade": "Etihad Stadium",
+   "ville": "Manchester",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 66,
+   "club": "Man United",
+   "ligue_fd": "PL",
+   "stade": "Old Trafford",
+   "ville": "Manchester",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 67,
+   "club": "Newcastle",
+   "ligue_fd": "PL",
+   "stade": "St James' Park",
+   "ville": "Newcastle",
+   "source": "football-data.org (nom du stade), nom courant ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 71,
+   "club": "Sunderland",
+   "ligue_fd": "PL",
+   "stade": "Stadium of Light",
+   "ville": "Sunderland",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 73,
+   "club": "Tottenham",
+   "ligue_fd": "PL",
+   "stade": "Tottenham Hotspur Stadium",
+   "ville": "Londres",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 341,
+   "club": "Leeds United",
+   "ligue_fd": "PL",
+   "stade": "Elland Road",
+   "ville": "Leeds",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 349,
+   "club": "Ipswich Town",
+   "ligue_fd": "PL",
+   "stade": "Portman Road",
+   "ville": "Ipswich",
+   "source": "football-data.org (nom du stade), nom courant ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 351,
+   "club": "Nottingham",
+   "ligue_fd": "PL",
+   "stade": "City Ground",
+   "ville": "Nottingham",
+   "source": "football-data.org (nom du stade), nom courant ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 354,
+   "club": "Crystal Palace",
+   "ligue_fd": "PL",
+   "stade": "Selhurst Park",
+   "ville": "Londres",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 1044,
+   "club": "Bournemouth",
+   "ligue_fd": "PL",
+   "stade": "Vitality Stadium",
+   "ville": "Bournemouth",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 1076,
+   "club": "Coventry City",
+   "ligue_fd": "PL",
+   "stade": "Coventry Building Society Arena",
+   "ville": "Coventry",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 77,
+   "club": "Athletic",
+   "ligue_fd": "PD",
+   "stade": "San Mamés",
+   "ville": "Bilbao",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 79,
+   "club": "Osasuna",
+   "ligue_fd": "PD",
+   "stade": "Estadio El Sadar",
+   "ville": "Pampelune",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 82,
+   "club": "Getafe",
+   "ligue_fd": "PD",
+   "stade": "Coliseum Alfonso Pérez",
+   "ville": "Getafe",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 84,
+   "club": "Málaga",
+   "ligue_fd": "PD",
+   "stade": "Estadio La Rosaleda",
+   "ville": "Malaga",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 86,
+   "club": "Real Madrid",
+   "ligue_fd": "PD",
+   "stade": "Estadio Santiago Bernabéu",
+   "ville": "Madrid",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 88,
+   "club": "Levante",
+   "ligue_fd": "PD",
+   "stade": "Estadio Ciudad de Valencia",
+   "ville": "Valence",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 94,
+   "club": "Villarreal",
+   "ligue_fd": "PD",
+   "stade": "Estadio de la Cerámica",
+   "ville": "Villarreal",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 95,
+   "club": "Valencia",
+   "ligue_fd": "PD",
+   "stade": "Estadio de Mestalla",
+   "ville": "Valence",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 263,
+   "club": "Alavés",
+   "ligue_fd": "PD",
+   "stade": "Estadio de Mendizorroza",
+   "ville": "Vitoria-Gasteiz",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 285,
+   "club": "Elche",
+   "ligue_fd": "PD",
+   "stade": "Estadio Manuel Martínez Valero",
+   "ville": "Elche",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 558,
+   "club": "Celta",
+   "ligue_fd": "PD",
+   "stade": "Estadio de Balaídos",
+   "ville": "Vigo",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 559,
+   "club": "Sevilla FC",
+   "ligue_fd": "PD",
+   "stade": "Estadio Ramón Sánchez Pizjuán",
+   "ville": "Séville",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 560,
+   "club": "Deportivo",
+   "ligue_fd": "PD",
+   "stade": "Estadio Abanca-Riazor",
+   "ville": "La Corogne",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 5335,
+   "club": "Santander",
+   "ligue_fd": "PD",
+   "stade": "Campos de Sport de El Sardinero",
+   "ville": "Santander",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 1,
+   "club": "1. FC Köln",
+   "ligue_fd": "BL1",
+   "stade": "RheinEnergieStadion",
+   "ville": "Cologne",
+   "source": "football-data.org (nom du stade), nom courant ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 3,
+   "club": "Leverkusen",
+   "ligue_fd": "BL1",
+   "stade": "BayArena",
+   "ville": "Leverkusen",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 4,
+   "club": "Dortmund",
+   "ligue_fd": "BL1",
+   "stade": "Signal Iduna Park",
+   "ville": "Dortmund",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 5,
+   "club": "Bayern",
+   "ligue_fd": "BL1",
+   "stade": "Allianz Arena",
+   "ville": "Munich",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 6,
+   "club": "Schalke",
+   "ligue_fd": "BL1",
+   "stade": "Veltins-Arena",
+   "ville": "Gelsenkirchen",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 7,
+   "club": "HSV",
+   "ligue_fd": "BL1",
+   "stade": "Volksparkstadion",
+   "ville": "Hambourg",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 12,
+   "club": "Bremen",
+   "ligue_fd": "BL1",
+   "stade": "Weserstadion",
+   "ville": "Brême",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 16,
+   "club": "Augsburg",
+   "ligue_fd": "BL1",
+   "stade": "WWK Arena",
+   "ville": "Augsbourg",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 18,
+   "club": "M'gladbach",
+   "ligue_fd": "BL1",
+   "stade": "Borussia-Park",
+   "ville": "Mönchengladbach",
+   "source": "football-data.org (nom du stade), nom courant ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 19,
+   "club": "Frankfurt",
+   "ligue_fd": "BL1",
+   "stade": "Deutsche Bank Park",
+   "ville": "Francfort",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 28,
+   "club": "Union Berlin",
+   "ligue_fd": "BL1",
+   "stade": "Stadion An der Alten Försterei",
+   "ville": "Berlin",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 719,
+   "club": "Elversberg",
+   "ligue_fd": "BL1",
+   "stade": "Ursapharm-Arena an der Kaiserlinde",
+   "ville": "Spiesen-Elversberg",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 721,
+   "club": "RB Leipzig",
+   "ligue_fd": "BL1",
+   "stade": "Red Bull Arena",
+   "ville": "Leipzig",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 666,
+   "club": "Twente",
+   "ligue_fd": "DED",
+   "stade": "De Grolsch Veste",
+   "ville": "Enschede",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 670,
+   "club": "Excelsior",
+   "ligue_fd": "DED",
+   "stade": "Van Donge & De Roo Stadion",
+   "ville": "Rotterdam",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 672,
+   "club": "Willem II",
+   "ligue_fd": "DED",
+   "stade": "Koning Willem II Stadion",
+   "ville": "Tilburg",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 673,
+   "club": "Heerenveen",
+   "ligue_fd": "DED",
+   "stade": "Abe Lenstra Stadion",
+   "ville": "Heerenveen",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 674,
+   "club": "PSV",
+   "ligue_fd": "DED",
+   "stade": "Philips Stadion",
+   "ville": "Eindhoven",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 676,
+   "club": "Utrecht",
+   "ligue_fd": "DED",
+   "stade": "Stadion Galgenwaard",
+   "ville": "Utrecht",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 678,
+   "club": "Ajax",
+   "ligue_fd": "DED",
+   "stade": "Johan Cruyff Arena",
+   "ville": "Amsterdam",
+   "source": "football-data.org (nom du stade), nom courant ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 682,
+   "club": "AZ",
+   "ligue_fd": "DED",
+   "stade": "AFAS Stadion",
+   "ville": "Alkmaar",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 684,
+   "club": "Zwolle",
+   "ligue_fd": "DED",
+   "stade": "MAC³PARK Stadion",
+   "ville": "Zwolle",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 718,
+   "club": "Go Ahead",
+   "ligue_fd": "DED",
+   "stade": "De Adelaarshorst",
+   "ville": "Deventer",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 1915,
+   "club": "NEC",
+   "ligue_fd": "DED",
+   "stade": "Goffertstadion",
+   "ville": "Nimègue",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 1920,
+   "club": "Sittard",
+   "ligue_fd": "DED",
+   "stade": "Fortuna Sittard Stadion",
+   "ville": "Sittard",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 6806,
+   "club": "Sparta",
+   "ligue_fd": "DED",
+   "stade": "Sparta-Stadion Het Kasteel",
+   "ville": "Rotterdam",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 498,
+   "club": "Sporting CP",
+   "ligue_fd": "PPL",
+   "stade": "Estádio José Alvalade",
+   "ville": "Lisbonne",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 503,
+   "club": "Porto",
+   "ligue_fd": "PPL",
+   "stade": "Estádio do Dragão",
+   "ville": "Porto",
+   "source": "football-data.org (nom du stade), nom courant ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 582,
+   "club": "Estoril Praia",
+   "ligue_fd": "PPL",
+   "stade": "Estádio António Coimbra da Mota",
+   "ville": "Estoril",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 583,
+   "club": "Moreirense",
+   "ligue_fd": "PPL",
+   "stade": "Estádio Comendador Joaquim de Almeida Freitas",
+   "ville": "Moreira de Cónegos",
+   "source": "football-data.org (nom du stade), nom courant ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 712,
+   "club": "Arouca",
+   "ligue_fd": "PPL",
+   "stade": "Estádio Municipal de Arouca",
+   "ville": "Arouca",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 5527,
+   "club": "Acad. Viseu",
+   "ligue_fd": "PPL",
+   "stade": "Estádio Municipal do Fontelo",
+   "ville": "Viseu",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 5529,
+   "club": "CD Nacional",
+   "ligue_fd": "PPL",
+   "stade": "Estádio da Madeira",
+   "ville": "Funchal",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 5531,
+   "club": "Famalicão",
+   "ligue_fd": "PPL",
+   "stade": "Estádio Municipal 22 de Junho",
+   "ville": "Vila Nova de Famalicão",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 5533,
+   "club": "Gil Vicente",
+   "ligue_fd": "PPL",
+   "stade": "Estádio Cidade de Barcelos",
+   "ville": "Barcelos",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 5543,
+   "club": "Vitória SC",
+   "ligue_fd": "PPL",
+   "stade": "Estádio Dom Afonso Henriques",
+   "ville": "Guimarães",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 5613,
+   "club": "Braga",
+   "ligue_fd": "PPL",
+   "stade": "Estádio Municipal de Braga",
+   "ville": "Braga",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 7822,
+   "club": "Alverca",
+   "ligue_fd": "PPL",
+   "stade": "Campo Futebol Clube Alverca",
+   "ville": "Alverca do Ribatejo",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 1767,
+   "club": "Grêmio",
+   "ligue_fd": "BSA",
+   "stade": "Arena do Grêmio",
+   "ville": "Porto Alegre",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 1768,
+   "club": "Paranaense",
+   "ligue_fd": "BSA",
+   "stade": "Estádio Joaquim Américo Guimarães",
+   "ville": "Curitiba",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 1770,
+   "club": "Botafogo",
+   "ligue_fd": "BSA",
+   "stade": "Estádio Nilton Santos",
+   "ville": "Rio de Janeiro",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 1771,
+   "club": "Cruzeiro",
+   "ligue_fd": "BSA",
+   "stade": "Estádio Governador Magalhães Pinto",
+   "ville": "Belo Horizonte",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 1772,
+   "club": "Chapecoense",
+   "ligue_fd": "BSA",
+   "stade": "Arena Condá",
+   "ville": "Chapecó",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 1779,
+   "club": "Corinthians",
+   "ligue_fd": "BSA",
+   "stade": "Neo Química Arena",
+   "ville": "São Paulo",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 1780,
+   "club": "Vasco da Gama",
+   "ligue_fd": "BSA",
+   "stade": "Estádio Club de Regatas Vasco da Gama",
+   "ville": "Rio de Janeiro",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 1782,
+   "club": "Vitória",
+   "ligue_fd": "BSA",
+   "stade": "Estádio Manoel Barradas",
+   "ville": "Salvador",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 4241,
+   "club": "Coritiba",
+   "ligue_fd": "BSA",
+   "stade": "Estádio Major Antônio Couto Pereira",
+   "ville": "Curitiba",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 4287,
+   "club": "Clube do Remo",
+   "ligue_fd": "BSA",
+   "stade": "Estádio Estadual Jornalista Edgar Augusto Proença",
+   "ville": "Belém",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 4364,
+   "club": "Mirassol",
+   "ligue_fd": "BSA",
+   "stade": "Estádio José Maria de Campos Maia",
+   "ville": "Mirassol",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
+  },
+  {
+   "fd_id": 6685,
+   "club": "Santos",
+   "ligue_fd": "BSA",
+   "stade": "Estádio Urbano Caldeira",
+   "ville": "Santos",
+   "source": "football-data.org (nom du stade) ; ville ajoutée par périmètre",
+   "verifie": "2026-12-10"
   }
  ],
- "matchs": []
+ "matchs": [],
+ "matchs_cle": "fd_match_id, stade, ville, source"
 }
