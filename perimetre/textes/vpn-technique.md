@@ -1,12 +1,17 @@
-# Guide VPN : section « Comment ça marche, à la maison » (proposition, 10 décembre 2026)
+# Page `ralenti.app/vpn/technique/` : « Comment marche un VPN, à la maison » (proposition, 10 décembre 2026)
 
 Demande directe de l'utilisateur : « une explication technique des VPN, limitée à un usage
-domestique ». Elle se place dans `/vpn/`, juste après « Quand un VPN aide » et avant « Sur la TV,
-en trois étapes ». Texte français, à traduire dans les 14 langues du site.
+domestique », puis : « l'explication technique peut faire l'objet d'une page à part, plus
+technique ».
+
+- **Une page à part,** liée depuis `/vpn/` par une ligne placée après « Quand un VPN aide » :
+  « Comment ça marche, techniquement : navigateur, appareil ou routeur → ».
+- **L'adresse** est à choisir par web, sur le modèle des autres pages.
+- **Le texte** est en français, à traduire dans les 14 langues.
 
 ---
 
-## Comment ça marche, à la maison
+## Comment marche un VPN, à la maison
 
 Sur Internet, chaque appareil sort avec une **adresse IP**, attribuée par ta box. YouTube en
 déduit ton pays. Un VPN fait passer ta connexion par un serveur dans le pays que tu choisis :
@@ -38,3 +43,43 @@ YouTube voit alors l'adresse de ce serveur, et c'est ce pays qui compte.
 - **Au routeur, tout est concerné :** toute la maison change de pays, y compris les services
   qui affichent du contenu local (météo, télé de rattrapage, banque). Beaucoup de logiciels VPN
   permettent d'exclure certaines applis ou certains sites ; au routeur, c'est plus rare.
+
+## Ce qui peut trahir ton vrai pays
+
+- **Les fuites DNS.** Avant d'ouvrir un site, l'appareil demande son adresse à un annuaire, le
+  DNS, souvent celui de ta box. Si cette question ne passe pas par le VPN, ton fournisseur
+  d'accès la voit. Les bons logiciels VPN imposent leur propre DNS ; l'option s'appelle souvent
+  « protection contre les fuites DNS ».
+- **WebRTC, dans le navigateur.** Cette technique d'appel vidéo peut révéler ta vraie adresse,
+  même avec une extension VPN. Les extensions sérieuses la bloquent ; vérifie que l'option est
+  active.
+- **IPv6.** Si ta box donne une adresse IPv6 et que le VPN ne gère que l'IPv4, une partie du trafic
+  peut sortir sans le VPN. La plupart des logiciels VPN bloquent l'IPv6 ou le font passer par le
+  tunnel.
+- **La localisation de l'appareil.** Un téléphone peut aussi donner sa position par le GPS. Pour
+  les vidéos, YouTube se fie surtout à l'adresse de connexion.
+
+## Les réglages utiles
+
+- **Le protocole.** WireGuard (NordLynx chez NordVPN, Lightway chez ExpressVPN) est le plus
+  rapide, et le meilleur choix pour la vidéo. OpenVPN est plus ancien et plus lent, mais il marche
+  sur presque tous les routeurs.
+- **L'arrêt d'urgence (kill switch).** Il coupe Internet si le VPN tombe, pour que rien ne sorte
+  avec ta vraie adresse.
+- **Le tunnel partagé (split tunneling).** Il choisit les applis qui passent par le VPN : par
+  exemple Ralenti par l'Italie, la banque et la télé de rattrapage par la France.
+- **Le DNS intelligent (Smart DNS),** proposé par certains VPN. Il change seulement les questions
+  DNS, pas l'adresse. C'est plus rapide et ça se règle sur une TV Samsung ou LG, mais ça ne suffit
+  pas pour YouTube, qui regarde l'adresse de connexion.
+
+## Le VPN sur le routeur, en pratique
+
+- **La box de l'opérateur** ne sait souvent pas faire client VPN. On branche alors derrière elle
+  un routeur compatible WireGuard ou OpenVPN (Asus, GL.iNet, routeurs sous OpenWrt), et les
+  appareils se connectent au wifi de ce routeur.
+- **Deux wifi à la maison :** le wifi de la box sort par la France, celui du routeur VPN par le
+  pays choisi. On branche la TV sur l'un ou l'autre selon ce qu'on veut regarder.
+- **Changer de pays** demande d'aller dans l'interface du routeur : c'est moins souple qu'une
+  appli.
+- **Le débit** dépend de la puissance du routeur : avec WireGuard, un routeur récent suffit
+  largement pour de la vidéo en 4K.
