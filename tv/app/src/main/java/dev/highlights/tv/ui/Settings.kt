@@ -285,7 +285,7 @@ private fun LeagueTile(lg: League, index: Int, width: Dp, onClick: () -> Unit, m
             Row(Modifier.fillMaxSize().padding(start = 9.dp, end = if (on) 22.dp else 6.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 Text(placeOf(lg.key).flag, fontSize = 11.sp)
-                Text(lg.name.uppercase(), fontFamily = Condensed, fontWeight = FontWeight.Bold, fontSize = 12.5.sp,
+                Text(lg.name.uppercase(), fontFamily = Scoreboard, fontWeight = FontWeight.Bold, fontSize = 12.5.sp,
                     color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             if (on) Box(Modifier.align(Alignment.CenterEnd).padding(end = 5.dp).size(15.dp).background(Accent, CircleShape),
@@ -357,6 +357,8 @@ private fun LeagueOrder(leagues: List<League>, order: List<String>, onMove: (Str
     // The moved chip is recomposed at its new place: keep the focus on it.
     LaunchedEffect(order) { held?.let { k -> runCatching { requesters[k]?.requestFocus() } } }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Right to left (Arabic): ▶ moves a league towards the end of the list, which is drawn on the left.
+        val ahead = if (androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl) -1 else 1
         FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             shown.forEachIndexed { i, lg ->
                 key(lg.key) {
@@ -369,8 +371,8 @@ private fun LeagueOrder(leagues: List<League>, order: List<String>, onMove: (Str
                             .onPreviewKeyEvent { e ->
                                 if (!isHeld || e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                                 when (e.key) {
-                                    Key.DirectionLeft -> { onMove(lg.key, -1); true }
-                                    Key.DirectionRight -> { onMove(lg.key, 1); true }
+                                    Key.DirectionLeft -> { onMove(lg.key, -ahead); true }
+                                    Key.DirectionRight -> { onMove(lg.key, ahead); true }
                                     Key.DirectionUp, Key.DirectionDown -> true   // stay on the chip while moving
                                     else -> false
                                 }
@@ -392,7 +394,7 @@ private fun LeagueOrder(leagues: List<League>, order: List<String>, onMove: (Str
                             if (isHeld) Text("◀", fontSize = 13.sp)
                             Text("${i + 1}", fontWeight = FontWeight.Bold, fontSize = 15.sp)
                             Box(Modifier.size(10.dp).background(vivid(parseColor(lg.color)), CircleShape))
-                            Text(lg.name.uppercase(), fontFamily = Condensed, fontSize = 18.sp, maxLines = 1)
+                            Text(lg.name.uppercase(), fontFamily = Scoreboard, fontSize = 18.sp, maxLines = 1)
                             if (isHeld) Text("▶", fontSize = 13.sp)
                         }
                     }
@@ -436,7 +438,9 @@ private fun LanguagePicker(choices: List<LangChoice>, selected: String?, first: 
                     ) {
                         Text(langFlag(c.flagOf), fontSize = 18.sp, lineHeight = 26.sp)
                         // « Português (Portugal) » on two lines rather than cut.
-                        Text(c.label, color = Color.White, fontSize = 15.sp, lineHeight = 19.sp,
+                        // « Português\n(Portugal) »: the break made explicit (Arabic's line breaker kept it on one cut line).
+                        Text(if (c.code == null) c.label else c.label.replace(" (", "\n("), color = Color.White, fontSize = 15.sp, lineHeight = 19.sp,
+                            fontFamily = if (c.code == null) Body else NamesFace,
                             fontWeight = FontWeight.SemiBold, maxLines = 2,
                             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                     }
@@ -883,7 +887,8 @@ private fun SmallTile(selected: Boolean, title: String, hint: String, width: Dp 
     // Room for a two-line hint, never cut.
     OptionTile(selected, onClick, modifier = modifier, width = width, height = 84.dp) {
         Text(title, color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-        Text(hint, color = Muted, fontSize = 13.sp, lineHeight = 16.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        // No ellipsis: with Arabic's taller lines Compose cut the hint to one line when the tile is tight.
+        Text(hint, color = Muted, fontSize = 13.sp, lineHeight = 16.sp, maxLines = 2)
     }
 }
 

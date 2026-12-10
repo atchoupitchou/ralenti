@@ -15,12 +15,12 @@ object AppLanguage {
 
     /** The languages the app speaks, in the order both lists show (UX): by the name shown, Latin scripts first. */
     val ORDER = listOf("de", "en", "es", "fr", "it", "nl", "pt", "pt-BR", "vi", "tr", "el", "ar", "th", "ja")
-    private val SPOKEN = ORDER - "ar"
+    private val SPOKEN = ORDER
 
     /** Each language in its own name; Portuguese twice, as the app speaks both. */
     val NAMES = mapOf("de" to "Deutsch", "en" to "English", "es" to "Español", "fr" to "Français",
         "it" to "Italiano", "nl" to "Nederlands", "pt" to "Português (Portugal)", "pt-BR" to "Português (Brasil)",
-        "vi" to "Tiếng Việt", "tr" to "Türkçe", "el" to "Ελληνικά", "th" to "ไทย", "ja" to "日本語")
+        "vi" to "Tiếng Việt", "tr" to "Türkçe", "el" to "Ελληνικά", "ar" to "العربية", "th" to "ไทย", "ja" to "日本語")
     val CHOICES: List<String> get() = SPOKEN
 
     /** Sorts language codes as both lists do; unknown ones after, alphabetically. */
@@ -51,9 +51,12 @@ object AppLanguage {
     fun wrap(base: Context): Context {
         tvLocale = localeOf(base.resources.configuration)
         val tag = chosen(base)
-        val locale = if (tag == null) systemLocale() else Locale.forLanguageTag(if (tag == "pt") "pt-PT" else tag)
+        var locale = if (tag == null) systemLocale() else Locale.forLanguageTag(if (tag == "pt") "pt-PT" else tag)
+        // Arabic with Latin digits (as /tv and /web): team names are in Latin letters, scores and times read left to right.
+        val latnDigits = locale.language == "ar" && locale.getUnicodeLocaleType("nu") != "latn"
+        if (latnDigits) locale = Locale.Builder().setLocale(locale).setUnicodeLocaleKeyword("nu", "latn").build()
         Locale.setDefault(locale)
-        if (tag == null) return base
+        if (tag == null && !latnDigits) return base
         val conf = Configuration(base.resources.configuration)
         conf.setLocale(locale)
         return base.createConfigurationContext(conf)

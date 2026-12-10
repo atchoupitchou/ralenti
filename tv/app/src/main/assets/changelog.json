@@ -2,6 +2,29 @@
  "_comment": "Ralenti's changelog: one entry per public version (x.y), newest first; its fixes (x.y.z) are listed in releases and told in its notes. The first paragraph is what the update screen shows. The feed workflow publishes it as ralenti.app/changelog.json and takes version.json's notes from it.",
  "versions": [
   {
+   "version": "0.19",
+   "releases": [
+    "0.19.0"
+   ],
+   "date": "2026-12-10",
+   "notes": {
+    "fr": "Ralenti parle arabe : sur une TV réglée en arabe, toute l’appli s’affiche en arabe, de droite à gauche. Tu peux aussi le choisir dans Réglages › Langue.\n\nLes noms des équipes restent en lettres latines, comme dans le reste de l’appli.",
+    "en": "Ralenti speaks Arabic: on a TV set to Arabic, the whole app shows in Arabic, right to left. You can also pick it in Settings › Language.\n\nTeam names stay in Latin letters, as everywhere else in the app.",
+    "de": "Ralenti spricht Arabisch: Auf einem Fernseher in Arabisch erscheint die ganze App auf Arabisch, von rechts nach links. Du kannst es auch unter Einstellungen › Sprache wählen.\n\nDie Teamnamen bleiben in lateinischen Buchstaben, wie überall in der App.",
+    "es": "Ralenti habla árabe: en una tele configurada en árabe, toda la app se muestra en árabe, de derecha a izquierda. También puedes elegirlo en Ajustes › Idioma.\n\nLos nombres de los equipos siguen en letras latinas, como en el resto de la app.",
+    "it": "Ralenti parla arabo: su una TV impostata in arabo, tutta l’app appare in arabo, da destra a sinistra. Puoi anche sceglierlo in Impostazioni › Lingua.\n\nI nomi delle squadre restano in lettere latine, come nel resto dell’app.",
+    "pt": "O Ralenti fala árabe: numa TV configurada em árabe, toda a app aparece em árabe, da direita para a esquerda. Também o podes escolher em Definições › Língua.\n\nOs nomes das equipas ficam em letras latinas, como no resto da app.",
+    "pt-BR": "O Ralenti fala árabe: em uma TV configurada em árabe, todo o app aparece em árabe, da direita para a esquerda. Você também pode escolher em Configurações › Idioma.\n\nOs nomes dos times continuam em letras latinas, como no resto do app.",
+    "th": "Ralenti รองรับภาษาอาหรับแล้ว: บนทีวีที่ตั้งเป็นภาษาอาหรับ ทั้งแอปจะแสดงเป็นภาษาอาหรับ จากขวาไปซ้าย เลือกได้ที่การตั้งค่า › ภาษา\n\nชื่อทีมยังคงเป็นตัวอักษรละติน เหมือนส่วนอื่นของแอป",
+    "vi": "Ralenti nói tiếng Ả Rập: trên TV đặt tiếng Ả Rập, toàn bộ ứng dụng hiển thị bằng tiếng Ả Rập, từ phải sang trái. Bạn cũng có thể chọn trong Cài đặt › Ngôn ngữ.\n\nTên đội vẫn giữ chữ Latinh, như trong toàn bộ ứng dụng.",
+    "ja": "Ralentiがアラビア語に対応しました。アラビア語に設定したテレビでは、アプリ全体が右から左へアラビア語で表示されます。設定 › 言語からも選べます。\n\nチーム名はアプリのほかの場所と同じく、ラテン文字のままです。",
+    "nl": "Ralenti spreekt Arabisch: op een tv in het Arabisch verschijnt de hele app in het Arabisch, van rechts naar links. Je kunt het ook kiezen in Instellingen › Taal.\n\nTeamnamen blijven in Latijnse letters, zoals overal in de app.",
+    "tr": "Ralenti Arapça konuşuyor: Arapçaya ayarlı bir TV’de tüm uygulama sağdan sola Arapça görünür. Ayarlar › Dil’den de seçebilirsin.\n\nTakım adları, uygulamanın geri kalanında olduğu gibi Latin harfleriyle kalır.",
+    "el": "Το Ralenti μιλά αραβικά: σε τηλεόραση ρυθμισμένη στα αραβικά, όλη η εφαρμογή εμφανίζεται στα αραβικά, από δεξιά προς τα αριστερά. Μπορείς επίσης να τα επιλέξεις στις Ρυθμίσεις › Γλώσσα.\n\nΤα ονόματα των ομάδων μένουν με λατινικά γράμματα, όπως σε όλη την εφαρμογή.",
+    "ar": "Ralenti يتحدث العربية: على تلفزيون مضبوط على العربية، يظهر التطبيق كله بالعربية، من اليمين إلى اليسار. يمكنك أيضًا اختيارها في الإعدادات › اللغة.\n\nأسماء الفرق تبقى بالحروف اللاتينية، كما في القائمة."
+   }
+  },
+  {
    "version": "0.18",
    "releases": [
     "0.18.0"
