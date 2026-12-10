@@ -947,3 +947,6 @@ html.tv .tvc.tvl:focus .t2 { color: #555; }
 .chips-row:hover::before, .chips-row:hover::after { opacity: 1; }
 .chips-row.at-start::before, .chips-row.at-end::after { opacity: 0; }
 @media (hover: none) { .chips-row::before, .chips-row::after { display: none; } }
+/* 0.18, Settings › Langue on TVs: the « follow » choice over two columns, long names on two lines. */
+.tvs-lang.auto { grid-column: span 2; }
+.tvs .tvs-lang b { white-space: normal; line-height: 1.15; }

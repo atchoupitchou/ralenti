@@ -54,7 +54,15 @@
     "web_ok_for_sound": "🔇 OK for sound",
     "web_country_from": "You are watching from",
     "web_none_in": "No version is visible {1}.",
-    "home_rest_web": "Your competitions are resting this week · find them all in the top line"
+    "home_rest_web": "Your competitions are resting this week · find them all in the top line",
+    "lang_t": "Language",
+    "app_lang": "App language",
+    "app_lang_auto": "Same as the TV ({1})",
+    "web_app_lang_auto": "Same as the browser ({1})",
+    "vid_lang": "Highlights first in",
+    "vid_lang_app": "The app’s language",
+    "ready_h": "Leagues picked from your country. Ralenti speaks your TV’s language. Change anything in Settings.",
+    "web_ready_h": "Leagues picked from your country. Ralenti speaks your browser’s language. Change anything in Settings."
   },
   "fr": {
     "web_country": "Pays",
@@ -111,7 +119,15 @@
     "web_ok_for_sound": "🔇 OK pour le son",
     "web_country_from": "Tu regardes depuis",
     "web_none_in": "Aucune version n'est visible {1}.",
-    "home_rest_web": "Tes compétitions sont au repos cette semaine · retrouve-les toutes dans la ligne du haut"
+    "home_rest_web": "Tes compétitions sont au repos cette semaine · retrouve-les toutes dans la ligne du haut",
+    "lang_t": "Langue",
+    "app_lang": "Langue de l’appli",
+    "app_lang_auto": "Comme la TV ({1})",
+    "web_app_lang_auto": "Comme le navigateur ({1})",
+    "vid_lang": "Résumés en premier dans",
+    "vid_lang_app": "La langue de l’appli",
+    "ready_h": "Ligues choisies d’après ton pays. Ralenti parle la langue de ta TV. Tu changes tout dans les Réglages.",
+    "web_ready_h": "Ligues choisies d’après ton pays. Ralenti parle la langue de ton navigateur. Tu changes tout dans les Réglages."
   },
   "de": {
     "web_country": "Land",
@@ -168,7 +184,15 @@
     "web_ok_for_sound": "🔇 OK für Ton",
     "web_country_from": "Du erscheinst in",
     "web_none_in": "Keine Version läuft {1}.",
-    "home_rest_web": "Deine Wettbewerbe pausieren diese Woche · du findest sie alle in der oberen Zeile"
+    "home_rest_web": "Deine Wettbewerbe pausieren diese Woche · du findest sie alle in der oberen Zeile",
+    "lang_t": "Sprache",
+    "app_lang": "Sprache der App",
+    "app_lang_auto": "Wie der Fernseher ({1})",
+    "web_app_lang_auto": "Wie der Browser ({1})",
+    "vid_lang": "Zusammenfassungen zuerst auf",
+    "vid_lang_app": "Die Sprache der App",
+    "ready_h": "Ligen nach deinem Land gewählt. Ralenti spricht die Sprache deines Fernsehers. Alles änderst du in den Einstellungen.",
+    "web_ready_h": "Ligen nach deinem Land gewählt. Ralenti spricht die Sprache deines Browsers. Alles änderst du in den Einstellungen."
   },
   "es": {
     "web_country": "País",
@@ -225,7 +249,15 @@
     "web_ok_for_sound": "🔇 OK para el sonido",
     "web_country_from": "Estás viendo desde",
     "web_none_in": "Ninguna versión se ve {1}.",
-    "home_rest_web": "Tus competiciones descansan esta semana · las tienes todas en la línea de arriba"
+    "home_rest_web": "Tus competiciones descansan esta semana · las tienes todas en la línea de arriba",
+    "lang_t": "Idioma",
+    "app_lang": "Idioma de la app",
+    "app_lang_auto": "Como la tele ({1})",
+    "web_app_lang_auto": "Como el navegador ({1})",
+    "vid_lang": "Resúmenes primero en",
+    "vid_lang_app": "El idioma de la app",
+    "ready_h": "Ligas elegidas según tu país. Ralenti habla el idioma de tu tele. Lo cambias todo en Ajustes.",
+    "web_ready_h": "Ligas elegidas según tu país. Ralenti habla el idioma de tu navegador. Lo cambias todo en Ajustes."
   },
   "it": {
     "web_country": "Paese",
@@ -282,7 +314,15 @@
     "web_ok_for_sound": "🔇 OK per l'audio",
     "web_country_from": "Stai guardando da",
     "web_none_in": "Nessuna versione è visibile {1}.",
-    "home_rest_web": "Le tue competizioni sono in pausa questa settimana · le trovi tutte nella riga in alto"
+    "home_rest_web": "Le tue competizioni sono in pausa questa settimana · le trovi tutte nella riga in alto",
+    "lang_t": "Lingua",
+    "app_lang": "Lingua dell’app",
+    "app_lang_auto": "Come la TV ({1})",
+    "web_app_lang_auto": "Come il browser ({1})",
+    "vid_lang": "Sintesi prima in",
+    "vid_lang_app": "La lingua dell’app",
+    "ready_h": "Leghe scelte in base al tuo paese. Ralenti parla la lingua della tua TV. Cambi tutto nelle Impostazioni.",
+    "web_ready_h": "Leghe scelte in base al tuo paese. Ralenti parla la lingua del tuo browser. Cambi tutto nelle Impostazioni."
   },
   "pt": {
     "web_country": "País",
@@ -339,7 +379,15 @@
     "web_ok_for_sound": "🔇 OK para o som",
     "web_country_from": "Estás a ver a partir de",
     "web_none_in": "Nenhuma versão é visível {1}.",
-    "home_rest_web": "As tuas competições estão em pausa esta semana · encontras todas na linha de cima"
+    "home_rest_web": "As tuas competições estão em pausa esta semana · encontras todas na linha de cima",
+    "lang_t": "Língua",
+    "app_lang": "Língua da app",
+    "app_lang_auto": "Como a TV ({1})",
+    "web_app_lang_auto": "Como o navegador ({1})",
+    "vid_lang": "Resumos primeiro em",
+    "vid_lang_app": "A língua da app",
+    "ready_h": "Ligas escolhidas a partir do teu país. O Ralenti fala a língua da tua TV. Mudas tudo nas Definições.",
+    "web_ready_h": "Ligas escolhidas a partir do teu país. O Ralenti fala a língua do teu navegador. Mudas tudo nas Definições."
   },
   "th": {
     "web_country": "ประเทศ",
@@ -396,7 +444,15 @@
     "web_ok_for_sound": "🔇 กด OK เพื่อเปิดเสียง",
     "web_country_from": "คุณกำลังดูจาก",
     "web_none_in": "ไม่มีเวอร์ชันที่ดูได้{1}",
-    "home_rest_web": "รายการของคุณพักสัปดาห์นี้ · ดูทั้งหมดได้ที่แถวด้านบน"
+    "home_rest_web": "รายการของคุณพักสัปดาห์นี้ · ดูทั้งหมดได้ที่แถวด้านบน",
+    "lang_t": "ภาษา",
+    "app_lang": "ภาษาของแอป",
+    "app_lang_auto": "ตามทีวี ({1})",
+    "web_app_lang_auto": "ตามเบราว์เซอร์ ({1})",
+    "vid_lang": "แสดงไฮไลต์ภาษานี้ก่อน",
+    "vid_lang_app": "ภาษาของแอป",
+    "ready_h": "เลือกลีกตามประเทศของคุณแล้ว Ralenti ใช้ภาษาเดียวกับทีวี เปลี่ยนทุกอย่างได้ในการตั้งค่า",
+    "web_ready_h": "เลือกลีกตามประเทศของคุณแล้ว Ralenti ใช้ภาษาเดียวกับเบราว์เซอร์ เปลี่ยนทุกอย่างได้ในการตั้งค่า"
   },
   "vi": {
     "web_country": "Quốc gia",
@@ -453,7 +509,15 @@
     "web_ok_for_sound": "🔇 OK để bật tiếng",
     "web_country_from": "Bạn đang xem từ",
     "web_none_in": "Không có phiên bản nào xem được {1}.",
-    "home_rest_web": "Các giải của bạn nghỉ tuần này · xem tất cả ở dòng trên cùng"
+    "home_rest_web": "Các giải của bạn nghỉ tuần này · xem tất cả ở dòng trên cùng",
+    "lang_t": "Ngôn ngữ",
+    "app_lang": "Ngôn ngữ ứng dụng",
+    "app_lang_auto": "Theo TV ({1})",
+    "web_app_lang_auto": "Theo trình duyệt ({1})",
+    "vid_lang": "Ưu tiên video bằng",
+    "vid_lang_app": "Ngôn ngữ của ứng dụng",
+    "ready_h": "Giải đấu được chọn theo quốc gia của bạn. Ralenti dùng ngôn ngữ của TV. Bạn đổi mọi thứ trong Cài đặt.",
+    "web_ready_h": "Giải đấu được chọn theo quốc gia của bạn. Ralenti dùng ngôn ngữ của trình duyệt. Bạn đổi mọi thứ trong Cài đặt."
   },
   "pt-BR": {
     "web_country": "País",
@@ -510,7 +574,15 @@
     "web_ok_for_sound": "🔇 OK para o som",
     "web_country_from": "Você aparece em",
     "web_none_in": "Nenhuma versão está disponível {1}.",
-    "home_rest_web": "Suas competições estão em pausa esta semana · você encontra todas na linha de cima"
+    "home_rest_web": "Suas competições estão em pausa esta semana · você encontra todas na linha de cima",
+    "lang_t": "Idioma",
+    "app_lang": "Idioma do app",
+    "app_lang_auto": "Igual à TV ({1})",
+    "web_app_lang_auto": "Igual ao navegador ({1})",
+    "vid_lang": "Resumos primeiro em",
+    "vid_lang_app": "O idioma do app",
+    "ready_h": "Ligas escolhidas a partir do seu país. O Ralenti fala o idioma da sua TV. Você muda tudo nas Configurações.",
+    "web_ready_h": "Ligas escolhidas a partir do seu país. O Ralenti fala o idioma do seu navegador. Você muda tudo nas Configurações."
   },
   "nl": {
     "web_country": "Land",
@@ -567,7 +639,15 @@
     "web_ok_for_sound": "🔇 OK voor geluid",
     "web_country_from": "Je kijkt vanuit",
     "web_none_in": "Geen enkele versie is zichtbaar {1}.",
-    "home_rest_web": "Je competities rusten deze week · je vindt ze allemaal in de bovenste regel"
+    "home_rest_web": "Je competities rusten deze week · je vindt ze allemaal in de bovenste regel",
+    "lang_t": "Taal",
+    "app_lang": "Taal van de app",
+    "app_lang_auto": "Zoals de tv ({1})",
+    "web_app_lang_auto": "Zoals de browser ({1})",
+    "vid_lang": "Samenvattingen eerst in",
+    "vid_lang_app": "De taal van de app",
+    "ready_h": "Competities gekozen op basis van je land. Ralenti spreekt de taal van je tv. Je verandert alles in Instellingen.",
+    "web_ready_h": "Competities gekozen op basis van je land. Ralenti spreekt de taal van je browser. Je verandert alles in Instellingen."
   },
   "tr": {
     "web_country": "Ülke",
@@ -624,7 +704,15 @@
     "web_ok_for_sound": "🔇 Ses için OK",
     "web_country_from": "Şuradan izliyorsun",
     "web_none_in": "{1} hiçbir sürüm izlenemiyor.",
-    "home_rest_web": "Turnuvaların bu hafta ara veriyor · hepsini üst satırda bulabilirsin"
+    "home_rest_web": "Turnuvaların bu hafta ara veriyor · hepsini üst satırda bulabilirsin",
+    "lang_t": "Dil",
+    "app_lang": "Uygulama dili",
+    "app_lang_auto": "TV ile aynı ({1})",
+    "web_app_lang_auto": "Tarayıcı ile aynı ({1})",
+    "vid_lang": "Önce bu dildeki özetler",
+    "vid_lang_app": "Uygulamanın dili",
+    "ready_h": "Turnuvalar ülkene göre seçildi. Ralenti TV’nin dilini konuşur. Her şeyi Ayarlar’dan değiştirebilirsin.",
+    "web_ready_h": "Turnuvalar ülkene göre seçildi. Ralenti tarayıcının dilini konuşur. Her şeyi Ayarlar’dan değiştirebilirsin."
   },
   "el": {
     "web_country": "Χώρα",
@@ -681,7 +769,15 @@
     "web_ok_for_sound": "🔇 OK για ήχο",
     "web_country_from": "Βλέπεις από",
     "web_none_in": "Καμία έκδοση δεν είναι διαθέσιμη {1}.",
-    "home_rest_web": "Οι διοργανώσεις σου έχουν διακοπή αυτή την εβδομάδα · τις βρίσκεις όλες στην πάνω γραμμή"
+    "home_rest_web": "Οι διοργανώσεις σου έχουν διακοπή αυτή την εβδομάδα · τις βρίσκεις όλες στην πάνω γραμμή",
+    "lang_t": "Γλώσσα",
+    "app_lang": "Γλώσσα της εφαρμογής",
+    "app_lang_auto": "Όπως η τηλεόραση ({1})",
+    "web_app_lang_auto": "Όπως το πρόγραμμα περιήγησης ({1})",
+    "vid_lang": "Πρώτα τα στιγμιότυπα στα",
+    "vid_lang_app": "Τη γλώσσα της εφαρμογής",
+    "ready_h": "Διοργανώσεις επιλεγμένες με βάση τη χώρα σου. Το Ralenti μιλά τη γλώσσα της τηλεόρασής σου. Αλλάζεις τα πάντα στις Ρυθμίσεις.",
+    "web_ready_h": "Διοργανώσεις επιλεγμένες με βάση τη χώρα σου. Το Ralenti μιλά τη γλώσσα του προγράμματος περιήγησής σου. Αλλάζεις τα πάντα στις Ρυθμίσεις."
   },
   "ja": {
     "web_country": "国",
@@ -738,6 +834,14 @@
     "web_ok_for_sound": "🔇 OKで音声オン",
     "web_country_from": "視聴地域",
     "web_none_in": "{1}視聴できる動画はありません。",
-    "home_rest_web": "フォロー中の大会は今週試合なし · 上の列からすべて見られます"
+    "home_rest_web": "フォロー中の大会は今週試合なし · 上の列からすべて見られます",
+    "lang_t": "言語",
+    "app_lang": "アプリの言語",
+    "app_lang_auto": "テレビと同じ（{1}）",
+    "web_app_lang_auto": "ブラウザと同じ（{1}）",
+    "vid_lang": "優先する動画の言語",
+    "vid_lang_app": "アプリの言語",
+    "ready_h": "リーグは国に合わせて選ばれています。Ralentiはテレビの言語で表示されます。すべて設定から変更できます。",
+    "web_ready_h": "リーグは国に合わせて選ばれています。Ralentiはブラウザの言語で表示されます。すべて設定から変更できます。"
   }
 }

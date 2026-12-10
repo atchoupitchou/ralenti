@@ -54,7 +54,8 @@
 
   var ALL = window.RALENTI_STRINGS || {};
   function browserLangs() { return navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]; }
-  var UI = (function () {
+  var CHOSEN_UI = (function () { try { return JSON.parse(localStorage.getItem(STORE) || "{}").uiLang || null; } catch (e) { return null; } })();
+  var AUTO_UI = (function () {
     var l = browserLangs();
     for (var i = 0; i < l.length; i++) {
       if (/^pt-br/i.test(l[i]) && ALL["pt-BR"]) return "pt-BR";
@@ -62,6 +63,7 @@
     }
     return "en";
   })();
+  var UI = CHOSEN_UI && ALL[CHOSEN_UI] ? CHOSEN_UI : AUTO_UI;
   document.documentElement.lang = UI;
   var TXT = ALL[UI] || ALL.en || {};
 
@@ -96,6 +98,8 @@
     for (var i = 0; i < l.length; i++) { var m = /-([A-Za-z]{2})$/.exec(l[i]); if (m) return m[1].toUpperCase(); }
     return null;
   }
+  /** The language whose highlights come first: the one chosen, else the app's. */
+  function favLang() { return prefs.language || (UI === "pt-BR" ? "pt" : UI); }
   function defaultLanguage() {
     var l = browserLangs();
     for (var i = 0; i < l.length; i++) { var c = String(l[i]).slice(0, 2).toLowerCase(); if (FEED_LANGS.indexOf(c) >= 0) return c; }
@@ -103,7 +107,7 @@
   }
   var prefs = (function () {
     // countryChoice: "auto" (geo.ralenti.app, else the browser's locale), "" (unknown) or a code.
-    var d = { onboarded: false, preset: "essential", leagues: BUILT_IN.essential.slice(), customLeagues: [], format: "extended", language: defaultLanguage(),
+    var d = { onboarded: false, preset: "essential", leagues: BUILT_IN.essential.slice(), customLeagues: [], format: "extended", language: null, uiLang: null,
       countryChoice: "auto", geo: null, geoVpn: null, failed: [], clubs: {}, onlyHere: false };
     try {
       var saved = JSON.parse(localStorage.getItem(STORE) || "{}");
@@ -115,6 +119,8 @@
         if (!legacyDefaults(saved.geo).some(same)) { d.preset = CUSTOM; d.customLeagues = saved.leagues.slice(); }
       }
       for (var k in d) if (saved[k] !== undefined) d[k] = saved[k];
+      // Before 0.18 the language was always set, first to the browser's: that one now follows the app's.
+      if (d.language === defaultLanguage()) d.language = null;
     } catch (e) { /* private mode: defaults */ }
     return d;
   })();
@@ -271,7 +277,7 @@
     return stat.coverage * 0.55 + share * 0.25 + length * 0.1 + speed * 0.1;
   }
   function videoScore(v, league, format) {
-    var s = v.lang === prefs.language ? 100 : v.lang === "en" ? 20 : 0;
+    var s = v.lang === favLang() ? 100 : v.lang === "en" ? 20 : 0;
     if (format) { var d = Math.abs(FORMATS.indexOf(v.fmt) - FORMATS.indexOf(format)); s += d === 0 ? 40 : d === 1 ? 15 : 0; }
     var a = availableIn(v, prefs.country);
     s += a === true ? 25 : a === false ? -80 : 0;
@@ -290,7 +296,7 @@
     return vs.slice().sort(function (a, b) {
       var ha = availableIn(a, prefs.country) !== false, hb = availableIn(b, prefs.country) !== false;
       if (ha !== hb) return ha ? -1 : 1;
-      var la = a.lang === prefs.language, lb = b.lang === prefs.language;
+      var la = a.lang === favLang(), lb = b.lang === favLang();
       if (la !== lb) return la ? -1 : 1;
       return b.views - a.views || byScore(a, b);
     });
@@ -1387,7 +1393,7 @@
   function tvSourcesView() {
     var root = el("div", { class: "tvsrc" });
     if (!feed) { root.appendChild(el("p", { class: "muted" }, t("loading"))); return root; }
-    var lang = srcLang || prefs.language, langs = feed.languages || {}, stats = feed.stats || [];
+    var lang = srcLang || favLang(), langs = feed.languages || {}, stats = feed.stats || [];
     root.appendChild(el("h1", null, t("best_channels")));
     root.appendChild(el("p", { class: "h" }, t("sources_h")));
     root.appendChild(el("div", { class: "langs" }, Object.keys(langs).map(function (code) {
@@ -1978,12 +1984,38 @@
     if (!langs[own] && OWN_NAMES[own]) langs[own] = OWN_NAMES[own];
     return langs;
   }
-  function languageOptions(onChange) {
+  /** « Langue de l'appli »: [code, label, chosen]; null follows the TV's or the browser's. */
+  var UI_NAMES = { pt: "Português (Portugal)", "pt-BR": "Português (Brasil)" };
+  function uiName(code) { return UI_NAMES[code] || OWN_NAMES[code] || code; }
+  /** Both lists in one order (UX): by the name shown, Latin scripts first; others after. */
+  var LANG_ORDER = ["de", "en", "es", "fr", "it", "nl", "pt", "pt-BR", "vi", "tr", "el", "ar", "th", "ja"];
+  function byLangOrder(a, b) {
+    var i = LANG_ORDER.indexOf(a), j = LANG_ORDER.indexOf(b);
+    return (i < 0 ? 99 : i) - (j < 0 ? 99 : j) || (a < b ? -1 : a > b ? 1 : 0);
+  }
+  function appLangChoices() {
+    var auto = t(TV ? "app_lang_auto" : "web_app_lang_auto", uiName(AUTO_UI));
+    return [[null, auto, !prefs.uiLang, AUTO_UI]].concat(Object.keys(ALL).sort(byLangOrder).map(function (code) { return [code, uiName(code), prefs.uiLang === code]; }));
+  }
+  /** « Résumés en premier dans »: null follows the app's language. */
+  function vidLangChoices() {
     var langs = commentaryLanguages();
-    return el("div", { class: "wrapchips" }, Object.keys(langs).map(function (code) {
-      return button({ class: "chip" + (prefs.language === code ? " on" : ""), "data-key": "l-" + code,
-        onclick: function () { prefs.language = code; save(); onChange(); } }, langs[code]);
-    }));
+    return [[null, t("vid_lang_app"), !prefs.language, UI]].concat(Object.keys(langs).sort(byLangOrder).map(function (code) { return [code, langs[code], prefs.language === code]; }));
+  }
+  function setUiLang(code) {
+    if ((prefs.uiLang || null) === code) return;
+    prefs.uiLang = code; save();
+    location.reload();  // every text is read once, at start
+  }
+  function setVidLang(code, onChange) { prefs.language = code; save(); onChange(); }
+  function languageChips(onChange) {
+    var row = function (choices, pick, key) {
+      return el("div", { class: "wrapchips" }, choices.map(function (c) {
+        return button({ class: "chip" + (c[2] ? " on" : ""), "data-key": key + (c[0] || "auto"), onclick: function () { pick(c[0]); } }, c[1]);
+      }));
+    };
+    return [el("div", { class: "section lang" }, el("h2", null, t("app_lang")), row(appLangChoices(), setUiLang, "ui-")),
+      el("div", { class: "section lang" }, el("h2", null, t("vid_lang")), row(vidLangChoices(), function (c) { setVidLang(c, onChange); }, "l-"))];
   }
 
   /** Where YouTube sees the visitor: found from the network, none, or a country picked by hand. */
@@ -2020,7 +2052,7 @@
             button({ class: "icon-btn", "data-key": "down-" + l.key, "aria-label": "↓", html: ICON.down, disabled: i === shown.length - 1, onclick: function () { move(l.key, 1); } }));
         }))));
     }
-    page.appendChild(el("div", { class: "section" }, el("h2", null, t("fav_lang")), el("p", null, t("onb_lang_h")), languageOptions(render)));
+    languageChips(render).forEach(function (sec) { page.appendChild(sec); });
 
     page.appendChild(el("div", { class: "section" }, el("h2", null, t("web_country")), el("p", null, t("web_country_h")), countrySelect()));
     if (hasVpnOffers()) page.appendChild(el("div", { class: "section" }, el("h2", null, t("vpn_title")), el("p", null, t("web_vpn_intro")),
@@ -2042,7 +2074,7 @@
 
   // No Lecture tab: the web app plays in YouTube's own player, with nothing to choose (no SmartTube,
   // no quality or subtitles of its own). Focusing a tab shows it; Right goes in, Left and Back come back.
-  var TV_TABS = [["leagues", "tab_leagues", "list"], ["highlights", "tab_highlights", "cal"], ["vpn", "tab_vpn", "pin"],
+  var TV_TABS = [["leagues", "tab_leagues", "list"], ["highlights", "lang_t", "voice"], ["vpn", "tab_vpn", "pin"],
     ["news", "tab_news", "bell"], ["about", "tab_about", "info"]];
   var tvTab = "leagues", tvHeld = null, tvPassing = false;
   try { tvTab = sessionStorage.getItem(STORE + ".tvtab") || tvTab; } catch (e) { /* ignore */ }
@@ -2072,14 +2104,12 @@
         held ? el("span", { class: "ar" }, "▶") : null);
     })), tvHeld ? el("p", { class: "tvs-moving" }, t("order_moving")) : null);
   }
-  function tvLanguages() {
-    var langs = commentaryLanguages();
-    return el("div", { class: "tvs-langs" }, Object.keys(langs).map(function (code) {
-      var cc = langCountry(code);
+  function tvLanguages(choices, pick, key) {
+    return el("div", { class: "tvs-langs" }, choices.map(function (c) {
+      var code = c[0] || c[3], cc = code === "pt-BR" ? "BR" : langCountry(code.slice(0, 2));
       if (cc === "INT") cc = null;
-      return button({ class: "option tvs-lang" + (prefs.language === code ? " on" : ""), "data-key": "l-" + code,
-        onclick: function () { prefs.language = code; save(); render(); } },
-        el("span", { class: "fl" }, cc ? flag(cc) : "🌐"), el("b", null, langs[code]));
+      return button({ class: "option tvs-lang" + (c[0] ? "" : " auto") + (c[2] ? " on" : ""), "data-key": key + (c[0] || "auto"), onclick: function () { pick(c[0]); } },
+        el("span", { class: "fl" }, cc ? flag(cc) : "🌐"), el("b", null, c[1]));
     }));
   }
   function tvTabBody() {
@@ -2090,7 +2120,8 @@
       if (followed().length > 1) out.push(tvSection(t("order_title"), t("order_h"), tvOrder()));
       return out;
     }
-    if (tvTab === "highlights") return [tvSection(t("fav_lang"), t("fav_lang_h"), tvLanguages())];
+    if (tvTab === "highlights") return [tvSection(t("app_lang"), null, tvLanguages(appLangChoices(), setUiLang, "ui-")),
+      tvSection(t("vid_lang"), null, tvLanguages(vidLangChoices(), function (c) { setVidLang(c, render); }, "l-"))];
     if (tvTab === "vpn") {
       var secs = [tvSection(t("web_country"), t("web_country_h"), countrySelect())];
       if (hasVpnOffers()) secs.push(tvSection(t("vpn_title"), t("web_vpn_intro"),
@@ -2235,15 +2266,16 @@
   /** Every choice back to a first visit's, the first-run questions included. What the device found
    *  (its country, the videos that don't play here) stays. */
   function resetPrefs() {
-    var keep = { geo: prefs.geo, geoVpn: prefs.geoVpn, failed: prefs.failed };
+    var keep = { geo: prefs.geo, geoVpn: prefs.geoVpn, failed: prefs.failed }, hadUi = prefs.uiLang;
     try { localStorage.removeItem(STORE); sessionStorage.removeItem(STORE + ".filter"); } catch (e) { /* ignore */ }
     for (var k in prefs) delete prefs[k];
     prefs.onboarded = false; prefs.preset = "essential"; prefs.leagues = []; prefs.customLeagues = []; prefs.format = "extended";
-    prefs.language = defaultLanguage(); prefs.countryChoice = "auto"; prefs.clubs = {}; prefs.onlyHere = true;
+    prefs.language = null; prefs.uiLang = null; prefs.countryChoice = "auto"; prefs.clubs = {}; prefs.onlyHere = true;
     for (k in keep) prefs[k] = keep[k];
     homeFilter = { league: null, fmt: null };
     save();
     location.replace("#/welcome");
+    if (hadUi) location.reload();
   }
   /** Swaps a league with its visible neighbour (Prefs.kt moveLeague). */
   function move(key, dir) {
@@ -2390,24 +2422,16 @@
   /** First run, as on Android TV (0.10.0): 0 local or international, 1 ready (watch, or customize first),
    *  2-3 leagues and language, only if asked for. */
   function welcomeView() {
-    var step = view.step || 0, from = onbFrom;
+    var step = Math.min(view.step || 0, 2), from = onbFrom;
     onbFrom = step;
     var moved = from !== null && from !== step;
-    var custom = step >= 2, n = step - 1;  // customizing: 1 to 3
+    var custom = step >= 2;  // customizing: the leagues only (0.18: the language follows the device's)
     var shell = el("div", { class: "onb" + (custom ? "" : " intro") });
-    var fill = null;
-    if (custom) {
-      var pct = function (k) { return Math.round(Math.max(k, 0) / 2 * 100); };
-      fill = el("i", { style: "width:" + pct(moved && from >= 2 ? from - 1 : n) + "%" });
-      if (moved) requestAnimationFrame(function () { requestAnimationFrame(function () { fill.style.width = pct(n) + "%"; }); });
-    }
     shell.appendChild(el("div", { class: "onb-top" },
       step > 0
         ? button({ class: "icon-btn", "aria-label": t("back"), "data-key": "prev", html: ICON.back, onclick: function () { history.back(); } })
         : el("img", { class: "onb-logo", src: "../assets/logo.svg", alt: "Ralenti" }),
-      custom ? el("div", { class: "onb-bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "2", "aria-valuenow": String(n),
-        "aria-label": t("step_n", n, 2) }, fill) : el("div", { class: "onb-space" }),
-      el("span", { class: "onb-count", "aria-hidden": "true" }, custom ? n + " / 2" : "")));
+      el("div", { class: "onb-space" }), el("span", { class: "onb-count", "aria-hidden": "true" })));
     var body = el("div", { class: "onb-body" + (moved ? (step > from ? " fwd" : " back") : "") });
     var foot = el("div", { class: "onb-foot" });
     if (step === 0) {
@@ -2415,18 +2439,16 @@
         el("div", { class: "onb-scope" }, scopeSwitch("big")), el("p", { class: "hint" }, t(prefs.onlyHere ? "switch_mine_h" : "switch_all_h"))]);
       add(foot, button({ class: "btn", "data-key": "next", onclick: function () { go("#/welcome/1"); } }, t("next")));
     } else if (step === 1) {
-      add(body, [el("h1", null, t("ready_t")), el("p", { class: "lead" }, t("ready_h"))]);
+      add(body, [el("h1", null, t("ready_t")), el("p", { class: "lead" }, t(TV ? "ready_h" : "web_ready_h"))]);
       add(foot, [button({ class: "btn", "data-key": "go-watch", onclick: onbDone }, t("go_watch")),
         button({ class: "btn ghost", "data-key": "go-customize", onclick: function () { go("#/welcome/2"); } }, t("go_customize"))]);
     } else {
-      var keys = [null, null, "onb_leagues", "onb_lang"][step];
-      add(body, [el("h1", null, t(keys + "_t")), el("p", { class: "hint" }, t(keys + "_h"))]);
+      add(body, [el("h1", null, t("onb_leagues_t")), el("p", { class: "hint" }, t("onb_leagues_h"))]);
       if (!feed) body.appendChild(el("p", { class: "muted" }, feedError ? t("feed_error", feedError) : t("loading")));
-      else add(body, step === 2 ? el("div", { class: "onb-leagues" }, presetOptions(render)) : languageOptions(render));
-      var stuck = step === 2 && feed && !followed().length;
+      else add(body, el("div", { class: "onb-leagues" }, presetOptions(render)));
+      var stuck = feed && !followed().length;
       add(foot, [button({ class: "btn" + (stuck ? " dim" : ""), "data-key": "next", "aria-disabled": stuck ? "true" : null,
-        onclick: function () { if (stuck) return; if (step < 3) go("#/welcome/" + (step + 1)); else onbDone(); } },
-        t(step < 3 ? "next" : "start_watching")),
+        onclick: function () { if (!stuck) onbDone(); } }, t("start_watching")),
         el("span", { class: "onb-err", role: "status" }, stuck ? t("pick_one_league") : "")]);
     }
     shell.appendChild(body);
