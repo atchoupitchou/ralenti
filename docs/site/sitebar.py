@@ -62,11 +62,16 @@ def home(lang: str) -> str:
     return "" if lang == "fr" else lang.lower() + "/"
 
 
+# The languages that have their own match pages (matches.py): there, « Matchs » leads to <lang>/match/, elsewhere to
+# the French ones at /match/. Add a language once its pages are online.
+MATCH_LANGS = {"fr"}
+
+
 def site_bar(lang: str, up: str, pages: dict = None) -> tuple:
     """(html, css) of the bar for a page in lang; up leads from the page to the site's root."""
     pages = pages if pages is not None else {l: up + home(l) for l, _ in NAMES}
     m, i, o, lab, menu, _, _ = T[lang]
-    links = (f'<a href="{up}match/">{escape(m)}</a>'
+    links = (f'<a href="{up}{home(lang) if lang in MATCH_LANGS else ""}match/">{escape(m)}</a>'
              f'<a href="{up}{home(lang)}#installer">{escape(i)}</a>'
              f'<a href="{up}{home(lang)}vpn/">VPN</a>')
     items = []
