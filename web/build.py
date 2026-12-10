@@ -56,6 +56,9 @@ preset_custom preset_custom_h preset_home preset_count more_leagues phone_preset
 reset_title reset_h reset_btn reset_confirm_t reset_confirm_h cancel only_here only_here_off only_here_on hidden_here hidden_here_action
 mode_t mode_local_h mode_intl_h ready_t ready_h go_watch go_customize
 opens_youtube switch_to_intl switch_to_local blocked_only tab_news latest all_leagues best_channels
+tab_leagues tab_highlights tab_vpn changes_apply leagues_h order_h order_moving fav_length_h fav_lang_h version
+match_versions official posted available_here player_fallback
+sources_h no_channel_in available_langs mostly first_to_post after_first games_of
 """.split()
 
 
@@ -139,7 +142,10 @@ def build_app(app: str) -> None:
         "icons": [{"src": "ralenti-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}],
     }, indent=1), encoding="utf-8")
     html = (SRC / "index.html").read_text(encoding="utf-8")
-    html = html.replace("@APP@", app).replace("@OTHER@", other).replace("@SELF@", out.name)
+    # The Android app's version (tv/app/build.gradle.kts): the web app shows it under Settings › About.
+    gradle = (ROOT / "tv" / "app" / "build.gradle.kts").read_text(encoding="utf-8")
+    version = re.search(r'versionName = "([0-9A-Za-z.+-]+)"', gradle).group(1)
+    html = html.replace("@VERSION@", version).replace("@APP@", app).replace("@OTHER@", other).replace("@SELF@", out.name)
     for name, h in stamp.items():
         html = html.replace(f'"{name}"', f'"{name}?v={h}"')
     if TEST:

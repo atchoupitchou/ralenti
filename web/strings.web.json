@@ -47,7 +47,9 @@
     "web_tagline": "your games’ highlights, all in one place",
     "web_free_line": "free, no ads, no account",
     "web_install_tv": "Install on your TV",
-    "web_blocked_short": "blocked here"
+    "web_blocked_short": "blocked here",
+    "web_reset_h": "Clears every choice (leagues, clubs, length, language, country) and goes back to the first-run questions.",
+    "web_news_none": "What's new couldn't be loaded. Try again later."
   },
   "fr": {
     "web_country": "Pays",
@@ -97,7 +99,9 @@
     "web_tagline": "les résumés de tes matchs, au même endroit",
     "web_free_line": "gratuit, sans pub, sans compte",
     "web_install_tv": "Installer sur ta télé",
-    "web_blocked_short": "bloqué ici"
+    "web_blocked_short": "bloqué ici",
+    "web_reset_h": "Efface tous tes choix (ligues, clubs, durée, langue, pays) et repose les questions du premier lancement.",
+    "web_news_none": "Les nouveautés n'ont pas pu être chargées. Réessaie plus tard."
   },
   "de": {
     "web_country": "Land",
@@ -147,7 +151,9 @@
     "web_tagline": "die Highlights deiner Spiele, an einem Ort",
     "web_free_line": "kostenlos, ohne Werbung, ohne Konto",
     "web_install_tv": "Auf dem Fernseher installieren",
-    "web_blocked_short": "hier gesperrt"
+    "web_blocked_short": "hier gesperrt",
+    "web_reset_h": "Löscht alle Einstellungen (Ligen, Vereine, Länge, Sprache, Land) und stellt die Fragen vom ersten Start erneut.",
+    "web_news_none": "Die Neuigkeiten konnten nicht geladen werden. Versuch es später noch einmal."
   },
   "es": {
     "web_country": "País",
@@ -197,7 +203,9 @@
     "web_tagline": "los resúmenes de tus partidos, en un solo sitio",
     "web_free_line": "gratis, sin anuncios, sin cuenta",
     "web_install_tv": "Instalar en tu tele",
-    "web_blocked_short": "bloqueado aquí"
+    "web_blocked_short": "bloqueado aquí",
+    "web_reset_h": "Borra todas tus elecciones (ligas, clubes, duración, idioma, país) y vuelve a las preguntas del primer inicio.",
+    "web_news_none": "No se han podido cargar las novedades. Inténtalo más tarde."
   },
   "it": {
     "web_country": "Paese",
@@ -247,7 +255,9 @@
     "web_tagline": "gli highlights delle tue partite, in un solo posto",
     "web_free_line": "gratis, senza pubblicità, senza account",
     "web_install_tv": "Installa sulla TV",
-    "web_blocked_short": "bloccato qui"
+    "web_blocked_short": "bloccato qui",
+    "web_reset_h": "Cancella tutte le scelte (campionati, squadre, durata, lingua, paese) e ripropone le domande del primo avvio.",
+    "web_news_none": "Non è stato possibile caricare le novità. Riprova più tardi."
   },
   "pt": {
     "web_country": "País",
@@ -297,7 +307,9 @@
     "web_tagline": "os resumos dos teus jogos, no mesmo sítio",
     "web_free_line": "grátis, sem publicidade, sem conta",
     "web_install_tv": "Instalar na tua TV",
-    "web_blocked_short": "bloqueado aqui"
+    "web_blocked_short": "bloqueado aqui",
+    "web_reset_h": "Apaga todas as escolhas (ligas, clubes, duração, idioma, país) e volta às perguntas do primeiro arranque.",
+    "web_news_none": "Não foi possível carregar as novidades. Tenta mais tarde."
   },
   "th": {
     "web_country": "ประเทศ",
@@ -347,7 +359,9 @@
     "web_tagline": "ไฮไลท์ทุกแมตช์ของคุณ รวมไว้ในที่เดียว",
     "web_free_line": "ฟรี ไม่มีโฆษณา ไม่ต้องมีบัญชี",
     "web_install_tv": "ติดตั้งบนทีวี",
-    "web_blocked_short": "ถูกบล็อกที่นี่"
+    "web_blocked_short": "ถูกบล็อกที่นี่",
+    "web_reset_h": "ล้างตัวเลือกทั้งหมด (ลีก สโมสร ความยาว ภาษา ประเทศ) แล้วกลับไปที่คำถามตอนเปิดครั้งแรก",
+    "web_news_none": "โหลดสิ่งใหม่ไม่ได้ ลองใหม่อีกครั้งภายหลัง"
   },
   "vi": {
     "web_country": "Quốc gia",
@@ -397,7 +411,9 @@
     "web_tagline": "video tóm tắt các trận của bạn, ở cùng một nơi",
     "web_free_line": "miễn phí, không quảng cáo, không cần tài khoản",
     "web_install_tv": "Cài trên TV",
-    "web_blocked_short": "bị chặn ở đây"
+    "web_blocked_short": "bị chặn ở đây",
+    "web_reset_h": "Xóa mọi lựa chọn (giải đấu, câu lạc bộ, thời lượng, ngôn ngữ, quốc gia) và quay lại các câu hỏi lần đầu mở ứng dụng.",
+    "web_news_none": "Không tải được phần có gì mới. Hãy thử lại sau."
   },
   "pt-BR": {
     "web_country": "País",
@@ -447,7 +463,9 @@
     "web_tagline": "os resumos dos seus jogos, num só lugar",
     "web_free_line": "grátis, sem anúncios, sem conta",
     "web_install_tv": "Instalar na sua TV",
-    "web_blocked_short": "bloqueado aqui"
+    "web_blocked_short": "bloqueado aqui",
+    "web_reset_h": "Apaga todas as escolhas (ligas, times, duração, idioma, país) e volta às perguntas da primeira abertura.",
+    "web_news_none": "Não foi possível carregar as novidades. Tente de novo mais tarde."
   },
   "nl": {
     "web_country": "Land",
@@ -497,7 +515,9 @@
     "web_tagline": "de samenvattingen van je wedstrijden, op één plek",
     "web_free_line": "gratis, zonder reclame, zonder account",
     "web_install_tv": "Installeren op je tv",
-    "web_blocked_short": "hier geblokkeerd"
+    "web_blocked_short": "hier geblokkeerd",
+    "web_reset_h": "Wist al je keuzes (competities, clubs, lengte, taal, land) en stelt de vragen van de eerste start opnieuw.",
+    "web_news_none": "Het nieuws kon niet worden geladen. Probeer het later opnieuw."
   },
   "tr": {
     "web_country": "Ülke",
@@ -547,7 +567,9 @@
     "web_tagline": "maçlarının özetleri, tek bir yerde",
     "web_free_line": "ücretsiz, reklamsız, hesapsız",
     "web_install_tv": "Televizyonuna kur",
-    "web_blocked_short": "burada engelli"
+    "web_blocked_short": "burada engelli",
+    "web_reset_h": "Tüm seçimlerini (ligler, kulüpler, süre, dil, ülke) siler ve ilk açılıştaki sorulara geri döner.",
+    "web_news_none": "Yenilikler yüklenemedi. Daha sonra yeniden dene."
   },
   "el": {
     "web_country": "Χώρα",
@@ -597,7 +619,9 @@
     "web_tagline": "οι περιλήψεις των αγώνων σου, σε ένα μέρος",
     "web_free_line": "δωρεάν, χωρίς διαφημίσεις, χωρίς λογαριασμό",
     "web_install_tv": "Εγκατάσταση στην τηλεόραση",
-    "web_blocked_short": "μπλοκαρισμένο εδώ"
+    "web_blocked_short": "μπλοκαρισμένο εδώ",
+    "web_reset_h": "Διαγράφει όλες τις επιλογές σου (πρωταθλήματα, ομάδες, διάρκεια, γλώσσα, χώρα) και ξανακάνει τις ερωτήσεις της πρώτης εκκίνησης.",
+    "web_news_none": "Δεν ήταν δυνατή η φόρτωση των νέων. Δοκίμασε ξανά αργότερα."
   },
   "ja": {
     "web_country": "国",
@@ -647,6 +671,8 @@
     "web_tagline": "見ている試合のハイライトを、ひとつの場所に",
     "web_free_line": "無料、広告なし、アカウント不要",
     "web_install_tv": "テレビにインストール",
-    "web_blocked_short": "ここでは見られません"
+    "web_blocked_short": "ここでは見られません",
+    "web_reset_h": "すべての選択（リーグ、クラブ、長さ、言語、国）を消して、最初の起動時の質問に戻ります。",
+    "web_news_none": "新着情報を読み込めませんでした。しばらくしてからもう一度お試しください。"
   }
 }
