@@ -36,7 +36,7 @@ def pages(lang):
     """slug -> (title, description, body) in lang."""
     t = {k: v for k, v in legal_texts.T[lang].items()}
     fill = lambda s: s.format(editor=EDITOR, mail=MAIL, n=N_LANGS,  # noqa: E731
-                              tv='<a href="{up}tv/">ralenti.app/tv</a>', date=vpn.date_s(lang, *UPDATED))
+                              tv='<a href="{up}tv/">ralenti.app/tv</a>', web='<a href="{up}web/">ralenti.app/web</a>', date=vpn.date_s(lang, *UPDATED))
     gh = "GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, " + t["usa"]
     cf = "Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, " + t["usa"]
     colon = "\u00a0: " if lang == "fr" else ("：" if lang == "ja" else ": ")

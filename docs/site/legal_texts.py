@@ -2,7 +2,7 @@
 
 French is the source (perimetre/textes/legal.md); the others are translations. The French legal
 notice answers French law (LCEN); the translations say the same thing for readers of other languages.
-In the texts: {editor}, {mail}, {tv} (the web app's link), {n} (how many languages the app speaks).
+In the texts: {editor}, {mail}, {tv} and {web} (the web apps' links), {n} (how many languages the app speaks).
 """
 
 T = {
@@ -55,7 +55,7 @@ T = {
                  "plutôt que de le contourner.",
         where_t="Où l’utiliser",
         where=["Sur Android TV, Google TV et Fire TV.", "Sur un téléphone Android.",
-               "Dans le navigateur d’une TV Samsung ou LG, d’un iPhone ou d’un ordinateur : {tv}.", "En {n} langues."],
+               "Dans le navigateur d’une TV Samsung ou LG : {tv} · d’un iPhone, d’un iPad ou d’un ordinateur : {web}.", "En {n} langues."],
         who_t="Qui le fait",
         who="Ralenti est fait par Antoine, passionné de sport, pour ceux qui n’ont pas le temps de regarder un match en "
             "entier et veulent trouver vite les résumés de leurs compétitions et de leurs équipes préférées.",
@@ -109,7 +109,7 @@ T = {
                  "rather than getting around it.",
         where_t="Where to use it",
         where=["On Android TV, Google TV and Fire TV.", "On an Android phone.",
-               "In the browser of a Samsung or LG TV, an iPhone or a computer: {tv}.", "In {n} languages."],
+               "In the browser of a Samsung or LG TV: {tv} · of an iPhone, an iPad or a computer: {web}.", "In {n} languages."],
         who_t="Who makes it",
         who="Ralenti is made by Antoine, a sports fan, for people who don’t have time to watch a whole game and want to "
             "find the highlights of their favourite competitions and teams quickly.",
@@ -163,7 +163,7 @@ T = {
                  "es zu umgehen.",
         where_t="Wo du es nutzt",
         where=["Auf Android TV, Google TV und Fire TV.", "Auf einem Android-Handy.",
-               "Im Browser eines Samsung- oder LG-Fernsehers, eines iPhones oder eines Computers: {tv}.", "In {n} Sprachen."],
+               "Im Browser eines Samsung- oder LG-Fernsehers: {tv} · eines iPhones, iPads oder Computers: {web}.", "In {n} Sprachen."],
         who_t="Wer es macht",
         who="Ralenti wird von Antoine gemacht, einem Sportbegeisterten, für alle, die keine Zeit für ein ganzes Spiel "
             "haben und schnell die Highlights ihrer Lieblingswettbewerbe und -teams finden wollen.",
@@ -220,7 +220,7 @@ T = {
                  "Ralenti lo dice en lugar de saltárselo.",
         where_t="Dónde usarlo",
         where=["En Android TV, Google TV y Fire TV.", "En un móvil Android.",
-               "En el navegador de una tele Samsung o LG, de un iPhone o de un ordenador: {tv}.", "En {n} idiomas."],
+               "En el navegador de una tele Samsung o LG: {tv} · de un iPhone, un iPad o un ordenador: {web}.", "En {n} idiomas."],
         who_t="Quién lo hace",
         who="Ralenti lo hace Antoine, apasionado del deporte, para quienes no tienen tiempo de ver un partido entero y "
             "quieren encontrar rápido los resúmenes de sus competiciones y equipos favoritos.",
@@ -273,7 +273,7 @@ T = {
                  "mai link pirata. Quando un highlight è riservato a un altro paese, Ralenti lo dice invece di aggirarlo.",
         where_t="Dove usarlo",
         where=["Su Android TV, Google TV e Fire TV.", "Su un telefono Android.",
-               "Nel browser di una TV Samsung o LG, di un iPhone o di un computer: {tv}.", "In {n} lingue."],
+               "Nel browser di una TV Samsung o LG: {tv} · di un iPhone, un iPad o un computer: {web}.", "In {n} lingue."],
         who_t="Chi lo fa",
         who="Ralenti è fatto da Antoine, appassionato di sport, per chi non ha tempo di guardare una partita intera e "
             "vuole trovare in fretta gli highlights delle sue competizioni e squadre preferite.",
@@ -327,7 +327,7 @@ T = {
                  "diz isso em vez de o contornar.",
         where_t="Onde o usar",
         where=["Em Android TV, Google TV e Fire TV.", "Num telemóvel Android.",
-               "No navegador de uma TV Samsung ou LG, de um iPhone ou de um computador: {tv}.", "Em {n} línguas."],
+               "No navegador de uma TV Samsung ou LG: {tv} · de um iPhone, iPad ou computador: {web}.", "Em {n} línguas."],
         who_t="Quem o faz",
         who="O Ralenti é feito pelo Antoine, apaixonado por desporto, para quem não tem tempo de ver um jogo inteiro e "
             "quer encontrar depressa os resumos das suas competições e equipas preferidas.",
@@ -380,7 +380,7 @@ T = {
                  "vez de burlar.",
         where_t="Onde usar",
         where=["Na Android TV, Google TV e Fire TV.", "Num celular Android.",
-               "No navegador de uma TV Samsung ou LG, de um iPhone ou de um computador: {tv}.", "Em {n} idiomas."],
+               "No navegador de uma TV Samsung ou LG: {tv} · de um iPhone, iPad ou computador: {web}.", "Em {n} idiomas."],
         who_t="Quem faz",
         who="O Ralenti é feito pelo Antoine, apaixonado por esporte, para quem não tem tempo de ver um jogo inteiro e "
             "quer achar rápido os resumos das suas competições e times favoritos.",
@@ -433,7 +433,7 @@ T = {
                  "in plaats van het te omzeilen.",
         where_t="Waar je het gebruikt",
         where=["Op Android TV, Google TV en Fire TV.", "Op een Android-telefoon.",
-               "In de browser van een Samsung- of LG-tv, een iPhone of een computer: {tv}.", "In {n} talen."],
+               "In de browser van een Samsung- of LG-tv: {tv} · van een iPhone, iPad of computer: {web}.", "In {n} talen."],
         who_t="Wie het maakt",
         who="Ralenti wordt gemaakt door Antoine, sportliefhebber, voor wie geen tijd heeft om een hele wedstrijd te "
             "kijken en snel de samenvattingen van zijn favoriete competities en teams wil vinden.",
@@ -486,7 +486,7 @@ T = {
                  "söyler.",
         where_t="Nerede kullanılır",
         where=["Android TV, Google TV ve Fire TV’de.", "Bir Android telefonda.",
-               "Samsung ya da LG televizyonun, iPhone’un ya da bilgisayarın tarayıcısında: {tv}.", "{n} dilde."],
+               "Samsung ya da LG televizyonun tarayıcısında: {tv} · iPhone, iPad ya da bilgisayarın tarayıcısında: {web}.", "{n} dilde."],
         who_t="Kim yapıyor",
         who="Ralenti’yi, bir maçın tamamını izlemeye vakti olmayan ve en sevdiği turnuvaların ve takımların özetlerini "
             "hızla bulmak isteyenler için, sporu çok seven Antoine yapıyor.",
@@ -544,7 +544,7 @@ T = {
                  "λέει αντί να το παρακάμψει.",
         where_t="Πού το χρησιμοποιείς",
         where=["Σε Android TV, Google TV και Fire TV.", "Σε κινητό Android.",
-               "Στον browser μιας τηλεόρασης Samsung ή LG, ενός iPhone ή ενός υπολογιστή: {tv}.", "Σε {n} γλώσσες."],
+               "Στον browser μιας τηλεόρασης Samsung ή LG: {tv} · ενός iPhone, iPad ή υπολογιστή: {web}.", "Σε {n} γλώσσες."],
         who_t="Ποιος το φτιάχνει",
         who="Το Ralenti το φτιάχνει ο Antoine, λάτρης του αθλητισμού, για όσους δεν έχουν χρόνο να δουν ολόκληρο αγώνα "
             "και θέλουν να βρίσκουν γρήγορα τις περιλήψεις των αγαπημένων τους διοργανώσεων και ομάδων.",
@@ -594,7 +594,7 @@ T = {
                  "أبدًا، ولا روابط مقرصنة أبدًا. عندما يكون ملخص ما مخصصًا لبلد آخر، يقول Ralenti ذلك بدل التحايل عليه.",
         where_t="أين تستخدمه",
         where=["على Android TV وGoogle TV وFire TV.", "على هاتف Android.",
-               "في متصفح تلفزيون Samsung أو LG أو iPhone أو حاسوب: {tv}.", "بـ{n} لغة."],
+               "في متصفح تلفزيون Samsung أو LG: {tv} · وفي متصفح iPhone أو iPad أو الحاسوب: {web}.", "بـ{n} لغة."],
         who_t="من يصنعه",
         who="يصنع Ralenti أنطوان، وهو محبّ للرياضة، لمن لا يملكون وقتًا لمشاهدة مباراة كاملة ويريدون العثور "
             "بسرعة على ملخصات مسابقاتهم وفرقهم المفضلة.",
@@ -643,7 +643,7 @@ T = {
                  "ハイライトがほかの国向けのときは、回避せずにそう伝えます。",
         where_t="使える場所",
         where=["Android TV、Google TV、Fire TV。", "Androidスマートフォン。",
-               "SamsungやLGのテレビ、iPhone、パソコンのブラウザ：{tv}。", "{n}言語に対応。"],
+               "SamsungやLGのテレビのブラウザ：{tv}・iPhone、iPad、パソコンのブラウザ：{web}。", "{n}言語に対応。"],
         who_t="作っている人",
         who="Ralentiを作っているのは、スポーツが大好きなAntoineです。試合を最初から最後まで見る時間はないけれど、"
             "好きな大会やチームのハイライトをすぐに見つけたい人のために作っています。",
@@ -692,7 +692,7 @@ T = {
                  "ถ้าไฮไลต์สงวนไว้ให้ประเทศอื่น Ralenti จะบอก แทนที่จะหลบเลี่ยง",
         where_t="ใช้ได้ที่ไหน",
         where=["บน Android TV, Google TV และ Fire TV", "บนมือถือ Android",
-               "ในเบราว์เซอร์ของทีวี Samsung หรือ LG, iPhone หรือคอมพิวเตอร์: {tv}", "รองรับ {n} ภาษา"],
+               "ในเบราว์เซอร์ของทีวี Samsung หรือ LG: {tv} · ของ iPhone, iPad หรือคอมพิวเตอร์: {web}", "รองรับ {n} ภาษา"],
         who_t="ใครเป็นคนทำ",
         who="Ralenti ทำโดย Antoine คนที่หลงใหลกีฬา สำหรับคนที่ไม่มีเวลาดูแมตช์เต็ม ๆ "
             "และอยากหาไฮไลต์ของรายการแข่งขันและทีมที่ชอบได้อย่างรวดเร็ว",
@@ -745,7 +745,7 @@ T = {
                  "vì tìm cách vượt qua.",
         where_t="Dùng ở đâu",
         where=["Trên Android TV, Google TV và Fire TV.", "Trên điện thoại Android.",
-               "Trong trình duyệt của TV Samsung hoặc LG, iPhone hoặc máy tính: {tv}.", "Bằng {n} ngôn ngữ."],
+               "Trong trình duyệt của TV Samsung hoặc LG: {tv} · của iPhone, iPad hoặc máy tính: {web}.", "Bằng {n} ngôn ngữ."],
         who_t="Ai làm ra",
         who="Ralenti do Antoine làm, một người mê thể thao, dành cho những ai không có thời gian xem trọn một trận và "
             "muốn tìm nhanh video tóm tắt của các giải đấu và đội bóng yêu thích.",
