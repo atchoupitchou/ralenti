@@ -301,8 +301,8 @@
     try { txt = new Intl.NumberFormat(loc, n >= from ? { notation: "compact", maximumFractionDigits: 1 } : {}).format(n); }
     catch (e) { txt = String(n); }
     // Millions take "de" in some languages: « 1,2 M de vues », but « 15,6 k vues ».
-    var key = n >= 1e6 ? "views_m" : "views_n";
-    var p = TXT[key] || (ALL.en || {})[key] || {}, form = "other";
+    if (n >= 1e6) return t("views_millions", txt);
+    var p = TXT.views || (ALL.en || {}).views || {}, form = "other";
     try { form = new Intl.PluralRules(UI).select(n); } catch (e) { form = n === 1 ? "one" : "other"; }
     return String(p[form] || p.other || "{1}").replace("{1}", txt);
   }
