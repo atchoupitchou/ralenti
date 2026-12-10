@@ -316,6 +316,8 @@ EXTRA_CSS = """
     .offer dt { color: var(--muted); }
     .offer dd { margin: 0; color: #fff; }
   }
+  /* Japanese titles break only where a <wbr> or punctuation allows, not inside a word (UX); never past the edge. */
+  html:lang(ja) .doc :is(h1, h2) { word-break: keep-all; overflow-wrap: anywhere; }
   .tbl.how table { table-layout: fixed; }
   .tbl.how th, .tbl.how td { white-space: normal; }
   .tbl.how tbody th { color: #fff; }
@@ -389,6 +391,7 @@ def page(lang, path, title, description, body, up, langs=None):
     """path: from the language's root ("vpn/pays/fr/"); up: from the page to the site's root."""
     t = T[lang]
     langs = LANGS if langs is None else langs
+    title, description = title.replace("<wbr>", ""), description.replace("<wbr>", "")  # break points: titles only
     alternates = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}/{build.path(l)}{path}">' for l in langs)
     bar, bar_css = build.sitebar.site_bar(lang, up, {l: up + build.path(l) + path for l in langs})
     return build.rtl_html(PAGE.substitute(sitebar=bar, sitebar_css=bar_css, code=lang, og_code=lang.lower(), self=build.path(lang) + path, title=escape(title),

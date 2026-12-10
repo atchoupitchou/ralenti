@@ -422,9 +422,7 @@ EXTRA = {
              "vraie adresse.",
              "<b>Le tunnel partagé (split tunneling).</b> Il choisit les applis qui passent par le VPN : par exemple "
              "Ralenti par l’Italie, la banque et la télé de rattrapage par la France.",
-             "<b>Le DNS intelligent (Smart DNS),</b> proposé par certains VPN. Il change seulement les questions DNS, pas "
-             "l’adresse. C’est plus rapide et ça se règle sur une TV Samsung ou LG, mais ça ne suffit pas pour YouTube, "
-             "qui regarde l’adresse de connexion."],
+             "<b>Le DNS intelligent (Smart DNS),</b> proposé par certains VPN. Il ne change pas ton adresse : il détourne seulement certains sites, ceux que le service a prévus, par ses serveurs dans l’autre pays. Il se règle sur une TV Samsung ou LG et il est rapide, mais <b>il ne débloque YouTube que si le service le prévoit, ce qui est rare.</b> Vérifie-le avant de t’abonner ; sinon, préfère le VPN sur le routeur. S’il marche, règle le pays à la main dans Ralenti (Réglages › Pays) : Ralenti, lui, voit encore ta vraie connexion."],
         rt_t="Le VPN sur le routeur, en pratique",
         rt=["<b>La box de l’opérateur</b> ne sait souvent pas faire client VPN. On branche alors derrière elle un "
             "routeur compatible WireGuard ou OpenVPN (Asus, GL.iNet, routeurs sous OpenWrt), et les appareils se "
@@ -457,9 +455,7 @@ EXTRA = {
              "<b>The kill switch.</b> It cuts the internet if the VPN drops, so nothing goes out with your real address.",
              "<b>Split tunnelling.</b> It picks which apps go through the VPN: Ralenti through Italy, say, and banking "
              "and catch-up TV through your own country.",
-             "<b>Smart DNS,</b> offered by some VPNs. It only changes the DNS questions, not the address. It is faster "
-             "and can be set on a Samsung or LG TV, but it isn’t enough for YouTube, which looks at the connection’s "
-             "address."],
+             "<b>Smart DNS,</b> offered by some VPNs. It doesn’t change your address: it only sends some sites, the ones the service has planned for, through its servers in the other country. It can be set on a Samsung or LG TV and it is fast, but <b>it only unlocks YouTube if the service covers it, which is rare.</b> Check before you subscribe; otherwise, go for a VPN on the router. If it works, set the country by hand in Ralenti (Settings › Country): Ralenti itself still sees your real connection."],
         rt_t="A VPN on the router, in practice",
         rt=["<b>The provider’s router</b> often can’t act as a VPN client. You then plug a router that supports "
             "WireGuard or OpenVPN behind it (Asus, GL.iNet, routers running OpenWrt), and devices join that router’s wifi.",
@@ -491,9 +487,7 @@ EXTRA = {
              "deiner echten Adresse hinausgeht.",
              "<b>Split Tunneling.</b> Es wählt, welche Apps durch das VPN gehen: etwa Ralenti über Italien, Bank und "
              "Mediathek über dein eigenes Land.",
-             "<b>Smart DNS,</b> von manchen VPNs angeboten. Es ändert nur die DNS-Anfragen, nicht die Adresse. Das ist "
-             "schneller und lässt sich auf einem Samsung- oder LG-Fernseher einstellen, reicht aber nicht für YouTube, "
-             "das auf die Adresse der Verbindung schaut."],
+             "<b>Smart DNS,</b> von manchen VPNs angeboten. Es ändert deine Adresse nicht: Es leitet nur bestimmte Seiten, die der Dienst vorgesehen hat, über seine Server im anderen Land. Es lässt sich auf einem Samsung- oder LG-Fernseher einstellen und ist schnell, aber <b>es schaltet YouTube nur frei, wenn der Dienst das vorsieht, und das ist selten.</b> Prüfe das vor dem Abo; sonst nimm lieber das VPN auf dem Router. Wenn es klappt, stell das Land in Ralenti von Hand ein (Einstellungen › Land): Ralenti selbst sieht weiter deine echte Verbindung."],
         rt_t="Das VPN auf dem Router, in der Praxis",
         rt=["<b>Der Router des Anbieters</b> kann oft kein VPN-Client sein. Dann hängt man einen Router mit WireGuard "
             "oder OpenVPN dahinter (Asus, GL.iNet, Router mit OpenWrt), und die Geräte verbinden sich mit dessen WLAN.",
@@ -526,9 +520,7 @@ EXTRA = {
              "tu dirección real.",
              "<b>El túnel dividido (split tunneling).</b> Elige qué apps pasan por el VPN: por ejemplo Ralenti por "
              "Italia, y el banco y la tele a la carta por tu país.",
-             "<b>El DNS inteligente (Smart DNS),</b> que ofrecen algunos VPN. Solo cambia las preguntas DNS, no la "
-             "dirección. Es más rápido y se configura en una tele Samsung o LG, pero no basta para YouTube, que mira la "
-             "dirección de conexión."],
+             "<b>El DNS inteligente (Smart DNS),</b> que ofrecen algunos VPN. No cambia tu dirección: solo desvía algunos sitios, los que el servicio ha previsto, por sus servidores en el otro país. Se configura en una tele Samsung o LG y es rápido, pero <b>solo desbloquea YouTube si el servicio lo prevé, y es raro.</b> Compruébalo antes de suscribirte; si no, mejor el VPN en el router. Si funciona, elige el país a mano en Ralenti (Ajustes › País): Ralenti sigue viendo tu conexión real."],
         rt_t="El VPN en el router, en la práctica",
         rt=["<b>El router del operador</b> a menudo no sabe hacer de cliente VPN. Se conecta entonces detrás un router "
             "compatible con WireGuard u OpenVPN (Asus, GL.iNet, routers con OpenWrt), y los aparatos se conectan a su wifi.",
@@ -560,8 +552,7 @@ EXTRA = {
              "<b>Il kill switch.</b> Taglia internet se la VPN cade, perché nulla esca col tuo vero indirizzo.",
              "<b>Lo split tunneling.</b> Sceglie quali app passano dalla VPN: per esempio Ralenti dall’Italia, la banca "
              "e la TV on demand dal tuo paese.",
-             "<b>Lo Smart DNS,</b> offerto da alcune VPN. Cambia solo le domande DNS, non l’indirizzo. È più veloce e si "
-             "imposta su una TV Samsung o LG, ma non basta per YouTube, che guarda l’indirizzo di connessione."],
+             "<b>Lo Smart DNS,</b> offerto da alcune VPN. Non cambia il tuo indirizzo: devia solo alcuni siti, quelli previsti dal servizio, attraverso i suoi server nell’altro paese. Si imposta su una TV Samsung o LG ed è veloce, ma <b>sblocca YouTube solo se il servizio lo prevede, cosa rara.</b> Verificalo prima di abbonarti; altrimenti, meglio la VPN sul router. Se funziona, imposta il paese a mano in Ralenti (Impostazioni › Paese): Ralenti continua a vedere la tua vera connessione."],
         rt_t="La VPN sul router, in pratica",
         rt=["<b>Il modem dell’operatore</b> spesso non sa fare da client VPN. Allora gli si collega dietro un router "
             "compatibile WireGuard o OpenVPN (Asus, GL.iNet, router con OpenWrt), e i dispositivi si collegano al suo wifi.",
@@ -595,9 +586,7 @@ EXTRA = {
              "endereço real.",
              "<b>O túnel dividido (split tunneling).</b> Escolhe as apps que passam pela VPN: por exemplo o Ralenti por "
              "Itália, o banco e a TV em diferido pelo teu país.",
-             "<b>O DNS inteligente (Smart DNS),</b> oferecido por algumas VPN. Só muda as perguntas DNS, não o endereço. "
-             "É mais rápido e configura-se numa TV Samsung ou LG, mas não chega para o YouTube, que olha para o "
-             "endereço da ligação."],
+             "<b>O DNS inteligente (Smart DNS),</b> oferecido por algumas VPN. Não muda o teu endereço: só desvia alguns sites, os que o serviço previu, pelos seus servidores no outro país. Configura-se numa TV Samsung ou LG e é rápido, mas <b>só desbloqueia o YouTube se o serviço o previr, o que é raro.</b> Confirma antes de subscrever; caso contrário, prefere a VPN no router. Se funcionar, escolhe o país à mão no Ralenti (Definições › País): o Ralenti continua a ver a tua ligação real."],
         rt_t="A VPN no router, na prática",
         rt=["<b>A box do operador</b> muitas vezes não funciona como cliente VPN. Liga-se então atrás dela um router "
             "compatível com WireGuard ou OpenVPN (Asus, GL.iNet, routers com OpenWrt), e os aparelhos ligam-se ao wifi dele.",
@@ -629,8 +618,7 @@ EXTRA = {
              "<b>O kill switch.</b> Corta a internet se a VPN cair, para nada sair com o seu endereço real.",
              "<b>O split tunneling.</b> Escolhe quais apps passam pela VPN: por exemplo o Ralenti pela Itália, o banco "
              "e a TV sob demanda pelo seu país.",
-             "<b>O Smart DNS,</b> oferecido por algumas VPNs. Só muda as perguntas de DNS, não o endereço. É mais rápido "
-             "e dá para configurar numa TV Samsung ou LG, mas não basta para o YouTube, que olha o endereço da conexão."],
+             "<b>O Smart DNS,</b> oferecido por algumas VPNs. Ele não muda o seu endereço: só desvia alguns sites, os que o serviço previu, pelos servidores dele no outro país. Dá para configurar numa TV Samsung ou LG e é rápido, mas <b>só libera o YouTube se o serviço prevê isso, o que é raro.</b> Confira antes de assinar; senão, prefira a VPN no roteador. Se funcionar, escolha o país manualmente no Ralenti (Configurações › País): o Ralenti continua vendo a sua conexão real."],
         rt_t="A VPN no roteador, na prática",
         rt=["<b>O modem da operadora</b> muitas vezes não funciona como cliente VPN. Conecta-se então atrás dele um "
             "roteador compatível com WireGuard ou OpenVPN (Asus, GL.iNet, roteadores com OpenWrt), e os aparelhos usam o "
@@ -664,9 +652,7 @@ EXTRA = {
              "echte adres naar buiten gaat.",
              "<b>Split tunneling.</b> Daarmee kies je welke apps via de VPN gaan: bijvoorbeeld Ralenti via Italië, en "
              "de bank en uitzending gemist via je eigen land.",
-             "<b>Smart DNS,</b> dat sommige VPN’s aanbieden. Het verandert alleen de DNS-vragen, niet het adres. Het is "
-             "sneller en in te stellen op een Samsung- of LG-tv, maar het is niet genoeg voor YouTube, dat naar het "
-             "adres van de verbinding kijkt."],
+             "<b>Smart DNS,</b> dat sommige VPN’s aanbieden. Het verandert je adres niet: het stuurt alleen bepaalde sites, die de dienst heeft voorzien, via zijn servers in het andere land. Het is in te stellen op een Samsung- of LG-tv en het is snel, maar <b>het ontgrendelt YouTube alleen als de dienst dat voorziet, en dat is zeldzaam.</b> Controleer het voor je een abonnement neemt; kies anders een VPN op de router. Werkt het, stel het land dan zelf in in Ralenti (Instellingen › Land): Ralenti ziet zelf nog je echte verbinding."],
         rt_t="Een VPN op de router, in de praktijk",
         rt=["<b>Het modem van de provider</b> kan vaak geen VPN-client zijn. Dan sluit je erachter een router aan die "
             "WireGuard of OpenVPN aankan (Asus, GL.iNet, routers met OpenWrt), en verbinden de apparaten met de wifi daarvan.",
@@ -698,8 +684,7 @@ EXTRA = {
              "<b>Acil durdurma (kill switch).</b> VPN düşerse interneti keser; böylece gerçek adresinle hiçbir şey çıkmaz.",
              "<b>Bölünmüş tünel (split tunneling).</b> Hangi uygulamaların VPN’den geçeceğini seçer: örneğin Ralenti "
              "İtalya üzerinden, banka ve TV arşivi kendi ülken üzerinden.",
-             "<b>Akıllı DNS (Smart DNS),</b> bazı VPN’lerin sunduğu. Yalnızca DNS sorularını değiştirir, adresi değil. "
-             "Daha hızlıdır ve Samsung ya da LG bir TV’de ayarlanabilir, ama bağlantı adresine bakan YouTube için yetmez."],
+             "<b>Akıllı DNS (Smart DNS),</b> bazı VPN’lerin sunduğu. Adresini değiştirmez: yalnızca hizmetin öngördüğü bazı siteleri diğer ülkedeki sunucularından geçirir. Samsung ya da LG bir TV’de ayarlanabilir ve hızlıdır, ama <b>YouTube’un önünü ancak hizmet bunu öngörüyorsa açar; bu da nadirdir.</b> Abone olmadan önce kontrol et; yoksa modemde VPN’i tercih et. İşe yararsa ülkeyi Ralenti’de elle seç (Ayarlar › Ülke): Ralenti gerçek bağlantını görmeye devam eder."],
         rt_t="Yönlendiricide VPN, uygulamada",
         rt=["<b>Operatörün modemi</b> çoğu zaman VPN istemcisi olamaz. O zaman arkasına WireGuard ya da OpenVPN destekli "
             "bir yönlendirici bağlanır (Asus, GL.iNet, OpenWrt’li yönlendiriciler) ve cihazlar onun Wi-Fi’sine bağlanır.",
@@ -732,9 +717,7 @@ EXTRA = {
              "βγει με την πραγματική σου διεύθυνση.",
              "<b>Το split tunneling.</b> Διαλέγει ποιες εφαρμογές περνούν από το VPN: για παράδειγμα το Ralenti από την "
              "Ιταλία, την τράπεζα και την τηλεόραση κατ’ απαίτηση από τη χώρα σου.",
-             "<b>Το Smart DNS,</b> που προσφέρουν κάποια VPN. Αλλάζει μόνο τις ερωτήσεις DNS, όχι τη διεύθυνση. Είναι πιο "
-             "γρήγορο και ρυθμίζεται σε τηλεόραση Samsung ή LG, αλλά δεν αρκεί για το YouTube, που κοιτά τη διεύθυνση "
-             "της σύνδεσης."],
+             "<b>Το Smart DNS,</b> που προσφέρουν κάποια VPN. Δεν αλλάζει τη διεύθυνσή σου: περνά μόνο ορισμένους ιστότοπους, όσους έχει προβλέψει η υπηρεσία, από τους server της στην άλλη χώρα. Ρυθμίζεται σε τηλεόραση Samsung ή LG και είναι γρήγορο, αλλά <b>ξεκλειδώνει το YouTube μόνο αν το προβλέπει η υπηρεσία, κάτι σπάνιο.</b> Έλεγξέ το πριν γραφτείς· αλλιώς προτίμησε το VPN στο router. Αν δουλεύει, διάλεξε τη χώρα με το χέρι στο Ralenti (Ρυθμίσεις › Χώρα): το ίδιο το Ralenti βλέπει ακόμη την πραγματική σου σύνδεση."],
         rt_t="Το VPN στο router, στην πράξη",
         rt=["<b>Το modem του παρόχου</b> συχνά δεν μπορεί να λειτουργήσει ως πελάτης VPN. Τότε συνδέεις πίσω του ένα router "
             "συμβατό με WireGuard ή OpenVPN (Asus, GL.iNet, router με OpenWrt), και οι συσκευές μπαίνουν στο wifi του.",
@@ -766,8 +749,7 @@ EXTRA = {
              "<b>مفتاح الإيقاف (kill switch).</b> يقطع الإنترنت إذا انقطع الـVPN، حتى لا يخرج شيء بعنوانك الحقيقي.",
              "<b>النفق المجزّأ (split tunneling).</b> يختار التطبيقات التي تمرّ عبر الـVPN: مثلًا Ralenti عبر إيطاليا، "
              "والبنك والتلفزيون حسب الطلب عبر بلدك.",
-             "<b>الـDNS الذكي (Smart DNS)</b>، الذي تقدّمه بعض خدمات الـVPN. يغيّر أسئلة الـDNS فقط، لا العنوان. وهو أسرع "
-             "ويمكن ضبطه على تلفزيون Samsung أو LG، لكنه لا يكفي لـYouTube الذي ينظر إلى عنوان الاتصال."],
+             "<b>الـDNS الذكي (Smart DNS)</b>، الذي تقدّمه بعض خدمات الـVPN. لا يغيّر عنوانك: يمرّر فقط بعض المواقع، التي أعدّتها الخدمة، عبر خوادمها في البلد الآخر. يمكن ضبطه على تلفزيون Samsung أو LG وهو سريع، لكنه <b>لا يفتح YouTube إلا إذا كانت الخدمة تشمله، وهذا نادر.</b> تحقّق من ذلك قبل الاشتراك؛ وإلا ففضّل الـVPN على الراوتر. إذا نجح، فاختر البلد يدويًا في Ralenti (الإعدادات › البلد): فـRalenti نفسه ما زال يرى اتصالك الحقيقي."],
         rt_t="الـVPN على الراوتر، عمليًا",
         rt=["<b>مودم مزوّد الخدمة</b> لا يعمل غالبًا كعميل VPN. فيُوصَل خلفه راوتر يدعم WireGuard أو OpenVPN (Asus، "
             "GL.iNet، راوترات بنظام OpenWrt)، وتتصل الأجهزة بشبكة الواي فاي الخاصة به.",
@@ -779,10 +761,10 @@ EXTRA = {
         title="家でのVPNのしくみ：ブラウザ、機器、ルーター",
         description="VPNをどこでオンにするかで何が通るか、本当の国がわかってしまう原因、役に立つ設定、ルーターでのVPN。"
                     "ハイライトを見るために。",
-        h1="VPNのしくみ、<em>家では</em>",
+        h1="VPNのしくみ、<wbr><em>家では</em>",
         link="技術的なしくみ：ブラウザ、機器、ルーター",
         back="VPNガイド",
-        leak_t="本当の国がわかってしまう原因",
+        leak_t="本当の国が<wbr>わかってしまう<wbr>原因",
         leak=["<b>DNSリーク。</b>サイトを開く前に、機器はDNSという案内役にそのアドレスを尋ねます。多くはルーターのDNSです。"
               "この問い合わせがVPNを通らないと、プロバイダーに見えます。よいVPNアプリは自前のDNSを使わせます。設定名は"
               "「DNSリーク保護」などです。",
@@ -791,15 +773,14 @@ EXTRA = {
               "<b>IPv6。</b>ルーターがIPv6アドレスを出していて、VPNがIPv4しか扱わないと、通信の一部がVPNを通らずに出ることが"
               "あります。たいていのVPNアプリはIPv6を止めるか、トンネルに通します。",
               "<b>機器の位置情報。</b>スマホはGPSでも位置を伝えます。ただ動画については、YouTubeはおもに接続のアドレスを見ます。"],
-        set_t="役に立つ設定",
+        set_t="役に立つ<wbr>設定",
         set=["<b>プロトコル。</b>WireGuard（NordVPNではNordLynx）と、ExpressVPNのプロトコルLightwayがいちばん速く、動画に"
              "最適です。OpenVPNは古くて遅めですが、ほとんどのルーターで動きます。",
              "<b>キルスイッチ。</b>VPNが切れたらインターネットを止め、本当のアドレスで何も出ないようにします。",
              "<b>スプリットトンネリング。</b>VPNを通すアプリを選べます。たとえばRalentiはイタリア経由、銀行や見逃し配信は"
              "自分の国のまま、という使い方です。",
-             "<b>スマートDNS</b>（一部のVPNが提供）。変えるのはDNSの問い合わせだけで、アドレスは変わりません。速く、Samsungや"
-             "LGのテレビでも設定できますが、接続のアドレスを見るYouTubeにはこれだけでは足りません。"],
-        rt_t="ルーターでVPNを使うには",
+             "<b>スマートDNS</b>（一部のVPNが提供）。アドレスは変わりません。サービスが用意した一部のサイトだけを、もう一方の国のサーバー経由にします。SamsungやLGのテレビでも設定でき、速いのですが、<b>YouTubeが開けるのはサービスが対応している場合だけで、それはまれです。</b>契約の前に確かめ、対応していなければルーターのVPNを選んでください。うまくいったら、Ralentiで国を手動で選んでください（設定 › 国）。Ralenti自体には、本当の接続が見えたままだからです。"],
+        rt_t="ルーターで<wbr>VPNを<wbr>使うには",
         rt=["<b>プロバイダーのルーター</b>は、VPNクライアントになれないことが多いです。その場合は後ろにWireGuardかOpenVPN対応の"
             "ルーター（Asus、GL.iNet、OpenWrtのルーターなど）をつなぎ、機器はそのWi-Fiに接続します。",
             "<b>家にWi-Fiが二つ：</b>プロバイダーのWi-Fiは自分の国から、VPNルーターのWi-Fiは選んだ国から出ます。見たいものに"
@@ -827,8 +808,7 @@ EXTRA = {
              "และเหมาะกับวิดีโอที่สุด OpenVPN เก่ากว่าและช้ากว่า แต่ใช้ได้กับเราเตอร์เกือบทุกรุ่น",
              "<b>Kill switch</b> ตัดอินเทอร์เน็ตเมื่อ VPN หลุด เพื่อไม่ให้มีอะไรออกไปด้วยที่อยู่จริงของคุณ",
              "<b>Split tunneling</b> เลือกว่าแอปไหนผ่าน VPN เช่น Ralenti ผ่านอิตาลี ส่วนธนาคารและทีวีย้อนหลังผ่านประเทศของคุณ",
-             "<b>Smart DNS</b> ที่ VPN บางเจ้ามีให้ เปลี่ยนเฉพาะคำถาม DNS ไม่เปลี่ยนที่อยู่ เร็วกว่าและตั้งค่าบนทีวี Samsung "
-             "หรือ LG ได้ แต่ไม่พอสำหรับ YouTube ที่ดูที่อยู่ของการเชื่อมต่อ"],
+             "<b>Smart DNS</b> ที่ VPN บางเจ้ามีให้ ไม่เปลี่ยนที่อยู่ของคุณ แค่ส่งบางเว็บไซต์ที่บริการกำหนดไว้ผ่านเซิร์ฟเวอร์ในอีกประเทศ ตั้งค่าบนทีวี Samsung หรือ LG ได้และเร็ว แต่<b>ปลดล็อก YouTube ได้ก็ต่อเมื่อบริการรองรับ ซึ่งมีน้อย</b> ตรวจสอบก่อนสมัคร ถ้าไม่รองรับ ให้เลือก VPN บนเราเตอร์ ถ้าใช้ได้ ให้เลือกประเทศเองใน Ralenti (การตั้งค่า › ประเทศ) เพราะ Ralenti ยังเห็นการเชื่อมต่อจริงของคุณ"],
         rt_t="VPN บนเราเตอร์ ในทางปฏิบัติ",
         rt=["<b>เราเตอร์ของผู้ให้บริการ</b> มักทำหน้าที่เป็นไคลเอนต์ VPN ไม่ได้ จึงต้องต่อเราเตอร์ที่รองรับ WireGuard หรือ "
             "OpenVPN ไว้ข้างหลัง (Asus, GL.iNet, เราเตอร์ที่ใช้ OpenWrt) แล้วให้อุปกรณ์ต่อ Wi-Fi ของเราเตอร์ตัวนั้น",
@@ -859,8 +839,7 @@ EXTRA = {
              "<b>Kill switch.</b> Ngắt internet khi VPN rớt, để không gì đi ra với địa chỉ thật của bạn.",
              "<b>Split tunneling.</b> Chọn ứng dụng nào đi qua VPN: ví dụ Ralenti qua Ý, còn ngân hàng và truyền hình xem "
              "lại qua quốc gia của bạn.",
-             "<b>Smart DNS,</b> một số VPN có cung cấp. Nó chỉ đổi các câu hỏi DNS, không đổi địa chỉ. Nhanh hơn và cài "
-             "được trên TV Samsung hoặc LG, nhưng không đủ cho YouTube, vốn nhìn vào địa chỉ kết nối."],
+             "<b>Smart DNS,</b> một số VPN có cung cấp. Nó không đổi địa chỉ của bạn: chỉ chuyển một số trang mà dịch vụ đã định sẵn qua máy chủ ở nước kia. Cài được trên TV Samsung hoặc LG và nhanh, nhưng <b>chỉ mở được YouTube nếu dịch vụ có hỗ trợ, mà điều này hiếm.</b> Hãy kiểm tra trước khi đăng ký; nếu không, hãy chọn VPN trên router. Nếu nó chạy, hãy tự chọn quốc gia trong Ralenti (Cài đặt › Quốc gia): bản thân Ralenti vẫn thấy kết nối thật của bạn."],
         rt_t="VPN trên router, trong thực tế",
         rt=["<b>Modem của nhà mạng</b> thường không làm được client VPN. Khi đó cắm phía sau nó một router hỗ trợ WireGuard "
             "hoặc OpenVPN (Asus, GL.iNet, router chạy OpenWrt), và các thiết bị kết nối Wi-Fi của router đó.",
