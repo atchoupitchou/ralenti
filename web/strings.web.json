@@ -888,7 +888,7 @@
     },
     "views_millions": "{1} görüntüleme",
     "available_only": "yalnızca {1}",
-    "available_in": "{1} içinde görünür"
+    "available_in": "izlenebilir: {1}"
   },
   "el": {
     "web_country": "Χώρα",
@@ -969,7 +969,7 @@
     },
     "views_millions": "{1} προβολές",
     "available_only": "μόνο {1}",
-    "available_in": "ορατό σε {1}"
+    "available_in": "διαθέσιμο σε {1}"
   },
   "ja": {
     "web_country": "国",
