@@ -685,7 +685,7 @@ NL.update({
                   "brasileirao": "Brazilië", "ucl": "Europa", "uel": "Europa", "uecl": "Europa"},
     # Some countries take an article in Dutch (de Verenigde Staten, het Verenigd Koninkrijk): a list after a colon.
     "everywhere": "Overal te zien", "plays_in": "Landen: {places}", "plays_in_n": "Te zien in {n} landen",
-    "all_but": "Overal behalve: {places}", "all_but_n": "Overal behalve {n} landen",
+    "all_but": "Overal behalve in {places}", "all_but_n": "Overal behalve {n} landen",
     "more": "{list} en nog {n}",
     "country_fix": {"CG": "Congo", "CD": "DR Congo"},
     "country_groups": [(["US"], ["GU", "MP", "PR", "VI", "AS", "UM"], "Verenigde Staten en gebieden"),
