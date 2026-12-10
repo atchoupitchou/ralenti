@@ -738,7 +738,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
                          f'{" <span class=tag>" + T("official") + "</span>" if top.get("official") else ""} · '
                          f'{LANG.get(top["lang"], top["lang"])} · {minutes(top["dur"])} · {e(where(top))}</p>'
                          + (f'<p class="muted">{plural("others", others)}</p>' if others else "")
-                         + (f'<p class="muted">{T("nowhere_all", vpn=vpn)}</p>'
+                         + (f'<p class="muted vpn">{T("nowhere_all", vpn=vpn)}</p>'
                             if not any(everywhere(v) for v in vids) else "")
                          + "</section>")
     else:
@@ -863,7 +863,10 @@ GEO_JS = """
     ok.forEach(function (tr) { var t = document.createElement("span"); t.className = "tag"; t.textContent = T.tag; tr.cells[3].appendChild(t); });
     var p = document.createElement("p"); p.className = "geo";
     if (ok.length) p.textContent = (ok.length === 1 ? T.one : T.many).replace("{c}", name).replace("{k}", ok.length).replace("{n}", rows.length);
-    else p.innerHTML = T.none.replace("{c}", name.replace(/[&<>"]/g, "")).replace("{n}", rows.length);
+    else {  // the reader's own sentence, with its VPN link, in place of the general one
+      p.innerHTML = T.none.replace("{c}", name.replace(/[&<>"]/g, "")).replace("{n}", rows.length);
+      var gen = box.querySelector(".vpn"); if (gen) gen.remove();
+    }
     var after = box.querySelector(".top");
     if (after) after.after(p); else box.appendChild(p);
     var pl = box.querySelector(".player"), alt = ok.filter(function (tr) { return tr.dataset.embed === "1"; })[0];
