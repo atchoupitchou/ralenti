@@ -42,7 +42,7 @@ IN_FR = {
 
 def load_rights(path, day):
     """The scope's rights file, kept to what may be shown on `day`: (cases by (league, country), countries,
-    the oldest check date shown). Only niveau officiel or presse; not past jusqua; checked within 12 months."""
+    the oldest check date shown). Only niveau officiel or presse; between depuis (if any) and jusqua; checked within 12 months."""
     if path is None:
         found = sorted((ROOT / "perimetre" / "droits").glob("*.json"))
         path = found[-1] if found else None
@@ -57,6 +57,8 @@ def load_rights(path, day):
             continue  # "flux" is a hint from the highlights published, not confirmed
         if c.get("jusqua") and c["jusqua"] < today:
             continue
+        if c.get("depuis") and c["depuis"] > today:
+            continue  # a deal that hasn't started yet: the case for [depuis, jusqua] holding today wins
         if not c.get("verifie") or c["verifie"] < year_ago:
             continue
         cases[(c["ligue"], c["pays"])] = c
