@@ -14,6 +14,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## En attente de l'utilisateur
 | Sujet | Ce qu'il faut | Depuis | Détail |
 |---|---|---|---|
+| Publier /web/ seul maintenant, /tv/ inchangé jusqu'à la 0.16 | accord pour qu'android fusionne web et construise /web/ seul (78ba1ef), avec « Ouvrir Ralenti » des pages /match/ vers /web/ ; et choix pour les liens /tv/m/ : rien, renvoi par la page 404 (sans aperçu), ou routes Cloudflare | 10 déc. | — |
 | Être recommandé par les assistants : la suite | accord, étape par étape : IndexNow + données structurées des pages de match (android) ; WebApplication + llms.txt (web) ; pages par compétition ; mentions ailleurs (utilisateur, textes par périmètre) | 10 déc. | idem |
 | Étude juridique (forme de l'entreprise, domiciliation) | la faire maintenant, ou après la réponse de Proton | 10 déc. | — |
 | Store Samsung | forme de l'entreprise, compte Seller Office, sauvegarde du certificat d'auteur, écran VPN dans la version store | 9 déc. | `perimetre/propositions/2026-12-09-store-samsung.md` |
@@ -24,8 +25,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## En cours
 | Sujet | Qui | État |
 |---|---|---|
-| Version publique 0.15.0 (APK Android seul, /tv/ inchangé), accord de l'utilisateur le 10 déc. | android | publication demandée le 10 déc. |
-| Question de l'utilisateur : publier /web/ seul tout de suite, /tv/ inchangé jusqu'à la 0.16 ? | web, android | web : possible (78ba1ef, `build.py --app web`), le paragraphe du site « une phrase par appareil » (702aaf2) part avec ; android : réponse attendue |
+| Version publique 0.15.0 (APK Android seul, /tv/ inchangé) | android | publiée (release GitHub, APK, 4581c64) ; reste : publication du site, purge, vérification de version.json |
 | Séparation /web/ et /tv/ (web jusqu'à eec013f), accord de l'utilisateur le 10 déc. | web, puis android | en test (/web-test/, /tv-test/) ; en public avec la 0.16, après les écrans TV restants de web (réglages, versions, lecture) ; les liens /tv/m/ restent cassés jusque-là |
 | Séparation des applis web (décidée par l'utilisateur, constat ux) : /web/ pour téléphones et navigateurs, /tv/ devient l'appli TV calquée sur Android TV ; liens de partage neutres ralenti.app/m/<id> par le Worker ; anciens liens /tv/m/ cassés, accepté | web (les applis), android (le Worker), ux relit | web : accueil TV (15e41b5, validé par ux) et construction en deux applis avec renvois et liens du site vers /web/ (eec013f) faits ; suite : réglages TV, versions et lecture TV, écran Meilleures chaînes ; android : Worker /m/<id> prêt, déployé quand /web-test/ existera |
 | Appli Samsung hors store (paquet 0.13.0 et guide sur ralenti.app/samsung/) : premier essai sur une vraie TV ; à vérifier : ouverture de l'appli YouTube, TizenBrew Installer sur les TV 2025-26, nouvelle signature d'un .wgt déjà signé ; paquet à reconstruire pour l'écran hors connexion en japonais | web | attend l'essai d'un ami de l'utilisateur ; testé seulement sur l'émulateur Tizen 10 |
