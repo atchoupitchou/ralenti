@@ -212,8 +212,11 @@ def current_rounds(db: sqlite3.Connection, now: int | None = None) -> dict[str, 
             (league, *PLAYING, now)).fetchone()
         if not last:
             continue
+        # A game is left while football-data says so, unless it kicked off over 3 h ago: its status
+        # can lag for hours (Wednesday's Champions League games still TIMED on Thursday night).
         left = db.execute(f"SELECT COUNT(*) FROM fd_matches WHERE league=? AND matchday=? AND status IN "
-                          f"({','.join('?' * len(PLAYING))}) {stages}", (league, last["matchday"], *PLAYING)).fetchone()[0]
+                          f"({','.join('?' * len(PLAYING))}) AND kickoff > ? {stages}",
+                          (league, last["matchday"], *PLAYING, now - 3 * 3600)).fetchone()[0]
         md = last["matchday"] if left else last["matchday"] + 1
         nxt = db.execute(f"SELECT matchday, stage FROM fd_matches WHERE league=? AND matchday=? {stages} LIMIT 1",
                          (league, md)).fetchone()

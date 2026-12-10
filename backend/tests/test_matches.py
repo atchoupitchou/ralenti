@@ -61,3 +61,22 @@ def test_write_pages(tmp_path):
     assert matches.write_pages(matches.build_pages(db), tmp_path) == 1
     index = json.loads((tmp_path / "ligue1" / "index.json").read_text())
     assert index[0]["n_videos"] == 1 and index[0]["home"]["slug"] == "rennes"
+
+
+def test_current_round_moves_on_when_statuses_lag(tmp_path):
+    """Games over 3 h after kick-off count as played even while football-data still says TIMED."""
+    import sqlite3
+    from highlights import matches
+    db = sqlite3.connect(tmp_path / "t.db")
+    db.row_factory = sqlite3.Row
+    matches.ensure_schema(db)
+    now = 1_800_000_000
+    rows = [(1, now - 30 * 3600, 6, "FINISHED"), (2, now - 26 * 3600, 6, "TIMED"),
+            (3, now + 30 * 86400, 7, "TIMED")]
+    for i, ko, md, st in rows:
+        db.execute("INSERT INTO fd_matches (id, league, kickoff, matchday, status, home_name, away_name, stage, updated) "
+                   "VALUES (?, 'ucl', ?, ?, ?, 'A', 'B', 'LEAGUE_STAGE', 0)", (i, ko, md, st))
+    cur = matches.current_rounds(db, now)
+    assert [g["matchday"] for g in cur["ucl"]] == [7]
+    # Within 3 h of kick-off, the round is still being played.
+    assert [g["matchday"] for g in matches.current_rounds(db, now - 25 * 3600)["ucl"]] == [6, 6]
