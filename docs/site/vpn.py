@@ -333,6 +333,8 @@ EXTRA_CSS = """
   .chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
   .chips li { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: .2rem .7rem; color: #fff; margin: 0; font-size: .92rem; }
 """
+EXTRA_CSS += build.rtl_css.mirror(EXTRA_CSS)  # right to left (Arabic)
+
 
 PAGE = Template("""<!DOCTYPE html>
 <html lang="$code">
@@ -378,10 +380,10 @@ def page(lang, path, title, description, body, up, langs=None):
     t = T[lang]
     langs = LANGS if langs is None else langs
     alternates = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}/{build.path(l)}{path}">' for l in langs)
-    return PAGE.substitute(code=lang, og_code=lang.lower(), self=build.path(lang) + path, title=escape(title),
+    return build.rtl_html(PAGE.substitute(code=lang, og_code=lang.lower(), self=build.path(lang) + path, title=escape(title),
                            description=escape(description), up=up, root=up + build.path(lang), alternates=alternates,
                            css=styles(up), extra=EXTRA_CSS, body=body, home=t["home"], countries=t["i_title"],
-                           legal=t["legal"], privacy=t["privacy"], about=t["about"])
+                           legal=t["legal"], privacy=t["privacy"], about=t["about"]), lang)
 
 
 def from_c(lang, c):
