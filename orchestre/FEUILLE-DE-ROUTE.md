@@ -22,7 +22,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 | CLAUDE.md | la ligne « un seul émulateur à la fois, Android ou Tizen » | 9 déc. | — |
 | Accès d'un agent à Search Console : l'ajout du compte de service est refusé (« user not found », défaut connu de Google pour les comptes de service récents) | choisir : s'en tenir au test public de Google, ou passer par une connexion OAuth avec ton propre compte | 10 déc. | — |
 | Version publique 0.16.0 (Android TV, /tv/ et /web/) : demande d'android du 10 déc. | oui ou non ; Android jusqu'à 1f896b4 (0.16.0-test.8, validée par ux) ; /tv/ et /web/ reconstruits depuis main (22 commits web, tous sur le canal de test) ; avis d'ux du 10 déc. : Android oui ; /tv et /web pas encore (4 écarts avec Android envoyés à web) ; rien dessous sans accord ; la correction de matches.py part à part | 10 déc. | — |
-| Search Console, rapport « Événements » : la correction est en ligne | cliquer « Valider la correction » sur les erreurs « location » et « startDate » | 10 déc. | — |
+| Search Console, rapport « Événements » : la correction est en ligne | cliquer « Valider la correction » sur les erreurs « location » et « startDate » ; l'utilisateur le fera quand les stades seront à jour (10 déc.) ; l'orchestrateur le lui rappelle alors | 10 déc. | — |
 | Étude de l'accueil (ux) | choisir entre les pistes A, B et C pour ~30 compétitions (les préréglages qui en sont sortis sont livrés, de 0.11 à 0.14) | 9 déc. | https://claude.ai/artifact/DJdimuuwmR7snYWrv3hkhf |
 
 ## En cours
