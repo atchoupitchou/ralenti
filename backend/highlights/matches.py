@@ -61,6 +61,11 @@ CREATE TABLE IF NOT EXISTS fd_standings (
     PRIMARY KEY (league, team_key)
 );
 -- What the organiser's own API adds to a game (UEFA for the Champions League): stadium, scorers.
+-- Each club's home ground, from football-data.org's teams (once a day per league): the stadium of
+-- a game is the home club's, unless perimetre/stades.json says otherwise.
+CREATE TABLE IF NOT EXISTS fd_venues (
+    team_id INTEGER PRIMARY KEY, league TEXT NOT NULL, venue TEXT, updated INTEGER NOT NULL
+);
 CREATE TABLE IF NOT EXISTS org_details (
     fd_id INTEGER PRIMARY KEY, stadium TEXT, city TEXT, scorers TEXT, updated INTEGER NOT NULL
 );
@@ -169,7 +174,69 @@ def fetch(db: sqlite3.Connection, token: str, now: int | None = None) -> int:
             log.warning("football-data standings %s: %s", code, exc)
             if exc.code == 429:
                 break
+    # The clubs' grounds, once a day per league, with whatever calls are left.
+    for league, code in COMPETITIONS.items():
+        if calls >= CALLS_PER_RUN:
+            break
+        last = db.execute("SELECT v FROM meta WHERE k=?", (f"fd_venues:{league}",)).fetchone()
+        if last and now - int(last[0]) < VENUES_EVERY:
+            continue
+        calls += 1
+        try:
+            fetch_venues(db, league, code, token, now)
+        except urllib.error.HTTPError as exc:
+            log.warning("football-data teams %s: %s", code, exc)
+            if exc.code == 429:
+                break
     return stored
+
+
+VENUES_EVERY = 86400
+
+
+def fetch_venues(db: sqlite3.Connection, league: str, code: str, token: str, now: int) -> None:
+    req = urllib.request.Request(f"{API}/competitions/{code}/teams",
+                                 headers={"X-Auth-Token": token, "User-Agent": "ralenti-crawler"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        data = json.load(r)
+    for t in data.get("teams", []):
+        if t.get("id"):
+            db.execute("INSERT OR REPLACE INTO fd_venues VALUES (?,?,?,?)", (t["id"], league, t.get("venue"), now))
+    db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (f"fd_venues:{league}", str(now)))
+    db.commit()
+
+
+# Scope's corrections (perimetre/stades.json): a club's real ground when football-data's name is
+# stale, "stade": null for none at all, and games played elsewhere, one by one.
+STADES = Path(__file__).resolve().parents[2] / "perimetre" / "stades.json"
+_stades: dict | None = None
+
+
+def stades() -> dict:
+    global _stades
+    if _stades is None:
+        try:
+            d = json.loads(STADES.read_text())
+        except (OSError, ValueError) as exc:
+            log.warning("stades.json: %s", exc)
+            d = {}
+        _stades = {"clubs": {c["fd_id"]: c for c in d.get("clubs") or [] if c.get("fd_id")},
+                   "matchs": {g.get("fd_match_id") or g.get("fd_id"): g for g in d.get("matchs") or []}}
+    return _stades
+
+
+def stadium(db: sqlite3.Connection, g: sqlite3.Row) -> dict | None:
+    """The game's ground: the organiser's API (UEFA), then the game in stades.json, then the home
+    club in stades.json, then the home club's ground at football-data.org. None when unknown."""
+    d = db.execute("SELECT stadium, city FROM org_details WHERE fd_id=?", (g["id"],)).fetchone()
+    if d and d["stadium"]:
+        return {"name": d["stadium"], "city": d["city"]}
+    t = stades()
+    for fix in (t["matchs"].get(g["id"]), t["clubs"].get(g["home_id"])):
+        if fix is not None:
+            return {"name": fix["stade"], "city": fix.get("ville")} if fix.get("stade") else None
+    v = db.execute("SELECT venue FROM fd_venues WHERE team_id=?", (g["home_id"],)).fetchone()
+    return {"name": v["venue"], "city": None} if v and v["venue"] else None
 
 
 def fetch_standings(db: sqlite3.Connection, league: str, code: str, token: str, now: int) -> None:
@@ -317,10 +384,11 @@ def _facts(db: sqlite3.Connection, g: sqlite3.Row) -> dict:
         out["halftime"] = {"home": g["ht_home"], "away": g["ht_away"]}
     if g["referee"]:
         out["referee"] = g["referee"]
+    st = stadium(db, g)
+    if st:
+        out["stadium"] = st
     d = db.execute("SELECT * FROM org_details WHERE fd_id=?", (g["id"],)).fetchone()
     if d:
-        if d["stadium"]:
-            out["stadium"] = {"name": d["stadium"], "city": d["city"]}
         if d["scorers"]:
             sc = json.loads(d["scorers"])
             # Only when they add up to the final score: a missing goal would make the list wrong.
