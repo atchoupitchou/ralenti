@@ -660,27 +660,28 @@ TEAMS["proleague"] = {
 # Japan, Meiji Yasuda J1 League 2026-27 (August to June, a winter break): 20 clubs, English names
 # as the J.LEAGUE International channel titles them. Its J2, J3 and U21 games are rejected by
 # classify.py, and their clubs are not here.
+# The J.League's Japanese channel spells the clubs in Japanese (full-width ＦＣ, Ｆ・), see catalog.
 TEAMS["j1"] = {
-    "KAS": ("Kashima Antlers", ["kashima antlers", "kashima"]),
-    "KSW": ("Kashiwa Reysol", ["kashiwa reysol", "kashiwa"]),
-    "URA": ("Urawa Reds", ["urawa reds", "urawa red diamonds", "urawa"]),
-    "FCT": ("FC Tokyo", ["fc tokyo"]),
-    "VER": ("Tokyo Verdy", ["tokyo verdy", "verdy"]),
-    "MAC": ("Machida Zelvia", ["fc machida zelvia", "machida zelvia", "machida"]),
-    "KAW": ("Kawasaki Frontale", ["kawasaki frontale", "frontale"]),
-    "YFM": ("Yokohama F. Marinos", ["yokohama f marinos", "yokohama marinos", "f marinos"]),
-    "JEF": ("JEF United Chiba", ["jef united chiba", "jef united", "jef chiba"]),
-    "MIT": ("Mito HollyHock", ["mito hollyhock", "mito"]),
-    "SHI": ("Shimizu S-Pulse", ["shimizu s pulse", "shimizu"]),
-    "NAG": ("Nagoya Grampus", ["nagoya grampus", "nagoya"]),
-    "KYO": ("Kyoto Sanga", ["kyoto sanga f c", "kyoto sanga fc", "kyoto sanga", "kyoto"]),
-    "GAM": ("Gamba Osaka", ["gamba osaka", "gamba"]),
-    "CER": ("Cerezo Osaka", ["cerezo osaka", "cerezo"]),
-    "KOB": ("Vissel Kobe", ["vissel kobe", "vissel"]),
-    "OKA": ("Fagiano Okayama", ["fagiano okayama", "okayama"]),
-    "HIR": ("Sanfrecce Hiroshima", ["sanfrecce hiroshima", "sanfrecce", "hiroshima"]),
-    "FUK": ("Avispa Fukuoka", ["avispa fukuoka", "avispa"]),
-    "NGS": ("V-Varen Nagasaki", ["v varen nagasaki", "v varen", "nagasaki"]),
+    "KAS": ("Kashima Antlers", ["kashima antlers", "kashima", "鹿島アントラーズ"]),
+    "KSW": ("Kashiwa Reysol", ["kashiwa reysol", "kashiwa", "柏レイソル"]),
+    "URA": ("Urawa Reds", ["urawa reds", "urawa red diamonds", "urawa", "浦和レッズ"]),
+    "FCT": ("FC Tokyo", ["fc tokyo", "ＦＣ東京"]),
+    "VER": ("Tokyo Verdy", ["tokyo verdy", "verdy", "東京ヴェルディ"]),
+    "MAC": ("Machida Zelvia", ["fc machida zelvia", "machida zelvia", "machida", "ＦＣ町田ゼルビア", "町田ゼルビア"]),
+    "KAW": ("Kawasaki Frontale", ["kawasaki frontale", "frontale", "川崎フロンターレ"]),
+    "YFM": ("Yokohama F. Marinos", ["yokohama f marinos", "yokohama marinos", "f marinos", "横浜Ｆ・マリノス", "横浜F・マリノス"]),
+    "JEF": ("JEF United Chiba", ["jef united chiba", "jef united", "jef chiba", "ジェフユナイテッド千葉", "ジェフ千葉"]),
+    "MIT": ("Mito HollyHock", ["mito hollyhock", "mito", "水戸ホーリーホック"]),
+    "SHI": ("Shimizu S-Pulse", ["shimizu s pulse", "shimizu", "清水エスパルス"]),
+    "NAG": ("Nagoya Grampus", ["nagoya grampus", "nagoya", "名古屋グランパス"]),
+    "KYO": ("Kyoto Sanga", ["kyoto sanga f c", "kyoto sanga fc", "kyoto sanga", "kyoto", "京都サンガF.C.", "京都サンガ"]),
+    "GAM": ("Gamba Osaka", ["gamba osaka", "gamba", "ガンバ大阪"]),
+    "CER": ("Cerezo Osaka", ["cerezo osaka", "cerezo", "セレッソ大阪"]),
+    "KOB": ("Vissel Kobe", ["vissel kobe", "vissel", "ヴィッセル神戸"]),
+    "OKA": ("Fagiano Okayama", ["fagiano okayama", "okayama", "ファジアーノ岡山"]),
+    "HIR": ("Sanfrecce Hiroshima", ["sanfrecce hiroshima", "sanfrecce", "hiroshima", "サンフレッチェ広島"]),
+    "FUK": ("Avispa Fukuoka", ["avispa fukuoka", "avispa", "アビスパ福岡"]),
+    "NGS": ("V-Varen Nagasaki", ["v varen nagasaki", "v varen", "nagasaki", "V・ファーレン長崎", "Ｖ・ファーレン長崎"]),
 }
 # Greece, Stoiximan Super League 2026-27: 14 clubs. Titles are in Greek: each club also in Greek
 # letters (normalize() drops the accents; both the nominative and the genitive where titles use it).

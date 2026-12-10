@@ -103,6 +103,9 @@ class Source:
     # A channel posting each game in several languages: a word of the title gives the language,
     # before YouTube's audio language (often "en", whatever is spoken). {"samenvatting": "nl"}
     title_langs: dict = field(default_factory=dict)
+    # A regex the normalized title must match: a channel posting several divisions with the same
+    # clubs (the J.League's Japanese channel: J1, J2, J3 and U-21 sides, " j1 " keeps the J1).
+    title_must: str = ""
 
 
 SOURCES = [
@@ -236,6 +239,10 @@ SOURCES = [
     # open everywhere. It also posts J2, J3, U21, a weekly show, full matches and shorts.
     Source("jleague", "J.LEAGUE International", "UCmQp6ZaAejJKKkXc_Y_lh1A", "en", "JP", ("j1",), True,
            this_season_only=True, tail=r"^[^|]*\|\s*(?=[^|]+ vs\.? [^|]+ HIGHLIGHTS)"),  # the hook before the game
+    # The league's own Japanese channel: one 3-minute highlight per game of J1, J2, J3 and U-21,
+    # Japan only, Japanese commentary (no audio language declared: ja is set here). J1 only.
+    Source("jleagueja", "Jリーグ公式ハイライト", "UCyzs0YrgWiL2wdROpajnO1Q", "ja", "JP", ("j1",), True,
+           check_description=False, title_must=r" j1 リ"),
     Source("thaileague", "Thai League", "UCHTEwXoFZY8BZTGskr53zSQ", "th", "TH", ("thaileague",), True),
     # --- Vietnamese: FPT Play's channels, Vietnam only for the European games ------------
     Source("fptbongda", "FPT Bóng Đá", "UC4LvrpNXujjbGOS4RDvr41g", "vi", "VN", ("epl",), check_description=False),
