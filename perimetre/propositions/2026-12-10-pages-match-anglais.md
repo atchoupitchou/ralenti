@@ -25,8 +25,9 @@ pour moitié de l'étranger : États-Unis, Mexique, Hong Kong, entre autres.
    - chaque version dit où elle passe (« Plays in 🇬🇧 🇮🇪 » ou « Plays everywhere ») ;
    - les versions en anglais d'abord, puis les versions qui passent partout, puis la durée ;
    - un petit script facultatif met en avant « Plays in your country » à partir du pays que donne
-     déjà le Worker de Cloudflare (le même que `/web`). Sans script, la page reste complète.
-   - La phrase VPN et son lien vont vers `/en/vpn/`, avec la même règle qu'en français (décision du
+     déjà `geo.ralenti.app` (le Worker qu'utilise `/web`). Sans script, la page reste complète.
+   - La phrase VPN et son lien vont vers la section VPN de l'accueil anglais (`/en/#vpn`), ou
+     vers le guide anglais quand il existe, avec la même règle qu'en français (décision du
      10 décembre : le site garde ses mentions des VPN).
 4. **Les textes :**
    - noms de compétition en anglais (`league_names`), avec « the » selon la ligue ;
