@@ -414,7 +414,8 @@ internal fun langFlag(code: String): String =
  * it follows (UX), then the others five to a row.
  */
 @Composable
-private fun LanguagePicker(choices: List<LangChoice>, selected: String?, tileWidth: Dp = 116.dp, onPick: (String?) -> Unit) {
+private fun LanguagePicker(choices: List<LangChoice>, selected: String?, first: FocusRequester? = null,
+                           tileWidth: Dp = 116.dp, onPick: (String?) -> Unit) {
     val gap = 16.dp
     val rows = mutableListOf<MutableList<Pair<LangChoice, Int>>>(mutableListOf())
     choices.forEachIndexed { i, c ->
@@ -429,6 +430,8 @@ private fun LanguagePicker(choices: List<LangChoice>, selected: String?, tileWid
                     OptionTile(
                         selected = c.code == selected,
                         onClick = { onPick(c.code) },
+                        // Into the tab: on the checked one, as the presets (UX).
+                        modifier = if (first != null && c.code == selected) Modifier.focusRequester(first) else Modifier,
                         width = tileWidth * span + gap * (span - 1), height = 88.dp, padV = 8.dp,
                     ) {
                         Text(langFlag(c.flagOf), fontSize = 18.sp, lineHeight = 26.sp)
@@ -611,7 +614,8 @@ fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: (
     val tabFocus = remember { SettingsTab.entries.associateWith { FocusRequester() } }
     var inContent by remember { mutableStateOf(false) }
     val aboutFirst = remember { FocusRequester() }
-    val leaguesFirst = remember { FocusRequester() }   // the checked preset
+    val leaguesFirst = remember { FocusRequester() }
+    val langFirst = remember { FocusRequester() }      // the checked app language   // the checked preset
     // From the home's "More competitions": straight onto the checked preset, else the menu.
     LaunchedEffect(Unit) {
         if (intoLeagues) repeat(5) { withFrameNanos { }; if (runCatching { leaguesFirst.requestFocus() }.isSuccess) return@LaunchedEffect }
@@ -640,6 +644,7 @@ fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: (
                 .focusProperties { enter = { when (tab) {
                     SettingsTab.About -> aboutFirst
                     SettingsTab.Leagues -> leaguesFirst
+                    SettingsTab.Highlights -> langFirst
                     else -> FocusRequester.Default
                 } } },
             contentPadding = PaddingValues(horizontal = 36.dp, vertical = 36.dp),
@@ -647,7 +652,7 @@ fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: (
         ) {
             when (tab) {
                 SettingsTab.Leagues -> leaguesTab(state, update, leaguesFirst)
-                SettingsTab.Highlights -> highlightsTab(state, update)
+                SettingsTab.Highlights -> highlightsTab(state, update, langFirst)
                 SettingsTab.Player -> playerTab(state, update)
                 SettingsTab.Vpn -> vpnTab(state, update)
                 SettingsTab.News -> newsTab(state, update)
@@ -703,12 +708,12 @@ private fun LazyListScope.leaguesTab(state: UiState, update: ((Prefs) -> Prefs) 
     }
 }
 
-private fun LazyListScope.highlightsTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit) {
+private fun LazyListScope.highlightsTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit, first: FocusRequester) {
     val p = state.prefs
     item {
         val ctx = LocalContext.current
         Section(stringResource(R.string.app_lang), null) {
-            LanguagePicker(appLangChoices(), p.appLang) { c -> if (c != p.appLang) pickAppLang(ctx, c, update) }
+            LanguagePicker(appLangChoices(), p.appLang, first) { c -> if (c != p.appLang) pickAppLang(ctx, c, update) }
         }
     }
     item {
