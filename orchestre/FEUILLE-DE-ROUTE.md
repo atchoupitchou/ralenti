@@ -25,6 +25,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## En cours
 | Sujet | Qui | État |
 |---|---|---|
+| Étude ux « où suis-je, changer le pays du VPN, local ou tout » : bouton 📍, bascule Local/International, onglet VPN des réglages, cadenas (demande de l'utilisateur : « plus clair, plus évident ») | ux | commencée le 10 déc. ; propositions dans le document d'étude d'abord |
 | Pages de match : « Les autres matchs de la journée » au format des pages de compétition (journée entière, match mis en évidence, lien vers la journée suivante) ; oui direct de l'utilisateur à android | android | poussé, validé par ux sur captures ; en ligne à la prochaine publication |
 | Guide Samsung : Apps2Samsung en voie principale (web 9dcc19e, accord de l'utilisateur le 10 déc.) | android | fusion et publication demandées le 10 déc. |
 | IndexNow dans le workflow du flux (accord de l'utilisateur le 10 déc.) | android | en ligne (1ca8120, correctif dans b4d6f99) ; Bing répond encore « SiteVerificationNotCompleted » (vérification de la clé chez eux) ; chaque passage du flux réessaie ; android prévient quand ça passe |
