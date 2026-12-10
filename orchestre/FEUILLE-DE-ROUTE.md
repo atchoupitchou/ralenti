@@ -20,13 +20,14 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 | Étude juridique (forme de l'entreprise, domiciliation) | la faire maintenant, ou après la réponse de Proton | 10 déc. | — |
 | Store Samsung | forme de l'entreprise, compte Seller Office, sauvegarde du certificat d'auteur, écran VPN dans la version store | 9 déc. | `perimetre/propositions/2026-12-09-store-samsung.md` |
 | CLAUDE.md | la ligne « un seul émulateur à la fois, Android ou Tizen » | 9 déc. | — |
+| Jeton GitHub de gh (jeton fin) : 403 « Resource not accessible by personal access token » sur /releases, alors qu'il a créé la 0.15.0 la nuit du 9 au 10 | le renouveler ou lui rendre le droit d'écrire les releases (demandé par android) ; bloque la préversion 0.16.0-test.1 | 10 déc. | — |
 | Étude de l'accueil (ux) | choisir entre les pistes A, B et C pour ~30 compétitions (les préréglages qui en sont sortis sont livrés, de 0.11 à 0.14) | 9 déc. | https://claude.ai/artifact/DJdimuuwmR7snYWrv3hkhf |
 
 ## En cours
 | Sujet | Qui | État |
 |---|---|---|
 | Étude ux « où suis-je, changer le pays du VPN, local ou tout » : bouton 📍, bascule Local/International, onglet VPN des réglages, cadenas (demande de l'utilisateur : « plus clair, plus évident ») | ux | commencée le 10 déc. ; l'utilisateur penche pour la solution B, avec peut-être « Partout » plutôt que « Toutes » , puis choisit de creuser B4 (l'interrupteur : orange à gauche sur « Géo-bloquée » ou un terme proche, vert sur « Partout »)  ; choix de l'utilisateur le 10 déc. : B4 variante 4, interrupteur « Mon pays ● Partout » (orange à gauche, vert à droite) et « 🔒 Indisponible en France » sur ce qui est bloqué, avec sa question « est-ce que c'est trop long dans l'interface ? » à laquelle ux répond ; rien n'est envoyé à android ni à web |
-| Grand ▶ au centre en pause sur Android TV (comme sur /tv) : oui de l'utilisateur le 10 déc. | android | commencé le 10 déc., pour le canal de test |
+| Grand ▶ au centre en pause sur Android TV (comme sur /tv) : oui de l'utilisateur le 10 déc. | android | 0.16.0-test.1 compilée, signée, APK sur dl.ralenti.app, code poussé (3cfa71d) ; bloquée sur la préversion GitHub (jeton de gh refusé, 403) |
 | Suppression du tri par durée (l'utilisateur, 10 déc. : « n'apporte pas assez de confort et prend trop de place », un écran de choix en moins au début) : ux décrit ce que ça change sur Android et web | ux | commencé le 10 déc. ; rien n'est encore envoyé à android ni à web |
 | Pages de match : « Les autres matchs de la journée » au format des pages de compétition (journée entière, match mis en évidence, lien vers la journée suivante) ; oui direct de l'utilisateur à android | android | poussé, validé par ux sur captures ; en ligne à la prochaine publication |
 | Déclencheur du flux : passages de 02:30 et 02:45 UTC sautés le 10 déc., flux lancé à la main | android | sous surveillance |
