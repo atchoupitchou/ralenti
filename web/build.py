@@ -9,6 +9,7 @@ alike; strings.web.json adds the few the web needs on its own.
     python3 web/build.py          the public versions: docs/install/web/ and docs/install/tv/
     python3 web/build.py --test   the test channel: docs/install/web-test/ and docs/install/tv-test/,
                                   marked TEST and kept out of search engines
+    python3 web/build.py --app web [--test]   only one of the two
 
 Every web change goes first to the test channel; /web/ and /tv/ are built again only for a public version,
 when the user has said yes (CLAUDE.md, Versions).
@@ -24,7 +25,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "web"
 TEST = "--test" in sys.argv[1:]
-APPS = ("web", "tv")
+# --app web (or tv): build only that one, the other's folder left as it is (/web/ published before the
+# TV screens are done, for instance).
+_only = sys.argv[sys.argv.index("--app") + 1] if "--app" in sys.argv[1:-1] else None
+APPS = (_only,) if _only in ("web", "tv") else ("web", "tv")
 OUT = ROOT / "docs" / "install"  # each app in OUT/<app>[-test]
 RES = ROOT / "tv" / "app" / "src" / "main" / "res"
 # A language joins once the Android app has its texts (values-xx/strings.xml): the web takes most of them.
