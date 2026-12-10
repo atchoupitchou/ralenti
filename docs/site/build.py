@@ -1847,41 +1847,12 @@ $redirect<style>
   :focus { outline: none; }
   :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-  /* Header: stays on top, translucent where the browser can blur behind it. */
-  .top { position: sticky; top: 0; z-index: 10; background: rgba(10, 22, 16, .94); border-bottom: 1px solid transparent; padding-top: env(safe-area-inset-top); }
-  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-    .top { background: rgba(10, 22, 16, .72); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
-  }
-  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: .6rem 1rem; flex-wrap: wrap; min-height: 4.2rem; padding-top: .55rem; padding-bottom: .55rem; }
-  .brand { display: flex; align-items: center; gap: .7rem; color: #fff; text-decoration: none; }
-  .brand img { height: clamp(1.8rem, 1.4rem + 1.2vw, 2.4rem); width: auto; }
-  .brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); text-transform: uppercase; line-height: 1; }
-  nav.langs { display: flex; gap: .15rem; }
-  .lang-pick { position: relative; }
-  .lang-btn { display: none; }
-  /* On a phone the twelve languages don't fit on a line: one button with the current one opens the list.
-     Only once the head script has run (data-device), so without scripts the links still wrap in view. */
-  @media (max-width: 52rem) {
-    nav.langs { flex-wrap: wrap; }
-    html[data-device] .lang-btn { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; padding: 0 .9rem; border-radius: 999px;
-      background: var(--panel); color: #fff; border: 1px solid var(--line); font: 600 .95rem Barlow, system-ui, sans-serif; cursor: pointer; }
-    html[data-device] .lang-btn::after { content: ""; width: .4rem; height: .4rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.12rem) rotate(45deg); }
-    html[data-device] .lang-pick.open .lang-btn::after { transform: translateY(.1rem) rotate(-135deg); }
-    html[data-device] nav.langs { position: absolute; right: 0; top: calc(100% + .4rem); z-index: 20; width: 13.5rem;
-      display: none; grid-template-columns: repeat(3, 1fr); gap: .3rem; padding: .5rem; background: #13241B; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 50px rgba(0,0,0,.5); }
-    html[data-device] .lang-pick.open nav.langs { display: grid; }
-    html[data-device] nav.langs a { min-height: 2.75rem; display: flex; align-items: center; justify-content: center; }
-  }
-  nav.langs a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: .9rem; padding: .35rem .55rem; border-radius: 999px; min-width: 2.4rem; text-align: center; }
-  nav.langs a[aria-current] { color: var(--on-accent); background: var(--accent); }
-
   /* Buttons: at least 44 px high, side by side when they fit. */
   .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.6rem; }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3.2rem; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 1.1rem; padding: .7rem 1.5rem; border-radius: 999px; text-decoration: none; transition: background-color .15s, transform .15s; }
   .btn.ghost { background: var(--panel); color: #fff; border: 1px solid var(--line); }
   .btn:active { transform: scale(.98); }
   @media (hover: hover) {
-    nav.langs a:not([aria-current]):hover { color: #fff; background: var(--panel); }
     .btn:hover { background: #fff; color: var(--on-accent); }
   }
   @media (max-width: 30rem) { .actions .btn { flex: 1 1 100%; } }
@@ -1957,9 +1928,6 @@ $redirect<style>
 $device_css
 
   /* On the root, for a browser in another language: a bar offering its own page. */
-  .lang-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem 1.2rem; background: var(--panel2); border-bottom: 1px solid var(--line); padding: .55rem var(--gutter); padding-top: calc(.55rem + env(safe-area-inset-top)); font-size: .95rem; }
-  .lang-hint a { font-weight: 600; }
-  .lang-hint button { background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; padding: .3rem .4rem; min-height: 2.2rem; }
 
   /* Every competition, by sport. */
   .sports { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin-top: 1.6rem; }
@@ -1981,17 +1949,10 @@ $device_css
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
+<style>$sitebar_css</style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="./"><img src="${up}assets/logo.svg" alt="" width="96" height="32"><span>Ralenti</span></a>
-    <div class="lang-pick">
-      <button class="lang-btn" type="button" aria-expanded="false" aria-controls="langs" aria-label="$languages">$current</button>
-      <nav class="langs" id="langs" aria-label="$languages">$switcher</nav>
-    </div>
-  </div>
-</header>
+$sitebar
 
 <main class="wrap">
   <div class="hero split">
@@ -2138,18 +2099,6 @@ $device_css
   <div class="wrap">Ralenti · <a href="${up}web/">ralenti.app/web</a> · <a href="${up}nouveautes/">$news</a> · <a href="${up}${self}vpn/">VPN</a> · <a href="${up}${self}a-propos/">$about</a> · <a href="${up}${self}mentions-legales/">$legal</a> · <a href="${up}${self}confidentialite/">$privacy</a> · <a href="https://github.com/atchoupitchou/ralenti">$source</a> · $fonts</div>
 </footer>
 <script>
-  // On a phone, the language button opens and closes the list; a tap elsewhere or Escape closes it.
-  (function () {
-    var pick = document.querySelector(".lang-pick"), btn = pick.querySelector(".lang-btn");
-    function set(open) { pick.classList.toggle("open", open); btn.setAttribute("aria-expanded", open); }
-    btn.addEventListener("click", function (e) { e.stopPropagation(); set(!pick.classList.contains("open")); });
-    document.addEventListener("click", function (e) { if (!pick.contains(e.target)) set(false); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && pick.classList.contains("open")) { set(false); btn.focus(); } });
-  })();
-  // A language picked in the header is kept for the next visit to the root.
-  document.querySelectorAll("nav.langs a").forEach(a => a.addEventListener("click", () => {
-    try { localStorage.setItem("lang", a.hreflang); } catch (e) {}
-  }));
   // Picking another device shows its button and its steps, here and on the next visit.
   document.querySelectorAll("[data-dev]").forEach(a => a.addEventListener("click", e => {
     e.preventDefault();
@@ -2172,47 +2121,13 @@ OG_LOCALE = {"fr": "fr_FR", "en": "en_GB", "de": "de_DE", "es": "es_ES", "it": "
              "nl": "nl_NL", "tr": "tr_TR", "el": "el_GR", "ja": "ja_JP", "th": "th_TH", "vi": "vi_VN", "ar": "ar_AR"}
 
 # Only on the root. A language picked before on the site is honoured at once. Otherwise nothing moves:
-# search engines read the root in English with no stored choice, and must find the French page there, so a
-# browser in another language gets a bar offering its own page instead of a redirect.
-LANG_HINT = {
-    "en": ("Read this page in English", "No thanks"),
-    "de": ("Diese Seite auf Deutsch lesen", "Nein danke"),
-    "es": ("Leer esta página en español", "No, gracias"),
-    "it": ("Leggi questa pagina in italiano", "No, grazie"),
-    "pt": ("Ler esta página em português", "Não, obrigado"),
-    "pt-BR": ("Ler esta página em português do Brasil", "Não, obrigado"),
-    "nl": ("Lees deze pagina in het Nederlands", "Nee, bedankt"),
-    "tr": ("Bu sayfayı Türkçe oku", "Hayır, teşekkürler"),
-    "el": ("Διάβασε αυτή τη σελίδα στα ελληνικά", "Όχι, ευχαριστώ"),
-    "ja": ("このページを日本語で読む", "いいえ、結構です"),
-    "th": ("อ่านหน้านี้เป็นภาษาไทย", "ไม่เป็นไร"),
-    "vi": ("Đọc trang này bằng tiếng Việt", "Không, cảm ơn"),
-    "ar": ("اقرأ هذه الصفحة بالعربية", "لا، شكرًا"),
-}
-
+# search engines read the root in English with no stored choice, and must find the French page there; a browser
+# in another language gets the bar's line offering its own page instead (sitebar.py).
 REDIRECT = Template("""<script>
   (function () {
-    var pages = $pages, hints = $hints, pick;
+    var pages = $pages, pick;
     try { pick = localStorage.getItem("lang"); } catch (e) {}
-    if (pick) {
-      if (pick !== "$root" && pick in pages) location.replace(pages[pick] + location.hash);
-      return;
-    }
-    var wanted = (navigator.languages || [navigator.language || ""]).map(function (l) {
-      return /^pt-br/i.test(l) ? "pt-BR" : l.slice(0, 2).toLowerCase(); });
-    if (wanted.filter(function (l) { return l in pages; })[0] === "$root") return;
-    var lang = wanted.filter(function (l) { return l in hints; })[0] || "en";
-    document.addEventListener("DOMContentLoaded", function () {
-      var bar = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
-      bar.className = "lang-hint"; bar.lang = lang; if (lang === "ar") bar.dir = "rtl";
-      go.href = pages[lang]; go.hreflang = lang; go.textContent = hints[lang][0] + (lang === "ar" ? " \u2190" : " \u2192");
-      no.type = "button"; no.textContent = hints[lang][1];
-      function keep(l) { try { localStorage.setItem("lang", l); } catch (e) {} }
-      go.addEventListener("click", function () { keep(lang); });
-      no.addEventListener("click", function () { keep("$root"); bar.remove(); });
-      bar.appendChild(go); bar.appendChild(no);
-      document.body.insertBefore(bar, document.body.firstChild);
-    });
+    if (pick && pick !== "$root" && pick in pages) location.replace(pages[pick] + location.hash);
   })();
 </script>
 """)
@@ -2262,8 +2177,6 @@ NEWS_PAGE = """<!DOCTYPE html>
   :root { color-scheme: dark; }
   body { margin: 0; background: #0A1610; color: #fff; font: 17px/1.5 Barlow, system-ui, sans-serif; }
   .wrap { max-width: 46rem; margin: 0 auto; padding: 24px 20px 60px; }
-  .home { color: #fff; text-decoration: none; font: 800 1.6rem "Big Shoulders", Impact, sans-serif; letter-spacing: .02em; }
-  .home img { height: 22px; vertical-align: -3px; margin-right: 8px; }
   h1 { font: 800 clamp(2.4rem, 6vw, 3.6rem)/1 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; margin: 32px 0 6px; }
   .sub, .when, li { color: #A7B3AC; }
   article { background: #15221B; border-radius: 14px; padding: 16px 20px; margin-top: 16px; }
@@ -2286,8 +2199,27 @@ NEWS_PAGE = """<!DOCTYPE html>
 </style>
 </head>
 <body>
+$$BARS
+<script>
+// The page speaks the language picked on the site, else the browser's: its bar first (one <template> each).
+(function () {
+  var have = $$LANGS, langs = [];
+  try { var picked = localStorage.getItem("lang"); if (picked) langs.push(picked); } catch (e) {}
+  langs = langs.concat(navigator.languages || [navigator.language || "fr"]);
+  var ui = "en";
+  for (var i = 0; i < langs.length; i++) {
+    var l = String(langs[i]), base = l.split("-")[0].toLowerCase();
+    if (/^pt-BR$/i.test(l)) { ui = "pt-BR"; break; }
+    if (have.indexOf(base) >= 0) { ui = base; break; }
+  }
+  window.NEWS_UI = ui;
+  document.documentElement.lang = ui;
+  if (ui === "ar") document.documentElement.dir = "rtl";
+  var t = document.getElementById("sb-" + ui);
+  t.parentNode.insertBefore(document.importNode(t.content, true), t);
+})();
+</script>
 <div class="wrap">
-  <a class="home" href="../"><img src="../assets/logo.svg" alt="">Ralenti</a>
   <h1 id="t">Nouveautés</h1>
   <p class="sub" id="s">Ce qui a changé dans Ralenti, version par version.</p>
   <main id="list"></main>
@@ -2295,18 +2227,8 @@ NEWS_PAGE = """<!DOCTYPE html>
 <script>
 (function () {
   var T = $$TITLES;
-  var langs = [];
-  try { var picked = localStorage.getItem("lang"); if (picked) langs.push(picked); } catch (e) {}
-  langs = langs.concat(navigator.languages || [navigator.language || "fr"]);
-  var ui = "en";
-  for (var i = 0; i < langs.length; i++) {
-    var l = String(langs[i]), base = l.split("-")[0].toLowerCase();
-    if (/^pt-BR$/i.test(l)) { ui = "pt-BR"; break; }
-    if (T[base]) { ui = base; break; }
-  }
+  var ui = window.NEWS_UI;
   var text = T[ui], notesLang = ui.split("-")[0];
-  document.documentElement.lang = ui;
-  if (ui === "ar") document.documentElement.dir = "rtl";
   document.title = "Ralenti · " + text[0];
   document.getElementById("t").textContent = text[0];
   document.getElementById("s").textContent = text[1];
@@ -2393,6 +2315,7 @@ RTL = {"ar"}
 import sys  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "web"))
 import rtl_css  # noqa: E402
+import sitebar  # noqa: E402  (the bar on top of every page)
 
 
 def rtl_html(html: str, lang: str) -> str:
@@ -2437,12 +2360,9 @@ def build() -> list[Path]:
     written = []
     for lang in LANGS:
         up = "" if lang == ROOT_LANG else "../"
-        switcher = "".join(
-            f'<a href="{up}{path(l)}" hreflang="{l}" lang="{l}"' + (' aria-current="page"' if l == lang else "")
-            + f">{'BR' if l == 'pt-BR' else l.upper()}</a>" for l in LANGS)
         redirect = REDIRECT.substitute(
             pages=json.dumps({l: path(l) or "./" for l in LANGS}), root=ROOT_LANG,
-            hints=json.dumps(LANG_HINT, ensure_ascii=False)) if lang == ROOT_LANG else ""
+) if lang == ROOT_LANG else ""
         strings = dict(T[lang])
         strings.update(zip(("vpn_more", "about", "legal", "privacy"), FOOT[lang]))
         chips = "".join(f'<a href="#i-{d}" data-dev="{d}">{strings["dev_" + d]}</a>' for d in DEVICES)
@@ -2450,9 +2370,10 @@ def build() -> list[Path]:
             f'<div class="sport"><h3>{strings["sport_" + s]}</h3><ul>'
             + "".join(f"<li>{escape(n)}</li>" for n in names) + "</ul></div>"
             for s, names in sports.items())
+        bar, bar_css = sitebar.site_bar(lang, up)
         html = PAGE.substitute(
-            strings, code=lang, current="BR" if lang == "pt-BR" else lang.upper(),
-            og_locale=OG_LOCALE[lang], og_code=lang.lower(), self=path(lang), up=up, alternates=alternates, switcher=switcher,
+            strings, sitebar=bar, sitebar_css=bar_css, code=lang, current="BR" if lang == "pt-BR" else lang.upper(),
+            og_locale=OG_LOCALE[lang], og_code=lang.lower(), self=path(lang), up=up, alternates=alternates,
             redirect=redirect, version_js=json.dumps(strings["version"], ensure_ascii=False),
             chips=chips, coverage=coverage, device_css=DEVICE_CSS, jsonld=structured_data(lang, strings))
         html = rtl_html(html, lang)
@@ -2462,7 +2383,13 @@ def build() -> list[Path]:
         written.append(out)
     news = OUT / "nouveautes" / "index.html"
     news.parent.mkdir(parents=True, exist_ok=True)
-    news.write_text(NEWS_PAGE.replace("$$TITLES", json.dumps(NEWS_T, ensure_ascii=False)), encoding="utf-8")
+    # One bar per language, each in a <template>: the page picks its language when it opens. The menu stays here.
+    bars = [sitebar.site_bar(l, "../", {k: "./" for k in LANGS}) for l in LANGS]
+    news_html = (NEWS_PAGE.replace("$$TITLES", json.dumps(NEWS_T, ensure_ascii=False))
+                 .replace("$$LANGS", json.dumps(LANGS))
+                 .replace("$$BARS", "\n".join(f'<template id="sb-{l}">{b[0]}</template>' for l, b in zip(LANGS, bars)))
+                 .replace("</style>\n</head>", f"</style>\n<style>{bars[0][1]}</style>\n</head>", 1))
+    news.write_text(news_html, encoding="utf-8")
     written.append(news)
     # ralenti.app/samsung/: only the guide and the package lived there, so the bare address was a 404 (UX).
     samsung = OUT / "samsung" / "index.html"

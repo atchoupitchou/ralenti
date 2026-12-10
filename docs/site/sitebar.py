@@ -1,0 +1,200 @@
+"""The bar at the top of every page of ralenti.app (the user's choice A, 10 Dec 2026): the logo (home), « Matchs »
+(/match/), « Installer » (the home's install section), « VPN » (the language's vpn/; the user: « vpn plutôt que nouveautés »), then the language by its name
+and « Ouvrir Ralenti » (/web/). On a phone: the logo, the language's code and a ☰ menu with the rest.
+
+One source for the install site (build.py, vpn.py, the legal pages) and the match pages (matches.py):
+
+    html, css = site_bar(lang, up)              # up: from the page to the site's root, "", "../", "/"…
+    html, css = site_bar(lang, up, pages={...}) # pages: {lang: href} of this page in each language (default: the homes)
+
+The css goes once in the page's <style>; the html (header and its small script) right after <body>. Both menus are
+<details>, so they open without JavaScript and with the keyboard; the script adds Escape, the arrows, a click
+elsewhere, and the line « This site is also in English · Switch » when the browser's language differs from the page's.
+Right to left (Arabic), the bar turns round with the page's mirror (web/rtl_css.py).
+"""
+import json
+from html import escape
+
+# The site's languages by their own names, in the app's order: Latin scripts first, then the others.
+NAMES = [("de", "Deutsch"), ("en", "English"), ("es", "Español"), ("fr", "Français"), ("it", "Italiano"),
+         ("nl", "Nederlands"), ("pt", "Português (Portugal)"), ("pt-BR", "Português (Brasil)"), ("vi", "Tiếng Việt"),
+         ("tr", "Türkçe"), ("el", "Ελληνικά"), ("ar", "العربية"), ("th", "ไทย"), ("ja", "日本語")]
+FIRST_NON_LATIN = "el"
+
+# matches, install, open, language (label), menu (label), « This site is also in … », « Switch ». The third link is « VPN » everywhere.
+T = {
+    "fr": ("Matchs", "Installer", "Ouvrir Ralenti", "Langue", "Menu", "Ce site existe aussi en français", "Y aller"),
+    "en": ("Matches", "Install", "Open Ralenti", "Language", "Menu", "This site is also in English", "Switch"),
+    "de": ("Spiele", "Installieren", "Ralenti öffnen", "Sprache", "Menü", "Diese Seite gibt es auch auf Deutsch", "Wechseln"),
+    "es": ("Partidos", "Instalar", "Abrir Ralenti", "Idioma", "Menú", "Este sitio también está en español", "Cambiar"),
+    "it": ("Partite", "Installa", "Apri Ralenti", "Lingua", "Menu", "Questo sito è anche in italiano", "Passa"),
+    "pt": ("Jogos", "Instalar", "Abrir o Ralenti", "Língua", "Menu", "Este site também está em português", "Mudar"),
+    "pt-BR": ("Jogos", "Instalar", "Abrir o Ralenti", "Idioma", "Menu", "Este site também está em português do Brasil", "Mudar"),
+    "nl": ("Wedstrijden", "Installeren", "Ralenti openen", "Taal", "Menu", "Deze site is er ook in het Nederlands", "Wisselen"),
+    "tr": ("Maçlar", "Yükle", "Ralenti’yi aç", "Dil", "Menü", "Bu site Türkçe olarak da var", "Geç"),
+    "el": ("Αγώνες", "Εγκατάσταση", "Άνοιγμα του Ralenti", "Γλώσσα", "Μενού", "Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"),
+    "ar": ("المباريات", "التثبيت", "افتح Ralenti", "اللغة", "القائمة", "هذا الموقع متاح أيضًا بالعربية", "انتقل"),
+    "th": ("แมตช์", "ติดตั้ง", "เปิด Ralenti", "ภาษา", "เมนู", "เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"),
+    "ja": ("試合", "インストール", "Ralentiを開く", "言語", "メニュー", "このサイトは日本語でもご覧いただけます", "切り替える"),
+    "vi": ("Trận đấu", "Cài đặt", "Mở Ralenti", "Ngôn ngữ", "Menu", "Trang này cũng có bằng tiếng Việt", "Chuyển"),
+}
+RTL = {"ar"}
+
+
+def _mirror(css: str) -> str:
+    """The same rules turned round under html[dir=rtl] (web/rtl_css.py)."""
+    import sys
+    from pathlib import Path
+    web = str(Path(__file__).resolve().parents[2] / "web")
+    if web not in sys.path:
+        sys.path.insert(0, web)
+    import rtl_css
+    return rtl_css.mirror(css)
+
+
+def code(lang: str) -> str:
+    """The short form on a phone: FR, EN… and PT-BR."""
+    return lang.upper()
+
+
+def home(lang: str) -> str:
+    """The language's home, from the site's root (French at the root)."""
+    return "" if lang == "fr" else lang.lower() + "/"
+
+
+def site_bar(lang: str, up: str, pages: dict = None) -> tuple:
+    """(html, css) of the bar for a page in lang; up leads from the page to the site's root."""
+    pages = pages if pages is not None else {l: up + home(l) for l, _ in NAMES}
+    m, i, o, lab, menu, _, _ = T[lang]
+    links = (f'<a href="{up}match/">{escape(m)}</a>'
+             f'<a href="{up}{home(lang)}#installer">{escape(i)}</a>'
+             f'<a href="{up}{home(lang)}vpn/">VPN</a>')
+    items = []
+    for l, name in NAMES:
+        if l not in pages:
+            continue
+        cur = ' aria-current="page"' if l == lang else ""
+        sep = ' class="sb-sep"' if l == FIRST_NON_LATIN else ""
+        d = ' dir="rtl"' if l in RTL else ""
+        items.append(f'<li{sep}><a href="{escape(pages[l])}" hreflang="{l}" lang="{l}"{d}{cur}>{escape(name)}</a></li>')
+    name = dict(NAMES)[lang]
+    hints = {l: T[l][5:7] for l in pages if l != lang}
+    html = f"""<header class="sb" data-lang="{lang}">
+  <div class="sb-row">
+    <a class="sb-brand" href="{up}{home(lang)}"><img src="{up}assets/logo.svg" alt="" width="96" height="32"><span>Ralenti</span></a>
+    <nav class="sb-links" aria-label="Ralenti">{links}</nav>
+    <div class="sb-end">
+      <details class="sb-lang">
+        <summary aria-label="{escape(lab)}: {escape(name)}"><span class="sb-long">{escape(name)}</span><span class="sb-short">{code(lang)}</span></summary>
+        <ul class="sb-menu">{"".join(items)}</ul>
+      </details>
+      <a class="sb-open" href="{up}web/">{escape(o)}</a>
+      <details class="sb-more">
+        <summary aria-label="{escape(menu)}"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
+        <div class="sb-panel">{links}<a class="sb-open-m" href="{up}web/">{escape(o)}</a></div>
+      </details>
+    </div>
+  </div>
+</header>
+<script>{SCRIPT.replace("$pages", json.dumps(pages)).replace("$hints", json.dumps(hints, ensure_ascii=False)).replace("$lang", lang)}</script>
+"""
+    return html, CSS + _mirror(CSS)
+
+
+SCRIPT = """
+(function () {
+  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  function close(d, focus) { if (d.open) { d.open = false; if (focus) d.querySelector("summary").focus(); } }
+  [].forEach.call(all, function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      [].forEach.call(all, function (o) { if (o !== d) o.open = false; });
+      var cur = d.querySelector("[aria-current]");
+      if (cur && d.matches(":focus-within")) cur.focus();
+    });
+    d.addEventListener("keydown", function (e) {
+      var items = [].slice.call(d.querySelectorAll(".sb-menu a, .sb-panel a")), at = items.indexOf(document.activeElement);
+      if (e.key === "Escape") { close(d, true); e.preventDefault(); }
+      else if (d.open && (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Home" || e.key === "End")) {
+        var next = e.key === "Home" ? 0 : e.key === "End" ? items.length - 1
+          : at < 0 ? (e.key === "ArrowDown" ? 0 : items.length - 1) : (at + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+        items[next].focus(); e.preventDefault();
+      }
+    });
+  });
+  document.addEventListener("click", function (e) { [].forEach.call(all, function (d) { if (!d.contains(e.target)) d.open = false; }); });
+  // A language picked here is kept: the root sends there next time.
+  [].forEach.call(bar.querySelectorAll(".sb-menu a"), function (a) {
+    a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
+  });
+  // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
+  var pages = $pages, hints = $hints, pick;
+  try { pick = localStorage.getItem("lang"); } catch (e) {}
+  if (pick) return;
+  var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "$lang"; })[0];
+  if (!want || want === "$lang" || !hints[want]) return;
+  var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
+  line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
+  line.appendChild(document.createTextNode(hints[want][0] + " · "));
+  go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
+  go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
+  no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", "$lang"); } catch (e) {} line.remove(); });
+  line.appendChild(go); line.appendChild(no);
+  bar.insertBefore(line, bar.firstChild);
+})();
+"""
+
+CSS = """
+  /* The site's bar (sitebar.py). */
+  .sb { position: sticky; top: 0; z-index: 10; background: rgba(10, 22, 16, .94); padding-top: env(safe-area-inset-top); font-family: Barlow, system-ui, sans-serif; }
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .sb { background: rgba(10, 22, 16, .72); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
+  }
+  .sb-row { max-width: 74rem; margin: 0 auto; box-sizing: border-box; min-height: 4.2rem; display: flex; align-items: center; gap: .6rem 1.5rem;
+    padding: .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-right)) .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-left)); }
+  .sb-brand { display: flex; align-items: center; gap: .7rem; min-height: 2.75rem; color: #fff; text-decoration: none; flex: none; }
+  .sb-brand img { height: clamp(1.8rem, 1.4rem + 1.2vw, 2.4rem); width: auto; }
+  .sb-brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); text-transform: uppercase; line-height: 1; }
+  .sb-links { display: flex; gap: .2rem; flex: 1; }
+  .sb-links a, .sb-panel a { color: #fff; text-decoration: none; font-weight: 500; font-size: 1.05rem; padding: 0 .85rem; min-height: 2.75rem; display: inline-flex; align-items: center; border-radius: 999px; }
+  .sb-end { display: flex; align-items: center; gap: .75rem; margin-left: auto; }
+  .sb details { position: relative; }
+  .sb summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; box-sizing: border-box;
+    color: #fff; border: 1px solid var(--line, #2C3D33); border-radius: 999px; padding: 0 1.1rem; font-weight: 600; font-size: 1rem; }
+  .sb summary::-webkit-details-marker { display: none; }
+  .sb-lang summary::after { content: ""; width: .4rem; height: .4rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.12rem) rotate(45deg); }
+  .sb-lang[open] summary::after { transform: translateY(.1rem) rotate(-135deg); }
+  .sb-short { display: none; }
+  .sb-menu { position: absolute; right: 0; top: calc(100% + .45rem); z-index: 20; margin: 0; padding: .45rem; list-style: none; min-width: 15rem;
+    background: #15221B; border: 1px solid var(--line, #2C3D33); border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.5); max-height: calc(100vh - 6rem); overflow: auto; }
+  .sb-menu li.sb-sep { border-top: 1px solid var(--line, #2C3D33); margin-top: .3rem; padding-top: .3rem; }
+  .sb-menu a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; padding: 0 .8rem; border-radius: 8px; color: #fff; text-decoration: none; font-size: 1rem; }
+  .sb-menu a[aria-current] { background: var(--accent, #C6F135); color: var(--on-accent, #0A1610); font-weight: 600; }
+  .sb-menu a[aria-current]::after { content: "✓"; }
+  .sb-open, .sb-open-m { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.4rem; border-radius: 999px; background: var(--accent, #C6F135); color: var(--on-accent, #0A1610) !important; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .sb-more { display: none; }
+  .sb-more summary { width: 2.75rem; padding: 0; justify-content: center; background: #15221B; border-color: transparent; }
+  .sb-panel { position: absolute; right: 0; top: calc(100% + .45rem); z-index: 20; width: 15rem; display: flex; flex-direction: column; gap: .2rem; padding: .6rem;
+    background: #15221B; border: 1px solid var(--line, #2C3D33); border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+  .sb-panel .sb-open-m { justify-content: center; margin-top: .4rem; }
+  .sb-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .2rem .5rem; padding: .4rem 1rem; font-size: .92rem;
+    color: var(--muted, #A7B3AC); border-bottom: 1px solid var(--line, #2C3D33); }
+  .sb-hint a { color: var(--accent, #C6F135); font-weight: 600; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .3rem; }
+  .sb-hint button { background: none; border: 0; color: var(--muted, #A7B3AC); font: inherit; font-size: 1.1rem; min-width: 2.75rem; min-height: 2.75rem; cursor: pointer; }
+  @media (hover: hover) {
+    .sb-links a:hover, .sb-panel a:not(.sb-open-m):hover, .sb-menu a:not([aria-current]):hover { background: var(--panel, #13241B); }
+    .sb summary:hover { border-color: #fff; }
+    .sb-open:hover, .sb-open-m:hover { background: #fff; }
+  }
+  /* Narrower: the links go into the ☰ menu, the language shows its code. */
+  @media (max-width: 60rem) {
+    .sb-links, .sb-open { display: none; }
+    .sb-more { display: block; }
+    .sb-long { display: none; }
+    .sb-short { display: inline; }
+    .sb-end { gap: .5rem; }
+    .sb-lang summary { padding: 0 .9rem; }
+  }
+"""

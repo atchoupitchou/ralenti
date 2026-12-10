@@ -357,13 +357,10 @@ $alternates
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${up}assets/icon.svg" type="image/svg+xml">
 <style>$css$extra</style>
+<style>$sitebar_css</style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="$root"><img src="${up}assets/logo.svg" alt="" width="96" height="32"><span>Ralenti</span></a>
-  </div>
-</header>
+$sitebar
 <main class="wrap doc">
 $body
 </main>
@@ -380,7 +377,8 @@ def page(lang, path, title, description, body, up, langs=None):
     t = T[lang]
     langs = LANGS if langs is None else langs
     alternates = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}/{build.path(l)}{path}">' for l in langs)
-    return build.rtl_html(PAGE.substitute(code=lang, og_code=lang.lower(), self=build.path(lang) + path, title=escape(title),
+    bar, bar_css = build.sitebar.site_bar(lang, up, {l: up + build.path(l) + path for l in langs})
+    return build.rtl_html(PAGE.substitute(sitebar=bar, sitebar_css=bar_css, code=lang, og_code=lang.lower(), self=build.path(lang) + path, title=escape(title),
                            description=escape(description), up=up, root=up + build.path(lang), alternates=alternates,
                            css=styles(up), extra=EXTRA_CSS, body=body, home=t["home"], countries=t["i_title"],
                            legal=t["legal"], privacy=t["privacy"], about=t["about"]), lang)

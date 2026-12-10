@@ -101,41 +101,12 @@
   :focus { outline: none; }
   :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-  /* Header: stays on top, translucent where the browser can blur behind it. */
-  .top { position: sticky; top: 0; z-index: 10; background: rgba(10, 22, 16, .94); border-bottom: 1px solid transparent; padding-top: env(safe-area-inset-top); }
-  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-    .top { background: rgba(10, 22, 16, .72); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
-  }
-  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: .6rem 1rem; flex-wrap: wrap; min-height: 4.2rem; padding-top: .55rem; padding-bottom: .55rem; }
-  .brand { display: flex; align-items: center; gap: .7rem; color: #fff; text-decoration: none; }
-  .brand img { height: clamp(1.8rem, 1.4rem + 1.2vw, 2.4rem); width: auto; }
-  .brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); text-transform: uppercase; line-height: 1; }
-  nav.langs { display: flex; gap: .15rem; }
-  .lang-pick { position: relative; }
-  .lang-btn { display: none; }
-  /* On a phone the twelve languages don't fit on a line: one button with the current one opens the list.
-     Only once the head script has run (data-device), so without scripts the links still wrap in view. */
-  @media (max-width: 52rem) {
-    nav.langs { flex-wrap: wrap; }
-    html[data-device] .lang-btn { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; padding: 0 .9rem; border-radius: 999px;
-      background: var(--panel); color: #fff; border: 1px solid var(--line); font: 600 .95rem Barlow, system-ui, sans-serif; cursor: pointer; }
-    html[data-device] .lang-btn::after { content: ""; width: .4rem; height: .4rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.12rem) rotate(45deg); }
-    html[data-device] .lang-pick.open .lang-btn::after { transform: translateY(.1rem) rotate(-135deg); }
-    html[data-device] nav.langs { position: absolute; right: 0; top: calc(100% + .4rem); z-index: 20; width: 13.5rem;
-      display: none; grid-template-columns: repeat(3, 1fr); gap: .3rem; padding: .5rem; background: #13241B; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 50px rgba(0,0,0,.5); }
-    html[data-device] .lang-pick.open nav.langs { display: grid; }
-    html[data-device] nav.langs a { min-height: 2.75rem; display: flex; align-items: center; justify-content: center; }
-  }
-  nav.langs a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: .9rem; padding: .35rem .55rem; border-radius: 999px; min-width: 2.4rem; text-align: center; }
-  nav.langs a[aria-current] { color: var(--on-accent); background: var(--accent); }
-
   /* Buttons: at least 44 px high, side by side when they fit. */
   .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.6rem; }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3.2rem; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 1.1rem; padding: .7rem 1.5rem; border-radius: 999px; text-decoration: none; transition: background-color .15s, transform .15s; }
   .btn.ghost { background: var(--panel); color: #fff; border: 1px solid var(--line); }
   .btn:active { transform: scale(.98); }
   @media (hover: hover) {
-    nav.langs a:not([aria-current]):hover { color: #fff; background: var(--panel); }
     .btn:hover { background: #fff; color: var(--on-accent); }
   }
   @media (max-width: 30rem) { .actions .btn { flex: 1 1 100%; } }
@@ -225,9 +196,6 @@
   html[data-device="desk"] .devices a[data-dev="desk"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 
   /* On the root, for a browser in another language: a bar offering its own page. */
-  .lang-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem 1.2rem; background: var(--panel2); border-bottom: 1px solid var(--line); padding: .55rem var(--gutter); padding-top: calc(.55rem + env(safe-area-inset-top)); font-size: .95rem; }
-  .lang-hint a { font-weight: 600; }
-  .lang-hint button { background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; padding: .3rem .4rem; min-height: 2.2rem; }
 
   /* Every competition, by sport. */
   .sports { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin-top: 1.6rem; }
@@ -259,24 +227,130 @@
     unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; }
   :lang(ar) * { letter-spacing: normal !important; }
 html[dir=rtl] .wrap { padding-left: max(var(--gutter), env(safe-area-inset-right)); padding-right: max(var(--gutter), env(safe-area-inset-left)); }
-@media (max-width: 52rem) {
-html[dir=rtl][data-device] nav.langs { left: 0; right: auto; }
-}
 html[dir=rtl] ol.steps li { padding-left: 0; padding-right: 3.2rem; }
 html[dir=rtl] ol.steps li::before { left: auto; right: 0; }
 html[dir=rtl] ul.plain { padding-left: 0; padding-right: 1.2rem; }
 </style>
+<style>
+  /* The site's bar (sitebar.py). */
+  .sb { position: sticky; top: 0; z-index: 10; background: rgba(10, 22, 16, .94); padding-top: env(safe-area-inset-top); font-family: Barlow, system-ui, sans-serif; }
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .sb { background: rgba(10, 22, 16, .72); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
+  }
+  .sb-row { max-width: 74rem; margin: 0 auto; box-sizing: border-box; min-height: 4.2rem; display: flex; align-items: center; gap: .6rem 1.5rem;
+    padding: .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-right)) .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-left)); }
+  .sb-brand { display: flex; align-items: center; gap: .7rem; min-height: 2.75rem; color: #fff; text-decoration: none; flex: none; }
+  .sb-brand img { height: clamp(1.8rem, 1.4rem + 1.2vw, 2.4rem); width: auto; }
+  .sb-brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); text-transform: uppercase; line-height: 1; }
+  .sb-links { display: flex; gap: .2rem; flex: 1; }
+  .sb-links a, .sb-panel a { color: #fff; text-decoration: none; font-weight: 500; font-size: 1.05rem; padding: 0 .85rem; min-height: 2.75rem; display: inline-flex; align-items: center; border-radius: 999px; }
+  .sb-end { display: flex; align-items: center; gap: .75rem; margin-left: auto; }
+  .sb details { position: relative; }
+  .sb summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; box-sizing: border-box;
+    color: #fff; border: 1px solid var(--line, #2C3D33); border-radius: 999px; padding: 0 1.1rem; font-weight: 600; font-size: 1rem; }
+  .sb summary::-webkit-details-marker { display: none; }
+  .sb-lang summary::after { content: ""; width: .4rem; height: .4rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.12rem) rotate(45deg); }
+  .sb-lang[open] summary::after { transform: translateY(.1rem) rotate(-135deg); }
+  .sb-short { display: none; }
+  .sb-menu { position: absolute; right: 0; top: calc(100% + .45rem); z-index: 20; margin: 0; padding: .45rem; list-style: none; min-width: 15rem;
+    background: #15221B; border: 1px solid var(--line, #2C3D33); border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.5); max-height: calc(100vh - 6rem); overflow: auto; }
+  .sb-menu li.sb-sep { border-top: 1px solid var(--line, #2C3D33); margin-top: .3rem; padding-top: .3rem; }
+  .sb-menu a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; padding: 0 .8rem; border-radius: 8px; color: #fff; text-decoration: none; font-size: 1rem; }
+  .sb-menu a[aria-current] { background: var(--accent, #C6F135); color: var(--on-accent, #0A1610); font-weight: 600; }
+  .sb-menu a[aria-current]::after { content: "✓"; }
+  .sb-open, .sb-open-m { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.4rem; border-radius: 999px; background: var(--accent, #C6F135); color: var(--on-accent, #0A1610) !important; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .sb-more { display: none; }
+  .sb-more summary { width: 2.75rem; padding: 0; justify-content: center; background: #15221B; border-color: transparent; }
+  .sb-panel { position: absolute; right: 0; top: calc(100% + .45rem); z-index: 20; width: 15rem; display: flex; flex-direction: column; gap: .2rem; padding: .6rem;
+    background: #15221B; border: 1px solid var(--line, #2C3D33); border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+  .sb-panel .sb-open-m { justify-content: center; margin-top: .4rem; }
+  .sb-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .2rem .5rem; padding: .4rem 1rem; font-size: .92rem;
+    color: var(--muted, #A7B3AC); border-bottom: 1px solid var(--line, #2C3D33); }
+  .sb-hint a { color: var(--accent, #C6F135); font-weight: 600; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .3rem; }
+  .sb-hint button { background: none; border: 0; color: var(--muted, #A7B3AC); font: inherit; font-size: 1.1rem; min-width: 2.75rem; min-height: 2.75rem; cursor: pointer; }
+  @media (hover: hover) {
+    .sb-links a:hover, .sb-panel a:not(.sb-open-m):hover, .sb-menu a:not([aria-current]):hover { background: var(--panel, #13241B); }
+    .sb summary:hover { border-color: #fff; }
+    .sb-open:hover, .sb-open-m:hover { background: #fff; }
+  }
+  /* Narrower: the links go into the ☰ menu, the language shows its code. */
+  @media (max-width: 60rem) {
+    .sb-links, .sb-open { display: none; }
+    .sb-more { display: block; }
+    .sb-long { display: none; }
+    .sb-short { display: inline; }
+    .sb-end { gap: .5rem; }
+    .sb-lang summary { padding: 0 .9rem; }
+  }
+html[dir=rtl] .sb-row { padding-left: max(var(--gutter, 1.25rem), env(safe-area-inset-right)); padding-right: max(var(--gutter, 1.25rem), env(safe-area-inset-left)); }
+html[dir=rtl] .sb-end { margin-left: 0; margin-right: auto; }
+html[dir=rtl] .sb-menu { left: 0; right: auto; }
+html[dir=rtl] .sb-panel { left: 0; right: auto; }
+</style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="./"><img src="../assets/logo.svg" alt="" width="96" height="32"><span>Ralenti</span></a>
-    <div class="lang-pick">
-      <button class="lang-btn" type="button" aria-expanded="false" aria-controls="langs" aria-label="Ngôn ngữ">VI</button>
-      <nav class="langs" id="langs" aria-label="Ngôn ngữ"><a href="../" hreflang="fr" lang="fr">FR</a><a href="../en/" hreflang="en" lang="en">EN</a><a href="../de/" hreflang="de" lang="de">DE</a><a href="../es/" hreflang="es" lang="es">ES</a><a href="../it/" hreflang="it" lang="it">IT</a><a href="../pt/" hreflang="pt" lang="pt">PT</a><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">BR</a><a href="../nl/" hreflang="nl" lang="nl">NL</a><a href="../tr/" hreflang="tr" lang="tr">TR</a><a href="../el/" hreflang="el" lang="el">EL</a><a href="../ja/" hreflang="ja" lang="ja">JA</a><a href="../th/" hreflang="th" lang="th">TH</a><a href="../vi/" hreflang="vi" lang="vi" aria-current="page">VI</a><a href="../ar/" hreflang="ar" lang="ar">AR</a></nav>
+<header class="sb" data-lang="vi">
+  <div class="sb-row">
+    <a class="sb-brand" href="../vi/"><img src="../assets/logo.svg" alt="" width="96" height="32"><span>Ralenti</span></a>
+    <nav class="sb-links" aria-label="Ralenti"><a href="../match/">Trận đấu</a><a href="../vi/#installer">Cài đặt</a><a href="../vi/vpn/">VPN</a></nav>
+    <div class="sb-end">
+      <details class="sb-lang">
+        <summary aria-label="Ngôn ngữ: Tiếng Việt"><span class="sb-long">Tiếng Việt</span><span class="sb-short">VI</span></summary>
+        <ul class="sb-menu"><li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="../en/" hreflang="en" lang="en">English</a></li><li><a href="../es/" hreflang="es" lang="es">Español</a></li><li><a href="../" hreflang="fr" lang="fr">Français</a></li><li><a href="../it/" hreflang="it" lang="it">Italiano</a></li><li><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="../pt/" hreflang="pt" lang="pt">Português (Portugal)</a></li><li><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="../vi/" hreflang="vi" lang="vi" aria-current="page">Tiếng Việt</a></li><li><a href="../tr/" hreflang="tr" lang="tr">Türkçe</a></li><li class="sb-sep"><a href="../el/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="../ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li><li><a href="../th/" hreflang="th" lang="th">ไทย</a></li><li><a href="../ja/" hreflang="ja" lang="ja">日本語</a></li></ul>
+      </details>
+      <a class="sb-open" href="../web/">Mở Ralenti</a>
+      <details class="sb-more">
+        <summary aria-label="Menu"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
+        <div class="sb-panel"><a href="../match/">Trận đấu</a><a href="../vi/#installer">Cài đặt</a><a href="../vi/vpn/">VPN</a><a class="sb-open-m" href="../web/">Mở Ralenti</a></div>
+      </details>
     </div>
   </div>
 </header>
+<script>
+(function () {
+  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  function close(d, focus) { if (d.open) { d.open = false; if (focus) d.querySelector("summary").focus(); } }
+  [].forEach.call(all, function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      [].forEach.call(all, function (o) { if (o !== d) o.open = false; });
+      var cur = d.querySelector("[aria-current]");
+      if (cur && d.matches(":focus-within")) cur.focus();
+    });
+    d.addEventListener("keydown", function (e) {
+      var items = [].slice.call(d.querySelectorAll(".sb-menu a, .sb-panel a")), at = items.indexOf(document.activeElement);
+      if (e.key === "Escape") { close(d, true); e.preventDefault(); }
+      else if (d.open && (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Home" || e.key === "End")) {
+        var next = e.key === "Home" ? 0 : e.key === "End" ? items.length - 1
+          : at < 0 ? (e.key === "ArrowDown" ? 0 : items.length - 1) : (at + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+        items[next].focus(); e.preventDefault();
+      }
+    });
+  });
+  document.addEventListener("click", function (e) { [].forEach.call(all, function (d) { if (!d.contains(e.target)) d.open = false; }); });
+  // A language picked here is kept: the root sends there next time.
+  [].forEach.call(bar.querySelectorAll(".sb-menu a"), function (a) {
+    a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
+  });
+  // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
+  var pages = {"de": "../de/", "en": "../en/", "es": "../es/", "fr": "../", "it": "../it/", "nl": "../nl/", "pt": "../pt/", "pt-BR": "../pt-br/", "vi": "../vi/", "tr": "../tr/", "el": "../el/", "ar": "../ar/", "th": "../th/", "ja": "../ja/"}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  try { pick = localStorage.getItem("lang"); } catch (e) {}
+  if (pick) return;
+  var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "vi"; })[0];
+  if (!want || want === "vi" || !hints[want]) return;
+  var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
+  line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
+  line.appendChild(document.createTextNode(hints[want][0] + " · "));
+  go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
+  go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
+  no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", "vi"); } catch (e) {} line.remove(); });
+  line.appendChild(go); line.appendChild(no);
+  bar.insertBefore(line, bar.firstChild);
+})();
+</script>
+
 
 <main class="wrap">
   <div class="hero split">
@@ -423,18 +497,6 @@ html[dir=rtl] ul.plain { padding-left: 0; padding-right: 1.2rem; }
   <div class="wrap">Ralenti · <a href="../web/">ralenti.app/web</a> · <a href="../nouveautes/">Có gì mới</a> · <a href="../vi/vpn/">VPN</a> · <a href="../vi/a-propos/">Giới thiệu</a> · <a href="../vi/mentions-legales/">Thông tin pháp lý</a> · <a href="../vi/confidentialite/">Quyền riêng tư</a> · <a href="https://github.com/atchoupitchou/ralenti">mã nguồn</a> · Phông chữ Big Shoulders và Barlow theo giấy phép SIL Open Font License</div>
 </footer>
 <script>
-  // On a phone, the language button opens and closes the list; a tap elsewhere or Escape closes it.
-  (function () {
-    var pick = document.querySelector(".lang-pick"), btn = pick.querySelector(".lang-btn");
-    function set(open) { pick.classList.toggle("open", open); btn.setAttribute("aria-expanded", open); }
-    btn.addEventListener("click", function (e) { e.stopPropagation(); set(!pick.classList.contains("open")); });
-    document.addEventListener("click", function (e) { if (!pick.contains(e.target)) set(false); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && pick.classList.contains("open")) { set(false); btn.focus(); } });
-  })();
-  // A language picked in the header is kept for the next visit to the root.
-  document.querySelectorAll("nav.langs a").forEach(a => a.addEventListener("click", () => {
-    try { localStorage.setItem("lang", a.hreflang); } catch (e) {}
-  }));
   // Picking another device shows its button and its steps, here and on the next visit.
   document.querySelectorAll("[data-dev]").forEach(a => a.addEventListener("click", e => {
     e.preventDefault();
