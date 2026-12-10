@@ -31,6 +31,7 @@ sealed interface Screen {
     data class MatchDetail(val id: String, val fmt: String? = null) : Screen
     data object Sources : Screen
     data object Settings : Screen
+    data object SpoilerSettings : Screen  // Settings › Playback, focus on the checked spoilers choice
     data object LeagueSettings : Screen   // Settings, focus on the leagues' checked preset
     data object Vpn : Screen         // the VPN offers
     data object Country : Screen     // where the TV watches from, and what you see
@@ -52,6 +53,7 @@ class Actions(
     val openClubs: (String) -> Unit = {},
     val setLocal: (Boolean) -> Unit = {},  // my country: only what plays here; everywhere: locks included
     val openCountry: () -> Unit = {},
+    val openSpoilers: () -> Unit = openSettings,
 )
 
 @Composable
@@ -118,6 +120,7 @@ fun App(vm: AppViewModel) {
         openSources = { push(Screen.Sources) },
         openSettings = { push(Screen.Settings) },
         openLeagueSettings = { push(Screen.LeagueSettings) },
+        openSpoilers = { push(Screen.SpoilerSettings) },
         openUrl = { url -> Launcher.openUrl(ctx, url, state.prefs.player) },
         openUpdate = { if (stack.last() != Screen.Update) push(Screen.Update) },
         openClubs = { lg -> if (stack.last() !is Screen.Clubs) push(Screen.Clubs(lg)) },
@@ -148,9 +151,9 @@ fun App(vm: AppViewModel) {
                 Screen.Vpn -> VpnScreen(state)
                 Screen.Country -> CountryScreen(state, onScope = { all -> vm.updatePrefs { it.copy(onlyHere = !all) } },
                     onOffers = { push(Screen.Vpn) })
-                Screen.Settings, Screen.LeagueSettings -> SettingsScreen(state, vm::updatePrefs, onDone = { stack = stack.dropLast(1) },
+                Screen.Settings, Screen.LeagueSettings, Screen.SpoilerSettings -> SettingsScreen(state, vm::updatePrefs, onDone = { stack = stack.dropLast(1) },
                     onCheckUpdate = { vm.checkUpdate(manual = true) }, onOpenUpdate = actions.openUpdate,
-                    intoLeagues = s == Screen.LeagueSettings)
+                    intoLeagues = s == Screen.LeagueSettings, intoSpoilers = s == Screen.SpoilerSettings)
                 Screen.Update -> if (state.update == null) pop() else
                     UpdateScreen(state, onInstall = vm::installUpdate, onLater = { stack = stack.dropLast(1) })
                 is Screen.Player -> {

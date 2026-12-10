@@ -425,6 +425,8 @@ private fun TopBar(state: UiState, actions: Actions, clubs: Pair<String, () -> U
         // A new version: one press to install it, no Downloader. Red, icon only: the row has no room left.
         if (state.update != null) TopButton(Icons.Default.Refresh, stringResource(R.string.update_short), actions.openUpdate,
             top, compact = true, highlight = true)
+        // Spoiler-free on: said next to the switch, else the plain thumbnails look like a bug (UX). OK opens the setting.
+        if (state.prefs.spoilerFree) TopButton(null, stringResource(R.string.spoiler_free), actions.openSpoilers, top)
         // My country (only what plays where YouTube sees us) or everywhere (locks included): one press switches.
         ScopeSwitch(!state.prefs.onlyHere, { actions.setLocal(!state.prefs.onlyHere) }, top)
         // Icons only; the name shows while the button has focus.

@@ -608,17 +608,25 @@ private enum class SettingsTab(val title: Int, val icon: ImageVector) {
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: () -> Unit,
-                   onCheckUpdate: () -> Unit = {}, onOpenUpdate: () -> Unit = {}, intoLeagues: Boolean = false) {
-    var tab by rememberSaveable { mutableStateOf(if (AppLanguage.reopen) SettingsTab.Highlights else SettingsTab.Leagues) }
+                   onCheckUpdate: () -> Unit = {}, onOpenUpdate: () -> Unit = {}, intoLeagues: Boolean = false,
+                   intoSpoilers: Boolean = false) {
+    var tab by rememberSaveable { mutableStateOf(when {
+        AppLanguage.reopen -> SettingsTab.Highlights
+        intoSpoilers -> SettingsTab.Player
+        else -> SettingsTab.Leagues
+    }) }
     LaunchedEffect(Unit) { AppLanguage.reopen = false }
     val tabFocus = remember { SettingsTab.entries.associateWith { FocusRequester() } }
     var inContent by remember { mutableStateOf(false) }
     val aboutFirst = remember { FocusRequester() }
-    val leaguesFirst = remember { FocusRequester() }
-    val langFirst = remember { FocusRequester() }      // the checked app language   // the checked preset
+    val leaguesFirst = remember { FocusRequester() }   // the checked preset
+    val langFirst = remember { FocusRequester() }      // the checked app language
+    val spoilersFirst = remember { FocusRequester() }  // the checked spoilers choice
     // From the home's "More competitions": straight onto the checked preset, else the menu.
     LaunchedEffect(Unit) {
         if (intoLeagues) repeat(5) { withFrameNanos { }; if (runCatching { leaguesFirst.requestFocus() }.isSuccess) return@LaunchedEffect }
+        // From the home's « Spoiler-free » mark: onto the checked spoilers choice.
+        if (intoSpoilers) repeat(5) { withFrameNanos { }; if (runCatching { spoilersFirst.requestFocus() }.isSuccess) return@LaunchedEffect }
         runCatching { tabFocus.getValue(tab).requestFocus() }
     }
     // Back inside a tab goes up to the menu first.
@@ -653,7 +661,7 @@ fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: (
             when (tab) {
                 SettingsTab.Leagues -> leaguesTab(state, update, leaguesFirst)
                 SettingsTab.Highlights -> highlightsTab(state, update, langFirst)
-                SettingsTab.Player -> playerTab(state, update)
+                SettingsTab.Player -> playerTab(state, update, spoilersFirst)
                 SettingsTab.Vpn -> vpnTab(state, update)
                 SettingsTab.News -> newsTab(state, update)
                 SettingsTab.About -> aboutTab(state, update, onCheckUpdate, onOpenUpdate, aboutFirst,
@@ -723,16 +731,18 @@ private fun LazyListScope.highlightsTab(state: UiState, update: ((Prefs) -> Pref
     }
 }
 
-private fun LazyListScope.playerTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit) {
+private fun LazyListScope.playerTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit, spoilersFirst: FocusRequester) {
     val p = state.prefs
     // The scores, with what is played: the tab before is the language panel since 0.18.
     item {
         Section(stringResource(R.string.spoilers), stringResource(R.string.spoilers_h)) {
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                SmallTile(!p.spoilerFree, stringResource(R.string.show_everything), stringResource(R.string.show_everything_h)) {
+                SmallTile(!p.spoilerFree, stringResource(R.string.show_everything), stringResource(R.string.show_everything_h),
+                    modifier = if (!p.spoilerFree) Modifier.focusRequester(spoilersFirst) else Modifier) {
                     update { it.copy(spoilerFree = false) }
                 }
-                SmallTile(p.spoilerFree, stringResource(R.string.spoiler_free), stringResource(R.string.spoiler_free_h)) {
+                SmallTile(p.spoilerFree, stringResource(R.string.spoiler_free), stringResource(R.string.spoiler_free_h),
+                    modifier = if (p.spoilerFree) Modifier.focusRequester(spoilersFirst) else Modifier) {
                     update { it.copy(spoilerFree = true) }
                 }
             }
@@ -868,9 +878,10 @@ private fun LazyListScope.aboutTab(state: UiState, update: ((Prefs) -> Prefs) ->
 }
 
 @Composable
-private fun SmallTile(selected: Boolean, title: String, hint: String, width: Dp = 200.dp, onClick: () -> Unit) {
+private fun SmallTile(selected: Boolean, title: String, hint: String, width: Dp = 200.dp,
+                      modifier: Modifier = Modifier, onClick: () -> Unit) {
     // Room for a two-line hint, never cut.
-    OptionTile(selected, onClick, width = width, height = 84.dp) {
+    OptionTile(selected, onClick, modifier = modifier, width = width, height = 84.dp) {
         Text(title, color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
         Text(hint, color = Muted, fontSize = 13.sp, lineHeight = 16.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
