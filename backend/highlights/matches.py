@@ -517,15 +517,18 @@ def _game(league: str, g: sqlite3.Row) -> dict:
 
 
 def schedules(db: sqlite3.Connection, current: dict[str, list[dict]], now: int | None = None) -> dict[str, list[dict]]:
-    """league -> every game of this season's rounds before the current one, so that a league page
-    shows a played round whole even when a game of it has no page yet ("résumé bientôt")."""
+    """league -> every game of this season's rounds before the current one (all of them once the season is
+    over), so that a league page shows a played round whole even when a game of it has no page yet
+    ("résumé bientôt") or no video any more (its score only)."""
     from .rounds import season_start
     now = now or int(time.time())
     out: dict[str, list[dict]] = {}
-    for league, games in current.items():
+    for league in COMPETITIONS:
+        games = current.get(league)
         md = games[0].get("matchday") if games else None
-        if not md:
+        if games and not md:
             continue
+        md = md or 10 ** 6  # no round to come (the season is over): every round played
         start = season_start(league, datetime.fromtimestamp(now, timezone.utc))
         rows = db.execute("SELECT * FROM fd_matches WHERE league=? AND matchday < ? AND kickoff >= ? "
                           "AND COALESCE(stage, 'REGULAR_SEASON') IN ('REGULAR_SEASON', 'LEAGUE_STAGE') "

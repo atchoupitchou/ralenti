@@ -7,6 +7,7 @@ taken as the reader's own; a small script adds "plays in your country" from geo.
 """
 
 EN = {
+    "comp_here": ('{n} competition has its pages here · the app follows {k}', '{n} competitions have their pages here · the app follows {k}'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "en", "og_locale": "en_GB", "home": "/en/", "vpn": "/en/vpn/",
     # Dates: weekdays from Monday, months from January.
     "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -146,6 +147,7 @@ EN["ordinal"] = ordinal_en
 
 ES = dict(EN)
 ES.update({
+    "comp_here": ('{n} competición tiene sus páginas aquí · la app sigue {k}', '{n} competiciones tienen sus páginas aquí · la app sigue {k}'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "es", "og_locale": "es_ES", "home": "/es/", "vpn": "/es/vpn/",
     "days": ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"],
     "days_short": ["lun.", "mar.", "mié.", "jue.", "vie.", "sáb.", "dom."],
@@ -261,6 +263,7 @@ ES.update({
 
 PT = dict(EN)
 PT.update({
+    "comp_here": ('{n} competição tem as suas páginas aqui · a app acompanha {k}', '{n} competições têm as suas páginas aqui · a app acompanha {k}'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "pt", "og_locale": "pt_PT", "home": "/pt/", "vpn": "/pt/vpn/",
     "days": ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"],
     "days_short": ["seg.", "ter.", "qua.", "qui.", "sex.", "sáb.", "dom."],
@@ -379,6 +382,7 @@ PT.update({
 # Brazil: the same, with Brazil's words (scope: a variant of pt, for the Brasileirão).
 PT_BR = dict(PT)
 PT_BR.update({
+    "comp_here": ('{n} competição tem suas páginas aqui · o app acompanha {k}', '{n} competições têm suas páginas aqui · o app acompanha {k}'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "pt-BR", "og_locale": "pt_BR", "home": "/pt-br/", "vpn": "/pt-br/vpn/",
     "long_date": "{wd}, {d} de {month} de {y}",
     "fmt": {"short": "Gols", "extended": "Melhores momentos", "condensed": "Jogo condensado"},
@@ -432,6 +436,7 @@ PT_BR.update({
 
 DE = dict(EN)
 DE.update({
+    "comp_here": ('{n} Wettbewerb hat hier seine Seiten · die App verfolgt {k}', '{n} Wettbewerbe haben hier ihre Seiten · die App verfolgt {k}'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "de", "og_locale": "de_DE", "home": "/de/", "vpn": "/de/vpn/",
     "keep_case": True,  # German nouns keep their capital inside a sentence
     "days": ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"],
@@ -552,6 +557,7 @@ DE.update({
 
 IT = dict(EN)
 IT.update({
+    "comp_here": ('{n} competizione ha qui le sue pagine · l’app ne segue {k}', '{n} competizioni hanno qui le loro pagine · l’app ne segue {k}'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "it", "og_locale": "it_IT", "home": "/it/", "vpn": "/it/vpn/",
     "days": ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"],
     "days_short": ["lun.", "mar.", "mer.", "gio.", "ven.", "sab.", "dom."],
@@ -668,6 +674,7 @@ IT.update({
 
 NL = dict(EN)
 NL.update({
+    "comp_here": ('{n} competitie heeft hier haar pagina’s · de app volgt er {k}', '{n} competities hebben hier hun pagina’s · de app volgt er {k}'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "nl", "og_locale": "nl_NL", "home": "/nl/", "vpn": "/nl/vpn/",
     "days": ["maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag", "zondag"],
     "days_short": ["ma", "di", "wo", "do", "vr", "za", "zo"],
@@ -784,6 +791,7 @@ NL.update({
 # written so that no name takes one (« Premier League özetleri », « Ülkeler: … »).
 TR = dict(EN)
 TR.update({
+    "comp_here": ('{n} turnuvanın burada sayfaları var · uygulama {k} turnuvayı takip ediyor', '{n} turnuvanın burada sayfaları var · uygulama {k} turnuvayı takip ediyor'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "tr", "og_locale": "tr_TR", "home": "/tr/", "vpn": "/tr/vpn/",
     "keep_case": True,  # Python lowers « İ » badly; the texts start as they should
     "days": ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"],
@@ -911,6 +919,7 @@ html:lang(ja) :is(h1, h2, h3, .r .s, .fc b, details.old summary b, details.nx su
 
 JA = dict(EN)
 JA.update({
+    "comp_here": ('{n}大会のページがここにあります · アプリは{k}大会を追っています', '{n}大会のページがここにあります · アプリは{k}大会を追っています'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "ja", "og_locale": "ja_JP", "home": "/ja/", "vpn": "/ja/vpn/", "css": CSS_JA,
     "keep_case": True, "sep": "、", "cities": EN["cities"],
     "gap": "", "comma": " ", "stadium_sep": "、",  # « 3953バージョンを掲載 », « Hull City – Tottenham 12月14日（月） »
@@ -1029,6 +1038,7 @@ html:lang(th) :is(h1, h2, h3) { font-family: "Big Shoulders", "Noto Sans Thai", 
 # Thai dates in the Buddhist era (พ.ศ. 2569), as Intl writes them; seasons stay « 2026-27 ».
 TH = dict(EN)
 TH.update({
+    "comp_here": ('มี {n} รายการที่มีหน้าในเว็บนี้ · แอปติดตาม {k} รายการ', 'มี {n} รายการที่มีหน้าในเว็บนี้ · แอปติดตาม {k} รายการ'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "th", "og_locale": "th_TH", "home": "/th/", "vpn": "/th/vpn/", "css": CSS_TH,
     "keep_case": True, "era": 543, "cities": EN["cities"],
     "sep": " ", "comma": " ", "stadium_sep": ", ",  # Thai separates with spaces, not commas
@@ -1141,6 +1151,7 @@ TH.update({
 # Vietnamese: dates as Intl writes them (Chủ Nhật, 13 tháng 12, 2026); months are numbers.
 VI = dict(EN)
 VI.update({
+    "comp_here": ('{n} giải đấu có trang tại đây · ứng dụng theo dõi {k} giải', '{n} giải đấu có trang tại đây · ứng dụng theo dõi {k} giải'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "vi", "og_locale": "vi_VN", "home": "/vi/", "vpn": "/vi/vpn/",
     "keep_case": False, "cities": EN["cities"],  # « (NBC Sports; xem được ở: Mỹ …) »
     "days": ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ Nhật"],
@@ -1258,6 +1269,7 @@ html:lang(el) :is(h1, h2, h3, .r .s, .fc b, details.old summary b, details.nx su
 # Greek: months in the genitive after a day (13 Δεκεμβρίου 2026), as Intl writes them.
 EL = dict(EN)
 EL.update({
+    "comp_here": ('{n} διοργάνωση έχει εδώ τις σελίδες της · η εφαρμογή παρακολουθεί {k}', '{n} διοργανώσεις έχουν εδώ τις σελίδες τους · η εφαρμογή παρακολουθεί {k}'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "el", "og_locale": "el_GR", "home": "/el/", "vpn": "/el/vpn/", "css": CSS_EL,
     "keep_case": False, "lang_lower": True, "cities": EN["cities"],
     "days": ["Δευτέρα", "Τρίτη", "Τετάρτη", "Πέμπτη", "Παρασκευή", "Σάββατο", "Κυριακή"],
@@ -1381,6 +1393,7 @@ CSS_AR = """
 
 AR = dict(EN)
 AR.update({
+    "comp_here": ('بطولة واحدة لها صفحات هنا · التطبيق يتابع {k}', 'بطولتان لهما صفحات هنا · التطبيق يتابع {k}', '{n} بطولات لها صفحات هنا · التطبيق يتابع {k}', '{n} بطولة لها صفحات هنا · التطبيق يتابع {k}'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "ar", "og_locale": "ar_AR", "home": "/ar/", "vpn": "/ar/vpn/", "css": CSS_AR, "dir": "rtl",
     "keep_case": True, "sep": "، ", "comma": "، ", "cities": EN["cities"],
     "days": ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"],

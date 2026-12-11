@@ -26,6 +26,8 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sitebar  # noqa: E402  the site's bar, one source with the install site (web)
 import match_texts  # noqa: E402  the texts of every language but French
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "backend"))
+from highlights.catalog import LEAGUES as APP_LEAGUES  # noqa: E402  every competition the app follows
 
 # The language being written, set by set_lang() for each pass of build(): "fr" under /match/, "en" under
 # /en/match/ (the same slugs). French pages answer "where can I watch it from France"; English ones say
@@ -419,7 +421,8 @@ STYLE = """
 html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; color: #fff; font: 400 clamp(1rem, .94rem + .3vw, 1.125rem)/1.6 Barlow, system-ui, sans-serif; }
 a { color: var(--accent); text-underline-offset: .18em; }
-.wrap { max-width: 62rem; margin: 0 auto; padding: 0 max(var(--gutter), env(safe-area-inset-left)) 0 max(var(--gutter), env(safe-area-inset-right)); }
+.wrap { max-width: 74rem; margin: 0 auto; padding: 0 max(var(--gutter), env(safe-area-inset-left)) 0 max(var(--gutter), env(safe-area-inset-right)); }
+.wrap p { max-width: 46rem; }  /* the site's column (the bar, the homes), sentences at a reading width (UX) */
 h1, h2 { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; text-transform: uppercase; line-height: 1.02; margin: 0; text-wrap: balance; }
 h1 { font-size: clamp(2.2rem, 1.4rem + 3.6vw, 3.8rem); }
 h2 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem); margin: 2.6rem 0 1rem; }
@@ -1667,12 +1670,17 @@ def index_page(leagues: list[dict]) -> str:
     n_games = sum(sum(1 for gs in x["rounds"].values() for g in gs if g.get("videos")) for x in leagues)
     n_versions = sum(len(g["videos"]) for x in leagues for gs in x["rounds"].values() for g in gs if g.get("videos"))
     fr = L == "fr"
+    # How many competitions have pages, beside how many the app follows (the user, 11 Dec 2026): « 9 compétitions »
+    # alone read as all that Ralenti offers.
+    followed = len(APP_LEAGUES)
     if fr:
-        syn = (f'<p class="syn2"><b>{len(leagues)} compétitions</b> · <b>{n_games} matchs</b> · <b>{n_versions} versions</b> '
-               "recensées · mis à jour toutes les 15 min</p>")
+        syn = (f'<p class="syn2">{len(leagues)} compétition{"s ont leurs" if len(leagues) > 1 else " a ses"} pages ici · '
+               f'l’appli en suit {followed}</p>'
+               f'<p class="syn2"><b>{n_games} matchs</b> · <b>{n_versions} versions</b> recensées · mis à jour toutes les 15 min</p>')
     else:
-        syn = (f'<p class="syn2"><b>{plural("n_competitions", len(leagues))}</b> · <b>{plural("n_games", n_games)}</b> · '
-               f'<b>{plural("n_versions", n_versions)}</b>{"" if L == "fr" else TEXTS[L].get("gap", " ")}{T("listed")}</p>')
+        syn = (f'<p class="syn2">{plural("comp_here", len(leagues), k=followed)}</p>'
+               f'<p class="syn2"><b>{plural("n_games", n_games)}</b> · '
+               f'<b>{plural("n_versions", n_versions)}</b>{TEXTS[L].get("gap", " ")}{T("listed")}</p>')
 
     # Every club, for the finder: name, key, competition, competition's name.
     clubs = sorted({(t["name"], t["key"], x["league"], league_names(x["league"])[0])
@@ -1855,6 +1863,16 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
         # The league page first: the breadcrumb links a round only if that page shows it (older rounds drop off).
         lpage = league_page(league, [m for _, m in games], current, schedule) if has_page else ""
         shown_ids = set(re.findall(r'id="([^"]+)"', lpage))
+        # A match page only for a game its league page links to, so that no page is out of reach and the
+        # counts (« 679 matchs ») are those of the pages (UX, 11 Dec 2026).
+        linked = set(re.findall(rf'href="{re.escape(P())}/match/{league}/([^/"#]+)/"', lpage))
+        if L == "fr":
+            for g, m in games:
+                if m["slug"] not in linked:
+                    print(f"  {league}/{m['slug']}: mis de côté (pas dans la page de la ligue)", file=sys.stderr)
+        games = [(g, m) for g, m in games if m["slug"] in linked]
+        for x in pool.values():  # the « next game » links, only to pages written
+            x["page"] = x["page"] and x["slug"] in linked
         for i, (g, m) in enumerate(games):
             here = round_label(m)
             near = sorted((o for _, o in games if o is not m and round_label(o) == here), key=lambda o: o["date"])
