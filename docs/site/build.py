@@ -2173,7 +2173,10 @@ NEWS_PAGE = """<!DOCTYPE html>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <style>
   @font-face { font-family: "Big Shoulders"; src: url("../assets/big_shoulders_extrabold.ttf"); font-weight: 800; font-display: swap; }
-  @font-face { font-family: Barlow; src: url("../assets/barlow_regular.ttf"); font-display: swap; }
+  @font-face { font-family: Barlow; src: url("../assets/barlow_regular.ttf"); font-weight: 400; font-display: swap; }
+  /* The bar's language and « Ouvrir Ralenti » are semibold: without this face the browser thickened the regular one,
+     wider than on the other pages (UX). */
+  @font-face { font-family: Barlow; src: url("../assets/barlow_semibold.ttf"); font-weight: 600; font-display: swap; }
   :root { color-scheme: dark; }
   body { margin: 0; background: #0A1610; color: #fff; font: 17px/1.5 Barlow, system-ui, sans-serif; }
   /* The site's column, as under the bar on the other pages (UX: the title sat at 352 px, not on the logo's line); the
