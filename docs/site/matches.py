@@ -88,6 +88,12 @@ def plural(key: str, n: int, **kw) -> str:
     return form.format(n=n, **kw)
 
 
+def score(h, a, sep: str = "-") -> str:
+    """« 0-2 », each number by its team: right to left, a mark on each side of the separator, else the digits
+    and the hyphen make one left-to-right run and the home team's goals land by the away team (UX, 11 Dec 2026)."""
+    return f"{h}\u200f{sep}\u200f{a}" if rtl() else f"{h}{sep}{a}"
+
+
 def rtl() -> bool:
     return L != "fr" and TEXTS[L].get("dir") == "rtl"
 
@@ -779,7 +785,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
     else:
         date = T("date", d=d.day, month=TEXTS[L]["months"][d.month - 1], y=d.year + TEXTS[L].get("era", 0))
         title = T("title_official" if official else "title", name=name, league=lname, date=date,
-                  score=f" ({s['home']}-{s['away']})" if s else "")
+                  score=f" ({score(s['home'], s['away'])})" if s else "")
         desc = T("desc", name=name, league=lname, date=long_date(d), n=len(vids))
 
     def info(v: dict) -> str:
@@ -861,7 +867,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
         all_v, disc = T("all_versions", n=len(vids)), T("discover")
     body = f"""{crumbs_nav(crumbs)}
 <h1>{h1.replace(" – ", "\u00a0– ")}</h1>
-{f'<p class="score">{s["home"]} – {s["away"]}</p>' if s else ''}
+{f'<p class="score">{score(s["home"], s["away"], " – ")}</p>' if s else ''}
 <p class="sub">{e(lname)} · {day}{kickoff(m["date"])}</p>
 {here_html}
 {facts(m, league, nxt or {})}
@@ -1187,7 +1193,7 @@ def must_see(games: list[dict]) -> dict | None:
 
 def game_name(g: dict, score: bool = True) -> str:
     sc = g.get("score")
-    return f'{g["home"]["name"]} – {g["away"]["name"]}' + (f' {sc["home"]}-{sc["away"]}' if score and sc else "")
+    return f'{g["home"]["name"]} – {g["away"]["name"]}' + (f' {globals()["score"](sc["home"], sc["away"])}' if score and sc else "")
 
 
 def short_label(label: str) -> str:
@@ -1242,7 +1248,7 @@ def row(league: str, g: dict) -> str:
     wd = f"{day_short(d)}<br>{t}" if t else ""
     inner = (f'<span class="t">{wd}</span>'
              f'<span class="h{hw}">{e(g["home"]["name"])}</span>'
-             f'<span class="s">{h}-{a}</span>' if h is not None else
+             f'<span class="s">{score(h, a)}</span>' if h is not None else
              f'<span class="t">{wd}</span>'
              f'<span class="h">{e(g["home"]["name"])}</span><span class="s">–</span>')
     inner += f'<span class="{aw.strip()}">{e(g["away"]["name"])}</span>'
@@ -1954,7 +1960,7 @@ def team_page(slug: str, name: str, games: list[dict], upcoming: list[dict], ima
                         f'<span class="t">{day_short(d)} {d.day}<br>{hm(d)}</span>'
                         f'<span class="c" data-when="{e(when_txt)}">{dot(g["league"])}{e(names[g["league"]][0])}</span>'
                         f'<span class="h{me_h}">{e(g["home"]["name"])}</span>'
-                        f'<span class="s">{"–" if h is None else f"{h}-{a}"}</span>'
+                        f'<span class="s">{"–" if h is None else score(h, a)}</span>'
                         f'<span class="{me_a}">{e(g["away"]["name"])}</span><span class="v">{vtxt}</span></a>')
     crumbs = crumbs_nav([("Ralenti", "/" if L == "fr" else f"/{L}/"), (explore(), f"{P()}/match/"), (name, None)])
     body = (f"<style>{LEAGUE_CSS}{TEAM_CSS}</style>\n{crumbs}\n<div class=\"tm\"><h1>{e(tt('h1', name))}</h1>"
