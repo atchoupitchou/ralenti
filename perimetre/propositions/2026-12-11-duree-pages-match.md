@@ -102,3 +102,21 @@
 
 **Le n° 4** reste comme aujourd'hui (pas de page pour un match sans vidéo), en attendant
 l'utilisateur.
+
+## N° 4 tranché par l'utilisateur (11 décembre 2026)
+Ses mots : « oui, d'accord pour le score sans page. l'ancienne adresse de la page (donc supprimée)
+donc plutôt envoyer une 404 qu'une redirection d'après gemini, non ? »
+
+**Retenu :**
+- le match reste dans la liste de sa journée, avec son score, sans lien ;
+- son ancienne adresse répond **404**, sans redirection.
+
+C'est la réponse franche pour Google : une redirection en masse vers une page plus générale est
+traitée comme une « soft 404 ». En plus, une redirection en HTML sur GitHub Pages répond 200.
+
+**Pour que les liens partagés ne laissent pas le visiteur sans issue :** la page 404 du site
+(`404.html`, générée par `docs/site/build.py`, côté web) lit l'adresse demandée.
+- Pour `/<langue>/match/<ligue>/<slug>/`, elle affiche, dans la langue de l'adresse : « Ce match
+  n'a plus de résumé en ligne. » et un lien vers la page de la ligue
+  (`/<langue>/match/<ligue>/`).
+- Le statut reste 404. La même aide sert aux journées tombées.
