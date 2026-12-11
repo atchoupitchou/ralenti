@@ -37,7 +37,7 @@ T: dict[str, dict[str, str]] = {
         how="Comment l’installer",
         get_atv="Pour Android TV et Google TV. S’installe depuis la télé en quelques minutes.",
         get_phone="Pour les téléphones Android. S’installe en une minute.",
-        open="Ouvrir Ralenti",
+        open="Regarder",  # the bar's button, the same word (UX, 11 Dec 2026)
         get_tv="Rien à installer : Ralenti s’ouvre dans le navigateur de la télé. Ajoute-le aux favoris pour le"
                " retrouver.",
         get_ios="Rien à installer : ouvre Ralenti dans Safari, puis <b>Partager → Sur l’écran d’accueil</b>.",
@@ -163,7 +163,7 @@ T: dict[str, dict[str, str]] = {
         how="How to install it",
         get_atv="For Android TV and Google TV. Installs from the TV in a few minutes.",
         get_phone="For Android phones. Installs in a minute.",
-        open="Open Ralenti",
+        open="Watch",  # the bar's button, the same word (UX, 11 Dec 2026)
         get_tv="Nothing to install: Ralenti opens in the TV’s browser. Bookmark it to find it again.",
         get_ios="Nothing to install: open Ralenti in Safari, then <b>Share → Add to Home Screen</b>.",
         open_web="Watch in the browser",
@@ -286,7 +286,7 @@ T: dict[str, dict[str, str]] = {
         how="So wird’s installiert",
         get_atv="Für Android TV und Google TV. In wenigen Minuten vom Fernseher aus installiert.",
         get_phone="Für Android-Handys. In einer Minute installiert.",
-        open="Ralenti öffnen",
+        open="Ansehen",  # the bar's button, the same word (UX, 11 Dec 2026)
         get_tv="Nichts zu installieren: Ralenti öffnet sich im Browser des Fernsehers. Leg ein Lesezeichen an, "
                "um es wiederzufinden.",
         get_ios="Nichts zu installieren: Öffne Ralenti in Safari, dann <b>Teilen → Zum Home-Bildschirm</b>.",
@@ -415,7 +415,7 @@ T: dict[str, dict[str, str]] = {
         how="Cómo instalarla",
         get_atv="Para Android TV y Google TV. Se instala desde la tele en unos minutos.",
         get_phone="Para móviles Android. Se instala en un minuto.",
-        open="Abrir Ralenti",
+        open="Ver",  # the bar's button, the same word (UX, 11 Dec 2026)
         get_tv="Nada que instalar: Ralenti se abre en el navegador de la tele. Añádelo a favoritos para "
                "encontrarlo.",
         get_ios="Nada que instalar: abre Ralenti en Safari y luego <b>Compartir → Añadir a pantalla de "
@@ -540,7 +540,7 @@ T: dict[str, dict[str, str]] = {
         how="Come installarla",
         get_atv="Per Android TV e Google TV. Si installa dalla TV in pochi minuti.",
         get_phone="Per smartphone Android. Si installa in un minuto.",
-        open="Apri Ralenti",
+        open="Guarda",  # the bar's button, the same word (UX, 11 Dec 2026)
         get_tv="Niente da installare: Ralenti si apre nel browser della TV. Aggiungilo ai preferiti per "
                "ritrovarlo.",
         get_ios="Niente da installare: apri Ralenti in Safari, poi <b>Condividi → Aggiungi alla schermata "
@@ -666,7 +666,7 @@ T: dict[str, dict[str, str]] = {
         how="Como instalar",
         get_atv="Para Android TV e Google TV. Instala-se a partir da TV em poucos minutos.",
         get_phone="Para telemóveis Android. Instala-se num minuto.",
-        open="Abrir o Ralenti",
+        open="Ver",  # the bar's button, the same word (UX, 11 Dec 2026)
         get_tv="Nada para instalar: o Ralenti abre no navegador da TV. Adiciona-o aos favoritos para o "
                "encontrares.",
         get_ios="Nada para instalar: abre o Ralenti no Safari e depois <b>Partilhar → Adicionar ao ecrã "
@@ -788,7 +788,7 @@ T: dict[str, dict[str, str]] = {
         how='Como instalar',
         get_atv='Para Android TV e Google TV. Instala direto na TV em poucos minutos.',
         get_phone='Para celulares Android. Instala em um minuto.',
-        open='Abrir o Ralenti',
+        open="Assistir",  # the bar's button, the same word (UX, 11 Dec 2026)
         get_tv='Nada para instalar: o Ralenti abre no navegador da TV. Salve nos favoritos para achar depois.',
         get_ios='Nada para instalar: abra o Ralenti no Safari e depois <b>Compartilhar → Adicionar à Tela de Início</b>.',
         open_web="Assistir no navegador",
@@ -898,7 +898,7 @@ T: dict[str, dict[str, str]] = {
         how="วิธีติดตั้ง",
         get_atv="สำหรับ Android TV และ Google TV ติดตั้งจากทีวีได้ในไม่กี่นาที",
         get_phone="สำหรับมือถือ Android ติดตั้งเสร็จในหนึ่งนาที",
-        open="เปิด Ralenti",
+        open="ดูเลย",  # the bar's button, the same word (UX, 11 Dec 2026)
         get_tv="ไม่ต้องติดตั้งอะไร Ralenti เปิดในเบราว์เซอร์ของทีวีได้เลย บุ๊กมาร์กไว้เพื่อกลับมาเปิดอีกครั้ง",
         get_ios="ไม่ต้องติดตั้งอะไร เปิด Ralenti ใน Safari แล้วแตะ <b>แชร์ → เพิ่มไปยังหน้าจอโฮม</b>",
         open_web="ดูในเบราว์เซอร์",
@@ -1023,7 +1023,7 @@ T: dict[str, dict[str, str]] = {
         how="Cách cài đặt",
         get_atv="Cho Android TV và Google TV. Cài ngay trên TV trong vài phút.",
         get_phone="Cho điện thoại Android. Cài trong một phút.",
-        open="Mở Ralenti",
+        open="Xem",  # the bar's button, the same word (UX, 11 Dec 2026)
         get_tv="Không cần cài gì: Ralenti mở trong trình duyệt của TV. Lưu dấu trang để mở lại.",
         get_ios="Không cần cài gì: mở Ralenti trong Safari, rồi chọn <b>Chia sẻ → Thêm vào MH chính</b>.",
         open_web="Xem trên trình duyệt",
@@ -1152,7 +1152,7 @@ T: dict[str, dict[str, str]] = {
         how="Zo installeer je hem",
         get_atv="Voor Android TV en Google TV. Installeer hem in een paar minuten vanaf de tv.",
         get_phone="Voor Android-telefoons. Installeren duurt een minuut.",
-        open="Open Ralenti",
+        open="Kijken",  # the bar's button, the same word (UX, 11 Dec 2026)
         get_tv="Niets te installeren: Ralenti opent in de browser van de tv. Zet hem bij je bladwijzers om "
                "hem terug te vinden.",
         get_ios="Niets te installeren: open Ralenti in Safari en kies dan <b>Deel → Zet op beginscherm</b>.",
@@ -1276,7 +1276,7 @@ T: dict[str, dict[str, str]] = {
         how="Nasıl kurulur",
         get_atv="Android TV ve Google TV için. Televizyondan birkaç dakikada kurulur.",
         get_phone="Android telefonlar için. Bir dakikada kurulur.",
-        open="Ralenti’yi aç",
+        open="İzle",  # the bar's button, the same word (UX, 11 Dec 2026)
         get_tv="Kurulacak bir şey yok: Ralenti televizyonun tarayıcısında açılır. Tekrar bulmak için yer "
                "imlerine ekle.",
         get_ios="Kurulacak bir şey yok: Ralenti’yi Safari’de aç, sonra <b>Paylaş → Ana Ekrana Ekle</b>.",
@@ -1401,7 +1401,7 @@ T: dict[str, dict[str, str]] = {
         how="Πώς να την εγκαταστήσεις",
         get_atv="Για Android TV και Google TV. Εγκαθίσταται από την τηλεόραση σε λίγα λεπτά.",
         get_phone="Για κινητά Android. Εγκαθίσταται σε ένα λεπτό.",
-        open="Άνοιξε το Ralenti",
+        open="Δες",  # the bar's button, the same word (UX, 11 Dec 2026)
         get_tv="Τίποτα για εγκατάσταση: το Ralenti ανοίγει στον browser της τηλεόρασης. Βάλ’ το στους "
                "σελιδοδείκτες για να το ξαναβρίσκεις.",
         get_ios="Τίποτα για εγκατάσταση: άνοιξε το Ralenti στο Safari, μετά <b>Κοινοποίηση → Προσθήκη στην "
@@ -1529,7 +1529,7 @@ T: dict[str, dict[str, str]] = {
         how="طريقة التثبيت",
         get_atv="لـAndroid TV وGoogle TV. يُثبَّت من التلفزيون في بضع دقائق.",
         get_phone="لهواتف Android. يُثبَّت في دقيقة.",
-        open="افتح Ralenti",
+        open="شاهد",  # the bar's button, the same word (UX, 11 Dec 2026)
         get_tv="لا شيء لتثبيته: يفتح Ralenti في متصفح التلفزيون. أضفه إلى المفضلة لتجده مرة أخرى.",
         get_ios="لا شيء لتثبيته: افتح Ralenti في Safari، ثم <b>مشاركة ← إضافة إلى الشاشة الرئيسية</b>.",
         open_web="شاهد في المتصفح",
@@ -1648,7 +1648,7 @@ T: dict[str, dict[str, str]] = {
         how="インストール方法",
         get_atv="Android TVとGoogle TV向け。テレビから数分でインストールできます。",
         get_phone="Androidスマートフォン向け。1分でインストールできます。",
-        open="Ralentiを開く",
+        open="今すぐ見る",  # the bar's button, the same word (UX, 11 Dec 2026)
         get_tv="インストール不要：Ralentiはテレビのブラウザで開きます。ブックマークしておけば、すぐに戻れます。",
         get_ios="インストール不要：SafariでRalentiを開き、<b>共有 → ホーム画面に追加</b>を選びます。",
         open_web="ブラウザで見る",
@@ -2174,7 +2174,7 @@ NEWS_PAGE = """<!DOCTYPE html>
 <style>
   @font-face { font-family: "Big Shoulders"; src: url("../assets/big_shoulders_extrabold.ttf"); font-weight: 800; font-display: swap; }
   @font-face { font-family: Barlow; src: url("../assets/barlow_regular.ttf"); font-weight: 400; font-display: swap; }
-  /* The bar's language and « Ouvrir Ralenti » are semibold: without this face the browser thickened the regular one,
+  /* The bar's language and « Regarder » are semibold: without this face the browser thickened the regular one,
      wider than on the other pages (UX). */
   @font-face { font-family: Barlow; src: url("../assets/barlow_semibold.ttf"); font-weight: 600; font-display: swap; }
   :root { color-scheme: dark; }
