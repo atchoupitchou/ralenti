@@ -1881,7 +1881,7 @@ a.tr:hover { background: var(--panel); }
 @media (max-width: 40rem) {
   .tr { grid-template-columns: 1fr 2.6rem 1fr 2.2rem; gap: .2rem .4rem; }
   .tr .t, .tr .c { grid-row: 2; } .tr .c { grid-column: 1 / -1; font-weight: 400; } .tr .t { display: none; }
-  .tr .c::after { content: attr(data-when); } }
+  .tr .c::after { content: attr(data-when); margin-inline-start: -.45rem; } }
 """
 
 TEAM_JS = """(function () {
@@ -1962,7 +1962,7 @@ def team_page(slug: str, name: str, games: list[dict], upcoming: list[dict], ima
             + f"\n<script>{TEAM_JS}</script>")
     paths = {bar_code(l): team_url(slug, l) for l in LANGS}
     ld = [{"@context": "https://schema.org", "@type": "SportsTeam", "name": name.strip("⁨⁩"), "sport": "Soccer", "url": url}]
-    return page(tt("title", name), tt("desc", name, comps=join([names[lg][1] for lg in leagues])), url, body, ld,
+    return page(tt("title", name), tt("desc", name, comps=join([names[lg][0] for lg in leagues])), url, body, ld,
                 image=image, paths=paths)
 
 
@@ -1997,7 +1997,9 @@ def team_image(out: Path, slug: str, name: str, leagues: list[str], n: int) -> t
         dr.rounded_rectangle((x + 24, y + 26, x + 42, y + 44), radius=4, fill=DOTS.get(lg, "#888"))
         dr.text((x + 54, y + 35), label, font=mid, fill="#DFE7E2", anchor="lm")
         x += w + 92
-    dr.text((80, 545), f"{n} ▶   ralenti.app", font=small, fill="#A7B3AC")
+    dr.polygon([(80, 520), (80, 556), (110, 538)], fill="#C6F135")  # a play mark, then the games with highlights
+    dr.text((124, 538), str(n), font=small, fill="#FFFFFF", anchor="lm")
+    dr.text((124 + dr.textlength(str(n), font=small) + 36, 538), "ralenti.app", font=small, fill="#A7B3AC", anchor="lm")
     f.parent.mkdir(parents=True, exist_ok=True)
     im.save(f, "JPEG", quality=82, optimize=True)
     return (SITE + path, 1200, 630)
