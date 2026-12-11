@@ -277,7 +277,7 @@
     return feed.matches.filter(function (m) { return keys.indexOf(m.league) >= 0 && m.date >= since; }).length;
   }
 
-  var lastLoad = 0;
+  var lastLoad = 0, arrive = false;
   function loadFeed() {
     lastLoad = Date.now();
     var firstFeed = !feed;
@@ -289,6 +289,7 @@
       // The text itself, kept for a quick start after YouTube: no second copy made by stringify.
       try { sessionStorage.setItem(STORE + ".feed", text); } catch (e) { /* too big or private */ }
     }).catch(function (e) { feedError = e.message || String(e); }).then(function () {
+      arrive = firstFeed && !!feed && !TV;
       render();
       // On a TV the first games arrive after the header got the focus: the remote starts on them.
       if (TV && firstFeed && feed && !resumeFocus()) focusFirst();
@@ -766,7 +767,9 @@
   }
 
   function homeView() {
-    var root = el("div", { class: "wrap" }, header());
+    var root = el("div", { class: "wrap" + (arrive ? " arrive" : "") }, header());
+    arrive = false;
+    if (!feed && !feedError && !TV) { root.appendChild(skeleton()); return root; }
     if (!feed) {
       root.appendChild(el("div", { class: "empty" }, feedError ? t("feed_error", feedError) : t("loading"),
         feedError ? el("div", null, button({ class: "btn", onclick: loadFeed }, t("retry"))) : null));
@@ -892,6 +895,17 @@
     track.addEventListener("scroll", ends, { passive: true });
     requestAnimationFrame(ends);
     return row;
+  }
+  /** While the feed loads: two rows of grey cards that shimmer (UX, the user: « oui »), the word for screen readers. */
+  function skeleton() {
+    var row = function () {
+      var cards = [];
+      for (var i = 0; i < 6; i++) cards.push(el("div", { class: "card ph", "aria-hidden": "true" }, el("div", { class: "thumb shim" }),
+        el("div", { class: "txt" }, el("i", { class: "l shim" }), el("i", { class: "l2 shim" }))));
+      return el("section", { class: "home-row" }, el("i", { class: "row-h ph-h shim", "aria-hidden": "true" }),
+        el("div", { class: "hrow" }, el("div", { class: "hrow-track" }, cards)));
+    };
+    return el("div", { class: "skeleton", role: "status", "aria-busy": "true" }, el("span", { class: "sr" }, t("loading")), row(), row());
   }
   function webRows(root) {
     var data = tvShelves(true), firstRow = true;
