@@ -46,6 +46,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Pillow, for the team pages' link previews (matches.py team_image; without it, the site's picture)
+        run: pip install -q pillow || true
+
       - name: Crawl and build the feed
         working-directory: backend
         env:
