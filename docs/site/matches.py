@@ -1694,7 +1694,7 @@ FIND_JS = """(function () {
     if (!q) { list.hidden = true; return; }
     teams.filter(function (t) { return norm(t[0]).indexOf(q) >= 0; }).slice(0, 12).forEach(function (t) {
       var li = document.createElement("li"), a = document.createElement("a");
-      a.href = box.dataset.base + "/match/" + t[2] + "/" + (t[1] ? "?equipe=" + encodeURIComponent(t[1]) : "");
+      a.href = t[2].charAt(0) === "/" ? t[2] : box.dataset.base + "/match/" + t[2] + "/" + (t[1] ? "?equipe=" + encodeURIComponent(t[1]) : "");
       a.textContent = t[0];
       var sm = document.createElement("small"); sm.textContent = t[3]; a.appendChild(sm);
       li.appendChild(a); list.appendChild(li);
@@ -1726,15 +1726,24 @@ def index_page(leagues: list[dict]) -> str:
                f'<p class="syn2"><b>{plural("n_games", n_games)}</b> · '
                f'<b>{plural("n_versions", n_versions)}</b>{TEXTS[L].get("gap", " ")}{T("listed")}</p>')
 
-    # Every club, for the finder: name, key, competition, competition's name.
-    clubs = sorted({(t["name"], t["key"], x["league"], league_names(x["league"])[0])
-                    for x in leagues for gs in x["rounds"].values() for g in gs for t in (g["home"], g["away"])
-                    if t.get("key")}, key=lambda c: (norm_name(c[0]), c[3]))
+    # Every club, for the finder, first (the user via UX): its page, its competitions under its name.
+    by_club: dict[str, dict] = {}
+    for x in leagues:
+        for gs in x["rounds"].values():
+            for g in gs:
+                for t in (g["home"], g["away"]):
+                    cid = team_id(x["league"], t["key"]) if t.get("key") else None
+                    if cid and cid in CLUB_SLUG:
+                        c = by_club.setdefault(cid, {"names": {}, "leagues": set()})
+                        c["names"].setdefault(x["league"], t["name"]); c["leagues"].add(x["league"])
+    clubs = sorted(((c["names"].get(cid.split(":")[0]) or next(iter(c["names"].values())), "", team_url(CLUB_SLUG[cid]),
+                     " · ".join(league_names(lg)[0] for lg in sorted(c["leagues"], key=lambda lg: ORDER.index(lg) if lg in ORDER else 99)))
+                    for cid, c in by_club.items()), key=lambda c: norm_name(c[0]))
     # The competitions too, first (option B): no club key, the link opens the league.
     comps = [(league_names(x["league"])[0], "", x["league"],
               BADGES.get(x["league"], ("", "", ""))[2] if fr else TEXTS[L]["countries"].get(x["league"], ""))
              for x in leagues]
-    clubs = comps + clubs
+    clubs = clubs + comps
     find_l, find_ph = (("Cherche ton équipe ou ta compétition", "⌕ Cherche ton équipe ou ta compétition : PSG, Arsenal, Serie A…")
                        if fr else (T("find_any"), T("find_any_ph")))
     find = (f'<div class="find" hidden data-base="{P()}" data-teams="{e(json.dumps([list(c) for c in clubs], ensure_ascii=False))}">'
