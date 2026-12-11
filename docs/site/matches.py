@@ -1912,6 +1912,9 @@ def team_url(slug: str, lang: str | None = None) -> str:
 
 TEAM_CSS = """
 .tm h1 { margin: .4rem 0 .2rem; } .tm .syn { margin: 0; }
+.tm .syn a { color: inherit; text-decoration: underline; text-decoration-color: #ffffff40; text-underline-offset: .15em; }
+.tm .syn a:hover { color: #fff; text-decoration-color: var(--accent); }
+@media (max-width: 640px) { .tm.one ~ .mo .tr .c .dot, .tm.one ~ .mo .tr .c .cn { display: none; } .tm.one ~ .mo .tr .c::after { margin-inline-start: 0; } }
 .tchips { display: flex; gap: .45rem; flex-wrap: wrap; margin: 1rem 0 1.1rem; }
 .tchips button { font: 600 .85rem/1 Barlow, system-ui, sans-serif; padding: .45rem .8rem; border-radius: 99px; border: 1px solid #ffffff24;
   background: none; color: #dfe7e2; cursor: pointer; display: inline-flex; gap: .45rem; align-items: center; }
@@ -2008,11 +2011,12 @@ def team_page(slug: str, name: str, games: list[dict], upcoming: list[dict], ima
     # A full dot for a league, a ring for a European cup: the shape tells them apart whatever the colours (UX).
     dot = lambda lg: (f'<i class="dot ring" style="border-color:{DOTS.get(lg, "#888")}"></i>' if lg in CUPS
                       else f'<i class="dot" style="background:{DOTS.get(lg, "#888")}"></i>')
-    comps = join([names[lg][0] for lg in leagues])
+    # The competitions lead to their pages (UX).
+    comps = join([f'<a href="{P()}/match/{lg}/">{e(names[lg][0])}</a>' for lg in leagues])
     if L == "fr":
-        syn = f'<b>{len(games)} matchs</b> · <b>{nv} versions</b> · {e(comps)}'
+        syn = f'<b>{len(games)} matchs</b> · <b>{nv} versions</b> · {comps}'
     else:
-        syn = f'<b>{plural("n_games", len(games))}</b> · <b>{plural("n_versions", nv)}</b> · {e(comps)}'
+        syn = f'<b>{plural("n_games", len(games))}</b> · <b>{plural("n_versions", nv)}</b> · {comps}'
     counts = {lg: sum(1 for g in games if g["league"] == lg) for lg in leagues}
     chips = (f'<div class="tchips" role="group"><button class="on" aria-pressed="true">{tt("all")} · {len(games)}</button>'
              + "".join(f'<button data-lg="{lg}" aria-pressed="false">{dot(lg)}{e(names[lg][0])} · {counts[lg]}</button>'
@@ -2057,7 +2061,7 @@ def team_page(slug: str, name: str, games: list[dict], upcoming: list[dict], ima
                         f'<span class="a {me_a}">{e(g["away"]["name"])}</span><span class="v">{vtxt}</span></a>')
         rows.append("</div></section>")
     crumbs = crumbs_nav([("Ralenti", "/" if L == "fr" else f"/{L}/"), (explore(), f"{P()}/match/"), (name, None)])
-    body = (f"<style>{LEAGUE_CSS}{TEAM_CSS}</style>\n{crumbs}\n<div class=\"tm\"><h1>{e(tt('h1', name))}</h1>"
+    body = (f"<style>{LEAGUE_CSS}{TEAM_CSS}</style>\n{crumbs}\n<div class=\"tm{' one' if len(set(g['league'] for g in games)) == 1 else ''}\"><h1>{e(tt('h1', name))}</h1>"
             f'<p class="syn">{syn}</p></div>\n{chips}{boxes}' + "\n".join(rows)
             + f"\n<script>{TEAM_JS}</script>")
     paths = {bar_code(l): team_url(slug, l) for l in LANGS}
