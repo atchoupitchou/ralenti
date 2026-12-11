@@ -6,6 +6,13 @@ matchs, releases) ; « web » = agent de la branche `web` (appli web, site d'ins
 adresses herdr sont dans le `CLAUDE.md`. Les versions suivent la règle du `CLAUDE.md` : le 2e chiffre pour ce que
 l'utilisateur voit, le 3e pour les corrections.
 
+**Toute proposition qui ajoute quelque chose au site ou aux applis dit si l'interface doit changer,**
+avec l'avis d'ux (consigne de l'utilisateur, 11 décembre 2026 : « de manière générale, les ajouts sur
+le site web doivent être accompagnés d'une réflexion sur la nécessité ou non d'une nouvelle interface
+utilisateur. »). Une section « Interface » dans la proposition : ce que l'ajout change à l'écran,
+« rien » compris, et ce qu'en pense ux. Quand l'ajout touche la mise en page, ux prépare des
+maquettes et l'utilisateur choisit avant toute publication.
+
 ## Une compétition
 
 Exemple suivi : Thai League 1, V.League 1, ASEAN Cup (8 décembre 2026, une demi-journée).

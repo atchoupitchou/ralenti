@@ -3,7 +3,7 @@
 - **Décision de l'utilisateur** (10 décembre 2026, relayée par t1z) : « oui, asap. »
 - **Confié à :** android (t1q), qui possède `docs/site/matches.py`. La barre de site
   (`docs/site/sitebar.py`) est partagée avec web, qui est prévenu.
-- **Statut :** faites dans les 13 langues (android, branche match-en) ; ux a approuvé jusqu'au grec, l'arabe est en revue ; rien en ligne, attend le oui.
+- **Statut :** en ligne dans les 13 langues (main bd79223, 10 décembre 2026) ; llms.txt, robots.txt et IndexNow à jour.
 
 ## Pourquoi
 Les ~720 pages `/match/` n'existent qu'en français (`<html lang="fr">`, textes en dur). Or on y
