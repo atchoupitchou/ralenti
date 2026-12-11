@@ -202,7 +202,7 @@ internal fun leagueGroups(state: UiState): List<LeagueGroup> {
     val ess = essential.mapNotNull { k -> football.firstOrNull { it.key == k } }
     val byContinent = (football - ess.toSet()).groupBy { placeOf(it.key).region }
     val groups = mutableListOf<LeagueGroup>()
-    if (ess.isNotEmpty()) groups += LeagueGroup(stringResource(R.string.preset_essential), sportEmoji("football"), ess)
+    if (ess.isNotEmpty()) groups += LeagueGroup(stringResource(R.string.group_big5), sportEmoji("football"), ess)
     for (c in Continent.entries) byContinent[c]?.let { groups += LeagueGroup(regionName(c), null, it) }
     for ((sport, inSport) in sportsOf(leagues)) if (sport != "football")
         groups += LeagueGroup(sportName(sport), sportEmoji(sport), inSport)
