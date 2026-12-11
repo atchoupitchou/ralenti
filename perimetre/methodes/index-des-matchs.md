@@ -103,6 +103,8 @@ garde des conditions 2 à 4 quand un calendrier de journées existe.
   compétitions de `schedules.py` (690 vidéos sur 692 rattachées), Süper Lig, NBA (456 sur 456) ;
 - premier passage : 389 rejets NBA en trop (la source lisait 30 jours, le robot 75), sans effet
   visible ; correctif d0cf223, attend un oui ;
+- **point de départ (passage du 11/12, 13 h 45 UTC) :** 31 vidéos rejetées, dont 25 NBA (présaison ou
+  WNBA), 2 Saudi, 3 Süper Lig et 1 Ligue Europa ;
 - **bilan d'une semaine : vendredi 18 décembre 2026** (matchs hors index, taux de rattachement,
   `index_rejects`, reports manqués en Süper Lig) ;
 - pages de match de ces compétitions : dans le cadre de l'option B, après ce bilan.
