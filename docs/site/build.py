@@ -2502,22 +2502,24 @@ MOVED_PAGE = """<!DOCTYPE html>
 """
 
 # A match page that fell off the site (scope, 2026-12-11: plain 404, no redirect): the 404 page says so in the address's
-# language and leads to the competition. (message, link); the arrow turns in Arabic.
+# language, leads to the competition, and, quieter, to all the matches (UX). (message, competition, all matches); the
+# arrow turns in Arabic. GitHub Pages serves this one page for any address: absolute links, one bar per language in
+# <template>s (as on /nouveautes/), the address's language picked when it opens.
 GONE_MATCH = {
-    "fr": ("Ce match n’a plus de résumé en ligne.", "Voir les matchs de cette compétition →"),
-    "en": ("This match no longer has highlights online.", "See this competition’s matches →"),
-    "de": ("Für dieses Spiel gibt es keine Zusammenfassung mehr online.", "Zu den Spielen dieses Wettbewerbs →"),
-    "es": ("Este partido ya no tiene resumen en línea.", "Ver los partidos de esta competición →"),
-    "it": ("Questa partita non ha più gli highlights online.", "Vedi le partite di questa competizione →"),
-    "pt": ("Este jogo já não tem resumo disponível.", "Ver os jogos desta competição →"),
-    "pt-BR": ("Esta partida não tem mais os melhores momentos no ar.", "Ver as partidas desta competição →"),
-    "nl": ("Van deze wedstrijd staat geen samenvatting meer online.", "Bekijk de wedstrijden van deze competitie →"),
-    "tr": ("Bu maçın özeti artık yayında değil.", "Bu turnuvanın maçlarına bak →"),
-    "el": ("Αυτός ο αγώνας δεν έχει πια στιγμιότυπα online.", "Δες τους αγώνες αυτής της διοργάνωσης →"),
-    "ja": ("この試合のハイライトはもう公開されていません。", "この大会の試合を見る →"),
-    "th": ("แมตช์นี้ไม่มีไฮไลต์ออนไลน์แล้ว", "ดูแมตช์อื่นของรายการนี้ →"),
-    "vi": ("Trận này không còn video tóm tắt trên mạng.", "Xem các trận của giải này →"),
-    "ar": ("لم يعد ملخص هذه المباراة متاحًا على الإنترنت.", "شاهد مباريات هذه البطولة ←"),
+    "fr": ("Ce match n’a plus de résumé en ligne.", "Voir les matchs de cette compétition →", "Tous les matchs →"),
+    "en": ("This match no longer has highlights online.", "See this competition’s matches →", "All matches →"),
+    "de": ("Für dieses Spiel gibt es keine Zusammenfassung mehr online.", "Zu den Spielen dieses Wettbewerbs →", "Alle Spiele →"),
+    "es": ("Este partido ya no tiene resumen en línea.", "Ver los partidos de esta competición →", "Todos los partidos →"),
+    "it": ("Questa partita non ha più gli highlights online.", "Vedi le partite di questa competizione →", "Tutte le partite →"),
+    "pt": ("Este jogo já não tem resumo disponível.", "Ver os jogos desta competição →", "Todos os jogos →"),
+    "pt-BR": ("Esta partida não tem mais os melhores momentos no ar.", "Ver as partidas desta competição →", "Todas as partidas →"),
+    "nl": ("Van deze wedstrijd staat geen samenvatting meer online.", "Bekijk de wedstrijden van deze competitie →", "Alle wedstrijden →"),
+    "tr": ("Bu maçın özeti artık yayında değil.", "Bu turnuvanın maçlarına bak →", "Tüm maçlar →"),
+    "el": ("Αυτός ο αγώνας δεν έχει πια στιγμιότυπα online.", "Δες τους αγώνες αυτής της διοργάνωσης →", "Όλοι οι αγώνες →"),
+    "ja": ("この試合のハイライトはもう公開されていません。", "この大会の試合を見る →", "すべての試合 →"),
+    "th": ("แมตช์นี้ไม่มีไฮไลต์ออนไลน์แล้ว", "ดูแมตช์อื่นของรายการนี้ →", "แมตช์ทั้งหมด →"),
+    "vi": ("Trận này không còn video tóm tắt trên mạng.", "Xem các trận của giải này →", "Tất cả các trận →"),
+    "ar": ("لم يعد ملخص هذه المباراة متاحًا على الإنترنت.", "شاهد مباريات هذه البطولة ←", "كل المباريات ←"),
 }
 assert GONE_MATCH.keys() == set(LANGS)
 
@@ -2525,7 +2527,11 @@ assert GONE_MATCH.keys() == set(LANGS)
 def not_found_page() -> str:
     import json
     by_dir = {path(l).rstrip("/"): [l, *GONE_MATCH[l]] for l in LANGS}
-    return NOT_FOUND_PAGE.replace("$GONE", json.dumps(by_dir, ensure_ascii=False)).replace("$RTL", json.dumps(sorted(RTL)))
+    bars = [sitebar.site_bar(l, "/") for l in LANGS]
+    return (NOT_FOUND_PAGE.replace("$GONE", json.dumps(by_dir, ensure_ascii=False))
+            .replace("$RTL", json.dumps(sorted(RTL)))
+            .replace("$BARS", "\n".join(f'<template id="sb-{l}">{b[0]}</template>' for l, b in zip(LANGS, bars)))
+            .replace("$BAR_CSS", bars[0][1]))
 
 
 NOT_FOUND_PAGE = """<!DOCTYPE html>
@@ -2545,35 +2551,69 @@ NOT_FOUND_PAGE = """<!DOCTYPE html>
 </script>
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <style>
-  body { margin: 0; background: #0A1610; color: #fff; font: 1.1rem/1.6 system-ui, sans-serif; }
-  main { max-width: 38rem; margin: 0 auto; padding: 3rem 1.4rem; }
-  h1 { font-size: 1.6rem; margin: 0 0 1rem; }
-  p { color: #b9c4bd; } a { color: #c6f432; }
+  @font-face { font-family: "Big Shoulders"; src: url(/assets/big_shoulders_extrabold.ttf) format("truetype"); font-weight: 800; font-display: swap; }
+  @font-face { font-family: "Barlow"; src: url(/assets/barlow_regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Barlow"; src: url(/assets/barlow_semibold.ttf) format("truetype"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Fira Sans Extra Condensed"; src: url(/assets/fira_sans_extra_condensed_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+  @font-face { font-family: "Fira Sans"; src: url(/assets/fira_sans_regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Noto Sans JP"; src: url(/assets/noto_sans_jp_regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Noto Sans JP"; src: url(/assets/noto_sans_jp_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+  :root { color-scheme: dark; }
+  html { background: #0A1610; }
+  body { margin: 0; color: #fff; font: 400 clamp(1rem, .94rem + .3vw, 1.125rem)/1.6 Barlow, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 40rem; margin: 0 auto; padding: clamp(2rem, 1.4rem + 3vw, 4rem) clamp(1.1rem, .6rem + 2.5vw, 2.5rem) 4rem; }
+  h1 { font: 800 clamp(2rem, 1.4rem + 2.6vw, 3rem)/1.05 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; letter-spacing: .01em; margin: 0 0 1.2rem; text-wrap: balance; }
+  p { color: #A7B3AC; margin: 0 0 .8rem; }
+  a { color: #C6F432; }
+  .go { font-weight: 600; font-size: 1.15em; }
+  .go a { display: inline-block; padding: .5rem 0; }
+  .all a { color: #A7B3AC; display: inline-block; padding: .5rem 0; }
+  html:lang(el) body { font-family: "Fira Sans", Barlow, system-ui, sans-serif; }
+  html:lang(el) h1 { font-family: "Fira Sans Extra Condensed", "Big Shoulders", sans-serif; }
+  html:lang(ja) body { font-family: Barlow, "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; word-break: auto-phrase; line-break: strict; }
+  html:lang(ja) h1 { font-family: "Big Shoulders", "Noto Sans JP", sans-serif; line-height: 1.25; }
+  html:lang(th) body { font-family: Barlow, "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", Tahoma, sans-serif; }
+  html:lang(th) h1 { font-family: "Big Shoulders", "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", sans-serif; line-height: 1.35; }
 </style>
+<style>$BAR_CSS</style>
 </head>
 <body>
+$BARS
 <main>
 <h1>Page introuvable</h1>
-<p>Cette adresse n’existe pas, ou plus. <a href="/">Retour à ralenti.app</a></p>
-<p lang="en">This address doesn’t exist, or no longer does. <a href="/en/">Back to ralenti.app</a></p>
+<p>Cette adresse n’existe pas, ou plus. <a href="/">Retour à ralenti.app</a> · <a href="/match/">Tous les matchs</a></p>
+<p lang="en">This address doesn’t exist, or no longer does. <a href="/en/">Back to ralenti.app</a> · <a href="/en/match/">All matches</a></p>
 </main>
 <script>
-  // /match/<league>/<game>/ or /<lang>/match/<league>/<game>/: a match whose highlights left the site. The status stays 404.
+  // The address's language (its first folder, else French) gives the bar. Under match/: the competition, when the
+  // address names one and a match, then all the matches; the status stays 404.
   (function () {
-    var m = /^\\/(?:([a-z-]+)\\/)?match\\/([^\\/]+)\\/[^\\/]+\\/?$/.exec(location.pathname);
-    var t = m && $GONE[m[1] || ""];
-    if (!t) return;
+    var G = $GONE, RTL = $RTL, p = location.pathname;
+    var d = /^\\/([a-z]{2}(?:-[a-z]{2})?)\\//.exec(p), dir = d && G[d[1]] ? d[1] : "", t = G[dir];
     var h = document.documentElement, main = document.querySelector("main");
-    h.lang = t[0]; if ($RTL.indexOf(t[0]) >= 0) h.dir = "rtl";
-    main.innerHTML = "<h1></h1><p><a></a></p>";
-    main.querySelector("h1").textContent = t[1];
-    var a = main.querySelector("a");
-    a.textContent = t[2]; a.href = "/" + (m[1] ? m[1] + "/" : "") + "match/" + m[2] + "/";
+    var bar = document.getElementById("sb-" + t[0]);
+    bar.parentNode.insertBefore(document.importNode(bar.content, true), bar);
+    var m = new RegExp("^/" + (dir ? dir + "/" : "") + "match/(?:([^/]+)/(?:([^/]+)/?)?)?").exec(p);
+    if (!m) return;
+    var top = "/" + (dir ? dir + "/" : "") + "match/";
+    function add(tag, cls, text, href) {
+      var e = document.createElement(tag); if (cls) e.className = cls; e.lang = t[0];
+      if (href) { var a = document.createElement("a"); a.href = href; a.textContent = text; e.appendChild(a); } else e.textContent = text;
+      main.appendChild(e);
+    }
+    if (m[1] && m[2]) {  // a match: its language, the competition, then all the matches
+      h.lang = t[0]; if (RTL.indexOf(t[0]) >= 0) h.dir = "rtl";
+      main.innerHTML = "";
+      add("h1", "", t[1]); add("p", "go", t[2], top + m[1] + "/");
+    }
+    if (m[2] || t[0] !== "fr" && t[0] !== "en") add("p", "all", t[3], top);  // else the page's own two links say it
   })();
 </script>
 </body>
 </html>
 """
+_a, _b = NOT_FOUND_PAGE.index("<style>") + len("<style>"), NOT_FOUND_PAGE.index("</style>")
+NOT_FOUND_PAGE = NOT_FOUND_PAGE[:_b] + FONTS_AR.replace("${up}", "/") + rtl_css.mirror(NOT_FOUND_PAGE[_a:_b]) + NOT_FOUND_PAGE[_b:]
 
 if __name__ == "__main__":
     assert all(T[l].keys() == T[ROOT_LANG].keys() for l in LANGS), "a language misses a string"
