@@ -303,56 +303,29 @@ html.tv .offers { grid-template-columns: repeat(5, 1fr); }
   *, *::before, *::after, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { transition: none !important; animation: none !important; }
 }
 
-/* ---------- First visit ---------- */
-.onb { max-width: 760px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
-  padding: calc(8px + var(--safe-top)) var(--pad) 0;
-  padding: calc(8px + var(--safe-top)) max(var(--pad), var(--safe-right)) 0 max(var(--pad), var(--safe-left)); }
-html.tv .onb { max-width: 64rem; }
-.onb-top { display: flex; align-items: center; gap: 14px; min-height: 56px; }
-.onb-top .icon-btn { margin-left: -10px; }
-.onb-logo { height: 30px; flex: none; }
-.onb-bar { flex: 1; height: 6px; border-radius: 999px; background: var(--panel2); overflow: hidden; }
-.onb-bar i { display: block; height: 100%; min-width: 6px; border-radius: inherit; background: var(--accent); transition: width .55s cubic-bezier(.2, .8, .2, 1); }
-.onb-count { flex: none; min-width: 3.2em; text-align: right; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
-.onb-body { flex: 1; padding: 22px 0 8px; }
-.onb.intro .onb-body { display: flex; flex-direction: column; justify-content: center; }
-.onb-body.fwd { animation: onb-fwd .42s cubic-bezier(.2, .8, .2, 1) both; }
-.onb-body.back { animation: onb-back .42s cubic-bezier(.2, .8, .2, 1) both; }
-@keyframes onb-fwd { from { opacity: 0; transform: translateX(32px); } to { opacity: 1; transform: none; } }
-@keyframes onb-back { from { opacity: 0; transform: translateX(-32px); } to { opacity: 1; transform: none; } }
-@keyframes onb-fade { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  .onb-body.fwd, .onb-body.back { animation: onb-fade .2s both; }
-  .onb-bar i { transition: none; }
-}
-html.tv .onb-body.fwd, html.tv .onb-body.back { animation: onb-fade .25s both; }
-.onb h1 { font-size: 2.3rem; font-size: clamp(2.2rem, 1.5rem + 3vw, 3.6rem); margin: 0 0 14px; }
-.onb.intro h1 { font-size: clamp(2.6rem, 1.6rem + 4vw, 4.4rem); }
-.onb .lead { color: var(--muted); font-size: 1.12rem; font-size: clamp(1.08rem, 1rem + .4vw, 1.3rem); margin: 0 0 6px; max-width: 34rem; }
-.onb .hint { color: var(--muted); font-size: 1.05rem; margin: 0 0 22px; max-width: 34rem; }
-.onb-list { list-style: none; padding: 0; margin: 26px 0 22px; display: grid; gap: 12px; }
-.onb-list li { display: flex; align-items: center; gap: 14px; font-size: 1.1rem; font-weight: 600; }
-.onb-list b { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--panel2); color: var(--accent); display: grid; place-items: center; font-size: .95rem; }
-.onb-free { color: var(--muted); margin: 0; }
-.onb-free::before { content: "✓"; color: var(--accent); font-weight: 700; margin-right: 8px; }
-.onb-leagues .sport:first-child { margin-top: 0; }
-.onb-foot { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;
-  padding: 18px 0 calc(18px + var(--safe-bottom)); background: linear-gradient(rgba(10, 22, 16, 0), var(--bg) 26%); }
-.onb-foot .btn { min-height: 52px; padding: 12px 30px; font-size: 1.05rem; }
-.onb-foot .btn.dim { opacity: .45; }
-.onb-skip { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; padding: 10px 2px; min-height: 44px; }
-.onb-err { color: var(--muted); font-size: .95rem; }
-.onb-err:empty { display: none; }
-@media (max-width: 599px) {
-  .onb-foot { flex-direction: column; align-items: stretch; text-align: center; }
-  .onb-foot .btn { width: 100%; }
-}
-@media (min-width: 600px) {
-  /* On a large screen the button follows the question instead of waiting at the bottom. */
-  .onb-body { flex: none; }
-  .onb.intro .onb-body { padding-top: 10vh; }
-  .onb-foot { position: static; background: none; padding-top: 26px; }
-}
+/* ---------- First visit (the user, 11 Dec 2026): no welcome screens, a banner once, three ways to more leagues ---------- */
+.first-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 10px 0 8px; padding: 10px 10px 10px 18px;
+  background: #16281D; border: 1px solid #3A5A2A; border-radius: var(--radius); }
+.first-banner .fb-t { flex: 1 1 18rem; color: #fff; line-height: 1.4; }
+.first-banner .fb-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.first-banner .btn { min-height: 44px; padding: 8px 18px; }
+.chip.add { border: 1.5px dashed var(--accent); color: var(--accent); background: transparent; }
+.card.more-card { justify-content: center; align-items: flex-start; flex-direction: column; gap: 6px; padding: 18px; margin: 0;
+  background: transparent; border: 1.5px dashed var(--accent); text-align: start; min-height: 120px; }
+.more-card .ml-n { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; text-transform: uppercase; font-size: 1.6rem; line-height: 1.05; color: var(--accent); }
+.more-card .ml-ex { color: var(--muted); font-size: .92rem; line-height: 1.35; }
+.hrow-track > .card.more-card { align-self: stretch; }
+html.tv .first-banner { margin: 0 calc(28 * var(--dp)) calc(12 * var(--dp)); padding: calc(10 * var(--dp)) calc(16 * var(--dp)); gap: calc(8 * var(--dp)) calc(16 * var(--dp));
+  border-radius: calc(12 * var(--dp)); font-size: calc(15 * var(--dp)); }
+html.tv .first-banner .fb-hint { color: var(--accent); font-weight: 600; white-space: nowrap; }
+.tvc.tvl.more-card { display: flex; flex-direction: column; justify-content: center; gap: calc(4 * var(--dp)); align-self: stretch;
+  background: transparent; border: calc(1.5 * var(--dp)) dashed var(--accent); }
+.tvc.more-card .ml-n { font-size: calc(22 * var(--dp)); }
+.tvc.more-card .ml-ex { font-size: calc(12 * var(--dp)); }
+html.tv .tvc.tvl.more-card:focus { background: #fff; border-color: #fff; }
+html.tv .tvc.tvl.more-card:focus .ml-n { color: #111; }
+html.tv .tvc.tvl.more-card:focus .ml-ex { color: #555; }
+html.tv .tvh-top .chip.add { min-height: calc(38 * var(--dp)); padding: 0 calc(14 * var(--dp)); font-size: calc(14 * var(--dp)); }
 
 /* Thai: the display font has no Thai, and its marks sit above and below the line: room for them. */
 /* Big Shoulders and Barlow have no Greek letters: Fira Sans has them (OFL; the install site's files, cut to Latin
@@ -407,10 +380,6 @@ html.tv .mode-switch { min-height: 2.6rem; font-size: 1rem; padding: .2rem; }
 html.tv .mode-switch span { padding: .3rem .9rem; }
 @media (max-width: 400px) { .mode-switch span { padding: 5px 9px; } }
 
-/* First run, screen 1: the two modes, large. */
-.onb-space { flex: 1; }
-.onb .mode-opts { margin-top: 22px; }
-.onb.intro .lead { margin-bottom: 6px; }
 /* Confirmation window (Reset). */
 .modal { position: fixed; inset: 0; top: 0; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(0,0,0,.66); display: flex; align-items: center; justify-content: center; padding: 20px; }
 .modal-box { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; max-width: 30rem; width: 100%; }
@@ -437,8 +406,6 @@ html.tv .chip .n { width: 1.6rem; height: 1.6rem; font-size: .85rem; }  /* a num
 .presets .option .home { display: none; font-style: normal; }
 .presets .option:focus .home, .presets .option:hover .home { display: inline; }
 @media (min-width: 600px) { .presets { grid-template-columns: minmax(0, 1fr); max-width: 40rem; } }
-.onb-leagues .presets { margin-top: 8px; }
-.more-leagues { margin-top: 22px; }
 .link { background: none; border: 0; color: var(--muted); font: inherit; padding: 6px 10px; margin-left: -10px; border-radius: 8px; cursor: pointer; }
 .link:hover { color: #fff; }
 html.tv .link:focus { background: #fff; color: var(--bg); box-shadow: none; }
@@ -608,9 +575,6 @@ html.tv .tvc:focus { box-shadow: none; }
 html.tv .tvc:focus .pic { transform: scale(1.07); box-shadow: 0 0 0 calc(3 * var(--dp)) #fff; }
 html.tv .tvc:focus .t1 { color: #fff; }
 .tvh-note { display: flex; align-items: center; gap: calc(12 * var(--dp)); padding: calc(4 * var(--dp)) calc(28 * var(--dp)); color: var(--muted); font-size: calc(15 * var(--dp)); }
-.tvh-more { padding: calc(6 * var(--dp)) calc(18 * var(--dp)); }
-.tvh-more .link { color: var(--muted); font-size: calc(15 * var(--dp)); padding: calc(6 * var(--dp)) calc(10 * var(--dp)); border-radius: calc(8 * var(--dp)); }
-html.tv .tvh-more .link:focus { background: #fff; color: var(--bg); box-shadow: none; }
 /* The rail: icons only, wider with the names while it has the focus. */
 .tvh-rail { position: absolute; left: 0; top: 0; bottom: 0; width: calc(76 * var(--dp)); background: var(--bg); padding: calc(22 * var(--dp)) calc(12 * var(--dp));
   display: flex; flex-direction: column; gap: calc(4 * var(--dp)); z-index: 2; transition: width .15s; }

@@ -42,10 +42,10 @@ LANGS = [l for l in ["en", "fr", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "e
 
 # The Android texts the web uses.
 KEYS = """
-back games best_for_you  fav_length leagues loading no_highlights not_in  
-onb_leagues_h onb_leagues_t onb_length_h onb_length_t order_title phone_leagues_h pick_one_league
-retry settings tab_all tab_short tab_extended tab_condensed your_leagues intro_sub next start_watching
-step_n versions_n fmt_short fmt_extended fmt_condensed today yesterday just_now
+back games best_for_you fav_length leagues loading no_highlights not_in
+order_title phone_leagues_h
+retry settings tab_all tab_short tab_extended tab_condensed your_leagues next
+versions_n fmt_short fmt_extended fmt_condensed today yesterday just_now
 hours_ago days_ago player_other_version nowhere available_in latam intl len_short len_extended
 len_condensed what_short what_extended what_condensed sport_football sport_basketball sport_rugby
 feed_error tab_about player_loading
@@ -57,11 +57,10 @@ stage_semi_finals stage_final stage_play_in stage_first_round stage_conf_semis s
 clubs clubs_all clubs_none clubs_count clubs_empty vpn_state_on vpn_state_off vpn_change_country
 region_europe region_americas region_middle_east region_asia region_world sport_all sport_none
 presets_t presets_h preset_essential preset_essential_h preset_scout preset_scout_h preset_all preset_all_h
-preset_custom preset_custom_h preset_home preset_count more_leagues phone_presets_h
+preset_custom preset_custom_h preset_home preset_count phone_presets_h
 reset_title reset_h reset_btn reset_confirm_t reset_confirm_h cancel only_here only_here_off only_here_on hidden_here hidden_here_action
-mode_t mode_local_h mode_intl_h ready_t ready_h go_watch go_customize
 opens_youtube switch_to_intl switch_to_local blocked_only tab_news latest all_leagues best_channels
-tab_leagues tab_highlights tab_vpn changes_apply leagues_h order_h order_moving fav_length_h  version
+tab_leagues tab_highlights tab_vpn changes_apply leagues_h order_h order_moving fav_length_h version
 match_versions official posted available_here player_fallback
 sources_h no_channel_in available_langs mostly first_to_post after_first games_of
 up_next up_next_in up_next_keys
@@ -69,13 +68,15 @@ switch_mine switch_all switch_mine_h switch_all_h country_from country_via count
 home_more_t home_rest
 spoilers spoilers_h show_everything show_everything_h spoiler_free spoiler_free_h tab_player
 lang_t app_lang app_lang_auto vid_lang vid_lang_app
+welcome_ready add_leagues more_leagues_n welcome_ok
 """.split()
 
 
 def android_text(s: str) -> str:
     """Android escapes (\\' \\" \\n) undone; %1$s and %1$d become {1}."""
     s = re.sub(r"\\(['\"@?])", r"\1", s).replace("\\n", "\n")
-    return re.sub(r"%(\d)\$[sd]", r"{\1}", s)
+    s = re.sub(r"%(\d)\$[sd]", r"{\1}", s)
+    return re.sub(r"%[sd]", "{1}", s)  # a plural's bare %d (welcome_ready)
 
 
 def strings(lang: str) -> dict:
