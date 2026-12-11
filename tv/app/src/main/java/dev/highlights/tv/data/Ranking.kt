@@ -59,4 +59,4 @@ fun flag(country: String): String = when {
 }
 
 fun formatDuration(sec: Int?): String =
-    if (sec == null || sec <= 0) "" else "%d:%02d".format(sec / 60, sec % 60)
+    if (sec == null || sec <= 0) "" else String.format(java.util.Locale.ROOT, "%d:%02d", sec / 60, sec % 60)  // Latin digits, Arabic included

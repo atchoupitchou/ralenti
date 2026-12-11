@@ -317,4 +317,7 @@
     <string name="welcome_ok">Tamam</string>
     <!-- After 0.20: the Settings grid's first group (the user: « Big5 et Champions plutôt »); the preset keeps « L'essentiel » -->
     <string name="group_big5">5 büyük lig ve Champions League</string>
+    <!-- After 0.20: a preset replacing a hand-made list, for 5 s (UX, web's wording) -->
+    <string name="list_replaced">Liste değiştirildi</string>
+    <string name="undo">Geri al</string>
 </resources>

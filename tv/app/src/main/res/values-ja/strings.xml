@@ -309,4 +309,7 @@
     <string name="welcome_ok">OK</string>
     <!-- After 0.20: the Settings grid's first group (the user: « Big5 et Champions plutôt »); the preset keeps « L'essentiel » -->
     <string name="group_big5">5大リーグとChampions League</string>
+    <!-- After 0.20: a preset replacing a hand-made list, for 5 s (UX, web's wording) -->
+    <string name="list_replaced">リストを置き換えました</string>
+    <string name="undo">元に戻す</string>
 </resources>

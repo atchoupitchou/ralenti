@@ -2,6 +2,29 @@
  "_comment": "Ralenti's changelog: one entry per public version (x.y), newest first; its fixes (x.y.z) are listed in releases and told in its notes. The first paragraph is what the update screen shows. The feed workflow publishes it as ralenti.app/changelog.json and takes version.json's notes from it.",
  "versions": [
   {
+   "version": "0.21",
+   "releases": [
+    "0.21.0"
+   ],
+   "date": "2026-12-11",
+   "notes": {
+    "fr": "Réglages › Ligues : les préréglages tiennent sur une ligne (L’essentiel · 6, Scout · 20, Tout · 31). Un OK allume leurs ligues dans la liste ; si tu avais fait ta liste à la main, « Annuler » te la rend pendant 5 secondes.\n\nLe premier groupe s’appelle maintenant « Big 5 et Champions League ». En arabe, les heures et durées restent en chiffres latins.",
+    "en": "Settings › Leagues: the presets fit on one line (The essentials · 6, Scout · 20, Everything · 31). OK lights their leagues in the list; if you had made your own list, « Undo » gives it back for 5 seconds.\n\nThe first group is now called « Big 5 and Champions League ». In Arabic, times and durations stay in Latin digits.",
+    "de": "Einstellungen › Ligen: Die Voreinstellungen passen in eine Zeile. OK markiert ihre Ligen in der Liste; hattest du deine eigene Liste, holt « Rückgängig » sie 5 Sekunden lang zurück.\n\nDie erste Gruppe heißt jetzt « Top-5-Ligen und Champions League ». Auf Arabisch bleiben Uhrzeiten und Dauern in lateinischen Ziffern.",
+    "es": "Ajustes › Ligas: las listas predefinidas caben en una línea. OK ilumina sus ligas en la lista; si tenías tu propia lista, « Deshacer » te la devuelve durante 5 segundos.\n\nEl primer grupo se llama ahora « Las 5 grandes ligas y la Champions League ». En árabe, horas y duraciones siguen en cifras latinas.",
+    "it": "Impostazioni › Leghe: i preset stanno su una riga. OK accende le loro leghe nell’elenco; se avevi un elenco tuo, « Annulla » te lo restituisce per 5 secondi.\n\nIl primo gruppo ora si chiama « I 5 grandi campionati e la Champions League ». In arabo, orari e durate restano in cifre latine.",
+    "pt": "Definições › Ligas: as predefinições cabem numa linha. OK acende as suas ligas na lista; se tinhas a tua própria lista, « Anular » devolve-ta durante 5 segundos.\n\nO primeiro grupo chama-se agora « As 5 grandes ligas e a Champions League ». Em árabe, horas e durações ficam em algarismos latinos.",
+    "pt-BR": "Configurações › Ligas: as predefinições cabem em uma linha. OK acende as ligas delas na lista; se você tinha sua própria lista, « Desfazer » devolve por 5 segundos.\n\nO primeiro grupo agora se chama « As 5 grandes ligas e a Champions League ». Em árabe, horários e durações ficam em algarismos latinos.",
+    "th": "การตั้งค่า › ลีก: ชุดลีกสำเร็จรูปอยู่ในแถวเดียว กด OK เพื่อไฮไลท์ลีกในรายการ ถ้าคุณเคยจัดรายการเอง « เลิกทำ » จะคืนให้ภายใน 5 วินาที\n\nกลุ่มแรกตอนนี้ชื่อ « 5 ลีกใหญ่และ Champions League » ในภาษาอาหรับ เวลาและความยาวใช้ตัวเลขละติน",
+    "vi": "Cài đặt › Giải đấu: các bộ chọn sẵn nằm trên một hàng. OK làm sáng các giải trong danh sách; nếu bạn đã tự lập danh sách, « Hoàn tác » trả lại trong 5 giây.\n\nNhóm đầu tiên giờ tên là « 5 giải hàng đầu và Champions League ». Trong tiếng Ả Rập, giờ và thời lượng dùng chữ số Latinh.",
+    "ja": "設定 › リーグ：プリセットが1行に収まりました。OKでそのリーグが一覧で光ります。自分で作ったリストがあった場合は、5秒間「元に戻す」で戻せます。\n\n最初のグループは「5大リーグとChampions League」になりました。アラビア語では時刻と長さはラテン数字のままです。",
+    "nl": "Instellingen › Competities: de voorinstellingen passen op één regel. OK licht hun competities op in de lijst; had je een eigen lijst, dan geeft « Ongedaan maken » die 5 seconden lang terug.\n\nDe eerste groep heet nu « Top 5-competities en Champions League ». In het Arabisch blijven tijden en duur in Latijnse cijfers.",
+    "tr": "Ayarlar › Ligler: hazır seçimler tek satıra sığıyor. OK, liglerini listede yakar; kendi listen varsa « Geri al » onu 5 saniye boyunca geri verir.\n\nİlk grubun adı artık « 5 büyük lig ve Champions League ». Arapçada saatler ve süreler Latin rakamlarıyla kalır.",
+    "el": "Ρυθμίσεις › Πρωταθλήματα: οι προεπιλογές χωρούν σε μία γραμμή. Το OK φωτίζει τα πρωταθλήματά τους στη λίστα· αν είχες δική σου λίστα, η « Αναίρεση » την επιστρέφει για 5 δευτερόλεπτα.\n\nΗ πρώτη ομάδα λέγεται τώρα « Τα 5 μεγάλα πρωταθλήματα και Champions League ». Στα αραβικά, ώρες και διάρκειες μένουν σε λατινικά ψηφία.",
+    "ar": "الإعدادات › الدوريات: الإعدادات الجاهزة في سطر واحد. يضيء OK دورياتها في القائمة؛ وإن كانت لديك قائمتك الخاصة، يعيدها « تراجع » خلال 5 ثوانٍ.\n\nاسم المجموعة الأولى الآن « الدوريات الخمس الكبرى وChampions League ». الأوقات والمدد بالأرقام اللاتينية."
+   }
+  },
+  {
    "version": "0.20",
    "releases": [
     "0.20.0"

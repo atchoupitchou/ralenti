@@ -241,5 +241,5 @@ private fun qrBitmap(text: String, size: Int): Bitmap {
 /** "2026-12" -> "décembre 2026" in the app's language. */
 private fun monthName(yyyyMm: String): String = runCatching {
     val d = java.text.SimpleDateFormat("yyyy-MM", java.util.Locale.ROOT).parse(yyyyMm)!!
-    java.text.SimpleDateFormat("LLLL yyyy", java.util.Locale.getDefault()).format(d)
+    java.text.SimpleDateFormat("LLLL yyyy", dev.highlights.tv.data.digitsLocale()).format(d)
 }.getOrDefault(yyyyMm)

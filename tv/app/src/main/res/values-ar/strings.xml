@@ -357,4 +357,7 @@
     <string name="welcome_ok">حسنًا</string>
     <!-- After 0.20: the Settings grid's first group (the user: « Big5 et Champions plutôt »); the preset keeps « L'essentiel » -->
     <string name="group_big5">الدوريات الخمس الكبرى وChampions League</string>
+    <!-- After 0.20: a preset replacing a hand-made list, for 5 s (UX, web's wording) -->
+    <string name="list_replaced">تم استبدال القائمة</string>
+    <string name="undo">تراجع</string>
 </resources>

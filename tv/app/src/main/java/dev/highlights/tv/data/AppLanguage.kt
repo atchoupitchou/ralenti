@@ -72,6 +72,15 @@ object AppLanguage {
     }
 }
 
+/**
+ * The default locale with Latin digits for Arabic (as /tv and /web). Android 13's per-app language can set the
+ * default again after [AppLanguage.wrap], without « nu-latn »: dates and durations then came in Eastern Arabic digits.
+ */
+fun digitsLocale(): Locale = Locale.getDefault().let { l ->
+    if (l.language == "ar" && l.getUnicodeLocaleType("nu") != "latn")
+        Locale.Builder().setLocale(l).setUnicodeLocaleKeyword("nu", "latn").build() else l
+}
+
 /** Resources whose formatted strings take their digits from Locale.getDefault() (Arabic before Android 9). */
 private class LatnDigits(base: Context) : ContextWrapper(base) {
     private val res: Resources by lazy {

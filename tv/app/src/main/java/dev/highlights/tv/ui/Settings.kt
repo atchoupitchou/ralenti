@@ -215,7 +215,8 @@ internal fun leagueGroups(state: UiState): List<LeagueGroup> {
  */
 @Composable
 private fun LeaguePicker(state: UiState, selected: List<String>, first: FocusRequester?,
-                         below: FocusRequester? = null, toAdd: FocusRequester? = null, onChange: (List<String>) -> Unit) {
+                         below: FocusRequester? = null, toAdd: FocusRequester? = null,
+                         flash: Set<String> = emptySet(), flashTick: Int = 0, onChange: (List<String>) -> Unit) {
     // Four compact tiles a row: the 28 leagues nearly fit one screen, no name cut.
     val cols = 4
     val tileWidth = 160.dp
@@ -250,7 +251,7 @@ private fun LeaguePicker(state: UiState, selected: List<String>, first: FocusReq
                     chunk.forEachIndexed { i, lg ->
                         val lastRow = g == groups.lastIndex && row * cols + i + cols >= group.leagues.size
                         val isFirst = g == 0 && row == 0 && i == 0
-                        LeagueTile(lg, selected.indexOf(lg.key), tileWidth,
+                        LeagueTile(lg, selected.indexOf(lg.key), tileWidth, flash = if (lg.key in flash) flashTick else 0,
                             onClick = { onChange(if (lg.key in selected) selected - lg.key else selected + lg.key) },
                             modifier = (if (isFirst && first != null) Modifier.focusRequester(first) else Modifier)
                                 .then(if (toAdd != null && lg.key == firstToAdd) Modifier.focusRequester(toAdd) else Modifier)
@@ -268,8 +269,11 @@ private fun LeaguePicker(state: UiState, selected: List<String>, first: FocusReq
  * on the home screen. Not followed: dark, with a thin stripe of its colour on the left.
  */
 @Composable
-private fun LeagueTile(lg: League, index: Int, width: Dp, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun LeagueTile(lg: League, index: Int, width: Dp, onClick: () -> Unit, modifier: Modifier = Modifier, flash: Int = 0) {
     val on = index >= 0
+    // A preset just changed this league: a brief light over it.
+    val glow = remember { androidx.compose.animation.core.Animatable(0f) }
+    LaunchedEffect(flash) { if (flash > 0) { glow.snapTo(1f); glow.animateTo(0f, androidx.compose.animation.core.tween(900)) } }
     val tint = parseColor(lg.color)
     val shape = RoundedCornerShape(10.dp)
     Surface(
@@ -296,6 +300,7 @@ private fun LeagueTile(lg: League, index: Int, width: Dp, onClick: () -> Unit, m
                 contentAlignment = Alignment.Center) {
                 Text("${index + 1}", color = OnAccent, fontSize = 9.sp, fontWeight = FontWeight.Bold)
             }
+            if (glow.value > 0f) Box(Modifier.matchParentSize().background(Color.White.copy(alpha = 0.5f * glow.value)))
         }
     }
 }
@@ -310,37 +315,69 @@ internal fun presetHint(k: String) = when (k) {
     "all" -> R.string.preset_all_h; else -> R.string.preset_custom_h
 }
 
+/** The presets line's moment: the leagues that just changed (a brief flash), and the hand-made list to give back. */
+internal class PresetUi {
+    var flash by mutableStateOf<Set<String>>(emptySet())
+    var flashTick by mutableIntStateOf(0)
+    var undo by mutableStateOf<Pair<List<String>, String>?>(null)  // the hand-made list, and the preset that replaced it
+}
+
 /**
- * The presets, the current one marked, and Custom when the list is the user's own. OK applies one
- * at once. Each says what it holds; the focused one also names the country's league it adds.
+ * The presets on one line of chips, « L'essentiel · 6 » (the user, after 0.20, as on /web): OK lights its leagues in
+ * the grid below, a brief flash on those that change. Under it, a sentence on the active one. A preset replacing a
+ * hand-made list says so for 5 s, with Undo below the chips (Down reaches it; no long press).
  */
 @Composable
-private fun PresetPicker(state: UiState, first: FocusRequester?, below: FocusRequester? = null, onPick: (String) -> Unit) {
+private fun PresetLine(state: UiState, first: FocusRequester?, ui: PresetUi, update: ((Prefs) -> Prefs) -> Unit) {
     val p = state.prefs
     val names = leaguesOf(state).associate { it.key to it.name }
-    // Custom stays offered while the user has a list of their own: OK on it gives it back.
-    val keys = PRESETS + listOfNotNull(CUSTOM.takeIf { p.preset == CUSTOM || p.customLeagues.isNotEmpty() })
+    val chips = remember { PRESETS.associateWith { FocusRequester() } }
+    fun pick(k: String) {
+        if (k == p.preset) return
+        val after = presetLeagues(k, state.allFeed, p.presetCountry).leagues
+        ui.undo = if (p.preset == CUSTOM) p.leagues to k else null
+        ui.flash = (after.toSet() - p.leagues.toSet()) + (p.leagues.toSet() - after.toSet())
+        ui.flashTick++
+        update { it.copy(preset = k) }
+    }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        keys.forEach { k ->
-            val plan = if (k == CUSTOM) PresetPlan(p.customLeagues.ifEmpty { p.leagues }.filter { it in names }, emptyList())
-                else presetLeagues(k, state.allFeed, p.presetCountry)
-            var focused by remember { mutableStateOf(false) }
-            val hint = stringResource(presetHint(k))
-            val home = plan.added.mapNotNull { names[it] }.takeIf { it.isNotEmpty() && focused }
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            PRESETS.forEachIndexed { i, k ->
+                val n = presetLeagues(k, state.allFeed, p.presetCountry).leagues.size
+                val home = k == p.preset || (p.preset !in PRESETS && i == 0)
+                Chip(selected = k == p.preset, onClick = { pick(k) }, label = stringResource(presetName(k)) + " · " + n,
+                    modifier = Modifier.focusRequester(chips.getValue(k))
+                        .then(if (home && first != null) Modifier.focusRequester(first) else Modifier))
+            }
+        }
+        val plan = if (p.preset == CUSTOM) PresetPlan(p.leagues.filter { it in names }, emptyList())
+            else presetLeagues(p.preset, state.allFeed, p.presetCountry)
+        val count = stringResource(R.string.preset_count, plan.leagues.size, gamesPerWeek(state.allFeed, plan.leagues))
+        if (p.preset == CUSTOM) Text(stringResource(R.string.preset_custom) + " · " + count, color = Muted, fontSize = 14.sp)
+        else {
+            val home = plan.added.mapNotNull { names[it] }.takeIf { it.isNotEmpty() }
                 ?.let { stringResource(R.string.preset_home, it.joinToString(", ")) }
-            OptionTile(
-                selected = k == p.preset,
-                onClick = { onPick(k) },
-                modifier = (if (k == p.preset && first != null) Modifier.focusRequester(first) else Modifier)
-                    .then(if (below != null && k == keys.last()) Modifier.focusProperties { down = below } else Modifier)
-                    .onFocusChanged { focused = it.isFocused },
-                width = 600.dp, height = 84.dp, padV = 8.dp,
-            ) {
-                Text(stringResource(presetName(k)), color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
-                Text(listOfNotNull(hint, home).joinToString(" "), color = Muted, fontSize = 13.sp, lineHeight = 16.sp,
-                    maxLines = 2, overflow = TextOverflow.Ellipsis)
-                Text(stringResource(R.string.preset_count, plan.leagues.size, gamesPerWeek(state.allFeed, plan.leagues)),
-                    color = Accent, fontSize = 12.sp, maxLines = 1)
+            Text(listOfNotNull(stringResource(presetHint(p.preset)), home).joinToString(" ") + " · " + count,
+                color = Muted, fontSize = 14.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        }
+        ui.undo?.let { (list, k) ->
+            var onUndo by remember { mutableStateOf(false) }
+            LaunchedEffect(list) {
+                kotlinx.coroutines.delay(5000)
+                if (ui.undo?.first != list) return@LaunchedEffect
+                if (onUndo) runCatching { chips.getValue(k).requestFocus() }  // the focus doesn't vanish with the line
+                ui.undo = null
+            }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(stringResource(R.string.list_replaced), color = Color.White, fontSize = 14.sp)
+                Chip(selected = false, check = false, small = true, label = stringResource(R.string.undo),
+                    modifier = Modifier.onFocusChanged { onUndo = it.isFocused }, onClick = {
+                    ui.flash = (list.toSet() - p.leagues.toSet()) + (p.leagues.toSet() - list.toSet())
+                    ui.flashTick++
+                    update { it.copy(preset = CUSTOM, leagues = list, customLeagues = list) }
+                    ui.undo = null
+                    runCatching { chips.getValue(k).requestFocus() }
+                })
             }
         }
     }
@@ -512,6 +549,7 @@ fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: (
     val aboutFirst = remember { FocusRequester() }
     val leaguesFirst = remember { FocusRequester() }   // the checked preset
     val leaguesAdd = remember { FocusRequester() }     // the first league not followed
+    val presetUi = remember { PresetUi() }
     val content = androidx.compose.foundation.lazy.rememberLazyListState()
     // Come to add: entering the list lands on that league, until the focus first leaves for the menu.
     var toAdd by remember { mutableStateOf(intoLeagues) }
@@ -561,7 +599,7 @@ fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: (
             verticalArrangement = Arrangement.spacedBy(28.dp),
         ) {
             when (tab) {
-                SettingsTab.Leagues -> leaguesTab(state, update, leaguesFirst, leaguesAdd)
+                SettingsTab.Leagues -> leaguesTab(state, update, leaguesFirst, leaguesAdd, presetUi)
                 SettingsTab.Highlights -> highlightsTab(state, update, langFirst)
                 SettingsTab.Player -> playerTab(state, update, spoilersFirst)
                 SettingsTab.Vpn -> vpnTab(state, update)
@@ -597,16 +635,17 @@ private fun TabItem(tab: SettingsTab, selected: Boolean, onFocus: () -> Unit, mo
     }
 }
 
-private fun LazyListScope.leaguesTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit, first: FocusRequester, toAdd: FocusRequester) {
+private fun LazyListScope.leaguesTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit, first: FocusRequester, toAdd: FocusRequester,
+                                     presets: PresetUi) {
     val p = state.prefs
     item {
         Section(stringResource(R.string.presets_t), stringResource(R.string.presets_h)) {
-            PresetPicker(state, first) { k -> update { it.copy(preset = k) } }
+            PresetLine(state, first, presets, update)
         }
     }
     item {
         Section(stringResource(R.string.leagues), stringResource(R.string.leagues_h)) {
-            LeaguePicker(state, p.leagues, null, toAdd = toAdd) { l -> update { it.copy(leagues = l) } }
+            LeaguePicker(state, p.leagues, null, toAdd = toAdd, flash = presets.flash, flashTick = presets.flashTick) { l -> update { it.copy(leagues = l) } }
         }
     }
     if (p.leagues.size > 1) item {
