@@ -21,9 +21,9 @@ from html import escape
 from sitebar import _mirror
 
 ENDPOINT = "https://api.ralenti.app/suggest"  # android's Worker on its own domain (Cloudflare tokens can make that, not a ralenti.app route); CORS allows ralenti.app
-# Turnstile's site key (public; android creates the widget, invisible mode, for ralenti.app). Empty: the form still
-# opens and sends, and the Worker refuses it (no token).
-SITE_KEY = ""
+# Turnstile's site key: public (widget ralenti-suggest, invisible mode, domain ralenti.app, made by android).
+# The secret lives only in the Worker (TURNSTILE_SECRET); from another domain the widget fails and the Worker answers 403.
+SITE_KEY = "0x4AAAAAAGqy7wAf6IpQQb4U"
 MAX = 500
 
 KEYS = ("link", "title", "current", "yours", "send", "thanks", "error", "note", "close")
@@ -193,7 +193,8 @@ JS = """(function () {
       widget = window.turnstile.render(f.querySelector(".sg-ts"), { sitekey: key, appearance: "interaction-only",
         language: document.documentElement.lang,
         callback: function (t) { token = t; if (waiting) { var w = waiting; waiting = null; w(); } },
-        "expired-callback": function () { token = ""; } });
+        "expired-callback": function () { token = ""; },
+        "error-callback": function () { token = ""; if (waiting) { var w = waiting; waiting = null; w(); } } });
     };
     var s = document.createElement("script");
     s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=sgTurnstile&render=explicit"; s.async = true;

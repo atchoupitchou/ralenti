@@ -552,7 +552,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
   if (!box) return;
   var d = box.querySelector("dialog.sg"), f = d.querySelector("form");
   var open = box.querySelector(".sg-open"), msg = f.querySelector(".sg-msg"), send = f.querySelector(".sg-send");
-  var key = "", widget = null, token = "", waiting = null;
+  var key = "0x4AAAAAAGqy7wAf6IpQQb4U", widget = null, token = "", waiting = null;
   function turnstile() {  // loaded once, when the form first opens
     if (!key || widget !== null) return;
     widget = "";
@@ -560,7 +560,8 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
       widget = window.turnstile.render(f.querySelector(".sg-ts"), { sitekey: key, appearance: "interaction-only",
         language: document.documentElement.lang,
         callback: function (t) { token = t; if (waiting) { var w = waiting; waiting = null; w(); } },
-        "expired-callback": function () { token = ""; } });
+        "expired-callback": function () { token = ""; },
+        "error-callback": function () { token = ""; if (waiting) { var w = waiting; waiting = null; w(); } } });
     };
     var s = document.createElement("script");
     s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=sgTurnstile&render=explicit"; s.async = true;
