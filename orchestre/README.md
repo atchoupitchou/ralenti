@@ -23,6 +23,11 @@ je ne publie rien et je ne distribue pas le travail.
 - `hc ls` : qui travaille, qui attend ; les adresses ont-elles changé ?
 - `git log main..web`, `..perimetre`, `..ux`, `..orchestre` : ce qui attend une fusion, et depuis quand.
 - En ligne : `version.json`, `version-test.json`, `/web/`, `/tv/`, une page de match récente.
+- L'état du dépôt (l'utilisateur, 11 déc. 2026 : « oui, ajoute la surveillance du dépôt à ta tournée ») :
+  branches d'origin fusionnées qui traînent, branches locales fusionnées, branche qui s'éloigne de
+  `main` sans raison, `main` local égal à `origin/main`, dernière release GitHub égale à
+  `version.json`. Je ne supprime ni ne pousse rien : je le signale à android, qui fait les gestes
+  (sa routine quotidienne de 6 h), et à l'utilisateur s'il y a un écart.
 - La feuille : toute ligne « En cours » sans nouvelle depuis une journée → demander où ça en est ;
   toute date de « Prévu » à moins de deux jours → la rappeler à qui de droit.
 - Ce qui attend l'utilisateur : lui en présenter deux au plus, les plus bloquantes d'abord.
