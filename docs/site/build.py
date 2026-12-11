@@ -2173,10 +2173,17 @@ NEWS_PAGE = """<!DOCTYPE html>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <style>
   @font-face { font-family: "Big Shoulders"; src: url("../assets/big_shoulders_extrabold.ttf"); font-weight: 800; font-display: swap; }
-  @font-face { font-family: Barlow; src: url("../assets/barlow_regular.ttf"); font-display: swap; }
+  @font-face { font-family: Barlow; src: url("../assets/barlow_regular.ttf"); font-weight: 400; font-display: swap; }
+  /* The bar's language and « Ouvrir Ralenti » are semibold: without this face the browser thickened the regular one,
+     wider than on the other pages (UX). */
+  @font-face { font-family: Barlow; src: url("../assets/barlow_semibold.ttf"); font-weight: 600; font-display: swap; }
   :root { color-scheme: dark; }
   body { margin: 0; background: #0A1610; color: #fff; font: 17px/1.5 Barlow, system-ui, sans-serif; }
-  .wrap { max-width: 46rem; margin: 0 auto; padding: 24px 20px 60px; }
+  /* The site's column, as under the bar on the other pages (UX: the title sat at 352 px, not on the logo's line); the
+     reading width stays 46rem. */
+  *, *::before, *::after { box-sizing: border-box; }
+  .wrap { max-width: 74rem; margin: 0 auto; padding: 24px max(clamp(1.1rem, .6rem + 2.5vw, 2.5rem), env(safe-area-inset-right)) 60px max(clamp(1.1rem, .6rem + 2.5vw, 2.5rem), env(safe-area-inset-left)); }
+  .wrap > * { max-width: 46rem; }
   h1 { font: 800 clamp(2.4rem, 6vw, 3.6rem)/1 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; margin: 32px 0 6px; }
   .sub, .when, li { color: #A7B3AC; }
   article { background: #15221B; border-radius: 14px; padding: 16px 20px; margin-top: 16px; }
