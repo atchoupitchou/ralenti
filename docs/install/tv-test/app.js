@@ -130,7 +130,7 @@
   }
   var prefs = (function () {
     // countryChoice: "auto" (geo.ralenti.app, else the browser's locale), "" (unknown) or a code.
-    var d = { onboarded: false, preset: "essential", leagues: BUILT_IN.essential.slice(), customLeagues: [], format: "extended", language: null, uiLang: null, spoilers: "all",
+    var d = { onboarded: false, banner: false, preset: "essential", leagues: BUILT_IN.essential.slice(), customLeagues: [], format: "extended", language: null, uiLang: null, spoilers: "all",
       countryChoice: "auto", geo: null, geoVpn: null, failed: [], clubs: {}, onlyHere: false };
     try {
       var saved = JSON.parse(localStorage.getItem(STORE) || "{}");
@@ -144,6 +144,9 @@
       for (var k in d) if (saved[k] !== undefined) d[k] = saved[k];
       // Before 0.18 the language was always set, first to the browser's: that one now follows the app's.
       if (d.language === defaultLanguage()) d.language = null;
+      // The first visit opens on the home, filled (the user, 11 Dec 2026: no welcome screens); the banner says
+      // once what was chosen. A visitor who stopped half-way through the old screens is a first visit too.
+      if (!d.onboarded) { d.onboarded = true; d.banner = true; }
     } catch (e) { /* private mode: defaults */ }
     return d;
   })();
@@ -560,9 +563,8 @@
   var view = { name: "home" }, scrollMemory = {};
   function route() {
     var h = location.hash.replace(/^#\/?/, "");
-    // A shared game opens at once, with the defaults for the country; the first-run questions come
-    // when the visitor leaves it for the home screen.
-    if (!prefs.onboarded && h.indexOf("welcome") !== 0 && h.indexOf("m/") !== 0) { location.replace("#/welcome"); return null; }
+    // The welcome screens are gone (first launch, 0.20): an old #/welcome… address becomes the home's.
+    if (h.indexOf("welcome") === 0) { location.replace("#/"); return null; }
     if (h.indexOf("m/") === 0) {
       // TV: #/m/<id> lists the versions, #/m/<id>/p/<video> plays one full screen.
       var mp = h.slice(2).split("/p/");
@@ -574,7 +576,6 @@
     if (h === "sources" && TV) return { name: "sources" };
     if (h === "news") { if (TV) tvTab = "news"; return { name: TV ? "settings" : "news" }; }
     if (h.indexOf("teams/") === 0) return { name: "teams", league: decodeURIComponent(h.slice(6)) };
-    if (h.indexOf("welcome") === 0) return { name: "welcome", step: +(h.split("/")[1] || 0) };
     return { name: "home" };
   }
   function go(hash) { location.hash = hash; }
@@ -602,9 +603,7 @@
     r.cameFromApp = cameFromApp;
     // A short cross-fade where the browser has view transitions (not on TVs, not with reduced motion).
     var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // (Not between the first-visit steps: they slide in on their own.)
-    var steps = r.name === "welcome" && view.name === "welcome";
-    if (document.startViewTransition && !TV && !calm && !steps) document.startViewTransition(function () { showView(r); });
+    if (document.startViewTransition && !TV && !calm) document.startViewTransition(function () { showView(r); });
     else showView(r);
   });
 
@@ -612,6 +611,7 @@
   var lastFocusKey = null, focusMemory = {}, focusOnShow = null;
   function showView(r) {
     if (r.name === "game") tvListFromApp = !!r.cameFromApp;
+    if ((r.name === "game" || r.name === "play") && prefs.banner) { prefs.banner = false; save(); }
     if (TV) { if (view.name === "play" && r.name !== "play") tvStop(); }
     else if (view.name === "game" && r.name !== view.name) destroyPlayer();
     r.key = location.hash || "#/";
@@ -651,7 +651,7 @@
       app.textContent = "";
       add(app, view.name === "play" ? tvPlayerView() : view.name === "game" ? (TV ? tvMatchView() : gameView()) : view.name === "settings" ? (TV ? tvSettingsView() : settingsView())
         : view.name === "sources" ? tvSourcesView() : view.name === "vpn" ? vpnView() : view.name === "teams" ? teamsView() : view.name === "news" ? (TV ? tvSettingsView() : newsView())
-        : view.name === "welcome" ? welcomeView() : TV ? tvHomeView() : homeView());
+        : TV ? tvHomeView() : homeView());
     }
     tvBody = app.querySelector(".tvs-body");
     if (tvBody && tvScroll && tvScroll[0] === tvBody.getAttribute("data-tab")) tvBody.scrollTop = tvScroll[1];
@@ -662,14 +662,68 @@
     }
   }
 
+  /** « Regarder », lit in the site bar: back to the app's home, « Tout », at the top, the player or a window
+   *  closed; Mon pays / Partout and the leagues untouched. Already there: the feed again (the user: a click at the
+   *  top did nothing). */
+  function toHome() {
+    var filtered = !!homeFilter.league, scrolled = window.scrollY > 4;
+    homeFilter.league = null; homeFilter.more = 0;
+    try { sessionStorage.setItem(STORE + ".filter", JSON.stringify(homeFilter)); } catch (e) { /* ignore */ }
+    if (view.name !== "home") { scrollMemory["#/"] = scrollMemory[""] = 0; go("#/"); return; }
+    if (filtered || scrolled || app.querySelector(".modal")) { render(); window.scrollTo(0, 0); return; }
+    loadFeed();
+  }
+
   function header() {
     return el("div", { class: "top" },
-      el("div", { class: "brand" }, el("img", { src: "../assets/logo.svg", alt: "" }), el("span", null, "Ralenti")),
       placeBtn(), el("span", { class: "grow" }), spoilerMark(), scopeSwitch(),
       button({ class: "icon-btn", "aria-label": t("settings"), "data-key": "settings", html: ICON.gear, onclick: function () { go("#/settings"); } }));
   }
 
   function setLocal(on) { prefs.onlyHere = on; save(); render(); }
+
+  // ---------- First visit: the banner, and the ways to more leagues ----------
+
+  /** Settings' leagues, opened straight on the chosen preset (the banner, the chip, the card). The banner goes. */
+  function openLeagues() {
+    prefs.banner = false; save();
+    focusOnShow = "preset-" + prefs.preset; tvTab = "leagues"; go("#/settings");
+  }
+  /** On a TV the banner lasts one session at most (UX): shown once, then gone at the next start. */
+  if (TV && prefs.banner) { var bannerSession = true; prefs.banner = false; save(); }
+  function bannerOn() { return TV ? !!bannerSession : prefs.banner; }
+  /** « C'est prêt. 6 ligues choisies pour ton pays, et seulement les résumés visibles chez toi. » + Add / OK
+   *  (TV: « ▲ Ajouter des ligues », the up arrow leads to the button in the top bar). */
+  function firstBanner() {
+    if (!bannerOn() || !feed) return null;
+    var text = el("span", { class: "fb-t" }, tn("welcome_ready", followed().length));
+    if (TV) return el("div", { class: "first-banner tv", role: "status" }, text, el("span", { class: "fb-hint" }, "\u25B2 " + t("add_leagues")));
+    return el("div", { class: "first-banner", role: "status" }, text,
+      el("span", { class: "fb-acts" },
+        button({ class: "btn small", "data-key": "fb-add", onclick: openLeagues }, "+ " + t("add_leagues")),
+        button({ class: "btn ghost small", "data-key": "fb-ok", onclick: function () { prefs.banner = false; save(); render(); } }, t("welcome_ok"))));
+  }
+  /** The leagues of the feed the user doesn't follow, the busiest of the last 7 days first. */
+  function unfollowed() {
+    var mine = {}, n = {}, since = Date.now() / 1000 - 7 * 86400;
+    prefs.leagues.forEach(function (k) { mine[k] = true; });
+    feed.matches.forEach(function (m) { if (m.date >= since) n[m.league] = (n[m.league] || 0) + 1; });
+    return feed.leagues.filter(function (l) { return !mine[l.key]; })
+      .sort(function (a, b) { return (n[b.key] || 0) - (n[a.key] || 0); });
+  }
+  /** « + 25 autres ligues · NBA, Top 14, Europa League… » at the end of the first row; opens Settings' leagues. */
+  function moreLeaguesCard() {
+    var rest = unfollowed();
+    if (!rest.length) return null;
+    var names = rest.slice(0, 4).map(function (l) { return l.name; }).join(", ") + (rest.length > 4 ? "\u2026" : "");
+    var kids = [el("span", { class: "ml-n" }, tn("more_leagues_n", rest.length)), el("span", { class: "ml-ex" }, names)];
+    return TV ? button({ class: "tvc tvl more-card", "data-key": "more-card", onclick: openLeagues }, kids)
+      : button({ class: "card more-card", "data-key": "more-card", onclick: openLeagues }, kids);
+  }
+  /** The chip after the leagues' chips, always there. */
+  function addLeaguesChip() {
+    return button({ class: "chip add", "data-key": "add-leagues", onclick: openLeagues }, "+ " + t("add_leagues"));
+  }
   /** 📍 🇫🇷 France: where YouTube sees the TV, VPN included; OK opens the country screen. */
   function placeBtn(cls) {
     var cc = prefs.country;
@@ -693,6 +747,7 @@
       return root;
     }
     var leagues = followed();
+    var fb = firstBanner(); if (fb) root.appendChild(fb);
     homeFilter.fmt = null;  // no length filter any more
     if (homeFilter.league && prefs.leagues.indexOf(homeFilter.league) < 0) homeFilter.league = null;
     function setFilter(k, v) {
@@ -719,15 +774,13 @@
           return button({ class: "chip" + (homeFilter.league === l.key ? " on" : ""), "data-key": "lg-" + l.key,
             onclick: function () { setFilter("league", homeFilter.league === l.key ? null : l.key); } },
             el("span", { class: "em" }, sportEmoji(l.sport)), l.name);
-        }));
+        }), addLeaguesChip());
     root.appendChild(el("div", { class: "filters" }, scrollRow(chipTrack, "chips-row"),
       el("div", { class: "chips" }, teamsChip(homeFilter.league))));
 
     // Tablet and computer: the rows of the TV home (track A); phones and a competition's page: by day.
     if (!homeFilter.league && WIDE.matches) {
       webRows(root);
-      root.appendChild(el("div", { class: "more-leagues" },
-        button({ class: "link", "data-key": "more-leagues", onclick: function () { focusOnShow = "preset-" + prefs.preset; tvTab = "leagues"; go("#/settings"); } }, t("more_leagues"))));
       root.appendChild(footer());
       return root;
     }
@@ -790,9 +843,6 @@
         var first = document.querySelector('[data-key="' + nextFocus + '"]');
         if (first) first.focus();
       } }, t(homeFilter.league ? "web_more_rounds" : "web_more_days"))));
-    // Under the last day: where the other competitions are (Home.kt).
-    if (!homeFilter.league) root.appendChild(el("div", { class: "more-leagues" },
-      button({ class: "link", "data-key": "more-leagues", onclick: function () { focusOnShow = "preset-" + prefs.preset; tvTab = "leagues"; go("#/settings"); } }, t("more_leagues"))));
     root.appendChild(footer());
     return root;
   }
@@ -818,7 +868,7 @@
     return row;
   }
   function webRows(root) {
-    var data = tvShelves(true);
+    var data = tvShelves(true), firstRow = true;
     data.shelves.forEach(function (s) {
       var pick = function () { homeFilter.league = s.league.key; homeFilter.more = 0;
         try { sessionStorage.setItem(STORE + ".filter", JSON.stringify(homeFilter)); } catch (e) { /* ignore */ } render(); scrollTo(0, 0); };
@@ -827,6 +877,7 @@
       var items = s.tiles
         ? s.tiles.map(function (x) { return webLeagueTile(x[0], x[1]); })
         : s.items.map(function (p) { return card(p[0], p[1], s.showLeague); });
+      if (items.length && firstRow) { firstRow = false; var mc = moreLeaguesCard(); if (mc) items.push(mc); }
       if (!items.length) {
         root.appendChild(head);
         root.appendChild(s.hidden
@@ -1019,12 +1070,13 @@
         el("span", { class: "ic", html: icon }), el("span", { class: "tip", "aria-hidden": "true" }, label));
     }
     var bar = el("div", { class: "tvh-top" },
-      el("div", { class: "tabs" }, placeBtn("tvh-place")),
+      el("div", { class: "tabs" }, placeBtn("tvh-place"), tvState.league ? null : addLeaguesChip()),
       spoilerMark("tvh-spoil"), scopeSwitch("tvh-scope"),
       topBtn("sources", ICON.star, t("best_channels"), function () { go("#/sources"); }),
       topBtn("settings", ICON.gear, t("settings"), function () { go("#/settings"); }));
 
-    var rows = el("div", { class: "tvh-rows" });
+    var rows = el("div", { class: "tvh-rows" }, tvState.league ? null : firstBanner());
+    var firstShelf = !tvState.league;
     shelves.forEach(function (s) {
       if (s.tiles) {
         rows.appendChild(el("section", { class: "tvh-shelf", "data-shelf": s.key }, el("h2", null, el("b", { style: "background:var(--muted)" }), s.title),
@@ -1040,12 +1092,14 @@
         ? el("div", { class: "tvh-note" }, tn("hidden_here", s.hidden),
           button({ class: "btn ghost", "data-key": "intl-" + s.key, onclick: function () { setLocal(false); } }, t("hidden_here_action")))
         : el("div", { class: "tvh-note" }, t("no_highlights", s.title)));
-      else box.appendChild(el("div", { class: "tvh-row" }, s.items.map(function (p) { return tvCard(p[0], p[1], s.showLeague); })));
+      else {
+        var cards = s.items.map(function (p) { return tvCard(p[0], p[1], s.showLeague); });
+        if (firstShelf) { firstShelf = false; var mc = moreLeaguesCard(); if (mc) cards.push(mc); }
+        box.appendChild(el("div", { class: "tvh-row" }, cards));
+      }
       rows.appendChild(box);
     });
     if (data.resting) rows.appendChild(el("div", { class: "tvh-note" }, t("home_rest")));
-    if (!tvState.league) rows.appendChild(el("div", { class: "tvh-more" },
-      button({ class: "link", "data-key": "more-leagues", onclick: function () { focusOnShow = "preset-" + prefs.preset; tvTab = "leagues"; go("#/settings"); } }, t("more_leagues"))));
 
     // The focused card: the banner describes it, its row scrolls to it, and the rows put it right under the banner.
     rows.addEventListener("focusin", function (e) {
@@ -1184,6 +1238,7 @@
   function footer() {
     return el("div", { class: "foot" },
       feed ? el("span", null, t("web_updated", ago(feed.generated))) : null,
+      el("a", { href: "../", class: "focusable", lang: "en", translate: "no" }, "ralenti.app"),  // the site: the logo now stays in the app
       el("a", { href: "../", class: "focusable" }, t("web_android")),
       el("a", { href: "https://github.com/atchoupitchou/ralenti", class: "focusable" }, t("web_source")));
   }
@@ -1221,8 +1276,6 @@
     var stageKey = m && STAGE_KEYS[(m.round || {}).stage];
     // Someone who opens a shared link sees where they are: Ralenti, then the way back (UX, match page).
     root.appendChild(el("div", { class: "bar" },
-      TV || SHELL ? null : el("a", { class: "brand", href: "../" }, el("img", { src: "../assets/logo.svg", alt: "" }), el("span", null, "Ralenti")),
-      TV || SHELL ? null : el("span", { class: "sep" }),
       button({ class: "icon-btn", "aria-label": t("back"), "data-key": "back", html: ICON.back, onclick: back }),
       el("span", { class: "crumb" }, el("b", null, lg ? lg.name : ""), stageKey ? el("span", null, " · " + t(stageKey)) : null)));
     if (!m) {
@@ -2332,18 +2385,19 @@
     cancel.focus();
   }
   function confirmReset() { confirmDialog("reset", t("reset_confirm_t"), t("reset_confirm_h"), t("reset_btn"), resetPrefs); }
-  /** Every choice back to a first visit's, the first-run questions included. What the device found
+  /** Every choice back to a first visit's, the first visit's banner included. What the device found
    *  (its country, the videos that don't play here) stays. */
   function resetPrefs() {
     var keep = { geo: prefs.geo, geoVpn: prefs.geoVpn, failed: prefs.failed }, hadUi = prefs.uiLang;
     try { localStorage.removeItem(STORE); sessionStorage.removeItem(STORE + ".filter"); } catch (e) { /* ignore */ }
     for (var k in prefs) delete prefs[k];
-    prefs.onboarded = false; prefs.preset = "essential"; prefs.leagues = []; prefs.customLeagues = []; prefs.format = "extended";
+    prefs.onboarded = true; prefs.banner = true; prefs.preset = "essential"; prefs.leagues = []; prefs.customLeagues = []; prefs.format = "extended";
     prefs.language = null; prefs.uiLang = null; prefs.countryChoice = "auto"; prefs.clubs = {}; prefs.onlyHere = true;
     for (k in keep) prefs[k] = keep[k];
     homeFilter = { league: null, fmt: null };
     save();
-    location.replace("#/welcome");
+    if (TV) bannerSession = true;
+    location.replace("#/");
     if (hadUi) location.reload();
   }
   /** Swaps a league with its visible neighbour (Prefs.kt moveLeague). */
@@ -2484,47 +2538,6 @@
     return page;
   }
 
-  // ---------- First run ----------
-
-  var onbFrom = null; // the step shown last: where the bar starts from and which way the step slides in
-  function onbDone() { prefs.onboarded = true; save(); location.replace("#/"); }
-  /** First run, as on Android TV (0.10.0): 0 local or international, 1 ready (watch, or customize first),
-   *  2-3 leagues and language, only if asked for. */
-  function welcomeView() {
-    var step = Math.min(view.step || 0, 2), from = onbFrom;
-    onbFrom = step;
-    var moved = from !== null && from !== step;
-    var custom = step >= 2;  // customizing: the leagues only (0.18: the language follows the device's)
-    var shell = el("div", { class: "onb" + (custom ? "" : " intro") });
-    shell.appendChild(el("div", { class: "onb-top" },
-      step > 0
-        ? button({ class: "icon-btn", "aria-label": t("back"), "data-key": "prev", html: ICON.back, onclick: function () { history.back(); } })
-        : el("img", { class: "onb-logo", src: "../assets/logo.svg", alt: "Ralenti" }),
-      el("div", { class: "onb-space" }), el("span", { class: "onb-count", "aria-hidden": "true" })));
-    var body = el("div", { class: "onb-body" + (moved ? (step > from ? " fwd" : " back") : "") });
-    var foot = el("div", { class: "onb-foot" });
-    if (step === 0) {
-      add(body, [el("p", { class: "lead" }, t("intro_sub")), el("h1", null, t("country_what")),
-        el("div", { class: "onb-scope" }, scopeSwitch("big")), el("p", { class: "hint" }, t(prefs.onlyHere ? "switch_mine_h" : "switch_all_h"))]);
-      add(foot, button({ class: "btn", "data-key": "next", onclick: function () { go("#/welcome/1"); } }, t("next")));
-    } else if (step === 1) {
-      add(body, [el("h1", null, t("ready_t")), el("p", { class: "lead" }, t(TV ? "ready_h" : "web_ready_h"))]);
-      add(foot, [button({ class: "btn", "data-key": "go-watch", onclick: onbDone }, t("go_watch")),
-        button({ class: "btn ghost", "data-key": "go-customize", onclick: function () { go("#/welcome/2"); } }, t("go_customize"))]);
-    } else {
-      add(body, [el("h1", null, t("onb_leagues_t")), el("p", { class: "hint" }, t("onb_leagues_h"))]);
-      if (!feed) body.appendChild(el("p", { class: "muted" }, feedError ? t("feed_error", feedError) : t("loading")));
-      else add(body, el("div", { class: "onb-leagues" }, presetOptions(render)));
-      var stuck = feed && !followed().length;
-      add(foot, [button({ class: "btn" + (stuck ? " dim" : ""), "data-key": "next", "aria-disabled": stuck ? "true" : null,
-        onclick: function () { if (!stuck) onbDone(); } }, t("start_watching")),
-        el("span", { class: "onb-err", role: "status" }, stuck ? t("pick_one_league") : "")]);
-    }
-    shell.appendChild(body);
-    shell.appendChild(foot);
-    return shell;
-  }
-
   // ---------- Remote control: arrows move the focus, OK clicks, Back goes back ----------
 
   function focusables() {
@@ -2550,6 +2563,12 @@
     // In the TV home's top bar, ◀ ▶ stay in the bar: from 📍 to the switch, not down into the cards.
     var topBar = (dir === "left" || dir === "right") && cur.closest && cur.closest(".tvh-top");
     if (topBar) list = list.filter(function (e) { return topBar.contains(e); });
+    // ▲ from the rows goes up to the top bar (« + Ajouter des ligues », as the first visit's banner says), never
+    // sideways into the rail, which ◀ reaches.
+    if (dir === "up" && cur.closest && cur.closest(".tvh-rows")) list = list.filter(function (e) { return !e.closest(".tvh-rail"); });
+    var firstShelf = dir === "up" && cur.closest && cur.closest(".tvh-shelf");
+    var addBtn = firstShelf && firstShelf === app.querySelector(".tvh-shelf") && app.querySelector('.tvh-top [data-key="add-leagues"]');
+    if (addBtn) { addBtn.focus({ preventScroll: true }); return; }
     var a = cur.getBoundingClientRect();
     var ax = a.left + a.width / 2, ay = a.top + a.height / 2;
     var best = null, bestScore = Infinity;
@@ -2721,6 +2740,71 @@
       if (e.source === window.parent && e.data && e.data.ralenti === "visibility") onHidden(!!e.data.hidden);
     });
   }
+
+  // ---------- The site's bar (the user's option A, 11 Dec 2026) ----------
+  // The same bar as on ralenti.app (docs/site/sitebar.py), above the app's own: the logo leads to the site,
+  // Explorer, Sur ma télé and Vidéo bloquée ? to its pages, « Regarder » is lit (here) and brings the app's home
+  // back; the language menu changes the app's language, as Settings › Langue does. Not on TVs.
+  function siteBar() {
+    var SB = window.RALENTI_SITEBAR;
+    if (!SB || TV || SHELL) return;
+    var lang = SB.T[UI] ? UI : "en", w = SB.T[lang];
+    var home = function (l) { return l === "fr" ? "" : l.toLowerCase() + "/"; };
+    var up = "../" + home(lang);
+    var links = function () {
+      return [el("a", { href: "../" + (SB.match_langs.indexOf(lang) >= 0 ? home(lang) : "") + "match/" }, w[0]),
+        el("a", { href: up + "#installer" }, w[1]), el("a", { href: up + "vpn/" }, w[7])];
+    };
+    var watch = function (cls) {
+      return el("a", { class: cls, href: "#/", "aria-current": "page", onclick: function (e) {
+        e.preventDefault(); closeAll(); toHome(); } }, w[2]);
+    };
+    var name = "";
+    var items = SB.names.filter(function (n) { return ALL[n[0]]; }).map(function (n) {
+      if (n[0] === lang) name = n[1];
+      return el("li", { class: n[0] === SB.first_non_latin ? "sb-sep" : null },
+        el("a", { href: "#", hreflang: n[0], lang: n[0], "aria-current": n[0] === lang ? "page" : null, onclick: function (e) {
+          e.preventDefault(); closeAll();
+          if (n[0] !== lang) setUiLang(n[0] === AUTO_UI ? null : n[0]);
+        } }, el("span", { dir: SB.rtl.indexOf(n[0]) >= 0 ? "rtl" : null }, n[1])));
+    });
+    var langMenu = el("details", { class: "sb-lang" },
+      el("summary", { "aria-label": w[3] + ": " + name }, el("span", { class: "sb-long" }, name), el("span", { class: "sb-short" }, lang.toUpperCase())),
+      el("ul", { class: "sb-menu" }, items));
+    var more = el("details", { class: "sb-more" },
+      el("summary", { "aria-label": w[4], html: '<svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg>' }),
+      el("div", { class: "sb-panel" }, links(), watch("sb-open-m")));
+    var bar = el("header", { class: "sb", "data-lang": lang },
+      el("div", { class: "sb-row" },
+        el("a", { class: "sb-brand", href: up }, el("img", { src: "../assets/logo.svg", alt: "", width: "96", height: "32" }),
+          el("span", { lang: "en", translate: "no" }, "Ralenti")),
+        el("nav", { class: "sb-links", "aria-label": "Ralenti" }, links()),
+        el("div", { class: "sb-end" }, langMenu, watch("sb-open"), more)));
+    var all = [langMenu, more];
+    function closeAll(focus) { all.forEach(function (d) { if (d.open) { d.open = false; if (focus === d) d.querySelector("summary").focus(); } }); }
+    all.forEach(function (d) {
+      d.addEventListener("toggle", function () {
+        if (!d.open) return;
+        all.forEach(function (o) { if (o !== d) o.open = false; });
+        var cur = d.querySelector(".sb-menu [aria-current]");
+        if (cur && d.matches(":focus-within")) cur.focus();
+      });
+      d.addEventListener("keydown", function (e) {
+        var list = [].slice.call(d.querySelectorAll(".sb-menu a, .sb-panel a")), at = list.indexOf(document.activeElement);
+        if (e.key === "Escape") { closeAll(d); e.preventDefault(); }
+        else if (d.open && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+          var next = at < 0 ? (e.key === "ArrowDown" ? 0 : list.length - 1) : (at + (e.key === "ArrowDown" ? 1 : -1) + list.length) % list.length;
+          list[next].focus(); e.preventDefault();
+        }
+      });
+    });
+    document.addEventListener("click", function (e) { all.forEach(function (d) { if (!d.contains(e.target)) d.open = false; }); });
+    document.body.insertBefore(bar, app);
+    // The app's sticky rows (the chips, the player) sit under the bar, whatever its height.
+    var pad = function () { document.documentElement.style.setProperty("--sb-h", bar.offsetHeight + "px"); };
+    pad(); window.addEventListener("resize", pad);
+  }
+  siteBar();
 
   // ---------- Start ----------
 

@@ -70,7 +70,7 @@ html.tv .where-btn .pin svg { width: 1.3rem; height: 1.3rem; }
 .icon-btn svg { width: 24px; height: 24px; fill: #fff; }
 html.tv .icon-btn { width: 3.2rem; height: 3.2rem; } html.tv .icon-btn svg { width: 1.8rem; height: 1.8rem; }
 
-.filters { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 0; padding-top: calc(8px + var(--safe-top)); margin-top: calc(-1 * var(--safe-top)); }
+.filters { position: sticky; top: var(--sb-h, 0px); z-index: 5; background: var(--bg); padding: 8px 0; padding-top: calc(8px + var(--safe-top)); margin-top: calc(-1 * var(--safe-top)); }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   html:not(.tv) .filters { background: rgba(10, 22, 16, .8); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
 }
@@ -147,7 +147,7 @@ html.tv .card .txt { padding: 0 1rem; }
 /* From 1000 px: the versions in a column on the right, and the player stays in view while they scroll. */
 @media (min-width: 1000px) {
   .game { grid-template-columns: minmax(0, 1fr) clamp(340px, 28vw, 440px); align-items: start; }
-  .game > :first-child { position: -webkit-sticky; position: sticky; top: 12px; }
+  .game > :first-child { position: -webkit-sticky; position: sticky; top: calc(var(--sb-h, 0px) + 12px); }
 }
 html.tv .game { grid-template-columns: minmax(0, 1fr) 30rem; align-items: start; }
 .stage { position: relative; aspect-ratio: 16 / 9; background: #000; margin: 0 calc(-1 * var(--pad)); }
@@ -303,56 +303,29 @@ html.tv .offers { grid-template-columns: repeat(5, 1fr); }
   *, *::before, *::after, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { transition: none !important; animation: none !important; }
 }
 
-/* ---------- First visit ---------- */
-.onb { max-width: 760px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
-  padding: calc(8px + var(--safe-top)) var(--pad) 0;
-  padding: calc(8px + var(--safe-top)) max(var(--pad), var(--safe-right)) 0 max(var(--pad), var(--safe-left)); }
-html.tv .onb { max-width: 64rem; }
-.onb-top { display: flex; align-items: center; gap: 14px; min-height: 56px; }
-.onb-top .icon-btn { margin-left: -10px; }
-.onb-logo { height: 30px; flex: none; }
-.onb-bar { flex: 1; height: 6px; border-radius: 999px; background: var(--panel2); overflow: hidden; }
-.onb-bar i { display: block; height: 100%; min-width: 6px; border-radius: inherit; background: var(--accent); transition: width .55s cubic-bezier(.2, .8, .2, 1); }
-.onb-count { flex: none; min-width: 3.2em; text-align: right; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
-.onb-body { flex: 1; padding: 22px 0 8px; }
-.onb.intro .onb-body { display: flex; flex-direction: column; justify-content: center; }
-.onb-body.fwd { animation: onb-fwd .42s cubic-bezier(.2, .8, .2, 1) both; }
-.onb-body.back { animation: onb-back .42s cubic-bezier(.2, .8, .2, 1) both; }
-@keyframes onb-fwd { from { opacity: 0; transform: translateX(32px); } to { opacity: 1; transform: none; } }
-@keyframes onb-back { from { opacity: 0; transform: translateX(-32px); } to { opacity: 1; transform: none; } }
-@keyframes onb-fade { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  .onb-body.fwd, .onb-body.back { animation: onb-fade .2s both; }
-  .onb-bar i { transition: none; }
-}
-html.tv .onb-body.fwd, html.tv .onb-body.back { animation: onb-fade .25s both; }
-.onb h1 { font-size: 2.3rem; font-size: clamp(2.2rem, 1.5rem + 3vw, 3.6rem); margin: 0 0 14px; }
-.onb.intro h1 { font-size: clamp(2.6rem, 1.6rem + 4vw, 4.4rem); }
-.onb .lead { color: var(--muted); font-size: 1.12rem; font-size: clamp(1.08rem, 1rem + .4vw, 1.3rem); margin: 0 0 6px; max-width: 34rem; }
-.onb .hint { color: var(--muted); font-size: 1.05rem; margin: 0 0 22px; max-width: 34rem; }
-.onb-list { list-style: none; padding: 0; margin: 26px 0 22px; display: grid; gap: 12px; }
-.onb-list li { display: flex; align-items: center; gap: 14px; font-size: 1.1rem; font-weight: 600; }
-.onb-list b { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--panel2); color: var(--accent); display: grid; place-items: center; font-size: .95rem; }
-.onb-free { color: var(--muted); margin: 0; }
-.onb-free::before { content: "✓"; color: var(--accent); font-weight: 700; margin-right: 8px; }
-.onb-leagues .sport:first-child { margin-top: 0; }
-.onb-foot { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;
-  padding: 18px 0 calc(18px + var(--safe-bottom)); background: linear-gradient(rgba(10, 22, 16, 0), var(--bg) 26%); }
-.onb-foot .btn { min-height: 52px; padding: 12px 30px; font-size: 1.05rem; }
-.onb-foot .btn.dim { opacity: .45; }
-.onb-skip { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; padding: 10px 2px; min-height: 44px; }
-.onb-err { color: var(--muted); font-size: .95rem; }
-.onb-err:empty { display: none; }
-@media (max-width: 599px) {
-  .onb-foot { flex-direction: column; align-items: stretch; text-align: center; }
-  .onb-foot .btn { width: 100%; }
-}
-@media (min-width: 600px) {
-  /* On a large screen the button follows the question instead of waiting at the bottom. */
-  .onb-body { flex: none; }
-  .onb.intro .onb-body { padding-top: 10vh; }
-  .onb-foot { position: static; background: none; padding-top: 26px; }
-}
+/* ---------- First visit (the user, 11 Dec 2026): no welcome screens, a banner once, three ways to more leagues ---------- */
+.first-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 10px 0 8px; padding: 10px 10px 10px 18px;
+  background: #16281D; border: 1px solid #3A5A2A; border-radius: var(--radius); }
+.first-banner .fb-t { flex: 1 1 18rem; color: #fff; line-height: 1.4; }
+.first-banner .fb-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.first-banner .btn { min-height: 44px; padding: 8px 18px; }
+.chip.add { border: 1.5px dashed var(--accent); color: var(--accent); background: transparent; }
+.card.more-card { justify-content: center; align-items: flex-start; flex-direction: column; gap: 6px; padding: 18px; margin: 0;
+  background: transparent; border: 1.5px dashed var(--accent); text-align: start; min-height: 120px; }
+.more-card .ml-n { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; text-transform: uppercase; font-size: 1.6rem; line-height: 1.05; color: var(--accent); }
+.more-card .ml-ex { color: var(--muted); font-size: .92rem; line-height: 1.35; }
+.hrow-track > .card.more-card { align-self: stretch; }
+html.tv .first-banner { margin: 0 calc(28 * var(--dp)) calc(12 * var(--dp)); padding: calc(10 * var(--dp)) calc(16 * var(--dp)); gap: calc(8 * var(--dp)) calc(16 * var(--dp));
+  border-radius: calc(12 * var(--dp)); font-size: calc(15 * var(--dp)); }
+html.tv .first-banner .fb-hint { color: var(--accent); font-weight: 600; white-space: nowrap; }
+.tvc.tvl.more-card { display: flex; flex-direction: column; justify-content: center; gap: calc(4 * var(--dp)); align-self: stretch;
+  background: transparent; border: calc(1.5 * var(--dp)) dashed var(--accent); }
+.tvc.more-card .ml-n { font-size: calc(22 * var(--dp)); }
+.tvc.more-card .ml-ex { font-size: calc(12 * var(--dp)); }
+html.tv .tvc.tvl.more-card:focus { background: #fff; border-color: #fff; }
+html.tv .tvc.tvl.more-card:focus .ml-n { color: #111; }
+html.tv .tvc.tvl.more-card:focus .ml-ex { color: #555; }
+html.tv .tvh-top .chip.add { min-height: calc(38 * var(--dp)); padding: 0 calc(14 * var(--dp)); font-size: calc(14 * var(--dp)); }
 
 /* Thai: the display font has no Thai, and its marks sit above and below the line: room for them. */
 /* Big Shoulders and Barlow have no Greek letters: Fira Sans has them (OFL; the install site's files, cut to Latin
@@ -407,10 +380,6 @@ html.tv .mode-switch { min-height: 2.6rem; font-size: 1rem; padding: .2rem; }
 html.tv .mode-switch span { padding: .3rem .9rem; }
 @media (max-width: 400px) { .mode-switch span { padding: 5px 9px; } }
 
-/* First run, screen 1: the two modes, large. */
-.onb-space { flex: 1; }
-.onb .mode-opts { margin-top: 22px; }
-.onb.intro .lead { margin-bottom: 6px; }
 /* Confirmation window (Reset). */
 .modal { position: fixed; inset: 0; top: 0; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(0,0,0,.66); display: flex; align-items: center; justify-content: center; padding: 20px; }
 .modal-box { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; max-width: 30rem; width: 100%; }
@@ -437,8 +406,6 @@ html.tv .chip .n { width: 1.6rem; height: 1.6rem; font-size: .85rem; }  /* a num
 .presets .option .home { display: none; font-style: normal; }
 .presets .option:focus .home, .presets .option:hover .home { display: inline; }
 @media (min-width: 600px) { .presets { grid-template-columns: minmax(0, 1fr); max-width: 40rem; } }
-.onb-leagues .presets { margin-top: 8px; }
-.more-leagues { margin-top: 22px; }
 .link { background: none; border: 0; color: var(--muted); font: inherit; padding: 6px 10px; margin-left: -10px; border-radius: 8px; cursor: pointer; }
 .link:hover { color: #fff; }
 html.tv .link:focus { background: #fff; color: var(--bg); box-shadow: none; }
@@ -608,9 +575,6 @@ html.tv .tvc:focus { box-shadow: none; }
 html.tv .tvc:focus .pic { transform: scale(1.07); box-shadow: 0 0 0 calc(3 * var(--dp)) #fff; }
 html.tv .tvc:focus .t1 { color: #fff; }
 .tvh-note { display: flex; align-items: center; gap: calc(12 * var(--dp)); padding: calc(4 * var(--dp)) calc(28 * var(--dp)); color: var(--muted); font-size: calc(15 * var(--dp)); }
-.tvh-more { padding: calc(6 * var(--dp)) calc(18 * var(--dp)); }
-.tvh-more .link { color: var(--muted); font-size: calc(15 * var(--dp)); padding: calc(6 * var(--dp)) calc(10 * var(--dp)); border-radius: calc(8 * var(--dp)); }
-html.tv .tvh-more .link:focus { background: #fff; color: var(--bg); box-shadow: none; }
 /* The rail: icons only, wider with the names while it has the focus. */
 .tvh-rail { position: absolute; left: 0; top: 0; bottom: 0; width: calc(76 * var(--dp)); background: var(--bg); padding: calc(22 * var(--dp)) calc(12 * var(--dp));
   display: flex; flex-direction: column; gap: calc(4 * var(--dp)); z-index: 2; transition: width .15s; }
@@ -990,6 +954,8 @@ html.tv .spoil-mark:focus { background: #fff; color: #111; outline: none; }
 html:not(.tv) .place-btn, html:not(.tv) .scope-switch, html:not(.tv) .chips .chip { position: relative; }
 html:not(.tv) .place-btn::before, html:not(.tv) .scope-switch::before, html:not(.tv) .chips .chip::before {
   content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; margin-top: -22px; }
+/* Under the site's bar, the old first-visit screens don't show their own logo (one logo, UX). */
+.sb ~ #app .onb-logo { display: none; }
 
 /* Right to left: made by web/rtl_css.py from the rules above. */
 html[dir=rtl] .wrap { padding-left: max(var(--pad), var(--safe-right)); padding-right: max(var(--pad), var(--safe-left)); }
@@ -1021,10 +987,7 @@ html[dir=rtl] .offer .head { padding-left: 0; padding-right: 0; }
 html[dir=rtl] .speed span { margin-left: 4px; margin-right: 0; }
 html[dir=rtl] .facts li { padding-left: 0; padding-right: 22px; }
 html[dir=rtl] .facts li::before { left: auto; right: 0; }
-html[dir=rtl] .onb { padding-left: max(var(--pad), var(--safe-right)); padding-right: max(var(--pad), var(--safe-left)); }
-html[dir=rtl] .onb-top .icon-btn { margin-left: 0; margin-right: -10px; }
-html[dir=rtl] .onb-count { text-align: left; }
-html[dir=rtl] .onb-free::before { margin-left: 8px; margin-right: 0; }
+html[dir=rtl] .first-banner { padding-left: 10px; padding-right: 18px; }
 html[dir=rtl] .where-btn.vpn-on::after { left: 6px; right: auto; }
 html[dir=rtl] .link { margin-left: 0; margin-right: -10px; }
 html[dir=rtl] .ltile { padding-left: 32px; padding-right: 13px; text-align: right; }
@@ -1095,3 +1058,74 @@ html[dir=rtl].tv .spoil-mark { margin-left: calc(10 * var(--dp)); margin-right: 
 @media (max-width: 519px) {
 html[dir=rtl] .spoil-mark { margin-left: 4px; margin-right: 0; }
 }
+
+/* The site's bar (docs/site/sitebar.py), at the top of /web. */
+
+  /* The site's bar (sitebar.py). */
+  /* A solid ground over its whole height, language line included: nothing shows through when the page scrolls (UX). */
+  .sb { position: sticky; top: 0; z-index: 10; background: #0A1610; border-bottom: 1px solid var(--line, #2C3D33);
+    padding-top: env(safe-area-inset-top); font-family: Barlow, system-ui, sans-serif;
+    /* Its own measures and colours, the install site's, so it is the same bar on every page whatever the page defines
+       (the news page had no --gutter and 17 px text: the logo sat 20 px off, UX). */
+    --gutter: clamp(1.1rem, .6rem + 2.5vw, 2.5rem); --line: #26362D; --muted: #A7B3AC; --accent: #B6F000; --on-accent: #0A1610;
+    --panel: #15221B; font-size: clamp(1rem, .94rem + .3vw, 1.125rem); line-height: 1.6; }
+  .sb-row { max-width: 74rem; margin: 0 auto; box-sizing: border-box; min-height: 4.2rem; display: flex; align-items: center; gap: .6rem 1.5rem;
+    padding: .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-right)) .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-left)); }
+  .sb-brand { display: flex; align-items: center; gap: .7rem; min-height: 2.75rem; color: #fff; text-decoration: none; flex: none; }
+  .sb-brand img { height: clamp(1.8rem, 1.4rem + 1.2vw, 2.4rem); width: auto; }
+  .sb-brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); text-transform: uppercase; line-height: 1; }
+  .sb-links { display: flex; gap: .2rem; flex: 1; }
+  .sb-links a, .sb-panel a { color: #fff; text-decoration: none; font-weight: 500; font-size: 1.05rem; padding: 0 .85rem; min-height: 2.75rem; display: inline-flex; align-items: center; border-radius: 999px; white-space: nowrap; }
+  .sb-end { display: flex; align-items: center; gap: .75rem; margin-left: auto; }
+  .sb details { position: relative; }
+  .sb summary { list-style: none; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; box-sizing: border-box;
+    color: #fff; border: 1px solid var(--line, #2C3D33); border-radius: 999px; padding: 0 1.1rem; font-weight: 600; font-size: 1rem; }
+  .sb summary::-webkit-details-marker { display: none; }
+  .sb-lang summary::after { content: ""; width: .4rem; height: .4rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.12rem) rotate(45deg); }
+  .sb-lang[open] summary::after { transform: translateY(.1rem) rotate(-135deg); }
+  .sb-short { display: none; }
+  .sb-menu { position: absolute; right: 0; top: calc(100% + .45rem); z-index: 20; margin: 0; padding: .45rem; list-style: none; min-width: 15rem;
+    background: #15221B; border: 1px solid var(--line, #2C3D33); border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.5); max-height: calc(100vh - 6rem); overflow: auto; }
+  .sb-menu li.sb-sep { border-top: 1px solid var(--line, #2C3D33); margin-top: .3rem; padding-top: .3rem; }
+  .sb-menu a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; padding: 0 .8rem; border-radius: 8px; color: #fff; text-decoration: none; font-size: 1rem; }
+  .sb-menu a[aria-current] { background: var(--accent, #C6F135); color: var(--on-accent, #0A1610); font-weight: 600; }
+  .sb-menu a[aria-current]::after { content: "✓"; }
+  .sb-open, .sb-open-m { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.4rem; border-radius: 999px; background: var(--accent, #C6F135); color: var(--on-accent, #0A1610) !important; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .sb-more { display: none; }
+  .sb-more summary { width: 2.75rem; padding: 0; justify-content: center; background: #15221B; border-color: transparent; }
+  .sb-panel { position: absolute; right: 0; top: calc(100% + .45rem); z-index: 20; width: 15rem; display: flex; flex-direction: column; gap: .2rem; padding: .6rem;
+    background: #15221B; border: 1px solid var(--line, #2C3D33); border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+  .sb-panel .sb-open-m { justify-content: center; margin-top: .4rem; }
+  /* Where you are (the user: « Regarder » lit on /web, « Explorer » on the match pages): the text link on the panel's
+     ground with a lime underline; the lime button keeps its colours inside a ring of the page's ground and lime. */
+  .sb-links a[aria-current], .sb-panel a[aria-current]:not(.sb-open-m) { background: var(--panel, #15221B); font-weight: 600;
+    text-decoration: underline; text-decoration-color: var(--accent, #B6F000); text-decoration-thickness: 2px; text-underline-offset: .35em; }
+  .sb-open[aria-current], .sb-open-m[aria-current] { box-shadow: 0 0 0 2px #0A1610, 0 0 0 4px var(--accent, #B6F000); }
+  .sb-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .2rem .5rem; padding: .4rem 1rem; font-size: .92rem;
+    color: var(--muted, #A7B3AC); border-bottom: 1px solid var(--line, #2C3D33); }
+  .sb-hint a { color: var(--accent, #C6F135); font-weight: 600; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .3rem; }
+  .sb-hint button { background: none; border: 0; color: var(--muted, #A7B3AC); font: inherit; font-size: 1.1rem; min-width: 2.75rem; min-height: 2.75rem; cursor: pointer; }
+  @media (hover: hover) {
+    .sb-links a:hover, .sb-panel a:not(.sb-open-m):hover, .sb-menu a:not([aria-current]):hover { background: var(--panel, #13241B); }
+    .sb summary:hover { border-color: #fff; }
+    .sb-open:hover, .sb-open-m:hover { background: #fff; }
+  }
+  /* Just above the ☰ menu, the longer labels (« Δεν παίζει το βίντεο; », « Português (Portugal) ») need the room:
+     the language shows its code already. */
+  @media (max-width: 68rem) {
+    .sb-long { display: none; }
+    .sb-short { display: inline; }
+  }
+  /* Narrower: the links go into the ☰ menu, the language shows its code. */
+  @media (max-width: 60rem) {
+    .sb-links, .sb-open { display: none; }
+    .sb-more { display: block; }
+    .sb-long { display: none; }
+    .sb-short { display: inline; }
+    .sb-end { gap: .5rem; }
+    .sb-lang summary { padding: 0 .9rem; }
+  }
+html[dir=rtl] .sb-row { padding-left: max(var(--gutter, 1.25rem), env(safe-area-inset-right)); padding-right: max(var(--gutter, 1.25rem), env(safe-area-inset-left)); }
+html[dir=rtl] .sb-end { margin-left: 0; margin-right: auto; }
+html[dir=rtl] .sb-menu { left: 0; right: auto; }
+html[dir=rtl] .sb-panel { left: 0; right: auto; }
