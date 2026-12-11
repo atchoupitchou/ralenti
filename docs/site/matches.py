@@ -574,7 +574,7 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
     alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{u}">\n' for l, u in pages.items())
     if "en" in pages:
         alt += f'<link rel="alternate" hreflang="x-default" href="{SITE}{pages["en"]}">\n'
-    bar_html, bar_css = sitebar.site_bar(bar_code(L), "/", pages=pages)
+    bar_html, bar_css, bar_js = sitebar.site_bar(bar_code(L), "/", pages=pages, split=True)  # its script shared
     ld = ld + [{"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": canonical,
                 "inLanguage": "fr" if L == "fr" else TEXTS[L]["html_lang"]}]
     if L == "fr":
@@ -596,7 +596,7 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
     if rtl() and body_css:
         css += sitebar._mirror(body_css)
     css_url = shared(css, "css")
-    js_url = shared(PLAYER_JS + ("" if L == "fr" else GEO_JS), "js")
+    js_url = shared(bar_js + ";\n" + PLAYER_JS + ("" if L == "fr" else GEO_JS), "js")
     out = f"""<!DOCTYPE html>
 <html lang="{"fr" if L == "fr" else TEXTS[L]["html_lang"]}"{' dir="rtl"' if rtl() else ""}>
 <head>
