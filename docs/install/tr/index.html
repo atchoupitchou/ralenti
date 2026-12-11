@@ -547,7 +547,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
 </dialog></div>
 <script>
 (function () {
-  // The suggestion form (suggest.py): opens on the page, sends to /api/suggest with a Turnstile token.
+  // The suggestion form (suggest.py): opens on the page, sends to https://api.ralenti.app/suggest with a Turnstile token.
   var box = document.currentScript.previousElementSibling, d = box.querySelector("dialog.sg"), f = d.querySelector("form");
   var open = box.querySelector(".sg-open"), msg = f.querySelector(".sg-msg"), send = f.querySelector(".sg-send");
   var key = "", widget = null, token = "", waiting = null;
@@ -581,7 +581,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
     if (!f.yours.value.trim()) { f.yours.focus(); return; }
     send.disabled = true;
     var go = function () {
-      fetch("/api/suggest", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+      fetch("https://api.ralenti.app/suggest", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
         page: location.origin + location.pathname, lang: document.documentElement.lang, current: f.current.value.trim(),
         proposal: f.yours.value.trim(), website: f.website.value, token: token, v: "2026-12-11" }) })
         .then(function (r) { if (!r.ok) throw r.status;

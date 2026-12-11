@@ -9,7 +9,7 @@ One source for the install site (build.py: homes; vpn.py: VPN guide and techniqu
     html, css = suggest(lang, link=False)  # the form only, opened by window.sgOpen() (a French page, /web's Settings later)
 
 The form, filled with the page's address and language, takes the current text (optional, from the selection if
-there is one) and the visitor's version (required, 500 characters at most), then POSTs JSON to ralenti.app/api/suggest
+there is one) and the visitor's version (required, 500 characters at most), then POSTs JSON to api.ralenti.app/suggest
 (android's Worker: cloudflare/suggest/) with a Cloudflare Turnstile token. Turnstile's script is loaded only when the
 form opens, so a page view sends nothing to it. No account, no name, no e-mail; a hidden field only robots fill.
 Nothing is ever applied by itself: scope reads the suggestions each Monday.
@@ -20,7 +20,7 @@ from html import escape
 
 from sitebar import _mirror
 
-ENDPOINT = "/api/suggest"
+ENDPOINT = "https://api.ralenti.app/suggest"  # android's Worker on its own domain (Cloudflare tokens can make that, not a ralenti.app route); CORS allows ralenti.app
 # Turnstile's site key (public; android creates the widget, invisible mode, for ralenti.app). Empty: the form still
 # opens and sends, and the Worker refuses it (no token).
 SITE_KEY = ""
