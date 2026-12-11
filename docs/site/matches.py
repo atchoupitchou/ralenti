@@ -1870,7 +1870,8 @@ TEAM_CSS = """
 .tchips button { font: 600 .85rem/1 Barlow, system-ui, sans-serif; padding: .45rem .8rem; border-radius: 99px; border: 1px solid #ffffff24;
   background: none; color: #dfe7e2; cursor: pointer; display: inline-flex; gap: .45rem; align-items: center; }
 .tchips button.on { background: var(--accent); border-color: var(--accent); color: var(--bg); }
-.dot { width: .62rem; height: .62rem; border-radius: 3px; display: inline-block; flex: none; }
+.dot { width: .62rem; height: .62rem; border-radius: 50%; display: inline-block; flex: none; box-sizing: border-box; }
+.dot.ring { border: 2.5px solid; background: none; }
 .nxs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .7rem; margin-bottom: .6rem; }
 .nxs .nx { margin: 0; padding: .6rem .9rem .55rem; } .nxs .nx.two { border-color: #ffffff24; background: none; }
 .nxs small { display: flex; gap: .45rem; align-items: center; color: var(--accent); font-weight: 600; font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; }
@@ -1879,15 +1880,15 @@ TEAM_CSS = """
 .nxs span { color: var(--muted); font-size: .85rem; } .nxs em { font-style: normal; color: var(--accent); }
 .mo { margin: 1rem 0 0; } .mo h2 { font-size: 1.2rem; margin: 0; color: #dfe7e2; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
 .tg { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
-.tr { display: grid; grid-template-columns: 6.2rem .7rem minmax(0, 9.5rem) 2.6rem minmax(0, 9.5rem) auto; justify-content: start;
+.tr { display: grid; grid-template-columns: 7rem .7rem minmax(0, 9.5rem) 2.6rem minmax(0, 9.5rem) auto; justify-content: start;
   align-items: center; gap: .5rem; padding: .32rem .25rem; border-bottom: 1px solid var(--panel); font-size: .9rem; color: #b9c4be; text-decoration: none; }
 a.tr:hover { background: var(--panel); }
-.tr .t { color: var(--muted); font-size: .75rem; white-space: nowrap; } .tr .h { text-align: right; }
+.tr .t { color: #9aa59f; font-size: .8125rem; white-space: nowrap; } .tr .h { text-align: right; }
 .tr .h, .tr .a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tr .c { display: flex; align-items: center; color: var(--muted); font-size: .8rem; }
 .tr .c .cn { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .tr .s { font: 800 1rem/1.3 "Big Shoulders", Impact, sans-serif; text-align: center; background: var(--panel); border-radius: 6px; color: #fff; }
-.tr .v { color: var(--muted); font-size: .75rem; padding-inline-start: .3rem; } .tr .me { font-weight: 700; color: #fff; }
+.tr .v { color: #9aa59f; font-size: .8125rem; padding-inline-start: .3rem; } .tr .me { font-weight: 700; color: #fff; }
 @media (max-width: 52rem) { .tg { grid-template-columns: 1fr; } }
 @media (max-width: 40rem) {
   .mo { margin-top: 1.3rem; } .mo h2 { border: 0; font-size: 1.3rem; }
@@ -1895,7 +1896,7 @@ a.tr:hover { background: var(--panel); }
   .tr { grid-template-columns: 1fr 2.6rem 1fr 2.2rem; justify-content: stretch; gap: .2rem .4rem; padding: .45rem .25rem; font-size: .92rem; }
   .tr .t { display: none; } .tr .c { grid-row: 2; grid-column: 1 / -1; gap: .45rem; }
   .tr .c .cn { position: static; width: auto; height: auto; clip: auto; }
-  .tr .v { text-align: right; padding: 0; }
+  .tr .v { text-align: right; padding: 0; font-size: .75rem; color: var(--muted); }
   .tr .c::after { content: attr(data-when); margin-inline-start: -.2rem; } }
 """
 
@@ -1958,7 +1959,9 @@ def team_page(slug: str, name: str, games: list[dict], upcoming: list[dict], ima
     lags = lags or {}
     url = f"{SITE}{team_url(slug)}"
     nv = sum(len(g["videos"]) for g in games)
-    dot = lambda lg: f'<i class="dot" style="background:{DOTS.get(lg, "#888")}"></i>'
+    # A full dot for a league, a ring for a European cup: the shape tells them apart whatever the colours (UX).
+    dot = lambda lg: (f'<i class="dot ring" style="border-color:{DOTS.get(lg, "#888")}"></i>' if lg in CUPS
+                      else f'<i class="dot" style="background:{DOTS.get(lg, "#888")}"></i>')
     comps = join([names[lg][0] for lg in leagues])
     if L == "fr":
         syn = f'<b>{len(games)} matchs</b> · <b>{nv} versions</b> · {e(comps)}'
@@ -2046,7 +2049,10 @@ def team_image(out: Path, slug: str, name: str, leagues: list[str], n: int) -> t
         label = APP_NAMES.get(lg, lg)
         w = dr.textlength(label, font=mid)
         dr.rounded_rectangle((x, y, x + w + 72, y + 70), radius=35, outline="#2E4236", width=3)
-        dr.rounded_rectangle((x + 24, y + 26, x + 42, y + 44), radius=4, fill=DOTS.get(lg, "#888"))
+        if lg in CUPS:  # a ring for a European cup, as on the page
+            dr.ellipse((x + 23, y + 25, x + 43, y + 45), outline=DOTS.get(lg, "#888"), width=5)
+        else:
+            dr.ellipse((x + 23, y + 25, x + 43, y + 45), fill=DOTS.get(lg, "#888"))
         dr.text((x + 54, y + 35), label, font=mid, fill="#DFE7E2", anchor="lm")
         x += w + 92
     dr.polygon([(80, 520), (80, 556), (110, 538)], fill="#C6F135")  # a play mark, then the games with highlights
