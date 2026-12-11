@@ -2408,7 +2408,7 @@ def build() -> list[Path]:
     written.append(samsung)
     # The site's 404 (GitHub Pages serves it for any missing address). Links shared from the app before
     # 0.15, ralenti.app/tv/m/<id>, went to /m/<id> (the share Worker) once that answered: sent on here.
-    (OUT / "404.html").write_text(NOT_FOUND_PAGE, encoding="utf-8")
+    (OUT / "404.html").write_text(not_found_page(), encoding="utf-8")
     # Addresses people type that were 404s (scope, from Cloudflare): /en/tv, /en/web/ (a language before the app)
     # and /mentions. GitHub Pages has no redirects: a page that sends on at once, keeping the #/… part.
     moved = {path(l) + app: app + "/" for l in LANGS if path(l) for app in ("tv", "web")}
@@ -2501,6 +2501,33 @@ MOVED_PAGE = """<!DOCTYPE html>
 </html>
 """
 
+# A match page that fell off the site (scope, 2026-12-11: plain 404, no redirect): the 404 page says so in the address's
+# language and leads to the competition. (message, link); the arrow turns in Arabic.
+GONE_MATCH = {
+    "fr": ("Ce match n’a plus de résumé en ligne.", "Voir les matchs de cette compétition →"),
+    "en": ("This match no longer has highlights online.", "See this competition’s matches →"),
+    "de": ("Für dieses Spiel gibt es keine Zusammenfassung mehr online.", "Zu den Spielen dieses Wettbewerbs →"),
+    "es": ("Este partido ya no tiene resumen en línea.", "Ver los partidos de esta competición →"),
+    "it": ("Questa partita non ha più gli highlights online.", "Vedi le partite di questa competizione →"),
+    "pt": ("Este jogo já não tem resumo disponível.", "Ver os jogos desta competição →"),
+    "pt-BR": ("Esta partida não tem mais os melhores momentos no ar.", "Ver as partidas desta competição →"),
+    "nl": ("Van deze wedstrijd staat geen samenvatting meer online.", "Bekijk de wedstrijden van deze competitie →"),
+    "tr": ("Bu maçın özeti artık yayında değil.", "Bu turnuvanın maçlarına bak →"),
+    "el": ("Αυτός ο αγώνας δεν έχει πια στιγμιότυπα online.", "Δες τους αγώνες αυτής της διοργάνωσης →"),
+    "ja": ("この試合のハイライトはもう公開されていません。", "この大会の試合を見る →"),
+    "th": ("แมตช์นี้ไม่มีไฮไลต์ออนไลน์แล้ว", "ดูแมตช์อื่นของรายการนี้ →"),
+    "vi": ("Trận này không còn video tóm tắt trên mạng.", "Xem các trận của giải này →"),
+    "ar": ("لم يعد ملخص هذه المباراة متاحًا على الإنترنت.", "شاهد مباريات هذه البطولة ←"),
+}
+assert GONE_MATCH.keys() == set(LANGS)
+
+
+def not_found_page() -> str:
+    import json
+    by_dir = {path(l).rstrip("/"): [l, *GONE_MATCH[l]] for l in LANGS}
+    return NOT_FOUND_PAGE.replace("$GONE", json.dumps(by_dir, ensure_ascii=False)).replace("$RTL", json.dumps(sorted(RTL)))
+
+
 NOT_FOUND_PAGE = """<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -2530,6 +2557,20 @@ NOT_FOUND_PAGE = """<!DOCTYPE html>
 <p>Cette adresse n’existe pas, ou plus. <a href="/">Retour à ralenti.app</a></p>
 <p lang="en">This address doesn’t exist, or no longer does. <a href="/en/">Back to ralenti.app</a></p>
 </main>
+<script>
+  // /match/<league>/<game>/ or /<lang>/match/<league>/<game>/: a match whose highlights left the site. The status stays 404.
+  (function () {
+    var m = /^\\/(?:([a-z-]+)\\/)?match\\/([^\\/]+)\\/[^\\/]+\\/?$/.exec(location.pathname);
+    var t = m && $GONE[m[1] || ""];
+    if (!t) return;
+    var h = document.documentElement, main = document.querySelector("main");
+    h.lang = t[0]; if ($RTL.indexOf(t[0]) >= 0) h.dir = "rtl";
+    main.innerHTML = "<h1></h1><p><a></a></p>";
+    main.querySelector("h1").textContent = t[1];
+    var a = main.querySelector("a");
+    a.textContent = t[2]; a.href = "/" + (m[1] ? m[1] + "/" : "") + "match/" + m[2] + "/";
+  })();
+</script>
 </body>
 </html>
 """

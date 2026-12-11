@@ -27,5 +27,19 @@
 <p>Cette adresse n’existe pas, ou plus. <a href="/">Retour à ralenti.app</a></p>
 <p lang="en">This address doesn’t exist, or no longer does. <a href="/en/">Back to ralenti.app</a></p>
 </main>
+<script>
+  // /match/<league>/<game>/ or /<lang>/match/<league>/<game>/: a match whose highlights left the site. The status stays 404.
+  (function () {
+    var m = /^\/(?:([a-z-]+)\/)?match\/([^\/]+)\/[^\/]+\/?$/.exec(location.pathname);
+    var t = m && {"": ["fr", "Ce match n’a plus de résumé en ligne.", "Voir les matchs de cette compétition →"], "en": ["en", "This match no longer has highlights online.", "See this competition’s matches →"], "de": ["de", "Für dieses Spiel gibt es keine Zusammenfassung mehr online.", "Zu den Spielen dieses Wettbewerbs →"], "es": ["es", "Este partido ya no tiene resumen en línea.", "Ver los partidos de esta competición →"], "it": ["it", "Questa partita non ha più gli highlights online.", "Vedi le partite di questa competizione →"], "pt": ["pt", "Este jogo já não tem resumo disponível.", "Ver os jogos desta competição →"], "pt-br": ["pt-BR", "Esta partida não tem mais os melhores momentos no ar.", "Ver as partidas desta competição →"], "nl": ["nl", "Van deze wedstrijd staat geen samenvatting meer online.", "Bekijk de wedstrijden van deze competitie →"], "tr": ["tr", "Bu maçın özeti artık yayında değil.", "Bu turnuvanın maçlarına bak →"], "el": ["el", "Αυτός ο αγώνας δεν έχει πια στιγμιότυπα online.", "Δες τους αγώνες αυτής της διοργάνωσης →"], "ja": ["ja", "この試合のハイライトはもう公開されていません。", "この大会の試合を見る →"], "th": ["th", "แมตช์นี้ไม่มีไฮไลต์ออนไลน์แล้ว", "ดูแมตช์อื่นของรายการนี้ →"], "vi": ["vi", "Trận này không còn video tóm tắt trên mạng.", "Xem các trận của giải này →"], "ar": ["ar", "لم يعد ملخص هذه المباراة متاحًا على الإنترنت.", "شاهد مباريات هذه البطولة ←"]}[m[1] || ""];
+    if (!t) return;
+    var h = document.documentElement, main = document.querySelector("main");
+    h.lang = t[0]; if (["ar"].indexOf(t[0]) >= 0) h.dir = "rtl";
+    main.innerHTML = "<h1></h1><p><a></a></p>";
+    main.querySelector("h1").textContent = t[1];
+    var a = main.querySelector("a");
+    a.textContent = t[2]; a.href = "/" + (m[1] ? m[1] + "/" : "") + "match/" + m[2] + "/";
+  })();
+</script>
 </body>
 </html>
