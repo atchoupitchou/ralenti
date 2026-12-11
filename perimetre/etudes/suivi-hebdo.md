@@ -28,3 +28,4 @@ Période : du lundi 00:00 au dimanche 24:00 UTC. Envoyé à t1z pour la feuille 
 
 ## 3. Les suggestions de traduction (si le formulaire est lancé)
 Lire la base D1, trier, puis transmettre à android ou à web.
+- Pages retirées par la règle des journées (compteur IndexNow d'android) : à reporter chaque lundi.
