@@ -38,7 +38,8 @@ SAME_MATCH_HOURS = 60    # versions of one game are published within this span
 # Football leagues: a pair meets twice a season, months apart, and some channels repost a
 # game days later (beIN Türkiye's "13. HAFTA MAÇ ÖZETİ"). Not the cups (two legs a week
 # apart) nor the NBA (the same two teams can meet two nights in a row).
-LEAGUE_SAME_MATCH_HOURS = 6 * 24
+# beIN SPORTS Australia posts some Süper Lig games a week later (Alanyaspor–Trabzonspor, 8 and 14 Nov 2026).
+LEAGUE_SAME_MATCH_HOURS = 10 * 24
 
 
 def _classified_videos(db: sqlite3.Connection, since: int):
@@ -73,7 +74,10 @@ def group_matches(items) -> list[dict]:
         key = (c.league, *sorted(c.teams))
         m = open_matches.get(key)
         hours = LEAGUE_SAME_MATCH_HOURS if c.league in _FOOTBALL_LEAGUES else SAME_MATCH_HOURS
-        if m is None or r["published"] - m["date"] > hours * 3600:
+        gap = r["published"] - m["date"] if m else 0
+        # Past six days, only a game already seen holds a late repost: a lone video (a debate nine days before,
+        # « QUEM SERÁ O CAMPEÃO? ») would date the game by it.
+        if m is None or gap > hours * 3600 or (gap > 6 * 24 * 3600 and len(m["videos"]) == 1):
             day = datetime.fromtimestamp(r["published"], timezone.utc).strftime("%Y%m%d")
             m = {
                 "id": f"{c.league}-{key[1]}-{key[2]}-{day}".lower().replace(":", "."),
@@ -103,7 +107,7 @@ def group_matches(items) -> list[dict]:
         m.setdefault("_orders", []).append(c.teams)
     for m in matches:  # display the order most versions use (home team first)
         orders = m.pop("_orders")
-        home, away = max(set(orders), key=orders.count)
+        home, away = max(orders, key=orders.count)  # a tie: the first video's order, the same at every run
         m["home"], m["away"] = team_name(m["league"], home), team_name(m["league"], away)
         m["teams"] = [home, away]  # catalog keys ("league:KEY" in the cups), for the club filter
     return matches

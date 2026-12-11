@@ -162,3 +162,25 @@ def test_a_cup_tie_is_one_round():
     games = [(_g(None, 3, "ucl", "LAST_16"), [_v()]), (_g(None, 10, "ucl", "LAST_16"), [_v(False)]),
              (_g(8, 40, "ucl", "LEAGUE_STAGE"), [_v()])]
     assert sorted(k[1] for _, k in kept_rounds(games, _NOW)) == ["LAST_16", "LEAGUE_STAGE"]
+
+
+def _grouped(videos):
+    """videos: (hours after the first, title) for one Süper Lig pair -> the games grouped, as (day, count)."""
+    from highlights.build import group_matches
+    from highlights.classify import Classified
+    t0 = 1_762_560_000
+    items = [({"id": f"v{i}", "source": "beintr", "title": t, "published": t0 + h * 3600, "enriched": 0,
+               "duration": None, "views": None, "region": None, "embeddable": None},
+              Classified(league="superlig", teams=("BJK", "TRA"), lang="tr", fmt="highlights"))
+             for i, (h, t) in enumerate(videos)]
+    return [(round((m["date"] - t0) / 86400), len(m["videos"])) for m in group_matches(items)]
+
+
+def test_a_late_repost_joins_its_game():
+    # beIN SPORTS Australia, six days and a half after the game
+    assert _grouped([(0, "a"), (1, "b"), (2, "c"), (156, "d")]) == [(0, 4)]
+
+
+def test_a_lone_early_video_does_not_hold_the_game():
+    # a debate nine days before: its own entry, and the game keeps its day
+    assert _grouped([(0, "debate"), (216, "a"), (217, "b")]) == [(0, 1), (9, 2)]
