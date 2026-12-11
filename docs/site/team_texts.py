@@ -7,7 +7,7 @@ TT = {
     "fr": {"dir": "equipe", "h1": "Résumés de {team}", "h1_v": "Résumés d’{team}",
            "title": "Résumés de {team} : tous les matchs de la saison · Ralenti",
            "title_v": "Résumés d’{team} : tous les matchs de la saison · Ralenti",
-           "desc": "Tous les matchs de {team} en {comps}, du plus récent au plus ancien, avec toutes les versions des résumés.",
+           "desc": "Tous les matchs de {team} {comps}, du plus récent au plus ancien, avec toutes les versions des résumés.",
            "next": "Prochain match", "then": "Ensuite", "all": "Tout", "played": "Matchs joués",
            "season_of": "Toute la saison de {team} ›", "season_of_v": "Toute la saison d’{team} ›",
            "teams": "Équipes", "team_of": "Équipe"},

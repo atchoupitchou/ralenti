@@ -1881,7 +1881,7 @@ a.tr:hover { background: var(--panel); }
 @media (max-width: 40rem) {
   .tr { grid-template-columns: 1fr 2.6rem 1fr 2.2rem; gap: .2rem .4rem; }
   .tr .t, .tr .c { grid-row: 2; } .tr .c { grid-column: 1 / -1; font-weight: 400; } .tr .t { display: none; }
-  .tr .c::after { content: attr(data-when); margin-inline-start: -.45rem; } }
+  .tr .c::after { content: attr(data-when); margin-inline-start: -.2rem; } }
 """
 
 TEAM_JS = """(function () {
@@ -1962,7 +1962,8 @@ def team_page(slug: str, name: str, games: list[dict], upcoming: list[dict], ima
             + f"\n<script>{TEAM_JS}</script>")
     paths = {bar_code(l): team_url(slug, l) for l in LANGS}
     ld = [{"@context": "https://schema.org", "@type": "SportsTeam", "name": name.strip("⁨⁩"), "sport": "Soccer", "url": url}]
-    return page(tt("title", name), tt("desc", name, comps=join([names[lg][0] for lg in leagues])), url, body, ld,
+    comps_in = join([("en " if L == "fr" else "") + names[lg][0] for lg in leagues])  # « en Ligue 1 et en Ligue Europa » (UX)
+    return page(tt("title", name), tt("desc", name, comps=comps_in), url, body, ld,
                 image=image, paths=paths)
 
 
