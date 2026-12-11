@@ -70,7 +70,7 @@ html.tv .where-btn .pin svg { width: 1.3rem; height: 1.3rem; }
 .icon-btn svg { width: 24px; height: 24px; fill: #fff; }
 html.tv .icon-btn { width: 3.2rem; height: 3.2rem; } html.tv .icon-btn svg { width: 1.8rem; height: 1.8rem; }
 
-.filters { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 0; padding-top: calc(8px + var(--safe-top)); margin-top: calc(-1 * var(--safe-top)); }
+.filters { position: sticky; top: var(--sb-h, 0px); z-index: 5; background: var(--bg); padding: 8px 0; padding-top: calc(8px + var(--safe-top)); margin-top: calc(-1 * var(--safe-top)); }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   html:not(.tv) .filters { background: rgba(10, 22, 16, .8); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
 }
@@ -147,7 +147,7 @@ html.tv .card .txt { padding: 0 1rem; }
 /* From 1000 px: the versions in a column on the right, and the player stays in view while they scroll. */
 @media (min-width: 1000px) {
   .game { grid-template-columns: minmax(0, 1fr) clamp(340px, 28vw, 440px); align-items: start; }
-  .game > :first-child { position: -webkit-sticky; position: sticky; top: 12px; }
+  .game > :first-child { position: -webkit-sticky; position: sticky; top: calc(var(--sb-h, 0px) + 12px); }
 }
 html.tv .game { grid-template-columns: minmax(0, 1fr) 30rem; align-items: start; }
 .stage { position: relative; aspect-ratio: 16 / 9; background: #000; margin: 0 calc(-1 * var(--pad)); }

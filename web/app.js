@@ -662,9 +662,20 @@
     }
   }
 
+  /** « Regarder », lit in the site bar: back to the app's home, « Tout », at the top, the player or a window
+   *  closed; Mon pays / Partout and the leagues untouched. Already there: the feed again (the user: a click at the
+   *  top did nothing). */
+  function toHome() {
+    var filtered = !!homeFilter.league, scrolled = window.scrollY > 4;
+    homeFilter.league = null; homeFilter.more = 0;
+    try { sessionStorage.setItem(STORE + ".filter", JSON.stringify(homeFilter)); } catch (e) { /* ignore */ }
+    if (view.name !== "home") { scrollMemory["#/"] = scrollMemory[""] = 0; go("#/"); return; }
+    if (filtered || scrolled || app.querySelector(".modal")) { render(); window.scrollTo(0, 0); return; }
+    loadFeed();
+  }
+
   function header() {
     return el("div", { class: "top" },
-      el("div", { class: "brand" }, el("img", { src: "../assets/logo.svg", alt: "" }), el("span", null, "Ralenti")),
       placeBtn(), el("span", { class: "grow" }), spoilerMark(), scopeSwitch(),
       button({ class: "icon-btn", "aria-label": t("settings"), "data-key": "settings", html: ICON.gear, onclick: function () { go("#/settings"); } }));
   }
@@ -1184,6 +1195,7 @@
   function footer() {
     return el("div", { class: "foot" },
       feed ? el("span", null, t("web_updated", ago(feed.generated))) : null,
+      el("a", { href: "../", class: "focusable", lang: "en", translate: "no" }, "ralenti.app"),  // the site: the logo now stays in the app
       el("a", { href: "../", class: "focusable" }, t("web_android")),
       el("a", { href: "https://github.com/atchoupitchou/ralenti", class: "focusable" }, t("web_source")));
   }
@@ -1221,8 +1233,6 @@
     var stageKey = m && STAGE_KEYS[(m.round || {}).stage];
     // Someone who opens a shared link sees where they are: Ralenti, then the way back (UX, match page).
     root.appendChild(el("div", { class: "bar" },
-      TV || SHELL ? null : el("a", { class: "brand", href: "../" }, el("img", { src: "../assets/logo.svg", alt: "" }), el("span", null, "Ralenti")),
-      TV || SHELL ? null : el("span", { class: "sep" }),
       button({ class: "icon-btn", "aria-label": t("back"), "data-key": "back", html: ICON.back, onclick: back }),
       el("span", { class: "crumb" }, el("b", null, lg ? lg.name : ""), stageKey ? el("span", null, " · " + t(stageKey)) : null)));
     if (!m) {
@@ -2721,6 +2731,71 @@
       if (e.source === window.parent && e.data && e.data.ralenti === "visibility") onHidden(!!e.data.hidden);
     });
   }
+
+  // ---------- The site's bar (the user's option A, 11 Dec 2026) ----------
+  // The same bar as on ralenti.app (docs/site/sitebar.py), above the app's own: the logo leads to the site,
+  // Explorer, Sur ma télé and Vidéo bloquée ? to its pages, « Regarder » is lit (here) and brings the app's home
+  // back; the language menu changes the app's language, as Settings › Langue does. Not on TVs.
+  function siteBar() {
+    var SB = window.RALENTI_SITEBAR;
+    if (!SB || TV || SHELL) return;
+    var lang = SB.T[UI] ? UI : "en", w = SB.T[lang];
+    var home = function (l) { return l === "fr" ? "" : l.toLowerCase() + "/"; };
+    var up = "../" + home(lang);
+    var links = function () {
+      return [el("a", { href: "../" + (SB.match_langs.indexOf(lang) >= 0 ? home(lang) : "") + "match/" }, w[0]),
+        el("a", { href: up + "#installer" }, w[1]), el("a", { href: up + "vpn/" }, w[7])];
+    };
+    var watch = function (cls) {
+      return el("a", { class: cls, href: "#/", "aria-current": "page", onclick: function (e) {
+        e.preventDefault(); closeAll(); toHome(); } }, w[2]);
+    };
+    var name = "";
+    var items = SB.names.filter(function (n) { return ALL[n[0]]; }).map(function (n) {
+      if (n[0] === lang) name = n[1];
+      return el("li", { class: n[0] === SB.first_non_latin ? "sb-sep" : null },
+        el("a", { href: "#", hreflang: n[0], lang: n[0], "aria-current": n[0] === lang ? "page" : null, onclick: function (e) {
+          e.preventDefault(); closeAll();
+          if (n[0] !== lang) setUiLang(n[0] === AUTO_UI ? null : n[0]);
+        } }, el("span", { dir: SB.rtl.indexOf(n[0]) >= 0 ? "rtl" : null }, n[1])));
+    });
+    var langMenu = el("details", { class: "sb-lang" },
+      el("summary", { "aria-label": w[3] + ": " + name }, el("span", { class: "sb-long" }, name), el("span", { class: "sb-short" }, lang.toUpperCase())),
+      el("ul", { class: "sb-menu" }, items));
+    var more = el("details", { class: "sb-more" },
+      el("summary", { "aria-label": w[4], html: '<svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg>' }),
+      el("div", { class: "sb-panel" }, links(), watch("sb-open-m")));
+    var bar = el("header", { class: "sb", "data-lang": lang },
+      el("div", { class: "sb-row" },
+        el("a", { class: "sb-brand", href: up }, el("img", { src: "../assets/logo.svg", alt: "", width: "96", height: "32" }),
+          el("span", { lang: "en", translate: "no" }, "Ralenti")),
+        el("nav", { class: "sb-links", "aria-label": "Ralenti" }, links()),
+        el("div", { class: "sb-end" }, langMenu, watch("sb-open"), more)));
+    var all = [langMenu, more];
+    function closeAll(focus) { all.forEach(function (d) { if (d.open) { d.open = false; if (focus === d) d.querySelector("summary").focus(); } }); }
+    all.forEach(function (d) {
+      d.addEventListener("toggle", function () {
+        if (!d.open) return;
+        all.forEach(function (o) { if (o !== d) o.open = false; });
+        var cur = d.querySelector(".sb-menu [aria-current]");
+        if (cur && d.matches(":focus-within")) cur.focus();
+      });
+      d.addEventListener("keydown", function (e) {
+        var list = [].slice.call(d.querySelectorAll(".sb-menu a, .sb-panel a")), at = list.indexOf(document.activeElement);
+        if (e.key === "Escape") { closeAll(d); e.preventDefault(); }
+        else if (d.open && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+          var next = at < 0 ? (e.key === "ArrowDown" ? 0 : list.length - 1) : (at + (e.key === "ArrowDown" ? 1 : -1) + list.length) % list.length;
+          list[next].focus(); e.preventDefault();
+        }
+      });
+    });
+    document.addEventListener("click", function (e) { all.forEach(function (d) { if (!d.contains(e.target)) d.open = false; }); });
+    document.body.insertBefore(bar, app);
+    // The app's sticky rows (the chips, the player) sit under the bar, whatever its height.
+    var pad = function () { document.documentElement.style.setProperty("--sb-h", bar.offsetHeight + "px"); };
+    pad(); window.addEventListener("resize", pad);
+  }
+  siteBar();
 
   // ---------- Start ----------
 

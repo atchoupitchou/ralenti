@@ -24,6 +24,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rtl_css  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "docs" / "site"))
+import sitebar  # noqa: E402  the site's bar, also at the top of /web (the user's option A, 11 Dec 2026)
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "web"
@@ -114,6 +116,19 @@ def app_css() -> str:
     return css
 
 
+def site_bar_data() -> str:
+    """The site bar's words in every language, its languages' names and those with match pages: /web draws the
+    same bar as the site (sitebar.py), in the app's language, and changes that language from its menu."""
+    data = {"T": sitebar.T, "names": sitebar.NAMES, "first_non_latin": sitebar.FIRST_NON_LATIN,
+            "match_langs": sorted(sitebar.MATCH_LANGS), "rtl": sorted(sitebar.RTL)}
+    return "window.RALENTI_SITEBAR = " + json.dumps(data, ensure_ascii=False, sort_keys=True) + ";\n"
+
+
+def site_bar_css() -> str:
+    """The bar's own rules (they carry their right-to-left mirror)."""
+    return "\n/* The site's bar (docs/site/sitebar.py), at the top of /web. */\n" + sitebar.CSS + sitebar._mirror(sitebar.CSS)
+
+
 def build_app(app: str) -> None:
     out = OUT / (app + ("-test" if TEST else ""))
     other = ("tv" if app == "web" else "web") + ("-test" if TEST else "")
@@ -144,8 +159,9 @@ def build_app(app: str) -> None:
         shutil.rmtree(out)
     out.mkdir(parents=True)
     files = {
-        "strings.js": "window.RALENTI_STRINGS = " + json.dumps(table, ensure_ascii=False, sort_keys=True) + ";\n",
-        "app.css": app_css(),
+        "strings.js": "window.RALENTI_STRINGS = " + json.dumps(table, ensure_ascii=False, sort_keys=True) + ";\n"
+        + (site_bar_data() if app == "web" else ""),
+        "app.css": app_css() + (site_bar_css() if app == "web" else ""),
         "app.js": (SRC / "app.js").read_text(encoding="utf-8"),
     }
     # Each file's own hash in its address: a new version is never served from a stale cache.
