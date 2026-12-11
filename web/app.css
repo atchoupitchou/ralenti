@@ -958,3 +958,21 @@ html:not(.tv) .place-btn::before, html:not(.tv) .scope-switch::before, html:not(
 .sb ~ #app .onb-logo { display: none; }
 /* The site's bar on /web: the app's width and margins, its logo over 📍 and « Regarder » ending over ⚙ (the user: « 1, alignée sur l'appli »). */
 header.sb .sb-row { max-width: 1440px; padding-left: max(var(--pad), var(--safe-left)); padding-right: max(var(--pad), var(--safe-right)); }
+
+/* Settings in the browser (the user, 11 Dec 2026): the app's width and margins, as the site's bar; the texts keep
+   readable lines; the league tiles as many a row as fit; the presets on one line of chips over them. */
+html:not(.tv) .page.settings { max-width: 1440px; }
+html:not(.tv) .page.settings .section > p, html:not(.tv) .page.settings .pdesc { max-width: 70ch; }
+@media (min-width: 720px) { html:not(.tv) .page.settings .ltiles { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
+.pchips-row { overflow-x: auto; scrollbar-width: none; margin: 4px 0 0; }
+.pchips-row::-webkit-scrollbar { display: none; }
+.pchips { display: flex; gap: 8px; width: max-content; padding: 2px 0; }
+.pchips .chip { min-height: 44px; padding: 8px 18px; font-size: 1rem; }
+.pchips .chip .pn { font-weight: 500; opacity: .8; }
+.pdesc { color: var(--muted); margin: 10px 0 18px; }
+.ltile.flash { animation: ltile-flash .6s ease-out; }
+@keyframes ltile-flash { 0% { box-shadow: 0 0 0 0 rgba(198, 241, 53, .85); } 100% { box-shadow: 0 0 0 10px rgba(198, 241, 53, 0); } }
+@media (prefers-reduced-motion: reduce) { .ltile.flash { animation: none; outline: 2px solid var(--accent); } }
+#toast.act { pointer-events: auto; padding: 4px 6px 4px 18px; display: inline-flex; align-items: center; }
+#toast .toast-act { background: none; border: 0; color: var(--accent); font: inherit; font-weight: 700; min-height: 44px; padding: 0 12px; cursor: pointer; border-radius: 999px; }
+#toast .toast-act:focus-visible { outline: 2px solid var(--accent); }

@@ -26,7 +26,6 @@
     "web_more_rounds": "Earlier rounds",
     "web_exit_t": "Leave Ralenti?",
     "web_exit_ok": "Leave",
-    "web_presets_h_mouse": "Click a preset to choose your leagues. Ticking or unticking below makes the list your own.",
     "web_share": "Share",
     "web_copy_link": "Copy link",
     "web_link_copied": "Link copied",
@@ -54,7 +53,9 @@
     "home_rest_web": "Your competitions are resting this week · find them all in the top line",
     "web_app_lang_auto": "Same as the browser ({1})",
     "web_here_in": "here",
-    "web_noscript": "Ralenti needs JavaScript to show highlights. Turn it on in your browser."
+    "web_noscript": "Ralenti needs JavaScript to show highlights. Turn it on in your browser.",
+    "web_list_replaced": "List replaced",
+    "web_undo": "Undo"
   },
   "fr": {
     "web_country": "Pays",
@@ -83,7 +84,6 @@
     "web_more_rounds": "Journées précédentes",
     "web_exit_t": "Quitter Ralenti ?",
     "web_exit_ok": "Quitter",
-    "web_presets_h_mouse": "Clique sur un préréglage pour choisir tes ligues. Cocher ou décocher en dessous en fait ta liste à toi.",
     "web_share": "Partager",
     "web_copy_link": "Copier le lien",
     "web_link_copied": "Lien copié",
@@ -111,7 +111,9 @@
     "home_rest_web": "Tes compétitions sont au repos cette semaine · retrouve-les toutes dans la ligne du haut",
     "web_app_lang_auto": "Comme le navigateur ({1})",
     "web_here_in": "ici",
-    "web_noscript": "Ralenti a besoin de JavaScript pour afficher les résumés. Active-le dans ton navigateur."
+    "web_noscript": "Ralenti a besoin de JavaScript pour afficher les résumés. Active-le dans ton navigateur.",
+    "web_list_replaced": "Liste remplacée",
+    "web_undo": "Annuler"
   },
   "de": {
     "web_country": "Land",
@@ -140,7 +142,6 @@
     "web_more_rounds": "Frühere Spieltage",
     "web_exit_t": "Ralenti beenden?",
     "web_exit_ok": "Beenden",
-    "web_presets_h_mouse": "Klick auf eine Voreinstellung, um deine Ligen zu wählen. Ein Haken unten mehr oder weniger macht daraus deine eigene Liste.",
     "web_share": "Teilen",
     "web_copy_link": "Link kopieren",
     "web_link_copied": "Link kopiert",
@@ -168,7 +169,9 @@
     "home_rest_web": "Deine Wettbewerbe pausieren diese Woche · du findest sie alle in der oberen Zeile",
     "web_app_lang_auto": "Wie der Browser ({1})",
     "web_here_in": "hier",
-    "web_noscript": "Ralenti braucht JavaScript, um Zusammenfassungen anzuzeigen. Aktiviere es in deinem Browser."
+    "web_noscript": "Ralenti braucht JavaScript, um Zusammenfassungen anzuzeigen. Aktiviere es in deinem Browser.",
+    "web_list_replaced": "Liste ersetzt",
+    "web_undo": "Rückgängig"
   },
   "es": {
     "web_country": "País",
@@ -197,7 +200,6 @@
     "web_more_rounds": "Jornadas anteriores",
     "web_exit_t": "¿Salir de Ralenti?",
     "web_exit_ok": "Salir",
-    "web_presets_h_mouse": "Haz clic en una lista predefinida para elegir tus ligas. Marcar o desmarcar abajo la convierte en tu propia lista.",
     "web_share": "Compartir",
     "web_copy_link": "Copiar enlace",
     "web_link_copied": "Enlace copiado",
@@ -225,7 +227,9 @@
     "home_rest_web": "Tus competiciones descansan esta semana · las tienes todas en la línea de arriba",
     "web_app_lang_auto": "Como el navegador ({1})",
     "web_here_in": "aquí",
-    "web_noscript": "Ralenti necesita JavaScript para mostrar los resúmenes. Actívalo en tu navegador."
+    "web_noscript": "Ralenti necesita JavaScript para mostrar los resúmenes. Actívalo en tu navegador.",
+    "web_list_replaced": "Lista reemplazada",
+    "web_undo": "Deshacer"
   },
   "it": {
     "web_country": "Paese",
@@ -254,7 +258,6 @@
     "web_more_rounds": "Giornate precedenti",
     "web_exit_t": "Uscire da Ralenti?",
     "web_exit_ok": "Esci",
-    "web_presets_h_mouse": "Clicca su una preimpostazione per scegliere le tue leghe. Spuntare o togliere qui sotto ne fa la tua lista.",
     "web_share": "Condividi",
     "web_copy_link": "Copia link",
     "web_link_copied": "Link copiato",
@@ -282,7 +285,9 @@
     "home_rest_web": "Le tue competizioni sono in pausa questa settimana · le trovi tutte nella riga in alto",
     "web_app_lang_auto": "Come il browser ({1})",
     "web_here_in": "qui",
-    "web_noscript": "Ralenti ha bisogno di JavaScript per mostrare le sintesi. Attivalo nel tuo browser."
+    "web_noscript": "Ralenti ha bisogno di JavaScript per mostrare le sintesi. Attivalo nel tuo browser.",
+    "web_list_replaced": "Elenco sostituito",
+    "web_undo": "Annulla"
   },
   "pt": {
     "web_country": "País",
@@ -311,7 +316,6 @@
     "web_more_rounds": "Jornadas anteriores",
     "web_exit_t": "Sair do Ralenti?",
     "web_exit_ok": "Sair",
-    "web_presets_h_mouse": "Clica numa predefinição para escolher as tuas ligas. Marcar ou desmarcar em baixo torna a lista tua.",
     "web_share": "Partilhar",
     "web_copy_link": "Copiar ligação",
     "web_link_copied": "Ligação copiada",
@@ -339,7 +343,9 @@
     "home_rest_web": "As tuas competições estão em pausa esta semana · encontras todas na linha de cima",
     "web_app_lang_auto": "Como o navegador ({1})",
     "web_here_in": "aqui",
-    "web_noscript": "O Ralenti precisa de JavaScript para mostrar os resumos. Ativa-o no teu navegador."
+    "web_noscript": "O Ralenti precisa de JavaScript para mostrar os resumos. Ativa-o no teu navegador.",
+    "web_list_replaced": "Lista substituída",
+    "web_undo": "Anular"
   },
   "th": {
     "web_country": "ประเทศ",
@@ -368,7 +374,6 @@
     "web_more_rounds": "นัดก่อนหน้า",
     "web_exit_t": "ออกจาก Ralenti ไหม",
     "web_exit_ok": "ออก",
-    "web_presets_h_mouse": "คลิกชุดที่ตั้งไว้เพื่อเลือกลีก ติ๊กหรือเอาออกด้านล่างจะกลายเป็นรายการของคุณเอง",
     "web_share": "แชร์",
     "web_copy_link": "คัดลอกลิงก์",
     "web_link_copied": "คัดลอกลิงก์แล้ว",
@@ -396,7 +401,9 @@
     "home_rest_web": "รายการของคุณพักสัปดาห์นี้ · ดูทั้งหมดได้ที่แถวด้านบน",
     "web_app_lang_auto": "ตามเบราว์เซอร์ ({1})",
     "web_here_in": "ที่นี่",
-    "web_noscript": "Ralenti ต้องใช้ JavaScript เพื่อแสดงไฮไลต์ เปิดใช้งานในเบราว์เซอร์ของคุณ"
+    "web_noscript": "Ralenti ต้องใช้ JavaScript เพื่อแสดงไฮไลต์ เปิดใช้งานในเบราว์เซอร์ของคุณ",
+    "web_list_replaced": "แทนที่รายการแล้ว",
+    "web_undo": "เลิกทำ"
   },
   "vi": {
     "web_country": "Quốc gia",
@@ -425,7 +432,6 @@
     "web_more_rounds": "Các vòng trước",
     "web_exit_t": "Thoát Ralenti?",
     "web_exit_ok": "Thoát",
-    "web_presets_h_mouse": "Nhấp vào một gợi ý sẵn để chọn giải đấu. Đánh dấu hay bỏ bên dưới sẽ thành danh sách riêng của bạn.",
     "web_share": "Chia sẻ",
     "web_copy_link": "Sao chép liên kết",
     "web_link_copied": "Đã sao chép liên kết",
@@ -453,7 +459,9 @@
     "home_rest_web": "Các giải của bạn nghỉ tuần này · xem tất cả ở dòng trên cùng",
     "web_app_lang_auto": "Theo trình duyệt ({1})",
     "web_here_in": "ở đây",
-    "web_noscript": "Ralenti cần JavaScript để hiển thị video tóm tắt. Hãy bật nó trong trình duyệt của bạn."
+    "web_noscript": "Ralenti cần JavaScript để hiển thị video tóm tắt. Hãy bật nó trong trình duyệt của bạn.",
+    "web_list_replaced": "Đã thay danh sách",
+    "web_undo": "Hoàn tác"
   },
   "pt-BR": {
     "web_country": "País",
@@ -482,7 +490,6 @@
     "web_more_rounds": "Rodadas anteriores",
     "web_exit_t": "Sair do Ralenti?",
     "web_exit_ok": "Sair",
-    "web_presets_h_mouse": "Clique em uma predefinição para escolher suas ligas. Marcar ou desmarcar abaixo torna a lista sua.",
     "web_share": "Compartilhar",
     "web_copy_link": "Copiar link",
     "web_link_copied": "Link copiado",
@@ -510,7 +517,9 @@
     "home_rest_web": "Suas competições estão em pausa esta semana · você encontra todas na linha de cima",
     "web_app_lang_auto": "Igual ao navegador ({1})",
     "web_here_in": "aqui",
-    "web_noscript": "O Ralenti precisa de JavaScript para mostrar os resumos. Ative-o no seu navegador."
+    "web_noscript": "O Ralenti precisa de JavaScript para mostrar os resumos. Ative-o no seu navegador.",
+    "web_list_replaced": "Lista substituída",
+    "web_undo": "Desfazer"
   },
   "nl": {
     "web_country": "Land",
@@ -539,7 +548,6 @@
     "web_more_rounds": "Eerdere speelrondes",
     "web_exit_t": "Ralenti verlaten?",
     "web_exit_ok": "Verlaten",
-    "web_presets_h_mouse": "Klik op een voorinstelling om je competities te kiezen. Hieronder aan- of uitvinken maakt de lijst van jou.",
     "web_share": "Delen",
     "web_copy_link": "Link kopiëren",
     "web_link_copied": "Link gekopieerd",
@@ -567,7 +575,9 @@
     "home_rest_web": "Je competities rusten deze week · je vindt ze allemaal in de bovenste regel",
     "web_app_lang_auto": "Zoals de browser ({1})",
     "web_here_in": "hier",
-    "web_noscript": "Ralenti heeft JavaScript nodig om samenvattingen te tonen. Zet het aan in je browser."
+    "web_noscript": "Ralenti heeft JavaScript nodig om samenvattingen te tonen. Zet het aan in je browser.",
+    "web_list_replaced": "Lijst vervangen",
+    "web_undo": "Ongedaan maken"
   },
   "tr": {
     "web_country": "Ülke",
@@ -596,7 +606,6 @@
     "web_more_rounds": "Önceki haftalar",
     "web_exit_t": "Ralenti’den çıkılsın mı?",
     "web_exit_ok": "Çık",
-    "web_presets_h_mouse": "Turnuvalarını seçmek için bir hazır listeye tıkla. Aşağıda işaretlemek ya da işareti kaldırmak listeyi sana özel yapar.",
     "web_share": "Paylaş",
     "web_copy_link": "Bağlantıyı kopyala",
     "web_link_copied": "Bağlantı kopyalandı",
@@ -624,7 +633,9 @@
     "home_rest_web": "Turnuvaların bu hafta ara veriyor · hepsini üst satırda bulabilirsin",
     "web_app_lang_auto": "Tarayıcı ile aynı ({1})",
     "web_here_in": "burada",
-    "web_noscript": "Ralenti özetleri göstermek için JavaScript’e ihtiyaç duyar. Tarayıcında etkinleştir."
+    "web_noscript": "Ralenti özetleri göstermek için JavaScript’e ihtiyaç duyar. Tarayıcında etkinleştir.",
+    "web_list_replaced": "Liste değiştirildi",
+    "web_undo": "Geri al"
   },
   "el": {
     "web_country": "Χώρα",
@@ -653,7 +664,6 @@
     "web_more_rounds": "Προηγούμενες αγωνιστικές",
     "web_exit_t": "Έξοδος από το Ralenti;",
     "web_exit_ok": "Έξοδος",
-    "web_presets_h_mouse": "Κάνε κλικ σε μια έτοιμη λίστα για να διαλέξεις τις λίγκες σου. Αν τσεκάρεις ή ξετσεκάρεις παρακάτω, η λίστα γίνεται δική σου.",
     "web_share": "Κοινοποίηση",
     "web_copy_link": "Αντιγραφή συνδέσμου",
     "web_link_copied": "Ο σύνδεσμος αντιγράφηκε",
@@ -681,7 +691,9 @@
     "home_rest_web": "Οι διοργανώσεις σου έχουν διακοπή αυτή την εβδομάδα · τις βρίσκεις όλες στην πάνω γραμμή",
     "web_app_lang_auto": "Όπως το πρόγραμμα περιήγησης ({1})",
     "web_here_in": "εδώ",
-    "web_noscript": "Το Ralenti χρειάζεται JavaScript για να δείξει τα στιγμιότυπα. Ενεργοποίησέ το στον browser σου."
+    "web_noscript": "Το Ralenti χρειάζεται JavaScript για να δείξει τα στιγμιότυπα. Ενεργοποίησέ το στον browser σου.",
+    "web_list_replaced": "Η λίστα αντικαταστάθηκε",
+    "web_undo": "Αναίρεση"
   },
   "ja": {
     "web_country": "国",
@@ -710,7 +722,6 @@
     "web_more_rounds": "それ以前の節",
     "web_exit_t": "Ralentiを終了しますか？",
     "web_exit_ok": "終了",
-    "web_presets_h_mouse": "プリセットをクリックしてリーグを選びます。下でチェックを付けたり外したりすると、自分だけのリストになります。",
     "web_share": "共有",
     "web_copy_link": "リンクをコピー",
     "web_link_copied": "リンクをコピーしました",
@@ -738,7 +749,9 @@
     "home_rest_web": "フォロー中の大会は今週試合なし · 上の列からすべて見られます",
     "web_app_lang_auto": "ブラウザと同じ（{1}）",
     "web_here_in": "ここで",
-    "web_noscript": "Ralentiでハイライトを表示するにはJavaScriptが必要です。ブラウザで有効にしてください。"
+    "web_noscript": "Ralentiでハイライトを表示するにはJavaScriptが必要です。ブラウザで有効にしてください。",
+    "web_list_replaced": "リストを置き換えました",
+    "web_undo": "元に戻す"
   },
   "ar": {
     "web_country": "البلد",
@@ -767,7 +780,6 @@
     "web_more_rounds": "جولات سابقة",
     "web_exit_t": "هل تريد مغادرة Ralenti؟",
     "web_exit_ok": "مغادرة",
-    "web_presets_h_mouse": "انقر على قائمة جاهزة لاختيار دورياتك. التحديد أو إلغاء التحديد أدناه يجعل القائمة خاصة بك.",
     "web_share": "مشاركة",
     "web_copy_link": "نسخ الرابط",
     "web_link_copied": "تم نسخ الرابط",
@@ -795,6 +807,8 @@
     "home_rest_web": "مسابقاتك متوقفة هذا الأسبوع · تجدها كلها في السطر العلوي",
     "web_app_lang_auto": "مثل المتصفح ({1})",
     "web_here_in": "هنا",
-    "web_noscript": "يحتاج Ralenti إلى JavaScript لعرض الملخصات. فعّله في متصفحك."
+    "web_noscript": "يحتاج Ralenti إلى JavaScript لعرض الملخصات. فعّله في متصفحك.",
+    "web_list_replaced": "تم استبدال القائمة",
+    "web_undo": "تراجع"
   }
 }
