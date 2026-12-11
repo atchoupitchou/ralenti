@@ -995,7 +995,8 @@ def round_label(m: dict) -> str:
 def with_schedule(games: list[dict], schedule: list[dict]) -> list[dict]:
     """The games with a page, and the other games of the rounds they mostly fill (from
     schedule.json), so that a played round is listed whole: those without a page say "résumé
-    bientôt", or "reporté". Rounds with less than half their games on a page are left as they are."""
+    bientôt", or "reporté", or only their score once their videos are past due or gone (the user,
+    11 Dec 2026). Rounds without a page (dropped, or just played) are left as they are."""
     if not schedule:
         return games
     def md(g):
@@ -1005,12 +1006,9 @@ def with_schedule(games: list[dict], schedule: list[dict]) -> list[dict]:
     have: dict[int, int] = {}
     for g in games:
         have[md(g)] = have.get(md(g), 0) + 1
-    size: dict[int, int] = {}
-    for g in schedule:
-        size[md(g)] = size.get(md(g), 0) + 1
     extra = [dict(g, videos=[]) for g in schedule
              if (md(g), frozenset((g["home"]["key"], g["away"]["key"]))) not in pairs
-             and have.get(md(g), 0) * 2 >= size[md(g)]]
+             and have.get(md(g), 0) >= 1]  # a round kept has a page (backend kept_rounds): all its games
     return sorted(games + extra, key=lambda g: g["date"], reverse=True)
 
 
@@ -1240,6 +1238,8 @@ def row(league: str, g: dict) -> str:
         inner += f'<span class="v">{len(g["videos"])} v.</span>' if L == "fr" else f'<span class="v">{T("versions_short", n=len(g["videos"]))}</span>'
         return f'<a class="r" data-t="{tkeys(g)}" href="{P()}/match/{league}/{g["slug"]}/">{inner}</a>'
     state = SOON.get(g.get("status"), "à venir") if L == "fr" else TEXTS[L]["soon"].get(g.get("status"), T("to_come"))
+    if g.get("status") == "FINISHED" and datetime.now(timezone.utc) - d > timedelta(days=4):
+        state = ""  # no video (any more): the score only, no page (the user, 11 Dec 2026)
     if g.get("moved") and g.get("status") not in ("FINISHED", "IN_PLAY", "PAUSED"):
         state = f"reporté au {day_mon(d)}" if L == "fr" else T("postponed_to", date=day_mon(d))
     return f'<div class="r" data-t="{tkeys(g)}">{inner}<span class="v">{state}</span></div>'
