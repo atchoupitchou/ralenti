@@ -27,6 +27,11 @@ export default {
     if (url.pathname === "/suggest/export") {
       const auth = request.headers.get("authorization") || "";
       if (!env.EXPORT_KEY || auth !== `Bearer ${env.EXPORT_KEY}`) return json({ error: "forbidden" }, 403);
+      // DELETE ?at=<ms>,<ms>: the rows sorted out on Monday, or test sends; the same key as the export.
+      if (request.method === "DELETE") {
+        const ats = (url.searchParams.get("at") || "").split(",").map(Number).filter((n) => n > 0);
+        return json({ deleted: await box.remove(ats) });
+      }
       return json(await box.export(Number(url.searchParams.get("since")) || 0));
     }
     if (url.pathname !== "/suggest") return json({ error: "not found" }, 404);
@@ -74,6 +79,12 @@ export class Suggestions extends DurableObject {
     this.sql.exec("INSERT INTO s VALUES (?, ?, ?, ?, ?, ?)", now, x.page, x.lang, x.current, x.text, x.v);
     this.sql.exec("DELETE FROM s WHERE at < ?", now - YEAR);  // kept a year
     return true;
+  }
+
+  async remove(ats) {
+    let n = 0;
+    for (const at of ats) n += this.sql.exec("DELETE FROM s WHERE at = ?", at).rowsWritten;
+    return n;
   }
 
   async export(since) {
