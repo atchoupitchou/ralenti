@@ -26,50 +26,50 @@ ENDPOINT = "https://api.ralenti.app/suggest"  # android's Worker on its own doma
 SITE_KEY = "0x4AAAAAAGqy7wAf6IpQQb4U"
 MAX = 500
 
-KEYS = ("link", "title", "current", "yours", "send", "thanks", "error", "note", "close")
+KEYS = ("link", "title", "current", "yours", "send", "thanks", "error", "note", "close", "sending")
 T = {
     "fr": ("Une erreur de traduction ? Propose mieux", "Proposer une meilleure traduction", "Le texte actuel (facultatif)",
            "Ta version", "Envoyer", "Merci ! On regarde chaque proposition.",
-           "L’envoi n’a pas marché. Réessaie dans un moment.", "Pas besoin de compte ni d’e-mail.", "Fermer"),
+           "L’envoi n’a pas marché. Réessaie dans un moment.", "Pas besoin de compte ni d’e-mail.", "Fermer", "Envoi…"),
     "en": ("A translation mistake? Suggest a better one", "Suggest a better translation", "The current text (optional)",
            "Your version", "Send", "Thank you! We read every suggestion.",
-           "Sending didn’t work. Try again in a moment.", "No account or email needed.", "Close"),
+           "Sending didn’t work. Try again in a moment.", "No account or email needed.", "Close", "Sending…"),
     "de": ("Ein Übersetzungsfehler? Schlag etwas Besseres vor", "Eine bessere Übersetzung vorschlagen",
            "Der aktuelle Text (optional)", "Deine Version", "Senden", "Danke! Wir sehen uns jeden Vorschlag an.",
-           "Das Senden hat nicht geklappt. Versuch es gleich noch einmal.", "Kein Konto und keine E-Mail nötig.", "Schließen"),
+           "Das Senden hat nicht geklappt. Versuch es gleich noch einmal.", "Kein Konto und keine E-Mail nötig.", "Schließen", "Wird gesendet…"),
     "es": ("¿Un error de traducción? Propón algo mejor", "Proponer una traducción mejor", "El texto actual (opcional)",
            "Tu versión", "Enviar", "¡Gracias! Revisamos cada propuesta.",
-           "No se pudo enviar. Inténtalo de nuevo en un momento.", "No hace falta cuenta ni correo.", "Cerrar"),
+           "No se pudo enviar. Inténtalo de nuevo en un momento.", "No hace falta cuenta ni correo.", "Cerrar", "Enviando…"),
     "it": ("Un errore di traduzione? Proponi di meglio", "Proponi una traduzione migliore", "Il testo attuale (facoltativo)",
            "La tua versione", "Invia", "Grazie! Leggiamo ogni proposta.",
-           "L’invio non è riuscito. Riprova tra poco.", "Non servono account né e-mail.", "Chiudi"),
+           "L’invio non è riuscito. Riprova tra poco.", "Non servono account né e-mail.", "Chiudi", "Invio in corso…"),
     "pt": ("Um erro de tradução? Propõe melhor", "Propor uma tradução melhor", "O texto atual (opcional)",
            "A tua versão", "Enviar", "Obrigado! Vemos cada proposta.",
-           "O envio não funcionou. Tenta de novo daqui a pouco.", "Não é preciso conta nem e-mail.", "Fechar"),
+           "O envio não funcionou. Tenta de novo daqui a pouco.", "Não é preciso conta nem e-mail.", "Fechar", "A enviar…"),
     "pt-BR": ("Um erro de tradução? Sugira algo melhor", "Sugerir uma tradução melhor", "O texto atual (opcional)",
               "Sua versão", "Enviar", "Obrigado! A gente olha cada sugestão.",
-              "O envio não funcionou. Tente de novo daqui a pouco.", "Não precisa de conta nem de e-mail.", "Fechar"),
+              "O envio não funcionou. Tente de novo daqui a pouco.", "Não precisa de conta nem de e-mail.", "Fechar", "Enviando…"),
     "nl": ("Een vertaalfout? Stel iets beters voor", "Een betere vertaling voorstellen", "De huidige tekst (optioneel)",
            "Jouw versie", "Versturen", "Bedankt! We bekijken elk voorstel.",
-           "Versturen is niet gelukt. Probeer het zo nog eens.", "Geen account of e-mail nodig.", "Sluiten"),
+           "Versturen is niet gelukt. Probeer het zo nog eens.", "Geen account of e-mail nodig.", "Sluiten", "Bezig met versturen…"),
     "tr": ("Bir çeviri hatası mı var? Daha iyisini öner", "Daha iyi bir çeviri öner", "Şu anki metin (isteğe bağlı)",
            "Senin önerin", "Gönder", "Teşekkürler! Her öneriye bakıyoruz.",
-           "Gönderilemedi. Biraz sonra yeniden dene.", "Hesap ya da e-posta gerekmez.", "Kapat"),
+           "Gönderilemedi. Biraz sonra yeniden dene.", "Hesap ya da e-posta gerekmez.", "Kapat", "Gönderiliyor…"),
     "el": ("Λάθος στη μετάφραση; Πρότεινε κάτι καλύτερο", "Πρότεινε καλύτερη μετάφραση", "Το τωρινό κείμενο (προαιρετικό)",
            "Η δική σου εκδοχή", "Αποστολή", "Ευχαριστούμε! Διαβάζουμε κάθε πρόταση.",
-           "Η αποστολή απέτυχε. Δοκίμασε ξανά σε λίγο.", "Δεν χρειάζεται λογαριασμός ούτε e-mail.", "Κλείσιμο"),
+           "Η αποστολή απέτυχε. Δοκίμασε ξανά σε λίγο.", "Δεν χρειάζεται λογαριασμός ούτε e-mail.", "Κλείσιμο", "Αποστολή…"),
     "ja": ("翻訳の間違いを見つけたら、よりよい訳を提案", "よりよい翻訳を提案する", "いまの文（任意）",
            "あなたの訳", "送信", "ありがとうございます。すべての提案に目を通します。",
-           "送信できませんでした。少したってからもう一度お試しください。", "アカウントやメールアドレスは不要です。", "閉じる"),
+           "送信できませんでした。少したってからもう一度お試しください。", "アカウントやメールアドレスは不要です。", "閉じる", "送信中…"),
     "th": ("เจอคำแปลผิดไหม? เสนอคำแปลที่ดีกว่า", "เสนอคำแปลที่ดีกว่า", "ข้อความปัจจุบัน (ไม่บังคับ)",
            "คำแปลของคุณ", "ส่ง", "ขอบคุณ! เราอ่านทุกข้อเสนอ",
-           "ส่งไม่สำเร็จ ลองใหม่อีกครั้งในอีกสักครู่", "ไม่ต้องมีบัญชีหรืออีเมล", "ปิด"),
+           "ส่งไม่สำเร็จ ลองใหม่อีกครั้งในอีกสักครู่", "ไม่ต้องมีบัญชีหรืออีเมล", "ปิด", "กำลังส่ง…"),
     "vi": ("Có lỗi dịch? Đề xuất bản tốt hơn", "Đề xuất bản dịch tốt hơn", "Văn bản hiện tại (không bắt buộc)",
            "Bản dịch của bạn", "Gửi", "Cảm ơn bạn! Chúng tôi xem từng đề xuất.",
-           "Gửi không được. Hãy thử lại sau ít phút.", "Không cần tài khoản hay email.", "Đóng"),
+           "Gửi không được. Hãy thử lại sau ít phút.", "Không cần tài khoản hay email.", "Đóng", "Đang gửi…"),
     "ar": ("خطأ في الترجمة؟ اقترح ترجمة أفضل", "اقترح ترجمة أفضل", "النص الحالي (اختياري)",
            "ترجمتك", "إرسال", "شكرًا! نقرأ كل اقتراح.",
-           "لم يتم الإرسال. حاول مرة أخرى بعد قليل.", "لا حاجة إلى حساب أو بريد إلكتروني.", "إغلاق"),
+           "لم يتم الإرسال. حاول مرة أخرى بعد قليل.", "لا حاجة إلى حساب أو بريد إلكتروني.", "إغلاق", "جارٍ الإرسال…"),
 }
 assert all(len(v) == len(KEYS) for v in T.values())
 
@@ -215,7 +215,8 @@ JS = """(function () {
   f.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!f.yours.value.trim()) { f.yours.focus(); return; }
-    send.disabled = true;
+    send.disabled = true; send.setAttribute("aria-busy", "true");  // the wait for Turnstile and the Worker can take seconds
+    var label = send.textContent; send.textContent = box.dataset.sending;
     var go = function () {
       fetch("$endpoint", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
         page: location.origin + location.pathname, lang: document.documentElement.lang, current: f.current.value.trim(),
@@ -227,7 +228,7 @@ JS = """(function () {
         .catch(function () {
           msg.textContent = box.dataset.error; msg.setAttribute("data-err", ""); msg.removeAttribute("data-ok");
           token = ""; if (window.turnstile && widget) window.turnstile.reset(widget); })
-        .then(function () { send.disabled = false; });
+        .then(function () { send.disabled = false; send.removeAttribute("aria-busy"); send.textContent = label; });
     };
     if (token || !key || !window.turnstile) go(); else { waiting = go; setTimeout(function () { if (waiting) { waiting = null; go(); } }, 8000); }
   });
@@ -255,7 +256,7 @@ def suggest(lang: str, link: bool = True, version: str = "", split: bool = False
   </form>
 </dialog>"""
     js = JS.replace("$endpoint", ENDPOINT).replace("$key", json.dumps(SITE_KEY)).replace("$max", str(MAX))
-    html = (f'<div class="sg-box" data-v="{escape(version)}" data-thanks="{e["thanks"]}" data-error="{e["error"]}">'
+    html = (f'<div class="sg-box" data-v="{escape(version)}" data-thanks="{e["thanks"]}" data-error="{e["error"]}" data-sending="{e["sending"]}">'
             f'{line}{form}</div>')
     css = CSS + _mirror(CSS)
     return (html, css, js) if split else (f"{html}\n<script>\n{js}</script>", css)

@@ -534,7 +534,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
     </div>
   </section>
 </main>
-<div class="sg-box" data-v="2026-12-11" data-thanks="Danke! Wir sehen uns jeden Vorschlag an." data-error="Das Senden hat nicht geklappt. Versuch es gleich noch einmal."><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">Ein Übersetzungsfehler? Schlag etwas Besseres vor</button></p><dialog class="sg" aria-labelledby="sg-t" lang="de">
+<div class="sg-box" data-v="2026-12-11" data-thanks="Danke! Wir sehen uns jeden Vorschlag an." data-error="Das Senden hat nicht geklappt. Versuch es gleich noch einmal." data-sending="Wird gesendet…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">Ein Übersetzungsfehler? Schlag etwas Besseres vor</button></p><dialog class="sg" aria-labelledby="sg-t" lang="de">
   <form method="dialog" novalidate>
     <div class="sg-head"><h2 id="sg-t">Eine bessere Übersetzung vorschlagen</h2><button type="button" class="sg-x" aria-label="Schließen">×</button></div>
     <label>Der aktuelle Text (optional)<textarea name="current" dir="auto" maxlength="500" rows="2"></textarea></label>
@@ -582,7 +582,8 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
   f.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!f.yours.value.trim()) { f.yours.focus(); return; }
-    send.disabled = true;
+    send.disabled = true; send.setAttribute("aria-busy", "true");  // the wait for Turnstile and the Worker can take seconds
+    var label = send.textContent; send.textContent = box.dataset.sending;
     var go = function () {
       fetch("https://api.ralenti.app/suggest", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
         page: location.origin + location.pathname, lang: document.documentElement.lang, current: f.current.value.trim(),
@@ -594,7 +595,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
         .catch(function () {
           msg.textContent = box.dataset.error; msg.setAttribute("data-err", ""); msg.removeAttribute("data-ok");
           token = ""; if (window.turnstile && widget) window.turnstile.reset(widget); })
-        .then(function () { send.disabled = false; });
+        .then(function () { send.disabled = false; send.removeAttribute("aria-busy"); send.textContent = label; });
     };
     if (token || !key || !window.turnstile) go(); else { waiting = go; setTimeout(function () { if (waiting) { waiting = null; go(); } }, 8000); }
   });
