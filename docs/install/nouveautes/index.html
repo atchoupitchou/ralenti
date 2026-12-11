@@ -103,6 +103,18 @@ html[dir=rtl] ul { padding-left: 0; padding-right: 1.2em; }
     .sb summary:hover { border-color: #fff; }
     .sb-open:hover, .sb-open-m:hover { background: #fff; }
   }
+  /* Motion (the user, 12 Dec 2026: « oui pour tous sauf le logo »): the language menu and ☰ slide 6 px in 180 ms, the
+     arrow turns; between the site's pages, the browser's own cross-fade where it has one (nothing elsewhere). */
+  @view-transition { navigation: auto; }
+  .sb details[open] > .sb-menu, .sb details[open] > .sb-panel { animation: sb-drop .18s cubic-bezier(.2, .7, .2, 1); }
+  @keyframes sb-drop { from { opacity: 0; transform: translateY(-6px); } }
+  .sb-lang summary::after { transition: transform .18s cubic-bezier(.2, .7, .2, 1); }
+  .sb summary { transition: border-color .16s; }
+  @media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none; }
+    .sb details[open] > .sb-menu, .sb details[open] > .sb-panel { animation: none; }
+    .sb-lang summary::after, .sb summary { transition: none; }
+  }
   /* Just above the ☰ menu, the longer labels (« Δεν παίζει το βίντεο; », « Português (Portugal) ») need the room:
      the language shows its code already. */
   @media (max-width: 68rem) {
