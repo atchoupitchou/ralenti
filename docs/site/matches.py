@@ -368,8 +368,8 @@ def publishable(m: dict, preview: bool, min_channels: int = 1, min_versions: int
     if not preview:
         if m.get("status") != "FINISHED":
             return f"statut {m.get('status')}"
-        if not m.get("score") or m["score"].get("source") != "football-data.org":
-            return "pas de score football-data.org"
+        if not m.get("score") or m["score"].get("source") not in ("football-data.org", "uefa.com"):
+            return "pas de score sûr (football-data.org, uefa.com)"
     conflict = title_conflict(m)
     return f"score contredit par « {conflict} »" if conflict else None
 
