@@ -73,3 +73,14 @@
   - l'ancienne page répond 404 ;
   - le sitemap ne la contient plus.
 - Un match sans vidéo dans une journée gardée : comportement du n° 4.
+
+## Les chiffres d'android (11 décembre 2026, base de la nuit, 30 215 vidéos)
+- **Vidéos de moins de 120 jours,** recontrôlées chaque semaine : 54 mortes sur 29 806 (0,2 %).
+  Presque toutes ont 0 à 4 jours : des chaînes qui retirent une vidéo puis la remettent.
+- **Vidéos de plus de 120 jours,** qui ne sont plus recontrôlées : 65 indisponibles sur 400 (16 %,
+  un plafond), testées par oEmbed. Dont 20 sur 78 publiées en août 2026, et 16 sur 19 en avril.
+- **Ce qu'on en tire :** les vidéos meurent surtout avec l'âge. Sans contrôle au-delà de 120 jours,
+  une page sur six de cet âge garderait un lecteur mort. La règle des journées attenantes et le
+  recontrôle des journées gardées répondent exactement à ce cas.
+- **Pages perdues faute de vidéo :** android ne peut pas les compter aujourd'hui. Il gardera
+  désormais la liste des adresses publiées, pour les compter et les signaler à IndexNow.
