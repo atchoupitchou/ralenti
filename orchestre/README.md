@@ -50,3 +50,9 @@ appareils, différents pays afin de chercher des incohérences dans la logique d
 erreurs visuelles grossières (souvent résultants d'autres modifications faites pendant la journée) ».
 - Chaque soir, je le demande à ux avec `hc send`, en lui disant ce qui a été publié dans la journée.
 - Ux note ce qu'il trouve dans `ux/` et me dit le résultat ; je le reporte dans la feuille.
+
+## Ajouts sur le site : la question de l'interface (l'utilisateur, 11 déc. 2026)
+Ses mots : « de manière générale, les ajouts sur le site web doivent être accompagnés d'une réflexion
+sur la nécessité ou non d'une nouvelle interface utilisateur. »
+- Pour chaque ajout au site (ligue, rubrique, formulaire), je vérifie qu'ux a été interrogé sur
+  l'interface avant que la demande de publication n'arrive à l'utilisateur.
