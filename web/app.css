@@ -990,3 +990,5 @@ html.tv .spoil-mark:focus { background: #fff; color: #111; outline: none; }
 html:not(.tv) .place-btn, html:not(.tv) .scope-switch, html:not(.tv) .chips .chip { position: relative; }
 html:not(.tv) .place-btn::before, html:not(.tv) .scope-switch::before, html:not(.tv) .chips .chip::before {
   content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; margin-top: -22px; }
+/* Under the site's bar, the old first-visit screens don't show their own logo (one logo, UX). */
+.sb ~ #app .onb-logo { display: none; }
