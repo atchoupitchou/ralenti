@@ -1949,7 +1949,7 @@ $device_css
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
-<style>$sitebar_css</style>
+<style>$sitebar_css$suggest_css</style>
 </head>
 <body>
 $sitebar
@@ -2094,7 +2094,7 @@ $sitebar
     </div>
   </section>
 </main>
-
+$suggest
 <footer>
   <div class="wrap">Ralenti · <a href="${up}web/">ralenti.app/web</a> · <a href="${up}nouveautes/">$news</a> · <a href="${up}${self}vpn/">VPN</a> · <a href="${up}${self}a-propos/">$about</a> · <a href="${up}${self}mentions-legales/">$legal</a> · <a href="${up}${self}confidentialite/">$privacy</a> · <a href="https://github.com/atchoupitchou/ralenti">$source</a> · $fonts</div>
 </footer>
@@ -2323,6 +2323,7 @@ import sys  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "web"))
 import rtl_css  # noqa: E402
 import sitebar  # noqa: E402  (the bar on top of every page)
+import suggest  # noqa: E402  (« Une erreur de traduction ? Propose mieux », not on French pages)
 
 
 def latin_name(html: str, lang: str) -> str:
@@ -2389,8 +2390,9 @@ def build() -> list[Path]:
             + "".join(f"<li>{escape(n)}</li>" for n in names) + "</ul></div>"
             for s, names in sports.items())
         bar, bar_css = sitebar.site_bar(lang, up)
+        sg, sg_css = suggest.suggest(lang) if lang != "fr" else ("", "")
         html = PAGE.substitute(
-            strings, sitebar=bar, sitebar_css=bar_css, code=lang, current="BR" if lang == "pt-BR" else lang.upper(),
+            strings, sitebar=bar, sitebar_css=bar_css, suggest=sg, suggest_css=sg_css, code=lang, current="BR" if lang == "pt-BR" else lang.upper(),
             og_locale=OG_LOCALE[lang], og_code=lang.lower(), self=path(lang), up=up, alternates=alternates,
             redirect=redirect, version_js=json.dumps(strings["version"], ensure_ascii=False),
             chips=chips, coverage=coverage, device_css=DEVICE_CSS, jsonld=structured_data(lang, strings))

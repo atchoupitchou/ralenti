@@ -29,7 +29,7 @@ ANONYMOUS = "--anonymous" in sys.argv
 MAIL = '<a href="mailto:contact@ralenti.app">contact@ralenti.app</a>'
 
 # The day the texts last changed: the privacy page shows it. Move it when a text changes.
-UPDATED = (2026, 12, 10)
+UPDATED = (2026, 12, 11)
 
 
 def pages(lang):
@@ -51,8 +51,10 @@ def pages(lang):
 <h2>{t['content_h']}</h2>
 <p>{fill(t['content1'])}</p>
 <p>{t['content2']}</p>"""
+    # The translation suggestions' form (suggest.py), just before « your rights ».
+    items = t["items"][:-1] + [vpn.build.suggest.PRIVACY[lang]] + t["items"][-1:]
     privacy = (f"<h1>{t['privacy_title']}</h1>\n<div class=\"figure\"><p><b>{t['brief']}</b></p></div>\n<ul>\n"
-               + "".join(f"<li><b>{b}</b>{fill(rest)}</li>\n" for b, rest in t["items"])
+               + "".join(f"<li><b>{b}</b>{fill(rest)}</li>\n" for b, rest in items)
                + f"</ul>\n<p class=\"small\">{fill(t['updated'])}</p>")
     about = f"""<h1>{t['about_title']}</h1>
 <h2>{t['what_t']}</h2>
