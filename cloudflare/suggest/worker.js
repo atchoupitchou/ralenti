@@ -1,6 +1,7 @@
 // Translation suggestions sent from the site's pages, kept for scope's Monday sort.
 //
-// POST https://api.ralenti.app/suggest (JSON or form), from the pages of ralenti.app (CORS): page, lang, current (optional), text, v (site version), token (Turnstile),
+// POST https://api.ralenti.app/suggest (JSON or form), from the pages of ralenti.app (CORS): page, lang, current (optional),
+// proposal, v (site build date), token (Turnstile),
 // website (a field only robots fill). Checks: Turnstile, the trap, 500 characters at most, no links, a page on
 // ralenti.app, 5 sends an hour from one address (counted in memory, the address never written down).
 // Stored: page, lang, current, text, date, site version. No address, no country, no cookie; deleted after a year.
@@ -37,7 +38,8 @@ export default {
         ? await request.json() : Object.fromEntries(await request.formData());
     } catch { return json({ error: "bad request" }, 400); }
     const s = (k) => (typeof f[k] === "string" ? f[k].trim() : "");
-    const page = s("page"), lang = s("lang"), current = s("current"), text = s("text");
+    const page = s("page"), current = s("current"), text = s("proposal") || s("text");
+    const lang = s("lang").replace(/^pt-br$/i, "pt-BR");
     if (s("website")) return json({ ok: true });  // the trap: a robot hears nothing different
     if (!text || text.length > MAX || current.length > MAX) return json({ error: "length" }, 400);
     if (LINK.test(text) || LINK.test(current)) return json({ error: "links" }, 400);
