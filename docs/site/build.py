@@ -47,7 +47,7 @@ T: dict[str, dict[str, str]] = {
         get_desk="Pour ta télé : tape <code>ralenti.app/tv</code> dans son navigateur (Samsung, LG), ou "
                  "installe l’appli sur Android TV.",
         other="Un autre appareil ?",
-        open_src="Code ouvert, à lire sur GitHub",
+        open_src="Open source, sous <L>licence MIT</L>, à lire sur <G>GitHub</G>",
         shot_alt="L’accueil de Ralenti sur la TV : le dernier match en grand, puis une rangée par ligue",
         leagues="Choisis tes compétitions et leur ordre : sur la télé, une rangée sur l’accueil pour celles qui ont joué cette semaine ; sur le téléphone, un filtre par compétition.",
         leagues_t="Tes ligues",
@@ -172,7 +172,7 @@ T: dict[str, dict[str, str]] = {
         get_desk="For your TV: type <code>ralenti.app/tv</code> in its browser (Samsung, LG), or install the "
                  "app on Android TV.",
         other="Another device?",
-        open_src="Open source, on GitHub",
+        open_src="Open source under the <L>MIT license</L>, on <G>GitHub</G>",
         shot_alt="Ralenti’s home screen on a TV: the latest game in large, then one row per league",
         leagues="Pick your competitions and their order: on the TV, a row on the home screen for those that played this week; on the phone, one filter per competition.",
         leagues_t="Your leagues",
@@ -296,7 +296,7 @@ T: dict[str, dict[str, str]] = {
         get_desk="Für deinen Fernseher: Gib <code>ralenti.app/tv</code> in seinem Browser ein (Samsung, LG) "
                  "oder installiere die App auf Android TV.",
         other="Anderes Gerät?",
-        open_src="Open Source, auf GitHub",
+        open_src="Open Source unter <L>MIT-Lizenz</L>, auf <G>GitHub</G>",
         shot_alt="Der Startbildschirm von Ralenti auf dem Fernseher: das neueste Spiel groß, darunter eine "
                  "Reihe pro Liga",
         leagues="Wähle deine Wettbewerbe und ihre Reihenfolge: auf dem Fernseher eine Reihe auf der Startseite für alle, die diese Woche gespielt haben; auf dem Handy ein Filter pro Wettbewerb.",
@@ -426,7 +426,7 @@ T: dict[str, dict[str, str]] = {
         get_desk="Para tu tele: escribe <code>ralenti.app/tv</code> en su navegador (Samsung, LG) o instala la "
                  "app en Android TV.",
         other="¿Otro dispositivo?",
-        open_src="Código abierto, en GitHub",
+        open_src="Código abierto con <L>licencia MIT</L>, en <G>GitHub</G>",
         shot_alt="El inicio de Ralenti en la tele: el último partido en grande y una fila por liga",
         leagues="Elige tus competiciones y su orden: en la tele, una fila en el inicio para las que han jugado esta semana; en el móvil, un filtro por competición.",
         leagues_t="Tus ligas",
@@ -551,7 +551,7 @@ T: dict[str, dict[str, str]] = {
         get_desk="Per la tua TV: scrivi <code>ralenti.app/tv</code> nel suo browser (Samsung, LG) o installa "
                  "l’app su Android TV.",
         other="Un altro dispositivo?",
-        open_src="Open source, su GitHub",
+        open_src="Open source con <L>licenza MIT</L>, su <G>GitHub</G>",
         shot_alt="La home di Ralenti sulla TV: l’ultima partita in grande, poi una riga per lega",
         leagues="Scegli le tue competizioni e il loro ordine: sulla TV, una riga nella home per quelle che hanno giocato questa settimana; sullo smartphone, un filtro per competizione.",
         leagues_t="Le tue leghe",
@@ -677,7 +677,7 @@ T: dict[str, dict[str, str]] = {
         get_desk="Para a tua TV: escreve <code>ralenti.app/tv</code> no navegador dela (Samsung, LG) ou "
                  "instala a app na Android TV.",
         other="Outro dispositivo?",
-        open_src="Código aberto, no GitHub",
+        open_src="Código aberto sob <L>licença MIT</L>, no <G>GitHub</G>",
         shot_alt="O ecrã inicial do Ralenti na TV: o último jogo em destaque e uma fila por liga",
         leagues="Escolhe as tuas competições e a ordem delas: na TV, uma fila no início para as que jogaram esta semana; no telemóvel, um filtro por competição.",
         leagues_t="As tuas ligas",
@@ -796,7 +796,7 @@ T: dict[str, dict[str, str]] = {
         install_tv='Instalar na minha TV',
         get_desk='Para a sua TV: digite <code>ralenti.app/tv</code> no navegador dela (Samsung, LG) ou instale o app na Android TV.',
         other='Outro aparelho?',
-        open_src='Código aberto, no GitHub',
+        open_src="Código aberto sob <L>licença MIT</L>, no <G>GitHub</G>",
         shot_alt='A tela inicial do Ralenti na TV: o último jogo em destaque e uma fileira por liga',
         leagues="Escolha suas competições e a ordem delas: na TV, uma fileira no início para as que jogaram esta semana; no celular, um filtro por competição.",
         leagues_t='Suas ligas',
@@ -907,7 +907,7 @@ T: dict[str, dict[str, str]] = {
         get_desk="สำหรับทีวี: พิมพ์ <code>ralenti.app/tv</code> ในเบราว์เซอร์ของทีวี (Samsung, LG)"
                  " หรือติดตั้งแอปบน Android TV",
         other="ใช้อุปกรณ์อื่นอยู่?",
-        open_src="โค้ดเปิดเผย อ่านได้บน GitHub",
+        open_src="โอเพนซอร์ส ภายใต้<L>สัญญาอนุญาต MIT</L> อ่านได้บน <G>GitHub</G>",
         shot_alt="หน้าแรกของ Ralenti บนทีวี: แมตช์ล่าสุดแสดงขนาดใหญ่ ตามด้วยแถวของแต่ละลีก",
         leagues="เลือกรายการที่ติดตามและเรียงลำดับเองได้ บนทีวี รายการที่แข่งสัปดาห์นี้มีแถวของตัวเองในหน้าแรก บนมือถือมีตัวกรองตามรายการ",
         leagues_t="ลีกของคุณ",
@@ -1032,7 +1032,7 @@ T: dict[str, dict[str, str]] = {
         get_desk="Cho TV của bạn: gõ <code>ralenti.app/tv</code> trong trình duyệt của TV (Samsung, LG), hoặc"
                  " cài ứng dụng trên Android TV.",
         other="Thiết bị khác?",
-        open_src="Mã nguồn mở, xem trên GitHub",
+        open_src="Mã nguồn mở theo <L>giấy phép MIT</L>, xem trên <G>GitHub</G>",
         shot_alt="Màn hình chính của Ralenti trên TV: trận mới nhất hiển thị lớn, sau đó mỗi giải một hàng",
         leagues="Chọn các giải bạn theo dõi và thứ tự của chúng: trên TV, giải nào đá trong tuần này có một hàng ở trang chủ; trên điện thoại, mỗi giải một bộ lọc.",
         leagues_t="Giải đấu của bạn",
@@ -1162,7 +1162,7 @@ T: dict[str, dict[str, str]] = {
         get_desk="Voor je tv: typ <code>ralenti.app/tv</code> in de browser van de tv (Samsung, LG), of "
                  "installeer de app op Android TV.",
         other="Een ander apparaat?",
-        open_src="Open source, op GitHub",
+        open_src="Open source onder de <L>MIT-licentie</L>, op <G>GitHub</G>",
         shot_alt="Het startscherm van Ralenti op een tv: de laatste wedstrijd groot, daarna een rij per competitie",
         leagues="Kies je competities en hun volgorde: op de tv een rij op het startscherm voor de competities die deze week speelden, op de telefoon een filter per competitie.",
         leagues_t="Jouw competities",
@@ -1286,7 +1286,7 @@ T: dict[str, dict[str, str]] = {
         get_desk="Televizyonun için: tarayıcısına <code>ralenti.app/tv</code> yaz (Samsung, LG) ya da "
                  "uygulamayı Android TV’ye kur.",
         other="Başka bir cihaz mı?",
-        open_src="Açık kaynak, GitHub’da",
+        open_src="<L>MIT lisanslı</L> açık kaynak, <G>GitHub</G>’da",
         shot_alt="Ralenti’nin televizyondaki ana ekranı: en son maç büyük, ardından her turnuva için bir satır",
         leagues="Turnuvalarını ve sıralarını seç: televizyonda bu hafta oynayan her turnuva ana ekranda bir sıra alır, telefonda her turnuva için bir filtre var.",
         leagues_t="Senin turnuvaların",
@@ -1412,7 +1412,7 @@ T: dict[str, dict[str, str]] = {
         get_desk="Για την τηλεόρασή σου: πληκτρολόγησε <code>ralenti.app/tv</code> στον browser της (Samsung, "
                  "LG) ή εγκατάστησε την εφαρμογή σε Android TV.",
         other="Άλλη συσκευή;",
-        open_src="Ανοιχτός κώδικας, στο GitHub",
+        open_src="Ανοιχτός κώδικας με <L>άδεια MIT</L>, στο <G>GitHub</G>",
         shot_alt="Η αρχική οθόνη του Ralenti σε τηλεόραση: ο τελευταίος αγώνας σε μεγάλο μέγεθος, μετά μία "
                  "σειρά ανά λίγκα",
         leagues="Διάλεξε τις διοργανώσεις σου και τη σειρά τους: στην τηλεόραση, μια σειρά στην αρχική για όσες έπαιξαν αυτή την εβδομάδα· στο κινητό, ένα φίλτρο ανά διοργάνωση.",
@@ -1537,7 +1537,7 @@ T: dict[str, dict[str, str]] = {
         install_tv="ثبّته على تلفزيوني",
         get_desk="لتلفزيونك: اكتب <code>ralenti.app/tv</code> في متصفحه (Samsung، LG)، أو ثبّت التطبيق على Android TV.",
         other="جهاز آخر؟",
-        open_src="مفتوح المصدر، على GitHub",
+        open_src="مفتوح المصدر بموجب <L>رخصة MIT</L>، على <G>GitHub</G>",
         shot_alt="الشاشة الرئيسية لـRalenti على تلفزيون: آخر مباراة بحجم كبير، ثم صف لكل دوري",
         leagues="اختر مسابقاتك وترتيبها: على التلفزيون، صف في الشاشة الرئيسية للمسابقات التي لعبت هذا الأسبوع؛ على الهاتف، فلتر لكل مسابقة.",
         leagues_t="دورياتك",
@@ -1657,7 +1657,7 @@ T: dict[str, dict[str, str]] = {
         get_desk="テレビで見るには：テレビのブラウザ（Samsung、LG）で<code>ralenti.app/tv</code>と入力するか、"
                  "Android TVにアプリをインストールします。",
         other="ほかのデバイス？",
-        open_src="オープンソース、GitHubで公開",
+        open_src="オープンソース（<L>MITライセンス</L>）、<G>GitHub</G>で公開",
         shot_alt="テレビでのRalentiのホーム画面：最新の試合を大きく、その下にリーグごとの列",
         leagues="大会とその順番を選べます。テレビでは今週試合のあった大会がホームに1列ずつ表示され、スマートフォンでは大会ごとにフィルターがあります。",
         leagues_t="好きなリーグ",
@@ -1982,7 +1982,7 @@ $sitebar
           <div class="actions"><a class="btn" href="${up}web/">$open_web</a><a class="btn ghost" href="#installer">$install_tv</a></div>
           <p class="note">$get_desk</p>
         </div>
-        <p class="meta"><span class="version"></span><a href="https://github.com/atchoupitchou/ralenti">$open_src</a></p>
+        <p class="meta"><span class="version"></span><span class="src">$open_src</span></p>
         <details class="more"><summary>$other</summary><nav class="devices" aria-label="$other">$chips</nav></details>
       </div>
     </div>
@@ -2284,6 +2284,15 @@ def app_languages() -> int:
     return len(LANGS)
 
 
+REPO = "https://github.com/atchoupitchou/ralenti"
+
+
+def open_source(text: str) -> str:
+    """« Open source, sous licence MIT, à lire sur GitHub »: the licence links to LICENSE, GitHub to the code."""
+    return (text.replace("<L>", f'<a href="{REPO}/blob/main/LICENSE">').replace("</L>", "</a>")
+            .replace("<G>", f'<a href="{REPO}">').replace("</G>", "</a>"))
+
+
 def structured_data(lang: str, strings: dict) -> str:
     """The home page described for search engines and AI assistants (scope): the app, free, on which
     systems, in the page's language, and who publishes it. Inside <script>: no "</" can close it."""
@@ -2392,7 +2401,7 @@ def build() -> list[Path]:
         bar, bar_css = sitebar.site_bar(lang, up)
         sg, sg_css = suggest.suggest(lang) if lang != "fr" else ("", "")
         html = PAGE.substitute(
-            strings, sitebar=bar, sitebar_css=bar_css, suggest=sg, suggest_css=sg_css, code=lang, current="BR" if lang == "pt-BR" else lang.upper(),
+            dict(strings, open_src=open_source(strings["open_src"])), sitebar=bar, sitebar_css=bar_css, suggest=sg, suggest_css=sg_css, code=lang, current="BR" if lang == "pt-BR" else lang.upper(),
             og_locale=OG_LOCALE[lang], og_code=lang.lower(), self=path(lang), up=up, alternates=alternates,
             redirect=redirect, version_js=json.dumps(strings["version"], ensure_ascii=False),
             chips=chips, coverage=coverage, device_css=DEVICE_CSS, jsonld=structured_data(lang, strings))
