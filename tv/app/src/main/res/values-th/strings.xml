@@ -297,4 +297,15 @@
     <string name="app_lang_auto">ตามทีวี (%1$s)</string>
     <string name="vid_lang">แสดงไฮไลต์ภาษานี้ก่อน</string>
     <string name="vid_lang_app">ภาษาของแอป</string>
+    <!-- 0.20: the first run is the home itself, with a one-line banner (the user, UX) -->
+    <plurals name="welcome_ready">
+        <item quantity="one">พร้อมแล้ว เลือก %d ลีกสำหรับประเทศของคุณ และแสดงเฉพาะไฮไลท์ที่ดูได้ในที่ที่คุณอยู่</item>
+        <item quantity="other">พร้อมแล้ว เลือก %d ลีกสำหรับประเทศของคุณ และแสดงเฉพาะไฮไลท์ที่ดูได้ในที่ที่คุณอยู่</item>
+    </plurals>
+    <string name="add_leagues">เพิ่มลีก</string>
+    <plurals name="more_leagues_n">
+        <item quantity="one">+ อีก %d ลีก</item>
+        <item quantity="other">+ อีก %d ลีก</item>
+    </plurals>
+    <string name="welcome_ok">ตกลง</string>
 </resources>

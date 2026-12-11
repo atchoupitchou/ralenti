@@ -296,4 +296,15 @@
     <string name="app_lang_auto">テレビと同じ（%1$s）</string>
     <string name="vid_lang">優先する動画の言語</string>
     <string name="vid_lang_app">アプリの言語</string>
+    <!-- 0.20: the first run is the home itself, with a one-line banner (the user, UX) -->
+    <plurals name="welcome_ready">
+        <item quantity="one">準備完了。あなたの国に合わせて%dリーグを選び、あなたの地域で見られるハイライトだけを表示します。</item>
+        <item quantity="other">準備完了。あなたの国に合わせて%dリーグを選び、あなたの地域で見られるハイライトだけを表示します。</item>
+    </plurals>
+    <string name="add_leagues">リーグを追加</string>
+    <plurals name="more_leagues_n">
+        <item quantity="one">+ ほか%dリーグ</item>
+        <item quantity="other">+ ほか%dリーグ</item>
+    </plurals>
+    <string name="welcome_ok">OK</string>
 </resources>

@@ -304,4 +304,15 @@
     <string name="app_lang_auto">TV ile aynı (%1$s)</string>
     <string name="vid_lang">Önce bu dildeki özetler</string>
     <string name="vid_lang_app">Uygulamanın dili</string>
+    <!-- 0.20: the first run is the home itself, with a one-line banner (the user, UX) -->
+    <plurals name="welcome_ready">
+        <item quantity="one">Hazır. Ülken için %d lig seçildi; yalnızca bulunduğun yerde izlenebilen özetler.</item>
+        <item quantity="other">Hazır. Ülken için %d lig seçildi; yalnızca bulunduğun yerde izlenebilen özetler.</item>
+    </plurals>
+    <string name="add_leagues">Lig ekle</string>
+    <plurals name="more_leagues_n">
+        <item quantity="one">+ %d lig daha</item>
+        <item quantity="other">+ %d lig daha</item>
+    </plurals>
+    <string name="welcome_ok">Tamam</string>
 </resources>

@@ -297,4 +297,15 @@
     <string name="app_lang_auto">Theo TV (%1$s)</string>
     <string name="vid_lang">Ưu tiên video bằng</string>
     <string name="vid_lang_app">Ngôn ngữ của ứng dụng</string>
+    <!-- 0.20: the first run is the home itself, with a one-line banner (the user, UX) -->
+    <plurals name="welcome_ready">
+        <item quantity="one">Đã sẵn sàng. Đã chọn %d giải đấu cho quốc gia của bạn, và chỉ hiện các video xem được ở chỗ bạn.</item>
+        <item quantity="other">Đã sẵn sàng. Đã chọn %d giải đấu cho quốc gia của bạn, và chỉ hiện các video xem được ở chỗ bạn.</item>
+    </plurals>
+    <string name="add_leagues">Thêm giải đấu</string>
+    <plurals name="more_leagues_n">
+        <item quantity="one">+ %d giải khác</item>
+        <item quantity="other">+ %d giải khác</item>
+    </plurals>
+    <string name="welcome_ok">OK</string>
 </resources>

@@ -304,4 +304,15 @@
     <string name="app_lang_auto">Όπως η τηλεόραση (%1$s)</string>
     <string name="vid_lang">Πρώτα τα στιγμιότυπα στα</string>
     <string name="vid_lang_app">Τη γλώσσα της εφαρμογής</string>
+    <!-- 0.20: the first run is the home itself, with a one-line banner (the user, UX) -->
+    <plurals name="welcome_ready">
+        <item quantity="one">Έτοιμο. %d πρωτάθλημα επιλέχθηκε για τη χώρα σου, και μόνο τα στιγμιότυπα που βλέπεις εκεί που είσαι.</item>
+        <item quantity="other">Έτοιμο. %d πρωταθλήματα επιλέχθηκαν για τη χώρα σου, και μόνο τα στιγμιότυπα που βλέπεις εκεί που είσαι.</item>
+    </plurals>
+    <string name="add_leagues">Προσθήκη πρωταθλημάτων</string>
+    <plurals name="more_leagues_n">
+        <item quantity="one">+ %d ακόμη πρωτάθλημα</item>
+        <item quantity="other">+ %d ακόμη πρωταθλήματα</item>
+    </plurals>
+    <string name="welcome_ok">OK</string>
 </resources>

@@ -308,4 +308,15 @@
     <string name="app_lang_auto">Same as the TV (%1$s)</string>
     <string name="vid_lang">Highlights first in</string>
     <string name="vid_lang_app">The app’s language</string>
+    <!-- 0.20: the first run is the home itself, with a one-line banner (the user, UX) -->
+    <plurals name="welcome_ready">
+        <item quantity="one">All set. %d league picked for your country, and only the highlights you can watch where you are.</item>
+        <item quantity="other">All set. %d leagues picked for your country, and only the highlights you can watch where you are.</item>
+    </plurals>
+    <string name="add_leagues">Add leagues</string>
+    <plurals name="more_leagues_n">
+        <item quantity="one">+ %d more league</item>
+        <item quantity="other">+ %d more leagues</item>
+    </plurals>
+    <string name="welcome_ok">OK</string>
 </resources>

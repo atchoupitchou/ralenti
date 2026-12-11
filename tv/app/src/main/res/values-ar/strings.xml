@@ -336,4 +336,23 @@
         <item quantity="many">%1$s مشاهدة</item>
         <item quantity="other">%1$s مشاهدة</item>
     </plurals>
+    <!-- 0.20: the first run is the home itself, with a one-line banner (the user, UX) -->
+    <plurals name="welcome_ready">
+        <item quantity="zero">جاهز. لم نختر أي دوري بعد، ولا نعرض إلا الملخصات المتاحة عندك.</item>
+        <item quantity="one">جاهز. اخترنا دوريًا واحدًا لبلدك، ولا نعرض إلا الملخصات المتاحة عندك.</item>
+        <item quantity="two">جاهز. اخترنا دوريين لبلدك، ولا نعرض إلا الملخصات المتاحة عندك.</item>
+        <item quantity="few">جاهز. اخترنا %d دوريات لبلدك، ولا نعرض إلا الملخصات المتاحة عندك.</item>
+        <item quantity="many">جاهز. اخترنا %d دوريًا لبلدك، ولا نعرض إلا الملخصات المتاحة عندك.</item>
+        <item quantity="other">جاهز. اخترنا %d دوري لبلدك، ولا نعرض إلا الملخصات المتاحة عندك.</item>
+    </plurals>
+    <string name="add_leagues">إضافة دوريات</string>
+    <plurals name="more_leagues_n">
+        <item quantity="zero">+ لا دوري آخر</item>
+        <item quantity="one">+ دوري آخر</item>
+        <item quantity="two">+ دوريان آخران</item>
+        <item quantity="few">+ %d دوريات أخرى</item>
+        <item quantity="many">+ %d دوريًا آخر</item>
+        <item quantity="other">+ %d دوري آخر</item>
+    </plurals>
+    <string name="welcome_ok">حسنًا</string>
 </resources>

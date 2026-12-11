@@ -304,4 +304,15 @@
     <string name="app_lang_auto">Zoals de tv (%1$s)</string>
     <string name="vid_lang">Samenvattingen eerst in</string>
     <string name="vid_lang_app">De taal van de app</string>
+    <!-- 0.20: the first run is the home itself, with a one-line banner (the user, UX) -->
+    <plurals name="welcome_ready">
+        <item quantity="one">Klaar. %d competitie gekozen voor je land, en alleen de samenvattingen die je hier kunt zien.</item>
+        <item quantity="other">Klaar. %d competities gekozen voor je land, en alleen de samenvattingen die je hier kunt zien.</item>
+    </plurals>
+    <string name="add_leagues">Competities toevoegen</string>
+    <plurals name="more_leagues_n">
+        <item quantity="one">+ %d andere competitie</item>
+        <item quantity="other">+ %d andere competities</item>
+    </plurals>
+    <string name="welcome_ok">OK</string>
 </resources>

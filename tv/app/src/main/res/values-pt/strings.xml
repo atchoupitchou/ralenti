@@ -307,4 +307,15 @@
     <string name="app_lang_auto">Como a TV (%1$s)</string>
     <string name="vid_lang">Resumos primeiro em</string>
     <string name="vid_lang_app">A língua da app</string>
+    <!-- 0.20: the first run is the home itself, with a one-line banner (the user, UX) -->
+    <plurals name="welcome_ready">
+        <item quantity="one">Está pronto. %d liga escolhida para o teu país, e só os resumos visíveis onde estás.</item>
+        <item quantity="other">Está pronto. %d ligas escolhidas para o teu país, e só os resumos visíveis onde estás.</item>
+    </plurals>
+    <string name="add_leagues">Adicionar ligas</string>
+    <plurals name="more_leagues_n">
+        <item quantity="one">+ %d outra liga</item>
+        <item quantity="other">+ %d outras ligas</item>
+    </plurals>
+    <string name="welcome_ok">OK</string>
 </resources>
