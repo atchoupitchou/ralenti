@@ -1,6 +1,6 @@
 # Ce que Ralenti couvre aujourd'hui
 
-*État au 10 décembre 2026, appli 0.19.0 (14 langues, dont l'arabe ; J1 en japonais) ; avant : 0.13.0 (Belgique, Grèce, chaînes de clubs pour la C1, journal des nouveautés, canal de test). À tenir à jour à chaque ajout ou retrait.*
+*État au 11 décembre 2026, appli 0.20.0 (premier lancement sans question : l'accueil s'ouvre directement, avec les grandes ligues et celle du pays ; calendriers officiels pour 17 compétitions, dont la NBA et la Süper Lig) ; avant : 0.19.0 (14 langues, dont l'arabe ; J1 en japonais), 0.13.0 (Belgique, Grèce, chaînes de clubs pour la C1, journal des nouveautés, canal de test). À tenir à jour à chaque ajout ou retrait.*
 
 ## En une phrase
 
