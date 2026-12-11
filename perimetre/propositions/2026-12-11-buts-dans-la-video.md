@@ -41,7 +41,7 @@ du gratuit, quelques euros par mois au-delà (à chiffrer pendant l'essai).
 maintenant). Sinon, on n'affiche rien pour ce match. Les buts annulés et les ralentis répétés sont
 les deux pièges à mesurer.
 
-## Interface (avis d'ux à demander)
+## Interface
 
 - **Pages de match :** la liste des buts sous le lecteur, chacun cliquable (« 23' Mukhtar ») ;
   description `Clip` pour Google.
@@ -49,6 +49,29 @@ les deux pièges à mesurer.
   lecteur YouTube n'est jamais couvert (règle YouTube).
 - **Les spoilers :** une liste de buts montre le score. Les pages de match le montrent déjà ; dans
   les applis, la liste ne s'affiche que si l'utilisateur la demande.
+
+**Avis d'ux (t1w, 11 décembre 2026) :** d'accord sur le principe et sur l'ordre (essai d'abord,
+maquette ensuite). Six précisions :
+1. **Une seule version.** Les moments ne valent que pour la vidéo analysée. Sur une page de match,
+   la liste ne s'affiche que quand cette version est dans le lecteur ; elle disparaît si on en
+   change. Le `Clip` pour Google pointe aussi sur cette version.
+2. **Les noms.** « 23' Mukhtar » seulement si le buteur est lisible à l'écran et que Gemini est sûr
+   de lui ; sinon « 23' » avec le badge de l'équipe. Penalties et contre-son-camp à mesurer pendant
+   l'essai.
+3. **Les spoilers.** Mode Sans spoiler activé : pas de « But suivant » du tout (un bouton qui
+   disparaît après le dernier but trahit le score). Désactivé : « But suivant » reste jusqu'à la
+   fin et ne fait rien après le dernier but. La liste à la demande, hors Sans spoiler seulement.
+4. **La télécommande.** « But suivant » dans notre barre, jamais sur le lecteur, plus la touche ⏭
+   des télécommandes qui en ont une (Fire TV, LG, Samsung). Pas d'appui long. La flèche droite
+   garde son rôle YouTube (+10 s).
+5. **Les pages de match.** La liste sous le lecteur, avant les versions ; chaque but est un vrai
+   bouton (`aria-label` « Aller au but de la 23e minute ») ; après un clic, le lecteur prend le
+   focus.
+6. **Téléphone.** Une ligne qui défile horizontalement (« 2' · 40' · 48' · 50' »), pour que le
+   lecteur reste visible.
+
+À mesurer en plus pendant l'essai, d'après ces points : la confiance de Gemini sur les noms, les
+penalties et les contre-son-camp.
 
 ## L'essai proposé
 
