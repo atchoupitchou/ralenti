@@ -240,8 +240,8 @@ def suggest(lang: str, link: bool = True, version: str = "") -> tuple:
     form = f"""<dialog class="sg" aria-labelledby="sg-t" lang="{lang}">
   <form method="dialog" novalidate>
     <div class="sg-head"><h2 id="sg-t">{e["title"]}</h2><button type="button" class="sg-x" aria-label="{e["close"]}">×</button></div>
-    <label>{e["current"]}<textarea name="current" maxlength="{MAX}" rows="2"></textarea></label>
-    <label>{e["yours"]}<textarea name="yours" maxlength="{MAX}" rows="3" required></textarea></label>
+    <label>{e["current"]}<textarea name="current" dir="auto" maxlength="{MAX}" rows="2"></textarea></label>
+    <label>{e["yours"]}<textarea name="yours" dir="auto" maxlength="{MAX}" rows="3" required></textarea></label>
     <label class="sg-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
     <div class="sg-ts"></div>
     <div class="sg-foot"><button type="submit" class="sg-send">{e["send"]}</button><p class="sg-note">{e["note"]}</p></div>
