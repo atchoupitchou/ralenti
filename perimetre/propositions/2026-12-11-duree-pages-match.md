@@ -1,0 +1,75 @@
+# Durée de vie des pages de match : la règle des journées attenantes
+
+- **Décision de l'utilisateur,** relayée par t1z le 11 décembre 2026, ses mots :
+  > « Ma proposition est de garder affichée une journée de championnat tant qu'il reste au moins un
+  > match de cette journée avec une vidéo. Mais cette journée de championnat doit être attenante à
+  > la précédente ou la suivante. Le but n'est pas d'avoir une vidéo d'archive d'un match de la
+  > 14e journée de championnat en 2025-2026 par exemple. Le but reste avant tout de fournir une
+  > navigation agréable dans la saison en cours, de pouvoir afficher les scores, les matchs, et les
+  > résumés. On ne s'efforcera pas à garder l'historique de tous les matchs de championnats sur une
+  > saison, si les premiers matchs de championnats n'ont plus leur résumé. Naturellement, en
+  > récupérant le flux des nouvelles vidéos, on sait aussi quelles vidéos sont sorties du flux. »
+- **Confié à :** android (t1q) : `backend/` et `docs/site/matches.py`.
+- **Statut :** cadré ; un point attend l'utilisateur (le n° 4).
+
+## La règle, précisément
+1. **La journée de référence,** pour chaque compétition, est la dernière journée commencée de la
+   saison en cours. Les journées à venir (calendrier) restent affichées comme aujourd'hui.
+2. **On remonte d'une journée à la fois,** à partir de la journée de référence. Une journée est
+   gardée si **au moins un de ses matchs a encore une vidéo valide**. La première journée sans
+   aucune vidéo valide **arrête la chaîne** : elle tombe, et toutes les plus anciennes aussi, même
+   s'il leur reste des vidéos. C'est le sens de « attenante » : la partie gardée de la saison est
+   d'un seul tenant, jusqu'à aujourd'hui.
+3. **Une vidéo valide** est une vidéo qui existe encore, publique et intégrable, d'après le dernier
+   contrôle de l'API. Une vidéo bloquée dans tous les pays compte comme absente.
+4. **Un match sans vidéo, dans une journée gardée** (à confirmer par l'utilisateur) :
+   - **ma recommandation :** le match reste dans la liste de la journée, avec son score, mais sans
+     lien et sans page à lui. Son ancienne adresse devient une petite page de redirection vers la
+     journée, sur la page de la ligue, marquée `noindex`.
+   - **Pourquoi :** une page de match sans vidéo est une page vide aux yeux de Google (une « soft
+     404 »). Avec la redirection, un lien partagé ne casse pas.
+5. **Coupes et compétitions européennes :** même règle, avec les tours dans l'ordre (journées de
+   la phase de ligue, barrages, huitièmes aller et retour…). Un tour à deux matchs compte comme une
+   journée.
+6. **Changement de saison :**
+   - la chaîne ne traverse pas la limite de saison ;
+   - pendant l'intersaison, la fin de la saison passée reste affichée, selon la même règle, tant
+     que la nouvelle saison n'a pas commencé ;
+   - dès que la 1re journée de la nouvelle saison est jouée, la saison passée tombe en entier.
+
+## Ce qu'il faut changer dans le crawler
+- **Le contrôle des vidéos ne dépend plus de leur âge, mais des journées gardées.** Aujourd'hui,
+  `RECHECK_WITHIN = 120` jours : au-delà, une vidéo n'est plus recontrôlée, et une vieille page
+  peut garder un lecteur mort.
+  - Désormais : toute vidéo d'un match d'une journée gardée est recontrôlée chaque semaine
+    (`RECHECK_DAYS`), quel que soit son âge. Toute vidéo d'une journée tombée ne l'est plus.
+  - **Quota :** 1 unité de l'API pour 50 vidéos. Quelques milliers de vidéos gardées font moins de
+    100 unités par jour. Le volume reste sous `BACKLOG`.
+- **Sur la remarque « on sait quelles vidéos sont sorties du flux » :**
+  - le flux RSS d'une chaîne ne montre que ses 15 dernières vidéos. Une vidéo qui en sort a
+    seulement vieilli : elle n'a pas disparu ;
+  - ce qui dit qu'une vidéo est supprimée, privée ou non intégrable, c'est l'appel `videos.list`
+    de l'API. Un identifiant absent de la réponse veut dire supprimé ou privé ;
+  - le crawler le gère déjà (`crawl.py`, « deleted or private »). Il suffit de l'appliquer aux
+    journées gardées.
+
+## Ce qu'il faut changer dans les pages
+- **Une journée tombée :**
+  - ses pages de match ne sont plus écrites, dans aucune des 14 langues ;
+  - elle sort des sitemaps et de la navigation « ‹ journées précédentes » de la page de la ligue ;
+  - les pages disparues deviennent des 404, qui est le comportement normal. Pas de redirection,
+    pour ne pas accumuler des fichiers à chaque saison.
+- **Une vidéo morte dans une journée gardée :**
+  - elle disparaît de la page à la mise à jour suivante ;
+  - si c'était la dernière vidéo du match, on applique le n° 4.
+- **`indexnow.py`** signale aussi les adresses retirées, ce que permet IndexNow.
+- **Taille du site :** la règle plafonne le nombre de pages à quelques journées par compétition,
+  multipliées par 14 langues. Elle répond aussi à la limite de 1 Go de GitHub Pages : le site fait
+  20 Mo aujourd'hui.
+
+## Vérification (ux)
+- Une ligue avec une journée tombée :
+  - la navigation s'arrête à la dernière journée gardée ;
+  - l'ancienne page répond 404 ;
+  - le sitemap ne la contient plus.
+- Un match sans vidéo dans une journée gardée : comportement du n° 4.
