@@ -37,7 +37,7 @@ VIDEOS_FROM = -3600
 VIDEOS_UNTIL = 4 * 86400
 # football-data.org names our aliases don't cover: their team id -> our key.
 TEAM_OVERRIDES: dict[str, dict[int, str]] = {lg: {} for lg in COMPETITIONS}
-CUPS = {"ucl"}  # clubs from every league: keys are "league:KEY", as the classifier gives them
+CUPS = {"ucl", "uel", "uecl"}  # clubs from every league: keys are "league:KEY", as the classifier gives them
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS fd_matches (
@@ -71,7 +71,16 @@ CREATE TABLE IF NOT EXISTS org_details (
 );
 """
 # The organiser's API for a competition with match pages: UEFA's competition id.
-UEFA_DETAILS = {"ucl": 1}
+# The cups football-data.org's free plan leaves out, whole from UEFA (games, scores, stadium, scorers):
+# UEFA's competition id. Their games go in fd_matches under -<UEFA's id>, so that no id meets football-data's.
+UEFA_GAMES = {"uel": 14, "uecl": 2019}
+UEFA_DETAILS = {"ucl": 1, **UEFA_GAMES}
+# Every competition with match pages.
+ALL = [*COMPETITIONS, *UEFA_GAMES]
+_UEFA_STATUS = {"FINISHED": "FINISHED", "LIVE": "IN_PLAY", "UPCOMING": "TIMED"}
+_UEFA_STAGE = {"league phase": "LEAGUE_STAGE", "knock-out play-off": "PLAYOFFS", "play-offs": "PLAYOFFS",
+               "round of 16": "LAST_16", "quarter-finals": "QUARTER_FINALS", "semi-finals": "SEMI_FINALS",
+               "final": "FINAL"}
 CALLS_PER_RUN = 9  # football-data.org: 10 calls a minute on the free plan
 
 
@@ -258,6 +267,62 @@ def fetch_standings(db: sqlite3.Connection, league: str, code: str, token: str, 
     db.commit()
 
 
+def fetch_uefa(db: sqlite3.Connection, now: int | None = None) -> int:
+    """The Europa League's and the Conference League's games (league phase and knock-outs, not the
+    qualifiers) from UEFA's match API, at most once an hour each, into fd_matches. Returns the games stored."""
+    now = now or int(time.time())
+    ensure_schema(db)
+    stored = 0
+    year = datetime.fromtimestamp(now, timezone.utc)
+    season = year.year + 1 if year.month >= 7 else year.year
+    for league, comp in UEFA_GAMES.items():
+        last = db.execute("SELECT v FROM meta WHERE k=?", (f"fd_fetched:{league}",)).fetchone()
+        if last and now - int(last[0]) < FETCH_EVERY:
+            continue
+        offset = 0
+        while True:
+            url = (f"https://match.uefa.com/v5/matches?competitionId={comp}&seasonYear={season}"
+                   f"&limit=200&offset={offset}&order=ASC")
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (ralenti)", "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                page = json.load(r)
+            for m in page:
+                rnd = m.get("round") or {}
+                stage = _UEFA_STAGE.get(((rnd.get("metaData") or {}).get("name") or "").lower())
+                if rnd.get("phase") == "QUALIFYING" or not stage:
+                    continue
+                home, away = m.get("homeTeam") or {}, m.get("awayTeam") or {}
+                names = [(t.get("internationalName"), ((t.get("translations") or {}).get("displayName") or {}).get("EN"))
+                         for t in (home, away)]
+                hk, ak = (team_key(league, {"name": n, "shortName": sn}) for n, sn in names)
+                for (n, _), k in zip(names, (hk, ak)):
+                    if k is None and n and not (home if n == names[0][0] else away).get("isPlaceHolder"):
+                        log.warning("UEFA team not recognized in %s: %s", league, n)
+                seq = (m.get("matchday") or {}).get("sequenceNumber")
+                status = _UEFA_STATUS.get(m.get("status"), "SCHEDULED")
+                score = (m.get("score") or {})
+                full = score.get("total") or {}
+                pen = score.get("penalty") or {}
+                if pen:  # football-data's fullTime: after extra time, without the shoot-out
+                    full = {k: (full.get(k) or 0) - (pen.get(k) or 0) for k in ("home", "away")}
+                ko = int(datetime.fromisoformat(m["kickOffTime"]["dateTime"].replace("Z", "+00:00")).timestamp())
+                db.execute(
+                    "INSERT OR REPLACE INTO fd_matches (id, league, kickoff, matchday, status, home_id, home_name, "
+                    "home_key, away_id, away_name, away_key, score_home, score_away, updated, stage) "
+                    "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    (-int(m["id"]), league, ko, int(seq) if seq and stage == "LEAGUE_STAGE" else None, status,
+                     None, names[0][1] or names[0][0], hk, None, names[1][1] or names[1][0], ak,
+                     full.get("home") if status == "FINISHED" else None,
+                     full.get("away") if status == "FINISHED" else None, now, stage))
+                stored += 1
+            if len(page) < 200:
+                break
+            offset += 200
+        db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (f"fd_fetched:{league}", str(now)))
+        db.commit()
+    return stored
+
+
 def fetch_details(db: sqlite3.Connection, now: int | None = None) -> int:
     """Stadium and scorers from the organiser's API (UEFA for the Champions League), once an
     hour, matched to football-data's games by kick-off and teams. Returns the games filled."""
@@ -383,7 +448,7 @@ def build_pages(db: sqlite3.Connection, now: int | None = None) -> dict[str, lis
     # (league, team pair) -> [(published, video)]
     by_pair: dict[tuple, list[tuple[int, dict]]] = {}
     for r, c in _classified_videos(db, since):
-        if c.league in COMPETITIONS:
+        if c.league in ALL:
             by_pair.setdefault((c.league, frozenset(c.teams)), []).append((r["published"], _video(r, c)))
     per_game = [(g, [v for t, v in by_pair.get((g["league"], frozenset((g["home_key"], g["away_key"]))), [])
                      if g["kickoff"] + VIDEOS_FROM <= t <= g["kickoff"] + VIDEOS_UNTIL]) for g in games]
@@ -470,7 +535,7 @@ def current_rounds(db: sqlite3.Connection, now: int | None = None) -> dict[str, 
     now = now or int(time.time())
     ensure_schema(db)
     out: dict[str, list[dict]] = {}
-    for league in COMPETITIONS:
+    for league in ALL:
         stages = "AND COALESCE(stage, 'REGULAR_SEASON') IN ('REGULAR_SEASON', 'LEAGUE_STAGE')"
         # The round most played in the last ten days (a game put off to a later date keeps its old
         # round: one such game tonight is not the round of the week), while it has games to come;
@@ -523,7 +588,7 @@ def schedules(db: sqlite3.Connection, current: dict[str, list[dict]], now: int |
     from .rounds import season_start
     now = now or int(time.time())
     out: dict[str, list[dict]] = {}
-    for league in COMPETITIONS:
+    for league in ALL:
         games = current.get(league)
         md = games[0].get("matchday") if games else None
         if games and not md:

@@ -87,6 +87,10 @@ def main(argv=None):
             except Exception as exc:  # no network: the pages from the games already stored
                 logging.warning("football-data.org: %s", exc)
             try:
+                matches.fetch_uefa(db)  # the Europa and Conference League, whole from UEFA
+            except Exception as exc:
+                logging.warning("UEFA games: %s", exc)
+            try:
                 matches.fetch_details(db)  # stadium and scorers from the organiser (UEFA)
             except Exception as exc:
                 logging.warning("organiser details: %s", exc)

@@ -29,6 +29,7 @@ import match_texts  # noqa: E402  the texts of every language but French
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "backend"))
 from highlights.catalog import LEAGUES as APP_LEAGUES  # noqa: E402  every competition the app follows
 import suggest  # noqa: E402  the translation suggestions' line and form (web), not on French pages
+from team_texts import TT  # noqa: E402  the team pages' texts, every language
 
 # The language being written, set by set_lang() for each pass of build(): "fr" under /match/, "en" under
 # /en/match/ (the same slugs). French pages answer "where can I watch it from France"; English ones say
@@ -123,7 +124,7 @@ LEAGUES = {
     "ligue1": ("Ligue 1", "la "), "epl": ("Premier League", "la "), "laliga": ("Liga", "la "),
     "seriea": ("Serie A", "la "), "bundesliga": ("Bundesliga", "la "), "eredivisie": ("Eredivisie", "l’"),
     "ligaportugal": ("Liga Portugal", "la "), "brasileirao": ("Brasileirão", "le "),
-    "ucl": ("Ligue des champions", "la "),
+    "ucl": ("Ligue des champions", "la "), "uel": ("Ligue Europa", "la "), "uecl": ("Ligue Conférence", "la "),
 }
 
 
@@ -566,7 +567,7 @@ def shared(text: str, ext: str) -> str:
 
 
 def page(title: str, description: str, canonical: str, body: str, ld: list[dict],
-         image: tuple[str, int, int] | None = None) -> str:
+         image: tuple[str, int, int] | None = None, paths: dict[str, str] | None = None) -> str:
     """[image]: (url, width, height) for link previews; the site's picture without one."""
     image = image or ((SITE + SITE_IMAGE, 1200, 630) if SITE_IMAGE else None)
     og_image = (f'<meta property="og:image" content="{e(image[0])}">\n'
@@ -576,7 +577,7 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
                 f'<meta name="twitter:image" content="{e(image[0])}">\n') if image else ""
     # The same page in each language: hreflang both ways, x-default to English (scope), the bar's menu.
     path = canonical[len(SITE) + len(P()):]
-    pages = {bar_code(l): ("" if l == "fr" else "/" + l) + path for l in LANGS}
+    pages = paths or {bar_code(l): ("" if l == "fr" else "/" + l) + path for l in LANGS}
     alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{u}">\n' for l, u in pages.items())
     if "en" in pages:
         alt += f'<link rel="alternate" hreflang="x-default" href="{SITE}{pages["en"]}">\n'
@@ -1826,6 +1827,238 @@ def norm_name(s: str) -> str:
 
 
 # ---------- Build ----------
+# ---- Team pages (the user, 11 Dec 2026): a club's games on its calendar, league and European cup mixed;
+# the next game on top (and the one after when in another competition), then the games played, newest
+# first, by month. Every club with a game here has one; a club is one key across competitions.
+
+TEAM_POOL: list[dict] = []  # this language's games of every league: pages written, rounds to come
+# The competitions' colours as dots on a dark page (the app's, lightened where too dark to see).
+DOTS = {"ligue1": "#DAE025", "epl": "#A35CFF", "laliga": "#FF4B44", "seriea": "#2FA4E7", "bundesliga": "#E8353F",
+        "eredivisie": "#FF7A1A", "ligaportugal": "#3FA34D", "brasileirao": "#2BC46B", "ucl": "#5B7BFF",
+        "uel": "#F68E1F", "uecl": "#22C55E"}
+ORDER = ["ligue1", "epl", "laliga", "seriea", "bundesliga", "eredivisie", "ligaportugal", "brasileirao", "ucl", "uel", "uecl"]
+
+
+def team_id(league: str, key: str) -> str:
+    """One key per club: « ligue1:OM » in Ligue 1 as in the European cups."""
+    return key if ":" in key else f"{league}:{key}"
+
+
+def tt(key: str, team: str | None = None, **kw) -> str:
+    t = TT[L]
+    if L == "fr" and team and f"{key}_v" in t and re.match(r"[AEIOUYÉÈÂÎÔaeiouyéèâîô]", team.lstrip("⁨")):
+        key += "_v"  # « Résumés d’Arsenal »
+    return t[key].format(team=team or "", **kw)
+
+
+def team_url(slug: str, lang: str | None = None) -> str:
+    lang = lang or L
+    return f'{"" if lang == "fr" else "/" + lang}/{TT[lang]["dir"]}/{slug}/'
+
+
+TEAM_CSS = """
+.tm h1 { margin: .4rem 0 .2rem; } .tm .syn { margin: 0; }
+.tchips { display: flex; gap: .45rem; flex-wrap: wrap; margin: 1.1rem 0 1.2rem; }
+.tchips button { font: 600 .85rem/1 Barlow, system-ui, sans-serif; padding: .45rem .8rem; border-radius: 99px; border: 1px solid #ffffff24;
+  background: none; color: #dfe7e2; cursor: pointer; display: inline-flex; gap: .45rem; align-items: center; }
+.tchips button.on { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.dot { width: .62rem; height: .62rem; border-radius: 3px; display: inline-block; flex: none; }
+.nxs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .8rem; margin-bottom: 1.2rem; }
+.nxs .nx { margin: 0; } .nxs .nx.two { border-color: #ffffff24; background: none; }
+.nxs small { display: flex; gap: .45rem; align-items: center; color: var(--accent); font-weight: 600; font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; }
+.nxs .nx.two small { color: var(--muted); }
+.nxs b { display: block; font: 800 1.5rem/1.1 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; margin: .3rem 0 .2rem; color: #fff; }
+.nxs a { text-decoration: none; color: inherit; } .nxs span { color: var(--muted); font-size: .9rem; }
+.mo { display: flex; gap: .6rem; align-items: baseline; margin: 1.3rem 0 .2rem; }
+.mo h2 { font-size: 1.3rem; margin: 0; color: #dfe7e2; } .mo span { color: var(--muted); font-size: .85rem; }
+.tr { display: grid; grid-template-columns: 3.4rem 10rem 1fr 3rem 1fr 3.4rem; align-items: center; gap: .6rem; padding: .45rem .25rem;
+  border-bottom: 1px solid var(--panel); font-size: .92rem; color: #b9c4be; text-decoration: none; }
+a.tr:hover { background: var(--panel); }
+.tr .t { color: var(--muted); font-size: .75rem; line-height: 1.2; } .tr .h { text-align: right; }
+.tr .c { display: flex; gap: .45rem; align-items: center; color: var(--muted); font-size: .8rem; font-weight: 600; }
+.tr .s { font: 800 1.05rem/1.3 "Big Shoulders", Impact, sans-serif; text-align: center; background: var(--panel); border-radius: 6px; color: #fff; }
+.tr .v { color: var(--muted); font-size: .75rem; text-align: right; } .tr .me { font-weight: 700; color: #fff; }
+@media (max-width: 40rem) {
+  .tr { grid-template-columns: 1fr 2.6rem 1fr 2.2rem; gap: .2rem .4rem; }
+  .tr .t, .tr .c { grid-row: 2; } .tr .c { grid-column: 1 / -1; font-weight: 400; } .tr .t { display: none; }
+  .tr .c::after { content: attr(data-when); } }
+"""
+
+TEAM_JS = """(function () {
+  var bs = document.querySelectorAll('.tchips button');
+  bs.forEach(function (b) { b.addEventListener('click', function () {
+    bs.forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    var lg = b.getAttribute('data-lg');
+    document.querySelectorAll('.tr').forEach(function (r) { r.hidden = !!lg && r.getAttribute('data-lg') !== lg; });
+    document.querySelectorAll('.mo').forEach(function (m) {
+      var n = 0, x = m.nextElementSibling;
+      while (x && x.classList.contains('tr')) { if (!x.hidden) n++; x = x.nextElementSibling; }
+      m.hidden = !n; });
+  }); });
+})();"""
+
+
+def month_title(d: datetime) -> str:
+    if L == "fr":
+        return f"{MONTHS[d.month - 1].capitalize()} {d.year}"
+    m = TEXTS[L]["months"][d.month - 1]
+    return f"{m[:1].upper()}{m[1:]} {d.year + TEXTS[L].get('era', 0)}"
+
+
+def team_page(slug: str, name: str, games: list[dict], upcoming: list[dict], image: tuple | None) -> str:
+    """games: this club's games with a page, newest first; upcoming: its games to come, soonest first."""
+    leagues = sorted({g["league"] for g in games + upcoming}, key=lambda lg: ORDER.index(lg) if lg in ORDER else 99)
+    names = {lg: league_names(lg) for lg in leagues}
+    url = f"{SITE}{team_url(slug)}"
+    nv = sum(len(g["videos"]) for g in games)
+    dot = lambda lg: f'<i class="dot" style="background:{DOTS.get(lg, "#888")}"></i>'
+    comps = join([names[lg][0] for lg in leagues])
+    if L == "fr":
+        syn = f'<b>{len(games)} matchs</b> · <b>{nv} versions</b> · {e(comps)}'
+    else:
+        syn = f'<b>{plural("n_games", len(games))}</b> · <b>{plural("n_versions", nv)}</b> · {e(comps)}'
+    counts = {lg: sum(1 for g in games if g["league"] == lg) for lg in leagues}
+    chips = (f'<div class="tchips" role="group"><button class="on" aria-pressed="true">{tt("all")} · {len(games)}</button>'
+             + "".join(f'<button data-lg="{lg}" aria-pressed="false">{dot(lg)}{e(names[lg][0])} · {counts[lg]}</button>'
+                       for lg in leagues if counts[lg]) + "</div>") if len([lg for lg in leagues if counts[lg]]) > 1 else ""
+    # The next game, and the one after when it is in another competition.
+    nxt = upcoming[:1]
+    if nxt:
+        other = next((g for g in upcoming[1:] if g["league"] != nxt[0]["league"]), None)
+        if other:
+            nxt.append(other)
+    boxes = ""
+    for i, g in enumerate(nxt):
+        d = when(g["date"])
+        label = tt("next") if i == 0 else tt("then")
+        boxes += (f'<div class="nx{" two" if i else ""}"><small>{e(label)} · {dot(g["league"])}{e(names[g["league"]][0])}</small>'
+                  f'<b>{e(g["home"]["name"])} – {e(g["away"]["name"])}</b><span>{e(kickoff(g["date"]))}</span></div>')
+    boxes = f'<div class="nxs">{boxes}</div>' if boxes else ""
+    rows = []
+    by_month: dict[tuple, list[dict]] = {}
+    for g in games:
+        d = when(g["date"])
+        by_month.setdefault((d.year, d.month), []).append(g)
+    for (y, mth), gs in by_month.items():
+        rows.append(f'<div class="mo"><h2>{e(month_title(when(gs[0]["date"])))}</h2></div>')
+        for g in gs:
+            d = when(g["date"])
+            sc = g.get("score") or {}
+            h, a = sc.get("home"), sc.get("away")
+            me_h = " me" if g["_side"] == "home" else ""
+            me_a = "me" if g["_side"] == "away" else ""
+            v = len(g["videos"])
+            vtxt = f"{v} v." if L == "fr" else T("versions_short", n=v)
+            when_txt = f" · {day_short(d)} {day_mon(d)}"
+            rows.append(f'<a class="tr" data-lg="{g["league"]}" href="{P()}/match/{g["league"]}/{g["slug"]}/">'
+                        f'<span class="t">{day_short(d)} {d.day}<br>{hm(d)}</span>'
+                        f'<span class="c" data-when="{e(when_txt)}">{dot(g["league"])}{e(names[g["league"]][0])}</span>'
+                        f'<span class="h{me_h}">{e(g["home"]["name"])}</span>'
+                        f'<span class="s">{"–" if h is None else f"{h}-{a}"}</span>'
+                        f'<span class="{me_a}">{e(g["away"]["name"])}</span><span class="v">{vtxt}</span></a>')
+    crumbs = crumbs_nav([("Ralenti", "/" if L == "fr" else f"/{L}/"), (explore(), f"{P()}/match/"), (name, None)])
+    body = (f"<style>{LEAGUE_CSS}{TEAM_CSS}</style>\n{crumbs}\n<div class=\"tm\"><h1>{e(tt('h1', name))}</h1>"
+            f'<p class="syn">{syn}</p></div>\n{chips}{boxes}' + "\n".join(rows)
+            + f"\n<script>{TEAM_JS}</script>")
+    paths = {bar_code(l): team_url(slug, l) for l in LANGS}
+    ld = [{"@context": "https://schema.org", "@type": "SportsTeam", "name": name.strip("⁨⁩"), "sport": "Soccer", "url": url}]
+    return page(tt("title", name), tt("desc", name, comps=join([names[lg][1] for lg in leagues])), url, body, ld,
+                image=image, paths=paths)
+
+
+def team_image(out: Path, slug: str, name: str, leagues: list[str], n: int) -> tuple | None:
+    """The team's own link preview (1200 x 630), one for every language: its name, its competitions, its
+    games. None without Pillow (the site's picture then)."""
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except ImportError:
+        return None
+    path = f"/{TT['fr']['dir']}/{slug}/apercu.jpg"
+    f = out / path.lstrip("/")
+    fonts = out / "assets"
+    big = ImageFont.truetype(str(fonts / "big_shoulders_extrabold.ttf"), 150)
+    mid = ImageFont.truetype(str(fonts / "barlow_semibold.ttf"), 44)
+    small = ImageFont.truetype(str(fonts / "barlow_semibold.ttf"), 36)
+    im = Image.new("RGB", (1200, 630), "#0A1610")
+    dr = ImageDraw.Draw(im)
+    dr.rectangle((0, 0, 1200, 14), fill="#C6F135")
+    dr.text((80, 70), "RALENTI", font=small, fill="#C6F135")
+    title = name.strip("⁨⁩").upper()
+    size = 150
+    while dr.textlength(title, font=big) > 1040 and size > 70:
+        size -= 6
+        big = ImageFont.truetype(str(fonts / "big_shoulders_extrabold.ttf"), size)
+    dr.text((80, 300), title, font=big, fill="#FFFFFF", anchor="ls")
+    x, y = 80, 370
+    for lg in leagues:
+        label = APP_NAMES.get(lg, lg)
+        w = dr.textlength(label, font=mid)
+        dr.rounded_rectangle((x, y, x + w + 72, y + 70), radius=35, outline="#2E4236", width=3)
+        dr.rounded_rectangle((x + 24, y + 26, x + 42, y + 44), radius=4, fill=DOTS.get(lg, "#888"))
+        dr.text((x + 54, y + 35), label, font=mid, fill="#DFE7E2", anchor="lm")
+        x += w + 92
+    dr.text((80, 545), f"{n} ▶   ralenti.app", font=small, fill="#A7B3AC")
+    f.parent.mkdir(parents=True, exist_ok=True)
+    im.save(f, "JPEG", quality=82, optimize=True)
+    return (SITE + path, 1200, 630)
+
+
+APP_NAMES = {lg["key"]: lg["name"] for lg in APP_LEAGUES}  # the competitions' own names (the image speaks every language)
+
+
+def team_pages(out: Path, urls: list) -> int:
+    """Every club's page in this language (L), from TEAM_POOL; the images with the French pages."""
+    now = datetime.now(timezone.utc)
+    clubs: dict[str, dict] = {}
+    for g in TEAM_POOL:
+        for side in ("home", "away"):
+            t = g[side]
+            if not t.get("key"):
+                continue
+            c = clubs.setdefault(team_id(g["league"], t["key"]), {"names": {}, "games": [], "up": []})
+            c["names"].setdefault(g["league"], (t["name"], t["slug"]))
+            gs = {**g, "_side": side}
+            if g.get("page"):
+                c["games"].append(gs)
+            elif g.get("status") not in ("FINISHED", "POSTPONED", "CANCELLED") and when(g["date"]) > now - timedelta(hours=2):
+                c["up"].append(gs)
+    # Its name: the one of its own league (« Celta », not UEFA's « Celta Vigo »), else of its first cup.
+    slugs: dict[str, str] = {}
+    written = 0
+    for cid, c in sorted(clubs.items()):
+        if not c["games"] and not c["up"]:
+            continue
+        home_lg = cid.split(":")[0]
+        name, slug = c["names"].get(home_lg) or next(iter(c["names"].values()))
+        if slug in slugs:  # two clubs, one name: the second takes its league's
+            slug = f"{slug}-{home_lg}"
+        slugs[slug] = cid
+        c["slug"], c["name"] = slug, name
+    TEAM_INDEX.clear()
+    for cid, c in clubs.items():
+        if "slug" not in c:
+            continue
+        games = sorted({g["slug"] + g["league"]: g for g in c["games"]}.values(), key=lambda g: g["date"], reverse=True)
+        up = sorted({g["slug"] + g["league"]: g for g in c["up"]}.values(), key=lambda g: g["date"])
+        leagues = sorted({g["league"] for g in games + up}, key=lambda lg: ORDER.index(lg) if lg in ORDER else 99)
+        image = None
+        if L == "fr":
+            image = team_image(out, c["slug"], c["name"], leagues, len(games))
+            TEAM_IMAGES[c["slug"]] = image
+        else:
+            image = TEAM_IMAGES.get(c["slug"])
+        f = out / team_url(c["slug"]).strip("/") / "index.html"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(team_page(c["slug"], c["name"], games, up, image), encoding="utf-8")
+        urls.append((f"{SITE}{team_url(c['slug'])}", None))
+        TEAM_INDEX[cid] = c["slug"]
+        written += 1
+    return written
+
+
+TEAM_IMAGES: dict[str, tuple | None] = {}
+TEAM_INDEX: dict[str, str] = {}  # club key -> its page's slug, for the links to it
+
 
 def build(data: Path, out: Path, preview: bool, min_channels: int = 1) -> int:
     """Every language, French first; returns the pages written."""
@@ -1912,6 +2145,8 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
         games = [(g, m) for g, m in games if m["slug"] in linked]
         for x in pool.values():  # the « next game » links, only to pages written
             x["page"] = x["page"] and x["slug"] in linked
+        TEAM_POOL.extend({**x, "videos": next((m["videos"] for _, m in games if m["slug"] == x["slug"]), [])}
+                         for x in pool.values())
         for i, (g, m) in enumerate(games):
             here = round_label(m)
             near = sorted((o for _, o in games if o is not m and round_label(o) == here), key=lambda o: o["date"])
@@ -1930,6 +2165,8 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
             shown.append({"league": league, "games": [m for _, m in games], "current": current,
                           "rounds": whole_rounds(with_schedule([m for _, m in games], schedule))})
     root.mkdir(parents=True, exist_ok=True)
+    written += team_pages(out, urls)
+    TEAM_POOL.clear()
     if shown:
         order = list(LEAGUES)
         shown.sort(key=lambda x: order.index(x["league"]) if x["league"] in order else len(order))
