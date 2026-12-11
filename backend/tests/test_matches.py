@@ -184,3 +184,30 @@ def test_a_late_repost_joins_its_game():
 def test_a_lone_early_video_does_not_hold_the_game():
     # a debate nine days before: its own entry, and the game keeps its day
     assert _grouped([(0, "debate"), (216, "a"), (217, "b")]) == [(0, 1), (9, 2)]
+
+
+def _indexed(videos, kickoffs):
+    """videos: (hours, title) for one EuroLeague pair; kickoffs: hours of its fixtures -> games, rejected."""
+    from highlights.build import group_matches
+    from highlights.classify import Classified
+    t0 = 1_762_560_000
+    index = {("euroleague", frozenset(("BAR", "PAR"))): [(t0 + k * 3600, f"el:{k}") for k in kickoffs]}
+    items = [({"id": f"v{i}", "source": "euroleague", "title": t, "published": t0 + h * 3600, "enriched": 0,
+               "duration": None, "views": None, "region": None, "embeddable": None},
+              Classified(league="euroleague", teams=("BAR", "PAR"), lang="en", fmt="highlights"))
+             for i, (h, t) in enumerate(videos)]
+    rejected: list = []
+    games = group_matches(items, index, rejected)
+    return [len(m["videos"]) for m in games], [x[2] for x in rejected]
+
+
+def test_index_mode_no_game_without_a_fixture():
+    # a preview before the kickoff, the game, a repost eight days later, a second meeting the next night
+    assert _indexed([(-5, "preview"), (3, "a"), (4, "b"), (8 * 24 + 3, "late"), (27, "c")], [0, 24]) \
+        == ([2, 1], ["preview", "late"])
+
+
+def test_index_mode_only_where_there_is_a_schedule():
+    from highlights.build import group_matches
+    assert _indexed([(3, "a")], []) == ([], ["a"])  # a pair with no fixture: no game
+    assert group_matches([], {}, []) == []
