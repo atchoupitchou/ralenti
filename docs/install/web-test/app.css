@@ -956,6 +956,8 @@ html:not(.tv) .place-btn::before, html:not(.tv) .scope-switch::before, html:not(
   content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; margin-top: -22px; }
 /* Under the site's bar, the old first-visit screens don't show their own logo (one logo, UX). */
 .sb ~ #app .onb-logo { display: none; }
+/* The site's bar on /web: the app's width and margins, its logo over 📍 and « Regarder » ending over ⚙ (the user: « 1, alignée sur l'appli »). */
+header.sb .sb-row { max-width: 1440px; padding-left: max(var(--pad), var(--safe-left)); padding-right: max(var(--pad), var(--safe-right)); }
 
 /* Right to left: made by web/rtl_css.py from the rules above. */
 html[dir=rtl] .wrap { padding-left: max(var(--pad), var(--safe-right)); padding-right: max(var(--pad), var(--safe-left)); }
@@ -1058,6 +1060,7 @@ html[dir=rtl].tv .spoil-mark { margin-left: calc(10 * var(--dp)); margin-right: 
 @media (max-width: 519px) {
 html[dir=rtl] .spoil-mark { margin-left: 4px; margin-right: 0; }
 }
+html[dir=rtl] header.sb .sb-row { padding-left: max(var(--pad), var(--safe-right)); padding-right: max(var(--pad), var(--safe-left)); }
 
 /* The site's bar (docs/site/sitebar.py), at the top of /web. */
 
