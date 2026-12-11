@@ -2509,6 +2509,15 @@
     if (home && home !== prefs.geo) return "on";
     return home || prefs.geoVpn === false ? "off" : null;
   }
+  /** The offers in the order and by the rule of ralenti.app/vpn/ (vpn.py): a free version first, then the cheapest,
+   *  then by name; no pick of ours (UX: the page's rule, one for the site and the apps). */
+  function vpnOffers() {
+    return feed.vpns.offers.slice().sort(function (a, b) {
+      var pa = typeof a.price === "number" ? a.price : Infinity, pb = typeof b.price === "number" ? b.price : Infinity;
+      return (b.free_tier ? 1 : 0) - (a.free_tier ? 1 : 0) || pa - pb
+        || String(a.name || "").toLowerCase().localeCompare(String(b.name || "").toLowerCase());
+    });
+  }
   function hasVpnOffers() { return !!(feed && feed.vpns && feed.vpns.offers && feed.vpns.offers.length); }
   function httpsUrl(u) { return typeof u === "string" && /^https:\/\/[^\s"<>]+$/.test(u) ? u : null; }
   /** "2026-12" -> "décembre 2026" in the page's language. */
@@ -2535,7 +2544,7 @@
       .map(function (c) { return [c, count[c]]; });
   }
 
-  function offerCard(o, i) {
+  function offerCard(o) {
     var link = httpsUrl(o.affiliate) || httpsUrl(o.url);
     var affiliate = !!httpsUrl(o.affiliate);
     var facts = [];
@@ -2546,8 +2555,7 @@
     if (o.free_tier) facts.push(t("vpn_free_limited"));
     var price = typeof o.price === "number"
       ? o.price.toLocaleString(UI, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : null;
-    return el("div", { class: "offer" + (i === 0 ? " pick" : "") },
-      i === 0 ? el("span", { class: "badge pick-badge" }, "★ " + t("vpn_pick")) : null,
+    return el("div", { class: "offer" },
       el("div", { class: "head" },
         VPN_LOGOS[o.key] ? el("img", { src: "vpn/" + o.key + ".png", alt: "", width: 52, height: 52 })
           : el("span", { class: "logo-letter" }, String(o.name || "?").charAt(0)),
@@ -2591,12 +2599,12 @@
     // With a VPN already on, the offers stay folded: a small link, not the page.
     if (on) {
       page.appendChild(el("details", { class: "offers-fold" }, el("summary", { class: "focusable", tabindex: "0" }, t("web_vpn_offers")),
-        el("div", { class: "offers" }, feed.vpns.offers.map(offerCard))));
+        el("div", { class: "offers" }, vpnOffers().map(offerCard))));
       return page;
     }
     page.appendChild(el("div", { class: "section" }, el("h2", null, t("country_pick_vpn")),
       TV ? el("p", { class: "hint" }, t("web_vpn_tv")) : el("p", { class: "muted" }, t("web_vpn_intro"))));
-    page.appendChild(el("div", { class: "offers" }, feed.vpns.offers.map(offerCard)));
+    page.appendChild(el("div", { class: "offers" }, vpnOffers().map(offerCard)));
     page.appendChild(el("p", { class: "muted small" }, t("vpn_on_back")));
     if (feed.vpns.checked) page.appendChild(el("p", { class: "muted small" }, t("vpn_checked", monthName(feed.vpns.checked))));
     return page;
