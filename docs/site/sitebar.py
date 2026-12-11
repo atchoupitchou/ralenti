@@ -159,7 +159,11 @@ CSS = """
   /* The site's bar (sitebar.py). */
   /* A solid ground over its whole height, language line included: nothing shows through when the page scrolls (UX). */
   .sb { position: sticky; top: 0; z-index: 10; background: #0A1610; border-bottom: 1px solid var(--line, #2C3D33);
-    padding-top: env(safe-area-inset-top); font-family: Barlow, system-ui, sans-serif; }
+    padding-top: env(safe-area-inset-top); font-family: Barlow, system-ui, sans-serif;
+    /* Its own measures and colours, the install site's, so it is the same bar on every page whatever the page defines
+       (the news page had no --gutter and 17 px text: the logo sat 20 px off, UX). */
+    --gutter: clamp(1.1rem, .6rem + 2.5vw, 2.5rem); --line: #26362D; --muted: #A7B3AC; --accent: #B6F000; --on-accent: #0A1610;
+    --panel: #15221B; font-size: clamp(1rem, .94rem + .3vw, 1.125rem); line-height: 1.6; }
   .sb-row { max-width: 74rem; margin: 0 auto; box-sizing: border-box; min-height: 4.2rem; display: flex; align-items: center; gap: .6rem 1.5rem;
     padding: .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-right)) .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-left)); }
   .sb-brand { display: flex; align-items: center; gap: .7rem; min-height: 2.75rem; color: #fff; text-decoration: none; flex: none; }

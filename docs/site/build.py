@@ -2176,7 +2176,11 @@ NEWS_PAGE = """<!DOCTYPE html>
   @font-face { font-family: Barlow; src: url("../assets/barlow_regular.ttf"); font-display: swap; }
   :root { color-scheme: dark; }
   body { margin: 0; background: #0A1610; color: #fff; font: 17px/1.5 Barlow, system-ui, sans-serif; }
-  .wrap { max-width: 46rem; margin: 0 auto; padding: 24px 20px 60px; }
+  /* The site's column, as under the bar on the other pages (UX: the title sat at 352 px, not on the logo's line); the
+     reading width stays 46rem. */
+  *, *::before, *::after { box-sizing: border-box; }
+  .wrap { max-width: 74rem; margin: 0 auto; padding: 24px max(clamp(1.1rem, .6rem + 2.5vw, 2.5rem), env(safe-area-inset-right)) 60px max(clamp(1.1rem, .6rem + 2.5vw, 2.5rem), env(safe-area-inset-left)); }
+  .wrap > * { max-width: 46rem; }
   h1 { font: 800 clamp(2.4rem, 6vw, 3.6rem)/1 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; margin: 32px 0 6px; }
   .sub, .when, li { color: #A7B3AC; }
   article { background: #15221B; border-radius: 14px; padding: 16px 20px; margin-top: 16px; }
