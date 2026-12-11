@@ -86,7 +86,7 @@ Le lien n'est pas affiché sur les pages françaises, mais le formulaire marche 
 ## Partage du travail
 | Qui | Quoi |
 |---|---|
-| **android** | Le Worker `cloudflare/suggest/` (Turnstile, contrôles, D1, e-mail), sa route `ralenti.app/api/suggest`, la clé Turnstile, et la ligne dans le générateur des pages de match (`match_texts.py`) |
+| **android** | Le Worker `cloudflare/suggest/` (Turnstile, contrôles, D1), sa route `ralenti.app/api/suggest` et le point de lecture `GET /api/suggest/export` protégé par un secret, la clé Turnstile, et la ligne dans le générateur des pages de match (`match_texts.py`) |
 | **web** | La ligne et le formulaire (une seule source partagée, comme `sitebar.py`) sur les accueils, les pages VPN et technique, et `/web` ; les textes dans les 14 langues ; la ligne de la page de confidentialité |
 | **ux** | La relecture sur téléphone et ordinateur, et un envoi d'essai dans chaque sens |
 | **périmètre** | Le tri chaque lundi, par le point de lecture protégé |
