@@ -64,7 +64,7 @@
   .sb-brand img { height: clamp(1.8rem, 1.4rem + 1.2vw, 2.4rem); width: auto; }
   .sb-brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); text-transform: uppercase; line-height: 1; }
   .sb-links { display: flex; gap: .2rem; flex: 1; }
-  .sb-links a, .sb-panel a { color: #fff; text-decoration: none; font-weight: 500; font-size: 1.05rem; padding: 0 .85rem; min-height: 2.75rem; display: inline-flex; align-items: center; border-radius: 999px; }
+  .sb-links a, .sb-panel a { color: #fff; text-decoration: none; font-weight: 500; font-size: 1.05rem; padding: 0 .85rem; min-height: 2.75rem; display: inline-flex; align-items: center; border-radius: 999px; white-space: nowrap; }
   .sb-end { display: flex; align-items: center; gap: .75rem; margin-left: auto; }
   .sb details { position: relative; }
   .sb summary { list-style: none; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; box-sizing: border-box;
@@ -94,6 +94,12 @@
     .sb summary:hover { border-color: #fff; }
     .sb-open:hover, .sb-open-m:hover { background: #fff; }
   }
+  /* Just above the ☰ menu, the longer labels (« Δεν παίζει το βίντεο; », « Português (Portugal) ») need the room:
+     the language shows its code already. */
+  @media (max-width: 68rem) {
+    .sb-long { display: none; }
+    .sb-short { display: inline; }
+  }
   /* Narrower: the links go into the ☰ menu, the language shows its code. */
   @media (max-width: 60rem) {
     .sb-links, .sb-open { display: none; }
@@ -113,16 +119,16 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 <template id="sb-fr"><header class="sb" data-lang="fr">
   <div class="sb-row">
     <a class="sb-brand" href="/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
-    <nav class="sb-links" aria-label="Ralenti"><a href="/match/">Matchs</a><a href="/#installer">Installer</a><a href="/vpn/">VPN</a></nav>
+    <nav class="sb-links" aria-label="Ralenti"><a href="/match/">Explorer</a><a href="/#installer">Sur ma télé</a><a href="/vpn/">Vidéo bloquée ?</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
         <summary aria-label="Langue: Français"><span class="sb-long">Français</span><span class="sb-short">FR</span></summary>
         <ul class="sb-menu"><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/en/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/" hreflang="fr" lang="fr" aria-current="page"><span>Français</span></a></li><li><a href="/it/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="/nl/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="/pt/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/vi/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="/tr/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="/el/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/th/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
       </details>
-      <a class="sb-open" href="/web/">Ouvrir Ralenti</a>
+      <a class="sb-open" href="/web/">Regarder</a>
       <details class="sb-more">
         <summary aria-label="Menu"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
-        <div class="sb-panel"><a href="/match/">Matchs</a><a href="/#installer">Installer</a><a href="/vpn/">VPN</a><a class="sb-open-m" href="/web/">Ouvrir Ralenti</a></div>
+        <div class="sb-panel"><a href="/match/">Explorer</a><a href="/#installer">Sur ma télé</a><a href="/vpn/">Vidéo bloquée ?</a><a class="sb-open-m" href="/web/">Regarder</a></div>
       </details>
     </div>
   </div>
@@ -183,16 +189,16 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 <template id="sb-en"><header class="sb" data-lang="en">
   <div class="sb-row">
     <a class="sb-brand" href="/en/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
-    <nav class="sb-links" aria-label="Ralenti"><a href="/en/match/">Matches</a><a href="/en/#installer">Install</a><a href="/en/vpn/">VPN</a></nav>
+    <nav class="sb-links" aria-label="Ralenti"><a href="/en/match/">Explore</a><a href="/en/#installer">On my TV</a><a href="/en/vpn/">Video blocked?</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
         <summary aria-label="Language: English"><span class="sb-long">English</span><span class="sb-short">EN</span></summary>
         <ul class="sb-menu"><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/en/" hreflang="en" lang="en" aria-current="page"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/it/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="/nl/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="/pt/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/vi/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="/tr/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="/el/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/th/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
       </details>
-      <a class="sb-open" href="/web/">Open Ralenti</a>
+      <a class="sb-open" href="/web/">Watch</a>
       <details class="sb-more">
         <summary aria-label="Menu"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
-        <div class="sb-panel"><a href="/en/match/">Matches</a><a href="/en/#installer">Install</a><a href="/en/vpn/">VPN</a><a class="sb-open-m" href="/web/">Open Ralenti</a></div>
+        <div class="sb-panel"><a href="/en/match/">Explore</a><a href="/en/#installer">On my TV</a><a href="/en/vpn/">Video blocked?</a><a class="sb-open-m" href="/web/">Watch</a></div>
       </details>
     </div>
   </div>
@@ -253,16 +259,16 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 <template id="sb-de"><header class="sb" data-lang="de">
   <div class="sb-row">
     <a class="sb-brand" href="/de/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
-    <nav class="sb-links" aria-label="Ralenti"><a href="/de/match/">Spiele</a><a href="/de/#installer">Installieren</a><a href="/de/vpn/">VPN</a></nav>
+    <nav class="sb-links" aria-label="Ralenti"><a href="/de/match/">Entdecken</a><a href="/de/#installer">Auf meinem TV</a><a href="/de/vpn/">Video gesperrt?</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
         <summary aria-label="Sprache: Deutsch"><span class="sb-long">Deutsch</span><span class="sb-short">DE</span></summary>
         <ul class="sb-menu"><li><a href="/de/" hreflang="de" lang="de" aria-current="page"><span>Deutsch</span></a></li><li><a href="/en/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/it/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="/nl/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="/pt/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/vi/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="/tr/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="/el/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/th/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
       </details>
-      <a class="sb-open" href="/web/">Ralenti öffnen</a>
+      <a class="sb-open" href="/web/">Ansehen</a>
       <details class="sb-more">
         <summary aria-label="Menü"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
-        <div class="sb-panel"><a href="/de/match/">Spiele</a><a href="/de/#installer">Installieren</a><a href="/de/vpn/">VPN</a><a class="sb-open-m" href="/web/">Ralenti öffnen</a></div>
+        <div class="sb-panel"><a href="/de/match/">Entdecken</a><a href="/de/#installer">Auf meinem TV</a><a href="/de/vpn/">Video gesperrt?</a><a class="sb-open-m" href="/web/">Ansehen</a></div>
       </details>
     </div>
   </div>
@@ -323,16 +329,16 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 <template id="sb-es"><header class="sb" data-lang="es">
   <div class="sb-row">
     <a class="sb-brand" href="/es/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
-    <nav class="sb-links" aria-label="Ralenti"><a href="/es/match/">Partidos</a><a href="/es/#installer">Instalar</a><a href="/es/vpn/">VPN</a></nav>
+    <nav class="sb-links" aria-label="Ralenti"><a href="/es/match/">Explorar</a><a href="/es/#installer">En mi tele</a><a href="/es/vpn/">¿Vídeo bloqueado?</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
         <summary aria-label="Idioma: Español"><span class="sb-long">Español</span><span class="sb-short">ES</span></summary>
         <ul class="sb-menu"><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/en/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es" aria-current="page"><span>Español</span></a></li><li><a href="/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/it/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="/nl/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="/pt/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/vi/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="/tr/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="/el/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/th/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
       </details>
-      <a class="sb-open" href="/web/">Abrir Ralenti</a>
+      <a class="sb-open" href="/web/">Ver</a>
       <details class="sb-more">
         <summary aria-label="Menú"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
-        <div class="sb-panel"><a href="/es/match/">Partidos</a><a href="/es/#installer">Instalar</a><a href="/es/vpn/">VPN</a><a class="sb-open-m" href="/web/">Abrir Ralenti</a></div>
+        <div class="sb-panel"><a href="/es/match/">Explorar</a><a href="/es/#installer">En mi tele</a><a href="/es/vpn/">¿Vídeo bloqueado?</a><a class="sb-open-m" href="/web/">Ver</a></div>
       </details>
     </div>
   </div>
@@ -393,16 +399,16 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 <template id="sb-it"><header class="sb" data-lang="it">
   <div class="sb-row">
     <a class="sb-brand" href="/it/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
-    <nav class="sb-links" aria-label="Ralenti"><a href="/it/match/">Partite</a><a href="/it/#installer">Installa</a><a href="/it/vpn/">VPN</a></nav>
+    <nav class="sb-links" aria-label="Ralenti"><a href="/it/match/">Esplora</a><a href="/it/#installer">Sulla mia TV</a><a href="/it/vpn/">Video bloccato?</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
         <summary aria-label="Lingua: Italiano"><span class="sb-long">Italiano</span><span class="sb-short">IT</span></summary>
         <ul class="sb-menu"><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/en/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/it/" hreflang="it" lang="it" aria-current="page"><span>Italiano</span></a></li><li><a href="/nl/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="/pt/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/vi/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="/tr/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="/el/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/th/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
       </details>
-      <a class="sb-open" href="/web/">Apri Ralenti</a>
+      <a class="sb-open" href="/web/">Guarda</a>
       <details class="sb-more">
         <summary aria-label="Menu"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
-        <div class="sb-panel"><a href="/it/match/">Partite</a><a href="/it/#installer">Installa</a><a href="/it/vpn/">VPN</a><a class="sb-open-m" href="/web/">Apri Ralenti</a></div>
+        <div class="sb-panel"><a href="/it/match/">Esplora</a><a href="/it/#installer">Sulla mia TV</a><a href="/it/vpn/">Video bloccato?</a><a class="sb-open-m" href="/web/">Guarda</a></div>
       </details>
     </div>
   </div>
@@ -463,16 +469,16 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 <template id="sb-pt"><header class="sb" data-lang="pt">
   <div class="sb-row">
     <a class="sb-brand" href="/pt/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
-    <nav class="sb-links" aria-label="Ralenti"><a href="/pt/match/">Jogos</a><a href="/pt/#installer">Instalar</a><a href="/pt/vpn/">VPN</a></nav>
+    <nav class="sb-links" aria-label="Ralenti"><a href="/pt/match/">Explorar</a><a href="/pt/#installer">Na minha TV</a><a href="/pt/vpn/">Vídeo bloqueado?</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
         <summary aria-label="Língua: Português (Portugal)"><span class="sb-long">Português (Portugal)</span><span class="sb-short">PT</span></summary>
         <ul class="sb-menu"><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/en/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/it/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="/nl/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="/pt/" hreflang="pt" lang="pt" aria-current="page"><span>Português (Portugal)</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/vi/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="/tr/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="/el/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/th/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
       </details>
-      <a class="sb-open" href="/web/">Abrir o Ralenti</a>
+      <a class="sb-open" href="/web/">Ver</a>
       <details class="sb-more">
         <summary aria-label="Menu"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
-        <div class="sb-panel"><a href="/pt/match/">Jogos</a><a href="/pt/#installer">Instalar</a><a href="/pt/vpn/">VPN</a><a class="sb-open-m" href="/web/">Abrir o Ralenti</a></div>
+        <div class="sb-panel"><a href="/pt/match/">Explorar</a><a href="/pt/#installer">Na minha TV</a><a href="/pt/vpn/">Vídeo bloqueado?</a><a class="sb-open-m" href="/web/">Ver</a></div>
       </details>
     </div>
   </div>
@@ -533,16 +539,16 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 <template id="sb-pt-BR"><header class="sb" data-lang="pt-BR">
   <div class="sb-row">
     <a class="sb-brand" href="/pt-br/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
-    <nav class="sb-links" aria-label="Ralenti"><a href="/pt-br/match/">Jogos</a><a href="/pt-br/#installer">Instalar</a><a href="/pt-br/vpn/">VPN</a></nav>
+    <nav class="sb-links" aria-label="Ralenti"><a href="/pt-br/match/">Explorar</a><a href="/pt-br/#installer">Na minha TV</a><a href="/pt-br/vpn/">Vídeo bloqueado?</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
         <summary aria-label="Idioma: Português (Brasil)"><span class="sb-long">Português (Brasil)</span><span class="sb-short">PT-BR</span></summary>
         <ul class="sb-menu"><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/en/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/it/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="/nl/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="/pt/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" aria-current="page"><span>Português (Brasil)</span></a></li><li><a href="/vi/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="/tr/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="/el/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/th/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
       </details>
-      <a class="sb-open" href="/web/">Abrir o Ralenti</a>
+      <a class="sb-open" href="/web/">Assistir</a>
       <details class="sb-more">
         <summary aria-label="Menu"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
-        <div class="sb-panel"><a href="/pt-br/match/">Jogos</a><a href="/pt-br/#installer">Instalar</a><a href="/pt-br/vpn/">VPN</a><a class="sb-open-m" href="/web/">Abrir o Ralenti</a></div>
+        <div class="sb-panel"><a href="/pt-br/match/">Explorar</a><a href="/pt-br/#installer">Na minha TV</a><a href="/pt-br/vpn/">Vídeo bloqueado?</a><a class="sb-open-m" href="/web/">Assistir</a></div>
       </details>
     </div>
   </div>
@@ -603,16 +609,16 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 <template id="sb-nl"><header class="sb" data-lang="nl">
   <div class="sb-row">
     <a class="sb-brand" href="/nl/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
-    <nav class="sb-links" aria-label="Ralenti"><a href="/nl/match/">Wedstrijden</a><a href="/nl/#installer">Installeren</a><a href="/nl/vpn/">VPN</a></nav>
+    <nav class="sb-links" aria-label="Ralenti"><a href="/nl/match/">Ontdekken</a><a href="/nl/#installer">Op mijn tv</a><a href="/nl/vpn/">Video geblokkeerd?</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
         <summary aria-label="Taal: Nederlands"><span class="sb-long">Nederlands</span><span class="sb-short">NL</span></summary>
         <ul class="sb-menu"><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/en/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/it/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="/nl/" hreflang="nl" lang="nl" aria-current="page"><span>Nederlands</span></a></li><li><a href="/pt/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/vi/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="/tr/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="/el/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/th/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
       </details>
-      <a class="sb-open" href="/web/">Ralenti openen</a>
+      <a class="sb-open" href="/web/">Kijken</a>
       <details class="sb-more">
         <summary aria-label="Menu"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
-        <div class="sb-panel"><a href="/nl/match/">Wedstrijden</a><a href="/nl/#installer">Installeren</a><a href="/nl/vpn/">VPN</a><a class="sb-open-m" href="/web/">Ralenti openen</a></div>
+        <div class="sb-panel"><a href="/nl/match/">Ontdekken</a><a href="/nl/#installer">Op mijn tv</a><a href="/nl/vpn/">Video geblokkeerd?</a><a class="sb-open-m" href="/web/">Kijken</a></div>
       </details>
     </div>
   </div>
@@ -673,16 +679,16 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 <template id="sb-tr"><header class="sb" data-lang="tr">
   <div class="sb-row">
     <a class="sb-brand" href="/tr/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
-    <nav class="sb-links" aria-label="Ralenti"><a href="/tr/match/">Maçlar</a><a href="/tr/#installer">Yükle</a><a href="/tr/vpn/">VPN</a></nav>
+    <nav class="sb-links" aria-label="Ralenti"><a href="/tr/match/">Keşfet</a><a href="/tr/#installer">Televizyonumda</a><a href="/tr/vpn/">Video engelli mi?</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
         <summary aria-label="Dil: Türkçe"><span class="sb-long">Türkçe</span><span class="sb-short">TR</span></summary>
         <ul class="sb-menu"><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/en/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/it/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="/nl/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="/pt/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/vi/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="/tr/" hreflang="tr" lang="tr" aria-current="page"><span>Türkçe</span></a></li><li class="sb-sep"><a href="/el/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/th/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
       </details>
-      <a class="sb-open" href="/web/">Ralenti’yi aç</a>
+      <a class="sb-open" href="/web/">İzle</a>
       <details class="sb-more">
         <summary aria-label="Menü"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
-        <div class="sb-panel"><a href="/tr/match/">Maçlar</a><a href="/tr/#installer">Yükle</a><a href="/tr/vpn/">VPN</a><a class="sb-open-m" href="/web/">Ralenti’yi aç</a></div>
+        <div class="sb-panel"><a href="/tr/match/">Keşfet</a><a href="/tr/#installer">Televizyonumda</a><a href="/tr/vpn/">Video engelli mi?</a><a class="sb-open-m" href="/web/">İzle</a></div>
       </details>
     </div>
   </div>
@@ -743,16 +749,16 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 <template id="sb-el"><header class="sb" data-lang="el">
   <div class="sb-row">
     <a class="sb-brand" href="/el/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
-    <nav class="sb-links" aria-label="Ralenti"><a href="/el/match/">Αγώνες</a><a href="/el/#installer">Εγκατάσταση</a><a href="/el/vpn/">VPN</a></nav>
+    <nav class="sb-links" aria-label="Ralenti"><a href="/el/match/">Εξερεύνησε</a><a href="/el/#installer">Στην τηλεόραση</a><a href="/el/vpn/">Δεν παίζει το βίντεο;</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
         <summary aria-label="Γλώσσα: Ελληνικά"><span class="sb-long">Ελληνικά</span><span class="sb-short">EL</span></summary>
         <ul class="sb-menu"><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/en/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/it/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="/nl/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="/pt/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/vi/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="/tr/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="/el/" hreflang="el" lang="el" aria-current="page"><span>Ελληνικά</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/th/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
       </details>
-      <a class="sb-open" href="/web/">Άνοιγμα του Ralenti</a>
+      <a class="sb-open" href="/web/">Δες</a>
       <details class="sb-more">
         <summary aria-label="Μενού"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
-        <div class="sb-panel"><a href="/el/match/">Αγώνες</a><a href="/el/#installer">Εγκατάσταση</a><a href="/el/vpn/">VPN</a><a class="sb-open-m" href="/web/">Άνοιγμα του Ralenti</a></div>
+        <div class="sb-panel"><a href="/el/match/">Εξερεύνησε</a><a href="/el/#installer">Στην τηλεόραση</a><a href="/el/vpn/">Δεν παίζει το βίντεο;</a><a class="sb-open-m" href="/web/">Δες</a></div>
       </details>
     </div>
   </div>
@@ -813,16 +819,16 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 <template id="sb-ja"><header class="sb" data-lang="ja">
   <div class="sb-row">
     <a class="sb-brand" href="/ja/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
-    <nav class="sb-links" aria-label="Ralenti"><a href="/ja/match/">試合</a><a href="/ja/#installer">インストール</a><a href="/ja/vpn/">VPN</a></nav>
+    <nav class="sb-links" aria-label="Ralenti"><a href="/ja/match/">さがす</a><a href="/ja/#installer">テレビで使う</a><a href="/ja/vpn/">動画が見られない？</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
         <summary aria-label="言語: 日本語"><span class="sb-long">日本語</span><span class="sb-short">JA</span></summary>
         <ul class="sb-menu"><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/en/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/it/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="/nl/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="/pt/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/vi/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="/tr/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="/el/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/th/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja" aria-current="page"><span>日本語</span></a></li></ul>
       </details>
-      <a class="sb-open" href="/web/">Ralentiを開く</a>
+      <a class="sb-open" href="/web/">今すぐ見る</a>
       <details class="sb-more">
         <summary aria-label="メニュー"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
-        <div class="sb-panel"><a href="/ja/match/">試合</a><a href="/ja/#installer">インストール</a><a href="/ja/vpn/">VPN</a><a class="sb-open-m" href="/web/">Ralentiを開く</a></div>
+        <div class="sb-panel"><a href="/ja/match/">さがす</a><a href="/ja/#installer">テレビで使う</a><a href="/ja/vpn/">動画が見られない？</a><a class="sb-open-m" href="/web/">今すぐ見る</a></div>
       </details>
     </div>
   </div>
@@ -883,16 +889,16 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 <template id="sb-th"><header class="sb" data-lang="th">
   <div class="sb-row">
     <a class="sb-brand" href="/th/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
-    <nav class="sb-links" aria-label="Ralenti"><a href="/th/match/">แมตช์</a><a href="/th/#installer">ติดตั้ง</a><a href="/th/vpn/">VPN</a></nav>
+    <nav class="sb-links" aria-label="Ralenti"><a href="/th/match/">สำรวจ</a><a href="/th/#installer">บนทีวีของฉัน</a><a href="/th/vpn/">วิดีโอถูกบล็อก?</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
         <summary aria-label="ภาษา: ไทย"><span class="sb-long">ไทย</span><span class="sb-short">TH</span></summary>
         <ul class="sb-menu"><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/en/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/it/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="/nl/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="/pt/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/vi/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="/tr/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="/el/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/th/" hreflang="th" lang="th" aria-current="page"><span>ไทย</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
       </details>
-      <a class="sb-open" href="/web/">เปิด Ralenti</a>
+      <a class="sb-open" href="/web/">ดูเลย</a>
       <details class="sb-more">
         <summary aria-label="เมนู"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
-        <div class="sb-panel"><a href="/th/match/">แมตช์</a><a href="/th/#installer">ติดตั้ง</a><a href="/th/vpn/">VPN</a><a class="sb-open-m" href="/web/">เปิด Ralenti</a></div>
+        <div class="sb-panel"><a href="/th/match/">สำรวจ</a><a href="/th/#installer">บนทีวีของฉัน</a><a href="/th/vpn/">วิดีโอถูกบล็อก?</a><a class="sb-open-m" href="/web/">ดูเลย</a></div>
       </details>
     </div>
   </div>
@@ -953,16 +959,16 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 <template id="sb-vi"><header class="sb" data-lang="vi">
   <div class="sb-row">
     <a class="sb-brand" href="/vi/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
-    <nav class="sb-links" aria-label="Ralenti"><a href="/vi/match/">Trận đấu</a><a href="/vi/#installer">Cài đặt</a><a href="/vi/vpn/">VPN</a></nav>
+    <nav class="sb-links" aria-label="Ralenti"><a href="/vi/match/">Khám phá</a><a href="/vi/#installer">Trên TV của tôi</a><a href="/vi/vpn/">Video bị chặn?</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
         <summary aria-label="Ngôn ngữ: Tiếng Việt"><span class="sb-long">Tiếng Việt</span><span class="sb-short">VI</span></summary>
         <ul class="sb-menu"><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/en/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/it/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="/nl/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="/pt/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/vi/" hreflang="vi" lang="vi" aria-current="page"><span>Tiếng Việt</span></a></li><li><a href="/tr/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="/el/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/th/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
       </details>
-      <a class="sb-open" href="/web/">Mở Ralenti</a>
+      <a class="sb-open" href="/web/">Xem</a>
       <details class="sb-more">
         <summary aria-label="Menu"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
-        <div class="sb-panel"><a href="/vi/match/">Trận đấu</a><a href="/vi/#installer">Cài đặt</a><a href="/vi/vpn/">VPN</a><a class="sb-open-m" href="/web/">Mở Ralenti</a></div>
+        <div class="sb-panel"><a href="/vi/match/">Khám phá</a><a href="/vi/#installer">Trên TV của tôi</a><a href="/vi/vpn/">Video bị chặn?</a><a class="sb-open-m" href="/web/">Xem</a></div>
       </details>
     </div>
   </div>
@@ -1023,16 +1029,16 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 <template id="sb-ar"><header class="sb" data-lang="ar">
   <div class="sb-row">
     <a class="sb-brand" href="/ar/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
-    <nav class="sb-links" aria-label="Ralenti"><a href="/ar/match/">المباريات</a><a href="/ar/#installer">التثبيت</a><a href="/ar/vpn/">VPN</a></nav>
+    <nav class="sb-links" aria-label="Ralenti"><a href="/ar/match/">استكشف</a><a href="/ar/#installer">على تلفازي</a><a href="/ar/vpn/">الفيديو محجوب؟</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
         <summary aria-label="اللغة: العربية"><span class="sb-long">العربية</span><span class="sb-short">AR</span></summary>
         <ul class="sb-menu"><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/en/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/it/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="/nl/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="/pt/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/vi/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="/tr/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="/el/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar" aria-current="page"><span dir="rtl">العربية</span></a></li><li><a href="/th/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
       </details>
-      <a class="sb-open" href="/web/">افتح Ralenti</a>
+      <a class="sb-open" href="/web/">شاهد</a>
       <details class="sb-more">
         <summary aria-label="القائمة"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
-        <div class="sb-panel"><a href="/ar/match/">المباريات</a><a href="/ar/#installer">التثبيت</a><a href="/ar/vpn/">VPN</a><a class="sb-open-m" href="/web/">افتح Ralenti</a></div>
+        <div class="sb-panel"><a href="/ar/match/">استكشف</a><a href="/ar/#installer">على تلفازي</a><a href="/ar/vpn/">الفيديو محجوب؟</a><a class="sb-open-m" href="/web/">شاهد</a></div>
       </details>
     </div>
   </div>

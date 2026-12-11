@@ -296,7 +296,7 @@ html[dir=rtl] .doc .chips { padding-left: 0; padding-right: 0; }
   .sb-brand img { height: clamp(1.8rem, 1.4rem + 1.2vw, 2.4rem); width: auto; }
   .sb-brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); text-transform: uppercase; line-height: 1; }
   .sb-links { display: flex; gap: .2rem; flex: 1; }
-  .sb-links a, .sb-panel a { color: #fff; text-decoration: none; font-weight: 500; font-size: 1.05rem; padding: 0 .85rem; min-height: 2.75rem; display: inline-flex; align-items: center; border-radius: 999px; }
+  .sb-links a, .sb-panel a { color: #fff; text-decoration: none; font-weight: 500; font-size: 1.05rem; padding: 0 .85rem; min-height: 2.75rem; display: inline-flex; align-items: center; border-radius: 999px; white-space: nowrap; }
   .sb-end { display: flex; align-items: center; gap: .75rem; margin-left: auto; }
   .sb details { position: relative; }
   .sb summary { list-style: none; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; box-sizing: border-box;
@@ -326,6 +326,12 @@ html[dir=rtl] .doc .chips { padding-left: 0; padding-right: 0; }
     .sb summary:hover { border-color: #fff; }
     .sb-open:hover, .sb-open-m:hover { background: #fff; }
   }
+  /* Just above the ☰ menu, the longer labels (« Δεν παίζει το βίντεο; », « Português (Portugal) ») need the room:
+     the language shows its code already. */
+  @media (max-width: 68rem) {
+    .sb-long { display: none; }
+    .sb-short { display: inline; }
+  }
   /* Narrower: the links go into the ☰ menu, the language shows its code. */
   @media (max-width: 60rem) {
     .sb-links, .sb-open { display: none; }
@@ -345,16 +351,16 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 <header class="sb" data-lang="nl">
   <div class="sb-row">
     <a class="sb-brand" href="../../nl/"><img src="../../assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
-    <nav class="sb-links" aria-label="Ralenti"><a href="../../nl/match/">Wedstrijden</a><a href="../../nl/#installer">Installeren</a><a href="../../nl/vpn/">VPN</a></nav>
+    <nav class="sb-links" aria-label="Ralenti"><a href="../../nl/match/">Ontdekken</a><a href="../../nl/#installer">Op mijn tv</a><a href="../../nl/vpn/">Video geblokkeerd?</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
         <summary aria-label="Taal: Nederlands"><span class="sb-long">Nederlands</span><span class="sb-short">NL</span></summary>
         <ul class="sb-menu"><li><a href="../../de/a-propos/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="../../en/a-propos/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="../../es/a-propos/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="../../a-propos/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="../../it/a-propos/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="../../nl/a-propos/" hreflang="nl" lang="nl" aria-current="page"><span>Nederlands</span></a></li><li><a href="../../pt/a-propos/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="../../pt-br/a-propos/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="../../vi/a-propos/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="../../tr/a-propos/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="../../el/a-propos/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="../../ar/a-propos/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="../../th/a-propos/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="../../ja/a-propos/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
       </details>
-      <a class="sb-open" href="../../web/">Ralenti openen</a>
+      <a class="sb-open" href="../../web/">Kijken</a>
       <details class="sb-more">
         <summary aria-label="Menu"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
-        <div class="sb-panel"><a href="../../nl/match/">Wedstrijden</a><a href="../../nl/#installer">Installeren</a><a href="../../nl/vpn/">VPN</a><a class="sb-open-m" href="../../web/">Ralenti openen</a></div>
+        <div class="sb-panel"><a href="../../nl/match/">Ontdekken</a><a href="../../nl/#installer">Op mijn tv</a><a href="../../nl/vpn/">Video geblokkeerd?</a><a class="sb-open-m" href="../../web/">Kijken</a></div>
       </details>
     </div>
   </div>

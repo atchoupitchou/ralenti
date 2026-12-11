@@ -1,6 +1,8 @@
-"""The bar at the top of every page of ralenti.app (the user's choice A, 10 Dec 2026): the logo (home), « Matchs »
-(/match/), « Installer » (the home's install section), « VPN » (the language's vpn/; the user: « vpn plutôt que nouveautés »), then the language by its name
-and « Ouvrir Ralenti » (/web/). On a phone: the logo, the language's code and a ☰ menu with the rest.
+"""The bar at the top of every page of ralenti.app (the user's choice A, 10 Dec 2026): the logo (home), « Explorer »
+(/match/), « Sur ma télé » (the home's install section), « Vidéo bloquée ? » (the language's vpn/), then the language
+by its name and the button « Regarder » (/web/). On a phone: the logo, the language's code and a ☰ menu with the rest.
+The labels are the user's (11 Dec 2026): « plus explicite », and « explorer / regarder, car l'implicite est explorer
+(le catalogue) / regarder (tout de suite) »; « VPN » stays in that page's title and address.
 
 One source for the install site (build.py, vpn.py, the legal pages) and the match pages (matches.py):
 
@@ -21,22 +23,23 @@ NAMES = [("de", "Deutsch"), ("en", "English"), ("es", "Español"), ("fr", "Fran�
          ("tr", "Türkçe"), ("el", "Ελληνικά"), ("ar", "العربية"), ("th", "ไทย"), ("ja", "日本語")]
 FIRST_NON_LATIN = "el"
 
-# matches, install, open, language (label), menu (label), « This site is also in … », « Switch ». The third link is « VPN » everywhere.
+# explore (/match/), on my TV (install), watch (/web/), language (label), menu (label), « This site is also in … »,
+# « Switch », video blocked? (vpn/).
 T = {
-    "fr": ("Matchs", "Installer", "Ouvrir Ralenti", "Langue", "Menu", "Ce site existe aussi en français", "Y aller"),
-    "en": ("Matches", "Install", "Open Ralenti", "Language", "Menu", "This site is also in English", "Switch"),
-    "de": ("Spiele", "Installieren", "Ralenti öffnen", "Sprache", "Menü", "Diese Seite gibt es auch auf Deutsch", "Wechseln"),
-    "es": ("Partidos", "Instalar", "Abrir Ralenti", "Idioma", "Menú", "Este sitio también está en español", "Cambiar"),
-    "it": ("Partite", "Installa", "Apri Ralenti", "Lingua", "Menu", "Questo sito è anche in italiano", "Passa"),
-    "pt": ("Jogos", "Instalar", "Abrir o Ralenti", "Língua", "Menu", "Este site também está em português de Portugal", "Mudar"),
-    "pt-BR": ("Jogos", "Instalar", "Abrir o Ralenti", "Idioma", "Menu", "Este site também está em português do Brasil", "Mudar"),
-    "nl": ("Wedstrijden", "Installeren", "Ralenti openen", "Taal", "Menu", "Deze site is er ook in het Nederlands", "Wisselen"),
-    "tr": ("Maçlar", "Yükle", "Ralenti’yi aç", "Dil", "Menü", "Bu site Türkçe olarak da var", "Geç"),
-    "el": ("Αγώνες", "Εγκατάσταση", "Άνοιγμα του Ralenti", "Γλώσσα", "Μενού", "Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"),
-    "ar": ("المباريات", "التثبيت", "افتح Ralenti", "اللغة", "القائمة", "هذا الموقع متاح أيضًا بالعربية", "انتقل"),
-    "th": ("แมตช์", "ติดตั้ง", "เปิด Ralenti", "ภาษา", "เมนู", "เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"),
-    "ja": ("試合", "インストール", "Ralentiを開く", "言語", "メニュー", "このサイトは日本語でもご覧いただけます", "切り替える"),
-    "vi": ("Trận đấu", "Cài đặt", "Mở Ralenti", "Ngôn ngữ", "Menu", "Trang này cũng có bằng tiếng Việt", "Chuyển"),
+    "fr": ("Explorer", "Sur ma télé", "Regarder", "Langue", "Menu", "Ce site existe aussi en français", "Y aller", "Vidéo bloquée ?"),
+    "en": ("Explore", "On my TV", "Watch", "Language", "Menu", "This site is also in English", "Switch", "Video blocked?"),
+    "de": ("Entdecken", "Auf meinem TV", "Ansehen", "Sprache", "Menü", "Diese Seite gibt es auch auf Deutsch", "Wechseln", "Video gesperrt?"),
+    "es": ("Explorar", "En mi tele", "Ver", "Idioma", "Menú", "Este sitio también está en español", "Cambiar", "¿Vídeo bloqueado?"),
+    "it": ("Esplora", "Sulla mia TV", "Guarda", "Lingua", "Menu", "Questo sito è anche in italiano", "Passa", "Video bloccato?"),
+    "pt": ("Explorar", "Na minha TV", "Ver", "Língua", "Menu", "Este site também está em português de Portugal", "Mudar", "Vídeo bloqueado?"),
+    "pt-BR": ("Explorar", "Na minha TV", "Assistir", "Idioma", "Menu", "Este site também está em português do Brasil", "Mudar", "Vídeo bloqueado?"),
+    "nl": ("Ontdekken", "Op mijn tv", "Kijken", "Taal", "Menu", "Deze site is er ook in het Nederlands", "Wisselen", "Video geblokkeerd?"),
+    "tr": ("Keşfet", "Televizyonumda", "İzle", "Dil", "Menü", "Bu site Türkçe olarak da var", "Geç", "Video engelli mi?"),
+    "el": ("Εξερεύνησε", "Στην τηλεόραση", "Δες", "Γλώσσα", "Μενού", "Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή", "Δεν παίζει το βίντεο;"),
+    "ar": ("استكشف", "على تلفازي", "شاهد", "اللغة", "القائمة", "هذا الموقع متاح أيضًا بالعربية", "انتقل", "الفيديو محجوب؟"),
+    "th": ("สำรวจ", "บนทีวีของฉัน", "ดูเลย", "ภาษา", "เมนู", "เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน", "วิดีโอถูกบล็อก?"),
+    "ja": ("さがす", "テレビで使う", "今すぐ見る", "言語", "メニュー", "このサイトは日本語でもご覧いただけます", "切り替える", "動画が見られない？"),
+    "vi": ("Khám phá", "Trên TV của tôi", "Xem", "Ngôn ngữ", "Menu", "Trang này cũng có bằng tiếng Việt", "Chuyển", "Video bị chặn?"),
 }
 RTL = {"ar"}
 
@@ -62,7 +65,7 @@ def home(lang: str) -> str:
     return "" if lang == "fr" else lang.lower() + "/"
 
 
-# The languages that have their own match pages (matches.py): there, « Matchs » leads to <lang>/match/, elsewhere to
+# The languages that have their own match pages (matches.py): there, « Explorer » leads to <lang>/match/, elsewhere to
 # the French ones at /match/. Add a language once its pages are online.
 MATCH_LANGS = {"fr", "en", "es", "pt", "pt-BR", "de", "it", "nl", "tr", "ja", "th", "vi", "el", "ar"}
 
@@ -73,10 +76,10 @@ def site_bar(lang: str, up: str, pages: dict = None, split: bool = False) -> tup
     (the match pages: 4.6 KB less on each). It reads the page's language from data-lang and the pages in the other
     languages from the language menu's links."""
     pages = pages if pages is not None else {l: up + home(l) for l, _ in NAMES}
-    m, i, o, lab, menu, _, _ = T[lang]
+    m, i, o, lab, menu, _, _, v = T[lang]
     links = (f'<a href="{up}{home(lang) if lang in MATCH_LANGS else ""}match/">{escape(m)}</a>'
              f'<a href="{up}{home(lang)}#installer">{escape(i)}</a>'
-             f'<a href="{up}{home(lang)}vpn/">VPN</a>')
+             f'<a href="{up}{home(lang)}vpn/">{escape(v)}</a>')
     items = []
     for l, name in NAMES:
         if l not in pages:
@@ -188,7 +191,7 @@ CSS = """
   .sb-brand img { height: clamp(1.8rem, 1.4rem + 1.2vw, 2.4rem); width: auto; }
   .sb-brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); text-transform: uppercase; line-height: 1; }
   .sb-links { display: flex; gap: .2rem; flex: 1; }
-  .sb-links a, .sb-panel a { color: #fff; text-decoration: none; font-weight: 500; font-size: 1.05rem; padding: 0 .85rem; min-height: 2.75rem; display: inline-flex; align-items: center; border-radius: 999px; }
+  .sb-links a, .sb-panel a { color: #fff; text-decoration: none; font-weight: 500; font-size: 1.05rem; padding: 0 .85rem; min-height: 2.75rem; display: inline-flex; align-items: center; border-radius: 999px; white-space: nowrap; }
   .sb-end { display: flex; align-items: center; gap: .75rem; margin-left: auto; }
   .sb details { position: relative; }
   .sb summary { list-style: none; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; box-sizing: border-box;
@@ -217,6 +220,12 @@ CSS = """
     .sb-links a:hover, .sb-panel a:not(.sb-open-m):hover, .sb-menu a:not([aria-current]):hover { background: var(--panel, #13241B); }
     .sb summary:hover { border-color: #fff; }
     .sb-open:hover, .sb-open-m:hover { background: #fff; }
+  }
+  /* Just above the ☰ menu, the longer labels (« Δεν παίζει το βίντεο; », « Português (Portugal) ») need the room:
+     the language shows its code already. */
+  @media (max-width: 68rem) {
+    .sb-long { display: none; }
+    .sb-short { display: inline; }
   }
   /* Narrower: the links go into the ☰ menu, the language shows its code. */
   @media (max-width: 60rem) {
