@@ -27,5 +27,5 @@ Période : du lundi 00:00 au dimanche 24:00 UTC. Envoyé à t1z pour la feuille 
   accessible aux agents.
 
 ## 3. Les suggestions de traduction (si le formulaire est lancé)
-Lire la base D1, trier, puis transmettre à android ou à web.
+Lire l'export (`GET https://api.ralenti.app/suggest/export`, `Authorization: Bearer` + `~/.config/ralenti/suggest.key`, jamais affichée), trier, transmettre à android (`strings.xml`, `match_texts.py`) ou à web (`strings.web.json`, `build.py`), puis effacer les suggestions traitées (`DELETE` sur la même adresse, `?at=<ms>,…`).
 - Pages retirées par la règle des journées (compteur IndexNow d'android) : à reporter chaque lundi.

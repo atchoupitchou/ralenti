@@ -5,7 +5,8 @@
   les options d'ux : « formulaire sur la page ».
 - **Raison :** il n'y a pas de relecteur natif pour l'espagnol, le turc, le japonais, le thaï, le
   grec et l'arabe. Les pages de match existent désormais dans 13 langues.
-- **Statut :** accepté le 11 décembre 2026 (« oui, lance le formulaire, juste le tri du lundi ») ; confié à android et web.
+- **Statut :** accepté le 11 décembre 2026 (« oui, lance le formulaire, juste le tri du lundi ») ; confié à android et web. **En ligne le 11 décembre 2026 (main 63d085e),** essai de l'utilisateur réussi.
+- **Ce qui a été construit (écarts au cadrage) :** stockage dans un Durable Object (SQLite) et non D1 ; envoi à `https://api.ralenti.app/suggest` ; export par `GET https://api.ralenti.app/suggest/export` avec `Authorization: Bearer <clé de ~/.config/ralenti/suggest.key>` ; suppression après tri par `DELETE` sur la même adresse avec `?at=<ms>,…`. Export vérifié le 11/12 (200, vide).
 
 ## Ce que voit le visiteur (proposition d'ux, reprise)
 - **Où :** sur chaque page qui n'est pas en français (accueils, guide VPN, page technique, pages de
