@@ -534,7 +534,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
     </div>
   </section>
 </main>
-<div class="sg-box"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">Um erro de tradução? Sugira algo melhor</button></p><dialog class="sg" aria-labelledby="sg-t" lang="pt-BR">
+<div class="sg-box" data-v="2026-12-11" data-thanks="Obrigado! A gente olha cada sugestão." data-error="O envio não funcionou. Tente de novo daqui a pouco."><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">Um erro de tradução? Sugira algo melhor</button></p><dialog class="sg" aria-labelledby="sg-t" lang="pt-BR">
   <form method="dialog" novalidate>
     <div class="sg-head"><h2 id="sg-t">Sugerir uma tradução melhor</h2><button type="button" class="sg-x" aria-label="Fechar">×</button></div>
     <label>O texto atual (opcional)<textarea name="current" dir="auto" maxlength="500" rows="2"></textarea></label>
@@ -548,7 +548,9 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
 <script>
 (function () {
   // The suggestion form (suggest.py): opens on the page, sends to https://api.ralenti.app/suggest with a Turnstile token.
-  var box = document.currentScript.previousElementSibling, d = box.querySelector("dialog.sg"), f = d.querySelector("form");
+  var box = document.querySelector(".sg-box");
+  if (!box) return;
+  var d = box.querySelector("dialog.sg"), f = d.querySelector("form");
   var open = box.querySelector(".sg-open"), msg = f.querySelector(".sg-msg"), send = f.querySelector(".sg-send");
   var key = "", widget = null, token = "", waiting = null;
   function turnstile() {  // loaded once, when the form first opens
@@ -583,13 +585,13 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
     var go = function () {
       fetch("https://api.ralenti.app/suggest", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
         page: location.origin + location.pathname, lang: document.documentElement.lang, current: f.current.value.trim(),
-        proposal: f.yours.value.trim(), website: f.website.value, token: token, v: "2026-12-11" }) })
+        proposal: f.yours.value.trim(), website: f.website.value, token: token, v: box.dataset.v || "" }) })
         .then(function (r) { if (!r.ok) throw r.status;
-          msg.textContent = "Obrigado! A gente olha cada sugestão."; msg.setAttribute("data-ok", ""); msg.removeAttribute("data-err");
+          msg.textContent = box.dataset.thanks; msg.setAttribute("data-ok", ""); msg.removeAttribute("data-err");
           f.current.value = ""; f.yours.value = ""; token = "";
           if (window.turnstile && widget) window.turnstile.reset(widget); })
         .catch(function () {
-          msg.textContent = "O envio não funcionou. Tente de novo daqui a pouco."; msg.setAttribute("data-err", ""); msg.removeAttribute("data-ok");
+          msg.textContent = box.dataset.error; msg.setAttribute("data-err", ""); msg.removeAttribute("data-ok");
           token = ""; if (window.turnstile && widget) window.turnstile.reset(widget); })
         .then(function () { send.disabled = false; });
     };

@@ -177,10 +177,13 @@ CSS = """
   .sg-ts:empty { display: none; }
 """
 
-SCRIPT = """<script>
-(function () {
+# The same for every page and language (the texts and the build's date ride on .sg-box): inline after the box, or in a
+# shared file loaded with defer (split=True, the match pages).
+JS = """(function () {
   // The suggestion form (suggest.py): opens on the page, sends to $endpoint with a Turnstile token.
-  var box = document.currentScript.previousElementSibling, d = box.querySelector("dialog.sg"), f = d.querySelector("form");
+  var box = document.querySelector(".sg-box");
+  if (!box) return;
+  var d = box.querySelector("dialog.sg"), f = d.querySelector("form");
   var open = box.querySelector(".sg-open"), msg = f.querySelector(".sg-msg"), send = f.querySelector(".sg-send");
   var key = $key, widget = null, token = "", waiting = null;
   function turnstile() {  // loaded once, when the form first opens
@@ -215,25 +218,27 @@ SCRIPT = """<script>
     var go = function () {
       fetch("$endpoint", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
         page: location.origin + location.pathname, lang: document.documentElement.lang, current: f.current.value.trim(),
-        proposal: f.yours.value.trim(), website: f.website.value, token: token, v: $version }) })
+        proposal: f.yours.value.trim(), website: f.website.value, token: token, v: box.dataset.v || "" }) })
         .then(function (r) { if (!r.ok) throw r.status;
-          msg.textContent = $thanks; msg.setAttribute("data-ok", ""); msg.removeAttribute("data-err");
+          msg.textContent = box.dataset.thanks; msg.setAttribute("data-ok", ""); msg.removeAttribute("data-err");
           f.current.value = ""; f.yours.value = ""; token = "";
           if (window.turnstile && widget) window.turnstile.reset(widget); })
         .catch(function () {
-          msg.textContent = $error; msg.setAttribute("data-err", ""); msg.removeAttribute("data-ok");
+          msg.textContent = box.dataset.error; msg.setAttribute("data-err", ""); msg.removeAttribute("data-ok");
           token = ""; if (window.turnstile && widget) window.turnstile.reset(widget); })
         .then(function () { send.disabled = false; });
     };
     if (token || !key || !window.turnstile) go(); else { waiting = go; setTimeout(function () { if (waiting) { waiting = null; go(); } }, 8000); }
   });
 })();
-</script>"""
+"""
 
 
-def suggest(lang: str, link: bool = True, version: str = "") -> tuple:
+def suggest(lang: str, link: bool = True, version: str = "", split: bool = False) -> tuple:
+    """(html, css) of the line and form in lang, the script inline after them. link=False: the form only, opened by
+    window.sgOpen(). split=True: (html, css, js), the js the same for every page and language, for a shared file
+    loaded with defer (it finds the form by .sg-box)."""
     version = version or date.today().isoformat()  # the site's build, so the Monday sort sees which text was read
-    """(html, css) of the line and form in lang. link=False: the form only, opened by window.sgOpen()."""
     t = dict(zip(KEYS, T[lang]))
     e = {k: escape(v) for k, v in t.items()}
     line = f'<p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">{e["link"]}</button></p>' if link else ""
@@ -248,7 +253,8 @@ def suggest(lang: str, link: bool = True, version: str = "") -> tuple:
     <p class="sg-msg" role="status" aria-live="polite"></p>
   </form>
 </dialog>"""
-    script = (SCRIPT.replace("$endpoint", ENDPOINT).replace("$key", json.dumps(SITE_KEY)).replace("$max", str(MAX))
-              .replace("$version", json.dumps(version)).replace("$thanks", json.dumps(t["thanks"], ensure_ascii=False))
-              .replace("$error", json.dumps(t["error"], ensure_ascii=False)))
-    return f'<div class="sg-box">{line}{form}</div>\n{script}', CSS + _mirror(CSS)
+    js = JS.replace("$endpoint", ENDPOINT).replace("$key", json.dumps(SITE_KEY)).replace("$max", str(MAX))
+    html = (f'<div class="sg-box" data-v="{escape(version)}" data-thanks="{e["thanks"]}" data-error="{e["error"]}">'
+            f'{line}{form}</div>')
+    css = CSS + _mirror(CSS)
+    return (html, css, js) if split else (f"{html}\n<script>\n{js}</script>", css)
