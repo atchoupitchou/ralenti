@@ -93,6 +93,9 @@ def ensure_schema(db: sqlite3.Connection) -> None:
         db.execute("DELETE FROM meta WHERE k LIKE 'fd_fetched:%'")  # fetch again to fill it
         db.commit()
     cols = {r[1] for r in db.execute("PRAGMA table_info(fd_matches)")}
+    if "utc_offset" not in cols:  # added Dec 2026: the stadium's offset from UTC at kick-off, in minutes (UEFA)
+        db.execute("ALTER TABLE fd_matches ADD COLUMN utc_offset INTEGER")
+        db.commit()
     if "referee" not in cols:  # added Dec 2026, for the match facts
         for c in ("ht_home INTEGER", "ht_away INTEGER", "referee TEXT"):
             db.execute(f"ALTER TABLE fd_matches ADD COLUMN {c}")
@@ -306,14 +309,16 @@ def fetch_uefa(db: sqlite3.Connection, now: int | None = None) -> int:
                 if pen:  # football-data's fullTime: after extra time, without the shoot-out
                     full = {k: (full.get(k) or 0) - (pen.get(k) or 0) for k in ("home", "away")}
                 ko = int(datetime.fromisoformat(m["kickOffTime"]["dateTime"].replace("Z", "+00:00")).timestamp())
+                off = m["kickOffTime"].get("utcOffsetInHours")
                 db.execute(
                     "INSERT OR REPLACE INTO fd_matches (id, league, kickoff, matchday, status, home_id, home_name, "
-                    "home_key, away_id, away_name, away_key, score_home, score_away, updated, stage) "
-                    "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    "home_key, away_id, away_name, away_key, score_home, score_away, updated, stage, utc_offset) "
+                    "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     (-int(m["id"]), league, ko, int(seq) if seq and stage == "LEAGUE_STAGE" else None, status,
                      None, names[0][1] or names[0][0], hk, None, names[1][1] or names[1][0], ak,
                      full.get("home") if status == "FINISHED" else None,
-                     full.get("away") if status == "FINISHED" else None, now, stage))
+                     full.get("away") if status == "FINISHED" else None, now, stage,
+                     round(off * 60) if isinstance(off, (int, float)) else None))
                 stored += 1
             if len(page) < 200:
                 break
@@ -364,6 +369,9 @@ def _uefa_details(db, league: str, m: dict, games: dict, now: int) -> int:
     fd_id = next((i for (k, h, a), i in games.items() if abs(k - ko) <= 600 and h == hk and a == ak), None)
     if not fd_id or not hk or not ak:
         return 0
+    off = (m.get("kickOffTime") or {}).get("utcOffsetInHours")
+    if isinstance(off, (int, float)):
+        db.execute("UPDATE fd_matches SET utc_offset=? WHERE id=?", (round(off * 60), fd_id))
     st = m.get("stadium") or {}
     names = (st.get("translations") or {}).get("officialName") or {}
     city = ((st.get("city") or {}).get("translations") or {}).get("name") or {}
@@ -477,8 +485,9 @@ def build_pages(db: sqlite3.Connection, now: int | None = None) -> dict[str, lis
             "league": league, "fd_id": g["id"], "status": g["status"],
             "date": f"{day:%Y-%m-%dT%H:%M:%SZ}", "matchday": g["matchday"],
             "round": fd_round(g["stage"], g["matchday"]),
-            "home": home, "away": away,
-            "score": {"home": g["score_home"], "away": g["score_away"], "source": "football-data.org"},
+            "home": home, "away": away, "utc_offset": g["utc_offset"],
+            "score": {"home": g["score_home"], "away": g["score_away"],
+                      "source": "uefa.com" if league in UEFA_GAMES else "football-data.org"},
             "videos": sorted(videos, key=lambda v: v["published"]),
             "checked": now,
         })
@@ -577,7 +586,7 @@ def _game(league: str, g: sqlite3.Row) -> dict:
     return {
         "slug": f"{day:%Y-%m-%d}-{home['slug']}-{away['slug']}",
         "date": f"{day:%Y-%m-%dT%H:%M:%SZ}", "status": g["status"], "matchday": g["matchday"],
-        "round": fd_round(g["stage"], g["matchday"]), "home": home, "away": away,
+        "round": fd_round(g["stage"], g["matchday"]), "home": home, "away": away, "utc_offset": g["utc_offset"],
         "score": {"home": g["score_home"], "away": g["score_away"]} if g["status"] == "FINISHED" else None,
     }
 
