@@ -318,4 +318,6 @@
         <item quantity="other">+ %d ligas más</item>
     </plurals>
     <string name="welcome_ok">OK</string>
+    <!-- After 0.20: the Settings grid's first group (the user: « Big5 et Champions plutôt »); the preset keeps « L'essentiel » -->
+    <string name="group_big5">Las 5 grandes ligas y la Champions League</string>
 </resources>

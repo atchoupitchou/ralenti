@@ -355,4 +355,6 @@
         <item quantity="other">+ %d دوري آخر</item>
     </plurals>
     <string name="welcome_ok">حسنًا</string>
+    <!-- After 0.20: the Settings grid's first group (the user: « Big5 et Champions plutôt »); the preset keeps « L'essentiel » -->
+    <string name="group_big5">الدوريات الخمس الكبرى وChampions League</string>
 </resources>

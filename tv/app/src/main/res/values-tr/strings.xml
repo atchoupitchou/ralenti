@@ -315,4 +315,6 @@
         <item quantity="other">+ %d lig daha</item>
     </plurals>
     <string name="welcome_ok">Tamam</string>
+    <!-- After 0.20: the Settings grid's first group (the user: « Big5 et Champions plutôt »); the preset keeps « L'essentiel » -->
+    <string name="group_big5">5 büyük lig ve Champions League</string>
 </resources>
