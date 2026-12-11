@@ -84,3 +84,21 @@
   recontrôle des journées gardées répondent exactement à ce cas.
 - **Pages perdues faute de vidéo :** android ne peut pas les compter aujourd'hui. Il gardera
   désormais la liste des adresses publiées, pour les compter et les signaler à IndexNow.
+
+## Codé par android (branche page-lifetime, 9a50b70, rien en ligne)
+**Deux précisions,** que j'approuve :
+- **(a) Une journée récente ne coupe pas la chaîne.** Si l'un de ses matchs a moins de 4 jours, ses
+  vidéos peuvent encore arriver. Sans cette exception, une ligue disparaîtrait quelques heures
+  chaque dimanche soir.
+- **(b) Les journées sont rangées par leur date médiane.** Un match reporté ne déplace donc pas sa
+  journée.
+
+**Sur les données de la nuit :**
+- 809 pages au lieu de 812 ;
+- la Bundesliga commence à la 4e journée, la 3e n'ayant plus de vidéo jouable ;
+- le Brasileirão commence à la 28e ;
+- LaLiga garde sa 23e journée, à cause d'un match avancé en décembre ;
+- le recontrôle chaque semaine porte sur 4 377 vidéos.
+
+**Le n° 4** reste comme aujourd'hui (pas de page pour un match sans vidéo), en attendant
+l'utilisateur.
