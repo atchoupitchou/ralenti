@@ -120,3 +120,5 @@ traitée comme une « soft 404 ». En plus, une redirection en HTML sur GitHub P
   n'a plus de résumé en ligne. » et un lien vers la page de la ligue
   (`/<langue>/match/<ligue>/`).
 - Le statut reste 404. La même aide sert aux journées tombées.
+
+**Fait par web** (a1f18a8, pas publié) : sur les adresses de match, la 404 affiche « Ce match n'a plus de résumé en ligne. » et « Voir les matchs de cette compétition → », sans le nom de la ligue, dans les 14 langues (l'arabe de droite à gauche, avec ←). Testée en fr, ar, ja et pt-BR. Elle part avec la branche page-lifetime d'android.
