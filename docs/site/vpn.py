@@ -149,7 +149,7 @@ T = {
         opinion_t="Notre avis, en une ligne chacun",
         # One line per offer, from the feed's perk; an offer whose perk has no line is not given one.
         opinion={"privacy": "la seule offre avec une <b>version gratuite</b> sans publicité. Siège en Suisse, pas "
-                            "de journaux d’activité, applis au code ouvert. Bon premier essai, et une appli Android TV.",
+                            "de journaux d’activité, applis open source. Bon premier essai, et une appli Android TV.",
                  "devices": "sans limite d’appareils, applis sur toutes les TV.",
                  "unblock": "rapide et très répandu, le plus de pays.",
                  "simple": "le plus simple à prendre en main.",
