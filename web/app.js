@@ -131,7 +131,7 @@
   var prefs = (function () {
     // countryChoice: "auto" (geo.ralenti.app, else the browser's locale), "" (unknown) or a code.
     var d = { onboarded: false, banner: false, preset: "essential", leagues: BUILT_IN.essential.slice(), customLeagues: [], format: "extended", language: null, uiLang: null, spoilers: "all",
-      countryChoice: "auto", geo: null, geoVpn: null, failed: [], clubs: {}, onlyHere: false };
+      countryChoice: "auto", geo: null, geoVpn: null, failed: [], clubs: {}, onlyHere: false, homeCountry: null, homePending: false };
     try {
       var saved = JSON.parse(localStorage.getItem(STORE) || "{}");
       d.onlyHere = !Object.keys(saved).length;
@@ -147,6 +147,13 @@
       // The first visit opens on the home, filled (the user, 11 Dec 2026: no welcome screens); the banner says
       // once what was chosen. A visitor who stopped half-way through the old screens is a first visit too.
       if (!d.onboarded) { d.onboarded = true; d.banner = true; }
+      // The country whose league joins L'essentiel, fixed once so a VPN never changes the list (UX, 0.20, as on
+      // Android): on a first visit the first country 📍 sees (the device's region until then); for a visitor from
+      // before 0.20, the device's region, as it was, so nobody's list moves.
+      if (saved.homeCountry === undefined) {
+        if (d.banner) d.homePending = true;
+        else d.homeCountry = localeCountry() || d.geo || null;
+      }
     } catch (e) { /* private mode: defaults */ }
     return d;
   })();
@@ -170,7 +177,9 @@
       var cc = g && typeof g.country === "string" && /^[A-Z]{2}$/.test(g.country) ? g.country : null;
       var vpn = g && typeof g.vpn === "boolean" ? g.vpn : null;
       if (!cc || (cc === prefs.geo && vpn === prefs.geoVpn)) return;
-      prefs.geo = cc; prefs.geoVpn = vpn; save();
+      prefs.geo = cc; prefs.geoVpn = vpn;
+      if (prefs.homePending) { prefs.homeCountry = cc; prefs.homePending = false; }
+      save();
       render();
     }).catch(function () { /* offline or blocked: keep the last one */ });
   }
@@ -254,10 +263,10 @@
     if (PRESETS.indexOf(prefs.preset) < 0) prefs.preset = "essential";
     prefs.leagues = presetPlan(prefs.preset, presetCountry()).leagues;
   }
-  /** The country whose league joins L'essentiel and Scout: the one picked in Settings, else the
-   *  browser's (as Android's locale: a VPN doesn't change it), else the connection's. */
+  /** The country whose league joins L'essentiel and Scout: the one picked in Settings, else the one fixed once
+   *  (homeCountry), else, until 📍 is known, the browser's region. */
   function presetCountry() {
-    return prefs.countryChoice !== "auto" ? prefs.country || "" : localeCountry() || prefs.geo || "";
+    return prefs.countryChoice !== "auto" ? prefs.country || "" : prefs.homeCountry || localeCountry() || prefs.geo || "";
   }
   /** Ticking, unticking or moving a league: the list becomes the user's own. */
   function ownList() { prefs.preset = CUSTOM; }
@@ -609,6 +618,8 @@
 
   // focusOnShow: the button the next page opens on ("More competitions" → the chosen preset).
   var lastFocusKey = null, focusMemory = {}, focusOnShow = null;
+  /** The first league not followed yet in Settings' list (the ways to more leagues open there). */
+  function firstUnfollowed() { return app.querySelector(".ltile:not(.on)"); }
   function showView(r) {
     if (r.name === "game") tvListFromApp = !!r.cameFromApp;
     if ((r.name === "game" || r.name === "play") && prefs.banner) { prefs.banner = false; save(); }
@@ -624,8 +635,15 @@
       var hostShield = r.name === "play" && tvHost && tvHost.querySelector(".poster .btn, .shield");
       if (hostShield) { hostShield.focus({ preventScroll: true }); focusOnShow = null; return; }
       var want = focusOnShow || (r.name === "settings" ? "tab-" + tvTab : focusMemory[r.key]);
-      var was = want && app.querySelector('[data-key="' + want + '"]');
-      if (was && focusables().indexOf(was) >= 0) was.focus({ preventScroll: true }); else focusFirst();
+      var was = want === "first-unfollowed" ? firstUnfollowed() : want && app.querySelector('[data-key="' + want + '"]');
+      if (was && focusables().indexOf(was) >= 0) {
+        was.focus({ preventScroll: true });
+        if (want === "first-unfollowed") was.scrollIntoView({ block: "center" });
+      } else focusFirst();
+    } else if (focusOnShow === "first-unfollowed") {
+      // In the browser the list is below the presets: scrolled to it.
+      var fu = firstUnfollowed();
+      if (fu) { fu.focus({ preventScroll: true }); fu.scrollIntoView({ block: "center" }); }
     } else if (focusOnShow) {
       var to = app.querySelector('[data-key="' + focusOnShow + '"]');
       if (to) to.focus({ preventScroll: true });
@@ -687,7 +705,7 @@
   /** Settings' leagues, opened straight on the chosen preset (the banner, the chip, the card). The banner goes. */
   function openLeagues() {
     prefs.banner = false; save();
-    focusOnShow = "preset-" + prefs.preset; tvTab = "leagues"; go("#/settings");
+    focusOnShow = "first-unfollowed"; tvTab = "leagues"; go("#/settings");
   }
   /** On a TV the banner lasts one session at most (UX): shown once, then gone at the next start. */
   if (TV && prefs.banner) { var bannerSession = true; prefs.banner = false; save(); }
@@ -2388,7 +2406,7 @@
   /** Every choice back to a first visit's, the first visit's banner included. What the device found
    *  (its country, the videos that don't play here) stays. */
   function resetPrefs() {
-    var keep = { geo: prefs.geo, geoVpn: prefs.geoVpn, failed: prefs.failed }, hadUi = prefs.uiLang;
+    var keep = { geo: prefs.geo, geoVpn: prefs.geoVpn, failed: prefs.failed, homeCountry: prefs.homeCountry, homePending: prefs.homePending }, hadUi = prefs.uiLang;
     try { localStorage.removeItem(STORE); sessionStorage.removeItem(STORE + ".filter"); } catch (e) { /* ignore */ }
     for (var k in prefs) delete prefs[k];
     prefs.onboarded = true; prefs.banner = true; prefs.preset = "essential"; prefs.leagues = []; prefs.customLeagues = []; prefs.format = "extended";
