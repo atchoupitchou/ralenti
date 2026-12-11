@@ -368,6 +368,15 @@ TZ_TEXTS = {  # the time shown: the reader's, the stadium's; then the buttons' l
 }
 
 
+def mark(out: datetime, fmt: str, text: str) -> str:
+    """A moment inside a text (« dim. 13 vers minuit »): page() makes it a <time> TIME_JS converts (UX: a moment is
+    converted, a duration is not); it survives e() and is dropped outside the body."""
+    return f"\x02{out.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}|{fmt}\x03{text}\x04"
+
+
+MARK = re.compile("\x02([^|\x03]+)\\|([\\w-]+)\x03(.*?)\x04", re.S)
+
+
 def zone_attrs(league: str, g: dict) -> str:
     off = g.get("utc_offset")
     if league in CUPS:
@@ -398,6 +407,9 @@ def time_script() -> str:
            "mo": MONTHS if fr else TEXTS[L]["months"], "ms": SHORT_MONTHS if fr else TEXTS[L]["months_short"],
            "ld": "{wd} {d}{er} {month} {y}" if fr else TEXTS[L]["long_date"], "ko": ko,
            "dm": "{d} {mon}" if fr else TEXTS[L]["day_mon"], "era": 0 if fr else TEXTS[L].get("era", 0),
+           "wdd": "{wd} {d}" if fr else TEXTS[L]["wd_day"],
+           "ck": "vers {hh} h" if fr else re.sub(r"\s*[（(]?UTC[)）]?", "", TEXTS[L]["clock"]).replace("{h:02d}", "{h2}").replace("{h}", "{hh}"),
+           "cm": "vers minuit" if fr else re.sub(r"\s*[（(]?UTC[)）]?", "", TEXTS[L]["clock_midnight"]),
            "lab": TZ_TEXTS[L]}
     return (f'<script type="application/json" id="tzc">{json.dumps(cfg, ensure_ascii=False)}</script>'
             f'<style>{TIME_CSS}</style><script>{TIME_JS}</script>')
@@ -447,6 +459,12 @@ TIME_JS = """(function () {
       t.textContent = C.ws[f.w] + " " + f.d + " \u00b7 " + hm;
       var c = t.closest(".tr") && t.closest(".tr").querySelector(".c[data-when]");
       if (c) c.setAttribute("data-when", " \u00b7 " + C.ws[f.w] + " " + fill(C.dm, { d: f.d, mon: C.ms[f.m] }));
+    } else if (k.indexOf("eta-") === 0) {
+      var hh = f.h + (f.i >= 30 ? 1 : 0), night = (f.h === 0 && f.i < 30) || (f.h === 23 && f.i >= 30);
+      var ck = night ? C.cm : fill(C.ck, { hh: hh % 24, h2: pad(hh % 24) });
+      var g = f.h === 0 ? fields(new Date(d.getTime() - 3600000), t) : f;  // just after midnight: the evening's day
+      var wd = k === "eta-when" ? C.wd[g.w] : C.fr ? C.wd[g.w].slice(0, 3) + "." : C.ws[g.w];
+      t.textContent = (k === "eta-short" ? wd : fill(C.wdd, { wd: wd, d: g.d })) + " " + ck;
     } else {
       var date = fill(C.ld, { wd: C.wd[f.w], d: f.d, er: C.fr && f.d === 1 ? "er" : "", month: C.mo[f.m], y: f.y + (C.era || 0) });
       t.textContent = fill(C.ko, { date: date, hm: hm, h: f.h, mm: pad(f.i) }) + (mode === "s" ? " (" + C.lab[1] + ")" : "");
@@ -462,7 +480,7 @@ TIME_JS = """(function () {
   // A time outside a link becomes a button; a time in a link (the lines) stays the link's, and its block's label is
   // the button there (no button inside a link).
   ts.forEach(function (t) {
-    if (t.closest("a, button, summary")) return;
+    if (t.closest("a, button, summary") || t.dataset.f.indexOf("eta-") === 0) return;
     var b = document.createElement("button"); b.type = "button"; b.className = "tzt";
     t.parentNode.insertBefore(b, t); b.appendChild(t); buttons.push(b);
   });
@@ -712,6 +730,8 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
          image: tuple[str, int, int] | None = None, paths: dict[str, str] | None = None) -> str:
     """[image]: (url, width, height) for link previews; the site's picture without one."""
     image = image or ((SITE + SITE_IMAGE, 1200, 630) if SITE_IMAGE else None)
+    body = MARK.sub(r'<time datetime="\1" data-f="\2">\3</time>', body)
+    title, description = MARK.sub(r"\3", title), MARK.sub(r"\3", description)
     if "<time datetime=" in body:
         body += time_script()
     og_image = (f'<meta property="og:image" content="{e(image[0])}">\n'
@@ -777,6 +797,7 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
 </body>
 </html>
 """
+    out = MARK.sub(r"\3", out)
     return out.replace("→", "←") if rtl() else out  # browsers do not turn « go on » arrows round
 
 
@@ -1503,6 +1524,7 @@ def french(games: list[dict], upcoming: list[dict]) -> dict | None:
         else:
             at = f"{T('wd_day', wd=day_name(day), d=day.day)} {clock(out)}"
             short, line = f"{day_short(day)} {clock(out)}", f"{T('wd_day', wd=day_short(day), d=day.day)} {clock(out)}"
+        at, short, line = mark(out, "eta-when", at), mark(out, "eta-short", short), mark(out, "eta-line", line)
     else:
         lag = median([v["published"] - when(g["date"]).timestamp() for g, v in pairs])
         at = about(lag)
@@ -2133,7 +2155,7 @@ def lag_when(g: dict, lag: float) -> str:
     """« dim. vers minuit »: the day (short) and the hour the highlights should come."""
     out = datetime.fromtimestamp(when(g["date"]).timestamp() + lag, tz())
     day = out - timedelta(hours=1) if out.hour == 0 else out
-    return f"{day_short(day)} {clock(out)}"
+    return mark(out, "eta-short", f"{day_short(day)} {clock(out)}")
 
 
 def team_page(slug: str, name: str, games: list[dict], upcoming: list[dict], image: tuple | None,
