@@ -492,6 +492,8 @@ footer a { color: var(--muted); }
 
 # The player stays a picture until asked for: no YouTube request, no cookie, before a click.
 ROUND_CSS = """
+h1 a.tl { color: inherit; text-decoration: underline; text-decoration-color: #ffffff40; text-decoration-thickness: .06em; text-underline-offset: .12em; }
+h1 a.tl:hover { text-decoration-color: var(--accent); }
 .rd .r.me { background: #ffffff14; border-radius: 6px; }
 .cta ~ .rd { margin-top: 2.6rem; }
 .rd .more { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin: 1rem 0 0; }
@@ -865,6 +867,8 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
         checked_p = T("checked", date=long_date(checked_on)) if checked_on else ""
         cta, h1 = e(T("cta_match", the=the)), e(T("h1", name=name))
         all_v, disc = T("all_versions", n=len(vids)), T("discover")
+    linked = f'{team_link(league, m["home"])} – {team_link(league, m["away"])}'
+    h1 = h1.replace(e(name), linked, 1) if e(name) in h1 else h1
     body = f"""{crumbs_nav(crumbs)}
 <h1>{h1.replace(" – ", "\u00a0– ")}</h1>
 {f'<p class="score">{score(s["home"], s["away"], " – ")}</p>' if s else ''}
@@ -1088,6 +1092,8 @@ SOON = {"FINISHED": "bientôt", "IN_PLAY": "en cours", "PAUSED": "en cours", "PO
 
 
 LEAGUE_CSS = """
+.season { display: inline-block; margin: .9rem 0 0; color: var(--accent); font-weight: 600; text-decoration: none; }
+.season:hover { text-decoration: underline; }
 .syn { color: var(--muted); font-size: .95rem; margin: .4rem 0 0; } .syn b { color: #fff; font-weight: 600; }
 .strip { display: flex; gap: .4rem; flex-wrap: wrap; margin: 1rem 0 1.2rem; }
 .strip a { font-weight: 600; font-size: .85rem; padding: .3rem .7rem; border-radius: 99px; background: var(--panel); color: #c9d3cd; text-decoration: none; }
@@ -1531,7 +1537,10 @@ def team_bar(league: str, games: list[dict], current: list[dict]) -> str:
                     if t.get("key")}, key=lambda c: norm_name(c[1]))
     if len(clubs) < 3:
         return ""
-    items = "".join(f'<li><a href="?equipe={e(k)}" data-k="{e(k)}">{e(n)}</a></li>' for k, n in clubs)
+    def season(k: str, n: str) -> str:
+        slug = CLUB_SLUG.get(team_id(league, k))
+        return f' data-u="{team_url(slug)}" data-s="{e(tt("season_of", n))}"' if slug else ""
+    items = "".join(f'<li><a href="?equipe={e(k)}" data-k="{e(k)}"{season(k, n)}>{e(n)}</a></li>' for k, n in clubs)
     if L == "fr":
         return (f'<div class="find tf" data-league="{e(league)}">'
                 '<input type="search" aria-label="Filtrer par équipe" placeholder="⌕ Filtrer par équipe…" hidden>'
@@ -1556,9 +1565,14 @@ TEAMS_JS = """(function () {
   var nxOpen = nx && nx.open;
   function norm(s) { return s.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase(); }
   function has(el, k) { return el.dataset.t.split(" ").indexOf(k) >= 0; }
-  var clr = box.querySelector(".clr");
+  var clr = box.querySelector(".clr"), whole = document.createElement("a");
+  whole.className = "season"; whole.hidden = true;
+  var at = document.querySelector(".fr") || box.parentNode; at.parentNode.insertBefore(whole, at);
   function pick(k, store) {
     input.value = k ? names[k] : ""; clr.hidden = !k;
+    var item = k && links.filter(function (a) { return a.dataset.k === k; })[0];
+    whole.hidden = !(item && item.dataset.u);
+    if (!whole.hidden) { whole.href = item.dataset.u; whole.textContent = item.dataset.s; }
     [].forEach.call(document.querySelectorAll(".r[data-t]"), function (r) { r.hidden = !!k && !has(r, k); });
     var next = null;
     [].forEach.call(document.querySelectorAll(".nx .d p[data-t]"), function (p) {
@@ -2090,8 +2104,7 @@ def team_pages(out: Path, urls: list) -> int:
             continue
         home_lg = cid.split(":")[0]
         name, slug = c["names"].get(home_lg) or next(iter(c["names"].values()))
-        if slug in slugs:  # two clubs, one name: the second takes its league's
-            slug = f"{slug}-{home_lg}"
+        slug = CLUB_SLUG.get(cid) or (f"{slug}-{home_lg}" if slug in slugs else slug)
         slugs[slug] = cid
         c["slug"], c["name"] = slug, name
     TEAM_INDEX.clear()
@@ -2118,6 +2131,38 @@ def team_pages(out: Path, urls: list) -> int:
 
 
 TEAM_IMAGES: dict[str, tuple | None] = {}
+CLUB_SLUG: dict[str, str] = {}  # club key (« ligue1:OM ») -> its page's slug, from every league's games (club_slugs)
+
+
+def club_slugs(data: Path) -> None:
+    """Every club's slug before any page is written, so that match and league pages link to its page: its name in
+    its own league (« Celta », not UEFA's « Celta Vigo »), else in its first cup; a second club of the same name
+    takes its league's key."""
+    names: dict[str, dict[str, str]] = {}
+    for folder in sorted(p for p in data.iterdir() if p.is_dir()):
+        league = folder.name
+        for f in ("index.json", "current.json", "schedule.json"):
+            if (folder / f).exists():
+                for g in load(folder / f):
+                    for side in ("home", "away"):
+                        t = g.get(side) or {}
+                        if t.get("key") and t.get("slug"):
+                            names.setdefault(team_id(league, t["key"]), {}).setdefault(league, t["slug"])
+    CLUB_SLUG.clear()
+    taken: set[str] = set()
+    for cid, by in sorted(names.items()):
+        lg = cid.split(":")[0]
+        slug = by.get(lg) or next(iter(by.values()))
+        if slug in taken:
+            slug = f"{slug}-{lg}"
+        taken.add(slug)
+        CLUB_SLUG[cid] = slug
+
+
+def team_link(league: str, t: dict) -> str:
+    """A team's name, linking to its page when it has one (the user via UX: the names lead to the team)."""
+    slug = CLUB_SLUG.get(team_id(league, t["key"])) if t.get("key") else None
+    return f'<a class="tl" href="{team_url(slug)}">{e(t["name"])}</a>' if slug else e(t["name"])
 TEAM_INDEX: dict[str, str] = {}  # club key -> its page's slug, for the links to it
 
 
@@ -2132,6 +2177,7 @@ def build(data: Path, out: Path, preview: bool, min_channels: int = 1) -> int:
     except Exception:
         pass
     written = 0
+    club_slugs(data)
     for lang in LANGS:
         set_lang(lang)
         written += build_lang(data, out, preview, min_channels)
