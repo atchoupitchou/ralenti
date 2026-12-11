@@ -1,8 +1,9 @@
 """The bar at the top of every page of ralenti.app (the user's choice A, 10 Dec 2026): the logo (home), « Explorer »
-(/match/), « Sur ma télé » (the home's install section), « Vidéo bloquée ? » (the language's vpn/), then the language
+(/match/), « Sur ma télé » (the home's install section), « Ralenti & VPN » (the language's vpn/), then the language
 by its name and the button « Regarder » (/web/). On a phone: the logo, the language's code and a ☰ menu with the rest.
 The labels are the user's (11 Dec 2026): « plus explicite », and « explorer / regarder, car l'implicite est explorer
-(le catalogue) / regarder (tout de suite) »; « VPN » stays in that page's title and address.
+(le catalogue) / regarder (tout de suite) »; then for vpn/ (12 Dec 2026) « Ralenti & VPN », the same in every
+language: « Vidéo bloquée ? » « crée du doute, parle déjà d'un problème », and a VPN provider's name may take its place.
 
 One source for the install site (build.py, vpn.py, the legal pages) and the match pages (matches.py):
 
@@ -24,22 +25,22 @@ NAMES = [("de", "Deutsch"), ("en", "English"), ("es", "Español"), ("fr", "Fran�
 FIRST_NON_LATIN = "el"
 
 # explore (/match/), on my TV (install), watch (/web/), language (label), menu (label), « This site is also in … »,
-# « Switch », video blocked? (vpn/).
+# « Switch », « Ralenti & VPN » (vpn/).
 T = {
-    "fr": ("Explorer", "Sur ma télé", "Regarder", "Langue", "Menu", "Ce site existe aussi en français", "Y aller", "Vidéo bloquée ?"),
-    "en": ("Explore", "On my TV", "Watch", "Language", "Menu", "This site is also in English", "Switch", "Video blocked?"),
-    "de": ("Entdecken", "Auf meinem TV", "Ansehen", "Sprache", "Menü", "Diese Seite gibt es auch auf Deutsch", "Wechseln", "Video gesperrt?"),
-    "es": ("Explorar", "En mi tele", "Ver", "Idioma", "Menú", "Este sitio también está en español", "Cambiar", "¿Vídeo bloqueado?"),
-    "it": ("Esplora", "Sulla mia TV", "Guarda", "Lingua", "Menu", "Questo sito è anche in italiano", "Passa", "Video bloccato?"),
-    "pt": ("Explorar", "Na minha TV", "Ver", "Língua", "Menu", "Este site também está em português de Portugal", "Mudar", "Vídeo bloqueado?"),
-    "pt-BR": ("Explorar", "Na minha TV", "Assistir", "Idioma", "Menu", "Este site também está em português do Brasil", "Mudar", "Vídeo bloqueado?"),
-    "nl": ("Ontdekken", "Op mijn tv", "Kijken", "Taal", "Menu", "Deze site is er ook in het Nederlands", "Wisselen", "Video geblokkeerd?"),
-    "tr": ("Keşfet", "Televizyonumda", "İzle", "Dil", "Menü", "Bu site Türkçe olarak da var", "Geç", "Video engelli mi?"),
-    "el": ("Εξερεύνησε", "Στην τηλεόραση", "Δες", "Γλώσσα", "Μενού", "Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή", "Δεν παίζει το βίντεο;"),
-    "ar": ("استكشف", "على تلفازي", "شاهد", "اللغة", "القائمة", "هذا الموقع متاح أيضًا بالعربية", "انتقل", "الفيديو محجوب؟"),
-    "th": ("สำรวจ", "บนทีวีของฉัน", "ดูเลย", "ภาษา", "เมนู", "เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน", "วิดีโอถูกบล็อก?"),
-    "ja": ("さがす", "テレビで使う", "今すぐ見る", "言語", "メニュー", "このサイトは日本語でもご覧いただけます", "切り替える", "動画が見られない？"),
-    "vi": ("Khám phá", "Trên TV của tôi", "Xem", "Ngôn ngữ", "Menu", "Trang này cũng có bằng tiếng Việt", "Chuyển", "Video bị chặn?"),
+    "fr": ("Explorer", "Sur ma télé", "Regarder", "Langue", "Menu", "Ce site existe aussi en français", "Y aller", "Ralenti & VPN"),
+    "en": ("Explore", "On my TV", "Watch", "Language", "Menu", "This site is also in English", "Switch", "Ralenti & VPN"),
+    "de": ("Entdecken", "Auf meinem TV", "Ansehen", "Sprache", "Menü", "Diese Seite gibt es auch auf Deutsch", "Wechseln", "Ralenti & VPN"),
+    "es": ("Explorar", "En mi tele", "Ver", "Idioma", "Menú", "Este sitio también está en español", "Cambiar", "Ralenti & VPN"),
+    "it": ("Esplora", "Sulla mia TV", "Guarda", "Lingua", "Menu", "Questo sito è anche in italiano", "Passa", "Ralenti & VPN"),
+    "pt": ("Explorar", "Na minha TV", "Ver", "Língua", "Menu", "Este site também está em português de Portugal", "Mudar", "Ralenti & VPN"),
+    "pt-BR": ("Explorar", "Na minha TV", "Assistir", "Idioma", "Menu", "Este site também está em português do Brasil", "Mudar", "Ralenti & VPN"),
+    "nl": ("Ontdekken", "Op mijn tv", "Kijken", "Taal", "Menu", "Deze site is er ook in het Nederlands", "Wisselen", "Ralenti & VPN"),
+    "tr": ("Keşfet", "Televizyonumda", "İzle", "Dil", "Menü", "Bu site Türkçe olarak da var", "Geç", "Ralenti & VPN"),
+    "el": ("Εξερεύνησε", "Στην τηλεόραση", "Δες", "Γλώσσα", "Μενού", "Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή", "Ralenti & VPN"),
+    "ar": ("استكشف", "على تلفازي", "شاهد", "اللغة", "القائمة", "هذا الموقع متاح أيضًا بالعربية", "انتقل", "Ralenti & VPN"),
+    "th": ("สำรวจ", "บนทีวีของฉัน", "ดูเลย", "ภาษา", "เมนู", "เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน", "Ralenti & VPN"),
+    "ja": ("さがす", "テレビで使う", "今すぐ見る", "言語", "メニュー", "このサイトは日本語でもご覧いただけます", "切り替える", "Ralenti & VPN"),
+    "vi": ("Khám phá", "Trên TV của tôi", "Xem", "Ngôn ngữ", "Menu", "Trang này cũng có bằng tiếng Việt", "Chuyển", "Ralenti & VPN"),
 }
 RTL = {"ar"}
 
