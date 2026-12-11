@@ -580,7 +580,7 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
     alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{u}">\n' for l, u in pages.items())
     if "en" in pages:
         alt += f'<link rel="alternate" hreflang="x-default" href="{SITE}{pages["en"]}">\n'
-    bar_html, bar_css, bar_js = sitebar.site_bar(bar_code(L), "/", pages=pages, split=True)  # its script shared
+    bar_html, bar_css, bar_js = sitebar.site_bar(bar_code(L), "/", pages=pages, split=True, current="explore")  # its script shared
     ld = ld + [{"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": canonical,
                 "inLanguage": "fr" if L == "fr" else TEXTS[L]["html_lang"]}]
     if L == "fr":
