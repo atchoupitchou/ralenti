@@ -43,6 +43,11 @@ def set_lang(lang: str) -> None:
     L = lang
 
 
+def explore() -> str:
+    """/match/'s name in the breadcrumbs: the bar's first link (« Explorer », the user, 11 Dec 2026), from sitebar.py."""
+    return sitebar.T[bar_code(L)][0]
+
+
 def bar_code(lang: str) -> str:
     """The language's code for the site's bar and hreflang ("pt-BR" for the folder "pt-br")."""
     return "fr" if lang == "fr" else TEXTS[lang]["html_lang"]
@@ -838,7 +843,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
     checked_on = datetime.fromtimestamp(min(c for c in checked if c), timezone.utc).astimezone(tz()) if any(checked) else None
 
     rl = round_label(m)
-    crumbs = [("Ralenti", home_url()), ("Matchs" if fr else T("matches"), f"{P()}/match/"),
+    crumbs = [("Ralenti", home_url()), (explore(), f"{P()}/match/"),
               (lname, f"{P()}/match/{league}/" if listed else None),
               (phase_strip(rl),
                f"{P()}/match/{league}/#{anchor(rl)}" if listed and anchor(rl) in (rounds_shown or ()) else None), (name, None)]
@@ -897,7 +902,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
     ld = ([event] if event else []) + [
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Ralenti", "item": SITE + home_url()},
-              {"@type": "ListItem", "position": 2, "name": "Matchs" if fr else T("matches"), "item": f"{SITE}{P()}/match/"}]
+              {"@type": "ListItem", "position": 2, "name": explore(), "item": f"{SITE}{P()}/match/"}]
           + ([{"@type": "ListItem", "position": 3, "name": lname, "item": f"{SITE}{P()}/match/{league}/"}] if listed else [])
           + [{"@type": "ListItem", "position": 4 if listed else 3, "name": name, "item": url}]}]
     # The version to watch first, then each video of the league's own channel.
@@ -1488,7 +1493,7 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
                          + f'<em aria-hidden="true">{"‹" if rtl() else "›"}</em></summary>{grid}</details>')
     if len(rounds) >= 1:
         parts.append("</div>")
-    matches = "Matchs" if fr else T("matches")
+    matches = explore()
     h1 = f"Résumés {e(de(the))}" if fr else e(T("league_h1", name=lname, the=the))
     cta, disc = (("Tous ces résumés sur ta télé, dans l’ordre de tes ligues.", "Découvrir Ralenti") if fr else
                  (T("cta_list"), T("discover")))
@@ -1787,7 +1792,7 @@ def index_page(leagues: list[dict]) -> str:
               (gn[2], [x for x in rest if x["league"] not in CUPS and not x["current"]])]
     table = "".join(f'<h2 class="grp">{g}</h2><div class="cards">' + "".join(line(x) for x in xs) + "</div>"
                     for g, xs in groups if xs)
-    matches = "Matchs" if fr else T("matches")
+    matches = explore()
     cta, disc = (("Tous ces résumés sur ta télé, dans l’ordre de tes ligues.", "Découvrir Ralenti") if fr else
                  (T("cta_list"), T("discover")))
     body = f"""<style>{LEAGUE_CSS}{INDEX_CSS}</style>
