@@ -72,7 +72,7 @@ _FOOTBALL_LEAGUES = {lg["key"] for lg in LEAGUES
 # Index mode (perimetre/methodes/index-des-matchs.md): in these competitions a game exists only as a fixture of
 # the organiser's schedule (schedules.py, ext_matches), and a video joins one only when it names both clubs and
 # comes out after the kickoff and less than INDEX_DAYS after it. The others still make games from the titles.
-INDEX_LEAGUES = {"uel", "uecl", "unl", "euroleague", "mls", "saudi", "j1", "superlig"}
+INDEX_LEAGUES = {"uel", "uecl", "unl", "euroleague", "mls", "saudi", "j1", "superlig", "nba"}
 INDEX_DAYS = 7
 
 

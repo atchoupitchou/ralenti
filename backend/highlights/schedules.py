@@ -12,6 +12,8 @@ our team keys), at most once an hour per competition. A failure only leaves the 
 from __future__ import annotations
 
 import json
+from pathlib import Path
+import os
 import logging
 import sqlite3
 import time
@@ -185,6 +187,40 @@ def superlig(now: datetime) -> list[tuple]:
     return out
 
 
+def _balldontlie_key() -> str | None:
+    """The NBA source's key: BALLDONTLIE_KEY (the workflow's secret), else ~/.config/ralenti/balldontlie.key."""
+    key = os.environ.get("BALLDONTLIE_KEY")
+    if not key:
+        path = Path.home() / ".config/ralenti/balldontlie.key"
+        key = path.read_text().strip() if path.exists() else None
+    return key or None
+
+
+def nba(now: datetime) -> list[tuple]:
+    """balldontlie.io (scope's fiche, perimetre/methodes/fiches/nba.md): the games from 30 days back to a week
+    ahead, 100 a page; the free plan allows 5 requests a minute, so a pause between pages."""
+    key = _balldontlie_key()
+    out, cursor = [], None
+    while True:
+        q = {"start_date": (now - timedelta(days=30)).date(), "end_date": (now + timedelta(days=7)).date(),
+             "per_page": 100}
+        if cursor:
+            q["cursor"] = cursor
+        req = urllib.request.Request("https://api.balldontlie.io/v1/games?" + urllib.parse.urlencode(q),
+                                     headers={"User-Agent": UA, "Authorization": key})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            data = json.load(r)
+        for g in data.get("data", []):
+            when = g.get("datetime") or (g.get("date") or "")[:10] + "T00:00:00Z"
+            names = [[(g.get(s) or {}).get("abbreviation"), (g.get(s) or {}).get("full_name")]
+                     for s in ("home_team", "visitor_team")]
+            out.append((g["id"], _ts(when), None, "PLAYOFFS" if g.get("postseason") else None, *names))
+        cursor = (data.get("meta") or {}).get("next_cursor")
+        if not cursor:
+            return out
+        time.sleep(13)
+
+
 # data.j-league.or.jp's short names (full-width letters as it writes them) -> teams.py keys.
 J1_CLUBS = {"鹿島": "KAS", "柏": "KSW", "浦和": "URA", "FC東京": "FCT", "東京Ｖ": "VER", "町田": "MAC",
             "川崎Ｆ": "KAW", "横浜FM": "YFM", "千葉": "JEF", "水戸": "MIT", "清水": "SHI", "名古屋": "NAG",
@@ -223,8 +259,8 @@ def j1(now: datetime) -> list[tuple]:
 
 
 def _key(league: str, names: list) -> str | None:
-    if league == "j1":
-        return names[0]  # j1() gives the key itself
+    if league in ("j1", "nba"):
+        return names[0]  # j1() gives the key itself, balldontlie the NBA's abbreviations (ours)
     lg = "ucl" if league in ("uel", "uecl") else league  # club cups: "league:KEY", as for the Champions League
     if league == "unl":
         from .classify import _ALIAS_RE, _ALIASES, normalize
@@ -249,6 +285,8 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
     jobs["saudi"] = lambda: saudi(nowdt)
     jobs["j1"] = lambda: j1(nowdt)
     jobs["superlig"] = lambda: superlig(nowdt)
+    if _balldontlie_key():  # until the key is there, the NBA keeps making its games from the titles
+        jobs["nba"] = lambda: nba(nowdt)
     stored = 0
     for league, job in jobs.items():
         last = db.execute("SELECT v FROM meta WHERE k=?", (f"ext_fetched:{league}",)).fetchone()
