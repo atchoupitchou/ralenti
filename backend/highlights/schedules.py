@@ -196,13 +196,13 @@ def _balldontlie_key() -> str | None:
     return key or None
 
 
-def nba(now: datetime) -> list[tuple]:
-    """balldontlie.io (scope's fiche, perimetre/methodes/fiches/nba.md): the games from 30 days back to a week
+def nba(now: datetime, back: int = 3) -> list[tuple]:
+    """balldontlie.io (scope's fiche, perimetre/methodes/fiches/nba.md): the games from `back` days ago to a week
     ahead, 100 a page; the free plan allows 5 requests a minute, so a pause between pages."""
     key = _balldontlie_key()
     out, cursor = [], None
     while True:
-        q = {"start_date": (now - timedelta(days=30)).date(), "end_date": (now + timedelta(days=7)).date(),
+        q = {"start_date": (now - timedelta(days=back)).date(), "end_date": (now + timedelta(days=7)).date(),
              "per_page": 100}
         if cursor:
             q["cursor"] = cursor
@@ -286,7 +286,11 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
     jobs["j1"] = lambda: j1(nowdt)
     jobs["superlig"] = lambda: superlig(nowdt)
     if _balldontlie_key():  # until the key is there, the NBA keeps making its games from the titles
-        jobs["nba"] = lambda: nba(nowdt)
+        # Once a day as far back as the feed looks (HISTORY_DAYS, and a week for the last videos), every hour
+        # the last three days: the games stay in ext_matches.
+        whole = db.execute("SELECT v FROM meta WHERE k='ext_whole:nba'").fetchone()
+        back = 82 if not whole or now - int(whole[0]) > 86400 else 3
+        jobs["nba"] = lambda: nba(nowdt, back)
     stored = 0
     for league, job in jobs.items():
         last = db.execute("SELECT v FROM meta WHERE k=?", (f"ext_fetched:{league}",)).fetchone()
@@ -309,5 +313,7 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
         if missed:
             log.warning("schedule %s: teams not recognized: %s", league, ", ".join(sorted(missed)))
         db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (f"ext_fetched:{league}", str(now)))
+        if league == "nba" and back == 82:
+            db.execute("INSERT OR REPLACE INTO meta VALUES ('ext_whole:nba', ?)", (str(now),))
         db.commit()
     return stored
