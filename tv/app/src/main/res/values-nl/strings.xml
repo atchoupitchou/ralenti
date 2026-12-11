@@ -315,4 +315,9 @@
         <item quantity="other">+ %d andere competities</item>
     </plurals>
     <string name="welcome_ok">OK</string>
+    <!-- After 0.20: the Settings grid's first group (the user: « Big5 et Champions plutôt »); the preset keeps « L'essentiel » -->
+    <string name="group_big5">Top 5-competities en Champions League</string>
+    <!-- After 0.20: a preset replacing a hand-made list, for 5 s (UX, web's wording) -->
+    <string name="list_replaced">Lijst vervangen</string>
+    <string name="undo">Ongedaan maken</string>
 </resources>

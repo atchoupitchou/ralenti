@@ -53,7 +53,7 @@ fun Context.inCountry(cc: String): String? {
 /** « 9 870 vues », « 120 k vues », « 1,2 M de vues »: whole under 10 000, then the short form
  *  (as on /tv and /web, UX's words); millions take their own string (fr, es, it, pt say « de »). */
 fun Context.viewsLabel(n: Long): String {
-    val loc = java.util.Locale.getDefault()
+    val loc = dev.highlights.tv.data.digitsLocale()
     // Italian stays whole up to the million (« 120.000 visualizzazioni », as YouTube writes it).
     val whole = if (loc.language == "it") 1_000_000 else 10_000
     val num = if (n >= whole && android.os.Build.VERSION.SDK_INT >= 24)
@@ -81,7 +81,7 @@ fun Context.countryName(cc: String): String = when (cc) {
  * Without a known kick-off, the day the first highlights came out, without the time.
  */
 fun Context.matchDate(m: dev.highlights.tv.data.Match): String {
-    val loc = Locale.getDefault()
+    val loc = dev.highlights.tv.data.digitsLocale()
     val at = java.util.Date((m.kickoff ?: m.date) * 1000)
     val dow = Calendar.getInstance().apply { time = at }.get(Calendar.DAY_OF_WEEK)  // Sunday = 1
     fun f(pattern: String, l: Locale = loc) = SimpleDateFormat(pattern, l).format(at)
@@ -117,7 +117,7 @@ fun Context.dayLabel(epochSec: Long): String {
     return when {
         same(day, today) -> getString(R.string.today)
         same(day, yesterday) -> getString(R.string.yesterday)
-        else -> SimpleDateFormat("EEEE d MMMM", Locale.getDefault()).format(day.time)
+        else -> SimpleDateFormat("EEEE d MMMM", dev.highlights.tv.data.digitsLocale()).format(day.time)
             .replaceFirstChar { it.titlecase(Locale.getDefault()) }
     }
 }
@@ -159,7 +159,7 @@ fun Context.clubsSummary(league: dev.highlights.tv.data.League, clubs: Map<Strin
 }
 
 /** "1 December"; in French the first of the month is "1er décembre". */
-fun dayMonth(epochSec: Long, locale: Locale = Locale.getDefault()): String {
+fun dayMonth(epochSec: Long, locale: Locale = dev.highlights.tv.data.digitsLocale()): String {
     val d = java.util.Date(epochSec * 1000)
     val c = Calendar.getInstance().apply { time = d }
     return if (locale.language == "fr" && c.get(Calendar.DAY_OF_MONTH) == 1)

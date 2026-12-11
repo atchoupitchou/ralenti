@@ -318,4 +318,9 @@
         <item quantity="other">+ %d outras ligas</item>
     </plurals>
     <string name="welcome_ok">OK</string>
+    <!-- After 0.20: the Settings grid's first group (the user: « Big5 et Champions plutôt »); the preset keeps « L'essentiel » -->
+    <string name="group_big5">As 5 grandes ligas e a Champions League</string>
+    <!-- After 0.20: a preset replacing a hand-made list, for 5 s (UX, web's wording) -->
+    <string name="list_replaced">Lista substituída</string>
+    <string name="undo">Anular</string>
 </resources>

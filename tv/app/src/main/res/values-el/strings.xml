@@ -315,4 +315,9 @@
         <item quantity="other">+ %d ακόμη πρωταθλήματα</item>
     </plurals>
     <string name="welcome_ok">OK</string>
+    <!-- After 0.20: the Settings grid's first group (the user: « Big5 et Champions plutôt »); the preset keeps « L'essentiel » -->
+    <string name="group_big5">Τα 5 μεγάλα πρωταθλήματα και Champions League</string>
+    <!-- After 0.20: a preset replacing a hand-made list, for 5 s (UX, web's wording) -->
+    <string name="list_replaced">Η λίστα αντικαταστάθηκε</string>
+    <string name="undo">Αναίρεση</string>
 </resources>
