@@ -1634,11 +1634,23 @@ a.tb:hover { background: #ffffff08; }
 .tb small { display: block; color: #9aa59f; font-size: .78rem; }
 .tb .n { color: #9aa59f; text-align: right; font-size: .9rem; } .tb .ar { color: var(--accent); }
 .tb b { font-weight: 600; } .tb i { font-style: normal; color: var(--accent); font-weight: 600; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: .8rem; }
+.cd { display: flex; flex-direction: column; gap: .45rem; min-width: 0; padding: .85rem .9rem; border-radius: 14px;
+  background: #121F18; border: 1px solid #24352B; color: #fff; text-decoration: none; }
+a.cd:hover { border-color: var(--accent); }
+.cd-h { display: flex; align-items: center; gap: .6rem; min-width: 0; } .cd-h b { font-weight: 600; }
+.cd-h small { display: block; color: #9aa59f; font-size: .8rem; }
+.cd-x, .cd-n { color: #9aa59f; font-size: .88rem; } .cd-x { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cd-x b { color: #fff; font-weight: 600; } .cd i { font-style: normal; color: var(--accent); font-weight: 600; }
+.cd-n small { display: block; font-size: .8rem; } .cd-c { color: #9aa59f; font-size: .8rem; margin-top: auto; }
 @media (max-width: 40rem) {
-  .tb { grid-template-columns: 2.6rem 1fr 1rem; } .tb .x, .tb .nx2, .tb .n { display: none; }
   .wk div { grid-template-columns: 2.6rem 1fr; row-gap: .15rem; } .wk div > span:last-child { grid-column: 2; }
 }
 """
+
+# The league of each language's country, for « Près de chez toi » on /match/ (option B).
+NEAR = {"fr": ("ligue1",), "en": ("epl",), "es": ("laliga",), "pt": ("ligaportugal",), "pt-br": ("brasileirao",),
+        "de": ("bundesliga",), "it": ("seriea",), "nl": ("eredivisie",)}
 
 FIND_JS = """(function () {
   var box = document.querySelector(".find"), input = box.querySelector("input"), list = box.querySelector("ul");
@@ -1650,7 +1662,7 @@ FIND_JS = """(function () {
     if (!q) { list.hidden = true; return; }
     teams.filter(function (t) { return norm(t[0]).indexOf(q) >= 0; }).slice(0, 12).forEach(function (t) {
       var li = document.createElement("li"), a = document.createElement("a");
-      a.href = box.dataset.base + "/match/" + t[2] + "/?equipe=" + encodeURIComponent(t[1]);
+      a.href = box.dataset.base + "/match/" + t[2] + "/" + (t[1] ? "?equipe=" + encodeURIComponent(t[1]) : "");
       a.textContent = t[0];
       var sm = document.createElement("small"); sm.textContent = t[3]; a.appendChild(sm);
       li.appendChild(a); list.appendChild(li);
@@ -1686,7 +1698,13 @@ def index_page(leagues: list[dict]) -> str:
     clubs = sorted({(t["name"], t["key"], x["league"], league_names(x["league"])[0])
                     for x in leagues for gs in x["rounds"].values() for g in gs for t in (g["home"], g["away"])
                     if t.get("key")}, key=lambda c: (norm_name(c[0]), c[3]))
-    find_l, find_ph = ("Cherche ton équipe", "⌕ Cherche ton équipe : PSG, Arsenal, Inter…") if fr else (T("find"), T("find_ph"))
+    # The competitions too, first (option B): no club key, the link opens the league.
+    comps = [(league_names(x["league"])[0], "", x["league"],
+              BADGES.get(x["league"], ("", "", ""))[2] if fr else TEXTS[L]["countries"].get(x["league"], ""))
+             for x in leagues]
+    clubs = comps + clubs
+    find_l, find_ph = (("Cherche ton équipe ou ta compétition", "⌕ Cherche ton équipe ou ta compétition : PSG, Arsenal, Serie A…")
+                       if fr else (T("find_any"), T("find_any_ph")))
     find = (f'<div class="find" hidden data-base="{P()}" data-teams="{e(json.dumps([list(c) for c in clubs], ensure_ascii=False))}">'
             f'<input type="search" aria-label="{e(find_l)}" placeholder="{e(find_ph)}">'
             '<ul hidden></ul></div>')
@@ -1744,15 +1762,22 @@ def index_page(leagues: list[dict]) -> str:
         else:
             nxt = f'<span style="color:#9aa59f">{"Saison terminée" if fr else T("season_over")}</span>'
         n = sum(1 for gs in x["rounds"].values() for g in gs if g.get("videos"))
-        return (f'<a class="tb" href="{P()}/match/{lg}/">{badge(lg)}<span><b>{e(lname)}</b><small>{e(country)}</small></span>'
-                f'<span class="x">{miss}</span><span class="nx2">{nxt}</span><span class="n">{f"{n} matchs" if fr else plural("n_games", n)}</span>'
-                f'<span class="ar" aria-hidden="true">{"‹" if rtl() else "›"}</span></a>')
+        return (f'<a class="cd" href="{P()}/match/{lg}/"><span class="cd-h">{badge(lg)}<span><b>{e(lname)}</b>'
+                f'<small>{e(country)}</small></span></span>'
+                + (f'<span class="cd-x">{miss}</span>' if miss else "")
+                + f'<span class="cd-n">{nxt}</span><span class="cd-c">{f"{n} matchs" if fr else plural("n_games", n)}</span></a>')
 
     gn = ["Championnats", "Coupes d’Europe", "Saison terminée"] if fr else TEXTS[L]["groups"]
-    groups = [(gn[0], [x for x in leagues if x["league"] not in CUPS and x["current"]]),
-              (gn[1], [x for x in leagues if x["league"] in CUPS]),
-              (gn[2], [x for x in leagues if x["league"] not in CUPS and not x["current"]])]
-    table = "".join(f'<h2 class="grp">{g}</h2>' + "".join(line(x) for x in xs) for g, xs in groups if xs)
+    # Near you (option B): the league of the page's language, first and only there; a language without one of
+    # its own (ja, th, vi, el, ar, tr for now) has no such group (UX).
+    near = [x for x in leagues if x["league"] in NEAR.get(L, ())]
+    rest = [x for x in leagues if x not in near]
+    groups = [("Près de chez toi" if fr else T("near"), near),
+              (gn[0], [x for x in rest if x["league"] not in CUPS and x["current"]]),
+              (gn[1], [x for x in rest if x["league"] in CUPS]),
+              (gn[2], [x for x in rest if x["league"] not in CUPS and not x["current"]])]
+    table = "".join(f'<h2 class="grp">{g}</h2><div class="cards">' + "".join(line(x) for x in xs) + "</div>"
+                    for g, xs in groups if xs)
     matches = "Matchs" if fr else T("matches")
     cta, disc = (("Tous ces résumés sur ta télé, dans l’ordre de tes ligues.", "Découvrir Ralenti") if fr else
                  (T("cta_list"), T("discover")))

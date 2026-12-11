@@ -7,6 +7,7 @@ taken as the reader's own; a small script adds "plays in your country" from geo.
 """
 
 EN = {
+    "find_any": 'Find your team or competition', "find_any_ph": '⌕ Find your team or competition: PSG, Arsenal, Serie A…', "near": 'Near you',  # /match/ in option B (UX, the user)
     "comp_here": ('{n} competition has its pages here · the app follows {k}', '{n} competitions have their pages here · the app follows {k}'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "en", "og_locale": "en_GB", "home": "/en/", "vpn": "/en/vpn/",
     # Dates: weekdays from Monday, months from January.
@@ -147,6 +148,7 @@ EN["ordinal"] = ordinal_en
 
 ES = dict(EN)
 ES.update({
+    "find_any": 'Busca tu equipo o competición', "find_any_ph": '⌕ Busca tu equipo o competición: Real Madrid, Barça, Premier League…', "near": 'Cerca de ti',  # /match/ in option B (UX, the user)
     "comp_here": ('{n} competición tiene sus páginas aquí · la app sigue {k}', '{n} competiciones tienen sus páginas aquí · la app sigue {k}'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "es", "og_locale": "es_ES", "home": "/es/", "vpn": "/es/vpn/",
     "days": ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"],
@@ -263,6 +265,7 @@ ES.update({
 
 PT = dict(EN)
 PT.update({
+    "find_any": 'Procura a tua equipa ou competição', "find_any_ph": '⌕ Procura a tua equipa ou competição: Benfica, Porto, Premier League…', "near": 'Perto de si',  # /match/ in option B (UX, the user)
     "comp_here": ('{n} competição tem as suas páginas aqui · a app acompanha {k}', '{n} competições têm as suas páginas aqui · a app acompanha {k}'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "pt", "og_locale": "pt_PT", "home": "/pt/", "vpn": "/pt/vpn/",
     "days": ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"],
@@ -382,6 +385,7 @@ PT.update({
 # Brazil: the same, with Brazil's words (scope: a variant of pt, for the Brasileirão).
 PT_BR = dict(PT)
 PT_BR.update({
+    "find_any": 'Procure seu time ou campeonato', "find_any_ph": '⌕ Procure seu time ou campeonato: Flamengo, Palmeiras, Premier League…', "near": 'Perto de você',  # /match/ in option B (UX, the user)
     "comp_here": ('{n} competição tem suas páginas aqui · o app acompanha {k}', '{n} competições têm suas páginas aqui · o app acompanha {k}'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "pt-BR", "og_locale": "pt_BR", "home": "/pt-br/", "vpn": "/pt-br/vpn/",
     "long_date": "{wd}, {d} de {month} de {y}",
@@ -436,6 +440,7 @@ PT_BR.update({
 
 DE = dict(EN)
 DE.update({
+    "find_any": 'Finde dein Team oder deinen Wettbewerb', "find_any_ph": '⌕ Team oder Wettbewerb: Bayern, Dortmund, Premier League…', "near": 'In deiner Nähe',  # /match/ in option B (UX, the user)
     "comp_here": ('{n} Wettbewerb hat hier seine Seiten · die App verfolgt {k}', '{n} Wettbewerbe haben hier ihre Seiten · die App verfolgt {k}'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "de", "og_locale": "de_DE", "home": "/de/", "vpn": "/de/vpn/",
     "keep_case": True,  # German nouns keep their capital inside a sentence
@@ -557,6 +562,7 @@ DE.update({
 
 IT = dict(EN)
 IT.update({
+    "find_any": 'Cerca la tua squadra o competizione', "find_any_ph": '⌕ Cerca squadra o competizione: Inter, Milan, Premier League…', "near": 'Vicino a te',  # /match/ in option B (UX, the user)
     "comp_here": ('{n} competizione ha qui le sue pagine · l’app ne segue {k}', '{n} competizioni hanno qui le loro pagine · l’app ne segue {k}'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "it", "og_locale": "it_IT", "home": "/it/", "vpn": "/it/vpn/",
     "days": ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"],
@@ -674,6 +680,7 @@ IT.update({
 
 NL = dict(EN)
 NL.update({
+    "find_any": 'Zoek je club of competitie', "find_any_ph": '⌕ Zoek je club of competitie: Ajax, PSV, Premier League…', "near": 'Dichtbij',  # /match/ in option B (UX, the user)
     "comp_here": ('{n} competitie heeft hier haar pagina’s · de app volgt er {k}', '{n} competities hebben hier hun pagina’s · de app volgt er {k}'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "nl", "og_locale": "nl_NL", "home": "/nl/", "vpn": "/nl/vpn/",
     "days": ["maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag", "zondag"],
@@ -791,6 +798,7 @@ NL.update({
 # written so that no name takes one (« Premier League özetleri », « Ülkeler: … »).
 TR = dict(EN)
 TR.update({
+    "find_any": 'Takımını ya da turnuvanı bul', "find_any_ph": '⌕ Takım ya da turnuva: Real Madrid, Arsenal, Premier League…', "near": 'Sana yakın',  # /match/ in option B (UX, the user)
     "comp_here": ('{n} turnuvanın burada sayfaları var · uygulama {k} turnuvayı takip ediyor', '{n} turnuvanın burada sayfaları var · uygulama {k} turnuvayı takip ediyor'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "tr", "og_locale": "tr_TR", "home": "/tr/", "vpn": "/tr/vpn/",
     "keep_case": True,  # Python lowers « İ » badly; the texts start as they should
@@ -919,6 +927,7 @@ html:lang(ja) :is(h1, h2, h3, .r .s, .fc b, details.old summary b, details.nx su
 
 JA = dict(EN)
 JA.update({
+    "find_any": 'チームか大会を探す', "find_any_ph": '⌕ チームか大会を探す：PSG、Arsenal、Premier League…', "near": '身近なリーグ',  # /match/ in option B (UX, the user)
     "comp_here": ('{n}大会のページがここにあります · アプリは{k}大会を追っています', '{n}大会のページがここにあります · アプリは{k}大会を追っています'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "ja", "og_locale": "ja_JP", "home": "/ja/", "vpn": "/ja/vpn/", "css": CSS_JA,
     "keep_case": True, "sep": "、", "cities": EN["cities"],
@@ -1038,6 +1047,7 @@ html:lang(th) :is(h1, h2, h3) { font-family: "Big Shoulders", "Noto Sans Thai", 
 # Thai dates in the Buddhist era (พ.ศ. 2569), as Intl writes them; seasons stay « 2026-27 ».
 TH = dict(EN)
 TH.update({
+    "find_any": 'ค้นหาทีมหรือรายการแข่งขัน', "find_any_ph": '⌕ ค้นหาทีมหรือรายการ: Liverpool, Real Madrid, Premier League…', "near": 'ใกล้คุณ',  # /match/ in option B (UX, the user)
     "comp_here": ('มี {n} รายการที่มีหน้าในเว็บนี้ · แอปติดตาม {k} รายการ', 'มี {n} รายการที่มีหน้าในเว็บนี้ · แอปติดตาม {k} รายการ'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "th", "og_locale": "th_TH", "home": "/th/", "vpn": "/th/vpn/", "css": CSS_TH,
     "keep_case": True, "era": 543, "cities": EN["cities"],
@@ -1151,6 +1161,7 @@ TH.update({
 # Vietnamese: dates as Intl writes them (Chủ Nhật, 13 tháng 12, 2026); months are numbers.
 VI = dict(EN)
 VI.update({
+    "find_any": 'Tìm đội hoặc giải đấu', "find_any_ph": '⌕ Tìm đội hoặc giải: Man United, Real Madrid, Premier League…', "near": 'Gần bạn',  # /match/ in option B (UX, the user)
     "comp_here": ('{n} giải đấu có trang tại đây · ứng dụng theo dõi {k} giải', '{n} giải đấu có trang tại đây · ứng dụng theo dõi {k} giải'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "vi", "og_locale": "vi_VN", "home": "/vi/", "vpn": "/vi/vpn/",
     "keep_case": False, "cities": EN["cities"],  # « (NBC Sports; xem được ở: Mỹ …) »
@@ -1269,6 +1280,7 @@ html:lang(el) :is(h1, h2, h3, .r .s, .fc b, details.old summary b, details.nx su
 # Greek: months in the genitive after a day (13 Δεκεμβρίου 2026), as Intl writes them.
 EL = dict(EN)
 EL.update({
+    "find_any": 'Βρείτε ομάδα ή διοργάνωση', "find_any_ph": '⌕ Ομάδα ή διοργάνωση: Olympiacos, Real Madrid, Premier League…', "near": 'Κοντά σας',  # /match/ in option B (UX, the user)
     "comp_here": ('{n} διοργάνωση έχει εδώ τις σελίδες της · η εφαρμογή παρακολουθεί {k}', '{n} διοργανώσεις έχουν εδώ τις σελίδες τους · η εφαρμογή παρακολουθεί {k}'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "el", "og_locale": "el_GR", "home": "/el/", "vpn": "/el/vpn/", "css": CSS_EL,
     "keep_case": False, "lang_lower": True, "cities": EN["cities"],
@@ -1393,6 +1405,7 @@ CSS_AR = """
 
 AR = dict(EN)
 AR.update({
+    "find_any": 'ابحث عن فريق أو بطولة', "find_any_ph": '⌕ ابحث عن فريق أو بطولة', "near": 'قريب منك',  # /match/ in option B (UX, the user)
     "comp_here": ('بطولة واحدة لها صفحات هنا · التطبيق يتابع {k}', 'بطولتان لهما صفحات هنا · التطبيق يتابع {k}', '{n} بطولات لها صفحات هنا · التطبيق يتابع {k}', '{n} بطولة لها صفحات هنا · التطبيق يتابع {k}'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "ar", "og_locale": "ar_AR", "home": "/ar/", "vpn": "/ar/vpn/", "css": CSS_AR, "dir": "rtl",
     "keep_case": True, "sep": "، ", "comma": "، ", "cities": EN["cities"],
