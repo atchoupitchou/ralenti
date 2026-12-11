@@ -66,7 +66,9 @@ import dev.highlights.tv.data.flag
 fun VpnScreen(state: UiState) {
     val ctx = LocalContext.current
     val guide = state.feed?.vpns
-    val offers = guide?.offers.orEmpty()
+    // ralenti.app/vpn/'s written rule, as the feed gives them: a free version first, then the cheapest, then by name;
+    // no « Ralenti's pick » (UX, the user, 11 Dec 2026).
+    val offers = guide?.offers.orEmpty().sortedWith(compareBy({ !it.freeTier }, { it.price ?: Double.MAX_VALUE }, { it.name.lowercase() }))
     val installed = remember { Launcher.vpnApps(ctx) }
     var current by remember { mutableIntStateOf(0) }
     val first = remember { FocusRequester() }
@@ -100,7 +102,7 @@ fun VpnScreen(state: UiState) {
             }
             Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 offers.forEachIndexed { i, o ->
-                    OfferTile(o, pick = i == 0, modifier = Modifier.weight(1f)
+                    OfferTile(o, modifier = Modifier.weight(1f)
                         .then(if (i == 0) Modifier.focusRequester(first) else Modifier)
                         .onFocusChanged { if (it.isFocused) current = i })
                 }
@@ -130,7 +132,7 @@ private fun Logo(o: VpnOffer, size: androidx.compose.ui.unit.Dp) {
 }
 
 @Composable
-private fun OfferTile(o: VpnOffer, pick: Boolean, modifier: Modifier) {
+private fun OfferTile(o: VpnOffer, modifier: Modifier) {
     val shape = RoundedCornerShape(16.dp)
     Card(
         onClick = {},
@@ -138,7 +140,7 @@ private fun OfferTile(o: VpnOffer, pick: Boolean, modifier: Modifier) {
         shape = CardDefaults.shape(shape),
         colors = CardDefaults.colors(containerColor = Panel, focusedContainerColor = Color(0xFF2A2A2A)),
         border = CardDefaults.border(
-            border = if (pick) Border(BorderStroke(2.dp, Accent), shape = shape) else Border.None,
+            border = Border.None,
             focusedBorder = Border(BorderStroke(3.dp, Color.White), shape = shape),
         ),
         scale = CardDefaults.scale(focusedScale = 1.06f),
@@ -157,13 +159,6 @@ private fun OfferTile(o: VpnOffer, pick: Boolean, modifier: Modifier) {
                     }
                 }
                 o.speed?.let { SpeedMeter(it) }
-            }
-            if (pick) Row(
-                Modifier.align(Alignment.TopEnd).padding(10.dp).background(Accent, RoundedCornerShape(50)).padding(horizontal = 8.dp, vertical = 3.dp),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                Icon(Icons.Default.Star, null, tint = OnAccent, modifier = Modifier.size(12.dp))
-                Text(stringResource(R.string.vpn_pick), color = OnAccent, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
             }
         }
     }

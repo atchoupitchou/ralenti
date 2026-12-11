@@ -144,7 +144,6 @@
     <string name="perk_privacy">Vie privée d’abord</string>
     <string name="perk_cheap">Le moins cher</string>
     <string name="vpn_headline">Débloquer les résumés</string>
-    <string name="vpn_pick">Le choix de Ralenti</string>
     <string name="vpn_speed">Vitesse</string>
     <string name="vpn_apps">Applis : %1$s</string>
     <string name="vpn_free_limited">Gratuit, mais sans choix du pays</string>

@@ -131,7 +131,6 @@
     <string name="perk_privacy">الخصوصية أولًا</string>
     <string name="perk_cheap">الأرخص</string>
     <string name="vpn_headline">افتح الملخصات المحجوبة</string>
-    <string name="vpn_pick">اختيار Ralenti</string>
     <string name="vpn_speed">السرعة</string>
     <string name="vpn_apps">التطبيقات: %1$s</string>
     <string name="vpn_free_limited">مجاني، لكن دون اختيار البلد</string>
