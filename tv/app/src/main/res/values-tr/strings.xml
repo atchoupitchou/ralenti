@@ -143,7 +143,6 @@
     <string name="perk_privacy">Önce gizlilik</string>
     <string name="perk_cheap">En ucuz</string>
     <string name="vpn_headline">Özetlerin engelini kaldır</string>
-    <string name="vpn_pick">Ralenti\'nin seçimi</string>
     <string name="vpn_speed">Hız</string>
     <string name="vpn_apps">Uygulamalar: %1$s</string>
     <string name="vpn_free_limited">Ücretsiz, ama ülke seçimi yok</string>

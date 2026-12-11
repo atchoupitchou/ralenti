@@ -145,7 +145,6 @@
     <string name="perk_privacy">Privacy first</string>
     <string name="perk_cheap">Cheapest</string>
     <string name="vpn_headline">Unblock highlights</string>
-    <string name="vpn_pick">Ralenti\'s pick</string>
     <string name="vpn_speed">Speed</string>
     <string name="vpn_apps">Apps: %1$s</string>
     <string name="vpn_free_limited">Free, but no choice of country</string>

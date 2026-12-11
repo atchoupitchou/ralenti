@@ -144,7 +144,6 @@
     <string name="perk_privacy">Datenschutz zuerst</string>
     <string name="perk_cheap">Am günstigsten</string>
     <string name="vpn_headline">Zusammenfassungen entsperren</string>
-    <string name="vpn_pick">Ralentis Wahl</string>
     <string name="vpn_speed">Tempo</string>
     <string name="vpn_apps">Apps: %1$s</string>
     <string name="vpn_free_limited">Gratis, aber ohne Länderwahl</string>

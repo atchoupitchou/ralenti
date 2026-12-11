@@ -139,7 +139,6 @@
     <string name="perk_privacy">เน้นความเป็นส่วนตัว</string>
     <string name="perk_cheap">ถูกที่สุด</string>
     <string name="vpn_headline">ปลดบล็อกไฮไลท์</string>
-    <string name="vpn_pick">Ralenti แนะนำ</string>
     <string name="vpn_speed">ความเร็ว</string>
     <string name="vpn_apps">แอป: %1$s</string>
     <string name="vpn_free_limited">ฟรี แต่เลือกประเทศไม่ได้</string>
