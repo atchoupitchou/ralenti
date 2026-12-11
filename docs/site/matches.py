@@ -342,6 +342,140 @@ def kickoff(iso: str) -> str:
     return f"{long_date(d)} à {d.hour} h {d.minute:02d}"
 
 
+# The times (the user, 11 Dec 2026: « adapter l'heure au navigateur. un clic sur l'heure affiche l'heure locale du
+# coup d'envoi. »). The page says Paris time in French and UTC elsewhere, said so; TIME_JS rewrites every <time> in
+# the reader's zone, and a click on one switches the page to the stadium's time. The stadium's zone: its league's,
+# or for a European cup the offset UEFA gives (else the home club's league's).
+STADIUM_TZ = {"ligue1": "Europe/Paris", "epl": "Europe/London", "laliga": "Europe/Madrid", "seriea": "Europe/Rome",
+              "bundesliga": "Europe/Berlin", "eredivisie": "Europe/Amsterdam", "ligaportugal": "Europe/Lisbon",
+              "brasileirao": "America/Sao_Paulo", "proleague": "Europe/Brussels", "superlig": "Europe/Istanbul",
+              "gsl": "Europe/Athens"}
+TZ_TEXTS = {  # the time shown: the reader's, the stadium's; then the buttons' labels
+    "fr": ("ton heure", "heure du stade", "Afficher l’heure du stade", "Afficher ton heure"),
+    "en": ("your time", "stadium time", "Show stadium time", "Show your time"),
+    "es": ("tu hora", "hora local", "Ver la hora local del estadio", "Ver tu hora"),
+    "pt": ("a tua hora", "hora local", "Ver a hora local do estádio", "Ver a tua hora"),
+    "pt-br": ("seu horário", "horário local", "Ver o horário local do estádio", "Ver seu horário"),
+    "de": ("deine Uhrzeit", "Ortszeit", "Ortszeit des Stadions zeigen", "Deine Uhrzeit zeigen"),
+    "it": ("la tua ora", "ora locale", "Mostra l’ora locale dello stadio", "Mostra la tua ora"),
+    "nl": ("jouw tijd", "lokale tijd", "Lokale tijd van het stadion tonen", "Jouw tijd tonen"),
+    "tr": ("senin saatin", "yerel saat", "Stadyumun yerel saatini göster", "Kendi saatini göster"),
+    "ja": ("あなたの時刻", "現地時間", "スタジアムの現地時間を表示", "あなたの時刻を表示"),
+    "th": ("เวลาของคุณ", "เวลาท้องถิ่น", "แสดงเวลาท้องถิ่นของสนาม", "แสดงเวลาของคุณ"),
+    "vi": ("giờ của bạn", "giờ địa phương", "Xem giờ địa phương của sân", "Xem giờ của bạn"),
+    "el": ("η ώρα σου", "τοπική ώρα", "Δείξε την τοπική ώρα του γηπέδου", "Δείξε την ώρα σου"),
+    "ar": ("توقيتك", "التوقيت المحلي", "اعرض التوقيت المحلي للملعب", "اعرض توقيتك"),
+}
+
+
+def zone_attrs(league: str, g: dict) -> str:
+    off = g.get("utc_offset")
+    if league in CUPS:
+        if off is not None:
+            return f' data-o="{int(off)}"'
+        z = STADIUM_TZ.get(str(g["home"].get("key", "")).split(":")[0])
+    else:
+        z = STADIUM_TZ.get(league)
+    return f' data-z="{z}"' if z else ""
+
+
+def ttime(league: str, g: dict, fmt: str, text: str) -> str:
+    """A kick-off as a <time> TIME_JS rewrites: fmt is hm (20:45), dhm (dim.<br>20:45), dshm (dim. 13 · 20:45) or
+    long (the match page's)."""
+    return f'<time datetime="{e(g["date"])}" data-f="{fmt}"{zone_attrs(league, g)}>{text}</time>'
+
+
+def tz_label() -> str:
+    """Once a block: which time the block shows. UTC said in every language but French (Paris time, as always)."""
+    return '<span class="tzl" hidden></span>' if L == "fr" else '<span class="tzl">UTC</span>'
+
+
+def time_script() -> str:
+    fr = L == "fr"
+    ko = "{date} à {h} h {mm}" if fr else re.sub(r"\s*[（(]?UTC[)）]?", "", TEXTS[L]["kickoff"])
+    cfg = {"fr": fr, "base": "Europe/Paris" if fr else "UTC",
+           "ws": WEEKDAYS_SHORT if fr else TEXTS[L]["days_short"], "wd": DAYS if fr else TEXTS[L]["days"],
+           "mo": MONTHS if fr else TEXTS[L]["months"], "ms": SHORT_MONTHS if fr else TEXTS[L]["months_short"],
+           "ld": "{wd} {d}{er} {month} {y}" if fr else TEXTS[L]["long_date"], "ko": ko,
+           "dm": "{d} {mon}" if fr else TEXTS[L]["day_mon"], "era": 0 if fr else TEXTS[L].get("era", 0),
+           "lab": TZ_TEXTS[L]}
+    return (f'<script type="application/json" id="tzc">{json.dumps(cfg, ensure_ascii=False)}</script>'
+            f'<style>{TIME_CSS}</style><script>{TIME_JS}</script>')
+
+
+TIME_CSS = """
+.tzt { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit;
+  text-decoration: underline dotted #ffffff59; text-underline-offset: .2em; }
+.tzt:hover, .tzt:focus-visible { text-decoration-color: var(--accent); }
+.tzl { display: inline-block; margin-inline-start: .6rem; font: 600 .72rem/1.6 Barlow, system-ui, sans-serif;
+  letter-spacing: .02em; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 .5rem;
+  vertical-align: middle; text-transform: none; }
+button.tzl { cursor: pointer; background: none; }
+button.tzl:hover, button.tzl:focus-visible, .tzl.st { color: var(--accent); border-color: var(--accent); }
+"""
+TIME_JS = """(function () {
+  var C = JSON.parse(document.getElementById("tzc").textContent);
+  var ts = [].slice.call(document.querySelectorAll("time[data-f]"));
+  if (!ts.length || !window.Intl) return;
+  var mode = "y"; try { mode = localStorage.getItem("ralenti.tz") === "s" ? "s" : "y"; } catch (e) {}
+  var W = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  function zoned(d, z) {
+    var p = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: z, year: "numeric", month: "numeric", day: "numeric", hour: "numeric",
+      minute: "numeric", hourCycle: "h23", weekday: "short" }).formatToParts(d).forEach(function (q) { p[q.type] = q.value; });
+    return { y: +p.year, m: +p.month - 1, d: +p.day, w: W.indexOf(p.weekday), h: +p.hour % 24, i: +p.minute };
+  }
+  function fields(d, t) {
+    if (mode === "s" && t.dataset.o) {
+      var x = new Date(d.getTime() + (+t.dataset.o) * 60000);
+      return { y: x.getUTCFullYear(), m: x.getUTCMonth(), d: x.getUTCDate(), w: (x.getUTCDay() + 6) % 7, h: x.getUTCHours(), i: x.getUTCMinutes() };
+    }
+    if (mode === "s" && t.dataset.z) return zoned(d, t.dataset.z);
+    return { y: d.getFullYear(), m: d.getMonth(), d: d.getDate(), w: (d.getDay() + 6) % 7, h: d.getHours(), i: d.getMinutes() };
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function fill(s, o) { return s.replace(/\\{(\\w+)\\}/g, function (_, k) { return o[k] === undefined ? "" : o[k]; }); }
+  function render(t) {
+    var d = new Date(t.getAttribute("datetime")), f = fields(d, t), hm = pad(f.h) + ":" + pad(f.i), k = t.dataset.f;
+    if (k === "hm") {
+      var b = zoned(d, C.base);  // a day's column: the day said when the game falls on another
+      t.textContent = (b.d !== f.d ? C.ws[f.w] + " " : "") + hm;
+    } else if (k === "dhm") {
+      t.textContent = ""; t.appendChild(document.createTextNode(C.ws[f.w]));
+      t.appendChild(document.createElement("br")); t.appendChild(document.createTextNode(hm));
+    } else if (k === "dshm") {
+      t.textContent = C.ws[f.w] + " " + f.d + " \u00b7 " + hm;
+      var c = t.closest(".tr") && t.closest(".tr").querySelector(".c[data-when]");
+      if (c) c.setAttribute("data-when", " \u00b7 " + C.ws[f.w] + " " + fill(C.dm, { d: f.d, mon: C.ms[f.m] }));
+    } else {
+      var date = fill(C.ld, { wd: C.wd[f.w], d: f.d, er: C.fr && f.d === 1 ? "er" : "", month: C.mo[f.m], y: f.y + (C.era || 0) });
+      t.textContent = fill(C.ko, { date: date, hm: hm, h: f.h, mm: pad(f.i) }) + (mode === "s" ? " (" + C.lab[1] + ")" : "");
+    }
+  }
+  var labels = [].slice.call(document.querySelectorAll(".tzl")), buttons = [];
+  function all() {
+    ts.forEach(render);
+    labels.forEach(function (l) { l.hidden = false; l.textContent = C.lab[mode === "s" ? 1 : 0]; l.classList.toggle("st", mode === "s"); });
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", mode === "s" ? "true" : "false"); b.title = C.lab[mode === "s" ? 3 : 2]; });
+  }
+  function flip() { mode = mode === "s" ? "y" : "s"; try { localStorage.setItem("ralenti.tz", mode); } catch (e) {} all(); }
+  // A time outside a link becomes a button; a time in a link (the lines) stays the link's, and its block's label is
+  // the button there (no button inside a link).
+  ts.forEach(function (t) {
+    if (t.closest("a, button, summary")) return;
+    var b = document.createElement("button"); b.type = "button"; b.className = "tzt";
+    t.parentNode.insertBefore(b, t); b.appendChild(t); buttons.push(b);
+  });
+  labels = labels.map(function (l) {
+    if (l.closest("a, summary")) return l;
+    var b = document.createElement("button"); b.type = "button"; b.className = "tzl";
+    l.parentNode.replaceChild(b, l); buttons.push(b); return b;
+  });
+  buttons.forEach(function (b) { b.addEventListener("click", function (ev) { ev.preventDefault(); ev.stopPropagation(); flip(); }); });
+  all();
+})();"""
+
+
 def title_conflict(m: dict) -> str | None:
     """A video title that gives scores, none of them the match's (either order), or None.
 
@@ -578,6 +712,8 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
          image: tuple[str, int, int] | None = None, paths: dict[str, str] | None = None) -> str:
     """[image]: (url, width, height) for link previews; the site's picture without one."""
     image = image or ((SITE + SITE_IMAGE, 1200, 630) if SITE_IMAGE else None)
+    if "<time datetime=" in body:
+        body += time_script()
     og_image = (f'<meta property="og:image" content="{e(image[0])}">\n'
                 f'<meta property="og:image:width" content="{image[1]}">\n'
                 f'<meta property="og:image:height" content="{image[2]}">\n'
@@ -755,7 +891,7 @@ def round_box(m: dict, league: str, neighbours: list[dict], current: list[dict])
         links.append(f'<a href="{P()}/match/{league}/#{anchor(round_label(current[0]))}">{e(label)} · '
                      f'{state_word(started)} {date_span(current)} →</a>')
     links.append(f'<a href="{P()}/match/{league}/">{e("Tous les résumés " + de(the) if L == "fr" else T("all_of", the=the))} →</a>')
-    return (f'<section class="rd"><div class="rh"><h2>{e(round_heading(m))}</h2><span>{round_stats(gs, versions=False)}</span></div>'
+    return (f'<section class="rd"><div class="rh"><h2>{e(round_heading(m))}</h2><span>{round_stats(gs, versions=False)}{tz_label()}</span></div>'
             f'{hl}<div class="g">{"".join(lines)}</div><p class="more">{"".join(links)}</p></section>')
 
 
@@ -872,7 +1008,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
     body = f"""{crumbs_nav(crumbs)}
 <h1>{h1.replace(" – ", "\u00a0– ")}</h1>
 {f'<p class="score">{score(s["home"], s["away"], " – ")}</p>' if s else ''}
-<p class="sub">{e(lname)} · {day}{kickoff(m["date"])}</p>
+<p class="sub">{e(lname)} · {day}{ttime(league, m, "long", e(kickoff(m["date"])))}</p>
 {here_html}
 {facts(m, league, nxt or {})}
 <h2>{all_v}</h2>
@@ -1251,7 +1387,7 @@ def row(league: str, g: dict) -> str:
     aw = " w" if h is not None and a is not None and a > h else ""
     t = (day_mon(d) if g.get("moved") else
          "" if g.get("status") == "POSTPONED" and not g.get("videos") else hm(d))
-    wd = f"{day_short(d)}<br>{t}" if t else ""
+    wd = (ttime(league, g, "dhm", f"{day_short(d)}<br>{t}") if t and not g.get("moved") else f"{day_short(d)}<br>{t}" if t else "")
     inner = (f'<span class="t">{wd}</span>'
              f'<span class="h{hw}">{e(g["home"]["name"])}</span>'
              f'<span class="s">{score(h, a)}</span>' if h is not None else
@@ -1432,13 +1568,13 @@ def current_box(league: str, current: list[dict], games: list[dict]) -> str:
         d = when(c["date"])
         days.setdefault(f"{DAYS[d.weekday()]} {d.day}" if L == "fr" else T("wd_day", wd=day_name(d), d=d.day), []).append(c)
     cols = "".join(f'<div class="d"><h3>{e(day)}</h3>'
-                   + "".join(f'<p data-t="{tkeys(c)}"><i>{hm(when(c["date"]))}</i>{e(c["home"]["name"])} – {e(c["away"]["name"])}</p>' for c in cs)
+                   + "".join(f'<p data-t="{tkeys(c)}"><i>{ttime(league, c, "hm", hm(when(c["date"])))}</i>{e(c["home"]["name"])} – {e(c["away"]["name"])}</p>' for c in cs)
                    + "</div>" for day, cs in days.items())
     body = eta(games, to_come, fr)
     if played:
         body += '<div class="g">' + "".join(row(league, g) for g in sorted(played, key=lambda g: g["date"])) + "</div>"
     if cols:
-        body += f'<div class="days">{cols}</div>'
+        body += f'<p class="tzh">{tz_label()}</p><div class="days">{cols}</div>'
     for c in late:
         d = when(c["date"])
         late_txt = f" : reporté au {day_mon(d)}" if L == "fr" else ": " + T("postponed_to", date=day_mon(d))
@@ -1497,7 +1633,7 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
         grid = '<div class="g">' + "".join(row(league, g) for g in gs) + "</div>"
         if k == 0:
             parts.append(f'<section class="rd" id="{anchor(label)}"><div class="rh"><h2>{e(label)}</h2>'
-                         f'<span>{round_stats(gs)}</span></div>'
+                         f'<span>{round_stats(gs)}{tz_label()}</span></div>'
                          + (f'<p class="hl">{miss} {hl}</p>' if hl else "") + grid + "</section>")
             parts.append('<div class="olds">')
         else:
@@ -2032,7 +2168,7 @@ def team_page(slug: str, name: str, games: list[dict], upcoming: list[dict], ima
         d = when(g["date"])
         label = tt("next") if i == 0 else tt("then")
         boxes += (f'<div class="nx{" two" if i else ""}"><small>{e(label)} · {dot(g["league"])}{e(names[g["league"]][0])}</small>'
-                  f'<b>{e(g["home"]["name"])} – {e(g["away"]["name"])}</b><span>{e(kickoff(g["date"]))}'
+                  f'<b>{e(g["home"]["name"])} – {e(g["away"]["name"])}</b><span>{ttime(g["league"], g, "long", e(kickoff(g["date"])))}'
                   + (f' · <em>{e(tt("eta", lang=lang_in(LANG.get(vlang(), vlang())), when=w))}</em>'
                      if (w := eta_of(g, lags, games)) else "") + '</span></div>')
     boxes = f'<div class="nxs">{boxes}</div>' if boxes else ""
@@ -2042,7 +2178,7 @@ def team_page(slug: str, name: str, games: list[dict], upcoming: list[dict], ima
         d = when(g["date"])
         by_month.setdefault((d.year, d.month), []).append(g)
     for (y, mth), gs in by_month.items():
-        rows.append(f'<section class="mo"><h2>{e(month_title(when(gs[0]["date"])))}</h2><div class="tg">')
+        rows.append(f'<section class="mo"><h2>{e(month_title(when(gs[0]["date"])))}{tz_label()}</h2><div class="tg">')
         for g in gs:
             d = when(g["date"])
             sc = g.get("score") or {}
@@ -2053,7 +2189,7 @@ def team_page(slug: str, name: str, games: list[dict], upcoming: list[dict], ima
             vtxt = f"{v} v." if L == "fr" else T("versions_short", n=v)
             when_txt = f" · {day_short(d)} {day_mon(d)}"
             rows.append(f'<a class="tr" data-lg="{g["league"]}" href="{P()}/match/{g["league"]}/{g["slug"]}/">'
-                        f'<span class="t">{day_short(d)} {d.day} · {hm(d)}</span>'
+                        f'<span class="t">{ttime(g["league"], g, "dshm", f"{day_short(d)} {d.day} · {hm(d)}")}</span>'
                         f'<span class="c" title="{e(names[g["league"]][0])}" data-when="{e(when_txt)}">{dot(g["league"])}'
                         f'<span class="cn">{e(names[g["league"]][0])}</span></span>'
                         f'<span class="h{me_h}">{e(g["home"]["name"])}</span>'
