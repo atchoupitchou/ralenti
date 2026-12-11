@@ -28,6 +28,7 @@ import sitebar  # noqa: E402  the site's bar, one source with the install site (
 import match_texts  # noqa: E402  the texts of every language but French
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "backend"))
 from highlights.catalog import LEAGUES as APP_LEAGUES  # noqa: E402  every competition the app follows
+import suggest  # noqa: E402  the translation suggestions' line and form (web), not on French pages
 
 # The language being written, set by set_lang() for each pass of build(): "fr" under /match/, "en" under
 # /en/match/ (the same slugs). French pages answer "where can I watch it from France"; English ones say
@@ -592,11 +593,12 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
     css = STYLE + FACTS_CSS + ("" if L == "fr" else TEXTS[L].get("css", ""))
     if rtl():  # the page's mirror under html[dir=rtl] (web/rtl_css.py); the bar brings its own
         css += sitebar._mirror(css)
-    css += bar_css + body_css  # in the order they had in the page
+    sg_html, sg_css, sg_js = suggest.suggest(bar_code(L), split=True) if L != "fr" else ("", "", "")
+    css += bar_css + body_css + sg_css  # in the order they had in the page; the form's mirror is in sg_css
     if rtl() and body_css:
         css += sitebar._mirror(body_css)
     css_url = shared(css, "css")
-    js_url = shared(bar_js + ";\n" + PLAYER_JS + ("" if L == "fr" else GEO_JS), "js")
+    js_url = shared(bar_js + ";\n" + PLAYER_JS + ("" if L == "fr" else GEO_JS + sg_js), "js")
     out = f"""<!DOCTYPE html>
 <html lang="{"fr" if L == "fr" else TEXTS[L]["html_lang"]}"{' dir="rtl"' if rtl() else ""}>
 <head>
@@ -619,7 +621,7 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
 {bar_html}
 <div class="wrap">
 {body}
-<footer>{foot}</footer>
+{sg_html}<footer>{foot}</footer>
 </div>
 <script src="{js_url}" defer></script>
 </body>
