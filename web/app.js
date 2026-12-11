@@ -561,6 +561,14 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(copied, old); else old();
   }
   var toastTimer = 0;
+  function toastAction(msg, label, fn) {
+    var e = document.getElementById("toast");
+    e.textContent = "";
+    e.appendChild(el("span", null, msg + " \u00B7 "));
+    e.appendChild(el("button", { type: "button", class: "toast-act", onclick: function () { e.className = ""; fn(); } }, label));
+    e.className = "show act";
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { e.className = ""; }, 5000);
+  }
   function toast(msg) {
     var e = document.getElementById("toast");
     e.textContent = msg; e.className = "show";
@@ -2033,7 +2041,9 @@
       return football.filter(function (l) { return l.key === k; })[0];
     }).filter(Boolean);
     var groups = [];
-    if (ess.length) groups.push([t("preset_essential"), sportEmoji("football"), ess]);
+    // Its own name, not the preset's: on Scout or Tout it read as if L'essentiel were still on (the user: « Big5 et
+    // Champions plutôt »); Europe stays for the other European leagues.
+    if (ess.length) groups.push([t("group_big5"), sportEmoji("football"), ess]);
     var rest = football.filter(function (l) { return ess.indexOf(l) < 0; });
     REGIONS.forEach(function (r) {
       var here = rest.filter(function (l) { return placeOf(l.key).region === r; });
@@ -2073,28 +2083,62 @@
     });
   }
 
-  /** The presets, the current one marked, and Custom when the list is the user's own. A click
-   *  applies one at once. Each says what it holds; focused or pointed at, it also names the
-   *  country's league it adds (Settings.kt PresetPicker). Also the first run's leagues step. */
-  function presetOptions(onChange) {
-    var own = prefs.customLeagues && prefs.customLeagues.length ? prefs.customLeagues : prefs.leagues;
-    var keys = PRESETS.concat(prefs.preset === CUSTOM || (prefs.customLeagues || []).length ? [CUSTOM] : []);
-    return el("div", { class: "options presets" }, keys.map(function (k) {
-      var plan = k === CUSTOM ? { leagues: own.filter(function (x) { return leaguesByKey[x]; }), added: [] } : presetPlan(k, presetCountry());
-      var names = plan.added.filter(function (x) { return leaguesByKey[x]; }).map(function (x) { return leaguesByKey[x].name; });
-      return button({ class: "option" + (prefs.preset === k ? " on" : ""), "data-key": "preset-" + k,
-        "aria-pressed": prefs.preset === k ? "true" : "false",
-        onclick: function () {
-          if (prefs.preset === k) return;
-          prefs.preset = k;
-          if (k === CUSTOM && prefs.customLeagues.length) prefs.leagues = prefs.customLeagues.slice();  // the list kept aside
-          save(); onChange();
-        } },
-        el("b", null, t("preset_" + k)),
-        el("span", null, t("preset_" + k + "_h"), names.length ? el("i", { class: "home" }, " " + t("preset_home", names.join(", "))) : null),
-        el("span", { class: "count" }, t("preset_count", plan.leagues.length, gamesPerWeek(plan.leagues))));
+  /** The browser's presets: a line of three chips « L'essentiel · 6 », the one in use full, a sentence under it
+   *  saying what it holds (or « Personnalisé · N compétitions » for a list of one's own). A click lights its
+   *  leagues in the grid below, a short flash on those that change; over a list of one's own it offers to undo. */
+  function presetBar(onChange) {
+    var chips = el("div", { class: "pchips", role: "group", "aria-label": t("presets_t") }, PRESETS.map(function (k) {
+      var on = prefs.preset === k, n = presetPlan(k, presetCountry()).leagues.length;
+      return button({ class: "chip" + (on ? " on" : ""), "data-key": "preset-" + k, "aria-pressed": on ? "true" : "false",
+        onclick: function () { pickPreset(k, onChange); } }, t("preset_" + k), el("span", { class: "pn" }, "\u00A0\u00B7 " + n));
     }));
+    var desc;
+    if (prefs.preset === CUSTOM) desc = t("preset_custom") + " \u00B7 " + t("preset_count", followed().length, gamesPerWeek(prefs.leagues));
+    else {
+      var plan = presetPlan(prefs.preset, presetCountry());
+      var names = plan.added.filter(function (x) { return leaguesByKey[x]; }).map(function (x) { return leaguesByKey[x].name; });
+      desc = t("preset_" + prefs.preset + "_h") + " \u00B7 " + t("preset_count", plan.leagues.length, gamesPerWeek(plan.leagues))
+        + (names.length ? " \u00B7 " + t("preset_home", names.join(", ")) : "");
+    }
+    return [el("div", { class: "pchips-row" }, chips), el("p", { class: "pdesc" }, desc),
+      TV && undoList ? el("div", { class: "pundo" }, el("span", null, t("web_list_replaced")),
+        button({ class: "btn ghost", "data-key": "undo-list", onclick: undoList.undo }, t("web_undo"))) : null];
   }
+  function pickPreset(k, onChange) {
+    if (prefs.preset === k) return;
+    var before = prefs.leagues.slice(), own = prefs.preset === CUSTOM;
+    prefs.preset = k; save();
+    var changed = before.filter(function (x) { return prefs.leagues.indexOf(x) < 0; })
+      .concat(prefs.leagues.filter(function (x) { return before.indexOf(x) < 0; }));
+    // A list made by hand isn't lost to a click: « Liste remplacée · Annuler » for 5 s; on the TV a line under the
+    // chips that ▼ reaches (no long press; a toast can't take the remote's focus).
+    var undo = function () {
+      clearUndo(); prefs.preset = CUSTOM; prefs.leagues = before.slice(); save(); render(); flashLeagues(changed);
+      if (TV) focusKey("preset-" + k);
+    };
+    if (own && TV) {
+      clearUndo();
+      undoList = { undo: undo, timer: setTimeout(function () {
+        var had = document.activeElement && document.activeElement.getAttribute("data-key") === "undo-list";
+        undoList = null;
+        if (view.name === "settings") { render(); if (had) focusKey("preset-" + prefs.preset); }
+      }, 5000) };
+    }
+    onChange(); flashLeagues(changed);
+    if (own && !TV) toastAction(t("web_list_replaced"), t("web_undo"), undo);
+  }
+  var undoList = null;
+  function clearUndo() { if (undoList) clearTimeout(undoList.timer); undoList = null; }
+  /** A short glow on the tiles that just went on or off. */
+  function flashLeagues(keys) {
+    keys.forEach(function (k) {
+      var e = app.querySelector('[data-key="pick-' + k + '"]');
+      if (!e) return;
+      e.classList.remove("flash"); void e.offsetWidth; e.classList.add("flash");
+      setTimeout(function () { e.classList.remove("flash"); }, 700);
+    });
+  }
+
   /** The feed's commentary languages, and the app's own even with no video in it yet. */
   var OWN_NAMES = { en: "English", fr: "Français", de: "Deutsch", es: "Español", it: "Italiano", pt: "Português", nl: "Nederlands",
     tr: "Türkçe", el: "Ελληνικά", ja: "日本語", th: "ไทย", vi: "Tiếng Việt", ar: "العربية" };
@@ -2170,14 +2214,16 @@
     return sel;
   }
   function settingsView() {
-    var page = el("div", { class: "page" });
+    var page = el("div", { class: "page settings" });
     page.appendChild(el("div", { class: "bar" },
       button({ class: "icon-btn", "aria-label": t("back"), "data-key": "back", html: ICON.back, onclick: back })));
     page.appendChild(el("h1", null, t("settings")));
     if (!feed) { page.appendChild(el("p", { class: "muted" }, t("loading"))); return page; }
 
-    page.appendChild(el("div", { class: "section" }, el("h2", null, t("presets_t")), el("p", null, t(TV ? "presets_h" : MOUSE ? "web_presets_h_mouse" : "phone_presets_h")), presetOptions(render)));
-    page.appendChild(el("div", { class: "section" }, el("h2", null, t("leagues")), el("p", null, t("phone_leagues_h")), leagueChips(render)));
+    // The presets on one line over the leagues they light up (the user: « ils doivent tenir sur une barre et chaque
+    // clic illumine les ligues sélectionnées »), one section.
+    page.appendChild(el("div", { class: "section" }, el("h2", null, t("leagues")), el("p", null, t("phone_leagues_h")),
+      presetBar(render), leagueChips(render)));
     var shown = followed();
     if (shown.length > 1) {
       page.appendChild(el("div", { class: "section" }, el("h2", null, t("order_title")),
@@ -2251,8 +2297,8 @@
   function tvTabBody() {
     if (!feed) return [el("p", { class: "muted" }, feedError ? t("feed_error", feedError) : t("loading"))];
     if (tvTab === "leagues") {
-      var out = [tvSection(t("presets_t"), t("presets_h"), presetOptions(render)),
-        tvSection(t("leagues"), t("leagues_h"), el("div", { class: "tvs-leagues" }, leagueChips(render)))];
+      var out = [tvSection(t("leagues"), t("leagues_h"), el("div", { class: "tvs-presets" }, presetBar(render),
+        el("div", { class: "tvs-leagues" }, leagueChips(render))))];
       if (followed().length > 1) out.push(tvSection(t("order_title"), t("order_h"), tvOrder()));
       return out;
     }
