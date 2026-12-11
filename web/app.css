@@ -400,16 +400,9 @@ html.tv .dur, html.tv .badge { padding: .1rem .5rem; }
 html.tv .league { font-size: .92rem; }  /* date, dot and league on one line of a quarter-width card */
 html.tv .chip .n { width: 1.6rem; height: 1.6rem; font-size: .85rem; }  /* a number in a badge: bold, on its own disc */
 
-/* Presets (Settings › Leagues, first run): name, what it holds, its size. The country's league is
-   named only on the focused or pointed one. */
-.presets .option .count { color: var(--accent); margin-top: 4px; font-size: .85rem; }
-.presets .option .home { display: none; font-style: normal; }
-.presets .option:focus .home, .presets .option:hover .home { display: inline; }
-@media (min-width: 600px) { .presets { grid-template-columns: minmax(0, 1fr); max-width: 40rem; } }
 .link { background: none; border: 0; color: var(--muted); font: inherit; padding: 6px 10px; margin-left: -10px; border-radius: 8px; cursor: pointer; }
 .link:hover { color: #fff; }
 html.tv .link:focus { background: #fff; color: var(--bg); box-shadow: none; }
-html.tv .presets .option .count { font-size: 1rem; }
 
 /* Settings › Leagues: four compact tiles a row (two on a phone). Followed: the league's colour fading
    out, a green outline, its place on the home screen; not followed: dark, a stripe of its colour. */
@@ -635,9 +628,6 @@ html.tv .tvs-tab.focusable:focus { box-shadow: none; background: #fff; color: va
 .tvs .option { border-radius: calc(12 * var(--dp)); padding: calc(8 * var(--dp)) calc(16 * var(--dp)); border-width: calc(2 * var(--dp)); }
 .tvs .option b { font-size: calc(17 * var(--dp)); }
 .tvs .option span { font-size: calc(13 * var(--dp)); line-height: 1.25; }
-.tvs .presets { display: flex; flex-direction: column; gap: calc(10 * var(--dp)); }
-.tvs .presets .option { width: calc(600 * var(--dp)); min-height: calc(84 * var(--dp)); justify-content: center; }
-.tvs .presets .option .count { color: var(--accent); font-size: calc(12 * var(--dp)); margin-top: calc(2 * var(--dp)); }
 .tvs-tile { width: calc(200 * var(--dp)); min-height: calc(84 * var(--dp)); justify-content: center; }
 .tvs-tile.wide { width: calc(320 * var(--dp)); }
 /* The leagues: four 160dp tiles a row, a group title with its "all" link. */
@@ -976,3 +966,10 @@ html:not(.tv) .page.settings .section > p, html:not(.tv) .page.settings .pdesc {
 #toast.act { pointer-events: auto; padding: 4px 6px 4px 18px; display: inline-flex; align-items: center; }
 #toast .toast-act { background: none; border: 0; color: var(--accent); font: inherit; font-weight: 700; min-height: 44px; padding: 0 12px; cursor: pointer; border-radius: 999px; }
 #toast .toast-act:focus-visible { outline: 2px solid var(--accent); }
+
+/* /tv: the presets' line (the user, 11 Dec 2026), sized for the room. */
+html.tv .tvs-presets .pchips { gap: calc(10 * var(--dp)); }
+html.tv .tvs-presets .pchips .chip { min-height: calc(52 * var(--dp)); padding: 0 calc(24 * var(--dp)); font-size: calc(18 * var(--dp)); }
+html.tv .tvs-presets .pdesc { font-size: calc(14 * var(--dp)); margin: calc(10 * var(--dp)) 0 calc(14 * var(--dp)); }
+html.tv .pundo { display: flex; align-items: center; gap: calc(12 * var(--dp)); margin: 0 0 calc(16 * var(--dp)); font-size: calc(15 * var(--dp)); }
+html.tv .tvs-presets .pchips-row { overflow: visible; }
