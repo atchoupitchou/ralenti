@@ -232,7 +232,7 @@ fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, o
             }
             // After the first day: the competitions not followed, a few by name (0.20).
             if (leagueKey == null && day == shown.first().first) {
-                val others = feed?.leagues.orEmpty().filter { it.key !in prefs.leagues }
+                val others = feed?.leagues.orEmpty().filter { it.key !in prefs.leagues }.sortedBy { it.sport != followed.firstOrNull()?.sport }
                 if (others.isNotEmpty()) item(key = "more") {
                     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).clip(RoundedCornerShape(14.dp))
                         .border(1.dp, PanelHi, RoundedCornerShape(14.dp)).clickable(onClick = onSettings).padding(14.dp)) {

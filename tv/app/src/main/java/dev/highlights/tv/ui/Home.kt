@@ -204,7 +204,7 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
     }
     val byId = remember(shelves) { shelves.flatMap { it.items }.associateBy { it.first.id } }
     // « + N autres ligues » at the end of the first row: the feed's competitions not followed, a few named (0.20).
-    val notFollowed = remember(feed, prefs.leagues) { feed.leagues.filter { it.key !in prefs.leagues } }
+    val notFollowed = remember(feed, prefs.leagues) { feed.leagues.filter { it.key !in prefs.leagues }.sortedBy { it.sport != followed.firstOrNull()?.sport } }
     val moreRow = if (leagueKey == null && notFollowed.isNotEmpty()) shelves.firstOrNull { it.items.isNotEmpty() }?.key else null
 
     // Back from YouTube or another screen: focus the game we left from (first row that has it), else the newest.
@@ -635,11 +635,11 @@ private fun MoreLeaguesCard(others: List<League>, onClick: () -> Unit) {
         border = ClickableSurfaceDefaults.border(border = Border(BorderStroke(1.5.dp, Muted.copy(alpha = 0.5f)), shape = RoundedCornerShape(10.dp))),
         scale = ClickableSurfaceDefaults.scale(focusedScale = 1.04f),
     ) {
-        Column(Modifier.fillMaxSize().padding(14.dp), verticalArrangement = Arrangement.Center) {
+        Column(Modifier.fillMaxSize().padding(horizontal = 14.dp, vertical = 8.dp), verticalArrangement = Arrangement.Center) {
             Text(ctx.resources.getQuantityString(R.plurals.more_leagues_n, others.size, others.size),
-                fontFamily = Condensed, fontSize = 20.sp, maxLines = 1)
-            Text(others.take(3).joinToString(" · ") { it.name }, fontSize = 13.sp, maxLines = 2,
-                overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 4.dp).graphicsLayer { alpha = 0.75f })
+                fontFamily = Condensed, fontSize = 18.sp, lineHeight = 19.sp, maxLines = 2)
+            Text(others.take(3).joinToString(" · ") { it.name }, fontSize = 12.sp, maxLines = 1,
+                overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp).graphicsLayer { alpha = 0.75f })
         }
     }
 }
