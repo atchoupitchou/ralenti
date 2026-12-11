@@ -1749,7 +1749,8 @@ def index_page(leagues: list[dict]) -> str:
         past = [(l, gs) for l, gs in x["rounds"].items() if any(g.get("videos") for g in gs)
                 and not (x["current"] and l == round_label(x["current"][0]))]
         best = must_see(past[0][1]) if past else None
-        miss = (f'{e(short_label(past[0][0]))} · <b>{e(game_name(best))}</b>' if best else "")
+        miss = (f'{e(short_label(past[0][0]))} · <b><bdi dir="ltr">{e(game_name(best))}</bdi></b>' if best and rtl() else
+                f'{e(short_label(past[0][0]))} · <b>{e(game_name(best))}</b>' if best else "")  # rtl: « Rennes – Brest 4-3 » kept in order
         cs = x["current"]
         if cs:
             own = french(x["games"], to_come[lg])
