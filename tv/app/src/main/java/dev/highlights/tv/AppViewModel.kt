@@ -171,7 +171,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         _state.update { it.copy(vpnOn = Launcher.vpnConnected(getApplication())) }
         if (countryJob?.isActive == true) return
         countryJob = viewModelScope.launch {
-            Geo.country(client)?.let { cc -> _state.update { it.copy(country = cc) } }
+            Geo.country(client)?.let { cc ->
+                _state.update { it.copy(country = cc) }
+                // A new install: the country's league is the one of the first country seen (0.20, UX).
+                if (_state.value.prefs.homeCountry == null) updatePrefs { it.copy(homeCountry = cc) }
+            }
         }
     }
 

@@ -20,7 +20,9 @@ data class Prefs(
     val feedUrl: String = BuildConfig.FEED_URL,
     val clubs: Map<String, Set<String>> = emptyMap(),  // league -> clubs shown; no entry = all of them
     val onlyHere: Boolean = true,         // local: hide what YouTube blocks in the country it sees us in
-    val testChannel: Boolean = false,     // hidden: also offer test versions (7 presses on the version number)
+    val testChannel: Boolean = false,
+    // The country whose league joins Essential and Scout: the first one 📍 saw (0.20), fixed so a VPN doesn't move it.
+    val homeCountry: String? = null,     // hidden: also offer test versions (7 presses on the version number)
 ) {
     /** The language whose highlights come first: the chosen one, else the app's. */
     val videoLang: String get() = language ?: java.util.Locale.getDefault().language
@@ -62,6 +64,8 @@ class PrefsStore(context: Context) {
             onlyHere = if (sp.contains("only_here")) sp.getBoolean("only_here", d.onlyHere) else !sp.getBoolean("onboarded", false),
             vpnPackage = sp.getString("vpnPackage", null),
             testChannel = sp.getBoolean("test_channel", false),
+            // Set up before 0.20: the device's region, as then, so nobody's list moves.
+            homeCountry = sp.getString("home_country", null) ?: deviceCountry().takeIf { sp.getBoolean("onboarded", false) },
             // The feed's first home, saved by earlier versions: now the app's own domain.
             feedUrl = sp.getString("feedUrl", d.feedUrl)!!
                 .let { if (it == "https://atchoupitchou.github.io/ralenti/feed.json") d.feedUrl else it },
@@ -93,6 +97,7 @@ class PrefsStore(context: Context) {
             .putString("quality", p.quality)
             .putBoolean("subtitles", p.subtitles)
             .putString("vpnPackage", p.vpnPackage)
+            .putString("home_country", p.homeCountry)
             .putString("feedUrl", p.feedUrl)
             // "ligue1=PSG,OM;ucl=ligue1:PSG": keys never hold = , or ;
             .putString("clubs", p.clubs.entries.joinToString(";") { (lg, keys) -> lg + "=" + keys.joinToString(",") })

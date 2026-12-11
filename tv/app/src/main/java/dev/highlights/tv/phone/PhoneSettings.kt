@@ -66,6 +66,7 @@ import dev.highlights.tv.data.CUSTOM
 import dev.highlights.tv.data.PRESETS
 import dev.highlights.tv.data.PresetPlan
 import dev.highlights.tv.data.presetLeagues
+import dev.highlights.tv.data.presetCountry
 import dev.highlights.tv.data.gamesPerWeek
 import dev.highlights.tv.ui.presetName
 import dev.highlights.tv.ui.presetHint
@@ -395,7 +396,7 @@ private fun PresetChips(state: UiState, onPick: (String) -> Unit) {
         }
     }
     val plan = if (p.preset == CUSTOM) PresetPlan(p.customLeagues.ifEmpty { p.leagues }.filter { it in names }, emptyList())
-        else presetLeagues(p.preset, state.allFeed)
+        else presetLeagues(p.preset, state.allFeed, p.presetCountry)
     val home = plan.added.mapNotNull { names[it] }.takeIf { it.isNotEmpty() }
         ?.let { stringResource(R.string.preset_home, it.joinToString(", ")) }
     Text(listOfNotNull(stringResource(presetHint(p.preset)), home).joinToString(" "), color = Muted, fontSize = 14.sp)

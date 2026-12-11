@@ -26,7 +26,10 @@ private val BUILT_IN_HOME = mapOf(
 /** [leagues]: the home rows in order. [added]: the country's leagues the preset itself lacks. */
 class PresetPlan(val leagues: List<String>, val added: List<String>)
 
-/** The device's country, which picks the league added to Essential and Scout. */
+/** The country whose league joins Essential and Scout: 📍's first, else (not seen yet) the device's region. */
+val Prefs.presetCountry: String get() = homeCountry ?: deviceCountry()
+
+/** The device's region: the country's league until 📍 is known. */
 fun deviceCountry(): String = java.util.Locale.getDefault().country.uppercase()
 
 /**
@@ -54,7 +57,7 @@ fun presetLeagues(preset: String, feed: Feed?, country: String = deviceCountry()
  * so that trying a preset and coming back to Custom gives it back.
  */
 fun settlePreset(p: Prefs, feed: Feed?): Prefs = when {
-    p.preset != CUSTOM -> presetLeagues(p.preset, feed).leagues.let { if (it == p.leagues) p else p.copy(leagues = it) }
+    p.preset != CUSTOM -> presetLeagues(p.preset, feed, p.presetCountry).leagues.let { if (it == p.leagues) p else p.copy(leagues = it) }
     p.customLeagues != p.leagues -> p.copy(customLeagues = p.leagues)
     else -> p
 }
