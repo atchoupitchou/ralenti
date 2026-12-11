@@ -394,6 +394,7 @@ def _video(r: sqlite3.Row, c) -> dict:
         "embed": r["embeddable"] != 0,
         "region": json.loads(r["region"]) if r["region"] else None,
         "region_checked": r["region_checked"],
+        "views": r["views"],  # the team pages' clubs row ranks the clubs by them
     }
 
 

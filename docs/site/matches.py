@@ -1646,6 +1646,11 @@ BADGES = {"ligue1": ("L1", "#091C3E", "France"), "epl": ("PL", "#3D195B", "Angle
 CUPS = {"ucl", "uel", "uecl"}
 
 INDEX_CSS = """
+.clubs { display: flex; flex-wrap: wrap; gap: .5rem; margin: .4rem 0 .6rem; }
+.clubs a { padding: .5rem .9rem; border-radius: 12px; background: var(--panel); color: #fff; font-weight: 600; text-decoration: none; }
+.clubs a:hover { background: #ffffff1a; }
+.clubs-all summary { cursor: pointer; color: var(--accent); font-weight: 600; margin: .2rem 0 .4rem; list-style: none; }
+.clubs-all summary::-webkit-details-marker { display: none; } .clubs-all[open] summary { display: none; }
 .syn2 { color: #9aa59f; margin: .2rem 0 1.2rem; } .syn2 b { color: #fff; }
 .bd { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 8px; color: #fff;
   font: 700 .72rem/1 Barlow, system-ui, sans-serif; flex: none; }
@@ -1823,6 +1828,18 @@ def index_page(leagues: list[dict]) -> str:
               (gn[2], [x for x in rest if x["league"] not in CUPS and not x["current"]])]
     table = "".join(f'<h2 class="grp">{g}</h2><div class="cards">' + "".join(line(x) for x in xs) + "</div>"
                     for g, xs in groups if xs)
+    # The clubs of the page's country's league (UX: no « most followed » promise), by the views of their
+    # highlights this season: eight, then all of them.
+    club_row = ""
+    for lg in NEAR.get(L, ())[:1]:
+        xs = TEAM_RANK.get(lg) or []
+        if len(xs) >= 4:
+            chip = lambda x: f'<a href="{team_url(x[2])}">{e(x[1])}</a>'
+            club_row = (f'<h2 class="grp">{e(tt("clubs_of", league=league_names(lg)[0]))}</h2>'
+                        f'<div class="clubs">{"".join(chip(x) for x in xs[:8])}</div>'
+                        + (f'<details class="clubs-all"><summary>{e(tt("all_clubs"))}</summary>'
+                           f'<div class="clubs">{"".join(chip(x) for x in sorted(xs[8:], key=lambda x: norm_name(x[1])))}</div></details>'
+                           if len(xs) > 8 else ""))
     matches = explore()
     cta, disc = (("Tous ces résumés sur ta télé, dans l’ordre de tes ligues.", "Découvrir Ralenti") if fr else
                  (T("cta_list"), T("discover")))
@@ -1833,6 +1850,7 @@ def index_page(leagues: list[dict]) -> str:
 {find}
 {week}
 {table}
+{club_row}
 <div class="cta"><span>{cta}</span><a class="btn" href="{home()}">{disc}</a></div>
 <script>{FIND_JS}</script>"""
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -2117,6 +2135,7 @@ def team_pages(out: Path, urls: list) -> int:
         slugs[slug] = cid
         c["slug"], c["name"] = slug, name
     TEAM_INDEX.clear()
+    TEAM_RANK.clear()
     lags = league_lags()
     for cid, c in clubs.items():
         if "slug" not in c:
@@ -2135,6 +2154,8 @@ def team_pages(out: Path, urls: list) -> int:
         f.write_text(team_page(c["slug"], c["name"], games, up, image, lags), encoding="utf-8")
         urls.append((f"{SITE}{team_url(c['slug'])}", None))
         TEAM_INDEX[cid] = c["slug"]
+        views = sum(v.get("views") or 0 for g in games for v in g["videos"])
+        TEAM_RANK.setdefault(cid.split(":")[0], []).append((views, c["name"], c["slug"]))
         written += 1
     return written
 
@@ -2173,6 +2194,7 @@ def team_link(league: str, t: dict) -> str:
     slug = CLUB_SLUG.get(team_id(league, t["key"])) if t.get("key") else None
     return f'<a class="tl" href="{team_url(slug)}">{e(t["name"])}</a>' if slug else e(t["name"])
 TEAM_INDEX: dict[str, str] = {}  # club key -> its page's slug, for the links to it
+TEAM_RANK: dict[str, list[tuple[int, str, str]]] = {}  # league -> its clubs (views of their highlights, name, slug), most watched first
 
 
 def build(data: Path, out: Path, preview: bool, min_channels: int = 1) -> int:
@@ -2287,6 +2309,8 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
                           "rounds": whole_rounds(with_schedule([m for _, m in games], schedule))})
     root.mkdir(parents=True, exist_ok=True)
     written += team_pages(out, urls)
+    for xs in TEAM_RANK.values():
+        xs.sort(key=lambda x: (-x[0], norm_name(x[1])))
     TEAM_POOL.clear()
     LEAGUE_ETA.clear()
     if shown:
