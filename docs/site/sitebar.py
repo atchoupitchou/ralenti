@@ -67,8 +67,11 @@ def home(lang: str) -> str:
 MATCH_LANGS = {"fr", "en", "es", "pt", "pt-BR", "de", "it", "nl", "tr", "ja", "th", "vi", "el", "ar"}
 
 
-def site_bar(lang: str, up: str, pages: dict = None) -> tuple:
-    """(html, css) of the bar for a page in lang; up leads from the page to the site's root."""
+def site_bar(lang: str, up: str, pages: dict = None, split: bool = False) -> tuple:
+    """(html, css) of the bar for a page in lang; up leads from the page to the site's root, the script inline.
+    split=True: (html, css, js), the js the same for every page and language, for a shared file loaded with defer
+    (the match pages: 4.6 KB less on each). It reads the page's language from data-lang and the pages in the other
+    languages from the language menu's links."""
     pages = pages if pages is not None else {l: up + home(l) for l, _ in NAMES}
     m, i, o, lab, menu, _, _ = T[lang]
     links = (f'<a href="{up}{home(lang) if lang in MATCH_LANGS else ""}match/">{escape(m)}</a>'
@@ -101,14 +104,27 @@ def site_bar(lang: str, up: str, pages: dict = None) -> tuple:
     </div>
   </div>
 </header>
-<script>{SCRIPT.replace("$pages", json.dumps(pages)).replace("$hints", json.dumps(hints, ensure_ascii=False)).replace("$lang", lang)}</script>
 """
-    return html, CSS + _mirror(CSS)
+    css = CSS + _mirror(CSS)
+    if split:
+        return html, css, script(HINTS)
+    return html + f"<script>{script(hints)}</script>\n", css
+
+
+# The browser-language line's texts for every language, for the shared script.
+HINTS = {l: T[l][5:7] for l, _ in NAMES}
+
+
+def script(hints: dict) -> str:
+    """The bar's script; hints: {lang: (line, switch)} of the languages it may offer."""
+    return SCRIPT.replace("$hints", json.dumps(hints, ensure_ascii=False))
 
 
 SCRIPT = """
 (function () {
-  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  var bar = document.querySelector("header.sb");
+  if (!bar) return;
+  var all = bar.querySelectorAll("details"), lang = bar.getAttribute("data-lang");
   // A link to an anchor lands below the bar, whatever its height (one line or two).
   function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
   pad(); window.addEventListener("resize", pad);
@@ -136,19 +152,21 @@ SCRIPT = """
     a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
   });
   // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
-  var pages = $pages, hints = $hints, pick;
+  // This page in the site's other languages: the language menu's links.
+  var pages = {}, hints = $hints, pick;
+  [].forEach.call(bar.querySelectorAll(".sb-menu a[hreflang]"), function (a) { pages[a.getAttribute("hreflang")] = a.getAttribute("href"); });
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "$lang"; })[0];
-  if (!want || want === "$lang" || !hints[want]) return;
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+  if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
   line.appendChild(document.createTextNode(hints[want][0] + " · "));
   go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
   go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
   no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
-  no.addEventListener("click", function () { try { localStorage.setItem("lang", "$lang"); } catch (e) {} line.remove(); });
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", lang); } catch (e) {} line.remove(); });
   line.appendChild(go); line.appendChild(no);
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);

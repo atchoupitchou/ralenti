@@ -129,7 +129,9 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 </header>
 <script>
 (function () {
-  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  var bar = document.querySelector("header.sb");
+  if (!bar) return;
+  var all = bar.querySelectorAll("details"), lang = bar.getAttribute("data-lang");
   // A link to an anchor lands below the bar, whatever its height (one line or two).
   function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
   pad(); window.addEventListener("resize", pad);
@@ -157,19 +159,21 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
     a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
   });
   // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
-  var pages = {"de": "/de/", "en": "/en/", "es": "/es/", "fr": "/", "it": "/it/", "nl": "/nl/", "pt": "/pt/", "pt-BR": "/pt-br/", "vi": "/vi/", "tr": "/tr/", "el": "/el/", "ar": "/ar/", "th": "/th/", "ja": "/ja/"}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  // This page in the site's other languages: the language menu's links.
+  var pages = {}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  [].forEach.call(bar.querySelectorAll(".sb-menu a[hreflang]"), function (a) { pages[a.getAttribute("hreflang")] = a.getAttribute("href"); });
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "fr"; })[0];
-  if (!want || want === "fr" || !hints[want]) return;
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+  if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
   line.appendChild(document.createTextNode(hints[want][0] + " · "));
   go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
   go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
   no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
-  no.addEventListener("click", function () { try { localStorage.setItem("lang", "fr"); } catch (e) {} line.remove(); });
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", lang); } catch (e) {} line.remove(); });
   line.appendChild(go); line.appendChild(no);
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);
@@ -195,7 +199,9 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 </header>
 <script>
 (function () {
-  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  var bar = document.querySelector("header.sb");
+  if (!bar) return;
+  var all = bar.querySelectorAll("details"), lang = bar.getAttribute("data-lang");
   // A link to an anchor lands below the bar, whatever its height (one line or two).
   function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
   pad(); window.addEventListener("resize", pad);
@@ -223,19 +229,21 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
     a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
   });
   // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
-  var pages = {"de": "/de/", "en": "/en/", "es": "/es/", "fr": "/", "it": "/it/", "nl": "/nl/", "pt": "/pt/", "pt-BR": "/pt-br/", "vi": "/vi/", "tr": "/tr/", "el": "/el/", "ar": "/ar/", "th": "/th/", "ja": "/ja/"}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  // This page in the site's other languages: the language menu's links.
+  var pages = {}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  [].forEach.call(bar.querySelectorAll(".sb-menu a[hreflang]"), function (a) { pages[a.getAttribute("hreflang")] = a.getAttribute("href"); });
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "en"; })[0];
-  if (!want || want === "en" || !hints[want]) return;
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+  if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
   line.appendChild(document.createTextNode(hints[want][0] + " · "));
   go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
   go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
   no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
-  no.addEventListener("click", function () { try { localStorage.setItem("lang", "en"); } catch (e) {} line.remove(); });
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", lang); } catch (e) {} line.remove(); });
   line.appendChild(go); line.appendChild(no);
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);
@@ -261,7 +269,9 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 </header>
 <script>
 (function () {
-  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  var bar = document.querySelector("header.sb");
+  if (!bar) return;
+  var all = bar.querySelectorAll("details"), lang = bar.getAttribute("data-lang");
   // A link to an anchor lands below the bar, whatever its height (one line or two).
   function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
   pad(); window.addEventListener("resize", pad);
@@ -289,19 +299,21 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
     a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
   });
   // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
-  var pages = {"de": "/de/", "en": "/en/", "es": "/es/", "fr": "/", "it": "/it/", "nl": "/nl/", "pt": "/pt/", "pt-BR": "/pt-br/", "vi": "/vi/", "tr": "/tr/", "el": "/el/", "ar": "/ar/", "th": "/th/", "ja": "/ja/"}, hints = {"en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  // This page in the site's other languages: the language menu's links.
+  var pages = {}, hints = {"en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  [].forEach.call(bar.querySelectorAll(".sb-menu a[hreflang]"), function (a) { pages[a.getAttribute("hreflang")] = a.getAttribute("href"); });
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "de"; })[0];
-  if (!want || want === "de" || !hints[want]) return;
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+  if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
   line.appendChild(document.createTextNode(hints[want][0] + " · "));
   go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
   go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
   no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
-  no.addEventListener("click", function () { try { localStorage.setItem("lang", "de"); } catch (e) {} line.remove(); });
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", lang); } catch (e) {} line.remove(); });
   line.appendChild(go); line.appendChild(no);
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);
@@ -327,7 +339,9 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 </header>
 <script>
 (function () {
-  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  var bar = document.querySelector("header.sb");
+  if (!bar) return;
+  var all = bar.querySelectorAll("details"), lang = bar.getAttribute("data-lang");
   // A link to an anchor lands below the bar, whatever its height (one line or two).
   function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
   pad(); window.addEventListener("resize", pad);
@@ -355,19 +369,21 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
     a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
   });
   // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
-  var pages = {"de": "/de/", "en": "/en/", "es": "/es/", "fr": "/", "it": "/it/", "nl": "/nl/", "pt": "/pt/", "pt-BR": "/pt-br/", "vi": "/vi/", "tr": "/tr/", "el": "/el/", "ar": "/ar/", "th": "/th/", "ja": "/ja/"}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  // This page in the site's other languages: the language menu's links.
+  var pages = {}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  [].forEach.call(bar.querySelectorAll(".sb-menu a[hreflang]"), function (a) { pages[a.getAttribute("hreflang")] = a.getAttribute("href"); });
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "es"; })[0];
-  if (!want || want === "es" || !hints[want]) return;
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+  if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
   line.appendChild(document.createTextNode(hints[want][0] + " · "));
   go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
   go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
   no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
-  no.addEventListener("click", function () { try { localStorage.setItem("lang", "es"); } catch (e) {} line.remove(); });
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", lang); } catch (e) {} line.remove(); });
   line.appendChild(go); line.appendChild(no);
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);
@@ -393,7 +409,9 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 </header>
 <script>
 (function () {
-  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  var bar = document.querySelector("header.sb");
+  if (!bar) return;
+  var all = bar.querySelectorAll("details"), lang = bar.getAttribute("data-lang");
   // A link to an anchor lands below the bar, whatever its height (one line or two).
   function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
   pad(); window.addEventListener("resize", pad);
@@ -421,19 +439,21 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
     a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
   });
   // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
-  var pages = {"de": "/de/", "en": "/en/", "es": "/es/", "fr": "/", "it": "/it/", "nl": "/nl/", "pt": "/pt/", "pt-BR": "/pt-br/", "vi": "/vi/", "tr": "/tr/", "el": "/el/", "ar": "/ar/", "th": "/th/", "ja": "/ja/"}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  // This page in the site's other languages: the language menu's links.
+  var pages = {}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  [].forEach.call(bar.querySelectorAll(".sb-menu a[hreflang]"), function (a) { pages[a.getAttribute("hreflang")] = a.getAttribute("href"); });
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "it"; })[0];
-  if (!want || want === "it" || !hints[want]) return;
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+  if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
   line.appendChild(document.createTextNode(hints[want][0] + " · "));
   go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
   go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
   no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
-  no.addEventListener("click", function () { try { localStorage.setItem("lang", "it"); } catch (e) {} line.remove(); });
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", lang); } catch (e) {} line.remove(); });
   line.appendChild(go); line.appendChild(no);
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);
@@ -459,7 +479,9 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 </header>
 <script>
 (function () {
-  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  var bar = document.querySelector("header.sb");
+  if (!bar) return;
+  var all = bar.querySelectorAll("details"), lang = bar.getAttribute("data-lang");
   // A link to an anchor lands below the bar, whatever its height (one line or two).
   function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
   pad(); window.addEventListener("resize", pad);
@@ -487,19 +509,21 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
     a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
   });
   // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
-  var pages = {"de": "/de/", "en": "/en/", "es": "/es/", "fr": "/", "it": "/it/", "nl": "/nl/", "pt": "/pt/", "pt-BR": "/pt-br/", "vi": "/vi/", "tr": "/tr/", "el": "/el/", "ar": "/ar/", "th": "/th/", "ja": "/ja/"}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  // This page in the site's other languages: the language menu's links.
+  var pages = {}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  [].forEach.call(bar.querySelectorAll(".sb-menu a[hreflang]"), function (a) { pages[a.getAttribute("hreflang")] = a.getAttribute("href"); });
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "pt"; })[0];
-  if (!want || want === "pt" || !hints[want]) return;
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+  if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
   line.appendChild(document.createTextNode(hints[want][0] + " · "));
   go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
   go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
   no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
-  no.addEventListener("click", function () { try { localStorage.setItem("lang", "pt"); } catch (e) {} line.remove(); });
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", lang); } catch (e) {} line.remove(); });
   line.appendChild(go); line.appendChild(no);
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);
@@ -525,7 +549,9 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 </header>
 <script>
 (function () {
-  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  var bar = document.querySelector("header.sb");
+  if (!bar) return;
+  var all = bar.querySelectorAll("details"), lang = bar.getAttribute("data-lang");
   // A link to an anchor lands below the bar, whatever its height (one line or two).
   function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
   pad(); window.addEventListener("resize", pad);
@@ -553,19 +579,21 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
     a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
   });
   // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
-  var pages = {"de": "/de/", "en": "/en/", "es": "/es/", "fr": "/", "it": "/it/", "nl": "/nl/", "pt": "/pt/", "pt-BR": "/pt-br/", "vi": "/vi/", "tr": "/tr/", "el": "/el/", "ar": "/ar/", "th": "/th/", "ja": "/ja/"}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  // This page in the site's other languages: the language menu's links.
+  var pages = {}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  [].forEach.call(bar.querySelectorAll(".sb-menu a[hreflang]"), function (a) { pages[a.getAttribute("hreflang")] = a.getAttribute("href"); });
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "pt-BR"; })[0];
-  if (!want || want === "pt-BR" || !hints[want]) return;
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+  if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
   line.appendChild(document.createTextNode(hints[want][0] + " · "));
   go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
   go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
   no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
-  no.addEventListener("click", function () { try { localStorage.setItem("lang", "pt-BR"); } catch (e) {} line.remove(); });
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", lang); } catch (e) {} line.remove(); });
   line.appendChild(go); line.appendChild(no);
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);
@@ -591,7 +619,9 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 </header>
 <script>
 (function () {
-  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  var bar = document.querySelector("header.sb");
+  if (!bar) return;
+  var all = bar.querySelectorAll("details"), lang = bar.getAttribute("data-lang");
   // A link to an anchor lands below the bar, whatever its height (one line or two).
   function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
   pad(); window.addEventListener("resize", pad);
@@ -619,19 +649,21 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
     a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
   });
   // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
-  var pages = {"de": "/de/", "en": "/en/", "es": "/es/", "fr": "/", "it": "/it/", "nl": "/nl/", "pt": "/pt/", "pt-BR": "/pt-br/", "vi": "/vi/", "tr": "/tr/", "el": "/el/", "ar": "/ar/", "th": "/th/", "ja": "/ja/"}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  // This page in the site's other languages: the language menu's links.
+  var pages = {}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  [].forEach.call(bar.querySelectorAll(".sb-menu a[hreflang]"), function (a) { pages[a.getAttribute("hreflang")] = a.getAttribute("href"); });
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "nl"; })[0];
-  if (!want || want === "nl" || !hints[want]) return;
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+  if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
   line.appendChild(document.createTextNode(hints[want][0] + " · "));
   go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
   go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
   no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
-  no.addEventListener("click", function () { try { localStorage.setItem("lang", "nl"); } catch (e) {} line.remove(); });
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", lang); } catch (e) {} line.remove(); });
   line.appendChild(go); line.appendChild(no);
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);
@@ -657,7 +689,9 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 </header>
 <script>
 (function () {
-  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  var bar = document.querySelector("header.sb");
+  if (!bar) return;
+  var all = bar.querySelectorAll("details"), lang = bar.getAttribute("data-lang");
   // A link to an anchor lands below the bar, whatever its height (one line or two).
   function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
   pad(); window.addEventListener("resize", pad);
@@ -685,19 +719,21 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
     a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
   });
   // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
-  var pages = {"de": "/de/", "en": "/en/", "es": "/es/", "fr": "/", "it": "/it/", "nl": "/nl/", "pt": "/pt/", "pt-BR": "/pt-br/", "vi": "/vi/", "tr": "/tr/", "el": "/el/", "ar": "/ar/", "th": "/th/", "ja": "/ja/"}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  // This page in the site's other languages: the language menu's links.
+  var pages = {}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  [].forEach.call(bar.querySelectorAll(".sb-menu a[hreflang]"), function (a) { pages[a.getAttribute("hreflang")] = a.getAttribute("href"); });
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "tr"; })[0];
-  if (!want || want === "tr" || !hints[want]) return;
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+  if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
   line.appendChild(document.createTextNode(hints[want][0] + " · "));
   go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
   go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
   no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
-  no.addEventListener("click", function () { try { localStorage.setItem("lang", "tr"); } catch (e) {} line.remove(); });
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", lang); } catch (e) {} line.remove(); });
   line.appendChild(go); line.appendChild(no);
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);
@@ -723,7 +759,9 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 </header>
 <script>
 (function () {
-  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  var bar = document.querySelector("header.sb");
+  if (!bar) return;
+  var all = bar.querySelectorAll("details"), lang = bar.getAttribute("data-lang");
   // A link to an anchor lands below the bar, whatever its height (one line or two).
   function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
   pad(); window.addEventListener("resize", pad);
@@ -751,19 +789,21 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
     a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
   });
   // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
-  var pages = {"de": "/de/", "en": "/en/", "es": "/es/", "fr": "/", "it": "/it/", "nl": "/nl/", "pt": "/pt/", "pt-BR": "/pt-br/", "vi": "/vi/", "tr": "/tr/", "el": "/el/", "ar": "/ar/", "th": "/th/", "ja": "/ja/"}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  // This page in the site's other languages: the language menu's links.
+  var pages = {}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  [].forEach.call(bar.querySelectorAll(".sb-menu a[hreflang]"), function (a) { pages[a.getAttribute("hreflang")] = a.getAttribute("href"); });
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "el"; })[0];
-  if (!want || want === "el" || !hints[want]) return;
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+  if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
   line.appendChild(document.createTextNode(hints[want][0] + " · "));
   go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
   go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
   no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
-  no.addEventListener("click", function () { try { localStorage.setItem("lang", "el"); } catch (e) {} line.remove(); });
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", lang); } catch (e) {} line.remove(); });
   line.appendChild(go); line.appendChild(no);
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);
@@ -789,7 +829,9 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 </header>
 <script>
 (function () {
-  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  var bar = document.querySelector("header.sb");
+  if (!bar) return;
+  var all = bar.querySelectorAll("details"), lang = bar.getAttribute("data-lang");
   // A link to an anchor lands below the bar, whatever its height (one line or two).
   function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
   pad(); window.addEventListener("resize", pad);
@@ -817,19 +859,21 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
     a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
   });
   // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
-  var pages = {"de": "/de/", "en": "/en/", "es": "/es/", "fr": "/", "it": "/it/", "nl": "/nl/", "pt": "/pt/", "pt-BR": "/pt-br/", "vi": "/vi/", "tr": "/tr/", "el": "/el/", "ar": "/ar/", "th": "/th/", "ja": "/ja/"}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"]}, pick;
+  // This page in the site's other languages: the language menu's links.
+  var pages = {}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"]}, pick;
+  [].forEach.call(bar.querySelectorAll(".sb-menu a[hreflang]"), function (a) { pages[a.getAttribute("hreflang")] = a.getAttribute("href"); });
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "ja"; })[0];
-  if (!want || want === "ja" || !hints[want]) return;
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+  if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
   line.appendChild(document.createTextNode(hints[want][0] + " · "));
   go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
   go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
   no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
-  no.addEventListener("click", function () { try { localStorage.setItem("lang", "ja"); } catch (e) {} line.remove(); });
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", lang); } catch (e) {} line.remove(); });
   line.appendChild(go); line.appendChild(no);
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);
@@ -855,7 +899,9 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 </header>
 <script>
 (function () {
-  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  var bar = document.querySelector("header.sb");
+  if (!bar) return;
+  var all = bar.querySelectorAll("details"), lang = bar.getAttribute("data-lang");
   // A link to an anchor lands below the bar, whatever its height (one line or two).
   function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
   pad(); window.addEventListener("resize", pad);
@@ -883,19 +929,21 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
     a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
   });
   // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
-  var pages = {"de": "/de/", "en": "/en/", "es": "/es/", "fr": "/", "it": "/it/", "nl": "/nl/", "pt": "/pt/", "pt-BR": "/pt-br/", "vi": "/vi/", "tr": "/tr/", "el": "/el/", "ar": "/ar/", "th": "/th/", "ja": "/ja/"}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  // This page in the site's other languages: the language menu's links.
+  var pages = {}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  [].forEach.call(bar.querySelectorAll(".sb-menu a[hreflang]"), function (a) { pages[a.getAttribute("hreflang")] = a.getAttribute("href"); });
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "th"; })[0];
-  if (!want || want === "th" || !hints[want]) return;
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+  if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
   line.appendChild(document.createTextNode(hints[want][0] + " · "));
   go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
   go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
   no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
-  no.addEventListener("click", function () { try { localStorage.setItem("lang", "th"); } catch (e) {} line.remove(); });
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", lang); } catch (e) {} line.remove(); });
   line.appendChild(go); line.appendChild(no);
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);
@@ -921,7 +969,9 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 </header>
 <script>
 (function () {
-  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  var bar = document.querySelector("header.sb");
+  if (!bar) return;
+  var all = bar.querySelectorAll("details"), lang = bar.getAttribute("data-lang");
   // A link to an anchor lands below the bar, whatever its height (one line or two).
   function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
   pad(); window.addEventListener("resize", pad);
@@ -949,19 +999,21 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
     a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
   });
   // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
-  var pages = {"de": "/de/", "en": "/en/", "es": "/es/", "fr": "/", "it": "/it/", "nl": "/nl/", "pt": "/pt/", "pt-BR": "/pt-br/", "vi": "/vi/", "tr": "/tr/", "el": "/el/", "ar": "/ar/", "th": "/th/", "ja": "/ja/"}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  // This page in the site's other languages: the language menu's links.
+  var pages = {}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  [].forEach.call(bar.querySelectorAll(".sb-menu a[hreflang]"), function (a) { pages[a.getAttribute("hreflang")] = a.getAttribute("href"); });
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "vi"; })[0];
-  if (!want || want === "vi" || !hints[want]) return;
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+  if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
   line.appendChild(document.createTextNode(hints[want][0] + " · "));
   go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
   go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
   no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
-  no.addEventListener("click", function () { try { localStorage.setItem("lang", "vi"); } catch (e) {} line.remove(); });
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", lang); } catch (e) {} line.remove(); });
   line.appendChild(go); line.appendChild(no);
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);
@@ -987,7 +1039,9 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 </header>
 <script>
 (function () {
-  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  var bar = document.querySelector("header.sb");
+  if (!bar) return;
+  var all = bar.querySelectorAll("details"), lang = bar.getAttribute("data-lang");
   // A link to an anchor lands below the bar, whatever its height (one line or two).
   function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
   pad(); window.addEventListener("resize", pad);
@@ -1015,19 +1069,21 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
     a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
   });
   // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
-  var pages = {"de": "/de/", "en": "/en/", "es": "/es/", "fr": "/", "it": "/it/", "nl": "/nl/", "pt": "/pt/", "pt-BR": "/pt-br/", "vi": "/vi/", "tr": "/tr/", "el": "/el/", "ar": "/ar/", "th": "/th/", "ja": "/ja/"}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  // This page in the site's other languages: the language menu's links.
+  var pages = {}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  [].forEach.call(bar.querySelectorAll(".sb-menu a[hreflang]"), function (a) { pages[a.getAttribute("hreflang")] = a.getAttribute("href"); });
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "ar"; })[0];
-  if (!want || want === "ar" || !hints[want]) return;
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+  if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
   line.appendChild(document.createTextNode(hints[want][0] + " · "));
   go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
   go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
   no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
-  no.addEventListener("click", function () { try { localStorage.setItem("lang", "ar"); } catch (e) {} line.remove(); });
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", lang); } catch (e) {} line.remove(); });
   line.appendChild(go); line.appendChild(no);
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);
