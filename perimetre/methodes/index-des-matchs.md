@@ -22,7 +22,9 @@ compétition. Une ligne de l'index contient :
 2. elle est publiée **après** le coup d'envoi ;
 3. elle est publiée **moins de 7 jours** après le coup d'envoi ;
 4. elle n'est pas une compilation : « en güzel 10 gol », « top 10 », « all goals vs », « best
-   goals », « throwback », « classic »…
+   goals », « throwback », « classic »… **À ajouter** (android, 11/12) : la présaison, « pré-temporada »
+   (et ses équivalents, « preseason », « pretemporada », « hazırlık maçı »…), qui passe le filtre ;
+   le mode index l'écarte, mais pas dans les ligues sans index.
 
 Une vidéo qui ne remplit pas ces conditions n'est pas un résumé de match : elle n'en crée jamais
 un.
@@ -97,9 +99,13 @@ garde des conditions 2 à 4 quand un calendrier de journées existe.
 | **Rien** | NBA, Pro League, Super League grecque, Coupe d'ASEAN |
 
 **Avancement :**
-- les 7 compétitions de `schedules.py` sont en mode index (android, branche `index-mode`, 6d34fd5) : 690 vidéos sur 692 rattachées ;
-- Süper Lig : branchée (index-mode, c48a831), pas publiée ;
-- NBA : branchée et vérifiée (`6f381e0`, 456 vidéos sur 456 rattachées, 3 doubles rencontres séparées) ; attend le secret GitHub et le oui.
+- **en ligne le 11 décembre 2026 (main 542be3e) :** suppression des fantômes, mode index des 7
+  compétitions de `schedules.py` (690 vidéos sur 692 rattachées), Süper Lig, NBA (456 sur 456) ;
+- premier passage : 389 rejets NBA en trop (la source lisait 30 jours, le robot 75), sans effet
+  visible ; correctif d0cf223, attend un oui ;
+- **bilan d'une semaine : vendredi 18 décembre 2026** (matchs hors index, taux de rattachement,
+  `index_rejects`, reports manqués en Süper Lig) ;
+- pages de match de ces compétitions : dans le cadre de l'option B, après ce bilan.
 
 **L'ordre de travail proposé :**
 1. **Passer en mode index les 7 compétitions qui ont déjà une source d'organisateur** (UEFA,
