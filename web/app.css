@@ -970,3 +970,34 @@ html.tv .tvs-presets .pchips .chip { min-height: calc(52 * var(--dp)); padding: 
 html.tv .tvs-presets .pdesc { font-size: calc(14 * var(--dp)); margin: calc(10 * var(--dp)) 0 calc(14 * var(--dp)); }
 html.tv .pundo { display: flex; align-items: center; gap: calc(12 * var(--dp)); margin: 0 0 calc(16 * var(--dp)); font-size: calc(15 * var(--dp)); }
 html.tv .tvs-presets .pchips-row { overflow: visible; }
+
+/* Motion in the browser (the user, 12 Dec 2026: « oui pour tous sauf le logo »; UX's five movements): a card rises
+   4 px with a lime outline in 180 ms, its picture grows 6 %, it sinks on a click in 80 ms; chips change colour in
+   160 ms; while the feed loads, grey cards shimmer, then the real ones fade in one after another. Not on the TV
+   (its focus stays as it is); nothing under reduced motion (the rule above). */
+:root { --ease-out: cubic-bezier(.2, .7, .2, 1); }
+html:not(.tv) .card { transition: transform .18s var(--ease-out), box-shadow .18s var(--ease-out), background-color .15s; }
+html:not(.tv) .thumb img { transition: transform .3s var(--ease-out); }
+html:not(.tv) .chip { transition: background-color .16s var(--ease-out), border-color .16s var(--ease-out), color .16s var(--ease-out), transform .16s var(--ease-out); }
+html:not(.tv) .chip:active { transform: scale(.95); }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.tv) .card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0, 0, 0, .5), 0 0 0 2px var(--accent); }
+  html:not(.tv) .card:hover .thumb img { transform: scale(1.06); }
+}
+html:not(.tv) .card:focus-visible { transform: translateY(-4px); }
+html:not(.tv) .card:active { transform: translateY(-1px) scale(.98); transition-duration: .08s; }
+/* Rows leave room for a card that rises, and its outline. */
+html:not(.tv) .hrow-track { padding-top: 8px; padding-bottom: 14px; margin-top: -4px; margin-bottom: -6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.shim { background: linear-gradient(100deg, #16251D 30%, #22362A 50%, #16251D 70%); background-size: 300% 100%; animation: shim 1.3s linear infinite; }
+@keyframes shim { from { background-position: 100% 0; } to { background-position: 0 0; } }
+html[dir=rtl] .shim { animation-direction: reverse; }
+.card.ph { pointer-events: none; }
+.card.ph .thumb { border-radius: var(--radius); }
+.card.ph .txt i { display: block; height: 12px; border-radius: 6px; width: 50%; margin-top: 10px; }
+.card.ph .txt i.l2 { height: 16px; width: 80%; margin-top: 8px; }
+.ph-h { display: block; height: 22px; width: 11rem; border-radius: 8px; margin: 24px 0 12px; }
+.arrive .card { animation: card-in .3s var(--ease-out) both; }
+.arrive .home-row .card:nth-child(2) { animation-delay: .05s; } .arrive .home-row .card:nth-child(3) { animation-delay: .1s; }
+.arrive .home-row .card:nth-child(4) { animation-delay: .15s; } .arrive .home-row .card:nth-child(n+5) { animation-delay: .2s; }
+@keyframes card-in { from { opacity: 0; transform: translateY(8px); } }
