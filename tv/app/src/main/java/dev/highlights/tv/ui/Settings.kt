@@ -558,7 +558,7 @@ fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: (
     LaunchedEffect(Unit) {
         // From the home's « + Ajouter des ligues »: onto the first league not followed, else the checked preset.
         if (intoLeagues) {
-            runCatching { content.scrollToItem(1) }  // the leagues' section, laid out
+            runCatching { content.scrollToItem(0) }  // the leagues' section, laid out
             repeat(10) { withFrameNanos { }; if (runCatching { leaguesAdd.requestFocus() }.isSuccess) return@LaunchedEffect }
             repeat(5) { withFrameNanos { }; if (runCatching { leaguesFirst.requestFocus() }.isSuccess) return@LaunchedEffect }
         }
@@ -638,14 +638,13 @@ private fun TabItem(tab: SettingsTab, selected: Boolean, onFocus: () -> Unit, mo
 private fun LazyListScope.leaguesTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit, first: FocusRequester, toAdd: FocusRequester,
                                      presets: PresetUi) {
     val p = state.prefs
-    item {
-        Section(stringResource(R.string.presets_t), stringResource(R.string.presets_h)) {
-            PresetLine(state, first, presets, update)
-        }
-    }
+    // One section, the presets' line on top of the grid they light (UX, as /web and /tv).
     item {
         Section(stringResource(R.string.leagues), stringResource(R.string.leagues_h)) {
-            LeaguePicker(state, p.leagues, null, toAdd = toAdd, flash = presets.flash, flashTick = presets.flashTick) { l -> update { it.copy(leagues = l) } }
+            Column(verticalArrangement = Arrangement.spacedBy(24.dp)) {
+                PresetLine(state, first, presets, update)
+                LeaguePicker(state, p.leagues, null, toAdd = toAdd, flash = presets.flash, flashTick = presets.flashTick) { l -> update { it.copy(leagues = l) } }
+            }
         }
     }
     if (p.leagues.size > 1) item {
