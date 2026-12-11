@@ -10,7 +10,7 @@
   > saison, si les premiers matchs de championnats n'ont plus leur résumé. Naturellement, en
   > récupérant le flux des nouvelles vidéos, on sait aussi quelles vidéos sont sorties du flux. »
 - **Confié à :** android (t1q) : `backend/` et `docs/site/matches.py`.
-- **Statut :** cadré ; un point attend l'utilisateur (le n° 4).
+- **Statut :** en ligne le 11 décembre 2026 (main ab22e2e) ; aucune page retirée au premier passage.
 
 ## La règle, précisément
 1. **La journée de référence,** pour chaque compétition, est la dernière journée commencée de la
