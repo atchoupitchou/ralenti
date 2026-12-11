@@ -78,6 +78,11 @@ Les conditions 2 et 3 les auraient tous écartés.
    l'inclusion des nouvelles ligues. Cela peut aller du simple ajout à la suite, jusqu'à la refonte
    complète de la page. »). Ux propose comment la compétition entre dans les pages (de l'ajout à la
    suite à la refonte) ; l'utilisateur choisit ; android et web construisent ensuite.
+   **Choix du 11 décembre 2026 (relayé par ux) : option B** pour `/match/`, avec des filtres par
+   sport, une grille et « Près de chez toi » selon la langue de la page
+   (https://claude.ai/artifact/WhYj2TEDmrSSL6vSpGy4QN). Une compétition nouvelle entre dans ce
+   cadre ; de nouvelles maquettes seulement si elle ne s'y range pas (un sport sans filtre, par
+   exemple).
 
 **Pour une compétition nouvelle,** l'étape 1 fait partie de la proposition d'ajout : pas d'index,
 pas de pages de match. L'appli peut quand même montrer les vidéos de la compétition, avec la
