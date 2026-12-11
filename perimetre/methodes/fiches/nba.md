@@ -21,4 +21,19 @@
 - **La « journée » de la NBA :** la semaine du mardi au lundi, comme dans l'appli. Elle servira à la
   règle de durée de vie des pages.
 - **Secours :** TheSportsDB Premium, à environ 9 $ par mois.
-- **Statut :** attend le compte de l'utilisateur.
+- **Vérifié par android le 11 décembre 2026** (commit `6f381e0` sur index-mode) :
+  - 251 matchs de J−30 à J+7, heure UTC exacte (00:00 UTC = 19 h à New York, pas une heure
+    manquante) ; les 30 équipes correspondent à nos clés (leurs abréviations) ;
+  - reports : champ `postponed` dans la source ;
+  - scores finaux le soir même (statut Final) ;
+  - conditions (www.balldontlie.io/terms, 20/10/2026) : usage personnel ou commercial permis, applis
+    gratuites ou payantes, sans attribution, cache permis. **Interdit :** bâtir une API ou un flux
+    de données sportives qui remplacerait le leur. Notre flux de résumés n'en est pas un ; à revoir
+    si on publiait un jour un calendrier brut ;
+  - limite de 5 requêtes par minute atteinte en essai (429) : le robot réessaie au passage suivant ;
+  - rattachement sur 28 jours : 456 vidéos sur 456, 0 rejet. 166 → 169 matchs : 3 doubles
+    rencontres fusionnées à tort sont séparées (BKN–OKC 1er et 3/12, MIN–POR 17 et 18/11, NYK–TOR
+    15 et 18/11).
+- **Reste :** le secret GitHub `BALLDONTLIE_KEY`, à ajouter par l'utilisateur (nos jetons n'ont pas
+  le droit d'écrire les secrets), puis le oui de publication.
+- **Statut :** prêt, attend le secret et le oui.

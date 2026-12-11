@@ -89,7 +89,7 @@ garde des conditions 2 à 4 quand un calendrier de journées existe.
 **Avancement :**
 - les 7 compétitions de `schedules.py` sont en mode index (android, branche `index-mode`, 6d34fd5) : 690 vidéos sur 692 rattachées ;
 - Süper Lig : branchée (index-mode, c48a831), pas publiée ;
-- NBA : fiche faite, attend un compte balldontlie (`perimetre/methodes/fiches/`).
+- NBA : branchée et vérifiée (`6f381e0`, 456 vidéos sur 456 rattachées, 3 doubles rencontres séparées) ; attend le secret GitHub et le oui.
 
 **L'ordre de travail proposé :**
 1. **Passer en mode index les 7 compétitions qui ont déjà une source d'organisateur** (UEFA,
