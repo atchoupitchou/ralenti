@@ -12,6 +12,8 @@ our team keys), at most once an hour per competition. A failure only leaves the 
 from __future__ import annotations
 
 import json
+from pathlib import Path
+import os
 import logging
 import sqlite3
 import time
@@ -26,7 +28,7 @@ log = logging.getLogger(__name__)
 
 FETCH_EVERY = 3600
 EVERY = {"j1": 86400}  # the J.League's site: once a day is plenty
-UA = "ralenti-crawler"
+UA = "ralenti-crawler (+https://ralenti.app)"  # Wikipedia asks for a way to reach us
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS ext_matches (
@@ -146,6 +148,79 @@ def saudi(now: datetime) -> list[tuple]:
             for f in _get(f"{base}/fixtures/") if f.get("kickoff_time") and f.get("event")]
 
 
+def superlig(now: datetime) -> list[tuple]:
+    """Turkish Wikipedia's template of the season's games (scope's fiche, perimetre/methodes/fiches/superlig.md):
+    each game's date, time in Turkey, round, clubs and TFF match id. While the time is not set the date is the
+    round's (its Sunday, even after the games: 28 Nov 2026 for games played from the 27th)."""
+    import re
+    year = now.year if now.month >= 7 else now.year - 1
+    page = f"Şablon:{year}-{str(year + 1)[2:]} Süper Lig maçları/maçlar"
+    q = urllib.parse.urlencode({"action": "parse", "format": "json", "prop": "wikitext", "page": page})
+    text = _get(f"https://tr.wikipedia.org/w/api.php?{q}")["parse"]["wikitext"]["*"]
+    trt = timezone(timedelta(hours=3))
+
+    def field(box: str, name: str) -> str:
+        m = re.search(rf"^\|\s*{name}\s*=\s*(.*)$", box, re.M)
+        return m.group(1).strip() if m else ""
+
+    def club(cell: str) -> list:
+        m = re.search(r"\[\[([^|\]]+)(?:\|([^\]]+))?\]\]", cell)
+        if not m:
+            return [cell or None, cell or None]
+        return [re.sub(r"\s*\(.*\)$", "", m.group(1)), m.group(2) or m.group(1)]
+
+    out = []
+    for box in text.split("{{Kapanabilir futbol maçı kutusu")[1:]:
+        day = re.search(r"\|(\d{4})\|(\d{1,2})\|(\d{1,2})", field(box, "tarih"))
+        rnd = re.match(r"\d+", field(box, "tur"))
+        if not (day and rnd):
+            continue
+        hm = re.match(r"(\d{1,2})[.:](\d\d)", field(box, "zaman"))
+        kickoff = datetime(*(int(x) for x in day.groups()), *((int(hm.group(1)), int(hm.group(2))) if hm else (0, 0)),
+                           tzinfo=trt)
+        if not hm:  # no time yet: the date is the round's nominal Sunday, its games run from the Friday
+            kickoff -= timedelta(days=3)
+        home, away = club(field(box, "takım1")), club(field(box, "takım2"))
+        mid = re.search(r"macID=(\d+)", field(box, "rapor"))
+        out.append((mid.group(1) if mid else f"{rnd.group(0)}-{home[1]}-{away[1]}", int(kickoff.timestamp()),
+                    int(rnd.group(0)), None, home, away))
+    return out
+
+
+def _balldontlie_key() -> str | None:
+    """The NBA source's key: BALLDONTLIE_KEY (the workflow's secret), else ~/.config/ralenti/balldontlie.key."""
+    key = os.environ.get("BALLDONTLIE_KEY")
+    if not key:
+        path = Path.home() / ".config/ralenti/balldontlie.key"
+        key = path.read_text().strip() if path.exists() else None
+    return key or None
+
+
+def nba(now: datetime) -> list[tuple]:
+    """balldontlie.io (scope's fiche, perimetre/methodes/fiches/nba.md): the games from 30 days back to a week
+    ahead, 100 a page; the free plan allows 5 requests a minute, so a pause between pages."""
+    key = _balldontlie_key()
+    out, cursor = [], None
+    while True:
+        q = {"start_date": (now - timedelta(days=30)).date(), "end_date": (now + timedelta(days=7)).date(),
+             "per_page": 100}
+        if cursor:
+            q["cursor"] = cursor
+        req = urllib.request.Request("https://api.balldontlie.io/v1/games?" + urllib.parse.urlencode(q),
+                                     headers={"User-Agent": UA, "Authorization": key})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            data = json.load(r)
+        for g in data.get("data", []):
+            when = g.get("datetime") or (g.get("date") or "")[:10] + "T00:00:00Z"
+            names = [[(g.get(s) or {}).get("abbreviation"), (g.get(s) or {}).get("full_name")]
+                     for s in ("home_team", "visitor_team")]
+            out.append((g["id"], _ts(when), None, "PLAYOFFS" if g.get("postseason") else None, *names))
+        cursor = (data.get("meta") or {}).get("next_cursor")
+        if not cursor:
+            return out
+        time.sleep(13)
+
+
 # data.j-league.or.jp's short names (full-width letters as it writes them) -> teams.py keys.
 J1_CLUBS = {"鹿島": "KAS", "柏": "KSW", "浦和": "URA", "FC東京": "FCT", "東京Ｖ": "VER", "町田": "MAC",
             "川崎Ｆ": "KAW", "横浜FM": "YFM", "千葉": "JEF", "水戸": "MIT", "清水": "SHI", "名古屋": "NAG",
@@ -184,8 +259,8 @@ def j1(now: datetime) -> list[tuple]:
 
 
 def _key(league: str, names: list) -> str | None:
-    if league == "j1":
-        return names[0]  # j1() gives the key itself
+    if league in ("j1", "nba"):
+        return names[0]  # j1() gives the key itself, balldontlie the NBA's abbreviations (ours)
     lg = "ucl" if league in ("uel", "uecl") else league  # club cups: "league:KEY", as for the Champions League
     if league == "unl":
         from .classify import _ALIAS_RE, _ALIASES, normalize
@@ -209,6 +284,9 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
     jobs["mls"] = lambda: mls(nowdt)
     jobs["saudi"] = lambda: saudi(nowdt)
     jobs["j1"] = lambda: j1(nowdt)
+    jobs["superlig"] = lambda: superlig(nowdt)
+    if _balldontlie_key():  # until the key is there, the NBA keeps making its games from the titles
+        jobs["nba"] = lambda: nba(nowdt)
     stored = 0
     for league, job in jobs.items():
         last = db.execute("SELECT v FROM meta WHERE k=?", (f"ext_fetched:{league}",)).fetchone()

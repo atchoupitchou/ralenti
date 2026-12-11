@@ -213,7 +213,11 @@ _CUP_REJECT_RE = _phrase_re([r for r in _REJECTS if r not in set(_CUP_TERMS)] + 
 
 # Checked on the title only: Brazilian channels name these in every description.
 _TITLE_REJECT_RE = _phrase_re(["copa do brasil", "libertadores", "sul americana", "carioca",
-                               "paulistao", "copa do mundo", "eliminatorias"])
+                               "paulistao", "copa do mundo", "eliminatorias",
+                               # lists of goals across seasons or weeks, not a game (« Beşiktaş'ın Galatasaray'a
+                               # Attığı En Güzel 10 Gol », « Fenerbahçe'nin İlk 11 Haftada Attığı Tüm Goller »): scope,
+                               # 11 Dec 2026. Titles only: a game's description says « Zabarnyi'nin attığı golle ».
+                               "en guzel", "attigi", "tum goller", "all goals", "best goals"])
 
 # Clubs kept for one competition (Source.only): what they post around a game that is not the game.
 _CLUB_REJECT_RE = _phrase_re([

@@ -300,7 +300,7 @@ TEAMS = {
         "KOC": ("Kocaelispor", ["kocaelispor"]),
         "COR": ("Çorum", ["corum fk", "corum"]),
         "ERZ": ("Erzurumspor", ["erzurumspor fk", "erzurumspor"]),
-        "AMD": ("Amedspor", ["amed sf", "amedspor", "amed sportif"]),
+        "AMD": ("Amedspor", ["amed sf", "amed sfk", "amedspor", "amed sportif"]),
         "ANT": ("Antalyaspor", ["antalyaspor"]),
         "KAY": ("Kayserispor", ["kayserispor"]),
         "BOD": ("Bodrum", ["bodrum fk", "bodrumspor", "bodrum"]),

@@ -10,6 +10,7 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+import logging
 import os
 from pathlib import Path
 import sqlite3
@@ -33,12 +34,15 @@ TOURNAMENTS = {"unl", "aseancup", "sixnations", "nationschamp"}
 EDITION_GAP_DAYS = 45      # a longer pause starts another edition (or the Nations League's finals)
 EDITION_STAYS_DAYS = 35
 HISTORY_DAYS = 75          # the oldest game the feed may keep
+log = logging.getLogger(__name__)
+
 STATS_WINDOW_DAYS = 35     # history used to rank sources
 SAME_MATCH_HOURS = 60    # versions of one game are published within this span
 # Football leagues: a pair meets twice a season, months apart, and some channels repost a
 # game days later (beIN Türkiye's "13. HAFTA MAÇ ÖZETİ"). Not the cups (two legs a week
 # apart) nor the NBA (the same two teams can meet two nights in a row).
-LEAGUE_SAME_MATCH_HOURS = 6 * 24
+# beIN SPORTS Australia posts some Süper Lig games a week later (Alanyaspor–Trabzonspor, 8 and 14 Nov 2026).
+LEAGUE_SAME_MATCH_HOURS = 10 * 24
 
 
 def _classified_videos(db: sqlite3.Connection, since: int):
@@ -65,15 +69,58 @@ _FOOTBALL_LEAGUES = {lg["key"] for lg in LEAGUES
                      and lg["key"] not in _SERIES_LEAGUES}
 
 
-def group_matches(items) -> list[dict]:
-    """items: (row, Classified) sorted by published -> list of match dicts."""
+# Index mode (perimetre/methodes/index-des-matchs.md): in these competitions a game exists only as a fixture of
+# the organiser's schedule (schedules.py, ext_matches), and a video joins one only when it names both clubs and
+# comes out after the kickoff and less than INDEX_DAYS after it. The others still make games from the titles.
+INDEX_LEAGUES = {"uel", "uecl", "unl", "euroleague", "mls", "saudi", "j1", "superlig", "nba"}
+INDEX_DAYS = 7
+
+
+def fixtures(db: sqlite3.Connection) -> dict[tuple, list[tuple[int, str]]]:
+    """(league, frozenset of both clubs' keys) -> [(kickoff, fixture id)], for the leagues in index mode that
+    have a schedule (none yet, or no table: the league keeps making games from the titles)."""
+    out: dict[tuple, list[tuple[int, str]]] = {}
+    try:
+        rows = db.execute("SELECT id, league, kickoff, home_key, away_key FROM ext_matches").fetchall()
+    except sqlite3.OperationalError:
+        return out
+    for i, league, kickoff, home, away in rows:
+        if league in INDEX_LEAGUES and home and away:
+            out.setdefault((league, frozenset((home, away))), []).append((kickoff, i))
+    return out
+
+
+def fixture_of(index: dict, league: str, teams, published: int) -> str | None:
+    """The fixture a video belongs to: its two clubs, out after the kickoff and less than INDEX_DAYS after."""
+    fits = [(kickoff, i) for kickoff, i in index.get((league, frozenset(teams)), ())
+            if 0 <= published - kickoff <= INDEX_DAYS * 86400]
+    return max(fits)[1] if fits else None  # two meetings in a week (EuroLeague play-offs): the latest begun
+
+
+def group_matches(items, index: dict | None = None, rejected: list | None = None) -> list[dict]:
+    """items: (row, Classified) sorted by published -> list of match dicts. index (see fixtures): the leagues
+    in it take their games from their fixtures only; the videos that fit none go to rejected."""
     open_matches: dict[tuple, dict] = {}
     matches = []
+    indexed = {k[0] for k in index or ()}
     for r, c in items:
         key = (c.league, *sorted(c.teams))
-        m = open_matches.get(key)
+        if c.league in indexed:
+            fx = fixture_of(index, c.league, c.teams, r["published"])
+            if fx is None:
+                if rejected is not None:
+                    rejected.append((r["id"], c.league, r["title"]))
+                continue
+            key = (c.league, *sorted(c.teams), fx)
+            m = open_matches.get(key)
+            gap = 0  # the fixture is the game
+        else:
+            m = open_matches.get(key)
+            gap = r["published"] - m["date"] if m else 0
         hours = LEAGUE_SAME_MATCH_HOURS if c.league in _FOOTBALL_LEAGUES else SAME_MATCH_HOURS
-        if m is None or r["published"] - m["date"] > hours * 3600:
+        # Past six days, only a game already seen holds a late repost: a lone video (a debate nine days before,
+        # « QUEM SERÁ O CAMPEÃO? ») would date the game by it.
+        if m is None or gap > hours * 3600 or (gap > 6 * 24 * 3600 and len(m["videos"]) == 1):
             day = datetime.fromtimestamp(r["published"], timezone.utc).strftime("%Y%m%d")
             m = {
                 "id": f"{c.league}-{key[1]}-{key[2]}-{day}".lower().replace(":", "."),
@@ -103,7 +150,7 @@ def group_matches(items) -> list[dict]:
         m.setdefault("_orders", []).append(c.teams)
     for m in matches:  # display the order most versions use (home team first)
         orders = m.pop("_orders")
-        home, away = max(set(orders), key=orders.count)
+        home, away = max(orders, key=orders.count)  # a tie: the first video's order, the same at every run
         m["home"], m["away"] = team_name(m["league"], home), team_name(m["league"], away)
         m["teams"] = [home, away]  # catalog keys ("league:KEY" in the cups), for the club filter
     return matches
@@ -190,7 +237,16 @@ def build_feed(db: sqlite3.Connection, now: int | None = None) -> dict:
     """Every game since HISTORY_DAYS: rounds.annotate numbers them, then trim keeps the feed's."""
     now = now or int(time.time())
     stats_since = now - STATS_WINDOW_DAYS * 86400
-    matches = group_matches(_classified_videos(db, now - HISTORY_DAYS * 86400))
+    rejected: list = []
+    matches = group_matches(_classified_videos(db, now - HISTORY_DAYS * 86400), fixtures(db), rejected)
+    if rejected:  # kept for the week's check (scope): videos of a league in index mode that fit no fixture
+        log.info("index mode: %d videos fit no fixture", len(rejected))
+        try:
+            db.execute("CREATE TABLE IF NOT EXISTS index_rejects (id TEXT PRIMARY KEY, league TEXT, title TEXT, seen INTEGER)")
+            db.executemany("INSERT OR IGNORE INTO index_rejects VALUES (?,?,?,?)", [(*x, now) for x in rejected])
+            db.commit()
+        except sqlite3.OperationalError:
+            pass
     all_matches = [m for m in matches if m["date"] >= stats_since]
     matches.sort(key=lambda m: m["date"], reverse=True)
     used = {v["src"] for m in matches for v in m["videos"]}

@@ -48,6 +48,8 @@ def test_detects_league_and_teams(title, src, league, teams):
     ("Samenvatting Vitesse - Willem II", "espnnl",
      "De samenvatting van Vitesse - Willem II, een wedstrijd in speelronde 18 van de Keuken Kampioen Divisie"),
     ("Highlights | #SLBenficaB 2-0 AFS | Liga Portugal 2 Meu Super", "benfica", ""),
+    ("Beşiktaş'ın Galatasaray'a Attığı En Güzel 10 Gol | Trendyol Süper Lig", "beintr", ""),
+    ("Fenerbahçe'nin İlk 11 Haftada Attığı Tüm Goller | Trendyol Süper Lig", "beintr", ""),
 ])
 def test_rejects(title, src, desc):
     assert c(title, src, description=desc) is None
@@ -540,3 +542,9 @@ def test_j1_japanese(title, teams):
         assert r is None
     else:
         assert (r.league, r.teams, r.lang) == ("j1", teams, "ja")
+
+
+def test_a_games_description_may_say_attigi():
+    """« attığı » rejects a title (a list of goals), not a description (« Zabarnyi'nin attığı golle »)."""
+    assert c("Paris Saint-Germain - Troyes | 10. Hafta MAÇ ÖZETİ | Ligue 1 McDonald's - 2026/2027", "beintr",
+             description="Parc des Princes'te oynanan maçın 39. dakikasında Zabarnyi'nin attığı golle PSG önde.")

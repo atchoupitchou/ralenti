@@ -57,6 +57,7 @@ jobs:
           VPN_AFF_PROTONVPN: ${{ secrets.VPN_AFF_PROTONVPN }}
           VPN_AFF_PIA: ${{ secrets.VPN_AFF_PIA }}
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+          BALLDONTLIE_KEY: ${{ secrets.BALLDONTLIE_KEY }}
         run: python -m highlights run
 
       - name: Save the state
