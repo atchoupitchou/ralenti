@@ -5,7 +5,7 @@
   les options d'ux : « formulaire sur la page ».
 - **Raison :** il n'y a pas de relecteur natif pour l'espagnol, le turc, le japonais, le thaï, le
   grec et l'arabe. Les pages de match existent désormais dans 13 langues.
-- **Statut :** proposition, à soumettre à l'utilisateur.
+- **Statut :** accepté le 11 décembre 2026 (« oui, lance le formulaire, juste le tri du lundi ») ; confié à android et web.
 
 ## Ce que voit le visiteur (proposition d'ux, reprise)
 - **Où :** sur chaque page qui n'est pas en français (accueils, guide VPN, page technique, pages de
@@ -19,13 +19,12 @@
 - **Ce qu'on ne demande pas :** ni compte, ni nom, ni e-mail.
 
 ## Où arrivent les messages, et qui les lit
-**Proposé : une petite base Cloudflare (D1) et un e-mail d'avertissement.**
+**Retenu : une petite base Cloudflare (D1), sans e-mail** (choix de l'utilisateur : « juste le tri du lundi »).
 - Un Worker `cloudflare/suggest/`, côté android, reçoit l'envoi, le vérifie, puis l'enregistre
   dans une base D1. La base est gratuite à ce volume.
-- **Un e-mail par suggestion à `contact@ralenti.app`**, par l'envoi d'e-mails des Workers vers une
-  adresse vérifiée. L'utilisateur est prévenu sans rien ouvrir d'autre.
-- **Le tri :** une fois par semaine, avec l'étude de trafic du lundi, périmètre lit la base par
-  l'API de Cloudflare, sans passer par la boîte de l'utilisateur :
+- **Le tri :** une fois par semaine, avec l'étude de trafic du lundi, périmètre lit la base par un
+  point de lecture du Worker (`GET /api/suggest/export`), protégé par un secret partagé que
+  android range dans `~/.config/ralenti/suggest.key` :
   - il classe les suggestions (juste, à discuter, spam) ;
   - il envoie les corrections à qui possède le texte :
     - android pour `strings.xml` et `docs/site/match_texts.py` ;
@@ -90,9 +89,8 @@ Le lien n'est pas affiché sur les pages françaises, mais le formulaire marche 
 | **android** | Le Worker `cloudflare/suggest/` (Turnstile, contrôles, D1, e-mail), sa route `ralenti.app/api/suggest`, la clé Turnstile, et la ligne dans le générateur des pages de match (`match_texts.py`) |
 | **web** | La ligne et le formulaire (une seule source partagée, comme `sitebar.py`) sur les accueils, les pages VPN et technique, et `/web` ; les textes dans les 14 langues ; la ligne de la page de confidentialité |
 | **ux** | La relecture sur téléphone et ordinateur, et un envoi d'essai dans chaque sens |
-| **périmètre** | Le tri chaque lundi, et l'accès en lecture à la base D1 (un jeton Cloudflare à ajouter, en lecture seule) |
-| **L'utilisateur** | Vérifier `contact@ralenti.app` comme adresse de destination des e-mails des Workers, et créer le site Turnstile s'il faut un clic dans le tableau de bord |
+| **périmètre** | Le tri chaque lundi, par le point de lecture protégé |
+| **L'utilisateur** | Rien, sauf si la clé Turnstile ne peut pas être créée par l'API : alors un clic dans le tableau de bord de Cloudflare |
 
 ## Coût
-**0 €.** Turnstile, D1 (5 Go et 5 millions de lectures par jour) et l'envoi d'e-mails vers une
-adresse vérifiée sont gratuits à ce volume.
+**0 €.** Turnstile, et D1 (5 Go et 5 millions de lectures par jour) sont gratuits à ce volume.
