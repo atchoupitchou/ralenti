@@ -86,3 +86,55 @@ chaque publication, toutes les 15 minutes.
 - **Le poids moyen des pages** a été mesuré sur 12 pages françaises et sur une page dans 5 langues.
 - **Les chiffres de Cloudflare R2** sont ceux de l'offre gratuite publiée. Ils sont à vérifier au
   moment de choisir.
+
+## Le coût de Cloudflare R2, en détail (question de l'utilisateur, 11 décembre 2026)
+« j'ai une limite de 10gb de trafic et donc de 10go de stockage ? quand est-ce que je vais commencer
+à payer ? »
+
+**Ce que dit Cloudflare** (pages de prix, lues le 11 décembre 2026) :
+- **R2, gratuit chaque mois :**
+  - 10 Go stockés ;
+  - 1 million d'écritures (« classe A ») ;
+  - 10 millions de lectures (« classe B ») ;
+  - **la sortie de données (le trafic) est gratuite et illimitée, même au-delà.**
+- **R2, au-delà :** 0,015 $ par Go et par mois stocké, 4,50 $ par million d'écritures, 0,36 $ par
+  million de lectures.
+- **Workers, gratuit :** 100 000 requêtes par jour pour tout le compte. Au-delà, l'erreur 1027 et
+  des pages qui ne s'affichent plus jusqu'à minuit UTC.
+- **Workers payant :** 5 $ par mois, 10 millions de requêtes comprises, puis 0,30 $ par million.
+
+**Les 10 Go sont du stockage, pas du trafic.** Le trafic ne coûte rien.
+
+| Poste | Ralenti, pire cas (31 compétitions, saisons entières, 14 langues) | Quand on paie |
+|---|---|---|
+| Stockage | ~3,2 Go, ~1 Go si les pages sont stockées compressées | Au-delà de 10 Go, quelques centimes par mois |
+| Trafic | — | Jamais |
+| Écritures | Une par page modifiée. Si seules les pages qui changent vraiment sont envoyées : quelques centaines de milliers par mois | Si chaque passage du quart d'heure réécrivait des milliers de pages (par exemple à cause d'un nombre de vues affiché) : ~2 millions par mois, soit ~4,50 $ |
+| Lectures | Une par page vue qui n'est pas dans le cache de Cloudflare | Au-delà de 330 000 par jour, ce qui est hors de portée |
+| **Requêtes au Worker** | Une par page de match vue, robots de Google compris | **Au-delà de 100 000 par jour : 5 $ par mois** |
+
+**Aujourd'hui :**
+- le site entier reçoit 1 500 à 5 500 requêtes par jour (Cloudflare, du 7 au 11 décembre) ;
+- les Workers existants (pays, partage, déclenchement du flux) font moins de 1 500 requêtes par
+  jour.
+- Il y a donc environ 20 fois de marge avant le premier seuil.
+
+**Le premier paiement : 5 $ par mois de Workers.** Il viendra :
+- quand les pages de match dépasseront environ 100 000 vues par jour, soit de l'ordre de 20 000
+  visiteurs par jour ;
+- ou plus tôt, si Google explore d'un coup des dizaines de milliers de pages. Le jour où Search
+  Console montre plus de 50 000 pages explorées par jour, il faut passer à l'offre payante pour ne
+  pas renvoyer d'erreurs à Google.
+
+Tout le reste reste gratuit, ou coûte quelques centimes.
+
+**Deux consignes pour android, si R2 est retenu :**
+- n'envoyer que les pages dont le contenu a changé, à partir des empreintes d'`indexnow.py`, et
+  jamais de chiffre qui bouge toutes les heures dans les pages ;
+- le Worker sert les pages depuis le cache de Cloudflare (Cache API), pour limiter les lectures
+  R2.
+
+**Sources :**
+- [R2, prix](https://developers.cloudflare.com/r2/pricing/) ;
+- [Workers, prix](https://developers.cloudflare.com/workers/platform/pricing/) ;
+- [Workers, limites](https://developers.cloudflare.com/workers/platform/limits/).
