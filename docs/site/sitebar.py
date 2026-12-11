@@ -70,14 +70,17 @@ def home(lang: str) -> str:
 MATCH_LANGS = {"fr", "en", "es", "pt", "pt-BR", "de", "it", "nl", "tr", "ja", "th", "vi", "el", "ar"}
 
 
-def site_bar(lang: str, up: str, pages: dict = None, split: bool = False) -> tuple:
+def site_bar(lang: str, up: str, pages: dict = None, split: bool = False, current: str = None) -> tuple:
     """(html, css) of the bar for a page in lang; up leads from the page to the site's root, the script inline.
     split=True: (html, css, js), the js the same for every page and language, for a shared file loaded with defer
     (the match pages: 4.6 KB less on each). It reads the page's language from data-lang and the pages in the other
-    languages from the language menu's links."""
+    languages from the language menu's links. current: "explore" (the match pages) or "watch" (/web), that link
+    marked aria-current="page" and shown as where you are (the user, 11 Dec 2026)."""
     pages = pages if pages is not None else {l: up + home(l) for l, _ in NAMES}
     m, i, o, lab, menu, _, _, v = T[lang]
-    links = (f'<a href="{up}{home(lang) if lang in MATCH_LANGS else ""}match/">{escape(m)}</a>'
+    here = ' aria-current="page"'
+    ex, wa = (here if current == "explore" else ""), (here if current == "watch" else "")
+    links = (f'<a href="{up}{home(lang) if lang in MATCH_LANGS else ""}match/"{ex}>{escape(m)}</a>'
              f'<a href="{up}{home(lang)}#installer">{escape(i)}</a>'
              f'<a href="{up}{home(lang)}vpn/">{escape(v)}</a>')
     items = []
@@ -99,10 +102,10 @@ def site_bar(lang: str, up: str, pages: dict = None, split: bool = False) -> tup
         <summary aria-label="{escape(lab)}: {escape(name)}"><span class="sb-long">{escape(name)}</span><span class="sb-short">{code(lang)}</span></summary>
         <ul class="sb-menu">{"".join(items)}</ul>
       </details>
-      <a class="sb-open" href="{up}web/">{escape(o)}</a>
+      <a class="sb-open" href="{up}web/"{wa}>{escape(o)}</a>
       <details class="sb-more">
         <summary aria-label="{escape(menu)}"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
-        <div class="sb-panel">{links}<a class="sb-open-m" href="{up}web/">{escape(o)}</a></div>
+        <div class="sb-panel">{links}<a class="sb-open-m" href="{up}web/"{wa}>{escape(o)}</a></div>
       </details>
     </div>
   </div>
@@ -212,6 +215,11 @@ CSS = """
   .sb-panel { position: absolute; right: 0; top: calc(100% + .45rem); z-index: 20; width: 15rem; display: flex; flex-direction: column; gap: .2rem; padding: .6rem;
     background: #15221B; border: 1px solid var(--line, #2C3D33); border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
   .sb-panel .sb-open-m { justify-content: center; margin-top: .4rem; }
+  /* Where you are (the user: « Regarder » lit on /web, « Explorer » on the match pages): the text link on the panel's
+     ground with a lime underline; the lime button keeps its colours inside a ring of the page's ground and lime. */
+  .sb-links a[aria-current], .sb-panel a[aria-current]:not(.sb-open-m) { background: var(--panel, #15221B); font-weight: 600;
+    text-decoration: underline; text-decoration-color: var(--accent, #B6F000); text-decoration-thickness: 2px; text-underline-offset: .35em; }
+  .sb-open[aria-current], .sb-open-m[aria-current] { box-shadow: 0 0 0 2px #0A1610, 0 0 0 4px var(--accent, #B6F000); }
   .sb-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .2rem .5rem; padding: .4rem 1rem; font-size: .92rem;
     color: var(--muted, #A7B3AC); border-bottom: 1px solid var(--line, #2C3D33); }
   .sb-hint a { color: var(--accent, #C6F135); font-weight: 600; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .3rem; }
