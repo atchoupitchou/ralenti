@@ -1647,6 +1647,11 @@ CUPS = {"ucl", "uel", "uecl"}
 
 INDEX_CSS = """
 .clb { display: flex; flex-wrap: wrap; gap: .5rem; margin: .4rem 0 .6rem; }
+.clb-h { margin-top: 1rem; }
+@media (max-width: 640px) {
+  .clb-top { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -1rem; padding-inline: 1rem; }
+  .clb-top::-webkit-scrollbar { display: none; } .clb-top a { flex: none; }
+}
 .clb a { padding: .5rem .9rem; border-radius: 12px; background: var(--panel); color: #fff; font-weight: 600; text-decoration: none; }
 .clb a:hover { background: #ffffff1a; }
 .clubs-all summary { cursor: pointer; color: var(--accent); font-weight: 600; margin: .2rem 0 .4rem; list-style: none; }
@@ -1835,8 +1840,8 @@ def index_page(leagues: list[dict]) -> str:
         xs = TEAM_RANK.get(lg) or []
         if len(xs) >= 4:
             chip = lambda x: f'<a href="{team_url(x[2])}">{e(x[1])}</a>'
-            club_row = (f'<h2 class="grp">{e(tt("clubs_of", league=league_names(lg)[0]))}</h2>'
-                        f'<div class="clb">{"".join(chip(x) for x in xs[:8])}</div>'
+            club_row = (f'<h2 class="grp clb-h">{e(tt("clubs_of", league=league_names(lg)[0]))}</h2>'
+                        f'<div class="clb clb-top">{"".join(chip(x) for x in xs[:8])}</div>'
                         + (f'<details class="clubs-all"><summary>{e(tt("all_clubs"))}</summary>'
                            f'<div class="clb">{"".join(chip(x) for x in sorted(xs[8:], key=lambda x: norm_name(x[1])))}</div></details>'
                            if len(xs) > 8 else ""))
@@ -1848,9 +1853,9 @@ def index_page(leagues: list[dict]) -> str:
 <h1>{"Les résumés, match par match" if fr else T("index_h1")}</h1>
 {syn}
 {find}
+{club_row}
 {week}
 {table}
-{club_row}
 <div class="cta"><span>{cta}</span><a class="btn" href="{home()}">{disc}</a></div>
 <script>{FIND_JS}</script>"""
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
