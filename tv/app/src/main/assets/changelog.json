@@ -2,6 +2,29 @@
  "_comment": "Ralenti's changelog: one entry per public version (x.y), newest first; its fixes (x.y.z) are listed in releases and told in its notes. The first paragraph is what the update screen shows. The feed workflow publishes it as ralenti.app/changelog.json and takes version.json's notes from it.",
  "versions": [
   {
+   "version": "0.20",
+   "releases": [
+    "0.20.0"
+   ],
+   "date": "2026-12-11",
+   "notes": {
+    "fr": "Plus besoin de répondre à des questions au premier lancement : Ralenti s’ouvre directement sur tes résumés, avec les grandes ligues et celle de ton pays.\n\nPour en suivre d’autres, « + Ajouter des ligues » est toujours là, à la fin de tes ligues, et une carte en montre quelques-unes au bout de la première rangée.",
+    "en": "No more questions on first launch: Ralenti opens straight on your highlights, with the big leagues and your country’s.\n\nTo follow more, « + Add leagues » is always there, after your leagues, and a card shows a few at the end of the first row.",
+    "de": "Beim ersten Start gibt es keine Fragen mehr: Ralenti öffnet direkt deine Highlights, mit den großen Ligen und der deines Landes.\n\nUm mehr zu verfolgen, ist « + Ligen hinzufügen » immer da, nach deinen Ligen, und eine Karte am Ende der ersten Reihe zeigt einige davon.",
+    "es": "Ya no hay preguntas al abrir la app por primera vez: Ralenti se abre directamente en tus resúmenes, con las grandes ligas y la de tu país.\n\nPara seguir más, « + Añadir ligas » está siempre ahí, tras tus ligas, y una tarjeta al final de la primera fila muestra algunas.",
+    "it": "Niente più domande al primo avvio: Ralenti si apre direttamente sui tuoi highlights, con i grandi campionati e quello del tuo paese.\n\nPer seguirne altri, « + Aggiungi leghe » è sempre lì, dopo le tue leghe, e una scheda in fondo alla prima riga ne mostra alcune.",
+    "pt": "Já não há perguntas na primeira abertura: o Ralenti abre diretamente nos teus resumos, com as grandes ligas e a do teu país.\n\nPara seguires mais, « + Adicionar ligas » está sempre lá, depois das tuas ligas, e um cartão no fim da primeira fila mostra algumas.",
+    "pt-BR": "Sem perguntas na primeira abertura: o Ralenti abre direto nos seus vídeos, com as grandes ligas e a do seu país.\n\nPara seguir mais, « + Adicionar ligas » está sempre lá, depois das suas ligas, e um cartão no fim da primeira fileira mostra algumas.",
+    "th": "ไม่ต้องตอบคำถามตอนเปิดครั้งแรกอีกต่อไป: Ralenti เปิดไปที่ไฮไลท์ของคุณทันที พร้อมลีกใหญ่และลีกของประเทศคุณ\n\nหากอยากติดตามเพิ่ม « + เพิ่มลีก » อยู่ต่อท้ายลีกของคุณเสมอ และมีการ์ดท้ายแถวแรกแสดงตัวอย่างบางลีก",
+    "vi": "Không còn câu hỏi khi mở lần đầu: Ralenti mở thẳng vào các video highlight của bạn, với các giải lớn và giải của nước bạn.\n\nĐể theo dõi thêm, « + Thêm giải đấu » luôn ở đó, sau các giải của bạn, và một thẻ ở cuối hàng đầu tiên gợi ý vài giải.",
+    "ja": "初回起動の質問はなくなりました。Ralentiはすぐにハイライトを開き、主要リーグとあなたの国のリーグを表示します。\n\nほかのリーグを追加するには、いつでもリーグ一覧の最後にある「+ リーグを追加」から。最初の列の最後のカードでもいくつか紹介しています。",
+    "nl": "Geen vragen meer bij de eerste start: Ralenti opent meteen op je samenvattingen, met de grote competities en die van je land.\n\nOm meer te volgen staat « + Competities toevoegen » altijd na je competities, en een kaart aan het eind van de eerste rij toont er een paar.",
+    "tr": "İlk açılışta artık soru yok: Ralenti doğrudan özetlerinle açılır, büyük ligler ve ülkenin ligiyle.\n\nDaha fazlasını takip etmek için « + Lig ekle » liglerinin sonunda hep orada; ilk sıranın sonundaki bir kart da birkaçını gösterir.",
+    "el": "Τέλος οι ερωτήσεις στο πρώτο άνοιγμα: το Ralenti ανοίγει κατευθείαν στα στιγμιότυπά σου, με τα μεγάλα πρωταθλήματα και της χώρας σου.\n\nΓια να ακολουθήσεις κι άλλα, το « + Προσθήκη πρωταθλημάτων » είναι πάντα εκεί, μετά τα πρωταθλήματά σου, και μια κάρτα στο τέλος της πρώτης σειράς δείχνει μερικά.",
+    "ar": "لا أسئلة بعد الآن عند الفتح الأول: يفتح Ralenti مباشرة على ملخصاتك، مع الدوريات الكبرى ودوري بلدك.\n\nلمتابعة المزيد، « + إضافة دوريات » موجود دائمًا بعد دورياتك، وبطاقة في آخر الصف الأول تعرض بعضها."
+   }
+  },
+  {
    "version": "0.19",
    "releases": [
     "0.19.0"

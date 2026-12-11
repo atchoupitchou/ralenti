@@ -48,6 +48,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.PlayArrow
@@ -77,11 +78,13 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -200,6 +203,9 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
         }
     }
     val byId = remember(shelves) { shelves.flatMap { it.items }.associateBy { it.first.id } }
+    // « + N autres ligues » at the end of the first row: the feed's competitions not followed, a few named (0.20).
+    val notFollowed = remember(feed, prefs.leagues) { feed.leagues.filter { it.key !in prefs.leagues } }
+    val moreRow = if (leagueKey == null && notFollowed.isNotEmpty()) shelves.firstOrNull { it.items.isNotEmpty() }?.key else null
 
     // Back from YouTube or another screen: focus the game we left from (first row that has it), else the newest.
     val all = shelves.flatMap { s -> s.items.map { s.key to it.first.id } }
@@ -248,6 +254,7 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
                     val clubLeague = leagueKey?.let { leagues[it] }?.takeIf { it.teams.isNotEmpty() }
                     TopBar(state, actions,
                         clubs = clubLeague?.let { lg -> ctx.clubsSummary(lg, prefs.clubs) to { actions.openClubs(lg.key) } })
+                    if (actions.welcome && leagueKey == null) WelcomeLine(followed.size)
                     hero?.let { (m, v) -> HeroInfo(m, v, leagues[m.league], state, inLeague = leagueKey != null) }
                 }
             }
@@ -268,6 +275,7 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
             ) {
                 items(shelves.filter { it.items.isNotEmpty() || leagueKey == null }, key = { it.key }) { shelf ->
                     ShelfRow(shelf, leagues, state, actions,
+                        more = notFollowed.takeIf { shelf.key == moreRow },
                         targetId = target?.takeIf { it.first == shelf.key }?.second, focus = focus,
                         rowScroll = rowScroll, onFocused = { heroId = it },
                         onLeague = { key -> leagueKey = key; heroId = null; focusTick++ })
@@ -277,23 +285,11 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
                     Text(stringResource(R.string.home_rest), color = Muted, fontSize = 15.sp,
                         modifier = Modifier.padding(horizontal = EDGE, vertical = 4.dp))
                 }
-                // Under the last row: where the other competitions are.
-                if (leagueKey == null) item(key = "more") {
-                    Surface(
-                        onClick = actions.openLeagueSettings,
-                        modifier = Modifier.padding(start = EDGE - 10.dp, top = 6.dp),
-                        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(8.dp)),
-                        colors = ClickableSurfaceDefaults.colors(containerColor = Color.Transparent, contentColor = Muted,
-                            focusedContainerColor = Color.White, focusedContentColor = Bg),
-                    ) {
-                        Text(stringResource(R.string.more_leagues), fontSize = 15.sp,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp))
-                    }
-                }
             } }
         }
         if (railOpen) Box(Modifier.fillMaxSize().background(Bg.copy(alpha = 0.6f)))  // dims the games behind
-        Rail(followed, leagueKey, railOpen, { railOpen = it }, Modifier.align(Alignment.TopStart)) { key ->
+        Rail(followed, leagueKey, railOpen, { railOpen = it }, Modifier.align(Alignment.TopStart),
+            onAdd = actions.openLeagueSettings) { key ->
             leagueKey = key
             heroId = null
             focusTick++
@@ -343,7 +339,7 @@ internal fun leagueCode(lg: League) = when (lg.key) {
  */
 @Composable
 private fun Rail(leagues: List<League>, selected: String?, expanded: Boolean, onExpanded: (Boolean) -> Unit,
-                 modifier: Modifier, onSelect: (String?) -> Unit) {
+                 modifier: Modifier, onAdd: () -> Unit, onSelect: (String?) -> Unit) {
     val current = remember { FocusRequester() }
     Column(
         modifier.fillMaxHeight().width(if (expanded) 260.dp else RAIL_W)
@@ -372,6 +368,12 @@ private fun Rail(leagues: List<League>, selected: String?, expanded: Boolean, on
                         .padding(horizontal = 2.dp), contentAlignment = Alignment.Center) {
                         Text(leagueCode(lg), fontFamily = Scoreboard, fontSize = 13.sp, color = Color.White, maxLines = 1)
                     }
+                }
+            }
+            // Always there, after the leagues: the way to follow more (0.20).
+            RailItem(expanded, false, stringResource(R.string.add_leagues), onAdd) {
+                Box(Modifier.size(34.dp, 26.dp).border(1.5.dp, Muted, RoundedCornerShape(6.dp)), contentAlignment = Alignment.Center) {
+                    Icon(Icons.Default.Add, null, modifier = Modifier.size(18.dp))
                 }
             }
         }
@@ -521,7 +523,7 @@ val MINE = Color(0xFFFF9F43)
 
 @Composable
 private fun ShelfRow(shelf: Shelf, leagues: Map<String, League>, state: UiState, actions: Actions,
-                     targetId: String?, focus: FocusRequester, rowScroll: BringIntoViewSpec,
+                     more: List<League>? = null, targetId: String?, focus: FocusRequester, rowScroll: BringIntoViewSpec,
                      onFocused: (String) -> Unit, onLeague: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(Modifier.padding(horizontal = EDGE), verticalAlignment = Alignment.CenterVertically,
@@ -570,6 +572,7 @@ private fun ShelfRow(shelf: Shelf, leagues: Map<String, League>, state: UiState,
                         modifier = if (m.id == targetId) Modifier.focusRequester(focus) else Modifier,
                     )
                 }
+                if (more != null) item(key = "more") { MoreLeaguesCard(more, actions.openLeagueSettings) }
             } }
             // Nearly empty: say why, so Ralenti does not look broken.
             if (shelf.hidden > 0 && shelf.items.size < 3) HiddenNote(shelf.hidden, actions)
@@ -602,6 +605,41 @@ private fun LeagueTileCard(t: LeagueTile, onClick: () -> Unit) {
             Text(ctx.roundLabel(t.last, t.league) + " · " +
                 ctx.resources.getQuantityString(R.plurals.games, t.games, t.games),
                 fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.graphicsLayer { alpha = 0.75f })
+        }
+    }
+}
+
+/** The first run's banner, one line under the top bar: what was chosen, and where to add (the rail). */
+@Composable
+private fun WelcomeLine(count: Int) {
+    val ctx = LocalContext.current
+    val arrow = if (LocalLayoutDirection.current == LayoutDirection.Rtl) "▶" else "◀"
+    Row(Modifier.padding(start = EDGE, end = 36.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text(ctx.resources.getQuantityString(R.plurals.welcome_ready, count, count), color = Color.White, fontSize = 16.sp,
+            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+        Text("$arrow " + stringResource(R.string.add_leagues), color = Accent, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+    }
+}
+
+/** « + N autres ligues » and three of them by name: opens Settings › Leagues. */
+@Composable
+private fun MoreLeaguesCard(others: List<League>, onClick: () -> Unit) {
+    val ctx = LocalContext.current
+    Surface(
+        onClick = onClick,
+        modifier = Modifier.width(CARD_W).aspectRatio(16f / 9f),
+        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
+        colors = ClickableSurfaceDefaults.colors(containerColor = Panel, contentColor = Color.White,
+            focusedContainerColor = Color.White, focusedContentColor = Bg),
+        border = ClickableSurfaceDefaults.border(border = Border(BorderStroke(1.5.dp, Muted.copy(alpha = 0.5f)), shape = RoundedCornerShape(10.dp))),
+        scale = ClickableSurfaceDefaults.scale(focusedScale = 1.04f),
+    ) {
+        Column(Modifier.fillMaxSize().padding(14.dp), verticalArrangement = Arrangement.Center) {
+            Text(ctx.resources.getQuantityString(R.plurals.more_leagues_n, others.size, others.size),
+                fontFamily = Condensed, fontSize = 20.sp, maxLines = 1)
+            Text(others.take(3).joinToString(" · ") { it.name }, fontSize = 13.sp, maxLines = 2,
+                overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 4.dp).graphicsLayer { alpha = 0.75f })
         }
     }
 }

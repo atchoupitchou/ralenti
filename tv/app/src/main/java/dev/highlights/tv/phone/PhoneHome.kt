@@ -2,6 +2,7 @@ package dev.highlights.tv.phone
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -69,6 +70,7 @@ import dev.highlights.tv.ui.Condensed
 import dev.highlights.tv.ui.Scoreboard
 import dev.highlights.tv.ui.Logo
 import dev.highlights.tv.ui.Muted
+import dev.highlights.tv.ui.PanelHi
 import dev.highlights.tv.ui.Panel
 import dev.highlights.tv.ui.Pill
 import dev.highlights.tv.ui.SpoilerArt
@@ -95,7 +97,7 @@ import java.util.Locale
 @Composable
 fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, onRefresh: () -> Unit,
               onUpdate: () -> Unit, onClubs: (String) -> Unit = {}, onLocal: (Boolean) -> Unit = {},
-              onSpoilers: () -> Unit = onSettings) {
+              onSpoilers: () -> Unit = onSettings, welcome: Boolean = false, onWelcomeOk: () -> Unit = {}) {
     val ctx = LocalContext.current
     val feed = state.feed
     val prefs = state.prefs
@@ -160,6 +162,17 @@ fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, o
                 }
             }
         }
+        // First run (0.20): what was chosen, once, with the way to add more.
+        if (welcome) item(key = "welcome") {
+            Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)
+                .background(Panel, RoundedCornerShape(14.dp)).padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(pluralStringResource(R.plurals.welcome_ready, followed.size, followed.size), color = Color.White, fontSize = 14.sp)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    PButton("+ " + stringResource(R.string.add_leagues), onSettings)
+                    PButton(stringResource(R.string.welcome_ok), onWelcomeOk, primary = false)
+                }
+            }
+        }
         // Pinned while scrolling: the two filters.
         stickyHeader {
             Column(Modifier.fillMaxWidth().background(Bg).padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -172,6 +185,8 @@ fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, o
                         PChip(leagueKey == lg.key, lg.name, { leagueKey = if (leagueKey == lg.key) null else lg.key },
                             leading = sportEmoji(lg.sport))
                     }
+                    // Always there, after the leagues (0.20).
+                    item(key = "add") { AddChip(stringResource(R.string.add_leagues), onSettings) }
                 }
                 // A fresh row per league: the Teams chip comes in first and must start on screen.
                 key(leagueKey) { LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -214,6 +229,19 @@ fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, o
             }
             items(games, key = { it.first.id }) { (m, v) ->
                 GameRow(m, v, leagues[m.league], state, showLeague = leagueKey == null) { onOpen(m) }
+            }
+            // After the first day: the competitions not followed, a few by name (0.20).
+            if (leagueKey == null && day == shown.first().first) {
+                val others = feed?.leagues.orEmpty().filter { it.key !in prefs.leagues }
+                if (others.isNotEmpty()) item(key = "more") {
+                    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).clip(RoundedCornerShape(14.dp))
+                        .border(1.dp, PanelHi, RoundedCornerShape(14.dp)).clickable(onClick = onSettings).padding(14.dp)) {
+                        Text(pluralStringResource(R.plurals.more_leagues_n, others.size, others.size), color = Color.White,
+                            fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                        Text(others.take(3).joinToString(" · ") { it.name }, color = Muted, fontSize = 13.sp, maxLines = 1,
+                            overflow = TextOverflow.Ellipsis)
+                    }
+                }
             }
         }
         if (shown.size < days.size) item(key = "older") {

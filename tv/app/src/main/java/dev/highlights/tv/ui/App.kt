@@ -54,6 +54,7 @@ class Actions(
     val setLocal: (Boolean) -> Unit = {},  // my country: only what plays here; everywhere: locks included
     val openCountry: () -> Unit = {},
     val openSpoilers: () -> Unit = openSettings,
+    val welcome: Boolean = false,  // the first run's one-line banner, this session only (0.20)
 )
 
 @Composable
@@ -66,7 +67,18 @@ fun App(vm: AppViewModel) {
     var lastMatchId by remember { mutableStateOf<String?>(null) }
     val holder = rememberSaveableStateHolder()
 
-    fun push(s: Screen) { stack = stack + s }
+    // 0.20: no first-run screens; the home itself, with a one-line banner for this session only (the user, UX).
+    // It goes after a first play, a change of leagues or any other screen opened, and never comes back.
+    var welcomeNow by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(state.prefs.onboarded, state.prefs.welcome) {
+        if (!state.prefs.onboarded || state.prefs.welcome) {
+            stack = listOf(Screen.Home)  // after "Start over" in Settings too
+            welcomeNow = true
+            vm.updatePrefs { it.copy(onboarded = true, welcome = false) }
+        }
+    }
+
+    fun push(s: Screen) { welcomeNow = false; stack = stack + s }
     fun pop() { stack = stack.dropLast(1) }
     var lastPlay by remember { mutableStateOf(0L) }
 
@@ -104,6 +116,7 @@ fun App(vm: AppViewModel) {
             val now = SystemClock.uptimeMillis()
             if (now - lastPlay > 1500) {
                 lastPlay = now
+                welcomeNow = false
                 if (v.availableIn(state.country) == false) blocked = m to v
                 else startPlayback(m, v)
             }
@@ -126,17 +139,11 @@ fun App(vm: AppViewModel) {
         openClubs = { lg -> if (stack.last() !is Screen.Clubs) push(Screen.Clubs(lg)) },
         setLocal = { on -> vm.updatePrefs { it.copy(onlyHere = on) } },
         openCountry = { if (stack.last() != Screen.Country) push(Screen.Country) },
+        welcome = welcomeNow,
     )
 
     HighlightsTheme {
         Box(Modifier.fillMaxSize().background(Bg)) {
-            if (!state.prefs.onboarded) {
-                // After "Start over" in Settings, the first run ends on the home screen.
-                LaunchedEffect(Unit) { stack = listOf(Screen.Home) }
-                OnboardingScreen(state, vm::updatePrefs,
-                    onDone = { vm.updatePrefs { it.copy(onboarded = true) } })
-                return@Box
-            }
             BackHandler(enabled = stack.size > 1) { stack = stack.dropLast(1) }
             when (val s = stack.last()) {
                 Screen.Home -> holder.SaveableStateProvider("home") {

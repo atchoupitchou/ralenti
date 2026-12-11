@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -36,17 +37,21 @@ fun PhoneApp(vm: AppViewModel) {
     val state by vm.state.collectAsStateWithLifecycle()
     var stack by remember { mutableStateOf(if (dev.highlights.tv.data.AppLanguage.reopen) listOf(PhoneScreen.Home, PhoneScreen.Settings) else listOf<PhoneScreen>(PhoneScreen.Home)) }
     val holder = rememberSaveableStateHolder()
-    fun push(s: PhoneScreen) { if (stack.last() != s) stack = stack + s }
+    // 0.20: no first-run screens; the home itself, with a one-line banner for this session only (the user, UX).
+    // It goes on OK, after opening a game, a change of leagues or any other screen, and never comes back.
+    var welcomeNow by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(state.prefs.onboarded, state.prefs.welcome) {
+        if (!state.prefs.onboarded || state.prefs.welcome) {
+            stack = listOf(PhoneScreen.Home)  // after "Start over" in Settings too
+            welcomeNow = true
+            vm.updatePrefs { it.copy(onboarded = true, welcome = false) }
+        }
+    }
+    fun push(s: PhoneScreen) { welcomeNow = false; if (stack.last() != s) stack = stack + s }
     fun pop() { stack = stack.dropLast(1) }
 
     HighlightsTheme {
         Box(Modifier.fillMaxSize().background(Bg)) {
-            if (!state.prefs.onboarded) {
-                // After "Start over" in Settings, the first run ends on the home screen.
-                LaunchedEffect(Unit) { stack = listOf(PhoneScreen.Home) }
-                PhoneOnboarding(state, vm::updatePrefs, onDone = { vm.updatePrefs { it.copy(onboarded = true) } })
-                return@Box
-            }
             BackHandler(enabled = stack.size > 1) { pop() }
             when (val s = stack.last()) {
                 PhoneScreen.Home -> holder.SaveableStateProvider("home") {
@@ -55,7 +60,8 @@ fun PhoneApp(vm: AppViewModel) {
                         onSpoilers = { push(PhoneScreen.SpoilerSettings) },
                         onClubs = { push(PhoneScreen.Clubs(it)) },
                         onRefresh = vm::refresh, onUpdate = vm::installUpdate,
-                        onLocal = { on -> vm.updatePrefs { it.copy(onlyHere = on) } })
+                        onLocal = { on -> vm.updatePrefs { it.copy(onlyHere = on) } },
+                        welcome = welcomeNow, onWelcomeOk = { welcomeNow = false })
                 }
                 is PhoneScreen.Game -> {
                     val m = state.feed?.matches?.find { it.id == s.id }

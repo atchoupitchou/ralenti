@@ -347,49 +347,6 @@ internal fun RoundIcon(icon: ImageVector, label: String?, enabled: Boolean = tru
     }
 }
 
-/** First run: what Ralenti is, then the four choices on one page to scroll, and a button that stays. */
-@Composable
-fun PhoneOnboarding(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: () -> Unit) {
-    val p = state.prefs
-    Column(Modifier.fillMaxSize()) {
-        LazyColumn(Modifier.weight(1f).fillMaxWidth(),
-            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(28.dp)) {
-            item {
-                Column(Modifier.statusBarsPadding().padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Logo(34.dp)
-                    Spacer(Modifier.height(8.dp))
-                    Text(stringResource(R.string.intro_title).caps(), fontFamily = Condensed, fontWeight = FontWeight.ExtraBold,
-                        fontSize = 34.sp, lineHeight = 36.sp, color = Color.White)
-                    Text(stringResource(R.string.intro_sub), color = Muted, fontSize = 16.sp)
-                }
-            }
-            item {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    PSectionTitle(stringResource(R.string.onb_leagues_t), stringResource(R.string.onb_leagues_h))
-                    PresetChips(state) { k -> update { it.copy(preset = k) } }
-                }
-            }
-            item {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    PSectionTitle(stringResource(R.string.country_what),
-                        stringResource(if (p.onlyHere) R.string.switch_mine_h else R.string.switch_all_h))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        PChip(p.onlyHere, stringResource(R.string.switch_mine), { update { it.copy(onlyHere = true) } }, leading = "📍")
-                        PChip(!p.onlyHere, stringResource(R.string.switch_all), { update { it.copy(onlyHere = false) } }, leading = "🌍")
-                    }
-                }
-            }
-        }
-        Column(Modifier.fillMaxWidth().background(Panel).navigationBarsPadding().padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            PButton(stringResource(R.string.start_watching), onDone, Modifier.fillMaxWidth(), enabled = p.leagues.isNotEmpty())
-            if (p.leagues.isEmpty()) Text(stringResource(R.string.pick_one_league), color = Muted, fontSize = 13.sp,
-                modifier = Modifier.align(Alignment.CenterHorizontally))
-        }
-    }
-}
-
 /** Which clubs of one league the lists show: All, None, then each club to tick. Saved at once. */
 @OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
 @Composable

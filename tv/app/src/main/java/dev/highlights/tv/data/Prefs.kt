@@ -5,6 +5,7 @@ import dev.highlights.tv.BuildConfig
 
 data class Prefs(
     val onboarded: Boolean = false,
+    val welcome: Boolean = true,          // 0.20: the home's one-line banner still to show (a new install), one session
     val preset: String = "essential",     // essential | scout | all (the leagues follow it) | custom (Presets.kt)
     val leagues: List<String> = presetLeagues(preset, null).leagues,
     val customLeagues: List<String> = emptyList(),  // the user's own list, kept while trying a preset
@@ -43,6 +44,8 @@ class PrefsStore(context: Context) {
         }
         return Prefs(
             onboarded = sp.getBoolean("onboarded", d.onboarded),
+            // Someone already set up before 0.20 has nothing to be told.
+            welcome = sp.getBoolean("welcome", !sp.getBoolean("onboarded", false)),
             preset = preset,
             leagues = saved ?: d.leagues,
             customLeagues = sp.getString("custom_leagues", null)?.split(",")?.filter { it.isNotBlank() }
@@ -75,6 +78,7 @@ class PrefsStore(context: Context) {
     fun save(p: Prefs) {
         sp.edit()
             .putBoolean("onboarded", p.onboarded)
+            .putBoolean("welcome", p.welcome)
             .putString("preset", p.preset)
             .putString("custom_leagues", p.customLeagues.joinToString(","))
             .putString("leagues", p.leagues.joinToString(","))
