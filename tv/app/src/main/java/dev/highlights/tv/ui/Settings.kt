@@ -84,6 +84,7 @@ import dev.highlights.tv.data.CUSTOM
 import dev.highlights.tv.data.PRESETS
 import dev.highlights.tv.data.PresetPlan
 import dev.highlights.tv.data.presetLeagues
+import dev.highlights.tv.data.presetCountry
 import dev.highlights.tv.data.gamesPerWeek
 import dev.highlights.tv.data.qualityLabel
 import dev.highlights.tv.data.VideoCodecs
@@ -214,11 +215,13 @@ internal fun leagueGroups(state: UiState): List<LeagueGroup> {
  */
 @Composable
 private fun LeaguePicker(state: UiState, selected: List<String>, first: FocusRequester?,
-                         below: FocusRequester? = null, onChange: (List<String>) -> Unit) {
+                         below: FocusRequester? = null, toAdd: FocusRequester? = null, onChange: (List<String>) -> Unit) {
     // Four compact tiles a row: the 28 leagues nearly fit one screen, no name cut.
     val cols = 4
     val tileWidth = 160.dp
     val groups = leagueGroups(state)
+    // Come to add one: the focus goes to the first league not followed yet (0.20, UX).
+    val firstToAdd = remember(groups, selected) { groups.flatMap { it.leagues }.firstOrNull { it.key !in selected }?.key }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         groups.forEachIndexed { g, group ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -250,6 +253,7 @@ private fun LeaguePicker(state: UiState, selected: List<String>, first: FocusReq
                         LeagueTile(lg, selected.indexOf(lg.key), tileWidth,
                             onClick = { onChange(if (lg.key in selected) selected - lg.key else selected + lg.key) },
                             modifier = (if (isFirst && first != null) Modifier.focusRequester(first) else Modifier)
+                                .then(if (toAdd != null && lg.key == firstToAdd) Modifier.focusRequester(toAdd) else Modifier)
                                 // Nothing under this tile: Down goes to the buttons.
                                 .then(if (below != null && lastRow) Modifier.focusProperties { down = below } else Modifier))
                     }
@@ -319,7 +323,7 @@ private fun PresetPicker(state: UiState, first: FocusRequester?, below: FocusReq
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         keys.forEach { k ->
             val plan = if (k == CUSTOM) PresetPlan(p.customLeagues.ifEmpty { p.leagues }.filter { it in names }, emptyList())
-                else presetLeagues(k, state.allFeed)
+                else presetLeagues(k, state.allFeed, p.presetCountry)
             var focused by remember { mutableStateOf(false) }
             val hint = stringResource(presetHint(k))
             val home = plan.added.mapNotNull { names[it] }.takeIf { it.isNotEmpty() && focused }
@@ -474,124 +478,6 @@ internal fun pickAppLang(context: android.content.Context, code: String?, update
     (c as? android.app.Activity)?.recreate()
 }
 
-// ---------- First run ----------
-
-private class Step(val title: Int, val hint: Int)
-
-/** "Customise first": the leagues, guessed from the country (the language follows the TV's since 0.18). */
-private val STEPS = listOf(
-    Step(R.string.onb_leagues_t, R.string.onb_leagues_h),
-)
-
-/**
- * First run, screen 1: local (what YouTube shows here, checked and focused) or international.
- * OK on either picks it and moves on.
- */
-@Composable
-private fun ModeScreen(local: Boolean, onPick: (Boolean) -> Unit) {
-    val focus = remember { FocusRequester() }
-    LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
-    Column(Modifier.fillMaxSize().padding(horizontal = 64.dp, vertical = 40.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Logo(40.dp)
-        Text(stringResource(R.string.intro_sub), color = Muted, fontSize = 17.sp)
-        Spacer(Modifier.height(36.dp))
-        Text(stringResource(R.string.country_what).caps(), fontFamily = Condensed, fontSize = 38.sp, color = Color.White)
-        Spacer(Modifier.height(16.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-            listOf(true to (R.string.switch_mine to R.string.switch_mine_h), false to (R.string.switch_all to R.string.switch_all_h))
-                .forEach { (l, texts) ->
-                    OptionTile(
-                        selected = l == local,
-                        onClick = { onPick(l) },
-                        modifier = if (l == local) Modifier.focusRequester(focus) else Modifier,
-                        width = 380.dp, height = 150.dp,
-                    ) {
-                        Text(if (l) "📍" else "🌍", fontSize = 22.sp, lineHeight = 30.sp)
-                        Text(stringResource(texts.first).caps(), fontFamily = Condensed, fontSize = 24.sp, color = Color.White, maxLines = 1)
-                        Text(stringResource(texts.second), color = Muted, fontSize = 15.sp, lineHeight = 20.sp)
-                    }
-                }
-        }
-    }
-}
-
-/** First run, screen 2: straight to the highlights (focused), or the three choices first. */
-@Composable
-private fun ReadyScreen(onWatch: () -> Unit, onCustomize: () -> Unit) {
-    val focus = remember { FocusRequester() }
-    LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
-    Column(Modifier.fillMaxSize().padding(horizontal = 64.dp, vertical = 40.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Logo(40.dp)
-        Text(stringResource(R.string.intro_sub), color = Muted, fontSize = 17.sp)
-        Spacer(Modifier.height(36.dp))
-        Text(stringResource(R.string.ready_t).caps(), fontFamily = Condensed, fontSize = 38.sp, color = Color.White)
-        Text(stringResource(R.string.ready_h), color = Muted, fontSize = 16.sp)
-        Spacer(Modifier.height(24.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            Button(onClick = onWatch, colors = buttonColors(primary = true), modifier = Modifier.focusRequester(focus)) {
-                Text(stringResource(R.string.go_watch), fontWeight = FontWeight.Bold)
-            }
-            Button(onClick = onCustomize, colors = buttonColors()) { Text(stringResource(R.string.go_customize)) }
-        }
-    }
-}
-
-@Composable
-fun OnboardingScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: () -> Unit) {
-    val p = state.prefs
-    // 0: local or international, 1: ready, 2 and up: the steps of "Customise first".
-    var page by rememberSaveable { mutableIntStateOf(0) }
-    when (page) {
-        0 -> return ModeScreen(p.onlyHere) { l -> update { it.copy(onlyHere = l) }; page = 1 }
-        1 -> {
-            BackHandler { page = 0 }
-            return ReadyScreen(onWatch = onDone, onCustomize = { page = 2 })
-        }
-    }
-    val step = page - 2
-    val first = remember { FocusRequester() }
-    val next = remember { FocusRequester() }
-    LaunchedEffect(step) { runCatching { first.requestFocus() } }
-    BackHandler { page-- }
-
-    Column(Modifier.fillMaxSize().padding(horizontal = 64.dp, vertical = 20.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        // Title and progress on one line: the leagues need the room.
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(STEPS[step].title).caps(), fontFamily = Condensed, fontSize = 30.sp, color = Color.White)
-            Spacer(Modifier.weight(1f))
-            if (STEPS.size > 1) {
-                Text(stringResource(R.string.step_n, step + 1, STEPS.size) + "   ", color = Muted, fontSize = 14.sp)
-                STEPS.indices.forEach { i ->
-                    Box(Modifier.padding(start = 6.dp).size(if (i == step) 26.dp else 10.dp, 10.dp)
-                        .background(if (i <= step) Accent else PanelHi, CircleShape))
-                }
-            }
-        }
-        Text(stringResource(STEPS[step].hint), color = Muted, fontSize = 15.sp)
-        // Room above and around for the focused tile to grow without being cut.
-        Box(Modifier.weight(1f).fillMaxWidth().padding(top = 8.dp)) {
-            when (step) {
-                // The presets only: leagues one by one are in Settings, which the hint names.
-                else -> PresetPicker(state, first, below = next) { k -> update { it.copy(preset = k) } }
-            }
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Button(onClick = { page-- }, colors = buttonColors()) { Text(stringResource(R.string.back)) }
-            val last = step == STEPS.lastIndex
-            Button(
-                onClick = { if (last) onDone() else page++ },
-                enabled = step != 0 || p.leagues.isNotEmpty(),
-                colors = buttonColors(primary = true),
-                modifier = Modifier.focusRequester(next),
-            ) { Text(stringResource(if (last) R.string.start_watching else R.string.next), fontWeight = FontWeight.Bold) }
-            if (step == 0 && p.leagues.isEmpty()) Text(stringResource(R.string.pick_one_league), color = Muted, fontSize = 14.sp)
-        }
-    }
-}
-
 // ---------- Settings ----------
 
 /** Every change applies at once; Back or Done returns home. */
@@ -625,11 +511,19 @@ fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: (
     var inContent by remember { mutableStateOf(false) }
     val aboutFirst = remember { FocusRequester() }
     val leaguesFirst = remember { FocusRequester() }   // the checked preset
+    val leaguesAdd = remember { FocusRequester() }     // the first league not followed
+    val content = androidx.compose.foundation.lazy.rememberLazyListState()
+    // Come to add: entering the list lands on that league, until the focus first leaves for the menu.
+    var toAdd by remember { mutableStateOf(intoLeagues) }
     val langFirst = remember { FocusRequester() }      // the checked app language
     val spoilersFirst = remember { FocusRequester() }  // the checked spoilers choice
-    // From the home's "More competitions": straight onto the checked preset, else the menu.
     LaunchedEffect(Unit) {
-        if (intoLeagues) repeat(5) { withFrameNanos { }; if (runCatching { leaguesFirst.requestFocus() }.isSuccess) return@LaunchedEffect }
+        // From the home's « + Ajouter des ligues »: onto the first league not followed, else the checked preset.
+        if (intoLeagues) {
+            runCatching { content.scrollToItem(1) }  // the leagues' section, laid out
+            repeat(10) { withFrameNanos { }; if (runCatching { leaguesAdd.requestFocus() }.isSuccess) return@LaunchedEffect }
+            repeat(5) { withFrameNanos { }; if (runCatching { leaguesFirst.requestFocus() }.isSuccess) return@LaunchedEffect }
+        }
         // From the home's « Spoiler-free » mark: onto the checked spoilers choice.
         if (intoSpoilers) repeat(5) { withFrameNanos { }; if (runCatching { spoilersFirst.requestFocus() }.isSuccess) return@LaunchedEffect }
         // A few frames, as above: on Android 7 (Fire OS 6) the first try came too early, the focus fell on the
@@ -654,11 +548,12 @@ fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: (
             Text(stringResource(R.string.changes_apply), color = Muted, fontSize = 13.sp, modifier = Modifier.padding(start = 8.dp))
         }
         LazyColumn(
-            Modifier.weight(1f).fillMaxHeight().onFocusChanged { inContent = it.hasFocus }
+            state = content,
+            modifier = Modifier.weight(1f).fillMaxHeight().onFocusChanged { if (inContent && !it.hasFocus) toAdd = false; inContent = it.hasFocus }
                 // About: Right from the menu lands on the first button, not the one level with the tab.
                 .focusProperties { enter = { when (tab) {
                     SettingsTab.About -> aboutFirst
-                    SettingsTab.Leagues -> leaguesFirst
+                    SettingsTab.Leagues -> if (toAdd) leaguesAdd else leaguesFirst
                     SettingsTab.Highlights -> langFirst
                     else -> FocusRequester.Default
                 } } },
@@ -666,7 +561,7 @@ fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: (
             verticalArrangement = Arrangement.spacedBy(28.dp),
         ) {
             when (tab) {
-                SettingsTab.Leagues -> leaguesTab(state, update, leaguesFirst)
+                SettingsTab.Leagues -> leaguesTab(state, update, leaguesFirst, leaguesAdd)
                 SettingsTab.Highlights -> highlightsTab(state, update, langFirst)
                 SettingsTab.Player -> playerTab(state, update, spoilersFirst)
                 SettingsTab.Vpn -> vpnTab(state, update)
@@ -702,7 +597,7 @@ private fun TabItem(tab: SettingsTab, selected: Boolean, onFocus: () -> Unit, mo
     }
 }
 
-private fun LazyListScope.leaguesTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit, first: FocusRequester) {
+private fun LazyListScope.leaguesTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit, first: FocusRequester, toAdd: FocusRequester) {
     val p = state.prefs
     item {
         Section(stringResource(R.string.presets_t), stringResource(R.string.presets_h)) {
@@ -711,7 +606,7 @@ private fun LazyListScope.leaguesTab(state: UiState, update: ((Prefs) -> Prefs) 
     }
     item {
         Section(stringResource(R.string.leagues), stringResource(R.string.leagues_h)) {
-            LeaguePicker(state, p.leagues, null) { l -> update { it.copy(leagues = l) } }
+            LeaguePicker(state, p.leagues, null, toAdd = toAdd) { l -> update { it.copy(leagues = l) } }
         }
     }
     if (p.leagues.size > 1) item {
