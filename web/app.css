@@ -270,11 +270,8 @@ html.tv .welcome .three { grid-template-columns: repeat(3, 1fr); }
 @media (min-width: 560px) { .offers { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
 html.tv .offers { grid-template-columns: repeat(5, 1fr); }
 .offer { position: relative; display: flex; flex-direction: column; gap: 10px; background: var(--panel); border: 1.5px solid transparent; border-radius: var(--radius); padding: 16px; }
-.offer.pick { border-color: var(--accent); }
-.pick-badge { position: absolute; top: 12px; right: 12px; }
 .offer .head { display: flex; align-items: center; gap: 12px; padding-right: 0; }
-.offer.pick .head { padding-top: 22px; }
-@media (min-width: 560px) { .offer .head { flex-direction: column; align-items: flex-start; } .offer.pick .head { padding-top: 0; } }
+@media (min-width: 560px) { .offer .head { flex-direction: column; align-items: flex-start; } }
 .offer .head img, .offer .logo-letter { width: 52px; height: 52px; border-radius: 13px; flex: none; background: var(--panel2); }
 .offer .logo-letter { display: flex; align-items: center; justify-content: center; font: 800 1.6rem "Big Shoulders", Impact, sans-serif; }
 .offer .head b { display: block; font-size: 1.15rem; }
