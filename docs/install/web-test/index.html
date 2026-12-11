@@ -12,7 +12,7 @@
   // to the other before anything loads, with the same #/… (saved links and home-screen icons keep
   // working); ?tv=1 keeps a computer in /tv/ for tests.
   window.RALENTI_APP = "web";
-  window.RALENTI_VERSION = "0.21.1";
+  window.RALENTI_VERSION = "0.21.2";
   (function () {
     var tv = /Tizen|Web0S|webOS|SMART-TV|SmartTV|NetCast|BRAVIA|HbbTV|CrKey|AFT/i.test(navigator.userAgent) || /[?&]tv=1/.test(location.search);
     if (tv === (window.RALENTI_APP === "tv")) return;
