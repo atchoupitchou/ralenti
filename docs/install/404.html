@@ -15,30 +15,1049 @@
 </script>
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <style>
-  body { margin: 0; background: #0A1610; color: #fff; font: 1.1rem/1.6 system-ui, sans-serif; }
-  main { max-width: 38rem; margin: 0 auto; padding: 3rem 1.4rem; }
-  h1 { font-size: 1.6rem; margin: 0 0 1rem; }
-  p { color: #b9c4bd; } a { color: #c6f432; }
+  @font-face { font-family: "Big Shoulders"; src: url(/assets/big_shoulders_extrabold.ttf) format("truetype"); font-weight: 800; font-display: swap; }
+  @font-face { font-family: "Barlow"; src: url(/assets/barlow_regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Barlow"; src: url(/assets/barlow_semibold.ttf) format("truetype"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Fira Sans Extra Condensed"; src: url(/assets/fira_sans_extra_condensed_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+  @font-face { font-family: "Fira Sans"; src: url(/assets/fira_sans_regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Noto Sans JP"; src: url(/assets/noto_sans_jp_regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Noto Sans JP"; src: url(/assets/noto_sans_jp_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+  :root { color-scheme: dark; }
+  html { background: #0A1610; }
+  body { margin: 0; color: #fff; font: 400 clamp(1rem, .94rem + .3vw, 1.125rem)/1.6 Barlow, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 40rem; margin: 0 auto; padding: clamp(2rem, 1.4rem + 3vw, 4rem) clamp(1.1rem, .6rem + 2.5vw, 2.5rem) 4rem; }
+  h1 { font: 800 clamp(2rem, 1.4rem + 2.6vw, 3rem)/1.05 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; letter-spacing: .01em; margin: 0 0 1.2rem; text-wrap: balance; }
+  p { color: #A7B3AC; margin: 0 0 .8rem; }
+  a { color: #C6F432; }
+  .go { font-weight: 600; font-size: 1.15em; }
+  .go a { display: inline-block; padding: .5rem 0; }
+  .all a { color: #A7B3AC; display: inline-block; padding: .5rem 0; }
+  html:lang(el) body { font-family: "Fira Sans", Barlow, system-ui, sans-serif; }
+  html:lang(el) h1 { font-family: "Fira Sans Extra Condensed", "Big Shoulders", sans-serif; }
+  html:lang(ja) body { font-family: Barlow, "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; word-break: auto-phrase; line-break: strict; }
+  html:lang(ja) h1 { font-family: "Big Shoulders", "Noto Sans JP", sans-serif; line-height: 1.25; }
+  html:lang(th) body { font-family: Barlow, "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", Tahoma, sans-serif; }
+  html:lang(th) h1 { font-family: "Big Shoulders", "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", sans-serif; line-height: 1.35; }
+
+  /* Arabic: Noto Kufi Arabic (titles) and Noto Sans Arabic (text), OFL, cut to the Arabic letters, under our families'
+     names for those letters only, as in the web app: Latin letters and digits stay ours. */
+  @font-face { font-family: "Big Shoulders"; src: url(/assets/noto_kufi_arabic_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; size-adjust: 78%; }
+  @font-face { font-family: "Barlow"; src: url(/assets/noto_sans_arabic_regular.woff2) format("woff2"); font-weight: 400; font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+  @font-face { font-family: "Barlow"; src: url(/assets/noto_sans_arabic_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+  :lang(ar) * { letter-spacing: normal !important; }
+</style>
+<style>
+  /* The site's bar (sitebar.py). */
+  /* A solid ground over its whole height, language line included: nothing shows through when the page scrolls (UX). */
+  .sb { position: sticky; top: 0; z-index: 10; background: #0A1610; border-bottom: 1px solid var(--line, #2C3D33);
+    padding-top: env(safe-area-inset-top); font-family: Barlow, system-ui, sans-serif; }
+  .sb-row { max-width: 74rem; margin: 0 auto; box-sizing: border-box; min-height: 4.2rem; display: flex; align-items: center; gap: .6rem 1.5rem;
+    padding: .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-right)) .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-left)); }
+  .sb-brand { display: flex; align-items: center; gap: .7rem; min-height: 2.75rem; color: #fff; text-decoration: none; flex: none; }
+  .sb-brand img { height: clamp(1.8rem, 1.4rem + 1.2vw, 2.4rem); width: auto; }
+  .sb-brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); text-transform: uppercase; line-height: 1; }
+  .sb-links { display: flex; gap: .2rem; flex: 1; }
+  .sb-links a, .sb-panel a { color: #fff; text-decoration: none; font-weight: 500; font-size: 1.05rem; padding: 0 .85rem; min-height: 2.75rem; display: inline-flex; align-items: center; border-radius: 999px; }
+  .sb-end { display: flex; align-items: center; gap: .75rem; margin-left: auto; }
+  .sb details { position: relative; }
+  .sb summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; box-sizing: border-box;
+    color: #fff; border: 1px solid var(--line, #2C3D33); border-radius: 999px; padding: 0 1.1rem; font-weight: 600; font-size: 1rem; }
+  .sb summary::-webkit-details-marker { display: none; }
+  .sb-lang summary::after { content: ""; width: .4rem; height: .4rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.12rem) rotate(45deg); }
+  .sb-lang[open] summary::after { transform: translateY(.1rem) rotate(-135deg); }
+  .sb-short { display: none; }
+  .sb-menu { position: absolute; right: 0; top: calc(100% + .45rem); z-index: 20; margin: 0; padding: .45rem; list-style: none; min-width: 15rem;
+    background: #15221B; border: 1px solid var(--line, #2C3D33); border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.5); max-height: calc(100vh - 6rem); overflow: auto; }
+  .sb-menu li.sb-sep { border-top: 1px solid var(--line, #2C3D33); margin-top: .3rem; padding-top: .3rem; }
+  .sb-menu a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; padding: 0 .8rem; border-radius: 8px; color: #fff; text-decoration: none; font-size: 1rem; }
+  .sb-menu a[aria-current] { background: var(--accent, #C6F135); color: var(--on-accent, #0A1610); font-weight: 600; }
+  .sb-menu a[aria-current]::after { content: "✓"; }
+  .sb-open, .sb-open-m { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.4rem; border-radius: 999px; background: var(--accent, #C6F135); color: var(--on-accent, #0A1610) !important; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .sb-more { display: none; }
+  .sb-more summary { width: 2.75rem; padding: 0; justify-content: center; background: #15221B; border-color: transparent; }
+  .sb-panel { position: absolute; right: 0; top: calc(100% + .45rem); z-index: 20; width: 15rem; display: flex; flex-direction: column; gap: .2rem; padding: .6rem;
+    background: #15221B; border: 1px solid var(--line, #2C3D33); border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+  .sb-panel .sb-open-m { justify-content: center; margin-top: .4rem; }
+  .sb-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .2rem .5rem; padding: .4rem 1rem; font-size: .92rem;
+    color: var(--muted, #A7B3AC); border-bottom: 1px solid var(--line, #2C3D33); }
+  .sb-hint a { color: var(--accent, #C6F135); font-weight: 600; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .3rem; }
+  .sb-hint button { background: none; border: 0; color: var(--muted, #A7B3AC); font: inherit; font-size: 1.1rem; min-width: 2.75rem; min-height: 2.75rem; cursor: pointer; }
+  @media (hover: hover) {
+    .sb-links a:hover, .sb-panel a:not(.sb-open-m):hover, .sb-menu a:not([aria-current]):hover { background: var(--panel, #13241B); }
+    .sb summary:hover { border-color: #fff; }
+    .sb-open:hover, .sb-open-m:hover { background: #fff; }
+  }
+  /* Narrower: the links go into the ☰ menu, the language shows its code. */
+  @media (max-width: 60rem) {
+    .sb-links, .sb-open { display: none; }
+    .sb-more { display: block; }
+    .sb-long { display: none; }
+    .sb-short { display: inline; }
+    .sb-end { gap: .5rem; }
+    .sb-lang summary { padding: 0 .9rem; }
+  }
+html[dir=rtl] .sb-row { padding-left: max(var(--gutter, 1.25rem), env(safe-area-inset-right)); padding-right: max(var(--gutter, 1.25rem), env(safe-area-inset-left)); }
+html[dir=rtl] .sb-end { margin-left: 0; margin-right: auto; }
+html[dir=rtl] .sb-menu { left: 0; right: auto; }
+html[dir=rtl] .sb-panel { left: 0; right: auto; }
 </style>
 </head>
 <body>
+<template id="sb-fr"><header class="sb" data-lang="fr">
+  <div class="sb-row">
+    <a class="sb-brand" href="/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <nav class="sb-links" aria-label="Ralenti"><a href="/match/">Matchs</a><a href="/#installer">Installer</a><a href="/vpn/">VPN</a></nav>
+    <div class="sb-end">
+      <details class="sb-lang">
+        <summary aria-label="Langue: Français"><span class="sb-long">Français</span><span class="sb-short">FR</span></summary>
+        <ul class="sb-menu"><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/en/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/" hreflang="fr" lang="fr" aria-current="page"><span>Français</span></a></li><li><a href="/it/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="/nl/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="/pt/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/vi/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="/tr/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="/el/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/th/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
+      </details>
+      <a class="sb-open" href="/web/">Ouvrir Ralenti</a>
+      <details class="sb-more">
+        <summary aria-label="Menu"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
+        <div class="sb-panel"><a href="/match/">Matchs</a><a href="/#installer">Installer</a><a href="/vpn/">VPN</a><a class="sb-open-m" href="/web/">Ouvrir Ralenti</a></div>
+      </details>
+    </div>
+  </div>
+</header>
+<script>
+(function () {
+  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  // A link to an anchor lands below the bar, whatever its height (one line or two).
+  function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
+  pad(); window.addEventListener("resize", pad);
+  function close(d, focus) { if (d.open) { d.open = false; if (focus) d.querySelector("summary").focus(); } }
+  [].forEach.call(all, function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      [].forEach.call(all, function (o) { if (o !== d) o.open = false; });
+      var cur = d.querySelector("[aria-current]");
+      if (cur && d.matches(":focus-within")) cur.focus();
+    });
+    d.addEventListener("keydown", function (e) {
+      var items = [].slice.call(d.querySelectorAll(".sb-menu a, .sb-panel a")), at = items.indexOf(document.activeElement);
+      if (e.key === "Escape") { close(d, true); e.preventDefault(); }
+      else if (d.open && (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Home" || e.key === "End")) {
+        var next = e.key === "Home" ? 0 : e.key === "End" ? items.length - 1
+          : at < 0 ? (e.key === "ArrowDown" ? 0 : items.length - 1) : (at + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+        items[next].focus(); e.preventDefault();
+      }
+    });
+  });
+  document.addEventListener("click", function (e) { [].forEach.call(all, function (d) { if (!d.contains(e.target)) d.open = false; }); });
+  // A language picked here is kept: the root sends there next time.
+  [].forEach.call(bar.querySelectorAll(".sb-menu a"), function (a) {
+    a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
+  });
+  // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
+  var pages = {"de": "/de/", "en": "/en/", "es": "/es/", "fr": "/", "it": "/it/", "nl": "/nl/", "pt": "/pt/", "pt-BR": "/pt-br/", "vi": "/vi/", "tr": "/tr/", "el": "/el/", "ar": "/ar/", "th": "/th/", "ja": "/ja/"}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  try { pick = localStorage.getItem("lang"); } catch (e) {}
+  if (pick) return;
+  var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "fr"; })[0];
+  if (!want || want === "fr" || !hints[want]) return;
+  var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
+  line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
+  line.appendChild(document.createTextNode(hints[want][0] + " · "));
+  go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
+  go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
+  no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", "fr"); } catch (e) {} line.remove(); });
+  line.appendChild(go); line.appendChild(no);
+  bar.insertBefore(line, bar.firstChild); pad();
+  no.addEventListener("click", pad);
+})();
+</script>
+</template>
+<template id="sb-en"><header class="sb" data-lang="en">
+  <div class="sb-row">
+    <a class="sb-brand" href="/en/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <nav class="sb-links" aria-label="Ralenti"><a href="/en/match/">Matches</a><a href="/en/#installer">Install</a><a href="/en/vpn/">VPN</a></nav>
+    <div class="sb-end">
+      <details class="sb-lang">
+        <summary aria-label="Language: English"><span class="sb-long">English</span><span class="sb-short">EN</span></summary>
+        <ul class="sb-menu"><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/en/" hreflang="en" lang="en" aria-current="page"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/it/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="/nl/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="/pt/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/vi/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="/tr/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="/el/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/th/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
+      </details>
+      <a class="sb-open" href="/web/">Open Ralenti</a>
+      <details class="sb-more">
+        <summary aria-label="Menu"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
+        <div class="sb-panel"><a href="/en/match/">Matches</a><a href="/en/#installer">Install</a><a href="/en/vpn/">VPN</a><a class="sb-open-m" href="/web/">Open Ralenti</a></div>
+      </details>
+    </div>
+  </div>
+</header>
+<script>
+(function () {
+  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  // A link to an anchor lands below the bar, whatever its height (one line or two).
+  function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
+  pad(); window.addEventListener("resize", pad);
+  function close(d, focus) { if (d.open) { d.open = false; if (focus) d.querySelector("summary").focus(); } }
+  [].forEach.call(all, function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      [].forEach.call(all, function (o) { if (o !== d) o.open = false; });
+      var cur = d.querySelector("[aria-current]");
+      if (cur && d.matches(":focus-within")) cur.focus();
+    });
+    d.addEventListener("keydown", function (e) {
+      var items = [].slice.call(d.querySelectorAll(".sb-menu a, .sb-panel a")), at = items.indexOf(document.activeElement);
+      if (e.key === "Escape") { close(d, true); e.preventDefault(); }
+      else if (d.open && (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Home" || e.key === "End")) {
+        var next = e.key === "Home" ? 0 : e.key === "End" ? items.length - 1
+          : at < 0 ? (e.key === "ArrowDown" ? 0 : items.length - 1) : (at + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+        items[next].focus(); e.preventDefault();
+      }
+    });
+  });
+  document.addEventListener("click", function (e) { [].forEach.call(all, function (d) { if (!d.contains(e.target)) d.open = false; }); });
+  // A language picked here is kept: the root sends there next time.
+  [].forEach.call(bar.querySelectorAll(".sb-menu a"), function (a) {
+    a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
+  });
+  // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
+  var pages = {"de": "/de/", "en": "/en/", "es": "/es/", "fr": "/", "it": "/it/", "nl": "/nl/", "pt": "/pt/", "pt-BR": "/pt-br/", "vi": "/vi/", "tr": "/tr/", "el": "/el/", "ar": "/ar/", "th": "/th/", "ja": "/ja/"}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  try { pick = localStorage.getItem("lang"); } catch (e) {}
+  if (pick) return;
+  var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "en"; })[0];
+  if (!want || want === "en" || !hints[want]) return;
+  var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
+  line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
+  line.appendChild(document.createTextNode(hints[want][0] + " · "));
+  go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
+  go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
+  no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", "en"); } catch (e) {} line.remove(); });
+  line.appendChild(go); line.appendChild(no);
+  bar.insertBefore(line, bar.firstChild); pad();
+  no.addEventListener("click", pad);
+})();
+</script>
+</template>
+<template id="sb-de"><header class="sb" data-lang="de">
+  <div class="sb-row">
+    <a class="sb-brand" href="/de/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <nav class="sb-links" aria-label="Ralenti"><a href="/de/match/">Spiele</a><a href="/de/#installer">Installieren</a><a href="/de/vpn/">VPN</a></nav>
+    <div class="sb-end">
+      <details class="sb-lang">
+        <summary aria-label="Sprache: Deutsch"><span class="sb-long">Deutsch</span><span class="sb-short">DE</span></summary>
+        <ul class="sb-menu"><li><a href="/de/" hreflang="de" lang="de" aria-current="page"><span>Deutsch</span></a></li><li><a href="/en/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/it/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="/nl/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="/pt/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/vi/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="/tr/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="/el/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/th/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
+      </details>
+      <a class="sb-open" href="/web/">Ralenti öffnen</a>
+      <details class="sb-more">
+        <summary aria-label="Menü"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
+        <div class="sb-panel"><a href="/de/match/">Spiele</a><a href="/de/#installer">Installieren</a><a href="/de/vpn/">VPN</a><a class="sb-open-m" href="/web/">Ralenti öffnen</a></div>
+      </details>
+    </div>
+  </div>
+</header>
+<script>
+(function () {
+  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  // A link to an anchor lands below the bar, whatever its height (one line or two).
+  function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
+  pad(); window.addEventListener("resize", pad);
+  function close(d, focus) { if (d.open) { d.open = false; if (focus) d.querySelector("summary").focus(); } }
+  [].forEach.call(all, function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      [].forEach.call(all, function (o) { if (o !== d) o.open = false; });
+      var cur = d.querySelector("[aria-current]");
+      if (cur && d.matches(":focus-within")) cur.focus();
+    });
+    d.addEventListener("keydown", function (e) {
+      var items = [].slice.call(d.querySelectorAll(".sb-menu a, .sb-panel a")), at = items.indexOf(document.activeElement);
+      if (e.key === "Escape") { close(d, true); e.preventDefault(); }
+      else if (d.open && (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Home" || e.key === "End")) {
+        var next = e.key === "Home" ? 0 : e.key === "End" ? items.length - 1
+          : at < 0 ? (e.key === "ArrowDown" ? 0 : items.length - 1) : (at + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+        items[next].focus(); e.preventDefault();
+      }
+    });
+  });
+  document.addEventListener("click", function (e) { [].forEach.call(all, function (d) { if (!d.contains(e.target)) d.open = false; }); });
+  // A language picked here is kept: the root sends there next time.
+  [].forEach.call(bar.querySelectorAll(".sb-menu a"), function (a) {
+    a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
+  });
+  // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
+  var pages = {"de": "/de/", "en": "/en/", "es": "/es/", "fr": "/", "it": "/it/", "nl": "/nl/", "pt": "/pt/", "pt-BR": "/pt-br/", "vi": "/vi/", "tr": "/tr/", "el": "/el/", "ar": "/ar/", "th": "/th/", "ja": "/ja/"}, hints = {"en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  try { pick = localStorage.getItem("lang"); } catch (e) {}
+  if (pick) return;
+  var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "de"; })[0];
+  if (!want || want === "de" || !hints[want]) return;
+  var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
+  line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
+  line.appendChild(document.createTextNode(hints[want][0] + " · "));
+  go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
+  go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
+  no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", "de"); } catch (e) {} line.remove(); });
+  line.appendChild(go); line.appendChild(no);
+  bar.insertBefore(line, bar.firstChild); pad();
+  no.addEventListener("click", pad);
+})();
+</script>
+</template>
+<template id="sb-es"><header class="sb" data-lang="es">
+  <div class="sb-row">
+    <a class="sb-brand" href="/es/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <nav class="sb-links" aria-label="Ralenti"><a href="/es/match/">Partidos</a><a href="/es/#installer">Instalar</a><a href="/es/vpn/">VPN</a></nav>
+    <div class="sb-end">
+      <details class="sb-lang">
+        <summary aria-label="Idioma: Español"><span class="sb-long">Español</span><span class="sb-short">ES</span></summary>
+        <ul class="sb-menu"><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/en/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es" aria-current="page"><span>Español</span></a></li><li><a href="/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/it/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="/nl/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="/pt/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/vi/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="/tr/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="/el/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/th/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
+      </details>
+      <a class="sb-open" href="/web/">Abrir Ralenti</a>
+      <details class="sb-more">
+        <summary aria-label="Menú"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
+        <div class="sb-panel"><a href="/es/match/">Partidos</a><a href="/es/#installer">Instalar</a><a href="/es/vpn/">VPN</a><a class="sb-open-m" href="/web/">Abrir Ralenti</a></div>
+      </details>
+    </div>
+  </div>
+</header>
+<script>
+(function () {
+  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  // A link to an anchor lands below the bar, whatever its height (one line or two).
+  function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
+  pad(); window.addEventListener("resize", pad);
+  function close(d, focus) { if (d.open) { d.open = false; if (focus) d.querySelector("summary").focus(); } }
+  [].forEach.call(all, function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      [].forEach.call(all, function (o) { if (o !== d) o.open = false; });
+      var cur = d.querySelector("[aria-current]");
+      if (cur && d.matches(":focus-within")) cur.focus();
+    });
+    d.addEventListener("keydown", function (e) {
+      var items = [].slice.call(d.querySelectorAll(".sb-menu a, .sb-panel a")), at = items.indexOf(document.activeElement);
+      if (e.key === "Escape") { close(d, true); e.preventDefault(); }
+      else if (d.open && (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Home" || e.key === "End")) {
+        var next = e.key === "Home" ? 0 : e.key === "End" ? items.length - 1
+          : at < 0 ? (e.key === "ArrowDown" ? 0 : items.length - 1) : (at + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+        items[next].focus(); e.preventDefault();
+      }
+    });
+  });
+  document.addEventListener("click", function (e) { [].forEach.call(all, function (d) { if (!d.contains(e.target)) d.open = false; }); });
+  // A language picked here is kept: the root sends there next time.
+  [].forEach.call(bar.querySelectorAll(".sb-menu a"), function (a) {
+    a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
+  });
+  // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
+  var pages = {"de": "/de/", "en": "/en/", "es": "/es/", "fr": "/", "it": "/it/", "nl": "/nl/", "pt": "/pt/", "pt-BR": "/pt-br/", "vi": "/vi/", "tr": "/tr/", "el": "/el/", "ar": "/ar/", "th": "/th/", "ja": "/ja/"}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  try { pick = localStorage.getItem("lang"); } catch (e) {}
+  if (pick) return;
+  var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "es"; })[0];
+  if (!want || want === "es" || !hints[want]) return;
+  var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
+  line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
+  line.appendChild(document.createTextNode(hints[want][0] + " · "));
+  go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
+  go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
+  no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", "es"); } catch (e) {} line.remove(); });
+  line.appendChild(go); line.appendChild(no);
+  bar.insertBefore(line, bar.firstChild); pad();
+  no.addEventListener("click", pad);
+})();
+</script>
+</template>
+<template id="sb-it"><header class="sb" data-lang="it">
+  <div class="sb-row">
+    <a class="sb-brand" href="/it/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <nav class="sb-links" aria-label="Ralenti"><a href="/it/match/">Partite</a><a href="/it/#installer">Installa</a><a href="/it/vpn/">VPN</a></nav>
+    <div class="sb-end">
+      <details class="sb-lang">
+        <summary aria-label="Lingua: Italiano"><span class="sb-long">Italiano</span><span class="sb-short">IT</span></summary>
+        <ul class="sb-menu"><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/en/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/it/" hreflang="it" lang="it" aria-current="page"><span>Italiano</span></a></li><li><a href="/nl/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="/pt/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/vi/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="/tr/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="/el/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/th/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
+      </details>
+      <a class="sb-open" href="/web/">Apri Ralenti</a>
+      <details class="sb-more">
+        <summary aria-label="Menu"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
+        <div class="sb-panel"><a href="/it/match/">Partite</a><a href="/it/#installer">Installa</a><a href="/it/vpn/">VPN</a><a class="sb-open-m" href="/web/">Apri Ralenti</a></div>
+      </details>
+    </div>
+  </div>
+</header>
+<script>
+(function () {
+  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  // A link to an anchor lands below the bar, whatever its height (one line or two).
+  function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
+  pad(); window.addEventListener("resize", pad);
+  function close(d, focus) { if (d.open) { d.open = false; if (focus) d.querySelector("summary").focus(); } }
+  [].forEach.call(all, function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      [].forEach.call(all, function (o) { if (o !== d) o.open = false; });
+      var cur = d.querySelector("[aria-current]");
+      if (cur && d.matches(":focus-within")) cur.focus();
+    });
+    d.addEventListener("keydown", function (e) {
+      var items = [].slice.call(d.querySelectorAll(".sb-menu a, .sb-panel a")), at = items.indexOf(document.activeElement);
+      if (e.key === "Escape") { close(d, true); e.preventDefault(); }
+      else if (d.open && (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Home" || e.key === "End")) {
+        var next = e.key === "Home" ? 0 : e.key === "End" ? items.length - 1
+          : at < 0 ? (e.key === "ArrowDown" ? 0 : items.length - 1) : (at + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+        items[next].focus(); e.preventDefault();
+      }
+    });
+  });
+  document.addEventListener("click", function (e) { [].forEach.call(all, function (d) { if (!d.contains(e.target)) d.open = false; }); });
+  // A language picked here is kept: the root sends there next time.
+  [].forEach.call(bar.querySelectorAll(".sb-menu a"), function (a) {
+    a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
+  });
+  // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
+  var pages = {"de": "/de/", "en": "/en/", "es": "/es/", "fr": "/", "it": "/it/", "nl": "/nl/", "pt": "/pt/", "pt-BR": "/pt-br/", "vi": "/vi/", "tr": "/tr/", "el": "/el/", "ar": "/ar/", "th": "/th/", "ja": "/ja/"}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  try { pick = localStorage.getItem("lang"); } catch (e) {}
+  if (pick) return;
+  var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "it"; })[0];
+  if (!want || want === "it" || !hints[want]) return;
+  var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
+  line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
+  line.appendChild(document.createTextNode(hints[want][0] + " · "));
+  go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
+  go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
+  no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", "it"); } catch (e) {} line.remove(); });
+  line.appendChild(go); line.appendChild(no);
+  bar.insertBefore(line, bar.firstChild); pad();
+  no.addEventListener("click", pad);
+})();
+</script>
+</template>
+<template id="sb-pt"><header class="sb" data-lang="pt">
+  <div class="sb-row">
+    <a class="sb-brand" href="/pt/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <nav class="sb-links" aria-label="Ralenti"><a href="/pt/match/">Jogos</a><a href="/pt/#installer">Instalar</a><a href="/pt/vpn/">VPN</a></nav>
+    <div class="sb-end">
+      <details class="sb-lang">
+        <summary aria-label="Língua: Português (Portugal)"><span class="sb-long">Português (Portugal)</span><span class="sb-short">PT</span></summary>
+        <ul class="sb-menu"><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/en/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/it/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="/nl/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="/pt/" hreflang="pt" lang="pt" aria-current="page"><span>Português (Portugal)</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/vi/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="/tr/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="/el/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/th/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
+      </details>
+      <a class="sb-open" href="/web/">Abrir o Ralenti</a>
+      <details class="sb-more">
+        <summary aria-label="Menu"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
+        <div class="sb-panel"><a href="/pt/match/">Jogos</a><a href="/pt/#installer">Instalar</a><a href="/pt/vpn/">VPN</a><a class="sb-open-m" href="/web/">Abrir o Ralenti</a></div>
+      </details>
+    </div>
+  </div>
+</header>
+<script>
+(function () {
+  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  // A link to an anchor lands below the bar, whatever its height (one line or two).
+  function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
+  pad(); window.addEventListener("resize", pad);
+  function close(d, focus) { if (d.open) { d.open = false; if (focus) d.querySelector("summary").focus(); } }
+  [].forEach.call(all, function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      [].forEach.call(all, function (o) { if (o !== d) o.open = false; });
+      var cur = d.querySelector("[aria-current]");
+      if (cur && d.matches(":focus-within")) cur.focus();
+    });
+    d.addEventListener("keydown", function (e) {
+      var items = [].slice.call(d.querySelectorAll(".sb-menu a, .sb-panel a")), at = items.indexOf(document.activeElement);
+      if (e.key === "Escape") { close(d, true); e.preventDefault(); }
+      else if (d.open && (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Home" || e.key === "End")) {
+        var next = e.key === "Home" ? 0 : e.key === "End" ? items.length - 1
+          : at < 0 ? (e.key === "ArrowDown" ? 0 : items.length - 1) : (at + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+        items[next].focus(); e.preventDefault();
+      }
+    });
+  });
+  document.addEventListener("click", function (e) { [].forEach.call(all, function (d) { if (!d.contains(e.target)) d.open = false; }); });
+  // A language picked here is kept: the root sends there next time.
+  [].forEach.call(bar.querySelectorAll(".sb-menu a"), function (a) {
+    a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
+  });
+  // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
+  var pages = {"de": "/de/", "en": "/en/", "es": "/es/", "fr": "/", "it": "/it/", "nl": "/nl/", "pt": "/pt/", "pt-BR": "/pt-br/", "vi": "/vi/", "tr": "/tr/", "el": "/el/", "ar": "/ar/", "th": "/th/", "ja": "/ja/"}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  try { pick = localStorage.getItem("lang"); } catch (e) {}
+  if (pick) return;
+  var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "pt"; })[0];
+  if (!want || want === "pt" || !hints[want]) return;
+  var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
+  line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
+  line.appendChild(document.createTextNode(hints[want][0] + " · "));
+  go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
+  go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
+  no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", "pt"); } catch (e) {} line.remove(); });
+  line.appendChild(go); line.appendChild(no);
+  bar.insertBefore(line, bar.firstChild); pad();
+  no.addEventListener("click", pad);
+})();
+</script>
+</template>
+<template id="sb-pt-BR"><header class="sb" data-lang="pt-BR">
+  <div class="sb-row">
+    <a class="sb-brand" href="/pt-br/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <nav class="sb-links" aria-label="Ralenti"><a href="/pt-br/match/">Jogos</a><a href="/pt-br/#installer">Instalar</a><a href="/pt-br/vpn/">VPN</a></nav>
+    <div class="sb-end">
+      <details class="sb-lang">
+        <summary aria-label="Idioma: Português (Brasil)"><span class="sb-long">Português (Brasil)</span><span class="sb-short">PT-BR</span></summary>
+        <ul class="sb-menu"><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/en/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/it/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="/nl/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="/pt/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" aria-current="page"><span>Português (Brasil)</span></a></li><li><a href="/vi/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="/tr/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="/el/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/th/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
+      </details>
+      <a class="sb-open" href="/web/">Abrir o Ralenti</a>
+      <details class="sb-more">
+        <summary aria-label="Menu"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
+        <div class="sb-panel"><a href="/pt-br/match/">Jogos</a><a href="/pt-br/#installer">Instalar</a><a href="/pt-br/vpn/">VPN</a><a class="sb-open-m" href="/web/">Abrir o Ralenti</a></div>
+      </details>
+    </div>
+  </div>
+</header>
+<script>
+(function () {
+  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  // A link to an anchor lands below the bar, whatever its height (one line or two).
+  function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
+  pad(); window.addEventListener("resize", pad);
+  function close(d, focus) { if (d.open) { d.open = false; if (focus) d.querySelector("summary").focus(); } }
+  [].forEach.call(all, function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      [].forEach.call(all, function (o) { if (o !== d) o.open = false; });
+      var cur = d.querySelector("[aria-current]");
+      if (cur && d.matches(":focus-within")) cur.focus();
+    });
+    d.addEventListener("keydown", function (e) {
+      var items = [].slice.call(d.querySelectorAll(".sb-menu a, .sb-panel a")), at = items.indexOf(document.activeElement);
+      if (e.key === "Escape") { close(d, true); e.preventDefault(); }
+      else if (d.open && (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Home" || e.key === "End")) {
+        var next = e.key === "Home" ? 0 : e.key === "End" ? items.length - 1
+          : at < 0 ? (e.key === "ArrowDown" ? 0 : items.length - 1) : (at + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+        items[next].focus(); e.preventDefault();
+      }
+    });
+  });
+  document.addEventListener("click", function (e) { [].forEach.call(all, function (d) { if (!d.contains(e.target)) d.open = false; }); });
+  // A language picked here is kept: the root sends there next time.
+  [].forEach.call(bar.querySelectorAll(".sb-menu a"), function (a) {
+    a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
+  });
+  // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
+  var pages = {"de": "/de/", "en": "/en/", "es": "/es/", "fr": "/", "it": "/it/", "nl": "/nl/", "pt": "/pt/", "pt-BR": "/pt-br/", "vi": "/vi/", "tr": "/tr/", "el": "/el/", "ar": "/ar/", "th": "/th/", "ja": "/ja/"}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  try { pick = localStorage.getItem("lang"); } catch (e) {}
+  if (pick) return;
+  var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "pt-BR"; })[0];
+  if (!want || want === "pt-BR" || !hints[want]) return;
+  var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
+  line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
+  line.appendChild(document.createTextNode(hints[want][0] + " · "));
+  go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
+  go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
+  no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", "pt-BR"); } catch (e) {} line.remove(); });
+  line.appendChild(go); line.appendChild(no);
+  bar.insertBefore(line, bar.firstChild); pad();
+  no.addEventListener("click", pad);
+})();
+</script>
+</template>
+<template id="sb-nl"><header class="sb" data-lang="nl">
+  <div class="sb-row">
+    <a class="sb-brand" href="/nl/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <nav class="sb-links" aria-label="Ralenti"><a href="/nl/match/">Wedstrijden</a><a href="/nl/#installer">Installeren</a><a href="/nl/vpn/">VPN</a></nav>
+    <div class="sb-end">
+      <details class="sb-lang">
+        <summary aria-label="Taal: Nederlands"><span class="sb-long">Nederlands</span><span class="sb-short">NL</span></summary>
+        <ul class="sb-menu"><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/en/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/it/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="/nl/" hreflang="nl" lang="nl" aria-current="page"><span>Nederlands</span></a></li><li><a href="/pt/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/vi/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="/tr/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="/el/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/th/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
+      </details>
+      <a class="sb-open" href="/web/">Ralenti openen</a>
+      <details class="sb-more">
+        <summary aria-label="Menu"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
+        <div class="sb-panel"><a href="/nl/match/">Wedstrijden</a><a href="/nl/#installer">Installeren</a><a href="/nl/vpn/">VPN</a><a class="sb-open-m" href="/web/">Ralenti openen</a></div>
+      </details>
+    </div>
+  </div>
+</header>
+<script>
+(function () {
+  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  // A link to an anchor lands below the bar, whatever its height (one line or two).
+  function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
+  pad(); window.addEventListener("resize", pad);
+  function close(d, focus) { if (d.open) { d.open = false; if (focus) d.querySelector("summary").focus(); } }
+  [].forEach.call(all, function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      [].forEach.call(all, function (o) { if (o !== d) o.open = false; });
+      var cur = d.querySelector("[aria-current]");
+      if (cur && d.matches(":focus-within")) cur.focus();
+    });
+    d.addEventListener("keydown", function (e) {
+      var items = [].slice.call(d.querySelectorAll(".sb-menu a, .sb-panel a")), at = items.indexOf(document.activeElement);
+      if (e.key === "Escape") { close(d, true); e.preventDefault(); }
+      else if (d.open && (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Home" || e.key === "End")) {
+        var next = e.key === "Home" ? 0 : e.key === "End" ? items.length - 1
+          : at < 0 ? (e.key === "ArrowDown" ? 0 : items.length - 1) : (at + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+        items[next].focus(); e.preventDefault();
+      }
+    });
+  });
+  document.addEventListener("click", function (e) { [].forEach.call(all, function (d) { if (!d.contains(e.target)) d.open = false; }); });
+  // A language picked here is kept: the root sends there next time.
+  [].forEach.call(bar.querySelectorAll(".sb-menu a"), function (a) {
+    a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
+  });
+  // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
+  var pages = {"de": "/de/", "en": "/en/", "es": "/es/", "fr": "/", "it": "/it/", "nl": "/nl/", "pt": "/pt/", "pt-BR": "/pt-br/", "vi": "/vi/", "tr": "/tr/", "el": "/el/", "ar": "/ar/", "th": "/th/", "ja": "/ja/"}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  try { pick = localStorage.getItem("lang"); } catch (e) {}
+  if (pick) return;
+  var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "nl"; })[0];
+  if (!want || want === "nl" || !hints[want]) return;
+  var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
+  line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
+  line.appendChild(document.createTextNode(hints[want][0] + " · "));
+  go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
+  go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
+  no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", "nl"); } catch (e) {} line.remove(); });
+  line.appendChild(go); line.appendChild(no);
+  bar.insertBefore(line, bar.firstChild); pad();
+  no.addEventListener("click", pad);
+})();
+</script>
+</template>
+<template id="sb-tr"><header class="sb" data-lang="tr">
+  <div class="sb-row">
+    <a class="sb-brand" href="/tr/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <nav class="sb-links" aria-label="Ralenti"><a href="/tr/match/">Maçlar</a><a href="/tr/#installer">Yükle</a><a href="/tr/vpn/">VPN</a></nav>
+    <div class="sb-end">
+      <details class="sb-lang">
+        <summary aria-label="Dil: Türkçe"><span class="sb-long">Türkçe</span><span class="sb-short">TR</span></summary>
+        <ul class="sb-menu"><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/en/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/it/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="/nl/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="/pt/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/vi/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="/tr/" hreflang="tr" lang="tr" aria-current="page"><span>Türkçe</span></a></li><li class="sb-sep"><a href="/el/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/th/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
+      </details>
+      <a class="sb-open" href="/web/">Ralenti’yi aç</a>
+      <details class="sb-more">
+        <summary aria-label="Menü"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
+        <div class="sb-panel"><a href="/tr/match/">Maçlar</a><a href="/tr/#installer">Yükle</a><a href="/tr/vpn/">VPN</a><a class="sb-open-m" href="/web/">Ralenti’yi aç</a></div>
+      </details>
+    </div>
+  </div>
+</header>
+<script>
+(function () {
+  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  // A link to an anchor lands below the bar, whatever its height (one line or two).
+  function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
+  pad(); window.addEventListener("resize", pad);
+  function close(d, focus) { if (d.open) { d.open = false; if (focus) d.querySelector("summary").focus(); } }
+  [].forEach.call(all, function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      [].forEach.call(all, function (o) { if (o !== d) o.open = false; });
+      var cur = d.querySelector("[aria-current]");
+      if (cur && d.matches(":focus-within")) cur.focus();
+    });
+    d.addEventListener("keydown", function (e) {
+      var items = [].slice.call(d.querySelectorAll(".sb-menu a, .sb-panel a")), at = items.indexOf(document.activeElement);
+      if (e.key === "Escape") { close(d, true); e.preventDefault(); }
+      else if (d.open && (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Home" || e.key === "End")) {
+        var next = e.key === "Home" ? 0 : e.key === "End" ? items.length - 1
+          : at < 0 ? (e.key === "ArrowDown" ? 0 : items.length - 1) : (at + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+        items[next].focus(); e.preventDefault();
+      }
+    });
+  });
+  document.addEventListener("click", function (e) { [].forEach.call(all, function (d) { if (!d.contains(e.target)) d.open = false; }); });
+  // A language picked here is kept: the root sends there next time.
+  [].forEach.call(bar.querySelectorAll(".sb-menu a"), function (a) {
+    a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
+  });
+  // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
+  var pages = {"de": "/de/", "en": "/en/", "es": "/es/", "fr": "/", "it": "/it/", "nl": "/nl/", "pt": "/pt/", "pt-BR": "/pt-br/", "vi": "/vi/", "tr": "/tr/", "el": "/el/", "ar": "/ar/", "th": "/th/", "ja": "/ja/"}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  try { pick = localStorage.getItem("lang"); } catch (e) {}
+  if (pick) return;
+  var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "tr"; })[0];
+  if (!want || want === "tr" || !hints[want]) return;
+  var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
+  line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
+  line.appendChild(document.createTextNode(hints[want][0] + " · "));
+  go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
+  go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
+  no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", "tr"); } catch (e) {} line.remove(); });
+  line.appendChild(go); line.appendChild(no);
+  bar.insertBefore(line, bar.firstChild); pad();
+  no.addEventListener("click", pad);
+})();
+</script>
+</template>
+<template id="sb-el"><header class="sb" data-lang="el">
+  <div class="sb-row">
+    <a class="sb-brand" href="/el/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <nav class="sb-links" aria-label="Ralenti"><a href="/el/match/">Αγώνες</a><a href="/el/#installer">Εγκατάσταση</a><a href="/el/vpn/">VPN</a></nav>
+    <div class="sb-end">
+      <details class="sb-lang">
+        <summary aria-label="Γλώσσα: Ελληνικά"><span class="sb-long">Ελληνικά</span><span class="sb-short">EL</span></summary>
+        <ul class="sb-menu"><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/en/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/it/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="/nl/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="/pt/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/vi/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="/tr/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="/el/" hreflang="el" lang="el" aria-current="page"><span>Ελληνικά</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/th/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
+      </details>
+      <a class="sb-open" href="/web/">Άνοιγμα του Ralenti</a>
+      <details class="sb-more">
+        <summary aria-label="Μενού"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
+        <div class="sb-panel"><a href="/el/match/">Αγώνες</a><a href="/el/#installer">Εγκατάσταση</a><a href="/el/vpn/">VPN</a><a class="sb-open-m" href="/web/">Άνοιγμα του Ralenti</a></div>
+      </details>
+    </div>
+  </div>
+</header>
+<script>
+(function () {
+  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  // A link to an anchor lands below the bar, whatever its height (one line or two).
+  function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
+  pad(); window.addEventListener("resize", pad);
+  function close(d, focus) { if (d.open) { d.open = false; if (focus) d.querySelector("summary").focus(); } }
+  [].forEach.call(all, function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      [].forEach.call(all, function (o) { if (o !== d) o.open = false; });
+      var cur = d.querySelector("[aria-current]");
+      if (cur && d.matches(":focus-within")) cur.focus();
+    });
+    d.addEventListener("keydown", function (e) {
+      var items = [].slice.call(d.querySelectorAll(".sb-menu a, .sb-panel a")), at = items.indexOf(document.activeElement);
+      if (e.key === "Escape") { close(d, true); e.preventDefault(); }
+      else if (d.open && (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Home" || e.key === "End")) {
+        var next = e.key === "Home" ? 0 : e.key === "End" ? items.length - 1
+          : at < 0 ? (e.key === "ArrowDown" ? 0 : items.length - 1) : (at + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+        items[next].focus(); e.preventDefault();
+      }
+    });
+  });
+  document.addEventListener("click", function (e) { [].forEach.call(all, function (d) { if (!d.contains(e.target)) d.open = false; }); });
+  // A language picked here is kept: the root sends there next time.
+  [].forEach.call(bar.querySelectorAll(".sb-menu a"), function (a) {
+    a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
+  });
+  // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
+  var pages = {"de": "/de/", "en": "/en/", "es": "/es/", "fr": "/", "it": "/it/", "nl": "/nl/", "pt": "/pt/", "pt-BR": "/pt-br/", "vi": "/vi/", "tr": "/tr/", "el": "/el/", "ar": "/ar/", "th": "/th/", "ja": "/ja/"}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  try { pick = localStorage.getItem("lang"); } catch (e) {}
+  if (pick) return;
+  var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "el"; })[0];
+  if (!want || want === "el" || !hints[want]) return;
+  var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
+  line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
+  line.appendChild(document.createTextNode(hints[want][0] + " · "));
+  go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
+  go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
+  no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", "el"); } catch (e) {} line.remove(); });
+  line.appendChild(go); line.appendChild(no);
+  bar.insertBefore(line, bar.firstChild); pad();
+  no.addEventListener("click", pad);
+})();
+</script>
+</template>
+<template id="sb-ja"><header class="sb" data-lang="ja">
+  <div class="sb-row">
+    <a class="sb-brand" href="/ja/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <nav class="sb-links" aria-label="Ralenti"><a href="/ja/match/">試合</a><a href="/ja/#installer">インストール</a><a href="/ja/vpn/">VPN</a></nav>
+    <div class="sb-end">
+      <details class="sb-lang">
+        <summary aria-label="言語: 日本語"><span class="sb-long">日本語</span><span class="sb-short">JA</span></summary>
+        <ul class="sb-menu"><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/en/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/it/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="/nl/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="/pt/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/vi/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="/tr/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="/el/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/th/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja" aria-current="page"><span>日本語</span></a></li></ul>
+      </details>
+      <a class="sb-open" href="/web/">Ralentiを開く</a>
+      <details class="sb-more">
+        <summary aria-label="メニュー"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
+        <div class="sb-panel"><a href="/ja/match/">試合</a><a href="/ja/#installer">インストール</a><a href="/ja/vpn/">VPN</a><a class="sb-open-m" href="/web/">Ralentiを開く</a></div>
+      </details>
+    </div>
+  </div>
+</header>
+<script>
+(function () {
+  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  // A link to an anchor lands below the bar, whatever its height (one line or two).
+  function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
+  pad(); window.addEventListener("resize", pad);
+  function close(d, focus) { if (d.open) { d.open = false; if (focus) d.querySelector("summary").focus(); } }
+  [].forEach.call(all, function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      [].forEach.call(all, function (o) { if (o !== d) o.open = false; });
+      var cur = d.querySelector("[aria-current]");
+      if (cur && d.matches(":focus-within")) cur.focus();
+    });
+    d.addEventListener("keydown", function (e) {
+      var items = [].slice.call(d.querySelectorAll(".sb-menu a, .sb-panel a")), at = items.indexOf(document.activeElement);
+      if (e.key === "Escape") { close(d, true); e.preventDefault(); }
+      else if (d.open && (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Home" || e.key === "End")) {
+        var next = e.key === "Home" ? 0 : e.key === "End" ? items.length - 1
+          : at < 0 ? (e.key === "ArrowDown" ? 0 : items.length - 1) : (at + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+        items[next].focus(); e.preventDefault();
+      }
+    });
+  });
+  document.addEventListener("click", function (e) { [].forEach.call(all, function (d) { if (!d.contains(e.target)) d.open = false; }); });
+  // A language picked here is kept: the root sends there next time.
+  [].forEach.call(bar.querySelectorAll(".sb-menu a"), function (a) {
+    a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
+  });
+  // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
+  var pages = {"de": "/de/", "en": "/en/", "es": "/es/", "fr": "/", "it": "/it/", "nl": "/nl/", "pt": "/pt/", "pt-BR": "/pt-br/", "vi": "/vi/", "tr": "/tr/", "el": "/el/", "ar": "/ar/", "th": "/th/", "ja": "/ja/"}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"]}, pick;
+  try { pick = localStorage.getItem("lang"); } catch (e) {}
+  if (pick) return;
+  var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "ja"; })[0];
+  if (!want || want === "ja" || !hints[want]) return;
+  var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
+  line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
+  line.appendChild(document.createTextNode(hints[want][0] + " · "));
+  go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
+  go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
+  no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", "ja"); } catch (e) {} line.remove(); });
+  line.appendChild(go); line.appendChild(no);
+  bar.insertBefore(line, bar.firstChild); pad();
+  no.addEventListener("click", pad);
+})();
+</script>
+</template>
+<template id="sb-th"><header class="sb" data-lang="th">
+  <div class="sb-row">
+    <a class="sb-brand" href="/th/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <nav class="sb-links" aria-label="Ralenti"><a href="/th/match/">แมตช์</a><a href="/th/#installer">ติดตั้ง</a><a href="/th/vpn/">VPN</a></nav>
+    <div class="sb-end">
+      <details class="sb-lang">
+        <summary aria-label="ภาษา: ไทย"><span class="sb-long">ไทย</span><span class="sb-short">TH</span></summary>
+        <ul class="sb-menu"><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/en/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/it/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="/nl/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="/pt/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/vi/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="/tr/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="/el/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/th/" hreflang="th" lang="th" aria-current="page"><span>ไทย</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
+      </details>
+      <a class="sb-open" href="/web/">เปิด Ralenti</a>
+      <details class="sb-more">
+        <summary aria-label="เมนู"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
+        <div class="sb-panel"><a href="/th/match/">แมตช์</a><a href="/th/#installer">ติดตั้ง</a><a href="/th/vpn/">VPN</a><a class="sb-open-m" href="/web/">เปิด Ralenti</a></div>
+      </details>
+    </div>
+  </div>
+</header>
+<script>
+(function () {
+  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  // A link to an anchor lands below the bar, whatever its height (one line or two).
+  function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
+  pad(); window.addEventListener("resize", pad);
+  function close(d, focus) { if (d.open) { d.open = false; if (focus) d.querySelector("summary").focus(); } }
+  [].forEach.call(all, function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      [].forEach.call(all, function (o) { if (o !== d) o.open = false; });
+      var cur = d.querySelector("[aria-current]");
+      if (cur && d.matches(":focus-within")) cur.focus();
+    });
+    d.addEventListener("keydown", function (e) {
+      var items = [].slice.call(d.querySelectorAll(".sb-menu a, .sb-panel a")), at = items.indexOf(document.activeElement);
+      if (e.key === "Escape") { close(d, true); e.preventDefault(); }
+      else if (d.open && (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Home" || e.key === "End")) {
+        var next = e.key === "Home" ? 0 : e.key === "End" ? items.length - 1
+          : at < 0 ? (e.key === "ArrowDown" ? 0 : items.length - 1) : (at + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+        items[next].focus(); e.preventDefault();
+      }
+    });
+  });
+  document.addEventListener("click", function (e) { [].forEach.call(all, function (d) { if (!d.contains(e.target)) d.open = false; }); });
+  // A language picked here is kept: the root sends there next time.
+  [].forEach.call(bar.querySelectorAll(".sb-menu a"), function (a) {
+    a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
+  });
+  // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
+  var pages = {"de": "/de/", "en": "/en/", "es": "/es/", "fr": "/", "it": "/it/", "nl": "/nl/", "pt": "/pt/", "pt-BR": "/pt-br/", "vi": "/vi/", "tr": "/tr/", "el": "/el/", "ar": "/ar/", "th": "/th/", "ja": "/ja/"}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  try { pick = localStorage.getItem("lang"); } catch (e) {}
+  if (pick) return;
+  var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "th"; })[0];
+  if (!want || want === "th" || !hints[want]) return;
+  var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
+  line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
+  line.appendChild(document.createTextNode(hints[want][0] + " · "));
+  go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
+  go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
+  no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", "th"); } catch (e) {} line.remove(); });
+  line.appendChild(go); line.appendChild(no);
+  bar.insertBefore(line, bar.firstChild); pad();
+  no.addEventListener("click", pad);
+})();
+</script>
+</template>
+<template id="sb-vi"><header class="sb" data-lang="vi">
+  <div class="sb-row">
+    <a class="sb-brand" href="/vi/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <nav class="sb-links" aria-label="Ralenti"><a href="/vi/match/">Trận đấu</a><a href="/vi/#installer">Cài đặt</a><a href="/vi/vpn/">VPN</a></nav>
+    <div class="sb-end">
+      <details class="sb-lang">
+        <summary aria-label="Ngôn ngữ: Tiếng Việt"><span class="sb-long">Tiếng Việt</span><span class="sb-short">VI</span></summary>
+        <ul class="sb-menu"><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/en/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/it/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="/nl/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="/pt/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/vi/" hreflang="vi" lang="vi" aria-current="page"><span>Tiếng Việt</span></a></li><li><a href="/tr/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="/el/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="/th/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
+      </details>
+      <a class="sb-open" href="/web/">Mở Ralenti</a>
+      <details class="sb-more">
+        <summary aria-label="Menu"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
+        <div class="sb-panel"><a href="/vi/match/">Trận đấu</a><a href="/vi/#installer">Cài đặt</a><a href="/vi/vpn/">VPN</a><a class="sb-open-m" href="/web/">Mở Ralenti</a></div>
+      </details>
+    </div>
+  </div>
+</header>
+<script>
+(function () {
+  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  // A link to an anchor lands below the bar, whatever its height (one line or two).
+  function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
+  pad(); window.addEventListener("resize", pad);
+  function close(d, focus) { if (d.open) { d.open = false; if (focus) d.querySelector("summary").focus(); } }
+  [].forEach.call(all, function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      [].forEach.call(all, function (o) { if (o !== d) o.open = false; });
+      var cur = d.querySelector("[aria-current]");
+      if (cur && d.matches(":focus-within")) cur.focus();
+    });
+    d.addEventListener("keydown", function (e) {
+      var items = [].slice.call(d.querySelectorAll(".sb-menu a, .sb-panel a")), at = items.indexOf(document.activeElement);
+      if (e.key === "Escape") { close(d, true); e.preventDefault(); }
+      else if (d.open && (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Home" || e.key === "End")) {
+        var next = e.key === "Home" ? 0 : e.key === "End" ? items.length - 1
+          : at < 0 ? (e.key === "ArrowDown" ? 0 : items.length - 1) : (at + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+        items[next].focus(); e.preventDefault();
+      }
+    });
+  });
+  document.addEventListener("click", function (e) { [].forEach.call(all, function (d) { if (!d.contains(e.target)) d.open = false; }); });
+  // A language picked here is kept: the root sends there next time.
+  [].forEach.call(bar.querySelectorAll(".sb-menu a"), function (a) {
+    a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
+  });
+  // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
+  var pages = {"de": "/de/", "en": "/en/", "es": "/es/", "fr": "/", "it": "/it/", "nl": "/nl/", "pt": "/pt/", "pt-BR": "/pt-br/", "vi": "/vi/", "tr": "/tr/", "el": "/el/", "ar": "/ar/", "th": "/th/", "ja": "/ja/"}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  try { pick = localStorage.getItem("lang"); } catch (e) {}
+  if (pick) return;
+  var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "vi"; })[0];
+  if (!want || want === "vi" || !hints[want]) return;
+  var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
+  line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
+  line.appendChild(document.createTextNode(hints[want][0] + " · "));
+  go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
+  go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
+  no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", "vi"); } catch (e) {} line.remove(); });
+  line.appendChild(go); line.appendChild(no);
+  bar.insertBefore(line, bar.firstChild); pad();
+  no.addEventListener("click", pad);
+})();
+</script>
+</template>
+<template id="sb-ar"><header class="sb" data-lang="ar">
+  <div class="sb-row">
+    <a class="sb-brand" href="/ar/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <nav class="sb-links" aria-label="Ralenti"><a href="/ar/match/">المباريات</a><a href="/ar/#installer">التثبيت</a><a href="/ar/vpn/">VPN</a></nav>
+    <div class="sb-end">
+      <details class="sb-lang">
+        <summary aria-label="اللغة: العربية"><span class="sb-long">العربية</span><span class="sb-short">AR</span></summary>
+        <ul class="sb-menu"><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/en/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/it/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="/nl/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="/pt/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/vi/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="/tr/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="/el/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="/ar/" hreflang="ar" lang="ar" aria-current="page"><span dir="rtl">العربية</span></a></li><li><a href="/th/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
+      </details>
+      <a class="sb-open" href="/web/">افتح Ralenti</a>
+      <details class="sb-more">
+        <summary aria-label="القائمة"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
+        <div class="sb-panel"><a href="/ar/match/">المباريات</a><a href="/ar/#installer">التثبيت</a><a href="/ar/vpn/">VPN</a><a class="sb-open-m" href="/web/">افتح Ralenti</a></div>
+      </details>
+    </div>
+  </div>
+</header>
+<script>
+(function () {
+  var bar = document.currentScript.previousElementSibling, all = bar.querySelectorAll("details");
+  // A link to an anchor lands below the bar, whatever its height (one line or two).
+  function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
+  pad(); window.addEventListener("resize", pad);
+  function close(d, focus) { if (d.open) { d.open = false; if (focus) d.querySelector("summary").focus(); } }
+  [].forEach.call(all, function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      [].forEach.call(all, function (o) { if (o !== d) o.open = false; });
+      var cur = d.querySelector("[aria-current]");
+      if (cur && d.matches(":focus-within")) cur.focus();
+    });
+    d.addEventListener("keydown", function (e) {
+      var items = [].slice.call(d.querySelectorAll(".sb-menu a, .sb-panel a")), at = items.indexOf(document.activeElement);
+      if (e.key === "Escape") { close(d, true); e.preventDefault(); }
+      else if (d.open && (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Home" || e.key === "End")) {
+        var next = e.key === "Home" ? 0 : e.key === "End" ? items.length - 1
+          : at < 0 ? (e.key === "ArrowDown" ? 0 : items.length - 1) : (at + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+        items[next].focus(); e.preventDefault();
+      }
+    });
+  });
+  document.addEventListener("click", function (e) { [].forEach.call(all, function (d) { if (!d.contains(e.target)) d.open = false; }); });
+  // A language picked here is kept: the root sends there next time.
+  [].forEach.call(bar.querySelectorAll(".sb-menu a"), function (a) {
+    a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
+  });
+  // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
+  var pages = {"de": "/de/", "en": "/en/", "es": "/es/", "fr": "/", "it": "/it/", "nl": "/nl/", "pt": "/pt/", "pt-BR": "/pt-br/", "vi": "/vi/", "tr": "/tr/", "el": "/el/", "ar": "/ar/", "th": "/th/", "ja": "/ja/"}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"]}, pick;
+  try { pick = localStorage.getItem("lang"); } catch (e) {}
+  if (pick) return;
+  var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
+    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === "ar"; })[0];
+  if (!want || want === "ar" || !hints[want]) return;
+  var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
+  line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
+  line.appendChild(document.createTextNode(hints[want][0] + " · "));
+  go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
+  go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
+  no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", "ar"); } catch (e) {} line.remove(); });
+  line.appendChild(go); line.appendChild(no);
+  bar.insertBefore(line, bar.firstChild); pad();
+  no.addEventListener("click", pad);
+})();
+</script>
+</template>
 <main>
 <h1>Page introuvable</h1>
-<p>Cette adresse n’existe pas, ou plus. <a href="/">Retour à ralenti.app</a></p>
-<p lang="en">This address doesn’t exist, or no longer does. <a href="/en/">Back to ralenti.app</a></p>
+<p>Cette adresse n’existe pas, ou plus. <a href="/">Retour à ralenti.app</a> · <a href="/match/">Tous les matchs</a></p>
+<p lang="en">This address doesn’t exist, or no longer does. <a href="/en/">Back to ralenti.app</a> · <a href="/en/match/">All matches</a></p>
 </main>
 <script>
-  // /match/<league>/<game>/ or /<lang>/match/<league>/<game>/: a match whose highlights left the site. The status stays 404.
+  // The address's language (its first folder, else French) gives the bar. Under match/: the competition, when the
+  // address names one and a match, then all the matches; the status stays 404.
   (function () {
-    var m = /^\/(?:([a-z-]+)\/)?match\/([^\/]+)\/[^\/]+\/?$/.exec(location.pathname);
-    var t = m && {"": ["fr", "Ce match n’a plus de résumé en ligne.", "Voir les matchs de cette compétition →"], "en": ["en", "This match no longer has highlights online.", "See this competition’s matches →"], "de": ["de", "Für dieses Spiel gibt es keine Zusammenfassung mehr online.", "Zu den Spielen dieses Wettbewerbs →"], "es": ["es", "Este partido ya no tiene resumen en línea.", "Ver los partidos de esta competición →"], "it": ["it", "Questa partita non ha più gli highlights online.", "Vedi le partite di questa competizione →"], "pt": ["pt", "Este jogo já não tem resumo disponível.", "Ver os jogos desta competição →"], "pt-br": ["pt-BR", "Esta partida não tem mais os melhores momentos no ar.", "Ver as partidas desta competição →"], "nl": ["nl", "Van deze wedstrijd staat geen samenvatting meer online.", "Bekijk de wedstrijden van deze competitie →"], "tr": ["tr", "Bu maçın özeti artık yayında değil.", "Bu turnuvanın maçlarına bak →"], "el": ["el", "Αυτός ο αγώνας δεν έχει πια στιγμιότυπα online.", "Δες τους αγώνες αυτής της διοργάνωσης →"], "ja": ["ja", "この試合のハイライトはもう公開されていません。", "この大会の試合を見る →"], "th": ["th", "แมตช์นี้ไม่มีไฮไลต์ออนไลน์แล้ว", "ดูแมตช์อื่นของรายการนี้ →"], "vi": ["vi", "Trận này không còn video tóm tắt trên mạng.", "Xem các trận của giải này →"], "ar": ["ar", "لم يعد ملخص هذه المباراة متاحًا على الإنترنت.", "شاهد مباريات هذه البطولة ←"]}[m[1] || ""];
-    if (!t) return;
+    var G = {"": ["fr", "Ce match n’a plus de résumé en ligne.", "Voir les matchs de cette compétition →", "Tous les matchs →"], "en": ["en", "This match no longer has highlights online.", "See this competition’s matches →", "All matches →"], "de": ["de", "Für dieses Spiel gibt es keine Zusammenfassung mehr online.", "Zu den Spielen dieses Wettbewerbs →", "Alle Spiele →"], "es": ["es", "Este partido ya no tiene resumen en línea.", "Ver los partidos de esta competición →", "Todos los partidos →"], "it": ["it", "Questa partita non ha più gli highlights online.", "Vedi le partite di questa competizione →", "Tutte le partite →"], "pt": ["pt", "Este jogo já não tem resumo disponível.", "Ver os jogos desta competição →", "Todos os jogos →"], "pt-br": ["pt-BR", "Esta partida não tem mais os melhores momentos no ar.", "Ver as partidas desta competição →", "Todas as partidas →"], "nl": ["nl", "Van deze wedstrijd staat geen samenvatting meer online.", "Bekijk de wedstrijden van deze competitie →", "Alle wedstrijden →"], "tr": ["tr", "Bu maçın özeti artık yayında değil.", "Bu turnuvanın maçlarına bak →", "Tüm maçlar →"], "el": ["el", "Αυτός ο αγώνας δεν έχει πια στιγμιότυπα online.", "Δες τους αγώνες αυτής της διοργάνωσης →", "Όλοι οι αγώνες →"], "ja": ["ja", "この試合のハイライトはもう公開されていません。", "この大会の試合を見る →", "すべての試合 →"], "th": ["th", "แมตช์นี้ไม่มีไฮไลต์ออนไลน์แล้ว", "ดูแมตช์อื่นของรายการนี้ →", "แมตช์ทั้งหมด →"], "vi": ["vi", "Trận này không còn video tóm tắt trên mạng.", "Xem các trận của giải này →", "Tất cả các trận →"], "ar": ["ar", "لم يعد ملخص هذه المباراة متاحًا على الإنترنت.", "شاهد مباريات هذه البطولة ←", "كل المباريات ←"]}, RTL = ["ar"], p = location.pathname;
+    var d = /^\/([a-z]{2}(?:-[a-z]{2})?)\//.exec(p), dir = d && G[d[1]] ? d[1] : "", t = G[dir];
     var h = document.documentElement, main = document.querySelector("main");
-    h.lang = t[0]; if (["ar"].indexOf(t[0]) >= 0) h.dir = "rtl";
-    main.innerHTML = "<h1></h1><p><a></a></p>";
-    main.querySelector("h1").textContent = t[1];
-    var a = main.querySelector("a");
-    a.textContent = t[2]; a.href = "/" + (m[1] ? m[1] + "/" : "") + "match/" + m[2] + "/";
+    var bar = document.getElementById("sb-" + t[0]);
+    bar.parentNode.insertBefore(document.importNode(bar.content, true), bar);
+    var m = new RegExp("^/" + (dir ? dir + "/" : "") + "match/(?:([^/]+)/(?:([^/]+)/?)?)?").exec(p);
+    if (!m) return;
+    var top = "/" + (dir ? dir + "/" : "") + "match/";
+    function add(tag, cls, text, href) {
+      var e = document.createElement(tag); if (cls) e.className = cls; e.lang = t[0];
+      if (href) { var a = document.createElement("a"); a.href = href; a.textContent = text; e.appendChild(a); } else e.textContent = text;
+      main.appendChild(e);
+    }
+    if (m[1] && m[2]) {  // a match: its language, the competition, then all the matches
+      h.lang = t[0]; if (RTL.indexOf(t[0]) >= 0) h.dir = "rtl";
+      main.innerHTML = "";
+      add("h1", "", t[1]); add("p", "go", t[2], top + m[1] + "/");
+    }
+    if (m[2] || t[0] !== "fr" && t[0] !== "en") add("p", "all", t[3], top);  // else the page's own two links say it
   })();
 </script>
 </body>
