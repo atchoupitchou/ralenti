@@ -28,6 +28,8 @@ je ne publie rien et je ne distribue pas le travail.
   `main` sans raison, `main` local égal à `origin/main`, dernière release GitHub égale à
   `version.json`. Je ne supprime ni ne pousse rien : je le signale à android, qui fait les gestes
   (sa routine quotidienne de 6 h), et à l'utilisateur s'il y a un écart.
+  `origin/state` est l'état du robot (la base du crawler), jamais dans `main` : hors surveillance.
+  Le relevé de 6 h d'android arrive par `hc send` et reste dans `~/.cache/ralenti-depot/`.
 - La feuille : toute ligne « En cours » sans nouvelle depuis une journée → demander où ça en est ;
   toute date de « Prévu » à moins de deux jours → la rappeler à qui de droit.
 - Ce qui attend l'utilisateur : lui en présenter deux au plus, les plus bloquantes d'abord.
