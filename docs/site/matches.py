@@ -1366,10 +1366,11 @@ def french(games: list[dict], upcoming: list[dict]) -> dict | None:
         at = about(lag)
         short = at.replace(" environ", "") + " après le match" if L == "fr" else lag_phrase(lag, "game")
         line = short
+    base = line  # without « pour 1 match par journée » (a team page says it for the team's own game)
     if part:
         short += f", pour {k} match{'s' if k > 1 else ''} par journée" if L == "fr" else plural("per_round", k, k=k)
         line = short
-    return {"when": at, "short": short, "line": line, "at_once": at_once and not part, "who": who, "part": part,
+    return {"when": at, "short": short, "line": line, "base": base, "at_once": at_once and not part, "who": who, "part": part,
             "k": k, "covered": covered}
 
 
@@ -1837,7 +1838,8 @@ def norm_name(s: str) -> str:
 # the next game on top (and the one after when in another competition), then the games played, newest
 # first, by month. Every club with a game here has one; a club is one key across competitions.
 
-TEAM_POOL: list[dict] = []  # this language's games of every league: pages written, rounds to come
+TEAM_POOL: list[dict] = []
+LEAGUE_ETA: dict[str, dict] = {}  # league -> the round to come's games and when their highlights come (french())  # this language's games of every league: pages written, rounds to come
 # The competitions' colours as dots on a dark page (the app's, lightened where too dark to see).
 DOTS = {"ligue1": "#DAE025", "epl": "#A35CFF", "laliga": "#FF4B44", "seriea": "#2FA4E7", "bundesliga": "#E8353F",
         "eredivisie": "#FF7A1A", "ligaportugal": "#3FA34D", "brasileirao": "#2BC46B", "ucl": "#5B7BFF",
@@ -1864,29 +1866,36 @@ def team_url(slug: str, lang: str | None = None) -> str:
 
 TEAM_CSS = """
 .tm h1 { margin: .4rem 0 .2rem; } .tm .syn { margin: 0; }
-.tchips { display: flex; gap: .45rem; flex-wrap: wrap; margin: 1.1rem 0 1.2rem; }
+.tchips { display: flex; gap: .45rem; flex-wrap: wrap; margin: 1rem 0 1.1rem; }
 .tchips button { font: 600 .85rem/1 Barlow, system-ui, sans-serif; padding: .45rem .8rem; border-radius: 99px; border: 1px solid #ffffff24;
   background: none; color: #dfe7e2; cursor: pointer; display: inline-flex; gap: .45rem; align-items: center; }
 .tchips button.on { background: var(--accent); border-color: var(--accent); color: var(--bg); }
 .dot { width: .62rem; height: .62rem; border-radius: 3px; display: inline-block; flex: none; }
-.nxs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .8rem; margin-bottom: 1.2rem; }
-.nxs .nx { margin: 0; } .nxs .nx.two { border-color: #ffffff24; background: none; }
-.nxs small { display: flex; gap: .45rem; align-items: center; color: var(--accent); font-weight: 600; font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; }
+.nxs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .7rem; margin-bottom: .6rem; }
+.nxs .nx { margin: 0; padding: .6rem .9rem .55rem; } .nxs .nx.two { border-color: #ffffff24; background: none; }
+.nxs small { display: flex; gap: .45rem; align-items: center; color: var(--accent); font-weight: 600; font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; }
 .nxs .nx.two small { color: var(--muted); }
-.nxs b { display: block; font: 800 1.5rem/1.1 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; margin: .3rem 0 .2rem; color: #fff; }
-.nxs a { text-decoration: none; color: inherit; } .nxs span { color: var(--muted); font-size: .9rem; }
-.mo { display: flex; gap: .6rem; align-items: baseline; margin: 1.3rem 0 .2rem; }
-.mo h2 { font-size: 1.3rem; margin: 0; color: #dfe7e2; } .mo span { color: var(--muted); font-size: .85rem; }
-.tr { display: grid; grid-template-columns: 3.4rem 10rem 1fr 3rem 1fr 3.4rem; align-items: center; gap: .6rem; padding: .45rem .25rem;
-  border-bottom: 1px solid var(--panel); font-size: .92rem; color: #b9c4be; text-decoration: none; }
+.nxs b { display: block; font: 800 1.25rem/1.1 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; margin: .2rem 0 .1rem; color: #fff; }
+.nxs span { color: var(--muted); font-size: .85rem; } .nxs em { font-style: normal; color: var(--accent); }
+.mo { margin: 1rem 0 0; } .mo h2 { font-size: 1.2rem; margin: 0; color: #dfe7e2; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
+.tg { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+.tr { display: grid; grid-template-columns: 6.2rem .7rem minmax(0, 9.5rem) 2.6rem minmax(0, 9.5rem) auto; justify-content: start;
+  align-items: center; gap: .5rem; padding: .32rem .25rem; border-bottom: 1px solid var(--panel); font-size: .9rem; color: #b9c4be; text-decoration: none; }
 a.tr:hover { background: var(--panel); }
-.tr .t { color: var(--muted); font-size: .75rem; line-height: 1.2; } .tr .h { text-align: right; }
-.tr .c { display: flex; gap: .45rem; align-items: center; color: var(--muted); font-size: .8rem; font-weight: 600; }
-.tr .s { font: 800 1.05rem/1.3 "Big Shoulders", Impact, sans-serif; text-align: center; background: var(--panel); border-radius: 6px; color: #fff; }
-.tr .v { color: var(--muted); font-size: .75rem; text-align: right; } .tr .me { font-weight: 700; color: #fff; }
+.tr .t { color: var(--muted); font-size: .75rem; white-space: nowrap; } .tr .h { text-align: right; }
+.tr .h, .tr .a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tr .c { display: flex; align-items: center; color: var(--muted); font-size: .8rem; }
+.tr .c .cn { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tr .s { font: 800 1rem/1.3 "Big Shoulders", Impact, sans-serif; text-align: center; background: var(--panel); border-radius: 6px; color: #fff; }
+.tr .v { color: var(--muted); font-size: .75rem; padding-inline-start: .3rem; } .tr .me { font-weight: 700; color: #fff; }
+@media (max-width: 52rem) { .tg { grid-template-columns: 1fr; } }
 @media (max-width: 40rem) {
-  .tr { grid-template-columns: 1fr 2.6rem 1fr 2.2rem; gap: .2rem .4rem; }
-  .tr .t, .tr .c { grid-row: 2; } .tr .c { grid-column: 1 / -1; font-weight: 400; } .tr .t { display: none; }
+  .mo { margin-top: 1.3rem; } .mo h2 { border: 0; font-size: 1.3rem; }
+  .nxs .nx { padding: .9rem 1rem .8rem; } .nxs b { font-size: 1.5rem; margin: .3rem 0 .2rem; } .nxs span { font-size: .9rem; }
+  .tr { grid-template-columns: 1fr 2.6rem 1fr 2.2rem; justify-content: stretch; gap: .2rem .4rem; padding: .45rem .25rem; font-size: .92rem; }
+  .tr .t { display: none; } .tr .c { grid-row: 2; grid-column: 1 / -1; gap: .45rem; }
+  .tr .c .cn { position: static; width: auto; height: auto; clip: auto; }
+  .tr .v { text-align: right; padding: 0; }
   .tr .c::after { content: attr(data-when); margin-inline-start: -.2rem; } }
 """
 
@@ -1897,9 +1906,7 @@ TEAM_JS = """(function () {
     var lg = b.getAttribute('data-lg');
     document.querySelectorAll('.tr').forEach(function (r) { r.hidden = !!lg && r.getAttribute('data-lg') !== lg; });
     document.querySelectorAll('.mo').forEach(function (m) {
-      var n = 0, x = m.nextElementSibling;
-      while (x && x.classList.contains('tr')) { if (!x.hidden) n++; x = x.nextElementSibling; }
-      m.hidden = !n; });
+      m.hidden = !m.querySelector('.tr:not([hidden])'); });
   }); });
 })();"""
 
@@ -1911,10 +1918,44 @@ def month_title(d: datetime) -> str:
     return f"{m[:1].upper()}{m[1:]} {d.year + TEXTS[L].get('era', 0)}"
 
 
-def team_page(slug: str, name: str, games: list[dict], upcoming: list[dict], image: tuple | None) -> str:
+def league_lags() -> dict[str, float]:
+    """Per competition, how long after kick-off its first video in the page's language comes (that plays in
+    France, on French pages): the median over this season's games, from 5 games up."""
+    lags: dict[str, list[float]] = {}
+    for g in TEAM_POOL:
+        vs = [v for v in g.get("videos") or [] if v["lang"] == vlang() and v.get("published") and (plays_here(v) or L != "fr")]
+        if vs:
+            lags.setdefault(g["league"], []).append(min(v["published"] for v in vs) - when(g["date"]).timestamp())
+    return {lg: median(xs) for lg, xs in lags.items() if len(xs) >= 5}
+
+
+def eta_of(g: dict, lags: dict[str, float], played: list[dict] | None = None) -> str | None:
+    """The league page's word for a game of its round to come (« dim. 13 vers minuit » when the channel posts the
+    round at once); else from the median lag of the competition."""
+    le = LEAGUE_ETA.get(g["league"])
+    if le and g["slug"] in le["slugs"]:
+        if not le["part"]:
+            return le["line"]
+        # The channel covers a few games a round: promise it only if it covered most of this club's.
+        mine = [x for x in played or [] if x["league"] == g["league"]]
+        had = sum(1 for x in mine if any(v["lang"] == vlang() and (plays_here(v) or L != "fr") for v in x["videos"]))
+        return le["base"] if mine and had >= 0.8 * len(mine) else None
+    return lag_when(g, lags[g["league"]]) if lags.get(g["league"]) else None
+
+
+def lag_when(g: dict, lag: float) -> str:
+    """« dim. vers minuit »: the day (short) and the hour the highlights should come."""
+    out = datetime.fromtimestamp(when(g["date"]).timestamp() + lag, tz())
+    day = out - timedelta(hours=1) if out.hour == 0 else out
+    return f"{day_short(day)} {clock(out)}"
+
+
+def team_page(slug: str, name: str, games: list[dict], upcoming: list[dict], image: tuple | None,
+              lags: dict[str, float] | None = None) -> str:
     """games: this club's games with a page, newest first; upcoming: its games to come, soonest first."""
     leagues = sorted({g["league"] for g in games + upcoming}, key=lambda lg: ORDER.index(lg) if lg in ORDER else 99)
     names = {lg: league_names(lg) for lg in leagues}
+    lags = lags or {}
     url = f"{SITE}{team_url(slug)}"
     nv = sum(len(g["videos"]) for g in games)
     dot = lambda lg: f'<i class="dot" style="background:{DOTS.get(lg, "#888")}"></i>'
@@ -1938,7 +1979,9 @@ def team_page(slug: str, name: str, games: list[dict], upcoming: list[dict], ima
         d = when(g["date"])
         label = tt("next") if i == 0 else tt("then")
         boxes += (f'<div class="nx{" two" if i else ""}"><small>{e(label)} · {dot(g["league"])}{e(names[g["league"]][0])}</small>'
-                  f'<b>{e(g["home"]["name"])} – {e(g["away"]["name"])}</b><span>{e(kickoff(g["date"]))}</span></div>')
+                  f'<b>{e(g["home"]["name"])} – {e(g["away"]["name"])}</b><span>{e(kickoff(g["date"]))}'
+                  + (f' · <em>{e(tt("eta", lang=lang_in(LANG.get(vlang(), vlang())), when=w))}</em>'
+                     if (w := eta_of(g, lags, games)) else "") + '</span></div>')
     boxes = f'<div class="nxs">{boxes}</div>' if boxes else ""
     rows = []
     by_month: dict[tuple, list[dict]] = {}
@@ -1946,7 +1989,7 @@ def team_page(slug: str, name: str, games: list[dict], upcoming: list[dict], ima
         d = when(g["date"])
         by_month.setdefault((d.year, d.month), []).append(g)
     for (y, mth), gs in by_month.items():
-        rows.append(f'<div class="mo"><h2>{e(month_title(when(gs[0]["date"])))}</h2></div>')
+        rows.append(f'<section class="mo"><h2>{e(month_title(when(gs[0]["date"])))}</h2><div class="tg">')
         for g in gs:
             d = when(g["date"])
             sc = g.get("score") or {}
@@ -1957,11 +2000,13 @@ def team_page(slug: str, name: str, games: list[dict], upcoming: list[dict], ima
             vtxt = f"{v} v." if L == "fr" else T("versions_short", n=v)
             when_txt = f" · {day_short(d)} {day_mon(d)}"
             rows.append(f'<a class="tr" data-lg="{g["league"]}" href="{P()}/match/{g["league"]}/{g["slug"]}/">'
-                        f'<span class="t">{day_short(d)} {d.day}<br>{hm(d)}</span>'
-                        f'<span class="c" data-when="{e(when_txt)}">{dot(g["league"])}{e(names[g["league"]][0])}</span>'
+                        f'<span class="t">{day_short(d)} {d.day} · {hm(d)}</span>'
+                        f'<span class="c" title="{e(names[g["league"]][0])}" data-when="{e(when_txt)}">{dot(g["league"])}'
+                        f'<span class="cn">{e(names[g["league"]][0])}</span></span>'
                         f'<span class="h{me_h}">{e(g["home"]["name"])}</span>'
                         f'<span class="s">{"–" if h is None else score(h, a)}</span>'
-                        f'<span class="{me_a}">{e(g["away"]["name"])}</span><span class="v">{vtxt}</span></a>')
+                        f'<span class="a {me_a}">{e(g["away"]["name"])}</span><span class="v">{vtxt}</span></a>')
+        rows.append("</div></section>")
     crumbs = crumbs_nav([("Ralenti", "/" if L == "fr" else f"/{L}/"), (explore(), f"{P()}/match/"), (name, None)])
     body = (f"<style>{LEAGUE_CSS}{TEAM_CSS}</style>\n{crumbs}\n<div class=\"tm\"><h1>{e(tt('h1', name))}</h1>"
             f'<p class="syn">{syn}</p></div>\n{chips}{boxes}' + "\n".join(rows)
@@ -2044,6 +2089,7 @@ def team_pages(out: Path, urls: list) -> int:
         slugs[slug] = cid
         c["slug"], c["name"] = slug, name
     TEAM_INDEX.clear()
+    lags = league_lags()
     for cid, c in clubs.items():
         if "slug" not in c:
             continue
@@ -2058,7 +2104,7 @@ def team_pages(out: Path, urls: list) -> int:
             image = TEAM_IMAGES.get(c["slug"])
         f = out / team_url(c["slug"]).strip("/") / "index.html"
         f.parent.mkdir(parents=True, exist_ok=True)
-        f.write_text(team_page(c["slug"], c["name"], games, up, image), encoding="utf-8")
+        f.write_text(team_page(c["slug"], c["name"], games, up, image, lags), encoding="utf-8")
         urls.append((f"{SITE}{team_url(c['slug'])}", None))
         TEAM_INDEX[cid] = c["slug"]
         written += 1
@@ -2154,6 +2200,11 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
         games = [(g, m) for g, m in games if m["slug"] in linked]
         for x in pool.values():  # the « next game » links, only to pages written
             x["page"] = x["page"] and x["slug"] in linked
+        if current and games:  # when the round to come's highlights come, as its league page says it
+            fr_eta = french([m for _, m in games], current)
+            if fr_eta:
+                LEAGUE_ETA[league] = {"slugs": {x["slug"] for x in current}, "line": fr_eta["line"], "base": fr_eta["base"],
+                                      "part": fr_eta["part"]}
         TEAM_POOL.extend({**x, "videos": next((m["videos"] for _, m in games if m["slug"] == x["slug"]), [])}
                          for x in pool.values())
         for i, (g, m) in enumerate(games):
@@ -2176,6 +2227,7 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
     root.mkdir(parents=True, exist_ok=True)
     written += team_pages(out, urls)
     TEAM_POOL.clear()
+    LEAGUE_ETA.clear()
     if shown:
         order = list(LEAGUES)
         shown.sort(key=lambda x: order.index(x["league"]) if x["league"] in order else len(order))
