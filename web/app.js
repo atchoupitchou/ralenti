@@ -2041,7 +2041,9 @@
       return football.filter(function (l) { return l.key === k; })[0];
     }).filter(Boolean);
     var groups = [];
-    if (ess.length) groups.push([t("preset_essential"), sportEmoji("football"), ess]);
+    // Its own name, not the preset's: on Scout or Tout it read as if L'essentiel were still on (the user: « Big5 et
+    // Champions plutôt »); Europe stays for the other European leagues.
+    if (ess.length) groups.push([t("group_big5"), sportEmoji("football"), ess]);
     var rest = football.filter(function (l) { return ess.indexOf(l) < 0; });
     REGIONS.forEach(function (r) {
       var here = rest.filter(function (l) { return placeOf(l.key).region === r; });
