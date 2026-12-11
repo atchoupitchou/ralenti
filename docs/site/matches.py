@@ -1091,6 +1091,7 @@ a.r:hover { background: var(--panel); }
 .r .t { color: var(--muted); font-size: .75rem; line-height: 1.2; } .r .h { text-align: right; }
 .r .s { font: 800 1.05rem/1.3 "Big Shoulders", Impact, sans-serif; text-align: center; background: var(--panel); border-radius: 6px; color: #fff; }
 .r .v { color: var(--muted); font-size: .75rem; text-align: right; } .r .w { font-weight: 600; color: #fff; }
+.r.nv > :not(.t) { opacity: .55; }  /* a game without video: no page to open, paler (UX) */
 details.old { border-bottom: 1px solid var(--line); }
 details.old summary { display: flex; align-items: center; gap: .8rem; padding: .65rem .25rem; font-size: .9rem; cursor: pointer; list-style: none; }
 details.old summary::-webkit-details-marker { display: none; }
@@ -1239,9 +1240,11 @@ def row(league: str, g: dict) -> str:
         return f'<a class="r" data-t="{tkeys(g)}" href="{P()}/match/{league}/{g["slug"]}/">{inner}</a>'
     state = SOON.get(g.get("status"), "à venir") if L == "fr" else TEXTS[L]["soon"].get(g.get("status"), T("to_come"))
     if g.get("status") == "FINISHED" and datetime.now(timezone.utc) - d > timedelta(days=4):
-        state = ""  # no video (any more): the score only, no page (the user, 11 Dec 2026)
+        state = None  # no video (any more): the score only, no page (the user, 11 Dec 2026), paler (UX)
     if g.get("moved") and g.get("status") not in ("FINISHED", "IN_PLAY", "PAUSED"):
         state = f"reporté au {day_mon(d)}" if L == "fr" else T("postponed_to", date=day_mon(d))
+    if state is None:
+        return f'<div class="r nv" data-t="{tkeys(g)}">{inner}<span class="v"></span></div>'
     return f'<div class="r" data-t="{tkeys(g)}">{inner}<span class="v">{state}</span></div>'
 
 
