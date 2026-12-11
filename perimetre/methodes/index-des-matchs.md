@@ -85,6 +85,11 @@ garde des conditions 2 à 4 quand un calendrier de journées existe.
 | **Journées seulement** (fenêtres de dates à la main, `calendars/2026-27.json`) : risque de fantômes | Süper Lig, V.League, Top 14, Champions Cup, Challenge Cup, Six Nations, Nations Championship, Liga MX, Liga Profesional, Thai League, Betclic Élite |
 | **Rien** | NBA, Pro League, Super League grecque, Coupe d'ASEAN |
 
+**Avancement :**
+- les 7 compétitions de `schedules.py` sont en mode index (android, branche `index-mode`, 6d34fd5) : 690 vidéos sur 692 rattachées ;
+- Süper Lig : fiche faite, confiée (Wikipédia en turc) ;
+- NBA : fiche faite, attend un compte balldontlie (`perimetre/methodes/fiches/`).
+
 **L'ordre de travail proposé :**
 1. **Passer en mode index les 7 compétitions qui ont déjà une source d'organisateur** (UEFA,
    EuroLeague, MLS, Saudi, J1). Il faut vérifier que ces sources donnent les équipes de chaque
