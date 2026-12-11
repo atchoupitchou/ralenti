@@ -332,6 +332,44 @@ def _video(r: sqlite3.Row, c) -> dict:
     }
 
 
+def playable(v: dict) -> bool:
+    """Still there (the API gave it a duration), embeddable, and not blocked in every country."""
+    return bool(v["dur"]) and v["embed"] and (v["region"] or {}).get("allowed") != []
+
+
+def round_of(g: sqlite3.Row) -> tuple:
+    """(season, stage, matchday): a league's matchday, a cup's stage (a tie's two legs are one round)."""
+    d = datetime.fromtimestamp(g["kickoff"], timezone.utc)
+    season = d.year if g["league"] == "brasileirao" or d.month >= 7 else d.year - 1
+    stage = g["stage"] or "REGULAR_SEASON"
+    return season, stage, g["matchday"] if stage in ("REGULAR_SEASON", "LEAGUE_STAGE") else None
+
+
+def kept_rounds(per_game: list[tuple[sqlite3.Row, list[dict]]], now: int) -> set[tuple[str, tuple]]:
+    """The rounds whose pages stay (the user, 11 Dec 2026, scope's perimetre/propositions/2026-12-11-
+    duree-pages-match.md): from the latest round played back, a round stays while one of its games
+    still has a playable video; the first round without one ends the chain, the older ones go even
+    with videos left. Only the latest season. A round whose videos may still come (a game less than
+    VIDEOS_UNTIL ago) has no page yet but does not end the chain."""
+    # league -> round -> [kickoffs, playable video]; a round's place in time is its median kickoff, so that
+    # a game put off to weeks later does not move its round
+    rounds: dict[str, dict[tuple, list]] = {}
+    for g, videos in per_game:
+        r = rounds.setdefault(g["league"], {}).setdefault(round_of(g), [[], False])
+        r[0].append(g["kickoff"])
+        r[1] = r[1] or any(playable(v) for v in videos)
+    keep = set()
+    for league, rs in rounds.items():
+        season = max(k[0] for k in rs)
+        when = {k: sorted(v[0])[len(v[0]) // 2] for k, v in rs.items()}
+        for k in sorted((k for k in rs if k[0] == season), key=when.get, reverse=True):
+            if rs[k][1]:
+                keep.add((league, k))
+            elif now - max(rs[k][0]) > VIDEOS_UNTIL:
+                break
+    return keep
+
+
 def build_pages(db: sqlite3.Connection, now: int | None = None) -> dict[str, list[dict]]:
     """league -> match pages (finished games with at least one video), newest first."""
     now = now or int(time.time())
@@ -347,12 +385,18 @@ def build_pages(db: sqlite3.Connection, now: int | None = None) -> dict[str, lis
     for r, c in _classified_videos(db, since):
         if c.league in COMPETITIONS:
             by_pair.setdefault((c.league, frozenset(c.teams)), []).append((r["published"], _video(r, c)))
+    per_game = [(g, [v for t, v in by_pair.get((g["league"], frozenset((g["home_key"], g["away_key"]))), [])
+                     if g["kickoff"] + VIDEOS_FROM <= t <= g["kickoff"] + VIDEOS_UNTIL]) for g in games]
+    keep = kept_rounds(per_game, now)
+    # The crawler checks these videos again every week, whatever their age (crawl.enrich).
+    db.execute("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)")
+    db.execute("INSERT OR REPLACE INTO meta VALUES ('kept_videos', ?)", (json.dumps(sorted(
+        {v["id"] for g, vs in per_game if (g["league"], round_of(g)) in keep for v in vs if v["dur"]})),))
+    db.commit()
     pages: dict[str, list[dict]] = {}
-    for g in games:
+    for g, videos in per_game:
         league = g["league"]
-        videos = [v for t, v in by_pair.get((league, frozenset((g["home_key"], g["away_key"]))), [])
-                  if g["kickoff"] + VIDEOS_FROM <= t <= g["kickoff"] + VIDEOS_UNTIL]
-        if not videos:
+        if not videos or (league, round_of(g)) not in keep:
             continue
         day = datetime.fromtimestamp(g["kickoff"], timezone.utc)
 

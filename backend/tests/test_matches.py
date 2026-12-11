@@ -108,3 +108,57 @@ def test_facts_only_what_is_sure(tmp_path):
     assert "table" not in f1  # both teams played again since
     assert f2["table"] == {"home": {"position": 2, "points": 1}, "away": {"position": 1, "points": 4}}
     assert "halftime" not in f2 and "referee" not in f2
+
+
+# ---------- How long the match pages stay (scope's 2026-12-11-duree-pages-match.md) ----------
+
+from highlights.matches import kept_rounds  # noqa: E402
+
+_DAY = 86400
+_NOW = 1_797_000_000  # 2026-12-11
+
+
+def _g(md, days_ago, league="epl", stage=None):
+    return {"league": league, "stage": stage, "matchday": md, "kickoff": _NOW - days_ago * _DAY}
+
+
+def _v(ok=True, **kw):
+    return {"dur": 300 if ok else None, "embed": True, "region": None, **kw}
+
+
+def _mds(keep):
+    return sorted(k[2] for _, k in keep)
+
+
+def test_kept_rounds_stop_at_the_first_round_without_a_video():
+    games = [(_g(14, 5), [_v()]), (_g(13, 12), [_v(False)]), (_g(13, 12), [_v()]),
+             (_g(12, 19), [_v(False)]), (_g(11, 26), [_v()])]
+    # 12 has only a dead video: it ends the chain, and 11 goes although its video plays
+    assert _mds(kept_rounds(games, _NOW)) == [13, 14]
+
+
+def test_a_video_blocked_everywhere_or_not_embeddable_does_not_count():
+    games = [(_g(14, 5), [_v()]), (_g(13, 12), [_v(region={"allowed": []}), _v(embed=False)]), (_g(12, 19), [_v()])]
+    assert _mds(kept_rounds(games, _NOW)) == [14]
+
+
+def test_a_round_just_played_does_not_end_the_chain():
+    games = [(_g(15, 1), []), (_g(14, 5), [_v()]), (_g(13, 12), [_v()])]
+    assert _mds(kept_rounds(games, _NOW)) == [13, 14]
+
+
+def test_only_the_latest_season():
+    games = [(_g(1, 3), [_v()]), (_g(38, 200), [_v()])]  # August, then the May before
+    assert _mds(kept_rounds(games, _NOW)) == [1]
+
+
+def test_a_postponed_game_does_not_move_its_round():
+    games = [(_g(14, 5), [_v()]), (_g(13, 12), [_v()]), (_g(13, 12), [_v()]), (_g(13, 2), [_v()]),
+             (_g(12, 19), []), (_g(11, 26), [_v()])]
+    assert _mds(kept_rounds(games, _NOW)) == [13, 14]
+
+
+def test_a_cup_tie_is_one_round():
+    games = [(_g(None, 3, "ucl", "LAST_16"), [_v()]), (_g(None, 10, "ucl", "LAST_16"), [_v(False)]),
+             (_g(8, 40, "ucl", "LEAGUE_STAGE"), [_v()])]
+    assert sorted(k[1] for _, k in kept_rounds(games, _NOW)) == ["LAST_16", "LEAGUE_STAGE"]

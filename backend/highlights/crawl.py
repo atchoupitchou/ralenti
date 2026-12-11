@@ -165,7 +165,7 @@ def parse_iso_duration(s: str) -> int:
 
 
 RECHECK_DAYS = 7      # the match pages show each video's countries: ask again after a week
-RECHECK_WITHIN = 120  # ... for videos up to this old (a season's pages)
+RECHECK_WITHIN = 120  # ... for videos up to this old, until a build has listed the rounds kept
 BACKLOG = 5000        # older or stale videos per run: 100 API units, on top of the new ones
 VIEWS_FRESH_H = 72    # the view counts of videos up to this old are asked again every hour (the apps rank by them)
 # A channel's history, once: the feed shows four rounds, and a tournament from its first game.
@@ -183,9 +183,17 @@ def enrich(db: sqlite3.Connection, api_key: str, max_age_days: int = 21) -> int:
     # Then a few hundred from the backlog: videos never asked (found before the API key, or
     # too old for the pass above), and those whose countries were last checked a week ago.
     # Deleted or private ones get duration 0 below, and leave the match pages.
+    # The videos rechecked are those of the match pages' rounds kept (matches.kept_rounds, written by the
+    # last build), whatever their age; before a first build, those of the last RECHECK_WITHIN days.
+    db.execute("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)")
+    kept = db.execute("SELECT v FROM meta WHERE k='kept_videos'").fetchone()
+    db.execute("CREATE TEMP TABLE IF NOT EXISTS kept (id TEXT PRIMARY KEY)")
+    db.execute("DELETE FROM kept")
+    db.executemany("INSERT OR IGNORE INTO kept VALUES (?)", [(i,) for i in json.loads(kept[0])] if kept else [])
+    recent = "published>=?" if kept is None else "id IN (SELECT id FROM kept) AND ?>0"
     ids += [r[0] for r in db.execute(
         "SELECT id FROM videos WHERE published<? AND (enriched=0 OR embeddable IS NULL) "
-        "UNION ALL SELECT id FROM videos WHERE enriched=1 AND duration>0 AND published>=? "
+        f"UNION ALL SELECT id FROM videos WHERE enriched=1 AND duration>0 AND {recent} "
         "AND (region_checked IS NULL OR region_checked<?) LIMIT ?",
         (since, now - RECHECK_WITHIN * 86400, now - RECHECK_DAYS * 86400, BACKLOG))]
     # The view counts move fast the first days: those videos are asked again once an hour (about

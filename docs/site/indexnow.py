@@ -75,6 +75,12 @@ def main(site: Path, dry: bool = False) -> int:
         if "/vpn/" in url and now - was.get("sent", 0) < DAY:
             continue  # the VPN pages: once a day at most
         todo.append((url, h))
+    # Pages gone since the last run (rounds dropped, scope's 2026-12-11-duree-pages-match.md): told once,
+    # the engines then find a 404; kept in the state until they have been told.
+    gone = [u for u in old if u not in state and "/match/" in u]
+    if gone and (dry or send(gone[:BATCH])):
+        gone = gone[BATCH:]
+    state.update({u: {"gone": 1} for u in gone})
     sent = 0
     for i in range(0, len(todo), BATCH):
         part = todo[i:i + BATCH]
@@ -83,7 +89,8 @@ def main(site: Path, dry: bool = False) -> int:
                 state[u] = {"h": h, "sent": now}
             sent += len(part)
     (site / "indexnow.json").write_text(json.dumps(state, separators=(",", ":")), encoding="utf-8")
-    print(f"indexnow: {sent} of {len(todo)} pages sent ({len(state)} known)")
+    print(f"indexnow: {sent} of {len(todo)} pages sent ({len(state)} known); "
+          f"{sum(1 for u in old if u not in state or state[u].get('gone'))} pages gone, {len(gone)} not told yet")
     return sent
 
 
