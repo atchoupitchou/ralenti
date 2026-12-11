@@ -1640,6 +1640,9 @@ a.tb:hover { background: #ffffff08; }
 a.cd:hover { border-color: var(--accent); }
 .cd-h { display: flex; align-items: center; gap: .6rem; min-width: 0; } .cd-h b { font-weight: 600; }
 .cd-h small { display: block; color: #9aa59f; font-size: .8rem; }
+.cd-h > span:nth-child(2) { flex: 1; min-width: 0; }
+.cd-near { flex: none; align-self: flex-start; border: 1px solid var(--accent); color: var(--accent); border-radius: 999px;
+  padding: .1rem .5rem; font-size: .72rem; font-weight: 600; white-space: nowrap; }
 .cd-x, .cd-n { color: #9aa59f; font-size: .88rem; } .cd-x { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cd-x b { color: #fff; font-weight: 600; } .cd i { font-style: normal; color: var(--accent); font-weight: 600; }
 .cd-n small { display: block; font-size: .8rem; } .cd-c { color: #9aa59f; font-size: .8rem; margin-top: auto; }
@@ -1758,13 +1761,13 @@ def index_page(leagues: list[dict]) -> str:
                 small = "FR : " + e(own["short"]) if own else "Pas de résumé visible en France"
             else:
                 small = f'{T("own_code")}: {e(own["short"])}' if own else ""
-            nxt = (f'<i>{e(short_label(round_label(cs[0])))}</i> · {date_span(cs)}'
-                   + (f'<small>{small}</small>' if small else ""))
+            nxt = f'<i>{e(short_label(round_label(cs[0])))}</i> · {date_span(cs)}'  # when the highlights come: in « Ce week-end » (UX)
         else:
             nxt = f'<span style="color:#9aa59f">{"Saison terminée" if fr else T("season_over")}</span>'
         n = sum(1 for gs in x["rounds"].values() for g in gs if g.get("videos"))
+        chip = f'<span class="cd-near">{e(near_label)}</span>' if x in near and len(near) == 1 else ""
         return (f'<a class="cd" href="{P()}/match/{lg}/"><span class="cd-h">{badge(lg)}<span><b>{e(lname)}</b>'
-                f'<small>{e(country)}</small></span></span>'
+                f'<small>{e(country)}</small></span>{chip}</span>'
                 + (f'<span class="cd-x">{miss}</span>' if miss else "")
                 + f'<span class="cd-n">{nxt}</span><span class="cd-c">{f"{n} matchs" if fr else plural("n_games", n)}</span></a>')
 
@@ -1772,8 +1775,11 @@ def index_page(leagues: list[dict]) -> str:
     # Near you (option B): the league of the page's language, first and only there; a language without one of
     # its own (ja, th, vi, el, ar, tr for now) has no such group (UX).
     near = [x for x in leagues if x["league"] in NEAR.get(L, ())]
-    rest = [x for x in leagues if x not in near]
-    groups = [("Près de chez toi" if fr else T("near"), near),
+    near_label = "Près de chez toi" if fr else T("near")
+    # One league of its own: no group of one card (a page left unfinished), the first card of its group with a
+    # chip; the group comes back when a language has several (UX).
+    rest = [x for x in leagues if x not in near] if len(near) > 1 else near + [x for x in leagues if x not in near]
+    groups = [(near_label, near if len(near) > 1 else []),
               (gn[0], [x for x in rest if x["league"] not in CUPS and x["current"]]),
               (gn[1], [x for x in rest if x["league"] in CUPS]),
               (gn[2], [x for x in rest if x["league"] not in CUPS and not x["current"]])]
