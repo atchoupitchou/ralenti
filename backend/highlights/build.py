@@ -272,7 +272,10 @@ def vpn_offers() -> dict:
     data = json.loads((Path(__file__).parent / "vpns.json").read_text())
     for o in data["offers"]:
         o["affiliate"] = os.environ.get(f"VPN_AFF_{o['key'].upper()}", "")
-    return {"checked": data["checked"], "offers": data["offers"]}
+    # In ralenti.app/vpn/'s written rule (vpn.py): a free version first, then the cheapest, then by name;
+    # every client shows them in this order (UX, the user, 11 Dec 2026).
+    offers = sorted(data["offers"], key=lambda o: (not o["free_tier"], o["price"], o["name"].lower()))
+    return {"checked": data["checked"], "offers": offers}
 
 
 def write_feed(feed: dict, out_dir: str) -> str:
