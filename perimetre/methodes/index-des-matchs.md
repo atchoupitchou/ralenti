@@ -72,7 +72,12 @@ Les conditions 2 et 3 les auraient tous écartés.
    - le taux de vidéos rattachées ;
    - les vidéos rejetées par les conditions 2 à 4, à relire pour ajuster la liste des
      compilations.
-7. **Ouvrir ses pages de match,** une fois la compétition en mode index et vérifiée.
+7. **Ouvrir ses pages de match,** une fois la compétition en mode index et vérifiée, **et après
+   les maquettes d'ux et le choix de l'utilisateur** (consigne du 11 décembre 2026, ses mots :
+   « avant de publier, demande à ux de préparer des maquettes graphiques prenant en compte
+   l'inclusion des nouvelles ligues. Cela peut aller du simple ajout à la suite, jusqu'à la refonte
+   complète de la page. »). Ux propose comment la compétition entre dans les pages (de l'ajout à la
+   suite à la refonte) ; l'utilisateur choisit ; android et web construisent ensuite.
 
 **Pour une compétition nouvelle,** l'étape 1 fait partie de la proposition d'ajout : pas d'index,
 pas de pages de match. L'appli peut quand même montrer les vidéos de la compétition, avec la
