@@ -74,6 +74,7 @@ Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
 ## Fait récemment
 | Date | Quoi |
 |---|---|
+| 11 déc. | Buts repérés dans la vidéo (idée vue chez DailyGoal) : écartée, pas d'essai, rien à construire (l'utilisateur à ux : « trop compliqué si on ne peut pas tout faire : on a un volume de vidéo trop élevé. faire une seule version d'une vidéo, c'est ajouter une feature non universelle ou réplicable. je notais simplement que j'aimais l'idée. ») |
 | 11 déc. | Études de périmètre à la demande de l'utilisateur, pour information : le concurrent DailyGoal (`perimetre/etudes/2026-12-11-concurrent-dailygoal.md`, 34265d7) ; probabilités d'audience recalculées (`perimetre/etudes/2026-12-11-probabilites.md`, reportées dans `orchestre/JALONS.md`) |
 | 11 déc. | Nouvelle barre du site en ligne (main 5f7b333 : web ba16441, d84e5c6 ; android 5f7b333) : Explorer · Sur ma télé · Vidéo bloquée ? + bouton Regarder, fil d'Ariane « Explorer » sur les pages de match ; l'utilisateur à ux : « explorer / regarder. car l'implicite est explorer (le catalogue) / regarder (tout de suite) », puis « 1. oui » ; vérifié par l'orchestrateur sur les accueils fr, en, ar, ja, th, le guide VPN, les Nouveautés, la confidentialité et les pages de match fr, en, de |
 | 11 déc. | Formulaire de traduction vérifié de bout en bout : envoi d'essai de l'utilisateur depuis son téléphone retrouvé dans l'export (page, langue, texte, date, rien d'autre) ; les 6 envois de test effacés ; accès de périmètre à l'export vérifié |
