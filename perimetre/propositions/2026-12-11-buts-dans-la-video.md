@@ -4,7 +4,12 @@
 - **Origine :** l'utilisateur, en regardant DailyGoal : « Les buteurs, dans l'échantillon que j'ai
   consulté, c'est plutôt bien fait : depuis une vidéo youtube du résumé, cliquer sur le buteur fait
   naviguer dans la timeline du résumé. »
-- **Statut :** proposé ; essai à décider par l'utilisateur.
+- **Statut : idée notée, pas de proposition en cours.** Réponse de l'utilisateur (relayée par ux,
+  11 décembre 2026) : « trop compliqué si on ne peut pas tout faire : on a un volume de vidéo trop
+  élevé. faire une seule version d'une vidéo, c'est ajouter une feature non universelle ou
+  réplicable. je notais simplement que j'aimais l'idée. » Pas d'essai, rien à construire ; l'avis
+  d'ux ci-dessous est retiré avec la proposition. À rouvrir seulement si une source donne les
+  moments de toutes les versions.
 
 ## Ce que fait DailyGoal
 
