@@ -10,12 +10,17 @@
     score) et le lien vers le match chez la fédération (`tff.org … macID`), un identifiant stable ;
   - 108 matchs ont un score. Les éditeurs ajoutent les résultats avec un peu de retard. Les
     fixtures, elles, sont toutes là, ce qui suffit pour l'index.
-- **Ce qui manque :** l'heure des journées lointaines, pas encore fixée. Pour la règle « publiée
-  après le coup d'envoi », prendre minuit, heure de Turquie, quand `zaman` est vide.
+- **Ce qui manque,** corrigé par android le 11 décembre 2026 :
+  - quand `zaman` est vide, `tarih` n'est pas la date du match, mais le **dimanche de la
+    journée**, même une fois le match joué. C'est le cas de 198 matchs sur 306 ;
+  - **règle retenue :** quand l'heure manque, la fenêtre s'ouvre le vendredi, soit `tarih` moins 3
+    jours. Avec « minuit le jour dit », 16 vrais résumés étaient rejetés ;
+  - **le risque :** un match reporté sans mise à jour de Wikipédia perdrait ses vidéos. À
+    surveiller dans le bilan d'une semaine.
 - **Les clés d'équipes :** les liens Wikipédia, comme `[[Galatasaray (futbol takımı)|Galatasaray]]`,
   se rattachent par leur texte affiché aux alias existants.
 - **Coût :** 1 appel par heure, gratuit.
 - **Secours :** API-Football, si sa formule gratuite couvre la saison en cours.
 - **Déjà utilisé :** le même modèle sert de source aux fenêtres de journées dans
   `calendars/2026-27.json`.
-- **Statut :** confié à android le 11 décembre 2026.
+- **Statut :** branché par android (index-mode, c48a831), pas publié. 306 matchs, 18 clubs, alias « Amed SFK » ajouté. Sur les données de la nuit : 45 matchs, aucun fantôme, 3 récapitulatifs de journée rejetés.

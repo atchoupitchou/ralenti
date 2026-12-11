@@ -51,7 +51,8 @@ Les conditions 2 et 3 les auraient tous écartés.
       saison, jamais pour les scores du jour ;
    4. **à écarter :** les API cachées de sites de médias (ESPN, etc.), sans conditions d'usage.
       Leur risque juridique est le même que celui de la lecture des pages de YouTube.
-2. **Vérifier la source** sur une journée passée et la prochaine :
+2. **Vérifier la source** sur une journée passée et la prochaine. Une date sans heure peut être
+   une date de journée, et non celle du match (leçon de la Süper Lig) :
    - toutes les fixtures sont là, avec des heures justes ;
    - les reports sont signalés ;
    - les scores arrivent en moins de 2 heures ;
@@ -87,7 +88,7 @@ garde des conditions 2 à 4 quand un calendrier de journées existe.
 
 **Avancement :**
 - les 7 compétitions de `schedules.py` sont en mode index (android, branche `index-mode`, 6d34fd5) : 690 vidéos sur 692 rattachées ;
-- Süper Lig : fiche faite, confiée (Wikipédia en turc) ;
+- Süper Lig : branchée (index-mode, c48a831), pas publiée ;
 - NBA : fiche faite, attend un compte balldontlie (`perimetre/methodes/fiches/`).
 
 **L'ordre de travail proposé :**
