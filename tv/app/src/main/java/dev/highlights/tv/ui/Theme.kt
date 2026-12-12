@@ -1,7 +1,5 @@
 package dev.highlights.tv.ui
 
-import androidx.compose.foundation.Image
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.tv.material3.Typography
@@ -64,7 +62,7 @@ val Ok = Color(0xFF2BA640)
 val Warn = Color(0xFFFF6B6B)
 
 /** Big Shoulders Display: the wordmark and scoreboard face (team names, titles, chips). */
-private val Shoulders = FontFamily(
+internal val Shoulders = FontFamily(
     Font(R.font.big_shoulders_extrabold, FontWeight.Normal),
     Font(R.font.big_shoulders_bold, FontWeight.Bold),
     Font(R.font.big_shoulders_extrabold, FontWeight.ExtraBold),
@@ -186,15 +184,24 @@ fun LeagueChip(league: League, modifier: Modifier = Modifier, size: Int = 11) {
     )
 }
 
-/** App mark: a basketball and a football slowing into a play triangle, and the wordmark. */
+/**
+ * The logo and « RALENTI » on one baseline (ux/logo): the arc's feet stand on the letters' baseline, the logo as tall
+ * as the capitals, 0.22 × the letters' size between them; the word in Big Shoulders ExtraBold whatever the language.
+ * [size] keeps its old meaning for the screens that place it: the word's size is about [size] × 1.05.
+ */
 @Composable
 fun Logo(size: Dp = 30.dp, wordmark: Boolean = true) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(size * 0.35f)) {
-        // Without the wordmark (the collapsed rail) only the compact, square mark fits.
-        if (wordmark) Image(painterResource(R.drawable.ralenti_mark), null, Modifier.size(width = size * 8f / 3f, height = size))
-        else Image(painterResource(R.drawable.ralenti_icon), null, Modifier.size(size * 1.25f))
-        if (wordmark) Text("Ralenti", fontFamily = Scoreboard, fontWeight = FontWeight.ExtraBold,
-            fontSize = (size.value * 1.05f).sp, color = Color.White)
+    val fs = size * 1.05f
+    val markH = fs * 0.80f  // Big Shoulders' capitals are 0.80 of its size
+    val mark = Modifier.size(width = markH * (RalentiMark.WIDTH / RalentiMark.HEIGHT), height = markH)
+    if (!wordmark) {  // the collapsed rail: the logo alone
+        RalentiMarkStill(mark)
+        return
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(fs * 0.22f)) {
+        RalentiMarkStill(mark.alignBy { it.measuredHeight })
+        Text("RALENTI", Modifier.alignByBaseline(), fontFamily = Shoulders, fontWeight = FontWeight.ExtraBold,
+            fontSize = with(LocalDensity.current) { fs.toSp() }, color = Color.White, maxLines = 1, softWrap = false)
     }
 }
 

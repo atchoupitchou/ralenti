@@ -2,6 +2,29 @@
  "_comment": "Ralenti's changelog: one entry per public version (x.y), newest first; its fixes (x.y.z) are listed in releases and told in its notes. The first paragraph is what the update screen shows. The feed workflow publishes it as ralenti.app/changelog.json and takes version.json's notes from it.",
  "versions": [
   {
+   "version": "0.22",
+   "releases": [
+    "0.22.0"
+   ],
+   "date": "2026-12-12",
+   "notes": {
+    "fr": "Nouveau logo : le ▶ posé sur l’arc d’un ballon, qui forment ensemble un R. Il remplace l’ancien sur l’icône de l’appli, la bannière de la télé et dans l’appli.\n\nSur le téléphone, l’appli s’ouvre avec le ▶ qui tombe sur un ballon, une fois de foot, une fois de basket. Un appui passe l’animation ; si les animations sont coupées dans Android, le logo s’affiche directement. Sur la télé, le logo reste immobile.",
+    "en": "New logo: the ▶ resting on the arc of a ball, together an R. It replaces the old one on the app icon, the TV banner and inside the app.\n\nOn a phone, the app opens with the ▶ falling on a ball, a football one time, a basketball the next. A tap skips it; with Android’s animations off, the logo shows at once. On the TV, the logo stays still.",
+    "de": "Neues Logo: das ▶ auf dem Bogen eines Balls, zusammen ein R. Es ersetzt das alte auf dem App-Symbol, dem TV-Banner und in der App.\n\nAuf dem Handy öffnet sich die App mit dem ▶, das auf einen Ball fällt, mal einen Fußball, mal einen Basketball. Ein Tippen überspringt es; sind Androids Animationen aus, erscheint das Logo sofort. Auf dem Fernseher bleibt das Logo still.",
+    "es": "Nuevo logo: el ▶ apoyado en el arco de un balón, que juntos forman una R. Sustituye al anterior en el icono de la app, el banner de la tele y dentro de la app.\n\nEn el móvil, la app se abre con el ▶ cayendo sobre un balón, una vez de fútbol y otra de baloncesto. Un toque la salta; con las animaciones de Android desactivadas, el logo aparece directamente. En la tele, el logo no se mueve.",
+    "it": "Nuovo logo: il ▶ appoggiato sull’arco di un pallone, insieme una R. Sostituisce il vecchio sull’icona dell’app, sul banner della TV e nell’app.\n\nSul telefono l’app si apre con il ▶ che cade su un pallone, una volta da calcio e una da basket. Un tocco la salta; con le animazioni di Android disattivate, il logo appare subito. Sulla TV il logo resta fermo.",
+    "pt": "Novo logótipo: o ▶ pousado no arco de uma bola, que juntos formam um R. Substitui o antigo no ícone da app, no banner da TV e dentro da app.\n\nNo telemóvel, a app abre com o ▶ a cair sobre uma bola, uma vez de futebol, outra de basquetebol. Um toque salta a animação; com as animações do Android desligadas, o logótipo aparece logo. Na TV, o logótipo fica parado.",
+    "pt-BR": "Novo logo: o ▶ apoiado no arco de uma bola, que juntos formam um R. Ele substitui o antigo no ícone do app, no banner da TV e dentro do app.\n\nNo celular, o app abre com o ▶ caindo sobre uma bola, uma vez de futebol, outra de basquete. Um toque pula a animação; com as animações do Android desativadas, o logo aparece direto. Na TV, o logo fica parado.",
+    "th": "โลโก้ใหม่: ▶ วางอยู่บนส่วนโค้งของลูกบอล รวมกันเป็นตัว R ใช้แทนโลโก้เดิมบนไอคอนแอป แบนเนอร์บนทีวี และในแอป\n\nบนโทรศัพท์ แอปจะเปิดด้วย ▶ ที่ตกลงบนลูกบอล สลับกันระหว่างลูกฟุตบอลกับลูกบาสเกตบอล แตะเพื่อข้าม หากปิดภาพเคลื่อนไหวใน Android โลโก้จะแสดงทันที บนทีวี โลโก้จะอยู่นิ่ง",
+    "vi": "Logo mới: dấu ▶ đặt trên vòng cung của một quả bóng, cùng nhau tạo thành chữ R. Logo này thay logo cũ trên biểu tượng ứng dụng, biểu ngữ trên TV và trong ứng dụng.\n\nTrên điện thoại, ứng dụng mở ra với dấu ▶ rơi xuống một quả bóng, lần là bóng đá, lần là bóng rổ. Chạm để bỏ qua; nếu tắt hiệu ứng động của Android, logo hiện ngay. Trên TV, logo đứng yên.",
+    "ja": "新しいロゴ：ボールの弧に ▶ が乗り、合わせて R の形に。アプリのアイコン、テレビのバナー、アプリ内のロゴが新しくなりました。\n\nスマホでは、アプリを開くと ▶ がボールに落ちてきます（サッカーボールとバスケットボールが交互に）。タップでスキップできます。Android のアニメーションをオフにしている場合はロゴがすぐに表示されます。テレビではロゴは動きません。",
+    "nl": "Nieuw logo: de ▶ op de boog van een bal, samen een R. Het vervangt het oude op het app-pictogram, de tv-banner en in de app.\n\nOp de telefoon opent de app met de ▶ die op een bal valt, de ene keer een voetbal, de andere keer een basketbal. Tikken slaat het over; staan de animaties van Android uit, dan verschijnt het logo meteen. Op de tv staat het logo stil.",
+    "tr": "Yeni logo: bir topun yayına oturan ▶, birlikte bir R oluşturuyor. Eski logonun yerini uygulama simgesinde, TV afişinde ve uygulamanın içinde alıyor.\n\nTelefonda uygulama, ▶’nin bir topun üzerine düşmesiyle açılıyor; bir seferinde futbol, diğerinde basketbol topu. Dokununca geçilir; Android’de animasyonlar kapalıysa logo hemen görünür. TV’de logo hareketsiz kalır.",
+    "el": "Νέο λογότυπο: το ▶ πάνω στο τόξο μιας μπάλας, μαζί ένα R. Αντικαθιστά το παλιό στο εικονίδιο της εφαρμογής, στο banner της τηλεόρασης και μέσα στην εφαρμογή.\n\nΣτο κινητό, η εφαρμογή ανοίγει με το ▶ να πέφτει πάνω σε μια μπάλα, μια φορά ποδοσφαίρου και μια μπάσκετ. Ένα άγγιγμα το παρακάμπτει· αν τα κινούμενα εφέ του Android είναι κλειστά, το λογότυπο εμφανίζεται αμέσως. Στην τηλεόραση το λογότυπο μένει ακίνητο.",
+    "ar": "شعار جديد: علامة ▶ فوق قوس كرة، ويشكّلان معًا حرف R. يحلّ محلّ الشعار القديم في أيقونة التطبيق ولافتة التلفزيون وداخل التطبيق.\n\nعلى الهاتف، يُفتح التطبيق مع علامة ▶ تسقط على كرة، مرة كرة قدم ومرة كرة سلة. لمسة واحدة تتخطّى الحركة؛ وإذا كانت الرسوم المتحركة في أندرويد متوقفة، يظهر الشعار مباشرة. على التلفزيون يبقى الشعار ثابتًا."
+   }
+  },
+  {
    "version": "0.21",
    "releases": [
     "0.21.0",

@@ -47,6 +47,9 @@ fun PhoneApp(vm: AppViewModel) {
             vm.updatePrefs { it.copy(onboarded = true, welcome = false) }
         }
     }
+    // The launch animation, once per start of the app (ux/logo); not when the app reopens for a change of language.
+    var launching by remember { mutableStateOf(!Launch.played && !dev.highlights.tv.data.AppLanguage.reopen) }
+    Launch.played = true
     fun push(s: PhoneScreen) { welcomeNow = false; if (stack.last() != s) stack = stack + s }
     fun pop() { stack = stack.dropLast(1) }
 
@@ -72,6 +75,7 @@ fun PhoneApp(vm: AppViewModel) {
                     onCheckUpdate = { vm.checkUpdate(manual = true) }, onUpdate = vm::installUpdate,
                     toSpoilers = s == PhoneScreen.SpoilerSettings)
             }
+            if (launching) PhoneLaunch { launching = false }
         }
     }
 }
