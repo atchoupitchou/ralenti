@@ -126,3 +126,25 @@ flux** : une appli qui lit le `feed.json` de Ralenti tombe avec lui.
   d'API.
 - **Dans tous les cas :** enregistrer `app.ralenti.tv` avant la généralisation de 2027, sauvegarder
   la clé de signature, ne pas demander de hausse de quota (audit) tant que le site parle du VPN.
+
+## Décision de l'utilisateur (12 décembre 2026) : la piste B
+
+« Le projet Ralenti est open source. Le nom de domaine coûte 6€. Toutes les clés API utilisées
+jusqu'à présent sont gratuites. Sa réplication, en théorie est illimitée et facilement réplicable.
+Je vais partir sur la piste B par conséquent. Car même bannis de l'API Youtube, je n'aurai qu'à
+créer une nouvelle demande d'API via un autre compte mail pour Ralenti. Puis fork le projet, et
+ressortir une nouvelle app, cette fois-ci adossée à aucun site, soit adossé à un site absolument
+irréprochable. »
+
+Deux limites de ce plan de repli, signalées une fois :
+- **Les règles de l'API YouTube** interdisent de créer un nouveau projet ou un nouveau compte pour
+  échapper à une sanction. Si la nouvelle clé est reliée à l'ancienne (même personne, même code,
+  même nom), elle peut tomber à son tour. Un fork sous un autre nom, par une autre entité, est
+  plus solide qu'une nouvelle clé pour Ralenti.
+- **Le compte de store suit la personne :** Google Play ferme aussi les comptes liés à un compte
+  banni, et la vérification des développeurs (2027) attache chaque appli à une pièce d'identité.
+  Une nouvelle appli publiée par la même personne après un bannissement peut être refusée.
+
+Le code ouvert et le coût presque nul restent un vrai atout : le flux, le site et le lecteur web
+repartent vite. Ce qui ne se recrée pas facilement, ce sont le compte de store, l'identité
+vérifiée et la clé de signature de l'appli.
