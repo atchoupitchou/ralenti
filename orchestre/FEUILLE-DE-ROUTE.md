@@ -11,7 +11,7 @@ vient d'être fait, tous agents confondus.
 
 Jalons d'audience (100 à 10 millions d'utilisateurs par jour, avec des probabilités) : `orchestre/JALONS.md`.
 
-Dernière mise à jour : 10 décembre 2026, par l'orchestrateur (t1z).
+Dernière mise à jour : 12 décembre 2026, par l'orchestrateur (t1z).
 
 ## En attente de l'utilisateur
 | Sujet | Ce qu'il faut | Depuis | Détail |
