@@ -64,13 +64,18 @@ def s3():
     import boto3
     from botocore.config import Config
     key_id, secret = os.environ.get("R2_ACCESS_KEY_ID", "").strip(), os.environ.get("R2_SECRET_ACCESS_KEY", "").strip()
-    if not key_id and os.environ.get("R2_PAGES_TOKEN"):
-        # A Cloudflare user API token with R2 rights also works: its id, and the SHA-256 of its value.
-        token = os.environ["R2_PAGES_TOKEN"].strip()
-        req = urllib.request.Request("https://api.cloudflare.com/client/v4/user/tokens/verify",
-                                     headers={"Authorization": f"Bearer {token}", "User-Agent": "ralenti-site"})
-        with urllib.request.urlopen(req, timeout=20) as r:
-            key_id = json.load(r)["result"]["id"]
+    # The token's value rather than its keys (the R2 page shows the three): its id, and the SHA-256 of its value.
+    token = key_id if key_id and len(key_id) != 32 else ""
+    if token:
+        for url in (f"https://api.cloudflare.com/client/v4/accounts/{ACCOUNT}/tokens/verify",
+                    "https://api.cloudflare.com/client/v4/user/tokens/verify"):
+            try:
+                req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}", "User-Agent": "ralenti-site"})
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    key_id = json.load(r)["result"]["id"]
+                break
+            except Exception:
+                continue
         secret = hashlib.sha256(token.encode()).hexdigest()
     return boto3.client("s3", endpoint_url=f"https://{ACCOUNT}.r2.cloudflarestorage.com", region_name="auto",
                         aws_access_key_id=key_id, aws_secret_access_key=secret,
