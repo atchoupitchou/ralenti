@@ -57,7 +57,12 @@ pas un travail équivalent, d'où la relecture native qui reste à faire.
 
 - **Le coût réel** : l'abonnement, le domaine (6 €), et le temps de l'utilisateur pour diriger,
   tester et décider, non compté ici.
-- **Le coût de remplacement** : ~80 000 à 165 000 € avec traductions. C'est l'ordre de grandeur à
-  citer pour un partenaire, un investisseur ou une valorisation.
+- **Le coût de remplacement** : ~80 000 à 165 000 € avec traductions, ce que coûterait de tout
+  refaire en payant des gens. **Corrigé le 12 décembre :** ce n'est pas une valeur à citer à un
+  investisseur. Le code est ouvert : n'importe qui peut le reprendre gratuitement, donc un acheteur
+  ne paierait pas ce prix. Le chiffre sert à mesurer l'effort, à évaluer l'apport du projet si une
+  société est créée (avec les règles de l'apport en nature), ou dans une demande de subvention.
+  Ce qui a une valeur marchande, c'est ce qui ne se copie pas : le nom, le domaine, l'audience, le
+  référencement acquis, les comptes et les données accumulées.
 - **Ce que l'IA n'a pas remplacé** : les relectures natives, les comptes (stores, Search
   Console), les décisions, et la maintenance qui va suivre.
