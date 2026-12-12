@@ -28,6 +28,7 @@ import sitebar  # noqa: E402  the site's bar, one source with the install site (
 import match_texts  # noqa: E402  the texts of every language but French
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "backend"))
 from highlights.catalog import LEAGUES as APP_LEAGUES  # noqa: E402  every competition the app follows
+from highlights.alt_names import names_for  # noqa: E402  the clubs' other names, for the finder
 import suggest  # noqa: E402  the translation suggestions' line and form (web), not on French pages
 from team_texts import TT  # noqa: E402  the team pages' texts, every language
 
@@ -1294,6 +1295,7 @@ details.old[open] summary em { transform: rotate(90deg); } details.old .g { marg
 .find li a { display: flex; gap: .6rem; align-items: center; padding: .55rem .9rem; color: #fff; text-decoration: none; }
 .find li a:hover, .find li a:focus { background: #ffffff12; }
 .find li small { color: #9aa59f; margin-left: auto; }
+.find li .al { color: #9aa59f; font-size: .85em; margin-left: -.25rem; }
 .lt { font-size: 3rem; line-height: 1; margin: .4rem 0 .3rem; }
 .hd { display: flex; justify-content: space-between; align-items: center; gap: 1.2rem; } .hd .syn { margin: 0; }
 .tf input { padding-right: 2.6rem; } .tf input::-webkit-search-cancel-button { display: none; }
@@ -1857,15 +1859,40 @@ NEAR = {"fr": ("ligue1",), "en": ("epl",), "es": ("laliga",), "pt": ("ligaportug
 FIND_JS = """(function () {
   var box = document.querySelector(".find"), input = box.querySelector("input"), list = box.querySelector("ul");
   var teams = JSON.parse(box.dataset.teams);
-  function norm(s) { return s.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase(); }
+  function norm(s) {
+    return s.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[\\s.,'\\u2019\\/&()-]+/g, " ").trim();
+  }
+  // How well a club answers (the user via UX): its initials exactly, then the start of its name, then the start of
+  // another name; a query of four letters or less looks no further than the start of a word, never in the middle
+  // (« OM » is Marseille, not Como nor Roma); longer, anywhere. With the other name that found it, if any.
+  function rank(t, q) {
+    var flat = q.replace(/ /g, ""), short = flat.length <= 4, name = norm(t[0]), best = 9, via = null, exact = false;
+    function see(r, s, a) { if (r < best || (r === best && s === q && !exact)) { best = r; via = a; exact = s === q; } }
+    if (name.indexOf(q) === 0) see(1, name, null);
+    (t[4] || []).forEach(function (x) {
+      var s = norm(x[0]);
+      if (x[1] === "a" && s.replace(/ /g, "") === flat) see(0, q, x[0]);
+      else if (s === q) see(1, s, x[0]);  // the whole of another name (« Real », « Rome »): as good as the name's start
+      else if (s.indexOf(q) === 0) see(2, s, x[0]);
+      else if ((" " + s).indexOf(" " + q) >= 0) see(3, s, x[0]);
+      else if (!short && s.indexOf(q) >= 0) see(4, s, x[0]);
+    });
+    if ((" " + name).indexOf(" " + q) > 0) see(3, name, null);
+    else if (!short && name.indexOf(q) > 0) see(4, name, null);
+    return [best, exact ? 0 : 1, via && norm(via) !== name ? via : null];
+  }
   box.hidden = false;
   input.addEventListener("input", function () {
-    var q = norm(input.value.trim()); list.innerHTML = "";
+    var q = norm(input.value); list.innerHTML = "";
     if (!q) { list.hidden = true; return; }
-    teams.filter(function (t) { return norm(t[0]).indexOf(q) >= 0; }).slice(0, 12).forEach(function (t) {
-      var li = document.createElement("li"), a = document.createElement("a");
+    teams.map(function (t, i) { var r = rank(t, q); return [r[0], r[1], i, t, r[2]]; })
+      .filter(function (x) { return x[0] < 9; })
+      .sort(function (a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; })
+      .slice(0, 12).forEach(function (x) {
+      var t = x[3], li = document.createElement("li"), a = document.createElement("a");
       a.href = t[2].charAt(0) === "/" ? t[2] : box.dataset.base + "/match/" + t[2] + "/" + (t[1] ? "?equipe=" + encodeURIComponent(t[1]) : "");
       a.textContent = t[0];
+      if (x[4]) { var al = document.createElement("span"); al.className = "al"; al.textContent = "\\u00b7 " + x[4]; a.appendChild(al); }
       var sm = document.createElement("small"); sm.textContent = t[3]; a.appendChild(sm);
       li.appendChild(a); list.appendChild(li);
     });
@@ -1906,8 +1933,10 @@ def index_page(leagues: list[dict]) -> str:
                     if cid and cid in CLUB_SLUG:
                         c = by_club.setdefault(cid, {"names": {}, "leagues": set()})
                         c["names"].setdefault(x["league"], t["name"]); c["leagues"].add(x["league"])
+    # With its other names (the user via UX): initials, nicknames, the name in this page's language.
     clubs = sorted(((c["names"].get(cid.split(":")[0]) or next(iter(c["names"].values())), "", team_url(CLUB_SLUG[cid]),
-                     " · ".join(league_names(lg)[0] for lg in sorted(c["leagues"], key=lambda lg: ORDER.index(lg) if lg in ORDER else 99)))
+                     " · ".join(league_names(lg)[0] for lg in sorted(c["leagues"], key=lambda lg: ORDER.index(lg) if lg in ORDER else 99)),
+                     [[n, k[0]] for n, k in names_for(cid, {"pt-br": "pt-BR"}.get(L, L))])
                     for cid, c in by_club.items()), key=lambda c: norm_name(c[0]))
     # The competitions too, first (option B): no club key, the link opens the league.
     comps = [(league_names(x["league"])[0], "", x["league"],
