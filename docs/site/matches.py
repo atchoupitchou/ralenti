@@ -412,7 +412,7 @@ def time_script() -> str:
            "cm": "vers minuit" if fr else re.sub(r"\s*[（(]?UTC[)）]?", "", TEXTS[L]["clock_midnight"]),
            "lab": TZ_TEXTS[L]}
     return (f'<script type="application/json" id="tzc">{json.dumps(cfg, ensure_ascii=False)}</script>'
-            f'<style>{TIME_CSS}</style><script>{TIME_JS}</script>')
+            f'<style>{TIME_CSS}</style>')  # TIME_JS is in the shared file (t1z: 4.4 KB a page, ~15,700 pages)
 
 
 TIME_CSS = """
@@ -426,7 +426,9 @@ button.tzl { cursor: pointer; background: none; }
 button.tzl:hover, button.tzl:focus-visible, .tzl.st { color: var(--accent); border-color: var(--accent); }
 """
 TIME_JS = """(function () {
-  var C = JSON.parse(document.getElementById("tzc").textContent);
+  var cfg = document.getElementById("tzc");
+  if (!cfg) return;
+  var C = JSON.parse(cfg.textContent);
   var ts = [].slice.call(document.querySelectorAll("time[data-f]"));
   if (!ts.length || !window.Intl) return;
   var mode = "y"; try { mode = localStorage.getItem("ralenti.tz") === "s" ? "s" : "y"; } catch (e) {}
@@ -768,7 +770,7 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
     if rtl() and body_css:
         css += sitebar._mirror(body_css)
     css_url = shared(css, "css")
-    js_url = shared(bar_js + ";\n" + PLAYER_JS + ("" if L == "fr" else GEO_JS + sg_js), "js")
+    js_url = shared(bar_js + ";\n" + PLAYER_JS + ("" if L == "fr" else GEO_JS + sg_js) + ";\n" + TIME_JS, "js")
     out = f"""<!DOCTYPE html>
 <html lang="{"fr" if L == "fr" else TEXTS[L]["html_lang"]}"{' dir="rtl"' if rtl() else ""}>
 <head>
