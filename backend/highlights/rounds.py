@@ -21,6 +21,7 @@ from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 
 from . import calendars
+from .alt_names import ALT_NAMES
 from .classify import team_name
 from .teams import TEAMS
 
@@ -172,6 +173,10 @@ def annotate(db: sqlite3.Connection, feed: dict, now: int) -> None:
             else {k: team_name(lg["key"], k) for k in seen.get(lg["key"], {})})
         if clubs:
             lg["teams"] = sorted(([k, n] for k, n in clubs.items()), key=lambda t: t[1].casefold())
+            # Their other names (initials, nicknames, by language), for the apps' searches (the user via UX).
+            alt = {k: ALT_NAMES[cid] for k in clubs if (cid := k if ":" in k else f'{lg["key"]}:{k}') in ALT_NAMES}
+            if alt:
+                lg["alt"] = alt
             want = SIZES.get(lg["key"])
             if want and len(clubs) != want:
                 log.warning("%s: %d clubs this season, %d expected: %s", lg["key"], len(clubs), want,
