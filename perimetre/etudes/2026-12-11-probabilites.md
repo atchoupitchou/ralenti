@@ -148,3 +148,40 @@ Deux limites de ce plan de repli, signalées une fois :
 Le code ouvert et le coût presque nul restent un vrai atout : le flux, le site et le lecteur web
 repartent vite. Ce qui ne se recrée pas facilement, ce sont le compte de store, l'identité
 vérifiée et la clé de signature de l'appli.
+
+# Revenu d'affiliation VPN : taux vérifiés (12 décembre 2026)
+
+Pages officielles des programmes, prix publics en dollars de décembre 2026 (promotions de fin
+d'année comprises). Les conditions réelles se lisent dans le tableau de bord après inscription.
+
+| Programme | Commission (source officielle) | Une vente rapporte environ | Renouvellements |
+|---|---|---|---|
+| Proton VPN | 40 % sur un nouvel abonnement d'un an, 20 % sur les autres | ~19 $ (1 an à 47,88 $), ~14 $ (2 ans à 71,76 $) | 20 % (~17 $ par an) |
+| NordVPN | 100 % du premier mois, 40 % des autres formules | ~30 à 40 $ (2 ans) | **30 %** (~40 $ par an au tarif normal) |
+| Surfshark | 40 % des nouvelles ventes, cookie de 30 jours | ~26 $ (27 mois à 64,53 $) | selon les sources |
+| ExpressVPN | montant fixe : 13 $ (1 mois), 22 $ (6 mois), 36 $ (1 an) | ~36 $ | aucun (paiement unique) |
+
+Remboursements et annulations des 30 premiers jours déduits ; paiement à partir de 50 à 100 $.
+
+**Correction de mon estimation :** une vente rapporte **~15 à 40 $, ~25 € en moyenne**, et non
+30 à 50 €. Il faut donc environ 40 ventes par mois pour 1 000 €.
+
+| Visiteurs par jour | Ventes (0,02 à 0,1 %) | Revenu par mois, première année |
+|---|---|---|
+| 1 000 | 6 à 30 par mois | ~150 à 750 € |
+| 3 000 | 18 à 90 | ~450 à 2 250 € |
+| 5 000 | 30 à 150 | ~750 à 3 750 € |
+| 10 000 | 60 à 300 | ~1 500 à 7 500 € |
+
+**Seuil d'un revenu à 4 chiffres : ~3 000 visiteurs par jour au milieu de la fourchette** (de
+~1 300 si 0,1 % achètent, à ~6 700 si 0,02 %). Les renouvellements (NordVPN 30 %, Proton 20 %)
+ajoutent environ un tiers à la moitié à partir de la deuxième année.
+
+Le taux d'achat reste la grande inconnue : il se mesurera aux premières commissions.
+
+Sources : [Proton partners](https://partners.protonvpn.com),
+[NordVPN, guide des affiliés](https://nordvpn.com/affiliate-guide/),
+[Surfshark affiliate](https://surfshark.com/affiliate),
+[ExpressVPN, FAQ des affiliés](https://www.expressvpn.com/affiliates/faq),
+[prix Proton](https://vpnoverview.com/best-vpn/proton-vpn-cost/),
+[offres de décembre 2026](https://cybernews.com/vpn-news/best-vpn-services-after-black-friday-2026-what-does-2-99-a-month-get-you/).
