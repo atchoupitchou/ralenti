@@ -669,7 +669,7 @@ MOTION_CSS = """
      the list easing in everywhere). */
   details.nx summary .more::after, details.nx[open] summary .more::after { content: "▾"; display: inline-block; margin-inline-start: .3em; transition: transform .22s var(--ease-out); }
   details.nx[open] summary .more::after { transform: rotate(180deg); }
-  details.nx[open] .pg { animation: mv-unfold .26s var(--ease-out); }
+  details.nx.mv[open] .pg { animation: mv-unfold .26s var(--ease-out); }  /* .mv: opened by a click, not open on arrival (UX) */
   @keyframes mv-unfold { from { opacity: 0; transform: translateY(-6px); } }
   @supports (interpolate-size: allow-keywords) {
     details.nx { interpolate-size: allow-keywords; }
@@ -703,6 +703,9 @@ FACTS_CSS = """
 """
 
 PLAYER_JS = """
+// « Le programme » eases in only when opened by a click: open on arrival, it stays still (UX). Nothing hangs on it.
+document.addEventListener("click", function (ev) { var s = ev.target.closest && ev.target.closest("details.nx > summary");
+  if (s) s.parentNode.classList.add("mv"); });
 document.querySelectorAll("button.player").forEach(function (b) {
   b.addEventListener("click", function () {
     var f = document.createElement("iframe");
