@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ralenti · le logo posé</title>
+<meta name="claude:search" content="Logo de Ralenti, version posée : le triangle de lecture tombe sur un rond creux qui s'enfonce, les pieds de l'arc coupés par le sol. Arrondi des pieds, logo aligné sur la ligne de base de RALENTI, et mise en situation : écran de lancement animé, icône, télé, onglet, barre du site, notification, partage, fond clair.">
+<style>
+@font-face{font-family:BS;src:url(assets/big_shoulders_extrabold.ttf);font-weight:800}
+@font-face{font-family:Barlow;src:url(assets/barlow_regular.ttf);font-weight:400}
+@font-face{font-family:Barlow;src:url(assets/barlow_semibold.ttf);font-weight:600}
+:root{color-scheme:dark;--bg:#0A1610;--card:#15221B;--bd:#26362D;--lime:#B6F000;--mut:#A7B3AC}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#06100B;color:#fff;font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.wm{font-family:BS,Impact,sans-serif;font-weight:800;text-transform:uppercase;line-height:1.02;margin:0}
+h1{font-size:clamp(34px,5vw,54px)}h2{font-size:clamp(24px,3vw,32px)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{padding:34px 0 10px}
+.lead,.sub{color:var(--mut);max-width:75ch}.lead{font-size:18px;margin:10px 0 0}.sub{margin:6px 0 16px}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;position:sticky;top:0;padding:10px 0;background:#06100Bee;z-index:5}
+button{font:600 15px Barlow,system-ui;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--bd);background:transparent;color:#fff;cursor:pointer}
+button[aria-pressed=true]{background:var(--lime);color:var(--bg);border-color:var(--lime)}
+button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+section{border-top:1px solid var(--bd);padding:28px 0}
+.note{color:var(--mut);font-size:15px;margin:12px 0 0;max-width:75ch}
+/* téléphone */
+.phone{width:300px;height:560px;border-radius:38px;border:10px solid #1b1f1d;background:radial-gradient(120% 80% at 20% 10%,#2b3a63,#13182a 60%,#0b0d14);padding:56px 18px 18px;position:relative;margin:0 auto}
+.phone .clock{position:absolute;top:14px;left:26px;font:600 14px Barlow;color:#fff}
+.phone .sb{position:absolute;top:12px;right:22px;display:flex;gap:6px;align-items:center}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 10px}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:#fff;text-shadow:0 1px 2px #0008}
+.ic{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;overflow:hidden}
+.ic svg{width:100%;height:100%}
+.ic.g{background:linear-gradient(135deg,var(--c1),var(--c2))}
+.ic.g i{width:22px;height:22px;border-radius:6px;background:#fff8;display:block}
+.scenes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;align-items:start}
+/* télé */
+.tv{background:#101418;border-radius:14px;padding:26px 22px;overflow:hidden}
+.tv h3{margin:0 0 12px;font:600 15px Barlow;color:#cfd6d2}
+.row{display:flex;gap:16px;align-items:center}
+.ban{width:192px;flex:none;aspect-ratio:16/9;border-radius:10px;display:grid;place-items:center;color:#fff8;font:600 13px Barlow}
+.ban.g{background:linear-gradient(135deg,var(--c1),var(--c2))}
+.ban.r{background:var(--bg);transform:scale(1.12);box-shadow:0 0 0 3px #fff,0 14px 30px #000a;margin:0 14px}
+.ban.r .in{display:flex;align-items:center;gap:8px}.ban.r svg{height:auto;width:150px}.ban.r .wm{font-size:38px;color:#fff}
+/* onglets */
+.br{border-radius:12px;overflow:hidden;border:1px solid #0004}
+.tabs{display:flex;align-items:end;gap:2px;padding:8px 8px 0;}
+.tab{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px 10px 0 0;font:13px system-ui,sans-serif;width:200px;white-space:nowrap;overflow:hidden}
+.tab .fv{width:16px;height:16px;flex:none}
+.tab .dot{width:16px;height:16px;border-radius:4px;flex:none}
+.url{height:40px;display:flex;align-items:center;padding:0 14px;font:13px system-ui,sans-serif}
+.br.l .tabs{background:#dee1e6}.br.l .tab{color:#333}.br.l .tab.on{background:#fff}.br.l .url{background:#fff;color:#555;border-bottom:1px solid #ddd}
+.br.d .tabs{background:#1f2023}.br.d .tab{color:#ccc}.br.d .tab.on{background:#35363a;color:#fff}.br.d .url{background:#35363a;color:#bbb}
+.zoom{display:flex;gap:18px;align-items:end;margin-top:14px;flex-wrap:wrap}
+.zoom figure{margin:0;text-align:center;color:var(--mut);font-size:13px}
+.zoom canvas{width:96px;height:96px;image-rendering:pixelated;border-radius:6px;display:block}
+/* barre du site */
+.bar{display:flex;align-items:center;gap:18px;background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:12px 20px;flex-wrap:wrap}
+.bar .lg{display:flex;align-items:center;gap:10px}.bar .lg svg{height:34px;width:auto}.bar .wm{font-size:34px}
+.bar nav{display:flex;gap:18px;font-size:15px}.bar nav b{font-weight:600;border-bottom:2px solid var(--lime)}
+.bar .cta{margin-inline-start:auto;background:var(--lime);color:var(--bg);font-weight:600;padding:10px 18px;border-radius:999px}
+/* notification */
+.ntf{background:#202124;border-radius:16px;padding:12px 14px;color:#e8eaed;font:14px system-ui,sans-serif;max-width:420px}
+.ntf .top{display:flex;align-items:center;gap:8px;font-size:12px;color:#bdc1c6}
+.ntf .top svg{width:16px;height:16px}
+.stat{display:flex;gap:8px;align-items:center;background:#000;border-radius:10px;padding:6px 12px;color:#fff;font:600 13px system-ui;margin-bottom:10px;max-width:420px}
+.stat svg{width:18px;height:18px}
+/* partage */
+.chat{background:#0b141a;border-radius:14px;padding:18px;max-width:420px}
+.bub{background:#005c4b;border-radius:10px;padding:6px;margin-inline-start:auto;max-width:330px;color:#e9edef;font:14px system-ui,sans-serif}
+.og{background:var(--bg);border-radius:8px;aspect-ratio:1.91/1;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;border-top:4px solid var(--lime)}
+.og .t{font:800 34px BS;text-transform:uppercase;line-height:1}.og .k{display:flex;align-items:center;gap:6px}.og .k svg{height:20px;width:auto}.og .k span{font:800 16px BS;color:var(--lime)}
+.bub p{margin:6px 4px 2px}.bub small{color:#8696a0}
+/* clair */
+.light{background:#F4F6F4;border-radius:14px;padding:22px;display:flex;gap:26px;align-items:center;flex-wrap:wrap;color:#0A1610}
+.light .lk{display:flex;align-items:center;gap:10px}.light .lk svg{height:54px;width:auto}.light .wm{font-size:52px;color:#0A1610}
+.light .ic{width:64px;height:64px;border-radius:16px}
+.rc{display:flex;gap:14px;flex-wrap:wrap}
+.rc figure{margin:0;background:var(--card,#15221B);border:1px solid #26362D;border-radius:16px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px;color:#A7B3AC;font-size:14px}
+.rc .bigm{background:#0A1610;border-radius:12px;padding:18px;display:grid;place-items:center}.rc .bigm svg{width:170px;height:auto}
+.rc .sm{display:flex;gap:8px;align-items:end}.rc .sm span{background:#0A1610;border-radius:6px;padding:4px;display:grid}
+.rc figure[aria-current=true]{border-color:#B6F000}
+.locks{display:grid;gap:14px}.locks>div{border-radius:16px;padding:26px;display:grid;place-items:center;border:1px solid #26362D}
+.locks .d{background:#0A1610}.locks .l{background:#F1F3F4}.locks svg{max-width:100%;height:auto}
+.splash{overflow:hidden;width:300px;height:560px;border-radius:38px;border:10px solid #1b1f1d;background:#0A1610;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.splash svg{width:150px;height:auto;margin-top:-200px}
+.bar .lg svg{height:auto;width:150px}.og .k svg{height:auto;width:84px}.light .lk svg{height:auto;width:240px}
+.vars{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}.vf{margin:0;background:#15221B;border:1px solid #26362D;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;align-items:center;color:#A7B3AC;font-size:14px}.vf b{color:#fff;display:block}.splash.mini{width:100%;max-width:200px;height:300px;border-width:6px;border-radius:24px;gap:10px}.splash.mini svg{width:96px;margin-top:-110px}.splash.mini .wm{font-size:26px!important;color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Le logo posé</h1>
+  <p class="lead">Le ▶ tombe sur le ballon de foot ; il s'enfonce, et ses coutures s'estompent à la fin : il ne reste que l'arc, ses deux pieds coupés par le sol. Trois étapes : arrondir un peu les pieds, poser le logo sur la ligne de base de « RALENTI », puis le voir partout où il vivra.</p>
+</header>
+
+<section>
+  <h2>1. L'arrondi des pieds : 2 points</h2>
+  <p class="sub">Le triangle a des coins ronds, les pieds de l'arc des coupes vives. Un petit arrondi les fait parler la même langue, sans leur ôter l'aplomb. Retenu : 2 points. Les autres restent là pour comparer ; un clic fait suivre toute la page.</p>
+  <div class="rc" id="rc" role="group" aria-label="Arrondi des pieds"></div>
+</section>
+
+<section>
+  <h2>2. Sur la ligne de base de « RALENTI »</h2>
+  <p class="sub">Les pieds de l'arc et le bas des lettres reposent sur le même sol. En haut, le logo a la hauteur des capitales ; en bas, il prend la place du R.</p>
+  <div class="locks" id="locks"></div>
+</section>
+
+<section>
+  <h2>3. En situation</h2>
+  <h3 style="margin:18px 0 6px">Au lancement de l'appli du téléphone</h3>
+  <p class="sub">Un ballon de foot ; le ▶ tombe dessus, le ballon s'enfonce, et ses coutures ne s'estompent qu'à la fin, quand il ne reste presque plus que l'arc. L'animation joue une fois, pendant le chargement. Sur la télé, le logo reste immobile (pas d'animation sur la télé) ; sur le site, elle irait en tête de l'accueil.</p>
+  <div class="splash" id="splash"></div>
+  <div style="justify-content:center;display:flex;margin-top:12px"><button id="play">Rejouer</button></div>
+
+  <h3 style="margin:28px 0 6px">Les ballons</h3>
+  <p class="sub">La même chute avec d'autres ballons : ceux des sports que Ralenti couvre, plus le volley pour comparer. La dernière change de ballon à chaque lancement.</p>
+  <div class="vars" id="vars"></div>
+
+  <h3 style="margin:28px 0 6px">Sur le téléphone</h3>
+  <div class="phone"><span class="clock">21:42</span><span class="sb" aria-hidden="true">▂▄▆ ●</span><div class="apps" id="apps"></div></div>
+
+  <h3 style="margin:28px 0 6px">Sur la télé</h3>
+  <p class="sub">La rangée des applis d'Android TV, Ralenti sélectionné.</p>
+  <div class="tv"><h3>Applis</h3><div class="row" id="tvrow"></div></div>
+
+  <h3 style="margin:28px 0 6px">Dans l'onglet du navigateur</h3>
+  <p class="sub">Le favicon à sa vraie taille, 16 pixels ; en dessous, les mêmes pixels agrandis.</p>
+  <div class="scenes">
+    <div class="br l"><div class="tabs" id="tabsL"></div><div class="url">ralenti.app/match/</div></div>
+    <div class="br d"><div class="tabs" id="tabsD"></div><div class="url">ralenti.app/match/</div></div>
+  </div>
+  <div class="zoom" id="zoom"></div>
+
+  <h3 style="margin:28px 0 6px">Dans la barre du site</h3>
+  <div class="bar" id="bar"></div>
+
+  <h3 style="margin:28px 0 6px">Notification et barre d'état</h3>
+  <div id="ntf"></div>
+
+  <h3 style="margin:28px 0 6px">Partagé dans une conversation</h3>
+  <div class="chat"><div class="bub" id="bub"></div></div>
+
+  <h3 style="margin:28px 0 6px">Sur fond clair</h3>
+  <div class="light" id="light"></div>
+</section>
+</div>
+<script>
+const L='#B6F000';
+const CTL=[
+ ['Le triangle'],
+ ['H','Taille du triangle',30,95,1,'Sa hauteur, le ballon restant fixe.'],
+ ['ratio','Pointe',.7,1.25,.01,'Largeur sur hauteur : 0,87 = équilatéral ; plus bas = trapu, plus haut = effilé.'],
+ ['tilt','Inclinaison',-15,30,.5,'En degrés : positif, il lève le nez et la jambe droite s’allonge.'],
+ ['round','Arrondi des coins',0,16,.5,''],
+ ['bc','Base courbe',0,1,.01,'0 = base droite ; 1 = la base épouse la courbe du ballon, comme sa continuité.'],
+ ['hollow','Creux',0,1,1,'0 = plein, 1 = creux.'],
+ ['hw','Trait du creux',3,16,.5,''],
+ ['Le ballon'],
+ ['r','Taille du ballon',30,150,1,'Son rayon : grand = arc presque plat, petit = arc bombé.'],
+ ['span','Ouverture de l’arc',40,175,1,'En degrés : 180 serait un demi-cercle.'],
+ ['wL','Épaisseur, pied gauche',1.5,22,.5,''],
+ ['wM','Épaisseur, sommet',1.5,22,.5,'Le sommet passe derrière le triangle : il compte surtout en petit.'],
+ ['wR','Épaisseur, pied droit',1.5,22,.5,'Dans un R, la jambe est le trait le plus lourd.'],
+ ['Le contact'],
+ ['at','Où le coin se pose',0,.5,.005,'Du pied gauche (0) au sommet de l’arc (0,5).'],
+ ['cg','Hauteur du coin',-10,12,.5,'Négatif : le coin s’enfonce dans l’arc ; positif : il flotte.'],
+ ['neg','L\u2019arc creuse le triangle',0,16,.5,'Le négatif : l\u2019arc du ballon, remonté de cette valeur, découpe la barre du bas du triangle. 0 = rien.'],
+ ['ng','Vide autour du négatif',0,8,.5,'L\u2019épaisseur du trait sombre que l\u2019arc laisse dans le triangle.'],
+ ['nf','Négatif : forme ou fil',0,1,.05,'1 = toute la forme de l\u2019arc découpe le triangle ; 0 = seulement un fil sombre qui suit la courbe.'],
+ ['touch','Le coin touche l\u2019arc',0,1,1,'1 = le coin est posé sur la jambe courte ; 0 = l\u2019ombre court sous toute la base, du coin à la pointe, et le triangle ne touche plus le ballon.'],
+ ['shL','Ombre tirée : longueur',0,40,.5,'Le triangle est « tiré » dans une direction : son ombre creuse l\u2019arc sur toute sa longueur, jusqu\u2019à la pointe.'],
+ ['shA','Ombre tirée : direction',0,180,1,'En degrés : 90 = vers le bas, 45 = en bas à droite, 135 = en bas à gauche.'],
+ ['vc','Vide au coin',0,20,.5,'L\u2019entaille juste à droite du coin posé : où l\u2019arc repart derrière le triangle. 0 = il repart au coin.'],
+ ['mgA','Vide sous le triangle, côté coin',0,14,.5,'La bande sombre entre le bord du bas et l\u2019arc, près du coin.'],
+ ['mgB','Vide sous le triangle, côté pointe',0,14,.5,'La même bande, vers la pointe : différente du côté coin, elle s\u2019évase ou se resserre.'],
+];
+const GLIDE=[["Ta version, base courbe", {"H": 35, "ratio": 1.15, "tilt": -12, "round": 7.5, "hollow": 1, "hw": 11, "r": 44, "span": 121, "wL": 10, "wM": 22, "wR": 8, "at": 0.195, "cg": -6, "mgA": 1.5, "mgB": 3, "vc": 0, "shL": 2.5, "shA": 79, "touch": 0, "bc": 1}, "Ta version telle quelle, avec la base du triangle qui suit exactement la courbe du croissant, et la jambe droite un peu renforcée (8 au lieu de 6,5) pour tenir en petit. La bande sombre devient un trait parallèle au ballon : le ▶ semble glisser sur un rail."], ["Plein", {"H": 38, "ratio": 1.15, "tilt": -12, "round": 6, "hollow": 0, "hw": 11, "r": 44, "span": 121, "wL": 10, "wM": 22, "wR": 8, "at": 0.195, "cg": -6, "mgA": 2, "mgB": 3, "vc": 0, "shL": 0, "shA": 79, "touch": 0, "bc": 1}, "Le triangle plein, base courbe. Les deux formes pèsent le même poids et fusionnent : on lit une seule figure, coupée en deux par une courbe sombre."], ["Fil de lumière", {"H": 38, "ratio": 1.15, "tilt": -12, "round": 6, "hollow": 0, "hw": 11, "r": 44, "span": 121, "wL": 9, "wM": 24, "wR": 8, "at": 0.195, "cg": -7, "mgA": 0.8, "mgB": 1.2, "vc": 0, "shL": 0, "shA": 79, "touch": 0, "bc": 1}, "Plein, et l'écart réduit à un fil (0,8 à 1,2). En grand, c'est une seule forme fendue par une ligne de lumière ; en petit, le fil disparaît et le signe devient un seul bloc. Attention : plein et fondu, il peut évoquer un aileron de requin."], ["Sillage", {"H": 36, "ratio": 1.2, "tilt": -16, "round": 7, "hollow": 1, "hw": 11, "r": 46, "span": 124, "wL": 16, "wM": 20, "wR": 4, "at": 0.2, "cg": -6, "mgA": 1.5, "mgB": 2.5, "vc": 0, "shL": 0, "shA": 79, "touch": 0, "bc": 1}, "Le croissant épais à gauche et effilé à droite, le triangle plus penché (−16°) : le ▶ file vers la droite et laisse derrière lui un sillage épais. Le plus dynamique."], ["Longue glisse", {"H": 36, "ratio": 1.15, "tilt": -6, "round": 7, "hollow": 1, "hw": 10, "r": 72, "span": 92, "wL": 6, "wM": 18, "wR": 6, "at": 0.24, "cg": -5, "mgA": 1.5, "mgB": 2.5, "vc": 0, "shL": 0, "shA": 79, "touch": 0, "bc": 1}, "Un ballon bien plus grand (rayon 72) et un arc plus ouvert : le ▶ glisse sur une colline, presque un horizon. Calme et élégant ; le ballon se lit moins, la glisse mieux."], ["Creux fin", {"H": 35, "ratio": 1.15, "tilt": -12, "round": 7, "hollow": 1, "hw": 8, "r": 44, "span": 121, "wL": 7, "wM": 16, "wR": 6, "at": 0.195, "cg": -4, "mgA": 1.5, "mgB": 2.5, "vc": 0, "shL": 0, "shA": 79, "touch": 0, "bc": 1}, "Ta forme avec des traits plus fins (8) et un croissant moins gonflé (16) : plus léger, plus élégant, mais plus fragile à 16 pixels."]];
+const DEF={H:56,ratio:.95,tilt:0,round:6,hollow:0,hw:8,r:62,span:120,wL:9,wM:9,wR:9,at:.16,cg:0,mgA:4,mgB:4,vc:0,shL:0,shA:90,touch:1,bc:0,neg:0,ng:2,nf:1};
+const PROPS=[
+ ['Monoline',{...DEF},'Un seul trait, de la même épaisseur partout, comme les lettres de « RALENTI ». Le plus sage, le plus facile à décliner.'],
+ ['Plein et délié',{...DEF,wL:4,wM:7,wR:14,at:.15},'L’arc s’épaissit vers la droite, comme la jambe d’un R en typographie : la jambe gauche devient une attache fine, la droite porte le poids.'],
+ ['Il se cabre',{...DEF,tilt:12,wL:5,wM:8,wR:13,at:.17,cg:-1},'Le triangle lève le nez : plus d’élan, et la jambe droite s’allonge d’elle-même. Le plus vivant.'],
+ ['Grand ballon',{...DEF,r:115,span:72,H:58,wL:7,wM:7,wR:11,at:.2},'Le ballon dépasse le triangle : l’arc devient un horizon, presque un sol. Calme, lisible, moins « R ».'],
+ ['Gros ▶',{...DEF,H:74,ratio:.9,r:46,span:150,wL:6,wM:8,wR:12,at:.15,round:7},'Le triangle domine, le ballon est petit et très bombé : à petite taille, c’est d’abord un bouton lecture.'],
+ ['Creux, même trait',{...DEF,hollow:1,hw:8,wL:8,wM:8,wR:8,mgA:5,mgB:5},'Triangle et arc du même trait : une ligne continue, très graphique, élégante en grand ; à vérifier à 16 pixels.'],
+ ['Trapu, pour l’écran',{...DEF,H:60,ratio:.88,round:10,r:58,span:128,wL:11,wM:13,wR:16,mgA:6,mgB:6,at:.16},'Traits lourds et grand écart : pensé pour l’icône d’appli et la télé vue de loin, là où les traits fins disparaissent.'],
+];
+const P=(o)=>{o=Object.assign({},o);if('mg' in o){if(!('mgA' in o))o.mgA=o.mg;if(!('mgB' in o))o.mgB=o.mg;delete o.mg;}return Object.assign({},DEF,o)};
+function geom(p){
+ const s=p.span*Math.PI/180,r=p.r;
+ const w=u=>p.wL*2*(u-.5)*(u-1)+p.wM*-4*u*(u-1)+p.wR*2*u*(u-.5);
+ const pt=(ph,d)=>[d*Math.sin(ph),-d*Math.cos(ph)];
+ const f=n=>n.toFixed(2);
+ const piece=(u0,u1)=>{const N=Math.max(4,Math.round(90*(u1-u0))),o=[],q=[];for(let i=0;i<=N;i++){const u=u0+(u1-u0)*i/N,ph=-s/2+u*s,ww=Math.max(.5,w(u));o.push(pt(ph,r+ww/2));q.push(pt(ph,r-ww/2));}
+  return {o,d:'M'+o.map(z=>f(z[0])+' '+f(z[1])).join('L')+'L'+q.reverse().map(z=>f(z[0])+' '+f(z[1])).join('L')+'Z'}};
+ const u2=p.touch?Math.min(.98,p.at+(p.vc||0)/(r*s)):Math.max(0,p.at-.01),P1=piece(0,p.at),P2=piece(u2,1),out=P1.o.concat(P2.o);
+ let d=P2.d,dL=P1.d;
+ const ringP=(dr,dw)=>{const o=[],q=[];for(let i=0;i<=90;i++){const u=i/90,ph=-s/2+u*s,ww=Math.max(.5,w(u)*(p.nf??1))+dw;o.push(pt(ph,r+dr+ww/2));q.push(pt(ph,r+dr-ww/2));}return 'M'+o.map(z=>f(z[0])+' '+f(z[1])).join('L')+'L'+q.reverse().map(z=>f(z[0])+' '+f(z[1])).join('L')+'Z'};
+ const negD=p.neg>0?ringP(p.neg,2*p.ng):'';
+ const eL=pt(-s/2,r),eR=pt(s/2,r);
+ const caps=[[eL,p.wL/2],[eR,p.wR/2]];
+ const pc=-s/2+p.at*s,wc=w(p.at),k=p.hollow?p.hw:p.round;
+ const B=pt(pc,r+wc/2+k/2+p.cg);
+ const W=p.H*p.ratio,a=-p.tilt*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a);
+ const rot=([x,y])=>[B[0]+x*ca-y*sa,B[1]+x*sa+y*ca];
+ const A=rot([0,-p.H]),C=rot([W,-p.H/2]);
+ let ex=C[0]-B[0],ey=C[1]-B[1],el=Math.hypot(ex,ey);let nx=-ey/el,ny=ex/el;if((A[0]-B[0])*nx+(A[1]-B[1])*ny>0){nx=-nx;ny=-ny}
+ const E=[],Nn=[];
+ if(p.bc>0.001){const R0=(Math.hypot(...B)+Math.hypot(...C))/2,Rb=Math.max(el/2+.01,R0/p.bc),h=Math.sqrt(Rb*Rb-el*el/4),mx=(B[0]+C[0])/2,my=(B[1]+C[1])/2,Q=[mx+nx*h,my+ny*h];
+  const a0=Math.atan2(B[1]-Q[1],B[0]-Q[0]);let a1=Math.atan2(C[1]-Q[1],C[0]-Q[0]);let da=a1-a0;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;
+  for(let i=0;i<=24;i++){const an=a0+da*i/24,x=Q[0]+Rb*Math.cos(an),y=Q[1]+Rb*Math.sin(an);E.push([x,y]);Nn.push([-Math.cos(an),-Math.sin(an)]);}}
+ else for(let i=0;i<=24;i++){const t=i/24;E.push([B[0]+ex*t,B[1]+ey*t]);Nn.push([nx,ny]);}
+ const tri=`M${f(A[0])} ${f(A[1])}L${f(C[0])} ${f(C[1])}`+E.slice().reverse().map(z=>`L${f(z[0])} ${f(z[1])}`).join('')+'Z';
+ const bo=[],bi=[];E.forEach((z,i)=>{const t=i/24,gg=k/2+p.mgA+(p.mgB-p.mgA)*t,[qx,qy]=Nn[i];bi.push([z[0]-qx*2,z[1]-qy*2]);bo.push([z[0]+qx*gg,z[1]+qy*gg]);});
+ const band='M'+bi.map(z=>f(z[0])+' '+f(z[1])).join('L')+'L'+bo.reverse().map(z=>f(z[0])+' '+f(z[1])).join('L')+'Z';
+ const bandC=[[B,k/2+p.mgA],[C,k/2+p.mgB]];
+ const sa2=p.shA*Math.PI/180,ox=Math.cos(sa2)*p.shL,oy=Math.sin(sa2)*p.shL;
+ const hull=(pts)=>{pts=pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];for(const q of pts){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}for(const q of pts.slice().reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}return lo.slice(0,-1).concat(up.slice(0,-1))};
+ const sh=p.shL>0?Array.from({length:7},(_,i)=>(i+1)/7).map(t=>`<path d="${tri}" transform="translate(${f(ox*t)} ${f(oy*t)})" fill="#000" stroke="#000" stroke-width="${k+2*p.mgA}" stroke-linejoin="round"/>`).join(''):'';
+ const xs=[],ys=[];
+ out.forEach(q=>{xs.push(q[0]);ys.push(q[1])});
+ caps.forEach(([c,rr])=>{xs.push(c[0]-rr,c[0]+rr);ys.push(c[1]-rr,c[1]+rr)});
+ [A,B,C].forEach(q=>{xs.push(q[0]-k/2,q[0]+k/2);ys.push(q[1]-k/2,q[1]+k/2)});
+ ys.push(eL[1]+p.wL/2,eR[1]+p.wR/2);
+ return {d,dL,negD,band,bandC,sh,caps,tri,B,k,bb:[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)],r};
+}
+let uid=0;
+function svg(p,o={}){
+ const g=geom(p),id='k'+(uid++),[x0,y0,x1,y1]=g.bb;
+ let vb;
+ if(o.ghost){const R=g.r+12,X0=Math.min(x0,-R),Y0=Math.min(y0,-R),X1=Math.max(x1,R),Y1=Math.max(y1,R);vb=[X0,Y0,X1-X0,Y1-Y0];}
+ else if(o.square){const sd=Math.max(x1-x0,y1-y0)*(o.pad||1.14),cx=(x0+x1)/2,cy=(y0+y1)/2;vb=[cx-sd/2,cy-sd/2,sd,sd];}
+ else {const pd=2;vb=[x0-pd,y0-pd,x1-x0+2*pd,y1-y0+2*pd];}
+ const col=o.color||L,k=g.k;
+ const tri=p.hollow?`<path d="${g.tri}" fill="none" stroke="${col}" stroke-width="${p.hw}" stroke-linejoin="round"/>`:`<path d="${g.tri}" fill="${col}" stroke="${col}" stroke-width="${Math.max(.01,p.round)}" stroke-linejoin="round"/>`;
+ const mask=`<mask id="${id}" maskUnits="userSpaceOnUse" x="-999" y="-999" width="2000" height="2000"><rect x="-999" y="-999" width="2000" height="2000" fill="#fff"/><path class="mt" d="${g.tri}" fill="#000" stroke="#000" stroke-width="${k}" stroke-linejoin="round"/><path d="${g.band}" fill="#000"/>${g.sh}${g.bandC.map(([c,rr])=>`<circle cx="${c[0].toFixed(2)}" cy="${c[1].toFixed(2)}" r="${rr.toFixed(2)}" fill="#000"/>`).join('')}</mask>`;
+ const cp=([c,rr])=>`<circle cx="${c[0].toFixed(2)}" cy="${c[1].toFixed(2)}" r="${rr.toFixed(2)}"/>`;
+ const arc=`<g fill="${col}"${p.touch?'':` mask="url(#${id})"`}><path d="${g.dL}"/>${cp(g.caps[0])}</g><g mask="url(#${id})" fill="${col}"><path d="${g.d}"/>${cp(g.caps[1])}</g>`;
+ const ghost=o.ghost?`<circle cx="0" cy="0" r="${g.r}" fill="none" stroke="${col}" stroke-opacity=".35" stroke-dasharray="3 5" stroke-width="1.5"/>`:'';
+ const sz=o.size?` width="${o.size}" height="${o.size}"`:'';
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.map(v=>v.toFixed(2)).join(' ')}"${sz} role="img" aria-label="Logo Ralenti"><defs>${mask}</defs>${ghost}${arc}<defs>${g.negD?`<mask id="n${id}" maskUnits="userSpaceOnUse" x="-999" y="-999" width="2000" height="2000"><rect x="-999" y="-999" width="2000" height="2000" fill="#fff"/><path d="${g.negD}" fill="#000" stroke="#000" stroke-width="${p.ng*0}" /></mask>`:''}</defs><g class="tri"${g.negD?` mask="url(#n${id})"`:''} data-bx="${g.B[0].toFixed(2)}" data-by="${g.B[1].toFixed(2)}">${tri}</g></svg>`;
+}
+const P0={H:40,ratio:1.2,tilt:0,round:4.5,hollow:1,hw:12,r:33,span:113,wL:12,wM:12,wR:12,at:0.15,cg:-1,mgA:3,mgB:3,vc:0,shL:0,shA:85,touch:0,bc:0};
+const p=P(P0),R0=p.r,SP=p.span*Math.PI/180,W=p.wM,YL=-R0*Math.cos(SP/2),DROP=R0+W/2-YL+2;
+let RC=2;
+const f2=n=>n.toFixed(2);
+function bandD(yl,rc){const Ro=R0+W/2-rc,Ri=R0-W/2+rc,y=yl-rc;
+ const circ=q=>`M${f2(-q)} 0A${q} ${q} 0 1 1 ${f2(q)} 0A${q} ${q} 0 1 1 ${f2(-q)} 0Z`;
+ if(y>=Ro)return circ(Ro)+circ(Ri);
+ const xo=Math.sqrt(Ro*Ro-y*y),lg=y>0?1:0;
+ if(y>=Ri)return `M${f2(-xo)} ${f2(y)}A${f2(Ro)} ${f2(Ro)} 0 ${lg} 1 ${f2(xo)} ${f2(y)}Z`+circ(Ri);
+ const xi=Math.sqrt(Ri*Ri-y*y);
+ return `M${f2(-xo)} ${f2(y)}A${f2(Ro)} ${f2(Ro)} 0 ${lg} 1 ${f2(xo)} ${f2(y)}L${f2(xi)} ${f2(y)}A${f2(Ri)} ${f2(Ri)} 0 ${lg} 0 ${f2(-xi)} ${f2(y)}Z`}
+const band=(yl,rc,col,extra='')=>`<path class="band" d="${bandD(yl,rc)}" fill="${col}" fill-rule="evenodd"${rc>0?` stroke="${col}" stroke-width="${2*rc}" stroke-linejoin="round"`:''}${extra}/>`;
+// pièces du logo : triangle + masque de gen, arc remplacé par la bande aux pieds plats
+function parts(col,rc=RC){let s=svg(p,{ghost:1,color:col});
+ s=s.replace(/<circle cx="0" cy="0"[^>]*stroke-dasharray="3 5"[^>]*\/>/,'');
+ const kid=(s.match(/mask id="(k\d+)"/)||[])[1];
+ s=s.replace(new RegExp(`<g fill="${col}"( mask="[^"]*")?><path d="[^"]*"\\/>.*?<\\/g>`),'').replace(new RegExp(`<g mask="url\\(#${kid}\\)" fill="${col}"><path d="[^"]*"\\/>.*?<\\/g>`),'');
+ s=s.replace(/<g class="tri"/,`<g mask="url(#${kid})">${band(YL,rc,col)}</g><g class="tri"`);
+ const inner=s.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
+ const g=geom(p),[x0,y0,x1]=g.bb;return {inner,kid,x0,y0,x1,y1:YL}}
+function mark(o={}){const col=o.color||L,q=parts(col,o.rc??RC);let x0=q.x0,y0=q.y0,w=q.x1-q.x0,h=q.y1-q.y0;
+ if(o.square){const pad=(o.pad??0.6)*W*0.5,side=Math.max(w,h)+2*pad,cx=x0+w/2,cy=y0+h/2;x0=cx-side/2;y0=cy-side/2;w=h=side}
+ else{const pd=o.pad??1;x0-=pd;y0-=pd;w+=2*pd;h+=pd}
+ const sz=o.size?` width="${o.size}" height="${o.size}"`:'';
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${f2(x0)} ${f2(y0)} ${f2(w)} ${f2(h)}"${sz} role="img" aria-label="Ralenti">${q.inner}</svg>`}
+// logo + mot, sur la même ligne de base
+let CAP=0.72;
+function lockup(o={}){const col=o.color||L,txt=o.text||'#fff',q=parts(col);const mh=q.y1-q.y0,fs=mh/CAP;
+ const word=o.asR?'ALENTI':'RALENTI',cx=document.createElement('canvas').getContext('2d');cx.font=`800 ${fs}px BS`;const tw=cx.measureText(word).width*1.0;
+ const gap=o.asR?fs*0.06:fs*0.22,tx=q.x1+gap,x0=q.x0-2,w=tx+tw-x0+2;
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${f2(x0)} ${f2(q.y0-2)} ${f2(w)} ${f2(mh+4)}" width="${f2(w*(o.scale||4))}" role="img" aria-label="Ralenti">${q.inner}<text x="${f2(tx)}" y="${f2(q.y1)}" font-family="BS" font-weight="800" font-size="${f2(fs)}" fill="${o.asR?col===L?'#fff':txt:txt}">${word}</text></svg>`}
+// 1. arrondis
+function drawRC(){document.getElementById('rc').innerHTML=[0,1,2,3].map(v=>`<figure role="button" tabindex="0" data-v="${v}" aria-current="${v===RC}"><div class="bigm">${mark({rc:v})}</div><div class="sm">${[32,16].map(n=>`<span>${mark({rc:v,square:1,size:n})}</span>`).join('')}</div><figcaption>${v?v+(v>1?' points':' point'):'Coupe nette'}${v===2?' (proposé)':''}</figcaption></figure>`).join('');
+ document.querySelectorAll('#rc figure').forEach(f=>{const go=()=>{RC=+f.dataset.v;drawAll()};f.onclick=go;f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}})}
+// 2. logo + mot
+function drawLocks(){document.getElementById('locks').innerHTML=`<div class="d">${lockup({scale:2.2})}</div><div class="l">${lockup({color:'#0A1610',text:'#0A1610',scale:2.2})}</div><div class="d">${lockup({asR:1,scale:2.2})}</div><div class="l">${lockup({asR:1,color:'#0A1610',text:'#0A1610',scale:2.2})}</div>`}
+// 3a. lancement animé
+let raf=0;const easeIn=t=>t*t*t,easeOut=t=>1-Math.pow(1-t,3);const TF=.85,TS=.22,TK=1.9;
+let UID=0;
+function ballPattern(kind='foot'){const id='ic'+(++UID);const Ri=R0-W/2,a=Ri*0.40,sw=W*0.2,pts=(cx,cy,rad,rot)=>[0,1,2,3,4].map(i=>{const t=rot+i*2*Math.PI/5;return [cx+rad*Math.sin(t),cy-rad*Math.cos(t)]});
+ const poly=q=>`<path d="M${q.map(v=>f2(v[0])+' '+f2(v[1])).join('L')}Z" stroke-linejoin="round"/>`;
+ let o='';
+ if(kind==='foot'){const c=pts(0,0,a,0);o=poly(c);
+ c.forEach(([x,y],i)=>{const t=i*2*Math.PI/5,d=Ri*1.12,ra=a*0.95;const q=pts(d*Math.sin(t),-d*Math.cos(t),ra,t+Math.PI);o+=poly(q);
+  o+=`<line x1="${f2(x)}" y1="${f2(y)}" x2="${f2(q[0][0])}" y2="${f2(q[0][1])}"/>`;
+  const m=t+Math.PI/5;o+=`<line x1="${f2(q[4][0])}" y1="${f2(q[4][1])}" x2="${f2(Ri*1.2*Math.sin(m))}" y2="${f2(-Ri*1.2*Math.cos(m))}"/>`})}
+ const k=Ri,ln=d=>`<path d="${d}" fill="none" stroke-width="${f2(W*.42)}"/>`;
+ if(kind==='basket'){o=ln(`M0 ${-k*1.1}V${k*1.1}`)+ln(`M${-k*1.1} 0H${k*1.1}`)+ln(`M${f2(-k*.78)} ${f2(-k*.9)}Q${f2(-k*.2)} 0 ${f2(-k*.78)} ${f2(k*.9)}`)+ln(`M${f2(k*.78)} ${f2(-k*.9)}Q${f2(k*.2)} 0 ${f2(k*.78)} ${f2(k*.9)}`)}
+ if(kind==='rugby'){const t=-Math.PI/4,c=Math.cos(t),sn=Math.sin(t),R=(x,y)=>`${f2(x*c-y*sn)} ${f2(x*sn+y*c)}`;
+  o=`<path d="M${R(-k*1.05,0)}Q${R(0,-k*.95)} ${R(k*1.05,0)}Q${R(0,k*.95)} ${R(-k*1.05,0)}Z" fill="${L}" stroke="none"/>`;
+  o+=`<path d="M${R(-k*.95,0)}Q${R(0,-k*.42)} ${R(k*.95,0)}" fill="none" stroke="#0A1610" stroke-width="${f2(W*.2)}"/><path d="M${R(-k*.95,0)}Q${R(0,k*.42)} ${R(k*.95,0)}" fill="none" stroke="#0A1610" stroke-width="${f2(W*.2)}"/>`;
+  o+=`<path d="M${R(-k*.42,0)}H0" fill="none"/>`.replace('H0','L'+R(k*.42,0))+'';
+  o=o.replace(/<path d="M[^"]*L[^"]*" fill="none"\/>$/,`<path d="M${R(-k*.42,0)}L${R(k*.42,0)}" fill="none" stroke="#0A1610" stroke-width="${f2(W*.24)}"/>`);
+  for(let i=-2;i<=2;i++){const x=i*k*.17;o+=`<path d="M${R(x,-k*.12)}L${R(x,k*.12)}" fill="none" stroke="#0A1610" stroke-width="${f2(W*.2)}"/>`}}
+ if(kind==='volley'){const a1=d=>ln(d);for(let i=0;i<3;i++){const r=i*2*Math.PI/3,c=Math.cos(r),sn=Math.sin(r),T=(x,y)=>`${f2(x*c-y*sn)} ${f2(x*sn+y*c)}`;o+=`<g>${ln(`M${T(0,0)}Q${T(k*.55,-k*.2)} ${T(k*.75,-k*.95)}`)}${ln(`M${T(k*.33,-k*.12)}Q${T(k*1.0,k*.15)} ${T(k*1.15,-k*.5)}`)}</g>`}}
+ return `<clipPath id="${id}"><circle cx="0" cy="0" r="${f2(Ri+.5)}"/></clipPath><g class="pat" clip-path="url(#${id})" fill="${L}" stroke="${L}" stroke-width="${f2(sw)}" stroke-linecap="round">${o}</g>`}
+function splashSVG(kind){const q=parts(L);const gid='gc'+(++UID);let s=q.inner;
+ s=s.replace(/<g mask="url\(#(k\d+)\)"><path class="band"[^>]*\/><\/g>/,`<g class="mv"><path class="band" fill="${L}" fill-rule="evenodd" data-m="url(#$1)"${RC>0?` stroke="${L}" stroke-width="${2*RC}" stroke-linejoin="round"`:''}/></g>`);
+ s=s.replace(/(<g class="mv"><path class="band"[^>]*\/><\/g>)/,`$1<clipPath id="${gid}"><rect x="-500" y="-500" width="1000" height="${f2(500+YL)}"/></clipPath><g clip-path="url(#${gid})"><g class="mv">${ballPattern(kind)}</g></g>`);
+ s=s.replace(/<g class="tri"/,'<g class="mv"><g class="fall"><g class="tri"').replace(/(<g class="tri"[^>]*>.*?<\/g>)/s,'$1</g></g>');
+ const y0=q.y0-DROP-110;return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${f2(q.x0-6)} ${f2(q.y0-DROP-100)} ${f2(q.x1-q.x0+12)} ${f2(YL-q.y0+DROP+106)}" role="img" aria-label="Ralenti">${s}</svg>`}
+function setT(el,T){const fall=el.querySelector('.fall'),tri=el.querySelector('.tri'),mvs=el.querySelectorAll('.mv'),mv=mvs[0],b=el.querySelector('.band');
+ const fy=T<TF?-(1-easeIn(T/TF))*95:0;let sq=1;if(T>=TF&&T<TF+TS){const u=(T-TF)/TS;sq=1-.07*Math.sin(Math.PI*u)}
+ fall.setAttribute('transform',`translate(0 ${f2(fy)})`);const bx=tri.dataset.bx||0,by=tri.dataset.by||0;
+ tri.setAttribute('transform',`translate(${bx} ${by}) scale(${(2-sq).toFixed(3)} ${sq.toFixed(3)}) translate(${-bx} ${-by})`);
+ const u=T<TF?0:Math.min(1,(T-TF)/(TS+TK)),y=-DROP*(1-(T<TF?0:easeOut(u)));
+ mvs.forEach(g=>g.setAttribute('transform',`translate(0 ${f2(y)})`));b.setAttribute('d',bandD(YL-y,RC));
+ const pt=el.querySelector('.pat');if(pt){const FS=TF+TS+TK*.45,FE=TF+TS+TK;pt.style.opacity=T<FS?1:Math.max(0,1-(T-FS)/(FE-FS))}
+ if(T<TF)mv.removeAttribute('mask');else mv.setAttribute('mask',b.dataset.m);
+ el.style.opacity=Math.min(1,T/.25+ (T<0?0:0))}
+const RAF={};
+function playIn(hid,kind){cancelAnimationFrame(RAF[hid]);const host=document.getElementById(hid);host.innerHTML=splashSVG(kind)+`<div class="wm" style="font-size:40px;opacity:0;transition:opacity .5s">Ralenti</div>`;const el=host.querySelector('svg'),w=host.querySelector('.wm');
+ const END=TF+TS+TK;if(matchMedia('(prefers-reduced-motion: reduce)').matches){setT(el,END);w.style.opacity=1;return}
+ setT(el,0);const t0=performance.now()+300;const step=t=>{const T=Math.max(0,(t-t0)/1000);setT(el,Math.min(T,END));if(T>=END-.5)w.style.opacity=1;if(T<END)RAF[hid]=requestAnimationFrame(step)};RAF[hid]=requestAnimationFrame(step)}
+const KINDS=[['foot','Football','Retenu : l’animation de référence (site, téléphone).'],['basket','Basket','Retenu : alterne avec le foot au lancement de l’appli.'],['rugby','Rugby','Écarté : un ovale dans un rond se lit mal.'],['volley','Volley','Écarté : Ralenti ne couvre pas le volley.']];
+let ROT=0;
+function play(){playIn('splash','foot');KINDS.forEach(([k])=>playIn('v-'+k,k))}
+function drawVariants(){document.getElementById('vars').innerHTML=KINDS.map(([k,n,t])=>`<figure class="vf"><div class="splash mini" id="v-${k}"></div><figcaption><b>${n}</b> ${t}</figcaption><button data-k="${k}">Rejouer</button></figure>`).join('')+`<figure class="vf"><div class="splash mini" id="v-tour"></div><figcaption><b>Dans l’appli : foot et basket</b> À chaque ouverture, le ballon change : foot, puis basket, puis foot…</figcaption><button data-k="tour">Lancement suivant</button></figure>`;
+ document.querySelectorAll('#vars button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='tour'){ROT=(ROT+1)%2;playIn('v-tour',['foot','basket'][ROT])}else playIn('v-'+k,k)});
+ playIn('v-tour','foot')}
+document.getElementById('play').onclick=play;
+// 3b. scènes
+const G=[['#ff8a65','#e64a19','Photos'],['#4fc3f7','#0277bd','Messages'],['#81c784','#2e7d32','Cartes'],['#ffd54f','#f9a825','Notes'],['#ba68c8','#6a1b9a','Musique'],['#90a4ae','#455a64','Réglages'],['#f06292','#ad1457','Agenda'],['#4db6ac','#00695c','Météo'],['#a1887f','#5d4037','Fichiers'],['#7986cb','#283593','Mail'],['#e57373','#c62828','Vidéo']];
+function drawScenes(){const icon=c=>mark({square:1,pad:1.6,color:c});
+ const apps=G.map(([a,b,n])=>`<div class="app"><span class="ic g" style="--c1:${a};--c2:${b}"><i></i></span>${n}</div>`);
+ apps.splice(5,0,`<div class="app"><span class="ic" style="background:var(--bg)">${icon(L)}</span>Ralenti</div>`);
+ document.getElementById('apps').innerHTML=apps.join('');
+ const bans=G.slice(0,4).map(([a,b,n])=>`<div class="ban g" style="--c1:${a};--c2:${b}">${n}</div>`);
+ bans.splice(1,0,`<div class="ban r" aria-label="Ralenti"><div class="in">${lockup({scale:.78})}</div></div>`);
+ document.getElementById('tvrow').innerHTML=bans.join('');
+ const tabs=dark=>`<div class="tab on"><span class="fv">${mark({square:1,size:16,pad:.5,color:dark?L:'#0A1610'})}</span>Explorer · Ralenti</div><div class="tab"><span class="dot" style="background:#4fc3f7"></span>Messagerie</div><div class="tab"><span class="dot" style="background:#ff8a65"></span>Actualités</div>`;
+ document.getElementById('tabsL').innerHTML=tabs(false);document.getElementById('tabsD').innerHTML=tabs(true);
+ const zs=[[16,L,'#0A1610','16 px, sombre'],[16,'#0A1610','#ffffff','16 px, clair'],[32,L,'#0A1610','32 px, sombre'],[24,'#ffffff','#202124','24 px, notification']];
+ const z=document.getElementById('zoom');z.innerHTML=zs.map((_,i)=>`<figure><canvas id="cv${i}" width="${zs[i][0]}" height="${zs[i][0]}"></canvas><figcaption>${zs[i][3]}</figcaption></figure>`).join('');
+ zs.forEach(([n,c,bg],i)=>{const cv=document.getElementById('cv'+i),x=cv.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,n,n);const im=new Image();im.onload=()=>x.drawImage(im,0,0,n,n);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(mark({square:1,size:n,pad:.5,color:c}))});
+ document.getElementById('bar').innerHTML=`<span class="lg">${lockup({scale:.75})}</span><nav><b>Explorer</b><span>Sur ma télé</span><span>Ralenti &amp; VPN</span></nav><span class="cta">Regarder</span>`;
+ const w=c=>mark({square:1,pad:.3,color:c});
+ document.getElementById('ntf').innerHTML=`<div class="stat">21:42 ${w('#fff')} ${w('#fff')}<span style="margin-inline-start:auto">▂▄▆ ●</span></div><div class="ntf"><div class="top">${w('#fff')} Ralenti · maintenant</div><div style="margin-top:6px"><b>Lyon – Marseille</b><br>Le résumé est arrivé : 4 versions, dont 2 en français.</div></div>`;
+ document.getElementById('bub').innerHTML=`<div class="og"><div class="k">${lockup({scale:.42,text:L})}</div><div class="t">Marseille</div><div style="color:#A7B3AC;font-size:13px">Ligue 1 · Ligue Europa · 14 matchs</div></div><p>ralenti.app/equipe/marseille/</p><p>Regarde, tous les résumés de l'OM 😄</p><small>21:43</small>`;
+ document.getElementById('light').innerHTML=`<span class="lk">${lockup({color:'#0A1610',text:'#0A1610',scale:1.3})}</span><span class="ic" style="background:#0A1610">${icon(L)}</span><span class="ic" style="background:#B6F000">${icon('#0A1610')}</span>`}
+function drawAll(){drawRC();drawLocks();drawScenes();drawVariants();play()}
+document.fonts.load('800 100px BS').then(()=>{const cx=document.createElement('canvas').getContext('2d');cx.font='800 100px BS';const m=cx.measureText('RALENTI');if(m.actualBoundingBoxAscent)CAP=m.actualBoundingBoxAscent/100;drawAll()});
+</script>
+</body>
+</html>
