@@ -1,0 +1,11 @@
+name = "ralenti-pages"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+# Before the switch: only its workers.dev address, to compare (the routes need a token with Workers Routes: Edit).
+[[r2_buckets]]
+binding = "PAGES"
+bucket_name = "ralenti-pages"
+[observability]
+enabled = true

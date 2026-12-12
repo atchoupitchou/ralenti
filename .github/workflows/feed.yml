@@ -46,8 +46,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Pillow, for the team pages' link previews (matches.py team_image; without it, the site's picture)
-        run: pip install -q pillow || true
+      - name: Pillow, for the team pages' link previews (matches.py team_image; without it, the site's picture); boto3, for R2
+        run: pip install -q pillow boto3 || true
 
       - name: Crawl and build the feed
         working-directory: backend
@@ -90,6 +90,11 @@ jobs:
           if [ -f docs/site/indexnow.py ]; then
             python3 docs/site/indexnow.py --site site || echo "indexnow: failed"
           fi
+          # The match and team pages on Cloudflare R2 as well (.github/r2_sync.py, only what changed), served by the
+          # Worker cloudflare/pages on their addresses. GitHub Pages keeps them too until the switch is sure.
+          if [ -n "$R2_PAGES_TOKEN" ]; then
+            python3 .github/r2_sync.py --site site || echo "r2: failed"
+          fi
           # The latest released APK, kept next to the install guide as a fallback: once Cloudflare
           # proxies ralenti.app, ralenti.app/ralenti.apk (short URL for the TV) redirects to R2.
           gh release download --repo "${{ github.repository }}" --pattern ralenti.apk --dir site || true
@@ -100,6 +105,8 @@ jobs:
           fi
         env:
           GH_TOKEN: ${{ github.token }}
+          R2_PAGES_TOKEN: ${{ secrets.R2_PAGES_TOKEN }}
+          CF_PURGE_TOKEN: ${{ secrets.CF_PURGE_TOKEN }}
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
