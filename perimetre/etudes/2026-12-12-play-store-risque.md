@@ -36,29 +36,48 @@ officielle. Cette note confronte cet avis à ce que fait vraiment l'appli d'aujo
 **Avec ces quatre points traités, l'estimation de 2,5 sur 10 de Gemini me paraît juste.** Sans eux,
 plutôt 6 à 7 sur 10 : SmartTube et le VPN suffisent chacun à un refus.
 
-## Ce que Gemini n'a pas dit : l'installation hors store va changer
+## Ce que Gemini n'a pas dit : la vérification des développeurs (corrigé après lecture de Google)
 
-Google impose la **vérification des développeurs** : une appli dont le développeur n'est pas
-vérifié auprès de Google ne s'installe plus sur les appareils Android certifiés, **même hors du
-Play Store**.
-- **Déjà en vigueur depuis le 30 septembre 2026 au Brésil, en Indonésie, à Singapour et en
-  Thaïlande,** dont un de nos marchés (Thaïlande).
-- **Partout en 2027** (application complète annoncée pour le 1er mars 2027).
-- Les Fire TV (Fire OS, pas certifiées Google) ne sont pas concernées. Pour Android TV et Google TV,
-  les sources ne disent pas encore si elles le sont : à vérifier.
-- L'installation par ADB reste possible pour les utilisateurs avancés.
+Lu le 12 décembre dans la documentation de Google (guide, FAQ, Android Developer Console) :
+- **Ce qui est en vigueur depuis le 30 septembre 2026** (Brésil, Indonésie, Singapour, Thaïlande) :
+  seulement les **installations depuis certains stores** (Google Play, Galaxy Store, les stores
+  de Xiaomi, OPPO, vivo, HONOR, Transsion). La FAQ : « if users sideload your app directly, these
+  new verification requirements won't apply to your app yet ». **Notre APK téléchargé sur
+  ralenti.app n'est donc pas bloqué en Thaïlande aujourd'hui.**
+- **Appareils :** téléphones et tablettes seulement dans cette phase (« enforcement will only apply
+  to mobile and tablet form factors »). La TV n'est pas citée ; Google conseille d'enregistrer
+  toutes les formes d'appareils par précaution.
+- **2027 :** extension mondiale, et à tous les stores tiers ; l'installation directe hors store
+  devrait suivre. Une app non enregistrée ne s'installera ni ne se mettra à jour sans le « parcours
+  avancé » (mode développeur, une journée d'attente, puis confirmation) ou ADB.
+- **Ce qu'il faut pour un APK hors Play Store :** un compte Android Developer Console.
+  - **Distribution complète :** 25 $, pièce d'identité ; pour une société, un numéro D-U-N-S
+    (jusqu'à 28 jours pour l'obtenir) et un site vérifié dans Search Console.
+  - **Distribution limitée** (gratuite, sans pièce d'identité) : 50 appareils au plus, chacun
+    autorisé un par un. Bon pour nos appareils de test, pas pour le public.
+  - On enregistre le nom de paquet (`app.ralenti.tv`) et l'empreinte SHA-256 de notre clé de
+    signature, puis on prouve qu'on la détient (un APK signé avec un fichier fourni par la console).
+    **Perdre la clé empêche l'enregistrement** : sa sauvegarde devient vitale.
 
-**Conséquence :** même sans Play Store, l'APK de Ralenti devra être signé par un développeur
-vérifié auprès de Google d'ici mars 2027, sans quoi il ne s'installera plus sur les téléphones (et
-peut-être les TV) certifiés. La vérification demande une identité (personne ou société) : elle
-rejoint la question de l'entité qui publie (Ralenti open source, ou la société du fork).
+**Conséquence :** rien d'urgent pour nos utilisateurs thaïs aujourd'hui. Avant la généralisation de
+2027, enregistrer `app.ralenti.tv` en distribution complète (25 $). L'identité qui l'enregistre est
+à choisir par l'utilisateur : lui en personne (rapide), ou une société (D-U-N-S, jusqu'à un mois),
+ce qui rejoint la question du fork commercial pour le Play Store.
+
+**Avis d'android (12 décembre) sur le script du lecteur :** il fait deux choses. a) Il cache AV1 et
+VP9 au navigateur quand la TV ne les décode pas en matériel ; b) il règle la définition et les
+sous-titres par l'API interne du lecteur (`setOption`, `loadModule`), le plus exposé. Pour une
+version store, android le retirerait en entier : sous-titres par les paramètres officiels de
+l'iframe, définition laissée sur « Auto » (le réglage disparaît), et des saccades en AV1 sur les
+TV faibles. L'APK hors store le garde. La version store se ferait par une variante de compilation
+(`full` / `store`), une demi-journée à une journée, rien avant la décision du store.
 
 ## À faire
 
 - Android : dire ce qu'il pense du point 3 (le script des codecs), et si la version store peut
   se construire sans SmartTube ni VPN (une variante de compilation).
-- Périmètre : vérifier si Android TV est concerné par la vérification des développeurs, et ce
-  qu'elle demande (coût, identité, délai). À l'utilisateur ensuite : quelle identité la porte.
+- Fait : ce que demande la vérification (ci-dessus). À l'utilisateur : quelle identité enregistre
+  `app.ralenti.tv`, avant 2027.
 
 ## Sources
 
