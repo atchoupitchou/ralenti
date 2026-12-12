@@ -110,8 +110,6 @@ T: dict[str, dict[str, str]] = {
                 "de l’accueil (ou dans Réglages → À propos). Android demande de confirmer, et tes réglages "
                 "restent. La première fois, il faut autoriser Ralenti à installer des applis.",
         updates_t="Mises à jour",
-        updates_old="Si tu as une version plus ancienne que la 0.5, refais une dernière fois l’installation "
-                    "avec Downloader. Elle remplace l’ancienne et garde tes réglages.",
         lim_t="Bon à savoir avant de commencer",
         lim1="Ralenti n’envoie pas de notifications : tu l’ouvres quand tu veux voir les résumés du jour.",
         lim2="Quelques chaînes n’autorisent leurs vidéos que sur YouTube. La vidéo s’ouvre alors dans l’appli "
@@ -233,8 +231,6 @@ T: dict[str, dict[str, str]] = {
                 " of the home screen (or in Settings → About). Android asks you to confirm, and your settings "
                 "stay. The first time, you need to let Ralenti install apps.",
         updates_t="Updates",
-        updates_old="If you have a version older than 0.5, install with Downloader one last time. It replaces "
-                    "the old one and keeps your settings.",
         lim_t="Good to know before you start",
         lim1="Ralenti sends no notifications: you open it when you want to see the day’s highlights.",
         lim2="A few channels only allow their videos on YouTube. The video then opens in the YouTube app (or "
@@ -361,8 +357,6 @@ T: dict[str, dict[str, str]] = {
                 "Bestätigung, und deine Einstellungen bleiben. Beim ersten Mal musst du Ralenti erlauben, Apps "
                 "zu installieren.",
         updates_t="Updates",
-        updates_old="Hast du eine Version älter als 0.5, installiere ein letztes Mal mit Downloader. Sie "
-                    "ersetzt die alte und behält deine Einstellungen.",
         lim_t="Gut zu wissen, bevor du loslegst",
         lim1="Ralenti schickt keine Benachrichtigungen: Du öffnest es, wenn du die Highlights des Tages sehen "
              "willst.",
@@ -487,8 +481,6 @@ T: dict[str, dict[str, str]] = {
                 "el inicio (o en Ajustes → Acerca de). Android pide confirmar y tus ajustes se mantienen. La "
                 "primera vez hay que permitir que Ralenti instale apps.",
         updates_t="Actualizaciones",
-        updates_old="Si tienes una versión anterior a la 0.5, instala una última vez con Downloader. Reemplaza "
-                    "la antigua y conserva tus ajustes.",
         lim_t="Conviene saber antes de empezar",
         lim1="Ralenti no envía notificaciones: lo abres cuando quieres ver los resúmenes del día.",
         lim2="Algunos canales solo permiten sus vídeos en YouTube. El vídeo se abre entonces en la app de "
@@ -612,8 +604,6 @@ T: dict[str, dict[str, str]] = {
                 "nella home (o in Impostazioni → Info). Android chiede di confermare e le tue impostazioni "
                 "restano. La prima volta bisogna permettere a Ralenti di installare app.",
         updates_t="Aggiornamenti",
-        updates_old="Se hai una versione precedente alla 0.5, reinstalla un’ultima volta con Downloader. "
-                    "Sostituisce la vecchia e mantiene le tue impostazioni.",
         lim_t="Buono a sapersi prima di iniziare",
         lim1="Ralenti non invia notifiche: lo apri quando vuoi vedere gli highlights del giorno.",
         lim2="Alcuni canali consentono i loro video solo su YouTube. Il video si apre allora nell’app YouTube "
@@ -738,8 +728,6 @@ T: dict[str, dict[str, str]] = {
                 " do ecrã inicial (ou em Definições → Sobre). O Android pede para confirmar e as tuas "
                 "definições mantêm-se. Da primeira vez, é preciso autorizar o Ralenti a instalar apps.",
         updates_t="Atualizações",
-        updates_old="Se tens uma versão anterior à 0.5, instala uma última vez com o Downloader. Substitui a "
-                    "antiga e mantém as tuas definições.",
         lim_t="Bom saber antes de começar",
         lim1="O Ralenti não envia notificações: abres a app quando queres ver os resumos do dia.",
         lim2="Alguns canais só permitem os seus vídeos no YouTube. O vídeo abre então na app do YouTube (ou "
@@ -850,7 +838,6 @@ T: dict[str, dict[str, str]] = {
         dk2='Para assistir na TV, escolha antes a sua TV na lista acima.',
         updates='O Ralenti se atualiza pelo próprio app. Quando sai uma versão nova, aparece um botão verde no topo da tela inicial (ou em Configurações → Sobre). O Android pede para confirmar e suas configurações são mantidas. Na primeira vez, é preciso autorizar o Ralenti a instalar apps.',
         updates_t='Atualizações',
-        updates_old='Se você tem uma versão anterior à 0.5, instale uma última vez com o Downloader. Ela substitui a antiga e mantém suas configurações.',
         lim_t='Bom saber antes de começar',
         lim1='O Ralenti não envia notificações: você abre o app quando quiser ver os melhores momentos do dia.',
         lim2='Alguns canais só liberam seus vídeos no YouTube. O vídeo abre então no app do YouTube (ou no SmartTube, se você tiver); a versão web oferece abrir lá.',
@@ -967,8 +954,6 @@ T: dict[str, dict[str, str]] = {
                 " (หรือใน การตั้งค่า → เกี่ยวกับ) Android จะขอให้ยืนยัน และการตั้งค่าของคุณยังอยู่ครบ"
                 " ครั้งแรกต้องอนุญาตให้ Ralenti ติดตั้งแอปก่อน",
         updates_t="การอัปเดต",
-        updates_old="ถ้าคุณใช้เวอร์ชันเก่ากว่า 0.5 ให้ติดตั้งด้วย Downloader อีกครั้งเป็นครั้งสุดท้าย"
-                    " เวอร์ชันใหม่จะแทนที่ของเดิมโดยการตั้งค่ายังอยู่ครบ",
         lim_t="ควรรู้ก่อนเริ่มใช้",
         lim1="Ralenti ไม่ส่งการแจ้งเตือน: เปิดแอปเมื่อคุณอยากดูไฮไลท์ของวันนั้น",
         lim2="บางช่องอนุญาตให้ดูวิดีโอได้เฉพาะบน YouTube วิดีโอนั้นจะเปิดในแอป YouTube (หรือ SmartTube ถ้ามี)"
@@ -1094,8 +1079,6 @@ T: dict[str, dict[str, str]] = {
                 " hình chính (hoặc trong Cài đặt → Giới thiệu). Android yêu cầu bạn xác nhận, và các cài đặt của"
                 " bạn vẫn được giữ. Lần đầu, bạn cần cho phép Ralenti cài ứng dụng.",
         updates_t="Cập nhật",
-        updates_old="Nếu bạn đang dùng bản cũ hơn 0.5, hãy cài bằng Downloader một lần cuối. Bản mới thay bản cũ"
-                    " và giữ nguyên cài đặt của bạn.",
         lim_t="Nên biết trước khi bắt đầu",
         lim1="Ralenti không gửi thông báo: bạn mở ứng dụng khi muốn xem highlights trong ngày.",
         lim2="Một số kênh chỉ cho xem video trên YouTube. Khi đó video mở trong ứng dụng YouTube (hoặc SmartTube"
@@ -1223,8 +1206,6 @@ T: dict[str, dict[str, str]] = {
                 "startscherm een groene knop (of in Instellingen → Over). Android vraagt je te bevestigen, en je "
                 "instellingen blijven. De eerste keer moet je Ralenti toestaan apps te installeren.",
         updates_t="Updates",
-        updates_old="Heb je een versie ouder dan 0.5, installeer dan nog één keer met Downloader. Die vervangt "
-                    "de oude en houdt je instellingen.",
         lim_t="Goed om te weten voor je begint",
         lim1="Ralenti stuurt geen meldingen: je opent hem wanneer je de samenvattingen van de dag wilt zien.",
         lim2="Een paar kanalen staan hun video’s alleen op YouTube toe. De video opent dan in de YouTube-app (of "
@@ -1347,8 +1328,6 @@ T: dict[str, dict[str, str]] = {
                 "(veya Ayarlar → Hakkında’da) yeşil bir düğme belirir. Android onaylamanı ister ve ayarların "
                 "korunur. İlk seferde Ralenti’nin uygulama kurmasına izin vermen gerekir.",
         updates_t="Güncellemeler",
-        updates_old="0.5’ten eski bir sürümün varsa, son bir kez Downloader ile kur. Eskisinin yerine geçer ve "
-                    "ayarlarını korur.",
         lim_t="Başlamadan önce bilmen gerekenler",
         lim1="Ralenti bildirim göndermez: günün özetlerini görmek istediğinde onu açarsın.",
         lim2="Birkaç kanal videolarına yalnızca YouTube’da izin verir. Video o zaman YouTube uygulamasında (ya da "
@@ -1477,8 +1456,6 @@ T: dict[str, dict[str, str]] = {
                 "επιβεβαίωση, και οι ρυθμίσεις σου μένουν. Την πρώτη φορά, πρέπει να επιτρέψεις στο Ralenti να "
                 "εγκαθιστά εφαρμογές.",
         updates_t="Ενημερώσεις",
-        updates_old="Αν έχεις έκδοση παλαιότερη από την 0.5, εγκατάστησε με το Downloader μία τελευταία φορά. "
-                    "Αντικαθιστά την παλιά και κρατά τις ρυθμίσεις σου.",
         lim_t="Καλό να ξέρεις πριν ξεκινήσεις",
         lim1="Το Ralenti δεν στέλνει ειδοποιήσεις: το ανοίγεις όταν θέλεις να δεις τα στιγμιότυπα της ημέρας.",
         lim2="Λίγα κανάλια επιτρέπουν τα βίντεό τους μόνο στο YouTube. Το βίντεο ανοίγει τότε στην εφαρμογή "
@@ -1597,7 +1574,6 @@ T: dict[str, dict[str, str]] = {
                 " (أو في الإعدادات ← حول). يطلب منك Android التأكيد، وتبقى إعداداتك كما هي. في المرة الأولى، عليك"
                 " السماح لـRalenti بتثبيت التطبيقات.",
         updates_t="التحديثات",
-        updates_old="إذا كان لديك إصدار أقدم من 0.5، ثبّت باستخدام Downloader مرة أخيرة. سيحلّ محل القديم ويحتفظ بإعداداتك.",
         lim_t="ما يجب معرفته قبل البدء",
         lim1="لا يرسل Ralenti أي إشعارات: تفتحه عندما تريد مشاهدة ملخصات اليوم.",
         lim2="بعض القنوات لا تسمح بتشغيل فيديوهاتها إلا على YouTube. حينها يفتح الفيديو في تطبيق YouTube (أو "
@@ -1717,8 +1693,6 @@ T: dict[str, dict[str, str]] = {
                 "緑のボタンが表示されます。Androidが確認を求め、設定はそのまま残ります。初回のみ、Ralentiにアプリの"
                 "インストールを許可する必要があります。",
         updates_t="アップデート",
-        updates_old="0.5より古いバージョンをお使いなら、最後に一度だけDownloaderでインストールしてください。"
-                    "古いバージョンを置き換え、設定は残ります。",
         lim_t="始める前に知っておくこと",
         lim1="Ralentiは通知を送りません：その日のハイライトを見たいときに開いてください。",
         lim2="一部のチャンネルは動画をYouTube上でしか再生させません。その場合、動画はYouTubeアプリ（あればSmartTube）で開きます。"
@@ -2124,7 +2098,6 @@ $sitebar
     <div class="panel atv phone">
       <h4>$updates_t</h4>
       <p class="measure">$updates</p>
-      <p class="muted measure">$updates_old</p>
     </div>
   </section>
 
