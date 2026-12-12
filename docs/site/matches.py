@@ -2284,8 +2284,15 @@ def team_image(out: Path, slug: str, name: str, leagues: list[str], n: int) -> t
     small = ImageFont.truetype(str(fonts / "barlow_semibold.ttf"), 36)
     im = Image.new("RGB", (1200, 630), "#0A1610")
     dr = ImageDraw.Draw(im)
-    dr.rectangle((0, 0, 1200, 14), fill="#C6F135")
-    dr.text((80, 70), "RALENTI", font=small, fill="#C6F135")
+    dr.rectangle((0, 0, 1200, 14), fill="#B6F000")
+    # The logo and RALENTI on one baseline (ux/logo): the logo as tall as the capitals, 0.22 × the size between.
+    word = ImageFont.truetype(str(fonts / "big_shoulders_extrabold.ttf"), 50)
+    cap = round(50 * .80)
+    mark = Image.open(Path(__file__).with_name("logo_mark.png"))
+    mark = mark.resize((round(mark.width * cap / mark.height), cap), Image.LANCZOS)
+    base = 70 + cap
+    im.paste(mark, (80, base - cap), mark)
+    dr.text((80 + mark.width + round(.22 * 50), base), "RALENTI", font=word, fill="#FFFFFF", anchor="ls")
     title = name.strip("⁨⁩").upper()
     size = 150
     while dr.textlength(title, font=big) > 1040 and size > 70:
@@ -2303,7 +2310,7 @@ def team_image(out: Path, slug: str, name: str, leagues: list[str], n: int) -> t
             dr.ellipse((x + 23, y + 25, x + 43, y + 45), fill=DOTS.get(lg, "#888"))
         dr.text((x + 54, y + 35), label, font=mid, fill="#DFE7E2", anchor="lm")
         x += w + 92
-    dr.polygon([(80, 520), (80, 556), (110, 538)], fill="#C6F135")  # a play mark, then the games with highlights
+    dr.polygon([(80, 520), (80, 556), (110, 538)], fill="#B6F000")  # a play mark, then the games with highlights
     dr.text((124, 538), str(n), font=small, fill="#FFFFFF", anchor="lm")
     dr.text((124 + dr.textlength(str(n), font=small) + 36, 538), "ralenti.app", font=small, fill="#A7B3AC", anchor="lm")
     f.parent.mkdir(parents=True, exist_ok=True)
