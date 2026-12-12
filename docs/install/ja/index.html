@@ -233,6 +233,9 @@
       transition: opacity .9s cubic-bezier(.16, 1, .3, 1), transform .9s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 90ms); }
     html.mo :is(main > section > *, .cards .card, .pair figure, .phones figure, .sport).in { opacity: 1; transform: none; }
   }
+  /* The logo's signature, drawn by the script under the bar: the ball may rise a little above the logo and the ▶ comes
+     in from above, inside the bar. */
+  .sb-brand .sb-sig { height: calc(var(--wm) * .8); width: calc(var(--wm) * .8 * 69.54 / 62.71); overflow: visible; clip-path: inset(-60% -15% -4% -15%); }
 
   /* Arabic: Noto Kufi Arabic (titles) and Noto Sans Arabic (text), OFL, cut to the Arabic letters, under our families'
      names for those letters only, as in the web app: Latin letters and digits stay ours. */
@@ -259,9 +262,12 @@ html[dir=rtl] ul.plain { padding-left: 0; padding-right: 1.2rem; }
     --panel: #15221B; font-size: clamp(1rem, .94rem + .3vw, 1.125rem); line-height: 1.6; }
   .sb-row { max-width: 74rem; margin: 0 auto; box-sizing: border-box; min-height: 4.2rem; display: flex; align-items: center; gap: .6rem 1.5rem;
     padding: .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-right)) .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-left)); }
-  .sb-brand { display: flex; align-items: center; gap: .7rem; min-height: 2.75rem; color: #fff; text-decoration: none; flex: none; }
-  .sb-brand img { height: clamp(1.8rem, 1.4rem + 1.2vw, 2.4rem); width: auto; }
-  .sb-brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); text-transform: uppercase; line-height: 1; }
+  /* The logo (12 Dec 2026, ux/logo/README.md): its feet on the letters' baseline, as tall as the capitals (0.8 of Big
+     Shoulders' size), 0.22 of the size before the R; left of the word in every language. */
+  .sb-brand { --wm: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); display: flex; align-items: baseline; gap: calc(var(--wm) * .22); min-height: 2.75rem;
+    color: #fff; text-decoration: none; flex: none; }
+  .sb-brand img { height: calc(var(--wm) * .8); width: auto; }
+  .sb-brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: var(--wm); text-transform: uppercase; line-height: 1; }
   .sb-links { display: flex; gap: .2rem; flex: 1; }
   .sb-links a, .sb-panel a { color: #fff; text-decoration: none; font-weight: 500; font-size: 1.05rem; padding: 0 .85rem; min-height: 2.75rem; display: inline-flex; align-items: center; border-radius: 999px; white-space: nowrap; }
   .sb-end { display: flex; align-items: center; gap: .75rem; margin-left: auto; }
@@ -365,7 +371,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
 <body>
 <header class="sb" data-lang="ja">
   <div class="sb-row">
-    <a class="sb-brand" href="../ja/"><img src="../assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <a class="sb-brand" href="../ja/" dir="ltr"><img src="../assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="../ja/match/">さがす</a><a href="../ja/#installer">テレビで使う</a><a href="../ja/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
@@ -433,6 +439,54 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
 })();
 </script>
 
+<script>
+  // The logo's signature (the user, 12 Dec 2026: « oui, confie et publie dès ton bon »; ux/logo/README.md and
+  // reference.html, setT and bandD): on this page, once, the ▶ falls on a football, which sinks till only its arc
+  // shows, then « RALENTI » fades in; the last frame is the logo itself. Nothing moves for those who asked for less.
+  (function () {
+    var a = document.querySelector(".sb-brand"), img = a && a.querySelector("img"), word = a && a.querySelector("span");
+    if (!img || !word || !window.matchMedia || !matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+    var box = document.createElement("span");
+    box.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-35.02 -80.93 69.54 62.71" aria-hidden="true" class="sb-sig" width="70" height="63"><defs><mask id="k38" maskUnits="userSpaceOnUse" x="-999" y="-999" width="2000" height="2000"><rect x="-999" y="-999" width="2000" height="2000" fill="#fff"/><path class="mt" d="M-28.02 -73.93L19.98 -53.93L19.98 -53.93L17.98 -53.09L15.98 -52.26L13.98 -51.43L11.98 -50.59L9.98 -49.76L7.98 -48.93L5.98 -48.09L3.98 -47.26L1.98 -46.43L-0.02 -45.59L-2.02 -44.76L-4.02 -43.93L-6.02 -43.09L-8.02 -42.26L-10.02 -41.43L-12.02 -40.59L-14.02 -39.76L-16.02 -38.93L-18.02 -38.09L-20.02 -37.26L-22.02 -36.43L-24.02 -35.59L-26.02 -34.76L-28.02 -33.93Z" fill="#000" stroke="#000" stroke-width="12" stroke-linejoin="round"/><path d="M-28.79 -35.77L-26.79 -36.61L-24.79 -37.44L-22.79 -38.27L-20.79 -39.11L-18.79 -39.94L-16.79 -40.77L-14.79 -41.61L-12.79 -42.44L-10.79 -43.27L-8.79 -44.11L-6.79 -44.94L-4.79 -45.77L-2.79 -46.61L-0.79 -47.44L1.21 -48.27L3.21 -49.11L5.21 -49.94L7.21 -50.77L9.21 -51.61L11.21 -52.44L13.21 -53.27L15.21 -54.11L17.21 -54.94L19.21 -55.77L23.44 -45.62L21.44 -44.79L19.44 -43.95L17.44 -43.12L15.44 -42.29L13.44 -41.45L11.44 -40.62L9.44 -39.79L7.44 -38.95L5.44 -38.12L3.44 -37.29L1.44 -36.45L-0.56 -35.62L-2.56 -34.79L-4.56 -33.95L-6.56 -33.12L-8.56 -32.29L-10.56 -31.45L-12.56 -30.62L-14.56 -29.79L-16.56 -28.95L-18.56 -28.12L-20.56 -27.29L-22.56 -26.45L-24.56 -25.62Z" fill="#000"/><circle cx="-28.02" cy="-33.93" r="9.00" fill="#000"/><circle cx="19.98" cy="-53.93" r="9.00" fill="#000"/></mask></defs><g class="mv" transform="translate(0 -59.21)"><path class="band" fill="#B6F000" fill-rule="evenodd" data-m="url(#k38)" stroke="#B6F000" stroke-width="4" stroke-linejoin="round" d="M-37.00 0A37 37 0 1 1 37.00 0A37 37 0 1 1 -37.00 0ZM-29.00 0A29 29 0 1 1 29.00 0A29 29 0 1 1 -29.00 0Z"/></g><clipPath id="gc13"><rect x="-500" y="-500" width="1000" height="481.79"/></clipPath><g clip-path="url(#gc13)"><g class="mv" transform="translate(0 -59.21)"><clipPath id="ic14"><circle cx="0" cy="0" r="27.50"/></clipPath><g class="pat" clip-path="url(#ic14)" fill="#B6F000" stroke="#B6F000" stroke-width="2.40" stroke-linecap="round"><path d="M0.00 -10.80L10.27 -3.34L6.35 8.74L-6.35 8.74L-10.27 -3.34Z" stroke-linejoin="round"/><path d="M0.00 -19.98L-9.76 -27.07L-6.03 -38.54L6.03 -38.54L9.76 -27.07Z" stroke-linejoin="round"/><line x1="0.00" y1="-10.80" x2="0.00" y2="-19.98"/><line x1="9.76" y1="-27.07" x2="19.04" y2="-26.21"/><path d="M19.00 -6.17L22.73 -17.65L34.79 -17.65L38.52 -6.17L28.76 0.92Z" stroke-linejoin="round"/><line x1="10.27" y1="-3.34" x2="19.00" y2="-6.17"/><line x1="28.76" y1="0.92" x2="30.81" y2="10.01"/><path d="M11.74 16.16L23.81 16.16L27.53 27.64L17.77 34.72L8.02 27.64Z" stroke-linejoin="round"/><line x1="6.35" y1="8.74" x2="11.74" y2="16.16"/><line x1="8.02" y1="27.64" x2="0.00" y2="32.40"/><path d="M-11.74 16.16L-8.02 27.64L-17.77 34.72L-27.53 27.64L-23.81 16.16Z" stroke-linejoin="round"/><line x1="-6.35" y1="8.74" x2="-11.74" y2="16.16"/><line x1="-23.81" y1="16.16" x2="-30.81" y2="10.01"/><path d="M-19.00 -6.17L-28.76 0.92L-38.52 -6.17L-34.79 -17.65L-22.73 -17.65Z" stroke-linejoin="round"/><line x1="-10.27" y1="-3.34" x2="-19.00" y2="-6.17"/><line x1="-22.73" y1="-17.65" x2="-19.04" y2="-26.21"/></g></g></g><g class="mv" transform="translate(0 -59.21)"><g class="fall" transform="translate(0 -40)"><g class="tri" data-bx="-28.02" data-by="-33.93" transform="translate(-28.02 -33.93) scale(1.000 1.000) translate(28.02 33.93)"><path d="M-28.02 -73.93L19.98 -53.93L19.98 -53.93L17.98 -53.09L15.98 -52.26L13.98 -51.43L11.98 -50.59L9.98 -49.76L7.98 -48.93L5.98 -48.09L3.98 -47.26L1.98 -46.43L-0.02 -45.59L-2.02 -44.76L-4.02 -43.93L-6.02 -43.09L-8.02 -42.26L-10.02 -41.43L-12.02 -40.59L-14.02 -39.76L-16.02 -38.93L-18.02 -38.09L-20.02 -37.26L-22.02 -36.43L-24.02 -35.59L-26.02 -34.76L-28.02 -33.93Z" fill="none" stroke="#B6F000" stroke-width="12" stroke-linejoin="round"/></g></g></g></svg>';
+    var el = box.firstChild, fall = el.querySelector(".fall"), tri = el.querySelector(".tri"), mvs = el.querySelectorAll(".mv"),
+      band = el.querySelector(".band"), pat = el.querySelector(".pat");
+    var R0 = 33, W = 12, RC = 2, YL = -R0 * Math.cos(113 / 2 * Math.PI / 180), DROP = R0 + W / 2 - YL + 2,
+      TF = .85, TS = .22, TK = 1.9, END = TF + TS + TK, f2 = function (n) { return n.toFixed(2); };
+    function circ(q) { return "M" + f2(-q) + " 0A" + q + " " + q + " 0 1 1 " + f2(q) + " 0A" + q + " " + q + " 0 1 1 " + f2(-q) + " 0Z"; }
+    function bandD(yl) {
+      var Ro = R0 + W / 2 - RC, Ri = R0 - W / 2 + RC, y = yl - RC;
+      if (y >= Ro) return circ(Ro) + circ(Ri);
+      var xo = Math.sqrt(Ro * Ro - y * y), lg = y > 0 ? 1 : 0, top = "M" + f2(-xo) + " " + f2(y) + "A" + f2(Ro) + " " + f2(Ro) + " 0 " + lg + " 1 " + f2(xo) + " " + f2(y);
+      if (y >= Ri) return top + "Z" + circ(Ri);
+      var xi = Math.sqrt(Ri * Ri - y * y);
+      return top + "L" + f2(xi) + " " + f2(y) + "A" + f2(Ri) + " " + f2(Ri) + " 0 " + lg + " 0 " + f2(-xi) + " " + f2(y) + "Z";
+    }
+    function setT(T) {
+      var fy = T < TF ? -(1 - Math.pow(T / TF, 3)) * 95 : 0, sq = 1, bx = tri.getAttribute("data-bx"), by = tri.getAttribute("data-by");
+      if (T >= TF && T < TF + TS) sq = 1 - .07 * Math.sin(Math.PI * (T - TF) / TS);
+      fall.setAttribute("transform", "translate(0 " + f2(fy) + ")");
+      tri.setAttribute("transform", "translate(" + bx + " " + by + ") scale(" + (2 - sq).toFixed(3) + " " + sq.toFixed(3) + ") translate(" + -bx + " " + -by + ")");
+      var u = T < TF ? 0 : Math.min(1, (T - TF) / (TS + TK)), y = -DROP * (1 - (T < TF ? 0 : 1 - Math.pow(1 - u, 3)));
+      for (var i = 0; i < mvs.length; i++) mvs[i].setAttribute("transform", "translate(0 " + f2(y) + ")");
+      band.setAttribute("d", bandD(YL - y));
+      var FS = TF + TS + TK * .45;
+      pat.style.opacity = T < FS ? 1 : Math.max(0, 1 - (T - FS) / (END - FS));
+      if (T < TF) mvs[0].removeAttribute("mask"); else mvs[0].setAttribute("mask", band.getAttribute("data-m"));
+      el.style.opacity = Math.min(1, T / .25);
+    }
+    setT(0);
+    img.parentNode.replaceChild(el, img);
+    word.style.opacity = 0;
+    var t0 = performance.now() + 300;
+    function step(t) {
+      var T = Math.max(0, (t - t0) / 1000);
+      setT(Math.min(T, END));
+      if (T >= END - .5 && word.style.opacity === "0") { word.style.transition = "opacity .5s"; word.style.opacity = 1; }
+      if (T < END) requestAnimationFrame(step); else el.parentNode.replaceChild(img, el);
+    }
+    requestAnimationFrame(step);
+  })();
+</script>
 
 <main class="wrap">
   <div class="hero split">

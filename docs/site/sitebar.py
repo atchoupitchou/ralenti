@@ -96,7 +96,7 @@ def site_bar(lang: str, up: str, pages: dict = None, split: bool = False, curren
     hints = {l: T[l][5:7] for l in pages if l != lang}
     html = f"""<header class="sb" data-lang="{lang}">
   <div class="sb-row">
-    <a class="sb-brand" href="{up}{home(lang)}"><img src="{up}assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <a class="sb-brand" href="{up}{home(lang)}" dir="ltr"><img src="{up}assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti">{links}</nav>
     <div class="sb-end">
       <details class="sb-lang">
@@ -191,9 +191,12 @@ CSS = """
     --panel: #15221B; font-size: clamp(1rem, .94rem + .3vw, 1.125rem); line-height: 1.6; }
   .sb-row { max-width: 74rem; margin: 0 auto; box-sizing: border-box; min-height: 4.2rem; display: flex; align-items: center; gap: .6rem 1.5rem;
     padding: .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-right)) .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-left)); }
-  .sb-brand { display: flex; align-items: center; gap: .7rem; min-height: 2.75rem; color: #fff; text-decoration: none; flex: none; }
-  .sb-brand img { height: clamp(1.8rem, 1.4rem + 1.2vw, 2.4rem); width: auto; }
-  .sb-brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); text-transform: uppercase; line-height: 1; }
+  /* The logo (12 Dec 2026, ux/logo/README.md): its feet on the letters' baseline, as tall as the capitals (0.8 of Big
+     Shoulders' size), 0.22 of the size before the R; left of the word in every language. */
+  .sb-brand { --wm: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); display: flex; align-items: baseline; gap: calc(var(--wm) * .22); min-height: 2.75rem;
+    color: #fff; text-decoration: none; flex: none; }
+  .sb-brand img { height: calc(var(--wm) * .8); width: auto; }
+  .sb-brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: var(--wm); text-transform: uppercase; line-height: 1; }
   .sb-links { display: flex; gap: .2rem; flex: 1; }
   .sb-links a, .sb-panel a { color: #fff; text-decoration: none; font-weight: 500; font-size: 1.05rem; padding: 0 .85rem; min-height: 2.75rem; display: inline-flex; align-items: center; border-radius: 999px; white-space: nowrap; }
   .sb-end { display: flex; align-items: center; gap: .75rem; margin-left: auto; }

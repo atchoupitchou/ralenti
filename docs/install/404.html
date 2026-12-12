@@ -60,9 +60,12 @@
     --panel: #15221B; font-size: clamp(1rem, .94rem + .3vw, 1.125rem); line-height: 1.6; }
   .sb-row { max-width: 74rem; margin: 0 auto; box-sizing: border-box; min-height: 4.2rem; display: flex; align-items: center; gap: .6rem 1.5rem;
     padding: .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-right)) .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-left)); }
-  .sb-brand { display: flex; align-items: center; gap: .7rem; min-height: 2.75rem; color: #fff; text-decoration: none; flex: none; }
-  .sb-brand img { height: clamp(1.8rem, 1.4rem + 1.2vw, 2.4rem); width: auto; }
-  .sb-brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); text-transform: uppercase; line-height: 1; }
+  /* The logo (12 Dec 2026, ux/logo/README.md): its feet on the letters' baseline, as tall as the capitals (0.8 of Big
+     Shoulders' size), 0.22 of the size before the R; left of the word in every language. */
+  .sb-brand { --wm: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); display: flex; align-items: baseline; gap: calc(var(--wm) * .22); min-height: 2.75rem;
+    color: #fff; text-decoration: none; flex: none; }
+  .sb-brand img { height: calc(var(--wm) * .8); width: auto; }
+  .sb-brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: var(--wm); text-transform: uppercase; line-height: 1; }
   .sb-links { display: flex; gap: .2rem; flex: 1; }
   .sb-links a, .sb-panel a { color: #fff; text-decoration: none; font-weight: 500; font-size: 1.05rem; padding: 0 .85rem; min-height: 2.75rem; display: inline-flex; align-items: center; border-radius: 999px; white-space: nowrap; }
   .sb-end { display: flex; align-items: center; gap: .75rem; margin-left: auto; }
@@ -135,7 +138,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 <body>
 <template id="sb-fr"><header class="sb" data-lang="fr">
   <div class="sb-row">
-    <a class="sb-brand" href="/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <a class="sb-brand" href="/" dir="ltr"><img src="/assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="/match/">Explorer</a><a href="/#installer">Sur ma télé</a><a href="/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
@@ -205,7 +208,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 </template>
 <template id="sb-en"><header class="sb" data-lang="en">
   <div class="sb-row">
-    <a class="sb-brand" href="/en/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <a class="sb-brand" href="/en/" dir="ltr"><img src="/assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="/en/match/">Explore</a><a href="/en/#installer">On my TV</a><a href="/en/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
@@ -275,7 +278,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 </template>
 <template id="sb-de"><header class="sb" data-lang="de">
   <div class="sb-row">
-    <a class="sb-brand" href="/de/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <a class="sb-brand" href="/de/" dir="ltr"><img src="/assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="/de/match/">Entdecken</a><a href="/de/#installer">Auf meinem TV</a><a href="/de/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
@@ -345,7 +348,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 </template>
 <template id="sb-es"><header class="sb" data-lang="es">
   <div class="sb-row">
-    <a class="sb-brand" href="/es/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <a class="sb-brand" href="/es/" dir="ltr"><img src="/assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="/es/match/">Explorar</a><a href="/es/#installer">En mi tele</a><a href="/es/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
@@ -415,7 +418,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 </template>
 <template id="sb-it"><header class="sb" data-lang="it">
   <div class="sb-row">
-    <a class="sb-brand" href="/it/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <a class="sb-brand" href="/it/" dir="ltr"><img src="/assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="/it/match/">Esplora</a><a href="/it/#installer">Sulla mia TV</a><a href="/it/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
@@ -485,7 +488,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 </template>
 <template id="sb-pt"><header class="sb" data-lang="pt">
   <div class="sb-row">
-    <a class="sb-brand" href="/pt/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <a class="sb-brand" href="/pt/" dir="ltr"><img src="/assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="/pt/match/">Explorar</a><a href="/pt/#installer">Na minha TV</a><a href="/pt/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
@@ -555,7 +558,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 </template>
 <template id="sb-pt-BR"><header class="sb" data-lang="pt-BR">
   <div class="sb-row">
-    <a class="sb-brand" href="/pt-br/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <a class="sb-brand" href="/pt-br/" dir="ltr"><img src="/assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="/pt-br/match/">Explorar</a><a href="/pt-br/#installer">Na minha TV</a><a href="/pt-br/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
@@ -625,7 +628,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 </template>
 <template id="sb-nl"><header class="sb" data-lang="nl">
   <div class="sb-row">
-    <a class="sb-brand" href="/nl/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <a class="sb-brand" href="/nl/" dir="ltr"><img src="/assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="/nl/match/">Ontdekken</a><a href="/nl/#installer">Op mijn tv</a><a href="/nl/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
@@ -695,7 +698,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 </template>
 <template id="sb-tr"><header class="sb" data-lang="tr">
   <div class="sb-row">
-    <a class="sb-brand" href="/tr/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <a class="sb-brand" href="/tr/" dir="ltr"><img src="/assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="/tr/match/">Keşfet</a><a href="/tr/#installer">Televizyonumda</a><a href="/tr/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
@@ -765,7 +768,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 </template>
 <template id="sb-el"><header class="sb" data-lang="el">
   <div class="sb-row">
-    <a class="sb-brand" href="/el/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <a class="sb-brand" href="/el/" dir="ltr"><img src="/assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="/el/match/">Εξερεύνησε</a><a href="/el/#installer">Στην τηλεόραση</a><a href="/el/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
@@ -835,7 +838,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 </template>
 <template id="sb-ja"><header class="sb" data-lang="ja">
   <div class="sb-row">
-    <a class="sb-brand" href="/ja/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <a class="sb-brand" href="/ja/" dir="ltr"><img src="/assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="/ja/match/">さがす</a><a href="/ja/#installer">テレビで使う</a><a href="/ja/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
@@ -905,7 +908,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 </template>
 <template id="sb-th"><header class="sb" data-lang="th">
   <div class="sb-row">
-    <a class="sb-brand" href="/th/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <a class="sb-brand" href="/th/" dir="ltr"><img src="/assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="/th/match/">สำรวจ</a><a href="/th/#installer">บนทีวีของฉัน</a><a href="/th/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
@@ -975,7 +978,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 </template>
 <template id="sb-vi"><header class="sb" data-lang="vi">
   <div class="sb-row">
-    <a class="sb-brand" href="/vi/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <a class="sb-brand" href="/vi/" dir="ltr"><img src="/assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="/vi/match/">Khám phá</a><a href="/vi/#installer">Trên TV của tôi</a><a href="/vi/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
@@ -1045,7 +1048,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 </template>
 <template id="sb-ar"><header class="sb" data-lang="ar">
   <div class="sb-row">
-    <a class="sb-brand" href="/ar/"><img src="/assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <a class="sb-brand" href="/ar/" dir="ltr"><img src="/assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="/ar/match/">استكشف</a><a href="/ar/#installer">على تلفازي</a><a href="/ar/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
       <details class="sb-lang">

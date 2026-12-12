@@ -21,8 +21,9 @@ html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
 body { position: relative; color: #fff; font: 600 26px Barlow, sans-serif;
   background: radial-gradient(900px 600px at 88% 10%, rgba(182,240,0,.16), transparent 60%),
               radial-gradient(700px 500px at 0% 100%, rgba(182,240,0,.07), transparent 60%), #0A1610; }
-.brand { position: absolute; left: 64px; top: 56px; display: flex; align-items: center; gap: 16px; }
-.brand img { height: 44px; }
+/* The logo's feet on the word's baseline, as tall as its capitals, 0.22 of its size before the R (ux/logo/README.md). */
+.brand { position: absolute; left: 64px; top: 56px; display: flex; align-items: baseline; gap: calc(46px * .22); direction: ltr; }
+.brand img { height: calc(46px * .8); }
 .brand span { font: 800 46px/1 "Big Shoulders", sans-serif; text-transform: uppercase; letter-spacing: .01em; }
 h1 { position: absolute; left: 64px; top: 150px; width: 520px; margin: 0; font: 800 76px/.98 "Big Shoulders", sans-serif;
   text-transform: uppercase; letter-spacing: .01em; text-wrap: balance; }
