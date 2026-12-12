@@ -194,7 +194,10 @@ l'utilisateur.
      les nouvelles vidéos).
      **Réponse d'android (12 décembre) :** réaliste, une heure de travail. N'appeler l'API de
      listage que si les 15 vidéos du RSS sont toutes nouvelles (il a pu en manquer), plus un
-     listage de filet par heure : de ~8 600 à quelques centaines d'unités par jour. Prix : une
+     listage de filet par heure : de ~8 600 à **~2 200 unités par jour** pour le listage (chiffre
+     corrigé par android ; ~700 avec un filet toutes les 3 heures). Oui de l'utilisateur le
+     12 décembre (« oui, fais la correction du quota »), branche `quota`, en attente de sa
+     confirmation directe à android ou à t1z. Prix : une
      vidéo peut arriver 15 à 30 min plus tard (retard du RSS). Proposé à l'utilisateur via t1z ; la
      hausse de quota reste en réserve.
 
