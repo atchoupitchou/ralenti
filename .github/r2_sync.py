@@ -8,8 +8,8 @@ Run by the feed workflow once the site is written (after indexnow.py, which read
   the bucket holds is listed in its own _manifest.json (key -> sha256), read at the start, written at the end.
 - Then purges those addresses from Cloudflare's cache (the Worker cloudflare/pages serves them from there first).
 - --strip takes the files out of site/, so that GitHub Pages no longer carries them (its limit is 1 GB).
-- Credentials: R2_PAGES_TOKEN, a Cloudflare API token with R2 Storage: Edit on the bucket; its S3 keys are its id
-  and the SHA-256 of its value (Cloudflare's rule). CF_PURGE_TOKEN for the purge, as in the workflow.
+- Credentials: R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY, an R2 API token's keys (Object Read & Write on the bucket);
+  CF_PURGE_TOKEN for the purge, as in the workflow.
 
 What goes: match/ and equipe/, and in every other language <lang>/match/ and <lang>/<its team folder>/.
 """
@@ -60,15 +60,20 @@ def files(site: Path) -> dict[str, Path]:
 
 
 def s3():
+    """R2's S3 API, with the keys of an R2 API token (R2 › Manage API tokens: Access Key ID, Secret Access Key)."""
     import boto3
     from botocore.config import Config
-    token = os.environ["R2_PAGES_TOKEN"].strip()
-    req = urllib.request.Request("https://api.cloudflare.com/client/v4/user/tokens/verify",
-                                 headers={"Authorization": f"Bearer {token}", "User-Agent": "ralenti-site"})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        key_id = json.load(r)["result"]["id"]
+    key_id, secret = os.environ.get("R2_ACCESS_KEY_ID", "").strip(), os.environ.get("R2_SECRET_ACCESS_KEY", "").strip()
+    if not key_id and os.environ.get("R2_PAGES_TOKEN"):
+        # A Cloudflare user API token with R2 rights also works: its id, and the SHA-256 of its value.
+        token = os.environ["R2_PAGES_TOKEN"].strip()
+        req = urllib.request.Request("https://api.cloudflare.com/client/v4/user/tokens/verify",
+                                     headers={"Authorization": f"Bearer {token}", "User-Agent": "ralenti-site"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            key_id = json.load(r)["result"]["id"]
+        secret = hashlib.sha256(token.encode()).hexdigest()
     return boto3.client("s3", endpoint_url=f"https://{ACCOUNT}.r2.cloudflarestorage.com", region_name="auto",
-                        aws_access_key_id=key_id, aws_secret_access_key=hashlib.sha256(token.encode()).hexdigest(),
+                        aws_access_key_id=key_id, aws_secret_access_key=secret,
                         config=Config(max_pool_connections=32, retries={"max_attempts": 5, "mode": "standard"}))
 
 

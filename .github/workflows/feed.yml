@@ -92,7 +92,7 @@ jobs:
           fi
           # The match and team pages on Cloudflare R2 as well (.github/r2_sync.py, only what changed), served by the
           # Worker cloudflare/pages on their addresses. GitHub Pages keeps them too until the switch is sure.
-          if [ -n "$R2_PAGES_TOKEN" ]; then
+          if [ -n "$R2_ACCESS_KEY_ID" ]; then
             python3 .github/r2_sync.py --site site || echo "r2: failed"
           fi
           # The latest released APK, kept next to the install guide as a fallback: once Cloudflare
@@ -105,7 +105,8 @@ jobs:
           fi
         env:
           GH_TOKEN: ${{ github.token }}
-          R2_PAGES_TOKEN: ${{ secrets.R2_PAGES_TOKEN }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           CF_PURGE_TOKEN: ${{ secrets.CF_PURGE_TOKEN }}
 
       - uses: actions/configure-pages@v5
