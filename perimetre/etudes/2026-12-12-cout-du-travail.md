@@ -150,3 +150,28 @@ Sources : [Second Talent, Ukraine](https://www.secondtalent.com/cost-to-hire/ukr
 [Lemon.io, Brésil](https://lemon.io/rate-calculator/brazil/),
 [Second Talent, Brésil](https://www.secondtalent.com/cost-to-hire/brazil/),
 [DesignRush, agences au Brésil](https://www.designrush.com/agency/software-development/outsourcing/br).
+
+## Pologne et Maroc (ajoutés le 12 décembre)
+
+| | Indépendant en direct | Agence | Surcoût de coordination |
+|---|---|---|---|
+| Pologne | 40 à 60 $/h (senior, contrat B2B) | 50 à 80 $/h (médiane GoodFirms : 75) | +10 à 20 % en direct, +5 à 10 % en agence : même fuseau, même droit européen |
+| Maroc | 250 à 450 €/jour (confirmé à senior, client français) | 300 à 550 €/jour (équipes nearshore) | +10 à 20 % en direct, +10 % en agence : même fuseau, en français |
+
+| | En direct | Par une plateforme (+5 à 10 %) | Par une agence | Milieu de fourchette |
+|---|---|---|---|---|
+| **Pologne** | 53 000 à 135 000 $ | 55 000 à 150 000 $ | 63 000 à 165 000 $ | ~90 000 $ en direct, ~110 000 $ en agence |
+| **Maroc** | 41 000 à 127 000 € | 43 000 à 140 000 € | 50 000 à 142 000 € | ~77 000 € en direct, ~90 000 € en agence |
+
+- **Pologne** : la qualité et la friction la plus faible hors de France, mais le prix s'en
+  approche : environ 15 % de moins en direct, presque autant en agence.
+- **Maroc** : ~25 % de moins que la France, avec le moins de coordination de tous les pays
+  étudiés (français, même fuseau, habitude des clients français). Atout propre à Ralenti : une
+  relecture native de l'arabe. Les seniors qui travaillent pour l'international facturent déjà
+  500 à 800 € par jour : l'écart se resserre en haut de gamme.
+
+Sources : [Lemon.io, Pologne](https://lemon.io/rate-calculator/poland/),
+[Second Talent, Pologne](https://www.secondtalent.com/cost-to-hire/poland/),
+[Hauer Power, Pologne](https://www.hauerpower.com/en/insights-posts/cost-of-hiring-polish-developers),
+[Jobsquare, freelance au Maroc en 2026](https://www.jobsquare.ma/blog/119/freelance-au-maroc-en-2026-guide-complet-statut-tjm-plateformes-clients/),
+[Kolonell, TJM nearshore à Rabat](https://kolonell.com/fr/blog/tjm-equipe-nearshore-developpement-saas-rabat-mad-2026).
