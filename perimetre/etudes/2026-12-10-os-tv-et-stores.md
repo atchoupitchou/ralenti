@@ -192,6 +192,11 @@ l'utilisateur.
      migration, demander une hausse de quota (formulaire d'audit de l'API YouTube, gratuit, quelques
      semaines), ou demander à android de réduire la consommation (RSS d'abord, API seulement pour
      les nouvelles vidéos).
+     **Réponse d'android (12 décembre) :** réaliste, une heure de travail. N'appeler l'API de
+     listage que si les 15 vidéos du RSS sont toutes nouvelles (il a pu en manquer), plus un
+     listage de filet par heure : de ~8 600 à quelques centaines d'unités par jour. Prix : une
+     vidéo peut arriver 15 à 30 min plus tard (retard du RSS). Proposé à l'utilisateur via t1z ; la
+     hausse de quota reste en réserve.
 
 **Google Play, précision de l'utilisateur (10 décembre 2026, relayée par t1z) :** « je réfléchis à
 forker une entité commerciale séparée, afin de pouvoir proposer une appli sans mention de vpn et
