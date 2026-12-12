@@ -73,3 +73,37 @@ de jours gardés pour les ligues très chargées, ou un flux par sport (changeme
 | Source de calendrier et de scores | limites, clé, conditions |
 | Interface | avis d'ux |
 | Marge restante | quota, durée, flux |
+
+## Les mesures d'android (12 décembre) : elles remplacent mes estimations
+
+**Quota.** ~25 à 35 unités par jour et par chaîne : 24 de liste horaire, plus ~1,4 par vidéo
+publiée chaque jour (les vues des vidéos de moins de 72 h sont redemandées toutes les heures ; une
+chaîne à 5 vidéos par jour ≈ 7). Historique, une fois : ~20 à 40 unités. **Aujourd'hui ~3 000 par
+jour, pas 2 200.** Marge jusqu'au seuil de 6 000 : ~3 000, soit **~85 à 120 chaînes**.
+
+**Durée de passage** (médiane de 12 passages, ~2 min 40 s) :
+
+| Étape | Passage ordinaire | Passage horaire |
+|---|---|---|
+| RSS des 90 chaînes et enrichissement | 12 s | 28 s |
+| Calendriers, scores, flux | 10 à 15 s | 50 s |
+| Pages (15 582, 14 langues) | 72 à 104 s (5 à 7 ms par page) | idem |
+| Pages VPN, IndexNow | 4 s | 4 s |
+| Envoi et publication | 12 s | 12 s |
+
+Une ligue de 300 matchs par saison (~4 200 pages) : **+20 à 30 s**. Une chaîne : ~1 s de RSS
+(8 en parallèle). Les pages sont le poste qui grossit : la marge jusqu'à 7 min tient ~8 à 12
+ligues de cette taille.
+
+**Flux, sur la Fire TV Stick 4K** (l'appareil le plus lent mesuré ; la Philips ne l'est pas) :
+téléchargement 150 à 900 ms en Wi-Fi, d'habitude une réponse 304 sans corps ; lecture ~0,29 s par
+Mo (1,2 Mo : 0,34 s, 0,72 s appli froide ; 2 Mo : 0,58 s ; 3 Mo : 0,87 s). L'appli affiche d'abord
+le flux gardé, puis vérifie. **Seuil de 2 Mo confirmé** (une demi-seconde de plus, invisible
+derrière l'écran de chargement) ; 3 Mo devient sensible à froid (~1,3 s). Au-delà : moins de
+journées par ligue, champs plus courts.
+
+| | Aujourd'hui | Seuil validé | Marge |
+|---|---|---|---|
+| Quota | ~3 000 / jour | 6 000 | ~3 000 (~85 à 120 chaînes) |
+| Passage | ~2 min 40 s (< 4 min au pire) | 7 min | ~8 à 12 ligues de 300 matchs |
+| Flux | 1,3 Mo | 2 Mo | ~0,7 Mo (~5 à 10 ligues) |
