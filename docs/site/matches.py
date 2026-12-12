@@ -1933,11 +1933,14 @@ def index_page(leagues: list[dict]) -> str:
                     if cid and cid in CLUB_SLUG:
                         c = by_club.setdefault(cid, {"names": {}, "leagues": set()})
                         c["names"].setdefault(x["league"], t["name"]); c["leagues"].add(x["league"])
-    # With its other names (the user via UX): initials, nicknames, the name in this page's language.
+    # With its other names (the user via UX): initials, nicknames, the name in this page's language. The most
+    # watched first, like the clubs' row: the finder keeps this order between clubs found the same way (the user
+    # via UX: « garde Madrid en premier, puis par vues »).
+    views = {team_url(slug): n for xs in TEAM_RANK.values() for n, _, slug in xs}
     clubs = sorted(((c["names"].get(cid.split(":")[0]) or next(iter(c["names"].values())), "", team_url(CLUB_SLUG[cid]),
                      " · ".join(league_names(lg)[0] for lg in sorted(c["leagues"], key=lambda lg: ORDER.index(lg) if lg in ORDER else 99)),
                      [[n, k[0]] for n, k in names_for(cid, {"pt-br": "pt-BR"}.get(L, L))])
-                    for cid, c in by_club.items()), key=lambda c: norm_name(c[0]))
+                    for cid, c in by_club.items()), key=lambda c: (-views.get(c[2], 0), norm_name(c[0])))
     # The competitions too, first (option B): no club key, the link opens the league.
     comps = [(league_names(x["league"])[0], "", x["league"],
               BADGES.get(x["league"], ("", "", ""))[2] if fr else TEXTS[L]["countries"].get(x["league"], ""))
