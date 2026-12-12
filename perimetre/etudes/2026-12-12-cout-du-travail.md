@@ -124,3 +124,29 @@ Sources : [Arc, tarifs des indépendants 2026](https://arc.dev/employer-blog/fre
 [Second Talent, Android au Viêt Nam](https://www.secondtalent.com/developer-rate-card/android-developer-vietnam/),
 [GoodFirms, agences Android au Viêt Nam](https://www.goodfirms.co/directory/country/app-development/android/vietnam),
 [Upwork, tarifs](https://www.upwork.com/pricing).
+
+## Ukraine et Brésil (ajoutés le 12 décembre)
+
+| | Indépendant en direct ($/h) | Agence ($/h) | Surcoût de coordination |
+|---|---|---|---|
+| Ukraine | 31 à 50 (senior) | 37 à 55 (médiane GoodFirms Android : 37) | +15 à 25 % en direct, +10 % en agence : 1 h d'avance sur Paris, droit européen proche |
+| Brésil | 21 à 45 (senior) | 40 à 70 | +25 à 35 % en direct, +15 % en agence : 4 h de retard |
+
+| | En direct | Par une plateforme (+5 %) | Par une agence | Milieu de fourchette |
+|---|---|---|---|---|
+| **Ukraine** | 43 000 à 118 000 $ | 45 000 à 124 000 $ | 49 000 à 114 000 $ | ~75 000 $ |
+| **Brésil** | 32 000 à 114 000 $ | 33 000 à 120 000 $ | 55 000 à 151 000 $ | ~65 000 $ en direct, ~95 000 $ en agence |
+
+- **Ukraine** : même coût que l'Inde ou le Viêt Nam au total, avec le moins de friction (fuseau,
+  culture de travail européenne, habitude des clients de l'UE). Risque de continuité : coupures
+  de courant, mobilisation ; les agences ont en général des équipes de secours hors du pays.
+- **Brésil** : l'indépendant en direct est le moins cher des cinq pays ; les agences sont chères.
+  Atout propre à Ralenti : le Brésil est un marché du football, et un Brésilien relirait le
+  portugais du Brésil. Les horaires en commun se limitent à l'après-midi français.
+
+Sources : [Second Talent, Ukraine](https://www.secondtalent.com/cost-to-hire/ukraine/),
+[Lemon.io, Ukraine](https://lemon.io/rate-calculator/ukraine/),
+[GoodFirms, agences Android en Ukraine](https://www.goodfirms.co/directory/country/app-development/android/ukraine),
+[Lemon.io, Brésil](https://lemon.io/rate-calculator/brazil/),
+[Second Talent, Brésil](https://www.secondtalent.com/cost-to-hire/brazil/),
+[DesignRush, agences au Brésil](https://www.designrush.com/agency/software-development/outsourcing/br).
