@@ -63,3 +63,66 @@ Ralenti n'est plus ce qu'il fait mais combien de gens le trouvent.
   probabilité des 10 000.
 - **Une relecture native** des langues des plus gros marchés (espagnol, portugais du Brésil,
   turc, arabe).
+
+# Croisement avec les risques du store (12 décembre 2026)
+
+Demandé par l'utilisateur : « croise les risques du play store et nos probabilités de réussite ».
+Sources des risques : `2026-12-12-play-store-risque.md`. Ce sont toujours des hypothèses éclairées.
+
+## L'idée principale : le risque grandit avec le succès
+
+Les trois risques (refus à la revue, plainte d'un ayant droit, règles de l'API YouTube) ne
+touchent presque pas les petits paliers et dominent les grands :
+- **100 et 1 000 par jour** passent par les pages de match et le lecteur web, **sans store**. Le
+  refus à la revue ne joue pas. Une plainte ou un contrôle de YouTube reste peu probable à cette
+  taille.
+- **10 000 et plus** demandent un store (estimation du 11 décembre). Le store ajoute la revue,
+  donne une cible aux plaintes (on retire une appli d'un store en une heure, on ne retire pas un
+  site aussi facilement), et la visibilité attire les contrôles.
+
+## Les hypothèses
+
+| | Valeur | D'où elle vient |
+|---|---|---|
+| Acceptation à la revue, variante `store` propre (ni SmartTube, ni VPN, ni script du lecteur) | ~75 % | l'avis de Gemini (2,5 sur 10 de risque), relu |
+| Acceptation de l'appli actuelle telle quelle | ~35 % | 6 à 7 sur 10 de risque |
+| Rester dans le store deux ans à 10 000 par jour, même nom, site qui parle du VPN | ~70 % | Downloader, Kodi : une plainte suffit, appels rejetés |
+| La même chose avec une entité séparée (autre nom, compte, projet d'API) | ~90 % | le lien n'est plus évident |
+| Une action de YouTube d'ici 2028 contre le développeur, site VPN gardé | ~3 % à 1 000 par jour, ~10 à 15 % à 10 000, ~40 % à 100 000 | aucun précédent trouvé ; le texte vise « you » ; la visibilité fait le contrôle |
+| Utilisateurs perdus si le site retire le VPN | ~15 à 25 % | ceux pour qui les vidéos officielles sont bloquées dans leur pays |
+
+Une action de YouTube ne tue pas forcément tout : le lecteur intégré ne demande pas de clé, et le
+robot sait lire les flux RSS des chaînes. Une mise en demeure du type Vanced, elle, arrêterait le
+projet. **Une entité séparée ne protège vraiment que si elle a son propre robot et son propre
+flux** : une appli qui lit le `feed.json` de Ralenti tombe avec lui.
+
+## Les probabilités croisées (d'ici décembre 2028)
+
+| Par jour | 11 déc. | A. Pas de store | B. Store, même nom, site VPN gardé | C. Store par une entité séparée | D. Store, VPN retiré du site |
+|---|---|---|---|---|---|
+| **100** | ~72 % | ~71 % | ~71 % | ~70 % | ~68 % |
+| **1 000** | ~30 % | ~27 % | ~29 % | ~28 % | ~27 % |
+| **10 000** | ~8 % | ~2 % | ~5,5 % | ~7 % | ~7 % |
+| **100 000** | ~1,5 % | ~0,2 % | ~0,7 % | ~1,2 % | ~1,2 % |
+| **1 000 000** | ~0,2 % | ~0 % | ~0,1 % | ~0,15 % | ~0,15 % |
+
+- **A** perd peu en bas (le store n'était pas nécessaire) et presque tout en haut.
+- **B** est le chemin naturel, mais le site VPN coûte environ un tiers des chances de 10 000 et la
+  moitié de celles de 100 000.
+- **C** garde l'essentiel, au prix d'un second produit à tenir (nom, compte, D-U-N-S jusqu'à
+  28 jours, son propre robot) pour un seul mainteneur.
+- **D** est le plus simple et le plus sûr en haut, mais perd en bas les utilisateurs venus pour
+  débloquer, qui sont ceux du lancement.
+- Les chiffres du 11 décembre comptaient déjà un risque juridique vague ; ce croisement le
+  précise. Ils supposaient en fait un chemin entre B et C.
+
+## Ce que j'en conclus
+
+- **Rien ne presse : garder le site VPN tant qu'il n'y a pas de store.** Jusqu'à 1 000 par jour il
+  apporte plus qu'il ne coûte.
+- **Le choix entre B, C et D se fait avant d'ouvrir un store,** pas après une plainte. Signal
+  pour le reprendre : une ouverture de store décidée, ou 1 000 visites par jour.
+- **Si C est probable, lancer tôt ce qui est lent :** la société et son D-U-N-S, son projet
+  d'API.
+- **Dans tous les cas :** enregistrer `app.ralenti.tv` avant la généralisation de 2027, sauvegarder
+  la clé de signature, ne pas demander de hausse de quota (audit) tant que le site parle du VPN.
