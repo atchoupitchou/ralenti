@@ -1879,7 +1879,8 @@ FIND_JS = """(function () {
     });
     if ((" " + name).indexOf(" " + q) > 0) see(3, name, null);
     else if (!short && name.indexOf(q) > 0) see(4, name, null);
-    return [best, exact ? 0 : 1, via && norm(via) !== name ? via : null];
+    // No other name beside one the shown name already holds as a word (« Paris FC », not « Paris FC · Paris »).
+    return [best, exact ? 0 : 1, via && (" " + name + " ").indexOf(" " + norm(via) + " ") < 0 ? via : null];
   }
   box.hidden = false;
   input.addEventListener("input", function () {
