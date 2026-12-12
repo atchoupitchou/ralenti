@@ -181,6 +181,17 @@ l'utilisateur.
 2. L'utilisateur met la clé lui-même dans le secret GitHub `YT_API_KEY` et dans `backend/.env`.
 3. Périmètre teste la clé et surveille le passage suivant du flux.
 4. Ensuite seulement, supprimer l'ancienne clé dans l'autre projet.
+5. **Ajouts du 12 décembre :**
+   - **une deuxième clé, « études »,** dans le même projet ou un projet à part, rangée dans
+     `~/.config/ralenti/youtube-etudes.key`, pour périmètre (et ux) : la clé du robot n'est plus
+     utilisée pour les études, après l'épuisement du quota la nuit du 11 au 12 décembre (android :
+     « demande une clé à part à l'utilisateur »). Attention : deux clés du même projet partagent
+     le même quota ; pour un quota séparé, un projet séparé ;
+   - **la marge du robot est presque nulle :** environ 8 600 unités par jour sur 10 000, rien que
+     pour lister ses 90 chaînes (android, 12 décembre). Chaque chaîne ajoutée la réduit. À la
+     migration, demander une hausse de quota (formulaire d'audit de l'API YouTube, gratuit, quelques
+     semaines), ou demander à android de réduire la consommation (RSS d'abord, API seulement pour
+     les nouvelles vidéos).
 
 **Google Play, précision de l'utilisateur (10 décembre 2026, relayée par t1z) :** « je réfléchis à
 forker une entité commerciale séparée, afin de pouvoir proposer une appli sans mention de vpn et
