@@ -1866,8 +1866,13 @@ FIND_JS = """(function () {
   // another name; a query of four letters or less looks no further than the start of a word, never in the middle
   // (« OM » is Marseille, not Como nor Roma); longer, anywhere. With the other name that found it, if any.
   function rank(t, q) {
-    var flat = q.replace(/ /g, ""), short = flat.length <= 4, name = norm(t[0]), best = 9, via = null, exact = false;
-    function see(r, s, a) { if (r < best || (r === best && s === q && !exact)) { best = r; via = a; exact = s === q; } }
+    // Between equals, the shown name exactly, then another name exactly (« Milan » is the AC Milan before the
+    // Inter · Milan), then the rest.
+    var flat = q.replace(/ /g, ""), short = flat.length <= 4, name = norm(t[0]), best = 9, via = null, ex = 2;
+    function see(r, s, a) {
+      var e = s === q ? (a ? 1 : 0) : 2;
+      if (r < best || (r === best && e < ex)) { best = r; via = a; ex = e; }
+    }
     if (name.indexOf(q) === 0) see(1, name, null);
     (t[4] || []).forEach(function (x) {
       var s = norm(x[0]);
@@ -1879,7 +1884,8 @@ FIND_JS = """(function () {
     });
     if ((" " + name).indexOf(" " + q) > 0) see(3, name, null);
     else if (!short && name.indexOf(q) > 0) see(4, name, null);
-    return [best, exact ? 0 : 1, via && norm(via) !== name ? via : null];
+    // No other name beside one the shown name already holds as a word (« Paris FC », not « Paris FC · Paris »).
+    return [best, ex, via && (" " + name + " ").indexOf(" " + norm(via) + " ") < 0 ? via : null];
   }
   box.hidden = false;
   input.addEventListener("input", function () {
@@ -1933,11 +1939,14 @@ def index_page(leagues: list[dict]) -> str:
                     if cid and cid in CLUB_SLUG:
                         c = by_club.setdefault(cid, {"names": {}, "leagues": set()})
                         c["names"].setdefault(x["league"], t["name"]); c["leagues"].add(x["league"])
-    # With its other names (the user via UX): initials, nicknames, the name in this page's language.
+    # With its other names (the user via UX): initials, nicknames, the name in this page's language. The most
+    # watched first, like the clubs' row: the finder keeps this order between clubs found the same way (the user
+    # via UX: « garde Madrid en premier, puis par vues »).
+    views = {team_url(slug): n for xs in TEAM_RANK.values() for n, _, slug in xs}
     clubs = sorted(((c["names"].get(cid.split(":")[0]) or next(iter(c["names"].values())), "", team_url(CLUB_SLUG[cid]),
                      " · ".join(league_names(lg)[0] for lg in sorted(c["leagues"], key=lambda lg: ORDER.index(lg) if lg in ORDER else 99)),
                      [[n, k[0]] for n, k in names_for(cid, {"pt-br": "pt-BR"}.get(L, L))])
-                    for cid, c in by_club.items()), key=lambda c: norm_name(c[0]))
+                    for cid, c in by_club.items()), key=lambda c: (-views.get(c[2], 0), norm_name(c[0])))
     # The competitions too, first (option B): no club key, the link opens the league.
     comps = [(league_names(x["league"])[0], "", x["league"],
               BADGES.get(x["league"], ("", "", ""))[2] if fr else TEXTS[L]["countries"].get(x["league"], ""))
