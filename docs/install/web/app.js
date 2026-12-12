@@ -2862,7 +2862,7 @@
       el("div", { class: "sb-panel" }, links(), watch("sb-open-m")));
     var bar = el("header", { class: "sb", "data-lang": lang },
       el("div", { class: "sb-row" },
-        el("a", { class: "sb-brand", href: up }, el("img", { src: "../assets/logo.svg", alt: "", width: "96", height: "32" }),
+        el("a", { class: "sb-brand", href: up, dir: "ltr" }, el("img", { src: "../assets/logo.svg", alt: "", width: "70", height: "63" }),
           el("span", { lang: "en", translate: "no" }, "Ralenti")),
         el("nav", { class: "sb-links", "aria-label": "Ralenti" }, links()),
         el("div", { class: "sb-end" }, langMenu, watch("sb-open"), more)));
