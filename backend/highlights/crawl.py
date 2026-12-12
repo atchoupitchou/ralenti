@@ -237,13 +237,27 @@ def enrich(db: sqlite3.Connection, api_key: str, max_age_days: int = 21) -> int:
     return done
 
 
+API_NET_S = 3600  # every channel's list through the API once an hour, in case its RSS lags
+
+
 def crawl(db: sqlite3.Connection, api_key: str | None = None, sources=SOURCES, pages: int = 1) -> dict:
     done = {r[0] for r in db.execute("SELECT source FROM backfilled")}
-    until = int(time.time()) - BACKFILL_DAYS * 86400
+    now = int(time.time())
+    until = now - BACKFILL_DAYS * 86400
+    # The API listing costs a unit a channel: 90 channels every 15 min took ~8,600 of the 10,000 a day (Dec 2026).
+    # It is asked only when the RSS may have missed videos (its 15 all new, or no answer), for a channel not
+    # backfilled yet, and for all once an hour.
+    db.execute("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)")
+    last = db.execute("SELECT v FROM meta WHERE k='api_listed'").fetchone()
+    net = last is None or now - int(last[0]) >= API_NET_S
+    known = {r[0] for r in db.execute("SELECT id FROM videos WHERE published>=?", (now - 60 * 86400,))}
+    asked = []
 
     def fetch(src):
         entries = fetch_source(src)
-        if api_key:  # RSS first: it carries the view counts the API listing lacks
+        gap = not entries or not any(e["id"] in known for e in entries)
+        if api_key and (net or gap or src.key not in done):  # RSS first: it carries the view counts the API listing lacks
+            asked.append(src.key)
             seen = {e["id"] for e in entries}
             more = (fetch_source_api(src, api_key, pages) if src.key in done
                     else fetch_source_api(src, api_key, BACKFILL_PAGES, until))
@@ -257,8 +271,12 @@ def crawl(db: sqlite3.Connection, api_key: str | None = None, sources=SOURCES, p
             if src.key not in done and entries:  # an empty answer (API down) tries again next run
                 db.execute("INSERT OR REPLACE INTO backfilled VALUES (?, ?)", (src.key, int(time.time())))
         db.commit()
+    if api_key and net:
+        db.execute("INSERT OR REPLACE INTO meta VALUES ('api_listed', ?)", (str(now),))
+        db.commit()
     enriched = enrich(db, api_key) if api_key else 0
-    log.info("crawl: %d new videos, %d enriched", sum(new.values()), enriched)
+    log.info("crawl: %d new videos, %d enriched, %d channels listed through the API%s",
+             sum(new.values()), enriched, len(asked), " (hourly)" if net else "")
     return {"new": new, "enriched": enriched}
 
 
