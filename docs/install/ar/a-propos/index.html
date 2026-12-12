@@ -182,6 +182,24 @@
   .ask b { color: #fff; display: block; font-size: 1.1rem; margin-bottom: .2rem; }
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+  /* Motion (the user, 12 Dec 2026: « oui, confie A, B »), only for those who did not ask for less, and only upright,
+     so Arabic moves the same. A: once, at opening, the title, its line and the buttons rise 22 px one after the
+     other, and the TV picture settles from 104.5 %. B: the sections' blocks and cards rise 26 px as they come on
+     screen (the script at the bottom adds .in). Both wait for html.mo, which the script in <head> sets. */
+  @media (prefers-reduced-motion: no-preference) {
+    html.mo .hero h1, html.mo .hero .lead, html.mo .hero .get { animation: rise 1.1s cubic-bezier(.16, 1, .3, 1) backwards; }
+    html.mo .hero .lead { animation-delay: .15s; }
+    html.mo .hero .get { animation-delay: .3s; }
+    html.mo .hero > .shot { animation: settle 1.6s cubic-bezier(.16, 1, .3, 1) .2s backwards; }
+    @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+    @keyframes settle { from { opacity: 0; transform: scale(1.045); } to { opacity: 1; transform: none; } }
+    html.mo :is(main > section > *, .cards .card, .pair figure, .phones figure, .sport) { opacity: 0; transform: translateY(26px);
+      transition: opacity .9s cubic-bezier(.16, 1, .3, 1), transform .9s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 90ms); }
+    html.mo :is(main > section > *, .cards .card, .pair figure, .phones figure, .sport).in { opacity: 1; transform: none; }
+  }
+  /* The logo's signature, drawn by the script under the bar: the ball may rise a little above the logo and the ▶ comes
+     in from above, inside the bar. */
+  .sb-brand .sb-sig { height: calc(var(--wm) * .8); width: calc(var(--wm) * .8 * 69.54 / 62.71); overflow: visible; clip-path: inset(-60% -15% -4% -15%); }
 
   /* Arabic: Noto Kufi Arabic (titles) and Noto Sans Arabic (text), OFL, cut to the Arabic letters, under our families'
      names for those letters only, as in the web app: Latin letters and digits stay ours. */
@@ -292,9 +310,12 @@ html[dir=rtl] .doc .chips { padding-left: 0; padding-right: 0; }
     --panel: #15221B; font-size: clamp(1rem, .94rem + .3vw, 1.125rem); line-height: 1.6; }
   .sb-row { max-width: 74rem; margin: 0 auto; box-sizing: border-box; min-height: 4.2rem; display: flex; align-items: center; gap: .6rem 1.5rem;
     padding: .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-right)) .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-left)); }
-  .sb-brand { display: flex; align-items: center; gap: .7rem; min-height: 2.75rem; color: #fff; text-decoration: none; flex: none; }
-  .sb-brand img { height: clamp(1.8rem, 1.4rem + 1.2vw, 2.4rem); width: auto; }
-  .sb-brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); text-transform: uppercase; line-height: 1; }
+  /* The logo (12 Dec 2026, ux/logo/README.md): its feet on the letters' baseline, as tall as the capitals (0.8 of Big
+     Shoulders' size), 0.22 of the size before the R; left of the word in every language. */
+  .sb-brand { --wm: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); display: flex; align-items: baseline; gap: calc(var(--wm) * .22); min-height: 2.75rem;
+    color: #fff; text-decoration: none; flex: none; }
+  .sb-brand img { height: calc(var(--wm) * .8); width: auto; }
+  .sb-brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: var(--wm); text-transform: uppercase; line-height: 1; }
   .sb-links { display: flex; gap: .2rem; flex: 1; }
   .sb-links a, .sb-panel a { color: #fff; text-decoration: none; font-weight: 500; font-size: 1.05rem; padding: 0 .85rem; min-height: 2.75rem; display: inline-flex; align-items: center; border-radius: 999px; white-space: nowrap; }
   .sb-end { display: flex; align-items: center; gap: .75rem; margin-left: auto; }
@@ -367,7 +388,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 <body>
 <header class="sb" data-lang="ar">
   <div class="sb-row">
-    <a class="sb-brand" href="../../ar/"><img src="../../assets/logo.svg" alt="" width="96" height="32"><span lang="en" translate="no">Ralenti</span></a>
+    <a class="sb-brand" href="../../ar/" dir="ltr"><img src="../../assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="../../ar/match/">استكشف</a><a href="../../ar/#installer">على تلفازي</a><a href="../../ar/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
       <details class="sb-lang">
