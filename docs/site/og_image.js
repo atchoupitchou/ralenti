@@ -1,5 +1,5 @@
 // Share pictures (1200×630, assets/og-<lang>.jpg) for each language of the site: the site's background, logo,
-// headline and the TV screenshot accueil.jpg. Remake them when a headline or the screenshot changes:
+// headline and the language's TV screenshot <lang>/accueil.jpg. Remake them when a headline or the screenshot changes:
 //   python3 -c 'import sys,json; sys.path.insert(0,"docs/site"); import build; json.dump({l: build.T[l]["h1"] for l in build.LANGS}, open("/tmp/h1.json","w"), ensure_ascii=False)'
 //   NODE_PATH=<playwright>/node_modules node docs/site/og_image.js /tmp/h1.json "$PWD/docs/install/assets" "$PWD/docs/install/assets" NotoSansThai.ttf [lang…]
 // Thai needs a Thai font file (Noto Sans Thai, OFL), and breaks before ของคุณ, not inside it.
@@ -44,7 +44,7 @@ h1 em { font-style: normal; color: #B6F000; }
 </style></head><body>
 <div class="brand"><img src="${A}logo.svg" alt=""><span>Ralenti</span></div>
 <h1>${h1}</h1>
-<img class="shot" src="${A}accueil.jpg" alt="">
+<img class="shot" src="${A}${lang.toLowerCase()}/accueil.jpg" alt="">
 <div class="url"><b>ralenti.app</b> · Android TV · Samsung · LG · iPhone</div>
 </body></html>`;
 (async () => {

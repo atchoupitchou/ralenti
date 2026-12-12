@@ -65,7 +65,7 @@ T: dict[str, dict[str, str]] = {
               "filtre par ligue et par format. Sur la page d’un match, la vidéo est en haut et les autres "
               "versions en dessous. Tourne le téléphone pour la voir en plein écran.",
         phone_t="Aussi sur téléphone",
-        feed_alt="Le fil de Ralenti sur un téléphone, filtré sur la Premier League",
+        feed_alt="Le fil de Ralenti sur un téléphone",
         feed_cap="Le fil, jour par jour.",
         game_alt="La page d’un match sur un téléphone : la vidéo en haut, les versions en dessous",
         game_cap="Un match et toutes ses versions.",
@@ -188,7 +188,7 @@ T: dict[str, dict[str, str]] = {
               " and per format. On a game’s page, the video is on top and the other versions below. Turn the "
               "phone sideways to watch full screen.",
         phone_t="On your phone too",
-        feed_alt="Ralenti’s feed on a phone, filtered on the Premier League",
+        feed_alt="Ralenti’s feed on a phone",
         feed_cap="The feed, day by day.",
         game_alt="A game’s page on a phone: the video on top, the versions below",
         game_cap="A game and all its versions.",
@@ -311,7 +311,7 @@ T: dict[str, dict[str, str]] = {
               "Tag, mit einem Filter pro Liga und pro Format. Auf der Seite eines Spiels ist das Video oben und"
               " die anderen Versionen darunter. Dreh das Handy quer für den Vollbildmodus.",
         phone_t="Auch auf dem Handy",
-        feed_alt="Der Feed von Ralenti auf einem Handy, gefiltert auf die Premier League",
+        feed_alt="Der Feed von Ralenti auf einem Handy",
         feed_cap="Der Feed, Tag für Tag.",
         game_alt="Die Seite eines Spiels auf einem Handy: das Video oben, die Versionen darunter",
         game_cap="Ein Spiel und alle seine Versionen.",
@@ -438,7 +438,7 @@ T: dict[str, dict[str, str]] = {
               "por liga y por formato. En la página de un partido, el vídeo está arriba y las otras versiones "
               "debajo. Gira el móvil para verlo a pantalla completa.",
         phone_t="También en el móvil",
-        feed_alt="El feed de Ralenti en un móvil, filtrado por la Premier League",
+        feed_alt="El feed de Ralenti en un móvil",
         feed_cap="El feed, día a día.",
         game_alt="La página de un partido en un móvil: el vídeo arriba, las versiones debajo",
         game_cap="Un partido y todas sus versiones.",
@@ -561,7 +561,7 @@ T: dict[str, dict[str, str]] = {
               "un filtro per lega e per formato. Nella pagina di una partita, il video è in alto e le altre "
               "versioni sotto. Gira lo smartphone per vederlo a schermo intero.",
         phone_t="Anche sullo smartphone",
-        feed_alt="Il feed di Ralenti su uno smartphone, filtrato sulla Premier League",
+        feed_alt="Il feed di Ralenti su uno smartphone",
         feed_cap="Il feed, giorno per giorno.",
         game_alt="La pagina di una partita su uno smartphone: il video in alto, le versioni sotto",
         game_cap="Una partita e tutte le sue versioni.",
@@ -685,7 +685,7 @@ T: dict[str, dict[str, str]] = {
               "por liga e por formato. Na página de um jogo, o vídeo fica em cima e as outras versões por "
               "baixo. Roda o telemóvel para o ver em ecrã inteiro.",
         phone_t="Também no telemóvel",
-        feed_alt="O feed do Ralenti num telemóvel, filtrado pela Premier League",
+        feed_alt="O feed do Ralenti num telemóvel",
         feed_cap="O feed, dia a dia.",
         game_alt="A página de um jogo num telemóvel: o vídeo em cima, as versões por baixo",
         game_cap="Um jogo e todas as suas versões.",
@@ -800,7 +800,7 @@ T: dict[str, dict[str, str]] = {
         cov_t='As competições',
         phone='O mesmo app instala em um celular Android. O feed organiza os jogos por dia, com um filtro por liga e por formato. Na página de um jogo, o vídeo fica em cima e as outras versões embaixo. Gire o celular para ver em tela cheia.',
         phone_t='Também no celular',
-        feed_alt='O feed do Ralenti em um celular, filtrado pela Premier League',
+        feed_alt='O feed do Ralenti em um celular',
         feed_cap='O feed, dia a dia.',
         game_alt='A página de um jogo em um celular: o vídeo em cima, as versões embaixo',
         game_cap='Um jogo e todas as suas versões.',
@@ -911,7 +911,7 @@ T: dict[str, dict[str, str]] = {
         phone="แอปเดียวกันติดตั้งบนมือถือ Android ได้ หน้าฟีดเรียงแมตช์ตามวัน มีตัวกรองตามลีกและตามรูปแบบ"
               " ในหน้าของแต่ละแมตช์ วิดีโออยู่ด้านบน เวอร์ชันอื่นอยู่ด้านล่าง หมุนมือถือเป็นแนวนอนเพื่อดูเต็มจอ",
         phone_t="บนมือถือก็ได้",
-        feed_alt="ฟีดของ Ralenti บนมือถือ กรองเฉพาะพรีเมียร์ลีก",
+        feed_alt="ฟีดของ Ralenti บนมือถือ",
         feed_cap="ฟีด เรียงวันต่อวัน",
         game_alt="หน้าของแมตช์บนมือถือ: วิดีโออยู่ด้านบน เวอร์ชันอื่นอยู่ด้านล่าง",
         game_cap="หนึ่งแมตช์กับทุกเวอร์ชัน",
@@ -1035,7 +1035,7 @@ T: dict[str, dict[str, str]] = {
               " giải và theo định dạng. Ở trang của mỗi trận, video ở trên và các bản khác ở dưới. Xoay ngang"
               " điện thoại để xem toàn màn hình.",
         phone_t="Cả trên điện thoại",
-        feed_alt="Bảng tin của Ralenti trên điện thoại, lọc theo Ngoại hạng Anh",
+        feed_alt="Bảng tin của Ralenti trên điện thoại",
         feed_cap="Bảng tin, theo từng ngày.",
         game_alt="Trang của một trận trên điện thoại: video ở trên, các bản khác ở dưới",
         game_cap="Một trận và mọi bản video của nó.",
@@ -1163,7 +1163,7 @@ T: dict[str, dict[str, str]] = {
               "per competitie en per vorm. Op de pagina van een wedstrijd staat de video bovenaan en de andere "
               "versies eronder. Draai de telefoon om op volledig scherm te kijken.",
         phone_t="Ook op je telefoon",
-        feed_alt="De feed van Ralenti op een telefoon, gefilterd op de Premier League",
+        feed_alt="De feed van Ralenti op een telefoon",
         feed_cap="De feed, dag per dag.",
         game_alt="De pagina van een wedstrijd op een telefoon: de video bovenaan, de versies eronder",
         game_cap="Een wedstrijd en al zijn versies.",
@@ -1285,7 +1285,7 @@ T: dict[str, dict[str, str]] = {
               "için bir filtreyle. Bir maçın sayfasında video üstte, diğer versiyonlar altta. Tam ekran izlemek "
               "için telefonu yan çevir.",
         phone_t="Telefonunda da",
-        feed_alt="Ralenti’nin telefondaki akışı, Premier League’e göre filtrelenmiş",
+        feed_alt="Ralenti’nin telefondaki akışı",
         feed_cap="Akış, gün gün.",
         game_alt="Telefonda bir maçın sayfası: video üstte, versiyonlar altta",
         game_cap="Bir maç ve tüm versiyonları.",
@@ -1411,7 +1411,7 @@ T: dict[str, dict[str, str]] = {
               "φίλτρο ανά λίγκα και ανά μορφή. Στη σελίδα ενός αγώνα, το βίντεο είναι πάνω και οι άλλες "
               "εκδόσεις από κάτω. Γύρισε το κινητό οριζόντια για πλήρη οθόνη.",
         phone_t="Και στο κινητό σου",
-        feed_alt="Η ροή του Ralenti σε κινητό, φιλτραρισμένη στην Premier League",
+        feed_alt="Η ροή του Ralenti σε κινητό",
         feed_cap="Η ροή, μέρα με τη μέρα.",
         game_alt="Η σελίδα ενός αγώνα σε κινητό: το βίντεο πάνω, οι εκδόσεις από κάτω",
         game_cap="Ένας αγώνας και όλες οι εκδόσεις του.",
@@ -1532,7 +1532,7 @@ T: dict[str, dict[str, str]] = {
               " ولكل صيغة. في صفحة المباراة، الفيديو في الأعلى والنسخ الأخرى في الأسفل. أدِر الهاتف أفقيًا"
               " للمشاهدة بملء الشاشة.",
         phone_t="على هاتفك أيضًا",
-        feed_alt="قائمة Ralenti على هاتف، مع فلتر الدوري الإنجليزي الممتاز",
+        feed_alt="قائمة Ralenti على هاتف",
         feed_cap="القائمة، يومًا بيوم.",
         game_alt="صفحة مباراة على هاتف: الفيديو في الأعلى، والنسخ في الأسفل",
         game_cap="مباراة وكل نسخها.",
@@ -1651,7 +1651,7 @@ T: dict[str, dict[str, str]] = {
               "リーグと形式ごとにフィルターできます。試合のページでは、上に動画、下にほかのバージョン。"
               "スマートフォンを横にすると全画面で見られます。",
         phone_t="スマートフォンでも",
-        feed_alt="スマートフォンでのRalentiのフィード。プレミアリーグで絞り込み",
+        feed_alt="スマートフォンでのRalentiのフィード",
         feed_cap="日ごとのフィード。",
         game_alt="スマートフォンでの試合のページ：上に動画、下にバージョン",
         game_cap="ひとつの試合と、そのすべてのバージョン。",
@@ -2028,7 +2028,7 @@ $sitebar
         <details class="more"><summary>$other</summary><nav class="devices" aria-label="$other">$chips</nav></details>
       </div>
     </div>
-    <img class="shot" src="${up}assets/accueil.jpg" alt="$shot_alt" width="1440" height="810" fetchpriority="high">
+    <img class="shot" src="${shots}accueil.jpg" alt="$shot_alt" width="1440" height="810" fetchpriority="high">
   </div>
 
   <section>
@@ -2038,8 +2038,8 @@ $sitebar
       <div class="card"><h3>$lang_t</h3><p>$lang</p></div>
     </div>
     <div class="pair">
-      <figure><img class="shot" src="${up}assets/versions.jpg" alt="$versions_alt" loading="lazy" width="1440" height="810"><figcaption>$versions_cap</figcaption></figure>
-      <figure><img class="shot" src="${up}assets/reglages.jpg" alt="$player_alt" loading="lazy" width="1440" height="810"><figcaption>$player_cap</figcaption></figure>
+      <figure><img class="shot" src="${shots}versions.jpg" alt="$versions_alt" loading="lazy" width="1440" height="810"><figcaption>$versions_cap</figcaption></figure>
+      <figure><img class="shot" src="${shots}reglages.jpg" alt="$player_alt" loading="lazy" width="1440" height="810"><figcaption>$player_cap</figcaption></figure>
     </div>
   </section>
 
@@ -2055,8 +2055,8 @@ $sitebar
       <p>$phone</p>
     </div>
     <div class="phones">
-      <figure><img class="shot" src="${up}assets/tel_fil.jpg" alt="$feed_alt" loading="lazy" width="540" height="1105"><figcaption>$feed_cap</figcaption></figure>
-      <figure><img class="shot" src="${up}assets/tel_match.jpg" alt="$game_alt" loading="lazy" width="540" height="1105"><figcaption>$game_cap</figcaption></figure>
+      <figure><img class="shot" src="${shots}tel_fil.jpg" alt="$feed_alt" loading="lazy" width="540" height="1105"><figcaption>$feed_cap</figcaption></figure>
+      <figure><img class="shot" src="${shots}tel_match.jpg" alt="$game_alt" loading="lazy" width="540" height="1105"><figcaption>$game_cap</figcaption></figure>
     </div>
   </section>
 
@@ -2066,7 +2066,7 @@ $sitebar
       <p>$web</p>
       <div class="actions"><a class="btn" href="${up}web/">$web_btn</a></div>
     </div>
-    <a href="${up}web/" tabindex="-1"><img class="shot" src="${up}assets/web.jpg" alt="" loading="lazy" width="1440" height="900"></a>
+    <a href="${up}web/" tabindex="-1"><img class="shot" src="${shots}web.jpg" alt="" loading="lazy" width="1440" height="900"></a>
   </section>
 
   <section id="installer">
@@ -2454,7 +2454,7 @@ def build() -> list[Path]:
         sg, sg_css = suggest.suggest(lang) if lang != "fr" else ("", "")
         html = PAGE.substitute(
             dict(strings, open_src=open_source(strings["open_src"])), sitebar=bar, sitebar_css=bar_css, suggest=sg, suggest_css=sg_css, code=lang, current="BR" if lang == "pt-BR" else lang.upper(),
-            og_locale=OG_LOCALE[lang], og_code=lang.lower(), self=path(lang), up=up, alternates=alternates,
+            og_locale=OG_LOCALE[lang], og_code=lang.lower(), self=path(lang), up=up, shots=f"{up}assets/{lang.lower()}/", alternates=alternates,
             redirect=redirect, version_js=json.dumps(strings["version"], ensure_ascii=False),
             chips=chips, coverage=coverage, device_css=DEVICE_CSS, jsonld=structured_data(lang, strings))
         html = latin_name(rtl_html(html, lang), lang)
