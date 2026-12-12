@@ -2028,7 +2028,7 @@ $sitebar
         <details class="more"><summary>$other</summary><nav class="devices" aria-label="$other">$chips</nav></details>
       </div>
     </div>
-    <img class="shot" src="${up}assets/accueil.jpg" alt="$shot_alt" width="1440" height="810" fetchpriority="high">
+    <img class="shot" src="${shots}accueil.jpg" alt="$shot_alt" width="1440" height="810" fetchpriority="high">
   </div>
 
   <section>
@@ -2038,8 +2038,8 @@ $sitebar
       <div class="card"><h3>$lang_t</h3><p>$lang</p></div>
     </div>
     <div class="pair">
-      <figure><img class="shot" src="${up}assets/versions.jpg" alt="$versions_alt" loading="lazy" width="1440" height="810"><figcaption>$versions_cap</figcaption></figure>
-      <figure><img class="shot" src="${up}assets/reglages.jpg" alt="$player_alt" loading="lazy" width="1440" height="810"><figcaption>$player_cap</figcaption></figure>
+      <figure><img class="shot" src="${shots}versions.jpg" alt="$versions_alt" loading="lazy" width="1440" height="810"><figcaption>$versions_cap</figcaption></figure>
+      <figure><img class="shot" src="${shots}reglages.jpg" alt="$player_alt" loading="lazy" width="1440" height="810"><figcaption>$player_cap</figcaption></figure>
     </div>
   </section>
 
@@ -2055,8 +2055,8 @@ $sitebar
       <p>$phone</p>
     </div>
     <div class="phones">
-      <figure><img class="shot" src="${up}assets/tel_fil.jpg" alt="$feed_alt" loading="lazy" width="540" height="1105"><figcaption>$feed_cap</figcaption></figure>
-      <figure><img class="shot" src="${up}assets/tel_match.jpg" alt="$game_alt" loading="lazy" width="540" height="1105"><figcaption>$game_cap</figcaption></figure>
+      <figure><img class="shot" src="${shots}tel_fil.jpg" alt="$feed_alt" loading="lazy" width="540" height="1105"><figcaption>$feed_cap</figcaption></figure>
+      <figure><img class="shot" src="${shots}tel_match.jpg" alt="$game_alt" loading="lazy" width="540" height="1105"><figcaption>$game_cap</figcaption></figure>
     </div>
   </section>
 
@@ -2066,7 +2066,7 @@ $sitebar
       <p>$web</p>
       <div class="actions"><a class="btn" href="${up}web/">$web_btn</a></div>
     </div>
-    <a href="${up}web/" tabindex="-1"><img class="shot" src="${up}assets/web.jpg" alt="" loading="lazy" width="1440" height="900"></a>
+    <a href="${up}web/" tabindex="-1"><img class="shot" src="${shots}web.jpg" alt="" loading="lazy" width="1440" height="900"></a>
   </section>
 
   <section id="installer">
@@ -2454,7 +2454,7 @@ def build() -> list[Path]:
         sg, sg_css = suggest.suggest(lang) if lang != "fr" else ("", "")
         html = PAGE.substitute(
             dict(strings, open_src=open_source(strings["open_src"])), sitebar=bar, sitebar_css=bar_css, suggest=sg, suggest_css=sg_css, code=lang, current="BR" if lang == "pt-BR" else lang.upper(),
-            og_locale=OG_LOCALE[lang], og_code=lang.lower(), self=path(lang), up=up, alternates=alternates,
+            og_locale=OG_LOCALE[lang], og_code=lang.lower(), self=path(lang), up=up, shots=f"{up}assets/{lang.lower()}/", alternates=alternates,
             redirect=redirect, version_js=json.dumps(strings["version"], ensure_ascii=False),
             chips=chips, coverage=coverage, device_css=DEVICE_CSS, jsonld=structured_data(lang, strings))
         html = latin_name(rtl_html(html, lang), lang)
