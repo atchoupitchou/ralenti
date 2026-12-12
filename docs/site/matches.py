@@ -645,6 +645,47 @@ footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--lin
 footer a { color: var(--muted); }
 """
 
+# Motion on the match, league, team and hub pages (the user, 11 Dec 2026, on UX's mock-up of a league page: « Oui pour
+# tous sauf le logo »; as /web in d627869). CSS only, all of it inside prefers-reduced-motion: no-preference, so a device
+# asking for less motion gets today's still pages; nothing is hidden without JS. Added after the right-to-left mirror:
+# the sideways slide sets its own direction for Arabic. The bar (sitebar.py) has its own.
+MOTION_CSS = """
+@media (prefers-reduced-motion: no-preference) {
+  :root { --ease-out: cubic-bezier(.2, .7, .2, 1); }
+  /* 1. A card rises 4 px with a lime outline in 180 ms, its picture grows 6 %, it sinks on a click in 80 ms;
+     chips change colour in 160 ms. The player only while it is a picture (a playing video never moves). */
+  a.cd, a.fc, ul.games a, button.player { transition: transform .18s var(--ease-out), box-shadow .18s var(--ease-out), border-color .18s, background-color .15s; }
+  button.player img { transition: transform .3s var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) {
+    a.cd:hover, a.fc:hover, ul.games a:hover, button.player:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0, 0, 0, .5), 0 0 0 2px var(--accent); }
+    button.player:hover img { transform: scale(1.06); }
+  }
+  a.cd:focus-visible, a.fc:focus-visible, ul.games a:focus-visible, button.player:focus-visible { transform: translateY(-4px); }
+  a.cd:active, a.fc:active, ul.games a:active, button.player:active { transform: translateY(-1px) scale(.98); transition-duration: .08s; }
+  .cards:has(> a.fc) { padding-top: 6px; margin-top: -6px; padding-bottom: 6px; margin-bottom: -6px; }  /* room to rise */
+  .teams button, .tchips button, .clubs button { transition: background-color .16s var(--ease-out), border-color .16s var(--ease-out), color .16s var(--ease-out), transform .16s var(--ease-out); }
+  .teams button:active, .tchips button:active, .clubs button:active { transform: scale(.95); }
+  /* 2. « Le programme » unfolds in 260 ms and its arrow turns (the height where the browser can animate it,
+     the list easing in everywhere). */
+  details.nx summary .more::after, details.nx[open] summary .more::after { content: "▾"; display: inline-block; margin-inline-start: .3em; transition: transform .22s var(--ease-out); }
+  details.nx[open] summary .more::after { transform: rotate(180deg); }
+  details.nx.mv[open] .pg { animation: mv-unfold .26s var(--ease-out); }  /* .mv: opened by a click, not open on arrival (UX) */
+  @keyframes mv-unfold { from { opacity: 0; transform: translateY(-6px); } }
+  @supports (interpolate-size: allow-keywords) {
+    details.nx { interpolate-size: allow-keywords; }
+    details.nx::details-content { block-size: 0; overflow: clip; transition: block-size .26s var(--ease-out), content-visibility .26s allow-discrete; }
+    details.nx[open]::details-content { block-size: auto; }
+  }
+  /* 3. Another matchday: its list slides in from the side of the choice (an older one from the past's side:
+     the left, the right in Arabic), 240 ms; the arrow of a folded matchday turns with it. */
+  details.old[open] > .g { animation: mv-from-past .24s var(--ease-out); }
+  html[dir=rtl] details.old[open] > .g { animation-name: mv-from-past-rtl; }
+  @keyframes mv-from-past { from { opacity: 0; transform: translateX(-16px); } }
+  @keyframes mv-from-past-rtl { from { opacity: 0; transform: translateX(16px); } }
+  details.old summary em { transition: transform .22s var(--ease-out); }
+}
+"""
+
 # The player stays a picture until asked for: no YouTube request, no cookie, before a click.
 ROUND_CSS = """
 h1 a.tl { color: inherit; text-decoration: underline; text-decoration-color: #ffffff40; text-decoration-thickness: .06em; text-underline-offset: .12em; }
@@ -662,6 +703,9 @@ FACTS_CSS = """
 """
 
 PLAYER_JS = """
+// « Le programme » eases in only when opened by a click: open on arrival, it stays still (UX). Nothing hangs on it.
+document.addEventListener("click", function (ev) { var s = ev.target.closest && ev.target.closest("details.nx > summary");
+  if (s) s.parentNode.classList.add("mv"); });
 document.querySelectorAll("button.player").forEach(function (b) {
   b.addEventListener("click", function () {
     var f = document.createElement("iframe");
@@ -770,6 +814,7 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
     css += bar_css + body_css + sg_css  # in the order they had in the page; the form's mirror is in sg_css
     if rtl() and body_css:
         css += sitebar._mirror(body_css)
+    css += MOTION_CSS  # after the mirror: it sets its own direction for Arabic
     css_url = shared(css, "css")
     js_url = shared(bar_js + ";\n" + PLAYER_JS + ("" if L == "fr" else GEO_JS + sg_js) + ";\n" + TIME_JS, "js")
     out = f"""<!DOCTYPE html>
