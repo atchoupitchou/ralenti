@@ -1866,8 +1866,13 @@ FIND_JS = """(function () {
   // another name; a query of four letters or less looks no further than the start of a word, never in the middle
   // (« OM » is Marseille, not Como nor Roma); longer, anywhere. With the other name that found it, if any.
   function rank(t, q) {
-    var flat = q.replace(/ /g, ""), short = flat.length <= 4, name = norm(t[0]), best = 9, via = null, exact = false;
-    function see(r, s, a) { if (r < best || (r === best && s === q && !exact)) { best = r; via = a; exact = s === q; } }
+    // Between equals, the shown name exactly, then another name exactly (« Milan » is the AC Milan before the
+    // Inter · Milan), then the rest.
+    var flat = q.replace(/ /g, ""), short = flat.length <= 4, name = norm(t[0]), best = 9, via = null, ex = 2;
+    function see(r, s, a) {
+      var e = s === q ? (a ? 1 : 0) : 2;
+      if (r < best || (r === best && e < ex)) { best = r; via = a; ex = e; }
+    }
     if (name.indexOf(q) === 0) see(1, name, null);
     (t[4] || []).forEach(function (x) {
       var s = norm(x[0]);
@@ -1880,7 +1885,7 @@ FIND_JS = """(function () {
     if ((" " + name).indexOf(" " + q) > 0) see(3, name, null);
     else if (!short && name.indexOf(q) > 0) see(4, name, null);
     // No other name beside one the shown name already holds as a word (« Paris FC », not « Paris FC · Paris »).
-    return [best, exact ? 0 : 1, via && (" " + name + " ").indexOf(" " + norm(via) + " ") < 0 ? via : null];
+    return [best, ex, via && (" " + name + " ").indexOf(" " + norm(via) + " ") < 0 ? via : null];
   }
   box.hidden = false;
   input.addEventListener("input", function () {
