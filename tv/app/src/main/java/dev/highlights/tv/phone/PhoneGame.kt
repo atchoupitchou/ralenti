@@ -2,7 +2,6 @@ package dev.highlights.tv.phone
 
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.content.res.Configuration
 import android.os.Handler
 import android.os.Looper
 import android.view.ViewGroup
@@ -14,6 +13,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -51,7 +51,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
@@ -138,8 +137,6 @@ fun PhoneGame(m: Match, state: UiState, vm: AppViewModel, onBack: () -> Unit) {
         }
     }
 
-    val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
-    FullScreen(landscape)
     val player: @Composable (Modifier) -> Unit = { mod ->
         Box(mod.background(Color.Black)) {
             if (builtIn) key(current.id) {
@@ -159,6 +156,11 @@ fun PhoneGame(m: Match, state: UiState, vm: AppViewModel, onBack: () -> Unit) {
         }
     }
     // One tree whatever the orientation, so the player (and the video) survives turning the phone.
+    // Sideways or upright from the space the page gets: with a language chosen in Ralenti, the activity's context
+    // is a copy whose configuration was frozen at launch, and its orientation showed the sideways layout upright.
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+    val landscape = maxWidth > maxHeight
+    FullScreen(landscape)
     val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     Column(Modifier.fillMaxSize().then(if (landscape) Modifier else Modifier.statusBarsPadding())) {
         if (!landscape) Row(Modifier.fillMaxWidth().height(52.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -181,6 +183,7 @@ fun PhoneGame(m: Match, state: UiState, vm: AppViewModel, onBack: () -> Unit) {
                 VersionRow(v, v.id == current.id, state, best = v == ranked.first()) { currentId = v.id }
             }
         }
+    }
     }
 }
 
