@@ -1795,6 +1795,8 @@ $alternates
     }
     document.documentElement.setAttribute("data-device", d);
     if (/AFT[A-Z0-9]|Amazon Fire TV|FireTV/.test(u)) document.documentElement.setAttribute("data-fire", "");
+    // The page's motion (below) only once this script has run: without it, nothing is ever hidden.
+    if ("IntersectionObserver" in window) document.documentElement.classList.add("mo");
   })();
 </script>
 $redirect<style>
@@ -1948,6 +1950,21 @@ $device_css
   .ask b { color: #fff; display: block; font-size: 1.1rem; margin-bottom: .2rem; }
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+  /* Motion (the user, 12 Dec 2026: « oui, confie A, B »), only for those who did not ask for less, and only upright,
+     so Arabic moves the same. A: once, at opening, the title, its line and the buttons rise 22 px one after the
+     other, and the TV picture settles from 104.5 %. B: the sections' blocks and cards rise 26 px as they come on
+     screen (the script at the bottom adds .in). Both wait for html.mo, which the script in <head> sets. */
+  @media (prefers-reduced-motion: no-preference) {
+    html.mo .hero h1, html.mo .hero .lead, html.mo .hero .get { animation: rise 1.1s cubic-bezier(.16, 1, .3, 1) backwards; }
+    html.mo .hero .lead { animation-delay: .15s; }
+    html.mo .hero .get { animation-delay: .3s; }
+    html.mo .hero > .shot { animation: settle 1.6s cubic-bezier(.16, 1, .3, 1) .2s backwards; }
+    @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+    @keyframes settle { from { opacity: 0; transform: scale(1.045); } to { opacity: 1; transform: none; } }
+    html.mo :is(main > section > *, .cards .card, .pair figure, .phones figure, .sport) { opacity: 0; transform: translateY(26px);
+      transition: opacity .9s cubic-bezier(.16, 1, .3, 1), transform .9s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 90ms); }
+    html.mo :is(main > section > *, .cards .card, .pair figure, .phones figure, .sport).in { opacity: 1; transform: none; }
+  }
 </style>
 <style>$sitebar_css$suggest_css</style>
 </head>
@@ -2111,6 +2128,17 @@ $suggest
     if (v && v.version) document.querySelectorAll(".version").forEach(s => s.textContent =
       $version_js.replace("{v}", v.version).replace("{n}", Math.round(v.size / 1e6)));
   }).catch(() => {});
+  // Each block shows as it comes on screen, the ones side by side a little after each other (90 ms a step, at most 4).
+  if (document.documentElement.classList.contains("mo")) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), {rootMargin: "0px 0px -8% 0px"});
+    const rank = list => list.forEach((el, i) => { el.style.setProperty("--i", Math.min(i, 4)); io.observe(el); });
+    document.querySelectorAll("main > section").forEach(s => {
+      rank([...s.children]);
+      s.querySelectorAll(".cards, .pair, .phones, .sports").forEach(g => rank([...g.querySelectorAll(":scope > .card, :scope > figure, :scope > .sport")]));
+    });
+  }
 </script>
 </body>
 </html>
