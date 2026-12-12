@@ -38,9 +38,10 @@ matchs et de versions, pas le nombre de chaînes**.
 
 **Une ligue en plus** (calendrier, pages, matchs dans le flux) :
 - Flux : (matchs sur 75 jours) × (poids d'un match). Ligue de football à 9 ou 10 matchs par
-  semaine : ~100 matchs gardés, **~50 à 200 Ko bruts, ~10 à 40 Ko compressés**. Ligue de type NBA
-  (~7 matchs par jour) : **~500 matchs, ~500 Ko bruts, ~100 Ko compressés** : plus que toutes les
-  ligues de football réunies d'une saison creuse.
+  semaine : ~100 matchs gardés, **~50 à 200 Ko bruts, ~10 à 40 Ko compressés**. Ligue à matchs
+  quotidiens : **la NBA, déjà suivie, le mesure : 75 matchs dans le flux, ~81 Ko bruts** (seuls
+  les matchs qui ont une vidéo y entrent). Mon estimation de ~500 Ko était fausse (corrigé le
+  12 décembre).
 - Pages : une page par match et par langue (14) : ~300 matchs par saison font ~4 200 pages.
   Durée de construction et envoi vers R2 : **à mesurer par android**.
 - Source du calendrier ou des scores : appels à son API, ses propres limites (fiche par source).
@@ -48,7 +49,7 @@ matchs et de versions, pas le nombre de chaînes**.
 **Un sport en plus :** la ligue, plus ce que l'interface doit montrer (ux), les mots du sport dans
 les 14 langues, et la manière de lire ses scores.
 
-## Les seuils proposés (à valider par l'utilisateur)
+## Les seuils (validés par l'utilisateur le 12 décembre : « oui, je valide les seuils. »)
 
 | | Aujourd'hui | Seuil proposé | Marge |
 |---|---|---|---|
@@ -56,8 +57,8 @@ les 14 langues, et la manière de lire ses scores.
 | Passage du robot | 2 min 30 à 3 min | **7 min** (la moitié de l'intervalle) | ~4 min |
 | `feed.json` | 1,3 Mo (0,27 Mo compressé) | **en attente de la mesure d'android** sur la télé la plus faible ; d'ici là, 2 Mo bruts (0,4 Mo compressé) | ~0,7 Mo |
 
-**Le flux est la vraie limite, pas le quota.** Une ligue à beaucoup de matchs (NBA, NHL, MLB)
-coûte plus de flux que dix chaînes de quota. Si le flux approche du seuil, les leviers sont : moins
+**Le flux est la limite la plus proche, pas le quota**, mais il laisse de la place : à ~50 à
+200 Ko par ligue (la NBA : ~81 Ko), la marge de 0,7 Mo tient ~5 à 10 ligues. Si le flux approche du seuil, les leviers sont : moins
 de jours gardés pour les ligues très chargées, ou un flux par sport (changement d'architecture,
 à étudier avec android et ux).
 
