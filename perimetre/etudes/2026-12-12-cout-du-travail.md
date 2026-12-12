@@ -66,3 +66,61 @@ pas un travail équivalent, d'où la relecture native qui reste à faire.
   référencement acquis, les comptes et les données accumulées.
 - **Ce que l'IA n'a pas remplacé** : les relectures natives, les comptes (stores, Search
   Console), les décisions, et la maintenance qui va suivre.
+
+# Avec des prestataires étrangers : États-Unis, Inde, Viêt Nam (12 décembre 2026)
+
+Demandé par l'utilisateur : « combien aurait coûté ce travail si j'étais passé par des
+prestataires étrangers ? imaginons que je passe en direct ou que je demande à une plateforme
+d'outsourcing. fais l'exercice avec US, Inde et Vietnam ».
+
+## Base
+
+- Le même travail : 150 à 235 jours, soit ~1 200 à 1 900 heures (milieu : ~1 540 h).
+- **Surcoût de coordination à distance** quand on passe en direct avec un indépendant lointain :
+  +25 à 40 % d'heures (cahiers des charges écrits, allers-retours, reprises, décalage horaire).
+  Une agence l'absorbe en partie (chef de projet, tests inclus) : +15 %.
+- **Plateforme** (type Upwork) : frais client de 5 % environ (3 à 8 % selon la formule).
+
+## Tarifs relevés (dollars de l'heure, 2026, sources de marché souvent commerciales)
+
+| | Indépendant en direct | Agence |
+|---|---|---|
+| États-Unis | 85 à 130 | 100 à 150 |
+| Inde | 20 à 45 (senior) | 30 à 55 |
+| Viêt Nam | 25 à 50 | 25 à 45 (médiane GoodFirms Android : 37) |
+
+## Résultat (développement, études, UX, coordination ; hors traduction)
+
+| | En direct | Par une plateforme (+5 %) | Par une agence | Milieu de fourchette |
+|---|---|---|---|---|
+| **France** (rappel) | ~70 000 à 140 000 € | | | ~105 000 € |
+| **États-Unis** | 100 000 à 245 000 $ | 107 000 à 257 000 $ | 120 000 à 280 000 $ | ~160 000 à 195 000 $ |
+| **Inde** | 31 000 à 110 000 $ | 33 000 à 115 000 $ | 41 000 à 119 000 $ | ~65 000 à 75 000 $ |
+| **Viêt Nam** | 39 000 à 122 000 $ | 41 000 à 128 000 $ | 35 000 à 97 000 $ | ~60 000 à 75 000 $ |
+
+Traductions en 13 langues en plus : ~15 000 à 40 000 $ aux États-Unis, ~5 000 à 17 000 $ par
+des agences d'Asie.
+
+## Ce que les chiffres ne disent pas
+
+- **L'écart réel Inde ou Viêt Nam contre France est d'environ 30 %, pas de 4 à 5 fois** : les
+  tarifs horaires sont 3 à 4 fois plus bas, mais les heures de coordination et de reprise montent,
+  et un tel projet exige des profils seniors.
+- **Ce projet se prête mal à la sous-traitance lointaine** : les études juridiques et de droits
+  (Europe, VPN, règles de YouTube), les choix d'interface sur des TV précises et les décisions
+  quotidiennes demandent un échange constant. Le Viêt Nam (6 h d'avance) garde la matinée
+  française en commun ; l'Inde (4 h 30) l'après-midi ; les États-Unis (6 à 9 h de retard) la fin
+  de journée.
+- **La durée** : 7 à 10 mois pour une personne, 2 à 3 mois pour une équipe, au lieu de 8 jours.
+- **La propriété du code** : en direct, la cession des droits doit être écrite au contrat ; les
+  plateformes et les agences la prévoient en général.
+
+Sources : [Arc, tarifs des indépendants 2026](https://arc.dev/employer-blog/freelance-developers-cost/),
+[Index.dev](https://index.dev/blog/freelance-developer-rates),
+[Clutch, guide des prix](https://clutch.co/developers/pricing),
+[FullStack, guide 2026](https://www.fullstack.com/blog/software-development-price-guide-hourly-rate-comparison),
+[Second Talent, Inde](https://www.secondtalent.com/cost-to-hire/india/),
+[Debut Infotech, Android en Inde](https://www.debutinfotech.com/blog/how-to-hire-android-developers-in-india),
+[Second Talent, Android au Viêt Nam](https://www.secondtalent.com/developer-rate-card/android-developer-vietnam/),
+[GoodFirms, agences Android au Viêt Nam](https://www.goodfirms.co/directory/country/app-development/android/vietnam),
+[Upwork, tarifs](https://www.upwork.com/pricing).
