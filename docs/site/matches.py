@@ -1341,6 +1341,8 @@ details.old[open] summary em { transform: rotate(90deg); } details.old .g { marg
 .find li a:hover, .find li a:focus { background: #ffffff12; }
 .find li small { color: #9aa59f; margin-left: auto; }
 .find li .al { color: #9aa59f; font-size: .85em; margin-left: -.25rem; }
+.find .none { margin: 0; padding: 0 1rem; color: #9aa59f; font-size: .85rem; line-height: 1.3; }
+.find .none:not(:empty) { margin-top: .4rem; }
 .lt { font-size: 3rem; line-height: 1; margin: .4rem 0 .3rem; }
 .hd { display: flex; justify-content: space-between; align-items: center; gap: 1.2rem; } .hd .syn { margin: 0; }
 .tf input { padding-right: 2.6rem; } .tf input::-webkit-search-cancel-button { display: none; }
@@ -1902,7 +1904,8 @@ NEAR = {"fr": ("ligue1",), "en": ("epl",), "es": ("laliga",), "pt": ("ligaportug
         "de": ("bundesliga",), "it": ("seriea",), "nl": ("eredivisie",)}
 
 FIND_JS = """(function () {
-  var box = document.querySelector(".find"), input = box.querySelector("input"), list = box.querySelector("ul");
+  var box = document.querySelector(".find"), input = box.querySelector("input"), list = box.querySelector("ul"),
+    none = box.querySelector(".none");
   var teams = JSON.parse(box.dataset.teams);
   function norm(s) {
     return s.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[\\s.,'\\u2019\\/&()-]+/g, " ").trim();
@@ -1935,7 +1938,7 @@ FIND_JS = """(function () {
   box.hidden = false;
   input.addEventListener("input", function () {
     var q = norm(input.value); list.innerHTML = "";
-    if (!q) { list.hidden = true; return; }
+    if (!q) { list.hidden = true; none.textContent = ""; return; }
     teams.map(function (t, i) { var r = rank(t, q); return [r[0], r[1], i, t, r[2]]; })
       .filter(function (x) { return x[0] < 9; })
       .sort(function (a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; })
@@ -1948,6 +1951,7 @@ FIND_JS = """(function () {
       li.appendChild(a); list.appendChild(li);
     });
     list.hidden = !list.children.length;
+    none.textContent = list.hidden ? box.dataset.none : "";
   });
 })();"""
 
@@ -1999,9 +2003,11 @@ def index_page(leagues: list[dict]) -> str:
     clubs = clubs + comps
     find_l, find_ph = (("Cherche ton équipe ou ta compétition", "⌕ Cherche ton équipe ou ta compétition : PSG, Arsenal, Serie A…")
                        if fr else (T("find_any"), T("find_any_ph")))
-    find = (f'<div class="find" hidden data-base="{P()}" data-teams="{e(json.dumps([list(c) for c in clubs], ensure_ascii=False))}">'
+    # Nothing found: one quiet line where the list would open, read out by screen readers (UX, the user, 13 Dec).
+    find_none = "Aucun club ni compétition ne s’appelle ainsi" if fr else T("find_none")
+    find = (f'<div class="find" hidden data-base="{P()}" data-none="{e(find_none)}" data-teams="{e(json.dumps([list(c) for c in clubs], ensure_ascii=False))}">'
             f'<input type="search" aria-label="{e(find_l)}" placeholder="{e(find_ph)}">'
-            '<ul hidden></ul></div>')
+            '<ul hidden></ul><p class="none" role="status"></p></div>')
 
     # The coming days: from the next game anywhere, four days.
     to_come = {x["league"]: [c for c in x["current"] if c["status"] in ("SCHEDULED", "TIMED") and not moved(c, x["current"])]
