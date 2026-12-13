@@ -12,6 +12,8 @@ export default {
   async fetch(request, env, ctx) {
     if (request.method !== "GET" && request.method !== "HEAD") return fetch(request);
     const url = new URL(request.url);
+    // http: GitHub Pages answers, as before the switch, with its 301 to https.
+    if (url.protocol === "http:") return fetch(request);
     let path = url.pathname;
     const test = path === TEST || path.startsWith(TEST + "/");
     if (test) path = path.slice(TEST.length) || "/";
