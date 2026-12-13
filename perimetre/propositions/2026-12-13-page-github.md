@@ -50,14 +50,15 @@ code ; on garde ce contenu, mais plus bas.
 
 ### 2. Nouveau haut du README
 
-Texte proposé (les images sont à fournir par ux ; leurs noms sont provisoires) :
+Texte proposé (images d'ux, 134840f sur la branche ux, dans `ux/github/` ; android les copie dans `docs/brand/`) :
 
 ```markdown
 <p align="center">
-  <img src="docs/brand/readme-logo.svg" alt="Ralenti" width="120">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/readme-logo-dark.svg">
+    <img src="docs/brand/readme-logo-light.svg" alt="Ralenti" width="240">
+  </picture>
 </p>
-
-<h1 align="center">Ralenti</h1>
 
 <p align="center"><b>Every sports highlight on YouTube, sorted for you.</b><br>
 31 competitions · 85 official channels · 3 sports · 14 languages · no account, no algorithm</p>
@@ -114,13 +115,21 @@ ralenti.app, or open an issue with the channel's link and the league it covers.
 
 ### 3. Ce que je déconseille
 
-- **Badges en rafale** (build, couverture de tests, téléchargements…) : du bruit ; au plus deux
-  (dernière version, licence), si ux les trouve utiles.
+- **Badges** : aucun (avis d'ux : licence et version sont déjà visibles sur la page GitHub).
 - **Le VPN dans le haut de page** : il reste dans « Principles » tel quel (« Honest about
   blocking »), comme aujourd'hui ; pas de lien d'affiliation sur GitHub. C'est cohérent avec la
   piste B (le VPN vit sur le site, pas dans la vitrine du code).
 - **Chiffres en dur partout** : ils vieillissent vite (31 compétitions aujourd'hui). Une seule
   ligne de chiffres en haut, à mettre à jour à chaque version intermédiaire (x.y).
+
+## Maquette d'ux (13 décembre)
+
+https://claude.ai/artifact/6PCA2XkTVXCMutzqtkeSVG : README en thème clair et sombre, image de
+partage. Fichiers : `readme-logo-dark.svg`, `readme-logo-light.svg` (logo et mot en tracés),
+`readme-screens.png` (1600×940, captures anglaises du site), `social-preview.png` (1280×640).
+Avis d'ux, repris ci-dessus : ordre de lecture bon ; pas de titre « Ralenti » sous le logo (le mot
+est dans le logo) ; logo en `<picture>` selon le thème ; zéro badge. L'image de partage se règle
+à la main dans Settings → Social preview (pas d'API).
 
 ## Ce qui reste à décider par l'utilisateur
 
