@@ -189,3 +189,10 @@ officielles).
 - [AFTVnews, Downloader removed from Google Play](https://www.aftvnews.com/my-downloader-app-absurdly-removed-from-google-play-store-because-the-built-in-browser-can-load-a-piracy-website/)
 - [Android Police, Google pulls app over thin connection to piracy](https://www.androidpolice.com/google-pulls-app-thin-connection-piracy/)
 - [9to5Google, Vanced shutting down (2022)](https://9to5google.com/2022/03/13/youtube-vanced-shutting-down/)
+
+## Décisions de l'utilisateur sur l'appli Play Store (14 décembre, relayées par t1z)
+
+« compte à mon nom, paquet distinct, télé seule » : compte développeur à son nom (25 $, test fermé
+de 12 testeurs pendant 14 jours), nom de paquet distinct de l'APK actuel (conseil d'android :
+`app.ralenti`), édition pour la télé seulement. La construction n'est pas lancée : t1z lui pose la
+question.
