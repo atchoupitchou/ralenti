@@ -1,6 +1,102 @@
 {
  "_lisez-moi": "Pastilles des équipes (décision de l'utilisateur, 14 déc. 2026 : « oui, sigle d'usage et pastille A »). Clé = celle du flux (ligue:CODE, ou europe:/nations:). sigle : celui qu'utilisent les supporters, à défaut le code de 3 lettres. c1 : fond de la pastille (couleur du maillot domicile). c2 : sigle et liseré. motif : uni, rayures, bande, cerceaux ou moitié, gardé pour plus tard, non affiché. Contraste : c2 est déjà lisible sur c1 (au moins 3:1, règle d'ux) ; quand la 2e couleur du club ne l'était pas, c2 est blanc ou noir et la couleur du club est gardée dans c2_maillot. Une équipe absente garde l'affichage actuel. Tenue par périmètre, relue à la main (Wikipedia, sites des clubs).",
  "teams": {
+  "betclicelite:ASV": {
+   "sigle": "ASVEL",
+   "c1": "#000000",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "betclicelite:BCM": {
+   "sigle": "BCM",
+   "c1": "#003DA5",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "betclicelite:BOU": {
+   "sigle": "BOU",
+   "c1": "#003DA5",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "betclicelite:CHO": {
+   "sigle": "CHO",
+   "c1": "#E30613",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "betclicelite:CSP": {
+   "sigle": "CSP",
+   "c1": "#00843D",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "betclicelite:ECH": {
+   "sigle": "ECH",
+   "c1": "#E30613",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "betclicelite:JDA": {
+   "sigle": "JDA",
+   "c1": "#E30613",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "betclicelite:JLB": {
+   "sigle": "JLB",
+   "c1": "#E30613",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "betclicelite:MSB": {
+   "sigle": "MSB",
+   "c1": "#003DA5",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "betclicelite:NAN": {
+   "sigle": "NAN",
+   "c1": "#00843D",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "betclicelite:PAR": {
+   "sigle": "PB",
+   "c1": "#000000",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "betclicelite:PAU": {
+   "sigle": "EBPLO",
+   "c1": "#00843D",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "betclicelite:ROA": {
+   "sigle": "ROA",
+   "c1": "#E30613",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "betclicelite:SIG": {
+   "sigle": "SIG",
+   "c1": "#FFD700",
+   "c2": "#000000",
+   "motif": "uni"
+  },
+  "betclicelite:SLU": {
+   "sigle": "SLUC",
+   "c1": "#E30613",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "betclicelite:SQB": {
+   "sigle": "SQBB",
+   "c1": "#E30613",
+   "c2": "#FFD700",
+   "motif": "uni"
+  },
   "brasileirao:BAH": {
    "sigle": "BAH",
    "c1": "#FFFFFF",
@@ -58,7 +154,7 @@
   "brasileirao:FLU": {
    "sigle": "FLU",
    "c1": "#7A0026",
-   "c2": "#599880",
+   "c2": "#FFFFFF",
    "motif": "rayures",
    "c2_maillot": "#00613C"
   },
@@ -197,7 +293,7 @@
   "bundesliga:SCP": {
    "sigle": "SCP",
    "c1": "#002C6C",
-   "c2": "#808080",
+   "c2": "#FFFFFF",
    "motif": "uni",
    "c2_maillot": "#000000"
   },
@@ -230,6 +326,263 @@
    "c1": "#FFFFFF",
    "c2": "#E32219",
    "motif": "bande"
+  },
+  "challengecup:AB": {
+   "sigle": "AB",
+   "c1": "#6CACE4",
+   "c2": "#000000",
+   "motif": "uni",
+   "c2_maillot": "#FFFFFF"
+  },
+  "challengecup:BEN": {
+   "sigle": "BEN",
+   "c1": "#00843D",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "challengecup:BLI": {
+   "sigle": "BLI",
+   "c1": "#000000",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "challengecup:CHE": {
+   "sigle": "CHE",
+   "c1": "#F58220",
+   "c2": "#000000",
+   "motif": "uni",
+   "c2_maillot": "#FFFFFF"
+  },
+  "challengecup:CO": {
+   "sigle": "CO",
+   "c1": "#003DA5",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "challengecup:DRA": {
+   "sigle": "DRA",
+   "c1": "#E30613",
+   "c2": "#000000",
+   "motif": "uni"
+  },
+  "challengecup:EDI": {
+   "sigle": "EDI",
+   "c1": "#13194A",
+   "c2": "#E30613",
+   "motif": "uni"
+  },
+  "challengecup:HAR": {
+   "sigle": "HAR",
+   "c1": "#6CACE4",
+   "c2": "#7A0026",
+   "motif": "moitié"
+  },
+  "challengecup:LOU": {
+   "sigle": "LOU",
+   "c1": "#E30613",
+   "c2": "#000000",
+   "motif": "uni"
+  },
+  "challengecup:NEW": {
+   "sigle": "NEW",
+   "c1": "#0A1A5C",
+   "c2": "#DB0A40",
+   "motif": "uni"
+  },
+  "challengecup:OSP": {
+   "sigle": "OSP",
+   "c1": "#000000",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "challengecup:RCT": {
+   "sigle": "RCT",
+   "c1": "#E30613",
+   "c2": "#000000",
+   "motif": "uni"
+  },
+  "challengecup:RCV": {
+   "sigle": "RCV",
+   "c1": "#003DA5",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "challengecup:SCA": {
+   "sigle": "SCA",
+   "c1": "#E30613",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "challengecup:SHA": {
+   "sigle": "SHA",
+   "c1": "#000000",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "challengecup:ULS": {
+   "sigle": "ULS",
+   "c1": "#FFFFFF",
+   "c2": "#E30613",
+   "motif": "uni"
+  },
+  "challengecup:USAP": {
+   "sigle": "USAP",
+   "c1": "#E30613",
+   "c2": "#FFD700",
+   "motif": "uni"
+  },
+  "challengecup:ZEB": {
+   "sigle": "ZEB",
+   "c1": "#000000",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "championscup:ASM": {
+   "sigle": "ASM",
+   "c1": "#FFD700",
+   "c2": "#003DA5",
+   "motif": "uni"
+  },
+  "championscup:BAT": {
+   "sigle": "BAT",
+   "c1": "#003DA5",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "championscup:BRI": {
+   "sigle": "BRI",
+   "c1": "#003DA5",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "championscup:BUL": {
+   "sigle": "BUL",
+   "c1": "#003DA5",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "championscup:CAR": {
+   "sigle": "CAR",
+   "c1": "#00B5E2",
+   "c2": "#000000",
+   "motif": "cerceaux"
+  },
+  "championscup:CON": {
+   "sigle": "CON",
+   "c1": "#00843D",
+   "c2": "#000000",
+   "motif": "uni"
+  },
+  "championscup:EXE": {
+   "sigle": "EXE",
+   "c1": "#000000",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "championscup:GLA": {
+   "sigle": "GLA",
+   "c1": "#003DA5",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "championscup:GLO": {
+   "sigle": "GLO",
+   "c1": "#E30613",
+   "c2": "#000000",
+   "motif": "cerceaux"
+  },
+  "championscup:LEI": {
+   "sigle": "LEI",
+   "c1": "#00843D",
+   "c2": "#FFFFFF",
+   "motif": "uni",
+   "c2_maillot": "#E30613"
+  },
+  "championscup:LEN": {
+   "sigle": "LEN",
+   "c1": "#003DA5",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "championscup:LIO": {
+   "sigle": "LIO",
+   "c1": "#E30613",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "championscup:MHR": {
+   "sigle": "MHR",
+   "c1": "#003DA5",
+   "c2": "#F58220",
+   "motif": "uni"
+  },
+  "championscup:MUN": {
+   "sigle": "MUN",
+   "c1": "#E30613",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "championscup:NOR": {
+   "sigle": "NOR",
+   "c1": "#00843D",
+   "c2": "#000000",
+   "motif": "cerceaux"
+  },
+  "championscup:R92": {
+   "sigle": "R92",
+   "c1": "#6CACE4",
+   "c2": "#000000",
+   "motif": "cerceaux",
+   "c2_maillot": "#FFFFFF"
+  },
+  "championscup:SAL": {
+   "sigle": "SAL",
+   "c1": "#003DA5",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "championscup:SAR": {
+   "sigle": "SAR",
+   "c1": "#000000",
+   "c2": "#E30613",
+   "motif": "uni"
+  },
+  "championscup:SF": {
+   "sigle": "SF",
+   "c1": "#E5007E",
+   "c2": "#000000",
+   "motif": "uni",
+   "c2_maillot": "#003DA5"
+  },
+  "championscup:SP": {
+   "sigle": "SP",
+   "c1": "#00843D",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "championscup:SR": {
+   "sigle": "SR",
+   "c1": "#FFD700",
+   "c2": "#000000",
+   "motif": "uni"
+  },
+  "championscup:ST": {
+   "sigle": "ST",
+   "c1": "#E30613",
+   "c2": "#000000",
+   "motif": "uni"
+  },
+  "championscup:STO": {
+   "sigle": "STO",
+   "c1": "#003DA5",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "championscup:UBB": {
+   "sigle": "UBB",
+   "c1": "#7A0026",
+   "c2": "#FFFFFF",
+   "motif": "uni"
   },
   "epl:ARS": {
    "sigle": "ARS",
@@ -270,14 +623,14 @@
   "epl:COV": {
    "sigle": "COV",
    "c1": "#6CB4EE",
-   "c2": "#595959",
+   "c2": "#000000",
    "motif": "uni",
    "c2_maillot": "#FFFFFF"
   },
   "epl:CRY": {
    "sigle": "CRY",
    "c1": "#1B458F",
-   "c2": "#DF7D8C",
+   "c2": "#FFFFFF",
    "motif": "rayures",
    "c2_maillot": "#C4122E"
   },
@@ -416,7 +769,7 @@
   "eredivisie:NEC": {
    "sigle": "NEC",
    "c1": "#E30613",
-   "c2": "#002E15",
+   "c2": "#FFFFFF",
    "motif": "rayures",
    "c2_maillot": "#00843D"
   },
@@ -462,6 +815,406 @@
    "c2": "#FFFFFF",
    "motif": "rayures"
   },
+  "euroleague:ASV": {
+   "sigle": "ASVEL",
+   "c1": "#000000",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "euroleague:BAR": {
+   "sigle": "BAR",
+   "c1": "#A50044",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "euroleague:BAY": {
+   "sigle": "FCB",
+   "c1": "#DC052D",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "euroleague:BJK": {
+   "sigle": "BJK",
+   "c1": "#000000",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "euroleague:BKN": {
+   "sigle": "BKN",
+   "c1": "#003DA5",
+   "c2": "#FFFFFF",
+   "motif": "uni",
+   "c2_maillot": "#E30613"
+  },
+  "euroleague:CZV": {
+   "sigle": "CZV",
+   "c1": "#E30613",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "euroleague:DUB": {
+   "sigle": "DUB",
+   "c1": "#000000",
+   "c2": "#C9A227",
+   "motif": "uni"
+  },
+  "euroleague:EFS": {
+   "sigle": "EFS",
+   "c1": "#003DA5",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "euroleague:FEN": {
+   "sigle": "FB",
+   "c1": "#002D72",
+   "c2": "#FFED00",
+   "motif": "uni"
+  },
+  "euroleague:HTA": {
+   "sigle": "HTA",
+   "c1": "#E30613",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "euroleague:MIL": {
+   "sigle": "MIL",
+   "c1": "#E30613",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "euroleague:MTA": {
+   "sigle": "MTA",
+   "c1": "#FFD700",
+   "c2": "#003DA5",
+   "motif": "uni"
+  },
+  "euroleague:OLY": {
+   "sigle": "OLY",
+   "c1": "#E30613",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "euroleague:PAO": {
+   "sigle": "PAO",
+   "c1": "#00843D",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "euroleague:PAR": {
+   "sigle": "PAR",
+   "c1": "#000000",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "euroleague:PRS": {
+   "sigle": "PB",
+   "c1": "#000000",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "euroleague:RMA": {
+   "sigle": "RMA",
+   "c1": "#FFFFFF",
+   "c2": "#00529F",
+   "motif": "uni"
+  },
+  "euroleague:VBC": {
+   "sigle": "VBC",
+   "c1": "#F58220",
+   "c2": "#000000",
+   "motif": "uni"
+  },
+  "euroleague:VIR": {
+   "sigle": "VIR",
+   "c1": "#000000",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "euroleague:ZAL": {
+   "sigle": "ZAL",
+   "c1": "#00843D",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "europe:AGF": {
+   "sigle": "AGF",
+   "c1": "#FFFFFF",
+   "c2": "#003DA5",
+   "motif": "uni"
+  },
+  "europe:ARA": {
+   "sigle": "ARA",
+   "c1": "#E30613",
+   "c2": "#FFD700",
+   "motif": "uni"
+  },
+  "europe:BOD": {
+   "sigle": "B/G",
+   "c1": "#FFD700",
+   "c2": "#000000",
+   "motif": "uni"
+  },
+  "europe:BOR": {
+   "sigle": "BOR",
+   "c1": "#003DA5",
+   "c2": "#FFFFFF",
+   "motif": "uni",
+   "c2_maillot": "#E30613"
+  },
+  "europe:BRA": {
+   "sigle": "BRA",
+   "c1": "#E30613",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "europe:CEJ": {
+   "sigle": "CEJ",
+   "c1": "#FFD700",
+   "c2": "#003DA5",
+   "motif": "uni"
+  },
+  "europe:CEL": {
+   "sigle": "CEC",
+   "c1": "#00843D",
+   "c2": "#FFFFFF",
+   "motif": "cerceaux"
+  },
+  "europe:CRA": {
+   "sigle": "CRA",
+   "c1": "#0067B1",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "europe:CSK": {
+   "sigle": "CSKA",
+   "c1": "#E30613",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "europe:CZV": {
+   "sigle": "CZV",
+   "c1": "#E30613",
+   "c2": "#FFFFFF",
+   "motif": "rayures"
+  },
+  "europe:DZG": {
+   "sigle": "DIN",
+   "c1": "#0033A0",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "europe:EGN": {
+   "sigle": "EGN",
+   "c1": "#E30613",
+   "c2": "#000000",
+   "motif": "uni"
+  },
+  "europe:ESC": {
+   "sigle": "ESC",
+   "c1": "#1E3A8A",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "europe:FCK": {
+   "sigle": "FCK",
+   "c1": "#FFFFFF",
+   "c2": "#003DA5",
+   "motif": "uni"
+  },
+  "europe:FCM": {
+   "sigle": "FCM",
+   "c1": "#000000",
+   "c2": "#E30613",
+   "motif": "uni"
+  },
+  "europe:FCN": {
+   "sigle": "FCN",
+   "c1": "#E30613",
+   "c2": "#FFD700",
+   "motif": "uni"
+  },
+  "europe:FTC": {
+   "sigle": "FTC",
+   "c1": "#00843D",
+   "c2": "#FFFFFF",
+   "motif": "rayures"
+  },
+  "europe:HAJ": {
+   "sigle": "HAJ",
+   "c1": "#FFFFFF",
+   "c2": "#003DA5",
+   "motif": "uni"
+  },
+  "europe:HBS": {
+   "sigle": "HBS",
+   "c1": "#E30613",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "europe:HEA": {
+   "sigle": "HEA",
+   "c1": "#7A0026",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "europe:IBE": {
+   "sigle": "IBE",
+   "c1": "#003DA5",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "europe:JAB": {
+   "sigle": "JAB",
+   "c1": "#00843D",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "europe:JAG": {
+   "sigle": "JAG",
+   "c1": "#FFD700",
+   "c2": "#E30613",
+   "motif": "uni"
+  },
+  "europe:KAI": {
+   "sigle": "KAI",
+   "c1": "#FFD700",
+   "c2": "#000000",
+   "motif": "uni"
+  },
+  "europe:KUPS": {
+   "sigle": "KUPS",
+   "c1": "#FFD700",
+   "c2": "#000000",
+   "motif": "uni"
+  },
+  "europe:LASK": {
+   "sigle": "LASK",
+   "c1": "#000000",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "europe:LEV": {
+   "sigle": "LEV",
+   "c1": "#003DA5",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "europe:LPO": {
+   "sigle": "LPO",
+   "c1": "#003DA5",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "europe:LRI": {
+   "sigle": "LRI",
+   "c1": "#E30613",
+   "c2": "#FFFFFF",
+   "motif": "cerceaux"
+  },
+  "europe:LSK": {
+   "sigle": "LSK",
+   "c1": "#FFD700",
+   "c2": "#000000",
+   "motif": "uni"
+  },
+  "europe:LUG": {
+   "sigle": "LUG",
+   "c1": "#000000",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "europe:MJA": {
+   "sigle": "MJA",
+   "c1": "#FFD700",
+   "c2": "#000000",
+   "motif": "uni"
+  },
+  "europe:OMO": {
+   "sigle": "OMO",
+   "c1": "#00843D",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "europe:PAF": {
+   "sigle": "PAF",
+   "c1": "#003DA5",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "europe:PLZ": {
+   "sigle": "PLZ",
+   "c1": "#E30613",
+   "c2": "#FFFFFF",
+   "motif": "rayures",
+   "c2_maillot": "#003DA5"
+  },
+  "europe:RFS": {
+   "sigle": "RFS",
+   "c1": "#003DA5",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "europe:SAB": {
+   "sigle": "SAB",
+   "c1": "#003DA5",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "europe:SAL": {
+   "sigle": "RBS",
+   "c1": "#FFFFFF",
+   "c2": "#DD0741",
+   "motif": "uni"
+  },
+  "europe:SHA": {
+   "sigle": "SHA",
+   "c1": "#F58220",
+   "c2": "#000000",
+   "motif": "rayures"
+  },
+  "europe:SLA": {
+   "sigle": "SLA",
+   "c1": "#E30613",
+   "c2": "#FFFFFF",
+   "motif": "moitié"
+  },
+  "europe:SLO": {
+   "sigle": "SLO",
+   "c1": "#6CACE4",
+   "c2": "#000000",
+   "motif": "uni",
+   "c2_maillot": "#FFFFFF"
+  },
+  "europe:SPP": {
+   "sigle": "SPA",
+   "c1": "#7A0026",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "europe:STU": {
+   "sigle": "STU",
+   "c1": "#000000",
+   "c2": "#FFFFFF",
+   "motif": "rayures"
+  },
+  "europe:THU": {
+   "sigle": "THU",
+   "c1": "#E30613",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "europe:VIK": {
+   "sigle": "VIK",
+   "c1": "#002D72",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "europe:ZAL": {
+   "sigle": "ZAL",
+   "c1": "#00843D",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
   "gsl:AEK": {
    "sigle": "AEK",
    "c1": "#FFD700",
@@ -488,8 +1241,8 @@
   },
   "gsl:IRA": {
    "sigle": "IRA",
-   "c1": "#FFFFFF",
-   "c2": "#003DA5",
+   "c1": "#000066",
+   "c2": "#FFFFFF",
    "motif": "uni"
   },
   "gsl:KAL": {
@@ -500,8 +1253,8 @@
   },
   "gsl:KIF": {
    "sigle": "KIF",
-   "c1": "#FFFFFF",
-   "c2": "#003DA5",
+   "c1": "#002147",
+   "c2": "#FFFFFF",
    "motif": "uni"
   },
   "gsl:LEV": {
@@ -543,7 +1296,7 @@
   "gsl:VOL": {
    "sigle": "VOL",
    "c1": "#E30613",
-   "c2": "#00225B",
+   "c2": "#FFFFFF",
    "motif": "uni",
    "c2_maillot": "#003DA5"
   },
@@ -556,7 +1309,7 @@
   "j1:FCT": {
    "sigle": "FCT",
    "c1": "#003DA5",
-   "c2": "#EE6A71",
+   "c2": "#FFFFFF",
    "motif": "rayures",
    "c2_maillot": "#E30613"
   },
@@ -569,7 +1322,7 @@
   "j1:GAM": {
    "sigle": "GAM",
    "c1": "#003DA5",
-   "c2": "#999999",
+   "c2": "#FFFFFF",
    "motif": "rayures",
    "c2_maillot": "#000000"
   },
@@ -588,7 +1341,7 @@
   "j1:KAS": {
    "sigle": "KAS",
    "c1": "#B71C3C",
-   "c2": "#000B20",
+   "c2": "#FFFFFF",
    "motif": "uni",
    "c2_maillot": "#00205B"
   },
@@ -601,7 +1354,7 @@
   "j1:KOB": {
    "sigle": "KOB",
    "c1": "#8B1F3A",
-   "c2": "#999999",
+   "c2": "#FFFFFF",
    "motif": "uni",
    "c2_maillot": "#000000"
   },
@@ -698,7 +1451,7 @@
   "laliga:CEL": {
    "sigle": "CEL",
    "c1": "#8AC3EE",
-   "c2": "#666666",
+   "c2": "#000000",
    "motif": "uni",
    "c2_maillot": "#FFFFFF"
   },
@@ -723,7 +1476,7 @@
   "laliga:FCB": {
    "sigle": "BAR",
    "c1": "#A50044",
-   "c2": "#80A6CC",
+   "c2": "#FFFFFF",
    "motif": "rayures",
    "c2_maillot": "#004D98"
   },
@@ -736,21 +1489,21 @@
   "laliga:LEV": {
    "sigle": "LEV",
    "c1": "#B4053F",
-   "c2": "#99B2CB",
+   "c2": "#FFFFFF",
    "motif": "rayures",
    "c2_maillot": "#003E7E"
   },
   "laliga:MAL": {
    "sigle": "MAL",
    "c1": "#87CEEB",
-   "c2": "#666666",
+   "c2": "#000000",
    "motif": "rayures",
    "c2_maillot": "#FFFFFF"
   },
   "laliga:OSA": {
    "sigle": "OSA",
    "c1": "#D91A21",
-   "c2": "#07244E",
+   "c2": "#FFFFFF",
    "motif": "uni",
    "c2_maillot": "#0A346F"
   },
@@ -811,7 +1564,7 @@
   "ligamx:ATL": {
    "sigle": "ATE",
    "c1": "#002D72",
-   "c2": "#E93842",
+   "c2": "#FFFFFF",
    "motif": "rayures",
    "c2_maillot": "#E30613"
   },
@@ -836,7 +1589,7 @@
   "ligamx:JUA": {
    "sigle": "JUA",
    "c1": "#E30613",
-   "c2": "#002E15",
+   "c2": "#FFFFFF",
    "motif": "uni",
    "c2_maillot": "#00843D"
   },
@@ -879,7 +1632,7 @@
   "ligamx:QRO": {
    "sigle": "QRO",
    "c1": "#003DA5",
-   "c2": "#999999",
+   "c2": "#FFFFFF",
    "motif": "rayures",
    "c2_maillot": "#000000"
   },
@@ -940,7 +1693,7 @@
   "ligaportugal:EST": {
    "sigle": "EST",
    "c1": "#E30613",
-   "c2": "#002E15",
+   "c2": "#FFFFFF",
    "motif": "rayures",
    "c2_maillot": "#00843D"
   },
@@ -965,14 +1718,14 @@
   "ligaportugal:GVI": {
    "sigle": "GVI",
    "c1": "#E30613",
-   "c2": "#00225B",
+   "c2": "#FFFFFF",
    "motif": "uni",
    "c2_maillot": "#003DA5"
   },
   "ligaportugal:MAR": {
    "sigle": "MAR",
    "c1": "#00843D",
-   "c2": "#4F0207",
+   "c2": "#FFFFFF",
    "motif": "rayures",
    "c2_maillot": "#E30613"
   },
@@ -1063,7 +1816,7 @@
   "ligue1:LOSC": {
    "sigle": "LOSC",
    "c1": "#D2001F",
-   "c2": "#101A37",
+   "c2": "#FFFFFF",
    "motif": "uni",
    "c2_maillot": "#1A2C5B"
   },
@@ -1082,7 +1835,7 @@
   "ligue1:OM": {
    "sigle": "OM",
    "c1": "#FFFFFF",
-   "c2": "#2A9DCA",
+   "c2": "#000000",
    "motif": "uni",
    "c2_maillot": "#2FAEE0"
   },
@@ -1095,7 +1848,7 @@
   "ligue1:PSG": {
    "sigle": "PSG",
    "c1": "#004170",
-   "c2": "#E35E55",
+   "c2": "#FFFFFF",
    "motif": "bande",
    "c2_maillot": "#DA291C"
   },
@@ -1151,7 +1904,7 @@
   "lpf:ATU": {
    "sigle": "ATU",
    "c1": "#6CACE4",
-   "c2": "#4C4C4C",
+   "c2": "#000000",
    "motif": "rayures",
    "c2_maillot": "#FFFFFF"
   },
@@ -1170,7 +1923,7 @@
   "lpf:BEL": {
    "sigle": "BEL",
    "c1": "#6CACE4",
-   "c2": "#4C4C4C",
+   "c2": "#000000",
    "motif": "uni",
    "c2_maillot": "#FFFFFF"
   },
@@ -1194,9 +1947,10 @@
   },
   "lpf:ERC": {
    "sigle": "ERC",
-   "c1": "#000000",
-   "c2": "#FFFFFF",
-   "motif": "rayures"
+   "c1": "#41B2F8",
+   "c2": "#000000",
+   "motif": "rayures",
+   "c2_maillot": "#FFFFFF"
   },
   "lpf:EST": {
    "sigle": "EDLP",
@@ -1261,7 +2015,7 @@
   "lpf:RAC": {
    "sigle": "RAC",
    "c1": "#6CACE4",
-   "c2": "#4C4C4C",
+   "c2": "#000000",
    "motif": "rayures",
    "c2_maillot": "#FFFFFF"
   },
@@ -1292,7 +2046,7 @@
   "lpf:SLO": {
    "sigle": "CASLA",
    "c1": "#003DA5",
-   "c2": "#EE6A71",
+   "c2": "#FFFFFF",
    "motif": "rayures",
    "c2_maillot": "#E30613"
   },
@@ -1305,7 +2059,7 @@
   "lpf:TIG": {
    "sigle": "TIG",
    "c1": "#003DA5",
-   "c2": "#EE6A71",
+   "c2": "#FFFFFF",
    "motif": "bande",
    "c2_maillot": "#E30613"
   },
@@ -1324,7 +2078,7 @@
   "mls:ATL": {
    "sigle": "ATL",
    "c1": "#80000A",
-   "c2": "#8C8C8C",
+   "c2": "#FFFFFF",
    "motif": "rayures",
    "c2_maillot": "#000000"
   },
@@ -1367,7 +2121,7 @@
   "mls:DAL": {
    "sigle": "DAL",
    "c1": "#E81F3E",
-   "c2": "#00286B",
+   "c2": "#000000",
    "motif": "moitié",
    "c2_maillot": "#003DA5"
   },
@@ -1410,14 +2164,14 @@
   "mls:MTL": {
    "sigle": "MTL",
    "c1": "#0033A1",
-   "c2": "#8C8C8C",
+   "c2": "#FFFFFF",
    "motif": "uni",
    "c2_maillot": "#000000"
   },
   "mls:NE": {
    "sigle": "NE",
    "c1": "#0A2240",
-   "c2": "#D32642",
+   "c2": "#FFFFFF",
    "motif": "uni",
    "c2_maillot": "#CE0E2D"
   },
@@ -1460,7 +2214,7 @@
   "mls:RSL": {
    "sigle": "RSL",
    "c1": "#B30838",
-   "c2": "#99B0CD",
+   "c2": "#FFFFFF",
    "motif": "uni",
    "c2_maillot": "#013A81"
   },
@@ -1473,7 +2227,7 @@
   "mls:SEA": {
    "sigle": "SEA",
    "c1": "#5D9741",
-   "c2": "#004070",
+   "c2": "#000000",
    "motif": "uni",
    "c2_maillot": "#005595"
   },
@@ -1498,7 +2252,7 @@
   "mls:TOR": {
    "sigle": "TOR",
    "c1": "#B81137",
-   "c2": "#ABB2B7",
+   "c2": "#FFFFFF",
    "motif": "uni",
    "c2_maillot": "#455560"
   },
@@ -1507,6 +2261,595 @@
    "c1": "#FFFFFF",
    "c2": "#00245E",
    "motif": "uni"
+  },
+  "nations:ALB": {
+   "sigle": "ALB",
+   "c1": "#E30613",
+   "c2": "#000000",
+   "motif": "uni"
+  },
+  "nations:AND": {
+   "sigle": "AND",
+   "c1": "#003DA5",
+   "c2": "#FFD700",
+   "motif": "uni"
+  },
+  "nations:ARM": {
+   "sigle": "ARM",
+   "c1": "#E30613",
+   "c2": "#FFFFFF",
+   "motif": "uni",
+   "c2_maillot": "#F2A800"
+  },
+  "nations:AUT": {
+   "sigle": "AUT",
+   "c1": "#E30613",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nations:AZE": {
+   "sigle": "AZE",
+   "c1": "#00B5E2",
+   "c2": "#000000",
+   "motif": "uni",
+   "c2_maillot": "#E30613"
+  },
+  "nations:BEL": {
+   "sigle": "BEL",
+   "c1": "#E30613",
+   "c2": "#000000",
+   "motif": "uni"
+  },
+  "nations:BIH": {
+   "sigle": "BIH",
+   "c1": "#003DA5",
+   "c2": "#FFD700",
+   "motif": "uni"
+  },
+  "nations:BLR": {
+   "sigle": "BLR",
+   "c1": "#E30613",
+   "c2": "#FFFFFF",
+   "motif": "uni",
+   "c2_maillot": "#00843D"
+  },
+  "nations:BUL": {
+   "sigle": "BUL",
+   "c1": "#FFFFFF",
+   "c2": "#00966E",
+   "motif": "uni"
+  },
+  "nations:CRO": {
+   "sigle": "CRO",
+   "c1": "#FFFFFF",
+   "c2": "#E30613",
+   "motif": "uni"
+  },
+  "nations:CYP": {
+   "sigle": "CYP",
+   "c1": "#003DA5",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nations:CZE": {
+   "sigle": "CZE",
+   "c1": "#E30613",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nations:DEN": {
+   "sigle": "DEN",
+   "c1": "#C8102E",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nations:ENG": {
+   "sigle": "ENG",
+   "c1": "#FFFFFF",
+   "c2": "#00205B",
+   "motif": "uni"
+  },
+  "nations:ESP": {
+   "sigle": "ESP",
+   "c1": "#C60B1E",
+   "c2": "#FFC400",
+   "motif": "uni"
+  },
+  "nations:EST": {
+   "sigle": "EST",
+   "c1": "#0072CE",
+   "c2": "#000000",
+   "motif": "uni"
+  },
+  "nations:FIN": {
+   "sigle": "FIN",
+   "c1": "#FFFFFF",
+   "c2": "#002F6C",
+   "motif": "uni"
+  },
+  "nations:FRA": {
+   "sigle": "FRA",
+   "c1": "#21304D",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nations:FRO": {
+   "sigle": "FRO",
+   "c1": "#FFFFFF",
+   "c2": "#003DA5",
+   "motif": "uni"
+  },
+  "nations:GEO": {
+   "sigle": "GEO",
+   "c1": "#FFFFFF",
+   "c2": "#E30613",
+   "motif": "uni"
+  },
+  "nations:GER": {
+   "sigle": "GER",
+   "c1": "#FFFFFF",
+   "c2": "#000000",
+   "motif": "uni"
+  },
+  "nations:GIB": {
+   "sigle": "GIB",
+   "c1": "#E30613",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nations:GRE": {
+   "sigle": "GRE",
+   "c1": "#FFFFFF",
+   "c2": "#0D5EAF",
+   "motif": "uni"
+  },
+  "nations:HUN": {
+   "sigle": "HUN",
+   "c1": "#CD2A3E",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nations:IRL": {
+   "sigle": "IRL",
+   "c1": "#169B62",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nations:ISL": {
+   "sigle": "ISL",
+   "c1": "#02529C",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nations:ISR": {
+   "sigle": "ISR",
+   "c1": "#FFFFFF",
+   "c2": "#0038B8",
+   "motif": "uni"
+  },
+  "nations:ITA": {
+   "sigle": "ITA",
+   "c1": "#0066B3",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nations:KAZ": {
+   "sigle": "KAZ",
+   "c1": "#00AFCA",
+   "c2": "#000000",
+   "motif": "uni",
+   "c2_maillot": "#FEC50C"
+  },
+  "nations:KOS": {
+   "sigle": "KOS",
+   "c1": "#244AA5",
+   "c2": "#D0A650",
+   "motif": "uni"
+  },
+  "nations:LIE": {
+   "sigle": "LIE",
+   "c1": "#002B7F",
+   "c2": "#FFFFFF",
+   "motif": "uni",
+   "c2_maillot": "#CE1126"
+  },
+  "nations:LTU": {
+   "sigle": "LTU",
+   "c1": "#FDB913",
+   "c2": "#006A44",
+   "motif": "uni"
+  },
+  "nations:LUX": {
+   "sigle": "LUX",
+   "c1": "#EF3340",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nations:LVA": {
+   "sigle": "LVA",
+   "c1": "#9E3039",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nations:MDA": {
+   "sigle": "MDA",
+   "c1": "#003DA5",
+   "c2": "#FFD200",
+   "motif": "uni"
+  },
+  "nations:MKD": {
+   "sigle": "MKD",
+   "c1": "#D20000",
+   "c2": "#FFE600",
+   "motif": "uni"
+  },
+  "nations:MLT": {
+   "sigle": "MLT",
+   "c1": "#E30613",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nations:MNE": {
+   "sigle": "MNE",
+   "c1": "#C40308",
+   "c2": "#FFFFFF",
+   "motif": "uni",
+   "c2_maillot": "#D4AF3A"
+  },
+  "nations:NED": {
+   "sigle": "NED",
+   "c1": "#F36C21",
+   "c2": "#000000",
+   "motif": "uni"
+  },
+  "nations:NIR": {
+   "sigle": "NIR",
+   "c1": "#00843D",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nations:NOR": {
+   "sigle": "NOR",
+   "c1": "#BA0C2F",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nations:POL": {
+   "sigle": "POL",
+   "c1": "#FFFFFF",
+   "c2": "#DC143C",
+   "motif": "uni"
+  },
+  "nations:POR": {
+   "sigle": "POR",
+   "c1": "#C8102E",
+   "c2": "#FFFFFF",
+   "motif": "uni",
+   "c2_maillot": "#046A38"
+  },
+  "nations:ROU": {
+   "sigle": "ROU",
+   "c1": "#FCD116",
+   "c2": "#002B7F",
+   "motif": "uni"
+  },
+  "nations:SCO": {
+   "sigle": "SCO",
+   "c1": "#002060",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nations:SMR": {
+   "sigle": "SMR",
+   "c1": "#5EB6E4",
+   "c2": "#000000",
+   "motif": "uni",
+   "c2_maillot": "#FFFFFF"
+  },
+  "nations:SRB": {
+   "sigle": "SRB",
+   "c1": "#C6363C",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nations:SUI": {
+   "sigle": "SUI",
+   "c1": "#D52B1E",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nations:SVK": {
+   "sigle": "SVK",
+   "c1": "#FFFFFF",
+   "c2": "#0B4EA2",
+   "motif": "uni"
+  },
+  "nations:SVN": {
+   "sigle": "SVN",
+   "c1": "#FFFFFF",
+   "c2": "#005DA4",
+   "motif": "uni"
+  },
+  "nations:SWE": {
+   "sigle": "SWE",
+   "c1": "#FECC02",
+   "c2": "#006AA7",
+   "motif": "uni"
+  },
+  "nations:TUR": {
+   "sigle": "TUR",
+   "c1": "#E30A17",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nations:UKR": {
+   "sigle": "UKR",
+   "c1": "#FFD500",
+   "c2": "#005BBB",
+   "motif": "uni"
+  },
+  "nations:WAL": {
+   "sigle": "WAL",
+   "c1": "#C8102E",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nationschamp:ARG": {
+   "sigle": "ARG",
+   "c1": "#75AADB",
+   "c2": "#000000",
+   "motif": "cerceaux",
+   "c2_maillot": "#FFFFFF"
+  },
+  "nationschamp:AUS": {
+   "sigle": "AUS",
+   "c1": "#FFCD00",
+   "c2": "#00843D",
+   "motif": "uni"
+  },
+  "nationschamp:ENG": {
+   "sigle": "ENG",
+   "c1": "#FFFFFF",
+   "c2": "#C8102E",
+   "motif": "uni"
+  },
+  "nationschamp:FIJ": {
+   "sigle": "FIJ",
+   "c1": "#FFFFFF",
+   "c2": "#000000",
+   "motif": "uni"
+  },
+  "nationschamp:FRA": {
+   "sigle": "FRA",
+   "c1": "#002395",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nationschamp:IRL": {
+   "sigle": "IRL",
+   "c1": "#00843D",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nationschamp:ITA": {
+   "sigle": "ITA",
+   "c1": "#0066B3",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nationschamp:JPN": {
+   "sigle": "JPN",
+   "c1": "#E30613",
+   "c2": "#FFFFFF",
+   "motif": "cerceaux"
+  },
+  "nationschamp:NZL": {
+   "sigle": "NZL",
+   "c1": "#000000",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nationschamp:RSA": {
+   "sigle": "RSA",
+   "c1": "#007A4D",
+   "c2": "#FFB612",
+   "motif": "uni"
+  },
+  "nationschamp:SCO": {
+   "sigle": "SCO",
+   "c1": "#002060",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nationschamp:WAL": {
+   "sigle": "WAL",
+   "c1": "#C8102E",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nba:ATL": {
+   "sigle": "ATL",
+   "c1": "#E03A3E",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nba:BKN": {
+   "sigle": "BKN",
+   "c1": "#000000",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nba:BOS": {
+   "sigle": "BOS",
+   "c1": "#007A33",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nba:CHA": {
+   "sigle": "CHA",
+   "c1": "#1D1160",
+   "c2": "#00788C",
+   "motif": "uni"
+  },
+  "nba:CHI": {
+   "sigle": "CHI",
+   "c1": "#CE1141",
+   "c2": "#000000",
+   "motif": "uni"
+  },
+  "nba:CLE": {
+   "sigle": "CLE",
+   "c1": "#860038",
+   "c2": "#FDBB30",
+   "motif": "uni"
+  },
+  "nba:DAL": {
+   "sigle": "DAL",
+   "c1": "#00538C",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nba:DEN": {
+   "sigle": "DEN",
+   "c1": "#0E2240",
+   "c2": "#FEC524",
+   "motif": "uni"
+  },
+  "nba:DET": {
+   "sigle": "DET",
+   "c1": "#C8102E",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nba:GSW": {
+   "sigle": "GSW",
+   "c1": "#1D428A",
+   "c2": "#FFC72C",
+   "motif": "uni"
+  },
+  "nba:HOU": {
+   "sigle": "HOU",
+   "c1": "#CE1141",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nba:IND": {
+   "sigle": "IND",
+   "c1": "#002D62",
+   "c2": "#FDBB30",
+   "motif": "uni"
+  },
+  "nba:LAC": {
+   "sigle": "LAC",
+   "c1": "#C8102E",
+   "c2": "#FFFFFF",
+   "motif": "uni",
+   "c2_maillot": "#1D428A"
+  },
+  "nba:LAL": {
+   "sigle": "LAL",
+   "c1": "#552583",
+   "c2": "#FDB927",
+   "motif": "uni"
+  },
+  "nba:MEM": {
+   "sigle": "MEM",
+   "c1": "#5D76A9",
+   "c2": "#12173F",
+   "motif": "uni"
+  },
+  "nba:MIA": {
+   "sigle": "MIA",
+   "c1": "#98002E",
+   "c2": "#F9A01B",
+   "motif": "uni"
+  },
+  "nba:MIL": {
+   "sigle": "MIL",
+   "c1": "#00471B",
+   "c2": "#EEE1C6",
+   "motif": "uni"
+  },
+  "nba:MIN": {
+   "sigle": "MIN",
+   "c1": "#0C2340",
+   "c2": "#78BE20",
+   "motif": "uni"
+  },
+  "nba:NOP": {
+   "sigle": "NOP",
+   "c1": "#0C2340",
+   "c2": "#FFFFFF",
+   "motif": "uni",
+   "c2_maillot": "#C8102E"
+  },
+  "nba:NYK": {
+   "sigle": "NYK",
+   "c1": "#006BB6",
+   "c2": "#FFFFFF",
+   "motif": "uni",
+   "c2_maillot": "#F58426"
+  },
+  "nba:OKC": {
+   "sigle": "OKC",
+   "c1": "#007AC1",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nba:ORL": {
+   "sigle": "ORL",
+   "c1": "#0077C0",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nba:PHI": {
+   "sigle": "PHI",
+   "c1": "#006BB6",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nba:PHX": {
+   "sigle": "PHX",
+   "c1": "#1D1160",
+   "c2": "#E56020",
+   "motif": "uni"
+  },
+  "nba:POR": {
+   "sigle": "POR",
+   "c1": "#E03A3E",
+   "c2": "#000000",
+   "motif": "uni"
+  },
+  "nba:SAC": {
+   "sigle": "SAC",
+   "c1": "#5A2D81",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nba:SAS": {
+   "sigle": "SAS",
+   "c1": "#000000",
+   "c2": "#C4CED4",
+   "motif": "uni"
+  },
+  "nba:TOR": {
+   "sigle": "TOR",
+   "c1": "#CE1141",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nba:UTA": {
+   "sigle": "UTA",
+   "c1": "#002B5C",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "nba:WAS": {
+   "sigle": "WAS",
+   "c1": "#002B5C",
+   "c2": "#FFFFFF",
+   "motif": "uni",
+   "c2_maillot": "#E31837"
   },
   "proleague:AND": {
    "sigle": "RSCA",
@@ -1613,7 +2956,7 @@
   "proleague:ZWA": {
    "sigle": "ZWA",
    "c1": "#E30613",
-   "c2": "#002E15",
+   "c2": "#FFFFFF",
    "motif": "uni",
    "c2_maillot": "#00843D"
   },
@@ -1638,7 +2981,7 @@
   "saudi:ETT": {
    "sigle": "ETT",
    "c1": "#00843D",
-   "c2": "#4F0207",
+   "c2": "#FFFFFF",
    "motif": "uni",
    "c2_maillot": "#E30613"
   },
@@ -1735,14 +3078,14 @@
   "seriea:BOL": {
    "sigle": "BOL",
    "c1": "#1A2F48",
-   "c2": "#BE6067",
+   "c2": "#FFFFFF",
    "motif": "rayures",
    "c2_maillot": "#A21C26"
   },
   "seriea:CAG": {
    "sigle": "CAG",
    "c1": "#A50E2D",
-   "c2": "#99A7B9",
+   "c2": "#FFFFFF",
    "motif": "moitié",
    "c2_maillot": "#002350"
   },
@@ -1767,7 +3110,7 @@
   "seriea:GEN": {
    "sigle": "GEN",
    "c1": "#A6192E",
-   "c2": "#99A7B4",
+   "c2": "#FFFFFF",
    "motif": "moitié",
    "c2_maillot": "#002244"
   },
@@ -1850,17 +3193,53 @@
    "c2": "#F26B21",
    "motif": "bande"
   },
+  "sixnations:ENG": {
+   "sigle": "ENG",
+   "c1": "#FFFFFF",
+   "c2": "#C8102E",
+   "motif": "uni"
+  },
+  "sixnations:FRA": {
+   "sigle": "FRA",
+   "c1": "#002395",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "sixnations:IRL": {
+   "sigle": "IRL",
+   "c1": "#00843D",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "sixnations:ITA": {
+   "sigle": "ITA",
+   "c1": "#0066B3",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "sixnations:SCO": {
+   "sigle": "SCO",
+   "c1": "#002060",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "sixnations:WAL": {
+   "sigle": "WAL",
+   "c1": "#C8102E",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
   "superlig:ALA": {
    "sigle": "ALA",
    "c1": "#F58220",
-   "c2": "#005C2B",
+   "c2": "#000000",
    "motif": "uni",
    "c2_maillot": "#00843D"
   },
   "superlig:AMD": {
    "sigle": "AMD",
    "c1": "#E30613",
-   "c2": "#002E15",
+   "c2": "#FFFFFF",
    "motif": "uni",
    "c2_maillot": "#00843D"
   },
@@ -1945,7 +3324,7 @@
   "superlig:RIZ": {
    "sigle": "RIZ",
    "c1": "#00843D",
-   "c2": "#002563",
+   "c2": "#FFFFFF",
    "motif": "uni",
    "c2_maillot": "#003DA5"
   },
@@ -1963,7 +3342,7 @@
   },
   "thaileague:AYU": {
    "sigle": "AYU",
-   "c1": "#E30613",
+   "c1": "#031F47",
    "c2": "#FFFFFF",
    "motif": "uni"
   },
@@ -1987,8 +3366,8 @@
   },
   "thaileague:CRU": {
    "sigle": "CRU",
-   "c1": "#003DA5",
-   "c2": "#FFFFFF",
+   "c1": "#FF5F00",
+   "c2": "#000000",
    "motif": "uni"
   },
   "thaileague:LAM": {
@@ -1999,8 +3378,8 @@
   },
   "thaileague:PAT": {
    "sigle": "PAT",
-   "c1": "#00843D",
-   "c2": "#FFFFFF",
+   "c1": "#FFF200",
+   "c2": "#009A40",
    "motif": "uni"
   },
   "thaileague:POR": {
@@ -2011,13 +3390,13 @@
   },
   "thaileague:PTP": {
    "sigle": "PTP",
-   "c1": "#E30613",
+   "c1": "#EC6A2C",
    "c2": "#000000",
    "motif": "uni"
   },
   "thaileague:RAT": {
    "sigle": "RAT",
-   "c1": "#003DA5",
+   "c1": "#FB5503",
    "c2": "#FFFFFF",
    "motif": "uni"
   },
@@ -2041,20 +3420,107 @@
   },
   "thaileague:SUK": {
    "sigle": "SUK",
-   "c1": "#FFD700",
-   "c2": "#E30613",
+   "c1": "#801322",
+   "c2": "#FFD700",
    "motif": "uni"
   },
   "thaileague:TBU": {
-   "sigle": "BGU",
-   "c1": "#F58220",
-   "c2": "#003DA5",
+   "sigle": "TBU",
+   "c1": "#EF0000",
+   "c2": "#FFFFFF",
    "motif": "uni"
   },
   "thaileague:UTH": {
    "sigle": "UTH",
-   "c1": "#7B2D8E",
+   "c1": "#FF0000",
+   "c2": "#000000",
+   "motif": "uni"
+  },
+  "top14:AB": {
+   "sigle": "AB",
+   "c1": "#6CACE4",
+   "c2": "#000000",
+   "motif": "uni",
+   "c2_maillot": "#FFFFFF"
+  },
+  "top14:ASM": {
+   "sigle": "ASM",
+   "c1": "#FFD700",
+   "c2": "#003DA5",
+   "motif": "uni"
+  },
+  "top14:CO": {
+   "sigle": "CO",
+   "c1": "#003DA5",
    "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "top14:LOU": {
+   "sigle": "LOU",
+   "c1": "#E30613",
+   "c2": "#000000",
+   "motif": "uni"
+  },
+  "top14:MHR": {
+   "sigle": "MHR",
+   "c1": "#003DA5",
+   "c2": "#F58220",
+   "motif": "uni"
+  },
+  "top14:R92": {
+   "sigle": "R92",
+   "c1": "#6CACE4",
+   "c2": "#000000",
+   "motif": "cerceaux",
+   "c2_maillot": "#FFFFFF"
+  },
+  "top14:RCT": {
+   "sigle": "RCT",
+   "c1": "#E30613",
+   "c2": "#000000",
+   "motif": "uni"
+  },
+  "top14:RCV": {
+   "sigle": "RCV",
+   "c1": "#003DA5",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "top14:SF": {
+   "sigle": "SF",
+   "c1": "#E5007E",
+   "c2": "#000000",
+   "motif": "uni",
+   "c2_maillot": "#003DA5"
+  },
+  "top14:SP": {
+   "sigle": "SP",
+   "c1": "#00843D",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "top14:SR": {
+   "sigle": "SR",
+   "c1": "#FFD700",
+   "c2": "#000000",
+   "motif": "uni"
+  },
+  "top14:ST": {
+   "sigle": "ST",
+   "c1": "#E30613",
+   "c2": "#000000",
+   "motif": "uni"
+  },
+  "top14:UBB": {
+   "sigle": "UBB",
+   "c1": "#7A0026",
+   "c2": "#FFFFFF",
+   "motif": "uni"
+  },
+  "top14:USAP": {
+   "sigle": "USAP",
+   "c1": "#E30613",
+   "c2": "#FFD700",
    "motif": "uni"
   },
   "vleague:BNI": {
@@ -2076,9 +3542,9 @@
    "motif": "uni"
   },
   "vleague:DNA": {
-   "sigle": "SHB",
-   "c1": "#FFFFFF",
-   "c2": "#003DA5",
+   "sigle": "DNA",
+   "c1": "#FF6000",
+   "c2": "#000000",
    "motif": "uni"
   },
   "vleague:DNI": {
@@ -2090,7 +3556,7 @@
   "vleague:HAG": {
    "sigle": "HAGL",
    "c1": "#FFFFFF",
-   "c2": "#DC751D",
+   "c2": "#000000",
    "motif": "uni",
    "c2_maillot": "#F58220"
   },
@@ -2109,7 +3575,7 @@
   "vleague:HTI": {
    "sigle": "HLHT",
    "c1": "#F58220",
-   "c2": "#4C4C4C",
+   "c2": "#000000",
    "motif": "uni",
    "c2_maillot": "#FFFFFF"
   },
@@ -2132,7 +3598,7 @@
    "motif": "uni"
   },
   "vleague:TCV": {
-   "sigle": "VTL",
+   "sigle": "TCV",
    "c1": "#E30613",
    "c2": "#FFFFFF",
    "motif": "uni"
