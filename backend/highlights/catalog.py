@@ -215,6 +215,14 @@ SOURCES = [
            tail=r"[-|\s]*PAOK TV\s*$"),
     Source("aek", "AEK FC", "UCX8HprRO1BYnQ6Mu2nB9VsQ", "el", "GR", ("gsl",), this_season_only=True, only=("gsl",),
            tail=r"[-|\s]*(ΑΕΚ|AEK) F\.?C\.?\s*$"),
+    # More versions for a league that seldom has two (the user to scope, 14 Dec 2026, perimetre/propositions/
+    # 2026-12-14-chaines-ligues-une-version.md). Novasports (Greece only) posts one video a game, « Ατρόμητος -
+    # Ολυμπιακός: 1-2 (MD 14, 13/12/2026) », and the Premier League, Bundesliga, Eredivisie... in Greek: its
+    # Super League only. Panathinaikos posts « Panathinaikos v Aris (SLGR) | Highlights 06.12.26 », open everywhere.
+    Source("novasports", "Novasports", "UCEIbXco8hU9oDHXGo1kwIlA", "el", "GR", ("gsl",), score_titles=True, this_season_only=True,
+           only=("gsl",)),
+    Source("pao", "Panathinaikos FC", "UCvDGYaeFq9sBdj0cGnZ_Uhg", "el", "GR", ("gsl",), this_season_only=True,
+           only=("gsl",)),
     # --- Dutch -----------------------------------------------------------
     Source("espnnl", "ESPN NL", "UCXnPiEv1DoUCDAqDUXT9shQ", "nl", "NL", ("eredivisie",)),
     # --- Turkish ---------------------------------------------------------
@@ -234,6 +242,12 @@ SOURCES = [
     Source("ligamx", "LIGA BBVA MX", "UCq8BPLXtFeiSFOvmJrknWGg", "es", "MX", ("ligamx",), True, score_titles=True,
            check_description=False),
     Source("mls", "Major League Soccer", "UCSZbXT5TLLW_i-5W8FZpFsg", "en", "US", ("mls",), True),
+    # The same, in Spanish (« Resumen de Partido: Vancouver Whitecaps FC vs. St. Louis CITY SC | … »), open everywhere.
+    Source("mlses", "MLS Español", "UCiI2VXTiJW0erXRuuuo2ahQ", "es", "INT", ("mls",), True),
+    # TV Azteca (Mexico only): the Liga MX games it airs, « Resumen | Cruz Azul vs Chivas | … | Liga MX » and
+    # « RESUMEN EXTENDIDO »; not its halves (« RESUMEN PRIMER/SEGUNDO TIEMPO »).
+    Source("aztecadeportes", "TV Azteca Deportes", "UCe3Ev4a4Sm9L5aO9sJJ_WXw", "es", "MX", ("ligamx",),
+           check_description=False, title_must=r"^(?!.*\b(primer|segundo) tiempo\b)"),
     Source("lpf", "Liga Profesional de Fútbol", "UCJmCVoUfCBQb9lcfXIS8nXQ", "es", "AR", ("lpf",), True,
            score_titles=True, check_description=False),
     Source("getv", "ge tv", "UCgCKagVhzGnZcuP9bSMgMCg", "pt", "BR", ("brasileirao",)),
