@@ -44,7 +44,8 @@ def test_annotate_rounds_and_clubs():
     rounds.annotate(db, feed, k + 86400)
     assert feed["matches"][0]["round"] == {"md": 13}
     assert "round" not in feed["matches"][1]
-    assert feed["leagues"][0]["teams"] == [["SB29", "Brest"], ["SRFC", "Rennes"]]
+    assert [t[:2] for t in feed["leagues"][0]["teams"]] == [["SB29", "Brest"], ["SRFC", "Rennes"]]
+    assert feed["leagues"][0]["teams"][0][2:] == ["SB29", "#E30613", "#FFFFFF"]  # its badge (badges.py)
 
 
 def test_j1_schedule_page(monkeypatch):

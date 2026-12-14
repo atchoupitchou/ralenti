@@ -22,6 +22,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from . import calendars
 from .alt_names import ALT_NAMES
+from .badges import with_badge
 from .classify import team_name
 from .teams import TEAMS
 
@@ -172,7 +173,7 @@ def annotate(db: sqlite3.Connection, feed: dict, now: int) -> None:
             {k: team_name(lg["key"], k) for k in TEAMS[lg["key"]]} if lg["key"] in FULL_TABLES
             else {k: team_name(lg["key"], k) for k in seen.get(lg["key"], {})})
         if clubs:
-            lg["teams"] = sorted(([k, n] for k, n in clubs.items()), key=lambda t: t[1].casefold())
+            lg["teams"] = sorted((with_badge(lg["key"], k, n) for k, n in clubs.items()), key=lambda t: t[1].casefold())
             # Their other names (initials, nicknames, by language), for the apps' searches (the user via UX).
             alt = {k: ALT_NAMES[cid] for k in clubs if (cid := k if ":" in k else f'{lg["key"]}:{k}') in ALT_NAMES}
             if alt:
@@ -180,6 +181,6 @@ def annotate(db: sqlite3.Connection, feed: dict, now: int) -> None:
             want = SIZES.get(lg["key"])
             if want and len(clubs) != want:
                 log.warning("%s: %d clubs this season, %d expected: %s", lg["key"], len(clubs), want,
-                            ", ".join(n for _, n in lg["teams"]))
+                            ", ".join(t[1] for t in lg["teams"]))
         leagues.append(lg)
     feed["leagues"] = leagues
