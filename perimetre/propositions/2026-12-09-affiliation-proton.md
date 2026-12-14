@@ -190,3 +190,5 @@ pour laisser l'audience progresser d'elle-même. Ce jour-là, périmètre :
 - relève de nouveau les chiffres de la page France ;
 - relève l'audience dans Web Analytics, en même temps que l'étude de trafic ;
 - ajoute au texte une ligne d'audience si le chiffre aide le dossier.
+
+2026-12-14 : après l’estimation de périmètre (environ une chance sur deux), l’utilisateur décide d’envoyer le recours aujourd’hui (« allons y alors »). Il l’envoie lui-même à partners@proton.me, avec la version du 14 décembre ci-dessus. Si Proton refuse, nouvelle demande vers la mi-janvier 2027, avec un chiffre d’audience.
