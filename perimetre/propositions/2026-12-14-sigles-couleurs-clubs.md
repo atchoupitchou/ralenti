@@ -56,6 +56,24 @@ Côté android et web, l'affichage.
 
 **Maquettes d'ux :** https://claude.ai/artifact/5wmESwebRfEW8h7FGq7wq2
 
+## La table (14 décembre)
+`perimetre/clubs/pastilles.json` : **les 589 équipes du flux** (650 avec les coupes), mêmes clés que
+`leagues[].teams`. Chaque équipe : sigle, c1 (fond), c2 (sigle et liseré), motif (gardé, non
+affiché) ; `c2_maillot` quand la 2e couleur du club ne passe pas le contraste et que c2 est devenu
+blanc ou noir (règle d'ux : jamais de teinte inventée).
+
+**Méthode :** couleurs du maillot domicile et sigles d'usage écrits équipe par équipe, puis
+comparés au maillot relevé dans Wikipedia (370 équipes). 129 écarts : la plupart viennent des
+maillots dessinés en image dans Wikipedia (Barcelone, Inter, PSV, Celtic) ; 15 vraies corrections
+faites (Édimbourg, Newcastle rugby, Inter Escaldes, Iraklis, Kifisia, Estudiantes de Río Cuarto,
+Đà Nẵng, 7 clubs thaïlandais).
+
+**Encore incertains, à revoir au premier relevé :** Zebre, Egnatia, Sabah, Atlético San Luis,
+Juárez, Alverca, Andorre, Kazakhstan, NEOM, Al Diriyah, Hồng Lĩnh Hà Tĩnh, Ninh Bình. Ce sont des
+équipes peu regardées : une couleur imparfaite y reste meilleure que le tirage au hasard actuel.
+
+**Tenue :** au relevé du lundi, les équipes nouvelles du flux (promotions, coupes) sont ajoutées.
+
 ## Décision
 2026-12-14, l'utilisateur, relayé par ux : « oui, sigle d'usage et pastille A ».
 - Sigle : celui qu'utilisent les supporters ; à défaut, le code de 3 lettres.
