@@ -96,3 +96,19 @@ def test_tff_down_stops_the_checks_for_the_run(monkeypatch):
     budget = [40]
     assert not any(schedules._confirmed(db, str(i), (1, 0), budget) for i in range(5))
     assert calls == ["0"]
+
+
+def test_a_super_lig_game_wikipedia_has_not_scored_takes_the_tff_report(monkeypatch):
+    # 14 Dec 2026: Wikipedia stopped at round 12; the TFF's reports had rounds 13 to 15 (UX's evening round).
+    import sqlite3
+    from highlights import schedules
+    db = sqlite3.connect(":memory:")
+    db.execute("CREATE TABLE meta (k TEXT PRIMARY KEY, v TEXT)")
+    ko = 1_796_065_200  # 30 Nov 2026, 21:00 in Turkey
+    reports = {"1": (1, 1, ko), "2": (None, None, ko), "3": (2, 0, ko)}
+    calls = []
+    monkeypatch.setattr(schedules, "tff_report", lambda mid: calls.append(mid) or reports[mid])
+    assert schedules._tff_result(db, "1", ko + 3 * 3600, [5]) == (1, 1, ko)
+    assert schedules._tff_result(db, "1", ko + 3 * 3600, [0]) == (1, 1, ko) and calls == ["1"]  # read once
+    assert schedules._tff_result(db, "2", ko + 3 * 3600, [5]) is None  # not played
+    assert schedules._tff_result(db, "3", ko + 3600, [5]) is None  # under way: no live score

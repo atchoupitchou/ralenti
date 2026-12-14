@@ -189,8 +189,9 @@ def superlig(now: datetime) -> list[tuple]:
 TFF_CHECKS = 40  # TFF match reports read per run at most (108 the first time, then about nine a week)
 
 
-def tff_score(mid: str) -> tuple[int, int] | None:
-    """The final score on the Turkish federation's match report (tff.org, the id Wikipedia links to)."""
+def tff_report(mid: str) -> tuple[int | None, int | None, int | None]:
+    """The Turkish federation's match report (tff.org, the id Wikipedia links to): home and away score (None
+    before the game) and the kickoff (« 30.11.2026 - 21:00 », Turkey's time)."""
     import re
     req = urllib.request.Request(f"https://www.tff.org/Default.aspx?pageID=29&macID={mid}",
                                  headers={"User-Agent": "Mozilla/5.0 (ralenti)"})
@@ -200,7 +201,41 @@ def tff_score(mid: str) -> tuple[int, int] | None:
     # The away score has no id of its own: the first number after the away team's link, before the match code.
     rest = re.search(r'lnkTakim2"[^>]*>.*?</a>(.*?)Ma\S Kodu', page, re.S)
     away = re.search(r">\s*(\d+)\s*<", rest.group(1)) if rest else None
-    return (int(home.group(1)), int(away.group(1))) if home and away else None
+    day = re.search(r'lblTarih"[^>]*>\s*(\d{1,2})\.(\d{1,2})\.(\d{4})\s*-\s*(\d{1,2}):(\d\d)', page)  # « 6.12.2026 - 13:30 »
+    kickoff = None
+    if day:
+        d, mo, y, h, mi = (int(x) for x in day.groups())
+        kickoff = int(datetime(y, mo, d, h, mi, tzinfo=timezone(timedelta(hours=3))).timestamp())
+    return (int(home.group(1)) if home and away else None, int(away.group(1)) if home and away else None, kickoff)
+
+
+def tff_score(mid: str) -> tuple[int, int] | None:
+    """The final score on the TFF's match report."""
+    sh, sa, _ = tff_report(mid)
+    return None if sh is None else (sh, sa)
+
+
+def _tff_result(db: sqlite3.Connection, mid: str, now: int, budget: list[int]) -> tuple[int, int, int] | None:
+    """A played Süper Lig game Wikipedia has not scored yet (14 Dec 2026: nothing after round 12): its score and
+    kickoff from the TFF's report, kept once the game is over (2 h 30 after its kickoff, never a live score)."""
+    k = f"tffrep:{mid}"
+    seen = db.execute("SELECT v FROM meta WHERE k=?", (k,)).fetchone()
+    if seen:
+        sh, sa, ko = (int(x) for x in seen[0].split(","))
+        return sh, sa, ko
+    if budget[0] <= 0:
+        return None
+    budget[0] -= 1
+    try:
+        sh, sa, ko = tff_report(mid)
+    except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+        log.warning("tff.org %s: %s; no more reports this run", mid, exc)
+        budget[0] = 0
+        return None
+    if sh is None or ko is None or now < ko + 9000:
+        return None
+    db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (k, f"{sh},{sa},{ko}"))
+    return sh, sa, ko
 
 
 def _confirmed(db: sqlite3.Connection, mid: str, score: tuple[int, int], budget: list[int]) -> bool:
@@ -346,6 +381,18 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
         # The latest first: the TFF's reports are read a few at a time, and the pages begin with the last rounds.
         for gid, kickoff, md, stage, home, away, *result in sorted(games, key=lambda g: -g[1]):
             status, sh, sa = result or (None, None, None)
+            if league == "superlig" and None in (sh, sa) and str(gid).isdigit() and kickoff <= now:
+                got = _tff_result(db, str(gid), now, budget)
+                if got:  # the TFF's own report: no other source to confirm against
+                    sh, sa, kickoff = got
+                    hk, ak = _key(league, home), _key(league, away)
+                    db.execute("INSERT OR REPLACE INTO ext_matches (id, league, kickoff, matchday, stage, home_key, "
+                               "away_key, updated, status, score_home, score_away, home_name, away_name) "
+                               "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                               (f"{league}:{gid}", league, kickoff, md, stage, hk, ak, now, "FINISHED", sh, sa,
+                                home[-1] or home[0], away[-1] or away[0]))
+                    stored += 1
+                    continue
             if league not in EXT_PAGES or None in (sh, sa):
                 status, sh, sa = None, None, None
             elif league == "superlig" and not _confirmed(db, str(gid), (sh, sa), budget):
