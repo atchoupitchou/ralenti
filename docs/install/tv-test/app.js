@@ -1782,12 +1782,12 @@
         el("span", null, inPlace() ? t("web_none_in", inPlace()) : t("web_none_here")),
         button({ class: "btn ghost", "data-key": "to-vpn", onclick: function () { go("#/vpn"); } },
           vpnState() === "on" ? t("vpn_change_country") : t("vpn_headline"))) : null,
-      // Share first; no Open on YouTube among the actions (the player has its own link) (UX).
+      // Share first; no Open on YouTube among the actions (the player has its own link), no full screen
+      // (the player has its own; ours trapped the iPhone home-screen app, the user 14 Dec) (UX).
       // On a TV, as before: only YouTube, for the TVs that hand videos to their YouTube app.
       TV ? (playing ? el("div", { class: "actions" }, el("a", { class: "btn ghost focusable", "data-key": "yt", href: ytUrl(cur.id), rel: "noopener" }, t("web_open_youtube"))) : null)
       : el("div", { class: "actions" },
         canShare() ? button({ class: "btn", "data-key": "share", onclick: function () { share(m); } }, t("web_share")) : null,
-        noneHere ? null : button({ class: "btn ghost", "data-key": "full", onclick: fullscreen }, t("web_fullscreen")),
         button({ class: "btn" + (canShare() ? " ghost" : ""), "data-key": "copy", onclick: function () { copyLink(m); } }, t("web_copy_link"))),
       TV && playing ? el("div", { class: "hint" }, t("web_remote")) : null
     ]);
@@ -2030,13 +2030,6 @@
   function seek(sec) {
     var p = player.yt; if (!p || !p.getCurrentTime) return;
     p.seekTo(Math.max(0, p.getCurrentTime() + sec), true);
-  }
-  function fullscreen() {
-    var s = player.stageEl; if (!s) return;
-    var req = s.requestFullscreen || s.webkitRequestFullscreen;
-    if (req) { req.call(s); return; }
-    // iPhone Safari has no element full screen: YouTube's own button does it (controls=1, fs=1).
-    s.classList.toggle("full");
   }
 
   // ---------- Settings ----------
