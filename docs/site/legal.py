@@ -26,7 +26,7 @@ N_LANGS = len(vpn.LANGS)  # the languages the site and the app speak in public (
 EDITOR = "Antoine Nguyen"
 # --anonymous: the same notice without the name (allowed while the publishing is not professional).
 ANONYMOUS = "--anonymous" in sys.argv
-MAIL = '<a href="mailto:contact@ralenti.app">contact@ralenti.app</a>'
+MAIL = '<!--email_off--><a href="mailto:contact@ralenti.app">contact@ralenti.app</a><!--/email_off-->'  # Cloudflare's Email Obfuscation leaves it readable without JavaScript
 
 # The day the texts last changed: the privacy page shows it. Move it when a text changes.
 UPDATED = (2026, 12, 11)

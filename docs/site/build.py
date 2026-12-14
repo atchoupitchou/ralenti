@@ -2596,7 +2596,7 @@ PRIVACY_APP_PAGE = """<!DOCTYPE html>
 
 <h2>Changes and contact</h2>
 <p>If this policy changes, this page will say so and its date will change.</p>
-<p>Questions: <a href="mailto:contact@ralenti.app">contact@ralenti.app</a></p>
+<p>Questions: <!--email_off--><a href="mailto:contact@ralenti.app">contact@ralenti.app</a><!--/email_off--></p>
 </main>
 </body>
 </html>
