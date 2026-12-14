@@ -1435,7 +1435,12 @@
    *  that opened the page may come twice: nothing for a second (MatchScreen.kt). */
   function tvPlay(m, v) {
     if (Date.now() - tvOpenedAt < 1000) return;
-    if (!triable(v)) { toast(t("player_fallback")); toYouTube(v.id); return; }
+    if (!triable(v)) {
+      // The channel's name when the feed knows it, as on the « Voir sur YouTube » poster.
+      var src = feed && feed.sources && feed.sources[v.src];
+      toast(src && src.name ? t("player_fallback", src.name) : t("player_opening"));
+      toYouTube(v.id); return;
+    }
     // Started here, inside the key press: a TV browser lets a video start only close to one (UX, Tizen 10).
     tvStart(m, v, true);
     go("#/m/" + encodeURIComponent(m.id) + "/p/" + encodeURIComponent(v.id));
