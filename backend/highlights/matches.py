@@ -89,8 +89,11 @@ UEFA_GAMES = {"uel": 14, "uecl": 2019, "unl": 2014}
 UEFA_DETAILS = {"ucl": 1, **UEFA_GAMES}
 # Leagues whose pages come from ext_matches (schedules.py), with the source of their scores (14 Dec 2026, same step).
 EXT_PAGES = {"mls": "mlssoccer.com", "saudi": "spl.com.sa", "j1": "j-league.or.jp", "superlig": "tff.org"}
-# Every competition with match pages.
-ALL = [*COMPETITIONS, *UEFA_GAMES, *EXT_PAGES]
+# Games kept, pages not yet: the Nations League waits for its rounds cut by league A to D (the user to scope, 14 Dec
+# 2026: « oui, découpe par ligue et publie les 4 autres »; scope opens it).
+HELD = {"unl"}
+# Every competition with match pages (the install site links them: docs/site/build.py, leagues_with_pages).
+ALL = [lg for lg in (*COMPETITIONS, *UEFA_GAMES, *EXT_PAGES) if lg not in HELD]
 _UEFA_STATUS = {"FINISHED": "FINISHED", "LIVE": "IN_PLAY", "UPCOMING": "TIMED"}
 _UEFA_STAGE = {"league phase": "LEAGUE_STAGE", "knock-out play-off": "PLAYOFFS", "play-offs": "PLAYOFFS",
                "round of 16": "LAST_16", "quarter-finals": "QUARTER_FINALS", "semi-finals": "SEMI_FINALS",
