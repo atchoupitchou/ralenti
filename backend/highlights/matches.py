@@ -63,6 +63,17 @@ CREATE TABLE IF NOT EXISTS fd_standings (
 -- What the organiser's own API adds to a game (UEFA for the Champions League): stadium, scorers.
 -- Each club's home ground, from football-data.org's teams (once a day per league): the stadium of
 -- a game is the home club's, unless perimetre/stades.json says otherwise.
+-- The games of the competitions football-data.org leaves out, from the organisers' own sites (schedules.py);
+-- status and score only for those with match pages (EXT_PAGES).
+CREATE TABLE IF NOT EXISTS ext_matches (
+    id TEXT PRIMARY KEY,      -- "<league>:<the organiser's match id>"
+    league TEXT NOT NULL,
+    kickoff INTEGER NOT NULL,
+    matchday INTEGER,
+    stage TEXT,               -- NULL in a league's regular rounds, else as football-data.org names it
+    home_key TEXT, away_key TEXT,
+    updated INTEGER NOT NULL
+);
 CREATE TABLE IF NOT EXISTS fd_venues (
     team_id INTEGER PRIMARY KEY, league TEXT NOT NULL, venue TEXT, updated INTEGER NOT NULL
 );
@@ -73,10 +84,13 @@ CREATE TABLE IF NOT EXISTS org_details (
 # The organiser's API for a competition with match pages: UEFA's competition id.
 # The cups football-data.org's free plan leaves out, whole from UEFA (games, scores, stadium, scorers):
 # UEFA's competition id. Their games go in fd_matches under -<UEFA's id>, so that no id meets football-data's.
-UEFA_GAMES = {"uel": 14, "uecl": 2019}
+# The Nations League too since 14 Dec 2026 (step 1 of scope's 2026-12-14-pages-match-toutes-competitions.md).
+UEFA_GAMES = {"uel": 14, "uecl": 2019, "unl": 2014}
 UEFA_DETAILS = {"ucl": 1, **UEFA_GAMES}
+# Leagues whose pages come from ext_matches (schedules.py), with the source of their scores (14 Dec 2026, same step).
+EXT_PAGES = {"mls": "mlssoccer.com", "saudi": "spl.com.sa", "j1": "j-league.or.jp", "superlig": "tff.org"}
 # Every competition with match pages.
-ALL = [*COMPETITIONS, *UEFA_GAMES]
+ALL = [*COMPETITIONS, *UEFA_GAMES, *EXT_PAGES]
 _UEFA_STATUS = {"FINISHED": "FINISHED", "LIVE": "IN_PLAY", "UPCOMING": "TIMED"}
 _UEFA_STAGE = {"league phase": "LEAGUE_STAGE", "knock-out play-off": "PLAYOFFS", "play-offs": "PLAYOFFS",
                "round of 16": "LAST_16", "quarter-finals": "QUARTER_FINALS", "semi-finals": "SEMI_FINALS",
@@ -101,6 +115,20 @@ def ensure_schema(db: sqlite3.Connection) -> None:
             db.execute(f"ALTER TABLE fd_matches ADD COLUMN {c}")
         db.execute("DELETE FROM meta WHERE k LIKE 'fd_fetched:%'")
         db.commit()
+    ext = {r[1] for r in db.execute("PRAGMA table_info(ext_matches)")}
+    if "status" not in ext:  # added 14 Dec 2026, for the pages of EXT_PAGES
+        for c in ("status TEXT", "score_home INTEGER", "score_away INTEGER", "home_name TEXT", "away_name TEXT"):
+            db.execute(f"ALTER TABLE ext_matches ADD COLUMN {c}")
+        db.execute("DELETE FROM meta WHERE k LIKE 'ext_fetched:%'")  # fetch again to fill them
+        db.commit()
+    # Every game the match pages read: football-data's and UEFA's, then those of EXT_PAGES (a game not over is TIMED).
+    db.execute("DROP VIEW IF EXISTS temp.games")
+    db.execute(
+        "CREATE TEMP VIEW games AS SELECT id, league, kickoff, matchday, status, home_id, home_name, home_key, away_id, "
+        "away_name, away_key, score_home, score_away, updated, stage, utc_offset, ht_home, ht_away, referee FROM fd_matches "
+        "UNION ALL SELECT id, league, kickoff, matchday, COALESCE(status, 'TIMED'), NULL, home_name, home_key, NULL, "
+        "away_name, away_key, score_home, score_away, updated, stage, NULL, NULL, NULL, NULL FROM ext_matches "
+        f"WHERE league IN ({','.join(repr(k) for k in EXT_PAGES)})")
 
 
 def slugify(text: str) -> str:
@@ -118,7 +146,9 @@ def team_key(league: str, team: dict) -> str | None:
         norm = normalize(name)
         # Longest alias first, as the classifier does: "paris fc" before "paris".
         for m in _ALIAS_RE.finditer(norm):
-            if league in CUPS:
+            if league == "unl":  # national teams: "nations:FRA", as the classifier gives them
+                keys = [f"nations:{k}" for lg, k in _ALIASES[m.group(1)] if lg == "nations"]
+            elif league in CUPS:
                 keys = [f"{lg}:{k}" for lg, k in _ALIASES[m.group(1)]
                         if lg not in _NOT_FOOTBALL and lg != "nations"]
             else:
@@ -306,7 +336,8 @@ def fetch_uefa(db: sqlite3.Connection, now: int | None = None) -> int:
             for m in page:
                 rnd = m.get("round") or {}
                 stage = _UEFA_STAGE.get(((rnd.get("metaData") or {}).get("name") or "").lower())
-                if rnd.get("phase") == "QUALIFYING" or not stage:
+                # The Nations League's play-offs between its leagues are "qualifying" for UEFA, but its own games
+                if (rnd.get("phase") == "QUALIFYING" and league != "unl") or not stage:
                     continue
                 home, away = m.get("homeTeam") or {}, m.get("awayTeam") or {}
                 names = [(t.get("internationalName"), ((t.get("translations") or {}).get("displayName") or {}).get("EN"))
@@ -428,7 +459,7 @@ def playable(v: dict) -> bool:
 def round_of(g: sqlite3.Row) -> tuple:
     """(season, stage, matchday): a league's matchday, a cup's stage (a tie's two legs are one round)."""
     d = datetime.fromtimestamp(g["kickoff"], timezone.utc)
-    season = d.year if g["league"] == "brasileirao" or d.month >= 7 else d.year - 1
+    season = d.year if g["league"] in ("brasileirao", "mls") or d.month >= 7 else d.year - 1  # calendar-year seasons
     stage = g["stage"] or "REGULAR_SEASON"
     return season, stage, g["matchday"] if stage in ("REGULAR_SEASON", "LEAGUE_STAGE") else None
 
@@ -463,7 +494,7 @@ def build_pages(db: sqlite3.Connection, now: int | None = None) -> dict[str, lis
     now = now or int(time.time())
     ensure_schema(db)
     games = db.execute(
-        "SELECT * FROM fd_matches WHERE status='FINISHED' AND home_key IS NOT NULL "
+        "SELECT * FROM games WHERE status='FINISHED' AND home_key IS NOT NULL "
         "AND away_key IS NOT NULL ORDER BY kickoff DESC").fetchall()
     if not games:
         return {}
@@ -498,10 +529,10 @@ def build_pages(db: sqlite3.Connection, now: int | None = None) -> dict[str, lis
             "slug": f"{day:%Y-%m-%d}-{home['slug']}-{away['slug']}",
             "league": league, "fd_id": g["id"], "status": g["status"],
             "date": f"{day:%Y-%m-%dT%H:%M:%SZ}", "matchday": g["matchday"],
-            "round": fd_round(g["stage"], g["matchday"]),
+            "round": page_round(league, g["stage"], g["matchday"]),
             "home": home, "away": away, "utc_offset": g["utc_offset"],
             "score": {"home": g["score_home"], "away": g["score_away"],
-                      "source": "uefa.com" if league in UEFA_GAMES else "football-data.org"},
+                      "source": EXT_PAGES.get(league) or ("uefa.com" if league in UEFA_GAMES else "football-data.org")},
             "videos": sorted(videos, key=lambda v: v["published"]),
             "checked": now,
         })
@@ -534,11 +565,11 @@ def _facts(db: sqlite3.Connection, g: sqlite3.Row) -> dict:
         if not row:
             continue
         played = db.execute(
-            "SELECT COUNT(*) FROM fd_matches WHERE league=? AND status='FINISHED' AND kickoff<=? "
+            "SELECT COUNT(*) FROM games WHERE league=? AND status='FINISHED' AND kickoff<=? "
             "AND COALESCE(stage, 'REGULAR_SEASON') IN ('REGULAR_SEASON', 'LEAGUE_STAGE') "
             "AND (home_key=? OR away_key=?)", (g["league"], g["kickoff"], key, key)).fetchone()[0]
         later = db.execute(
-            "SELECT COUNT(*) FROM fd_matches WHERE league=? AND status='FINISHED' AND kickoff>? "
+            "SELECT COUNT(*) FROM games WHERE league=? AND status='FINISHED' AND kickoff>? "
             "AND COALESCE(stage, 'REGULAR_SEASON') IN ('REGULAR_SEASON', 'LEAGUE_STAGE') "
             "AND (home_key=? OR away_key=?)", (g["league"], g["kickoff"], key, key)).fetchone()[0]
         if not later and played == row["played"]:
@@ -549,6 +580,13 @@ def _facts(db: sqlite3.Connection, g: sqlite3.Row) -> dict:
 
 
 PLAYING = ("SCHEDULED", "TIMED", "IN_PLAY", "PAUSED")
+# The MLS playoffs' rounds as the pages already name them, by the teams left (16, 8, 4, 2); the feed keeps the MLS's.
+MLS_STAGES = {"PLAY_IN": "PLAYOFFS", "FIRST_ROUND": "LAST_16", "CONF_SEMIS": "QUARTER_FINALS",
+              "CONF_FINALS": "SEMI_FINALS"}
+
+
+def page_round(league: str, stage: str | None, matchday: int | None) -> dict | None:
+    return fd_round(MLS_STAGES.get(stage, stage) if league == "mls" else stage, matchday)
 
 
 def current_rounds(db: sqlite3.Connection, now: int | None = None) -> dict[str, list[dict]]:
@@ -564,26 +602,26 @@ def current_rounds(db: sqlite3.Connection, now: int | None = None) -> dict[str, 
         # The round most played in the last ten days (a game put off to a later date keeps its old
         # round: one such game tonight is not the round of the week), while it has games to come;
         # else the one after. After a break, the round of the next game.
-        last = db.execute(f"SELECT matchday, stage FROM fd_matches WHERE league=? AND matchday IS NOT NULL "
+        last = db.execute(f"SELECT matchday, stage FROM games WHERE league=? AND matchday IS NOT NULL "
                           f"AND status IN ('FINISHED', 'IN_PLAY', 'PAUSED') AND kickoff >= ? {stages} "
                           "GROUP BY matchday ORDER BY COUNT(*) DESC, matchday DESC LIMIT 1",
                           (league, now - 10 * 86400)).fetchone() or db.execute(
-            f"SELECT matchday, stage FROM fd_matches WHERE league=? AND matchday IS NOT NULL AND status IN "
+            f"SELECT matchday, stage FROM games WHERE league=? AND matchday IS NOT NULL AND status IN "
             f"({','.join('?' * len(PLAYING))}) AND kickoff >= ? {stages} ORDER BY kickoff LIMIT 1",
             (league, *PLAYING, now)).fetchone()
         if not last:
             continue
         # A game is left while football-data says so, unless it kicked off over 3 h ago: its status
         # can lag for hours (Wednesday's Champions League games still TIMED on Thursday night).
-        left = db.execute(f"SELECT COUNT(*) FROM fd_matches WHERE league=? AND matchday=? AND status IN "
+        left = db.execute(f"SELECT COUNT(*) FROM games WHERE league=? AND matchday=? AND status IN "
                           f"({','.join('?' * len(PLAYING))}) AND kickoff > ? {stages}",
                           (league, last["matchday"], *PLAYING, now - 3 * 3600)).fetchone()[0]
         md = last["matchday"] if left else last["matchday"] + 1
-        nxt = db.execute(f"SELECT matchday, stage FROM fd_matches WHERE league=? AND matchday=? {stages} LIMIT 1",
+        nxt = db.execute(f"SELECT matchday, stage FROM games WHERE league=? AND matchday=? {stages} LIMIT 1",
                          (league, md)).fetchone()
         if not nxt:
             continue
-        rows = db.execute("SELECT * FROM fd_matches WHERE league=? AND matchday=? AND COALESCE(stage, '')=COALESCE(?, '') "
+        rows = db.execute("SELECT * FROM games WHERE league=? AND matchday=? AND COALESCE(stage, '')=COALESCE(?, '') "
                           "ORDER BY kickoff, home_name", (league, nxt["matchday"], nxt["stage"])).fetchall()
         out[league] = [_game(league, g) for g in rows]
     return out
@@ -600,7 +638,7 @@ def _game(league: str, g: sqlite3.Row) -> dict:
     return {
         "slug": f"{day:%Y-%m-%d}-{home['slug']}-{away['slug']}",
         "date": f"{day:%Y-%m-%dT%H:%M:%SZ}", "status": g["status"], "matchday": g["matchday"],
-        "round": fd_round(g["stage"], g["matchday"]), "home": home, "away": away, "utc_offset": g["utc_offset"],
+        "round": page_round(league, g["stage"], g["matchday"]), "home": home, "away": away, "utc_offset": g["utc_offset"],
         "score": {"home": g["score_home"], "away": g["score_away"]} if g["status"] == "FINISHED" else None,
     }
 
@@ -619,7 +657,7 @@ def schedules(db: sqlite3.Connection, current: dict[str, list[dict]], now: int |
             continue
         md = md or 10 ** 6  # no round to come (the season is over): every round played
         start = season_start(league, datetime.fromtimestamp(now, timezone.utc))
-        rows = db.execute("SELECT * FROM fd_matches WHERE league=? AND matchday < ? AND kickoff >= ? "
+        rows = db.execute("SELECT * FROM games WHERE league=? AND matchday < ? AND kickoff >= ? "
                           "AND COALESCE(stage, 'REGULAR_SEASON') IN ('REGULAR_SEASON', 'LEAGUE_STAGE') "
                           "ORDER BY kickoff, home_name", (league, md, start)).fetchall()
         out[league] = [_game(league, g) for g in rows]

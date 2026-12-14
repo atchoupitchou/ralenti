@@ -244,3 +244,29 @@ def test_an_old_copy_from_football_data_does_not_unplay_a_game(monkeypatch):
     answers.append([game("FINISHED", 2, 0), game("POSTPONED", None, None, "2026-12-13T21:00:00Z", 2)])
     hm.fetch(db, "t", now + 4 * 3600)
     assert db.execute("SELECT status FROM fd_matches WHERE id=2").fetchone() == ("POSTPONED",)
+
+
+def test_an_ext_league_has_pages_from_its_organiser():
+    """J1 (EXT_PAGES): its games and scores come from ext_matches, the score's source is the J.League's."""
+    db = _db()
+    matches.ensure_schema(db)
+    k = 1_797_051_600
+    for gid, h, a, st, sc in (("j1:19-HIR-KAS", "HIR", "KAS", "FINISHED", (2, 0)),
+                              ("j1:19-SHI-KOB", "SHI", "KOB", None, (None, None))):
+        db.execute("INSERT INTO ext_matches (id, league, kickoff, matchday, stage, home_key, away_key, updated, status, "
+                   "score_home, score_away) VALUES (?,?,?,?,?,?,?,?,?,?,?)", (gid, "j1", k, 19, None, h, a, k, st, *sc))
+    db.execute("INSERT INTO ext_matches (id, league, kickoff, matchday, home_key, away_key, updated, status, score_home, "
+               "score_away) VALUES ('euroleague:1','euroleague',?,3,'RMB','BAR',?,'FINISHED',80,70)", (k, k))
+    _video(db, "a", "【公式】ハイライト：サンフレッチェ広島vs鹿島アントラーズ 明治安田Ｊ１リーグ 第19節 2026/12/13",
+           k + 3 * 3600, source="jleagueja")
+    pages = matches.build_pages(db, now=k + 99)
+    assert list(pages) == ["j1"]
+    p = pages["j1"][0]
+    assert (p["fd_id"], p["status"], p["round"]) == ("j1:19-HIR-KAS", "FINISHED", {"md": 19})
+    assert p["score"] == {"home": 2, "away": 0, "source": "j-league.or.jp"}
+    cur = matches.current_rounds(db, k + 3600)["j1"]
+    assert [(g["status"], g["score"]) for g in cur] == [("FINISHED", {"home": 2, "away": 0}), ("TIMED", None)]
+
+
+def test_nations_league_teams():
+    assert matches.team_key("unl", {"name": "France", "shortName": "France"}) == "nations:FRA"

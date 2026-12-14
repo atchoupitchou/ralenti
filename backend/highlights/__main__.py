@@ -65,8 +65,8 @@ def main(argv=None):
         # a fresh connection each time: serve() calls this from another thread
         with closing(crawl.connect(a.db)) as db:
             crawl.crawl(db, api_key, pages=int(os.environ.get("CRAWL_PAGES") or 1))
-            pages = match_pages(db)  # first: it fetches the games the rounds come from
-            schedules.fetch(db)  # the rounds football-data.org leaves out
+            schedules.fetch(db)  # the rounds football-data.org leaves out, and the scores of matches.EXT_PAGES
+            pages = match_pages(db)  # before the feed: it fetches the games the rounds come from
             feed = build.build_feed(db)
             rounds.annotate(db, feed, feed["generated"])
             build.trim(feed, feed["generated"])
@@ -87,7 +87,7 @@ def main(argv=None):
             except Exception as exc:  # no network: the pages from the games already stored
                 logging.warning("football-data.org: %s", exc)
             try:
-                matches.fetch_uefa(db)  # the Europa and Conference League, whole from UEFA
+                matches.fetch_uefa(db)  # the Europa, Conference and Nations League, whole from UEFA
             except Exception as exc:
                 logging.warning("UEFA games: %s", exc)
             try:
@@ -107,8 +107,8 @@ def main(argv=None):
         refresh()
     elif a.cmd == "build":
         with closing(crawl.connect(a.db)) as db:
-            pages = match_pages(db)  # first: it fetches the games the rounds come from
-            schedules.fetch(db)  # the rounds football-data.org leaves out
+            schedules.fetch(db)  # the rounds football-data.org leaves out, and the scores of matches.EXT_PAGES
+            pages = match_pages(db)  # before the feed: it fetches the games the rounds come from
             feed = build.build_feed(db)
             rounds.annotate(db, feed, feed["generated"])
             build.trim(feed, feed["generated"])

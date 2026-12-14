@@ -8,6 +8,9 @@
 
 Games land in ext_matches with the columns rounds.annotate reads from fd_matches (stage, matchday,
 our team keys), at most once an hour per competition. A failure only leaves the rounds out.
+The competitions of matches.EXT_PAGES also keep each game's status and final score, from the same source,
+for their match pages (step 1 of scope's perimetre/propositions/2026-12-14-pages-match-toutes-competitions.md):
+the Süper Lig's from Wikipedia, each one only once the TFF's match report gives the same.
 """
 from __future__ import annotations
 
@@ -22,7 +25,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-from .matches import ensure_schema, team_key
+from .matches import EXT_PAGES, ensure_schema, team_key
 
 log = logging.getLogger(__name__)
 
@@ -30,18 +33,6 @@ FETCH_EVERY = 3600
 EVERY = {"j1": 86400}  # the J.League's site: once a day is plenty
 UA = "ralenti-crawler (+https://ralenti.app)"  # Wikipedia asks for a way to reach us
 
-SCHEMA = """
-CREATE TABLE IF NOT EXISTS ext_matches (
-    id TEXT PRIMARY KEY,      -- "<league>:<the organiser's match id>"
-    league TEXT NOT NULL,
-    kickoff INTEGER NOT NULL,
-    matchday INTEGER,
-    stage TEXT,               -- NULL in a league's regular rounds, else as football-data.org names it
-    home_key TEXT, away_key TEXT,
-    updated INTEGER NOT NULL
-);
-CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT);
-"""
 
 UEFA = {"uel": 14, "uecl": 2019, "unl": 2014}
 _UEFA_STAGES = {"knock-out play-off": "PLAYOFFS", "play-offs": "PLAYOFFS", "round of 16": "LAST_16",
@@ -92,7 +83,7 @@ def uefa(league: str, now: datetime) -> list[tuple]:
                     continue
             names = [[t.get("internationalName"), (t.get("translations") or {}).get("displayName", {}).get("EN")]
                      for t in (m.get("homeTeam") or {}, m.get("awayTeam") or {})]
-            out.append((m["id"], _ts(m["kickOffTime"]["dateTime"]), md, stage, *names))
+            out.append((m["id"], _ts(m["kickOffTime"]["dateTime"]), md, stage, *names))  # scores: matches.fetch_uefa
         if len(page) < 200:
             return out
         offset += 200
@@ -134,7 +125,11 @@ def mls(now: datetime) -> list[tuple]:
                 if stage is None:
                     continue
             names = [[m.get(f"{s}_team_name"), m.get(f"{s}_team_short_name")] for s in ("home", "away")]
-            out.append((m["match_id"], _ts(m["planned_kickoff_time"]), md, stage, *names))
+            # The goals after extra time, without a shoot-out (football-data's fullTime)
+            done = m.get("match_status") == "finalWhistle"
+            out.append((m["match_id"], _ts(m["planned_kickoff_time"]), md, stage, *names,
+                        "FINISHED" if done else None, m.get("home_team_goals") if done else None,
+                        m.get("away_team_goals") if done else None))
     return out
 
 
@@ -144,7 +139,8 @@ def saudi(now: datetime) -> list[tuple]:
     base = "https://en.fantasy.spl.com.sa/api"
     teams = {t["id"]: [t.get("name"), t.get("short_name")] for t in _get(f"{base}/bootstrap-static/")["teams"]}
     return [(f["id"], _ts(f["kickoff_time"]), f.get("event"), None, teams.get(f["team_h"], [None, None]),
-             teams.get(f["team_a"], [None, None]))
+             teams.get(f["team_a"], [None, None]), "FINISHED" if f.get("finished") else None,
+             f.get("team_h_score") if f.get("finished") else None, f.get("team_a_score") if f.get("finished") else None)
             for f in _get(f"{base}/fixtures/") if f.get("kickoff_time") and f.get("event")]
 
 
@@ -160,7 +156,7 @@ def superlig(now: datetime) -> list[tuple]:
     trt = timezone(timedelta(hours=3))
 
     def field(box: str, name: str) -> str:
-        m = re.search(rf"^\|\s*{name}\s*=\s*(.*)$", box, re.M)
+        m = re.search(rf"^\|[ \t]*{name}[ \t]*=[ \t]*(.*)$", box, re.M)  # not into the next line when empty
         return m.group(1).strip() if m else ""
 
     def club(cell: str) -> list:
@@ -182,9 +178,51 @@ def superlig(now: datetime) -> list[tuple]:
             kickoff -= timedelta(days=3)
         home, away = club(field(box, "takım1")), club(field(box, "takım2"))
         mid = re.search(r"macID=(\d+)", field(box, "rapor"))
+        # The score as Wikipedia writes it ("2 - 2"): fetch() keeps it only once the TFF's report agrees.
+        sc = re.fullmatch(r"(\d+)\s*[-–]\s*(\d+)", field(box, "sonuç"))
         out.append((mid.group(1) if mid else f"{rnd.group(0)}-{home[1]}-{away[1]}", int(kickoff.timestamp()),
-                    int(rnd.group(0)), None, home, away))
+                    int(rnd.group(0)), None, home, away, "FINISHED" if sc and mid else None,
+                    int(sc.group(1)) if sc and mid else None, int(sc.group(2)) if sc and mid else None))
     return out
+
+
+TFF_CHECKS = 40  # TFF match reports read per run at most (108 the first time, then about nine a week)
+
+
+def tff_score(mid: str) -> tuple[int, int] | None:
+    """The final score on the Turkish federation's match report (tff.org, the id Wikipedia links to)."""
+    import re
+    req = urllib.request.Request(f"https://www.tff.org/Default.aspx?pageID=29&macID={mid}",
+                                 headers={"User-Agent": "Mozilla/5.0 (ralenti)"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        page = r.read().decode("utf-8", "replace")
+    home = re.search(r'lblTakim1Skor"[^>]*>\s*(\d+)\s*<', page)
+    # The away score has no id of its own: the first number after the away team's link, before the match code.
+    rest = re.search(r'lnkTakim2"[^>]*>.*?</a>(.*?)Ma\S Kodu', page, re.S)
+    away = re.search(r">\s*(\d+)\s*<", rest.group(1)) if rest else None
+    return (int(home.group(1)), int(away.group(1))) if home and away else None
+
+
+def _confirmed(db: sqlite3.Connection, mid: str, score: tuple[int, int], budget: list[int]) -> bool:
+    """Whether the TFF's report gives this Süper Lig score; each game's report is read once, while it agrees."""
+    k = f"tff:{mid}"
+    seen = db.execute("SELECT v FROM meta WHERE k=?", (k,)).fetchone()
+    if seen and seen[0] == f"{score[0]}-{score[1]}":
+        return True
+    if budget[0] <= 0:
+        return False
+    budget[0] -= 1
+    try:
+        got = tff_score(mid)
+    except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+        log.warning("tff.org %s: %s", mid, exc)
+        return False
+    if got is None:
+        return False
+    db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (k, f"{got[0]}-{got[1]}"))
+    if got != score:
+        log.warning("Süper Lig %s: Wikipedia gives %d-%d, the TFF %d-%d; not kept", mid, *score, *got)
+    return got == score
 
 
 def _balldontlie_key() -> str | None:
@@ -253,8 +291,10 @@ def j1(now: datetime) -> list[tuple]:
         y, mo, d = (int(x) for x in day.groups())
         kickoff = int(datetime(2000 + y, mo, d, int(hm.group(1)), int(hm.group(2)), tzinfo=jst).timestamp())
         home, away = J1_CLUBS.get(cells[5]), J1_CLUBS.get(cells[7])
+        sc = re.fullmatch(r"(\d+)-(\d+)", unicodedata.normalize("NFKC", cells[6]))  # "3-4" once played, else "vs"
         out.append((f"{md.group(1)}-{home or cells[5]}-{away or cells[7]}", kickoff, int(md.group(1)), None,
-                    [home, cells[5]], [away, cells[7]]))
+                    [home, cells[5]], [away, cells[7]], "FINISHED" if sc else None,
+                    int(sc.group(1)) if sc else None, int(sc.group(2)) if sc else None))
     return out
 
 
@@ -276,8 +316,7 @@ def _key(league: str, names: list) -> str | None:
 def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
     """Refreshes ext_matches, each competition at most once an hour. Returns the games stored."""
     now = now or int(time.time())
-    ensure_schema(db)  # rounds.annotate reads both tables
-    db.executescript(SCHEMA)
+    ensure_schema(db)  # rounds.annotate reads both tables; ext_matches is made there too
     nowdt = datetime.fromtimestamp(now, timezone.utc)
     jobs = {lg: (lambda lg=lg: uefa(lg, nowdt)) for lg in UEFA}
     jobs["euroleague"] = lambda: euroleague(nowdt)
@@ -301,14 +340,22 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
         except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as exc:
             log.warning("schedule %s: %s", league, exc)
             continue
-        missed = set()
-        for gid, kickoff, md, stage, home, away in games:
+        missed, budget = set(), [TFF_CHECKS]
+        # The latest first: the TFF's reports are read a few at a time, and the pages begin with the last rounds.
+        for gid, kickoff, md, stage, home, away, *result in sorted(games, key=lambda g: -g[1]):
+            status, sh, sa = result or (None, None, None)
+            if league not in EXT_PAGES or None in (sh, sa):
+                status, sh, sa = None, None, None
+            elif league == "superlig" and not _confirmed(db, str(gid), (sh, sa), budget):
+                status, sh, sa = None, None, None
             hk, ak = _key(league, home), _key(league, away)
             for k, n in ((hk, home), (ak, away)):
                 if k is None and (n[0] or n[-1]) and "TBC" not in (n[0] or n[-1]):
                     missed.add(n[0] or n[-1])
-            db.execute("INSERT OR REPLACE INTO ext_matches VALUES (?,?,?,?,?,?,?,?)",
-                       (f"{league}:{gid}", league, kickoff, md, stage, hk, ak, now))
+            db.execute("INSERT OR REPLACE INTO ext_matches (id, league, kickoff, matchday, stage, home_key, away_key, "
+                       "updated, status, score_home, score_away, home_name, away_name) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                       (f"{league}:{gid}", league, kickoff, md, stage, hk, ak, now, status, sh, sa,
+                        home[-1] or home[0], away[-1] or away[0]))
             stored += 1
         if missed:
             log.warning("schedule %s: teams not recognized: %s", league, ", ".join(sorted(missed)))

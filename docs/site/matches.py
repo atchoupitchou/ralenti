@@ -6,7 +6,7 @@ For each league folder in --data (one JSON file per match, plus index.json, newe
 /match/<league>/<slug>/index.html, the league page /match/<league>/index.html, the list of
 competitions /match/index.html and sitemap-matches.xml, and adds that sitemap to robots.txt; the same
 in English under /en/match/, with sitemap-matches-en.xml (LANGS, set_lang). A match
-is published only when it is finished, its score comes from football-data.org, it has at least two
+is published only when it is finished, its score comes from a sure source (SCORE_SOURCES), it has at least two
 versions (one is enough when it completes a round), and no video title gives another score; a league
 page lists only whole rounds, one after the other (see whole_rounds), under the round being played,
 whole too, from current.json: its games to come say when, those played without a page say
@@ -26,6 +26,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sitebar  # noqa: E402  the site's bar, one source with the install site (web)
 import match_texts  # noqa: E402  the texts of every language but French
+import build as site_build  # noqa: E402  the install site (web's): the competitions' groups and their names
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "backend"))
 from highlights.catalog import LEAGUES as APP_LEAGUES  # noqa: E402  every competition the app follows
 from highlights.alt_names import names_for  # noqa: E402  the clubs' other names, for the finder
@@ -132,7 +133,26 @@ LEAGUES = {
     "seriea": ("Serie A", "la "), "bundesliga": ("Bundesliga", "la "), "eredivisie": ("Eredivisie", "l’"),
     "ligaportugal": ("Liga Portugal", "la "), "brasileirao": ("Brasileirão", "le "),
     "ucl": ("Ligue des champions", "la "), "uel": ("Ligue Europa", "la "), "uecl": ("Ligue Conférence", "la "),
+    "unl": ("Ligue des nations", "la "), "superlig": ("Süper Lig", "la "), "mls": ("MLS", "la "),
+    "saudi": ("Saudi Pro League", "la "), "j1": ("J1 League", "la "),
 }
+# Where each competition's scores come from (backend/highlights/matches.py): a match is published only with one of these,
+# and its pages name it at the foot (football-data.org's terms ask for it on theirs).
+SCORE_SOURCES = {"football-data.org": ("Football-Data.org", "https://www.football-data.org/"),
+                 "uefa.com": ("UEFA", "https://www.uefa.com/"), "mlssoccer.com": ("MLS", "https://www.mlssoccer.com/"),
+                 "spl.com.sa": ("Saudi Pro League", "https://www.spl.com.sa/"),
+                 "j-league.or.jp": ("J.League", "https://data.j-league.or.jp/"), "tff.org": ("TFF", "https://www.tff.org/")}
+LEAGUE_SOURCE = {"uel": "uefa.com", "uecl": "uefa.com", "unl": "uefa.com", "mls": "mlssoccer.com", "saudi": "spl.com.sa",
+                 "j1": "j-league.or.jp", "superlig": "tff.org"}  # else football-data.org
+CREDIT: list[str] = []  # the leagues of the page being written (none: every source, as on the hub and the team pages)
+
+
+def credit() -> str:
+    """The data sources' links for the page being written: its league's, else all of them."""
+    keys = [LEAGUE_SOURCE.get(lg, "football-data.org") for lg in CREDIT] or list(SCORE_SOURCES)
+    if CREDIT == ["ucl"]:
+        keys.append("uefa.com")  # stadium and scorers
+    return ", ".join(f'<a href="{SCORE_SOURCES[k][1]}">{SCORE_SOURCES[k][0]}</a>' for k in dict.fromkeys(keys))
 
 
 def de(the: str) -> str:
@@ -350,7 +370,7 @@ def kickoff(iso: str) -> str:
 STADIUM_TZ = {"ligue1": "Europe/Paris", "epl": "Europe/London", "laliga": "Europe/Madrid", "seriea": "Europe/Rome",
               "bundesliga": "Europe/Berlin", "eredivisie": "Europe/Amsterdam", "ligaportugal": "Europe/Lisbon",
               "brasileirao": "America/Sao_Paulo", "proleague": "Europe/Brussels", "superlig": "Europe/Istanbul",
-              "gsl": "Europe/Athens"}
+              "gsl": "Europe/Athens", "saudi": "Asia/Riyadh", "j1": "Asia/Tokyo"}  # MLS: several zones, none
 TZ_TEXTS = {  # the time shown: the reader's, the stadium's; then the buttons' labels
     "fr": ("ton heure", "heure du stade", "Afficher l’heure du stade", "Afficher ton heure"),
     "en": ("your time", "stadium time", "Show stadium time", "Show your time"),
@@ -523,8 +543,8 @@ def publishable(m: dict, preview: bool, min_channels: int = 1, min_versions: int
     if not preview:
         if m.get("status") != "FINISHED":
             return f"statut {m.get('status')}"
-        if not m.get("score") or m["score"].get("source") not in ("football-data.org", "uefa.com"):
-            return "pas de score sûr (football-data.org, uefa.com)"
+        if not m.get("score") or m["score"].get("source") not in SCORE_SOURCES:
+            return f"pas de score sûr ({', '.join(SCORE_SOURCES)})"
     conflict = title_conflict(m)
     return f"score contredit par « {conflict} »" if conflict else None
 
@@ -801,6 +821,7 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
                 '<a href="https://github.com/atchoupitchou/ralenti">code source</a>')
     else:
         foot = T("footer", home=home())
+    foot = foot.replace('<a href="https://www.football-data.org/">Football-Data.org</a>', credit())
     ld_json = "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
                       + "</script>\n" for x in ld)
     # The stylesheet and scripts in shared files (one per language and kind of page, named after their
@@ -1851,8 +1872,10 @@ BADGES = {"ligue1": ("L1", "#091C3E", "France"), "epl": ("PL", "#3D195B", "Angle
           "bundesliga": ("BL", "#D20515", "Allemagne"), "eredivisie": ("ED", "#E4002B", "Pays-Bas"),
           "ligaportugal": ("LP", "#0A2240", "Portugal"), "brasileirao": ("BR", "#009C3B", "Brésil"),
           "ucl": ("UCL", "#0A1F5C", "Europe"), "uel": ("UEL", "#F26B1D", "Europe"),
-          "uecl": ("ECL", "#16A34A", "Europe")}
-CUPS = {"ucl", "uel", "uecl"}
+          "uecl": ("ECL", "#16A34A", "Europe"), "unl": ("UNL", "#1E3A8A", "Sélections"),
+          "superlig": ("SL", "#E30A17", "Turquie"), "mls": ("MLS", "#001F5B", "États-Unis"),
+          "saudi": ("SPL", "#00843D", "Arabie saoudite"), "j1": ("J1", "#E60012", "Japon")}
+CUPS = {"ucl", "uel", "uecl", "unl"}
 
 INDEX_CSS = """
 .clb { display: flex; flex-wrap: wrap; gap: .5rem; margin: .4rem 0 .6rem; }
@@ -1903,7 +1926,8 @@ a.cd:hover { border-color: var(--accent); }
 
 # The league of each language's country, for « Près de chez toi » on /match/ (option B).
 NEAR = {"fr": ("ligue1",), "en": ("epl",), "es": ("laliga",), "pt": ("ligaportugal",), "pt-br": ("brasileirao",),
-        "de": ("bundesliga",), "it": ("seriea",), "nl": ("eredivisie",)}
+        "de": ("bundesliga",), "it": ("seriea",), "nl": ("eredivisie",), "tr": ("superlig",), "ar": ("saudi",),
+        "ja": ("j1",)}
 
 FIND_JS = """(function () {
   var box = document.querySelector(".find"), input = box.querySelector("input"), list = box.querySelector("ul"),
@@ -2065,25 +2089,27 @@ def index_page(leagues: list[dict]) -> str:
         else:
             nxt = f'<span style="color:#9aa59f">{"Saison terminée" if fr else T("season_over")}</span>'
         n = sum(1 for gs in x["rounds"].values() for g in gs if g.get("videos"))
-        chip = f'<span class="cd-near">{e(near_label)}</span>' if x in near and len(near) == 1 else ""
+        chip = f'<span class="cd-near">{e(near_label)}</span>' if x in near else ""
         return (f'<a class="cd" href="{P()}/match/{lg}/"><span class="cd-h">{badge(lg)}<span><b>{e(lname)}</b>'
                 f'<small>{e(country)}</small></span>{chip}</span>'
                 + (f'<span class="cd-x">{miss}</span>' if miss else "")
                 + f'<span class="cd-n">{nxt}</span><span class="cd-c">{f"{n} matchs" if fr else plural("n_games", n)}</span></a>')
 
-    gn = ["Championnats", "Coupes d’Europe", "Saison terminée"] if fr else TEXTS[L]["groups"]
-    # Near you (option B): the league of the page's language, first and only there; a language without one of
-    # its own (ja, th, vi, el, ar, tr for now) has no such group (UX).
+    over = "Saison terminée" if fr else TEXTS[L]["groups"][2]
+    # Near you (option B): the league of the page's language, alone on the first line and not again below, even
+    # when its season is over; a language without one of its own (th, vi, el) has no such line (UX, the user's
+    # « c'est validé » on the 16 competitions, 14 Dec 2026).
     near = [x for x in leagues if x["league"] in NEAR.get(L, ())]
     near_label = "Près de chez toi" if fr else T("near")
-    # One league of its own: no group of one card (a page left unfinished), the first card of its group with a
-    # chip; the group comes back when a language has several (UX).
-    rest = [x for x in leagues if x not in near] if len(near) > 1 else near + [x for x in leagues if x not in near]
-    groups = [(near_label, near if len(near) > 1 else []),
-              (gn[0], [x for x in rest if x["league"] not in CUPS and x["current"]]),
-              (gn[1], [x for x in rest if x["league"] in CUPS]),
-              (gn[2], [x for x in rest if x["league"] not in CUPS and not x["current"]])]
-    table = "".join(f'<h2 class="grp">{g}</h2><div class="cards">' + "".join(line(x) for x in xs) + "</div>"
+    rest = [x for x in leagues if x not in near]
+    # Then the groups of the home page's « Les compétitions » (build.py, its names in every language); the
+    # competitions at a stop last, whatever their group; a group left empty goes.
+    titles = dict(zip([g for g, _ in site_build.FOOTBALL_GROUPS], site_build.GROUP_T[{"pt-br": "pt-BR"}.get(L, L)]))
+    region = {lg: g for g, lgs in site_build.FOOTBALL_GROUPS for lg in lgs}
+    groups = [(near_label, near)] + [
+        (titles[g], [x for x in rest if x["current"] and region.get(x["league"], "asia") == g])
+        for g, _ in site_build.FOOTBALL_GROUPS] + [(over, [x for x in rest if not x["current"]])]
+    table = "".join(f'<h2 class="grp">{e(g)}</h2><div class="cards">' + "".join(line(x) for x in xs) + "</div>"
                     for g, xs in groups if xs)
     # The clubs of the page's country's league (UX: no « most followed » promise), by the views of their
     # highlights this season: eight, then all of them.
@@ -2141,8 +2167,10 @@ LEAGUE_ETA: dict[str, dict] = {}  # league -> the round to come's games and when
 # The competitions' colours as dots on a dark page (the app's, lightened where too dark to see).
 DOTS = {"ligue1": "#DAE025", "epl": "#A35CFF", "laliga": "#FF4B44", "seriea": "#2FA4E7", "bundesliga": "#E8353F",
         "eredivisie": "#FF7A1A", "ligaportugal": "#3FA34D", "brasileirao": "#2BC46B", "ucl": "#5B7BFF",
-        "uel": "#F68E1F", "uecl": "#22C55E"}
-ORDER = ["ligue1", "epl", "laliga", "seriea", "bundesliga", "eredivisie", "ligaportugal", "brasileirao", "ucl", "uel", "uecl"]
+        "uel": "#F68E1F", "uecl": "#22C55E", "unl": "#6F8CFF", "superlig": "#FF4A55", "mls": "#4F7DFF",
+        "saudi": "#2FBF71", "j1": "#FF4D5E"}
+ORDER = ["ligue1", "epl", "laliga", "seriea", "bundesliga", "eredivisie", "ligaportugal", "superlig", "brasileirao", "mls",
+         "saudi", "j1", "ucl", "uel", "uecl", "unl"]
 
 
 def team_id(league: str, key: str) -> str:
@@ -2501,6 +2529,7 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
     shown: list[tuple[str, dict]] = []
     for folder in sorted(p for p in data.iterdir() if p.is_dir()):
         league = folder.name
+        CREDIT[:] = [league]
         index_file = folder / "index.json"
         index = load(index_file) if index_file.exists() else []
         games, thin = [], []
@@ -2575,6 +2604,7 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
             urls.insert(0, (f"{SITE}{P()}/match/{league}/", max(((m.get("checked") or 0) for _, m in games), default=0) or None))
             shown.append({"league": league, "games": [m for _, m in games], "current": current,
                           "rounds": whole_rounds(with_schedule([m for _, m in games], schedule))})
+    CREDIT.clear()  # the team pages and the hub: every source
     root.mkdir(parents=True, exist_ok=True)
     written += team_pages(out, urls)
     for xs in TEAM_RANK.values():
@@ -2607,7 +2637,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--data", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--preview", action="store_true", help="publish matches without a football-data.org score")
+    ap.add_argument("--preview", action="store_true", help="publish matches without a sure score")
     ap.add_argument("--min-channels", type=int, default=1, help="channels a match needs to be published")
     a = ap.parse_args()
     print(f"{build(a.data, a.out, a.preview, a.min_channels)} pages de match")

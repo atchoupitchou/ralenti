@@ -53,6 +53,8 @@ def test_j1_schedule_page(monkeypatch):
     from highlights import schedules
     page = ("<table><tr><td>2026/27</td><td>Ｊ１ </td><td>第１９節第１日</td><td>26/12/12(土)</td><td> 14:00</td>"
             "<td>清水</td><td>vs</td><td>神戸</td><td>アイスタ</td></tr>"
+            "<tr><td>2026/27</td><td>Ｊ１ </td><td>第１節第１日</td><td>26/08/07(金)</td><td>19:26</td>"
+            "<td>横浜FM</td><td>3-4</td><td>鹿島</td><td>MUFG国立</td></tr>"
             "<tr><td>2026/27</td><td>Ｊ１ </td><td>第３８節第１日</td><td>27/06/06(日)</td><td></td>"
             "<td>岡山</td><td>vs</td><td>福岡</td><td>ＪＦＥス</td></tr></table>")
 
@@ -62,4 +64,18 @@ def test_j1_schedule_page(monkeypatch):
         def read(self): return page.encode()
     monkeypatch.setattr(schedules.urllib.request, "urlopen", lambda *a, **k: R())
     games = schedules.j1(datetime(2026, 12, 10, tzinfo=timezone.utc))
-    assert games == [("19-SHI-KOB", 1797051600, 19, None, ["SHI", "清水"], ["KOB", "神戸"])]  # 12 Dec 14:00 JST
+    assert games == [("19-SHI-KOB", 1797051600, 19, None, ["SHI", "清水"], ["KOB", "神戸"], None, None, None),  # 12 Dec 14:00 JST
+                     ("1-YFM-KAS", 1786098360, 1, None, ["YFM", "横浜FM"], ["KAS", "鹿島"], "FINISHED", 3, 4)]  # played
+
+
+def test_a_super_lig_score_counts_once_the_tff_gives_it(monkeypatch):
+    from highlights import crawl, schedules
+    db = crawl.connect(":memory:")
+    db.execute("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)")
+    calls = []
+    monkeypatch.setattr(schedules, "tff_score", lambda mid: calls.append(mid) or {"1": (2, 2), "2": (1, 0)}[mid])
+    budget = [5]
+    assert schedules._confirmed(db, "1", (2, 2), budget)
+    assert not schedules._confirmed(db, "2", (0, 1), budget)  # Wikipedia wrong: not kept
+    assert schedules._confirmed(db, "1", (2, 2), budget) and calls == ["1", "2"]  # read once
+    assert not schedules._confirmed(db, "3", (1, 1), [0])  # no reads left this run: later
