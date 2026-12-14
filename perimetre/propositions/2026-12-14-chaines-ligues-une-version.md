@@ -2,7 +2,7 @@
 
 - **Proposée le :** 2026-12-14, par l'utilisateur
 - **Type :** chaîne
-- **Statut :** proposée
+- **Statut :** acceptée
 
 ## L'idée
 
@@ -59,4 +59,4 @@ Pour la Betclic Élite et le Top 14, la question reste la règle des deux versio
 
 ## Décision
 
-En attente.
+2026-12-14, l'utilisateur, directement : « oui, confie et publie dès ton bon ». Confié à android le jour même : MLS Español, Novasports, TV Azteca Deportes, Panathinaikos. Publication par le flux dès mon bon, après relecture des premiers matchs appariés.
