@@ -253,8 +253,10 @@ fun teamAbbrev(name: String): String {
 @Composable
 fun Crest(name: String, size: Dp, badge: dev.highlights.tv.data.Badge? = null) {
     val text = badge?.text ?: teamAbbrev(name)
-    // Four or five letters (LOSC, ESTAC) still fit in the circle.
-    val fs = with(LocalDensity.current) { (size * when (text.length) { in 0..3 -> 0.34f; 4 -> 0.27f; else -> 0.22f }).toSp() }
+    // As on /web and /tv (web/app.css): 0.42 of the diameter for two letters, 0.36 for three, and four or five
+    // (LOSC, ESTAC) scaled down to fit (×0.8, ×0.66).
+    val k = when (text.length) { in 0..2 -> 0.42f; 3 -> 0.36f; 4 -> 0.36f * 0.8f; else -> 0.36f * 0.66f }
+    val fs = with(LocalDensity.current) { (size * k).toSp() }
     val bg = badge?.bg?.let { Color(it) }
     val fg = badge?.fg?.let { Color(it) }
     if (bg != null && fg != null) {
