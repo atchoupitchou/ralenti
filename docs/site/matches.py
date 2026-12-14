@@ -639,6 +639,14 @@ p { margin: 0 0 1rem; text-wrap: pretty; }
 .here h2 { margin-top: 0; }
 .player { position: relative; display: block; max-width: 46rem; aspect-ratio: 16 / 9; border-radius: calc(var(--radius) - 4px); overflow: hidden; background: #000; margin: .6rem 0 1rem; border: 0; padding: 0; width: 100%; cursor: pointer; }
 .player img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.player.ytc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 30%, #0009); }
+.player.ytc .go { position: absolute; z-index: 1; inset: 0; margin: auto; width: max-content; height: max-content; display: flex;
+  align-items: center; gap: .5rem; padding: .6rem 1.1rem; border-radius: 99px; background: var(--accent); color: var(--on-accent);
+  font-weight: 700; font-size: 1rem; }
+.player.ytc .yt { width: 1.4rem; height: 1rem; border-radius: 4px; background: #FF0000; position: relative; flex: none; }
+.player.ytc .yt::after { content: ""; position: absolute; left: .5rem; top: .25rem; border-style: solid;
+  border-width: .25rem 0 .25rem .45rem; border-color: transparent transparent transparent #fff; }
+.yto { display: block; color: var(--muted, #9aa59f); font-weight: 400; margin-top: .15rem; }
 .player span { position: absolute; inset: 0; margin: auto; width: 4.2rem; height: 4.2rem; border-radius: 50%; background: var(--accent); }
 .player span::after { content: ""; position: absolute; left: 1.65rem; top: 1.25rem; border-style: solid; border-width: .85rem 0 .85rem 1.4rem; border-color: transparent transparent transparent var(--on-accent); }
 .player iframe { width: 100%; height: 100%; border: 0; display: block; }
@@ -733,6 +741,22 @@ FACTS_CSS = """
 @media (max-width: 40rem) { .facts dl { grid-template-columns: 1fr; gap: 0; } .facts dd { margin-bottom: .45rem; } }
 """
 
+def yt_watch() -> str:
+    return "Voir sur YouTube" if L == "fr" else T("yt_watch")
+
+
+def yt_opens(channel: str) -> str:
+    return f"S’ouvre dans YouTube, à la demande de {channel}." if L == "fr" else T("yt_opens", c=channel)
+
+
+def yt_card(vid: str, label: str, thumb: str) -> str:
+    """A version its channel keeps to YouTube: the picture is a link, one button « Voir sur YouTube » with YouTube's
+    mark (the words of a user's friend, who took the old player's error for a dead link). The player is not loaded."""
+    return (f'<a class="player ytc" href="https://www.youtube.com/watch?v={e(vid)}" aria-label="{e(label)}">'
+            f'<img src="{thumb}" alt="" width="480" height="360" loading="lazy">'
+            f'<b class="go"><i class="yt" aria-hidden="true"></i>{e(yt_watch())}</b></a>')
+
+
 PLAYER_JS = """
 // « Le programme » eases in only when opened by a click: open on arrival, it stays still (UX). Nothing hangs on it.
 document.addEventListener("click", function (ev) { var s = ev.target.closest && ev.target.closest("details.nx > summary");
@@ -740,7 +764,23 @@ document.addEventListener("click", function (ev) { var s = ev.target.closest && 
 document.querySelectorAll("button.player").forEach(function (b) {
   b.addEventListener("click", function () {
     var f = document.createElement("iframe");
-    f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.id + "?autoplay=1&rel=0";
+    f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.id + "?autoplay=1&rel=0&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+    // A channel not yet known to refuse the player: when it says no (101, 150), the same card as a version
+    // kept to YouTube, never its error page (UX, 14 Dec 2026).
+    var id = b.dataset.id;
+    f.addEventListener("load", function () {
+      f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: id, channel: "widget" }), "*");
+    });
+    window.addEventListener("message", function (ev) {
+      if (ev.source !== f.contentWindow) return;
+      var d; try { d = JSON.parse(ev.data); } catch (x) { return; }
+      if (!d || d.event !== "onError" || [101, 150, 153].indexOf(+d.info) < 0) return;
+      var a = document.createElement("a"); a.className = "player ytc";
+      a.href = "https://www.youtube.com/watch?v=" + id; a.setAttribute("aria-label", b.getAttribute("aria-label"));
+      a.innerHTML = '<img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt=""><b class="go"><i class="yt" aria-hidden="true"></i></b>';
+      a.querySelector(".go").appendChild(document.createTextNode(b.dataset.yt || "YouTube"));
+      f.parentNode.replaceWith(a);
+    });
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
     f.title = b.getAttribute("aria-label");
     var box = document.createElement("div"); box.className = "player"; box.appendChild(f);
@@ -1037,17 +1077,17 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
         thumb = f"https://i.ytimg.com/vi/{top['id']}/hqdefault.jpg"
         label = f"{FMT.get(top['fmt'], 'Vidéo' if fr else T('video'))} {name} · {top['channel']}"
         if top.get("embed", True):
-            player = (f'<button class="player" type="button" data-id="{e(top["id"])}" aria-label="{e(label)}">'
+            player = (f'<button class="player" type="button" data-id="{e(top["id"])}" data-yt="{e(yt_watch())}" aria-label="{e(label)}">'
                       f'<img src="{thumb}" alt="" width="480" height="360" loading="lazy"><span></span></button>')
-        else:
-            player = (f'<a class="player" href="https://www.youtube.com/watch?v={e(top["id"])}" aria-label="{e(label)}">'
-                      f'<img src="{thumb}" alt="" width="480" height="360" loading="lazy"><span></span></a>')
+        else:  # its channel keeps it to YouTube: no embedded player, a link (UX, the user 14 Dec 2026)
+            player = yt_card(top["id"], label, thumb)
+        opens = (f'<small class="yto">{e(yt_opens(top["channel"]))}</small>' if not top.get("embed", True) else "")
         if fr:
             others = len(here) - 1
             here_html = (f'<section class="here"><h2>À voir depuis la France</h2>{player}'
                          f'<p><b>{e(FMT.get(top["fmt"], "Vidéo"))}</b> · {e(top["channel"])}'
                          f'{" <span class=tag>officiel</span>" if top.get("official") else ""} · {LANG.get(top["lang"], top["lang"])} · '
-                         f'{minutes(top["dur"])}</p>'
+                         f'{minutes(top["dur"])}{opens}</p>'
                          + (f'<p class="muted">{others} autre{"s" if others > 1 else ""} version{"s" if others > 1 else ""} '
                             f'passe{"nt" if others > 1 else ""} aussi en France, dans le tableau ci-dessous.</p>' if others else "")
                          + "</section>")
@@ -1062,7 +1102,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
                          f'data-geo="{e(json.dumps(geo, ensure_ascii=False))}"><h2>{T("watch")}</h2>{player}'
                          f'<p class="top"><b>{e(FMT.get(top["fmt"], T("video")))}</b> · {e(top["channel"])}'
                          f'{" <span class=tag>" + T("official") + "</span>" if top.get("official") else ""} · '
-                         f'{LANG.get(top["lang"], top["lang"])} · {minutes(top["dur"])} · {e(where(top))}</p>'
+                         f'{LANG.get(top["lang"], top["lang"])} · {minutes(top["dur"])} · {e(where(top))}{opens}</p>'
                          + (f'<p class="muted">{plural("others", others)}</p>' if others else "")
                          + (f'<p class="muted vpn">{T("nowhere_all", vpn=vpn)}</p>'
                             if not any(everywhere(v) for v in vids) else "")
