@@ -124,3 +124,58 @@ prochaine. peut-être avant pour threads ».
    - le script de publication dans le workflow du flux, avec les clés dans les secrets GitHub ;
    - la carte d'aperçu `og:image` des pages de match.
 4. **Le Discord** ensuite.
+
+## Rythme de publication sans se faire bannir (vérifié le 14 décembre 2026)
+
+Question de l'utilisateur : « vérifie le rythme auquel un robot peut poster sur ces réseaux sans se faire ban ».
+
+**Les plafonds techniques sont loin de nous :**
+- **Threads** (documentation de Meta) : 250 publications par compte sur 24 heures glissantes,
+  par l'API. Un carrousel compte pour une. Les réponses ont leur propre plafond : 1 000 par 24 h.
+  L'API donne l'usage en cours (`threads_publishing_limit`).
+- **Bluesky** (documentation officielle) : un budget de points par compte, 5 000 par heure et
+  35 000 par jour. Une publication coûte 3 points, soit environ 1 600 par heure et 11 600 par jour.
+- **Notre volume** (flux, 1er–14 déc.) : 8 à 70 matchs avec résumé par jour, 60 à 70 les samedis et
+  dimanches ; les résumés arrivent surtout entre 19 h et 23 h UTC, et en paquets les soirs de coupe
+  d'Europe (une quinzaine en deux heures).
+
+**Le risque de bannissement ne vient pas des plafonds mais de la détection du spam :**
+- un compte neuf qui publie beaucoup dès le premier jour ;
+- beaucoup de messages qui se ressemblent, tous avec un lien ;
+- des interactions automatiques avec les autres : mentions, réponses, likes, abonnements. Bluesky
+  demande qu'un robot ne réponde ou ne like que si on l'a mentionné, et range en spam les
+  interactions en masse ou l'achat d'abonnés.
+
+Pour Threads, Meta ne publie pas de règle chiffrée. Ce qui suit vient de retours d'utilisateurs :
+on juge le compte sur son air humain et la répétition, et une restriction temporaire se lève en
+quelques jours quand le comportement change.
+
+**Le rythme recommandé :**
+
+| Période | Threads | Bluesky |
+|---|---|---|
+| Semaines 1 et 2 (compte neuf) | 3 à 5 par jour : les grosses affiches seulement | 5 à 10 par jour |
+| Ensuite, si rien n'est restreint | 10 à 15 par jour au plus | 20 à 30 par jour |
+| Toujours | au moins 15 min entre deux messages, aucun la nuit (heure de Paris) | au moins 5 min entre deux messages |
+
+- **Regrouper plutôt qu'aligner :** un message par journée et par ligue (« Premier League,
+  J15 : 10 résumés ») avec un lien vers la page de la ligue. On publie ainsi 5 à 10 fois moins de
+  messages, qui se ressemblent moins et apportent plus. Le match par match est réservé aux
+  grosses affiches (`textes/reseaux.md`).
+- **Varier les formulations :** plusieurs modèles par langue. Pas de mot-dièse en série.
+- **Ne jamais interagir automatiquement** : ni réponse, ni like, ni abonnement, ni mention de
+  clubs ou de diffuseurs.
+- **Se déclarer robot :** l'étiquette « bot » sur Bluesky (dans les réglages du compte depuis
+  mars 2026) ; une bio « compte automatique de ralenti.app » sur Threads.
+- **Seulement l'API officielle**, jamais un navigateur piloté.
+- **Surveiller :** l'usage renvoyé par l'API Threads et les erreurs 429 de Bluesky. Couper le
+  script au premier avertissement ou à la première restriction, puis reprendre plus lentement
+  plusieurs jours après.
+
+Sources :
+- [Threads, aperçu de l'API](https://developers.facebook.com/docs/threads/overview)
+- [Threads, publications](https://developers.facebook.com/docs/threads/posts/)
+- [Bluesky, limites de débit](https://docs.bsky.app/docs/advanced-guides/rate-limits)
+- [Bluesky, règles de la communauté](https://bsky.social/about/support/community-guidelines)
+- [Bluesky, robots et automatisation (miroir de la documentation)](https://deepwiki.com/bluesky-social/bsky-docs/3.3-bots-and-automation)
+- [retour d'utilisateur sur une restriction Threads](https://postgun.ai/blog/threads-restricted-my-account-recovery-steps)
