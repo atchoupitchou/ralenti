@@ -151,7 +151,8 @@
     <string name="player_loading">Yükleniyor…</string>
     <string name="player_keys">OK duraklat · ◀ ▶ sar · ▲ ▼ kalite · Geri çık</string>
     <string name="player_keys_paused">OK oynat · ◀ ▶ sar · ▲ ▼ kalite · Geri çık</string>
-    <string name="player_fallback">Bu kanal yalnızca YouTube\'a izin veriyor. YouTube açılıyor…</string>
+    <string name="player_fallback">%1$s isteğiyle YouTube’da açılır…</string>
+    <string name="player_opening">YouTube açılıyor…</string>
     <string name="up_next">Sıradaki</string>
     <string name="up_next_in">%1$d sn içinde</string>
     <string name="up_next_keys">OK şimdi · Geri iptal</string>

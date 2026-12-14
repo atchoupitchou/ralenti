@@ -152,7 +152,8 @@
     <string name="player_loading">Chargement…</string>
     <string name="player_keys">OK pause · ◀ ▶ reculer, avancer · ▲ ▼ définition · Retour quitter</string>
     <string name="player_keys_paused">OK lecture · ◀ ▶ reculer, avancer · ▲ ▼ définition · Retour quitter</string>
-    <string name="player_fallback">Cette chaîne n\'autorise que YouTube. Ouverture de YouTube…</string>
+    <string name="player_fallback">S’ouvre dans YouTube, à la demande de %1$s…</string>
+    <string name="player_opening">Ouverture de YouTube…</string>
     <string name="up_next">À suivre</string>
     <string name="up_next_in">Dans %1$d s</string>
     <string name="up_next_keys">OK maintenant · Retour annuler</string>

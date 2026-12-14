@@ -148,7 +148,8 @@
     <string name="player_loading">読み込み中…</string>
     <string name="player_keys">OK 一時停止 · ◀ ▶ 戻す・進める · ▲ ▼ 画質 · 戻る 終了</string>
     <string name="player_keys_paused">OK 再生 · ◀ ▶ 戻す・進める · ▲ ▼ 画質 · 戻る 終了</string>
-    <string name="player_fallback">このチャンネルはYouTubeでの再生しか許可していません。YouTubeを開いています…</string>
+    <string name="player_fallback">%1$sの希望により、YouTubeで開きます…</string>
+    <string name="player_opening">YouTubeを開いています…</string>
     <string name="up_next">次の動画</string>
     <string name="up_next_in">%1$d秒後</string>
     <string name="up_next_keys">OK 今すぐ · 戻る キャンセル</string>

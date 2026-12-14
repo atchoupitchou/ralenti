@@ -208,7 +208,10 @@ fun App(vm: AppViewModel) {
                                         Toast.makeText(ctx, R.string.player_other_version, Toast.LENGTH_SHORT).show()
                                     } else {
                                         pop()
-                                        Toast.makeText(ctx, R.string.player_fallback, Toast.LENGTH_SHORT).show()
+                                        // The same words as the match pages and /web (UX, the user 14 Dec 2026)
+                                        val name = state.feed?.sources?.get(v.src)?.name
+                                        Toast.makeText(ctx, if (name != null) ctx.getString(R.string.player_fallback, name)
+                                            else ctx.getString(R.string.player_opening), Toast.LENGTH_SHORT).show()
                                         Launcher.play(ctx, v.id, "youtube")
                                     }
                                 }

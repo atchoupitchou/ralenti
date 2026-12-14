@@ -132,7 +132,9 @@ fun PhoneGame(m: Match, state: UiState, vm: AppViewModel, onBack: () -> Unit) {
             currentId = other.id
             Toast.makeText(ctx, R.string.player_other_version, Toast.LENGTH_SHORT).show()
         } else {
-            Toast.makeText(ctx, R.string.player_fallback, Toast.LENGTH_SHORT).show()
+            val name = feed?.sources?.get(v.src)?.name  // the same words as the match pages and /web (UX)
+            Toast.makeText(ctx, if (name != null) ctx.getString(R.string.player_fallback, name)
+                else ctx.getString(R.string.player_opening), Toast.LENGTH_SHORT).show()
             Launcher.play(ctx, v.id, "youtube")
         }
     }

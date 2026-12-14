@@ -151,7 +151,8 @@
     <string name="player_loading">Φόρτωση…</string>
     <string name="player_keys">OK παύση · ◀ ▶ μετακίνηση · ▲ ▼ ανάλυση · Πίσω έξοδος</string>
     <string name="player_keys_paused">OK αναπαραγωγή · ◀ ▶ μετακίνηση · ▲ ▼ ανάλυση · Πίσω έξοδος</string>
-    <string name="player_fallback">Αυτό το κανάλι επιτρέπει μόνο το YouTube. Άνοιγμα του YouTube…</string>
+    <string name="player_fallback">Ανοίγει στο YouTube, κατ’ επιλογή του καναλιού %1$s…</string>
+    <string name="player_opening">Άνοιγμα του YouTube…</string>
     <string name="up_next">Ακολουθεί</string>
     <string name="up_next_in">Σε %1$d δ</string>
     <string name="up_next_keys">OK τώρα · Πίσω ακύρωση</string>

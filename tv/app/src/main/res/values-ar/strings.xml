@@ -139,7 +139,8 @@
     <string name="player_loading">جارٍ التحميل…</string>
     <string name="player_keys">OK إيقاف مؤقت · ◀ ▶ تقديم وترجيع · ▲ ▼ الدقة · Back خروج</string>
     <string name="player_keys_paused">OK تشغيل · ◀ ▶ تقديم وترجيع · ▲ ▼ الدقة · Back خروج</string>
-    <string name="player_fallback">هذه القناة لا تسمح إلا بـYouTube. جارٍ فتح YouTube…</string>
+    <string name="player_fallback">يُفتح في YouTube بطلب من %1$s…</string>
+    <string name="player_opening">جارٍ فتح YouTube…</string>
     <string name="up_next">التالي</string>
     <string name="up_next_in">خلال %1$d ث</string>
     <string name="up_next_keys">OK الآن · Back إلغاء</string>

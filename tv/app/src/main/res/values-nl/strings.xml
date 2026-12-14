@@ -151,7 +151,8 @@
     <string name="player_loading">Laden…</string>
     <string name="player_keys">OK pauze · ◀ ▶ spoelen · ▲ ▼ kwaliteit · Terug stoppen</string>
     <string name="player_keys_paused">OK afspelen · ◀ ▶ spoelen · ▲ ▼ kwaliteit · Terug stoppen</string>
-    <string name="player_fallback">Dit kanaal staat alleen YouTube toe. YouTube wordt geopend…</string>
+    <string name="player_fallback">Opent in YouTube, op verzoek van %1$s…</string>
+    <string name="player_opening">YouTube wordt geopend…</string>
     <string name="up_next">Hierna</string>
     <string name="up_next_in">Over %1$d s</string>
     <string name="up_next_keys">OK nu · Terug annuleren</string>

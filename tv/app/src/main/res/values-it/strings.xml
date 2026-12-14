@@ -152,7 +152,8 @@
     <string name="player_loading">Caricamento…</string>
     <string name="player_keys">OK pausa · ◀ ▶ indietro, avanti · ▲ ▼ risoluzione · Indietro esci</string>
     <string name="player_keys_paused">OK riproduci · ◀ ▶ indietro, avanti · ▲ ▼ risoluzione · Indietro esci</string>
-    <string name="player_fallback">Questo canale consente solo YouTube. Apro YouTube…</string>
+    <string name="player_fallback">Si apre su YouTube, su richiesta di %1$s…</string>
+    <string name="player_opening">Apro YouTube…</string>
     <string name="up_next">A seguire</string>
     <string name="up_next_in">Tra %1$d s</string>
     <string name="up_next_keys">OK subito · Indietro annulla</string>
