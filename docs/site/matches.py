@@ -1957,7 +1957,7 @@ INDEX_CSS = """
 .ihd h1 { font-size: 2rem; line-height: 1.05; margin: .3rem 0 .2rem; } .ihd .syn2 { margin: .2rem 0 .3rem; font-size: .92rem; }
 .ihd .find { margin: 0 0 .3rem; }
 .toc { columns: 3 18rem; column-gap: 1.8rem; margin-top: .2rem; }
-.cg { break-inside: avoid; padding-bottom: .4rem; } .cg .grp { margin: .9rem 0 .25rem; }
+.cg { break-inside: avoid; padding: .7rem 0 .4rem; } .cg .grp { margin: 0 0 .25rem; }  /* padding, not margin: a column's first margin is dropped */
 .r { display: grid; grid-template-columns: 2rem 1fr auto; grid-template-rows: auto auto; column-gap: .7rem; align-items: center;
   padding: .38rem .5rem; border-radius: 8px; border-inline-start: 3px solid transparent; color: inherit; text-decoration: none; }
 .r:hover { background: #ffffff0d; } .r .bd { grid-row: 1 / 3; width: 1.7rem; height: 1.7rem; font-size: .6rem; border-radius: 6px; }
@@ -2123,8 +2123,9 @@ def index_page(leagues: list[dict]) -> str:
               BADGES.get(x["league"], ("", "", ""))[2] if fr else TEXTS[L]["countries"].get(x["league"], ""))
              for x in leagues]
     clubs = clubs + comps
-    find_l, find_ph = (("Cherche ton équipe ou ta compétition", "⌕ Cherche ton équipe ou ta compétition : PSG, Arsenal, Serie A…")
-                       if fr else (T("find_any"), T("find_any_ph")))
+    # A short placeholder that fits beside the title and on a phone (UX); the label keeps the whole sentence.
+    find_l, find_ph = (("Cherche ton équipe ou ta compétition", "⌕ Équipe ou compétition…")
+                       if fr else (T("find_any"), "⌕ " + T("find_short")))
     # Nothing found: one quiet line where the list would open, read out by screen readers (UX, the user, 13 Dec).
     find_none = "Aucun club ni compétition ne s’appelle ainsi" if fr else T("find_none")
     find = (f'<div class="find" hidden data-base="{P()}" data-none="{e(find_none)}" data-teams="{e(json.dumps([list(c) for c in clubs], ensure_ascii=False))}">'
@@ -2181,9 +2182,12 @@ def index_page(leagues: list[dict]) -> str:
         if cid.split(":")[0] in local or not slug or slug not in names:
             continue
         sigle, bg, fg, ring = club_badges.BADGES.get(cid) or (cid.split(":")[1], "#333333", "#FFFFFF", "#FFFFFF")
-        mark = (f'<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="{bg}" '
-                f'stroke="{ring}" stroke-width="1.5"/><text x="10" y="13.2" text-anchor="middle" font-size="{9 if len(sigle) <= 3 else 7}" '
-                f'font-weight="800" font-family="Barlow Condensed,sans-serif" fill="{fg}">{e(sigle)}</text></svg>')
+        # The apps' rule (Theme.kt Crest): the initials at 0.42 of the diameter up to two letters, 0.36 at three, x0.8 at
+        # four, x0.66 at five; the ring 3/64 of the size.
+        size = 0.42 if len(sigle) <= 2 else 0.36 * {3: 1, 4: 0.8}.get(len(sigle), 0.66)
+        mark = (f'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.3" fill="{bg}" '
+                f'stroke="{ring}" stroke-width="1.1"/><text x="12" y="12" dy=".35em" text-anchor="middle" font-size="{24 * size:.1f}" '
+                f'font-weight="800" font-family="Barlow Condensed,Barlow,sans-serif" fill="{fg}">{e(sigle)}</text></svg>')
         big.append(f'<a class="gc" href="{team_url(slug)}">{mark}{e(names[slug])}</a>')
     club_row = (f'<h2 class="grp clb-h">{e("Les grands clubs" if fr else T("big_clubs"))}</h2>'
                 f'<div class="clb clb-big">{"".join(big)}</div>') if big else ""
