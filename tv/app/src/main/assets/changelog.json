@@ -2,6 +2,29 @@
  "_comment": "Ralenti's changelog: one entry per public version (x.y), newest first; its fixes (x.y.z) are listed in releases and told in its notes. The first paragraph is what the update screen shows. The feed workflow publishes it as ralenti.app/changelog.json and takes version.json's notes from it. A fix with something to tell has its own short notes under fixes (x.y.z → language → text): the update screen shows them instead of the x.y's.",
  "versions": [
   {
+   "version": "0.24",
+   "releases": [
+    "0.24.0"
+   ],
+   "date": "2026-12-14",
+   "notes": {
+    "fr": "Sur la télé, chaque club a sa pastille : ses couleurs et le sigle qu’utilisent ses supporters (OL, OM, BVB, BAR…), la même que sur le site.\n\nLe Six Nations est rangé sous un globe plutôt que sous le drapeau européen.",
+    "en": "On the TV, each club has its own badge: its colours and the initials its fans use (OL, OM, BVB, BAR…), the same as on the website.\n\nThe Six Nations now sits under a globe rather than the European flag.",
+    "de": "Auf dem Fernseher hat jeder Verein sein eigenes Abzeichen: seine Farben und das Kürzel, das seine Fans benutzen (OL, OM, BVB, BAR…), genau wie auf der Website.\n\nDie Six Nations stehen jetzt unter einem Globus statt unter der Europaflagge.",
+    "es": "En la tele, cada club tiene su insignia: sus colores y las siglas que usan sus aficionados (OL, OM, BVB, BAR…), la misma que en la web.\n\nEl Seis Naciones aparece bajo un globo en lugar de la bandera europea.",
+    "it": "Sulla TV, ogni club ha il suo distintivo: i suoi colori e la sigla usata dai tifosi (OL, OM, BVB, BAR…), lo stesso del sito.\n\nIl Sei Nazioni è sotto un globo invece che sotto la bandiera europea.",
+    "pt": "Na TV, cada clube tem o seu emblema: as suas cores e a sigla que os adeptos usam (OL, OM, BVB, BAR…), o mesmo do site.\n\nO Seis Nações aparece sob um globo em vez da bandeira europeia.",
+    "pt-BR": "Na TV, cada clube tem seu emblema: suas cores e a sigla que a torcida usa (OL, OM, BVB, BAR…), o mesmo do site.\n\nO Seis Nações aparece sob um globo em vez da bandeira europeia.",
+    "th": "บนทีวี ทุกสโมสรมีตราของตัวเอง: สีของสโมสรและอักษรย่อที่แฟน ๆ ใช้ (OL, OM, BVB, BAR…) เหมือนบนเว็บไซต์\n\nซิกซ์เนชันส์อยู่ใต้รูปลูกโลกแทนธงยุโรป",
+    "vi": "Trên TV, mỗi câu lạc bộ có huy hiệu riêng: màu áo và tên viết tắt mà người hâm mộ dùng (OL, OM, BVB, BAR…), giống như trên trang web.\n\nGiải Six Nations nay nằm dưới biểu tượng quả địa cầu thay cho cờ châu Âu.",
+    "ja": "テレビでは、クラブごとに専用のバッジが付きます。クラブカラーとサポーターが使う略称（OL、OM、BVB、BAR…）で、サイトと同じです。\n\nシックス・ネーションズは欧州旗ではなく地球儀のマークになりました。",
+    "nl": "Op de tv heeft elke club zijn eigen badge: zijn kleuren en de afkorting die zijn fans gebruiken (OL, OM, BVB, BAR…), dezelfde als op de website.\n\nDe Six Nations staan nu onder een wereldbol in plaats van de Europese vlag.",
+    "tr": "Televizyonda her kulübün kendi rozeti var: renkleri ve taraftarlarının kullandığı kısaltma (OL, OM, BVB, BAR…), sitedekiyle aynı.\n\nAltı Uluslar artık Avrupa bayrağı yerine bir dünya simgesinin altında.",
+    "el": "Στην τηλεόραση, κάθε σύλλογος έχει το δικό του σήμα: τα χρώματά του και τα αρχικά που χρησιμοποιούν οι οπαδοί του (OL, OM, BVB, BAR…), ίδιο με τον ιστότοπο.\n\nΤο Six Nations εμφανίζεται πλέον κάτω από μια υδρόγειο αντί για τη σημαία της Ευρώπης.",
+    "ar": "على التلفاز، لكل نادٍ شارته: ألوانه والاختصار الذي يستخدمه مشجعوه (OL وOM وBVB وBAR…)، وهي نفسها على الموقع.\n\nبطولة الأمم الست تظهر الآن تحت رمز الكرة الأرضية بدل العلم الأوروبي."
+   }
+  },
+  {
    "version": "0.23",
    "releases": [
     "0.23.0"
