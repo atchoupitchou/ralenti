@@ -55,7 +55,8 @@
     "web_here_in": "here",
     "web_noscript": "Ralenti needs JavaScript to show highlights. Turn it on in your browser.",
     "web_list_replaced": "List replaced",
-    "web_undo": "Undo"
+    "web_undo": "Undo",
+    "web_vpn_links": "The links go to the official sites. Today, none of them is an affiliate link: Ralenti earns nothing."
   },
   "fr": {
     "web_country": "Pays",
@@ -113,7 +114,8 @@
     "web_here_in": "ici",
     "web_noscript": "Ralenti a besoin de JavaScript pour afficher les résumés. Active-le dans ton navigateur.",
     "web_list_replaced": "Liste remplacée",
-    "web_undo": "Annuler"
+    "web_undo": "Annuler",
+    "web_vpn_links": "Les liens mènent aux sites officiels. Aujourd’hui, aucun n’est affilié : Ralenti ne touche rien."
   },
   "de": {
     "web_country": "Land",
@@ -171,7 +173,8 @@
     "web_here_in": "hier",
     "web_noscript": "Ralenti braucht JavaScript, um Zusammenfassungen anzuzeigen. Aktiviere es in deinem Browser.",
     "web_list_replaced": "Liste ersetzt",
-    "web_undo": "Rückgängig"
+    "web_undo": "Rückgängig",
+    "web_vpn_links": "Die Links führen zu den offiziellen Websites. Heute ist keiner ein Affiliate-Link: Ralenti verdient nichts."
   },
   "es": {
     "web_country": "País",
@@ -229,7 +232,8 @@
     "web_here_in": "aquí",
     "web_noscript": "Ralenti necesita JavaScript para mostrar los resúmenes. Actívalo en tu navegador.",
     "web_list_replaced": "Lista reemplazada",
-    "web_undo": "Deshacer"
+    "web_undo": "Deshacer",
+    "web_vpn_links": "Los enlaces llevan a las webs oficiales. Hoy ninguno es de afiliado: Ralenti no gana nada."
   },
   "it": {
     "web_country": "Paese",
@@ -287,7 +291,8 @@
     "web_here_in": "qui",
     "web_noscript": "Ralenti ha bisogno di JavaScript per mostrare le sintesi. Attivalo nel tuo browser.",
     "web_list_replaced": "Elenco sostituito",
-    "web_undo": "Annulla"
+    "web_undo": "Annulla",
+    "web_vpn_links": "I link portano ai siti ufficiali. Oggi nessuno è un link di affiliazione: Ralenti non guadagna niente."
   },
   "pt": {
     "web_country": "País",
@@ -345,7 +350,8 @@
     "web_here_in": "aqui",
     "web_noscript": "O Ralenti precisa de JavaScript para mostrar os resumos. Ativa-o no teu navegador.",
     "web_list_replaced": "Lista substituída",
-    "web_undo": "Anular"
+    "web_undo": "Anular",
+    "web_vpn_links": "As ligações levam aos sites oficiais. Hoje, nenhuma é de afiliado: o Ralenti não ganha nada."
   },
   "th": {
     "web_country": "ประเทศ",
@@ -403,7 +409,8 @@
     "web_here_in": "ที่นี่",
     "web_noscript": "Ralenti ต้องใช้ JavaScript เพื่อแสดงไฮไลต์ เปิดใช้งานในเบราว์เซอร์ของคุณ",
     "web_list_replaced": "แทนที่รายการแล้ว",
-    "web_undo": "เลิกทำ"
+    "web_undo": "เลิกทำ",
+    "web_vpn_links": "ลิงก์พาไปยังเว็บไซต์ทางการ ตอนนี้ไม่มีลิงก์ไหนเป็นลิงก์พันธมิตร: Ralenti ไม่ได้รับอะไรเลย"
   },
   "vi": {
     "web_country": "Quốc gia",
@@ -461,7 +468,8 @@
     "web_here_in": "ở đây",
     "web_noscript": "Ralenti cần JavaScript để hiển thị video tóm tắt. Hãy bật nó trong trình duyệt của bạn.",
     "web_list_replaced": "Đã thay danh sách",
-    "web_undo": "Hoàn tác"
+    "web_undo": "Hoàn tác",
+    "web_vpn_links": "Các liên kết dẫn tới trang chính thức. Hiện chưa liên kết nào là liên kết tiếp thị: Ralenti không nhận gì cả."
   },
   "pt-BR": {
     "web_country": "País",
@@ -519,7 +527,8 @@
     "web_here_in": "aqui",
     "web_noscript": "O Ralenti precisa de JavaScript para mostrar os resumos. Ative-o no seu navegador.",
     "web_list_replaced": "Lista substituída",
-    "web_undo": "Desfazer"
+    "web_undo": "Desfazer",
+    "web_vpn_links": "Os links levam aos sites oficiais. Hoje, nenhum é de afiliado: o Ralenti não ganha nada."
   },
   "nl": {
     "web_country": "Land",
@@ -577,7 +586,8 @@
     "web_here_in": "hier",
     "web_noscript": "Ralenti heeft JavaScript nodig om samenvattingen te tonen. Zet het aan in je browser.",
     "web_list_replaced": "Lijst vervangen",
-    "web_undo": "Ongedaan maken"
+    "web_undo": "Ongedaan maken",
+    "web_vpn_links": "De links gaan naar de officiële sites. Vandaag is geen enkele een affiliatelink: Ralenti verdient niets."
   },
   "tr": {
     "web_country": "Ülke",
@@ -635,7 +645,8 @@
     "web_here_in": "burada",
     "web_noscript": "Ralenti özetleri göstermek için JavaScript’e ihtiyaç duyar. Tarayıcında etkinleştir.",
     "web_list_replaced": "Liste değiştirildi",
-    "web_undo": "Geri al"
+    "web_undo": "Geri al",
+    "web_vpn_links": "Bağlantılar resmî sitelere gider. Bugün hiçbiri ortaklık bağlantısı değil: Ralenti hiçbir şey kazanmıyor."
   },
   "el": {
     "web_country": "Χώρα",
@@ -693,7 +704,8 @@
     "web_here_in": "εδώ",
     "web_noscript": "Το Ralenti χρειάζεται JavaScript για να δείξει τα στιγμιότυπα. Ενεργοποίησέ το στον browser σου.",
     "web_list_replaced": "Η λίστα αντικαταστάθηκε",
-    "web_undo": "Αναίρεση"
+    "web_undo": "Αναίρεση",
+    "web_vpn_links": "Οι σύνδεσμοι οδηγούν στους επίσημους ιστότοπους. Σήμερα κανένας δεν είναι σύνδεσμος συνεργάτη: το Ralenti δεν κερδίζει τίποτα."
   },
   "ja": {
     "web_country": "国",
@@ -751,7 +763,8 @@
     "web_here_in": "ここで",
     "web_noscript": "Ralentiでハイライトを表示するにはJavaScriptが必要です。ブラウザで有効にしてください。",
     "web_list_replaced": "リストを置き換えました",
-    "web_undo": "元に戻す"
+    "web_undo": "元に戻す",
+    "web_vpn_links": "リンク先は公式サイトです。現在、アフィリエイトリンクはひとつもなく、Ralentiの収入はありません。"
   },
   "ar": {
     "web_country": "البلد",
@@ -809,6 +822,7 @@
     "web_here_in": "هنا",
     "web_noscript": "يحتاج Ralenti إلى JavaScript لعرض الملخصات. فعّله في متصفحك.",
     "web_list_replaced": "تم استبدال القائمة",
-    "web_undo": "تراجع"
+    "web_undo": "تراجع",
+    "web_vpn_links": "الروابط تقود إلى المواقع الرسمية. حاليًا، لا يوجد بينها أي رابط تسويق بالعمولة: Ralenti لا يربح شيئًا."
   }
 }
