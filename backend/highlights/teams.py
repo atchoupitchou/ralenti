@@ -190,11 +190,11 @@ TEAMS = {
         "TFC": ("Toulouse", ["toulouse", "tolosa"]),
         "FCN": ("Nantes", ["nantes", "fc nantes"]),
         "AJA": ("Auxerre", ["auxerre", "aj auxerre"]),
-        "SCO": ("Angers", ["angers", "sco angers"]),
+        "SCO": ("Angers", ["angers", "sco angers", "anger sco"]),
         "HAC": ("Le Havre", ["le havre", "havre", "hac"]),
         "FCL": ("Lorient", ["lorient", "fc lorient"]),
         "FCM": ("Metz", ["metz", "fc metz"]),
-        "PFC": ("Paris FC", ["paris fc"]),
+        "PFC": ("Paris FC", ["paris fc", "paris football club"]),  # « PARIS FOOTBALL CLUB » in Ligue 1's descriptions
         "ESTAC": ("Troyes", ["troyes", "estac", "es troyes", "estac troyes"]),
         "LMFC": ("Le Mans", ["le mans", "le mans fc"]),
         "MHSC": ("Montpellier", ["montpellier"]),
