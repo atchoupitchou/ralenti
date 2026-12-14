@@ -133,6 +133,18 @@ def site_bar_css() -> str:
 def build_app(app: str) -> None:
     out = OUT / (app + ("-test" if TEST else ""))
     other = ("tv" if app == "web" else "web") + ("-test" if TEST else "")
+    # The Android app's version (tv/app/build.gradle.kts): the web app shows it under Settings › About.
+    gradle = (ROOT / "tv" / "app" / "build.gradle.kts").read_text(encoding="utf-8")
+    version = re.search(r'versionName = "([0-9A-Za-z.+-]+)"', gradle).group(1)
+    # A test version on main (0.24.0-test.1) is not for /web and /tv: the public build keeps the public number it
+    # shows now, until Android's version is public too (android t1q, 14 Dec 2026).
+    if not TEST and "-test" in version:
+        built = out / "index.html"
+        shown = re.search(r'RALENTI_VERSION = "([0-9.]+)"', built.read_text(encoding="utf-8")) if built.exists() else None
+        if not shown:
+            sys.exit(f"{app}: Android is at {version}, and no public version to keep in {built}")
+        print(f"{app}: Android is at {version}; keeping the public {shown.group(1)}", file=sys.stderr)
+        version = shown.group(1)
     web_only = json.loads((SRC / "strings.web.json").read_text(encoding="utf-8"))
     # Android's copy once it is on main (tv/app/src/main/assets), else the web's.
     ci = ROOT / "tv" / "app" / "src" / "main" / "assets" / "country_in.json"
@@ -185,9 +197,6 @@ def build_app(app: str) -> None:
         "icons": [{"src": "ralenti-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}],
     }, indent=1), encoding="utf-8")
     html = (SRC / "index.html").read_text(encoding="utf-8")
-    # The Android app's version (tv/app/build.gradle.kts): the web app shows it under Settings › About.
-    gradle = (ROOT / "tv" / "app" / "build.gradle.kts").read_text(encoding="utf-8")
-    version = re.search(r'versionName = "([0-9A-Za-z.+-]+)"', gradle).group(1)
     # Without JavaScript the page can't tell the visitor's language: the sentence in each, English first.
     from html import escape
     html = html.replace("@NOSCRIPT@", '<div style="padding:2rem;line-height:1.5">' + "".join(
