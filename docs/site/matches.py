@@ -1882,7 +1882,9 @@ a.tb:hover { background: #ffffff08; }
 .tb small { display: block; color: #9aa59f; font-size: .78rem; }
 .tb .n { color: #9aa59f; text-align: right; font-size: .9rem; } .tb .ar { color: var(--accent); }
 .tb b { font-weight: 600; } .tb i { font-style: normal; color: var(--accent); font-weight: 600; }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: .8rem; }
+/* The hub's grid wraps and never scrolls: no overflow from the rounds' row (.cards above), which cut the hover's rise,
+   ring and shadow off the cards (the user, 14 Dec 2026, via UX). */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: .8rem; overflow: visible; scroll-snap-type: none; }
 .cd { display: flex; flex-direction: column; gap: .45rem; min-width: 0; padding: .85rem .9rem; border-radius: 14px;
   background: #121F18; border: 1px solid #24352B; color: #fff; text-decoration: none; }
 a.cd:hover { border-color: var(--accent); }
