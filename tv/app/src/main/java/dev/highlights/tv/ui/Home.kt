@@ -696,9 +696,9 @@ private fun HeroInfo(m: Match, v: Video, league: League?, state: UiState, inLeag
             Text(LocalContext.current.matchDate(m), color = Muted, fontSize = 14.sp, lineHeight = 18.sp)
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            TeamLine(m.home, crest = 36.dp, size = 32)
+            TeamLine(m.home, crest = 36.dp, size = 32, badge = dev.highlights.tv.data.Badges.of(m, 0))
             Text("VS", fontFamily = Scoreboard, fontSize = 20.sp, color = Muted)
-            TeamLine(m.away, crest = 36.dp, size = 32)
+            TeamLine(m.away, crest = 36.dp, size = 32, badge = dev.highlights.tv.data.Badges.of(m, 1))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             // Channel, spoken language, length: each said once (the language as a voice icon and a flag).
@@ -786,9 +786,9 @@ fun SpoilerArt(m: Match, league: League?) {
     val c = vivid(parseColor(league?.color ?: "#303030"))
     Box(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(c, Bg))), contentAlignment = Alignment.Center) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            Crest(m.home, 34.dp)
+            Crest(m.home, 34.dp, dev.highlights.tv.data.Badges.of(m, 0))
             Text("VS", fontFamily = Scoreboard, fontSize = 14.sp, color = Color.White.copy(alpha = 0.85f))
-            Crest(m.away, 34.dp)
+            Crest(m.away, 34.dp, dev.highlights.tv.data.Badges.of(m, 1))
         }
     }
 }

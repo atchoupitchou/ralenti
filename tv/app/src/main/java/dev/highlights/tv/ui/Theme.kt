@@ -248,27 +248,39 @@ fun teamAbbrev(name: String): String {
     }.uppercase()
 }
 
-/** Not the club's real badge: a coloured roundel with its short name, like a scoreboard. */
+/** Not the club's real badge: a roundel with its abbreviation. With a badge from the feed (data/Badges.kt), the club's
+ * colour, its abbreviation and a ring in its second colour (UX's option A); otherwise the old scoreboard roundel. */
 @Composable
-fun Crest(name: String, size: Dp) {
+fun Crest(name: String, size: Dp, badge: dev.highlights.tv.data.Badge? = null) {
+    val text = badge?.text ?: teamAbbrev(name)
+    // Four or five letters (LOSC, ESTAC) still fit in the circle.
+    val fs = with(LocalDensity.current) { (size * when (text.length) { in 0..3 -> 0.34f; 4 -> 0.27f; else -> 0.22f }).toSp() }
+    val bg = badge?.bg?.let { Color(it) }
+    val fg = badge?.fg?.let { Color(it) }
+    if (bg != null && fg != null) {
+        Box(
+            Modifier.size(size).background(bg, CircleShape).border(size * 3f / 64f, fg, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) { Text(text, fontFamily = Scoreboard, fontSize = fs, color = fg, maxLines = 1, softWrap = false) }
+        return
+    }
     val c = teamColor(name)
-    val fs = with(LocalDensity.current) { (size * 0.34f).toSp() }
     Box(
         Modifier.size(size)
             .background(Brush.linearGradient(listOf(lerp(c, Color.White, 0.15f), lerp(c, Color.Black, 0.25f))), CircleShape)
             .border(2.dp, Color.White.copy(alpha = 0.3f), CircleShape),
         contentAlignment = Alignment.Center,
     ) {
-        Text(teamAbbrev(name), fontFamily = Scoreboard, fontSize = fs,
+        Text(text, fontFamily = Scoreboard, fontSize = fs, maxLines = 1, softWrap = false,
             color = if (c.luminance() > 0.5f) Color.Black else Color.White)
     }
 }
 
 /** One line of the scoreboard: crest + big condensed team name. */
 @Composable
-fun TeamLine(name: String, crest: Dp = 38.dp, size: Int = 32) {
+fun TeamLine(name: String, crest: Dp = 38.dp, size: Int = 32, badge: dev.highlights.tv.data.Badge? = null) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Crest(name, crest)
+        Crest(name, crest, badge)
         Text(name.uppercase(), fontFamily = Scoreboard, fontSize = size.sp, color = Color.White,
             maxLines = 1, letterSpacing = 0.5.sp)
     }

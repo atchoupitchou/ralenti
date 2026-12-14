@@ -74,8 +74,8 @@ fun MatchScreen(m: Match, fmt: String?, state: UiState, actions: Actions) {
                     Text((league?.let(::leagueEmoji) ?: sportEmoji(null)) + "  " +
                         DateFormat.getDateInstance(DateFormat.FULL).format(Date(m.date * 1000)), color = Muted, fontSize = 14.sp)
                 }
-                TeamLine(m.home, crest = 44.dp, size = 36)
-                TeamLine(m.away, crest = 44.dp, size = 36)
+                TeamLine(m.home, crest = 44.dp, size = 36, badge = dev.highlights.tv.data.Badges.of(m, 0))
+                TeamLine(m.away, crest = 44.dp, size = 36, badge = dev.highlights.tv.data.Badges.of(m, 1))
                 Text(LocalContext.current.resources.getQuantityString(R.plurals.match_versions, ranked.size, ranked.size),
                     color = Muted, fontSize = 14.sp)
             }
