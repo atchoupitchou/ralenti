@@ -223,6 +223,44 @@ fun PlayerScreen(
 
     BackHandler { done = true; onClose() }
 
+    // A media session while the player is on screen (TV quality: the remote's and Bluetooth media keys
+    // wherever the focus is, Google TV's "now playing", the Assistant's "pause"). Android's own, no library.
+    val session = remember { android.media.session.MediaSession(ctx, "Ralenti") }
+    DisposableEffect(Unit) {
+        session.setCallback(object : android.media.session.MediaSession.Callback() {
+            override fun onPlay() = js("p&&p.playVideo()")
+            override fun onPause() = js("p&&p.pauseVideo()")
+            override fun onSeekTo(ms: Long) = js("p&&p.seekTo&&p.seekTo(${ms / 1000.0},true)")
+            override fun onFastForward() = nudge(1, false)
+            override fun onRewind() = nudge(-1, false)
+            override fun onStop() { done = true; closeCb() }
+        })
+        session.setMetadata(android.media.MediaMetadata.Builder()
+            .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, versus(match.home, match.away, "–"))
+            .putString(android.media.MediaMetadata.METADATA_KEY_ARTIST, source?.name ?: "")
+            .build())
+        session.isActive = true
+        onDispose { session.isActive = false; session.release() }
+    }
+    // Playing or paused, from where: Android moves the position on by itself while playing.
+    LaunchedEffect(playing, started, seekTick, dur > 0) {
+        session.setPlaybackState(android.media.session.PlaybackState.Builder()
+            .setActions(android.media.session.PlaybackState.ACTION_PLAY or android.media.session.PlaybackState.ACTION_PAUSE or
+                android.media.session.PlaybackState.ACTION_PLAY_PAUSE or android.media.session.PlaybackState.ACTION_SEEK_TO or
+                android.media.session.PlaybackState.ACTION_FAST_FORWARD or android.media.session.PlaybackState.ACTION_REWIND or
+                android.media.session.PlaybackState.ACTION_STOP)
+            .setState(when { !started -> android.media.session.PlaybackState.STATE_BUFFERING
+                             playing -> android.media.session.PlaybackState.STATE_PLAYING
+                             else -> android.media.session.PlaybackState.STATE_PAUSED },
+                ((scrub ?: pos) * 1000).toLong(), if (playing) 1f else 0f)
+            .build())
+        if (dur > 0) session.setMetadata(android.media.MediaMetadata.Builder()
+            .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, versus(match.home, match.away, "–"))
+            .putString(android.media.MediaMetadata.METADATA_KEY_ARTIST, source?.name ?: "")
+            .putLong(android.media.MediaMetadata.METADATA_KEY_DURATION, (dur * 1000).toLong())
+            .build())
+    }
+
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
 
