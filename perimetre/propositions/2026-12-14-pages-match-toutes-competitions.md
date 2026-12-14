@@ -2,7 +2,7 @@
 
 - **Proposée le :** 2026-12-14, par l'utilisateur
 - **Type :** site (pages de match), source de données
-- **Statut :** à l'étude
+- **Statut :** acceptée (étape 1)
 
 ## L'idée
 
@@ -117,4 +117,6 @@ indexer.
 
 ## Décision
 
-En attente.
+2026-12-14, l'utilisateur via l'orchestrateur, à la question sur l'étape 1 : « oui pour l'étape 1 ».
+Confié le jour même : ux pour la maquette de la grille à 16 tuiles, android pour le robot et les pages.
+Ce oui ne couvre pas la publication. Il faut d'abord la maquette d'ux, le choix de l'utilisateur et son oui pour publier. Il ne couvre pas non plus la règle des deux versions (inchangée), ni les étapes 2 et 3.
