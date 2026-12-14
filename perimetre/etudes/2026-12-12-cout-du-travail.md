@@ -1,4 +1,45 @@
-# Le coût du travail réalisé (5 au 12 décembre 2026)
+# Le coût du travail réalisé (5 au 14 décembre 2026)
+
+## Mise à jour du 14 décembre (demandée : « mets à jour le coût de développement de ralenti stp »)
+
+| | 12 décembre | **14 décembre** |
+|---|---|---|
+| Durée | 8 jours | **10 jours** |
+| Commits sur `main` | 1 341 | **1 526** |
+| IA au tarif de l'API | ~950 à 1 050 $ | **~1 060 à 1 175 $** |
+| Prestataires en France (jours-homme) | 150 à 235 j | **165 à 260 j** |
+| Prestataires en France (euros) | ~70 000 à 140 000 € | **~77 000 à 155 000 €** (milieu ~115 000 €) |
+| Avec traductions | ~80 000 à 165 000 € | **~87 000 à 180 000 €** |
+
+**Tokens mesurés** (journaux Claude Code des cinq agents et de leurs sous-agents, depuis le
+5 décembre) : Opus 5.5 9,7 M en sortie, 34 M écrits en cache, 2 863 M relus (~935 à 1 040 $) ;
+Fable 5.2 0,87 M, 1,9 M, 337 M (~120 à 130 $) ; Haiku 5.5 < 3 $. Prix publics vérifiés : Opus
+5.5 4 $ / 20 $ par million, relecture du cache 0,20 $ ; Fable 5.2 8 $ / 40 $, relecture 0,20 $ ;
+fourchette selon que le cache est écrit pour 5 minutes ou 1 heure. Les 13 et 14 décembre ont été
+plus calmes (≈ 0,25 M de sortie par jour, contre 1 à 3 M du 8 au 11).
+
+**Travail ajouté depuis le 12 décembre** (≈ 17 600 lignes ajoutées hors pages générées : site
+6 100, études 3 700, appli 3 500 surtout en textes et ressources, web 2 000, robot 1 000) :
+
+| Poste | Jours-homme ajoutés |
+|---|---|
+| Pages de match et d'équipe servies depuis Cloudflare R2, redirections, cache | 3 à 5 |
+| Variante Play Store (paquet distinct, télé seule, règles de confidentialité, fiche) | 5 à 8 |
+| Animations des pages, nouveau logo, page GitHub | 3 à 5 |
+| Études : diffuseurs du monde (191 chaînes), Search Console, trafic, chaîne pirate, AD Sports | 4 à 7 |
+| **Total** | **15 à 25** |
+
+**À l'étranger, milieux de fourchette mis à l'échelle** (×1,1, mêmes tarifs qu'au 12 décembre) :
+États-Unis ~175 000 à 215 000 $ ; Inde ~72 000 à 83 000 $ ; Viêt Nam ~66 000 à 83 000 $ ;
+Ukraine ~83 000 $ ; Brésil ~72 000 $ en direct, ~105 000 $ en agence ; Pologne ~100 000 $ en
+direct, ~120 000 $ en agence ; Maroc ~85 000 € en direct, ~100 000 € en agence.
+
+Le reste de l'étude (méthode, tarifs, ce que valent ces chiffres) est inchangé ; les sections
+ci-dessous gardent les chiffres du 12 décembre.
+
+---
+
+# Le coût du travail réalisé : état du 12 décembre 2026
 
 Demandé par l'utilisateur : « évalue le coût du travail réalisé depuis le début du projet ».
 Hypothèses éclairées, sauf les volumes, mesurés.
