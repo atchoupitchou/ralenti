@@ -2,7 +2,7 @@
 
 - **Proposée le :** 2026-12-14, par l'utilisateur (relayée par t1z, puis ux)
 - **Type :** interface (données du flux, affichage sur Android TV, téléphone, /tv, /web)
-- **Statut :** proposée
+- **Statut :** acceptée (table en cours)
 
 ## La demande
 « sur l'application, il est temps d'utiliser des "écussons" plus cohérents pour les clubs. Par
@@ -57,4 +57,11 @@ Côté android et web, l'affichage.
 **Maquettes d'ux :** https://claude.ai/artifact/5wmESwebRfEW8h7FGq7wq2
 
 ## Décision
-(à venir)
+2026-12-14, l'utilisateur, relayé par ux : « oui, sigle d'usage et pastille A ».
+- Sigle : celui qu'utilisent les supporters ; à défaut, le code de 3 lettres.
+- Pastille A : couleur 1 en fond, sigle et liseré en couleur 2 ; contraste du sigle d'au moins 3:1.
+- **Pastille unie pour tous** : les rayures ne sont pas reprises. Le champ motif reste dans la table
+  pour plus tard, sans être affiché.
+- Doublons de coupe : Barcelone BAR, Bayern FCB ; Celta CEL, Celtic CEC (accord d'ux).
+- La mise en œuvre (champ du flux, Theme.kt, app.js, pages de match) : ux demande à l'utilisateur
+  s'il la confie et la publie dès son bon.
