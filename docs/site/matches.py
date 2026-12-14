@@ -1362,6 +1362,7 @@ LEAGUE_CSS = """
 .d h3 { margin: 0 0 .25rem; font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
 .d p { margin: 0; padding: .2rem 0; font-size: .92rem; display: flex; gap: .5rem; } .d p i { font-style: normal; color: var(--muted); width: 2.6rem; flex: none; }
 .rd { margin-top: .4rem; } .rd > .rh { padding: .6rem 0 .4rem; border-bottom: 1px solid var(--line); }
+.rd + .rd { margin-top: 1.6rem; } .tier .rh { padding: .7rem 0 .3rem; } .tier .rh h3 { font-size: 1.15rem; margin: 0; }
 .hl { font-size: .85rem; margin: .5rem 0 .4rem; color: var(--muted); } .hl a { color: #fff; font-weight: 600; text-decoration: none; }
 .g { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
 .r { display: grid; grid-template-columns: 3rem 1fr 3rem 1fr 4.6rem; align-items: center; gap: .5rem; padding: .4rem .25rem; border-bottom: 1px solid var(--panel); font-size: .92rem; color: #b9c4be; text-decoration: none; }
@@ -1735,7 +1736,18 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
                + (f", dont {here} visibles en France" if here < nv else ", toutes visibles en France") + "</p>")
     else:
         syn = f'<p class="syn">{season}<b>{plural("n_games", n)}</b> · <b>{plural("n_versions", nv)}</b></p>'
-    labels = list(rounds)
+    # The Nations League (UX, 14 Dec 2026): one card per matchday in the strip, and under each matchday's heading its
+    # leagues A to D one below the other, each whole or not at all (whole_rounds).
+    days: dict[str, list[tuple[str, list[dict]]]] = {}  # "Journée 6" -> [("Ligue A · Journée 6", games)...]
+    if any(tier_in(l) for l in rounds):
+        for l, gs in rounds.items():
+            md = (gs[0].get("round") or {}).get("md")
+            day = (f"Journée {md}" if fr else T("matchday", n=md)) if tier_in(l) and md else l
+            days.setdefault(day, []).append((l, gs))
+        strip = {d: [g for _, gs in ts for g in gs] for d, ts in days.items()}
+    else:
+        strip = rounds
+    labels = list(strip)
     latest = labels[0] if labels else None
 
     def card(label: str, gs: list[dict], cls: str, last: str) -> str:
@@ -1744,7 +1756,7 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
     def n_goals(gs: list[dict]) -> str:
         k = sum(goals(g) for g in gs)
         return f"{k} buts" if fr else plural("n_goals", k)
-    cards = "".join(card(l, rounds[l], " on" if l == latest else "", n_goals(rounds[l])) for l in reversed(labels))
+    cards = "".join(card(l, strip[l], " on" if l == latest else "", n_goals(strip[l])) for l in reversed(labels))
     if current:
         started = any(c["status"] not in ("SCHEDULED", "TIMED") for c in current)
         cards += card(now_label, current, " up", state_word(started))
@@ -1752,7 +1764,9 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
              f'<nav class="cards" aria-label="{"Journées" if fr else T("rounds")}">{cards}</nav></div>') if cards else ""
     miss = "À ne pas rater :" if fr else T("dont_miss")
     parts = [current_box(league, current, games)]
-    for k, (label, gs) in enumerate(rounds.items()):
+    if days:
+        parts += tiered_rounds(league, days)
+    for k, (label, gs) in enumerate([] if days else rounds.items()):
         best_g = must_see(gs)
         hl = (f'<a href="{P()}/match/{league}/{best_g["slug"]}/">{e(game_name(best_g))}</a>' if best_g else "")
         grid = '<div class="g">' + "".join(row(league, g) for g in gs) + "</div>"
@@ -1766,7 +1780,7 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
                          f'<span>{round_stats(gs, versions=False)}</span>'
                          + (f'<span class="x">{miss} {e(game_name(best_g))}</span>' if best_g else "")
                          + f'<em aria-hidden="true">{"‹" if rtl() else "›"}</em></summary>{grid}</details>')
-    if len(rounds) >= 1:
+    if len(rounds) >= 1 and not days:
         parts.append("</div>")
     matches = explore()
     h1 = f"Résumés {e(de(the))}" if fr else e(T("league_h1", name=lname, the=the))
@@ -1789,6 +1803,35 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
     return page(f"Résumés {de(the)} : toutes les vidéos de chaque match · Ralenti",
                 f"Les résumés de chaque match {de(the)}, journée par journée, avec toutes leurs versions et celles "
                 f"qui passent en France.", url, body, ld)
+
+
+def tiered_rounds(league: str, days: dict[str, list[tuple[str, list[dict]]]]) -> list[str]:
+    """The Nations League's matchdays, newest first: « Journée 6 » and its dates, then League A to D, each folded
+    under a short « Ligue B » (the matchday is in the heading); the newest matchday's first league open."""
+    fr = L == "fr"
+    miss = "À ne pas rater :" if fr else T("dont_miss")
+    out = []
+    for k, (day, tiers) in enumerate(days.items()):
+        every = [g for _, gs in tiers for g in gs]
+        out.append(f'<section class="rd" id="{anchor(day)}"><div class="rh"><h2>{e(day)}</h2>'
+                   f'<span>{round_stats(every, versions=False)}{tz_label() if k == 0 else ""}</span></div><div class="olds">')
+        for i, (label, gs) in enumerate(tiers):
+            t = tier_in(label)
+            name = (f"Ligue {t}" if fr else T("tier", t=t)) if t else label
+            best_g = must_see(gs)
+            grid = '<div class="g">' + "".join(row(league, g) for g in gs) + "</div>"
+            if k == 0 and i == 0:
+                hl = (f'<a href="{P()}/match/{league}/{best_g["slug"]}/">{e(game_name(best_g))}</a>' if best_g else "")
+                out.append(f'<div class="tier" id="{anchor(label)}"><div class="rh"><h3>{e(name)}</h3>'
+                           f'<span>{round_stats(gs).split(" · ", 1)[-1]}</span></div>'
+                           + (f'<p class="hl">{miss} {hl}</p>' if hl else "") + grid + "</div>")
+            else:
+                out.append(f'<details class="old" id="{anchor(label)}"><summary><b>{e(name)}</b>'
+                           f'<span>{round_stats(gs, versions=False).split(" · ", 1)[-1]}</span>'
+                           + (f'<span class="x">{miss} {e(game_name(best_g))}</span>' if best_g else "")
+                           + f'<em aria-hidden="true">{"‹" if rtl() else "›"}</em></summary>{grid}</details>')
+        out.append("</div></section>")
+    return out
 
 
 def team_bar(league: str, games: list[dict], current: list[dict]) -> str:
