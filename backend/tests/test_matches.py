@@ -211,3 +211,31 @@ def test_index_mode_only_where_there_is_a_schedule():
     from highlights.build import group_matches
     assert _indexed([(3, "a")], []) == ([], ["a"])  # a pair with no fixture: no game
     assert group_matches([], {}, []) == []
+
+
+def test_an_old_copy_from_football_data_does_not_unplay_a_game(monkeypatch):
+    """13 Dec 2026: the API gave Ligue 1's matchday 14 as TIMED again, a day after; the scores stay."""
+    import io, json, sqlite3
+    from highlights import matches as hm
+    db = sqlite3.connect(":memory:")
+    hm.ensure_schema(db)
+    def game(status, h, a, when="2026-12-12T16:15:00Z", gid=1):
+        return {"id": gid, "utcDate": when, "status": status, "matchday": 14, "stage": "REGULAR_SEASON",
+                "homeTeam": {"id": 524, "name": "Paris Saint-Germain FC", "shortName": "PSG"},
+                "awayTeam": {"id": 1045, "name": "Paris FC", "shortName": "Paris FC"},
+                "score": {"fullTime": {"home": h, "away": a}, "halfTime": {}}, "referees": []}
+    answers = []
+    monkeypatch.setattr(hm, "COMPETITIONS", {"ligue1": "FL1"})
+    monkeypatch.setattr(hm.urllib.request, "urlopen",
+                        lambda req, timeout=0: io.BytesIO(json.dumps(
+                            {"matches": answers.pop(0)} if "/matches" in req.full_url else {}).encode()))
+    now = 1797192079  # 13 Dec 2026, 20:01 UTC
+    answers.append([game("FINISHED", 2, 0), game("TIMED", None, None, "2026-12-13T21:00:00Z", 2)])
+    hm.fetch(db, "t", now)
+    answers.append([game("TIMED", None, None), game("TIMED", None, None, "2026-12-13T21:00:00Z", 2)])
+    hm.fetch(db, "t", now + 3600)
+    assert db.execute("SELECT status, score_home, score_away FROM fd_matches WHERE id=1").fetchone() == ("FINISHED", 2, 0)
+    # A game still to come is updated as before.
+    answers.append([game("FINISHED", 2, 0), game("POSTPONED", None, None, "2026-12-13T21:00:00Z", 2)])
+    hm.fetch(db, "t", now + 7200)
+    assert db.execute("SELECT status FROM fd_matches WHERE id=2").fetchone() == ("POSTPONED",)
