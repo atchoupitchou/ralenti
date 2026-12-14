@@ -2,10 +2,11 @@
 
 Scope keeps the table, perimetre/clubs/pastilles.json: by club key (« ligue1:OL », « europe:CZV »), the abbreviation
 fans use and two colours, c1 the background and c2 the abbreviation and the ring. The feed gives them beside each
-league's teams: [code, name, abbreviation, background, text], the same in every app (Android TV, /web, /tv).
-The contrast is settled here once: c2 stays when it reads on c1 (3:1, UX's rule), otherwise black or white,
-whichever reads better. A club missing from the table stays [code, name]: the apps draw the roundel they drew
-before, with the feed's code.
+league's teams: [code, name, abbreviation, background, text, ring], the same in every app (Android TV, /web, /tv).
+The contrast is settled here once: the text is c2 when it reads on c1 (3:1, UX's rule), otherwise black or white,
+whichever reads better. The ring is decorative, in the club's own colour (c2_maillot when scope had to take white
+or black for the text, else c2), without a contrast rule (UX, 14 Dec 2026: OM white, sky-blue ring, black text). A club missing from the table
+stays [code, name]: the apps draw the roundel they drew before, with the feed's code.
 """
 from __future__ import annotations
 
@@ -34,7 +35,7 @@ def contrast(a: str, b: str) -> float:
 
 
 def load(path: Path = TABLE) -> dict[str, list[str]]:
-    """club key -> [abbreviation, background, text], for the clubs whose entry is whole."""
+    """club key -> [abbreviation, background, text, ring], for the clubs whose entry is whole."""
     try:
         teams = json.loads(path.read_text())["teams"]
     except (OSError, ValueError, KeyError) as exc:
@@ -43,12 +44,13 @@ def load(path: Path = TABLE) -> dict[str, list[str]]:
     out = {}
     for key, t in teams.items():
         sigle, c1, c2 = (t.get("sigle") or "").strip(), (t.get("c1") or "").upper(), (t.get("c2") or "").upper()
+        ring = (t.get("c2_maillot") or c2).upper()
         if not (1 <= len(sigle) <= 5 and _HEX.fullmatch(c1) and _HEX.fullmatch(c2)):
             log.warning("badges: %s left out (%r)", key, t)
             continue
         if contrast(c1, c2) < 3:
             c2 = max(("#000000", "#FFFFFF"), key=lambda c: contrast(c1, c))
-        out[key] = [sigle, c1, c2]
+        out[key] = [sigle, c1, c2, ring if _HEX.fullmatch(ring) else c2]
     return out
 
 

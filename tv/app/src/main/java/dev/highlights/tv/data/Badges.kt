@@ -2,10 +2,10 @@ package dev.highlights.tv.data
 
 /**
  * The clubs' badges (the user via UX, 14 Dec 2026: « oui, sigle d'usage et pastille A »): the feed gives, beside each
- * league's teams, [code, name, abbreviation, background, text] (backend/highlights/badges.py, from scope's
+ * league's teams, [code, name, abbreviation, background, text, ring] (backend/highlights/badges.py, from scope's
  * perimetre/clubs/pastilles.json; the contrast is settled there). /web and /tv read the same fields.
  */
-data class Badge(val text: String, val bg: Long?, val fg: Long?)  // bg/fg null: the old roundel, coloured from the name
+data class Badge(val text: String, val bg: Long?, val fg: Long?, val ring: Long? = fg)  // bg/fg null: the old roundel, coloured from the name
 
 object Badges {
     private val HEX = Regex("#[0-9A-Fa-f]{6}")
@@ -18,7 +18,9 @@ object Badges {
         val out = HashMap<String, Badge>()
         for (lg in feed.leagues) for (t in lg.teams) {
             if (t.size >= 5 && t[2].length in 1..5 && HEX.matches(t[3]) && HEX.matches(t[4])) {
-                out["${lg.key}|${t[0]}"] = Badge(t[2], argb(t[3]), argb(t[4]))
+                // The ring is the club's colour, decorative: no contrast rule (UX); absent, the text's colour.
+                val ring = t.getOrNull(5)?.takeIf { HEX.matches(it) } ?: t[4]
+                out["${lg.key}|${t[0]}"] = Badge(t[2], argb(t[3]), argb(t[4]), argb(ring))
             }
         }
         byKey = out

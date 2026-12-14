@@ -259,7 +259,7 @@ fun Crest(name: String, size: Dp, badge: dev.highlights.tv.data.Badge? = null) {
     val fg = badge?.fg?.let { Color(it) }
     if (bg != null && fg != null) {
         Box(
-            Modifier.size(size).background(bg, CircleShape).border(size * 3f / 64f, fg, CircleShape),
+            Modifier.size(size).background(bg, CircleShape).border(size * 3f / 64f, badge.ring?.let { Color(it) } ?: fg, CircleShape),
             contentAlignment = Alignment.Center,
         ) { Text(text, fontFamily = Scoreboard, fontSize = fs, color = fg, maxLines = 1, softWrap = false) }
         return
