@@ -992,10 +992,30 @@
       : w.slice(0, 3).map(function (x) { return x.slice(0, 1); }).join("");
     return a.toUpperCase();
   }
-  function crest(name) {
+  /** A team of a match, from the feed: matches[].teams gives its code (« OL », in a cup « ligue1:OL »), the match's
+   *  league's teams its row [code, name, initials, background, text] (the user, 14 Dec 2026: « sigle d'usage et
+   *  pastille A »; the crawler picks the text colour by contrast, so every screen draws the same roundel). */
+  function teamOf(m, side) {
+    var code = m.teams && m.teams[side], lg = leaguesByKey[m.league];
+    if (!code) return null;
+    var row = null;
+    if (lg && lg.teams) for (var i = 0; i < lg.teams.length; i++) if (lg.teams[i][0] === code) { row = lg.teams[i]; break; }
+    return { code: code.slice(code.indexOf(":") + 1), row: row };
+  }
+  var HEX = /^#[0-9A-Fa-f]{6}$/;
+  function crest(name, team) {
+    var row = team && team.row;
+    if (row && row[2] && HEX.test(row[3] || "") && HEX.test(row[4] || "")) {
+      // The ring is decoration (UX): the club's own colour (row[5]) even when it doesn't contrast; the initials must.
+      var s = String(row[2]), ring = HEX.test(row[5] || "") ? row[5] : row[4];
+      return el("span", { class: "crest pa n" + Math.min(Math.max(s.length, 2), 5), style: "--c:" + row[3] + ";--t:" + row[4] + ";--r:" + ring,
+        "aria-hidden": "true" }, el("span", null, s));
+    }
+    // Not in the clubs' table: the former roundel, with the feed's code rather than letters made from the name.
     var c = CREST_PALETTE[(javaHash(name) & 0x7fffffff) % CREST_PALETTE.length];
-    var light = c === "#FDD835";
-    return el("span", { class: "crest" + (light ? " light" : ""), style: "--c:" + c, "aria-hidden": "true" }, teamAbbrev(name));
+    var light = c === "#FDD835", t = team && team.code ? team.code : teamAbbrev(name);
+    return el("span", { class: "crest" + (light ? " light" : "") + " n" + Math.min(Math.max(t.length, 2), 5), style: "--c:" + c,
+      "aria-hidden": "true" }, el("span", null, t));
   }
   function maxres(id) { return "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg"; }
   /** « Sans spoilers » (Settings › Lecture): no YouTube thumbnail, title or score, since they often give it away. */
@@ -1005,7 +1025,7 @@
   function spoilerPic(m) {
     var lg = leaguesByKey[m.league] || { color: "#445" };
     return el("div", { class: "nospoil", style: "background-color:" + safeColor(lg.color), "aria-hidden": "true" },
-      el("div", { class: "vs" }, crest(m.home), el("i", null, "VS"), crest(m.away)));
+      el("div", { class: "vs" }, crest(m.home, teamOf(m, 0)), el("i", null, "VS"), crest(m.away, teamOf(m, 1))));
   }
   var matchOfVideo = null;
   function matchOf(id) {
@@ -1089,7 +1109,7 @@
       heroBox.appendChild(el("div", { class: "l1" },
         tvState.league ? null : el("span", { class: "lchip", style: "background:" + safeColor(lg.color) }, lg.name),
         el("span", { class: "when" }, kickLabel(m))));
-      heroBox.appendChild(el("div", { class: "l2" }, crest(m.home), el("span", null, m.home), el("i", null, "VS"), crest(m.away), el("span", null, m.away)));
+      heroBox.appendChild(el("div", { class: "l2" }, crest(m.home, teamOf(m, 0)), el("span", null, m.home), el("i", null, "VS"), crest(m.away, teamOf(m, 1)), el("span", null, m.away)));
       // Channel, spoken language (a voice and a flag), length: a dot only between two of them (UX).
       var facts = [src.official ? null : el("span", null, src.short || src.name),
         v.lang ? el("span", { class: "lang", title: (feed.languages || {})[v.lang] || v.lang },
@@ -1377,8 +1397,8 @@
       el("div", { class: "tvm-id" },
         el("div", { class: "l1" }, el("span", { class: "lchip", style: "background:" + safeColor(lg.color) }, lg.name),
           el("span", { class: "when" }, (CUPS.indexOf(lg.key) >= 0 ? "\uD83C\uDFC6" : sportEmoji(lg.sport)) + "  " + day)),
-        el("div", { class: "tm" }, crest(m.home), el("span", null, m.home), m.score && !noSpoil() ? el("b", null, m.score.home) : null),
-        el("div", { class: "tm" }, crest(m.away), el("span", null, m.away), m.score && !noSpoil() ? el("b", null, m.score.away) : null),
+        el("div", { class: "tm" }, crest(m.home, teamOf(m, 0)), el("span", null, m.home), m.score && !noSpoil() ? el("b", null, m.score.home) : null),
+        el("div", { class: "tm" }, crest(m.away, teamOf(m, 1)), el("span", null, m.away), m.score && !noSpoil() ? el("b", null, m.score.away) : null),
         el("div", { class: "n" }, tn("match_versions", list.length))));
     root.appendChild(head);
     var rows = el("div", { class: "tvm-rows" });
@@ -1863,7 +1883,7 @@
       if (tvAlive()) try { player.yt.stopVideo(); } catch (e) { /* gone */ }
     } else stage.textContent = "";
     var pm = noSpoil() ? matchOf(v.id) : null;
-    stage.appendChild(el("div", { class: "poster" + (ytOnly ? " yt-only" : "") + (blocked ? " blocked" : "") + (pm ? " spoilfree" : ""), style: pm ? null : "background-image:url(" + thumb(v.id) + ")" },
+    stage.appendChild(el("div", { class: "poster" + (ytOnly ? " yt-only" : "") + (blocked ? " blocked" : "") + (pm ? " spoilfree" : "") + (pm && msg ? " with-msg" : ""), style: pm ? null : "background-image:url(" + thumb(v.id) + ")" },
       pm ? spoilerPic(pm) : null,
       msg ? el("div", { class: "msg" }, ytOnly ? el("a", { class: "btn focusable", "data-key": "poster-yt", href: ytUrl(v.id), target: TV ? null : "_blank", rel: "noopener" },
           el("span", { class: "ico", html: ICON.play }), t("web_watch_yt")) : null,
@@ -2028,7 +2048,7 @@
     proleague: ["europe", "BE"], gsl: ["europe", "GR"],
     ucl: ["europe", "EU"], uel: ["europe", "EU"], uecl: ["europe", "EU"], unl: ["europe", "EU"],
     betclicelite: ["europe", "FR"], euroleague: ["europe", "EU"], top14: ["europe", "FR"],
-    championscup: ["europe", "EU"], challengecup: ["europe", "EU"], sixnations: ["europe", "EU"],
+    championscup: ["europe", "EU"], challengecup: ["europe", "EU"], sixnations: ["europe", "\uD83C\uDF0D"],
     nba: ["americas", "US"], mls: ["americas", "US"], ligamx: ["americas", "MX"], lpf: ["americas", "AR"],
     brasileirao: ["americas", "BR"], saudi: ["middle_east", "SA"], thaileague: ["asia", "TH"], vleague: ["asia", "VN"], j1: ["asia", "JP"],
     aseancup: ["asia", "\uD83C\uDF0F"], nationschamp: ["world", "\uD83C\uDF0D"] };
@@ -2584,6 +2604,13 @@
       el("div", { class: "fine" }, t(affiliate ? "vpn_affiliate" : "vpn_official")));
   }
 
+  /** The site's line on links, read before the first offer (UX, 14 Dec): only while no offer is affiliated,
+   *  since an affiliated one says so on its card (vpn_affiliate). */
+  function linksLine() {
+    return vpnOffers().some(function (o) { return httpsUrl(o.affiliate); }) ? null
+      : el("p", { class: "muted small vpn-links" }, t("web_vpn_links"));
+  }
+
   function vpnView() {
     var page = el("div", { class: "page vpn" });
     page.appendChild(el("div", { class: "bar" },
@@ -2613,11 +2640,11 @@
     // With a VPN already on, the offers stay folded: a small link, not the page.
     if (on) {
       page.appendChild(el("details", { class: "offers-fold" }, el("summary", { class: "focusable", tabindex: "0" }, t("web_vpn_offers")),
-        el("div", { class: "offers" }, vpnOffers().map(offerCard))));
+        linksLine(), el("div", { class: "offers" }, vpnOffers().map(offerCard))));
       return page;
     }
     page.appendChild(el("div", { class: "section" }, el("h2", null, t("country_pick_vpn")),
-      TV ? el("p", { class: "hint" }, t("web_vpn_tv")) : el("p", { class: "muted" }, t("web_vpn_intro"))));
+      TV ? el("p", { class: "hint" }, t("web_vpn_tv")) : el("p", { class: "muted" }, t("web_vpn_intro")), linksLine()));
     page.appendChild(el("div", { class: "offers" }, vpnOffers().map(offerCard)));
     page.appendChild(el("p", { class: "muted small" }, t("vpn_on_back")));
     if (feed.vpns.checked) page.appendChild(el("p", { class: "muted small" }, t("vpn_checked", monthName(feed.vpns.checked))));
@@ -2862,7 +2889,7 @@
       el("div", { class: "sb-panel" }, links(), watch("sb-open-m")));
     var bar = el("header", { class: "sb", "data-lang": lang },
       el("div", { class: "sb-row" },
-        el("a", { class: "sb-brand", href: up }, el("img", { src: "../assets/logo.svg", alt: "", width: "96", height: "32" }),
+        el("a", { class: "sb-brand", href: up, dir: "ltr" }, el("img", { src: "../assets/logo.svg", alt: "", width: "70", height: "63" }),
           el("span", { lang: "en", translate: "no" }, "Ralenti")),
         el("nav", { class: "sb-links", "aria-label": "Ralenti" }, links()),
         el("div", { class: "sb-end" }, langMenu, watch("sb-open"), more)));
