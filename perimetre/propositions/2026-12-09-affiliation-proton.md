@@ -81,12 +81,20 @@ de contact avec Wiloo peut en apporter : on peut l'envoyer avant ou après le re
 qualité suffit souvent à passer le filtre, et le chiffre d'audience se donnera honnêtement.
 
 ### 3. Le message de recours (à partners@proton.me)
-Court, en anglais, avec les liens des nouvelles pages. Version finale du 10 décembre 2026 : les
-chiffres sont ceux de la page France en ligne ce jour-là.
+Court, en anglais, avec les liens des nouvelles pages. **Version du 14 décembre 2026**, à envoyer
+telle quelle : les chiffres sont ceux de la page France en ligne ce matin (mise à jour du 14 déc.).
 
-L'audience n'y figure pas. Web Analytics comptait 49 visites du 7 au 9 décembre, depuis 9 pays,
-dont 27 de France (l'utilisateur compris). Ce chiffre n'aide pas le dossier, et Proton ne l'a pas
-demandé. On le donnera s'ils le demandent.
+Changements depuis la version du 10 décembre :
+- le guide VPN existe en 14 langues (13 avant) ;
+- les chiffres de la page France sont ceux du jour : Ligue des champions 48 matchs sur 74 (45
+  avant), Ligue Europa 5 sur 72 (4 avant), et le total : 779 matchs récents sur 1 210 (64 %) ;
+- une phrase sur le code ouvert, avec le lien GitHub (MIT) : Proton publie lui aussi son code, et la
+  page GitHub est soignée depuis le 13 décembre.
+
+L'audience n'y figure toujours pas. Du 7 au 13 décembre, Web Analytics compte 119 visites (France
+59, États-Unis 29), dont 10 venues d'un moteur de recherche, et environ 25 vrais téléchargements de
+l'APK. C'est encore trop peu pour servir le dossier, et Proton ne l'a pas demandé : on le donnera
+s'ils le demandent, honnêtement.
 
 > Subject: Re-evaluation request – Ralenti (ralenti.app)
 >
@@ -96,19 +104,21 @@ demandé. On le donnera s'ils le demandent.
 > days, so we declared no audience yet, and the site did not show enough VPN content. We have since
 > added it:
 >
-> – a VPN guide in 13 languages: https://ralenti.app/vpn/ (English: https://ralenti.app/en/vpn/) (why football fans need a VPN to watch
-> official highlights, how to set it up on Android TV and Fire TV, and an honest comparison in which
-> Proton VPN's free tier, Swiss jurisdiction and open-source apps are presented);
+> – a VPN guide in 14 languages: https://ralenti.app/vpn/ (English: https://ralenti.app/en/vpn/)
+> (why football fans need a VPN to watch official highlights, how to set it up on Android TV and
+> Fire TV, and an honest comparison in which Proton VPN's free tier, Swiss jurisdiction and
+> open-source apps are presented);
 > – "What you can watch from your country" pages (https://ralenti.app/en/vpn/pays/), updated daily
 > from our own data for 30 countries. For example, from France, official highlights are available
-> for 45 of 74 recent Champions League games, against 72 from the United States, and for 4 of 73
+> for 48 of 74 recent Champions League games, against 72 from the United States, and for 5 of 72
 > Europa League games, against 72 from Australia (https://ralenti.app/en/vpn/pays/fr/);
 > – legal notice, privacy policy and an About page.
 >
-> Ralenti is a free, ad-free app for TVs, phones and browsers. It gathers official match highlights
-> published on YouTube by leagues, clubs and broadcasters, and never shows pirated content. When a
-> video is blocked in the viewer's country, we explain why and how a VPN helps. Affiliate links will be clearly
-> disclosed: none is affiliated today, and the page says so.
+> Ralenti is a free, ad-free and open-source app (MIT, https://github.com/atchoupitchou/ralenti)
+> for TVs, phones and browsers. It gathers official match highlights published on YouTube by
+> leagues, clubs and broadcasters, and never shows pirated content. When a video is blocked in the
+> viewer's country, we explain why and how a VPN helps. Affiliate links will be clearly disclosed:
+> none is affiliated today, and the page says so.
 >
 > Could you take another look at our application?
 >
