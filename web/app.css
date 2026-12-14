@@ -921,11 +921,36 @@ html.tv .tvc.tvl:focus .t2 { color: #555; }
   background-color: var(--c); box-shadow: inset 0 0 0 2px rgba(255,255,255,.3); color: #fff;
   font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: 15px; font-size: clamp(11px, 7cqw, 30px); }
 .nospoil .crest.light { color: #000; }
+/* A club's roundel from the clubs' table (pastille A, the user 14 Dec 2026): colour 1 flat, the initials and a thin ring
+   (~3 px at 64 px) in the text colour the crawler chose; 4-5 letters set smaller to fit the circle. */
+/* The ring is decoration, in the club's colour (--r); only the initials need the contrast (UX). Initials ~0.42 of the
+   diameter for two letters, ~0.36 for three, then smaller for four or five. */
+:is(.tvh-hero, .tvm-id, .nospoil) .crest.pa { background: var(--c); color: var(--t); }
+.tvh-hero .crest.pa { box-shadow: inset 0 0 0 calc(1.7 * var(--dp)) var(--r); }
+.tvm-id .crest.pa { box-shadow: inset 0 0 0 calc(2 * var(--dp)) var(--r); }
+.nospoil .crest.pa { box-shadow: inset 0 0 0 clamp(2px, 1cqw, 4.5px) var(--r); }
+.tvh-hero .crest { --d: calc(36 * var(--dp)); }
+.tvm-id .crest { --d: calc(44 * var(--dp)); }
+.nospoil .crest { --d: min(22cqw, 96px); }
+:is(.tvh-hero, .tvm-id, .nospoil) .crest { --k: .36; font-size: calc(var(--d) * var(--k)); line-height: 1; }
+:is(.tvh-hero, .tvm-id, .nospoil) .crest.n2 { --k: .42; }
+.crest > span { display: block; white-space: nowrap; }
+.crest.n4 > span { transform: scale(.8); }
+.crest.n5 > span { transform: scale(.66); }
 .nospoil i { font-style: normal; font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; color: rgba(255,255,255,.75);
   font-size: 16px; font-size: clamp(11px, 7.5cqw, 32px); }
 .pic, .thumb, .th, .poster { container-type: inline-size; }
 .poster.spoilfree .nospoil { z-index: 0; }
 .poster.spoilfree > :not(.nospoil) { position: relative; z-index: 1; }
+/* With a message, the picture is a column: the two roundels in the space above, the message below, so it never covers
+   them, whatever the size (UX): « Indisponible en France » as a pill like the duration, « Regarder sur YouTube » on its band. */
+.poster.spoilfree.with-msg { flex-direction: column; align-items: stretch; justify-content: flex-end; background: #0C141A; }
+/* Its background runs on under the message (padding below, pulled back by the margin), the roundels centred above. */
+.poster.spoilfree.with-msg { overflow: hidden; }
+.poster.spoilfree.with-msg > .nospoil { position: relative; inset: auto; flex: 1 1 auto; min-height: 0; padding-bottom: 400px; margin-bottom: -400px; }
+.poster.spoilfree.with-msg > .msg { position: relative; inset: auto; flex: none; padding-top: 12px; background: none; }
+.poster.spoilfree.blocked > .msg { align-self: center; width: max-content; max-width: calc(100% - 32px); margin: 0 auto 16px; padding: 8px 16px;
+  background: rgba(0,0,0,.8); }
 .spoil-mark { border: 1px solid var(--line, rgba(255,255,255,.18)); background: none; color: var(--muted); border-radius: 999px;
   padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; margin-right: 8px; }
 .spoil-mark:hover, .spoil-mark:focus { color: #fff; }
