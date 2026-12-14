@@ -1,5 +1,5 @@
 {
- "_comment": "Ralenti's changelog: one entry per public version (x.y), newest first; its fixes (x.y.z) are listed in releases and told in its notes. The first paragraph is what the update screen shows. The feed workflow publishes it as ralenti.app/changelog.json and takes version.json's notes from it.",
+ "_comment": "Ralenti's changelog: one entry per public version (x.y), newest first; its fixes (x.y.z) are listed in releases and told in its notes. The first paragraph is what the update screen shows. The feed workflow publishes it as ralenti.app/changelog.json and takes version.json's notes from it. A fix with something to tell has its own short notes under fixes (x.y.z → language → text): the update screen shows them instead of the x.y's.",
  "versions": [
   {
    "version": "0.22",
@@ -22,6 +22,24 @@
     "tr": "Yeni logo: bir topun yayına oturan ▶, birlikte bir R oluşturuyor. Eski logonun yerini uygulama simgesinde, TV afişinde ve uygulamanın içinde alıyor.\n\nTelefonda uygulama, ▶’nin bir topun üzerine düşmesiyle açılıyor; bir seferinde futbol, diğerinde basketbol topu. Dokununca geçilir; Android’de animasyonlar kapalıysa logo hemen görünür. TV’de logo hareketsiz kalır.",
     "el": "Νέο λογότυπο: το ▶ πάνω στο τόξο μιας μπάλας, μαζί ένα R. Αντικαθιστά το παλιό στο εικονίδιο της εφαρμογής, στο banner της τηλεόρασης και μέσα στην εφαρμογή.\n\nΣτο κινητό, η εφαρμογή ανοίγει με το ▶ να πέφτει πάνω σε μια μπάλα, μια φορά ποδοσφαίρου και μια μπάσκετ. Ένα άγγιγμα το παρακάμπτει· αν τα κινούμενα εφέ του Android είναι κλειστά, το λογότυπο εμφανίζεται αμέσως. Στην τηλεόραση το λογότυπο μένει ακίνητο.",
     "ar": "شعار جديد: علامة ▶ فوق قوس كرة، ويشكّلان معًا حرف R. يحلّ محلّ الشعار القديم في أيقونة التطبيق ولافتة التلفزيون وداخل التطبيق.\n\nعلى الهاتف، يُفتح التطبيق مع علامة ▶ تسقط على كرة، مرة كرة قدم ومرة كرة سلة. لمسة واحدة تتخطّى الحركة؛ وإذا كانت الرسوم المتحركة في أندرويد متوقفة، يظهر الشعار مباشرة. على التلفزيون يبقى الشعار ثابتًا."
+   },
+   "fixes": {
+    "0.22.2": {
+     "ar": "أصبح الفريق المضيف الآن على اليمين في كل البطاقات، كما في المشغّل وعلى الموقع.",
+     "de": "Kleine Korrekturen.",
+     "el": "Μικρές διορθώσεις.",
+     "en": "Small fixes.",
+     "es": "Pequeñas correcciones.",
+     "fr": "En arabe, l’équipe qui reçoit est maintenant à droite sur toutes les cartes, comme dans le lecteur et sur le site.",
+     "it": "Piccole correzioni.",
+     "ja": "細かな修正。",
+     "nl": "Kleine verbeteringen.",
+     "pt": "Pequenas correções.",
+     "pt-BR": "Pequenas correções.",
+     "th": "แก้ไขเล็กน้อย",
+     "tr": "Küçük düzeltmeler.",
+     "vi": "Một vài sửa lỗi nhỏ."
+    }
    }
   },
   {
