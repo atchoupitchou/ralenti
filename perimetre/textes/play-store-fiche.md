@@ -86,22 +86,23 @@ tri que les autres traductions, relecture native quand c'est possible).
 
 ## Sécurité des données, réponses proposées
 
-Ce que l'appli contacte (lu dans le code de `main`, 14 décembre ; **android confirme pour la
-variante store**) :
-- le flux `https://ralenti.app/feed.json` (lecture seule, rien n'est envoyé) ;
+Ce que l'appli contacte (lu dans le code, **confirmé par android pour la variante store** le 14 décembre) :
+- le flux `https://ralenti.app/feed.json` (lecture seule, rien n'est envoyé ; repli sur GitHub Pages si ralenti.app ne répond pas) ;
 - `https://www.cloudflare.com/cdn-cgi/trace` pour connaître le pays (traité sur le moment, rien
   n'est gardé ni envoyé à Ralenti) ;
-- le lecteur YouTube (`youtube.com/iframe_api`, `youtube-nocookie.com`) et les vignettes
-  `i.ytimg.com`.
-- Pas de SDK d'analyse, de pub ni de rapport de plantage ; permissions : Internet et état du
-  réseau (plus l'installation de paquets dans l'APK hors store, **à retirer de la variante store**).
+- le lecteur YouTube (`youtube.com/iframe_api`, `youtube-nocookie.com`, et le pays que YouTube
+  donne) et les miniatures `i.ytimg.com`.
+- Bibliothèques : AndroidX, OkHttp, Coil, kotlinx ; aucun SDK de mesure, de publicité ou de
+  plantage. Permissions : Internet et état du réseau ; `REQUEST_INSTALL_PACKAGES` retirée du
+  manifeste store (vérifié dans le manifeste final).
+- Les réglages restent sur l'appareil.
 
 Réponses :
 - L'appli collecte ou partage-t-elle des données utilisateur ? **Non.**
 - Le pays est déduit sur l'appareil à partir d'une réponse de Cloudflare et n'est envoyé nulle
   part : traitement éphémère, non déclaré comme collecte.
-- Le lecteur YouTube relève des règles de Google (YouTube) : à confirmer par android que la
-  variante store utilise bien le lecteur intégré officiel, sans SDK tiers.
+- Lecteur : l'API officielle du lecteur YouTube iframe dans une WebView, sans script ajouté ;
+  sinon l'appli YouTube officielle. Ce que YouTube recueille relève de ses propres règles.
 - Chiffrement en transit : oui (HTTPS). Suppression des données : sans objet (aucune donnée).
 
 ## Testeurs (test fermé, 14 jours)

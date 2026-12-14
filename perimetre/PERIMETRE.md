@@ -61,7 +61,7 @@ Amazon Appstore, piste notée le 10 décembre 2026 sur un signal d'ux :
 Les fichiers APK sont servis par `dl.ralenti.app`. Le flux (`feed.json`) est reconstruit toutes
 les 15 minutes par GitHub Actions et servi par GitHub Pages derrière Cloudflare.
 
-## Sports et compétitions : 3 sports, 31 compétitions, 84 chaînes
+## Sports et compétitions : 3 sports, 31 compétitions, 86 chaînes
 
 Mesuré dans le flux en ligne le 8 décembre 2026, appli 0.7.5. Le flux garde 4 journées par championnat (4 semaines quand la journée n'est pas connue), 2 semaines pour la NBA, et les tournois de sélections en entier : 1 154 matchs, 1,1 Mo.
 
@@ -133,7 +133,7 @@ Mesuré dans le flux en ligne le 8 décembre 2026, appli 0.7.5. Le flux garde 4 
 | détectée par vidéo (`multi`) | 2 : Serie A (officielle), EPCR (officielle, Champions Cup et Challenge Cup) |
 | Italiano (`it`) | 1 : Sky Sport Italia |
 | Nederlands (`nl`) | 1 : ESPN NL |
-| العربية (`ar`) | 1 : Thmanyah Sports |
+| العربية (`ar`) | 2 : Thmanyah Sports, AD Sports (Serie A, depuis le 14 décembre 2026 ; les résumés récents sont visibles partout, ceux des journées 12 à 14 limités à une vingtaine de pays arabes) |
 
 Une chaîne n'entre que si elle publie des résumés de matchs reconnaissables dans le titre
 (les deux équipes). Les chaînes de clubs de Premier League sont là parce que leurs longs résumés
