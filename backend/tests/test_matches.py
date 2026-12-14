@@ -270,3 +270,19 @@ def test_an_ext_league_has_pages_from_its_organiser():
 
 def test_nations_league_teams():
     assert matches.team_key("unl", {"name": "France", "shortName": "France"}) == "nations:FRA"
+
+
+def test_mls_playoffs_are_its_current_round_until_the_cup_is_played():
+    db = _db()
+    matches.ensure_schema(db)
+    k = 1_797_000_000
+    rows = [("mls:1", k - 60 * 86400, 34, None, "FINISHED", 2, 1), ("mls:2", k - 2 * 86400, None, "CONF_FINALS", "FINISHED", 1, 0),
+            ("mls:3", k + 5 * 86400, None, "FINAL", None, None, None)]
+    for gid, ko, md, stage, st, h, a in rows:
+        db.execute("INSERT INTO ext_matches (id, league, kickoff, matchday, stage, home_key, away_key, updated, status, "
+                   "score_home, score_away) VALUES (?,?,?,?,?,?,?,?,?,?,?)", (gid, "mls", ko, md, stage, "MIA", "VAN", k, st, h, a))
+    cur = matches.current_rounds(db, k)["mls"]
+    assert [(g["round"], g["status"]) for g in cur] == [({"stage": "FINAL"}, "TIMED")]
+    assert [g["matchday"] for g in matches.schedules(db, {"mls": cur}, k)["mls"]] == [34]
+    db.execute("UPDATE ext_matches SET status='FINISHED', score_home=1, score_away=0 WHERE id='mls:3'")
+    assert "mls" not in matches.current_rounds(db, k + 6 * 86400)  # the Cup played: the season is over

@@ -585,6 +585,11 @@ MLS_STAGES = {"PLAY_IN": "PLAYOFFS", "FIRST_ROUND": "LAST_16", "CONF_SEMIS": "QU
               "CONF_FINALS": "SEMI_FINALS"}
 
 
+# Leagues whose season ends in playoffs (UX, 14 Dec 2026: « Saison terminée » only once the last game is played): once
+# no numbered round is left, the stage to come is their current round (the MLS Cup: « Finale · 19 déc. »).
+PLAYOFFS_AFTER = {"mls"}
+
+
 def page_round(league: str, stage: str | None, matchday: int | None) -> dict | None:
     return fd_round(MLS_STAGES.get(stage, stage) if league == "mls" else stage, matchday)
 
@@ -610,6 +615,14 @@ def current_rounds(db: sqlite3.Connection, now: int | None = None) -> dict[str, 
             f"({','.join('?' * len(PLAYING))}) AND kickoff >= ? {stages} ORDER BY kickoff LIMIT 1",
             (league, *PLAYING, now)).fetchone()
         if not last:
+            if league in PLAYOFFS_AFTER:  # the regular season over, its playoffs still on: their next stage
+                nxt = db.execute(f"SELECT stage FROM games WHERE league=? AND stage IS NOT NULL AND status IN "
+                                 f"({','.join('?' * len(PLAYING))}) AND kickoff > ? ORDER BY kickoff LIMIT 1",
+                                 (league, *PLAYING, now - 3 * 3600)).fetchone()
+                if nxt:
+                    rows = db.execute("SELECT * FROM games WHERE league=? AND stage=? AND kickoff >= ? "
+                                      "ORDER BY kickoff, home_name", (league, nxt["stage"], now - 30 * 86400)).fetchall()
+                    out[league] = [_game(league, g) for g in rows]
             continue
         # A game is left while football-data says so, unless it kicked off over 3 h ago: its status
         # can lag for hours (Wednesday's Champions League games still TIMED on Thursday night).
@@ -653,7 +666,7 @@ def schedules(db: sqlite3.Connection, current: dict[str, list[dict]], now: int |
     for league in ALL:
         games = current.get(league)
         md = games[0].get("matchday") if games else None
-        if games and not md:
+        if games and not md and league not in PLAYOFFS_AFTER:
             continue
         md = md or 10 ** 6  # no round to come (the season is over): every round played
         start = season_start(league, datetime.fromtimestamp(now, timezone.utc))
