@@ -83,3 +83,6 @@ Juárez, Alverca, Andorre, Kazakhstan, NEOM, Al Diriyah, Hồng Lĩnh Hà Tĩnh,
 - Doublons de coupe : Barcelone BAR, Bayern FCB ; Celta CEL, Celtic CEC (accord d'ux).
 - La mise en œuvre (champ du flux, Theme.kt, app.js, pages de match) : ux demande à l'utilisateur
   s'il la confie et la publie dès son bon.
+- Règle complétée par ux (14 déc.), sans exception au cas par cas : le liseré est décoratif et prend
+  la couleur du club (`c2_maillot` quand elle existe, sinon `c2`) ; le sigle prend `c2`. L'OM : fond
+  blanc, liseré bleu ciel, sigle noir ; le PSG garde un liseré rouge. Rien à changer dans la table.
