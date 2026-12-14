@@ -144,7 +144,7 @@ def group_matches(items, index: dict | None = None, rejected: list | None = None
             v["views"] = r["views"]
         if r["region"]:
             v["region"] = json.loads(r["region"])
-        if r["embeddable"] == 0:  # the uploader disabled the embedded player: hand off to YouTube
+        if r["embeddable"] == 0 or not getattr(SOURCES_BY_KEY.get(r["source"]), "embed", True):  # no embedded player (the uploader, or a refusal on playing): YouTube
             v["embed"] = False
         m["videos"].append(v)
         m.setdefault("_orders", []).append(c.teams)

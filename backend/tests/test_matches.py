@@ -305,3 +305,16 @@ def test_nations_league_rounds_are_cut_by_tier():
                "VALUES (1, 'unl', 0, 6, 'FINISHED', ?, ?, 0, 'LEAGUE_STAGE')", (f"nations:{a[0]}", f"nations:{a[1]}"))
     row = db.execute("SELECT * FROM games").fetchone()
     assert matches.page_round("unl", row, matches.tier_sizes(db)) == {"stage": "LEAGUE_STAGE", "md": 6, "tier": "A", "of": 1}
+
+
+def test_a_channel_the_embedded_player_refuses_is_embed_false():
+    # Ligue 1's channel: the API says embeddable, the player answers 150 (UX, 14 Dec 2026).
+    from highlights.build import group_matches
+    from highlights.classify import Classified
+    t0 = 1_762_560_000
+    items = [({"id": f"v{i}", "source": src, "title": "x", "published": t0 + i, "enriched": 0, "duration": None,
+               "views": None, "region": None, "embeddable": 1},
+              Classified(league="ligue1", teams=("PSG", "OM"), lang="fr", fmt="short"))
+             for i, src in enumerate(["ligue1", "daznfr"])]
+    games = group_matches(items, {}, [])
+    assert [(v["src"], v.get("embed", True)) for v in games[0]["videos"]] == [("ligue1", False), ("daznfr", True)]

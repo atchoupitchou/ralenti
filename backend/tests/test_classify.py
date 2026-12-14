@@ -565,3 +565,13 @@ def test_ad_sports_keeps_serie_a_summaries_only(title, expected):
     assert (c and c.teams) == expected
     if c:
         assert (c.league, c.lang) == ("seriea", "ar")
+
+
+def test_an_interview_is_no_highlight_on_any_channel():
+    # Stan Sport, 13 Dec 2026: « goals » made it a highlight, played as the game's « Le résumé » (UX).
+    title = "MAURICIO POCHETTINO: 'We DOMINATED but you NEED to score goals' 🗣️ Man United lose to Crystal Palace"
+    desc = "Mauricio Pochettino speaks to the media after Manchester United's 2-1 loss to Crystal Palace in Matchweek 15."
+    assert classify(title, S["stansport"], duration=443, description=desc) is None
+    # A highlight that quotes someone stays one.
+    assert classify("Arteta: 'We were brilliant' | Arsenal 3-0 Chelsea | Premier League Highlights", S["stansport"],
+                    duration=443, description="Watch the highlights.")

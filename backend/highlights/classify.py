@@ -239,6 +239,36 @@ _HIGHLIGHT_RE = _phrase_re([
     "match recap", "recap", "sestrih", "στιγμιοτυπα", "ハイライト",
 ])
 
+# Talk around a game, on any channel (UX, the user 14 Dec 2026: Stan Sport's « MAURICIO POCHETTINO: 'We DOMINATED but
+# you NEED to score goals' 🗣️ » played as the game's highlights). A goal word alone (« goals ») does not make a title a
+# highlight then: only these words do.
+_STRONG_HIGHLIGHT_RE = _phrase_re([w for w in [
+    "highlights", "highlight", "resume", "resumes video", "resumen", "sintesi", "zusammenfassung", "temps forts",
+    "extended", "condensed", "full match", "full game", "partido completo", "match complet", "partita integrale",
+    "melhores momentos", "resumo", "compacto", "jogo completo", "mac ozeti", "ozet", "genis ozet", "samenvatting",
+    "ملخص", "ملخص مباراه", "ไฮไลท์", "ไฮไลต์", "ไฮไลท์ฟุตบอล", "ไฮไลต์ฟุตบอล", "tom tat", "match recap", "recap",
+    "sestrih", "στιγμιοτυπα", "ハイライト"]])
+# A name, a colon, then a quotation: « POCHETTINO: 'We DOMINATED…' », « Arteta : "On a…" ».
+_QUOTED_RE = re.compile(r"^[^:'\"‘’“”«»|]{2,40}\s*:\s*['\"‘“«]")
+# What the description's first line says a talk is.
+_TALK_DESC_RE = _phrase_re([
+    "speaks to the media", "speaks to the press", "spoke to the media", "spoke to the press", "press conference",
+    "post match interview", "post match press", "reacts to", "reacted to", "reflects on", "speaks after",
+    "spoke after", "speaks to", "conference de presse", "reagit", "rueda de prensa", "conferencia de prensa",
+    "declaraciones", "conferenza stampa", "pressekonferenz", "interview", "entrevista", "intervista", "roportaj",
+    "basin toplantisi", "مؤتمر صحفي",
+])
+
+
+def is_talk(title: str, first_line: str) -> bool:
+    """An interview, a press conference, a reaction: a quotation or 🗣 in the title, or a description that says
+    so, and no word of a highlight (a goal word alone is not one) in the title."""
+    norm = normalize(title)
+    if _STRONG_HIGHLIGHT_RE.search(norm):
+        return False
+    return "🗣" in title or bool(_QUOTED_RE.search(title)) or bool(_TALK_DESC_RE.search(first_line))
+
+
 # Checked on the description's first line, for official channels only (see classify).
 _DESC_HIGHLIGHT_RE = _phrase_re([
     "revivez les meilleurs moments", "relive the best moments", "watch the highlights",
@@ -424,6 +454,8 @@ def classify(title: str, source: Source, *, duration: int | None = None,
         if source.this_season_only and any(int(y) not in (current, current + 1)
                                            for y in _YEAR_RE.findall(title)):
             return None
+    if not from_desc and is_talk(title, first_line):
+        return None
     where = first_line if from_desc else norm
     if cup:
         teams = detect_cup_teams(where, cup)
