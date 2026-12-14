@@ -31,6 +31,7 @@ from nation_names import nation_name  # noqa: E402  national teams in the page's
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "backend"))
 from highlights.catalog import LEAGUES as APP_LEAGUES  # noqa: E402  every competition the app follows
 from highlights.alt_names import names_for  # noqa: E402  the clubs' other names, for the finder
+from highlights import badges as club_badges  # noqa: E402  the clubs' badges (scope's table), for « Les grands clubs »
 import suggest  # noqa: E402  the translation suggestions' line and form (web), not on French pages
 from team_texts import TT  # noqa: E402  the team pages' texts, every language
 
@@ -1952,6 +1953,23 @@ BADGES = {"ligue1": ("L1", "#091C3E", "France"), "epl": ("PL", "#3D195B", "Angle
 CUPS = {"ucl", "uel", "uecl", "unl"}
 
 INDEX_CSS = """
+.ihd { display: grid; grid-template-columns: 1fr minmax(18rem, 27rem); gap: .4rem 1.5rem; align-items: end; margin-bottom: .4rem; }
+.ihd h1 { font-size: 2rem; line-height: 1.05; margin: .3rem 0 .2rem; } .ihd .syn2 { margin: .2rem 0 .3rem; font-size: .92rem; }
+.ihd .find { margin: 0 0 .3rem; }
+.toc { columns: 3 18rem; column-gap: 1.8rem; margin-top: .2rem; }
+.cg { break-inside: avoid; padding: .7rem 0 .4rem; } .cg .grp { margin: 0 0 .25rem; }  /* padding, not margin: a column's first margin is dropped */
+.r { display: grid; grid-template-columns: 2rem 1fr auto; grid-template-rows: auto auto; column-gap: .7rem; align-items: center;
+  padding: .38rem .5rem; border-radius: 8px; border-inline-start: 3px solid transparent; color: inherit; text-decoration: none; }
+.r:hover { background: #ffffff0d; } .r .bd { grid-row: 1 / 3; width: 1.7rem; height: 1.7rem; font-size: .6rem; border-radius: 6px; }
+.r .rm b { font-weight: 700; color: #fff; } .r .rm i { font-style: normal; font-size: .7rem; color: var(--accent); font-weight: 600; margin-inline-start: .4rem; }
+.r .rn { grid-column: 2; font-size: .84rem; color: #9aa59f; } .r .rn.d { color: #6f7d75; }
+.r .rn em { font-style: normal; color: #0A1610; background: var(--accent); border-radius: 99px; padding: 0 .4rem; font-size: .7rem; font-weight: 700; margin-inline-start: .25rem; }
+.r .ra { grid-column: 3; grid-row: 1 / 3; color: var(--accent); } .r.me { border-inline-start-color: var(--accent); background: #ffffff08; }
+.clb-big .gc { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .7rem .3rem .35rem; font-size: .9rem; border-radius: 8px; }
+@media (max-width: 640px) {
+  .ihd { grid-template-columns: 1fr; } .ihd h1 { font-size: 1.75rem; }
+  .toc { display: flex; flex-direction: column; } .cg.home { order: -1; }
+}
 .clb { display: flex; flex-wrap: wrap; gap: .5rem; margin: .4rem 0 .6rem; }
 .clb-h { margin-top: 1rem; }
 @media (max-width: 640px) {
@@ -1997,6 +2015,11 @@ a.cd:hover { border-color: var(--accent); }
   .wk div { grid-template-columns: 2.6rem 1fr; row-gap: .15rem; } .wk div > span:last-child { grid-column: 2; }
 }
 """
+
+# The big clubs of /match/ (the user's list via UX, 14 Dec 2026), four per big league.
+BIG_CLUBS = ["epl:MCI", "epl:LIV", "epl:ARS", "epl:CHE", "laliga:RMA", "laliga:FCB", "laliga:ATM", "laliga:SEV",
+             "seriea:JUV", "seriea:MIL", "seriea:INT", "seriea:NAP", "bundesliga:FCB", "bundesliga:BVB", "bundesliga:RBL",
+             "bundesliga:B04", "ligue1:PSG", "ligue1:OM", "ligue1:OL", "ligue1:LOSC"]
 
 # The league of each language's country, for « Près de chez toi » on /match/ (option B).
 NEAR = {"fr": ("ligue1",), "en": ("epl",), "es": ("laliga",), "pt": ("ligaportugal",), "pt-br": ("brasileirao",),
@@ -2069,14 +2092,13 @@ def index_page(leagues: list[dict]) -> str:
     # How many competitions have pages, beside how many the app follows (the user, 11 Dec 2026): « 9 compétitions »
     # alone read as all that Ralenti offers.
     followed = len(APP_LEAGUES)
+    # One line (UX's « sommaire »): the competitions here beside those the app follows, the games, how fresh.
     if fr:
-        syn = (f'<p class="syn2">{len(leagues)} compétition{"s ont leurs" if len(leagues) > 1 else " a ses"} pages ici · '
-               f'l’appli en suit {followed}</p>'
-               f'<p class="syn2"><b>{n_games} matchs</b> · <b>{n_versions} versions</b> recensées · mis à jour toutes les 15 min</p>')
+        syn = (f'<p class="syn2">{len(leagues)} compétition{"s" if len(leagues) > 1 else ""} · l’appli en suit {followed} · '
+               f'<b>{n_games} matchs</b> · mis à jour toutes les 15 min</p>')
     else:
-        syn = (f'<p class="syn2">{plural("comp_here", len(leagues), k=followed)}</p>'
-               f'<p class="syn2"><b>{plural("n_games", n_games)}</b> · '
-               f'<b>{plural("n_versions", n_versions)}</b>{TEXTS[L].get("gap", " ")}{T("listed")}</p>')
+        syn = (f'<p class="syn2">{plural("comp_here", len(leagues), k=followed)} · <b>{plural("n_games", n_games)}</b> · '
+               f'{T("updated")}</p>')
 
     # Every club, for the finder, first (the user via UX): its page, its competitions under its name.
     by_club: dict[str, dict] = {}
@@ -2101,98 +2123,79 @@ def index_page(leagues: list[dict]) -> str:
               BADGES.get(x["league"], ("", "", ""))[2] if fr else TEXTS[L]["countries"].get(x["league"], ""))
              for x in leagues]
     clubs = clubs + comps
-    find_l, find_ph = (("Cherche ton équipe ou ta compétition", "⌕ Cherche ton équipe ou ta compétition : PSG, Arsenal, Serie A…")
-                       if fr else (T("find_any"), T("find_any_ph")))
+    # A short placeholder that fits beside the title and on a phone (UX); the label keeps the whole sentence.
+    find_l, find_ph = (("Cherche ton équipe ou ta compétition", "⌕ Équipe ou compétition…")
+                       if fr else (T("find_any"), "⌕ " + T("find_short")))
     # Nothing found: one quiet line where the list would open, read out by screen readers (UX, the user, 13 Dec).
     find_none = "Aucun club ni compétition ne s’appelle ainsi" if fr else T("find_none")
     find = (f'<div class="find" hidden data-base="{P()}" data-none="{e(find_none)}" data-teams="{e(json.dumps([list(c) for c in clubs], ensure_ascii=False))}">'
             f'<input type="search" aria-label="{e(find_l)}" placeholder="{e(find_ph)}">'
             '<ul hidden></ul><p class="none" role="status"></p></div>')
 
-    # The coming days: from the next game anywhere, four days.
-    to_come = {x["league"]: [c for c in x["current"] if c["status"] in ("SCHEDULED", "TIMED") and not moved(c, x["current"])]
-               for x in leagues}
-    firsts = [when(c["date"]) for cs in to_come.values() for c in cs]
-    week = ""
-    if firsts:
-        start = min(firsts)
-        end = start + timedelta(days=4)
-        rows, span, any_own, week_span = [], [], False, []
-        for x in leagues:
-            cs = [c for c in to_come[x["league"]] if when(c["date"]) < end]
-            if not cs:
-                continue
-            week_span += cs
-            own = french(x["games"], to_come[x["league"]])
-            any_own = any_own or bool(own)
-            if not fr and not own:  # outside French, only the leagues with a time in the page's language (UX)
-                continue
-            span += cs
-            what = ((f'Résumés en français : <em>{e(own["short"])}</em>' if own else "Pas de résumé visible en France")
-                    if fr else T("own_short", w=e(own["short"])) if own else "")
-            rows.append(f'<div>{badge(x["league"])}<span><b style="color:#fff">{e(league_names(x["league"])[0])}</b> · '
-                        f'{e(short_label(round_label(cs[0])))} · {date_span(cs)}</span><span>{what}</span></div>')
-        span = span if fr else week_span  # the heading: the whole week's dates
-        weekend = any(when(c["date"]).weekday() >= 5 for c in span)
-        if fr:
-            week = (f'<section class="wk"><h2>{"Ce week-end" if weekend else "Cette semaine"} · {date_span(span)}</h2>'
-                    '<p>Quand arrivent les résumés visibles en France</p>' + "".join(rows) + "</section>")
-        else:
-            week = (f'<section class="wk"><h2>{T("weekend") if weekend else T("week")} · {date_span(span)}</h2>'
-                    # No league with times in the page's language this week: no promise, a plain line (UX).
-                    f'<p>{T("week_sub") if any_own else T("week_none")}</p>' + "".join(rows) + "</section>")
+    # The competitions as a table of contents (UX's « sommaire », the user 14 Dec 2026: « les compétitions ne
+    # s'affichent qu'après le scroll », « un utilisateur … doit être amené à naviguer dans l'arborescence »): one line
+    # each, its next round, « cette sem. » when it plays in the coming week; the groups of the home page's « Les
+    # compétitions », in three columns; the league of the page's country first in its group, marked « chez toi » (on
+    # a phone its group comes first). The week's arrival times and the latest scores live on the competitions' pages.
+    now = datetime.now(timezone.utc)
+    near = [x for x in leagues if x["league"] in NEAR.get(L, ())]
+    titles = dict(zip([g for g, _ in site_build.FOOTBALL_GROUPS], site_build.GROUP_T[{"pt-br": "pt-BR"}.get(L, L)]))
+    region = {lg: g for g, lgs in site_build.FOOTBALL_GROUPS for lg in lgs}
+    home_tag = "chez toi" if fr else T("home_tag")
+    week_tag = "cette sem." if fr else T("this_week")
 
     def line(x: dict) -> str:
         lg = x["league"]
-        lname, _ = league_names(lg)
-        country = BADGES.get(lg, ("", "", ""))[2] if fr else TEXTS[L]["countries"].get(lg, "")
-        past = [(l, gs) for l, gs in x["rounds"].items() if any(g.get("videos") for g in gs)
-                and not (x["current"] and l == round_label(x["current"][0]))]
-        best = must_see(past[0][1]) if past else None
-        # Written as on the league, match and team pages: in Arabic, the home team on the right, each score by its team
-        # (score() marks the separator); a left-to-right isolate here put « 43- » (UX).
-        miss = f'{e(short_label(past[0][0]))} · <b>{e(game_name(best))}</b>' if best else ""
-        cs = x["current"]
+        cs = [c for c in x["current"] if not moved(c, x["current"])]
+        tag = f'<i>{e(home_tag)}</i>' if x in near else ""
         if cs:
-            own = french(x["games"], to_come[lg])
-            if fr:
-                small = "FR : " + e(own["short"]) if own else "Pas de résumé visible en France"
-            else:
-                small = f'{T("own_code")}: {e(own["short"])}' if own else ""
-            nxt = f'<i>{e(short_label(round_label(cs[0])))}</i> · {date_span(cs)}'  # when the highlights come: in « Ce week-end » (UX)
+            soon = any(c["status"] in ("SCHEDULED", "TIMED", "IN_PLAY", "PAUSED") and when(c["date"]) < now + timedelta(days=7)
+                       for c in cs)
+            nxt = f'{e(short_label(round_label(cs[0])))} · {date_span(cs)}' + (f' <em>{e(week_tag)}</em>' if soon else "")
+            cls = "rn"
         else:
-            nxt = f'<span style="color:#9aa59f">{"Saison terminée" if fr else T("season_over")}</span>'
-        n = sum(1 for gs in x["rounds"].values() for g in gs if g.get("videos"))
-        chip = f'<span class="cd-near">{e(near_label)}</span>' if x in near else ""
-        return (f'<a class="cd" href="{P()}/match/{lg}/"><span class="cd-h">{badge(lg)}<span><b>{e(lname)}</b>'
-                f'<small>{e(country)}</small></span>{chip}</span>'
-                + (f'<span class="cd-x">{miss}</span>' if miss else "")
-                + f'<span class="cd-n">{nxt}</span><span class="cd-c">{f"{n} matchs" if fr else plural("n_games", n)}</span></a>')
+            nxt, cls = e("Saison terminée" if fr else T("season_over")), "rn d"
+        return (f'<a class="r{" me" if x in near else ""}" href="{P()}/match/{lg}/">{badge(lg)}'
+                f'<span class="rm"><b>{e(league_names(lg)[0])}</b>{tag}</span><span class="{cls}">{nxt}</span>'
+                f'<span class="ra" aria-hidden="true">{"‹" if rtl() else "›"}</span></a>')
 
-    over = "Saison terminée" if fr else TEXTS[L]["groups"][2]
-    # Near you (option B): the league of the page's language, alone on the first line and not again below, even
-    # when its season is over; a language without one of its own (th, vi, el) has no such line (UX, the user's
-    # « c'est validé » on the 16 competitions, 14 Dec 2026).
-    near = [x for x in leagues if x["league"] in NEAR.get(L, ())]
-    near_label = "Près de chez toi" if fr else T("near")
-    rest = [x for x in leagues if x not in near]
-    # Then the groups of the home page's « Les compétitions » (build.py, its names in every language); the
-    # competitions at a stop last, whatever their group; a group left empty goes.
-    titles = dict(zip([g for g, _ in site_build.FOOTBALL_GROUPS], site_build.GROUP_T[{"pt-br": "pt-BR"}.get(L, L)]))
-    region = {lg: g for g, lgs in site_build.FOOTBALL_GROUPS for lg in lgs}
-    groups = [(near_label, near)] + [
-        (titles[g], [x for x in rest if x["current"] and region.get(x["league"], "asia") == g])
-        for g, _ in site_build.FOOTBALL_GROUPS] + [(over, [x for x in rest if not x["current"]])]
-    table = "".join(f'<h2 class="grp">{e(g)}</h2><div class="cards">' + "".join(line(x) for x in xs) + "</div>"
-                    for g, xs in groups if xs)
+    groups = []
+    for g, _ in site_build.FOOTBALL_GROUPS:
+        xs = [x for x in leagues if region.get(x["league"], "asia") == g]
+        xs.sort(key=lambda x: x not in near)  # the page's country's league first in its group
+        if xs:
+            mine = any(x in near for x in xs)
+            groups.append(f'<div class="cg{" home" if mine else ""}"><h2 class="grp">{e(titles[g])}</h2>'
+                          + "".join(line(x) for x in xs) + "</div>")
+    table = f'<nav class="toc" aria-label="{e(explore())}">' + "".join(groups) + "</nav>"
+    week = ""
+
     # The clubs of the page's country's league (UX: no « most followed » promise), by the views of their
     # highlights this season: eight, then all of them.
-    club_row = ""
-    for lg in NEAR.get(L, ())[:1]:
+    # « Les grands clubs » (the user's list, via UX), with their badges, above the local league's clubs; the local
+    # league's own are not repeated.
+    names = {slug: name for xs in TEAM_RANK.values() for _, name, slug in xs}
+    local = NEAR.get(L, ())[:1]
+    big = []
+    for cid in BIG_CLUBS:
+        slug = CLUB_SLUG.get(cid)
+        if cid.split(":")[0] in local or not slug or slug not in names:
+            continue
+        sigle, bg, fg, ring = club_badges.BADGES.get(cid) or (cid.split(":")[1], "#333333", "#FFFFFF", "#FFFFFF")
+        # The apps' rule (Theme.kt Crest): the initials at 0.42 of the diameter up to two letters, 0.36 at three, x0.8 at
+        # four, x0.66 at five; the ring 3/64 of the size.
+        size = 0.42 if len(sigle) <= 2 else 0.36 * {3: 1, 4: 0.8}.get(len(sigle), 0.66)
+        mark = (f'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.3" fill="{bg}" '
+                f'stroke="{ring}" stroke-width="1.1"/><text x="12" y="12" dy=".35em" text-anchor="middle" font-size="{24 * size:.1f}" '
+                f'font-weight="800" font-family="Barlow Condensed,Barlow,sans-serif" fill="{fg}">{e(sigle)}</text></svg>')
+        big.append(f'<a class="gc" href="{team_url(slug)}">{mark}{e(names[slug])}</a>')
+    club_row = (f'<h2 class="grp clb-h">{e("Les grands clubs" if fr else T("big_clubs"))}</h2>'
+                f'<div class="clb clb-big">{"".join(big)}</div>') if big else ""
+    for lg in local:
         xs = TEAM_RANK.get(lg) or []
         if len(xs) >= 4:
             chip = lambda x: f'<a href="{team_url(x[2])}">{e(x[1])}</a>'
-            club_row = (f'<h2 class="grp clb-h">{e(tt("clubs_of", league=league_names(lg)[0]))}</h2>'
+            club_row += (f'<h2 class="grp clb-h">{e(tt("clubs_of", league=league_names(lg)[0]))}</h2>'
                         f'<div class="clb clb-top">{"".join(chip(x) for x in xs[:8])}</div>'
                         + (f'<details class="clubs-all"><summary>{e(tt("all_clubs"))}</summary>'
                            f'<div class="clb">{"".join(chip(x) for x in sorted(xs[8:], key=lambda x: norm_name(x[1])))}</div></details>'
@@ -2202,12 +2205,9 @@ def index_page(leagues: list[dict]) -> str:
                  (T("cta_list"), T("discover")))
     body = f"""<style>{LEAGUE_CSS}{INDEX_CSS}</style>
 {crumbs_nav([("Ralenti", home()), (matches, None)])}
-<h1>{"Les résumés, match par match" if fr else T("index_h1")}</h1>
-{syn}
-{find}
-{club_row}
-{week}
+<div class="ihd"><div><h1>{"Les résumés, match par match" if fr else T("index_h1")}</h1>{syn}</div>{find}</div>
 {table}
+{club_row}
 <div class="cta"><span>{cta}</span><a class="btn" href="{home()}">{disc}</a></div>
 <script>{FIND_JS}</script>"""
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
