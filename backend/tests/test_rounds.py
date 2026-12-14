@@ -79,3 +79,20 @@ def test_a_super_lig_score_counts_once_the_tff_gives_it(monkeypatch):
     assert not schedules._confirmed(db, "2", (0, 1), budget)  # Wikipedia wrong: not kept
     assert schedules._confirmed(db, "1", (2, 2), budget) and calls == ["1", "2"]  # read once
     assert not schedules._confirmed(db, "3", (1, 1), [0])  # no reads left this run: later
+
+
+def test_tff_down_stops_the_checks_for_the_run(monkeypatch):
+    import sqlite3
+    import urllib.error
+    from highlights import schedules
+    calls = []
+
+    def down(mid):
+        calls.append(mid)
+        raise urllib.error.URLError("timed out")
+    monkeypatch.setattr(schedules, "tff_score", down)
+    db = sqlite3.connect(":memory:")
+    db.execute("CREATE TABLE meta (k TEXT PRIMARY KEY, v TEXT)")
+    budget = [40]
+    assert not any(schedules._confirmed(db, str(i), (1, 0), budget) for i in range(5))
+    assert calls == ["0"]

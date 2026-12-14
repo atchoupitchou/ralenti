@@ -2604,6 +2604,13 @@
       el("div", { class: "fine" }, t(affiliate ? "vpn_affiliate" : "vpn_official")));
   }
 
+  /** The site's line on links, read before the first offer (UX, 14 Dec): only while no offer is affiliated,
+   *  since an affiliated one says so on its card (vpn_affiliate). */
+  function linksLine() {
+    return vpnOffers().some(function (o) { return httpsUrl(o.affiliate); }) ? null
+      : el("p", { class: "muted small vpn-links" }, t("web_vpn_links"));
+  }
+
   function vpnView() {
     var page = el("div", { class: "page vpn" });
     page.appendChild(el("div", { class: "bar" },
@@ -2633,11 +2640,11 @@
     // With a VPN already on, the offers stay folded: a small link, not the page.
     if (on) {
       page.appendChild(el("details", { class: "offers-fold" }, el("summary", { class: "focusable", tabindex: "0" }, t("web_vpn_offers")),
-        el("div", { class: "offers" }, vpnOffers().map(offerCard))));
+        linksLine(), el("div", { class: "offers" }, vpnOffers().map(offerCard))));
       return page;
     }
     page.appendChild(el("div", { class: "section" }, el("h2", null, t("country_pick_vpn")),
-      TV ? el("p", { class: "hint" }, t("web_vpn_tv")) : el("p", { class: "muted" }, t("web_vpn_intro"))));
+      TV ? el("p", { class: "hint" }, t("web_vpn_tv")) : el("p", { class: "muted" }, t("web_vpn_intro")), linksLine()));
     page.appendChild(el("div", { class: "offers" }, vpnOffers().map(offerCard)));
     page.appendChild(el("p", { class: "muted small" }, t("vpn_on_back")));
     if (feed.vpns.checked) page.appendChild(el("p", { class: "muted small" }, t("vpn_checked", monthName(feed.vpns.checked))));
