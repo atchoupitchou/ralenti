@@ -447,7 +447,10 @@ def _video(r: sqlite3.Row, c) -> dict:
         "id": r["id"], "src": r["source"], "channel": src.name, "official": src.official,
         "title": r["title"], "lang": c.lang, "fmt": c.fmt,
         "dur": r["duration"] or None, "published": r["published"],
-        "embed": r["embeddable"] != 0,
+        # The channel may refuse the embedded player although the API says yes (Source.embed): the page then
+        # links to YouTube (UX, the user 14 Dec 2026). playable() keeps to the API's word: such a video still counts.
+        "embed": r["embeddable"] != 0 and src.embed,
+        "embeddable": r["embeddable"] != 0,
         "region": json.loads(r["region"]) if r["region"] else None,
         "region_checked": r["region_checked"],
         "views": r["views"],  # the team pages' clubs row ranks the clubs by them
@@ -456,7 +459,7 @@ def _video(r: sqlite3.Row, c) -> dict:
 
 def playable(v: dict) -> bool:
     """Still there (the API gave it a duration), embeddable, and not blocked in every country."""
-    return bool(v["dur"]) and v["embed"] and (v["region"] or {}).get("allowed") != []
+    return bool(v["dur"]) and v.get("embeddable", v["embed"]) and (v["region"] or {}).get("allowed") != []
 
 
 def round_of(g: sqlite3.Row) -> tuple:

@@ -50,7 +50,9 @@ def test_pages_pair_videos_with_finished_games():
     assert p["slug"].endswith("-rennes-brest")
     assert p["score"] == {"home": 4, "away": 3, "source": "football-data.org"}
     assert [v["id"] for v in p["videos"]] == ["a", "b"]
-    assert p["videos"][0]["region"] == {"allowed": ["FR"]} and p["videos"][0]["embed"] is True
+    # Ligue 1's channel refuses the embedded player (Source.embed): the page links to YouTube; the API said yes
+    assert p["videos"][0]["region"] == {"allowed": ["FR"]} and p["videos"][0]["embed"] is False
+    assert p["videos"][0]["embeddable"] is True
 
 
 def test_write_pages(tmp_path):

@@ -8,7 +8,8 @@ taken as the reader's own; a small script adds "plays in your country" from geo.
 
 EN = {
     "find_any": 'Find your team or competition', "find_any_ph": '⌕ Find your team or competition: PSG, Arsenal, Serie A…', "home_tag": "home", "this_week": "this week", "big_clubs": "The big clubs", "updated": "updated every 15 min",  # /match/ as a table of contents (UX)
-    "find_short": "Team or competition…", "near": 'Near you',  # /match/ in option B (UX, the user)
+    "find_short": "Team or competition…", "yt_watch": "Watch on YouTube", "yt_opens": "Opens in YouTube, at {c}’s request.",  # a version kept to YouTube (UX, the user 14 Dec 2026)
+    "near": 'Near you',  # /match/ in option B (UX, the user)
     "find_none": 'No club or competition by that name',  # the finder found nothing (UX, the user, 13 Dec)
     "comp_here": ('{n} competition has its pages here · the app follows {k}', '{n} competitions have their pages here · the app follows {k}'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "en", "og_locale": "en_GB", "home": "/en/", "vpn": "/en/vpn/",
@@ -157,7 +158,8 @@ EN["ordinal"] = ordinal_en
 ES = dict(EN)
 ES.update({
     "find_any": 'Busca tu equipo o competición', "find_any_ph": '⌕ Busca tu equipo o competición: Real Madrid, Barça, Premier League…', "home_tag": "tu liga", "this_week": "esta sem.", "big_clubs": "Los grandes clubes", "updated": "actualizado cada 15 min",  # /match/ as a table of contents (UX)
-    "find_short": "Equipo o competición…", "near": 'Cerca de ti',  # /match/ in option B (UX, the user)
+    "find_short": "Equipo o competición…", "yt_watch": "Ver en YouTube", "yt_opens": "Se abre en YouTube, a petición de {c}.",  # a version kept to YouTube (UX, the user 14 Dec 2026)
+    "near": 'Cerca de ti',  # /match/ in option B (UX, the user)
     "find_none": 'Ningún club ni competición con ese nombre',  # the finder found nothing (UX, the user, 13 Dec)
     "comp_here": ('{n} competición tiene sus páginas aquí · la app sigue {k}', '{n} competiciones tienen sus páginas aquí · la app sigue {k}'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "es", "og_locale": "es_ES", "home": "/es/", "vpn": "/es/vpn/",
@@ -282,7 +284,8 @@ ES.update({
 PT = dict(EN)
 PT.update({
     "find_any": 'Procura a tua equipa ou competição', "find_any_ph": '⌕ Procura a tua equipa ou competição: Benfica, Porto, Premier League…', "home_tag": "a tua liga", "this_week": "esta sem.", "big_clubs": "Os grandes clubes", "updated": "atualizado a cada 15 min",  # /match/ as a table of contents (UX)
-    "find_short": "Equipa ou competição…", "near": 'Perto de si',  # /match/ in option B (UX, the user)
+    "find_short": "Equipa ou competição…", "yt_watch": "Ver no YouTube", "yt_opens": "Abre no YouTube, a pedido de {c}.",  # a version kept to YouTube (UX, the user 14 Dec 2026)
+    "near": 'Perto de si',  # /match/ in option B (UX, the user)
     "find_none": 'Nenhum clube ou competição com esse nome',  # the finder found nothing (UX, the user, 13 Dec)
     "comp_here": ('{n} competição tem as suas páginas aqui · a app acompanha {k}', '{n} competições têm as suas páginas aqui · a app acompanha {k}'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "pt", "og_locale": "pt_PT", "home": "/pt/", "vpn": "/pt/vpn/",
@@ -468,7 +471,8 @@ PT_BR.update({
 DE = dict(EN)
 DE.update({
     "find_any": 'Finde dein Team oder deinen Wettbewerb', "find_any_ph": '⌕ Team oder Wettbewerb: Bayern, Dortmund, Premier League…', "home_tag": "deine Liga", "this_week": "diese Wo.", "big_clubs": "Die großen Klubs", "updated": "alle 15 Min. aktualisiert",  # /match/ as a table of contents (UX)
-    "find_short": "Team oder Wettbewerb…", "near": 'In deiner Nähe',  # /match/ in option B (UX, the user)
+    "find_short": "Team oder Wettbewerb…", "yt_watch": "Auf YouTube ansehen", "yt_opens": "Öffnet sich in YouTube, auf Wunsch von {c}.",  # a version kept to YouTube (UX, the user 14 Dec 2026)
+    "near": 'In deiner Nähe',  # /match/ in option B (UX, the user)
     "find_none": 'Kein Verein und kein Wettbewerb mit diesem Namen',  # the finder found nothing (UX, the user, 13 Dec)
     "comp_here": ('{n} Wettbewerb hat hier seine Seiten · die App verfolgt {k}', '{n} Wettbewerbe haben hier ihre Seiten · die App verfolgt {k}'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "de", "og_locale": "de_DE", "home": "/de/", "vpn": "/de/vpn/",
@@ -598,7 +602,8 @@ DE.update({
 IT = dict(EN)
 IT.update({
     "find_any": 'Cerca la tua squadra o competizione', "find_any_ph": '⌕ Cerca squadra o competizione: Inter, Milan, Premier League…', "home_tag": "da te", "this_week": "questa sett.", "big_clubs": "I grandi club", "updated": "aggiornato ogni 15 min",  # /match/ as a table of contents (UX)
-    "find_short": "Squadra o competizione…", "near": 'Vicino a te',  # /match/ in option B (UX, the user)
+    "find_short": "Squadra o competizione…", "yt_watch": "Guarda su YouTube", "yt_opens": "Si apre su YouTube, su richiesta di {c}.",  # a version kept to YouTube (UX, the user 14 Dec 2026)
+    "near": 'Vicino a te',  # /match/ in option B (UX, the user)
     "find_none": 'Nessuna squadra o competizione con questo nome',  # the finder found nothing (UX, the user, 13 Dec)
     "comp_here": ('{n} competizione ha qui le sue pagine · l’app ne segue {k}', '{n} competizioni hanno qui le loro pagine · l’app ne segue {k}'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "it", "og_locale": "it_IT", "home": "/it/", "vpn": "/it/vpn/",
@@ -724,7 +729,8 @@ IT.update({
 NL = dict(EN)
 NL.update({
     "find_any": 'Zoek je club of competitie', "find_any_ph": '⌕ Zoek je club of competitie: Ajax, PSV, Premier League…', "home_tag": "jouw competitie", "this_week": "deze week", "big_clubs": "De grote clubs", "updated": "elke 15 min bijgewerkt",  # /match/ as a table of contents (UX)
-    "find_short": "Club of competitie…", "near": 'Dichtbij',  # /match/ in option B (UX, the user)
+    "find_short": "Club of competitie…", "yt_watch": "Bekijk op YouTube", "yt_opens": "Opent in YouTube, op verzoek van {c}.",  # a version kept to YouTube (UX, the user 14 Dec 2026)
+    "near": 'Dichtbij',  # /match/ in option B (UX, the user)
     "find_none": 'Geen club of competitie met die naam',  # the finder found nothing (UX, the user, 13 Dec)
     "comp_here": ('{n} competitie heeft hier haar pagina’s · de app volgt er {k}', '{n} competities hebben hier hun pagina’s · de app volgt er {k}'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "nl", "og_locale": "nl_NL", "home": "/nl/", "vpn": "/nl/vpn/",
@@ -850,7 +856,8 @@ NL.update({
 TR = dict(EN)
 TR.update({
     "find_any": 'Takımını ya da turnuvanı bul', "find_any_ph": '⌕ Takım ya da turnuva: Real Madrid, Arsenal, Premier League…', "home_tag": "senin ligin", "this_week": "bu hafta", "big_clubs": "Büyük kulüpler", "updated": "15 dakikada bir güncellenir",  # /match/ as a table of contents (UX)
-    "find_short": "Takım ya da turnuva…", "near": 'Sana yakın',  # /match/ in option B (UX, the user)
+    "find_short": "Takım ya da turnuva…", "yt_watch": "YouTube’da izle", "yt_opens": "{c} isteğiyle YouTube’da açılır.",  # a version kept to YouTube (UX, the user 14 Dec 2026)
+    "near": 'Sana yakın',  # /match/ in option B (UX, the user)
     "find_none": 'Bu adda bir takım ya da turnuva yok',  # the finder found nothing (UX, the user, 13 Dec)
     "comp_here": ('{n} turnuvanın burada sayfaları var · uygulama {k} turnuvayı takip ediyor', '{n} turnuvanın burada sayfaları var · uygulama {k} turnuvayı takip ediyor'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "tr", "og_locale": "tr_TR", "home": "/tr/", "vpn": "/tr/vpn/",
@@ -987,7 +994,8 @@ html:lang(ja) :is(h1, h2, h3, .r .s, .fc b, details.old summary b, details.nx su
 JA = dict(EN)
 JA.update({
     "find_any": 'チームか大会を探す', "find_any_ph": '⌕ チームか大会を探す：PSG、Arsenal、Premier League…', "home_tag": "地元", "this_week": "今週", "big_clubs": "ビッグクラブ", "updated": "15分ごとに更新",  # /match/ as a table of contents (UX)
-    "find_short": "チームか大会を探す", "near": '身近なリーグ',  # /match/ in option B (UX, the user)
+    "find_short": "チームか大会を探す", "yt_watch": "YouTubeで見る", "yt_opens": "{c}の希望により、YouTubeで開きます。",  # a version kept to YouTube (UX, the user 14 Dec 2026)
+    "near": '身近なリーグ',  # /match/ in option B (UX, the user)
     "find_none": 'その名前のチームや大会はありません',  # the finder found nothing (UX, the user, 13 Dec)
     "comp_here": ('{n}大会のページがここにあります · アプリは{k}大会を追っています', '{n}大会のページがここにあります · アプリは{k}大会を追っています'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "ja", "og_locale": "ja_JP", "home": "/ja/", "vpn": "/ja/vpn/", "css": CSS_JA,
@@ -1115,7 +1123,8 @@ html:lang(th) :is(h1, h2, h3) { font-family: "Big Shoulders", "Noto Sans Thai", 
 TH = dict(EN)
 TH.update({
     "find_any": 'ค้นหาทีมหรือรายการแข่งขัน', "find_any_ph": '⌕ ค้นหาทีมหรือรายการ: Liverpool, Real Madrid, Premier League…', "home_tag": "ลีกของคุณ", "this_week": "สัปดาห์นี้", "big_clubs": "สโมสรใหญ่", "updated": "อัปเดตทุก 15 นาที",  # /match/ as a table of contents (UX)
-    "find_short": "ทีมหรือรายการ…", "near": 'ใกล้คุณ',  # /match/ in option B (UX, the user)
+    "find_short": "ทีมหรือรายการ…", "yt_watch": "ดูบน YouTube", "yt_opens": "เปิดใน YouTube ตามคำขอของ {c}",  # a version kept to YouTube (UX, the user 14 Dec 2026)
+    "near": 'ใกล้คุณ',  # /match/ in option B (UX, the user)
     "find_none": 'ไม่พบทีมหรือรายการแข่งขันชื่อนี้',  # the finder found nothing (UX, the user, 13 Dec)
     "comp_here": ('มี {n} รายการที่มีหน้าในเว็บนี้ · แอปติดตาม {k} รายการ', 'มี {n} รายการที่มีหน้าในเว็บนี้ · แอปติดตาม {k} รายการ'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "th", "og_locale": "th_TH", "home": "/th/", "vpn": "/th/vpn/", "css": CSS_TH,
@@ -1237,7 +1246,8 @@ TH.update({
 VI = dict(EN)
 VI.update({
     "find_any": 'Tìm đội hoặc giải đấu', "find_any_ph": '⌕ Tìm đội hoặc giải: Man United, Real Madrid, Premier League…', "home_tag": "giải của bạn", "this_week": "tuần này", "big_clubs": "Các CLB lớn", "updated": "cập nhật mỗi 15 phút",  # /match/ as a table of contents (UX)
-    "find_short": "Đội hoặc giải đấu…", "near": 'Gần bạn',  # /match/ in option B (UX, the user)
+    "find_short": "Đội hoặc giải đấu…", "yt_watch": "Xem trên YouTube", "yt_opens": "Mở trong YouTube theo yêu cầu của {c}.",  # a version kept to YouTube (UX, the user 14 Dec 2026)
+    "near": 'Gần bạn',  # /match/ in option B (UX, the user)
     "find_none": 'Không có đội hay giải đấu nào tên như vậy',  # the finder found nothing (UX, the user, 13 Dec)
     "comp_here": ('{n} giải đấu có trang tại đây · ứng dụng theo dõi {k} giải', '{n} giải đấu có trang tại đây · ứng dụng theo dõi {k} giải'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "vi", "og_locale": "vi_VN", "home": "/vi/", "vpn": "/vi/vpn/",
@@ -1364,7 +1374,8 @@ html:lang(el) :is(h1, h2, h3, .r .s, .fc b, details.old summary b, details.nx su
 EL = dict(EN)
 EL.update({
     "find_any": 'Βρείτε ομάδα ή διοργάνωση', "find_any_ph": '⌕ Ομάδα ή διοργάνωση: Olympiacos, Real Madrid, Premier League…', "home_tag": "η λίγκα σου", "this_week": "αυτή την εβδ.", "big_clubs": "Οι μεγάλοι σύλλογοι", "updated": "ενημέρωση κάθε 15 λεπτά",  # /match/ as a table of contents (UX)
-    "find_short": "Ομάδα ή διοργάνωση…", "near": 'Κοντά σας',  # /match/ in option B (UX, the user)
+    "find_short": "Ομάδα ή διοργάνωση…", "yt_watch": "Δες το στο YouTube", "yt_opens": "Ανοίγει στο YouTube, κατ’ επιλογή του καναλιού {c}.",  # a version kept to YouTube (UX, the user 14 Dec 2026)
+    "near": 'Κοντά σας',  # /match/ in option B (UX, the user)
     "find_none": 'Καμία ομάδα ή διοργάνωση με αυτό το όνομα',  # the finder found nothing (UX, the user, 13 Dec)
     "comp_here": ('{n} διοργάνωση έχει εδώ τις σελίδες της · η εφαρμογή παρακολουθεί {k}', '{n} διοργανώσεις έχουν εδώ τις σελίδες τους · η εφαρμογή παρακολουθεί {k}'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "el", "og_locale": "el_GR", "home": "/el/", "vpn": "/el/vpn/", "css": CSS_EL,
@@ -1497,7 +1508,8 @@ CSS_AR = """
 AR = dict(EN)
 AR.update({
     "find_any": 'ابحث عن فريق أو بطولة', "find_any_ph": '⌕ ابحث عن فريق أو بطولة', "home_tag": "دوريك", "this_week": "هذا الأسبوع", "big_clubs": "الأندية الكبرى", "updated": "يُحدَّث كل 15 دقيقة",  # /match/ as a table of contents (UX)
-    "find_short": "فريق أو بطولة…", "near": 'قريب منك',  # /match/ in option B (UX, the user)
+    "find_short": "فريق أو بطولة…", "yt_watch": "شاهد على YouTube", "yt_opens": "يُفتح في YouTube بطلب من {c}.",  # a version kept to YouTube (UX, the user 14 Dec 2026)
+    "near": 'قريب منك',  # /match/ in option B (UX, the user)
     "find_none": 'لا يوجد فريق أو بطولة بهذا الاسم',  # the finder found nothing (UX, the user, 13 Dec)
     "comp_here": ('بطولة واحدة لها صفحات هنا · التطبيق يتابع {k}', 'بطولتان لهما صفحات هنا · التطبيق يتابع {k}', '{n} بطولات لها صفحات هنا · التطبيق يتابع {k}', '{n} بطولة لها صفحات هنا · التطبيق يتابع {k}'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     "html_lang": "ar", "og_locale": "ar_AR", "home": "/ar/", "vpn": "/ar/vpn/", "css": CSS_AR, "dir": "rtl",
