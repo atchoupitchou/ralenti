@@ -942,6 +942,15 @@ html.tv .tvc.tvl:focus .t2 { color: #555; }
 .pic, .thumb, .th, .poster { container-type: inline-size; }
 .poster.spoilfree .nospoil { z-index: 0; }
 .poster.spoilfree > :not(.nospoil) { position: relative; z-index: 1; }
+/* With a message, the picture is a column: the two roundels in the space above, the message below, so it never covers
+   them, whatever the size (UX): « Indisponible en France » as a pill like the duration, « Regarder sur YouTube » on its band. */
+.poster.spoilfree.with-msg { flex-direction: column; align-items: stretch; justify-content: flex-end; background: #0C141A; }
+/* Its background runs on under the message (padding below, pulled back by the margin), the roundels centred above. */
+.poster.spoilfree.with-msg { overflow: hidden; }
+.poster.spoilfree.with-msg > .nospoil { position: relative; inset: auto; flex: 1 1 auto; min-height: 0; padding-bottom: 400px; margin-bottom: -400px; }
+.poster.spoilfree.with-msg > .msg { position: relative; inset: auto; flex: none; padding-top: 12px; background: none; }
+.poster.spoilfree.blocked > .msg { align-self: center; width: max-content; max-width: calc(100% - 32px); margin: 0 auto 16px; padding: 8px 16px;
+  background: rgba(0,0,0,.8); }
 .spoil-mark { border: 1px solid var(--line, rgba(255,255,255,.18)); background: none; color: var(--muted); border-radius: 999px;
   padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; margin-right: 8px; }
 .spoil-mark:hover, .spoil-mark:focus { color: #fff; }

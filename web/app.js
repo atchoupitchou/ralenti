@@ -1883,7 +1883,7 @@
       if (tvAlive()) try { player.yt.stopVideo(); } catch (e) { /* gone */ }
     } else stage.textContent = "";
     var pm = noSpoil() ? matchOf(v.id) : null;
-    stage.appendChild(el("div", { class: "poster" + (ytOnly ? " yt-only" : "") + (blocked ? " blocked" : "") + (pm ? " spoilfree" : ""), style: pm ? null : "background-image:url(" + thumb(v.id) + ")" },
+    stage.appendChild(el("div", { class: "poster" + (ytOnly ? " yt-only" : "") + (blocked ? " blocked" : "") + (pm ? " spoilfree" : "") + (pm && msg ? " with-msg" : ""), style: pm ? null : "background-image:url(" + thumb(v.id) + ")" },
       pm ? spoilerPic(pm) : null,
       msg ? el("div", { class: "msg" }, ytOnly ? el("a", { class: "btn focusable", "data-key": "poster-yt", href: ytUrl(v.id), target: TV ? null : "_blank", rel: "noopener" },
           el("span", { class: "ico", html: ICON.play }), t("web_watch_yt")) : null,
