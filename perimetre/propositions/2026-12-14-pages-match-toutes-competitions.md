@@ -120,3 +120,7 @@ indexer.
 2026-12-14, l'utilisateur via l'orchestrateur, à la question sur l'étape 1 : « oui pour l'étape 1 ».
 Confié le jour même : ux pour la maquette de la grille à 16 tuiles, android pour le robot et les pages.
 Ce oui ne couvre pas la publication. Il faut d'abord la maquette d'ux, le choix de l'utilisateur et son oui pour publier. Il ne couvre pas non plus la règle des deux versions (inchangée), ni les étapes 2 et 3.
+
+2026-12-14, l'utilisateur, directement : « oui, découpe par ligue et publie les 4 autres. » Ligue des nations :
+journées découpées par ligue A, B, C, D, puisque les matchs de ligue D à une seule version bloquaient
+toute la journée. Saudi Pro League, J1, MLS et Süper Lig sont publiées sans attendre.
