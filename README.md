@@ -105,8 +105,8 @@ free football-data.org account, adds matchdays, scores and the match pages.
 **Android app** (JDK 17, Android SDK):
 
 ```sh
-cd tv && ./gradlew assembleRelease
-adb install -r app/build/outputs/apk/release/app-release.apk
+cd tv && ./gradlew assembleFullRelease   # the site APK; bundleStoreRelease: the Play edition
+adb install -r app/build/outputs/apk/full/release/app-full-release.apk
 ```
 
 The feed address comes from `gradle.properties` (or `feedUrl=` in `tv/local.properties`).

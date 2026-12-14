@@ -2,6 +2,29 @@
  "_comment": "Ralenti's changelog: one entry per public version (x.y), newest first; its fixes (x.y.z) are listed in releases and told in its notes. The first paragraph is what the update screen shows. The feed workflow publishes it as ralenti.app/changelog.json and takes version.json's notes from it. A fix with something to tell has its own short notes under fixes (x.y.z → language → text): the update screen shows them instead of the x.y's.",
  "versions": [
   {
+   "version": "0.23",
+   "releases": [
+    "0.23.0"
+   ],
+   "date": "2026-12-14",
+   "notes": {
+    "fr": "Sur la télé, l’accueil, les réglages et la page des versions laissent une marge autour de l’écran : rien n’est coupé sur les téléviseurs qui rognent l’image.\n\nPendant une vidéo, les touches lecture et pause de la télécommande marchent toujours, et la télé sait ce qui joue : sur Google TV, la carte « En cours de lecture » et « Ok Google, pause ».",
+    "en": "On the TV, the home screen, settings and versions page keep a margin around the screen: nothing is cut off on TVs that crop the picture.\n\nDuring a video, the remote’s play and pause keys always work, and the TV knows what is playing: on Google TV, the “Now playing” card and “Hey Google, pause”.",
+    "de": "Auf dem Fernseher lassen Startseite, Einstellungen und die Versionsseite einen Rand frei: Auf Fernsehern, die das Bild beschneiden, wird nichts mehr abgeschnitten.\n\nWährend eines Videos funktionieren die Wiedergabe- und Pausetasten der Fernbedienung immer, und der Fernseher weiß, was läuft: auf Google TV die Karte „Wird gerade abgespielt“ und „Hey Google, Pause“.",
+    "es": "En la tele, el inicio, los ajustes y la página de versiones dejan un margen alrededor de la pantalla: nada se corta en los televisores que recortan la imagen.\n\nDurante un vídeo, las teclas de reproducir y pausa del mando funcionan siempre, y la tele sabe qué se reproduce: en Google TV, la tarjeta «Reproduciendo» y «Hey Google, pausa».",
+    "it": "Sulla TV, la home, le impostazioni e la pagina delle versioni lasciano un margine intorno allo schermo: niente viene tagliato sui televisori che ritagliano l’immagine.\n\nDurante un video, i tasti play e pausa del telecomando funzionano sempre, e la TV sa cosa sta riproducendo: su Google TV, la scheda «In riproduzione» e «Hey Google, pausa».",
+    "pt": "Na TV, o início, as definições e a página das versões deixam uma margem à volta do ecrã: nada fica cortado nos televisores que recortam a imagem.\n\nDurante um vídeo, as teclas de reproduzir e pausa do comando funcionam sempre, e a TV sabe o que está a dar: no Google TV, o cartão «A reproduzir» e «Hey Google, pausa».",
+    "pt-BR": "Na TV, o início, as configurações e a página de versões deixam uma margem ao redor da tela: nada é cortado nas TVs que recortam a imagem.\n\nDurante um vídeo, os botões de reproduzir e pausar do controle sempre funcionam, e a TV sabe o que está passando: no Google TV, o card “Tocando agora” e “Ok Google, pausar”.",
+    "th": "บนทีวี หน้าแรก การตั้งค่า และหน้าเวอร์ชันมีขอบรอบจอ ไม่มีอะไรถูกตัดบนทีวีที่ครอปภาพ\n\nระหว่างดูวิดีโอ ปุ่มเล่นและหยุดชั่วคราวบนรีโมทใช้ได้เสมอ และทีวีรู้ว่ากำลังเล่นอะไร: บน Google TV มีการ์ด “กำลังเล่น” และสั่ง “Hey Google, หยุดชั่วคราว” ได้",
+    "vi": "Trên TV, màn hình chính, phần cài đặt và trang phiên bản chừa lề quanh màn hình: không còn gì bị cắt trên những TV cắt bớt hình.\n\nKhi xem video, nút phát và tạm dừng trên điều khiển luôn hoạt động, và TV biết đang phát gì: trên Google TV, có thẻ “Đang phát” và “Hey Google, tạm dừng”.",
+    "ja": "テレビでは、ホーム、設定、バージョンのページが画面のまわりに余白をとります。画像の端を切るテレビでも、何も欠けません。\n\n動画の再生中は、リモコンの再生・一時停止ボタンがいつでも使え、テレビが再生中の内容を把握します。Google TV では「再生中」カードと「OK Google、一時停止」が使えます。",
+    "nl": "Op de tv houden het beginscherm, de instellingen en de versiepagina een marge rond het scherm: niets valt weg op tv’s die het beeld bijsnijden.\n\nTijdens een video werken de afspeel- en pauzeknoppen van de afstandsbediening altijd, en de tv weet wat er speelt: op Google TV de kaart ‘Wordt nu afgespeeld’ en ‘Hey Google, pauze’.",
+    "tr": "Televizyonda ana ekran, ayarlar ve sürümler sayfası ekranın çevresinde boşluk bırakıyor: görüntüyü kırpan televizyonlarda hiçbir şey kesilmiyor.\n\nVideo sırasında kumandanın oynat ve duraklat tuşları her zaman çalışıyor ve televizyon neyin oynadığını biliyor: Google TV’de « Şu anda oynatılıyor » kartı ve « Hey Google, duraklat ».",
+    "el": "Στην τηλεόραση, η αρχική, οι ρυθμίσεις και η σελίδα εκδοχών αφήνουν περιθώριο γύρω από την οθόνη: τίποτα δεν κόβεται στις τηλεοράσεις που περικόπτουν την εικόνα.\n\nΚατά τη διάρκεια ενός βίντεο, τα πλήκτρα αναπαραγωγής και παύσης του τηλεχειριστηρίου λειτουργούν πάντα, και η τηλεόραση ξέρει τι παίζει: στο Google TV, η κάρτα «Παίζει τώρα» και το «Hey Google, παύση».",
+    "ar": "على التلفاز، تترك الشاشة الرئيسية والإعدادات وصفحة النسخ هامشًا حول الشاشة: لا شيء يُقصّ على أجهزة التلفاز التي تقتطع أطراف الصورة.\n\nأثناء الفيديو، يعمل زرّا التشغيل والإيقاف المؤقت في جهاز التحكم دائمًا، ويعرف التلفاز ما يُعرض: على Google TV، بطاقة «قيد التشغيل» و«Hey Google، إيقاف مؤقت»."
+   }
+  },
+  {
    "version": "0.22",
    "releases": [
     "0.22.0"

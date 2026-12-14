@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Puts a released APK on R2 (bucket ralenti-apk, served at https://dl.ralenti.app).
 #
-#   cloudflare/apk/upload.sh 0.5.9 tv/app/build/outputs/apk/release/app-release.apk
+#   cloudflare/apk/upload.sh 0.5.9 tv/app/build/outputs/apk/full/release/app-full-release.apk
 #   cloudflare/apk/upload.sh 0.12.0-test.1 …   (a test version: ralenti.apk is left alone)
 #
 # Run it BEFORE `gh release create`: the feed workflow writes version.json, and it points the
