@@ -27,6 +27,23 @@ android {
         resourceConfigurations += listOf("en", "fr", "es", "de", "it", "pt", "pt-rBR", "th", "vi", "ja", "nl", "tr", "el", "ar")  // drop other languages from libraries
     }
 
+    // Two editions of the same code (the user, 14 Dec 2026: « oui, android démarre la variante store »):
+    // full, the APK of ralenti.app (app.ralenti.tv) as it has always been; store, the Google Play app for
+    // Android TV only (app.ralenti): no SmartTube, no VPN, no self-update, nothing injected in YouTube's
+    // player, no link to a browser. Its own package, so the two never replace each other.
+    flavorDimensions += "edition"
+    productFlavors {
+        create("full") {
+            dimension = "edition"
+            buildConfigField("boolean", "STORE", "false")
+        }
+        create("store") {
+            dimension = "edition"
+            applicationId = "app.ralenti"
+            buildConfigField("boolean", "STORE", "true")
+        }
+    }
+
     buildFeatures {
         compose = true
         buildConfig = true

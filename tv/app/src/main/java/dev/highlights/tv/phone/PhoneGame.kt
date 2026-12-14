@@ -259,7 +259,7 @@ private fun PhonePlayer(video: Video, quality: String, subtitles: Boolean, langu
             setBackgroundColor(android.graphics.Color.BLACK)
             settings.javaScriptEnabled = true
             settings.mediaPlaybackRequiresUserGesture = false
-            if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+            if (!dev.highlights.tv.STORE && WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
                 WebViewCompat.addDocumentStartJavaScript(this, frameScript(codecsToAvoid(VideoCodecs.hardware)), YOUTUBE_ORIGINS)
             }
         }

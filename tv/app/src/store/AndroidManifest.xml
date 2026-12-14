@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Google Play edition: Android TV only, and none of what Play or YouTube's rules forbid
+     (see build.gradle.kts, productFlavors). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Updates come from Google Play only. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" tools:node="remove" />
+
+    <!-- A TV app: Play shows it on Android TV and Google TV only. -->
+    <uses-feature android:name="android.software.leanback" android:required="true" tools:replace="android:required" />
+
+    <!-- Only YouTube is handed videos: no SmartTube, no VPN apps. -->
+    <queries tools:node="replace">
+        <package android:name="com.google.android.youtube.tv" />
+        <package android:name="com.google.android.youtube" />
+    </queries>
+
+    <application>
+        <receiver android:name="dev.highlights.tv.data.InstallResult" tools:node="remove" />
+    </application>
+</manifest>

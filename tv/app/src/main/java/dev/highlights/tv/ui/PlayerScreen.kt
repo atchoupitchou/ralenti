@@ -142,7 +142,9 @@ fun PlayerScreen(
             settings.javaScriptEnabled = true
             settings.mediaPlaybackRequiresUserGesture = false
             // Run in YouTube's own frame (the player is an iframe our page cannot reach).
-            if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+            // Not in the store edition: YouTube's rules forbid changing its player; subtitles then go through
+            // the iframe's own parameters, the definition is YouTube's.
+            if (!dev.highlights.tv.STORE && WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
                 WebViewCompat.addDocumentStartJavaScript(this, frameScript(codecsToAvoid(VideoCodecs.hardware)), YOUTUBE_ORIGINS)
             }
         }
@@ -277,6 +279,7 @@ fun PlayerScreen(
                     KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> { nudge(1, e.nativeKeyEvent.repeatCount > 0); true }
                     // Up: a sharper picture, Down: a lighter one. Saved as the preference for every video.
                     KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> {
+                        // availableQ stays empty in the store edition (nothing in YouTube's frame tells it): no change.
                         val steps = listOf("auto") + availableQ
                         if (steps.size > 1) {
                             val i = steps.indexOf(wantQ).takeIf { it >= 0 }
@@ -317,7 +320,7 @@ fun PlayerScreen(
         AnimatedVisibility(!ended && started && (showControls || !playing), enter = fadeIn(), exit = fadeOut(),
             modifier = Modifier.align(Alignment.BottomCenter)) {
             Controls(match, source, playing, scrub ?: pos, dur, seeking = scrub != null,
-                quality = qualityText(wantQ, playingQ), qualityActive = lastKey - qualityTouched < 3_000)
+                quality = if (dev.highlights.tv.STORE) null else qualityText(wantQ, playingQ), qualityActive = lastKey - qualityTouched < 3_000)
         }
     }
 }
@@ -392,7 +395,10 @@ private fun Controls(match: Match, source: SourceInfo?, playing: Boolean, pos: D
             Text("${formatDuration(pos.toInt()).ifEmpty { "0:00" }} / ${formatDuration(dur.toInt())}",
                 fontSize = if (seeking) 20.sp else 14.sp, color = if (seeking) Accent else Color.White,
                 fontWeight = if (seeking) FontWeight.Bold else null, modifier = Modifier.weight(1f))
-            Text(stringResource(if (playing) R.string.player_keys else R.string.player_keys_paused), fontSize = 14.sp, color = Muted)
+            // The store edition has no definition keys: their part of the line goes (« ▲ ▼ … »).
+            Text(stringResource(if (playing) R.string.player_keys else R.string.player_keys_paused).let { keys ->
+                if (dev.highlights.tv.STORE) keys.split(" · ").filterNot { '▲' in it || '▼' in it }.joinToString(" · ") else keys
+            }, fontSize = 14.sp, color = Muted)
         }
     }
 }
@@ -497,7 +503,9 @@ internal fun playerHtml(id: String, quality: String, subtitles: Boolean, lang: S
 var p;
 function onYouTubeIframeAPIReady(){
   p=new YT.Player('p',{videoId:'$id',
-    playerVars:{autoplay:1,controls:${if (touch) 1 else 0},disablekb:1,fs:0,rel:0,iv_load_policy:3,playsinline:1},
+    playerVars:{autoplay:1,controls:${if (touch) 1 else 0},disablekb:1,fs:0,rel:0,iv_load_policy:3,playsinline:1${
+        // The store edition: subtitles by the iframe's official parameters, in the viewer's language.
+        if (dev.highlights.tv.STORE) ",hl:'$lang',cc_lang_pref:'$lang'" + if (subtitles) ",cc_load_policy:1" else "" else ""}},
     events:{
       onReady:function(e){ Ralenti.ready(); e.target.playVideo(); },
       onStateChange:function(e){ Ralenti.state(e.data); },

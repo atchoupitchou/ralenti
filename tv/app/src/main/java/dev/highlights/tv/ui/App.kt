@@ -125,11 +125,14 @@ fun App(vm: AppViewModel) {
             lastMatchId = m.id
             if (stack.last() !is Screen.MatchDetail) push(Screen.MatchDetail(m.id, fmt))
         },
+        // The store edition shows no VPN button: these do nothing there.
         openVpn = {
-            val pkg = state.prefs.vpnPackage ?: Launcher.vpnApps(ctx).singleOrNull()?.pkg
-            if (pkg == null || !Launcher.openApp(ctx, pkg)) push(Screen.Country)
+            if (!dev.highlights.tv.STORE) {
+                val pkg = state.prefs.vpnPackage ?: Launcher.vpnApps(ctx).singleOrNull()?.pkg
+                if (pkg == null || !Launcher.openApp(ctx, pkg)) push(Screen.Country)
+            }
         },
-        openVpnGuide = { if (stack.last() != Screen.Vpn) push(Screen.Vpn) },
+        openVpnGuide = { if (!dev.highlights.tv.STORE && stack.last() != Screen.Vpn) push(Screen.Vpn) },
         openSources = { push(Screen.Sources) },
         openSettings = { push(Screen.Settings) },
         openLeagueSettings = { push(Screen.LeagueSettings) },
