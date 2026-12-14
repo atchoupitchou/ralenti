@@ -97,6 +97,10 @@ class Source:
     # A club's channel kept for one competition only ("ucl"): everything else it posts is dropped,
     # and so are its vlogs, warm-ups and interviews that name the competition (see classify).
     only: tuple = field(default_factory=tuple)
+    # False when the channel's videos are refused by the embedded player although the API calls them embeddable
+    # (error 150 on playing): the apps then send them to YouTube straight away. Checked from France on 14 Dec 2026,
+    # three recent videos per channel, all refused (UX's « prêt pour Wiloo » report, point 2).
+    embed: bool = True
     # The channel's name at the end of each title ("... - PAOK TV"), cut before reading the teams:
     # a club's name in it would pass for the opponent.
     tail: str = ""
@@ -173,17 +177,17 @@ SOURCES = [
     Source("brugge", "Club Brugge", "UCr4sbmZGQY9T4p4KcknxSNw", "en", "BE", ("ucl",), this_season_only=True, only=("ucl",)),
     # --- French ----------------------------------------------------------
     Source("beinfr", "beIN SPORTS France", "UCfj4kQ6_mYO5r4hzX5KloVw", "fr", "FR",
-           ("bundesliga", "ligue1")),
+           ("bundesliga", "ligue1"), embed=False),
     Source("daznfr", "DAZN France", "UC3ABnxyYGryqn2bSLyQKkYQ", "fr", "FR", ("laliga", "seriea", "betclicelite")),
     Source("canalsport", "CANAL+ Sport", "UC8ggH3zU61XO0nMskSQwZdA", "fr", "FR", ("epl",)),
     Source("primefr", "Prime Video Sport France", "UCAbK-X3uoh2v9ytK4K0J3_Q", "fr", "FR", ("nba",)),
-    Source("nbaextra", "NBA Extra - beIN SPORTS France", "UCcMGbm0EYWh1SZZ8MsM75tw", "fr", "FR", ("nba", "euroleague")),
+    Source("nbaextra", "NBA Extra - beIN SPORTS France", "UCcMGbm0EYWh1SZZ8MsM75tw", "fr", "FR", ("nba", "euroleague"), embed=False),
     # French-speaking Africa; its Premier League highlights are also open in France (not its Ligue 1).
     Source("canalafr", "CANAL+ Sport Afrique", "UCAr8_yIBSIEsZ5fTIIqIKGQ", "fr", "FR", ("epl", "ligue1", "laliga")),
-    Source("ligue1", "Ligue 1 McDonald's", "UCQsH5XtIc9hONE1BQjucM0g", "fr", "FR", ("ligue1",), True),
+    Source("ligue1", "Ligue 1 McDonald's", "UCQsH5XtIc9hONE1BQjucM0g", "fr", "FR", ("ligue1",), True, embed=False),
     Source("top14", "TOP 14", "UCWrD2VhZdO-_W8QDBxiXmeg", "fr", "FR", ("top14",), True),
     # --- Spanish ---------------------------------------------------------
-    Source("laliga", "LaLiga", "UCTv-XvfzLX3i4IGWAm4sbmA", "es", "ES", ("laliga",), True),
+    Source("laliga", "LaLiga", "UCTv-XvfzLX3i4IGWAm4sbmA", "es", "ES", ("laliga",), True, embed=False),
     Source("dazns", "DAZN España", "UCK-mxP4hLap1t3dp4bPbSBg", "es", "ES",
            ("laliga", "epl", "seriea", "bundesliga")),
     Source("espnfans", "ESPN Fans (LatAm)", "UCFmMw7yTuLTCuMhpZD5dVsg", "es", "LATAM",
@@ -196,9 +200,9 @@ SOURCES = [
     Source("skyit", "Sky Sport Italia", "UCAvNr5DMVncoJnJAotXOjOQ", "it", "IT",
            ("seriea", "bundesliga", "epl")),
     # --- Portuguese ------------------------------------------------------
-    Source("sporttv", "SPORT TV", "UCINrlkmrXi4a-kOl6unb51A", "pt", "PT", ("ligaportugal",)),
+    Source("sporttv", "SPORT TV", "UCINrlkmrXi4a-kOl6unb51A", "pt", "PT", ("ligaportugal",), embed=False),
     Source("sportingcp", "Sporting CP", "UCnJj6L93JX3Jrhzv81ayywA", "pt", "PT", ("ligaportugal",)),
-    Source("benfica", "SL Benfica", "UC8zrah5cNf2c3jKKeD_Z3fw", "pt", "PT", ("ligaportugal",)),
+    Source("benfica", "SL Benfica", "UC8zrah5cNf2c3jKKeD_Z3fw", "pt", "PT", ("ligaportugal",), embed=False),
     Source("cazetv", "CazéTV", "UCZiYbVptd3PVPf4f6eR6UaQ", "pt", "BR", ("laliga", "ligue1", "seriea")),
     Source("nbabrasil", "NBA Brasil", "UCsiCOcr5SZAWlJMfcw9P__w", "pt", "BR", ("nba",), True),
     # --- Belgium: the league's own channel, every game in French and Dutch, open everywhere ---
@@ -227,7 +231,7 @@ SOURCES = [
     Source("espnnl", "ESPN NL", "UCXnPiEv1DoUCDAqDUXT9shQ", "nl", "NL", ("eredivisie",)),
     # --- Turkish ---------------------------------------------------------
     Source("beintr", "beIN SPORTS Türkiye", "UCPe9vNjHF1kEExT5kHwc7aw", "tr", "TR", ("superlig", "epl", "ligue1")),
-    Source("ssport", "S Sport", "UCpdSUUHlxMjO0c5824FGcsA", "tr", "TR", ("laliga", "nba")),
+    Source("ssport", "S Sport", "UCpdSUUHlxMjO0c5824FGcsA", "tr", "TR", ("laliga", "nba"), embed=False),
     # --- Arabic ----------------------------------------------------------
     Source("thmanyah", "Thmanyah Sports", "UCj-2hfXdYPPNcLqcBeW3y8g", "ar", "SA", ("saudi",)),
     # Abu Dhabi: Serie A in Arabic, playable everywhere (scope, 14 Dec 2026: « ad sports, bonne idée. à
