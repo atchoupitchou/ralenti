@@ -1,0 +1,4640 @@
+[
+ {
+  "pays": "GB",
+  "diffuseur": "TNT Sports",
+  "handle": "@tntsports",
+  "id": "UClhp9g6TPiqCTOlcw0ROfNg",
+  "nom": "TNT Sports",
+  "abonnes": "411K",
+  "videos": 15,
+  "resumes": 12,
+  "jours": 14.5,
+  "derniere": "2026-12-13",
+  "vues_med": 81192,
+  "exemples": [
+   "Wickets Galore! 🔥 | New Zealand vs Australia 1st Test Highlights",
+   "Centuries, Big Hits & Classy Strokes! 🤩 | New Zealand vs Australia 1st Test Highlights",
+   "THRILLING ENCOUNTER! 🔥 | Exeter Chiefs vs Harlequins | Premiership Women's Rugby Highlight"
+  ],
+  "suivie": null,
+  "par_jour": 0.83,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    6,
+    6
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "GB",
+  "diffuseur": "BBC Sport",
+  "handle": "@BBCSport",
+  "id": "UCW6-BQWFA70Dyyc7ZpZ9Xlg",
+  "nom": "BBC Sport",
+  "abonnes": "113K",
+  "videos": 15,
+  "resumes": 1,
+  "jours": 13.4,
+  "derniere": "2026-12-12",
+  "vues_med": 296464,
+  "exemples": [
+   "Tyson Fury vs Anthony Joshua | Boxing Highlights"
+  ],
+  "suivie": null,
+  "par_jour": 0.07,
+  "niveau": "peu"
+ },
+ {
+  "pays": "GB",
+  "diffuseur": "Sky Sports",
+  "handle": "@SkySports",
+  "id": "UCTU_wC79Dgi9rh4e9-baTqA",
+  "nom": "Sky Sports",
+  "abonnes": "6.09M",
+  "videos": 15,
+  "resumes": 0,
+  "jours": 17.3,
+  "derniere": "2026-12-10",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "GB",
+  "diffuseur": "Sky Sports Football",
+  "handle": "@SkySportsFootball",
+  "id": "UCZ7wY7MRDSygp63HIEfdQZA",
+  "nom": "Sky Sports Football",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 14,
+  "jours": 1.3,
+  "derniere": "2026-12-13",
+  "vues_med": 13855,
+  "exemples": [
+   "Vini Jr scores worldie as Real score FIVE! | Real Madrid 5-0 Osasuna | La Liga Highlights",
+   "Hlozek brace stuns Bayern! | Hoffenheim 3-1 Bayern Munich | Bundesliga Highlights",
+   "Hearts cruise to victory! | Hearts 3-0 Motherwell | Scottish Premiership Highlights"
+  ],
+  "suivie": "skyfootball",
+  "par_jour": 10.77,
+  "niveau": "très actif"
+ },
+ {
+  "pays": "GB",
+  "diffuseur": "ITV Sport",
+  "handle": "@itvsport",
+  "id": "UCBzDz6beXDfMtfxQdEutD_w",
+  "nom": "ITV Sport",
+  "abonnes": "20.8K",
+  "videos": 15,
+  "resumes": 3,
+  "jours": 16.6,
+  "derniere": "2026-12-13",
+  "vues_med": 201428,
+  "exemples": [
+   "HIGHLIGHTS - PSG v Paris FC | Paris derby! | Ligue 1 x ITV Sport",
+   "HIGHLIGHTS - England v Ukraine | Women's World Cup Qualifying Play-Off 2nd-Leg",
+   "HIGHLIGHTS - Ukraine v England | Women's World Cup Qualifying Play-Offs 1st-Leg"
+  ],
+  "suivie": null,
+  "par_jour": 0.18,
+  "niveau": "peu"
+ },
+ {
+  "pays": "IE",
+  "diffuseur": "RTÉ Sport",
+  "handle": "@RTESport",
+  "id": "UCH_7bF90ySEVfWLXtn9HlWA",
+  "nom": "RTÉ Sport",
+  "abonnes": "402K",
+  "videos": 15,
+  "resumes": 0,
+  "jours": 6.4,
+  "derniere": "2026-12-13",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "FR",
+  "diffuseur": "L'Équipe",
+  "handle": "@lequipe",
+  "id": "UCyIV8rkza5Uk_sJIhqilBvQ",
+  "nom": "L&#39;ÉQUIPE",
+  "abonnes": "12.5K",
+  "videos": 15,
+  "resumes": 1,
+  "jours": 1.8,
+  "derniere": "2026-12-13",
+  "vues_med": 10128,
+  "exemples": [
+   "Lens gagne 4-0… la police refuse de le croire : Le Petit Filet d’Antoine Pineau"
+  ],
+  "suivie": null,
+  "par_jour": 0.56,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "1/1",
+   "pays": [
+    249
+   ],
+   "statut_FR": [
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "BE",
+  "diffuseur": "RTBF Sport",
+  "handle": "@RTBFSport",
+  "id": "UCLrFHKfx_Fs8vBJBRBeGIKg",
+  "nom": "RTBFSport",
+  "abonnes": "341K",
+  "videos": 15,
+  "resumes": 11,
+  "jours": 52.2,
+  "derniere": "2026-12-11",
+  "vues_med": 26602,
+  "exemples": [
+   "Olympique Lyonnais - Union SG : Europa League | Le résumé",
+   "Anderlecht - Hoffenheim: Europa League | Le résumé",
+   "Coupe de Belgique : Union Rochefortoise - KV Malines | Le résumé"
+  ],
+  "suivie": null,
+  "par_jour": 0.21,
+  "niveau": "peu"
+ },
+ {
+  "pays": "NL",
+  "diffuseur": "Ziggo Sport",
+  "handle": "@ZiggoSport",
+  "id": "UCueOZEvMffxjJyVO1fGiJNQ",
+  "nom": "Ziggo Sport",
+  "abonnes": "21.8K",
+  "videos": 15,
+  "resumes": 3,
+  "jours": 2.1,
+  "derniere": "2026-12-13",
+  "vues_med": 5770,
+  "exemples": [
+   "VIER GOALS IN EEN KOLKENDE EERSTE HELFT!!! 🤯🌪️ | Atlético vs Valencia | La Liga 26/27",
+   "KANS NA KANS IN DE TWEEDE HELFT! 😳 | Elche vs Sevilla | La Liga 2026/27 | Samenvatting",
+   "HEERLIJKE GOALS VAN DE VROUWEN VAN ARSENAL!! 😍🔥 | Everton vs Arsenal | WSL 26/27 | Samenva"
+  ],
+  "suivie": null,
+  "par_jour": 1.43,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    1,
+    1
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "NL",
+  "diffuseur": "Keuken Kampioen Divisie",
+  "handle": "@KeukenKampioenDivisie",
+  "id": "UCSidasK3VU-HUEw36o20y0Q",
+  "nom": "Keuken Kampioen Divisie",
+  "abonnes": "28.7K",
+  "videos": 15,
+  "resumes": 13,
+  "jours": 232.7,
+  "derniere": "2026-06-05",
+  "vues_med": 425,
+  "exemples": [
+   "Samenvatting FC Volendam - Willem II (23-05-2026)",
+   "Samenvatting Willem II - FC Volendam (20-05-2026)",
+   "Samenvatting Almere City FC - Willem II (13-05-2026)"
+  ],
+  "suivie": null,
+  "par_jour": 0.06,
+  "niveau": "peu"
+ },
+ {
+  "pays": "DE",
+  "diffuseur": "Sky Sport DE",
+  "handle": "@SkySportDE",
+  "id": "UCuOwl-VgqBHOzR8hWnonBcA",
+  "nom": "Sky Sport DE",
+  "abonnes": "219K",
+  "videos": 15,
+  "resumes": 13,
+  "jours": 0.7,
+  "derniere": "2026-12-13",
+  "vues_med": 1119,
+  "exemples": [
+   "🏈 NFL Highlights | New Orleans Saints @ Carolina Panthers | Week 14 | Sky Sport NFL",
+   "🏈 NFL Highlights | Chicago Bears @ Miami Dolphins | Week 14 | Sky Sport NFL",
+   "🏈 NFL Highlights | Denver Broncos @ New York Jets | Week 14 | Sky Sport NFL"
+  ],
+  "suivie": "skyde",
+  "par_jour": 18.57,
+  "niveau": "très actif"
+ },
+ {
+  "pays": "DE",
+  "diffuseur": "Sportschau",
+  "handle": "@sportschau",
+  "id": "UCRFsyeKu07-LnHDG44O6uCA",
+  "nom": "Sportschau",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 4,
+  "jours": 15.6,
+  "derniere": "2026-12-13",
+  "vues_med": 15466,
+  "exemples": [
+   "Deutschland - Frankreich Highlights Handball-EM, Hauptrunde | Sportschau",
+   "Deutschland - Slowakei Highlights | Handball-EM 2026 | Sportschau",
+   "Deutschland - Schweden Highlights | Handball-EM 2026 | Sportschau"
+  ],
+  "suivie": "sportschau",
+  "par_jour": 0.26,
+  "niveau": "peu"
+ },
+ {
+  "pays": "DE",
+  "diffuseur": "SPORT1",
+  "handle": "@SPORT1",
+  "id": "UCPj_Vtw0hKnhJapQuATBUrA",
+  "nom": "SPORT1",
+  "abonnes": "997K",
+  "videos": 15,
+  "resumes": 0,
+  "jours": 6.3,
+  "derniere": "2026-12-13",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "DE",
+  "diffuseur": "MagentaSport",
+  "handle": "@MagentaSport",
+  "id": "UChr7ZXDFiPOEl543HM4Aj8g",
+  "nom": "MAGENTA SPORT",
+  "abonnes": "829K",
+  "videos": 15,
+  "resumes": 8,
+  "jours": 1.2,
+  "derniere": "2026-12-13",
+  "vues_med": 9125,
+  "exemples": [
+   "Hansa Rostock - SC Verl | Highlights 3. Liga | MAGENTA SPORT",
+   "FC Ingolstadt 04 - SC Fortuna Köln | Highlights 3. Liga | MAGENTA SPORT",
+   "Hansa Rostock - SC Verl, Highlights mit Live-Kommentar | 3. Liga | MAGENTA SPORT"
+  ],
+  "suivie": null,
+  "par_jour": 6.67,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    249,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "DE",
+  "diffuseur": "RTL Sport",
+  "handle": "@RTLSport",
+  "id": "UC8WYi3XQXsf-6FNvqoEvxag",
+  "nom": "RTL Sport",
+  "abonnes": "395K",
+  "videos": 15,
+  "resumes": 13,
+  "jours": 3.5,
+  "derniere": "2026-12-14",
+  "vues_med": 43670,
+  "exemples": [
+   "Los Angeles Rams vs San Francisco 49ers | 🇩🇪 NFL Highlights | RTL Sport",
+   "Houston Texans vs Washington Commanders | 🇩🇪 NFL Highlights | RTL Sport",
+   "Kansas City Chiefs vs Cincinnati Bengals | 🇩🇪 NFL Highlights | RTL Sport"
+  ],
+  "suivie": null,
+  "par_jour": 3.71,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    5,
+    5
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "AT",
+  "diffuseur": "Sky Sport Austria",
+  "handle": "@SkySportAustria",
+  "id": "UC5dCegXiWjE57wKrhWnCo0g",
+  "nom": "Sky Sport Austria",
+  "abonnes": "125K",
+  "videos": 15,
+  "resumes": 0,
+  "jours": 21.3,
+  "derniere": "2026-12-11",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "AT",
+  "diffuseur": "ORF Sport",
+  "handle": "@ORFSport",
+  "id": "UCh5qcupEYm28BAkGFSmr5QQ",
+  "nom": "ORF Sport",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 12,
+  "jours": 9.1,
+  "derniere": "2026-12-11",
+  "vues_med": 2196,
+  "exemples": [
+   "Highlights | First Vienna vs. Rapid II | 2. Liga 2026/27",
+   "Highlights | Amstetten vs. Kapfenberg | 2. Liga 2026/27",
+   "Highlights | Admira Wacker vs. FAC | 2. Liga 2026/27"
+  ],
+  "suivie": null,
+  "par_jour": 1.32,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    249,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "CH",
+  "diffuseur": "SRF Sport",
+  "handle": "@SRFSport",
+  "id": "UC5vaBYHzkZvJkjGSNrz5tWQ",
+  "nom": "SRF Sport",
+  "abonnes": "123K",
+  "videos": 15,
+  "resumes": 15,
+  "jours": 4.1,
+  "derniere": "2026-12-13",
+  "vues_med": 20555,
+  "exemples": [
+   "FC Lugano - FC Thun | Highlights - Super League 2026/27 - Runde 17 | SRF Sport",
+   "FC Sion - FC Basel | Highlights - Super League 2026/27 - Runde 17 | SRF Sport",
+   "FC Luzern - Servette FC | Highlights - Super League 2026/27 - Runde 17 | SRF Sport"
+  ],
+  "suivie": null,
+  "par_jour": 3.66,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    2,
+    2
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "CH",
+  "diffuseur": "Swiss Football League",
+  "id": "UCYCcQnVb7AHsYC78PbZUM4w",
+  "refaire": true,
+  "nom": "Swiss Football League",
+  "abonnes": "2.68K",
+  "videos": 15,
+  "resumes": 15,
+  "jours": 455.4,
+  "derniere": "2025-09-21",
+  "vues_med": 2573,
+  "exemples": [
+   "HIGHLIGHTS | AC Bellinzona vs Grasshoppers Club Zürich 0:1",
+   "HIGHLIGHTS | FC Bosna Neuchâtel vs FC Luzern 0:6 ",
+   "HIGHLIGHTS | FC Stade Nyonnais vs FC Zürich 1:1 (3:1)"
+  ],
+  "suivie": null,
+  "par_jour": 0.03,
+  "niveau": "peu"
+ },
+ {
+  "pays": "IT",
+  "diffuseur": "Sky Sport Italia",
+  "handle": "@skysport",
+  "id": "UCAvNr5DMVncoJnJAotXOjOQ",
+  "nom": "Sky Sport",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 13,
+  "jours": 0.4,
+  "derniere": "2026-12-14",
+  "vues_med": 10976,
+  "exemples": [
+   "Napoli-Milan 1-1: gol e highlights | Serie A",
+   "Serie C, la gol collection di domenica 13 dicembre",
+   "Parma-Fiorentina 1-0: gli highlights | Serie A"
+  ],
+  "suivie": "skyit",
+  "par_jour": 26.0,
+  "niveau": "très actif"
+ },
+ {
+  "pays": "IT",
+  "diffuseur": "Sport Mediaset",
+  "handle": "@sportmediaset",
+  "id": "UCkPszdM92hJhZ9h6_WyPYAw",
+  "nom": "SportMediaset",
+  "abonnes": "34.8K",
+  "videos": 15,
+  "resumes": 0,
+  "jours": 21.4,
+  "derniere": "2026-12-12",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "IT",
+  "diffuseur": "Serie A (officielle)",
+  "handle": "@seriea",
+  "id": "UCBJeMCIeLQos7wacox4hmLQ",
+  "nom": "Serie A",
+  "abonnes": "52K",
+  "videos": 15,
+  "resumes": 15,
+  "jours": 2.0,
+  "derniere": "2026-12-13",
+  "vues_med": 26307,
+  "exemples": [
+   "McTominay Risponde a Pulisic! | NAPOLI-MILAN | HIGHLIGHTS | SERIE A ENILIVE 2026/27",
+   "Decide Elphege di Testa | PARMA-FIORENTINA | HIGHLIGHTS | SERIE A ENILIVE 2026/27",
+   "Pulisic and McTominay Share the Glory | NAPOLI-MILAN | HIGHLIGHTS | Serie A 2026/27"
+  ],
+  "suivie": "seriea",
+  "par_jour": 7.5,
+  "niveau": "très actif"
+ },
+ {
+  "pays": "IT",
+  "diffuseur": "Prime Video Sport Italia",
+  "handle": "@primevideosportit",
+  "id": "UCc-ZZMy22fhnmfSgPb80-1w",
+  "nom": "Prime Video Sport IT",
+  "abonnes": "636K",
+  "videos": 15,
+  "resumes": 10,
+  "jours": 14.1,
+  "derniere": "2026-12-13",
+  "vues_med": 11828,
+  "exemples": [
+   "NBA, Oklahoma City Thunder-Toronto Raptors | Highlights",
+   "NBA Cup Final, Boston Celtics-San Antonio Spurs | Highlights",
+   "BORUSSIA DORTMUND - INTER | GOL CAPOLAVORO DI DIMARCO | Gol e highlights | UEFA Champions "
+  ],
+  "suivie": null,
+  "par_jour": 0.71,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    1,
+    1
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "ES",
+  "diffuseur": "LaLiga (officielle)",
+  "handle": "@LaLiga",
+  "id": "UCTv-XvfzLX3i4IGWAm4sbmA",
+  "nom": "LALIGA ",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 11,
+  "jours": 4.0,
+  "derniere": "2026-12-13",
+  "vues_med": 165531,
+  "exemples": [
+   "REAL MADRID 5 - 0 CA OSASUNA | RESUMEN LALIGA EA SPORTS",
+   "REAL SOCIEDAD 2 - 0 GETAFE CF | RESUMEN LALIGA EA SPORTS",
+   "RC DEPORTIVO 1 - 1 ATHLETIC CLUB | RESUMEN LALIGA EA SPORTS"
+  ],
+  "suivie": "laliga",
+  "par_jour": 2.75,
+  "niveau": "très actif"
+ },
+ {
+  "pays": "ES",
+  "diffuseur": "LaLiga Hypermotion",
+  "handle": "@LaLigaHypermotion",
+  "id": "UCs3Gqvp1tO-nK-XNzFlopsg",
+  "nom": "LALIGA HYPERMOTION",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 15,
+  "jours": 6.2,
+  "derniere": "2026-12-13",
+  "vues_med": 8517,
+  "exemples": [
+   "REAL VALLADOLID 2 - 1 CD TENERIFE | RESUMEN LALIGA HYPERMOTION",
+   "RCD MALLORCA 1 - 0 BURGOS CF | RESUMEN LALIGA HYPERMOTION",
+   "CÓRDOBA CF 1 - 4 CD CASTELLÓN | RESUMEN LALIGA HYPERMOTION"
+  ],
+  "suivie": null,
+  "par_jour": 2.42,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    249,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "ES",
+  "diffuseur": "ACB (basket)",
+  "handle": "@ACBCOM",
+  "id": "UCjZh7FzztNo3up7mD75DAiQ",
+  "nom": "ACB",
+  "abonnes": "14K",
+  "videos": 15,
+  "resumes": 9,
+  "jours": 1.1,
+  "derniere": "2026-12-13",
+  "vues_med": 6793,
+  "exemples": [
+   "Recoletas Salud Burgos - Barça (82-112) GAME HIGHLIGHTS | Liga Endesa 2026-27",
+   "Recoletas Salud San Pablo Burgos- Barça (82-112) RESUMEN | Liga Endesa 2026-27",
+   "Kids&Us Manresa - Valencia Basket (76-106) RESUMEN | Liga Endesa 2026-27"
+  ],
+  "suivie": null,
+  "par_jour": 8.18,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    249,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "DK",
+  "diffuseur": "TV 2 Sport",
+  "handle": "@tv2sport",
+  "id": "UCF8LmkiP-v87Gq8nmPKCTJA",
+  "nom": "TV 2 Sport",
+  "abonnes": "57.3K",
+  "videos": 15,
+  "resumes": 0,
+  "jours": 21.2,
+  "derniere": "2026-12-10",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "DK",
+  "diffuseur": "Viaplay Sport DK",
+  "handle": "@viaplaysportdk",
+  "id": "UCup3BHWWqc6S8VBw9L0n8eQ",
+  "nom": "Viaplay Sport",
+  "abonnes": "8.56K",
+  "videos": 15,
+  "resumes": 0,
+  "jours": 27.7,
+  "derniere": "2026-12-03",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "SE",
+  "diffuseur": "C More / TV4 Sport",
+  "handle": "@tv4sport",
+  "id": "UCe5pmb0X5wD1RClULuKUmzA",
+  "nom": "TV4 Sport",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 0,
+  "jours": 39.8,
+  "derniere": "2026-12-04",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "FR",
+  "diffuseur": "CANAL+ Sport",
+  "id": "UC8ggH3zU61XO0nMskSQwZdA",
+  "refaire": true,
+  "nom": "CANAL+ Sport",
+  "abonnes": "1.82M",
+  "videos": 15,
+  "resumes": 9,
+  "jours": 8.3,
+  "derniere": "2026-12-13",
+  "vues_med": 328652,
+  "exemples": [
+   "Le MATCH DE LA PEUR : résumé de Crystal Palace / Man United - Premier League 2026-27 (J15)",
+   "Le résumé du MATCH ÉPIQUE entre Man City / Chelsea - Premier League 2026-27 (J15)",
+   "RÉSUMÉ : Alexis \"Barboza\" Nicolas / Bilal Bakhouche-Chareuf  – Main Event ARES 46"
+  ],
+  "suivie": "canalsport",
+  "par_jour": 1.08,
+  "niveau": "actif"
+ },
+ {
+  "pays": "PL",
+  "diffuseur": "Ekstraklasa",
+  "handle": "@EkstraklasaTV",
+  "id": "UCpIGDa7k9oig3dt_ShrC0dw",
+  "nom": "EkstraklasaTV",
+  "abonnes": "159K",
+  "videos": 15,
+  "resumes": 0,
+  "jours": 4996.6,
+  "derniere": "2013-06-05",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "SK",
+  "diffuseur": "Niké liga",
+  "handle": "@nikeliga",
+  "id": "UCPD41iOqFhpEsDw1by_izBw",
+  "nom": "Niké liga",
+  "abonnes": "5.19K",
+  "videos": 15,
+  "resumes": 0,
+  "jours": 76.7,
+  "derniere": "2026-12-10",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "HU",
+  "diffuseur": "M4 Sport",
+  "handle": "@M4Sport",
+  "id": "UCDBIDbiz3mAg4RJK3TlAiKw",
+  "nom": "m4sport",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 0,
+  "jours": 2470.0,
+  "derniere": "2025-11-08",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "RO",
+  "diffuseur": "Digi Sport",
+  "id": "UCcdFRvWRLgO3hOWlw4Ttb_g",
+  "refaire": true,
+  "nom": "Digi Sport",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 13,
+  "jours": 0.6,
+  "derniere": "2026-12-13",
+  "vues_med": 1850,
+  "exemples": [
+   "FC Porto - Estrela 3-2. Ianis Stoica a marcat pe ”Dragao”, dar trupa din Amadora a plecat ",
+   "Real Madrid - Osasuna 5-0. Show făcut de „galactici” pe Bernabeu",
+   "Pancu, sistem 3-1-6 în Rapid - UTA 2-2 / Angelescu, după scandările rasiste dinainte de de"
+  ],
+  "suivie": null,
+  "par_jour": 21.67,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    1,
+    1
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "RO",
+  "diffuseur": "SuperLiga (LPF)",
+  "handle": "@LPFRomania",
+  "id": "UCMPmrvbqOacOXBoXR-m0V8g",
+  "nom": "LPFRomania",
+  "abonnes": null,
+  "videos": 5,
+  "resumes": 1,
+  "jours": 5508.2,
+  "derniere": "2013-07-06",
+  "vues_med": 219,
+  "exemples": [
+   "LPF- Top Gol, Etapa 9"
+  ],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "peu"
+ },
+ {
+  "pays": "HR",
+  "diffuseur": "HNL (SuperSport HNL)",
+  "handle": "@HNLofficial",
+  "id": "UCpT7xlk6oICsDNqirhZyBGQ",
+  "nom": "HNL OFFICIAL",
+  "abonnes": null,
+  "videos": 14,
+  "resumes": 0,
+  "jours": 1286.3,
+  "derniere": "2023-08-04",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "CY",
+  "diffuseur": "Cytavision Sports",
+  "handle": "@cytavisionsports",
+  "id": "UCymdjC8B1J5EBIWkBx2Locg",
+  "nom": "Cytavision Sports",
+  "abonnes": "4.18K",
+  "videos": 15,
+  "resumes": 9,
+  "jours": 3.2,
+  "derniere": "2026-12-13",
+  "vues_med": 3646,
+  "exemples": [
+   "ΝΕΑ ΣΑΛΑΜΙΝΑ - ΟΛΥΜΠΙΑΚΟΣ 3-1 | Highlights 13.12.2026",
+   "ΑΠΟΛΛΩΝ - ΑΡΗΣ 1-2 | Highlights 13.12.2026",
+   "Arsenal - Bournemouth 4-1 | Highlights 13.12.2026"
+  ],
+  "suivie": null,
+  "par_jour": 2.81,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    249,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "TR",
+  "diffuseur": "beIN SPORTS Türkiye",
+  "handle": "@beINSPORTSTurkiye",
+  "id": "UCPe9vNjHF1kEExT5kHwc7aw",
+  "nom": "beIN SPORTS Türkiye",
+  "abonnes": "384K",
+  "videos": 15,
+  "resumes": 7,
+  "jours": 0.3,
+  "derniere": "2026-12-13",
+  "vues_med": 55021,
+  "exemples": [
+   "Crystal Palace - Manchester United | 15. Hafta MAÇ ÖZETİ | Premier League - 2026/27",
+   "Sunderland - Nottingham Forest | 15. Hafta MAÇ ÖZETİ | Premier League - 2026/27",
+   "Coventry - Aston Villa | 15. Hafta MAÇ ÖZETİ | Premier League - 2026/27"
+  ],
+  "suivie": "beintr",
+  "par_jour": 14.0,
+  "niveau": "très actif"
+ },
+ {
+  "pays": "TR",
+  "diffuseur": "TRT Spor",
+  "handle": "@trtspor",
+  "id": "UCfYNqluOf8EbQkL44otydMw",
+  "nom": "TRT SPOR",
+  "abonnes": "1.08M",
+  "videos": 15,
+  "resumes": 10,
+  "jours": 3.2,
+  "derniere": "2026-12-13",
+  "vues_med": 59139,
+  "exemples": [
+   "Konferans Ligi 5. Hafta | Truidense - Ajax (Özet)",
+   "Konferans Ligi 5. Hafta | Brighton - Monaco (Özet)",
+   "Avrupa Ligi 6. Hafta | Bournemouth - Viktoria Plzen (Özet)"
+  ],
+  "suivie": null,
+  "par_jour": 3.12,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    1,
+    1
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "TR",
+  "diffuseur": "A Spor",
+  "handle": "@aspor",
+  "id": "UCJElRTCNEmLemgirqvsW63Q",
+  "nom": "A Spor",
+  "abonnes": "1.03M",
+  "videos": 15,
+  "resumes": 0,
+  "jours": 0.4,
+  "derniere": "2026-12-14",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "UA",
+  "diffuseur": "MEGOGO Спорт",
+  "handle": "@megogosport",
+  "id": "UCCKMcQ8NpxeEN0h8LLe-y6Q",
+  "nom": "MEGOGO SPORT",
+  "abonnes": "707K",
+  "videos": 15,
+  "resumes": 11,
+  "jours": 0.4,
+  "derniere": "2026-12-14",
+  "vues_med": 1122,
+  "exemples": [
+   "Порту — Эштрела | Обзор матча | 14 тур | Футбол | Чемпионат Португалии",
+   "Порту — Ештрела | Огляд матчу | 14 тур | Футбол | Чемпіонат Португалії",
+   "Реал Мадрид — Осасуна | Зірковий розгром | Огляд матчу | 16 тур | Футбол | Чемпіонат Іспан"
+  ],
+  "suivie": null,
+  "par_jour": 22.0,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    3,
+    1
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "SA",
+  "diffuseur": "Thmanyah Sports",
+  "handle": "@ThmanyahSports",
+  "id": "UCj-2hfXdYPPNcLqcBeW3y8g",
+  "nom": "رياضة ثمانية",
+  "abonnes": "1.33M",
+  "videos": 15,
+  "resumes": 3,
+  "jours": 2.1,
+  "derniere": "2026-12-13",
+  "vues_med": 8870,
+  "exemples": [
+   "ملخص المباراة: الاتفاق ضد الحزم 2-1 | الجولة 15 من دوري روشن السعودي",
+   "ملخص المباراة: النصر ضد الشباب 2-1 | الجولة 15 من دوري روشن السعودي",
+   "ملخص المباراة: نيوم ضد التعاون 0-0 | الجولة 15 من دوري روشن السعودي"
+  ],
+  "suivie": "thmanyah",
+  "par_jour": 1.43,
+  "niveau": "actif"
+ },
+ {
+  "pays": "AE",
+  "diffuseur": "AD Sports",
+  "handle": "@ADSportsTV",
+  "id": "UCF8Fpc7bPHC8Jrflci-mUiQ",
+  "nom": "AD Sports",
+  "abonnes": "982K",
+  "videos": 15,
+  "resumes": 13,
+  "jours": 1.4,
+  "derniere": "2026-12-13",
+  "vues_med": 1407,
+  "exemples": [
+   "نابولي 1 - 1 ميلان | الجولة 15 - الدوري الإيطالي موسم 2026 - 2027",
+   "يونايتد 0 - 1 الجزيرة | الجولة 11 - دوري أدنوك للمحترفين موسم 2026 - 2027 | المباراة كاملة",
+   "يونايتد 0 - 1 الجزيرة | الجولة 11 - دوري أدنوك للمحترفين موسم 2026 - 2027"
+  ],
+  "suivie": null,
+  "par_jour": 9.29,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    249,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "QA",
+  "diffuseur": "beIN SPORTS (MENA)",
+  "handle": "@beINSPORTS",
+  "id": "UCJUCcJUeh0Cz2xyKwkw5Q1w",
+  "nom": "beIN SPORTS",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 14,
+  "jours": 1.2,
+  "derniere": "2026-12-13",
+  "vues_med": 63207,
+  "exemples": [
+   "ملخص مباراة ريال مدريد وأوساسونا | الدوري الإسباني - الجولة 16",
+   "ملخص مباراة ليون ومارسيليا | الدوري الفرنسي - الجولة 14",
+   "ملخص مباراة كريستال بالاس ومانشستر يونايتد | الدوري الإنجليزي الممتاز - الجولة 15"
+  ],
+  "suivie": null,
+  "par_jour": 11.67,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    23,
+    23
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "MA",
+  "diffuseur": "Arryadia",
+  "handle": "@arryadiatv",
+  "id": "UCRN5ho3UGhUi7ZCBe2G2f2w",
+  "nom": "Arryadia TV",
+  "abonnes": "1.62M",
+  "videos": 15,
+  "resumes": 3,
+  "jours": 0.4,
+  "derniere": "2026-12-13",
+  "vues_med": 7874,
+  "exemples": [
+   "ملخص | اتحاد تواركة الرياضي - الجيش الملكي | البطولة الاحترافية «إنوي» | الجولة 10",
+   "ملخص | الوداد الرياضي - المغرب الفاسي | البطولة الاحترافية «إنوي» | الجولة 10",
+   "ملخص | اتحاد طنجة - نهضة بركان | البطولة الاحترافية «إنوي» | الجولة 10"
+  ],
+  "suivie": null,
+  "par_jour": 6.0,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    249,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "JP",
+  "diffuseur": "DAZN Japan",
+  "handle": "@DAZNJapan",
+  "id": "UCoFLB_Gw_AoxUuuzKjXrc_Q",
+  "nom": "DAZN Japan",
+  "abonnes": "51.1K",
+  "videos": 15,
+  "resumes": 15,
+  "jours": 0.3,
+  "derniere": "2026-12-13",
+  "vues_med": 2418,
+  "exemples": [
+   "【レアル・マドリード×オサスナ｜ハイライト】ラ・リーガ第16節｜2026-27シーズン",
+   "【クボタスピアーズ船橋・東京ベイ×ヤマハ静岡ブルーレヴズ｜ハイライト】NTTジャパンラグビーリーグワン ディビジョン1 第1節｜2026-27",
+   "【コベルコ神戸スティーラーズ×トヨタヴェルブリッツ｜ハイライト】NTTジャパンラグビーリーグワン ディビジョン1 第1節｜2026-27"
+  ],
+  "suivie": null,
+  "par_jour": 30.0,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    1,
+    1
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "JP",
+  "diffuseur": "B.League",
+  "handle": "@BLEAGUE",
+  "id": "UC4NpGzqd6nnntf8ehYC50-A",
+  "nom": "B.LEAGUE - Japan Professional Basketball League",
+  "abonnes": "274K",
+  "videos": 15,
+  "resumes": 9,
+  "jours": 0.6,
+  "derniere": "2026-12-13",
+  "vues_med": 3247,
+  "exemples": [
+   "【ハイライト】宇都宮ブレックスvs東京サンロッカーズ｜りそなグループ B.LEAGUE 2026-27｜B.PREMIER｜12.13.2026｜Bリーグ",
+   "【ハイライト】京都ハンナリーズvs神戸ストークス｜りそなグループ B.LEAGUE 2026-27｜B.PREMIER｜12.13.2026｜Bリーグ",
+   "【ハイライト】茨城ロボッツvs川崎ブレイブサンダース｜りそなグループ B.LEAGUE 2026-27｜B.PREMIER｜12.13.2026｜Bリーグ"
+  ],
+  "suivie": null,
+  "par_jour": 15.0,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    249,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "KR",
+  "diffuseur": "Coupang Play Sports",
+  "handle": "@coupangplaysports",
+  "id": "UCnBht7BrOx-A328KFXgysqQ",
+  "nom": "쿠팡플레이 스포츠",
+  "abonnes": "921K",
+  "videos": 15,
+  "resumes": 6,
+  "jours": 0.9,
+  "derniere": "2026-12-13",
+  "vues_med": 85933,
+  "exemples": [
+   "[프리미어리그] 15R 크리스탈 팰리스 vs 맨유 2분 하이라이트",
+   "[라리가] 16R 레알 마드리드 vs 오사수나 2분 하이라이트",
+   "[분데스리가] 13R 호펜하임 vs 바이에른 뮌헨 2분 하이라이트"
+  ],
+  "suivie": null,
+  "par_jour": 6.67,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    1,
+    1
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "KR",
+  "diffuseur": "K League",
+  "handle": "@kleague",
+  "id": "UCak5ZEX4BjijJcf7fdppuIQ",
+  "nom": "K LEAGUE",
+  "abonnes": "34.6K",
+  "videos": 15,
+  "resumes": 7,
+  "jours": 21.6,
+  "derniere": "2026-12-14",
+  "vues_med": 9145,
+  "exemples": [
+   "[골모음] 하나은행 K리그 2026 승강PO 골모음 | ALL GOALS of K LEAGUE 승강PO",
+   "[골모음] 하나은행 K리그1 2026 38라운드 골모음 | ALL GOALS of K LEAGUE1 R38",
+   "[골모음] 하나은행 K리그2 2026 플레이오프 골모음 | ALL GOALS of K LEAGUE2 PLAY-OFF"
+  ],
+  "suivie": null,
+  "par_jour": 0.32,
+  "niveau": "peu"
+ },
+ {
+  "pays": "KR",
+  "diffuseur": "tvN SPORTS",
+  "handle": "@tvnsports",
+  "id": "UCtybqqaTj6Nx74Azdz1KrsA",
+  "nom": "tvN SPORTS",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 0,
+  "jours": 5.8,
+  "derniere": "2026-12-13",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "CN",
+  "diffuseur": "Chinese Super League",
+  "handle": "@csl",
+  "id": "UCn9hZItNkbiwfAbmxP8VLmw",
+  "nom": "Chinese Super League",
+  "abonnes": "2.75M",
+  "videos": 15,
+  "resumes": 0,
+  "jours": 4444.9,
+  "derniere": "2015-03-10",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "IN",
+  "diffuseur": "JioHotstar Sports",
+  "handle": "@JioHotstar",
+  "id": "UC0PTktRYpZXb6On0_zFKWIg",
+  "nom": "JioHotstar",
+  "abonnes": "56.9M",
+  "videos": 15,
+  "resumes": 1,
+  "jours": 2.8,
+  "derniere": "2026-12-13",
+  "vues_med": 2445822,
+  "exemples": [
+   "Namit Malhotra's Ramayana (Extended Version) | 17th December | JioHotstar"
+  ],
+  "suivie": null,
+  "par_jour": 0.36,
+  "niveau": "peu"
+ },
+ {
+  "pays": "IN",
+  "diffuseur": "Sony Sports Network",
+  "handle": "@sonysportsnetwork",
+  "id": "UC_WKb6N9iTGc77hxwXLDrbA",
+  "nom": "Sony Sports Network",
+  "abonnes": "6.57M",
+  "videos": 15,
+  "resumes": 9,
+  "jours": 2.7,
+  "derniere": "2026-12-13",
+  "vues_med": 20417,
+  "exemples": [
+   "Captain Bhavika's Match-Winning 86 | IND W vs PAK W |Highlights | DP World Women's U19 Asi",
+   "Indonesia Win A Super Over Thriller | INA W vs THA W |Highlights |DP World Women's U19 Asi",
+   "Inter Kashi vs NorthEast United FC | Hindi | Highlights | MG Indian Super League 2026-27"
+  ],
+  "suivie": null,
+  "par_jour": 3.33,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    1,
+    1
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "IN",
+  "diffuseur": "Star Sports",
+  "handle": "@StarSportsIndia",
+  "id": "UC2iihojySb58j_Q4zL7VI5w",
+  "nom": "StarSportsIndia",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 0,
+  "jours": 5043.9,
+  "derniere": "2013-09-23",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "IN",
+  "diffuseur": "Indian Super League",
+  "handle": "@IndianSuperLeague",
+  "id": "UCJk-aQ7NZtqYtpcqKDt_vZg",
+  "nom": "MG Indian Super League",
+  "abonnes": "840K",
+  "videos": 15,
+  "resumes": 10,
+  "jours": 4.3,
+  "derniere": "2026-12-13",
+  "vues_med": 54190,
+  "exemples": [
+   "HIGHLIGHTS: GOA DERBY ENDS IN 2-2 THRILLER | Churchill Brothers SC vs FC Goa | MG ISL 2026",
+   "(Bengali) RAMIREZ & ZWOLINSKI SINK ISLANDERS | MCFC vs EBFC | Highlights | MG ISL 2026-27",
+   "RAMIREZ & ZWOLINSKI SINK ISLANDERS | Mumbai City FC vs East Bengal FC | Highlights | MG IS"
+  ],
+  "suivie": null,
+  "par_jour": 2.33,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    249,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "IN",
+  "diffuseur": "FanCode",
+  "handle": "@FanCode",
+  "id": "UCF10AG_t1AYW3mlmX7g1VJA",
+  "nom": "FanCode",
+  "abonnes": "1.63M",
+  "videos": 15,
+  "resumes": 0,
+  "jours": 1.9,
+  "derniere": "2026-12-13",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "VN",
+  "diffuseur": "VTVcab",
+  "handle": "@VTVcab",
+  "id": "UC-NMpDnbXMLsD8_Cq_-k2Lw",
+  "nom": "Truyền hình Cáp Việt Nam VTVcab",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 0,
+  "jours": 3827.8,
+  "derniere": "2016-06-23",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "VN",
+  "diffuseur": "TV360",
+  "handle": "@tv360",
+  "id": "UCfqRQZ40fwEdaDWPuR7tvcw",
+  "nom": "TV360",
+  "abonnes": "252K",
+  "videos": 15,
+  "resumes": 0,
+  "jours": 6.3,
+  "derniere": "2026-12-13",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "VN",
+  "diffuseur": "K+",
+  "handle": "@kplus",
+  "id": "UCNoF9vgkB-pB49KDUqRM2Ng",
+  "nom": "KPLUS",
+  "abonnes": null,
+  "videos": 14,
+  "resumes": 0,
+  "jours": 1286.6,
+  "derniere": "2024-03-20",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "TH",
+  "diffuseur": "Monomax Sports",
+  "handle": "@monomaxsports",
+  "id": "UCRmaC25gopUxw-EOKbNm5Gg",
+  "nom": "Monomax Sports",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 13,
+  "jours": 0.7,
+  "derniere": "2026-12-14",
+  "vues_med": 1250,
+  "exemples": [
+   "[Highlights] Dutch Eredivisie 2026/27 : Ajax vs SC Cambuur (14-12-69)",
+   "[Highlights] FIVB Women's Club World Championship 2026 : SESI Volei Bauru vs Osasco (14-12",
+   "[Highlights] France Ligue 1 2026/27 : Lyon vs Marseille (14-12-69)"
+  ],
+  "suivie": "monomax",
+  "par_jour": 18.57,
+  "niveau": "très actif"
+ },
+ {
+  "pays": "TH",
+  "diffuseur": "TrueVisions",
+  "handle": "@TrueVisions",
+  "id": "UCAybzzvARslsROLbGsLAJDg",
+  "nom": "Truevisions",
+  "abonnes": null,
+  "videos": 1,
+  "resumes": 0,
+  "jours": 7357.0,
+  "derniere": "2006-10-23",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "TH",
+  "diffuseur": "PPTV",
+  "handle": "@pptvhd36",
+  "id": "UC7FCQJFK1sfwD_uobB45Xng",
+  "nom": "PPTV HD 36",
+  "abonnes": "93.9K",
+  "videos": 15,
+  "resumes": 0,
+  "jours": 0.6,
+  "derniere": "2026-12-13",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "AU",
+  "diffuseur": "beIN SPORTS Australia",
+  "handle": "@beINSPORTSAUS",
+  "id": "UCsY7UM8d2sGHhWP_nj7WYjQ",
+  "nom": "beIN SPORTS Australia",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 15,
+  "jours": 1.1,
+  "derniere": "2026-12-14",
+  "vues_med": 907,
+  "exemples": [
+   "Hibernian v Rangers | Premier Sports Cup Final | Match Highlights",
+   "Real Madrid v Osasuna | LaLiga 26/27 | Match Highlights",
+   "Napoli v AC Milan | Serie A 26/27 | Match Highlights"
+  ],
+  "suivie": "beinau",
+  "par_jour": 13.64,
+  "niveau": "très actif"
+ },
+ {
+  "pays": "AU",
+  "diffuseur": "A-Leagues",
+  "handle": "@aleagues",
+  "id": "UCzRogd_oK3bzKvAW-4aLuPQ",
+  "nom": "A-Leagues",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 11,
+  "jours": 5.8,
+  "derniere": "2026-12-13",
+  "vues_med": 13800,
+  "exemples": [
+   "Western Sydney v Wellington Phoenix | SHARK HIGHLIGHTS | A-League Men 2026-27 | Matchweek ",
+   "Central Coast Mariners v Brisbane Roar | SHARK HIGHLIGHTS | Ninja A-League 2026-27 | Match",
+   "Melbourne Victory v Newcastle Jets | SHARK HIGHLIGHTS | A-League Men 2026-27 | Matchweek 8"
+  ],
+  "suivie": null,
+  "par_jour": 1.9,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    249,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "AU",
+  "diffuseur": "Kayo / Fox Sports AU",
+  "handle": "@foxsportsaus",
+  "id": "UCaoTOpfjVfdm_XlYvwbVicQ",
+  "nom": "FOX SPORTS AUSTRALIA",
+  "abonnes": "646K",
+  "videos": 15,
+  "resumes": 8,
+  "jours": 3.2,
+  "derniere": "2026-12-13",
+  "vues_med": 39297,
+  "exemples": [
+   "WOW 😳 Tim Tszyu v Erislandy Lara | Full Fight Highlights | Kayo Sports | Fox Sports Austra",
+   "STATEMENT RETURN! 🚨 Charlo vs Jarvis Fight Highlights | Main Event | Fox Sports Australia",
+   "DREAMS ACHIEVED 😤 Liam Wilson v Elnur Samedov | Fight Highlights | Fox Sports Australia"
+  ],
+  "suivie": null,
+  "par_jour": 2.5,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    1,
+    1
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "AU",
+  "diffuseur": "NRL",
+  "handle": "@NRL",
+  "id": "UC33-OkQ6VCYk8xtml8Pk4-g",
+  "nom": "NRL - National Rugby League",
+  "abonnes": "38.2K",
+  "videos": 15,
+  "resumes": 13,
+  "jours": 13.0,
+  "derniere": "2026-12-11",
+  "vues_med": 3344,
+  "exemples": [
+   "Every Greg Marzhew Try from 2026 | NRL Highlights",
+   "Every Dallin Watene-Zelezniak Try from 2026 | NRL Highlights",
+   "Every Lehi Hopoate Try from 2026 | NRL Highlights"
+  ],
+  "suivie": null,
+  "par_jour": 1.0,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    249,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "AU",
+  "diffuseur": "AFL",
+  "handle": "@AFL",
+  "id": "UCxAeHdLDAatFV_vt95MSO-g",
+  "nom": "AFL",
+  "abonnes": "14K",
+  "videos": 15,
+  "resumes": 1,
+  "jours": 53.8,
+  "derniere": "2026-11-25",
+  "vues_med": 17770,
+  "exemples": [
+   "The BEST GOALS from the 2025 draftees"
+  ],
+  "suivie": null,
+  "par_jour": 0.02,
+  "niveau": "peu"
+ },
+ {
+  "pays": "NZ",
+  "diffuseur": "Sky Sport NZ",
+  "handle": "@SkySportNZ",
+  "id": "UC8f1U3h2TAcKOktgonnL0Yw",
+  "nom": "Sky Sport NZ",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 15,
+  "jours": 1.8,
+  "derniere": "2026-12-14",
+  "vues_med": 7906,
+  "exemples": [
+   "HIGHLIGHTS | BLACKCAPS vs Australia | 1st Test | Day 5 | Sky Sport NZ",
+   "HIGHLIGHTS | Crystal Palace vs Man Utd | Premier League | Matchweek 15 | Sky Sport NZ",
+   "HIGHLIGHTS | Coventry vs Aston Villa | Premier League | Matchweek 15 | Sky Sport NZ"
+  ],
+  "suivie": null,
+  "par_jour": 8.33,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    1,
+    1
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "US",
+  "diffuseur": "NBC Sports",
+  "handle": "@NBCSports",
+  "id": "UCqZQlzSHbVJrwrn5XvzrzcA",
+  "nom": "NBC Sports",
+  "abonnes": "5.43M",
+  "videos": 15,
+  "resumes": 2,
+  "jours": 0.2,
+  "derniere": "2026-12-14",
+  "vues_med": 90496,
+  "exemples": [
+   "Highlights: USMNT vs. Jamaica (En Español) | 12/13/26 | NBC Sports",
+   "Crystal Palace v. Manchester United | PREMIER LEAGUE HIGHLIGHTS | 12/13/2026"
+  ],
+  "suivie": "nbcsports",
+  "par_jour": 4.0,
+  "niveau": "très actif"
+ },
+ {
+  "pays": "US",
+  "diffuseur": "CBS Sports Golazo",
+  "handle": "@CBSSportsGolazo",
+  "id": "UCET00YnetHT7tOpu12v8jxg",
+  "nom": "CBS Sports Golazo",
+  "abonnes": "87.2K",
+  "videos": 15,
+  "resumes": 10,
+  "jours": 1.3,
+  "derniere": "2026-12-14",
+  "vues_med": 14889,
+  "exemples": [
+   "Are Lazio FINALLY Scudetto contenders? | Lazio extend Serie A lead with 2-1 derby win vs. ",
+   "Napoli vs. Milan: Extended Highlights | Serie A | CBS Sports Golazo",
+   "Parma vs. Fiorentina: Extended Highlights | Serie A | CBS Sports Golazo"
+  ],
+  "suivie": "golazo",
+  "par_jour": 7.69,
+  "niveau": "très actif"
+ },
+ {
+  "pays": "US",
+  "diffuseur": "ESPN FC",
+  "handle": "@ESPNFC",
+  "id": "UC6c1z7bA__85CIWZ_jpCK-Q",
+  "nom": "ESPN FC",
+  "abonnes": "14.6M",
+  "videos": 15,
+  "resumes": 7,
+  "jours": 1.2,
+  "derniere": "2026-12-13",
+  "vues_med": 37534,
+  "exemples": [
+   "Vini Jr. SHINES in Real Madrid’s 5-0 win vs. Osasuna 🔥 | ESPN FC",
+   "DOMINATION AT THE BERNABEU 🔥 Real Madrid vs. Osasuna | LALIGA Highlights | ESPN FC",
+   "Real Sociedad vs. Getafe | LALIGA Highlights | ESPN FC"
+  ],
+  "suivie": "espnfc",
+  "par_jour": 5.83,
+  "niveau": "très actif"
+ },
+ {
+  "pays": "US",
+  "diffuseur": "FOX Soccer",
+  "handle": "@FOXSoccer",
+  "id": "UCooTLkxcpnTNx6vfOovfBFA",
+  "nom": "FOX Soccer",
+  "abonnes": "2.4M",
+  "videos": 15,
+  "resumes": 7,
+  "jours": 157.1,
+  "derniere": "2026-11-12",
+  "vues_med": 29531,
+  "exemples": [
+   "Lionel Messi & Inter Miami CF vs CF Montréal Highlights ⚽️ FOX Soccer",
+   "Lionel Messi, Inter Miami CF vs Columbus Crew Highlights ⚽️ FOX Soccer",
+   "Columbus Crew vs FC Cincinnati Highlights ⚽️ FOX Soccer"
+  ],
+  "suivie": null,
+  "par_jour": 0.04,
+  "niveau": "peu"
+ },
+ {
+  "pays": "US",
+  "diffuseur": "ESPN Deportes",
+  "handle": "@ESPNDeportes",
+  "id": "UC08mnbiC4FykqpHqbEWgFcg",
+  "nom": "ESPN Deportes",
+  "abonnes": "7.27M",
+  "videos": 15,
+  "resumes": 5,
+  "jours": 0.3,
+  "derniere": "2026-12-14",
+  "vues_med": 10257,
+  "exemples": [
+   "CARLOS ESPÍ MARCÓ EL QUINTO. EL VAR CONFIRMA el GOL y SENTENCIA la GOLEADA del REAL MADRID",
+   "GOLAZO DE ARDA GULER tras asistencia de BELLINGHAM para el 3-0 del REAL MADRID vs OSASUNA ",
+   "LA REAL SOCIEDAD VUELVE A LA VICTORIA y vence 2-0 al GETAFE con goles de SOLER y OYARZABAL"
+  ],
+  "suivie": null,
+  "par_jour": 10.0,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    11,
+    11
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "US",
+  "diffuseur": "MLS (officielle)",
+  "handle": "@mls",
+  "id": "UCSZbXT5TLLW_i-5W8FZpFsg",
+  "nom": "Major League Soccer",
+  "abonnes": "2.41M",
+  "videos": 15,
+  "resumes": 3,
+  "jours": 5.5,
+  "derniere": "2026-12-13",
+  "vues_med": 109708,
+  "exemples": [
+   "Vancouver Whitecaps vs. St. Louis CITY SC | Full Match Highlights | 2026 Audi MLS Cup Play",
+   "New England Revolution vs. Charlotte FC | Full Match Highlights | 2026 Audi MLS Cup Playof",
+   "Thomas Müller, 6 Goals & the Best Bench Reactions | Vancouver vs. San Jose"
+  ],
+  "suivie": "mls",
+  "par_jour": 0.55,
+  "niveau": "actif"
+ },
+ {
+  "pays": "US",
+  "diffuseur": "NFL",
+  "handle": "@NFL",
+  "id": "UCDVYQ4Zhbm3S2dlz7P1GBDg",
+  "nom": "NFL",
+  "abonnes": "1.23M",
+  "videos": 15,
+  "resumes": 4,
+  "jours": 0.1,
+  "derniere": "2026-12-14",
+  "vues_med": 69763,
+  "exemples": [
+   "Los Angeles Rams vs. San Francisco 49ers Game Highlights | NFL 2026 Season Week 14",
+   "New York Giants vs Seattle Seahawks Game Highlights | 2026 NFL Season Week 14",
+   "Los Angeles Chargers vs Las Vegas Raiders Game Highlights | 2026 NFL Season Week 14"
+  ],
+  "suivie": null,
+  "par_jour": 8.0,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    249,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "US",
+  "diffuseur": "MLB",
+  "handle": "@MLB",
+  "id": "UCoLrcjPV5PbUrUyXq5mjc_A",
+  "nom": "MLB",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 4,
+  "jours": 18.2,
+  "derniere": "2026-12-01",
+  "vues_med": 33488,
+  "exemples": [
+   "Japanese superstar Teruaki Sato signs with the Cubs! (World Baseball Classic highlights) |",
+   "2 HOURS of AMAZING DEFENSE! (MLB's best web gems! 💎) | MLB Highlights",
+   "Tarik Skubal's MLB career highlights! (Mets signed 2x Cy Young winner to 9-year deal)"
+  ],
+  "suivie": null,
+  "par_jour": 0.22,
+  "niveau": "peu"
+ },
+ {
+  "pays": "CA",
+  "diffuseur": "OneSoccer",
+  "handle": "@OneSoccer",
+  "id": "UCC8KlJfNKi_e6TC6RH8GDlA",
+  "nom": "OneSoccer",
+  "abonnes": "89.7K",
+  "videos": 15,
+  "resumes": 1,
+  "jours": 10.4,
+  "derniere": "2026-12-13",
+  "vues_med": 40658,
+  "exemples": [
+   "HIGHLIGHTS: CanWNT 🇨🇦 vs. Jamaica 🇯🇲 | Concacaf W Championship FINAL 🏆"
+  ],
+  "suivie": null,
+  "par_jour": 0.1,
+  "niveau": "peu"
+ },
+ {
+  "pays": "CA",
+  "diffuseur": "Canadian Premier League",
+  "handle": "@CPLsoccer",
+  "id": "UCySfe9Xs9ynPUHR2-bfT-gg",
+  "nom": "CPL Soccer",
+  "abonnes": "89.7K",
+  "videos": 15,
+  "resumes": 1,
+  "jours": 33.3,
+  "derniere": "2026-11-26",
+  "vues_med": 54298,
+  "exemples": [
+   "HIGHLIGHTS: Cavalry FC vs. Atlético Ottawa | 2026 CPL Final | Nov. 21, 2026"
+  ],
+  "suivie": null,
+  "par_jour": 0.03,
+  "niveau": "peu"
+ },
+ {
+  "pays": "CA",
+  "diffuseur": "Sportsnet",
+  "handle": "@Sportsnet",
+  "id": "UCVhibwHk4WKw4leUt6JfRLg",
+  "nom": "SPORTSNET",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 13,
+  "jours": 1.2,
+  "derniere": "2026-12-13",
+  "vues_med": 56481,
+  "exemples": [
+   "NHL Highlights | Canucks vs. Kings - December 12, 2026",
+   "NHL Highlights | Predators vs. Kraken - December 12, 2026",
+   "NHL Highlights | Capitals vs. Avalanche - December 12, 2026"
+  ],
+  "suivie": null,
+  "par_jour": 10.83,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    248,
+    248
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "MX",
+  "diffuseur": "Azteca Deportes",
+  "handle": "@AztecaDeportes",
+  "id": "UCe3Ev4a4Sm9L5aO9sJJ_WXw",
+  "nom": "TV Azteca Deportes",
+  "abonnes": "2.73M",
+  "videos": 15,
+  "resumes": 5,
+  "jours": 3.0,
+  "derniere": "2026-12-14",
+  "vues_med": 42541,
+  "exemples": [
+   "RESUMEN SEGUNDO TIEMPO | Cruz Azul vs Chivas | Final Ida | Apertura 2026 | Liga MX",
+   "Resumen | Cruz Azul vs Chivas | Highlights | Final Ida | Apertura 2026 | Liga MX",
+   "Cruz Azul 2-1 CHIVAS | RESUMEN EXTENDIDO | Highlights | FINAL IDA | Liga MX"
+  ],
+  "suivie": null,
+  "par_jour": 1.67,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    1,
+    1
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "MX",
+  "diffuseur": "ESPN México",
+  "handle": "@ESPNMX",
+  "id": "UC4vmPjKs8tJM0HMd9JmgZ-g",
+  "nom": "ESPN MX",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 9,
+  "jours": 2.0,
+  "derniere": "2026-12-13",
+  "vues_med": 1589,
+  "exemples": [
+   "Real Madrid 5-0 Osasuna | ESPECTACULAR GOLEADA MERENGUE en el BERNABÉU | LaLiga | Resumen",
+   "Napoli 1-1 Milan | NAPOLI RESCATA AGUERRIDO EMPATE en CASA | Serie A | Resumen",
+   "AZ Alkmaar 0-1 NEC Nijmegen | MATEO CHÁVEZ se aleja de la pelea por el título | Eredivisie"
+  ],
+  "suivie": null,
+  "par_jour": 4.5,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    10,
+    17
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "MX",
+  "diffuseur": "Liga MX (officielle)",
+  "handle": "@LigaBBVAMX",
+  "id": "UCq8BPLXtFeiSFOvmJrknWGg",
+  "nom": "LIGA BBVA MX",
+  "abonnes": "236K",
+  "videos": 15,
+  "resumes": 3,
+  "jours": 11.3,
+  "derniere": "2026-12-13",
+  "vues_med": 1546,
+  "exemples": [
+   "Cruz Azul domina en los galardones a LO MEJOR de las SEMIFINALES",
+   "Ángel Sepúlveda, el ganador del Gol Tecate del Mes de Noviembre",
+   "Chivas y Helinho se llevan los premios a LO MEJOR de los CUARTOS DE FINAL | Apertura 2026"
+  ],
+  "suivie": "ligamx",
+  "par_jour": 0.27,
+  "niveau": "peu"
+ },
+ {
+  "pays": "AR",
+  "diffuseur": "TyC Sports",
+  "handle": "@TyCSports",
+  "id": "UC72ZaBKI-Bo5fjmWEYonhJw",
+  "nom": "TyC Sports",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 1,
+  "jours": 5.1,
+  "derniere": "2026-12-13",
+  "vues_med": 114143,
+  "exemples": [
+   "HAY EQUIPO vs. TENISTAS ⚽🔥 Fútbol, risas, asado, anécdotas, goles y ¡mucho más!"
+  ],
+  "suivie": null,
+  "par_jour": 0.2,
+  "niveau": "peu"
+ },
+ {
+  "pays": "AR",
+  "diffuseur": "TNT Sports Argentina",
+  "handle": "@TNTSportsAR",
+  "id": "UCI5RY8G0ar-hLIaUJvx58Lw",
+  "nom": "TNT Sports Argentina",
+  "abonnes": "1.6M",
+  "videos": 15,
+  "resumes": 4,
+  "jours": 10.1,
+  "derniere": "2026-12-13",
+  "vues_med": 875555,
+  "exemples": [
+   "DE LA MANO DE PONZIO, RIVER LEVANTÓ EL TROFEO DEL CLAUSURA| #River 0-0 #Rosariocentral| Re",
+   "SHOW DE GOLES | SEMIFINALES | TORNEO CLAUSURA 2026",
+   "CENTRAL BAJÓ A BOCA Y JUGARÁ LA FINAL DEL CLAUSURA | #Rosariocentral 2-0 #Boca | Resumen"
+  ],
+  "suivie": null,
+  "par_jour": 0.4,
+  "niveau": "peu"
+ },
+ {
+  "pays": "AR",
+  "diffuseur": "Liga Profesional",
+  "handle": "@LigaProfesional",
+  "id": "UCJmCVoUfCBQb9lcfXIS8nXQ",
+  "nom": "Liga Profesional de Fútbol de la AFA",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 15,
+  "jours": 15.4,
+  "derniere": "2026-12-13",
+  "vues_med": 5181,
+  "exemples": [
+   "ROSARIO CENTRAL 0 (2) - (4) 0 RIVER | Resumen del partido | #TorneoMercadoLibre Clausura 2",
+   "TALLERES 1 - 0 BOCA I Resumen del partido I #TorneoProyección Clausura 2026",
+   "TALLERES 4 - 1 RIVER I Resumen del partido I #TorneoProyección Clausura 2026"
+  ],
+  "suivie": "lpf",
+  "par_jour": 0.97,
+  "niveau": "actif"
+ },
+ {
+  "pays": "BR",
+  "diffuseur": "CazéTV",
+  "handle": "@CazeTV",
+  "id": "UCZiYbVptd3PVPf4f6eR6UaQ",
+  "nom": "CazéTV",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 10,
+  "jours": 0.4,
+  "derniere": "2026-12-13",
+  "vues_med": 34639,
+  "exemples": [
+   "COMPACTO: MÁLAGA 0 X 6 BARCELONA | LALIGA 26/27 | 16ª RODADAMALAGA X BARCELONA",
+   "MELHORES MOMENTOS: LYON 1 X 2 MARSEILLE | LIGUE 1 26/27 | 14ª RODADA",
+   "MELHORES MOMENTOS: REAL MADRID 5 X 0 OSASUNA | LALIGA 26/27 | 16ª RODADA"
+  ],
+  "suivie": "cazetv",
+  "par_jour": 20.0,
+  "niveau": "très actif"
+ },
+ {
+  "pays": "BR",
+  "diffuseur": "ge tv",
+  "handle": "@getv",
+  "id": "UCgCKagVhzGnZcuP9bSMgMCg",
+  "nom": "ge tv",
+  "abonnes": "21.9M",
+  "videos": 15,
+  "resumes": 14,
+  "jours": 1.2,
+  "derniere": "2026-12-14",
+  "vues_med": 24294,
+  "exemples": [
+   "VAKIFBANK 3 X 0 ECZACIBASI | MELHORES MOMENTOS | FINAL | MUNDIAL FEMININO DE VÔLEI | ge tv",
+   "NEW YORK GIANTS X SEATTLE SEAHAWKS | MELHORES MOMENTOS | SEMANA 14 | NFL 26/27 | ge tv",
+   "PALMEIRAS 1 (4) X (3) 0 SÃO PAULO | MELHORES MOMENTOS | CAMPEONATO PAULISTA FEMININO | spo"
+  ],
+  "suivie": "getv",
+  "par_jour": 11.67,
+  "niveau": "très actif"
+ },
+ {
+  "pays": "BR",
+  "diffuseur": "TNT Sports Brasil",
+  "handle": "@TNTSportsBR",
+  "id": "UCs-6sCz2LJm1PrWQN4ErsPw",
+  "nom": "TNT Sports Brasil",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 5,
+  "jours": 4.1,
+  "derniere": "2026-12-13",
+  "vues_med": 211131,
+  "exemples": [
+   "ILUMINADA! MYLENA FAZ GOL DA VITÓRIA COM MENOS DE 3 MINUTOS EM CAMPO | SÃO PAULO 1X0 PALME",
+   "MBAPPÉ DÁ SHOW, BELLINGHAM CRAVA, GOLAÇOS E MAIS! VEJA TODOS 26 GOLS DO DIA NA CHAMPIONS (",
+   "LIVERPOOL 1X2 PORTO | COMPACTO DA PARTIDA | FASE DE LIGA | CHAMPIONS LEAGUE 2026/27"
+  ],
+  "suivie": null,
+  "par_jour": 1.22,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "1/2",
+   "pays": [
+    249,
+    1
+   ],
+   "statut_FR": [
+    "OK",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "BR",
+  "diffuseur": "ESPN Brasil",
+  "handle": "@ESPNBrasil",
+  "id": "UCw5-xj3AKqEizC7MvHaIPqA",
+  "nom": "ESPN Brasil",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 8,
+  "jours": 0.5,
+  "derniere": "2026-12-13",
+  "vues_med": 27082,
+  "exemples": [
+   "CAVAN SULLIVAN BRILHA, E ESTADOS UNIDOS GOLEIAM A JAMAICA EM AMISTOSO | MELHORES MOMENTOS",
+   "JOGÃO E HOMENAGEM PARA O HULK! PORTO VENCE ESTRELA AMADORA EM PARTIDA DE 5 GOLS | MELHORES",
+   "EX-GRÊMIO MARCA DUAS VEZES, E ASTON VILLA GOLEIA O COVENTRY PELA PREMIER LEAGUE | MELHORES"
+  ],
+  "suivie": null,
+  "par_jour": 16.0,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    1,
+    1
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "BR",
+  "diffuseur": "Goat",
+  "handle": "@goatbr",
+  "id": "UCF1GPnfUJwl7nm6NLB_iggg",
+  "nom": "GOAT Br",
+  "abonnes": "27.1K",
+  "videos": 15,
+  "resumes": 0,
+  "jours": 852.1,
+  "derniere": "2024-12-31",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "BR",
+  "diffuseur": "SBT Sports",
+  "handle": "@sbtsports",
+  "id": "UCxc3marqP9BJSkQ0_K4mqDg",
+  "nom": "SBT Sports",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 1,
+  "jours": 5.3,
+  "derniere": "2026-12-13",
+  "vues_med": 238691,
+  "exemples": [
+   "BARCELONA 2 X 1 MANCHESTER CITY | MELHORES MOMENTOS - CHAMPIONS LEAGUE"
+  ],
+  "suivie": null,
+  "par_jour": 0.19,
+  "niveau": "peu"
+ },
+ {
+  "pays": "CO",
+  "diffuseur": "Win Sports",
+  "handle": "@WinSportsTV",
+  "id": "UCZjpA3YBPXvJv3pg4SPEjfw",
+  "nom": "Win Sports",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 1,
+  "jours": 1.3,
+  "derniere": "2026-12-14",
+  "vues_med": 4790,
+  "exemples": [
+   "Nahuel Bustos había marcado para el 1-0 de Santa Fe frente a Bucaramanga, pero wl gol fue "
+  ],
+  "suivie": null,
+  "par_jour": 0.77,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "1/1",
+   "pays": [
+    249
+   ],
+   "statut_FR": [
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "CL",
+  "diffuseur": "TNT Sports Chile",
+  "handle": "@TNTSportsCL",
+  "id": "UChCovZlgNh2x6Z57MJ5fhFw",
+  "nom": "TNT Sports Chile",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 4,
+  "jours": 0.2,
+  "derniere": "2026-12-14",
+  "vues_med": 922,
+  "exemples": [
+   "⚪️🔵 Argentina 2 - 4 🔵⚪️ Racing  | Copa UC Sub 17 2026 - FINAL",
+   "Compacto TOP | ⚪⚫ Colo-Colo 1 - 1 🔵🔴 Universidad de Chile | Copa Chile 2026 - Final 🏆",
+   "Universidad Católica ⚪️🔵 0 - 2  🔴⚪️ Spartak de Moscú  | Copa UC Sub 17 2026"
+  ],
+  "suivie": null,
+  "par_jour": 8.0,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    249,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "PY",
+  "diffuseur": "Tigo Sports PY",
+  "id": "UCDnZ8zbVWLaVfuDmNuWq7rw",
+  "refaire": true,
+  "nom": "Tigo Sports PY",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 1,
+  "jours": 11.3,
+  "derniere": "2026-12-07",
+  "vues_med": 1295,
+  "exemples": [
+   "Show de Goles | Fecha 22 | Torneo Clausura 2022"
+  ],
+  "suivie": null,
+  "par_jour": 0.09,
+  "niveau": "peu"
+ },
+ {
+  "pays": "BO",
+  "diffuseur": "Tigo Sports Bolivia",
+  "handle": "@TigoSportsBO",
+  "id": "UCEtMFuN_m5TwqH2AHlx2_Jw",
+  "nom": "Tigo Sports Bolivia",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 0,
+  "jours": 283.9,
+  "derniere": "2026-07-22",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "VE",
+  "diffuseur": "Liga FUTVE",
+  "handle": "@ligafutve",
+  "id": "UCQc3SSO8WacZt3L0IQe08Pg",
+  "nom": "Liga FUTVE",
+  "abonnes": "198K",
+  "videos": 15,
+  "resumes": 11,
+  "jours": 22.0,
+  "derniere": "2026-12-07",
+  "vues_med": 6598,
+  "exemples": [
+   "RESUMEN | Barquisimeto es Campeón | Barquisimeto - Lara | Liga FUTVE 2",
+   "RESUMEN EXTENDIDO | Táchira - Carabobo | Liga FUTVE Triunfobet",
+   "RESUMEN | Carabobo picó adelante | Táchira - Carabobo | Liga FUTVE Triunfobet"
+  ],
+  "suivie": null,
+  "par_jour": 0.5,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    249,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "CR",
+  "diffuseur": "FUTV",
+  "handle": "@futvcr",
+  "id": "UCAb1ZnVRP06U1iNEgN4POXw",
+  "nom": "FUTVCR",
+  "abonnes": "122K",
+  "videos": 15,
+  "resumes": 10,
+  "jours": 14.3,
+  "derniere": "2026-12-14",
+  "vues_med": 6241,
+  "exemples": [
+   "Resumen: Saprissa 1-2 Sporting / Liga Femenina / Semifinal vuelta",
+   "Resumen: Cartaginés 0-0 Sporting (4-2) / Semifinal Vuelta / Apertura 2026",
+   "Resumen Saprissa 1-0 Alajuelense / Semifinal Vuelta"
+  ],
+  "suivie": null,
+  "par_jour": 0.7,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    249,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "GB",
+  "diffuseur": "Amazon Prime Video Sport UK",
+  "id": "UC1VU-FHvhbom5tPSCEB-e4g",
+  "refaire": true,
+  "nom": "Amazon Prime Video Sport",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 7,
+  "jours": 7.8,
+  "derniere": "2026-12-13",
+  "vues_med": 2114,
+  "exemples": [
+   "Toronto Raptors @ Oklahoma City Thunder | FULL GAME HIGHLIGHTS | 13th Dec 2026",
+   "Boston Celtics vs San Antonio Spurs | NBA Cup final | FULL GAME HIGHLIGHTS | 12th Dec 2026",
+   "San Antonio Spurs @ Memphis Grizzlies | FULL GAME HIGHLIGHTS | 9th Dec 2026"
+  ],
+  "suivie": null,
+  "par_jour": 0.9,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    2,
+    1
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "GB",
+  "diffuseur": "SPFL (officielle)",
+  "id": "UCakRszbIjjGYtFrDPeg5Ieg",
+  "refaire": true,
+  "nom": "SPFL",
+  "abonnes": "359K",
+  "videos": 15,
+  "resumes": 14,
+  "jours": 11.1,
+  "derniere": "2026-12-14",
+  "vues_med": 10252,
+  "exemples": [
+   "Heart of Midlothian 3-0 Motherwell | HIGHLIGHTS | William Hill Premiership",
+   "Hibernian 1-3 Rangers | EXTENDED HIGHLIGHTS | Premier Sports Cup",
+   "Dundee United 0-2 St. Mirren | HIGHLIGHTS | William Hill Premiership"
+  ],
+  "suivie": null,
+  "par_jour": 1.26,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    248,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "IE",
+  "diffuseur": "Virgin Media Sport",
+  "id": "UCXIQcJ1TcFeMlF32vAOORLQ",
+  "refaire": true,
+  "nom": "Virgin Media Sport",
+  "abonnes": "201K",
+  "videos": 15,
+  "resumes": 10,
+  "jours": 22.3,
+  "derniere": "2026-11-29",
+  "vues_med": 11286,
+  "exemples": [
+   "WON WITH THE LAST PLAY OF THE GAME | Highlights: France vs South Africa | Nations Champion",
+   "THE ALL BLACKS BOUNCE BACK AT TWICKENHAM | Highlights: England vs New Zealand | Nations Ch",
+   "WALES THUMP JAPAN! | Highlights: Wales vs Japan | Nations Championship"
+  ],
+  "suivie": null,
+  "par_jour": 0.45,
+  "niveau": "peu"
+ },
+ {
+  "pays": "FR",
+  "diffuseur": "France TV Sport",
+  "id": "UCRm-DLbhzojKd10edotYxMg",
+  "refaire": true,
+  "nom": "France TV Sport",
+  "abonnes": "906K",
+  "videos": 15,
+  "resumes": 3,
+  "jours": 10.4,
+  "derniere": "2026-12-13",
+  "vues_med": 13275,
+  "exemples": [
+   "Euro de handball : le résumé du CHOC entre France et l'Allemagne (tour principal)",
+   "La Boulangère Wonderligue : le résumé de Villeneuve-d’Ascq - Basket Landes (Journée 13)",
+   "Euro de handball : le résumé de Pays-Bas vs France (tour principal)"
+  ],
+  "suivie": null,
+  "par_jour": 0.29,
+  "niveau": "peu"
+ },
+ {
+  "pays": "FR",
+  "diffuseur": "RMC Sport",
+  "id": "UCR5V8BTvlkyYtw6T_9swNEw",
+  "refaire": true,
+  "nom": "RMCSport",
+  "abonnes": "1.76M",
+  "videos": 15,
+  "resumes": 2,
+  "jours": 3.3,
+  "derniere": "2026-12-13",
+  "vues_med": 13933,
+  "exemples": [
+   "OL 1-2 OM : Le miracle marseillais, les Comms RMC",
+   "Celtics 94-84 Spurs : “La presse US souligne toutes les finales perdues par Wemby”, alerte"
+  ],
+  "suivie": null,
+  "par_jour": 0.61,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    249,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "FR",
+  "diffuseur": "beIN SPORTS France",
+  "id": "UCfj4kQ6_mYO5r4hzX5KloVw",
+  "refaire": true,
+  "nom": "beIN SPORTS France",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 15,
+  "jours": 1.2,
+  "derniere": "2026-12-13",
+  "vues_med": 24744,
+  "exemples": [
+   "Résumé : Le BAYER LEVERKUSEN torpille le Werder Brême et met la pression sur Dortmund !",
+   "Résumé : Le RACING ÉCRASE GLOUCESTER dans un festival OFFENSIF !",
+   "Résumé : BATTUE sur le FIL par l'ALLEMAGNE, la FRANCE se complique la TACHE !"
+  ],
+  "suivie": "beinfr",
+  "par_jour": 12.5,
+  "niveau": "très actif"
+ },
+ {
+  "pays": "FR",
+  "diffuseur": "LNB (Betclic Élite)",
+  "id": "UCngGEsBJkyFqAxXGWmOYOhg",
+  "refaire": true,
+  "nom": "LNB Officiel",
+  "abonnes": "5.22K",
+  "videos": 15,
+  "resumes": 0,
+  "jours": 4.6,
+  "derniere": "2026-12-12",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "FR",
+  "diffuseur": "DAZN France",
+  "id": "UC3ABnxyYGryqn2bSLyQKkYQ",
+  "refaire": true,
+  "nom": "DAZN France",
+  "abonnes": "284K",
+  "videos": 15,
+  "resumes": 15,
+  "jours": 1.2,
+  "derniere": "2026-12-13",
+  "vues_med": 9651,
+  "exemples": [
+   "Résumé Naples - AC Milan | Serie A 26-27 | DAZN",
+   "Résumé Real Madrid - Osasuna | LALIGA 26-27 | DAZN",
+   "Résumé Lyon-Villeurbanne - Paris | BETCLIC ELITE 26-27 | DAZN"
+  ],
+  "suivie": "daznfr",
+  "par_jour": 12.5,
+  "niveau": "très actif"
+ },
+ {
+  "pays": "BE",
+  "diffuseur": "Sporza",
+  "id": "UCDTPBrTd_E9t0beseSGP_Pw",
+  "refaire": true,
+  "nom": "Sporza",
+  "abonnes": "117K",
+  "videos": 15,
+  "resumes": 4,
+  "jours": 33.8,
+  "derniere": "2026-12-13",
+  "vues_med": 13401,
+  "exemples": [
+   "Samenvatting: Olympique Lyon – Union | highlights | UEFA Europa League",
+   "Samenvatting: Anderlecht – TSG Hoffenheim | highlights | UEFA Europa League",
+   "Samenvatting: OFI Kreta – Anderlecht | highlights | UEFA Europa League"
+  ],
+  "suivie": null,
+  "par_jour": 0.12,
+  "niveau": "peu"
+ },
+ {
+  "pays": "BE",
+  "diffuseur": "DAZN Belgium",
+  "id": "UCoNxjVCzvR8teTG78wfyADw",
+  "refaire": true,
+  "nom": "DAZN Belgium",
+  "abonnes": "53.2K",
+  "videos": 15,
+  "resumes": 0,
+  "jours": 203.7,
+  "derniere": "2026-05-25",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "BE",
+  "diffuseur": "Pro League (officielle)",
+  "id": "UCZYeLruZnUvYvO6QRTiy88Q",
+  "refaire": true,
+  "nom": "Pro League",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 14,
+  "jours": 5.5,
+  "derniere": "2026-12-13",
+  "vues_med": 228,
+  "exemples": [
+   "Résumé | KSC Lokeren - Club NXT - 2026-2027",
+   "Samenvatting | FCV Dender  - K. Lierse S.K. - 2026-2027",
+   "Samenvatting | KSC Lokeren - Club NXT - 2026-2027"
+  ],
+  "suivie": "proleague",
+  "par_jour": 2.55,
+  "niveau": "très actif"
+ },
+ {
+  "pays": "NL",
+  "diffuseur": "NOS Sport",
+  "id": "UCT4oPufBQa0f6C67Fw_HXNg",
+  "refaire": true,
+  "nom": "NOS Sport",
+  "abonnes": "336K",
+  "videos": 15,
+  "resumes": 10,
+  "jours": 7.4,
+  "derniere": "2026-12-13",
+  "vues_med": 38414,
+  "exemples": [
+   "Samenvatting Ajax - SC Cambuur | Vriendenloterij Eredivisie 26/27 ⚽️",
+   "Samenvatting AZ - NEC | VriendenLoterij Eredivisie 26/27 ⚽️",
+   "Samenvatting FC Groningen - Feyenoord | Vriendenloterij Eredivisie ⚽️"
+  ],
+  "suivie": null,
+  "par_jour": 1.35,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    4,
+    4
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "NL",
+  "diffuseur": "ESPN NL",
+  "id": "UCXnPiEv1DoUCDAqDUXT9shQ",
+  "refaire": true,
+  "nom": "ESPN NL",
+  "abonnes": "725K",
+  "videos": 15,
+  "resumes": 5,
+  "jours": 0.5,
+  "derniere": "2026-12-14",
+  "vues_med": 10962,
+  "exemples": [
+   "BRANDT RONDT AF na FRAAIE COMBINATIE met ASSISTKONING GLOUKH 🔥 | Samenvatting Ajax - SC Ca",
+   "GOOD OLD BRYAN LINSSEN OPNIEUW BELANGRIJK 👏 | Samenvatting AZ - N.E.C.",
+   "🍿 SPEKTAKELSTUK in GRONINGEN met MAAR LIEFST 1️⃣ 1️⃣ goals 🤯 | Samenvatting FC Groningen -"
+  ],
+  "suivie": "espnnl",
+  "par_jour": 10.0,
+  "niveau": "très actif"
+ },
+ {
+  "pays": "DE",
+  "diffuseur": "DAZN Fußball",
+  "id": "UClBFnQJMlinWDCvfSXj60CA",
+  "refaire": true,
+  "nom": "DAZN Fußball",
+  "abonnes": "1.1M",
+  "videos": 15,
+  "resumes": 12,
+  "jours": 8.3,
+  "derniere": "2026-12-13",
+  "vues_med": 216014,
+  "exemples": [
+   "Dominante Vorstellung: Real Madrid - CA Osasuna | 16. Spieltag | LaLiga | DAZN Highlights",
+   "Allegri gegen seine alte Liebe! SSC Neapel - AC Milan | 15. Spieltag | Serie A | DAZN High",
+   "Spannung bis zum Schluss: Inter - FC Turin  | 15. Spieltag | Serie A | DAZN Highlights"
+  ],
+  "suivie": null,
+  "par_jour": 1.45,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    3,
+    3
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "DE",
+  "diffuseur": "sportstudio fußball (ZDF)",
+  "id": "UClCIWcZNvq15p0Y-E4ToGOw",
+  "refaire": true,
+  "nom": "sportstudio fußball",
+  "abonnes": "459K",
+  "videos": 15,
+  "resumes": 0,
+  "jours": 4.1,
+  "derniere": "2026-12-13",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "DE",
+  "diffuseur": "ran Fussball",
+  "id": "UCfG-sFP31QN3nHLu1cgPQBQ",
+  "refaire": true,
+  "nom": "ran Fussball",
+  "abonnes": "66.1K",
+  "videos": 15,
+  "resumes": 0,
+  "jours": 4.1,
+  "derniere": "2026-12-13",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "DE",
+  "diffuseur": "Bundesliga (officielle)",
+  "id": "UC6UL29enLNe4mqwTfAyeNuw",
+  "refaire": true,
+  "nom": "Bundesliga",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 14,
+  "jours": 2.2,
+  "derniere": "2026-12-13",
+  "vues_med": 6326,
+  "exemples": [
+   "Newcomers' Showdown Settled! | SC PADERBORN - SV ELVERSBERG | Highlights | Matchday 13 – B",
+   "Two Goals In TWO MINUTES | HAMBURGER SV - SCHALKE 04 | Highlights | Matchday 13 – Bundesli",
+   "Newcomers' Showdown Settled! | SC PADERBORN - SV ELVERSBERG | Highlights | Matchday 13 – B"
+  ],
+  "suivie": "bundesliga",
+  "par_jour": 6.36,
+  "niveau": "très actif"
+ },
+ {
+  "pays": "DE",
+  "diffuseur": "Prime Video Sport Deutschland",
+  "id": "UCK2izXoHvraUFaPMU5B7vMQ",
+  "refaire": true,
+  "nom": "Prime Video Sport Deutschland",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 12,
+  "jours": 14.1,
+  "derniere": "2026-12-13",
+  "vues_med": 15647,
+  "exemples": [
+   "TOP MARA BEI OKC-SIEG! | Oklahoma City Thunder vs Toronto Raptors | Komplettes NBA-Highlig",
+   "Tatum führt Boston ZUM TITEL! | Boston Celtics vs San Antonio Spurs | Komplettes NBA-Highl",
+   "0:4! Ronaldo & Ramos zerlegen die Bayern! | FC Bayern vs. Real Madrid 2014 | UCL Highlight"
+  ],
+  "suivie": null,
+  "par_jour": 0.85,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    249,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "AT",
+  "diffuseur": "Österreichische Bundesliga",
+  "id": "UC87n-RtXJeQJUUZt2gH_qsw",
+  "refaire": true,
+  "nom": "Österreichische Fußball-Bundesliga",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 0,
+  "jours": 14.8,
+  "derniere": "2026-12-13",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "CH",
+  "diffuseur": "blue Sport",
+  "id": "UCpyQHdmKhMGn3iMPwQOA2Yg",
+  "refaire": true,
+  "nom": "blue Sport",
+  "abonnes": "2.94K",
+  "videos": 15,
+  "resumes": 11,
+  "jours": 4.1,
+  "derniere": "2026-12-13",
+  "vues_med": 5741,
+  "exemples": [
+   "3 Tore in 8 Minuten! | FC Lugano - FC Thun | Highlights - Super League 2026/27",
+   "Brandgefährliche Schlussphase! | FC Sion - FC Basel | Highlights - Super League 2026/27",
+   "Ins Formtief befördert! | FC Luzern - Servette FC | Highlights - Super League 2026/27"
+  ],
+  "suivie": null,
+  "par_jour": 2.68,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    2,
+    2
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "CH",
+  "diffuseur": "RTS (Radio Télévision Suisse)",
+  "id": "UCQyyY2Izw8hin7c8T5YY4sg",
+  "refaire": true,
+  "nom": "RTS - Radio Télévision Suisse",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 0,
+  "jours": 34.4,
+  "derniere": "2026-12-10",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "IT",
+  "diffuseur": "DAZN Italia",
+  "id": "UC7N8IuYFhU8Hs1ruCTsXTbg",
+  "refaire": true,
+  "nom": "DAZN Italia",
+  "abonnes": "1.4M",
+  "videos": 15,
+  "resumes": 5,
+  "jours": 0.3,
+  "derniere": "2026-12-14",
+  "vues_med": 13003,
+  "exemples": [
+   "MCTOMINAY risponde a PULISIC, PARI al Maradona: Napoli-Milan 1-1 | Serie A Enilive | DAZN ",
+   "Il MODENA passa di misura con AMBROSINO: Modena-Catanzaro 1-0 | Serie BKT | DAZN Highlight",
+   "ELPHEGE decide, MASTANTUONO tradisce: Parma-Fiorentina 1-0 | Serie A Enilive | DAZN Highli"
+  ],
+  "suivie": null,
+  "par_jour": 10.0,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    1,
+    1
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "ES",
+  "diffuseur": "DAZN España",
+  "id": "UCK-mxP4hLap1t3dp4bPbSBg",
+  "refaire": true,
+  "nom": "DAZN ES",
+  "abonnes": "403K",
+  "videos": 15,
+  "resumes": 15,
+  "jours": 0.2,
+  "derniere": "2026-12-13",
+  "vues_med": 2824,
+  "exemples": [
+   "Real Valladolid vs CD Tenerife (2-1) | Resumen | Highlights LALIGA HYPERMOTION",
+   "Real Madrid vs CA Osasuna (5-0) | Resumen y goles | Highlights LALIGA EA SPORTS",
+   "Napoli vs Milan (1-1) | Resumen y goles | Highlights Serie A"
+  ],
+  "suivie": "dazns",
+  "par_jour": 30.0,
+  "niveau": "très actif"
+ },
+ {
+  "pays": "ES",
+  "diffuseur": "Teledeporte (RTVE)",
+  "id": "UC4SBVYTpqOh-exr7BShLAPw",
+  "refaire": true,
+  "nom": "Teledeporte",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 10,
+  "jours": 52.4,
+  "derniere": "2026-12-13",
+  "vues_med": 142545,
+  "exemples": [
+   "Resumen España - Italia | FINAL Mundial sub 17",
+   "Resumen España - Senegal | Mundial sub 17",
+   "Resumen España - Venezuela (5 - 2) | Amistoso"
+  ],
+  "suivie": null,
+  "par_jour": 0.19,
+  "niveau": "peu"
+ },
+ {
+  "pays": "ES",
+  "diffuseur": "El Día Después (Movistar Plus+)",
+  "id": "UCTizbQ7IDPngI50uyI3pcbA",
+  "refaire": true,
+  "nom": "El Día Después por Movistar Plus",
+  "abonnes": "1.04M",
+  "videos": 15,
+  "resumes": 11,
+  "jours": 6.2,
+  "derniere": "2026-12-13",
+  "vues_med": 3629,
+  "exemples": [
+   "Real Madrid 5-0 CA Osasuna | LALIGA EA SPORTS (Jornada 16) - Resumen | Movistar Plus",
+   "Real Sociedad 2-0 Getafe CF | LALIGA EA SPORTS (Jornada 16) - Resumen | Movistar Plus",
+   "Atlético de Madrid 2-2 Valencia CF | LALIGA EA SPORTS (Jornada 16) - Resumen | Movistar Pl"
+  ],
+  "suivie": null,
+  "par_jour": 1.77,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    2,
+    2
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "PT",
+  "diffuseur": "SPORT TV",
+  "id": "UCINrlkmrXi4a-kOl6unb51A",
+  "refaire": true,
+  "nom": "sport tv",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 8,
+  "jours": 1.2,
+  "derniere": "2026-12-13",
+  "vues_med": 2576,
+  "exemples": [
+   "I Liga (#14) | FC Porto 3-2 Estrela Amadora: Flash Interview V. Froholdt",
+   "Resumo: FC Porto 3-2 Estrela Amadora - Liga Portugal Betclic | sport tv",
+   "Resumo: Vitória SC 2-1 Alverca - Liga Portugal Betclic | sport tv"
+  ],
+  "suivie": "sporttv",
+  "par_jour": 6.67,
+  "niveau": "très actif"
+ },
+ {
+  "pays": "PT",
+  "diffuseur": "VSPORTS - Liga Portugal",
+  "id": "UCuIlu5oGIj1RzHOYmeSV5Eg",
+  "refaire": true,
+  "nom": "VSPORTS - Liga Portugal",
+  "abonnes": "42.6K",
+  "videos": 15,
+  "resumes": 3,
+  "jours": 0.3,
+  "derniere": "2026-12-13",
+  "vues_med": 4545,
+  "exemples": [
+   "I Liga (#14) | FC Porto 3-2 Estrela Amadora: Flash Interview V. Froholdt",
+   "Resumo: FC Porto 3-2 Estrela Amadora (Liga 26/27 #14)",
+   "Resumo: Vitória SC 2-1 Alverca (Liga 26/27 #14)"
+  ],
+  "suivie": null,
+  "par_jour": 6.0,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    249,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "PT",
+  "diffuseur": "DAZN Portugal",
+  "id": "UC1pS02BkdhdCAlzKjcZTksQ",
+  "refaire": true,
+  "nom": "DAZN Portugal",
+  "abonnes": "427K",
+  "videos": 15,
+  "resumes": 7,
+  "jours": 0.3,
+  "derniere": "2026-12-13",
+  "vues_med": 3674,
+  "exemples": [
+   "Resumo | Real Madrid 5-0 Osasuna c/ Pedro Azevedo e João Nuno Gonçalo | LALIGA 26/27",
+   "Resumo | Real Madrid 5-0 Osasuna | LALIGA 26/27",
+   "Resumo | Crystal Palace 2-1 Man United | Premier League 26/27"
+  ],
+  "suivie": null,
+  "par_jour": 14.0,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    1,
+    1
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "NO",
+  "diffuseur": "TV 2 Sport (Norge)",
+  "id": "UC9QZZRUajPEoo1Q-V3MfvnQ",
+  "refaire": true,
+  "nom": "TV 2 Sport",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 14,
+  "jours": 8.2,
+  "derniere": "2026-12-13",
+  "vues_med": 2874,
+  "exemples": [
+   "Lillestrøm 0 - 3 Tromsø",
+   "Brann 0 - 2 Aalesund",
+   "Start 1 - 3 Kristiansund BK"
+  ],
+  "suivie": null,
+  "par_jour": 1.71,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    249,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "NO",
+  "diffuseur": "Eliteserien",
+  "id": "UCKB1WCVnk1j3UeM-82MTScA",
+  "refaire": true,
+  "nom": "Eliteserien",
+  "abonnes": "4.41K",
+  "videos": 15,
+  "resumes": 0,
+  "jours": 1357.6,
+  "derniere": "2026-03-02",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "SE",
+  "diffuseur": "90MinSvenskan",
+  "id": "UChE1yal3TmW3Id3w5lqeDcA",
+  "refaire": true,
+  "nom": "90MinSvenskan",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 0,
+  "jours": 114.6,
+  "derniere": "2026-12-08",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "PL",
+  "diffuseur": "Polsat Sport",
+  "id": "UCEwSN6jGhHB2GCTnEGmjIPA",
+  "refaire": true,
+  "nom": "Polsat Sport",
+  "abonnes": "1.81M",
+  "videos": 15,
+  "resumes": 6,
+  "jours": 4.4,
+  "derniere": "2026-12-13",
+  "vues_med": 109655,
+  "exemples": [
+   "NEONET NORWID CZĘSTOCHOWA - BOGDANKA LUK LUBLIN I TAURON LIGA I SKRÓT MECZU",
+   "SKRÓT WALKI: KOŁECKI - DRECZKOWSKI | BABILON MMA",
+   "NIESPODZIANKA W TAURON LIDZE | SKRÓT: PODZIEMIA KREDOWE CHKS CHEŁM - PGE GIEK SKRA BEŁCHAT"
+  ],
+  "suivie": null,
+  "par_jour": 1.36,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    1,
+    1
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "PL",
+  "diffuseur": "ELEVEN SPORTS PL",
+  "id": "UCzLMJvMZmfeKyPRjIOS3bww",
+  "refaire": true,
+  "nom": "ELEVEN SPORTS PL",
+  "abonnes": "21.2K",
+  "videos": 15,
+  "resumes": 1,
+  "jours": 6.4,
+  "derniere": "2026-12-13",
+  "vues_med": 10043,
+  "exemples": [
+   "KIEDY TRZECH POLAKÓW GRA W PIERWSZYM SKŁADZIE, OBOWIĄZKIEM OBYWATELSKIM JEST OBEJRZEĆ SKRÓ"
+  ],
+  "suivie": null,
+  "par_jour": 0.16,
+  "niveau": "peu"
+ },
+ {
+  "pays": "PL",
+  "diffuseur": "TVP Sport",
+  "id": "UCalwFtq-BVcszKLZ5k2vbLw",
+  "refaire": true,
+  "nom": "TVP Sport ",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 12,
+  "jours": 2.3,
+  "derniere": "2026-12-13",
+  "vues_med": 14583,
+  "exemples": [
+   "SKRÓT: ŁKS ŁÓDŹ – POGOŃ SIEDLCE | BETCLIC 1 LIGA, 18. KOLEJKA. STARCIE RÓŻNYCH AMBICJI!",
+   "SKRÓT: CHORWACJA – POLSKA | MISTRZOSTWA EUROPY W PIŁCE RĘCZNEJ KOBIET, FAZA GŁÓWNA. THRILL",
+   "SKRÓT: POLONIA WARSZAWA – PUSZCZA NIEPOŁOMICE | BETCLIC 1 LIGA, 18. KOLEJKA. CZARNO-ZIELON"
+  ],
+  "suivie": null,
+  "par_jour": 5.22,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "1/2",
+   "pays": [
+    249,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "PL",
+  "diffuseur": "Ekstraklasa TV",
+  "id": "UCdQmcmHM_sbhDvgKvzizOaQ",
+  "refaire": true,
+  "nom": "Ekstraklasa TV",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 0,
+  "jours": 8.3,
+  "derniere": "2026-12-13",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "CZ",
+  "diffuseur": "Oneplay Sport",
+  "id": "UCkXKF40E3cvGxoXzpmmp9UQ",
+  "refaire": true,
+  "nom": "Oneplay Sport",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 5,
+  "jours": 5.3,
+  "derniere": "2026-12-13",
+  "vues_med": 12990,
+  "exemples": [
+   "Chance Liga Highlights: SK Slavia Praha – FC Slovan Liberec 1:2 (18. kolo)",
+   "Chance Liga Highlights: SK Sigma Olomouc – 1. FC Slovácko 1:2 (18. kolo)",
+   "Chance Liga Highlights: FC Hradec Králové – FC Zbrojovka Brno 1:2 (18. kolo)"
+  ],
+  "suivie": null,
+  "par_jour": 0.94,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    249,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "CZ",
+  "diffuseur": "ČT sport",
+  "id": "UCjQK2OcVyAfQ2-_rmXtGfAw",
+  "refaire": true,
+  "nom": "ČT sport",
+  "abonnes": "108K",
+  "videos": 15,
+  "resumes": 7,
+  "jours": 6.5,
+  "derniere": "2026-12-13",
+  "vues_med": 1853,
+  "exemples": [
+   "SESTŘIH: Švédsko – Česko | Finále MS florbalistů",
+   "SESTŘIH: Stíhací závod mužů | SP Le Grand-Bornand",
+   "SESTŘIH: Závod s hromadným startem žen | SP Le Grand-Bornand"
+  ],
+  "suivie": null,
+  "par_jour": 1.08,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    1,
+    1
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "RO",
+  "diffuseur": "Orange Sport Romania",
+  "id": "UCCx23JInzHzcZvqUpuwdkaQ",
+  "refaire": true,
+  "nom": "Orange Sport Romania",
+  "abonnes": "178K",
+  "videos": 15,
+  "resumes": 6,
+  "jours": 3.2,
+  "derniere": "2026-12-13",
+  "vues_med": 13140,
+  "exemples": [
+   "REZUMAT | Rapid - UTA Arad 2-2. Meci superb, giuleștenii au revenit de la 0-2",
+   "REZUMAT | FC Voluntari - Dinamo 0-2. Goluri Pascual și Musi, alb-roșii în revenire de form",
+   "REZUMAT | FCSB – Sepsi 3-0. Victorie fără emoții pentru echipa lui Reghecampf"
+  ],
+  "suivie": null,
+  "par_jour": 1.88,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    249,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "HR",
+  "diffuseur": "MAXSport",
+  "id": "UCdZuGHA8fV0oKQRCE4AYV0A",
+  "refaire": true,
+  "nom": "MAXSport",
+  "abonnes": "146K",
+  "videos": 15,
+  "resumes": 13,
+  "jours": 5.5,
+  "derniere": "2026-12-13",
+  "vues_med": 4010,
+  "exemples": [
+   "TORCIDA BIBERON vs OSIJEK KANDIT 0:4 (8. kolo, SuperSportHMNL 26/27)",
+   "OSIJEK vs VARAŽDIN 2:1 (17.  kolo, SuperSportHNL 26/27)",
+   "OK MARINA KAŠTELA vs OK BRDA 3:1 (10. kolo, SuperSport Superliga 26/27)"
+  ],
+  "suivie": null,
+  "par_jour": 2.36,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    249,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "RS",
+  "diffuseur": "Arena Sport TV",
+  "id": "UC-SYaiaBb5P-xcNTzcvkqkA",
+  "refaire": true,
+  "nom": "Arena Sport TV",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 15,
+  "jours": 0.4,
+  "derniere": "2026-12-13",
+  "vues_med": 1430,
+  "exemples": [
+   "Napoli – Milan 1:1 | SERIE A (15. kolo) | 13. decembar 2026.",
+   "Lyon - Marseille 1:2 | LIGUE 1 (14. kolo) | 13. decembar 2026.",
+   "Crystal Palace - Manchester United 2:1 | PREMIER LEAGUE (15. kolo) | 13. decembar 2026."
+  ],
+  "suivie": null,
+  "par_jour": 30.0,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    6,
+    6
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "RS",
+  "diffuseur": "RTS Sport (Serbie)",
+  "id": "UCJnZouZlCJYjPe4wIHvfIJQ",
+  "refaire": true,
+  "nom": "RTS Sport",
+  "abonnes": "122K",
+  "videos": 15,
+  "resumes": 12,
+  "jours": 17.1,
+  "derniere": "2026-12-10",
+  "vues_med": 2689,
+  "exemples": [
+   "Fudbal - Liga Konferencije: Iberija 1999 - Crvena zvezda 0:1",
+   "LŠ: Arsenal - Real (M) 2:4, golovi sa utakmice",
+   "LŠ: Arsenal - Real (M) 2:4"
+  ],
+  "suivie": null,
+  "par_jour": 0.7,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    1,
+    1
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "GR",
+  "diffuseur": "Novasports",
+  "id": "UCEIbXco8hU9oDHXGo1kwIlA",
+  "refaire": true,
+  "nom": "Novasports",
+  "abonnes": "370K",
+  "videos": 15,
+  "resumes": 15,
+  "jours": 0.4,
+  "derniere": "2026-12-13",
+  "vues_med": 8929,
+  "exemples": [
+   "Κρίσταλ Πάλας - Μάντσεστερ Γιουνάιτεντ: 2-1 (MD 15, 13/12/2026)",
+   "Ατρόμητος - Ολυμπιακός: 1-2 (MD 14, 13/12/2026)",
+   "Άγιαξ - Καμπούρ: 2-1 (MD 16, 13/12/2026)"
+  ],
+  "suivie": null,
+  "par_jour": 30.0,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    1,
+    1
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "GR",
+  "diffuseur": "Magenta Sport GR (ex-COSMOTE)",
+  "id": "UCgMUmr7uLDalwVk63Sf6pBw",
+  "refaire": true,
+  "nom": "Magenta Sport GR",
+  "abonnes": "189K",
+  "videos": 15,
+  "resumes": 14,
+  "jours": 3.1,
+  "derniere": "2026-12-13",
+  "vues_med": 3920,
+  "exemples": [
+   "ΑΕΚ - Βόλος Elabet 4 - 0 | Highlights - Stoiximan Super League - 13/12/2026 | MagentaTV",
+   "Χαρτς - Μπόρατς Μπάνια Λούκα 1 - 0 | Highlights - UEFA Conference League - 10/12/2026 | Ma",
+   "Εγνάτια - Κάουνο Ζαλγκίρις 3 - 1 | Highlights - UEFA Conference League - 10/12/2026 | Mage"
+  ],
+  "suivie": "magentagr",
+  "par_jour": 4.52,
+  "niveau": "très actif"
+ },
+ {
+  "pays": "GR",
+  "diffuseur": "Super League Greece",
+  "id": "UCxpjixPAcuyPU2tYwc47U6Q",
+  "refaire": true,
+  "nom": "Super League Greece",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 0,
+  "jours": 613.5,
+  "derniere": "2026-07-18",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "TR",
+  "diffuseur": "S Sport",
+  "id": "UCpdSUUHlxMjO0c5824FGcsA",
+  "refaire": true,
+  "nom": "S Sport",
+  "abonnes": "1.66M",
+  "videos": 15,
+  "resumes": 12,
+  "jours": 1.3,
+  "derniere": "2026-12-13",
+  "vues_med": 26019,
+  "exemples": [
+   "ARDA YİNE ŞOV YAPTI! | Real Madrid - Osasuna - Maç Özeti - LaLiga 2026/27",
+   "Napoli - AC Milan - Maç Özeti - Serie A 2026/27",
+   "Real Sociedad - Getafe - Maç Özeti - LaLiga 2026/27"
+  ],
+  "suivie": "ssport",
+  "par_jour": 9.23,
+  "niveau": "très actif"
+ },
+ {
+  "pays": "RU",
+  "diffuseur": "Матч ТВ",
+  "id": "UCtetJiD_llxdGL4Uh5-Oe2w",
+  "refaire": true,
+  "nom": "Матч ТВ",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 7,
+  "jours": 1415.2,
+  "derniere": "2023-01-31",
+  "vues_med": 252294,
+  "exemples": [
+   "Чемпионат Италии. Обзор 20-го тура",
+   "Наполи - Рома. Обзор матча чемпионата Италии 29.01.2023",
+   "Лацио - Фиорентина. Обзор матча чемпионата Италии 29.01.2023"
+  ],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "peu"
+ },
+ {
+  "pays": "RU",
+  "diffuseur": "Okko Спорт",
+  "id": "UChy3QOSo02flf8Ztq_R8q3A",
+  "refaire": true,
+  "nom": "Okko Спорт ",
+  "abonnes": "450K",
+  "videos": 15,
+  "resumes": 14,
+  "jours": 3.2,
+  "derniere": "2026-12-13",
+  "vues_med": 14501,
+  "exemples": [
+   "Хоффенхайм – Бавария | Бундеслига. Обзор матча 13 тура",
+   "Ренн – Динамо Загреб | Лига Европы. Обзор матча 6 тура",
+   "Борнмут – Виктория Пльзень | Лига Европы. Обзор матча 6 тура"
+  ],
+  "suivie": null,
+  "par_jour": 4.38,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    1,
+    1
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "UA",
+  "diffuseur": "УПЛ ТБ",
+  "id": "UCuklcBTqyXchdLqpvI9LpTA",
+  "refaire": true,
+  "nom": "УПЛ ТБ",
+  "abonnes": "23.1K",
+  "videos": 15,
+  "resumes": 7,
+  "jours": 4.6,
+  "derniere": "2026-12-13",
+  "vues_med": 113001,
+  "exemples": [
+   "КОЛОС - ЗОРЯ. ОГЛЯД МАТЧУ. 16 ТУР #колос #зоря #упл",
+   "ВЕРЕС - ХАРКІВ. ОГЛЯД МАТЧУ. 16 ТУР #верес #харків #упл",
+   "ПОЛІССЯ - ЧОРНОМОРЕЦЬ. ОГЛЯД МАТЧУ. 16 ТУР #полісся #чорноморець #упл"
+  ],
+  "suivie": null,
+  "par_jour": 1.52,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    249,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "GE",
+  "diffuseur": "Setanta Sports Football",
+  "id": "UCRoKzN3kelfU_hvfvT6XgNA",
+  "refaire": true,
+  "nom": "Setanta Sports Football",
+  "abonnes": "645K",
+  "videos": 15,
+  "resumes": 11,
+  "jours": 0.4,
+  "derniere": "2026-12-13",
+  "vues_med": 12364,
+  "exemples": [
+   "Реал Мадрид VS Осасуна - Обзор",
+   "Реал Мадрид VS Осасуна - Обзор",
+   "Реал Мадрид VS Осасуна - Обзор"
+  ],
+  "suivie": null,
+  "par_jour": 22.0,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    5,
+    1
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "IL",
+  "diffuseur": "Sport 5",
+  "id": "UCyXf5cz6E9IIL40aivg7tOw",
+  "refaire": true,
+  "nom": "ערוץ הספורט של ישראל",
+  "abonnes": "58K",
+  "videos": 15,
+  "resumes": 0,
+  "jours": 11.6,
+  "derniere": "2026-12-13",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "SA",
+  "diffuseur": "SSC",
+  "id": "UCZ3tVV0D7MlCSd9zqtH5GwA",
+  "refaire": true,
+  "nom": "SSC",
+  "abonnes": "1.57M",
+  "videos": 15,
+  "resumes": 15,
+  "jours": 461.3,
+  "derniere": "2025-09-19",
+  "vues_med": 20432,
+  "exemples": [
+   "أهداف مباراة سيدات العلا 1 - 1 سيدات نيوم | الدوري الممتاز للسيدات",
+   "أهداف مباراة سيدات القادسية 1 - 4 سيدات النصر | الدوري الممتاز للسيدات",
+   "ملخص مباراة سيدات الاتحاد 2 - 1 سيدات العلا | الدوري الممتاز للسيدات"
+  ],
+  "suivie": null,
+  "par_jour": 0.03,
+  "niveau": "peu"
+ },
+ {
+  "pays": "SA",
+  "diffuseur": "Saudi Pro League (officielle)",
+  "id": "UCqXAWrjSgLb0EPa_icPt-pw",
+  "refaire": true,
+  "nom": "الدوري السعودي للمحترفين - Saudi Pro League",
+  "abonnes": "2.63M",
+  "videos": 15,
+  "resumes": 0,
+  "jours": 4.5,
+  "derniere": "2026-12-13",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "AE",
+  "diffuseur": "UAE Pro League",
+  "id": "UC3mQCPDzpRstR58t9nfQ_Ew",
+  "refaire": true,
+  "nom": " UAE Pro League",
+  "abonnes": "42.1K",
+  "videos": 15,
+  "resumes": 7,
+  "jours": 5.8,
+  "derniere": "2026-12-12",
+  "vues_med": 287,
+  "exemples": [
+   "ملخص وأهداف مباراة  الجزيرة ضد العين الجولة 10 من دوري ادنوك للمحترفين موسم 2026-2027",
+   "ملخص وأهداف مباراة  عجمان ضد يونايتد الجولة 10 من دوري ادنوك للمحترفين موسم 2026-2027",
+   "ملخص وأهداف مباراة حتا ضد كلباء الجولة 10 من دوري ادنوك للمحترفين موسم 2026-2027"
+  ],
+  "suivie": null,
+  "par_jour": 1.21,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    249,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "EG",
+  "diffuseur": "ON Sport",
+  "id": "UCo2TvjBHS1BtyIkeGGTMe6w",
+  "refaire": true,
+  "nom": "ON Sport",
+  "abonnes": "3.82M",
+  "videos": 15,
+  "resumes": 0,
+  "jours": 0.1,
+  "derniere": "2026-12-13",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "EG",
+  "diffuseur": "ONTime sports",
+  "id": "UCKDpgAqxLXCt9tJwWaZS8CQ",
+  "refaire": true,
+  "nom": "ONTime sports",
+  "abonnes": "475K",
+  "videos": 15,
+  "resumes": 14,
+  "jours": 878.1,
+  "derniere": "2024-08-24",
+  "vues_med": 714,
+  "exemples": [
+   "المباراة الكاملة | الأهلي - مودرن سبورت | 1 - 2 | الجولة الـ 34 دوري نايل",
+   "المباراة الكاملة | الأهلي - إنبي | 1 - 1 | الجولة الـ 33 دوري نايل",
+   "المباراة الكاملة | الأهلي - زد | 2 - 1 | مؤجلات الجولة الـ 25 دوري نايل"
+  ],
+  "suivie": null,
+  "par_jour": 0.02,
+  "niveau": "peu"
+ },
+ {
+  "pays": "ZA",
+  "diffuseur": "SuperSport",
+  "id": "UCZH6G3Z5XINU6r92QN1l5Lw",
+  "refaire": true,
+  "nom": "SuperSport",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 4,
+  "jours": 1.5,
+  "derniere": "2026-12-13",
+  "vues_med": 51543,
+  "exemples": [
+   "Bordeaux Begles v Stormers | Match Highlights | Champions Cup",
+   "Montpellier Herault v Bulls | Match Highlights | Champions Cup",
+   "All Goals of the Day, 12/12/2026"
+  ],
+  "suivie": null,
+  "par_jour": 2.67,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    49,
+    49
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "SN",
+  "diffuseur": "CANAL+ Sport Afrique",
+  "id": "UCAr8_yIBSIEsZ5fTIIqIKGQ",
+  "refaire": true,
+  "nom": "CANAL+ Sport Afrique",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 1,
+  "jours": 1.3,
+  "derniere": "2026-12-13",
+  "vues_med": 201344,
+  "exemples": [
+   "Le résumé de Paris Saint Germain vs Paris FC - Ligue 1 - 2026/27 (J14)"
+  ],
+  "suivie": "canalafr",
+  "par_jour": 0.77,
+  "niveau": "actif"
+ },
+ {
+  "pays": "JP",
+  "diffuseur": "J.LEAGUE International",
+  "id": "UCmQp6ZaAejJKKkXc_Y_lh1A",
+  "refaire": true,
+  "nom": "J.LEAGUE International",
+  "abonnes": "565K",
+  "videos": 15,
+  "resumes": 10,
+  "jours": 5.6,
+  "derniere": "2026-12-13",
+  "vues_med": 46528,
+  "exemples": [
+   "Urawa Reds vs Kawasaki Frontale HIGHLIGHTS | J.League",
+   "Nagoya Grampus vs Mito Hollyhock HIGHLIGHTS | J.League",
+   "Avispa Fukuoka vs FC TOKYO HIGHLIGHTS | J.League"
+  ],
+  "suivie": "jleague",
+  "par_jour": 1.79,
+  "niveau": "actif"
+ },
+ {
+  "pays": "JP",
+  "diffuseur": "Jリーグ公式ハイライト",
+  "id": "UCyzs0YrgWiL2wdROpajnO1Q",
+  "refaire": true,
+  "nom": "Jリーグ公式ハイライト動画チャンネル",
+  "abonnes": "1.02M",
+  "videos": 15,
+  "resumes": 15,
+  "jours": 0.4,
+  "derniere": "2026-12-13",
+  "vues_med": 1863,
+  "exemples": [
+   "【公式】ハイライト：アビスパ福岡vsＦＣ東京 明治安田Ｊ１リーグ 第19節 2026/12/13",
+   "【公式】ハイライト：カマタマーレ讃岐vs愛媛ＦＣ 明治安田Ｊ３リーグ 第22節 2026/12/13",
+   "【公式】ハイライト：高知ユナイテッドＳＣvsレノファ山口ＦＣ 明治安田Ｊ３リーグ 第22節 2026/12/13"
+  ],
+  "suivie": "jleagueja",
+  "par_jour": 30.0,
+  "niveau": "très actif"
+ },
+ {
+  "pays": "JP",
+  "diffuseur": "WOWOW サッカー",
+  "id": "UCJQj2lbG_3w8UrncJd7JZXw",
+  "refaire": true,
+  "nom": "WOWOWサッカー official",
+  "abonnes": "353K",
+  "videos": 15,
+  "resumes": 11,
+  "jours": 4.1,
+  "derniere": "2026-12-11",
+  "vues_med": 259352,
+  "exemples": [
+   "【シント＝トロイデン vs アヤックス】UEFAカンファレンスリーグ 2026-27 リーグフェーズ MD5／3分ハイライト【WOWOW】",
+   "【ブライトン vs モナコ】UEFAカンファレンスリーグ 2026-27 リーグフェーズ MD5／3分ハイライト【WOWOW】",
+   "【リヨン vs ユニオン・サン=ジロワーズ】UEFAヨーロッパリーグ 2026-27 リーグフェーズ MD6／3分ハイライト【WOWOW】"
+  ],
+  "suivie": null,
+  "par_jour": 2.68,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    1,
+    1
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "KR",
+  "diffuseur": "SPOTV",
+  "id": "UCtm_QoN2SIxwCE-59shX7Qg",
+  "refaire": true,
+  "nom": "SPOTV",
+  "abonnes": "1.02M",
+  "videos": 15,
+  "resumes": 14,
+  "jours": 3.1,
+  "derniere": "2026-12-13",
+  "vues_med": 57291,
+  "exemples": [
+   "[여자프로농구] 하나은행 vs KB스타즈ㅣ5분 하이라이트 (12.13)",
+   "[BWF] 월드투어 파이널｜여자 복식｜백하나& 이소희 vs 후쿠시마 & 마츠모토ㅣ하이라이트 [준결승]",
+   "[여자프로농구] 신한은행 vs BNK 썸ㅣ5분 하이라이트 (12.12)"
+  ],
+  "suivie": null,
+  "par_jour": 4.52,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    1,
+    1
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "SG",
+  "diffuseur": "SPOTV ASIA",
+  "id": "UC1ICtsqkTVxHm7L21ONQy7A",
+  "refaire": true,
+  "nom": "SPOTV ASIA",
+  "abonnes": "913K",
+  "videos": 15,
+  "resumes": 15,
+  "jours": 10.7,
+  "derniere": "2026-12-13",
+  "vues_med": 1452,
+  "exemples": [
+   "Al Nassr vs Al Shabab | MD15 | Highlights | Saudi Pro League 2026/27",
+   "Al Ittihad vs Al Ahli | MD15 | Highlights | Saudi Pro League 2026/27",
+   "Al Kholood vs Al Hilal | MD15 | Highlights | Saudi Pro League 2026/27"
+  ],
+  "suivie": null,
+  "par_jour": 1.4,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    15,
+    15
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "SG",
+  "diffuseur": "beIN SPORTS Asia",
+  "id": "UCYtNSrfGdXooZYu_hkq18_w",
+  "refaire": true,
+  "nom": "beIN SPORTS Asia",
+  "abonnes": "1.78M",
+  "videos": 15,
+  "resumes": 15,
+  "jours": 1.0,
+  "derniere": "2026-12-14",
+  "vues_med": 247,
+  "exemples": [
+   "Mainz 1-4 SC Freiburg | Bundesliga 26/27 Match Highlights",
+   "Werder Bremen 0-3 Bayer Leverkusen | Bundesliga 26/27 Match Highlights",
+   "Hoffenheim 3-1 Bayern Munich | Bundesliga 26/27 Match Highlights"
+  ],
+  "suivie": null,
+  "par_jour": 15.0,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    4,
+    4
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "ID",
+  "diffuseur": "SPOTV Indonesia",
+  "id": "UCPI1ABrq09gmRG9QKgB5pIw",
+  "refaire": true,
+  "nom": "SPOTV Indonesia",
+  "abonnes": "943K",
+  "videos": 15,
+  "resumes": 13,
+  "jours": 12.4,
+  "derniere": "2026-12-13",
+  "vues_med": 1941,
+  "exemples": [
+   "Highlights | MENGHITUNG JARI MENUJU 1000 GOL! - Al Ittihad vs Al Ahli | MW15 [Liga Arab Sa",
+   "Highlights | Al Ittihad vs Al Ahli | MW15 [Liga Arab Saudi]",
+   "Highlights | Al Kholood v Al Hilal | MW15 [Liga Arab Saudi]"
+  ],
+  "suivie": null,
+  "par_jour": 1.05,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    3,
+    3
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "ID",
+  "diffuseur": "Vidio Sports",
+  "id": "UCoRuKUdWlO77YDg8XoTArjQ",
+  "refaire": true,
+  "nom": "Vidio Sports",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 15,
+  "jours": 8.3,
+  "derniere": "2026-12-13",
+  "vues_med": 87237,
+  "exemples": [
+   "Highlights - Crystal Palace vs. Manchester United | Premier League 26/27",
+   "Highlights - Arsenal vs. Bournemouth | Premier League 26/27",
+   "Highlights - Sunderland vs. Nottingham Forest | Premier League 26/27"
+  ],
+  "suivie": null,
+  "par_jour": 1.81,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    1,
+    1
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "MY",
+  "diffuseur": "Astro Arena",
+  "id": "UCU9GQSAhb4JxdSZKNJ_Ib6w",
+  "refaire": true,
+  "nom": "Astro Arena",
+  "abonnes": "1.44M",
+  "videos": 15,
+  "resumes": 8,
+  "jours": 1.7,
+  "derniere": "2026-12-13",
+  "vues_med": 27452,
+  "exemples": [
+   "DPMM FC 4 - 3 Melaka FC | LS10 | Sorotan Unifi Liga Super 2026/27",
+   "Perak Bison 2 - 0 Johor Tigris | AKHIR | GP Negeri Sembilan CelcomDigi STL Premier 2026",
+   "PDRM Defenders 2 - 1 Melaka Titans | Penentuan 3/4 | GP Negeri Sembilan CelcomDigi STL Pre"
+  ],
+  "suivie": null,
+  "par_jour": 4.71,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    249,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "SG",
+  "diffuseur": "Singapore Premier League",
+  "id": "UCiJTKr-wja_JVM2dVTYCELA",
+  "refaire": true,
+  "nom": "Singapore Premier League",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 0,
+  "jours": 22.0,
+  "derniere": "2026-12-11",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "PH",
+  "diffuseur": "One Sports PH",
+  "id": "UCXDG9ue-emCN8Ad3h7lERqQ",
+  "refaire": true,
+  "nom": "One Sports",
+  "abonnes": "5.45M",
+  "videos": 15,
+  "resumes": 9,
+  "jours": 0.6,
+  "derniere": "2026-12-13",
+  "vues_med": 5133,
+  "exemples": [
+   "UP vs FEU | EXTENDED GAME HIGHLIGHTS | UAAP SEASON 89 MEN'S BASKETBALL",
+   "UST vs NU | EXTENDED HIGHLIGHTS | UAAP SEASON 89 WOMEN’S BASKETBALL FINALS G1 | DEC 13, 20",
+   "Dikachi Ududo POSTS double-double in UP's in FINALS G1 | UAAP SEASON 89 MENS BASKETBALL | "
+  ],
+  "suivie": null,
+  "par_jour": 15.0,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    249,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "VN",
+  "diffuseur": "FPT Bóng Đá",
+  "id": "UC4LvrpNXujjbGOS4RDvr41g",
+  "refaire": true,
+  "nom": "FPT Bóng Đá",
+  "abonnes": "12.3K",
+  "videos": 15,
+  "resumes": 7,
+  "jours": 0.7,
+  "derniere": "2026-12-14",
+  "vues_med": 7633,
+  "exemples": [
+   "HIGHLIGHTS: BRIGHTON - EVERTON | CHẤM DỨT CHUỖI TRẬN BUỒN, 3 ĐIỂM TRỌN VẸN",
+   "HIGHLIGHTS: COVENTRY - ASTON VILLA | \"ĐẠI TIỆC\" BÀN THẮNG, THẢM HỌA CHỦ NHÀ",
+   "HIGHLIGHTS: SUNDERLAND - NOTTINGHAM | THẾ TRẬN CÂN BẰNG, ĂN MIẾNG TRẢ MIẾNG HẤP DẪN"
+  ],
+  "suivie": "fptbongda",
+  "par_jour": 10.0,
+  "niveau": "très actif"
+ },
+ {
+  "pays": "VN",
+  "diffuseur": "VTV Thể Thao",
+  "id": "UCrI4iNMPZ2vT_G-TqRO6yrw",
+  "refaire": true,
+  "nom": "VTV Thể Thao",
+  "abonnes": "1.79M",
+  "videos": 15,
+  "resumes": 1,
+  "jours": 2.6,
+  "derniere": "2026-12-13",
+  "vues_med": 786,
+  "exemples": [
+   "Highlight ngày 12/12 Pickleball VTV Cup 2026: Rượt đuổi nghẹt thở, bùng nổ cảm xúc"
+  ],
+  "suivie": null,
+  "par_jour": 0.38,
+  "niveau": "peu"
+ },
+ {
+  "pays": "VN",
+  "diffuseur": "On Sports",
+  "id": "UCIWo7q6irZUBaoPOrlf5IVw",
+  "refaire": true,
+  "nom": "On Sports",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 10,
+  "jours": 3.7,
+  "derniere": "2026-12-13",
+  "vues_med": 1380,
+  "exemples": [
+   "Highlights REAL MADRID vs OSASUNA | Mbappe, Guler, Vinicius thay nhau rực sáng | LaLiga 26",
+   "Highlights MALAGA vs BARCELONA | Đại tiệc 6 bàn, Lopez - Jesus rực cháy | LaLiga 26/27",
+   "Highlights MARSEILLE - CELTA VIGO | Penalty định mệnh, cầm chân trên đất Pháp | Europa Lea"
+  ],
+  "suivie": null,
+  "par_jour": 2.7,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    1,
+    1
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "TH",
+  "diffuseur": "AIS PLAY",
+  "id": "UCdPDNbKJEjDZMDABQlZnedg",
+  "refaire": true,
+  "nom": "AIS PLAY",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 0,
+  "jours": 0.8,
+  "derniere": "2026-12-13",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": "aisplay",
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "TH",
+  "diffuseur": "Thai League Official",
+  "id": "UCHTEwXoFZY8BZTGskr53zSQ",
+  "refaire": true,
+  "nom": "Thai League Official",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 0,
+  "jours": 3.9,
+  "derniere": "2026-12-13",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": "thaileague",
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "HK",
+  "diffuseur": "Now Sports",
+  "id": "UCIlbaShsSFZNJtrEG1gwj0g",
+  "refaire": true,
+  "nom": "Now Sports",
+  "abonnes": "105K",
+  "videos": 15,
+  "resumes": 0,
+  "jours": 47.9,
+  "derniere": "2026-12-04",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "AU",
+  "diffuseur": "Stan Sport Football",
+  "id": "UC0jPwNs4B7yJySNewHan5hQ",
+  "refaire": true,
+  "nom": "Stan Sport Football",
+  "abonnes": "246K",
+  "videos": 15,
+  "resumes": 10,
+  "jours": 1.2,
+  "derniere": "2026-12-14",
+  "vues_med": 13548,
+  "exemples": [
+   "MAURICIO POCHETTINO: 'We DOMINATED but you NEED to score goals' 🗣️ Man United lose to Crys",
+   "Crystal Palace v Manchester United | Highlights | Premier League 2026/27",
+   "Birmingham City v Liverpool | Highlights | Barclays Women's Super League 2026/27"
+  ],
+  "suivie": "stansport",
+  "par_jour": 8.33,
+  "niveau": "très actif"
+ },
+ {
+  "pays": "AU",
+  "diffuseur": "Stan Sport",
+  "id": "UCNAMd7uZy8Y1ArZ58ZwXAjw",
+  "refaire": true,
+  "nom": "Stan Sport",
+  "abonnes": "1.12M",
+  "videos": 15,
+  "resumes": 5,
+  "jours": 14.4,
+  "derniere": "2026-12-14",
+  "vues_med": 4256,
+  "exemples": [
+   "New Zealand v Australia | Highlights | Cape Town Sevens Women's Final 2026/27",
+   "Argentina v South Africa | Highlights | Cape Town Sevens Men's Final 2026/27",
+   "Jordie Barrett is officially WORLD RUGBY PLAYER OF THE YEAR | 2026 Highlights"
+  ],
+  "suivie": null,
+  "par_jour": 0.35,
+  "niveau": "peu"
+ },
+ {
+  "pays": "US",
+  "diffuseur": "beIN SPORTS USA",
+  "id": "UC0YatYmg5JRYzXJPxIdRd8g",
+  "refaire": true,
+  "nom": "beIN SPORTS USA",
+  "abonnes": "1.17M",
+  "videos": 15,
+  "resumes": 14,
+  "jours": 0.7,
+  "derniere": "2026-12-13",
+  "vues_med": 1672,
+  "exemples": [
+   "FC Porto vs Estrela | HIGHLIGHTS Liga Portugal | 12/13/2026 | beIN SPORTS USA",
+   "Cracovia vs Lech Poznań | HIGHLIGHTS Polish Ekstraklasa | 12/13/2026 | beIN SPORTS USA",
+   "Tapia/Coello vs Lebron/Augsburger | HIGHLIGHTS Premier Padel Tour Finals Barcelona 2026"
+  ],
+  "suivie": "beinusa",
+  "par_jour": 20.0,
+  "niveau": "très actif"
+ },
+ {
+  "pays": "US",
+  "diffuseur": "TUDN USA",
+  "id": "UCSo19KhHogXxu3sFsOpqrcQ",
+  "refaire": true,
+  "nom": "TUDN USA",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 3,
+  "jours": 1.4,
+  "derniere": "2026-12-14",
+  "vues_med": 5268,
+  "exemples": [
+   "RESUMEN I Rayadas vs Chivas | Liga Femenil - Semifinales - Vuelta Apertura 2026 | TUDN",
+   "¡GOL QUE NO CUENTA! | Rayadas vs Chivas | Liga Femenil - Semifinales - Vuelta Apertura 202",
+   "¡PENAL Y GOL DE RAYADAS! | Rayadas vs Chivas | Liga Femenil - Semifinales - Vuelta Apertur"
+  ],
+  "suivie": null,
+  "par_jour": 2.14,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    2,
+    2
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "US",
+  "diffuseur": "Telemundo Deportes",
+  "id": "UCjZ7QPKb89R-4SxzBoceyOg",
+  "refaire": true,
+  "nom": "Telemundo Deportes",
+  "abonnes": "1.93M",
+  "videos": 15,
+  "resumes": 10,
+  "jours": 0.2,
+  "derniere": "2026-12-13",
+  "vues_med": 665,
+  "exemples": [
+   "USA vs. Jamaica | Highlights US Soccer | USMNT | Telemundo Deportes",
+   "Napoli vs. Milan | Highlights Serie A | Jornada 15 | Telemundo Deportes",
+   "Crystal Palace vs. Manchester United | Highlights Premier League | Jornada 15 | Telemundo "
+  ],
+  "suivie": null,
+  "par_jour": 20.0,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    2,
+    2
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "US",
+  "diffuseur": "NWSL",
+  "id": "UCL4xu08EDu0ZFZsBJUB0chw",
+  "refaire": true,
+  "nom": "National Women&#39;s Soccer League",
+  "abonnes": "10K",
+  "videos": 15,
+  "resumes": 1,
+  "jours": 21.9,
+  "derniere": "2026-12-07",
+  "vues_med": 37766,
+  "exemples": [
+   "FULL HIGHLIGHTS | Washington Spirit vs. Kansas City Current"
+  ],
+  "suivie": null,
+  "par_jour": 0.05,
+  "niveau": "peu"
+ },
+ {
+  "pays": "US",
+  "diffuseur": "NHL",
+  "id": "UCqFMzb-4AUf6WAIbl132QKA",
+  "refaire": true,
+  "nom": "NHL",
+  "abonnes": "45.6K",
+  "videos": 15,
+  "resumes": 11,
+  "jours": 1.0,
+  "derniere": "2026-12-13",
+  "vues_med": 40308,
+  "exemples": [
+   "Bruins vs. Hurricanes | NHL Highlights | Dec 13, 2026",
+   "Canucks vs. Kings | NHL Highlights | Dec 12, 2026",
+   "Predators vs. Kraken | NHL Highlights | Dec 12, 2026"
+  ],
+  "suivie": null,
+  "par_jour": 11.0,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    247,
+    247
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "CA",
+  "diffuseur": "RDS",
+  "id": "UC9JZPWL5qLWyDbIUCA4g-mQ",
+  "refaire": true,
+  "nom": "rdsca",
+  "abonnes": "97.1K",
+  "videos": 15,
+  "resumes": 0,
+  "jours": 6.5,
+  "derniere": "2026-12-12",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "MX",
+  "diffuseur": "TUDN México",
+  "id": "UCTIyEyDNHPrwVFPhpi5dm0A",
+  "refaire": true,
+  "nom": "TUDN México",
+  "abonnes": "6.19M",
+  "videos": 15,
+  "resumes": 6,
+  "jours": 1.0,
+  "derniere": "2026-12-14",
+  "vues_med": 42255,
+  "exemples": [
+   "RESUMEN - España vs Italia | Mundial Sub-17 - Qatar 2026 Final | TUDN",
+   "RESUMEN - Senegal vs Francia | Mundial Sub-17 - Qatar 2026 Tercer Lugar | TUDN",
+   "Resumen I Miguel Esparza vs Yamil Luna - Box Televisa I TUDN"
+  ],
+  "suivie": null,
+  "par_jour": 6.0,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    1,
+    1
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "LA",
+  "diffuseur": "ESPN Fans (Amérique latine)",
+  "id": "UCFmMw7yTuLTCuMhpZD5dVsg",
+  "refaire": true,
+  "nom": "ESPN Fans",
+  "abonnes": "9.52M",
+  "videos": 15,
+  "resumes": 14,
+  "jours": 0.4,
+  "derniere": "2026-12-14",
+  "vues_med": 12802,
+  "exemples": [
+   "LOS LEONES EMPATARON CON GRAN BRETAÑA Y CAYERON POR SHOOTOUTS | Argentina 2-2 Gran Bretaña",
+   "EN EL PRIMER PARTIDO SIN POCHETTINO, ESTADOS UNIDOS GOLEÓ A JAMAICA | E. Unidos 4-0 Jamaic",
+   "GOLEADA DEL MERENGUE PARA NO PERDER PISADA EN LA TABLA | Real Madrid 5-0 Osasuna | RESUMEN"
+  ],
+  "suivie": "espnfans",
+  "par_jour": 28.0,
+  "niveau": "très actif"
+ },
+ {
+  "pays": "LA",
+  "diffuseur": "DAZN Fútbol",
+  "id": "UCz9FiMLz6SOgR_4VEFvjeIA",
+  "refaire": true,
+  "nom": "DAZN Fútbol",
+  "abonnes": "403K",
+  "videos": 15,
+  "resumes": 15,
+  "jours": 0.3,
+  "derniere": "2026-12-13",
+  "vues_med": 960,
+  "exemples": [
+   "Real Valladolid vs CD Tenerife (2-1) | Resumen | Highlights LALIGA HYPERMOTION",
+   "Real Madrid vs CA Osasuna (5-0) | Resumen y goles | Highlights LALIGA EA SPORTS",
+   "Napoli vs Milan (1-1) | Resumen y goles | Highlights Serie A"
+  ],
+  "suivie": null,
+  "par_jour": 30.0,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    1,
+    1
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "PE",
+  "diffuseur": "L1MAX",
+  "id": "UCGVHVLD7Nzw0zdIwbVhE3vw",
+  "refaire": true,
+  "nom": "L1MAX",
+  "abonnes": "303K",
+  "videos": 15,
+  "resumes": 4,
+  "jours": 5.0,
+  "derniere": "2026-12-14",
+  "vues_med": 4084,
+  "exemples": [
+   "Alianza Lima 0(6) - 1(5) Universitario: resumen de hoy, mejores jugadas y goles| #Liga1TeA",
+   "Alianza Lima 0(6) - 1(5) Universitario: | Game Highlights | Best Moments | #Liga1Teapuesto",
+   "Alianza Lima 0 (6) - 1 (5) Universitario: resumen EXTENDIDO del título ÍNTIMO en la Liga1 "
+  ],
+  "suivie": null,
+  "par_jour": 0.8,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "2/2",
+   "pays": [
+    249,
+    249
+   ],
+   "statut_FR": [
+    "OK",
+    "OK"
+   ]
+  }
+ },
+ {
+  "pays": "PE",
+  "diffuseur": "Movistar Deportes Perú",
+  "id": "UCTQyboCR68kDhHE0aP_abDQ",
+  "refaire": true,
+  "nom": "Movistar Deportes Perú",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 1,
+  "jours": 17.0,
+  "derniere": "2026-12-11",
+  "vues_med": 14942,
+  "exemples": [
+   "¿FUE EL GOL ANTE UNIVERSITARIO EL MÁS IMPORTANTE EN LA CARRERA DE PAOLO GUERRERO? | AL ÁNG"
+  ],
+  "suivie": null,
+  "par_jour": 0.06,
+  "niveau": "peu"
+ },
+ {
+  "pays": "EC",
+  "diffuseur": "Liga Ecuabet (LigaPro)",
+  "id": "UCKKKqJL8Cr59JbRED90Insg",
+  "refaire": true,
+  "nom": "Liga Ecuabet ",
+  "abonnes": null,
+  "videos": 15,
+  "resumes": 6,
+  "jours": 110.4,
+  "derniere": "2026-09-06",
+  "vues_med": 1149,
+  "exemples": [
+   "Resumen de la Fecha 2 - Fase de Hexagonales de la Liga Ecuabet Serie B",
+   "Resumen de la fecha 28  - Fase Inicial de la Liga Ecuabet Serie A",
+   "LO MEJOR DE MODOPRO  | FECHA 28 LIGA ECUABET"
+  ],
+  "suivie": null,
+  "par_jour": 0.05,
+  "niveau": "peu"
+ },
+ {
+  "pays": "GT",
+  "diffuseur": "FOX Deportes Centroamérica",
+  "id": "UCQ2Nj3zHw3ajTMgO7T4ABLw",
+  "refaire": true,
+  "nom": "FOX Deportes Centroamérica",
+  "abonnes": "118K",
+  "videos": 15,
+  "resumes": 5,
+  "jours": 2.0,
+  "derniere": "2026-12-14",
+  "vues_med": 1093,
+  "exemples": [
+   "Resumen Completo | A.D Izalco 2-4 Independiente San Vicente | Copa FOX",
+   "💥🩵¡El Brighton lo gana en casa! | Brighton 2-1 Everton | HIGHLIGHTS | Premier League 26/27",
+   "🔥🐯¡CD FAS ES FINALISTA! | Isidro Metapán 2-0 CD FAS | HIGHLIGHTS | Semifinales Vuelta Aper"
+  ],
+  "suivie": null,
+  "par_jour": 2.5,
+  "niveau": "très actif",
+  "lecture": {
+   "integrables": "1/2",
+   "pays": [
+    249,
+    6
+   ],
+   "statut_FR": [
+    "OK",
+    "UNPLAYABLE"
+   ]
+  }
+ },
+ {
+  "pays": "PA",
+  "diffuseur": "TVMAX Panamá",
+  "id": "UC1ESp-VpmbrmKHmQIu_NOMQ",
+  "refaire": true,
+  "nom": "TVMAX PANAMÁ",
+  "abonnes": "222K",
+  "videos": 15,
+  "resumes": 2,
+  "jours": 69.5,
+  "derniere": "2026-12-13",
+  "vues_med": 304659,
+  "exemples": [
+   "LA PANTERA  de cabeza rompe el arco para el 1 -0 de Panamá -  Panamá vs Curazao | TVMAX",
+   "PANAMÁ 🇵🇦 VS 🇪🇨 ECUADOR ( 1 - 1 ) P ( 7 - 6 ) Resumen del partido | GIRA ASIÁTICA 2026 | T"
+  ],
+  "suivie": null,
+  "par_jour": 0.03,
+  "niveau": "peu"
+ },
+ {
+  "pays": "CR",
+  "diffuseur": "Teletica",
+  "id": "UCOC6n5gbktagxIUrQrp42yw",
+  "refaire": true,
+  "nom": "Teletica Costa Rica",
+  "abonnes": "744K",
+  "videos": 15,
+  "resumes": 0,
+  "jours": 3.3,
+  "derniere": "2026-12-12",
+  "vues_med": 0,
+  "exemples": [],
+  "suivie": null,
+  "par_jour": 0.0,
+  "niveau": "aucun"
+ },
+ {
+  "pays": "INT",
+  "diffuseur": "DAZN UEFA Champions League",
+  "id": "UCB-GdMjyokO9lZkKU_oIK6g",
+  "refaire": true,
+  "nom": "DAZN UEFA Champions League",
+  "abonnes": "387K",
+  "videos": 15,
+  "resumes": 6,
+  "jours": 5.1,
+  "derniere": "2026-12-10",
+  "vues_med": 172236,
+  "exemples": [
+   "PSV Eindhoven - Atletico Madrid | 6. Spieltag | UEFA Champions League | DAZN Highlights",
+   "LASK - Fenerbahce Istanbul | 6. Spieltag | UEFA Champions League | DAZN Highlights",
+   "Real Betis - Como 1907 | 6. Spieltag | UEFA Champions League | DAZN Highlights"
+  ],
+  "suivie": null,
+  "par_jour": 1.18,
+  "niveau": "actif",
+  "lecture": {
+   "integrables": "0/2",
+   "pays": [
+    1,
+    1
+   ],
+   "statut_FR": [
+    "UNPLAYABLE",
+    "UNPLAYABLE"
+   ]
+  }
+ }
+]

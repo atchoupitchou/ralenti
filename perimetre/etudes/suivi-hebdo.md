@@ -3,11 +3,15 @@
 ## 1. Le chiffre de diffusion (validé par l'utilisateur le 10 décembre 2026 : « oui, validé. »)
 Période : du lundi 00:00 au dimanche 24:00 UTC. Envoyé à t1z pour la feuille de route.
 - **Téléchargements de l'APK :**
-  - source : les requêtes 200 sur `dl.ralenti.app/ralenti*.apk`, sans les versions `-test`, par
-    l'API GraphQL de Cloudflare (zone ralenti.app, `requestSource: eyeball`) ;
+  - source : les requêtes **GET** 200 ou 206 sur `dl.ralenti.app/ralenti*.apk`, sans les versions
+    `-test`, par l'API GraphQL de Cloudflare (zone ralenti.app, `requestSource: eyeball`) ;
+  - **à exclure** (corrigé le 11 décembre 2026) : l'agent `ralenti-feed-workflow` (les requêtes
+    HEAD de `.github/version_files.py` à chaque passage du flux : 489 des 599 « téléchargements »
+    de la semaine du 5 au 11 décembre), `curl/` (nos agents) et les robots. Séparer `okhttp` (les
+    mises à jour faites par l'appli) des navigateurs ;
   - recoupées avec le compteur des fichiers des versions GitHub (`gh api …/releases`) ;
-  - donner le total et le chiffre des deux dernières versions publiques. Le total contient les
-    mises à jour, nos appareils de test et des robots.
+  - donner le total et le chiffre des deux dernières versions publiques. Le total contient encore les
+    mises à jour et nos propres appareils (la France pèse lourd à cause de nous).
 - **Visites de `/web` et `/tv` :** Cloudflare Web Analytics, visites par chemin, sans `-test`.
 - **Pays en tête :** Web Analytics, visites du site entier, les 5 premiers pays.
 
