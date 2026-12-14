@@ -142,7 +142,9 @@ fun PlayerScreen(
             settings.javaScriptEnabled = true
             settings.mediaPlaybackRequiresUserGesture = false
             // Run in YouTube's own frame (the player is an iframe our page cannot reach).
-            if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+            // Not in the store edition: YouTube's rules forbid changing its player; subtitles then go through
+            // the iframe's own parameters, the definition is YouTube's.
+            if (!dev.highlights.tv.STORE && WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
                 WebViewCompat.addDocumentStartJavaScript(this, frameScript(codecsToAvoid(VideoCodecs.hardware)), YOUTUBE_ORIGINS)
             }
         }
@@ -221,6 +223,44 @@ fun PlayerScreen(
 
     BackHandler { done = true; onClose() }
 
+    // A media session while the player is on screen (TV quality: the remote's and Bluetooth media keys
+    // wherever the focus is, Google TV's "now playing", the Assistant's "pause"). Android's own, no library.
+    val session = remember { android.media.session.MediaSession(ctx, "Ralenti") }
+    DisposableEffect(Unit) {
+        session.setCallback(object : android.media.session.MediaSession.Callback() {
+            override fun onPlay() = js("p&&p.playVideo()")
+            override fun onPause() = js("p&&p.pauseVideo()")
+            override fun onSeekTo(ms: Long) = js("p&&p.seekTo&&p.seekTo(${ms / 1000.0},true)")
+            override fun onFastForward() = nudge(1, false)
+            override fun onRewind() = nudge(-1, false)
+            override fun onStop() { done = true; closeCb() }
+        })
+        session.setMetadata(android.media.MediaMetadata.Builder()
+            .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, versus(match.home, match.away, "–"))
+            .putString(android.media.MediaMetadata.METADATA_KEY_ARTIST, source?.name ?: "")
+            .build())
+        session.isActive = true
+        onDispose { session.isActive = false; session.release() }
+    }
+    // Playing or paused, from where: Android moves the position on by itself while playing.
+    LaunchedEffect(playing, started, seekTick, dur > 0) {
+        session.setPlaybackState(android.media.session.PlaybackState.Builder()
+            .setActions(android.media.session.PlaybackState.ACTION_PLAY or android.media.session.PlaybackState.ACTION_PAUSE or
+                android.media.session.PlaybackState.ACTION_PLAY_PAUSE or android.media.session.PlaybackState.ACTION_SEEK_TO or
+                android.media.session.PlaybackState.ACTION_FAST_FORWARD or android.media.session.PlaybackState.ACTION_REWIND or
+                android.media.session.PlaybackState.ACTION_STOP)
+            .setState(when { !started -> android.media.session.PlaybackState.STATE_BUFFERING
+                             playing -> android.media.session.PlaybackState.STATE_PLAYING
+                             else -> android.media.session.PlaybackState.STATE_PAUSED },
+                ((scrub ?: pos) * 1000).toLong(), if (playing) 1f else 0f)
+            .build())
+        if (dur > 0) session.setMetadata(android.media.MediaMetadata.Builder()
+            .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, versus(match.home, match.away, "–"))
+            .putString(android.media.MediaMetadata.METADATA_KEY_ARTIST, source?.name ?: "")
+            .putLong(android.media.MediaMetadata.METADATA_KEY_DURATION, (dur * 1000).toLong())
+            .build())
+    }
+
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
 
@@ -277,6 +317,7 @@ fun PlayerScreen(
                     KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> { nudge(1, e.nativeKeyEvent.repeatCount > 0); true }
                     // Up: a sharper picture, Down: a lighter one. Saved as the preference for every video.
                     KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> {
+                        // availableQ stays empty in the store edition (nothing in YouTube's frame tells it): no change.
                         val steps = listOf("auto") + availableQ
                         if (steps.size > 1) {
                             val i = steps.indexOf(wantQ).takeIf { it >= 0 }
@@ -317,7 +358,7 @@ fun PlayerScreen(
         AnimatedVisibility(!ended && started && (showControls || !playing), enter = fadeIn(), exit = fadeOut(),
             modifier = Modifier.align(Alignment.BottomCenter)) {
             Controls(match, source, playing, scrub ?: pos, dur, seeking = scrub != null,
-                quality = qualityText(wantQ, playingQ), qualityActive = lastKey - qualityTouched < 3_000)
+                quality = if (dev.highlights.tv.STORE) null else qualityText(wantQ, playingQ), qualityActive = lastKey - qualityTouched < 3_000)
         }
     }
 }
@@ -392,7 +433,10 @@ private fun Controls(match: Match, source: SourceInfo?, playing: Boolean, pos: D
             Text("${formatDuration(pos.toInt()).ifEmpty { "0:00" }} / ${formatDuration(dur.toInt())}",
                 fontSize = if (seeking) 20.sp else 14.sp, color = if (seeking) Accent else Color.White,
                 fontWeight = if (seeking) FontWeight.Bold else null, modifier = Modifier.weight(1f))
-            Text(stringResource(if (playing) R.string.player_keys else R.string.player_keys_paused), fontSize = 14.sp, color = Muted)
+            // The store edition has no definition keys: their part of the line goes (« ▲ ▼ … »).
+            Text(stringResource(if (playing) R.string.player_keys else R.string.player_keys_paused).let { keys ->
+                if (dev.highlights.tv.STORE) keys.split(" · ").filterNot { '▲' in it || '▼' in it }.joinToString(" · ") else keys
+            }, fontSize = 14.sp, color = Muted)
         }
     }
 }
@@ -495,22 +539,33 @@ internal fun playerHtml(id: String, quality: String, subtitles: Boolean, lang: S
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 var p;
-function onYouTubeIframeAPIReady(){
+function onYouTubeIframeAPIReady(){ make(0, $subtitles); }
+// [cc]: the store edition's subtitles, by the iframe's official parameters in the viewer's language; changing
+// them builds the player again where it was (setCC below), since nothing else may reach into YouTube's frame.
+function make(start, cc){
+  if(!document.getElementById('p')){ var d=document.createElement('div'); d.id='p'; document.body.appendChild(d); }
+  var vars={autoplay:1,controls:${if (touch) 1 else 0},disablekb:1,fs:0,rel:0,iv_load_policy:3,playsinline:1};
+  if(${dev.highlights.tv.STORE}){ vars.hl='$lang'; vars.cc_lang_pref='$lang'; if(cc) vars.cc_load_policy=1; if(start>0) vars.start=Math.floor(start); }
   p=new YT.Player('p',{videoId:'$id',
-    playerVars:{autoplay:1,controls:${if (touch) 1 else 0},disablekb:1,fs:0,rel:0,iv_load_policy:3,playsinline:1},
+    playerVars:vars,
     events:{
       onReady:function(e){ Ralenti.ready(); e.target.playVideo(); },
       onStateChange:function(e){ Ralenti.state(e.data); },
       onError:function(e){ Ralenti.error(e.data); }
     }});
-  setInterval(function(){ if(p&&p.getCurrentTime) Ralenti.time(p.getCurrentTime()||0,p.getDuration()||0); },500);
 }
+setInterval(function(){ if(p&&p.getCurrentTime) Ralenti.time(p.getCurrentTime()||0,p.getDuration()||0); },500);
 var wantQ='$quality', wantCC=$subtitles;
 function tell(){ var f=document.querySelector('iframe'); if(f) f.contentWindow.postMessage({ralentiWant:wantQ, ralentiCC:wantCC, ralentiLang:'$lang'},'*'); }
 function setQ(q){ wantQ=q; tell(); }
-function setCC(on){ wantCC=on; tell(); }
-// The player's frame may load after onReady: keep telling it until it answers.
-var told=setInterval(tell,1000);
+function setCC(on){
+  wantCC=on;
+  if(${dev.highlights.tv.STORE}){ var t=(p&&p.getCurrentTime)?p.getCurrentTime():0; if(p&&p.destroy) p.destroy(); make(t,on); }
+  else tell();
+}
+// The player's frame may load after onReady: keep telling it until it answers (not in the store edition,
+// where nothing in YouTube's frame listens).
+var told=${dev.highlights.tv.STORE}?0:setInterval(tell,1000);
 window.addEventListener('message', function(e){
   var d=e.data; if(!d||typeof d.ralentiQ!=='string') return;
   clearInterval(told); Ralenti.quality(d.ralentiQ, (d.ralentiQs||[]).join(','));

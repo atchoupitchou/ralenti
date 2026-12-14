@@ -63,14 +63,18 @@ fun BlockedDialog(video: Video, country: String?, vpnOn: Boolean, others: Boolea
                 verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 @Composable fun Label(id: Int, bold: Boolean = false) =
                     Text(ctx.getString(id), fontWeight = if (bold) FontWeight.Bold else null, maxLines = 1, softWrap = false)
-                val vpnFirst = vpnOn || !others
+                // The store edition offers no VPN: other versions first, then play anyway.
+                val vpnFirst = !dev.highlights.tv.STORE && (vpnOn || !others)
                 if (vpnFirst) Button(onClick = onVpn, modifier = Modifier.focusRequester(focus), colors = buttonColors(primary = true)) {
                     Label(if (vpnOn) R.string.vpn_change_country else R.string.open_vpn, bold = true)
                 }
                 if (others) Button(onClick = onOtherVersions, modifier = if (vpnFirst) Modifier else Modifier.focusRequester(focus),
                     colors = buttonColors(primary = !vpnFirst)) { Label(R.string.other_versions, bold = !vpnFirst) }
-                if (!vpnFirst) Button(onClick = onVpn, colors = buttonColors()) { Label(R.string.open_vpn) }
-                Button(onClick = onPlayAnyway, colors = buttonColors()) { Label(R.string.play_anyway) }
+                if (!vpnFirst && !dev.highlights.tv.STORE) Button(onClick = onVpn, colors = buttonColors()) { Label(R.string.open_vpn) }
+                Button(onClick = onPlayAnyway, colors = buttonColors(primary = dev.highlights.tv.STORE && !others),
+                    modifier = if (dev.highlights.tv.STORE && !others) Modifier.focusRequester(focus) else Modifier) {
+                    Label(R.string.play_anyway, bold = dev.highlights.tv.STORE && !others)
+                }
             }
         }
     }

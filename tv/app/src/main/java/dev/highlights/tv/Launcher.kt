@@ -18,7 +18,7 @@ object Launcher {
     fun play(ctx: Context, videoId: String, player: String) {
         val uri = Uri.parse("https://www.youtube.com/watch?v=$videoId")
         val order = when (player) {
-            "smarttube" -> SMARTTUBE + YOUTUBE_TV + YOUTUBE
+            "smarttube" -> if (STORE) listOf(YOUTUBE_TV, YOUTUBE) else SMARTTUBE + YOUTUBE_TV + YOUTUBE
             else -> listOf(YOUTUBE_TV, YOUTUBE)
         }
         for (pkg in order.filter { installed(ctx, it) }) {
@@ -49,6 +49,11 @@ object Launcher {
         val uri = Uri.parse(url)
         if (uri.scheme != "https") return  // links come from the feed: no http, intent: or file:
         val pkg = listOf(YOUTUBE_TV, YOUTUBE).firstOrNull { installed(ctx, it) }
+        // The store edition never sends the TV to a browser (many have none, and Play's TV review refuses it).
+        if (STORE && pkg == null) {
+            Toast.makeText(ctx, R.string.install_youtube, Toast.LENGTH_LONG).show()
+            return
+        }
         try {
             ctx.startActivity(Intent(Intent.ACTION_VIEW, uri).apply { pkg?.let { setPackage(it) } }
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -57,7 +62,7 @@ object Launcher {
         }
     }
 
-    fun smartTubeInstalled(ctx: Context) = SMARTTUBE.any { installed(ctx, it) }
+    fun smartTubeInstalled(ctx: Context) = !STORE && SMARTTUBE.any { installed(ctx, it) }
 
     /**
      * Well-known VPN apps. Many (NordVPN included) keep their VpnService private, so the

@@ -69,7 +69,7 @@ internal fun unlockingCountries(feed: Feed, leagues: List<String>, here: String?
 @Composable
 fun CountryScreen(state: UiState, onScope: (Boolean) -> Unit, onOffers: () -> Unit) {
     val ctx = LocalContext.current
-    val apps = remember { Launcher.vpnApps(ctx) }
+    val apps = remember { if (dev.highlights.tv.STORE) emptyList() else Launcher.vpnApps(ctx) }
     // The app chosen in Settings first, else every VPN app found on the TV.
     val targets = apps.filter { it.pkg == state.prefs.vpnPackage }.ifEmpty { apps }.take(3)
     val (locked, best) = remember(state.allFeed, state.feed, state.prefs.leagues, state.country) {
@@ -91,7 +91,8 @@ fun CountryScreen(state: UiState, onScope: (Boolean) -> Unit, onOffers: () -> Un
                 targets.size == 1 -> stringResource(R.string.country_via, targets[0].label)
                 else -> stringResource(R.string.vpn_state_on)
             }
-            Text(via, color = if (state.vpnOn) Accent else Muted, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+            // The store edition says nothing of VPNs: the country, the switch, what is hidden here.
+            if (!dev.highlights.tv.STORE) Text(via, color = if (state.vpnOn) Accent else Muted, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
 
             Spacer(Modifier.height(14.dp))
             Text(stringResource(R.string.country_what).caps(), fontFamily = Condensed, fontSize = 20.sp,
@@ -104,7 +105,7 @@ fun CountryScreen(state: UiState, onScope: (Boolean) -> Unit, onOffers: () -> Un
             if (locked > 0) Text(if (all) pluralStringResource(R.plurals.hidden_locked, locked, locked)
                 else pluralStringResource(R.plurals.hidden_here, locked, locked), color = Muted, fontSize = 14.sp)
 
-            if (best.isNotEmpty()) {
+            if (best.isNotEmpty() && !dev.highlights.tv.STORE) {
                 Spacer(Modifier.height(14.dp))
                 Text(stringResource(R.string.country_more).caps(), fontFamily = Condensed, fontSize = 20.sp,
                     color = Color.White, letterSpacing = 0.8.sp)
@@ -121,7 +122,7 @@ fun CountryScreen(state: UiState, onScope: (Boolean) -> Unit, onOffers: () -> Un
                 }
             }
             Spacer(Modifier.weight(1f))
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (!dev.highlights.tv.STORE) Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 targets.forEachIndexed { i, app ->
                     Button(onClick = { Launcher.openApp(ctx, app.pkg) }, colors = buttonColors(primary = i == 0)) {
                         Text(stringResource(R.string.vpn_on_switch, app.label), fontWeight = if (i == 0) FontWeight.Bold else null)
@@ -133,7 +134,7 @@ fun CountryScreen(state: UiState, onScope: (Boolean) -> Unit, onOffers: () -> Un
                         color = if (targets.isEmpty()) Color.Unspecified else Muted)
                 }
             }
-            if (targets.isNotEmpty()) Text(stringResource(R.string.vpn_on_back), color = Muted, fontSize = 14.sp)
+            if (targets.isNotEmpty() && !dev.highlights.tv.STORE) Text(stringResource(R.string.vpn_on_back), color = Muted, fontSize = 14.sp)
         }
     }
 }

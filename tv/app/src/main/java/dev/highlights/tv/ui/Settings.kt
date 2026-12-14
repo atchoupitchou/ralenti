@@ -574,12 +574,13 @@ fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: (
     BackHandler(enabled = state.prefs.leagues.isEmpty()) {}
     Row(Modifier.fillMaxSize()) {
         Column(
-            Modifier.width(220.dp).fillMaxHeight().background(Panel).padding(horizontal = 14.dp, vertical = 32.dp),
+            Modifier.width(254.dp).fillMaxHeight().background(Panel).padding(start = 48.dp, end = 14.dp, top = 32.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Text(stringResource(R.string.settings), fontFamily = Condensed, fontWeight = FontWeight.ExtraBold,
                 fontSize = 32.sp, color = Color.White, modifier = Modifier.padding(start = 8.dp, bottom = 14.dp))
-            SettingsTab.entries.forEach { t ->
+            // The store edition has no VPN tab.
+            SettingsTab.entries.filter { !(dev.highlights.tv.STORE && it == SettingsTab.Vpn) }.forEach { t ->
                 TabItem(t, selected = t == tab, onFocus = { tab = t }, modifier = Modifier.focusRequester(tabFocus.getValue(t)))
             }
             Spacer(Modifier.weight(1f))
@@ -595,7 +596,7 @@ fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: (
                     SettingsTab.Highlights -> langFirst
                     else -> FocusRequester.Default
                 } } },
-            contentPadding = PaddingValues(horizontal = 36.dp, vertical = 36.dp),
+            contentPadding = PaddingValues(start = 36.dp, end = 48.dp, top = 36.dp, bottom = 36.dp),  // TV safe area
             verticalArrangement = Arrangement.spacedBy(28.dp),
         ) {
             when (tab) {
@@ -689,7 +690,7 @@ private fun LazyListScope.playerTab(state: UiState, update: ((Prefs) -> Prefs) -
         }
     }
     item {
-        val hasSmartTube = Launcher.smartTubeInstalled(LocalContext.current)
+        val hasSmartTube = !dev.highlights.tv.STORE && Launcher.smartTubeInstalled(LocalContext.current)
         Section(stringResource(R.string.play_with), null) {
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 SmallTile(p.player == "auto", stringResource(R.string.player_builtin), stringResource(R.string.player_builtin_h)) { update { it.copy(player = "auto") } }
@@ -700,7 +701,8 @@ private fun LazyListScope.playerTab(state: UiState, update: ((Prefs) -> Prefs) -
             }
         }
     }
-    if (p.player == "auto") item {
+    // The definition is set from inside YouTube's frame, which the store edition does not touch.
+    if (p.player == "auto" && !dev.highlights.tv.STORE) item {
         Section(stringResource(R.string.quality_title),
             stringResource(R.string.quality_h) + "\n" + stringResource(R.string.hw_decoders, VideoCodecs.label().ifEmpty { "—" })) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -753,14 +755,16 @@ private fun LazyListScope.aboutTab(state: UiState, update: ((Prefs) -> Prefs) ->
         val u = state.update
         Section(stringResource(R.string.version), stringResource(R.string.version_h, versionLabel(state))) {
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                // One button that changes, so it keeps the focus when an update is found.
-                Button(onClick = if (u != null) onOpenUpdate else onCheckUpdate, colors = buttonColors(primary = u != null),
-                    modifier = Modifier.focusRequester(first)) {
+                // One button that changes, so it keeps the focus when an update is found. The store edition
+                // is updated by Google Play: no button.
+                if (!dev.highlights.tv.STORE) Button(onClick = if (u != null) onOpenUpdate else onCheckUpdate,
+                    colors = buttonColors(primary = u != null), modifier = Modifier.focusRequester(first)) {
                     Text(if (u != null) stringResource(R.string.update_title, u.version) else stringResource(R.string.update_check),
                         fontWeight = if (u != null) FontWeight.Bold else null)
                 }
                 // The version number leads to what changed.
-                Button(onClick = onNews, colors = buttonColors()) {
+                Button(onClick = onNews, colors = buttonColors(),
+                    modifier = if (dev.highlights.tv.STORE) Modifier.focusRequester(first) else Modifier) {
                     // The number is on the line above: the button only says where it goes.
                     Text(stringResource(R.string.tab_news))
                 }
@@ -888,7 +892,7 @@ private fun LazyListScope.newsTab(state: UiState, update: ((Prefs) -> Prefs) -> 
                     val now = System.currentTimeMillis()
                     presses = if (now - last < 1500) presses + 1 else 1
                     last = now
-                    if (presses >= 7) {
+                    if (presses >= 7 && !dev.highlights.tv.STORE) {  // the store edition has no test channel
                         presses = 0
                         val on = !state.prefs.testChannel
                         update { it.copy(testChannel = on) }
