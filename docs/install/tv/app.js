@@ -1892,6 +1892,9 @@
         ytOnly || blocked ? null : el("div", null,
           el("a", { class: "btn focusable", "data-key": "poster-yt", href: ytUrl(v.id), target: TV ? null : "_blank", rel: "noopener" }, t("web_open_youtube"))))
         : el("div", { class: "play", html: ICON.play })));
+    // Full screen on a TV: OK must reach « Voir sur YouTube », not the shield of a player that cannot play.
+    var pb = TV && tvHost && tvHost.contains(stage) && !tvOff() && stage.querySelector(".poster .btn");
+    if (pb) pb.focus({ preventScroll: true });
   }
 
   function startPlayer(stage, v, cue) {
@@ -1923,6 +1926,7 @@
             startWatch(e.target, stage);
           },
           onStateChange: function (e) {
+            if (TV && e.data === -1 && tvRefusedQuietly(e.target)) return;
             if (e.data === 1) stage.classList.remove("needs-ok");
             if (TV) {
               stage.classList.toggle("paused", e.data === 2);
@@ -1938,6 +1942,18 @@
     });
   }
 
+  /** The kept TV player, given a video its channel keeps for YouTube with loadVideoById, sends no
+   *  onError: it shows YouTube's raw « Vidéo non disponible » and goes back to unstarted, its video data
+   *  carrying an errorCode (UX, 14 Dec: never leave that on screen). Taken as a 150, once per video. */
+  function tvRefusedQuietly(p) {
+    var d = p.getVideoData ? p.getVideoData() : null, id = d && d.errorCode && d.video_id;
+    if (!id) return false;
+    for (var i = 0; i < prefs.failed.length; i++) if (prefs.failed[i][0] === id && prefs.failed[i][2] === prefs.country) return true;
+    if (player.cued === id) player.cued = null;
+    // On screen: our « Voir sur YouTube » poster, or the next version. Preloaded off screen: OK will open YouTube.
+    if (!tvOff() && player.current && player.current.id === id) refused(150); else markFailed(id, 150);
+    return true;
+  }
   /** YouTube refused the current version here (2 bad id, 5 HTML5, 100 gone, 101/150/153 not embeddable or blocked). */
   function refused(code) {
     var v = player.current;
