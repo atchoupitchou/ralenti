@@ -1098,7 +1098,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
             geo = {"one": TEXTS[L]["geo_some"][0], "many": TEXTS[L]["geo_some"][1],
                    "none": TEXTS[L]["geo_none"].replace("{vpn}", vpn), "tag": T("geo_tag"),
                    "official": T("official")}
-            here_html = (f'<section class="here" data-r="{e(region_attr(top))}" '
+            here_html = (f'<section class="here" data-r="{e(region_attr(top))}" data-yt="{e(yt_watch())}" '
                          f'data-geo="{e(json.dumps(geo, ensure_ascii=False))}"><h2>{T("watch")}</h2>{player}'
                          f'<p class="top"><b>{e(FMT.get(top["fmt"], T("video")))}</b> · {e(top["channel"])}'
                          f'{" <span class=tag>" + T("official") + "</span>" if top.get("official") else ""} · '
@@ -1124,6 +1124,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
             rows.append(f'<tr>{cells}<td class="{"ok" if ok else "no"}">{"Oui" if ok else "Non"}</td></tr>')
         else:
             rows.append(f'<tr data-r="{e(region_attr(v))}" data-id="{e(v["id"])}" data-embed="{int(v.get("embed", True))}" '
+                        f'data-opens="{e(yt_opens(v["channel"]))}" '
                         f'data-line="{e(info(v))}">{cells}</tr>')
     checked = [v.get("region_checked") or m.get("checked") for v in vids]
     checked_on = datetime.fromtimestamp(min(c for c in checked if c), timezone.utc).astimezone(tz()) if any(checked) else None
@@ -1243,6 +1244,18 @@ GEO_JS = """
       pl.querySelector("img").src = "https://i.ytimg.com/vi/" + alt.dataset.id + "/hqdefault.jpg";
       pl.setAttribute("aria-label", alt.dataset.line);
       if (after) after.textContent = alt.dataset.line;
+    } else if (pl && ok.length && !alt && !plays(box.dataset.r, cc)) {
+      // Only versions their channel keeps to YouTube play here: the first of them, as « Voir sur YouTube » (UX).
+      var v = ok[0], a = document.createElement("a");
+      a.className = "player ytc"; a.href = "https://www.youtube.com/watch?v=" + v.dataset.id;
+      a.setAttribute("aria-label", v.dataset.line);
+      a.innerHTML = '<img src="https://i.ytimg.com/vi/' + v.dataset.id + '/hqdefault.jpg" alt=""><b class="go"><i class="yt" aria-hidden="true"></i></b>';
+      a.querySelector(".go").appendChild(document.createTextNode(box.dataset.yt || "YouTube"));
+      pl.replaceWith(a);
+      if (after) {
+        after.textContent = v.dataset.line;
+        var o = document.createElement("small"); o.className = "yto"; o.textContent = v.dataset.opens; after.appendChild(o);
+      }
     }
   }).catch(function () {});
 })();
