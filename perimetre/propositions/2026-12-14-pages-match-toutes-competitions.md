@@ -124,3 +124,7 @@ Ce oui ne couvre pas la publication. Il faut d'abord la maquette d'ux, le choix 
 2026-12-14, l'utilisateur, directement : « oui, découpe par ligue et publie les 4 autres. » Ligue des nations :
 journées découpées par ligue A, B, C, D, puisque les matchs de ligue D à une seule version bloquaient
 toute la journée. Saudi Pro League, J1, MLS et Süper Lig sont publiées sans attendre.
+
+2026-12-14 : Saudi Pro League, J1, MLS et Süper Lig publiées par android (15 compétitions sur /match/).
+Ligue des nations découpée par ligue A–D (156 pages, bon d'ux sur 00e4f4b) ; l'utilisateur, via ux :
+« oui et oui » pour l'ouvrir.
