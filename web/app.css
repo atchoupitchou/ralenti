@@ -172,7 +172,6 @@ html.tv .stage .shield:focus { box-shadow: inset 0 0 0 .3rem #fff; border-radius
 .stage.needs-ok .shield { background: rgba(0, 0, 0, .55); display: flex; align-items: center; justify-content: center; }
 .stage.needs-ok .shield .play { display: flex; width: 6rem; height: 6rem; border-radius: 50%; background: var(--accent); align-items: center; justify-content: center; }
 .stage.needs-ok .shield .play svg { width: 3rem; height: 3rem; fill: var(--on-accent); margin-left: .3rem; }
-.stage.full { position: fixed; inset: 0; top: 0; left: 0; right: 0; bottom: 0; z-index: 50; margin: 0; border-radius: 0; aspect-ratio: auto; padding: 0; height: auto; max-width: none; }
 /* A phone turned sideways: the video fills the screen; the rest is a scroll away. */
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 999px) {
   .game .stage { aspect-ratio: auto; height: 100vh; height: 100dvh; max-width: none; margin: 0 calc(-1 * var(--pad)); margin: 0 calc(-1 * max(var(--pad), var(--safe-left))) 0 calc(-1 * max(var(--pad), var(--safe-left))); border-radius: 0; }
