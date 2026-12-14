@@ -167,6 +167,9 @@ fun dayMonth(epochSec: Long, locale: Locale = dev.highlights.tv.data.digitsLocal
     else SimpleDateFormat("d MMMM", locale).format(d)
 }
 
-/** « Home vs Away » with each team isolated: in Arabic the home team then reads first, on the right, as in the
- *  hero; left to right nothing changes (UX). */
-fun versus(home: String, away: String, sep: String = "vs") = "\u2068$home\u2069 $sep \u2068$away\u2069"
+/** « Home vs Away » with each team isolated: in Arabic the home team then reads first, on the right, as on the
+ *  match pages (the user, 14 Dec 2026); left to right nothing changes (UX). In Arabic the line opens with a
+ *  right-to-left mark: Compose takes the direction from the first strong letter outside the isolates, and « vs »
+ *  would turn the line left to right, the home team on the left. */
+fun versus(home: String, away: String, sep: String = "vs") =
+    (if (arabic()) "\u200f" else "") + "\u2068$home\u2069 $sep \u2068$away\u2069"
