@@ -948,6 +948,11 @@ html.tv .tvc.tvl:focus .t2 { color: #555; }
 /* Its background runs on under the message (padding below, pulled back by the margin), the roundels centred above. */
 .poster.spoilfree.with-msg { overflow: hidden; }
 .poster.spoilfree.with-msg > .nospoil { position: relative; inset: auto; flex: 1 1 auto; min-height: 0; padding-bottom: 400px; margin-bottom: -400px; }
+/* The roundels no taller than the space left above the message, with ~8 px above and below (UX: on a phone, with
+   « Regarder sur YouTube », they touched the top). The space is a size container; its height without the padding. */
+.poster.spoilfree.with-msg > .nospoil { container-type: size; }
+.poster.spoilfree.with-msg .nospoil .crest { --d: min(22cqw, 96px, calc(100cqh - 16px));
+  width: var(--d); height: var(--d); max-width: none; max-height: none; }
 .poster.spoilfree.with-msg > .msg { position: relative; inset: auto; flex: none; padding-top: 12px; background: none; }
 .poster.spoilfree.blocked > .msg { align-self: center; width: max-content; max-width: calc(100% - 32px); margin: 0 auto 16px; padding: 8px 16px;
   background: rgba(0,0,0,.8); }
