@@ -501,24 +501,33 @@ internal fun playerHtml(id: String, quality: String, subtitles: Boolean, lang: S
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 var p;
-function onYouTubeIframeAPIReady(){
+function onYouTubeIframeAPIReady(){ make(0, $subtitles); }
+// [cc]: the store edition's subtitles, by the iframe's official parameters in the viewer's language; changing
+// them builds the player again where it was (setCC below), since nothing else may reach into YouTube's frame.
+function make(start, cc){
+  if(!document.getElementById('p')){ var d=document.createElement('div'); d.id='p'; document.body.appendChild(d); }
+  var vars={autoplay:1,controls:${if (touch) 1 else 0},disablekb:1,fs:0,rel:0,iv_load_policy:3,playsinline:1};
+  if(${dev.highlights.tv.STORE}){ vars.hl='$lang'; vars.cc_lang_pref='$lang'; if(cc) vars.cc_load_policy=1; if(start>0) vars.start=Math.floor(start); }
   p=new YT.Player('p',{videoId:'$id',
-    playerVars:{autoplay:1,controls:${if (touch) 1 else 0},disablekb:1,fs:0,rel:0,iv_load_policy:3,playsinline:1${
-        // The store edition: subtitles by the iframe's official parameters, in the viewer's language.
-        if (dev.highlights.tv.STORE) ",hl:'$lang',cc_lang_pref:'$lang'" + if (subtitles) ",cc_load_policy:1" else "" else ""}},
+    playerVars:vars,
     events:{
       onReady:function(e){ Ralenti.ready(); e.target.playVideo(); },
       onStateChange:function(e){ Ralenti.state(e.data); },
       onError:function(e){ Ralenti.error(e.data); }
     }});
-  setInterval(function(){ if(p&&p.getCurrentTime) Ralenti.time(p.getCurrentTime()||0,p.getDuration()||0); },500);
 }
+setInterval(function(){ if(p&&p.getCurrentTime) Ralenti.time(p.getCurrentTime()||0,p.getDuration()||0); },500);
 var wantQ='$quality', wantCC=$subtitles;
 function tell(){ var f=document.querySelector('iframe'); if(f) f.contentWindow.postMessage({ralentiWant:wantQ, ralentiCC:wantCC, ralentiLang:'$lang'},'*'); }
 function setQ(q){ wantQ=q; tell(); }
-function setCC(on){ wantCC=on; tell(); }
-// The player's frame may load after onReady: keep telling it until it answers.
-var told=setInterval(tell,1000);
+function setCC(on){
+  wantCC=on;
+  if(${dev.highlights.tv.STORE}){ var t=(p&&p.getCurrentTime)?p.getCurrentTime():0; if(p&&p.destroy) p.destroy(); make(t,on); }
+  else tell();
+}
+// The player's frame may load after onReady: keep telling it until it answers (not in the store edition,
+// where nothing in YouTube's frame listens).
+var told=${dev.highlights.tv.STORE}?0:setInterval(tell,1000);
 window.addEventListener('message', function(e){
   var d=e.data; if(!d||typeof d.ralentiQ!=='string') return;
   clearInterval(told); Ralenti.quality(d.ralentiQ, (d.ralentiQs||[]).join(','));
