@@ -944,6 +944,9 @@ html:not(.tv) .place-btn::before, html:not(.tv) .scope-switch::before, html:not(
 /* Under the site's bar, the old first-visit screens don't show their own logo (one logo, UX). */
 .sb ~ #app .onb-logo { display: none; }
 /* The site's bar on /web: the app's width and margins, its logo over 📍 and « Regarder » ending over ⚙ (the user: « 1, alignée sur l'appli »). */
+/* The bar already keeps clear of the iPhone's notch (padding-top: env(safe-area-inset-top)): under it the app's rows
+   don't add that margin again (UX, 14 Dec 2026: a 60 px blank, then a blurred band over 📍 when scrolled). */
+.sb ~ #app { --safe-top: 0px; }
 header.sb .sb-row { max-width: 1440px; padding-left: max(var(--pad), var(--safe-left)); padding-right: max(var(--pad), var(--safe-right)); }
 
 /* Settings in the browser (the user, 11 Dec 2026): the app's width and margins, as the site's bar; the texts keep
