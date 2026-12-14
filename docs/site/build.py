@@ -2348,8 +2348,8 @@ def leagues_with_pages() -> set[str]:
     """The leagues that have match pages: those the crawler gathers games for (backend/highlights/matches.py),
     whose folders docs/site/matches.py turns into /match/<key>/."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "backend"))
-    from highlights.matches import COMPETITIONS, UEFA_GAMES
-    return set(COMPETITIONS) | set(UEFA_GAMES)
+    from highlights.matches import ALL
+    return set(ALL)
 
 
 # « Les compétitions » (UX's option A, the user 2026-12-14: « la A, confie et publie dès ton bon »): football in five
