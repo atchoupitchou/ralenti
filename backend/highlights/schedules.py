@@ -194,7 +194,7 @@ def tff_score(mid: str) -> tuple[int, int] | None:
     import re
     req = urllib.request.Request(f"https://www.tff.org/Default.aspx?pageID=29&macID={mid}",
                                  headers={"User-Agent": "Mozilla/5.0 (ralenti)"})
-    with urllib.request.urlopen(req, timeout=30) as r:
+    with urllib.request.urlopen(req, timeout=10) as r:
         page = r.read().decode("utf-8", "replace")
     home = re.search(r'lblTakim1Skor"[^>]*>\s*(\d+)\s*<', page)
     # The away score has no id of its own: the first number after the away team's link, before the match code.
@@ -215,7 +215,9 @@ def _confirmed(db: sqlite3.Connection, mid: str, score: tuple[int, int], budget:
     try:
         got = tff_score(mid)
     except (urllib.error.URLError, TimeoutError, ValueError) as exc:
-        log.warning("tff.org %s: %s", mid, exc)
+        # tff.org down: no more reports this run (14 Dec 2026, each try took 2 minutes and the run hit its 20).
+        log.warning("tff.org %s: %s; no more reports this run", mid, exc)
+        budget[0] = 0
         return False
     if got is None:
         return False
