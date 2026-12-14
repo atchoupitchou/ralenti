@@ -1961,11 +1961,11 @@ INDEX_CSS = """
 .r { display: grid; grid-template-columns: 2rem 1fr auto; grid-template-rows: auto auto; column-gap: .7rem; align-items: center;
   padding: .38rem .5rem; border-radius: 8px; border-inline-start: 3px solid transparent; color: inherit; text-decoration: none; }
 .r:hover { background: #ffffff0d; } .r .bd { grid-row: 1 / 3; width: 1.7rem; height: 1.7rem; font-size: .6rem; border-radius: 6px; }
-.r .nm b { font-weight: 700; color: #fff; } .r .nm i { font-style: normal; font-size: .7rem; color: var(--accent); font-weight: 600; margin-inline-start: .4rem; }
-.r .nx { grid-column: 2; font-size: .84rem; color: #9aa59f; } .r .nx.d { color: #6f7d75; }
-.r .nx em { font-style: normal; color: #0A1610; background: var(--accent); border-radius: 99px; padding: 0 .4rem; font-size: .7rem; font-weight: 700; margin-inline-start: .25rem; }
-.r .ar { grid-column: 3; grid-row: 1 / 3; color: var(--accent); } .r.me { border-inline-start-color: var(--accent); background: #ffffff08; }
-.clb-big .gc { display: inline-flex; align-items: center; gap: .4rem; padding: .35rem .75rem .35rem .4rem; }
+.r .rm b { font-weight: 700; color: #fff; } .r .rm i { font-style: normal; font-size: .7rem; color: var(--accent); font-weight: 600; margin-inline-start: .4rem; }
+.r .rn { grid-column: 2; font-size: .84rem; color: #9aa59f; } .r .rn.d { color: #6f7d75; }
+.r .rn em { font-style: normal; color: #0A1610; background: var(--accent); border-radius: 99px; padding: 0 .4rem; font-size: .7rem; font-weight: 700; margin-inline-start: .25rem; }
+.r .ra { grid-column: 3; grid-row: 1 / 3; color: var(--accent); } .r.me { border-inline-start-color: var(--accent); background: #ffffff08; }
+.clb-big .gc { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .7rem .3rem .35rem; font-size: .9rem; border-radius: 8px; }
 @media (max-width: 640px) {
   .ihd { grid-template-columns: 1fr; } .ihd h1 { font-size: 1.75rem; }
   .toc { display: flex; flex-direction: column; } .cg.home { order: -1; }
@@ -2094,8 +2094,8 @@ def index_page(leagues: list[dict]) -> str:
     followed = len(APP_LEAGUES)
     # One line (UX's « sommaire »): the competitions here beside those the app follows, the games, how fresh.
     if fr:
-        syn = (f'<p class="syn2">{len(leagues)} compétition{"s ont leurs" if len(leagues) > 1 else " a ses"} pages ici · '
-               f'l’appli en suit {followed} · <b>{n_games} matchs</b> · mis à jour toutes les 15 min</p>')
+        syn = (f'<p class="syn2">{len(leagues)} compétition{"s" if len(leagues) > 1 else ""} · l’appli en suit {followed} · '
+               f'<b>{n_games} matchs</b> · mis à jour toutes les 15 min</p>')
     else:
         syn = (f'<p class="syn2">{plural("comp_here", len(leagues), k=followed)} · <b>{plural("n_games", n_games)}</b> · '
                f'{T("updated")}</p>')
@@ -2151,12 +2151,12 @@ def index_page(leagues: list[dict]) -> str:
             soon = any(c["status"] in ("SCHEDULED", "TIMED", "IN_PLAY", "PAUSED") and when(c["date"]) < now + timedelta(days=7)
                        for c in cs)
             nxt = f'{e(short_label(round_label(cs[0])))} · {date_span(cs)}' + (f' <em>{e(week_tag)}</em>' if soon else "")
-            cls = "nx"
+            cls = "rn"
         else:
-            nxt, cls = e("Saison terminée" if fr else T("season_over")), "nx d"
+            nxt, cls = e("Saison terminée" if fr else T("season_over")), "rn d"
         return (f'<a class="r{" me" if x in near else ""}" href="{P()}/match/{lg}/">{badge(lg)}'
-                f'<span class="nm"><b>{e(league_names(lg)[0])}</b>{tag}</span><span class="{cls}">{nxt}</span>'
-                f'<span class="ar" aria-hidden="true">{"‹" if rtl() else "›"}</span></a>')
+                f'<span class="rm"><b>{e(league_names(lg)[0])}</b>{tag}</span><span class="{cls}">{nxt}</span>'
+                f'<span class="ra" aria-hidden="true">{"‹" if rtl() else "›"}</span></a>')
 
     groups = []
     for g, _ in site_build.FOOTBALL_GROUPS:
