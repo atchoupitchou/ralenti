@@ -93,7 +93,7 @@ fun MatchScreen(m: Match, fmt: String?, state: UiState, actions: Actions) {
                     shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(12.dp)),
                     colors = rowColors(),
                     border = rowBorder(),
-                    scale = ClickableSurfaceDefaults.scale(focusedScale = 1.02f),
+                    scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),  // full width: growing would cross the 48 dp TV safe area; the frame shows the focus
                 ) {
                     Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(18.dp)) {

@@ -135,11 +135,13 @@ private class Shelf(
 private class LeagueTile(val league: League, val last: Match, val games: Int)
 
 // Screen split about 40 / 30 / 30: banner (tabs + focused game), then two rows of five cards.
-private val HERO_HEIGHT = 206.dp
+private val HERO_HEIGHT = 221.dp
 private val BACKDROP_H = 300.dp  // the picture runs on behind the first row, fading out
 private val CARD_W = 150.dp
 private val CARD_GAP = 12.dp
-private val RAIL_W = 76.dp
+// TV safe area (Google's TV quality guidelines, the user via t1w 14 Dec 2026): nothing that matters within
+// 48 dp of the left and right edges or 27 dp of the top and bottom; rows of cards still scroll to the edge.
+private val RAIL_W = 112.dp
 private val EDGE = 28.dp          // left edge of the content, right of the rail
 
 @Composable
@@ -342,12 +344,12 @@ private fun Rail(leagues: List<League>, selected: String?, expanded: Boolean, on
                  modifier: Modifier, onAdd: () -> Unit, onSelect: (String?) -> Unit) {
     val current = remember { FocusRequester() }
     Column(
-        modifier.fillMaxHeight().width(if (expanded) 260.dp else RAIL_W)
+        modifier.fillMaxHeight().width(if (expanded) 296.dp else RAIL_W)
             .background(if (expanded) Panel else Bg)
             .onFocusChanged { onExpanded(it.hasFocus) }
             .focusProperties { enter = { current } }
             .focusGroup()
-            .padding(horizontal = 12.dp, vertical = 22.dp),
+            .padding(start = 48.dp, end = 12.dp, top = 28.dp, bottom = 28.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Box(Modifier.height(40.dp).padding(start = 9.dp), contentAlignment = Alignment.CenterStart) {
@@ -409,7 +411,7 @@ private fun RailItem(expanded: Boolean, selected: Boolean, label: String, onClic
 
 @Composable
 private fun TopBar(state: UiState, actions: Actions, clubs: Pair<String, () -> Unit>? = null) {
-    Row(Modifier.fillMaxWidth().padding(start = EDGE, end = 36.dp, top = 12.dp, bottom = 2.dp),
+    Row(Modifier.fillMaxWidth().padding(start = EDGE, end = 48.dp, top = 27.dp, bottom = 2.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         // Nothing above this row: Up stays put instead of jumping into the rail.
         val top = Modifier.focusProperties { up = FocusRequester.Cancel }
@@ -614,7 +616,7 @@ private fun LeagueTileCard(t: LeagueTile, onClick: () -> Unit) {
 private fun WelcomeLine(count: Int) {
     val ctx = LocalContext.current
     val arrow = if (LocalLayoutDirection.current == LayoutDirection.Rtl) "▶" else "◀"
-    Row(Modifier.padding(start = EDGE, end = 36.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically,
+    Row(Modifier.padding(start = EDGE, end = 48.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         Text(ctx.resources.getQuantityString(R.plurals.welcome_ready, count, count), color = Color.White, fontSize = 16.sp,
             maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))

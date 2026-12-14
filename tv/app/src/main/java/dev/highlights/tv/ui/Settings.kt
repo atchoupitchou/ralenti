@@ -574,7 +574,7 @@ fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: (
     BackHandler(enabled = state.prefs.leagues.isEmpty()) {}
     Row(Modifier.fillMaxSize()) {
         Column(
-            Modifier.width(220.dp).fillMaxHeight().background(Panel).padding(horizontal = 14.dp, vertical = 32.dp),
+            Modifier.width(254.dp).fillMaxHeight().background(Panel).padding(start = 48.dp, end = 14.dp, top = 32.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Text(stringResource(R.string.settings), fontFamily = Condensed, fontWeight = FontWeight.ExtraBold,
@@ -596,7 +596,7 @@ fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: (
                     SettingsTab.Highlights -> langFirst
                     else -> FocusRequester.Default
                 } } },
-            contentPadding = PaddingValues(horizontal = 36.dp, vertical = 36.dp),
+            contentPadding = PaddingValues(start = 36.dp, end = 48.dp, top = 36.dp, bottom = 36.dp),  // TV safe area
             verticalArrangement = Arrangement.spacedBy(28.dp),
         ) {
             when (tab) {
