@@ -59,7 +59,7 @@ T: dict[str, dict[str, str]] = {
         versions_cap="Toutes les versions d’un match, la meilleure pour toi en premier.",
         player_alt="Les réglages de lecture : lecteur, définition, sous-titres",
         player_cap="La lecture se fait dans l’appli quand la chaîne le permet, sinon dans YouTube. Sans sous-titres sauf si tu les veux, et en 1080p sur Android TV.",
-        cov="Football, basket et rugby, pour l’instant. Tu choisis les tiennes à la première ouverture.",
+        cov="Football, basket et rugby : {n} compétitions. À la première ouverture, Ralenti garde celles de ton pays ; tu ajoutes les autres dans les Réglages.",
         cov_t="Les compétitions",
         phone="La même appli s’installe sur un téléphone Android. Le fil range les matchs par jour, avec un "
               "filtre par ligue et par format. Sur la page d’un match, la vidéo est en haut et les autres "
@@ -182,7 +182,7 @@ T: dict[str, dict[str, str]] = {
         versions_cap="Every version of a game, the best for you first.",
         player_alt="Playback settings: player, definition, subtitles",
         player_cap="Videos play in the app when the channel allows it, otherwise in YouTube. No subtitles unless you want them, and in 1080p on Android TV.",
-        cov="Football, basketball and rugby, for now. You pick yours the first time you open the app.",
+        cov="Football, basketball and rugby: {n} competitions. The first time you open it, Ralenti keeps your country’s; you add the others in Settings.",
         cov_t="The competitions",
         phone="The same app installs on an Android phone. The feed sorts games by day, with a filter per league"
               " and per format. On a game’s page, the video is on top and the other versions below. Turn the "
@@ -305,7 +305,7 @@ T: dict[str, dict[str, str]] = {
         versions_cap="Alle Versionen eines Spiels, die beste für dich zuerst.",
         player_alt="Die Wiedergabe-Einstellungen: Player, Auflösung, Untertitel",
         player_cap="Die Videos laufen in der App, wenn der Kanal es erlaubt, sonst in YouTube. Ohne Untertitel, außer du willst sie, und in 1080p auf Android TV.",
-        cov="Fußball, Basketball und Rugby, vorerst. Du wählst deine beim ersten Öffnen.",
+        cov="Fußball, Basketball und Rugby: {n} Wettbewerbe. Beim ersten Öffnen behält Ralenti die deines Landes; die anderen fügst du in den Einstellungen hinzu.",
         cov_t="Die Wettbewerbe",
         phone="Dieselbe App lässt sich auf einem Android-Handy installieren. Der Feed ordnet die Spiele nach "
               "Tag, mit einem Filter pro Liga und pro Format. Auf der Seite eines Spiels ist das Video oben und"
@@ -432,7 +432,7 @@ T: dict[str, dict[str, str]] = {
         versions_cap="Todas las versiones de un partido, la mejor para ti primero.",
         player_alt="Los ajustes de reproducción: reproductor, definición, subtítulos",
         player_cap="Los vídeos se ven en la app cuando el canal lo permite; si no, en YouTube. Sin subtítulos salvo que los quieras, y en 1080p en Android TV.",
-        cov="Fútbol, baloncesto y rugby, por ahora. Eliges las tuyas la primera vez que abres la app.",
+        cov="Fútbol, baloncesto y rugby: {n} competiciones. La primera vez que la abres, Ralenti se queda con las de tu país; las demás las añades en Ajustes.",
         cov_t="Las competiciones",
         phone="La misma app se instala en un móvil Android. El feed ordena los partidos por día, con un filtro "
               "por liga y por formato. En la página de un partido, el vídeo está arriba y las otras versiones "
@@ -555,7 +555,7 @@ T: dict[str, dict[str, str]] = {
         versions_cap="Tutte le versioni di una partita, la migliore per te per prima.",
         player_alt="Le impostazioni di riproduzione: player, definizione, sottotitoli",
         player_cap="I video si guardano nell’app quando il canale lo consente, altrimenti su YouTube. Senza sottotitoli a meno che tu non li voglia, e in 1080p su Android TV.",
-        cov="Calcio, basket e rugby, per ora. Scegli le tue alla prima apertura.",
+        cov="Calcio, basket e rugby: {n} competizioni. Alla prima apertura Ralenti tiene quelle del tuo paese; le altre le aggiungi nelle Impostazioni.",
         cov_t="Le competizioni",
         phone="La stessa app si installa su uno smartphone Android. Il feed ordina le partite per giorno, con "
               "un filtro per lega e per formato. Nella pagina di una partita, il video è in alto e le altre "
@@ -679,7 +679,7 @@ T: dict[str, dict[str, str]] = {
         versions_cap="Todas as versões de um jogo, a melhor para ti primeiro.",
         player_alt="As definições de reprodução: leitor, resolução, legendas",
         player_cap="Os vídeos veem-se na app quando o canal o permite; caso contrário, no YouTube. Sem legendas a não ser que as queiras, e em 1080p na Android TV.",
-        cov="Futebol, basquetebol e râguebi, por agora. Escolhes as tuas na primeira vez que abres a app.",
+        cov="Futebol, basquetebol e râguebi: {n} competições. Na primeira vez que abres a app, o Ralenti fica com as do teu país; as outras acrescentas nas Definições.",
         cov_t="As competições",
         phone="A mesma app instala-se num telemóvel Android. O feed organiza os jogos por dia, com um filtro "
               "por liga e por formato. Na página de um jogo, o vídeo fica em cima e as outras versões por "
@@ -796,7 +796,7 @@ T: dict[str, dict[str, str]] = {
         versions_cap='Todas as versões de um jogo, a melhor para você primeiro.',
         player_alt='As configurações de reprodução: player, resolução, legendas',
         player_cap="Os vídeos rodam no app quando o canal permite; senão, no YouTube. Sem legendas a não ser que você queira, e em 1080p na Android TV.",
-        cov='Futebol, basquete e rúgbi, por enquanto. Você escolhe as suas na primeira vez que abre o app.',
+        cov="Futebol, basquete e rúgbi: {n} competições. Na primeira vez que você abre o app, o Ralenti fica com as do seu país; as outras você adiciona nas Configurações.",
         cov_t='As competições',
         phone='O mesmo app instala em um celular Android. O feed organiza os jogos por dia, com um filtro por liga e por formato. Na página de um jogo, o vídeo fica em cima e as outras versões embaixo. Gire o celular para ver em tela cheia.',
         phone_t='Também no celular',
@@ -906,7 +906,7 @@ T: dict[str, dict[str, str]] = {
         versions_cap="ทุกเวอร์ชันของแมตช์ เวอร์ชันที่เหมาะกับคุณที่สุดขึ้นก่อน",
         player_alt="การตั้งค่าการเล่น: เครื่องเล่น ความละเอียด คำบรรยาย",
         player_cap="วิดีโอเล่นในแอปเมื่อช่องอนุญาต ไม่เช่นนั้นจะเปิดใน YouTube ไม่มีคำบรรยายถ้าคุณไม่ต้องการ และความละเอียด 1080p บน Android TV",
-        cov="ตอนนี้มีฟุตบอล บาสเกตบอล และรักบี้ คุณเลือกรายการที่ติดตามได้ตั้งแต่เปิดแอปครั้งแรก",
+        cov="ฟุตบอล บาสเกตบอล และรักบี้ รวม {n} รายการ เมื่อเปิดครั้งแรก Ralenti จะเก็บรายการของประเทศคุณไว้ ส่วนรายการอื่นเพิ่มได้ในการตั้งค่า",
         cov_t="รายการแข่งขัน",
         phone="แอปเดียวกันติดตั้งบนมือถือ Android ได้ หน้าฟีดเรียงแมตช์ตามวัน มีตัวกรองตามลีกและตามรูปแบบ"
               " ในหน้าของแต่ละแมตช์ วิดีโออยู่ด้านบน เวอร์ชันอื่นอยู่ด้านล่าง หมุนมือถือเป็นแนวนอนเพื่อดูเต็มจอ",
@@ -1029,7 +1029,7 @@ T: dict[str, dict[str, str]] = {
         versions_cap="Mọi bản video của một trận, bản hợp với bạn nhất ở đầu.",
         player_alt="Cài đặt phát video: trình phát, độ phân giải, phụ đề",
         player_cap="Video phát ngay trong ứng dụng khi kênh cho phép, nếu không thì mở trong YouTube. Không phụ đề trừ khi bạn muốn, và ở 1080p trên Android TV.",
-        cov="Hiện có bóng đá, bóng rổ và bóng bầu dục. Bạn chọn giải của mình ngay lần đầu mở ứng dụng.",
+        cov="Bóng đá, bóng rổ và bóng bầu dục: {n} giải đấu. Lần đầu mở, Ralenti giữ các giải của nước bạn; bạn thêm các giải khác trong Cài đặt.",
         cov_t="Các giải đấu",
         phone="Cùng ứng dụng đó cài được trên điện thoại Android. Bảng tin xếp các trận theo ngày, có bộ lọc theo"
               " giải và theo định dạng. Ở trang của mỗi trận, video ở trên và các bản khác ở dưới. Xoay ngang"
@@ -1157,7 +1157,7 @@ T: dict[str, dict[str, str]] = {
         versions_cap="Alle versies van een wedstrijd, de beste voor jou eerst.",
         player_alt="Afspeelinstellingen: speler, resolutie, ondertitels",
         player_cap="Video’s spelen in de app af als het kanaal dat toestaat, anders in YouTube. Zonder ondertitels tenzij je ze wilt, en in 1080p op Android TV.",
-        cov="Voetbal, basketbal en rugby, voorlopig. Je kiest de jouwe de eerste keer dat je de app opent.",
+        cov="Voetbal, basketbal en rugby: {n} competities. De eerste keer houdt Ralenti die van jouw land; de andere voeg je toe in Instellingen.",
         cov_t="De competities",
         phone="Dezelfde app werkt op een Android-telefoon. De feed zet de wedstrijden per dag, met een filter "
               "per competitie en per vorm. Op de pagina van een wedstrijd staat de video bovenaan en de andere "
@@ -1279,7 +1279,7 @@ T: dict[str, dict[str, str]] = {
         versions_cap="Bir maçın tüm versiyonları, sana en uygun olan önce.",
         player_alt="Oynatma ayarları: oynatıcı, çözünürlük, altyazı",
         player_cap="Videolar, kanal izin verdiğinde uygulamada, aksi halde YouTube’da oynar. Sen istemedikçe altyazısız, Android TV’de 1080p.",
-        cov="Şimdilik futbol, basketbol ve ragbi. Uygulamayı ilk açtığında kendi turnuvalarını seçersin.",
+        cov="Futbol, basketbol ve ragbi: {n} turnuva. Uygulamayı ilk açtığında Ralenti ülkenin turnuvalarını tutar; diğerlerini Ayarlar’dan eklersin.",
         cov_t="Turnuvalar",
         phone="Aynı uygulama Android telefona da kurulur. Akış maçları güne göre sıralar, her turnuva ve her biçim "
               "için bir filtreyle. Bir maçın sayfasında video üstte, diğer versiyonlar altta. Tam ekran izlemek "
@@ -1404,8 +1404,7 @@ T: dict[str, dict[str, str]] = {
         versions_cap="Όλες οι εκδόσεις ενός αγώνα, πρώτα η καλύτερη για σένα.",
         player_alt="Ρυθμίσεις αναπαραγωγής: πρόγραμμα αναπαραγωγής, ανάλυση, υπότιτλοι",
         player_cap="Τα βίντεο παίζουν μέσα στην εφαρμογή όταν το επιτρέπει το κανάλι, αλλιώς στο YouTube. Χωρίς υπότιτλους εκτός αν τους θέλεις, και σε 1080p στο Android TV.",
-        cov="Ποδόσφαιρο, μπάσκετ και ράγκμπι, προς το παρόν. Διαλέγεις τα δικά σου την πρώτη φορά που ανοίγεις "
-            "την εφαρμογή.",
+        cov="Ποδόσφαιρο, μπάσκετ και ράγκμπι: {n} διοργανώσεις. Την πρώτη φορά, το Ralenti κρατά αυτές της χώρας σου· τις άλλες τις προσθέτεις στις Ρυθμίσεις.",
         cov_t="Οι διοργανώσεις",
         phone="Η ίδια εφαρμογή εγκαθίσταται σε κινητό Android. Η ροή ταξινομεί τους αγώνες ανά ημέρα, με ένα "
               "φίλτρο ανά λίγκα και ανά μορφή. Στη σελίδα ενός αγώνα, το βίντεο είναι πάνω και οι άλλες "
@@ -1526,7 +1525,7 @@ T: dict[str, dict[str, str]] = {
         versions_cap="كل نسخ المباراة، والأنسب لك أولًا.",
         player_alt="إعدادات التشغيل: المشغّل، الدقة، الترجمة",
         player_cap="تعمل الفيديوهات داخل التطبيق عندما تسمح القناة بذلك، وإلا ففي YouTube. بدون ترجمة إلا إذا أردتها، وبدقة 1080p على Android TV.",
-        cov="كرة القدم وكرة السلة والرغبي، حاليًا. تختار ما يناسبك عند فتح التطبيق أول مرة.",
+        cov="كرة القدم وكرة السلة والرغبي: {n} مسابقة. عند فتح التطبيق أول مرة، يحتفظ Ralenti بمسابقات بلدك، وتضيف الأخرى من الإعدادات.",
         cov_t="المسابقات",
         phone="التطبيق نفسه يُثبَّت على هاتف Android. القائمة ترتّب المباريات حسب اليوم، مع فلتر لكل دوري"
               " ولكل صيغة. في صفحة المباراة، الفيديو في الأعلى والنسخ الأخرى في الأسفل. أدِر الهاتف أفقيًا"
@@ -1645,7 +1644,7 @@ T: dict[str, dict[str, str]] = {
         versions_cap="試合のすべてのバージョン。あなたに最適なものが最初に。",
         player_alt="再生の設定：プレーヤー、画質、字幕",
         player_cap="チャンネルが許可していれば動画はアプリ内で、そうでなければYouTubeで再生されます。字幕は必要なときだけ。Android TVでは1080p。",
-        cov="今のところサッカー、バスケットボール、ラグビー。初めてアプリを開いたときに選びます。",
+        cov="サッカー、バスケットボール、ラグビーの{n}大会。初めて開いたときは、あなたの国の大会を表示します。ほかの大会は設定で追加できます。",
         cov_t="大会",
         phone="同じアプリがAndroidスマートフォンにもインストールできます。フィードは試合を日ごとに並べ、"
               "リーグと形式ごとにフィルターできます。試合のページでは、上に動画、下にほかのバージョン。"
@@ -1906,10 +1905,25 @@ $device_css
   /* On the root, for a browser in another language: a bar offering its own page. */
 
   /* Every competition, by sport. */
-  .sports { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin-top: 1.6rem; }
+  /* Football in groups on the left, the other sports stacked on the right, each box as tall as its content (UX's A). */
+  .sports { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin-top: 1.6rem; align-items: start; }
+  @media (min-width: 56rem) { .sports { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+  .sports .side { display: grid; gap: inherit; }
   .sport { background: var(--panel); border-radius: var(--radius); padding: 1.3rem 1.4rem; }
+  .sport h3 small { color: var(--muted); font: 600 1rem/1 Barlow, system-ui, sans-serif; margin-inline-start: .3rem; }
+  .sport h4 { margin: 0 0 .5rem; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .sport .grp + .grp { margin-top: 1.1rem; }
   .sport ul { list-style: none; padding: 0; margin: .6rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem; }
-  .sport li { background: var(--panel2); border-radius: 999px; padding: .25rem .75rem; font-size: .95rem; }
+  .sport .grp ul { margin: 0; }
+  .sport li { display: flex; }
+  .sport li, .sport li a { align-items: center; gap: .45rem; background: var(--panel2); border-radius: 999px; padding: .3rem .8rem; font-size: .95rem; }
+  .sport li:has(a) { padding: 0; background: none; }
+  .sport li a { display: flex; color: inherit; text-decoration: none; box-shadow: inset 0 0 0 1px #3A5245; }
+  .sport li a i { font-style: normal; color: var(--accent); }
+  @media (hover: hover) { .sport li a:hover { box-shadow: inset 0 0 0 1.5px var(--accent); } }
+  .sport li a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sport .fl { width: 20px; height: 15px; border-radius: 2px; flex: none; object-fit: cover; }
+  .sport span.fl { width: auto; height: auto; line-height: 1; }
   .about { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.6rem, 1rem + 2vw, 3rem); align-items: start; }
   @media (min-width: 60rem) { .about { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); } }
   .about-head h2 { margin-bottom: .8rem; }
@@ -2160,7 +2174,7 @@ $suggest
     const rank = list => list.forEach((el, i) => { el.style.setProperty("--i", Math.min(i, 4)); io.observe(el); });
     document.querySelectorAll("main > section").forEach(s => {
       rank([...s.children]);
-      s.querySelectorAll(".cards, .pair, .phones, .sports").forEach(g => rank([...g.querySelectorAll(":scope > .card, :scope > figure, :scope > .sport")]));
+      s.querySelectorAll(".cards, .pair, .phones, .sports").forEach(g => rank([...g.querySelectorAll(":scope > .card, :scope > figure, :scope > .sport, :scope > .side > .sport")]));
     });
   }
 </script>
@@ -2319,15 +2333,96 @@ $$BARS
 """
 
 
-def leagues_by_sport() -> dict[str, list[str]]:
-    """The competitions the crawler follows, from its own catalog, so the page never lags behind it."""
+def leagues_by_sport() -> dict[str, list[tuple[str, str]]]:
+    """The competitions the crawler follows, (key, name), from its own catalog, so the page never lags behind it."""
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "backend"))
     from highlights.catalog import LEAGUES
-    sports: dict[str, list[str]] = {"football": [], "basketball": [], "rugby": []}
+    sports: dict[str, list[tuple[str, str]]] = {"football": [], "basketball": [], "rugby": []}
     for lg in LEAGUES:
-        sports.setdefault(lg["sport"], []).append(lg["name"])
+        sports.setdefault(lg["sport"], []).append((lg["key"], lg["name"]))
     return sports
+
+
+def leagues_with_pages() -> set[str]:
+    """The leagues that have match pages: those the crawler gathers games for (backend/highlights/matches.py),
+    whose folders docs/site/matches.py turns into /match/<key>/."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "backend"))
+    from highlights.matches import COMPETITIONS, UEFA_GAMES
+    return set(COMPETITIONS) | set(UEFA_GAMES)
+
+
+# « Les compétitions » (UX's option A, the user 2026-12-14: « la A, confie et publie dès ton bon »): football in five
+# groups, basketball and rugby beside it. A league the groups don't name joins its region's (PLACES).
+FOOTBALL_GROUPS = [
+    ("big5", ["epl", "laliga", "seriea", "bundesliga", "ligue1"]),
+    ("cups", ["ucl", "uel", "uecl", "unl"]),
+    ("europe", ["eredivisie", "ligaportugal", "superlig", "proleague", "gsl"]),
+    ("americas", ["ligamx", "mls", "lpf", "brasileirao"]),
+    ("asia", ["saudi", "j1", "thaileague", "vleague", "aseancup"]),
+]
+# Where a competition is played, its flag (web/app.js PLACES, from the app's Places.kt): a country (assets/flags/,
+# flag-icons: Windows draws no emoji flags), EU, or a globe. The region places a league the groups don't name.
+PLACES = {
+    "epl": ("europe", "gb-eng"), "laliga": ("europe", "es"), "seriea": ("europe", "it"), "bundesliga": ("europe", "de"),
+    "ligue1": ("europe", "fr"), "eredivisie": ("europe", "nl"), "ligaportugal": ("europe", "pt"),
+    "superlig": ("europe", "tr"), "proleague": ("europe", "be"), "gsl": ("europe", "gr"),
+    "ucl": ("europe", "eu"), "uel": ("europe", "eu"), "uecl": ("europe", "eu"), "unl": ("europe", "eu"),
+    "betclicelite": ("europe", "fr"), "euroleague": ("europe", "eu"), "top14": ("europe", "fr"),
+    "championscup": ("europe", "eu"), "challengecup": ("europe", "eu"), "sixnations": ("europe", "eu"),
+    "nba": ("americas", "us"), "mls": ("americas", "us"), "ligamx": ("americas", "mx"), "lpf": ("americas", "ar"),
+    "brasileirao": ("americas", "br"), "saudi": ("asia", "sa"), "thaileague": ("asia", "th"),
+    "vleague": ("asia", "vn"), "j1": ("asia", "jp"), "aseancup": ("asia", "🌏"), "nationschamp": ("world", "🌍"),
+}
+# The groups' names: the big five, European cups and national teams, rest of Europe, the Americas, Asia and Middle East.
+GROUP_T = {
+    "fr": ("Les cinq grands", "Coupes d’Europe et sélections", "Reste de l’Europe", "Amériques", "Asie et Moyen-Orient"),
+    "en": ("The big five", "European cups and national teams", "Rest of Europe", "Americas", "Asia and Middle East"),
+    "de": ("Die großen Fünf", "Europapokale und Nationalteams", "Übriges Europa", "Amerika", "Asien und Naher Osten"),
+    "es": ("Las cinco grandes", "Copas de Europa y selecciones", "Resto de Europa", "América", "Asia y Oriente Medio"),
+    "it": ("I cinque grandi campionati", "Coppe europee e nazionali", "Resto d’Europa", "Americhe", "Asia e Medio Oriente"),
+    "pt": ("As cinco grandes", "Taças europeias e seleções", "Resto da Europa", "Américas", "Ásia e Médio Oriente"),
+    "pt-BR": ("As cinco grandes", "Copas europeias e seleções", "Resto da Europa", "Américas", "Ásia e Oriente Médio"),
+    "nl": ("De grote vijf", "Europese bekers en landenteams", "Rest van Europa", "Amerika", "Azië en Midden-Oosten"),
+    "tr": ("Beş büyük lig", "Avrupa kupaları ve milli takımlar", "Avrupa’nın geri kalanı", "Amerika", "Asya ve Orta Doğu"),
+    "el": ("Τα πέντε μεγάλα πρωταθλήματα", "Ευρωπαϊκά κύπελλα και εθνικές ομάδες", "Υπόλοιπη Ευρώπη", "Αμερική",
+           "Ασία και Μέση Ανατολή"),
+    "ja": ("5大リーグ", "欧州カップ戦と代表戦", "その他のヨーロッパ", "南北アメリカ", "アジアと中東"),
+    "th": ("5 ลีกใหญ่", "ถ้วยยุโรปและทีมชาติ", "ยุโรปอื่น ๆ", "อเมริกา", "เอเชียและตะวันออกกลาง"),
+    "vi": ("5 giải lớn", "Cúp châu Âu và đội tuyển", "Phần còn lại của châu Âu", "Châu Mỹ", "Châu Á và Trung Đông"),
+    "ar": ("الدوريات الخمس الكبرى", "الكؤوس الأوروبية والمنتخبات", "بقية أوروبا", "الأمريكتان", "آسيا والشرق الأوسط"),
+}
+REGION_GROUP = {"europe": "europe", "americas": "americas", "asia": "asia", "world": "asia"}
+
+
+def competitions(lang: str, up: str, strings: dict, sports: dict[str, list[tuple[str, str]]], pages: set[str]) -> str:
+    """The competitions block: football by group on the left, the other sports stacked on the right. A league with
+    match pages links to them (the language's own, as the site bar's « Explorer »)."""
+    from html import escape
+
+    def chip(key: str, name: str) -> str:
+        fl = PLACES.get(key, ("world", "🌍"))[1]
+        mark = (f'<img class="fl" src="{up}assets/flags/{fl}.svg" alt="" width="20" height="15">' if fl.isascii()
+                else f'<span class="fl" aria-hidden="true">{fl}</span>')
+        if key in pages:
+            href = f"match/{key}/" if lang in sitebar.MATCH_LANGS else f"{up}match/{key}/"
+            return f'<li><a href="{href}">{mark}{escape(name)}<i aria-hidden="true">›</i></a></li>'
+        return f"<li>{mark}{escape(name)}</li>"
+
+    def box(sport: str, body: str, n: int, cls: str = "sport") -> str:
+        return f'<div class="{cls}"><h3>{strings["sport_" + sport]} <small>{n}</small></h3>{body}</div>'
+
+    names = dict(sports.get("football", []))
+    groups = {g: [k for k in keys if k in names] for g, keys in FOOTBALL_GROUPS}
+    for k in names:
+        if not any(k in ks for ks in groups.values()):
+            groups[REGION_GROUP.get(PLACES.get(k, ("world",))[0], "asia")].append(k)
+    titles = dict(zip([g for g, _ in FOOTBALL_GROUPS], GROUP_T[lang]))
+    football = "".join(f'<div class="grp"><h4>{titles[g]}</h4><ul>' + "".join(chip(k, names[k]) for k in ks) + "</ul></div>"
+                       for g, ks in groups.items() if ks)
+    side = "".join(box(s, "<ul>" + "".join(chip(k, n) for k, n in lst) + "</ul>", len(lst))
+                   for s, lst in sports.items() if s != "football" and lst)
+    return box("football", football, len(names), "sport fb") + f'<div class="side">{side}</div>'
 
 
 def app_languages() -> int:
@@ -2434,6 +2529,7 @@ def build() -> list[Path]:
     from html import escape
 
     sports = leagues_by_sport()
+    pages = leagues_with_pages()
     alternates = "\n".join(
         [f'<link rel="alternate" hreflang="{l}" href="https://ralenti.app/{path(l)}">' for l in LANGS]
         + ['<link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/">'])
@@ -2446,10 +2542,8 @@ def build() -> list[Path]:
         strings = dict(T[lang])
         strings.update(zip(("vpn_more", "about", "legal", "privacy"), FOOT[lang]))
         chips = "".join(f'<a href="#i-{d}" data-dev="{d}">{strings["dev_" + d]}</a>' for d in DEVICES)
-        coverage = "".join(
-            f'<div class="sport"><h3>{strings["sport_" + s]}</h3><ul>'
-            + "".join(f"<li>{escape(n)}</li>" for n in names) + "</ul></div>"
-            for s, names in sports.items())
+        coverage = competitions(lang, up, strings, sports, pages)
+        strings["cov"] = strings["cov"].format(n=sum(len(v) for v in sports.values()))
         bar, bar_css = sitebar.site_bar(lang, up)
         sg, sg_css = suggest.suggest(lang) if lang != "fr" else ("", "")
         html = PAGE.substitute(

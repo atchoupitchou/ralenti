@@ -200,10 +200,25 @@
   /* On the root, for a browser in another language: a bar offering its own page. */
 
   /* Every competition, by sport. */
-  .sports { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin-top: 1.6rem; }
+  /* Football in groups on the left, the other sports stacked on the right, each box as tall as its content (UX's A). */
+  .sports { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin-top: 1.6rem; align-items: start; }
+  @media (min-width: 56rem) { .sports { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+  .sports .side { display: grid; gap: inherit; }
   .sport { background: var(--panel); border-radius: var(--radius); padding: 1.3rem 1.4rem; }
+  .sport h3 small { color: var(--muted); font: 600 1rem/1 Barlow, system-ui, sans-serif; margin-inline-start: .3rem; }
+  .sport h4 { margin: 0 0 .5rem; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .sport .grp + .grp { margin-top: 1.1rem; }
   .sport ul { list-style: none; padding: 0; margin: .6rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem; }
-  .sport li { background: var(--panel2); border-radius: 999px; padding: .25rem .75rem; font-size: .95rem; }
+  .sport .grp ul { margin: 0; }
+  .sport li { display: flex; }
+  .sport li, .sport li a { align-items: center; gap: .45rem; background: var(--panel2); border-radius: 999px; padding: .3rem .8rem; font-size: .95rem; }
+  .sport li:has(a) { padding: 0; background: none; }
+  .sport li a { display: flex; color: inherit; text-decoration: none; box-shadow: inset 0 0 0 1px #3A5245; }
+  .sport li a i { font-style: normal; color: var(--accent); }
+  @media (hover: hover) { .sport li a:hover { box-shadow: inset 0 0 0 1.5px var(--accent); } }
+  .sport li a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sport .fl { width: 20px; height: 15px; border-radius: 2px; flex: none; object-fit: cover; }
+  .sport span.fl { width: auto; height: auto; line-height: 1; }
   .about { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.6rem, 1rem + 2vw, 3rem); align-items: start; }
   @media (min-width: 60rem) { .about { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); } }
   .about-head h2 { margin-bottom: .8rem; }
@@ -537,8 +552,8 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
 
   <section id="competitions">
     <h2>As competições</h2>
-    <p class="measure muted">Futebol, basquete e rúgbi, por enquanto. Você escolhe as suas na primeira vez que abre o app.</p>
-    <div class="sports"><div class="sport"><h3>Futebol</h3><ul><li>Premier League</li><li>LaLiga</li><li>Serie A</li><li>Bundesliga</li><li>Ligue 1</li><li>Eredivisie</li><li>Liga Portugal</li><li>Saudi Pro League</li><li>Süper Lig</li><li>Pro League</li><li>Super League</li><li>Liga MX</li><li>MLS</li><li>Liga Profesional</li><li>Brasileirão</li><li>J1 League</li><li>Thai League 1</li><li>V.League 1</li><li>Champions League</li><li>Europa League</li><li>Conference League</li><li>Nations League</li><li>ASEAN Cup</li></ul></div><div class="sport"><h3>Basquete</h3><ul><li>NBA</li><li>Betclic Élite</li><li>EuroLeague</li></ul></div><div class="sport"><h3>Rúgbi</h3><ul><li>Top 14</li><li>Champions Cup</li><li>Challenge Cup</li><li>Six Nations</li><li>Nations Championship</li></ul></div></div>
+    <p class="measure muted">Futebol, basquete e rúgbi: 31 competições. Na primeira vez que você abre o app, o Ralenti fica com as do seu país; as outras você adiciona nas Configurações.</p>
+    <div class="sports"><div class="sport fb"><h3>Futebol <small>23</small></h3><div class="grp"><h4>As cinco grandes</h4><ul><li><a href="match/epl/"><img class="fl" src="../assets/flags/gb-eng.svg" alt="" width="20" height="15">Premier League<i aria-hidden="true">›</i></a></li><li><a href="match/laliga/"><img class="fl" src="../assets/flags/es.svg" alt="" width="20" height="15">LaLiga<i aria-hidden="true">›</i></a></li><li><a href="match/seriea/"><img class="fl" src="../assets/flags/it.svg" alt="" width="20" height="15">Serie A<i aria-hidden="true">›</i></a></li><li><a href="match/bundesliga/"><img class="fl" src="../assets/flags/de.svg" alt="" width="20" height="15">Bundesliga<i aria-hidden="true">›</i></a></li><li><a href="match/ligue1/"><img class="fl" src="../assets/flags/fr.svg" alt="" width="20" height="15">Ligue 1<i aria-hidden="true">›</i></a></li></ul></div><div class="grp"><h4>Copas europeias e seleções</h4><ul><li><a href="match/ucl/"><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Champions League<i aria-hidden="true">›</i></a></li><li><a href="match/uel/"><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Europa League<i aria-hidden="true">›</i></a></li><li><a href="match/uecl/"><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Conference League<i aria-hidden="true">›</i></a></li><li><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Nations League</li></ul></div><div class="grp"><h4>Resto da Europa</h4><ul><li><a href="match/eredivisie/"><img class="fl" src="../assets/flags/nl.svg" alt="" width="20" height="15">Eredivisie<i aria-hidden="true">›</i></a></li><li><a href="match/ligaportugal/"><img class="fl" src="../assets/flags/pt.svg" alt="" width="20" height="15">Liga Portugal<i aria-hidden="true">›</i></a></li><li><img class="fl" src="../assets/flags/tr.svg" alt="" width="20" height="15">Süper Lig</li><li><img class="fl" src="../assets/flags/be.svg" alt="" width="20" height="15">Pro League</li><li><img class="fl" src="../assets/flags/gr.svg" alt="" width="20" height="15">Super League</li></ul></div><div class="grp"><h4>Américas</h4><ul><li><img class="fl" src="../assets/flags/mx.svg" alt="" width="20" height="15">Liga MX</li><li><img class="fl" src="../assets/flags/us.svg" alt="" width="20" height="15">MLS</li><li><img class="fl" src="../assets/flags/ar.svg" alt="" width="20" height="15">Liga Profesional</li><li><a href="match/brasileirao/"><img class="fl" src="../assets/flags/br.svg" alt="" width="20" height="15">Brasileirão<i aria-hidden="true">›</i></a></li></ul></div><div class="grp"><h4>Ásia e Oriente Médio</h4><ul><li><img class="fl" src="../assets/flags/sa.svg" alt="" width="20" height="15">Saudi Pro League</li><li><img class="fl" src="../assets/flags/jp.svg" alt="" width="20" height="15">J1 League</li><li><img class="fl" src="../assets/flags/th.svg" alt="" width="20" height="15">Thai League 1</li><li><img class="fl" src="../assets/flags/vn.svg" alt="" width="20" height="15">V.League 1</li><li><span class="fl" aria-hidden="true">🌏</span>ASEAN Cup</li></ul></div></div><div class="side"><div class="sport"><h3>Basquete <small>3</small></h3><ul><li><img class="fl" src="../assets/flags/us.svg" alt="" width="20" height="15">NBA</li><li><img class="fl" src="../assets/flags/fr.svg" alt="" width="20" height="15">Betclic Élite</li><li><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">EuroLeague</li></ul></div><div class="sport"><h3>Rúgbi <small>5</small></h3><ul><li><img class="fl" src="../assets/flags/fr.svg" alt="" width="20" height="15">Top 14</li><li><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Champions Cup</li><li><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Challenge Cup</li><li><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Six Nations</li><li><span class="fl" aria-hidden="true">🌍</span>Nations Championship</li></ul></div></div></div>
   </section>
 
   <section class="split">
@@ -627,7 +642,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
     </div>
   </section>
 </main>
-<div class="sg-box" data-v="2026-12-12" data-thanks="Obrigado! A gente olha cada sugestão." data-error="O envio não funcionou. Tente de novo daqui a pouco." data-sending="Enviando…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">Um erro de tradução? Sugira algo melhor</button></p><dialog class="sg" aria-labelledby="sg-t" lang="pt-BR">
+<div class="sg-box" data-v="2026-12-14" data-thanks="Obrigado! A gente olha cada sugestão." data-error="O envio não funcionou. Tente de novo daqui a pouco." data-sending="Enviando…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">Um erro de tradução? Sugira algo melhor</button></p><dialog class="sg" aria-labelledby="sg-t" lang="pt-BR">
   <form method="dialog" novalidate>
     <div class="sg-head"><h2 id="sg-t">Sugerir uma tradução melhor</h2><button type="button" class="sg-x" aria-label="Fechar">×</button></div>
     <label>O texto atual (opcional)<textarea name="current" dir="auto" maxlength="500" rows="2"></textarea></label>
@@ -718,7 +733,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
     const rank = list => list.forEach((el, i) => { el.style.setProperty("--i", Math.min(i, 4)); io.observe(el); });
     document.querySelectorAll("main > section").forEach(s => {
       rank([...s.children]);
-      s.querySelectorAll(".cards, .pair, .phones, .sports").forEach(g => rank([...g.querySelectorAll(":scope > .card, :scope > figure, :scope > .sport")]));
+      s.querySelectorAll(".cards, .pair, .phones, .sports").forEach(g => rank([...g.querySelectorAll(":scope > .card, :scope > figure, :scope > .sport, :scope > .side > .sport")]));
     });
   }
 </script>
