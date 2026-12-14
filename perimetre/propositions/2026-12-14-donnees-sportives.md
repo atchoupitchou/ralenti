@@ -42,6 +42,44 @@ Rien n'a été testé avec une clé.
 | Top 14, Champions Cup, Challenge Cup, Six Nations | oui | oui | Top 14 oui ; les autres pas vérifiées |
 | Nations Championship | **non trouvé** | **non trouvé** | oui |
 
+### Avis et comparatifs (recherche du 14 décembre, à la demande de l'utilisateur)
+
+Il y a peu d'avis indépendants, et la plupart des « comparatifs » sont écrits par un fournisseur
+qui se classe premier (Highlightly, Sportmonks, iSports).
+
+- **Highlightly**
+  - Pas d'avis Trustpilot, pas de fil Reddit, pas de fiche Product Hunt (celle qui porte ce nom
+    est un autre produit).
+  - FAUN.dev, comparateur indépendant, lui donne 62/100 ; et 59 contre 71 pour Sportmonks dans le
+    face-à-face. Point fort : la simplicité. Points faibles : la maturité, la stabilité, le
+    support et la communauté.
+  - Le site ne nomme pas la société qui est derrière. Il a une page d'état publique (disponibilité)
+    et une fiche RapidAPI mise à jour il y a deux mois.
+  - Ses articles de blog, sur Medium, dev.to et Vocal, sont écrits par lui-même : c'est de la
+    publicité.
+  - Les roundups le classent comme le fournisseur « données + vidéos », plus jeune que les autres.
+- **API-Football** : présenté partout comme l'entrée de gamme sûre pour un petit projet. Je n'ai
+  trouvé aucun avis mesuré sur ses retards ou ses erreurs de score, seulement les piques de
+  Sportmonks.
+- **TheSportsDB** : conseillé pour les projets personnels plutôt qu'en production, car ses données
+  sont tenues par une communauté.
+- **Sportmonks** : réputé le plus profond pour le foot, mais sa licence ne nous va pas (voir plus
+  haut).
+
+Ce qui en ressort : rien n'écarte Highlightly. Le vrai risque, c'est un petit acteur jeune et
+anonyme qui peut disparaître ou changer ses prix. C'est une raison de plus pour garder les sources
+officielles en secours, et pour faire la semaine de test gratuit avant de payer, en mesurant
+nous-mêmes le délai et les erreurs.
+
+Sources des avis :
+- [FAUN, Highlightly](https://faun.dev/toolbox/highlightly/)
+- [FAUN, Highlightly contre Sportmonks](https://faun.dev/toolbox/highlightly-vs-sportmonks/)
+- [API Evangelist, profil GitHub](https://github.com/api-evangelist/highlightly)
+- [RapidAPI, Highlightly](https://rapidapi.com/organization/highlightly-api)
+- [abstractapi, meilleures API sport](https://www.abstractapi.com/guides/other/best-sports-apis)
+- [Sportmonks, alternative à API-Football](https://www.sportmonks.com/football-api/alternatives/api-football/)
+- [Highlightly, meilleures API sport 2026 (écrit par lui-même)](https://highlightly.net/blogs/best-sport-apis-in-2026)
+
 ### Deux points qui touchent Ralenti
 
 1. **`feed.json` est public.** Highlightly, API-Sports et balldontlie interdisent de redistribuer
@@ -95,4 +133,4 @@ fournisseur. Ce choix ne compte qu'à l'étape 3.
 
 ## Décision
 
-En attente.
+2026-12-14, l'utilisateur : « ok, on va essayer highlightly. mais avant trouve des reviews et comparatif sur le sujet. » Avis ajoutés le jour même ; prochaine étape : la semaine de test avec la clé gratuite.
