@@ -152,18 +152,18 @@ def fetch(db: sqlite3.Connection, token: str, now: int | None = None) -> int:
             if exc.code == 429:  # over 10 calls a minute: leave the other leagues for later
                 break
             continue
-        stale = 0
+        stale: list[str] = []
         for m in data.get("matches", []):
             home, away, full = m["homeTeam"], m["awayTeam"], m["score"]["fullTime"]
-            # A game over and scored, given again as not yet played hours after kick-off: an old copy from the
-            # API (13 Dec 2026, 20:01 UTC: Ligue 1's matchday 14 went back to TIMED and its pages disappeared).
-            # The stored result stays; a real postponement comes as POSTPONED, not TIMED.
-            if m["status"] in ("SCHEDULED", "TIMED"):
-                ko = int(datetime.fromisoformat(m["utcDate"].replace("Z", "+00:00")).timestamp())
+            # A game over and scored, given again as not over: an old copy from the API. 13 Dec 2026, 20:01 UTC:
+            # Ligue 1's matchday 14 went back to TIMED; at 22:30 and 23:30 other games went back without a TIMED
+            # (in play, most likely), and each time their pages left R2 and GitHub Pages for an hour (Googlebot's
+            # 404s). The stored result stays until the API gives a final status again (FINISHED, AWARDED).
+            if m["status"] not in ("FINISHED", "AWARDED"):
                 kept = db.execute("SELECT 1 FROM fd_matches WHERE id=? AND status='FINISHED' AND score_home IS NOT NULL",
                                   (m["id"],)).fetchone()
-                if kept and ko < now - 3 * 3600:
-                    stale += 1
+                if kept:
+                    stale.append(m["status"])
                     continue
             half = m["score"].get("halfTime") or {}
             ref = next((r.get("name") for r in m.get("referees") or [] if r.get("type") == "REFEREE"), None)
@@ -182,7 +182,8 @@ def fetch(db: sqlite3.Connection, token: str, now: int | None = None) -> int:
                  full.get("home"), full.get("away"), now, m.get("stage"), half.get("home"), half.get("away"), ref))
             stored += 1
         if stale:
-            log.warning("football-data %s: %d finished games given as not played, kept as they were", code, stale)
+            log.warning("football-data %s: %d finished games given as not over (%s), kept as they were", code,
+                        len(stale), ", ".join(sorted(set(stale))))
         db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (f"fd_fetched:{league}", str(now)))
         db.commit()
     # The tables, with the calls left this run: games come first, the tables wait for a quieter run.

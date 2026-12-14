@@ -235,7 +235,12 @@ def test_an_old_copy_from_football_data_does_not_unplay_a_game(monkeypatch):
     answers.append([game("TIMED", None, None), game("TIMED", None, None, "2026-12-13T21:00:00Z", 2)])
     hm.fetch(db, "t", now + 3600)
     assert db.execute("SELECT status, score_home, score_away FROM fd_matches WHERE id=1").fetchone() == ("FINISHED", 2, 0)
+    # Nor in play again (13 Dec, 22:30 and 23:30 UTC: pages gone for an hour without a TIMED).
+    for status in ("IN_PLAY", "PAUSED"):
+        answers.append([game(status, 1, 0), game("TIMED", None, None, "2026-12-13T21:00:00Z", 2)])
+        hm.fetch(db, "t", now + 3600 * (2 if status == "IN_PLAY" else 3))
+        assert db.execute("SELECT status, score_home FROM fd_matches WHERE id=1").fetchone() == ("FINISHED", 2)
     # A game still to come is updated as before.
     answers.append([game("FINISHED", 2, 0), game("POSTPONED", None, None, "2026-12-13T21:00:00Z", 2)])
-    hm.fetch(db, "t", now + 7200)
+    hm.fetch(db, "t", now + 4 * 3600)
     assert db.execute("SELECT status FROM fd_matches WHERE id=2").fetchone() == ("POSTPONED",)
