@@ -923,10 +923,17 @@ html.tv .tvc.tvl:focus .t2 { color: #555; }
 .nospoil .crest.light { color: #000; }
 /* A club's roundel from the clubs' table (pastille A, the user 14 Dec 2026): colour 1 flat, the initials and a thin ring
    (~3 px at 64 px) in the text colour the crawler chose; 4-5 letters set smaller to fit the circle. */
+/* The ring is decoration, in the club's colour (--r); only the initials need the contrast (UX). Initials ~0.42 of the
+   diameter for two letters, ~0.36 for three, then smaller for four or five. */
 :is(.tvh-hero, .tvm-id, .nospoil) .crest.pa { background: var(--c); color: var(--t); }
-.tvh-hero .crest.pa { box-shadow: inset 0 0 0 calc(1.7 * var(--dp)) var(--t); }
-.tvm-id .crest.pa { box-shadow: inset 0 0 0 calc(2 * var(--dp)) var(--t); }
-.nospoil .crest.pa { box-shadow: inset 0 0 0 clamp(2px, 1cqw, 4.5px) var(--t); }
+.tvh-hero .crest.pa { box-shadow: inset 0 0 0 calc(1.7 * var(--dp)) var(--r); }
+.tvm-id .crest.pa { box-shadow: inset 0 0 0 calc(2 * var(--dp)) var(--r); }
+.nospoil .crest.pa { box-shadow: inset 0 0 0 clamp(2px, 1cqw, 4.5px) var(--r); }
+.tvh-hero .crest { --d: calc(36 * var(--dp)); }
+.tvm-id .crest { --d: calc(44 * var(--dp)); }
+.nospoil .crest { --d: min(22cqw, 96px); }
+:is(.tvh-hero, .tvm-id, .nospoil) .crest { --k: .36; font-size: calc(var(--d) * var(--k)); line-height: 1; }
+:is(.tvh-hero, .tvm-id, .nospoil) .crest.n2 { --k: .42; }
 .crest > span { display: block; white-space: nowrap; }
 .crest.n4 > span { transform: scale(.8); }
 .crest.n5 > span { transform: scale(.66); }

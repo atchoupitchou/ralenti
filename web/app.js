@@ -1006,14 +1006,15 @@
   function crest(name, team) {
     var row = team && team.row;
     if (row && row[2] && HEX.test(row[3] || "") && HEX.test(row[4] || "")) {
-      var s = String(row[2]);
-      return el("span", { class: "crest pa" + (s.length >= 4 ? " n" + Math.min(s.length, 5) : ""), style: "--c:" + row[3] + ";--t:" + row[4],
+      // The ring is decoration (UX): the club's own colour (row[5]) even when it doesn't contrast; the initials must.
+      var s = String(row[2]), ring = HEX.test(row[5] || "") ? row[5] : row[4];
+      return el("span", { class: "crest pa n" + Math.min(Math.max(s.length, 2), 5), style: "--c:" + row[3] + ";--t:" + row[4] + ";--r:" + ring,
         "aria-hidden": "true" }, el("span", null, s));
     }
     // Not in the clubs' table: the former roundel, with the feed's code rather than letters made from the name.
     var c = CREST_PALETTE[(javaHash(name) & 0x7fffffff) % CREST_PALETTE.length];
     var light = c === "#FDD835", t = team && team.code ? team.code : teamAbbrev(name);
-    return el("span", { class: "crest" + (light ? " light" : "") + (t.length >= 4 ? " n" + Math.min(t.length, 5) : ""), style: "--c:" + c,
+    return el("span", { class: "crest" + (light ? " light" : "") + " n" + Math.min(Math.max(t.length, 2), 5), style: "--c:" + c,
       "aria-hidden": "true" }, el("span", null, t));
   }
   function maxres(id) { return "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg"; }
