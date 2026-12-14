@@ -2369,7 +2369,7 @@ PLACES = {
     "superlig": ("europe", "tr"), "proleague": ("europe", "be"), "gsl": ("europe", "gr"),
     "ucl": ("europe", "eu"), "uel": ("europe", "eu"), "uecl": ("europe", "eu"), "unl": ("europe", "eu"),
     "betclicelite": ("europe", "fr"), "euroleague": ("europe", "eu"), "top14": ("europe", "fr"),
-    "championscup": ("europe", "eu"), "challengecup": ("europe", "eu"), "sixnations": ("europe", "eu"),
+    "championscup": ("europe", "eu"), "challengecup": ("europe", "eu"), "sixnations": ("europe", "🌍"),
     "nba": ("americas", "us"), "mls": ("americas", "us"), "ligamx": ("americas", "mx"), "lpf": ("americas", "ar"),
     "brasileirao": ("americas", "br"), "saudi": ("asia", "sa"), "thaileague": ("asia", "th"),
     "vleague": ("asia", "vn"), "j1": ("asia", "jp"), "aseancup": ("asia", "🌏"), "nationschamp": ("world", "🌍"),
