@@ -222,6 +222,12 @@ SOURCES = [
     Source("ssport", "S Sport", "UCpdSUUHlxMjO0c5824FGcsA", "tr", "TR", ("laliga", "nba")),
     # --- Arabic ----------------------------------------------------------
     Source("thmanyah", "Thmanyah Sports", "UCj-2hfXdYPPNcLqcBeW3y8g", "ar", "SA", ("saudi",)),
+    # Abu Dhabi: Serie A in Arabic, playable everywhere (scope, 14 Dec 2026: « ad sports, bonne idée. à
+    # intégrer. »). Titles give the score only (« نابولي 1 - 1 ميلان | الجولة 15 - الدوري الإيطالي … »);
+    # the Serie A's name is required, and full games (« المباراة كاملة »), live streams (« مباشر ») and the
+    # UAE league (« دوري أدنوك ») or the « Full-Time » show never name it.
+    Source("adsports", "AD Sports", "UCF8Fpc7bPHC8Jrflci-mUiQ", "ar", "AE", ("seriea",), score_titles=True,
+           title_must=r"^(?!.*(المباراه كامله|مباشر)).*الدوري الايطالي"),
     # --- The Americas: the leagues' own channels, open everywhere; ge tv (Globo), Brazil only -------
     # Both descriptions open with boilerplate ("... y Liga BBVA Expansión MX") or the round
     # ("pasó a Cuartos"): the titles are enough.
@@ -331,4 +337,5 @@ SHORT_NAMES = {
     "beintr": "beIN TR",
     "ssport": "S Sport",
     "thmanyah": "Thmanyah",
+    "adsports": "AD Sports",
 }

@@ -548,3 +548,20 @@ def test_a_games_description_may_say_attigi():
     """« attığı » rejects a title (a list of goals), not a description (« Zabarnyi'nin attığı golle »)."""
     assert c("Paris Saint-Germain - Troyes | 10. Hafta MAÇ ÖZETİ | Ligue 1 McDonald's - 2026/2027", "beintr",
              description="Parc des Princes'te oynanan maçın 39. dakikasında Zabarnyi'nin attığı golle PSG önde.")
+
+
+# AD Sports (Abu Dhabi, Arabic): the Serie A's summaries only, titled by their score (scope, 14 Dec 2026).
+@pytest.mark.parametrize("title,expected", [
+    ("نابولي 1 - 1 ميلان | الجولة 15 - الدوري الإيطالي موسم 2026 - 2027", ("NAP", "MIL")),
+    ("انتر 3 - 3 تورينو | الجولة 15 - الدوري الإيطالي موسم 2026 - 2027", ("INT", "TOR")),
+    ("لاتسيو 2 - 1 روما | الجولة 15 - الدوري الإيطالي موسم 2026 - 2027", ("LAZ", "ROM")),
+    ("يوفنتوس 2 - 0 فيورنتينا | الجولة 15 - الدوري الإيطالي موسم 2026 - 2027 | المباراة كاملة", None),
+    ("مباشر | الدوري الإيطالي", None),
+    ("الظفرة 1 - 0 النصر | الجولة 11 - دوري أدنوك للمحترفين موسم 2026 - 2027", None),
+    ("برنامج Full-Time | 13 ديسمبر 2026", None),
+])
+def test_ad_sports_keeps_serie_a_summaries_only(title, expected):
+    c = classify(title, S["adsports"])
+    assert (c and c.teams) == expected
+    if c:
+        assert (c.league, c.lang) == ("seriea", "ar")

@@ -763,7 +763,17 @@ _THAI = {
                "FCK": "โคเปนเฮเกน", "DZG": "ดินาโม ซาเกร็บ", "CZV": "เรดสตาร์ เบลเกรด", "YB": "ยัง บอยส์",
                "PAF": "ปาฟอส", "KAI": "ไคราต", "QAR": "คาราบัก"},
 }
-for _lg, _names in _THAI.items():
+# Arabic spellings (AD Sports, Serie A), already folded as titles are (ة→ه, ى→ي, أ/إ/آ→ا).
+_ARABIC = {
+    "seriea": {"INT": "انتر|انتر ميلان|الانتر", "MIL": "ميلان|اي سي ميلان", "JUV": "يوفنتوس|اليوفي",
+               "NAP": "نابولي", "ROM": "روما", "LAZ": "لاتسيو", "ATA": "اتالانتا", "FIO": "فيورنتينا",
+               "BOL": "بولونيا", "TOR": "تورينو", "GEN": "جنوي", "UDI": "اودينيزي", "LEC": "ليتشي",
+               "CAG": "كالياري", "VER": "فيرونا|هيلاس فيرونا", "COM": "كومو", "PAR": "بارما",
+               "SAS": "ساسولو", "PIS": "بيزا", "CRE": "كريمونيزي", "EMP": "امبولي", "MON": "مونزا",
+               "VEN": "فينيسيا|فينيزيا", "PAL": "باليرمو", "FRO": "فروزينوني", "SAL": "ساليرنيتانا",
+               "SAM": "سامبدوريا", "SPE": "سبيزيا"},
+}
+for _lg, _names in list(_THAI.items()) + list(_ARABIC.items()):
     _table = EUROPE if _lg == "europe" else TEAMS[_lg]
     for _key, _spellings in _names.items():
         _table[_key][1].extend(_spellings.split("|"))
