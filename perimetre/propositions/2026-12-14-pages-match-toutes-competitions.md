@@ -37,7 +37,7 @@ Vérifié aujourd'hui, une requête par source, avec l'user-agent du crawler :
 | Saudi Pro League | jeu fantasy de la ligue | oui (`finished`, `team_h_score`) |
 | J1 League | site de données de la J.League | oui (« 3-4 » dans le tableau) |
 | NBA | balldontlie | oui d'après leur documentation (`home_team_score`), pas testé ici pour ne pas utiliser la clé du crawler |
-| Süper Lig | modèle Wikipédia turc | probable, à vérifier ; et Wikipédia est écrit à la main, moins sûr qu'une source officielle |
+| Süper Lig | modèle Wikipédia turc, confirmé par la feuille de match de la TFF | oui : android a comparé les 108 scores du modèle aux feuilles TFF, tous identiques (14 déc.) ; un score n'est pris qu'une fois confirmé par tff.org, la source affichée |
 
 Il reste **13 compétitions sans aucune source de score** : Pro League (Belgique), Super League
 (Grèce), Liga MX, Liga Profesional (Argentine), Thai League 1, V.League 1, Coupe d'ASEAN,
