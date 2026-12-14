@@ -27,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sitebar  # noqa: E402  the site's bar, one source with the install site (web)
 import match_texts  # noqa: E402  the texts of every language but French
 import build as site_build  # noqa: E402  the install site (web's): the competitions' groups and their names
+from nation_names import nation_name  # noqa: E402  national teams in the page's language
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "backend"))
 from highlights.catalog import LEAGUES as APP_LEAGUES  # noqa: E402  every competition the app follows
 from highlights.alt_names import names_for  # noqa: E402  the clubs' other names, for the finder
@@ -532,6 +533,15 @@ def title_conflict(m: dict) -> str | None:
         if found and want not in found:
             return v["title"]
     return None
+
+
+def nations_named(g: dict) -> dict:
+    """A game with its national teams named in the page's language (the crawler's are English); its slug stays."""
+    for side in ("home", "away"):
+        t = g.get(side) or {}
+        if str(t.get("key", "")).startswith("nations:"):
+            t["name"] = nation_name(t["key"], L, COUNTRY_NAMES, t["name"])
+    return g
 
 
 def publishable(m: dict, preview: bool, min_channels: int = 1, min_versions: int = 2) -> str | None:
@@ -1228,6 +1238,8 @@ def round_label(m: dict) -> str:
     fr = L == "fr"
     if stage in STAGES:
         return STAGES[stage] if fr else TEXTS[L]["stages"][stage]
+    if stage == "LEAGUE_STAGE" and md and r.get("tier"):  # the Nations League: one round per league, A to D
+        return f"Ligue {r['tier']} · Journée {md}" if fr else f'{T("tier", t=r["tier"])} · {T("matchday", n=md)}'
     if stage == "LEAGUE_STAGE" and md:
         return f"Phase de ligue · Journée {md}" if fr else T("league_phase", n=md)
     if md:
@@ -1272,26 +1284,31 @@ def whole_rounds(games: list[dict]) -> dict[str, list[dict]]:
     (Ligue 1: 18 clubs, 9 games). The newest rounds still being played are left out until they
     are whole; going back, the list stops at the first round with a game missing. Games outside
     a numbered round (knockout stages, weeks) are listed as before, after nothing is cut."""
-    numbered: dict[int, list[dict]] = {}
+    numbered: dict[tuple, list[dict]] = {}  # (matchday, tier) -> games; the tier only in the Nations League
     other: dict[str, list[dict]] = {}
     for g in games:  # newest first
         r = g.get("round") or {}
         md = (r.get("md") or g.get("matchday")) if r.get("stage") in (None, "REGULAR_SEASON", "LEAGUE_STAGE") else None
         if md:
-            numbered.setdefault(int(md), []).append(g)
+            numbered.setdefault((int(md), r.get("tier") or ""), []).append(g)
         else:
             other.setdefault(round_label(g), []).append(g)
-    clubs = {t["key"] for gs in numbered.values() for g in gs for t in (g["home"], g["away"])}
-    size = len(clubs) // 2
     out: dict[str, list[dict]] = dict(other)
-    started = False
-    for md in sorted(numbered, reverse=True):
-        gs = numbered[md]
-        if len(gs) >= size:
-            started = True
-            out[round_label(gs[0])] = sorted(gs, key=lambda g: g["date"])
-        elif started:
-            break
+    kept = []
+    for tier in sorted({t for _, t in numbered}):
+        # A tier's round is whole with the games its schedule has (« of »), else half the clubs seen
+        clubs = {t["key"] for (_, tt), gs in numbered.items() if tt == tier for g in gs for t in (g["home"], g["away"])}
+        started = False
+        for md in sorted((m for m, tt in numbered if tt == tier), reverse=True):
+            gs = numbered[(md, tier)]
+            size = (gs[0].get("round") or {}).get("of") or len(clubs) // 2
+            if len(gs) >= size:
+                started = True
+                kept.append((md, tier, sorted(gs, key=lambda g: g["date"])))
+            elif started:
+                break
+    for md, tier, gs in sorted(kept, key=lambda x: (-x[0], x[1])):  # newest matchday first, League A first
+        out[round_label(gs[0])] = gs
     return out
 
 
@@ -1309,8 +1326,20 @@ def state_word(started: bool) -> str:
 
 
 def phase_strip(label: str) -> str:
-    """The round's label without its phase ("Journée 6" for "Phase de ligue · Journée 6")."""
+    """The round's label without its phase ("Journée 6" for "Phase de ligue · Journée 6"); a tier stays
+    ("Ligue A · Journée 6": four rounds share the number)."""
+    if tier_in(label):
+        return label
     return label.split(" · ", 1)[1] if " · " in label else label
+
+
+def tier_in(label: str) -> str | None:
+    """The tier a round's label starts with: "A" for "Ligue A · Journée 6" (round_label), else None."""
+    pat = "Ligue {t}" if L == "fr" else TEXTS[L].get("tier")
+    if not pat:
+        return None
+    m = re.match(re.escape(pat).replace(re.escape("{t}"), "([A-D])") + " · ", label)
+    return m.group(1) if m else None
 
 
 SOON = {"FINISHED": "bientôt", "IN_PLAY": "en cours", "PAUSED": "en cours", "POSTPONED": "reporté",
@@ -1436,7 +1465,9 @@ def short_label(label: str) -> str:
     m = re.search(r"(\d+)(?!.*\d)", label) if numbered(label) else None
     if not m:
         return label
-    return f"J{m.group(1)}" if L == "fr" else T("md_short", n=m.group(1))
+    md = f"J{m.group(1)}" if L == "fr" else T("md_short", n=m.group(1))
+    t = tier_in(label)
+    return f"{t} · {md}" if t else md  # "A · J6"
 
 
 def ROUND_NAMES() -> set[str]:
@@ -1456,7 +1487,7 @@ def anchor(label: str) -> str:
     """#j14 for a numbered round, in every language (the round's id on the league page)."""
     m = re.search(r"(\d+)(?!.*\d)", label) if numbered(label) else None
     if m:
-        return f"j{m.group(1)}"
+        return f"j{m.group(1)}" + (tier_in(label) or "").lower()  # #j6a: four rounds share the number
     months = [] if L == "fr" else TEXTS[L]["months_short"]
     if months and not months[0].isascii():  # month names the slug would drop: their numbers instead
         for i, mon in sorted(enumerate(months, 1), key=lambda x: -len(x[1])):
@@ -2534,7 +2565,7 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
         index = load(index_file) if index_file.exists() else []
         games, thin = [], []
         for g in index:
-            m = load(folder / f"{g['slug']}.json")
+            m = nations_named(load(folder / f"{g['slug']}.json"))
             m["videos"] = [v for v in m["videos"] if v.get("dur")]  # not enriched yet: countries unknown
             why = publishable(m, preview, min_channels, min_versions=1)
             if why:
@@ -2555,9 +2586,9 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
         listed = [g for g, _ in games]
         probe_thumbnails([(best(m["videos"]) or m["videos"][0])["id"] for _, m in games if m["videos"]])
         cur_file = folder / "current.json"
-        current = load(cur_file) if cur_file.exists() else []
+        current = [nations_named(x) for x in load(cur_file)] if cur_file.exists() else []
         sch_file = folder / "schedule.json"
-        schedule = load(sch_file) if sch_file.exists() else []
+        schedule = [nations_named(x) for x in load(sch_file)] if sch_file.exists() else []
         has_page = bool((listed and whole_rounds([m for _, m in games])) or current)
         # Every game known, for each team's next one: the pages, the round to come, past rounds.
         pages = {m["slug"] for _, m in games}

@@ -286,3 +286,22 @@ def test_mls_playoffs_are_its_current_round_until_the_cup_is_played():
     assert [g["matchday"] for g in matches.schedules(db, {"mls": cur}, k)["mls"]] == [34]
     db.execute("UPDATE ext_matches SET status='FINISHED', score_home=1, score_away=0 WHERE id='mls:3'")
     assert "mls" not in matches.current_rounds(db, k + 6 * 86400)  # the Cup played: the season is over
+
+
+def test_nations_league_rounds_are_cut_by_tier():
+    """A League D game without a video does not end League A's chain; each tier's round knows its size."""
+    from highlights import calendars
+    tiers = calendars._tiers()["unl"]
+    a = [k for k, t in tiers.items() if t == "A"][:4]
+    d = [k for k, t in tiers.items() if t == "D"][:2]
+    g = lambda md, h, w, days: {"league": "unl", "stage": "LEAGUE_STAGE", "matchday": md, "kickoff": _NOW - days * _DAY,
+                                "home_key": f"nations:{h}", "away_key": f"nations:{w}"}
+    games = [(g(6, a[0], a[1], 30), [_v()]), (g(6, d[0], d[1], 30), [_v(False)]), (g(5, a[2], a[3], 33), [_v()])]
+    keep = matches.kept_rounds(games, _NOW)
+    assert sorted((k[2], k[3]) for _, k in keep) == [(5, "A"), (6, "A")]
+    db = _db()
+    matches.ensure_schema(db)
+    db.execute("INSERT INTO fd_matches (id, league, kickoff, matchday, status, home_key, away_key, updated, stage) "
+               "VALUES (1, 'unl', 0, 6, 'FINISHED', ?, ?, 0, 'LEAGUE_STAGE')", (f"nations:{a[0]}", f"nations:{a[1]}"))
+    row = db.execute("SELECT * FROM games").fetchone()
+    assert matches.page_round("unl", row, matches.tier_sizes(db)) == {"stage": "LEAGUE_STAGE", "md": 6, "tier": "A", "of": 1}

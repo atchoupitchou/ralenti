@@ -460,11 +460,37 @@ def playable(v: dict) -> bool:
 
 
 def round_of(g: sqlite3.Row) -> tuple:
-    """(season, stage, matchday): a league's matchday, a cup's stage (a tie's two legs are one round)."""
+    """(season, stage, matchday, tier): a league's matchday, a cup's stage (a tie's two legs are one round); the
+    Nations League's matchdays one per league, A to D (tier_of)."""
     d = datetime.fromtimestamp(g["kickoff"], timezone.utc)
     season = d.year if g["league"] in ("brasileirao", "mls") or d.month >= 7 else d.year - 1  # calendar-year seasons
     stage = g["stage"] or "REGULAR_SEASON"
-    return season, stage, g["matchday"] if stage in ("REGULAR_SEASON", "LEAGUE_STAGE") else None
+    md = g["matchday"] if stage in ("REGULAR_SEASON", "LEAGUE_STAGE") else None
+    tiered = md and g["league"] in TIERED
+    return season, stage, md, tier_of(g["league"], g["stage"], g["home_key"], g["away_key"]) if tiered else None
+
+
+# Leagues whose matchdays are cut by tier (the user to scope, 14 Dec 2026: « oui, découpe par ligue »): a Nations
+# League matchday is four rounds, League A to D, each listed whole or not at all.
+TIERED = {"unl"}
+
+
+def tier_of(league: str, stage: str | None, home: str | None, away: str | None) -> str | None:
+    if league not in TIERED or stage != "LEAGUE_STAGE":
+        return None
+    from .calendars import tier
+    return tier(league, [k for k in (home, away) if k])
+
+
+def tier_sizes(db: sqlite3.Connection) -> dict[tuple, int]:
+    """(league, matchday, tier) -> games in that round, for the pages to know when it is whole."""
+    sizes: dict[tuple, int] = {}
+    for g in db.execute("SELECT league, stage, matchday, home_key, away_key FROM games WHERE league IN (%s) "
+                        "AND stage='LEAGUE_STAGE' AND matchday IS NOT NULL" % ",".join("?" * len(TIERED)),
+                        tuple(TIERED)):
+        k = (g["league"], g["matchday"], tier_of(g["league"], g["stage"], g["home_key"], g["away_key"]))
+        sizes[k] = sizes.get(k, 0) + 1
+    return sizes
 
 
 def kept_rounds(per_game: list[tuple[sqlite3.Row, list[dict]]], now: int) -> set[tuple[str, tuple]]:
@@ -475,13 +501,15 @@ def kept_rounds(per_game: list[tuple[sqlite3.Row, list[dict]]], now: int) -> set
     VIDEOS_UNTIL ago) has no page yet but does not end the chain."""
     # league -> round -> [kickoffs, playable video]; a round's place in time is its median kickoff, so that
     # a game put off to weeks later does not move its round
-    rounds: dict[str, dict[tuple, list]] = {}
+    rounds: dict[tuple, dict[tuple, list]] = {}
     for g, videos in per_game:
-        r = rounds.setdefault(g["league"], {}).setdefault(round_of(g), [[], False])
+        k = round_of(g)
+        # one chain per league, and per tier where matchdays are cut by tier (the Nations League's A to D)
+        r = rounds.setdefault((g["league"], k[3]), {}).setdefault(k, [[], False])
         r[0].append(g["kickoff"])
         r[1] = r[1] or any(playable(v) for v in videos)
     keep = set()
-    for league, rs in rounds.items():
+    for (league, _), rs in rounds.items():
         season = max(k[0] for k in rs)
         when = {k: sorted(v[0])[len(v[0]) // 2] for k, v in rs.items()}
         for k in sorted((k for k in rs if k[0] == season), key=when.get, reverse=True):
@@ -501,6 +529,7 @@ def build_pages(db: sqlite3.Connection, now: int | None = None) -> dict[str, lis
         "AND away_key IS NOT NULL ORDER BY kickoff DESC").fetchall()
     if not games:
         return {}
+    sizes = tier_sizes(db)
     since = min(g["kickoff"] for g in games) + VIDEOS_FROM
     # (league, team pair) -> [(published, video)]
     by_pair: dict[tuple, list[tuple[int, dict]]] = {}
@@ -532,7 +561,7 @@ def build_pages(db: sqlite3.Connection, now: int | None = None) -> dict[str, lis
             "slug": f"{day:%Y-%m-%d}-{home['slug']}-{away['slug']}",
             "league": league, "fd_id": g["id"], "status": g["status"],
             "date": f"{day:%Y-%m-%dT%H:%M:%SZ}", "matchday": g["matchday"],
-            "round": page_round(league, g["stage"], g["matchday"]),
+            "round": page_round(league, g, sizes),
             "home": home, "away": away, "utc_offset": g["utc_offset"],
             "score": {"home": g["score_home"], "away": g["score_away"],
                       "source": EXT_PAGES.get(league) or ("uefa.com" if league in UEFA_GAMES else "football-data.org")},
@@ -590,11 +619,18 @@ MLS_STAGES = {"PLAY_IN": "PLAYOFFS", "FIRST_ROUND": "LAST_16", "CONF_SEMIS": "QU
 
 # Leagues whose season ends in playoffs (UX, 14 Dec 2026: « Saison terminée » only once the last game is played): once
 # no numbered round is left, the stage to come is their current round (the MLS Cup: « Finale · 19 déc. »).
-PLAYOFFS_AFTER = {"mls"}
+PLAYOFFS_AFTER = {"mls", "unl"}  # the Nations League: its play-offs and quarter-finals in March
 
 
-def page_round(league: str, stage: str | None, matchday: int | None) -> dict | None:
-    return fd_round(MLS_STAGES.get(stage, stage) if league == "mls" else stage, matchday)
+def page_round(league: str, g: sqlite3.Row, sizes: dict[tuple, int] | None = None) -> dict | None:
+    """The round as the pages read it: the MLS playoffs named as the other cups', the Nations League's
+    matchday with its tier and its number of games ({"stage": "LEAGUE_STAGE", "md": 6, "tier": "A", "of": 9})."""
+    stage, md = g["stage"], g["matchday"]
+    r = fd_round(MLS_STAGES.get(stage, stage) if league == "mls" else stage, md)
+    t = tier_of(league, stage, g["home_key"], g["away_key"]) if md else None
+    if r and t:
+        r = {**r, "tier": t, "of": (sizes or {}).get((league, md, t))}
+    return r
 
 
 def current_rounds(db: sqlite3.Connection, now: int | None = None) -> dict[str, list[dict]]:
@@ -604,6 +640,7 @@ def current_rounds(db: sqlite3.Connection, now: int | None = None) -> dict[str, 
     with their date. Rounds by number only (league stages); a postponed game is no round of its own."""
     now = now or int(time.time())
     ensure_schema(db)
+    sizes = tier_sizes(db)
     out: dict[str, list[dict]] = {}
     for league in ALL:
         stages = "AND COALESCE(stage, 'REGULAR_SEASON') IN ('REGULAR_SEASON', 'LEAGUE_STAGE')"
@@ -625,7 +662,7 @@ def current_rounds(db: sqlite3.Connection, now: int | None = None) -> dict[str, 
                 if nxt:
                     rows = db.execute("SELECT * FROM games WHERE league=? AND stage=? AND kickoff >= ? "
                                       "ORDER BY kickoff, home_name", (league, nxt["stage"], now - 30 * 86400)).fetchall()
-                    out[league] = [_game(league, g) for g in rows]
+                    out[league] = [_game(league, g, sizes) for g in rows]
             continue
         # A game is left while football-data says so, unless it kicked off over 3 h ago: its status
         # can lag for hours (Wednesday's Champions League games still TIMED on Thursday night).
@@ -639,11 +676,11 @@ def current_rounds(db: sqlite3.Connection, now: int | None = None) -> dict[str, 
             continue
         rows = db.execute("SELECT * FROM games WHERE league=? AND matchday=? AND COALESCE(stage, '')=COALESCE(?, '') "
                           "ORDER BY kickoff, home_name", (league, nxt["matchday"], nxt["stage"])).fetchall()
-        out[league] = [_game(league, g) for g in rows]
+        out[league] = [_game(league, g, sizes) for g in rows]
     return out
 
 
-def _game(league: str, g: sqlite3.Row) -> dict:
+def _game(league: str, g: sqlite3.Row, sizes: dict[tuple, int] | None = None) -> dict:
     """A football-data game as the league pages read it (current.json, schedule.json)."""
     def team(key: str | None, fd_name: str) -> dict:
         name = team_name(league, key) if key else fd_name
@@ -654,7 +691,7 @@ def _game(league: str, g: sqlite3.Row) -> dict:
     return {
         "slug": f"{day:%Y-%m-%d}-{home['slug']}-{away['slug']}",
         "date": f"{day:%Y-%m-%dT%H:%M:%SZ}", "status": g["status"], "matchday": g["matchday"],
-        "round": page_round(league, g["stage"], g["matchday"]), "home": home, "away": away, "utc_offset": g["utc_offset"],
+        "round": page_round(league, g, sizes), "home": home, "away": away, "utc_offset": g["utc_offset"],
         "score": {"home": g["score_home"], "away": g["score_away"]} if g["status"] == "FINISHED" else None,
     }
 
@@ -665,6 +702,7 @@ def schedules(db: sqlite3.Connection, current: dict[str, list[dict]], now: int |
     ("résumé bientôt") or no video any more (its score only)."""
     from .rounds import season_start
     now = now or int(time.time())
+    sizes = tier_sizes(db)
     out: dict[str, list[dict]] = {}
     for league in ALL:
         games = current.get(league)
@@ -676,7 +714,7 @@ def schedules(db: sqlite3.Connection, current: dict[str, list[dict]], now: int |
         rows = db.execute("SELECT * FROM games WHERE league=? AND matchday < ? AND kickoff >= ? "
                           "AND COALESCE(stage, 'REGULAR_SEASON') IN ('REGULAR_SEASON', 'LEAGUE_STAGE') "
                           "ORDER BY kickoff, home_name", (league, md, start)).fetchall()
-        out[league] = [_game(league, g) for g in rows]
+        out[league] = [_game(league, g, sizes) for g in rows]
     return out
 
 

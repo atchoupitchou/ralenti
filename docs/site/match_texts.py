@@ -62,6 +62,7 @@ EN = {
                        (["FR"], ["GF", "GP", "MQ", "RE", "YT", "PM", "BL", "MF", "NC", "PF", "WF", "TF"],
                         "France and its overseas territories")],
     # Rounds.
+    "tier": "League {t}",  # the Nations League's League A to D
     "matchday": "Matchday {n}", "md_short": "MD{n}", "league_phase": "League phase · Matchday {n}",
     "week_of": "Week of {date}",
     "stages": {"PLAYOFFS": "Play-offs", "LAST_16": "Round of 16", "QUARTER_FINALS": "Quarter-finals",
@@ -196,6 +197,7 @@ ES.update({
                        (["GB", "IE"], ["GG", "JE", "IM"], ["Reino Unido", "Irlanda", "las islas del Canal"]),
                        (["FR"], ["GF", "GP", "MQ", "RE", "YT", "PM", "BL", "MF", "NC", "PF", "WF", "TF"],
                         "Francia y sus territorios de ultramar")],
+    "tier": "Liga {t}",  # the Nations League's League A to D
     "matchday": "Jornada {n}", "md_short": "J{n}", "league_phase": "Fase liga · Jornada {n}",
     "week_of": "Semana del {date}",
     "stages": {"PLAYOFFS": "Play-off", "LAST_16": "Octavos de final", "QUARTER_FINALS": "Cuartos de final",
@@ -320,6 +322,7 @@ PT.update({
                        (["GB", "IE"], ["GG", "JE", "IM"], ["Reino Unido", "Irlanda", "Ilhas do Canal"]),
                        (["FR"], ["GF", "GP", "MQ", "RE", "YT", "PM", "BL", "MF", "NC", "PF", "WF", "TF"],
                         "França e territórios ultramarinos")],
+    "tier": "Liga {t}",  # the Nations League's League A to D
     "matchday": "Jornada {n}", "md_short": "J{n}", "league_phase": "Fase de liga · Jornada {n}",
     "week_of": "Semana de {date}",
     "stages": {"PLAYOFFS": "Play-off", "LAST_16": "Oitavos de final", "QUARTER_FINALS": "Quartos de final",
@@ -505,6 +508,7 @@ DE.update({
                        (["GB", "IE"], ["GG", "JE", "IM"], ["Vereinigtes Königreich", "Irland", "Kanalinseln"]),
                        (["FR"], ["GF", "GP", "MQ", "RE", "YT", "PM", "BL", "MF", "NC", "PF", "WF", "TF"],
                         "Frankreich und Überseegebiete")],
+    "tier": "Liga {t}",  # the Nations League's League A to D
     "matchday": "{n}. Spieltag", "md_short": "{n}. ST", "league_phase": "Ligaphase · {n}. Spieltag",
     "week_of": "Woche vom {date}",
     "stages": {"PLAYOFFS": "Play-offs", "LAST_16": "Achtelfinale", "QUARTER_FINALS": "Viertelfinale",
@@ -630,6 +634,7 @@ IT.update({
                        (["GB", "IE"], ["GG", "JE", "IM"], ["Regno Unito", "Irlanda", "Isole del Canale"]),
                        (["FR"], ["GF", "GP", "MQ", "RE", "YT", "PM", "BL", "MF", "NC", "PF", "WF", "TF"],
                         "Francia e territori d’oltremare")],
+    "tier": "Lega {t}",  # the Nations League's League A to D
     "matchday": "Giornata {n}", "md_short": "G{n}", "league_phase": "Fase campionato · Giornata {n}",
     "week_of": "Settimana del {date}",
     "stages": {"PLAYOFFS": "Spareggi", "LAST_16": "Ottavi di finale", "QUARTER_FINALS": "Quarti di finale",
@@ -753,6 +758,7 @@ NL.update({
                        (["GB", "IE"], ["GG", "JE", "IM"], ["Verenigd Koninkrijk", "Ierland", "Kanaaleilanden"]),
                        (["FR"], ["GF", "GP", "MQ", "RE", "YT", "PM", "BL", "MF", "NC", "PF", "WF", "TF"],
                         "Frankrijk en overzeese gebieden")],
+    "tier": "League {t}",  # the Nations League's League A to D
     "matchday": "Speelronde {n}", "md_short": "R{n}", "league_phase": "Competitiefase · Speelronde {n}",
     "week_of": "Week van {date}",
     "stages": {"PLAYOFFS": "Play-offs", "LAST_16": "Achtste finales", "QUARTER_FINALS": "Kwartfinales",
@@ -879,6 +885,7 @@ TR.update({
                        (["GB", "IE"], ["GG", "JE", "IM"], ["Birleşik Krallık", "İrlanda", "Manş Adaları"]),
                        (["FR"], ["GF", "GP", "MQ", "RE", "YT", "PM", "BL", "MF", "NC", "PF", "WF", "TF"],
                         "Fransa ve denizaşırı toprakları")],
+    "tier": "{t} Ligi",  # the Nations League's League A to D
     "matchday": "{n}. Hafta", "md_short": "{n}. H", "league_phase": "Lig aşaması · {n}. Hafta",
     "week_of": "{date} haftası",
     "stages": {"PLAYOFFS": "Play-off", "LAST_16": "Son 16", "QUARTER_FINALS": "Çeyrek final",
@@ -1016,6 +1023,7 @@ JA.update({
                        (["GB", "IE"], ["GG", "JE", "IM"], ["イギリス", "アイルランド", "チャネル諸島"]),
                        (["FR"], ["GF", "GP", "MQ", "RE", "YT", "PM", "BL", "MF", "NC", "PF", "WF", "TF"],
                         "フランスと海外領土")],
+    "tier": "リーグ{t}",  # the Nations League's League A to D
     "matchday": "第{n}節", "md_short": "第{n}節", "league_phase": "リーグフェーズ · 第{n}節",
     "week_of": "{date}の週",
     "stages": {"PLAYOFFS": "プレーオフ", "LAST_16": "ラウンド16", "QUARTER_FINALS": "準々決勝",
@@ -1144,6 +1152,7 @@ TH.update({
                        (["GB", "IE"], ["GG", "JE", "IM"], ["สหราชอาณาจักร", "ไอร์แลนด์", "หมู่เกาะแชนเนล"]),
                        (["FR"], ["GF", "GP", "MQ", "RE", "YT", "PM", "BL", "MF", "NC", "PF", "WF", "TF"],
                         "ฝรั่งเศสและดินแดนโพ้นทะเล")],
+    "tier": "ลีก {t}",  # the Nations League's League A to D
     "matchday": "นัดที่ {n}", "md_short": "นัด {n}", "league_phase": "รอบลีก · นัดที่ {n}",
     "week_of": "สัปดาห์ของวันที่ {date}",
     "stages": {"PLAYOFFS": "รอบเพลย์ออฟ", "LAST_16": "รอบ 16 ทีม", "QUARTER_FINALS": "รอบ 8 ทีม",
@@ -1260,6 +1269,7 @@ VI.update({
                        (["GB", "IE"], ["GG", "JE", "IM"], ["Vương quốc Anh", "Ireland", "quần đảo Eo Biển"]),
                        (["FR"], ["GF", "GP", "MQ", "RE", "YT", "PM", "BL", "MF", "NC", "PF", "WF", "TF"],
                         "Pháp và các vùng hải ngoại")],
+    "tier": "League {t}",  # the Nations League's League A to D
     "matchday": "Vòng {n}", "md_short": "V{n}", "league_phase": "Vòng phân hạng · Lượt {n}",
     "week_of": "Tuần {date}",
     "stages": {"PLAYOFFS": "Play-off", "LAST_16": "Vòng 1/8", "QUARTER_FINALS": "Tứ kết",
@@ -1388,6 +1398,7 @@ EL.update({
                        (["GB", "IE"], ["GG", "JE", "IM"], ["Ηνωμένο Βασίλειο", "Ιρλανδία", "Νησιά της Μάγχης"]),
                        (["FR"], ["GF", "GP", "MQ", "RE", "YT", "PM", "BL", "MF", "NC", "PF", "WF", "TF"],
                         "Γαλλία και υπερπόντια εδάφη")],
+    "tier": "League {t}",  # the Nations League's League A to D
     "matchday": "{n}η αγωνιστική", "md_short": "{n}η αγ.", "league_phase": "Φάση πρωταθλήματος · {n}η αγωνιστική",
     "week_of": "Εβδομάδα {date}",
     "stages": {"PLAYOFFS": "Πλέι οφ", "LAST_16": "Φάση των 16", "QUARTER_FINALS": "Προημιτελικά",
@@ -1526,6 +1537,7 @@ AR.update({
                        (["GB", "IE"], ["GG", "JE", "IM"], ["المملكة المتحدة", "أيرلندا", "جزر القنال"]),
                        (["FR"], ["GF", "GP", "MQ", "RE", "YT", "PM", "BL", "MF", "NC", "PF", "WF", "TF"],
                         "فرنسا وأقاليمها فيما وراء البحار")],
+    "tier": "المستوى {t}",  # the Nations League's League A to D
     "matchday": "الجولة {n}", "md_short": "ج {n}", "league_phase": "مرحلة الدوري · الجولة {n}",
     "week_of": "أسبوع {date}",
     "stages": {"PLAYOFFS": "الملحق", "LAST_16": "دور الـ16", "QUARTER_FINALS": "ربع النهائي",
