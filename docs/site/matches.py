@@ -741,6 +741,15 @@ FACTS_CSS = """
 @media (max-width: 40rem) { .facts dl { grid-template-columns: 1fr; gap: 0; } .facts dd { margin-bottom: .45rem; } }
 """
 
+def texts_version() -> str:
+    """Which texts a suggestion was made on: a fingerprint of the page's and the form's texts in this language. Not
+    the build's date (suggest's default): that changed all 23,000 pages outside French every night at 0:00 UTC, the
+    run copied them all to R2 again (7 minutes) and told IndexNow they had changed (15 Dec 2026)."""
+    import hashlib
+    raw = json.dumps([TEXTS.get(L), suggest.T.get(bar_code(L))], ensure_ascii=False, sort_keys=True, default=str)
+    return "t-" + hashlib.sha1(raw.encode()).hexdigest()[:10]
+
+
 def yt_watch() -> str:
     return "Voir sur YouTube" if L == "fr" else T("yt_watch")
 
@@ -882,7 +891,7 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
     css = STYLE + FACTS_CSS + ("" if L == "fr" else TEXTS[L].get("css", ""))
     if rtl():  # the page's mirror under html[dir=rtl] (web/rtl_css.py); the bar brings its own
         css += sitebar._mirror(css)
-    sg_html, sg_css, sg_js = suggest.suggest(bar_code(L), split=True) if L != "fr" else ("", "", "")
+    sg_html, sg_css, sg_js = suggest.suggest(bar_code(L), split=True, version=texts_version()) if L != "fr" else ("", "", "")
     css += bar_css + body_css + sg_css  # in the order they had in the page; the form's mirror is in sg_css
     if rtl() and body_css:
         css += sitebar._mirror(body_css)
