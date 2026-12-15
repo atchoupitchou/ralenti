@@ -223,7 +223,7 @@ ES.update({
                    '<a href="{vpn}">¿Para qué sirve una VPN?</a>',
     "geo_some": ("{k} de las {n} versiones se ve en {c}.", "{k} de las {n} versiones se ven en {c}."),
     "geo_none": 'Ninguna de las {n} versiones se ve en {c}. <a href="{vpn}">¿Para qué sirve una VPN?</a>',
-    "geo_tag": "✓ Disponible en {c}",
+    "geo_tag": "✓ Se ve en {c}",
     "all_versions": "Todas las versiones ({n})",
     "th": ["Versión", "Idioma", "Duración", "Dónde se ve"],
     "summary": "El resumen de {name} existe en {versions}, publicadas por {channels} en {langs}. "
@@ -351,7 +351,7 @@ PT.update({
     # Countries take an article in Portuguese (no Brasil, em França): the country goes in brackets.
     "geo_some": ("{k} das {n} versões está disponível no teu país ({c}).", "{k} das {n} versões estão disponíveis no teu país ({c})."),
     "geo_none": 'Nenhuma das {n} versões está disponível no teu país ({c}). <a href="{vpn}">Para que serve uma VPN?</a>',
-    "geo_tag": "✓ Disponível: {c}",
+    "geo_tag": "✓ Passa no teu país ({c})",
     "all_versions": "Todas as versões ({n})",
     "th": ["Versão", "Idioma", "Duração", "Onde está disponível"],
     "summary": "O resumo de {name} existe em {versions}, publicadas por {channels} em {langs}. "
@@ -434,7 +434,7 @@ PT_BR.update({
     "title_official": "{name}{score}: melhores momentos oficiais, {date} · {league}",
     "h1": "Melhores momentos {name}",
     "watch": "Assistir",
-    "geo_tag": "✓ Disponível: {c}",
+    "geo_tag": "✓ Passa no seu país ({c})",
     "geo_some": ("{k} das {n} versões está disponível no seu país ({c}).", "{k} das {n} versões estão disponíveis no seu país ({c})."),
     "geo_none": 'Nenhuma das {n} versões está disponível no seu país ({c}). <a href="{vpn}">Para que serve uma VPN?</a>',
     "free": ("{n} delas está disponível em todo lugar.", "{n} delas estão disponíveis em todo lugar."),
@@ -541,7 +541,7 @@ DE.update({
     "geo_some": ("{k} von {n} Versionen ist in deinem Land ({c}) verfügbar.",
                  "{k} von {n} Versionen sind in deinem Land ({c}) verfügbar."),
     "geo_none": 'Keine der {n} Versionen ist in deinem Land ({c}) verfügbar. <a href="{vpn}">Wozu ein VPN?</a>',
-    "geo_tag": "✓ Verfügbar: {c}",
+    "geo_tag": "✓ Läuft in deinem Land ({c})",
     "all_versions": "Alle Versionen ({n})",
     "th": ["Version", "Sprache", "Länge", "Wo verfügbar"],
     "summary": "Die Highlights von {name} gibt es in {versions}, veröffentlicht von {channels} auf {langs}. "
@@ -669,7 +669,7 @@ IT.update({
     "geo_some": ("{k} delle {n} versioni è disponibile nel tuo paese ({c}).",
                  "{k} delle {n} versioni sono disponibili nel tuo paese ({c})."),
     "geo_none": 'Nessuna delle {n} versioni è disponibile nel tuo paese ({c}). <a href="{vpn}">A cosa serve una VPN?</a>',
-    "geo_tag": "✓ Disponibile: {c}",
+    "geo_tag": "✓ Si vede nel tuo paese ({c})",
     "all_versions": "Tutte le versioni ({n})",
     "th": ["Versione", "Lingua", "Durata", "Dove è disponibile"],
     "summary": "Gli highlights di {name} esistono in {versions}, pubblicate da {channels} in {langs}. "
@@ -794,7 +794,7 @@ NL.update({
                    '<a href="{vpn}">Waar is een vpn goed voor?</a>',
     "geo_some": ("{k} van de {n} versies is te zien in jouw land ({c}).", "{k} van de {n} versies zijn te zien in jouw land ({c})."),
     "geo_none": 'Geen van de {n} versies is te zien in jouw land ({c}). <a href="{vpn}">Waar is een vpn goed voor?</a>',
-    "geo_tag": "✓ Te zien in {c}",
+    "geo_tag": "✓ Te zien in jouw land ({c})",
     "all_versions": "Alle versies ({n})",
     "th": ["Versie", "Taal", "Duur", "Waar te zien"],
     "summary": "De samenvatting van {name} bestaat in {versions}, gepubliceerd door {channels} in het {langs}. "
@@ -925,7 +925,7 @@ TR.update({
     "geo_some": ("{n} versiyondan {k} tanesi senin ülkende ({c}) izlenebilir.",
                  "{n} versiyondan {k} tanesi senin ülkende ({c}) izlenebilir."),
     "geo_none": '{n} versiyonun hiçbiri senin ülkende ({c}) izlenemiyor. <a href="{vpn}">VPN ne işe yarar?</a>',
-    "geo_tag": "✓ {c}: izlenebilir",
+    "geo_tag": "✓ Ülkende izlenebilir ({c})",
     "all_versions": "Tüm versiyonlar ({n})",
     "th": ["Versiyon", "Dil", "Süre", "Nerede izlenebilir"],
     "summary": "{name} maç özeti için {versions} var; {channels} tarafından yayımlandı, dilleri: {langs}. "
@@ -1065,7 +1065,7 @@ JA.update({
     "geo_some": ("全{n}バージョンのうち{k}つが、あなたの国（{c}）で視聴できます。",
                  "全{n}バージョンのうち{k}つが、あなたの国（{c}）で視聴できます。"),
     "geo_none": '全{n}バージョンとも、あなたの国（{c}）では視聴できません。<a href="{vpn}">VPNとは？</a>',
-    "geo_tag": "✓ {c}で視聴可",
+    "geo_tag": "✓ {c}で見られます",
     "all_versions": "全バージョン（{n}）",
     "th": ["バージョン", "言語", "長さ", "視聴できる国"],
     "summary": "{name}のハイライトは{versions}あり、{channels}が{langs}で公開しています。"
@@ -1445,7 +1445,7 @@ EL.update({
                    '<a href="{vpn}">Σε τι χρησιμεύει ένα VPN;</a>',
     "geo_some": ("{k} από τις {n} εκδοχές παίζει στη χώρα σας ({c}).", "{k} από τις {n} εκδοχές παίζουν στη χώρα σας ({c})."),
     "geo_none": 'Καμία από τις {n} εκδοχές δεν παίζει στη χώρα σας ({c}). <a href="{vpn}">Σε τι χρησιμεύει ένα VPN;</a>',
-    "geo_tag": "✓ Διαθέσιμο: {c}",
+    "geo_tag": "✓ Παίζει στη χώρα σας ({c})",
     "all_versions": "Όλες οι εκδοχές ({n})",
     "th": ["Εκδοχή", "Γλώσσα", "Διάρκεια", "Πού παίζει"],
     "summary": "Για τον αγώνα {name} υπάρχουν {versions}, από {channels}, στα {langs}. "
@@ -1589,7 +1589,7 @@ AR.update({
                    '<a href="{vpn}">ما فائدة VPN؟</a>',
     "geo_some": ("النسخ التي تعمل في بلدك ({c}): {k} من {n}.", "النسخ التي تعمل في بلدك ({c}): {k} من {n}."),
     "geo_none": 'لا تعمل أي من النسخ ({n}) في بلدك ({c}). <a href="{vpn}">ما فائدة VPN؟</a>',
-    "geo_tag": "✓ متاح في {c}",
+    "geo_tag": "✓ يُعرض في {c}",
     "all_versions": "كل النسخ ({n})",
     "th": ["النسخة", "اللغة", "المدة", "أين تعمل"],
     "summary": "لملخص {name} {versions}، نشرتها {channels}، باللغات: {langs}. "

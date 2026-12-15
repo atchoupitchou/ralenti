@@ -306,6 +306,15 @@ def where_parts(v: dict) -> tuple[str, str]:
     return (plural(n, len(ps)) if isinstance(TEXTS[L][n], tuple) else T(n, n=len(ps))), whole
 
 
+def where_cell(v: dict, here: bool) -> str:
+    """« Où elle passe », with « ✓ Passe en France » in green when it plays here: the mark alone when France
+    is the one country, else under the list (UX, 15 Dec 2026: no country said twice)."""
+    if not here:
+        return where_html(v)
+    mark = "<span class=pok>✓ Passe en France</span>"
+    return mark if (v.get("region") or {}).get("allowed") == ["FR"] else where_html(v) + mark
+
+
 def where_html(v: dict) -> str:
     """The table's cell: the words, and the whole list in a title when they cut it short."""
     text, whole = where_parts(v) if L != "fr" else (where(v), "")
@@ -1127,7 +1136,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
                  f' · {e(v["channel"])}{" <span class=tag>" + ("officiel" if fr else T("official")) + "</span>" if v.get("official") else ""}'
                  f'<span class="t">{e(v["title"])}</span></td>'
                  f'<td>{LANG.get(v["lang"], e(v["lang"]))}</td><td class="d">{minutes(v["dur"])}</td>'
-                 f'<td>{where_html(v)}{"<span class=pok>✓ Passe en France</span>" if fr and ok else ""}</td>')
+                 f'<td>{where_cell(v, fr and ok)}</td>')
         # No « En France » column: the version that plays in the page's country says so in « Où elle passe »,
         # in green (UX, the user 15 Dec 2026). Other languages: GEO_JS adds it for the reader's country.
         if fr:
@@ -1239,7 +1248,13 @@ GEO_JS = """
     var name = cc;
     try { name = new Intl.DisplayNames([document.documentElement.lang], { type: "region" }).of(cc) || cc; } catch (e) {}
     var ok = rows.filter(function (tr) { return plays(tr.dataset.r, cc); });
-    ok.forEach(function (tr) { var t = document.createElement("span"); t.className = "pok"; t.textContent = T.tag.replace("{c}", name); tr.cells[3].appendChild(t); });
+    ok.forEach(function (tr) {
+      var t = document.createElement("span"), r = (tr.dataset.r || "").split(" ");
+      t.className = "pok"; t.textContent = T.tag.replace("{c}", name);
+      // The reader's country is the only one: the green mark alone, not the country twice (UX).
+      if (r[0] === "a" && r.length === 2 && r[1] === cc) tr.cells[3].textContent = "";
+      tr.cells[3].appendChild(t);
+    });
     var p = document.createElement("p"); p.className = "geo";
     if (ok.length) p.textContent = (ok.length === 1 ? T.one : T.many).replace("{c}", name).replace("{k}", ok.length).replace("{n}", rows.length);
     else {  // the reader's own sentence, with its VPN link, in place of the general one
