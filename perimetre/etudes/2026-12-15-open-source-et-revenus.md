@@ -77,3 +77,37 @@ YouTube ou d'un diffuseur.
 - [vie-publique.fr, loi du 9 juin 2023](https://www.vie-publique.fr/loi/288793-loi-influenceurs-proposition-de-loi-delaporte-vojetta)
 - Études liées : `2026-12-12-play-store-risque.md`, `2026-12-10-visibilite-et-droits.md`,
   `2026-12-11-probabilites.md`
+
+## L'open source est-il un obstacle pour gagner de l'argent ? (complément du 15 déc.)
+
+Question de l'utilisateur : « ma question portait aussi sur le fait si rester open source pouvait
+être un obstacle à gagner de l'argent avec le projet ».
+
+**Pour l'argent envisagé, non.** La valeur de Ralenti n'est pas dans le code : elle est dans le
+service qui tourne (robot, sources tenues à jour, quota), le domaine et son classement dans Google,
+le nom, et bientôt la fiche Play Store. Un fork repart de zéro sur tout ça.
+
+| Façon de gagner de l'argent | L'open source gêne ? | Pourquoi |
+|---|---|---|
+| Affiliation VPN sur le site | non | l'argent vient des visites sur ralenti.app ; un fork peut mettre ses propres liens, mais doit trouver son public |
+| Dons (GitHub Sponsors, Liberapay, Ko-fi) | **aide** | c'est même le modèle habituel des projets ouverts |
+| Image auprès des programmes et des communautés | **aide** | Proton, Hacker News, F-Droid valorisent l'open source ; l'argument est déjà dans le recours à Proton |
+| Appli payante ou fonctions premium dans l'appli | **oui** | n'importe qui peut compiler une copie sans le péage ; beaucoup d'applis le font quand même (payantes sur le store, gratuites à compiler), car la plupart des gens paient pour la commodité |
+| Service premium côté serveur (alertes, flux personnalisé, sans pub…) | peu | le code est ouvert, mais le service et son coût restent chez nous |
+| Vendre les données (le flux) | sans objet | interdit de toute façon par les sources et par YouTube |
+| Revente ou rachat du projet | un peu | le code a moins de valeur seul ; l'audience, le nom et le domaine en gardent |
+
+**Ce qui garde les options ouvertes, sans rien fermer aujourd'hui :**
+- **Rester le seul titulaire des droits sur le code.** Aujourd'hui, l'utilisateur est le seul
+  auteur : il peut changer de licence pour le code à venir (par exemple AGPL, ou une partie
+  fermée). Les versions déjà publiées sous MIT restent MIT. Si des contributions extérieures
+  arrivent, leur demander d'accepter un accord (CLA) préserve cette liberté.
+- **Le nom** : déposer la marque « Ralenti » le jour où un revenu commence. La licence MIT ne
+  donne pas le droit d'utiliser le nom.
+- **Le flux** : des conditions d'usage pour `feed.json`, pour qu'une copie ne vive pas sur notre
+  service.
+
+**Conclusion** : l'open source n'empêche pas de gagner de l'argent avec Ralenti tel qu'il est
+pensé (affiliation, dons). Il ne gênerait que si l'on voulait vendre l'appli elle-même ou des
+fonctions dans l'appli. Même là, rester seul titulaire des droits permet de changer d'avis plus
+tard.
