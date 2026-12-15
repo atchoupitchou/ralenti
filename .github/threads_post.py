@@ -42,6 +42,11 @@ NIGHT = (23, 8)         # no message from 23:00 to 8:00, Paris
 WAIT = 5 * 3600         # without an official version: 3 h after the end (kick-off + ~2 h)
 WINDOW = 30 * 3600      # a game older than that is not announced any more
 RENEW = 30 * 86400
+# The NBA (the user, 16 Dec 2026: « post about spurs and top 4-seed game only »): the Spurs' games, and the games
+# between two teams in their conference's top 4, from ESPN's public standings. No match pages for the NBA: the
+# link opens the game in the web app. Posted in the morning like the rest (the night rule stays).
+SPURS = "SAS"
+ESPN = {"SA": "SAS", "NO": "NOP", "NY": "NYK", "GS": "GSW", "UTAH": "UTA", "WSH": "WAS"}
 
 
 def message(p: dict) -> str:
@@ -55,8 +60,47 @@ def message(p: dict) -> str:
     return f"Résumé {p['home']} – {p['away']}\n{p['league_name']} · {p['round']}\n\n{count}\n{p['url']}"
 
 
+def nba_top4() -> set[str]:
+    """The teams in their conference's top 4 today; empty if ESPN does not answer (then the Spurs only)."""
+    try:
+        req = urllib.request.Request("https://site.api.espn.com/apis/v2/sports/basketball/nba/standings",
+                                     headers={"User-Agent": "ralenti-feed-workflow"})
+        data = json.load(urllib.request.urlopen(req, timeout=20))
+        top = set()
+        for conf in data["children"]:
+            for e in conf["standings"]["entries"]:
+                seed = next(x["value"] for x in e["stats"] if x["name"] == "playoffSeed")
+                if seed and seed <= 4:
+                    a = e["team"]["abbreviation"]
+                    top.add(ESPN.get(a, a))
+        return top
+    except Exception as e:
+        print(f"threads: no NBA standings ({e}): the Spurs only")
+        return set()
+
+
+def nba_posts(feed: dict) -> list[dict]:
+    """The NBA games worth a message, in the shape of matches.py --posts."""
+    top, official = nba_top4(), {k for k, v in feed.get("sources", {}).items() if v.get("official")}
+    out = []
+    for m in feed.get("matches", []):
+        t = m.get("teams") or []
+        if m["league"] != "nba" or len(t) != 2 or not (SPURS in t or all(x in top for x in t)):
+            continue
+        vs = m["videos"]
+        here = [v for v in vs if not v.get("region") or ("FR" in v["region"]["allowed"] if "allowed" in v["region"]
+                                                          else "FR" not in v["region"].get("blocked", []))]
+        ts = m.get("kickoff") or m["date"]
+        out.append({"league": "nba", "league_name": "NBA", "slug": m["id"], "home": m["home"], "away": m["away"],
+                    "url": f"https://ralenti.app/web/#/m/{m['id']}", "round": "Saison régulière", "stage": None,
+                    "kickoff": datetime.fromtimestamp(ts, timezone.utc).isoformat(), "versions": len(vs),
+                    "here": len(here), "official": any(v["src"] in official for v in vs),
+                    "views": sum(v.get("views") or 0 for v in vs)})
+    return out
+
+
 def big(p: dict) -> bool:
-    return p["league"] in BIG or (p["league"] in LATE and p.get("stage") in LATE_STAGES)
+    return p["league"] in BIG or p["league"] == "nba" or (p["league"] in LATE and p.get("stage") in LATE_STAGES)
 
 
 def kickoff(p: dict) -> float:
@@ -122,10 +166,13 @@ def token(folder: Path, st: dict, now: float, live: bool) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--posts", type=Path, required=True, help="matches.py --posts")
+    ap.add_argument("--feed", type=Path, help="feed.json, for the NBA (no match pages)")
     ap.add_argument("--state", type=Path, help="the state folder (threads.json, threads.enc)")
     ap.add_argument("--sample", type=int, help="print this many messages of big games, send nothing")
     a = ap.parse_args()
     posts = json.loads(a.posts.read_text(encoding="utf-8"))
+    if a.feed and a.feed.exists():
+        posts += nba_posts(json.loads(a.feed.read_text(encoding="utf-8")))
 
     if a.sample:
         for p in sorted(filter(big, posts), key=kickoff, reverse=True)[:a.sample]:
