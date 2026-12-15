@@ -1247,6 +1247,10 @@ GEO_JS = """
     if (!cc) return;
     var name = cc;
     try { name = new Intl.DisplayNames([document.documentElement.lang], { type: "region" }).of(cc) || cc; } catch (e) {}
+    // English says « in the US », as the table's own lines do (UX).
+    var THE = { US: "the US", GB: "the UK", NL: "the Netherlands", PH: "the Philippines", AE: "the UAE",
+                CZ: "the Czech Republic", DO: "the Dominican Republic", BS: "the Bahamas", GM: "the Gambia" };
+    if (document.documentElement.lang === "en" && THE[cc]) name = THE[cc];
     var ok = rows.filter(function (tr) { return plays(tr.dataset.r, cc); });
     ok.forEach(function (tr) {
       var t = document.createElement("span"), r = (tr.dataset.r || "").split(" ");
