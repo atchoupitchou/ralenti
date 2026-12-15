@@ -163,7 +163,7 @@ fun App(vm: AppViewModel) {
                     onOffers = { push(Screen.Vpn) })
                 Screen.Settings, Screen.LeagueSettings, Screen.SpoilerSettings -> SettingsScreen(state, vm::updatePrefs, onDone = { stack = stack.dropLast(1) },
                     onCheckUpdate = { vm.checkUpdate(manual = true) }, onOpenUpdate = actions.openUpdate,
-                    intoLeagues = s == Screen.LeagueSettings, intoSpoilers = s == Screen.SpoilerSettings)
+                    intoLeagues = s == Screen.LeagueSettings, intoSpoilers = s == Screen.SpoilerSettings, onCountry = actions.openCountry)
                 Screen.Update -> if (state.update == null) pop() else
                     UpdateScreen(state, onInstall = vm::installUpdate, onLater = { stack = stack.dropLast(1) })
                 is Screen.Player -> {

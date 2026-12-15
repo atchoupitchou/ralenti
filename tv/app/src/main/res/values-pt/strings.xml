@@ -138,12 +138,12 @@
     <string name="vpn_official">Site oficial</string>
     <string name="vpn_checked">Preços vistos em %1$s, a confirmar</string>
     <string name="vpn_none">Ainda não há app de VPN nesta TV</string>
-    <string name="perk_unblock">O melhor para desbloquear</string>
+    <string name="perk_unblock">O melhor para streaming</string>
     <string name="perk_devices">Melhor relação qualidade-preço</string>
     <string name="perk_simple">As apps mais simples</string>
     <string name="perk_privacy">Privacidade primeiro</string>
     <string name="perk_cheap">O mais barato</string>
-    <string name="vpn_headline">Desbloquear os resumos</string>
+    <string name="vpn_headline">Ver os resumos de outros países</string>
     <string name="vpn_speed">Velocidade</string>
     <string name="vpn_apps">Apps: %1$s</string>
     <string name="vpn_free_limited">Grátis, mas sem escolha de país</string>
@@ -162,7 +162,7 @@
     <string name="vpn_on_title">VPN ligada</string>
     <string name="vpn_on_unknown">Por agora, não é possível saber onde a TV aparece.</string>
     <string name="vpn_on_all">A TV aparece em %1$s. Todas as versões das tuas ligas passam aqui.</string>
-    <string name="vpn_on_where">Os países que desbloqueiam mais</string>
+    <string name="vpn_on_where">Os países onde passam mais resumos</string>
     <string name="vpn_on_switch">Mudar de país em %1$s</string>
     <string name="vpn_on_offers">Comparar as ofertas de VPN</string>
     <string name="vpn_on_back">Muda de país na tua app de VPN e volta: o Ralenti dá por isso.</string>
@@ -323,4 +323,12 @@
     <!-- After 0.20: a preset replacing a hand-made list, for 5 s (UX, web's wording) -->
     <string name="list_replaced">Lista substituída</string>
     <string name="undo">Anular</string>
+    <string name="country_line">País: %1$s</string>
+    <string name="country_auto">(automático)</string>
+    <string name="change">Mudar</string>
+    <plurals name="versions_elsewhere">
+        <item quantity="one">%1$d outra versão passa noutros países.</item>
+        <item quantity="other">%1$d outras versões passam noutros países.</item>
+    </plurals>
+    <string name="setting_value" formatted="true">%1$s: %2$s</string>
 </resources>

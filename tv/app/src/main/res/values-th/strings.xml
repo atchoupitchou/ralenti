@@ -133,12 +133,12 @@
     <string name="vpn_official">เว็บไซต์ทางการ</string>
     <string name="vpn_checked">ตรวจราคาเมื่อ %1$s อาจเปลี่ยนแปลงแล้ว</string>
     <string name="vpn_none">ยังไม่มีแอป VPN บนทีวีนี้</string>
-    <string name="perk_unblock">ปลดบล็อกได้ดีที่สุด</string>
+    <string name="perk_unblock">ดีที่สุดสำหรับสตรีมมิง</string>
     <string name="perk_devices">คุ้มค่าที่สุด</string>
     <string name="perk_simple">แอปใช้ง่ายที่สุด</string>
     <string name="perk_privacy">เน้นความเป็นส่วนตัว</string>
     <string name="perk_cheap">ถูกที่สุด</string>
-    <string name="vpn_headline">ปลดบล็อกไฮไลท์</string>
+    <string name="vpn_headline">ดูไฮไลท์จากประเทศอื่น</string>
     <string name="vpn_speed">ความเร็ว</string>
     <string name="vpn_apps">แอป: %1$s</string>
     <string name="vpn_free_limited">ฟรี แต่เลือกประเทศไม่ได้</string>
@@ -157,7 +157,7 @@
     <string name="vpn_on_title">เชื่อมต่อ VPN แล้ว</string>
     <string name="vpn_on_unknown">ยังไม่รู้ว่าทีวีอยู่ในประเทศไหน</string>
     <string name="vpn_on_all">ทีวีอยู่ใน %1$s ทุกเวอร์ชันของลีกของคุณดูได้ที่นี่</string>
-    <string name="vpn_on_where">ประเทศที่ปลดล็อกได้มากที่สุด</string>
+    <string name="vpn_on_where">ประเทศที่ดูไฮไลท์ได้มากที่สุด</string>
     <string name="vpn_on_switch">เปลี่ยนประเทศใน %1$s</string>
     <string name="vpn_on_offers">เปรียบเทียบบริการ VPN</string>
     <string name="vpn_on_back">เปลี่ยนประเทศในแอป VPN แล้วกลับมา Ralenti จะรู้เอง</string>
@@ -313,4 +313,11 @@
     <!-- After 0.20: a preset replacing a hand-made list, for 5 s (UX, web's wording) -->
     <string name="list_replaced">แทนที่รายการแล้ว</string>
     <string name="undo">เลิกทำ</string>
+    <string name="country_line">ประเทศ: %1$s</string>
+    <string name="country_auto">(อัตโนมัติ)</string>
+    <string name="change">เปลี่ยน</string>
+    <plurals name="versions_elsewhere">
+        <item quantity="other">อีก %1$d เวอร์ชันดูได้ในประเทศอื่น</item>
+    </plurals>
+    <string name="setting_value" formatted="true">%1$s: %2$s</string>
 </resources>

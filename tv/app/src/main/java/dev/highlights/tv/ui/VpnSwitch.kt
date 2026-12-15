@@ -98,7 +98,7 @@ fun CountryScreen(state: UiState, onScope: (Boolean) -> Unit, onOffers: () -> Un
             Text(stringResource(R.string.country_what).caps(), fontFamily = Condensed, fontSize = 20.sp,
                 color = Color.White, letterSpacing = 0.8.sp)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                ScopeSwitch(all, { onScope(!all) }, Modifier.focusRequester(first))
+                ScopeSwitch(all, { onScope(!all) }, Modifier.focusRequester(first), state.country)
                 Text(stringResource(if (all) R.string.switch_all_h else R.string.switch_mine_h), color = Muted, fontSize = 15.sp)
             }
             // In both states, so nothing moves when the switch flips: hidden here, or shown with a lock.

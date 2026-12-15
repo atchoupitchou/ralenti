@@ -133,12 +133,12 @@
     <string name="vpn_official">Trang web chính thức</string>
     <string name="vpn_checked">Giá kiểm tra ngày %1$s, có thể đã thay đổi</string>
     <string name="vpn_none">Chưa có ứng dụng VPN trên TV này</string>
-    <string name="perk_unblock">Mở chặn tốt nhất</string>
+    <string name="perk_unblock">Tốt nhất để xem trực tuyến</string>
     <string name="perk_devices">Đáng tiền nhất</string>
     <string name="perk_simple">Ứng dụng dễ dùng nhất</string>
     <string name="perk_privacy">Ưu tiên quyền riêng tư</string>
     <string name="perk_cheap">Rẻ nhất</string>
-    <string name="vpn_headline">Mở chặn highlights</string>
+    <string name="vpn_headline">Xem highlights của nước khác</string>
     <string name="vpn_speed">Tốc độ</string>
     <string name="vpn_apps">Ứng dụng: %1$s</string>
     <string name="vpn_free_limited">Miễn phí, nhưng không chọn được quốc gia</string>
@@ -157,7 +157,7 @@
     <string name="vpn_on_title">Đã kết nối VPN</string>
     <string name="vpn_on_unknown">Chưa biết TV đang hiện ở đâu.</string>
     <string name="vpn_on_all">TV đang hiện ở %1$s. Mọi bản của các giải bạn chọn đều xem được ở đây.</string>
-    <string name="vpn_on_where">Quốc gia mở được nhiều nhất</string>
+    <string name="vpn_on_where">Quốc gia xem được nhiều highlights nhất</string>
     <string name="vpn_on_switch">Đổi quốc gia trong %1$s</string>
     <string name="vpn_on_offers">So sánh các gói VPN</string>
     <string name="vpn_on_back">Đổi quốc gia trong ứng dụng VPN rồi quay lại, Ralenti sẽ tự nhận ra.</string>
@@ -313,4 +313,11 @@
     <!-- After 0.20: a preset replacing a hand-made list, for 5 s (UX, web's wording) -->
     <string name="list_replaced">Đã thay danh sách</string>
     <string name="undo">Hoàn tác</string>
+    <string name="country_line">Quốc gia: %1$s</string>
+    <string name="country_auto">(tự động)</string>
+    <string name="change">Đổi</string>
+    <plurals name="versions_elsewhere">
+        <item quantity="other">Còn %1$d phiên bản xem được ở nước khác.</item>
+    </plurals>
+    <string name="setting_value" formatted="true">%1$s: %2$s</string>
 </resources>

@@ -37,6 +37,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.ClickableSurfaceDefaults
+import androidx.compose.ui.res.pluralStringResource
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
@@ -55,10 +56,17 @@ fun MatchScreen(m: Match, fmt: String?, state: UiState, actions: Actions) {
     val feed = state.feed!!
     val league = feed.leagues.find { it.key == m.league }
     // Opened from a length tab: versions of that length come first.
-    val ranked = remember(m, fmt, state.prefs, state.country) {
+    val all = remember(m, fmt, state.prefs, state.country) {
         Ranking.rankedVideos(m, state.prefs, state.country, Ranking.statsIndex(feed))
             .sortedBy { if (fmt != null && it.fmt != fmt) 1 else 0 }
     }
+    // « Mon pays »: the versions that do not play here are left out, one line says they exist (UX, 15 Dec 2026).
+    // « Partout » keeps them, with their lock. A game with none playing here shows them all rather than nothing.
+    val ranked = remember(all, state.prefs.onlyHere, state.country) {
+        if (!state.prefs.onlyHere || state.country == null) all
+        else all.filter { it.availableIn(state.country) != false }.ifEmpty { all }
+    }
+    val elsewhere = all.size - ranked.size
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
     // The OK that opened this page can arrive more than once: ignore presses for a moment.
@@ -138,6 +146,10 @@ fun MatchScreen(m: Match, fmt: String?, state: UiState, actions: Actions) {
                         }
                     }
                 }
+            }
+            if (elsewhere > 0) item {
+                Text(pluralStringResource(R.plurals.versions_elsewhere, elsewhere, elsewhere), color = Muted, fontSize = 14.sp,
+                    modifier = Modifier.padding(start = 4.dp, top = 4.dp))
             }
         }
     }

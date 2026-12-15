@@ -125,12 +125,12 @@
     <string name="vpn_official">الموقع الرسمي</string>
     <string name="vpn_checked">الأسعار تم التحقق منها في %1$s، وقد تكون تغيّرت</string>
     <string name="vpn_none">لا يوجد تطبيق VPN على هذا التلفزيون بعد</string>
-    <string name="perk_unblock">الأفضل لفك الحجب</string>
+    <string name="perk_unblock">الأفضل للبث</string>
     <string name="perk_devices">الأفضل قيمة</string>
     <string name="perk_simple">أبسط التطبيقات</string>
     <string name="perk_privacy">الخصوصية أولًا</string>
     <string name="perk_cheap">الأرخص</string>
-    <string name="vpn_headline">افتح الملخصات المحجوبة</string>
+    <string name="vpn_headline">شاهد ملخصات بلدان أخرى</string>
     <string name="vpn_speed">السرعة</string>
     <string name="vpn_apps">التطبيقات: %1$s</string>
     <string name="vpn_free_limited">مجاني، لكن دون اختيار البلد</string>
@@ -149,7 +149,7 @@
     <string name="vpn_on_title">الـVPN متصل</string>
     <string name="vpn_on_unknown">لا نعرف بعد أين يظهر التلفزيون.</string>
     <string name="vpn_on_all">يظهر التلفزيون في %1$s. كل نسخ دورياتك تعمل هنا.</string>
-    <string name="vpn_on_where">البلدان التي تفتح أكثر</string>
+    <string name="vpn_on_where">البلدان التي تُعرض فيها أكثر الملخصات</string>
     <string name="vpn_on_switch">غيّر البلد في %1$s</string>
     <string name="vpn_on_offers">قارن عروض VPN</string>
     <string name="vpn_on_back">غيّر البلد في تطبيق الـVPN ثم عُد، سيلاحظ Ralenti ذلك.</string>
@@ -360,4 +360,16 @@
     <!-- After 0.20: a preset replacing a hand-made list, for 5 s (UX, web's wording) -->
     <string name="list_replaced">تم استبدال القائمة</string>
     <string name="undo">تراجع</string>
+    <string name="country_line">البلد: %1$s</string>
+    <string name="country_auto">(تلقائي)</string>
+    <string name="change">تغيير</string>
+    <plurals name="versions_elsewhere">
+        <item quantity="zero">لا نسخ أخرى في بلدان أخرى.</item>
+        <item quantity="one">نسخة أخرى تُعرض في بلدان أخرى.</item>
+        <item quantity="two">نسختان أخريان تُعرضان في بلدان أخرى.</item>
+        <item quantity="few">%1$d نسخ أخرى تُعرض في بلدان أخرى.</item>
+        <item quantity="many">%1$d نسخة أخرى تُعرض في بلدان أخرى.</item>
+        <item quantity="other">%1$d نسخة أخرى تُعرض في بلدان أخرى.</item>
+    </plurals>
+    <string name="setting_value" formatted="true">%1$s: %2$s</string>
 </resources>

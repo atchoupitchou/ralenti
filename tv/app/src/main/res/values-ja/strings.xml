@@ -134,12 +134,12 @@
     <string name="vpn_official">公式サイト</string>
     <string name="vpn_checked">価格は%1$sに確認。変わっている場合があります</string>
     <string name="vpn_none">このテレビにはまだVPNアプリがありません</string>
-    <string name="perk_unblock">ブロック解除に最強</string>
+    <string name="perk_unblock">動画配信にいちばん強い</string>
     <string name="perk_devices">コスパ最高</string>
     <string name="perk_simple">いちばんシンプルなアプリ</string>
     <string name="perk_privacy">プライバシー重視</string>
     <string name="perk_cheap">最安</string>
-    <string name="vpn_headline">ハイライトのブロックを解除</string>
+    <string name="vpn_headline">ほかの国のハイライトを見る</string>
     <string name="vpn_speed">速度</string>
     <string name="vpn_apps">アプリ：%1$s</string>
     <string name="vpn_free_limited">無料。ただし国は選べません</string>
@@ -158,7 +158,7 @@
     <string name="vpn_on_title">VPN接続中</string>
     <string name="vpn_on_unknown">テレビがどの国から見ているか、まだわかりません。</string>
     <string name="vpn_on_all">テレビの視聴地域は%1$sです。あなたのリーグの動画はすべてここで再生できます。</string>
-    <string name="vpn_on_where">いちばん多く見られるようになる国</string>
+    <string name="vpn_on_where">いちばん多くのハイライトが見られる国</string>
     <string name="vpn_on_switch">%1$sで国を変更</string>
     <string name="vpn_on_offers">VPNのプランを比較</string>
     <string name="vpn_on_back">VPNアプリで国を変えて戻ってきてください。Ralentiが自動で気づきます。</string>
@@ -312,4 +312,11 @@
     <!-- After 0.20: a preset replacing a hand-made list, for 5 s (UX, web's wording) -->
     <string name="list_replaced">リストを置き換えました</string>
     <string name="undo">元に戻す</string>
+    <string name="country_line">国：%1$s</string>
+    <string name="country_auto">（自動）</string>
+    <string name="change">変更</string>
+    <plurals name="versions_elsewhere">
+        <item quantity="other">ほかに%1$d本、ほかの国で見られます。</item>
+    </plurals>
+    <string name="setting_value" formatted="true">%1$s：%2$s</string>
 </resources>

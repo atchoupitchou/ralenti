@@ -137,12 +137,12 @@
     <string name="vpn_official">Resmî site</string>
     <string name="vpn_checked">Fiyatlar %1$s tarihinde kontrol edildi, değişmiş olabilir</string>
     <string name="vpn_none">Bu TV\'de henüz VPN uygulaması yok</string>
-    <string name="perk_unblock">Engel kaldırmada en iyi</string>
+    <string name="perk_unblock">Yayın izlemek için en iyisi</string>
     <string name="perk_devices">En iyi fiyat/performans</string>
     <string name="perk_simple">En basit uygulamalar</string>
     <string name="perk_privacy">Önce gizlilik</string>
     <string name="perk_cheap">En ucuz</string>
-    <string name="vpn_headline">Özetlerin engelini kaldır</string>
+    <string name="vpn_headline">Başka ülkelerin özetlerini izle</string>
     <string name="vpn_speed">Hız</string>
     <string name="vpn_apps">Uygulamalar: %1$s</string>
     <string name="vpn_free_limited">Ücretsiz, ama ülke seçimi yok</string>
@@ -161,7 +161,7 @@
     <string name="vpn_on_title">VPN bağlı</string>
     <string name="vpn_on_unknown">TV\'nin nerede göründüğü henüz belli değil.</string>
     <string name="vpn_on_all">TV %1$s konumunda görünüyor. Liglerinin her sürümü burada oynar.</string>
-    <string name="vpn_on_where">En çok kilit açan ülkeler</string>
+    <string name="vpn_on_where">En çok özetin açıldığı ülkeler</string>
     <string name="vpn_on_switch">%1$s içinde ülke değiştir</string>
     <string name="vpn_on_offers">VPN tekliflerini karşılaştır</string>
     <string name="vpn_on_back">VPN uygulamanda ülkeyi değiştir ve geri dön, Ralenti fark eder.</string>
@@ -320,4 +320,12 @@
     <!-- After 0.20: a preset replacing a hand-made list, for 5 s (UX, web's wording) -->
     <string name="list_replaced">Liste değiştirildi</string>
     <string name="undo">Geri al</string>
+    <string name="country_line">Ülke: %1$s</string>
+    <string name="country_auto">(otomatik)</string>
+    <string name="change">Değiştir</string>
+    <plurals name="versions_elsewhere">
+        <item quantity="one">%1$d versiyon daha başka ülkelerde açılıyor.</item>
+        <item quantity="other">%1$d versiyon daha başka ülkelerde açılıyor.</item>
+    </plurals>
+    <string name="setting_value" formatted="true">%1$s: %2$s</string>
 </resources>

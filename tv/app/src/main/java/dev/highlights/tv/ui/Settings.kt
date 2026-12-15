@@ -536,7 +536,7 @@ private enum class SettingsTab(val title: Int, val icon: ImageVector) {
 @Composable
 fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: () -> Unit,
                    onCheckUpdate: () -> Unit = {}, onOpenUpdate: () -> Unit = {}, intoLeagues: Boolean = false,
-                   intoSpoilers: Boolean = false) {
+                   intoSpoilers: Boolean = false, onCountry: () -> Unit = {}) {
     var tab by rememberSaveable { mutableStateOf(when {
         AppLanguage.reopen -> SettingsTab.Highlights
         intoSpoilers -> SettingsTab.Player
@@ -553,7 +553,7 @@ fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: (
     val content = androidx.compose.foundation.lazy.rememberLazyListState()
     // Come to add: entering the list lands on that league, until the focus first leaves for the menu.
     var toAdd by remember { mutableStateOf(intoLeagues) }
-    val langFirst = remember { FocusRequester() }      // the checked app language
+    val langFirst = remember { FocusRequester() }      // the country line, first of the language tab
     val spoilersFirst = remember { FocusRequester() }  // the checked spoilers choice
     LaunchedEffect(Unit) {
         // From the home's « + Ajouter des ligues »: onto the first league not followed, else the checked preset.
@@ -601,7 +601,7 @@ fun SettingsScreen(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: (
         ) {
             when (tab) {
                 SettingsTab.Leagues -> leaguesTab(state, update, leaguesFirst, leaguesAdd, presetUi)
-                SettingsTab.Highlights -> highlightsTab(state, update, langFirst)
+                SettingsTab.Highlights -> highlightsTab(state, update, langFirst, onCountry)
                 SettingsTab.Player -> playerTab(state, update, spoilersFirst)
                 SettingsTab.Vpn -> vpnTab(state, update)
                 SettingsTab.News -> newsTab(state, update)
@@ -657,17 +657,70 @@ private fun LazyListScope.leaguesTab(state: UiState, update: ((Prefs) -> Prefs) 
     }
 }
 
-private fun LazyListScope.highlightsTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit, first: FocusRequester) {
+private fun LazyListScope.highlightsTab(state: UiState, update: ((Prefs) -> Prefs) -> Unit, first: FocusRequester,
+                                        onCountry: () -> Unit) {
     val p = state.prefs
+    // Three lines, each with the current choice and « Changer »; a list opens only on OK (UX, 15 Dec 2026).
+    // The country is YouTube's (VPN included): « Changer » opens the country screen, as the 📍 chip did.
     item {
         val ctx = LocalContext.current
-        Section(stringResource(R.string.app_lang), null) {
-            LanguagePicker(appLangChoices(), p.appLang, first) { c -> if (c != p.appLang) pickAppLang(ctx, c, update) }
+        val name = state.country?.let { "${flag(it)} ${ctx.countryName(it)} " + stringResource(R.string.country_auto) } ?: "?"
+        SettingLine(stringResource(R.string.country_line, name), null, first, onCountry)
+    }
+    item {
+        val ctx = LocalContext.current
+        val choices = appLangChoices()
+        ChangeLine(stringResource(R.string.app_lang), choices.firstOrNull { it.code == p.appLang }?.label ?: choices[0].label) { first, done ->
+            LanguagePicker(choices, p.appLang, first) { c -> done(); if (c != p.appLang) pickAppLang(ctx, c, update) }
         }
     }
     item {
-        Section(stringResource(R.string.vid_lang), null) {
-            LanguagePicker(vidLangChoices(state), p.language) { c -> update { it.copy(language = c) } }
+        val choices = vidLangChoices(state)
+        ChangeLine(stringResource(R.string.vid_lang), choices.firstOrNull { it.code == p.language }?.label ?: choices[0].label) { first, done ->
+            LanguagePicker(choices, p.language, first) { c -> done(); update { it.copy(language = c) } }
+        }
+    }
+}
+
+/** « Label : value · Changer »: OK opens [picker] in place, on the current choice; a choice closes it. */
+@Composable
+private fun ChangeLine(label: String, value: String,
+                       picker: @Composable (first: FocusRequester, done: () -> Unit) -> Unit) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    val line = remember { FocusRequester() }
+    val inList = remember { FocusRequester() }
+    var refocus by remember { mutableStateOf(false) }
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        SettingLine(label, value, line) { open = !open }
+        if (open) {
+            picker(inList) { open = false; refocus = true }
+            LaunchedEffect(Unit) { repeat(5) { withFrameNanos { }; if (runCatching { inList.requestFocus() }.isSuccess) return@LaunchedEffect } }
+        }
+    }
+    LaunchedEffect(refocus) { if (refocus) { withFrameNanos { }; runCatching { line.requestFocus() }; refocus = false } }
+}
+
+/** One line of settings: « label : value » then « · Changer » in the accent. */
+@Composable
+private fun SettingLine(label: String, value: String?, focus: FocusRequester, onClick: () -> Unit) {
+    Surface(
+        onClick = onClick,
+        modifier = Modifier.focusRequester(focus),
+        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(12.dp)),
+        colors = ClickableSurfaceDefaults.colors(containerColor = Panel, contentColor = Color.White,
+            focusedContainerColor = Color.White, focusedContentColor = Bg),
+        scale = ClickableSurfaceDefaults.scale(focusedScale = 1.02f),
+    ) {
+        Row(Modifier.padding(horizontal = 18.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            // « Langue de l'appli : Comme la TV (français) », the choice in bold; the colon's spacing is the language's.
+            val full = if (value == null) label else stringResource(R.string.setting_value, label, value)
+            val at = if (value == null) -1 else full.lastIndexOf(value)
+            Text(androidx.compose.ui.text.buildAnnotatedString {
+                append(full)
+                if (at >= 0) addStyle(androidx.compose.ui.text.SpanStyle(fontWeight = FontWeight.SemiBold), at, at + value!!.length)
+            }, fontSize = 17.sp)
+            Text("  ·  " + stringResource(R.string.change), fontSize = 17.sp, fontWeight = FontWeight.SemiBold,
+                color = Accent)
         }
     }
 }

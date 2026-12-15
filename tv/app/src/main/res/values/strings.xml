@@ -139,12 +139,12 @@
     <string name="vpn_official">Official website</string>
     <string name="vpn_checked">Prices checked %1$s, may have changed</string>
     <string name="vpn_none">No VPN app on this TV yet</string>
-    <string name="perk_unblock">Best at unblocking</string>
+    <string name="perk_unblock">Best for streaming</string>
     <string name="perk_devices">Best value</string>
     <string name="perk_simple">Simplest apps</string>
     <string name="perk_privacy">Privacy first</string>
     <string name="perk_cheap">Cheapest</string>
-    <string name="vpn_headline">Unblock highlights</string>
+    <string name="vpn_headline">See highlights from other countries</string>
     <string name="vpn_speed">Speed</string>
     <string name="vpn_apps">Apps: %1$s</string>
     <string name="vpn_free_limited">Free, but no choice of country</string>
@@ -163,7 +163,7 @@
     <string name="vpn_on_title">VPN connected</string>
     <string name="vpn_on_unknown">Can\'t tell yet where the TV appears.</string>
     <string name="vpn_on_all">The TV appears in %1$s. Every version of your leagues plays here.</string>
-    <string name="vpn_on_where">Countries that unlock the most</string>
+    <string name="vpn_on_where">Countries where the most highlights play</string>
     <string name="vpn_on_switch">Change country in %1$s</string>
     <string name="vpn_on_offers">Compare VPN offers</string>
     <string name="vpn_on_back">Change country in your VPN app and come back, Ralenti will notice.</string>
@@ -324,4 +324,12 @@
     <!-- After 0.20: a preset replacing a hand-made list, for 5 s (UX, web's wording) -->
     <string name="list_replaced">List replaced</string>
     <string name="undo">Undo</string>
+    <string name="country_line">Country: %1$s</string>
+    <string name="country_auto">(automatic)</string>
+    <string name="change">Change</string>
+    <plurals name="versions_elsewhere">
+        <item quantity="one">%1$d other version plays in other countries.</item>
+        <item quantity="other">%1$d other versions play in other countries.</item>
+    </plurals>
+    <string name="setting_value" formatted="true">%1$s: %2$s</string>
 </resources>

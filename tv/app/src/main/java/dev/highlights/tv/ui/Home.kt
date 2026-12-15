@@ -415,8 +415,6 @@ private fun TopBar(state: UiState, actions: Actions, clubs: Pair<String, () -> U
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         // Nothing above this row: Up stays put instead of jumping into the rail.
         val top = Modifier.focusProperties { up = FocusRequester.Cancel }
-        // Where YouTube sees the TV (VPN included), always: OK opens the country screen.
-        CountryButton(state, actions.openCountry, top.padding(vertical = 6.dp))
         val status = when {
             state.refreshing -> stringResource(R.string.updating)
             state.error != null -> stringResource(R.string.offline)
@@ -431,24 +429,13 @@ private fun TopBar(state: UiState, actions: Actions, clubs: Pair<String, () -> U
             top, compact = true, highlight = true)
         // Spoiler-free on: said next to the switch, else the plain thumbnails look like a bug (UX). OK opens the setting.
         if (state.prefs.spoilerFree) TopButton(null, stringResource(R.string.spoiler_free), actions.openSpoilers, top)
-        // My country (only what plays where YouTube sees us) or everywhere (locks included): one press switches.
-        ScopeSwitch(!state.prefs.onlyHere, { actions.setLocal(!state.prefs.onlyHere) }, top)
+        // The country where YouTube sees the TV (only what plays there) or everywhere (locks included): one press
+        // switches. The country is named in the switch, no longer in a chip of its own (UX, 15 Dec 2026).
+        ScopeSwitch(!state.prefs.onlyHere, { actions.setLocal(!state.prefs.onlyHere) }, top, state.country)
         // Icons only; the name shows while the button has focus.
         TopButton(Icons.Default.Star, stringResource(R.string.best_channels), actions.openSources, top, compact = true)
         TopButton(Icons.Default.Settings, stringResource(R.string.settings), actions.openSettings,
             top.focusProperties { end = FocusRequester.Cancel }, compact = true)
-    }
-}
-
-/** "📍 🇫🇷 France": where the TV appears to YouTube. */
-@Composable
-private fun CountryButton(state: UiState, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val ctx = LocalContext.current
-    val label = state.country?.let { "${flag(it)} ${ctx.countryName(it)}" } ?: "?"
-    Button(onClick = onClick, modifier = modifier, colors = buttonColors(translucent = true),
-        scale = ButtonDefaults.scale(focusedScale = 1.06f),
-        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)) {
-        Text("📍 $label", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, softWrap = false)
     }
 }
 
@@ -495,7 +482,8 @@ private fun BoxScope.FocusCaption(label: String) {
  * Both words always show, so it says where you are and what the press will do.
  */
 @Composable
-fun ScopeSwitch(all: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier) {
+fun ScopeSwitch(all: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier, country: String? = null) {
+    val ctx = LocalContext.current
     val on = if (all) Accent else MINE
     Surface(
         onClick = onToggle,
@@ -508,7 +496,8 @@ fun ScopeSwitch(all: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifie
     ) {
         Row(Modifier.padding(horizontal = 14.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(stringResource(R.string.switch_mine), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
+            // « 🇫🇷 France » where the country is known, else « Mon pays ».
+            Text(country?.let { "${flag(it)} ${ctx.countryName(it)}" } ?: stringResource(R.string.switch_mine), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
                 color = if (all) Color.White.copy(alpha = 0.5f) else MINE)
             Box(Modifier.size(width = 38.dp, height = 22.dp).background(on.copy(alpha = 0.3f), CircleShape).padding(3.dp),
                 contentAlignment = if (all) Alignment.CenterEnd else Alignment.CenterStart) {
@@ -535,7 +524,10 @@ private fun ShelfRow(shelf: Shelf, leagues: Map<String, League>, state: UiState,
             Text((if (shelf.league != null && !shelf.inLeague) shelf.title.uppercase() else shelf.title.caps()), fontFamily = if (shelf.league != null && !shelf.inLeague) Scoreboard else Condensed, fontSize = 16.sp,
                 color = Color.White, letterSpacing = 0.8.sp)
             if (shelf.latest) Box(Modifier.size(8.dp).background(Accent, CircleShape))
-            else if (shelf.league != null && !shelf.inLeague) Text(leagueEmoji(shelf.league), fontSize = 16.sp)
+            // The sport's mark only when more than one sport is followed (UX, 15 Dec 2026): 🏆 of the cups too.
+            else if (shelf.league != null && !shelf.inLeague &&
+                state.prefs.leagues.mapNotNull { leagues[it]?.sport ?: "football" }.distinct().size > 1)
+                Text(leagueEmoji(shelf.league), fontSize = 16.sp)
             shelf.note?.let {
                 Text("  $it", color = Muted, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }

@@ -137,12 +137,12 @@
     <string name="vpn_official">Επίσημος ιστότοπος</string>
     <string name="vpn_checked">Τιμές ελεγμένες στις %1$s, μπορεί να έχουν αλλάξει</string>
     <string name="vpn_none">Καμία εφαρμογή VPN σε αυτή την τηλεόραση ακόμα</string>
-    <string name="perk_unblock">Το καλύτερο στο ξεμπλοκάρισμα</string>
+    <string name="perk_unblock">Το καλύτερο για streaming</string>
     <string name="perk_devices">Η καλύτερη σχέση τιμής</string>
     <string name="perk_simple">Οι πιο απλές εφαρμογές</string>
     <string name="perk_privacy">Πρώτα το απόρρητο</string>
     <string name="perk_cheap">Το φθηνότερο</string>
-    <string name="vpn_headline">Ξεμπλόκαρε τα στιγμιότυπα</string>
+    <string name="vpn_headline">Στιγμιότυπα από άλλες χώρες</string>
     <string name="vpn_speed">Ταχύτητα</string>
     <string name="vpn_apps">Εφαρμογές: %1$s</string>
     <string name="vpn_free_limited">Δωρεάν, αλλά χωρίς επιλογή χώρας</string>
@@ -161,7 +161,7 @@
     <string name="vpn_on_title">VPN συνδεδεμένο</string>
     <string name="vpn_on_unknown">Δεν φαίνεται ακόμα πού εμφανίζεται η τηλεόραση.</string>
     <string name="vpn_on_all">Η τηλεόραση φαίνεται να είναι σε: %1$s. Κάθε έκδοση των πρωταθλημάτων σου παίζει εδώ.</string>
-    <string name="vpn_on_where">Χώρες που ξεκλειδώνουν τα περισσότερα</string>
+    <string name="vpn_on_where">Χώρες όπου παίζουν τα περισσότερα στιγμιότυπα</string>
     <string name="vpn_on_switch">Άλλαξε χώρα στο %1$s</string>
     <string name="vpn_on_offers">Σύγκρινε προσφορές VPN</string>
     <string name="vpn_on_back">Άλλαξε χώρα στην εφαρμογή VPN και γύρνα πίσω, το Ralenti θα το καταλάβει.</string>
@@ -320,4 +320,12 @@
     <!-- After 0.20: a preset replacing a hand-made list, for 5 s (UX, web's wording) -->
     <string name="list_replaced">Η λίστα αντικαταστάθηκε</string>
     <string name="undo">Αναίρεση</string>
+    <string name="country_line">Χώρα: %1$s</string>
+    <string name="country_auto">(αυτόματα)</string>
+    <string name="change">Αλλαγή</string>
+    <plurals name="versions_elsewhere">
+        <item quantity="one">%1$d ακόμα έκδοση παίζει σε άλλες χώρες.</item>
+        <item quantity="other">%1$d ακόμα εκδόσεις παίζουν σε άλλες χώρες.</item>
+    </plurals>
+    <string name="setting_value" formatted="true">%1$s: %2$s</string>
 </resources>
