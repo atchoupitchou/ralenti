@@ -1426,7 +1426,7 @@
     // « Mon pays »: the versions kept for other countries, in one line (Android TV, 3b238d0; UX « retirer », 15 Dec).
     var hiddenN = m.videos.length - list.length;
     if (hiddenN > 0) rows.appendChild(el("div", { class: "tvh-note tvm-hidden" }, tn("versions_elsewhere", hiddenN),
-      button({ class: "btn ghost", "data-key": "to-vpn-hidden", onclick: function () { go("#/vpn"); } }, t("web_see_other_country") + FWD)));
+      button({ class: "btn ghost", "data-key": "to-vpn-hidden", onclick: function () { go("#/vpn"); } }, t("see_other_country") + FWD)));
     root.appendChild(rows);
     return root;
   }
@@ -1822,7 +1822,7 @@
     // Only how many, not which: « Partout » lists them with their lock and countries (UX, 15 Dec: « retirer »).
     if (hidden.length) list.appendChild(el("div", { class: "hidden-versions" },
       el("p", null, tn("versions_elsewhere", hidden.length)),
-      button({ class: "link", "data-key": "to-vpn-hidden", onclick: function () { go("#/vpn"); } }, t("web_see_other_country") + FWD)));
+      button({ class: "link", "data-key": "to-vpn-hidden", onclick: function () { go("#/vpn"); } }, t("see_other_country") + FWD)));
   }
 
   /** "Mardi 8 décembre, 21:00": the day in full, and the time when we know it. */

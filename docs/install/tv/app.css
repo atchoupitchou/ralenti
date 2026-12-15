@@ -844,6 +844,7 @@ html.tv .tvp .stage { overflow: hidden; }
 .choice-line + .wrapchips, .choice-line + p + select { margin-bottom: 18px; }
 html.tv .option.tvs-line { display: flex; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 .35em; text-align: start; }
 html.tv .tvs-line .chg { color: var(--muted); font-weight: 400; }
+html.tv .tvs-line:focus .chg { color: inherit; }
 html.tv .tvs-line + * { margin-top: calc(12 * var(--dp)); }
 .country-from { color: var(--muted); margin: 8px 0 0; text-transform: uppercase; letter-spacing: .08em; font-size: 13px; }
 .country-now { margin: 4px 0; }
