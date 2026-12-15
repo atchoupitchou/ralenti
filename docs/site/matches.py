@@ -653,9 +653,8 @@ p { margin: 0 0 1rem; text-wrap: pretty; }
 table { width: 100%; border-collapse: collapse; font-size: .95rem; }
 th, td { text-align: left; padding: .65rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { color: var(--muted); font-weight: 600; font-size: .85rem; }
-td.ok { color: var(--accent); white-space: nowrap; }
+.pok { display: block; color: var(--accent); font-weight: 600; white-space: nowrap; }
 td.d { white-space: nowrap; }
-td.no { color: var(--muted); white-space: nowrap; }
 .tag { display: inline-block; font-size: .75rem; font-weight: 600; color: var(--on-accent); background: var(--accent); border-radius: 999px; padding: 0 .5rem; margin-left: .3rem; vertical-align: .1em; }
 .t { color: var(--muted); font-size: .85rem; display: block; }
 @media (max-width: 40rem) { thead { display: none; } tr { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); } td { border: 0; padding: .1rem 0; } td:first-child { grid-column: 1 / -1; } }
@@ -1128,9 +1127,11 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
                  f' · {e(v["channel"])}{" <span class=tag>" + ("officiel" if fr else T("official")) + "</span>" if v.get("official") else ""}'
                  f'<span class="t">{e(v["title"])}</span></td>'
                  f'<td>{LANG.get(v["lang"], e(v["lang"]))}</td><td class="d">{minutes(v["dur"])}</td>'
-                 f'<td>{where_html(v)}</td>')
+                 f'<td>{where_html(v)}{"<span class=pok>✓ Passe en France</span>" if fr and ok else ""}</td>')
+        # No « En France » column: the version that plays in the page's country says so in « Où elle passe »,
+        # in green (UX, the user 15 Dec 2026). Other languages: GEO_JS adds it for the reader's country.
         if fr:
-            rows.append(f'<tr>{cells}<td class="{"ok" if ok else "no"}">{"Oui" if ok else "Non"}</td></tr>')
+            rows.append(f'<tr>{cells}</tr>')
         else:
             rows.append(f'<tr data-r="{e(region_attr(v))}" data-id="{e(v["id"])}" data-embed="{int(v.get("embed", True))}" '
                         f'data-opens="{e(yt_opens(v["channel"]))}" '
@@ -1144,7 +1145,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
               (phase_strip(rl),
                f"{P()}/match/{league}/#{anchor(rl)}" if listed and anchor(rl) in (rounds_shown or ()) else None), (name, None)]
     if fr:
-        head = ("<th>Version</th><th>Langue</th><th>Durée</th><th>Où elle passe</th><th>En France</th>")
+        head = ("<th>Version</th><th>Langue</th><th>Durée</th><th>Où elle passe</th>")
         checked_p = (f'Pays vérifiés le {long_date(checked_on)}. Une chaîne peut changer ses restrictions ou retirer une vidéo.'
                      if checked_on else "")
         cta = f'Tous les résumés {e(de(the))} sur ta télé, sans chercher chaîne par chaîne.'
@@ -1238,7 +1239,7 @@ GEO_JS = """
     var name = cc;
     try { name = new Intl.DisplayNames([document.documentElement.lang], { type: "region" }).of(cc) || cc; } catch (e) {}
     var ok = rows.filter(function (tr) { return plays(tr.dataset.r, cc); });
-    ok.forEach(function (tr) { var t = document.createElement("span"); t.className = "tag"; t.textContent = T.tag; tr.cells[3].appendChild(t); });
+    ok.forEach(function (tr) { var t = document.createElement("span"); t.className = "pok"; t.textContent = T.tag.replace("{c}", name); tr.cells[3].appendChild(t); });
     var p = document.createElement("p"); p.className = "geo";
     if (ok.length) p.textContent = (ok.length === 1 ? T.one : T.many).replace("{c}", name).replace("{k}", ok.length).replace("{n}", rows.length);
     else {  // the reader's own sentence, with its VPN link, in place of the general one
