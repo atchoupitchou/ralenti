@@ -14,8 +14,8 @@ there is one) and the visitor's version (required, 500 characters at most), then
 form opens, so a page view sends nothing to it. No account, no name, no e-mail; a hidden field only robots fill.
 Nothing is ever applied by itself: scope reads the suggestions each Monday.
 """
+import hashlib
 import json
-from datetime import date
 from html import escape
 
 from sitebar import _mirror
@@ -177,7 +177,7 @@ CSS = """
   .sg-ts:empty { display: none; }
 """
 
-# The same for every page and language (the texts and the build's date ride on .sg-box): inline after the box, or in a
+# The same for every page and language (the texts and their fingerprint ride on .sg-box): inline after the box, or in a
 # shared file loaded with defer (split=True, the match pages).
 JS = """(function () {
   // The suggestion form (suggest.py): opens on the page, sends to $endpoint with a Turnstile token.
@@ -236,11 +236,18 @@ JS = """(function () {
 """
 
 
+def fingerprint(*texts) -> str:
+    """Which texts a suggestion was made on: a short hash of the page's texts. Not the build's date, which changed
+    every page every night (copied to R2 again, told to IndexNow) though no word had (15 Dec 2026, t1q)."""
+    raw = json.dumps(texts, ensure_ascii=False, sort_keys=True, default=str)
+    return "t-" + hashlib.sha1(raw.encode()).hexdigest()[:10]
+
+
 def suggest(lang: str, link: bool = True, version: str = "", split: bool = False) -> tuple:
     """(html, css) of the line and form in lang, the script inline after them. link=False: the form only, opened by
     window.sgOpen(). split=True: (html, css, js), the js the same for every page and language, for a shared file
     loaded with defer (it finds the form by .sg-box)."""
-    version = version or date.today().isoformat()  # the site's build, so the Monday sort sees which text was read
+    version = version or fingerprint(T.get(lang))  # so the Monday sort sees which text was read; callers add the page's
     t = dict(zip(KEYS, T[lang]))
     e = {k: escape(v) for k, v in t.items()}
     line = f'<p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">{e["link"]}</button></p>' if link else ""
