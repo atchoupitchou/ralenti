@@ -689,15 +689,14 @@ private fun ChangeLine(label: String, value: String,
     var open by rememberSaveable { mutableStateOf(false) }
     val line = remember { FocusRequester() }
     val inList = remember { FocusRequester() }
-    var refocus by remember { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         SettingLine(label, value, line) { open = !open }
         if (open) {
-            picker(inList) { open = false; refocus = true }
+            // The focus goes back to the line before the list leaves, else it falls into the menu and the tab changes.
+            picker(inList) { runCatching { line.requestFocus() }; open = false }
             LaunchedEffect(Unit) { repeat(5) { withFrameNanos { }; if (runCatching { inList.requestFocus() }.isSuccess) return@LaunchedEffect } }
         }
     }
-    LaunchedEffect(refocus) { if (refocus) { withFrameNanos { }; runCatching { line.requestFocus() }; refocus = false } }
 }
 
 /** One line of settings: « label : value » then « · Changer » in the accent. */

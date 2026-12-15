@@ -2,6 +2,29 @@
  "_comment": "Ralenti's changelog: one entry per public version (x.y), newest first; its fixes (x.y.z) are listed in releases and told in its notes. The first paragraph is what the update screen shows. The feed workflow publishes it as ralenti.app/changelog.json and takes version.json's notes from it. A fix with something to tell has its own short notes under fixes (x.y.z → language → text): the update screen shows them instead of the x.y's.",
  "versions": [
   {
+   "version": "0.25",
+   "releases": [
+    "0.25.0"
+   ],
+   "date": "2026-12-15",
+   "notes": {
+    "fr": "Plus simple à lire : le pays où ta TV regarde est dans l’interrupteur (🇫🇷 France ● Partout), et les Réglages montrent ton pays et tes langues sur une ligne chacun, avec « Changer ».\n\nEn « Mon pays », un match n’affiche que les versions qui passent chez toi ; une ligne dit combien passent ailleurs. Un résumé que sa chaîne garde sur YouTube s’y ouvre, en le disant.",
+    "en": "Easier to read: the country your TV watches from is in the switch (🇫🇷 France ● Everywhere), and Settings show your country and your languages on one line each, with « Change ».\n\nIn « My country », a match shows only the versions that play where you are; one line says how many play elsewhere. A highlight its channel keeps on YouTube opens there, and says so.",
+    "de": "Leichter zu lesen: Das Land, aus dem dein Fernseher schaut, steht im Schalter (🇫🇷 Frankreich ● Überall), und die Einstellungen zeigen dein Land und deine Sprachen in je einer Zeile, mit „Ändern“.\n\nUnter „Mein Land“ zeigt ein Spiel nur die Versionen, die bei dir laufen; eine Zeile sagt, wie viele anderswo laufen. Eine Zusammenfassung, die ihr Kanal bei YouTube behält, öffnet sich dort, mit Hinweis.",
+    "es": "Más fácil de leer: el país desde el que ve tu tele está en el interruptor (🇫🇷 Francia ● Todo), y los Ajustes muestran tu país y tus idiomas en una línea cada uno, con «Cambiar».\n\nEn «Mi país», un partido muestra solo las versiones que se ven donde estás; una línea dice cuántas se ven en otros países. Un resumen que su canal deja solo en YouTube se abre allí, y lo avisa.",
+    "it": "Più facile da leggere: il paese da cui guarda la tua TV è nell’interruttore (🇫🇷 Francia ● Ovunque), e le Impostazioni mostrano il tuo paese e le tue lingue su una riga ciascuno, con «Cambia».\n\nIn «Il mio paese», una partita mostra solo le versioni che si vedono dove sei; una riga dice quante si vedono altrove. Un highlight che il suo canale tiene su YouTube si apre lì, e lo dice.",
+    "pt": "Mais fácil de ler: o país de onde a tua TV vê está no interruptor (🇫🇷 França ● Tudo), e as Definições mostram o teu país e as tuas línguas numa linha cada, com «Mudar».\n\nEm «O meu país», um jogo só mostra as versões que passam onde estás; uma linha diz quantas passam noutros países. Um resumo que o canal guarda no YouTube abre-se lá, e avisa.",
+    "pt-BR": "Mais fácil de ler: o país de onde sua TV assiste está no interruptor (🇫🇷 França ● Tudo), e as Configurações mostram seu país e seus idiomas em uma linha cada, com «Mudar».\n\nEm «Meu país», um jogo mostra só as versões que passam onde você está; uma linha diz quantas passam em outros países. Um vídeo que o canal mantém no YouTube abre lá, e avisa.",
+    "th": "อ่านง่ายขึ้น: ประเทศที่ทีวีของคุณดูอยู่แสดงในสวิตช์ (🇫🇷 ฝรั่งเศส ● ทั้งหมด) และหน้าตั้งค่าแสดงประเทศและภาษาของคุณบรรทัดละหนึ่งอย่าง พร้อมปุ่ม «เปลี่ยน»\n\nในโหมด «ประเทศของฉัน» แมตช์จะแสดงเฉพาะเวอร์ชันที่ดูได้ในที่ที่คุณอยู่ และมีบรรทัดบอกว่ามีอีกกี่เวอร์ชันในประเทศอื่น ไฮไลท์ที่ช่องเก็บไว้บน YouTube จะเปิดที่นั่นและแจ้งให้ทราบ",
+    "vi": "Dễ đọc hơn: quốc gia TV của bạn đang xem nằm ngay trong công tắc (🇫🇷 Pháp ● Mọi nơi), và phần Cài đặt hiển thị quốc gia và ngôn ngữ của bạn mỗi thứ một dòng, kèm « Đổi ».\n\nỞ « Nước tôi », một trận chỉ hiện các phiên bản xem được ở chỗ bạn; một dòng cho biết còn bao nhiêu xem được ở nước khác. Highlights mà kênh chỉ để trên YouTube sẽ mở ở đó, kèm thông báo.",
+    "ja": "見やすくなりました。テレビが見ている国はスイッチの中に（🇫🇷 フランス ● すべて）、設定では国と言語がそれぞれ1行で「変更」付きで表示されます。\n\n「自分の国」では、いる場所で見られるバージョンだけを表示し、ほかの国で見られる数を1行で示します。チャンネルがYouTubeでのみ公開しているハイライトは、その旨を伝えてYouTubeで開きます。",
+    "nl": "Makkelijker te lezen: het land waaruit je tv kijkt staat in de schakelaar (🇫🇷 Frankrijk ● Overal), en Instellingen tonen je land en je talen elk op één regel, met ‘Wijzigen’.\n\nBij ‘Mijn land’ toont een wedstrijd alleen de versies die bij jou te zien zijn; één regel zegt hoeveel er elders te zien zijn. Een samenvatting die het kanaal op YouTube houdt, opent daar, met een melding.",
+    "tr": "Okuması daha kolay: televizyonunun izlediği ülke artık anahtarın içinde (🇫🇷 Fransa ● Her yer), Ayarlar da ülkeni ve dillerini «Değiştir» ile birer satırda gösteriyor.\n\n«Ülkem» modunda bir maç yalnızca bulunduğun yerde açılan versiyonları gösterir; bir satır başka ülkelerde kaç tane olduğunu söyler. Kanalının YouTube'da tuttuğu bir özet orada açılır ve bunu söyler.",
+    "el": "Πιο εύκολο στην ανάγνωση: η χώρα από την οποία βλέπει η τηλεόρασή σου είναι μέσα στον διακόπτη (🇫🇷 Γαλλία ● Παντού), και οι Ρυθμίσεις δείχνουν τη χώρα και τις γλώσσες σου από μία γραμμή η καθεμία, με «Αλλαγή».\n\nΣτο «Η χώρα μου», ένας αγώνας δείχνει μόνο τις εκδόσεις που παίζουν εκεί που είσαι· μια γραμμή λέει πόσες παίζουν αλλού. Ένα στιγμιότυπο που το κανάλι του κρατά στο YouTube ανοίγει εκεί, και το λέει.",
+    "ar": "أسهل في القراءة: البلد الذي يشاهد منه تلفازك صار داخل المفتاح (🇫🇷 فرنسا ● في كل مكان)، وتعرض الإعدادات بلدك ولغاتك كلًّا في سطر، مع «تغيير».\n\nفي «بلدي» لا تعرض المباراة إلا النسخ التي تُعرض حيث أنت، ويذكر سطر واحد كم نسخة تُعرض في بلدان أخرى. والملخص الذي تُبقيه قناته على يوتيوب يُفتح هناك، مع إشعار بذلك."
+   }
+  },
+  {
    "version": "0.24",
    "releases": [
     "0.24.0"
