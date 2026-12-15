@@ -381,7 +381,9 @@ $alternates
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${up}assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="${up}assets/icon.svg?v=124e2392" type="image/svg+xml">
+<link rel="icon" href="${up}assets/icon-32.png?v=124e2392" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="${up}apple-touch-icon.png?v=124e2392">
 <style>$css$extra</style>
 <style>$sitebar_css$suggest_css</style>
 </head>

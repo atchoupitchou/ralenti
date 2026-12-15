@@ -1741,7 +1741,9 @@ PAGE = Template("""<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">$jsonld</script>
 $alternates
-<link rel="icon" href="${up}assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="${up}assets/icon.svg?v=124e2392" type="image/svg+xml">
+<link rel="icon" href="${up}assets/icon-32.png?v=124e2392" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="${up}apple-touch-icon.png?v=124e2392">
 <script>
   // Which device the visitor is on, so the page leads with its own way in. A choice made on the page wins.
   (function () {
@@ -2223,7 +2225,9 @@ NEWS_PAGE = """<!DOCTYPE html>
 <meta name="description" content="Ce qui a changé dans Ralenti, version par version.">
 <meta name="theme-color" content="#0A1610">
 <link rel="canonical" href="https://ralenti.app/nouveautes/">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon.svg?v=124e2392" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png?v=124e2392" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=124e2392">
 <style>
   @font-face { font-family: "Big Shoulders"; src: url("../assets/big_shoulders_extrabold.ttf"); font-weight: 800; font-display: swap; }
   @font-face { font-family: Barlow; src: url("../assets/barlow_regular.ttf"); font-weight: 400; font-display: swap; }
@@ -2626,7 +2630,9 @@ PRIVACY_APP_PAGE = """<!DOCTYPE html>
 <meta name="description" content="Ralenti for Android TV on Google Play has no account and collects no personal data. What the app connects to, and why.">
 <link rel="canonical" href="https://ralenti.app/privacy/">
 <meta name="theme-color" content="#0A1610">
-<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon.svg?v=124e2392" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-32.png?v=124e2392" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=124e2392">
 <style>
   @font-face { font-family: "Big Shoulders"; src: url(/assets/big_shoulders_extrabold.ttf) format("truetype"); font-weight: 800; font-display: swap; }
   @font-face { font-family: "Barlow"; src: url(/assets/barlow_regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
@@ -2691,7 +2697,9 @@ SAMSUNG_PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ralenti sur une TV Samsung</title>
 <meta name="theme-color" content="#0A1610">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon.svg?v=124e2392" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png?v=124e2392" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=124e2392">
 <style>
   body { margin: 0; background: #0A1610; color: #fff; font: 1.1rem/1.6 system-ui, sans-serif; }
   main { max-width: 38rem; margin: 0 auto; padding: 3rem 1.4rem; }
@@ -2776,7 +2784,9 @@ NOT_FOUND_PAGE = """<!DOCTYPE html>
     if (m) location.replace((m[1] ? "/m-test/" : "/m/") + m[2]);
   })();
 </script>
-<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon.svg?v=124e2392" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-32.png?v=124e2392" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=124e2392">
 <style>
   @font-face { font-family: "Big Shoulders"; src: url(/assets/big_shoulders_extrabold.ttf) format("truetype"); font-weight: 800; font-display: swap; }
   @font-face { font-family: "Barlow"; src: url(/assets/barlow_regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
