@@ -188,6 +188,15 @@ T = {
     ),
 }
 T.update(vpn_texts.T)
+# The price in small by the offer's link, never as a column of its own (the user, 15 Dec 2026: « aucun incentive à
+# afficher le prix d'offres VPN qui n'ont pas encore passé de partenariat avec moi »). {p}: the price, with its €.
+FROM_PRICE = {
+    "fr": "abonnement VPN dès {p}/mois", "en": "VPN subscription from {p}/month", "de": "VPN-Abo ab {p}/Monat",
+    "es": "suscripción VPN desde {p}/mes", "it": "abbonamento VPN da {p}/mese", "pt": "subscrição de VPN desde {p}/mês",
+    "pt-BR": "assinatura de VPN a partir de {p}/mês", "nl": "vpn-abonnement vanaf {p}/maand",
+    "tr": "VPN aboneliği ayda {p}’dan başlıyor", "el": "συνδρομή VPN από {p}/μήνα", "ar": "اشتراك VPN ابتداءً من {p} شهريًا",
+    "ja": "VPNは月額{p}から", "th": "แพ็กเกจ VPN เริ่มต้น {p}/เดือน", "vi": "gói VPN từ {p}/tháng",
+}
 for _l, _pc in vpn_texts.PC.items():  # « Sur ordinateur, avec ralenti.app/web »
     T[_l].update(_pc)
 LANGS = build.LANGS
@@ -450,7 +459,10 @@ def guide(st, lang, country):
             href = o.get("affiliate") or o["url"]
             mark = f' <span class="small">({t["affiliate"]})</span>' if o.get("affiliate") else ""
             rel = "sponsored noopener" if o.get("affiliate") else "noopener"
-            return f'<a href="{escape(href)}" rel="{rel}">{t["visit"]}</a>{mark}'
+            p = t["price"].format(p=f"{o['price']:.2f}".replace(".", ",")) if lang == "fr" else vpn_texts.price(lang, o["price"])
+            sep = "・" if lang == "ja" else "\u00a0· "
+            return (f'<a href="{escape(href)}" rel="{rel}">{t["visit"]}</a>{mark}'
+                    f'<span class="small">{sep}{FROM_PRICE[lang].format(p=p)}</span>')
 
     def offer_link(name):
         """An offer's name, linked as in the table (its affiliate link, if it has one, marked so)."""
@@ -468,7 +480,7 @@ def guide(st, lang, country):
                            surf=offer_link("Surfshark"), express=offer_link("ExpressVPN"),
                            tv=f'<a href="#tv">{t["tv_t"]}</a>')
 
-    rows = ["price", "devices", "countries", "refund", "free", "tv", "site"]
+    rows = ["devices", "countries", "refund", "free", "tv", "site"]
     table = ("<div class=\"tbl offers\"><table><thead><tr><th></th>"
              + "".join(f"<th scope=\"col\">{escape(o['name'])}</th>" for o in offers) + "</tr></thead><tbody>"
              + "".join(f"<tr><th scope=\"row\">{t['row_' + r]}</th>"

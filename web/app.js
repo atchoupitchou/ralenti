@@ -420,6 +420,8 @@
     try { return regionNames ? regionNames.of(cc) : cc; } catch (e) { return cc; }
   }
   function sportEmoji(s) { return s === "basketball" ? "🏀" : s === "rugby" ? "🏉" : "⚽"; }
+  /** More than one sport followed: only then do the ⚽ 🏀 🏉 (and 🏆 on /tv's rows) say something (UX, 15 Dec). */
+  function manySports() { var s = {}; followed().forEach(function (l) { s[l.sport || "football"] = 1; }); return Object.keys(s).length > 1; }
   function duration(sec) { return sec > 0 ? Math.floor(sec / 60) + ":" + ("0" + sec % 60).slice(-2) : ""; }
   function ago(epoch) {
     var h = Math.floor((Date.now() / 1000 - epoch) / 3600);
@@ -635,6 +637,7 @@
     if (TV) { if (view.name === "play" && r.name !== "play") tvStop(); }
     else if (view.name === "game" && r.name !== view.name) destroyPlayer();
     r.key = location.hash || "#/";
+    if (r.name !== "settings") settingsOpen = {};  // the « Changer » lists close on leaving
     view = r;
     render();
     var y = scrollMemory[r.key];
@@ -703,7 +706,7 @@
 
   function header() {
     return el("div", { class: "top" },
-      placeBtn(), el("span", { class: "grow" }), spoilerMark(), scopeSwitch(),
+      el("span", { class: "grow" }), spoilerMark(), scopeSwitch(),
       button({ class: "icon-btn", "aria-label": t("settings"), "data-key": "settings", html: ICON.gear, onclick: function () { go("#/settings"); } }));
   }
 
@@ -751,18 +754,18 @@
   function addLeaguesChip() {
     return button({ class: "chip add", "data-key": "add-leagues", onclick: openLeagues }, "+ " + t("add_leagues"));
   }
-  /** 📍 🇫🇷 France: where YouTube sees the TV, VPN included; OK opens the country screen. */
-  function placeBtn(cls) {
-    var cc = prefs.country;
-    return button({ class: "place-btn" + (cls ? " " + cls : "") + (vpnState() === "on" ? " vpn-on" : ""), "data-key": "place", onclick: function () { go("#/vpn"); } },
-      "\uD83D\uDCCD ", cc ? [flag(cc), el("span", { class: "name" }, " " + countryName(cc)), el("span", { class: "cc" }, " " + cc)] : "?");
-  }
-  /** Mon pays ● Partout: off (orange), only what plays here; on (green), everything, locks included. */
+  /** Mon pays ● Partout: off (orange), only what plays here; on (green), everything, locks included. The
+   *  country itself names the left side, « 🇫🇷 France ● Partout »: the 📍 chip went into the switch, to recall where
+   *  a VPN placed you; one button, one action (UX, 15 Dec: « retirer pour gagner en clarté »). */
   function scopeSwitch(cls) {
-    var all = !prefs.onlyHere;
-    return button({ class: "scope-switch" + (all ? " all" : "") + (cls ? " " + cls : ""), "data-key": "mode", role: "switch",
-      "aria-checked": all ? "true" : "false", onclick: function () { setLocal(!prefs.onlyHere); } },
-      el("span", { class: "mine" }, t("switch_mine")), el("span", { class: "knob", "aria-hidden": "true" }, el("i")),
+    var all = !prefs.onlyHere, cc = prefs.country;
+    return button({ class: "scope-switch" + (all ? " all" : "") + (cc && vpnState() === "on" ? " vpn-on" : "") + (cls ? " " + cls : ""),
+      "data-key": "mode", role: "switch", "aria-checked": all ? "true" : "false",
+      "aria-label": cc ? countryName(cc) + ", " + t("switch_mine") + " / " + t("switch_all") : null,
+      onclick: function () { setLocal(!prefs.onlyHere); } },
+      el("span", { class: "mine" }, cc ? [flag(cc), el("span", { class: "name" }, " " + countryName(cc)), el("span", { class: "cc" }, " " + cc)]
+        : t("switch_mine")),
+      el("span", { class: "knob", "aria-hidden": "true" }, el("i")),
       el("span", { class: "everywhere" }, t("switch_all")));
   }
 
@@ -797,12 +800,13 @@
       feed.matches.forEach(function (m) { if (m.date >= since) played[m.league] = true; });
       chipLeagues = leagues.filter(function (l) { return played[l.key]; }).concat(leagues.filter(function (l) { return !played[l.key]; }));
     }
+    var many = manySports();  // else the ⚽ says nothing (UX, 15 Dec)
     var chipTrack = el("div", { class: "chips" },
         button({ class: "chip" + (homeFilter.league ? "" : " on"), "data-key": "lg-all", onclick: function () { setFilter("league", null); } }, t("tab_all")),
         chipLeagues.map(function (l) {
           return button({ class: "chip" + (homeFilter.league === l.key ? " on" : ""), "data-key": "lg-" + l.key,
             onclick: function () { setFilter("league", homeFilter.league === l.key ? null : l.key); } },
-            el("span", { class: "em" }, sportEmoji(l.sport)), l.name);
+            many ? el("span", { class: "em" }, sportEmoji(l.sport)) : null, l.name);
         }), addLeaguesChip());
     root.appendChild(el("div", { class: "filters" }, scrollRow(chipTrack, "chips-row"),
       el("div", { class: "chips" }, teamsChip(homeFilter.league))));
@@ -1130,7 +1134,7 @@
         el("span", { class: "ic", html: icon }), el("span", { class: "tip", "aria-hidden": "true" }, label));
     }
     var bar = el("div", { class: "tvh-top" },
-      el("div", { class: "tabs" }, placeBtn("tvh-place"), tvState.league ? null : addLeaguesChip()),
+      el("div", { class: "tabs" }, tvState.league ? null : addLeaguesChip()),
       spoilerMark("tvh-spoil"), scopeSwitch("tvh-scope"),
       topBtn("sources", ICON.star, t("best_channels"), function () { go("#/sources"); }),
       topBtn("settings", ICON.gear, t("settings"), function () { go("#/settings"); }));
@@ -1147,7 +1151,7 @@
       var color = s.latest ? "var(--accent)" : vivid(s.league && s.league.color);
       var box = el("section", { class: "tvh-shelf", "data-shelf": s.key },
         el("h2", null, el("b", { style: "background:" + color }), s.title,
-          s.latest ? el("i", { class: "dot" }) : s.league && !s.inLeague ? el("span", { class: "em" }, CUPS.indexOf(s.league.key) >= 0 ? "\uD83C\uDFC6" : sportEmoji(s.league.sport)) : null));
+          s.latest ? el("i", { class: "dot" }) : s.league && !s.inLeague && manySports() ? el("span", { class: "em" }, CUPS.indexOf(s.league.key) >= 0 ? "\uD83C\uDFC6" : sportEmoji(s.league.sport)) : null));
       if (!s.items.length) box.appendChild(s.hidden
         ? el("div", { class: "tvh-note" }, tn("hidden_here", s.hidden),
           button({ class: "btn ghost", "data-key": "intl-" + s.key, onclick: function () { setLocal(false); } }, t("hidden_here_action")))
@@ -1420,6 +1424,10 @@
             : a === true ? el("div", { class: "ok" }, t("available_here")) : null,
           noSpoil() ? null : el("div", { class: "ti" }, v.title || ""))));
     });
+    // « Mon pays »: the versions kept for other countries, in one line (Android TV, 3b238d0; UX « retirer », 15 Dec).
+    var hiddenN = m.videos.length - list.length;
+    if (hiddenN > 0) rows.appendChild(el("div", { class: "tvh-note tvm-hidden" }, tn("versions_elsewhere", hiddenN),
+      button({ class: "btn ghost", "data-key": "to-vpn-hidden", onclick: function () { go("#/vpn"); } }, t("web_see_other_country") + FWD)));
     root.appendChild(rows);
     return root;
   }
@@ -1812,15 +1820,10 @@
     }));
     // Local: the versions kept for other countries are not listed; say which, and where they play (UX).
     var hidden = player.list.length < m.videos.length ? ranked(m).filter(function (v) { return !visibleHere(v); }) : [];
+    // Only how many, not which: « Partout » lists them with their lock and countries (UX, 15 Dec: « retirer »).
     if (hidden.length) list.appendChild(el("div", { class: "hidden-versions" },
-      el("b", null, el("span", { class: "ico", html: ICON.lock }), hidden.length === 1 ? t("web_hidden_one", inPlace() || t("web_here_in"))
-        : t("web_hidden_n", hidden.length, inPlace() || t("web_here_in"))),
-      el("ul", null, hidden.map(function (v) {
-        var a = (v.region && v.region.allowed) || [];
-        return el("li", null, [source(v.src).short || source(v.src).name, fmtLabel(v.fmt).toLowerCase() + (v.dur ? " " + duration(v.dur) : "")]
-          .concat(a.length && a.length <= 3 ? [a.map(countryName).join(", ")] : []).join(" · "));
-      })),
-      hasVpnOffers() ? button({ class: "link", "data-key": "to-vpn-hidden", onclick: function () { go("#/vpn"); } }, t("vpn_headline") + FWD) : null));
+      el("p", null, tn("versions_elsewhere", hidden.length)),
+      button({ class: "link", "data-key": "to-vpn-hidden", onclick: function () { go("#/vpn"); } }, t("web_see_other_country") + FWD)));
   }
 
   /** "Mardi 8 décembre, 21:00": the day in full, and the time when we know it. */
@@ -1941,7 +1944,8 @@
             if (e.data === 0 && view.name === "play" && tvp) tvpEnded();
             if (SHELL) toShell({ ralenti: "playing", on: e.data === 1 || e.data === 3 });
           },
-          onError: function (e) { if (window.console) console.warn("YouTube error " + e.data + " on " + player.current.id); refused(e.data); }
+          onError: function (e) { if (!player.current) return;  // the kept /tv player's preload, before any choice
+            if (window.console) console.warn("YouTube error " + e.data + " on " + player.current.id); refused(e.data); }
         }
       });
     });
@@ -2232,14 +2236,26 @@
       onclick: function () { if (TV) { tvTab = "player"; focusOnShow = "sp-free"; } else focusOnShow = "sp-free"; go("#/settings"); } }, t("spoiler_free"));
   }
   function setVidLang(code, onChange) { prefs.language = code; save(); onChange(); }
+  /** Settings opened with « Changer » (UX, 15 Dec: the lists only once asked for); closed again on leaving. */
+  var settingsOpen = {};
+  /** « Pays : France (automatique) · Changer », and what Changer opens under it. */
+  function choiceLine(key, label, value, open) {
+    var line = el("p", { class: "choice-line" }, t("setting_value", label, value), " · ",
+      button({ class: "link", "data-key": "change-" + key, "aria-expanded": settingsOpen[key] ? "true" : "false",
+        onclick: function () { settingsOpen[key] = !settingsOpen[key]; render(); if (settingsOpen[key]) focusKey("change-" + key); } }, t("change")));
+    return [line].concat(settingsOpen[key] ? open() : []);
+  }
   function languageChips(onChange) {
     var row = function (choices, pick, key) {
       return el("div", { class: "wrapchips" }, choices.map(function (c) {
         return button({ class: "chip" + (c[2] ? " on" : ""), "data-key": key + (c[0] || "auto"), onclick: function () { pick(c[0]); } }, c[1]);
       }));
     };
-    return [el("div", { class: "section lang" }, el("h2", null, t("app_lang")), row(appLangChoices(), setUiLang, "ui-")),
-      el("div", { class: "section lang" }, el("h2", null, t("vid_lang")), row(vidLangChoices(), function (c) { setVidLang(c, onChange); }, "l-")),
+    var chosen = function (choices) { return choices.filter(function (c) { return c[2]; }).map(function (c) { return c[1]; })[0] || ""; };
+    var app = appLangChoices(), vid = vidLangChoices();
+    return [el("div", { class: "section lang" },
+        choiceLine("ui", t("app_lang"), chosen(app), function () { return [row(app, setUiLang, "ui-")]; }),
+        choiceLine("vid", t("vid_lang"), chosen(vid), function () { return [row(vid, function (c) { setVidLang(c, onChange); }, "l-")]; })),
       el("div", { class: "section spoilers" }, el("h2", null, t("spoilers")), el("p", null, t("spoilers_h")),
         el("div", { class: "wrapchips" }, spoilerChoices().map(function (c) {
           return button({ class: "chip" + (c[3] ? " on" : ""), "data-key": "sp-" + c[0], onclick: function () { setSpoilers(c[0], onChange); } }, c[1]);
@@ -2260,6 +2276,12 @@
       el("option", { value: "", selected: choice === "" }, t("web_country_unknown")),
       countries.map(function (c) { return el("option", { value: c, selected: c === choice }, countryName(c)); }));
     return sel;
+  }
+  /** « France (automatique) », « France », or « Je ne sais pas »: the country as chosen in Settings. */
+  function countryLine() {
+    var choice = prefs.countryChoice, detected = prefs.geo || localeCountry();
+    if (choice === "auto") return detected ? countryName(detected) + " " + t("country_auto") : t("web_country_auto");
+    return choice ? countryName(choice) : t("web_country_unknown");
   }
   function settingsView() {
     var page = el("div", { class: "page settings" });
@@ -2284,7 +2306,9 @@
     }
     languageChips(render).forEach(function (sec) { page.appendChild(sec); });
 
-    page.appendChild(el("div", { class: "section" }, el("h2", null, t("web_country")), el("p", null, t("web_country_h")), countrySelect()));
+    page.appendChild(el("div", { class: "section" }, choiceLine("country", t("web_country"), countryLine(), function () {
+      return [el("p", null, t("web_country_h")), countrySelect()];
+    })));
     if (hasVpnOffers()) page.appendChild(el("div", { class: "section" }, el("h2", null, t("vpn_title")), el("p", null, t("web_vpn_intro")),
       button({ class: "btn ghost", "data-key": "to-vpn", onclick: function () { go("#/vpn"); } }, t("vpn_headline"))));
     page.appendChild(el("div", { class: "section" }, el("h2", null, t("reset_title")), el("p", null, t("web_reset_h")),
@@ -2342,6 +2366,17 @@
         el("span", { class: "fl" }, cc ? flag(cc) : "🌐"), el("b", null, c[1]));
     }));
   }
+  /** « Langue de l'appli : Comme la TV (français) · Changer »: a button; OK opens the list just under it, the focus
+   *  on the current choice, and a choice closes it (Android TV, t1q 15 Dec; UX « retirer pour gagner en clarté »). */
+  function tvChoiceLine(key, label, value, open, current) {
+    var on = !!settingsOpen[key];
+    return el("div", { class: "tvs-sec" }, button({ class: "option tvs-line", "data-key": "change-" + key, "aria-expanded": on ? "true" : "false",
+      onclick: function () {
+        settingsOpen[key] = !on; render();
+        focusKey(settingsOpen[key] && current ? current : "change-" + key);
+      } }, el("b", null, t("setting_value", label, value)), el("span", { class: "chg" }, "· " + t("change"))),
+      on ? open() : null);
+  }
   function tvTabBody() {
     if (!feed) return [el("p", { class: "muted" }, feedError ? t("feed_error", feedError) : t("loading"))];
     if (tvTab === "leagues") {
@@ -2350,14 +2385,23 @@
       if (followed().length > 1) out.push(tvSection(t("order_title"), t("order_h"), tvOrder()));
       return out;
     }
-    if (tvTab === "highlights") return [tvSection(t("app_lang"), null, tvLanguages(appLangChoices(), setUiLang, "ui-")),
-      tvSection(t("vid_lang"), null, tvLanguages(vidLangChoices(), function (c) { setVidLang(c, render); }, "l-"))];
+    if (tvTab === "highlights") {
+      var app = appLangChoices(), vid = vidLangChoices();
+      var cur = function (choices, key) { var c = choices.filter(function (x) { return x[2]; })[0]; return c ? [c[1], key + (c[0] || "auto")] : ["", null]; };
+      var a = cur(app, "ui-"), v = cur(vid, "l-");
+      return [tvChoiceLine("ui", t("app_lang"), a[0], function () { return tvLanguages(app, setUiLang, "ui-"); }, a[1]),
+        tvChoiceLine("vid", t("vid_lang"), v[0], function () {
+          return tvLanguages(vid, function (c) { settingsOpen.vid = false; setVidLang(c, render); focusKey("change-vid"); }, "l-");
+        }, v[1])];
+    }
     if (tvTab === "player") return [tvSection(t("spoilers"), t("spoilers_h"), el("div", { class: "tvs-langs tvs-spoil" }, spoilerChoices().map(function (c) {
       return button({ class: "option tvs-lang" + (c[3] ? " on" : ""), "data-key": "sp-" + c[0], onclick: function () { setSpoilers(c[0], render); } },
         el("b", null, c[1]), el("span", { class: "sub" }, c[2]));
     })))];
     if (tvTab === "vpn") {
-      var secs = [tvSection(t("web_country"), t("web_country_h"), countrySelect())];
+      var secs = [tvChoiceLine("country", t("web_country"), countryLine(), function () {
+        return el("div", null, el("p", null, t("web_country_h")), countrySelect());
+      }, "country")];
       if (hasVpnOffers()) secs.push(tvSection(t("vpn_title"), t("web_vpn_intro"),
         button({ class: "btn ghost", "data-key": "to-vpn", onclick: function () { go("#/vpn"); } }, t("vpn_headline"))));
       return secs;
@@ -2608,14 +2652,14 @@
         VPN_LOGOS[o.key] ? el("img", { src: "vpn/" + o.key + ".png", alt: "", width: 52, height: 52 })
           : el("span", { class: "logo-letter" }, String(o.name || "?").charAt(0)),
         el("div", null, el("b", null, o.name), PERKS[o.perk] ? el("span", null, t("perk_" + o.perk)) : null)),
-      price ? el("div", { class: "price" }, el("span", { class: "display" }, price),
-        el("span", null, " " + t("vpn_per_month", "").trim()), el("small", null, t("vpn_long_plan"))) : null,
       typeof o.speed === "number" ? el("div", { class: "speed" }, el("span", null, t("vpn_speed")),
         [1, 2, 3].map(function (n) { return el("i", { class: n <= o.speed ? "on" : "" }); })) : null,
       el("ul", { class: "facts" }, facts.map(function (f) { return el("li", null, f); })),
       link ? el("a", { class: "btn focusable", "data-key": "offer-" + o.key, href: link, target: "_blank",
         rel: affiliate ? "sponsored noopener" : "noopener" }, t("web_vpn_see")) : null,
-      el("div", { class: "fine" }, t(affiliate ? "vpn_affiliate" : "vpn_official")));
+      // The price in small by the link, never as the card's headline (the user, 15 Dec: « aucun incentive à afficher
+      // le prix d'offres VPN qui n'ont pas encore passé de partenariat avec moi »).
+      el("div", { class: "fine" }, t(affiliate ? "vpn_affiliate" : "vpn_official") + (price ? " · " + t("web_vpn_from", t("vpn_per_month", price)) : "")));
   }
 
   /** The site's line on links, read before the first offer (UX, 14 Dec): only while no offer is affiliated,
