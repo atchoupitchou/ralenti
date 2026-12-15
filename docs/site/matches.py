@@ -306,6 +306,15 @@ def where_parts(v: dict) -> tuple[str, str]:
     return (plural(n, len(ps)) if isinstance(TEXTS[L][n], tuple) else T(n, n=len(ps))), whole
 
 
+def where_cell(v: dict, here: bool) -> str:
+    """« Où elle passe », with « ✓ Passe en France » in green when it plays here: the mark alone when France
+    is the one country, else under the list (UX, 15 Dec 2026: no country said twice)."""
+    if not here:
+        return where_html(v)
+    mark = "<span class=pok>✓ Passe en France</span>"
+    return mark if (v.get("region") or {}).get("allowed") == ["FR"] else where_html(v) + mark
+
+
 def where_html(v: dict) -> str:
     """The table's cell: the words, and the whole list in a title when they cut it short."""
     text, whole = where_parts(v) if L != "fr" else (where(v), "")
@@ -653,9 +662,8 @@ p { margin: 0 0 1rem; text-wrap: pretty; }
 table { width: 100%; border-collapse: collapse; font-size: .95rem; }
 th, td { text-align: left; padding: .65rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { color: var(--muted); font-weight: 600; font-size: .85rem; }
-td.ok { color: var(--accent); white-space: nowrap; }
+.pok { display: block; color: var(--accent); font-weight: 600; white-space: nowrap; }
 td.d { white-space: nowrap; }
-td.no { color: var(--muted); white-space: nowrap; }
 .tag { display: inline-block; font-size: .75rem; font-weight: 600; color: var(--on-accent); background: var(--accent); border-radius: 999px; padding: 0 .5rem; margin-left: .3rem; vertical-align: .1em; }
 .t { color: var(--muted); font-size: .85rem; display: block; }
 @media (max-width: 40rem) { thead { display: none; } tr { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); } td { border: 0; padding: .1rem 0; } td:first-child { grid-column: 1 / -1; } }
@@ -1128,9 +1136,11 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
                  f' · {e(v["channel"])}{" <span class=tag>" + ("officiel" if fr else T("official")) + "</span>" if v.get("official") else ""}'
                  f'<span class="t">{e(v["title"])}</span></td>'
                  f'<td>{LANG.get(v["lang"], e(v["lang"]))}</td><td class="d">{minutes(v["dur"])}</td>'
-                 f'<td>{where_html(v)}</td>')
+                 f'<td>{where_cell(v, fr and ok)}</td>')
+        # No « En France » column: the version that plays in the page's country says so in « Où elle passe »,
+        # in green (UX, the user 15 Dec 2026). Other languages: GEO_JS adds it for the reader's country.
         if fr:
-            rows.append(f'<tr>{cells}<td class="{"ok" if ok else "no"}">{"Oui" if ok else "Non"}</td></tr>')
+            rows.append(f'<tr>{cells}</tr>')
         else:
             rows.append(f'<tr data-r="{e(region_attr(v))}" data-id="{e(v["id"])}" data-embed="{int(v.get("embed", True))}" '
                         f'data-opens="{e(yt_opens(v["channel"]))}" '
@@ -1144,7 +1154,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
               (phase_strip(rl),
                f"{P()}/match/{league}/#{anchor(rl)}" if listed and anchor(rl) in (rounds_shown or ()) else None), (name, None)]
     if fr:
-        head = ("<th>Version</th><th>Langue</th><th>Durée</th><th>Où elle passe</th><th>En France</th>")
+        head = ("<th>Version</th><th>Langue</th><th>Durée</th><th>Où elle passe</th>")
         checked_p = (f'Pays vérifiés le {long_date(checked_on)}. Une chaîne peut changer ses restrictions ou retirer une vidéo.'
                      if checked_on else "")
         cta = f'Tous les résumés {e(de(the))} sur ta télé, sans chercher chaîne par chaîne.'
@@ -1237,8 +1247,18 @@ GEO_JS = """
     if (!cc) return;
     var name = cc;
     try { name = new Intl.DisplayNames([document.documentElement.lang], { type: "region" }).of(cc) || cc; } catch (e) {}
+    // English says « in the US », as the table's own lines do (UX).
+    var THE = { US: "the US", GB: "the UK", NL: "the Netherlands", PH: "the Philippines", AE: "the UAE",
+                CZ: "the Czech Republic", DO: "the Dominican Republic", BS: "the Bahamas", GM: "the Gambia" };
+    if (document.documentElement.lang === "en" && THE[cc]) name = THE[cc];
     var ok = rows.filter(function (tr) { return plays(tr.dataset.r, cc); });
-    ok.forEach(function (tr) { var t = document.createElement("span"); t.className = "tag"; t.textContent = T.tag; tr.cells[3].appendChild(t); });
+    ok.forEach(function (tr) {
+      var t = document.createElement("span"), r = (tr.dataset.r || "").split(" ");
+      t.className = "pok"; t.textContent = T.tag.replace("{c}", name);
+      // The reader's country is the only one: the green mark alone, not the country twice (UX).
+      if (r[0] === "a" && r.length === 2 && r[1] === cc) tr.cells[3].textContent = "";
+      tr.cells[3].appendChild(t);
+    });
     var p = document.createElement("p"); p.className = "geo";
     if (ok.length) p.textContent = (ok.length === 1 ? T.one : T.many).replace("{c}", name).replace("{k}", ok.length).replace("{n}", rows.length);
     else {  // the reader's own sentence, with its VPN link, in place of the general one
