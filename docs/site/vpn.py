@@ -398,7 +398,8 @@ def page(lang, path, title, description, body, up, langs=None):
     alternates = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}/{build.path(l)}{path}">' for l in langs)
     bar, bar_css = build.sitebar.site_bar(lang, up, {l: up + build.path(l) + path for l in langs})
     # « Une erreur de traduction ? Propose mieux »: the guide and the technique page, not in French (scope).
-    sg, sg_css = build.suggest.suggest(lang) if lang != "fr" and path in ("vpn/", "vpn/technique/") else ("", "")
+    sg, sg_css = (build.suggest.suggest(lang, version=build.suggest.fingerprint(t, build.suggest.T.get(lang)))
+                  if lang != "fr" and path in ("vpn/", "vpn/technique/") else ("", ""))
     return build.latin_name(build.rtl_html(PAGE.substitute(sitebar=bar, sitebar_css=bar_css, suggest=sg, suggest_css=sg_css, code=lang, og_code=lang.lower(), self=build.path(lang) + path, title=escape(title),
                            description=escape(description), up=up, root=up + build.path(lang), alternates=alternates,
                            css=styles(up), extra=EXTRA_CSS, body=body, home=t["home"], countries=t["i_title"],

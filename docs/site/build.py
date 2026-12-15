@@ -2545,7 +2545,7 @@ def build() -> list[Path]:
         coverage = competitions(lang, up, strings, sports, pages)
         strings["cov"] = strings["cov"].format(n=sum(len(v) for v in sports.values()))
         bar, bar_css = sitebar.site_bar(lang, up)
-        sg, sg_css = suggest.suggest(lang) if lang != "fr" else ("", "")
+        sg, sg_css = suggest.suggest(lang, version=suggest.fingerprint(strings, suggest.T.get(lang))) if lang != "fr" else ("", "")
         html = PAGE.substitute(
             dict(strings, open_src=open_source(strings["open_src"])), sitebar=bar, sitebar_css=bar_css, suggest=sg, suggest_css=sg_css, code=lang, current="BR" if lang == "pt-BR" else lang.upper(),
             og_locale=OG_LOCALE[lang], og_code=lang.lower(), self=path(lang), up=up, shots=f"{up}assets/{lang.lower()}/", alternates=alternates,
