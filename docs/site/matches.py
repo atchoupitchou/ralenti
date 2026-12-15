@@ -754,7 +754,12 @@ def texts_version() -> str:
     the build's date (suggest's default): that changed all 23,000 pages outside French every night at 0:00 UTC, the
     run copied them all to R2 again (7 minutes) and told IndexNow they had changed (15 Dec 2026)."""
     import hashlib
-    raw = json.dumps([TEXTS.get(L), suggest.T.get(bar_code(L))], ensure_ascii=False, sort_keys=True, default=str)
+    # A text that is a function (« ordinal ») by its code, not by str(), which gives its memory address: that
+    # changed at every run, and so did every page (15 Dec 2026).
+    def stable(o):
+        c = getattr(o, "__code__", None)
+        return c.co_code.hex() + repr([k for k in c.co_consts if isinstance(k, (str, int, float))]) if c else str(o)
+    raw = json.dumps([TEXTS.get(L), suggest.T.get(bar_code(L))], ensure_ascii=False, sort_keys=True, default=stable)
     return "t-" + hashlib.sha1(raw.encode()).hexdigest()[:10]
 
 
