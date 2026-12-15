@@ -111,7 +111,7 @@ seulement si les chiffres le justifient.
 prochaine. peut-être avant pour threads ».
 
 2026-12-15, l'utilisateur en direct : « j'ai créé un compte threads, "personne" n'utilise bluesky
-en france ». **Bluesky abandonné** ; Threads seul, puis Discord.
+en france ». **Bluesky abandonné** ; Threads seul, puis Discord. Compte : **@ralenti.app**.
 
 **Ordre de marche :**
 1. **L'utilisateur :**
