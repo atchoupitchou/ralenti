@@ -2656,6 +2656,9 @@ TEAM_INDEX: dict[str, str] = {}  # club key -> its page's slug, for the links to
 TEAM_RANK: dict[str, list[tuple[int, str, str]]] = {}  # league -> its clubs (views of their highlights, name, slug), most watched first
 
 
+POSTS: list[dict] = []  # the French pass's match pages, for --posts
+
+
 def build(data: Path, out: Path, preview: bool, min_channels: int = 1) -> int:
     """Every language, French first; returns the pages written."""
     # The thumbnails found by the last build (published with the site), so that only new videos
@@ -2758,6 +2761,14 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
             nxt = {k: next_of(m[k]["key"], m["date"]) for k in ("home", "away")}
             target.write_text(match_page(m, league, near, has_page, nxt, current, shown_ids), encoding="utf-8")
             urls.append((f"{SITE}{P()}/match/{league}/{m['slug']}/", m.get("checked")))
+            if L == "fr":  # what .github/threads_post.py may announce: the pages written, never the score
+                POSTS.append({"league": league, "league_name": league_names(league)[0], "slug": m["slug"],
+                              "url": f"{SITE}/match/{league}/{m['slug']}/", "home": m["home"]["name"],
+                              "away": m["away"]["name"], "round": here, "stage": (m.get("round") or {}).get("stage"),
+                              "kickoff": m["date"], "versions": len(m["videos"]),
+                              "here": sum(plays_here(v) for v in m["videos"]),
+                              "official": any(v.get("official") for v in m["videos"]),
+                              "views": sum(v.get("views") or 0 for v in m["videos"])})
             written += 1
         # A league page only once it has a whole round to show (see whole_rounds).
         if has_page:
@@ -2802,5 +2813,9 @@ if __name__ == "__main__":
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--preview", action="store_true", help="publish matches without a sure score")
     ap.add_argument("--min-channels", type=int, default=1, help="channels a match needs to be published")
+    ap.add_argument("--posts", type=Path, help="also write the match pages' facts (teams, round, versions) for "
+                                               ".github/threads_post.py")
     a = ap.parse_args()
     print(f"{build(a.data, a.out, a.preview, a.min_channels)} pages de match")
+    if a.posts:
+        a.posts.write_text(json.dumps(POSTS, ensure_ascii=False), encoding="utf-8")
