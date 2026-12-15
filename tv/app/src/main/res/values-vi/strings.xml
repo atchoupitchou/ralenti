@@ -320,4 +320,7 @@
         <item quantity="other">Còn %1$d phiên bản xem được ở nước khác.</item>
     </plurals>
     <string name="setting_value" formatted="true">%1$s: %2$s</string>
+    <string name="vpn_opens_from">Mở từ %1$s, hoặc từ trang của một trận đấu</string>
+    <string name="country_word">Quốc gia</string>
+    <string name="see_other_country">Xem từ nước khác</string>
 </resources>

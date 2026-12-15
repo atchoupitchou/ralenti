@@ -328,4 +328,7 @@
         <item quantity="other">%1$d andere versies zijn te zien in andere landen.</item>
     </plurals>
     <string name="setting_value" formatted="true">%1$s: %2$s</string>
+    <string name="vpn_opens_from">Opent via %1$s, of vanaf de pagina van een wedstrijd</string>
+    <string name="country_word">Land</string>
+    <string name="see_other_country">Bekijk vanuit een ander land</string>
 </resources>

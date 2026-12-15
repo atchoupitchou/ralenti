@@ -331,4 +331,7 @@
         <item quantity="other">%1$d autres versions passent dans d’autres pays.</item>
     </plurals>
     <string name="setting_value" formatted="true">%1$s : %2$s</string>
+    <string name="vpn_opens_from">S’ouvre depuis %1$s, ou depuis la page d’un match</string>
+    <string name="country_word">Pays</string>
+    <string name="see_other_country">Voir dans un autre pays</string>
 </resources>

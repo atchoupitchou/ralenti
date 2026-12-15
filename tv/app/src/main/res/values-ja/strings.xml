@@ -319,4 +319,7 @@
         <item quantity="other">ほかに%1$d本、ほかの国で見られます。</item>
     </plurals>
     <string name="setting_value" formatted="true">%1$s：%2$s</string>
+    <string name="vpn_opens_from">%1$s、または試合のページから開きます</string>
+    <string name="country_word">国</string>
+    <string name="see_other_country">別の国から見る</string>
 </resources>

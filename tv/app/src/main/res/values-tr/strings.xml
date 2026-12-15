@@ -328,4 +328,7 @@
         <item quantity="other">%1$d versiyon daha başka ülkelerde açılıyor.</item>
     </plurals>
     <string name="setting_value" formatted="true">%1$s: %2$s</string>
+    <string name="vpn_opens_from">%1$s bölümünden ya da bir maçın sayfasından açılır</string>
+    <string name="country_word">Ülke</string>
+    <string name="see_other_country">Başka bir ülkeden izle</string>
 </resources>

@@ -466,6 +466,8 @@ private fun LanguagePicker(choices: List<LangChoice>, selected: String?, first: 
         if (rows.last().sumOf { it.second } + span > 5) rows += mutableListOf<Pair<LangChoice, Int>>()
         rows.last() += c to span
     }
+    // Five tiles a row that fit the width: the last one was squeezed and cut its name (UX, Fire TV).
+    androidx.compose.foundation.layout.BoxWithConstraints { val tileWidth = minOf(tileWidth, (maxWidth - gap * 4) / 5)
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         rows.forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
@@ -480,7 +482,10 @@ private fun LanguagePicker(choices: List<LangChoice>, selected: String?, first: 
                         Text(langFlag(c.flagOf), fontSize = 18.sp, lineHeight = 26.sp)
                         // « Português (Portugal) » on two lines rather than cut.
                         // « Português\n(Portugal) »: the break made explicit (Arabic's line breaker kept it on one cut line).
-                        Text(if (c.code == null) c.label else c.label.replace(" (", "\n("), color = Color.White, fontSize = 15.sp, lineHeight = 19.sp,
+                        // A word too long for the tile (« Português » on the Fire TV) gets a smaller size, never a cut (UX).
+                        val long = c.code != null && c.label.split(' ', '(', ')').any { it.length > 8 }
+                        Text(if (c.code == null) c.label else c.label.replace(" (", "\n("), color = Color.White,
+                            fontSize = if (long) 13.sp else 15.sp, lineHeight = if (long) 17.sp else 19.sp,
                             fontFamily = if (c.code == null) Body else NamesFace,
                             fontWeight = FontWeight.SemiBold, maxLines = 2,
                             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
@@ -488,6 +493,7 @@ private fun LanguagePicker(choices: List<LangChoice>, selected: String?, first: 
                 }
             }
         }
+    }
     }
 }
 
@@ -702,9 +708,10 @@ private fun ChangeLine(label: String, value: String,
 /** One line of settings: « label : value » then « · Changer » in the accent. */
 @Composable
 private fun SettingLine(label: String, value: String?, focus: FocusRequester, onClick: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
     Surface(
         onClick = onClick,
-        modifier = Modifier.focusRequester(focus),
+        modifier = Modifier.focusRequester(focus).onFocusChanged { focused = it.isFocused },
         shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(12.dp)),
         colors = ClickableSurfaceDefaults.colors(containerColor = Panel, contentColor = Color.White,
             focusedContainerColor = Color.White, focusedContentColor = Bg),
@@ -719,7 +726,7 @@ private fun SettingLine(label: String, value: String?, focus: FocusRequester, on
                 if (at >= 0) addStyle(androidx.compose.ui.text.SpanStyle(fontWeight = FontWeight.SemiBold), at, at + value!!.length)
             }, fontSize = 17.sp)
             Text("  ·  " + stringResource(R.string.change), fontSize = 17.sp, fontWeight = FontWeight.SemiBold,
-                color = Accent)
+                color = if (focused) Bg else Accent)  // the lime does not read on the white of the focus (UX)
         }
     }
 }
@@ -788,8 +795,15 @@ private fun LazyListScope.vpnTab(state: UiState, update: ((Prefs) -> Prefs) -> U
         val vpnApps = remember { Launcher.vpnApps(ctx) }
         // No choice made: Ralenti opens the VPN app it finds, so say "automatic" when there is one.
         val noneLabel = stringResource(if (vpnApps.isEmpty()) R.string.none else R.string.vpn_auto)
-        Section(stringResource(R.string.vpn_app), stringResource(if (vpnApps.isEmpty()) R.string.no_vpn else R.string.vpn_h)) {
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        // Where the VPN screen opens from, now the 📍 chip is gone: « Réglages › Langue › Pays », or a match (UX).
+        val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
+        val path = listOf(R.string.settings, R.string.lang_t, R.string.country_word).map { stringResource(it) }
+            .joinToString(if (rtl) " ‹ " else " › ")
+        Section(stringResource(R.string.vpn_app),
+            if (vpnApps.isEmpty()) stringResource(R.string.no_vpn) else stringResource(R.string.vpn_opens_from, path)) {
+            // Room on both sides, so the focused chip's growth is not cut (UX on the Fire TV).
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                modifier = Modifier.padding(start = (-8).dp)) {
                 items(listOf("" to noneLabel) + vpnApps.map { it.pkg to it.label }, key = { it.first }) { (pkg, label) ->
                     Chip(selected = pkg == (p.vpnPackage ?: ""), label = label,
                         onClick = { update { it.copy(vpnPackage = pkg.ifEmpty { null }) } })

@@ -331,4 +331,7 @@
         <item quantity="other">%1$d weitere Versionen laufen in anderen Ländern.</item>
     </plurals>
     <string name="setting_value" formatted="true">%1$s: %2$s</string>
+    <string name="vpn_opens_from">Öffnet sich über %1$s oder auf der Seite eines Spiels</string>
+    <string name="country_word">Land</string>
+    <string name="see_other_country">In einem anderen Land ansehen</string>
 </resources>

@@ -66,7 +66,10 @@ fun MatchScreen(m: Match, fmt: String?, state: UiState, actions: Actions) {
         if (!state.prefs.onlyHere || state.country == null) all
         else all.filter { it.availableIn(state.country) != false }.ifEmpty { all }
     }
-    val elsewhere = all.size - ranked.size
+    // Counted in the whole feed: in « Mon pays », state.feed has already lost the versions that do not play here.
+    // None when the locked ones are shown anyway (« Partout », or a game with nothing playing here).
+    val elsewhere = if (!state.prefs.onlyHere || state.country == null || ranked.any { it.availableIn(state.country) == false }) 0
+        else ((state.allFeed?.matches?.find { it.id == m.id } ?: m).videos).count { it.availableIn(state.country) == false }
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
     // The OK that opened this page can arrive more than once: ignore presses for a moment.
@@ -147,9 +150,22 @@ fun MatchScreen(m: Match, fmt: String?, state: UiState, actions: Actions) {
                     }
                 }
             }
+            // Focusable, so Down reaches it (a plain line under the last card was never seen on the TV, UX); OK opens
+            // the country screen, as on /tv.
             if (elsewhere > 0) item {
-                Text(pluralStringResource(R.plurals.versions_elsewhere, elsewhere, elsewhere), color = Muted, fontSize = 14.sp,
-                    modifier = Modifier.padding(start = 4.dp, top = 4.dp))
+                Surface(
+                    onClick = actions.openCountry,
+                    shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(12.dp)),
+                    colors = rowColors(),
+                    border = rowBorder(),
+                    scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
+                ) {
+                    Row(Modifier.padding(horizontal = 18.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                        Text(pluralStringResource(R.plurals.versions_elsewhere, elsewhere, elsewhere), fontSize = 15.sp)
+                        Text(stringResource(R.string.see_other_country) + " →", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    }
+                }
             }
         }
     }

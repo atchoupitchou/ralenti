@@ -372,4 +372,7 @@
         <item quantity="other">%1$d نسخة أخرى تُعرض في بلدان أخرى.</item>
     </plurals>
     <string name="setting_value" formatted="true">%1$s: %2$s</string>
+    <string name="vpn_opens_from">يُفتح من %1$s، أو من صفحة مباراة</string>
+    <string name="country_word">البلد</string>
+    <string name="see_other_country">شاهد من بلد آخر</string>
 </resources>
