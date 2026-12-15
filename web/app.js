@@ -763,8 +763,7 @@
       "data-key": "mode", role: "switch", "aria-checked": all ? "true" : "false",
       "aria-label": cc ? countryName(cc) + ", " + t("switch_mine") + " / " + t("switch_all") : null,
       onclick: function () { setLocal(!prefs.onlyHere); } },
-      el("span", { class: "mine" }, cc ? [flag(cc), el("span", { class: "name" }, " " + countryName(cc)), el("span", { class: "cc" }, " " + cc)]
-        : t("switch_mine")),
+      el("span", { class: "mine" }, cc ? [flag(cc), " " + (countryName(cc).length <= 12 ? countryName(cc) : cc)] : t("switch_mine")),
       el("span", { class: "knob", "aria-hidden": "true" }, el("i")),
       el("span", { class: "everywhere" }, t("switch_all")));
   }
@@ -2240,8 +2239,8 @@
   var settingsOpen = {};
   /** « Pays : France (automatique) · Changer », and what Changer opens under it. */
   function choiceLine(key, label, value, open) {
-    var line = el("p", { class: "choice-line" }, t("setting_value", label, value), " · ",
-      button({ class: "link", "data-key": "change-" + key, "aria-expanded": settingsOpen[key] ? "true" : "false",
+    var line = el("div", { class: "choice-line" }, el("span", { class: "v" }, t("setting_value", label, value)),
+      button({ class: "chip", "data-key": "change-" + key, "aria-expanded": settingsOpen[key] ? "true" : "false",
         onclick: function () { settingsOpen[key] = !settingsOpen[key]; render(); if (settingsOpen[key]) focusKey("change-" + key); } }, t("change")));
     return [line].concat(settingsOpen[key] ? open() : []);
   }
@@ -2299,7 +2298,7 @@
       page.appendChild(el("div", { class: "section" }, el("h2", null, t("order_title")),
         el("div", { class: "order" }, shown.map(function (l, i) {
           return el("div", { class: "row" },
-            el("span", { class: "muted" }, i + 1), el("span", { class: "lbl" }, sportEmoji(l.sport) + " " + l.name),
+            el("span", { class: "muted" }, i + 1), el("span", { class: "lbl" }, (manySports() ? sportEmoji(l.sport) + " " : "") + l.name),
             button({ class: "icon-btn", "data-key": "up-" + l.key, "aria-label": "↑", html: ICON.up, disabled: i === 0, onclick: function () { move(l.key, -1); } }),
             button({ class: "icon-btn", "data-key": "down-" + l.key, "aria-label": "↓", html: ICON.down, disabled: i === shown.length - 1, onclick: function () { move(l.key, 1); } }));
         }))));
