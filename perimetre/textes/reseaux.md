@@ -19,6 +19,11 @@ Les compétitions de L'essentiel : Premier League, LaLiga, Serie A, Bundesliga, 
 champions. Plus, à partir des quarts de finale, la Ligue Europa, la Ligue Conférence et les
 phases finales de la NBA.
 
+**NBA, saison régulière** (l'utilisateur en direct à android, 16 déc. : « post about spurs and top
+4-seed game only ») : les matchs des Spurs, et ceux qui opposent deux équipes du top 4 de leur
+conférence (classement ESPN). Faute de page de match NBA, le lien mène à `ralenti.app/web/#/m/<id>`.
+La nuit reste fermée et le total reste à 5 messages par jour, NBA comprise.
+
 Le message part quand la **première version officielle** (`official: true`) est dans le flux. À
 défaut, il part 3 heures après la fin du match, avec ce qui existe.
 
