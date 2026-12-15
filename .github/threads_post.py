@@ -137,6 +137,14 @@ def main() -> int:
     st = json.loads(file.read_text()) if file.exists() else {}
     st.setdefault("posted", {})
     live = os.environ.get("THREADS_ENABLED") == "1" and bool(os.environ.get("THREADS_TOKEN"))
+    if os.environ.get("THREADS_TOKEN") and not live and not st.get("checked"):
+        try:  # once, read-only: is the secret a working token, and whose
+            me = call("GET", "me", fields="username", access_token=os.environ["THREADS_TOKEN"].strip())
+            print(f"threads: the token works, account @{me.get('username')}")
+            st["checked"] = now
+            file.write_text(json.dumps(st, ensure_ascii=False, indent=1) + "\n")
+        except (ThreadsError, urllib.error.URLError) as e:
+            print(f"::warning title=Threads::the token does not work: {e}")
     if st.get("stopped"):
         print(f"::warning title=Threads::stopped since {st['stopped']}; nothing sent. Remove « stopped » from "
               "threads.json on the state branch to start again, slower.")
