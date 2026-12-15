@@ -52,3 +52,12 @@ Décision de l'utilisateur : « je valide la 8, confie le tout et publie dès to
 - **android (t1q) :** points 3, 4 et 6 dans l'appli Android TV ; le point 1 pour les textes de l'appli
   qui disent « Débloquer » ; le point 8 dans matches.py. Publication après le bon UX.
 - Chaque nouveau texte existe dans toutes les langues.
+
+## Suite
+
+- Point 8 (pages de match) : branche clarte 2b86d67 + 6e9d325. Le pays n'apparaît qu'une fois ;
+  de, pt, tr, it, nl et el disent « dans ton pays (X) ».
+- Web : bcc2ac3, 3065afa et c720435, mis en ligne dans 0883a95.
+- Appli Android TV : en 0.25.0, publiée le 15 décembre. Test.2 plantait sur Settings › VPN (padding
+  négatif). Test.3 (33c32a1) est vérifié sur la Fire TV.
+- Mis de côté : dans Réglages › Ligues, la flèche gauche depuis « Tout retirer » ne ramène pas au menu.
