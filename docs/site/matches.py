@@ -920,7 +920,9 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
 <meta name="description" content="{e(description)}">
 <meta name="theme-color" content="#0A1610">
 <link rel="canonical" href="{canonical}">
-{alt}<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+{alt}<link rel="icon" href="/assets/icon.svg?v=124e2392" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-32.png?v=124e2392" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=124e2392">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{canonical}">
