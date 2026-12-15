@@ -1131,7 +1131,7 @@ PC = {
             "suffit</b>. Le lecteur YouTube de Ralenti tourne dans la page. YouTube et Ralenti voient donc le pays "
             "que tu as choisi dans le navigateur.",
         pc_li=["Installe l’extension de ton VPN dans le navigateur, active-la et choisis un pays.",
-               "Ouvre {web} dans ce navigateur. En haut, 📍 affiche le pays choisi.",
+               "Ouvre {web} dans ce navigateur. En haut, le drapeau affiche le pays choisi.",
                "Les résumés réservés à ce pays s’ouvrent."],
         pc_with="<b>Avec quoi :</b> l’extension de ton VPN. {nord}, {surf} et {express} en ont une pour Chrome, "
                 "Firefox et Edge, comprise dans le même abonnement que leur appli TV. Choisis le pays dans "
@@ -1147,7 +1147,7 @@ PC = {
             "Ralenti’s YouTube player runs inside the page, so YouTube and Ralenti both see the country you picked "
             "in the browser.",
         pc_li=["Install your VPN’s extension in the browser, turn it on and pick a country.",
-               "Open {web} in that browser. At the top, 📍 shows the country you picked.",
+               "Open {web} in that browser. At the top, the flag shows the country you picked.",
                "The highlights kept for that country open."],
         pc_with="<b>What to use:</b> your VPN’s extension. {nord}, {surf} and {express} have one for Chrome, Firefox "
                 "and Edge, included in the same subscription as their TV app. Pick the country in the extension, "
@@ -1163,7 +1163,7 @@ PC = {
             "YouTube-Player von Ralenti läuft in der Seite. YouTube und Ralenti sehen also das Land, das du im "
             "Browser gewählt hast.",
         pc_li=["Installiere die Erweiterung deines VPN im Browser, schalte sie ein und wähle ein Land.",
-               "Öffne {web} in diesem Browser. Oben zeigt 📍 das gewählte Land.",
+               "Öffne {web} in diesem Browser. Oben zeigt die Flagge das gewählte Land.",
                "Die Highlights, die diesem Land vorbehalten sind, laufen."],
         pc_with="<b>Womit:</b> mit der Erweiterung deines VPN. {nord}, {surf} und {express} haben eine für Chrome, "
                 "Firefox und Edge, im selben Abo wie ihre TV-App enthalten. Wähle das Land in der Erweiterung und "
@@ -1180,7 +1180,7 @@ PC = {
             "navegador</b>. El reproductor de YouTube de Ralenti funciona dentro de la página. Así, YouTube y "
             "Ralenti ven el país que elegiste en el navegador.",
         pc_li=["Instala la extensión de tu VPN en el navegador, actívala y elige un país.",
-               "Abre {web} en ese navegador. Arriba, 📍 muestra el país elegido.",
+               "Abre {web} en ese navegador. Arriba, la bandera muestra el país elegido.",
                "Se abren los resúmenes reservados a ese país."],
         pc_with="<b>Con qué:</b> la extensión de tu VPN. {nord}, {surf} y {express} tienen una para Chrome, Firefox "
                 "y Edge, incluida en la misma suscripción que su app de tele. Elige el país en la extensión y "
@@ -1197,7 +1197,7 @@ PC = {
             "browser</b>. Il player YouTube di Ralenti gira dentro la pagina. YouTube e Ralenti vedono quindi il "
             "paese che hai scelto nel browser.",
         pc_li=["Installa l’estensione della tua VPN nel browser, attivala e scegli un paese.",
-               "Apri {web} in quel browser. In alto, 📍 mostra il paese scelto.",
+               "Apri {web} in quel browser. In alto, la bandiera mostra il paese scelto.",
                "Si aprono gli highlights riservati a quel paese."],
         pc_with="<b>Con cosa:</b> l’estensione della tua VPN. {nord}, {surf} ed {express} ne hanno una per Chrome, "
                 "Firefox ed Edge, compresa nello stesso abbonamento della loro app per la TV. Scegli il paese "
@@ -1213,7 +1213,7 @@ PC = {
             "navegador</b>. O leitor do YouTube do Ralenti funciona dentro da página. Assim, o YouTube e o Ralenti "
             "veem o país que escolheste no navegador.",
         pc_li=["Instala a extensão da tua VPN no navegador, ativa-a e escolhe um país.",
-               "Abre {web} nesse navegador. No topo, 📍 mostra o país escolhido.",
+               "Abre {web} nesse navegador. No topo, a bandeira mostra o país escolhido.",
                "Abrem-se os resumos reservados a esse país."],
         pc_with="<b>Com quê:</b> a extensão da tua VPN. A {nord}, a {surf} e a {express} têm uma para Chrome, "
                 "Firefox e Edge, incluída na mesma subscrição que a app de TV. Escolhe o país na extensão e depois "
@@ -1229,7 +1229,7 @@ PC = {
             "basta</b>. O player do YouTube do Ralenti roda dentro da página. Assim, o YouTube e o Ralenti veem o "
             "país que você escolheu no navegador.",
         pc_li=["Instale a extensão da sua VPN no navegador, ative-a e escolha um país.",
-               "Abra {web} nesse navegador. No topo, 📍 mostra o país escolhido.",
+               "Abra {web} nesse navegador. No topo, a bandeira mostra o país escolhido.",
                "Os resumos reservados a esse país abrem."],
         pc_with="<b>Com o quê:</b> a extensão da sua VPN. {nord}, {surf} e {express} têm uma para Chrome, Firefox "
                 "e Edge, incluída na mesma assinatura do app de TV. Escolha o país na extensão e depois abra {web}.",
@@ -1243,7 +1243,7 @@ PC = {
             "genoeg</b>. De YouTube-speler van Ralenti draait in de pagina. YouTube en Ralenti zien dus het land dat "
             "je in de browser hebt gekozen.",
         pc_li=["Installeer de extensie van je VPN in de browser, zet hem aan en kies een land.",
-               "Open {web} in die browser. Bovenaan toont 📍 het gekozen land.",
+               "Open {web} in die browser. Bovenaan toont de vlag het gekozen land.",
                "De samenvattingen die voor dat land bestemd zijn, gaan open."],
         pc_with="<b>Waarmee:</b> de extensie van je VPN. {nord}, {surf} en {express} hebben er een voor Chrome, "
                 "Firefox en Edge, inbegrepen in hetzelfde abonnement als hun tv-app. Kies het land in de extensie "
@@ -1259,7 +1259,7 @@ PC = {
         pc1="Bilgisayarda tüm cihaz için VPN kurmana gerek yok: <b>tarayıcıdaki bir VPN yeterli</b>. Ralenti’nin "
             "YouTube oynatıcısı sayfanın içinde çalışır. Yani YouTube ve Ralenti, tarayıcıda seçtiğin ülkeyi görür.",
         pc_li=["VPN’inin eklentisini tarayıcıya kur, aç ve bir ülke seç.",
-               "{web} adresini bu tarayıcıda aç. Üstte 📍 seçtiğin ülkeyi gösterir.",
+               "{web} adresini bu tarayıcıda aç. Üstte bayrak seçtiğin ülkeyi gösterir.",
                "O ülkeye ayrılmış özetler açılır."],
         pc_with="<b>Ne ile:</b> VPN’inin eklentisiyle. {nord}, {surf} ve {express}’in Chrome, Firefox ve Edge için "
                 "eklentisi var; TV uygulamalarıyla aynı aboneliğe dahil. Ülkeyi eklentide seç, sonra {web} "
@@ -1275,7 +1275,7 @@ PC = {
             "αναπαραγωγής YouTube του Ralenti τρέχει μέσα στη σελίδα. Έτσι το YouTube και το Ralenti βλέπουν τη "
             "χώρα που διάλεξες στον browser.",
         pc_li=["Εγκατάστησε την επέκταση του VPN σου στον browser, ενεργοποίησέ την και διάλεξε χώρα.",
-               "Άνοιξε το {web} σε αυτόν τον browser. Πάνω, το 📍 δείχνει τη χώρα που διάλεξες.",
+               "Άνοιξε το {web} σε αυτόν τον browser. Πάνω, η σημαία δείχνει τη χώρα που διάλεξες.",
                "Παίζουν οι περιλήψεις που προορίζονται για αυτή τη χώρα."],
         pc_with="<b>Με τι:</b> με την επέκταση του VPN σου. Τα {nord}, {surf} και {express} έχουν επέκταση για "
                 "Chrome, Firefox και Edge, μέσα στην ίδια συνδρομή με την εφαρμογή τους για TV. Διάλεξε τη χώρα "
@@ -1290,7 +1290,7 @@ PC = {
         pc1="على الكمبيوتر لا تحتاج إلى VPN للجهاز كله: <b>يكفي VPN داخل المتصفح</b>. مشغّل YouTube في Ralenti "
             "يعمل داخل الصفحة، لذلك يرى YouTube وRalenti البلد الذي اخترته في المتصفح.",
         pc_li=["ثبّت إضافة الـVPN الخاصة بك في المتصفح، وشغّلها واختر بلدًا.",
-               "افتح {web} في هذا المتصفح. في الأعلى يعرض 📍 البلد الذي اخترته.",
+               "افتح {web} في هذا المتصفح. في الأعلى يعرض العلم البلد الذي اخترته.",
                "تُفتح الملخصات المخصّصة لهذا البلد."],
         pc_with="<b>بماذا:</b> بإضافة الـVPN الخاصة بك. لدى {nord} و{surf} و{express} إضافة لـChrome وFirefox "
                 "وEdge، ضمن الاشتراك نفسه مع تطبيق التلفزيون. اختر البلد في الإضافة، ثم افتح {web}.",
@@ -1303,7 +1303,7 @@ PC = {
         pc1="パソコンなら、端末全体にVPNを入れる必要はありません。<b>ブラウザのVPNだけで足ります</b>。RalentiのYouTube"
             "プレーヤーはページの中で動くので、YouTubeもRalentiも、ブラウザで選んだ国を見ます。",
         pc_li=["VPNの拡張機能をブラウザに入れてオンにし、国を選びます。",
-               "そのブラウザで {web} を開きます。上の📍に、選んだ国が出ます。",
+               "そのブラウザで {web} を開きます。上の国旗に、選んだ国が出ます。",
                "その国向けのハイライトが開きます。"],
         pc_with="<b>使うもの：</b>VPNの拡張機能。{nord}、{surf}、{express}にはChrome、Firefox、Edge用の拡張機能があり、"
                 "テレビ用アプリと同じ契約で使えます。拡張機能で国を選んでから、{web} を開きます。",
@@ -1316,7 +1316,7 @@ PC = {
         pc1="บนคอมพิวเตอร์ ไม่ต้องติดตั้ง VPN ให้ทั้งเครื่อง <b>ใช้ VPN ในเบราว์เซอร์ก็พอ</b> เครื่องเล่น YouTube ของ "
             "Ralenti ทำงานอยู่ในหน้าเว็บ YouTube และ Ralenti จึงเห็นประเทศที่คุณเลือกในเบราว์เซอร์",
         pc_li=["ติดตั้งส่วนขยายของ VPN ในเบราว์เซอร์ เปิดใช้งาน แล้วเลือกประเทศ",
-               "เปิด {web} ในเบราว์เซอร์นั้น ด้านบน 📍 จะแสดงประเทศที่เลือก",
+               "เปิด {web} ในเบราว์เซอร์นั้น ด้านบน ธงจะแสดงประเทศที่เลือก",
                "ไฮไลต์ที่สงวนไว้สำหรับประเทศนั้นจะเปิดได้"],
         pc_with="<b>ใช้อะไร:</b> ส่วนขยายของ VPN ที่คุณใช้ {nord}, {surf} และ {express} มีส่วนขยายสำหรับ Chrome, Firefox "
                 "และ Edge รวมอยู่ในสมาชิกเดียวกับแอปบนทีวี เลือกประเทศในส่วนขยาย แล้วเปิด {web}",
@@ -1330,7 +1330,7 @@ PC = {
             "YouTube của Ralenti chạy ngay trong trang, nên YouTube và Ralenti thấy quốc gia bạn đã chọn trong "
             "trình duyệt.",
         pc_li=["Cài tiện ích mở rộng của VPN vào trình duyệt, bật lên và chọn một quốc gia.",
-               "Mở {web} trong trình duyệt đó. Ở trên cùng, 📍 hiện quốc gia đã chọn.",
+               "Mở {web} trong trình duyệt đó. Ở trên cùng, lá cờ hiện quốc gia đã chọn.",
                "Các video tóm tắt dành riêng cho quốc gia đó sẽ mở được."],
         pc_with="<b>Dùng gì:</b> tiện ích mở rộng của VPN. {nord}, {surf} và {express} có tiện ích cho Chrome, Firefox "
                 "và Edge, nằm trong cùng gói với ứng dụng TV. Chọn quốc gia trong tiện ích, rồi mở {web}.",

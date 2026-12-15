@@ -112,8 +112,7 @@ T: dict[str, dict[str, str]] = {
         updates_t="Mises à jour",
         lim_t="Bon à savoir avant de commencer",
         lim1="Ralenti n’envoie pas de notifications : tu l’ouvres quand tu veux voir les résumés du jour.",
-        lim2="Quelques chaînes n’autorisent leurs vidéos que sur YouTube. La vidéo s’ouvre alors dans l’appli "
-             "YouTube (ou SmartTube si tu l’as) ; la version web propose de l’ouvrir là-bas.",
+        lim2="Quelques résumés s’ouvrent dans YouTube, à la demande de leur chaîne : dans l’appli YouTube (ou SmartTube si tu l’as) ; la version web propose de les ouvrir là-bas.",
         lim3="Certains résumés ne passent que dans quelques pays. Ralenti te montre d’abord ceux que tu peux "
              "regarder.",
         vpn_t="Et le VPN, à quoi ça sert ?",
@@ -233,8 +232,7 @@ T: dict[str, dict[str, str]] = {
         updates_t="Updates",
         lim_t="Good to know before you start",
         lim1="Ralenti sends no notifications: you open it when you want to see the day’s highlights.",
-        lim2="A few channels only allow their videos on YouTube. The video then opens in the YouTube app (or "
-             "SmartTube if you have it); the web version offers to open it there.",
+        lim2="A few highlights open in YouTube, at their channel’s request: in the YouTube app (or SmartTube if you have it); the web version offers to open them there.",
         lim3="Some highlights only play in a few countries. Ralenti shows you the ones you can watch first.",
         vpn_t="And what is a VPN for?",
         vpn1="For most games, you don’t need one. But some channels keep their highlights to a few countries: "
@@ -360,8 +358,7 @@ T: dict[str, dict[str, str]] = {
         lim_t="Gut zu wissen, bevor du loslegst",
         lim1="Ralenti schickt keine Benachrichtigungen: Du öffnest es, wenn du die Highlights des Tages sehen "
              "willst.",
-        lim2="Einige Kanäle erlauben ihre Videos nur auf YouTube. Das Video öffnet sich dann in der YouTube-App"
-             " (oder in SmartTube, wenn du es hast); die Web-Version bietet an, es dort zu öffnen.",
+        lim2="Einige Zusammenfassungen öffnen sich in YouTube, auf Wunsch ihres Kanals: in der YouTube-App (oder in SmartTube, wenn du es hast); die Web-Version bietet an, sie dort zu öffnen.",
         lim3="Manche Highlights laufen nur in einigen Ländern. Ralenti zeigt dir zuerst die, die du ansehen "
              "kannst.",
         vpn_t="Und wozu ein VPN?",
@@ -483,8 +480,7 @@ T: dict[str, dict[str, str]] = {
         updates_t="Actualizaciones",
         lim_t="Conviene saber antes de empezar",
         lim1="Ralenti no envía notificaciones: lo abres cuando quieres ver los resúmenes del día.",
-        lim2="Algunos canales solo permiten sus vídeos en YouTube. El vídeo se abre entonces en la app de "
-             "YouTube (o en SmartTube si lo tienes); la versión web te propone abrirlo allí.",
+        lim2="Algunos resúmenes se abren en YouTube, a petición de su canal: en la app de YouTube (o en SmartTube si lo tienes); la versión web te propone abrirlos allí.",
         lim3="Algunos resúmenes solo se ven en ciertos países. Ralenti te muestra primero los que puedes ver.",
         vpn_t="¿Y para qué sirve una VPN?",
         vpn1="Para la mayoría de los partidos no la necesitas. Pero algunos canales reservan sus resúmenes a "
@@ -606,8 +602,7 @@ T: dict[str, dict[str, str]] = {
         updates_t="Aggiornamenti",
         lim_t="Buono a sapersi prima di iniziare",
         lim1="Ralenti non invia notifiche: lo apri quando vuoi vedere gli highlights del giorno.",
-        lim2="Alcuni canali consentono i loro video solo su YouTube. Il video si apre allora nell’app YouTube "
-             "(o in SmartTube se ce l’hai); la versione web propone di aprirlo lì.",
+        lim2="Alcuni highlights si aprono su YouTube, su richiesta del loro canale: nell’app YouTube (o in SmartTube se ce l’hai); la versione web propone di aprirli lì.",
         lim3="Alcuni highlights si vedono solo in pochi paesi. Ralenti ti mostra prima quelli che puoi "
              "guardare.",
         vpn_t="E a cosa serve una VPN?",
@@ -730,8 +725,7 @@ T: dict[str, dict[str, str]] = {
         updates_t="Atualizações",
         lim_t="Bom saber antes de começar",
         lim1="O Ralenti não envia notificações: abres a app quando queres ver os resumos do dia.",
-        lim2="Alguns canais só permitem os seus vídeos no YouTube. O vídeo abre então na app do YouTube (ou "
-             "no SmartTube, se o tiveres); a versão web propõe abri-lo lá.",
+        lim2="Alguns resumos abrem no YouTube, a pedido do seu canal: na app do YouTube (ou no SmartTube, se o tiveres); a versão web propõe abri-los lá.",
         lim3="Alguns resumos só passam em certos países. O Ralenti mostra-te primeiro os que podes ver.",
         vpn_t="E para que serve uma VPN?",
         vpn1="Para a maioria dos jogos, não precisas. Mas alguns canais reservam os resumos a certos países: "
@@ -840,7 +834,7 @@ T: dict[str, dict[str, str]] = {
         updates_t='Atualizações',
         lim_t='Bom saber antes de começar',
         lim1='O Ralenti não envia notificações: você abre o app quando quiser ver os melhores momentos do dia.',
-        lim2='Alguns canais só liberam seus vídeos no YouTube. O vídeo abre então no app do YouTube (ou no SmartTube, se você tiver); a versão web oferece abrir lá.',
+        lim2="Alguns resumos abrem no YouTube, a pedido do canal: no app do YouTube (ou no SmartTube, se você tiver); a versão web oferece abrir lá.",
         lim3='Alguns melhores momentos só passam em certos países. O Ralenti mostra primeiro os que você pode assistir.',
         vpn_t='E para que serve uma VPN?',
         vpn1='Na maioria dos jogos, você não precisa. Mas alguns canais liberam os melhores momentos só em certos países: do Brasil, o vídeo de um canal europeu pode estar bloqueado.',
@@ -956,8 +950,7 @@ T: dict[str, dict[str, str]] = {
         updates_t="การอัปเดต",
         lim_t="ควรรู้ก่อนเริ่มใช้",
         lim1="Ralenti ไม่ส่งการแจ้งเตือน: เปิดแอปเมื่อคุณอยากดูไฮไลท์ของวันนั้น",
-        lim2="บางช่องอนุญาตให้ดูวิดีโอได้เฉพาะบน YouTube วิดีโอนั้นจะเปิดในแอป YouTube (หรือ SmartTube ถ้ามี)"
-             " ส่วนเวอร์ชันเว็บจะเสนอให้เปิดที่นั่น",
+        lim2="ไฮไลต์บางรายการจะเปิดใน YouTube ตามที่ช่องของคลิปนั้นกำหนด คือเปิดในแอป YouTube (หรือ SmartTube ถ้ามี) ส่วนเวอร์ชันเว็บจะเสนอให้เปิดที่นั่น",
         lim3="ไฮไลท์บางรายการดูได้เฉพาะในบางประเทศ Ralenti จะแสดงรายการที่คุณดูได้ขึ้นก่อน",
         vpn_t="แล้ว VPN มีไว้ทำอะไร?",
         vpn1="แมตช์ส่วนใหญ่ไม่ต้องใช้ แต่บางช่องจำกัดไฮไลท์ไว้เฉพาะบางประเทศ: จากประเทศไทย"
@@ -1081,8 +1074,7 @@ T: dict[str, dict[str, str]] = {
         updates_t="Cập nhật",
         lim_t="Nên biết trước khi bắt đầu",
         lim1="Ralenti không gửi thông báo: bạn mở ứng dụng khi muốn xem highlights trong ngày.",
-        lim2="Một số kênh chỉ cho xem video trên YouTube. Khi đó video mở trong ứng dụng YouTube (hoặc SmartTube"
-             " nếu bạn có); bản web sẽ đề nghị mở ở đó.",
+        lim2="Một số video tóm tắt mở trong YouTube, theo yêu cầu của kênh: trong ứng dụng YouTube (hoặc SmartTube nếu bạn có); bản web sẽ đề nghị mở ở đó.",
         lim3="Một số highlights chỉ xem được ở vài quốc gia. Ralenti đưa những video bạn xem được lên trước.",
         vpn_t="Vậy VPN để làm gì?",
         vpn1="Với hầu hết các trận, bạn không cần. Nhưng một số kênh chỉ cho xem highlights ở vài quốc gia: từ"
@@ -1208,8 +1200,7 @@ T: dict[str, dict[str, str]] = {
         updates_t="Updates",
         lim_t="Goed om te weten voor je begint",
         lim1="Ralenti stuurt geen meldingen: je opent hem wanneer je de samenvattingen van de dag wilt zien.",
-        lim2="Een paar kanalen staan hun video’s alleen op YouTube toe. De video opent dan in de YouTube-app (of "
-             "SmartTube als je die hebt); de webversie stelt voor hem daar te openen.",
+        lim2="Een paar samenvattingen openen in YouTube, op verzoek van hun kanaal: in de YouTube-app (of SmartTube als je die hebt); de webversie stelt voor ze daar te openen.",
         lim3="Sommige samenvattingen spelen maar in een paar landen. Ralenti laat je eerst zien wat je kunt bekijken.",
         vpn_t="En waar dient een vpn voor?",
         vpn1="Voor de meeste wedstrijden heb je er geen nodig. Maar sommige kanalen houden hun samenvattingen "
@@ -1330,8 +1321,7 @@ T: dict[str, dict[str, str]] = {
         updates_t="Güncellemeler",
         lim_t="Başlamadan önce bilmen gerekenler",
         lim1="Ralenti bildirim göndermez: günün özetlerini görmek istediğinde onu açarsın.",
-        lim2="Birkaç kanal videolarına yalnızca YouTube’da izin verir. Video o zaman YouTube uygulamasında (ya da "
-             "varsa SmartTube’da) açılır; web sürümü onu orada açmayı önerir.",
+        lim2="Birkaç özet, kanalının isteğiyle YouTube’da açılır: YouTube uygulamasında (ya da varsa SmartTube’da); web sürümü onları orada açmayı önerir.",
         lim3="Bazı özetler yalnızca birkaç ülkede oynar. Ralenti önce izleyebileceklerini gösterir.",
         vpn_t="Peki VPN ne işe yarar?",
         vpn1="Çoğu maç için gerekmez. Ama bazı kanallar özetlerini birkaç ülkeyle sınırlar: Türkiye’den, "
@@ -1457,8 +1447,7 @@ T: dict[str, dict[str, str]] = {
         updates_t="Ενημερώσεις",
         lim_t="Καλό να ξέρεις πριν ξεκινήσεις",
         lim1="Το Ralenti δεν στέλνει ειδοποιήσεις: το ανοίγεις όταν θέλεις να δεις τα στιγμιότυπα της ημέρας.",
-        lim2="Λίγα κανάλια επιτρέπουν τα βίντεό τους μόνο στο YouTube. Το βίντεο ανοίγει τότε στην εφαρμογή "
-             "YouTube (ή στο SmartTube αν το έχεις)· η έκδοση web προτείνει να το ανοίξεις εκεί.",
+        lim2="Λίγα στιγμιότυπα ανοίγουν στο YouTube, κατ’ επιλογή του καναλιού τους: στην εφαρμογή YouTube (ή στο SmartTube αν το έχεις)· η έκδοση web προτείνει να τα ανοίξεις εκεί.",
         lim3="Ορισμένα στιγμιότυπα παίζουν μόνο σε λίγες χώρες. Το Ralenti σού δείχνει πρώτα αυτά που μπορείς να δεις.",
         vpn_t="Και σε τι χρησιμεύει ένα VPN;",
         vpn1="Για τους περισσότερους αγώνες, δεν το χρειάζεσαι. Όμως ορισμένα κανάλια κρατούν τα στιγμιότυπά "
@@ -1575,8 +1564,7 @@ T: dict[str, dict[str, str]] = {
         updates_t="التحديثات",
         lim_t="ما يجب معرفته قبل البدء",
         lim1="لا يرسل Ralenti أي إشعارات: تفتحه عندما تريد مشاهدة ملخصات اليوم.",
-        lim2="بعض القنوات لا تسمح بتشغيل فيديوهاتها إلا على YouTube. حينها يفتح الفيديو في تطبيق YouTube (أو "
-             "SmartTube إن كان لديك)؛ ونسخة الويب تقترح فتحه هناك.",
+        lim2="بعض الملخصات تُفتح في YouTube بطلب من قناتها: في تطبيق YouTube (أو SmartTube إن كان لديك)؛ ونسخة الويب تقترح فتحها هناك.",
         lim3="بعض الملخصات لا تعمل إلا في عدد قليل من البلدان. يعرض لك Ralenti أولًا ما يمكنك مشاهدته.",
         vpn_t="وما فائدة الـVPN؟",
         vpn1="لمعظم المباريات، لا تحتاج إليه. لكن بعض القنوات تحصر ملخصاتها في عدد قليل من البلدان: "
@@ -1694,8 +1682,7 @@ T: dict[str, dict[str, str]] = {
         updates_t="アップデート",
         lim_t="始める前に知っておくこと",
         lim1="Ralentiは通知を送りません：その日のハイライトを見たいときに開いてください。",
-        lim2="一部のチャンネルは動画をYouTube上でしか再生させません。その場合、動画はYouTubeアプリ（あればSmartTube）で開きます。"
-             "Web版ではそこで開くよう案内します。",
+        lim2="一部のハイライトは、チャンネルの希望によりYouTubeで開きます。YouTubeアプリ（あればSmartTube）で開き、Web版ではそこで開くよう案内します。",
         lim3="一部のハイライトは限られた国でしか再生できません。Ralentiは見られるものを先に表示します。",
         vpn_t="VPNは何のため？",
         vpn1="ほとんどの試合では必要ありません。ただ、ハイライトを一部の国に限定するチャンネルがあります："

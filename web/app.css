@@ -460,6 +460,7 @@ html.tv .news-card:focus { box-shadow: 0 0 0 .22rem #fff; }
 html.tv .versions-t { display: none; }
 .hidden-versions { border: 1px dashed var(--line); border-radius: 14px; padding: 12px 14px; color: var(--muted); font-size: .92rem; }
 .hidden-versions > b { display: flex; align-items: center; gap: 6px; color: #fff; }
+.hidden-versions > p { margin: 0; color: #fff; }
 .hidden-versions .ico svg { width: 16px; height: 16px; fill: currentColor; display: block; }
 .hidden-versions ul { margin: 6px 0 8px; padding-left: 18px; }
 .hidden-versions .link { color: var(--accent); font-weight: 600; padding: 4px 0; }
@@ -835,6 +836,15 @@ html.tv .tvp .stage { overflow: hidden; }
 .scope-switch.all .knob { background: rgba(190,240,0,.25); }
 .scope-switch.all .knob i { left: 19px; background: var(--accent); }
 .scope-switch.big { font-size: 18px; padding: 10px 18px; margin: 6px 0; }
+.scope-switch .flag { height: 1em; vertical-align: -.12em; }
+.scope-switch.vpn-on { border-color: var(--accent); }
+.section > .choice-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; color: #fff; }
+.choice-line .v { min-width: 0; }
+.choice-line .chip { flex: none; }
+.choice-line + .wrapchips, .choice-line + p + select { margin-bottom: 18px; }
+html.tv .option.tvs-line { display: flex; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 .35em; text-align: start; }
+html.tv .tvs-line .chg { color: var(--muted); font-weight: 400; }
+html.tv .tvs-line + * { margin-top: calc(12 * var(--dp)); }
 .country-from { color: var(--muted); margin: 8px 0 0; text-transform: uppercase; letter-spacing: .08em; font-size: 13px; }
 .country-now { margin: 4px 0; }
 .country-via { color: var(--muted); margin: 0 0 8px; }
