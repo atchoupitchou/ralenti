@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -803,7 +804,7 @@ private fun LazyListScope.vpnTab(state: UiState, update: ((Prefs) -> Prefs) -> U
             if (vpnApps.isEmpty()) stringResource(R.string.no_vpn) else stringResource(R.string.vpn_opens_from, path)) {
             // Room on both sides, so the focused chip's growth is not cut (UX on the Fire TV).
             LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
-                modifier = Modifier.padding(start = (-8).dp)) {
+                modifier = Modifier.offset(x = (-8).dp)) {  // an offset: a negative padding throws (0.25.0-test.2 on the Fire TV)
                 items(listOf("" to noneLabel) + vpnApps.map { it.pkg to it.label }, key = { it.first }) { (pkg, label) ->
                     Chip(selected = pkg == (p.vpnPackage ?: ""), label = label,
                         onClick = { update { it.copy(vpnPackage = pkg.ifEmpty { null }) } })
