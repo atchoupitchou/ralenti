@@ -179,7 +179,7 @@
     <string name="update_title">Ralenti %1$s is beschikbaar</string>
     <string name="update_current">Je hebt versie %1$s. Je instellingen blijven bewaard.</string>
     <string name="update_downloading">Downloaden… %1$d %%</string>
-    <string name="update_confirm">Bevestig “Bijwerken” op het scherm van Android. Ralenti sluit tijdens de installatie, open de app daarna opnieuw.</string>
+    <string name="update_confirm">Bevestig de installatie op het scherm dat opent. Ralenti sluit tijdens de installatie, open het daarna opnieuw.</string>
     <string name="update_failed">Bijwerken mislukt: %1$s</string>
     <string name="update_permission">De eerste keer vraagt Android of Ralenti apps mag installeren. Zet de schakelaar aan en kom terug met Terug, de update gaat verder.</string>
     <string name="update_retry">Opnieuw proberen</string>

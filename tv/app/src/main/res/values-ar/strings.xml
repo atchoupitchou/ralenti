@@ -159,7 +159,7 @@
     <string name="update_title">Ralenti %1$s متاح</string>
     <string name="update_current">لديك النسخة %1$s. إعداداتك محفوظة.</string>
     <string name="update_downloading">جارٍ التنزيل… %1$d %%</string>
-    <string name="update_confirm">أكّد «تحديث» على شاشة Android. يُغلق Ralenti أثناء التثبيت، افتحه مجددًا بعد ذلك.</string>
+    <string name="update_confirm">أكِّد التثبيت في الشاشة التي تُفتح. يُغلق Ralenti أثناء التثبيت، ثم افتحه من جديد.</string>
     <string name="update_failed">تعذّر التحديث: %1$s</string>
     <string name="update_permission">في المرة الأولى، يطلب Android السماح لـRalenti بتثبيت التطبيقات. فعّل المفتاح وعُد بزر Back، ويكمل التحديث.</string>
     <string name="update_retry">حاول مجددًا</string>

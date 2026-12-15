@@ -179,7 +179,7 @@
     <string name="update_title">Ralenti %1$s çıktı</string>
     <string name="update_current">Sende %1$s sürümü var. Ayarların korunur.</string>
     <string name="update_downloading">İndiriliyor… %%%1$d</string>
-    <string name="update_confirm">Android ekranında “Güncelle”yi onayla. Ralenti kurulum sırasında kapanır, sonra yeniden aç.</string>
+    <string name="update_confirm">Açılan ekranda kurulumu onayla. Ralenti kurulum sırasında kapanır, sonra yeniden aç.</string>
     <string name="update_failed">Güncellenemedi: %1$s</string>
     <string name="update_permission">İlk seferde Android, Ralenti\'nin uygulama yüklemesine izin vermeni ister. Anahtarı aç ve Geri ile dön, güncelleme devam eder.</string>
     <string name="update_retry">Tekrar dene</string>

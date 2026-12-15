@@ -173,7 +173,7 @@
     <string name="update_title">Đã có Ralenti %1$s</string>
     <string name="update_current">Bạn đang dùng phiên bản %1$s. Cài đặt của bạn được giữ nguyên.</string>
     <string name="update_downloading">Đang tải… %1$d %%</string>
-    <string name="update_confirm">Xác nhận “Cập nhật” trên màn hình của Android. Ralenti sẽ đóng trong lúc cài, hãy mở lại sau đó.</string>
+    <string name="update_confirm">Xác nhận cài đặt trên màn hình hiện ra. Ralenti sẽ đóng trong lúc cài, sau đó hãy mở lại.</string>
     <string name="update_failed">Không cập nhật được: %1$s</string>
     <string name="update_permission">Lần đầu, Android yêu cầu cho phép Ralenti cài ứng dụng. Bật công tắc rồi bấm Quay lại, việc cập nhật sẽ tiếp tục.</string>
     <string name="update_retry">Thử lại</string>

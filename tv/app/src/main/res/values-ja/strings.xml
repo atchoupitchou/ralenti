@@ -174,7 +174,7 @@
     <string name="update_title">Ralenti %1$s が利用できます</string>
     <string name="update_current">いまのバージョンは%1$sです。設定はそのまま残ります。</string>
     <string name="update_downloading">ダウンロード中… %1$d %%</string>
-    <string name="update_confirm">Androidの画面で「更新」を押してください。インストール中はRalentiが閉じるので、終わったらもう一度開いてください。</string>
+    <string name="update_confirm">開いた画面でインストールを確定してください。インストール中は Ralenti が閉じるので、終わったらもう一度開いてください。</string>
     <string name="update_failed">アップデートできませんでした：%1$s</string>
     <string name="update_permission">初回は、Ralentiにアプリのインストールを許可するようAndroidが求めます。スイッチをオンにして「戻る」で戻ると、アップデートが続きます。</string>
     <string name="update_retry">もう一度</string>

@@ -180,7 +180,7 @@
     <string name="update_title">Ralenti %1$s è disponibile</string>
     <string name="update_current">Hai la versione %1$s. Le impostazioni restano.</string>
     <string name="update_downloading">Download… %1$d %%</string>
-    <string name="update_confirm">Conferma «Aggiorna» sullo schermo di Android. Ralenti si chiude durante l\'installazione, riaprilo dopo.</string>
+    <string name="update_confirm">Conferma l’installazione nella schermata che si apre. Ralenti si chiude durante l’installazione, riaprilo dopo.</string>
     <string name="update_failed">Aggiornamento non riuscito: %1$s</string>
     <string name="update_permission">La prima volta Android chiede di permettere a Ralenti di installare app. Attiva l\'interruttore e torna con Indietro, l\'aggiornamento continua.</string>
     <string name="update_retry">Riprova</string>

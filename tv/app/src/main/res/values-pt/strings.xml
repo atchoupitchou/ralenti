@@ -180,7 +180,7 @@
     <string name="update_title">O Ralenti %1$s está disponível</string>
     <string name="update_current">Tens a versão %1$s. As tuas definições são mantidas.</string>
     <string name="update_downloading">A transferir… %1$d %%</string>
-    <string name="update_confirm">Confirma «Atualizar» no ecrã do Android. O Ralenti fecha durante a instalação; volta a abri-lo depois.</string>
+    <string name="update_confirm">Confirma a instalação no ecrã que se abre. O Ralenti fecha-se durante a instalação; volta a abri-lo depois.</string>
     <string name="update_failed">Não foi possível atualizar: %1$s</string>
     <string name="update_permission">Da primeira vez, o Android pede para autorizares o Ralenti a instalar apps. Liga o interruptor e volta com Voltar: a atualização continua.</string>
     <string name="update_retry">Tentar de novo</string>
