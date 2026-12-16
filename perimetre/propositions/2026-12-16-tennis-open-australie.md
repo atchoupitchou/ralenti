@@ -93,15 +93,23 @@ les mêmes langues.
 - une version de test vers le 10 janvier ;
 - la demande de version publique, avec l'avis d'ux, avant le 17 janvier.
 
-## Le budget (`methodes/budget-des-ajouts.md`)
+## Le budget (`methodes/budget-des-ajouts.md`, refait le 16 décembre)
 
-| | Valeur |
-|---|---|
-| Chaînes | 1 : ~25 à 35 unités par jour ; l'historique se charge une fois |
-| Matchs dans le flux | ~254 sur 15 jours, environ 250 Ko bruts au pic, dans la marge de 0,7 Mo |
-| Pages | 254 × 14 ≈ 3 600 |
-| Source de la liste | Wikipédia (API MediaWiki, CC BY-SA) : 2 pages, une lecture toutes les 15 min pendant 15 jours |
-| Interface | 4e sport : maquettes d'ux |
+État mesuré le 16 décembre : le flux pèse 1,44 Mo, 0,31 Mo compressé, pour 1 202 matchs, soit
+~1,2 Ko par match.
+
+| | Pendant le tournoi (≈ 10-31 janv.) | Le reste de l'année | Seuil |
+|---|---|---|---|
+| Quota YouTube | ~24 + ~1,4 par vidéo publiée ; ~50 vidéos par jour en 2026 → **~100 unités par jour** ; ~30 d'historique une fois | ~25 à 35 par jour | 6 000 (aujourd'hui ~3 000) |
+| Flux | ~254 matchs × ~1 Ko (2 versions) → **+~250 Ko : ~1,7 Mo** | retombe quand les matchs sortent du flux | 2 Mo |
+| Pages | 254 × 14 ≈ **3 600** (le site en compte ~15 600) | les mêmes, gardées | — |
+| Durée de passage | pages : +18 à 25 s (5 à 7 ms par page) ; Wikipédia : 2 lectures, ~1 s | idem | 7 min (aujourd'hui ~2 min 40) |
+| Argent | **0 €** : chaîne officielle, Wikipédia, aucune API payante | 0 € | — |
+
+**Le point serré, c'est le flux.** Fin janvier, il passerait à ~1,7 Mo, avec tout le football en
+saison. Il ne reste alors que ~0,3 Mo pour d'autres ajouts. Si le flux garde 75 jours, le tennis y
+reste jusqu'à mi-avril. Le levier : ne garder les matchs de tennis que ~30 jours, soit 3 semaines
+d'Open d'Australie puis rien jusqu'à Roland-Garros. À décider par android.
 
 ## Mois remplis
 
