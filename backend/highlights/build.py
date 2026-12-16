@@ -84,14 +84,16 @@ def fixtures(db: sqlite3.Connection) -> dict[tuple, list[tuple[int, str]]]:
     have a schedule (none yet, or no table: the league keeps making games from the titles)."""
     out: dict[tuple, list[tuple[int, str]]] = {}
     try:
-        rows = db.execute("SELECT id, league, kickoff, home_key, away_key, stage, home_name, away_name "
+        rows = db.execute("SELECT id, league, kickoff, home_key, away_key, stage, home_name, away_name, details "
                           "FROM ext_matches").fetchall()
     except sqlite3.OperationalError:
         return out
-    for i, league, kickoff, home, away, stage, home_name, away_name in rows:
+    for i, league, kickoff, home, away, stage, home_name, away_name, details in rows:
         if league in TENNIS and home and away:
             # The draw's games in one list, with the players' names: the titles' names are matched to them.
-            out.setdefault((league, None), []).append((kickoff, i, stage, (home, home_name), (away, away_name)))
+            players = (json.loads(details) if details else {}).get("players") or [{}, {}]
+            short = tuple(p.get("short") or n.split()[-1] for p, n in zip(players, (home_name, away_name)))
+            out.setdefault((league, None), []).append((kickoff, i, stage, (home, home_name), (away, away_name), short))
             TEAMS.setdefault(league, {})[home] = (home_name,)
             TEAMS[league][away] = (away_name,)
         elif league in INDEX_LEAGUES and home and away:
@@ -112,22 +114,21 @@ def same_player(written: str, draw: str) -> bool:
     return bool(t[0] and f[0] and t[0][0] == f[0][0] and (set(t[1:]) & set(f[1:])) - _PARTICLES)
 
 
-def tennis_fixture(index: dict, league: str, c, published: int) -> tuple[str, tuple[str, str]] | None:
+def tennis_fixture(index: dict, league: str, c, published: int) -> tuple[str, tuple, tuple] | None:
     """The draw's game of a tennis video: its two players, its round if the title names one, begun less than
-    INDEX_DAYS before. Returns the game's id and the players' keys in the title's order."""
+    INDEX_DAYS before. Returns the game's id, the players' keys and their surnames, in the draw's order: the
+    titles often put the winner first (UX)."""
     a, b = c.teams
     fits = []
-    for kickoff, i, stage, (hk, hn), (ak, an) in index.get((league, None), ()):
+    for kickoff, i, stage, (hk, hn), (ak, an), short in index.get((league, None), ()):
         if not 0 <= published - kickoff <= INDEX_DAYS * 86400 or (c.stage and stage and c.stage != stage):
             continue
-        if same_player(a, hn) and same_player(b, an):
-            fits.append((kickoff, i, (hk, ak)))
-        elif same_player(a, an) and same_player(b, hn):
-            fits.append((kickoff, i, (ak, hk)))
+        if (same_player(a, hn) and same_player(b, an)) or (same_player(a, an) and same_player(b, hn)):
+            fits.append((kickoff, i, (hk, ak), short))
     if not fits:
         return None
-    _, i, keys = max(fits)
-    return i, keys
+    _, i, keys, short = max(fits)
+    return i, keys, short
 
 
 def fixture_of(index: dict, league: str, teams, published: int) -> str | None:
@@ -180,6 +181,7 @@ def group_matches(items, index: dict | None = None, rejected: list | None = None
             }
             if c.league in TENNIS:  # « MS », « WS »: the men's or the women's singles, from the game's id
                 m["draw"] = fx.split(":", 1)[-1].split("-")[1]  # "ao:2027-WS-3-1-5"
+                m["short"] = list(found[2])  # the cards' names: « Alcaraz – Djokovic »
             open_matches[key] = m
             matches.append(m)
         if any(v["id"] == r["id"] for v in m["videos"]):

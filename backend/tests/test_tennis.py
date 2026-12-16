@@ -36,11 +36,13 @@ def test_names():
 def _db():
     db = crawl.connect(":memory:")
     ensure_schema(db)
-    for gid, stage, home, away in (("2026-WS-1-1-17", "LAST_128", "Coco Gauff", "Kamilla Rakhimova"),
-                                   ("2026-MS-1-1-1", "LAST_128", "Aleksandr Shevchenko", "Elias Ymer")):
+    for gid, stage, home, away, details in (
+            ("2026-WS-1-1-17", "LAST_128", "Coco Gauff", "Kamilla Rakhimova", None),
+            ("2026-MS-1-1-1", "LAST_128", "Aleksandr Shevchenko", "Elias Ymer",
+             '{"players": [{"name": "Aleksandr Shevchenko", "short": "Shevchenko"}, {"name": "Elias Ymer"}]}')):
         db.execute("INSERT INTO ext_matches (id, league, kickoff, stage, home_key, away_key, updated, home_name, "
-                   "away_name) VALUES (?,?,?,?,?,?,?,?,?)",
-                   (f"ao:{gid}", "ao", JAN20, stage, player_key(home), player_key(away), 0, home, away))
+                   "away_name, details) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                   (f"ao:{gid}", "ao", JAN20, stage, player_key(home), player_key(away), 0, home, away, details))
     return db
 
 
@@ -60,11 +62,13 @@ def test_draw_games():
     rejected = []
     games = build.group_matches(build._classified_videos(db, 0), build.fixtures(db), rejected)
     by = {(g["home"], g["away"]): g for g in games}
-    assert set(by) == {("Coco Gauff", "Kamilla Rakhimova"), ("Elias Ymer", "Aleksandr Shevchenko")}
+    # The draw's order, not the title's (« Elias Ymer v Alexander Shevchenko »): titles often put the winner first.
+    assert set(by) == {("Coco Gauff", "Kamilla Rakhimova"), ("Aleksandr Shevchenko", "Elias Ymer")}
     gauff = by[("Coco Gauff", "Kamilla Rakhimova")]
     assert gauff["draw"] == "WS" and gauff["teams"] == ["coco-gauff", "kamilla-rakhimova"]
-    assert [v["id"] for v in gauff["videos"]] == ["a", "b"]
-    assert by[("Elias Ymer", "Aleksandr Shevchenko")]["draw"] == "MS"
+    assert [v["id"] for v in gauff["videos"]] == ["a", "b"] and gauff["short"] == ["Gauff", "Rakhimova"]
+    ymer = by[("Aleksandr Shevchenko", "Elias Ymer")]
+    assert ymer["draw"] == "MS" and ymer["short"] == ["Shevchenko", "Ymer"]
     assert {r[0] for r in rejected} == {"d", "e", "f"}
 
 
@@ -103,3 +107,43 @@ def test_wikipedia_draw():
         ("2026-MS-0-1-3", "QUARTER_FINALS", "Tommy Paul", "Bai Zhuoxuan"),
         ("2026-MS-1-1-1", "LAST_128", "Aryna Sabalenka", "Tiantsoa Rakotomanga Rajaonah")]  # the semi: one player yet
     assert games[2][1] == int(datetime(2026, 1, 18, 0, tzinfo=timezone.utc).timestamp())  # 11:00 in Melbourne
+
+
+FINAL = """{{8TeamBracket-Tennis5
+| RD3=Final
+| RD3-seed01=1
+| RD3-team01='''{{flagicon|ESP}} [[Carlos Alcaraz]]'''
+| RD3-score01-1=2
+| RD3-score01-2='''6'''
+| RD3-score01-3='''6'''
+| RD3-score01-4='''7'''
+| RD3-seed02=4
+| RD3-team02={{flagicon|SRB}} [[Novak Djokovic]]
+| RD3-score02-1='''6'''
+| RD3-score02-2=2
+| RD3-score02-3=3
+| RD3-score02-4=5
+}}
+{{16TeamBracket-Compact-Tennis3
+| RD1=First round
+| RD1-seed01=WC
+| RD1-team01='''{{flagicon|AUS}} [[Priscilla Hon|P Hon]]'''
+| RD1-score01-1='''6'''
+| RD1-score01-2=6<sup>5</sup>
+| RD1-score01-3='''2'''
+| RD1-team02={{flagicon|CAN}} [[Marina Stakusic|M Stakusic]]
+| RD1-score02-1=3
+| RD1-score02-2='''7<sup>7</sup>'''
+| RD1-score02-3=1<sup>r</sup>
+}}"""
+
+
+def test_wikipedia_result():
+    final, first = ao_draw(FINAL, 2026, "MS")
+    assert final[6:9] == ("FINISHED", 3, 1)
+    assert final[9] == {"players": [{"name": "Carlos Alcaraz", "short": "Alcaraz", "country": "ESP", "seed": "1"},
+                                    {"name": "Novak Djokovic", "short": "Djokovic", "country": "SRB", "seed": "4"}],
+                        "sets": [[2, 6], [6, 2], [6, 3], [7, 5]], "winner": 0}
+    # A retirement: the third set unfinished counts for nobody, the winner is the one in bold.
+    assert first[6:9] == ("FINISHED", 1, 1) and first[9]["winner"] == 0 and first[9]["end"] == "ret"
+    assert first[9]["sets"] == [[6, 3], [6, 7], [2, 1]] and first[9]["players"][0]["seed"] == "WC"

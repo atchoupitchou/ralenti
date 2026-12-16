@@ -364,32 +364,72 @@ def ao_active(now: datetime) -> bool:
     return (1, 10) <= (now.month, now.day) <= (2, 7)
 
 
-def _bracket_player(cell: str) -> str | None:
-    """A bracket place -> the player's name, from the link's page (« [[Carlos Alcaraz|C Alcaraz]] », without
-    « (tennis) »); None for a place still empty or a bye."""
-    m = re.search(r"\[\[([^\]|]+)", cell)
-    return re.sub(r"\s*\([^)]*\)$", "", m.group(1)).strip() if m else None
+def _bracket_player(cell: str) -> tuple[str, str | None, str] | None:
+    """A bracket place -> (the player's name from the link's page without « (tennis) », the name shown
+    « C Alcaraz » less its initial or None, the flag's country code); None for an empty place."""
+    m = re.search(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]", cell)
+    if not m:
+        return None
+    shown = re.fullmatch(r"(?:[A-Z][a-z]?\.?(?:-[A-Z]\.?)? )(.+)", (m.group(2) or "").strip())
+    flag = re.search(r"\{\{flagicon\|([A-Z]*)", cell)
+    return re.sub(r"\s*\([^)]*\)$", "", m.group(1)).strip(), shown.group(1) if shown else None, \
+        flag.group(1) if flag else ""
+
+
+def _set_games(cell: str) -> tuple[int | None, str]:
+    """« '''7<sup>7</sup>''' » -> (7, ""); « 1<sup>r</sup> » -> (1, "ret"); « <small>w/o</small> » -> (None, "w/o")."""
+    if "w/o" in cell:
+        return None, "w/o"
+    g = re.match(r"\W*(\d+)", cell)
+    return (int(g.group(1)) if g else None), ("ret" if re.search(r"<sup>\s*r", cell) else "")
 
 
 def ao_draw(wikitext: str, year: int, draw: str) -> list[tuple]:
     """A draw page's brackets -> its games, each between the players of a pair of places (RD1-team01 and
-    RD1-team02 ...), once both are known."""
+    RD1-team02 ...), once both are known. Once played, the result: (status, sets won by each, details), the
+    details a dict of the players (full name, surname, country, seed), the sets' games and how it ended."""
     month, day = AO_START[year]
     first = datetime(year, month, day, 11, tzinfo=_AEDT)
+    # The finals' bracket writes the full names only: the surnames come from the sections'.
+    surnames = {m.group(1): m.group(2) for m in
+                re.finditer(r"\[\[([^\]|(]+?)(?: \([^)]*\))?\|[A-Z][a-z]?\.?(?:-[A-Z]\.?)? ([^\]]+)\]\]", wikitext)}
     out = []
     for n, body in enumerate(re.split(r"\{\{\d+TeamBracket", wikitext)[1:]):
         body = body.split("\n}}", 1)[0]
+        field = dict(((k, int(i), j), v.strip()) for k, i, j, v in
+                     re.findall(r"^\| *(RD\d+-(?:team|seed|score))0*(\d+)(-\d+)? *=(.*)$", body, re.M))
         names = {k: AO_ROUNDS.get(v.strip().lower()) for k, v in re.findall(r"^\| *RD(\d+) *= *(.+)$", body, re.M)}
-        places: dict[tuple, str | None] = {}
-        for rd, place, cell in re.findall(r"^\| *RD(\d+)-team(\d+) *=(.*)$", body, re.M):
-            places[(rd, int(place))] = _bracket_player(cell)
-        for (rd, place), home in places.items():
-            stage, away = names.get(rd), places.get((rd, place + 1))
-            if place % 2 == 0 or not stage or not home or not away:
+        for (key, place, _), cell in field.items():
+            rd = key.split("-")[0][2:]
+            if not key.endswith("team") or place % 2 == 0 or not names.get(rd):
                 continue
+            sides = [(_bracket_player(field.get((f"RD{rd}-team", p, ""), "")), field.get((f"RD{rd}-team", p, ""), ""),
+                      field.get((f"RD{rd}-seed", p, ""), "")) for p in (place, place + 1)]
+            if not all(s[0] for s in sides):
+                continue
+            stage = names[rd]
+            players = [{"name": pl[0], "short": pl[1] or surnames.get(pl[0]) or pl[0].split()[-1], "country": pl[2],
+                        **({"seed": seed} if seed else {})} for pl, _, seed in sides]
+            sets, end = [], ""
+            for k in range(1, 6):
+                (h, eh), (a, ea) = (_set_games(field.get((f"RD{rd}-score", p, f"-{k}"), "")) for p in (place, place + 1))
+                end = end or eh or ea
+                if h is not None and a is not None:
+                    sets.append([h, a])
+            won = [cell.startswith("'''") for _, cell, _ in sides]
+            result = (None, None, None, None)
+            if any(won) and (sets or end):
+                # Completed sets only: a retirement leaves the last one unfinished.
+                done = [(h, a) for h, a in sets if max(h, a) == 7 or (max(h, a) >= 6 and abs(h - a) >= 2)]
+                wins = [sum(1 for h, a in done if (h > a) == (i == 0)) for i in (0, 1)]
+                result = ("FINISHED", wins[0], wins[1],
+                          {"players": players, "sets": sets, "winner": won.index(True), **({"end": end} if end else {})})
+            elif players:
+                result = (None, None, None, {"players": players})
             kickoff = int((first + timedelta(days=AO_ROUND_DAY[stage])).timestamp())
             out.append((f"{year}-{draw}-{n}-{rd}-{place}", kickoff, None, stage,
-                        [player_key(home), home], [player_key(away), away]))
+                        [player_key(players[0]["name"]), players[0]["name"]],
+                        [player_key(players[1]["name"]), players[1]["name"]], *result))
     return out
 
 
@@ -457,7 +497,8 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
         missed, budget = set(), [TFF_CHECKS]
         # The latest first: the TFF's reports are read a few at a time, and the pages begin with the last rounds.
         for gid, kickoff, md, stage, home, away, *result in sorted(games, key=lambda g: -g[1]):
-            status, sh, sa = result or (None, None, None)
+            status, sh, sa, *more = result or (None, None, None)
+            details = json.dumps(more[0], ensure_ascii=False) if more and more[0] else None
             if league == "superlig" and None in (sh, sa) and str(gid).isdigit() and kickoff <= now:
                 got = _tff_result(db, str(gid), now, budget)
                 if got:  # the TFF's own report: no other source to confirm against
@@ -470,7 +511,7 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
                                 home[-1] or home[0], away[-1] or away[0]))
                     stored += 1
                     continue
-            if league not in EXT_PAGES or None in (sh, sa):
+            if league not in (*EXT_PAGES, "ao") or None in (sh, sa):
                 status, sh, sa = None, None, None
             elif league == "superlig" and not _confirmed(db, str(gid), (sh, sa), budget):
                 status, sh, sa = None, None, None
@@ -479,9 +520,10 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
                 if k is None and (n[0] or n[-1]) and "TBC" not in (n[0] or n[-1]):
                     missed.add(n[0] or n[-1])
             db.execute("INSERT OR REPLACE INTO ext_matches (id, league, kickoff, matchday, stage, home_key, away_key, "
-                       "updated, status, score_home, score_away, home_name, away_name) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                       "updated, status, score_home, score_away, home_name, away_name, details) "
+                       "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                        (f"{league}:{gid}", league, kickoff, md, stage, hk, ak, now, status, sh, sa,
-                        home[-1] or home[0], away[-1] or away[0]))
+                        home[-1] or home[0], away[-1] or away[0], details))
             stored += 1
         if missed:
             log.warning("schedule %s: teams not recognized: %s", league, ", ".join(sorted(missed)))
