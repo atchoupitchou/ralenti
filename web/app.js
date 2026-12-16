@@ -490,7 +490,11 @@
     }
     return s;
   }
-  function fmtLabel(f) { return t(f === "short" ? "fmt_short" : f === "condensed" ? "fmt_condensed" : "fmt_extended"); }
+  /** A version's kind; a tennis game's two are « Le résumé » and « Le résumé long » (Highlights, Extended Highlights: no goals). */
+  function fmtLabel(f, m) {
+    if (m && isTennis(m) && f !== "condensed") return t(f === "short" ? "fmt_tennis_short" : "fmt_tennis_extended");
+    return t(f === "short" ? "fmt_short" : f === "condensed" ? "fmt_condensed" : "fmt_extended");
+  }
   function thumb(id) { return "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg"; }
   // A thumbnail fetched when it nears the screen. TV browsers before Chromium 76 (Tizen 5.5, webOS 5)
   // ignore loading="lazy" and would decode a hundred images at once: an observer does it for them.
@@ -1144,7 +1148,7 @@
       var facts = [src.official ? null : el("span", null, src.short || src.name),
         v.lang ? el("span", { class: "lang", title: (feed.languages || {})[v.lang] || v.lang },
           el("span", { class: "voice", html: ICON.voice }), flag(langCountry(v.lang, src.country) || "")) : null,
-        el("span", null, fmtLabel(v.fmt) + (v.dur ? " " + duration(v.dur) : ""))].filter(Boolean);
+        el("span", null, fmtLabel(v.fmt, m) + (v.dur ? " " + duration(v.dur) : ""))].filter(Boolean);
       heroBox.appendChild(el("div", { class: "l3" },
         facts.map(function (f, i) { return i ? [el("i", null, "·"), f] : f; }),
         blocked ? el("span", { class: "pill warn" }, el("span", { class: "ico", html: ICON.lock }), notInHere())
@@ -1443,7 +1447,7 @@
           el("div", { class: "nm" }, flag(src.country), el("span", null, src.name || v.src),
             i === 0 && list.length > 1 && a !== false ? el("span", { class: "pill best" }, "★ " + t("best_for_you")) : null,
             src.official ? el("span", { class: "pill" }, t("official")) : null),
-          el("div", { class: "pills" }, el("span", { class: "pill" }, langName), el("span", { class: "pill" }, fmtLabel(v.fmt)),
+          el("div", { class: "pills" }, el("span", { class: "pill" }, langName), el("span", { class: "pill" }, fmtLabel(v.fmt, m)),
             el("span", { class: "pill" }, t("posted", ago(v.published))),
             viewsLabel(v) ? el("span", { class: "pill" }, viewsLabel(v)) : null,
             !triable(v) ? el("span", { class: "pill" }, t("opens_youtube")) : null),
@@ -1813,7 +1817,7 @@
     var lg = leaguesByKey[m.league];
     var seen = m.videos.filter(function (v) { return availableIn(v, prefs.country) !== false; }).length;
     add(info, [
-      el("div", { class: "ctx" }, (lg ? lg.name + " · " : "") + roundLabel(m)),
+      el("div", { class: "ctx" }, (lg ? lg.name + " · " : "") + (isTennis(m) ? tennisLine(m) : roundLabel(m))),
       el("h1", null, el("span", null, m.home), m.score && !noSpoil() ? el("b", { class: "score" }, m.score.home + " – " + m.score.away) : el("span", { class: "vs" }, "–"), el("span", null, m.away)),
       el("div", { class: "sub" }, el("time", null, longWhen(m)),
         " · " + (m.videos.length > 1 ? t("versions_n", m.videos.length) : t("web_one_version"))
@@ -1842,7 +1846,7 @@
         el("div", { class: "txt" },
           el("div", { class: "name" }, flag(src.country), " " + (src.short || src.name),
             i === 0 && player.list.length > 1 && a !== false && triable(v) ? el("span", { class: "badge" }, t("best_for_you")) : null),
-          el("div", { class: "meta" }, flag(langCountry(v.lang, src.country)), " · " + fmtLabel(v.fmt) + " · " + ago(v.published) + (viewsLabel(v) ? " · " + viewsLabel(v) : "")),
+          el("div", { class: "meta" }, flag(langCountry(v.lang, src.country)), " · " + fmtLabel(v.fmt, m) + " · " + ago(v.published) + (viewsLabel(v) ? " · " + viewsLabel(v) : "")),
           a === false ? el("div", { class: "blocked" }, "🔒 ", notInHere(), whereAvailable(v)) : null,
           youtubeOnly(v) ? el("div", { class: "yt-note" }, t("opens_youtube")) : null));
     }));
