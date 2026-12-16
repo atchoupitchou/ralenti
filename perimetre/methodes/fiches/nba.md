@@ -69,10 +69,7 @@ version riche pour le match, à condition qu'on trouve une api gratuite sur le s
     spider, script ».
   - **TheSportsDB gratuit** : l'usage commercial est réservé aux offres payantes.
 
-**Domicile et extérieur inversés.** ux a compté 86 matchs NBA inversés sur 88 dans le flux du
-16 décembre. Les matchs NBA du flux n'ont pas d'heure de début (`kickoff` vide), donc ils ne sont
-pas rattachés à balldontlie : l'équipe à domicile vient de l'ordre du titre. Or dans
-« A at B » et « A @ B », c'est B qui reçoit. Deux corrections, à faire par android :
-- lire « at » et « @ » dans le titre comme « extérieur, domicile » ;
-- brancher l'index balldontlie, s'il ne l'est pas encore (le secret GitHub `BALLDONTLIE_KEY` est-il
-  posé ?). Il donne `home_team` et `visitor_team`.
+**Domicile et extérieur inversés** (ux : 86 matchs NBA sur 88 dans le flux du 16 décembre).
+**Corrigé par android le 16 décembre (`9e0bf38`)** : l'index balldontlie tournait bien (453 matchs,
+secret posé). C'était la construction du flux qui gardait l'ordre des titres (« A at B », où B
+reçoit) au lieu de prendre le domicile du calendrier.
