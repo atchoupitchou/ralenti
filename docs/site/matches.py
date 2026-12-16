@@ -598,7 +598,8 @@ def summary(m: dict, name: str) -> str:
     channels = sorted({v["channel"] for v in vids})
     langs = [lang_in(LANG.get(l, l)) for l in dict.fromkeys(v["lang"] for v in vids)]
     longest = max(vids, key=lambda v: v["dur"])
-    w = where(longest)
+    # « 24 pays – Argentine, Australie, Brésil… »: no brackets inside the sentence's own (UX)
+    w = re.sub(r" \((.*)\)$", r" – \1", where(longest))
     if L != "fr":
         free = sum(1 for v in vids if everywhere(v))
         return (T("summary", name=name, versions=plural("n_versions", len(vids)),
@@ -606,7 +607,7 @@ def summary(m: dict, name: str) -> str:
                   channel=e(longest["channel"]), where=e(lower(w)))
                 + (plural("free", free) if free else T("free_none")))
     long_txt = (f"La plus longue dure {minutes(longest['dur'])} ({e(longest['channel'])} ; où elle passe : "
-                f"{e(w).lower() if w.startswith('Partout') else e(w)}). ")
+                f"{e(w[0].lower() + w[1:]) if w.startswith('Partout') else e(w)}). ")  # « partout sauf CN et TW »
     here = [v for v in vids if plays_here(v)]
     s = (f"Le résumé de {name} existe en {len(vids)} versions, publiées par {len(channels)} "
          f"chaîne{'s' if len(channels) > 1 else ''} en {join(langs)}. "
