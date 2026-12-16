@@ -137,9 +137,10 @@ def annotate(db: sqlite3.Connection, feed: dict, now: int) -> None:
                 for key in (r[4], r[5]):
                     fd_leagues[r[0]][key] = team_name(r[0], key)
 
+    from .build import TENNIS
     nba = nba_rounds([m for m in feed["matches"] if m["league"] == "nba" and "teams" in m])
     for m in feed["matches"]:
-        if "teams" not in m:
+        if "teams" not in m or m["league"] in TENNIS:  # tennis: the round comes with the draw's game (build)
             continue
         if m["league"] == "nba":
             rnd = nba.get(m["id"])
@@ -164,7 +165,8 @@ def annotate(db: sqlite3.Connection, feed: dict, now: int) -> None:
     seen: dict[str, Counter] = defaultdict(Counter)
     since = min(season_start(lg, nowdt) for lg in SIZES)
     for r, c in _classified_videos(db, since):
-        if r["published"] >= season_start(c.league, nowdt) and c.league not in fd_leagues:
+        # Tennis players come from the draws only (fd_leagues): the titles' names are no keys.
+        if r["published"] >= season_start(c.league, nowdt) and c.league not in fd_leagues and c.league not in TENNIS:
             seen[c.league].update(c.teams)
     leagues = []
     for lg in feed["leagues"]:

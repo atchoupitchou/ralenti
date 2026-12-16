@@ -76,6 +76,7 @@ import dev.highlights.tv.ui.Pill
 import dev.highlights.tv.ui.SpoilerArt
 import dev.highlights.tv.ui.ago
 import dev.highlights.tv.ui.matchDate
+import dev.highlights.tv.ui.tennisLine
 import dev.highlights.tv.ui.clubsSummary
 import dev.highlights.tv.ui.dayLabel
 import dev.highlights.tv.ui.roundLabel
@@ -278,11 +279,13 @@ private fun GameRow(m: Match, v: Video, league: League?, state: UiState, showLea
                     Text(league.name, color = Muted, fontSize = 12.sp, maxLines = 1)
                 }
             }
-            Text(dev.highlights.tv.ui.versus(m.home, m.away, "–"), fontFamily = Scoreboard, fontWeight = FontWeight.ExtraBold, fontSize = 19.sp,
+            Text(dev.highlights.tv.ui.versus(m.homeShort, m.awayShort, "–"), fontFamily = Scoreboard, fontWeight = FontWeight.ExtraBold, fontSize = 19.sp,
                 color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 21.sp)
             val versions = if (m.videos.size > 1) " · " + stringResource(R.string.versions_n, m.videos.size) else ""
             // The channel isolated, as on the TV: « CANAL+ » would read « +CANAL » inside an Arabic line (UX).
-            Text("\u2068${src?.short ?: src?.name ?: v.src}\u2069 · ${ctx.matchDate(m)}$versions", color = Muted, fontSize = 12.sp,
+            // Tennis: the round and the draw where the channel would be, « Quart de finale · Dames » (UX).
+            val who = ctx.tennisLine(m) ?: "\u2068${src?.short ?: src?.name ?: v.src}\u2069"
+            Text("$who · ${ctx.matchDate(m)}$versions", color = Muted, fontSize = 12.sp,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }

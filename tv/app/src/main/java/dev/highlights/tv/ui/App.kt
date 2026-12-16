@@ -59,8 +59,9 @@ class Actions(
 
 @Composable
 fun App(vm: AppViewModel) {
-    val state by vm.state.collectAsStateWithLifecycle()
+    val raw by vm.state.collectAsStateWithLifecycle()
     val ctx = LocalContext.current
+    val state = remember(raw, ctx) { ctx.localized(raw) }
     // Back from a new app language: still in Settings › Language.
     var stack by remember { mutableStateOf(if (dev.highlights.tv.data.AppLanguage.reopen) listOf(Screen.Home, Screen.Settings) else listOf<Screen>(Screen.Home)) }
     var blocked by remember { mutableStateOf<Pair<Match, Video>?>(null) }

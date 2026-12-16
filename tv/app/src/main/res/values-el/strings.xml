@@ -331,4 +331,18 @@
     <string name="vpn_opens_from">Ανοίγει από %1$s ή από τη σελίδα ενός αγώνα</string>
     <string name="country_word">Χώρα</string>
     <string name="see_other_country">Δες το από άλλη χώρα</string>
+    <!-- Tennis (Australian Open 2027): the cards' bottom line « Quart de finale · Dames », in the singular -->
+    <string name="sport_tennis">Τένις</string>
+    <string name="league_ao">Australian Open</string>
+    <string name="draw_ms">Άνδρες</string>
+    <string name="draw_ws">Γυναίκες</string>
+    <string name="tennis_round_last_128">1ος γύρος</string>
+    <string name="tennis_round_last_64">2ος γύρος</string>
+    <string name="tennis_round_last_32">3ος γύρος</string>
+    <string name="tennis_round_last_16">Φάση των 16</string>
+    <string name="tennis_round_quarter_finals">Προημιτελικός</string>
+    <string name="tennis_round_semi_finals">Ημιτελικός</string>
+    <string name="tennis_round_final">Τελικός</string>
+    <string name="fmt_tennis_short">Τα στιγμιότυπα</string>
+    <string name="fmt_tennis_extended">Τα εκτενή στιγμιότυπα</string>
 </resources>

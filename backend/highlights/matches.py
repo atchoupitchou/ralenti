@@ -124,6 +124,9 @@ def ensure_schema(db: sqlite3.Connection) -> None:
             db.execute(f"ALTER TABLE ext_matches ADD COLUMN {c}")
         db.execute("DELETE FROM meta WHERE k LIKE 'ext_fetched:%'")  # fetch again to fill them
         db.commit()
+    if "details" not in ext:  # added 16 Dec 2026: a tennis game's players and sets (schedules.ao_draw), as JSON
+        db.execute("ALTER TABLE ext_matches ADD COLUMN details TEXT")
+        db.commit()
     # Every game the match pages read: football-data's and UEFA's, then those of EXT_PAGES (a game not over is TIMED).
     db.execute("DROP VIEW IF EXISTS temp.games")
     db.execute(
