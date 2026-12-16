@@ -12,6 +12,8 @@ Chaînes (abonnés, rythme, durée, pays autorisés, intégrables), volume atten
 part des matchs couverts, concurrence, coût en quota.
 Pour une compétition : préréglages où elle entre (L'essentiel, Scout, Tout), et pays dont elle
 devient la ligue ajoutée d'office.
+Pour une compétition : **mois remplis**, comparés aux creux de `calendriers/saisons.md` (l'été
+surtout, de fin mai à mi-août).
 
 ## Ce que ça touche
 Repris de `AJOUTS.md` : les étapes, qui les fait (Android / web), la version qui en résulte.
