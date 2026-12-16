@@ -79,6 +79,7 @@ Dernière mise à jour : 12 décembre 2026, par l'orchestrateur (t1z).
 | février 2027 | Eliteserien (Norvège), qui reprend en mars | périmètre | — |
 | début février 2027 | rappeler à l'utilisateur K League 1 + coréen et Eliteserien | orchestrateur | — |
 | avant la saison 2027-28 (rappel de l'orchestrateur en juin 2027) | sort des pages de match des saisons passées, pour rester sous le 1 Go de GitHub Pages (atteint vers septembre ou octobre 2027 même après l'allègement) : les héberger ailleurs (R2 de Cloudflare), ou ne garder en pages que la saison en cours et la précédente | périmètre, puis l'utilisateur | signalé par android le 11 déc. |
+| avant avril 2027 | décision pour l'été : étude « tenir toute l'année » (`perimetre/etudes/2026-12-16-cycle-annuel.md`, calendrier des saisons `perimetre/calendriers/saisons.md`, faite par périmètre à la demande de l'utilisateur) : les fêtes ne sont pas un creux (Premier League, NBA, EuroLeague, Top 14 jouent), le vrai creux est juin à mi-août ; proposition : Coupe d'Afrique (19 juin - 17 juil. 2027) d'abord, puis Gold Cup, le tennis seulement si l'utilisateur veut un 4e sport ; rien n'est confié ; l'orchestrateur le rappelle en février 2027 | l'utilisateur, puis périmètre | — |
 | à décider | prochains championnats : Écosse, Autriche, Croatie, Tchéquie, Hongrie | utilisateur | `perimetre/propositions/2026-12-09-uefa-11-20.md` |
 
 ## Fait récemment
