@@ -343,4 +343,6 @@
     <string name="tennis_round_quarter_finals">Çeyrek final</string>
     <string name="tennis_round_semi_finals">Yarı final</string>
     <string name="tennis_round_final">Final</string>
+    <string name="fmt_tennis_short">Özet</string>
+    <string name="fmt_tennis_extended">Uzun özet</string>
 </resources>

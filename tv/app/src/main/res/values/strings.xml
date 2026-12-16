@@ -347,4 +347,6 @@
     <string name="tennis_round_quarter_finals">Quarter-final</string>
     <string name="tennis_round_semi_finals">Semi-final</string>
     <string name="tennis_round_final">Final</string>
+    <string name="fmt_tennis_short">Highlights</string>
+    <string name="fmt_tennis_extended">Extended highlights</string>
 </resources>

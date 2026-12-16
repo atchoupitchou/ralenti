@@ -343,4 +343,6 @@
     <string name="tennis_round_quarter_finals">Kwartfinale</string>
     <string name="tennis_round_semi_finals">Halve finale</string>
     <string name="tennis_round_final">Finale</string>
+    <string name="fmt_tennis_short">De samenvatting</string>
+    <string name="fmt_tennis_extended">De lange samenvatting</string>
 </resources>

@@ -335,4 +335,6 @@
     <string name="tennis_round_quarter_finals">Tứ kết</string>
     <string name="tennis_round_semi_finals">Bán kết</string>
     <string name="tennis_round_final">Chung kết</string>
+    <string name="fmt_tennis_short">Tóm tắt</string>
+    <string name="fmt_tennis_extended">Tóm tắt dài</string>
 </resources>

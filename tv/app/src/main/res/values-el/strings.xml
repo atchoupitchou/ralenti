@@ -343,4 +343,6 @@
     <string name="tennis_round_quarter_finals">Προημιτελικός</string>
     <string name="tennis_round_semi_finals">Ημιτελικός</string>
     <string name="tennis_round_final">Τελικός</string>
+    <string name="fmt_tennis_short">Τα στιγμιότυπα</string>
+    <string name="fmt_tennis_extended">Τα εκτενή στιγμιότυπα</string>
 </resources>

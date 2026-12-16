@@ -138,7 +138,7 @@ fun parseColor(hex: String): Color = runCatching {
 /** League colours like Ligue 1's navy vanish on black: lift the dark ones. */
 fun vivid(c: Color): Color = if (c.luminance() < 0.12f) lerp(c, Color.White, 0.3f) else c
 
-fun sportEmoji(sport: String?) = when (sport) { "basketball" -> "🏀"; "rugby" -> "🏉"; else -> "⚽" }
+fun sportEmoji(sport: String?) = when (sport) { "basketball" -> "🏀"; "rugby" -> "🏉"; "tennis" -> "🎾"; else -> "⚽" }
 
 /** A trophy for the European cups, else the sport's ball. */
 fun leagueEmoji(lg: dev.highlights.tv.data.League) =
@@ -174,14 +174,33 @@ fun KeyCap(text: String) {
 
 @Composable
 fun LeagueChip(league: League, modifier: Modifier = Modifier, size: Int = 11) {
-    Text(
-        league.name.uppercase(),
-        modifier = modifier
-            .background(parseColor(league.color), RoundedCornerShape(5.dp))
-            .border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(5.dp))
-            .padding(horizontal = 7.dp, vertical = 2.dp),
-        color = Color.White, fontFamily = Scoreboard, fontSize = size.sp, letterSpacing = 0.6.sp,
-    )
+    val box = modifier
+        .background(parseColor(league.color), RoundedCornerShape(5.dp))
+        .border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(5.dp))
+        .padding(horizontal = 7.dp, vertical = 2.dp)
+    if (league.sport == "tennis") {  // the drawn ball and the tournament's initials, « AO » (UX)
+        Row(box, verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            Icon(TennisIcon, null, tint = Color.White, modifier = Modifier.size((size * 1.15f).dp))
+            Text(league.key.uppercase(), color = Color.White, fontFamily = Scoreboard, fontSize = size.sp, letterSpacing = 0.6.sp)
+        }
+        return
+    }
+    Text(league.name.uppercase(), modifier = box,
+        color = Color.White, fontFamily = Scoreboard, fontSize = size.sp, letterSpacing = 0.6.sp)
+}
+
+/** A tennis ball and its two seams, drawn: the 🎾 emoji is grey without a colour emoji font (UX). */
+val TennisIcon: ImageVector by lazy {
+    ImageVector.Builder("Tennis", 24.dp, 24.dp, 24f, 24f).apply {
+        // The same as /web's TENNIS_SVG (web/app.js).
+        listOf("M12,3a9,9 0,1 1,0 18a9,9 0,1 1,0 -18z",
+               "M6.6,4.8c2.8,4 2.8,10.4 0,14.4", "M17.4,4.8c-2.8,4 -2.8,10.4 0,14.4").forEach {
+            addPath(androidx.compose.ui.graphics.vector.PathParser().parsePathString(it).toNodes(), fill = null,
+                stroke = androidx.compose.ui.graphics.SolidColor(Color.Black), strokeLineWidth = 2.2f,
+                strokeLineCap = androidx.compose.ui.graphics.StrokeCap.Round)
+        }
+    }.build()
 }
 
 /**

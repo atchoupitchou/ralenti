@@ -346,4 +346,6 @@
     <string name="tennis_round_quarter_finals">Viertelfinale</string>
     <string name="tennis_round_semi_finals">Halbfinale</string>
     <string name="tennis_round_final">Finale</string>
+    <string name="fmt_tennis_short">Die Highlights</string>
+    <string name="fmt_tennis_extended">Die langen Highlights</string>
 </resources>

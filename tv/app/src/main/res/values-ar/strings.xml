@@ -387,4 +387,6 @@
     <string name="tennis_round_quarter_finals">ربع النهائي</string>
     <string name="tennis_round_semi_finals">نصف النهائي</string>
     <string name="tennis_round_final">النهائي</string>
+    <string name="fmt_tennis_short">الملخص</string>
+    <string name="fmt_tennis_extended">الملخص الطويل</string>
 </resources>

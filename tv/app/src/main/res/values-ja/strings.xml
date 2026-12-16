@@ -334,4 +334,6 @@
     <string name="tennis_round_quarter_finals">準々決勝</string>
     <string name="tennis_round_semi_finals">準決勝</string>
     <string name="tennis_round_final">決勝</string>
+    <string name="fmt_tennis_short">ハイライト</string>
+    <string name="fmt_tennis_extended">ロングハイライト</string>
 </resources>
