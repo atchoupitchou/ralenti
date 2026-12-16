@@ -148,3 +148,23 @@ def test_wikipedia_result():
     # A retirement: the third set unfinished counts for nobody, the winner is the one in bold.
     assert first[6:9] == ("FINISHED", 1, 1) and first[9]["winner"] == 0 and first[9]["end"] == "ret"
     assert first[9]["sets"] == [[6, 3], [6, 7], [2, 1]] and first[9]["players"][0]["seed"] == "WC"
+
+
+def test_schedules_before_the_details_column():
+    """A database from before 16 Dec 2026 (no ext_matches.details yet): the other leagues keep their schedules."""
+    db = crawl.connect(":memory:")
+    db.execute("CREATE TABLE ext_matches (id TEXT PRIMARY KEY, league TEXT, kickoff INTEGER, home_key TEXT, "
+               "away_key TEXT, stage TEXT, home_name TEXT, away_name TEXT)")
+    db.execute("INSERT INTO ext_matches VALUES ('mls:1', 'mls', 100, 'CLB', 'MIA', NULL, NULL, NULL)")
+    assert build.fixtures(db) == {("mls", frozenset(("CLB", "MIA"))): [(100, "mls:1")]}
+
+
+def test_tournament_tile_only_with_games():
+    """No « Australian Open » in the feed's leagues while it has no game: the published apps don't know tennis."""
+    db = crawl.connect(":memory:")
+    ensure_schema(db)
+    keys = {lg["key"] for lg in build.build_feed(db, JAN20)["leagues"]}
+    assert "ao" not in keys and "ligue1" in keys
+    db = _db()
+    _video(db, "a", "Coco Gauff v Kamilla Rakhimova Highlights | Australian Open 2026 First Round")
+    assert "ao" in {lg["key"] for lg in build.build_feed(db, JAN20 + 3600)["leagues"]}

@@ -84,8 +84,10 @@ def fixtures(db: sqlite3.Connection) -> dict[tuple, list[tuple[int, str]]]:
     have a schedule (none yet, or no table: the league keeps making games from the titles)."""
     out: dict[tuple, list[tuple[int, str]]] = {}
     try:
-        rows = db.execute("SELECT id, league, kickoff, home_key, away_key, stage, home_name, away_name, details "
-                          "FROM ext_matches").fetchall()
+        # details came on 16 Dec 2026 (matches.ensure_schema): a database not yet migrated keeps its schedules.
+        cols = {r[1] for r in db.execute("PRAGMA table_info(ext_matches)")}
+        rows = db.execute("SELECT id, league, kickoff, home_key, away_key, stage, home_name, away_name, "
+                          f"{'details' if 'details' in cols else 'NULL'} FROM ext_matches").fetchall()
     except sqlite3.OperationalError:
         return out
     for i, league, kickoff, home, away, stage, home_name, away_name, details in rows:
@@ -305,7 +307,9 @@ def build_feed(db: sqlite3.Connection, now: int | None = None) -> dict:
     return {
         "version": FEED_VERSION,
         "generated": now,
-        "leagues": LEAGUES,
+        # A tennis tournament only while it has games: before, the apps would offer an empty tile (and the
+        # published versions, which don't know tennis, would show it as football).
+        "leagues": [lg for lg in LEAGUES if lg["key"] not in TENNIS or any(m["league"] == lg["key"] for m in matches)],
         "presets": PRESETS,
         "home_leagues": HOME_LEAGUES,
         "languages": LANGUAGES,
