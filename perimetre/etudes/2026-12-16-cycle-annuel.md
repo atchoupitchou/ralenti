@@ -42,7 +42,7 @@ un cycle de diffusion sportive tout au long de l'année ».* Les dates sont dans
 | **Tennis : Roland-Garros, Wimbledon, US Open** | fin mai – mi-sept. | Un 4e sport pour toute la saison morte du foot ; grand public en France | Étude à faire : chaînes officielles des tournois, durée des résumés, score (des sets, pas deux nombres), un joueur contre un autre au lieu de deux clubs |
 | Tour de France | juillet | Très suivi en France | Pas un « match » : étape, classement ; ne colle pas à l'appli |
 | Coupe du monde de basket (Qatar) | ≈ 27 août – 12 sept. | Basket entre la fin de la NBA et sa reprise | Dates, chaîne FIBA |
-| Coupe du monde féminine | 24 juin – 25 juil. | — | Réservée au projet Ralentie (décision du 8 déc.) |
+| Coupe du monde féminine | 24 juin – 25 juil. | Le foot féminin entier (WSL, D1 Arkema, Liga F…) | Réservée au projet Ralentie, sauf s'il n'a pas commencé en février 2027 : alors on songe à l'intégrer à Ralenti (l'utilisateur, 16 déc.) |
 
 ## Ce qui pourrait animer les fêtes (facultatif)
 

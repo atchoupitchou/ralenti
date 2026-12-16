@@ -51,7 +51,7 @@ servir. Étude liée : `perimetre/etudes/2026-12-16-cycle-annuel.md`.
 | Ligue des nations, phase finale | ≈ juin | déjà suivie (`unl`) |
 | Coupe d'Afrique des nations (Kenya, Ouganda, Tanzanie) | **19 juin – 17 juil.** | 48 équipes ; dernière édition une année impaire |
 | Gold Cup (Concacaf) | ≈ juin-juil. | dates à trouver |
-| Coupe du monde féminine (Brésil) | **24 juin – 25 juil.** | réservée au projet Ralentie (sport féminin) |
+| Coupe du monde féminine (Brésil) | **24 juin – 25 juil.** | réservée au projet Ralentie (sport féminin) ; dans Ralenti si Ralentie n'a pas commencé en février 2027 |
 | Roland-Garros, Wimbledon, US Open | ≈ fin mai – début juin, ≈ fin juin – mi-juil., ≈ fin août – mi-sept. | tennis |
 | Tour de France | ≈ juillet | cyclisme |
 | Coupe du monde de basket (Qatar) | ≈ 27 août – 12 sept. | à confirmer |
