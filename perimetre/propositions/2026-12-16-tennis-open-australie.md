@@ -25,33 +25,41 @@ propre oui, comme toujours.
   intégrables et ouvertes dans 249 pays.
 - **Les préréglages :** Tout seulement. Ce n'est la « ligue du pays » d'aucune langue.
 
-## La liste des matchs : les données de l'organisateur
+## La liste des matchs : Wikipédia, pas l'API de l'organisateur
 
-C'est le premier choix de notre méthode (`methodes/index-des-matchs.md`), et elles sont publiques,
-sans clé. Vérifié le 16 décembre sur l'édition 2026 :
+**L'API de l'organisateur est écartée (16 déc.).** Elle est publique, sans clé et complète
+(`prod-scores-api.ausopen.com`). Mais les conditions d'usage de Tennis Australia l'interdisent à
+un robot. Ce sont les « Conditions of use » liées en bas d'ausopen.com, lues sur la copie
+d'archive.org du 8 octobre 2026, car le site renvoie une vérification Cloudflare :
+- « YOUR USE OF ONLINE SYSTEMS PROVIDED BY TA IS SUBJECT TO THESE CONDITIONS. »
+- « in using the Online Systems you agree that you will not: […] (f.) copy or reverse-engineer
+  any Online System; (g.) collect content from any Online System using automated means (such as
+  harvesting bots, robots, spiders, or scrapers) »
+- « You must not copy, modify or transmit any material from the Online Systems without TA's
+  consent. […] You may save, print, copy or reproduce material from the Online Systems for your
+  personal (non-commercial) education or information. »
+- « You are not permitted to publish links to Online Systems on your own websites or systems
+  without TA's express permission. »
+- « If you breach these Conditions, TA may […] block your access to Online Systems »
 
-- `https://prod-scores-api.ausopen.com/year/<année>/period/MD/day/<n>/results`, et `…/schedule`
-  pour le programme du jour ;
-- les matchs du jour avec leur heure, le court et l'épreuve (« Men's Singles », « Women's
-  Singles », etc.) ;
-- les tours (« 1st Round » … « Final ») ;
-- les joueurs, avec le nom complet, le nom court, le sexe et la nationalité ;
-- les scores par set, que Ralenti n'affiche pas.
+Les conditions de billetterie (« Ticket Conditions of Sale and Entry », AO 2027), qu'android avait
+lues, ne visent que les spectateurs. Elles ne valent pas autorisation pour le site.
 
-Le 2e jour 2026 compte 56 matchs (28 messieurs, 28 dames), le 15e la finale.
+**Retenu : les pages de tableau de Wikipédia,** « 2027 Australian Open – Men's singles » et
+« – Women's singles ». Leur contenu est sous licence CC BY-SA, et l'accès par robot est permis
+par l'API de MediaWiki : un User-Agent qui se nomme, peu d'appels. Le tableau donne les joueurs,
+leur place et les tours, et des bénévoles le remplissent au fil des matchs. Vérifié sur la page
+2026 : 136 lignes `RD1-team…`. L'épreuve se lit au nom de la page, ce qui règle messieurs et
+dames. Il n'y a pas d'heures de match : la date de la vidéo suffit. Les scores sont sur la page,
+mais Ralenti ne les prend pas. C'est un écart à notre méthode, qui réserve Wikipédia au calendrier
+de la saison. Il est accepté ici parce qu'on ne prend que le tableau, jamais les scores.
 
 **Les vidéos se rattachent par les titres,** qui suivent toujours le même modèle : « Carlos
 Alcaraz v Novak Djokovic Highlights | Australian Open 2026 Quarterfinal ». Les deux noms se
-cherchent parmi les joueurs du jour, le tour confirme.
+cherchent dans le tableau, et le tour confirme. Le tableau est publié vers le 14 janvier.
 
-**À vérifier par android :**
-- les conditions d'usage d'ausopen.com ;
-- le comportement de l'API pendant le tournoi ;
-- le nom de l'année dans l'URL de l'édition 2027 : la réponse de 2026 dit déjà « AusOpen 2027 » en
-  pré-tournoi.
-
-**Le secours :** un index tiré des seuls titres. Il ne sait pas séparer le simple messieurs du
-fauteuil ou des juniors sans la liste des joueurs.
+**À suivre :** demander l'accord de Tennis Australia (« without TA's consent ») si l'on veut
+leurs horaires plus tard. Ce ne sera pas pour 2027 : le délai est trop court.
 
 ## Le travail
 
@@ -65,7 +73,7 @@ une joueuse ou un joueur au lieu de deux clubs :
 Délai visé : ≈ 22 décembre.
 
 **android (t1q).** Le robot peut commencer avant les maquettes :
-1. La source du tableau dans `schedules.py`, pour le simple messieurs et le simple dames.
+1. Le tableau tiré des pages Wikipédia (simple messieurs, simple dames), par l'API de MediaWiki.
 2. La chaîne et la compétition dans le catalogue : sport tennis, clé à choisir, par exemple `ao`.
 3. Le rattachement des titres aux matchs.
 4. **Rejouer l'édition 2026** : 323 résumés et 256 résumés longs sont en ligne. On saura avant
@@ -92,7 +100,7 @@ les mêmes langues.
 | Chaînes | 1 : ~25 à 35 unités par jour ; l'historique se charge une fois |
 | Matchs dans le flux | ~254 sur 15 jours, environ 250 Ko bruts au pic, dans la marge de 0,7 Mo |
 | Pages | 254 × 14 ≈ 3 600 |
-| Source de la liste | l'API publique de l'organisateur : ~15 jours d'appels toutes les 15 min, gratuits |
+| Source de la liste | Wikipédia (API MediaWiki, CC BY-SA) : 2 pages, une lecture toutes les 15 min pendant 15 jours |
 | Interface | 4e sport : maquettes d'ux |
 
 ## Mois remplis
