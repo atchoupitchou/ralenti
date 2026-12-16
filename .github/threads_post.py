@@ -49,6 +49,11 @@ SPURS = "SAS"
 ESPN = {"SA": "SAS", "NO": "NOP", "NY": "NYK", "GS": "GSW", "UTAH": "UTA", "WSH": "WAS"}
 
 
+# One tag per message, the competition's: Threads keeps one topic per post (the user, 16 Dec 2026: « ok »).
+TAGS = {"epl": "PremierLeague", "laliga": "LaLiga", "seriea": "SerieA", "bundesliga": "Bundesliga", "ligue1": "Ligue1",
+        "ucl": "LigueDesChampions", "uel": "LigueEuropa", "uecl": "LigueConférence", "nba": "NBA"}
+
+
 def message(p: dict) -> str:
     n, m = p["versions"], p["here"]
     if n == 1:
@@ -57,7 +62,7 @@ def message(p: dict) -> str:
         count = f"{n} versions ; aucune ne passe en France sans VPN."
     else:
         count = f"{n} versions, dont {m} visible{'s' if m > 1 else ''} en France."
-    return f"Résumé {p['home']} – {p['away']}\n{p['league_name']} · {p['round']}\n\n{count}\n{p['url']}"
+    return f"Résumé {p['home']} – {p['away']}\n{'#' + TAGS[p['league']] if p['league'] in TAGS else p['league_name']} · {p['round']}\n\n{count}\n{p['url']}"
 
 
 def nba_top4() -> set[str]:
