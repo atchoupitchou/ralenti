@@ -5,6 +5,8 @@
 - MLS (mlssoccer.com's stats API): regular season matchdays, then the playoff rounds.
 - Saudi Pro League (the league's fantasy game): gameweeks.
 - J1 League (data.j-league.or.jp, one page for the season): rounds and kick-off times (JST).
+- The Australian Open (ausopen.com's scores API, no key): the men's and women's singles, day by day, with
+  the players' names, during the tournament only (scope's perimetre/propositions/2026-12-16-tennis-open-australie.md).
 
 Games land in ext_matches with the columns rounds.annotate reads from fd_matches (stage, matchday,
 our team keys), at most once an hour per competition. A failure only leaves the rounds out.
@@ -335,9 +337,66 @@ def j1(now: datetime) -> list[tuple]:
     return out
 
 
+# Tennis: the organiser's draws. The events kept, their key in our match ids, and its rounds as our stages.
+AO_EVENTS = {"Men's Singles": "MS", "Women's Singles": "WS"}
+AO_ROUNDS = {"1st Round": "LAST_128", "2nd Round": "LAST_64", "3rd Round": "LAST_32", "4th Round": "LAST_16",
+             "Quarterfinals": "QUARTER_FINALS", "Semifinals": "SEMI_FINALS", "Final": "FINAL"}
+AO_DAYS = 15  # the main draw's days, from the first Sunday
+_AEDT = timezone(timedelta(hours=11))  # Melbourne in January
+
+
+def player_key(name: str) -> str:
+    """A player's key: the full name, in ASCII words ("Aryna Sabalenka" -> "aryna-sabalenka")."""
+    import re
+    import unicodedata
+    ascii_ = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    return "-".join(re.findall(r"[a-z0-9]+", ascii_))
+
+
+def ao_active(now: datetime) -> bool:
+    """From the draw (a few days before the first Sunday) to the week after the final: the API is asked
+    nothing the rest of the year."""
+    return (now.month, now.day) >= (1, 10) and (now.month, now.day) <= (2, 7)
+
+
+def ao(now: datetime, year: int | None = None) -> list[tuple]:
+    """Both singles draws' games, day by day until the first day with none (the days to come), each with
+    its round and start (Melbourne time; the day's first start, 11:00, until it has begun)."""
+    year = year or now.year
+    out = []
+    for day in range(1, AO_DAYS + 1):
+        try:
+            j = _get(f"https://prod-scores-api.ausopen.com/year/{year}/period/MD/day/{day}/results")
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404:
+                break
+            raise
+        if not j.get("matches"):  # {"error": {"heading": "No Results"}}: not played yet
+            break
+        events = {e["uuid"]: AO_EVENTS.get(e["name"]) for e in j.get("events", [])}
+        rounds = {r["uuid"]: AO_ROUNDS.get(r["name"]) for r in j.get("rounds", [])}
+        players = {p["uuid"]: p["full_name"] for p in j.get("players", [])}
+        teams = {t["uuid"]: t.get("players") or [] for t in j.get("teams", [])}
+        for m in j["matches"]:
+            draw = events.get(m.get("event_uuid"))
+            sides = [teams.get(t.get("team_id"), []) for t in m.get("teams", [])]
+            if not draw or len(sides) != 2 or any(len(p) != 1 or p[0] not in players for p in sides):
+                continue  # another event, or a player still to come (a bye, "TBC")
+            hm = (m.get("actual_start_time") or "11:00").split(":")
+            try:
+                start = datetime.fromisoformat(m["date"]).replace(hour=int(hm[0]), minute=int(hm[1]), tzinfo=_AEDT)
+            except (KeyError, ValueError, IndexError):
+                continue
+            home, away = (players[p[0]] for p in sides)
+            out.append((f"{year}-{m['match_id']}", int(start.timestamp()), None, rounds.get(m.get("round_id")),
+                        [player_key(home), home], [player_key(away), away]))
+        time.sleep(0.5)
+    return out
+
+
 def _key(league: str, names: list) -> str | None:
-    if league in ("j1", "nba"):
-        return names[0]  # j1() gives the key itself, balldontlie the NBA's abbreviations (ours)
+    if league in ("j1", "nba", "ao"):
+        return names[0]  # j1() and ao() give the key itself, balldontlie the NBA's abbreviations (ours)
     lg = "ucl" if league in ("uel", "uecl") else league  # club cups: "league:KEY", as for the Champions League
     if league == "unl":
         from .classify import _ALIAS_RE, _ALIASES, normalize
@@ -361,6 +420,8 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
     jobs["saudi"] = lambda: saudi(nowdt)
     jobs["j1"] = lambda: j1(nowdt)
     jobs["superlig"] = lambda: superlig(nowdt)
+    if ao_active(nowdt):
+        jobs["ao"] = lambda: ao(nowdt)
     if _balldontlie_key():  # until the key is there, the NBA keeps making its games from the titles
         # Once a day as far back as the feed looks (HISTORY_DAYS, and a week for the last videos), every hour
         # the last three days: the games stay in ext_matches.

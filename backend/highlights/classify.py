@@ -308,6 +308,7 @@ class Classified:
     teams: tuple[str, str]  # in title order
     fmt: str
     lang: str
+    stage: str | None = None  # tennis: the round the title names (« Quarterfinal »), checked against the draw
 
 
 def season_start(now: datetime) -> int:
@@ -416,9 +417,34 @@ def detect_lang(norm: str, source: Source, audio_lang: str | None) -> str:
     return best if scores[best] > scores["en"] else "en"
 
 
+# « Carlos Alcaraz v Novak Djokovic Extended Highlights | Australian Open 2026 Final »: full matches, press
+# conferences, interviews and day highlights do not fit; the doubles, wheelchair and junior games do, and
+# find no singles game in the draws (build.group_matches).
+_TENNIS_RE = re.compile(r"^(?P<a>[^|]+?) v (?P<b>[^|]+?) (?:Extended )?Highlights \| Australian Open (?P<y>\d{4}) (?P<r>.+)$")
+_TENNIS_ROUNDS = {"first round": "LAST_128", "second round": "LAST_64", "third round": "LAST_32",
+                  "fourth round": "LAST_16", "quarterfinal": "QUARTER_FINALS", "quarterfinals": "QUARTER_FINALS",
+                  "semifinal": "SEMI_FINALS", "semifinals": "SEMI_FINALS", "final": "FINAL"}
+
+
+def tennis(title: str, source: Source, duration: int | None) -> Classified | None:
+    m = _TENNIS_RE.match(title.strip())
+    if not m or "/" in m["a"] + m["b"]:  # « Kubler/Polmans »: a doubles pair
+        return None
+    rnd = m["r"].strip().lower()
+    if re.search(r"qualif|previa|pre-|kids", rnd):
+        return None
+    if duration is not None and duration < MIN_DURATION:
+        return None
+    # The teams are the names as written: build matches them to the draw's players (keys and spellings).
+    return Classified(source.leagues[0], (m["a"].strip(), m["b"].strip()), detect_format(normalize(title), duration),
+                      source.lang, _TENNIS_ROUNDS.get(rnd))
+
+
 def classify(title: str, source: Source, *, duration: int | None = None,
              audio_lang: str | None = None, published: datetime | None = None,
              description: str = "") -> Classified | None:
+    if source.tennis:
+        return tennis(title, source, duration)
     if source.tail:
         title = re.sub(source.tail, "", title)
     norm = normalize(title)

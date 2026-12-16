@@ -7,6 +7,7 @@ never waits on the network. It can be served from this machine or any CDN.
 
 from __future__ import annotations
 
+import dataclasses
 import gzip
 import hashlib
 import json
@@ -21,6 +22,7 @@ from datetime import datetime, timezone
 
 from .catalog import HOME_LEAGUES, LANGUAGES, LEAGUES, PRESETS, SOURCES_BY_KEY, SHORT_NAMES
 from .classify import classify, team_name
+from .teams import TEAMS
 
 FEED_VERSION = 1
 # What the feed keeps (trim, once rounds.annotate has numbered the games):
@@ -72,7 +74,8 @@ _FOOTBALL_LEAGUES = {lg["key"] for lg in LEAGUES
 # Index mode (perimetre/methodes/index-des-matchs.md): in these competitions a game exists only as a fixture of
 # the organiser's schedule (schedules.py, ext_matches), and a video joins one only when it names both clubs and
 # comes out after the kickoff and less than INDEX_DAYS after it. The others still make games from the titles.
-INDEX_LEAGUES = {"uel", "uecl", "unl", "euroleague", "mls", "saudi", "j1", "superlig", "nba"}
+INDEX_LEAGUES = {"uel", "uecl", "unl", "euroleague", "mls", "saudi", "j1", "superlig", "nba", "ao"}
+TENNIS = {"ao"}  # players, not clubs: the draws give their names (schedules.ao), the titles spell them their way
 INDEX_DAYS = 7
 
 
@@ -81,13 +84,50 @@ def fixtures(db: sqlite3.Connection) -> dict[tuple, list[tuple[int, str]]]:
     have a schedule (none yet, or no table: the league keeps making games from the titles)."""
     out: dict[tuple, list[tuple[int, str]]] = {}
     try:
-        rows = db.execute("SELECT id, league, kickoff, home_key, away_key FROM ext_matches").fetchall()
+        rows = db.execute("SELECT id, league, kickoff, home_key, away_key, stage, home_name, away_name "
+                          "FROM ext_matches").fetchall()
     except sqlite3.OperationalError:
         return out
-    for i, league, kickoff, home, away in rows:
-        if league in INDEX_LEAGUES and home and away:
+    for i, league, kickoff, home, away, stage, home_name, away_name in rows:
+        if league in TENNIS and home and away:
+            # The draw's games in one list, with the players' names: the titles' names are matched to them.
+            out.setdefault((league, None), []).append((kickoff, i, stage, (home, home_name), (away, away_name)))
+            TEAMS.setdefault(league, {})[home] = (home_name,)
+            TEAMS[league][away] = (away_name,)
+        elif league in INDEX_LEAGUES and home and away:
             out.setdefault((league, frozenset((home, away))), []).append((kickoff, i))
     return out
+
+
+_PARTICLES = {"de", "la", "del", "der", "van", "von", "da", "di", "dos", "du", "le"}
+
+
+def same_player(written: str, draw: str) -> bool:
+    """« Alexander Shevchenko » is the draw's « Aleksandr Shevchenko », « Guiomar Maristany » its « Guiomar
+    Maristany Zuleta De Reales »: the same first initial and a surname word in common."""
+    from .schedules import player_key
+    t, f = player_key(written).split("-"), player_key(draw).split("-")
+    if t == f:
+        return True
+    return bool(t[0] and f[0] and t[0][0] == f[0][0] and (set(t[1:]) & set(f[1:])) - _PARTICLES)
+
+
+def tennis_fixture(index: dict, league: str, c, published: int) -> tuple[str, tuple[str, str]] | None:
+    """The draw's game of a tennis video: its two players, its round if the title names one, begun less than
+    INDEX_DAYS before. Returns the game's id and the players' keys in the title's order."""
+    a, b = c.teams
+    fits = []
+    for kickoff, i, stage, (hk, hn), (ak, an) in index.get((league, None), ()):
+        if not 0 <= published - kickoff <= INDEX_DAYS * 86400 or (c.stage and stage and c.stage != stage):
+            continue
+        if same_player(a, hn) and same_player(b, an):
+            fits.append((kickoff, i, (hk, ak)))
+        elif same_player(a, an) and same_player(b, hn):
+            fits.append((kickoff, i, (ak, hk)))
+    if not fits:
+        return None
+    _, i, keys = max(fits)
+    return i, keys
 
 
 def fixture_of(index: dict, league: str, teams, published: int) -> str | None:
@@ -104,9 +144,17 @@ def group_matches(items, index: dict | None = None, rejected: list | None = None
     matches = []
     indexed = {k[0] for k in index or ()}
     for r, c in items:
+        found = None
+        if c.league in TENNIS:  # no game without the draw's: the names as written are no keys
+            found = tennis_fixture(index or {}, c.league, c, r["published"])
+            if found is None:
+                if rejected is not None:
+                    rejected.append((r["id"], c.league, r["title"]))
+                continue
+            c = dataclasses.replace(c, teams=found[1])
         key = (c.league, *sorted(c.teams))
-        if c.league in indexed:
-            fx = fixture_of(index, c.league, c.teams, r["published"])
+        if c.league in indexed or found:
+            fx = found[0] if found else fixture_of(index, c.league, c.teams, r["published"])
             if fx is None:
                 if rejected is not None:
                     rejected.append((r["id"], c.league, r["title"]))
@@ -130,6 +178,8 @@ def group_matches(items, index: dict | None = None, rejected: list | None = None
                 "date": r["published"],
                 "videos": [],
             }
+            if c.league in TENNIS:  # « MS », « WS »: the men's or the women's singles, from the game's id
+                m["draw"] = fx.rsplit("-", 1)[-1][:2]
             open_matches[key] = m
             matches.append(m)
         if any(v["id"] == r["id"] for v in m["videos"]):

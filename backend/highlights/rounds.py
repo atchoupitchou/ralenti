@@ -159,12 +159,13 @@ def annotate(db: sqlite3.Connection, feed: dict, now: int) -> None:
 
     # Clubs: football-data.org's, else those of our games this season (all of them, not only
     # the feed's ten days: the history is in the database).
-    from .build import _classified_videos
+    from .build import TENNIS, _classified_videos
     nowdt = datetime.fromtimestamp(now, timezone.utc)
     seen: dict[str, Counter] = defaultdict(Counter)
     since = min(season_start(lg, nowdt) for lg in SIZES)
     for r, c in _classified_videos(db, since):
-        if r["published"] >= season_start(c.league, nowdt) and c.league not in fd_leagues:
+        # Tennis players come from the draws only (fd_leagues): the titles' names are no keys.
+        if r["published"] >= season_start(c.league, nowdt) and c.league not in fd_leagues and c.league not in TENNIS:
             seen[c.league].update(c.teams)
     leagues = []
     for lg in feed["leagues"]:
