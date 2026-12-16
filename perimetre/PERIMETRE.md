@@ -161,6 +161,12 @@ Pas encore défini noir sur blanc. Ce que l'appli suppose aujourd'hui :
 
 À préciser avec l'utilisateur : profils visés, pays prioritaires, façon de les toucher.
 
+## Décidé, pas encore en ligne
+
+| Quoi | Où on en est | Date |
+|---|---|---|
+| Tennis : Open d'Australie 2027 (17-31 janv.), simple messieurs et simple dames, chaîne officielle | L'utilisateur a dit « oui » pour viser l'Open d'Australie, puis : « on intègre le tableau féminin, car ralentie.app n'arrivera pas d'ici là. et ça peut être considérer pour sexiste de ne pas intégrer la moitié d'une compétition ». Confié à ux (maquettes), android et web. Proposition `propositions/2026-12-16-tennis-open-australie.md`. | 2026-12-16 |
+
 ## Écarté ou pas encore fait, et pourquoi
 
 | Quoi | Pourquoi | Date |
