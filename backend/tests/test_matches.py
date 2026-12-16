@@ -333,3 +333,14 @@ def test_index_mode_home_club_from_the_schedule():
               Classified(league="nba", teams=("SAS", "CLE"), lang="en", fmt="highlights")) for i in range(2)]
     [game] = group_matches(items, index, [])
     assert game["teams"] == ["CLE", "SAS"] and game["kickoff"] == t0 and "_home" not in game
+
+
+def test_nba_nights():
+    # the night as Paris lives it, numbered by its morning from 1 October
+    from datetime import datetime, timezone
+    from highlights.schedules import nba_night
+    def ts(*a):
+        return int(datetime(*a, tzinfo=timezone.utc).timestamp())
+    assert nba_night(ts(2026, 12, 16, 1)) == nba_night(ts(2026, 12, 16, 4)) == 76  # 2 a.m. and 5 a.m. in Paris, the 16th
+    assert nba_night(ts(2026, 12, 25, 17)) == nba_night(ts(2026, 12, 26, 3))  # Christmas Day's 6 p.m. game, that night
+    assert nba_night(ts(2026, 10, 21, 0)) == 20

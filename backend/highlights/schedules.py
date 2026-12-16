@@ -276,6 +276,19 @@ def _balldontlie_key() -> str | None:
     return key or None
 
 
+def nba_season(now: datetime) -> datetime:
+    """The first of October before the season's games (they begin in the second half of the month)."""
+    return datetime(now.year if now.month >= 8 else now.year - 1, 10, 1, tzinfo=timezone.utc)
+
+
+def nba_night(kickoff: int) -> int:
+    """The NBA's « matchday », for the match pages (UX, 16 Dec 2026): the night, as Paris lives it, numbered by its
+    morning from 1 October (games from 1 to 4:30 a.m.; one at 6 p.m. on Christmas Day is that night's too)."""
+    from zoneinfo import ZoneInfo
+    morning = (datetime.fromtimestamp(kickoff, ZoneInfo("Europe/Paris")) + timedelta(hours=12)).date()
+    return (morning - nba_season(datetime(morning.year, morning.month, morning.day, tzinfo=timezone.utc)).date()).days
+
+
 def nba(now: datetime, back: int = 3) -> list[tuple]:
     """balldontlie.io (scope's fiche, perimetre/methodes/fiches/nba.md): the games from `back` days ago to a week
     ahead, 100 a page; the free plan allows 5 requests a minute, so a pause between pages."""
@@ -294,7 +307,15 @@ def nba(now: datetime, back: int = 3) -> list[tuple]:
             when = g.get("datetime") or (g.get("date") or "")[:10] + "T00:00:00Z"
             names = [[(g.get(s) or {}).get("abbreviation"), (g.get(s) or {}).get("full_name")]
                      for s in ("home_team", "visitor_team")]
-            out.append((g["id"], _ts(when), None, "PLAYOFFS" if g.get("postseason") else None, *names))
+            final = g.get("status") == "Final" and None not in (g.get("home_team_score"), g.get("visitor_team_score"))
+            # The match pages' rich version (UX, 16 Dec 2026): points by quarter, overtimes, the NBA Cup's stage.
+            q = [[g.get(f"{side}_q{i}") for i in range(1, 5)] + [x for x in (g.get(f"{side}_ot{i}") for i in range(1, 4))
+                                                                  if x is not None] for side in ("home", "visitor")]
+            details = {k: v for k, v in (("q", q if final and None not in q[0] + q[1] else None),
+                                         ("cup", g.get("ist_stage")), ("post", g.get("postseason") or None)) if v}
+            out.append((g["id"], _ts(when), nba_night(_ts(when)), "PLAYOFFS" if g.get("postseason") else None, *names,
+                        "FINISHED" if final else None, g.get("home_team_score") if final else None,
+                        g.get("visitor_team_score") if final else None, details or None))
         cursor = (data.get("meta") or {}).get("next_cursor")
         if not cursor:
             return out
@@ -483,6 +504,12 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
         # the last three days: the games stay in ext_matches.
         whole = db.execute("SELECT v FROM meta WHERE k='ext_whole:nba'").fetchone()
         back = 82 if not whole or now - int(whole[0]) > 86400 else 3
+        # The standings count every game of the season: once per season, from its first day (the scores came
+        # with the match pages, 16 Dec 2026); the rows stay in ext_matches.
+        season = nba_season(nowdt)
+        done = db.execute("SELECT v FROM meta WHERE k='ext_season:nba'").fetchone()
+        if not done or done[0] != str(season.year):
+            back = max(back, (nowdt - season).days + 1)
         jobs["nba"] = lambda: nba(nowdt, back)
     stored = 0
     for league, job in jobs.items():
@@ -528,7 +555,9 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
         if missed:
             log.warning("schedule %s: teams not recognized: %s", league, ", ".join(sorted(missed)))
         db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (f"ext_fetched:{league}", str(now)))
-        if league == "nba" and back == 82:
+        if league == "nba" and back >= 82:
             db.execute("INSERT OR REPLACE INTO meta VALUES ('ext_whole:nba', ?)", (str(now),))
+        if league == "nba" and back > (nowdt - nba_season(nowdt)).days:
+            db.execute("INSERT OR REPLACE INTO meta VALUES ('ext_season:nba', ?)", (str(nba_season(nowdt).year),))
         db.commit()
     return stored
