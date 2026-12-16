@@ -330,7 +330,7 @@ internal fun leagueCode(lg: League) = when (lg.key) {
     "ucl" -> "UCL"; "uel" -> "UEL"; "uecl" -> "ECL"; "unl" -> "UNL"
     "j1" -> "J1"; "thaileague" -> "T1"; "vleague" -> "VL"; "aseancup" -> "AFF"
     "ligamx" -> "MX"; "mls" -> "MLS"; "lpf" -> "LPF"; "brasileirao" -> "BR"
-    "championscup" -> "CC"; "challengecup" -> "ChC"
+    "championscup" -> "CC"; "challengecup" -> "ChC"; "ao" -> "AO"
     else -> lg.name.take(3).uppercase()
 }
 
@@ -685,7 +685,8 @@ private fun HeroInfo(m: Match, v: Video, league: League?, state: UiState, inLeag
             // In a league, the rail already says which: no badge.
             if (!inLeague) league?.let { LeagueChip(it, size = 12) }
             // Line heights set: Noto Sans Arabic's taller lines would push the facts onto the row title.
-            Text(LocalContext.current.matchDate(m), color = Muted, fontSize = 14.sp, lineHeight = 18.sp)
+            Text(listOfNotNull(LocalContext.current.tennisLine(m), LocalContext.current.matchDate(m)).joinToString(" · "),
+                color = Muted, fontSize = 14.sp, lineHeight = 18.sp)
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             TeamLine(m.home, crest = 36.dp, size = 32, badge = dev.highlights.tv.data.Badges.of(m, 0))
@@ -703,7 +704,7 @@ private fun HeroInfo(m: Match, v: Video, league: League?, state: UiState, inLeag
             Icon(VoiceIcon, feed.languages[v.lang] ?: v.lang, tint = facts, modifier = Modifier.size(17.dp))
             Text(LANG_FLAGS[v.lang]?.let { flag(it) } ?: v.lang.uppercase(), fontSize = 16.sp)
             Text("·", color = Muted, fontSize = 15.sp)
-            Text(LocalContext.current.fmtLabel(v.fmt) + formatDuration(v.dur).let { if (it.isEmpty()) "" else " $it" },
+            Text(LocalContext.current.fmtLabel(v.fmt, m.draw != null) + formatDuration(v.dur).let { if (it.isEmpty()) "" else " $it" },
                 color = facts, fontSize = 15.sp, lineHeight = 20.sp, maxLines = 1)
             // Only the exception is shown: "available" is the normal case and needs no badge.
             if (available == false) Pill(LocalContext.current.notIn(state.country),
@@ -757,7 +758,7 @@ fun MatchCard(m: Match, v: Video, league: League?, state: UiState, showLeague: B
             }
         }
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(versus(m.home, m.away), maxLines = 1, overflow = TextOverflow.Ellipsis,
+            Text(versus(m.homeShort, m.awayShort), maxLines = 1, overflow = TextOverflow.Ellipsis,
                 fontWeight = FontWeight.SemiBold, fontSize = 13.sp,
                 color = if (focused) Color.White else Color(0xFFDDDDDD))
             val src = state.feed?.sources?.get(v.src)
@@ -765,7 +766,9 @@ fun MatchCard(m: Match, v: Video, league: League?, state: UiState, showLeague: B
             val channel = if (src?.official == true) null else src?.short ?: src?.name ?: v.src
             // Channel and day for every card; one that only opens in YouTube has the mark on its picture.
             // The channel isolated: « CANAL+ » would read « +CANAL » inside an Arabic line.
-            val line = listOfNotNull(channel?.let { "\u2068$it\u2069" }, LocalContext.current.matchDate(m))
+            // Tennis: the round and the draw, « Quart de finale · Dames » (its channel is the tournament's own).
+            val line = listOfNotNull(channel?.let { "\u2068$it\u2069" }, LocalContext.current.tennisLine(m),
+                LocalContext.current.matchDate(m))
             Text(line.joinToString(" · "),
                 color = Muted, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }

@@ -14,6 +14,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.highlights.tv.ui.localized
 import dev.highlights.tv.AppViewModel
 import dev.highlights.tv.ui.Bg
 import dev.highlights.tv.ui.HighlightsTheme
@@ -34,7 +35,9 @@ sealed interface PhoneScreen {
  */
 @Composable
 fun PhoneApp(vm: AppViewModel) {
-    val state by vm.state.collectAsStateWithLifecycle()
+    val raw by vm.state.collectAsStateWithLifecycle()
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val state = remember(raw, ctx) { ctx.localized(raw) }
     var stack by remember { mutableStateOf(if (dev.highlights.tv.data.AppLanguage.reopen) listOf(PhoneScreen.Home, PhoneScreen.Settings) else listOf<PhoneScreen>(PhoneScreen.Home)) }
     val holder = rememberSaveableStateHolder()
     // 0.20: no first-run screens; the home itself, with a one-line banner for this session only (the user, UX).

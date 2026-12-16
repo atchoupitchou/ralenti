@@ -5,6 +5,9 @@
 - MLS (mlssoccer.com's stats API): regular season matchdays, then the playoff rounds.
 - Saudi Pro League (the league's fantasy game): gameweeks.
 - J1 League (data.j-league.or.jp, one page for the season): rounds and kick-off times (JST).
+- The Australian Open (Wikipedia's draw pages, through the MediaWiki API, CC BY-SA): the men's and women's
+  singles brackets, players and rounds, no times nor scores, during the tournament only. Tennis Australia's terms
+  forbid automated reading of its sites (scope's perimetre/propositions/2026-12-16-tennis-open-australie.md).
 
 Games land in ext_matches with the columns rounds.annotate reads from fd_matches (stage, matchday,
 our team keys), at most once an hour per competition. A failure only leaves the rounds out.
@@ -18,6 +21,8 @@ import json
 from pathlib import Path
 import os
 import logging
+import re
+import unicodedata
 import sqlite3
 import time
 import urllib.error
@@ -30,7 +35,7 @@ from .matches import EXT_PAGES, ensure_schema, team_key
 log = logging.getLogger(__name__)
 
 FETCH_EVERY = 3600
-EVERY = {"j1": 86400}  # the J.League's site: once a day is plenty
+EVERY = {"j1": 86400, "ao": 900}  # the J.League's site: once a day is plenty; Wikipedia's draws at each run
 UA = "ralenti-crawler (+https://ralenti.app)"  # Wikipedia asks for a way to reach us
 
 
@@ -335,9 +340,119 @@ def j1(now: datetime) -> list[tuple]:
     return out
 
 
+# Tennis: Wikipedia's draws (never ausopen.com: Tennis Australia's conditions of use, 3(g), forbid robots).
+AO_DRAWS = {"Men's singles": "MS", "Women's singles": "WS"}
+AO_ROUNDS = {"first round": "LAST_128", "second round": "LAST_64", "third round": "LAST_32", "fourth round": "LAST_16",
+             "quarterfinals": "QUARTER_FINALS", "semifinals": "SEMI_FINALS", "final": "FINAL"}
+# The main draw's first day (a Sunday), by year: the pages give no times, so a round's games are dated from
+# the first day it is played (11:00 in Melbourne). A video is matched to them from then, for build.INDEX_DAYS.
+AO_START = {2026: (1, 18), 2027: (1, 17)}
+AO_ROUND_DAY = {"LAST_128": 0, "LAST_64": 2, "LAST_32": 5, "LAST_16": 7, "QUARTER_FINALS": 9, "SEMI_FINALS": 11,
+                "FINAL": 13}
+_AEDT = timezone(timedelta(hours=11))  # Melbourne in January
+
+
+def player_key(name: str) -> str:
+    """A player's key: the full name, in ASCII words ("Aryna Sabalenka" -> "aryna-sabalenka")."""
+    ascii_ = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    return "-".join(re.findall(r"[a-z0-9]+", ascii_))
+
+
+def ao_active(now: datetime) -> bool:
+    """From the draw (a few days before the first Sunday) to the week after the final: Wikipedia is asked
+    nothing the rest of the year."""
+    return (1, 10) <= (now.month, now.day) <= (2, 7)
+
+
+def _bracket_player(cell: str) -> tuple[str, str | None, str] | None:
+    """A bracket place -> (the player's name from the link's page without « (tennis) », the name shown
+    « C Alcaraz » less its initial or None, the flag's country code); None for an empty place."""
+    m = re.search(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]", cell)
+    if not m:
+        return None
+    shown = re.fullmatch(r"(?:[A-Z][a-z]?\.?(?:-[A-Z]\.?)? )(.+)", (m.group(2) or "").strip())
+    flag = re.search(r"\{\{flagicon\|([A-Z]*)", cell)
+    return re.sub(r"\s*\([^)]*\)$", "", m.group(1)).strip(), shown.group(1) if shown else None, \
+        flag.group(1) if flag else ""
+
+
+def _set_games(cell: str) -> tuple[int | None, str]:
+    """« '''7<sup>7</sup>''' » -> (7, ""); « 1<sup>r</sup> » -> (1, "ret"); « <small>w/o</small> » -> (None, "w/o")."""
+    if "w/o" in cell:
+        return None, "w/o"
+    g = re.match(r"\W*(\d+)", cell)
+    return (int(g.group(1)) if g else None), ("ret" if re.search(r"<sup>\s*r", cell) else "")
+
+
+def ao_draw(wikitext: str, year: int, draw: str) -> list[tuple]:
+    """A draw page's brackets -> its games, each between the players of a pair of places (RD1-team01 and
+    RD1-team02 ...), once both are known. Once played, the result: (status, sets won by each, details), the
+    details a dict of the players (full name, surname, country, seed), the sets' games and how it ended."""
+    month, day = AO_START[year]
+    first = datetime(year, month, day, 11, tzinfo=_AEDT)
+    # The finals' bracket writes the full names only: the surnames come from the sections'.
+    surnames = {m.group(1): m.group(2) for m in
+                re.finditer(r"\[\[([^\]|(]+?)(?: \([^)]*\))?\|[A-Z][a-z]?\.?(?:-[A-Z]\.?)? ([^\]]+)\]\]", wikitext)}
+    out = []
+    for n, body in enumerate(re.split(r"\{\{\d+TeamBracket", wikitext)[1:]):
+        body = body.split("\n}}", 1)[0]
+        field = dict(((k, int(i), j), v.strip()) for k, i, j, v in
+                     re.findall(r"^\| *(RD\d+-(?:team|seed|score))0*(\d+)(-\d+)? *=(.*)$", body, re.M))
+        names = {k: AO_ROUNDS.get(v.strip().lower()) for k, v in re.findall(r"^\| *RD(\d+) *= *(.+)$", body, re.M)}
+        for (key, place, _), cell in field.items():
+            rd = key.split("-")[0][2:]
+            if not key.endswith("team") or place % 2 == 0 or not names.get(rd):
+                continue
+            sides = [(_bracket_player(field.get((f"RD{rd}-team", p, ""), "")), field.get((f"RD{rd}-team", p, ""), ""),
+                      field.get((f"RD{rd}-seed", p, ""), "")) for p in (place, place + 1)]
+            if not all(s[0] for s in sides):
+                continue
+            stage = names[rd]
+            players = [{"name": pl[0], "short": pl[1] or surnames.get(pl[0]) or pl[0].split()[-1], "country": pl[2],
+                        **({"seed": seed} if seed else {})} for pl, _, seed in sides]
+            sets, end = [], ""
+            for k in range(1, 6):
+                (h, eh), (a, ea) = (_set_games(field.get((f"RD{rd}-score", p, f"-{k}"), "")) for p in (place, place + 1))
+                end = end or eh or ea
+                if h is not None and a is not None:
+                    sets.append([h, a])
+            won = [cell.startswith("'''") for _, cell, _ in sides]
+            result = (None, None, None, None)
+            if any(won) and (sets or end):
+                # Completed sets only: a retirement leaves the last one unfinished.
+                done = [(h, a) for h, a in sets if max(h, a) == 7 or (max(h, a) >= 6 and abs(h - a) >= 2)]
+                wins = [sum(1 for h, a in done if (h > a) == (i == 0)) for i in (0, 1)]
+                result = ("FINISHED", wins[0], wins[1],
+                          {"players": players, "sets": sets, "winner": won.index(True), **({"end": end} if end else {})})
+            elif players:
+                result = (None, None, None, {"players": players})
+            kickoff = int((first + timedelta(days=AO_ROUND_DAY[stage])).timestamp())
+            out.append((f"{year}-{draw}-{n}-{rd}-{place}", kickoff, None, stage,
+                        [player_key(players[0]["name"]), players[0]["name"]],
+                        [player_key(players[1]["name"]), players[1]["name"]], *result))
+    return out
+
+
+def ao(now: datetime, year: int | None = None) -> list[tuple]:
+    """Both singles draws, from their Wikipedia pages (two reads)."""
+    year = year or now.year
+    if year not in AO_START:
+        log.warning("schedule ao: no first day for %d in AO_START", year)
+        return []
+    out = []
+    for title, draw in AO_DRAWS.items():
+        q = urllib.parse.urlencode({"action": "parse", "page": f"{year} Australian Open – {title}", "prop": "wikitext",
+                                    "format": "json", "formatversion": 2, "redirects": 1})
+        j = _get(f"https://en.wikipedia.org/w/api.php?{q}")
+        if "parse" not in j:  # {"error": {"code": "missingtitle"}}: no page yet
+            continue
+        out += ao_draw(j["parse"]["wikitext"], year, draw)
+    return out
+
+
 def _key(league: str, names: list) -> str | None:
-    if league in ("j1", "nba"):
-        return names[0]  # j1() gives the key itself, balldontlie the NBA's abbreviations (ours)
+    if league in ("j1", "nba", "ao"):
+        return names[0]  # j1() and ao() give the key itself, balldontlie the NBA's abbreviations (ours)
     lg = "ucl" if league in ("uel", "uecl") else league  # club cups: "league:KEY", as for the Champions League
     if league == "unl":
         from .classify import _ALIAS_RE, _ALIASES, normalize
@@ -361,6 +476,8 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
     jobs["saudi"] = lambda: saudi(nowdt)
     jobs["j1"] = lambda: j1(nowdt)
     jobs["superlig"] = lambda: superlig(nowdt)
+    if ao_active(nowdt):
+        jobs["ao"] = lambda: ao(nowdt)
     if _balldontlie_key():  # until the key is there, the NBA keeps making its games from the titles
         # Once a day as far back as the feed looks (HISTORY_DAYS, and a week for the last videos), every hour
         # the last three days: the games stay in ext_matches.
@@ -380,7 +497,8 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
         missed, budget = set(), [TFF_CHECKS]
         # The latest first: the TFF's reports are read a few at a time, and the pages begin with the last rounds.
         for gid, kickoff, md, stage, home, away, *result in sorted(games, key=lambda g: -g[1]):
-            status, sh, sa = result or (None, None, None)
+            status, sh, sa, *more = result or (None, None, None)
+            details = json.dumps(more[0], ensure_ascii=False) if more and more[0] else None
             if league == "superlig" and None in (sh, sa) and str(gid).isdigit() and kickoff <= now:
                 got = _tff_result(db, str(gid), now, budget)
                 if got:  # the TFF's own report: no other source to confirm against
@@ -393,7 +511,7 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
                                 home[-1] or home[0], away[-1] or away[0]))
                     stored += 1
                     continue
-            if league not in EXT_PAGES or None in (sh, sa):
+            if league not in (*EXT_PAGES, "ao") or None in (sh, sa):
                 status, sh, sa = None, None, None
             elif league == "superlig" and not _confirmed(db, str(gid), (sh, sa), budget):
                 status, sh, sa = None, None, None
@@ -402,9 +520,10 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
                 if k is None and (n[0] or n[-1]) and "TBC" not in (n[0] or n[-1]):
                     missed.add(n[0] or n[-1])
             db.execute("INSERT OR REPLACE INTO ext_matches (id, league, kickoff, matchday, stage, home_key, away_key, "
-                       "updated, status, score_home, score_away, home_name, away_name) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                       "updated, status, score_home, score_away, home_name, away_name, details) "
+                       "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                        (f"{league}:{gid}", league, kickoff, md, stage, hk, ak, now, status, sh, sa,
-                        home[-1] or home[0], away[-1] or away[0]))
+                        home[-1] or home[0], away[-1] or away[0], details))
             stored += 1
         if missed:
             log.warning("schedule %s: teams not recognized: %s", league, ", ".join(sorted(missed)))

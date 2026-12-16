@@ -89,7 +89,13 @@ data class Match(
     val teams: List<String> = emptyList(),  // catalog keys, for the club filter ("epl:ARS" in the cups)
     val round: Round? = null,
     val kickoff: Long? = null,  // the organiser's kick-off time, when the feed knows it (epoch seconds)
-)
+    val short: List<String> = emptyList(),  // tennis: the players' surnames, in the draw's order (« Alcaraz », « Djokovic »)
+    val draw: String? = null,  // tennis: "MS" (men's singles) or "WS" (women's)
+) {
+    /** The names a card shows: a tennis player's surname, else the club's name. */
+    val homeShort: String get() = short.getOrNull(0) ?: home
+    val awayShort: String get() = short.getOrNull(1) ?: away
+}
 
 /** Matchday, cup stage, NBA week or playoff series: see backend/highlights/rounds.py. */
 @Serializable

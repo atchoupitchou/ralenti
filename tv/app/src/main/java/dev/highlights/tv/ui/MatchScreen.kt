@@ -83,7 +83,9 @@ fun MatchScreen(m: Match, fmt: String?, state: UiState, actions: Actions) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     league?.let { LeagueChip(it, size = 13) }
                     Text((league?.let(::leagueEmoji) ?: sportEmoji(null)) + "  " +
-                        DateFormat.getDateInstance(DateFormat.FULL).format(Date(m.date * 1000)), color = Muted, fontSize = 14.sp)
+                        listOfNotNull(LocalContext.current.tennisLine(m),
+                            DateFormat.getDateInstance(DateFormat.FULL).format(Date(m.date * 1000))).joinToString(" · "),
+                        color = Muted, fontSize = 14.sp)
                 }
                 TeamLine(m.home, crest = 44.dp, size = 36, badge = dev.highlights.tv.data.Badges.of(m, 0))
                 TeamLine(m.away, crest = 44.dp, size = 36, badge = dev.highlights.tv.data.Badges.of(m, 1))
@@ -131,7 +133,7 @@ fun MatchScreen(m: Match, fmt: String?, state: UiState, actions: Actions) {
                                 val glass = Color.White.copy(alpha = 0.12f)  // visible on both row colours
                                 Pill(feed.languages[v.lang] ?: v.lang.uppercase(), bg = glass, size = 12)
                                 val ctx = LocalContext.current
-                                Pill(ctx.fmtLabel(v.fmt), bg = glass, size = 12)
+                                Pill(ctx.fmtLabel(v.fmt, m.draw != null), bg = glass, size = 12)
                                 Pill(ctx.getString(R.string.posted, ctx.ago(v.published)), bg = glass, size = 12)
                                 if (v.views != null) Pill(ctx.viewsLabel(v.views), bg = glass, size = 12)
                                 if (opensInYouTube(v, state)) Pill(stringResource(R.string.opens_youtube), bg = glass, size = 12)

@@ -10,9 +10,11 @@ import java.util.Locale
 
 /** Texts built from data, in the TV's language (res/values-xx/strings.xml). */
 
-fun Context.fmtLabel(f: String): String = getString(
+/** A version's name; at tennis, no goals: « Le résumé » and « Le résumé long » (UX). */
+fun Context.fmtLabel(f: String, tennis: Boolean = false): String = getString(
     when (f) {
-        "short" -> R.string.fmt_short
+        "short" -> if (tennis) R.string.fmt_tennis_short else R.string.fmt_short
+        "extended" -> if (tennis) R.string.fmt_tennis_extended else R.string.fmt_extended
         "condensed" -> R.string.fmt_condensed
         else -> R.string.fmt_extended
     }
@@ -80,6 +82,27 @@ fun Context.countryName(cc: String): String = when (cc) {
  * vi "CN 6/12 17h30", th "อา. 6/12 17:30", ja "12/6 (日) 17:30", en-US "SUN 12/6 5:30 PM", else "SUN 6/12 17:30".
  * Without a known kick-off, the day the first highlights came out, without the time.
  */
+/** League names the feed gives in English, said in the app's language (« Open d'Australie », UX). */
+private val LEAGUE_NAMES = mapOf("ao" to R.string.league_ao)
+
+/** [s] with the league names of [LEAGUE_NAMES] in the app's language: once, for every screen. */
+fun Context.localized(s: dev.highlights.tv.UiState): dev.highlights.tv.UiState {
+    val f = s.allFeed?.takeIf { f -> f.leagues.any { it.key in LEAGUE_NAMES } } ?: return s
+    return s.copy(allFeed = f.copy(leagues = f.leagues.map { lg -> LEAGUE_NAMES[lg.key]?.let { lg.copy(name = getString(it)) } ?: lg }))
+}
+
+/** A tennis game's round and draw, « Quart de finale · Dames »: the cards' line, where the channel would be (UX). */
+fun Context.tennisLine(m: dev.highlights.tv.data.Match): String? {
+    val draw = when (m.draw) { "MS" -> R.string.draw_ms; "WS" -> R.string.draw_ws; else -> return null }
+    val round = when (m.round?.stage) {
+        "LAST_128" -> R.string.tennis_round_last_128; "LAST_64" -> R.string.tennis_round_last_64
+        "LAST_32" -> R.string.tennis_round_last_32; "LAST_16" -> R.string.tennis_round_last_16
+        "QUARTER_FINALS" -> R.string.tennis_round_quarter_finals; "SEMI_FINALS" -> R.string.tennis_round_semi_finals
+        "FINAL" -> R.string.tennis_round_final; else -> null
+    }
+    return listOfNotNull(round?.let(::getString), getString(draw)).joinToString(" · ")
+}
+
 fun Context.matchDate(m: dev.highlights.tv.data.Match): String {
     val loc = dev.highlights.tv.data.digitsLocale()
     val at = java.util.Date((m.kickoff ?: m.date) * 1000)

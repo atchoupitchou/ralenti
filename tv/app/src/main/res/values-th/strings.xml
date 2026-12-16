@@ -323,4 +323,18 @@
     <string name="vpn_opens_from">เปิดได้จาก %1$s หรือจากหน้าของแมตช์</string>
     <string name="country_word">ประเทศ</string>
     <string name="see_other_country">ดูจากประเทศอื่น</string>
+    <!-- Tennis (Australian Open 2027): the cards' bottom line « Quart de finale · Dames », in the singular -->
+    <string name="sport_tennis">เทนนิส</string>
+    <string name="league_ao">ออสเตรเลียน โอเพ่น</string>
+    <string name="draw_ms">ชาย</string>
+    <string name="draw_ws">หญิง</string>
+    <string name="tennis_round_last_128">รอบแรก</string>
+    <string name="tennis_round_last_64">รอบสอง</string>
+    <string name="tennis_round_last_32">รอบสาม</string>
+    <string name="tennis_round_last_16">รอบ 16 คน</string>
+    <string name="tennis_round_quarter_finals">รอบก่อนรองชนะเลิศ</string>
+    <string name="tennis_round_semi_finals">รอบรองชนะเลิศ</string>
+    <string name="tennis_round_final">รอบชิงชนะเลิศ</string>
+    <string name="fmt_tennis_short">ไฮไลต์</string>
+    <string name="fmt_tennis_extended">ไฮไลต์แบบยาว</string>
 </resources>

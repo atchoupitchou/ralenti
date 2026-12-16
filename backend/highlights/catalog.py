@@ -47,6 +47,9 @@ LEAGUES = [
     {"key": "challengecup", "name": "Challenge Cup", "sport": "rugby", "color": "#6D2077"},
     {"key": "sixnations", "name": "Six Nations", "sport": "rugby", "color": "#0E4C92"},
     {"key": "nationschamp", "name": "Nations Championship", "sport": "rugby", "color": "#7A1E3A"},
+    # Tennis: the Australian Open's singles, men and women; the players come from the organiser's draws
+    # (schedules.ao), one video per game on its own channel.
+    {"key": "ao", "name": "Australian Open", "sport": "tennis", "color": "#0091D2"},
 ]
 LEAGUE_KEYS = [lg["key"] for lg in LEAGUES]
 
@@ -110,6 +113,9 @@ class Source:
     # A regex the normalized title must match: a channel posting several divisions with the same
     # clubs (the J.League's Japanese channel: J1, J2, J3 and U-21 sides, " j1 " keeps the J1).
     title_must: str = ""
+    # A tennis channel: « X v Y Highlights | Australian Open 2026 Quarterfinal », the players matched
+    # against the organiser's draws (classify.tennis, build.group_matches).
+    tennis: bool = False
 
 
 SOURCES = [
@@ -175,6 +181,8 @@ SOURCES = [
     Source("slavia", "SK Slavia Praha", "UCPi3_GbTljPZ6b2Laiw-Z5g", "multi", "CZ", ("ucl",), this_season_only=True, only=("ucl",)),
     Source("feyenoord", "Feyenoord", "UCg_DGzRRIQlXpHxCrMMiAIQ", "nl", "NL", ("ucl",), this_season_only=True, only=("ucl",)),
     Source("brugge", "Club Brugge", "UCr4sbmZGQY9T4p4KcknxSNw", "en", "BE", ("ucl",), this_season_only=True, only=("ucl",)),
+    # Tennis: the Australian Open's own channel, two versions per singles game (3-4 and 8 min), open everywhere.
+    Source("ausopen", "Australian Open", "UCeTKJSW1NTAkf27nNmjWt5A", "en", "AU", ("ao",), True, tennis=True),
     # --- French ----------------------------------------------------------
     Source("beinfr", "beIN SPORTS France", "UCfj4kQ6_mYO5r4hzX5KloVw", "fr", "FR",
            ("bundesliga", "ligue1"), embed=False),

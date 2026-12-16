@@ -95,6 +95,7 @@ import dev.highlights.tv.ui.SpoilerArt
 import dev.highlights.tv.ui.YOUTUBE_ORIGINS
 import dev.highlights.tv.ui.ago
 import dev.highlights.tv.ui.matchDate
+import dev.highlights.tv.ui.tennisLine
 import dev.highlights.tv.ui.countryName
 import dev.highlights.tv.ui.notIn
 import dev.highlights.tv.ui.viewsLabel
@@ -178,11 +179,11 @@ fun PhoneGame(m: Match, state: UiState, vm: AppViewModel, onBack: () -> Unit) {
                     Text(dev.highlights.tv.ui.versus(m.home, m.away, "–"), fontFamily = Scoreboard, fontWeight = FontWeight.ExtraBold, fontSize = 28.sp,
                         color = Color.White, lineHeight = 30.sp)
                     val versions = if (m.videos.size > 1) stringResource(R.string.versions_n, m.videos.size) + " · " else ""
-                    Text(versions + ctx.matchDate(m), color = Muted, fontSize = 13.sp)
+                    Text(versions + listOfNotNull(ctx.tennisLine(m), ctx.matchDate(m)).joinToString(" · "), color = Muted, fontSize = 13.sp)
                 }
             }
             items(ranked, key = { it.id }) { v ->
-                VersionRow(v, v.id == current.id, state, best = v == ranked.first()) { currentId = v.id }
+                VersionRow(v, v.id == current.id, state, best = v == ranked.first(), tennis = m.draw != null) { currentId = v.id }
             }
         }
     }
@@ -190,7 +191,7 @@ fun PhoneGame(m: Match, state: UiState, vm: AppViewModel, onBack: () -> Unit) {
 }
 
 @Composable
-private fun VersionRow(v: Video, playing: Boolean, state: UiState, best: Boolean, onClick: () -> Unit) {
+private fun VersionRow(v: Video, playing: Boolean, state: UiState, best: Boolean, tennis: Boolean = false, onClick: () -> Unit) {
     val ctx = LocalContext.current
     val src = state.feed?.sources?.get(v.src)
     val available = v.availableIn(state.country)
@@ -213,7 +214,7 @@ private fun VersionRow(v: Video, playing: Boolean, state: UiState, best: Boolean
                     modifier = Modifier.weight(1f, fill = false))
                 if (best) Pill(stringResource(R.string.best_for_you), bg = Accent, fg = Color.Black, size = 10)
             }
-            Text("${LANG_FLAGS[v.lang]?.let { flag(it) } ?: v.lang} · ${ctx.fmtLabel(v.fmt)} · ${ctx.ago(v.published)}" +
+            Text("${LANG_FLAGS[v.lang]?.let { flag(it) } ?: v.lang} · ${ctx.fmtLabel(v.fmt, tennis)} · ${ctx.ago(v.published)}" +
                 (v.views?.let { " · ${ctx.viewsLabel(it)}" } ?: ""),
                 color = Muted, fontSize = 12.sp, maxLines = 1)
             if (available == false) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
