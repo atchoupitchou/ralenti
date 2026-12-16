@@ -107,7 +107,7 @@ def same_player(written: str, draw: str) -> bool:
     Maristany Zuleta De Reales »: the same first initial and a surname word in common."""
     from .schedules import player_key
     t, f = player_key(written).split("-"), player_key(draw).split("-")
-    if t == f:
+    if t == f or sorted(t) == sorted(f):  # « Zhuoxuan Bai » is Wikipedia's « Bai Zhuoxuan »
         return True
     return bool(t[0] and f[0] and t[0][0] == f[0][0] and (set(t[1:]) & set(f[1:])) - _PARTICLES)
 
@@ -179,7 +179,7 @@ def group_matches(items, index: dict | None = None, rejected: list | None = None
                 "videos": [],
             }
             if c.league in TENNIS:  # « MS », « WS »: the men's or the women's singles, from the game's id
-                m["draw"] = fx.rsplit("-", 1)[-1][:2]
+                m["draw"] = fx.split(":", 1)[-1].split("-")[1]  # "ao:2027-WS-3-1-5"
             open_matches[key] = m
             matches.append(m)
         if any(v["id"] == r["id"] for v in m["videos"]):

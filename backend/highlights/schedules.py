@@ -5,8 +5,9 @@
 - MLS (mlssoccer.com's stats API): regular season matchdays, then the playoff rounds.
 - Saudi Pro League (the league's fantasy game): gameweeks.
 - J1 League (data.j-league.or.jp, one page for the season): rounds and kick-off times (JST).
-- The Australian Open (ausopen.com's scores API, no key): the men's and women's singles, day by day, with
-  the players' names, during the tournament only (scope's perimetre/propositions/2026-12-16-tennis-open-australie.md).
+- The Australian Open (Wikipedia's draw pages, through the MediaWiki API, CC BY-SA): the men's and women's
+  singles brackets, players and rounds, no times nor scores, during the tournament only. Tennis Australia's terms
+  forbid automated reading of its sites (scope's perimetre/propositions/2026-12-16-tennis-open-australie.md).
 
 Games land in ext_matches with the columns rounds.annotate reads from fd_matches (stage, matchday,
 our team keys), at most once an hour per competition. A failure only leaves the rounds out.
@@ -20,6 +21,8 @@ import json
 from pathlib import Path
 import os
 import logging
+import re
+import unicodedata
 import sqlite3
 import time
 import urllib.error
@@ -32,7 +35,7 @@ from .matches import EXT_PAGES, ensure_schema, team_key
 log = logging.getLogger(__name__)
 
 FETCH_EVERY = 3600
-EVERY = {"j1": 86400}  # the J.League's site: once a day is plenty
+EVERY = {"j1": 86400, "ao": 900}  # the J.League's site: once a day is plenty; Wikipedia's draws at each run
 UA = "ralenti-crawler (+https://ralenti.app)"  # Wikipedia asks for a way to reach us
 
 
@@ -337,60 +340,73 @@ def j1(now: datetime) -> list[tuple]:
     return out
 
 
-# Tennis: the organiser's draws. The events kept, their key in our match ids, and its rounds as our stages.
-AO_EVENTS = {"Men's Singles": "MS", "Women's Singles": "WS"}
-AO_ROUNDS = {"1st Round": "LAST_128", "2nd Round": "LAST_64", "3rd Round": "LAST_32", "4th Round": "LAST_16",
-             "Quarterfinals": "QUARTER_FINALS", "Semifinals": "SEMI_FINALS", "Final": "FINAL"}
-AO_DAYS = 15  # the main draw's days, from the first Sunday
+# Tennis: Wikipedia's draws (never ausopen.com: Tennis Australia's conditions of use, 3(g), forbid robots).
+AO_DRAWS = {"Men's singles": "MS", "Women's singles": "WS"}
+AO_ROUNDS = {"first round": "LAST_128", "second round": "LAST_64", "third round": "LAST_32", "fourth round": "LAST_16",
+             "quarterfinals": "QUARTER_FINALS", "semifinals": "SEMI_FINALS", "final": "FINAL"}
+# The main draw's first day (a Sunday), by year: the pages give no times, so a round's games are dated from
+# the first day it is played (11:00 in Melbourne). A video is matched to them from then, for build.INDEX_DAYS.
+AO_START = {2026: (1, 18), 2027: (1, 17)}
+AO_ROUND_DAY = {"LAST_128": 0, "LAST_64": 2, "LAST_32": 5, "LAST_16": 7, "QUARTER_FINALS": 9, "SEMI_FINALS": 11,
+                "FINAL": 13}
 _AEDT = timezone(timedelta(hours=11))  # Melbourne in January
 
 
 def player_key(name: str) -> str:
     """A player's key: the full name, in ASCII words ("Aryna Sabalenka" -> "aryna-sabalenka")."""
-    import re
-    import unicodedata
     ascii_ = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
     return "-".join(re.findall(r"[a-z0-9]+", ascii_))
 
 
 def ao_active(now: datetime) -> bool:
-    """From the draw (a few days before the first Sunday) to the week after the final: the API is asked
+    """From the draw (a few days before the first Sunday) to the week after the final: Wikipedia is asked
     nothing the rest of the year."""
-    return (now.month, now.day) >= (1, 10) and (now.month, now.day) <= (2, 7)
+    return (1, 10) <= (now.month, now.day) <= (2, 7)
+
+
+def _bracket_player(cell: str) -> str | None:
+    """A bracket place -> the player's name, from the link's page (« [[Carlos Alcaraz|C Alcaraz]] », without
+    « (tennis) »); None for a place still empty or a bye."""
+    m = re.search(r"\[\[([^\]|]+)", cell)
+    return re.sub(r"\s*\([^)]*\)$", "", m.group(1)).strip() if m else None
+
+
+def ao_draw(wikitext: str, year: int, draw: str) -> list[tuple]:
+    """A draw page's brackets -> its games, each between the players of a pair of places (RD1-team01 and
+    RD1-team02 ...), once both are known."""
+    month, day = AO_START[year]
+    first = datetime(year, month, day, 11, tzinfo=_AEDT)
+    out = []
+    for n, body in enumerate(re.split(r"\{\{\d+TeamBracket", wikitext)[1:]):
+        body = body.split("\n}}", 1)[0]
+        names = {k: AO_ROUNDS.get(v.strip().lower()) for k, v in re.findall(r"^\| *RD(\d+) *= *(.+)$", body, re.M)}
+        places: dict[tuple, str | None] = {}
+        for rd, place, cell in re.findall(r"^\| *RD(\d+)-team(\d+) *=(.*)$", body, re.M):
+            places[(rd, int(place))] = _bracket_player(cell)
+        for (rd, place), home in places.items():
+            stage, away = names.get(rd), places.get((rd, place + 1))
+            if place % 2 == 0 or not stage or not home or not away:
+                continue
+            kickoff = int((first + timedelta(days=AO_ROUND_DAY[stage])).timestamp())
+            out.append((f"{year}-{draw}-{n}-{rd}-{place}", kickoff, None, stage,
+                        [player_key(home), home], [player_key(away), away]))
+    return out
 
 
 def ao(now: datetime, year: int | None = None) -> list[tuple]:
-    """Both singles draws' games, day by day until the first day with none (the days to come), each with
-    its round and start (Melbourne time; the day's first start, 11:00, until it has begun)."""
+    """Both singles draws, from their Wikipedia pages (two reads)."""
     year = year or now.year
+    if year not in AO_START:
+        log.warning("schedule ao: no first day for %d in AO_START", year)
+        return []
     out = []
-    for day in range(1, AO_DAYS + 1):
-        try:
-            j = _get(f"https://prod-scores-api.ausopen.com/year/{year}/period/MD/day/{day}/results")
-        except urllib.error.HTTPError as exc:
-            if exc.code == 404:
-                break
-            raise
-        if not j.get("matches"):  # {"error": {"heading": "No Results"}}: not played yet
-            break
-        events = {e["uuid"]: AO_EVENTS.get(e["name"]) for e in j.get("events", [])}
-        rounds = {r["uuid"]: AO_ROUNDS.get(r["name"]) for r in j.get("rounds", [])}
-        players = {p["uuid"]: p["full_name"] for p in j.get("players", [])}
-        teams = {t["uuid"]: t.get("players") or [] for t in j.get("teams", [])}
-        for m in j["matches"]:
-            draw = events.get(m.get("event_uuid"))
-            sides = [teams.get(t.get("team_id"), []) for t in m.get("teams", [])]
-            if not draw or len(sides) != 2 or any(len(p) != 1 or p[0] not in players for p in sides):
-                continue  # another event, or a player still to come (a bye, "TBC")
-            hm = (m.get("actual_start_time") or "11:00").split(":")
-            try:
-                start = datetime.fromisoformat(m["date"]).replace(hour=int(hm[0]), minute=int(hm[1]), tzinfo=_AEDT)
-            except (KeyError, ValueError, IndexError):
-                continue
-            home, away = (players[p[0]] for p in sides)
-            out.append((f"{year}-{m['match_id']}", int(start.timestamp()), None, rounds.get(m.get("round_id")),
-                        [player_key(home), home], [player_key(away), away]))
-        time.sleep(0.5)
+    for title, draw in AO_DRAWS.items():
+        q = urllib.parse.urlencode({"action": "parse", "page": f"{year} Australian Open – {title}", "prop": "wikitext",
+                                    "format": "json", "formatversion": 2, "redirects": 1})
+        j = _get(f"https://en.wikipedia.org/w/api.php?{q}")
+        if "parse" not in j:  # {"error": {"code": "missingtitle"}}: no page yet
+            continue
+        out += ao_draw(j["parse"]["wikitext"], year, draw)
     return out
 
 

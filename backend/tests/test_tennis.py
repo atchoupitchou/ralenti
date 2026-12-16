@@ -6,7 +6,7 @@ from highlights import build, crawl
 from highlights.catalog import SOURCES_BY_KEY
 from highlights.classify import classify
 from highlights.matches import ensure_schema
-from highlights.schedules import player_key
+from highlights.schedules import ao_draw, player_key
 
 AO = SOURCES_BY_KEY["ausopen"]
 JAN20 = int(datetime(2026, 1, 20, 2, tzinfo=timezone.utc).timestamp())
@@ -36,8 +36,8 @@ def test_names():
 def _db():
     db = crawl.connect(":memory:")
     ensure_schema(db)
-    for gid, stage, home, away in (("2026-WS117", "LAST_128", "Coco Gauff", "Kamilla Rakhimova"),
-                                   ("2026-MS101", "LAST_128", "Aleksandr Shevchenko", "Elias Ymer")):
+    for gid, stage, home, away in (("2026-WS-1-1-17", "LAST_128", "Coco Gauff", "Kamilla Rakhimova"),
+                                   ("2026-MS-1-1-1", "LAST_128", "Aleksandr Shevchenko", "Elias Ymer")):
         db.execute("INSERT INTO ext_matches (id, league, kickoff, stage, home_key, away_key, updated, home_name, "
                    "away_name) VALUES (?,?,?,?,?,?,?,?,?)",
                    (f"ao:{gid}", "ao", JAN20, stage, player_key(home), player_key(away), 0, home, away))
@@ -73,3 +73,33 @@ def test_no_draw_no_game():
     ensure_schema(db)
     _video(db, "a", "Coco Gauff v Kamilla Rakhimova Highlights | Australian Open 2026 First Round")
     assert build.group_matches(build._classified_videos(db, 0), build.fixtures(db), []) == []
+
+
+def test_names_in_chinese_order():
+    assert build.same_player("Zhuoxuan Bai", "Bai Zhuoxuan")
+
+
+WIKI = """{{8TeamBracket-Tennis5
+| RD1=Quarterfinals
+| RD2=Semifinals
+| RD1-team1='''{{flagicon|ESP}} [[Carlos Alcaraz]]'''
+| RD1-team2={{flagicon|AUS}} [[Alex de Minaur]]
+| RD1-team3={{flagicon|USA}} [[Tommy Paul (tennis)|T Paul]]
+| RD1-team4='''{{flagicon|CHN}} [[Bai Zhuoxuan|Z Bai]]'''
+| RD2-team1={{flagicon|ESP}} [[Carlos Alcaraz]]
+| RD2-team2=
+}}
+{{16TeamBracket-Compact-Tennis3
+| RD1=First round
+| RD1-team01={{flagicon|}} [[Aryna Sabalenka|A Sabalenka]]
+| RD1-team02={{flagicon|FRA}} [[Tiantsoa Rakotomanga Rajaonah|T Rakotomanga Rajaonah]]
+}}"""
+
+
+def test_wikipedia_draw():
+    games = ao_draw(WIKI, 2026, "MS")
+    assert [(g[0], g[3], g[4][1], g[5][1]) for g in games] == [
+        ("2026-MS-0-1-1", "QUARTER_FINALS", "Carlos Alcaraz", "Alex de Minaur"),
+        ("2026-MS-0-1-3", "QUARTER_FINALS", "Tommy Paul", "Bai Zhuoxuan"),
+        ("2026-MS-1-1-1", "LAST_128", "Aryna Sabalenka", "Tiantsoa Rakotomanga Rajaonah")]  # the semi: one player yet
+    assert games[2][1] == int(datetime(2026, 1, 18, 0, tzinfo=timezone.utc).timestamp())  # 11:00 in Melbourne

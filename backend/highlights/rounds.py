@@ -137,6 +137,7 @@ def annotate(db: sqlite3.Connection, feed: dict, now: int) -> None:
                 for key in (r[4], r[5]):
                     fd_leagues[r[0]][key] = team_name(r[0], key)
 
+    from .build import TENNIS
     nba = nba_rounds([m for m in feed["matches"] if m["league"] == "nba" and "teams" in m])
     for m in feed["matches"]:
         if "teams" not in m:
@@ -148,7 +149,7 @@ def annotate(db: sqlite3.Connection, feed: dict, now: int) -> None:
             games = [(k, r) for k, r in by_pair.get((m["league"], frozenset(m["teams"])), [])
                      if k + _FD_FROM <= m["date"] <= k + _FD_UNTIL]
             rnd = max(games, key=lambda g: g[0])[1] if games else None
-            if games:  # the organiser's kick-off time, for the apps' dates
+            if games and m["league"] not in TENNIS:  # the organiser's kick-off time, for the apps' dates (tennis: none)
                 m["kickoff"] = max(g[0] for g in games)
         if not rnd:  # a calendar typed in by hand, for leagues no API numbers
             rnd = calendars.round_for(m["league"], m["teams"], m["date"])
@@ -159,7 +160,7 @@ def annotate(db: sqlite3.Connection, feed: dict, now: int) -> None:
 
     # Clubs: football-data.org's, else those of our games this season (all of them, not only
     # the feed's ten days: the history is in the database).
-    from .build import TENNIS, _classified_videos
+    from .build import _classified_videos
     nowdt = datetime.fromtimestamp(now, timezone.utc)
     seen: dict[str, Counter] = defaultdict(Counter)
     since = min(season_start(lg, nowdt) for lg in SIZES)
