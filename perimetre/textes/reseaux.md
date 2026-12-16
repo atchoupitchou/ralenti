@@ -7,6 +7,9 @@ l'autre en anglais, ou un seul compte en anglais si l'utilisateur préfère comm
 - **Jamais de score**, ni de buteur, ni d'adjectif qui le trahit (« renversant », « festival »).
 - **Le lien** mène à la page de match de Ralenti, jamais à YouTube.
 - **Le message est factuel** et toujours construit pareil.
+- **Un seul mot-dièse**, celui de la compétition, à la place de son nom en ligne 2
+  (« #Ligue1 · Journée 14 ») ; jamais de sigles de clubs. Threads ne garde qu'un sujet par
+  message, et une série de mots-dièses fait robot (l'utilisateur en direct à android, 16 déc.).
 - **Pas plus de 2 messages par quart d'heure et par compte.** Au-delà, les matchs passent dans
   le récapitulatif du soir.
 - **Pas de réponse automatique** : seulement à qui mentionne le compte, et ce sont des humains
@@ -30,7 +33,7 @@ défaut, il part 3 heures après la fin du match, avec ce qui existe.
 ### Français
 ```
 Résumé {domicile} – {extérieur}
-{compétition} · {journée ou phase}
+#{compétition} · {journée ou phase}
 
 {n} versions, dont {m} visibles en France.
 {lien}
@@ -41,7 +44,7 @@ Si aucune version n'est visible en France :
 ### Anglais
 ```
 {home} vs {away} highlights
-{competition} · {matchday or round}
+#{competition} · {matchday or round}
 
 {n} versions, {m} watchable in the UK.
 {link}
