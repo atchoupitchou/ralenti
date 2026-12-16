@@ -1987,7 +1987,9 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
     for k, (label, gs) in enumerate([] if days else rounds.items()):
         best_g = must_see(gs)
         hl = (f'<a href="{P()}/match/{league}/{best_g["slug"]}/">{e(game_name(best_g))}</a>' if best_g else "")
-        grid = '<div class="g">' + "".join(row(league, g) for g in gs) + "</div>"
+        # A night in the order of its tip-offs, as on the match page (UX)
+        grid = '<div class="g">' + "".join(row(league, g) for g in (sorted(gs, key=lambda g: g["date"]) if is_night(gs[0])
+                                                                    else gs)) + "</div>"
         if k == 0:
             parts.append(f'<section class="rd" id="{anchor(label)}"{cup_of(gs)}><div class="rh"><h2>{e(label)}</h2>'
                          f'<span>{round_stats(gs)}{tz_label()}</span></div>'
@@ -2653,6 +2655,9 @@ def team_page(slug: str, name: str, games: list[dict], upcoming: list[dict], ima
              + "".join(f'<button data-lg="{lg}" aria-pressed="false">{dot(lg)}{e(names[lg][0])} · {counts[lg]}</button>'
                        for lg in leagues if counts[lg]) + "</div>") if len([lg for lg in leagues if counts[lg]]) > 1 else ""
     head, sub = e(tt("h1", name)), ""
+
+    def mark(g: dict) -> str:  # on a franchise's page the dot tells the NBA Cup's games apart (UX), else the league
+        return (dot("nba") if (g.get("round") or {}).get("cup") else "") if franchise else dot(g["league"])
     if franchise:  # the big sigle, « Résumés des Lakers », the full name and the record (UX)
         key = (games + upcoming)[0][(games + upcoming)[0]["_side"]]["key"]
         cup = sum(1 for g in games if (g.get("round") or {}).get("cup"))
@@ -2676,7 +2681,7 @@ def team_page(slug: str, name: str, games: list[dict], upcoming: list[dict], ima
     for i, g in enumerate(nxt):
         d = when(g["date"])
         label = tt("next") if i == 0 else tt("then")
-        boxes += (f'<div class="nx{" two" if i else ""}"><small>{e(label)} · {dot(g["league"])}{e(names[g["league"]][0])}</small>'
+        boxes += (f'<div class="nx{" two" if i else ""}"><small>{e(label)} · {mark(g)}{e(names[g["league"]][0])}</small>'
                   f'<b>{e(g["home"]["name"])} – {e(g["away"]["name"])}</b><span>{ttime(g["league"], g, "long", e(kickoff(g["date"])))}'
                   + (f' · <em>{e(tt("eta", lang=lang_in(LANG.get(vlang(), vlang())), when=w))}</em>'
                      if (w := eta_of(g, lags, games)) else "") + '</span></div>')
@@ -2700,7 +2705,7 @@ def team_page(slug: str, name: str, games: list[dict], upcoming: list[dict], ima
             lgs = g["league"] + (" cup" if (g.get("round") or {}).get("cup") else "")
             rows.append(f'<a class="tr" data-lg="{lgs}" href="{P()}/match/{g["league"]}/{g["slug"]}/">'
                         f'<span class="t">{ttime(g["league"], g, "dshm", f"{day_short(d)} {d.day} · {hm(d)}")}</span>'
-                        f'<span class="c" title="{e(names[g["league"]][0])}" data-when="{e(when_txt)}">{dot(g["league"])}'
+                        f'<span class="c" title="{e(names[g["league"]][0])}" data-when="{e(when_txt)}">{mark(g)}'
                         f'<span class="cn">{e(names[g["league"]][0])}</span></span>'
                         f'<span class="h{me_h}">{e(g["home"]["name"])}</span>'
                         f'<span class="s">{"–" if h is None else score(h, a)}</span>'
