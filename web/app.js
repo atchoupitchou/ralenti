@@ -1142,7 +1142,7 @@
       var src = source(v.src), blocked = availableIn(v, prefs.country) === false;
       heroBox.appendChild(el("div", { class: "l1" },
         tvState.league ? null : el("span", { class: "lchip", style: "background:" + safeColor(lg.color) }, lg.name),
-        el("span", { class: "when" }, kickLabel(m))));
+        el("span", { class: "when" }, (isTennis(m) ? tennisLine(m) + " · " : "") + kickLabel(m))));
       heroBox.appendChild(el("div", { class: "l2" }, crest(m.home, teamOf(m, 0)), el("span", null, m.home), el("i", null, "VS"), crest(m.away, teamOf(m, 1)), el("span", null, m.away)));
       // Channel, spoken language (a voice and a flag), length: a dot only between two of them (UX).
       var facts = [src.official ? null : el("span", null, src.short || src.name),
@@ -1249,7 +1249,7 @@
     var lg = leaguesByKey[m.league] || { name: m.league, color: "#888" };
     var blocked = availableIn(v, prefs.country) === false;
     var src = source(v.src);
-    var line = (isTennis(m) ? [tennisLine(m)] : src.official ? [] : [src.short || src.name]).concat([kickLabel(m)]).join(" · ");
+    var line = (isTennis(m) ? [roundLabel(m)] : src.official ? [] : [src.short || src.name]).concat([kickLabel(m)]).join(" · ");
     return button({ class: "tvc", "data-key": "m-" + m.id, "data-id": m.id, onclick: function () { go("#/m/" + encodeURIComponent(m.id)); } },
       el("div", { class: "pic" }, thumbImg(v.id, m),
         showLeague ? el("span", { class: "lchip", style: "background:" + safeColor(lg.color) }, lg.name) : null,
@@ -1889,8 +1889,8 @@
         var blocked = !best;
         return el("a", { class: "mini focusable" + (blocked ? " bl" : ""), href: "#/m/" + encodeURIComponent(x.id), "data-key": "mini-" + x.id },
           el("div", { class: "th" }, thumbImg((best || ranked(x)[0]).id, x), blocked ? el("span", { class: "lk", html: ICON.lock }) : null),
-          el("div", { class: "sc" }, el("span", null, x.home),
-            x.score && !noSpoil() ? el("b", null, x.score.home + "–" + x.score.away) : el("i", null, "–"), el("span", null, x.away)),
+          el("div", { class: "sc" }, el("span", null, sideName(x, 0)),
+            x.score && !noSpoil() ? el("b", null, x.score.home + "–" + x.score.away) : el("i", null, "–"), el("span", null, sideName(x, 1))),
           el("div", { class: "mt" }, kickLabel(x) + " · " + (x.videos.length > 1 ? t("versions_n", x.videos.length) : t("web_one_version"))
             + (blocked ? " · " + lowerFirst(t("not_here")) : "")));
       })));
