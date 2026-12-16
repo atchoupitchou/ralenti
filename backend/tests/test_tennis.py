@@ -67,6 +67,7 @@ def test_draw_games():
     gauff = by[("Coco Gauff", "Kamilla Rakhimova")]
     assert gauff["draw"] == "WS" and gauff["teams"] == ["coco-gauff", "kamilla-rakhimova"]
     assert [v["id"] for v in gauff["videos"]] == ["a", "b"] and gauff["short"] == ["Gauff", "Rakhimova"]
+    assert gauff["round"] == {"stage": "LAST_128"}
     ymer = by[("Aleksandr Shevchenko", "Elias Ymer")]
     assert ymer["draw"] == "MS" and ymer["short"] == ["Shevchenko", "Ymer"]
     assert {r[0] for r in rejected} == {"d", "e", "f"}

@@ -335,4 +335,16 @@
     <string name="vpn_opens_from">Opens from %1$s, or from a match page</string>
     <string name="country_word">Country</string>
     <string name="see_other_country">Watch from another country</string>
+    <!-- Tennis (Australian Open 2027): the cards' bottom line « Quart de finale · Dames », in the singular -->
+    <string name="sport_tennis">Tennis</string>
+    <string name="league_ao">Australian Open</string>
+    <string name="draw_ms">Men</string>
+    <string name="draw_ws">Women</string>
+    <string name="tennis_round_last_128">1st round</string>
+    <string name="tennis_round_last_64">2nd round</string>
+    <string name="tennis_round_last_32">3rd round</string>
+    <string name="tennis_round_last_16">4th round</string>
+    <string name="tennis_round_quarter_finals">Quarter-final</string>
+    <string name="tennis_round_semi_finals">Semi-final</string>
+    <string name="tennis_round_final">Final</string>
 </resources>

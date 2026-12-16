@@ -114,21 +114,20 @@ def same_player(written: str, draw: str) -> bool:
     return bool(t[0] and f[0] and t[0][0] == f[0][0] and (set(t[1:]) & set(f[1:])) - _PARTICLES)
 
 
-def tennis_fixture(index: dict, league: str, c, published: int) -> tuple[str, tuple, tuple] | None:
+def tennis_fixture(index: dict, league: str, c, published: int) -> tuple[str, tuple, tuple, str] | None:
     """The draw's game of a tennis video: its two players, its round if the title names one, begun less than
-    INDEX_DAYS before. Returns the game's id, the players' keys and their surnames, in the draw's order: the
-    titles often put the winner first (UX)."""
+    INDEX_DAYS before. Returns the game's id, the players' keys and their surnames, in the draw's order (the
+    titles often put the winner first, UX), and its round."""
     a, b = c.teams
     fits = []
     for kickoff, i, stage, (hk, hn), (ak, an), short in index.get((league, None), ()):
         if not 0 <= published - kickoff <= INDEX_DAYS * 86400 or (c.stage and stage and c.stage != stage):
             continue
         if (same_player(a, hn) and same_player(b, an)) or (same_player(a, an) and same_player(b, hn)):
-            fits.append((kickoff, i, (hk, ak), short))
+            fits.append((kickoff, i, (hk, ak), short, stage))
     if not fits:
         return None
-    _, i, keys, short = max(fits)
-    return i, keys, short
+    return max(fits)[1:]
 
 
 def fixture_of(index: dict, league: str, teams, published: int) -> str | None:
@@ -182,6 +181,7 @@ def group_matches(items, index: dict | None = None, rejected: list | None = None
             if c.league in TENNIS:  # « MS », « WS »: the men's or the women's singles, from the game's id
                 m["draw"] = fx.split(":", 1)[-1].split("-")[1]  # "ao:2027-WS-3-1-5"
                 m["short"] = list(found[2])  # the cards' names: « Alcaraz – Djokovic »
+                m["round"] = {"stage": found[3]}  # the draw's: rounds.annotate leaves tennis alone
             open_matches[key] = m
             matches.append(m)
         if any(v["id"] == r["id"] for v in m["videos"]):

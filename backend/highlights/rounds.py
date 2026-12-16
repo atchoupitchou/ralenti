@@ -140,7 +140,7 @@ def annotate(db: sqlite3.Connection, feed: dict, now: int) -> None:
     from .build import TENNIS
     nba = nba_rounds([m for m in feed["matches"] if m["league"] == "nba" and "teams" in m])
     for m in feed["matches"]:
-        if "teams" not in m:
+        if "teams" not in m or m["league"] in TENNIS:  # tennis: the round comes with the draw's game (build)
             continue
         if m["league"] == "nba":
             rnd = nba.get(m["id"])
@@ -149,7 +149,7 @@ def annotate(db: sqlite3.Connection, feed: dict, now: int) -> None:
             games = [(k, r) for k, r in by_pair.get((m["league"], frozenset(m["teams"])), [])
                      if k + _FD_FROM <= m["date"] <= k + _FD_UNTIL]
             rnd = max(games, key=lambda g: g[0])[1] if games else None
-            if games and m["league"] not in TENNIS:  # the organiser's kick-off time, for the apps' dates (tennis: none)
+            if games:  # the organiser's kick-off time, for the apps' dates
                 m["kickoff"] = max(g[0] for g in games)
         if not rnd:  # a calendar typed in by hand, for leagues no API numbers
             rnd = calendars.round_for(m["league"], m["teams"], m["date"])

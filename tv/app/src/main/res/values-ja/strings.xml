@@ -322,4 +322,16 @@
     <string name="vpn_opens_from">%1$s、または試合のページから開きます</string>
     <string name="country_word">国</string>
     <string name="see_other_country">別の国から見る</string>
+    <!-- Tennis (Australian Open 2027): the cards' bottom line « Quart de finale · Dames », in the singular -->
+    <string name="sport_tennis">テニス</string>
+    <string name="league_ao">全豪オープン</string>
+    <string name="draw_ms">男子</string>
+    <string name="draw_ws">女子</string>
+    <string name="tennis_round_last_128">1回戦</string>
+    <string name="tennis_round_last_64">2回戦</string>
+    <string name="tennis_round_last_32">3回戦</string>
+    <string name="tennis_round_last_16">4回戦</string>
+    <string name="tennis_round_quarter_finals">準々決勝</string>
+    <string name="tennis_round_semi_finals">準決勝</string>
+    <string name="tennis_round_final">決勝</string>
 </resources>

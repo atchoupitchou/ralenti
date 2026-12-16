@@ -323,4 +323,16 @@
     <string name="vpn_opens_from">Mở từ %1$s, hoặc từ trang của một trận đấu</string>
     <string name="country_word">Quốc gia</string>
     <string name="see_other_country">Xem từ nước khác</string>
+    <!-- Tennis (Australian Open 2027): the cards' bottom line « Quart de finale · Dames », in the singular -->
+    <string name="sport_tennis">Quần vợt</string>
+    <string name="league_ao">Úc Mở rộng</string>
+    <string name="draw_ms">Nam</string>
+    <string name="draw_ws">Nữ</string>
+    <string name="tennis_round_last_128">Vòng 1</string>
+    <string name="tennis_round_last_64">Vòng 2</string>
+    <string name="tennis_round_last_32">Vòng 3</string>
+    <string name="tennis_round_last_16">Vòng 4</string>
+    <string name="tennis_round_quarter_finals">Tứ kết</string>
+    <string name="tennis_round_semi_finals">Bán kết</string>
+    <string name="tennis_round_final">Chung kết</string>
 </resources>
