@@ -156,7 +156,7 @@ def test_schedules_before_the_details_column():
     db.execute("CREATE TABLE ext_matches (id TEXT PRIMARY KEY, league TEXT, kickoff INTEGER, home_key TEXT, "
                "away_key TEXT, stage TEXT, home_name TEXT, away_name TEXT)")
     db.execute("INSERT INTO ext_matches VALUES ('mls:1', 'mls', 100, 'CLB', 'MIA', NULL, NULL, NULL)")
-    assert build.fixtures(db) == {("mls", frozenset(("CLB", "MIA"))): [(100, "mls:1")]}
+    assert build.fixtures(db) == {("mls", frozenset(("CLB", "MIA"))): [(100, "mls:1", "CLB")]}
 
 
 def test_tournament_tile_only_with_games():

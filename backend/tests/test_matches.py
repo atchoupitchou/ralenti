@@ -320,3 +320,16 @@ def test_a_channel_the_embedded_player_refuses_is_embed_false():
              for i, src in enumerate(["ligue1", "daznfr"])]
     games = group_matches(items, {}, [])
     assert [(v["src"], v.get("embed", True)) for v in games[0]["videos"]] == [("ligue1", False), ("daznfr", True)]
+
+
+def test_index_mode_home_club_from_the_schedule():
+    # « Spurs at Cavaliers »: the titles put the visitors first; the schedule knows Cleveland is at home
+    from highlights.build import group_matches
+    from highlights.classify import Classified
+    t0 = 1_797_300_000
+    index = {("nba", frozenset(("SAS", "CLE"))): [(t0, "nba:1", "CLE")]}
+    items = [({"id": f"v{i}", "source": "nba", "title": "SPURS at CAVALIERS", "published": t0 + 3 * 3600 + i,
+               "enriched": 0, "duration": None, "views": None, "region": None, "embeddable": None},
+              Classified(league="nba", teams=("SAS", "CLE"), lang="en", fmt="highlights")) for i in range(2)]
+    [game] = group_matches(items, index, [])
+    assert game["teams"] == ["CLE", "SAS"] and game["kickoff"] == t0 and "_home" not in game

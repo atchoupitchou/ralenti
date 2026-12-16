@@ -99,7 +99,7 @@ def fixtures(db: sqlite3.Connection) -> dict[tuple, list[tuple[int, str]]]:
             TEAMS.setdefault(league, {})[home] = (home_name,)
             TEAMS[league][away] = (away_name,)
         elif league in INDEX_LEAGUES and home and away:
-            out.setdefault((league, frozenset((home, away))), []).append((kickoff, i))
+            out.setdefault((league, frozenset((home, away))), []).append((kickoff, i, home))
     return out
 
 
@@ -132,11 +132,15 @@ def tennis_fixture(index: dict, league: str, c, published: int) -> tuple[str, tu
     return max(fits)[1:]
 
 
-def fixture_of(index: dict, league: str, teams, published: int) -> str | None:
-    """The fixture a video belongs to: its two clubs, out after the kickoff and less than INDEX_DAYS after."""
-    fits = [(kickoff, i) for kickoff, i in index.get((league, frozenset(teams)), ())
+def fixture_of(index: dict, league: str, teams, published: int) -> tuple[str, int, str | None] | None:
+    """The fixture a video belongs to: its two clubs, out after the kickoff and less than INDEX_DAYS after.
+    Returns its id, its kickoff and its home club (the schedule's, not the title's: « Spurs at Cavaliers »)."""
+    fits = [(kickoff, i, (home or [None])[0]) for kickoff, i, *home in index.get((league, frozenset(teams)), ())
             if 0 <= published - kickoff <= INDEX_DAYS * 86400]
-    return max(fits)[1] if fits else None  # two meetings in a week (EuroLeague play-offs): the latest begun
+    if not fits:
+        return None
+    kickoff, i, home = max(fits)  # two meetings in a week (EuroLeague play-offs): the latest begun
+    return i, kickoff, home
 
 
 def group_matches(items, index: dict | None = None, rejected: list | None = None) -> list[dict]:
@@ -146,7 +150,7 @@ def group_matches(items, index: dict | None = None, rejected: list | None = None
     matches = []
     indexed = {k[0] for k in index or ()}
     for r, c in items:
-        found = None
+        found = fixture = None
         if c.league in TENNIS:  # no game without the draw's: the names as written are no keys
             found = tennis_fixture(index or {}, c.league, c, r["published"])
             if found is None:
@@ -156,7 +160,8 @@ def group_matches(items, index: dict | None = None, rejected: list | None = None
             c = dataclasses.replace(c, teams=found[1])
         key = (c.league, *sorted(c.teams))
         if c.league in indexed or found:
-            fx = found[0] if found else fixture_of(index, c.league, c.teams, r["published"])
+            fixture = None if found else fixture_of(index, c.league, c.teams, r["published"])
+            fx = found[0] if found else fixture and fixture[0]
             if fx is None:
                 if rejected is not None:
                     rejected.append((r["id"], c.league, r["title"]))
@@ -184,6 +189,8 @@ def group_matches(items, index: dict | None = None, rejected: list | None = None
                 m["draw"] = fx.split(":", 1)[-1].split("-")[1]  # "ao:2027-WS-3-1-5"
                 m["short"] = list(found[2])  # the cards' names: « Alcaraz – Djokovic »
                 m["round"] = {"stage": found[3]}  # the draw's: rounds.annotate leaves tennis alone
+            if fixture:  # the schedule knows who is at home, and when the game began
+                m["kickoff"], m["_home"] = fixture[1], fixture[2]
             open_matches[key] = m
             matches.append(m)
         if any(v["id"] == r["id"] for v in m["videos"]):
@@ -205,6 +212,8 @@ def group_matches(items, index: dict | None = None, rejected: list | None = None
     for m in matches:  # display the order most versions use (home team first)
         orders = m.pop("_orders")
         home, away = max(orders, key=orders.count)  # a tie: the first video's order, the same at every run
+        if m.pop("_home", None) == away:  # the schedule's home club, whatever the titles say (« A at B »)
+            home, away = away, home
         m["home"], m["away"] = team_name(m["league"], home), team_name(m["league"], away)
         m["teams"] = [home, away]  # catalog keys ("league:KEY" in the cups), for the club filter
     return matches
