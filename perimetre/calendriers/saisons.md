@@ -47,17 +47,35 @@ servir. Étude liée : `perimetre/etudes/2026-12-16-cycle-annuel.md`.
 
 | Tournoi | Dates | Remarques |
 |---|---|---|
-| Open d'Australie (tennis) | ≈ 18-31 janv. | 4e sport : jamais étudié |
+| Open d'Australie (tennis) | **17-31 janv.** | voir la section Tennis |
 | Ligue des nations, phase finale | ≈ juin | déjà suivie (`unl`) |
 | Coupe d'Afrique des nations (Kenya, Ouganda, Tanzanie) | **19 juin – 17 juil.** | 48 équipes ; dernière édition une année impaire |
 | Gold Cup (Concacaf) | ≈ juin-juil. | dates à trouver |
 | Coupe du monde féminine (Brésil) | **24 juin – 25 juil.** | réservée au projet Ralentie (sport féminin) ; dans Ralenti si Ralentie n'a pas commencé en février 2027 |
-| Roland-Garros, Wimbledon, US Open | ≈ fin mai – début juin, ≈ fin juin – mi-juil., ≈ fin août – mi-sept. | tennis |
+| Roland-Garros, Wimbledon, US Open | **23 mai – 6 juin, 28 juin – 11 juil., 29 août – 12 sept.** | voir la section Tennis |
 | Tour de France | ≈ juillet | cyclisme |
 | Coupe du monde de basket (Qatar) | ≈ 27 août – 12 sept. | à confirmer |
 | Coupe du monde de rugby (Australie) | **1er oct. – 13 nov.** | |
 | Coupe d'Asie (Arabie saoudite) | **23 déc. 2027 – 21 janv. 2028** | déplacée en nov. 2026 (attaques sur Riyad) ; FIFA doit valider |
 | Championnat du monde de fléchettes PDC | ≈ mi-déc. – 3 janv. chaque année | rendez-vous des fêtes au Royaume-Uni, aux Pays-Bas, en Allemagne |
+
+## Tennis (pas suivi ; étude `etudes/2026-12-16-tennis.md`)
+
+Circuit ATP 2027 : 59 tournois. On donne la date de début ; un Masters 1000 dure 8 à 12 jours, un
+ATP 500 ou 250 une semaine. Les dates de fin manquent souvent dans les sources : à vérifier sur
+atptour.com.
+
+| Catégorie | Tournois 2027 |
+|---|---|
+| Grands Chelems | Open d'Australie 17-31 janv. ; Roland-Garros 23 mai – 6 juin ; Wimbledon 28 juin – 11 juil. ; US Open 29 août – 12 sept. |
+| Masters 1000 | Indian Wells 3-13 mars ; Miami 17-28 mars ; Monte-Carlo 4-11 avr. ; Madrid 21 avr. – 2 mai ; Rome 5-16 mai ; Canada (Toronto) 1er-12 août ; Cincinnati 12-23 août ; Shanghai 6-17 oct. ; Paris à partir du 1er nov. |
+| ATP Finals | Turin, 14-21 nov. ; Next Gen ATP Finals la semaine du 13 déc. (ville non annoncée) |
+| ATP 500 | Dallas et Rotterdam 8 févr. ; Doha et Rio 15 févr. ; Dubaï et Acapulco 22 févr. ; Barcelone et Munich 12 avr. ; Hambourg 16 mai ; Halle et Queen's 14 juin ; Washington 26 juil. ; Tokyo et Pékin 29 sept. ; Bâle et Vienne 25 oct. |
+| Épreuves par équipes | United Cup (Perth, Sydney) dès le 1er janv. ; Coupe Davis : qualifications ≈ 5 févr. et 17 sept., finale à Bologne la semaine du 22 nov. ; Laver Cup (Los Angeles) 24-26 sept. |
+| ATP 250 (29) | janv. Brisbane, Hong Kong, Adélaïde, Auckland ; févr. Montpellier, Buenos Aires, Delray Beach, Santiago ; fin mars Bucarest, Houston, Marrakech ; mai Genève ; juin 's-Hertogenbosch, Stuttgart, Majorque, Eastbourne ; juil. Båstad, Gstaad, Umag, Kitzbühel, Estoril, Los Cabos ; août Winston-Salem ; sept. Chengdu, Hangzhou ; oct. Almaty, Stockholm, Lyon ; nov. Bruxelles |
+| WTA 1000 (réserve Ralentie) | Doha 7 févr. ; Dubaï 14 févr. ; Indian Wells 3 mars ; Miami 16 mars ; Madrid 20 avr. ; Rome 4 mai ; Montréal 1er août ; Cincinnati 12 août ; Pékin 29 sept. ; Wuhan 11 oct. ; WTA Finals à Charlotte la semaine du 8 nov. |
+
+Trou de l'été : du 12 au 25 juillet, il n'y a que des ATP 250.
 
 ## Coupures internationales des clubs (football)
 
@@ -78,5 +96,6 @@ matchs de sélections (éliminatoires de l'Euro 2028, amicaux) prennent la place
 - Coupe d'Asie : [Saudi Gazette](https://saudigazette.com.sa/article/665950/saudi-arabia/afc-asian-cup-saudi-arabia-2027-rescheduled-to-december-2027january-2028), [Al Jazeera](https://www.aljazeera.com/amp/sports/2026/11/3/afc-reschedules-asian-cup-2027-in-saudi-arabia-amid-regional-conflict)
 - Coupe du monde féminine : [FIFA](https://inside.fifa.com/en/news/womens-world-cup-2027-brazil-maracana-match-schedule-unveiled)
 - Coupe du monde de rugby : [World Rugby](https://www.world.rugby/news/1020949/mens-rugby-world-cup-2027-schedule-revealed-with-first-tickets-available-from-18-february)
+- Tennis : [Tennis Majors, calendriers ATP et WTA 2027](https://www.tennismajors.com/atp/atp-and-wta-2027-calendars-all-the-tournaments-and-dates-of-the-season-868131.html), [Dongqiudi](https://m.dongqiudi.com/en/news/180396)
 - J1, MLS, Liga MX : nos propositions `2026-12-09-japon-coree.md`, `2026-12-08-ameriques.md`,
   `2026-12-14-chaines-ligues-une-version.md`
