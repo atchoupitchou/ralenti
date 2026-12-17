@@ -62,7 +62,8 @@ def message(p: dict) -> str:
         count = f"{n} versions ; aucune ne passe en France sans VPN."
     else:
         count = f"{n} versions, dont {m} visible{'s' if m > 1 else ''} en France."
-    return f"Résumé {p['home']} – {p['away']}\n{'#' + TAGS[p['league']] if p['league'] in TAGS else p['league_name']} · {p['round']}\n\n{count}\n{p['url']}"
+    name = f"{p['away']} @ {p['home']}" if p["league"] == "nba" else f"{p['home']} – {p['away']}"  # the NBA's own order
+    return f"Résumé {name}\n{'#' + TAGS[p['league']] if p['league'] in TAGS else p['league_name']} · {p['round']}\n\n{count}\n{p['url']}"
 
 
 def nba_top4() -> set[str]:

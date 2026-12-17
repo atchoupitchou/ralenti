@@ -236,7 +236,7 @@ fun PlayerScreen(
             override fun onStop() { done = true; closeCb() }
         })
         session.setMetadata(android.media.MediaMetadata.Builder()
-            .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, versus(match.home, match.away, "–"))
+            .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, versus(match, "–"))
             .putString(android.media.MediaMetadata.METADATA_KEY_ARTIST, source?.name ?: "")
             .build())
         session.isActive = true
@@ -255,7 +255,7 @@ fun PlayerScreen(
                 ((scrub ?: pos) * 1000).toLong(), if (playing) 1f else 0f)
             .build())
         if (dur > 0) session.setMetadata(android.media.MediaMetadata.Builder()
-            .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, versus(match.home, match.away, "–"))
+            .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, versus(match, "–"))
             .putString(android.media.MediaMetadata.METADATA_KEY_ARTIST, source?.name ?: "")
             .putLong(android.media.MediaMetadata.METADATA_KEY_DURATION, (dur * 1000).toLong())
             .build())
@@ -344,7 +344,7 @@ fun PlayerScreen(
             Box(Modifier.fillMaxSize().background(Bg), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     Logo(34.dp)
-                    Text(versus(match.home, match.away, "–"), fontFamily = Condensed, fontSize = 26.sp, color = Color.White)
+                    Text(versus(match, "–"), fontFamily = Condensed, fontSize = 26.sp, color = Color.White)
                     Text(stringResource(R.string.player_loading), fontSize = 14.sp, color = Muted)
                 }
             }
@@ -374,7 +374,7 @@ private fun UpNext(next: Triple<Match, Video, SourceInfo?>, onGo: () -> Unit) {
     Box(Modifier.fillMaxSize().background(Bg), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(stringResource(R.string.up_next).caps(), fontSize = 15.sp, color = Accent, letterSpacing = 2.sp)
-            Text(versus(m.home, m.away, "–"), fontFamily = Condensed, fontSize = 40.sp, color = Color.White,
+            Text(versus(m, "–"), fontFamily = Condensed, fontSize = 40.sp, color = Color.White,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(listOfNotNull(src?.let { it.short ?: it.name }, formatDuration(v.dur).ifEmpty { null }).joinToString(" · "),
                 fontSize = 16.sp, color = Muted)
@@ -413,7 +413,7 @@ private fun Controls(match: Match, source: SourceInfo?, playing: Boolean, pos: D
             if (playing) Row(Modifier.size(30.dp).padding(7.dp), horizontalArrangement = Arrangement.SpaceBetween) {
                 repeat(2) { Box(Modifier.size(width = 5.dp, height = 16.dp).background(Color.White)) }
             } else Icon(Icons.Filled.PlayArrow, null, tint = Color.White, modifier = Modifier.size(30.dp))
-            Text(versus(match.home, match.away, "–"), fontFamily = Condensed, fontSize = 24.sp, color = Color.White,
+            Text(versus(match, "–"), fontFamily = Condensed, fontSize = 24.sp, color = Color.White,
                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
             source?.let { Text(it.short ?: it.name, fontSize = 15.sp, color = Muted) }
             if (quality != null) {

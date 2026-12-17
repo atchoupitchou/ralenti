@@ -279,7 +279,7 @@ private fun GameRow(m: Match, v: Video, league: League?, state: UiState, showLea
                     Text(league.name, color = Muted, fontSize = 12.sp, maxLines = 1)
                 }
             }
-            Text(dev.highlights.tv.ui.versus(m.homeShort, m.awayShort, "–"), fontFamily = Scoreboard, fontWeight = FontWeight.ExtraBold, fontSize = 19.sp,
+            Text(dev.highlights.tv.ui.versus(m, "–", short = true), fontFamily = Scoreboard, fontWeight = FontWeight.ExtraBold, fontSize = 19.sp,
                 color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 21.sp)
             val versions = if (m.videos.size > 1) " · " + stringResource(R.string.versions_n, m.videos.size) else ""
             // The channel isolated, as on the TV: « CANAL+ » would read « +CANAL » inside an Arabic line (UX).
