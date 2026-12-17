@@ -335,6 +335,8 @@
     <string name="tennis_round_quarter_finals">รอบก่อนรองชนะเลิศ</string>
     <string name="tennis_round_semi_finals">รอบรองชนะเลิศ</string>
     <string name="tennis_round_final">รอบชิงชนะเลิศ</string>
+    <string name="fmt_hl_short">ไฮไลต์สั้น</string>
+    <string name="fmt_hl_long">ไฮไลต์ยาว</string>
     <string name="fmt_tennis_short">ไฮไลต์</string>
     <string name="fmt_tennis_extended">ไฮไลต์แบบยาว</string>
 </resources>
