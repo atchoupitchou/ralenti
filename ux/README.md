@@ -31,6 +31,14 @@ Devant chaque écran, procède en deux temps :
      états « chargement », « vide » et « erreur » sont dessinés eux aussi.
    - **Cohérence** : mêmes composants, mêmes couleurs, mêmes mots d'un écran à l'autre et d'un
      appareil à l'autre.
+   - **Notre texte face à l'image d'à côté** : sur chaque carte, lis notre texte puis la
+     vignette. L'ordre des équipes, les noms, le score, la langue et la date doivent dire la
+     même chose. Si la vignette dit « Lakers @ Timberwolves » et la carte « Timberwolves –
+     Lakers », l'œil lit l'affiche à l'envers (l'utilisateur, 17 décembre 2026).
+   - **Les usages de chaque sport** : écris un match comme l'écrivent ses fans et ses
+     diffuseurs. En NBA, l'équipe qui se déplace s'écrit d'abord, avec « @ » ; au foot,
+     l'équipe qui reçoit d'abord, avec un tiret ; au tennis, l'ordre du tableau. À chaque
+     nouveau sport ou nouvelle ligue, cherche ses usages avant de juger.
 
 Fais tes remarques ou tes suggestions franchement, chacune rattachée à l'intention de l'écran :
 « cet écran veut faire X ; tel détail l'en empêche ; je propose Y ». Quand l'intention même te
