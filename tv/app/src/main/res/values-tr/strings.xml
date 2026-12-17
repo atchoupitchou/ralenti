@@ -345,6 +345,4 @@
     <string name="tennis_round_final">Final</string>
     <string name="fmt_hl_short">Kısa özet</string>
     <string name="fmt_hl_long">Uzun özet</string>
-    <string name="fmt_tennis_short">Özet</string>
-    <string name="fmt_tennis_extended">Uzun özet</string>
 </resources>

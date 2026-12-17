@@ -348,6 +348,4 @@
     <string name="tennis_round_final">Finale</string>
     <string name="fmt_hl_short">Kurze Highlights</string>
     <string name="fmt_hl_long">Lange Highlights</string>
-    <string name="fmt_tennis_short">Die Highlights</string>
-    <string name="fmt_tennis_extended">Die langen Highlights</string>
 </resources>

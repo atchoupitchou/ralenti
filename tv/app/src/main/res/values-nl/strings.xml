@@ -345,6 +345,4 @@
     <string name="tennis_round_final">Finale</string>
     <string name="fmt_hl_short">Korte samenvatting</string>
     <string name="fmt_hl_long">Lange samenvatting</string>
-    <string name="fmt_tennis_short">De samenvatting</string>
-    <string name="fmt_tennis_extended">De lange samenvatting</string>
 </resources>

@@ -337,6 +337,4 @@
     <string name="tennis_round_final">Chung kết</string>
     <string name="fmt_hl_short">Tóm tắt ngắn</string>
     <string name="fmt_hl_long">Tóm tắt dài</string>
-    <string name="fmt_tennis_short">Tóm tắt</string>
-    <string name="fmt_tennis_extended">Tóm tắt dài</string>
 </resources>

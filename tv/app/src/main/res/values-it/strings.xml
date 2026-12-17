@@ -348,6 +348,4 @@
     <string name="tennis_round_final">Finale</string>
     <string name="fmt_hl_short">Sintesi breve</string>
     <string name="fmt_hl_long">Sintesi lunga</string>
-    <string name="fmt_tennis_short">Gli highlights</string>
-    <string name="fmt_tennis_extended">Gli highlights estesi</string>
 </resources>

@@ -345,6 +345,4 @@
     <string name="tennis_round_final">Τελικός</string>
     <string name="fmt_hl_short">Σύντομα στιγμιότυπα</string>
     <string name="fmt_hl_long">Εκτενή στιγμιότυπα</string>
-    <string name="fmt_tennis_short">Τα στιγμιότυπα</string>
-    <string name="fmt_tennis_extended">Τα εκτενή στιγμιότυπα</string>
 </resources>

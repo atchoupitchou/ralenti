@@ -336,6 +336,4 @@
     <string name="tennis_round_final">決勝</string>
     <string name="fmt_hl_short">ショートハイライト</string>
     <string name="fmt_hl_long">ロングハイライト</string>
-    <string name="fmt_tennis_short">ハイライト</string>
-    <string name="fmt_tennis_extended">ロングハイライト</string>
 </resources>
