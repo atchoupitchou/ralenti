@@ -224,7 +224,8 @@ def fmt_name(v: dict, league: str = "") -> str:
     from ten, and « Le match condensé » stays (the user, 17 Dec 2026)."""
     f = v.get("fmt")
     if league in NO_GOALS and f != "condensed":
-        short = v["dur"] < LONG_FROM if v.get("dur") else f == "short"
+        # On the minute the page shows (minutes()), so that the word and the length never disagree (UX).
+        short = round(v["dur"] / 60) < LONG_FROM // 60 if v.get("dur") else f == "short"
         return FMT["hl_short" if short else "hl_long"]
     return FMT.get(f, "Vidéo" if L == "fr" else T("video"))
 LANG = _ByLang(LANG_FR, "lang")
