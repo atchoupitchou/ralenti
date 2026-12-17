@@ -133,7 +133,7 @@ fun MatchScreen(m: Match, fmt: String?, state: UiState, actions: Actions) {
                                 val glass = Color.White.copy(alpha = 0.12f)  // visible on both row colours
                                 Pill(feed.languages[v.lang] ?: v.lang.uppercase(), bg = glass, size = 12)
                                 val ctx = LocalContext.current
-                                Pill(ctx.fmtLabel(v.fmt, m.draw != null), bg = glass, size = 12)
+                                Pill(ctx.fmtLabel(v.fmt, v.dur, feed.football(m.league)), bg = glass, size = 12)
                                 Pill(ctx.getString(R.string.posted, ctx.ago(v.published)), bg = glass, size = 12)
                                 if (v.views != null) Pill(ctx.viewsLabel(v.views), bg = glass, size = 12)
                                 if (opensInYouTube(v, state)) Pill(stringResource(R.string.opens_youtube), bg = glass, size = 12)

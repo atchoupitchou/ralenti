@@ -188,7 +188,8 @@ def league_names(league: str) -> tuple[str, str]:
         return NBA.NAMES[L] if league == "nba" else TEXTS[L]["leagues"].get(league, (league, league))
     name, article = LEAGUES.get(league, (league, ""))
     return name, article + name
-FMT_FR = {"short": "Les buts", "extended": "Le résumé", "condensed": "Le match condensé"}
+FMT_FR = {"short": "Les buts", "extended": "Le résumé", "condensed": "Le match condensé",
+          "hl_short": "Le résumé court", "hl_long": "Le résumé long"}
 LANG_FR = {"fr": "français", "en": "anglais", "es": "espagnol", "pt": "portugais", "de": "allemand",
            "it": "italien", "nl": "néerlandais", "tr": "turc", "ar": "arabe", "th": "thaï", "vi": "vietnamien", "el": "grec"}
 
@@ -213,6 +214,19 @@ class _ByLang(dict):
 
 
 FMT = _ByLang(FMT_FR, "fmt")
+NO_GOALS = {"nba"}  # the leagues of the other sports: basketball, rugby, tennis
+LONG_FROM = 10 * 60
+
+
+def fmt_name(v: dict, league: str = "") -> str:
+    """A version's name. Football: « Les buts », « Le résumé », « Le match condensé », from its format.
+    The other sports have no goals to show: « Le résumé court » under ten minutes, « Le résumé long »
+    from ten, and « Le match condensé » stays (the user, 17 Dec 2026)."""
+    f = v.get("fmt")
+    if league in NO_GOALS and f != "condensed":
+        short = v["dur"] < LONG_FROM if v.get("dur") else f == "short"
+        return FMT["hl_short" if short else "hl_long"]
+    return FMT.get(f, "Vidéo" if L == "fr" else T("video"))
 LANG = _ByLang(LANG_FR, "lang")
 COUNTRY = {
     "TH": "Thaïlande", "VN": "Vietnam", "KH": "Cambodge", "LA": "Laos", "MM": "Birmanie", "MY": "Malaisie",
@@ -1163,13 +1177,13 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
 
     def info(v: dict) -> str:
         """"Le résumé · Canal+ · français · 9 min" (and where it plays, outside French)."""
-        return " · ".join([FMT.get(v["fmt"], "Vidéo" if fr else T("video")), v["channel"], LANG.get(v["lang"], v["lang"]),
+        return " · ".join([fmt_name(v, league), v["channel"], LANG.get(v["lang"], v["lang"]),
                            minutes(v["dur"])] + ([] if fr else [where(v)]))
 
     vpn = "/#vpn" if fr else T("vpn")
     if top:
         thumb = f"https://i.ytimg.com/vi/{top['id']}/hqdefault.jpg"
-        label = f"{FMT.get(top['fmt'], 'Vidéo' if fr else T('video'))} {name} · {top['channel']}"
+        label = f"{fmt_name(top, league)} {name} · {top['channel']}"
         if top.get("embed", True):
             player = (f'<button class="player" type="button" data-id="{e(top["id"])}" data-yt="{e(yt_watch())}" aria-label="{e(label)}">'
                       f'<img src="{thumb}" alt="" width="480" height="360" loading="lazy"><span></span></button>')
@@ -1179,7 +1193,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
         if fr:
             others = len(here) - 1
             here_html = (f'<section class="here"><h2>À voir depuis la France</h2>{player}'
-                         f'<p><b>{e(FMT.get(top["fmt"], "Vidéo"))}</b> · {e(top["channel"])}'
+                         f'<p><b>{e(fmt_name(top, league))}</b> · {e(top["channel"])}'
                          f'{" <span class=tag>officiel</span>" if top.get("official") else ""} · {LANG.get(top["lang"], top["lang"])} · '
                          f'{minutes(top["dur"])}{opens}</p>'
                          + (f'<p class="muted">{others} autre{"s" if others > 1 else ""} version{"s" if others > 1 else ""} '
@@ -1194,7 +1208,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
                    "official": T("official")}
             here_html = (f'<section class="here" data-r="{e(region_attr(top))}" data-yt="{e(yt_watch())}" '
                          f'data-geo="{e(json.dumps(geo, ensure_ascii=False))}"><h2>{T("watch")}</h2>{player}'
-                         f'<p class="top"><b>{e(FMT.get(top["fmt"], T("video")))}</b> · {e(top["channel"])}'
+                         f'<p class="top"><b>{e(fmt_name(top, league))}</b> · {e(top["channel"])}'
                          f'{" <span class=tag>" + T("official") + "</span>" if top.get("official") else ""} · '
                          f'{LANG.get(top["lang"], top["lang"])} · {minutes(top["dur"])} · {e(where(top))}{opens}</p>'
                          + (f'<p class="muted">{plural("others", others)}</p>' if others else "")
@@ -1209,7 +1223,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
     rows = []
     for v in vids:
         ok = plays_here(v)
-        cells = (f'<td><a href="https://www.youtube.com/watch?v={e(v["id"])}">{e(FMT.get(v["fmt"], "Vidéo" if fr else T("video")))}</a>'
+        cells = (f'<td><a href="https://www.youtube.com/watch?v={e(v["id"])}">{e(fmt_name(v, league))}</a>'
                  f' · {e(v["channel"])}{" <span class=tag>" + ("officiel" if fr else T("official")) + "</span>" if v.get("official") else ""}'
                  f'<span class="t">{e(v["title"])}</span></td>'
                  f'<td>{LANG.get(v["lang"], e(v["lang"]))}</td><td class="d">{minutes(v["dur"])}</td>'
@@ -1295,7 +1309,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
           + [{"@type": "ListItem", "position": 4 if listed else 3, "name": name, "item": url}]}]
     # The version to watch first, then each video of the league's own channel.
     for v in ([top] if top else []) + [v for v in official if not top or v["id"] != top["id"]]:
-        fmt = FMT.get(v["fmt"], "Vidéo" if fr else T("video"))
+        fmt = fmt_name(v, league)
         ld.append({"@context": "https://schema.org", "@type": "VideoObject", "name": v["title"],
                    "description": (f"{fmt} de {name} ({lname}), publié par {v['channel']}." if fr else
                                    T("video_desc", name=name, league=lname, fmt=lower(fmt), channel=v["channel"])),
@@ -2997,8 +3011,6 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
         for g in index:
             m = nations_named(load(folder / f"{g['slug']}.json"))
             m["videos"] = [v for v in m["videos"] if v.get("dur")]  # not enriched yet: countries unknown
-            if league == "nba":  # a basketball game has no goals: a short video is a highlights too
-                m["videos"] = [{**v, "fmt": "extended"} if v.get("fmt") == "short" else v for v in m["videos"]]
             why = publishable(m, preview, min_channels, min_versions=1)
             if why:
                 if L == "fr":

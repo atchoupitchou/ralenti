@@ -10,15 +10,24 @@ import java.util.Locale
 
 /** Texts built from data, in the TV's language (res/values-xx/strings.xml). */
 
-/** A version's name; at tennis, no goals: « Le résumé » and « Le résumé long » (UX). */
-fun Context.fmtLabel(f: String, tennis: Boolean = false): String = getString(
-    when (f) {
-        "short" -> if (tennis) R.string.fmt_tennis_short else R.string.fmt_short
-        "extended" -> if (tennis) R.string.fmt_tennis_extended else R.string.fmt_extended
-        "condensed" -> R.string.fmt_condensed
+/** Under this length, outside football, a version is « Le résumé court »; from it, « Le résumé long » (the user, 17 Dec 2026). */
+const val LONG_FROM = 10 * 60
+
+/** A version's name. Football: « Les buts », « Le résumé », « Le match condensé », from the feed's format.
+ *  Every other sport has no goals to show: « Le résumé court » under ten minutes, « Le résumé long » from
+ *  ten, and « Le match condensé » stays. Without a length, the feed's format decides. */
+fun Context.fmtLabel(f: String, dur: Int? = null, football: Boolean = true): String = getString(
+    when {
+        f == "condensed" -> R.string.fmt_condensed
+        !football -> if (dur?.let { it < LONG_FROM } ?: (f == "short")) R.string.fmt_hl_short else R.string.fmt_hl_long
+        f == "short" -> R.string.fmt_short
         else -> R.string.fmt_extended
     }
 )
+
+/** Football, or a league the feed does not know: the football words. */
+fun dev.highlights.tv.data.Feed.football(league: String): Boolean =
+    (leagues.find { it.key == league }?.sport ?: "football") == "football"
 
 fun Context.ago(epochSec: Long, nowMs: Long = System.currentTimeMillis()): String {
     val h = ((nowMs / 1000 - epochSec) / 3600).toInt()

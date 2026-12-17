@@ -3,7 +3,7 @@
 <resources>
     <string name="fmt_short">ゴール集</string>
     <string name="fmt_extended">ハイライト</string>
-    <string name="fmt_condensed">ロングハイライト</string>
+    <string name="fmt_condensed">短縮版フルマッチ</string>
     <string name="just_now">たった今</string>
     <string name="hours_ago">%1$d時間前</string>
     <string name="today">今日</string>
@@ -334,6 +334,8 @@
     <string name="tennis_round_quarter_finals">準々決勝</string>
     <string name="tennis_round_semi_finals">準決勝</string>
     <string name="tennis_round_final">決勝</string>
+    <string name="fmt_hl_short">ショートハイライト</string>
+    <string name="fmt_hl_long">ロングハイライト</string>
     <string name="fmt_tennis_short">ハイライト</string>
     <string name="fmt_tennis_extended">ロングハイライト</string>
 </resources>
