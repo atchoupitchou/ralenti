@@ -500,7 +500,7 @@
   }
   /** A version's kind. Every sport but football (the user, 17 Dec 2026): the length decides, under 10 minutes the short
    *  summary, from 10 the long one; « Le match condensé » stays. Football keeps « Les buts » and « Le résumé ». */
-  var FMT_SHORT = "fmt_tennis_short", FMT_LONG = "fmt_tennis_extended", SHORT_MAX = 600;
+  var FMT_SHORT = "fmt_hl_short", FMT_LONG = "fmt_hl_long", SHORT_MAX = 600;
   function fmtLabel(f, m, dur) {
     var lg = m && leaguesByKey[m.league];
     if (lg && lg.sport && lg.sport !== "football" && f !== "condensed")
