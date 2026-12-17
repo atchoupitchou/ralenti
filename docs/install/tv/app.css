@@ -1044,6 +1044,10 @@ html[dir=rtl] .shim { animation-direction: reverse; }
 .arrive .home-row .card:nth-child(2) { animation-delay: .05s; } .arrive .home-row .card:nth-child(3) { animation-delay: .1s; }
 .arrive .home-row .card:nth-child(4) { animation-delay: .15s; } .arrive .home-row .card:nth-child(n+5) { animation-delay: .2s; }
 @keyframes card-in { from { opacity: 0; transform: translateY(8px); } }
+/* Tennis, drawn (UX, 16 Dec 2026): a ball the size of the text beside it */
+.sp-ic { display: inline-block; width: 1em; height: 1em; vertical-align: -0.14em; }
+.sp-ic svg { width: 100%; height: 100%; display: block; }
+.sp-ic svg * { fill: none; stroke: currentColor; }
 
 /* Right to left: made by web/rtl_css.py from the rules above. */
 html[dir=rtl] .wrap { padding-left: max(var(--pad), var(--safe-right)); padding-right: max(var(--pad), var(--safe-left)); }
