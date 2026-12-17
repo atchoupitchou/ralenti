@@ -194,5 +194,19 @@ fun dayMonth(epochSec: Long, locale: Locale = dev.highlights.tv.data.digitsLocal
  *  match pages (the user, 14 Dec 2026); left to right nothing changes (UX). In Arabic the line opens with a
  *  right-to-left mark: Compose takes the direction from the first strong letter outside the isolates, and « vs »
  *  would turn the line left to right, the home team on the left. */
+/** The NBA writes the visitor first, « Lakers @ Timberwolves », as its thumbnails do (the user, 17 Dec 2026):
+ *  the other way round reads as the fixture upside down. Every other competition keeps home, then away. */
+fun awayFirst(m: dev.highlights.tv.data.Match) = m.league == "nba"
+
+/** A game's two sides in the order they are written: 0 is the home side, 1 the visitor (Badges.of). */
+fun sides(m: dev.highlights.tv.data.Match) = if (awayFirst(m)) listOf(1, 0) else listOf(0, 1)
+
+/** « PSG vs Lyon », « Lakers @ Timberwolves »; short: the names the cards use. */
+fun versus(m: dev.highlights.tv.data.Match, sep: String = "vs", short: Boolean = false): String {
+    val h = if (short) m.homeShort else m.home
+    val a = if (short) m.awayShort else m.away
+    return if (awayFirst(m)) versus(a, h, "@") else versus(h, a, sep)
+}
+
 fun versus(home: String, away: String, sep: String = "vs") =
     (if (arabic()) "\u200f" else "") + "\u2068$home\u2069 $sep \u2068$away\u2069"

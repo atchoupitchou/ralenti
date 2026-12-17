@@ -689,9 +689,10 @@ private fun HeroInfo(m: Match, v: Video, league: League?, state: UiState, inLeag
                 color = Muted, fontSize = 14.sp, lineHeight = 18.sp)
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            TeamLine(m.home, crest = 36.dp, size = 32, badge = dev.highlights.tv.data.Badges.of(m, 0))
-            Text("VS", fontFamily = Scoreboard, fontSize = 20.sp, color = Muted)
-            TeamLine(m.away, crest = 36.dp, size = 32, badge = dev.highlights.tv.data.Badges.of(m, 1))
+            val (a, b) = sides(m)
+            TeamLine(if (a == 0) m.home else m.away, crest = 36.dp, size = 32, badge = dev.highlights.tv.data.Badges.of(m, a))
+            Text(if (awayFirst(m)) "@" else "VS", fontFamily = Scoreboard, fontSize = 20.sp, color = Muted)
+            TeamLine(if (b == 0) m.home else m.away, crest = 36.dp, size = 32, badge = dev.highlights.tv.data.Badges.of(m, b))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             // Channel, spoken language, length: each said once (the language as a voice icon and a flag).
@@ -758,7 +759,7 @@ fun MatchCard(m: Match, v: Video, league: League?, state: UiState, showLeague: B
             }
         }
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(versus(m.homeShort, m.awayShort), maxLines = 1, overflow = TextOverflow.Ellipsis,
+            Text(versus(m, short = true), maxLines = 1, overflow = TextOverflow.Ellipsis,
                 fontWeight = FontWeight.SemiBold, fontSize = 13.sp,
                 color = if (focused) Color.White else Color(0xFFDDDDDD))
             val src = state.feed?.sources?.get(v.src)
@@ -781,9 +782,10 @@ fun SpoilerArt(m: Match, league: League?) {
     val c = vivid(parseColor(league?.color ?: "#303030"))
     Box(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(c, Bg))), contentAlignment = Alignment.Center) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            Crest(m.home, 34.dp, dev.highlights.tv.data.Badges.of(m, 0))
-            Text("VS", fontFamily = Scoreboard, fontSize = 14.sp, color = Color.White.copy(alpha = 0.85f))
-            Crest(m.away, 34.dp, dev.highlights.tv.data.Badges.of(m, 1))
+            val (a, b) = sides(m)
+            Crest(if (a == 0) m.home else m.away, 34.dp, dev.highlights.tv.data.Badges.of(m, a))
+            Text(if (awayFirst(m)) "@" else "VS", fontFamily = Scoreboard, fontSize = 14.sp, color = Color.White.copy(alpha = 0.85f))
+            Crest(if (b == 0) m.home else m.away, 34.dp, dev.highlights.tv.data.Badges.of(m, b))
         }
     }
 }
