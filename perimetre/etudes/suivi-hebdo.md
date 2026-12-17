@@ -33,3 +33,15 @@ Période : du lundi 00:00 au dimanche 24:00 UTC. Envoyé à t1z pour la feuille 
 ## 3. Les suggestions de traduction (si le formulaire est lancé)
 Lire l'export (`GET https://api.ralenti.app/suggest/export`, `Authorization: Bearer` + `~/.config/ralenti/suggest.key`, jamais affichée), trier, transmettre à android (`strings.xml`, `match_texts.py`) ou à web (`strings.web.json`, `build.py`), puis effacer les suggestions traitées (`DELETE` sur la même adresse, `?at=<ms>,…`).
 - Pages retirées par la règle des journées (compteur IndexNow d'android) : à reporter chaque lundi.
+
+## 4. L'appli du Play Store (dès sa publication ; « je suis d'accord », 17 décembre 2026)
+
+- **Play Console**, sans traceur dans l'appli : installations, désinstallations, appareils actifs
+  par pays et modèle, visiteurs de la fiche et conversion, notes, Android vitals. Relevé en lecture
+  seule (rapports mensuels en CSV dans Cloud Storage, API des données de stabilité, Play Developer
+  Reporting API). L'utilisateur donnera un accès en lecture seule le jour venu.
+- **Nos compteurs Cloudflare :** la variante Play s'identifie en téléchargeant le flux
+  (`Ralenti-Play/<version>`, confié à android), ce qui donne un usage réel par jour. Pas
+  d'identifiant d'appareil.
+- **Pas de Firebase ni de Google Analytics :** ce serait un traceur, contraire à la page de
+  confidentialité et à la promesse de Ralenti.
