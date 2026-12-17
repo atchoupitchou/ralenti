@@ -34,6 +34,7 @@ from highlights.alt_names import names_for  # noqa: E402  the clubs' other names
 from highlights import badges as club_badges  # noqa: E402  the clubs' badges (scope's table), for « Les grands clubs »
 import suggest  # noqa: E402  the translation suggestions' line and form (web), not on French pages
 from team_texts import TT  # noqa: E402  the team pages' texts, every language
+import eta_texts as ETA  # noqa: E402  « en français : tous les matchs, …, par DAZN » (UX, 17 Dec 2026)
 import nba as NBA  # noqa: E402  the NBA: nights, franchises, standings (UX, 16 Dec 2026)
 
 # The language being written, set by set_lang() for each pass of build(): "fr" under /match/, "en" under
@@ -1789,11 +1790,56 @@ def rounds_of(games: list[dict]) -> dict[str, list[dict]]:
     return out
 
 
-def french(games: list[dict], upcoming: list[dict]) -> dict | None:
-    """The French highlights that play in France, from what their main channel did before (median
-    over this league's past games): {"when": "dimanche 13 vers minuit" or "2 h 15 environ",
-    "short": the same for the /match/ table, "at_once", "who", "part": under 80 % of the games
-    covered, "k": games a round then, "covered": ids of the games it covered}. None without any."""
+def end_phrase(lag: float, league: str) -> str:
+    """When a video comes, counted from the game's end (the lag is from its start: about 1 h 55 too much at
+    football, UX 17 Dec 2026): « moins d’une heure après la fin », « 2 h environ après la fin », « le lendemain »."""
+    end = lag - ETA.LENGTH.get(league, ETA.FOOTBALL)
+    if end < 3600:
+        return ew("within_hour")
+    if end < 20 * 3600:
+        return ew("after_end", about=about(end))
+    if L == "fr":
+        return "le lendemain" if end < 36 * 3600 else f"{round(end / 86400)} jours après"
+    return T("next_day") if end < 36 * 3600 else T("days_game", d=round(end / 86400))
+
+
+def ew(key: str, **kw) -> str:
+    """A word of the « en français : … » line in the page's language."""
+    return ETA.W[L][key].format(**kw) if kw else ETA.W[L][key]
+
+
+def short_channel(v: dict, league: str) -> str:
+    """« DAZN », « beIN Sports », « la Ligue 1 » (the league's own channel, in French)."""
+    if L == "fr" and v.get("official") and league in LEAGUES:
+        return league_names(league)[1]
+    name = v["channel"]
+    for pat, to in ETA.SHORT:
+        name = re.sub(pat, to, name)
+    return re.sub(r" (France|FR)$", "", name).strip()
+
+
+def moment_fr(pairs: list[tuple[dict, dict]], length: float) -> str | None:
+    """« dans la matinée », « le lendemain matin »: when in the day (Paris) the videos came, if most came then."""
+    seen: dict[str, int] = {}
+    for g, v in pairs:
+        end = datetime.fromtimestamp(when(g["date"]).timestamp() + length, PARIS) - timedelta(hours=5)
+        pub = datetime.fromtimestamp(v["published"], PARIS)
+        off = ((pub - timedelta(hours=5)).date() - end.date()).days
+        if off == 1 and (end + timedelta(hours=5)).hour < 5:  # a game ended in the night: its morning, not « le lendemain »
+            off = 0
+        part = "night" if pub.hour < 5 else "morning" if pub.hour < 12 else "afternoon" if pub.hour < 18 else "evening"
+        key = part if off == 0 else f"next_{part}" if off == 1 else "later"
+        seen[key] = seen.get(key, 0) + 1
+    key = max(seen, key=seen.get)
+    return ETA.MOMENTS_FR.get(key) if seen[key] >= 0.5 * len(pairs) else None
+
+
+def french(games: list[dict], upcoming: list[dict], league: str = "") -> dict | None:
+    """The highlights in the page's language (in French: those that play in France), from what their channels did
+    before in this league: « tous les matchs, moins d’une heure après la fin, par DAZN » (UX and the user, 17 Dec
+    2026: how many, when, by whom). {"line": the three parts, "base": when and by whom (a team's page says it for
+    the team's own game), "part": under 80 % of the games covered, "covered": ids of the games covered}. None
+    without any."""
     by_src: dict[str, list[tuple[dict, dict]]] = {}
     for g in games:
         for v in g["videos"]:
@@ -1801,55 +1847,63 @@ def french(games: list[dict], upcoming: list[dict]) -> dict | None:
                 by_src.setdefault(v["src"], []).append((g, v))
     if not by_src or not upcoming:
         return None
-    src, pairs = max(by_src.items(), key=lambda kv: len(kv[1]))
-    channel = pairs[0][1]["channel"]
-    official = pairs[0][1].get("official")
+    ranked = sorted(by_src.values(), key=len, reverse=True)
+    main = ranked[0]
+    # A second channel when it does a good share too (the NBA: beIN Sports or Prime Video).
+    chosen = [main] + [ps for ps in ranked[1:2] if len(ps) >= max(5, 0.35 * len(main))]
+    names = list(dict.fromkeys(short_channel(ps[0][1], league) for ps in chosen))
+    pairs = [p for ps in chosen for p in ps]
+    covered = {id(g) for g, _ in pairs}
+    night = is_night(upcoming[0])
     rounds: dict[str, list[tuple[dict, dict]]] = {}
-    for g, v in pairs:
+    for g, v in main:
         rounds.setdefault(round_label(g), []).append((g, v))
     # Whether the channel posts a whole round at once (its videos of a round all out within 3 h).
     batch = [r for r in rounds.values() if len(r) >= 3]
     at_once = bool(batch) and sum(1 for r in batch if max(v["published"] for _, v in r)
                                   - min(v["published"] for _, v in r) < 3 * 3600) > len(batch) / 2
-    who = f"chaîne officielle {channel}" if official else channel
-    # Only promise for the games the channel really covers: under 80 %, say how many a round.
-    per_round = sorted(sum(1 for g in gs if any(v["src"] == src for v in g["videos"]))
-                       for gs in rounds_of(games).values())
-    covered = {id(g) for g, _ in pairs}
-    part = len(covered) < 0.8 * len([g for g in games if g["videos"]])
-    k = max(1, median(per_round) or 1)
+    # How many: every game, « 7 matchs sur 9 » when most, else what a round or a night gets (its usual least and most).
+    # Counted on the last rounds (six, or twenty nights): a channel's rights change with the seasons. Stubs of
+    # rounds (a postponed game played alone) are left out.
+    per = [(sum(1 for g in gs if id(g) in covered), len(gs)) for gs in rounds_of(games).values()]
+    n = median([size for _, size in per]) or 1
+    per = [(c, size) for c, size in per if night or size >= n / 2][:20 if night else 6]
+    ratio = sum(c for c, _ in per) / max(1, sum(size for _, size in per))
+    part = ratio < 0.8
+    k = median([c for c, _ in per]) or 1
+    if ratio >= 0.9:
+        how = ew("all")
+    elif not night and ratio >= 0.5:
+        how = ew("k_of_n", k=min(k, n - 1), n=n)
+    else:
+        got = sorted(c for c, _ in per)
+        a, b = max(1, got[len(got) // 4]), max(1, got[3 * len(got) // 4])
+        word = (lambda x: {1: "un", 2: "deux"}[x]) if L == "fr" and b <= 2 else str
+        how = (ew("one_night" if night else "one") if a == b == 1 else ew("n_night" if night else "n", k=a) if a == b
+               else ew("a_or_b" if b == a + 1 else "a_to_b", a=word(a), b=word(b)) if b <= a + 2
+               else "")  # « 1 à 8 résumés » says nothing: when and by whom only
+    # When: the whole round at once at an hour (« dimanche 13 vers minuit »), else from the game's end.
+    length = ETA.LENGTH.get(league, ETA.FOOTBALL)
     if at_once and not part:
-        # Hours after the round's last kick-off, then the same for the round to come.
         lag = median([min(v["published"] for _, v in r) - max(when(g["date"]).timestamp() for g, _ in r) for r in batch])
         last = max(when(g["date"]) for g in upcoming)
         out = datetime.fromtimestamp(last.timestamp() + lag, tz())
         day = out - timedelta(hours=1) if out.hour == 0 else out
-        if L == "fr":
-            at, short = f"{DAYS[day.weekday()]} {day.day} {clock(out)}", f"{DAYS[day.weekday()][:3]}. {clock(out)}"
-            line = f"{DAYS[day.weekday()][:3]}. {day.day} {clock(out)}"
-        else:
-            at = f"{T('wd_day', wd=day_name(day), d=day.day)} {clock(out)}"
-            short, line = f"{day_short(day)} {clock(out)}", f"{T('wd_day', wd=day_short(day), d=day.day)} {clock(out)}"
-        at, short, line = mark(out, "eta-when", at), mark(out, "eta-short", short), mark(out, "eta-line", line)
+        at = (f"{DAYS[day.weekday()]} {day.day} {clock(out)}" if L == "fr"
+              else f"{T('wd_day', wd=day_name(day), d=day.day)} {clock(out)}")
+        at = mark(out, "eta-when", at)
     else:
         lag = median([v["published"] - when(g["date"]).timestamp() for g, v in pairs])
-        at = about(lag)
-        short = at.replace(" environ", "") + " après le match" if L == "fr" else lag_phrase(lag, "game")
-        line = short
-    base = line  # without « pour 1 match par journée » (a team page says it for the team's own game)
-    if part:
-        if games and is_night(games[0]):
-            short += NBA.PER_NIGHT[L][k > 1].format(k=k)
-        else:
-            short += f", pour {k} match{'s' if k > 1 else ''} par journée" if L == "fr" else plural("per_round", k, k=k)
-        line = short
-    return {"when": at, "short": short, "line": line, "base": base, "at_once": at_once and not part, "who": who, "part": part,
-            "k": k, "covered": covered}
+        at = (L == "fr" and lag - length >= 2 * 3600 and moment_fr(pairs, length)) or end_phrase(lag, league)
+    who = ew("by", ch=names[0] if len(names) == 1 else ew("or", a=names[0], b=names[1]))
+    sep = ew("sep")
+    return {"when": at, "line": sep.join(x for x in (how, at, who) if x), "base": sep.join([at, who]), "at_once": at_once and not part,
+            "part": part, "covered": covered}
 
 
-def eta(games: list[dict], upcoming: list[dict], fr: dict | None) -> str:
+def eta(games: list[dict], upcoming: list[dict], fr: dict | None, league: str = "") -> str:
     """Under the strip, in small: when the first version of the other games comes, wherever it plays
-    ("Hors de France, en anglais : 2 h 30 environ après le coup d’envoi")."""
+    ("Hors de France, en anglais : moins d’une heure après la fin")."""
     if not upcoming:
         return ""
     part, covered = bool(fr and fr["part"]), fr["covered"] if fr else set()
@@ -1864,12 +1918,11 @@ def eta(games: list[dict], upcoming: list[dict], fr: dict | None) -> str:
         langs[v["lang"]] = langs.get(v["lang"], 0) + 1
     lang = lang_in(LANG.get(max(langs, key=langs.get), ""))
     here = sum(plays_here(v) for _, v in firsts) > len(firsts) / 2
-    nba = is_night(upcoming[0])  # a basketball game has no kick-off
     if L != "fr":
-        return f'<p class="eta">{T("eta_others" if fr else "eta_first", lang=lang, after=lag_phrase(lag, "game" if nba else "kickoff"))}</p>'
+        return f'<p class="eta">{T("eta_others" if fr else "eta_first", lang=lang, after=end_phrase(lag, league))}</p>'
     what = (f"Hors de France, en {lang}" if not here else
             f"Les autres versions, en {lang}" if fr else f"Les premières vidéos, en {lang}")
-    return f'<p class="eta">{what} : {about(lag)} après {"le début du match" if nba else "le coup d’envoi"}</p>'
+    return f'<p class="eta">{what} : {end_phrase(lag, league)}</p>'
 
 
 def current_box(league: str, current: list[dict], games: list[dict]) -> str:
@@ -1884,21 +1937,16 @@ def current_box(league: str, current: list[dict], games: list[dict]) -> str:
     to_come = [c for c in current if c["status"] in ("SCHEDULED", "TIMED") and c not in late]
     label = round_label(current[0])
     started = bool(played)
-    fr = french(games, to_come)
+    fr = french(games, to_come, league)
     n = len(current) - len(late)
+    own = (ew("head", lang=lang_in(LANG.get(vlang(), vlang())), x=f'<em>{e(fr["line"])}</em>') if fr and to_come else "")
     if L != "fr":
-        what = T("own_line", w=e(fr["line"])) if fr and to_come else ""
+        what = own
         bits = [plural("n_games", n)] + ([T("under_way")] if started else []) + ([what] if what else [])
     else:
-        what = (f'résumés en français <em>{e(fr["line"])}</em>' if fr and to_come else
-                "" if not to_come else "pas de résumé visible en France")
+        what = own or ("" if not to_come else "pas de résumé visible en France")
         bits = [f"{n} match{'s' if n > 1 else ''}"] + (["en cours"] if started else []) + ([what] if what else [])
     if is_night(current[0]):  # « Nuit de mardi à mercredi 17 déc. · 9 matchs · de 01:00 à 04:30 · résumés… »
-        if L == "fr" and fr and to_come and fr["part"] and fr["base"].endswith(" après le match"):
-            # A hurried eye misread the end of « 6 h 45 après le match, pour 1 match par nuit » (UX, 17 Dec 2026)
-            k, lag = fr["k"], fr["base"][:-len(" après le match")]
-            bits[-1] = (f'en français : <em>{"un seul match" if k == 1 else f"{k} matchs"} par nuit, '
-                        f'vers {e(lag)} après le début</em>')
         ends = sorted(current, key=lambda c: c["date"])
         bits.insert(1, nw("window", a=ttime(league, ends[0], "hm", hm(when(ends[0]["date"]))),
                           b=ttime(league, ends[-1], "hm", hm(when(ends[-1]["date"])))))
@@ -1915,7 +1963,7 @@ def current_box(league: str, current: list[dict], games: list[dict]) -> str:
     cols = "".join(f'<div class="d"><h3>{e(day)}</h3>'
                    + "".join(f'<p data-t="{tkeys(c)}"><i>{ttime(league, c, "hm", hm(when(c["date"])))}</i>{e(c["home"]["name"])} – {e(c["away"]["name"])}</p>' for c in cs)
                    + "</div>" for day, cs in days.items())
-    body = eta(games, to_come, fr)
+    body = eta(games, to_come, fr, league)
     if played:
         body += '<div class="g">' + "".join(row(league, g) for g in sorted(played, key=lambda g: g["date"])) + "</div>"
     if cols:
@@ -2623,7 +2671,7 @@ def eta_of(g: dict, lags: dict[str, float], played: list[dict] | None = None) ->
     le = LEAGUE_ETA.get(g["league"])
     if le and g["slug"] in le["slugs"]:
         if not le["part"]:
-            return le["line"]
+            return le["base"]
         # The channel covers a few games a round: promise it only if it covered most of this club's.
         mine = [x for x in played or [] if x["league"] == g["league"]]
         had = sum(1 for x in mine if any(v["lang"] == vlang() and (plays_here(v) or L != "fr") for v in x["videos"]))
@@ -2662,7 +2710,7 @@ def team_page(slug: str, name: str, games: list[dict], upcoming: list[dict], ima
                        for lg in leagues if counts[lg]) + "</div>") if len([lg for lg in leagues if counts[lg]]) > 1 else ""
     head, sub = e(tt("h1", name)), ""
 
-    def mark(g: dict) -> str:  # on a franchise's page the dot tells the NBA Cup's games apart (UX), else the league
+    def cup_dot(g: dict) -> str:  # on a franchise's page the dot tells the NBA Cup's games apart (UX), else the league
         return (dot("nba") if (g.get("round") or {}).get("cup") else "") if franchise else dot(g["league"])
     if franchise:  # the big sigle, « Résumés des Lakers », the full name and the record (UX)
         key = (games + upcoming)[0][(games + upcoming)[0]["_side"]]["key"]
@@ -2687,7 +2735,7 @@ def team_page(slug: str, name: str, games: list[dict], upcoming: list[dict], ima
     for i, g in enumerate(nxt):
         d = when(g["date"])
         label = tt("next") if i == 0 else tt("then")
-        boxes += (f'<div class="nx{" two" if i else ""}"><small>{e(label)} · {mark(g)}{e(names[g["league"]][0])}</small>'
+        boxes += (f'<div class="nx{" two" if i else ""}"><small>{e(label)} · {cup_dot(g)}{e(names[g["league"]][0])}</small>'
                   f'<b>{e(g["home"]["name"])} – {e(g["away"]["name"])}</b><span>{ttime(g["league"], g, "long", e(kickoff(g["date"])))}'
                   + (f' · <em>{e(tt("eta", lang=lang_in(LANG.get(vlang(), vlang())), when=w))}</em>'
                      if (w := eta_of(g, lags, games)) else "") + '</span></div>')
@@ -2711,7 +2759,7 @@ def team_page(slug: str, name: str, games: list[dict], upcoming: list[dict], ima
             lgs = g["league"] + (" cup" if (g.get("round") or {}).get("cup") else "")
             rows.append(f'<a class="tr" data-lg="{lgs}" href="{P()}/match/{g["league"]}/{g["slug"]}/">'
                         f'<span class="t">{ttime(g["league"], g, "dshm", f"{day_short(d)} {d.day} · {hm(d)}")}</span>'
-                        f'<span class="c" title="{e(names[g["league"]][0])}" data-when="{e(when_txt)}">{mark(g)}'
+                        f'<span class="c" title="{e(names[g["league"]][0])}" data-when="{e(when_txt)}">{cup_dot(g)}'
                         f'<span class="cn">{e(names[g["league"]][0])}</span></span>'
                         f'<span class="h{me_h}">{e(g["home"]["name"])}</span>'
                         f'<span class="s">{"–" if h is None else score(h, a)}</span>'
@@ -2973,7 +3021,7 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
         for x in pool.values():  # the « next game » links, only to pages written
             x["page"] = x["page"] and x["slug"] in linked
         if current and games:  # when the round to come's highlights come, as its league page says it
-            fr_eta = french([m for _, m in games], current)
+            fr_eta = french([m for _, m in games], current, league)
             if fr_eta:
                 LEAGUE_ETA[league] = {"slugs": {x["slug"] for x in current}, "line": fr_eta["line"], "base": fr_eta["base"],
                                       "part": fr_eta["part"]}

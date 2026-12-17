@@ -343,23 +343,7 @@ CSS += """
 .sts { margin-top: 2.2rem; } .sts .rh h2 { margin: 0; }
 """
 
-# « pour 1 match par nuit » (the football pages say « par journée ») and the league page's description.
-PER_NIGHT = {
-    "fr": (", pour {k} match par nuit", ", pour {k} matchs par nuit"),
-    "en": (", for {k} game a night", ", for {k} games a night"),
-    "es": (", para {k} partido por noche", ", para {k} partidos por noche"),
-    "pt": (", para {k} jogo por noite", ", para {k} jogos por noite"),
-    "pt-br": (", para {k} jogo por noite", ", para {k} jogos por noite"),
-    "de": (", für {k} Spiel pro Nacht", ", für {k} Spiele pro Nacht"),
-    "it": (", per {k} partita a notte", ", per {k} partite a notte"),
-    "nl": (", voor {k} wedstrijd per nacht", ", voor {k} wedstrijden per nacht"),
-    "tr": (", gece başına {k} maç için", ", gece başına {k} maç için"),
-    "ja": ("（1夜あたり{k}試合）", "（1夜あたり{k}試合）"),
-    "th": (" สำหรับ {k} นัดต่อคืน", " สำหรับ {k} นัดต่อคืน"),
-    "vi": (", cho {k} trận mỗi đêm", ", cho {k} trận mỗi đêm"),
-    "el": (", για {k} αγώνα τη νύχτα", ", για {k} αγώνες τη νύχτα"),
-    "ar": ("، لمباراة واحدة كل ليلة", "، لـ{k} مباريات كل ليلة"),
-}
+# The league page's description.
 DESC = {
     "fr": "Les résumés de chaque match de la NBA, nuit par nuit, avec toutes leurs versions et celles qui passent en France.",
     "en": "The highlights of every NBA game, night by night, with all their versions and where each one plays.",
