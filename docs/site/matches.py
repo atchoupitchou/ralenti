@@ -2737,7 +2737,7 @@ def team_page(slug: str, name: str, games: list[dict], upcoming: list[dict], ima
         label = tt("next") if i == 0 else tt("then")
         boxes += (f'<div class="nx{" two" if i else ""}"><small>{e(label)} · {cup_dot(g)}{e(names[g["league"]][0])}</small>'
                   f'<b>{e(g["home"]["name"])} – {e(g["away"]["name"])}</b><span>{ttime(g["league"], g, "long", e(kickoff(g["date"])))}'
-                  + (f' · <em>{e(tt("eta", lang=lang_in(LANG.get(vlang(), vlang())), when=w))}</em>'
+                  + (f' · <em>{e(ew("head", lang=lang_in(LANG.get(vlang(), vlang())), x=w))}</em>'
                      if (w := eta_of(g, lags, games)) else "") + '</span></div>')
     boxes = f'<div class="nxs">{boxes}</div>' if boxes else ""
     rows = []
