@@ -23,3 +23,7 @@ L'utilisateur : « le changement immédiat sera de coordonner tous les sports (h
   - « surtout … » se décide sur la durée médiane de la chaîne ;
   - seule la NBA a des pages sur le site.
 - **Bon donné :** pour le site après la retouche, et pour la version publique de l'appli, sur la parole de l'utilisateur : « oui, confie et publie dès ton bon ». Le téléphone n'a pas été vu à l'écran.
+- **Web (d085759 + 931f742) : bon donné, rien à retoucher.**
+  - Sur la page /web de Lakers @ Timberwolves, les vidéos de 2:04, 3:00 et 5:01 sont en court, et celles de 10:04 à 17:46 en long.
+  - Sur l'écran du match /tv, les pastilles sont bonnes.
+  - Le foot est épargné.
