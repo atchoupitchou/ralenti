@@ -100,6 +100,7 @@ import dev.highlights.tv.ui.countryName
 import dev.highlights.tv.ui.notIn
 import dev.highlights.tv.ui.viewsLabel
 import dev.highlights.tv.ui.fmtLabel
+import dev.highlights.tv.ui.football
 import dev.highlights.tv.ui.frameScript
 import dev.highlights.tv.ui.playerHtml
 import kotlinx.coroutines.delay
