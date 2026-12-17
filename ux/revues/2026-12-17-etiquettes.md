@@ -12,3 +12,14 @@ L'utilisateur : « le changement immédiat sera de coordonner tous les sports (h
 - **Pourquoi « court / long » plutôt que « petit / grand » :** ces mots disent la durée et se traduisent tels quels dans toutes les langues. En anglais, « Extended highlights » est le terme courant.
 - **Pourquoi 10 min :** au basket, cette barrière coupe le flux presque en deux (169 vidéos en dessous, 144 entre 10 et 25 min). C'est aussi la frontière des « FULL GAME HIGHLIGHTS » de la NBA.
 - **Confié le 17 décembre :** à t1q pour l'appli et le site, à t17 pour /web et /tv, avec les mots des 14 langues. La publication se fait dès mon bon.
+
+## Relecture de la version d'Android (6172d14, appli 0.25.1-test.2)
+
+- **Site, vérifié en fr, en et ja :** lecteur, tableau des versions et aria-label sont bons. L'exception NBA a disparu. Les 973 vidéos NBA se répartissent en 314 courts, 609 longs et 50 condensés. Le foot n'est pas touché.
+- **Appli, vue sur les captures de l'émulateur TV :** « Le résumé long 10:04 » sur l'affiche et sur les pastilles.
+- **Une retouche demandée :** le site arrondit la durée, si bien qu'une vidéo de 9 min 40 s'affichait « Le résumé court · 10 min ». Le site doit décider l'étiquette sur la minute arrondie. L'appli affiche la durée à la seconde, donc sa barrière à 10:00 reste juste.
+- **Les autres écarts sont acceptés :**
+  - les puces de durée ne sont plus affichées ;
+  - « surtout … » se décide sur la durée médiane de la chaîne ;
+  - seule la NBA a des pages sur le site.
+- **Bon donné :** pour le site après la retouche, et pour la version publique de l'appli, sur la parole de l'utilisateur : « oui, confie et publie dès ton bon ». Le téléphone n'a pas été vu à l'écran.
