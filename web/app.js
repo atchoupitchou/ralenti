@@ -498,9 +498,13 @@
     }
     return s;
   }
-  /** A version's kind; a tennis game's two are « Le résumé » and « Le résumé long » (Highlights, Extended Highlights: no goals). */
-  function fmtLabel(f, m) {
-    if (m && isTennis(m) && f !== "condensed") return t(f === "short" ? "fmt_tennis_short" : "fmt_tennis_extended");
+  /** A version's kind. Every sport but football (the user, 17 Dec 2026): the length decides, under 10 minutes the short
+   *  summary, from 10 the long one; « Le match condensé » stays. Football keeps « Les buts » and « Le résumé ». */
+  var FMT_SHORT = "fmt_tennis_short", FMT_LONG = "fmt_tennis_extended", SHORT_MAX = 600;
+  function fmtLabel(f, m, dur) {
+    var lg = m && leaguesByKey[m.league];
+    if (lg && lg.sport && lg.sport !== "football" && f !== "condensed")
+      return t(dur > 0 ? (dur < SHORT_MAX ? FMT_SHORT : FMT_LONG) : f === "short" ? FMT_SHORT : FMT_LONG);
     return t(f === "short" ? "fmt_short" : f === "condensed" ? "fmt_condensed" : "fmt_extended");
   }
   function thumb(id) { return "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg"; }
@@ -1158,7 +1162,7 @@
       var facts = [src.official ? null : el("span", null, src.short || src.name),
         v.lang ? el("span", { class: "lang", title: (feed.languages || {})[v.lang] || v.lang },
           el("span", { class: "voice", html: ICON.voice }), flag(langCountry(v.lang, src.country) || "")) : null,
-        el("span", null, fmtLabel(v.fmt, m) + (v.dur ? " " + duration(v.dur) : ""))].filter(Boolean);
+        el("span", null, fmtLabel(v.fmt, m, v.dur) + (v.dur ? " " + duration(v.dur) : ""))].filter(Boolean);
       heroBox.appendChild(el("div", { class: "l3" },
         facts.map(function (f, i) { return i ? [el("i", null, "·"), f] : f; }),
         blocked ? el("span", { class: "pill warn" }, el("span", { class: "ico", html: ICON.lock }), notInHere())
@@ -1456,7 +1460,7 @@
           el("div", { class: "nm" }, flag(src.country), el("span", null, src.name || v.src),
             i === 0 && list.length > 1 && a !== false ? el("span", { class: "pill best" }, "★ " + t("best_for_you")) : null,
             src.official ? el("span", { class: "pill" }, t("official")) : null),
-          el("div", { class: "pills" }, el("span", { class: "pill" }, langName), el("span", { class: "pill" }, fmtLabel(v.fmt, m)),
+          el("div", { class: "pills" }, el("span", { class: "pill" }, langName), el("span", { class: "pill" }, fmtLabel(v.fmt, m, v.dur)),
             el("span", { class: "pill" }, t("posted", ago(v.published))),
             viewsLabel(v) ? el("span", { class: "pill" }, viewsLabel(v)) : null,
             !triable(v) ? el("span", { class: "pill" }, t("opens_youtube")) : null),
@@ -1637,7 +1641,7 @@
             el("div", { class: "nm" }, flag(s.country), el("b", null, src.name || s.src), el("span", { class: "c" }, countryName(s.country)),
               src.official ? el("span", { class: "pill" }, t("official")) : null),
             el("div", { class: "facts" }, [s.medianDur ? "~" + duration(s.medianDur) : null,
-              main ? t("mostly", fmtLabel(main)) : null,
+              main ? t("mostly", fmtLabel(main, { league: lg.key }, s.medianDur)) : null,
               (s.medianDelayH || 0) < 0.5 ? t("first_to_post") : t("after_first", String(s.medianDelayH))].filter(Boolean).join("  ·  "))),
           el("div", { class: "cov" }, el("b", null, t("games_of", s.matches, s.of)),
             el("i", { class: "fbar" }, el("i", { style: "width:" + Math.round(Math.max(0, Math.min(1, s.coverage || 0)) * 100) + "%" })))));
@@ -1855,7 +1859,7 @@
         el("div", { class: "txt" },
           el("div", { class: "name" }, flag(src.country), " " + (src.short || src.name),
             i === 0 && player.list.length > 1 && a !== false && triable(v) ? el("span", { class: "badge" }, t("best_for_you")) : null),
-          el("div", { class: "meta" }, flag(langCountry(v.lang, src.country)), " · " + fmtLabel(v.fmt, m) + " · " + ago(v.published) + (viewsLabel(v) ? " · " + viewsLabel(v) : "")),
+          el("div", { class: "meta" }, flag(langCountry(v.lang, src.country)), " · " + fmtLabel(v.fmt, m, v.dur) + " · " + ago(v.published) + (viewsLabel(v) ? " · " + viewsLabel(v) : "")),
           a === false ? el("div", { class: "blocked" }, "🔒 ", notInHere(), whereAvailable(v)) : null,
           youtubeOnly(v) ? el("div", { class: "yt-note" }, t("opens_youtube")) : null));
     }));
