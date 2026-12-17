@@ -1894,6 +1894,11 @@ def current_box(league: str, current: list[dict], games: list[dict]) -> str:
                 "" if not to_come else "pas de résumé visible en France")
         bits = [f"{n} match{'s' if n > 1 else ''}"] + (["en cours"] if started else []) + ([what] if what else [])
     if is_night(current[0]):  # « Nuit de mardi à mercredi 17 déc. · 9 matchs · de 01:00 à 04:30 · résumés… »
+        if L == "fr" and fr and to_come and fr["part"] and fr["base"].endswith(" après le match"):
+            # A hurried eye misread the end of « 6 h 45 après le match, pour 1 match par nuit » (UX, 17 Dec 2026)
+            k, lag = fr["k"], fr["base"][:-len(" après le match")]
+            bits[-1] = (f'en français : <em>{"un seul match" if k == 1 else f"{k} matchs"} par nuit, '
+                        f'vers {e(lag)} après le début</em>')
         ends = sorted(current, key=lambda c: c["date"])
         bits.insert(1, nw("window", a=ttime(league, ends[0], "hm", hm(when(ends[0]["date"]))),
                           b=ttime(league, ends[-1], "hm", hm(when(ends[-1]["date"])))))
