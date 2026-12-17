@@ -94,6 +94,19 @@ def plural(key: str, n: int, **kw) -> str:
     return form.format(n=n, **kw)
 
 
+def sides(g: dict, league: str = "") -> tuple[str, str]:
+    """Which team is written first. The NBA writes the visitor first, « Lakers @ Timberwolves », as its thumbnails
+    do: the other way round reads as the fixture upside down (the user, 17 Dec 2026). Football keeps home – away.
+    The pages' addresses do not change."""
+    return ("away", "home") if (league or g.get("league")) == "nba" else ("home", "away")
+
+
+def vs(g: dict, league: str = "") -> str:
+    """« Rennes – Monaco », « Lakers @ Timberwolves »."""
+    a, b = sides(g, league)
+    return f'{g[a]["name"]}{" @ " if a == "away" else " – "}{g[b]["name"]}'
+
+
 def score(h, a, sep: str = "-") -> str:
     """« 0-2 », each number by its team: right to left, a mark on each side of the separator, else the digits
     and the hyphen make one left-to-right run and the home team's goals land by the away team (UX, 11 Dec 2026)."""
@@ -175,7 +188,8 @@ def league_names(league: str) -> tuple[str, str]:
         return NBA.NAMES[L] if league == "nba" else TEXTS[L]["leagues"].get(league, (league, league))
     name, article = LEAGUES.get(league, (league, ""))
     return name, article + name
-FMT_FR = {"short": "Les buts", "extended": "Le résumé", "condensed": "Le match condensé"}
+FMT_FR = {"short": "Les buts", "extended": "Le résumé", "condensed": "Le match condensé",
+          "hl_short": "Le résumé court", "hl_long": "Le résumé long"}
 LANG_FR = {"fr": "français", "en": "anglais", "es": "espagnol", "pt": "portugais", "de": "allemand",
            "it": "italien", "nl": "néerlandais", "tr": "turc", "ar": "arabe", "th": "thaï", "vi": "vietnamien", "el": "grec"}
 
@@ -200,6 +214,20 @@ class _ByLang(dict):
 
 
 FMT = _ByLang(FMT_FR, "fmt")
+NO_GOALS = {"nba"}  # the leagues of the other sports: basketball, rugby, tennis
+LONG_FROM = 10 * 60
+
+
+def fmt_name(v: dict, league: str = "") -> str:
+    """A version's name. Football: « Les buts », « Le résumé », « Le match condensé », from its format.
+    The other sports have no goals to show: « Le résumé court » under ten minutes, « Le résumé long »
+    from ten, and « Le match condensé » stays (the user, 17 Dec 2026)."""
+    f = v.get("fmt")
+    if league in NO_GOALS and f != "condensed":
+        # On the minute the page shows (minutes()), so that the word and the length never disagree (UX).
+        short = round(v["dur"] / 60) < LONG_FROM // 60 if v.get("dur") else f == "short"
+        return FMT["hl_short" if short else "hl_long"]
+    return FMT.get(f, "Vidéo" if L == "fr" else T("video"))
 LANG = _ByLang(LANG_FR, "lang")
 COUNTRY = {
     "TH": "Thaïlande", "VN": "Vietnam", "KH": "Cambodge", "LA": "Laos", "MM": "Birmanie", "MY": "Malaisie",
@@ -1005,12 +1033,12 @@ def facts(m: dict, league: str, nxt: dict) -> str:
             return f'{pos}{"er" if pos == 1 else "e"}, {t["points"]} pts'
         rows.append(("Classement" if fr else T("table"), f'{e(home)} {rank(tb["home"])} · {e(away)} {rank(tb["away"])}'))
     nx = []
-    for k in ("home", "away"):
+    for i, k in enumerate(sides(m, league)):
         g = nxt.get(k)
-        if not g or (k == "away" and g is nxt.get("home")):
+        if not g or (i and g is nxt.get(sides(m, league)[0])):
             continue
         d = when(g["date"])
-        what = f'{e(g["home"]["name"])} – {e(g["away"]["name"])}'
+        what = e(vs(g))
         if g.get("page"):
             what = f'<a href="{P()}/match/{g["league"]}/{g["slug"]}/">{what}</a>'
         nx.append(f'{what}, {WEEKDAYS_SHORT[d.weekday()]} {d.day} {SHORT_MONTHS[d.month - 1]}' if fr else
@@ -1049,13 +1077,13 @@ def nba_facts(m: dict) -> list[tuple[str, str]]:
         heads = [str(i) for i in range(1, 5)] + [nw("ot") + (str(i - 4) if n > 5 else "") for i in range(5, n + 1)]
         sc = m.get("score") or {}
         body = "".join(f'<tr><td>{e(m[k]["name"])}</td>' + "".join(f"<td>{x}</td>" for x in q[k])
-                       + f'<td>{sc.get(k, sum(q[k]))}</td></tr>' for k in ("home", "away"))
+                       + f'<td>{sc.get(k, sum(q[k]))}</td></tr>' for k in sides(m, "nba"))
         rows.append((e(nw("quarters")), f'<table class="qt"><thead><tr><th></th>'
                      + "".join(f"<th>{e(h)}</th>" for h in heads) + f'<th></th></tr></thead><tbody>{body}</tbody></table>'))
     if NBA.counts(m):
         table = NBA.standings(NBA_POOL + [m], until=m["date"])
         recs = []
-        for k in ("home", "away"):
+        for k in sides(m, "nba"):
             got = NBA.rank_of(table, m[k]["key"])
             if got:
                 conf, pos, w, l = got
@@ -1092,9 +1120,9 @@ def round_box(m: dict, league: str, neighbours: list[dict], current: list[dict])
             r = re.sub(r"</a>$", "</div>", r)
         lines.append(r)
     miss = "À ne pas rater :" if L == "fr" else T("dont_miss")
-    hl = (f'<p class="hl">{miss} <a href="{P()}/match/{league}/{best_g["slug"]}/">{e(game_name(best_g))}</a></p>'
+    hl = (f'<p class="hl">{miss} <a href="{P()}/match/{league}/{best_g["slug"]}/">{e(game_name(best_g, league=league))}</a></p>'
           if best_g and best_g is not m else
-          f'<p class="hl">{miss} <b>{e(game_name(best_g))}</b></p>' if best_g else "")
+          f'<p class="hl">{miss} <b>{e(game_name(best_g, league=league))}</b></p>' if best_g else "")
     links = []
     if current and round_label(current[0]) != round_label(m):
         started = any(c["status"] not in ("SCHEDULED", "TIMED") for c in current)
@@ -1114,9 +1142,13 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
     fr = L == "fr"
     lname, the = league_names(league)
     home, away = m["home"]["name"], m["away"]["name"]
-    name = f"{home} – {away}"
+    first, second = sides(m, league)
+    at = first == "away"
+    name = vs(m, league)
     d = when(m["date"])
     s = m.get("score")
+    if s and at:  # the score in the order of the names: « Lakers 111 @ 120 Timberwolves »
+        s = {**s, "home": s["away"], "away": s["home"]}
     url = f"{SITE}{P()}/match/{league}/{m['slug']}/"
     if fr:
         vids = sorted(m["videos"], key=lambda v: (not plays_here(v), v["lang"] != "fr", -v["dur"]))
@@ -1146,13 +1178,13 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
 
     def info(v: dict) -> str:
         """"Le résumé · Canal+ · français · 9 min" (and where it plays, outside French)."""
-        return " · ".join([FMT.get(v["fmt"], "Vidéo" if fr else T("video")), v["channel"], LANG.get(v["lang"], v["lang"]),
+        return " · ".join([fmt_name(v, league), v["channel"], LANG.get(v["lang"], v["lang"]),
                            minutes(v["dur"])] + ([] if fr else [where(v)]))
 
     vpn = "/#vpn" if fr else T("vpn")
     if top:
         thumb = f"https://i.ytimg.com/vi/{top['id']}/hqdefault.jpg"
-        label = f"{FMT.get(top['fmt'], 'Vidéo' if fr else T('video'))} {name} · {top['channel']}"
+        label = f"{fmt_name(top, league)} {name} · {top['channel']}"
         if top.get("embed", True):
             player = (f'<button class="player" type="button" data-id="{e(top["id"])}" data-yt="{e(yt_watch())}" aria-label="{e(label)}">'
                       f'<img src="{thumb}" alt="" width="480" height="360" loading="lazy"><span></span></button>')
@@ -1162,7 +1194,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
         if fr:
             others = len(here) - 1
             here_html = (f'<section class="here"><h2>À voir depuis la France</h2>{player}'
-                         f'<p><b>{e(FMT.get(top["fmt"], "Vidéo"))}</b> · {e(top["channel"])}'
+                         f'<p><b>{e(fmt_name(top, league))}</b> · {e(top["channel"])}'
                          f'{" <span class=tag>officiel</span>" if top.get("official") else ""} · {LANG.get(top["lang"], top["lang"])} · '
                          f'{minutes(top["dur"])}{opens}</p>'
                          + (f'<p class="muted">{others} autre{"s" if others > 1 else ""} version{"s" if others > 1 else ""} '
@@ -1177,7 +1209,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
                    "official": T("official")}
             here_html = (f'<section class="here" data-r="{e(region_attr(top))}" data-yt="{e(yt_watch())}" '
                          f'data-geo="{e(json.dumps(geo, ensure_ascii=False))}"><h2>{T("watch")}</h2>{player}'
-                         f'<p class="top"><b>{e(FMT.get(top["fmt"], T("video")))}</b> · {e(top["channel"])}'
+                         f'<p class="top"><b>{e(fmt_name(top, league))}</b> · {e(top["channel"])}'
                          f'{" <span class=tag>" + T("official") + "</span>" if top.get("official") else ""} · '
                          f'{LANG.get(top["lang"], top["lang"])} · {minutes(top["dur"])} · {e(where(top))}{opens}</p>'
                          + (f'<p class="muted">{plural("others", others)}</p>' if others else "")
@@ -1192,7 +1224,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
     rows = []
     for v in vids:
         ok = plays_here(v)
-        cells = (f'<td><a href="https://www.youtube.com/watch?v={e(v["id"])}">{e(FMT.get(v["fmt"], "Vidéo" if fr else T("video")))}</a>'
+        cells = (f'<td><a href="https://www.youtube.com/watch?v={e(v["id"])}">{e(fmt_name(v, league))}</a>'
                  f' · {e(v["channel"])}{" <span class=tag>" + ("officiel" if fr else T("official")) + "</span>" if v.get("official") else ""}'
                  f'<span class="t">{e(v["title"])}</span></td>'
                  f'<td>{LANG.get(v["lang"], e(v["lang"]))}</td><td class="d">{minutes(v["dur"])}</td>'
@@ -1224,11 +1256,11 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
         checked_p = T("checked", date=long_date(checked_on)) if checked_on else ""
         cta, h1 = e(T("cta_match", the=the)), e(T("h1", name=name))
         all_v, disc = T("all_versions", n=len(vids)), T("discover")
-    linked = f'{team_link(league, m["home"])} – {team_link(league, m["away"])}'
+    linked = f'{team_link(league, m[first])}{" @ " if at else " – "}{team_link(league, m[second])}'
     h1 = h1.replace(e(name), linked, 1) if e(name) in h1 else h1
     body = f"""{crumbs_nav(crumbs)}
-<h1>{h1.replace(" – ", "\u00a0– ")}</h1>
-{f'<p class="score">{score(s["home"], s["away"], " – ")}</p>' if s else ''}
+<h1>{h1.replace(" – ", "\u00a0– ").replace(" @ ", "\u00a0@ ")}</h1>
+{f'<p class="score">{score(s["home"], s["away"], " @ " if at else " – ")}</p>' if s else ''}
 <p class="sub">{e(lname)} · {when_line}</p>
 {here_html}
 {facts(m, league, nxt or {})}
@@ -1278,7 +1310,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
           + [{"@type": "ListItem", "position": 4 if listed else 3, "name": name, "item": url}]}]
     # The version to watch first, then each video of the league's own channel.
     for v in ([top] if top else []) + [v for v in official if not top or v["id"] != top["id"]]:
-        fmt = FMT.get(v["fmt"], "Vidéo" if fr else T("video"))
+        fmt = fmt_name(v, league)
         ld.append({"@context": "https://schema.org", "@type": "VideoObject", "name": v["title"],
                    "description": (f"{fmt} de {name} ({lname}), publié par {v['channel']}." if fr else
                                    T("video_desc", name=name, league=lname, fmt=lower(fmt), channel=v["channel"])),
@@ -1595,7 +1627,7 @@ details.nx { padding: 0; }
 details.nx summary { display: flex; align-items: center; gap: .9rem; padding: .75rem 1.1rem; cursor: pointer; list-style: none; flex-wrap: wrap; }
 details.nx summary::-webkit-details-marker { display: none; }
 details.nx summary b { font: 800 1.25rem/1.1 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; }
-details.nx summary .e { color: #d8e2dc; font-size: .92rem; } details.nx summary em { font-style: normal; color: var(--accent); font-weight: 600; }
+details.nx summary .e { color: #d8e2dc; font-size: .92rem; flex: 1 1 18rem; min-width: 0; } details.nx summary em { font-style: normal; color: var(--accent); font-weight: 600; }
 details.nx summary .more { margin-left: auto; color: var(--accent); font-weight: 600; font-size: .92rem; }
 details.nx summary .more::after { content: " ▾"; } details.nx[open] summary .more::after { content: " ▴"; }
 details.nx .pg { padding: 0 1.1rem .8rem; } details.nx .eta { margin: 0 0 .7rem; font-size: .8rem; color: var(--muted); }
@@ -1640,9 +1672,10 @@ def must_see(games: list[dict]) -> dict | None:
     return max(scored, key=lambda g: (goals(g), len(g["videos"]))) if scored else None
 
 
-def game_name(g: dict, score: bool = True) -> str:
+def game_name(g: dict, score: bool = True, league: str = "") -> str:
     sc = g.get("score")
-    return f'{g["home"]["name"]} – {g["away"]["name"]}' + (f' {globals()["score"](sc["home"], sc["away"])}' if score and sc else "")
+    a, b = sides(g, league)
+    return vs(g, league) + (f' {globals()["score"](sc[a], sc[b])}' if score and sc else "")
 
 
 def short_label(label: str) -> str:
@@ -1698,7 +1731,9 @@ def row(league: str, g: dict) -> str:
     """One thin line: day and time, home, score, away, versions; the winner in bold; a link to the page."""
     d = when(g["date"])
     sc = g.get("score") or {}
-    h, a = sc.get("home"), sc.get("away")
+    first, second = sides(g, league)
+    at = first == "away"
+    h, a = sc.get(first), sc.get(second)
     hw = " w" if h is not None and a is not None and h > a else ""
     aw = " w" if h is not None and a is not None and a > h else ""
     t = (day_mon(d) if g.get("moved") else
@@ -1707,11 +1742,11 @@ def row(league: str, g: dict) -> str:
     if is_night(g):  # the night says the day
         wd = ttime(league, g, "hm", hm(d))
     inner = (f'<span class="t">{wd}</span>'
-             f'<span class="h{hw}">{e(g["home"]["name"])}</span>'
-             f'<span class="s">{score(h, a)}</span>' if h is not None else
+             f'<span class="h{hw}">{e(g[first]["name"])}</span>'
+             f'<span class="s">{score(h, a, " @ " if at else "-")}</span>' if h is not None else
              f'<span class="t">{wd}</span>'
-             f'<span class="h">{e(g["home"]["name"])}</span><span class="s">–</span>')
-    inner += f'<span class="{aw.strip()}">{e(g["away"]["name"])}</span>'
+             f'<span class="h">{e(g[first]["name"])}</span><span class="s">{"@" if at else "–"}</span>')
+    inner += f'<span class="{aw.strip()}">{e(g[second]["name"])}</span>'
     if g.get("videos"):
         inner += f'<span class="v">{len(g["videos"])} v.</span>' if L == "fr" else f'<span class="v">{T("versions_short", n=len(g["videos"]))}</span>'
         return f'<a class="r" data-t="{tkeys(g)}"{cup_attr(g)} href="{P()}/match/{league}/{g["slug"]}/">{inner}</a>'
@@ -1961,7 +1996,7 @@ def current_box(league: str, current: list[dict], games: list[dict]) -> str:
         days.setdefault(short_label(label) if is_night(c) else f"{DAYS[d.weekday()]} {d.day}" if L == "fr"
                         else T("wd_day", wd=day_name(d), d=d.day), []).append(c)
     cols = "".join(f'<div class="d"><h3>{e(day)}</h3>'
-                   + "".join(f'<p data-t="{tkeys(c)}"><i>{ttime(league, c, "hm", hm(when(c["date"])))}</i>{e(c["home"]["name"])} – {e(c["away"]["name"])}</p>' for c in cs)
+                   + "".join(f'<p data-t="{tkeys(c)}"><i>{ttime(league, c, "hm", hm(when(c["date"])))}</i>{e(vs(c, league))}</p>' for c in cs)
                    + "</div>" for day, cs in days.items())
     body = eta(games, to_come, fr, league)
     if played:
@@ -1971,7 +2006,7 @@ def current_box(league: str, current: list[dict], games: list[dict]) -> str:
     for c in late:
         d = when(c["date"])
         late_txt = f" : reporté au {day_mon(d)}" if L == "fr" else ": " + T("postponed_to", date=day_mon(d))
-        body += f'<p class="late" data-t="{tkeys(c)}">{e(c["home"]["name"])} – {e(c["away"]["name"])}{late_txt}</p>'
+        body += f'<p class="late" data-t="{tkeys(c)}">{e(vs(c, league))}{late_txt}</p>'
     return (f'<details class="nx" id="{anchor(label)}"{" open" if started else ""}>{head}'
             f'<div class="pg">{body}</div></details>')
 
@@ -2040,7 +2075,7 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
         parts += tiered_rounds(league, days)
     for k, (label, gs) in enumerate([] if days else rounds.items()):
         best_g = must_see(gs)
-        hl = (f'<a href="{P()}/match/{league}/{best_g["slug"]}/">{e(game_name(best_g))}</a>' if best_g else "")
+        hl = (f'<a href="{P()}/match/{league}/{best_g["slug"]}/">{e(game_name(best_g, league=league))}</a>' if best_g else "")
         # A night in the order of its tip-offs, as on the match page (UX)
         grid = '<div class="g">' + "".join(row(league, g) for g in (sorted(gs, key=lambda g: g["date"]) if is_night(gs[0])
                                                                     else gs)) + "</div>"
@@ -2052,7 +2087,7 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
         else:
             parts.append(f'<details class="old" id="{anchor(label)}"{cup_of(gs)}><summary><b>{e(phase_strip(label))}</b>'
                          f'<span>{round_stats(gs, versions=False)}</span>'
-                         + (f'<span class="x">{miss} {e(game_name(best_g))}</span>' if best_g else "")
+                         + (f'<span class="x">{miss} {e(game_name(best_g, league=league))}</span>' if best_g else "")
                          + f'<em aria-hidden="true">{"‹" if rtl() else "›"}</em></summary>{grid}</details>')
     if len(rounds) >= 1 and not days:
         parts.append("</div>")
@@ -2144,14 +2179,14 @@ def tiered_rounds(league: str, days: dict[str, list[tuple[str, list[dict]]]]) ->
             best_g = must_see(gs)
             grid = '<div class="g">' + "".join(row(league, g) for g in gs) + "</div>"
             if k == 0 and i == 0:
-                hl = (f'<a href="{P()}/match/{league}/{best_g["slug"]}/">{e(game_name(best_g))}</a>' if best_g else "")
+                hl = (f'<a href="{P()}/match/{league}/{best_g["slug"]}/">{e(game_name(best_g, league=league))}</a>' if best_g else "")
                 out.append(f'<div class="tier" id="{anchor(label)}"><div class="rh"><h3>{e(name)}</h3>'
                            f'<span>{round_stats(gs).split(" · ", 1)[-1]}</span></div>'
                            + (f'<p class="hl">{miss} {hl}</p>' if hl else "") + grid + "</div>")
             else:
                 out.append(f'<details class="old" id="{anchor(label)}"><summary><b>{e(name)}</b>'
                            f'<span>{round_stats(gs, versions=False).split(" · ", 1)[-1]}</span>'
-                           + (f'<span class="x">{miss} {e(game_name(best_g))}</span>' if best_g else "")
+                           + (f'<span class="x">{miss} {e(game_name(best_g, league=league))}</span>' if best_g else "")
                            + f'<em aria-hidden="true">{"‹" if rtl() else "›"}</em></summary>{grid}</details>')
         out.append("</div></section>")
     return out
@@ -2736,7 +2771,7 @@ def team_page(slug: str, name: str, games: list[dict], upcoming: list[dict], ima
         d = when(g["date"])
         label = tt("next") if i == 0 else tt("then")
         boxes += (f'<div class="nx{" two" if i else ""}"><small>{e(label)} · {cup_dot(g)}{e(names[g["league"]][0])}</small>'
-                  f'<b>{e(g["home"]["name"])} – {e(g["away"]["name"])}</b><span>{ttime(g["league"], g, "long", e(kickoff(g["date"])))}'
+                  f'<b>{e(vs(g))}</b><span>{ttime(g["league"], g, "long", e(kickoff(g["date"])))}'
                   + (f' · <em>{e(ew("head", lang=lang_in(LANG.get(vlang(), vlang())), x=w))}</em>'
                      if (w := eta_of(g, lags, games)) else "") + '</span></div>')
     boxes = f'<div class="nxs">{boxes}</div>' if boxes else ""
@@ -2751,8 +2786,11 @@ def team_page(slug: str, name: str, games: list[dict], upcoming: list[dict], ima
             d = when(g["date"])
             sc = g.get("score") or {}
             h, a = sc.get("home"), sc.get("away")
-            me_h = " me" if g["_side"] == "home" else ""
-            me_a = "me" if g["_side"] == "away" else ""
+            first, second = sides(g)
+            at = first == "away"
+            h, a = sc.get(first), sc.get(second)
+            me_h = " me" if g["_side"] == first else ""
+            me_a = "me" if g["_side"] == second else ""
             v = len(g["videos"])
             vtxt = f"{v} v." if L == "fr" else T("versions_short", n=v)
             when_txt = f" · {day_short(d)} {day_mon(d)}"
@@ -2761,9 +2799,9 @@ def team_page(slug: str, name: str, games: list[dict], upcoming: list[dict], ima
                         f'<span class="t">{ttime(g["league"], g, "dshm", f"{day_short(d)} {d.day} · {hm(d)}")}</span>'
                         f'<span class="c" title="{e(names[g["league"]][0])}" data-when="{e(when_txt)}">{cup_dot(g)}'
                         f'<span class="cn">{e(names[g["league"]][0])}</span></span>'
-                        f'<span class="h{me_h}">{e(g["home"]["name"])}</span>'
-                        f'<span class="s">{"–" if h is None else score(h, a)}</span>'
-                        f'<span class="a {me_a}">{e(g["away"]["name"])}</span><span class="v">{vtxt}</span></a>')
+                        f'<span class="h{me_h}">{e(g[first]["name"])}</span>'
+                        f'<span class="s">{("@" if at else "–") if h is None else score(h, a, " @ " if at else "-")}</span>'
+                        f'<span class="a {me_a}">{e(g[second]["name"])}</span><span class="v">{vtxt}</span></a>')
         rows.append("</div></section>")
     crumbs = crumbs_nav([("Ralenti", "/" if L == "fr" else f"/{L}/"), (explore(), f"{P()}/match/"), (name, None)])
     body = (f"<style>{LEAGUE_CSS}{TEAM_CSS}</style>\n{crumbs}\n<div class=\"tm{' one' if len(set(g['league'] for g in games)) == 1 else ''}\"><h1>{head}</h1>"
@@ -2974,8 +3012,6 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
         for g in index:
             m = nations_named(load(folder / f"{g['slug']}.json"))
             m["videos"] = [v for v in m["videos"] if v.get("dur")]  # not enriched yet: countries unknown
-            if league == "nba":  # a basketball game has no goals: a short video is a highlights too
-                m["videos"] = [{**v, "fmt": "extended"} if v.get("fmt") == "short" else v for v in m["videos"]]
             why = publishable(m, preview, min_channels, min_versions=1)
             if why:
                 if L == "fr":

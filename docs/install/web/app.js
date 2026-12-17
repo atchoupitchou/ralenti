@@ -213,6 +213,7 @@
   // ---------- Feed ----------
 
   var feed = null, feedError = null, statsIndex = {}, leaguesByKey = {};
+  var LEAGUE_NAMES = { ao: "league_ao" };  // the feed's English name otherwise
 
   function setFeed(f) {
     f.matches = (f.matches || []).map(function (m) {
@@ -231,7 +232,10 @@
       if (!statsIndex[k] || statsIndex[k].matches < s.matches) statsIndex[k] = s;
     });
     leaguesByKey = {};
-    (f.leagues || []).forEach(function (l) { leaguesByKey[l.key] = l; });
+    (f.leagues || []).forEach(function (l) {
+      if (LEAGUE_NAMES[l.key] && t(LEAGUE_NAMES[l.key]) !== LEAGUE_NAMES[l.key]) l.name = t(LEAGUE_NAMES[l.key]);
+      leaguesByKey[l.key] = l;
+    });
     settlePreset();
   }
   /**
@@ -419,7 +423,34 @@
     if (cc === "INT") return t("intl");
     try { return regionNames ? regionNames.of(cc) : cc; } catch (e) { return cc; }
   }
-  function sportEmoji(s) { return s === "basketball" ? "🏀" : s === "rugby" ? "🏉" : "⚽"; }
+  // Tennis is drawn, a ball with its two seams (UX, 16 Dec 2026: the 🎾 shows as a grey racket without a colour emoji font).
+  var TENNIS_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">' +
+    '<circle cx="12" cy="12" r="9"/><path d="M6.6 4.8c2.8 4 2.8 10.4 0 14.4M17.4 4.8c-2.8 4-2.8 10.4 0 14.4"/></svg>';
+  function sportEmoji(s) {
+    return s === "basketball" ? "🏀" : s === "rugby" ? "🏉" : s === "tennis" ? el("span", { class: "sp-ic", "aria-hidden": "true", html: TENNIS_SVG }) : "⚽";
+  }
+  /** A tennis game: two players rather than two clubs (the Australian Open's singles). */
+  function isTennis(m) { return ((leaguesByKey[m.league] || {}).sport) === "tennis"; }
+  /** The name on a card: a club's, or a player's surname (the feed's m.short, « Bai », « Maristany Zuleta De Reales »). */
+  function sideName(m, side) {
+    var name = side ? m.away : m.home;
+    return isTennis(m) && m.short && m.short[side] ? m.short[side] : name;
+  }
+  /** « Alcaraz – Djokovic »: the two sides, always in the feed's order (for tennis, the draw's, never the title's). */
+  /** NBA games read the American way, away @ home, as on their thumbnails (the user, 17 Dec 2026); others home – away. */
+  function awayFirst(m) { return m.league === "nba"; }
+  function ord(m) { return awayFirst(m) ? [1, 0] : [0, 1]; }
+  function sep(m, dash) { return awayFirst(m) ? " @ " : dash || " – "; }
+  function fullName(m, side) { return side ? m.away : m.home; }
+  function scoreOf(m, side) { return side ? m.score.away : m.score.home; }
+  function sides(m, dash) { var o = ord(m); return bidiName(sideName(m, o[0])) + sep(m, dash) + bidiName(sideName(m, o[1])); }
+  function fullSides(m) { var o = ord(m); return bidiName(fullName(m, o[0])) + sep(m) + bidiName(fullName(m, o[1])); }
+  function scoreLine(m, dash) { var o = ord(m); return scoreOf(m, o[0]) + (awayFirst(m) ? " @ " : dash) + scoreOf(m, o[1]); }
+  /** « Quart de finale · Dames »: a tennis game's round and draw, in place of the channel on its card. */
+  function tennisLine(m) {
+    var d = m.draw === "WS" ? t("draw_ws") : m.draw === "MS" ? t("draw_ms") : null;
+    return [roundLabel(m), d].filter(Boolean).join(" · ");
+  }
   /** More than one sport followed: only then do the ⚽ 🏀 🏉 (and 🏆 on /tv's rows) say something (UX, 15 Dec). */
   function manySports() { var s = {}; followed().forEach(function (l) { s[l.sport || "football"] = 1; }); return Object.keys(s).length > 1; }
   function duration(sec) { return sec > 0 ? Math.floor(sec / 60) + ":" + ("0" + sec % 60).slice(-2) : ""; }
@@ -460,14 +491,18 @@
       if (UI === "el") wd = wd.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch (e) { /* old browser */ }
     var s = UI === "ja" ? mon + "/" + day + (wd ? "(" + wd + ")" : "")
       : (wd ? wd + " " : "") + (UI === "de" ? day + "." + mon + "." : KICK_US ? mon + "/" + day : day + "/" + mon);
-    if (m.kickoff) {
+    if (m.kickoff && !isTennis(m)) {
       var h = d.getHours(), mm = ("0" + d.getMinutes()).slice(-2);
       s += " " + (KICK_US ? (h % 12 || 12) + ":" + mm + (h < 12 ? " AM" : " PM")
         : ("0" + h).slice(-2) + (KICK_H[UI] ? "h" : ":") + mm);
     }
     return s;
   }
-  function fmtLabel(f) { return t(f === "short" ? "fmt_short" : f === "condensed" ? "fmt_condensed" : "fmt_extended"); }
+  /** A version's kind; a tennis game's two are « Le résumé » and « Le résumé long » (Highlights, Extended Highlights: no goals). */
+  function fmtLabel(f, m) {
+    if (m && isTennis(m) && f !== "condensed") return t(f === "short" ? "fmt_tennis_short" : "fmt_tennis_extended");
+    return t(f === "short" ? "fmt_short" : f === "condensed" ? "fmt_condensed" : "fmt_extended");
+  }
   function thumb(id) { return "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg"; }
   // A thumbnail fetched when it nears the screen. TV browsers before Chromium 76 (Tizen 5.5, webOS 5)
   // ignore loading="lazy" and would decode a hundred images at once: an observer does it for them.
@@ -524,6 +559,8 @@
   }
   function roundLabel(m) {
     var r = m.round || {};
+    // A tennis round, one game's, in the singular (« Quart de finale », « 1er tour »): no matchday
+    if (r.stage && isTennis(m)) return t("tennis_round_" + r.stage.toLowerCase());
     var stage = STAGE_KEYS[r.stage] ? t(STAGE_KEYS[r.stage]) : null;
     if (stage && r.series) {
       var two = String(r.series).split("-");
@@ -549,7 +586,7 @@
   function canShare() { return !!navigator.share && !MOUSE; }
   function share(m) {
     var url = shareUrl(m);
-    if (canShare()) { navigator.share({ title: bidiName(m.home) + " – " + bidiName(m.away), url: url }).catch(function () { /* closed */ }); return; }
+    if (canShare()) { navigator.share({ title: fullSides(m), url: url }).catch(function () { /* closed */ }); return; }
     copyLink(m);
   }
   function copyLink(m) {
@@ -1003,6 +1040,8 @@
     if (!code) return null;
     var row = null;
     if (lg && lg.teams) for (var i = 0; i < lg.teams.length; i++) if (lg.teams[i][0] === code) { row = lg.teams[i]; break; }
+    // A player: the initials of the draw's name for a roundel (« carlos-alcaraz »: CA), like a club's code.
+    if (isTennis(m)) { var w = code.split("-"); return { code: (w[0].charAt(0) + (w.length > 1 ? w[w.length - 1].charAt(0) : "")).toUpperCase(), row: row }; }
     return { code: code.slice(code.indexOf(":") + 1), row: row };
   }
   var HEX = /^#[0-9A-Fa-f]{6}$/;
@@ -1028,7 +1067,7 @@
   function spoilerPic(m) {
     var lg = leaguesByKey[m.league] || { color: "#445" };
     return el("div", { class: "nospoil", style: "background-color:" + safeColor(lg.color), "aria-hidden": "true" },
-      el("div", { class: "vs" }, crest(m.home, teamOf(m, 0)), el("i", null, "VS"), crest(m.away, teamOf(m, 1))));
+      el("div", { class: "vs" }, crest(fullName(m, ord(m)[0]), teamOf(m, ord(m)[0])), el("i", null, awayFirst(m) ? "@" : "VS"), crest(fullName(m, ord(m)[1]), teamOf(m, ord(m)[1]))));
   }
   var matchOfVideo = null;
   function matchOf(id) {
@@ -1111,13 +1150,15 @@
       var src = source(v.src), blocked = availableIn(v, prefs.country) === false;
       heroBox.appendChild(el("div", { class: "l1" },
         tvState.league ? null : el("span", { class: "lchip", style: "background:" + safeColor(lg.color) }, lg.name),
-        el("span", { class: "when" }, kickLabel(m))));
-      heroBox.appendChild(el("div", { class: "l2" }, crest(m.home, teamOf(m, 0)), el("span", null, m.home), el("i", null, "VS"), crest(m.away, teamOf(m, 1)), el("span", null, m.away)));
+        el("span", { class: "when" }, (isTennis(m) ? tennisLine(m) + " · " : "") + kickLabel(m))));
+      var o = ord(m);
+      heroBox.appendChild(el("div", { class: "l2" }, crest(fullName(m, o[0]), teamOf(m, o[0])), el("span", null, fullName(m, o[0])), el("i", null, awayFirst(m) ? "@" : "VS"),
+        crest(fullName(m, o[1]), teamOf(m, o[1])), el("span", null, fullName(m, o[1]))));
       // Channel, spoken language (a voice and a flag), length: a dot only between two of them (UX).
       var facts = [src.official ? null : el("span", null, src.short || src.name),
         v.lang ? el("span", { class: "lang", title: (feed.languages || {})[v.lang] || v.lang },
           el("span", { class: "voice", html: ICON.voice }), flag(langCountry(v.lang, src.country) || "")) : null,
-        el("span", null, fmtLabel(v.fmt) + (v.dur ? " " + duration(v.dur) : ""))].filter(Boolean);
+        el("span", null, fmtLabel(v.fmt, m) + (v.dur ? " " + duration(v.dur) : ""))].filter(Boolean);
       heroBox.appendChild(el("div", { class: "l3" },
         facts.map(function (f, i) { return i ? [el("i", null, "·"), f] : f; }),
         blocked ? el("span", { class: "pill warn" }, el("span", { class: "ico", html: ICON.lock }), notInHere())
@@ -1218,13 +1259,13 @@
     var lg = leaguesByKey[m.league] || { name: m.league, color: "#888" };
     var blocked = availableIn(v, prefs.country) === false;
     var src = source(v.src);
-    var line = (src.official ? [] : [src.short || src.name]).concat([kickLabel(m)]).join(" · ");
+    var line = (isTennis(m) ? [roundLabel(m)] : src.official ? [] : [src.short || src.name]).concat([kickLabel(m)]).join(" · ");
     return button({ class: "tvc", "data-key": "m-" + m.id, "data-id": m.id, onclick: function () { go("#/m/" + encodeURIComponent(m.id)); } },
       el("div", { class: "pic" }, thumbImg(v.id, m),
         showLeague ? el("span", { class: "lchip", style: "background:" + safeColor(lg.color) }, lg.name) : null,
         blocked ? el("span", { class: "lock", html: ICON.lock }) : youtubeOnly(v) ? ytMark() : null,
         v.dur ? el("span", { class: "dur" }, duration(v.dur)) : null),
-      el("div", { class: "t1" }, bidiName(m.home) + " vs " + bidiName(m.away)),
+      el("div", { class: "t1" }, sides(m, " vs ")),
       el("div", { class: "t2" }, line));
   }
 
@@ -1248,7 +1289,7 @@
     if (!lg) { page.appendChild(el("p", { class: "muted" }, feed ? view.league : t("loading"))); return page; }
     var all = (lg.teams || []).map(function (x) { return x[0]; });
     var c = clubsOf(lg.key);
-    page.appendChild(el("p", { class: "muted" }, sportEmoji(lg.sport) + " " + lg.name));
+    page.appendChild(el("p", { class: "muted" }, sportEmoji(lg.sport), " " + lg.name));
     page.appendChild(el("div", { class: "team-acts" },
       button({ class: "chip" + (c ? "" : " on"), "data-key": "teams-all", onclick: function () { setClubs(lg.key, null); } }, t("clubs_all")),
       button({ class: "chip" + (c && !c.length ? " on" : ""), "data-key": "teams-none", onclick: function () { setClubs(lg.key, []); } }, t("clubs_none"))));
@@ -1268,7 +1309,8 @@
     var lg = leaguesByKey[m.league] || { name: m.league, color: "#888" };
     var blocked = availableIn(v, prefs.country) === false;
     // The league's own channel goes unsaid: the picture and the row already name the league.
-    var meta = source(v.src).official ? [] : [source(v.src).short || source(v.src).name];
+    var tennis = isTennis(m);
+    var meta = tennis ? [tennisLine(m)] : source(v.src).official ? [] : [source(v.src).short || source(v.src).name];
     return button({ class: "card", "data-key": "m-" + m.id, onclick: function () { go("#/m/" + encodeURIComponent(m.id)); } },
       el("div", { class: "thumb" },
         thumbImg(v.id, m),
@@ -1276,8 +1318,8 @@
         blocked ? el("span", { class: "lock", html: ICON.lock }) : youtubeOnly(v) ? ytMark() : null),
       el("div", { class: "txt" },
         el("div", { class: "league" }, el("time", { class: "kick" }, kickLabel(m)),
-          showLeague ? el("span", { class: "lcode", title: lg.name }, placeOf(m.league).flag, " " + leagueCode(m.league, lg.name)) : null),
-        el("div", { class: "teams" }, bidiName(m.home) + " – " + bidiName(m.away)),
+          showLeague ? el("span", { class: "lcode", title: lg.name }, tennis ? sportEmoji("tennis") : placeOf(m.league).flag, " " + leagueCode(m.league, lg.name)) : null),
+        el("div", { class: "teams" }, sides(m)),
         meta.length ? el("div", { class: "meta" }, meta.join(" · ")) : null));
   }
   /** Only opens in YouTube: YouTube's red play mark in the picture's corner, where the lock goes (Home.kt). */
@@ -1289,7 +1331,7 @@
     eredivisie: "ED", ligaportugal: "LP", saudi: "SPL", superlig: "SL", proleague: "JPL", gsl: "GSL", j1: "J1", betclicelite: "BE", euroleague: "EL",
     top14: "T14", sixnations: "6N", nationschamp: "NC", ucl: "UCL", uel: "UEL", uecl: "ECL", unl: "UNL",
     thaileague: "T1", vleague: "VL", aseancup: "AFF", ligamx: "MX", mls: "MLS", lpf: "LPF", brasileirao: "BR",
-    championscup: "CC", challengecup: "ChC" };
+    championscup: "CC", challengecup: "ChC", ao: "AO" };
   function leagueCode(key, name) { return LEAGUE_CODES[key] || String(name || key).slice(0, 3).toUpperCase(); }
   /** Where "Open in YouTube" goes. A Samsung TV's browser gets YouTube's TV interface: the desktop site
    *  stops there at its cookie window. Return stays inside YouTube; the Tizen app will open the YouTube app. */
@@ -1340,7 +1382,8 @@
     // Someone who opens a shared link sees where they are: Ralenti, then the way back (UX, match page).
     root.appendChild(el("div", { class: "bar" },
       button({ class: "icon-btn", "aria-label": t("back"), "data-key": "back", html: ICON.back, onclick: back }),
-      el("span", { class: "crumb" }, el("b", null, lg ? lg.name : ""), stageKey ? el("span", null, " · " + t(stageKey)) : null)));
+      el("span", { class: "crumb" }, el("b", null, lg ? lg.name : ""),
+        m && isTennis(m) ? el("span", null, " · " + tennisLine(m)) : stageKey ? el("span", null, " · " + t(stageKey)) : null)));
     if (!m) {
       root.appendChild(el("div", { class: "empty" }, feed ? t("no_highlights", "") : (feedError ? t("feed_error", feedError) : t("loading"))));
       return root;
@@ -1399,9 +1442,8 @@
     var head = el("div", { class: "tvm-head" }, bd,
       el("div", { class: "tvm-id" },
         el("div", { class: "l1" }, el("span", { class: "lchip", style: "background:" + safeColor(lg.color) }, lg.name),
-          el("span", { class: "when" }, (CUPS.indexOf(lg.key) >= 0 ? "\uD83C\uDFC6" : sportEmoji(lg.sport)) + "  " + day)),
-        el("div", { class: "tm" }, crest(m.home, teamOf(m, 0)), el("span", null, m.home), m.score && !noSpoil() ? el("b", null, m.score.home) : null),
-        el("div", { class: "tm" }, crest(m.away, teamOf(m, 1)), el("span", null, m.away), m.score && !noSpoil() ? el("b", null, m.score.away) : null),
+          el("span", { class: "when" }, CUPS.indexOf(lg.key) >= 0 ? "\uD83C\uDFC6" : sportEmoji(lg.sport), "  " + day + (isTennis(m) ? " · " + tennisLine(m) : ""))),
+        ord(m).map(function (i) { return el("div", { class: "tm" }, crest(fullName(m, i), teamOf(m, i)), el("span", null, fullName(m, i)), m.score && !noSpoil() ? el("b", null, scoreOf(m, i)) : null); }),
         el("div", { class: "n" }, tn("match_versions", list.length))));
     root.appendChild(head);
     var rows = el("div", { class: "tvm-rows" });
@@ -1414,7 +1456,7 @@
           el("div", { class: "nm" }, flag(src.country), el("span", null, src.name || v.src),
             i === 0 && list.length > 1 && a !== false ? el("span", { class: "pill best" }, "★ " + t("best_for_you")) : null,
             src.official ? el("span", { class: "pill" }, t("official")) : null),
-          el("div", { class: "pills" }, el("span", { class: "pill" }, langName), el("span", { class: "pill" }, fmtLabel(v.fmt)),
+          el("div", { class: "pills" }, el("span", { class: "pill" }, langName), el("span", { class: "pill" }, fmtLabel(v.fmt, m)),
             el("span", { class: "pill" }, t("posted", ago(v.published))),
             viewsLabel(v) ? el("span", { class: "pill" }, viewsLabel(v)) : null,
             !triable(v) ? el("span", { class: "pill" }, t("opens_youtube")) : null),
@@ -1613,14 +1655,14 @@
     clearTvp();
     var tvKeysEl;
     var cover = el("div", { class: "tvp-cover" }, el("img", { src: "../assets/logo.svg", alt: "" }),
-      el("b", null, bidiName(m.home) + " – " + bidiName(m.away)), el("span", null, t("player_loading")));
+      el("b", null, fullSides(m)), el("span", null, t("player_loading")));
     var icon = el("span", { class: "pp" });
     // Muted by the browser's rule: in our bar, not over YouTube's title.
     var sndEl = el("span", { class: "snd" }, t("web_ok_for_sound"));
     var fill = el("i"), bar = el("div", { class: "prog" }, fill), time = el("span", { class: "time" });
     var src = source(v.src);
     var ctl = el("div", { class: "tvp-ctl" },
-      el("div", { class: "row" }, icon, el("b", { class: "ti" }, bidiName(m.home) + " – " + bidiName(m.away)), sndEl, el("span", { class: "src" }, src.short || src.name)),
+      el("div", { class: "row" }, icon, el("b", { class: "ti" }, fullSides(m)), sndEl, el("span", { class: "src" }, src.short || src.name)),
       bar, el("div", { class: "row" }, time, tvKeysEl = el("span", { class: "keys" }, t("web_player_keys"))));
     stage.appendChild(cover); stage.appendChild(ctl);
     tvp = { keys: tvKeysEl, snd: sndEl, m: m, v: v, stage: stage, ctl: ctl, bar: bar, fill: fill, time: time, icon: icon, cover: cover,
@@ -1784,8 +1826,8 @@
     var lg = leaguesByKey[m.league];
     var seen = m.videos.filter(function (v) { return availableIn(v, prefs.country) !== false; }).length;
     add(info, [
-      el("div", { class: "ctx" }, (lg ? lg.name + " · " : "") + roundLabel(m)),
-      el("h1", null, el("span", null, m.home), m.score && !noSpoil() ? el("b", { class: "score" }, m.score.home + " – " + m.score.away) : el("span", { class: "vs" }, "–"), el("span", null, m.away)),
+      el("div", { class: "ctx" }, (lg ? lg.name + " · " : "") + (isTennis(m) ? tennisLine(m) : roundLabel(m))),
+      el("h1", null, el("span", null, fullName(m, ord(m)[0])), m.score && !noSpoil() ? el("b", { class: "score" }, scoreLine(m, " – ")) : el("span", { class: "vs" }, awayFirst(m) ? "@" : "–"), el("span", null, fullName(m, ord(m)[1]))),
       el("div", { class: "sub" }, el("time", null, longWhen(m)),
         " · " + (m.videos.length > 1 ? t("versions_n", m.videos.length) : t("web_one_version"))
         + (inPlace() && m.videos.length > 1 && seen && seen < m.videos.length
@@ -1813,7 +1855,7 @@
         el("div", { class: "txt" },
           el("div", { class: "name" }, flag(src.country), " " + (src.short || src.name),
             i === 0 && player.list.length > 1 && a !== false && triable(v) ? el("span", { class: "badge" }, t("best_for_you")) : null),
-          el("div", { class: "meta" }, flag(langCountry(v.lang, src.country)), " · " + fmtLabel(v.fmt) + " · " + ago(v.published) + (viewsLabel(v) ? " · " + viewsLabel(v) : "")),
+          el("div", { class: "meta" }, flag(langCountry(v.lang, src.country)), " · " + fmtLabel(v.fmt, m) + " · " + ago(v.published) + (viewsLabel(v) ? " · " + viewsLabel(v) : "")),
           a === false ? el("div", { class: "blocked" }, "🔒 ", notInHere(), whereAvailable(v)) : null,
           youtubeOnly(v) ? el("div", { class: "yt-note" }, t("opens_youtube")) : null));
     }));
@@ -1856,15 +1898,15 @@
         var blocked = !best;
         return el("a", { class: "mini focusable" + (blocked ? " bl" : ""), href: "#/m/" + encodeURIComponent(x.id), "data-key": "mini-" + x.id },
           el("div", { class: "th" }, thumbImg((best || ranked(x)[0]).id, x), blocked ? el("span", { class: "lk", html: ICON.lock }) : null),
-          el("div", { class: "sc" }, el("span", null, x.home),
-            x.score && !noSpoil() ? el("b", null, x.score.home + "–" + x.score.away) : el("i", null, "–"), el("span", null, x.away)),
+          el("div", { class: "sc" }, el("span", null, sideName(x, ord(x)[0])),
+            x.score && !noSpoil() ? el("b", null, scoreLine(x, "–")) : el("i", null, awayFirst(x) ? "@" : "–"), el("span", null, sideName(x, ord(x)[1]))),
           el("div", { class: "mt" }, kickLabel(x) + " · " + (x.videos.length > 1 ? t("versions_n", x.videos.length) : t("web_one_version"))
             + (blocked ? " · " + lowerFirst(t("not_here")) : "")));
       })));
     }
     if (pages) {
       var lg = leaguesByKey[m.league];
-      var links = (m.teams || []).map(function (k, i) {
+      var links = ord(m).filter(function (i) { return (m.teams || [])[i] != null; }).map(function (i) { var k = m.teams[i];
         return el("a", { href: "../match/" + m.league + "/?equipe=" + encodeURIComponent(String(k).split(":").pop()) },
           t("web_team_games", i ? m.away : m.home));
       });
@@ -2062,7 +2104,7 @@
   var PLACES = {
     epl: ["europe", "GB-ENG"], laliga: ["europe", "ES"], seriea: ["europe", "IT"], bundesliga: ["europe", "DE"],
     ligue1: ["europe", "FR"], eredivisie: ["europe", "NL"], ligaportugal: ["europe", "PT"], superlig: ["europe", "TR"],
-    proleague: ["europe", "BE"], gsl: ["europe", "GR"],
+    proleague: ["europe", "BE"], gsl: ["europe", "GR"], ao: ["world", "AU"],
     ucl: ["europe", "EU"], uel: ["europe", "EU"], uecl: ["europe", "EU"], unl: ["europe", "EU"],
     betclicelite: ["europe", "FR"], euroleague: ["europe", "EU"], top14: ["europe", "FR"],
     championscup: ["europe", "EU"], challengecup: ["europe", "EU"], sixnations: ["europe", "\uD83C\uDF0D"],
@@ -2074,7 +2116,7 @@
     return { region: p[0], flag: /^[A-Z]{2}(-[A-Z]{3})?$/.test(p[1]) ? flag(p[1]) : el("span", { class: "flag-g" }, p[1]) };
   }
   var REGIONS = ["europe", "americas", "middle_east", "asia", "world"];
-  var SPORTS = ["football", "basketball", "rugby"];  // as in the app; unknown sports last
+  var SPORTS = ["football", "basketball", "rugby", "tennis"];  // as in the app; unknown sports last
   function sportsOf() {
     var groups = {}, order = [];
     (feed ? feed.leagues : []).forEach(function (l) {
@@ -2112,7 +2154,7 @@
     var ranks = followed().map(function (x) { return x.key; });
     return groups.map(function (g, gi) {
       var inGroup = g[2], all = inGroup.every(function (l) { return prefs.leagues.indexOf(l.key) >= 0; });
-      return [el("div", { class: "sport" }, el("span", null, (g[1] ? g[1] + " " : "") + g[0]),
+      return [el("div", { class: "sport" }, el("span", null, g[1] ? [g[1], " "] : null, g[0]),
           inGroup.length > 1 ? button({ class: "glink", "data-key": "all-" + gi, onclick: function () {
             var keys = inGroup.map(function (l) { return l.key; });
             if (all) prefs.leagues = prefs.leagues.filter(function (k) { return keys.indexOf(k) < 0; });
@@ -2298,7 +2340,7 @@
       page.appendChild(el("div", { class: "section" }, el("h2", null, t("order_title")),
         el("div", { class: "order" }, shown.map(function (l, i) {
           return el("div", { class: "row" },
-            el("span", { class: "muted" }, i + 1), el("span", { class: "lbl" }, (manySports() ? sportEmoji(l.sport) + " " : "") + l.name),
+            el("span", { class: "muted" }, i + 1), el("span", { class: "lbl" }, manySports() ? [sportEmoji(l.sport), " "] : null, l.name),
             button({ class: "icon-btn", "data-key": "up-" + l.key, "aria-label": "↑", html: ICON.up, disabled: i === 0, onclick: function () { move(l.key, -1); } }),
             button({ class: "icon-btn", "data-key": "down-" + l.key, "aria-label": "↓", html: ICON.down, disabled: i === shown.length - 1, onclick: function () { move(l.key, 1); } }));
         }))));

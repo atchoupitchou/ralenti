@@ -126,7 +126,7 @@ private fun SourceRow(rank: Int, s: SourceStat, state: UiState, actions: Actions
                 val mainFormat = s.formats.maxByOrNull { it.value }?.key
                 Text(listOfNotNull(
                     s.medianDur?.let { "~${formatDuration(it)}" },
-                    mainFormat?.let { ctx.getString(R.string.mostly, ctx.fmtLabel(it)) },
+                    mainFormat?.let { ctx.getString(R.string.mostly, ctx.fmtLabel(it, s.medianDur, state.feed!!.football(s.league))) },
                     if (s.medianDelayH < 0.5) ctx.getString(R.string.first_to_post)
                     else ctx.getString(R.string.after_first, s.medianDelayH.toString()),
                 ).joinToString("  ·  "), color = Muted, fontSize = 14.sp)
