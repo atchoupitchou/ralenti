@@ -1612,7 +1612,7 @@ details.nx { padding: 0; }
 details.nx summary { display: flex; align-items: center; gap: .9rem; padding: .75rem 1.1rem; cursor: pointer; list-style: none; flex-wrap: wrap; }
 details.nx summary::-webkit-details-marker { display: none; }
 details.nx summary b { font: 800 1.25rem/1.1 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; }
-details.nx summary .e { color: #d8e2dc; font-size: .92rem; } details.nx summary em { font-style: normal; color: var(--accent); font-weight: 600; }
+details.nx summary .e { color: #d8e2dc; font-size: .92rem; flex: 1 1 18rem; min-width: 0; } details.nx summary em { font-style: normal; color: var(--accent); font-weight: 600; }
 details.nx summary .more { margin-left: auto; color: var(--accent); font-weight: 600; font-size: .92rem; }
 details.nx summary .more::after { content: " ▾"; } details.nx[open] summary .more::after { content: " ▴"; }
 details.nx .pg { padding: 0 1.1rem .8rem; } details.nx .eta { margin: 0 0 .7rem; font-size: .8rem; color: var(--muted); }
