@@ -54,6 +54,17 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val client = OkHttpClient.Builder()
         .connectTimeout(3, TimeUnit.SECONDS)
         .readTimeout(10, TimeUnit.SECONDS)
+        // The audience without a tracker (the user via scope, 17 Dec 2026: « je suis d'accord »): what the app
+        // fetches from ralenti.app (feed, changelog, version) names the edition and its version, nothing else,
+        // no device identifier. Cloudflare counts the Play app apart from the APK, and the versions installed.
+        .addInterceptor { chain ->
+            val req = chain.request()
+            chain.proceed(
+                if (req.url.host == "ralenti.app" || req.url.host.endsWith(".ralenti.app"))
+                    req.newBuilder().header("User-Agent",
+                        "${if (BuildConfig.STORE) "Ralenti-Play" else "Ralenti"}/${BuildConfig.VERSION_NAME}").build()
+                else req)
+        }
         .build()
     private val repo = FeedRepository(app, client)
     val embed = EmbedMemory(app)
