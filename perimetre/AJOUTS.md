@@ -62,6 +62,32 @@ Exemple suivi : Thai League 1, V.League 1, ASEAN Cup (8 décembre 2026, une demi
 **Travail (web)** : présélection par langue si besoin ; le reste (nom, couleur, clubs) vient du
 flux.
 
+## Une coupe nationale (en plus de « Une compétition »)
+
+En cours : les coupes des cinq grands, à intégrer le week-end du 19–20 décembre 2026. t1z
+coordonne ; android part des études de scope et des maquettes d'ux.
+
+- **Les chaînes :** `perimetre/etudes/2026-12-18-coupes.md`.
+  - À ajouter : FA Cup, EFL (Carabao Cup), RFEF (Copa del Rey).
+  - Déjà suivies : Serie A pour la Coppa Italia, beIN FR pour la Coupe de France.
+  - Pas de Coupe d'Allemagne : aucune chaîne intégrable.
+- **Les tours, affiches, scores, tirs au but, dates, tirages et divisions :** Wikipédia, une page
+  par coupe et par saison, lue par l'API MediaWiki comme le tennis et la Süper Lig. Le détail est
+  dans `perimetre/methodes/fiches/coupes.md`.
+  - **Pages anglaises** pour la FA Cup, la Carabao, la Copa del Rey et la Coppa Italia (modèle
+    `Football box collapsible`).
+  - **Page française** pour la Coupe de France (modèle `Feuille de match`) : la page anglaise a
+    ses 32es vides.
+  - **Divisions :** le niveau entre parenthèses après chaque club, « (3) », que la fiche traduit
+    en sigles (N3, L2, L1…).
+  - **Qualifié :** il est en gras. Les tours pas encore joués s'écrivent « A or B », ce qui donne
+    le tableau final des maquettes.
+- **Les maquettes :** `ux/maquettes/coupes/` (branche `ux`, ce02024), pas encore validées par
+  l'utilisateur. Deux questions sont en attente : le tableau en arbre, et la coupe du pays par
+  défaut.
+- **Ce que la source ne donne pas :** un identifiant de match stable, sauf la feuille FFF pour la
+  Coupe de France, et une date de tirage structurée (« tirage à venir » quand la phrase manque).
+
 ## Une langue de commentaire
 
 1. Android : `LANGUAGES` dans `catalog.py`, mots d'un résumé dans la langue
