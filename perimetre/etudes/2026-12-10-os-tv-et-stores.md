@@ -178,11 +178,24 @@ semaine »). La clé actuelle vit dans le projet Google Cloud d'une autre activi
 l'utilisateur.
 1. Créer un projet neuf `ralenti` sous `contact@ralenti.app`, activer YouTube Data API v3, puis
    créer une clé limitée à cette API.
-2. L'utilisateur met la clé lui-même dans le secret GitHub `YT_API_KEY` et dans `backend/.env`.
-3. Périmètre teste la clé et surveille le passage suivant du flux.
-4. Ensuite seulement, supprimer l'ancienne clé dans l'autre projet.
-5. **Ajouts du 12 décembre :**
-   - **une deuxième clé, « études »,** dans le même projet ou un projet à part, rangée dans
+2. **Avant de la remplacer**, l'utilisateur copie lui-même l'ancienne clé (celle de
+   `backend/.env`) dans `~/.config/ralenti/youtube-etudes.key`.
+3. L'utilisateur met la nouvelle clé lui-même dans le secret GitHub `YT_API_KEY` et dans
+   `backend/.env`.
+4. Périmètre teste la nouvelle clé et surveille le passage suivant du flux.
+5. **L'ancienne clé n'est pas supprimée : elle devient la clé « études »** (décision de
+   l'utilisateur, 18 décembre, relayée par t1z : « je voulais dire que j'aimerais que la clé
+   Youtube api de mon compte perso serve à faire les études de perimètre quand j'aurai créé la clé
+   youtube api de contact@ralenti.app »). Son quota est séparé de celui du robot, puisqu'elle
+   reste dans l'autre projet. Règles pour périmètre :
+   - ne l'utiliser qu'après que l'utilisateur a dit que le fichier est en place ;
+   - la lire dans le fichier, ne l'afficher nulle part ;
+   - compter les unités (`search.list` = 100 : 100 recherches épuisent 10 000) et prévenir t1z
+     en approchant **50 % de la journée** (remise à zéro à minuit, heure du Pacifique), car ce
+     projet sert aussi à une autre activité de l'utilisateur.
+6. **Ajouts du 12 décembre :**
+   - **une deuxième clé, « études »** (remplacé le 18 décembre par le point 5 : c'est l'ancienne
+     clé), dans le même projet ou un projet à part, rangée dans
      `~/.config/ralenti/youtube-etudes.key`, pour périmètre (et ux) : la clé du robot n'est plus
      utilisée pour les études, après l'épuisement du quota la nuit du 11 au 12 décembre (android :
      « demande une clé à part à l'utilisateur »). Attention : deux clés du même projet partagent
