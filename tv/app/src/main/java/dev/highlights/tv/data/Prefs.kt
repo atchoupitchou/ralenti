@@ -116,6 +116,8 @@ fun qualityLabel(q: String): String = when (q) {
 
 /** The UEFA cups (clubs, then national teams), in the feed's leagues like any other. */
 val CUPS = listOf("ucl", "uel", "uecl", "unl")
+/** The national cups: a trophy too, but never added to a selection on their own. */
+val NATIONAL_CUPS = setOf("facup", "carabao", "copadelrey", "coppaitalia", "cdf")
 
 /** The TV's language when the feed has channels in it, else English. */
 fun deviceLanguage(): String = java.util.Locale.getDefault().language

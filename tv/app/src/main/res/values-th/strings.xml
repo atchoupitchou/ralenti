@@ -197,6 +197,10 @@
     <string name="round_week_of">สัปดาห์ของ %1$s</string>
     <string name="stage_league_stage">รอบลีกเฟส</string>
     <string name="stage_playoffs">รอบเพลย์ออฟ</string>
+    <string name="stage_last_64">รอบ 64 ทีม</string>
+    <string name="stage_last_32">รอบ 32 ทีม</string>
+    <string name="stage_preliminary">รอบคัดเลือก</string>
+    <string name="stage_round_n">รอบที่ %1$d</string>
     <string name="stage_last_16">รอบ 16 ทีม</string>
     <string name="stage_quarter_finals">รอบ 8 ทีม</string>
     <string name="stage_semi_finals">รอบรองชนะเลิศ</string>

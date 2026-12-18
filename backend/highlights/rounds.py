@@ -56,6 +56,10 @@ _ET_SHIFT = timedelta(hours=5 + 3)
 _FD_FROM, _FD_UNTIL = -3600, 4 * 86400
 
 
+# The stages every published app has words for.
+SHOWN_STAGES = {"LEAGUE_STAGE", "PLAYOFFS", "LAST_16", "QUARTER_FINALS", "SEMI_FINALS", "FINAL"}
+
+
 def season_start(league: str, now: datetime) -> int:
     month, day = SEASON_START.get(league, DEFAULT_START)
     start = datetime(now.year, month, day, tzinfo=timezone.utc)
@@ -137,6 +141,7 @@ def annotate(db: sqlite3.Connection, feed: dict, now: int) -> None:
                 for key in (r[4], r[5]):
                     fd_leagues[r[0]][key] = team_name(r[0], key)
 
+    from . import cups
     from .build import TENNIS
     nba = nba_rounds([m for m in feed["matches"] if m["league"] == "nba" and "teams" in m])
     for m in feed["matches"]:
@@ -155,11 +160,14 @@ def annotate(db: sqlite3.Connection, feed: dict, now: int) -> None:
             rnd = calendars.round_for(m["league"], m["teams"], m["date"])
         if rnd and (tier := calendars.tier(m["league"], m["teams"])):
             rnd = {**rnd, "tier": tier}  # the Nations League's A to D, for the apps' order in a round
+        if rnd and m["league"] in cups.CUPS and rnd.get("stage") not in SHOWN_STAGES:
+            # The published apps print a stage they do not know as it is (« ROUND_2 »): the cups' early
+            # rounds go under another name, which they ignore (their card then says the week).
+            rnd = {"cup": rnd["stage"]}
         if rnd:
             m["round"] = rnd
 
     # A national cup's clubs are those of its games with videos: its fixtures hold hundreds, from every division.
-    from . import cups
     for cup in cups.CUPS:
         fd_leagues.pop(cup, None)
         for m in feed["matches"]:

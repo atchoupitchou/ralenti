@@ -263,8 +263,8 @@ def source_stats(matches: list[dict]) -> list[dict]:
 
 def _round_unit(m: dict):
     r = m.get("round")
-    if r and ("md" in r or "stage" in r):
-        return ("round", r.get("stage"), r.get("md"))
+    if r and ("md" in r or "stage" in r or "cup" in r):
+        return ("round", r.get("stage") or r.get("cup"), r.get("md"))
     # Highlights of a Sunday evening's game come out on Monday: the week starts on Tuesday.
     y, w, _ = datetime.fromtimestamp(m["date"] - 36 * 3600, timezone.utc).isocalendar()
     return ("week", y, w)
