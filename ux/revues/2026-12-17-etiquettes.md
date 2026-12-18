@@ -27,3 +27,4 @@ L'utilisateur : « le changement immédiat sera de coordonner tous les sports (h
   - Sur la page /web de Lakers @ Timberwolves, les vidéos de 2:04, 3:00 et 5:01 sont en court, et celles de 10:04 à 17:46 en long.
   - Sur l'écran du match /tv, les pastilles sont bonnes.
   - Le foot est épargné.
+- **Publication :** la 0.25.1 est publique depuis le 18 décembre, sur le oui de l'utilisateur. Sur le site, la page Spurs @ Cavaliers est vérifiée en ligne. /web et /tv suivent au prochain passage du workflow.
