@@ -444,6 +444,68 @@ def tennis(title: str, source: Source, duration: int | None) -> Classified | Non
                       source.lang, _TENNIS_ROUNDS.get(rnd))
 
 
+# The national cups, named in the title or in the description's first line (beIN: « #CoupedeFrance »), or
+# unnamed on the cup's own channel. Their clubs come from every division: the classifier names no team, the
+# tie is found among the cup's fixtures (cups.resolve, in build._classified_videos).
+NATIONAL = {
+    "facup": ["fa cup", "emirates fa cup", "facup", "emiratesfacup"],
+    "carabao": ["carabao cup", "carabao", "carabaocup", "efl cup"],
+    "copadelrey": ["copa del rey", "copadelrey", "copadelreymapfre", "coupe du roi"],
+    "coppaitalia": ["coppa italia", "coppaitalia", "coppa italia frecciarossa", "coupe d italie"],
+    "cdf": ["coupe de france", "coupedefrance"],
+}
+_NATIONAL_RE = {cup: _phrase_re(kws) for cup, kws in NATIONAL.items()}
+_NATIONAL_TERMS = {kw for kws in NATIONAL.values() for kw in kws} | set(_CUP_TERMS) | {"efl", "more"}
+# Other cups that share a name, the women's and youth cups, draws, shoot-outs shown whole, live shows.
+_NATIONAL_REJECT_RE = _phrase_re([r for r in _REJECTS if r not in _NATIONAL_TERMS] + [
+    "chang fa cup", "chang", "scottish", "scottish cup", "scottish league cup", "premier league cup", "fa trophy",
+    "fa vase", "fa youth cup", "womens fa cup", "adobe", "copa de la reina", "copadelareina", "reina", "juvenil",
+    "primera federacion", "primerafederacion", "segunda federacion", "futsal", "futbol sala", "supercopa",
+    "draw", "sorteo", "tirage", "tirage au sort", "sorteggio", "shootout", "penalty shootout", "unedited",
+    "live", "matchday live", "minuto a minuto", "inside", "behind the scenes", "ambiente", "previa", "avant match",
+    "reactions", "rueda", "conferencia", "all goals", "every angle", "bts", "vlog", "shorts", "gambardella",
+])
+_KEY_MOMENTS_RE = _phrase_re(["key moments", "match highlights", "extended highlights"])
+
+
+def national_cup(title: str, norm: str, first_line: str, source: Source, duration: int | None,
+                 audio_lang: str | None, published: datetime | None) -> Classified | None | bool:
+    """A national cup's summary: Classified without teams (see NATIONAL), None when the video is the cup's but
+    no summary of a tie, False when it has nothing to do with a national cup."""
+    named = [cup for cup, rx in _NATIONAL_RE.items() if rx.search(norm)]
+    # A short first line (« [RÉSUMÉ VIDÉO] #CoupedeFrance »), not a paragraph that speaks of the cup in passing;
+    # and not an ad for what the channel streams (check_description).
+    if not named and source.check_description and len(first_line) < 120:
+        named = [cup for cup, rx in _NATIONAL_RE.items() if rx.search(first_line)]
+    own = source.leagues[0] if len(source.leagues) == 1 and source.leagues[0] in NATIONAL else None
+    if len(named) > 1:  # « Copa del Rey + Carabao Cup Reaction »
+        return None
+    cup = named[0] if named else own
+    if not cup:
+        return False
+    if source.only and cup not in source.only:
+        return None
+    if duration is not None and duration < MIN_DURATION:
+        return None
+    if _NATIONAL_REJECT_RE.search(norm) or _TITLE_REJECT_RE.search(norm):
+        return None
+    # The cup's own channel titles a summary with the score alone (« … | Guiseley 2-4 Notts County | … »).
+    sure = bool(_STRONG_HIGHLIGHT_RE.search(norm) or _KEY_MOMENTS_RE.search(norm)
+                or (own and source.official and _SCORE_RE.search(title)))
+    if not (sure or _HIGHLIGHT_RE.search(norm)):
+        return None
+    if published is not None:
+        current = season_start(published)
+        if any(int(m.group(1)) != current for m in _SEASON_RE.finditer(title)):
+            return None
+    if is_talk(title, first_line):
+        return None
+    return Classified(cup, (), detect_format(norm, duration), detect_lang(norm, source, audio_lang),
+                      # One club is enough to find the tie (« EXPLOIT de BAYONNE ») only for a summary that
+                      # names its cup: « 91 Goals in 24 Games » and the EFL's league games need both.
+                      None if named and sure else "BOTH")
+
+
 def classify(title: str, source: Source, *, duration: int | None = None,
              audio_lang: str | None = None, published: datetime | None = None,
              description: str = "") -> Classified | None:
@@ -452,6 +514,10 @@ def classify(title: str, source: Source, *, duration: int | None = None,
     if source.tail:
         title = re.sub(source.tail, "", title)
     norm = normalize(title)
+    cup_game = national_cup(title, norm, normalize(description.strip().split("\n", 1)[0]) if description else " ",
+                            source, duration, audio_lang, published)
+    if cup_game is not False:
+        return cup_game
     if source.only:
         if duration is not None and not _CLUB_MIN <= duration <= _CLUB_MAX:
             return None
@@ -505,5 +571,7 @@ def classify(title: str, source: Source, *, duration: int | None = None,
 def team_name(league: str, key: str) -> str:
     if ":" in key:  # a cup game: the club's own league is in the key
         league, key = key.split(":", 1)
+        if league == "club":  # a national cup's club from no league of ours: its name as Wikipedia writes it
+            return key
         return {"europe": EUROPE, "nations": NATIONS}.get(league, TEAMS.get(league, {}))[key][0]
     return TEAMS[league][key][0]

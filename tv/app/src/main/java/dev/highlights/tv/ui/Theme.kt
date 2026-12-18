@@ -142,7 +142,7 @@ fun sportEmoji(sport: String?) = when (sport) { "basketball" -> "🏀"; "rugby" 
 
 /** A trophy for the European cups, else the sport's ball. */
 fun leagueEmoji(lg: dev.highlights.tv.data.League) =
-    if (lg.key in dev.highlights.tv.data.CUPS) "🏆" else sportEmoji(lg.sport)
+    if (lg.key in dev.highlights.tv.data.CUPS || lg.key in dev.highlights.tv.data.NATIONAL_CUPS) "🏆" else sportEmoji(lg.sport)
 
 // ---------- Small pieces ----------
 

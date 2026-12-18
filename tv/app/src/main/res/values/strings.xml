@@ -206,6 +206,10 @@
     <string name="round_week_of">Week of %1$s</string>
     <string name="stage_league_stage">League phase</string>
     <string name="stage_playoffs">Knockout play-offs</string>
+    <string name="stage_last_64">Round of 64</string>
+    <string name="stage_last_32">Round of 32</string>
+    <string name="stage_preliminary">Preliminary round</string>
+    <string name="stage_round_n">Round %1$d</string>
     <string name="stage_last_16">Round of 16</string>
     <string name="stage_quarter_finals">Quarter-finals</string>
     <string name="stage_semi_finals">Semi-finals</string>

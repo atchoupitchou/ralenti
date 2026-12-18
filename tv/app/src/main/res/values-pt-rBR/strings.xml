@@ -203,6 +203,10 @@
     <string name="round_week_of">Semana de %1$s</string>
     <string name="stage_league_stage">Fase de liga</string>
     <string name="stage_playoffs">Playoffs</string>
+    <string name="stage_last_64">32 avos de final</string>
+    <string name="stage_last_32">16 avos de final</string>
+    <string name="stage_preliminary">Fase preliminar</string>
+    <string name="stage_round_n">Fase %1$d</string>
     <string name="stage_last_16">Oitavas de final</string>
     <string name="stage_quarter_finals">Quartas de final</string>
     <string name="stage_semi_finals">Semifinais</string>

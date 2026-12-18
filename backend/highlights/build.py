@@ -21,6 +21,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 
 from .catalog import HOME_LEAGUES, LANGUAGES, LEAGUES, PRESETS, SOURCES_BY_KEY, SHORT_NAMES
+from . import cups
 from .classify import classify, team_name
 from .teams import TEAMS
 
@@ -51,6 +52,7 @@ def _classified_videos(db: sqlite3.Connection, since: int):
     rows = db.execute(
         "SELECT * FROM videos WHERE published>=? AND (live IS NULL OR live='none') "
         "ORDER BY published", (since,))
+    ties = None
     for r in rows:
         src = SOURCES_BY_KEY.get(r["source"])
         if src is None:
@@ -59,6 +61,12 @@ def _classified_videos(db: sqlite3.Connection, since: int):
                      audio_lang=r["audio_lang"],
                      published=datetime.fromtimestamp(r["published"], timezone.utc),
                      description=r["description"])
+        if c and c.league in cups.CUPS:
+            # A national cup: the classifier names the cup, the cup's fixtures say which tie (cups.resolve).
+            if ties is None:
+                ties = cups.index(db)
+            teams = cups.resolve(ties.get(c.league, []), r["title"], r["published"], both=c.stage == "BOTH", cup=c.league)
+            c = dataclasses.replace(c, teams=teams, stage=None) if teams else None
         if c:
             yield r, c
 
@@ -74,7 +82,7 @@ _FOOTBALL_LEAGUES = {lg["key"] for lg in LEAGUES
 # Index mode (perimetre/methodes/index-des-matchs.md): in these competitions a game exists only as a fixture of
 # the organiser's schedule (schedules.py, ext_matches), and a video joins one only when it names both clubs and
 # comes out after the kickoff and less than INDEX_DAYS after it. The others still make games from the titles.
-INDEX_LEAGUES = {"uel", "uecl", "unl", "euroleague", "mls", "saudi", "j1", "superlig", "nba", "ao"}
+INDEX_LEAGUES = {"uel", "uecl", "unl", "euroleague", "mls", "saudi", "j1", "superlig", "nba", "ao", *cups.CUPS}
 TENNIS = {"ao"}  # players, not clubs: the draws give their names (schedules.ao), the titles spell them their way
 INDEX_DAYS = 7
 
@@ -255,8 +263,8 @@ def source_stats(matches: list[dict]) -> list[dict]:
 
 def _round_unit(m: dict):
     r = m.get("round")
-    if r and ("md" in r or "stage" in r):
-        return ("round", r.get("stage"), r.get("md"))
+    if r and ("md" in r or "stage" in r or "cup" in r):
+        return ("round", r.get("stage") or r.get("cup"), r.get("md"))
     # Highlights of a Sunday evening's game come out on Monday: the week starts on Tuesday.
     y, w, _ = datetime.fromtimestamp(m["date"] - 36 * 3600, timezone.utc).isocalendar()
     return ("week", y, w)
@@ -318,7 +326,9 @@ def build_feed(db: sqlite3.Connection, now: int | None = None) -> dict:
         "generated": now,
         # A tennis tournament only while it has games: before, the apps would offer an empty tile (and the
         # published versions, which don't know tennis, would show it as football).
-        "leagues": [lg for lg in LEAGUES if lg["key"] not in TENNIS or any(m["league"] == lg["key"] for m in matches)],
+        # A national cup too: it is listed once a video has joined one of its ties.
+        "leagues": [lg for lg in LEAGUES if lg["key"] not in (*TENNIS, *cups.CUPS)
+                    or any(m["league"] == lg["key"] for m in matches)],
         "presets": PRESETS,
         "home_leagues": HOME_LEAGUES,
         "languages": LANGUAGES,

@@ -100,7 +100,8 @@ data class Match(
 /** Matchday, cup stage, NBA week or playoff series: see backend/highlights/rounds.py. */
 @Serializable
 data class Round(val md: Int? = null, val stage: String? = null, val week: Int? = null, val series: String? = null,
-                 val tier: String? = null)  // the Nations League's A to D
+                 val tier: String? = null,  // the Nations League's A to D
+                 val cup: String? = null)   // a national cup's early round: "LAST_64", "ROUND_2", "PRELIMINARY"
 
 @Serializable
 data class Video(

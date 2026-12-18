@@ -203,6 +203,10 @@
     <string name="round_week_of">%1$s haftası</string>
     <string name="stage_league_stage">Lig aşaması</string>
     <string name="stage_playoffs">Play-off turu</string>
+    <string name="stage_last_64">Son 64</string>
+    <string name="stage_last_32">Son 32</string>
+    <string name="stage_preliminary">Ön eleme turu</string>
+    <string name="stage_round_n">%1$d. tur</string>
     <string name="stage_last_16">Son 16</string>
     <string name="stage_quarter_finals">Çeyrek final</string>
     <string name="stage_semi_finals">Yarı final</string>
