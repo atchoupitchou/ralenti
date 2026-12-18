@@ -42,3 +42,11 @@ l'appli. Étiquettes du foot inchangées.
 - Les maquettes supposent une source pour les scores, les tours, les tirages et les divisions.
   L'étude ne porte que sur les chaînes. Sans cette source : pas de division, pas de « Exploit », pas
   de tableau ; la page d'une coupe se réduit aux tours déduits des vidéos.
+
+## Suivi
+
+- 19 déc., étape 1 (flux seul, branche coupes, 5abcfe5) : bon donné après trois réserves levées.
+  - La Coupe de France manquait du flux d'essai : 7 matchs des 32es y sont maintenant rangés.
+  - Avant les 32es, un match n'est gardé que si l'un des deux clubs est dans nos ligues.
+  - Les chiffres sont retirés des noms de clubs. Les noms courts (« Versailles ») viendront avec les pages du site.
+  - Publication : attend le oui de l'utilisateur, demandé par t1z.
