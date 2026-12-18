@@ -90,11 +90,14 @@ UEFA_GAMES = {"uel": 14, "uecl": 2019, "unl": 2014}
 UEFA_DETAILS = {"ucl": 1, **UEFA_GAMES}
 # Leagues whose pages come from ext_matches (schedules.py), with the source of their scores (14 Dec 2026, same step).
 EXT_PAGES = {"mls": "mlssoccer.com", "saudi": "spl.com.sa", "j1": "j-league.or.jp", "superlig": "tff.org",
-             "nba": "balldontlie.io",  # the NBA: ux's pages, 16 Dec 2026 (ux/revues/2026-12-16-nba.md)
-             # The national cups (ux/maquettes/coupes, the user's yes of 19 Dec 2026): Wikipedia's season pages (cups.py).
-             "facup": "wikipedia.org", "carabao": "wikipedia.org", "copadelrey": "wikipedia.org",
-             "coppaitalia": "wikipedia.org", "cdf": "wikipedia.org"}
+             "nba": "balldontlie.io"}  # the NBA: ux's pages, 16 Dec 2026 (ux/revues/2026-12-16-nba.md)
 NATIONAL_CUPS = ("facup", "carabao", "copadelrey", "coppaitalia", "cdf")
+# The national cups' pages (ux/maquettes/coupes, the user's yes of 19 Dec 2026), from Wikipedia's season pages
+# (cups.py): held until the site knows how to show them — step 1 is the feed alone (the user, 19 Dec 2026:
+# « oui, publie les coupes »). Opening them: CUP_PAGES = True.
+CUP_PAGES = False
+if CUP_PAGES:
+    EXT_PAGES.update({cup: "wikipedia.org" for cup in NATIONAL_CUPS})
 # Games kept, pages not yet (the Nations League was until its rounds were cut by league A to D; opened 14 Dec 2026,
 # the user via t1z: « oui, je valide »).
 HELD: set[str] = set()
