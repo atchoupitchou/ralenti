@@ -25,8 +25,17 @@ une page par appel. Il n'existe pas d'autre source gratuite :
 **Pour la Coupe de France, prendre la page en français.** La page anglaise a ses sections de 32es
 vides.
 
-La Coupe d'Allemagne n'en a pas besoin : elle n'a pas de chaîne intégrable. Sa page anglaise
-(`2026–27 DFB-Pokal`) n'indique d'ailleurs pas les divisions.
+La Coupe d'Allemagne n'en a pas besoin tant qu'elle n'a pas de chaîne intégrable (revérifié le
+19 déc.). Le jour où elle en aura une, il faudra prendre la page **allemande**,
+`DFB-Pokal 2026/27`, et non l'anglaise.
+- La page allemande a tous les tours jusqu'aux quarts tirés, dans le modèle `OneLegResult` :
+  - `6=` la date et l'heure ;
+  - les deux équipes avec leur division en chiffres romains, `(I)` Bundesliga, `(II)` 2. BL,
+    `(III)` 3. Liga, `(IV)` Regionalliga, `(V)` Oberliga ;
+  - le qualifié est en gras ;
+  - `3=` le score, avec `n. V.` pour les prolongations et `i. E.` pour les tirs au but.
+- La page anglaise n'indique pas les divisions. Pire, son gras ne désigne pas le qualifié :
+  Francfort 5–2 Dortmund y met Dortmund en gras.
 
 ## Les champs
 
