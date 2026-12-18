@@ -173,6 +173,14 @@ fun Context.roundLabel(m: dev.highlights.tv.data.Match, league: dev.highlights.t
             "FINALS" -> R.string.stage_finals
             else -> null
         }?.let(::getString) ?: s
+    } ?: r?.cup?.let { c ->  // a national cup before its round of 16: « 32es de finale », « 2e tour »
+        when {
+            c == "LAST_64" -> getString(R.string.stage_last_64)
+            c == "LAST_32" -> getString(R.string.stage_last_32)
+            c == "PRELIMINARY" -> getString(R.string.stage_preliminary)
+            c.startsWith("ROUND_") -> c.removePrefix("ROUND_").toIntOrNull()?.let { if (it == 1) getString(R.string.stage_round_1) else getString(R.string.stage_round_n, it) }
+            else -> null
+        }
     }
     val names = league?.teams.orEmpty().associate { it[0] to it[1] }
     val series = r?.series?.split("-")?.joinToString(" – ") { names[it] ?: it }

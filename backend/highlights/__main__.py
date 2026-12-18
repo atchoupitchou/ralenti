@@ -96,6 +96,8 @@ def main(argv=None):
                 logging.warning("organiser details: %s", exc)
             cur = matches.current_rounds(db)
             matches.write_current(cur, Path(a.out) / "matches", matches.schedules(db, cur))
+            if matches.CUP_PAGES:
+                matches.write_cups(matches.cup_ties(db), Path(a.out) / "matches")
             return matches.build_pages(db)
         except Exception as exc:
             logging.warning("match pages skipped: %s", exc)

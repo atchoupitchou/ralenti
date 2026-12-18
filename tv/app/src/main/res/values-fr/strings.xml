@@ -205,6 +205,11 @@
     <string name="round_week_of">Semaine du %1$s</string>
     <string name="stage_league_stage">Phase de ligue</string>
     <string name="stage_playoffs">Barrages</string>
+    <string name="stage_last_64">32es de finale</string>
+    <string name="stage_last_32">16es de finale</string>
+    <string name="stage_preliminary">Tour préliminaire</string>
+    <string name="stage_round_n">%1$de tour</string>
+    <string name="stage_round_1">1er tour</string>
     <string name="stage_last_16">Huitièmes de finale</string>
     <string name="stage_quarter_finals">Quarts de finale</string>
     <string name="stage_semi_finals">Demi-finales</string>

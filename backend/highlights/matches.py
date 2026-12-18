@@ -21,6 +21,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+from . import cups
 from .build import _classified_videos
 from .catalog import SOURCES_BY_KEY
 from .rounds import fd_round
@@ -90,6 +91,13 @@ UEFA_DETAILS = {"ucl": 1, **UEFA_GAMES}
 # Leagues whose pages come from ext_matches (schedules.py), with the source of their scores (14 Dec 2026, same step).
 EXT_PAGES = {"mls": "mlssoccer.com", "saudi": "spl.com.sa", "j1": "j-league.or.jp", "superlig": "tff.org",
              "nba": "balldontlie.io"}  # the NBA: ux's pages, 16 Dec 2026 (ux/revues/2026-12-16-nba.md)
+NATIONAL_CUPS = ("facup", "carabao", "copadelrey", "coppaitalia", "cdf")
+# The national cups' pages (ux/maquettes/coupes, the user's yes of 19 Dec 2026), from Wikipedia's season pages
+# (cups.py): held until the site knows how to show them — step 1 is the feed alone (the user, 19 Dec 2026:
+# « oui, publie les coupes »). Opening them: CUP_PAGES = True.
+CUP_PAGES = False
+if CUP_PAGES:
+    EXT_PAGES.update({cup: "wikipedia.org" for cup in NATIONAL_CUPS})
 # Games kept, pages not yet (the Nations League was until its rounds were cut by league A to D; opened 14 Dec 2026,
 # the user via t1z: « oui, je valide »).
 HELD: set[str] = set()
@@ -590,6 +598,8 @@ def _facts(db: sqlite3.Connection, g: sqlite3.Row) -> dict:
             out["quarters"] = {"home": d["q"][0], "away": d["q"][1]}
         if d.get("cup"):
             out["cup"] = d["cup"]
+        if g["league"] in NATIONAL_CUPS:  # the shoot-out, extra time, who went through, each club's division, the leg
+            out["tie"] = {k: d[k] for k in ("pens", "aet", "won", "tiers", "levels", "leg") if d.get(k) is not None}
     if g["ht_home"] is not None and g["ht_away"] is not None:
         out["halftime"] = {"home": g["ht_home"], "away": g["ht_away"]}
     if g["referee"]:
@@ -743,6 +753,44 @@ def schedules(db: sqlite3.Connection, current: dict[str, list[dict]], now: int |
                           "ORDER BY kickoff, home_name", (league, md, start)).fetchall()
         out[league] = [_game(league, g, sizes) for g in rows]
     return out
+
+
+def cup_ties(db: sqlite3.Connection) -> dict[str, list[dict]]:
+    """cup -> every tie of its season on Wikipedia's page, in the page's order: the cup's page shows its rounds
+    and its final bracket from them. A side not decided yet has its text (« Lens or Nice ») and no key."""
+    ensure_schema(db)
+    out: dict[str, list[dict]] = {}
+    for g in db.execute("SELECT * FROM ext_matches WHERE league IN (%s) ORDER BY kickoff, id" % ",".join("?" * len(NATIONAL_CUPS)),
+                        NATIONAL_CUPS):
+        league = g["league"]
+        if cups.early(g["stage"]) and (g["home_key"] or "club:").startswith("club:") and (g["away_key"] or "club:").startswith("club:"):
+            continue  # the early rounds: only the ties of a club of our leagues (cups.index)
+        d = json.loads(g["details"]) if g["details"] else {}
+        day = datetime.fromtimestamp(g["kickoff"], timezone.utc) if g["kickoff"] else None
+
+        def team(key: str | None, text: str, i: int) -> dict:
+            name = team_name(league, key) if key else text
+            return {"key": key or "", "name": name, "slug": slugify(name) if key else "",
+                    **({"tier": d["tiers"][i]} if d.get("tiers") and d["tiers"][i] else {}),
+                    **({"level": d["levels"][i]} if d.get("levels") and d["levels"][i] else {})}
+
+        home, away = team(g["home_key"], g["home_name"], 0), team(g["away_key"], g["away_name"], 1)
+        out.setdefault(league, []).append({
+            "stage": g["stage"], "date": f"{day:%Y-%m-%dT%H:%M:%SZ}" if day else None, "timed": bool(d.get("timed")),
+            "slug": f"{day:%Y-%m-%d}-{home['slug']}-{away['slug']}" if day and home["slug"] and away["slug"] else "",
+            "status": g["status"] or "TIMED", "home": home, "away": away,
+            "score": {"home": g["score_home"], "away": g["score_away"]} if g["status"] == "FINISHED" else None,
+            **{k: d[k] for k in ("pens", "aet", "won", "leg") if d.get(k) is not None},
+        })
+    return out
+
+
+def write_cups(ties: dict[str, list[dict]], out: str | Path) -> None:
+    """out/<cup>/cup.json (see cup_ties)."""
+    for league, games in ties.items():
+        d = Path(out) / league
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "cup.json").write_text(json.dumps(games, ensure_ascii=False, indent=1))
 
 
 def write_current(current: dict[str, list[dict]], out: str | Path,

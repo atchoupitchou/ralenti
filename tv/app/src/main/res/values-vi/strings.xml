@@ -197,6 +197,11 @@
     <string name="round_week_of">Tuần từ %1$s</string>
     <string name="stage_league_stage">Vòng phân hạng</string>
     <string name="stage_playoffs">Vòng play-off</string>
+    <string name="stage_last_64">Vòng 1/32</string>
+    <string name="stage_last_32">Vòng 1/16</string>
+    <string name="stage_preliminary">Vòng sơ loại</string>
+    <string name="stage_round_n">Vòng %1$d</string>
+    <string name="stage_round_1">Vòng 1</string>
     <string name="stage_last_16">Vòng 1/8</string>
     <string name="stage_quarter_finals">Tứ kết</string>
     <string name="stage_semi_finals">Bán kết</string>

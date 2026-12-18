@@ -30,6 +30,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
+from . import cups
 from .matches import EXT_PAGES, ensure_schema, team_key
 
 log = logging.getLogger(__name__)
@@ -472,6 +473,10 @@ def ao(now: datetime, year: int | None = None) -> list[tuple]:
 
 
 def _key(league: str, names: list) -> str | None:
+    if league in cups.CUPS:  # a tie not decided yet (« Lens or Nice ») has no key
+        name = names[0] or ""
+        open_side = re.search(r"\b(?:or|ou)\b|^(?:winners?|vainqueur|loser)\b|\bmatch \d+\b", name, re.I)
+        return None if not name or open_side else cups.key(league, name)
     if league in ("j1", "nba", "ao"):
         return names[0]  # j1() and ao() give the key itself, balldontlie the NBA's abbreviations (ours)
     lg = "ucl" if league in ("uel", "uecl") else league  # club cups: "league:KEY", as for the Champions League
@@ -499,6 +504,8 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
     jobs["superlig"] = lambda: superlig(nowdt)
     if ao_active(nowdt):
         jobs["ao"] = lambda: ao(nowdt)
+    for cup in cups.CUPS:  # Wikipedia's season pages: five calls an hour
+        jobs[cup] = lambda cup=cup: cups.games(db, cup, nowdt)
     if _balldontlie_key():  # until the key is there, the NBA keeps making its games from the titles
         # Once a day as far back as the feed looks (HISTORY_DAYS, and a week for the last videos), every hour
         # the last three days: the games stay in ext_matches.
@@ -538,7 +545,7 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
                                 home[-1] or home[0], away[-1] or away[0]))
                     stored += 1
                     continue
-            if league not in (*EXT_PAGES, "ao") or None in (sh, sa):
+            if league not in (*EXT_PAGES, "ao", *cups.CUPS) or None in (sh, sa):
                 status, sh, sa = None, None, None
             elif league == "superlig" and not _confirmed(db, str(gid), (sh, sa), budget):
                 status, sh, sa = None, None, None
@@ -552,6 +559,10 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
                        (f"{league}:{gid}", league, kickoff, md, stage, hk, ak, now, status, sh, sa,
                         home[-1] or home[0], away[-1] or away[0], details))
             stored += 1
+        if league in cups.CUPS:
+            # A tie's id is made of its clubs: once « Lens or Nice » is decided, the row it had goes.
+            missed = set()
+            db.execute("DELETE FROM ext_matches WHERE league=? AND updated<?", (league, now))
         if missed:
             log.warning("schedule %s: teams not recognized: %s", league, ", ".join(sorted(missed)))
         db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (f"ext_fetched:{league}", str(now)))

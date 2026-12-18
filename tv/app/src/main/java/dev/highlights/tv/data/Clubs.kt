@@ -23,6 +23,7 @@ fun groupKey(m: Match): String {
     return when {
         r?.series != null -> "series-${r.stage}-${r.series}"
         r?.stage != null -> "stage-${r.stage}-${r.md ?: ""}"
+        r?.cup != null -> "stage-${r.cup}-"  // a national cup's early round
         r?.week != null -> "week-${r.week}"
         r?.md != null -> "md-${r.md}"
         else -> "from-${weekStart(m.date)}"

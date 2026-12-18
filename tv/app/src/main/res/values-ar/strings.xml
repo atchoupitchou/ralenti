@@ -183,6 +183,11 @@
     <string name="round_week_of">أسبوع %1$s</string>
     <string name="stage_league_stage">مرحلة الدوري</string>
     <string name="stage_playoffs">الملحق الإقصائي</string>
+    <string name="stage_last_64">دور الـ64</string>
+    <string name="stage_last_32">دور الـ32</string>
+    <string name="stage_preliminary">الدور التمهيدي</string>
+    <string name="stage_round_n">الدور %1$d</string>
+    <string name="stage_round_1">الدور 1</string>
     <string name="stage_last_16">دور الـ16</string>
     <string name="stage_quarter_finals">ربع النهائي</string>
     <string name="stage_semi_finals">نصف النهائي</string>

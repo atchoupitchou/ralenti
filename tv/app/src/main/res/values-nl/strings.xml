@@ -203,6 +203,11 @@
     <string name="round_week_of">Week van %1$s</string>
     <string name="stage_league_stage">Competitiefase</string>
     <string name="stage_playoffs">Tussenronde</string>
+    <string name="stage_last_64">Laatste 64</string>
+    <string name="stage_last_32">Laatste 32</string>
+    <string name="stage_preliminary">Voorronde</string>
+    <string name="stage_round_n">Ronde %1$d</string>
+    <string name="stage_round_1">Ronde 1</string>
     <string name="stage_last_16">Achtste finales</string>
     <string name="stage_quarter_finals">Kwartfinales</string>
     <string name="stage_semi_finals">Halve finales</string>

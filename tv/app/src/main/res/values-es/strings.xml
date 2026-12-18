@@ -205,6 +205,11 @@
     <string name="round_week_of">Semana del %1$s</string>
     <string name="stage_league_stage">Fase liga</string>
     <string name="stage_playoffs">Eliminatoria previa</string>
+    <string name="stage_last_64">Treintaidosavos de final</string>
+    <string name="stage_last_32">Dieciseisavos de final</string>
+    <string name="stage_preliminary">Ronda preliminar</string>
+    <string name="stage_round_n">Ronda %1$d</string>
+    <string name="stage_round_1">Ronda 1</string>
     <string name="stage_last_16">Octavos de final</string>
     <string name="stage_quarter_finals">Cuartos de final</string>
     <string name="stage_semi_finals">Semifinales</string>
