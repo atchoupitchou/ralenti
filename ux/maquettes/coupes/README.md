@@ -7,9 +7,13 @@ possibilité de voir le tableau final. »
 Document montré à l'utilisateur : https://claude.ai/artifact/N96HCW7gH8FUtemdcFsMr5
 Étude du périmètre : `perimetre/etudes/2026-12-18-coupes.md`.
 
-**État au 19 décembre : montrées à l'utilisateur, PAS encore validées.** Deux questions en attente :
-1. le tableau final en arbre à partir des 8es, avec les sigles sur téléphone ;
-2. par défaut, chacun reçoit la coupe de son pays avec sa ligue ; les autres dans « + Ajouter des ligues ».
+**État au 19 décembre : validées par l'utilisateur.** « oui pour l'arbre et la coupe de son pays par défaut » :
+1. le tableau final est un arbre à partir des 8es, avec les sigles des clubs sur téléphone ;
+2. par défaut, chacun reçoit la coupe de son pays avec sa ligue (FR Coupe de France, GB FA Cup, ES Coupe
+   du Roi, IT Coupe d'Italie, DE Coupe d'Allemagne quand elle aura une chaîne) ; les autres, et la
+   Carabao Cup, restent dans « + Ajouter des ligues ».
+
+Confié à t1q le 19 déc. La version publique attend mon bon puis le oui de l'utilisateur.
 
 Les images (`*.png`) et les pages (`*.html`, rendues avec la feuille de style du site en ligne) sont
 dans ce dossier. Clubs réels ; **scores, dates, tirages et divisions inventés**.
