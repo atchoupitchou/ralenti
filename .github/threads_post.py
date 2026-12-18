@@ -177,6 +177,10 @@ def main() -> int:
     ap.add_argument("--sample", type=int, help="print this many messages of big games, send nothing")
     a = ap.parse_args()
     posts = json.loads(a.posts.read_text(encoding="utf-8"))
+    # The NBA comes from the feed only, with its rule (the Spurs, the top 4). Its match pages, live since
+    # 17 Dec 2026, also arrive in --posts: every game of the league, and under another name than the feed's,
+    # so a game would be announced twice. They are left out here.
+    posts = [p for p in posts if p["league"] != "nba"]
     if a.feed and a.feed.exists():
         posts += nba_posts(json.loads(a.feed.read_text(encoding="utf-8")))
 
@@ -222,12 +226,15 @@ def main() -> int:
         return 0
 
     tok = token(a.state, st, now, live)
+    step = "limit"  # said with the error: which call Threads refused
     try:
         use = call("GET", "me/threads_publishing_limit", fields="quota_usage,config", access_token=tok)
         used = (use.get("data") or [{}])[0].get("quota_usage", 0)
         if used > 50:  # we send a handful a day: something else is posting
             raise ThreadsError(0, None, f"quota_usage {used} in 24 h")
+        step = "create"
         made = call("POST", "me/threads", media_type="TEXT", text=text, link_attachment=p["url"], access_token=tok)
+        step = "publish"
         for attempt in range(3):  # the container may need a few seconds
             time.sleep(5 * (attempt + 1))
             try:
@@ -243,8 +250,8 @@ def main() -> int:
         if isinstance(e, urllib.error.URLError) or getattr(e, "status", 0) >= 500:
             print(f"::warning title=Threads::network or server error, next run tries again: {e}")
         else:
-            st["stopped"] = f"{datetime.fromtimestamp(now, PARIS):%Y-%m-%d %H:%M}: {e}"
-            print(f"::warning title=Threads::stopped: {e}")
+            st["stopped"] = f"{datetime.fromtimestamp(now, PARIS):%Y-%m-%d %H:%M}: {e} ({step}: {p['league']}/{p['slug']})"
+            print(f"::warning title=Threads::stopped at {step}, {p['league']}/{p['slug']}: {e}")
     finally:
         cutoff = now - 7 * 86400
         st["posted"] = {k: t for k, t in st["posted"].items() if t > cutoff}
