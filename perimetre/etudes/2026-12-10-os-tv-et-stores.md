@@ -193,6 +193,14 @@ l'utilisateur.
    - compter les unités (`search.list` = 100 : 100 recherches épuisent 10 000) et prévenir t1z
      en approchant **50 % de la journée** (remise à zéro à minuit, heure du Pacifique), car ce
      projet sert aussi à une autre activité de l'utilisateur.
+
+   **Fait le 18 décembre au soir** (relayé par t1z) : la nouvelle clé (projet sous
+   `contact@ralenti.app`) est dans le secret `YT_API_KEY` (dit par l'utilisateur) et dans
+   `backend/.env` (empreinte changée, vérifié par t1z). L'ancienne clé **n'est pas supprimée** :
+   elle est dans `~/.config/ralenti/youtube-etudes.key` (40 octets, droits 600, copiée par
+   l'utilisateur) et sert désormais aux études, avec les règles ci-dessus. Périmètre surveille les
+   deux ou trois passages suivants du flux (keyInvalid, quotaExceeded, 403) et ne prévient t1z
+   qu'en cas de problème.
 6. **Ajouts du 12 décembre :**
    - **une deuxième clé, « études »** (remplacé le 18 décembre par le point 5 : c'est l'ancienne
      clé), dans le même projet ou un projet à part, rangée dans
