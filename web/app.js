@@ -563,7 +563,7 @@
     if (c === "LAST_32") return t("stage_last_32");
     if (c === "PRELIMINARY") return t("stage_preliminary");
     var n = /^ROUND_(\d+)$/.exec(c);
-    return n ? t("stage_round_n", +n[1]) : null;
+    return n ? (+n[1] === 1 ? t("stage_round_1") : t("stage_round_n", +n[1])) : null;
   }
   /** The row a game goes in inside a league: its matchday, stage or series, else its week (Tuesday to Monday). */
   function tierRank(m) {
