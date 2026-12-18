@@ -209,6 +209,7 @@
     <string name="stage_last_32">Sedicesimi di finale</string>
     <string name="stage_preliminary">Turno preliminare</string>
     <string name="stage_round_n">Turno %1$d</string>
+    <string name="stage_round_1">Turno 1</string>
     <string name="stage_last_16">Ottavi di finale</string>
     <string name="stage_quarter_finals">Quarti di finale</string>
     <string name="stage_semi_finals">Semifinali</string>

@@ -111,10 +111,10 @@ def test_the_tie_of_a_video():
         return cups.resolve(cdf, title, k + 7200, cup="cdf", **kw)
 
     assert cdf_tie("Résumé : Saint-Étienne TREMBLE mais se QUALIFIE contre Pontarlier (N1)") == ("club:CA Pontarlier", "ligue1:ASSE")
-    assert cdf_tie("Résumé : 6-1, Clermont ÉCRASE le Red Star !") == ("club:Clermont Foot 63", "club:Red Star FC")
-    assert cdf_tie("Résumé : Reims ÉLIMINE AUX TIRS AU BUT Rouen !") == ("ligue1:SDR", "club:FC Rouen 1899")
+    assert cdf_tie("Résumé : 6-1, Clermont ÉCRASE le Red Star !") == ("club:Clermont Foot", "club:Red Star FC")
+    assert cdf_tie("Résumé : Reims ÉLIMINE AUX TIRS AU BUT Rouen !") == ("ligue1:SDR", "club:FC Rouen")
     assert cdf_tie("Résumé : EXPLOIT de SOCHAUX qui élimine une LIGUE 1 !") is None  # « sochaux » alone is half a name
-    assert cdf_tie("Résumé : le RED STAR s'incline lourdement") == ("club:Clermont Foot 63", "club:Red Star FC")
+    assert cdf_tie("Résumé : le RED STAR s'incline lourdement") == ("club:Clermont Foot", "club:Red Star FC")
     assert cdf_tie("Résumé : le RED STAR s'incline lourdement", both=True) is None
     assert cdf_tie("Résumé : Saint-Étienne - Marseille") is None  # another club of the country: not this tie
     assert cups.resolve(cdf, "Résumé : Reims - Rouen", k - 86400, cup="cdf") is None  # before the game
@@ -145,3 +145,8 @@ def test_classifier():
     # a league game stays a league game
     c = classify("Highlights | Liverpool 2-0 Everton | Premier League", S["skyfootball"], duration=300, published=when)
     assert c and c.league == "epl"
+
+
+def test_early_rounds_and_names():
+    assert cups.key("cdf", "FC Versailles 78") == "club:FC Versailles"
+    assert cups.early("ROUND_2") and cups.early("PRELIMINARY") and not cups.early("LAST_64") and not cups.early(None)

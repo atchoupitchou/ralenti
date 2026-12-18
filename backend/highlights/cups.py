@@ -270,7 +270,8 @@ def key(cup: str, name: str) -> str:
     for k, (_, aliases) in TEAMS[country].items():
         if forms & {_norm(a) for a in aliases}:
             return f"{country}:{k}"
-    return f"club:{name}"
+    # « Clermont Foot 63 », « FC Versailles 78 », « FC Rouen 1899 »: the name without its number (UX)
+    return "club:" + (" ".join(w for w in name.split() if not w.isdigit()) or name)
 
 
 def spellings(club_key: str, name: str) -> tuple[set[str], set[str]]:
@@ -295,14 +296,22 @@ def index(db) -> dict[str, list[tuple]]:
     """cup -> [(kickoff, home key, away key, home spellings, away spellings)] of the ties whose clubs are known."""
     out: dict[str, list[tuple]] = {}
     try:
-        rows = db.execute("SELECT league, kickoff, home_key, away_key, home_name, away_name FROM ext_matches "
+        rows = db.execute("SELECT league, kickoff, home_key, away_key, home_name, away_name, stage FROM ext_matches "
                           "WHERE league IN (%s) AND home_key IS NOT NULL AND away_key IS NOT NULL"
                           % ",".join("?" * len(CUPS)), list(CUPS)).fetchall()
     except Exception:  # no table yet
         return out
-    for lg, kickoff, hk, ak, hn, an in rows:
+    for lg, kickoff, hk, ak, hn, an, stage in rows:
+        # The rounds before the round of 64 (the validated mock-ups: « à partir de l'entrée des clubs de
+        # première division »): a tie only when one of its clubs is in our leagues, not Guiseley – Notts County.
+        if early(stage) and hk.startswith("club:") and ak.startswith("club:"):
+            continue
         out.setdefault(lg, []).append((kickoff, hk, ak, spellings(hk, hn or ""), spellings(ak, an or "")))
     return out
+
+
+def early(stage: str | None) -> bool:
+    return bool(stage) and (stage == "PRELIMINARY" or stage.startswith("ROUND_"))
 
 
 DAYS_AFTER = 7  # as the other competitions' fixtures (build.INDEX_DAYS)
@@ -395,9 +404,18 @@ def games(db, cup: str, now: datetime) -> list[tuple]:
                     d["pens"] = list(g["pens"])
                 if g["aet"]:
                     d["aet"] = True
-                won = [i for i, s in enumerate(sides) if s["won"]]
-                if len(won) == 1:
-                    d["won"] = won[0]
+                # Who went through: the score, then the shoot-out; the page's bold only when neither says
+                # (it is written by hand: « Fleetwood Town » in bold on a 0–4). A leg alone decides nothing.
+                (a, b), pens = g["score"], g["pens"]
+                bold = [i for i, s in enumerate(sides) if s["won"]]
+                if g["leg"]:
+                    pass
+                elif a != b:
+                    d["won"] = 0 if a > b else 1
+                elif pens and pens[0] != pens[1]:
+                    d["won"] = 0 if pens[0] > pens[1] else 1
+                elif len(bold) == 1:
+                    d["won"] = bold[0]
         names = [[s.get("name") or s.get("open")] for s in sides]
         out.append((g["id"], g["kickoff"], None, g["stage"], names[0], names[1], status, sh, sa, d))
     return out

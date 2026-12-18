@@ -202,6 +202,7 @@
     <string name="stage_last_32">ラウンド32</string>
     <string name="stage_preliminary">予備予選</string>
     <string name="stage_round_n">%1$d回戦</string>
+    <string name="stage_round_1">1回戦</string>
     <string name="stage_last_16">ラウンド16</string>
     <string name="stage_quarter_finals">準々決勝</string>
     <string name="stage_semi_finals">準決勝</string>

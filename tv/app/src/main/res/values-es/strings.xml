@@ -209,6 +209,7 @@
     <string name="stage_last_32">Dieciseisavos de final</string>
     <string name="stage_preliminary">Ronda preliminar</string>
     <string name="stage_round_n">Ronda %1$d</string>
+    <string name="stage_round_1">Ronda 1</string>
     <string name="stage_last_16">Octavos de final</string>
     <string name="stage_quarter_finals">Cuartos de final</string>
     <string name="stage_semi_finals">Semifinales</string>

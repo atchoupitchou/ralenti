@@ -178,7 +178,7 @@ fun Context.roundLabel(m: dev.highlights.tv.data.Match, league: dev.highlights.t
             c == "LAST_64" -> getString(R.string.stage_last_64)
             c == "LAST_32" -> getString(R.string.stage_last_32)
             c == "PRELIMINARY" -> getString(R.string.stage_preliminary)
-            c.startsWith("ROUND_") -> c.removePrefix("ROUND_").toIntOrNull()?.let { getString(R.string.stage_round_n, it) }
+            c.startsWith("ROUND_") -> c.removePrefix("ROUND_").toIntOrNull()?.let { if (it == 1) getString(R.string.stage_round_1) else getString(R.string.stage_round_n, it) }
             else -> null
         }
     }
