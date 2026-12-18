@@ -575,3 +575,18 @@ def test_an_interview_is_no_highlight_on_any_channel():
     # A highlight that quotes someone stays one.
     assert classify("Arteta: 'We were brilliant' | Arsenal 3-0 Chelsea | Premier League Highlights", S["stansport"],
                     duration=443, description="Watch the highlights.")
+
+
+def test_a_basketball_channel_never_files_into_football():
+    """beIN's « NBA Extra » carries the NBA and the EuroLeague, and titles in French without the league's name:
+    « REAL MADRID – VALENCE » was filed in LaLiga (the user, 18 Dec 2026)."""
+    from highlights.catalog import SOURCES
+    bein = next(s for s in SOURCES if s.key == "nbaextra")
+    for title, league, teams in [
+        ("Résumé : REAL MADRID – VALENCE, un exploit de Théo MALEDON et des Merengue ?", "euroleague", ("RMA", "VBC")),
+        ("Résumé : PANATHINAIKOS - OLYMPIACOS, CHOC entre les MEILLEURES ÉQUIPES d'EUROPE", "euroleague", ("PAO", "OLY")),
+        ("Résumé : BARÇA - PARIS, NADIR HIFI EN HÉROS dans un match de DINGUE !", "euroleague", ("BAR", "PRS")),
+        ("Résumé : LAKERS @ WOLVES, DONCIC en mode HISTORIQUE", "nba", ("LAL", "MIN")),
+    ]:
+        c = classify(title, bein, duration=600)
+        assert c and (c.league, c.teams) == (league, teams), title

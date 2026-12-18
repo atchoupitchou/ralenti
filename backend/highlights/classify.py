@@ -341,12 +341,16 @@ def detect_teams(norm: str, hint: tuple = ()) -> tuple[str, tuple[str, str]] | N
     candidates = [lg for lg, keys in per_league.items() if len(keys) >= 2]
     named = [lg for lg in KEYWORD_ONLY if _LEAGUE_KW_RE[lg].search(norm)]
     dedicated = hint[0] if len(hint) == 1 else None
+    # The sport of a dedicated channel, or named in the title, rules out the others.
+    # So does a channel whose leagues are all of one sport: beIN's « NBA Extra » (NBA and EuroLeague) titles
+    # « REAL MADRID – VALENCE », and the game is not LaLiga's (the user, 18 Dec 2026).
+    sports = {SPORT.get(lg) for lg in hint}
+    sport = SPORT.get(dedicated) if dedicated else next(iter(sports)) if len(sports) == 1 else None
+    own = set(hint) if sport and sport != "football" else {dedicated}  # there, its leagues need no keyword
     if named:
         candidates = [lg for lg in candidates if lg in named]
     else:
-        candidates = [lg for lg in candidates if lg not in KEYWORD_ONLY or lg == dedicated]
-    # The sport of a dedicated channel, or named in the title, rules out the others.
-    sport = SPORT.get(dedicated) if dedicated else None
+        candidates = [lg for lg in candidates if lg not in KEYWORD_ONLY or lg in own]
     sport = sport or ("basketball" if " basketball " in norm else "rugby" if " rugby " in norm else None)
     if sport and sport != "football":
         candidates = [lg for lg in candidates if SPORT.get(lg) == sport]
