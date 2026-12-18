@@ -41,6 +41,13 @@ LEAGUES = [
     {"key": "uecl", "name": "Conference League", "sport": "football", "color": "#16A34A"},
     {"key": "unl", "name": "Nations League", "sport": "football", "color": "#1E3A8A"},
     {"key": "aseancup", "name": "ASEAN Cup", "sport": "football", "color": "#0B6E4F"},
+    # The national cups of the big five (the user, 19 Dec 2026; no German cup until a channel of it can be
+    # embedded): their ties come from Wikipedia's season pages (cups.py), a video joins one by its clubs' names.
+    {"key": "facup", "name": "FA Cup", "sport": "football", "color": "#C8102E"},
+    {"key": "carabao", "name": "Carabao Cup", "sport": "football", "color": "#00A650"},
+    {"key": "copadelrey", "name": "Copa del Rey", "sport": "football", "color": "#B8860B"},
+    {"key": "coppaitalia", "name": "Coppa Italia", "sport": "football", "color": "#00794C"},
+    {"key": "cdf", "name": "Coupe de France", "sport": "football", "color": "#1F3A93"},
     # Rugby union: only counted when the title names the competition, or on its own channel.
     {"key": "top14", "name": "Top 14", "sport": "rugby", "color": "#0B3D91"},
     {"key": "championscup", "name": "Champions Cup", "sport": "rugby", "color": "#00205B"},
@@ -133,6 +140,12 @@ SOURCES = [
            ("seriea", "bundesliga")),
     Source("bundesliga", "Bundesliga", "UC6UL29enLNe4mqwTfAyeNuw", "en", "DE", ("bundesliga",), True),
     Source("seriea", "Serie A", "UCBJeMCIeLQos7wacox4hmLQ", "multi", "IT", ("seriea",), True),
+    # The cups' own channels (scope's study, 18 Dec 2026): one summary per tie, played in 249 countries, embeddable.
+    # The EFL's titles do not name the cup (« Fleetwood Town v Everton Highlights »), and it posts its three
+    # leagues too: a video joins a Carabao Cup tie only when both its clubs play it that week.
+    Source("facup", "The Emirates FA Cup", "UCChcWqwYXCEs657MQ00qVWA", "en", "INT", ("facup",), True),
+    Source("efl", "EFL", "UCCmo_NIuQR5eU4AvBa6sEQQ", "en", "INT", ("carabao",), True),
+    Source("rfef", "RFEF", "UCQBxzdEPXjy05MtpfbdtMxQ", "es", "INT", ("copadelrey",), True),
     Source("stansport", "Stan Sport", "UC0jPwNs4B7yJySNewHan5hQ", "en", "AU", ("epl",)),
     Source("beinau", "beIN SPORTS Australia", "UCsY7UM8d2sGHhWP_nj7WYjQ", "en", "AU",
            ("laliga", "seriea", "bundesliga")),

@@ -104,7 +104,7 @@ TEAMS = {
         "VLL": ("Valladolid", ["valladolid", "real valladolid"]),
         "RAC": ("Racing Santander", ["racing santander", "racing de santander", "racing club de santander"]),
         "MAL": ("Málaga", ["malaga", "malaga cf"]),
-        "DEP": ("Deportivo", ["deportivo la coruna", "deportivo de la coruna", "depor"]),
+        "DEP": ("Deportivo", ["deportivo la coruna", "deportivo de la coruna", "deportivo a coruna", "la corogne", "depor"]),
         "ALM": ("Almería", ["almeria", "ud almeria"]),
         "GRA": ("Granada", ["granada", "granada cf"]),
         "CAD": ("Cádiz", ["cadiz", "cadiz cf"]),

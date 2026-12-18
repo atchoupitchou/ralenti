@@ -158,6 +158,14 @@ def annotate(db: sqlite3.Connection, feed: dict, now: int) -> None:
         if rnd:
             m["round"] = rnd
 
+    # A national cup's clubs are those of its games with videos: its fixtures hold hundreds, from every division.
+    from . import cups
+    for cup in cups.CUPS:
+        fd_leagues.pop(cup, None)
+        for m in feed["matches"]:
+            if m["league"] == cup:
+                fd_leagues[cup].update({k: team_name(cup, k) for k in m.get("teams", [])})
+
     # Clubs: football-data.org's, else those of our games this season (all of them, not only
     # the feed's ten days: the history is in the database).
     from .build import _classified_videos
