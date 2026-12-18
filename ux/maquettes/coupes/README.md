@@ -1,0 +1,40 @@
+# Coupes nationales : maquettes (18 décembre 2026)
+
+Demande de l'utilisateur, 18 déc. : « prépare des maquettes pour l'intégration ce week-end des coupes
+nationales (des 5 grandes nations), mention spéciale si tu arrives à mettre dans "explorer" la
+possibilité de voir le tableau final. »
+
+Document montré à l'utilisateur : https://claude.ai/artifact/N96HCW7gH8FUtemdcFsMr5
+Étude du périmètre : `perimetre/etudes/2026-12-18-coupes.md`.
+
+**État au 19 décembre : montrées à l'utilisateur, PAS encore validées.** Deux questions en attente :
+1. le tableau final en arbre à partir des 8es, avec les sigles sur téléphone ;
+2. par défaut, chacun reçoit la coupe de son pays avec sa ligue ; les autres dans « + Ajouter des ligues ».
+
+Les images (`*.png`) et les pages (`*.html`, rendues avec la feuille de style du site en ligne) sont
+dans ce dossier. Clubs réels ; **scores, dates, tirages et divisions inventés**.
+
+## Ce que montrent les maquettes
+
+| Fichier | Écran | À retenir |
+|---|---|---|
+| `hub-1280`, `hub-390` | /match/ | Groupe « Coupes nationales » après « Les cinq grands ». Une ligne par coupe : sigle, tour suivant, dates, « cette sem. ». « chez toi » sur la coupe du pays. |
+| `cup-1280`, `cup-390` | page d'une coupe | Onglets « Les tours » / « Le tableau final » (`.tabs`, comme la NBA). Cartes = tours ; « tirage le … » si pas tiré. Bandeau vert = tour suivant. Division en petit après le club (N3, L2, L1). « Exploit : » à la place de « À ne pas rater » quand un club de division inférieure élimine un plus grand. Tirs au but sous le score (« 3-4 t.a.b. »). |
+| `bracket-1280` | tableau final | Arbre 8es → finale, de gauche à droite. Case = lien vers la page du match. Vainqueur en blanc, perdant estompé. Match tiré non joué : pointillés et date. Tour non tiré : « Lens – Nice ou Rennes ». Onglet « dès les 8es » avant. |
+| `bracket-phone-390` | tableau final, téléphone | Sigles aux couleurs des clubs à la place des noms : 4 colonnes dans 390 px, sans défilement latéral. Club sans sigle : 3 premières lettres sur gris. |
+| `match-1280` | page de match | Sous le score : « Lens qualifié aux tirs au but (3-4) ». « Les deux clubs » (division en clair) remplace « Classement ». « Tour suivant » remplace « Prochain match ». Club sans page d'équipe : pas de lien. |
+| `match-2legs-1280` | demi-finale retour | « Match retour · Barcelona qualifié, 3-2 sur les deux matchs » et lien vers l'aller. |
+| `team-1280`, `team-390` | page d'un club | Filtre « Coupe de France · n », pastille carrée (ligue : rond plein ; Europe : anneau). Case « tour suivant » à côté du prochain match. |
+
+Dans l'appli (Android TV, /web, /tv) : une coupe est une compétition comme les autres (puce, rangée,
+« + Ajouter des ligues ») ; sur la carte, le tour remplace la journée (« 32es »). Pas de tableau dans
+l'appli. Étiquettes du foot inchangées.
+
+## Écarts avec l'étude du périmètre
+
+- L'étude ajoute la **Carabao Cup** (EFL), absente des maquettes : même modèle, une ligne de plus.
+- **Coupe d'Allemagne : aucune chaîne intégrable.** La ligne ne doit pas apparaître tant qu'il n'y a
+  pas de vidéos.
+- Les maquettes supposent une source pour les scores, les tours, les tirages et les divisions.
+  L'étude ne porte que sur les chaînes. Sans cette source : pas de division, pas de « Exploit », pas
+  de tableau ; la page d'une coupe se réduit aux tours déduits des vidéos.
