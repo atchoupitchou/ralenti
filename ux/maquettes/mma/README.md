@@ -4,9 +4,14 @@ Demande de l'utilisateur, 19 déc. : « prépare les maquettes de MMA ».
 Étude du périmètre : `perimetre/etudes/2026-12-18-mma.md` (UFC, PFL, Oktagon, Cage Warriors).
 Document montré à l'utilisateur : https://claude.ai/artifact/FEV47SSa8Byjo4qWuHmXEW
 
-**État : montrées à l'utilisateur, PAS validées. Rien n'est confié.** Deux questions en attente :
-1. pas de page par combattant pour commencer, seulement un filtre par combattant ;
-2. une étiquette « Le combat entier », réservée au MMA.
+**État au 19 décembre : validées par l'utilisateur** (« je valide la maquette. »).
+1. Pas de page par combattant, seulement un filtre : « oui, d'accord ».
+2. Étiquette « Le combat entier », réservée au MMA : « ok ».
+3. Limite du flux : « on continue à construire, quand on sera arrivé à 2mo, on avisera. »
+
+Confié le 19 déc. à t1q (flux et pages, après les coupes) et à t17 (/web, /tv, au signal de t1q).
+Le public attend mon bon puis le oui de l'utilisateur. Mesures de chargement selon la taille du flux :
+demandées à t1q (appli, à chaque ajout) et à t17 (/tv et /web à 1,4, 2 et 3 Mo).
 
 Noms des soirées tirés de l'étude ; **cartes, combats et résultats inventés**.
 
