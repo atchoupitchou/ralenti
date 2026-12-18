@@ -201,6 +201,7 @@
     <string name="stage_last_32">รอบ 32 ทีม</string>
     <string name="stage_preliminary">รอบคัดเลือก</string>
     <string name="stage_round_n">รอบที่ %1$d</string>
+    <string name="stage_round_1">รอบที่ 1</string>
     <string name="stage_last_16">รอบ 16 ทีม</string>
     <string name="stage_quarter_finals">รอบ 8 ทีม</string>
     <string name="stage_semi_finals">รอบรองชนะเลิศ</string>

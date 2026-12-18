@@ -187,6 +187,7 @@
     <string name="stage_last_32">دور الـ32</string>
     <string name="stage_preliminary">الدور التمهيدي</string>
     <string name="stage_round_n">الدور %1$d</string>
+    <string name="stage_round_1">الدور 1</string>
     <string name="stage_last_16">دور الـ16</string>
     <string name="stage_quarter_finals">ربع النهائي</string>
     <string name="stage_semi_finals">نصف النهائي</string>

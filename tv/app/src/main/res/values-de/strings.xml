@@ -209,6 +209,7 @@
     <string name="stage_last_32">Sechzehntelfinale</string>
     <string name="stage_preliminary">Vorrunde</string>
     <string name="stage_round_n">%1$d. Runde</string>
+    <string name="stage_round_1">1. Runde</string>
     <string name="stage_last_16">Achtelfinale</string>
     <string name="stage_quarter_finals">Viertelfinale</string>
     <string name="stage_semi_finals">Halbfinale</string>

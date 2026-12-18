@@ -207,6 +207,7 @@
     <string name="stage_last_32">Φάση των 32</string>
     <string name="stage_preliminary">Προκριματικός γύρος</string>
     <string name="stage_round_n">Γύρος %1$d</string>
+    <string name="stage_round_1">Γύρος 1</string>
     <string name="stage_last_16">Φάση των 16</string>
     <string name="stage_quarter_finals">Προημιτελικοί</string>
     <string name="stage_semi_finals">Ημιτελικοί</string>

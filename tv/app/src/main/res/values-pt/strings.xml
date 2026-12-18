@@ -209,6 +209,7 @@
     <string name="stage_last_32">16 avos de final</string>
     <string name="stage_preliminary">Ronda preliminar</string>
     <string name="stage_round_n">Ronda %1$d</string>
+    <string name="stage_round_1">Ronda 1</string>
     <string name="stage_last_16">Oitavos de final</string>
     <string name="stage_quarter_finals">Quartos de final</string>
     <string name="stage_semi_finals">Meias-finais</string>

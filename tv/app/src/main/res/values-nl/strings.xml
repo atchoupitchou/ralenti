@@ -207,6 +207,7 @@
     <string name="stage_last_32">Laatste 32</string>
     <string name="stage_preliminary">Voorronde</string>
     <string name="stage_round_n">Ronde %1$d</string>
+    <string name="stage_round_1">Ronde 1</string>
     <string name="stage_last_16">Achtste finales</string>
     <string name="stage_quarter_finals">Kwartfinales</string>
     <string name="stage_semi_finals">Halve finales</string>

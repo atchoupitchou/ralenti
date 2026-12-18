@@ -207,6 +207,7 @@
     <string name="stage_last_32">Son 32</string>
     <string name="stage_preliminary">Ön eleme turu</string>
     <string name="stage_round_n">%1$d. tur</string>
+    <string name="stage_round_1">1. tur</string>
     <string name="stage_last_16">Son 16</string>
     <string name="stage_quarter_finals">Çeyrek final</string>
     <string name="stage_semi_finals">Yarı final</string>
