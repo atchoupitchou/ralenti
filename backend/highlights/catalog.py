@@ -72,7 +72,7 @@ PRESETS = {
 # any other is added to Essential and Scout right after the big five.
 HOME_LEAGUES = {
     "GB": ["epl"], "ES": ["laliga"], "IT": ["seriea"], "DE": ["bundesliga"], "FR": ["ligue1"],
-    "TH": ["thaileague"], "VN": ["vleague"], "MX": ["ligamx"], "US": ["mls"], "CA": ["mls"],
+    "TH": ["thaileague"], "VN": ["vleague"], "MX": ["ligamx"], "US": ["mls", "nba"], "CA": ["mls", "nba"],
     "BR": ["brasileirao"], "AR": ["lpf"], "PT": ["ligaportugal"], "NL": ["eredivisie"],
     "TR": ["superlig"], "SA": ["saudi"], "BE": ["proleague"], "GR": ["gsl"],
     "JP": ["j1"],
