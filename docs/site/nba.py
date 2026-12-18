@@ -366,5 +366,5 @@ CSS += """
 """
 CSS += """
 @media (max-width: 640px) { .tabs { flex-wrap: nowrap; gap: 0; } .tabs button { padding: .5rem .6rem; font-size: .82rem; white-space: nowrap; }
-  .tabs button small { font-size: .7rem; } }
+  .tabs button small { font-size: .7rem; display: block; margin-top: .15rem; } .tabs { align-items: center; } }
 """
