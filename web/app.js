@@ -556,6 +556,15 @@
     QUARTER_FINALS: "stage_quarter_finals", SEMI_FINALS: "stage_semi_finals", FINAL: "stage_final",
     PLAY_IN: "stage_play_in", FIRST_ROUND: "stage_first_round", CONF_SEMIS: "stage_conf_semis",
     CONF_FINALS: "stage_conf_finals", FINALS: "stage_finals" };
+  /** A national cup's round before its last 16 (round.cup, a field of its own so the published apps never show the code). */
+  function cupRound(c) {
+    if (!c) return null;
+    if (c === "LAST_64") return t("stage_last_64");
+    if (c === "LAST_32") return t("stage_last_32");
+    if (c === "PRELIMINARY") return t("stage_preliminary");
+    var n = /^ROUND_(\d+)$/.exec(c);
+    return n ? (+n[1] === 1 ? t("stage_round_1") : t("stage_round_n", +n[1])) : null;
+  }
   /** The row a game goes in inside a league: its matchday, stage or series, else its week (Tuesday to Monday). */
   function tierRank(m) {
     var i = "ABCD".indexOf((m.round || {}).tier || "-");
@@ -572,6 +581,8 @@
     }
     if (stage && r.md) return stage + " · " + t("round_md", r.md);
     if (stage) return stage;
+    var cup = cupRound(r.cup);
+    if (cup) return cup;
     if (r.md) return t("round_md", r.md);
     if (r.week) return t("round_week", r.week);
     var d = new Date(m.date * 1000);
@@ -1018,7 +1029,7 @@
     if (0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2] >= 0.12) return h;
     return "rgb(" + rgb.map(function (v) { return Math.round(v + (255 - v) * 0.3); }).join(",") + ")";
   }
-  var CUPS = ["ucl", "uel", "uecl", "unl"];
+  var CUPS = ["ucl", "uel", "uecl", "unl", "facup", "carabao", "copadelrey", "coppaitalia", "cdf"];  // a trophy; UEFA's, then the national cups
   // Theme.kt Crest: not the club's badge, a coloured roundel with its short name, the colour picked
   // from the name as Android does (Java's String.hashCode), so a club has the same colour on both.
   var CREST_PALETTE = ["#E53935", "#1E88E5", "#43A047", "#FB8C00", "#8E24AA", "#00ACC1",
@@ -1335,7 +1346,7 @@
     eredivisie: "ED", ligaportugal: "LP", saudi: "SPL", superlig: "SL", proleague: "JPL", gsl: "GSL", j1: "J1", betclicelite: "BE", euroleague: "EL",
     top14: "T14", sixnations: "6N", nationschamp: "NC", ucl: "UCL", uel: "UEL", uecl: "ECL", unl: "UNL",
     thaileague: "T1", vleague: "VL", aseancup: "AFF", ligamx: "MX", mls: "MLS", lpf: "LPF", brasileirao: "BR",
-    championscup: "CC", challengecup: "ChC", ao: "AO" };
+    championscup: "CC", challengecup: "ChC", ao: "AO", facup: "FA", carabao: "EFL", copadelrey: "CDR", coppaitalia: "CI", cdf: "CDF" };
   function leagueCode(key, name) { return LEAGUE_CODES[key] || String(name || key).slice(0, 3).toUpperCase(); }
   /** Where "Open in YouTube" goes. A Samsung TV's browser gets YouTube's TV interface: the desktop site
    *  stops there at its cookie window. Return stays inside YouTube; the Tizen app will open the YouTube app. */
@@ -2109,6 +2120,7 @@
     epl: ["europe", "GB-ENG"], laliga: ["europe", "ES"], seriea: ["europe", "IT"], bundesliga: ["europe", "DE"],
     ligue1: ["europe", "FR"], eredivisie: ["europe", "NL"], ligaportugal: ["europe", "PT"], superlig: ["europe", "TR"],
     proleague: ["europe", "BE"], gsl: ["europe", "GR"], ao: ["world", "AU"],
+    facup: ["europe", "GB-ENG"], carabao: ["europe", "GB-ENG"], copadelrey: ["europe", "ES"], coppaitalia: ["europe", "IT"], cdf: ["europe", "FR"],
     ucl: ["europe", "EU"], uel: ["europe", "EU"], uecl: ["europe", "EU"], unl: ["europe", "EU"],
     betclicelite: ["europe", "FR"], euroleague: ["europe", "EU"], top14: ["europe", "FR"],
     championscup: ["europe", "EU"], challengecup: ["europe", "EU"], sixnations: ["europe", "\uD83C\uDF0D"],
