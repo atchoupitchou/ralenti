@@ -145,6 +145,9 @@ _REJECTS = [
     "ligue 2", "2 bundesliga", "3 liga", "serie b", "serie c", "segunda", "hypermotion",
     "laliga 2", "efl", "championship", "league one", "league two", "carabao", "fa cup",
     "coupe de france", "copa del rey", "coppa italia", "dfb pokal", "pokal",
+    # Turkish names of the cups (« Fransa Kupası », « İngiltere Lig Kupası »): beIN Türkiye's and S Sport's cup games
+    # stood as league games (Nice – Toulouse in Ligue 1, 20 Dec 2026)
+    "kupasi", "kupa",
     "supercopa", "supercoppa", "supercup", "trophee des champions", "community shield",
     # hashtag spellings, as found in descriptions (#Ligue2BKT, #DFBPokal...)
     "ligue2", "ligue2bkt", "2bundesliga", "dfbpokal", "serieb", "laliga2", "laligahypermotion",
