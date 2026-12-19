@@ -42,7 +42,7 @@
     for (var i = 0; i < l.length; i++) { var c = String(l[i]).slice(0, 2).toLowerCase(); if (byLang[c]) { lang = byLang[c]; break; } }
     return [lang, byCountry[geo], geo === "US" ? ["ligamx", "mls"] : null].filter(Boolean);
   }
-  var BUILT_IN_HOME = { GB: ["epl"], ES: ["laliga"], IT: ["seriea"], DE: ["bundesliga"], FR: ["ligue1"],
+  var BUILT_IN_HOME = { GB: ["epl", "facup"], ES: ["laliga", "copadelrey"], IT: ["seriea", "coppaitalia"], DE: ["bundesliga", "pokal"], FR: ["ligue1", "cdf"],
     TH: ["thaileague"], VN: ["vleague"], MX: ["ligamx"], US: ["mls", "nba"], CA: ["mls", "nba"], BR: ["brasileirao"], AR: ["lpf"],
     PT: ["ligaportugal"], NL: ["eredivisie"], TR: ["superlig"], SA: ["saudi"], BE: ["proleague"], GR: ["gsl"], JP: ["j1"] };
   var FEED_LANGS = ["en", "fr", "es", "de", "it", "pt", "nl", "tr", "ar", "th", "vi", "el"];
