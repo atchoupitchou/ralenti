@@ -15,6 +15,7 @@ from cup_texts import FR_NAMES, NAMES as CUP_NAMES
 
 # key, day, family
 ENTRIES = [
+    ("mma", "2026-12-20", "comp"),  # the day of its publication: set it when it goes online
     ("cups", "2026-12-19", "comp"),
     ("nba", "2026-12-17", "comp"),
     ("simpler", "2026-12-15", "screen"),
@@ -110,6 +111,7 @@ def cups(lang: str) -> str:
 # key → (title, sentence). {cups}: the six cups under the names this language gives them on the site.
 T = {
     "fr": {
+        "mma": ('Le MMA arrive', 'UFC, PFL, Oktagon et Cage Warriors : chaque soirée dans l’ordre de la carte, avec le combat entier quand la ligue le publie. À ajouter dans tes ligues.'),
         "cups": ("Six coupes nationales", "{cups}. Chacune a ses pages de match et son tableau final, et la coupe de ton pays arrive d’office."),
         "nba": ("La NBA a ses pages de match", "Chaque match a sa page, l’équipe à l’extérieur en premier, comme aux États-Unis. Et la NBA arrive d’office aux États-Unis et au Canada."),
         "simpler": ("Plus simple à lire", "En « Mon pays », un match ne montre que les versions qui passent chez toi."),
@@ -137,6 +139,7 @@ T = {
         "first": ("Première version, sur Android TV", "Les résumés de 9 championnats, depuis une trentaine de chaînes YouTube officielles."),
     },
     "en": {
+        "mma": ('MMA arrives', 'UFC, PFL, Oktagon and Cage Warriors: each event in the order of its card, with the full fight when the league posts it. Add them to your leagues.'),
         "cups": ("Six national cups", "{cups}. Each has its match pages and its final bracket, and your country’s cup comes by default."),
         "nba": ("The NBA has its match pages", "Every game has its page, the away team first, as in the United States. And the NBA comes by default in the United States and Canada."),
         "simpler": ("Easier to read", "In “My country”, a match shows only the versions that play where you are."),
@@ -164,6 +167,7 @@ T = {
         "first": ("First version, on Android TV", "The highlights of 9 leagues, from some thirty official YouTube channels."),
     },
     "de": {
+        "mma": ('MMA ist da', 'UFC, PFL, Oktagon und Cage Warriors: jeder Kampfabend in der Reihenfolge der Fight Card, mit dem ganzen Kampf, wenn die Liga ihn veröffentlicht. In deinen Ligen hinzuzufügen.'),
         "cups": ("Sechs nationale Pokale", "{cups}. Jeder hat seine Spielseiten und seinen Turnierbaum, und der Pokal deines Landes ist von Anfang an dabei."),
         "nba": ("Die NBA hat ihre Spielseiten", "Jedes Spiel hat seine Seite, das Auswärtsteam zuerst, wie in den USA. Und in den USA und Kanada ist die NBA von Anfang an dabei."),
         "simpler": ("Leichter zu lesen", "Unter „Mein Land“ zeigt ein Spiel nur die Versionen, die bei dir laufen."),
@@ -191,6 +195,7 @@ T = {
         "first": ("Erste Version, auf Android TV", "Die Highlights von 9 Ligen, aus rund dreißig offiziellen YouTube-Kanälen."),
     },
     "es": {
+        "mma": ('Llega el MMA', 'UFC, PFL, Oktagon y Cage Warriors: cada velada en el orden de la cartelera, con el combate entero cuando la liga lo publica. Añádelos a tus ligas.'),
         "cups": ("Seis copas nacionales", "{cups}. Cada una tiene sus páginas de partido y su cuadro final, y la copa de tu país viene de serie."),
         "nba": ("La NBA tiene sus páginas de partido", "Cada partido tiene su página, con el equipo visitante primero, como en Estados Unidos. Y la NBA viene de serie en Estados Unidos y Canadá."),
         "simpler": ("Más fácil de leer", "En «Mi país», un partido solo muestra las versiones que se ven donde estás."),
@@ -218,6 +223,7 @@ T = {
         "first": ("Primera versión, en Android TV", "Los resúmenes de 9 ligas, desde una treintena de canales oficiales de YouTube."),
     },
     "it": {
+        "mma": ('Arriva l’MMA', 'UFC, PFL, Oktagon e Cage Warriors: ogni serata nell’ordine della card, con l’incontro intero quando la lega lo pubblica. Da aggiungere alle tue leghe.'),
         "cups": ("Sei coppe nazionali", "{cups}. Ognuna ha le sue pagine delle partite e il suo tabellone finale, e la coppa del tuo paese arriva da subito."),
         "nba": ("La NBA ha le sue pagine delle partite", "Ogni partita ha la sua pagina, con la squadra in trasferta per prima, come negli Stati Uniti. E la NBA arriva da subito negli Stati Uniti e in Canada."),
         "simpler": ("Più semplice da leggere", "In «Il mio paese», una partita mostra solo le versioni che si vedono da te."),
@@ -245,6 +251,7 @@ T = {
         "first": ("Prima versione, su Android TV", "Gli highlights di 9 campionati, da una trentina di canali YouTube ufficiali."),
     },
     "pt": {
+        "mma": ('Chega o MMA', 'UFC, PFL, Oktagon e Cage Warriors: cada evento pela ordem do cartaz, com o combate inteiro quando a liga o publica. Para juntar às tuas ligas.'),
         "cups": ("Seis taças nacionais", "{cups}. Cada uma tem as suas páginas de jogo e o seu quadro final, e a taça do teu país vem de origem."),
         "nba": ("A NBA tem as suas páginas de jogo", "Cada jogo tem a sua página, com a equipa visitante primeiro, como nos Estados Unidos. E a NBA vem de origem nos Estados Unidos e no Canadá."),
         "simpler": ("Mais simples de ler", "Em «O meu país», um jogo só mostra as versões que dão onde estás."),
@@ -272,6 +279,7 @@ T = {
         "first": ("Primeira versão, na Android TV", "Os resumos de 9 campeonatos, a partir de cerca de trinta canais oficiais do YouTube."),
     },
     "pt-BR": {
+        "mma": ('Chegou o MMA', 'UFC, PFL, Oktagon e Cage Warriors: cada evento na ordem do card, com a luta inteira quando a liga publica. Adicione às suas ligas.'),
         "cups": ("Seis copas nacionais", "{cups}. Cada uma tem suas páginas de partida e seu chaveamento final, e a copa do seu país já vem incluída."),
         "nba": ("A NBA tem suas páginas de partida", "Cada jogo tem sua página, com o time visitante primeiro, como nos Estados Unidos. E a NBA já vem incluída nos Estados Unidos e no Canadá."),
         "simpler": ("Mais simples de ler", "Em “Meu país”, uma partida mostra só as versões que passam onde você está."),
@@ -299,6 +307,7 @@ T = {
         "first": ("Primeira versão, na Android TV", "Os melhores momentos de 9 campeonatos, de cerca de trinta canais oficiais do YouTube."),
     },
     "nl": {
+        "mma": ('MMA is er', 'UFC, PFL, Oktagon en Cage Warriors: elk gala in de volgorde van de fight card, met het hele gevecht wanneer de organisatie het plaatst. Voeg ze toe aan je competities.'),
         "cups": ("Zes nationale bekers", "{cups}. Elke beker heeft zijn wedstrijdpagina’s en zijn eindschema, en de beker van jouw land staat er vanzelf bij."),
         "nba": ("De NBA heeft zijn wedstrijdpagina’s", "Elke wedstrijd heeft zijn pagina, met de uitploeg eerst, zoals in de Verenigde Staten. En in de Verenigde Staten en Canada staat de NBA er vanzelf bij."),
         "simpler": ("Makkelijker te lezen", "In „Mijn land” toont een wedstrijd alleen de versies die bij jou spelen."),
@@ -326,6 +335,7 @@ T = {
         "first": ("Eerste versie, op Android TV", "De samenvattingen van 9 competities, uit een dertigtal officiële YouTube-kanalen."),
     },
     "tr": {
+        "mma": ('MMA geldi', 'UFC, PFL, Oktagon ve Cage Warriors: her gece dövüş kartının sırasıyla, lig yayımladığında dövüşün tamamıyla. Liglerine ekleyebilirsin.'),
         "cups": ("Altı ulusal kupa", "{cups}. Her birinin maç sayfaları ve final tablosu var; ülkenin kupası da kendiliğinden geliyor."),
         "nba": ("NBA’in maç sayfaları var", "Her maçın kendi sayfası var; ABD’deki gibi önce deplasman takımı yazılır. NBA, ABD ve Kanada’da kendiliğinden geliyor."),
         "simpler": ("Okuması daha kolay", "« Ülkem » seçiliyken bir maç yalnızca senin ülkende oynayan sürümleri gösterir."),
@@ -353,6 +363,7 @@ T = {
         "first": ("İlk sürüm, Android TV’de", "Otuz kadar resmî YouTube kanalından 9 ligin özetleri."),
     },
     "el": {
+        "mma": ('Ήρθε το MMA', 'UFC, PFL, Oktagon και Cage Warriors: κάθε βραδιά με τη σειρά της κάρτας, με ολόκληρο τον αγώνα όταν τον ανεβάζει η διοργάνωση. Πρόσθεσέ τα στα πρωταθλήματά σου.'),
         "cups": ("Έξι εθνικά κύπελλα", "{cups}. Το καθένα έχει τις σελίδες των αγώνων του και το ταμπλό της τελικής φάσης, και το κύπελλο της χώρας σου έρχεται από την αρχή."),
         "nba": ("Το NBA έχει τις σελίδες των αγώνων του", "Κάθε αγώνας έχει τη σελίδα του, με τη φιλοξενούμενη ομάδα πρώτη, όπως στις ΗΠΑ. Και το NBA έρχεται από την αρχή στις ΗΠΑ και στον Καναδά."),
         "simpler": ("Πιο εύκολο στην ανάγνωση", "Στο «Η χώρα μου», ένας αγώνας δείχνει μόνο τις εκδοχές που παίζουν εκεί που είσαι."),
@@ -380,6 +391,7 @@ T = {
         "first": ("Πρώτη έκδοση, στο Android TV", "Τα στιγμιότυπα 9 πρωταθλημάτων, από τριάντα περίπου επίσημα κανάλια του YouTube."),
     },
     "ja": {
+        "mma": ('MMAが加わりました', 'UFC、PFL、Oktagon、Cage Warriors。各大会を対戦カードの順に、リーグが公開したときは試合のフル映像も。リーグ設定から追加できます。'),
         "cups": ("6つの国内カップ戦", "{cups}。それぞれに試合ページと決勝トーナメント表があり、あなたの国のカップ戦は最初から入っています。"),
         "nba": ("NBAに試合ページができました", "各試合にページがあり、アメリカと同じくアウェーチームを先に表示します。アメリカとカナダではNBAが最初から入っています。"),
         "simpler": ("より読みやすく", "「自分の国」では、試合にはあなたの国で見られるバージョンだけが表示されます。"),
@@ -407,6 +419,7 @@ T = {
         "first": ("最初のバージョン、Android TVで", "約30の公式YouTubeチャンネルから、9つのリーグのハイライト。"),
     },
     "th": {
+        "mma": ('MMA มาแล้ว', 'UFC, PFL, Oktagon และ Cage Warriors: แต่ละอีเวนต์เรียงตามลำดับคู่ชก พร้อมคลิปเต็มไฟต์เมื่อลีกเผยแพร่ เพิ่มได้ในลีกของคุณ'),
         "cups": ("ฟุตบอลถ้วยในประเทศ 6 รายการ", "{cups} แต่ละรายการมีหน้าการแข่งขันและสายการแข่งขันรอบสุดท้าย และถ้วยของประเทศคุณมาให้ตั้งแต่แรก"),
         "nba": ("NBA มีหน้าการแข่งขันแล้ว", "ทุกเกมมีหน้าของตัวเอง โดยขึ้นชื่อทีมเยือนก่อนเหมือนในสหรัฐอเมริกา และ NBA มาให้ตั้งแต่แรกในสหรัฐอเมริกาและแคนาดา"),
         "simpler": ("อ่านง่ายขึ้น", "ใน «ประเทศของฉัน» แต่ละนัดจะแสดงเฉพาะเวอร์ชันที่ดูได้ในประเทศคุณ"),
@@ -434,6 +447,7 @@ T = {
         "first": ("เวอร์ชันแรก บน Android TV", "ไฮไลต์ของ 9 ลีก จากช่อง YouTube ทางการราว 30 ช่อง"),
     },
     "vi": {
+        "mma": ('MMA đã có mặt', 'UFC, PFL, Oktagon và Cage Warriors: mỗi sự kiện theo thứ tự các trận, kèm trọn trận đấu khi giải công bố. Hãy thêm vào các giải của bạn.'),
         "cups": ("Sáu cúp quốc gia", "{cups}. Mỗi cúp có các trang trận đấu và sơ đồ vòng cuối, và cúp của nước bạn có sẵn ngay từ đầu."),
         "nba": ("NBA đã có trang trận đấu", "Mỗi trận có trang riêng, đội khách đứng trước như ở Mỹ. Và NBA có sẵn ngay từ đầu ở Mỹ và Canada."),
         "simpler": ("Dễ đọc hơn", "Ở « Nước tôi », một trận chỉ hiện những phiên bản xem được chỗ bạn."),
@@ -461,6 +475,7 @@ T = {
         "first": ("Phiên bản đầu tiên, trên Android TV", "Tóm tắt của 9 giải vô địch, từ khoảng ba mươi kênh YouTube chính thức."),
     },
     "ar": {
+        "mma": ('وصلت فنون القتال المختلطة', 'UFC وPFL وOktagon وCage Warriors: كل أمسية بترتيب نزالاتها، مع النزال كاملًا حين تنشره البطولة. أضفها إلى دورياتك.'),
         "cups": ("ست كؤوس محلية", "{cups}. لكل كأس صفحات مبارياتها وجدول أدوارها النهائية، وكأس بلدك تأتي تلقائيًا."),
         "nba": ("للـNBA صفحات مبارياته", "لكل مباراة صفحتها، والفريق الضيف أولًا كما في الولايات المتحدة. ويأتي الـNBA تلقائيًا في الولايات المتحدة وكندا."),
         "simpler": ("أسهل في القراءة", "في «بلدي»، لا تعرض المباراة إلا النسخ التي تعمل حيث أنت."),
