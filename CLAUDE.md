@@ -44,6 +44,9 @@ tab), and whoever restarts an agent updates the Address row.
   release changes what the site must say (version, update steps, a new APK).
 - Releases, version numbers and pushes of the feed or site happen from `main` only: web commits
   site changes on its branch, main merges and publishes them, then purges Cloudflare.
+  Exception (the user, 20 Dec 2026: « oui », to « web publie le site seul, après ton oui »): changes that touch only
+  the install site (`web/`, `docs/site/build.py`, `docs/install/`) are merged into `main`, published and
+  purged by web itself, after the user's yes; the feed, the apps and the match pages stay with main.
 - Versions: the middle number for something users see (a language, a league, a screen, a setting),
   the last for fixes and wording or layout touch-ups; 1.0 when the user calls the app ready to announce.
 - Every build goes first to the test channel (`version-test.json`, `/tv-test/`). A public
