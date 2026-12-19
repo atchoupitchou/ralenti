@@ -181,3 +181,20 @@ def test_pokal_titles():
     assert classify("DFB-Pokal Frauen: Bayern - Wolfsburg | Highlights", S["skyde"]) is None
     c = classify("كأس ألمانيا | ملخص مباراة بايرن ميونخ وهيرتا برلين", S["adsports"])
     assert c and c.league == "pokal"
+
+
+def test_short_names():
+    for full, short in (("FC Versailles", "Versailles"), ("CA Pontarlier", "Pontarlier"), ("1. FC Magdeburg", "Magdeburg"),
+                        ("TSV 1860 München", "1860 München"), ("Clermont Foot", "Clermont"), ("Red Star FC", "Red Star"),
+                        ("Stade bordelais", "Stade bordelais"), ("Paris FC", "Paris FC"), ("Racing CF", "Racing CF"),
+                        ("Rot-Weiss Essen", "Rot-Weiss Essen"), ("Dynamo Dresden", "Dynamo Dresden")):
+        assert cups.short_name(full) == short, full
+
+
+def test_two_legs_without_headings():
+    page = """==Semi-finals==
+{{Football box collapsible|date=11 January 2027|time=20:00 GMT|score=1–0|team1=[[Everton F.C.|Everton]] (1)|team2=[[Manchester City F.C.|Manchester City]] (1)}}
+{{Football box collapsible|date=1 February 2027|time=20:00 GMT|score=2–2|team1=[[Manchester City F.C.|Manchester City]] (1)|team2=[[Everton F.C.|Everton]] (1)}}
+"""
+    a, b = cups.parse(page, "carabao", 2026)
+    assert (a["leg"], b["leg"]) == (1, 2) and b["first"] == (0, 1)

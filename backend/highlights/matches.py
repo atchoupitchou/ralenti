@@ -599,7 +599,7 @@ def _facts(db: sqlite3.Connection, g: sqlite3.Row) -> dict:
         if d.get("cup"):
             out["cup"] = d["cup"]
         if g["league"] in NATIONAL_CUPS:  # the shoot-out, extra time, who went through, each club's division, the leg
-            out["tie"] = {k: d[k] for k in ("pens", "aet", "won", "tiers", "levels", "leg") if d.get(k) is not None}
+            out["tie"] = {k: d[k] for k in ("pens", "aet", "won", "tiers", "levels", "leg", "agg") if d.get(k) is not None}
     if g["ht_home"] is not None and g["ht_away"] is not None:
         out["halftime"] = {"home": g["ht_home"], "away": g["ht_away"]}
     if g["referee"]:
@@ -780,7 +780,7 @@ def cup_ties(db: sqlite3.Connection) -> dict[str, list[dict]]:
             "slug": f"{day:%Y-%m-%d}-{home['slug']}-{away['slug']}" if day and home["slug"] and away["slug"] else "",
             "status": g["status"] or "TIMED", "home": home, "away": away,
             "score": {"home": g["score_home"], "away": g["score_away"]} if g["status"] == "FINISHED" else None,
-            **{k: d[k] for k in ("pens", "aet", "won", "leg") if d.get(k) is not None},
+            **{k: d[k] for k in ("pens", "aet", "won", "leg", "agg") if d.get(k) is not None},
         })
     return out
 

@@ -576,7 +576,8 @@ def classify(title: str, source: Source, *, duration: int | None = None,
 def team_name(league: str, key: str) -> str:
     if ":" in key:  # a cup game: the club's own league is in the key
         league, key = key.split(":", 1)
-        if league == "club":  # a national cup's club from no league of ours: its name as Wikipedia writes it
-            return key
+        if league == "club":  # a national cup's club from no league of ours: Wikipedia's name, made short
+            from .cups import short_name
+            return short_name(key)
         return {"europe": EUROPE, "nations": NATIONS}.get(league, TEAMS.get(league, {}))[key][0]
     return TEAMS[league][key][0]

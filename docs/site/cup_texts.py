@@ -60,6 +60,7 @@ W = {
            "upset": "Exploit :", "pens": "{a}-{b} t.a.b.", "aet": "a.p.",
            "through": "{team} qualifié", "through_pens": "{team} qualifié aux tirs au but ({a}-{b})",
            "through_aet": "{team} qualifié après prolongation", "champion": "{team} remporte {the}",
+           "through_agg": "{team} qualifié, {a}-{b} sur les deux matchs",
            "leg1": "Match aller", "leg2": "Match retour", "two_clubs": "Les deux clubs", "next_round": "Tour suivant",
            "legend": "De gauche à droite. Chaque match mène à sa page et à ses résumés. Le vainqueur est en blanc ; "
                      "un match pas encore tiré au sort reste en pointillés.",
@@ -72,6 +73,7 @@ W = {
            "upset": "Upset:", "pens": "{a}-{b} pens", "aet": "a.e.t.",
            "through": "{team} go through", "through_pens": "{team} go through on penalties ({a}-{b})",
            "through_aet": "{team} go through after extra time", "champion": "{team} win {the}",
+           "through_agg": "{team} go through, {a}-{b} on aggregate",
            "leg1": "First leg", "leg2": "Second leg", "two_clubs": "The two clubs", "next_round": "Next round",
            "legend": "Left to right. Each tie links to its page and its highlights. The winner is in white; "
                      "a tie not drawn yet stays dashed.",
@@ -83,6 +85,7 @@ W = {
            "upset": "Sorpresa:", "pens": "{a}-{b} pen.", "aet": "pró.",
            "through": "{team} se clasifica", "through_pens": "{team} se clasifica en los penaltis ({a}-{b})",
            "through_aet": "{team} se clasifica tras la prórroga", "champion": "{team} gana {the}",
+           "through_agg": "{team} se clasifica, {a}-{b} en el global",
            "leg1": "Partido de ida", "leg2": "Partido de vuelta", "two_clubs": "Los dos clubes", "next_round": "Siguiente ronda",
            "legend": "De izquierda a derecha. Cada partido lleva a su página y a sus resúmenes. El ganador va en blanco; "
                      "un cruce aún sin sortear queda en línea discontinua.",
@@ -94,6 +97,7 @@ W = {
            "upset": "Surpresa:", "pens": "{a}-{b} g.p.", "aet": "a.p.",
            "through": "{team} segue em frente", "through_pens": "{team} segue em frente nos penáltis ({a}-{b})",
            "through_aet": "{team} segue em frente após prolongamento", "champion": "{team} vence {the}",
+           "through_agg": "{team} segue em frente, {a}-{b} no conjunto das duas mãos",
            "leg1": "Primeira mão", "leg2": "Segunda mão", "two_clubs": "Os dois clubes", "next_round": "Ronda seguinte",
            "legend": "Da esquerda para a direita. Cada jogo leva à sua página e aos seus resumos. O vencedor fica a branco; "
                      "um jogo ainda por sortear fica a tracejado.",
@@ -105,7 +109,8 @@ W = {
               "upset": "Zebra:", "pens": "{a}-{b} pên.", "aet": "prorr.",
               "through": "{team} avança", "through_pens": "{team} avança nos pênaltis ({a}-{b})",
               "through_aet": "{team} avança na prorrogação", "champion": "{team} conquista {the}",
-              "leg1": "Jogo de ida", "leg2": "Jogo de volta", "two_clubs": "Os dois clubes", "next_round": "Próxima fase",
+              "through_agg": "{team} avança, {a}-{b} no placar agregado",
+           "leg1": "Jogo de ida", "leg2": "Jogo de volta", "two_clubs": "Os dois clubes", "next_round": "Próxima fase",
               "legend": "Da esquerda para a direita. Cada jogo leva à sua página e aos melhores momentos. O vencedor fica em branco; "
                         "um confronto ainda não sorteado fica tracejado.",
               "bracket_later": "O chaveamento aparece a partir das oitavas de final.",
@@ -116,6 +121,7 @@ W = {
            "upset": "Überraschung:", "pens": "{a}:{b} i. E.", "aet": "n. V.",
            "through": "{team} ist weiter", "through_pens": "{team} ist im Elfmeterschießen weiter ({a}:{b})",
            "through_aet": "{team} ist nach Verlängerung weiter", "champion": "{team} gewinnt den Pokal",
+           "through_agg": "{team} ist weiter, {a}:{b} nach Hin- und Rückspiel",
            "leg1": "Hinspiel", "leg2": "Rückspiel", "two_clubs": "Die beiden Klubs", "next_round": "Nächste Runde",
            "legend": "Von links nach rechts. Jedes Spiel führt zu seiner Seite und seinen Highlights. Der Sieger steht in Weiß; "
                      "eine noch nicht ausgeloste Partie bleibt gestrichelt.",
@@ -127,6 +133,7 @@ W = {
            "upset": "Impresa:", "pens": "{a}-{b} d.c.r.", "aet": "d.t.s.",
            "through": "{team} passa il turno", "through_pens": "{team} passa ai rigori ({a}-{b})",
            "through_aet": "{team} passa dopo i supplementari", "champion": "{team} vince {the}",
+           "through_agg": "{team} passa il turno, {a}-{b} tra andata e ritorno",
            "leg1": "Andata", "leg2": "Ritorno", "two_clubs": "Le due squadre", "next_round": "Turno successivo",
            "legend": "Da sinistra a destra. Ogni partita porta alla sua pagina e ai suoi highlights. Il vincitore è in bianco; "
                      "una sfida non ancora sorteggiata resta tratteggiata.",
@@ -138,6 +145,7 @@ W = {
            "upset": "Stunt:", "pens": "{a}-{b} n.s.", "aet": "n.v.",
            "through": "{team} gaat door", "through_pens": "{team} gaat door na strafschoppen ({a}-{b})",
            "through_aet": "{team} gaat door na verlenging", "champion": "{team} wint {the}",
+           "through_agg": "{team} gaat door, {a}-{b} over twee wedstrijden",
            "leg1": "Heenwedstrijd", "leg2": "Terugwedstrijd", "two_clubs": "De twee clubs", "next_round": "Volgende ronde",
            "legend": "Van links naar rechts. Elke wedstrijd leidt naar zijn pagina en samenvattingen. De winnaar staat in het wit; "
                      "een nog niet gelote wedstrijd blijft gestippeld.",
@@ -149,6 +157,7 @@ W = {
            "upset": "Sürpriz:", "pens": "{a}-{b} pen.", "aet": "uz.",
            "through": "{team} tur atladı", "through_pens": "{team} penaltılarla tur atladı ({a}-{b})",
            "through_aet": "{team} uzatmalarda tur atladı", "champion": "{team} kupayı kazandı",
+           "through_agg": "{team} tur atladı, iki maçın toplamı {a}-{b}",
            "leg1": "İlk maç", "leg2": "Rövanş", "two_clubs": "İki kulüp", "next_round": "Sonraki tur",
            "legend": "Soldan sağa. Her maç kendi sayfasına ve özetlerine gider. Kazanan beyaz yazılır; "
                      "kurası çekilmemiş eşleşme kesik çizgili kalır.",
@@ -160,6 +169,7 @@ W = {
            "upset": "番狂わせ：", "pens": "PK {a}-{b}", "aet": "延長",
            "through": "{team}が勝ち抜け", "through_pens": "{team}がPK戦で勝ち抜け（{a}-{b}）",
            "through_aet": "{team}が延長で勝ち抜け", "champion": "{team}が優勝",
+           "through_agg": "{team}が勝ち抜け（2試合合計 {a}-{b}）",
            "leg1": "第1戦", "leg2": "第2戦", "two_clubs": "両クラブ", "next_round": "次のラウンド",
            "legend": "左から右へ。各試合からその試合のページとハイライトへ。勝者は白、抽選前の対戦は点線で表示します。",
            "bracket_later": "トーナメント表はラウンド16から表示されます。",
@@ -170,6 +180,7 @@ W = {
            "upset": "พลิกล็อก:", "pens": "จุดโทษ {a}-{b}", "aet": "ต่อเวลา",
            "through": "{team} เข้ารอบ", "through_pens": "{team} เข้ารอบด้วยการดวลจุดโทษ ({a}-{b})",
            "through_aet": "{team} เข้ารอบหลังต่อเวลาพิเศษ", "champion": "{team} คว้าแชมป์",
+           "through_agg": "{team} เข้ารอบ สกอร์รวมสองนัด {a}-{b}",
            "leg1": "นัดแรก", "leg2": "นัดที่สอง", "two_clubs": "สองสโมสร", "next_round": "รอบต่อไป",
            "legend": "จากซ้ายไปขวา แต่ละคู่ลิงก์ไปยังหน้าของแมตช์และไฮไลท์ ผู้ชนะเป็นสีขาว คู่ที่ยังไม่จับสลากเป็นเส้นประ",
            "bracket_later": "สายการแข่งขันจะแสดงตั้งแต่รอบ 16 ทีม",
@@ -180,6 +191,7 @@ W = {
            "upset": "Địa chấn:", "pens": "{a}-{b} luân lưu", "aet": "h.p.",
            "through": "{team} đi tiếp", "through_pens": "{team} đi tiếp sau loạt luân lưu ({a}-{b})",
            "through_aet": "{team} đi tiếp sau hiệp phụ", "champion": "{team} vô địch",
+           "through_agg": "{team} đi tiếp, tổng tỷ số hai lượt {a}-{b}",
            "leg1": "Lượt đi", "leg2": "Lượt về", "two_clubs": "Hai câu lạc bộ", "next_round": "Vòng tiếp theo",
            "legend": "Từ trái sang phải. Mỗi trận dẫn tới trang và highlights của trận đó. Đội thắng màu trắng; "
                      "cặp đấu chưa bốc thăm để nét đứt.",
@@ -191,6 +203,7 @@ W = {
            "upset": "Έκπληξη:", "pens": "{a}-{b} πέν.", "aet": "παρ.",
            "through": "Πρόκριση για {team}", "through_pens": "Πρόκριση για {team} στα πέναλτι ({a}-{b})",
            "through_aet": "Πρόκριση για {team} στην παράταση", "champion": "Κυπελλούχος: {team}",
+           "through_agg": "Πρόκριση για {team}, {a}-{b} συνολικά",
            "leg1": "Πρώτος αγώνας", "leg2": "Επαναληπτικός", "two_clubs": "Οι δύο ομάδες", "next_round": "Επόμενος γύρος",
            "legend": "Από αριστερά προς τα δεξιά. Κάθε αγώνας οδηγεί στη σελίδα και στα στιγμιότυπά του. Ο νικητής είναι με λευκό· "
                      "ζευγάρι που δεν έχει κληρωθεί μένει με διακεκομμένη γραμμή.",
@@ -202,6 +215,7 @@ W = {
            "upset": "مفاجأة:", "pens": "{a}-{b} ر.ت.", "aet": "وقت إضافي",
            "through": "تأهّل {team}", "through_pens": "تأهّل {team} بركلات الترجيح ({a}-{b})",
            "through_aet": "تأهّل {team} بعد الوقت الإضافي", "champion": "{team} بطل الكأس",
+           "through_agg": "تأهّل {team}، {a}-{b} في مجموع المباراتين",
            "leg1": "مباراة الذهاب", "leg2": "مباراة الإياب", "two_clubs": "الناديان", "next_round": "الدور التالي",
            "legend": "من اليمين إلى اليسار. كل مباراة تقود إلى صفحتها وملخصاتها. الفائز بالأبيض؛ "
                      "والمواجهة التي لم تُسحب قرعتها بعد تبقى بخط متقطع.",

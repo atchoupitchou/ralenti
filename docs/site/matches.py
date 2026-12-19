@@ -1027,7 +1027,13 @@ def facts(m: dict, league: str, nxt: dict) -> str:
     tie = m.get("tie") if league in CUP.CUPS else None
     if tie:  # a national cup: who went through and how; the two clubs' divisions
         if tie.get("leg"):
-            rows.append((e(round_label(m)), e(CUP.w(L, "leg1" if tie["leg"] == 1 else "leg2"))))
+            leg = CUP.w(L, "leg1" if tie["leg"] == 1 else "leg2")
+            if tie.get("won") is not None and tie.get("agg") and m.get("status") == "FINISHED":  # « Match retour · Barcelona qualifié, 3-2 sur les deux matchs »
+                team = (home, away)[tie["won"]]
+                agg = tie["agg"] if tie["won"] == 0 else tie["agg"][::-1]
+                leg += " · " + (CUP.w(L, "through_pens", team=team, a=tie["pens"][0], b=tie["pens"][1]) if tie.get("pens")
+                                and agg[0] == agg[1] else CUP.w(L, "through_agg", team=team, a=agg[0], b=agg[1]))
+            rows.append((e(round_label(m)), e(leg)))
         elif tie.get("won") is not None and m.get("status") == "FINISHED":
             team = (home, away)[tie["won"]]
             if (m.get("round") or {}).get("stage") == "FINAL":

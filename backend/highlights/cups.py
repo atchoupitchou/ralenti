@@ -274,7 +274,23 @@ def parse(wikitext: str, cup: str, year: int) -> list[dict]:
         seen[gid] = len(games)
         games.append({"id": gid, "stage": stage, "leg": leg, "kickoff": when[0], "timed": when[1],
                       "home": home, "away": away, "score": score, "pens": pens, "aet": aet})
-    return [g for g in games if g]
+    games = [g for g in games if g]
+    # A semi-final played twice by the same clubs is a tie over two legs, whatever the headings say: the second
+    # leg carries the first one's score, seen from its own home side (« first »).
+    seen_pair: dict = {}
+    for g in sorted(games, key=lambda g: g["kickoff"]):
+        if g["stage"] != "SEMI_FINALS":
+            continue
+        names = [x.get("name") or x.get("open") for x in (g["home"], g["away"])]
+        k = frozenset(names)
+        if k in seen_pair and len(k) == 2:
+            prev = seen_pair[k]
+            prev["leg"], g["leg"] = 1, 2
+            if prev["score"]:
+                g["first"] = prev["score"][::-1]
+        else:
+            seen_pair[k] = g
+    return games
 
 
 # --- the clubs: our keys for those of our leagues, the page's name for the others ---
@@ -308,6 +324,35 @@ def key(cup: str, name: str) -> str:
     while len(words) > 1 and words[-1].isdigit():  # a number at the end only: « TSV 1860 München » keeps its own
         words.pop()
     return "club:" + " ".join(words)
+
+
+# What a short name drops (UX, 19 Dec 2026: « Versailles », « Magdeburg », « 1860 München », as we write « Köln » and
+# « Bayern »): the club's legal form before or after its place, never a word of the name itself (« Stade bordelais »,
+# « Red Star », « Rot-Weiss Essen »).
+_FORMS = {"fc", "cf", "afc", "ac", "as", "us", "sc", "ca", "co", "es", "ud", "cd", "sd", "ss", "sv", "tsv", "ssv", "msv", "vfb",
+          "vfl", "vsg", "spvgg", "sg", "fsv", "1.", "foot", "football", "calcio"}
+_SHORT: dict[str, str] = {}
+
+
+def short_name(name: str) -> str:
+    """« FC Versailles » -> « Versailles », « 1. FC Magdeburg » -> « Magdeburg », « TSV 1860 München » -> « 1860 München »;
+    the whole name when the short one would be a club of our leagues (« Paris FC », not « Paris »), a common word
+    (« Racing CF ») or too short to tell."""
+    if name in _SHORT:
+        return _SHORT[name]
+    from .teams import TEAMS
+    words = name.split()
+    while len(words) > 1 and words[0].lower() in _FORMS:
+        words.pop(0)
+    while len(words) > 1 and words[-1].lower() in _FORMS:
+        words.pop()
+    short = " ".join(words)
+    n = _norm(short)
+    taken = any(n in {_norm(a) for a in (nm, *aliases)} for lg in {c[2] for c in CUPS.values()} for nm, aliases in TEAMS[lg].values())  # the cups' countries' leagues
+    if taken or n in _GENERIC or len(n) < 4 or short.isdigit():
+        short = name
+    _SHORT[name] = short
+    return short
 
 
 def spellings(club_key: str, name: str) -> tuple[set[str], set[str]]:
@@ -444,7 +489,16 @@ def games(db, cup: str, now: datetime) -> list[tuple]:
                 # (it is written by hand: « Fleetwood Town » in bold on a 0–4). A leg alone decides nothing.
                 (a, b), pens = g["score"], g["pens"]
                 bold = [i for i, s in enumerate(sides) if s["won"]]
-                if g["leg"]:
+                if g["leg"] == 2 and g.get("first"):  # the tie over its two legs, then the shoot-out
+                    agg = (a + g["first"][0], b + g["first"][1])
+                    d["agg"] = list(agg)
+                    if agg[0] != agg[1]:
+                        d["won"] = 0 if agg[0] > agg[1] else 1
+                    elif pens and pens[0] != pens[1]:
+                        d["won"] = 0 if pens[0] > pens[1] else 1
+                    elif len(bold) == 1:
+                        d["won"] = bold[0]
+                elif g["leg"]:
                     pass
                 elif a != b:
                     d["won"] = 0 if a > b else 1
