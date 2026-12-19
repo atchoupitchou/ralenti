@@ -90,7 +90,8 @@ fun MatchScreen(m: Match, fmt: String?, state: UiState, actions: Actions) {
                         color = Muted, fontSize = 14.sp)
                 }
                 for (i in if (m.isNight) listOf(0) else sides(m))  // the NBA: the visitor first, as everywhere else in the app
-                    TeamLine(if (i == 0) m.home else m.away, crest = 44.dp, size = 36, badge = dev.highlights.tv.data.Badges.of(m, i))
+                    TeamLine(if (i == 0) m.home else m.away, crest = if (m.event != null && !m.isNight) 0.dp else 44.dp, size = 36,
+                        badge = dev.highlights.tv.data.Badges.of(m, i))
                 Text(LocalContext.current.resources.getQuantityString(R.plurals.match_versions, ranked.size, ranked.size),
                     color = Muted, fontSize = 14.sp)
             }

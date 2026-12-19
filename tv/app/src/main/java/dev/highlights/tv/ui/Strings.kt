@@ -105,7 +105,9 @@ fun Context.localized(s: dev.highlights.tv.UiState): dev.highlights.tv.UiState {
 fun Context.gameLine(m: dev.highlights.tv.data.Match): String? = tennisLine(m) ?: mmaLine(m)
 
 /** An MMA bout's night and weight class, « UFC 335 · Poids légers »; for the night's own entry, « La soirée ». */
-fun Context.mmaLine(m: dev.highlights.tv.data.Match): String? {
+const val MMA_LINE = 28
+
+fun Context.mmaLine(m: dev.highlights.tv.data.Match, league: String? = null, night: Boolean = true, card: Boolean = false): String? {
     val e = m.event ?: return null
     if (e.night) return getString(R.string.mma_night)
     val weight = when (e.weight) {
@@ -116,8 +118,23 @@ fun Context.mmaLine(m: dev.highlights.tv.data.Match): String? {
         "LIGHT_HEAVYWEIGHT" -> R.string.w_light_heavyweight; "HEAVYWEIGHT" -> R.string.w_heavyweight
         "CATCHWEIGHT" -> R.string.w_catchweight; else -> null
     }
-    // « UFC Fight Night: Adesanya vs. Kopylov » is « UFC Fight Night » here: the card's title already names the two (UX).
-    return listOfNotNull("\u2068${e.name.substringBefore(":").trim()}\u2069", weight?.let(::getString)).joinToString(" · ")
+    // night = false: under a row that already names the night (a league's view), the weight class alone (UX).
+    val w = weight?.let(::getString)
+    val name = nightName(e.name, league)
+    // Under a card ([card]) the line holds 28 letters: past that the French class loses « Poids », « Fight Night ·
+    // Mi-lourds » (UX); the screens with room keep the whole class.
+    val shortW = if (card && night && w != null && name.length + 3 + w.length > MMA_LINE && w.startsWith("Poids "))
+        w.removePrefix("Poids ").replaceFirstChar(Char::uppercase) else w
+    return listOfNotNull("\u2068$name\u2069".takeIf { night }, shortW).joinToString(" · ").ifEmpty { null }
+}
+
+/** A night's name where space is short: « UFC Fight Night: Adesanya vs. Kopylov » is « UFC Fight Night » (the
+ *  card's title names the two), and « Fight Night » in a row of the league [league] (« UFC » is said already; a
+ *  numbered night keeps its whole name, « UFC 335 », « PFL MENA 12 »). */
+fun nightName(name: String, league: String? = null): String {
+    val head = name.substringBefore(":").trim()
+    val rest = league?.let { head.removePrefix("$it ").takeIf { r -> r != head } } ?: return head
+    return if (rest.none(Char::isDigit) && rest.contains(' ')) rest else head
 }
 
 /** A tennis game's round and draw, « Quart de finale · Dames »: the cards' line, where the channel would be (UX). */
@@ -177,7 +194,9 @@ fun Context.dayLabel(epochSec: Long): String {
 
 /** "Matchday 13", "League phase · Matchday 5", "First round · Celtics – Heat", "Week of 1 December". */
 fun Context.roundLabel(m: dev.highlights.tv.data.Match, league: dev.highlights.tv.data.League?): String {
-    m.event?.let { return it.name }  // MMA: the night, « UFC 335 »
+    // MMA: the night and its day, « UFC 335 · SAM 12/12 », « Fight Night · SAM 5/12 » (UX: the whole bill would
+    // repeat the names of the card below).
+    m.event?.let { return nightName(it.name, league?.name) + " · " + matchDate(m) }
     val r = m.round
     val md = r?.md?.let { getString(R.string.round_md, it) }
     val stage = r?.stage?.let { s ->

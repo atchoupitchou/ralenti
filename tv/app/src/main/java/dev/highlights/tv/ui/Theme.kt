@@ -324,7 +324,7 @@ fun Crest(name: String, size: Dp, badge: dev.highlights.tv.data.Badge? = null) {
 @Composable
 fun TeamLine(name: String, crest: Dp = 38.dp, size: Int = 32, badge: dev.highlights.tv.data.Badge? = null) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Crest(name, crest, badge)
+        if (crest > 0.dp) Crest(name, crest, badge)  // 0: a name alone (an MMA fighter)
         Text(name.uppercase(), fontFamily = Scoreboard, fontSize = size.sp, color = Color.White,
             maxLines = 1, letterSpacing = 0.5.sp)
     }
