@@ -91,7 +91,7 @@ UEFA_DETAILS = {"ucl": 1, **UEFA_GAMES}
 # Leagues whose pages come from ext_matches (schedules.py), with the source of their scores (14 Dec 2026, same step).
 EXT_PAGES = {"mls": "mlssoccer.com", "saudi": "spl.com.sa", "j1": "j-league.or.jp", "superlig": "tff.org",
              "nba": "balldontlie.io"}  # the NBA: ux's pages, 16 Dec 2026 (ux/revues/2026-12-16-nba.md)
-NATIONAL_CUPS = ("facup", "carabao", "copadelrey", "coppaitalia", "cdf")
+NATIONAL_CUPS = ("facup", "carabao", "copadelrey", "coppaitalia", "cdf", "pokal")
 # The national cups' pages (ux/maquettes/coupes, the user's yes of 19 Dec 2026), from Wikipedia's season pages
 # (cups.py): held until the site knows how to show them — step 1 is the feed alone (the user, 19 Dec 2026:
 # « oui, publie les coupes »). Opening them: CUP_PAGES = True.
