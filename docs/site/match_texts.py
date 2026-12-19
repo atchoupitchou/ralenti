@@ -145,7 +145,7 @@ EN = {
     "index_title": "Football highlights, game by game · Ralenti",
     "index_desc": "Premier League, LaLiga, Champions League… every game with all its video versions, and where each one plays.",
     "footer": 'Ralenti gathers the videos that leagues and broadcasters post on YouTube; it hosts none of them. '
-              'Football data: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
+              'Data: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
               '<a href="{home}">ralenti.app</a> · <a href="https://github.com/atchoupitchou/ralenti">source code</a>',
 }
 
@@ -278,7 +278,7 @@ ES.update({
     "index_title": "Resúmenes de fútbol, partido a partido · Ralenti",
     "index_desc": "LaLiga, Premier League, Champions League… cada partido con todas sus versiones en vídeo y dónde se ve cada una.",
     "footer": 'Ralenti reúne los vídeos que las ligas y los canales publican en YouTube; no aloja ninguno. '
-              'Datos de fútbol: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
+              'Datos: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
               '<a href="{home}">ralenti.app</a> · <a href="https://github.com/atchoupitchou/ralenti">código fuente</a>',
     "ordinal": lambda n: f"{n}.º",
 })
@@ -407,7 +407,7 @@ PT.update({
     "index_title": "Resumos de futebol, jogo a jogo · Ralenti",
     "index_desc": "Liga Portugal, Premier League, Liga dos Campeões… cada jogo com todas as versões em vídeo e onde cada uma está disponível.",
     "footer": 'O Ralenti reúne os vídeos que as ligas e os canais publicam no YouTube; não aloja nenhum. '
-              'Dados de futebol: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
+              'Dados: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
               '<a href="{home}">ralenti.app</a> · <a href="https://github.com/atchoupitchou/ralenti">código-fonte</a>',
     "ordinal": lambda n: f"{n}.º",
 })
@@ -468,7 +468,7 @@ PT_BR.update({
     "index_title": "Melhores momentos do futebol, jogo a jogo · Ralenti",
     "index_desc": "Brasileirão, Premier League, Champions League… cada jogo com todas as versões em vídeo e onde cada uma está disponível.",
     "footer": 'O Ralenti reúne os vídeos que as ligas e os canais publicam no YouTube; não hospeda nenhum. '
-              'Dados de futebol: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
+              'Dados: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
               '<a href="{home}">ralenti.app</a> · <a href="https://github.com/atchoupitchou/ralenti">código-fonte</a>',
 })
 
@@ -599,7 +599,7 @@ DE.update({
     "index_title": "Fußball-Highlights, Spiel für Spiel · Ralenti",
     "index_desc": "Bundesliga, Premier League, Champions League… jedes Spiel mit allen Videoversionen und wo jede verfügbar ist.",
     "footer": 'Ralenti sammelt die Videos, die Ligen und Sender auf YouTube veröffentlichen; es hostet keines davon. '
-              'Fußballdaten: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
+              'Daten: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
               '<a href="{home}">ralenti.app</a> · <a href="https://github.com/atchoupitchou/ralenti">Quellcode</a>',
     "ordinal": lambda n: f"{n}.",
 })
@@ -727,7 +727,7 @@ IT.update({
     "index_title": "Highlights di calcio, partita per partita · Ralenti",
     "index_desc": "Serie A, Premier League, Champions League… ogni partita con tutte le versioni video e dove è disponibile ciascuna.",
     "footer": 'Ralenti raccoglie i video che leghe ed emittenti pubblicano su YouTube; non ne ospita nessuno. '
-              'Dati calcio: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
+              'Dati: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
               '<a href="{home}">ralenti.app</a> · <a href="https://github.com/atchoupitchou/ralenti">codice sorgente</a>',
     "ordinal": lambda n: f"{n}º",
 })
@@ -853,7 +853,7 @@ NL.update({
     "index_title": "Voetbalsamenvattingen, wedstrijd per wedstrijd · Ralenti",
     "index_desc": "Eredivisie, Premier League, Champions League… elke wedstrijd met alle videoversies en waar elke versie te zien is.",
     "footer": 'Ralenti verzamelt de video’s die competities en zenders op YouTube zetten; het host er zelf geen. '
-              'Voetbaldata: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
+              'Data: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
               '<a href="{home}">ralenti.app</a> · <a href="https://github.com/atchoupitchou/ralenti">broncode</a>',
     "ordinal": lambda n: f"{n}e",
 })
@@ -985,7 +985,7 @@ TR.update({
     "index_title": "Futbol özetleri, maç maç · Ralenti",
     "index_desc": "Premier League, LaLiga, Şampiyonlar Ligi… her maç, tüm video versiyonları ve her birinin nerede izlenebildiğiyle.",
     "footer": 'Ralenti, liglerin ve yayıncıların YouTube’da yayımladığı videoları bir araya getirir; hiçbirini barındırmaz. '
-              'Futbol verileri: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
+              'Veriler: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
               '<a href="{home}">ralenti.app</a> · <a href="https://github.com/atchoupitchou/ralenti">kaynak kodu</a>',
     "ordinal": lambda n: f"{n}.",
 })
@@ -1116,7 +1116,7 @@ JA.update({
     "index_title": "サッカーのハイライトを試合ごとに · Ralenti",
     "index_desc": "プレミアリーグ、ラ・リーガ、チャンピオンズリーグ… 全試合の全動画バージョンと、視聴できる国。",
     "footer": 'Ralentiは、リーグや放送局がYouTubeで公開している動画をまとめています。動画をホストすることはありません。'
-              'サッカーデータ：<a href="https://www.football-data.org/">Football-Data.org</a>。 · '
+              'データ：<a href="https://www.football-data.org/">Football-Data.org</a>。 · '
               '<a href="{home}">ralenti.app</a> · <a href="https://github.com/atchoupitchou/ralenti">ソースコード</a>',
     "ordinal": lambda n: f"{n}",
 })
@@ -1247,7 +1247,7 @@ TH.update({
     "index_title": "ไฮไลท์ฟุตบอล ทีละนัด · Ralenti",
     "index_desc": "พรีเมียร์ลีก ลาลีกา แชมเปียนส์ลีก… ทุกนัด ทุกเวอร์ชันวิดีโอ และประเทศที่ดูได้",
     "footer": 'Ralenti รวบรวมวิดีโอที่ลีกและผู้ถ่ายทอดเผยแพร่บน YouTube โดยไม่ได้โฮสต์วิดีโอใดเลย '
-              'ข้อมูลฟุตบอล: <a href="https://www.football-data.org/">Football-Data.org</a> · '
+              'ข้อมูล: <a href="https://www.football-data.org/">Football-Data.org</a> · '
               '<a href="{home}">ralenti.app</a> · <a href="https://github.com/atchoupitchou/ralenti">ซอร์สโค้ด</a>',
     "ordinal": lambda n: f"{n}",
 })
@@ -1367,7 +1367,7 @@ VI.update({
     "index_title": "Highlights bóng đá, từng trận · Ralenti",
     "index_desc": "Ngoại hạng Anh, La Liga, Champions League… mọi trận, mọi phiên bản video và nơi xem được của từng bản.",
     "footer": 'Ralenti tập hợp video mà các giải đấu và đài truyền hình đăng trên YouTube; Ralenti không lưu trữ video nào. '
-              'Dữ liệu bóng đá: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
+              'Dữ liệu: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
               '<a href="{home}">ralenti.app</a> · <a href="https://github.com/atchoupitchou/ralenti">mã nguồn</a>',
     "ordinal": lambda n: f"{n}",
 })
@@ -1500,7 +1500,7 @@ EL.update({
     "index_title": "Στιγμιότυπα ποδοσφαίρου, αγώνα-αγώνα · Ralenti",
     "index_desc": "Premier League, LaLiga, Champions League… κάθε αγώνας, όλες οι εκδοχές βίντεο και πού παίζει η καθεμία.",
     "footer": 'Το Ralenti συγκεντρώνει τα βίντεο που δημοσιεύουν στο YouTube τα πρωταθλήματα και οι τηλεοπτικοί σταθμοί· δεν φιλοξενεί κανένα. '
-              'Δεδομένα ποδοσφαίρου: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
+              'Δεδομένα: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
               '<a href="{home}">ralenti.app</a> · <a href="https://github.com/atchoupitchou/ralenti">πηγαίος κώδικας</a>',
     "ordinal": lambda n: f"{n}η",
 })
@@ -1646,7 +1646,7 @@ AR.update({
     "index_title": "ملخصات كرة القدم، مباراة بمباراة · Ralenti",
     "index_desc": "الدوري الإنجليزي، الدوري الإسباني، دوري أبطال أوروبا… كل مباراة، كل نسخ الفيديو والبلدان التي تعمل فيها كل نسخة.",
     "footer": 'يجمع Ralenti الفيديوهات التي تنشرها الدوريات والقنوات على YouTube، ولا يستضيف أيًّا منها. '
-              'بيانات كرة القدم: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
+              'البيانات: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
               '<a href="{home}">ralenti.app</a> · <a href="https://github.com/atchoupitchou/ralenti">الشيفرة المصدرية</a>',
     "ordinal": lambda n: f"{n}",
 })

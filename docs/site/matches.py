@@ -2839,8 +2839,9 @@ FIND_JS = """(function () {
     return [best, ex, via && (" " + name + " ").indexOf(" " + norm(via) + " ") < 0 ? via : null];
   }
   box.hidden = false;
-  function seek() { if (location.hash === "#chercher") input.focus(); }  // the footer's « Chercher »
-  window.addEventListener("hashchange", seek); seek();
+  // The footer's « Chercher ». The browser moves the focus to the anchor after the page has loaded, so ours comes after.
+  function seek() { if (location.hash === "#chercher") setTimeout(function () { input.focus(); }, 60); }
+  window.addEventListener("hashchange", seek); window.addEventListener("load", seek); seek();
   input.addEventListener("input", function () {
     var q = norm(input.value); list.innerHTML = "";
     if (!q) { list.hidden = true; none.textContent = ""; return; }
