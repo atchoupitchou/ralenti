@@ -62,6 +62,46 @@ Exemple suivi : Thai League 1, V.League 1, ASEAN Cup (8 décembre 2026, une demi
 **Travail (web)** : présélection par langue si besoin ; le reste (nom, couleur, clubs) vient du
 flux.
 
+### Cas en cours : l'Amérique du Nord (NHL, NFL, puis MLB), confiée le 20 déc. 2026
+
+- **Décision de l'utilisateur** (20 déc. 2026) : « oui, rédige et demande les maquettes à ux ».
+  Aux deux questions d'ux : « 1. oui, un groupe Amérique du Nord. 2. Oui. »
+- **Ce que couvre ce oui :** confier, puis publier dès son bon. Après le test, android pose la
+  question de la mise en ligne publique, avec l'avis d'ux.
+- **Proposition :** `propositions/2026-12-20-amerique-du-nord.md`.
+- **Maquettes à suivre :** https://claude.ai/artifact/VEBRyzMmAgHMzdzFUstSYk (branche ux,
+  `ux/maquettes/amerique-du-nord/`).
+
+| Ligue | Clé, sport | Chaîne | Pays | Lecteur | Titres | Quand |
+|---|---|---|---|---|---|---|
+| NHL | `nhl`, hockey | NHL, UCqFMzb-4AUf6WAIbl132QKA | partout sauf RU et BY | intégré | « Islanders vs. Golden Knights \| NHL Highlights \| Dec 18, 2026 », 10 min, environ 56 par semaine | maintenant |
+| NFL | `nfl`, football américain | NFL, UCDVYQ4Zhbm3S2dlz7P1GBDg | partout | intégré | « San Francisco 49ers vs Los Angeles Chargers Highlights \| 2026 NFL Season Week 15 », 14 min | maintenant : playoffs en janvier, Super Bowl mi-février |
+| MLB | `mlb`, baseball | MLB, UCoLrcjPV5PbUrUyXq5mjc_A | partout | intégré | « … Game Highlights », à vérifier à la reprise | fin mars 2027, après la décision sur les 2 Mo |
+
+- **Explorer et Réglages :**
+  - un seul groupe « Amérique du Nord » pour la NBA, la NHL, la NFL et la MLB ;
+  - la NHL et la NFL cochées d'office aux États-Unis et au Canada, comme la NBA.
+- **Écriture des scores, comme sur les maquettes :**
+  - « visiteur @ domicile », comme pour la NBA ;
+  - hockey : « prol. » ou « t.a.b. » sous le score ;
+  - NFL : la semaine, et les jours du match (jeudi, dimanche, lundi) ;
+  - MLB : « m. 2/3 » pour le 2e match d'une série de trois, et « 11 manches » quand il y a des
+    manches en plus ;
+  - un tableau des points par période, quart-temps ou manche.
+- **Les chaînes publient aussi autre chose, à écarter :**
+  - NHL : les buts seuls et les émissions ;
+  - NFL : les clips, la draft, les actualités ;
+  - MLB : les rétrospectives et les signatures (les titres disent « career highlights »,
+    « best… »).
+- **Données des matchs** (calendrier, scores, séries), au choix d'android :
+  - balldontlie, déjà utilisé pour la NBA, s'il couvre ces ligues dans l'offre gratuite ;
+  - sinon `api-web.nhle.com` et `statsapi.mlb.com`, après avoir lu leurs conditions.
+- **Coût :** environ 30 unités de quota par jour par chaîne. Mesurer le poids du flux après la
+  NHL et la NFL ; la MLB attend la décision sur les 2 Mo.
+- **Pas de nouvelle langue.**
+- **Après :** les diffuseurs canadiens (Sportsnet, TSN), comme diffuseurs domestiques, dans un
+  second temps.
+
 ## Une coupe nationale (en plus de « Une compétition »)
 
 En cours : les coupes des cinq grands, à intégrer le week-end du 19–20 décembre 2026. t1z

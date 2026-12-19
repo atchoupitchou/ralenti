@@ -2,7 +2,7 @@
 
 - **Proposée le :** 2026-12-19, par l'utilisateur
 - **Type :** compétition (trois nouveaux sports : hockey, football américain, baseball)
-- **Statut :** proposée ; maquettes demandées à ux le 20 déc.
+- **Statut :** acceptée (20 déc.), confiée à android et web
 
 ## L'idée
 L'utilisateur, le 19 déc. : « … NFL, MLB, NHL (on a déjà MLS et NBA). en vois-tu d'autres ? »
@@ -89,4 +89,6 @@ Ce qu'on a déjà :
 - Aux deux questions d'ux, l'utilisateur, le 20 déc. :
   - « 1. oui, un groupe Amérique du Nord. » Le groupe réunit la NBA, la NHL, la NFL et la MLB.
   - « 2. Oui. » La NHL et la NFL sont cochées d'office aux États-Unis et au Canada.
-- Pas encore confié.
+- À la question « je confie, et on publie dès ton bon ? », l'utilisateur a répondu « Confie et
+  publie ». C'est confié à android et web le 20 déc. (AJOUTS, « Cas en cours : l'Amérique du
+  Nord »).
