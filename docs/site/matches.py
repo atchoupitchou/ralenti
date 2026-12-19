@@ -35,6 +35,7 @@ from highlights import badges as club_badges  # noqa: E402  the clubs' badges (s
 import suggest  # noqa: E402  the translation suggestions' line and form (web), not on French pages
 from team_texts import TT  # noqa: E402  the team pages' texts, every language
 import eta_texts as ETA  # noqa: E402  « en français : tous les matchs, …, par DAZN » (UX, 17 Dec 2026)
+import cup_texts as CUP  # noqa: E402  the national cups: names, rounds, words (ux/maquettes/coupes)
 import nba as NBA  # noqa: E402  the NBA: nights, franchises, standings (UX, 16 Dec 2026)
 
 # The language being written, set by set_lang() for each pass of build(): "fr" under /match/, "en" under
@@ -152,6 +153,7 @@ LEAGUES = {
     "ucl": ("Ligue des champions", "la "), "uel": ("Ligue Europa", "la "), "uecl": ("Ligue Conférence", "la "),
     "unl": ("Ligue des nations", "la "), "superlig": ("Süper Lig", "la "), "mls": ("MLS", "la "),
     "saudi": ("Saudi Pro League", "la "), "j1": ("J1 League", "la "), "nba": ("NBA", "la "),
+    **CUP.FR_NAMES,
 }
 # Where each competition's scores come from (backend/highlights/matches.py): a match is published only with one of these,
 # and its pages name it at the foot (football-data.org's terms ask for it on theirs).
@@ -159,9 +161,11 @@ SCORE_SOURCES = {"football-data.org": ("Football-Data.org", "https://www.footbal
                  "uefa.com": ("UEFA", "https://www.uefa.com/"), "mlssoccer.com": ("MLS", "https://www.mlssoccer.com/"),
                  "spl.com.sa": ("Saudi Pro League", "https://www.spl.com.sa/"),
                  "j-league.or.jp": ("J.League", "https://data.j-league.or.jp/"), "tff.org": ("TFF", "https://www.tff.org/"),
-                 "balldontlie.io": ("balldontlie", "https://www.balldontlie.io/")}
+                 "balldontlie.io": ("balldontlie", "https://www.balldontlie.io/"),
+                 "wikipedia.org": ("Wikipedia (CC BY-SA)", "https://en.wikipedia.org/")}
 LEAGUE_SOURCE = {"uel": "uefa.com", "uecl": "uefa.com", "unl": "uefa.com", "mls": "mlssoccer.com", "saudi": "spl.com.sa",
-                 "j1": "j-league.or.jp", "superlig": "tff.org", "nba": "balldontlie.io"}  # else football-data.org
+                 "j1": "j-league.or.jp", "superlig": "tff.org", "nba": "balldontlie.io",
+                 **{cup: "wikipedia.org" for cup in CUP.CUPS}}  # else football-data.org
 CREDIT: list[str] = []  # the leagues of the page being written (none: every source, as on the hub and the team pages)
 
 
@@ -185,6 +189,8 @@ def league_names(league: str) -> tuple[str, str]:
     """The league's name and the same with its article: ("Eredivisie", "l’Eredivisie"), in English
     ("Eredivisie", "the Eredivisie")."""
     if L != "fr":
+        if league in CUP.CUPS:
+            return CUP.NAMES[L][league]
         return NBA.NAMES[L] if league == "nba" else TEXTS[L]["leagues"].get(league, (league, league))
     name, article = LEAGUES.get(league, (league, ""))
     return name, article + name
@@ -412,7 +418,8 @@ def kickoff(iso: str) -> str:
 STADIUM_TZ = {"ligue1": "Europe/Paris", "epl": "Europe/London", "laliga": "Europe/Madrid", "seriea": "Europe/Rome",
               "bundesliga": "Europe/Berlin", "eredivisie": "Europe/Amsterdam", "ligaportugal": "Europe/Lisbon",
               "brasileirao": "America/Sao_Paulo", "proleague": "Europe/Brussels", "superlig": "Europe/Istanbul",
-              "gsl": "Europe/Athens", "saudi": "Asia/Riyadh", "j1": "Asia/Tokyo"}  # MLS: several zones, none
+              "gsl": "Europe/Athens", "saudi": "Asia/Riyadh", "j1": "Asia/Tokyo", "cdf": "Europe/Paris",
+              "facup": "Europe/London", "carabao": "Europe/London", "copadelrey": "Europe/Madrid", "coppaitalia": "Europe/Rome"}  # MLS: several zones, none
 TZ_TEXTS = {  # the time shown: the reader's, the stadium's; then the buttons' labels
     "fr": ("ton heure", "heure du stade", "Afficher l’heure du stade", "Afficher ton heure"),
     "en": ("your time", "stadium time", "Show stadium time", "Show your time"),
@@ -1014,6 +1021,23 @@ def facts(m: dict, league: str, nxt: dict) -> str:
         rows.append(("Stade" if fr else T("stadium"), e(st["name"] + (f"{comma}{city}" if city else ""))))
     if league == "nba":
         rows += nba_facts(m)
+    tie = m.get("tie") if league in CUP.CUPS else None
+    if tie:  # a national cup: who went through and how; the two clubs' divisions
+        if tie.get("leg"):
+            rows.append((e(round_label(m)), e(CUP.w(L, "leg1" if tie["leg"] == 1 else "leg2"))))
+        elif tie.get("won") is not None and m.get("status") == "FINISHED":
+            team = (home, away)[tie["won"]]
+            if (m.get("round") or {}).get("stage") == "FINAL":
+                line = CUP.w(L, "champion", team=team, the=league_names(league)[1])
+            elif tie.get("pens"):
+                line = CUP.w(L, "through_pens", team=team, a=tie["pens"][0], b=tie["pens"][1])
+            else:
+                line = CUP.w(L, "through_aet" if tie.get("aet") else "through", team=team)
+            rows.append((e(round_label(m)), e(line)))
+        tiers = tie.get("tiers") or [None, None]
+        if all(tiers) and any(l and l > 1 for l in tie.get("levels") or []):
+            rows.append((e(CUP.w(L, "two_clubs")), f"{e(home)} <span class=\"dv\">{e(tiers[0])}</span> · "
+                                                   f"{e(away)} <span class=\"dv\">{e(tiers[1])}</span>"))
     if m.get("referee"):
         rows.append(("Arbitre" if fr else T("referee"), e(m["referee"])))
     ht = m.get("halftime")
@@ -1044,7 +1068,7 @@ def facts(m: dict, league: str, nxt: dict) -> str:
         nx.append(f'{what}, {WEEKDAYS_SHORT[d.weekday()]} {d.day} {SHORT_MONTHS[d.month - 1]}' if fr else
                   f'{what}{TEXTS[L].get("comma", ", ")}{T("wd_day_mon", wd=day_short(d), d=d.day, mon=short_month(d))}')
     if nx:
-        rows.append(("Prochain match" if fr else T("next"), "<br>".join(nx)))
+        rows.append((e(CUP.w(L, "next_round")) if league in CUP.CUPS else "Prochain match" if fr else T("next"), "<br>".join(nx)))
     b = broadcaster(league, when(m["date"])) if fr else None  # the French broadcaster: French pages only
     if b:
         rows.append(("Diffuseur en France", e(b)))
@@ -1099,6 +1123,8 @@ def round_heading(m: dict) -> str:
     if r.get("night"):
         return round_label(m)
     md = r.get("md") or m.get("matchday")
+    if r.get("stage") and CUP.stage(L, r["stage"]):
+        return round_label(m)
     if r.get("stage") in STAGES:
         return STAGES[r["stage"]] if L == "fr" else TEXTS[L]["stages"][r["stage"]]
     if r.get("stage") != "LEAGUE_STAGE" and md:
@@ -1160,6 +1186,8 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
         day = f"{m['matchday']}e journée · " if m.get("matchday") else ""
     else:
         day = T("matchday", n=m["matchday"]) + " · " if m.get("matchday") else ""
+    if league in CUP.CUPS:
+        day = e(round_label(m)) + " · "
     when_line = f'{day}{ttime(league, m, "long", e(kickoff(m["date"])))}'
     if is_night(m):  # « nuit du samedi 12 au dimanche 13 décembre, 02:00 »: not looked for the evening before (UX)
         when_line = f'{e(night_long(m))}, {ttime(league, m, "hm", hm(d))}{tz_label()}'
@@ -1405,6 +1433,8 @@ def others_heading(m: dict, league: str) -> str:
     nth = f"{md}{'re' if md == 1 else 'e'}" if md else ""
     if r.get("stage") in STAGES_OF:
         return f"Les autres matchs {STAGES_OF[r['stage']]} {de(the)}"
+    if r.get("stage") and CUP.stage("fr", r["stage"]):
+        return f"Les autres matchs {de(the)}, {CUP.stage('fr', r['stage'])}"
     if md:
         return f"Les autres matchs de la {nth} journée {of}"
     return f"Les autres matchs {of}, {round_label(m)[0].lower() + round_label(m)[1:]}"
@@ -1440,6 +1470,9 @@ def is_night(m: dict) -> bool:
     return bool((m.get("round") or {}).get("night"))
 
 
+CUP_LABELS: dict[str, str] = {}  # a cup round's name in the language being written -> its stage (round_label)
+
+
 def round_label(m: dict) -> str:
     """The group a game is listed under: its round, else the week it was played."""
     r = m.get("round") or {}
@@ -1448,6 +1481,9 @@ def round_label(m: dict) -> str:
     stage = r.get("stage")
     md = r.get("md") or m.get("matchday")
     fr = L == "fr"
+    if stage and CUP.stage(L, stage):  # a national cup's early round: « 32es de finale », « 2e tour »
+        CUP_LABELS[CUP.stage(L, stage)] = stage
+        return CUP.stage(L, stage)
     if stage in STAGES:
         return STAGES[stage] if fr else TEXTS[L]["stages"][stage]
     if stage == "LEAGUE_STAGE" and md and r.get("tier"):  # the Nations League: one round per league, A to D
@@ -1697,7 +1733,7 @@ def ROUND_NAMES() -> set[str]:
 
 def numbered(label: str) -> bool:
     """A round with a number ("Journée 14", "Matchday 14"), not a week or a stage."""
-    if label in NIGHTS:
+    if label in NIGHTS or label in CUP_LABELS:
         return False
     if L == "fr":
         week = label.startswith("Semaine du ")
@@ -1710,6 +1746,8 @@ def anchor(label: str) -> str:
     """#j14 for a numbered round, in every language (the round's id on the league page)."""
     if label in NIGHTS:
         return f"n{NIGHTS[label][0]}"  # #n76: an NBA night
+    if label in CUP_LABELS:
+        return CUP_LABELS[label].lower().replace("_", "-")  # #last-64, #round-2: the same in every language
     m = re.search(r"(\d+)(?!.*\d)", label) if numbered(label) else None
     if m:
         return f"j{m.group(1)}" + (tier_in(label) or "").lower()  # #j6a: four rounds share the number
@@ -1736,17 +1774,24 @@ def row(league: str, g: dict) -> str:
     h, a = sc.get(first), sc.get(second)
     hw = " w" if h is not None and a is not None and h > a else ""
     aw = " w" if h is not None and a is not None and a > h else ""
-    t = (day_mon(d) if g.get("moved") else
+    tie = g.get("tie") or {}  # a national cup: who went through, the shoot-out, the divisions
+    if tie.get("won") is not None and h is not None:
+        hw, aw = (" w", "") if tie["won"] == 0 else ("", " w")
+    dv = cup_tiers(tie)
+    under = (CUP.w(L, "pens", a=tie["pens"][0], b=tie["pens"][1]) if tie.get("pens") else CUP.w(L, "aet") if tie.get("aet") else "")
+    under = f'<span class="tab">{e(under)}</span>' if under and h is not None else ""
+    t = (day_mon(d) if g.get("moved") or g.get("timed") is False else
          "" if g.get("status") == "POSTPONED" and not g.get("videos") else hm(d))
-    wd = (ttime(league, g, "dhm", f"{day_short(d)}<br>{t}") if t and not g.get("moved") else f"{day_short(d)}<br>{t}" if t else "")
+    wd = (ttime(league, g, "dhm", f"{day_short(d)}<br>{t}") if t and not g.get("moved") and g.get("timed") is not False
+          else f"{day_short(d)}<br>{t}" if t else "")
     if is_night(g):  # the night says the day
         wd = ttime(league, g, "hm", hm(d))
     inner = (f'<span class="t">{wd}</span>'
-             f'<span class="h{hw}">{e(g[first]["name"])}</span>'
-             f'<span class="s">{score(h, a, " @ " if at else "-")}</span>' if h is not None else
+             f'<span class="h{hw}">{e(g[first]["name"])}{dv[0]}</span>'
+             f'<span class="s">{score(h, a, " @ " if at else "-")}{under}</span>' if h is not None else
              f'<span class="t">{wd}</span>'
-             f'<span class="h">{e(g[first]["name"])}</span><span class="s">{"@" if at else "–"}</span>')
-    inner += f'<span class="{aw.strip()}">{e(g[second]["name"])}</span>'
+             f'<span class="h">{e(g[first]["name"])}{dv[0]}</span><span class="s">{"@" if at else "–"}</span>')
+    inner += f'<span class="{aw.strip()}">{e(g[second]["name"])}{dv[1]}</span>'
     if g.get("videos"):
         inner += f'<span class="v">{len(g["videos"])} v.</span>' if L == "fr" else f'<span class="v">{T("versions_short", n=len(g["videos"]))}</span>'
         return f'<a class="r" data-t="{tkeys(g)}"{cup_attr(g)} href="{P()}/match/{league}/{g["slug"]}/">{inner}</a>'
@@ -1758,6 +1803,14 @@ def row(league: str, g: dict) -> str:
     if state is None:
         return f'<div class="r nv" data-t="{tkeys(g)}"{cup_attr(g)}>{inner}<span class="v"></span></div>'
     return f'<div class="r" data-t="{tkeys(g)}"{cup_attr(g)}>{inner}<span class="v">{state}</span></div>'
+
+
+def cup_tiers(tie: dict) -> tuple[str, str]:
+    """Each club's division in small after its name (« N3 », « L1 »), unless both play in the first."""
+    tiers, levels = tie.get("tiers") or [None, None], tie.get("levels") or [None, None]
+    if not any(l and l > 1 for l in levels):
+        return "", ""
+    return tuple(f'<span class="dv">{e(t)}</span>' if t else "" for t in tiers)
 
 
 def cup_attr(g: dict) -> str:
@@ -2119,6 +2172,316 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
                 f"qui passent en France.", url, body, ld)
 
 
+CUP_STAGES = ["PRELIMINARY", *(f"ROUND_{n}" for n in range(1, 15)), "LAST_64", "LAST_32", "LAST_16", "QUARTER_FINALS",
+              "SEMI_FINALS", "FINAL"]
+BRACKET = CUP_STAGES[-4:]
+CUP_CSS = """
+.dv { font-size: .72rem; color: var(--muted); font-weight: 400; margin-inline-start: .3rem; white-space: nowrap; }
+.r .tab { display: block; font-size: .72rem; color: var(--accent); font-weight: 400; white-space: nowrap; }
+.tabs { display: inline-flex; gap: .2rem; padding: .25rem; border: 1px solid #ffffff24; border-radius: 99px; margin: 1rem 0 .2rem; flex-wrap: wrap; }
+.tabs button { font: 600 .88rem/1 Barlow, system-ui, sans-serif; padding: .5rem .95rem; border-radius: 99px; border: 0; background: none; color: #dfe7e2; cursor: pointer; }
+.tabs button.on { background: var(--accent); color: var(--bg); } .tabs button[disabled] { cursor: default; }
+.tabs button small { font-weight: 400; color: var(--muted); font-size: .78rem; } .tabs button.on small { color: inherit; }
+.note2 { font-size: .82rem; color: var(--muted); margin: .6rem 0 1rem; }
+.leg { font-size: .82rem; color: var(--muted); margin: .8rem 0 .4rem; max-width: 46rem; }
+.bhd, .bk2 { display: grid; gap: 0 1.4rem; grid-template-columns: 1.15fr 1fr .95fr .85fr; }
+.bhd { margin-top: 1rem; } .bk2 { margin: .4rem 0 2rem; align-items: stretch; }
+.bhd h3 { font: 600 .78rem Barlow, sans-serif; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin: 0; text-align: center; }
+.bhd h3 span { display: block; text-transform: none; letter-spacing: 0; font-weight: 400; }
+.bcol { display: flex; flex-direction: column; justify-content: space-around; gap: .5rem; min-width: 0; }
+.tie { background: var(--panel); border-radius: 10px; padding: .35rem .6rem; font-size: .86rem; line-height: 1.5; position: relative;
+  border: 1.5px solid transparent; text-decoration: none; color: #dfe7e2; display: block; min-width: 0; }
+a.tie:hover { border-color: #ffffff40; }
+.tie p { margin: 0; display: flex; justify-content: space-between; gap: .5rem; }
+.tie p b { font-weight: 600; color: #fff; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tie p > span { color: var(--muted); } .tie p.w > span { color: #fff; font-weight: 600; }
+.tie.done p:not(.w) b { color: var(--muted); font-weight: 400; } .tie.done p:not(.w) .sig { opacity: .45; }
+.tie small { display: block; font-size: .7rem; color: var(--muted); }
+.tie.up { background: none; border: 1.5px dashed #ffffff30; }
+.tie.draw { background: none; border: 1.5px dashed #ffffff20; color: var(--muted); font-size: .78rem; text-align: center; padding: .6rem .4rem; }
+.bcol.fin .tie { border-color: var(--accent); }
+.tie .lnk { position: absolute; inset-inline-end: -1.4rem; top: 50%; width: 1.4rem; border-top: 1.5px solid #ffffff30; }
+.bcol.fin .lnk { display: none; }
+.sig { display: none; min-width: 2.6em; text-align: center; font: 800 .78rem/1.5 "Big Shoulders", sans-serif; border-radius: 4px;
+  padding: 0 .2rem; letter-spacing: .03em; background: #ffffff1c; color: #fff; }
+#tableau[hidden], #tours[hidden] { display: none; }
+#tableau { scroll-margin-top: 14rem; }
+@media (max-width: 640px) {
+  .tabs { flex-wrap: nowrap; } .tabs button { padding: .5rem .6rem; font-size: .82rem; white-space: nowrap; }
+  .tabs button small { display: block; font-size: .7rem; margin-top: .15rem; }
+  .bhd, .bk2 { gap: 0 .7rem; grid-template-columns: repeat(4, 1fr); } .tie .lnk { inset-inline-end: -.7rem; width: .7rem; }
+  .tie { padding: .25rem .35rem; font-size: .8rem; } .tie p { gap: .2rem; }
+  .tie .nm, .tie .dv { display: none; } .sig { display: inline-block; }
+}
+"""
+CUP_JS = """(function () {
+  var tabs = document.querySelectorAll(".tabs button[data-v]"), views = { tours: document.getElementById("tours"), tableau: document.getElementById("tableau") };
+  function show(v) { if (!views[v]) return; for (var k in views) if (views[k]) views[k].hidden = k !== v;
+    tabs.forEach(function (b) { b.classList.toggle("on", b.dataset.v === v); b.setAttribute("aria-pressed", b.dataset.v === v); }); }
+  tabs.forEach(function (b) { b.addEventListener("click", function () { if (b.disabled) return; show(b.dataset.v);
+    history.replaceState(null, "", b.dataset.v === "tableau" ? "#tableau" : location.pathname + location.search); }); });
+  function hash() { if (location.hash === "#tableau") show("tableau"); else if (location.hash.length > 1) show("tours"); }
+  window.addEventListener("hashchange", hash); hash();
+})();"""
+
+
+def tbd(name: str) -> str:
+    """A side not decided yet, as Wikipedia writes it: « Roma or Hellas Verona » → « Roma / Hellas Verona »;
+    « Winner of Match 37 » → nothing to show."""
+    if re.match(r"(?i)(winner|loser)s? of|tbd|to be", name.strip()):
+        return ""
+    return re.sub(r"\s+or\s+", " / ", name)
+
+
+def cup_games(games: list[dict], ties: list[dict]) -> dict[str, list[dict]]:
+    """stage -> every tie of it as the rows read it (row), in the order of the cup's rounds: a tie with a page
+    brings its videos; the others their date, or their score alone."""
+    pages = {m["slug"]: m for m in games}
+    out: dict[str, list[dict]] = {}
+    for t in ties:
+        if not t.get("date") or t["stage"] not in CUP_STAGES:
+            continue
+        m = pages.get(t["slug"]) if t.get("slug") else None
+        tie = {k: t[k] for k in ("pens", "aet", "won", "leg") if t.get(k) is not None}
+        tie["tiers"] = [t["home"].get("tier"), t["away"].get("tier")]
+        tie["levels"] = [t["home"].get("level"), t["away"].get("level")]
+        sides_ = {k: (t[k] if t[k].get("key") else {**t[k], "name": tbd(t[k]["name"])}) for k in ("home", "away")}
+        out.setdefault(t["stage"], []).append({
+            **(m or {}), "slug": t.get("slug") or "", "date": t["date"], "status": t["status"], **sides_,
+            "score": t.get("score"), "round": {"stage": t["stage"]}, "tie": tie, "timed": t.get("timed"),
+            "videos": (m or {}).get("videos", [])})
+    return {st: sorted(out[st], key=lambda g: g["date"]) for st in CUP_STAGES if st in out}
+
+
+def cup_short(stage: str) -> str:
+    label = round_label({"round": {"stage": stage}, "date": "2026-01-01T00:00:00Z"})
+    return (CUP.SHORT.get(L) or {}).get(stage, label)
+
+
+def upset(gs: list[dict]) -> dict | None:
+    """The tie where the club from furthest below knocked out one from above (« Exploit »)."""
+    best_g, gap = None, 0
+    for g in gs:
+        tie = g.get("tie") or {}
+        lv, won = tie.get("levels") or [None, None], tie.get("won")
+        if won is None or None in lv or not g.get("videos"):
+            continue
+        if lv[won] - lv[1 - won] > gap:
+            best_g, gap = g, lv[won] - lv[1 - won]
+    return best_g
+
+
+def name_dv(g: dict, score: bool = True, league: str = "") -> str:
+    """« Bourgoin-Jallieu N3 1-0 Rennes »: the tie's name with the winner's division (HTML)."""
+    dv = cup_tiers(g.get("tie") or {})
+    sc = g.get("score")
+    return (f'{e(g["home"]["name"])}{dv[0]} ' + (globals()["score"](sc["home"], sc["away"]) if score and sc else "–")
+            + f' {e(g["away"]["name"])}{dv[1]}')
+
+
+def sigil(t: dict) -> str:
+    """A club's letters for the phone's bracket: its code in our leagues, else its name's first three."""
+    key = t.get("key") or ""
+    if ":" in key and not key.startswith("club:"):
+        return key.split(":", 1)[1][:4]
+    words = [w for w in re.split(r"[\s\-]+", t.get("name") or "") if w and w.upper() not in ("FC", "AS", "US", "CA", "SC", "AFC", "CF", "CD", "UD", "SD", "RC", "AC", "SS", "OGC", "STADE")]
+    return ("".join(words)[:3] or (t.get("name") or "?")[:3]).upper()
+
+
+def bracket_html(league: str, rounds: dict[str, list[dict]]) -> str:
+    """The final bracket from the round of 16, left to right (ux/maquettes/coupes): a tie's two legs are one
+    box with the aggregate; each column in the order that puts a box next to the one its winner meets."""
+    def box_of(gs: list[dict]) -> dict:
+        first = gs[0]
+        teams = [first["home"], first["away"]]
+        tie = first.get("tie") or {}
+        agg, won, played = None, None, [g for g in gs if g.get("score")]
+        if played:
+            agg = [0, 0]
+            for g in played:
+                same = g["home"].get("key") == teams[0].get("key")
+                agg[0] += g["score"]["home" if same else "away"]
+                agg[1] += g["score"]["away" if same else "home"]
+        last = gs[-1]
+        over = len(played) == len(gs)
+        if over:
+            lt = last.get("tie") or {}
+            same = last["home"].get("key") == teams[0].get("key")
+            if agg[0] != agg[1]:
+                won = 0 if agg[0] > agg[1] else 1
+            elif lt.get("pens") and lt["pens"][0] != lt["pens"][1]:
+                w_ = 0 if lt["pens"][0] > lt["pens"][1] else 1
+                won = w_ if same else 1 - w_
+            elif len(gs) == 1 and lt.get("won") is not None:
+                won = lt["won"]
+        linked = next((g for g in reversed(gs) if g.get("videos") and g["slug"] in LINKED), None)
+        return {"teams": teams, "tiers": cup_tiers(tie), "agg": agg, "won": won, "over": over, "last": last, "link": linked,
+                "legs": len(gs)}
+
+    cols: dict[str, list[dict]] = {}
+    for st in BRACKET:
+        groups: dict = {}
+        for g in rounds.get(st, []):
+            ks = frozenset((g["home"].get("key") or g["home"]["name"], g["away"].get("key") or g["away"]["name"]))
+            groups.setdefault(ks if all(ks) else id(g), []).append(g)
+        cols[st] = [box_of(gs) for gs in groups.values()]
+    if not cols["LAST_16"] and not cols["QUARTER_FINALS"]:
+        return ""
+
+    def feeds(side: dict, b: dict) -> bool:
+        """Does the box b lead to this side of the next round?"""
+        if side.get("key"):
+            return any(t.get("key") == side["key"] for t in b["teams"])
+        text = norm_name(side.get("name") or "")
+        return bool(text) and any(t.get("name") and (norm_name(t["name"]) in text) for t in b["teams"])
+    for k in range(len(BRACKET) - 2, -1, -1):  # each column in the order of the one after it
+        nxt, cur = cols[BRACKET[k + 1]], cols[BRACKET[k]]
+        ordered = []
+        for b in nxt:
+            for side in b["teams"]:
+                f = next((c for c in cur if c not in ordered and feeds(side, c)), None)
+                if f:
+                    ordered.append(f)
+        cols[BRACKET[k]] = ordered + [c for c in cur if c not in ordered]
+
+    def side_html(t: dict, dv: str, sc, w: bool) -> str:
+        nm = e(t.get("name") or "…")
+        return (f'<p{" class=w" if w else ""}><b><span class="sig">{e(sigil(t)) if t.get("name") else "…"}</span>'
+                f'<span class="nm">{nm}</span>{dv}</b><span>{"—" if sc is None else sc}</span></p>')
+    heads, out = [], []
+    size = 8
+    for st in BRACKET:
+        boxes = cols[st]
+        gs = rounds.get(st, [])
+        heads.append(f'<h3>{e(cup_short(st))}<span>{date_span(gs) if gs else ""}</span></h3>')
+        cells = []
+        for b in boxes:
+            last, tie = b["last"], b["last"].get("tie") or {}
+            small = ""
+            if b["over"]:
+                small = (CUP.w(L, "pens", a=tie["pens"][0], b=tie["pens"][1]) if tie.get("pens") else CUP.w(L, "aet") if tie.get("aet") else "")
+            else:
+                d = when(last["date"])
+                small = f"{day_short(d)} {day_mon(d)}" + (f" · {hm(d)}" if last.get("timed") is not False else "")
+            inner = (side_html(b["teams"][0], b["tiers"][0], b["agg"][0] if b["agg"] else None, b["won"] == 0)
+                     + side_html(b["teams"][1], b["tiers"][1], b["agg"][1] if b["agg"] else None, b["won"] == 1)
+                     + (f"<small>{e(small)}</small>" if small else "") + '<i class="lnk"></i>')
+            cls = "tie" + (" done" if b["over"] and b["won"] is not None else "" if b["agg"] else " up")
+            cells.append(f'<a class="{cls}" href="{P()}/match/{league}/{b["link"]["slug"]}/">{inner}</a>' if b["link"]
+                         else f'<div class="{cls}">{inner}</div>')
+        cells += [f'<div class="tie draw">{e(round_label({"round": {"stage": st}, "date": "2026-01-01T00:00:00Z"}))}<i class="lnk"></i></div>'] * max(0, size - len(boxes))
+        out.append(f'<div class="bcol{" fin" if st == "FINAL" else ""}">{"".join(cells)}</div>')
+        size //= 2
+    return (f'<p class="leg">{e(CUP.w(L, "legend"))}</p><div class="bhd">{"".join(heads)}</div>'
+            f'<div class="bk2">{"".join(out)}</div>')
+
+
+LINKED: set[str] = set()  # the slugs of the cup being written whose match page exists
+
+
+def cup_page(league: str, games: list[dict], ties: list[dict]) -> str:
+    """A national cup's page (ux/maquettes/coupes): its rounds, the one being played open with the upset of
+    the round, the next ones above it; and under the second tab its final bracket from the round of 16."""
+    lname, the = league_names(league)
+    url = f"{SITE}{P()}/match/{league}/"
+    fr = L == "fr"
+    rounds = cup_games(games, ties)
+    LINKED.clear()
+    LINKED.update(m["slug"] for m in games)
+    for gs in rounds.values():  # a tie without a decided side: not in the rounds' lists (the bracket shows it)
+        gs[:] = [g for g in gs if g["home"]["name"] or g["away"]["name"]]
+    stages = [st for st in rounds if rounds[st]]
+    started = [st for st in stages if any(g["status"] not in ("SCHEDULED", "TIMED") for g in rounds[st])]
+    with_videos = [st for st in started if any(g["videos"] for g in rounds[st])]
+    now = (with_videos or started or stages)[-1]
+    shown = [g for gs in rounds.values() for g in gs if g["videos"]]
+    n, nv = len(shown), sum(len(g["videos"]) for g in shown)
+    here = sum(1 for g in shown for v in g["videos"] if plays_here(v))
+    first = min((when(g["date"]) for gs in rounds.values() for g in gs), default=None)
+    season = ""
+    if first:
+        y = first.year if first.month >= 7 else first.year - 1
+        season = f"Saison {y}-{str(y + 1)[2:]} · " if fr else T("season", y=f"{y}-{str(y + 1)[2:]}")
+    if fr:
+        syn = (f'<p class="syn">{season}<b>{n} match{"s" if n > 1 else ""}</b> · <b>{nv} versions</b>'
+               + (f", dont {here} visibles en France" if here < nv else ", toutes visibles en France") + "</p>")
+    else:
+        syn = f'<p class="syn">{season}<b>{plural("n_games", n)}</b> · <b>{plural("n_versions", nv)}</b></p>'
+
+    def label_of(st: str) -> str:
+        return round_label(rounds[st][0])
+    def count(gs: list[dict]) -> str:
+        return f"{len(gs)} match{'s' if len(gs) > 1 else ''}" if fr else plural("n_games", len(gs))
+    cards = ""
+    for st in stages:
+        gs = rounds[st]
+        up = st not in started
+        cards += (f'<a class="fc{" on" if st == now else " up" if up else ""}" href="#{anchor(label_of(st))}"><b>{e(cup_short(st))}</b>'
+                  f'<span>{date_span(gs)}</span><span>{state_word(False) if up else count(gs)}</span></a>')
+    frise = (f'<div class="fr"><button type="button" class="bk" aria-label="{"Tours précédents" if fr else T("earlier")}" hidden>‹</button>'
+             f'<nav class="cards" aria-label="{e(CUP.w(L, "rounds"))}">{cards}</nav></div>')
+    miss = "À ne pas rater :" if fr else T("dont_miss")
+    parts, olds = [], []
+    later = [st for st in stages if CUP_STAGES.index(st) > CUP_STAGES.index(now)]
+    for k, st in enumerate(later):  # the rounds to come: the next one ringed in green, the others folded
+        gs, label = rounds[st], label_of(st)
+        grid = '<div class="g">' + "".join(row(league, g) for g in gs) + "</div>"
+        if k == 0:
+            parts.append(f'<details class="nx" id="{anchor(label)}"><summary><b>{e(cup_short(st))} · {date_span(gs)}</b>'
+                         f'<span class="e">{count(gs)} · {state_word(False)}</span>'
+                         f'<span class="more">{"Le programme" if fr else T("schedule")}</span></summary>'
+                         f'<div class="pg"><p class="tzh">{tz_label()}</p>{grid}</div></details>')
+        else:
+            olds.append(f'<details class="old" id="{anchor(label)}"><summary><b>{e(label)}</b>'
+                        f'<span>{date_span(gs)} · {count(gs)} · {state_word(False)}</span>'
+                        f'<em aria-hidden="true">{"‹" if rtl() else "›"}</em></summary>{grid}</details>')
+    for st in reversed([st for st in stages if CUP_STAGES.index(st) <= CUP_STAGES.index(now)]):
+        gs, label = rounds[st], label_of(st)
+        up_g = upset(gs)
+        best_g = up_g or must_see(gs)
+        word = CUP.w(L, "upset") if up_g else miss
+        grid = '<div class="g">' + "".join(row(league, g) for g in gs) + "</div>"
+        if st == now:
+            hl = (f'<p class="hl">{e(word)} <a href="{P()}/match/{league}/{best_g["slug"]}/">{name_dv(best_g)}</a></p>'
+                  if best_g and best_g["slug"] in LINKED else "")
+            parts.append(f'<section class="rd" id="{anchor(label)}"><div class="rh"><h2>{e(label)}</h2>'
+                         f'<span>{round_stats(gs)}{tz_label()}</span></div>{hl}{grid}</section>')
+        else:
+            olds.append(f'<details class="old" id="{anchor(label)}"><summary><b>{e(label)}</b>'
+                        f'<span>{round_stats(gs, versions=False)}</span>'
+                        + (f'<span class="x">{e(word)} {name_dv(best_g)}</span>' if best_g else "")
+                        + f'<em aria-hidden="true">{"‹" if rtl() else "›"}</em></summary>{grid}</details>')
+    if olds:
+        parts.append('<div class="olds">' + "".join(olds) + "</div>")
+    if any(st == "PRELIMINARY" or st.startswith("ROUND_") for st in stages):
+        parts.append(f'<p class="note2">{e(CUP.w(L, "early"))}</p>')
+    tree = bracket_html(league, rounds)
+    tabs = (f'<div class="tabs" role="group"><button type="button" class="on" data-v="tours" aria-pressed="true">{e(CUP.w(L, "rounds"))}</button>'
+            + (f'<button type="button" data-v="tableau" aria-pressed="false">{e(CUP.w(L, "bracket"))}</button>' if tree else
+               f'<button type="button" disabled>{e(CUP.w(L, "bracket"))} <small>{e(CUP.w(L, "from16"))}</small></button>') + "</div>")
+    matches = explore()
+    h1 = f"Résumés {e(de(the))}" if fr else e(T("league_h1", name=lname, the=the))
+    cta, disc = (("Tous ces résumés sur ta télé, dans l’ordre de tes ligues.", "Découvrir Ralenti") if fr else
+                 (T("cta_list"), T("discover")))
+    clubs = [g for g in shown]
+    body = f"""<style>{LEAGUE_CSS}{CUP_CSS}</style>
+{crumbs_nav([("Ralenti", home()), (matches, f"{P()}/match/"), (lname, None)])}
+<h1 class="lt">{h1}</h1>
+<div class="hd">{syn}{team_bar(league, clubs, [])}</div>
+{tabs}
+<div id="tours">{frise}{"".join(parts)}</div>
+{f'<div id="tableau" hidden>{tree}</div>' if tree else ""}
+<div class="cta"><span>{cta}</span><a class="btn" href="{home()}">{disc}</a></div>
+<script>{OPEN_JS}{TEAMS_JS}{FRISE_JS}{CUP_JS}</script>"""
+    ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Ralenti", "item": SITE + home()},
+        {"@type": "ListItem", "position": 2, "name": matches, "item": f"{SITE}{P()}/match/"},
+        {"@type": "ListItem", "position": 3, "name": lname, "item": url}]}]
+    desc = CUP.w(L, "desc", of=de(the), the=the, name=lname)
+    title = (f"Résumés {de(the)} : toutes les vidéos de chaque match · Ralenti" if fr else T("league_title", name=lname, the=the))
+    return page(title, desc, url, body, ld)
+
+
 def cup_of(gs: list[dict]) -> str:
     """A night with an NBA Cup game: kept under the « Coupe NBA » tab."""
     return ' data-cup="1"' if any((g.get("round") or {}).get("cup") for g in gs) else ""
@@ -2312,7 +2675,10 @@ BADGES = {"ligue1": ("L1", "#091C3E", "France"), "epl": ("PL", "#3D195B", "Angle
           "uecl": ("ECL", "#16A34A", "Europe"), "unl": ("UNL", "#1E3A8A", "Sélections"),
           "superlig": ("SL", "#E30A17", "Turquie"), "mls": ("MLS", "#001F5B", "États-Unis"),
           "saudi": ("SPL", "#00843D", "Arabie saoudite"), "j1": ("J1", "#E60012", "Japon"),
-          "nba": ("NBA", "#1D428A", "États-Unis")}
+          "nba": ("NBA", "#1D428A", "États-Unis"),
+          "cdf": ("CDF", "#0B2A6F", "France"), "facup": ("FA", "#C8102E", "Angleterre"),
+          "carabao": ("EFL", "#00A651", "Angleterre"), "copadelrey": ("CDR", "#B8001F", "Espagne"),
+          "coppaitalia": ("CI", "#00704A", "Italie")}
 CUPS = {"ucl", "uel", "uecl", "unl"}
 
 INDEX_CSS = """
@@ -2442,6 +2808,9 @@ FIND_JS = """(function () {
 })();"""
 
 
+CUP_NEAR = {"fr": "cdf", "en": "facup", "es": "copadelrey", "it": "coppaitalia"}  # the cup of the page's country (as NEAR)
+
+
 def index_page(leagues: list[dict]) -> str:
     """ralenti.app/match/: a team finder, the games of the coming days by competition, then every
     competition, grouped: leagues, European cups, seasons over."""
@@ -2511,12 +2880,13 @@ def index_page(leagues: list[dict]) -> str:
     def line(x: dict) -> str:
         lg = x["league"]
         cs = [c for c in x["current"] if not moved(c, x["current"])]
-        tag = f'<i>{e(home_tag)}</i>' if x in near else ""
+        tag = f'<i>{e(home_tag)}</i>' if x in near or CUP_NEAR.get(L) == lg else ""
         if cs:
             soon = any(c["status"] in ("SCHEDULED", "TIMED", "IN_PLAY", "PAUSED") and when(c["date"]) < now + timedelta(days=7)
                        for c in cs)
             nxt = (e(round_label(cs[0])) if is_night(cs[0]) else  # « Nuit de mercredi à jeudi 17 déc. »
-                   f'{e(short_label(round_label(cs[0])))} · {date_span(cs)}') + (f' <em>{e(week_tag)}</em>' if soon else "")
+                   f'{e(cup_short(cs[0]["round"]["stage"]) if lg in CUP.CUPS else short_label(round_label(cs[0])))} · {date_span(cs)}'
+                   ) + (f' <em>{e(week_tag)}</em>' if soon else "")
             cls = "rn"
         else:
             nxt, cls = e("Saison terminée" if fr else T("season_over")), "rn d"
@@ -2525,9 +2895,12 @@ def index_page(leagues: list[dict]) -> str:
                 f'<span class="ra" aria-hidden="true">{"‹" if rtl() else "›"}</span></a>')
 
     groups = []
-    for g, _ in site_build.FOOTBALL_GROUPS:
+    titles["national"] = CUP.w(L, "group")
+    for c in CUP.CUPS:
+        region[c] = "national"
+    for g in ["big5", "national"] + [g for g, _ in site_build.FOOTBALL_GROUPS if g != "big5"]:  # the cups after « Les cinq grands » (UX)
         xs = [x for x in leagues if region.get(x["league"], "asia") == g]
-        xs.sort(key=lambda x: x not in near)  # the page's country's league first in its group
+        xs.sort(key=lambda x: x not in near and CUP_NEAR.get(L) != x["league"])  # the page's country's league first in its group
         if xs:
             mine = any(x in near for x in xs)
             groups.append(f'<div class="cg{" home" if mine else ""}"><h2 class="grp">{e(titles[g])}</h2>'
@@ -2607,9 +2980,10 @@ LEAGUE_ETA: dict[str, dict] = {}  # league -> the round to come's games and when
 DOTS = {"ligue1": "#DAE025", "epl": "#A35CFF", "laliga": "#FF4B44", "seriea": "#2FA4E7", "bundesliga": "#E8353F",
         "eredivisie": "#FF7A1A", "ligaportugal": "#3FA34D", "brasileirao": "#2BC46B", "ucl": "#5B7BFF",
         "uel": "#F68E1F", "uecl": "#22C55E", "unl": "#6F8CFF", "superlig": "#FF4A55", "mls": "#4F7DFF",
-        "saudi": "#2FBF71", "j1": "#FF4D5E", "nba": "#C9082A"}
+        "saudi": "#2FBF71", "j1": "#FF4D5E", "nba": "#C9082A", "cdf": "#7FA2FF", "facup": "#FF6B7F",
+        "carabao": "#39D98A", "copadelrey": "#FF8A7A", "coppaitalia": "#4FD1A5"}
 ORDER = ["ligue1", "epl", "laliga", "seriea", "bundesliga", "eredivisie", "ligaportugal", "superlig", "brasileirao", "mls",
-         "saudi", "j1", "ucl", "uel", "uecl", "unl", "nba"]
+         "saudi", "j1", "ucl", "uel", "uecl", "unl", "cdf", "facup", "carabao", "copadelrey", "coppaitalia", "nba"]
 
 
 def team_id(league: str, key: str) -> str:
@@ -2639,7 +3013,7 @@ TEAM_CSS = """
   background: none; color: #dfe7e2; cursor: pointer; display: inline-flex; gap: .45rem; align-items: center; }
 .tchips button.on { background: var(--accent); border-color: var(--accent); color: var(--bg); }
 .dot { width: .62rem; height: .62rem; border-radius: 50%; display: inline-block; flex: none; box-sizing: border-box; }
-.dot.ring { border: 2.5px solid; background: none; }
+.dot.ring { border: 2.5px solid; background: none; } .dot.sq { border-radius: 2px; }
 .nxs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .7rem; margin-bottom: .6rem; }
 .nxs .nx { margin: 0; padding: .6rem .9rem .55rem; } .nxs .nx.two { border-color: #ffffff24; background: none; }
 .nxs small { display: flex; gap: .45rem; align-items: center; color: var(--accent); font-weight: 600; font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; }
@@ -2731,6 +3105,7 @@ def team_page(slug: str, name: str, games: list[dict], upcoming: list[dict], ima
     nv = sum(len(g["videos"]) for g in games)
     # A full dot for a league, a ring for a European cup: the shape tells them apart whatever the colours (UX).
     dot = lambda lg: (f'<i class="dot ring" style="border-color:{DOTS.get(lg, "#888")}"></i>' if lg in CUPS
+                      else f'<i class="dot sq" style="background:{DOTS.get(lg, "#888")}"></i>' if lg in CUP.CUPS  # a square: a national cup
                       else f'<i class="dot" style="background:{DOTS.get(lg, "#888")}"></i>')
     # The competitions lead to their pages (UX).
     comps = join([f'<a href="{P()}/match/{lg}/">{e(names[lg][0])}</a>' for lg in leagues])
@@ -2861,6 +3236,8 @@ def team_image(out: Path, slug: str, name: str, leagues: list[str], n: int) -> t
         dr.rounded_rectangle((x, y, x + w + 72, y + 70), radius=35, outline="#2E4236", width=3)
         if lg in CUPS:  # a ring for a European cup, as on the page
             dr.ellipse((x + 23, y + 25, x + 43, y + 45), outline=DOTS.get(lg, "#888"), width=5)
+        elif lg in CUP.CUPS:  # a square for a national cup
+            dr.rounded_rectangle((x + 23, y + 25, x + 43, y + 45), radius=3, fill=DOTS.get(lg, "#888"))
         else:
             dr.ellipse((x + 23, y + 25, x + 43, y + 45), fill=DOTS.get(lg, "#888"))
         dr.text((x + 54, y + 35), label, font=mid, fill="#DFE7E2", anchor="lm")
@@ -2883,7 +3260,7 @@ def team_pages(out: Path, urls: list) -> int:
     for g in TEAM_POOL:
         for side in ("home", "away"):
             t = g[side]
-            if not t.get("key"):
+            if not t.get("key") or t["key"].startswith("club:"):  # a club outside our leagues: no page of its own (UX)
                 continue
             c = clubs.setdefault(team_id(g["league"], t["key"]), {"names": {}, "games": [], "up": []})
             c["names"].setdefault(g["league"], (t["name"], t["slug"]))
@@ -2945,7 +3322,7 @@ def club_slugs(data: Path) -> None:
                 for g in load(folder / f):
                     for side in ("home", "away"):
                         t = g.get(side) or {}
-                        if t.get("key") and t.get("slug"):
+                        if t.get("key") and t.get("slug") and not t["key"].startswith("club:"):
                             names.setdefault(team_id(league, t["key"]), {}).setdefault(league, t["slug"])
     CLUB_SLUG.clear()
     taken: set[str] = set()
@@ -3020,6 +3397,10 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
             (thin if len(m["videos"]) < 2 else games).append((g, m))
         # A game with one version only gets a page when it fills a round that is otherwise whole:
         # a round with a hole in it is never shown.
+        if thin and league in CUP.CUPS:  # a cup's page lists every tie of its rounds: no hole to fear
+            games += thin
+            games.sort(key=lambda gm: gm[1]["date"], reverse=True)
+            thin = []
         if thin:
             whole = {id(x) for gs in whole_rounds([m for _, m in games + thin]).values() for x in gs}
             for g, m in thin:
@@ -3035,16 +3416,25 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
         sch_file = folder / "schedule.json"
         schedule = [nations_named(x) for x in load(sch_file)] if sch_file.exists() else []
         has_page = bool((listed and whole_rounds([m for _, m in games])) or current)
+        ties = load(folder / "cup.json") if league in CUP.CUPS and (folder / "cup.json").exists() else None
+        if league in CUP.CUPS:
+            has_page = bool(listed and ties)
         # Every game known, for each team's next one: the pages, the round to come, past rounds.
         pages = {m["slug"] for _, m in games}
         pool = {x["slug"]: {**x, "league": league, "page": x["slug"] in pages}
                 for x in [m for _, m in games] + current + schedule if x.get("home", {}).get("key")}
+        cup_rounds = cup_games([m for _, m in games], ties) if ties else {}
+        for gs in cup_rounds.values():  # a cup: each club's next tie, drawn or not played yet
+            for x in gs:
+                if x["slug"] and x["slug"] not in pool and x["home"].get("key") and x["away"].get("key"):
+                    pool[x["slug"]] = {**x, "league": league, "page": False}
         by_date = sorted(pool.values(), key=lambda x: x["date"])
 
         def next_of(key: str, after: str) -> dict | None:
             return next((x for x in by_date if x["date"] > after and key in (x["home"]["key"], x["away"]["key"])), None)
         # The league page first: the breadcrumb links a round only if that page shows it (older rounds drop off).
-        lpage = league_page(league, [m for _, m in games], current, schedule) if has_page else ""
+        lpage = ((cup_page(league, [m for _, m in games], ties) if ties else
+                  league_page(league, [m for _, m in games], current, schedule)) if has_page else "")
         shown_ids = set(re.findall(r'id="([^"]+)"', lpage))
         # A match page only for a game its league page links to, so that no page is out of reach and the
         # counts (« 679 matchs ») are those of the pages (UX, 11 Dec 2026).
@@ -3087,8 +3477,13 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
             (root / league / "index.html").write_text(lpage,
                                                                 encoding="utf-8")
             urls.insert(0, (f"{SITE}{P()}/match/{league}/", max(((m.get("checked") or 0) for _, m in games), default=0) or None))
-            shown.append({"league": league, "games": [m for _, m in games], "current": current,
-                          "rounds": whole_rounds(with_schedule([m for _, m in games], schedule))})
+            if ties:  # a cup on the hub: its next round with a tie to play
+                to_come = next((gs for gs in cup_rounds.values() if any(g["status"] in ("SCHEDULED", "TIMED") for g in gs)), [])
+                shown.append({"league": league, "games": [m for _, m in games], "current": to_come,
+                              "rounds": {round_label(gs[0]): gs for gs in cup_rounds.values()}})
+            else:
+                shown.append({"league": league, "games": [m for _, m in games], "current": current,
+                              "rounds": whole_rounds(with_schedule([m for _, m in games], schedule))})
     CREDIT.clear()  # the team pages and the hub: every source
     root.mkdir(parents=True, exist_ok=True)
     written += team_pages(out, urls)

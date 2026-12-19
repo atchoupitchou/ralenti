@@ -27,10 +27,12 @@ TIERS = {
     "epl": {1: "PL", 2: "Champ.", 3: "L1", 4: "L2", 5: "NL"},
     "laliga": {1: "LaLiga", 2: "LaLiga 2", 3: "1ª RFEF", 4: "2ª RFEF", 5: "3ª RFEF"},
     "seriea": {1: "Serie A", 2: "Serie B", 3: "Serie C"},
-    "ligue1": {1: "L1", 2: "L2", 3: "L3", 4: "N1", 5: "N2", 6: "N3"},
+    # 2026-27 (the English page's own words): Ligue 3, then N1 (47 clubs), N2 (82), the regional leagues R1 to R3
+    # (« the eighth tier (Régional 3) »), the departmental ones below.
+    "ligue1": {1: "L1", 2: "L2", 3: "L3", 4: "N1", 5: "N2", 6: "R1", 7: "R2", 8: "R3", 9: "D1", 10: "D2", 11: "D3"},
 }
 # The French page writes the division itself: its level, to tell an upset.
-FR_LEVELS = {"L1": 1, "L2": 2, "L3": 3, "N1": 4, "N2": 5, "N3": 6, "R1": 7, "R2": 8, "R3": 9, "D1": 10, "D2": 11, "D3": 12}
+FR_LEVELS = {"L1": 1, "L2": 2, "L3": 3, "N1": 4, "N2": 5, "R1": 6, "R2": 7, "R3": 8, "D1": 9, "D2": 10, "D3": 11}
 
 _ROUNDS = [  # a heading, lowered -> the stage; the first that fits
     (r"^(?:the )?finale?$", "FINAL"),

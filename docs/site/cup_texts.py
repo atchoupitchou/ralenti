@@ -1,0 +1,221 @@
+"""The national cups' pages (ux/maquettes/coupes, validated by the user on 19 Dec 2026): their names and
+the words of their pages, in the site's fourteen languages. The rounds' names are the app's (strings.xml,
+stage_last_64…), kept the same here."""
+
+CUPS = ("cdf", "facup", "carabao", "copadelrey", "coppaitalia")
+
+# French: the name, its article (matches.LEAGUES)
+FR_NAMES = {"cdf": ("Coupe de France", "la "), "facup": ("FA Cup", "la "), "carabao": ("Carabao Cup", "la "),
+            "copadelrey": ("Coupe du Roi", "la "), "coppaitalia": ("Coupe d’Italie", "la ")}
+_OWN = {"cdf": "Coupe de France", "facup": "FA Cup", "carabao": "Carabao Cup", "copadelrey": "Copa del Rey",
+        "coppaitalia": "Coppa Italia"}
+_ART = {"en": "the ", "es": "la ", "pt": "a ", "pt-br": "a ", "de": "der ", "it": "la ", "nl": "de "}
+# language -> cup -> (name, the name with its article, as matches.league_names): the cups keep their own names
+NAMES = {lang: {cup: (n, _ART.get(lang, "") + n) for cup, n in _OWN.items()}
+         for lang in ("en", "es", "pt", "pt-br", "de", "it", "nl", "tr", "ja", "th", "vi", "el", "ar")}
+NAMES["de"].update({"cdf": ("Coupe de France", "der Coupe de France"), "carabao": ("Carabao Cup", "des Carabao Cup"),
+                    "facup": ("FA Cup", "des FA Cup"), "copadelrey": ("Copa del Rey", "der Copa del Rey"),
+                    "coppaitalia": ("Coppa Italia", "der Coppa Italia")})
+NAMES["pt"]["copadelrey"] = ("Taça do Rei", "a Taça do Rei")
+NAMES["pt"]["coppaitalia"] = ("Taça de Itália", "a Taça de Itália")
+NAMES["pt"]["cdf"] = ("Taça de França", "a Taça de França")
+NAMES["pt-br"]["copadelrey"] = ("Copa do Rei", "a Copa do Rei")
+NAMES["pt-br"]["coppaitalia"] = ("Copa da Itália", "a Copa da Itália")
+NAMES["pt-br"]["cdf"] = ("Copa da França", "a Copa da França")
+NAMES["it"].update({"cdf": ("Coppa di Francia", "la Coppa di Francia"), "copadelrey": ("Coppa del Re", "la Coppa del Re")})
+NAMES["es"]["cdf"] = ("Copa de Francia", "la Copa de Francia")
+NAMES["es"]["coppaitalia"] = ("Copa de Italia", "la Copa de Italia")
+
+# stage -> its name; n: « {n}e tour »; one: the first round
+STAGES = {
+    "fr": {"LAST_64": "32es de finale", "LAST_32": "16es de finale", "PRELIMINARY": "Tour préliminaire", "n": "{n}e tour", "one": "1er tour"},
+    "en": {"LAST_64": "Round of 64", "LAST_32": "Round of 32", "PRELIMINARY": "Preliminary round", "n": "Round {n}", "one": "Round 1"},
+    "es": {"LAST_64": "Treintaidosavos de final", "LAST_32": "Dieciseisavos de final", "PRELIMINARY": "Ronda preliminar", "n": "Ronda {n}", "one": "Ronda 1"},
+    "pt": {"LAST_64": "32 avos de final", "LAST_32": "16 avos de final", "PRELIMINARY": "Ronda preliminar", "n": "Ronda {n}", "one": "Ronda 1"},
+    "pt-br": {"LAST_64": "32 avos de final", "LAST_32": "16 avos de final", "PRELIMINARY": "Fase preliminar", "n": "Fase {n}", "one": "Fase 1"},
+    "de": {"LAST_64": "Runde der letzten 64", "LAST_32": "Sechzehntelfinale", "PRELIMINARY": "Vorrunde", "n": "{n}. Runde", "one": "1. Runde"},
+    "it": {"LAST_64": "Trentaduesimi di finale", "LAST_32": "Sedicesimi di finale", "PRELIMINARY": "Turno preliminare", "n": "Turno {n}", "one": "Turno 1"},
+    "nl": {"LAST_64": "Laatste 64", "LAST_32": "Laatste 32", "PRELIMINARY": "Voorronde", "n": "Ronde {n}", "one": "Ronde 1"},
+    "tr": {"LAST_64": "Son 64", "LAST_32": "Son 32", "PRELIMINARY": "Ön eleme turu", "n": "{n}. tur", "one": "1. tur"},
+    "ja": {"LAST_64": "ラウンド64", "LAST_32": "ラウンド32", "PRELIMINARY": "予備予選", "n": "{n}回戦", "one": "1回戦"},
+    "th": {"LAST_64": "รอบ 64 ทีม", "LAST_32": "รอบ 32 ทีม", "PRELIMINARY": "รอบคัดเลือก", "n": "รอบที่ {n}", "one": "รอบที่ 1"},
+    "vi": {"LAST_64": "Vòng 1/32", "LAST_32": "Vòng 1/16", "PRELIMINARY": "Vòng sơ loại", "n": "Vòng {n}", "one": "Vòng 1"},
+    "el": {"LAST_64": "Φάση των 64", "LAST_32": "Φάση των 32", "PRELIMINARY": "Προκριματικός γύρος", "n": "Γύρος {n}", "one": "Γύρος 1"},
+    "ar": {"LAST_64": "دور الـ64", "LAST_32": "دور الـ32", "PRELIMINARY": "الدور التمهيدي", "n": "الدور {n}", "one": "الدور 1"},
+}
+# The strip's cards and the bracket's columns: the short names (« 32es », « Quarts »)
+SHORT = {
+    "fr": {"LAST_64": "32es", "LAST_32": "16es", "LAST_16": "8es", "QUARTER_FINALS": "Quarts", "SEMI_FINALS": "Demies", "FINAL": "Finale"},
+    "en": {"LAST_64": "Last 64", "LAST_32": "Last 32", "LAST_16": "Last 16", "QUARTER_FINALS": "Quarters", "SEMI_FINALS": "Semis", "FINAL": "Final"},
+}
+
+W = {
+    "fr": {"group": "Coupes nationales", "rounds": "Les tours", "bracket": "Le tableau final", "from16": "dès les 8es",
+           "upset": "Exploit :", "pens": "{a}-{b} t.a.b.", "aet": "a.p.",
+           "through": "{team} qualifié", "through_pens": "{team} qualifié aux tirs au but ({a}-{b})",
+           "through_aet": "{team} qualifié après prolongation", "champion": "{team} remporte {the}",
+           "leg1": "Match aller", "leg2": "Match retour", "two_clubs": "Les deux clubs", "next_round": "Tour suivant",
+           "legend": "De gauche à droite. Chaque match mène à sa page et à ses résumés. Le vainqueur est en blanc ; "
+                     "un match pas encore tiré au sort reste en pointillés.",
+           "bracket_later": "Le tableau final s’affichera à partir des huitièmes de finale.",
+           "early": "Avant les 32es de finale, seuls les matchs des clubs de nos championnats sont montrés.",
+           "desc": "Les résumés de chaque match {of}, tour par tour, avec toutes leurs versions, le tableau final "
+                   "et celles qui passent en France.",
+           "level": "{n}e division"},
+    "en": {"group": "National cups", "rounds": "Rounds", "bracket": "Final bracket", "from16": "from the last 16",
+           "upset": "Upset:", "pens": "{a}-{b} pens", "aet": "a.e.t.",
+           "through": "{team} go through", "through_pens": "{team} go through on penalties ({a}-{b})",
+           "through_aet": "{team} go through after extra time", "champion": "{team} win {the}",
+           "leg1": "First leg", "leg2": "Second leg", "two_clubs": "The two clubs", "next_round": "Next round",
+           "legend": "Left to right. Each tie links to its page and its highlights. The winner is in white; "
+                     "a tie not drawn yet stays dashed.",
+           "bracket_later": "The final bracket will show from the round of 16.",
+           "early": "Before the round of 64, only the ties of clubs from our leagues are shown.",
+           "desc": "Highlights of every {name} tie, round by round, with all their versions and the final bracket.",
+           "level": "tier {n}"},
+    "es": {"group": "Copas nacionales", "rounds": "Las rondas", "bracket": "El cuadro final", "from16": "desde octavos",
+           "upset": "Sorpresa:", "pens": "{a}-{b} pen.", "aet": "pró.",
+           "through": "{team} se clasifica", "through_pens": "{team} se clasifica en los penaltis ({a}-{b})",
+           "through_aet": "{team} se clasifica tras la prórroga", "champion": "{team} gana {the}",
+           "leg1": "Partido de ida", "leg2": "Partido de vuelta", "two_clubs": "Los dos clubes", "next_round": "Siguiente ronda",
+           "legend": "De izquierda a derecha. Cada partido lleva a su página y a sus resúmenes. El ganador va en blanco; "
+                     "un cruce aún sin sortear queda en línea discontinua.",
+           "bracket_later": "El cuadro final se mostrará a partir de los octavos de final.",
+           "early": "Antes de los treintaidosavos, solo se muestran los partidos de los clubes de nuestras ligas.",
+           "desc": "Los resúmenes de cada partido de {the}, ronda a ronda, con todas sus versiones y el cuadro final.",
+           "level": "{n}.ª división"},
+    "pt": {"group": "Taças nacionais", "rounds": "As rondas", "bracket": "O quadro final", "from16": "desde os oitavos",
+           "upset": "Surpresa:", "pens": "{a}-{b} g.p.", "aet": "a.p.",
+           "through": "{team} segue em frente", "through_pens": "{team} segue em frente nos penáltis ({a}-{b})",
+           "through_aet": "{team} segue em frente após prolongamento", "champion": "{team} vence {the}",
+           "leg1": "Primeira mão", "leg2": "Segunda mão", "two_clubs": "Os dois clubes", "next_round": "Ronda seguinte",
+           "legend": "Da esquerda para a direita. Cada jogo leva à sua página e aos seus resumos. O vencedor fica a branco; "
+                     "um jogo ainda por sortear fica a tracejado.",
+           "bracket_later": "O quadro final aparece a partir dos oitavos de final.",
+           "early": "Antes dos 32 avos de final, só aparecem os jogos dos clubes das nossas ligas.",
+           "desc": "Os resumos de cada jogo de {the}, ronda a ronda, com todas as versões e o quadro final.",
+           "level": "{n}.ª divisão"},
+    "pt-br": {"group": "Copas nacionais", "rounds": "As fases", "bracket": "O chaveamento", "from16": "a partir das oitavas",
+              "upset": "Zebra:", "pens": "{a}-{b} pên.", "aet": "prorr.",
+              "through": "{team} avança", "through_pens": "{team} avança nos pênaltis ({a}-{b})",
+              "through_aet": "{team} avança na prorrogação", "champion": "{team} conquista {the}",
+              "leg1": "Jogo de ida", "leg2": "Jogo de volta", "two_clubs": "Os dois clubes", "next_round": "Próxima fase",
+              "legend": "Da esquerda para a direita. Cada jogo leva à sua página e aos melhores momentos. O vencedor fica em branco; "
+                        "um confronto ainda não sorteado fica tracejado.",
+              "bracket_later": "O chaveamento aparece a partir das oitavas de final.",
+              "early": "Antes dos 32 avos de final, só aparecem os jogos dos clubes das nossas ligas.",
+              "desc": "Os melhores momentos de cada jogo de {the}, fase a fase, com todas as versões e o chaveamento.",
+              "level": "{n}ª divisão"},
+    "de": {"group": "Nationale Pokale", "rounds": "Die Runden", "bracket": "Der Turnierbaum", "from16": "ab dem Achtelfinale",
+           "upset": "Überraschung:", "pens": "{a}:{b} i. E.", "aet": "n. V.",
+           "through": "{team} ist weiter", "through_pens": "{team} ist im Elfmeterschießen weiter ({a}:{b})",
+           "through_aet": "{team} ist nach Verlängerung weiter", "champion": "{team} gewinnt den Pokal",
+           "leg1": "Hinspiel", "leg2": "Rückspiel", "two_clubs": "Die beiden Klubs", "next_round": "Nächste Runde",
+           "legend": "Von links nach rechts. Jedes Spiel führt zu seiner Seite und seinen Highlights. Der Sieger steht in Weiß; "
+                     "eine noch nicht ausgeloste Partie bleibt gestrichelt.",
+           "bracket_later": "Der Turnierbaum erscheint ab dem Achtelfinale.",
+           "early": "Vor der Runde der letzten 64 werden nur die Spiele der Klubs unserer Ligen gezeigt.",
+           "desc": "Die Highlights jedes Spiels {the}, Runde für Runde, mit allen Versionen und dem Turnierbaum.",
+           "level": "{n}. Liga"},
+    "it": {"group": "Coppe nazionali", "rounds": "I turni", "bracket": "Il tabellone", "from16": "dagli ottavi",
+           "upset": "Impresa:", "pens": "{a}-{b} d.c.r.", "aet": "d.t.s.",
+           "through": "{team} passa il turno", "through_pens": "{team} passa ai rigori ({a}-{b})",
+           "through_aet": "{team} passa dopo i supplementari", "champion": "{team} vince {the}",
+           "leg1": "Andata", "leg2": "Ritorno", "two_clubs": "Le due squadre", "next_round": "Turno successivo",
+           "legend": "Da sinistra a destra. Ogni partita porta alla sua pagina e ai suoi highlights. Il vincitore è in bianco; "
+                     "una sfida non ancora sorteggiata resta tratteggiata.",
+           "bracket_later": "Il tabellone comparirà dagli ottavi di finale.",
+           "early": "Prima dei trentaduesimi sono mostrate solo le partite dei club dei nostri campionati.",
+           "desc": "Gli highlights di ogni partita di {the}, turno per turno, con tutte le versioni e il tabellone.",
+           "level": "{n}ª divisione"},
+    "nl": {"group": "Nationale bekers", "rounds": "De rondes", "bracket": "Het eindschema", "from16": "vanaf de achtste finales",
+           "upset": "Stunt:", "pens": "{a}-{b} n.s.", "aet": "n.v.",
+           "through": "{team} gaat door", "through_pens": "{team} gaat door na strafschoppen ({a}-{b})",
+           "through_aet": "{team} gaat door na verlenging", "champion": "{team} wint {the}",
+           "leg1": "Heenwedstrijd", "leg2": "Terugwedstrijd", "two_clubs": "De twee clubs", "next_round": "Volgende ronde",
+           "legend": "Van links naar rechts. Elke wedstrijd leidt naar zijn pagina en samenvattingen. De winnaar staat in het wit; "
+                     "een nog niet gelote wedstrijd blijft gestippeld.",
+           "bracket_later": "Het eindschema verschijnt vanaf de achtste finales.",
+           "early": "Vóór de laatste 64 worden alleen de wedstrijden van clubs uit onze competities getoond.",
+           "desc": "De samenvattingen van elke wedstrijd van {the}, ronde per ronde, met alle versies en het eindschema.",
+           "level": "niveau {n}"},
+    "tr": {"group": "Ulusal kupalar", "rounds": "Turlar", "bracket": "Final tablosu", "from16": "son 16’dan itibaren",
+           "upset": "Sürpriz:", "pens": "{a}-{b} pen.", "aet": "uz.",
+           "through": "{team} tur atladı", "through_pens": "{team} penaltılarla tur atladı ({a}-{b})",
+           "through_aet": "{team} uzatmalarda tur atladı", "champion": "{team} kupayı kazandı",
+           "leg1": "İlk maç", "leg2": "Rövanş", "two_clubs": "İki kulüp", "next_round": "Sonraki tur",
+           "legend": "Soldan sağa. Her maç kendi sayfasına ve özetlerine gider. Kazanan beyaz yazılır; "
+                     "kurası çekilmemiş eşleşme kesik çizgili kalır.",
+           "bracket_later": "Final tablosu son 16 turundan itibaren görünür.",
+           "early": "Son 64’ten önce yalnızca liglerimizdeki kulüplerin maçları gösterilir.",
+           "desc": "{name} maçlarının özetleri, tur tur, tüm sürümleri ve final tablosuyla.",
+           "level": "{n}. lig"},
+    "ja": {"group": "国内カップ戦", "rounds": "ラウンド別", "bracket": "決勝トーナメント表", "from16": "ラウンド16から",
+           "upset": "番狂わせ：", "pens": "PK {a}-{b}", "aet": "延長",
+           "through": "{team}が勝ち抜け", "through_pens": "{team}がPK戦で勝ち抜け（{a}-{b}）",
+           "through_aet": "{team}が延長で勝ち抜け", "champion": "{team}が優勝",
+           "leg1": "第1戦", "leg2": "第2戦", "two_clubs": "両クラブ", "next_round": "次のラウンド",
+           "legend": "左から右へ。各試合からその試合のページとハイライトへ。勝者は白、抽選前の対戦は点線で表示します。",
+           "bracket_later": "トーナメント表はラウンド16から表示されます。",
+           "early": "ラウンド64より前は、掲載リーグのクラブの試合のみ表示します。",
+           "desc": "{name}の全試合ハイライトをラウンド別に。全バージョンとトーナメント表つき。",
+           "level": "{n}部"},
+    "th": {"group": "ฟุตบอลถ้วยในประเทศ", "rounds": "แต่ละรอบ", "bracket": "สายการแข่งขัน", "from16": "ตั้งแต่รอบ 16 ทีม",
+           "upset": "พลิกล็อก:", "pens": "จุดโทษ {a}-{b}", "aet": "ต่อเวลา",
+           "through": "{team} เข้ารอบ", "through_pens": "{team} เข้ารอบด้วยการดวลจุดโทษ ({a}-{b})",
+           "through_aet": "{team} เข้ารอบหลังต่อเวลาพิเศษ", "champion": "{team} คว้าแชมป์",
+           "leg1": "นัดแรก", "leg2": "นัดที่สอง", "two_clubs": "สองสโมสร", "next_round": "รอบต่อไป",
+           "legend": "จากซ้ายไปขวา แต่ละคู่ลิงก์ไปยังหน้าของแมตช์และไฮไลท์ ผู้ชนะเป็นสีขาว คู่ที่ยังไม่จับสลากเป็นเส้นประ",
+           "bracket_later": "สายการแข่งขันจะแสดงตั้งแต่รอบ 16 ทีม",
+           "early": "ก่อนรอบ 64 ทีม แสดงเฉพาะแมตช์ของสโมสรในลีกของเรา",
+           "desc": "ไฮไลท์ทุกแมตช์ของ{name} แยกตามรอบ พร้อมทุกเวอร์ชันและสายการแข่งขัน",
+           "level": "ดิวิชัน {n}"},
+    "vi": {"group": "Cúp quốc gia", "rounds": "Các vòng", "bracket": "Nhánh đấu", "from16": "từ vòng 1/8",
+           "upset": "Địa chấn:", "pens": "{a}-{b} luân lưu", "aet": "h.p.",
+           "through": "{team} đi tiếp", "through_pens": "{team} đi tiếp sau loạt luân lưu ({a}-{b})",
+           "through_aet": "{team} đi tiếp sau hiệp phụ", "champion": "{team} vô địch",
+           "leg1": "Lượt đi", "leg2": "Lượt về", "two_clubs": "Hai câu lạc bộ", "next_round": "Vòng tiếp theo",
+           "legend": "Từ trái sang phải. Mỗi trận dẫn tới trang và highlights của trận đó. Đội thắng màu trắng; "
+                     "cặp đấu chưa bốc thăm để nét đứt.",
+           "bracket_later": "Nhánh đấu sẽ hiển thị từ vòng 1/8.",
+           "early": "Trước vòng 1/32, chỉ hiển thị các trận của câu lạc bộ thuộc các giải của chúng tôi.",
+           "desc": "Highlights mọi trận {name}, theo từng vòng, với mọi phiên bản và nhánh đấu.",
+           "level": "hạng {n}"},
+    "el": {"group": "Εθνικά κύπελλα", "rounds": "Οι γύροι", "bracket": "Το ταμπλό", "from16": "από τη φάση των 16",
+           "upset": "Έκπληξη:", "pens": "{a}-{b} πέν.", "aet": "παρ.",
+           "through": "Πρόκριση για {team}", "through_pens": "Πρόκριση για {team} στα πέναλτι ({a}-{b})",
+           "through_aet": "Πρόκριση για {team} στην παράταση", "champion": "Κυπελλούχος: {team}",
+           "leg1": "Πρώτος αγώνας", "leg2": "Επαναληπτικός", "two_clubs": "Οι δύο ομάδες", "next_round": "Επόμενος γύρος",
+           "legend": "Από αριστερά προς τα δεξιά. Κάθε αγώνας οδηγεί στη σελίδα και στα στιγμιότυπά του. Ο νικητής είναι με λευκό· "
+                     "ζευγάρι που δεν έχει κληρωθεί μένει με διακεκομμένη γραμμή.",
+           "bracket_later": "Το ταμπλό θα εμφανιστεί από τη φάση των 16.",
+           "early": "Πριν από τη φάση των 64 εμφανίζονται μόνο οι αγώνες ομάδων των πρωταθλημάτων μας.",
+           "desc": "Τα στιγμιότυπα κάθε αγώνα: {name}, γύρο προς γύρο, με όλες τις εκδοχές και το ταμπλό.",
+           "level": "{n}η κατηγορία"},
+    "ar": {"group": "الكؤوس المحلية", "rounds": "الأدوار", "bracket": "جدول الأدوار النهائية", "from16": "من دور الـ16",
+           "upset": "مفاجأة:", "pens": "{a}-{b} ر.ت.", "aet": "وقت إضافي",
+           "through": "تأهّل {team}", "through_pens": "تأهّل {team} بركلات الترجيح ({a}-{b})",
+           "through_aet": "تأهّل {team} بعد الوقت الإضافي", "champion": "{team} بطل الكأس",
+           "leg1": "مباراة الذهاب", "leg2": "مباراة الإياب", "two_clubs": "الناديان", "next_round": "الدور التالي",
+           "legend": "من اليمين إلى اليسار. كل مباراة تقود إلى صفحتها وملخصاتها. الفائز بالأبيض؛ "
+                     "والمواجهة التي لم تُسحب قرعتها بعد تبقى بخط متقطع.",
+           "bracket_later": "يظهر الجدول ابتداءً من دور الـ16.",
+           "early": "قبل دور الـ64 تُعرض فقط مباريات أندية دورياتنا.",
+           "desc": "ملخصات كل مباراة في {name}، دوراً بدور، مع جميع النسخ وجدول الأدوار النهائية.",
+           "level": "الدرجة {n}"},
+}
+
+
+def w(lang: str, key: str, **kw) -> str:
+    return (W.get(lang) or W["en"])[key].format(**kw)
+
+
+def stage(lang: str, code: str) -> str | None:
+    """A cup round's name: « 32es de finale », « 2e tour »; None for a stage the site already names."""
+    t = STAGES.get(lang) or STAGES["en"]
+    if code in t:
+        return t[code]
+    if code.startswith("ROUND_") and code[6:].isdigit():
+        n = int(code[6:])
+        return t["one"] if n == 1 else t["n"].format(n=n)
+    return None

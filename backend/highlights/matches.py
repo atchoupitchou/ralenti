@@ -815,7 +815,7 @@ def write_pages(pages: dict[str, list[dict]], out: str | Path) -> int:
         d = out / league
         d.mkdir(parents=True, exist_ok=True)
         for old in d.glob("*.json"):  # a game whose videos all vanished loses its page
-            if old.name in ("current.json", "schedule.json"):
+            if old.name in ("current.json", "schedule.json", "cup.json"):
                 continue
             old.unlink()
         for p in items:
