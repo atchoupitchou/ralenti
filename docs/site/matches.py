@@ -25,6 +25,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sitebar  # noqa: E402  the site's bar, one source with the install site (web)
+import sitefoot  # noqa: E402  the site's foot, the same on every page (web)
 import match_texts  # noqa: E402  the texts of every language but French
 import build as site_build  # noqa: E402  the install site (web's): the competitions' groups and their names
 from nation_names import nation_name  # noqa: E402  national teams in the page's language
@@ -737,8 +738,6 @@ ul.games .soon b { font-weight: 600; color: #fff; }
 .none { color: var(--muted); }
 [hidden] { display: none !important; }
 @media (hover: hover) { ul.games a:hover { background: var(--panel2); } }
-footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); margin-top: 3rem; padding: 1.4rem 0 calc(2.4rem + env(safe-area-inset-bottom)); }
-footer a { color: var(--muted); }
 """
 
 # Motion on the match, league, team and hub pages (the user, 11 Dec 2026, on UX's mock-up of a league page: « Oui pour
@@ -941,17 +940,9 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
     bar_html, bar_css, bar_js = sitebar.site_bar(bar_code(L), "/", pages=pages, split=True, current="explore")  # its script shared
     ld = ld + [{"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": canonical,
                 "inLanguage": "fr" if L == "fr" else TEXTS[L]["html_lang"]}]
-    if L == "fr":
-        foot = ('Ralenti rassemble les vidéos que les ligues et les diffuseurs publient sur YouTube ; il n’en héberge aucune.\n'
-                'Données foot : <a href="https://www.football-data.org/">Football-Data.org</a>. · <a href="/">ralenti.app</a> · '
-                '<a href="https://github.com/atchoupitchou/ralenti">code source</a>')
-    else:
-        foot = T("footer", home=home())
-    foot = foot.replace('<a href="https://www.football-data.org/">Football-Data.org</a>', credit())
-    if CREDIT and all(lg in MMA.LEAGUES for lg in CREDIT):  # no football on an MMA page
-        foot = foot.replace("Données foot :", "Données :")
-    if CREDIT == ["nba"] or not CREDIT:  # no football on its pages; the hub and the team pages credit balldontlie too
-        foot = foot.replace(*NBA.DATA[L])
+    # The site's foot, the same on every page (web's sitefoot.py; the user, 20 Dec 2026). The data's sources are on
+    # its « Sources des données » page. No form on a French page, and no version read: the pages stay light.
+    foot_html, foot_css = sitefoot.site_foot(bar_code(L), "/", suggest=L != "fr", version=None)
     ld_json = "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
                       + "</script>\n" for x in ld)
     # The stylesheet and scripts in shared files (one per language and kind of page, named after their
@@ -966,6 +957,7 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
     if rtl() and body_css:
         css += sitebar._mirror(body_css)
     css += MOTION_CSS  # after the mirror: it sets its own direction for Arabic
+    css += foot_css + "footer.ft { margin-top: 3rem; }\n"  # with its own mirror; our page ends without a margin
     css_url = shared(css, "css")
     js_url = shared(bar_js + ";\n" + PLAYER_JS + ("" if L == "fr" else GEO_JS + sg_js) + ";\n" + TIME_JS, "js")
     out = f"""<!DOCTYPE html>
@@ -992,9 +984,8 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
 {bar_html}
 <div class="wrap">
 {body}
-{sg_html}<footer>{foot}</footer>
-</div>
-<script src="{js_url}" defer></script>
+{sg_html}</div>
+{foot_html}<script src="{js_url}" defer></script>
 </body>
 </html>
 """
