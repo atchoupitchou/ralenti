@@ -596,21 +596,37 @@
     var i = "ABCD".indexOf((m.round || {}).tier || "-");
     return i < 0 ? 9 : i;
   }
+  /** A stage's name: the app's text (stage_<code>), else the feed's code made readable (« Wild card »), so a stage
+   *  this version doesn't know yet is never shown raw. */
+  function stageText(code) {
+    if (!code) return null;
+    var key = STAGE_KEYS[code] || "stage_" + String(code).toLowerCase(), s = t(key);
+    return s !== key ? s : STAGE_KEYS[code] ? s : null;
+  }
+  function stageOrCode(code) {
+    var s = stageText(code);
+    if (s || !code) return s;
+    return String(code).toLowerCase().replace(/_/g, " ").replace(/(^| )[a-z]/g, function (c) { return c.toUpperCase(); });
+  }
+  /** The NFL counts weeks where football counts matchdays: the feed's round.md reads « Semaine 15 » (android, 20 Dec 2026). */
+  function mdLabel(m, md) {
+    return t(((leaguesByKey[m.league] || {}).sport) === "american_football" ? "round_week" : "round_md", md);
+  }
   function roundLabel(m) {
     var r = m.round || {};
     // A tennis round, one game's, in the singular (« Quart de finale », « 1er tour »): no matchday
     if (r.stage && isTennis(m)) return t("tennis_round_" + r.stage.toLowerCase());
     if (m.event) return m.event.name;  // MMA: the night, « UFC 335 »
-    var stage = STAGE_KEYS[r.stage] ? t(STAGE_KEYS[r.stage]) : null;
+    var stage = stageOrCode(r.stage);
     if (stage && r.series) {
       var two = String(r.series).split("-");
       return stage + " · " + teamName(m.league, two[0]) + " – " + teamName(m.league, two[1]);
     }
-    if (stage && r.md) return stage + " · " + t("round_md", r.md);
+    if (stage && r.md) return stage + " · " + mdLabel(m, r.md);
     if (stage) return stage;
     var cup = cupRound(r.cup);
     if (cup) return cup;
-    if (r.md) return t("round_md", r.md);
+    if (r.md) return mdLabel(m, r.md);
     if (r.week) return t("round_week", r.week);
     var d = new Date(m.date * 1000);
     d.setDate(d.getDate() - (d.getDay() + 5) % 7);
@@ -1432,12 +1448,12 @@
     var m = findMatch(view.id);
     var root = el("div", { class: "wrap" });
     var lg = m && leaguesByKey[m.league];
-    var stageKey = m && STAGE_KEYS[(m.round || {}).stage];
+    var stageName = m && stageOrCode((m.round || {}).stage);
     // Someone who opens a shared link sees where they are: Ralenti, then the way back (UX, match page).
     root.appendChild(el("div", { class: "bar" },
       button({ class: "icon-btn", "aria-label": t("back"), "data-key": "back", html: ICON.back, onclick: back }),
       el("span", { class: "crumb" }, el("b", null, lg ? lg.name : ""),
-        m && gameLine(m, true) ? el("span", null, " · " + gameLine(m, true)) : stageKey ? el("span", null, " · " + t(stageKey)) : null)));
+        m && gameLine(m, true) ? el("span", null, " · " + gameLine(m, true)) : stageName ? el("span", null, " · " + stageName) : null)));
     if (!m) {
       root.appendChild(el("div", { class: "empty" }, feed ? t("no_highlights", "") : (feedError ? t("feed_error", feedError) : t("loading"))));
       return root;
@@ -1945,7 +1961,7 @@
     if (same.length) {
       // The round is said just above the title: here its matchday is enough ("Les autres matchs · Journée 6").
       var md = (m.round || {}).md;
-      box.appendChild(el("div", { class: "hd" }, el("h2", null, el("span", { class: "pre" }, t("web_others") + " · "), md ? t("round_md", md) : label),
+      box.appendChild(el("div", { class: "hd" }, el("h2", null, el("span", { class: "pre" }, t("web_others") + " · "), md ? mdLabel(m, md) : label),
         pages ? el("a", { href: "../match/" + m.league + "/" }, t("web_all_n", same.length + 1) + FWD) : null));
       box.appendChild(el("div", { class: "mini-grid" }, same.slice(0, 30).map(function (x) {
         var best = ranked(x).filter(function (v) { return availableIn(v, prefs.country) !== false; })[0];
