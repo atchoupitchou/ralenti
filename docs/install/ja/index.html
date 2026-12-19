@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ralenti、見ている試合のハイライトをひとつの場所に">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Ralenti", "url": "https://ralenti.app/ja/", "applicationCategory": "SportsApplication", "operatingSystem": "Android TV, Google TV, Fire OS, Android, Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "inLanguage": "ja", "description": "もうチャンネルをひとつずつ探す必要はありません。Ralentiは、リーグや放送局がYouTubeに公開するハイライトを、フォローしている大会ごとにまとめます。無料、広告なし、アカウント不要。", "publisher": {"@id": "https://ralenti.app/#org"}}, {"@context": "https://schema.org", "@type": "Organization", "@id": "https://ralenti.app/#org", "name": "Ralenti", "url": "https://ralenti.app/", "email": "contact@ralenti.app", "logo": "https://ralenti.app/assets/icon.svg"}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Ralenti", "url": "https://ralenti.app/ja/", "applicationCategory": "SportsApplication", "operatingSystem": "Android TV, Google TV, Fire OS, Android, Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "inLanguage": "ja", "description": "もうチャンネルをひとつずつ探す必要はありません。Ralentiは、リーグや放送局がYouTubeに公開するハイライトをまとめます。サッカー、バスケットボール、ラグビー、MMAの41大会。無料、広告なし、アカウント不要。", "publisher": {"@id": "https://ralenti.app/#org"}}, {"@context": "https://schema.org", "@type": "Organization", "@id": "https://ralenti.app/#org", "name": "Ralenti", "url": "https://ralenti.app/", "email": "contact@ralenti.app", "logo": "https://ralenti.app/assets/icon.svg"}]</script>
 <link rel="alternate" hreflang="fr" href="https://ralenti.app/">
 <link rel="alternate" hreflang="en" href="https://ralenti.app/en/">
 <link rel="alternate" hreflang="de" href="https://ralenti.app/de/">
@@ -136,6 +136,7 @@
   .card { background: var(--panel); border-radius: var(--radius); padding: 1.4rem 1.4rem .6rem; }
   .card p { color: var(--muted); font-size: 1rem; }
   .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin-top: 2rem; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin: 2rem 0 1.6rem; }
   figure { margin: 0; }
   figcaption { color: var(--muted); font-size: .95rem; margin-top: .6rem; }
   .split > div > p { color: var(--muted); max-width: 32rem; }
@@ -269,9 +270,9 @@
     html.mo .hero > .shot { animation: settle 1.6s cubic-bezier(.16, 1, .3, 1) .2s backwards; }
     @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
     @keyframes settle { from { opacity: 0; transform: scale(1.045); } to { opacity: 1; transform: none; } }
-    html.mo :is(main > section > *, .cards .card, .pair figure, .phones figure, .sport) { opacity: 0; transform: translateY(26px);
+    html.mo :is(main > section > *, .cards .card, .pair figure, .three figure, .sport) { opacity: 0; transform: translateY(26px);
       transition: opacity .9s cubic-bezier(.16, 1, .3, 1), transform .9s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 90ms); }
-    html.mo :is(main > section > *, .cards .card, .pair figure, .phones figure, .sport).in { opacity: 1; transform: none; }
+    html.mo :is(main > section > *, .cards .card, .pair figure, .three figure, .sport).in { opacity: 1; transform: none; }
   }
   /* The logo's signature, drawn by the script under the bar: the ball may rise a little above the logo and the ▶ comes
      in from above, inside the bar. */
@@ -550,7 +551,7 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
   <div class="hero split">
     <div>
       <h1>見ている試合のハイライトを、<em>ひとつの場所に</em></h1>
-      <p class="lead">もうチャンネルをひとつずつ探す必要はありません。Ralentiは、リーグや放送局がYouTubeに公開するハイライトを、フォローしている大会ごとにまとめます。無料、広告なし、アカウント不要。</p>
+      <p class="lead">もうチャンネルをひとつずつ探す必要はありません。Ralentiは、リーグや放送局がYouTubeに公開するハイライトをまとめます。サッカー、バスケットボール、ラグビー、MMAの41大会。無料、広告なし、アカウント不要。</p>
       <div class="get">
         <div class="hv atv">
           <div class="actions"><a class="btn" href="../ralenti.apk">アプリをダウンロード</a><a class="btn ghost" href="#installer">インストール方法</a></div>
@@ -599,24 +600,15 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
     <div class="sports"><div class="sport fb"><h3>サッカー <small>29</small></h3><div class="grp"><h4>5大リーグ</h4><ul><li><a href="match/epl/"><img class="fl" src="../assets/flags/gb-eng.svg" alt="" width="20" height="15">Premier League<i aria-hidden="true">›</i></a></li><li><a href="match/laliga/"><img class="fl" src="../assets/flags/es.svg" alt="" width="20" height="15">LaLiga<i aria-hidden="true">›</i></a></li><li><a href="match/seriea/"><img class="fl" src="../assets/flags/it.svg" alt="" width="20" height="15">Serie A<i aria-hidden="true">›</i></a></li><li><a href="match/bundesliga/"><img class="fl" src="../assets/flags/de.svg" alt="" width="20" height="15">Bundesliga<i aria-hidden="true">›</i></a></li><li><a href="match/ligue1/"><img class="fl" src="../assets/flags/fr.svg" alt="" width="20" height="15">Ligue 1<i aria-hidden="true">›</i></a></li></ul></div><div class="grp"><h4>国内カップ戦</h4><ul><li><a href="match/cdf/"><img class="fl" src="../assets/flags/fr.svg" alt="" width="20" height="15">Coupe de France<i aria-hidden="true">›</i></a></li><li><a href="match/facup/"><img class="fl" src="../assets/flags/gb-eng.svg" alt="" width="20" height="15">FA Cup<i aria-hidden="true">›</i></a></li><li><a href="match/carabao/"><img class="fl" src="../assets/flags/gb-eng.svg" alt="" width="20" height="15">Carabao Cup<i aria-hidden="true">›</i></a></li><li><a href="match/copadelrey/"><img class="fl" src="../assets/flags/es.svg" alt="" width="20" height="15">Copa del Rey<i aria-hidden="true">›</i></a></li><li><a href="match/coppaitalia/"><img class="fl" src="../assets/flags/it.svg" alt="" width="20" height="15">Coppa Italia<i aria-hidden="true">›</i></a></li><li><a href="match/pokal/"><img class="fl" src="../assets/flags/de.svg" alt="" width="20" height="15">DFB-Pokal<i aria-hidden="true">›</i></a></li></ul></div><div class="grp"><h4>欧州カップ戦と代表戦</h4><ul><li><a href="match/ucl/"><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Champions League<i aria-hidden="true">›</i></a></li><li><a href="match/uel/"><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Europa League<i aria-hidden="true">›</i></a></li><li><a href="match/uecl/"><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Conference League<i aria-hidden="true">›</i></a></li><li><a href="match/unl/"><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Nations League<i aria-hidden="true">›</i></a></li></ul></div><div class="grp"><h4>その他のヨーロッパ</h4><ul><li><a href="match/eredivisie/"><img class="fl" src="../assets/flags/nl.svg" alt="" width="20" height="15">Eredivisie<i aria-hidden="true">›</i></a></li><li><a href="match/ligaportugal/"><img class="fl" src="../assets/flags/pt.svg" alt="" width="20" height="15">Liga Portugal<i aria-hidden="true">›</i></a></li><li><a href="match/superlig/"><img class="fl" src="../assets/flags/tr.svg" alt="" width="20" height="15">Süper Lig<i aria-hidden="true">›</i></a></li><li><img class="fl" src="../assets/flags/be.svg" alt="" width="20" height="15">Pro League</li><li><img class="fl" src="../assets/flags/gr.svg" alt="" width="20" height="15">Super League</li></ul></div><div class="grp"><h4>南北アメリカ</h4><ul><li><img class="fl" src="../assets/flags/mx.svg" alt="" width="20" height="15">Liga MX</li><li><a href="match/mls/"><img class="fl" src="../assets/flags/us.svg" alt="" width="20" height="15">MLS<i aria-hidden="true">›</i></a></li><li><img class="fl" src="../assets/flags/ar.svg" alt="" width="20" height="15">Liga Profesional</li><li><a href="match/brasileirao/"><img class="fl" src="../assets/flags/br.svg" alt="" width="20" height="15">Brasileirão<i aria-hidden="true">›</i></a></li></ul></div><div class="grp"><h4>アジアと中東</h4><ul><li><a href="match/saudi/"><img class="fl" src="../assets/flags/sa.svg" alt="" width="20" height="15">Saudi Pro League<i aria-hidden="true">›</i></a></li><li><a href="match/j1/"><img class="fl" src="../assets/flags/jp.svg" alt="" width="20" height="15">J1 League<i aria-hidden="true">›</i></a></li><li><img class="fl" src="../assets/flags/th.svg" alt="" width="20" height="15">Thai League 1</li><li><img class="fl" src="../assets/flags/vn.svg" alt="" width="20" height="15">V.League 1</li><li><span class="fl" aria-hidden="true">🌏</span>ASEAN Cup</li></ul></div></div><div class="side"><div class="sport"><h3>バスケットボール <small>3</small></h3><ul><li><a href="match/nba/"><img class="fl" src="../assets/flags/us.svg" alt="" width="20" height="15">NBA<i aria-hidden="true">›</i></a></li><li><img class="fl" src="../assets/flags/fr.svg" alt="" width="20" height="15">Betclic Élite</li><li><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">EuroLeague</li></ul></div><div class="sport"><h3>ラグビー <small>5</small></h3><ul><li><img class="fl" src="../assets/flags/fr.svg" alt="" width="20" height="15">Top 14</li><li><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Champions Cup</li><li><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Challenge Cup</li><li><span class="fl" aria-hidden="true">🌍</span>Six Nations</li><li><span class="fl" aria-hidden="true">🌍</span>Nations Championship</li></ul></div><div class="sport"><h3>MMA <small>4</small></h3><ul><li><a href="match/ufc/">UFC<i aria-hidden="true">›</i></a></li><li><a href="match/pfl/">PFL<i aria-hidden="true">›</i></a></li><li><a href="match/oktagon/">Oktagon<i aria-hidden="true">›</i></a></li><li><a href="match/cagewarriors/">Cage Warriors<i aria-hidden="true">›</i></a></li></ul></div></div></div>
   </section>
 
-  <section class="split">
-    <div>
-      <h2>スマートフォンでも</h2>
-      <p>同じアプリがAndroidスマートフォンにもインストールできます。フィードは試合を日ごとに並べ、リーグと形式ごとにフィルターできます。試合のページでは、上に動画、下にほかのバージョン。スマートフォンを横にすると全画面で見られます。</p>
+  <section id="explorer">
+    <h2>すべての試合に専用ページ</h2>
+    <p class="measure muted">「さがす」では、すべての試合に専用ページがあります。全バージョン、その長さ、言語、視聴できる国がわかります。カップ戦にはトーナメント表、MMAの大会には対戦カード。14言語に対応。</p>
+    <div class="three">
+      <figure><img class="shot" src="../assets/ja/explorer_coupe.jpg" alt="" loading="lazy" width="960" height="600"><figcaption>カップ戦をラウンドごとに。</figcaption></figure>
+      <figure><img class="shot" src="../assets/ja/explorer_match.jpg" alt="" loading="lazy" width="960" height="600"><figcaption>ひとつの試合と、その全バージョン。</figcaption></figure>
+      <figure><img class="shot" src="../assets/ja/explorer_combat.jpg" alt="" loading="lazy" width="960" height="600"><figcaption>ひとつの試合と、その大会。</figcaption></figure>
     </div>
-    <div class="phones">
-      <figure><img class="shot" src="../assets/ja/tel_fil.jpg" alt="スマートフォンでのRalentiのフィード" loading="lazy" width="540" height="1105"><figcaption>日ごとのフィード。</figcaption></figure>
-      <figure><img class="shot" src="../assets/ja/tel_match.jpg" alt="スマートフォンでの試合のページ：上に動画、下にバージョン" loading="lazy" width="540" height="1105"><figcaption>ひとつの試合と、そのすべてのバージョン。</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="split flip web" id="web">
-    <div>
-      <h2>Web版、インストール不要</h2>
-      <p>SamsungやLGのテレビでは、ブラウザを開いて<code>ralenti.app/tv</code>と入力すると、Ralentiがリモコンで使えます。iPhone、スマートフォン、パソコンでは<code>ralenti.app/web</code>です。</p>
-      <div class="actions"><a class="btn" href="../web/">ralenti.app/webを開く</a></div>
-    </div>
-    <a href="../web/" tabindex="-1"><img class="shot" src="../assets/ja/web.jpg" alt="" loading="lazy" width="1440" height="900"></a>
+    <div class="actions"><a class="btn" href="match/">「さがす」を開く</a></div>
   </section>
 
   <section id="installer">
@@ -690,7 +682,7 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
     </div>
   </section>
 </main>
-<div class="sg-box" data-v="t-8e90685095" data-thanks="ありがとうございます。すべての提案に目を通します。" data-error="送信できませんでした。少したってからもう一度お試しください。" data-sending="送信中…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">翻訳の間違いを見つけたら、よりよい訳を提案</button></p><dialog class="sg" aria-labelledby="sg-t" lang="ja">
+<div class="sg-box" data-v="t-09533b926d" data-thanks="ありがとうございます。すべての提案に目を通します。" data-error="送信できませんでした。少したってからもう一度お試しください。" data-sending="送信中…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">翻訳の間違いを見つけたら、よりよい訳を提案</button></p><dialog class="sg" aria-labelledby="sg-t" lang="ja">
   <form method="dialog" novalidate>
     <div class="sg-head"><h2 id="sg-t">よりよい翻訳を提案する</h2><button type="button" class="sg-x" aria-label="閉じる">×</button></div>
     <label>いまの文（任意）<textarea name="current" dir="auto" maxlength="500" rows="2"></textarea></label>
@@ -797,7 +789,7 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
     const rank = list => list.forEach((el, i) => { el.style.setProperty("--i", Math.min(i, 4)); io.observe(el); });
     document.querySelectorAll("main > section").forEach(s => {
       rank([...s.children]);
-      s.querySelectorAll(".cards, .pair, .phones, .sports").forEach(g => rank([...g.querySelectorAll(":scope > .card, :scope > figure, :scope > .sport, :scope > .side > .sport")]));
+      s.querySelectorAll(".cards, .pair, .three, .sports").forEach(g => rank([...g.querySelectorAll(":scope > .card, :scope > figure, :scope > .sport, :scope > .side > .sport")]));
     });
   }
 </script>

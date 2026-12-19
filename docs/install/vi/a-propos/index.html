@@ -114,6 +114,7 @@
   .card { background: var(--panel); border-radius: var(--radius); padding: 1.4rem 1.4rem .6rem; }
   .card p { color: var(--muted); font-size: 1rem; }
   .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin-top: 2rem; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin: 2rem 0 1.6rem; }
   figure { margin: 0; }
   figcaption { color: var(--muted); font-size: .95rem; margin-top: .6rem; }
   .split > div > p { color: var(--muted); max-width: 32rem; }
@@ -233,9 +234,9 @@
     html.mo .hero > .shot { animation: settle 1.6s cubic-bezier(.16, 1, .3, 1) .2s backwards; }
     @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
     @keyframes settle { from { opacity: 0; transform: scale(1.045); } to { opacity: 1; transform: none; } }
-    html.mo :is(main > section > *, .cards .card, .pair figure, .phones figure, .sport) { opacity: 0; transform: translateY(26px);
+    html.mo :is(main > section > *, .cards .card, .pair figure, .three figure, .sport) { opacity: 0; transform: translateY(26px);
       transition: opacity .9s cubic-bezier(.16, 1, .3, 1), transform .9s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 90ms); }
-    html.mo :is(main > section > *, .cards .card, .pair figure, .phones figure, .sport).in { opacity: 1; transform: none; }
+    html.mo :is(main > section > *, .cards .card, .pair figure, .three figure, .sport).in { opacity: 1; transform: none; }
   }
   /* The logo's signature, drawn by the script under the bar: the ball may rise a little above the logo and the ▶ comes
      in from above, inside the bar. */
@@ -548,7 +549,7 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
 <main class="wrap doc">
 <h1>Giới thiệu Ralenti</h1>
 <h2>Ralenti là gì?</h2>
-<p>Một ứng dụng miễn phí, không quảng cáo, không cần tài khoản, tập hợp <b>video tóm tắt chính thức</b> bóng đá, bóng rổ và bóng bầu dục đăng trên YouTube. Ứng dụng sắp xếp theo trận và theo vòng đấu, và mở phiên bản hợp với bạn: bằng ngôn ngữ của bạn, xem được ở quốc gia của bạn.</p>
+<p>Một ứng dụng miễn phí, không quảng cáo, không cần tài khoản, tập hợp <b>video tóm tắt chính thức</b> bóng đá, bóng rổ, bóng bầu dục và MMA đăng trên YouTube. Ứng dụng sắp xếp theo trận và theo vòng đấu, và mở phiên bản hợp với bạn: bằng ngôn ngữ của bạn, xem được ở quốc gia của bạn.</p>
 <h2>Chỉ nguồn chính thức</h2>
 <p>Ralenti chỉ hiện video do các giải đấu, câu lạc bộ và kênh có bản quyền đăng. Không bao giờ có bản sao, không bao giờ có liên kết lậu. Khi một video tóm tắt chỉ dành cho nước khác, Ralenti nói rõ thay vì tìm cách vượt qua.</p>
 <h2>Dùng ở đâu</h2>

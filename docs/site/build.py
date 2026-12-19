@@ -1884,6 +1884,7 @@ $redirect<style>
   .card { background: var(--panel); border-radius: var(--radius); padding: 1.4rem 1.4rem .6rem; }
   .card p { color: var(--muted); font-size: 1rem; }
   .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin-top: 2rem; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin: 2rem 0 1.6rem; }
   figure { margin: 0; }
   figcaption { color: var(--muted); font-size: .95rem; margin-top: .6rem; }
   .split > div > p { color: var(--muted); max-width: 32rem; }
@@ -2003,9 +2004,9 @@ $device_css
     html.mo .hero > .shot { animation: settle 1.6s cubic-bezier(.16, 1, .3, 1) .2s backwards; }
     @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
     @keyframes settle { from { opacity: 0; transform: scale(1.045); } to { opacity: 1; transform: none; } }
-    html.mo :is(main > section > *, .cards .card, .pair figure, .phones figure, .sport) { opacity: 0; transform: translateY(26px);
+    html.mo :is(main > section > *, .cards .card, .pair figure, .three figure, .sport) { opacity: 0; transform: translateY(26px);
       transition: opacity .9s cubic-bezier(.16, 1, .3, 1), transform .9s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 90ms); }
-    html.mo :is(main > section > *, .cards .card, .pair figure, .phones figure, .sport).in { opacity: 1; transform: none; }
+    html.mo :is(main > section > *, .cards .card, .pair figure, .three figure, .sport).in { opacity: 1; transform: none; }
   }
   /* The logo's signature, drawn by the script under the bar: the ball may rise a little above the logo and the ▶ comes
      in from above, inside the bar. */
@@ -2117,24 +2118,15 @@ $sitebar
     <div class="sports">$coverage</div>
   </section>
 
-  <section class="split">
-    <div>
-      <h2>$phone_t</h2>
-      <p>$phone</p>
+  <section id="explorer">
+    <h2>$mp_t</h2>
+    <p class="measure muted">$mp</p>
+    <div class="three">
+      <figure><img class="shot" src="${shots}explorer_coupe.jpg" alt="" loading="lazy" width="960" height="600"><figcaption>$mp_cap1</figcaption></figure>
+      <figure><img class="shot" src="${shots}explorer_match.jpg" alt="" loading="lazy" width="960" height="600"><figcaption>$mp_cap2</figcaption></figure>
+      <figure><img class="shot" src="${shots}explorer_combat.jpg" alt="" loading="lazy" width="960" height="600"><figcaption>$mp_cap3</figcaption></figure>
     </div>
-    <div class="phones">
-      <figure><img class="shot" src="${shots}tel_fil.jpg" alt="$feed_alt" loading="lazy" width="540" height="1105"><figcaption>$feed_cap</figcaption></figure>
-      <figure><img class="shot" src="${shots}tel_match.jpg" alt="$game_alt" loading="lazy" width="540" height="1105"><figcaption>$game_cap</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="split flip web" id="web">
-    <div>
-      <h2>$web_t</h2>
-      <p>$web</p>
-      <div class="actions"><a class="btn" href="${up}web/">$web_btn</a></div>
-    </div>
-    <a href="${up}web/" tabindex="-1"><img class="shot" src="${shots}web.jpg" alt="" loading="lazy" width="1440" height="900"></a>
+    <div class="actions"><a class="btn" href="match/">$mp_btn</a></div>
   </section>
 
   <section id="installer">
@@ -2238,7 +2230,7 @@ $sitefoot
     const rank = list => list.forEach((el, i) => { el.style.setProperty("--i", Math.min(i, 4)); io.observe(el); });
     document.querySelectorAll("main > section").forEach(s => {
       rank([...s.children]);
-      s.querySelectorAll(".cards, .pair, .phones, .sports").forEach(g => rank([...g.querySelectorAll(":scope > .card, :scope > figure, :scope > .sport, :scope > .side > .sport")]));
+      s.querySelectorAll(".cards, .pair, .three, .sports").forEach(g => rank([...g.querySelectorAll(":scope > .card, :scope > figure, :scope > .sport, :scope > .side > .sport")]));
     });
   }
 </script>
@@ -2577,6 +2569,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "web"))
 import rtl_css  # noqa: E402
 import sitebar  # noqa: E402  (the bar on top of every page)
 import news_texts  # noqa: E402  (the home's timeline, « En bêta, amélioré chaque jour »)
+import home_texts
 import sitefoot  # noqa: E402  (the foot of every page, shared with the match pages)
 import suggest  # noqa: E402  (« Une erreur de traduction ? Propose mieux », not on French pages)
 
@@ -2642,7 +2635,12 @@ def build() -> list[Path]:
         strings.update(zip(("vpn_more", "about", "legal", "privacy"), FOOT[lang]))
         chips = "".join(f'<a href="#i-{d}" data-dev="{d}">{strings["dev_" + d]}</a>' for d in DEVICES)
         coverage = competitions(lang, up, strings, sports, pages)
-        strings["cov"] = strings["cov"].format(n=sum(len(v) for v in sports.values()))
+        count = sum(len(v) for v in sports.values())
+        strings["cov"] = strings["cov"].format(n=count)
+        # The top sentence names the sports and counts, as « Les compétitions »; « Chaque match a sa page » (home_texts).
+        strings["lead"] = home_texts.LEAD[lang].format(n=count)
+        strings.update(zip(("mp_t", "mp", "mp_cap1", "mp_cap2", "mp_cap3", "mp_btn"), home_texts.MP[lang]))
+        strings["mp"] = strings["mp"].format(langs=len(LANGS))
         bar, bar_css = sitebar.site_bar(lang, up)
         # The form on French pages too, without its line: the foot's « Proposer une traduction » opens it (UX, 20 Dec 2026).
         sg, sg_css = suggest.suggest(lang, link=lang != "fr", version=suggest.fingerprint(strings, suggest.T.get(lang)))
