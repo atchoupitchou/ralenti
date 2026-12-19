@@ -943,6 +943,13 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
     # The site's foot, the same on every page (web's sitefoot.py; the user, 20 Dec 2026). The data's sources are on
     # its « Sources des données » page. No form on a French page, and no version read: the pages stay light.
     foot_html, foot_css = sitefoot.site_foot(bar_code(L), "/", suggest=L != "fr", version=None)
+    # Wikipedia's licence (CC BY-SA) asks to be named where its data is shown: one short line above the foot on the
+    # pages made with it — the national cups, MMA, the Süper Lig's calendar (UX, 20 Dec 2026).
+    wiki = ""
+    if any(LEAGUE_SOURCE.get(lg) == "wikipedia.org" or lg == "superlig" for lg in CREDIT):
+        label = "Données :" if L == "fr" else re.search(r"([^.。;>·]+[:：])\s*<a href=\"https://www\.football-data\.org/\"", T("footer", home="")).group(1).strip()
+        name, url = SCORE_SOURCES["wikipedia.org"]
+        wiki = f'<p class="wk">{e(label)} <a href="{url}">{e("Wikipédia (CC BY-SA)" if L == "fr" else name)}</a></p>\n'
     ld_json = "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
                       + "</script>\n" for x in ld)
     # The stylesheet and scripts in shared files (one per language and kind of page, named after their
@@ -957,7 +964,7 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
     if rtl() and body_css:
         css += sitebar._mirror(body_css)
     css += MOTION_CSS  # after the mirror: it sets its own direction for Arabic
-    css += foot_css + "footer.ft { margin-top: 3rem; }\n"  # with its own mirror; our page ends without a margin
+    css += foot_css + "footer.ft { margin-top: 3rem; }\n.wk { color: var(--muted); font-size: .85rem; margin: 2.2rem 0 0; }\n.wk a { color: var(--muted); }\n"  # with its own mirror; our page ends without a margin
     css_url = shared(css, "css")
     js_url = shared(bar_js + ";\n" + PLAYER_JS + ("" if L == "fr" else GEO_JS + sg_js) + ";\n" + TIME_JS, "js")
     out = f"""<!DOCTYPE html>
@@ -984,7 +991,7 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
 {bar_html}
 <div class="wrap">
 {body}
-{sg_html}</div>
+{wiki}{sg_html}</div>
 {foot_html}<script src="{js_url}" defer></script>
 </body>
 </html>
