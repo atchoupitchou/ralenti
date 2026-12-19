@@ -3053,6 +3053,8 @@ def index_page(leagues: list[dict]) -> str:
     if MMA_SHOWN:
         sports.append(names.get("sport_mma", "MMA"))
         extra += ["UFC"] if any(x["league"] == "ufc" for x in MMA_SHOWN) else []
+    if L != "de":  # a list in a sentence: only the first sport keeps its capital (German nouns keep theirs; « MMA » too)
+        sports = sports[:1] + [x if x.isupper() else x[:1].lower() + x[1:] for x in sports[1:]]
     sep, colon = {"ja": ("、", "："), "ar": ("، ", ": "), "fr": (", ", " : ")}.get(L, (", ", ": "))
     desc = ("Ligue 1, Premier League, Ligue des champions… chaque match avec toutes ses versions vidéo, "
             "et celles qui passent en France.") if fr else T("index_desc")
