@@ -959,7 +959,7 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
     css = STYLE + FACTS_CSS + ("" if L == "fr" else TEXTS[L].get("css", ""))
     if rtl():  # the page's mirror under html[dir=rtl] (web/rtl_css.py); the bar brings its own
         css += sitebar._mirror(css)
-    sg_html, sg_css, sg_js = suggest.suggest(bar_code(L), split=True, version=texts_version()) if L != "fr" else ("", "", "")
+    sg_html, sg_css, sg_js = suggest.suggest(bar_code(L), link=False, split=True, version=texts_version()) if L != "fr" else ("", "", "")
     css += bar_css + body_css + sg_css  # in the order they had in the page; the form's mirror is in sg_css
     if rtl() and body_css:
         css += sitebar._mirror(body_css)
