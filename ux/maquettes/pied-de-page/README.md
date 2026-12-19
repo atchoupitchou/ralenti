@@ -22,3 +22,4 @@ web (t17) et android (t1q, pages de match), comme la barre du haut ; 14 langues.
 - Relu en huit langues à 1280 et 390, et sur trois autres pages : aucun débordement. Bon donné.
 - Écarts avec la maquette : Explorer n'a qu'un lien (ancres #football, #basket, #mma, #chercher prêtes chez android t1q, à la sortie du MMA) ; « Une question, un bug ? » remplace deux liens ; « Proposer une meilleure traduction » ; version lue dans version.json ; pages de match plus tard.
 - Captures montrées à l'utilisateur (même document), question de publication posée. **Pas en ligne.**
+- 20 déc. : liens d'Explorer ajoutés (web-pied 2ed1a26 : Football, Basket, MMA, « Chercher un club »), bon. Bloc « Les compétitions » de l'accueil (web-site-mma : MMA, groupe « Coupes nationales ») relu, bon ; montré à l'utilisateur dans le même document. Deux questions de publication en attente.
