@@ -267,8 +267,11 @@ def test_feed_entries():
         items.append((_row(vid, src, title, T(13, 6)), build.dataclasses.replace(c, teams=found[3] or (), stage=None, fixture=found[:3])))
     bout, night = build.group_matches(items)
     assert bout["id"] == "ufc-20261212-ufc-335-charles-oliveira-diego-lopes" and len(bout["videos"]) == 3
-    assert (bout["home"], bout["away"], bout["short"]) == ("Charles Oliveira", "Diego Lopes", ["Oliveira", "Lopes"])
-    assert bout["teams"] == ["mma:charles-oliveira", "mma:diego-lopes"] and bout["kickoff"] == T(12, 12)
+    # the league's own title gives the order, not most titles (and never the page's, the winner first)
+    assert (bout["home"], bout["away"], bout["short"]) == ("Diego Lopes", "Charles Oliveira", ["Lopes", "Oliveira"])
+    assert bout["teams"] == ["mma:diego-lopes", "mma:charles-oliveira"] and bout["kickoff"] == T(12, 12)
+    # without the league's title: the night's name for its main event (« Oliveira vs. Lopes »)
+    assert build.group_matches(items[1:3])[0]["home"] == "Charles Oliveira"
     assert bout["event"] == {"name": "UFC 335", "order": 1, "card": "main", "weight": "LIGHTWEIGHT"}
     assert bout["videos"][2]["embed"] is False  # RMC Sport refuses the embedded player: YouTube opens
     assert night["event"] == {"name": "UFC 335", "night": True} and (night["home"], night["away"], night["teams"]) == ("UFC 335", "", [])

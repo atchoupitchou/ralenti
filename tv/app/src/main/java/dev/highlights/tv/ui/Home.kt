@@ -770,8 +770,10 @@ fun MatchCard(m: Match, v: Video, league: League?, state: UiState, showLeague: B
             // Channel and day for every card; one that only opens in YouTube has the mark on its picture.
             // The channel isolated: « CANAL+ » would read « +CANAL » inside an Arabic line.
             // Tennis: the round and the draw, « Quart de finale · Dames » (its channel is the tournament's own).
-            val line = listOfNotNull(channel?.let { "\u2068$it\u2069" }, LocalContext.current.gameLine(m),
-                LocalContext.current.matchDate(m))
+            // MMA: the night and the weight class alone, « UFC 335 · Poids légers »: with the channel and the day the
+            // line was cut (a row holds several nights, the night's name tells them apart; the day is above).
+            val line = if (m.event != null) listOfNotNull(LocalContext.current.gameLine(m))
+                else listOfNotNull(channel?.let { "\u2068$it\u2069" }, LocalContext.current.gameLine(m), LocalContext.current.matchDate(m))
             Text(line.joinToString(" · "),
                 color = Muted, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }

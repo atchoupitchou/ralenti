@@ -193,6 +193,8 @@ def _mma_match(c, r) -> dict:
          "date": r["published"], "videos": [], "kickoff": kickoff, "teams": [], "event": event}
     if "order" in d:
         event.update({k: d[k] for k in ("order", "card", "weight", "women", "title") if d.get(k)})
+        if d.get("bill"):
+            m["_bill"] = tuple(d["bill"])
     else:
         event["night"] = True
     return m
@@ -214,6 +216,8 @@ def group_matches(items, index: dict | None = None, rejected: list | None = None
             if not any(v["id"] == r["id"] for v in m["videos"]):
                 m["videos"].append(_video(r, c))
                 m.setdefault("_orders", []).append(c.teams)
+                if getattr(SOURCES_BY_KEY.get(r["source"]), "official", False):
+                    m.setdefault("_league_orders", []).append(c.teams)
             continue
         if c.league in TENNIS:  # no game without the draw's: the names as written are no keys
             found = tennis_fixture(index or {}, c.league, c, r["published"])
@@ -264,8 +268,11 @@ def group_matches(items, index: dict | None = None, rejected: list | None = None
     for m in matches:  # display the order most versions use (home team first)
         orders = m.pop("_orders")
         if m["league"] in MMA:
-            if orders[0]:  # a bout: the two fighters, in the order most titles give them
-                a, b = max(orders, key=orders.count)
+            own, bill = m.pop("_league_orders", None), m.pop("_bill", None)
+            if orders[0]:
+                # A bout: the bill's order (UX: the result stays hidden, and the page writes the winner first) —
+                # the league's own title, else the night's name or the card as announced, else most titles.
+                a, b = own[0] if own else bill or max(orders, key=orders.count)
                 m["home"], m["away"] = a, b
                 m["short"] = [mma.surname(a), mma.surname(b)]
                 m["teams"] = [f"mma:{mma.slug(a)}", f"mma:{mma.slug(b)}"]

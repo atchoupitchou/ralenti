@@ -116,7 +116,8 @@ fun Context.mmaLine(m: dev.highlights.tv.data.Match): String? {
         "LIGHT_HEAVYWEIGHT" -> R.string.w_light_heavyweight; "HEAVYWEIGHT" -> R.string.w_heavyweight
         "CATCHWEIGHT" -> R.string.w_catchweight; else -> null
     }
-    return listOfNotNull("\u2068${e.name}\u2069", weight?.let(::getString)).joinToString(" · ")
+    // « UFC Fight Night: Adesanya vs. Kopylov » is « UFC Fight Night » here: the card's title already names the two (UX).
+    return listOfNotNull("\u2068${e.name.substringBefore(":").trim()}\u2069", weight?.let(::getString)).joinToString(" · ")
 }
 
 /** A tennis game's round and draw, « Quart de finale · Dames »: the cards' line, where the channel would be (UX). */

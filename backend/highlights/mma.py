@@ -294,6 +294,12 @@ def games(db, league: str, now: datetime, fetch=wikitext) -> list[tuple]:
     ts = int(now.timestamp())
     lo, hi = now - timedelta(days=DAYS_BEFORE + DAYS_AFTER), now + timedelta(days=DAYS_AHEAD)
     out, seen = [], set()
+    old = {}
+    try:
+        for i, d in db.execute("SELECT id, details FROM ext_matches WHERE league=?", (league,)):
+            old[i] = json.loads(d) if d else {}
+    except Exception:
+        pass
     for title in pages(league, now):
         try:
             listing = fetch(title)
@@ -327,6 +333,19 @@ def games(db, league: str, now: datetime, fetch=wikitext) -> list[tuple]:
                 if b["title"]:
                     d["title"] = True
                 bid = f"{eid}-{'-'.join(sorted((slug(b['a']), slug(b['b']))))}"
+                # The bill's order (UX, 19 Dec 2026): once fought, the page writes the winner first, which would
+                # give the result away. The night's name for its main event (« Adesanya vs. Kopylov »), else the
+                # card as it was announced, read before the night and kept; never the results' order.
+                bill = old.get(f"{league}:{bid}", {}).get("bill")
+                sides = [norm(s).split() for s in re.split(r"\bvs\.?\s", n["name"].partition(":")[2])]
+                if b["order"] == 1 and len(sides) == 2 and all(sides):
+                    first = [x for x in (b["a"], b["b"]) if sides[0][-1] in norm(x).split()]
+                    if len(first) == 1:
+                        bill = [first[0], b["b"] if first[0] == b["a"] else b["a"]]
+                if "result" not in b:
+                    bill = bill or [b["a"], b["b"]]
+                if bill and sorted(bill) == sorted((b["a"], b["b"])):
+                    d["bill"] = bill
                 out.append((bid, kickoff, None, None, [b["a"]], [b["b"]], "FINISHED" if "result" in b else None,
                             None, None, d))
     if not out:
