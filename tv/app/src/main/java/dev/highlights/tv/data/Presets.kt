@@ -17,11 +17,21 @@ private val BUILT_IN = mapOf(
 private val BUILT_IN_HOME = mapOf(
     "GB" to listOf("epl", "facup"), "ES" to listOf("laliga", "copadelrey"), "IT" to listOf("seriea", "coppaitalia"),
     "DE" to listOf("bundesliga", "pokal"), "FR" to listOf("ligue1", "cdf"), "TH" to listOf("thaileague"), "VN" to listOf("vleague"),
-    "MX" to listOf("ligamx"), "US" to listOf("mls", "nba"), "CA" to listOf("mls", "nba"), "BR" to listOf("brasileirao"),
+    "MX" to listOf("ligamx"), "US" to listOf("mls", "nba", "nhl", "nfl"), "CA" to listOf("mls", "nba", "nhl", "nfl"),
+    "BR" to listOf("brasileirao"),
     "AR" to listOf("lpf"), "PT" to listOf("ligaportugal"), "NL" to listOf("eredivisie"),
     "TR" to listOf("superlig"), "SA" to listOf("saudi"), "BE" to listOf("proleague"), "GR" to listOf("gsl"),
     "JP" to listOf("j1"),
 )
+
+/** North America's leagues (the user, 20 Dec 2026: « oui, un groupe Amérique du Nord »): one group in Settings, in
+ *  this order whatever their sport, and their games read away @ home. As /web's and /tv's NORTH_AMERICA. */
+val NORTH_AMERICA = listOf("nba", "nhl", "nfl")
+
+/** The leagues of [all] that make the « Amérique du Nord » group, in its order; none when only one is there (the
+ *  NBA alone stays with basketball, as before the NHL and the NFL). */
+fun <T> northAmerica(all: List<T>, key: (T) -> String): List<T> =
+    NORTH_AMERICA.mapNotNull { k -> all.firstOrNull { key(it) == k } }.takeIf { it.size > 1 }.orEmpty()
 
 /** [leagues]: the home rows in order. [added]: the country's leagues the preset itself lacks. */
 class PresetPlan(val leagues: List<String>, val added: List<String>)
