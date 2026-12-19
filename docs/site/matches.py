@@ -419,7 +419,8 @@ STADIUM_TZ = {"ligue1": "Europe/Paris", "epl": "Europe/London", "laliga": "Europ
               "bundesliga": "Europe/Berlin", "eredivisie": "Europe/Amsterdam", "ligaportugal": "Europe/Lisbon",
               "brasileirao": "America/Sao_Paulo", "proleague": "Europe/Brussels", "superlig": "Europe/Istanbul",
               "gsl": "Europe/Athens", "saudi": "Asia/Riyadh", "j1": "Asia/Tokyo", "cdf": "Europe/Paris",
-              "facup": "Europe/London", "carabao": "Europe/London", "copadelrey": "Europe/Madrid", "coppaitalia": "Europe/Rome"}  # MLS: several zones, none
+              "facup": "Europe/London", "carabao": "Europe/London", "copadelrey": "Europe/Madrid", "coppaitalia": "Europe/Rome",
+              "pokal": "Europe/Berlin"}  # MLS: several zones, none
 TZ_TEXTS = {  # the time shown: the reader's, the stadium's; then the buttons' labels
     "fr": ("ton heure", "heure du stade", "Afficher l’heure du stade", "Afficher ton heure"),
     "en": ("your time", "stadium time", "Show stadium time", "Show your time"),
@@ -2680,7 +2681,7 @@ BADGES = {"ligue1": ("L1", "#091C3E", "France"), "epl": ("PL", "#3D195B", "Angle
           "nba": ("NBA", "#1D428A", "États-Unis"),
           "cdf": ("CdF", "#0B2A6F", "France"), "facup": ("FA", "#C8102E", "Angleterre"),
           "carabao": ("EFL", "#00A651", "Angleterre"), "copadelrey": ("CdR", "#B8001F", "Espagne"),
-          "coppaitalia": ("CI", "#00704A", "Italie")}
+          "coppaitalia": ("CI", "#00704A", "Italie"), "pokal": ("DFB", "#1A8F3C", "Allemagne")}
 CUPS = {"ucl", "uel", "uecl", "unl"}
 
 INDEX_CSS = """
@@ -2810,7 +2811,7 @@ FIND_JS = """(function () {
 })();"""
 
 
-CUP_NEAR = {"fr": "cdf", "en": "facup", "es": "copadelrey", "it": "coppaitalia"}  # the cup of the page's country (as NEAR)
+CUP_NEAR = {"fr": "cdf", "en": "facup", "es": "copadelrey", "it": "coppaitalia", "de": "pokal"}  # the cup of the page's country (as NEAR)
 
 
 def index_page(leagues: list[dict]) -> str:
@@ -2983,9 +2984,9 @@ DOTS = {"ligue1": "#DAE025", "epl": "#A35CFF", "laliga": "#FF4B44", "seriea": "#
         "eredivisie": "#FF7A1A", "ligaportugal": "#3FA34D", "brasileirao": "#2BC46B", "ucl": "#5B7BFF",
         "uel": "#F68E1F", "uecl": "#22C55E", "unl": "#6F8CFF", "superlig": "#FF4A55", "mls": "#4F7DFF",
         "saudi": "#2FBF71", "j1": "#FF4D5E", "nba": "#C9082A", "cdf": "#7FA2FF", "facup": "#FF6B7F",
-        "carabao": "#39D98A", "copadelrey": "#FF8A7A", "coppaitalia": "#4FD1A5"}
+        "carabao": "#39D98A", "copadelrey": "#FF8A7A", "coppaitalia": "#4FD1A5", "pokal": "#8FE06A"}
 ORDER = ["ligue1", "epl", "laliga", "seriea", "bundesliga", "eredivisie", "ligaportugal", "superlig", "brasileirao", "mls",
-         "saudi", "j1", "ucl", "uel", "uecl", "unl", "cdf", "facup", "carabao", "copadelrey", "coppaitalia", "nba"]
+         "saudi", "j1", "ucl", "uel", "uecl", "unl", "cdf", "facup", "carabao", "copadelrey", "coppaitalia", "pokal", "nba"]
 
 
 def team_id(league: str, key: str) -> str:

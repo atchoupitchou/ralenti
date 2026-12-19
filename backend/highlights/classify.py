@@ -448,17 +448,20 @@ def tennis(title: str, source: Source, duration: int | None) -> Classified | Non
 # unnamed on the cup's own channel. Their clubs come from every division: the classifier names no team, the
 # tie is found among the cup's fixtures (cups.resolve, in build._classified_videos).
 NATIONAL = {
-    "facup": ["fa cup", "emirates fa cup", "facup", "emiratesfacup"],
-    "carabao": ["carabao cup", "carabao", "carabaocup", "efl cup"],
-    "copadelrey": ["copa del rey", "copadelrey", "copadelreymapfre", "coupe du roi"],
-    "coppaitalia": ["coppa italia", "coppaitalia", "coppa italia frecciarossa", "coupe d italie"],
-    "cdf": ["coupe de france", "coupedefrance"],
+    "facup": ["fa cup", "emirates fa cup", "facup", "emiratesfacup", "كاس الاتحاد الانجليزي"],
+    "carabao": ["carabao cup", "carabao", "carabaocup", "efl cup", "كاس الرابطه الانجليزيه", "كاس كاراباو", "คาราบาว คัพ"],
+    "copadelrey": ["copa del rey", "copadelrey", "copadelreymapfre", "coupe du roi", "كاس ملك اسبانيا"],
+    "coppaitalia": ["coppa italia", "coppaitalia", "coppa italia frecciarossa", "coupe d italie", "copa italia",
+                    "copa de italia", "italian cup", "كاس ايطاليا", "κυπελλο ιταλιας"],
+    "cdf": ["coupe de france", "coupedefrance", "copa de francia", "french cup", "كاس فرنسا"],
+    "pokal": ["dfb pokal", "dfbpokal", "dfb cup", "german cup", "coupe d allemagne", "copa de alemania", "copa alemana",
+              "كاس المانيا", "κυπελλο γερμανιας"],
 }
 _NATIONAL_RE = {cup: _phrase_re(kws) for cup, kws in NATIONAL.items()}
-_NATIONAL_TERMS = {kw for kws in NATIONAL.values() for kw in kws} | set(_CUP_TERMS) | {"efl", "more"}
+_NATIONAL_TERMS = {kw for kws in NATIONAL.values() for kw in kws} | set(_CUP_TERMS) | {"efl", "more", "pokal", "كاس", "κυπελλο"}
 # Other cups that share a name, the women's and youth cups, draws, shoot-outs shown whole, live shows.
 _NATIONAL_REJECT_RE = _phrase_re([r for r in _REJECTS if r not in _NATIONAL_TERMS] + [
-    "chang fa cup", "chang", "scottish", "scottish cup", "scottish league cup", "premier league cup", "fa trophy",
+    "full game", "full match", "re live", "relive", "in voller lange", "chang fa cup", "chang", "ofb cup", "ofb pokal", "uniqa", "landespokal", "scottish", "scottish cup", "scottish league cup", "premier league cup", "fa trophy",
     "fa vase", "fa youth cup", "womens fa cup", "adobe", "copa de la reina", "copadelareina", "reina", "juvenil",
     "primera federacion", "primerafederacion", "segunda federacion", "futsal", "futbol sala", "supercopa",
     "draw", "sorteo", "tirage", "tirage au sort", "sorteggio", "shootout", "penalty shootout", "unedited",
@@ -518,6 +521,8 @@ def classify(title: str, source: Source, *, duration: int | None = None,
                             source, duration, audio_lang, published)
     if cup_game is not False:
         return cup_game
+    if source.cups_only:
+        return None
     if source.only:
         if duration is not None and not _CLUB_MIN <= duration <= _CLUB_MAX:
             return None

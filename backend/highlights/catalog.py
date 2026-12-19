@@ -41,13 +41,15 @@ LEAGUES = [
     {"key": "uecl", "name": "Conference League", "sport": "football", "color": "#16A34A"},
     {"key": "unl", "name": "Nations League", "sport": "football", "color": "#1E3A8A"},
     {"key": "aseancup", "name": "ASEAN Cup", "sport": "football", "color": "#0B6E4F"},
-    # The national cups of the big five (the user, 19 Dec 2026; no German cup until a channel of it can be
-    # embedded): their ties come from Wikipedia's season pages (cups.py), a video joins one by its clubs' names.
+    # The national cups of the big five (the user, 19 Dec 2026), the DFB-Pokal among them although its own channel
+    # refuses the embedded player (« ralenti enverra vers youtube, aucun problème avec cela »): their ties come
+    # from Wikipedia's season pages (cups.py), a video joins one by its clubs' names.
     {"key": "facup", "name": "FA Cup", "sport": "football", "color": "#C8102E"},
     {"key": "carabao", "name": "Carabao Cup", "sport": "football", "color": "#00A650"},
     {"key": "copadelrey", "name": "Copa del Rey", "sport": "football", "color": "#B8860B"},
     {"key": "coppaitalia", "name": "Coppa Italia", "sport": "football", "color": "#00794C"},
     {"key": "cdf", "name": "Coupe de France", "sport": "football", "color": "#1F3A93"},
+    {"key": "pokal", "name": "DFB-Pokal", "sport": "football", "color": "#1A8F3C"},
     # Rugby union: only counted when the title names the competition, or on its own channel.
     {"key": "top14", "name": "Top 14", "sport": "rugby", "color": "#0B3D91"},
     {"key": "championscup", "name": "Champions Cup", "sport": "rugby", "color": "#00205B"},
@@ -107,6 +109,9 @@ class Source:
     # A club's channel kept for one competition only ("ucl"): everything else it posts is dropped,
     # and so are its vlogs, warm-ups and interviews that name the competition (see classify).
     only: tuple = field(default_factory=tuple)
+    # A broadcaster followed for the national cups alone (the foreign rights holders of scope's table): what it
+    # posts of the leagues is left out, until someone decides to follow it for them too.
+    cups_only: bool = False
     # False when the channel's videos are refused by the embedded player although the API calls them embeddable
     # (error 150 on playing): the apps then send them to YouTube straight away. Checked from France on 14 Dec 2026,
     # three recent videos per channel, all refused (UX's « prêt pour Wiloo » report, point 2).
@@ -146,6 +151,19 @@ SOURCES = [
     Source("facup", "The Emirates FA Cup", "UCChcWqwYXCEs657MQ00qVWA", "en", "INT", ("facup",), True),
     Source("efl", "EFL", "UCCmo_NIuQR5eU4AvBa6sEQQ", "en", "INT", ("carabao",), True),
     Source("rfef", "RFEF", "UCQBxzdEPXjy05MtpfbdtMxQ", "es", "INT", ("copadelrey",), True),
+    # The cups' domestic and foreign broadcasters (the user, 19 Dec 2026: « de leur diffuseur domestique, mais
+    # également des diffuseurs étrangers »; scope's table in perimetre/AJOUTS.md). The DFB's and France TV's
+    # videos refuse the embedded player: they open in YouTube. Sky Sport DE refuses it video by video
+    # (status.embeddable, read for every video).
+    Source("germanfootball", "German Football", "UC7am34-1rGU_ky1vWYnoOJQ", "en", "INT", ("pokal",), True, embed=False),
+    Source("francetv", "France tv sport", "UCRm-DLbhzojKd10edotYxMg", "fr", "FR", ("cdf",), embed=False),
+    # TNT Sports Football (UC4i_9WvfPRTuRWEaWyfKuFw) is left out: for the men's FA Cup it posts one compilation
+    # per round (27 min), which belongs to no tie; its per-game summaries are the women's cup.
+    Source("beinnz", "beIN SPORTS NZ", "UCHb1M5Q_v4O42HP8s-ysP0A", "en", "NZ", ("facup", "carabao"), cups_only=True),
+    Source("espndeportes", "ESPN Deportes", "UC08mnbiC4FykqpHqbEWgFcg", "es", "US", ("carabao", "copadelrey"),
+           cups_only=True),
+    Source("espnmx", "ESPN MX", "UC4vmPjKs8tJM0HMd9JmgZ-g", "es", "MX", ("carabao", "pokal"), cups_only=True),
+    Source("lequipe", "L'ÉQUIPE", "UCyIV8rkza5Uk_sJIhqilBvQ", "fr", "FR", ("pokal",), cups_only=True),
     Source("stansport", "Stan Sport", "UC0jPwNs4B7yJySNewHan5hQ", "en", "AU", ("epl",)),
     Source("beinau", "beIN SPORTS Australia", "UCsY7UM8d2sGHhWP_nj7WYjQ", "en", "AU",
            ("laliga", "seriea", "bundesliga")),
@@ -320,6 +338,8 @@ SHORT_NAMES = {
     "skypl": "Sky Sports PL",
     "nbcsports": "NBC Sports",
     "golazo": "CBS Golazo",
+    "germanfootball": "DFB", "francetv": "France tv", "beinnz": "beIN NZ",
+    "espndeportes": "ESPN Deportes", "espnmx": "ESPN MX", "lequipe": "L'Équipe",
     "beinusa": "beIN US",
     "espnfc": "ESPN FC",
     "daznfootball": "DAZN",

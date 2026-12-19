@@ -1,4 +1,4 @@
-"""The national cups of the big five (the user, 19 Dec 2026): their rounds, ties, scores, shoot-outs, dates and
+"""The national cups of the big five, the DFB-Pokal among them (the user, 19 Dec 2026): their rounds, ties, scores, shoot-outs, dates and
 each club's division, read from Wikipedia's season pages as the tennis draws are (scope's sheet,
 perimetre/methodes/fiches/coupes.md). football-data.org's free plan has none of them.
 
@@ -21,12 +21,15 @@ CUPS = {
     "copadelrey": ("en", "{a}–{b2} Copa del Rey", "laliga", "Europe/Madrid"),
     "coppaitalia": ("en", "{a}–{b2} Coppa Italia", "seriea", "Europe/Rome"),
     "cdf": ("fr", "Coupe de France de football {a}-{b}", "ligue1", "Europe/Paris"),
+    # The German page (scope's sheet): the English one has no division, and its bold is not the club through.
+    "pokal": ("de", "DFB-Pokal {a}/{b2}", "bundesliga", "Europe/Berlin"),
 }
 # A division's level, as the English pages give it after each club « (3) », to the short name the pages show.
 TIERS = {
     "epl": {1: "PL", 2: "Champ.", 3: "L1", 4: "L2", 5: "NL"},
     "laliga": {1: "LaLiga", 2: "LaLiga 2", 3: "1ª RFEF", 4: "2ª RFEF", 5: "3ª RFEF"},
     "seriea": {1: "Serie A", 2: "Serie B", 3: "Serie C"},
+    "bundesliga": {1: "BL", 2: "2. BL", 3: "3. Liga", 4: "RL", 5: "OL", 6: "VL"},
     # 2026-27 (the English page's own words): Ligue 3, then N1 (47 clubs), N2 (82), the regional leagues R1 to R3
     # (« the eighth tier (Régional 3) »), the departmental ones below.
     "ligue1": {1: "L1", 2: "L2", 3: "L3", 4: "N1", 5: "N2", 6: "R1", 7: "R2", 8: "R3", 9: "D1", 10: "D2", 11: "D3"},
@@ -36,6 +39,8 @@ FR_LEVELS = {"L1": 1, "L2": 2, "L3": 3, "N1": 4, "N2": 5, "R1": 6, "R2": 7, "R3"
 
 _ROUNDS = [  # a heading, lowered -> the stage; the first that fits
     (r"^(?:the )?finale?$", "FINAL"),
+    (r"^halbfinale$", "SEMI_FINALS"), (r"^viertelfinale$", "QUARTER_FINALS"), (r"^achtelfinale$", "LAST_16"),
+    (r"^2\. (?:haupt)?runde$", "LAST_32"), (r"^1\. (?:haupt)?runde$", "LAST_64"),
     (r"^(?:semi-?finals?|demi-finales?)$", "SEMI_FINALS"),
     (r"^(?:quarter-?finals?|quarts de finale)$", "QUARTER_FINALS"),
     (r"^(?:round of 16|huitièmes de finale)$", "LAST_16"),
@@ -101,10 +106,14 @@ def _templates(text: str, name: str):
                 i += 1
         parts.append(text[start:i - 2])
         fields = {}
+        n = 0
         for p in parts:
             k, sep, v = p.partition("=")
-            if sep:
+            if sep and re.fullmatch(r"[\w .\-]+", k.strip()):
                 fields[k.strip().lower()] = v.strip()
+            else:  # a field without a name takes the next number (« {{OneLegResult|6=…|[[Club]] (V)|4=… »)
+                n += 1
+                fields.setdefault(str(n), p.strip())
         yield m.start(), fields
 
 
@@ -133,6 +142,8 @@ def _club(cell: str, cup: str) -> dict | None:
     m = re.search(r"\s*\(([^()]*)\)\s*$", text)
     if m and " or " not in text and " ou " not in text:
         mark = m.group(1).strip()
+        if mark in _ROMAN:  # the German page: « (III) »
+            mark = str(_ROMAN[mark])
         if mark.isdigit():
             level = int(mark)
             tier = TIERS[country].get(level)
@@ -145,14 +156,28 @@ def _club(cell: str, cup: str) -> dict | None:
     return {"name": text, "tier": tier, "level": level, "won": won}
 
 
+_ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7}
+
+
 def _score(s: str) -> tuple[int, int] | None:
-    m = re.search(r"(\d+)\s*[–\-−]\s*(\d+)", _plain(s or ""))
+    m = re.search(r"(\d+)\s*[–\-−:]\s*(\d+)", _plain(s or ""))
     return (int(m.group(1)), int(m.group(2))) if m else None
 
 
 def _kickoff(f: dict, cup: str) -> tuple[int, bool] | None:
     """(epoch seconds, whether the hour is known). A range of days (« 5–7 January 2027 ») is its first day."""
     zone = ZoneInfo(CUPS[cup][3])
+    if CUPS[cup][0] == "de":  # « Fr., 21.08.2026, 18:00 Uhr »; « 02./03.02.2027 » while the day is not set
+        text = _plain(f.get("6", ""))
+        d = re.search(r"(\d{1,2})\.(?:/\d{1,2}\.)?\s*(\d{1,2})\.\s*(\d{4})", text)
+        if not d:
+            return None
+        t = re.search(r"(\d{1,2}):(\d{2})", text[d.end():])
+        try:
+            return (int(datetime(int(d.group(3)), int(d.group(2)), int(d.group(1)), int(t.group(1)) if t else 12,
+                                 int(t.group(2)) if t else 0, tzinfo=zone).timestamp()), bool(t))
+        except ValueError:
+            return None
     raw = f.get("date", "")
     d = re.search(r"\{\{\s*[Dd]ate(?:\s+sport)?\s*\|\s*(\d+)\s*\|\s*([^|}]+?)\s*\|\s*(\d{4})", raw)
     if d:
@@ -208,10 +233,10 @@ def slug(name: str) -> str:
 def parse(wikitext: str, cup: str, year: int) -> list[dict]:
     """Every tie of the page: {"id", "stage", "leg", "kickoff", "timed", "home", "away" (see _club), "score",
     "pens", "aet"}. A tie whose clubs are not both known keeps "open" sides and no id of its own clubs."""
-    fr = CUPS[cup][0] == "fr"
+    fr, de = CUPS[cup][0] == "fr", CUPS[cup][0] == "de"
     heads = [(m.start(), len(m.group(1)), m.group(2)) for m in re.finditer(r"^(={2,6})\s*(.*?)\s*=+\s*$", wikitext, re.M)]
     games, seen = [], {}
-    for pos, f in _templates(wikitext, "Feuille de match" if fr else r"Football ?box"):
+    for pos, f in _templates(wikitext, "Feuille de match" if fr else "OneLegResult" if de else r"Football ?box"):
         stack: dict[int, str] = {}
         for hp, lvl, title in heads:
             if hp > pos:
@@ -226,8 +251,8 @@ def parse(wikitext: str, cup: str, year: int) -> list[dict]:
             continue
         leg = next((n for t in titles for n, w in ((1, "first leg"), (2, "second leg"), (1, "match aller"), (2, "match retour"))
                     if _plain(t).lower() == w), None)
-        home = _club(f.get("équipe 1" if fr else "team1", ""), cup)
-        away = _club(f.get("équipe 2" if fr else "team2", ""), cup)
+        home = _club(f.get("équipe 1" if fr else "1" if de else "team1", ""), cup)
+        away = _club(f.get("équipe 2" if fr else "4" if de else "team2", ""), cup)
         when = _kickoff(f, cup)
         if not when or not home or not away:
             if not (home or away):
@@ -236,6 +261,12 @@ def parse(wikitext: str, cup: str, year: int) -> list[dict]:
         score = _score(f.get("score", ""))
         pens = _score(f.get("score tab" if fr else "penaltyscore", ""))
         aet = bool(f.get("aet")) or bool(re.search(r"a\.e\.t|a\.p\.", f.get("score", ""), re.I)) or bool(pens)
+        if de:  # « 1:1 n. V. (1:1, 0:0)<br /><small>(4:5 i. E.)</small> »: the score first, the shoot-out before « i. E. »
+            res = _plain(f.get("3", "").replace("&nbsp;", " "))
+            score = _score(res)
+            m = re.search(r"(\d+):(\d+)\s*i\.\s*E\.", res)
+            pens = (int(m.group(1)), int(m.group(2))) if m else None
+            aet = bool(re.search(r"n\.\s*V\.", res)) or bool(pens)
         names = [x.get("name") or x.get("open") if x else "?" for x in (home, away)]
         gid = f"{year}-{stage}-{slug(names[0])}-{slug(names[1])}" + (f"-{leg}" if leg else "")
         if gid in seen:  # a replay, or the box written twice: the later one
@@ -273,7 +304,10 @@ def key(cup: str, name: str) -> str:
         if forms & {_norm(a) for a in aliases}:
             return f"{country}:{k}"
     # « Clermont Foot 63 », « FC Versailles 78 », « FC Rouen 1899 »: the name without its number (UX)
-    return "club:" + (" ".join(w for w in name.split() if not w.isdigit()) or name)
+    words = name.split()
+    while len(words) > 1 and words[-1].isdigit():  # a number at the end only: « TSV 1860 München » keeps its own
+        words.pop()
+    return "club:" + " ".join(words)
 
 
 def spellings(club_key: str, name: str) -> tuple[set[str], set[str]]:

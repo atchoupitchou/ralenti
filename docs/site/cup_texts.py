@@ -2,20 +2,26 @@
 the words of their pages, in the site's fourteen languages. The rounds' names are the app's (strings.xml,
 stage_last_64…), kept the same here."""
 
-CUPS = ("cdf", "facup", "carabao", "copadelrey", "coppaitalia")
+CUPS = ("cdf", "facup", "carabao", "copadelrey", "coppaitalia", "pokal")
 
 # French: the name, its article (matches.LEAGUES)
 FR_NAMES = {"cdf": ("Coupe de France", "la "), "facup": ("FA Cup", "la "), "carabao": ("Carabao Cup", "la "),
-            "copadelrey": ("Coupe du Roi", "la "), "coppaitalia": ("Coupe d’Italie", "la ")}
+            "copadelrey": ("Coupe du Roi", "la "), "coppaitalia": ("Coupe d’Italie", "la "), "pokal": ("Coupe d’Allemagne", "la ")}
 _OWN = {"cdf": "Coupe de France", "facup": "FA Cup", "carabao": "Carabao Cup", "copadelrey": "Copa del Rey",
-        "coppaitalia": "Coppa Italia"}
+        "coppaitalia": "Coppa Italia", "pokal": "DFB-Pokal"}
 _ART = {"en": "the ", "es": "la ", "pt": "a ", "pt-br": "a ", "de": "der ", "it": "la ", "nl": "de "}
 # language -> cup -> (name, the name with its article, as matches.league_names): the cups keep their own names
 NAMES = {lang: {cup: (n, _ART.get(lang, "") + n) for cup, n in _OWN.items()}
          for lang in ("en", "es", "pt", "pt-br", "de", "it", "nl", "tr", "ja", "th", "vi", "el", "ar")}
 NAMES["de"].update({"cdf": ("Coupe de France", "der Coupe de France"), "carabao": ("Carabao Cup", "des Carabao Cup"),
                     "facup": ("FA Cup", "des FA Cup"), "copadelrey": ("Copa del Rey", "der Copa del Rey"),
-                    "coppaitalia": ("Coppa Italia", "der Coppa Italia")})
+                    "coppaitalia": ("Coppa Italia", "der Coppa Italia"), "pokal": ("DFB-Pokal", "des DFB-Pokals")})
+for _l, _a in (("en", "the "), ("es", "la "), ("pt", "a "), ("pt-br", "a "), ("it", "la "), ("nl", "de ")):
+    NAMES[_l]["pokal"] = ("DFB-Pokal", _a + "DFB-Pokal")
+NAMES["es"]["pokal"] = ("Copa de Alemania", "la Copa de Alemania")
+NAMES["pt"]["pokal"] = ("Taça da Alemanha", "a Taça da Alemanha")
+NAMES["pt-br"]["pokal"] = ("Copa da Alemanha", "a Copa da Alemanha")
+NAMES["it"]["pokal"] = ("Coppa di Germania", "la Coppa di Germania")
 NAMES["pt"]["copadelrey"] = ("Taça do Rei", "a Taça do Rei")
 NAMES["pt"]["coppaitalia"] = ("Taça de Itália", "a Taça de Itália")
 NAMES["pt"]["cdf"] = ("Taça de França", "a Taça de França")
