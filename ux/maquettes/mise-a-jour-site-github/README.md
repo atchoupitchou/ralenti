@@ -6,10 +6,8 @@ ralenti.app et la page github. »
 
 Document montré : https://claude.ai/artifact/1V7wXnTRwcA3ZMY6eb9pZW (`index.html` ici en est la copie).
 
-**État : montrée, PAS validée. Rien n'est confié.** Deux questions en attente :
-1. Accueil : retirer « Aussi sur téléphone » et « La version web », mettre à la place une section
-   « Chaque match a sa page » (Explorer).
-2. GitHub : le texte proposé (bandeau About, haut du README, tableau, sources).
+**État au 20 déc. : validée.** L'utilisateur : « oui pour l'accueil et pour github, 100+ channels aussi. en revanche, on peut encore compter les sports aisément, on va quand même pas à arrondir à l'ordre de grandeur supérieur, ça n'aurait aucun sens. »
+Donc : accueil comme proposé (deux sections retirées, « Chaque match a sa page ») ; GitHub : « 40+ competitions (and counting) · 100+ official channels · 4 sports ». Confié à web (t17, site) et à android (t1q, README, bandeau About, captures). Les captures du site passent devant l'utilisateur avant la mise en ligne.
 
 ## Périmé au 20 déc.
 
