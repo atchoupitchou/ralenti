@@ -95,7 +95,7 @@ NATIONAL_CUPS = ("facup", "carabao", "copadelrey", "coppaitalia", "cdf", "pokal"
 # The national cups' pages (ux/maquettes/coupes, the user's yes of 19 Dec 2026), from Wikipedia's season pages
 # (cups.py): held until the site knows how to show them — step 1 is the feed alone (the user, 19 Dec 2026:
 # « oui, publie les coupes »). Opening them: CUP_PAGES = True.
-CUP_PAGES = False
+CUP_PAGES = True
 if CUP_PAGES:
     EXT_PAGES.update({cup: "wikipedia.org" for cup in NATIONAL_CUPS})
 # Games kept, pages not yet (the Nations League was until its rounds were cut by league A to D; opened 14 Dec 2026,

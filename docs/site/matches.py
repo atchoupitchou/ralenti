@@ -2911,6 +2911,8 @@ def index_page(leagues: list[dict]) -> str:
     def line(x: dict) -> str:
         lg = x["league"]
         cs = [c for c in x["current"] if not moved(c, x["current"])]
+        if lg in CUP.CUPS:  # a cup's round may be spread over weeks: none of its ties is a game put off
+            cs = x["current"]
         tag = f'<i>{e(home_tag)}</i>' if x in near or CUP_NEAR.get(L) == lg else ""
         if cs:
             soon = any(c["status"] in ("SCHEDULED", "TIMED", "IN_PLAY", "PAUSED") and when(c["date"]) < now + timedelta(days=7)
