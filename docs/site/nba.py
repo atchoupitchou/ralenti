@@ -126,13 +126,13 @@ def sigle(key: str, big: bool = False) -> str:
     if not t:
         return ""
     style = f"background:{t[2]};color:{t[3]}" + ("" if big else f";box-shadow:inset 0 -3px 0 {t[4]}")
-    return f'<span class="sg{" big" if big else ""}" style="{style}" aria-hidden="true">{key}</span>'
+    return f'<span class="tri{" big" if big else ""}" style="{style}" aria-hidden="true">{key}</span>'
 
 
 CSS = """
-.sg { display: inline-block; box-sizing: border-box; min-width: 30px; padding: 5px 3px 7px; border-radius: 4px; text-align: center;
+.tri { display: inline-block; box-sizing: border-box; min-width: 30px; padding: 5px 3px 7px; border-radius: 4px; text-align: center;
   font: 800 13px/1 "Big Shoulders", Impact, sans-serif; letter-spacing: .06em; flex: none; }
-.sg.big { min-width: 0; padding: 0 .3em; font-size: 30px; line-height: 1.25; border-radius: 8px; vertical-align: .12em; margin-inline-end: .35em; }
+.tri.big { min-width: 0; padding: 0 .3em; font-size: 30px; line-height: 1.25; border-radius: 8px; vertical-align: .12em; margin-inline-end: .35em; }
 .nba .r { grid-template-columns: 3rem 1fr 4.6rem 1fr 3.2rem; }
 .tabs { display: inline-flex; gap: .2rem; padding: .25rem; border: 1px solid #ffffff24; border-radius: 99px; margin: 1rem 0 .2rem; flex-wrap: wrap; }
 .tabs button { font: 600 .88rem/1 Barlow, system-ui, sans-serif; padding: .5rem .95rem; border-radius: 99px; border: 0; background: none; color: #dfe7e2; cursor: pointer; }

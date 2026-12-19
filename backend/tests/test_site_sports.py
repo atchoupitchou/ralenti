@@ -31,3 +31,12 @@ def test_the_hub_has_a_title_for_each_football_group():
         sys.path.remove(str(SITE))
     groups = [g for g, _ in build.FOOTBALL_GROUPS if g != "natcups"]
     assert {lang: len(t) for lang, t in build.GROUP_T.items() if len(t) != len(groups)} == {}
+
+
+def test_no_page_style_takes_the_form_s_class():
+    """suggest.py's form is a <dialog class="sg">, closed until asked: a rule « .sg { display: … } » elsewhere shows
+    it open at the foot of every page (the NBA's badge did, 17–20 Dec 2026)."""
+    import re
+    for f in SITE.glob("*.py"):
+        if f.name != "suggest.py":
+            assert not re.search(r"(?m)^\s*\.sg\b[^-]", f.read_text()), f.name
