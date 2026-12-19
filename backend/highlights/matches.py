@@ -95,7 +95,7 @@ NATIONAL_CUPS = ("facup", "carabao", "copadelrey", "coppaitalia", "cdf", "pokal"
 # The national cups' pages (ux/maquettes/coupes, the user's yes of 19 Dec 2026), from Wikipedia's season pages
 # (cups.py): held until the site knows how to show them — step 1 is the feed alone (the user, 19 Dec 2026:
 # « oui, publie les coupes »). Opening them: CUP_PAGES = True.
-CUP_PAGES = False
+CUP_PAGES = True
 if CUP_PAGES:
     EXT_PAGES.update({cup: "wikipedia.org" for cup in NATIONAL_CUPS})
 # Games kept, pages not yet (the Nations League was until its rounds were cut by league A to D; opened 14 Dec 2026,
@@ -599,7 +599,7 @@ def _facts(db: sqlite3.Connection, g: sqlite3.Row) -> dict:
         if d.get("cup"):
             out["cup"] = d["cup"]
         if g["league"] in NATIONAL_CUPS:  # the shoot-out, extra time, who went through, each club's division, the leg
-            out["tie"] = {k: d[k] for k in ("pens", "aet", "won", "tiers", "levels", "leg") if d.get(k) is not None}
+            out["tie"] = {k: d[k] for k in ("pens", "aet", "won", "tiers", "levels", "leg", "agg") if d.get(k) is not None}
     if g["ht_home"] is not None and g["ht_away"] is not None:
         out["halftime"] = {"home": g["ht_home"], "away": g["ht_away"]}
     if g["referee"]:
@@ -780,7 +780,7 @@ def cup_ties(db: sqlite3.Connection) -> dict[str, list[dict]]:
             "slug": f"{day:%Y-%m-%d}-{home['slug']}-{away['slug']}" if day and home["slug"] and away["slug"] else "",
             "status": g["status"] or "TIMED", "home": home, "away": away,
             "score": {"home": g["score_home"], "away": g["score_away"]} if g["status"] == "FINISHED" else None,
-            **{k: d[k] for k in ("pens", "aet", "won", "leg") if d.get(k) is not None},
+            **{k: d[k] for k in ("pens", "aet", "won", "leg", "agg") if d.get(k) is not None},
         })
     return out
 
@@ -815,7 +815,7 @@ def write_pages(pages: dict[str, list[dict]], out: str | Path) -> int:
         d = out / league
         d.mkdir(parents=True, exist_ok=True)
         for old in d.glob("*.json"):  # a game whose videos all vanished loses its page
-            if old.name in ("current.json", "schedule.json"):
+            if old.name in ("current.json", "schedule.json", "cup.json"):
                 continue
             old.unlink()
         for p in items:
