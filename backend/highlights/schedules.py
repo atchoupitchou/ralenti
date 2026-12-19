@@ -529,8 +529,8 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
             continue
         try:
             games = job()
-        except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as exc:
-            log.warning("schedule %s: %s", league, exc)
+        except Exception as exc:  # a page that changed its shape stops its own schedule, never the feed's run
+            log.warning("schedule %s: %s: %s", league, type(exc).__name__, exc)
             continue
         missed, budget = set(), [TFF_CHECKS]
         # The latest first: the TFF's reports are read a few at a time, and the pages begin with the last rounds.

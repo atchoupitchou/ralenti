@@ -267,7 +267,8 @@ def parse(wikitext: str, cup: str, year: int) -> list[dict]:
             m = re.search(r"(\d+):(\d+)\s*i\.\s*E\.", res)
             pens = (int(m.group(1)), int(m.group(2))) if m else None
             aet = bool(re.search(r"n\.\s*V\.", res)) or bool(pens)
-        names = [x.get("name") or x.get("open") if x else "?" for x in (home, away)]
+        # A side written on the page with neither a club nor a text (a box half filled in): « ? », as an empty one
+        names = [(x.get("name") or x.get("open") if x else None) or "?" for x in (home, away)]
         gid = f"{year}-{stage}-{slug(names[0])}-{slug(names[1])}" + (f"-{leg}" if leg else "")
         if gid in seen:  # a replay, or the box written twice: the later one
             games[seen[gid]] = None
