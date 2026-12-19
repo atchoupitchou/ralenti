@@ -72,3 +72,8 @@ l'appli. Étiquettes du foot inchangées.
   - Les noms courts des clubs passent aussi dans le flux et les applis.
   - Reste non bloquant : dates de la Coupe d'Italie dans Explorer ; date du tirage.
   - Publication : attend le oui de l'utilisateur. La coupe du pays par défaut reste à part.
+- 19 déc. : coupe du pays par défaut (coupes-home, 43d31c7), bon donné.
+  - Vérifié sur /web public avec un flux modifié : FR, GB, ES, IT, DE ont 7 ligues, la coupe après les cinq grands et avant la Champions League.
+  - US inchangé, liste personnalisée intacte. Place acceptée : la même que la MLS et la NBA aux États-Unis.
+  - En Allemagne, la rangée DFB-Pokal arrive par défaut alors que toutes ses vidéos s'ouvrent dans YouTube.
+  - t17 aligne sa table de secours. Publication : attend le oui de l'utilisateur.
