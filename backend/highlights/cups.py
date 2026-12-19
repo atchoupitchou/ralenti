@@ -122,6 +122,13 @@ def _plain(s: str) -> str:
     s = re.sub(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>", "", s, flags=re.S)
     s = re.sub(r"<!--.*?-->", "", s, flags=re.S)
     s = re.sub(r"\{\{\s*(?:nowrap|nobr)\s*\|([^{}]*)\}\}", r"\1", s, flags=re.I)
+    # The French page's link to a club without its article yet: « {{Lien|trad=CO Les Ulis|fr=Club Omnisports des
+    # Ulis|texte=CO Les Ulis}} » reads « CO Les Ulis » (texte, else fr, else its first field).
+    def lien(m: re.Match) -> str:
+        f = [x.strip() for x in m.group(1).split("|")]
+        named = dict(x.split("=", 1) for x in f if "=" in x)
+        return named.get("texte") or named.get("fr") or next((x for x in f if "=" not in x), "")
+    s = re.sub(r"\{\{\s*lien\s*\|([^{}]*)\}\}", lien, s, flags=re.I)
     s = re.sub(r"\{\{[^{}]*\}\}", "", s)
     s = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", s)
     s = re.sub(r"\[https?://\S+\s*([^\]]*)\]", r"\1", s)

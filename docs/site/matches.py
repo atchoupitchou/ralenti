@@ -2268,6 +2268,7 @@ CUP_JS = """(function () {
 def tbd(name: str) -> str:
     """A side not decided yet, as Wikipedia writes it: « Roma or Hellas Verona » → « Roma / Hellas Verona »;
     « Winner of Match 37 » → nothing to show."""
+    name = name or ""  # a side the page leaves without a name
     if re.match(r"(?i)(winner|loser)s? of|tbd|to be", name.strip()):
         return ""
     return re.sub(r"\s+or\s+", " / ", name)
