@@ -50,3 +50,10 @@ l'appli. Étiquettes du foot inchangées.
   - Avant les 32es, un match n'est gardé que si l'un des deux clubs est dans nos ligues.
   - Les chiffres sont retirés des noms de clubs. Les noms courts (« Versailles ») viendront avec les pages du site.
   - Publication : attend le oui de l'utilisateur, demandé par t1z.
+- 19 déc. : étape 1 publiée (flux 1,46 Mo, 8 matchs de Coupe de France). Vu sur /web et /tv en « Tout », sans erreur.
+  - Sigles des coupes sur /web (« COP » deux fois) : corrigés par t17 (829f4ff), pas encore sur le canal de test.
+  - Noms des premiers tours sur /web : vus sur /web-test (8435a55), « 16es de finale · 16 matchs ».
+- 19 déc. : DFB-Pokal ajoutée sur décision de l'utilisateur (branche pokal, 7c54e08, flux seul). Bon donné.
+  - 18 matchs, vidéos Sky Sport DE, beIN FR et German Football, toutes ouvertes dans YouTube (embed refusé).
+  - Sigles de division allemands acceptés : BL, 2. BL, 3. Liga, RL, OL.
+  - Publication : attend le oui de l'utilisateur.
