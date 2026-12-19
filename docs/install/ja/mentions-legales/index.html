@@ -141,6 +141,29 @@
   .get .note { color: var(--muted); font-size: .98rem; margin: .8rem 0 0; max-width: 32rem; }
   .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
   .get .meta .version:not(:empty)::after { content: " · "; }
+  .get .meta .bt { margin-inline-end: .5rem; }
+  #nouveautes { scroll-margin-top: 5rem; }
+  /* « En bêta, amélioré chaque jour »: the changes along a line, the newest first (UX's mock-up, ux/maquettes/nouveautes). */
+  .nv-head { max-width: 46rem; }
+  .nv-head .lead { color: var(--muted); font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); margin: .8rem 0 0; }
+  .nv { list-style: none; margin: 1.6rem 0 0; padding: 0; border-inline-start: 2px solid var(--line); max-width: 52rem; }
+  .nv li { position: relative; padding: 0 0 1.25rem; padding-inline-start: 1.4rem; display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: .2rem 1rem; }
+  .nv li::before { content: ""; position: absolute; inset-inline-start: -6px; top: .5rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .nv time { color: var(--muted); font-size: .9rem; padding-top: .15rem; }
+  .nv b { display: block; color: #fff; font-size: 1.05rem; }
+  .nv p { margin: .15rem 0 0; color: var(--muted); font-size: .95rem; line-height: 1.45; }
+  .nv .k { display: inline-block; font: 600 .68rem Barlow, sans-serif; text-transform: uppercase; letter-spacing: .05em; border: 1px solid #3a4a40; color: #cfd8d2; border-radius: 99px; padding: .05rem .5rem; margin-inline-end: .5rem; vertical-align: .12em; }
+  .nv .k.comp { border-color: var(--accent); color: var(--accent); }
+  .nv .k.lang { border-color: #6cb6ff; color: #9fd0ff; }
+  .nv .k.device { border-color: #ffb86b; color: #ffcf9c; }
+  .nv-all > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin-top: .2rem; color: var(--accent); font-weight: 600; }
+  .nv-all > summary::-webkit-details-marker { display: none; }
+  .nv-all > summary::after { content: ""; width: .45rem; height: .45rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.15rem) rotate(45deg); transition: transform .15s; }
+  .nv-all[open] > summary::after { transform: translateY(.1rem) rotate(-135deg); }
+  .nv-all .nv { margin-top: .6rem; }
+  @media (max-width: 40rem) { .nv li { grid-template-columns: minmax(0, 1fr); } .nv time { padding: 0; } }
+  .get .meta .beta { display: inline-block; padding: .05rem .5rem; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 600; font-size: .8rem; text-decoration: none; vertical-align: .05em; }
+  .get .meta .beta:hover { background: var(--accent); color: var(--on-accent); }
   .fi { display: none; }
   html[data-fire] .fi { display: inline; }
   html[data-fire] .nf { display: none; }
@@ -400,6 +423,55 @@ html[dir=rtl] .sb-row { padding-left: max(var(--gutter, 1.25rem), env(safe-area-
 html[dir=rtl] .sb-end { margin-left: 0; margin-right: auto; }
 html[dir=rtl] .sb-menu { left: 0; right: auto; }
 html[dir=rtl] .sb-panel { left: 0; right: auto; }
+
+  /* « Une erreur de traduction ? Propose mieux » (suggest.py): a quiet line, then a small dialog. */
+  .sg-line { max-width: 74rem; margin: 2.5rem auto 0; padding: 0 clamp(1.1rem, .6rem + 2.5vw, 2.5rem); text-align: center; }
+  .sg-open { font: inherit; font-size: .95rem; color: #A7B3AC; background: none; border: 0; padding: .7rem .2rem; min-height: 44px;
+    text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+  .sg-open:hover, .sg-open:focus-visible { color: #fff; }
+  dialog.sg { width: min(34rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; color: #fff; background: #15221B;
+    border: 1px solid #26362D; border-radius: 16px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
+  dialog.sg::backdrop { background: rgba(5, 12, 8, .7); }
+  .sg form { padding: 1.2rem 1.3rem 1.3rem; display: grid; gap: .9rem; }
+  .sg-head { display: flex; align-items: flex-start; gap: .8rem; }
+  .sg h2 { flex: 1; margin: .35rem 0 0; font: 600 1.25rem/1.3 Barlow, system-ui, sans-serif; text-transform: none; letter-spacing: 0; }
+  .sg-x { flex: none; width: 44px; height: 44px; margin: -.3rem -.5rem 0 0; font-size: 1.6rem; line-height: 1; color: #A7B3AC;
+    background: none; border: 0; border-radius: 50%; cursor: pointer; }
+  .sg-x:hover, .sg-x:focus-visible { color: #fff; background: #1C2C23; }
+  .sg label { display: grid; gap: .35rem; font-weight: 600; font-size: .95rem; }
+  .sg textarea { font: inherit; font-weight: 400; color: #fff; background: #0A1610; border: 1px solid #26362D; border-radius: 10px;
+    padding: .6rem .7rem; min-height: 4.5rem; resize: vertical; }
+  .sg textarea:focus-visible { outline: 2px solid #C6F432; outline-offset: 1px; }
+  .sg-hp { position: absolute; left: -100vw; width: 1px; height: 1px; overflow: hidden; }
+  .sg-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+  .sg-send { font: 600 1rem Barlow, system-ui, sans-serif; color: #0A1610; background: #C6F432; border: 0; border-radius: 999px;
+    padding: .7rem 1.4rem; min-height: 44px; cursor: pointer; }
+  .sg-send[disabled] { opacity: .6; cursor: progress; }
+  .sg-note { color: #A7B3AC; font-size: .9rem; margin: 0; }
+  .sg-msg { margin: 0; font-weight: 600; }
+  .sg-msg[data-ok] { color: #C6F432; }
+  .sg-msg[data-err] { color: #FFB4A8; }
+  .sg-ts:empty { display: none; }
+html[dir=rtl] .sg-x { margin-left: -.5rem; margin-right: 0; }
+html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
+
+footer.ft { border-top: 1px solid var(--line, #26362D); margin-top: 0; padding: 2.6rem 0 calc(2.4rem + env(safe-area-inset-bottom)); color: var(--muted, #A7B3AC);
+  font: 400 .95rem/1.5 Barlow, system-ui, sans-serif; text-align: start; }
+footer.ft .wrap { max-width: 74rem; margin: 0 auto; box-sizing: border-box; padding-left: max(var(--gutter, 1.25rem), env(safe-area-inset-left)); padding-right: max(var(--gutter, 1.25rem), env(safe-area-inset-right)); }
+.ft-top { display: flex; gap: .4rem 1.4rem; align-items: baseline; flex-wrap: wrap; margin-bottom: 1.8rem; }
+.ft-brand { font: 800 1.7rem "Big Shoulders", Impact, sans-serif; color: #fff; text-decoration: none; letter-spacing: .01em; text-transform: uppercase; }
+.ft-top p { margin: 0; max-width: 34rem; }
+.ft-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem 2rem; }
+.ft-cols h3 { font: 600 .78rem Barlow, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .07em; color: var(--accent, #B6F000); margin: 0 0 .6rem; }
+.ft-cols a { display: block; color: #e6ece8; text-decoration: none; padding: .28rem 0; }
+.ft-cols a:hover { color: #fff; text-decoration: underline; text-underline-offset: .2em; }
+.ft-b { font: 600 .66rem Barlow, system-ui, sans-serif; border: 1px solid var(--accent, #B6F000); color: var(--accent, #B6F000); border-radius: 99px; padding: 0 .4rem; margin-left: .3rem; vertical-align: .1em; }
+.ft-bot { border-top: 1px solid var(--line, #26362D); margin-top: 2rem; padding-top: 1.2rem; display: flex; gap: 1rem 2rem; justify-content: space-between; flex-wrap: wrap; font-size: .85rem; }
+.ft-bot > span:first-child { max-width: 40rem; }
+.ft-legal a { color: var(--muted, #A7B3AC); }
+@media (max-width: 700px) { .ft-cols { grid-template-columns: 1fr 1fr; } .ft-cols a { padding: .5rem 0; } }
+html[dir=rtl] footer.ft .wrap { padding-left: max(var(--gutter, 1.25rem), env(safe-area-inset-right)); padding-right: max(var(--gutter, 1.25rem), env(safe-area-inset-left)); }
+html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
 </style>
 </head>
 <body>
@@ -487,9 +559,84 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
 <p>Ralentiは動画を保存も配信もしません。権利者（リーグ、クラブ、放送局）がYouTubeに公開した動画へのリンクを示し、YouTubeの公式プレーヤーで表示します。大会やクラブの名称とロゴは、それぞれの所有者に帰属します。お問い合わせは<!--email_off--><a href="mailto:contact@ralenti.app">contact@ralenti.app</a><!--/email_off-->まで。</p>
 <p>動画の利用には<a href="https://www.youtube.com/t/terms">YouTubeの利用規約</a>が適用されます。</p>
 </main>
+<div class="sg-box" data-v="t-fc545ef292" data-thanks="ありがとうございます。すべての提案に目を通します。" data-error="送信できませんでした。少したってからもう一度お試しください。" data-sending="送信中…"><dialog class="sg" aria-labelledby="sg-t" lang="ja">
+  <form method="dialog" novalidate>
+    <div class="sg-head"><h2 id="sg-t">よりよい翻訳を提案する</h2><button type="button" class="sg-x" aria-label="閉じる">×</button></div>
+    <label>いまの文（任意）<textarea name="current" dir="auto" maxlength="500" rows="2"></textarea></label>
+    <label>あなたの訳<textarea name="yours" dir="auto" maxlength="500" rows="3" required></textarea></label>
+    <label class="sg-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <div class="sg-ts"></div>
+    <div class="sg-foot"><button type="submit" class="sg-send">送信</button><p class="sg-note">アカウントやメールアドレスは不要です。</p></div>
+    <p class="sg-msg" role="status" aria-live="polite"></p>
+  </form>
+</dialog></div>
+<script>
+(function () {
+  // The suggestion form (suggest.py): opens on the page, sends to https://api.ralenti.app/suggest with a Turnstile token.
+  var box = document.querySelector(".sg-box");
+  if (!box) return;
+  var d = box.querySelector("dialog.sg"), f = d.querySelector("form");
+  var open = box.querySelector(".sg-open"), msg = f.querySelector(".sg-msg"), send = f.querySelector(".sg-send");
+  var key = "0x4AAAAAAGqy7wAf6IpQQb4U", widget = null, token = "", waiting = null;
+  function turnstile() {  // loaded once, when the form first opens
+    if (!key || widget !== null) return;
+    widget = "";
+    window.sgTurnstile = function () {
+      widget = window.turnstile.render(f.querySelector(".sg-ts"), { sitekey: key, appearance: "interaction-only",
+        language: document.documentElement.lang,
+        callback: function (t) { token = t; if (waiting) { var w = waiting; waiting = null; w(); } },
+        "expired-callback": function () { token = ""; },
+        "error-callback": function () { token = ""; if (waiting) { var w = waiting; waiting = null; w(); } } });
+    };
+    var s = document.createElement("script");
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=sgTurnstile&render=explicit"; s.async = true;
+    document.head.appendChild(s);
+  }
+  window.sgOpen = function () {
+    var g = window.getSelection && window.getSelection(), sel = "";  // the text as written, not as the titles' capitals show it
+    if (g && g.rangeCount && !g.isCollapsed) sel = g.getRangeAt(0).cloneContents().textContent.replace(/\s+/g, " ").trim().slice(0, 500);
+    if (sel && !f.current.value) f.current.value = sel;
+    msg.textContent = ""; msg.removeAttribute("data-ok"); msg.removeAttribute("data-err");
+    f.hidden = false; send.disabled = false;
+    if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+    turnstile();
+    (sel ? f.yours : f.current).focus();
+  };
+  if (open) open.addEventListener("click", window.sgOpen);
+  d.querySelector(".sg-x").addEventListener("click", function () { d.close ? d.close() : d.removeAttribute("open"); });
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!f.yours.value.trim()) { f.yours.focus(); return; }
+    send.disabled = true; send.setAttribute("aria-busy", "true");  // the wait for Turnstile and the Worker can take seconds
+    var label = send.textContent; send.textContent = box.dataset.sending;
+    var go = function () {
+      fetch("https://api.ralenti.app/suggest", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+        page: location.origin + location.pathname, lang: document.documentElement.lang, current: f.current.value.trim(),
+        proposal: f.yours.value.trim(), website: f.website.value, token: token, v: box.dataset.v || "" }) })
+        .then(function (r) { if (!r.ok) throw r.status;
+          msg.textContent = box.dataset.thanks; msg.setAttribute("data-ok", ""); msg.removeAttribute("data-err");
+          f.current.value = ""; f.yours.value = ""; token = "";
+          if (window.turnstile && widget) window.turnstile.reset(widget); })
+        .catch(function () {
+          msg.textContent = box.dataset.error; msg.setAttribute("data-err", ""); msg.removeAttribute("data-ok");
+          token = ""; if (window.turnstile && widget) window.turnstile.reset(widget); })
+        .then(function () { send.disabled = false; send.removeAttribute("aria-busy"); send.textContent = label; });
+    };
+    if (token || !key || !window.turnstile) go(); else { waiting = go; setTimeout(function () { if (waiting) { waiting = null; go(); } }, 8000); }
+  });
+})();
+</script>
+<footer class="ft"><div class="wrap">
+<div class="ft-top"><a class="ft-brand" href="../../ja/" lang="en" translate="no" dir="ltr">Ralenti</a><p>あなたの試合のハイライトを、ひとつの場所に。無料、広告なし、アカウント不要。</p></div>
+<nav class="ft-cols" aria-label="フッター">
+<div><h3>今すぐ見る</h3><a href="../../web/">ブラウザで</a><a href="../../ja/#installer">テレビで使う</a><a href="../../ja/#i-phone">スマートフォンで</a><a href="../../ja/vpn/pays/">あなたの国で見られるもの</a></div>
+<div><h3>さがす</h3><a href="../../ja/match/">すべての大会</a></div>
+<div><h3>Ralenti</h3><a href="../../ja/#nouveautes">新着情報 <span class="ft-b">Beta</span></a><a href="../../nouveautes/">リリースノート</a><a href="../../ja/a-propos/">Ralentiについて</a><a href="../../ja/vpn/">Ralenti &amp; VPN</a></div>
+<div><h3>参加する</h3><a href="https://github.com/atchoupitchou/ralenti/issues">質問や不具合は？</a><a href="#" onclick="if(window.sgOpen){sgOpen();return false}">よりよい翻訳を提案する</a><a href="https://github.com/atchoupitchou/ralenti">GitHubでコードを読む</a></div>
+</nav>
+<div class="ft-bot"><span>Ralentiは、リーグや放送局がYouTubeに公開した動画をまとめます。動画そのものは一切保存しません。リーグ、クラブ、放送局、YouTubeとは関係ありません。</span>
+<span class="ft-legal"><a href="../../ja/mentions-legales/">運営者情報</a> · <a href="../../ja/confidentialite/">プライバシー</a> · <a href="../../ja/sources/">データの提供元</a> · <a href="../../ja/licences/">ライセンス</a><span class="ft-v" data-t="バージョン {v}" hidden></span><script>fetch("../../version.json").then(function(r){return r.ok?r.json():null}).then(function(v){var s=document.querySelector(".ft-v");if(v&&v.version&&s){s.textContent=" · "+s.getAttribute("data-t").replace("{v}",v.version);s.hidden=false}}).catch(function(){})</script></span></div>
+</div></footer>
 
-<footer>
-  <div class="wrap">Ralenti · <a href="../../ja/">ホーム</a> · <a href="../../tv/">ralenti.app/tv</a> · <a href="../../ja/vpn/">VPN</a> · <a href="../../ja/vpn/pays/">国ごとに<wbr>見られるもの</a> · <a href="../../ja/a-propos/">Ralentiについて</a> · <a href="../../ja/mentions-legales/">運営者情報</a> · <a href="../../ja/confidentialite/">プライバシー</a></div>
-</footer>
 </body>
 </html>

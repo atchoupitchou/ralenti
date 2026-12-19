@@ -1983,7 +1983,7 @@ $device_css
      in from above, inside the bar. */
   .sb-brand .sb-sig { height: calc(var(--wm) * .8); width: calc(var(--wm) * .8 * 69.54 / 62.71); overflow: visible; clip-path: inset(-60% -15% -4% -15%); }
 </style>
-<style>$sitebar_css$suggest_css</style>
+<style>$sitebar_css$suggest_css$sitefoot_css</style>
 </head>
 <body>
 $sitebar
@@ -2181,9 +2181,7 @@ $sitebar
   </section>
 </main>
 $suggest
-<footer>
-  <div class="wrap">Ralenti · <a href="${up}web/">ralenti.app/web</a> · <a href="${up}nouveautes/">$news</a> · <a href="${up}${self}vpn/">VPN</a> · <a href="${up}${self}a-propos/">$about</a> · <a href="${up}${self}mentions-legales/">$legal</a> · <a href="${up}${self}confidentialite/">$privacy</a> · <a href="https://github.com/atchoupitchou/ralenti">$source</a> · $fonts</div>
-</footer>
+$sitefoot
 <script>
   // Picking another device shows its button and its steps, here and on the next visit.
   document.querySelectorAll("[data-dev]").forEach(a => a.addEventListener("click", e => {
@@ -2192,6 +2190,13 @@ $suggest
     const more = a.closest("details"); if (more) more.open = false;
     try { localStorage.setItem("device", a.dataset.dev); } catch (x) {}
   }));
+  // The foot's « Sur mon téléphone » (…#i-phone): the phone's steps, whatever the visitor's device.
+  function toPhone() {
+    if (location.hash !== "#i-phone") return;
+    document.documentElement.setAttribute("data-device", "phone");
+    document.getElementById("installer").scrollIntoView();
+  }
+  toPhone(); addEventListener("hashchange", toPhone);
   // The version on offer, from the file the app itself checks.
   fetch("${up}version.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(v => {
     if (v && v.version) document.querySelectorAll(".version").forEach(s => s.textContent =
@@ -2331,6 +2336,8 @@ $$BARS
   <p class="you"><a id="y" href="../#nouveautes">Ce qui a changé pour toi →</a></p>
   <main id="list"></main>
 </div>
+<div id="ft"></div>
+$$FEET
 <script>
 (function () {
   var T = $$TITLES;
@@ -2340,6 +2347,7 @@ $$BARS
   document.getElementById("t").textContent = text[0];
   document.getElementById("s").textContent = text[1];
   var you = document.getElementById("y"); you.textContent = text[3]; you.href = text[4];
+  var ft = document.getElementById("sf-" + ui); if (ft) document.getElementById("ft").appendChild(document.importNode(ft.content, true));
   var list = document.getElementById("list");
   function add(parent, tag, cls, txt) {
     var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt;
@@ -2533,6 +2541,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "web"))
 import rtl_css  # noqa: E402
 import sitebar  # noqa: E402  (the bar on top of every page)
 import news_texts  # noqa: E402  (the home's timeline, « En bêta, amélioré chaque jour »)
+import sitefoot  # noqa: E402  (the foot of every page, shared with the match pages)
 import suggest  # noqa: E402  (« Une erreur de traduction ? Propose mieux », not on French pages)
 
 
@@ -2599,9 +2608,11 @@ def build() -> list[Path]:
         coverage = competitions(lang, up, strings, sports, pages)
         strings["cov"] = strings["cov"].format(n=sum(len(v) for v in sports.values()))
         bar, bar_css = sitebar.site_bar(lang, up)
-        sg, sg_css = suggest.suggest(lang, version=suggest.fingerprint(strings, suggest.T.get(lang))) if lang != "fr" else ("", "")
+        # The form on French pages too, without its line: the foot's « Proposer une traduction » opens it (UX, 20 Dec 2026).
+        sg, sg_css = suggest.suggest(lang, link=lang != "fr", version=suggest.fingerprint(strings, suggest.T.get(lang)))
+        foot, foot_css = sitefoot.site_foot(lang, up)
         html = PAGE.substitute(
-            dict(strings, open_src=open_source(strings["open_src"]), nv_t=news_texts.UI[lang][0], nv_lead=news_texts.UI[lang][1], nv_list=news_list(lang)), sitebar=bar, sitebar_css=bar_css, suggest=sg, suggest_css=sg_css, code=lang, current="BR" if lang == "pt-BR" else lang.upper(),
+            dict(strings, open_src=open_source(strings["open_src"]), nv_t=news_texts.UI[lang][0], nv_lead=news_texts.UI[lang][1], nv_list=news_list(lang)), sitebar=bar, sitebar_css=bar_css, suggest=sg, suggest_css=sg_css, sitefoot=foot, sitefoot_css=foot_css, code=lang, current="BR" if lang == "pt-BR" else lang.upper(),
             og_locale=OG_LOCALE[lang], og_code=lang.lower(), self=path(lang), up=up, shots=f"{up}assets/{lang.lower()}/", alternates=alternates,
             redirect=redirect, version_js=json.dumps(strings["version"], ensure_ascii=False),
             chips=chips, coverage=coverage, device_css=DEVICE_CSS, jsonld=structured_data(lang, strings))
@@ -2618,7 +2629,8 @@ def build() -> list[Path]:
     news_html = (NEWS_PAGE.replace("$$TITLES", json.dumps(news_t, ensure_ascii=False))
                  .replace("$$LANGS", json.dumps(LANGS))
                  .replace("$$BARS", "\n".join(f'<template id="sb-{l}">{b[0]}</template>' for l, b in zip(LANGS, bars)))
-                 .replace("</style>\n</head>", f"</style>\n<style>{bars[0][1]}</style>\n</head>", 1))
+                 .replace("$$FEET", "\n".join(f'<template id="sf-{l}">{sitefoot.site_foot(l, "../", suggest=False)[0]}</template>' for l in LANGS))
+                 .replace("</style>\n</head>", f"</style>\n<style>{bars[0][1]}{sitefoot.site_foot('fr', '../')[1]}</style>\n</head>", 1))
     news.write_text(news_html, encoding="utf-8")
     written.append(news)
     # ralenti.app/samsung/: only the guide and the package lived there, so the bare address was a 404 (UX).

@@ -406,6 +406,24 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
   .sg-ts:empty { display: none; }
 html[dir=rtl] .sg-x { margin-left: -.5rem; margin-right: 0; }
 html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
+
+footer.ft { border-top: 1px solid var(--line, #26362D); margin-top: 0; padding: 2.6rem 0 calc(2.4rem + env(safe-area-inset-bottom)); color: var(--muted, #A7B3AC);
+  font: 400 .95rem/1.5 Barlow, system-ui, sans-serif; text-align: start; }
+footer.ft .wrap { max-width: 74rem; margin: 0 auto; box-sizing: border-box; padding-left: max(var(--gutter, 1.25rem), env(safe-area-inset-left)); padding-right: max(var(--gutter, 1.25rem), env(safe-area-inset-right)); }
+.ft-top { display: flex; gap: .4rem 1.4rem; align-items: baseline; flex-wrap: wrap; margin-bottom: 1.8rem; }
+.ft-brand { font: 800 1.7rem "Big Shoulders", Impact, sans-serif; color: #fff; text-decoration: none; letter-spacing: .01em; text-transform: uppercase; }
+.ft-top p { margin: 0; max-width: 34rem; }
+.ft-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem 2rem; }
+.ft-cols h3 { font: 600 .78rem Barlow, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .07em; color: var(--accent, #B6F000); margin: 0 0 .6rem; }
+.ft-cols a { display: block; color: #e6ece8; text-decoration: none; padding: .28rem 0; }
+.ft-cols a:hover { color: #fff; text-decoration: underline; text-underline-offset: .2em; }
+.ft-b { font: 600 .66rem Barlow, system-ui, sans-serif; border: 1px solid var(--accent, #B6F000); color: var(--accent, #B6F000); border-radius: 99px; padding: 0 .4rem; margin-left: .3rem; vertical-align: .1em; }
+.ft-bot { border-top: 1px solid var(--line, #26362D); margin-top: 2rem; padding-top: 1.2rem; display: flex; gap: 1rem 2rem; justify-content: space-between; flex-wrap: wrap; font-size: .85rem; }
+.ft-bot > span:first-child { max-width: 40rem; }
+.ft-legal a { color: var(--muted, #A7B3AC); }
+@media (max-width: 700px) { .ft-cols { grid-template-columns: 1fr 1fr; } .ft-cols a { padding: .5rem 0; } }
+html[dir=rtl] footer.ft .wrap { padding-left: max(var(--gutter, 1.25rem), env(safe-area-inset-right)); padding-right: max(var(--gutter, 1.25rem), env(safe-area-inset-left)); }
+html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
 </style>
 </head>
 <body>
@@ -739,9 +757,18 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
   });
 })();
 </script>
-<footer>
-  <div class="wrap">Ralenti · <a href="../web/">ralenti.app/web</a> · <a href="../nouveautes/">Novità</a> · <a href="../it/vpn/">VPN</a> · <a href="../it/a-propos/">Chi siamo</a> · <a href="../it/mentions-legales/">Note legali</a> · <a href="../it/confidentialite/">Privacy</a> · <a href="https://github.com/atchoupitchou/ralenti">codice sorgente</a> · font Big Shoulders e Barlow con licenza SIL Open Font</div>
-</footer>
+<footer class="ft"><div class="wrap">
+<div class="ft-top"><a class="ft-brand" href="../it/" lang="en" translate="no" dir="ltr">Ralenti</a><p>Tutti gli highlights delle tue partite, in un unico posto. Gratis, senza pubblicità, senza account.</p></div>
+<nav class="ft-cols" aria-label="Piè di pagina">
+<div><h3>Guarda</h3><a href="../web/">Nel browser</a><a href="../it/#installer">Sulla mia TV</a><a href="../it/#i-phone">Sul mio telefono</a><a href="../it/vpn/pays/">Cosa si vede dal tuo paese</a></div>
+<div><h3>Esplora</h3><a href="../it/match/">Tutte le competizioni</a></div>
+<div><h3>Ralenti</h3><a href="../it/#nouveautes">Novità <span class="ft-b">Beta</span></a><a href="../nouveautes/">Note di versione</a><a href="../it/a-propos/">Chi siamo</a><a href="../it/vpn/">Ralenti &amp; VPN</a></div>
+<div><h3>Partecipa</h3><a href="https://github.com/atchoupitchou/ralenti/issues">Una domanda, un bug?</a><a href="#" onclick="if(window.sgOpen){sgOpen();return false}">Proponi una traduzione migliore</a><a href="https://github.com/atchoupitchou/ralenti">Leggi il codice su GitHub</a></div>
+</nav>
+<div class="ft-bot"><span>Ralenti raccoglie i video che leghe ed emittenti pubblicano su YouTube; non ne ospita nessuno. Nessun legame con leghe, club, emittenti o YouTube.</span>
+<span class="ft-legal"><a href="../it/mentions-legales/">Note legali</a> · <a href="../it/confidentialite/">Privacy</a> · <a href="../it/sources/">Fonti dei dati</a> · <a href="../it/licences/">Licenze</a><span class="ft-v" data-t="versione {v}" hidden></span><script>fetch("../version.json").then(function(r){return r.ok?r.json():null}).then(function(v){var s=document.querySelector(".ft-v");if(v&&v.version&&s){s.textContent=" · "+s.getAttribute("data-t").replace("{v}",v.version);s.hidden=false}}).catch(function(){})</script></span></div>
+</div></footer>
+
 <script>
   // Picking another device shows its button and its steps, here and on the next visit.
   document.querySelectorAll("[data-dev]").forEach(a => a.addEventListener("click", e => {
@@ -750,6 +777,13 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
     const more = a.closest("details"); if (more) more.open = false;
     try { localStorage.setItem("device", a.dataset.dev); } catch (x) {}
   }));
+  // The foot's « Sur mon téléphone » (…#i-phone): the phone's steps, whatever the visitor's device.
+  function toPhone() {
+    if (location.hash !== "#i-phone") return;
+    document.documentElement.setAttribute("data-device", "phone");
+    document.getElementById("installer").scrollIntoView();
+  }
+  toPhone(); addEventListener("hashchange", toPhone);
   // The version on offer, from the file the app itself checks.
   fetch("../version.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(v => {
     if (v && v.version) document.querySelectorAll(".version").forEach(s => s.textContent =
