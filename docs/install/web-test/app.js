@@ -442,7 +442,7 @@
   /** NBA games read the American way, away @ home, as on their thumbnails (the user, 17 Dec 2026); others home – away. */
   function awayFirst(m) { return m.league === "nba"; }
   function ord(m) { return awayFirst(m) ? [1, 0] : [0, 1]; }
-  function sep(m, dash) { return awayFirst(m) ? " @ " : dash || " – "; }
+  function sep(m, dash) { return awayFirst(m) ? " @ " : m.event ? " vs " : dash || " – "; }
   function fullName(m, side) { return side ? m.away : m.home; }
   function scoreOf(m, side) { return side ? m.score.away : m.score.home; }
   /** MMA (event, backend/highlights/mma.py): a bout of a night (« UFC 335 »), or the night's own entry, its videos of the
@@ -949,7 +949,7 @@
         render();
         var first = document.querySelector('[data-key="' + nextFocus + '"]');
         if (first) first.focus();
-      } }, t(homeFilter.league ? "web_more_rounds" : "web_more_days"))));
+      } }, t(homeFilter.league ? ((leaguesByKey[homeFilter.league] || {}).sport === "mma" ? "web_more_nights" : "web_more_rounds") : "web_more_days"))));
     root.appendChild(footer());
     return root;
   }
@@ -1368,7 +1368,7 @@
         blocked ? el("span", { class: "lock", html: ICON.lock }) : youtubeOnly(v) ? ytMark() : null),
       el("div", { class: "txt" },
         el("div", { class: "league" }, el("time", { class: "kick" }, kickLabel(m)),
-          showLeague ? el("span", { class: "lcode", title: lg.name }, tennis ? sportEmoji("tennis") : placeOf(m.league).flag, " " + leagueCode(m.league, lg.name)) : null),
+          showLeague ? el("span", { class: "lcode", title: lg.name }, tennis ? sportEmoji("tennis") : m.event ? null : placeOf(m.league).flag, (m.event ? "" : " ") + leagueCode(m.league, lg.name)) : null),
         el("div", { class: "teams" }, sides(m)),
         meta.length ? el("div", { class: "meta" }, meta.join(" · ")) : null));
   }
@@ -1877,7 +1877,7 @@
     var seen = m.videos.filter(function (v) { return availableIn(v, prefs.country) !== false; }).length;
     add(info, [
       el("div", { class: "ctx" }, (lg ? lg.name + " · " : "") + (gameLine(m, true) || roundLabel(m))),
-      isNight(m) ? el("h1", null, el("span", null, m.home)) : el("h1", null, el("span", null, fullName(m, ord(m)[0])), m.score && !noSpoil() ? el("b", { class: "score" }, scoreLine(m, " – ")) : el("span", { class: "vs" }, awayFirst(m) ? "@" : "–"), el("span", null, fullName(m, ord(m)[1]))),
+      isNight(m) ? el("h1", null, el("span", null, m.home)) : el("h1", null, el("span", null, fullName(m, ord(m)[0])), m.score && !noSpoil() ? el("b", { class: "score" }, scoreLine(m, " – ")) : el("span", { class: "vs" }, awayFirst(m) ? "@" : m.event ? "vs" : "–"), el("span", null, fullName(m, ord(m)[1]))),
       el("div", { class: "sub" }, el("time", null, longWhen(m)),
         " · " + (m.videos.length > 1 ? t("versions_n", m.videos.length) : t("web_one_version"))
         + (inPlace() && m.videos.length > 1 && seen && seen < m.videos.length
@@ -1960,7 +1960,7 @@
         return el("a", { href: "../match/" + m.league + "/?equipe=" + encodeURIComponent(String(k).split(":").pop()) },
           t("web_team_games", i ? m.away : m.home));
       });
-      links.push(el("a", { href: "../match/" + m.league + "/" }, t("web_all_rounds", lg ? lg.name : m.league) + FWD));
+      links.push(el("a", { href: "../match/" + m.league + "/" }, t(m.event ? "web_all_nights" : "web_all_rounds", lg ? lg.name : m.league) + FWD));
       box.appendChild(el("div", { class: "team-links" }, links));
     }
     return box;
