@@ -164,7 +164,26 @@
   .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
   .get .meta .version:not(:empty)::after { content: " · "; }
   .get .meta .bt { margin-inline-end: .5rem; }
-  #beta { scroll-margin-top: 6rem; }
+  #nouveautes { scroll-margin-top: 5rem; }
+  /* « En bêta, amélioré chaque jour »: the changes along a line, the newest first (UX's mock-up, ux/maquettes/nouveautes). */
+  .nv-head { max-width: 46rem; }
+  .nv-head .lead { color: var(--muted); font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); margin: .8rem 0 0; }
+  .nv { list-style: none; margin: 1.6rem 0 0; padding: 0; border-inline-start: 2px solid var(--line); max-width: 52rem; }
+  .nv li { position: relative; padding: 0 0 1.25rem; padding-inline-start: 1.4rem; display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: .2rem 1rem; }
+  .nv li::before { content: ""; position: absolute; inset-inline-start: -6px; top: .5rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .nv time { color: var(--muted); font-size: .9rem; padding-top: .15rem; }
+  .nv b { display: block; color: #fff; font-size: 1.05rem; }
+  .nv p { margin: .15rem 0 0; color: var(--muted); font-size: .95rem; line-height: 1.45; }
+  .nv .k { display: inline-block; font: 600 .68rem Barlow, sans-serif; text-transform: uppercase; letter-spacing: .05em; border: 1px solid #3a4a40; color: #cfd8d2; border-radius: 99px; padding: .05rem .5rem; margin-inline-end: .5rem; vertical-align: .12em; }
+  .nv .k.comp { border-color: var(--accent); color: var(--accent); }
+  .nv .k.lang { border-color: #6cb6ff; color: #9fd0ff; }
+  .nv .k.device { border-color: #ffb86b; color: #ffcf9c; }
+  .nv-all > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin-top: .2rem; color: var(--accent); font-weight: 600; }
+  .nv-all > summary::-webkit-details-marker { display: none; }
+  .nv-all > summary::after { content: ""; width: .45rem; height: .45rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.15rem) rotate(45deg); transition: transform .15s; }
+  .nv-all[open] > summary::after { transform: translateY(.1rem) rotate(-135deg); }
+  .nv-all .nv { margin-top: .6rem; }
+  @media (max-width: 40rem) { .nv li { grid-template-columns: minmax(0, 1fr); } .nv time { padding: 0; } }
   .get .meta .beta { display: inline-block; padding: .05rem .5rem; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 600; font-size: .8rem; text-decoration: none; vertical-align: .05em; }
   .get .meta .beta:hover { background: var(--accent); color: var(--on-accent); }
   .fi { display: none; }
@@ -537,7 +556,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
           <div class="actions"><a class="btn" href="../web/">Tarayıcıda izle</a><a class="btn ghost" href="#installer">Televizyonuma kur</a></div>
           <p class="note">Televizyonun için: tarayıcısına <code>ralenti.app/tv</code> yaz (Samsung, LG) ya da uygulamayı Android TV’ye kur.</p>
         </div>
-        <p class="meta"><span class="bt"><a class="beta" href="#beta">Beta</a></span><span class="version"></span><span class="src"><a href="https://github.com/atchoupitchou/ralenti/blob/main/LICENSE">MIT lisanslı</a> açık kaynak, <a href="https://github.com/atchoupitchou/ralenti">GitHub</a>’da</span></p>
+        <p class="meta"><span class="bt"><a class="beta" href="#nouveautes">Beta</a></span><span class="version"></span><span class="src"><a href="https://github.com/atchoupitchou/ralenti/blob/main/LICENSE">MIT lisanslı</a> açık kaynak, <a href="https://github.com/atchoupitchou/ralenti">GitHub</a>’da</span></p>
         <details class="more"><summary>Başka bir cihaz mı?</summary><nav class="devices" aria-label="Başka bir cihaz mı?"><a href="#i-atv" data-dev="atv">Android TV, Google TV</a><a href="#i-tv" data-dev="tv">Samsung veya LG TV</a><a href="#i-ios" data-dev="ios">iPhone, iPad</a><a href="#i-phone" data-dev="phone">Android telefon</a><a href="#i-desk" data-dev="desk">Bilgisayar</a></nav></details>
       </div>
     </div>
@@ -628,6 +647,11 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
     </div>
   </section>
 
+  <section id="nouveautes">
+    <div class="nv-head"><h2>Beta sürümünde, her gün daha iyi</h2><p class="lead">Ralenti neredeyse her gün değişiyor: yeni ekranlar, yeni turnuvalar, yeni diller, kurabileceğin yeni cihazlar. İşte son değişiklikler.</p></div>
+    <ul class="nv"><li><time datetime="2026-12-19">19 Ara</time><div><b><span class="k comp">Turnuvalar</span>Altı ulusal kupa</b><p>Coupe de France, FA Cup, Carabao Cup, Copa del Rey, Coppa Italia, DFB-Pokal. Her birinin maç sayfaları ve final tablosu var; ülkenin kupası da kendiliğinden geliyor.</p></div></li><li><time datetime="2026-12-17">17 Ara</time><div><b><span class="k comp">Turnuvalar</span>NBA’in maç sayfaları var</b><p>Her maçın kendi sayfası var; ABD’deki gibi önce deplasman takımı yazılır. NBA, ABD ve Kanada’da kendiliğinden geliyor.</p></div></li><li><time datetime="2026-12-15">15 Ara</time><div><b><span class="k screen">Ekranlar</span>Okuması daha kolay</b><p>« Ülkem » seçiliyken bir maç yalnızca senin ülkende oynayan sürümleri gösterir.</p></div></li><li><time datetime="2026-12-14">14 Ara</time><div><b><span class="k screen">Ekranlar</span>Her kulübe bir rozet</b><p>Her kulübün renkleri ve taraftarının kullandığı kısaltma var (OL, OM, BVB, BAR…): televizyonda, web’de ve sitede.</p></div></li><li><time datetime="2026-12-14">14 Ara</time><div><b><span class="k screen">Ekranlar</span>Keşfet, içindekiler sayfası gibi yenilendi</b><p>Bütün turnuvalar tek sayfada, seninki kendi grubunun başında.</p></div></li></ul><details class="nv-all"><summary>Tüm geçmiş · 25</summary><ul class="nv"><li><time datetime="2026-12-14">14 Ara</time><div><b><span class="k comp">Turnuvalar</span>Dört ligin daha sayfaları var</b><p>Saudi Pro League, J1 League, MLS ve Süper Lig. Uluslar Ligi de A’dan D’ye liglere göre.</p></div></li><li><time datetime="2026-12-12">12 Ara</time><div><b><span class="k screen">Ekranlar</span>Yeni bir logo</b><p>Bir topun yayına oturan ▶: birlikte bir R oluşturuyorlar.</p></div></li><li><time datetime="2026-12-12">12 Ara</time><div><b><span class="k screen">Ekranlar</span>Kulübü lakabıyla ara</b><p>Keşfet’te « OM » Marsilya’yı, « Barça » Barcelona’yı bulur.</p></div></li><li><time datetime="2026-12-11">11 Ara</time><div><b><span class="k screen">Ekranlar</span>Her kulübe bir sayfa</b><p>Bir kulübün bütün maçları, lig ve kupalar bir arada, takvim sırasıyla.</p></div></li><li><time datetime="2026-12-11">11 Ara</time><div><b><span class="k screen">Ekranlar</span>İlk açılışta artık soru yok</b><p>Ralenti, büyük ligler ve ülkenin ligiyle doğrudan özetlerinle açılır.</p></div></li><li><time datetime="2026-12-10">10 Ara</time><div><b><span class="k lang">Diller</span>Ralenti Arapça konuşuyor</b><p>Bütün uygulama ve site, sağdan sola.</p></div></li><li><time datetime="2026-12-10">10 Ara</time><div><b><span class="k lang">Diller</span>Japonca, Felemenkçe, Türkçe ve Yunanca</b><p>Uygulamada ve sitede dört dil daha.</p></div></li><li><time datetime="2026-12-10">10 Ara</time><div><b><span class="k screen">Ekranlar</span>Ülkem ya da Her yer</b><p>Tek bir düğme, senin ülkende oynayanlar ile geri kalan her şey arasında seçim yapar.</p></div></li><li><time datetime="2026-12-10">10 Ara</time><div><b><span class="k lang">Diller</span>Maç sayfaları 14 dilde</b><p>Her maçın, ziyaretçinin dilinde bir sayfası var.</p></div></li><li><time datetime="2026-12-10">10 Ara</time><div><b><span class="k comp">Turnuvalar</span>J1 League</b><p>Japonya ligi, İngilizce anlatımla ve her yerde izlenebilir.</p></div></li><li><time datetime="2026-12-09">9 Ara</time><div><b><span class="k comp">Turnuvalar</span>Belçika ve Yunanistan</b><p>Fransızca ve Felemenkçe Belçika Pro League ile Yunanistan Süper Ligi.</p></div></li><li><time datetime="2026-12-09">9 Ara</time><div><b><span class="k screen">Ekranlar</span>Liglerin tek hamlede</b><p>Temel, Gözlemci ya da Hepsi: ligleri tek tek işaretlemek yerine üç hazır seçim.</p></div></li><li><time datetime="2026-12-09">9 Ara</time><div><b><span class="k device">Cihazlar</span>Samsung ve LG televizyonlarda</b><p>ralenti.app/tv, televizyonun tarayıcısında.</p></div></li><li><time datetime="2026-12-08">8 Ara</time><div><b><span class="k comp">Turnuvalar</span>Amerika kıtası</b><p>Liga MX, MLS, Liga Profesional ve Brasileirão; ayrıca ragbinin Avrupa kupaları.</p></div></li><li><time datetime="2026-12-08">8 Ara</time><div><b><span class="k lang">Diller</span>Tayca, Vietnamca ve Portekizce</b><p>Brezilya Portekizcesi de var.</p></div></li><li><time datetime="2026-12-08">8 Ara</time><div><b><span class="k device">Cihazlar</span>Android telefonda</b><p>Uygulama telefona da kurulur ve uygulamanın içinden güncellenir.</p></div></li><li><time datetime="2026-12-08">8 Ara</time><div><b><span class="k comp">Turnuvalar</span>Basketbol ve ragbi</b><p>EuroLeague, Betclic Élite, Top 14 ve Altı Uluslar. Futbolda Süper Lig, Thai League 1 ve V.League 1.</p></div></li><li><time datetime="2026-12-07">7 Ara</time><div><b><span class="k device">Cihazlar</span>Tarayıcıda</b><p>Ralenti bilgisayarda, iPhone’da ve Android telefonda hiçbir şey kurmadan çalışır.</p></div></li><li><time datetime="2026-12-06">6 Ara</time><div><b><span class="k comp">Turnuvalar</span>Avrupa kupaları ve Uluslar Ligi</b><p>Şampiyonlar Ligi, Avrupa Ligi ve Konferans Ligi.</p></div></li><li><time datetime="2026-12-05">5 Ara</time><div><b><span class="k device">Cihazlar</span>İlk sürüm, Android TV’de</b><p>Otuz kadar resmî YouTube kanalından 9 ligin özetleri.</p></div></li></ul></details>
+  </section>
+
   <section id="ralenti">
     <div class="about">
       <div class="about-head">
@@ -640,7 +664,6 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>Senin hakkında hiçbir şey</b><p>Hesap yok, e-posta yok, telefon numarası yok. Ayarların cihazında kalır.</p></div></li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><div><b>Ülken, o kadar</b><p>Web sürümü yalnızca bağlantının hangi ülkede olduğunu sorar, orada hangi özetlerin oynadığını bilmek için.</p></div></li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg><div><b>Doğrudan YouTube’dan</b><p>Ralenti hiçbir videoyu kopyalamaz: liglerin ve yayıncıların YouTube’a yüklediklerini, YouTube’un kurallarına göre oynatır.</p></div></li>
-        <li id="beta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><div><b>Beta sürümünde, her gün daha iyi</b><p>Ralenti neredeyse her gün değişiyor: yeni ekranlar, yeni turnuvalar, kurabileceğin yeni cihazlar.</p></div></li>
       </ul>
     </div>
     <div class="ask">
@@ -649,7 +672,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
     </div>
   </section>
 </main>
-<div class="sg-box" data-v="t-e5bb8e7234" data-thanks="Teşekkürler! Her öneriye bakıyoruz." data-error="Gönderilemedi. Biraz sonra yeniden dene." data-sending="Gönderiliyor…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">Bir çeviri hatası mı var? Daha iyisini öner</button></p><dialog class="sg" aria-labelledby="sg-t" lang="tr">
+<div class="sg-box" data-v="t-a4b1cdf4b4" data-thanks="Teşekkürler! Her öneriye bakıyoruz." data-error="Gönderilemedi. Biraz sonra yeniden dene." data-sending="Gönderiliyor…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">Bir çeviri hatası mı var? Daha iyisini öner</button></p><dialog class="sg" aria-labelledby="sg-t" lang="tr">
   <form method="dialog" novalidate>
     <div class="sg-head"><h2 id="sg-t">Daha iyi bir çeviri öner</h2><button type="button" class="sg-x" aria-label="Kapat">×</button></div>
     <label>Şu anki metin (isteğe bağlı)<textarea name="current" dir="auto" maxlength="500" rows="2"></textarea></label>

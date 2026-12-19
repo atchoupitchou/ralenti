@@ -164,7 +164,26 @@
   .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
   .get .meta .version:not(:empty)::after { content: " · "; }
   .get .meta .bt { margin-inline-end: .5rem; }
-  #beta { scroll-margin-top: 6rem; }
+  #nouveautes { scroll-margin-top: 5rem; }
+  /* « En bêta, amélioré chaque jour »: the changes along a line, the newest first (UX's mock-up, ux/maquettes/nouveautes). */
+  .nv-head { max-width: 46rem; }
+  .nv-head .lead { color: var(--muted); font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); margin: .8rem 0 0; }
+  .nv { list-style: none; margin: 1.6rem 0 0; padding: 0; border-inline-start: 2px solid var(--line); max-width: 52rem; }
+  .nv li { position: relative; padding: 0 0 1.25rem; padding-inline-start: 1.4rem; display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: .2rem 1rem; }
+  .nv li::before { content: ""; position: absolute; inset-inline-start: -6px; top: .5rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .nv time { color: var(--muted); font-size: .9rem; padding-top: .15rem; }
+  .nv b { display: block; color: #fff; font-size: 1.05rem; }
+  .nv p { margin: .15rem 0 0; color: var(--muted); font-size: .95rem; line-height: 1.45; }
+  .nv .k { display: inline-block; font: 600 .68rem Barlow, sans-serif; text-transform: uppercase; letter-spacing: .05em; border: 1px solid #3a4a40; color: #cfd8d2; border-radius: 99px; padding: .05rem .5rem; margin-inline-end: .5rem; vertical-align: .12em; }
+  .nv .k.comp { border-color: var(--accent); color: var(--accent); }
+  .nv .k.lang { border-color: #6cb6ff; color: #9fd0ff; }
+  .nv .k.device { border-color: #ffb86b; color: #ffcf9c; }
+  .nv-all > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin-top: .2rem; color: var(--accent); font-weight: 600; }
+  .nv-all > summary::-webkit-details-marker { display: none; }
+  .nv-all > summary::after { content: ""; width: .45rem; height: .45rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.15rem) rotate(45deg); transition: transform .15s; }
+  .nv-all[open] > summary::after { transform: translateY(.1rem) rotate(-135deg); }
+  .nv-all .nv { margin-top: .6rem; }
+  @media (max-width: 40rem) { .nv li { grid-template-columns: minmax(0, 1fr); } .nv time { padding: 0; } }
   .get .meta .beta { display: inline-block; padding: .05rem .5rem; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 600; font-size: .8rem; text-decoration: none; vertical-align: .05em; }
   .get .meta .beta:hover { background: var(--accent); color: var(--on-accent); }
   .fi { display: none; }
@@ -537,7 +556,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
           <div class="actions"><a class="btn" href="../web/">Kijken in de browser</a><a class="btn ghost" href="#installer">Installeren op mijn tv</a></div>
           <p class="note">Voor je tv: typ <code>ralenti.app/tv</code> in de browser van de tv (Samsung, LG), of installeer de app op Android TV.</p>
         </div>
-        <p class="meta"><span class="bt"><a class="beta" href="#beta">Beta</a></span><span class="version"></span><span class="src">Open source onder de <a href="https://github.com/atchoupitchou/ralenti/blob/main/LICENSE">MIT-licentie</a>, op <a href="https://github.com/atchoupitchou/ralenti">GitHub</a></span></p>
+        <p class="meta"><span class="bt"><a class="beta" href="#nouveautes">Beta</a></span><span class="version"></span><span class="src">Open source onder de <a href="https://github.com/atchoupitchou/ralenti/blob/main/LICENSE">MIT-licentie</a>, op <a href="https://github.com/atchoupitchou/ralenti">GitHub</a></span></p>
         <details class="more"><summary>Een ander apparaat?</summary><nav class="devices" aria-label="Een ander apparaat?"><a href="#i-atv" data-dev="atv">Android TV, Google TV</a><a href="#i-tv" data-dev="tv">Samsung- of LG-tv</a><a href="#i-ios" data-dev="ios">iPhone, iPad</a><a href="#i-phone" data-dev="phone">Android-telefoon</a><a href="#i-desk" data-dev="desk">Computer</a></nav></details>
       </div>
     </div>
@@ -628,6 +647,11 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
     </div>
   </section>
 
+  <section id="nouveautes">
+    <div class="nv-head"><h2>In beta, elke dag beter</h2><p class="lead">Ralenti verandert bijna elke dag: nieuwe schermen, nieuwe competities, nieuwe talen, nieuwe apparaten om het op te installeren. Dit zijn de laatste veranderingen.</p></div>
+    <ul class="nv"><li><time datetime="2026-12-19">19 dec</time><div><b><span class="k comp">Competities</span>Zes nationale bekers</b><p>Coupe de France, FA Cup, Carabao Cup, Copa del Rey, Coppa Italia, DFB-Pokal. Elke beker heeft zijn wedstrijdpagina’s en zijn eindschema, en de beker van jouw land staat er vanzelf bij.</p></div></li><li><time datetime="2026-12-17">17 dec</time><div><b><span class="k comp">Competities</span>De NBA heeft zijn wedstrijdpagina’s</b><p>Elke wedstrijd heeft zijn pagina, met de uitploeg eerst, zoals in de Verenigde Staten. En in de Verenigde Staten en Canada staat de NBA er vanzelf bij.</p></div></li><li><time datetime="2026-12-15">15 dec</time><div><b><span class="k screen">Schermen</span>Makkelijker te lezen</b><p>In „Mijn land” toont een wedstrijd alleen de versies die bij jou spelen.</p></div></li><li><time datetime="2026-12-14">14 dec</time><div><b><span class="k screen">Schermen</span>Een embleem voor elke club</b><p>Elke club heeft zijn kleuren en de afkorting van zijn fans (OL, OM, BVB, BAR…), op de tv, op het web en op de site.</p></div></li><li><time datetime="2026-12-14">14 dec</time><div><b><span class="k screen">Schermen</span>Ontdekken als inhoudsopgave</b><p>Alle competities op één pagina, die van jou bovenaan in haar groep.</p></div></li></ul><details class="nv-all"><summary>De hele geschiedenis · 25</summary><ul class="nv"><li><time datetime="2026-12-14">14 dec</time><div><b><span class="k comp">Competities</span>Nog vier competities hebben hun pagina’s</b><p>Saudi Pro League, J1 League, MLS en Süper Lig. Ook de Nations League, per divisie A tot D.</p></div></li><li><time datetime="2026-12-12">12 dec</time><div><b><span class="k screen">Schermen</span>Een nieuw logo</b><p>De ▶ op de boog van een bal: samen vormen ze een R.</p></div></li><li><time datetime="2026-12-12">12 dec</time><div><b><span class="k screen">Schermen</span>Een club zoeken op zijn bijnaam</b><p>In Ontdekken vindt „OM” Marseille en „Barça” Barcelona.</p></div></li><li><time datetime="2026-12-11">11 dec</time><div><b><span class="k screen">Schermen</span>Een pagina voor elke club</b><p>Alle wedstrijden van een club, competitie en bekers door elkaar, in de volgorde van de kalender.</p></div></li><li><time datetime="2026-12-11">11 dec</time><div><b><span class="k screen">Schermen</span>Geen vragen meer bij de eerste start</b><p>Ralenti opent met jouw samenvattingen, met de grote competities en die van jouw land.</p></div></li><li><time datetime="2026-12-10">10 dec</time><div><b><span class="k lang">Talen</span>Ralenti spreekt Arabisch</b><p>De hele app en de site, van rechts naar links.</p></div></li><li><time datetime="2026-12-10">10 dec</time><div><b><span class="k lang">Talen</span>Japans, Nederlands, Turks en Grieks</b><p>Vier talen erbij, in de app en op de site.</p></div></li><li><time datetime="2026-12-10">10 dec</time><div><b><span class="k screen">Schermen</span>Mijn land of Overal</b><p>Eén schakelaar kiest tussen wat bij jou speelt en al de rest.</p></div></li><li><time datetime="2026-12-10">10 dec</time><div><b><span class="k lang">Talen</span>De wedstrijdpagina’s in 14 talen</b><p>Elke wedstrijd heeft zijn pagina in de taal van de bezoeker.</p></div></li><li><time datetime="2026-12-10">10 dec</time><div><b><span class="k comp">Competities</span>De J1 League</b><p>De Japanse competitie, met Engels commentaar en overal te zien.</p></div></li><li><time datetime="2026-12-09">9 dec</time><div><b><span class="k comp">Competities</span>België en Griekenland</b><p>De Belgische Pro League, in het Frans en in het Nederlands, en de Griekse Super League.</p></div></li><li><time datetime="2026-12-09">9 dec</time><div><b><span class="k screen">Schermen</span>Je competities in één beweging</b><p>De essentie, Scout of Alles: drie voorkeuzes in plaats van de competities één voor één aan te vinken.</p></div></li><li><time datetime="2026-12-09">9 dec</time><div><b><span class="k device">Apparaten</span>Op tv’s van Samsung en LG</b><p>ralenti.app/tv, in de browser van de tv.</p></div></li><li><time datetime="2026-12-08">8 dec</time><div><b><span class="k comp">Competities</span>Noord- en Zuid-Amerika</b><p>Liga MX, MLS, Liga Profesional en Brasileirão, met de Europese rugbybekers.</p></div></li><li><time datetime="2026-12-08">8 dec</time><div><b><span class="k lang">Talen</span>Thai, Vietnamees en Portugees</b><p>Ook Braziliaans-Portugees.</p></div></li><li><time datetime="2026-12-08">8 dec</time><div><b><span class="k device">Apparaten</span>Op een Android-telefoon</b><p>De app installeer je ook op je telefoon, en hij werkt zich bij vanuit de app zelf.</p></div></li><li><time datetime="2026-12-08">8 dec</time><div><b><span class="k comp">Competities</span>Basketbal en rugby</b><p>EuroLeague, Betclic Élite, Top 14 en Six Nations. In het voetbal de Süper Lig, de Thai League 1 en de V.League 1.</p></div></li><li><time datetime="2026-12-07">7 dec</time><div><b><span class="k device">Apparaten</span>In de browser</b><p>Ralenti werkt op een computer, een iPhone en een Android-telefoon, zonder iets te installeren.</p></div></li><li><time datetime="2026-12-06">6 dec</time><div><b><span class="k comp">Competities</span>De Europese bekers en de Nations League</b><p>Champions League, Europa League en Conference League.</p></div></li><li><time datetime="2026-12-05">5 dec</time><div><b><span class="k device">Apparaten</span>Eerste versie, op Android TV</b><p>De samenvattingen van 9 competities, uit een dertigtal officiële YouTube-kanalen.</p></div></li></ul></details>
+  </section>
+
   <section id="ralenti">
     <div class="about">
       <div class="about-head">
@@ -640,7 +664,6 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>Niets over jou</b><p>Geen account, geen e-mail, geen telefoonnummer. Je instellingen blijven op je apparaat.</p></div></li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><div><b>Je land, meer niet</b><p>De webversie vraagt alleen in welk land je verbinding is, om te weten welke samenvattingen daar spelen.</p></div></li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg><div><b>Rechtstreeks van YouTube</b><p>Ralenti kopieert geen enkele video: hij speelt die af die competities en zenders op YouTube zetten, volgens de regels van YouTube.</p></div></li>
-        <li id="beta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><div><b>In beta, elke dag beter</b><p>Ralenti verandert bijna elke dag: nieuwe schermen, nieuwe competities, nieuwe apparaten om het op te installeren.</p></div></li>
       </ul>
     </div>
     <div class="ask">
@@ -649,7 +672,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
     </div>
   </section>
 </main>
-<div class="sg-box" data-v="t-512533bad4" data-thanks="Bedankt! We bekijken elk voorstel." data-error="Versturen is niet gelukt. Probeer het zo nog eens." data-sending="Bezig met versturen…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">Een vertaalfout? Stel iets beters voor</button></p><dialog class="sg" aria-labelledby="sg-t" lang="nl">
+<div class="sg-box" data-v="t-80707e9a46" data-thanks="Bedankt! We bekijken elk voorstel." data-error="Versturen is niet gelukt. Probeer het zo nog eens." data-sending="Bezig met versturen…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">Een vertaalfout? Stel iets beters voor</button></p><dialog class="sg" aria-labelledby="sg-t" lang="nl">
   <form method="dialog" novalidate>
     <div class="sg-head"><h2 id="sg-t">Een betere vertaling voorstellen</h2><button type="button" class="sg-x" aria-label="Sluiten">×</button></div>
     <label>De huidige tekst (optioneel)<textarea name="current" dir="auto" maxlength="500" rows="2"></textarea></label>

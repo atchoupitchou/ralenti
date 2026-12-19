@@ -164,7 +164,26 @@
   .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
   .get .meta .version:not(:empty)::after { content: " · "; }
   .get .meta .bt { margin-inline-end: .5rem; }
-  #beta { scroll-margin-top: 6rem; }
+  #nouveautes { scroll-margin-top: 5rem; }
+  /* « En bêta, amélioré chaque jour »: the changes along a line, the newest first (UX's mock-up, ux/maquettes/nouveautes). */
+  .nv-head { max-width: 46rem; }
+  .nv-head .lead { color: var(--muted); font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); margin: .8rem 0 0; }
+  .nv { list-style: none; margin: 1.6rem 0 0; padding: 0; border-inline-start: 2px solid var(--line); max-width: 52rem; }
+  .nv li { position: relative; padding: 0 0 1.25rem; padding-inline-start: 1.4rem; display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: .2rem 1rem; }
+  .nv li::before { content: ""; position: absolute; inset-inline-start: -6px; top: .5rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .nv time { color: var(--muted); font-size: .9rem; padding-top: .15rem; }
+  .nv b { display: block; color: #fff; font-size: 1.05rem; }
+  .nv p { margin: .15rem 0 0; color: var(--muted); font-size: .95rem; line-height: 1.45; }
+  .nv .k { display: inline-block; font: 600 .68rem Barlow, sans-serif; text-transform: uppercase; letter-spacing: .05em; border: 1px solid #3a4a40; color: #cfd8d2; border-radius: 99px; padding: .05rem .5rem; margin-inline-end: .5rem; vertical-align: .12em; }
+  .nv .k.comp { border-color: var(--accent); color: var(--accent); }
+  .nv .k.lang { border-color: #6cb6ff; color: #9fd0ff; }
+  .nv .k.device { border-color: #ffb86b; color: #ffcf9c; }
+  .nv-all > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin-top: .2rem; color: var(--accent); font-weight: 600; }
+  .nv-all > summary::-webkit-details-marker { display: none; }
+  .nv-all > summary::after { content: ""; width: .45rem; height: .45rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.15rem) rotate(45deg); transition: transform .15s; }
+  .nv-all[open] > summary::after { transform: translateY(.1rem) rotate(-135deg); }
+  .nv-all .nv { margin-top: .6rem; }
+  @media (max-width: 40rem) { .nv li { grid-template-columns: minmax(0, 1fr); } .nv time { padding: 0; } }
   .get .meta .beta { display: inline-block; padding: .05rem .5rem; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 600; font-size: .8rem; text-decoration: none; vertical-align: .05em; }
   .get .meta .beta:hover { background: var(--accent); color: var(--on-accent); }
   .fi { display: none; }
@@ -537,7 +556,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
           <div class="actions"><a class="btn" href="../web/">ดูในเบราว์เซอร์</a><a class="btn ghost" href="#installer">ติดตั้งบนทีวีของฉัน</a></div>
           <p class="note">สำหรับทีวี: พิมพ์ <code>ralenti.app/tv</code> ในเบราว์เซอร์ของทีวี (Samsung, LG) หรือติดตั้งแอปบน Android TV</p>
         </div>
-        <p class="meta"><span class="bt"><a class="beta" href="#beta">Beta</a></span><span class="version"></span><span class="src">โอเพนซอร์ส ภายใต้<a href="https://github.com/atchoupitchou/ralenti/blob/main/LICENSE">สัญญาอนุญาต MIT</a> อ่านได้บน <a href="https://github.com/atchoupitchou/ralenti">GitHub</a></span></p>
+        <p class="meta"><span class="bt"><a class="beta" href="#nouveautes">Beta</a></span><span class="version"></span><span class="src">โอเพนซอร์ส ภายใต้<a href="https://github.com/atchoupitchou/ralenti/blob/main/LICENSE">สัญญาอนุญาต MIT</a> อ่านได้บน <a href="https://github.com/atchoupitchou/ralenti">GitHub</a></span></p>
         <details class="more"><summary>ใช้อุปกรณ์อื่นอยู่?</summary><nav class="devices" aria-label="ใช้อุปกรณ์อื่นอยู่?"><a href="#i-atv" data-dev="atv">Android TV, Google TV</a><a href="#i-tv" data-dev="tv">ทีวี Samsung หรือ LG</a><a href="#i-ios" data-dev="ios">iPhone, iPad</a><a href="#i-phone" data-dev="phone">มือถือ Android</a><a href="#i-desk" data-dev="desk">คอมพิวเตอร์</a></nav></details>
       </div>
     </div>
@@ -628,6 +647,11 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
     </div>
   </section>
 
+  <section id="nouveautes">
+    <div class="nv-head"><h2>เวอร์ชันเบต้า ดีขึ้นทุกวัน</h2><p class="lead">Ralenti เปลี่ยนแปลงแทบทุกวัน: หน้าจอใหม่ รายการแข่งขันใหม่ ภาษาใหม่ และอุปกรณ์ใหม่ที่ติดตั้งได้ นี่คือการเปลี่ยนแปลงล่าสุด</p></div>
+    <ul class="nv"><li><time datetime="2026-12-19">19 ธ.ค.</time><div><b><span class="k comp">รายการแข่งขัน</span>ฟุตบอลถ้วยในประเทศ 6 รายการ</b><p>Coupe de France, FA Cup, Carabao Cup, Copa del Rey, Coppa Italia, DFB-Pokal แต่ละรายการมีหน้าการแข่งขันและสายการแข่งขันรอบสุดท้าย และถ้วยของประเทศคุณมาให้ตั้งแต่แรก</p></div></li><li><time datetime="2026-12-17">17 ธ.ค.</time><div><b><span class="k comp">รายการแข่งขัน</span>NBA มีหน้าการแข่งขันแล้ว</b><p>ทุกเกมมีหน้าของตัวเอง โดยขึ้นชื่อทีมเยือนก่อนเหมือนในสหรัฐอเมริกา และ NBA มาให้ตั้งแต่แรกในสหรัฐอเมริกาและแคนาดา</p></div></li><li><time datetime="2026-12-15">15 ธ.ค.</time><div><b><span class="k screen">หน้าจอ</span>อ่านง่ายขึ้น</b><p>ใน «ประเทศของฉัน» แต่ละนัดจะแสดงเฉพาะเวอร์ชันที่ดูได้ในประเทศคุณ</p></div></li><li><time datetime="2026-12-14">14 ธ.ค.</time><div><b><span class="k screen">หน้าจอ</span>ตราประจำแต่ละสโมสร</b><p>แต่ละสโมสรมีสีของตัวเองและตัวย่อที่แฟนบอลใช้ (OL, OM, BVB, BAR…) ทั้งบนทีวี บนเว็บ และบนเว็บไซต์</p></div></li><li><time datetime="2026-12-14">14 ธ.ค.</time><div><b><span class="k screen">หน้าจอ</span>หน้า «สำรวจ» ปรับใหม่เป็นสารบัญ</b><p>ทุกรายการแข่งขันอยู่ในหน้าเดียว โดยรายการของประเทศคุณอยู่บนสุดของกลุ่ม</p></div></li></ul><details class="nv-all"><summary>ประวัติทั้งหมด · 25</summary><ul class="nv"><li><time datetime="2026-12-14">14 ธ.ค.</time><div><b><span class="k comp">รายการแข่งขัน</span>อีก 4 ลีกมีหน้าของตัวเองแล้ว</b><p>Saudi Pro League, J1 League, MLS และ Süper Lig รวมถึงเนชันส์ลีก แยกตามลีก A ถึง D</p></div></li><li><time datetime="2026-12-12">12 ธ.ค.</time><div><b><span class="k screen">หน้าจอ</span>โลโก้ใหม่</b><p>เครื่องหมาย ▶ วางอยู่บนเส้นโค้งของลูกบอล รวมกันเป็นตัว R</p></div></li><li><time datetime="2026-12-12">12 ธ.ค.</time><div><b><span class="k screen">หน้าจอ</span>ค้นหาสโมสรด้วยชื่อเล่น</b><p>ใน «สำรวจ» พิมพ์ «OM» จะเจอมาร์กเซย และ «Barça» จะเจอบาร์เซโลนา</p></div></li><li><time datetime="2026-12-11">11 ธ.ค.</time><div><b><span class="k screen">หน้าจอ</span>หนึ่งหน้าต่อหนึ่งสโมสร</b><p>ทุกนัดของสโมสร ทั้งลีกและถ้วยรวมกัน เรียงตามปฏิทิน</p></div></li><li><time datetime="2026-12-11">11 ธ.ค.</time><div><b><span class="k screen">หน้าจอ</span>ไม่มีคำถามตอนเปิดครั้งแรกแล้ว</b><p>Ralenti เปิดมาที่ไฮไลต์ของคุณทันที พร้อมลีกใหญ่และลีกของประเทศคุณ</p></div></li><li><time datetime="2026-12-10">10 ธ.ค.</time><div><b><span class="k lang">ภาษา</span>Ralenti รองรับภาษาอาหรับ</b><p>ทั้งแอปและเว็บไซต์ แสดงจากขวาไปซ้าย</p></div></li><li><time datetime="2026-12-10">10 ธ.ค.</time><div><b><span class="k lang">ภาษา</span>ญี่ปุ่น ดัตช์ ตุรกี และกรีก</b><p>เพิ่มอีก 4 ภาษา ทั้งในแอปและบนเว็บไซต์</p></div></li><li><time datetime="2026-12-10">10 ธ.ค.</time><div><b><span class="k screen">หน้าจอ</span>ประเทศของฉัน หรือ ทุกที่</b><p>สวิตช์เดียวเลือกระหว่างสิ่งที่ดูได้ในประเทศคุณกับส่วนที่เหลือทั้งหมด</p></div></li><li><time datetime="2026-12-10">10 ธ.ค.</time><div><b><span class="k lang">ภาษา</span>หน้าการแข่งขันใน 14 ภาษา</b><p>ทุกนัดมีหน้าในภาษาของผู้เข้าชม</p></div></li><li><time datetime="2026-12-10">10 ธ.ค.</time><div><b><span class="k comp">รายการแข่งขัน</span>J1 League</b><p>ลีกญี่ปุ่น บรรยายภาษาอังกฤษ และดูได้ทุกที่</p></div></li><li><time datetime="2026-12-09">9 ธ.ค.</time><div><b><span class="k comp">รายการแข่งขัน</span>เบลเยียมและกรีซ</b><p>Pro League ของเบลเยียม ภาษาฝรั่งเศสและดัตช์ และ Super League ของกรีซ</p></div></li><li><time datetime="2026-12-09">9 ธ.ค.</time><div><b><span class="k screen">หน้าจอ</span>เลือกลีกได้ในครั้งเดียว</b><p>ลีกหลัก แมวมอง หรือ ทั้งหมด: ชุดสำเร็จ 3 แบบ แทนการติ๊กเลือกทีละลีก</p></div></li><li><time datetime="2026-12-09">9 ธ.ค.</time><div><b><span class="k device">อุปกรณ์</span>บนทีวี Samsung และ LG</b><p>ralenti.app/tv ในเบราว์เซอร์ของทีวี</p></div></li><li><time datetime="2026-12-08">8 ธ.ค.</time><div><b><span class="k comp">รายการแข่งขัน</span>ทวีปอเมริกา</b><p>Liga MX, MLS, Liga Profesional และ Brasileirão พร้อมรักบี้ถ้วยยุโรป</p></div></li><li><time datetime="2026-12-08">8 ธ.ค.</time><div><b><span class="k lang">ภาษา</span>ไทย เวียดนาม และโปรตุเกส</b><p>รวมถึงโปรตุเกสแบบบราซิล</p></div></li><li><time datetime="2026-12-08">8 ธ.ค.</time><div><b><span class="k device">อุปกรณ์</span>บนโทรศัพท์ Android</b><p>ติดตั้งแอปบนโทรศัพท์ได้ด้วย และอัปเดตได้จากในแอป</p></div></li><li><time datetime="2026-12-08">8 ธ.ค.</time><div><b><span class="k comp">รายการแข่งขัน</span>บาสเกตบอลและรักบี้</b><p>EuroLeague, Betclic Élite, Top 14 และซิกซ์เนชันส์ ส่วนฟุตบอลมี Süper Lig, Thai League 1 และ V.League 1</p></div></li><li><time datetime="2026-12-07">7 ธ.ค.</time><div><b><span class="k device">อุปกรณ์</span>ในเบราว์เซอร์</b><p>Ralenti ใช้ได้บนคอมพิวเตอร์ iPhone และโทรศัพท์ Android โดยไม่ต้องติดตั้งอะไร</p></div></li><li><time datetime="2026-12-06">6 ธ.ค.</time><div><b><span class="k comp">รายการแข่งขัน</span>ถ้วยยุโรปและเนชันส์ลีก</b><p>แชมเปียนส์ลีก ยูโรปาลีก และคอนเฟอเรนซ์ลีก</p></div></li><li><time datetime="2026-12-05">5 ธ.ค.</time><div><b><span class="k device">อุปกรณ์</span>เวอร์ชันแรก บน Android TV</b><p>ไฮไลต์ของ 9 ลีก จากช่อง YouTube ทางการราว 30 ช่อง</p></div></li></ul></details>
+  </section>
+
   <section id="ralenti">
     <div class="about">
       <div class="about-head">
@@ -640,7 +664,6 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>ไม่เก็บข้อมูลของคุณ</b><p>ไม่มีบัญชี ไม่ขออีเมล ไม่ขอเบอร์โทร การตั้งค่าของคุณอยู่ในเครื่องของคุณเท่านั้น</p></div></li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><div><b>แค่ประเทศ ไม่มีอะไรมากกว่านั้น</b><p>เวอร์ชันเว็บถามแค่ว่าการเชื่อมต่อของคุณอยู่ประเทศไหน เพื่อรู้ว่าไฮไลท์ใดเล่นได้</p></div></li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg><div><b>ตรงจาก YouTube</b><p>Ralenti ไม่คัดลอกวิดีโอใด ๆ แต่เล่นวิดีโอที่ลีกและผู้ถ่ายทอดสดลงไว้บน YouTube ตามกฎของ YouTube</p></div></li>
-        <li id="beta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><div><b>เวอร์ชันเบต้า ดีขึ้นทุกวัน</b><p>Ralenti เปลี่ยนแปลงแทบทุกวัน: หน้าจอใหม่ รายการแข่งขันใหม่ และอุปกรณ์ใหม่ที่ติดตั้งได้</p></div></li>
       </ul>
     </div>
     <div class="ask">
@@ -649,7 +672,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
     </div>
   </section>
 </main>
-<div class="sg-box" data-v="t-9cc8371b59" data-thanks="ขอบคุณ! เราอ่านทุกข้อเสนอ" data-error="ส่งไม่สำเร็จ ลองใหม่อีกครั้งในอีกสักครู่" data-sending="กำลังส่ง…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">เจอคำแปลผิดไหม? เสนอคำแปลที่ดีกว่า</button></p><dialog class="sg" aria-labelledby="sg-t" lang="th">
+<div class="sg-box" data-v="t-aea0d55c4f" data-thanks="ขอบคุณ! เราอ่านทุกข้อเสนอ" data-error="ส่งไม่สำเร็จ ลองใหม่อีกครั้งในอีกสักครู่" data-sending="กำลังส่ง…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">เจอคำแปลผิดไหม? เสนอคำแปลที่ดีกว่า</button></p><dialog class="sg" aria-labelledby="sg-t" lang="th">
   <form method="dialog" novalidate>
     <div class="sg-head"><h2 id="sg-t">เสนอคำแปลที่ดีกว่า</h2><button type="button" class="sg-x" aria-label="ปิด">×</button></div>
     <label>ข้อความปัจจุบัน (ไม่บังคับ)<textarea name="current" dir="auto" maxlength="500" rows="2"></textarea></label>

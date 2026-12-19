@@ -164,7 +164,26 @@
   .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
   .get .meta .version:not(:empty)::after { content: " · "; }
   .get .meta .bt { margin-inline-end: .5rem; }
-  #beta { scroll-margin-top: 6rem; }
+  #nouveautes { scroll-margin-top: 5rem; }
+  /* « En bêta, amélioré chaque jour »: the changes along a line, the newest first (UX's mock-up, ux/maquettes/nouveautes). */
+  .nv-head { max-width: 46rem; }
+  .nv-head .lead { color: var(--muted); font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); margin: .8rem 0 0; }
+  .nv { list-style: none; margin: 1.6rem 0 0; padding: 0; border-inline-start: 2px solid var(--line); max-width: 52rem; }
+  .nv li { position: relative; padding: 0 0 1.25rem; padding-inline-start: 1.4rem; display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: .2rem 1rem; }
+  .nv li::before { content: ""; position: absolute; inset-inline-start: -6px; top: .5rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .nv time { color: var(--muted); font-size: .9rem; padding-top: .15rem; }
+  .nv b { display: block; color: #fff; font-size: 1.05rem; }
+  .nv p { margin: .15rem 0 0; color: var(--muted); font-size: .95rem; line-height: 1.45; }
+  .nv .k { display: inline-block; font: 600 .68rem Barlow, sans-serif; text-transform: uppercase; letter-spacing: .05em; border: 1px solid #3a4a40; color: #cfd8d2; border-radius: 99px; padding: .05rem .5rem; margin-inline-end: .5rem; vertical-align: .12em; }
+  .nv .k.comp { border-color: var(--accent); color: var(--accent); }
+  .nv .k.lang { border-color: #6cb6ff; color: #9fd0ff; }
+  .nv .k.device { border-color: #ffb86b; color: #ffcf9c; }
+  .nv-all > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin-top: .2rem; color: var(--accent); font-weight: 600; }
+  .nv-all > summary::-webkit-details-marker { display: none; }
+  .nv-all > summary::after { content: ""; width: .45rem; height: .45rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.15rem) rotate(45deg); transition: transform .15s; }
+  .nv-all[open] > summary::after { transform: translateY(.1rem) rotate(-135deg); }
+  .nv-all .nv { margin-top: .6rem; }
+  @media (max-width: 40rem) { .nv li { grid-template-columns: minmax(0, 1fr); } .nv time { padding: 0; } }
   .get .meta .beta { display: inline-block; padding: .05rem .5rem; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 600; font-size: .8rem; text-decoration: none; vertical-align: .05em; }
   .get .meta .beta:hover { background: var(--accent); color: var(--on-accent); }
   .fi { display: none; }
@@ -537,7 +556,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
           <div class="actions"><a class="btn" href="../web/">Guarda nel browser</a><a class="btn ghost" href="#installer">Installa sulla mia TV</a></div>
           <p class="note">Per la tua TV: scrivi <code>ralenti.app/tv</code> nel suo browser (Samsung, LG) o installa l’app su Android TV.</p>
         </div>
-        <p class="meta"><span class="bt"><a class="beta" href="#beta">Beta</a></span><span class="version"></span><span class="src">Open source con <a href="https://github.com/atchoupitchou/ralenti/blob/main/LICENSE">licenza MIT</a>, su <a href="https://github.com/atchoupitchou/ralenti">GitHub</a></span></p>
+        <p class="meta"><span class="bt"><a class="beta" href="#nouveautes">Beta</a></span><span class="version"></span><span class="src">Open source con <a href="https://github.com/atchoupitchou/ralenti/blob/main/LICENSE">licenza MIT</a>, su <a href="https://github.com/atchoupitchou/ralenti">GitHub</a></span></p>
         <details class="more"><summary>Un altro dispositivo?</summary><nav class="devices" aria-label="Un altro dispositivo?"><a href="#i-atv" data-dev="atv">Android TV, Google TV</a><a href="#i-tv" data-dev="tv">TV Samsung o LG</a><a href="#i-ios" data-dev="ios">iPhone, iPad</a><a href="#i-phone" data-dev="phone">Smartphone Android</a><a href="#i-desk" data-dev="desk">Computer</a></nav></details>
       </div>
     </div>
@@ -628,6 +647,11 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
     </div>
   </section>
 
+  <section id="nouveautes">
+    <div class="nv-head"><h2>In beta, migliora ogni giorno</h2><p class="lead">Ralenti cambia quasi ogni giorno: nuove schermate, nuove competizioni, nuove lingue, nuovi dispositivi su cui installarlo. Ecco le ultime novità.</p></div>
+    <ul class="nv"><li><time datetime="2026-12-19">19 dic</time><div><b><span class="k comp">Competizioni</span>Sei coppe nazionali</b><p>Coppa di Francia, FA Cup, Carabao Cup, Coppa del Re, Coppa Italia, Coppa di Germania. Ognuna ha le sue pagine delle partite e il suo tabellone finale, e la coppa del tuo paese arriva da subito.</p></div></li><li><time datetime="2026-12-17">17 dic</time><div><b><span class="k comp">Competizioni</span>La NBA ha le sue pagine delle partite</b><p>Ogni partita ha la sua pagina, con la squadra in trasferta per prima, come negli Stati Uniti. E la NBA arriva da subito negli Stati Uniti e in Canada.</p></div></li><li><time datetime="2026-12-15">15 dic</time><div><b><span class="k screen">Schermate</span>Più semplice da leggere</b><p>In «Il mio paese», una partita mostra solo le versioni che si vedono da te.</p></div></li><li><time datetime="2026-12-14">14 dic</time><div><b><span class="k screen">Schermate</span>Uno stemma per ogni club</b><p>Ogni club ha i suoi colori e la sigla dei suoi tifosi (OL, OM, BVB, BAR…), sulla TV, sul web e sul sito.</p></div></li><li><time datetime="2026-12-14">14 dic</time><div><b><span class="k screen">Schermate</span>Esplora rifatto come un indice</b><p>Tutte le competizioni in una pagina, la tua in cima al suo gruppo.</p></div></li></ul><details class="nv-all"><summary>Tutta la cronologia · 25</summary><ul class="nv"><li><time datetime="2026-12-14">14 dic</time><div><b><span class="k comp">Competizioni</span>Altre quattro leghe hanno le loro pagine</b><p>Saudi Pro League, J1 League, MLS e Süper Lig. Anche la Nations League, per lega da A a D.</p></div></li><li><time datetime="2026-12-12">12 dic</time><div><b><span class="k screen">Schermate</span>Un nuovo logo</b><p>Il ▶ posato sull’arco di un pallone: insieme formano una R.</p></div></li><li><time datetime="2026-12-12">12 dic</time><div><b><span class="k screen">Schermate</span>Cercare un club con il suo soprannome</b><p>In Esplora, «OM» trova il Marsiglia e «Barça» trova il Barcellona.</p></div></li><li><time datetime="2026-12-11">11 dic</time><div><b><span class="k screen">Schermate</span>Una pagina per ogni club</b><p>Tutte le partite di un club, campionato e coppe insieme, in ordine di calendario.</p></div></li><li><time datetime="2026-12-11">11 dic</time><div><b><span class="k screen">Schermate</span>Niente più domande al primo avvio</b><p>Ralenti si apre sui tuoi highlights, con i grandi campionati e quello del tuo paese.</p></div></li><li><time datetime="2026-12-10">10 dic</time><div><b><span class="k lang">Lingue</span>Ralenti parla arabo</b><p>Tutta l’app e il sito, da destra a sinistra.</p></div></li><li><time datetime="2026-12-10">10 dic</time><div><b><span class="k lang">Lingue</span>Giapponese, olandese, turco e greco</b><p>Quattro lingue in più, nell’app e sul sito.</p></div></li><li><time datetime="2026-12-10">10 dic</time><div><b><span class="k screen">Schermate</span>Il mio paese o Ovunque</b><p>Un interruttore sceglie tra ciò che si vede da te e tutto il resto.</p></div></li><li><time datetime="2026-12-10">10 dic</time><div><b><span class="k lang">Lingue</span>Le pagine delle partite in 14 lingue</b><p>Ogni partita ha la sua pagina nella lingua del visitatore.</p></div></li><li><time datetime="2026-12-10">10 dic</time><div><b><span class="k comp">Competizioni</span>La J1 League</b><p>Il campionato giapponese, commentato in inglese e visibile ovunque.</p></div></li><li><time datetime="2026-12-09">9 dic</time><div><b><span class="k comp">Competizioni</span>Belgio e Grecia</b><p>La Pro League belga, in francese e in olandese, e la Super League greca.</p></div></li><li><time datetime="2026-12-09">9 dic</time><div><b><span class="k screen">Schermate</span>Le tue leghe in un gesto</b><p>L’essenziale, Scout o Tutto: tre preimpostazioni invece di spuntare le leghe una per una.</p></div></li><li><time datetime="2026-12-09">9 dic</time><div><b><span class="k device">Dispositivi</span>Sulle TV Samsung e LG</b><p>ralenti.app/tv, nel browser della TV.</p></div></li><li><time datetime="2026-12-08">8 dic</time><div><b><span class="k comp">Competizioni</span>Le Americhe</b><p>Liga MX, MLS, Liga Profesional e Brasileirão, con le coppe europee di rugby.</p></div></li><li><time datetime="2026-12-08">8 dic</time><div><b><span class="k lang">Lingue</span>Thailandese, vietnamita e portoghese</b><p>Con il portoghese del Brasile.</p></div></li><li><time datetime="2026-12-08">8 dic</time><div><b><span class="k device">Dispositivi</span>Sul telefono Android</b><p>L’app si installa anche sul telefono e si aggiorna dall’app stessa.</p></div></li><li><time datetime="2026-12-08">8 dic</time><div><b><span class="k comp">Competizioni</span>Basket e rugby</b><p>EuroLeague, Betclic Élite, Top 14 e Sei Nazioni. Nel calcio, la Süper Lig, la Thai League 1 e la V.League 1.</p></div></li><li><time datetime="2026-12-07">7 dic</time><div><b><span class="k device">Dispositivi</span>Nel browser</b><p>Ralenti funziona su computer, iPhone e telefono Android, senza installare nulla.</p></div></li><li><time datetime="2026-12-06">6 dic</time><div><b><span class="k comp">Competizioni</span>Le coppe europee e la Nations League</b><p>Champions League, Europa League e Conference League.</p></div></li><li><time datetime="2026-12-05">5 dic</time><div><b><span class="k device">Dispositivi</span>Prima versione, su Android TV</b><p>Gli highlights di 9 campionati, da una trentina di canali YouTube ufficiali.</p></div></li></ul></details>
+  </section>
+
   <section id="ralenti">
     <div class="about">
       <div class="about-head">
@@ -640,7 +664,6 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>Niente su di te</b><p>Niente account, email o numero di telefono. Le tue impostazioni restano sul tuo dispositivo.</p></div></li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><div><b>Il tuo paese, e basta</b><p>La versione web chiede solo il paese della tua connessione, per sapere quali highlights si vedono lì.</p></div></li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg><div><b>Direttamente da YouTube</b><p>Ralenti non copia nessun video: avvia quelli che leghe ed emittenti pubblicano su YouTube, con le regole di YouTube.</p></div></li>
-        <li id="beta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><div><b>In beta, migliora ogni giorno</b><p>Ralenti cambia quasi ogni giorno: nuove schermate, nuove competizioni, nuovi dispositivi su cui installarlo.</p></div></li>
       </ul>
     </div>
     <div class="ask">
@@ -649,7 +672,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
     </div>
   </section>
 </main>
-<div class="sg-box" data-v="t-c629d0cf1d" data-thanks="Grazie! Leggiamo ogni proposta." data-error="L’invio non è riuscito. Riprova tra poco." data-sending="Invio in corso…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">Un errore di traduzione? Proponi di meglio</button></p><dialog class="sg" aria-labelledby="sg-t" lang="it">
+<div class="sg-box" data-v="t-746bccfd12" data-thanks="Grazie! Leggiamo ogni proposta." data-error="L’invio non è riuscito. Riprova tra poco." data-sending="Invio in corso…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">Un errore di traduzione? Proponi di meglio</button></p><dialog class="sg" aria-labelledby="sg-t" lang="it">
   <form method="dialog" novalidate>
     <div class="sg-head"><h2 id="sg-t">Proponi una traduzione migliore</h2><button type="button" class="sg-x" aria-label="Chiudi">×</button></div>
     <label>Il testo attuale (facoltativo)<textarea name="current" dir="auto" maxlength="500" rows="2"></textarea></label>

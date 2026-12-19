@@ -164,7 +164,26 @@
   .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
   .get .meta .version:not(:empty)::after { content: " · "; }
   .get .meta .bt { margin-inline-end: .5rem; }
-  #beta { scroll-margin-top: 6rem; }
+  #nouveautes { scroll-margin-top: 5rem; }
+  /* « En bêta, amélioré chaque jour »: the changes along a line, the newest first (UX's mock-up, ux/maquettes/nouveautes). */
+  .nv-head { max-width: 46rem; }
+  .nv-head .lead { color: var(--muted); font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); margin: .8rem 0 0; }
+  .nv { list-style: none; margin: 1.6rem 0 0; padding: 0; border-inline-start: 2px solid var(--line); max-width: 52rem; }
+  .nv li { position: relative; padding: 0 0 1.25rem; padding-inline-start: 1.4rem; display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: .2rem 1rem; }
+  .nv li::before { content: ""; position: absolute; inset-inline-start: -6px; top: .5rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .nv time { color: var(--muted); font-size: .9rem; padding-top: .15rem; }
+  .nv b { display: block; color: #fff; font-size: 1.05rem; }
+  .nv p { margin: .15rem 0 0; color: var(--muted); font-size: .95rem; line-height: 1.45; }
+  .nv .k { display: inline-block; font: 600 .68rem Barlow, sans-serif; text-transform: uppercase; letter-spacing: .05em; border: 1px solid #3a4a40; color: #cfd8d2; border-radius: 99px; padding: .05rem .5rem; margin-inline-end: .5rem; vertical-align: .12em; }
+  .nv .k.comp { border-color: var(--accent); color: var(--accent); }
+  .nv .k.lang { border-color: #6cb6ff; color: #9fd0ff; }
+  .nv .k.device { border-color: #ffb86b; color: #ffcf9c; }
+  .nv-all > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin-top: .2rem; color: var(--accent); font-weight: 600; }
+  .nv-all > summary::-webkit-details-marker { display: none; }
+  .nv-all > summary::after { content: ""; width: .45rem; height: .45rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.15rem) rotate(45deg); transition: transform .15s; }
+  .nv-all[open] > summary::after { transform: translateY(.1rem) rotate(-135deg); }
+  .nv-all .nv { margin-top: .6rem; }
+  @media (max-width: 40rem) { .nv li { grid-template-columns: minmax(0, 1fr); } .nv time { padding: 0; } }
   .get .meta .beta { display: inline-block; padding: .05rem .5rem; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 600; font-size: .8rem; text-decoration: none; vertical-align: .05em; }
   .get .meta .beta:hover { background: var(--accent); color: var(--on-accent); }
   .fi { display: none; }
@@ -537,7 +556,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
           <div class="actions"><a class="btn" href="../web/">شاهد في المتصفح</a><a class="btn ghost" href="#installer">ثبّته على تلفزيوني</a></div>
           <p class="note">لتلفزيونك: اكتب <code>ralenti.app/tv</code> في متصفحه (Samsung، LG)، أو ثبّت التطبيق على Android TV.</p>
         </div>
-        <p class="meta"><span class="bt"><a class="beta" href="#beta">Beta</a></span><span class="version"></span><span class="src">مفتوح المصدر بموجب <a href="https://github.com/atchoupitchou/ralenti/blob/main/LICENSE">رخصة MIT</a>، على <a href="https://github.com/atchoupitchou/ralenti">GitHub</a></span></p>
+        <p class="meta"><span class="bt"><a class="beta" href="#nouveautes">Beta</a></span><span class="version"></span><span class="src">مفتوح المصدر بموجب <a href="https://github.com/atchoupitchou/ralenti/blob/main/LICENSE">رخصة MIT</a>، على <a href="https://github.com/atchoupitchou/ralenti">GitHub</a></span></p>
         <details class="more"><summary>جهاز آخر؟</summary><nav class="devices" aria-label="جهاز آخر؟"><a href="#i-atv" data-dev="atv">Android TV، Google TV</a><a href="#i-tv" data-dev="tv">تلفزيون Samsung أو LG</a><a href="#i-ios" data-dev="ios">iPhone، iPad</a><a href="#i-phone" data-dev="phone">هاتف Android</a><a href="#i-desk" data-dev="desk">حاسوب</a></nav></details>
       </div>
     </div>
@@ -628,6 +647,11 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
     </div>
   </section>
 
+  <section id="nouveautes">
+    <div class="nv-head"><h2>نسخة تجريبية، تتحسن كل يوم</h2><p class="lead">يتغيّر Ralenti كل يوم تقريبًا: شاشات جديدة، ومسابقات جديدة، ولغات جديدة، وأجهزة جديدة يمكن تثبيته عليها. هذه آخر التغييرات.</p></div>
+    <ul class="nv"><li><time datetime="2026-12-19">19 ديسمبر</time><div><b><span class="k comp">المسابقات</span>ست كؤوس محلية</b><p>كأس فرنسا، كأس الاتحاد الإنجليزي، كأس كاراباو، كأس الملك، كأس إيطاليا، كأس ألمانيا. لكل كأس صفحات مبارياتها وجدول أدوارها النهائية، وكأس بلدك تأتي تلقائيًا.</p></div></li><li><time datetime="2026-12-17">17 ديسمبر</time><div><b><span class="k comp">المسابقات</span>للـNBA صفحات مبارياته</b><p>لكل مباراة صفحتها، والفريق الضيف أولًا كما في الولايات المتحدة. ويأتي الـNBA تلقائيًا في الولايات المتحدة وكندا.</p></div></li><li><time datetime="2026-12-15">15 ديسمبر</time><div><b><span class="k screen">الشاشات</span>أسهل في القراءة</b><p>في «بلدي»، لا تعرض المباراة إلا النسخ التي تعمل حيث أنت.</p></div></li><li><time datetime="2026-12-14">14 ديسمبر</time><div><b><span class="k screen">الشاشات</span>شارة لكل نادٍ</b><p>لكل نادٍ ألوانه والاختصار الذي يستخدمه مشجعوه (<bdi dir=ltr style=white-space:nowrap>OL, OM, BVB, BAR…</bdi>)، على التلفاز والويب والموقع.</p></div></li><li><time datetime="2026-12-14">14 ديسمبر</time><div><b><span class="k screen">الشاشات</span>«استكشف» بشكل فهرس</b><p>كل المسابقات في صفحة واحدة، ومسابقة بلدك في أعلى مجموعتها.</p></div></li></ul><details class="nv-all"><summary>السجل الكامل · 25</summary><ul class="nv"><li><time datetime="2026-12-14">14 ديسمبر</time><div><b><span class="k comp">المسابقات</span>أربعة دوريات أخرى لها صفحاتها</b><p>Saudi Pro League وJ1 League وMLS وSüper Lig. ودوري الأمم أيضًا، حسب المستوى من A إلى D.</p></div></li><li><time datetime="2026-12-12">12 ديسمبر</time><div><b><span class="k screen">الشاشات</span>شعار جديد</b><p>علامة ▶ فوق قوس كرة: معًا يشكّلان حرف R.</p></div></li><li><time datetime="2026-12-12">12 ديسمبر</time><div><b><span class="k screen">الشاشات</span>ابحث عن نادٍ بلقبه</b><p>في «استكشف»، «OM» يجد مارسيليا و«Barça» يجد برشلونة.</p></div></li><li><time datetime="2026-12-11">11 ديسمبر</time><div><b><span class="k screen">الشاشات</span>صفحة لكل نادٍ</b><p>كل مباريات النادي، الدوري والكؤوس معًا، بترتيب الروزنامة.</p></div></li><li><time datetime="2026-12-11">11 ديسمبر</time><div><b><span class="k screen">الشاشات</span>لا أسئلة عند أول تشغيل</b><p>يفتح Ralenti مباشرة على ملخصاتك، مع الدوريات الكبرى ودوري بلدك.</p></div></li><li><time datetime="2026-12-10">10 ديسمبر</time><div><b><span class="k lang">اللغات</span>Ralenti يتحدث العربية</b><p>التطبيق كله والموقع، من اليمين إلى اليسار.</p></div></li><li><time datetime="2026-12-10">10 ديسمبر</time><div><b><span class="k lang">اللغات</span>اليابانية والهولندية والتركية واليونانية</b><p>أربع لغات أخرى، في التطبيق وعلى الموقع.</p></div></li><li><time datetime="2026-12-10">10 ديسمبر</time><div><b><span class="k screen">الشاشات</span>بلدي أو الكل</b><p>مفتاح واحد يختار بين ما يعمل حيث أنت وكل الباقي.</p></div></li><li><time datetime="2026-12-10">10 ديسمبر</time><div><b><span class="k lang">اللغات</span>صفحات المباريات بـ14 لغة</b><p>لكل مباراة صفحتها بلغة الزائر.</p></div></li><li><time datetime="2026-12-10">10 ديسمبر</time><div><b><span class="k comp">المسابقات</span>دوري J1</b><p>الدوري الياباني، بتعليق إنجليزي ومتاح في كل مكان.</p></div></li><li><time datetime="2026-12-09">9 ديسمبر</time><div><b><span class="k comp">المسابقات</span>بلجيكا واليونان</b><p>دوري المحترفين البلجيكي، بالفرنسية والهولندية، والدوري اليوناني الممتاز.</p></div></li><li><time datetime="2026-12-09">9 ديسمبر</time><div><b><span class="k screen">الشاشات</span>دورياتك بحركة واحدة</b><p>الأساسيات أو الكشّاف أو كل شيء: ثلاثة إعدادات جاهزة بدل تحديد الدوريات واحدًا واحدًا.</p></div></li><li><time datetime="2026-12-09">9 ديسمبر</time><div><b><span class="k device">الأجهزة</span>على تلفزيونات Samsung وLG</b><p>ralenti.app/tv، في متصفح التلفاز.</p></div></li><li><time datetime="2026-12-08">8 ديسمبر</time><div><b><span class="k comp">المسابقات</span>الأمريكتان</b><p>Liga MX وMLS وLiga Profesional وBrasileirão، مع كؤوس أوروبا للرغبي.</p></div></li><li><time datetime="2026-12-08">8 ديسمبر</time><div><b><span class="k lang">اللغات</span>التايلاندية والفيتنامية والبرتغالية</b><p>مع برتغالية البرازيل.</p></div></li><li><time datetime="2026-12-08">8 ديسمبر</time><div><b><span class="k device">الأجهزة</span>على هاتف Android</b><p>يُثبَّت التطبيق على الهاتف أيضًا، ويتحدّث من داخل التطبيق.</p></div></li><li><time datetime="2026-12-08">8 ديسمبر</time><div><b><span class="k comp">المسابقات</span>كرة السلة والرغبي</b><p>EuroLeague وBetclic Élite وTop 14 وبطولة الأمم الست. وفي كرة القدم Süper Lig وThai League 1 وV.League 1.</p></div></li><li><time datetime="2026-12-07">7 ديسمبر</time><div><b><span class="k device">الأجهزة</span>في المتصفح</b><p>يعمل Ralenti على الحاسوب وiPhone وهاتف Android، دون تثبيت أي شيء.</p></div></li><li><time datetime="2026-12-06">6 ديسمبر</time><div><b><span class="k comp">المسابقات</span>كؤوس أوروبا ودوري الأمم</b><p>دوري أبطال أوروبا والدوري الأوروبي ودوري المؤتمر.</p></div></li><li><time datetime="2026-12-05">5 ديسمبر</time><div><b><span class="k device">الأجهزة</span>النسخة الأولى، على Android TV</b><p>ملخصات 9 دوريات، من نحو ثلاثين قناة رسمية على YouTube.</p></div></li></ul></details>
+  </section>
+
   <section id="ralenti">
     <div class="about">
       <div class="about-head">
@@ -640,7 +664,6 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>لا شيء عنك</b><p>لا حساب، لا بريد إلكتروني، لا رقم هاتف. إعداداتك تبقى على جهازك.</p></div></li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><div><b>بلدك، لا أكثر</b><p>نسخة الويب لا تسأل إلا عن البلد الذي يأتي منه اتصالك، لتعرف أي الملخصات تعمل هناك.</p></div></li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg><div><b>مباشرة من YouTube</b><p>لا ينسخ Ralenti أي فيديو: إنه يشغّل ما تنشره الدوريات والقنوات على YouTube، وفق قواعد YouTube.</p></div></li>
-        <li id="beta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><div><b>نسخة تجريبية، تتحسن كل يوم</b><p>يتغيّر Ralenti كل يوم تقريبًا: شاشات جديدة، ومسابقات جديدة، وأجهزة جديدة يمكن تثبيته عليها.</p></div></li>
       </ul>
     </div>
     <div class="ask">
@@ -649,7 +672,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
     </div>
   </section>
 </main>
-<div class="sg-box" data-v="t-95098601ec" data-thanks="شكرًا! نقرأ كل اقتراح." data-error="لم يتم الإرسال. حاول مرة أخرى بعد قليل." data-sending="جارٍ الإرسال…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">خطأ في الترجمة؟ اقترح ترجمة أفضل</button></p><dialog class="sg" aria-labelledby="sg-t" lang="ar">
+<div class="sg-box" data-v="t-b8f1edc7d5" data-thanks="شكرًا! نقرأ كل اقتراح." data-error="لم يتم الإرسال. حاول مرة أخرى بعد قليل." data-sending="جارٍ الإرسال…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">خطأ في الترجمة؟ اقترح ترجمة أفضل</button></p><dialog class="sg" aria-labelledby="sg-t" lang="ar">
   <form method="dialog" novalidate>
     <div class="sg-head"><h2 id="sg-t">اقترح ترجمة أفضل</h2><button type="button" class="sg-x" aria-label="إغلاق">×</button></div>
     <label>النص الحالي (اختياري)<textarea name="current" dir="auto" maxlength="500" rows="2"></textarea></label>

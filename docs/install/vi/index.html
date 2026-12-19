@@ -164,7 +164,26 @@
   .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
   .get .meta .version:not(:empty)::after { content: " · "; }
   .get .meta .bt { margin-inline-end: .5rem; }
-  #beta { scroll-margin-top: 6rem; }
+  #nouveautes { scroll-margin-top: 5rem; }
+  /* « En bêta, amélioré chaque jour »: the changes along a line, the newest first (UX's mock-up, ux/maquettes/nouveautes). */
+  .nv-head { max-width: 46rem; }
+  .nv-head .lead { color: var(--muted); font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); margin: .8rem 0 0; }
+  .nv { list-style: none; margin: 1.6rem 0 0; padding: 0; border-inline-start: 2px solid var(--line); max-width: 52rem; }
+  .nv li { position: relative; padding: 0 0 1.25rem; padding-inline-start: 1.4rem; display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: .2rem 1rem; }
+  .nv li::before { content: ""; position: absolute; inset-inline-start: -6px; top: .5rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .nv time { color: var(--muted); font-size: .9rem; padding-top: .15rem; }
+  .nv b { display: block; color: #fff; font-size: 1.05rem; }
+  .nv p { margin: .15rem 0 0; color: var(--muted); font-size: .95rem; line-height: 1.45; }
+  .nv .k { display: inline-block; font: 600 .68rem Barlow, sans-serif; text-transform: uppercase; letter-spacing: .05em; border: 1px solid #3a4a40; color: #cfd8d2; border-radius: 99px; padding: .05rem .5rem; margin-inline-end: .5rem; vertical-align: .12em; }
+  .nv .k.comp { border-color: var(--accent); color: var(--accent); }
+  .nv .k.lang { border-color: #6cb6ff; color: #9fd0ff; }
+  .nv .k.device { border-color: #ffb86b; color: #ffcf9c; }
+  .nv-all > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin-top: .2rem; color: var(--accent); font-weight: 600; }
+  .nv-all > summary::-webkit-details-marker { display: none; }
+  .nv-all > summary::after { content: ""; width: .45rem; height: .45rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.15rem) rotate(45deg); transition: transform .15s; }
+  .nv-all[open] > summary::after { transform: translateY(.1rem) rotate(-135deg); }
+  .nv-all .nv { margin-top: .6rem; }
+  @media (max-width: 40rem) { .nv li { grid-template-columns: minmax(0, 1fr); } .nv time { padding: 0; } }
   .get .meta .beta { display: inline-block; padding: .05rem .5rem; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 600; font-size: .8rem; text-decoration: none; vertical-align: .05em; }
   .get .meta .beta:hover { background: var(--accent); color: var(--on-accent); }
   .fi { display: none; }
@@ -537,7 +556,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
           <div class="actions"><a class="btn" href="../web/">Xem trên trình duyệt</a><a class="btn ghost" href="#installer">Cài trên TV của tôi</a></div>
           <p class="note">Cho TV của bạn: gõ <code>ralenti.app/tv</code> trong trình duyệt của TV (Samsung, LG), hoặc cài ứng dụng trên Android TV.</p>
         </div>
-        <p class="meta"><span class="bt"><a class="beta" href="#beta">Beta</a></span><span class="version"></span><span class="src">Mã nguồn mở theo <a href="https://github.com/atchoupitchou/ralenti/blob/main/LICENSE">giấy phép MIT</a>, xem trên <a href="https://github.com/atchoupitchou/ralenti">GitHub</a></span></p>
+        <p class="meta"><span class="bt"><a class="beta" href="#nouveautes">Beta</a></span><span class="version"></span><span class="src">Mã nguồn mở theo <a href="https://github.com/atchoupitchou/ralenti/blob/main/LICENSE">giấy phép MIT</a>, xem trên <a href="https://github.com/atchoupitchou/ralenti">GitHub</a></span></p>
         <details class="more"><summary>Thiết bị khác?</summary><nav class="devices" aria-label="Thiết bị khác?"><a href="#i-atv" data-dev="atv">Android TV, Google TV</a><a href="#i-tv" data-dev="tv">TV Samsung hoặc LG</a><a href="#i-ios" data-dev="ios">iPhone, iPad</a><a href="#i-phone" data-dev="phone">Điện thoại Android</a><a href="#i-desk" data-dev="desk">Máy tính</a></nav></details>
       </div>
     </div>
@@ -628,6 +647,11 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
     </div>
   </section>
 
+  <section id="nouveautes">
+    <div class="nv-head"><h2>Bản beta, tốt hơn mỗi ngày</h2><p class="lead">Ralenti thay đổi gần như mỗi ngày: màn hình mới, giải đấu mới, ngôn ngữ mới, thiết bị mới để cài đặt. Đây là những thay đổi gần nhất.</p></div>
+    <ul class="nv"><li><time datetime="2026-12-19">19 thg 12</time><div><b><span class="k comp">Giải đấu</span>Sáu cúp quốc gia</b><p>Coupe de France, FA Cup, Carabao Cup, Copa del Rey, Coppa Italia, DFB-Pokal. Mỗi cúp có các trang trận đấu và sơ đồ vòng cuối, và cúp của nước bạn có sẵn ngay từ đầu.</p></div></li><li><time datetime="2026-12-17">17 thg 12</time><div><b><span class="k comp">Giải đấu</span>NBA đã có trang trận đấu</b><p>Mỗi trận có trang riêng, đội khách đứng trước như ở Mỹ. Và NBA có sẵn ngay từ đầu ở Mỹ và Canada.</p></div></li><li><time datetime="2026-12-15">15 thg 12</time><div><b><span class="k screen">Màn hình</span>Dễ đọc hơn</b><p>Ở « Nước tôi », một trận chỉ hiện những phiên bản xem được chỗ bạn.</p></div></li><li><time datetime="2026-12-14">14 thg 12</time><div><b><span class="k screen">Màn hình</span>Mỗi câu lạc bộ một huy hiệu</b><p>Mỗi câu lạc bộ có màu áo và tên viết tắt mà người hâm mộ dùng (OL, OM, BVB, BAR…), trên TV, trên web và trên trang.</p></div></li><li><time datetime="2026-12-14">14 thg 12</time><div><b><span class="k screen">Màn hình</span>Khám phá được làm lại thành mục lục</b><p>Mọi giải đấu trên một trang, giải của bạn đứng đầu nhóm.</p></div></li></ul><details class="nv-all"><summary>Toàn bộ lịch sử · 25</summary><ul class="nv"><li><time datetime="2026-12-14">14 thg 12</time><div><b><span class="k comp">Giải đấu</span>Thêm bốn giải có trang riêng</b><p>Saudi Pro League, J1 League, MLS và Süper Lig. Cả Nations League, theo hạng A đến D.</p></div></li><li><time datetime="2026-12-12">12 thg 12</time><div><b><span class="k screen">Màn hình</span>Logo mới</b><p>Dấu ▶ đặt trên vòng cung của quả bóng: ghép lại thành chữ R.</p></div></li><li><time datetime="2026-12-12">12 thg 12</time><div><b><span class="k screen">Màn hình</span>Tìm câu lạc bộ bằng biệt danh</b><p>Trong Khám phá, « OM » tìm ra Marseille và « Barça » tìm ra Barcelona.</p></div></li><li><time datetime="2026-12-11">11 thg 12</time><div><b><span class="k screen">Màn hình</span>Mỗi câu lạc bộ một trang</b><p>Mọi trận của một câu lạc bộ, giải vô địch và cúp gộp chung, theo thứ tự lịch đấu.</p></div></li><li><time datetime="2026-12-11">11 thg 12</time><div><b><span class="k screen">Màn hình</span>Không còn câu hỏi khi mở lần đầu</b><p>Ralenti mở thẳng vào các bản tóm tắt của bạn, với các giải lớn và giải của nước bạn.</p></div></li><li><time datetime="2026-12-10">10 thg 12</time><div><b><span class="k lang">Ngôn ngữ</span>Ralenti nói tiếng Ả Rập</b><p>Toàn bộ ứng dụng và trang web, từ phải sang trái.</p></div></li><li><time datetime="2026-12-10">10 thg 12</time><div><b><span class="k lang">Ngôn ngữ</span>Tiếng Nhật, Hà Lan, Thổ Nhĩ Kỳ và Hy Lạp</b><p>Thêm bốn ngôn ngữ, trong ứng dụng và trên trang web.</p></div></li><li><time datetime="2026-12-10">10 thg 12</time><div><b><span class="k screen">Màn hình</span>Nước tôi hay Mọi nơi</b><p>Một công tắc chọn giữa những gì xem được chỗ bạn và tất cả phần còn lại.</p></div></li><li><time datetime="2026-12-10">10 thg 12</time><div><b><span class="k lang">Ngôn ngữ</span>Trang trận đấu bằng 14 ngôn ngữ</b><p>Mỗi trận có trang bằng ngôn ngữ của người xem.</p></div></li><li><time datetime="2026-12-10">10 thg 12</time><div><b><span class="k comp">Giải đấu</span>J1 League</b><p>Giải vô địch Nhật Bản, bình luận tiếng Anh và xem được ở mọi nơi.</p></div></li><li><time datetime="2026-12-09">9 thg 12</time><div><b><span class="k comp">Giải đấu</span>Bỉ và Hy Lạp</b><p>Pro League của Bỉ, bằng tiếng Pháp và tiếng Hà Lan, và Super League của Hy Lạp.</p></div></li><li><time datetime="2026-12-09">9 thg 12</time><div><b><span class="k screen">Màn hình</span>Chọn giải chỉ bằng một thao tác</b><p>Cốt lõi, Tuyển trạch hoặc Tất cả: ba lựa chọn sẵn thay vì đánh dấu từng giải.</p></div></li><li><time datetime="2026-12-09">9 thg 12</time><div><b><span class="k device">Thiết bị</span>Trên TV Samsung và LG</b><p>ralenti.app/tv, trong trình duyệt của TV.</p></div></li><li><time datetime="2026-12-08">8 thg 12</time><div><b><span class="k comp">Giải đấu</span>Châu Mỹ</b><p>Liga MX, MLS, Liga Profesional và Brasileirão, cùng các cúp châu Âu của bóng bầu dục.</p></div></li><li><time datetime="2026-12-08">8 thg 12</time><div><b><span class="k lang">Ngôn ngữ</span>Tiếng Thái, tiếng Việt và tiếng Bồ Đào Nha</b><p>Có cả tiếng Bồ Đào Nha của Brazil.</p></div></li><li><time datetime="2026-12-08">8 thg 12</time><div><b><span class="k device">Thiết bị</span>Trên điện thoại Android</b><p>Ứng dụng cũng cài được trên điện thoại và tự cập nhật ngay trong ứng dụng.</p></div></li><li><time datetime="2026-12-08">8 thg 12</time><div><b><span class="k comp">Giải đấu</span>Bóng rổ và bóng bầu dục</b><p>EuroLeague, Betclic Élite, Top 14 và Six Nations. Về bóng đá có Süper Lig, Thai League 1 và V.League 1.</p></div></li><li><time datetime="2026-12-07">7 thg 12</time><div><b><span class="k device">Thiết bị</span>Trong trình duyệt</b><p>Ralenti chạy trên máy tính, iPhone và điện thoại Android mà không cần cài đặt gì.</p></div></li><li><time datetime="2026-12-06">6 thg 12</time><div><b><span class="k comp">Giải đấu</span>Các cúp châu Âu và Nations League</b><p>Champions League, Europa League và Conference League.</p></div></li><li><time datetime="2026-12-05">5 thg 12</time><div><b><span class="k device">Thiết bị</span>Phiên bản đầu tiên, trên Android TV</b><p>Tóm tắt của 9 giải vô địch, từ khoảng ba mươi kênh YouTube chính thức.</p></div></li></ul></details>
+  </section>
+
   <section id="ralenti">
     <div class="about">
       <div class="about-head">
@@ -640,7 +664,6 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>Không gì về bạn</b><p>Không tài khoản, không email, không số điện thoại. Cài đặt của bạn ở lại trên thiết bị của bạn.</p></div></li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><div><b>Chỉ quốc gia của bạn</b><p>Bản web chỉ hỏi kết nối của bạn ở quốc gia nào, để biết highlights nào xem được ở đó.</p></div></li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg><div><b>Lấy thẳng từ YouTube</b><p>Ralenti không sao chép video nào: ứng dụng phát các video mà giải đấu và đài truyền hình đăng trên YouTube, theo quy định của YouTube.</p></div></li>
-        <li id="beta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><div><b>Bản beta, tốt hơn mỗi ngày</b><p>Ralenti thay đổi gần như mỗi ngày: màn hình mới, giải đấu mới, thiết bị mới để cài đặt.</p></div></li>
       </ul>
     </div>
     <div class="ask">
@@ -649,7 +672,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
     </div>
   </section>
 </main>
-<div class="sg-box" data-v="t-6e78d63bb7" data-thanks="Cảm ơn bạn! Chúng tôi xem từng đề xuất." data-error="Gửi không được. Hãy thử lại sau ít phút." data-sending="Đang gửi…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">Có lỗi dịch? Đề xuất bản tốt hơn</button></p><dialog class="sg" aria-labelledby="sg-t" lang="vi">
+<div class="sg-box" data-v="t-47d21b62d3" data-thanks="Cảm ơn bạn! Chúng tôi xem từng đề xuất." data-error="Gửi không được. Hãy thử lại sau ít phút." data-sending="Đang gửi…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">Có lỗi dịch? Đề xuất bản tốt hơn</button></p><dialog class="sg" aria-labelledby="sg-t" lang="vi">
   <form method="dialog" novalidate>
     <div class="sg-head"><h2 id="sg-t">Đề xuất bản dịch tốt hơn</h2><button type="button" class="sg-x" aria-label="Đóng">×</button></div>
     <label>Văn bản hiện tại (không bắt buộc)<textarea name="current" dir="auto" maxlength="500" rows="2"></textarea></label>

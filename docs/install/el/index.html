@@ -164,7 +164,26 @@
   .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
   .get .meta .version:not(:empty)::after { content: " · "; }
   .get .meta .bt { margin-inline-end: .5rem; }
-  #beta { scroll-margin-top: 6rem; }
+  #nouveautes { scroll-margin-top: 5rem; }
+  /* « En bêta, amélioré chaque jour »: the changes along a line, the newest first (UX's mock-up, ux/maquettes/nouveautes). */
+  .nv-head { max-width: 46rem; }
+  .nv-head .lead { color: var(--muted); font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); margin: .8rem 0 0; }
+  .nv { list-style: none; margin: 1.6rem 0 0; padding: 0; border-inline-start: 2px solid var(--line); max-width: 52rem; }
+  .nv li { position: relative; padding: 0 0 1.25rem; padding-inline-start: 1.4rem; display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: .2rem 1rem; }
+  .nv li::before { content: ""; position: absolute; inset-inline-start: -6px; top: .5rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .nv time { color: var(--muted); font-size: .9rem; padding-top: .15rem; }
+  .nv b { display: block; color: #fff; font-size: 1.05rem; }
+  .nv p { margin: .15rem 0 0; color: var(--muted); font-size: .95rem; line-height: 1.45; }
+  .nv .k { display: inline-block; font: 600 .68rem Barlow, sans-serif; text-transform: uppercase; letter-spacing: .05em; border: 1px solid #3a4a40; color: #cfd8d2; border-radius: 99px; padding: .05rem .5rem; margin-inline-end: .5rem; vertical-align: .12em; }
+  .nv .k.comp { border-color: var(--accent); color: var(--accent); }
+  .nv .k.lang { border-color: #6cb6ff; color: #9fd0ff; }
+  .nv .k.device { border-color: #ffb86b; color: #ffcf9c; }
+  .nv-all > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin-top: .2rem; color: var(--accent); font-weight: 600; }
+  .nv-all > summary::-webkit-details-marker { display: none; }
+  .nv-all > summary::after { content: ""; width: .45rem; height: .45rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.15rem) rotate(45deg); transition: transform .15s; }
+  .nv-all[open] > summary::after { transform: translateY(.1rem) rotate(-135deg); }
+  .nv-all .nv { margin-top: .6rem; }
+  @media (max-width: 40rem) { .nv li { grid-template-columns: minmax(0, 1fr); } .nv time { padding: 0; } }
   .get .meta .beta { display: inline-block; padding: .05rem .5rem; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 600; font-size: .8rem; text-decoration: none; vertical-align: .05em; }
   .get .meta .beta:hover { background: var(--accent); color: var(--on-accent); }
   .fi { display: none; }
@@ -537,7 +556,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
           <div class="actions"><a class="btn" href="../web/">Δες το στον browser</a><a class="btn ghost" href="#installer">Εγκατάσταση στην τηλεόρασή μου</a></div>
           <p class="note">Για την τηλεόρασή σου: πληκτρολόγησε <code>ralenti.app/tv</code> στον browser της (Samsung, LG) ή εγκατάστησε την εφαρμογή σε Android TV.</p>
         </div>
-        <p class="meta"><span class="bt"><a class="beta" href="#beta">Beta</a></span><span class="version"></span><span class="src">Ανοιχτός κώδικας με <a href="https://github.com/atchoupitchou/ralenti/blob/main/LICENSE">άδεια MIT</a>, στο <a href="https://github.com/atchoupitchou/ralenti">GitHub</a></span></p>
+        <p class="meta"><span class="bt"><a class="beta" href="#nouveautes">Beta</a></span><span class="version"></span><span class="src">Ανοιχτός κώδικας με <a href="https://github.com/atchoupitchou/ralenti/blob/main/LICENSE">άδεια MIT</a>, στο <a href="https://github.com/atchoupitchou/ralenti">GitHub</a></span></p>
         <details class="more"><summary>Άλλη συσκευή;</summary><nav class="devices" aria-label="Άλλη συσκευή;"><a href="#i-atv" data-dev="atv">Android TV, Google TV</a><a href="#i-tv" data-dev="tv">Τηλεόραση Samsung ή LG</a><a href="#i-ios" data-dev="ios">iPhone, iPad</a><a href="#i-phone" data-dev="phone">Κινητό Android</a><a href="#i-desk" data-dev="desk">Υπολογιστής</a></nav></details>
       </div>
     </div>
@@ -628,6 +647,11 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
     </div>
   </section>
 
+  <section id="nouveautes">
+    <div class="nv-head"><h2>Σε beta, καλύτερο κάθε μέρα</h2><p class="lead">Το Ralenti αλλάζει σχεδόν κάθε μέρα: νέες οθόνες, νέες διοργανώσεις, νέες γλώσσες, νέες συσκευές για να το εγκαταστήσεις. Αυτές είναι οι τελευταίες αλλαγές.</p></div>
+    <ul class="nv"><li><time datetime="2026-12-19">19 Δεκ</time><div><b><span class="k comp">Διοργανώσεις</span>Έξι εθνικά κύπελλα</b><p>Coupe de France, FA Cup, Carabao Cup, Copa del Rey, Coppa Italia, DFB-Pokal. Το καθένα έχει τις σελίδες των αγώνων του και το ταμπλό της τελικής φάσης, και το κύπελλο της χώρας σου έρχεται από την αρχή.</p></div></li><li><time datetime="2026-12-17">17 Δεκ</time><div><b><span class="k comp">Διοργανώσεις</span>Το NBA έχει τις σελίδες των αγώνων του</b><p>Κάθε αγώνας έχει τη σελίδα του, με τη φιλοξενούμενη ομάδα πρώτη, όπως στις ΗΠΑ. Και το NBA έρχεται από την αρχή στις ΗΠΑ και στον Καναδά.</p></div></li><li><time datetime="2026-12-15">15 Δεκ</time><div><b><span class="k screen">Οθόνες</span>Πιο εύκολο στην ανάγνωση</b><p>Στο «Η χώρα μου», ένας αγώνας δείχνει μόνο τις εκδοχές που παίζουν εκεί που είσαι.</p></div></li><li><time datetime="2026-12-14">14 Δεκ</time><div><b><span class="k screen">Οθόνες</span>Ένα σήμα για κάθε ομάδα</b><p>Κάθε ομάδα έχει τα χρώματά της και τα αρχικά που χρησιμοποιούν οι οπαδοί της (OL, OM, BVB, BAR…), στην τηλεόραση, στο web και στον ιστότοπο.</p></div></li><li><time datetime="2026-12-14">14 Δεκ</time><div><b><span class="k screen">Οθόνες</span>Το «Εξερεύνησε» έγινε πίνακας περιεχομένων</b><p>Όλες οι διοργανώσεις σε μία σελίδα, η δική σου στην κορυφή της ομάδας της.</p></div></li></ul><details class="nv-all"><summary>Όλο το ιστορικό · 25</summary><ul class="nv"><li><time datetime="2026-12-14">14 Δεκ</time><div><b><span class="k comp">Διοργανώσεις</span>Τέσσερα ακόμη πρωταθλήματα έχουν τις σελίδες τους</b><p>Saudi Pro League, J1 League, MLS και Süper Lig. Και το Nations League, ανά κατηγορία Α έως Δ.</p></div></li><li><time datetime="2026-12-12">12 Δεκ</time><div><b><span class="k screen">Οθόνες</span>Νέο λογότυπο</b><p>Το ▶ πάνω στο τόξο μιας μπάλας: μαζί σχηματίζουν ένα R.</p></div></li><li><time datetime="2026-12-12">12 Δεκ</time><div><b><span class="k screen">Οθόνες</span>Βρες μια ομάδα με το παρατσούκλι της</b><p>Στο «Εξερεύνησε», το «OM» βρίσκει τη Μαρσέιγ και το «Barça» την Μπαρτσελόνα.</p></div></li><li><time datetime="2026-12-11">11 Δεκ</time><div><b><span class="k screen">Οθόνες</span>Μια σελίδα για κάθε ομάδα</b><p>Όλοι οι αγώνες μιας ομάδας, πρωτάθλημα και κύπελλα μαζί, με τη σειρά του ημερολογίου.</p></div></li><li><time datetime="2026-12-11">11 Δεκ</time><div><b><span class="k screen">Οθόνες</span>Τέλος οι ερωτήσεις στο πρώτο άνοιγμα</b><p>Το Ralenti ανοίγει στα στιγμιότυπά σου, με τα μεγάλα πρωταθλήματα και της χώρας σου.</p></div></li><li><time datetime="2026-12-10">10 Δεκ</time><div><b><span class="k lang">Γλώσσες</span>Το Ralenti μιλά αραβικά</b><p>Όλη η εφαρμογή και ο ιστότοπος, από τα δεξιά προς τα αριστερά.</p></div></li><li><time datetime="2026-12-10">10 Δεκ</time><div><b><span class="k lang">Γλώσσες</span>Ιαπωνικά, ολλανδικά, τουρκικά και ελληνικά</b><p>Τέσσερις ακόμη γλώσσες, στην εφαρμογή και στον ιστότοπο.</p></div></li><li><time datetime="2026-12-10">10 Δεκ</time><div><b><span class="k screen">Οθόνες</span>Η χώρα μου ή Παντού</b><p>Ένας διακόπτης διαλέγει ανάμεσα σε ό,τι παίζει εκεί που είσαι και σε όλα τα υπόλοιπα.</p></div></li><li><time datetime="2026-12-10">10 Δεκ</time><div><b><span class="k lang">Γλώσσες</span>Οι σελίδες των αγώνων σε 14 γλώσσες</b><p>Κάθε αγώνας έχει τη σελίδα του στη γλώσσα του επισκέπτη.</p></div></li><li><time datetime="2026-12-10">10 Δεκ</time><div><b><span class="k comp">Διοργανώσεις</span>Η J1 League</b><p>Το πρωτάθλημα της Ιαπωνίας, με αγγλική περιγραφή και ορατό παντού.</p></div></li><li><time datetime="2026-12-09">9 Δεκ</time><div><b><span class="k comp">Διοργανώσεις</span>Βέλγιο και Ελλάδα</b><p>Η βελγική Pro League, στα γαλλικά και στα ολλανδικά, και η ελληνική Super League.</p></div></li><li><time datetime="2026-12-09">9 Δεκ</time><div><b><span class="k screen">Οθόνες</span>Τα πρωταθλήματά σου με μία κίνηση</b><p>Τα βασικά, Σκάουτ ή Όλα: τρεις έτοιμες επιλογές αντί να τσεκάρεις τα πρωταθλήματα ένα ένα.</p></div></li><li><time datetime="2026-12-09">9 Δεκ</time><div><b><span class="k device">Συσκευές</span>Στις τηλεοράσεις Samsung και LG</b><p>ralenti.app/tv, στον browser της τηλεόρασης.</p></div></li><li><time datetime="2026-12-08">8 Δεκ</time><div><b><span class="k comp">Διοργανώσεις</span>Η Αμερική</b><p>Liga MX, MLS, Liga Profesional και Brasileirão, μαζί με τα ευρωπαϊκά κύπελλα του ράγκμπι.</p></div></li><li><time datetime="2026-12-08">8 Δεκ</time><div><b><span class="k lang">Γλώσσες</span>Ταϊλανδικά, βιετναμικά και πορτογαλικά</b><p>Και τα πορτογαλικά Βραζιλίας.</p></div></li><li><time datetime="2026-12-08">8 Δεκ</time><div><b><span class="k device">Συσκευές</span>Σε κινητό Android</b><p>Η εφαρμογή εγκαθίσταται και στο κινητό, και ενημερώνεται μέσα από την ίδια την εφαρμογή.</p></div></li><li><time datetime="2026-12-08">8 Δεκ</time><div><b><span class="k comp">Διοργανώσεις</span>Μπάσκετ και ράγκμπι</b><p>EuroLeague, Betclic Élite, Top 14 και Έξι Έθνη. Στο ποδόσφαιρο, η Süper Lig, η Thai League 1 και η V.League 1.</p></div></li><li><time datetime="2026-12-07">7 Δεκ</time><div><b><span class="k device">Συσκευές</span>Στον browser</b><p>Το Ralenti δουλεύει σε υπολογιστή, iPhone και κινητό Android, χωρίς καμία εγκατάσταση.</p></div></li><li><time datetime="2026-12-06">6 Δεκ</time><div><b><span class="k comp">Διοργανώσεις</span>Τα ευρωπαϊκά κύπελλα και το Nations League</b><p>Champions League, Europa League και Conference League.</p></div></li><li><time datetime="2026-12-05">5 Δεκ</time><div><b><span class="k device">Συσκευές</span>Πρώτη έκδοση, στο Android TV</b><p>Τα στιγμιότυπα 9 πρωταθλημάτων, από τριάντα περίπου επίσημα κανάλια του YouTube.</p></div></li></ul></details>
+  </section>
+
   <section id="ralenti">
     <div class="about">
       <div class="about-head">
@@ -640,7 +664,6 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>Τίποτα για σένα</b><p>Χωρίς λογαριασμό, χωρίς email, χωρίς αριθμό τηλεφώνου. Οι ρυθμίσεις σου μένουν στη συσκευή σου.</p></div></li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><div><b>Η χώρα σου, τίποτε άλλο</b><p>Η έκδοση web ρωτά μόνο σε ποια χώρα είναι η σύνδεσή σου, για να ξέρει ποια στιγμιότυπα παίζουν εκεί.</p></div></li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg><div><b>Κατευθείαν από το YouTube</b><p>Το Ralenti δεν αντιγράφει κανένα βίντεο: παίζει αυτά που ανεβάζουν στο YouTube οι λίγκες και οι σταθμοί, σύμφωνα με τους κανόνες του YouTube.</p></div></li>
-        <li id="beta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><div><b>Σε beta, καλύτερο κάθε μέρα</b><p>Το Ralenti αλλάζει σχεδόν κάθε μέρα: νέες οθόνες, νέες διοργανώσεις, νέες συσκευές για να το εγκαταστήσεις.</p></div></li>
       </ul>
     </div>
     <div class="ask">
@@ -649,7 +672,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
     </div>
   </section>
 </main>
-<div class="sg-box" data-v="t-b1fb834824" data-thanks="Ευχαριστούμε! Διαβάζουμε κάθε πρόταση." data-error="Η αποστολή απέτυχε. Δοκίμασε ξανά σε λίγο." data-sending="Αποστολή…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">Λάθος στη μετάφραση; Πρότεινε κάτι καλύτερο</button></p><dialog class="sg" aria-labelledby="sg-t" lang="el">
+<div class="sg-box" data-v="t-1ad5213bb7" data-thanks="Ευχαριστούμε! Διαβάζουμε κάθε πρόταση." data-error="Η αποστολή απέτυχε. Δοκίμασε ξανά σε λίγο." data-sending="Αποστολή…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">Λάθος στη μετάφραση; Πρότεινε κάτι καλύτερο</button></p><dialog class="sg" aria-labelledby="sg-t" lang="el">
   <form method="dialog" novalidate>
     <div class="sg-head"><h2 id="sg-t">Πρότεινε καλύτερη μετάφραση</h2><button type="button" class="sg-x" aria-label="Κλείσιμο">×</button></div>
     <label>Το τωρινό κείμενο (προαιρετικό)<textarea name="current" dir="auto" maxlength="500" rows="2"></textarea></label>

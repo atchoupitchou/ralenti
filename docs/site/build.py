@@ -133,8 +133,6 @@ T: dict[str, dict[str, str]] = {
         who_p4_t='Direct depuis YouTube',
         who_p4='Ralenti ne copie aucune vidéo : il lance celles que les ligues et les diffuseurs publient sur YouTube, avec les règles de YouTube.',
         beta='Bêta',
-        who_p5_t='En bêta, amélioré chaque jour',
-        who_p5='Ralenti change presque tous les jours : de nouveaux écrans, de nouvelles compétitions, de nouveaux appareils où l’installer.',
         who_ask_t='Une question, un bug, une idée ?',
         who_ask='Écris-nous sur GitHub. Questions et réponses y restent publiques, pour servir à tout le monde.',
         who_ask_btn='Poser ta question',
@@ -255,8 +253,6 @@ T: dict[str, dict[str, str]] = {
         who_p4_t='Straight from YouTube',
         who_p4='Ralenti copies no video: it plays the ones leagues and broadcasters post on YouTube, under YouTube’s rules.',
         beta='Beta',
-        who_p5_t='In beta, better every day',
-        who_p5='Ralenti changes almost every day: new screens, new competitions, new devices to install it on.',
         who_ask_t='A question, a bug, an idea?',
         who_ask='Write to us on GitHub. Questions and answers stay public, so they help everyone.',
         who_ask_btn='Ask your question',
@@ -385,8 +381,6 @@ T: dict[str, dict[str, str]] = {
         who_p4_t='Direkt von YouTube',
         who_p4='Ralenti kopiert keine Videos: Es spielt die ab, die Ligen und Sender auf YouTube veröffentlichen, nach den Regeln von YouTube.',
         beta='Beta',
-        who_p5_t='Beta, jeden Tag besser',
-        who_p5='Ralenti ändert sich fast jeden Tag: neue Ansichten, neue Wettbewerbe, neue Geräte, auf denen du es installieren kannst.',
         who_ask_t='Eine Frage, ein Fehler, eine Idee?',
         who_ask='Schreib uns auf GitHub. Fragen und Antworten bleiben dort öffentlich und helfen so allen.',
         who_ask_btn='Frage stellen',
@@ -509,8 +503,6 @@ T: dict[str, dict[str, str]] = {
         who_p4_t='Directo desde YouTube',
         who_p4='Ralenti no copia ningún vídeo: reproduce los que las ligas y las cadenas publican en YouTube, con las reglas de YouTube.',
         beta='Beta',
-        who_p5_t='En beta, mejor cada día',
-        who_p5='Ralenti cambia casi todos los días: nuevas pantallas, nuevas competiciones, nuevos dispositivos donde instalarlo.',
         who_ask_t='¿Una pregunta, un error, una idea?',
         who_ask='Escríbenos en GitHub. Las preguntas y las respuestas quedan públicas para que sirvan a todos.',
         who_ask_btn='Hacer una pregunta',
@@ -635,8 +627,6 @@ T: dict[str, dict[str, str]] = {
         who_p4_t='Direttamente da YouTube',
         who_p4='Ralenti non copia nessun video: avvia quelli che leghe ed emittenti pubblicano su YouTube, con le regole di YouTube.',
         beta='Beta',
-        who_p5_t='In beta, migliora ogni giorno',
-        who_p5='Ralenti cambia quasi ogni giorno: nuove schermate, nuove competizioni, nuovi dispositivi su cui installarlo.',
         who_ask_t='Una domanda, un bug, un’idea?',
         who_ask='Scrivici su GitHub. Domande e risposte restano pubbliche, così servono a tutti.',
         who_ask_btn='Fai una domanda',
@@ -760,8 +750,6 @@ T: dict[str, dict[str, str]] = {
         who_p4_t='Diretamente do YouTube',
         who_p4='O Ralenti não copia nenhum vídeo: abre os que as ligas e os canais publicam no YouTube, com as regras do YouTube.',
         beta='Beta',
-        who_p5_t='Em beta, melhor todos os dias',
-        who_p5='O Ralenti muda quase todos os dias: novos ecrãs, novas competições, novos aparelhos onde o instalar.',
         who_ask_t='Uma pergunta, um erro, uma ideia?',
         who_ask='Escreve-nos no GitHub. Perguntas e respostas ficam públicas, para servirem a todos.',
         who_ask_btn='Fazer uma pergunta',
@@ -870,8 +858,6 @@ T: dict[str, dict[str, str]] = {
         who_p4_t='Direto do YouTube',
         who_p4='O Ralenti não copia nenhum vídeo: abre os que as ligas e os canais publicam no YouTube, com as regras do YouTube.',
         beta='Beta',
-        who_p5_t='Em beta, melhor a cada dia',
-        who_p5='O Ralenti muda quase todo dia: novas telas, novas competições, novos aparelhos para instalar.',
         who_ask_t='Uma dúvida, um erro, uma ideia?',
         who_ask='Escreva para nós no GitHub. Perguntas e respostas ficam públicas, para ajudar todo mundo.',
         who_ask_btn='Fazer uma pergunta',
@@ -994,8 +980,6 @@ T: dict[str, dict[str, str]] = {
         who_p4_t="ตรงจาก YouTube",
         who_p4="Ralenti ไม่คัดลอกวิดีโอใด ๆ แต่เล่นวิดีโอที่ลีกและผู้ถ่ายทอดสดลงไว้บน YouTube ตามกฎของ YouTube",
         beta='Beta',
-        who_p5_t='เวอร์ชันเบต้า ดีขึ้นทุกวัน',
-        who_p5='Ralenti เปลี่ยนแปลงแทบทุกวัน: หน้าจอใหม่ รายการแข่งขันใหม่ และอุปกรณ์ใหม่ที่ติดตั้งได้',
         who_ask_t="มีคำถาม เจอบั๊ก หรือมีไอเดีย?",
         who_ask="เขียนถึงเราบน GitHub คำถามและคำตอบเปิดเป็นสาธารณะ จึงช่วยทุกคนได้",
         who_ask_btn="ถามคำถาม",
@@ -1123,8 +1107,6 @@ T: dict[str, dict[str, str]] = {
         who_p4="Ralenti không sao chép video nào: ứng dụng phát các video mà giải đấu và đài truyền hình đăng"
                " trên YouTube, theo quy định của YouTube.",
         beta='Beta',
-        who_p5_t='Bản beta, tốt hơn mỗi ngày',
-        who_p5='Ralenti thay đổi gần như mỗi ngày: màn hình mới, giải đấu mới, thiết bị mới để cài đặt.',
         who_ask_t="Câu hỏi, lỗi, ý tưởng?",
         who_ask="Hãy viết cho chúng tôi trên GitHub. Câu hỏi và câu trả lời đều công khai, nên giúp được mọi người.",
         who_ask_btn="Đặt câu hỏi",
@@ -1247,8 +1229,6 @@ T: dict[str, dict[str, str]] = {
         who_p4_t='Rechtstreeks van YouTube',
         who_p4='Ralenti kopieert geen enkele video: hij speelt die af die competities en zenders op YouTube zetten, volgens de regels van YouTube.',
         beta='Beta',
-        who_p5_t='In beta, elke dag beter',
-        who_p5='Ralenti verandert bijna elke dag: nieuwe schermen, nieuwe competities, nieuwe apparaten om het op te installeren.',
         who_ask_t='Een vraag, een bug, een idee?',
         who_ask='Schrijf ons op GitHub. Vragen en antwoorden blijven openbaar, zo helpen ze iedereen.',
         who_ask_btn='Stel je vraag',
@@ -1371,8 +1351,6 @@ T: dict[str, dict[str, str]] = {
         who_p4_t='Doğrudan YouTube’dan',
         who_p4='Ralenti hiçbir videoyu kopyalamaz: liglerin ve yayıncıların YouTube’a yüklediklerini, YouTube’un kurallarına göre oynatır.',
         beta='Beta',
-        who_p5_t='Beta sürümünde, her gün daha iyi',
-        who_p5='Ralenti neredeyse her gün değişiyor: yeni ekranlar, yeni turnuvalar, kurabileceğin yeni cihazlar.',
         who_ask_t='Bir soru, bir hata, bir fikir mi?',
         who_ask='Bize GitHub’da yaz. Sorular ve yanıtlar herkese açık kalır, böylece herkese yardımcı olur.',
         who_ask_btn='Sorunu sor',
@@ -1500,8 +1478,6 @@ T: dict[str, dict[str, str]] = {
         who_p4_t='Κατευθείαν από το YouTube',
         who_p4='Το Ralenti δεν αντιγράφει κανένα βίντεο: παίζει αυτά που ανεβάζουν στο YouTube οι λίγκες και οι σταθμοί, σύμφωνα με τους κανόνες του YouTube.',
         beta='Beta',
-        who_p5_t='Σε beta, καλύτερο κάθε μέρα',
-        who_p5='Το Ralenti αλλάζει σχεδόν κάθε μέρα: νέες οθόνες, νέες διοργανώσεις, νέες συσκευές για να το εγκαταστήσεις.',
         who_ask_t='Μια ερώτηση, ένα σφάλμα, μια ιδέα;',
         who_ask='Γράψε μας στο GitHub. Οι ερωτήσεις και οι απαντήσεις μένουν δημόσιες, έτσι βοηθούν όλους.',
         who_ask_btn='Κάνε την ερώτησή σου',
@@ -1620,8 +1596,6 @@ T: dict[str, dict[str, str]] = {
         who_p4_t='مباشرة من YouTube',
         who_p4='لا ينسخ Ralenti أي فيديو: إنه يشغّل ما تنشره الدوريات والقنوات على YouTube، وفق قواعد YouTube.',
         beta='Beta',
-        who_p5_t='نسخة تجريبية، تتحسن كل يوم',
-        who_p5='يتغيّر Ralenti كل يوم تقريبًا: شاشات جديدة، ومسابقات جديدة، وأجهزة جديدة يمكن تثبيته عليها.',
         who_ask_t='سؤال، خلل، فكرة؟',
         who_ask='اكتب لنا على GitHub. تبقى الأسئلة والأجوبة علنية، فتفيد الجميع.',
         who_ask_btn='اطرح سؤالك',
@@ -1741,8 +1715,6 @@ T: dict[str, dict[str, str]] = {
         who_p4_t='YouTubeから直接',
         who_p4='Ralentiは動画を一切コピーしません：リーグや放送局がYouTubeに公開した動画を、YouTubeのルールに従って再生します。',
         beta='Beta',
-        who_p5_t='ベータ版、毎日改善中',
-        who_p5='Ralentiはほぼ毎日変わっています：新しい画面、新しい大会、インストールできる新しい機器。',
         who_ask_t='質問、不具合、アイデアは？',
         who_ask='GitHubで書いてください。質問と回答は公開されるので、みんなの役に立ちます。',
         who_ask_btn='質問する',
@@ -1912,7 +1884,26 @@ $redirect<style>
   .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
   .get .meta .version:not(:empty)::after { content: " · "; }
   .get .meta .bt { margin-inline-end: .5rem; }
-  #beta { scroll-margin-top: 6rem; }
+  #nouveautes { scroll-margin-top: 5rem; }
+  /* « En bêta, amélioré chaque jour »: the changes along a line, the newest first (UX's mock-up, ux/maquettes/nouveautes). */
+  .nv-head { max-width: 46rem; }
+  .nv-head .lead { color: var(--muted); font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); margin: .8rem 0 0; }
+  .nv { list-style: none; margin: 1.6rem 0 0; padding: 0; border-inline-start: 2px solid var(--line); max-width: 52rem; }
+  .nv li { position: relative; padding: 0 0 1.25rem; padding-inline-start: 1.4rem; display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: .2rem 1rem; }
+  .nv li::before { content: ""; position: absolute; inset-inline-start: -6px; top: .5rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .nv time { color: var(--muted); font-size: .9rem; padding-top: .15rem; }
+  .nv b { display: block; color: #fff; font-size: 1.05rem; }
+  .nv p { margin: .15rem 0 0; color: var(--muted); font-size: .95rem; line-height: 1.45; }
+  .nv .k { display: inline-block; font: 600 .68rem Barlow, sans-serif; text-transform: uppercase; letter-spacing: .05em; border: 1px solid #3a4a40; color: #cfd8d2; border-radius: 99px; padding: .05rem .5rem; margin-inline-end: .5rem; vertical-align: .12em; }
+  .nv .k.comp { border-color: var(--accent); color: var(--accent); }
+  .nv .k.lang { border-color: #6cb6ff; color: #9fd0ff; }
+  .nv .k.device { border-color: #ffb86b; color: #ffcf9c; }
+  .nv-all > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin-top: .2rem; color: var(--accent); font-weight: 600; }
+  .nv-all > summary::-webkit-details-marker { display: none; }
+  .nv-all > summary::after { content: ""; width: .45rem; height: .45rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.15rem) rotate(45deg); transition: transform .15s; }
+  .nv-all[open] > summary::after { transform: translateY(.1rem) rotate(-135deg); }
+  .nv-all .nv { margin-top: .6rem; }
+  @media (max-width: 40rem) { .nv li { grid-template-columns: minmax(0, 1fr); } .nv time { padding: 0; } }
   .get .meta .beta { display: inline-block; padding: .05rem .5rem; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 600; font-size: .8rem; text-decoration: none; vertical-align: .05em; }
   .get .meta .beta:hover { background: var(--accent); color: var(--on-accent); }
   .fi { display: none; }
@@ -2073,7 +2064,7 @@ $sitebar
           <div class="actions"><a class="btn" href="${up}web/">$open_web</a><a class="btn ghost" href="#installer">$install_tv</a></div>
           <p class="note">$get_desk</p>
         </div>
-        <p class="meta"><span class="bt"><a class="beta" href="#beta">$beta</a></span><span class="version"></span><span class="src">$open_src</span></p>
+        <p class="meta"><span class="bt"><a class="beta" href="#nouveautes">$beta</a></span><span class="version"></span><span class="src">$open_src</span></p>
         <details class="more"><summary>$other</summary><nav class="devices" aria-label="$other">$chips</nav></details>
       </div>
     </div>
@@ -2164,6 +2155,11 @@ $sitebar
     </div>
   </section>
 
+  <section id="nouveautes">
+    <div class="nv-head"><h2>$nv_t</h2><p class="lead">$nv_lead</p></div>
+    $nv_list
+  </section>
+
   <section id="ralenti">
     <div class="about">
       <div class="about-head">
@@ -2176,7 +2172,6 @@ $sitebar
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>$who_p2_t</b><p>$who_p2</p></div></li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><div><b>$who_p3_t</b><p>$who_p3</p></div></li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg><div><b>$who_p4_t</b><p>$who_p4</p></div></li>
-        <li id="beta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><div><b>$who_p5_t</b><p>$who_p5</p></div></li>
       </ul>
     </div>
     <div class="ask">
@@ -2331,8 +2326,9 @@ $$BARS
 })();
 </script>
 <div class="wrap">
-  <h1 id="t">Nouveautés</h1>
+  <h1 id="t">Notes de version</h1>
   <p class="sub" id="s">Ce qui a changé dans Ralenti, version par version.</p>
+  <p class="you"><a id="y" href="../#nouveautes">Ce qui a changé pour toi →</a></p>
   <main id="list"></main>
 </div>
 <script>
@@ -2343,6 +2339,7 @@ $$BARS
   document.title = "Ralenti · " + text[0];
   document.getElementById("t").textContent = text[0];
   document.getElementById("s").textContent = text[1];
+  var you = document.getElementById("y"); you.textContent = text[3]; you.href = text[4];
   var list = document.getElementById("list");
   function add(parent, tag, cls, txt) {
     var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt;
@@ -2465,6 +2462,22 @@ def competitions(lang: str, up: str, strings: dict, sports: dict[str, list[tuple
     return box("football", football, len(names), "sport fb") + f'<div class="side">{side}</div>'
 
 
+def news_list(lang: str) -> str:
+    """The home's timeline: the five latest changes, then the rest folded under « Tout l'historique · 25 » (a <details>,
+    the whole list is in the page: the user, « 5 entrées, qu'on peut déplier (ou défiler) en historique complet »)."""
+    import news_texts as nt
+    fams = dict(zip(("screen", "comp", "lang", "device"), nt.UI[lang][3]))
+
+    def item(key: str, iso: str, fam: str) -> str:
+        title, text = nt.T[lang][key]
+        return (f'<li><time datetime="{iso}">{nt.day(lang, iso)}</time><div><b><span class="k {fam}">{fams[fam]}</span>{title}</b>'
+                f'<p>{text.replace("{cups}", nt.cups(lang))}</p></div></li>')
+    items = [item(*e) for e in nt.ENTRIES]
+    more = (f'<details class="nv-all"><summary>{nt.UI[lang][2].format(n=len(items))}</summary>'
+            f'<ul class="nv">{"".join(items[nt.HOME:])}</ul></details>') if len(items) > nt.HOME else ""
+    return f'<ul class="nv">{"".join(items[:nt.HOME])}</ul>{more}'
+
+
 def app_languages() -> int:
     """How many languages Ralenti speaks in public: the site's (a language joins the site with its public version,
     while Android's strings for it are on main from its test versions on)."""
@@ -2519,6 +2532,7 @@ import sys  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "web"))
 import rtl_css  # noqa: E402
 import sitebar  # noqa: E402  (the bar on top of every page)
+import news_texts  # noqa: E402  (the home's timeline, « En bêta, amélioré chaque jour »)
 import suggest  # noqa: E402  (« Une erreur de traduction ? Propose mieux », not on French pages)
 
 
@@ -2587,7 +2601,7 @@ def build() -> list[Path]:
         bar, bar_css = sitebar.site_bar(lang, up)
         sg, sg_css = suggest.suggest(lang, version=suggest.fingerprint(strings, suggest.T.get(lang))) if lang != "fr" else ("", "")
         html = PAGE.substitute(
-            dict(strings, open_src=open_source(strings["open_src"])), sitebar=bar, sitebar_css=bar_css, suggest=sg, suggest_css=sg_css, code=lang, current="BR" if lang == "pt-BR" else lang.upper(),
+            dict(strings, open_src=open_source(strings["open_src"]), nv_t=news_texts.UI[lang][0], nv_lead=news_texts.UI[lang][1], nv_list=news_list(lang)), sitebar=bar, sitebar_css=bar_css, suggest=sg, suggest_css=sg_css, code=lang, current="BR" if lang == "pt-BR" else lang.upper(),
             og_locale=OG_LOCALE[lang], og_code=lang.lower(), self=path(lang), up=up, shots=f"{up}assets/{lang.lower()}/", alternates=alternates,
             redirect=redirect, version_js=json.dumps(strings["version"], ensure_ascii=False),
             chips=chips, coverage=coverage, device_css=DEVICE_CSS, jsonld=structured_data(lang, strings))
@@ -2600,7 +2614,8 @@ def build() -> list[Path]:
     news.parent.mkdir(parents=True, exist_ok=True)
     # One bar per language, each in a <template>: the page picks its language when it opens. The menu stays here.
     bars = [sitebar.site_bar(l, "../", {k: "./" for k in LANGS}) for l in LANGS]
-    news_html = (NEWS_PAGE.replace("$$TITLES", json.dumps(NEWS_T, ensure_ascii=False))
+    news_t = {l: [news_texts.UI[l][4], v[1], v[2], news_texts.UI[l][5], "../" + path(l) + "#nouveautes"] for l, v in NEWS_T.items()}
+    news_html = (NEWS_PAGE.replace("$$TITLES", json.dumps(news_t, ensure_ascii=False))
                  .replace("$$LANGS", json.dumps(LANGS))
                  .replace("$$BARS", "\n".join(f'<template id="sb-{l}">{b[0]}</template>' for l, b in zip(LANGS, bars)))
                  .replace("</style>\n</head>", f"</style>\n<style>{bars[0][1]}</style>\n</head>", 1))
