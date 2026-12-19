@@ -39,3 +39,8 @@ source Wikipédia des cartes, rattachement d'une vidéo à un combat, traduction
   - Pas de pastilles devant les combattants. Gant dessiné (t17) à la place de 🥊, sauf dans les libellés des réglages.
   - Bon donné pour le canal de test, sous réserve du volume réel et du temps de passage.
 - /web et /tv : prêts sur la branche web-mma (a028913), pas encore sur le canal de test.
+- 19 déc., mesures réelles (e4b601d) : flux 1,57 Mo (+5 %), 103 entrées sur 15 soirées ; détail dans `ux/etudes/2026-12-19-temps-de-chargement.md`.
+- 20 déc., décision de l'utilisateur : « pas besoin de créer de flux de test tant que notre audience reste en dessous de 100 users par jour. » Le MMA entre donc dans le flux public.
+  - Essai : /web et /tv publics chargés avec le flux MMA. Rien ne casse et le MMA n'apparaît qu'en « Tout ».
+  - Mais l'ancien code met ⚽ devant UFC, PFL, Oktagon et Cage Warriors, et écrit « Semaine du 8… » pour une soirée.
+  - Deux conditions à mon bon public : web-mma (a028913) publié avec le flux ; une capture de l'appli Android publique actuelle lisant ce flux.
