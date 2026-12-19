@@ -21,3 +21,15 @@ def test_every_sport_has_its_name_on_the_site():
     sports = {lg.get("sport", "football") for lg in catalog.LEAGUES} - {"tennis"}
     missing = [(lang, s) for lang, texts in build.T.items() for s in sorted(sports) if "sport_" + s not in texts]
     assert not missing, missing
+
+
+def test_the_hub_has_a_title_for_each_football_group():
+    """Explorer's hub (docs/site/matches.py index_page) pairs the site's football groups, « natcups » aside, with
+    GROUP_T's titles: a group added on one side only stopped the feed run (KeyError 'asia', 20 Dec 2026)."""
+    sys.path.insert(0, str(SITE))
+    try:
+        import build
+    finally:
+        sys.path.remove(str(SITE))
+    groups = [g for g, _ in build.FOOTBALL_GROUPS if g != "natcups"]
+    assert {lang: len(t) for lang, t in build.GROUP_T.items() if len(t) != len(groups)} == {}
