@@ -195,6 +195,69 @@ Exemple suivi : thaï et vietnamien (0.6.0).
 5. Règle du `CLAUDE.md` (« every string exists in all N »), README.
 6. Relecture par une personne de langue maternelle, avant toute communication dans le pays.
 
+### Cas en cours : le chinois traditionnel (zh-Hant), confié le 20 déc. 2026
+
+Décision de l'utilisateur (20 déc., via t1z) : « oui, lance le chinois traditionnel et
+l'intégration des chaines taiwanaises des competitions qu'on couvre déjà, l'appli et /web suivront
+dans la foulée ». Et le 19 déc. : « nom des clubs en latin ».
+Proposition : `perimetre/propositions/2026-12-19-chinois-traditionnel.md`.
+
+- **Ce que couvre ce oui :** confier, et intégrer sur le canal de test. La mise en ligne publique
+  aura sa propre question à l'utilisateur, posée par android, avec l'avis d'ux et la relecture d'un
+  natif.
+- **La langue s'écrit pour Taïwan.** Un lecteur de Hong Kong la lit sans gêne.
+  - Code : `zh-Hant`.
+  - Android : `values-b+zh+Hant`, et `b+zh+Hant` dans `resourceConfigurations` et
+    `locales_config.xml`. Les appareils réglés sur zh-TW ou zh-HK doivent tomber dessus ; un
+    appareil en chinois simplifié (zh-CN) reste en anglais.
+  - Site : le dossier `/zh-hant/`, sur le modèle de `/pt-br/`. Le `hreflang` est `zh-Hant`, avec
+    `zh-TW` et `zh-HK` qui pointent vers les mêmes pages.
+  - Nom dans le sélecteur de langue : 繁體中文.
+- **Les noms de clubs, de joueurs et de combattants restent en lettres latines**, partout : cartes,
+  pages de match, d'équipe, tableau des coupes. Les ligues peuvent garder leur nom habituel ; par
+  exemple 英超 pour la Premier League est un choix de traduction, à relire par le natif.
+- **Ordre :**
+  1. **android :** les pages de match, d'équipe, de coupe et de MMA, et les actualités
+     (`match_texts.py` et les autres tables `*_texts.py`). Elles deviennent la 15e langue du site.
+  2. **android :** l'appli dans la foulée, dans la même version ou la suivante. Elle devient sa
+     15e langue.
+  3. **web :** /web, /tv et le site d'installation (`build.py`, `strings.web.json`), en même temps
+     que l'appli.
+- **Pas traduit au début :** les pages VPN, qui renvoient vers leur version anglaise. YouTube n'est
+  bloqué ni à Taïwan ni à Hong Kong.
+- **Écriture :**
+  - pas de police chinoise à télécharger : on prend celle du système (PingFang TC, Microsoft
+    JhengHei, Noto Sans CJK TC) ;
+  - vérifier la coupure des lignes (`line-break: strict`, pas de coupure au milieu d'un nom latin)
+    et la hauteur des cartes ;
+  - **ux** le vérifie sur l'Android TV et sur /web avant la question de mise en ligne.
+- **Les dates** s'écrivent à la chinoise : 12月20日, 週六.
+- **Volume :** environ 4 000 mots sans les pages VPN.
+
+**Deux chaînes taïwanaises, et seulement pour des compétitions déjà couvertes :**
+
+| Clé proposée | Chaîne | Compétitions | Pays | Lecteur | Ce qu'il faut prendre |
+|---|---|---|---|---|---|
+| `videoland` | 緯來體育台, UC3P83RUWwKbZ4bkhNti4ZuQ | `nba`, `ufc` | TW seul | intégré | NBA : les titres « 【2026-27 NBA】… 全場賽事精華｜FULL GAME HIGHLIGHTS », environ 3 par jour. UFC : « 【UFC終極格鬥冠軍賽】… 賽事精華 » |
+| `dazntw` | DAZN Taiwan, UCUQvHq78zYlM5Da79heC4Gw | `laliga` | TW seul | intégré | « 【西甲】第16輪 皇家馬德里 vs. 奧薩蘇納│Game Highlights », 5 min, toute la journée |
+
+- **Les deux chaînes sont nécessaires**, parce qu'à Taïwan :
+  - la NBA n'a aujourd'hui que 4 matchs sur 84 visibles : la chaîne de la NBA y est bloquée ;
+  - LaLiga n'en a que 52 sur 97.
+- **Les titres nomment les équipes en caractères chinois.** Le crawler a besoin d'alias chinois
+  pour les 30 équipes NBA et les 20 clubs de LaLiga, par exemple 洛杉磯湖人 (Lakers) et 皇家馬德里
+  (Real Madrid). Ces alias ne servent qu'à reconnaître les titres ; l'affichage reste en latin.
+  Les combattants de l'UFC sont déjà écrits en latin dans les titres.
+- **À écarter sur ces chaînes :**
+  - les clips de moins d'une minute ;
+  - les émissions (« NBA Daily », « NBA Podcast », « 緯來運動 STUDIO LIVE ») ;
+  - le basket et le volley taïwanais (TPBL, lycées), le baseball (CPBL), la NFL.
+- **Langue de commentaire `zh`** (« Une langue de commentaire » ci-dessus) :
+  - mots d'un résumé : 精華, 全場賽事精華, 賽事精華 ;
+  - `normalize()` doit garder les caractères chinois.
+- **Quota :** environ 50 unités par jour pour les deux.
+- **Hors de ce oui :** TPBL, CPBL, ELTA, Now Sports ; et le chinois simplifié.
+
 ## Une chaîne seule
 
 1. Étude : comme pour une compétition, points 1 et 2.

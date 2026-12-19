@@ -2,7 +2,7 @@
 
 - **Proposée le :** 2026-12-19, par l'utilisateur
 - **Type :** langue d'interface, et chaînes
-- **Statut :** proposée
+- **Statut :** acceptée (20 déc.), confiée à android, web et ux
 
 ## L'idée
 L'utilisateur, le 19 déc. :
@@ -100,7 +100,7 @@ Total sans les pages VPN : environ 4 000 mots, traduits par nous, puis relus par
 ## Ce que ça touche
 D'après `AJOUTS.md`, « Une langue » et « Une chaîne » :
 1. **android (t1q)** :
-   - l'appli dans une 10e langue ;
+   - l'appli dans une 15e langue (elle en a déjà 14) ;
    - `match_texts.py` et les autres tables des pages de match (15e langue) ;
    - au catalogue : `videoland` (UC3P83RUWwKbZ4bkhNti4ZuQ, NBA et UFC, TW) et `dazntw`
      (UCUQvHq78zYlM5Da79heC4Gw, LaLiga, TW), qui doivent reconnaître les titres chinois et les
@@ -133,4 +133,10 @@ Le chinois simplifié ensuite, par conversion automatique du traditionnel plus u
 Singapour ou la Malaisie apparaissent dans Search Console.
 
 ## Décision
-En attente.
+20 déc. 2026, via t1z : « oui, lance le chinois traditionnel et l'intégration des chaines
+taiwanaises des competitions qu'on couvre déjà, l'appli et /web suivront dans la foulée ».
+- Les chaînes 緯來 (NBA, UFC) et DAZN Taiwan (LaLiga) entrent ; TPBL, CPBL, ELTA et Now Sports
+  restent hors.
+- Ce oui vaut confier et intégrer sur le canal de test. La mise en ligne publique aura sa propre
+  question, posée par android, avec l'avis d'ux et la relecture d'un natif.
+- Le détail est dans `AJOUTS.md`, à « Cas en cours : le chinois traditionnel ».
