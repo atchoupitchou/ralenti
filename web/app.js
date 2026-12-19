@@ -43,7 +43,7 @@
     return [lang, byCountry[geo], geo === "US" ? ["ligamx", "mls"] : null].filter(Boolean);
   }
   var BUILT_IN_HOME = { GB: ["epl", "facup"], ES: ["laliga", "copadelrey"], IT: ["seriea", "coppaitalia"], DE: ["bundesliga", "pokal"], FR: ["ligue1", "cdf"],
-    TH: ["thaileague"], VN: ["vleague"], MX: ["ligamx"], US: ["mls", "nba"], CA: ["mls", "nba"], BR: ["brasileirao"], AR: ["lpf"],
+    TH: ["thaileague"], VN: ["vleague"], MX: ["ligamx"], US: ["mls", "nba", "nhl", "nfl"], CA: ["mls", "nba", "nhl", "nfl"], BR: ["brasileirao"], AR: ["lpf"],
     PT: ["ligaportugal"], NL: ["eredivisie"], TR: ["superlig"], SA: ["saudi"], BE: ["proleague"], GR: ["gsl"], JP: ["j1"] };
   var FEED_LANGS = ["en", "fr", "es", "de", "it", "pt", "nl", "tr", "ar", "th", "vi", "el"];
   // Countries offered in Settings, besides those the feed's channels come from.
@@ -429,7 +429,7 @@
   // MMA too (UX, 19 Dec 2026): a glove in profile, thumb showing, UFC red, the same on Android TV; no octagon (a stop sign alone).
   var gloveN = 0, GLOVE_SVG = '<svg viewBox="0 0 24 24"><defs><mask id="rl-glove"><rect width="24" height="24" fill="#fff"/><path d="M3.6 12.2C3.6 10.3 5 9.2 6.6 9.2C8 9.2 8.9 10 9.3 11.1L9.6 12H13.4C14.6 12 15.4 12.8 15.4 13.8C15.4 14.8 14.6 15.6 13.4 15.6H7.2C5.1 15.6 3.6 14.2 3.6 12.2Z" fill="#000" stroke="#000" stroke-width="2.6"/></mask></defs><path d="M7 7C7 4.2 9 2.2 11.8 2.2H15.6C18.6 2.2 20.6 4.3 20.6 7.3V12.4C20.6 15 18.9 16.6 16.6 16.6H9.6C8 16.6 7 15.5 7 13.9Z" fill="#D20A0A" mask="url(#rl-glove)"/><path d="M3.6 12.2C3.6 10.3 5 9.2 6.6 9.2C8 9.2 8.9 10 9.3 11.1L9.6 12H13.4C14.6 12 15.4 12.8 15.4 13.8C15.4 14.8 14.6 15.6 13.4 15.6H7.2C5.1 15.6 3.6 14.2 3.6 12.2Z" fill="#D20A0A"/><path d="M9.2 18.2H18.4V21C18.4 21.6 17.9 22 17.3 22H10.3C9.7 22 9.2 21.6 9.2 21Z" fill="#D20A0A"/></svg>';
   function sportEmoji(s) {
-    return s === "basketball" ? "🏀" : s === "rugby" ? "🏉" : s === "tennis" ? el("span", { class: "sp-ic", "aria-hidden": "true", html: TENNIS_SVG }) : s === "mma" ? el("span", { class: "sp-ic glove", "aria-hidden": "true", html: GLOVE_SVG.replace(/rl-glove/g, "rl-glove" + (++gloveN)) }) : "⚽";
+    return s === "basketball" ? "🏀" : s === "rugby" ? "🏉" : s === "hockey" ? "🏒" : s === "american_football" ? "🏈" : s === "baseball" ? "⚾" : s === "tennis" ? el("span", { class: "sp-ic", "aria-hidden": "true", html: TENNIS_SVG }) : s === "mma" ? el("span", { class: "sp-ic glove", "aria-hidden": "true", html: GLOVE_SVG.replace(/rl-glove/g, "rl-glove" + (++gloveN)) }) : "⚽";
   }
   /** A tennis game: two players rather than two clubs (the Australian Open's singles). */
   function isTennis(m) { return ((leaguesByKey[m.league] || {}).sport) === "tennis"; }
@@ -439,8 +439,12 @@
     return (isTennis(m) || m.event) && m.short && m.short[side] ? m.short[side] : name;
   }
   /** « Alcaraz – Djokovic »: the two sides, always in the feed's order (for tennis, the draw's, never the title's). */
-  /** NBA games read the American way, away @ home, as on their thumbnails (the user, 17 Dec 2026); others home – away. */
-  function awayFirst(m) { return m.league === "nba"; }
+  /** North American games read the American way, away @ home, as on their thumbnails (the user, 17 Dec 2026, for the
+   *  NBA; the NHL, the NFL and MLB as it, 20 Dec 2026); others home – away. */
+  /** North America's leagues (the user, 20 Dec 2026: « oui, un groupe Amérique du Nord »): one group in Settings, in
+   *  this order, and their games read away @ home. */
+  var NORTH_AMERICA = ["nba", "nhl", "nfl", "mlb"];
+  function awayFirst(m) { return NORTH_AMERICA.indexOf(m.league) >= 0; }
   function ord(m) { return awayFirst(m) ? [1, 0] : [0, 1]; }
   function sep(m, dash) { return awayFirst(m) ? " @ " : m.event ? " vs " : dash || " – "; }
   function fullName(m, side) { return side ? m.away : m.home; }
@@ -1377,7 +1381,7 @@
     return el("span", { class: "ytmark", role: "img", "aria-label": t("opens_youtube"), title: t("opens_youtube"), html: ICON.play });
   }
   /** A league's short name on the cards (Home.kt leagueCode). */
-  var LEAGUE_CODES = { nba: "NBA", epl: "PL", laliga: "LL", seriea: "SA", bundesliga: "BL", ligue1: "L1",
+  var LEAGUE_CODES = { nba: "NBA", nhl: "NHL", nfl: "NFL", mlb: "MLB", epl: "PL", laliga: "LL", seriea: "SA", bundesliga: "BL", ligue1: "L1",
     eredivisie: "ED", ligaportugal: "LP", saudi: "SPL", superlig: "SL", proleague: "JPL", gsl: "GSL", j1: "J1", betclicelite: "BE", euroleague: "EL",
     top14: "T14", sixnations: "6N", nationschamp: "NC", ucl: "UCL", uel: "UEL", uecl: "ECL", unl: "UNL",
     thaileague: "T1", vleague: "VL", aseancup: "AFF", ligamx: "MX", mls: "MLS", lpf: "LPF", brasileirao: "BR",
@@ -2160,7 +2164,7 @@
     betclicelite: ["europe", "FR"], euroleague: ["europe", "EU"], top14: ["europe", "FR"],
     championscup: ["europe", "EU"], challengecup: ["europe", "EU"], sixnations: ["europe", "\uD83C\uDF0D"],
     ufc: ["americas", "US"], pfl: ["americas", "US"], oktagon: ["europe", "CZ"], cagewarriors: ["europe", "GB"],
-    nba: ["americas", "US"], mls: ["americas", "US"], ligamx: ["americas", "MX"], lpf: ["americas", "AR"],
+    nba: ["americas", "US"], nhl: ["americas", "US"], nfl: ["americas", "US"], mlb: ["americas", "US"], mls: ["americas", "US"], ligamx: ["americas", "MX"], lpf: ["americas", "AR"],
     brasileirao: ["americas", "BR"], saudi: ["middle_east", "SA"], thaileague: ["asia", "TH"], vleague: ["asia", "VN"], j1: ["asia", "JP"],
     aseancup: ["asia", "\uD83C\uDF0F"], nationschamp: ["world", "\uD83C\uDF0D"] };
   function placeOf(key) {
@@ -2168,7 +2172,7 @@
     return { region: p[0], flag: /^[A-Z]{2}(-[A-Z]{3})?$/.test(p[1]) ? flag(p[1]) : el("span", { class: "flag-g" }, p[1]) };
   }
   var REGIONS = ["europe", "americas", "middle_east", "asia", "world"];
-  var SPORTS = ["football", "basketball", "rugby", "tennis", "mma"];  // as in the app; unknown sports last
+  var SPORTS = ["football", "basketball", "hockey", "american_football", "baseball", "rugby", "tennis", "mma"];  // as in the app; unknown sports last
   function sportsOf() {
     var groups = {}, order = [];
     (feed ? feed.leagues : []).forEach(function (l) {
@@ -2194,7 +2198,15 @@
       var here = rest.filter(function (l) { return placeOf(l.key).region === r; });
       if (here.length) groups.push([t("region_" + r), null, here]);
     });
-    sportsOf().forEach(function (x) { if (x[0] !== "football") groups.push([t("sport_" + x[0]), sportEmoji(x[0]), x[1]]); });
+    // « Amérique du Nord »: the NBA, the NHL, the NFL and MLB together, whatever their sport, after football's regions;
+    // the other sports keep what is left (basketball: Betclic Élite, EuroLeague).
+    var all = feed ? feed.leagues : [];
+    var na = NORTH_AMERICA.map(function (k) { return all.filter(function (l) { return l.key === k; })[0]; }).filter(Boolean);
+    if (na.length > 1) groups.push([t("group_north_america"), null, na]); else na = [];
+    sportsOf().forEach(function (x) {
+      var left = x[1].filter(function (l) { return na.indexOf(l) < 0; });
+      if (x[0] !== "football" && left.length) groups.push([t("sport_" + x[0]), sportEmoji(x[0]), left]);
+    });
     return groups;
   }
 
