@@ -6,7 +6,11 @@ Décisions de l'utilisateur, 20 déc., via l'orchestrateur (t1z) :
 
 Document montré à l'utilisateur : https://claude.ai/artifact/AKtRSyyhbfbVHHLKzEiXW6
 
-**État : montrée, PAS validée.** Deux questions en attente : cinq entrées sur l'accueil ; retirer les notes par version.
+**État au 20 déc. : validée, avec deux décisions de l'utilisateur.**
+- « oui pour 5 entrées, qu'on peut déplier (ou défiler) en historique complet. » : l'historique se déplie sur place, sur l'accueil.
+- « on garde les notes de version, qui sont pensées pour historiser l'application. » : la page /nouveautes/ reste ; l'écran `nouv-*` de la maquette n'est donc pas construit.
+
+Confié à web (t17). Liste réelle : 25 entrées du 5 au 19 déc. Ses captures passent devant l'utilisateur avant la fusion.
 
 | Fichier | Écran | À retenir |
 |---|---|---|
