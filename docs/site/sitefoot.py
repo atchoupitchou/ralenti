@@ -70,6 +70,10 @@ T = {
            "すべての大会", "新着情報", "質問や不具合は？",
            "Ralentiは、リーグや放送局がYouTubeに公開した動画をまとめます。動画そのものは一切保存しません。リーグ、クラブ、放送局、YouTubeとは関係ありません。",
            "データの提供元", "ライセンス", "バージョン {v}", "フッター"),
+    "zh-Hant": ("你關注的比賽精華，全都在這裡。免費、無廣告、免註冊。", "參與", "用瀏覽器看", "在我的手機上",
+                "所有賽事", "最新消息", "有問題或發現錯誤？",
+                "Ralenti 彙整各聯賽與轉播單位在 YouTube 上發布的影片，本身不存放任何影片。與任何聯賽、球隊、轉播單位或 YouTube 均無關聯。",
+                "資料來源", "授權條款", "版本 {v}", "頁尾"),
     "th": ("ไฮไลต์ทุกนัดของคุณ รวมไว้ในที่เดียว ฟรี ไม่มีโฆษณา ไม่ต้องมีบัญชี", "มีส่วนร่วม", "ในเบราว์เซอร์", "บนโทรศัพท์ของฉัน",
            "ทุกรายการแข่งขัน", "มีอะไรใหม่", "มีคำถามหรือพบบั๊ก?",
            "Ralenti รวบรวมวิดีโอที่ลีกและผู้ถ่ายทอดสดลงไว้บน YouTube โดยไม่ได้เก็บวิดีโอใดไว้เอง ไม่มีความเกี่ยวข้องกับลีก สโมสร ผู้ถ่ายทอดสด หรือ YouTube",
@@ -96,6 +100,7 @@ OLD = {
     "tr": ("Ülkende neler açılıyor", "Hakkında", "Yasal bilgiler", "Gizlilik", "Kodu GitHub’da oku", "Beta"),
     "el": ("Τι παίζει στη χώρα σου", "Σχετικά", "Νομικές πληροφορίες", "Απόρρητο", "Διάβασε τον κώδικα στο GitHub", "Beta"),
     "ja": ("あなたの国で見られるもの", "Ralentiについて", "運営者情報", "プライバシー", "GitHubでコードを読む", "Beta"),
+    "zh-Hant": ("你所在的國家看得到什麼", "關於 Ralenti", "法律資訊", "隱私權", "在 GitHub 上閱讀程式碼", "Beta"),
     "th": ("ดูอะไรได้บ้างในประเทศของคุณ", "เกี่ยวกับ", "ข้อมูลทางกฎหมาย", "ความเป็นส่วนตัว", "อ่านโค้ดบน GitHub", "Beta"),
     "vi": ("Xem được gì ở nước bạn", "Giới thiệu", "Thông tin pháp lý", "Quyền riêng tư", "Đọc mã nguồn trên GitHub", "Beta"),
     "ar": ("ما يعمل في بلدك", "حول", "معلومات قانونية", "الخصوصية", "اقرأ الشيفرة على GitHub", "Beta"),
@@ -108,6 +113,7 @@ SPORTS = {
     "it": ("Calcio", "Basket", "MMA", "Cerca un club"), "pt": ("Futebol", "Basquetebol", "MMA", "Procurar um clube"),
     "pt-BR": ("Futebol", "Basquete", "MMA", "Buscar um clube"), "nl": ("Voetbal", "Basketbal", "MMA", "Een club zoeken"),
     "tr": ("Futbol", "Basketbol", "MMA", "Kulüp ara"), "el": ("Ποδόσφαιρο", "Μπάσκετ", "MMA", "Βρες μια ομάδα"),
+    "zh-Hant": ("足球", "籃球", "MMA", "搜尋球隊"),
     "ja": ("サッカー", "バスケットボール", "MMA", "クラブをさがす"), "th": ("ฟุตบอล", "บาสเกตบอล", "MMA", "ค้นหาสโมสร"),
     "vi": ("Bóng đá", "Bóng rổ", "MMA", "Tìm câu lạc bộ"), "ar": ("كرة القدم", "كرة السلة", "MMA", "ابحث عن نادٍ"),
 }
@@ -122,6 +128,7 @@ def site_foot(lang: str, up: str, suggest: bool = True, version: str | None = "l
     country, about, legal, privacy, code, beta = OLD[lang]
     explore, on_tv, watch, _, _, _, _, vpn = sitebar.T[lang]
     root = up + sitebar.home(lang)
+    vroot = up + sitebar.home(sitebar.VPN_FROM.get(lang, lang))  # no VPN pages of its own: another language's
     match = up + (sitebar.home(lang) if lang in sitebar.MATCH_LANGS else "") + "match/"
     e = escape
 
@@ -129,10 +136,10 @@ def site_foot(lang: str, up: str, suggest: bool = True, version: str | None = "l
         return f'<div><h3>{e(title)}</h3>' + "".join(f'<a href="{e(h)}"{x}>{t}</a>' for h, t, x in links) + "</div>"
     cols = [
         col(watch, [(up + "web/", e(browser), ""), (root + "#installer", e(on_tv), ""), (root + "#i-phone", e(phone), ""),
-                    (root + "vpn/pays/", e(country), "")]),
+                    (vroot + "vpn/pays/", e(country), "")]),
         col(explore, [(match, e(comps), "")] + [(match + a, e(n), "") for a, n in zip(("#football", "#basket", "#mma", "#chercher"), SPORTS[lang])]),
         col("Ralenti", [(root + "#nouveautes", f'{e(news)} <span class="ft-b">{e(beta)}</span>', ""),
-                        (up + "nouveautes/", e(news_texts.UI[lang][4]), ""), (root + "a-propos/", e(about), ""), (root + "vpn/", e(vpn), "")]),
+                        (up + "nouveautes/", e(news_texts.UI[lang][4]), ""), (root + "a-propos/", e(about), ""), (vroot + "vpn/", e(vpn), "")]),
         col(part, [(ISSUES, e(ask), "")]
             + ([("#", e(suggest_form.T[lang][1]), ' onclick="if(window.sgOpen){sgOpen();return false}"')] if suggest else [])
             + [(CODE, e(code), "")]),

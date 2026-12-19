@@ -193,7 +193,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+    return /^pt-br/i.test(l) ? "pt-BR" : /^zh-(hant|tw|hk|mo)/i.test(l) ? "zh-Hant" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
   if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
@@ -263,7 +263,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+    return /^pt-br/i.test(l) ? "pt-BR" : /^zh-(hant|tw|hk|mo)/i.test(l) ? "zh-Hant" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
   if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
@@ -333,7 +333,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+    return /^pt-br/i.test(l) ? "pt-BR" : /^zh-(hant|tw|hk|mo)/i.test(l) ? "zh-Hant" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
   if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
@@ -403,7 +403,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+    return /^pt-br/i.test(l) ? "pt-BR" : /^zh-(hant|tw|hk|mo)/i.test(l) ? "zh-Hant" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
   if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
@@ -473,7 +473,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+    return /^pt-br/i.test(l) ? "pt-BR" : /^zh-(hant|tw|hk|mo)/i.test(l) ? "zh-Hant" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
   if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
@@ -543,7 +543,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+    return /^pt-br/i.test(l) ? "pt-BR" : /^zh-(hant|tw|hk|mo)/i.test(l) ? "zh-Hant" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
   if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
@@ -613,7 +613,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+    return /^pt-br/i.test(l) ? "pt-BR" : /^zh-(hant|tw|hk|mo)/i.test(l) ? "zh-Hant" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
   if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
@@ -683,7 +683,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+    return /^pt-br/i.test(l) ? "pt-BR" : /^zh-(hant|tw|hk|mo)/i.test(l) ? "zh-Hant" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
   if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
@@ -753,7 +753,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+    return /^pt-br/i.test(l) ? "pt-BR" : /^zh-(hant|tw|hk|mo)/i.test(l) ? "zh-Hant" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
   if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
@@ -823,7 +823,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+    return /^pt-br/i.test(l) ? "pt-BR" : /^zh-(hant|tw|hk|mo)/i.test(l) ? "zh-Hant" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
   if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
@@ -893,7 +893,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+    return /^pt-br/i.test(l) ? "pt-BR" : /^zh-(hant|tw|hk|mo)/i.test(l) ? "zh-Hant" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
   if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
@@ -963,7 +963,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+    return /^pt-br/i.test(l) ? "pt-BR" : /^zh-(hant|tw|hk|mo)/i.test(l) ? "zh-Hant" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
   if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
@@ -1033,7 +1033,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+    return /^pt-br/i.test(l) ? "pt-BR" : /^zh-(hant|tw|hk|mo)/i.test(l) ? "zh-Hant" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
   if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
@@ -1103,7 +1103,7 @@ html[dir=rtl] .sb-panel { left: 0; right: auto; }
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+    return /^pt-br/i.test(l) ? "pt-BR" : /^zh-(hant|tw|hk|mo)/i.test(l) ? "zh-Hant" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
   if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
