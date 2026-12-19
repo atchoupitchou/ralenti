@@ -16,7 +16,7 @@ import sys
 from contextlib import closing
 from pathlib import Path
 
-from . import build, crawl, matches, rounds, schedules
+from . import build, catalog, crawl, matches, rounds, schedules
 from .catalog import SOURCES_BY_KEY
 
 ROOT = Path(__file__).resolve().parent.parent

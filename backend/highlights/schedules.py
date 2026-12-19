@@ -30,7 +30,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-from . import cups, mma
+from . import catalog, cups, mma
 from .matches import EXT_PAGES, ensure_schema, team_key
 
 log = logging.getLogger(__name__)

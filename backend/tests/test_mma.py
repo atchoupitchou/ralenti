@@ -313,3 +313,27 @@ def test_the_nights_for_the_pages(monkeypatch):
     assert main["result"]["won"] in ("a", "b") and main["result"]["how"]
     assert len(night["bouts"]) == len([b for b in box["ufc"]["bouts"] if b[4]["night"]["name"] == "UFC 335"])
     assert any(not b["videos"] for b in night["bouts"])
+
+
+def test_closed_until_its_publication(monkeypatch):
+    """catalog.MMA_OPEN: the crawler reads no MMA channel and fetches no night while it is False."""
+    from highlights import catalog, crawl, schedules
+    assert catalog.MMA_OPEN or not any(s.mma for s in catalog.LIVE_SOURCES)
+    assert crawl.crawl.__defaults__[1] is catalog.LIVE_SOURCES
+    asked = []
+    monkeypatch.setattr(mma, "games", lambda db, lg, now: asked.append(lg) or [])
+    monkeypatch.setattr(catalog, "MMA_OPEN", False)
+    for name in ("mls", "saudi", "j1", "superlig", "uefa", "ao", "nba"):  # no network in a test: the other jobs answer nothing
+        if hasattr(schedules, name):
+            monkeypatch.setattr(schedules, name, lambda *a, **k: [])
+    monkeypatch.setattr(schedules.cups, "games", lambda *a, **k: [])
+    monkeypatch.delenv("BALLDONTLIE_KEY", raising=False)
+    db = sqlite3.connect(":memory:")
+    db.row_factory = sqlite3.Row
+    try:
+        schedules.fetch(db, NOW.timestamp() if hasattr(NOW, "timestamp") else NOW)
+    except NameError:
+        raise
+    except Exception:
+        pass  # a job without network may fail; a missing name must not
+    assert asked == []
