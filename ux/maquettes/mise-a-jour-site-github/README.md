@@ -32,3 +32,5 @@ Donc : accueil comme proposé (deux sections retirées, « Chaque match a sa pag
 Hors maquette : tennis, Play Store, foot féminin ; rien de nouveau sur le VPN.
 
 - 20 déc., commentaire de l'utilisateur sur le bandeau About : « au lieu de compter les compétitions précisément, dire "40+ competitions (and counting)" ». Appliqué au bandeau et à la ligne de chiffres du README. Le site garde le nombre exact, écrit par le robot.
+
+- 20 déc., l'utilisateur : « oui, mettons aussi 40+ sur le site ». Phrase du haut « plus de 40 compétitions », bloc « Les compétitions » « plus de 40 compétitions, et ça continue », llms.txt ; seuil par dizaine écrit par le robot ; compteurs par sport exacts. Transmis à web (t17).
