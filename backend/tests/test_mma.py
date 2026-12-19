@@ -280,3 +280,11 @@ def test_feed_entries():
     assert len(feed["matches"]) == 2
     build.trim(feed, T(12) + 50 * 86400)  # a night leaves whole
     assert feed["matches"] == []
+
+
+def test_previews_and_interviews_are_not_highlights():
+    from highlights import catalog, classify
+    by = {s.key: s for s in catalog.SOURCES}
+    assert classify.mma("UFC 335: Oliveira vs Lopes | Cold Open", by["ufc"], 200) is None
+    assert classify.mma("Damian Pinas has high hopes for his future after knocking out Chris Ewert in the first round", by["ufcparamount"], 150) is None
+    assert classify.mma("ROUND 1 KO | Damian Pinas vs. Christopher Ewert | UFC 335 Mini Fight Highlights", by["ufcparamount"], 90) is not None

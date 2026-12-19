@@ -230,7 +230,8 @@ SOURCES = [
     # broadcasters; one that refuses the embedded player opens YouTube). The UFC's recent videos play in the
     # Americas only. Oktagon's Czech and Slovak channel waits for Czech among the languages.
     Source("ufc", "UFC", "UCvgfXK4nTYKudb0rFR6noLA", "en", "US", ("ufc",), True, mma=True),
-    Source("ufcparamount", "UFC on Paramount+", "UCS-uZIRjDlmyYHw2jUyCxzQ", "en", "US", ("ufc",), mma=True),
+    Source("ufcparamount", "UFC on Paramount+", "UCS-uZIRjDlmyYHw2jUyCxzQ", "en", "US", ("ufc",), mma=True,
+           title_must=r" highlights "),  # « … | A vs. B | UFC 335 Mini Fight Highlights »; the rest is interviews and debates
     Source("ufceurosport", "UFC op Eurosport", "UCoTDQKmywlUKKARUBYt-gSg", "nl", "NL", ("ufc",), mma=True),
     Source("rmccombat", "RMC Sport Combat", "UCDqrC9HH1w7hyZCspmukU6A", "fr", "FR", ("ufc", "pfl"), embed=False, mma=True,
            title_must=r" resume | best of "),  # its summaries (« … ? (Résumé) »); the rest is talk shows

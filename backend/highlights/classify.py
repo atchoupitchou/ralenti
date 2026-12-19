@@ -463,6 +463,7 @@ _MMA_TALK_RE = _phrase_re([
     "live", "watch party", "ceremonial", "momente nach", "nach dem kampf", "top 5", "top 10", "best of", "debrief",
     "analyse", "analysis", "pesee", "conference de presse", "avant combat", "chances", "prono", "pronostic", "vooruitblik",
     "nabeschouwing", "persconferentie", "mic d up", "micd up", "all access", "inside", "bts", "shorts", "full fight marathon",
+    "cold open", "debate", "debates",
 ])
 # What a whole bout's title may carry beside it (« Full Fight + Weigh-Ins + Interview ») does not make it talk;
 # these still do.
