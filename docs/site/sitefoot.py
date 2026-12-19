@@ -9,8 +9,8 @@ One source for the install site (build.py, vpn.py, legal.py) and the match pages
     html, css = site_foot(lang, up, suggest=False)   # a page without the translation form (suggest.py)
 
 « Proposer une traduction » calls window.sgOpen(), the form of suggest.py: the page must carry it (link=False on a
-French page), or pass suggest=False. A link per sport and « Chercher un club » wait for their targets in Explorer
-(anchors #football…, a search field that takes the focus): none is invented here.
+French page), or pass suggest=False. A link per sport and « Chercher un club » lead to Explorer's anchors (SPORTS);
+no page lists every club, so no link pretends to.
 """
 from html import escape
 
@@ -100,7 +100,18 @@ OLD = {
     "vi": ("Xem được gì ở nước bạn", "Giới thiệu", "Thông tin pháp lý", "Quyền riêng tư", "Đọc mã nguồn trên GitHub", "Beta"),
     "ar": ("ما يعمل في بلدك", "حول", "معلومات قانونية", "الخصوصية", "اقرأ الشيفرة على GitHub", "Beta"),
 }
-assert set(T) == set(OLD) == set(sitebar.T), "sitefoot: the same languages as the bar"
+# Explorer's anchors (android, online with 0.26: #football, #basket, #mma on each sport's first group, #chercher puts the
+# cursor in the search field): football, basketball, MMA, « Chercher un club ». A sport enters here with its anchor.
+SPORTS = {
+    "fr": ("Football", "Basket", "MMA", "Chercher un club"), "en": ("Football", "Basketball", "MMA", "Find a club"),
+    "de": ("Fußball", "Basketball", "MMA", "Einen Klub suchen"), "es": ("Fútbol", "Baloncesto", "MMA", "Buscar un club"),
+    "it": ("Calcio", "Basket", "MMA", "Cerca un club"), "pt": ("Futebol", "Basquetebol", "MMA", "Procurar um clube"),
+    "pt-BR": ("Futebol", "Basquete", "MMA", "Buscar um clube"), "nl": ("Voetbal", "Basketbal", "MMA", "Een club zoeken"),
+    "tr": ("Futbol", "Basketbol", "MMA", "Kulüp ara"), "el": ("Ποδόσφαιρο", "Μπάσκετ", "MMA", "Βρες μια ομάδα"),
+    "ja": ("サッカー", "バスケットボール", "MMA", "クラブをさがす"), "th": ("ฟุตบอล", "บาสเกตบอล", "MMA", "ค้นหาสโมสร"),
+    "vi": ("Bóng đá", "Bóng rổ", "MMA", "Tìm câu lạc bộ"), "ar": ("كرة القدم", "كرة السلة", "MMA", "ابحث عن نادٍ"),
+}
+assert set(T) == set(OLD) == set(SPORTS) == set(sitebar.T), "sitefoot: the same languages as the bar"
 
 
 def site_foot(lang: str, up: str, suggest: bool = True, version: str | None = "live") -> tuple:
@@ -119,7 +130,7 @@ def site_foot(lang: str, up: str, suggest: bool = True, version: str | None = "l
     cols = [
         col(watch, [(up + "web/", e(browser), ""), (root + "#installer", e(on_tv), ""), (root + "#i-phone", e(phone), ""),
                     (root + "vpn/pays/", e(country), "")]),
-        col(explore, [(match, e(comps), "")]),
+        col(explore, [(match, e(comps), "")] + [(match + a, e(n), "") for a, n in zip(("#football", "#basket", "#mma", "#chercher"), SPORTS[lang])]),
         col("Ralenti", [(root + "#nouveautes", f'{e(news)} <span class="ft-b">{e(beta)}</span>', ""),
                         (up + "nouveautes/", e(news_texts.UI[lang][4]), ""), (root + "a-propos/", e(about), ""), (root + "vpn/", e(vpn), "")]),
         col(part, [(ISSUES, e(ask), "")]
