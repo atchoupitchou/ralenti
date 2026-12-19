@@ -1346,7 +1346,7 @@
     eredivisie: "ED", ligaportugal: "LP", saudi: "SPL", superlig: "SL", proleague: "JPL", gsl: "GSL", j1: "J1", betclicelite: "BE", euroleague: "EL",
     top14: "T14", sixnations: "6N", nationschamp: "NC", ucl: "UCL", uel: "UEL", uecl: "ECL", unl: "UNL",
     thaileague: "T1", vleague: "VL", aseancup: "AFF", ligamx: "MX", mls: "MLS", lpf: "LPF", brasileirao: "BR",
-    championscup: "CC", challengecup: "ChC", ao: "AO", facup: "FA", carabao: "EFL", copadelrey: "CDR", coppaitalia: "CI", cdf: "CDF" };
+    championscup: "CC", challengecup: "ChC", ao: "AO", facup: "FA", carabao: "EFL", copadelrey: "CdR", coppaitalia: "CI", cdf: "CdF" };
   function leagueCode(key, name) { return LEAGUE_CODES[key] || String(name || key).slice(0, 3).toUpperCase(); }
   /** Where "Open in YouTube" goes. A Samsung TV's browser gets YouTube's TV interface: the desktop site
    *  stops there at its cookie window. Return stays inside YouTube; the Tizen app will open the YouTube app. */
