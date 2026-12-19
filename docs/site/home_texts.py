@@ -1,25 +1,25 @@
 """The home's texts added with 0.26 (UX's mock-up ux/maquettes/mise-a-jour-site-github, the user 20 Dec 2026: « oui pour
-l'accueil et pour github »): the top sentence, which names the sports and counts the competitions ({n}, from the
-crawler's catalogue as « Les compétitions »), and the section « Chaque match a sa page », which replaced « Aussi sur
+l'accueil et pour github »): the top sentence, which names the sports and says « plus de 40 compétitions » ({n}: the
+crawler's count rounded down to the ten, build.tens; the user, 20 Dec 2026: « oui, mettons aussi 40+ sur le site »), and the section « Chaque match a sa page », which replaced « Aussi sur
 téléphone » and « La version web, sans rien installer ». {langs} is the number of the site's languages.
 LEAD replaces build.T's lead. MP: title, text, three captions (a cup, a game, a fight), the button. Explorer is
 named as the bar names it (sitebar.T)."""
 
 LEAD = {
-    "fr": "Plus besoin de chercher chaîne par chaîne. Ralenti rassemble les résumés que les ligues et les diffuseurs publient sur YouTube : football, basket, rugby et MMA, {n} compétitions. Gratuit, sans pub, sans compte.",
-    "en": "No more searching channel by channel. Ralenti gathers the highlights that leagues and broadcasters post on YouTube: football, basketball, rugby and MMA, {n} competitions. Free, no ads, no account.",
-    "de": "Nie mehr Kanal für Kanal suchen. Ralenti sammelt die Highlights, die Ligen und Sender auf YouTube veröffentlichen: Fußball, Basketball, Rugby und MMA, {n} Wettbewerbe. Kostenlos, ohne Werbung, ohne Konto.",
-    "es": "Se acabó buscar canal por canal. Ralenti reúne los resúmenes que las ligas y las cadenas publican en YouTube: fútbol, baloncesto, rugby y MMA, {n} competiciones. Gratis, sin anuncios, sin cuenta.",
-    "it": "Basta cercare canale per canale. Ralenti raccoglie gli highlights che leghe ed emittenti pubblicano su YouTube: calcio, basket, rugby e MMA, {n} competizioni. Gratis, senza pubblicità, senza account.",
-    "pt": "Acabou procurar canal a canal. O Ralenti reúne os resumos que as ligas e as televisões publicam no YouTube: futebol, basquetebol, râguebi e MMA, {n} competições. Grátis, sem publicidade, sem conta.",
-    "pt-BR": "Chega de procurar canal por canal. O Ralenti reúne os melhores momentos que as ligas e os canais publicam no YouTube: futebol, basquete, rúgbi e MMA, {n} competições. Grátis, sem anúncios, sem conta.",
-    "th": "ไม่ต้องไล่หาทีละช่องอีกต่อไป Ralenti รวบรวมไฮไลท์ที่ลีกและผู้ถ่ายทอดสดลงไว้บน YouTube ทั้งฟุตบอล บาสเกตบอล รักบี้ และ MMA รวม {n} รายการ ฟรี ไม่มีโฆษณา ไม่ต้องสมัครบัญชี",
-    "vi": "Không còn phải tìm từng kênh một. Ralenti tập hợp video highlights mà các giải đấu và đài truyền hình đăng trên YouTube: bóng đá, bóng rổ, bóng bầu dục và MMA, {n} giải đấu. Miễn phí, không quảng cáo, không cần tài khoản.",
-    "nl": "Nooit meer kanaal voor kanaal zoeken. Ralenti verzamelt de samenvattingen die competities en zenders op YouTube zetten: voetbal, basketbal, rugby en MMA, {n} competities. Gratis, zonder reclame, zonder account.",
-    "tr": "Artık kanal kanal aramak yok. Ralenti, liglerin ve yayıncıların YouTube’a yüklediği özetleri bir araya getirir: futbol, basketbol, ragbi ve MMA, {n} turnuva. Ücretsiz, reklamsız, hesapsız.",
-    "el": "Τέλος το ψάξιμο κανάλι με κανάλι. Το Ralenti συγκεντρώνει τα στιγμιότυπα που ανεβάζουν στο YouTube οι λίγκες και οι σταθμοί: ποδόσφαιρο, μπάσκετ, ράγκμπι και MMA, {n} διοργανώσεις. Δωρεάν, χωρίς διαφημίσεις, χωρίς λογαριασμό.",
-    "ar": "لا مزيد من البحث قناةً قناة. يجمع Ralenti الملخصات التي تنشرها الدوريات والقنوات على YouTube: كرة القدم وكرة السلة والرغبي وMMA، {n} مسابقة. مجاني، بلا إعلانات، بلا حساب.",
-    "ja": "もうチャンネルをひとつずつ探す必要はありません。Ralentiは、リーグや放送局がYouTubeに公開するハイライトをまとめます。サッカー、バスケットボール、ラグビー、MMAの{n}大会。無料、広告なし、アカウント不要。",
+    "fr": "Plus besoin de chercher chaîne par chaîne. Ralenti rassemble les résumés que les ligues et les diffuseurs publient sur YouTube : football, basket, rugby et MMA, plus de {n} compétitions. Gratuit, sans pub, sans compte.",
+    "en": "No more searching channel by channel. Ralenti gathers the highlights that leagues and broadcasters post on YouTube: football, basketball, rugby and MMA, {n}+ competitions. Free, no ads, no account.",
+    "de": "Nie mehr Kanal für Kanal suchen. Ralenti sammelt die Highlights, die Ligen und Sender auf YouTube veröffentlichen: Fußball, Basketball, Rugby und MMA, über {n} Wettbewerbe. Kostenlos, ohne Werbung, ohne Konto.",
+    "es": "Se acabó buscar canal por canal. Ralenti reúne los resúmenes que las ligas y las cadenas publican en YouTube: fútbol, baloncesto, rugby y MMA, más de {n} competiciones. Gratis, sin anuncios, sin cuenta.",
+    "it": "Basta cercare canale per canale. Ralenti raccoglie gli highlights che leghe ed emittenti pubblicano su YouTube: calcio, basket, rugby e MMA, oltre {n} competizioni. Gratis, senza pubblicità, senza account.",
+    "pt": "Acabou procurar canal a canal. O Ralenti reúne os resumos que as ligas e as televisões publicam no YouTube: futebol, basquetebol, râguebi e MMA, mais de {n} competições. Grátis, sem publicidade, sem conta.",
+    "pt-BR": "Chega de procurar canal por canal. O Ralenti reúne os melhores momentos que as ligas e os canais publicam no YouTube: futebol, basquete, rúgbi e MMA, mais de {n} competições. Grátis, sem anúncios, sem conta.",
+    "th": "ไม่ต้องไล่หาทีละช่องอีกต่อไป Ralenti รวบรวมไฮไลท์ที่ลีกและผู้ถ่ายทอดสดลงไว้บน YouTube ทั้งฟุตบอล บาสเกตบอล รักบี้ และ MMA รวมกว่า {n} รายการ ฟรี ไม่มีโฆษณา ไม่ต้องสมัครบัญชี",
+    "vi": "Không còn phải tìm từng kênh một. Ralenti tập hợp video highlights mà các giải đấu và đài truyền hình đăng trên YouTube: bóng đá, bóng rổ, bóng bầu dục và MMA, hơn {n} giải đấu. Miễn phí, không quảng cáo, không cần tài khoản.",
+    "nl": "Nooit meer kanaal voor kanaal zoeken. Ralenti verzamelt de samenvattingen die competities en zenders op YouTube zetten: voetbal, basketbal, rugby en MMA, meer dan {n} competities. Gratis, zonder reclame, zonder account.",
+    "tr": "Artık kanal kanal aramak yok. Ralenti, liglerin ve yayıncıların YouTube’a yüklediği özetleri bir araya getirir: futbol, basketbol, ragbi ve MMA, {n}+ turnuva. Ücretsiz, reklamsız, hesapsız.",
+    "el": "Τέλος το ψάξιμο κανάλι με κανάλι. Το Ralenti συγκεντρώνει τα στιγμιότυπα που ανεβάζουν στο YouTube οι λίγκες και οι σταθμοί: ποδόσφαιρο, μπάσκετ, ράγκμπι και MMA, πάνω από {n} διοργανώσεις. Δωρεάν, χωρίς διαφημίσεις, χωρίς λογαριασμό.",
+    "ar": "لا مزيد من البحث قناةً قناة. يجمع Ralenti الملخصات التي تنشرها الدوريات والقنوات على YouTube: كرة القدم وكرة السلة والرغبي وMMA، أكثر من {n} مسابقة. مجاني، بلا إعلانات، بلا حساب.",
+    "ja": "もうチャンネルをひとつずつ探す必要はありません。Ralentiは、リーグや放送局がYouTubeに公開するハイライトをまとめます。サッカー、バスケットボール、ラグビー、MMAの{n}以上の大会。無料、広告なし、アカウント不要。",
 }
 
 MP = {
