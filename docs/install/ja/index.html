@@ -162,10 +162,11 @@
   .or-web a:hover { color: #fff; }
   .get .note { color: var(--muted); font-size: .98rem; margin: .8rem 0 0; max-width: 32rem; }
   .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
-  .get .meta .version:not(:empty)::after, .get .meta .bt::after { content: " · "; }
+  .get .meta .version:not(:empty)::after { content: " · "; }
+  .get .meta .bt { margin-inline-end: .5rem; }
   #beta { scroll-margin-top: 6rem; }
-  .get .meta .beta { color: inherit; text-underline-offset: .2em; }
-  .get .meta .beta:hover { color: #fff; }
+  .get .meta .beta { display: inline-block; padding: .05rem .5rem; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 600; font-size: .8rem; text-decoration: none; vertical-align: .05em; }
+  .get .meta .beta:hover { background: var(--accent); color: var(--on-accent); }
   .fi { display: none; }
   html[data-fire] .fi { display: inline; }
   html[data-fire] .nf { display: none; }
@@ -639,7 +640,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>あなたについては何も</b><p>アカウントもメールアドレスも電話番号も不要です。設定はあなたのデバイスに残ります。</p></div></li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><div><b>国だけ、それ以上は何も</b><p>Web版が尋ねるのは、接続がどの国からかだけです。そこで再生できるハイライトを知るためです。</p></div></li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg><div><b>YouTubeから直接</b><p>Ralentiは動画を一切コピーしません：リーグや放送局がYouTubeに公開した動画を、YouTubeのルールに従って再生します。</p></div></li>
-        <li id="beta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><div><b>ベータ版、毎日改善中</b><p>Ralentiはほぼ毎日変わっています：新しい画面、新しい大会、インストールできる新しい機器。 足りないものはありますか？ <a href="https://github.com/atchoupitchou/ralenti/issues">お知らせください。</a></p></div></li>
+        <li id="beta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><div><b>ベータ版、毎日改善中</b><p>Ralentiはほぼ毎日変わっています：新しい画面、新しい大会、インストールできる新しい機器。</p></div></li>
       </ul>
     </div>
     <div class="ask">
@@ -648,7 +649,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
     </div>
   </section>
 </main>
-<div class="sg-box" data-v="t-392d8a012e" data-thanks="ありがとうございます。すべての提案に目を通します。" data-error="送信できませんでした。少したってからもう一度お試しください。" data-sending="送信中…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">翻訳の間違いを見つけたら、よりよい訳を提案</button></p><dialog class="sg" aria-labelledby="sg-t" lang="ja">
+<div class="sg-box" data-v="t-7999746357" data-thanks="ありがとうございます。すべての提案に目を通します。" data-error="送信できませんでした。少したってからもう一度お試しください。" data-sending="送信中…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">翻訳の間違いを見つけたら、よりよい訳を提案</button></p><dialog class="sg" aria-labelledby="sg-t" lang="ja">
   <form method="dialog" novalidate>
     <div class="sg-head"><h2 id="sg-t">よりよい翻訳を提案する</h2><button type="button" class="sg-x" aria-label="閉じる">×</button></div>
     <label>いまの文（任意）<textarea name="current" dir="auto" maxlength="500" rows="2"></textarea></label>

@@ -135,8 +135,6 @@ T: dict[str, dict[str, str]] = {
         beta='Bêta',
         who_p5_t='En bêta, amélioré chaque jour',
         who_p5='Ralenti change presque tous les jours : de nouveaux écrans, de nouvelles compétitions, de nouveaux appareils où l’installer.',
-        who_p5_q='Il te manque quelque chose ?',
-        who_p5_a='Dis-le-nous.',
         who_ask_t='Une question, un bug, une idée ?',
         who_ask='Écris-nous sur GitHub. Questions et réponses y restent publiques, pour servir à tout le monde.',
         who_ask_btn='Poser ta question',
@@ -259,8 +257,6 @@ T: dict[str, dict[str, str]] = {
         beta='Beta',
         who_p5_t='In beta, better every day',
         who_p5='Ralenti changes almost every day: new screens, new competitions, new devices to install it on.',
-        who_p5_q='Something missing?',
-        who_p5_a='Tell us.',
         who_ask_t='A question, a bug, an idea?',
         who_ask='Write to us on GitHub. Questions and answers stay public, so they help everyone.',
         who_ask_btn='Ask your question',
@@ -391,8 +387,6 @@ T: dict[str, dict[str, str]] = {
         beta='Beta',
         who_p5_t='Beta, jeden Tag besser',
         who_p5='Ralenti ändert sich fast jeden Tag: neue Ansichten, neue Wettbewerbe, neue Geräte, auf denen du es installieren kannst.',
-        who_p5_q='Fehlt dir etwas?',
-        who_p5_a='Sag es uns.',
         who_ask_t='Eine Frage, ein Fehler, eine Idee?',
         who_ask='Schreib uns auf GitHub. Fragen und Antworten bleiben dort öffentlich und helfen so allen.',
         who_ask_btn='Frage stellen',
@@ -517,8 +511,6 @@ T: dict[str, dict[str, str]] = {
         beta='Beta',
         who_p5_t='En beta, mejor cada día',
         who_p5='Ralenti cambia casi todos los días: nuevas pantallas, nuevas competiciones, nuevos dispositivos donde instalarlo.',
-        who_p5_q='¿Te falta algo?',
-        who_p5_a='Dínoslo.',
         who_ask_t='¿Una pregunta, un error, una idea?',
         who_ask='Escríbenos en GitHub. Las preguntas y las respuestas quedan públicas para que sirvan a todos.',
         who_ask_btn='Hacer una pregunta',
@@ -645,8 +637,6 @@ T: dict[str, dict[str, str]] = {
         beta='Beta',
         who_p5_t='In beta, migliora ogni giorno',
         who_p5='Ralenti cambia quasi ogni giorno: nuove schermate, nuove competizioni, nuovi dispositivi su cui installarlo.',
-        who_p5_q='Ti manca qualcosa?',
-        who_p5_a='Diccelo.',
         who_ask_t='Una domanda, un bug, un’idea?',
         who_ask='Scrivici su GitHub. Domande e risposte restano pubbliche, così servono a tutti.',
         who_ask_btn='Fai una domanda',
@@ -772,8 +762,6 @@ T: dict[str, dict[str, str]] = {
         beta='Beta',
         who_p5_t='Em beta, melhor todos os dias',
         who_p5='O Ralenti muda quase todos os dias: novos ecrãs, novas competições, novos aparelhos onde o instalar.',
-        who_p5_q='Falta-te alguma coisa?',
-        who_p5_a='Diz-nos.',
         who_ask_t='Uma pergunta, um erro, uma ideia?',
         who_ask='Escreve-nos no GitHub. Perguntas e respostas ficam públicas, para servirem a todos.',
         who_ask_btn='Fazer uma pergunta',
@@ -884,8 +872,6 @@ T: dict[str, dict[str, str]] = {
         beta='Beta',
         who_p5_t='Em beta, melhor a cada dia',
         who_p5='O Ralenti muda quase todo dia: novas telas, novas competições, novos aparelhos para instalar.',
-        who_p5_q='Está faltando alguma coisa?',
-        who_p5_a='Conte para a gente.',
         who_ask_t='Uma dúvida, um erro, uma ideia?',
         who_ask='Escreva para nós no GitHub. Perguntas e respostas ficam públicas, para ajudar todo mundo.',
         who_ask_btn='Fazer uma pergunta',
@@ -1010,8 +996,6 @@ T: dict[str, dict[str, str]] = {
         beta='Beta',
         who_p5_t='เวอร์ชันเบต้า ดีขึ้นทุกวัน',
         who_p5='Ralenti เปลี่ยนแปลงแทบทุกวัน: หน้าจอใหม่ รายการแข่งขันใหม่ และอุปกรณ์ใหม่ที่ติดตั้งได้',
-        who_p5_q='ขาดอะไรไปไหม',
-        who_p5_a='บอกเราได้เลย',
         who_ask_t="มีคำถาม เจอบั๊ก หรือมีไอเดีย?",
         who_ask="เขียนถึงเราบน GitHub คำถามและคำตอบเปิดเป็นสาธารณะ จึงช่วยทุกคนได้",
         who_ask_btn="ถามคำถาม",
@@ -1141,8 +1125,6 @@ T: dict[str, dict[str, str]] = {
         beta='Beta',
         who_p5_t='Bản beta, tốt hơn mỗi ngày',
         who_p5='Ralenti thay đổi gần như mỗi ngày: màn hình mới, giải đấu mới, thiết bị mới để cài đặt.',
-        who_p5_q='Bạn thấy còn thiếu gì?',
-        who_p5_a='Hãy cho chúng tôi biết.',
         who_ask_t="Câu hỏi, lỗi, ý tưởng?",
         who_ask="Hãy viết cho chúng tôi trên GitHub. Câu hỏi và câu trả lời đều công khai, nên giúp được mọi người.",
         who_ask_btn="Đặt câu hỏi",
@@ -1267,8 +1249,6 @@ T: dict[str, dict[str, str]] = {
         beta='Beta',
         who_p5_t='In beta, elke dag beter',
         who_p5='Ralenti verandert bijna elke dag: nieuwe schermen, nieuwe competities, nieuwe apparaten om het op te installeren.',
-        who_p5_q='Mis je iets?',
-        who_p5_a='Laat het ons weten.',
         who_ask_t='Een vraag, een bug, een idee?',
         who_ask='Schrijf ons op GitHub. Vragen en antwoorden blijven openbaar, zo helpen ze iedereen.',
         who_ask_btn='Stel je vraag',
@@ -1393,8 +1373,6 @@ T: dict[str, dict[str, str]] = {
         beta='Beta',
         who_p5_t='Beta sürümünde, her gün daha iyi',
         who_p5='Ralenti neredeyse her gün değişiyor: yeni ekranlar, yeni turnuvalar, kurabileceğin yeni cihazlar.',
-        who_p5_q='Eksik bir şey mi var?',
-        who_p5_a='Bize söyle.',
         who_ask_t='Bir soru, bir hata, bir fikir mi?',
         who_ask='Bize GitHub’da yaz. Sorular ve yanıtlar herkese açık kalır, böylece herkese yardımcı olur.',
         who_ask_btn='Sorunu sor',
@@ -1524,8 +1502,6 @@ T: dict[str, dict[str, str]] = {
         beta='Beta',
         who_p5_t='Σε beta, καλύτερο κάθε μέρα',
         who_p5='Το Ralenti αλλάζει σχεδόν κάθε μέρα: νέες οθόνες, νέες διοργανώσεις, νέες συσκευές για να το εγκαταστήσεις.',
-        who_p5_q='Σου λείπει κάτι;',
-        who_p5_a='Πες μας.',
         who_ask_t='Μια ερώτηση, ένα σφάλμα, μια ιδέα;',
         who_ask='Γράψε μας στο GitHub. Οι ερωτήσεις και οι απαντήσεις μένουν δημόσιες, έτσι βοηθούν όλους.',
         who_ask_btn='Κάνε την ερώτησή σου',
@@ -1646,8 +1622,6 @@ T: dict[str, dict[str, str]] = {
         beta='Beta',
         who_p5_t='نسخة تجريبية، تتحسن كل يوم',
         who_p5='يتغيّر Ralenti كل يوم تقريبًا: شاشات جديدة، ومسابقات جديدة، وأجهزة جديدة يمكن تثبيته عليها.',
-        who_p5_q='ينقصك شيء؟',
-        who_p5_a='أخبرنا.',
         who_ask_t='سؤال، خلل، فكرة؟',
         who_ask='اكتب لنا على GitHub. تبقى الأسئلة والأجوبة علنية، فتفيد الجميع.',
         who_ask_btn='اطرح سؤالك',
@@ -1769,8 +1743,6 @@ T: dict[str, dict[str, str]] = {
         beta='Beta',
         who_p5_t='ベータ版、毎日改善中',
         who_p5='Ralentiはほぼ毎日変わっています：新しい画面、新しい大会、インストールできる新しい機器。',
-        who_p5_q='足りないものはありますか？',
-        who_p5_a='お知らせください。',
         who_ask_t='質問、不具合、アイデアは？',
         who_ask='GitHubで書いてください。質問と回答は公開されるので、みんなの役に立ちます。',
         who_ask_btn='質問する',
@@ -1938,10 +1910,11 @@ $redirect<style>
   .or-web a:hover { color: #fff; }
   .get .note { color: var(--muted); font-size: .98rem; margin: .8rem 0 0; max-width: 32rem; }
   .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
-  .get .meta .version:not(:empty)::after, .get .meta .bt::after { content: " · "; }
+  .get .meta .version:not(:empty)::after { content: " · "; }
+  .get .meta .bt { margin-inline-end: .5rem; }
   #beta { scroll-margin-top: 6rem; }
-  .get .meta .beta { color: inherit; text-underline-offset: .2em; }
-  .get .meta .beta:hover { color: #fff; }
+  .get .meta .beta { display: inline-block; padding: .05rem .5rem; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 600; font-size: .8rem; text-decoration: none; vertical-align: .05em; }
+  .get .meta .beta:hover { background: var(--accent); color: var(--on-accent); }
   .fi { display: none; }
   html[data-fire] .fi { display: inline; }
   html[data-fire] .nf { display: none; }
@@ -2203,7 +2176,7 @@ $sitebar
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>$who_p2_t</b><p>$who_p2</p></div></li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><div><b>$who_p3_t</b><p>$who_p3</p></div></li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg><div><b>$who_p4_t</b><p>$who_p4</p></div></li>
-        <li id="beta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><div><b>$who_p5_t</b><p>$who_p5 $who_p5_q <a href="https://github.com/atchoupitchou/ralenti/issues">$who_p5_a</a></p></div></li>
+        <li id="beta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><div><b>$who_p5_t</b><p>$who_p5</p></div></li>
       </ul>
     </div>
     <div class="ask">

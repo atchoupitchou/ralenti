@@ -162,10 +162,11 @@
   .or-web a:hover { color: #fff; }
   .get .note { color: var(--muted); font-size: .98rem; margin: .8rem 0 0; max-width: 32rem; }
   .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
-  .get .meta .version:not(:empty)::after, .get .meta .bt::after { content: " · "; }
+  .get .meta .version:not(:empty)::after { content: " · "; }
+  .get .meta .bt { margin-inline-end: .5rem; }
   #beta { scroll-margin-top: 6rem; }
-  .get .meta .beta { color: inherit; text-underline-offset: .2em; }
-  .get .meta .beta:hover { color: #fff; }
+  .get .meta .beta { display: inline-block; padding: .05rem .5rem; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 600; font-size: .8rem; text-decoration: none; vertical-align: .05em; }
+  .get .meta .beta:hover { background: var(--accent); color: var(--on-accent); }
   .fi { display: none; }
   html[data-fire] .fi { display: inline; }
   html[data-fire] .nf { display: none; }
@@ -639,7 +640,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>Τίποτα για σένα</b><p>Χωρίς λογαριασμό, χωρίς email, χωρίς αριθμό τηλεφώνου. Οι ρυθμίσεις σου μένουν στη συσκευή σου.</p></div></li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><div><b>Η χώρα σου, τίποτε άλλο</b><p>Η έκδοση web ρωτά μόνο σε ποια χώρα είναι η σύνδεσή σου, για να ξέρει ποια στιγμιότυπα παίζουν εκεί.</p></div></li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg><div><b>Κατευθείαν από το YouTube</b><p>Το Ralenti δεν αντιγράφει κανένα βίντεο: παίζει αυτά που ανεβάζουν στο YouTube οι λίγκες και οι σταθμοί, σύμφωνα με τους κανόνες του YouTube.</p></div></li>
-        <li id="beta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><div><b>Σε beta, καλύτερο κάθε μέρα</b><p>Το Ralenti αλλάζει σχεδόν κάθε μέρα: νέες οθόνες, νέες διοργανώσεις, νέες συσκευές για να το εγκαταστήσεις. Σου λείπει κάτι; <a href="https://github.com/atchoupitchou/ralenti/issues">Πες μας.</a></p></div></li>
+        <li id="beta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><div><b>Σε beta, καλύτερο κάθε μέρα</b><p>Το Ralenti αλλάζει σχεδόν κάθε μέρα: νέες οθόνες, νέες διοργανώσεις, νέες συσκευές για να το εγκαταστήσεις.</p></div></li>
       </ul>
     </div>
     <div class="ask">
@@ -648,7 +649,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
     </div>
   </section>
 </main>
-<div class="sg-box" data-v="t-5f75a4d29e" data-thanks="Ευχαριστούμε! Διαβάζουμε κάθε πρόταση." data-error="Η αποστολή απέτυχε. Δοκίμασε ξανά σε λίγο." data-sending="Αποστολή…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">Λάθος στη μετάφραση; Πρότεινε κάτι καλύτερο</button></p><dialog class="sg" aria-labelledby="sg-t" lang="el">
+<div class="sg-box" data-v="t-b1fb834824" data-thanks="Ευχαριστούμε! Διαβάζουμε κάθε πρόταση." data-error="Η αποστολή απέτυχε. Δοκίμασε ξανά σε λίγο." data-sending="Αποστολή…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">Λάθος στη μετάφραση; Πρότεινε κάτι καλύτερο</button></p><dialog class="sg" aria-labelledby="sg-t" lang="el">
   <form method="dialog" novalidate>
     <div class="sg-head"><h2 id="sg-t">Πρότεινε καλύτερη μετάφραση</h2><button type="button" class="sg-x" aria-label="Κλείσιμο">×</button></div>
     <label>Το τωρινό κείμενο (προαιρετικό)<textarea name="current" dir="auto" maxlength="500" rows="2"></textarea></label>

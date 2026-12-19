@@ -162,10 +162,11 @@
   .or-web a:hover { color: #fff; }
   .get .note { color: var(--muted); font-size: .98rem; margin: .8rem 0 0; max-width: 32rem; }
   .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
-  .get .meta .version:not(:empty)::after, .get .meta .bt::after { content: " · "; }
+  .get .meta .version:not(:empty)::after { content: " · "; }
+  .get .meta .bt { margin-inline-end: .5rem; }
   #beta { scroll-margin-top: 6rem; }
-  .get .meta .beta { color: inherit; text-underline-offset: .2em; }
-  .get .meta .beta:hover { color: #fff; }
+  .get .meta .beta { display: inline-block; padding: .05rem .5rem; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 600; font-size: .8rem; text-decoration: none; vertical-align: .05em; }
+  .get .meta .beta:hover { background: var(--accent); color: var(--on-accent); }
   .fi { display: none; }
   html[data-fire] .fi { display: inline; }
   html[data-fire] .nf { display: none; }
@@ -639,7 +640,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>Không gì về bạn</b><p>Không tài khoản, không email, không số điện thoại. Cài đặt của bạn ở lại trên thiết bị của bạn.</p></div></li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><div><b>Chỉ quốc gia của bạn</b><p>Bản web chỉ hỏi kết nối của bạn ở quốc gia nào, để biết highlights nào xem được ở đó.</p></div></li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg><div><b>Lấy thẳng từ YouTube</b><p>Ralenti không sao chép video nào: ứng dụng phát các video mà giải đấu và đài truyền hình đăng trên YouTube, theo quy định của YouTube.</p></div></li>
-        <li id="beta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><div><b>Bản beta, tốt hơn mỗi ngày</b><p>Ralenti thay đổi gần như mỗi ngày: màn hình mới, giải đấu mới, thiết bị mới để cài đặt. Bạn thấy còn thiếu gì? <a href="https://github.com/atchoupitchou/ralenti/issues">Hãy cho chúng tôi biết.</a></p></div></li>
+        <li id="beta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><div><b>Bản beta, tốt hơn mỗi ngày</b><p>Ralenti thay đổi gần như mỗi ngày: màn hình mới, giải đấu mới, thiết bị mới để cài đặt.</p></div></li>
       </ul>
     </div>
     <div class="ask">
@@ -648,7 +649,7 @@ html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
     </div>
   </section>
 </main>
-<div class="sg-box" data-v="t-4a979601b0" data-thanks="Cảm ơn bạn! Chúng tôi xem từng đề xuất." data-error="Gửi không được. Hãy thử lại sau ít phút." data-sending="Đang gửi…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">Có lỗi dịch? Đề xuất bản tốt hơn</button></p><dialog class="sg" aria-labelledby="sg-t" lang="vi">
+<div class="sg-box" data-v="t-6e78d63bb7" data-thanks="Cảm ơn bạn! Chúng tôi xem từng đề xuất." data-error="Gửi không được. Hãy thử lại sau ít phút." data-sending="Đang gửi…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">Có lỗi dịch? Đề xuất bản tốt hơn</button></p><dialog class="sg" aria-labelledby="sg-t" lang="vi">
   <form method="dialog" novalidate>
     <div class="sg-head"><h2 id="sg-t">Đề xuất bản dịch tốt hơn</h2><button type="button" class="sg-x" aria-label="Đóng">×</button></div>
     <label>Văn bản hiện tại (không bắt buộc)<textarea name="current" dir="auto" maxlength="500" rows="2"></textarea></label>
