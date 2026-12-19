@@ -1,0 +1,11 @@
+{
+ "posted": {
+  "nba/nba-cle-sas-20261216": 1797404690.1289675,
+  "nba/2026-12-16-trail-blazers-nuggets": 1797491034.0769062,
+  "seriea/2026-12-18-lecce-inter": 1797663843.816587
+ },
+ "checked": 1797377049.3821754,
+ "renewed": 1797404690.1289675,
+ "last": 1797663843.816587,
+ "stopped": "2026-12-19 08:19: HTTP 400, code -1: Fatal (publish: bundesliga/2026-12-18-bayern-werder-bremen)"
+}
