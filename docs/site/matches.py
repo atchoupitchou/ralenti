@@ -13,10 +13,14 @@ whole too, from current.json: its games to come say when, those played without a
 "résumé bientôt";
 --preview lifts the first two rules to try the layout on data without scores. The pages are written
 at each publication, never committed.
+
+Traditional Chinese (/zh-hant/match/) is written but not online: ZH_HANT_PAGES below keeps it out of the build;
+--zh-hant (or ZH_HANT_PAGES=1 in the environment) builds it too, for a preview.
 """
 import argparse
 import html
 import json
+import os
 import re
 import sys
 from datetime import datetime, timedelta, timezone
@@ -43,7 +47,27 @@ import mma_texts as MMA  # noqa: E402  MMA: weight classes, results, the nights'
 # /en/match/ (the same slugs). French pages answer "where can I watch it from France"; English ones say
 # where each version plays, and a small script adds "plays in your country" (geo.ralenti.app).
 TEXTS = match_texts.TEXTS
-LANGS = ("fr",) + tuple(TEXTS)
+# Traditional Chinese (zh-Hant, /zh-hant/) has its texts but its pages are not online: a public version waits for the
+# user's yes, a native reader and UX (scope's hand-off, 20 Dec 2026). While this is False, it is not built, and the
+# other languages' pages do not name it (hreflang, the bar's menu, the sitemaps): their output is what it was.
+# True, --zh-hant or ZH_HANT_PAGES=1 builds it, for a preview.
+ZH_HANT_PAGES = False
+HELD = {"zh-hant"}  # the languages TEXTS has that are not built
+
+
+def site_langs(zh_hant: bool = False) -> tuple:
+    return ("fr",) + tuple(l for l in TEXTS if l not in HELD or (l == "zh-hant" and zh_hant))
+
+
+LANGS = site_langs(ZH_HANT_PAGES or os.environ.get("ZH_HANT_PAGES") == "1")
+
+
+def enable_zh_hant() -> None:
+    """Builds /zh-hant/ too, and names it on the other languages' pages (--zh-hant)."""
+    global LANGS
+    LANGS = site_langs(True)
+
+
 L = "fr"
 
 
@@ -80,6 +104,11 @@ def T(key: str, **kw) -> str:
 def lang_in(name: str) -> str:
     """A language's name inside a sentence: lower case where the language writes it so (Greek « στα αγγλικά »)."""
     return name.lower() if L != "fr" and TEXTS[L].get("lang_lower") else name
+
+
+def colon() -> str:
+    """« : » between a label and what it names, outside French: « ： » where the language writes it so."""
+    return TEXTS[L].get("colon", ": ")
 
 
 def lower(text: str) -> str:
@@ -445,6 +474,7 @@ TZ_TEXTS = {  # the time shown: the reader's, the stadium's; then the buttons' l
     "vi": ("giờ của bạn", "giờ địa phương", "Xem giờ địa phương của sân", "Xem giờ của bạn"),
     "el": ("η ώρα σου", "τοπική ώρα", "Δείξε την τοπική ώρα του γηπέδου", "Δείξε την ώρα σου"),
     "ar": ("توقيتك", "التوقيت المحلي", "اعرض التوقيت المحلي للملعب", "اعرض توقيتك"),
+    "zh-hant": ("你的時間", "當地時間", "顯示球場當地時間", "顯示你的時間"),
 }
 
 
@@ -936,6 +966,10 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
     path = canonical[len(SITE) + len(P()):]
     pages = paths or {bar_code(l): ("" if l == "fr" else "/" + l) + path for l in LANGS}
     alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{u}">\n' for l, u in pages.items())
+    for l in LANGS[1:]:  # zh-TW and zh-HK lead to the zh-Hant page (scope, 20 Dec 2026)
+        if bar_code(l) in pages:
+            alt += "".join(f'<link rel="alternate" hreflang="{also}" href="{SITE}{pages[bar_code(l)]}">\n'
+                           for also in TEXTS[l].get("hreflang_also", ()))
     if "en" in pages:
         alt += f'<link rel="alternate" hreflang="x-default" href="{SITE}{pages["en"]}">\n'
     bar_html, bar_css, bar_js = sitebar.site_bar(bar_code(L), "/", pages=pages, split=True, current="explore")  # its script shared
@@ -1220,7 +1254,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
         day = e(round_label(m)) + " · "
     when_line = f'{day}{ttime(league, m, "long", e(kickoff(m["date"])))}'
     if is_night(m):  # « nuit du samedi 12 au dimanche 13 décembre, 02:00 »: not looked for the evening before (UX)
-        when_line = f'{e(night_long(m))}, {ttime(league, m, "hm", hm(d))}{tz_label()}'
+        when_line = f'{e(night_long(m))}{", " if fr else TEXTS[L].get("time_sep", ", ")}{ttime(league, m, "hm", hm(d))}{tz_label()}'
     fight = m.get("mma")  # an MMA bout: its night for a round, its result for a score
     if fight:
         when_line = e(mma_sub(m))
@@ -1758,7 +1792,7 @@ def short_label(label: str) -> str:
     """"Phase de ligue · Journée 6" -> "J6"; other labels as they are."""
     if label in NIGHTS:  # an NBA night: its morning, « mar. 16 »
         mo = NIGHTS[label][1]
-        return f"{day_short(mo)} {mo.day}"
+        return f"{day_short(mo)} {mo.day}" if L == "fr" else TEXTS[L].get("wd_d", "{wd} {d}").format(wd=day_short(mo), d=mo.day)
     m = re.search(r"(\d+)(?!.*\d)", label) if numbered(label) else None
     if not m:
         return label
@@ -2098,7 +2132,7 @@ def current_box(league: str, current: list[dict], games: list[dict]) -> str:
         body += f'<p class="tzh">{tz_label()}</p><div class="days">{cols}</div>'
     for c in late:
         d = when(c["date"])
-        late_txt = f" : reporté au {day_mon(d)}" if L == "fr" else ": " + T("postponed_to", date=day_mon(d))
+        late_txt = f" : reporté au {day_mon(d)}" if L == "fr" else colon() + T("postponed_to", date=day_mon(d))
         body += f'<p class="late" data-t="{tkeys(c)}">{e(vs(c, league))}{late_txt}</p>'
     return (f'<details class="nx" id="{anchor(label)}"{" open" if started else ""}>{head}'
             f'<div class="pg">{body}</div></details>')
@@ -2902,7 +2936,7 @@ def index_page(leagues: list[dict]) -> str:
     views = {team_url(slug): n for xs in TEAM_RANK.values() for n, _, slug in xs}
     clubs = sorted(((c["names"].get(cid.split(":")[0]) or next(iter(c["names"].values())), "", team_url(CLUB_SLUG[cid]),
                      " · ".join(league_names(lg)[0] for lg in sorted(c["leagues"], key=lambda lg: ORDER.index(lg) if lg in ORDER else 99)),
-                     [[n, k[0]] for n, k in names_for(cid, {"pt-br": "pt-BR"}.get(L, L))])
+                     [[n, k[0]] for n, k in names_for(cid, bar_code(L))])
                     for cid, c in by_club.items()), key=lambda c: (-views.get(c[2], 0), norm_name(c[0])))
     # The competitions too, first (option B): no club key, the link opens the league.
     comps = [(league_names(x["league"])[0], "", x["league"],
@@ -2942,7 +2976,7 @@ def index_page(leagues: list[dict]) -> str:
     near = [x for x in leagues if x["league"] in NEAR.get(L, ())]
     # The site's groups without its « natcups » (its title is not in GROUP_T): the cups are our « national » group below.
     fgroups = [(g, lgs) for g, lgs in site_build.FOOTBALL_GROUPS if g != "natcups"]
-    titles = dict(zip([g for g, _ in fgroups], site_build.GROUP_T[{"pt-br": "pt-BR"}.get(L, L)]))
+    titles = dict(zip([g for g, _ in fgroups], site_build.GROUP_T[bar_code(L)]))
     region = {lg: g for g, lgs in fgroups for lg in lgs}
     region["nba"] = "americas"  # not football: in the Americas until the hub gets its sports (UX, option B)
     home_tag = "chez toi" if fr else T("home_tag")
@@ -3150,6 +3184,8 @@ def month_title(d: datetime) -> str:
     if L == "fr":
         return f"{MONTHS[d.month - 1].capitalize()} {d.year}"
     m = TEXTS[L]["months"][d.month - 1]
+    if TEXTS[L].get("month_title"):  # « 2026年12月 »
+        return TEXTS[L]["month_title"].format(month=m, y=d.year + TEXTS[L].get("era", 0))
     return f"{m[:1].upper()}{m[1:]} {d.year + TEXTS[L].get('era', 0)}"
 
 
@@ -3608,7 +3644,7 @@ def mma_night_parts(league: str, n: dict, me: dict | None = None) -> str:
         tag = f' <span class=tag>{"officiel" if fr else T("official")}</span>' if v.get("official") else ""
         out.append(f'<a class="evv" href="https://www.youtube.com/watch?v={e(v["id"])}">'
                    f'<img src="https://i.ytimg.com/vi/{e(v["id"])}/mqdefault.jpg" alt="" width="96" height="54" loading="lazy">'
-                   f'<span><b>{e(mw("night"))}{" : " if fr else ": "}{e(fmt_name(v, league))}</b>'
+                   f'<span><b>{e(mw("night"))}{" : " if fr else colon()}{e(fmt_name(v, league))}</b>'
                    f'<small>{e(v["channel"])}{tag} · {LANG.get(v["lang"], e(v["lang"]))} · {minutes(v["dur"])} · {e(where(v))}</small></span></a>')
     shown = [b for b in n["bouts"] if b.get("page") or b is me]
     rest = [b for b in n["bouts"] if not (b.get("page") or b is me)]
@@ -3617,7 +3653,7 @@ def mma_night_parts(league: str, n: dict, me: dict | None = None) -> str:
         if rows:
             out.append(f'<p class="ch3">{e(mw(key))}</p><div class="g fg">{"".join(rows)}</div>')
     if rest and shown:
-        out.append(f'<details class="rest"><summary>{e(mplural("rest", len(rest)))}{" : " if fr else ": "}'
+        out.append(f'<details class="rest"><summary>{e(mplural("rest", len(rest)))}{" : " if fr else colon()}'
                    f'<u>{e(mw("see_card"))} ▾</u></summary><div class="g fg">'
                    + "".join(mma_row(league, n, b) for b in rest) + "</div></details>")
     elif rest:  # a night to come, or one with its whole-night video only: the card as announced
@@ -3696,7 +3732,7 @@ def mma_league_page(league: str, nights: list[dict]) -> str:
         main = next((b for b in n["bouts"] if b["order"] == 1), None)
         parts.append(f'<details class="old" id="{n["slug"]}"><summary><b>{e(mma_label(league, n["name"]))}</b>'
                      f'<span>{e(mma_stats(n))} · {"à venir" if fr else T("to_come")}</span>'
-                     + (f'<span class="x">{e(mw("main_event"))}{" : " if fr else ": "}{e(MMA_SURNAME(main["a"]))} vs {e(MMA_SURNAME(main["b"]))}</span>' if main else "")
+                     + (f'<span class="x">{e(mw("main_event"))}{" : " if fr else colon()}{e(MMA_SURNAME(main["a"]))} vs {e(MMA_SURNAME(main["b"]))}</span>' if main else "")
                      + f'<em aria-hidden="true">{"‹" if rtl() else "›"}</em></summary>{mma_night_parts(league, n)}</details>')
     if parts:
         parts = ['<div class="olds">'] + parts + ["</div>"]
@@ -3708,7 +3744,7 @@ def mma_league_page(league: str, nights: list[dict]) -> str:
         else:
             parts.append(f'<details class="old" id="{n["slug"]}"><summary><b>{e(mma_label(league, n["name"]))}</b>'
                          f'<span>{e(mma_stats(n))}</span>'
-                         + (f'<span class="x">{e(mw("main_event"))}{" : " if fr else ": "}{e(MMA_SURNAME(main["a"]))} vs {e(MMA_SURNAME(main["b"]))}</span>' if main else "")
+                         + (f'<span class="x">{e(mw("main_event"))}{" : " if fr else colon()}{e(MMA_SURNAME(main["a"]))} vs {e(MMA_SURNAME(main["b"]))}</span>' if main else "")
                          + f'<em aria-hidden="true">{"‹" if rtl() else "›"}</em></summary>{mma_night_parts(league, n)}</details>')
     if past:
         parts.append("</div>")
@@ -3947,9 +3983,13 @@ if __name__ == "__main__":
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--preview", action="store_true", help="publish matches without a sure score")
     ap.add_argument("--min-channels", type=int, default=1, help="channels a match needs to be published")
+    ap.add_argument("--zh-hant", action="store_true", help="also build Traditional Chinese (/zh-hant/), not online yet: "
+                                                           "for a preview")
     ap.add_argument("--posts", type=Path, help="also write the match pages' facts (teams, round, versions) for "
                                                ".github/threads_post.py")
     a = ap.parse_args()
+    if a.zh_hant:
+        enable_zh_hant()
     print(f"{build(a.data, a.out, a.preview, a.min_channels)} pages de match")
     if a.posts:
         a.posts.write_text(json.dumps(POSTS, ensure_ascii=False), encoding="utf-8")

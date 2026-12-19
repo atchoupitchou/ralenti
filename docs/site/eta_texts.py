@@ -89,6 +89,11 @@ W = {
            "a_or_b": "{a} أو {b} ملخصات", "a_to_b": "من {a} إلى {b} ملخصات",
            "within_hour": "بعد أقل من ساعة من النهاية", "after_end": "{about} بعد النهاية",
            "by": "من {ch}", "or": "{a} أو {b}"},
+    "zh-hant": {"head": "{lang}：{x}", "sep": "，", "all": "所有比賽", "k_of_n": "{n}場中的{k}場",
+                "one": "每輪一支精華", "one_night": "每晚一支精華", "n": "每輪{k}支精華", "n_night": "每晚{k}支精華",
+                "a_or_b": "{a}或{b}支精華", "a_to_b": "{a}至{b}支精華",
+                "within_hour": "賽後一小時內", "after_end": "賽後{about}",
+                "by": "由 {ch} 發布", "or": "{a} 或 {b}"},
 }
 
 # A channel's short name: « beIN SPORTS France » is beIN Sports, « NBA Extra - beIN SPORTS France » too.

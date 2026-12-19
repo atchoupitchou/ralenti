@@ -63,4 +63,8 @@ TT = {
            "desc": "آخر مباريات {team} في {comps}، من الأحدث إلى الأقدم، مع كل نسخ الملخصات.",
            "next": "المباراة القادمة", "then": "بعدها", "all": "الكل", "played": "المباريات التي لُعبت",
            "season_of": "موسم {team} كاملًا ›", "teams": "الفرق", "team_of": "الفريق"},
+    "zh-hant": {"clubs_of": "{league}的球隊", "all_clubs": "所有球隊 ›", "eta": "{lang}精華：{when}", "dir": "team", "h1": "{team} 精華", "title": "{team} 精華：最近的比賽 · Ralenti",
+                "desc": "{team} 在{comps}的最近比賽，由新到舊，附精華的所有版本。",
+                "next": "下一場比賽", "then": "接下來", "all": "全部", "played": "已結束的比賽",
+                "season_of": "{team} 的整個球季 ›", "teams": "球隊", "team_of": "球隊"},
 }

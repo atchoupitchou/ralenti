@@ -73,7 +73,8 @@ def home(lang: str) -> str:
 
 # The languages that have their own match pages (matches.py): there, « Explorer » leads to <lang>/match/, elsewhere to
 # the French ones at /match/. Add a language once its pages are online.
-MATCH_LANGS = {"fr", "en", "es", "pt", "pt-BR", "de", "it", "nl", "tr", "ja", "th", "vi", "el", "ar"}
+# zh-Hant: its match pages are written and held back (matches.ZH_HANT_PAGES); no page in zh-Hant is built without them.
+MATCH_LANGS = {"fr", "en", "es", "pt", "pt-BR", "de", "it", "nl", "tr", "ja", "th", "vi", "el", "ar", "zh-Hant"}
 
 
 def site_bar(lang: str, up: str, pages: dict = None, split: bool = False, current: str = None) -> tuple:
