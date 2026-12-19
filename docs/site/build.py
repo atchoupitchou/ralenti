@@ -2578,6 +2578,8 @@ PLACES = {
     "vleague": ("asia", "vn"), "j1": ("asia", "jp"), "aseancup": ("asia", "🌏"), "nationschamp": ("world", "🌍"),
 }
 # The groups' names: the big five, European cups and national teams, rest of Europe, the Americas, Asia and Middle East.
+# « Coupes nationales » for a language the cups' pages (cup_texts.W) don't speak yet.
+NATCUPS_T = {"zh-Hant": "國內盃賽"}
 GROUP_T = {
     "fr": ("Les cinq grands", "Coupes d’Europe et sélections", "Reste de l’Europe", "Amériques", "Asie et Moyen-Orient"),
     "en": ("The big five", "European cups and national teams", "Rest of Europe", "Americas", "Asia and Middle East"),
@@ -2625,7 +2627,7 @@ def competitions(lang: str, up: str, strings: dict, sports: dict[str, list[tuple
         if not any(k in ks for ks in groups.values()):
             groups[REGION_GROUP.get(PLACES.get(k, ("world",))[0], "asia")].append(k)
     import cup_texts
-    titles = dict(zip([g for g, _ in FOOTBALL_GROUPS if g != "natcups"], GROUP_T[lang]), natcups=cup_texts.W[lang.lower()]["group"])
+    titles = dict(zip([g for g, _ in FOOTBALL_GROUPS if g != "natcups"], GROUP_T[lang]), natcups=(cup_texts.W.get(lang.lower()) or {"group": NATCUPS_T[lang]})["group"])
     football = "".join(f'<div class="grp"><h4>{titles[g]}</h4><ul>' + "".join(chip(k, names[k]) for k in ks) + "</ul></div>"
                        for g, ks in groups.items() if ks)
     side = "".join(box(s, "<ul>" + "".join(chip(k, n) for k, n in lst) + "</ul>", len(lst))
