@@ -135,17 +135,20 @@ def annotate(db: sqlite3.Connection, feed: dict, now: int) -> None:
             # The organisers' own schedules (schedules.py), for what football-data.org leaves out.
             query += (" UNION ALL SELECT league, kickoff, matchday, stage, home_key, away_key FROM ext_matches "
                       "WHERE home_key IS NOT NULL AND away_key IS NOT NULL")
+        from .build import MMA
         for r in db.execute(query):
+            if r[0] in MMA:  # fighters are no clubs: no round, no list of teams
+                continue
             by_pair[(r[0], frozenset((r[4], r[5])))].append((r[1], fd_round(r[3], r[2])))
             if r[1] >= season.get(r[0], 0):
                 for key in (r[4], r[5]):
                     fd_leagues[r[0]][key] = team_name(r[0], key)
 
     from . import cups
-    from .build import TENNIS
+    from .build import MMA, TENNIS
     nba = nba_rounds([m for m in feed["matches"] if m["league"] == "nba" and "teams" in m])
     for m in feed["matches"]:
-        if "teams" not in m or m["league"] in TENNIS:  # tennis: the round comes with the draw's game (build)
+        if "teams" not in m or m["league"] in TENNIS or m["league"] in MMA:  # tennis: the round comes with the draw's game (build)
             continue
         if m["league"] == "nba":
             rnd = nba.get(m["id"])
@@ -182,7 +185,7 @@ def annotate(db: sqlite3.Connection, feed: dict, now: int) -> None:
     since = min(season_start(lg, nowdt) for lg in SIZES)
     for r, c in _classified_videos(db, since):
         # Tennis players come from the draws only (fd_leagues): the titles' names are no keys.
-        if r["published"] >= season_start(c.league, nowdt) and c.league not in fd_leagues and c.league not in TENNIS:
+        if r["published"] >= season_start(c.league, nowdt) and c.league not in fd_leagues and c.league not in TENNIS and c.league not in MMA:
             seen[c.league].update(c.teams)
     leagues = []
     for lg in feed["leagues"]:

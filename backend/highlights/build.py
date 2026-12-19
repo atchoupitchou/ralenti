@@ -21,7 +21,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 
 from .catalog import HOME_LEAGUES, LANGUAGES, LEAGUES, PRESETS, SOURCES_BY_KEY, SHORT_NAMES
-from . import cups
+from . import cups, mma
 from .classify import classify, team_name
 from .teams import TEAMS
 
@@ -52,7 +52,7 @@ def _classified_videos(db: sqlite3.Connection, since: int):
     rows = db.execute(
         "SELECT * FROM videos WHERE published>=? AND (live IS NULL OR live='none') "
         "ORDER BY published", (since,))
-    ties = None
+    ties = cards = None
     for r in rows:
         src = SOURCES_BY_KEY.get(r["source"])
         if src is None:
@@ -67,6 +67,19 @@ def _classified_videos(db: sqlite3.Connection, since: int):
                 ties = cups.index(db)
             teams = cups.resolve(ties.get(c.league, []), r["title"], r["published"], both=c.stage == "BOTH", cup=c.league)
             c = dataclasses.replace(c, teams=teams, stage=None) if teams else None
+        elif c and src.mma:
+            # MMA: the cards say which bout the title names, or which night for a video of the whole night;
+            # a channel that follows two leagues (RMC Sport: the UFC and the PFL) is tried on each.
+            if cards is None:
+                cards = mma.index(db)
+            found = None
+            for lg in src.leagues:
+                found = mma.resolve(cards.get(lg, {}), lg, r["title"], r["published"], c.stage == "NIGHT")
+                if found:
+                    c = dataclasses.replace(c, league=lg, teams=found[3] or (), stage=None, fixture=found[:3])
+                    break
+            if not found:
+                c = None
         if c:
             yield r, c
 
@@ -83,6 +96,8 @@ _FOOTBALL_LEAGUES = {lg["key"] for lg in LEAGUES
 # the organiser's schedule (schedules.py, ext_matches), and a video joins one only when it names both clubs and
 # comes out after the kickoff and less than INDEX_DAYS after it. The others still make games from the titles.
 INDEX_LEAGUES = {"uel", "uecl", "unl", "euroleague", "mls", "saudi", "j1", "superlig", "nba", "ao", *cups.CUPS}
+MMA = set(mma.LEAGUES)  # fighters and nights, from the cards (mma.py)
+MMA_DAYS = 45  # the nights the feed keeps (a league holds one to four a month)
 TENNIS = {"ao"}  # players, not clubs: the draws give their names (schedules.ao), the titles spell them their way
 INDEX_DAYS = 7
 
@@ -151,6 +166,38 @@ def fixture_of(index: dict, league: str, teams, published: int) -> tuple[str, in
     return i, kickoff, home
 
 
+def _video(r, c) -> dict:
+    v = {"id": r["id"], "src": r["source"], "title": r["title"], "lang": c.lang,
+         "fmt": c.fmt, "published": r["published"]}
+    if r["enriched"]:
+        v["checked"] = True  # duration and region come from the API
+    if r["duration"]:
+        v["dur"] = r["duration"]
+    if r["views"]:
+        v["views"] = r["views"]
+    if r["region"]:
+        v["region"] = json.loads(r["region"])
+    if r["embeddable"] == 0 or not getattr(SOURCES_BY_KEY.get(r["source"]), "embed", True):  # no embedded player (the uploader, or a refusal on playing): YouTube
+        v["embed"] = False
+    return v
+
+
+def _mma_match(c, r) -> dict:
+    """An MMA bout, or a night's own entry (the videos of the whole night: « La soirée »). "event": the night's
+    name, and for a bout its place on the card (1: the main event), its part of the card ("main", "prelim",
+    "early"), its weight class, "women", "title" when a belt is at stake. The result stays out of the feed, as
+    the scores do."""
+    fid, kickoff, d = c.fixture
+    event = {"name": d["night"]["name"]}
+    m = {"id": f"{c.league}-{fid.split(':', 1)[-1]}", "league": c.league, "home": d["night"]["name"], "away": "",
+         "date": r["published"], "videos": [], "kickoff": kickoff, "teams": [], "event": event}
+    if "order" in d:
+        event.update({k: d[k] for k in ("order", "card", "weight", "women", "title") if d.get(k)})
+    else:
+        event["night"] = True
+    return m
+
+
 def group_matches(items, index: dict | None = None, rejected: list | None = None) -> list[dict]:
     """items: (row, Classified) sorted by published -> list of match dicts. index (see fixtures): the leagues
     in it take their games from their fixtures only; the videos that fit none go to rejected."""
@@ -159,6 +206,15 @@ def group_matches(items, index: dict | None = None, rejected: list | None = None
     indexed = {k[0] for k in index or ()}
     for r, c in items:
         found = fixture = None
+        if c.league in MMA:
+            m = open_matches.get(c.fixture[0])
+            if m is None:
+                m = open_matches[c.fixture[0]] = _mma_match(c, r)
+                matches.append(m)
+            if not any(v["id"] == r["id"] for v in m["videos"]):
+                m["videos"].append(_video(r, c))
+                m.setdefault("_orders", []).append(c.teams)
+            continue
         if c.league in TENNIS:  # no game without the draw's: the names as written are no keys
             found = tennis_fixture(index or {}, c.league, c, r["published"])
             if found is None:
@@ -203,22 +259,17 @@ def group_matches(items, index: dict | None = None, rejected: list | None = None
             matches.append(m)
         if any(v["id"] == r["id"] for v in m["videos"]):
             continue
-        v = {"id": r["id"], "src": r["source"], "title": r["title"], "lang": c.lang,
-             "fmt": c.fmt, "published": r["published"]}
-        if r["enriched"]:
-            v["checked"] = True  # duration and region come from the API
-        if r["duration"]:
-            v["dur"] = r["duration"]
-        if r["views"]:
-            v["views"] = r["views"]
-        if r["region"]:
-            v["region"] = json.loads(r["region"])
-        if r["embeddable"] == 0 or not getattr(SOURCES_BY_KEY.get(r["source"]), "embed", True):  # no embedded player (the uploader, or a refusal on playing): YouTube
-            v["embed"] = False
-        m["videos"].append(v)
+        m["videos"].append(_video(r, c))
         m.setdefault("_orders", []).append(c.teams)
     for m in matches:  # display the order most versions use (home team first)
         orders = m.pop("_orders")
+        if m["league"] in MMA:
+            if orders[0]:  # a bout: the two fighters, in the order most titles give them
+                a, b = max(orders, key=orders.count)
+                m["home"], m["away"] = a, b
+                m["short"] = [mma.surname(a), mma.surname(b)]
+                m["teams"] = [f"mma:{mma.slug(a)}", f"mma:{mma.slug(b)}"]
+            continue
         home, away = max(orders, key=orders.count)  # a tie: the first video's order, the same at every run
         if m.pop("_home", None) == away:  # the schedule's home club, whatever the titles say (« A at B »)
             home, away = away, home
@@ -280,6 +331,8 @@ def trim(feed: dict, now: int) -> None:
         ms.sort(key=lambda m: m["date"], reverse=True)
         if lg == "nba":
             kept += [m for m in ms if m["date"] >= now - NBA_DAYS * 86400]
+        elif lg in MMA:  # by the night's day, so that a night stays or goes whole
+            kept += [m for m in ms if m["kickoff"] >= now - MMA_DAYS * 86400]
         elif lg in TOURNAMENTS:
             if ms[0]["date"] < now - EDITION_STAYS_DAYS * 86400:
                 continue
@@ -327,7 +380,7 @@ def build_feed(db: sqlite3.Connection, now: int | None = None) -> dict:
         # A tennis tournament only while it has games: before, the apps would offer an empty tile (and the
         # published versions, which don't know tennis, would show it as football).
         # A national cup too: it is listed once a video has joined one of its ties.
-        "leagues": [lg for lg in LEAGUES if lg["key"] not in (*TENNIS, *cups.CUPS)
+        "leagues": [lg for lg in LEAGUES if lg["key"] not in (*TENNIS, *cups.CUPS, *MMA)
                     or any(m["league"] == lg["key"] for m in matches)],
         "presets": PRESETS,
         "home_leagues": HOME_LEAGUES,
