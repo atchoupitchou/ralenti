@@ -2839,6 +2839,8 @@ FIND_JS = """(function () {
     return [best, ex, via && (" " + name + " ").indexOf(" " + norm(via) + " ") < 0 ? via : null];
   }
   box.hidden = false;
+  function seek() { if (location.hash === "#chercher") input.focus(); }  // the footer's « Chercher »
+  window.addEventListener("hashchange", seek); seek();
   input.addEventListener("input", function () {
     var q = norm(input.value); list.innerHTML = "";
     if (!q) { list.hidden = true; none.textContent = ""; return; }
@@ -2926,7 +2928,7 @@ def index_page(leagues: list[dict]) -> str:
         find_ph = "⌕ " + mw("find_short")
     # Nothing found: one quiet line where the list would open, read out by screen readers (UX, the user, 13 Dec).
     find_none = "Aucun club ni compétition ne s’appelle ainsi" if fr else T("find_none")
-    find = (f'<div class="find" hidden data-base="{P()}" data-none="{e(find_none)}" data-teams="{e(json.dumps([list(c) for c in clubs], ensure_ascii=False))}">'
+    find = (f'<div class="find" id="chercher" hidden data-base="{P()}" data-none="{e(find_none)}" data-teams="{e(json.dumps([list(c) for c in clubs], ensure_ascii=False))}">'
             f'<input type="search" aria-label="{e(find_l)}" placeholder="{e(find_ph)}">'
             '<ul hidden></ul><p class="none" role="status"></p></div>')
 
@@ -2959,7 +2961,8 @@ def index_page(leagues: list[dict]) -> str:
             cls = "rn"
         else:
             nxt, cls = e("Saison terminée" if fr else T("season_over")), "rn d"
-        return (f'<a class="r{" me" if x in near else ""}" href="{P()}/match/{lg}/">{badge(lg)}'
+        # #basket: the NBA's line, until basketball has a group of its own (the footer's link per sport, UX)
+        return (f'<a class="r{" me" if x in near else ""}"{' id="basket"' if lg == "nba" else ""} href="{P()}/match/{lg}/">{badge(lg)}'
                 f'<span class="rm"><b>{e(league_names(lg)[0])}</b>{tag}</span><span class="{cls}">{nxt}</span>'
                 f'<span class="ra" aria-hidden="true">{"‹" if rtl() else "›"}</span></a>')
 
@@ -2972,7 +2975,8 @@ def index_page(leagues: list[dict]) -> str:
         xs.sort(key=lambda x: x not in near and CUP_NEAR.get(L) != x["league"])  # the page's country's league first in its group
         if xs:
             mine = any(x in near for x in xs)
-            groups.append(f'<div class="cg{" home" if mine else ""}"><h2 class="grp">{e(titles[g])}</h2>'
+            first = "" if any('id="football"' in x for x in groups) else ' id="football"'  # the first football group
+            groups.append(f'<div class="cg{" home" if mine else ""}"{first}><h2 class="grp">{e(titles[g])}</h2>'
                           + "".join(line(x) for x in xs) + "</div>")
     def mma_line(x: dict) -> str:
         lg = x["league"]
@@ -2986,7 +2990,7 @@ def index_page(leagues: list[dict]) -> str:
                 f'<span class="rn">{nxt}</span><span class="ra" aria-hidden="true">{"‹" if rtl() else "›"}</span></a>')
     if MMA_SHOWN:  # its own group, last (UX's mock-up): the line gives the next night, else the last one
         order = list(MMA.LEAGUES)
-        groups.append('<div class="cg"><h2 class="grp">MMA</h2>'
+        groups.append('<div class="cg" id="mma"><h2 class="grp">MMA</h2>'
                       + "".join(mma_line(x) for x in sorted(MMA_SHOWN, key=lambda x: order.index(x["league"]))) + "</div>")
     table = f'<nav class="toc" aria-label="{e(explore())}">' + "".join(groups) + "</nav>"
     week = ""
