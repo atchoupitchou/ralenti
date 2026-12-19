@@ -33,3 +33,7 @@ Les pictogrammes hockey, football américain et baseball existent déjà dans /w
 
 Taille du flux avant la MLB (≈ 1,9 Mo en avril d'après le périmètre) ; source des scores au choix
 d'android (t1q).
+
+## Suivi
+
+- 20 déc., décision de l'utilisateur rapportée par le périmètre (t1v), pas reçue par moi directement : « 1. oui, un groupe Amérique du Nord. 2. Oui. » Le périmètre lui demande s'il valide les maquettes, puis confie le travail.
