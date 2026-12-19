@@ -589,3 +589,11 @@ def test_a_basketball_channel_never_files_into_football():
     ]:
         c = classify(title, bein, duration=600)
         assert c and (c.league, c.teams) == (league, teams), title
+
+
+def test_the_womens_league_by_its_name():
+    """« Arkema Première Ligue » is the women's league: its OM – Montpellier is no Ligue 1 game (the user, 20 Dec 2026)."""
+    from highlights.catalog import SOURCES_BY_KEY
+    from highlights.classify import classify
+    src = next(s for s in SOURCES_BY_KEY.values() if "ligue1" in s.leagues)
+    assert classify("Une fin de match RENVERSANTE, le résumé de OM / Montpellier FC - Arkema Première Ligue 2026-27", src) is None
