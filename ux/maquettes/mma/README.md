@@ -44,3 +44,11 @@ source Wikipédia des cartes, rattachement d'une vidéo à un combat, traduction
   - Essai : /web et /tv publics chargés avec le flux MMA. Rien ne casse et le MMA n'apparaît qu'en « Tout ».
   - Mais l'ancien code met ⚽ devant UFC, PFL, Oktagon et Cage Warriors, et écrit « Semaine du 8… » pour une soirée.
   - Deux conditions à mon bon public : web-mma (a028913) publié avec le flux ; une capture de l'appli Android publique actuelle lisant ce flux.
+- 20 déc., étape 2 (pages d'Explorer, branche mma) : relue en deux passes (67d88d3, bcc48fb), bon donné.
+  - Écarts acceptés, faute de source : pas de bilans, pas de diffuseur en France, pas de « il garde le titre » ; résultat « Vainqueur : Diego Lopes · KO · round 1 (0:58) ».
+  - Encadré « bloqué » calculé (français seulement, quand moins d'un tiers des versions passe).
+  - Reprises faites : « Dernière soirée · 5 déc. » quand la prochaine est inconnue ; pays par leur nom en français ; « 13 combats, 9 avec résumé » ; « Données : » ; villes en français.
+- 20 déc. : l'appli publique 0.25.1 affiche mal le flux MMA sans casser (« UFC 335 vs » et pastille vide, ⚽, « Le match condensé »).
+  - Ordre de publication convenu avec android : appli 0.26.0 et web-mma sur /web et /tv d'abord, puis le flux et les pages.
+  - Reste avant la demande : mon bon sur /web et /tv (web-mma) sur le canal de test.
+- 20 déc., section bêta du site (web-beta, 66ed539) : bon donné avec deux retouches (lien en double retiré, « Bêta » en pastille). Publique à la fusion, sur le oui de l'utilisateur.
