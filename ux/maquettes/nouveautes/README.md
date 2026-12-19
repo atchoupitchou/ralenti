@@ -23,3 +23,7 @@ l'appli (coupes, NBA d'office, pages d'Explorer).
 
 À régler : qui écrit l'entrée (celui qui publie, dans la même publication) ; les 14 langues ; reprise
 des notes existantes depuis la première version. Dates et totaux de la maquette à vérifier.
+
+- 20 déc. : section construite par web (t17, web-beta 0709c6d), relue en six langues à 1280 et 390, bon donné.
+- 20 déc., l'utilisateur, sur les captures : « je valide ton footer et ta section nouveauté ». Publication confiée à android (t1q).
+- Règle proposée : chaque publication qui change l'expérience ajoute son entrée (docs/site/news_texts.py).
