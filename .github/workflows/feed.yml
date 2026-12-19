@@ -87,7 +87,7 @@ jobs:
           fi
           # VPN pages (what each country sees, the offers): from today's feed, never blocking the rest.
           if [ -f docs/site/vpn.py ]; then
-            python3 docs/site/vpn.py --feed site/feed.json --out site || echo "vpn pages: failed"
+            python3 docs/site/vpn.py --feed site/feed.json --out site || echo "::error title=VPN pages::vpn.py failed: the VPN pages it had not written yet answer 404 until it is fixed"
           fi
           # IndexNow: the match pages new or changed, the VPN pages once a day; never blocking.
           if [ -f docs/site/indexnow.py ]; then
