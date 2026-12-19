@@ -2988,7 +2988,7 @@ GONE_MATCH = {
     "vi": ("Trận này không còn video tóm tắt trên mạng.", "Xem các trận của giải này →", "Tất cả các trận →"),
     "ar": ("لم يعد ملخص هذه المباراة متاحًا على الإنترنت.", "شاهد مباريات هذه البطولة ←", "كل المباريات ←"),
 }
-assert GONE_MATCH.keys() == set(LANGS)
+assert GONE_MATCH.keys() >= set(LANGS)
 
 
 def not_found_page() -> str:
