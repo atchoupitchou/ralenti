@@ -775,6 +775,7 @@ MOTION_CSS = """
 
 # The player stays a picture until asked for: no YouTube request, no cookie, before a click.
 ROUND_CSS = """
+.thru { margin: -.2rem 0 .5rem; font-weight: 600; color: #fff; }
 .dv { font-size: .72rem; color: var(--muted); font-weight: 400; margin-inline-start: .3rem; white-space: nowrap; }
 .r .tab { display: block; font-size: .72rem; color: var(--accent); font-weight: 400; white-space: nowrap; }
 h1 a.tl { color: inherit; text-decoration: underline; text-decoration-color: #ffffff40; text-decoration-thickness: .06em; text-underline-offset: .12em; }
@@ -1009,6 +1010,31 @@ def broadcaster(league: str, d: datetime) -> str | None:
 GOAL_KIND = {"PENALTY": " (pén.)", "OWN_GOAL": " (csc)"}
 
 
+def through_line(m: dict, league: str) -> str:
+    """A cup tie's outcome, under the score (UX's mock-up): « Lens qualifié aux tirs au but (3-4) », « Match retour ·
+    Barcelona qualifié, 3-2 sur les deux matchs », « Match aller »; nothing while it is not known."""
+    tie = m.get("tie") if league in CUP.CUPS else None
+    if not tie:
+        return ""
+    home, away = m["home"]["name"], m["away"]["name"]
+    done = tie.get("won") is not None and m.get("status") == "FINISHED"
+    team = (home, away)[tie["won"]] if done else ""
+    if tie.get("leg"):
+        leg = CUP.w(L, "leg1" if tie["leg"] == 1 else "leg2")
+        if done and tie.get("agg"):
+            agg = tie["agg"] if tie["won"] == 0 else tie["agg"][::-1]
+            leg += " · " + (CUP.w(L, "through_pens", team=team, a=tie["pens"][0], b=tie["pens"][1]) if tie.get("pens")
+                            and agg[0] == agg[1] else CUP.w(L, "through_agg", team=team, a=agg[0], b=agg[1]))
+        return leg
+    if not done:
+        return ""
+    if (m.get("round") or {}).get("stage") == "FINAL":
+        return CUP.w(L, "champion", team=team, the=league_names(league)[1])
+    if tie.get("pens"):
+        return CUP.w(L, "through_pens", team=team, a=tie["pens"][0], b=tie["pens"][1])
+    return CUP.w(L, "through_aet" if tie.get("aet") else "through", team=team)
+
+
 def facts(m: dict, league: str, nxt: dict) -> str:
     """The game's sheet: short labelled facts, each only when a source gives it (nothing written
     by hand, nothing guessed)."""
@@ -1025,24 +1051,7 @@ def facts(m: dict, league: str, nxt: dict) -> str:
     if league == "nba":
         rows += nba_facts(m)
     tie = m.get("tie") if league in CUP.CUPS else None
-    if tie:  # a national cup: who went through and how; the two clubs' divisions
-        if tie.get("leg"):
-            leg = CUP.w(L, "leg1" if tie["leg"] == 1 else "leg2")
-            if tie.get("won") is not None and tie.get("agg") and m.get("status") == "FINISHED":  # « Match retour · Barcelona qualifié, 3-2 sur les deux matchs »
-                team = (home, away)[tie["won"]]
-                agg = tie["agg"] if tie["won"] == 0 else tie["agg"][::-1]
-                leg += " · " + (CUP.w(L, "through_pens", team=team, a=tie["pens"][0], b=tie["pens"][1]) if tie.get("pens")
-                                and agg[0] == agg[1] else CUP.w(L, "through_agg", team=team, a=agg[0], b=agg[1]))
-            rows.append((e(round_label(m)), e(leg)))
-        elif tie.get("won") is not None and m.get("status") == "FINISHED":
-            team = (home, away)[tie["won"]]
-            if (m.get("round") or {}).get("stage") == "FINAL":
-                line = CUP.w(L, "champion", team=team, the=league_names(league)[1])
-            elif tie.get("pens"):
-                line = CUP.w(L, "through_pens", team=team, a=tie["pens"][0], b=tie["pens"][1])
-            else:
-                line = CUP.w(L, "through_aet" if tie.get("aet") else "through", team=team)
-            rows.append((e(round_label(m)), e(line)))
+    if tie:  # a national cup: the two clubs' divisions (who went through is said under the score, through_line)
         tiers = tie.get("tiers") or [None, None]
         if all(tiers) and any(l and l > 1 for l in tie.get("levels") or []):
             rows.append((e(CUP.w(L, "two_clubs")), f"{e(home)} <span class=\"dv\">{e(tiers[0])}</span> · "
@@ -1132,7 +1141,7 @@ def round_heading(m: dict) -> str:
     if r.get("night"):
         return round_label(m)
     md = r.get("md") or m.get("matchday")
-    if r.get("stage") and CUP.stage(L, r["stage"]):
+    if r.get("stage") and CUP.stage(L, r["stage"], m.get("league") or ""):
         return round_label(m)
     if r.get("stage") in STAGES:
         return STAGES[r["stage"]] if L == "fr" else TEXTS[L]["stages"][r["stage"]]
@@ -1298,6 +1307,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
     body = f"""{crumbs_nav(crumbs)}
 <h1>{h1.replace(" – ", "\u00a0– ").replace(" @ ", "\u00a0@ ")}</h1>
 {f'<p class="score">{score(s["home"], s["away"], " @ " if at else " – ")}</p>' if s else ''}
+{f'<p class="thru">{e(through_line(m, league))}</p>' if through_line(m, league) else ''}
 <p class="sub">{e(lname)} · {when_line}</p>
 {here_html}
 {facts(m, league, nxt or {})}
@@ -1490,9 +1500,10 @@ def round_label(m: dict) -> str:
     stage = r.get("stage")
     md = r.get("md") or m.get("matchday")
     fr = L == "fr"
-    if stage and CUP.stage(L, stage):  # a national cup's early round: « 32es de finale », « 2e tour »
-        CUP_LABELS[CUP.stage(L, stage)] = stage
-        return CUP.stage(L, stage)
+    cup_name = CUP.stage(L, stage, m.get("league") or "") if stage else None
+    if cup_name:  # a national cup's round: « 32es de finale », « 2e tour », « Third round » (the FA Cup's own word)
+        CUP_LABELS[cup_name] = stage
+        return cup_name
     if stage in STAGES:
         return STAGES[stage] if fr else TEXTS[L]["stages"][stage]
     if stage == "LEAGUE_STAGE" and md and r.get("tier"):  # the Nations League: one round per league, A to D
@@ -2242,7 +2253,7 @@ def tbd(name: str) -> str:
     return re.sub(r"\s+or\s+", " / ", name)
 
 
-def cup_games(games: list[dict], ties: list[dict]) -> dict[str, list[dict]]:
+def cup_games(games: list[dict], ties: list[dict], league: str = "") -> dict[str, list[dict]]:
     """stage -> every tie of it as the rows read it (row), in the order of the cup's rounds: a tie with a page
     brings its videos; the others their date, or their score alone."""
     pages = {m["slug"]: m for m in games}
@@ -2256,45 +2267,54 @@ def cup_games(games: list[dict], ties: list[dict]) -> dict[str, list[dict]]:
         tie["levels"] = [t["home"].get("level"), t["away"].get("level")]
         sides_ = {k: (t[k] if t[k].get("key") else {**t[k], "name": tbd(t[k]["name"])}) for k in ("home", "away")}
         out.setdefault(t["stage"], []).append({
-            **(m or {}), "slug": t.get("slug") or "", "date": t["date"], "status": t["status"], **sides_,
+            **(m or {}), "league": league, "slug": t.get("slug") or "", "date": t["date"], "status": t["status"], **sides_,
             "score": t.get("score"), "round": {"stage": t["stage"]}, "tie": tie, "timed": t.get("timed"),
             "videos": (m or {}).get("videos", [])})
     return {st: sorted(out[st], key=lambda g: g["date"]) for st in CUP_STAGES if st in out}
 
 
-def cup_short(stage: str) -> str:
-    label = round_label({"round": {"stage": stage}, "date": "2026-01-01T00:00:00Z"})
-    return (CUP.SHORT.get(L) or {}).get(stage, label)
+def cup_short(stage: str, league: str = "") -> str:
+    label = round_label({"round": {"stage": stage}, "date": "2026-01-01T00:00:00Z", "league": league})
+    return label if CUP.own(L, stage, league) else (CUP.SHORT.get(L) or {}).get(stage, label)
 
 
 def upset(gs: list[dict]) -> dict | None:
-    """The tie where the club from furthest below knocked out one from above (« Exploit »)."""
-    best_g, gap = None, 0
+    """The round's upset (« Exploit »): a club knocking out one from a division above; the highest victim first,
+    then the widest gap (UX: Versailles beating a Ligue 2 club says more than a shoot-out one level apart)."""
+    found = []
     for g in gs:
         tie = g.get("tie") or {}
         lv, won = tie.get("levels") or [None, None], tie.get("won")
-        if won is None or None in lv or not g.get("videos"):
+        if won is None or None in lv or not g.get("videos") or lv[won] <= lv[1 - won]:
             continue
-        if lv[won] - lv[1 - won] > gap:
-            best_g, gap = g, lv[won] - lv[1 - won]
-    return best_g
+        found.append((lv[1 - won], -(lv[won] - lv[1 - won]), g["date"], g))
+    return min(found, key=lambda x: x[:3])[3] if found else None
 
 
 def name_dv(g: dict, score: bool = True, league: str = "") -> str:
     """« Bourgoin-Jallieu N3 1-0 Rennes »: the tie's name with the winner's division (HTML)."""
     dv = cup_tiers(g.get("tie") or {})
     sc = g.get("score")
+    tie = g.get("tie") or {}
+    pens = (f' <span class="dv">{e(CUP.w(L, "pens", a=tie["pens"][0], b=tie["pens"][1]))}</span>'
+            if score and sc and tie.get("pens") and sc["home"] == sc["away"] else "")  # a draw: who went through
     return (f'<bdi>{e(g["home"]["name"])}</bdi>{dv[0]} <bdi>' + (globals()["score"](sc["home"], sc["away"]) if score and sc else "–")
-            + f'</bdi> <bdi>{e(g["away"]["name"])}</bdi>{dv[1]}')
+            + f'</bdi> <bdi>{e(g["away"]["name"])}</bdi>{dv[1]}{pens}')
 
 
 def sigil(t: dict) -> str:
-    """A club's letters for the phone's bracket: its code in our leagues, else its name's first three."""
+    """A club's letters for the phone's bracket (HTML): its badge's abbreviation in its colours for a club of our
+    leagues (scope's table, as in the apps), else its name's first three letters on grey."""
     key = t.get("key") or ""
+    if not t.get("name"):
+        return '<span class="sig">…</span>'
+    b = club_badges.BADGES.get(key)
+    if b:
+        return f'<span class="sig" style="background:{b[1]};color:{b[2]}">{e(b[0])}</span>'
     if ":" in key and not key.startswith("club:"):
-        return key.split(":", 1)[1][:4]
-    words = [w for w in re.split(r"[\s\-]+", t.get("name") or "") if w and w.upper() not in ("FC", "AS", "US", "CA", "SC", "AFC", "CF", "CD", "UD", "SD", "RC", "AC", "SS", "OGC", "STADE")]
-    return ("".join(words)[:3] or (t.get("name") or "?")[:3]).upper()
+        return f'<span class="sig">{e(key.split(":", 1)[1][:4])}</span>'
+    words = [w for w in re.split(r"[\s\-]+", t["name"]) if w and not w[0].isdigit()]
+    return f'<span class="sig">{e(("".join(words)[:3] or t["name"][:3]).upper())}</span>'
 
 
 def bracket_html(league: str, rounds: dict[str, list[dict]]) -> str:
@@ -2355,14 +2375,14 @@ def bracket_html(league: str, rounds: dict[str, list[dict]]) -> str:
 
     def side_html(t: dict, dv: str, sc, w: bool) -> str:
         nm = e(t.get("name") or "…")
-        return (f'<p{" class=w" if w else ""}><b><span class="sig">{e(sigil(t)) if t.get("name") else "…"}</span>'
+        return (f'<p{" class=w" if w else ""}><b>{sigil(t)}'
                 f'<span class="nm">{nm}</span>{dv}</b><span>{"—" if sc is None else sc}</span></p>')
     heads, out = [], []
     size = 8
     for st in BRACKET:
         boxes = cols[st]
         gs = rounds.get(st, [])
-        heads.append(f'<h3>{e(cup_short(st))}<span>{date_span(gs) if gs else ""}</span></h3>')
+        heads.append(f'<h3>{e(cup_short(st, league))}<span>{date_span(gs) if gs else ""}</span></h3>')
         cells = []
         for b in boxes:
             last, tie = b["last"], b["last"].get("tie") or {}
@@ -2378,7 +2398,7 @@ def bracket_html(league: str, rounds: dict[str, list[dict]]) -> str:
             cls = "tie" + (" done" if b["over"] and b["won"] is not None else "" if b["agg"] else " up")
             cells.append(f'<a class="{cls}" href="{P()}/match/{league}/{b["link"]["slug"]}/">{inner}</a>' if b["link"]
                          else f'<div class="{cls}">{inner}</div>')
-        cells += [f'<div class="tie draw">{e(round_label({"round": {"stage": st}, "date": "2026-01-01T00:00:00Z"}))}<i class="lnk"></i></div>'] * max(0, size - len(boxes))
+        cells += [f'<div class="tie draw">{e(round_label({"round": {"stage": st}, "date": "2026-01-01T00:00:00Z", "league": league}))}<i class="lnk"></i></div>'] * max(0, size - len(boxes))
         out.append(f'<div class="bcol{" fin" if st == "FINAL" else ""}">{"".join(cells)}</div>')
         size //= 2
     return (f'<p class="leg">{e(CUP.w(L, "legend"))}</p><div class="bhd">{"".join(heads)}</div>'
@@ -2394,7 +2414,7 @@ def cup_page(league: str, games: list[dict], ties: list[dict]) -> str:
     lname, the = league_names(league)
     url = f"{SITE}{P()}/match/{league}/"
     fr = L == "fr"
-    rounds = cup_games(games, ties)
+    rounds = cup_games(games, ties, league)
     LINKED.clear()
     LINKED.update(m["slug"] for m in games)
     for gs in rounds.values():  # a tie without a decided side: not in the rounds' lists (the bracket shows it)
@@ -2425,7 +2445,7 @@ def cup_page(league: str, games: list[dict], ties: list[dict]) -> str:
     for st in stages:
         gs = rounds[st]
         up = st not in started
-        cards += (f'<a class="fc{" on" if st == now else " up" if up else ""}" href="#{anchor(label_of(st))}"><b>{e(cup_short(st))}</b>'
+        cards += (f'<a class="fc{" on" if st == now else " up" if up else ""}" href="#{anchor(label_of(st))}"><b>{e(cup_short(st, league))}</b>'
                   f'<span>{date_span(gs)}</span><span>{state_word(False) if up else count(gs)}</span></a>')
     frise = (f'<div class="fr"><button type="button" class="bk" aria-label="{"Tours précédents" if fr else T("earlier")}" hidden>‹</button>'
              f'<nav class="cards" aria-label="{e(CUP.w(L, "rounds"))}">{cards}</nav></div>')
@@ -2436,7 +2456,7 @@ def cup_page(league: str, games: list[dict], ties: list[dict]) -> str:
         gs, label = rounds[st], label_of(st)
         grid = '<div class="g">' + "".join(row(league, g) for g in gs) + "</div>"
         if k == 0:
-            parts.append(f'<details class="nx" id="{anchor(label)}"><summary><b>{e(cup_short(st))} · {date_span(gs)}</b>'
+            parts.append(f'<details class="nx" id="{anchor(label)}"><summary><b>{e(cup_short(st, league))} · {date_span(gs)}</b>'
                          f'<span class="e">{count(gs)} · {state_word(False)}</span>'
                          f'<span class="more">{"Le programme" if fr else T("schedule")}</span></summary>'
                          f'<div class="pg"><p class="tzh">{tz_label()}</p>{grid}</div></details>')
@@ -2861,7 +2881,9 @@ def index_page(leagues: list[dict]) -> str:
                     for cid, c in by_club.items()), key=lambda c: (-views.get(c[2], 0), norm_name(c[0])))
     # The competitions too, first (option B): no club key, the link opens the league.
     comps = [(league_names(x["league"])[0], "", x["league"],
-              BADGES.get(x["league"], ("", "", ""))[2] if fr else TEXTS[L]["countries"].get({"nba": "mls"}.get(x["league"], x["league"]), ""))
+              BADGES.get(x["league"], ("", "", ""))[2] if fr else TEXTS[L]["countries"].get({"nba": "mls"}.get(x["league"], x["league"]), ""),
+              # a cup under its other names too: « Copa del Rey », « Pokal » find « Coupe du Roi », « Coupe d'Allemagne » (UX)
+              [[n, "name"] for n in CUP.OTHER.get(x["league"], []) if n != league_names(x["league"])[0]])
              for x in leagues]
     clubs = clubs + comps
     # A short placeholder that fits beside the title and on a phone (UX); the label keeps the whole sentence.
@@ -2894,7 +2916,8 @@ def index_page(leagues: list[dict]) -> str:
             soon = any(c["status"] in ("SCHEDULED", "TIMED", "IN_PLAY", "PAUSED") and when(c["date"]) < now + timedelta(days=7)
                        for c in cs)
             nxt = (e(round_label(cs[0])) if is_night(cs[0]) else  # « Nuit de mercredi à jeudi 17 déc. »
-                   f'{e(cup_short(cs[0]["round"]["stage"]) if lg in CUP.CUPS else short_label(round_label(cs[0])))} · {date_span(cs)}'
+                   f'{e(cup_short(cs[0]["round"]["stage"], lg) if lg in CUP.CUPS else short_label(round_label(cs[0])))} · '
+                   f'{date_span(([c for c in cs if c["status"] in ("SCHEDULED", "TIMED")] or cs) if lg in CUP.CUPS else cs)}'
                    ) + (f' <em>{e(week_tag)}</em>' if soon else "")
             cls = "rn"
         else:
@@ -3119,7 +3142,7 @@ def team_page(slug: str, name: str, games: list[dict], upcoming: list[dict], ima
     # The competitions lead to their pages (UX).
     comps = join([f'<a href="{P()}/match/{lg}/">{e(names[lg][0])}</a>' for lg in leagues])
     if L == "fr":
-        syn = f'<b>{len(games)} matchs</b> · <b>{nv} versions</b> · {comps}'
+        syn = (f'<b>{len(games)} match{"s" if len(games) > 1 else ""}</b> · <b>{nv} version{"s" if nv > 1 else ""}</b> · {comps}')
     else:
         syn = f'<b>{plural("n_games", len(games))}</b> · <b>{plural("n_versions", nv)}</b> · {comps}'
     counts = {lg: sum(1 for g in games if g["league"] == lg) for lg in leagues}
@@ -3432,7 +3455,7 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
         pages = {m["slug"] for _, m in games}
         pool = {x["slug"]: {**x, "league": league, "page": x["slug"] in pages}
                 for x in [m for _, m in games] + current + schedule if x.get("home", {}).get("key")}
-        cup_rounds = cup_games([m for _, m in games], ties) if ties else {}
+        cup_rounds = cup_games([m for _, m in games], ties, league) if ties else {}
         for gs in cup_rounds.values():  # a cup: each club's next tie, drawn or not played yet
             for x in gs:
                 if x["slug"] and x["slug"] not in pool and x["home"].get("key") and x["away"].get("key"):

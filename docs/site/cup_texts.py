@@ -32,6 +32,12 @@ NAMES["it"].update({"cdf": ("Coppa di Francia", "la Coppa di Francia"), "copadel
 NAMES["es"]["cdf"] = ("Copa de Francia", "la Copa de Francia")
 NAMES["es"]["coppaitalia"] = ("Copa de Italia", "la Copa de Italia")
 
+# The names a reader may type in Explorer's finder, whatever the page's language.
+OTHER = {"cdf": ["Coupe de France", "French Cup"], "facup": ["FA Cup", "Coupe d’Angleterre"],
+         "carabao": ["Carabao Cup", "EFL Cup", "League Cup", "Coupe de la Ligue anglaise"],
+         "copadelrey": ["Copa del Rey", "Coupe du Roi"], "coppaitalia": ["Coppa Italia", "Coupe d’Italie"],
+         "pokal": ["DFB-Pokal", "Pokal", "Coupe d’Allemagne", "German Cup"]}
+
 # stage -> its name; n: « {n}e tour »; one: the first round
 STAGES = {
     "fr": {"LAST_64": "32es de finale", "LAST_32": "16es de finale", "PRELIMINARY": "Tour préliminaire", "n": "{n}e tour", "one": "1er tour"},
@@ -52,7 +58,6 @@ STAGES = {
 # The strip's cards and the bracket's columns: the short names (« 32es », « Quarts »)
 SHORT = {
     "fr": {"LAST_64": "32es", "LAST_32": "16es", "LAST_16": "8es", "QUARTER_FINALS": "Quarts", "SEMI_FINALS": "Demies", "FINAL": "Finale"},
-    "en": {"LAST_64": "Last 64", "LAST_32": "Last 32", "LAST_16": "Last 16", "QUARTER_FINALS": "Quarters", "SEMI_FINALS": "Semis", "FINAL": "Final"},
 }
 
 W = {
@@ -230,8 +235,20 @@ def w(lang: str, key: str, **kw) -> str:
     return (W.get(lang) or W["en"])[key].format(**kw)
 
 
-def stage(lang: str, code: str) -> str | None:
+# English keeps each English cup's own words (UX, 19 Dec 2026: « Third round », not « Round of 64 »).
+OWN_EN = {"facup": {"ROUND_1": "First round", "ROUND_2": "Second round", "LAST_64": "Third round", "LAST_32": "Fourth round",
+                    "LAST_16": "Fifth round"},
+          "carabao": {"ROUND_1": "First round", "ROUND_2": "Second round", "LAST_32": "Third round", "LAST_16": "Fourth round"}}
+
+
+def own(lang: str, code: str, league: str = "") -> str | None:
+    return OWN_EN.get(league, {}).get(code) if lang == "en" else None
+
+
+def stage(lang: str, code: str, league: str = "") -> str | None:
     """A cup round's name: « 32es de finale », « 2e tour »; None for a stage the site already names."""
+    if own(lang, code, league):
+        return own(lang, code, league)
     t = STAGES.get(lang) or STAGES["en"]
     if code in t:
         return t[code]
