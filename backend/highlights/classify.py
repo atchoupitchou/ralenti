@@ -178,6 +178,9 @@ _REJECTS = [
     "handball", "starligue", "daikinstarligue", "liquimolystarligue", "handextra", "hand extra", "proligue",
     # women / youth / exhibition
     "women", "womens", "feminine", "femenino", "femminile", "frauen", "wsl", "liga f",
+    # the women's leagues by their own names (« Arkema Première Ligue » carried no word above: OM – Montpellier, 18 Dec 2026)
+    "arkema", "premiere ligue", "feminin", "feminines", "feminins", "femenina", "femminili", "ladies", "damen",
+    "vrouwen", "kadinlar", "frauen bundesliga", "serie a femminile", "seconde ligue", "女子",
     "u17", "u19", "u21", "u23", "primavera", "youth", "academy", "friendly", "amical",
     "amistoso", "summer league", "g league", "wnba", "preseason", "pre season",
     # not a recent game
