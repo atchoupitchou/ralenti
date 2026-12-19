@@ -3,7 +3,7 @@
 Remarque de l'utilisateur, 20 déc. : « il y a un travail pour réorganiser et enrichier le footer ».
 Document montré : https://claude.ai/artifact/LA85ekYbXbDtV42EeW1yp1
 
-**État : montrée, PAS validée. Rien n'est confié.** Questions en attente : les quatre colonnes ; le même
+**État au 20 déc. : validée par l'utilisateur** (« oui pour les quatre colonnes et le même pied de page partout »). Confiée à web (t17), android (t1q) prévenu pour les pages de match. Anciennes questions : les quatre colonnes ; le même
 pied de page sur toutes les pages, pages de match comprises.
 
 Constat : une seule ligne de liens ; trois pieds de page différents (accueil, « À propos », pages de
