@@ -2527,7 +2527,7 @@ def cup_page(league: str, games: list[dict], ties: list[dict]) -> str:
         {"@type": "ListItem", "position": 2, "name": matches, "item": f"{SITE}{P()}/match/"},
         {"@type": "ListItem", "position": 3, "name": lname, "item": url}]}]
     desc = CUP.w(L, "desc", of=de(the), the=the, name=lname)
-    title = (f"Résumés {de(the)} : toutes les vidéos de chaque match · Ralenti" if fr else T("league_title", name=lname, the=the))
+    title = (f"Résumés {de(the)} : toutes les vidéos de chaque match · Ralenti" if fr else T("league_title", name=lname, the=the).replace(" :", ":"))  # Thai sets a Latin name off with spaces
     return page(title, desc, url, body, ld)
 
 
