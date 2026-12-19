@@ -9,6 +9,16 @@ Lecture du flux : ~0,29 s par Mo (1,2 Mo : 0,34 s ; 2 Mo : 0,58 s ; 3 Mo : 0,87 
 1,2 Mo, ~1,3 s à 3 Mo. L'appli affiche d'abord le flux gardé, puis vérifie. Détail dans
 `perimetre/methodes/budget-des-ajouts.md`. À refaire à chaque ajout (demandé le 19 déc.).
 
+Mesure du 19 déc., flux en ligne avec les six coupes : **1,50 Mo**.
+
+| | À froid | À chaud |
+|---|---|---|
+| Téléchargement | 709 ms | 356 à 366 ms |
+| Lecture | 813 ms | 406 ms |
+| Total avant affichage | ~1,5 s | ~0,8 s |
+
+La lecture suit la règle du 12 déc. (0,29 s par Mo donne 0,43 s à 1,5 Mo). Prochaine mesure : avec le MMA.
+
 ## /tv (t17, 19 déc., Chromium sans tête, processeur bridé, 5 lancements à froid, médiane)
 
 De l'arrivée du flux à la première carte :
