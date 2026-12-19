@@ -32,3 +32,5 @@ Document montré : https://claude.ai/artifact/1V7wXnTRwcA3ZMY6eb9pZW (`index.htm
   qui change un écran montré.
 
 Hors maquette : tennis, Play Store, foot féminin ; rien de nouveau sur le VPN.
+
+- 20 déc., commentaire de l'utilisateur sur le bandeau About : « au lieu de compter les compétitions précisément, dire "40+ competitions (and counting)" ». Appliqué au bandeau et à la ligne de chiffres du README. Le site garde le nombre exact, écrit par le robot.
