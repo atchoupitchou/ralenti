@@ -27,3 +27,15 @@ légers » ; résultat masqué comme un score ; ordre de la carte ; par défaut 
 
 À régler avant de construire : poids du flux avec le tennis (2 Mo), second relevé après PFL Lyon,
 source Wikipédia des cartes, rattachement d'une vidéo à un combat, traductions.
+
+## Suivi
+
+- 19 déc., étape 1 (flux + appli Android, branche mma) : relue en trois passes (f64fb01, 0310e89, cbf0d45).
+  - Choix de t1q acceptés : dix chaînes (la tchèque d'Oktagon attend) ; entrée « La soirée » à part, avant le combat principal ; ni « femmes » ni « pour le titre » sous la carte ; anciens combats, pesées et conférences non repris.
+  - Ordre des noms : celui de l'affiche (titre de la chaîne de la ligue), jamais le tableau des résultats de Wikipédia, qui met le vainqueur à gauche.
+  - « vs » à la place du tiret, dans l'appli et sur le site (écart voulu avec la maquette).
+  - Rangée d'une ligue : dernière soirée dans l'ordre de la carte, puis les précédentes, 15 cartes au plus.
+  - Sous la carte : « UFC 335 · Poids légers », « Fight Night · Poids moyens », « Fight Night · Mi-lourds » ; la catégorie seule dans la vue de la ligue, dont le titre de rangée porte la soirée et le jour.
+  - Pas de pastilles devant les combattants. Gant dessiné (t17) à la place de 🥊, sauf dans les libellés des réglages.
+  - Bon donné pour le canal de test, sous réserve du volume réel et du temps de passage.
+- /web et /tv : prêts sur la branche web-mma (a028913), pas encore sur le canal de test.
