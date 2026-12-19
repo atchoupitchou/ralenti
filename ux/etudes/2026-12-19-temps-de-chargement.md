@@ -17,7 +17,12 @@ Mesure du 19 déc., flux en ligne avec les six coupes : **1,50 Mo**.
 | Lecture | 813 ms | 406 ms |
 | Total avant affichage | ~1,5 s | ~0,8 s |
 
-La lecture suit la règle du 12 déc. (0,29 s par Mo donne 0,43 s à 1,5 Mo). Prochaine mesure : avec le MMA.
+La lecture suit la règle du 12 déc. (0,29 s par Mo donne 0,43 s à 1,5 Mo).
+
+Mesure du 19 déc. avec le MMA (branche mma, e4b601d, 75 jours d'historique des dix chaînes) :
+flux **1,572 Mo** (+77 Ko, +5 %), 103 entrées et 135 vidéos sur 15 soirées. Lecture sur le Stick :
+850 ms la première fois, 426 ms ensuite (+5 %). Passage du robot : +6 s la première fois, puis +2,6 s
+une fois par heure. Quota : ~250 unités par jour.
 
 ## /tv (t17, 19 déc., Chromium sans tête, processeur bridé, 5 lancements à froid, médiane)
 
