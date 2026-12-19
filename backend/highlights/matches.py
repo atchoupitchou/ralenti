@@ -785,7 +785,7 @@ def cup_ties(db: sqlite3.Connection) -> dict[str, list[dict]]:
     return out
 
 
-MMA_PAGES = False  # the MMA leagues' pages of Explorer: opened with their publication
+MMA_PAGES = True  # the MMA leagues' pages of Explorer: opened with their publication
 
 
 def mma_nights(db: sqlite3.Connection, now: int | None = None) -> dict[str, list[dict]]:
