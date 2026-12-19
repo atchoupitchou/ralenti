@@ -40,3 +40,35 @@ def test_no_page_style_takes_the_form_s_class():
     for f in SITE.glob("*.py"):
         if f.name != "suggest.py":
             assert not re.search(r"(?m)^\s*\.sg\b[^-]", f.read_text()), f.name
+
+
+def test_traditional_chinese_is_written_and_held_back():
+    """zh-hant has its entry in every table the match pages read, and is not built until matches.ZH_HANT_PAGES (or
+    --zh-hant) says so: the other languages' pages do not name it (hreflang, the bar's menu, the sitemaps)."""
+    sys.path.insert(0, str(SITE))
+    try:
+        import cup_texts
+        import eta_texts
+        import matches
+        import mma_texts
+        import nation_names
+        import nba
+        import sitebar
+        import suggest
+        import team_texts
+    finally:
+        sys.path.remove(str(SITE))
+    z = "zh-hant"
+    assert z in matches.TEXTS and z not in matches.LANGS and not matches.ZH_HANT_PAGES
+    assert z in matches.site_langs(True) and matches.site_langs(True)[:-1] == matches.LANGS
+    for table in (matches.TEXTS, mma_texts.TEXTS, cup_texts.W, cup_texts.NAMES, cup_texts.STAGES, eta_texts.W, nba.W,
+                  nba.CUP_STAGE, team_texts.TT):
+        assert set(table["en"]) <= set(table[z]), set(table["en"]) - set(table[z])
+    for table in (nba.NAMES, nba.DATA, nba.DESC, nation_names.BRITISH, matches.TZ_TEXTS, matches.COUNTRY_NAMES):
+        assert z in table
+    t = matches.TEXTS[z]
+    assert (t["html_lang"], t["og_locale"], t["home"], t["hreflang_also"]) == ("zh-Hant", "zh_TW", "/zh-hant/", ["zh-TW", "zh-HK"])
+    assert t["vpn"] == "/en/vpn/"  # the VPN pages are not translated
+    assert "zh-Hant" in sitebar.T and "zh-Hant" in suggest.T and "zh-Hant" in sitebar.MATCH_LANGS
+    # a cup's round and a league's matchday never share a label (matches.CUP_LABELS)
+    assert cup_texts.stage(z, "ROUND_7") != t["matchday"].format(n=7)

@@ -24,7 +24,8 @@ android {
         versionCode = 92
         versionName = "0.26.0"
         buildConfigField("String", "FEED_URL", "\"$feedUrl\"")
-        resourceConfigurations += listOf("en", "fr", "es", "de", "it", "pt", "pt-rBR", "th", "vi", "ja", "nl", "tr", "el", "ar")  // drop other languages from libraries
+        resourceConfigurations += listOf("en", "fr", "es", "de", "it", "pt", "pt-rBR", "th", "vi", "ja", "nl", "tr", "el", "ar",
+            "b+zh+Hant", "zh-rTW", "zh-rHK")  // drop other languages from libraries; Traditional Chinese is ours under its script, the libraries' under its regions
     }
 
     // Two editions of the same code (the user, 14 Dec 2026: « oui, android démarre la variante store »):

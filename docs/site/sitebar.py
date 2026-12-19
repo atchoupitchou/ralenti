@@ -63,8 +63,8 @@ def _mirror(css: str) -> str:
 
 
 def code(lang: str) -> str:
-    """The short form on a phone: FR, EN… and PT-BR."""
-    return lang.upper()
+    """The short form on a phone: FR, EN… and PT-BR; Traditional Chinese by its usual short name, 繁中 (android saw « ZH-HANT »)."""
+    return {"zh-Hant": "繁中"}.get(lang, lang.upper())
 
 
 def home(lang: str) -> str:
@@ -74,7 +74,8 @@ def home(lang: str) -> str:
 
 # The languages that have their own match pages (matches.py): there, « Explorer » leads to <lang>/match/, elsewhere to
 # the French ones at /match/. Add a language once its pages are online.
-MATCH_LANGS = {"fr", "en", "es", "pt", "pt-BR", "de", "it", "nl", "tr", "ja", "th", "vi", "el", "ar"}
+# zh-Hant: its match pages are written and held back (matches.ZH_HANT_PAGES); no page in zh-Hant is built without them.
+MATCH_LANGS = {"fr", "en", "es", "pt", "pt-BR", "de", "it", "nl", "tr", "ja", "th", "vi", "el", "ar", "zh-Hant"}
 
 
 def site_bar(lang: str, up: str, pages: dict = None, split: bool = False, current: str = None) -> tuple:

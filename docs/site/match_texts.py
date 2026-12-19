@@ -1651,4 +1651,144 @@ AR.update({
     "ordinal": lambda n: f"{n}",
 })
 
-TEXTS = {"en": EN, "es": ES, "pt": PT, "pt-br": PT_BR, "de": DE, "it": IT, "nl": NL, "tr": TR, "ja": JA, "th": TH, "vi": VI, "el": EL, "ar": AR}
+# Traditional Chinese (zh-Hant), written for Taiwan and read in Hong Kong (scope's hand-off, 20 Dec 2026). No font to
+# download: the system's, for the headings too (Barlow and Big Shoulders keep the Latin names, they have no Chinese).
+# A line never breaks before a closing mark (line-break: strict); the titles and the short labels break between
+# words only (keep-all: no « 精 / 華 », no Latin name cut), with overflow-wrap as the way out on a narrow screen.
+CSS_ZH_HANT = """
+html:lang(zh-Hant) body { font-family: Barlow, "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.7; line-break: strict; }
+html:lang(zh-Hant) :is(h1, h2, h3, .fc b, details.old summary b, details.nx summary b, .nxs b) { font-family: "Big Shoulders", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.25; letter-spacing: 0; }
+html:lang(zh-Hant) :is(h1, h2, h3, .fc, .tabs button, .tag, summary b, th) { word-break: keep-all; overflow-wrap: anywhere; }
+"""
+
+ZH_HANT = dict(EN)
+ZH_HANT.update({
+    "find_any": '尋找球隊或賽事', "find_any_ph": '⌕ 尋找球隊或賽事：Real Madrid、Arsenal、NBA…', "home_tag": "本地", "this_week": "本週", "big_clubs": "豪門球隊", "updated": "每15分鐘更新",  # /match/ as a table of contents (UX)
+    "find_short": "球隊或賽事…", "yt_watch": "在 YouTube 上觀看", "yt_opens": "應 {c} 要求，在 YouTube 開啟。",  # a version kept to YouTube (UX, the user 14 Dec 2026)
+    "near": '你身邊的聯賽',  # /match/ in option B (UX, the user)
+    "find_none": '找不到這個名稱的球隊或賽事',  # the finder found nothing (UX, the user, 13 Dec)
+    "comp_here": ('{n}項賽事在這裡有專頁 · App 共追蹤{k}項', '{n}項賽事在這裡有專頁 · App 共追蹤{k}項'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
+    # The VPN pages are not translated: the English ones (scope, 20 Dec 2026; sitebar.VPN_FROM for the bar).
+    "html_lang": "zh-Hant", "og_locale": "zh_TW", "home": "/zh-hant/", "vpn": "/en/vpn/", "css": CSS_ZH_HANT,
+    "hreflang_also": ["zh-TW", "zh-HK"],  # the same pages for a reader in Taiwan or in Hong Kong
+    "keep_case": True, "sep": "、", "cities": EN["cities"], "colon": "：",
+    "gap": "", "comma": "，",  # « 3953個版本已收錄 », « Hull City – Tottenham，12月14日 週一 »
+    "days": ["週一", "週二", "週三", "週四", "週五", "週六", "週日"],
+    "days_short": ["週一", "週二", "週三", "週四", "週五", "週六", "週日"],
+    "months": [f"{i}月" for i in range(1, 13)], "months_short": [f"{i}月" for i in range(1, 13)],
+    "long_date": "{y}年{month}{d}日 {wd}",         # 2026年12月20日 週六
+    "date": "{y}年{month}{d}日",
+    "kickoff": "{date} {hm}（UTC）",
+    "day_mon": "{mon}{d}日", "wd_day_mon": "{mon}{d}日 {wd}", "wd_day": "{d}日 {wd}",
+    "span_month": "{mon}{a}–{b}日", "span": "{a}–{b}",
+    # Its own: a month's title (« 2026年12月 »), an NBA night's card (« 16日 週三 »), between a night and its time.
+    "month_title": "{y}年{month}", "wd_d": "{d}日 {wd}", "time_sep": " ",
+    "min": "{n}分鐘",
+    "about_hm": "約{h}小時{m}分鐘", "about_h": "約{h}小時", "about_m": "約{m}分鐘",
+    "clock_midnight": "午夜12點左右（UTC）", "clock": "{h}點左右（UTC）",
+    "and": "、",
+    "fmt": {"short": "進球集錦", "extended": "精華", "condensed": "濃縮版賽事",
+            "hl_short": "短版精華", "hl_long": "長版精華"},
+    "video": "影片",
+    "lang": {"fr": "法語", "en": "英語", "es": "西班牙語", "pt": "葡萄牙語", "de": "德語",
+             "it": "義大利語", "nl": "荷蘭語", "tr": "土耳其語", "ar": "阿拉伯語", "th": "泰語",
+             "vi": "越南語", "el": "希臘語", "ja": "日語", "zh": "中文"},
+    # The leagues by their usual short names in Taiwan (英超, 義甲, 歐冠…), for a native reader to review; the clubs
+    # stay in Latin letters (the user, 19 Dec 2026).
+    "leagues": {"ligue1": ("法甲", "法甲"), "epl": ("英超", "英超"),
+                "laliga": ("西甲", "西甲"), "seriea": ("義甲", "義甲"),
+                "bundesliga": ("德甲", "德甲"), "eredivisie": ("荷甲", "荷甲"),
+                "ligaportugal": ("葡超", "葡超"),
+                "brasileirao": ("巴甲", "巴甲"),
+                "ucl": ("歐冠", "歐冠"), "uel": ("歐霸", "歐霸"),
+                "uecl": ("歐協聯", "歐協聯"),
+                "unl": ("歐洲國家聯賽", "歐洲國家聯賽"),
+                "superlig": ("土超", "土超"),
+                "mls": ("MLS", "MLS"),
+                "saudi": ("沙烏地職業聯賽", "沙烏地職業聯賽"),
+                "j1": ("J1聯賽", "J1聯賽")},
+    "countries": {"ligue1": "法國", "epl": "英格蘭", "laliga": "西班牙", "seriea": "義大利",
+                  "bundesliga": "德國", "eredivisie": "荷蘭", "ligaportugal": "葡萄牙",
+                  "brasileirao": "巴西", "ucl": "歐洲", "uel": "歐洲", "uecl": "歐洲", "unl": "國家隊", "superlig": "土耳其", "mls": "美國", "saudi": "沙烏地阿拉伯", "j1": "日本"},
+    "everywhere": "全球皆可觀看", "plays_in": "僅限{places}", "plays_in_n": "僅限{n}個國家",
+    "all_but": "{places}以外皆可觀看", "all_but_n": "{n}個國家以外皆可觀看",
+    "more": "{list}等，另有{n}個國家",
+    "country_fix": {"HK": "香港", "MO": "澳門"},
+    "country_groups": [(["US"], ["GU", "MP", "PR", "VI", "AS", "UM"], "美國及其屬地"),
+                       (["GB", "IE"], ["GG", "JE", "IM"], ["英國", "愛爾蘭", "海峽群島"]),
+                       (["FR"], ["GF", "GP", "MQ", "RE", "YT", "PM", "BL", "MF", "NC", "PF", "WF", "TF"],
+                        "法國及其海外領土")],
+    "tier": "{t}級聯賽",  # the Nations League's League A to D
+    "matchday": "第{n}輪", "md_short": "第{n}輪", "league_phase": "聯賽階段 · 第{n}輪",
+    "week_of": "{date}當週",
+    "stages": {"PLAYOFFS": "附加賽", "LAST_16": "16強", "QUARTER_FINALS": "8強",
+               "SEMI_FINALS": "4強", "FINAL": "決賽"},
+    "n_games": ("{n}場比賽", "{n}場比賽"), "n_goals": ("{n}球", "{n}球"),
+    "n_versions": ("{n}個版本", "{n}個版本"), "n_channels": ("{n}個頻道", "{n}個頻道"),
+    "n_competitions": ("{n}項賽事", "{n}項賽事"),
+    "soon": {"FINISHED": "即將上線", "IN_PLAY": "進行中", "PAUSED": "進行中", "POSTPONED": "延期",
+             "SUSPENDED": "中斷", "CANCELLED": "取消"},
+    "to_come": "待賽", "under_way": "進行中", "postponed_to": "延至{date}",
+    "versions_short": "{n}版",
+    "title": "{name}{score} 比賽精華｜{date}・{league}",
+    "title_official": "{name}{score} 官方精華｜{date}・{league}",
+    "desc": "{name}（{league}，{date}）的所有影片：{n}個版本，以及各版本的語言、長度與可觀看地區。",
+    "h1": "{name} 精華",
+    "crumbs": "導覽路徑", "matches": "賽事",
+    "watch": "觀看", "official": "官方",
+    "others": ("另有{n}個版本，列在下方表格。", "另有{n}個版本，列在下方表格。"),
+    "nowhere_all": '每個版本都只能在部分國家觀看：各頻道把影片限定在自己的地區。'
+                   '<a href="{vpn}">VPN 有什麼用？（英文）</a>',
+    "geo_some": ("{n}個版本中，有{k}個可在你所在的國家（{c}）觀看。",
+                 "{n}個版本中，有{k}個可在你所在的國家（{c}）觀看。"),
+    "geo_none": '{n}個版本在你所在的國家（{c}）都無法觀看。<a href="{vpn}">VPN 有什麼用？（英文）</a>',
+    "geo_tag": "✓ 可在{c}觀看",
+    "all_versions": "所有版本（{n}）",
+    "th": ["版本", "語言", "長度", "可觀看地區"],
+    "summary": "{name} 的精華共有{versions}，由{channels}以{langs}發布。"
+               "最長的一支為{dur}（{channel}；{where}）。",
+    "free": ("其中{n}個全球皆可觀看。", "其中{n}個全球皆可觀看。"),
+    "free_none": "每個版本都只能在部分國家觀看。",
+    "checked": "地區限制查核日期：{date}。頻道可能更改限制或移除影片。",
+    "cta_match": "在電視上看{the}的所有精華，不必一個個頻道找。",
+    "cta_list": "在電視上看這些精華，依你的聯賽順序排列。",
+    "discover": "認識 Ralenti",
+    "video_desc": "{name}（{league}）：{fmt}，由 {channel} 發布。",
+    "the_game": "比賽資訊", "stadium": "球場", "referee": "主審", "halftime": "半場",
+    "scorers": "進球者", "table": "排名", "next": "下一場比賽", "rank": "第{pos}名・{pts}分",
+    "goal_kind": {"PENALTY": "（點球）", "OWN_GOAL": "（烏龍球）"},
+    "dont_miss": "不可錯過：", "all_of": "{the}的所有精華",
+    "own_line": "中文精華 <em>{w}</em>",
+    "own_short": "中文：<em>{w}</em>",
+    "own_code": "中文",
+    "after_game": "賽後{about}", "after_kickoff": "開賽後{about}",
+    "next_day": "隔天", "days_game": "賽後約{d}天", "days_kickoff": "開賽後約{d}天",
+    "per_round": ("（每輪{k}場）", "（每輪{k}場）"),
+    "eta_first": "首批影片（{lang}）：{after}",
+    "eta_others": "其他版本（{lang}）：{after}",
+    "schedule": "賽程",
+    "season": "{y}球季 · ",
+    "earlier": "先前的輪次", "rounds": "輪次",
+    "league_h1": "{the}精華",
+    "league_title": "{the}精華：每場比賽的所有影片 · Ralenti",
+    "league_desc": "{the}每場比賽的精華，逐輪整理，附所有版本與各版本的可觀看地區。",
+    "filter": "依球隊篩選", "filter_ph": "⌕ 依球隊篩選…", "all_teams": "所有球隊",
+    "pick_team": "選擇球隊",
+    "listed": "已收錄 · 每15分鐘更新",
+    "find": "尋找你的球隊", "find_ph": "⌕ 尋找你的球隊：PSG、Arsenal、Inter…",
+    "weekend": "本週末", "week": "本週", "week_sub": "中文精華何時上線",
+    "week_none": "本週的中文精華不多：每場比賽的頁面都列出所有版本。",
+    "season_over": "球季結束",
+    "groups": ["聯賽", "歐洲盃賽", "球季結束"],
+    "index_h1": "足球精華，一場一場看",
+    "index_title": "足球精華，一場一場看 · Ralenti",
+    "index_desc": "英超、西甲、歐冠… 每場比賽的所有影片版本，以及各版本的可觀看地區。",
+    "footer": 'Ralenti 彙整各聯賽與轉播單位在 YouTube 上發布的影片，本身不存放任何影片。'
+              '資料來源：<a href="https://www.football-data.org/">Football-Data.org</a>。 · '
+              '<a href="{home}">ralenti.app</a> · <a href="https://github.com/atchoupitchou/ralenti">原始碼</a>',
+    "ordinal": lambda n: f"{n}",
+})
+
+# zh-hant is written here but built only when matches.py says so (ZH_HANT_PAGES): its pages are not online yet.
+TEXTS = {"en": EN, "es": ES, "pt": PT, "pt-br": PT_BR, "de": DE, "it": IT, "nl": NL, "tr": TR, "ja": JA, "th": TH, "vi": VI, "el": EL, "ar": AR,
+         "zh-hant": ZH_HANT}

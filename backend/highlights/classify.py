@@ -145,6 +145,9 @@ _REJECTS = [
     "ligue 2", "2 bundesliga", "3 liga", "serie b", "serie c", "segunda", "hypermotion",
     "laliga 2", "efl", "championship", "league one", "league two", "carabao", "fa cup",
     "coupe de france", "copa del rey", "coppa italia", "dfb pokal", "pokal",
+    # Turkish names of the cups (« Fransa Kupası », « İngiltere Lig Kupası »): no league games (Nice – Toulouse stood in
+    # Ligue 1, 20 Dec 2026); the cups we follow are named in NATIONAL
+    "kupasi", "kupa",
     "supercopa", "supercoppa", "supercup", "trophee des champions", "community shield",
     # hashtag spellings, as found in descriptions (#Ligue2BKT, #DFBPokal...)
     "ligue2", "ligue2bkt", "2bundesliga", "dfbpokal", "serieb", "laliga2", "laligahypermotion",
@@ -240,6 +243,7 @@ _HIGHLIGHT_RE = _phrase_re([
     "ملخص", "اهداف", "ملخص مباراه",
     "ไฮไลท์", "ไฮไลต์", "ไฮไลท์ฟุตบอล", "ไฮไลต์ฟุตบอล", "tom tat",
     "match recap", "recap", "sestrih", "στιγμιοτυπα", "ハイライト",
+    "精華", "賽事精華", "全場賽事精華", "全場精華",  # Chinese (Taiwan): a title has no spaces, each compound is its own word
 ])
 
 # Talk around a game, on any channel (UX, the user 14 Dec 2026: Stan Sport's « MAURICIO POCHETTINO: 'We DOMINATED but
@@ -474,6 +478,9 @@ _MMA_NEVER_RE = _phrase_re(["marathon", "compilation", "top finishes", "fastest 
                             "top 5", "top 10", "best of"])
 
 
+_MMA_LEAGUES = {lg["key"] for lg in LEAGUES if lg.get("sport") == "mma"}
+
+
 def mma(title: str, source: Source, duration: int | None) -> Classified | None:
     norm = normalize(title)
     if duration is not None and duration < MIN_DURATION:
@@ -486,24 +493,25 @@ def mma(title: str, source: Source, duration: int | None) -> Classified | None:
     if not night and (_MMA_NEVER_RE if whole else _MMA_TALK_RE).search(norm):
         return None
     fmt = "full" if whole and not night else detect_format(norm, duration)
-    return Classified(source.leagues[0], (), fmt, source.lang, "NIGHT" if night else None)
+    league = next((lg for lg in source.leagues if lg in _MMA_LEAGUES), source.leagues[0])
+    return Classified(league, (), fmt, source.lang, "NIGHT" if night else None)
 
 
 # The national cups, named in the title or in the description's first line (beIN: « #CoupedeFrance »), or
 # unnamed on the cup's own channel. Their clubs come from every division: the classifier names no team, the
 # tie is found among the cup's fixtures (cups.resolve, in build._classified_videos).
 NATIONAL = {
-    "facup": ["fa cup", "emirates fa cup", "facup", "emiratesfacup", "كاس الاتحاد الانجليزي"],
-    "carabao": ["carabao cup", "carabao", "carabaocup", "efl cup", "كاس الرابطه الانجليزيه", "كاس كاراباو", "คาราบาว คัพ"],
-    "copadelrey": ["copa del rey", "copadelrey", "copadelreymapfre", "coupe du roi", "كاس ملك اسبانيا"],
+    "facup": ["fa cup", "emirates fa cup", "facup", "emiratesfacup", "كاس الاتحاد الانجليزي", "federasyon kupasi"],
+    "carabao": ["carabao cup", "carabao", "carabaocup", "efl cup", "كاس الرابطه الانجليزيه", "كاس كاراباو", "คาราบาว คัพ", "ingiltere lig kupasi"],
+    "copadelrey": ["copa del rey", "copadelrey", "copadelreymapfre", "coupe du roi", "كاس ملك اسبانيا", "kral kupasi"],
     "coppaitalia": ["coppa italia", "coppaitalia", "coppa italia frecciarossa", "coupe d italie", "copa italia",
-                    "copa de italia", "italian cup", "كاس ايطاليا", "κυπελλο ιταλιας"],
-    "cdf": ["coupe de france", "coupedefrance", "copa de francia", "french cup", "كاس فرنسا"],
+                    "copa de italia", "italian cup", "كاس ايطاليا", "κυπελλο ιταλιας", "italya kupasi"],
+    "cdf": ["coupe de france", "coupedefrance", "copa de francia", "french cup", "كاس فرنسا", "fransa kupasi"],
     "pokal": ["dfb pokal", "dfbpokal", "dfb cup", "german cup", "coupe d allemagne", "copa de alemania", "copa alemana",
-              "كاس المانيا", "κυπελλο γερμανιας"],
+              "كاس المانيا", "κυπελλο γερμανιας", "almanya kupasi"],
 }
 _NATIONAL_RE = {cup: _phrase_re(kws) for cup, kws in NATIONAL.items()}
-_NATIONAL_TERMS = {kw for kws in NATIONAL.values() for kw in kws} | set(_CUP_TERMS) | {"efl", "more", "pokal", "كاس", "κυπελλο"}
+_NATIONAL_TERMS = {kw for kws in NATIONAL.values() for kw in kws} | set(_CUP_TERMS) | {"efl", "more", "pokal", "كاس", "κυπελλο", "kupasi", "kupa"}
 # Other cups that share a name, the women's and youth cups, draws, shoot-outs shown whole, live shows.
 _NATIONAL_REJECT_RE = _phrase_re([r for r in _REJECTS if r not in _NATIONAL_TERMS] + [
     "full game", "full match", "re live", "relive", "in voller lange", "chang fa cup", "chang", "ofb cup", "ofb pokal", "uniqa", "landespokal", "scottish", "scottish cup", "scottish league cup", "premier league cup", "fa trophy",
@@ -559,7 +567,7 @@ def classify(title: str, source: Source, *, duration: int | None = None,
              description: str = "") -> Classified | None:
     if source.tennis:
         return tennis(title, source, duration)
-    if source.mma:
+    if source.mma or (source.mma_titles and re.search(source.mma_titles, normalize(title))):
         return mma(title, source, duration)
     if source.tail:
         title = re.sub(source.tail, "", title)
