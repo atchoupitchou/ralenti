@@ -56,3 +56,4 @@ source Wikipédia des cartes, rattachement d'une vidéo à un combat, traduction
   - Sans MMA dans le flux, rien ne change. Aucune erreur, aucun débordement.
   - Deux retouches demandées à web (t17) avant la publication : « vs » au lieu du tiret ; « Soirées précédentes ».
   - Mes trois bons sont donnés (appli, pages d'Explorer, /web et /tv). Reste le oui de l'utilisateur.
+- 20 déc. : MMA public (appli 0.26.0, /web, /tv, flux 103 entrées / 15 soirées / 1,54 Mo, pages d'Explorer). Vérifié en ligne sur /web, /tv et Explorer ; écarts signalés à android (t1q) : focus de #chercher, « Football data » hors du français. Appli non revue sur les vraies télés depuis le bon de test.
