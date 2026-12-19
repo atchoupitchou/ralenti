@@ -62,6 +62,10 @@ tab), and whoever restarts an agent updates the Address row.
   without asking the user again, as long as they touch only their own folders and `CLAUDE.md`.
 - Tell the other agents about anything that crosses over (feed format, strings, site), with
   `hc send <terminal> "…"` (herdr; `hc ls` shows who is where).
+- One message per step to the orchestrator, sent by whoever acts: the author when the work is ready
+  (commit, reviewer), main when it is live. Whoever checks afterwards writes again only if they find
+  a gap. No acknowledgements, no message that repeats what another agent already said (the user,
+  15 Dec 2026: « je valide la nouvelle règle pour Claude.md »).
 
 ## Shared machine (12 GB RAM)
 
