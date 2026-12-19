@@ -67,13 +67,13 @@ def _classified_videos(db: sqlite3.Connection, since: int):
                 ties = cups.index(db)
             teams = cups.resolve(ties.get(c.league, []), r["title"], r["published"], both=c.stage == "BOTH", cup=c.league)
             c = dataclasses.replace(c, teams=teams, stage=None) if teams else None
-        elif c and src.mma:
+        elif c and c.league in mma.LEAGUES:
             # MMA: the cards say which bout the title names, or which night for a video of the whole night;
             # a channel that follows two leagues (RMC Sport: the UFC and the PFL) is tried on each.
             if cards is None:
                 cards = mma.index(db)
             found = None
-            for lg in src.leagues:
+            for lg in (lg for lg in src.leagues if lg in mma.LEAGUES):
                 found = mma.resolve(cards.get(lg, {}), lg, r["title"], r["published"], c.stage == "NIGHT")
                 if found:
                     c = dataclasses.replace(c, league=lg, teams=found[3] or (), stage=None, fixture=found[:3])

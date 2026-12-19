@@ -243,6 +243,7 @@ _HIGHLIGHT_RE = _phrase_re([
     "ملخص", "اهداف", "ملخص مباراه",
     "ไฮไลท์", "ไฮไลต์", "ไฮไลท์ฟุตบอล", "ไฮไลต์ฟุตบอล", "tom tat",
     "match recap", "recap", "sestrih", "στιγμιοτυπα", "ハイライト",
+    "精華", "賽事精華", "全場賽事精華", "全場精華",  # Chinese (Taiwan): a title has no spaces, each compound is its own word
 ])
 
 # Talk around a game, on any channel (UX, the user 14 Dec 2026: Stan Sport's « MAURICIO POCHETTINO: 'We DOMINATED but
@@ -477,6 +478,9 @@ _MMA_NEVER_RE = _phrase_re(["marathon", "compilation", "top finishes", "fastest 
                             "top 5", "top 10", "best of"])
 
 
+_MMA_LEAGUES = {lg["key"] for lg in LEAGUES if lg.get("sport") == "mma"}
+
+
 def mma(title: str, source: Source, duration: int | None) -> Classified | None:
     norm = normalize(title)
     if duration is not None and duration < MIN_DURATION:
@@ -489,7 +493,8 @@ def mma(title: str, source: Source, duration: int | None) -> Classified | None:
     if not night and (_MMA_NEVER_RE if whole else _MMA_TALK_RE).search(norm):
         return None
     fmt = "full" if whole and not night else detect_format(norm, duration)
-    return Classified(source.leagues[0], (), fmt, source.lang, "NIGHT" if night else None)
+    league = next((lg for lg in source.leagues if lg in _MMA_LEAGUES), source.leagues[0])
+    return Classified(league, (), fmt, source.lang, "NIGHT" if night else None)
 
 
 # The national cups, named in the title or in the description's first line (beIN: « #CoupedeFrance »), or
@@ -562,7 +567,7 @@ def classify(title: str, source: Source, *, duration: int | None = None,
              description: str = "") -> Classified | None:
     if source.tennis:
         return tennis(title, source, duration)
-    if source.mma:
+    if source.mma or (source.mma_titles and re.search(source.mma_titles, normalize(title))):
         return mma(title, source, duration)
     if source.tail:
         title = re.sub(source.tail, "", title)

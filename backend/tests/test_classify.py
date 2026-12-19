@@ -607,3 +607,26 @@ def test_a_cup_by_its_turkish_name():
     assert (a.league, b.league) == ("cdf", "carabao")  # the cup's own game (the scope, 20 Dec 2026), not Ligue 1's
     # another cup in Turkish, one we do not follow: no league game either
     assert classify("Galatasaray - Fenerbahçe | MAÇ ÖZETİ | Ziraat Türkiye Kupası", SOURCES_BY_KEY["beintr"]) is None
+
+
+def test_taiwan_s_channels():
+    """緯來體育台 (the NBA and the UFC among Taiwanese sports) and DAZN Taiwan (LaLiga): Chinese team names read from
+    the titles, the rest of what they post left out (the scope's hand-off of 20 Dec 2026)."""
+    from highlights.catalog import LIVE_SOURCES, SOURCES_BY_KEY
+    from highlights.classify import classify
+    v, d = SOURCES_BY_KEY["videoland"], SOURCES_BY_KEY["dazntw"]
+    c = classify("【2026-27 NBA】12/19#洛杉磯湖人 vs #明尼蘇達灰狼 全場賽事精華｜FULL GAME HIGHLIGHTS", v, duration=600)
+    assert (c.league, set(c.teams), c.lang) == ("nba", {"LAL", "MIN"}, "zh")
+    c = classify("【2026-27 NBA】12/18 #達拉斯獨行俠 vs #費城七六人 全場賽事精華｜ FULL GAME HIGHLIGHTS", v, duration=600)
+    assert set(c.teams) == {"DAL", "PHI"}
+    c = classify("【UFC終極格鬥冠軍賽】Charles Oliveira vs Diego Lopes 賽事精華｜20261213｜2026 UFC 鎖定緯來！", v, duration=300)
+    assert c.league == "ufc"  # its bout is found on the night's card, as any MMA channel's
+    c = classify("【西甲】第16輪 皇家馬德里 vs. 奧薩蘇納│Game Highlights", d, duration=300)
+    assert (c.league, set(c.teams)) == ("laliga", {"RMA", "OSA"})
+    for title, src in (("【2026-27 TPBL】12/19 #高雄全家海神 vs #新北國王 全場賽事精華｜#KaohsiungAquas vs #NewTaipeiKings FULL GAME HIGHLIGHTS", v),
+                       ("2026.12.19 NBA Daily｜2026-27 NBA 賽季 請鎖定 緯來體育台 APP！", v),
+                       ("12/19 115學年度高級中等學校籃球甲級聯賽女生組｜複賽｜永平高中 vs 北一女中 全場精華", v),
+                       ("【西甲】第16輪五大進球│Top 5 Goals of the Week", d),
+                       ("開賽不到5分鐘就破蛋 #McCaffrey 50碼達陣 2026.12.18 舊金山49人 vs 洛杉磯閃電", d)):
+        assert classify(title, src, duration=300) is None, title
+    assert not {"videoland", "dazntw"} & {s.key for s in LIVE_SOURCES}  # closed until their publication
