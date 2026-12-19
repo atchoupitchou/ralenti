@@ -16,9 +16,7 @@ def test_every_sport_has_its_name_on_the_site():
         import build
     finally:
         sys.path.remove(str(SITE))
-    # Tennis enters the feed with the Australian Open (January 2027): web adds « sport_tennis » before that, then
-    # this exception goes.
-    sports = {lg.get("sport", "football") for lg in catalog.LEAGUES} - {"tennis"}
+    sports = {lg.get("sport", "football") for lg in catalog.LEAGUES}
     missing = [(lang, s) for lang, texts in build.T.items() for s in sorted(sports) if "sport_" + s not in texts]
     assert not missing, missing
 
