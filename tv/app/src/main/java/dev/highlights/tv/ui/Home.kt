@@ -527,7 +527,7 @@ private fun ShelfRow(shelf: Shelf, leagues: Map<String, League>, state: UiState,
             // The sport's mark only when more than one sport is followed (UX, 15 Dec 2026): 🏆 of the cups too.
             else if (shelf.league != null && !shelf.inLeague &&
                 state.prefs.leagues.mapNotNull { leagues[it]?.sport ?: "football" }.distinct().size > 1)
-                Text(leagueEmoji(shelf.league), fontSize = 16.sp)
+                SportMark(shelf.league)
             shelf.note?.let {
                 Text("  $it", color = Muted, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
