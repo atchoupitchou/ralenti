@@ -84,4 +84,9 @@ Ce qu'on a déjà :
 3. **La WNBA en mai**, si l'été le demande.
 
 ## Décision
-20 déc. 2026 : rédiger, et demander les maquettes à ux. Le choix sur maquettes reste à faire.
+- 20 déc. 2026 : rédiger, et demander les maquettes à ux.
+- Maquettes d'ux : https://claude.ai/artifact/VEBRyzMmAgHMzdzFUstSYk (`ux/maquettes/amerique-du-nord/`).
+- Aux deux questions d'ux, l'utilisateur, le 20 déc. :
+  - « 1. oui, un groupe Amérique du Nord. » Le groupe réunit la NBA, la NHL, la NFL et la MLB.
+  - « 2. Oui. » La NHL et la NFL sont cochées d'office aux États-Unis et au Canada.
+- Pas encore confié.
