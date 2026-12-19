@@ -2922,6 +2922,8 @@ def index_page(leagues: list[dict]) -> str:
     # A short placeholder that fits beside the title and on a phone (UX); the label keeps the whole sentence.
     find_l, find_ph = (("Cherche ton équipe ou ta compétition", "⌕ Équipe ou compétition…")
                        if fr else (T("find_any"), "⌕ " + T("find_short")))
+    if MMA_SHOWN:  # it finds a fighter too
+        find_ph = "⌕ " + mw("find_short")
     # Nothing found: one quiet line where the list would open, read out by screen readers (UX, the user, 13 Dec).
     find_none = "Aucun club ni compétition ne s’appelle ainsi" if fr else T("find_none")
     find = (f'<div class="find" hidden data-base="{P()}" data-none="{e(find_none)}" data-teams="{e(json.dumps([list(c) for c in clubs], ensure_ascii=False))}">'
@@ -2974,7 +2976,7 @@ def index_page(leagues: list[dict]) -> str:
                           + "".join(line(x) for x in xs) + "</div>")
     def mma_line(x: dict) -> str:
         lg = x["league"]
-        to_come = sorted((n for n in x["nights"] if not mma_has(n) and when(n["date"]) > now - timedelta(days=1)),
+        to_come = sorted((n for n in x["nights"] if not mma_has(n) and when(n["date"]) > now - timedelta(hours=12)),
                          key=lambda n: n["date"])
         n = to_come[0] if to_come else next(n for n in x["nights"] if mma_has(n))
         soon = bool(to_come) and when(n["date"]) < now + timedelta(days=7)
@@ -3651,7 +3653,7 @@ def mma_league_page(league: str, nights: list[dict]) -> str:
     url = f"{SITE}{P()}/match/{league}/"
     now = datetime.now(timezone.utc)
     past = [n for n in nights if mma_has(n)]
-    coming = sorted((n for n in nights if not mma_has(n) and when(n["date"]) > now - timedelta(days=1)), key=lambda n: n["date"])
+    coming = sorted((n for n in nights if not mma_has(n) and when(n["date"]) > now - timedelta(hours=12)), key=lambda n: n["date"])
     bouts = [b for n in past for b in n["bouts"] if b.get("page")]
     vids = [v for b in bouts for v in b["videos"]] + [v for n in past for v in n["videos"]]
     here = sum(1 for v in vids if plays_here(v))

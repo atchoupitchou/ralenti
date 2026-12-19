@@ -508,7 +508,7 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
         jobs["ao"] = lambda: ao(nowdt)
     for cup in cups.CUPS:  # Wikipedia's season pages: five calls an hour
         jobs[cup] = lambda cup=cup: cups.games(db, cup, nowdt)
-    for lg in mma.LEAGUES:  # Wikipedia's lists of nights, and the pages of the nights around today
+    for lg in mma.LEAGUES if catalog.MMA_OPEN else ():  # Wikipedia's lists of nights, and the pages of the nights around today
         jobs[lg] = lambda lg=lg: mma.games(db, lg, nowdt)
     if _balldontlie_key():  # until the key is there, the NBA keeps making its games from the titles
         # Once a day as far back as the feed looks (HISTORY_DAYS, and a week for the last videos), every hour

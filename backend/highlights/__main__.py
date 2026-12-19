@@ -98,7 +98,7 @@ def main(argv=None):
             matches.write_current(cur, Path(a.out) / "matches", matches.schedules(db, cur))
             if matches.CUP_PAGES:
                 matches.write_cups(matches.cup_ties(db), Path(a.out) / "matches")
-            if matches.MMA_PAGES:
+            if matches.MMA_PAGES and catalog.MMA_OPEN:
                 matches.write_mma(matches.mma_nights(db), Path(a.out) / "matches")
             return matches.build_pages(db)
         except Exception as exc:

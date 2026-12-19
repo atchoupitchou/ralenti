@@ -341,6 +341,10 @@ SOURCES = [
 ]
 
 SOURCES_BY_KEY = {s.key: s for s in SOURCES}
+# MMA waits for its publication (the app that knows it, /web and /tv, then the feed: the user's yes). Until then its
+# channels are not read and its nights not fetched, so the feed holds none of it; open it here.
+MMA_OPEN = False
+LIVE_SOURCES = [s for s in SOURCES if MMA_OPEN or not s.mma]
 LANGUAGES = {"en": "English", "fr": "Français", "es": "Español", "de": "Deutsch", "it": "Italiano",
              "pt": "Português", "nl": "Nederlands", "tr": "Türkçe", "ar": "العربية",
              "th": "ไทย", "vi": "Tiếng Việt", "el": "Ελληνικά", "ja": "日本語"}
