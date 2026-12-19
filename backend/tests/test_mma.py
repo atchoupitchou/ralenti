@@ -192,7 +192,7 @@ def _db(league="ufc", pages=None):
 def test_games_and_the_bout_of_a_video():
     db = _db()
     box = mma.index(db)["ufc"]
-    assert len(box["nights"]) == 2 and len(box["bouts"]) == 4  # a night six weeks away is not read yet; one without its page has no bout
+    assert len(box["nights"]) == 3 and len(box["bouts"]) == 4  # the night six weeks away is listed (the strip's « à venir »); one without its page has no bout
     got = mma.resolve(box, "ufc", "Diego Lopes vs Charles Oliveira 🚨 | UFC 335", T(13, 6), False)
     assert got[0] == "ufc:20261212-ufc-335-charles-oliveira-diego-lopes" and got[3] == ("Diego Lopes", "Charles Oliveira")
     assert got[2]["order"] == 1 and got[2]["night"]["name"] == "UFC 335"

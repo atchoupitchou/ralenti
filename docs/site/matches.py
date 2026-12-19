@@ -372,12 +372,14 @@ def where(v: dict) -> str:
     r = v.get("region")
     if not r:
         return "Partout"
+    fr_names = COUNTRY_NAMES.get("fr", {})  # every country by its name, never its code (UX, 20 Dec 2026)
     if "blocked" in r:
-        names = [COUNTRY.get(c, c) for c in r["blocked"]]
+        names = [COUNTRY.get(c) or fr_names.get(c, c) for c in r["blocked"]]
         return "Partout sauf " + join(names) if len(names) <= 3 else f"Partout sauf {len(names)} pays"
-    names = [COUNTRY.get(c, c) for c in r["allowed"]]
+    names = [COUNTRY.get(c) or fr_names.get(c, c) for c in r["allowed"]]
     if len(names) <= 3:
         return join(names)
+    names.sort(key=lambda n: (n != "France", sort_name(n)))  # France first, then the alphabet
     return f"{len(names)} pays ({', '.join(names[:3])}…)"
 
 
@@ -946,6 +948,8 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
     else:
         foot = T("footer", home=home())
     foot = foot.replace('<a href="https://www.football-data.org/">Football-Data.org</a>', credit())
+    if CREDIT and all(lg in MMA.LEAGUES for lg in CREDIT):  # no football on an MMA page
+        foot = foot.replace("Données foot :", "Données :")
     if CREDIT == ["nba"] or not CREDIT:  # no football on its pages; the hub and the team pages credit balldontlie too
         foot = foot.replace(*NBA.DATA[L])
     ld_json = "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
@@ -2974,7 +2978,8 @@ def index_page(leagues: list[dict]) -> str:
                          key=lambda n: n["date"])
         n = to_come[0] if to_come else next(n for n in x["nights"] if mma_has(n))
         soon = bool(to_come) and when(n["date"]) < now + timedelta(days=7)
-        nxt = f'{e(mma_label(lg, n["name"]))} · {e(day_mon(when(n["date"])))}' + (f' <em>{e(week_tag)}</em>' if soon else "")
+        nxt = (f'{e(mma_label(lg, n["name"]) if to_come else mw("last_night"))} · {e(day_mon(when(n["date"])))}'
+               + (f' <em>{e(week_tag)}</em>' if soon else ""))
         return (f'<a class="r" href="{P()}/match/{lg}/">{badge(lg)}<span class="rm"><b>{e(league_names(lg)[0])}</b></span>'
                 f'<span class="rn">{nxt}</span><span class="ra" aria-hidden="true">{"‹" if rtl() else "›"}</span></a>')
     if MMA_SHOWN:  # its own group, last (UX's mock-up): the line gives the next night, else the last one
@@ -3532,6 +3537,9 @@ def mma_place(n: dict, venue: bool = True) -> str:
     city = (n.get("city") or "").split(",")[0].strip()
     if city in ("Paradise", "Enterprise") and "Nevada" in (n.get("city") or ""):
         city = "Las Vegas"  # the Strip's arenas stand in these unincorporated towns; nobody looks for them there
+    city = {"New York City": "New York"}.get(city, city)
+    if L == "fr":
+        city = MMA.CITIES_FR.get(city, city)
     return ", ".join(x for x in ((n.get("venue") if venue else None), city) if x)
 
 
@@ -3617,7 +3625,7 @@ def mma_stats(n: dict, place: bool = True) -> str:
     if n["bouts"]:
         # « 13 combats, 9 combats avec résumé »; the second half only when part of the card has none
         parts.append(mplural("n_bouts", len(n["bouts"]))
-                     + (f'{TEXTS[L].get("comma", ", ") if L != "fr" else ", "}{mplural("with_hl", k)}' if 0 < k < len(n["bouts"]) else ""))
+                     + (f'{TEXTS[L].get("comma", ", ") if L != "fr" else ", "}{mw("with_hl_short", n=k)}' if 0 < k < len(n["bouts"]) else ""))
     if nv:
         parts.append(f"{nv} version{'s' if nv > 1 else ''}" if L == "fr" else plural("n_versions", nv))
     return " · ".join(parts)

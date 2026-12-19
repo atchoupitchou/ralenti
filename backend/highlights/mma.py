@@ -31,7 +31,7 @@ LEAGUES = {
 _ALIASES = {"cagewarriors": (("cage warriors", "cw"),)}
 
 DAYS_BEFORE = 75   # as far back as the feed looks (build.HISTORY_DAYS)
-DAYS_AHEAD = 21    # the nights to come: their cards are on the pages weeks before
+DAYS_AHEAD = 60    # the nights to come: their cards are on the pages weeks before (the UFC's next numbered night is often six weeks away)
 DAYS_AFTER = 21    # Oktagon posts a night's « FREE FIGHT » one by one for two weeks
 HOURS_AFTER = 6    # a night is dated at noon UTC of its day (the pages give no hour); what comes out before 18:00 is a preview
 FRESH = 4          # days around a night during which its own page is read every hour; else once a day
