@@ -75,6 +75,7 @@ spoilers spoilers_h show_everything show_everything_h spoiler_free spoiler_free_
 lang_t app_lang app_lang_auto vid_lang vid_lang_app
 welcome_ready add_leagues more_leagues_n welcome_ok
 versions_elsewhere country_line country_auto change setting_value see_other_country
+group_north_america sport_hockey sport_american_football stage_wild_card stage_divisional stage_conference stage_super_bowl
 """.split()
 
 
