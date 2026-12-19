@@ -59,6 +59,12 @@ LEAGUES = [
     # Tennis: the Australian Open's singles, men and women; the players come from the organiser's draws
     # (schedules.ao), one video per game on its own channel.
     {"key": "ao", "name": "Australian Open", "sport": "tennis", "color": "#0091D2"},
+    # MMA (the user, 19 Dec 2026: « je valide la maquette. »): each league is a competition; its nights and their
+    # cards come from Wikipedia (mma.py), a video joins a bout by its two fighters' names. In nobody's defaults.
+    {"key": "ufc", "name": "UFC", "sport": "mma", "color": "#D20A0A"},
+    {"key": "pfl", "name": "PFL", "sport": "mma", "color": "#1565C0"},
+    {"key": "oktagon", "name": "Oktagon", "sport": "mma", "color": "#F2A900"},
+    {"key": "cagewarriors", "name": "Cage Warriors", "sport": "mma", "color": "#8B1E2D"},
 ]
 LEAGUE_KEYS = [lg["key"] for lg in LEAGUES]
 
@@ -131,6 +137,8 @@ class Source:
     # A tennis channel: « X v Y Highlights | Australian Open 2026 Quarterfinal », the players matched
     # against the organiser's draws (classify.tennis, build.group_matches).
     tennis: bool = False
+    # An MMA channel: its videos are matched against the cards of its leagues' nights (classify.mma, mma.resolve).
+    mma: bool = False
 
 
 SOURCES = [
@@ -217,6 +225,22 @@ SOURCES = [
     Source("brugge", "Club Brugge", "UCr4sbmZGQY9T4p4KcknxSNw", "en", "BE", ("ucl",), this_season_only=True, only=("ucl",)),
     # Tennis: the Australian Open's own channel, two versions per singles game (3-4 and 8 min), open everywhere.
     Source("ausopen", "Australian Open", "UCeTKJSW1NTAkf27nNmjWt5A", "en", "AU", ("ao",), True, tennis=True),
+    # MMA (scope's perimetre/etudes/2026-12-18-mma.md): the leagues' own channels, and the UFC's broadcasters in
+    # the United States, France and the Netherlands (the user, 19 Dec 2026: the domestic and the foreign
+    # broadcasters; one that refuses the embedded player opens YouTube). The UFC's recent videos play in the
+    # Americas only. Oktagon's Czech and Slovak channel waits for Czech among the languages.
+    Source("ufc", "UFC", "UCvgfXK4nTYKudb0rFR6noLA", "en", "US", ("ufc",), True, mma=True),
+    Source("ufcparamount", "UFC on Paramount+", "UCS-uZIRjDlmyYHw2jUyCxzQ", "en", "US", ("ufc",), mma=True,
+           title_must=r" highlights "),  # « … | A vs. B | UFC 335 Mini Fight Highlights »; the rest is interviews and debates
+    Source("ufceurosport", "UFC op Eurosport", "UCoTDQKmywlUKKARUBYt-gSg", "nl", "NL", ("ufc",), mma=True),
+    Source("rmccombat", "RMC Sport Combat", "UCDqrC9HH1w7hyZCspmukU6A", "fr", "FR", ("ufc", "pfl"), embed=False, mma=True,
+           title_must=r" resume | best of "),  # its summaries (« … ? (Résumé) »); the rest is talk shows
+    Source("pfl", "PFL MMA", "UCPrONRG9hO1f-OrxW-WH-xg", "en", "US", ("pfl",), True, mma=True),
+    Source("pfleurope", "PFL Europe", "UCCpJFBYHhRV3crya1I9-GDQ", "en", "GB", ("pfl",), True, mma=True),
+    Source("pflmena", "PFL MENA", "UC3pBazMiNcMv5Xg1ewXT7Yw", "en", "SA", ("pfl",), True, mma=True),
+    Source("oktagonde", "OKTAGON MMA Deutschland", "UCPDA6plTpy144szEE_lAw3A", "de", "DE", ("oktagon",), True, mma=True),
+    Source("oktagonglobal", "OKTAGON MMA Global", "UC7y1hgxxuSAb-0i5WChFNrw", "en", "CZ", ("oktagon",), True, mma=True),
+    Source("cagewarriors", "Cage Warriors", "UCg5E4hWlXrJX7Ukx80941FA", "en", "GB", ("cagewarriors",), True, mma=True),
     # --- French ----------------------------------------------------------
     Source("beinfr", "beIN SPORTS France", "UCfj4kQ6_mYO5r4hzX5KloVw", "fr", "FR",
            ("bundesliga", "ligue1"), embed=False),
@@ -317,6 +341,10 @@ SOURCES = [
 ]
 
 SOURCES_BY_KEY = {s.key: s for s in SOURCES}
+# MMA waits for its publication (the app that knows it, /web and /tv, then the feed: the user's yes). Until then its
+# channels are not read and its nights not fetched, so the feed holds none of it; open it here.
+MMA_OPEN = False
+LIVE_SOURCES = [s for s in SOURCES if MMA_OPEN or not s.mma]
 LANGUAGES = {"en": "English", "fr": "Français", "es": "Español", "de": "Deutsch", "it": "Italiano",
              "pt": "Português", "nl": "Nederlands", "tr": "Türkçe", "ar": "العربية",
              "th": "ไทย", "vi": "Tiếng Việt", "el": "Ελληνικά", "ja": "日本語"}

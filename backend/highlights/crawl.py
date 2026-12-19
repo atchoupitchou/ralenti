@@ -23,7 +23,7 @@ import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 
-from .catalog import SOURCES, Source
+from .catalog import LIVE_SOURCES, SOURCES, Source
 
 log = logging.getLogger(__name__)
 
@@ -240,7 +240,7 @@ def enrich(db: sqlite3.Connection, api_key: str, max_age_days: int = 21) -> int:
 API_NET_S = 3600  # every channel's list through the API once an hour, in case its RSS lags
 
 
-def crawl(db: sqlite3.Connection, api_key: str | None = None, sources=SOURCES, pages: int = 1) -> dict:
+def crawl(db: sqlite3.Connection, api_key: str | None = None, sources=LIVE_SOURCES, pages: int = 1) -> dict:
     done = {r[0] for r in db.execute("SELECT source FROM backfilled")}
     now = int(time.time())
     until = now - BACKFILL_DAYS * 86400

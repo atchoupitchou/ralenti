@@ -159,7 +159,7 @@ internal fun languagesOf(state: UiState): List<Pair<String, String>> {
 // ---------- Pickers, shared by the first-run steps and Settings ----------
 
 /** The sports in the order the pickers list them; a sport not listed here comes after. */
-private val SPORT_ORDER = listOf("football", "basketball", "rugby", "tennis")
+private val SPORT_ORDER = listOf("football", "basketball", "rugby", "tennis", "mma")
 
 @Composable
 fun sportName(sport: String): String = when (sport) {
@@ -167,6 +167,7 @@ fun sportName(sport: String): String = when (sport) {
     "basketball" -> stringResource(R.string.sport_basketball)
     "rugby" -> stringResource(R.string.sport_rugby)
     "tennis" -> stringResource(R.string.sport_tennis)
+    "mma" -> stringResource(R.string.sport_mma)
     else -> sport.replaceFirstChar { it.uppercase() }
 }
 

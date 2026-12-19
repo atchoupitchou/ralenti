@@ -19,6 +19,7 @@ const val LONG_FROM = 10 * 60
 fun Context.fmtLabel(f: String, dur: Int? = null, football: Boolean = true): String = getString(
     when {
         f == "condensed" -> R.string.fmt_condensed
+        f == "full" -> R.string.fmt_full  // MMA: « Le combat entier »
         !football -> if (dur?.let { it < LONG_FROM } ?: (f == "short")) R.string.fmt_hl_short else R.string.fmt_hl_long
         f == "short" -> R.string.fmt_short
         else -> R.string.fmt_extended
@@ -100,6 +101,42 @@ fun Context.localized(s: dev.highlights.tv.UiState): dev.highlights.tv.UiState {
     return s.copy(allFeed = f.copy(leagues = f.leagues.map { lg -> LEAGUE_NAMES[lg.key]?.let { lg.copy(name = getString(it)) } ?: lg }))
 }
 
+/** What a card says of its game beside the day: tennis's round and draw, MMA's night and weight class. */
+fun Context.gameLine(m: dev.highlights.tv.data.Match): String? = tennisLine(m) ?: mmaLine(m)
+
+/** An MMA bout's night and weight class, « UFC 335 · Poids légers »; for the night's own entry, « La soirée ». */
+const val MMA_LINE = 28
+
+fun Context.mmaLine(m: dev.highlights.tv.data.Match, league: String? = null, night: Boolean = true, card: Boolean = false): String? {
+    val e = m.event ?: return null
+    if (e.night) return getString(R.string.mma_night)
+    val weight = when (e.weight) {
+        "ATOMWEIGHT" -> R.string.w_atomweight; "STRAWWEIGHT" -> R.string.w_strawweight
+        "FLYWEIGHT" -> R.string.w_flyweight; "BANTAMWEIGHT" -> R.string.w_bantamweight
+        "FEATHERWEIGHT" -> R.string.w_featherweight; "LIGHTWEIGHT" -> R.string.w_lightweight
+        "WELTERWEIGHT" -> R.string.w_welterweight; "MIDDLEWEIGHT" -> R.string.w_middleweight
+        "LIGHT_HEAVYWEIGHT" -> R.string.w_light_heavyweight; "HEAVYWEIGHT" -> R.string.w_heavyweight
+        "CATCHWEIGHT" -> R.string.w_catchweight; else -> null
+    }
+    // night = false: under a row that already names the night (a league's view), the weight class alone (UX).
+    val w = weight?.let(::getString)
+    val name = nightName(e.name, league)
+    // Under a card ([card]) the line holds 28 letters: past that the French class loses « Poids », « Fight Night ·
+    // Mi-lourds » (UX); the screens with room keep the whole class.
+    val shortW = if (card && night && w != null && name.length + 3 + w.length > MMA_LINE && w.startsWith("Poids "))
+        w.removePrefix("Poids ").replaceFirstChar(Char::uppercase) else w
+    return listOfNotNull("\u2068$name\u2069".takeIf { night }, shortW).joinToString(" · ").ifEmpty { null }
+}
+
+/** A night's name where space is short: « UFC Fight Night: Adesanya vs. Kopylov » is « UFC Fight Night » (the
+ *  card's title names the two), and « Fight Night » in a row of the league [league] (« UFC » is said already; a
+ *  numbered night keeps its whole name, « UFC 335 », « PFL MENA 12 »). */
+fun nightName(name: String, league: String? = null): String {
+    val head = name.substringBefore(":").trim()
+    val rest = league?.let { head.removePrefix("$it ").takeIf { r -> r != head } } ?: return head
+    return if (rest.none(Char::isDigit) && rest.contains(' ')) rest else head
+}
+
 /** A tennis game's round and draw, « Quart de finale · Dames »: the cards' line, where the channel would be (UX). */
 fun Context.tennisLine(m: dev.highlights.tv.data.Match): String? {
     val draw = when (m.draw) { "MS" -> R.string.draw_ms; "WS" -> R.string.draw_ws; else -> return null }
@@ -136,7 +173,8 @@ fun Context.matchDate(m: dev.highlights.tv.data.Match): String {
         else -> Triple(abbr(Locale.ENGLISH), if (us) f("M/d") else f("d/M"),
             if (us) f("h:mm a", Locale.US) else f("H:mm"))
     }
-    return if (m.kickoff == null) "$day $date" else "$day $date $time"
+    // MMA: the night's day, the pages give no hour.
+    return if (m.kickoff == null || m.event != null) "$day $date" else "$day $date $time"
 }
 
 /** "Today", "Yesterday", else "Wednesday 3 December" in the TV's language. */
@@ -156,6 +194,9 @@ fun Context.dayLabel(epochSec: Long): String {
 
 /** "Matchday 13", "League phase · Matchday 5", "First round · Celtics – Heat", "Week of 1 December". */
 fun Context.roundLabel(m: dev.highlights.tv.data.Match, league: dev.highlights.tv.data.League?): String {
+    // MMA: the night and its day, « UFC 335 · SAM 12/12 », « Fight Night · SAM 5/12 » (UX: the whole bill would
+    // repeat the names of the card below).
+    m.event?.let { return nightName(it.name, league?.name) + " · " + matchDate(m) }
     val r = m.round
     val md = r?.md?.let { getString(R.string.round_md, it) }
     val stage = r?.stage?.let { s ->
@@ -220,6 +261,7 @@ fun sides(m: dev.highlights.tv.data.Match) = if (awayFirst(m)) listOf(1, 0) else
 
 /** « PSG vs Lyon », « Lakers @ Timberwolves »; short: the names the cards use. */
 fun versus(m: dev.highlights.tv.data.Match, sep: String = "vs", short: Boolean = false): String {
+    if (m.isNight) return (if (arabic()) "\u200f" else "") + "\u2068${m.home}\u2069"  // a night: its name alone
     val h = if (short) m.homeShort else m.home
     val a = if (short) m.awayShort else m.away
     return if (awayFirst(m)) versus(a, h, "@") else versus(h, a, sep)

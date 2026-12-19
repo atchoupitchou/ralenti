@@ -2,6 +2,29 @@
  "_comment": "Ralenti's changelog: one entry per public version (x.y), newest first; its fixes (x.y.z) are listed in releases and told in its notes. The first paragraph is what the update screen shows. The feed workflow publishes it as ralenti.app/changelog.json and takes version.json's notes from it. A fix with something to tell has its own short notes under fixes (x.y.z → language → text): the update screen shows them instead of the x.y's.",
  "versions": [
   {
+   "version": "0.26",
+   "releases": [
+    "0.26.0"
+   ],
+   "date": "2026-12-20",
+   "notes": {
+    "fr": "Le MMA arrive : UFC, PFL, Oktagon et Cage Warriors, à ajouter dans les Réglages. Chaque soirée dans l’ordre de sa carte, de « La soirée » aux combats, avec « Le combat entier » quand la ligue le publie.",
+    "en": "MMA is here: the UFC, the PFL, Oktagon and Cage Warriors, to add in Settings. Each event in the order of its card, from « The event » to the bouts, with « Full fight » when the league posts it.",
+    "de": "MMA ist da: UFC, PFL, Oktagon und Cage Warriors, in den Einstellungen hinzuzufügen. Jeder Kampfabend in der Reihenfolge seiner Fight Card, von « Der Kampfabend » bis zu den Kämpfen, mit « Der ganze Kampf », wenn die Liga ihn veröffentlicht.",
+    "es": "Llega el MMA: UFC, PFL, Oktagon y Cage Warriors, para añadir en Ajustes. Cada velada en el orden de su cartelera, de « La velada » a los combates, con « El combate entero » cuando la liga lo publica.",
+    "it": "Arrivano le MMA: UFC, PFL, Oktagon e Cage Warriors, da aggiungere nelle Impostazioni. Ogni serata nell’ordine della sua card, da « La serata » agli incontri, con « L’incontro intero » quando la lega lo pubblica.",
+    "pt": "O MMA chegou: UFC, PFL, Oktagon e Cage Warriors, para adicionar nas Definições. Cada evento pela ordem do seu cartaz, de « O evento » aos combates, com « O combate inteiro » quando a liga o publica.",
+    "pt-BR": "O MMA chegou: UFC, PFL, Oktagon e Cage Warriors, para adicionar nas Configurações. Cada evento na ordem do seu card, de « O evento » às lutas, com « A luta completa » quando a liga a publica.",
+    "th": "MMA มาแล้ว: UFC, PFL, Oktagon และ Cage Warriors เพิ่มได้ในการตั้งค่า แต่ละรายการเรียงตามลำดับการ์ด ตั้งแต่ไฮไลท์ทั้งรายการไปจนถึงแต่ละคู่ พร้อมไฟต์เต็มเมื่อลีกเผยแพร่",
+    "vi": "MMA đã có: UFC, PFL, Oktagon và Cage Warriors, thêm trong Cài đặt. Mỗi sự kiện theo thứ tự fight card, từ video cả sự kiện đến từng trận, kèm trận đấu đầy đủ khi giải đăng.",
+    "ja": "MMAが加わりました：UFC、PFL、Oktagon、Cage Warriors。設定で追加できます。各大会はカード順に、大会全体のハイライトから各試合まで。リーグが公開していればフルファイトも。",
+    "nl": "MMA is er: UFC, PFL, Oktagon en Cage Warriors, toe te voegen in Instellingen. Elk evenement in de volgorde van zijn fight card, van het hele evenement tot de gevechten, met het volledige gevecht wanneer de bond het plaatst.",
+    "tr": "MMA geldi: UFC, PFL, Oktagon ve Cage Warriors, Ayarlar’dan eklenir. Her gece kart sırasıyla, gecenin özetinden dövüşlere, lig yayımladığında dövüşün tamamıyla.",
+    "el": "Το MMA έφτασε: UFC, PFL, Oktagon και Cage Warriors, για προσθήκη στις Ρυθμίσεις. Κάθε βραδιά με τη σειρά της κάρτας της, από τα στιγμιότυπα όλης της βραδιάς ως τους αγώνες, με ολόκληρο τον αγώνα όταν τον δημοσιεύει η διοργάνωση.",
+    "ar": "وصلت الفنون القتالية المختلطة: UFC و PFL و Oktagon و Cage Warriors، تُضاف من الإعدادات. كل أمسية بترتيب بطاقتها، من ملخص الأمسية إلى النزالات، مع النزال كاملًا حين تنشره الرابطة."
+   }
+  },
+  {
    "version": "0.25",
    "releases": [
     "0.25.0"

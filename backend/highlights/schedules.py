@@ -30,7 +30,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-from . import cups
+from . import cups, mma
 from .matches import EXT_PAGES, ensure_schema, team_key
 
 log = logging.getLogger(__name__)
@@ -477,6 +477,8 @@ def _key(league: str, names: list) -> str | None:
         name = names[0] or ""
         open_side = re.search(r"\b(?:or|ou)\b|^(?:winners?|vainqueur|loser)\b|\bmatch \d+\b", name, re.I)
         return None if not name or open_side else cups.key(league, name)
+    if league in mma.LEAGUES:  # a fighter: his name's slug; the night's own row has none
+        return f"mma:{mma.slug(names[0])}" if names[0] else None
     if league in ("j1", "nba", "ao"):
         return names[0]  # j1() and ao() give the key itself, balldontlie the NBA's abbreviations (ours)
     lg = "ucl" if league in ("uel", "uecl") else league  # club cups: "league:KEY", as for the Champions League
@@ -506,6 +508,8 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
         jobs["ao"] = lambda: ao(nowdt)
     for cup in cups.CUPS:  # Wikipedia's season pages: five calls an hour
         jobs[cup] = lambda cup=cup: cups.games(db, cup, nowdt)
+    for lg in mma.LEAGUES if catalog.MMA_OPEN else ():  # Wikipedia's lists of nights, and the pages of the nights around today
+        jobs[lg] = lambda lg=lg: mma.games(db, lg, nowdt)
     if _balldontlie_key():  # until the key is there, the NBA keeps making its games from the titles
         # Once a day as far back as the feed looks (HISTORY_DAYS, and a week for the last videos), every hour
         # the last three days: the games stay in ext_matches.
@@ -559,8 +563,9 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
                        (f"{league}:{gid}", league, kickoff, md, stage, hk, ak, now, status, sh, sa,
                         home[-1] or home[0], away[-1] or away[0], details))
             stored += 1
-        if league in cups.CUPS:
-            # A tie's id is made of its clubs: once « Lens or Nice » is decided, the row it had goes.
+        if league in cups.CUPS or league in mma.LEAGUES:
+            # A tie's id is made of its clubs: once « Lens or Nice » is decided, the row it had goes. A bout's
+            # too: a fighter replaced the week before leaves no row behind.
             missed = set()
             db.execute("DELETE FROM ext_matches WHERE league=? AND updated<?", (league, now))
         if missed:

@@ -37,6 +37,7 @@ from team_texts import TT  # noqa: E402  the team pages' texts, every language
 import eta_texts as ETA  # noqa: E402  « en français : tous les matchs, …, par DAZN » (UX, 17 Dec 2026)
 import cup_texts as CUP  # noqa: E402  the national cups: names, rounds, words (ux/maquettes/coupes)
 import nba as NBA  # noqa: E402  the NBA: nights, franchises, standings (UX, 16 Dec 2026)
+import mma_texts as MMA  # noqa: E402  MMA: weight classes, results, the nights' words (ux/maquettes/mma)
 
 # The language being written, set by set_lang() for each pass of build(): "fr" under /match/, "en" under
 # /en/match/ (the same slugs). French pages answer "where can I watch it from France"; English ones say
@@ -105,6 +106,8 @@ def sides(g: dict, league: str = "") -> tuple[str, str]:
 def vs(g: dict, league: str = "") -> str:
     """« Rennes – Monaco », « Lakers @ Timberwolves »."""
     a, b = sides(g, league)
+    if (league or g.get("league")) in MMA.LEAGUES:  # the sport's own word, in every language (UX, 19 Dec 2026)
+        return f'{g[a]["name"]} vs {g[b]["name"]}'
     return f'{g[a]["name"]}{" @ " if a == "away" else " – "}{g[b]["name"]}'
 
 
@@ -165,7 +168,7 @@ SCORE_SOURCES = {"football-data.org": ("Football-Data.org", "https://www.footbal
                  "wikipedia.org": ("Wikipedia (CC BY-SA)", "https://en.wikipedia.org/")}
 LEAGUE_SOURCE = {"uel": "uefa.com", "uecl": "uefa.com", "unl": "uefa.com", "mls": "mlssoccer.com", "saudi": "spl.com.sa",
                  "j1": "j-league.or.jp", "superlig": "tff.org", "nba": "balldontlie.io",
-                 **{cup: "wikipedia.org" for cup in CUP.CUPS}}  # else football-data.org
+                 **{cup: "wikipedia.org" for cup in CUP.CUPS}, **{lg: "wikipedia.org" for lg in MMA.LEAGUES}}  # else football-data.org
 CREDIT: list[str] = []  # the leagues of the page being written (none: every source, as on the hub and the team pages)
 
 
@@ -188,6 +191,8 @@ def de(the: str) -> str:
 def league_names(league: str) -> tuple[str, str]:
     """The league's name and the same with its article: ("Eredivisie", "l’Eredivisie"), in English
     ("Eredivisie", "the Eredivisie")."""
+    if league in MMA.LEAGUES:
+        return MMA.TEXTS[L]["names"][league]
     if L != "fr":
         if league in CUP.CUPS:
             return CUP.NAMES[L][league]
@@ -229,7 +234,9 @@ def fmt_name(v: dict, league: str = "") -> str:
     The other sports have no goals to show: « Le résumé court » under ten minutes, « Le résumé long »
     from ten, and « Le match condensé » stays (the user, 17 Dec 2026)."""
     f = v.get("fmt")
-    if league in NO_GOALS and f != "condensed":
+    if league in MMA.LEAGUES and f == "full":  # « Le combat entier », MMA's own (the user, 19 Dec 2026)
+        return MMA.TEXTS[L]["full"]
+    if (league in NO_GOALS and f != "condensed") or league in MMA.LEAGUES:
         # On the minute the page shows (minutes()), so that the word and the length never disagree (UX).
         short = round(v["dur"] / 60) < LONG_FROM // 60 if v.get("dur") else f == "short"
         return FMT["hl_short" if short else "hl_long"]
@@ -365,12 +372,14 @@ def where(v: dict) -> str:
     r = v.get("region")
     if not r:
         return "Partout"
+    fr_names = COUNTRY_NAMES.get("fr", {})  # every country by its name, never its code (UX, 20 Dec 2026)
     if "blocked" in r:
-        names = [COUNTRY.get(c, c) for c in r["blocked"]]
+        names = [COUNTRY.get(c) or fr_names.get(c, c) for c in r["blocked"]]
         return "Partout sauf " + join(names) if len(names) <= 3 else f"Partout sauf {len(names)} pays"
-    names = [COUNTRY.get(c, c) for c in r["allowed"]]
+    names = [COUNTRY.get(c) or fr_names.get(c, c) for c in r["allowed"]]
     if len(names) <= 3:
         return join(names)
+    names.sort(key=lambda n: (n != "France", sort_name(n)))  # France first, then the alphabet
     return f"{len(names)} pays ({', '.join(names[:3])}…)"
 
 
@@ -898,6 +907,7 @@ def crumbs_nav(items: list[tuple[str, str | None]]) -> str:
     return f'<nav class="crumbs" aria-label="{"Fil d’Ariane" if L == "fr" else T("crumbs")}"><ol>{"".join(li)}</ol></nav>'
 
 
+MMA_SHOWN: list[dict] = []  # the MMA leagues with a page, for the hub
 SHARED: dict[str, str] = {}  # the shared files' paths under the site → their content
 
 
@@ -938,6 +948,8 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
     else:
         foot = T("footer", home=home())
     foot = foot.replace('<a href="https://www.football-data.org/">Football-Data.org</a>', credit())
+    if CREDIT and all(lg in MMA.LEAGUES for lg in CREDIT):  # no football on an MMA page
+        foot = foot.replace("Données foot :", "Données :")
     if CREDIT == ["nba"] or not CREDIT:  # no football on its pages; the hub and the team pages credit balldontlie too
         foot = foot.replace(*NBA.DATA[L])
     ld_json = "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
@@ -1209,6 +1221,9 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
     when_line = f'{day}{ttime(league, m, "long", e(kickoff(m["date"])))}'
     if is_night(m):  # « nuit du samedi 12 au dimanche 13 décembre, 02:00 »: not looked for the evening before (UX)
         when_line = f'{e(night_long(m))}, {ttime(league, m, "hm", hm(d))}{tz_label()}'
+    fight = m.get("mma")  # an MMA bout: its night for a round, its result for a score
+    if fight:
+        when_line = e(mma_sub(m))
 
     official = [v for v in m["videos"] if v.get("official")]
     if fr:
@@ -1286,11 +1301,14 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
     checked = [v.get("region_checked") or m.get("checked") for v in vids]
     checked_on = datetime.fromtimestamp(min(c for c in checked if c), timezone.utc).astimezone(tz()) if any(checked) else None
 
-    rl = round_label(m)
+    rl = "" if fight else round_label(m)
     crumbs = [("Ralenti", home_url()), (explore(), f"{P()}/match/"),
               (lname, f"{P()}/match/{league}/" if listed else None),
               (phase_strip(rl),
                f"{P()}/match/{league}/#{anchor(rl)}" if listed and anchor(rl) in (rounds_shown or ()) else None), (name, None)]
+    if fight:
+        crumbs[3] = (mma_short(fight["night"]["name"]), f"{P()}/match/{league}/#{fight['night']['slug']}")
+        crumbs[4] = (f"{MMA_SURNAME(m['home']['name'])} vs {MMA_SURNAME(m['away']['name'])}", None)
     if fr:
         head = ("<th>Version</th><th>Langue</th><th>Durée</th><th>Où elle passe</th>")
         checked_p = (f'Pays vérifiés le {long_date(checked_on)}. Une chaîne peut changer ses restrictions ou retirer une vidéo.'
@@ -1302,23 +1320,25 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
         checked_p = T("checked", date=long_date(checked_on)) if checked_on else ""
         cta, h1 = e(T("cta_match", the=the)), e(T("h1", name=name))
         all_v, disc = T("all_versions", n=len(vids)), T("discover")
-    linked = f'{team_link(league, m[first])}{" @ " if at else " – "}{team_link(league, m[second])}'
+    linked = e(name) if fight else f'{team_link(league, m[first])}{" @ " if at else " – "}{team_link(league, m[second])}'
     h1 = h1.replace(e(name), linked, 1) if e(name) in h1 else h1
     body = f"""{crumbs_nav(crumbs)}
 <h1>{h1.replace(" – ", "\u00a0– ").replace(" @ ", "\u00a0@ ")}</h1>
 {f'<p class="score">{score(s["home"], s["away"], " @ " if at else " – ")}</p>' if s else ''}
 {f'<p class="thru">{e(through_line(m, league))}</p>' if through_line(m, league) else ''}
-<p class="sub">{e(lname)} · {when_line}</p>
+{f'<p class="res">{e(mma_result(fight["bout"], long=True))}</p>' if fight and mma_result(fight["bout"], long=True) else ''}
+<p class="sub">{when_line if fight else f"{e(lname)} · {when_line}"}</p>
 {here_html}
-{facts(m, league, nxt or {})}
+{mma_facts(m) if fight else facts(m, league, nxt or {})}
 <h2>{all_v}</h2>
 <p>{summary(m, e(name))}</p>
 <table><thead><tr>{head}</tr></thead>
 <tbody>{''.join(rows)}</tbody></table>
 {f'<p class="muted" style="margin-top:.8rem;font-size:.85rem">{checked_p}</p>' if checked_p else ''}
 <div class="cta"><span>{cta}</span><a class="btn" href="{home_url()}">{disc}</a></div>
-<style>{LEAGUE_CSS}{ROUND_CSS}</style>
-{('<div class="nba">' + round_box(m, league, neighbours, current or []) + "</div>") if league == "nba" else
+<style>{LEAGUE_CSS}{ROUND_CSS}{MMA_CSS if fight else ""}</style>
+{mma_night_box(league, fight["night"], me=fight["bout"]) if fight else
+ ('<div class="nba">' + round_box(m, league, neighbours, current or []) + "</div>") if league == "nba" else
   round_box(m, league, neighbours, current or [])}"""
 
     # Google's Events report wants a place and a date on every event (Search Console, 10 Dec 2026):
@@ -2705,6 +2725,8 @@ BADGES = {"ligue1": ("L1", "#091C3E", "France"), "epl": ("PL", "#3D195B", "Angle
           "superlig": ("SL", "#E30A17", "Turquie"), "mls": ("MLS", "#001F5B", "États-Unis"),
           "saudi": ("SPL", "#00843D", "Arabie saoudite"), "j1": ("J1", "#E60012", "Japon"),
           "nba": ("NBA", "#1D428A", "États-Unis"),
+          "ufc": ("UFC", "#D20A0A", "MMA"), "pfl": ("PFL", "#1565C0", "MMA"), "oktagon": ("OKT", "#F2A900", "MMA"),
+          "cagewarriors": ("CW", "#8B1E2D", "MMA"),
           "cdf": ("CdF", "#0B2A6F", "France"), "facup": ("FA", "#C8102E", "Angleterre"),
           "carabao": ("EFL", "#00A651", "Angleterre"), "copadelrey": ("CdR", "#B8001F", "Espagne"),
           "coppaitalia": ("CI", "#00704A", "Italie"), "pokal": ("DFB", "#1A8F3C", "Allemagne")}
@@ -2855,10 +2877,10 @@ def index_page(leagues: list[dict]) -> str:
     followed = len(APP_LEAGUES)
     # One line (UX's « sommaire »): the competitions here beside those the app follows, the games, how fresh.
     if fr:
-        syn = (f'<p class="syn2">{len(leagues)} compétition{"s" if len(leagues) > 1 else ""} · l’appli en suit {followed} · '
+        syn = (f'<p class="syn2">{len(leagues) + len(MMA_SHOWN)} compétitions · l’appli en suit {followed} · '
                f'<b>{n_games} matchs</b> · mis à jour toutes les 15 min</p>')
     else:
-        syn = (f'<p class="syn2">{plural("comp_here", len(leagues), k=followed)} · <b>{plural("n_games", n_games)}</b> · '
+        syn = (f'<p class="syn2">{plural("comp_here", len(leagues) + len(MMA_SHOWN), k=followed)} · <b>{plural("n_games", n_games)}</b> · '
                f'{T("updated")}</p>')
 
     # Every club, for the finder, first (the user via UX): its page, its competitions under its name.
@@ -2885,10 +2907,23 @@ def index_page(leagues: list[dict]) -> str:
               # a cup under its other names too: « Copa del Rey », « Pokal » find « Coupe du Roi », « Coupe d'Allemagne » (UX)
               [[n, "name"] for n in CUP.OTHER.get(x["league"], []) if n != league_names(x["league"])[0]])
              for x in leagues]
-    clubs = clubs + comps
+    # MMA: its leagues, and every fighter with a bout's page; no page per fighter (the user, 19 Dec 2026), the link
+    # opens his league with the filter filled.
+    comps += [(league_names(x["league"])[0], "", x["league"], "MMA", []) for x in MMA_SHOWN]
+    fighters: dict[tuple, str] = {}
+    for x in MMA_SHOWN:
+        for g in x["games"]:
+            for side in ("home", "away"):
+                bare = g[side]["name"].strip("\u2068\u2069")
+                fighters.setdefault((x["league"], bare), g[side]["name"])
+    from urllib.parse import quote
+    clubs = clubs + comps + [(name, "", f"{P()}/match/{lg}/?q={quote(bare)}", league_names(lg)[0], [])
+                             for (lg, bare), name in sorted(fighters.items(), key=lambda kv: norm_name(kv[0][1]))]
     # A short placeholder that fits beside the title and on a phone (UX); the label keeps the whole sentence.
     find_l, find_ph = (("Cherche ton équipe ou ta compétition", "⌕ Équipe ou compétition…")
                        if fr else (T("find_any"), "⌕ " + T("find_short")))
+    if MMA_SHOWN:  # it finds a fighter too
+        find_ph = "⌕ " + mw("find_short")
     # Nothing found: one quiet line where the list would open, read out by screen readers (UX, the user, 13 Dec).
     find_none = "Aucun club ni compétition ne s’appelle ainsi" if fr else T("find_none")
     find = (f'<div class="find" hidden data-base="{P()}" data-none="{e(find_none)}" data-teams="{e(json.dumps([list(c) for c in clubs], ensure_ascii=False))}">'
@@ -2939,6 +2974,20 @@ def index_page(leagues: list[dict]) -> str:
             mine = any(x in near for x in xs)
             groups.append(f'<div class="cg{" home" if mine else ""}"><h2 class="grp">{e(titles[g])}</h2>'
                           + "".join(line(x) for x in xs) + "</div>")
+    def mma_line(x: dict) -> str:
+        lg = x["league"]
+        to_come = sorted((n for n in x["nights"] if not mma_has(n) and when(n["date"]) > now - timedelta(hours=12)),
+                         key=lambda n: n["date"])
+        n = to_come[0] if to_come else next(n for n in x["nights"] if mma_has(n))
+        soon = bool(to_come) and when(n["date"]) < now + timedelta(days=7)
+        nxt = (f'{e(mma_label(lg, n["name"]) if to_come else mw("last_night"))} · {e(day_mon(when(n["date"])))}'
+               + (f' <em>{e(week_tag)}</em>' if soon else ""))
+        return (f'<a class="r" href="{P()}/match/{lg}/">{badge(lg)}<span class="rm"><b>{e(league_names(lg)[0])}</b></span>'
+                f'<span class="rn">{nxt}</span><span class="ra" aria-hidden="true">{"‹" if rtl() else "›"}</span></a>')
+    if MMA_SHOWN:  # its own group, last (UX's mock-up): the line gives the next night, else the last one
+        order = list(MMA.LEAGUES)
+        groups.append('<div class="cg"><h2 class="grp">MMA</h2>'
+                      + "".join(mma_line(x) for x in sorted(MMA_SHOWN, key=lambda x: order.index(x["league"]))) + "</div>")
     table = f'<nav class="toc" aria-label="{e(explore())}">' + "".join(groups) + "</nav>"
     week = ""
 
@@ -3380,6 +3429,336 @@ TEAM_RANK: dict[str, list[tuple[int, str, str]]] = {}  # league -> its clubs (vi
 POSTS: list[dict] = []  # the French pass's match pages, for --posts
 
 
+# ---------- MMA: a league's nights, a bout's page (ux/maquettes/mma, validated by the user 19 Dec 2026) ----------
+
+MMA_CSS = """
+.pp{display:inline-block;font-size:.68rem;border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:0 .45rem;margin:0 .35rem;vertical-align:.1em;white-space:nowrap;font-weight:400}
+.g.fg{grid-template-columns:1fr}
+.g.fg .r{grid-template-columns:7.2rem 1fr auto 1fr 3.2rem}
+.g.fg .r .t{font-size:.76rem;line-height:1.25}
+.g.fg .r .s{font:600 .78rem/1.2 Barlow,sans-serif;min-width:5.6rem;padding:.3rem .5rem;text-align:center}
+.g.fg .r.no{opacity:.55}
+.g.fg .r.main{background:var(--panel);border-radius:10px}
+.g.fg .r.main .h,.g.fg .r.main .a2{font-size:1.05rem}
+.ch3{font:600 .78rem Barlow,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:1.1rem 0 .2rem}
+.evv{display:flex;gap:.8rem;align-items:center;background:var(--panel);border-radius:12px;padding:.6rem .8rem;margin:.6rem 0;text-decoration:none;color:#dfe7e2;font-size:.9rem}
+.evv img{flex:0 0 96px;width:96px;height:54px;object-fit:cover;border-radius:6px;background:#26322b}
+.evv b{color:#fff}.evv small{display:block;color:var(--muted)}
+.blk{font-size:.86rem;border:1px solid #ffffff24;border-radius:10px;padding:.55rem .8rem;margin:.8rem 0;color:#dfe7e2}
+.blk b{color:#fff}
+.res{font:600 1.05rem Barlow,sans-serif;color:#fff;margin:.35rem 0 .3rem}
+details.rest{font-size:.84rem;color:var(--muted);margin:.5rem 0}
+details.rest summary{cursor:pointer;list-style:none}details.rest summary::-webkit-details-marker{display:none}
+details.rest summary u{color:var(--accent);text-decoration:none}
+details.rest[open] summary{margin-bottom:.3rem}
+.fg .r[hidden]{display:none}
+@media(max-width:640px){.g.fg .r{grid-template-columns:1fr auto 1fr 2.4rem}.g.fg .r .t{grid-column:1/-1;display:block;padding:.25rem 0 0}.g.fg .r .s{min-width:4.6rem}}
+"""
+# The fighter filter: the bouts whose names hold what is typed; a folded night with one opens, the rest of a card too.
+MMA_JS = """(function () {
+  var box = document.querySelector(".tf input"); if (!box) return;
+  function norm(s) { return s.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase(); }
+  function run() {
+    var q = norm(box.value.trim());
+    document.querySelectorAll(".fg .r").forEach(function (r) { r.hidden = !!q && norm(r.getAttribute("data-n") || "").indexOf(q) < 0; });
+    document.querySelectorAll("details.old, details.rest").forEach(function (d) {
+      if (q) { if (d.querySelector(".fg .r:not([hidden])")) d.open = true; }
+    });
+    document.querySelectorAll(".rd, details.old").forEach(function (n) {
+      n.style.display = q && !n.querySelector(".fg .r:not([hidden])") ? "none" : "";
+    });
+  }
+  box.addEventListener("input", run);
+  var q = new URLSearchParams(location.search).get("q");  // from the hub's finder: a fighter's name
+  if (q) { box.value = q; run(); }
+})();"""
+
+
+def mw(key: str, **kw) -> str:
+    v = MMA.TEXTS[L][key]
+    return v.format(**kw) if kw else v
+
+
+def mplural(key: str, n: int) -> str:
+    forms = MMA.TEXTS[L][key]
+    if len(forms) == 4:  # Arabic: 1, 2, 3 to 10, 11 and more
+        return forms[0 if n == 1 else 1 if n == 2 else 2 if 3 <= n % 100 <= 10 else 3].format(n=n)
+    return forms[0 if n == 1 else 1].format(n=n)
+
+
+def MMA_SURNAME(name: str) -> str:
+    """« Lopes » of « Diego Lopes », « Cortes-Acosta », « Machado Garry » kept short: the last word."""
+    last = name.strip("\u2068\u2069").split()[-1:] or [name]
+    return f"\u2068{last[0]}\u2069" if rtl() else last[0]
+
+
+def mma_short(name: str) -> str:
+    """« UFC Fight Night: Adesanya vs. Kopylov » -> « UFC Fight Night » where the names are said beside it."""
+    bare = name.strip("\u2068\u2069").split(":")[0].strip()
+    return f"\u2068{bare}\u2069" if rtl() else bare
+
+
+def mma_label(league: str, name: str) -> str:
+    """On its league's own page « UFC Fight Night » is « Fight Night » (« UFC » is the page's title); a numbered
+    night keeps its name, « UFC 335 », « PFL MENA 12 » (as the app does)."""
+    head = mma_short(name).strip("\u2068\u2069")
+    rest = head.removeprefix(league_names(league)[0].strip("\u2068\u2069") + " ")
+    out = rest if rest != head and " " in rest and not any(c.isdigit() for c in rest) else head
+    return f"\u2068{out}\u2069" if rtl() else out
+
+
+def wd_day_mon(d: datetime) -> str:
+    """« sam. 12 déc. », « Sat 12 Dec »."""
+    return (f"{day_short(d)} {day_mon(d)}" if L == "fr" else
+            T("wd_day_mon", wd=day_short(d), d=d.day, mon=short_month(d)))
+
+
+def mma_weight(b: dict) -> str:
+    w = MMA.TEXTS[L]["weights"].get(b.get("weight") or "", "")
+    return f'{w} {mw("women")}'.strip() if b.get("women") else w
+
+
+def mma_result(b: dict, long: bool = False) -> str:
+    """« KO · R2 » on a card's line; under a bout's title « Vainqueur : Diego Lopes · KO · round 1 (0:58) »."""
+    r = b.get("result")
+    if not r:
+        return ""
+    how = MMA.TEXTS[L]["how"].get(r.get("how"), "")
+    finish = r.get("how") in ("KO", "SUB", "DQ")
+    if not long:
+        return " · ".join(x for x in (how, f"R{r['round']}" if finish and r.get("round") else "") if x)
+    parts = [mw("winner", name=b[r["won"]])] if r.get("won") else []
+    parts.append(how)
+    if finish and r.get("round"):
+        parts.append(mw("round", n=r["round"]) + (f" ({r['time']})" if r.get("time") else ""))
+    return " · ".join(x for x in parts if x)
+
+
+def mma_place(n: dict, venue: bool = True) -> str:
+    """« T-Mobile Arena, Paradise » or the city alone: the first part of « Paradise, Nevada, United States »."""
+    city = (n.get("city") or "").split(",")[0].strip()
+    if city in ("Paradise", "Enterprise") and "Nevada" in (n.get("city") or ""):
+        city = "Las Vegas"  # the Strip's arenas stand in these unincorporated towns; nobody looks for them there
+    city = {"New York City": "New York"}.get(city, city)
+    if L == "fr":
+        city = MMA.CITIES_FR.get(city, city)
+    return ", ".join(x for x in ((n.get("venue") if venue else None), city) if x)
+
+
+def mma_sub(m: dict) -> str:
+    """« UFC 335 · combat principal · poids légers, pour le titre · samedi 12 décembre 2026 »."""
+    n, b = m["mma"]["night"], m["mma"]["bout"]
+    w = mma_weight(b)
+    if w and b.get("title"):
+        w += TEXTS[L].get("comma", ", ") if L != "fr" else ", "
+        w += mw("for_title")
+    return " · ".join(x for x in (mma_short(n["name"]), mw("main_event") if b["order"] == 1 else "", w,
+                                  long_date(when(n["date"]))) if x)
+
+
+def mma_facts(m: dict) -> str:
+    n, b = m["mma"]["night"], m["mma"]["bout"]
+    rows = []
+    w = mma_weight(b)
+    if w:
+        rows.append((mw("category"), w + (f" · {mw('for_title')}" if b.get("title") else "")))
+    r = b.get("result") or {}
+    res = " · ".join(x for x in (MMA.TEXTS[L]["how"].get(r.get("how"), ""),
+                                 (mw("round", n=r["round"]) + (f" ({r['time']})" if r.get("time") else "")) if r.get("round") else "") if x)
+    if res:
+        rows.append((mw("result"), res))
+    if mma_place(n):
+        rows.append((mw("venue"), mma_place(n)))
+    if not rows:
+        return ""
+    return (f'<section class="facts"><h2>{e(mw("the_bout"))}</h2><dl>'
+            + "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in rows) + "</dl></section>")
+
+
+def mma_row(league: str, n: dict, b: dict, me: dict | None = None) -> str:
+    """A bout's line: weight class (« pour le titre »), the two names in the bill's order, the result between
+    them, the winner in bold, the versions; a link when it has a page."""
+    won = (b.get("result") or {}).get("won")
+    t = e(mma_weight(b)) + (f'<br><span class="pp">{e(mw("for_title"))}</span>' if b.get("title") else "")
+    inner = (f'<span class="t">{t}</span><span class="h{" w" if won == "a" else ""}">{e(b["a"])}</span>'
+             f'<span class="s">{e(mma_result(b)) or "vs"}</span><span class="{"w" if won == "b" else ""}">{e(b["b"])}</span>')
+    cls = "r main" if b["order"] == 1 else "r"
+    names = e(f'{b["a"]} {b["b"]}')
+    if b is me:
+        return f'<div class="{cls} me" data-n="{names}" aria-current="page">{inner}<span class="v"></span></div>'
+    if b.get("page"):
+        v = f'{len(b["videos"])} v.' if L == "fr" else T("versions_short", n=len(b["videos"]))
+        return f'<a class="{cls}" data-n="{names}" href="{P()}/match/{league}/{b["page"]}/">{inner}<span class="v">{v}</span></a>'
+    return f'<div class="{cls} no" data-n="{names}">{inner}<span class="v"></span></div>'
+
+
+def mma_night_parts(league: str, n: dict, me: dict | None = None) -> str:
+    """A night's body: the videos of the whole night (« La soirée »), the bouts with highlights under their part
+    of the card, and the rest of the card folded."""
+    fr = L == "fr"
+    out = []
+    for v in sorted(n["videos"], key=lambda v: (not plays_here(v) if fr else not everywhere(v), -(v.get("dur") or 0)))[:3]:
+        tag = f' <span class=tag>{"officiel" if fr else T("official")}</span>' if v.get("official") else ""
+        out.append(f'<a class="evv" href="https://www.youtube.com/watch?v={e(v["id"])}">'
+                   f'<img src="https://i.ytimg.com/vi/{e(v["id"])}/mqdefault.jpg" alt="" width="96" height="54" loading="lazy">'
+                   f'<span><b>{e(mw("night"))}{" : " if fr else ": "}{e(fmt_name(v, league))}</b>'
+                   f'<small>{e(v["channel"])}{tag} · {LANG.get(v["lang"], e(v["lang"]))} · {minutes(v["dur"])} · {e(where(v))}</small></span></a>')
+    shown = [b for b in n["bouts"] if b.get("page") or b is me]
+    rest = [b for b in n["bouts"] if not (b.get("page") or b is me)]
+    for part, key in (("main", "main_card"), ("prelim", "prelims"), ("early", "early")):
+        rows = [mma_row(league, n, b, me) for b in shown if (b.get("card") or "main") == part]
+        if rows:
+            out.append(f'<p class="ch3">{e(mw(key))}</p><div class="g fg">{"".join(rows)}</div>')
+    if rest and shown:
+        out.append(f'<details class="rest"><summary>{e(mplural("rest", len(rest)))}{" : " if fr else ": "}'
+                   f'<u>{e(mw("see_card"))} ▾</u></summary><div class="g fg">'
+                   + "".join(mma_row(league, n, b) for b in rest) + "</div></details>")
+    elif rest:  # a night to come, or one with its whole-night video only: the card as announced
+        out.append(f'<div class="g fg">{"".join(mma_row(league, n, b) for b in rest)}</div>')
+    return "".join(out)
+
+
+def mma_stats(n: dict, place: bool = True) -> str:
+    k = sum(1 for b in n["bouts"] if b.get("page"))
+    nv = len(n["videos"]) + sum(len(b["videos"]) for b in n["bouts"] if b.get("page"))
+    parts = [wd_day_mon(when(n["date"]))]
+    if place and mma_place(n):
+        parts.append(mma_place(n))
+    if n["bouts"]:
+        # « 13 combats, 9 combats avec résumé »; the second half only when part of the card has none
+        parts.append(mplural("n_bouts", len(n["bouts"]))
+                     + (f'{TEXTS[L].get("comma", ", ") if L != "fr" else ", "}{mw("with_hl_short", n=k)}' if 0 < k < len(n["bouts"]) else ""))
+    if nv:
+        parts.append(f"{nv} version{'s' if nv > 1 else ''}" if L == "fr" else plural("n_versions", nv))
+    return " · ".join(parts)
+
+
+def mma_night_box(league: str, n: dict, me: dict) -> str:
+    """Under a bout's page: its night, this bout lit, and the way back to the league."""
+    lname, the = league_names(league)
+    all_of = "Tous les résumés " + de(the) if L == "fr" else T("all_of", the=the)
+    return (f'<section class="rd"><div class="rh"><h2>{e(mw("night"))} · {e(mma_short(n["name"]))}</h2>'
+            f'<span>{e(mma_stats(n, place=False))}</span></div>{mma_night_parts(league, n, me)}'
+            f'<p class="more"><a href="{P()}/match/{league}/">{e(all_of)} →</a></p></section>')
+
+
+def mma_has(n: dict) -> bool:
+    return bool(n["videos"] or any(b.get("page") for b in n["bouts"]))
+
+
+def mma_league_page(league: str, nights: list[dict]) -> str:
+    """A league's nights, newest first: the last one open, the earlier ones folded; the nights to come in the strip."""
+    fr = L == "fr"
+    lname, the = league_names(league)
+    url = f"{SITE}{P()}/match/{league}/"
+    now = datetime.now(timezone.utc)
+    past = [n for n in nights if mma_has(n)]
+    coming = sorted((n for n in nights if not mma_has(n) and when(n["date"]) > now - timedelta(hours=12)), key=lambda n: n["date"])
+    bouts = [b for n in past for b in n["bouts"] if b.get("page")]
+    vids = [v for b in bouts for v in b["videos"]] + [v for n in past for v in n["videos"]]
+    here = sum(1 for v in vids if plays_here(v))
+    year = when(past[0]["date"]).year if past else now.year
+    if fr:
+        syn = (f'<p class="syn">{year} · <b>{mplural("n_bouts", len(bouts))}</b> · <b>{len(vids)} versions</b>'
+               + (f", dont {here} visibles en France" if here < len(vids) else ", toutes visibles en France") + "</p>")
+    else:
+        syn = (f'<p class="syn">{year + TEXTS[L].get("era", 0)} · <b>{mplural("n_bouts", len(bouts))}</b> · '
+               f'<b>{plural("n_versions", len(vids))}</b></p>')
+    find = f'<div class="find tf"><input type="search" placeholder="{e(mw("filter_ph"))}" aria-label="{e(mw("filter_ph").lstrip("⌕ "))}"></div>'
+    blk = ""
+    if fr and vids and here * 3 < len(vids):  # mostly blocked from France: said once, on top (UX's mock-up)
+        fr_channels = sorted({v["channel"] for v in vids if plays_here(v) and v["lang"] == "fr"})
+        blk = (f'<p class="blk"><b>Depuis la France, la plupart des résumés {e(de(the))} sont bloqués.</b> '
+               f'{here} version{"s" if here > 1 else ""} sur {len(vids)} y passe{"nt" if here > 1 else ""}.'
+               + (f' En français, {e(join(fr_channels))} publie{"nt" if len(fr_channels) > 1 else ""} les '
+                  f'siens.' if fr_channels else "") + "</p>")
+
+    def card(n: dict, cls: str) -> str:
+        k = sum(1 for b in n["bouts"] if b.get("page"))
+        d = when(n["date"])
+        place = mma_place(n, venue=False)
+        last = (mplural("n_bouts", k) if k else mw("night")) if mma_has(n) else ("à venir" if fr else T("to_come"))
+        return (f'<a class="fc{cls}" href="#{n["slug"]}"><b>{e(mma_label(league, n["name"]))}</b>'
+                f'<span>{e(day_mon(d))}{" · " + e(place) if place else ""}</span><span>{e(last)}</span></a>')
+    cards = "".join(card(n, " on" if i == len(past) - 1 else "") for i, n in enumerate(reversed(past)))
+    cards += "".join(card(n, " up") for n in coming[:2])
+    frise = (f'<div class="fr"><button type="button" class="bk" aria-label="{e(mw("earlier"))}" hidden>‹</button>'
+             f'<nav class="cards" aria-label="{e(mw("nights"))}">{cards}</nav></div>') if cards else ""
+    parts = []
+    for n in coming[:2]:
+        main = next((b for b in n["bouts"] if b["order"] == 1), None)
+        parts.append(f'<details class="old" id="{n["slug"]}"><summary><b>{e(mma_label(league, n["name"]))}</b>'
+                     f'<span>{e(mma_stats(n))} · {"à venir" if fr else T("to_come")}</span>'
+                     + (f'<span class="x">{e(mw("main_event"))}{" : " if fr else ": "}{e(MMA_SURNAME(main["a"]))} vs {e(MMA_SURNAME(main["b"]))}</span>' if main else "")
+                     + f'<em aria-hidden="true">{"‹" if rtl() else "›"}</em></summary>{mma_night_parts(league, n)}</details>')
+    if parts:
+        parts = ['<div class="olds">'] + parts + ["</div>"]
+    for k, n in enumerate(past):
+        main = next((b for b in n["bouts"] if b["order"] == 1), None)
+        if k == 0:
+            parts.append(f'<section class="rd" id="{n["slug"]}"><div class="rh"><h2>{e(mma_short(n["name"]))}</h2>'
+                         f'<span>{e(mma_stats(n))}</span></div>{mma_night_parts(league, n)}</section><div class="olds">')
+        else:
+            parts.append(f'<details class="old" id="{n["slug"]}"><summary><b>{e(mma_label(league, n["name"]))}</b>'
+                         f'<span>{e(mma_stats(n))}</span>'
+                         + (f'<span class="x">{e(mw("main_event"))}{" : " if fr else ": "}{e(MMA_SURNAME(main["a"]))} vs {e(MMA_SURNAME(main["b"]))}</span>' if main else "")
+                         + f'<em aria-hidden="true">{"‹" if rtl() else "›"}</em></summary>{mma_night_parts(league, n)}</details>')
+    if past:
+        parts.append("</div>")
+    matches = explore()
+    h1 = f"Résumés {e(de(the))}" if fr else e(T("league_h1", name=lname, the=the))
+    cta, disc = (("Tous ces résumés sur ta télé, dans l’ordre de tes ligues.", "Découvrir Ralenti") if fr else
+                 (T("cta_list"), T("discover")))
+    body = f"""<style>{LEAGUE_CSS}{MMA_CSS}</style>
+{crumbs_nav([("Ralenti", home()), (matches, f"{P()}/match/"), (lname, None)])}
+<h1 class="lt">{h1}</h1>
+<div class="hd">{syn}{find}</div>
+{blk}
+{frise}
+{"".join(parts)}
+<div class="cta"><span>{cta}</span><a class="btn" href="{home()}">{disc}</a></div>
+<script>{OPEN_JS}{FRISE_JS}{MMA_JS}</script>"""
+    ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Ralenti", "item": SITE + home()},
+        {"@type": "ListItem", "position": 2, "name": matches, "item": f"{SITE}{P()}/match/"},
+        {"@type": "ListItem", "position": 3, "name": lname, "item": url}]}]
+    title = (f"Résumés {de(the)} : toutes les vidéos de chaque combat · Ralenti" if fr else T("league_title", name=lname, the=the))
+    return page(title, mw("league_desc", name=lname, the=de(the) if fr else the), url, body, ld)
+
+
+def mma_build(league: str, folder: Path, root: Path, urls: list) -> tuple[int, dict | None]:
+    """A league's page and its bouts' pages (a bout with a video that still stands); what the hub shows of it."""
+    data = load(folder / "mma.json")
+    nights = data["nights"]
+    games = []
+    for n in nights:
+        if rtl():  # the fighters' Latin names keep their order inside an Arabic line (see isolate)
+            for b in n["bouts"]:
+                b["a"], b["b"] = f"\u2068{b['a']}\u2069", f"\u2068{b['b']}\u2069"
+        n["videos"] = [v for v in n["videos"] if v.get("dur")]
+        day = n["date"][:10]
+        for b in n["bouts"]:
+            b["videos"] = [v for v in b["videos"] if v.get("dur")]
+            if b["videos"]:
+                b["page"] = f'{day}-{b["slug"]}'
+                games.append({"slug": b["page"], "league": league, "date": n["date"], "status": "FINISHED",
+                              "home": {"name": b["a"], "key": None, "slug": slug_of(b["a"])},
+                              "away": {"name": b["b"], "key": None, "slug": slug_of(b["b"])},
+                              "videos": b["videos"], "checked": data.get("checked"), "mma": {"night": n, "bout": b}})
+    if not any(mma_has(n) for n in nights):
+        return 0, None
+    probe_thumbnails([(best(m["videos"]) or m["videos"][0])["id"] for m in games])
+    (root / league).mkdir(parents=True, exist_ok=True)
+    (root / league / "index.html").write_text(mma_league_page(league, nights), encoding="utf-8")
+    urls.append((f"{SITE}{P()}/match/{league}/", data.get("checked")))
+    for m in games:
+        target = root / league / m["slug"] / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(match_page(m, league, [], True), encoding="utf-8")
+        urls.append((f"{SITE}{P()}/match/{league}/{m['slug']}/", m.get("checked")))
+    return len(games), {"league": league, "nights": nights, "games": games}
+
+
 def build(data: Path, out: Path, preview: bool, min_channels: int = 1) -> int:
     """Every language, French first; returns the pages written."""
     # The thumbnails found by the last build (published with the site), so that only new videos
@@ -3414,9 +3793,17 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
     urls = []
     written = 0
     shown: list[tuple[str, dict]] = []
+    MMA_SHOWN.clear()
     for folder in sorted(p for p in data.iterdir() if p.is_dir()):
         league = folder.name
         CREDIT[:] = [league]
+        if league in MMA.LEAGUES:
+            if (folder / "mma.json").exists():
+                k, hub = mma_build(league, folder, root, urls)
+                written += k
+                if hub:
+                    MMA_SHOWN.append(hub)
+            continue
         index_file = folder / "index.json"
         index = load(index_file) if index_file.exists() else []
         games, thin = [], []
