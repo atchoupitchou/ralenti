@@ -16,6 +16,7 @@ with the install site from GitHub Pages at ralenti.app; clients read it.
 Names: "main" and "android" are the same agent, and so are "web" and "t17". An address changes when
 a terminal is started again: before `hc send`, check with `hc ls` (the `where` column gives the
 tab), and whoever restarts an agent updates the Address row.
+- Whenever a message, report or file mentions an agent by its address (`t1q`), the agent's name follows it: `t1q (android)`, `t17 (web)`, `t1v (perimetre)`, `t1w (ux)`, `t1z (orchestre)` (the user, 19 Dec 2026: « chaque mention d'agent (type t1q) doit être suivie du nom de l'agent »).
 
 - The scope agent is where the user proposes new competitions, languages, platforms, ways to reach
   users. It researches (channels, where they play, quota, coverage), writes a proposal in
