@@ -150,3 +150,34 @@ def test_classifier():
 def test_early_rounds_and_names():
     assert cups.key("cdf", "FC Versailles 78") == "club:FC Versailles"
     assert cups.early("ROUND_2") and cups.early("PRELIMINARY") and not cups.early("LAST_64") and not cups.early(None)
+
+
+POKAL = """== 1. Hauptrunde ==
+{{OneLegStart|Datum=1|2=|8=Austragungsort}}
+{{OneLegResult|6=Fr., 21.08.2026, 18:00 Uhr|[[SC St. Tönis 11/20]] (V)|4='''[[Eintracht Frankfurt]]''' (I)|3=0:11 (0:10)|9=[[Grotenburg-Stadion]], [[Krefeld]]{{FN|(1)|gruppe=h1}}}}
+{{OneLegResult|6=Sa., 22.08.2026, 15:30 Uhr|[[Viktoria Köln]] (III)|4='''[[1. FC Nürnberg]]''' (II)|3=1:1 n.&nbsp;V. (1:1, 0:0)<br /><small>(4:5 i.&nbsp;E.)</small>|9=[[Sportpark Höhenberg]], [[Köln]]}}
+== Viertelfinale ==
+{{OneLegResult|6=Mi., 03.02.2027, 20:45 Uhr|[[FC Augsburg]] (I)|4=[[FC Bayern München]] (I)|3=|9=[[WWK-Arena]], [[Augsburg]]}}
+"""
+
+
+def test_pokal_german_page():
+    g = cups.parse(POKAL, "pokal", 2026)
+    assert [x["stage"] for x in g] == ["LAST_64", "LAST_64", "QUARTER_FINALS"]
+    assert g[0]["score"] == (0, 11) and g[0]["away"]["won"] and g[0]["home"]["tier"] == "OL" and g[0]["home"]["level"] == 5
+    assert g[1]["score"] == (1, 1) and g[1]["pens"] == (4, 5) and g[1]["aet"]
+    assert g[2]["score"] is None and g[2]["timed"]
+    assert cups.key("pokal", "FC Bayern München") == "bundesliga:FCB"
+    assert cups.key("pokal", "TSV 1860 München") == "club:TSV 1860 München"
+    assert cups.key("cdf", "Clermont Foot 63") == "club:Clermont Foot"
+
+
+def test_pokal_titles():
+    from highlights.classify import classify
+    from highlights.catalog import SOURCES_BY_KEY as S
+    c = classify("Résumé : TRIPLÉ D'EBNOUTALIB, Francfort COLLE CINQ BUTS à Dortmund !", S["beinfr"],
+                 description="[📺 RÉSUMÉ VIDÉO] 🇩🇪 #DFBPokal")
+    assert c and c.league == "pokal"
+    assert classify("DFB-Pokal Frauen: Bayern - Wolfsburg | Highlights", S["skyde"]) is None
+    c = classify("كأس ألمانيا | ملخص مباراة بايرن ميونخ وهيرتا برلين", S["adsports"])
+    assert c and c.league == "pokal"

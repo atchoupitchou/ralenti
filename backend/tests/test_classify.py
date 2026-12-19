@@ -38,7 +38,6 @@ def test_detects_league_and_teams(title, src, league, teams):
 
 @pytest.mark.parametrize("title,src,desc", [
     ("Résumé : METZ met une CLAQUE à CLERMONT et passe QUATRIÈME !", "beinfr", "[📺RÉSUMÉ] ⚽️ #Ligue2BKT"),
-    ("Résumé : TRIPLÉ D'EBNOUTALIB, Francfort COLLE CINQ BUTS à Dortmund !", "beinfr", "[📺 RÉSUMÉ VIDÉO] 🇩🇪 #DFBPokal"),
     ("Sheffield United vs. West Ham United: Extended Highlights | EFL Championship | CBS Sports Golazo", "golazo", ""),
     ("BOLOGNA-ROMA 0-2 | CLASSIC HIGHLIGHTS SERIE A 2025/26", "seriea", ""),
     ("FC Barcelona 4 - 1 Celta 2019/20 PARTIDO COMPLETO", "laliga", ""),
