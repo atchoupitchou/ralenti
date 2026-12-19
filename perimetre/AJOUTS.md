@@ -102,6 +102,7 @@ coordonne ; android part des études de scope et des maquettes d'ux.
   | Carabao | `espnfans` ; ESPN MX, nouvelle (`espnmx`, UC4vmPjKs8tJM0HMd9JmgZ-g) | étranger | Amérique latine (17) | intégré | 7–10 min, les grands matchs |
   | Carabao | `beinfr` | étranger | FR et outre-mer (13) | intégré | un résumé par match, 8 min |
   | Carabao | `monomax` | étranger | TH | intégré | un résumé par match, 4 min |
+  | Carabao | `ssport` | étranger | TR | **YouTube** pour 2 sur 3, intégré pour l'autre | quarts de finale, 6–11 min ; titre « İngiltere Lig Kupası » (relevé du 19 déc., signalé par android) |
   | Copa del Rey | `rfef` | officielle | partout | intégré | un résumé par match, ~3 min |
   | Copa del Rey | RTVE, Movistar Plus | domestique | — | — | rien sur YouTube |
   | Copa del Rey | `espnfc` | étranger | US, UM, VI | intégré | un résumé par match, 10–20 min |
@@ -116,6 +117,7 @@ coordonne ; android part des études de scope et des maquettes d'ux.
   | Coupe de France | `beinfr` | domestique (diffuse depuis le 18 déc.) | FR et outre-mer (13) | intégré | des résumés par match la saison passée ; pour les 32es, rien que des annonces au 19 déc. : à revérifier après le 20 |
   | Coupe de France | France TV Sport, nouvelle (`francetv`, UCRm-DLbhzojKd10edotYxMg) | domestique | FR et outre-mer (13) | **YouTube** | des résumés la saison passée, rien depuis fin octobre : à revérifier après le 20 |
   | Coupe de France | `beinusa` | étranger | US, CA, PR | intégré | un résumé par match, 12 min, le soir même |
+  | Coupe de France | `beintr` | étranger | TR | intégré | un résumé par match, 3–4 min, dès les 64es ; titre « Fransa Kupası » (relevé du 19 déc., signalé par android) |
   | DFB-Pokal | German Football, nouvelle (`germanfootball`, UC7am34-1rGU_ky1vWYnoOJQ) | officielle | partout | **YouTube** | un résumé par match, ~3 min (les 8 huitièmes) |
   | DFB-Pokal | `skyde` | domestique | DE, AT, LI, LU (quelques-unes AT, CH, DE) | **YouTube** pour 11 sur 16, intégré pour les autres | les 8 huitièmes, 1–2 min ; plus des interviews |
   | DFB-Pokal | `adsports` | étranger | 18 pays arabes | intégré | 6 huitièmes sur 8, 1–8 min |
@@ -123,6 +125,12 @@ coordonne ; android part des études de scope et des maquettes d'ux.
   | DFB-Pokal | L'ÉQUIPE, nouvelle (`lequipe`, UCyIV8rkza5Uk_sJIhqilBvQ) | étranger | FR et outre-mer (12) | intégré | 2 huitièmes sur 8, 6 min |
   | DFB-Pokal | `beinfr` | étranger | FR et outre-mer (13) | intégré | 1er tour seulement (Bayern) |
 
+  - **Noms des coupes en turc**, pour ranger les titres de `beintr` et `ssport` :
+    - « Fransa Kupası » (Coupe de France), « İngiltere Lig Kupası » (Carabao) ;
+    - et, s'ils apparaissent : « Federasyon Kupası » ou « FA Cup », « Kral Kupası » (Copa del
+      Rey), « İtalya Kupası », « Almanya Kupası » (DFB-Pokal).
+
+    Ni l'une ni l'autre n'a publié de FA Cup, de Copa, de Coppa ou de Pokal depuis fin novembre.
   - **Clubs déjà au catalogue :** chacun publie le résumé de ses propres matchs de coupe, dans
     tous les pays, avec le lecteur intégré :
     - Carabao : `mancity`, `everton`, `liverpool`, `sunderland`, `chelsea`, `spurs`,
