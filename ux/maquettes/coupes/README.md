@@ -77,3 +77,7 @@ l'appli. Étiquettes du foot inchangées.
   - US inchangé, liste personnalisée intacte. Place acceptée : la même que la MLS et la NBA aux États-Unis.
   - En Allemagne, la rangée DFB-Pokal arrive par défaut alors que toutes ses vidéos s'ouvrent dans YouTube.
   - t17 aligne sa table de secours. Publication : attend le oui de l'utilisateur.
+- 19 déc. : pages des coupes et coupe du pays par défaut en ligne (main 524199a). Vérifié :
+  - 18 pages (fr, en, de, es, it, ar, ja) à 1280 et 390, sans débordement ni erreur ; 668 liens internes, aucun cassé ;
+  - /web FR, GB, DE, ES, IT et /tv FR, DE : 7 ligues avec la coupe du pays ; US inchangé.
+  - Écart signalé à t1q, non urgent : en arabe les coupes gardent leur nom latin (« ملخصات COUPE DE FRANCE »), en thaï le nom est collé au mot précédent.
