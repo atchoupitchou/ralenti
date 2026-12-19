@@ -2940,8 +2940,10 @@ def index_page(leagues: list[dict]) -> str:
     # a phone its group comes first). The week's arrival times and the latest scores live on the competitions' pages.
     now = datetime.now(timezone.utc)
     near = [x for x in leagues if x["league"] in NEAR.get(L, ())]
-    titles = dict(zip([g for g, _ in site_build.FOOTBALL_GROUPS], site_build.GROUP_T[{"pt-br": "pt-BR"}.get(L, L)]))
-    region = {lg: g for g, lgs in site_build.FOOTBALL_GROUPS for lg in lgs}
+    # The site's groups without its « natcups » (its title is not in GROUP_T): the cups are our « national » group below.
+    fgroups = [(g, lgs) for g, lgs in site_build.FOOTBALL_GROUPS if g != "natcups"]
+    titles = dict(zip([g for g, _ in fgroups], site_build.GROUP_T[{"pt-br": "pt-BR"}.get(L, L)]))
+    region = {lg: g for g, lgs in fgroups for lg in lgs}
     region["nba"] = "americas"  # not football: in the Americas until the hub gets its sports (UX, option B)
     home_tag = "chez toi" if fr else T("home_tag")
     week_tag = "cette sem." if fr else T("this_week")
@@ -2971,7 +2973,7 @@ def index_page(leagues: list[dict]) -> str:
     titles["national"] = CUP.w(L, "group")
     for c in CUP.CUPS:
         region[c] = "national"
-    for g in ["big5", "national"] + [g for g, _ in site_build.FOOTBALL_GROUPS if g != "big5"]:  # the cups after « Les cinq grands » (UX)
+    for g in ["big5", "national"] + [g for g, _ in fgroups if g != "big5"]:  # the cups after « Les cinq grands » (UX)
         xs = [x for x in leagues if region.get(x["league"], "asia") == g]
         xs.sort(key=lambda x: x not in near and CUP_NEAR.get(L) != x["league"])  # the page's country's league first in its group
         if xs:
