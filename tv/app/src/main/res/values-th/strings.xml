@@ -331,6 +331,13 @@
     <!-- Tennis (Australian Open 2027): the cards' bottom line « Quart de finale · Dames », in the singular -->
     <string name="sport_tennis">เทนนิส</string>
     <string name="sport_mma">MMA</string>
+    <string name="group_north_america">อเมริกาเหนือ</string>
+    <string name="sport_hockey">ฮอกกี้น้ำแข็ง</string>
+    <string name="sport_american_football">อเมริกันฟุตบอล</string>
+    <string name="stage_wild_card">รอบไวลด์การ์ด</string>
+    <string name="stage_divisional">รอบดิวิชั่น</string>
+    <string name="stage_conference">รอบชิงแชมป์สาย</string>
+    <string name="stage_super_bowl">ซูเปอร์โบวล์</string>
     <string name="fmt_full">ไฟต์เต็ม</string>
     <string name="mma_night">ทั้งอีเวนต์</string>
     <string name="w_atomweight">รุ่นอะตอมเวต</string>

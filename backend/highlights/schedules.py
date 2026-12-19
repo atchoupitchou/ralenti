@@ -9,6 +9,12 @@
   singles brackets, players and rounds, no times nor scores, during the tournament only. Tennis Australia's terms
   forbid automated reading of its sites (scope's perimetre/propositions/2026-12-16-tennis-open-australie.md).
 
+- The NFL (balldontlie.io, the NBA's key: its games are in the free plan, checked 19 Dec 2026): the season's games,
+  their week, their home team, their kick-off. Not the NHL: balldontlie keeps its games for the paid plans (401),
+  and the NHL's terms of service (29 Oct 2025, section 2) forbid « unauthorized spidering, scraping, or harvesting of
+  content » and « any other unauthorized automated means to compile information », so api-web.nhle.com is left alone
+  although its robots.txt allows everything: the NHL's games are made from its own channel's titles (build.py).
+
 Games land in ext_matches with the columns rounds.annotate reads from fd_matches (stage, matchday,
 our team keys), at most once an hour per competition. A failure only leaves the rounds out.
 The competitions of matches.EXT_PAGES also keep each game's status and final score, from the same source,
@@ -36,7 +42,8 @@ from .matches import EXT_PAGES, ensure_schema, team_key
 log = logging.getLogger(__name__)
 
 FETCH_EVERY = 3600
-EVERY = {"j1": 86400, "ao": 900}  # the J.League's site: once a day is plenty; Wikipedia's draws at each run
+# The J.League's site: once a day is plenty; Wikipedia's draws at each run; the NFL's season whole, four times a day
+EVERY = {"j1": 86400, "ao": 900, "nfl": 6 * 3600}
 UA = "ralenti-crawler (+https://ralenti.app)"  # Wikipedia asks for a way to reach us
 
 
@@ -323,6 +330,46 @@ def nba(now: datetime, back: int = 3) -> list[tuple]:
         time.sleep(13)
 
 
+# balldontlie numbers the play-off weeks from 1 again (its 2025 season, read 19 Dec 2026): 4 is the Pro Bowl.
+NFL_POST = {1: "WILD_CARD", 2: "DIVISIONAL", 3: "CONFERENCE", 5: "SUPER_BOWL"}
+
+
+def nfl_games(data: list) -> list[tuple]:
+    """balldontlie's NFL games -> (id, kick-off, week, play-off round, home, visitors)."""
+    out = []
+    for g in data:
+        post = bool(g.get("postseason"))
+        stage = NFL_POST.get(g.get("week")) if post else None
+        if not g.get("date") or (post and not stage):
+            continue
+        names = [[(g.get(s) or {}).get("abbreviation"), (g.get(s) or {}).get("full_name")]
+                 for s in ("home_team", "visitor_team")]
+        out.append((g["id"], _ts(g["date"]), None if post else g.get("week"), stage, *names))
+    return out
+
+
+def nfl(now: datetime) -> list[tuple]:
+    """balldontlie.io's NFL games (the free plan, 5 requests a minute, the NBA's key): the whole season, 100 a
+    page, and from January its play-offs asked by name, in case the first list leaves them out."""
+    from .classify import nfl_season
+    key = _balldontlie_key()
+    out = []
+    for extra in ([], [("postseason", "true")]) if now.month <= 2 else ([],):
+        cursor = None
+        while True:
+            q = [("seasons[]", nfl_season(now)), ("per_page", 100), *extra] + ([("cursor", cursor)] if cursor else [])
+            req = urllib.request.Request("https://api.balldontlie.io/nfl/v1/games?" + urllib.parse.urlencode(q),
+                                         headers={"User-Agent": UA, "Authorization": key})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                data = json.load(r)
+            out += nfl_games(data.get("data", []))
+            cursor = (data.get("meta") or {}).get("next_cursor")
+            time.sleep(13)
+            if not cursor:
+                break
+    return out
+
+
 # data.j-league.or.jp's short names (full-width letters as it writes them) -> teams.py keys.
 J1_CLUBS = {"鹿島": "KAS", "柏": "KSW", "浦和": "URA", "FC東京": "FCT", "東京Ｖ": "VER", "町田": "MAC",
             "川崎Ｆ": "KAW", "横浜FM": "YFM", "千葉": "JEF", "水戸": "MIT", "清水": "SHI", "名古屋": "NAG",
@@ -481,6 +528,9 @@ def _key(league: str, names: list) -> str | None:
         return f"mma:{mma.slug(names[0])}" if names[0] else None
     if league in ("j1", "nba", "ao"):
         return names[0]  # j1() and ao() give the key itself, balldontlie the NBA's abbreviations (ours)
+    if league == "nfl":  # balldontlie's abbreviations are our keys; « AFC », « TBD » before a play-off game is set
+        from .teams import TEAMS
+        return names[0] if names[0] in TEAMS["nfl"] else None
     lg = "ucl" if league in ("uel", "uecl") else league  # club cups: "league:KEY", as for the Champions League
     if league == "unl":
         from .classify import _ALIAS_RE, _ALIASES, normalize
@@ -522,6 +572,8 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
         if not done or done[0] != str(season.year):
             back = max(back, (nowdt - season).days + 1)
         jobs["nba"] = lambda: nba(nowdt, back)
+        if catalog.NORTH_AMERICA_OPEN:
+            jobs["nfl"] = lambda: nfl(nowdt)
     stored = 0
     for league, job in jobs.items():
         last = db.execute("SELECT v FROM meta WHERE k=?", (f"ext_fetched:{league}",)).fetchone()

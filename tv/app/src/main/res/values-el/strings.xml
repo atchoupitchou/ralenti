@@ -339,6 +339,13 @@
     <!-- Tennis (Australian Open 2027): the cards' bottom line « Quart de finale · Dames », in the singular -->
     <string name="sport_tennis">Τένις</string>
     <string name="sport_mma">MMA</string>
+    <string name="group_north_america">Βόρεια Αμερική</string>
+    <string name="sport_hockey">Χόκεϊ επί πάγου</string>
+    <string name="sport_american_football">Αμερικανικό ποδόσφαιρο</string>
+    <string name="stage_wild_card">Γύρος Wild Card</string>
+    <string name="stage_divisional">Ημιτελικός περιφέρειας</string>
+    <string name="stage_conference">Τελικός περιφέρειας</string>
+    <string name="stage_super_bowl">Super Bowl</string>
     <string name="fmt_full">Ολόκληρος ο αγώνας</string>
     <string name="mma_night">Η βραδιά</string>
     <string name="w_atomweight">Κατηγορία ατόμου</string>
