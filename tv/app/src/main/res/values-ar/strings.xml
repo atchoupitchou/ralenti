@@ -382,6 +382,20 @@
     <string name="see_other_country">شاهد من بلد آخر</string>
     <!-- Tennis (Australian Open 2027): the cards' bottom line « Quart de finale · Dames », in the singular -->
     <string name="sport_tennis">تنس</string>
+    <string name="sport_mma">MMA</string>
+    <string name="fmt_full">النزال كاملاً</string>
+    <string name="mma_night">الأمسية</string>
+    <string name="w_atomweight">وزن الذرة</string>
+    <string name="w_strawweight">وزن القشة</string>
+    <string name="w_flyweight">وزن الذبابة</string>
+    <string name="w_bantamweight">وزن الديك</string>
+    <string name="w_featherweight">وزن الريشة</string>
+    <string name="w_lightweight">الوزن الخفيف</string>
+    <string name="w_welterweight">وزن الويلتر</string>
+    <string name="w_middleweight">الوزن المتوسط</string>
+    <string name="w_light_heavyweight">وزن خفيف الثقيل</string>
+    <string name="w_heavyweight">الوزن الثقيل</string>
+    <string name="w_catchweight">وزن متفق عليه</string>
     <string name="league_ao">بطولة أستراليا المفتوحة</string>
     <string name="draw_ms">رجال</string>
     <string name="draw_ws">سيدات</string>

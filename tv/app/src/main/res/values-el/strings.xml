@@ -338,6 +338,20 @@
     <string name="see_other_country">Δες το από άλλη χώρα</string>
     <!-- Tennis (Australian Open 2027): the cards' bottom line « Quart de finale · Dames », in the singular -->
     <string name="sport_tennis">Τένις</string>
+    <string name="sport_mma">MMA</string>
+    <string name="fmt_full">Ολόκληρος ο αγώνας</string>
+    <string name="mma_night">Η βραδιά</string>
+    <string name="w_atomweight">Κατηγορία ατόμου</string>
+    <string name="w_strawweight">Κατηγορία αχύρου</string>
+    <string name="w_flyweight">Κατηγορία μύγας</string>
+    <string name="w_bantamweight">Κατηγορία πετεινού</string>
+    <string name="w_featherweight">Κατηγορία φτερού</string>
+    <string name="w_lightweight">Κατηγορία ελαφρών</string>
+    <string name="w_welterweight">Κατηγορία ημιμεσαίων</string>
+    <string name="w_middleweight">Κατηγορία μεσαίων</string>
+    <string name="w_light_heavyweight">Κατηγορία ημιβαρέων</string>
+    <string name="w_heavyweight">Κατηγορία βαρέων</string>
+    <string name="w_catchweight">Συμφωνημένο βάρος</string>
     <string name="league_ao">Australian Open</string>
     <string name="draw_ms">Άνδρες</string>
     <string name="draw_ws">Γυναίκες</string>

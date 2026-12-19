@@ -33,7 +33,7 @@ _ALIASES = {"cagewarriors": (("cage warriors", "cw"),)}
 DAYS_BEFORE = 75   # as far back as the feed looks (build.HISTORY_DAYS)
 DAYS_AHEAD = 21    # the nights to come: their cards are on the pages weeks before
 DAYS_AFTER = 21    # Oktagon posts a night's « FREE FIGHT » one by one for two weeks
-HOURS_BEFORE = 12  # a night's day begins at 0:00 UTC, its bouts in the evening: the morning's videos are previews
+HOURS_AFTER = 6    # a night is dated at noon UTC of its day (the pages give no hour); what comes out before 18:00 is a preview
 FRESH = 4          # days around a night during which its own page is read every hour; else once a day
 
 _MONTHS = {m: i for i, m in enumerate(
@@ -288,8 +288,8 @@ def _cached(db, title: str, ts: int, max_age: int, fetch=wikitext) -> str | None
 
 def games(db, league: str, now: datetime, fetch=wikitext) -> list[tuple]:
     """The bouts of the league's nights around today, in the shape of the other schedules: (id, kickoff, None,
-    None, [fighter], [fighter], status, None, None, details). The kickoff is the night's day (the pages give no
-    hour); details: the night, the bout's place on its card, its weight class, its result. One more row per
+    None, [fighter], [fighter], status, None, None, details). The kickoff is the night's day at noon UTC (the pages
+    give no hour); details: the night, the bout's place on its card, its weight class, its result. One more row per
     night, without fighters, holds the night itself (the videos of the whole night join it)."""
     ts = int(now.timestamp())
     lo, hi = now - timedelta(days=DAYS_BEFORE + DAYS_AFTER), now + timedelta(days=DAYS_AHEAD)
@@ -310,7 +310,8 @@ def games(db, league: str, now: datetime, fetch=wikitext) -> list[tuple]:
             bouts = card(text or "")
             name = short(n["name"])
             eid = f"{n['date']:%Y%m%d}-{slug(name)}"
-            kickoff = int(n["date"].timestamp())
+            # Noon UTC: the same day on every clock from Los Angeles to Tokyo (the apps show the day alone).
+            kickoff = int(n["date"].timestamp()) + 12 * 3600
             night = {"name": name, "full": n["name"], "bouts": len(bouts)}
             m = re.search(r"\|\s*venue\s*=\s*([^\n]*)\n(?:.*\n)*?\|\s*city\s*=\s*([^\n]*)", text or "")
             if m:
@@ -415,7 +416,7 @@ def resolve(box: dict, league: str, title: str, published: int, whole_night: boo
     fits = []
     if not whole_night:
         for kickoff, i, a, b, d in box.get("bouts", ()):
-            if not HOURS_BEFORE * 3600 <= published - kickoff <= DAYS_AFTER * 86400:
+            if not HOURS_AFTER * 3600 <= published - kickoff <= DAYS_AFTER * 86400:
                 continue
             if (_named(a, words) and _named(b, words, True)) or (_named(b, words) and _named(a, words, True)):
                 first = min((words.index(w) for w in norm(a).split() if w in words), default=0)
@@ -427,7 +428,7 @@ def resolve(box: dict, league: str, title: str, published: int, whole_night: boo
             return None
         return _latest(fits)
     for kickoff, i, d in box.get("nights", ()):
-        if not HOURS_BEFORE * 3600 <= published - kickoff <= DAYS_AFTER * 86400:
+        if not HOURS_AFTER * 3600 <= published - kickoff <= DAYS_AFTER * 86400:
             continue
         if year and datetime.fromtimestamp(kickoff, timezone.utc).year not in year:
             continue  # « PFL Lyon 2025: Nemkov vs. Ferreira | Full Event », posted again a year later

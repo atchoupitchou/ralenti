@@ -685,14 +685,16 @@ private fun HeroInfo(m: Match, v: Video, league: League?, state: UiState, inLeag
             // In a league, the rail already says which: no badge.
             if (!inLeague) league?.let { LeagueChip(it, size = 12) }
             // Line heights set: Noto Sans Arabic's taller lines would push the facts onto the row title.
-            Text(listOfNotNull(LocalContext.current.tennisLine(m), LocalContext.current.matchDate(m)).joinToString(" · "),
+            Text(listOfNotNull(LocalContext.current.gameLine(m), LocalContext.current.matchDate(m)).joinToString(" · "),
                 color = Muted, fontSize = 14.sp, lineHeight = 18.sp)
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             val (a, b) = sides(m)
             TeamLine(if (a == 0) m.home else m.away, crest = 36.dp, size = 32, badge = dev.highlights.tv.data.Badges.of(m, a))
-            Text(if (awayFirst(m)) "@" else "VS", fontFamily = Scoreboard, fontSize = 20.sp, color = Muted)
-            TeamLine(if (b == 0) m.home else m.away, crest = 36.dp, size = 32, badge = dev.highlights.tv.data.Badges.of(m, b))
+            if (!m.isNight) {  // an MMA night's own entry has one name
+                Text(if (awayFirst(m)) "@" else "VS", fontFamily = Scoreboard, fontSize = 20.sp, color = Muted)
+                TeamLine(if (b == 0) m.home else m.away, crest = 36.dp, size = 32, badge = dev.highlights.tv.data.Badges.of(m, b))
+            }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             // Channel, spoken language, length: each said once (the language as a voice icon and a flag).
@@ -768,7 +770,7 @@ fun MatchCard(m: Match, v: Video, league: League?, state: UiState, showLeague: B
             // Channel and day for every card; one that only opens in YouTube has the mark on its picture.
             // The channel isolated: « CANAL+ » would read « +CANAL » inside an Arabic line.
             // Tennis: the round and the draw, « Quart de finale · Dames » (its channel is the tournament's own).
-            val line = listOfNotNull(channel?.let { "\u2068$it\u2069" }, LocalContext.current.tennisLine(m),
+            val line = listOfNotNull(channel?.let { "\u2068$it\u2069" }, LocalContext.current.gameLine(m),
                 LocalContext.current.matchDate(m))
             Text(line.joinToString(" · "),
                 color = Muted, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -784,8 +786,10 @@ fun SpoilerArt(m: Match, league: League?) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             val (a, b) = sides(m)
             Crest(if (a == 0) m.home else m.away, 34.dp, dev.highlights.tv.data.Badges.of(m, a))
-            Text(if (awayFirst(m)) "@" else "VS", fontFamily = Scoreboard, fontSize = 14.sp, color = Color.White.copy(alpha = 0.85f))
-            Crest(if (b == 0) m.home else m.away, 34.dp, dev.highlights.tv.data.Badges.of(m, b))
+            if (!m.isNight) {
+                Text(if (awayFirst(m)) "@" else "VS", fontFamily = Scoreboard, fontSize = 14.sp, color = Color.White.copy(alpha = 0.85f))
+                Crest(if (b == 0) m.home else m.away, 34.dp, dev.highlights.tv.data.Badges.of(m, b))
+            }
         }
     }
 }

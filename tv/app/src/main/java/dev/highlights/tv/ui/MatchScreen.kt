@@ -83,11 +83,11 @@ fun MatchScreen(m: Match, fmt: String?, state: UiState, actions: Actions) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     league?.let { LeagueChip(it, size = 13) }
                     Text((league?.let(::leagueEmoji) ?: sportEmoji(null)) + "  " +
-                        listOfNotNull(LocalContext.current.tennisLine(m),
+                        listOfNotNull(LocalContext.current.gameLine(m),
                             DateFormat.getDateInstance(DateFormat.FULL).format(Date(m.date * 1000))).joinToString(" · "),
                         color = Muted, fontSize = 14.sp)
                 }
-                for (i in sides(m))  // the NBA: the visitor first, as everywhere else in the app
+                for (i in if (m.isNight) listOf(0) else sides(m))  // the NBA: the visitor first, as everywhere else in the app
                     TeamLine(if (i == 0) m.home else m.away, crest = 44.dp, size = 36, badge = dev.highlights.tv.data.Badges.of(m, i))
                 Text(LocalContext.current.resources.getQuantityString(R.plurals.match_versions, ranked.size, ranked.size),
                     color = Muted, fontSize = 14.sp)

@@ -341,6 +341,20 @@
     <string name="see_other_country">In einem anderen Land ansehen</string>
     <!-- Tennis (Australian Open 2027): the cards' bottom line « Quart de finale · Dames », in the singular -->
     <string name="sport_tennis">Tennis</string>
+    <string name="sport_mma">MMA</string>
+    <string name="fmt_full">Der ganze Kampf</string>
+    <string name="mma_night">Der Kampfabend</string>
+    <string name="w_atomweight">Atomgewicht</string>
+    <string name="w_strawweight">Strohgewicht</string>
+    <string name="w_flyweight">Fliegengewicht</string>
+    <string name="w_bantamweight">Bantamgewicht</string>
+    <string name="w_featherweight">Federgewicht</string>
+    <string name="w_lightweight">Leichtgewicht</string>
+    <string name="w_welterweight">Weltergewicht</string>
+    <string name="w_middleweight">Mittelgewicht</string>
+    <string name="w_light_heavyweight">Halbschwergewicht</string>
+    <string name="w_heavyweight">Schwergewicht</string>
+    <string name="w_catchweight">Catchweight</string>
     <string name="league_ao">Australian Open</string>
     <string name="draw_ms">Herren</string>
     <string name="draw_ws">Damen</string>

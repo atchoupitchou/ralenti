@@ -341,6 +341,20 @@
     <string name="see_other_country">Ver noutro país</string>
     <!-- Tennis (Australian Open 2027): the cards' bottom line « Quart de finale · Dames », in the singular -->
     <string name="sport_tennis">Ténis</string>
+    <string name="sport_mma">MMA</string>
+    <string name="fmt_full">O combate inteiro</string>
+    <string name="mma_night">O evento</string>
+    <string name="w_atomweight">Peso-átomo</string>
+    <string name="w_strawweight">Peso-palha</string>
+    <string name="w_flyweight">Peso-mosca</string>
+    <string name="w_bantamweight">Peso-galo</string>
+    <string name="w_featherweight">Peso-pena</string>
+    <string name="w_lightweight">Peso-leve</string>
+    <string name="w_welterweight">Peso meio-médio</string>
+    <string name="w_middleweight">Peso-médio</string>
+    <string name="w_light_heavyweight">Peso meio-pesado</string>
+    <string name="w_heavyweight">Peso-pesado</string>
+    <string name="w_catchweight">Peso combinado</string>
     <string name="league_ao">Open da Austrália</string>
     <string name="draw_ms">Masculinos</string>
     <string name="draw_ws">Femininos</string>

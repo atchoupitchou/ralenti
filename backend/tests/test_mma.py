@@ -204,7 +204,7 @@ def test_games_and_the_bout_of_a_video():
     assert mma.resolve(box, "ufc", "Josh Abraham vs. Miguel Hero | Fight Highlights", T(13, 6), False)
     assert mma.resolve(box, "ufc", "Josh Abraham vs. Miguel Santos | Fight Highlights", T(13, 6), False) is None
     # before the bouts (the morning's preview), three weeks later, or an old bout shown again
-    assert mma.resolve(box, "ufc", "Diego Lopes vs Charles Oliveira | UFC 335", T(12, 9), False) is None
+    assert mma.resolve(box, "ufc", "Diego Lopes vs Charles Oliveira | UFC 335", T(12, 17), False) is None
     assert mma.resolve(box, "ufc", "Diego Lopes vs Charles Oliveira | UFC 335", T(12) + 30 * 86400, False) is None
     assert mma.resolve(box, "ufc", "Anderson Silva vs Daniel Cormier | FULL FIGHT", T(17), False) is None
     # two bouts of the night in one title: no bout's video
@@ -268,7 +268,7 @@ def test_feed_entries():
     bout, night = build.group_matches(items)
     assert bout["id"] == "ufc-20261212-ufc-335-charles-oliveira-diego-lopes" and len(bout["videos"]) == 3
     assert (bout["home"], bout["away"], bout["short"]) == ("Charles Oliveira", "Diego Lopes", ["Oliveira", "Lopes"])
-    assert bout["teams"] == ["mma:charles-oliveira", "mma:diego-lopes"] and bout["kickoff"] == T(12)
+    assert bout["teams"] == ["mma:charles-oliveira", "mma:diego-lopes"] and bout["kickoff"] == T(12, 12)
     assert bout["event"] == {"name": "UFC 335", "order": 1, "card": "main", "weight": "LIGHTWEIGHT"}
     assert bout["videos"][2]["embed"] is False  # RMC Sport refuses the embedded player: YouTube opens
     assert night["event"] == {"name": "UFC 335", "night": True} and (night["home"], night["away"], night["teams"]) == ("UFC 335", "", [])
