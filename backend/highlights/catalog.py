@@ -79,8 +79,11 @@ PRESETS = {
 
 # The country's own football league, by the device's country: one among the big five comes first,
 # any other is added to Essential and Scout right after the big five.
+# With it, the country's cup (the user, 19 Dec 2026: « oui pour l'arbre et la coupe de son pays par défaut »): the
+# other cups, and the Carabao Cup, stay in « + Ajouter des ligues ».
 HOME_LEAGUES = {
-    "GB": ["epl"], "ES": ["laliga"], "IT": ["seriea"], "DE": ["bundesliga"], "FR": ["ligue1"],
+    "GB": ["epl", "facup"], "ES": ["laliga", "copadelrey"], "IT": ["seriea", "coppaitalia"],
+    "DE": ["bundesliga", "pokal"], "FR": ["ligue1", "cdf"],
     "TH": ["thaileague"], "VN": ["vleague"], "MX": ["ligamx"], "US": ["mls", "nba"], "CA": ["mls", "nba"],
     "BR": ["brasileirao"], "AR": ["lpf"], "PT": ["ligaportugal"], "NL": ["eredivisie"],
     "TR": ["superlig"], "SA": ["saudi"], "BE": ["proleague"], "GR": ["gsl"],
