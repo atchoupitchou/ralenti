@@ -145,8 +145,8 @@ _REJECTS = [
     "ligue 2", "2 bundesliga", "3 liga", "serie b", "serie c", "segunda", "hypermotion",
     "laliga 2", "efl", "championship", "league one", "league two", "carabao", "fa cup",
     "coupe de france", "copa del rey", "coppa italia", "dfb pokal", "pokal",
-    # Turkish names of the cups (« Fransa Kupası », « İngiltere Lig Kupası »): beIN Türkiye's and S Sport's cup games
-    # stood as league games (Nice – Toulouse in Ligue 1, 20 Dec 2026)
+    # Turkish names of the cups (« Fransa Kupası », « İngiltere Lig Kupası »): no league games (Nice – Toulouse stood in
+    # Ligue 1, 20 Dec 2026); the cups we follow are named in NATIONAL
     "kupasi", "kupa",
     "supercopa", "supercoppa", "supercup", "trophee des champions", "community shield",
     # hashtag spellings, as found in descriptions (#Ligue2BKT, #DFBPokal...)
@@ -496,17 +496,17 @@ def mma(title: str, source: Source, duration: int | None) -> Classified | None:
 # unnamed on the cup's own channel. Their clubs come from every division: the classifier names no team, the
 # tie is found among the cup's fixtures (cups.resolve, in build._classified_videos).
 NATIONAL = {
-    "facup": ["fa cup", "emirates fa cup", "facup", "emiratesfacup", "كاس الاتحاد الانجليزي"],
-    "carabao": ["carabao cup", "carabao", "carabaocup", "efl cup", "كاس الرابطه الانجليزيه", "كاس كاراباو", "คาราบาว คัพ"],
-    "copadelrey": ["copa del rey", "copadelrey", "copadelreymapfre", "coupe du roi", "كاس ملك اسبانيا"],
+    "facup": ["fa cup", "emirates fa cup", "facup", "emiratesfacup", "كاس الاتحاد الانجليزي", "federasyon kupasi"],
+    "carabao": ["carabao cup", "carabao", "carabaocup", "efl cup", "كاس الرابطه الانجليزيه", "كاس كاراباو", "คาราบาว คัพ", "ingiltere lig kupasi"],
+    "copadelrey": ["copa del rey", "copadelrey", "copadelreymapfre", "coupe du roi", "كاس ملك اسبانيا", "kral kupasi"],
     "coppaitalia": ["coppa italia", "coppaitalia", "coppa italia frecciarossa", "coupe d italie", "copa italia",
-                    "copa de italia", "italian cup", "كاس ايطاليا", "κυπελλο ιταλιας"],
-    "cdf": ["coupe de france", "coupedefrance", "copa de francia", "french cup", "كاس فرنسا"],
+                    "copa de italia", "italian cup", "كاس ايطاليا", "κυπελλο ιταλιας", "italya kupasi"],
+    "cdf": ["coupe de france", "coupedefrance", "copa de francia", "french cup", "كاس فرنسا", "fransa kupasi"],
     "pokal": ["dfb pokal", "dfbpokal", "dfb cup", "german cup", "coupe d allemagne", "copa de alemania", "copa alemana",
-              "كاس المانيا", "κυπελλο γερμανιας"],
+              "كاس المانيا", "κυπελλο γερμανιας", "almanya kupasi"],
 }
 _NATIONAL_RE = {cup: _phrase_re(kws) for cup, kws in NATIONAL.items()}
-_NATIONAL_TERMS = {kw for kws in NATIONAL.values() for kw in kws} | set(_CUP_TERMS) | {"efl", "more", "pokal", "كاس", "κυπελλο"}
+_NATIONAL_TERMS = {kw for kws in NATIONAL.values() for kw in kws} | set(_CUP_TERMS) | {"efl", "more", "pokal", "كاس", "κυπελλο", "kupasi", "kupa"}
 # Other cups that share a name, the women's and youth cups, draws, shoot-outs shown whole, live shows.
 _NATIONAL_REJECT_RE = _phrase_re([r for r in _REJECTS if r not in _NATIONAL_TERMS] + [
     "full game", "full match", "re live", "relive", "in voller lange", "chang fa cup", "chang", "ofb cup", "ofb pokal", "uniqa", "landespokal", "scottish", "scottish cup", "scottish league cup", "premier league cup", "fa trophy",

@@ -296,8 +296,8 @@ SOURCES = [
     # --- Dutch -----------------------------------------------------------
     Source("espnnl", "ESPN NL", "UCXnPiEv1DoUCDAqDUXT9shQ", "nl", "NL", ("eredivisie",)),
     # --- Turkish ---------------------------------------------------------
-    Source("beintr", "beIN SPORTS Türkiye", "UCPe9vNjHF1kEExT5kHwc7aw", "tr", "TR", ("superlig", "epl", "ligue1")),
-    Source("ssport", "S Sport", "UCpdSUUHlxMjO0c5824FGcsA", "tr", "TR", ("laliga", "nba"), embed=False),
+    Source("beintr", "beIN SPORTS Türkiye", "UCPe9vNjHF1kEExT5kHwc7aw", "tr", "TR", ("superlig", "epl", "ligue1", "cdf")),
+    Source("ssport", "S Sport", "UCpdSUUHlxMjO0c5824FGcsA", "tr", "TR", ("laliga", "nba", "carabao"), embed=False),
     # --- Arabic ----------------------------------------------------------
     Source("thmanyah", "Thmanyah Sports", "UCj-2hfXdYPPNcLqcBeW3y8g", "ar", "SA", ("saudi",)),
     # Abu Dhabi: Serie A in Arabic, playable everywhere (scope, 14 Dec 2026: « ad sports, bonne idée. à
