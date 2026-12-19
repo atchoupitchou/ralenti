@@ -1,4 +1,37 @@
-# Le coût du travail réalisé (5 au 14 décembre 2026)
+# Le coût du travail réalisé (5 au 16 décembre 2026)
+
+## Mise à jour du 16 décembre (demandée : « peux-tu me faire un update budget dev ? »)
+
+| | 14 décembre | **16 décembre** |
+|---|---|---|
+| Durée | 10 jours | **12 jours** |
+| Commits sur `main` | 1 526 | **1 848** |
+| IA au tarif de l'API | ~1 060 à 1 175 $ | **~1 300 à 1 460 $** |
+| Prestataires en France (jours-homme) | 165 à 260 j | **185 à 290 j** |
+| Prestataires en France (euros) | ~77 000 à 155 000 € | **~86 000 à 173 000 €** (milieu ~130 000 €) |
+| Avec traductions | ~87 000 à 180 000 € | **~96 000 à 198 000 €** |
+
+**Tokens mesurés** (mêmes journaux, mêmes prix) : Opus 5.5 11,2 M en sortie, 47 M écrits en
+cache (presque tout pour 1 heure, donc le haut de la fourchette est le plus probable), 3 382 M
+relus ; Fable 5.2 1,1 M, 2,3 M, 443 M ; Sonnet et Haiku 5.5 ~15 $. Sortie par jour : 1,35 M le 14,
+0,4 M le 15 et le 16.
+
+**Travail ajouté depuis le 14 décembre** (322 commits ; ≈ 5 200 lignes d'études, 1 100 de robot,
+800 d'appli, 800 de site, 400 de web, 300 de workflows) :
+
+| Poste | Jours-homme ajoutés |
+|---|---|
+| Tennis à l'Open d'Australie : tableaux Wikipédia, ordre du tableau, cartes Android et web, mots en 8 et 14 langues | 6 à 9 |
+| Robot Threads (@ralenti.app) : annonces des grands matchs, NBA, règles de tags | 2 à 4 |
+| « Retirer pour la clarté », Explorer en sommaire, pastilles des clubs, image sans score, versions réservées à YouTube | 5 à 8 |
+| Pages de match pour toutes les compétitions (étape 1), Ligue des nations par ligue, scores de la Süper Lig | 2 à 4 |
+| Études : tennis et calendrier ATP 2027, conditions de Tennis Australia, cycle de l'année, acquisition, foot féminin, maquettes NBA | 4 à 6 |
+| **Total** | **19 à 31** |
+
+**À l'étranger, milieux de fourchette mis à l'échelle** (×1,23 par rapport au 12 décembre) :
+États-Unis ~195 000 à 240 000 $ ; Inde ~80 000 à 92 000 $ ; Viêt Nam ~74 000 à 92 000 $ ;
+Ukraine ~92 000 $ ; Brésil ~80 000 $ en direct, ~117 000 $ en agence ; Pologne ~112 000 $ en
+direct, ~134 000 $ en agence ; Maroc ~95 000 € en direct, ~112 000 € en agence.
 
 ## Mise à jour du 14 décembre (demandée : « mets à jour le coût de développement de ralenti stp »)
 

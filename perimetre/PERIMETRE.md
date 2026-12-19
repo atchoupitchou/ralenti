@@ -161,6 +161,12 @@ Pas encore défini noir sur blanc. Ce que l'appli suppose aujourd'hui :
 
 À préciser avec l'utilisateur : profils visés, pays prioritaires, façon de les toucher.
 
+## Décidé, pas encore en ligne
+
+| Quoi | Où on en est | Date |
+|---|---|---|
+| Tennis : Open d'Australie 2027 (17-31 janv.), simple messieurs et simple dames, chaîne officielle | L'utilisateur a dit « oui » pour viser l'Open d'Australie, puis : « on intègre le tableau féminin, car ralentie.app n'arrivera pas d'ici là. et ça peut être considérer pour sexiste de ne pas intégrer la moitié d'une compétition ». Confié à ux (maquettes), android et web. Proposition `propositions/2026-12-16-tennis-open-australie.md`. | 2026-12-16 |
+
 ## Écarté ou pas encore fait, et pourquoi
 
 | Quoi | Pourquoi | Date |
@@ -168,7 +174,7 @@ Pas encore défini noir sur blanc. Ce que l'appli suppose aujourd'hui :
 | Indonésie | Vidio Sports (Premier League) : extraits d'environ 1 min, aucun intégrable (0/50). Seule la Super League locale passe partout (Liga1Match, Indosiar). | 2026-12-08 |
 | « BÓNG ĐÁ VIỆT NAM », « TRÊN ĐỈNH TRỜI ÂU » (Vietnam) | Statut officiel non vérifié ; semblent liées à FPT. | 2026-12-08 |
 | Calendriers nba.com et ESPN | Refusent les robots ; on ne se fait pas passer pour un navigateur. Manches NBA estimées. | 2026-12 |
-| WSL (foot féminin anglais) | Chaîne officielle complète, mais l'utilisateur la garde pour un projet à part centré sur le sport féminin (Ralentie.app). | 2026-12-08 |
+| WSL (foot féminin anglais) | Chaîne officielle complète, mais l'utilisateur la garde pour un projet à part centré sur le sport féminin (Ralentie.app). Le 16 déc., l'utilisateur : « si d'ici février 2027, je n'ai pas commencé le projet ralentie, alors on songera à intégrer le foot féminin dans ralenti » : point début février 2027. | 2026-12-08 |
 | Chaînes PSV, RTBF Sport, Sporza | Étudiées le 8 décembre ; non ajoutées. La Pro League, Feyenoord et Club Brugge (pour la C1) sont entrés le 9 décembre. Aux Pays-Bas, Ziggo garde les résumés de Ligue des champions. | 2026-12-09 |
 | Liens affiliés VPN | Aucun aujourd'hui ; l'appli et le site le disent. | 2026-12-08 |
 
