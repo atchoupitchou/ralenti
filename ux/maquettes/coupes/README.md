@@ -67,3 +67,8 @@ l'appli. Étiquettes du foot inchangées.
   6. « 1 matchs · 1 versions » ;
   7. sigles de l'arbre en couleurs sur téléphone.
   Confirmé : noms français des coupes sur le site, noms d'origine dans l'appli.
+- 19 déc. : pages des coupes reprises (d37b73e), relues, bon donné. Les sept reprises sont faites.
+  - Pontarlier reste N2 : les deux pages de Wikipédia le disent, le titre de beIN diffère.
+  - Les noms courts des clubs passent aussi dans le flux et les applis.
+  - Reste non bloquant : dates de la Coupe d'Italie dans Explorer ; date du tirage.
+  - Publication : attend le oui de l'utilisateur. La coupe du pays par défaut reste à part.
