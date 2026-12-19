@@ -1963,7 +1963,9 @@ $redirect<style>
   html:lang(ja) body { word-break: auto-phrase; line-break: strict; }
   /* Traditional Chinese: the system's font (none to download), lines never broken inside a Latin name. */
   html:lang(zh-Hant) body { font-family: Barlow, "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.75; line-break: strict; }
-  html:lang(zh-Hant) :is(h1, h2, h3) { font-family: "Big Shoulders", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.25; letter-spacing: 0; }
+  html:lang(zh-Hant) :is(h1, h2, h3) { font-family: "Big Shoulders", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.25; letter-spacing: 0; word-break: keep-all; overflow-wrap: anywhere; }
+  html:lang(zh-Hant) .hero h1 { font-size: clamp(1.75rem, 1rem + 3.2vw, 3rem); }
+  html:lang(zh-Hant) .hero h1 em { display: block; }
   html:lang(th) body { font-family: Barlow, "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", Tahoma, sans-serif; }
   html:lang(th) :is(h1, h2, h3) { font-family: "Big Shoulders", "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", sans-serif; line-height: 1.35; }
   img { max-width: 100%; height: auto; display: block; }
@@ -2456,7 +2458,9 @@ NEWS_PAGE = """<!DOCTYPE html>
   html:lang(ja) body { word-break: auto-phrase; line-break: strict; }
   /* Traditional Chinese: the system's font (none to download), lines never broken inside a Latin name. */
   html:lang(zh-Hant) body { font-family: Barlow, "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.75; line-break: strict; }
-  html:lang(zh-Hant) :is(h1, h2, h3) { font-family: "Big Shoulders", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.25; letter-spacing: 0; }
+  html:lang(zh-Hant) :is(h1, h2, h3) { font-family: "Big Shoulders", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.25; letter-spacing: 0; word-break: keep-all; overflow-wrap: anywhere; }
+  html:lang(zh-Hant) .hero h1 { font-size: clamp(1.75rem, 1rem + 3.2vw, 3rem); }
+  html:lang(zh-Hant) .hero h1 em { display: block; }
   html:lang(el) body, html:lang(el) .when { font-family: "Fira Sans", Barlow, system-ui, sans-serif; }
   html:lang(el) :is(h1, article h2) { font-family: "Fira Sans Extra Condensed", "Big Shoulders", sans-serif; }
 </style>
@@ -3074,7 +3078,7 @@ NOT_FOUND_PAGE = """<!DOCTYPE html>
   html:lang(ja) body { font-family: Barlow, "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; word-break: auto-phrase; line-break: strict; }
   html:lang(ja) h1 { font-family: "Big Shoulders", "Noto Sans JP", sans-serif; line-height: 1.25; }
   html:lang(zh-Hant) body { font-family: Barlow, "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-break: strict; }
-  html:lang(zh-Hant) h1 { font-family: "Big Shoulders", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.25; }
+  html:lang(zh-Hant) h1 { font-family: "Big Shoulders", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
   html:lang(th) body { font-family: Barlow, "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", Tahoma, sans-serif; }
   html:lang(th) h1 { font-family: "Big Shoulders", "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", sans-serif; line-height: 1.35; }
 </style>
