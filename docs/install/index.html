@@ -96,6 +96,9 @@
   html:lang(ja) body { font-family: Barlow, "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; line-height: 1.75; }
   html:lang(ja) :is(h1, h2, h3) { font-family: "Big Shoulders", "Noto Sans JP", "Hiragino Sans", sans-serif; line-height: 1.25; letter-spacing: 0; }
   html:lang(ja) body { word-break: auto-phrase; line-break: strict; }
+  /* Traditional Chinese: the system's font (none to download), lines never broken inside a Latin name. */
+  html:lang(zh-Hant) body { font-family: Barlow, "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.75; line-break: strict; }
+  html:lang(zh-Hant) :is(h1, h2, h3) { font-family: "Big Shoulders", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.25; letter-spacing: 0; }
   html:lang(th) body { font-family: Barlow, "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", Tahoma, sans-serif; }
   html:lang(th) :is(h1, h2, h3) { font-family: "Big Shoulders", "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", sans-serif; line-height: 1.35; }
   img { max-width: 100%; height: auto; display: block; }

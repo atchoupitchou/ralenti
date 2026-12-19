@@ -8,11 +8,25 @@ a language picked on the site is remembered and honoured at once.
     python3 docs/site/build.py     # writes docs/install/index.html, docs/install/<lang>/index.html,
                                    # docs/install/sitemap.xml and docs/install/robots.txt
 """
+import os
 from pathlib import Path
 from string import Template
 
 OUT = Path(__file__).resolve().parent.parent / "install"
-LANGS = ["fr", "en", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "ja", "th", "vi", "ar"]
+LIVE = ["fr", "en", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "ja", "th", "vi", "ar"]
+# Written and wired, not online: built only with RALENTI_PENDING=1 in the environment (the site has no test channel;
+# build.py, legal.py, foot_pages.py and vpn.py all read LANGS from here). To put one online: move it to LIVE and
+# empty sitebar.PENDING. Traditional Chinese waits for the user's yes (scope's hand-off, 20 Dec 2026).
+PENDING = ["zh-Hant"]
+LANGS = LIVE + (PENDING if os.environ.get("RALENTI_PENDING") else [])
+# Without VPN pages of their own: their links lead to another language's (sitebar.VPN_FROM).
+NO_VPN = {"zh-Hant"}
+# hreflang: Traditional Chinese answers for Taiwan and Hong Kong too.
+HREFLANG = {"zh-Hant": ["zh-Hant", "zh-TW", "zh-HK"]}
+
+
+def hreflangs(lang: str) -> list:
+    return HREFLANG.get(lang, [lang])
 ROOT_LANG = "fr"
 
 
@@ -1947,6 +1961,9 @@ $redirect<style>
   html:lang(ja) body { font-family: Barlow, "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; line-height: 1.75; }
   html:lang(ja) :is(h1, h2, h3) { font-family: "Big Shoulders", "Noto Sans JP", "Hiragino Sans", sans-serif; line-height: 1.25; letter-spacing: 0; }
   html:lang(ja) body { word-break: auto-phrase; line-break: strict; }
+  /* Traditional Chinese: the system's font (none to download), lines never broken inside a Latin name. */
+  html:lang(zh-Hant) body { font-family: Barlow, "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.75; line-break: strict; }
+  html:lang(zh-Hant) :is(h1, h2, h3) { font-family: "Big Shoulders", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.25; letter-spacing: 0; }
   html:lang(th) body { font-family: Barlow, "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", Tahoma, sans-serif; }
   html:lang(th) :is(h1, h2, h3) { font-family: "Big Shoulders", "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", sans-serif; line-height: 1.35; }
   img { max-width: 100%; height: auto; display: block; }
@@ -2281,7 +2298,7 @@ $sitebar
       <p>$vpn1</p>
       <p>$vpn2</p>
       <p class="muted">$vpn3</p>
-      <p><a href="${up}${self}vpn/">$vpn_more →</a></p>
+      <p><a href="${up}${vpn_self}vpn/">$vpn_more →</a></p>
     </div>
   </section>
 
@@ -2437,6 +2454,9 @@ NEWS_PAGE = """<!DOCTYPE html>
   html:lang(ja) body, html:lang(ja) .when { font-family: Barlow, "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; }
   html:lang(ja) :is(h1, article h2) { font-family: "Big Shoulders", "Noto Sans JP", sans-serif; line-height: 1.25; }
   html:lang(ja) body { word-break: auto-phrase; line-break: strict; }
+  /* Traditional Chinese: the system's font (none to download), lines never broken inside a Latin name. */
+  html:lang(zh-Hant) body { font-family: Barlow, "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.75; line-break: strict; }
+  html:lang(zh-Hant) :is(h1, h2, h3) { font-family: "Big Shoulders", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.25; letter-spacing: 0; }
   html:lang(el) body, html:lang(el) .when { font-family: "Fira Sans", Barlow, system-ui, sans-serif; }
   html:lang(el) :is(h1, article h2) { font-family: "Fira Sans Extra Condensed", "Big Shoulders", sans-serif; }
 </style>
@@ -2452,7 +2472,9 @@ $$BARS
   var ui = "en";
   for (var i = 0; i < langs.length; i++) {
     var l = String(langs[i]), base = l.split("-")[0].toLowerCase();
+    if (have.indexOf(l) >= 0) { ui = l; break; }
     if (/^pt-BR$/i.test(l)) { ui = "pt-BR"; break; }
+    if (/^zh-(hant|tw|hk|mo)/i.test(l) && have.indexOf("zh-Hant") >= 0) { ui = "zh-Hant"; break; }
     if (have.indexOf(base) >= 0) { ui = base; break; }
   }
   window.NEWS_UI = ui;
@@ -2663,6 +2685,14 @@ def structured_data(lang: str, strings: dict) -> str:
     return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
 
+def shots_of(lang: str, kind: str = "shots") -> str:
+    """The folder of a language's screenshots (assets/<lang>/), or its share picture's code (assets/og-<lang>.jpg):
+    the English ones until the language has its own."""
+    code = lang.lower()
+    have = (OUT / "assets" / f"og-{code}.jpg").exists() if kind == "og" else (OUT / "assets" / code / "accueil.jpg").exists()
+    return code if have else "en"
+
+
 def tens(n: int) -> int:
     """« Plus de 40 compétitions », « 40+ »: the count rounded down to the ten, so the sentence stays true as leagues
     join (40 to 49 say 40, then 50). The sports stay named and each sport's own count exact (the user, 20 Dec 2026)."""
@@ -2742,7 +2772,7 @@ def build() -> list[Path]:
     sports = leagues_by_sport()
     pages = leagues_with_pages()
     alternates = "\n".join(
-        [f'<link rel="alternate" hreflang="{l}" href="https://ralenti.app/{path(l)}">' for l in LANGS]
+        [f'<link rel="alternate" hreflang="{h}" href="https://ralenti.app/{path(l)}">' for l in LANGS for h in hreflangs(l)]
         + ['<link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/">'])
     written = []
     for lang in LANGS:
@@ -2767,7 +2797,7 @@ def build() -> list[Path]:
         foot, foot_css = sitefoot.site_foot(lang, up)
         html = PAGE.substitute(
             dict(strings, open_src=open_source(strings["open_src"]), nv_t=news_texts.UI[lang][0], nv_lead=news_texts.UI[lang][1], nv_list=news_list(lang)), sitebar=bar, sitebar_css=bar_css, suggest=sg, suggest_css=sg_css, sitefoot=foot, sitefoot_css=foot_css, code=lang, current="BR" if lang == "pt-BR" else lang.upper(),
-            og_locale=OG_LOCALE[lang], og_code=lang.lower(), self=path(lang), up=up, shots=f"{up}assets/{lang.lower()}/", alternates=alternates,
+            og_locale=OG_LOCALE[lang], og_code=shots_of(lang, "og"), self=path(lang), vpn_self=path(sitebar.VPN_FROM.get(lang, lang)), up=up, shots=f"{up}assets/{shots_of(lang)}/", alternates=alternates,
             redirect=redirect, version_js=json.dumps(strings["version"], ensure_ascii=False),
             chips=chips, coverage=coverage, device_css=DEVICE_CSS, jsonld=structured_data(lang, strings))
         html = latin_name(rtl_html(html, lang), lang)
@@ -2811,7 +2841,7 @@ def build() -> list[Path]:
     (OUT / "llms.txt").write_text(llms_txt(), encoding="utf-8")
     written.append(OUT / "llms.txt")
     written.append(OUT / "404.html")
-    links ="".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="https://ralenti.app/{path(l)}"/>' for l in LANGS)
+    links ="".join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="https://ralenti.app/{path(l)}"/>' for l in LANGS for h in hreflangs(l))
     links += '\n    <xhtml:link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/"/>'
     urls = [f"  <url>\n    <loc>https://ralenti.app/{path(l)}</loc>{links}\n  </url>" for l in LANGS]
     urls.append("  <url>\n    <loc>https://ralenti.app/web/</loc>\n  </url>")
@@ -3041,6 +3071,8 @@ NOT_FOUND_PAGE = """<!DOCTYPE html>
   html:lang(el) h1 { font-family: "Fira Sans Extra Condensed", "Big Shoulders", sans-serif; }
   html:lang(ja) body { font-family: Barlow, "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; word-break: auto-phrase; line-break: strict; }
   html:lang(ja) h1 { font-family: "Big Shoulders", "Noto Sans JP", sans-serif; line-height: 1.25; }
+  html:lang(zh-Hant) body { font-family: Barlow, "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-break: strict; }
+  html:lang(zh-Hant) h1 { font-family: "Big Shoulders", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.25; }
   html:lang(th) body { font-family: Barlow, "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", Tahoma, sans-serif; }
   html:lang(th) h1 { font-family: "Big Shoulders", "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", sans-serif; line-height: 1.35; }
 </style>
