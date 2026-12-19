@@ -68,6 +68,8 @@ UI = {
            "Tüm geçmiş · {n}", ("Ekranlar", "Turnuvalar", "Diller", "Cihazlar"), "Sürüm notları", "Senin için neler değişti →"),
     "el": ("Σε beta, καλύτερο κάθε μέρα", "Το Ralenti αλλάζει σχεδόν κάθε μέρα: νέες οθόνες, νέες διοργανώσεις, νέες γλώσσες, νέες συσκευές για να το εγκαταστήσεις. Αυτές είναι οι τελευταίες αλλαγές.",
            "Όλο το ιστορικό · {n}", ("Οθόνες", "Διοργανώσεις", "Γλώσσες", "Συσκευές"), "Σημειώσεις έκδοσης", "Τι άλλαξε για σένα →"),
+    "zh-Hant": ("測試版，每天都在進步", "Ralenti 幾乎每天都在變：新的畫面、新的賽事、新的語言、新的可安裝裝置。以下是最近的變更。",
+                "完整歷史紀錄 · {n}", ("畫面", "賽事", "語言", "裝置"), "版本資訊", "對你來說有什麼改變 →"),
     "ja": ("ベータ版、毎日改善中", "Ralentiはほぼ毎日変わっています：新しい画面、新しい大会、新しい言語、インストールできる新しい機器。最近の変更はこちらです。",
            "すべての履歴 · {n}", ("画面", "大会", "言語", "機器"), "リリースノート", "あなたにとって変わったこと →"),
     "th": ("เวอร์ชันเบต้า ดีขึ้นทุกวัน", "Ralenti เปลี่ยนแปลงแทบทุกวัน: หน้าจอใหม่ รายการแข่งขันใหม่ ภาษาใหม่ และอุปกรณ์ใหม่ที่ติดตั้งได้ นี่คือการเปลี่ยนแปลงล่าสุด",
@@ -91,11 +93,12 @@ MONTHS = {
     "tr": ("{d} {m}", ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]),
     "el": ("{d} {m}", ["Ιαν", "Φεβ", "Μαρ", "Απρ", "Μαΐ", "Ιουν", "Ιουλ", "Αυγ", "Σεπ", "Οκτ", "Νοε", "Δεκ"]),
     "ja": ("{m}{d}日", ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"]),
+    "zh-Hant": ("{m}{d}日", ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"]),
     "th": ("{d} {m}", ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."]),
     "vi": ("{d} {m}", ["thg 1", "thg 2", "thg 3", "thg 4", "thg 5", "thg 6", "thg 7", "thg 8", "thg 9", "thg 10", "thg 11", "thg 12"]),
     "ar": ("{d} {m}", ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]),
 }
-COMMA = {"ja": "、", "ar": "، "}  # between the cups' names; elsewhere « , »
+COMMA = {"ja": "、", "zh-Hant": "、", "ar": "، "}  # between the cups' names; elsewhere « , »
 
 
 def day(lang: str, iso: str) -> str:
@@ -104,12 +107,40 @@ def day(lang: str, iso: str) -> str:
 
 
 def cups(lang: str) -> str:
-    names = FR_NAMES if lang == "fr" else CUP_NAMES[lang.lower()]
+    names = FR_NAMES if lang == "fr" else CUP_NAMES.get(lang.lower()) or CUP_NAMES["en"]  # until the cups' pages speak the language
     return COMMA.get(lang, ", ").join(names[c][0] for c in CUPS)
 
 
 # key → (title, sentence). {cups}: the six cups under the names this language gives them on the site.
 T = {
+    "zh-Hant": {
+        "mma": ("MMA 來了", "UFC、PFL、Oktagon 和 Cage Warriors：每場賽事依對戰卡順序排列，聯盟發布時還有完整比賽。可加入你的聯賽。"),
+        "cups": ("六項國內盃賽", "{cups}。每項盃賽都有比賽頁面和決賽階段對戰表，你所在國家的盃賽會預設加入。"),
+        "nba": ("NBA 有了比賽頁面", "每場比賽都有自己的頁面，客隊在前，和美國的寫法一樣。在美國和加拿大，NBA 會預設加入。"),
+        "simpler": ("更容易閱讀", "在「我的國家」模式下，比賽只顯示你所在地看得到的版本。"),
+        "crests": ("每支球隊都有徽章", "每支球隊都有自己的代表色和球迷慣用的縮寫（OL、OM、BVB、BAR…），電視、網頁和網站上都看得到。"),
+        "explore": ("「探索」改版為目錄頁", "所有賽事都在同一頁，你的賽事排在各組最前面。"),
+        "pages4": ("又有四個聯賽有了頁面", "Saudi Pro League、J1 League、MLS 和 Süper Lig。還有 Nations League，依 A 到 D 級分組。"),
+        "logo": ("全新標誌", "▶ 落在球的弧線上：合起來就是一個 R。"),
+        "alias": ("用暱稱找球隊", "在「探索」中，輸入「OM」可找到 Marseille，輸入「Barça」可找到 Barcelona。"),
+        "club": ("每支球隊都有專屬頁面", "一支球隊的所有比賽，聯賽和盃賽合在一起，依賽程排列。"),
+        "direct": ("首次開啟不再提問", "Ralenti 一開啟就是你的精華，包含各大聯賽和你所在國家的聯賽。"),
+        "ar": ("Ralenti 支援阿拉伯文", "整個應用程式和網站，由右至左顯示。"),
+        "lang4": ("日文、荷蘭文、土耳其文和希臘文", "應用程式和網站再增加四種語言。"),
+        "switch": ("我的國家或所有地區", "一個開關，在你所在地看得到的內容和其餘全部之間切換。"),
+        "pages14": ("比賽頁面支援 14 種語言", "每場比賽都有以訪客語言顯示的頁面。"),
+        "j1": ("J1 League", "日本的聯賽，英語解說，全球都能觀看。"),
+        "bega": ("比利時和希臘", "比利時的 Pro League（法語和荷蘭語），以及希臘的 Super League。"),
+        "presets": ("一步選好你的聯賽", "精選、球探或全部：三種預設組合，不必逐一勾選聯賽。"),
+        "tv": ("Samsung 和 LG 電視也能用", "在電視的瀏覽器中開啟 ralenti.app/tv。"),
+        "americas": ("美洲", "Liga MX、MLS、Liga Profesional 和 Brasileirão，還有橄欖球的歐洲盃賽。"),
+        "thvipt": ("泰文、越南文和葡萄牙文", "包含巴西葡萄牙文。"),
+        "phone": ("Android 手機也能用", "應用程式也能安裝在手機上，並可直接在應用程式內更新。"),
+        "sports": ("籃球和橄欖球", "EuroLeague、Betclic Élite、Top 14 和 Six Nations。足球方面新增 Süper Lig、Thai League 1 和 V.League 1。"),
+        "browser": ("用瀏覽器就能看", "Ralenti 可在電腦、iPhone 和 Android 手機上使用，不需安裝任何東西。"),
+        "europe": ("歐洲盃賽和 Nations League", "Champions League、Europa League 和 Conference League。"),
+        "first": ("第一個版本，登上 Android TV", "9 個聯賽的精華，來自約三十個官方 YouTube 頻道。"),
+    },
     "fr": {
         "mma": ('Le MMA arrive', 'UFC, PFL, Oktagon et Cage Warriors : chaque soirée dans l’ordre de la carte, avec le combat entier quand la ligue le publie. À ajouter dans tes ligues.'),
         "cups": ("Six coupes nationales", "{cups}. Chacune a ses pages de match et son tableau final, et la coupe de ton pays arrive d’office."),
