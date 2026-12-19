@@ -52,3 +52,7 @@ source Wikipédia des cartes, rattachement d'une vidéo à un combat, traduction
   - Ordre de publication convenu avec android : appli 0.26.0 et web-mma sur /web et /tv d'abord, puis le flux et les pages.
   - Reste avant la demande : mon bon sur /web et /tv (web-mma) sur le canal de test.
 - 20 déc., section bêta du site (web-beta, 66ed539) : bon donné avec deux retouches (lien en double retiré, « Bêta » en pastille). Publique à la fusion, sur le oui de l'utilisateur.
+- 20 déc., /web-test et /tv-test (web-mma, a916490) vérifiés avec le flux d'essai (1,57 Mo), en fr, en, ar : bon.
+  - Sans MMA dans le flux, rien ne change. Aucune erreur, aucun débordement.
+  - Deux retouches demandées à web (t17) avant la publication : « vs » au lieu du tiret ; « Soirées précédentes ».
+  - Mes trois bons sont donnés (appli, pages d'Explorer, /web et /tv). Reste le oui de l'utilisateur.
