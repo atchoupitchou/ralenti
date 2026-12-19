@@ -584,7 +584,7 @@ def country_page(st, lang, c, date, rights=({}, set(), None)):
     for k, v, tot in st.by_league(c):
         if st.leagues[k]["sport"] != sport:
             sport = st.leagues[k]["sport"]
-            rows.append(f"<tr class=\"sport\"><th colspan=\"{4 if show_rights else 3}\" scope=\"colgroup\">{build.T[lang]['sport_' + sport]}</th></tr>")
+            rows.append(f"<tr class=\"sport\"><th colspan=\"{4 if show_rights else 3}\" scope=\"colgroup\">{build.T[lang].get('sport_' + sport, sport.capitalize())}</th></tr>")
         best = st.best(c, k)
         bv, _ = st.count(best, k)
         alt = (f"{COUNTRIES['names'][lang][best]} ({bv}/{tot})" if bv > v else "–")

@@ -147,6 +147,7 @@ T: dict[str, dict[str, str]] = {
         sport_basketball="Basket",
         sport_football="Football",
         sport_rugby="Rugby",
+        sport_mma="MMA",
     ),
     "en": dict(
         title="Ralenti, all your games’ highlights in one place",
@@ -267,6 +268,7 @@ T: dict[str, dict[str, str]] = {
         sport_basketball="Basketball",
         sport_football="Football",
         sport_rugby="Rugby",
+        sport_mma="MMA",
     ),
     "de": dict(
         title="Ralenti, alle Highlights deiner Spiele an einem Ort",
@@ -395,6 +397,7 @@ T: dict[str, dict[str, str]] = {
         sport_basketball="Basketball",
         sport_football="Fußball",
         sport_rugby="Rugby",
+        sport_mma="MMA",
     ),
     "es": dict(
         title="Ralenti, todos los resúmenes de tus partidos en un solo sitio",
@@ -517,6 +520,7 @@ T: dict[str, dict[str, str]] = {
         sport_basketball="Baloncesto",
         sport_football="Fútbol",
         sport_rugby="Rugby",
+        sport_mma="MMA",
     ),
     "it": dict(
         title="Ralenti, tutti gli highlights delle tue partite in un solo posto",
@@ -641,6 +645,7 @@ T: dict[str, dict[str, str]] = {
         sport_basketball="Basket",
         sport_football="Calcio",
         sport_rugby="Rugby",
+        sport_mma="MMA",
     ),
     "pt": dict(
         title="Ralenti, todos os resumos dos teus jogos num só lugar",
@@ -764,6 +769,7 @@ T: dict[str, dict[str, str]] = {
         sport_basketball="Basquetebol",
         sport_football="Futebol",
         sport_rugby="Râguebi",
+        sport_mma="MMA",
     ),
     "pt-BR": dict(
         title='Ralenti, todos os melhores momentos dos seus jogos em um só lugar',
@@ -872,6 +878,7 @@ T: dict[str, dict[str, str]] = {
         sport_basketball='Basquete',
         sport_football='Futebol',
         sport_rugby='Rúgbi',
+        sport_mma="MMA",
     ),
     "th": dict(
         title="Ralenti ไฮไลท์ทุกแมตช์ที่คุณติดตาม รวมไว้ในที่เดียว",
@@ -994,6 +1001,7 @@ T: dict[str, dict[str, str]] = {
         sport_basketball="บาสเกตบอล",
         sport_football="ฟุตบอล",
         sport_rugby="รักบี้",
+        sport_mma="MMA",
     ),
     "vi": dict(
         title="Ralenti, mọi video highlights trận đấu của bạn ở một nơi",
@@ -1121,6 +1129,7 @@ T: dict[str, dict[str, str]] = {
         sport_basketball="Bóng rổ",
         sport_football="Bóng đá",
         sport_rugby="Bóng bầu dục",
+        sport_mma="MMA",
     ),
     "nl": dict(
         title="Ralenti, alle samenvattingen van je wedstrijden op één plek",
@@ -1243,6 +1252,7 @@ T: dict[str, dict[str, str]] = {
         sport_basketball="Basketbal",
         sport_football="Voetbal",
         sport_rugby="Rugby",
+        sport_mma="MMA",
     ),
     "tr": dict(
         title="Ralenti, maçlarının tüm özetleri tek bir yerde",
@@ -1365,6 +1375,7 @@ T: dict[str, dict[str, str]] = {
         sport_basketball="Basketbol",
         sport_football="Futbol",
         sport_rugby="Ragbi",
+        sport_mma="MMA",
     ),
     "el": dict(
         title="Ralenti, όλα τα στιγμιότυπα των αγώνων σου σε ένα σημείο",
@@ -1492,6 +1503,7 @@ T: dict[str, dict[str, str]] = {
         sport_basketball="Μπάσκετ",
         sport_football="Ποδόσφαιρο",
         sport_rugby="Ράγκμπι",
+        sport_mma="MMA",
     ),
     "ar": dict(
         title="Ralenti، كل ملخصات مبارياتك في مكان واحد",
@@ -1610,6 +1622,7 @@ T: dict[str, dict[str, str]] = {
         sport_basketball="كرة السلة",
         sport_football="كرة القدم",
         sport_rugby="الرغبي",
+        sport_mma="MMA",
     ),
     "ja": dict(
         title="Ralenti、見ている試合のハイライトをひとつの場所に",
@@ -1729,6 +1742,7 @@ T: dict[str, dict[str, str]] = {
         sport_basketball="バスケットボール",
         sport_football="サッカー",
         sport_rugby="ラグビー",
+        sport_mma="MMA",
     ),
 }
 
