@@ -15,3 +15,10 @@ sources des données, licences, version. Deux colonnes sur téléphone.
 
 À régler : pages « Sources des données » et « Licences » à créer ; un seul morceau partagé entre
 web (t17) et android (t1q, pages de match), comme la barre du haut ; 14 langues.
+
+## Suivi
+
+- 20 déc. : construit par web (t17), branche web-pied 78fd3e3 (docs/site/sitefoot.py), avec les pages « Sources des données » et « Licences », 14 langues.
+- Relu en huit langues à 1280 et 390, et sur trois autres pages : aucun débordement. Bon donné.
+- Écarts avec la maquette : Explorer n'a qu'un lien (ancres #football, #basket, #mma, #chercher prêtes chez android t1q, à la sortie du MMA) ; « Une question, un bug ? » remplace deux liens ; « Proposer une meilleure traduction » ; version lue dans version.json ; pages de match plus tard.
+- Captures montrées à l'utilisateur (même document), question de publication posée. **Pas en ligne.**
