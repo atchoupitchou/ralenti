@@ -67,10 +67,83 @@ flux.
 En cours : les coupes des cinq grands, à intégrer le week-end du 19–20 décembre 2026. t1z
 coordonne ; android part des études de scope et des maquettes d'ux.
 
-- **Les chaînes :** `perimetre/etudes/2026-12-18-coupes.md`.
-  - À ajouter : FA Cup, EFL (Carabao Cup), RFEF (Copa del Rey).
-  - Déjà suivies : Serie A pour la Coppa Italia, beIN FR pour la Coupe de France.
-  - Pas de Coupe d'Allemagne : aucune chaîne intégrable.
+- **Les chaînes :** `perimetre/etudes/2026-12-18-coupes.md`. Décision de l'utilisateur (19 déc.,
+  via t1z) : « j'attends naturellement l'intégration des 5 coupes. de leur diffuseur domestique,
+  mais également des diffuseurs étrangers. si le diffuseur domestique oblige l'ouverture de
+  youtube, alors ralenti enverra vers youtube, aucun problème avec cela. »
+  - **Les six coupes entrent**, la DFB-Pokal comprise.
+  - Chaque coupe a son diffuseur domestique et ses diffuseurs étrangers, chacun avec ses pays.
+  - Une chaîne qui refuse le lecteur intégré ouvre YouTube (`embed=False` dans `catalog.py`).
+  - **Sky Sport DE refuse le lecteur pour 11 de ses 16 vidéos de Pokal, mais pas pour les autres.**
+    Il faut donc lire `status.embeddable` vidéo par vidéo, et pas seulement l'indicateur de la
+    chaîne.
+
+  Le tableau ci-dessous a été relevé le 19 déc. sur les vidéos publiées depuis le 1er nov.
+  (API `videos.list`, clé études) :
+  - **lecteur** : « intégré » si la vidéo se lit dans Ralenti, « YouTube » si elle ouvre YouTube ;
+  - **nouvelle** : la chaîne n'est pas encore au catalogue (la clé proposée est entre
+    parenthèses) ;
+  - **les autres** sont déjà au catalogue : il suffit que le crawler range leurs titres dans la
+    coupe.
+
+  | Coupe | Chaîne | Rôle | Pays | Lecteur | Ce qu'elle publie |
+  |---|---|---|---|---|---|
+  | FA Cup | `facup` | officielle | partout | intégré | un résumé par match |
+  | FA Cup | TNT Sports Football, nouvelle (`tntfoot`, UC4i_9WvfPRTuRWEaWyfKuFw) | domestique (avec la BBC) | partout | intégré | une compilation par tour (27 min) chez les hommes, un résumé par match chez les femmes |
+  | FA Cup | `espnfc` | étranger | US, UM, VI | intégré | un résumé par match, 12–14 min |
+  | FA Cup | `stansport` | étranger | AU | intégré | un résumé par match, 3 min |
+  | FA Cup | beIN SPORTS NZ, nouvelle (`beinnz`, UCHb1M5Q_v4O42HP8s-ysP0A) | étranger | NZ (quelques-unes partout) | intégré | un résumé par match, 3 min (20 pour le 2e tour) |
+  | FA Cup | `beinfr` | étranger | FR et outre-mer (13) | intégré | des résumés la saison passée ; le 3e tour se joue en janvier |
+  | Carabao | `efl` | officielle | partout | intégré | un résumé par match |
+  | Carabao | `skyfootball` | domestique | GB, IE, îles (6) | intégré | un résumé par match, 3 min |
+  | Carabao | `golazo` | étranger | US | intégré | « Extended Highlights », 8 min |
+  | Carabao | `beinau`, et `beinnz` (nouvelle) | étranger | AU ; NZ | intégré | un résumé par match, 3 min |
+  | Carabao | ESPN Deportes, nouvelle (`espndeportes`, UC08mnbiC4FykqpHqbEWgFcg) | étranger | 45 pays | intégré | une émission par match, 12–14 min |
+  | Carabao | `espnfans` ; ESPN MX, nouvelle (`espnmx`, UC4vmPjKs8tJM0HMd9JmgZ-g) | étranger | Amérique latine (17) | intégré | 7–10 min, les grands matchs |
+  | Carabao | `beinfr` | étranger | FR et outre-mer (13) | intégré | un résumé par match, 8 min |
+  | Carabao | `monomax` | étranger | TH | intégré | un résumé par match, 4 min |
+  | Copa del Rey | `rfef` | officielle | partout | intégré | un résumé par match, ~3 min |
+  | Copa del Rey | RTVE, Movistar Plus | domestique | — | — | rien sur YouTube |
+  | Copa del Rey | `espnfc` | étranger | US, UM, VI | intégré | un résumé par match, 10–20 min |
+  | Copa del Rey | ESPN Deportes (nouvelle), `espnfans` | étranger | Amériques (11, dont US et CA) | intégré | 11–16 min, les grands matchs |
+  | Copa del Rey | `daznfr` | étranger | FR (parfois 14 pays francophones) | intégré | un résumé par match, 8–12 min |
+  | Coppa Italia | `seriea` | officielle | 248 pays | intégré | un résumé par match |
+  | Coppa Italia | Mediaset | domestique | — | — | rien sur YouTube |
+  | Coppa Italia | `golazo` | étranger | US | intégré | « Extended Highlights », 8–12 min |
+  | Coppa Italia | `daznfr` | étranger | FR et francophones (14) | intégré | un résumé par match, 8–9 min |
+  | Coppa Italia | `skyfootball` | étranger | GB (6) | intégré | 3 min |
+  | Coppa Italia | `novasports` | étranger | GR | intégré | 4–9 min |
+  | Coupe de France | `beinfr` | domestique (diffuse depuis le 18 déc.) | FR et outre-mer (13) | intégré | des résumés par match la saison passée ; pour les 32es, rien que des annonces au 19 déc. : à revérifier après le 20 |
+  | Coupe de France | France TV Sport, nouvelle (`francetv`, UCRm-DLbhzojKd10edotYxMg) | domestique | FR et outre-mer (13) | **YouTube** | des résumés la saison passée, rien depuis fin octobre : à revérifier après le 20 |
+  | Coupe de France | `beinusa` | étranger | US, CA, PR | intégré | un résumé par match, 12 min, le soir même |
+  | DFB-Pokal | German Football, nouvelle (`germanfootball`, UC7am34-1rGU_ky1vWYnoOJQ) | officielle | partout | **YouTube** | un résumé par match, ~3 min (les 8 huitièmes) |
+  | DFB-Pokal | `skyde` | domestique | DE, AT, LI, LU (quelques-unes AT, CH, DE) | **YouTube** pour 11 sur 16, intégré pour les autres | les 8 huitièmes, 1–2 min ; plus des interviews |
+  | DFB-Pokal | `adsports` | étranger | 18 pays arabes | intégré | 6 huitièmes sur 8, 1–8 min |
+  | DFB-Pokal | ESPN MX (nouvelle) | étranger | partout ou Amérique latine (17) | intégré | 2 huitièmes sur 8 |
+  | DFB-Pokal | L'ÉQUIPE, nouvelle (`lequipe`, UCyIV8rkza5Uk_sJIhqilBvQ) | étranger | FR et outre-mer (12) | intégré | 2 huitièmes sur 8, 6 min |
+  | DFB-Pokal | `beinfr` | étranger | FR et outre-mer (13) | intégré | 1er tour seulement (Bayern) |
+
+  - **Clubs déjà au catalogue :** chacun publie le résumé de ses propres matchs de coupe, dans
+    tous les pays, avec le lecteur intégré :
+    - Carabao : `mancity`, `everton`, `liverpool`, `sunderland`, `chelsea`, `spurs`,
+      `astonvilla` ;
+    - Copa del Rey : `barca`, `realmadrid`, `atleti` ;
+    - DFB-Pokal : `bayern`, `leipzig`.
+  - **Écartées :**
+    - la FFF : ce sont des matchs entiers en direct, pour 45 à 60 pays sans diffuseur ;
+    - beIN SPORTS (Moyen-Orient) : des magazines de 50 min, et le lecteur est refusé ;
+    - la chaîne nordique d'ESPN (UCk8gzAOGprcGAFMWGzZ2zQw) : SE ou DK seulement, en suédois et
+      en danois, deux langues que l'appli n'a pas ;
+    - les chaînes qui republient sans droits (Sponitor, SPORT HD, PRS SOUL…).
+  - **Huit chaînes nouvelles :**
+    - `germanfootball`, `francetv`, `tntfoot`, `beinnz`, `espndeportes`, `espnmx`, `lequipe` ;
+    - plus `facup`, `efl` et `rfef`, déjà entrées à l'étape 1.
+
+    Elles coûtent environ 25 unités par jour chacune. Pour chacune, il faut que la vidéo arrive
+    plus souvent qu'elle n'encombre : ESPN MX, ESPN Deportes et L'Équipe publient surtout autre
+    chose.
+  - **Limite :** la recherche part d'une adresse française, donc une chaîne étrangère qui bloque
+    la France peut m'échapper. Les chaînes du catalogue, elles, ont toutes été relues par l'API.
 - **Les tours, affiches, scores, tirs au but, dates, tirages et divisions :** Wikipédia, une page
   par coupe et par saison, lue par l'API MediaWiki comme le tennis et la Süper Lig. Le détail est
   dans `perimetre/methodes/fiches/coupes.md`.

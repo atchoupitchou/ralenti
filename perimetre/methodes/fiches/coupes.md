@@ -25,9 +25,8 @@ une page par appel. Il n'existe pas d'autre source gratuite :
 **Pour la Coupe de France, prendre la page en français.** La page anglaise a ses sections de 32es
 vides.
 
-La Coupe d'Allemagne n'en a pas besoin tant qu'elle n'a pas de chaîne intégrable (revérifié le
-19 déc.). Le jour où elle en aura une, il faudra prendre la page **allemande**,
-`DFB-Pokal 2026/27`, et non l'anglaise.
+La DFB-Pokal entre aussi (décision de l'utilisateur, 19 déc. : la vidéo ouvre YouTube quand le
+lecteur est refusé). Pour elle, prendre la page **allemande**, `DFB-Pokal 2026/27`, et non l'anglaise.
 - La page allemande a tous les tours jusqu'aux quarts tirés, dans le modèle `OneLegResult` :
   - `6=` la date et l'heure ;
   - les deux équipes avec leur division en chiffres romains, `(I)` Bundesliga, `(II)` 2. BL,
