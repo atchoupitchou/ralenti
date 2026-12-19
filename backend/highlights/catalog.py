@@ -341,9 +341,9 @@ SOURCES = [
 ]
 
 SOURCES_BY_KEY = {s.key: s for s in SOURCES}
-# MMA waits for its publication (the app that knows it, /web and /tv, then the feed: the user's yes). Until then its
-# channels are not read and its nights not fetched, so the feed holds none of it; open it here.
-MMA_OPEN = False
+# MMA is public since 0.26.0 (the user, 20 Dec 2026). False closes it again: its channels unread, its nights
+# unfetched, the feed without it.
+MMA_OPEN = True
 LIVE_SOURCES = [s for s in SOURCES if MMA_OPEN or not s.mma]
 LANGUAGES = {"en": "English", "fr": "Français", "es": "Español", "de": "Deutsch", "it": "Italiano",
              "pt": "Português", "nl": "Nederlands", "tr": "Türkçe", "ar": "العربية",
