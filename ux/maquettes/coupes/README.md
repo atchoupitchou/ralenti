@@ -57,3 +57,13 @@ l'appli. Étiquettes du foot inchangées.
   - 18 matchs, vidéos Sky Sport DE, beIN FR et German Football, toutes ouvertes dans YouTube (embed refusé).
   - Sigles de division allemands acceptés : BL, 2. BL, 3. Liga, RL, OL.
   - Publication : attend le oui de l'utilisateur.
+- 19 déc. : aperçus des pages des coupes relus (branche coupes, 50dc225, 13 pages et 3 arbres, fr/en/de, 1280 et 390).
+  Fidèles aux maquettes, pas de débordement ni d'erreur. Sept reprises demandées avant le bon :
+  1. la phrase « qualifié aux tirs au but » sous le score, pas dans le tableau ;
+  2. division de Pontarlier (N2 chez nous, N1 dans le titre de beIN) ;
+  3. choix de l'« Exploit » (division du battu, puis écart ; « t.a.b. » si score nul) ;
+  4. anglais : « Round of 64 » comme l'appli, « Third round » pour la FA Cup et la Carabao Cup ;
+  5. dates passées comme prochain rendez-vous (Coppa Italia) ;
+  6. « 1 matchs · 1 versions » ;
+  7. sigles de l'arbre en couleurs sur téléphone.
+  Confirmé : noms français des coupes sur le site, noms d'origine dans l'appli.
