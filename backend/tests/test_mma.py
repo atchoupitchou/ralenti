@@ -288,3 +288,28 @@ def test_previews_and_interviews_are_not_highlights():
     assert classify.mma("UFC 335: Oliveira vs Lopes | Cold Open", by["ufc"], 200) is None
     assert classify.mma("Damian Pinas has high hopes for his future after knocking out Chris Ewert in the first round", by["ufcparamount"], 150) is None
     assert classify.mma("ROUND 1 KO | Damian Pinas vs. Christopher Ewert | UFC 335 Mini Fight Highlights", by["ufcparamount"], 90) is not None
+
+
+def test_the_nights_for_the_pages(monkeypatch):
+    from highlights import matches
+    db = _db()
+    box = mma.index(db)
+    items = []
+    for vid, src, title in (("a", "ufc", "Diego Lopes vs Charles Oliveira 🚨 | UFC 335"),
+                            ("b", "ufcparamount", "CRAZY KO 😤 | Charles Oliveira vs. Diego Lopes | UFC 335 Mini Fight Highlights"),
+                            ("d", "ufc", "Every Knockout & Submission From UFC 335 | UFC Highlights")):
+        c = classify(title, S[src])
+        found = mma.resolve(box["ufc"], "ufc", title, T(13, 6), c.stage == "NIGHT")
+        items.append(({**_row(vid, src, title, T(13, 6)), "duration": 240, "region_checked": None},
+                      build.dataclasses.replace(c, teams=found[3] or (), stage=None, fixture=found[:3])))
+    monkeypatch.setattr(matches, "_classified_videos", lambda db, since: items)
+    nights = matches.mma_nights(db, T(19))["ufc"]
+    night = next(n for n in nights if n["name"] == "UFC 335")
+    assert night["slug"] == "2026-12-12-ufc-335" and [v["id"] for v in night["videos"]] == ["d"]
+    main = night["bouts"][0]
+    # the bill's order (the league's own title), the winner told by its side, every bout of the card listed
+    assert (main["a"], main["b"], main["slug"], main["order"]) == ("Diego Lopes", "Charles Oliveira", "lopes-oliveira", 1)
+    assert [v["id"] for v in main["videos"]] == ["a", "b"]
+    assert main["result"]["won"] in ("a", "b") and main["result"]["how"]
+    assert len(night["bouts"]) == len([b for b in box["ufc"]["bouts"] if b[4]["night"]["name"] == "UFC 335"])
+    assert any(not b["videos"] for b in night["bouts"])
