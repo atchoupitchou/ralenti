@@ -1047,4 +1047,4 @@ html[dir=rtl] .shim { animation-direction: reverse; }
 /* Tennis, drawn (UX, 16 Dec 2026): a ball the size of the text beside it */
 .sp-ic { display: inline-block; width: 1em; height: 1em; vertical-align: -0.14em; }
 .sp-ic svg { width: 100%; height: 100%; display: block; }
-.sp-ic svg * { fill: none; stroke: currentColor; }
+.sp-ic:not(.glove) svg * { fill: none; stroke: currentColor; }

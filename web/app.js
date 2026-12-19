@@ -426,8 +426,10 @@
   // Tennis is drawn, a ball with its two seams (UX, 16 Dec 2026: the 🎾 shows as a grey racket without a colour emoji font).
   var TENNIS_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">' +
     '<circle cx="12" cy="12" r="9"/><path d="M6.6 4.8c2.8 4 2.8 10.4 0 14.4M17.4 4.8c-2.8 4-2.8 10.4 0 14.4"/></svg>';
+  // MMA too (UX, 19 Dec 2026): a glove in profile, thumb showing, UFC red, the same on Android TV; no octagon (a stop sign alone).
+  var gloveN = 0, GLOVE_SVG = '<svg viewBox="0 0 24 24"><defs><mask id="rl-glove"><rect width="24" height="24" fill="#fff"/><path d="M3.6 12.2C3.6 10.3 5 9.2 6.6 9.2C8 9.2 8.9 10 9.3 11.1L9.6 12H13.4C14.6 12 15.4 12.8 15.4 13.8C15.4 14.8 14.6 15.6 13.4 15.6H7.2C5.1 15.6 3.6 14.2 3.6 12.2Z" fill="#000" stroke="#000" stroke-width="2.6"/></mask></defs><path d="M7 7C7 4.2 9 2.2 11.8 2.2H15.6C18.6 2.2 20.6 4.3 20.6 7.3V12.4C20.6 15 18.9 16.6 16.6 16.6H9.6C8 16.6 7 15.5 7 13.9Z" fill="#D20A0A" mask="url(#rl-glove)"/><path d="M3.6 12.2C3.6 10.3 5 9.2 6.6 9.2C8 9.2 8.9 10 9.3 11.1L9.6 12H13.4C14.6 12 15.4 12.8 15.4 13.8C15.4 14.8 14.6 15.6 13.4 15.6H7.2C5.1 15.6 3.6 14.2 3.6 12.2Z" fill="#D20A0A"/><path d="M9.2 18.2H18.4V21C18.4 21.6 17.9 22 17.3 22H10.3C9.7 22 9.2 21.6 9.2 21Z" fill="#D20A0A"/></svg>';
   function sportEmoji(s) {
-    return s === "basketball" ? "🏀" : s === "rugby" ? "🏉" : s === "tennis" ? el("span", { class: "sp-ic", "aria-hidden": "true", html: TENNIS_SVG }) : s === "mma" ? "🥊" : "⚽";
+    return s === "basketball" ? "🏀" : s === "rugby" ? "🏉" : s === "tennis" ? el("span", { class: "sp-ic", "aria-hidden": "true", html: TENNIS_SVG }) : s === "mma" ? el("span", { class: "sp-ic glove", "aria-hidden": "true", html: GLOVE_SVG.replace(/rl-glove/g, "rl-glove" + (++gloveN)) }) : "⚽";
   }
   /** A tennis game: two players rather than two clubs (the Australian Open's singles). */
   function isTennis(m) { return ((leaguesByKey[m.league] || {}).sport) === "tennis"; }
@@ -451,14 +453,15 @@
   var WEIGHTS = ["ATOMWEIGHT", "STRAWWEIGHT", "FLYWEIGHT", "BANTAMWEIGHT", "FEATHERWEIGHT", "LIGHTWEIGHT", "WELTERWEIGHT",
     "MIDDLEWEIGHT", "LIGHT_HEAVYWEIGHT", "HEAVYWEIGHT", "CATCHWEIGHT"];
   /** « UFC 335 · Poids légers » under a bout's card, « La soirée » under the night's own; an unknown class left out. */
-  function mmaLine(m) {
+  /** Under a card the night's name stops before « : » (« UFC Fight Night »); a page gives it whole. */
+  function mmaLine(m, whole) {
     var e = m.event;
     if (!e) return null;
     if (e.night) return t("mma_night");
-    return [bidiName(e.name), WEIGHTS.indexOf(e.weight) >= 0 ? t("w_" + e.weight.toLowerCase()) : null].filter(Boolean).join(" · ");
+    return [bidiName(whole ? e.name : e.name.split(":")[0].trim()), WEIGHTS.indexOf(e.weight) >= 0 ? t("w_" + e.weight.toLowerCase()) : null].filter(Boolean).join(" · ");
   }
   /** What a card says of its game beside the day: tennis's round and draw, MMA's night and weight class (Strings.kt gameLine). */
-  function gameLine(m) { return isTennis(m) ? tennisLine(m) : mmaLine(m); }
+  function gameLine(m, whole) { return isTennis(m) ? tennisLine(m) : mmaLine(m, whole); }
   /** The place on an MMA card: the night's own videos, then the main event (1) and down the card (Clubs.kt byTier). */
   function cardRank(m) { var e = m.event; return e ? (e.night ? 0 : e.order || 99) : 0; }
   function sides(m, dash) { if (isNight(m)) return bidiName(m.home); var o = ord(m); return bidiName(sideName(m, o[0])) + sep(m, dash) + bidiName(sideName(m, o[1])); }
@@ -1035,6 +1038,14 @@
     var k = roundLabel(items[0][0]) || dayKey(items[0][0].date);
     return items.filter(function (p) { return (roundLabel(p[0]) || dayKey(p[0].date)) === k; });
   }
+  /** An MMA league's row (Clubs.kt): the latest night in the card's order, then the nights before, 15 cards at most. */
+  function nightsRow(items) {
+    var nights = [];
+    items.forEach(function (p) { var n = p[0].event.name; if (nights.indexOf(n) < 0) nights.push(n); });
+    return items.map(function (p, i) { return [p, i]; })
+      .sort(function (a, b) { return nights.indexOf(a[0][0].event.name) - nights.indexOf(b[0][0].event.name) || cardRank(a[0][0]) - cardRank(b[0][0]) || a[1] - b[1]; })
+      .slice(0, 15).map(function (x) { return x[0]; });
+  }
   function byTier(items) {
     return items.map(function (p, i) { return [p, i]; })
       .sort(function (a, b) { return tierRank(a[0][0]) - tierRank(b[0][0]) || cardRank(a[0][0]) - cardRank(b[0][0]) || a[1] - b[1]; })
@@ -1072,6 +1083,8 @@
    *  pastille A »; the crawler picks the text colour by contrast, so every screen draws the same roundel). */
   function teamOf(m, side) {
     var code = m.teams && m.teams[side], lg = leaguesByKey[m.league];
+    // A night has no fighter: its roundel carries the league's code (UFC), not « U33 » from « UFC 335 ».
+    if (isNight(m)) return LEAGUE_CODES[m.league] ? { code: LEAGUE_CODES[m.league], row: null } : null;
     if (!code) return null;
     var row = null;
     if (lg && lg.teams) for (var i = 0; i < lg.teams.length; i++) if (lg.teams[i][0] === code) { row = lg.teams[i]; break; }
@@ -1139,7 +1152,7 @@
       if (active.length > room) { rest = active.slice(room - 1); active = active.slice(0, room - 1); }
       active.forEach(function (lg) {
         shelves.push({ key: lg.key, title: lg.name, league: lg, hidden: hidden[lg.key] || 0,
-          items: byTier(latestRound(picked.filter(function (p) { return p[0].league === lg.key; }))) });
+          items: (function (its) { return lg.sport === "mma" ? nightsRow(its.filter(function (p) { return p[0].event; })) : byTier(latestRound(its)); })(picked.filter(function (p) { return p[0].league === lg.key; })) });
       });
       if (rest.length) shelves.push({ key: "others", title: t("home_more_t"), items: [],
         tiles: rest.map(function (lg) { return [lg, recent[lg.key]]; }) });
@@ -1296,7 +1309,7 @@
     var lg = leaguesByKey[m.league] || { name: m.league, color: "#888" };
     var blocked = availableIn(v, prefs.country) === false;
     var src = source(v.src);
-    var line = (isTennis(m) ? [roundLabel(m)] : m.event ? [mmaLine(m)] : src.official ? [] : [src.short || src.name]).concat([kickLabel(m)]).join(" · ");
+    var line = (isTennis(m) ? [roundLabel(m)] : m.event ? [mmaLine(m)] : src.official ? [] : [src.short || src.name]).concat(m.event ? [] : [kickLabel(m)]).join(" · ");
     return button({ class: "tvc", "data-key": "m-" + m.id, "data-id": m.id, onclick: function () { go("#/m/" + encodeURIComponent(m.id)); } },
       el("div", { class: "pic" }, thumbImg(v.id, m),
         showLeague ? el("span", { class: "lchip", style: "background:" + safeColor(lg.color) }, lg.name) : null,
@@ -1420,7 +1433,7 @@
     root.appendChild(el("div", { class: "bar" },
       button({ class: "icon-btn", "aria-label": t("back"), "data-key": "back", html: ICON.back, onclick: back }),
       el("span", { class: "crumb" }, el("b", null, lg ? lg.name : ""),
-        m && gameLine(m) ? el("span", null, " · " + gameLine(m)) : stageKey ? el("span", null, " · " + t(stageKey)) : null)));
+        m && gameLine(m, true) ? el("span", null, " · " + gameLine(m, true)) : stageKey ? el("span", null, " · " + t(stageKey)) : null)));
     if (!m) {
       root.appendChild(el("div", { class: "empty" }, feed ? t("no_highlights", "") : (feedError ? t("feed_error", feedError) : t("loading"))));
       return root;
@@ -1863,7 +1876,7 @@
     var lg = leaguesByKey[m.league];
     var seen = m.videos.filter(function (v) { return availableIn(v, prefs.country) !== false; }).length;
     add(info, [
-      el("div", { class: "ctx" }, (lg ? lg.name + " · " : "") + (gameLine(m) || roundLabel(m))),
+      el("div", { class: "ctx" }, (lg ? lg.name + " · " : "") + (gameLine(m, true) || roundLabel(m))),
       isNight(m) ? el("h1", null, el("span", null, m.home)) : el("h1", null, el("span", null, fullName(m, ord(m)[0])), m.score && !noSpoil() ? el("b", { class: "score" }, scoreLine(m, " – ")) : el("span", { class: "vs" }, awayFirst(m) ? "@" : "–"), el("span", null, fullName(m, ord(m)[1]))),
       el("div", { class: "sub" }, el("time", null, longWhen(m)),
         " · " + (m.videos.length > 1 ? t("versions_n", m.videos.length) : t("web_one_version"))
