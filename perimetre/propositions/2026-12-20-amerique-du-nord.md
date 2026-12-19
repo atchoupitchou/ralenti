@@ -92,3 +92,18 @@ Ce qu'on a déjà :
 - À la question « je confie, et on publie dès ton bon ? », l'utilisateur a répondu « Confie et
   publie ». C'est confié à android et web le 20 déc. (AJOUTS, « Cas en cours : l'Amérique du
   Nord »).
+
+## Constats d'android (20 déc., branche amnord edfe21e7, rien de public)
+- **NHL, pas de données de match gratuites :**
+  - balldontlie demande une offre payante pour la NHL (401). Ses prix au 20 déc. : All-Star
+    9,99 $/mois par ligue, GOAT 39,99 $ ; le détail des champs par offre n'est pas publié.
+  - Les conditions de la NHL (29 oct. 2025) interdisent la collecte automatique.
+  - Sans données, les cartes viennent des titres ; la page de match n'a ni score, ni périodes,
+    ni classement.
+  - Question posée à l'utilisateur.
+- **NFL :** dans l'offre gratuite de balldontlie.
+- **Quota :** environ 60 unités par jour pour la NHL et 75 pour la NFL, pas 30 par chaîne. C'est
+  135 sur 6 000.
+- **Poids :** +66 ko, le flux passe à environ 1,65 Mo.
+- **Résumés en français sur la chaîne NHL** (« Canadiens vs Sabres 18/12/26 | Faits saillants ») :
+  écartés pour l'instant ; ils pourraient servir de version française.
