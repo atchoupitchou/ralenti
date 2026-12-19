@@ -645,7 +645,7 @@ def summary(m: dict, name: str) -> str:
     long_txt = (f"La plus longue dure {minutes(longest['dur'])} ({e(longest['channel'])} ; où elle passe : "
                 f"{e(w[0].lower() + w[1:]) if w.startswith('Partout') else e(w)}). ")  # « partout sauf CN et TW »
     here = [v for v in vids if plays_here(v)]
-    s = (f"Le résumé de {name} existe en {len(vids)} versions, publiées par {len(channels)} "
+    s = (f"Le résumé de {name} existe en {len(vids)} version{'s, publiées' if len(vids) > 1 else ', publiée'} par {len(channels)} "
          f"chaîne{'s' if len(channels) > 1 else ''} en {join(langs)}. "
          f"{long_txt}")
     if here:
@@ -774,6 +774,8 @@ MOTION_CSS = """
 
 # The player stays a picture until asked for: no YouTube request, no cookie, before a click.
 ROUND_CSS = """
+.dv { font-size: .72rem; color: var(--muted); font-weight: 400; margin-inline-start: .3rem; white-space: nowrap; }
+.r .tab { display: block; font-size: .72rem; color: var(--accent); font-weight: 400; white-space: nowrap; }
 h1 a.tl { color: inherit; text-decoration: underline; text-decoration-color: #ffffff40; text-decoration-thickness: .06em; text-underline-offset: .12em; }
 h1 a.tl:hover { text-decoration-color: var(--accent); }
 .rd .r.me { background: #ffffff14; border-radius: 6px; }
@@ -2275,8 +2277,8 @@ def name_dv(g: dict, score: bool = True, league: str = "") -> str:
     """« Bourgoin-Jallieu N3 1-0 Rennes »: the tie's name with the winner's division (HTML)."""
     dv = cup_tiers(g.get("tie") or {})
     sc = g.get("score")
-    return (f'{e(g["home"]["name"])}{dv[0]} ' + (globals()["score"](sc["home"], sc["away"]) if score and sc else "–")
-            + f' {e(g["away"]["name"])}{dv[1]}')
+    return (f'<bdi>{e(g["home"]["name"])}</bdi>{dv[0]} <bdi>' + (globals()["score"](sc["home"], sc["away"]) if score and sc else "–")
+            + f'</bdi> <bdi>{e(g["away"]["name"])}</bdi>{dv[1]}')
 
 
 def sigil(t: dict) -> str:
@@ -2676,8 +2678,8 @@ BADGES = {"ligue1": ("L1", "#091C3E", "France"), "epl": ("PL", "#3D195B", "Angle
           "superlig": ("SL", "#E30A17", "Turquie"), "mls": ("MLS", "#001F5B", "États-Unis"),
           "saudi": ("SPL", "#00843D", "Arabie saoudite"), "j1": ("J1", "#E60012", "Japon"),
           "nba": ("NBA", "#1D428A", "États-Unis"),
-          "cdf": ("CDF", "#0B2A6F", "France"), "facup": ("FA", "#C8102E", "Angleterre"),
-          "carabao": ("EFL", "#00A651", "Angleterre"), "copadelrey": ("CDR", "#B8001F", "Espagne"),
+          "cdf": ("CdF", "#0B2A6F", "France"), "facup": ("FA", "#C8102E", "Angleterre"),
+          "carabao": ("EFL", "#00A651", "Angleterre"), "copadelrey": ("CdR", "#B8001F", "Espagne"),
           "coppaitalia": ("CI", "#00704A", "Italie")}
 CUPS = {"ucl", "uel", "uecl", "unl"}
 

@@ -58,7 +58,7 @@ W = {
            "legend": "De gauche à droite. Chaque match mène à sa page et à ses résumés. Le vainqueur est en blanc ; "
                      "un match pas encore tiré au sort reste en pointillés.",
            "bracket_later": "Le tableau final s’affichera à partir des huitièmes de finale.",
-           "early": "Avant les 32es de finale, seuls les matchs des clubs de nos championnats sont montrés.",
+           "early": "Dans les premiers tours, seuls les matchs des clubs de nos championnats sont montrés.",
            "desc": "Les résumés de chaque match {of}, tour par tour, avec toutes leurs versions, le tableau final "
                    "et celles qui passent en France.",
            "level": "{n}e division"},
@@ -70,7 +70,7 @@ W = {
            "legend": "Left to right. Each tie links to its page and its highlights. The winner is in white; "
                      "a tie not drawn yet stays dashed.",
            "bracket_later": "The final bracket will show from the round of 16.",
-           "early": "Before the round of 64, only the ties of clubs from our leagues are shown.",
+           "early": "In the early rounds, only the ties of clubs from our leagues are shown.",
            "desc": "Highlights of every {name} tie, round by round, with all their versions and the final bracket.",
            "level": "tier {n}"},
     "es": {"group": "Copas nacionales", "rounds": "Las rondas", "bracket": "El cuadro final", "from16": "desde octavos",
@@ -81,7 +81,7 @@ W = {
            "legend": "De izquierda a derecha. Cada partido lleva a su página y a sus resúmenes. El ganador va en blanco; "
                      "un cruce aún sin sortear queda en línea discontinua.",
            "bracket_later": "El cuadro final se mostrará a partir de los octavos de final.",
-           "early": "Antes de los treintaidosavos, solo se muestran los partidos de los clubes de nuestras ligas.",
+           "early": "En las primeras rondas solo se muestran los partidos de los clubes de nuestras ligas.",
            "desc": "Los resúmenes de cada partido de {the}, ronda a ronda, con todas sus versiones y el cuadro final.",
            "level": "{n}.ª división"},
     "pt": {"group": "Taças nacionais", "rounds": "As rondas", "bracket": "O quadro final", "from16": "desde os oitavos",
@@ -92,7 +92,7 @@ W = {
            "legend": "Da esquerda para a direita. Cada jogo leva à sua página e aos seus resumos. O vencedor fica a branco; "
                      "um jogo ainda por sortear fica a tracejado.",
            "bracket_later": "O quadro final aparece a partir dos oitavos de final.",
-           "early": "Antes dos 32 avos de final, só aparecem os jogos dos clubes das nossas ligas.",
+           "early": "Nas primeiras rondas só aparecem os jogos dos clubes das nossas ligas.",
            "desc": "Os resumos de cada jogo de {the}, ronda a ronda, com todas as versões e o quadro final.",
            "level": "{n}.ª divisão"},
     "pt-br": {"group": "Copas nacionais", "rounds": "As fases", "bracket": "O chaveamento", "from16": "a partir das oitavas",
@@ -103,7 +103,7 @@ W = {
               "legend": "Da esquerda para a direita. Cada jogo leva à sua página e aos melhores momentos. O vencedor fica em branco; "
                         "um confronto ainda não sorteado fica tracejado.",
               "bracket_later": "O chaveamento aparece a partir das oitavas de final.",
-              "early": "Antes dos 32 avos de final, só aparecem os jogos dos clubes das nossas ligas.",
+              "early": "Nas primeiras rondas só aparecem os jogos dos clubes das nossas ligas.",
               "desc": "Os melhores momentos de cada jogo de {the}, fase a fase, com todas as versões e o chaveamento.",
               "level": "{n}ª divisão"},
     "de": {"group": "Nationale Pokale", "rounds": "Die Runden", "bracket": "Der Turnierbaum", "from16": "ab dem Achtelfinale",
@@ -114,7 +114,7 @@ W = {
            "legend": "Von links nach rechts. Jedes Spiel führt zu seiner Seite und seinen Highlights. Der Sieger steht in Weiß; "
                      "eine noch nicht ausgeloste Partie bleibt gestrichelt.",
            "bracket_later": "Der Turnierbaum erscheint ab dem Achtelfinale.",
-           "early": "Vor der Runde der letzten 64 werden nur die Spiele der Klubs unserer Ligen gezeigt.",
+           "early": "In den ersten Runden werden nur die Spiele der Klubs unserer Ligen gezeigt.",
            "desc": "Die Highlights jedes Spiels {the}, Runde für Runde, mit allen Versionen und dem Turnierbaum.",
            "level": "{n}. Liga"},
     "it": {"group": "Coppe nazionali", "rounds": "I turni", "bracket": "Il tabellone", "from16": "dagli ottavi",
@@ -125,7 +125,7 @@ W = {
            "legend": "Da sinistra a destra. Ogni partita porta alla sua pagina e ai suoi highlights. Il vincitore è in bianco; "
                      "una sfida non ancora sorteggiata resta tratteggiata.",
            "bracket_later": "Il tabellone comparirà dagli ottavi di finale.",
-           "early": "Prima dei trentaduesimi sono mostrate solo le partite dei club dei nostri campionati.",
+           "early": "Nei primi turni sono mostrate solo le partite dei club dei nostri campionati.",
            "desc": "Gli highlights di ogni partita di {the}, turno per turno, con tutte le versioni e il tabellone.",
            "level": "{n}ª divisione"},
     "nl": {"group": "Nationale bekers", "rounds": "De rondes", "bracket": "Het eindschema", "from16": "vanaf de achtste finales",
@@ -136,7 +136,7 @@ W = {
            "legend": "Van links naar rechts. Elke wedstrijd leidt naar zijn pagina en samenvattingen. De winnaar staat in het wit; "
                      "een nog niet gelote wedstrijd blijft gestippeld.",
            "bracket_later": "Het eindschema verschijnt vanaf de achtste finales.",
-           "early": "Vóór de laatste 64 worden alleen de wedstrijden van clubs uit onze competities getoond.",
+           "early": "In de eerste rondes worden alleen de wedstrijden van clubs uit onze competities getoond.",
            "desc": "De samenvattingen van elke wedstrijd van {the}, ronde per ronde, met alle versies en het eindschema.",
            "level": "niveau {n}"},
     "tr": {"group": "Ulusal kupalar", "rounds": "Turlar", "bracket": "Final tablosu", "from16": "son 16’dan itibaren",
@@ -147,7 +147,7 @@ W = {
            "legend": "Soldan sağa. Her maç kendi sayfasına ve özetlerine gider. Kazanan beyaz yazılır; "
                      "kurası çekilmemiş eşleşme kesik çizgili kalır.",
            "bracket_later": "Final tablosu son 16 turundan itibaren görünür.",
-           "early": "Son 64’ten önce yalnızca liglerimizdeki kulüplerin maçları gösterilir.",
+           "early": "İlk turlarda yalnızca liglerimizdeki kulüplerin maçları gösterilir.",
            "desc": "{name} maçlarının özetleri, tur tur, tüm sürümleri ve final tablosuyla.",
            "level": "{n}. lig"},
     "ja": {"group": "国内カップ戦", "rounds": "ラウンド別", "bracket": "決勝トーナメント表", "from16": "ラウンド16から",
@@ -157,7 +157,7 @@ W = {
            "leg1": "第1戦", "leg2": "第2戦", "two_clubs": "両クラブ", "next_round": "次のラウンド",
            "legend": "左から右へ。各試合からその試合のページとハイライトへ。勝者は白、抽選前の対戦は点線で表示します。",
            "bracket_later": "トーナメント表はラウンド16から表示されます。",
-           "early": "ラウンド64より前は、掲載リーグのクラブの試合のみ表示します。",
+           "early": "序盤のラウンドは、掲載リーグのクラブの試合のみ表示します。",
            "desc": "{name}の全試合ハイライトをラウンド別に。全バージョンとトーナメント表つき。",
            "level": "{n}部"},
     "th": {"group": "ฟุตบอลถ้วยในประเทศ", "rounds": "แต่ละรอบ", "bracket": "สายการแข่งขัน", "from16": "ตั้งแต่รอบ 16 ทีม",
@@ -167,7 +167,7 @@ W = {
            "leg1": "นัดแรก", "leg2": "นัดที่สอง", "two_clubs": "สองสโมสร", "next_round": "รอบต่อไป",
            "legend": "จากซ้ายไปขวา แต่ละคู่ลิงก์ไปยังหน้าของแมตช์และไฮไลท์ ผู้ชนะเป็นสีขาว คู่ที่ยังไม่จับสลากเป็นเส้นประ",
            "bracket_later": "สายการแข่งขันจะแสดงตั้งแต่รอบ 16 ทีม",
-           "early": "ก่อนรอบ 64 ทีม แสดงเฉพาะแมตช์ของสโมสรในลีกของเรา",
+           "early": "ในรอบแรก ๆ แสดงเฉพาะแมตช์ของสโมสรในลีกของเรา",
            "desc": "ไฮไลท์ทุกแมตช์ของ{name} แยกตามรอบ พร้อมทุกเวอร์ชันและสายการแข่งขัน",
            "level": "ดิวิชัน {n}"},
     "vi": {"group": "Cúp quốc gia", "rounds": "Các vòng", "bracket": "Nhánh đấu", "from16": "từ vòng 1/8",
@@ -178,7 +178,7 @@ W = {
            "legend": "Từ trái sang phải. Mỗi trận dẫn tới trang và highlights của trận đó. Đội thắng màu trắng; "
                      "cặp đấu chưa bốc thăm để nét đứt.",
            "bracket_later": "Nhánh đấu sẽ hiển thị từ vòng 1/8.",
-           "early": "Trước vòng 1/32, chỉ hiển thị các trận của câu lạc bộ thuộc các giải của chúng tôi.",
+           "early": "Ở các vòng đầu, chỉ hiển thị các trận của câu lạc bộ thuộc các giải của chúng tôi.",
            "desc": "Highlights mọi trận {name}, theo từng vòng, với mọi phiên bản và nhánh đấu.",
            "level": "hạng {n}"},
     "el": {"group": "Εθνικά κύπελλα", "rounds": "Οι γύροι", "bracket": "Το ταμπλό", "from16": "από τη φάση των 16",
@@ -189,7 +189,7 @@ W = {
            "legend": "Από αριστερά προς τα δεξιά. Κάθε αγώνας οδηγεί στη σελίδα και στα στιγμιότυπά του. Ο νικητής είναι με λευκό· "
                      "ζευγάρι που δεν έχει κληρωθεί μένει με διακεκομμένη γραμμή.",
            "bracket_later": "Το ταμπλό θα εμφανιστεί από τη φάση των 16.",
-           "early": "Πριν από τη φάση των 64 εμφανίζονται μόνο οι αγώνες ομάδων των πρωταθλημάτων μας.",
+           "early": "Στους πρώτους γύρους εμφανίζονται μόνο οι αγώνες ομάδων των πρωταθλημάτων μας.",
            "desc": "Τα στιγμιότυπα κάθε αγώνα: {name}, γύρο προς γύρο, με όλες τις εκδοχές και το ταμπλό.",
            "level": "{n}η κατηγορία"},
     "ar": {"group": "الكؤوس المحلية", "rounds": "الأدوار", "bracket": "جدول الأدوار النهائية", "from16": "من دور الـ16",
@@ -200,7 +200,7 @@ W = {
            "legend": "من اليمين إلى اليسار. كل مباراة تقود إلى صفحتها وملخصاتها. الفائز بالأبيض؛ "
                      "والمواجهة التي لم تُسحب قرعتها بعد تبقى بخط متقطع.",
            "bracket_later": "يظهر الجدول ابتداءً من دور الـ16.",
-           "early": "قبل دور الـ64 تُعرض فقط مباريات أندية دورياتنا.",
+           "early": "في الأدوار الأولى تُعرض فقط مباريات أندية دورياتنا.",
            "desc": "ملخصات كل مباراة في {name}، دوراً بدور، مع جميع النسخ وجدول الأدوار النهائية.",
            "level": "الدرجة {n}"},
 }
