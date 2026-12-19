@@ -83,8 +83,9 @@ fun MatchScreen(m: Match, fmt: String?, state: UiState, actions: Actions) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     league?.let { LeagueChip(it, size = 13) }
                     Text((league?.let(::leagueEmoji) ?: sportEmoji(null)) + "  " +
+                        // MMA: the night's day, not the first video's.
                         listOfNotNull(LocalContext.current.gameLine(m),
-                            DateFormat.getDateInstance(DateFormat.FULL).format(Date((if (m.event != null) m.kickoff ?: m.date else m.date) * 1000))  // MMA: the night's day, not the video's).joinToString(" · "),
+                            DateFormat.getDateInstance(DateFormat.FULL).format(Date((if (m.event != null) m.kickoff ?: m.date else m.date) * 1000))).joinToString(" · "),
                         color = Muted, fontSize = 14.sp)
                 }
                 for (i in if (m.isNight) listOf(0) else sides(m))  // the NBA: the visitor first, as everywhere else in the app
