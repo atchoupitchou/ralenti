@@ -3042,11 +3042,23 @@ def index_page(leagues: list[dict]) -> str:
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Ralenti", "item": SITE + home()},
         {"@type": "ListItem", "position": 2, "name": matches, "item": f"{SITE}{P()}/match/"}]}]
-    if not fr:
-        return page(T("index_title"), T("index_desc"), f"{SITE}{P()}/match/", body, ld)
-    return page("Les résumés de foot, match par match · Ralenti",
-                "Ligue 1, Premier League, Liga, Ligue des champions… chaque match avec toutes ses versions vidéo, "
-                "et celles qui passent en France.", SITE + "/match/", body, ld)
+    # The page's title and description name no sport alone (the user, 20 Dec 2026: « résumés de foot » no longer fits):
+    # the sports that have pages here lead the description, then the leagues, the NBA and the UFC once they have theirs.
+    names = site_build.T[bar_code(L)]
+    sports = [names.get("sport_football", "Football")]
+    extra = []
+    if any(x["league"] == "nba" for x in leagues):
+        sports.append(names.get("sport_basketball", "Basketball"))
+        extra.append("NBA")
+    if MMA_SHOWN:
+        sports.append(names.get("sport_mma", "MMA"))
+        extra += ["UFC"] if any(x["league"] == "ufc" for x in MMA_SHOWN) else []
+    sep, colon = {"ja": ("、", "："), "ar": ("، ", ": "), "fr": (", ", " : ")}.get(L, (", ", ": "))
+    desc = ("Ligue 1, Premier League, Ligue des champions… chaque match avec toutes ses versions vidéo, "
+            "et celles qui passent en France.") if fr else T("index_desc")
+    desc = sep.join(sports) + colon + desc.replace("…", "".join(sep + x for x in extra) + "…", 1)
+    title = "Tous les résumés, match par match · Ralenti" if fr else T("index_title")
+    return page(title, desc, f"{SITE}{P()}/match/", body, ld)
 
 
 def sort_name(name: str) -> tuple:
