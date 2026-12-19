@@ -95,7 +95,7 @@ import dev.highlights.tv.ui.SpoilerArt
 import dev.highlights.tv.ui.YOUTUBE_ORIGINS
 import dev.highlights.tv.ui.ago
 import dev.highlights.tv.ui.matchDate
-import dev.highlights.tv.ui.tennisLine
+import dev.highlights.tv.ui.gameLine
 import dev.highlights.tv.ui.countryName
 import dev.highlights.tv.ui.notIn
 import dev.highlights.tv.ui.viewsLabel
@@ -180,7 +180,7 @@ fun PhoneGame(m: Match, state: UiState, vm: AppViewModel, onBack: () -> Unit) {
                     Text(dev.highlights.tv.ui.versus(m, "–"), fontFamily = Scoreboard, fontWeight = FontWeight.ExtraBold, fontSize = 28.sp,
                         color = Color.White, lineHeight = 30.sp)
                     val versions = if (m.videos.size > 1) stringResource(R.string.versions_n, m.videos.size) + " · " else ""
-                    Text(versions + listOfNotNull(ctx.tennisLine(m), ctx.matchDate(m)).joinToString(" · "), color = Muted, fontSize = 13.sp)
+                    Text(versions + listOfNotNull(ctx.gameLine(m), ctx.matchDate(m)).joinToString(" · "), color = Muted, fontSize = 13.sp)
                 }
             }
             items(ranked, key = { it.id }) { v ->

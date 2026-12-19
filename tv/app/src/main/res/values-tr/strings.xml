@@ -338,6 +338,20 @@
     <string name="see_other_country">Başka bir ülkeden izle</string>
     <!-- Tennis (Australian Open 2027): the cards' bottom line « Quart de finale · Dames », in the singular -->
     <string name="sport_tennis">Tenis</string>
+    <string name="sport_mma">MMA</string>
+    <string name="fmt_full">Maçın tamamı</string>
+    <string name="mma_night">Gece</string>
+    <string name="w_atomweight">Atom sıklet</string>
+    <string name="w_strawweight">Saman sıklet</string>
+    <string name="w_flyweight">Sinek sıklet</string>
+    <string name="w_bantamweight">Horoz sıklet</string>
+    <string name="w_featherweight">Tüy sıklet</string>
+    <string name="w_lightweight">Hafif sıklet</string>
+    <string name="w_welterweight">Welter sıklet</string>
+    <string name="w_middleweight">Orta sıklet</string>
+    <string name="w_light_heavyweight">Hafif ağır sıklet</string>
+    <string name="w_heavyweight">Ağır sıklet</string>
+    <string name="w_catchweight">Ara sıklet</string>
     <string name="league_ao">Avustralya Açık</string>
     <string name="draw_ms">Erkekler</string>
     <string name="draw_ws">Kadınlar</string>

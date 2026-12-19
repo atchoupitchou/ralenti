@@ -29,6 +29,8 @@ object Badges {
     /** The badge of a match's home (0) or away (1) team. A club missing from the table keeps the old roundel,
      * with the feed's code (« LOSC », « PHI ») rather than three letters made from its name. */
     fun of(m: Match, side: Int): Badge {
+        // An MMA night's own entry: the league's letters (« UFC », « OKT », « CW » as /web), not « U33 » made of « UFC 335 ».
+        if (m.isNight) return Badge(mapOf("oktagon" to "OKT", "cagewarriors" to "CW")[m.league] ?: m.league.uppercase().take(4), null, null)
         val code = m.teams.getOrNull(side)
         code?.let { byKey["${m.league}|$it"] }?.let { return it }
         val name = if (side == 0) m.home else m.away

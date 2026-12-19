@@ -330,6 +330,20 @@
     <string name="see_other_country">Xem từ nước khác</string>
     <!-- Tennis (Australian Open 2027): the cards' bottom line « Quart de finale · Dames », in the singular -->
     <string name="sport_tennis">Quần vợt</string>
+    <string name="sport_mma">MMA</string>
+    <string name="fmt_full">Trọn trận đấu</string>
+    <string name="mma_night">Sự kiện</string>
+    <string name="w_atomweight">Hạng atom</string>
+    <string name="w_strawweight">Hạng rơm</string>
+    <string name="w_flyweight">Hạng ruồi</string>
+    <string name="w_bantamweight">Hạng gà</string>
+    <string name="w_featherweight">Hạng lông</string>
+    <string name="w_lightweight">Hạng nhẹ</string>
+    <string name="w_welterweight">Hạng bán trung</string>
+    <string name="w_middleweight">Hạng trung</string>
+    <string name="w_light_heavyweight">Hạng bán nặng</string>
+    <string name="w_heavyweight">Hạng nặng</string>
+    <string name="w_catchweight">Hạng cân thỏa thuận</string>
     <string name="league_ao">Úc Mở rộng</string>
     <string name="draw_ms">Nam</string>
     <string name="draw_ws">Nữ</string>

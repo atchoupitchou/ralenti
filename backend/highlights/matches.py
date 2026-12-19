@@ -785,6 +785,79 @@ def cup_ties(db: sqlite3.Connection) -> dict[str, list[dict]]:
     return out
 
 
+MMA_PAGES = False  # the MMA leagues' pages of Explorer: opened with their publication
+
+
+def mma_nights(db: sqlite3.Connection, now: int | None = None) -> dict[str, list[dict]]:
+    """league -> its nights, newest first, for the pages of Explorer: {"slug", "name" (« UFC 335 »), "full" (the
+    whole bill, « UFC Fight Night: Adesanya vs. Kopylov »), "date", "venue", "city", "videos" (of the whole night),
+    "bouts": [{"slug", "order" (1: the main event), "card", "weight", "women", "title", "a", "b" (the bill's
+    order, see mma.games), "result": {"won": "a" | "b" | None, "how", "round", "time"}, "videos"}]}. Every bout
+    of the card is there, with or without a video; a night to come has no result."""
+    from . import mma
+    now = now or int(time.time())
+    try:
+        rows = db.execute("SELECT id, league, kickoff, home_name, away_name, details FROM ext_matches WHERE league IN (%s)"
+                          % ",".join("?" * len(mma.LEAGUES)), list(mma.LEAGUES)).fetchall()
+    except sqlite3.OperationalError:
+        return {}
+    videos: dict[str, list[tuple[dict, tuple]]] = {}
+    since = min((r["kickoff"] for r in rows), default=now)
+    for r, c in _classified_videos(db, since):
+        if c.league in mma.LEAGUES and c.fixture:
+            videos.setdefault(f"{c.league}:{c.fixture[0].split(':', 1)[-1]}", []).append((_video(r, c), tuple(c.teams or ())))
+    nights: dict[tuple, dict] = {}
+    bouts: dict[tuple, list[dict]] = {}
+    for r in rows:
+        d = json.loads(r["details"] or "{}")
+        day = datetime.fromtimestamp(r["kickoff"], timezone.utc)
+        got = sorted(videos.get(r["id"], []), key=lambda x: x[0]["published"])
+        if "order" not in d:
+            n = d.get("night") or {}
+            nights[(r["league"], r["id"].split(":", 1)[1])] = {
+                "slug": f"{day:%Y-%m-%d}-{slugify(n.get('name', ''))}", "name": n.get("name"), "full": n.get("full"),
+                "date": f"{day:%Y-%m-%dT%H:%M:%SZ}", "venue": n.get("venue"), "city": n.get("city"),
+                "videos": [v for v, _ in got], "bouts": []}
+            continue
+        a, b = r["home_name"], r["away_name"]
+        # The bill's order, as the feed's: the league's own title, the bill kept from before the night, most titles.
+        official = [t for v, t in got if v["official"] and len(t) == 2]
+        order = official[0] if official else tuple(d["bill"]) if d.get("bill") else None
+        if order is None and got:
+            pairs = [t for _, t in got if len(t) == 2]
+            order = max(set(pairs), key=pairs.count) if pairs else None
+        first, second = (b, a) if order and mma.norm(order[0]) == mma.norm(b) else (a, b)
+        res = d.get("result")
+        bout = {"slug": f"{slugify(mma.surname(first))}-{slugify(mma.surname(second))}", "order": d["order"],
+                "card": d.get("card"), "weight": d.get("weight"), "women": bool(d.get("women")), "title": bool(d.get("title")),
+                "a": first, "b": second, "videos": [v for v, _ in got]}
+        if res:
+            bout["result"] = {"won": None if res.get("won") is None else ("a" if first == a else "b"), "how": res.get("how"),
+                              **{k: res[k] for k in ("round", "time") if res.get(k)}}
+        bouts.setdefault((r["league"], d["night"]["id"]), []).append(bout)
+    out: dict[str, list[dict]] = {}
+    for (league, eid), n in nights.items():
+        n["bouts"] = sorted(bouts.get((league, eid), []), key=lambda x: x["order"])
+        seen: dict[str, int] = {}
+        for x in n["bouts"]:  # two bouts of one night between namesakes: « silva-silva », « silva-silva-2 »
+            seen[x["slug"]] = seen.get(x["slug"], 0) + 1
+            if seen[x["slug"]] > 1:
+                x["slug"] += f"-{seen[x['slug']]}"
+        if n["name"]:
+            out.setdefault(league, []).append(n)
+    for ns in out.values():
+        ns.sort(key=lambda n: n["date"], reverse=True)
+    return {lg: ns for lg, ns in out.items() if any(n["videos"] or any(x["videos"] for x in n["bouts"]) for n in ns)}
+
+
+def write_mma(nights: dict[str, list[dict]], out: str | Path) -> None:
+    """out/<league>/mma.json (see mma_nights)."""
+    for league, ns in nights.items():
+        d = Path(out) / league
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "mma.json").write_text(json.dumps({"checked": int(time.time()), "nights": ns}, ensure_ascii=False, indent=1))
+
+
 def write_cups(ties: dict[str, list[dict]], out: str | Path) -> None:
     """out/<cup>/cup.json (see cup_ties)."""
     for league, games in ties.items():
@@ -815,7 +888,7 @@ def write_pages(pages: dict[str, list[dict]], out: str | Path) -> int:
         d = out / league
         d.mkdir(parents=True, exist_ok=True)
         for old in d.glob("*.json"):  # a game whose videos all vanished loses its page
-            if old.name in ("current.json", "schedule.json", "cup.json"):
+            if old.name in ("current.json", "schedule.json", "cup.json", "mma.json"):
                 continue
             old.unlink()
         for p in items:

@@ -31,6 +31,11 @@ NAMES["pt-br"]["cdf"] = ("Copa da França", "a Copa da França")
 NAMES["it"].update({"cdf": ("Coppa di Francia", "la Coppa di Francia"), "copadelrey": ("Coppa del Re", "la Coppa del Re")})
 NAMES["es"]["cdf"] = ("Copa de Francia", "la Copa de Francia")
 NAMES["es"]["coppaitalia"] = ("Copa de Italia", "la Copa de Italia")
+# Arabic names the cups as it names the leagues (UX, 19 Dec 2026); Thai sets a Latin name off with spaces
+# (« ไฮไลท์ Coupe de France ทั้งหมด », its sentences glue {the} to the words around).
+NAMES["ar"] = {cup: (n, n) for cup, n in {"cdf": "كأس فرنسا", "facup": "كأس الاتحاد الإنجليزي", "carabao": "كأس كاراباو",
+                                          "copadelrey": "كأس الملك", "coppaitalia": "كأس إيطاليا", "pokal": "كأس ألمانيا"}.items()}
+NAMES["th"] = {cup: (n, f" {n} ") for cup, n in _OWN.items()}
 
 # The names a reader may type in Explorer's finder, whatever the page's language.
 OTHER = {"cdf": ["Coupe de France", "French Cup"], "facup": ["FA Cup", "Coupe d’Angleterre"],

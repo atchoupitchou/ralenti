@@ -16,7 +16,7 @@ import sys
 from contextlib import closing
 from pathlib import Path
 
-from . import build, crawl, matches, rounds, schedules
+from . import build, catalog, crawl, matches, rounds, schedules
 from .catalog import SOURCES_BY_KEY
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -98,6 +98,8 @@ def main(argv=None):
             matches.write_current(cur, Path(a.out) / "matches", matches.schedules(db, cur))
             if matches.CUP_PAGES:
                 matches.write_cups(matches.cup_ties(db), Path(a.out) / "matches")
+            if matches.MMA_PAGES and catalog.MMA_OPEN:
+                matches.write_mma(matches.mma_nights(db), Path(a.out) / "matches")
             return matches.build_pages(db)
         except Exception as exc:
             logging.warning("match pages skipped: %s", exc)

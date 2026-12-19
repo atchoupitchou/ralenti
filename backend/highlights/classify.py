@@ -298,7 +298,7 @@ _LANG_MARKERS = {
     "nl": ["samenvatting", "doelpunten", "speeldag", "tegen", "het"],
 }
 
-FORMATS = ("short", "extended", "condensed")
+FORMATS = ("short", "extended", "condensed")  # and "full", a whole MMA bout (« Le combat entier », mma())
 MIN_DURATION = 75  # shorter is a clip, not a highlight
 
 
@@ -309,6 +309,7 @@ class Classified:
     fmt: str
     lang: str
     stage: str | None = None  # tennis: the round the title names (« Quarterfinal »), checked against the draw
+    fixture: tuple | None = None  # MMA: the bout or the night found on the cards (mma.resolve): (id, kickoff, details)
 
 
 def season_start(now: datetime) -> int:
@@ -444,6 +445,47 @@ def tennis(title: str, source: Source, duration: int | None) -> Classified | Non
                       source.lang, _TENNIS_ROUNDS.get(rnd))
 
 
+# MMA: the fighters come from the nights' cards (mma.resolve, in build._classified_videos), the classifier only
+# sorts the kinds of videos. A video of the whole night (« Every Knockout & Submission From UFC 335 », « Full
+# Event ») joins the night; talk, face-offs, weigh-ins and best-ofs across nights join nothing.
+_MMA_NIGHT_RE = _phrase_re(["every knockout", "every ko", "every finish", "all finishes", "finishes from", "full card",
+                            "full main card", "full event", "event recap", "best of highlights", "best of", "toute la soiree",
+                            "alle finishes", "alle kampfe"])
+_MMA_FULL_RE = _phrase_re(["full fight", "free fight", "full bout", "cely zapas", "ganzer kampf", "kompletter kampf",
+                           "combat complet", "combat entier", "combat en integralite", "hele gevecht"])
+_MMA_TALK_RE = _phrase_re([
+    "press conference", "conference", "interview", "interviews", "ceremonials", "face off", "face a face", "faceoff", "face offs", "face 2 face", "face to face",
+    "weigh in", "weigh ins", "staredown", "react", "reacts", "reaction", "reactions", "breaks down", "breakdown",
+    "lookahead", "preview", "before the bell", "unlocked", "news", "spotlight", "oida", "archiv", "embedded",
+    "countdown", "marathon", "compilation", "top finishes", "greatest", "finalist chat", "chat", "trailer", "promo",
+    "walkout", "calls out", "call out", "predictions", "picks", "open workout", "workouts", "media day",
+    "behind the scenes", "vlog", "podcast", "deep waters", "reflects", "road to", "fastest finishes", "biggest",
+    "live", "watch party", "ceremonial", "momente nach", "nach dem kampf", "top 5", "top 10", "best of", "debrief",
+    "analyse", "analysis", "pesee", "conference de presse", "avant combat", "chances", "prono", "pronostic", "vooruitblik",
+    "nabeschouwing", "persconferentie", "mic d up", "micd up", "all access", "inside", "bts", "shorts", "full fight marathon",
+    "cold open", "debate", "debates",
+])
+# What a whole bout's title may carry beside it (« Full Fight + Weigh-Ins + Interview ») does not make it talk;
+# these still do.
+_MMA_NEVER_RE = _phrase_re(["marathon", "compilation", "top finishes", "fastest finishes", "biggest", "greatest", "replay",
+                            "top 5", "top 10", "best of"])
+
+
+def mma(title: str, source: Source, duration: int | None) -> Classified | None:
+    norm = normalize(title)
+    if duration is not None and duration < MIN_DURATION:
+        return None
+    if source.title_must and not re.search(source.title_must, norm):
+        return None
+    night = bool(_MMA_NIGHT_RE.search(norm))
+    # « Full Fight Highlights » (Eurosport) is a summary, not the whole bout.
+    whole = bool(_MMA_FULL_RE.search(norm)) and not re.search(r" (?:fight|bout) highlights ", norm)
+    if not night and (_MMA_NEVER_RE if whole else _MMA_TALK_RE).search(norm):
+        return None
+    fmt = "full" if whole and not night else detect_format(norm, duration)
+    return Classified(source.leagues[0], (), fmt, source.lang, "NIGHT" if night else None)
+
+
 # The national cups, named in the title or in the description's first line (beIN: « #CoupedeFrance »), or
 # unnamed on the cup's own channel. Their clubs come from every division: the classifier names no team, the
 # tie is found among the cup's fixtures (cups.resolve, in build._classified_videos).
@@ -514,6 +556,8 @@ def classify(title: str, source: Source, *, duration: int | None = None,
              description: str = "") -> Classified | None:
     if source.tennis:
         return tennis(title, source, duration)
+    if source.mma:
+        return mma(title, source, duration)
     if source.tail:
         title = re.sub(source.tail, "", title)
     norm = normalize(title)

@@ -138,7 +138,7 @@ fun parseColor(hex: String): Color = runCatching {
 /** League colours like Ligue 1's navy vanish on black: lift the dark ones. */
 fun vivid(c: Color): Color = if (c.luminance() < 0.12f) lerp(c, Color.White, 0.3f) else c
 
-fun sportEmoji(sport: String?) = when (sport) { "basketball" -> "🏀"; "rugby" -> "🏉"; "tennis" -> "🎾"; else -> "⚽" }
+fun sportEmoji(sport: String?) = when (sport) { "basketball" -> "🏀"; "rugby" -> "🏉"; "tennis" -> "🎾"; "mma" -> "🥊"; else -> "⚽" }
 
 /** A trophy for the European cups, else the sport's ball. */
 fun leagueEmoji(lg: dev.highlights.tv.data.League) =
@@ -188,6 +188,29 @@ fun LeagueChip(league: League, modifier: Modifier = Modifier, size: Int = 11) {
     }
     Text(league.name.uppercase(), modifier = box,
         color = Color.White, fontFamily = Scoreboard, fontSize = size.sp, letterSpacing = 0.6.sp)
+}
+
+/** A sport's mark beside a row's title or a game's line: its emoji, and for MMA the drawn glove (UX, 19 Dec 2026:
+ *  the same glove as /web and /tv, where 🥊 is grey or missing without a colour emoji font). */
+@Composable
+fun SportMark(league: League?, size: Int = 16) {
+    if (league?.sport == "mma") Icon(GloveIcon, null, tint = Color.Unspecified, modifier = Modifier.size((size * 1.15f).dp))
+    else Text(league?.let(::leagueEmoji) ?: sportEmoji(null), fontSize = size.sp)
+}
+
+/** A boxing glove in profile, the UFC's red: the same three shapes as /web's GLOVE_SVG (web/app.js); the thumb is
+ *  set off by an outline of the background's colour where the SVG uses a mask. */
+val GloveIcon: ImageVector by lazy {
+    val red = androidx.compose.ui.graphics.SolidColor(Color(0xFFD20A0A))
+    val thumb = "M3.6 12.2C3.6 10.3 5 9.2 6.6 9.2C8 9.2 8.9 10 9.3 11.1L9.6 12H13.4C14.6 12 15.4 12.8 15.4 13.8C15.4 14.8 14.6 15.6 13.4 15.6H7.2C5.1 15.6 3.6 14.2 3.6 12.2Z"
+    fun nodes(d: String) = androidx.compose.ui.graphics.vector.PathParser().parsePathString(d).toNodes()
+    ImageVector.Builder("Glove", 24.dp, 24.dp, 24f, 24f).apply {
+        addPath(nodes("M7 7C7 4.2 9 2.2 11.8 2.2H15.6C18.6 2.2 20.6 4.3 20.6 7.3V12.4C20.6 15 18.9 16.6 16.6 16.6H9.6C8 16.6 7 15.5 7 13.9Z"), fill = red)
+        addPath(nodes(thumb), fill = androidx.compose.ui.graphics.SolidColor(Bg),
+            stroke = androidx.compose.ui.graphics.SolidColor(Bg), strokeLineWidth = 2.6f)
+        addPath(nodes(thumb), fill = red)
+        addPath(nodes("M9.2 18.2H18.4V21C18.4 21.6 17.9 22 17.3 22H10.3C9.7 22 9.2 21.6 9.2 21Z"), fill = red)
+    }.build()
 }
 
 /** A tennis ball and its two seams, drawn: the 🎾 emoji is grey without a colour emoji font (UX). */
@@ -301,7 +324,7 @@ fun Crest(name: String, size: Dp, badge: dev.highlights.tv.data.Badge? = null) {
 @Composable
 fun TeamLine(name: String, crest: Dp = 38.dp, size: Int = 32, badge: dev.highlights.tv.data.Badge? = null) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Crest(name, crest, badge)
+        if (crest > 0.dp) Crest(name, crest, badge)  // 0: a name alone (an MMA fighter)
         Text(name.uppercase(), fontFamily = Scoreboard, fontSize = size.sp, color = Color.White,
             maxLines = 1, letterSpacing = 0.5.sp)
     }

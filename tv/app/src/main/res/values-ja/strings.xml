@@ -329,6 +329,20 @@
     <string name="see_other_country">別の国から見る</string>
     <!-- Tennis (Australian Open 2027): the cards' bottom line « Quart de finale · Dames », in the singular -->
     <string name="sport_tennis">テニス</string>
+    <string name="sport_mma">MMA</string>
+    <string name="fmt_full">フルファイト</string>
+    <string name="mma_night">大会</string>
+    <string name="w_atomweight">アトム級</string>
+    <string name="w_strawweight">ストロー級</string>
+    <string name="w_flyweight">フライ級</string>
+    <string name="w_bantamweight">バンタム級</string>
+    <string name="w_featherweight">フェザー級</string>
+    <string name="w_lightweight">ライト級</string>
+    <string name="w_welterweight">ウェルター級</string>
+    <string name="w_middleweight">ミドル級</string>
+    <string name="w_light_heavyweight">ライトヘビー級</string>
+    <string name="w_heavyweight">ヘビー級</string>
+    <string name="w_catchweight">キャッチウェイト</string>
     <string name="league_ao">全豪オープン</string>
     <string name="draw_ms">男子</string>
     <string name="draw_ws">女子</string>

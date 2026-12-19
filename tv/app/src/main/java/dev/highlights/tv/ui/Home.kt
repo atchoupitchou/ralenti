@@ -527,7 +527,7 @@ private fun ShelfRow(shelf: Shelf, leagues: Map<String, League>, state: UiState,
             // The sport's mark only when more than one sport is followed (UX, 15 Dec 2026): 🏆 of the cups too.
             else if (shelf.league != null && !shelf.inLeague &&
                 state.prefs.leagues.mapNotNull { leagues[it]?.sport ?: "football" }.distinct().size > 1)
-                Text(leagueEmoji(shelf.league), fontSize = 16.sp)
+                SportMark(shelf.league)
             shelf.note?.let {
                 Text("  $it", color = Muted, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
@@ -560,7 +560,7 @@ private fun ShelfRow(shelf: Shelf, leagues: Map<String, League>, state: UiState,
                 items(shelf.items, key = { it.first.id }) { (m, v) ->
                     MatchCard(
                         m, v, leagues[m.league], state,
-                        showLeague = shelf.showLeague,
+                        showLeague = shelf.showLeague, inLeague = shelf.inLeague,
                         onClick = { actions.openMatch(m, null) },
                         onFocus = { onFocused(m.id) },
                         modifier = if (m.id == targetId) Modifier.focusRequester(focus) else Modifier,
@@ -685,14 +685,18 @@ private fun HeroInfo(m: Match, v: Video, league: League?, state: UiState, inLeag
             // In a league, the rail already says which: no badge.
             if (!inLeague) league?.let { LeagueChip(it, size = 12) }
             // Line heights set: Noto Sans Arabic's taller lines would push the facts onto the row title.
-            Text(listOfNotNull(LocalContext.current.tennisLine(m), LocalContext.current.matchDate(m)).joinToString(" · "),
+            Text(listOfNotNull(LocalContext.current.gameLine(m), LocalContext.current.matchDate(m)).joinToString(" · "),
                 color = Muted, fontSize = 14.sp, lineHeight = 18.sp)
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             val (a, b) = sides(m)
-            TeamLine(if (a == 0) m.home else m.away, crest = 36.dp, size = 32, badge = dev.highlights.tv.data.Badges.of(m, a))
-            Text(if (awayFirst(m)) "@" else "VS", fontFamily = Scoreboard, fontSize = 20.sp, color = Muted)
-            TeamLine(if (b == 0) m.home else m.away, crest = 36.dp, size = 32, badge = dev.highlights.tv.data.Badges.of(m, b))
+            // A fighter has no club, no colours: his name without a roundel (UX); a night keeps its league's letters.
+            val crest = if (m.event != null && !m.isNight) 0.dp else 36.dp
+            TeamLine(if (a == 0) m.home else m.away, crest = crest, size = 32, badge = dev.highlights.tv.data.Badges.of(m, a))
+            if (!m.isNight) {  // an MMA night's own entry has one name
+                Text(if (awayFirst(m)) "@" else "VS", fontFamily = Scoreboard, fontSize = 20.sp, color = Muted)
+                TeamLine(if (b == 0) m.home else m.away, crest = crest, size = 32, badge = dev.highlights.tv.data.Badges.of(m, b))
+            }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             // Channel, spoken language, length: each said once (the language as a voice icon and a flag).
@@ -719,7 +723,7 @@ private fun HeroInfo(m: Match, v: Video, league: League?, state: UiState, inLeag
 /** YouTube-style card: rounded thumbnail that grows with a white outline on focus, text underneath. */
 @Composable
 fun MatchCard(m: Match, v: Video, league: League?, state: UiState, showLeague: Boolean,
-              onClick: () -> Unit, onFocus: () -> Unit,
+              onClick: () -> Unit, onFocus: () -> Unit, inLeague: Boolean = false,
               modifier: Modifier = Modifier, width: Dp = CARD_W) {
     var focused by remember { mutableStateOf(false) }
     val available = v.availableIn(state.country)
@@ -768,8 +772,12 @@ fun MatchCard(m: Match, v: Video, league: League?, state: UiState, showLeague: B
             // Channel and day for every card; one that only opens in YouTube has the mark on its picture.
             // The channel isolated: « CANAL+ » would read « +CANAL » inside an Arabic line.
             // Tennis: the round and the draw, « Quart de finale · Dames » (its channel is the tournament's own).
-            val line = listOfNotNull(channel?.let { "\u2068$it\u2069" }, LocalContext.current.tennisLine(m),
-                LocalContext.current.matchDate(m))
+            // MMA: the night and the weight class alone, « UFC 335 · Poids légers »: with the channel and the day the
+            // line was cut (a row holds several nights, the night's name tells them apart; the day is above).
+            // In the league's own row « UFC » is said already (« Fight Night · Poids moyens »); in its view the row
+            // names the night, the weight class is enough.
+            val line = if (m.event != null) listOfNotNull(LocalContext.current.mmaLine(m, league?.name.takeIf { !showLeague }, night = !inLeague, card = true))
+                else listOfNotNull(channel?.let { "\u2068$it\u2069" }, LocalContext.current.gameLine(m), LocalContext.current.matchDate(m))
             Text(line.joinToString(" · "),
                 color = Muted, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
@@ -784,8 +792,10 @@ fun SpoilerArt(m: Match, league: League?) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             val (a, b) = sides(m)
             Crest(if (a == 0) m.home else m.away, 34.dp, dev.highlights.tv.data.Badges.of(m, a))
-            Text(if (awayFirst(m)) "@" else "VS", fontFamily = Scoreboard, fontSize = 14.sp, color = Color.White.copy(alpha = 0.85f))
-            Crest(if (b == 0) m.home else m.away, 34.dp, dev.highlights.tv.data.Badges.of(m, b))
+            if (!m.isNight) {
+                Text(if (awayFirst(m)) "@" else "VS", fontFamily = Scoreboard, fontSize = 14.sp, color = Color.White.copy(alpha = 0.85f))
+                Crest(if (b == 0) m.home else m.away, 34.dp, dev.highlights.tv.data.Badges.of(m, b))
+            }
         }
     }
 }
