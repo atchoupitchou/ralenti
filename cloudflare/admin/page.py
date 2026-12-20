@@ -8,10 +8,12 @@ has no date counted and folded); the audience (weeks before days: devices agains
 countries, origins, pages); the crawler's four limits (quota, a run's length, the feed's size, failures).
 """
 import datetime as dt
+import zoneinfo
 import json
 import re
 from html import escape as e
 
+PARIS = zoneinfo.ZoneInfo("Europe/Paris")
 MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
 MONTHS_LONG = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"]
 DAYS = ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."]
@@ -118,8 +120,7 @@ def decide(road: dict, today: dt.date) -> tuple:
     def card(it) -> str:
         age, title, what, detail = it
         badge = f'<span class="age{" old" if age > 7 else ""}">{days_s(age)}</span>' if age >= 0 else '<span class="age">sans date</span>'
-        who = f'<span class="who">{e(detail)}</span>' if detail and detail != "—" else ""
-        return f'<div class="card d"><b>{e(title)}</b>{badge}<p>{e(what)}</p>{who}</div>'
+        return f'<div class="card d"><b>{e(title)}</b>{badge}<p>{e(what)}</p></div>'
     html = "".join(card(i) for i in items[:3])
     if len(items) > 3:
         html += (f'<details class="fold"><summary class="more">Voir les {len(items) - 3} autres, du plus ancien au plus récent</summary>'
@@ -151,17 +152,22 @@ def roadmap(road: dict, today: dt.date) -> tuple:
             elif not m:
                 undated.append((title, plain(row.get("Qui", "")), plain(row.get("Quand", "") or row.get("État", ""))))
     dated.sort()
-    tl, month = "", None
-    for d, title, who in dated:
-        if (d.year, d.month) != month:
-            month = (d.year, d.month)
-            tl += f'<li class="m">{MONTHS_LONG[d.month - 1]}{"" if d.year == today.year else " %d" % d.year}</li>'
-        tl += f'<li><time>{DAYS[d.weekday()]} {d.day}</time><div><b>{e(title)}</b><small>{e(who)}</small></div></li>'
+    def frieze(rows) -> str:
+        out, month = "", None
+        for d, title, who in rows:
+            if (d.year, d.month) != month:
+                month = (d.year, d.month)
+                out += f'<li class="m">{MONTHS_LONG[d.month - 1]}{"" if d.year == today.year else " %d" % d.year}</li>'
+            out += f'<li><time>{DAYS[d.weekday()]} {d.day}</time><div><b>{e(title)}</b><small>{e(who)}</small></div></li>'
+        return out
+    tl, later = frieze(dated[:8]), dated[8:]
     if not dated:
         tl = '<li class="m">Aucune date à venir dans la feuille de route</li>'
     fold = ""
-    if undated:
-        fold = (f'<details class="fold"><summary class="more">{running} sujets en cours · {len(undated)} sans date</summary><div class="und">'
+    if undated or later:
+        label = (f"{len(later)} dates plus tard · " if later else "") + f"{running} sujets en cours · {len(undated)} sans date"
+        more = f'<ul class="tl">{frieze(later)}</ul>' if later else ""
+        fold = (f'<details class="fold"><summary class="more">{label}</summary>{more}<div class="und">'
                 + "".join(f'<div class="l"><b>{e(t)}</b><small>{e(w)}{" · " + e(q[:90]) if q else ""}</small></div>' for t, w, q in undated) + "</div></details>")
     return (f'<div class="grid two">{late_html}<div class="card next"><h3>Prochains objectifs</h3><ul class="tl">{tl}</ul>{fold}</div></div>', len(late))
 
@@ -227,6 +233,12 @@ def audience(data: dict, today: dt.date) -> str:
     return (f'<div class="grid two">{devices}<div class="grid"><div class="grid two" style="grid-template-columns:1fr 1fr">{visits}{apks}</div>{google}</div></div>{three}')
 
 
+def paris(iso: str) -> dt.datetime:
+    """A run's UTC time, in Paris."""
+    t = dt.datetime.fromisoformat(iso.replace("Z", "+00:00"))
+    return (t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)).astimezone(PARIS)
+
+
 def mins(s: int) -> str:
     return "%d min %02d" % divmod(int(s), 60) if s >= 60 else "%d s" % s
 
@@ -238,7 +250,7 @@ def robot(data: dict, today: dt.date) -> str:
     if q.get("units") is not None:
         m, st = meter(q["units"], lim["quota"])
         out.append(f'<div class="card kpi"><h3>Quota YouTube du jour</h3><div class="v">{n(q["units"])}<small>sur {n(lim["quota"])}</small></div>{m}{STATE[st]}'
-                   f'<div class="note">journée du Pacifique ({e(str(q.get("day", "")))}), remise à zéro vers 9 h à Paris ; la clé du robot seule</div></div>')
+                   '<div class="note">remis à zéro à 9 h, heure de Paris</div></div>')
     else:
         out.append('<div class="card kpi"><h3>Quota YouTube du jour</h3><div class="note">Le compteur du robot n’a pas répondu.</div></div>')
     runs = c.get("runs") or []
@@ -257,14 +269,16 @@ def robot(data: dict, today: dt.date) -> str:
         fails = [r for r in recent if not r["ok"]]
         by = {}
         for r in fails:
-            by[r["at"][:10]] = by.get(r["at"][:10], 0) + 1
+            k = paris(r["at"]).date().isoformat()
+            by[k] = by.get(k, 0) + 1
         cells = ""
         for i in range(6, -1, -1):
             d = today - dt.timedelta(days=i)
             k = by.get(d.isoformat(), 0)
             cells += f'<i class="f">{"LMMJVSD"[d.weekday()]} {k}</i>' if k else f'<i>{"LMMJVSD"[d.weekday()]}</i>'
         if fails:
-            when = ", ".join(day_s(dt.date.fromisoformat(r["at"][:10])) + " " + r["at"][11:16].replace(":", " h ") + " UTC" for r in fails[:3])
+            at = [paris(r["at"]) for r in fails[:3]]
+            when = ", ".join(day_s(t.date()) + " %d h %02d" % (t.hour, t.minute) for t in at)
             st = f'<span class="st bad">✕ {e(when)}{"…" if len(fails) > 3 else ""}</span>'
         else:
             st = '<span class="st ok">✓ aucun échec</span>'
@@ -278,18 +292,19 @@ def road_at(road: dict) -> str:
         d = dt.datetime.fromisoformat(road["updated"])
     except (KeyError, ValueError, TypeError):
         return ""
-    return "modifiée " + day_s(d.date()) + ", %d h %02d UTC" % (d.hour, d.minute)
+    d = d.astimezone(PARIS)
+    return "modifiée " + day_s(d.date()) + ", %d h %02d" % (d.hour, d.minute)
 
 
 def render(data: dict) -> str:
     made = dt.datetime.fromisoformat(data["made"])
-    today = made.date()
+    today = made.astimezone(PARIS).date()
     road = data.get("roadmap") or {}
     dec_html, dec_n, oldest = decide(road, today)
     road_html, late_n = roadmap(road, today) if road.get("sections") else ('<div class="card"><div class="note">La feuille de route n’a pas pu être lue.</div></div>', 0)
     errors = data.get("errors") or {}
     err = ('<p class="note bad">Sources en panne à cette mise à jour : ' + e(" ; ".join(errors)) + ".</p>") if errors else ""
-    local = made.astimezone(dt.timezone(dt.timedelta(hours=1)))  # Paris in winter; the script below writes the reader's own hour
+    local = made.astimezone(PARIS)  # the script below writes the reader's own hour
     return PAGE.replace("$MADE_ISO", data["made"]).replace("$MADE", f"{day_s(local.date())}, {local.hour} h {local.minute:02d}") \
         .replace("$DEC_N", str(dec_n)).replace("$OLDEST", days_s(oldest)).replace("$LATE", ("%d en retard" % late_n) if late_n else "à jour") \
         .replace("$DECIDE", dec_html).replace("$ROADMAP", road_html).replace("$AUDIENCE", audience(data, today)).replace("$ROBOT", robot(data, today)) \
