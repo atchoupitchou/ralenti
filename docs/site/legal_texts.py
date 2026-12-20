@@ -36,7 +36,8 @@ T = {
                 "compte les visites avec Cloudflare Web Analytics : un petit script, ajouté par Cloudflare, sans cookie, "
                 "qui ne suit personne d’un site à l’autre et ne garde pas l’adresse IP. L’appli Android n’en a pas."),
                ("Journaux techniques.", " Nos hébergeurs (GitHub, Cloudflare) gardent, comme tout serveur, des "
-                "journaux d’accès techniques (adresse IP, heure) pour la sécurité. Nous n’en tirons aucun profil."),
+                "journaux d’accès techniques (adresse IP, heure) pour la sécurité. Nous n’en tirons aucun profil."
+                " Chaque jour, nous y comptons les appareils qui ont chargé la liste des résumés, dont se servent les applis ; les adresses IP ne servent qu’à ce décompte et ne sont jamais gardées."),
                ("Liens vers des offres VPN.", " Si un lien devient affilié, le fournisseur peut savoir que tu viens de "
                 "Ralenti quand tu cliques. Nous ne recevons jamais ton identité."),
                ("Tes droits (RGPD).", " Comme nous ne gardons pas de données à ton sujet, il n’y a rien à consulter ni "
@@ -90,7 +91,8 @@ T = {
                 "visits with Cloudflare Web Analytics: a small script, added by Cloudflare, without cookies, that "
                 "follows nobody from one site to another and doesn’t keep IP addresses. The Android app has none."),
                ("Technical logs.", " Our hosts (GitHub, Cloudflare) keep, like any server, technical access logs (IP "
-                "address, time) for security. We build no profile from them."),
+                "address, time) for security. We build no profile from them."
+                " Each day we count in them the devices that loaded the list of highlights, which the apps use; IP addresses serve only for that count and are never kept."),
                ("Links to VPN offers.", " If a link becomes an affiliate link, the provider may know you came from "
                 "Ralenti when you click. We never receive your identity."),
                ("Your rights (GDPR).", " As we keep no data about you, there is nothing to see or erase on our side. "
@@ -144,7 +146,8 @@ T = {
                 "eingefügt, ohne Cookies, das niemandem von Website zu Website folgt und keine IP-Adressen speichert. "
                 "Die Android-App hat keins."),
                ("Technische Protokolle.", " Unsere Hoster (GitHub, Cloudflare) speichern wie jeder Server technische "
-                "Zugriffsprotokolle (IP-Adresse, Uhrzeit) zur Sicherheit. Wir erstellen daraus keine Profile."),
+                "Zugriffsprotokolle (IP-Adresse, Uhrzeit) zur Sicherheit. Wir erstellen daraus keine Profile."
+                " Jeden Tag zählen wir darin die Geräte, die die Liste der Highlights geladen haben, die die Apps nutzen; IP-Adressen dienen nur dieser Zählung und werden nie gespeichert."),
                ("Links zu VPN-Angeboten.", " Wird ein Link zum Affiliate-Link, kann der Anbieter beim Klick sehen, "
                 "dass du von Ralenti kommst. Wir erhalten nie deine Identität."),
                ("Deine Rechte (DSGVO).", " Da wir keine Daten über dich speichern, gibt es bei uns nichts einzusehen "
@@ -201,7 +204,8 @@ T = {
                 "tiene."),
                ("Registros técnicos.", " Nuestros proveedores de alojamiento (GitHub, Cloudflare) guardan, como "
                 "cualquier servidor, registros técnicos de acceso (dirección IP, hora) por seguridad. No sacamos ningún "
-                "perfil de ellos."),
+                "perfil de ellos."
+                " Cada día contamos en ellos los dispositivos que han cargado la lista de resúmenes, que usan las apps; las direcciones IP solo sirven para ese recuento y nunca se guardan."),
                ("Enlaces a ofertas de VPN.", " Si un enlace pasa a ser de afiliado, el proveedor puede saber que vienes "
                 "de Ralenti al hacer clic. Nunca recibimos tu identidad."),
                ("Tus derechos (RGPD).", " Como no guardamos datos sobre ti, no hay nada que consultar ni borrar. Para "
@@ -255,7 +259,8 @@ T = {
                 "visite con Cloudflare Web Analytics: un piccolo script, aggiunto da Cloudflare, senza cookie, che non "
                 "segue nessuno da un sito all’altro e non conserva l’indirizzo IP. L’app Android non ne ha."),
                ("Log tecnici.", " I nostri fornitori di hosting (GitHub, Cloudflare) conservano, come ogni server, log "
-                "tecnici di accesso (indirizzo IP, ora) per sicurezza. Non ne ricaviamo alcun profilo."),
+                "tecnici di accesso (indirizzo IP, ora) per sicurezza. Non ne ricaviamo alcun profilo."
+                " Ogni giorno vi contiamo i dispositivi che hanno caricato l’elenco degli highlights, usato dalle app; gli indirizzi IP servono solo a questo conteggio e non vengono mai conservati."),
                ("Link alle offerte VPN.", " Se un link diventa di affiliazione, il fornitore può sapere che arrivi da "
                 "Ralenti quando clicchi. Non riceviamo mai la tua identità."),
                ("I tuoi diritti (GDPR).", " Poiché non conserviamo dati su di te, non c’è niente da consultare o "
@@ -308,7 +313,8 @@ T = {
                 "as visitas com o Cloudflare Web Analytics: um pequeno script, acrescentado pela Cloudflare, sem "
                 "cookies, que não segue ninguém de um site para outro e não guarda o endereço IP. A app Android não o tem."),
                ("Registos técnicos.", " Os nossos alojamentos (GitHub, Cloudflare) guardam, como qualquer servidor, "
-                "registos técnicos de acesso (endereço IP, hora) por segurança. Não tiramos deles nenhum perfil."),
+                "registos técnicos de acesso (endereço IP, hora) por segurança. Não tiramos deles nenhum perfil."
+                " Todos os dias contamos neles os dispositivos que carregaram a lista de resumos, usada pelas apps; os endereços IP servem apenas para essa contagem e nunca são guardados."),
                ("Ligações para ofertas de VPN.", " Se uma ligação passar a ser de afiliado, o fornecedor pode saber que "
                 "vens do Ralenti quando clicas. Nunca recebemos a tua identidade."),
                ("Os teus direitos (RGPD).", " Como não guardamos dados sobre ti, não há nada a consultar nem a apagar. "
@@ -361,7 +367,8 @@ T = {
                 "as visitas com o Cloudflare Web Analytics: um pequeno script, adicionado pela Cloudflare, sem cookies, "
                 "que não segue ninguém de um site para outro e não guarda o endereço IP. O app Android não tem."),
                ("Registros técnicos.", " Nossas hospedagens (GitHub, Cloudflare) guardam, como qualquer servidor, "
-                "registros técnicos de acesso (endereço IP, horário) por segurança. Não criamos nenhum perfil com eles."),
+                "registros técnicos de acesso (endereço IP, horário) por segurança. Não criamos nenhum perfil com eles."
+                " Todos os dias contamos neles os dispositivos que carregaram a lista de resumos, usada pelos apps; os endereços IP servem apenas para essa contagem e nunca são guardados."),
                ("Links para ofertas de VPN.", " Se um link virar link de afiliado, o fornecedor pode saber que você veio "
                 "do Ralenti ao clicar. Nunca recebemos a sua identidade."),
                ("Seus direitos.", " Como não guardamos dados sobre você, não há nada para consultar nem apagar. Para "
@@ -414,7 +421,8 @@ T = {
                 "telt bezoeken met Cloudflare Web Analytics: een klein script, toegevoegd door Cloudflare, zonder "
                 "cookies, dat niemand van site naar site volgt en geen IP-adressen bewaart. De Android-app heeft het niet."),
                ("Technische logs.", " Onze hosts (GitHub, Cloudflare) bewaren, zoals elke server, technische "
-                "toegangslogs (IP-adres, tijd) voor de veiligheid. Wij maken er geen profiel van."),
+                "toegangslogs (IP-adres, tijd) voor de veiligheid. Wij maken er geen profiel van."
+                " Elke dag tellen we daarin de apparaten die de lijst met samenvattingen hebben geladen, die de apps gebruiken; IP-adressen dienen alleen voor die telling en worden nooit bewaard."),
                ("Links naar VPN-aanbiedingen.", " Wordt een link een affiliatelink, dan kan de aanbieder bij een klik "
                 "zien dat je van Ralenti komt. Wij krijgen nooit je identiteit."),
                ("Je rechten (AVG).", " Omdat we geen gegevens over je bewaren, valt er bij ons niets in te zien of te "
@@ -467,7 +475,8 @@ T = {
                 "Cloudflare Web Analytics ile sayar: Cloudflare’in eklediği, çerezsiz, kimseyi siteden siteye izlemeyen "
                 "ve IP adresini saklamayan küçük bir betik. Android uygulamasında yoktur."),
                ("Teknik kayıtlar.", " Barındırıcılarımız (GitHub, Cloudflare) her sunucu gibi güvenlik için teknik "
-                "erişim kayıtları (IP adresi, saat) tutar. Bunlardan hiçbir profil çıkarmayız."),
+                "erişim kayıtları (IP adresi, saat) tutar. Bunlardan hiçbir profil çıkarmayız."
+                " Her gün, uygulamaların kullandığı özet listesini yükleyen cihazları bu kayıtlardan sayarız; IP adresleri yalnızca bu sayım için kullanılır ve asla saklanmaz."),
                ("VPN tekliflerine bağlantılar.", " Bir bağlantı ortaklık bağlantısına dönüşürse, tıkladığında sağlayıcı "
                 "Ralenti’den geldiğini bilebilir. Kimliğini asla almayız."),
                ("Hakların (GDPR).", " Hakkında veri saklamadığımız için bizde görülecek ya da silinecek bir şey yok. "
@@ -525,7 +534,8 @@ T = {
                 "εφαρμογή Android δεν το έχει."),
                ("Τεχνικά αρχεία καταγραφής.", " Οι πάροχοι φιλοξενίας μας (GitHub, Cloudflare) κρατούν, όπως κάθε "
                 "διακομιστής, τεχνικά αρχεία πρόσβασης (διεύθυνση IP, ώρα) για λόγους ασφαλείας. Δεν φτιάχνουμε "
-                "κανένα προφίλ από αυτά."),
+                "κανένα προφίλ από αυτά."
+                " Κάθε μέρα μετράμε σε αυτά τις συσκευές που φόρτωσαν τη λίστα των περιλήψεων, την οποία χρησιμοποιούν οι εφαρμογές· οι διευθύνσεις IP χρησιμεύουν μόνο για αυτή την καταμέτρηση και δεν φυλάσσονται ποτέ."),
                ("Σύνδεσμοι σε προσφορές VPN.", " Αν ένας σύνδεσμος γίνει σύνδεσμος συνεργάτη, ο πάροχος μπορεί να ξέρει "
                 "ότι έρχεσαι από το Ralenti όταν πατάς. Δεν λαμβάνουμε ποτέ την ταυτότητά σου."),
                ("Τα δικαιώματά σου (ΓΚΠΔ).", " Αφού δεν κρατάμε δεδομένα για σένα, δεν υπάρχει τίποτα να δεις ή να "
@@ -576,7 +586,8 @@ T = {
                 "الزيارات باستخدام Cloudflare Web Analytics: سكربت صغير تضيفه Cloudflare، بلا ملفات تعريف ارتباط، "
                 "لا يتتبّع أحدًا من موقع إلى آخر ولا يحتفظ بعناوين IP. تطبيق Android لا يحتوي على شيء من ذلك."),
                ("السجلات التقنية.", " تحتفظ جهات الاستضافة لدينا (GitHub، Cloudflare)، مثل أي خادم، بسجلات وصول "
-                "تقنية (عنوان IP، الوقت) لأغراض الأمان. لا نبني منها أي ملف تعريفي."),
+                "تقنية (عنوان IP، الوقت) لأغراض الأمان. لا نبني منها أي ملف تعريفي."
+                " كل يوم نعدّ فيها الأجهزة التي حمّلت قائمة الملخصات التي تستخدمها التطبيقات؛ عناوين IP تُستعمل لهذا العدّ فقط ولا تُحفظ أبدًا."),
                ("روابط عروض الـVPN.", " إن أصبح رابط ما رابط تسويق بالعمولة، فقد يعرف المزوّد أنك أتيت من "
                 "Ralenti عند النقر. لا نتلقى هويتك أبدًا."),
                ("حقوقك (اللائحة العامة لحماية البيانات GDPR).", " بما أننا لا نحتفظ بأي بيانات عنك، فلا شيء لدينا "
@@ -627,7 +638,8 @@ T = {
                 "Web Analyticsで訪問数を数えています。Cloudflareが追加する小さなスクリプトで、Cookieを使わず、"
                 "サイトをまたいで人を追跡せず、IPアドレスも保存しません。Androidアプリにはありません。"),
                ("技術的なログ。", "ホスティング事業者（GitHub、Cloudflare）は、どのサーバーとも同じく、"
-                "セキュリティのために技術的なアクセスログ（IPアドレス、時刻）を保存します。そこからプロファイルを作ることはありません。"),
+                "セキュリティのために技術的なアクセスログ（IPアドレス、時刻）を保存します。そこからプロファイルを作ることはありません。"
+                "毎日、アプリが使うハイライト一覧を読み込んだ端末の数をこのログから数えます。IPアドレスはこの集計にだけ使い、保存することはありません。"),
                ("VPNサービスへのリンク。", "リンクがアフィリエイトになった場合、クリックするとRalentiから来たことが事業者にわかることがあります。"
                 "あなたの身元を受け取ることはありません。"),
                ("あなたの権利（GDPR）。", "あなたについてのデータを保存していないため、こちらで閲覧・削除するものはありません。"
@@ -676,7 +688,8 @@ T = {
                 "Cloudflare Web Analytics: สคริปต์เล็ก ๆ ที่ Cloudflare เพิ่ม ไม่มีคุกกี้ ไม่ติดตามใครข้ามเว็บไซต์ "
                 "และไม่เก็บที่อยู่ IP แอป Android ไม่มีสคริปต์นี้"),
                ("บันทึกทางเทคนิค", " ผู้ให้บริการโฮสต์ของเรา (GitHub, Cloudflare) เก็บบันทึกการเข้าถึงทางเทคนิค "
-                "(ที่อยู่ IP เวลา) เพื่อความปลอดภัยเหมือนเซิร์ฟเวอร์ทั่วไป เราไม่สร้างโปรไฟล์จากข้อมูลนี้"),
+                "(ที่อยู่ IP เวลา) เพื่อความปลอดภัยเหมือนเซิร์ฟเวอร์ทั่วไป เราไม่สร้างโปรไฟล์จากข้อมูลนี้"
+                " ทุกวัน เรานับจำนวนอุปกรณ์ที่โหลดรายการไฮไลต์ซึ่งแอปใช้งานจากบันทึกนี้ ที่อยู่ IP ใช้เพื่อการนับนี้เท่านั้นและไม่มีการเก็บไว้"),
                ("ลิงก์ไปยังบริการ VPN", " ถ้าลิงก์ใดกลายเป็นลิงก์พันธมิตร ผู้ให้บริการอาจรู้ว่าคุณมาจาก Ralenti เมื่อคลิก "
                 "เราไม่เคยได้รับข้อมูลตัวตนของคุณ"),
                ("สิทธิของคุณ (GDPR)", " เพราะเราไม่เก็บข้อมูลเกี่ยวกับคุณ จึงไม่มีอะไรให้ดูหรือลบ หากมีคำถาม: {mail} "
@@ -726,7 +739,8 @@ T = {
                 "đếm lượt truy cập bằng Cloudflare Web Analytics: một đoạn script nhỏ do Cloudflare thêm vào, không dùng "
                 "cookie, không theo dõi ai từ trang này sang trang khác và không lưu địa chỉ IP. Ứng dụng Android không có."),
                ("Nhật ký kỹ thuật.", " Các nhà cung cấp lưu trữ (GitHub, Cloudflare) giữ nhật ký truy cập kỹ thuật "
-                "(địa chỉ IP, thời gian) để bảo mật, như mọi máy chủ. Chúng tôi không tạo hồ sơ nào từ đó."),
+                "(địa chỉ IP, thời gian) để bảo mật, như mọi máy chủ. Chúng tôi không tạo hồ sơ nào từ đó."
+                " Mỗi ngày, chúng tôi đếm trong đó số thiết bị đã tải danh sách video tóm tắt mà các ứng dụng dùng; địa chỉ IP chỉ dùng cho việc đếm này và không bao giờ được lưu lại."),
                ("Liên kết tới dịch vụ VPN.", " Nếu một liên kết trở thành liên kết tiếp thị, nhà cung cấp có thể biết "
                 "bạn đến từ Ralenti khi bạn nhấn. Chúng tôi không bao giờ nhận danh tính của bạn."),
                ("Quyền của bạn (GDPR).", " Vì chúng tôi không lưu dữ liệu về bạn, không có gì để xem hay xóa. Mọi câu "

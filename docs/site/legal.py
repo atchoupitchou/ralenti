@@ -29,7 +29,7 @@ ANONYMOUS = "--anonymous" in sys.argv
 MAIL = '<!--email_off--><a href="mailto:contact@ralenti.app">contact@ralenti.app</a><!--/email_off-->'  # Cloudflare's Email Obfuscation leaves it readable without JavaScript
 
 # The day the texts last changed: the privacy page shows it. Move it when a text changes.
-UPDATED = (2026, 12, 11)
+UPDATED = (2026, 12, 20)
 
 
 def pages(lang):
