@@ -113,6 +113,47 @@ flux.
 - **Après :** les diffuseurs canadiens (Sportsnet, TSN), comme diffuseurs domestiques, dans un
   second temps.
 
+### Cas en cours : l'admin privé (admin.ralenti.app), étapes 1 et 2, confié le 20 déc. 2026
+
+- **Décision de l'utilisateur** (20 déc.) : « oui pour l'admin, lance les étapes 1 et 2. » Il
+  ajoute : « je voudrais avoir une visualisation de la feuille de route, celle tenue par
+  orchestre, avec les prochains objectifs, les projets en retard ».
+- **Proposition :** `propositions/2026-12-20-admin.md`.
+- **Règles :**
+  - lecture seule ;
+  - 0 € et 0 unité de quota ;
+  - rien de privé dans le dépôt ni dans les journaux de GitHub ;
+  - les adresses IP sont comptées en mémoire, jamais gardées.
+
+| Qui | Quoi | Quand |
+|---|---|---|
+| ux (t1w) | La maquette, téléphone d'abord. En tête : « qu'ai-je à décider aujourd'hui ? » (la section « En attente de l'utilisateur » de la feuille de route). Puis **la feuille de route en image : les prochains objectifs, datés, et les projets en retard en rouge**. Puis l'audience : appareils par jour face au seuil de 100, visites par pays, page et origine, Google, APK. Puis les budgets du robot. Ensuite, le choix de l'utilisateur | maintenant |
+| android (t1q) | Le compteur de quota YouTube dans le robot (unités par passage et par jour du Pacifique, le jour où Google remet le compteur à zéro). Un fichier de chiffres par passage sur la branche d'état : unités, durée, taille de `feed.json`, réussite ou échec | maintenant, sans attendre la maquette |
+| web (t17) | `cloudflare/admin/` : le programme Cloudflare qui sert la page depuis un espace R2 privé, avec `workers_dev = false` et `preview_urls = false`. Le script qui fabrique la page toutes les heures sur notre machine et l'envoie dans l'espace R2 (point de départ : mes scripts d'audience, que je fournis). La phrase de la page de confidentialité sur le décompte des appareils | la plomberie maintenant, l'affichage après la maquette choisie |
+| orchestrateur (t1z) | Rendre la feuille de route lisible par le script. Une colonne de date au format `2026-12-27` dans « Prévu » et « En cours » : une échéance quand il y en a une. Les noms de sections inchangés | maintenant |
+| l'utilisateur | Créer l'application Cloudflare Access sur `admin.ralenti.app` avec son e-mail. Créer une clé R2 limitée à l'espace de stockage de l'admin, en écriture | quand web le lui demande |
+
+- **Ce que montrent les étapes :**
+  - **Étape 1 :**
+    - ce qui attend l'utilisateur ;
+    - la feuille de route : prochains objectifs, projets en retard (échéance passée, ou ligne
+      « En cours » sans nouvelle depuis plus de 7 jours) ;
+    - les appareils distincts qui lisent `feed.json` par jour, face au seuil de 100, sans nos
+      deux TV de test ni les robots ;
+    - les visites de Web Analytics par pays, page et origine ;
+    - Search Console : courbe, principales recherches et pays ;
+    - les téléchargements de l'APK depuis un navigateur.
+  - **Étape 2 :**
+    - le quota du jour face à 6 000 ;
+    - la durée des passages face à 7 min ;
+    - la taille du flux face à 2 Mo ;
+    - les passages en échec sur 7 jours.
+- **Les chiffres du site sont gardés jour par jour par le script** (des totaux, sans adresses),
+  parce que Cloudflare n'en garde que 31 jours.
+- **Avant d'y mettre des données, ux vérifie que la porte tient :**
+  - sans être connecté, `admin.ralenti.app` demande le code ;
+  - aucune adresse `workers.dev` ni `r2.dev` ne répond.
+
 ## Une coupe nationale (en plus de « Une compétition »)
 
 En cours : les coupes des cinq grands, à intégrer le week-end du 19–20 décembre 2026. t1z
