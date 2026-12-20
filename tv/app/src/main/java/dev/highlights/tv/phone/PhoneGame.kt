@@ -87,7 +87,7 @@ import dev.highlights.tv.data.isVideoId
 import dev.highlights.tv.ui.Accent
 import dev.highlights.tv.ui.Condensed
 import dev.highlights.tv.ui.Scoreboard
-import dev.highlights.tv.ui.LANG_FLAGS
+import dev.highlights.tv.ui.langMark
 import dev.highlights.tv.ui.Muted
 import dev.highlights.tv.ui.Panel
 import dev.highlights.tv.ui.Pill
@@ -215,7 +215,7 @@ private fun VersionRow(v: Video, playing: Boolean, state: UiState, best: Boolean
                     modifier = Modifier.weight(1f, fill = false))
                 if (best) Pill(stringResource(R.string.best_for_you), bg = Accent, fg = Color.Black, size = 10)
             }
-            Text("${LANG_FLAGS[v.lang]?.let { flag(it) } ?: v.lang} · ${ctx.fmtLabel(v.fmt, v.dur, football)} · ${ctx.ago(v.published)}" +
+            Text("${langMark(v.lang) ?: v.lang} · ${ctx.fmtLabel(v.fmt, v.dur, football)} · ${ctx.ago(v.published)}" +
                 (v.views?.let { " · ${ctx.viewsLabel(it)}" } ?: ""),
                 color = Muted, fontSize = 12.sp, maxLines = 1)
             if (available == false) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {

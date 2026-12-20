@@ -142,8 +142,13 @@ private val DEFAULT_LANGUAGES = listOf(
     "th" to "ไทย", "vi" to "Tiếng Việt", "el" to "Ελληνικά",
 )
 val LANG_FLAGS = mapOf("en" to "GB", "fr" to "FR", "es" to "ES", "de" to "DE", "it" to "IT",
-    "pt" to "PT", "nl" to "NL", "tr" to "TR", "ar" to "SA", "th" to "TH", "vi" to "VN", "el" to "GR", "ja" to "JP",
-    "zh" to "TW")  // Chinese highlights come from Taiwan's channels, and the app's Chinese is written for Taiwan
+    "pt" to "PT", "nl" to "NL", "tr" to "TR", "ar" to "SA", "th" to "TH", "vi" to "VN", "el" to "GR", "ja" to "JP")
+
+/** Chinese has no flag: Taiwan writes it and Hong Kong reads it too (the user, 20 Dec 2026: « tuile sans drapeau »). */
+const val ZH_MARK = "中"
+
+/** The mark of a highlights language: its usual country's flag, « 中 » for Chinese, null when it has none. */
+fun langMark(lang: String): String? = LANG_FLAGS[lang]?.let { flag(it) } ?: ZH_MARK.takeIf { lang == "zh" }
 
 /** Languages the app speaks that the feed may not have videos in yet, by their own name. */
 private val OWN_LANGUAGES = mapOf("ja" to "日本語", "nl" to "Nederlands", "tr" to "Türkçe", "el" to "Ελληνικά", "zh" to "中文")
@@ -454,7 +459,7 @@ private fun LeagueOrder(leagues: List<League>, order: List<String>, onMove: (Str
 class LangChoice(val code: String?, val label: String, val flagOf: String)
 
 internal fun langFlag(code: String): String =
-    (if (code == "pt-BR") "BR" else LANG_FLAGS[code.substringBefore("-")])?.let { flag(it) } ?: "🌐"
+    if (code == "pt-BR") flag("BR") else langMark(code.substringBefore("-")) ?: "🌐"
 
 /**
  * A language list on the TV: the default first, as wide as two tiles with the flag of the language
