@@ -114,6 +114,21 @@ SPORTS = {
 assert set(T) == set(OLD) == set(SPORTS) == set(sitebar.T), "sitefoot: the same languages as the bar"
 
 
+# Ralenti's own accounts elsewhere: the site's Organization record (build.py, « sameAs ») and, later, the foot's links
+# (the user, 20 Dec 2026). One list for the site and the match pages; the Play Store page and others join when they exist.
+THREADS = "https://www.threads.com/@ralenti.app"
+SAME_AS = [THREADS, "https://github.com/atchoupitchou/ralenti"]
+# The last line of « Participer », a plain link opened in a new tab (the user's choice A, 20 Dec 2026: « A tant qu'il
+# n'y a qu'un compte. B quand je trouve des trucs à dire sur X » — B, round icons, comes with a second account).
+FOLLOW = {
+    "fr": "Suivre Ralenti sur Threads", "en": "Follow Ralenti on Threads", "de": "Ralenti auf Threads folgen",
+    "es": "Seguir a Ralenti en Threads", "it": "Segui Ralenti su Threads", "pt": "Seguir o Ralenti no Threads",
+    "pt-BR": "Seguir o Ralenti no Threads", "nl": "Volg Ralenti op Threads", "tr": "Ralenti’yi Threads’te takip et",
+    "el": "Ακολούθησε το Ralenti στο Threads", "ja": "ThreadsでRalentiをフォロー", "th": "ติดตาม Ralenti บน Threads",
+    "vi": "Theo dõi Ralenti trên Threads", "ar": "تابع Ralenti على Threads",
+}
+
+
 def site_foot(lang: str, up: str, suggest: bool = True, version: str | None = "live") -> tuple:
     """(html, css) of the foot for a page in lang; up leads from the page to the site's root. version: "live" (the
     public version read from version.json when the page opens, as the home does: changelog.json also holds versions
@@ -135,7 +150,7 @@ def site_foot(lang: str, up: str, suggest: bool = True, version: str | None = "l
                         (up + "nouveautes/", e(news_texts.UI[lang][4]), ""), (root + "a-propos/", e(about), ""), (root + "vpn/", e(vpn), "")]),
         col(part, [(ISSUES, e(ask), "")]
             + ([("#", e(suggest_form.T[lang][1]), ' onclick="if(window.sgOpen){sgOpen();return false}"')] if suggest else [])
-            + [(CODE, e(code), "")]),
+            + [(CODE, e(code), ""), (THREADS, e(FOLLOW.get(lang, FOLLOW["en"])), ' target="_blank" rel="noopener"')]),
     ]
     small = [f'<a href="{root}mentions-legales/">{e(legal)}</a>', f'<a href="{root}confidentialite/">{e(privacy)}</a>',
              f'<a href="{root}{SOURCES}">{e(sources)}</a>', f'<a href="{root}{LICENCES}">{e(licences)}</a>']

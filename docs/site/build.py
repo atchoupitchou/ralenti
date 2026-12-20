@@ -2545,7 +2545,7 @@ def structured_data(lang: str, strings: dict) -> str:
     }, {
         "@context": "https://schema.org", "@type": "Organization", "@id": "https://ralenti.app/#org",
         "name": "Ralenti", "url": "https://ralenti.app/", "email": "contact@ralenti.app",
-        "logo": "https://ralenti.app/assets/icon.svg",
+        "logo": "https://ralenti.app/assets/icon.svg", "sameAs": sitefoot.SAME_AS,
     }]
     return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
