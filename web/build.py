@@ -25,6 +25,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rtl_css  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "docs" / "site"))
+import theme  # noqa: E402  the site's dark and light themes, /web's too (the user, 20 Dec 2026); /tv stays dark
 import sitebar  # noqa: E402  the site's bar, also at the top of /web (the user's option A, 11 Dec 2026)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -128,13 +129,14 @@ def site_bar_data() -> str:
     """The site bar's words in every language, its languages' names and those with match pages: /web draws the
     same bar as the site (sitebar.py), in the app's language, and changes that language from its menu."""
     data = {"T": sitebar.T, "names": sitebar.NAMES, "first_non_latin": sitebar.FIRST_NON_LATIN,
-            "match_langs": sorted(sitebar.MATCH_LANGS), "rtl": sorted(sitebar.RTL)}
+            "match_langs": sorted(sitebar.MATCH_LANGS), "rtl": sorted(sitebar.RTL),
+            "theme": {"T": theme.T, "icons": theme.MOON + theme.SUN, "key": theme.KEY, "bg": [theme.DARK["bg"], theme.LIGHT["bg"]]}}
     return "window.RALENTI_SITEBAR = " + json.dumps(data, ensure_ascii=False, sort_keys=True) + ";\n"
 
 
 def site_bar_css() -> str:
     """The bar's own rules (they carry their right-to-left mirror)."""
-    return "\n/* The site's bar (docs/site/sitebar.py), at the top of /web. */\n" + sitebar.CSS + sitebar._mirror(sitebar.CSS)
+    return "\n/* The site's bar (docs/site/sitebar.py), at the top of /web. */\n" + theme.VARS + sitebar.CSS + theme.CSS + sitebar._mirror(sitebar.CSS)
 
 
 def build_app(app: str) -> None:
@@ -212,6 +214,8 @@ def build_app(app: str) -> None:
     html = html.replace("@VERSION@", version).replace("@APP@", app).replace("@OTHER@", other).replace("@SELF@", out.name)
     for name, h in stamp.items():
         html = html.replace(f'"{name}"', f'"{name}?v={h}"')
+    if app == "web":  # the theme before the first paint; /tv has no such script and stays dark
+        html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + theme.HEAD, 1)
     if TEST:
         html = html.replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
         html = html.replace("</head>", "<script>window.RALENTI_TEST = true;</script>\n</head>", 1)
