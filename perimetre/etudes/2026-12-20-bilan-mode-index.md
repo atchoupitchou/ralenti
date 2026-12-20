@@ -138,3 +138,19 @@ bon ? »
   « à vérifier » (Barcelona–Real Sociedad, Hamburg–Gladbach).
 - **Propositions 2 et 3** (un index gratuit pour les 11 autres compétitions, un test chaque mois) :
   pas encore de réponse. L'orchestrateur les reposera.
+- **En ligne le 20 déc.** (main f599c7c8), avec un nouveau relevé le soir même : il ne reste
+  plus aucun match sans fixture dans les 9 ligues. Les 18 fantômes ont disparu.
+- **Les deux cas « à vérifier » étaient aussi des fantômes,** d'après android :
+  - Hamburg–Gladbach : un résumé de beIN Australie publié 31 jours après le match du 6 nov. ;
+  - Barcelona–Real Sociedad : un direct CazéTV créé le 9 déc. pour le match du 19.
+- **Ce qui est désormais écarté : 97 vidéos.** Parmi elles, 17 sont de vrais résumés publiés après
+  la fenêtre de 7 jours : la chaîne Serie A (19 à 33 jours après, 10 vidéos), S Sport en
+  Eredivisie (10 à 11 jours, 6 vidéos) et beIN Australie (1).
+- **Décision de périmètre : la fenêtre reste à 7 jours, sans exception par chaîne.**
+  - Ces matchs sont déjà joués depuis trois à cinq journées, et le flux ne les garde plus, ou plus
+    pour longtemps.
+  - Ces mêmes matchs ont déjà leurs résumés du jour.
+  - Une fenêtre plus longue rattacherait des vidéos à un faux match. Exemple d'android : « Résumé :
+    FRIBOURG revient à hauteur du BAYERN » se serait rattaché à Freiburg–Bayern.
+  - À revoir seulement si une chaîne qui ne publie qu'en retard devient la seule source d'un pays.
+- `fantomes.json` est mis à jour : 0 dans les 9 ligues.
