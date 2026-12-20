@@ -5,7 +5,8 @@ reader's language). render(data) takes what collect.py gathered and returns the 
 Order: « Mis à jour il y a … » (red past 2 h) and four shortcuts; « À décider » (the three oldest subjects first, red
 past 7 days, the rest folded, oldest to newest); the roadmap (« En retard », then the frieze of the next dates, what
 has no date counted and folded); the audience (weeks before days: devices against 100 a day, visits, APK, Google,
-countries, origins, pages); the crawler's four limits (quota, a run's length, the feed's size, failures).
+countries, origins, pages); the crawler's four limits (quota, a run's length, the feed's size, failures); the door (attempts on the admin's own
+address, counted a day at a time, with no address and no identity).
 """
 import datetime as dt
 import zoneinfo
@@ -296,6 +297,26 @@ def road_at(road: dict) -> str:
     return "modifiée " + day_s(d.date()) + ", %d h %02d" % (d.hour, d.minute)
 
 
+def door(data: dict, today: dt.date) -> str:
+    """Attempts on the admin's address, a day at a time: counts only."""
+    days = data.get("days", {})
+    week = [(today - dt.timedelta(days=i)).isoformat() for i in range(6, -1, -1)]
+    if not any("door_login" in days.get(k, {}) for k in week):
+        return '<div class="card kpi"><h3>Tentatives sur l’admin</h3><div class="note">Pas encore de compte.</div></div>'
+    get = lambda k, f: days.get(k, {}).get(f) or 0
+    login, refused = sum(get(k, "door_login") for k in week), sum(get(k, "door_refused") for k in week)
+    cells = ""
+    for k in week:
+        d, r = dt.date.fromisoformat(k), get(k, "door_refused")
+        cells += f'<i class="f">{"LMMJVSD"[d.weekday()]} {r}</i>' if r else f'<i>{"LMMJVSD"[d.weekday()]}</i>'
+    t = today.isoformat()
+    return (f'<div class="grid two"><div class="card kpi"><h3>Renvoyées à la connexion, 7 jours</h3><div class="v">{n(login)}<small>arrivées sans session</small></div>'
+            f'<div class="note">aujourd’hui : {n(get(t, "door_login"))} · la porte Cloudflare Access les arrête avant la page ; tes propres arrivées sans session comptent aussi</div></div>'
+            f'<div class="card kpi"><h3>Refusées (403), 7 jours</h3><div class="v">{n(refused)}<small>après la porte</small></div><div class="days">{cells}</div>'
+            f'<div class="note">aujourd’hui : {n(get(t, "door_refused"))} · connexion faite mais identité refusée, ou jeton rejeté par la page · ouvertures réussies aujourd’hui : {n(get(t, "door_opened"))}</div></div></div>'
+            '<p class="note">Un compte seulement : ni adresse IP ni identité demandées ou gardées. Jours en heure UTC.</p>')
+
+
 def render(data: dict) -> str:
     made = dt.datetime.fromisoformat(data["made"])
     today = made.astimezone(PARIS).date()
@@ -307,7 +328,7 @@ def render(data: dict) -> str:
     local = made.astimezone(PARIS)  # the script below writes the reader's own hour
     return PAGE.replace("$MADE_ISO", data["made"]).replace("$MADE", f"{day_s(local.date())}, {local.hour} h {local.minute:02d}") \
         .replace("$DEC_N", str(dec_n)).replace("$OLDEST", days_s(oldest)).replace("$LATE", ("%d en retard" % late_n) if late_n else "à jour") \
-        .replace("$DECIDE", dec_html).replace("$ROADMAP", road_html).replace("$AUDIENCE", audience(data, today)).replace("$ROBOT", robot(data, today)) \
+        .replace("$DECIDE", dec_html).replace("$ROADMAP", road_html).replace("$AUDIENCE", audience(data, today)).replace("$ROBOT", robot(data, today)).replace("$DOOR", door(data, today)) \
         .replace("$ERRORS", err).replace("$ROAD_AT", road_at(road))
 
 
@@ -425,7 +446,7 @@ svg.sp{width:100%;height:84px;display:block;margin-top:8px}
 <div class="ad">
 <div class="top"><h1>Ralenti <small>admin</small></h1><div class="right"><div class="maj" id="maj" data-made="$MADE_ISO">Mis à jour <b id="ago">…</b> · <span id="at">$MADE</span></div>
 <button class="tg" id="tg" type="button" aria-label="Passer au thème clair"><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></div>
-<nav class="jump"><a href="#decider">À décider <b>$DEC_N</b></a><a href="#route">Feuille de route <b>$LATE</b></a><a href="#audience">Audience</a><a href="#robot">Robot</a></nav>
+<nav class="jump"><a href="#decider">À décider <b>$DEC_N</b></a><a href="#route">Feuille de route <b>$LATE</b></a><a href="#audience">Audience</a><a href="#robot">Robot</a><a href="#porte">Porte</a></nav>
 
 <h2 id="decider">À décider <span>$DEC_N sujets t’attendent, le plus ancien depuis $OLDEST</span></h2>
 $DECIDE
@@ -438,6 +459,9 @@ $AUDIENCE
 
 <h2 id="robot">Robot <span>les quatre limites des ajouts</span></h2>
 $ROBOT
+
+<h2 id="porte">Porte <span>les tentatives sur admin.ralenti.app</span></h2>
+$DOOR
 $ERRORS
 <p class="note" style="margin-top:18px">Page privée, en lecture seule, refaite toutes les heures sur notre machine.</p>
 </div>

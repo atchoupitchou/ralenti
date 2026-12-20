@@ -47,7 +47,8 @@ REPO = "atchoupitchou/ralenti"
 SITE = "ralenti.app"
 ROBOT = re.compile(r"bot|crawl|spider|slurp|curl/|wget|python|go-http|headless|ralenti-feed-workflow|github|monitor|preview|scan|fetch/|axios|node", re.I)
 # The thresholds the page compares with (perimetre/methodes/budget-des-ajouts.md; the user, 12 and 20 Dec 2026).
-EXACT_FROM = "2026-12-12"  # visits before that day are rounded figures: to show as such, or leave out
+EXACT_FROM = "2026-12-12"
+DOOR_FROM = "2026-12-20"  # the day admin.ralenti.app was created  # visits before that day are rounded figures: to show as such, or leave out
 LIMITS = {"devices": 100, "quota": 6000, "run_seconds": 420, "feed_bytes": 2_000_000}
 
 
@@ -126,6 +127,19 @@ def apk(zone: str, day: dt.date, prefixes: list) -> dict:
             continue
         out["apk_app" if "okhttp" in ua.lower() else "apk_browser"] += r["count"]
     return {"apk_app": out["apk_app"], "apk_browser": out["apk_browser"]}
+
+
+def door(zone: str, day: dt.date) -> dict:
+    """Attempts on the admin's own address that day, counted and nothing else (the user, 20 Dec 2026: « oui pour le
+    compte des tentatives »): sent back to the sign-in by Access (302: no session), and refused with a 403 (by the
+    Worker, or by Access for an identity its policy does not allow). No address and no identity is asked for or kept;
+    Access's own pages (/cdn-cgi/) are left out, a successful sign-in passing through them with a 302."""
+    d = gql("""query($z:String!,$s:Time!,$e:Time!){viewer{zones(filter:{zoneTag:$z}){
+      httpRequestsAdaptiveGroups(limit:100, filter:{datetime_geq:$s, datetime_lt:$e, clientRequestHTTPHost:"admin.ralenti.app",
+        clientRequestPath_notlike:"/cdn-cgi/%"}){count dimensions{edgeResponseStatus}}}}}""",
+            z=zone, s=day.isoformat() + "T00:00:00Z", e=(day + dt.timedelta(days=1)).isoformat() + "T00:00:00Z")
+    by = {x["dimensions"]["edgeResponseStatus"]: x["count"] for x in d["viewer"]["zones"][0]["httpRequestsAdaptiveGroups"]}
+    return {"door_login": by.get(302, 0), "door_refused": by.get(403, 0), "door_opened": by.get(200, 0) + by.get(304, 0)}
 
 
 def page_kind(p: str) -> str:
@@ -334,6 +348,8 @@ def main(argv: list):
             got = attempt("devices " + day.isoformat(), lambda: {**devices(zone, day, prefixes), **apk(zone, day, prefixes)})
             if got and (got["devices"] or got["feed_requests"] or day.isoformat() in days):  # no row for a day before the data
                 days.setdefault(day.isoformat(), {}).update(got)
+            if day.isoformat() >= DOOR_FROM and day.isoformat() in days:
+                days[day.isoformat()].update(attempt("door " + day.isoformat(), lambda: door(zone, day)) or {})
         first = today - dt.timedelta(days=min(92, max(span, 3)))
         for d, t in (attempt("visits", lambda: visits(account, first, today)) or {}).items():
             days.setdefault(d, {}).update(t)
