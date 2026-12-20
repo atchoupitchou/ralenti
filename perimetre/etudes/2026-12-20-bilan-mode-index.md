@@ -130,3 +130,11 @@ bon ? »
 - **Fichier pour l'admin :** `perimetre/etudes/fantomes.json` donne les fantômes par compétition,
   avec les clés du flux (`surs`, `a_verifier`). Je le mets à jour à chaque relevé. Web (t17) le lit
   pour la colonne « Fantômes » de la page index.
+
+## Décision du 20 déc.
+- **Proposition 1, mode index pour les 9 ligues de football-data.org :** l'utilisateur a répondu
+  « oui, publie » (relayé par l'orchestrateur, t1z). L'orchestrateur l'a confié à android (t1q).
+- **À la mise en ligne,** relire `index_rejects` pour ces 9 ligues, et trancher les deux cas
+  « à vérifier » (Barcelona–Real Sociedad, Hamburg–Gladbach).
+- **Propositions 2 et 3** (un index gratuit pour les 11 autres compétitions, un test chaque mois) :
+  pas encore de réponse. L'orchestrateur les reposera.
