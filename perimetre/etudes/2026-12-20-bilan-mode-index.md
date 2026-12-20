@@ -14,12 +14,12 @@ L'utilisateur l'a demandé le 20 déc. (« faisons un bilan du mode index »), p
     partir du titre.
   - Les plus visibles sont quatre « matchs » de LaLiga bâtis sur des archives, qui réunissent
     9 à 16 vidéos chacun.
-- **Ligues sans index :** 10 compétitions, 249 matchs. 5 fantômes sûrs dans le Nations
+- **Ligues sans index :** 11 compétitions, 273 matchs. 5 fantômes sûrs dans le Nations
   Championship, et 2 probables.
 - **Ce que je propose :**
   1. passer en mode index les 9 ligues de football-data.org, avec le calendrier que nous avons
      déjà ;
-  2. puis chercher une source gratuite pour les 10 compétitions sans index, en commençant par le
+  2. puis chercher une source gratuite pour les 11 compétitions sans index, en commençant par le
      rugby.
 
 ## Comment j'ai mesuré
@@ -82,9 +82,9 @@ fantômes bâtis sur des archives y sont les plus visibles, parce qu'ils réunis
 16 vidéos.
 
 ## 3. Les compétitions sans index
-Les dix suivantes font leurs matchs à partir des titres, et aucun de ces 249 matchs n'a de coup
+Les onze suivantes font leurs matchs à partir des titres, et aucun de ces 273 matchs n'a de coup
 d'envoi : Top 14, Champions Cup, Challenge Cup, Nations Championship, Betclic Élite, Liga MX, Liga
-Profesional, Pro League, Thai League, V.League.
+Profesional, Pro League, Super League grecque (`gsl`), Thai League, V.League.
 
 - **Nations Championship : 5 doublons fantômes sûrs.** La chaîne italienne publie le jour du match
   (« gli highlights »). La chaîne anglaise publie trois jours plus tard, et le robot en fait un
@@ -95,10 +95,10 @@ Profesional, Pro League, Thai League, V.League.
     27 nov.).
 - **Liga MX :** les 7 paires sont de vrais matchs aller-retour de la Liguilla. Mais sans index, le
   robot ne peut pas les distinguer d'un doublon.
-- **Les huit autres compétitions : aucun doublon.** Ce test ne voit pas un fantôme dont la paire
+- **Les neuf autres compétitions : aucun doublon.** Ce test ne voit pas un fantôme dont la paire
   d'équipes est unique : il peut y en avoir.
 
-**Les sports de combat** (UFC, PFL, Oktagon, Cage Warriors, GSL) sont rattachés par les cartes des
+**Les sports de combat** (UFC, PFL, Oktagon, Cage Warriors) sont rattachés par les cartes des
 soirées, pas par le mode index. Les 20 vidéos publiées plus de 7 jours après le combat sont des
 « free fights » remis en ligne plus tard. C'est voulu.
 
@@ -110,10 +110,10 @@ soirées, pas par le mode index. Les 20 vidéos publiées plus de 7 jours après
    - **le risque :** un match que football-data.org n'a pas encore, ou qu'il date mal. Ses vidéos
      attendraient au lieu de créer un match, et elles iraient dans `index_rejects`, que je relis.
      Les deux cas « à vérifier » serviront de test.
-2. **Chercher un index gratuit pour les 10 compétitions sans index**, avec une fiche chacune
+2. **Chercher un index gratuit pour les 11 compétitions sans index**, avec une fiche chacune
    (étapes 1 à 4 de la méthode).
    - **Ordre :** d'abord le rugby, avec le Nations Championship où des fantômes ont été vus, puis
-     le Top 14 et les coupes d'Europe. Ensuite Liga MX, Pro League, Thai League, V.League, Liga
+     le Top 14 et les coupes d'Europe. Ensuite Liga MX, Pro League, Super League grecque, Thai League, V.League, Liga
      Profesional, Betclic Élite.
    - **Sources gratuites seulement** (consigne du 20 déc.) : les organisateurs, TheSportsDB
      gratuit, Wikipédia pour le calendrier.
@@ -123,3 +123,10 @@ soirées, pas par le mode index. Les 20 vidéos publiées plus de 7 jours après
 ## La question pour l'utilisateur
 « Je confie à android le mode index pour les 9 ligues de football-data.org, et on publie dès ton
 bon ? »
+
+## Correction du 20 déc. et fichier pour l'admin
+- **Correction (ux, t1w) :** `gsl` est la Super League grecque (football, sans calendrier), et non
+  un sport de combat. Les compétitions sans index sont donc 11, avec 273 matchs.
+- **Fichier pour l'admin :** `perimetre/etudes/fantomes.json` donne les fantômes par compétition,
+  avec les clés du flux (`surs`, `a_verifier`). Je le mets à jour à chaque relevé. Web (t17) le lit
+  pour la colonne « Fantômes » de la page index.
