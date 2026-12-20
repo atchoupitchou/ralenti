@@ -244,6 +244,33 @@ def mins(s: int) -> str:
     return "%d min %02d" % divmod(int(s), 60) if s >= 60 else "%d s" % s
 
 
+LONG_GUESS = 600  # a run of ten minutes or more is taken as one that rebuilt every match page, until the crawler says so itself
+
+
+def duration(runs: list, limit: int) -> str:
+    """A run's length: the median of the last 24 (one run alone never raises the alarm), their bars, the oldest on the
+    left, the limit dotted; the runs that rebuilt every match page hatched, being long by nature (the user, 20 Dec 2026:
+    « oui, historique des passages »; UX's mock-up)."""
+    last = sorted(runs, key=lambda r: r["at"])[-24:]
+    secs = sorted(r["seconds"] for r in last)
+    median = secs[len(secs) // 2] if len(secs) % 2 else (secs[len(secs) // 2 - 1] + secs[len(secs) // 2]) // 2
+    top, height = max(max(secs), limit), 64
+    full = lambda r: r["pages_full"] if r.get("pages_full") is not None else r["seconds"] >= LONG_GUESS
+    bars = ""
+    for r in last:
+        t = paris(r["at"])
+        tip = "%d h %02d · %s" % (t.hour, t.minute, mins(r["seconds"])) + (" · pages de match refaites" if full(r) else "") + ("" if r["ok"] else " · échec")
+        bars += f'<i class="{"lg" if full(r) else ""}" style="height:{max(2, round(height * r["seconds"] / top))}px" title="{tip}"></i>'
+    first = paris(last[0]["at"])
+    state = ('<span class="st warn">▲ médiane au-dessus de %s</span>' % mins(limit).replace(" 00", "") if median > limit else '<span class="st ok">✓ médiane sous la limite</span>')
+    longs = sum(1 for r in last if full(r))
+    note = (f'<i class="sw"></i> {longs} passage{"s" if longs > 1 else ""} long{"s" if longs > 1 else ""} : les pages de match refaites, c’est normal. ' if longs else "") + f"Le plus long : {mins(secs[-1])}."
+    return (f'<div class="card kpi dur"><h3>Durée d’un passage</h3><div class="v">{mins(median)}<small>médiane, {len(last)} passages</small></div>'
+            f'<div class="runs" style="height:{height}px"><span class="lim" style="bottom:{round(height * limit / top)}px"></span>{bars}</div>'
+            f'<div class="ax"><span>{first.hour} h {first.minute:02d}</span><span>pointillé : {mins(limit).replace(" 00", "")}</span><span>maintenant</span></div>{state}'
+            f'<div class="note">{note}</div></div>')
+
+
 def robot(data: dict, today: dt.date) -> str:
     c, lim = data.get("crawler") or {}, data["limits"]
     out = []
@@ -258,10 +285,7 @@ def robot(data: dict, today: dt.date) -> str:
     week_ago = (dt.datetime.combine(today, dt.time()) - dt.timedelta(days=6)).isoformat()
     recent = [r for r in runs if r["at"] >= week_ago]
     if runs:
-        m, st = meter(runs[0]["seconds"], lim["run_seconds"])
-        longest = max((r["seconds"] for r in recent), default=runs[0]["seconds"])
-        out.append(f'<div class="card kpi"><h3>Durée d’un passage</h3><div class="v">{mins(runs[0]["seconds"])}<small>sur {mins(lim["run_seconds"])}</small></div>{m}{STATE[st]}'
-                   f'<div class="note">le plus long des {len(recent)} derniers connus : {mins(longest)}</div></div>')
+        out.append(duration(runs, lim["run_seconds"]))
     if c.get("feed_bytes"):
         m, st = meter(c["feed_bytes"], lim["feed_bytes"])
         out.append(f'<div class="card kpi"><h3>Taille du flux</h3><div class="v">{n(c["feed_bytes"] / 1e6)} Mo<small>sur {n(lim["feed_bytes"] / 1e6).rstrip("0").rstrip(",")} Mo</small></div>{m}{STATE[st]}'
@@ -403,6 +427,13 @@ details.fold{grid-column:1/-1}details.fold[open]>.more{border-style:solid}
 .days{display:flex;gap:4px;margin-top:8px}.days i{flex:1;height:22px;border-radius:4px;background:#24402a;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;color:#b9c4be}
 .days i.f{background:#5a231c;color:#ffd0c6;font-weight:700}.days i.z{background:#1d2b25}
 svg.sp{width:100%;height:84px;display:block;margin-top:8px}
+.runs{position:relative;display:flex;align-items:flex-end;gap:2px;margin:12px 0 4px}
+.runs i{flex:1;min-width:3px;background:#b9f100;border-radius:2px 2px 0 0}
+.runs i.lg,.note .sw{background:repeating-linear-gradient(135deg,#6f7d75 0 2px,transparent 2px 4px);box-shadow:inset 0 0 0 1px #6f7d75}
+.note .sw{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:3px}
+.runs .lim{position:absolute;left:0;right:0;border-top:1.5px dashed #9aa79f;z-index:1}
+.ax{display:flex;justify-content:space-between;font-size:11px;opacity:.7}
+.dur .v small{display:block;margin:5px 0 0}
 .note{font-size:12px;color:#8a9b91;margin-top:6px}.note.bad{color:#ff9d8a}
 @media(min-width:900px){.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}.four{grid-template-columns:repeat(4,1fr)}.dec{grid-template-columns:1fr 1fr 1fr}}
 .tg{width:40px;height:40px;border-radius:50%;border:1px solid #26342d;background:#131f1a;color:#e8efe9;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
@@ -440,6 +471,9 @@ svg.sp{width:100%;height:84px;display:block;margin-top:8px}
 .light .hb span{color:#3D4A43}.light .hb i{background:#8DB600}
 .light .days i{background:#DCEBC8;color:#33452A}
 .light .days i.f{background:#F6CFC5;color:#8A1F12}.light .days i.z{background:#ECF0E9;color:#3D4A43}
+.light .runs i{background:#8DB600}
+.light .runs i.lg,.light .note .sw{background:repeating-linear-gradient(135deg,#8A958E 0 2px,transparent 2px 4px);box-shadow:inset 0 0 0 1px #8A958E}
+.light .runs .lim{border-top-color:#55635B}
 .light svg.sp line{stroke:#AEB8B1}.light svg.sp polyline{stroke:#6E9A00}.light svg.sp circle{fill:#6E9A00;stroke:#F7F9F5}
 </style>
 </head>

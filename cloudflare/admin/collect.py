@@ -238,7 +238,14 @@ def crawler() -> dict:
                                                             headers={"User-Agent": "ralenti-admin"}), timeout=60).read()
         r = json.loads(raw)
         out["quota_today"], out["quota"] = r.get("today"), r.get("quota")
-        out["crawls"] = [{k: x.get(k) for k in ("t", "day", "units", "by", "seconds", "feed_bytes", "ok")} for x in r.get("runs", [])[-200:]]
+        out["crawls"] = [{k: x.get(k) for k in ("t", "day", "units", "by", "seconds", "feed_bytes", "ok", "pages_full")} for x in r.get("runs", [])[-200:]]
+        # A run that rebuilds every match page is long, and that is expected: the crawler says so itself (pages_full),
+        # its record falling inside the workflow run. Without that word the page falls back on the length alone.
+        for run in runs:
+            end = (dt.datetime.fromisoformat(run["at"].replace("Z", "+00:00")) + dt.timedelta(seconds=run["seconds"] + 60)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            mine = [x for x in out["crawls"] if x.get("t") and run["at"] <= x["t"] <= end and x.get("pages_full") is not None]
+            if mine:
+                run["pages_full"] = bool(mine[-1]["pages_full"])
     except (urllib.error.URLError, ValueError) as e:
         out["quota_error"] = str(e)[:120]
     return out
