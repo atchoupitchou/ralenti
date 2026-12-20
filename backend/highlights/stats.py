@@ -78,12 +78,28 @@ def index_report(db: sqlite3.Connection, now: float | None = None) -> dict:
         week = dict(db.execute("SELECT league, COUNT(*) FROM index_rejects WHERE seen >= ? GROUP BY league", (now - 7 * 86400,)))
     except sqlite3.OperationalError:  # no video set aside yet
         total, rows, week = 0, [], {}
+    # Those the last run still set aside (build.build_feed): the table keeps every video ever set aside, and most
+    # have found their game since
+    try:
+        row = db.execute("SELECT v FROM meta WHERE k='index_rejects_now'").fetchone()
+        still = set(json.loads(row[0])) if row else None
+    except (sqlite3.OperationalError, ValueError):
+        still = None
+    now_by: dict = {}
+    if still is not None:
+        try:
+            marks = ",".join("?" * len(still))
+            now_by = dict(db.execute(f"SELECT league, COUNT(*) FROM index_rejects WHERE id IN ({marks}) GROUP BY league", sorted(still)))
+        except sqlite3.OperationalError:
+            pass
     return {"note": "How each competition finds a video's game (index: the organiser's schedule; calendrier: "
                     "football-data.org; titres: the titles alone; cartes: the fight cards), and the videos index "
-                    "mode set aside, the latest first (seen: first time)",
+                    "mode set aside, the latest first (seen: first time; still: the last run set it aside again; current: how many it did)",
             "generated": datetime.fromtimestamp(now, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "leagues": {k: {"mode": m, "rejected_7d": week.get(k, 0)} for k, m in methods.items()},
-            "rejects_total": total,
+            "leagues": {k: {"mode": m, "rejected_7d": week.get(k, 0),
+                            **({} if still is None else {"rejected_now": now_by.get(k, 0)})} for k, m in methods.items()},
+            "rejects_total": total, **({} if still is None else {"current": len(still)}),
             "rejects": [{"id": i, "league": lg, "title": t,
-                         "seen": datetime.fromtimestamp(seen, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+                         "seen": datetime.fromtimestamp(seen, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                         **({"still": True} if still and i in still else {})}
                         for i, lg, t, seen in rows]}

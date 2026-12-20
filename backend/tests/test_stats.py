@@ -70,3 +70,20 @@ def test_index_report_methods_and_rejects():
     assert r["rejects_total"] == stats.REJECTS + 5 and len(r["rejects"]) == stats.REJECTS
     assert r["rejects"][0] == {"id": f"v{stats.REJECTS + 4:04d}", "league": "uel", "title": f"Titre é {stats.REJECTS + 4}",
                                "seen": datetime.fromtimestamp(1797700000 + stats.REJECTS + 4, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+
+
+def test_index_report_says_which_videos_are_still_set_aside():
+    import sqlite3
+    db = sqlite3.connect(":memory:")
+    db.execute("CREATE TABLE index_rejects (id TEXT PRIMARY KEY, league TEXT, title TEXT, seen INTEGER)")
+    db.executemany("INSERT INTO index_rejects VALUES (?,?,?,?)", [("a", "uel", "A", 10), ("b", "uel", "B", 20), ("c", "nba", "C", 30)])
+    r = stats.index_report(db)
+    assert "current" not in r and "rejected_now" not in r["leagues"]["uel"] and "still" not in r["rejects"][0]
+    db.execute("CREATE TABLE meta (k TEXT PRIMARY KEY, v TEXT)")
+    db.execute("INSERT INTO meta VALUES ('index_rejects_now', ?)", (json.dumps(["b", "c"]),))
+    r = stats.index_report(db)
+    assert r["current"] == 2 and r["leagues"]["uel"]["rejected_now"] == 1 and r["leagues"]["nba"]["rejected_now"] == 1
+    assert r["leagues"]["ligue1"]["rejected_now"] == 0
+    assert [(x["id"], x.get("still")) for x in r["rejects"]] == [("c", True), ("b", True), ("a", None)]
+    db.execute("UPDATE meta SET v='[]'")
+    assert stats.index_report(db)["current"] == 0

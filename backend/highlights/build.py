@@ -395,6 +395,12 @@ def build_feed(db: sqlite3.Connection, now: int | None = None) -> dict:
             db.commit()
         except sqlite3.OperationalError:
             pass
+    try:  # those set aside by this very run, for index.json (stats.index_report): the table keeps every one ever seen
+        db.execute("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)")
+        db.execute("INSERT OR REPLACE INTO meta VALUES ('index_rejects_now', ?)", (json.dumps(sorted(x[0] for x in rejected)),))
+        db.commit()
+    except sqlite3.OperationalError:
+        pass
     all_matches = [m for m in matches if m["date"] >= stats_since]
     matches.sort(key=lambda m: m["date"], reverse=True)
     used = {v["src"] for m in matches for v in m["videos"]}
