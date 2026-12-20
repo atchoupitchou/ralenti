@@ -287,7 +287,7 @@ def index() -> dict:
     # The table keeps every video set aside one day; "still" marks those that are so today, "current" counts them
     # (android, 20 Dec 2026). Absent while the crawler does not say: the page then shows the whole list.
     rejects = [{"league": names.get(r.get("league"), r.get("league")), "title": (r.get("title") or "")[:160], "seen": r.get("seen"),
-                **({"still": bool(r["still"])} if "still" in r else {})} for r in (idx.get("rejects") or [])[:400]]
+                **({"still": bool(r["still"])} if "still" in r else {})} for k, r in enumerate(idx.get("rejects") or []) if k < 400 or r.get("still")]  # every video still set aside, however old
     return {"generated": idx.get("generated"), "leagues": leagues, "rejects": rejects, "rejects_total": idx.get("rejects_total"), "current": idx.get("current"),
             "ghosts_date": ghosts_date}
 
