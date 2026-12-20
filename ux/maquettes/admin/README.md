@@ -27,3 +27,5 @@ Questions posées : ordre de « À décider » (tranché : les plus anciens d'ab
 ## En service (20 déc. 2026)
 
 Faite par web (t17), branche web-admin 0a05074b. En ligne sur https://admin.ralenti.app derrière Cloudflare Access (choix de l'utilisateur : « cloudflare access, c'est parti. »). Porte vérifiée de dehors par ux : 302 partout, faux jetons compris, pas d'adresse workers.dev. Page refaite toutes les heures à la minute 23. L'utilisateur, connecté : « ça marche ».
+
+Bloc « Porte » (tentatives) en ligne le 20 déc. (df95be3). Seuil rouge des refus : l'utilisateur, « 2, on attend quelques jours ». Cases sans couleur, N fixé vers le 27 déc. sur des jours ordinaires.
