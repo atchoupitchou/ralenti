@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>(function(){var t=null;try{t=localStorage.getItem("ralenti-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ralenti · Nouveautés</title>
 <meta name="description" content="Ce qui a changé dans Ralenti, version par version.">
@@ -17,20 +18,20 @@
      wider than on the other pages (UX). */
   @font-face { font-family: Barlow; src: url("../assets/barlow_semibold.ttf"); font-weight: 600; font-display: swap; }
   :root { color-scheme: dark; }
-  body { margin: 0; background: #0A1610; color: #fff; font: 17px/1.5 Barlow, system-ui, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Barlow, system-ui, sans-serif; }
   /* The site's column, as under the bar on the other pages (UX: the title sat at 352 px, not on the logo's line); the
      reading width stays 46rem. */
   *, *::before, *::after { box-sizing: border-box; }
   .wrap { max-width: 74rem; margin: 0 auto; padding: 24px max(clamp(1.1rem, .6rem + 2.5vw, 2.5rem), env(safe-area-inset-right)) 60px max(clamp(1.1rem, .6rem + 2.5vw, 2.5rem), env(safe-area-inset-left)); }
   .wrap > * { max-width: 46rem; }
   h1 { font: 800 clamp(2.4rem, 6vw, 3.6rem)/1 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; margin: 32px 0 6px; }
-  .sub, .when, li { color: #A7B3AC; }
-  article { background: #15221B; border-radius: 14px; padding: 16px 20px; margin-top: 16px; }
+  .sub, .when, li { color: var(--muted); }
+  article { box-shadow: inset 0 0 0 1px var(--card-line); background: var(--panel); border-radius: 14px; padding: 16px 20px; margin-top: 16px; }
   article h2 { display: flex; align-items: baseline; gap: 12px; margin: 0; font: 800 1.7rem "Big Shoulders", Impact, sans-serif; }
   .when { font: 400 .95rem Barlow, system-ui, sans-serif; }
   article p { margin: 8px 0 4px; }
   ul { margin: 6px 0 0; padding-left: 1.2em; }
-  a { color: #C6F432; }
+  a { color: var(--accent-ink); }
   @font-face { font-family: "Fira Sans Extra Condensed"; src: url(../assets/fira_sans_extra_condensed_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
   @font-face { font-family: "Fira Sans"; src: url(../assets/fira_sans_regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Fira Sans"; src: url(../assets/fira_sans_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
@@ -56,57 +57,62 @@ html[dir=rtl] .wrap { padding-left: max(clamp(1.1rem, .6rem + 2.5vw, 2.5rem), en
 html[dir=rtl] ul { padding-left: 0; padding-right: 1.2em; }
 </style>
 <style>
+  /* The two themes (theme.py). html[data-theme] wins over a page's own :root. */
+  :root { color-scheme: dark; --bg: #0A1610; --panel: #15221B; --panel2: #1C2C23; --line: #26362D; --ink: #fff; --muted: #A7B3AC; --accent: #B6F000; --on-accent: #0A1610; --accent-ink: #B6F000; --accent-line: #B6F000; --card-line: transparent; --shade: rgba(0,0,0,.5); --ink2: #e6ece8; --chip-line: #3A5245; --btn-hover: #fff; --err: #FFB4A8; }
+  html[data-theme="light"] { color-scheme: light; --bg: #FCFEFA; --panel: #F7F9F5; --panel2: #ECF0E9; --line: #E4E8E0; --ink: #0E1A14; --muted: #55635B; --accent: #B6F000; --on-accent: #0A1610; --accent-ink: #4A6B00; --accent-line: #8DB600; --card-line: #E4E8E0; --shade: rgba(14,26,20,.12); --ink2: #26332C; --chip-line: #D3DBD0; --btn-hover: #C6F432; --err: #B3261E; }
+
   /* The site's bar (sitebar.py). */
   /* A solid ground over its whole height, language line included: nothing shows through when the page scrolls (UX). */
-  .sb { position: sticky; top: 0; z-index: 10; background: #0A1610; border-bottom: 1px solid var(--line, #2C3D33);
+  .sb { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line);
     padding-top: env(safe-area-inset-top); font-family: Barlow, system-ui, sans-serif;
-    /* Its own measures and colours, the install site's, so it is the same bar on every page whatever the page defines
+    /* Its own measures, the install site's (the colours are theme.py's, on every page), so it is the same bar on every page whatever the page defines
        (the news page had no --gutter and 17 px text: the logo sat 20 px off, UX). */
-    --gutter: clamp(1.1rem, .6rem + 2.5vw, 2.5rem); --line: #26362D; --muted: #A7B3AC; --accent: #B6F000; --on-accent: #0A1610;
-    --panel: #15221B; font-size: clamp(1rem, .94rem + .3vw, 1.125rem); line-height: 1.6; }
+    --gutter: clamp(1.1rem, .6rem + 2.5vw, 2.5rem);
+    font-size: clamp(1rem, .94rem + .3vw, 1.125rem); line-height: 1.6; }
   .sb-row { max-width: 74rem; margin: 0 auto; box-sizing: border-box; min-height: 4.2rem; display: flex; align-items: center; gap: .6rem 1.5rem;
     padding: .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-right)) .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-left)); }
   /* The logo (12 Dec 2026, ux/logo/README.md): its feet on the letters' baseline, as tall as the capitals (0.8 of Big
      Shoulders' size), 0.22 of the size before the R; left of the word in every language. */
   .sb-brand { --wm: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); display: flex; align-items: baseline; gap: calc(var(--wm) * .22); min-height: 2.75rem;
-    color: #fff; text-decoration: none; flex: none; }
+    color: var(--ink); text-decoration: none; flex: none; }
   .sb-brand img { height: calc(var(--wm) * .8); width: auto; }
   .sb-brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: var(--wm); text-transform: uppercase; line-height: 1; }
   .sb-links { display: flex; gap: .2rem; flex: 1; }
-  .sb-links a, .sb-panel a { color: #fff; text-decoration: none; font-weight: 500; font-size: 1.05rem; padding: 0 .85rem; min-height: 2.75rem; display: inline-flex; align-items: center; border-radius: 999px; white-space: nowrap; }
+  .sb-links a, .sb-panel a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 1.05rem; padding: 0 .85rem; min-height: 2.75rem; display: inline-flex; align-items: center; border-radius: 999px; white-space: nowrap; }
   .sb-end { display: flex; align-items: center; gap: .75rem; margin-left: auto; }
   .sb details { position: relative; }
   .sb summary { list-style: none; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; box-sizing: border-box;
-    color: #fff; border: 1px solid var(--line, #2C3D33); border-radius: 999px; padding: 0 1.1rem; font-weight: 600; font-size: 1rem; }
+    color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 0 1.1rem; font-weight: 600; font-size: 1rem; }
   .sb summary::-webkit-details-marker { display: none; }
   .sb-lang summary::after { content: ""; width: .4rem; height: .4rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.12rem) rotate(45deg); }
   .sb-lang[open] summary::after { transform: translateY(.1rem) rotate(-135deg); }
   .sb-short { display: none; }
   .sb-menu { position: absolute; right: 0; top: calc(100% + .45rem); z-index: 20; margin: 0; padding: .45rem; list-style: none; min-width: 15rem;
-    background: #15221B; border: 1px solid var(--line, #2C3D33); border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.5); max-height: calc(100vh - 6rem); overflow: auto; }
-  .sb-menu li.sb-sep { border-top: 1px solid var(--line, #2C3D33); margin-top: .3rem; padding-top: .3rem; }
-  .sb-menu a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; padding: 0 .8rem; border-radius: 8px; color: #fff; text-decoration: none; font-size: 1rem; }
-  .sb-menu a[aria-current] { background: var(--accent, #C6F135); color: var(--on-accent, #0A1610); font-weight: 600; }
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px var(--shade, rgba(0,0,0,.5)); max-height: calc(100vh - 6rem); overflow: auto; }
+  .sb-menu li.sb-sep { border-top: 1px solid var(--line); margin-top: .3rem; padding-top: .3rem; }
+  .sb-menu a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; padding: 0 .8rem; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 1rem; }
+  .sb-menu a[aria-current] { background: var(--accent); color: var(--on-accent); font-weight: 600; }
   .sb-menu a[aria-current]::after { content: "✓"; }
-  .sb-open, .sb-open-m { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.4rem; border-radius: 999px; background: var(--accent, #C6F135); color: var(--on-accent, #0A1610) !important; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .sb-open, .sb-open-m { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.4rem; border-radius: 999px; background: var(--accent); color: var(--on-accent) !important; font-weight: 600; text-decoration: none; white-space: nowrap; }
   .sb-more { display: none; }
-  .sb-more summary { width: 2.75rem; padding: 0; justify-content: center; background: #15221B; border-color: transparent; }
+  .sb-more summary { width: 2.75rem; padding: 0; justify-content: center; background: var(--panel); border-color: transparent; }
   .sb-panel { position: absolute; right: 0; top: calc(100% + .45rem); z-index: 20; width: 15rem; display: flex; flex-direction: column; gap: .2rem; padding: .6rem;
-    background: #15221B; border: 1px solid var(--line, #2C3D33); border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px var(--shade, rgba(0,0,0,.5)); }
   .sb-panel .sb-open-m { justify-content: center; margin-top: .4rem; }
   /* Where you are (the user: « Regarder » lit on /web, « Explorer » on the match pages): the text link on the panel's
      ground with a lime underline; the lime button keeps its colours inside a ring of the page's ground and lime. */
-  .sb-links a[aria-current], .sb-panel a[aria-current]:not(.sb-open-m) { background: var(--panel, #15221B); font-weight: 600;
-    text-decoration: underline; text-decoration-color: var(--accent, #B6F000); text-decoration-thickness: 2px; text-underline-offset: .35em; }
-  .sb-open[aria-current], .sb-open-m[aria-current] { box-shadow: 0 0 0 2px #0A1610, 0 0 0 4px var(--accent, #B6F000); }
+  .sb-links a[aria-current], .sb-panel a[aria-current]:not(.sb-open-m) { background: var(--panel); font-weight: 600;
+    text-decoration: underline; text-decoration-color: var(--accent-line); text-decoration-thickness: 2px; text-underline-offset: .35em; }
+  .sb-open[aria-current], .sb-open-m[aria-current] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent-line); }
   .sb-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .2rem .5rem; padding: .4rem 1rem; font-size: .92rem;
-    color: var(--muted, #A7B3AC); border-bottom: 1px solid var(--line, #2C3D33); }
-  .sb-hint a { color: var(--accent, #C6F135); font-weight: 600; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .3rem; }
-  .sb-hint button { background: none; border: 0; color: var(--muted, #A7B3AC); font: inherit; font-size: 1.1rem; min-width: 2.75rem; min-height: 2.75rem; cursor: pointer; }
+    color: var(--muted); border-bottom: 1px solid var(--line); }
+  .sb-hint a { color: var(--accent-ink); font-weight: 600; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .3rem; }
+  .sb-hint button { background: none; border: 0; color: var(--muted); font: inherit; font-size: 1.1rem; min-width: 2.75rem; min-height: 2.75rem; cursor: pointer; }
   @media (hover: hover) {
-    .sb-links a:hover, .sb-panel a:not(.sb-open-m):hover, .sb-menu a:not([aria-current]):hover { background: var(--panel, #13241B); }
-    .sb summary:hover { border-color: #fff; }
+    .sb-links a:hover, .sb-panel a:not(.sb-open-m):hover, .sb-menu a:not([aria-current]):hover { background: var(--panel); }
+    .sb summary:hover { border-color: var(--ink); }
     .sb-open:hover, .sb-open-m:hover { background: #fff; }
+    html[data-theme="light"] :is(.sb-open, .sb-open-m):hover { background: #C6F432; }
   }
   /* Motion (the user, 12 Dec 2026: « oui pour tous sauf le logo »): the language menu and ☰ slide 6 px in 180 ms, the
      arrow turns; between the site's pages, the browser's own cross-fade where it has one (nothing elsewhere). */
@@ -135,25 +141,32 @@ html[dir=rtl] ul { padding-left: 0; padding-right: 1.2em; }
     .sb-end { gap: .5rem; }
     .sb-lang summary { padding: 0 .9rem; }
   }
+
+  .th-btn { flex: none; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; padding: 0; border-radius: 999px; cursor: pointer;
+    background: none; border: 1px solid var(--line); color: var(--ink); font: inherit; }
+  .th-btn:hover { background: var(--panel2); }
+  .th-btn:focus-visible { outline: 2px solid var(--accent-line); outline-offset: 2px; }
+  .th-btn .th-moon, html[data-theme="light"] .th-btn .th-sun { display: none; }
+  html[data-theme="light"] .th-btn .th-moon { display: block; }
 html[dir=rtl] .sb-row { padding-left: max(var(--gutter, 1.25rem), env(safe-area-inset-right)); padding-right: max(var(--gutter, 1.25rem), env(safe-area-inset-left)); }
 html[dir=rtl] .sb-end { margin-left: 0; margin-right: auto; }
 html[dir=rtl] .sb-menu { left: 0; right: auto; }
 html[dir=rtl] .sb-panel { left: 0; right: auto; }
 
-footer.ft { border-top: 1px solid var(--line, #26362D); margin-top: 0; padding: 2.6rem 0 calc(2.4rem + env(safe-area-inset-bottom)); color: var(--muted, #A7B3AC);
+footer.ft { border-top: 1px solid var(--line, var(--line)); margin-top: 0; padding: 2.6rem 0 calc(2.4rem + env(safe-area-inset-bottom)); color: var(--muted);
   font: 400 .95rem/1.5 Barlow, system-ui, sans-serif; text-align: start; }
 footer.ft .wrap { max-width: 74rem; margin: 0 auto; box-sizing: border-box; padding-left: max(var(--gutter, 1.25rem), env(safe-area-inset-left)); padding-right: max(var(--gutter, 1.25rem), env(safe-area-inset-right)); }
 .ft-top { display: flex; gap: .4rem 1.4rem; align-items: baseline; flex-wrap: wrap; margin-bottom: 1.8rem; }
-.ft-brand { font: 800 1.7rem "Big Shoulders", Impact, sans-serif; color: #fff; text-decoration: none; letter-spacing: .01em; text-transform: uppercase; }
+.ft-brand { font: 800 1.7rem "Big Shoulders", Impact, sans-serif; color: var(--ink); text-decoration: none; letter-spacing: .01em; text-transform: uppercase; }
 .ft-top p { margin: 0; max-width: 34rem; }
 .ft-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem 2rem; }
-.ft-cols h3 { font: 600 .78rem Barlow, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .07em; color: var(--accent, #B6F000); margin: 0 0 .6rem; }
-.ft-cols a { display: block; color: #e6ece8; text-decoration: none; padding: .28rem 0; }
-.ft-cols a:hover { color: #fff; text-decoration: underline; text-underline-offset: .2em; }
-.ft-b { font: 600 .66rem Barlow, system-ui, sans-serif; border: 1px solid var(--accent, #B6F000); color: var(--accent, #B6F000); border-radius: 99px; padding: 0 .4rem; margin-left: .3rem; vertical-align: .1em; }
-.ft-bot { border-top: 1px solid var(--line, #26362D); margin-top: 2rem; padding-top: 1.2rem; display: flex; gap: 1rem 2rem; justify-content: space-between; flex-wrap: wrap; font-size: .85rem; }
+.ft-cols h3 { font: 600 .78rem Barlow, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .07em; color: var(--accent-ink); margin: 0 0 .6rem; }
+.ft-cols a { display: block; color: var(--ink2); text-decoration: none; padding: .28rem 0; }
+.ft-cols a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+.ft-b { font: 600 .66rem Barlow, system-ui, sans-serif; border: 1px solid var(--accent-line); color: var(--accent-ink); border-radius: 99px; padding: 0 .4rem; margin-left: .3rem; vertical-align: .1em; }
+.ft-bot { border-top: 1px solid var(--line, var(--line)); margin-top: 2rem; padding-top: 1.2rem; display: flex; gap: 1rem 2rem; justify-content: space-between; flex-wrap: wrap; font-size: .85rem; }
 .ft-bot > span:first-child { max-width: 40rem; }
-.ft-legal a { color: var(--muted, #A7B3AC); }
+.ft-legal a { color: var(--muted); }
 @media (max-width: 700px) { .ft-cols { grid-template-columns: 1fr 1fr; } .ft-cols a { padding: .5rem 0; } }
 html[dir=rtl] footer.ft .wrap { padding-left: max(var(--gutter, 1.25rem), env(safe-area-inset-right)); padding-right: max(var(--gutter, 1.25rem), env(safe-area-inset-left)); }
 html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
@@ -165,6 +178,7 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
     <a class="sb-brand" href="../" dir="ltr"><img src="../assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="../match/">Explorer</a><a href="../#installer">Sur ma télé</a><a href="../vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
+      <button type="button" class="th-btn" data-light="Passer au thème clair" data-dark="Passer au thème sombre" aria-label="Passer au thème clair" title="Passer au thème clair" onclick="ralentiTheme(this)"><svg class="th-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a.75.75 0 0 0-.98-.92A10 10 0 1 0 21.3 15.6a.75.75 0 0 0-.9-1z"/></svg><svg class="th-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></g></svg></button>
       <details class="sb-lang">
         <summary aria-label="Langue: Français"><span class="sb-long">Français</span><span class="sb-short">FR</span></summary>
         <ul class="sb-menu"><li><a href="./" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="./" hreflang="en" lang="en"><span>English</span></a></li><li><a href="./" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="./" hreflang="fr" lang="fr" aria-current="page"><span>Français</span></a></li><li><a href="./" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="./" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="./" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="./" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="./" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="./" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="./" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="./" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="./" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="./" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
@@ -228,6 +242,21 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);
 })();
+
+function ralentiThemeName() {
+  var light = document.documentElement.getAttribute("data-theme") === "light";
+  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#FCFEFA" : "#0A1610";  // the browser's own bar
+  [].forEach.call(document.querySelectorAll(".th-btn"), function (b) {
+    var s = b.getAttribute(light ? "data-dark" : "data-light"); b.setAttribute("aria-label", s); b.title = s;
+  });
+}
+function ralentiTheme() {
+  var to = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", to);
+  try { localStorage.setItem("ralenti-theme", to); } catch (e) { /* private mode: the choice lasts the page */ }
+  ralentiThemeName();
+}
+ralentiThemeName();
 </script>
 </template>
 <template id="sb-en"><header class="sb" data-lang="en">
@@ -235,6 +264,7 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
     <a class="sb-brand" href="../en/" dir="ltr"><img src="../assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="../en/match/">Explore</a><a href="../en/#installer">On my TV</a><a href="../en/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
+      <button type="button" class="th-btn" data-light="Switch to the light theme" data-dark="Switch to the dark theme" aria-label="Switch to the light theme" title="Switch to the light theme" onclick="ralentiTheme(this)"><svg class="th-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a.75.75 0 0 0-.98-.92A10 10 0 1 0 21.3 15.6a.75.75 0 0 0-.9-1z"/></svg><svg class="th-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></g></svg></button>
       <details class="sb-lang">
         <summary aria-label="Language: English"><span class="sb-long">English</span><span class="sb-short">EN</span></summary>
         <ul class="sb-menu"><li><a href="./" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="./" hreflang="en" lang="en" aria-current="page"><span>English</span></a></li><li><a href="./" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="./" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="./" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="./" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="./" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="./" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="./" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="./" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="./" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="./" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="./" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="./" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
@@ -298,6 +328,21 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);
 })();
+
+function ralentiThemeName() {
+  var light = document.documentElement.getAttribute("data-theme") === "light";
+  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#FCFEFA" : "#0A1610";  // the browser's own bar
+  [].forEach.call(document.querySelectorAll(".th-btn"), function (b) {
+    var s = b.getAttribute(light ? "data-dark" : "data-light"); b.setAttribute("aria-label", s); b.title = s;
+  });
+}
+function ralentiTheme() {
+  var to = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", to);
+  try { localStorage.setItem("ralenti-theme", to); } catch (e) { /* private mode: the choice lasts the page */ }
+  ralentiThemeName();
+}
+ralentiThemeName();
 </script>
 </template>
 <template id="sb-de"><header class="sb" data-lang="de">
@@ -305,6 +350,7 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
     <a class="sb-brand" href="../de/" dir="ltr"><img src="../assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="../de/match/">Entdecken</a><a href="../de/#installer">Auf meinem TV</a><a href="../de/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
+      <button type="button" class="th-btn" data-light="Zum hellen Design wechseln" data-dark="Zum dunklen Design wechseln" aria-label="Zum hellen Design wechseln" title="Zum hellen Design wechseln" onclick="ralentiTheme(this)"><svg class="th-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a.75.75 0 0 0-.98-.92A10 10 0 1 0 21.3 15.6a.75.75 0 0 0-.9-1z"/></svg><svg class="th-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></g></svg></button>
       <details class="sb-lang">
         <summary aria-label="Sprache: Deutsch"><span class="sb-long">Deutsch</span><span class="sb-short">DE</span></summary>
         <ul class="sb-menu"><li><a href="./" hreflang="de" lang="de" aria-current="page"><span>Deutsch</span></a></li><li><a href="./" hreflang="en" lang="en"><span>English</span></a></li><li><a href="./" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="./" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="./" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="./" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="./" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="./" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="./" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="./" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="./" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="./" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="./" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="./" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
@@ -368,6 +414,21 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);
 })();
+
+function ralentiThemeName() {
+  var light = document.documentElement.getAttribute("data-theme") === "light";
+  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#FCFEFA" : "#0A1610";  // the browser's own bar
+  [].forEach.call(document.querySelectorAll(".th-btn"), function (b) {
+    var s = b.getAttribute(light ? "data-dark" : "data-light"); b.setAttribute("aria-label", s); b.title = s;
+  });
+}
+function ralentiTheme() {
+  var to = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", to);
+  try { localStorage.setItem("ralenti-theme", to); } catch (e) { /* private mode: the choice lasts the page */ }
+  ralentiThemeName();
+}
+ralentiThemeName();
 </script>
 </template>
 <template id="sb-es"><header class="sb" data-lang="es">
@@ -375,6 +436,7 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
     <a class="sb-brand" href="../es/" dir="ltr"><img src="../assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="../es/match/">Explorar</a><a href="../es/#installer">En mi tele</a><a href="../es/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
+      <button type="button" class="th-btn" data-light="Cambiar al tema claro" data-dark="Cambiar al tema oscuro" aria-label="Cambiar al tema claro" title="Cambiar al tema claro" onclick="ralentiTheme(this)"><svg class="th-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a.75.75 0 0 0-.98-.92A10 10 0 1 0 21.3 15.6a.75.75 0 0 0-.9-1z"/></svg><svg class="th-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></g></svg></button>
       <details class="sb-lang">
         <summary aria-label="Idioma: Español"><span class="sb-long">Español</span><span class="sb-short">ES</span></summary>
         <ul class="sb-menu"><li><a href="./" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="./" hreflang="en" lang="en"><span>English</span></a></li><li><a href="./" hreflang="es" lang="es" aria-current="page"><span>Español</span></a></li><li><a href="./" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="./" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="./" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="./" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="./" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="./" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="./" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="./" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="./" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="./" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="./" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
@@ -438,6 +500,21 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);
 })();
+
+function ralentiThemeName() {
+  var light = document.documentElement.getAttribute("data-theme") === "light";
+  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#FCFEFA" : "#0A1610";  // the browser's own bar
+  [].forEach.call(document.querySelectorAll(".th-btn"), function (b) {
+    var s = b.getAttribute(light ? "data-dark" : "data-light"); b.setAttribute("aria-label", s); b.title = s;
+  });
+}
+function ralentiTheme() {
+  var to = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", to);
+  try { localStorage.setItem("ralenti-theme", to); } catch (e) { /* private mode: the choice lasts the page */ }
+  ralentiThemeName();
+}
+ralentiThemeName();
 </script>
 </template>
 <template id="sb-it"><header class="sb" data-lang="it">
@@ -445,6 +522,7 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
     <a class="sb-brand" href="../it/" dir="ltr"><img src="../assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="../it/match/">Esplora</a><a href="../it/#installer">Sulla mia TV</a><a href="../it/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
+      <button type="button" class="th-btn" data-light="Passa al tema chiaro" data-dark="Passa al tema scuro" aria-label="Passa al tema chiaro" title="Passa al tema chiaro" onclick="ralentiTheme(this)"><svg class="th-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a.75.75 0 0 0-.98-.92A10 10 0 1 0 21.3 15.6a.75.75 0 0 0-.9-1z"/></svg><svg class="th-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></g></svg></button>
       <details class="sb-lang">
         <summary aria-label="Lingua: Italiano"><span class="sb-long">Italiano</span><span class="sb-short">IT</span></summary>
         <ul class="sb-menu"><li><a href="./" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="./" hreflang="en" lang="en"><span>English</span></a></li><li><a href="./" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="./" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="./" hreflang="it" lang="it" aria-current="page"><span>Italiano</span></a></li><li><a href="./" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="./" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="./" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="./" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="./" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="./" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="./" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="./" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="./" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
@@ -508,6 +586,21 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);
 })();
+
+function ralentiThemeName() {
+  var light = document.documentElement.getAttribute("data-theme") === "light";
+  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#FCFEFA" : "#0A1610";  // the browser's own bar
+  [].forEach.call(document.querySelectorAll(".th-btn"), function (b) {
+    var s = b.getAttribute(light ? "data-dark" : "data-light"); b.setAttribute("aria-label", s); b.title = s;
+  });
+}
+function ralentiTheme() {
+  var to = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", to);
+  try { localStorage.setItem("ralenti-theme", to); } catch (e) { /* private mode: the choice lasts the page */ }
+  ralentiThemeName();
+}
+ralentiThemeName();
 </script>
 </template>
 <template id="sb-pt"><header class="sb" data-lang="pt">
@@ -515,6 +608,7 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
     <a class="sb-brand" href="../pt/" dir="ltr"><img src="../assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="../pt/match/">Explorar</a><a href="../pt/#installer">Na minha TV</a><a href="../pt/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
+      <button type="button" class="th-btn" data-light="Mudar para o tema claro" data-dark="Mudar para o tema escuro" aria-label="Mudar para o tema claro" title="Mudar para o tema claro" onclick="ralentiTheme(this)"><svg class="th-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a.75.75 0 0 0-.98-.92A10 10 0 1 0 21.3 15.6a.75.75 0 0 0-.9-1z"/></svg><svg class="th-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></g></svg></button>
       <details class="sb-lang">
         <summary aria-label="Língua: Português (Portugal)"><span class="sb-long">Português (Portugal)</span><span class="sb-short">PT</span></summary>
         <ul class="sb-menu"><li><a href="./" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="./" hreflang="en" lang="en"><span>English</span></a></li><li><a href="./" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="./" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="./" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="./" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="./" hreflang="pt" lang="pt" aria-current="page"><span>Português (Portugal)</span></a></li><li><a href="./" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="./" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="./" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="./" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="./" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="./" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="./" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
@@ -578,6 +672,21 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);
 })();
+
+function ralentiThemeName() {
+  var light = document.documentElement.getAttribute("data-theme") === "light";
+  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#FCFEFA" : "#0A1610";  // the browser's own bar
+  [].forEach.call(document.querySelectorAll(".th-btn"), function (b) {
+    var s = b.getAttribute(light ? "data-dark" : "data-light"); b.setAttribute("aria-label", s); b.title = s;
+  });
+}
+function ralentiTheme() {
+  var to = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", to);
+  try { localStorage.setItem("ralenti-theme", to); } catch (e) { /* private mode: the choice lasts the page */ }
+  ralentiThemeName();
+}
+ralentiThemeName();
 </script>
 </template>
 <template id="sb-pt-BR"><header class="sb" data-lang="pt-BR">
@@ -585,6 +694,7 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
     <a class="sb-brand" href="../pt-br/" dir="ltr"><img src="../assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="../pt-br/match/">Explorar</a><a href="../pt-br/#installer">Na minha TV</a><a href="../pt-br/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
+      <button type="button" class="th-btn" data-light="Mudar para o tema claro" data-dark="Mudar para o tema escuro" aria-label="Mudar para o tema claro" title="Mudar para o tema claro" onclick="ralentiTheme(this)"><svg class="th-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a.75.75 0 0 0-.98-.92A10 10 0 1 0 21.3 15.6a.75.75 0 0 0-.9-1z"/></svg><svg class="th-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></g></svg></button>
       <details class="sb-lang">
         <summary aria-label="Idioma: Português (Brasil)"><span class="sb-long">Português (Brasil)</span><span class="sb-short">PT-BR</span></summary>
         <ul class="sb-menu"><li><a href="./" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="./" hreflang="en" lang="en"><span>English</span></a></li><li><a href="./" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="./" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="./" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="./" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="./" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="./" hreflang="pt-BR" lang="pt-BR" aria-current="page"><span>Português (Brasil)</span></a></li><li><a href="./" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="./" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="./" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="./" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="./" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="./" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
@@ -648,6 +758,21 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);
 })();
+
+function ralentiThemeName() {
+  var light = document.documentElement.getAttribute("data-theme") === "light";
+  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#FCFEFA" : "#0A1610";  // the browser's own bar
+  [].forEach.call(document.querySelectorAll(".th-btn"), function (b) {
+    var s = b.getAttribute(light ? "data-dark" : "data-light"); b.setAttribute("aria-label", s); b.title = s;
+  });
+}
+function ralentiTheme() {
+  var to = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", to);
+  try { localStorage.setItem("ralenti-theme", to); } catch (e) { /* private mode: the choice lasts the page */ }
+  ralentiThemeName();
+}
+ralentiThemeName();
 </script>
 </template>
 <template id="sb-nl"><header class="sb" data-lang="nl">
@@ -655,6 +780,7 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
     <a class="sb-brand" href="../nl/" dir="ltr"><img src="../assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="../nl/match/">Ontdekken</a><a href="../nl/#installer">Op mijn tv</a><a href="../nl/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
+      <button type="button" class="th-btn" data-light="Naar het lichte thema" data-dark="Naar het donkere thema" aria-label="Naar het lichte thema" title="Naar het lichte thema" onclick="ralentiTheme(this)"><svg class="th-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a.75.75 0 0 0-.98-.92A10 10 0 1 0 21.3 15.6a.75.75 0 0 0-.9-1z"/></svg><svg class="th-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></g></svg></button>
       <details class="sb-lang">
         <summary aria-label="Taal: Nederlands"><span class="sb-long">Nederlands</span><span class="sb-short">NL</span></summary>
         <ul class="sb-menu"><li><a href="./" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="./" hreflang="en" lang="en"><span>English</span></a></li><li><a href="./" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="./" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="./" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="./" hreflang="nl" lang="nl" aria-current="page"><span>Nederlands</span></a></li><li><a href="./" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="./" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="./" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="./" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="./" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="./" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="./" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="./" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
@@ -718,6 +844,21 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);
 })();
+
+function ralentiThemeName() {
+  var light = document.documentElement.getAttribute("data-theme") === "light";
+  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#FCFEFA" : "#0A1610";  // the browser's own bar
+  [].forEach.call(document.querySelectorAll(".th-btn"), function (b) {
+    var s = b.getAttribute(light ? "data-dark" : "data-light"); b.setAttribute("aria-label", s); b.title = s;
+  });
+}
+function ralentiTheme() {
+  var to = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", to);
+  try { localStorage.setItem("ralenti-theme", to); } catch (e) { /* private mode: the choice lasts the page */ }
+  ralentiThemeName();
+}
+ralentiThemeName();
 </script>
 </template>
 <template id="sb-tr"><header class="sb" data-lang="tr">
@@ -725,6 +866,7 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
     <a class="sb-brand" href="../tr/" dir="ltr"><img src="../assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="../tr/match/">Keşfet</a><a href="../tr/#installer">Televizyonumda</a><a href="../tr/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
+      <button type="button" class="th-btn" data-light="Açık temaya geç" data-dark="Koyu temaya geç" aria-label="Açık temaya geç" title="Açık temaya geç" onclick="ralentiTheme(this)"><svg class="th-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a.75.75 0 0 0-.98-.92A10 10 0 1 0 21.3 15.6a.75.75 0 0 0-.9-1z"/></svg><svg class="th-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></g></svg></button>
       <details class="sb-lang">
         <summary aria-label="Dil: Türkçe"><span class="sb-long">Türkçe</span><span class="sb-short">TR</span></summary>
         <ul class="sb-menu"><li><a href="./" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="./" hreflang="en" lang="en"><span>English</span></a></li><li><a href="./" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="./" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="./" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="./" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="./" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="./" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="./" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="./" hreflang="tr" lang="tr" aria-current="page"><span>Türkçe</span></a></li><li class="sb-sep"><a href="./" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="./" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="./" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="./" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
@@ -788,6 +930,21 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);
 })();
+
+function ralentiThemeName() {
+  var light = document.documentElement.getAttribute("data-theme") === "light";
+  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#FCFEFA" : "#0A1610";  // the browser's own bar
+  [].forEach.call(document.querySelectorAll(".th-btn"), function (b) {
+    var s = b.getAttribute(light ? "data-dark" : "data-light"); b.setAttribute("aria-label", s); b.title = s;
+  });
+}
+function ralentiTheme() {
+  var to = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", to);
+  try { localStorage.setItem("ralenti-theme", to); } catch (e) { /* private mode: the choice lasts the page */ }
+  ralentiThemeName();
+}
+ralentiThemeName();
 </script>
 </template>
 <template id="sb-el"><header class="sb" data-lang="el">
@@ -795,6 +952,7 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
     <a class="sb-brand" href="../el/" dir="ltr"><img src="../assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="../el/match/">Εξερεύνησε</a><a href="../el/#installer">Στην τηλεόραση</a><a href="../el/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
+      <button type="button" class="th-btn" data-light="Αλλαγή σε φωτεινό θέμα" data-dark="Αλλαγή σε σκούρο θέμα" aria-label="Αλλαγή σε φωτεινό θέμα" title="Αλλαγή σε φωτεινό θέμα" onclick="ralentiTheme(this)"><svg class="th-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a.75.75 0 0 0-.98-.92A10 10 0 1 0 21.3 15.6a.75.75 0 0 0-.9-1z"/></svg><svg class="th-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></g></svg></button>
       <details class="sb-lang">
         <summary aria-label="Γλώσσα: Ελληνικά"><span class="sb-long">Ελληνικά</span><span class="sb-short">EL</span></summary>
         <ul class="sb-menu"><li><a href="./" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="./" hreflang="en" lang="en"><span>English</span></a></li><li><a href="./" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="./" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="./" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="./" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="./" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="./" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="./" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="./" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="./" hreflang="el" lang="el" aria-current="page"><span>Ελληνικά</span></a></li><li><a href="./" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="./" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="./" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
@@ -858,6 +1016,21 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);
 })();
+
+function ralentiThemeName() {
+  var light = document.documentElement.getAttribute("data-theme") === "light";
+  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#FCFEFA" : "#0A1610";  // the browser's own bar
+  [].forEach.call(document.querySelectorAll(".th-btn"), function (b) {
+    var s = b.getAttribute(light ? "data-dark" : "data-light"); b.setAttribute("aria-label", s); b.title = s;
+  });
+}
+function ralentiTheme() {
+  var to = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", to);
+  try { localStorage.setItem("ralenti-theme", to); } catch (e) { /* private mode: the choice lasts the page */ }
+  ralentiThemeName();
+}
+ralentiThemeName();
 </script>
 </template>
 <template id="sb-ja"><header class="sb" data-lang="ja">
@@ -865,6 +1038,7 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
     <a class="sb-brand" href="../ja/" dir="ltr"><img src="../assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="../ja/match/">さがす</a><a href="../ja/#installer">テレビで使う</a><a href="../ja/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
+      <button type="button" class="th-btn" data-light="ライトテーマに切り替える" data-dark="ダークテーマに切り替える" aria-label="ライトテーマに切り替える" title="ライトテーマに切り替える" onclick="ralentiTheme(this)"><svg class="th-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a.75.75 0 0 0-.98-.92A10 10 0 1 0 21.3 15.6a.75.75 0 0 0-.9-1z"/></svg><svg class="th-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></g></svg></button>
       <details class="sb-lang">
         <summary aria-label="言語: 日本語"><span class="sb-long">日本語</span><span class="sb-short">JA</span></summary>
         <ul class="sb-menu"><li><a href="./" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="./" hreflang="en" lang="en"><span>English</span></a></li><li><a href="./" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="./" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="./" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="./" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="./" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="./" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="./" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="./" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="./" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="./" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="./" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="./" hreflang="ja" lang="ja" aria-current="page"><span>日本語</span></a></li></ul>
@@ -928,6 +1102,21 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);
 })();
+
+function ralentiThemeName() {
+  var light = document.documentElement.getAttribute("data-theme") === "light";
+  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#FCFEFA" : "#0A1610";  // the browser's own bar
+  [].forEach.call(document.querySelectorAll(".th-btn"), function (b) {
+    var s = b.getAttribute(light ? "data-dark" : "data-light"); b.setAttribute("aria-label", s); b.title = s;
+  });
+}
+function ralentiTheme() {
+  var to = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", to);
+  try { localStorage.setItem("ralenti-theme", to); } catch (e) { /* private mode: the choice lasts the page */ }
+  ralentiThemeName();
+}
+ralentiThemeName();
 </script>
 </template>
 <template id="sb-th"><header class="sb" data-lang="th">
@@ -935,6 +1124,7 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
     <a class="sb-brand" href="../th/" dir="ltr"><img src="../assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="../th/match/">สำรวจ</a><a href="../th/#installer">บนทีวีของฉัน</a><a href="../th/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
+      <button type="button" class="th-btn" data-light="เปลี่ยนเป็นธีมสว่าง" data-dark="เปลี่ยนเป็นธีมมืด" aria-label="เปลี่ยนเป็นธีมสว่าง" title="เปลี่ยนเป็นธีมสว่าง" onclick="ralentiTheme(this)"><svg class="th-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a.75.75 0 0 0-.98-.92A10 10 0 1 0 21.3 15.6a.75.75 0 0 0-.9-1z"/></svg><svg class="th-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></g></svg></button>
       <details class="sb-lang">
         <summary aria-label="ภาษา: ไทย"><span class="sb-long">ไทย</span><span class="sb-short">TH</span></summary>
         <ul class="sb-menu"><li><a href="./" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="./" hreflang="en" lang="en"><span>English</span></a></li><li><a href="./" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="./" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="./" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="./" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="./" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="./" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="./" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="./" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="./" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="./" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="./" hreflang="th" lang="th" aria-current="page"><span>ไทย</span></a></li><li><a href="./" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
@@ -998,6 +1188,21 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);
 })();
+
+function ralentiThemeName() {
+  var light = document.documentElement.getAttribute("data-theme") === "light";
+  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#FCFEFA" : "#0A1610";  // the browser's own bar
+  [].forEach.call(document.querySelectorAll(".th-btn"), function (b) {
+    var s = b.getAttribute(light ? "data-dark" : "data-light"); b.setAttribute("aria-label", s); b.title = s;
+  });
+}
+function ralentiTheme() {
+  var to = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", to);
+  try { localStorage.setItem("ralenti-theme", to); } catch (e) { /* private mode: the choice lasts the page */ }
+  ralentiThemeName();
+}
+ralentiThemeName();
 </script>
 </template>
 <template id="sb-vi"><header class="sb" data-lang="vi">
@@ -1005,6 +1210,7 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
     <a class="sb-brand" href="../vi/" dir="ltr"><img src="../assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="../vi/match/">Khám phá</a><a href="../vi/#installer">Trên TV của tôi</a><a href="../vi/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
+      <button type="button" class="th-btn" data-light="Chuyển sang giao diện sáng" data-dark="Chuyển sang giao diện tối" aria-label="Chuyển sang giao diện sáng" title="Chuyển sang giao diện sáng" onclick="ralentiTheme(this)"><svg class="th-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a.75.75 0 0 0-.98-.92A10 10 0 1 0 21.3 15.6a.75.75 0 0 0-.9-1z"/></svg><svg class="th-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></g></svg></button>
       <details class="sb-lang">
         <summary aria-label="Ngôn ngữ: Tiếng Việt"><span class="sb-long">Tiếng Việt</span><span class="sb-short">VI</span></summary>
         <ul class="sb-menu"><li><a href="./" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="./" hreflang="en" lang="en"><span>English</span></a></li><li><a href="./" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="./" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="./" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="./" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="./" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="./" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="./" hreflang="vi" lang="vi" aria-current="page"><span>Tiếng Việt</span></a></li><li><a href="./" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="./" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="./" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="./" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="./" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
@@ -1068,6 +1274,21 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);
 })();
+
+function ralentiThemeName() {
+  var light = document.documentElement.getAttribute("data-theme") === "light";
+  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#FCFEFA" : "#0A1610";  // the browser's own bar
+  [].forEach.call(document.querySelectorAll(".th-btn"), function (b) {
+    var s = b.getAttribute(light ? "data-dark" : "data-light"); b.setAttribute("aria-label", s); b.title = s;
+  });
+}
+function ralentiTheme() {
+  var to = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", to);
+  try { localStorage.setItem("ralenti-theme", to); } catch (e) { /* private mode: the choice lasts the page */ }
+  ralentiThemeName();
+}
+ralentiThemeName();
 </script>
 </template>
 <template id="sb-ar"><header class="sb" data-lang="ar">
@@ -1075,6 +1296,7 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
     <a class="sb-brand" href="../ar/" dir="ltr"><img src="../assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti"><a href="../ar/match/">استكشف</a><a href="../ar/#installer">على تلفازي</a><a href="../ar/vpn/">Ralenti &amp; VPN</a></nav>
     <div class="sb-end">
+      <button type="button" class="th-btn" data-light="التبديل إلى المظهر الفاتح" data-dark="التبديل إلى المظهر الداكن" aria-label="التبديل إلى المظهر الفاتح" title="التبديل إلى المظهر الفاتح" onclick="ralentiTheme(this)"><svg class="th-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a.75.75 0 0 0-.98-.92A10 10 0 1 0 21.3 15.6a.75.75 0 0 0-.9-1z"/></svg><svg class="th-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></g></svg></button>
       <details class="sb-lang">
         <summary aria-label="اللغة: العربية"><span class="sb-long">العربية</span><span class="sb-short">AR</span></summary>
         <ul class="sb-menu"><li><a href="./" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="./" hreflang="en" lang="en"><span>English</span></a></li><li><a href="./" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="./" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="./" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="./" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="./" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="./" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="./" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="./" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="./" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="./" hreflang="ar" lang="ar" aria-current="page"><span dir="rtl">العربية</span></a></li><li><a href="./" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="./" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
@@ -1138,6 +1360,21 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
   bar.insertBefore(line, bar.firstChild); pad();
   no.addEventListener("click", pad);
 })();
+
+function ralentiThemeName() {
+  var light = document.documentElement.getAttribute("data-theme") === "light";
+  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#FCFEFA" : "#0A1610";  // the browser's own bar
+  [].forEach.call(document.querySelectorAll(".th-btn"), function (b) {
+    var s = b.getAttribute(light ? "data-dark" : "data-light"); b.setAttribute("aria-label", s); b.title = s;
+  });
+}
+function ralentiTheme() {
+  var to = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", to);
+  try { localStorage.setItem("ralenti-theme", to); } catch (e) { /* private mode: the choice lasts the page */ }
+  ralentiThemeName();
+}
+ralentiThemeName();
 </script>
 </template>
 <script>

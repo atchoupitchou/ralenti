@@ -174,19 +174,19 @@ def site_foot(lang: str, up: str, suggest: bool = True, version: str | None = "l
 
 # Its own names and sizes, as the bar's: the same foot on pages whose styles differ (home, VPN, match pages).
 CSS = """
-footer.ft { border-top: 1px solid var(--line, #26362D); margin-top: 0; padding: 2.6rem 0 calc(2.4rem + env(safe-area-inset-bottom)); color: var(--muted, #A7B3AC);
+footer.ft { border-top: 1px solid var(--line, var(--line)); margin-top: 0; padding: 2.6rem 0 calc(2.4rem + env(safe-area-inset-bottom)); color: var(--muted);
   font: 400 .95rem/1.5 Barlow, system-ui, sans-serif; text-align: start; }
 footer.ft .wrap { max-width: 74rem; margin: 0 auto; box-sizing: border-box; padding-left: max(var(--gutter, 1.25rem), env(safe-area-inset-left)); padding-right: max(var(--gutter, 1.25rem), env(safe-area-inset-right)); }
 .ft-top { display: flex; gap: .4rem 1.4rem; align-items: baseline; flex-wrap: wrap; margin-bottom: 1.8rem; }
-.ft-brand { font: 800 1.7rem "Big Shoulders", Impact, sans-serif; color: #fff; text-decoration: none; letter-spacing: .01em; text-transform: uppercase; }
+.ft-brand { font: 800 1.7rem "Big Shoulders", Impact, sans-serif; color: var(--ink); text-decoration: none; letter-spacing: .01em; text-transform: uppercase; }
 .ft-top p { margin: 0; max-width: 34rem; }
 .ft-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem 2rem; }
-.ft-cols h3 { font: 600 .78rem Barlow, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .07em; color: var(--accent, #B6F000); margin: 0 0 .6rem; }
-.ft-cols a { display: block; color: #e6ece8; text-decoration: none; padding: .28rem 0; }
-.ft-cols a:hover { color: #fff; text-decoration: underline; text-underline-offset: .2em; }
-.ft-b { font: 600 .66rem Barlow, system-ui, sans-serif; border: 1px solid var(--accent, #B6F000); color: var(--accent, #B6F000); border-radius: 99px; padding: 0 .4rem; margin-left: .3rem; vertical-align: .1em; }
-.ft-bot { border-top: 1px solid var(--line, #26362D); margin-top: 2rem; padding-top: 1.2rem; display: flex; gap: 1rem 2rem; justify-content: space-between; flex-wrap: wrap; font-size: .85rem; }
+.ft-cols h3 { font: 600 .78rem Barlow, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .07em; color: var(--accent-ink); margin: 0 0 .6rem; }
+.ft-cols a { display: block; color: var(--ink2); text-decoration: none; padding: .28rem 0; }
+.ft-cols a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+.ft-b { font: 600 .66rem Barlow, system-ui, sans-serif; border: 1px solid var(--accent-line); color: var(--accent-ink); border-radius: 99px; padding: 0 .4rem; margin-left: .3rem; vertical-align: .1em; }
+.ft-bot { border-top: 1px solid var(--line, var(--line)); margin-top: 2rem; padding-top: 1.2rem; display: flex; gap: 1rem 2rem; justify-content: space-between; flex-wrap: wrap; font-size: .85rem; }
 .ft-bot > span:first-child { max-width: 40rem; }
-.ft-legal a { color: var(--muted, #A7B3AC); }
+.ft-legal a { color: var(--muted); }
 @media (max-width: 700px) { .ft-cols { grid-template-columns: 1fr 1fr; } .ft-cols a { padding: .5rem 0; } }
 """

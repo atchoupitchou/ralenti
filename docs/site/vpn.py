@@ -294,26 +294,26 @@ EXTRA_CSS = """
   /* Text in a reading column; the tables may use the page's whole width. */
   .doc > :not(.tbl) { max-width: 46rem; }
   .doc h1 { font-size: clamp(2.4rem, 1.4rem + 4vw, 4rem); margin: 0 0 1rem; }
-  .doc h1 em { font-style: normal; color: var(--accent); }
+  .doc h1 em { font-style: normal; color: var(--accent-ink); }
   .doc h2 { font-size: var(--h2); margin: 2.6rem 0 .8rem; }
   .doc p, .doc li { color: var(--muted); }
-  .doc p b, .doc li b { color: #fff; font-weight: 600; }
+  .doc p b, .doc li b { color: var(--ink); font-weight: 600; }
   .doc ol, .doc ul { padding-left: 1.3rem; }
   .doc li { margin: .4rem 0; }
-  .figure { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.3rem; color: #fff; }
-  .figure p { color: #fff; margin: 0; }
+  .figure { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.3rem; color: var(--ink); }
+  .figure p { color: var(--ink); margin: 0; }
   .tbl { width: 100%; overflow-x: auto; margin: 1rem 0; }
   table { border-collapse: collapse; width: 100%; font-size: .98rem; }
   th, td { text-align: left; padding: .6rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-  thead th { color: #fff; font-weight: 600; white-space: nowrap; }
+  thead th { color: var(--ink); font-weight: 600; white-space: nowrap; }
   tbody th { color: var(--muted); font-weight: 400; white-space: nowrap; }
-  td { color: #fff; }
+  td { color: var(--ink); }
   td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .bar { display: inline-block; height: .5rem; border-radius: 99px; background: var(--accent); vertical-align: middle; margin-left: .5rem; }
   .small { font-size: .9rem; }
   .crumbs { color: var(--muted); font-size: .95rem; margin: 0 0 1.4rem; }
   .crumbs a { color: var(--muted); }
-  dl.faq dt { color: #fff; font-weight: 600; margin-top: 1.2rem; }
+  dl.faq dt { color: var(--ink); font-weight: 600; margin-top: 1.2rem; }
   dl.faq dd { margin: .3rem 0 0; color: var(--muted); }
   .doc .chips { padding-left: 0; }
   .offer-cards { display: none; }
@@ -324,13 +324,13 @@ EXTRA_CSS = """
     .offer h3 { font-size: 1.5rem; margin: 0 0 .5rem; }
     .offer dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; margin: 0; }
     .offer dt { color: var(--muted); }
-    .offer dd { margin: 0; color: #fff; }
+    .offer dd { margin: 0; color: var(--ink); }
   }
   /* Japanese titles break only where a <wbr> or punctuation allows, not inside a word (UX); never past the edge. */
   html:lang(ja) .doc :is(h1, h2) { word-break: keep-all; overflow-wrap: anywhere; }
   .tbl.how table { table-layout: fixed; }
   .tbl.how th, .tbl.how td { white-space: normal; }
-  .tbl.how tbody th { color: #fff; }
+  .tbl.how tbody th { color: var(--ink); }
   @media (max-width: 40rem) {
     .tbl.how thead { display: none; }
     .tbl.how tr, .tbl.how th, .tbl.how td { display: block; }
@@ -338,7 +338,7 @@ EXTRA_CSS = """
     .tbl.how th, .tbl.how td { border: 0; padding: .3rem 0; }
     .tbl.how td::before { content: attr(data-l); display: block; color: var(--muted); font-size: .85rem; }
   }
-  tr.sport th { color: var(--accent); font-weight: 600; padding-top: 1.4rem; text-transform: uppercase; letter-spacing: .04em; font-size: .85rem; }
+  tr.sport th { color: var(--accent-ink); font-weight: 600; padding-top: 1.4rem; text-transform: uppercase; letter-spacing: .04em; font-size: .85rem; }
   .doc .tbl { max-width: 64rem; }
   .tbl.offers table { table-layout: fixed; }
   .tbl.offers thead th:first-child { width: 22%; }
@@ -350,13 +350,14 @@ EXTRA_CSS = """
   @media (max-width: 40rem) {
     .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3), .tbl.leagues th:nth-child(4), .tbl.leagues td:nth-child(4) { display: none; }
     .alt { display: block; color: var(--muted); font-size: .85rem; margin-top: .15rem; }
-    .tbl.leagues tbody th { white-space: normal; color: #fff; }
+    .tbl.leagues tbody th { white-space: normal; color: var(--ink); }
     /* The country list: the most blocked competition goes under the country. */
     .tbl.countries th:nth-child(3), .tbl.countries td:nth-child(3) { display: none; }
     .tbl.countries tbody th { white-space: normal; }
   }
   .chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
-  .chips li { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: .2rem .7rem; color: #fff; margin: 0; font-size: .92rem; }
+  .chips li { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: .2rem .7rem; color: var(--ink); margin: 0; font-size: .92rem; }
+  .figure, .offer, .chips li, .tbl.how tr { box-shadow: inset 0 0 0 1px var(--card-line); }
 """
 EXTRA_CSS += vpn_schemas.CSS
 EXTRA_CSS += build.rtl_css.mirror(EXTRA_CSS)  # right to left (Arabic)
@@ -366,6 +367,7 @@ PAGE = Template("""<!DOCTYPE html>
 <html lang="$code">
 <head>
 <meta charset="utf-8">
+<script>(function(){var t=null;try{t=localStorage.getItem("ralenti-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$title · Ralenti</title>
 <meta name="description" content="$description">
