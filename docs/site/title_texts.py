@@ -2,15 +2,22 @@
 
 Search Console, 6–20 Dec 2026: /th/match/epl/ ranks 6 to 8 on « ไฮไลท์พรีเมียร์ลีก » with 2 clicks for 170
 impressions, under a title that says neither that the page is fresh nor that it is free, while people type « ล่าสุด »,
-« 最新 », « latest ». So: « ไฮไลท์พรีเมียร์ลีก ล่าสุด · นัดที่ 17 (20 ธ.ค.) · ดูฟรี · Ralenti ».
+« 最新 », « latest ». So: « ไฮไลท์พรีเมียร์ลีก ล่าสุด · นัดที่ 17 (20 ธ.ค.) · Ralenti », and « ดูฟรี » first in its description.
+
+One form everywhere (UX, 20 Dec 2026: a word in one title and not in its neighbour reads as an accident): « free » is
+never in a title and opens every description; the round is written in full words with its date in brackets. A title
+wider than Google shows loses « · Ralenti » first (Google writes the site's name above it), then the round takes
+its short name, then the date goes; the league's name never does.
 
 Only the head changes (title, description, and og:title, og:description and the WebPage's name, which follow them):
 the page's h1 and body stay as they are. Nothing here depends on the hour of the build: a title changes when a round
 is played, not every fifteen minutes.
 
   head   the league and the language's word for « latest », first: what Google keeps when it cuts
-  free   the short word one types or clicks: the site is free, the videos are the broadcasters' own on YouTube
-  lead   the description's first words, before the sentence the page already had
+  event  an MMA night that carries its league's name, « UFC 335 »: the name once (« UFC 335 highlights (12 Dec) »),
+         and no « latest », which a single night cannot be
+  free   the description's first word: the site is free, the videos are the broadcasters' own on YouTube
+  lead   then the last round, before the sentence the page already had; bare: the same without « latest »
   paren  a round and its date
   date   the date in a title where the page's own short date is too wide for one (Japanese: « 12/20 »)
   night  the NBA's round: the night, named by its two dates (« Night of 18 – 19 Dec »: true in Paris and in New York)
@@ -19,32 +26,36 @@ import re
 import unicodedata
 
 TEXTS = {
-    "fr": {"head": "Derniers résumés {of}", "free": "gratuit", "lead": "Dernier en date : {round}.",
-           "night": "Nuit du {span}"},
-    "en": {"head": "Latest {name} highlights", "free": "free", "lead": "Latest: {round}.", "night": "Night of {span}"},
-    "es": {"head": "Últimos resúmenes de {the}", "free": "gratis", "lead": "Lo último: {round}.",
-           "night": "Noche del {span}"},
-    "pt": {"head": "Últimos resumos de {the}", "free": "grátis", "lead": "Mais recente: {round}.",
-           "night": "Noite de {span}"},
-    "pt-br": {"head": "Últimos melhores momentos de {the}", "free": "grátis", "lead": "Mais recente: {round}.",
-              "night": "Noite de {span}"},
-    "de": {"head": "Aktuelle Highlights {the}", "free": "kostenlos", "lead": "Aktuell: {round}.",
-           "night": "Nacht vom {span}"},
-    "it": {"head": "Ultimi highlights di {the}", "free": "gratis", "lead": "Più recenti: {round}.",
-           "night": "Notte del {span}"},
-    "nl": {"head": "Laatste samenvattingen van {the}", "free": "gratis", "lead": "Nieuwste: {round}.",
-           "night": "Nacht van {span}"},
-    "tr": {"head": "Son {the} özetleri", "free": "ücretsiz", "lead": "En son: {round}.", "night": "{span} gecesi"},
-    "ja": {"head": "{the} 最新ハイライト", "free": "無料", "lead": "最新：{round}。", "paren": "{round}（{date}）", "date": "{m}/{d}",
-           "night": "{span}の夜", "glue": ""},
-    "th": {"head": "ไฮไลท์{the} ล่าสุด", "free": "ดูฟรี", "lead": "ล่าสุด: {round}", "night": "คืน {span}"},
-    "vi": {"head": "Highlights {the} mới nhất", "free": "miễn phí", "lead": "Mới nhất: {round}.", "night": "Đêm {span}"},
-    "el": {"head": "Τελευταία στιγμιότυπα {the}", "free": "δωρεάν", "lead": "Πιο πρόσφατα: {round}.",
-           "night": "Νύχτα {span}"},
+    "fr": {"head": "Derniers résumés {of}", "event": "Résumés {of}", "free": "Gratuit.",
+           "lead": "Dernier en date : {round}.", "night": "Nuit du {span}"},
+    "en": {"head": "Latest {name} highlights", "event": "{name} highlights", "free": "Free.", "lead": "Latest: {round}.",
+           "night": "Night of {span}"},
+    "es": {"head": "Últimos resúmenes de {the}", "event": "Resúmenes de {name}", "free": "Gratis.",
+           "lead": "Lo último: {round}.", "night": "Noche del {span}"},
+    "pt": {"head": "Últimos resumos de {the}", "event": "Resumos de {the}", "free": "Grátis.",
+           "lead": "Mais recente: {round}.", "night": "Noite de {span}"},
+    "pt-br": {"head": "Últimos melhores momentos de {the}", "event": "Melhores momentos de {the}", "free": "Grátis.",
+              "lead": "Mais recente: {round}.", "night": "Noite de {span}"},
+    "de": {"head": "Aktuelle Highlights {the}", "event": "Highlights von {name}", "free": "Kostenlos.",
+           "lead": "Aktuell: {round}.", "night": "Nacht vom {span}"},
+    "it": {"head": "Ultimi highlights di {the}", "event": "Highlights di {the}", "free": "Gratis.",
+           "lead": "Più recenti: {round}.", "night": "Notte del {span}"},
+    "nl": {"head": "Laatste samenvattingen van {the}", "event": "Samenvattingen van {name}", "free": "Gratis.",
+           "lead": "Nieuwste: {round}.", "night": "Nacht van {span}"},
+    "tr": {"head": "Son {the} özetleri", "event": "{name} özetleri", "free": "Ücretsiz.", "lead": "En son: {round}.",
+           "night": "{span} gecesi"},
+    "ja": {"head": "{the} 最新ハイライト", "event": "{name} ハイライト", "free": "無料。", "lead": "最新：{round}。",
+           "bare": "{round}。", "paren": "{round}（{date}）", "date": "{m}/{d}", "night": "{span}の夜", "glue": ""},
+    "th": {"head": "ไฮไลท์{the} ล่าสุด", "event": "ไฮไลท์ {name}", "free": "ดูฟรี", "lead": "ล่าสุด: {round}", "bare": "{round}",
+           "night": "คืน {span}"},
+    "vi": {"head": "Highlights {the} mới nhất", "event": "Highlights {name}", "free": "Miễn phí.",
+           "lead": "Mới nhất: {round}.", "night": "Đêm {span}"},
+    "el": {"head": "Τελευταία στιγμιότυπα {the}", "event": "Στιγμιότυπα {name}", "free": "Δωρεάν.",
+           "lead": "Πιο πρόσφατα: {round}.", "night": "Νύχτα {span}"},
     # Right to left: a mark before the bracket and in each separator, else « UFC · UFC 335 (12 » makes one
     # left-to-right run and the league lands after its night.
-    "ar": {"head": "أحدث ملخصات {the}", "free": "مجاناً", "lead": "الأحدث: {round}.", "paren": "{round} ‏({date})",
-           "night": "ليلة {span}", "sep": " ‏· "},
+    "ar": {"head": "أحدث ملخصات {the}", "event": "ملخصات {name}", "free": "مجاناً.", "lead": "الأحدث: {round}.",
+           "paren": "{round} \u200f({date})", "night": "ليلة {span}", "sep": " \u200f· "},
 }
 
 TITLE_MAX = 65  # Google cuts a title around 60 Latin letters, about 30 full-width ones
@@ -62,12 +73,13 @@ def width(text: str) -> int:
     return n
 
 
-def head(lang: str, name: str, the: str, of: str = "", joins=()) -> str:
-    """« Latest Premier League highlights », « Derniers résumés de la Ligue 1 » ([of]: French's « de la Ligue 1 »).
+def head(lang: str, name: str, the: str, of: str = "", joins=(), key: str = "head") -> str:
+    """« Latest Premier League highlights », « Derniers résumés de la Ligue 1 » ([of]: French's « de la Ligue 1 »);
+    with key="event", an MMA night's: « UFC 335 highlights », « Résumés de l’UFC 335 ».
     [joins]: the language's contractions (« de o » -> « do »). Thai sets a Latin name off with spaces."""
     if lang == "th" and the.strip()[:1].isascii():
         the = f" {the.strip()}"
-    out = TEXTS[lang]["head"].format(name=name, the=the, of=of)
+    out = TEXTS[lang][key].format(name=name, the=the, of=of)
     for a, b in joins:
         out = out.replace(a, b)
     return re.sub(r"\s+", " ", out).strip()
@@ -79,25 +91,47 @@ def paren(lang: str, label: str, date: str) -> str:
 
 
 def title(lang: str, head_: str, rounds: list[str], limit: int | None = None) -> str:
-    """« head · round · free · Ralenti », no wider than [limit]. [rounds]: the round's names from the fullest to the
-    shortest (« Matchday 17 (20 Dec) », « MD17 (20 Dec) », « Matchday 17 », « MD17 », « 20 Dec »). Too wide, « free »
-    goes first, then the round takes its shorter names (« free » back if it fits beside one), then goes too; the
-    league's name never does."""
+    """« head · round · Ralenti », no wider than [limit]. [rounds]: the round's names in the order they are tried
+    (« Matchday 17 (20 Dec) », « MD17 (20 Dec) », « Matchday 17 », « MD17 », « 20 Dec »). Too wide, « · Ralenti »
+    goes first; then the round takes its short name, then loses its date; the league's name never goes."""
+    sep = TEXTS[lang].get("sep", " · ")
+    return fit(lang, [sep.join([head_, r]) for r in rounds] + [head_], limit)
+
+
+def fit(lang: str, bodies: list[str], limit: int | None = None) -> str:
+    """The first of [bodies] that fits in [limit], with « · Ralenti » if that fits too; the last one if none does."""
     limit = limit or TITLE_MAX
     sep = TEXTS[lang].get("sep", " · ")
-    free = TEXTS[lang]["free"]
-    tries = [[head_, r, f, "Ralenti"] for r in [*rounds, ""] for f in (free, "")]
-    for parts in tries:
-        out = sep.join(p for p in parts if p)
-        if width(out) <= limit:
-            return out
-    return sep.join([head_, "Ralenti"])
+    for body in bodies:
+        for out in (body + sep + "Ralenti", body):
+            if width(out) <= limit:
+                return out
+    return bodies[-1]
+
+
+def trimmed(plain: str) -> str:
+    """The page's sentence without its second clause, « matchday by matchday », « tour par tour », « nuit par nuit »:
+    what a round's name before it already says. A sentence with fewer than three clauses stays whole."""
+    for comma in (", ", "، "):
+        parts = plain.split(comma)
+        if len(parts) >= 3:
+            return comma.join([parts[0], *parts[2:]])
+    return plain
 
 
 def description(lang: str, rounds: list[str], plain: str, limit: int = DESC_MAX) -> str:
-    """« Latest: Matchday 17 (20 Dec). » before the page's own sentence; the round's second name (« MD17 (20 Dec) »:
-    the first two of [rounds] carry the date) if the whole is wider than [limit], and the fullest again if that does not fit either: the date stays, and the
-    page's sentence is never cut here (Google cuts the end, which says the least)."""
-    glue = TEXTS[lang].get("glue", " ")
-    outs = [TEXTS[lang]["lead"].format(round=r).replace("..", ".") + glue + plain for r in rounds]  # « 16 déc.. »
-    return next((o for o in outs[:2] if width(o) <= limit), outs[0] if outs else plain)
+    """« Free. Latest: Matchday 17 (20 Dec). » before the page's own sentence, never wider than [limit] and never
+    cut inside a phrase. Too wide, the sentence loses its second clause (see trimmed); then the round takes its
+    second name (« MD17 (20 Dec) »: the first two of [rounds] carry the date); then « Latest: » goes; then the date,
+    then the round.
+    « Free » opens every description, a league's with nothing played too."""
+    t = TEXTS[lang]
+    glue = t.get("glue", " ")
+    bare = t.get("bare", "{round}.")
+    said = [f.format(round=r).replace("..", ".") for f, rs in ((t["lead"], rounds[:2]), (bare, rounds))  # « 16 déc.. »
+            for r in dict.fromkeys(rs)]
+    outs = [glue.join([t["free"], *lead, sentence]) for lead in [*([x] for x in said), []]
+            for sentence in dict.fromkeys([plain, trimmed(plain)])]
+    if not rounds:
+        outs = outs[:1]  # nothing played: the page's sentence, whole
+    return next((o for o in outs if width(o) <= limit), outs[-1])

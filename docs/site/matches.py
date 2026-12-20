@@ -1766,12 +1766,24 @@ def last_round(games: list[dict], others: list[dict] = ()) -> tuple[dict, dateti
 
 
 def title_names(full: str, short: str, d: datetime) -> list[str]:
-    """A round's names for a title, from the fullest to the shortest: « Matchday 17 (20 Dec) », « MD17 (20 Dec) »,
-    « Matchday 17 », « MD17 », and the day alone beside the longest names (« Ligue des champions · Huitièmes de
-    finale » leaves room for neither). The day as the page writes it (day_mon), but « 12/20 » in Japanese: « 12月20日 » is as
-    wide as sixteen Latin letters, and « 無料 » no longer fits beside it."""
-    date = TITLE.TEXTS[L]["date"].format(m=d.month, d=d.day) if "date" in TITLE.TEXTS[L] else day_mon(d)
+    """A round's names for a title, in the order they are tried: « Matchday 17 (20 Dec) », « MD17 (20 Dec) »,
+    « Matchday 17 », « MD17 », and the day alone as a last resort. The day as the page writes it (day_mon), but
+    « 12/20 » in Japanese: « 12月20日 » is as wide as sixteen Latin letters."""
+    date = title_date(d)
     return [TITLE.paren(L, full, date), TITLE.paren(L, short, date), full, short, date]  # the first two: with the date
+
+
+def title_date(d: datetime) -> str:
+    return TITLE.TEXTS[L]["date"].format(m=d.month, d=d.day) if "date" in TITLE.TEXTS[L] else day_mon(d)
+
+
+def joined(text: str) -> str:
+    """« de a Taça de França » -> « da Taça de França », « di la Coppa » -> « della Coppa »: the language's
+    preposition joined to the league's article, for the texts T() and mw() do not write (the cups' description said
+    « de a Taça » until 20 Dec 2026)."""
+    for a, b in [] if L == "fr" else [*TEXTS[L].get("contract", []), *_JOINED.get(L, ())]:
+        text = text.replace(a, b)
+    return text
 
 
 def round_names(g: dict, d: datetime) -> list[str]:
@@ -1799,10 +1811,40 @@ def latest_meta(lname: str, the: str, rounds: list[str], title: str, description
     """A league page's title and description with its last round played ([rounds]: its names, see round_names);
     the plain ones, [title] and [description], while nothing has been played."""
     if not rounds:
-        return title, description
+        return title, TITLE.description(L, [], description)
+    return TITLE.title(L, title_head(lname, the), rounds), TITLE.description(L, rounds, description)
+
+
+def league_desc(league: str) -> str:
+    """A league page's own sentence: a league's, a cup's, the NBA's, an MMA league's."""
+    lname, the = league_names(league)
+    fr = L == "fr"
+    if league in MMA.LEAGUES:
+        return mw("league_desc", name=lname, the=de(the) if fr else the)
+    if league in CUP.CUPS:
+        return joined(CUP.w(L, "desc", of=de(the), the=the, name=lname))
+    if league == "nba":
+        return NBA.DESC[L]
+    if fr:
+        return (f"Les résumés de chaque match {de(the)}, journée par journée, avec toutes leurs versions et celles "
+                f"qui passent en France.")
+    return T("league_desc", name=lname, the=the)
+
+
+def title_head(lname: str, the: str, key: str = "head") -> str:
     joins = [] if L == "fr" else [*TEXTS[L].get("contract", []), *_JOINED.get(L, ())]
-    head = TITLE.head(L, lname, the, of=de(the) if L == "fr" else "", joins=joins)
-    return TITLE.title(L, head, rounds), TITLE.description(L, rounds, description)
+    return TITLE.head(L, lname, the, of=de(the) if L == "fr" else "", joins=joins, key=key)
+
+
+def event_meta(lname: str, the: str, event: str, short: str, d: datetime, title: str, description: str) -> tuple[str, str]:
+    """An MMA league's title and description with its last night. A night that carries the league's name is written
+    once, « UFC 335 highlights (12 Dec) · Ralenti », « Résumés de l’UFC 335 (12 déc.) » (UX, 20 Dec 2026), without
+    « latest », which one night cannot be; a gala with a name of its own keeps the league before it."""
+    names = title_names(event, short, d)
+    if lname.lower() not in event.lower():
+        return latest_meta(lname, the, names, title, description)
+    head = title_head(event, the.replace(lname, event), "event")
+    return TITLE.fit(L, [TITLE.paren(L, head, title_date(d)), head]), TITLE.description(L, names, description)
 
 
 def goals(g: dict) -> int:
@@ -2273,13 +2315,7 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
         {"@type": "ListItem", "position": 2, "name": matches, "item": f"{SITE}{P()}/match/"},
         {"@type": "ListItem", "position": 3, "name": lname, "item": url}]}]
     title = f"Résumés {de(the)} : toutes les vidéos de chaque match · Ralenti" if fr else T("league_title", name=lname, the=the)
-    if league == "nba":
-        desc = NBA.DESC[L]
-    elif fr:
-        desc = (f"Les résumés de chaque match {de(the)}, journée par journée, avec toutes leurs versions et celles "
-                f"qui passent en France.")
-    else:
-        desc = T("league_desc", name=lname, the=the)
+    desc = league_desc(league)
     last = last_round(games, [*current, *(schedule or [])])
     return page(*latest_meta(lname, the, round_names(*last) if last else [], title, desc), url, body, ld)
 
@@ -2599,7 +2635,7 @@ def cup_page(league: str, games: list[dict], ties: list[dict]) -> str:
         {"@type": "ListItem", "position": 1, "name": "Ralenti", "item": SITE + home()},
         {"@type": "ListItem", "position": 2, "name": matches, "item": f"{SITE}{P()}/match/"},
         {"@type": "ListItem", "position": 3, "name": lname, "item": url}]}]
-    desc = CUP.w(L, "desc", of=de(the), the=the, name=lname)
+    desc = league_desc(league)
     title = (f"Résumés {de(the)} : toutes les vidéos de chaque match · Ralenti" if fr else T("league_title", name=lname, the=the).replace(" :", ":"))  # Thai sets a Latin name off with spaces
     played = [g for g in rounds[with_videos[-1]] if g["videos"]] if with_videos else []
     names = []
@@ -3832,11 +3868,11 @@ def mma_league_page(league: str, nights: list[dict]) -> str:
         {"@type": "ListItem", "position": 3, "name": lname, "item": url}]}]
     # A bout, not a game: MMA's own title in every language (UX's round of 19 Dec 2026).
     title = mw("league_title", name=lname, the=de(the) if fr else the)
-    names = []
-    if past:  # the last night with a video: « UFC 335 (12 Dec) », then « Fight Night (12 Dec) » if it is too long
-        names = title_names(mma_short(past[0]["name"]).strip("\u2068\u2069"),
-                            mma_label(league, past[0]["name"]).strip("\u2068\u2069"), when(past[0]["date"]))
-    return page(*latest_meta(lname, the, names, title, mw("league_desc", name=lname, the=de(the) if fr else the)), url, body, ld)
+    desc = league_desc(league)
+    if not past:
+        return page(*latest_meta(lname, the, [], title, desc), url, body, ld)
+    bare = [f(past[0]["name"]).strip("\u2068\u2069") for f in (mma_short, lambda n: mma_label(league, n))]
+    return page(*event_meta(lname.strip("\u2068\u2069"), the, *bare, when(past[0]["date"]), title, desc), url, body, ld)
 
 
 def mma_build(league: str, folder: Path, root: Path, urls: list) -> tuple[int, dict | None]:
