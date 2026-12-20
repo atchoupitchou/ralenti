@@ -2742,7 +2742,7 @@ INDEX_CSS = """
 .r:hover { background: #ffffff0d; } .r .bd { grid-row: 1 / 3; width: 1.7rem; height: 1.7rem; font-size: .6rem; border-radius: 6px; }
 .r .rm b { font-weight: 700; color: #fff; } .r .rm i { font-style: normal; font-size: .7rem; color: var(--accent); font-weight: 600; margin-inline-start: .4rem; }
 .r .rn { grid-column: 2; font-size: .84rem; color: #9aa59f; } .r .rn.d { color: #6f7d75; }
-.r .rn em { font-style: normal; color: #0A1610; background: var(--accent); border-radius: 99px; padding: 0 .4rem; font-size: .7rem; font-weight: 700; margin-inline-start: .25rem; }
+.r .rn em { font-style: normal; color: #0A1610; background: var(--accent); border-radius: 99px; padding: 0 .4rem; font-size: .7rem; font-weight: 700; margin-inline-start: .25rem; white-space: nowrap; }
 .r .ra { grid-column: 3; grid-row: 1 / 3; color: var(--accent); } .r.me { border-inline-start-color: var(--accent); background: #ffffff08; }
 .clb-big .gc { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .7rem .3rem .35rem; font-size: .9rem; border-radius: 8px; }
 @media (max-width: 640px) {
