@@ -323,6 +323,87 @@ def road_at(road: dict) -> str:
     return "modifiée " + day_s(d.date()) + ", %d h %02d" % (d.hour, d.minute)
 
 
+MODES = [("index", "Mode index", "le match existe d’abord au calendrier, la vidéo s’y rattache ou est écartée"),
+         ("calendrier", "Calendrier sans mode index", "le calendrier connaît le match ; sinon le robot en fait un à partir du titre"),
+         ("titres", "Sans calendrier", "le match vient du titre de la vidéo ; un fantôme à paire d’équipes unique ne se voit pas"),
+         ("cartes", "Cartes des soirées", "combats rattachés par la carte de chaque soirée")]
+
+
+def index_block(data: dict) -> tuple:
+    """(html, ghosts): four cards, one per way a video finds its match, then a table per way where only the leagues with
+    a video still set aside or a ghost stay open, then the last videos set aside (UX's mock-up, ux 0738d0b0)."""
+    ix = data.get("index")
+    if not ix or not ix.get("leagues"):
+        return '<div class="card"><div class="note">L’index du robot n’a pas pu être lu.</div></div>', None
+    by = {m: [] for m, _, _ in MODES}
+    for x in ix["leagues"].values():
+        by.setdefault(x.get("mode"), []).append(x)
+    plural = lambda k, word: "%s %s%s" % (n(k), word, "s" if k > 1 else "")
+    total, cards, tables = 0, "", ""
+    for mode, title, note in MODES:
+        rows = by.get(mode) or []
+        if not rows:  # a way no league uses any more says nothing (calendar without index, emptied on 20 Dec 2026)
+            continue
+        surveyed = [x for x in rows if x["ghosts"] is not None]
+        g = sum(x["ghosts"] for x in surveyed)
+        total += g
+        em = ('<em>fantômes non relevés</em>' if not surveyed else f'<em class="bad">{plural(g, "fantôme")}</em>' if g else '<em class="ok">0 fantôme</em>')
+        cards += f'<div class="card"><b>{len(rows)}</b><span>{title}</span>{em}</div>'
+        hot = lambda x: x["rejected"] or x["ghosts"] or x["maybe"]
+        rows.sort(key=lambda x: (-(x["ghosts"] or 0), -(x["maybe"] or 0), -x["rejected"], x["name"].lower()))
+        shown, quiet = [x for x in rows if hot(x)], [x for x in rows if not hot(x)]
+
+        def tr(x) -> str:
+            if x["ghosts"] is None:
+                cell = "—"
+            else:
+                cell = (f'<span class="fa">{x["ghosts"]}</span>' if x["ghosts"] else "<span>0</span>") + (f'<small>+{x["maybe"]} ?</small>' if x["maybe"] else "")
+            return f'<tr><th title="{e(x["name"])}">{e(x["name"])}</th><td>{n(x["matches"])}</td><td>{n(x["videos"])}</td><td>{n(x["rejected"])}</td><td>{cell}</td></tr>'
+        head = '<thead><tr><th></th><td>Matchs</td><td>Vidéos</td><td>Écartées</td><td>Fantômes</td></tr></thead>'
+        if not rows:
+            body = '<p class="none">Aucune compétition.</p>'
+        elif not shown and not surveyed:  # the fights: one line while all is quiet
+            body = f'<p class="none">{e(" · ".join(x["name"] for x in rows))} : 0 écartée, fantômes non relevés</p>'
+        else:
+            body = f'<table>{head}<tbody>{"".join(tr(x) for x in shown)}</tbody></table>' if shown else ""
+            if quiet:
+                label = f'et {plural(len(quiet), "autre")} sans écartée ni fantôme' if shown else f'{plural(len(quiet), "compétition")}, sans écartée ni fantôme'
+                body += f'<details class="fold"><summary class="more">{label}</summary><table>{head}<tbody>{"".join(tr(x) for x in quiet)}</tbody></table></details>'
+        tables += f'<div class="card"><h3>{title}</h3><p class="note">{note}</p>{body}</div>'
+    rej = ix.get("rejects") or []
+
+    def li(r) -> str:
+        day = ""
+        if r.get("seen"):
+            t = paris(r["seen"])
+            day = " · %02d/%02d" % (t.day, t.month)
+        title = r["title"] if len(r["title"]) <= 72 else r["title"][:72].rstrip() + "…"
+        return f'<li><b>{e(r["league"] or "?")}</b>{day} · {e(title)}</li>'
+    current = ix.get("current")
+    if current is not None:  # one list, of the videos still set aside; the others are history, counted in a quiet line
+        still = [r for r in rej if r.get("still")]
+        found = max(0, (ix.get("rejects_total") or len(rej)) - current)
+        quiet = (f'<p class="note">{n(found)} autre{"s" if found > 1 else ""} {"ont" if found > 1 else "a"} trouvé {"leur" if found > 1 else "son"} match depuis.</p>'
+                 if found else "")
+        if current and still:
+            label = f"Voir les {n(len(still))}" + (f" plus récentes ({n(current)} en tout)" if current > len(still) else ", de la plus récente à la plus ancienne")
+            more = (f'<details class="fold"><summary class="more">{label}</summary><ul>{"".join(li(r) for r in still[3:])}</ul></details>' if len(still) > 3 else "")
+            rejected = f'<div class="card rej"><h3>Vidéos encore écartées · {n(current)}</h3><ul>{"".join(li(r) for r in still[:3])}</ul>{more}{quiet}</div>'
+        elif current:
+            rejected = f'<div class="card rej"><h3>Vidéos encore écartées · {n(current)}</h3><p class="none">Aucune parmi les {n(len(rej))} dernières notées.</p>{quiet}</div>'
+        else:
+            rejected = f'<div class="card rej"><h3>Aucune vidéo écartée</h3>{quiet}</div>'
+    elif rej:
+        total_rej = ix.get("rejects_total") or len(rej)
+        label = (f"Voir les {n(len(rej))} plus récentes ({n(total_rej)} en tout)" if total_rej > len(rej) else f"Voir les {n(len(rej))}, de la plus récente à la plus ancienne")
+        more = (f'<details class="fold"><summary class="more">{label}</summary><ul>{"".join(li(r) for r in rej[3:])}</ul></details>'
+                if len(rej) > 3 else "")
+        rejected = f'<div class="card rej"><h3>Dernières vidéos écartées</h3><ul>{"".join(li(r) for r in rej[:3])}</ul>{more}</div>'
+    else:
+        rejected = '<div class="card rej"><h3>Dernières vidéos écartées</h3><p class="none">Aucune.</p></div>'
+    return f'<div class="idxsum">{cards}</div><div class="grid two idx">{tables}</div>{rejected}', total
+
+
 def door(data: dict, today: dt.date) -> str:
     """Attempts on the admin's address, a day at a time: counts only."""
     days = data.get("days", {})
@@ -350,12 +431,16 @@ def render(data: dict) -> str:
     road = data.get("roadmap") or {}
     dec_html, dec_n, oldest = decide(road, today)
     road_html, late_n = roadmap(road, today) if road.get("sections") else ('<div class="card"><div class="note">La feuille de route n’a pas pu être lue.</div></div>', 0)
+    index_html, ghosts = index_block(data)
+    gdate = (data.get("index") or {}).get("ghosts_date")
+    index_sub = "comment chaque vidéo trouve son match" + (" · fantômes relevés par périmètre le " + day_s(dt.date.fromisoformat(gdate), False) if gdate else " · fantômes non relevés")
+    index_nav = "" if ghosts is None else ("%d fantôme%s" % (ghosts, "s" if ghosts > 1 else ""))
     errors = data.get("errors") or {}
     err = ('<p class="note bad">Sources en panne à cette mise à jour : ' + e(" ; ".join(errors)) + ".</p>") if errors else ""
     local = made.astimezone(PARIS)  # the script below writes the reader's own hour
     return PAGE.replace("$MADE_ISO", data["made"]).replace("$MADE", f"{day_s(local.date())}, {local.hour} h {local.minute:02d}") \
         .replace("$DEC_N", str(dec_n)).replace("$OLDEST", days_s(oldest)).replace("$LATE", ("%d en retard" % late_n) if late_n else "à jour") \
-        .replace("$DECIDE", dec_html).replace("$ROADMAP", road_html).replace("$AUDIENCE", audience(data, today)).replace("$ROBOT", robot(data, today)).replace("$DOOR", door(data, today)) \
+        .replace("$DECIDE", dec_html).replace("$ROADMAP", road_html).replace("$AUDIENCE", audience(data, today)).replace("$ROBOT", robot(data, today)).replace("$DOOR", door(data, today)).replace("$INDEX_SUB", index_sub).replace("$INDEX_NAV", index_nav).replace("$INDEX", index_html) \
         .replace("$ERRORS", err).replace("$ROAD_AT", road_at(road))
 
 
@@ -435,6 +520,26 @@ svg.sp{width:100%;height:84px;display:block;margin-top:8px}
 .note .sw{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:3px}
 .runs .lim{position:absolute;left:0;right:0;border-top:1.5px dashed #9aa79f;z-index:1}
 .ax{display:flex;justify-content:space-between;font-size:11px;opacity:.7}
+.idxsum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.idxsum .card{padding:12px 14px}.idxsum b{display:block;font-size:26px;line-height:1.1}.idxsum span{display:block;font-size:13px;opacity:.8}
+.idxsum em{font-style:normal;font-size:12px;font-weight:700;opacity:.75}.idxsum em.ok{color:#b9f100;opacity:1}.idxsum em.bad{color:#ff9d8a;opacity:1}
+@media(min-width:900px){.idxsum{grid-template-columns:repeat(4,1fr)}}
+.idx table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px;font-variant-numeric:tabular-nums;table-layout:fixed}
+.idx thead th{width:auto}.idx thead td{width:42px;font-size:11px;opacity:.65;text-align:right;padding:0 0 4px 6px}.idx thead td:nth-child(3){width:46px}.idx thead td:nth-child(4){width:68px}.idx thead td:nth-child(5){width:60px}
+@media(max-width:600px){.idx thead td:nth-child(2){width:42px}.idx thead td:nth-child(3){width:44px}.idx thead td:nth-child(4){width:56px}.idx thead td:nth-child(5){width:60px}}
+@media(max-width:380px){.idx tbody th{font-size:13px}.idx thead td:nth-child(2){width:38px}.idx thead td:nth-child(3){width:40px}.idx thead td:nth-child(4){width:52px}.idx thead td:nth-child(5){width:56px}}
+.idx tbody th{text-align:left;font-weight:600;padding:6px 0;border-top:1px solid #22322a;overflow-wrap:normal;word-break:normal;hyphens:none}
+.idx tbody td{text-align:right;padding:6px 0 6px 6px;border-top:1px solid #22322a;white-space:nowrap}
+.idx td small{display:block;font-size:11px;opacity:.7}
+.idx .fa{display:inline-block;min-width:1.6em;text-align:center;border-radius:99px;background:#4a1d17;color:#ff9d8a;font-weight:700;padding:0 6px}
+.idx h3,.rej h3{font-size:13px;font-weight:700;margin:0;opacity:.85}.idx p.note{font-size:12px;margin:2px 0 4px;opacity:.7}
+.idx details{margin-top:8px}.idx details table{margin-top:8px}.idx details thead{visibility:collapse}
+.idx .none,.rej .none{font-size:14px;margin:8px 0 0;opacity:.85}
+.rej{margin-top:10px}.rej p.note{margin:8px 0 0}.rej ul{margin:8px 0 10px;padding:0;list-style:none;font-size:13px}.rej li{padding:6px 0;border-top:1px solid #22322a;overflow-wrap:anywhere}
+.light .idx p.note,.light .idx thead td{color:#55635B;opacity:1}
+.light .idx tbody th,.light .idx tbody td,.light .rej li{border-top-color:#E4E8E0}
+.light .idx .fa{background:#FDE3DD;color:#9A2A1C}
+.light .idxsum em.ok{color:#4A6B00}.light .idxsum em.bad{color:#B3261E}
 .dur .v small{display:block;margin:5px 0 0}
 .note{font-size:12px;color:#8a9b91;margin-top:6px}.note.bad{color:#ff9d8a}
 @media(min-width:900px){.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}.four{grid-template-columns:repeat(4,1fr)}.dec{grid-template-columns:1fr 1fr 1fr}}
@@ -483,7 +588,7 @@ svg.sp{width:100%;height:84px;display:block;margin-top:8px}
 <div class="ad">
 <div class="top"><h1>Ralenti <small>admin</small></h1><div class="right"><div class="maj" id="maj" data-made="$MADE_ISO">Mis à jour <b id="ago">…</b> · <span id="at">$MADE</span></div>
 <button class="tg" id="tg" type="button" aria-label="Passer au thème clair"><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></div>
-<nav class="jump"><a href="#decider">À décider <b>$DEC_N</b></a><a href="#route">Feuille de route <b>$LATE</b></a><a href="#audience">Audience</a><a href="#robot">Robot</a><a href="#porte">Porte</a></nav>
+<nav class="jump"><a href="#decider">À décider <b>$DEC_N</b></a><a href="#route">Feuille de route <b>$LATE</b></a><a href="#audience">Audience</a><a href="#robot">Robot</a><a href="#index">Index <b>$INDEX_NAV</b></a><a href="#porte">Porte</a></nav>
 
 <h2 id="decider">À décider <span>$DEC_N sujets t’attendent, le plus ancien depuis $OLDEST</span></h2>
 $DECIDE
@@ -496,6 +601,9 @@ $AUDIENCE
 
 <h2 id="robot">Robot <span>les quatre limites des ajouts</span></h2>
 $ROBOT
+
+<h2 id="index">Index des matchs <span>$INDEX_SUB</span></h2>
+$INDEX
 
 <h2 id="porte">Porte <span>les tentatives sur admin.ralenti.app</span></h2>
 $DOOR
