@@ -114,6 +114,11 @@ SPORTS = {
 assert set(T) == set(OLD) == set(SPORTS) == set(sitebar.T), "sitefoot: the same languages as the bar"
 
 
+# Ralenti's own accounts elsewhere: the site's Organization record (build.py, « sameAs ») and, later, the foot's links
+# (the user, 20 Dec 2026). One list for the site and the match pages; the Play Store page and others join when they exist.
+SAME_AS = ["https://www.threads.com/@ralenti.app", "https://github.com/atchoupitchou/ralenti"]
+
+
 def site_foot(lang: str, up: str, suggest: bool = True, version: str | None = "live") -> tuple:
     """(html, css) of the foot for a page in lang; up leads from the page to the site's root. version: "live" (the
     public version read from version.json when the page opens, as the home does: changelog.json also holds versions
