@@ -1,0 +1,125 @@
+# Bilan du mode index, du 11 au 20 décembre 2026
+
+L'utilisateur l'a demandé le 20 déc. (« faisons un bilan du mode index »), par l'orchestrateur
+(t1z). Ce bilan était prévu pour le 18 déc. dans `perimetre/methodes/index-des-matchs.md`
+(étape 6).
+
+## En bref
+- **Mode index : aucun match fantôme.** 15 compétitions, 581 matchs, 1 393 vidéos. En neuf jours,
+  seulement 5 nouvelles vidéos ont été écartées, toutes à juste titre : des archives de l'Open
+  d'Australie.
+- **Ligues lues chez football-data.org (non passées en mode index) : 20 matchs fantômes dans le
+  flux.**
+  - Ce sont des vidéos dont football-data.org n'a pas le match, et dont le robot fait un match à
+    partir du titre.
+  - Les plus visibles sont quatre « matchs » de LaLiga bâtis sur des archives, qui réunissent
+    9 à 16 vidéos chacun.
+- **Ligues sans index :** 10 compétitions, 249 matchs. 5 fantômes sûrs dans le Nations
+  Championship, et 2 probables.
+- **Ce que je propose :**
+  1. passer en mode index les 9 ligues de football-data.org, avec le calendrier que nous avons
+     déjà ;
+  2. puis chercher une source gratuite pour les 10 compétitions sans index, en commençant par le
+     rugby.
+
+## Comment j'ai mesuré
+Le 20 déc. vers 18 h, j'ai lu deux sources :
+- le flux public, `feed.json`, avec 1 395 matchs ;
+- la base du robot sur la branche `state`, `highlights.db`, avec ses tables `index_rejects` et
+  `ext_matches`.
+
+Je les ai lues seulement, sans rien modifier et sans dépenser de quota.
+
+**Les trois tests :**
+1. une vidéo publiée avant le coup d'envoi, ou plus de 7 jours après ;
+2. un match sans coup d'envoi, ce qui veut dire qu'il a été fabriqué à partir d'un titre ;
+3. deux matchs entre les mêmes équipes à moins de 10 jours d'écart.
+
+Chaque cas a ensuite été relu à la main.
+
+**Une limite :** `index_rejects` ne garde une vidéo qu'à son premier rejet. Les chiffres
+ci-dessous comptent donc des vidéos, pas des passages du robot.
+
+## 1. Les compétitions en mode index
+UEL, UECL, Ligue des nations, EuroLeague, MLS, Saudi Pro League, J1, Süper Lig, NBA, et les six
+coupes nationales (Coupe du Roi, Pokal, Coupe de France, Carabao, Coppa Italia, FA Cup).
+
+- **Matchs hors index : 0.**
+  - Les 12 paires de « doublons » sont de vrais matchs : la NBA rejoue parfois les mêmes équipes à
+    deux jours d'écart, et les séries de barrages MLS se jouent au meilleur des trois.
+  - Aucune vidéo n'est publiée avant le coup d'envoi, ni plus de 7 jours après.
+- **Vidéos écartées, 400 au total :**
+
+| Combien | Quoi | Verdict |
+|---|---|---|
+| 389 | NBA, vidéos d'avant le 11 nov. : la source lisait 30 jours en arrière, le robot 75 | Réglé : correctif d0cf223, en ligne |
+| 3 | Süper Lig, beIN Sports Türkiye, qui publie ses résumés trois jours après le match | Faux rejets du premier passage (calendrier incomplet). Les trois sont rattachées aujourd'hui |
+| 3 | un match de Bundesliga rangé en UEL ; deux matchs saoudiens hors championnat (S Sport) | Écartés à juste titre |
+| 5 | archives de l'Open d'Australie (1992 à 2011) | Écartées à juste titre |
+
+- **Depuis le 12 déc.,** seules les 5 archives de l'Open d'Australie (le 16 déc.) ont été écartées.
+  La liste des compilations n'a pas besoin d'ajouts pour les ligues en mode index.
+- **Reports en Süper Lig :** la source ne marque pas les matchs reportés. Ses statuts sont « joué »
+  ou vides. Aucun report n'a eu lieu pendant ces neuf jours : c'est à revoir au premier report.
+
+## 2. Les ligues de football-data.org (pas en mode index)
+Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, Brasileirão,
+Ligue des champions.
+
+Quand football-data.org n'a pas le match, le robot en fait un à partir du titre, sans coup d'envoi.
+20 matchs sont dans ce cas : 18 fantômes sûrs et 2 à vérifier.
+
+| Cause | Matchs fantômes |
+|---|---|
+| **Basket** (Liga Endesa) pris pour LaLiga | Girona–Barcelona (6 déc.), Girona–Athletic (7 nov.), Real Madrid–Athletic (18 oct.) |
+| **Deuxième division et équipes B** (Liga Portugal 2, sport.tv) | Chaves–Porto B (15 déc.), Torreense–Sporting B (6 déc.), Tondela–Penafiel (5 déc.), Académico Viseu–Alverca (3 déc.), Penafiel–Benfica B (29 nov.), Chaves–Tondela (28 nov.) |
+| **Archives et compilations** (LaLiga) | Atlético–Barcelona (5 nov., **12 vidéos**, « 10 años de goles »), Athletic–Real Sociedad (29 oct., **9**, « una década de goles »), Barcelona–Real Madrid (22 oct., **16**, match du 10 mai 2026), Real Madrid–Sevilla (16 oct., **11**, saison 17/18) |
+| **Match d'une autre compétition** | Liverpool–Bournemouth (16 déc., Carabao Cup, dans la Premier League), Reims–Metz (12 déc., Ligue 2), Milan–Frosinone (22 nov., Serie A, rangé en Ligue des champions), Bayern–Leverkusen (5 déc., le titre parle de Leverkusen et du Bayern sans que ce soit leur match), Rayo–Barcelona (15 nov., aux tirs au but, une coupe) |
+| **À vérifier** | Barcelona–Real Sociedad (9 déc., « jogo completo ») et Hamburg–Gladbach (7 déc., beIN Australie) : peut-être de vrais matchs que football-data.org a datés autrement |
+
+**Pourquoi c'est le point à régler en premier :** ce sont nos ligues les plus regardées. Les
+fantômes bâtis sur des archives y sont les plus visibles, parce qu'ils réunissent jusqu'à
+16 vidéos.
+
+## 3. Les compétitions sans index
+Les dix suivantes font leurs matchs à partir des titres, et aucun de ces 249 matchs n'a de coup
+d'envoi : Top 14, Champions Cup, Challenge Cup, Nations Championship, Betclic Élite, Liga MX, Liga
+Profesional, Pro League, Thai League, V.League.
+
+- **Nations Championship : 5 doublons fantômes sûrs.** La chaîne italienne publie le jour du match
+  (« gli highlights »). La chaîne anglaise publie trois jours plus tard, et le robot en fait un
+  second match.
+  - Les cinq : Ireland–Fiji, England–Japan, Wales–New Zealand, Italy–Argentina (14 et 15 nov.,
+    puis 17 nov.).
+  - Deux autres doublons sont probables : England–New Zealand (21 et 28 nov.) et Italy–Fiji (21 et
+    27 nov.).
+- **Liga MX :** les 7 paires sont de vrais matchs aller-retour de la Liguilla. Mais sans index, le
+  robot ne peut pas les distinguer d'un doublon.
+- **Les huit autres compétitions : aucun doublon.** Ce test ne voit pas un fantôme dont la paire
+  d'équipes est unique : il peut y en avoir.
+
+**Les sports de combat** (UFC, PFL, Oktagon, Cage Warriors, GSL) sont rattachés par les cartes des
+soirées, pas par le mode index. Les 20 vidéos publiées plus de 7 jours après le combat sont des
+« free fights » remis en ligne plus tard. C'est voulu.
+
+## Ce que je propose
+1. **Passer les 9 ligues de football-data.org en mode index**, à confier à android (t1q) :
+   - leurs fixtures sont déjà dans `fd_matches` ;
+   - les 18 fantômes sûrs disparaissent, et la liste des compilations n'a plus besoin de suivre
+     toutes les tournures (« 10 años », « una década », etc.) ;
+   - **le risque :** un match que football-data.org n'a pas encore, ou qu'il date mal. Ses vidéos
+     attendraient au lieu de créer un match, et elles iraient dans `index_rejects`, que je relis.
+     Les deux cas « à vérifier » serviront de test.
+2. **Chercher un index gratuit pour les 10 compétitions sans index**, avec une fiche chacune
+   (étapes 1 à 4 de la méthode).
+   - **Ordre :** d'abord le rugby, avec le Nations Championship où des fantômes ont été vus, puis
+     le Top 14 et les coupes d'Europe. Ensuite Liga MX, Pro League, Thai League, V.League, Liga
+     Profesional, Betclic Élite.
+   - **Sources gratuites seulement** (consigne du 20 déc.) : les organisateurs, TheSportsDB
+     gratuit, Wikipédia pour le calendrier.
+   - J'enlève de la méthode la question d'une API payante, prévue pour la vague 3.
+3. **Refaire ce test chaque mois,** et à chaque nouvelle compétition.
+
+## La question pour l'utilisateur
+« Je confie à android le mode index pour les 9 ligues de football-data.org, et on publie dès ton
+bon ? »
