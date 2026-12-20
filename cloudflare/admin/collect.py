@@ -46,6 +46,7 @@ REPO = "atchoupitchou/ralenti"
 SITE = "ralenti.app"
 ROBOT = re.compile(r"bot|crawl|spider|slurp|curl/|wget|python|go-http|headless|ralenti-feed-workflow|github|monitor|preview|scan|fetch/|axios|node", re.I)
 # The thresholds the page compares with (perimetre/methodes/budget-des-ajouts.md; the user, 12 and 20 Dec 2026).
+EXACT_FROM = "2026-12-12"  # visits before that day are rounded figures: to show as such, or leave out
 LIMITS = {"devices": 100, "quota": 6000, "run_seconds": 420, "feed_bytes": 2_000_000}
 
 
@@ -346,6 +347,9 @@ def main(argv: list):
         for d in days:
             if d != today.isoformat():
                 days[d].pop("partial", None)
+    for d in days:
+        if d < EXACT_FROM and "visits" in days[d]:
+            days[d]["visits_rounded"] = True  # asked too late: Cloudflare only had a sample left (scope, 20 Dec 2026)
     tmp = kept.with_suffix(".tmp")
     tmp.write_text(json.dumps(days, ensure_ascii=False, sort_keys=True))
     tmp.replace(kept)
