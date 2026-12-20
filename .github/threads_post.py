@@ -209,6 +209,7 @@ def main() -> int:
     if st.get("stopped") and restart and st["stopped"][:16] < restart:
         print(f"threads: starting again (THREADS_RESTART {restart}); it had stopped at {st['stopped']}")
         st["stopped_before"] = st.pop("stopped")
+    if st.get("stopped"):
         print(f"::warning title=Threads::stopped since {st['stopped']}; nothing sent. Remove « stopped » from "
               "threads.json on the state branch to start again, slower.")
         return 0
