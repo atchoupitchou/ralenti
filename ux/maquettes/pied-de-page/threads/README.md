@@ -11,3 +11,5 @@ Document montré : https://claude.ai/artifact/Sy7moWBGR2o77cC5ohTBac — **pas v
 
 Pour les deux : même pied de page sur le site et les pages de match, 14 langues, simple lien
 (rien chargé depuis Threads), pas dans l'appli ni /web.
+
+Choix de l'utilisateur, 20 déc. : « A tant qu'il n'y a qu'un compte. B quand je trouve des trucs à dire sur X. » Transmis à périmètre (t1v), qui confie.
