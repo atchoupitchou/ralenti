@@ -1065,4 +1065,6 @@ html[data-theme="light"] :is(.place-btn, .scope-switch) { background: var(--pane
 html[data-theme="light"] .scope-switch .mine { color: #B25400; }
 html[data-theme="light"] .focusable:focus-visible { outline-color: var(--ink); }
 html[data-theme="light"] .modal { background: rgba(14, 26, 20, .45); }
+/* A chosen league's tile: its colour at a quarter, so the dark name stays readable on it (UX, 20 Dec 2026). */
+html[data-theme="light"] .ltile.on::before { opacity: .25; }
 html[data-theme="light"] .tvm-row .ok { color: #1E7B34; }
