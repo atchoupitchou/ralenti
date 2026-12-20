@@ -40,30 +40,33 @@ async function accessKeys(team) {
   return keys;
 }
 
-/** The token's claims when it is a valid one for this application and this e-mail; null otherwise. */
+/** The token's claims when it is a valid one for this application and this e-mail; otherwise the check that failed,
+ * in a word and with no value: only someone Access let through reaches this, and it tells us which setting is off. */
 async function signedIn(request, env) {
   const token = request.headers.get("Cf-Access-Jwt-Assertion");
-  if (!token) return null;
+  if (!token) return "no token";
   const parts = token.split(".");
-  if (parts.length !== 3) return null;
+  if (parts.length !== 3) return "token unreadable";
   let head, claims;
   try {
     head = JSON.parse(new TextDecoder().decode(b64url(parts[0])));
     claims = JSON.parse(new TextDecoder().decode(b64url(parts[1])));
-  } catch (e) { return null; }
-  if (head.alg !== "RS256") return null;
-  let jwk = (await accessKeys(env.ACCESS_TEAM)).find((k) => k.kid === head.kid);
-  if (!jwk) { keys = null; jwk = (await accessKeys(env.ACCESS_TEAM)).find((k) => k.kid === head.kid); }  // keys rotate
-  if (!jwk) return null;
+  } catch (e) { return "token unreadable"; }
+  if (head.alg !== "RS256") return "token algorithm";
+  const team = String(env.ACCESS_TEAM).trim();  // a secret pasted with its line end must not close the door
+  let jwk = (await accessKeys(team)).find((k) => k.kid === head.kid);
+  if (!jwk) { keys = null; jwk = (await accessKeys(team)).find((k) => k.kid === head.kid); }  // keys rotate
+  if (!jwk) return "signing key unknown to this team";
   const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
   const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64url(parts[2]), new TextEncoder().encode(parts[0] + "." + parts[1]));
-  if (!ok) return null;
+  if (!ok) return "signature";
   const now = Date.now() / 1000;
   const aud = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
-  if (!(claims.exp > now) || (claims.nbf && claims.nbf > now + 60)) return null;
-  if (aud.indexOf(env.ACCESS_AUD) < 0) return null;
-  if (claims.iss !== "https://" + env.ACCESS_TEAM + ".cloudflareaccess.com") return null;
-  if (!claims.email || claims.email.toLowerCase() !== String(env.ACCESS_EMAIL).toLowerCase()) return null;
+  if (!(claims.exp > now) || (claims.nbf && claims.nbf > now + 60)) return "token expired";
+  if (aud.indexOf(String(env.ACCESS_AUD).trim()) < 0) return "audience (ACCESS_AUD)";
+  if (claims.iss !== "https://" + team + ".cloudflareaccess.com") return "issuer (ACCESS_TEAM)";
+  if (!claims.email) return "no e-mail in the token (" + (claims.type || "unknown type") + ")";
+  if (claims.email.trim().toLowerCase() !== String(env.ACCESS_EMAIL).trim().toLowerCase()) return "another e-mail than ACCESS_EMAIL";
   return claims;
 }
 
@@ -73,7 +76,7 @@ export default {
     if (request.method !== "GET" && request.method !== "HEAD") return refuse(405, "Read only.");
     let who = null;
     try { who = await signedIn(request, env); } catch (e) { return refuse(503, "The sign-in could not be checked."); }
-    if (!who) return refuse(403, "Sign in through Cloudflare Access.");
+    if (typeof who === "string") return refuse(403, "Sign in through Cloudflare Access. (" + who + ")");
 
     const path = new URL(request.url).pathname;
     const name = path === "/" ? "index.html" : decodeURIComponent(path.slice(1));
