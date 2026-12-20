@@ -1,0 +1,471 @@
+"""The private admin page's layout: UX's mock-up (ux/maquettes/admin, validated by the user on 20 Dec 2026: « 1. plus
+anciens d'abord 2. oui, la frise », and a light theme with a switch). Phone first, read only, in French (its one
+reader's language). render(data) takes what collect.py gathered and returns the whole page.
+
+Order: « Mis à jour il y a … » (red past 2 h) and four shortcuts; « À décider » (the three oldest subjects first, red
+past 7 days, the rest folded, oldest to newest); the roadmap (« En retard », then the frieze of the next dates, what
+has no date counted and folded); the audience (weeks before days: devices against 100 a day, visits, APK, Google,
+countries, origins, pages); the crawler's four limits (quota, a run's length, the feed's size, failures).
+"""
+import datetime as dt
+import zoneinfo
+import json
+import re
+from html import escape as e
+
+PARIS = zoneinfo.ZoneInfo("Europe/Paris")
+MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
+MONTHS_LONG = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"]
+DAYS = ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."]
+MONTH_OF = {"janv": 1, "jan": 1, "févr": 2, "fév": 2, "fev": 2, "mars": 3, "avr": 4, "mai": 5, "juin": 6, "juil": 7, "août": 8, "aout": 8,
+            "sept": 9, "oct": 10, "nov": 11, "déc": 12, "dec": 12}
+REFERRERS = {"(direct)": "Adresse tapée", "www.google.com": "Google", "google.com": "Google", "l.threads.com": "Threads", "www.threads.com": "Threads",
+             "github.com": "GitHub", "m.facebook.com": "Facebook", "www.facebook.com": "Facebook", "l.facebook.com": "Facebook", "m.baidu.com": "Baidu",
+             "www.bing.com": "Bing", "duckduckgo.com": "DuckDuckGo", "t.co": "X"}
+PAGES = {"home": "Accueil", "/web": "/web", "/tv": "/tv", "match and team pages": "Pages de match (Explorer)", "VPN pages": "Ralenti & VPN", "other": "Autres pages"}
+
+
+def n(v) -> str:
+    """1 234 (a thin no-break space), 1,54 for a decimal."""
+    if isinstance(v, float):
+        return ("%.2f" % v).replace(".", ",")
+    return f"{int(v):,}".replace(",", " ")
+
+
+def day_s(d: dt.date, weekday: bool = True) -> str:
+    return (DAYS[d.weekday()] + " " if weekday else "") + ("1er" if d.day == 1 else str(d.day)) + " " + MONTHS[d.month - 1]
+
+
+def plain(md: str) -> str:
+    """A roadmap cell without its Markdown marks."""
+    s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", md)
+    return re.sub(r"[`*]", "", s).replace("\\|", "|").strip()
+
+
+def short(text: str, limit: int = 62) -> str:
+    """A subject's short title: its first clause, cut at a word (the roadmap's own « Titre » column when it has one)."""
+    full = plain(text)
+    s = re.split(r" : | \(|, | ; |\. ", full, 1)[0].strip()
+    if len(s) < 14:  # « échéance » alone says nothing
+        s = full
+    if len(s) > limit:
+        s = s[:limit].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+    return s[:1].upper() + s[1:]
+
+
+def since(text: str, today: dt.date):
+    """« 10 déc. » in a cell: the date, in the last twelve months."""
+    m = re.search(r"(\d{1,2})(?:er)?\s+([a-zéûô]+)\.?", text.lower())
+    if not m or m.group(2).rstrip(".") not in MONTH_OF:
+        return None
+    month, day = MONTH_OF[m.group(2).rstrip(".")], int(m.group(1))
+    try:
+        d = dt.date(today.year, month, day)
+    except ValueError:
+        return None
+    return d if d <= today else dt.date(today.year - 1, month, day)
+
+
+def days_s(k: int) -> str:
+    return "aujourd’hui" if k <= 0 else "1 jour" if k == 1 else "%d jours" % k
+
+
+def bars(rows: list, limit: int = 5, other: str = "Autres") -> str:
+    """Horizontal bars: [(label, value)], the largest first, the tail gathered."""
+    rows = sorted(((k, v) for k, v in rows if v), key=lambda x: -x[1])
+    if not rows:
+        return '<div class="note">Rien sur la période.</div>'
+    head, tail = rows[:limit - 1] if len(rows) > limit else rows, rows[limit - 1:] if len(rows) > limit else []
+    if tail:
+        head.append(("%s (%d)" % (other, len(tail)), sum(v for _, v in tail)))
+    top = max(v for _, v in head)
+    return '<div class="bars">' + "".join(
+        f'<div class="hb"><span title="{e(k)}">{e(k)}</span><i style="width:{max(2, round(100 * v / top))}%"></i><b>{n(v)}</b></div>' for k, v in head) + "</div>"
+
+
+def meter(value: float, limit: float) -> tuple:
+    """(html, state): green under three quarters of the limit, amber above, red past it."""
+    share = value / limit if limit else 0
+    state = "bad" if share > 1 else "warn" if share >= .75 else "ok"
+    cls = "" if state == "ok" else " " + state
+    return f'<div class="meter{cls}"><i style="width:{min(100, max(1, round(100 * share)))}%"></i></div>', state
+
+
+STATE = {"ok": '<span class="st ok">✓ sous la limite</span>', "warn": '<span class="st warn">▲ moins d’un quart de marge</span>',
+         "bad": '<span class="st bad">✕ au-dessus de la limite</span>'}
+
+
+def summed(days: dict, keys: list, field: str) -> dict:
+    out = {}
+    for k in keys:
+        for name, v in (days.get(k, {}).get(field) or {}).items():
+            out[name] = out.get(name, 0) + v
+    return out
+
+
+def decide(road: dict, today: dt.date) -> tuple:
+    """(html, count, oldest in days): what waits for the user, the oldest first."""
+    sec = next((s for s in road.get("sections", []) if s["title"].lower().startswith("en attente")), None)
+    if not sec or not sec["rows"]:
+        return '<div class="card"><div class="note">Rien n’attend ta décision.</div></div>', 0, 0
+    cols = sec["columns"]
+    items = []
+    for r in sec["rows"]:
+        row = dict(zip(cols, r))
+        d = since(row.get("Depuis", ""), today)
+        age = (today - d).days if d else None
+        items.append((age if age is not None else -1, row.get("Titre") or short(row.get("Sujet", "")), plain(row.get("Ce qu'il faut", "")), plain(row.get("Détail", ""))))
+    items.sort(key=lambda x: -x[0])
+
+    def card(it) -> str:
+        age, title, what, detail = it
+        badge = f'<span class="age{" old" if age > 7 else ""}">{days_s(age)}</span>' if age >= 0 else '<span class="age">sans date</span>'
+        return f'<div class="card d"><b>{e(title)}</b>{badge}<p>{e(what)}</p></div>'
+    html = "".join(card(i) for i in items[:3])
+    if len(items) > 3:
+        html += (f'<details class="fold"><summary class="more">Voir les {len(items) - 3} autres, du plus ancien au plus récent</summary>'
+                 f'<div class="dec in">{"".join(card(i) for i in items[3:])}</div></details>')
+    return f'<div class="dec">{html}</div>', len(items), max(items[0][0], 0)
+
+
+def roadmap(road: dict, today: dt.date) -> tuple:
+    """(html, late count): « En retard », then the frieze of the next dates; what has no date is counted and folded."""
+    late = road.get("late", [])
+    lh = ""
+    for x in late:
+        row, due = x["row"], dt.date.fromisoformat(x["due"])
+        title = row.get("Titre") or short(row.get("Sujet", ""))
+        lh += (f'<div class="l"><b>{e(title)}</b><em>{days_s((today - due).days)} de retard</em>'
+               f'<small>prévu {day_s(due)} · {e(plain(row.get("Qui", "")))}</small></div>')
+    late_html = f'<div class="card late"><h3>⚠ En retard · {len(late)}</h3>{lh}</div>' if late else '<div class="card"><h3 class="calm">Rien en retard</h3><div class="note">Aucune échéance passée dans « En cours » ni « Prévu ».</div></div>'
+    dated, undated, running = [], [], 0
+    for s in road.get("sections", []):
+        if s["title"].startswith("Fait") or s["title"].lower().startswith("en attente") or "Sujet" not in s["columns"]:
+            continue
+        for r in s["rows"]:
+            row = dict(zip(s["columns"], r))
+            running += s["title"].startswith("En cours")
+            m = re.search(r"\d{4}-\d{2}-\d{2}", row.get("Échéance", ""))
+            title = row.get("Titre") or short(row.get("Sujet", ""))
+            if m and m.group(0) >= today.isoformat():
+                dated.append((dt.date.fromisoformat(m.group(0)), title, plain(row.get("Qui", ""))))
+            elif not m:
+                undated.append((title, plain(row.get("Qui", "")), plain(row.get("Quand", "") or row.get("État", ""))))
+    dated.sort()
+    def frieze(rows) -> str:
+        out, month = "", None
+        for d, title, who in rows:
+            if (d.year, d.month) != month:
+                month = (d.year, d.month)
+                out += f'<li class="m">{MONTHS_LONG[d.month - 1]}{"" if d.year == today.year else " %d" % d.year}</li>'
+            out += f'<li><time>{DAYS[d.weekday()]} {d.day}</time><div><b>{e(title)}</b><small>{e(who)}</small></div></li>'
+        return out
+    tl, later = frieze(dated[:8]), dated[8:]
+    if not dated:
+        tl = '<li class="m">Aucune date à venir dans la feuille de route</li>'
+    fold = ""
+    if undated or later:
+        label = (f"{len(later)} dates plus tard · " if later else "") + f"{running} sujets en cours · {len(undated)} sans date"
+        more = f'<ul class="tl">{frieze(later)}</ul>' if later else ""
+        fold = (f'<details class="fold"><summary class="more">{label}</summary>{more}<div class="und">'
+                + "".join(f'<div class="l"><b>{e(t)}</b><small>{e(w)}{" · " + e(q[:90]) if q else ""}</small></div>' for t, w, q in undated) + "</div></details>")
+    return (f'<div class="grid two">{late_html}<div class="card next"><h3>Prochains objectifs</h3><ul class="tl">{tl}</ul>{fold}</div></div>', len(late))
+
+
+def spark(values: list, limit: int) -> str:
+    """Devices a day as a line, the threshold dotted at the top."""
+    if len(values) < 2:
+        return ""
+    top = max(limit, max(values))
+    y = lambda v: round(78 - 72 * v / top, 1)
+    step = 300 / (len(values) - 1)
+    pts = " ".join(f"{round(i * step, 1)},{y(v)}" for i, v in enumerate(values))
+    return (f'<svg class="sp" viewBox="0 0 300 84" preserveAspectRatio="none" role="img" aria-label="Appareils par jour sur {len(values)} jours">'
+            f'<line x1="0" x2="300" y1="{y(limit)}" y2="{y(limit)}" stroke="#5c6b62" stroke-dasharray="3 4"/>'
+            f'<polyline fill="none" stroke="#b9f100" stroke-width="2" stroke-linejoin="round" points="{pts}"/>'
+            f'<circle cx="300" cy="{y(values[-1])}" r="4" fill="#b9f100" stroke="#131f1a" stroke-width="2"/></svg>')
+
+
+def audience(data: dict, today: dt.date) -> str:
+    days, lim = data.get("days", {}), data["limits"]["devices"]
+    full = [k for k in sorted(days) if k < today.isoformat()]  # today is not over
+    week, before = full[-7:], full[-14:-7]
+    val = lambda keys, f: [days[k][f] for k in keys if days[k].get(f) is not None]
+    avg = lambda xs: round(sum(xs) / len(xs)) if xs else 0
+    dev = val(week, "devices")
+    last = days.get(full[-1], {}) if full else {}
+    m, _ = meter(avg(dev), lim)
+    series = [(k, days[k]["devices"]) for k in full[-30:] if days[k].get("devices") is not None]
+    first = dt.date.fromisoformat(series[0][0]) if series else today
+    lastd = dt.date.fromisoformat(series[-1][0]) if series else today
+    kinds = summed(days, week[-1:], "device_kinds")
+    kind_s = " · ".join(f"{v} {name}" for name, v in (("appli Android", kinds.get("app", 0)), ("navigateur", kinds.get("browser", 0)), ("télé", kinds.get("tv", 0))) if v)
+    devices = (f'<div class="card"><div class="kpi"><h3>Appareils qui utilisent Ralenti, par jour</h3></div>'
+               f'<div class="bigv"><strong>{avg(dev)}</strong><span>en moyenne sur {len(dev)} jours · {last.get("devices", "?")} hier</span></div>'
+               f'{m}<div class="scale"><span>0</span><span>seuil : {lim} par jour</span></div>{spark([v for _, v in series], lim)}'
+               f'<div class="scale"><span>{day_s(first, False)}</span><span>pointillé : {lim}</span><span>{day_s(lastd, False)}</span></div>'
+               f'<div class="note">Appli Android, /tv et /web réunis, sans les appareils de la maison ni les robots.{" Hier : " + kind_s + "." if kind_s else ""}</div></div>')
+    exact = lambda keys: [k for k in keys if not days[k].get("visits_rounded")]
+    vis, vis_b = val(exact(week), "visits"), val(exact(before), "visits")
+    apk = lambda keys: sum((days[k].get("apk_browser") or 0) for k in keys)
+    visits = (f'<div class="card kpi"><h3>Visites du site, par jour</h3><div class="v">{avg(vis)}<small>sur {len(vis)} jours</small></div>'
+              f'<div class="note">{last.get("visits", "?")} hier' + (f' · {avg(vis_b)} la semaine d’avant' if vis_b else "") + '</div></div>')
+    apks = (f'<div class="card kpi"><h3>Appli téléchargée</h3><div class="v">{apk(week)}<small>en 7 jours</small></div>'
+            f'<div class="note">{apk(before)} les 7 jours d’avant · depuis un navigateur</div></div>')
+    sc = data.get("search") or {}
+    sdays = (sc.get("days") or [])[-7:]
+    if sdays:
+        until = dt.date.fromisoformat(sdays[-1]["key"])
+        google = (f'<div class="card kpi"><h3>Google, 7 derniers jours connus <span style="font-weight:400">(jusqu’au {day_s(until, False)})</span></h3>'
+                  f'<div class="v">{n(sum(r["impressions"] for r in sdays))}<small>affichages</small> &nbsp;{n(sum(r["clicks"] for r in sdays))}<small>clics</small></div>'
+                  + bars([(r["key"], r["impressions"]) for r in sc.get("queries", [])], 4, "Autres recherches") + '<div class="note">Recherches : affichages.</div></div>')
+    else:
+        google = '<div class="card kpi"><h3>Google</h3><div class="note">Search Console n’a pas répondu.</div></div>'
+    wk = exact(week)
+    refs = {}
+    for k, v in summed(days, wk, "referrers").items():
+        name = REFERRERS.get(k, k)
+        refs[name] = refs.get(name, 0) + v
+    three = (f'<div class="grid three" style="margin-top:10px">'
+             f'<div class="card kpi" id="cc"><h3>D’où viennent les visites ({len(wk)} jours)</h3>{bars(list(summed(days, wk, "countries").items()), 5, "Autres pays")}</div>'
+             f'<div class="card kpi"><h3>Par où elles arrivent</h3>{bars(list(refs.items()), 5)}</div>'
+             f'<div class="card kpi"><h3>Pages les plus vues</h3>{bars([(PAGES.get(k, k), v) for k, v in summed(days, wk, "pages").items()], 6)}</div></div>')
+    return (f'<div class="grid two">{devices}<div class="grid"><div class="grid two" style="grid-template-columns:1fr 1fr">{visits}{apks}</div>{google}</div></div>{three}')
+
+
+def paris(iso: str) -> dt.datetime:
+    """A run's UTC time, in Paris."""
+    t = dt.datetime.fromisoformat(iso.replace("Z", "+00:00"))
+    return (t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)).astimezone(PARIS)
+
+
+def mins(s: int) -> str:
+    return "%d min %02d" % divmod(int(s), 60) if s >= 60 else "%d s" % s
+
+
+def robot(data: dict, today: dt.date) -> str:
+    c, lim = data.get("crawler") or {}, data["limits"]
+    out = []
+    q = c.get("quota_today") or {}
+    if q.get("units") is not None:
+        m, st = meter(q["units"], lim["quota"])
+        out.append(f'<div class="card kpi"><h3>Quota YouTube du jour</h3><div class="v">{n(q["units"])}<small>sur {n(lim["quota"])}</small></div>{m}{STATE[st]}'
+                   '<div class="note">remis à zéro à 9 h, heure de Paris</div></div>')
+    else:
+        out.append('<div class="card kpi"><h3>Quota YouTube du jour</h3><div class="note">Le compteur du robot n’a pas répondu.</div></div>')
+    runs = c.get("runs") or []
+    week_ago = (dt.datetime.combine(today, dt.time()) - dt.timedelta(days=6)).isoformat()
+    recent = [r for r in runs if r["at"] >= week_ago]
+    if runs:
+        m, st = meter(runs[0]["seconds"], lim["run_seconds"])
+        longest = max((r["seconds"] for r in recent), default=runs[0]["seconds"])
+        out.append(f'<div class="card kpi"><h3>Durée d’un passage</h3><div class="v">{mins(runs[0]["seconds"])}<small>sur {mins(lim["run_seconds"])}</small></div>{m}{STATE[st]}'
+                   f'<div class="note">le plus long des {len(recent)} derniers connus : {mins(longest)}</div></div>')
+    if c.get("feed_bytes"):
+        m, st = meter(c["feed_bytes"], lim["feed_bytes"])
+        out.append(f'<div class="card kpi"><h3>Taille du flux</h3><div class="v">{n(c["feed_bytes"] / 1e6)} Mo<small>sur {n(lim["feed_bytes"] / 1e6).rstrip("0").rstrip(",")} Mo</small></div>{m}{STATE[st]}'
+                   f'<div class="note">{n(c.get("matches", 0))} matchs · {c.get("leagues", "?")} compétitions</div></div>')
+    if runs:
+        fails = [r for r in recent if not r["ok"]]
+        by = {}
+        for r in fails:
+            k = paris(r["at"]).date().isoformat()
+            by[k] = by.get(k, 0) + 1
+        cells = ""
+        for i in range(6, -1, -1):
+            d = today - dt.timedelta(days=i)
+            k = by.get(d.isoformat(), 0)
+            cells += f'<i class="f">{"LMMJVSD"[d.weekday()]} {k}</i>' if k else f'<i>{"LMMJVSD"[d.weekday()]}</i>'
+        if fails:
+            at = [paris(r["at"]) for r in fails[:3]]
+            when = ", ".join(day_s(t.date()) + " %d h %02d" % (t.hour, t.minute) for t in at)
+            st = f'<span class="st bad">✕ {e(when)}{"…" if len(fails) > 3 else ""}</span>'
+        else:
+            st = '<span class="st ok">✓ aucun échec</span>'
+        out.append(f'<div class="card kpi"><h3>Passages en échec, 7 jours</h3><div class="v">{len(fails)}<small>sur {len(recent)} connus</small></div><div class="days">{cells}</div>{st}'
+                   '<div class="note">GitHub ne donne que les 100 derniers passages.</div></div>')
+    return f'<div class="grid four">{"".join(out)}</div>'
+
+
+def road_at(road: dict) -> str:
+    try:
+        d = dt.datetime.fromisoformat(road["updated"])
+    except (KeyError, ValueError, TypeError):
+        return ""
+    d = d.astimezone(PARIS)
+    return "modifiée " + day_s(d.date()) + ", %d h %02d" % (d.hour, d.minute)
+
+
+def render(data: dict) -> str:
+    made = dt.datetime.fromisoformat(data["made"])
+    today = made.astimezone(PARIS).date()
+    road = data.get("roadmap") or {}
+    dec_html, dec_n, oldest = decide(road, today)
+    road_html, late_n = roadmap(road, today) if road.get("sections") else ('<div class="card"><div class="note">La feuille de route n’a pas pu être lue.</div></div>', 0)
+    errors = data.get("errors") or {}
+    err = ('<p class="note bad">Sources en panne à cette mise à jour : ' + e(" ; ".join(errors)) + ".</p>") if errors else ""
+    local = made.astimezone(PARIS)  # the script below writes the reader's own hour
+    return PAGE.replace("$MADE_ISO", data["made"]).replace("$MADE", f"{day_s(local.date())}, {local.hour} h {local.minute:02d}") \
+        .replace("$DEC_N", str(dec_n)).replace("$OLDEST", days_s(oldest)).replace("$LATE", ("%d en retard" % late_n) if late_n else "à jour") \
+        .replace("$DECIDE", dec_html).replace("$ROADMAP", road_html).replace("$AUDIENCE", audience(data, today)).replace("$ROBOT", robot(data, today)) \
+        .replace("$ERRORS", err).replace("$ROAD_AT", road_at(road))
+
+
+PAGE = """<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>(function(){var t=null;try{t=localStorage.getItem("ralenti-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.className=t})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Ralenti · admin</title>
+<style>
+html{background:#0a1711}html.light{background:#FCFEFA}
+body{margin:0;font-family:Barlow,system-ui,-apple-system,"Segoe UI",sans-serif}
+.ad{max-width:1180px;margin:0 auto;padding:16px 18px 60px;color:#e8efe9;font-size:15px;line-height:1.4}
+.ad *{box-sizing:border-box}
+.ad h1{font-size:26px;margin:0;display:flex;align-items:baseline;gap:10px}
+.ad h1 small{font:500 12px/1 Barlow,system-ui,sans-serif;letter-spacing:.08em;color:#b9f100;border:1px solid #b9f100;border-radius:20px;padding:3px 8px;text-transform:uppercase}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding-bottom:12px;border-bottom:1px solid #22302a;margin-bottom:6px}
+.maj{color:#9fb0a6;font-size:13px}.maj b{color:#e8efe9;font-weight:600}.maj.stale b{color:#ff8f7a}
+.jump{display:flex;gap:6px;overflow:auto;padding:10px 0 4px;position:sticky;top:0;background:#0a1711;z-index:2}
+.jump a{white-space:nowrap;text-decoration:none;color:#e8efe9;border:1px solid #26342d;border-radius:20px;padding:7px 12px;font-weight:600;font-size:13px;background:#131f1a}
+.jump a b{color:#ff8f7a;font-weight:700}
+.ad h2{font-size:22px;margin:30px 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;scroll-margin-top:56px}
+.ad h2 span{font:500 13px/1.3 Barlow,system-ui,sans-serif;color:#9fb0a6;text-transform:none;letter-spacing:0}
+.card{background:#131f1a;border:1px solid #22302a;border-radius:14px;padding:14px;min-width:0}
+.dec{display:grid;gap:8px}.dec.in{margin-top:8px}
+.d{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:start}
+.d b{font-weight:600;font-size:16px}.d p{margin:0;color:#b9c4be;grid-column:1/-1;font-size:14px}
+.age{font-size:12px;font-weight:700;border-radius:20px;padding:3px 9px;white-space:nowrap;background:#1d2b25;color:#cfd9d3;grid-row:1;grid-column:2}
+.age.old{background:#3a1814;color:#ffb3a5}
+.who{font-size:12px;color:#8a9b91;grid-column:1/-1;overflow-wrap:anywhere}
+.more{display:block;text-align:center;color:#b9f100;font-weight:600;padding:10px;border:1px dashed #2c3b33;border-radius:12px;font-size:14px;cursor:pointer;list-style:none}
+.more::-webkit-details-marker{display:none}
+details.fold{grid-column:1/-1}details.fold[open]>.more{border-style:solid}
+.late{border-color:#6b2a22;background:#1c1513}
+.late h3,.next h3,h3.calm{margin:0 0 8px;font:700 12px/1 Barlow,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#ffb3a5;display:flex;gap:6px;align-items:center}
+.next h3,h3.calm{color:#b9f100}
+.l{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:8px 0;border-top:1px solid #2b201d}
+.l:first-of-type{border-top:0}.l b{font-weight:600}.l small{grid-column:1/-1;color:#b9a8a3;font-size:13px}
+.und .l{border-top-color:#22302a}.und .l small{color:#9fb0a6}
+.l em{font-style:normal;font-weight:700;color:#ffb3a5;font-size:13px;white-space:nowrap}
+.tl{position:relative;margin:0;padding:0 0 0 22px;list-style:none}
+.tl:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:#26342d}
+.tl li{position:relative;padding:7px 0;display:grid;grid-template-columns:74px 1fr;gap:0 4px;align-items:baseline}.tl li.m{display:block}
+.tl li:before{content:"";position:absolute;left:-21px;top:13px;width:10px;height:10px;border-radius:50%;background:#0a1711;border:2px solid #b9f100}
+.tl li.m{padding:12px 0 2px;font:700 12px/1 Barlow,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a9b91}
+.tl li.m:before{display:none}
+.tl time{color:#b9f100;font-weight:700;font-size:13px}
+.tl b{font-weight:600}.tl small{display:block;color:#9fb0a6;font-size:13px}
+.next details{margin-top:8px}
+.grid{display:grid;gap:10px;align-items:start}
+.bigv{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bigv strong{font:700 54px/1 "Big Shoulders Display",Barlow,system-ui,sans-serif;color:#fff}
+.bigv span{color:#b9c4be}
+.meter{height:10px;border-radius:5px;background:#1d2b25;margin:10px 0 4px;position:relative}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:#b9f100}
+.meter.warn i{background:#f2b84b}.meter.bad i{background:#ff7a63}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:#8a9b91}
+.kpi h3{margin:0 0 6px;font:600 13px/1.2 Barlow,system-ui,sans-serif;color:#9fb0a6}
+.kpi .v{font:700 30px/1 "Big Shoulders Display",Barlow,system-ui,sans-serif;color:#fff}
+.kpi .v small{font:500 13px/1 Barlow,system-ui,sans-serif;color:#9fb0a6;margin-left:6px}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;margin-top:6px}
+.st.ok{color:#b9f100}.st.warn{color:#f2b84b}.st.bad{color:#ff9d8a}
+.bars{display:grid;gap:7px;margin-top:8px}
+.hb{display:grid;grid-template-columns:minmax(0,130px) 1fr 44px;gap:8px;align-items:center;font-size:13px}
+.hb span{color:#cfd9d3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb i{height:8px;border-radius:0 4px 4px 0;background:#7fa61c;display:block}
+.hb b{text-align:right;font-weight:600}
+.days{display:flex;gap:4px;margin-top:8px}.days i{flex:1;height:22px;border-radius:4px;background:#24402a;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;color:#b9c4be}
+.days i.f{background:#5a231c;color:#ffd0c6;font-weight:700}
+svg.sp{width:100%;height:84px;display:block;margin-top:8px}
+.note{font-size:12px;color:#8a9b91;margin-top:6px}.note.bad{color:#ff9d8a}
+@media(min-width:900px){.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}.four{grid-template-columns:repeat(4,1fr)}.dec{grid-template-columns:1fr 1fr 1fr}}
+.tg{width:40px;height:40px;border-radius:50%;border:1px solid #26342d;background:#131f1a;color:#e8efe9;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.tg svg{width:18px;height:18px}.tg .sun{display:none}
+.right{display:flex;align-items:center;gap:12px}
+.light .ad{color:#0E1A14}
+.light .tg{background:#fff;border-color:#E4E8E0;color:#0E1A14}.light .tg .sun{display:block}.light .tg .moon{display:none}
+.light h1 small{color:#4A6B00;border-color:#8DB600}
+.light .top{border-bottom-color:#E4E8E0}
+.light .maj{color:#55635B}.light .maj b{color:#0E1A14}.light .maj.stale b{color:#B3261E}
+.light .jump{background:#FCFEFA}
+.light .jump a{color:#0E1A14;border-color:#E4E8E0;background:#F7F9F5}
+.light .jump a b{color:#B3261E}
+.light h2 span{color:#55635B}
+.light .card{background:#F7F9F5;border-color:#E4E8E0}
+.light .d p{color:#3D4A43}
+.light .age{background:#ECF0E9;color:#3D4A43}
+.light .age.old{background:#FDE3DD;color:#9A2A1C}
+.light .who,.light .scale,.light .note,.light .tl li.m{color:#6B776F}.light .note.bad{color:#B3261E}
+.light .more{color:#4A6B00;border-color:#CDD5C8}
+.light .late{background:#FFF5F2;border-color:#F0C4B9}
+.light .late h3,.light .l em{color:#B3261E}
+.light .next h3,.light h3.calm,.light .tl time{color:#4A6B00}
+.light .l{border-top-color:#F3DDD7}.light .l small{color:#7A5F58}
+.light .und .l{border-top-color:#E4E8E0}.light .und .l small{color:#55635B}
+.light .tl:before{background:#E4E8E0}
+.light .tl li:before{background:#FCFEFA;border-color:#8DB600}
+.light .tl small{color:#55635B}
+.light .bigv strong,.light .kpi .v{color:#0E1A14}
+.light .bigv span{color:#3D4A43}
+.light .kpi h3,.light .kpi .v small{color:#55635B}
+.light .meter{background:#E4E8E0}.light .meter i{background:#8DB600}
+.light .meter.warn i{background:#D99A1E}.light .meter.bad i{background:#D9472F}
+.light .st.ok{color:#4A6B00}.light .st.warn{color:#9A5B00}.light .st.bad{color:#B3261E}
+.light .hb span{color:#3D4A43}.light .hb i{background:#8DB600}
+.light .days i{background:#DCEBC8;color:#33452A}
+.light .days i.f{background:#F6CFC5;color:#8A1F12}
+.light svg.sp line{stroke:#AEB8B1}.light svg.sp polyline{stroke:#6E9A00}.light svg.sp circle{fill:#6E9A00;stroke:#F7F9F5}
+</style>
+</head>
+<body>
+<div class="ad">
+<div class="top"><h1>Ralenti <small>admin</small></h1><div class="right"><div class="maj" id="maj" data-made="$MADE_ISO">Mis à jour <b id="ago">…</b> · <span id="at">$MADE</span></div>
+<button class="tg" id="tg" type="button" aria-label="Passer au thème clair"><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></div>
+<nav class="jump"><a href="#decider">À décider <b>$DEC_N</b></a><a href="#route">Feuille de route <b>$LATE</b></a><a href="#audience">Audience</a><a href="#robot">Robot</a></nav>
+
+<h2 id="decider">À décider <span>$DEC_N sujets t’attendent, le plus ancien depuis $OLDEST</span></h2>
+$DECIDE
+
+<h2 id="route">Feuille de route <span>tenue par l’orchestrateur · $ROAD_AT</span></h2>
+$ROADMAP
+
+<h2 id="audience">Audience <span>les semaines avant les jours</span></h2>
+$AUDIENCE
+
+<h2 id="robot">Robot <span>les quatre limites des ajouts</span></h2>
+$ROBOT
+$ERRORS
+<p class="note" style="margin-top:18px">Page privée, en lecture seule, refaite toutes les heures sur notre machine.</p>
+</div>
+<script>
+(function () {
+  var maj = document.getElementById("maj"), made = new Date(maj.getAttribute("data-made"));
+  function ago() {
+    var min = Math.max(0, Math.round((Date.now() - made) / 60000));
+    document.getElementById("ago").textContent = min < 1 ? "à l’instant" : min < 60 ? "il y a " + min + " min"
+      : min < 2880 ? "il y a " + Math.floor(min / 60) + " h" + (min % 60 && min < 600 ? " " + ("0" + min % 60).slice(-2) : "") : "il y a " + Math.floor(min / 1440) + " jours";
+    maj.className = "maj" + (min > 120 ? " stale" : "");  // red past two hours: our machine may be off
+  }
+  ago(); setInterval(ago, 30000);
+  try { document.getElementById("at").textContent = made.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" }) + ", "
+    + made.getHours() + " h " + ("0" + made.getMinutes()).slice(-2); } catch (e) { /* the server's own text stays */ }
+  try { var names = new Intl.DisplayNames(["fr"], { type: "region" });
+    [].forEach.call(document.querySelectorAll("#cc .hb span"), function (el) { if (/^[A-Z]{2}$/.test(el.textContent)) el.textContent = names.of(el.textContent); });
+  } catch (e) { /* the two letters stay */ }
+  var tg = document.getElementById("tg"), root = document.documentElement;
+  function name() { tg.setAttribute("aria-label", root.className === "light" ? "Passer au thème sombre" : "Passer au thème clair"); }
+  tg.onclick = function () {
+    root.className = root.className === "light" ? "dark" : "light";
+    try { localStorage.setItem("ralenti-theme", root.className); } catch (e) { /* the choice lasts the page */ }
+    name();
+  };
+  name();
+})();
+</script>
+</body>
+</html>
+"""
