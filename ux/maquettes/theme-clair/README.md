@@ -35,3 +35,18 @@ recouvert), captures de l'appli (sombres).
 
 Site, pages de match, pages VPN : oui. /web : dans la foulée (question posée). /tv et Android TV :
 restent sombres. Appli téléphone : plus tard.
+
+## 20 décembre : carte et fond, quatre accords
+
+Retour du user : « je trouve que le blanc de la carte s'intègre mal avec le fond blanc cassé. fais-moi d'autres propositions afin de créer une transition visuelle plus douce. »
+
+Plus de blanc pur ni d'ombre sur les cartes. Captures `v-<variante>-<page>.png`, script `var.js` (palette passée à `light.js`).
+
+| | Fond | Carte | Carte 2 | Trait |
+|---|---|---|---|---|
+| A | #FFFFFF | #F3F6F0 | #E7ECE3 | #DCE3D8 |
+| B | #F5F7F2 | #FAFBF8 + filet #E1E7DD | #EDF1EA | #DCE3D8 |
+| C (recommandée) | #F5F7F2 | #EBEFE7 | #DFE5DA | #D3DBD0 |
+| D | #ECF0E8 | #F7F9F5 | #E3E9DF | #D0D9CC |
+
+C reprend la logique du thème sombre à l'envers : même teinte que le fond, un cran plus foncé au lieu d'un cran plus clair. Question posée : A, B, C ou D.

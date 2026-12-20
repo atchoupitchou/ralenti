@@ -1,8 +1,9 @@
 // Maquette du thème clair : recolore une page en ligne, élément par élément.
-module.exports = function lightify() {
+module.exports = function lightify(P) {
+  P = Object.assign({ bg: P.bg, panel: '#FFFFFF', panel2: P.panel2, line: '#D3DBD0', shadow: true }, P || {});
   const THEME = [
-    [[10, 22, 16], '#F5F7F2'], [[10, 23, 17], '#F5F7F2'], [[17, 26, 22], '#F5F7F2'], [[18, 31, 24], '#FFFFFF'],
-    [[19, 36, 27], '#FFFFFF'], [[21, 34, 27], '#FFFFFF'], [[28, 44, 35], '#EDF1EA'], [[36, 53, 43], '#E3E9E0'],
+    [[10, 22, 16], P.bg], [[10, 23, 17], P.bg], [[17, 26, 22], P.bg], [[18, 31, 24], P.panel],
+    [[19, 36, 27], P.panel], [[21, 34, 27], P.panel], [[28, 44, 35], P.panel2], [[36, 53, 43], '#E3E9E0'],
     [[38, 54, 45], '#D8DFD5'], [[44, 61, 51], '#CBD4C8'], [[58, 74, 64], '#B9C4B6'], [[58, 82, 69], '#B9C4B6'],
   ];
   const INK = '#0E1A14', INK2 = '#2B3A32', MUTED = '#55635B', GREEN = '#4A6B00', LIMEB = '#8DB600';
@@ -23,7 +24,7 @@ module.exports = function lightify() {
     const i = info.get(e); if (!i) continue;
     if (e.tagName === 'IMG' || e.tagName === 'VIDEO' || e.tagName === 'IFRAME') continue;
     const st = e.style;
-    if (i.bg && i.bg.a > 0) { const t = theme(i.bg); if (t) { st.setProperty('background-color', i.bg.a < 1 ? t + Math.round(i.bg.a * 255).toString(16).padStart(2, '0') : t, 'important'); } }
+    if (i.bg && i.bg.a > 0) { const t = theme(i.bg); if (t) { if (P.border && t === P.panel && e !== document.body && e !== document.documentElement && !e.closest('header.sb')) { st.setProperty('border', '1px solid ' + P.border, 'important'); } st.setProperty('background-color', i.bg.a < 1 ? t + Math.round(i.bg.a * 255).toString(16).padStart(2, '0') : t, 'important'); } }
     if (/gradient/.test(i.img) && !/url\(/.test(i.img)) {
       // dégradés du thème : on les retire, sauf ceux posés sur une image
       if (!e.querySelector(':scope > img') && !e.closest('[class*=thumb], .th, figure')) st.setProperty('background-image', 'none', 'important');
@@ -37,12 +38,12 @@ module.exports = function lightify() {
         if (c) st.setProperty('color', c, 'important');
       }
       for (const [k, v] of [['border-top-color', i.bt], ['border-bottom-color', i.bb], ['border-left-color', i.bl], ['border-right-color', i.bl]]) {
-        if (!v || v.a === 0) continue; const t = theme(v); if (t) st.setProperty(k, '#D3DBD0', 'important'); else if (isLime(v)) st.setProperty(k, LIMEB, 'important'); else if (sat(v) < 40 && lum(v) > 0.5) st.setProperty(k, '#C3CCC0', 'important');
+        if (!v || v.a === 0) continue; const t = theme(v); if (t) st.setProperty(k, P.line, 'important'); else if (isLime(v)) st.setProperty(k, LIMEB, 'important'); else if (sat(v) < 40 && lum(v) > 0.5) st.setProperty(k, '#C3CCC0', 'important');
       }
       if (i.tdc && sat(i.tdc) < 40 && lum(i.tdc) > 0.2) st.setProperty('text-decoration-color', '#9AA79D', 'important');
       if (e instanceof SVGElement && i.fill && i.fill.a > 0) { if (sat(i.fill) < 40 && lum(i.fill) > 0.6) st.setProperty('fill', INK, 'important'); else if (theme(i.fill)) st.setProperty('fill', '#FFFFFF', 'important'); }
     }
-    if (ctx === 'theme' || ctx === 'light') { const sh = getComputedStyle(e).boxShadow; if (sh && sh !== 'none') st.setProperty('box-shadow', '0 1px 2px rgba(14,26,20,.08), 0 6px 18px rgba(14,26,20,.06)', 'important'); }
+    if (ctx === 'theme' || ctx === 'light') { const sh = getComputedStyle(e).boxShadow; if (sh && sh !== 'none') st.setProperty('box-shadow', P.shadow ? '0 1px 2px rgba(14,26,20,.08), 0 6px 18px rgba(14,26,20,.06)' : 'none', 'important'); }
   }
   document.documentElement.style.setProperty('color-scheme', 'light');
   // le bouton clair / sombre, dans la barre
