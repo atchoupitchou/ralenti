@@ -63,3 +63,15 @@ Lu dans Kumo, le système de design de Cloudflare (github.com/cloudflare/kumo, `
 | C2 (recommandée) | #F9FBF7 | #F0F3ED | #E4E8E1 | #E3E7E0 |
 
 Captures `w-c1-*.png`, `w-c2-*.png`, script `var2.js`. Question posée : C1 ou C2.
+
+## 20 décembre, suite : C2 encore plus clair, et /web
+
+Le user : « 1. C2, essaie avec des variations encore plus claires. (tout en gardant ce léger ton vert bien entendu) 2. Oui » (2 = /web passe en clair en même temps que le site ; /tv et l'appli télé restent sombres).
+
+| | Fond | Carte | Pastilles | Filet |
+|---|---|---|---|---|
+| L1 | #FAFCF8 | #F4F7F1 | #E8ECE4 | #E6EAE2 |
+| L2 (recommandée) | #FBFDF9 | #F5F8F3 | #EAEEE7 | #E4E8E0 |
+| L3 | #FCFEFA | #F7F9F5 | #ECF0E9 | #E4E8E0 |
+
+Pas d'ombre, filet sur chaque carte. Captures `x-l*-*.png` (dont /web), script `var3.js`. Question posée : L1, L2 ou L3. Ensuite : confier à web (t17) le site, les pages de match, les pages VPN et /web.
