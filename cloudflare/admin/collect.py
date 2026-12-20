@@ -280,6 +280,8 @@ def index() -> dict:
     for key, x in (idx.get("leagues") or {}).items():
         g = ghosts.get(key)
         leagues[key] = {"name": names.get(key, key), "mode": x.get("mode"), "rejected_7d": x.get("rejected_7d") or 0,
+                        # still set aside today; the 7 days' count stands in while the crawler does not give it
+                        "rejected": x["rejected_now"] if x.get("rejected_now") is not None else (x.get("rejected_7d") or 0),
                         "matches": count.get(key, [0, 0])[0], "videos": count.get(key, [0, 0])[1],
                         "ghosts": g.get("surs") if g else None, "maybe": g.get("a_verifier") if g else None}
     # The table keeps every video set aside one day; "still" marks those that are so today, "current" counts them
