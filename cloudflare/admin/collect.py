@@ -365,7 +365,11 @@ def main(argv: list):
     if not cfg.get("r2"):
         note("admin.json has no r2 key yet: nothing sent")
         return
-    put(cfg["r2"], "index.html", html.encode(), "text/html; charset=utf-8")
+    r2 = dict(cfg["r2"])
+    r2.setdefault("bucket", "ralenti-admin")
+    if not r2.get("account"):  # the account is the zone's own: no need to copy it by hand
+        r2["account"] = zone_and_account()[1]
+    put(r2, "index.html", html.encode(), "text/html; charset=utf-8")
     note("sent", len(html), "bytes;", len(errors), "source(s) down")
 
 
