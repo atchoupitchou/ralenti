@@ -87,3 +87,16 @@ def test_index_report_says_which_videos_are_still_set_aside():
     assert [(x["id"], x.get("still")) for x in r["rejects"]] == [("c", True), ("b", True), ("a", None)]
     db.execute("UPDATE meta SET v='[]'")
     assert stats.index_report(db)["current"] == 0
+
+
+def test_index_report_lists_every_video_still_set_aside_however_old():
+    db = sqlite3.connect(":memory:")
+    db.execute("CREATE TABLE meta (k TEXT PRIMARY KEY, v TEXT)")
+    db.execute("CREATE TABLE index_rejects (id TEXT PRIMARY KEY, league TEXT, title TEXT, seen REAL)")
+    db.executemany("INSERT INTO index_rejects VALUES (?,?,?,?)",
+                   [(f"v{i:04d}", "uel", "t", 1797700000 + i) for i in range(stats.REJECTS + 5)])
+    db.execute("INSERT INTO meta VALUES ('index_rejects_now', ?)", (json.dumps(["v0000", "v0002", "v0404"]),))
+    r = stats.index_report(db, now=1797700000 + 1000)
+    ids = [x["id"] for x in r["rejects"]]
+    assert len(ids) == stats.REJECTS + 2 and ids[-2:] == ["v0002", "v0000"]
+    assert sum(1 for x in r["rejects"] if x.get("still")) == r["current"] == 3

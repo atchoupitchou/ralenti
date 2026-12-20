@@ -54,7 +54,7 @@ def write(data: dict, path: Path) -> None:
     path.write_text(json.dumps(out, separators=(",", ":")) + "\n")
 
 
-REJECTS = 400  # the videos set aside that index.json lists, the latest first
+REJECTS = 400  # the videos set aside that index.json lists, the latest first; those still set aside are all listed
 
 
 def index_report(db: sqlite3.Connection, now: float | None = None) -> dict:
@@ -74,7 +74,7 @@ def index_report(db: sqlite3.Connection, now: float | None = None) -> dict:
                       else "calendrier" if k in matches.COMPETITIONS else "titres")
     try:
         total = db.execute("SELECT COUNT(*) FROM index_rejects").fetchone()[0]
-        rows = db.execute("SELECT id, league, title, seen FROM index_rejects ORDER BY seen DESC, id LIMIT ?", (REJECTS,)).fetchall()
+        rows = db.execute("SELECT id, league, title, seen FROM index_rejects ORDER BY seen DESC, id").fetchall()
         week = dict(db.execute("SELECT league, COUNT(*) FROM index_rejects WHERE seen >= ? GROUP BY league", (now - 7 * 86400,)))
     except sqlite3.OperationalError:  # no video set aside yet
         total, rows, week = 0, [], {}
@@ -102,4 +102,6 @@ def index_report(db: sqlite3.Connection, now: float | None = None) -> dict:
             "rejects": [{"id": i, "league": lg, "title": t,
                          "seen": datetime.fromtimestamp(seen, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                          **({"still": True} if still and i in still else {})}
-                        for i, lg, t, seen in rows]}
+                        for n, (i, lg, t, seen) in enumerate(rows)
+                        # every video still set aside, however old, then the latest ones up to REJECTS
+                        if n < REJECTS or (still and i in still)]}
