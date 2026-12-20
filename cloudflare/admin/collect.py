@@ -282,9 +282,11 @@ def index() -> dict:
         leagues[key] = {"name": names.get(key, key), "mode": x.get("mode"), "rejected_7d": x.get("rejected_7d") or 0,
                         "matches": count.get(key, [0, 0])[0], "videos": count.get(key, [0, 0])[1],
                         "ghosts": g.get("surs") if g else None, "maybe": g.get("a_verifier") if g else None}
-    rejects = [{"league": names.get(r.get("league"), r.get("league")), "title": (r.get("title") or "")[:160], "seen": r.get("seen")}
-               for r in (idx.get("rejects") or [])[:400]]
-    return {"generated": idx.get("generated"), "leagues": leagues, "rejects": rejects, "rejects_total": idx.get("rejects_total"),
+    # The table keeps every video set aside one day; "still" marks those that are so today, "current" counts them
+    # (android, 20 Dec 2026). Absent while the crawler does not say: the page then shows the whole list.
+    rejects = [{"league": names.get(r.get("league"), r.get("league")), "title": (r.get("title") or "")[:160], "seen": r.get("seen"),
+                **({"still": bool(r["still"])} if "still" in r else {})} for r in (idx.get("rejects") or [])[:400]]
+    return {"generated": idx.get("generated"), "leagues": leagues, "rejects": rejects, "rejects_total": idx.get("rejects_total"), "current": idx.get("current"),
             "ghosts_date": ghosts_date}
 
 

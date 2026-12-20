@@ -377,7 +377,21 @@ def index_block(data: dict) -> tuple:
             day = " · %02d/%02d" % (t.day, t.month)
         title = r["title"] if len(r["title"]) <= 72 else r["title"][:72].rstrip() + "…"
         return f'<li><b>{e(r["league"] or "?")}</b>{day} · {e(title)}</li>'
-    if rej:
+    current = ix.get("current")
+    if current is not None:  # one list, of the videos still set aside; the others are history, counted in a quiet line
+        still = [r for r in rej if r.get("still")]
+        found = max(0, (ix.get("rejects_total") or len(rej)) - current)
+        quiet = (f'<p class="note">{n(found)} autre{"s" if found > 1 else ""} {"ont" if found > 1 else "a"} trouvé {"leur" if found > 1 else "son"} match depuis.</p>'
+                 if found else "")
+        if current and still:
+            label = f"Voir les {n(len(still))}" + (f" plus récentes ({n(current)} en tout)" if current > len(still) else ", de la plus récente à la plus ancienne")
+            more = (f'<details class="fold"><summary class="more">{label}</summary><ul>{"".join(li(r) for r in still[3:])}</ul></details>' if len(still) > 3 else "")
+            rejected = f'<div class="card rej"><h3>Vidéos encore écartées · {n(current)}</h3><ul>{"".join(li(r) for r in still[:3])}</ul>{more}{quiet}</div>'
+        elif current:
+            rejected = f'<div class="card rej"><h3>Vidéos encore écartées · {n(current)}</h3><p class="none">Aucune parmi les {n(len(rej))} dernières notées.</p>{quiet}</div>'
+        else:
+            rejected = f'<div class="card rej"><h3>Aucune vidéo écartée</h3>{quiet}</div>'
+    elif rej:
         total_rej = ix.get("rejects_total") or len(rej)
         label = (f"Voir les {n(len(rej))} plus récentes ({n(total_rej)} en tout)" if total_rej > len(rej) else f"Voir les {n(len(rej))}, de la plus récente à la plus ancienne")
         more = (f'<details class="fold"><summary class="more">{label}</summary><ul>{"".join(li(r) for r in rej[3:])}</ul></details>'
@@ -519,7 +533,7 @@ svg.sp{width:100%;height:84px;display:block;margin-top:8px}
 .idx h3,.rej h3{font-size:13px;font-weight:700;margin:0;opacity:.85}.idx p.note{font-size:12px;margin:2px 0 4px;opacity:.7}
 .idx details{margin-top:8px}.idx details table{margin-top:8px}.idx details thead{visibility:collapse}
 .idx .none,.rej .none{font-size:14px;margin:8px 0 0;opacity:.85}
-.rej{margin-top:10px}.rej ul{margin:8px 0 10px;padding:0;list-style:none;font-size:13px}.rej li{padding:6px 0;border-top:1px solid #22322a;overflow-wrap:anywhere}
+.rej{margin-top:10px}.rej p.note{margin:8px 0 0}.rej ul{margin:8px 0 10px;padding:0;list-style:none;font-size:13px}.rej li{padding:6px 0;border-top:1px solid #22322a;overflow-wrap:anywhere}
 .light .idx p.note,.light .idx thead td{color:#55635B;opacity:1}
 .light .idx tbody th,.light .idx tbody td,.light .rej li{border-top-color:#E4E8E0}
 .light .idx .fa{background:#FDE3DD;color:#9A2A1C}
