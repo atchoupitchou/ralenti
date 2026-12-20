@@ -20,9 +20,28 @@ figcaption{background:var(--card);padding:10px 14px;font-size:.92rem;color:var(-
 <p class="lead">Ta demande du 20 décembre, transmise par l'orchestrateur (t1z) : « j'aimerais une version claire du site/aujourd'hui on n'a que la version sombre. et un toggle pour passer de l'un à l'autre, comme cela se fait si souvent. » Les écrans sont les vraies pages du site, recolorées. Rien n'est confié avant ton choix.</p>
 <div class="q"><b>À trancher :</b> la version claire couvre le site et les pages de match. <b>/web la reçoit-il dans la foulée ?</b> Je le recommande : on passe du site à /web par le bouton « Regarder », et la barre du haut est la même ; un site clair qui débouche sur un /web sombre ferait une rupture. /tv et l'appli de télé resteraient sombres.</div>
 
+<h2>C, un poil plus clair, à la Cloudflare</h2>
+<p>Ton choix : « plutôt C, avec un fond et une carte un poil plus clair. Regarde un peu ce qui se fait du côté de CloudFlare en design d'interface ». J'ai lu le système de design de Cloudflare, Kumo, publié sur GitHub (thème clair de son tableau de bord).</p>
+<ul>
+<li><b>La page n'est jamais blanc pur.</b> Le fond est presque blanc (98,75 % de clarté). Le blanc est réservé aux champs et aux boutons.</li>
+<li><b>Des marches minuscules.</b> Il y a 1 à 3 points de clarté entre deux couches : fond, carte, zone en retrait. La différence de couleur ne suffit pas à elle seule.</li>
+<li><b>Un filet très clair autour des cartes</b> (93,5 % de clarté) fait le travail. Il est presque invisible à l'œil, mais la carte tient. L'ombre est réduite à presque rien.</li>
+<li><b>Un gris neutre</b> pour Cloudflare. Je garde chez nous une pointe de vert, sinon le citron jure.</li>
+</ul>
+<p>J'en ai tiré deux versions de C. Le fond passe de #F5F7F2 à <b>#F9FBF7</b> et la carte de #EBEFE7 à <b>#F0F3ED</b> : les deux sont plus clairs et gardent le même écart. Les pastilles passent à #E4E8E1.</p>
+<div class="q"><b>À trancher :</b> C1 (sans filet) ou C2 (avec le filet, à la Cloudflare) ? Je recommande <b>C2</b> : avec des marches aussi douces, le filet garde la carte nette sur un écran moins bon ou en plein soleil.</div>
+<h3 style="margin:26px 0 6px">C1. Plus clair, sans filet</h3>
+<figure><img src="w-c1-accueil.png" alt="C1, accueil"><figcaption>Accueil.</figcaption></figure>
+<figure><img src="w-c1-match.png" alt="C1, match"><figcaption>Page de match.</figcaption></figure>
+<figure class="ph"><img src="w-c1-ligue.png" alt="C1, ligue sur téléphone"><figcaption>Sur téléphone.</figcaption></figure>
+<h3 style="margin:26px 0 6px">C2. Plus clair, avec le filet (recommandée)</h3>
+<figure><img src="w-c2-accueil.png" alt="C2, accueil"><figcaption>Accueil : filet #E3E7E0 autour des cartes.</figcaption></figure>
+<figure><img src="w-c2-match.png" alt="C2, match"><figcaption>Page de match.</figcaption></figure>
+<figure class="ph"><img src="w-c2-ligue.png" alt="C2, ligue sur téléphone"><figcaption>Sur téléphone.</figcaption></figure>
+<p style="color:var(--muted)">Source : <a href="https://github.com/cloudflare/kumo/blob/main/packages/kumo/src/styles/theme-kumo.css">cloudflare/kumo, theme-kumo.css</a>.</p>
 <h2>Carte et fond : quatre autres accords</h2>
 <p>Ta remarque du 20 décembre : « je trouve que le blanc de la carte s'intègre mal avec le fond blanc cassé. fais-moi d'autres propositions afin de créer une transition visuelle plus douce. » Dans les quatre, la carte n'est plus blanche pure et n'a plus d'ombre. Je recommande <b>C</b>.</p>
-<div class="q"><b>À trancher :</b> A, B, C ou D ?</div>
+<p><i>Tu as choisi C le 20 décembre.</i></p>
 <h3 style="margin:26px 0 6px">A. Fond blanc, cartes teintées</h3>
 <figure><img src="v-a-accueil.png" alt="A, accueil"><figcaption>L'inverse de la première maquette : la page est blanche, les cartes prennent le ton cassé.</figcaption></figure>
 <figure><img src="v-a-match.png" alt="A, match"><figcaption>Sur une page de match.</figcaption></figure>

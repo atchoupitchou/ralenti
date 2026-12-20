@@ -50,3 +50,16 @@ Plus de blanc pur ni d'ombre sur les cartes. Captures `v-<variante>-<page>.png`,
 | D | #ECF0E8 | #F7F9F5 | #E3E9DF | #D0D9CC |
 
 C reprend la logique du thème sombre à l'envers : même teinte que le fond, un cran plus foncé au lieu d'un cran plus clair. Question posée : A, B, C ou D.
+
+## 20 décembre, suite : C plus clair, à la Cloudflare
+
+Le user : « plutôt C, avec un fond et une carte un poil plus clair. Regarde un peu ce qui se fait du côté de CloudFlare en design d'interface, je trouve que c'est un modèle du genre en terme d'interface claire. »
+
+Lu dans Kumo, le système de design de Cloudflare (github.com/cloudflare/kumo, `packages/kumo/src/styles/theme-kumo.css`), en OKLCH : fond de page à 98,75 % de clarté (jamais blanc pur), cartes à 98 %, zones en retrait à 96 %, blanc réservé aux champs et aux boutons. La carte tient grâce à un filet (93,5 %, ou noir à 10 %) et à une ombre réduite à presque rien. Neutres sans teinte, texte à 14,5 %, texte secondaire à 55,6 %.
+
+| | Fond | Carte | Pastilles | Filet de carte |
+|---|---|---|---|---|
+| C1 | #F9FBF7 | #F0F3ED | #E4E8E1 | aucun |
+| C2 (recommandée) | #F9FBF7 | #F0F3ED | #E4E8E1 | #E3E7E0 |
+
+Captures `w-c1-*.png`, `w-c2-*.png`, script `var2.js`. Question posée : C1 ou C2.

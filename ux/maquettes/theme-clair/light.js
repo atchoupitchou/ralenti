@@ -24,7 +24,7 @@ module.exports = function lightify(P) {
     const i = info.get(e); if (!i) continue;
     if (e.tagName === 'IMG' || e.tagName === 'VIDEO' || e.tagName === 'IFRAME') continue;
     const st = e.style;
-    if (i.bg && i.bg.a > 0) { const t = theme(i.bg); if (t) { if (P.border && t === P.panel && e !== document.body && e !== document.documentElement && !e.closest('header.sb')) { st.setProperty('border', '1px solid ' + P.border, 'important'); } st.setProperty('background-color', i.bg.a < 1 ? t + Math.round(i.bg.a * 255).toString(16).padStart(2, '0') : t, 'important'); } }
+    if (i.bg && i.bg.a > 0) { const t = theme(i.bg); if (t) { if (P.border && t === P.panel && e !== document.body && e !== document.documentElement && !e.closest('header.sb')) { e.dataset.pb = '1'; } st.setProperty('background-color', i.bg.a < 1 ? t + Math.round(i.bg.a * 255).toString(16).padStart(2, '0') : t, 'important'); } }
     if (/gradient/.test(i.img) && !/url\(/.test(i.img)) {
       // dégradés du thème : on les retire, sauf ceux posés sur une image
       if (!e.querySelector(':scope > img') && !e.closest('[class*=thumb], .th, figure')) st.setProperty('background-image', 'none', 'important');
@@ -40,6 +40,7 @@ module.exports = function lightify(P) {
       for (const [k, v] of [['border-top-color', i.bt], ['border-bottom-color', i.bb], ['border-left-color', i.bl], ['border-right-color', i.bl]]) {
         if (!v || v.a === 0) continue; const t = theme(v); if (t) st.setProperty(k, P.line, 'important'); else if (isLime(v)) st.setProperty(k, LIMEB, 'important'); else if (sat(v) < 40 && lum(v) > 0.5) st.setProperty(k, '#C3CCC0', 'important');
       }
+      if (e.dataset.pb) { st.setProperty('border', '1px solid ' + P.border, 'important'); }
       if (i.tdc && sat(i.tdc) < 40 && lum(i.tdc) > 0.2) st.setProperty('text-decoration-color', '#9AA79D', 'important');
       if (e instanceof SVGElement && i.fill && i.fill.a > 0) { if (sat(i.fill) < 40 && lum(i.fill) > 0.6) st.setProperty('fill', INK, 'important'); else if (theme(i.fill)) st.setProperty('fill', '#FFFFFF', 'important'); }
     }
