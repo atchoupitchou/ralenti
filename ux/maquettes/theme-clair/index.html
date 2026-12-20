@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Version claire du site : maquette</title><style>
+:root{color-scheme:light dark;--bg:#f6f7f5;--fg:#0A1610;--mut:#56615a;--card:#fff;--line:#dfe3df;--acc:#4d6b00;--old:#a33;--new:#1a7f37}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1511;--fg:#eef2ee;--mut:#9aa69e;--card:#16201b;--line:#26322b;--acc:#B6F000;--old:#ff8f8f;--new:#7ee08f}}
+body{margin:0;font:17px/1.6 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:920px;margin:0 auto;padding:36px 22px 70px}
+h1{font-size:1.7rem;line-height:1.25;margin:0 0 8px}h2{font-size:1.3rem;margin:46px 0 10px}h3{font-size:1.05rem;margin:26px 0 6px}
+p,li{max-width:70ch}.lead{color:var(--mut)}
+figure{margin:16px 0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0A1610}
+figure img{width:100%;display:block}figure.ph{max-width:390px}
+figcaption{background:var(--card);padding:10px 14px;font-size:.92rem;color:var(--mut)}
+.q{border-left:4px solid var(--acc);background:var(--card);padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:.92rem;margin:10px 0;min-width:560px}td,th{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.old{color:var(--old);text-decoration:line-through}.new{color:var(--new);font-weight:600}
+.gh{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:14px 0;font-size:.95rem}
+.gh .c{text-align:center}.gh table{min-width:0;width:100%}.gh code{font-size:.88em}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:0 .6em;font-size:.8rem;margin:2px;color:var(--mut)}
+.tag.n{border-color:var(--new);color:var(--new)}
+</style></head><body><main>
+<h1>Version claire du site : maquette</h1>
+<p class="lead">Ta demande du 20 décembre, transmise par l'orchestrateur (t1z) : « j'aimerais une version claire du site/aujourd'hui on n'a que la version sombre. et un toggle pour passer de l'un à l'autre, comme cela se fait si souvent. » Les écrans sont les vraies pages du site, recolorées. Rien n'est confié avant ton choix.</p>
+<div class="q"><b>À trancher :</b> la version claire couvre le site et les pages de match. <b>/web la reçoit-il dans la foulée ?</b> Je le recommande : on passe du site à /web par le bouton « Regarder », et la barre du haut est la même ; un site clair qui débouche sur un /web sombre ferait une rupture. /tv et l'appli de télé resteraient sombres.</div>
+
+<h2>1. L'accueil</h2>
+<figure><img src="img/accueil-1280.png" alt="Accueil en clair"><figcaption>Le haut de l'accueil. Le bouton clair / sombre est le rond à gauche de la langue.</figcaption></figure>
+<figure><img src="img/accueil-1280-1.png" alt="Les compétitions en clair"><figcaption>Les compétitions.</figcaption></figure>
+<figure><img src="img/accueil-1280-2.png" alt="Pied de page en clair"><figcaption>Le bas de page.</figcaption></figure>
+<figure class="ph"><img src="img/accueil-390.png" alt="Accueil en clair sur téléphone"><figcaption>Sur téléphone.</figcaption></figure>
+
+<h2>2. Explorer, une ligue, un match</h2>
+<figure class="ph"><img src="img/explorer-390.png" alt="Explorer en clair"><figcaption>Le sommaire d'Explorer.</figcaption></figure>
+<figure class="ph"><img src="img/ligue-390.png" alt="Page de la Ligue 1 en clair"><figcaption>La page d'une ligue.</figcaption></figure>
+<figure><img src="img/match-1280.png" alt="Page de match en clair"><figcaption>La page d'un match. La vignette et le lecteur de YouTube ne changent pas.</figcaption></figure>
+
+<h2>3. Les pages VPN</h2>
+<figure><img src="img/vpn-1280.png" alt="Page VPN en clair"><figcaption>« Ralenti &amp; VPN ».</figcaption></figure>
+
+<h2>4. Les choix faits</h2>
+<ul>
+<li><b>La palette :</b> fond blanc cassé légèrement vert, cartes blanches, texte presque noir. Le vert citron reste la couleur des boutons, avec leur texte foncé.</li>
+<li><b>Le vert citron ne sert plus de couleur de texte :</b> sur fond clair il serait illisible. Les mots en vert (« au même endroit », les scores, les petits titres) passent en vert foncé.</li>
+<li><b>Ce qui ne change pas :</b> les pastilles des ligues et des clubs, les drapeaux, les vignettes des vidéos, et le lecteur de YouTube, qu'on ne recouvre jamais.</li>
+<li><b>Les captures de l'appli restent sombres,</b> puisque l'appli de télé l'est.</li>
+<li><b>Le bouton :</b> un rond dans la barre du haut, à gauche de la langue, avec une lune en clair et un soleil en sombre. Un toucher bascule. Pas de troisième position « suivre l'appareil » : c'est le réglage de départ.</li>
+<li><b>Au premier chargement,</b> le site prend le thème de l'appareil (clair le jour sur un téléphone réglé ainsi, sombre sinon). Dès que tu touches le bouton, ton choix est gardé sur cet appareil, sans cookie.</li>
+<li><b>Pas d'éclair sombre puis clair :</b> le thème est posé avant que la page ne se dessine.</li>
+<li><b>Le logo :</b> le triangle reste vert citron et le nom passe en foncé. Sur blanc, le triangle ressort moins que sur noir ; à juger sur la maquette.</li>
+</ul>
+
+<h2>5. La portée</h2>
+<div class="tw"><table>
+<tr><th>Où</th><th>Proposition</th><th>Pourquoi</th></tr>
+<tr><td>Le site, les pages de match, les pages VPN</td><td>Clair et sombre, avec le bouton</td><td>C'est ta demande</td></tr>
+<tr><td>/web</td><td>Dans la foulée (la question ci-dessus)</td><td>Même barre, on y arrive depuis le site</td></tr>
+<tr><td>/tv, appli Android TV</td><td>Restent sombres</td><td>Une télé se regarde dans le noir ; toutes les applis de télé sont sombres</td></tr>
+<tr><td>Appli sur téléphone</td><td>Plus tard, si /web clair plaît</td><td>Elle suivrait le réglage du téléphone</td></tr>
+</table></div>
+<p>Cette maquette est une recoloration automatique : elle montre la direction, pas chaque détail. Web (t17) construira à partir des couleurs listées dans le dossier, et je relirai page par page avant de te demander ton accord pour la mise en ligne.</p>
+</main></body></html>
