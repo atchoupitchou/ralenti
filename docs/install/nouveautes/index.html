@@ -69,6 +69,8 @@ html[dir=rtl] ul { padding-left: 0; padding-right: 1.2em; }
        (the news page had no --gutter and 17 px text: the logo sat 20 px off, UX). */
     --gutter: clamp(1.1rem, .6rem + 2.5vw, 2.5rem);
     font-size: clamp(1rem, .94rem + .3vw, 1.125rem); line-height: 1.6; }
+  /* Its own keyboard outline, the site's: /web clears every outline (:focus) and the bar's links showed nothing (UX, 20 Dec 2026). */
+  .sb :is(a, summary, button):focus-visible { outline: 3px solid var(--accent-line); outline-offset: 3px; }
   .sb-row { max-width: 74rem; margin: 0 auto; box-sizing: border-box; min-height: 4.2rem; display: flex; align-items: center; gap: .6rem 1.5rem;
     padding: .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-right)) .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-left)); }
   /* The logo (12 Dec 2026, ux/logo/README.md): its feet on the letters' baseline, as tall as the capitals (0.8 of Big
