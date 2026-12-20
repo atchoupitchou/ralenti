@@ -251,6 +251,43 @@ def crawler() -> dict:
     return out
 
 
+# ---------- The index of matches ----------
+
+GHOSTS = [HOME / "git/youtube/.claude/worktrees/perimetre/perimetre/etudes/fantomes.json",  # scope's own copy
+          HERE.parent.parent / "perimetre/etudes/fantomes.json"]
+
+
+def index() -> dict:
+    """How each video finds its match, a league at a time (the user, 20 Dec 2026: « oui, page index »): the way and the
+    videos set aside from the crawler's index.json (state branch), matches and videos counted in the feed, ghost matches
+    from scope's survey (a league absent from it was not surveyed: None, never 0)."""
+    get = lambda u: json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "ralenti-admin"}), timeout=60).read())
+    idx = get("https://raw.githubusercontent.com/%s/state/index.json" % REPO)
+    feed = get("https://%s/feed.json" % SITE)
+    names = {"ao": "Open d’Australie"}  # not in the feed before its first match
+    names.update({x["key"]: x["name"] for x in feed.get("leagues", [])})
+    count = {}
+    for m in feed.get("matches", []):
+        c = count.setdefault(m.get("league"), [0, 0])
+        c[0] += 1
+        c[1] += len(m.get("videos") or [])
+    ghosts, ghosts_date = {}, None
+    path = next((p for p in GHOSTS if p.exists()), None)
+    if path:
+        g = json.loads(path.read_text())
+        ghosts, ghosts_date = g.get("ligues") or {}, g.get("date")
+    leagues = {}
+    for key, x in (idx.get("leagues") or {}).items():
+        g = ghosts.get(key)
+        leagues[key] = {"name": names.get(key, key), "mode": x.get("mode"), "rejected_7d": x.get("rejected_7d") or 0,
+                        "matches": count.get(key, [0, 0])[0], "videos": count.get(key, [0, 0])[1],
+                        "ghosts": g.get("surs") if g else None, "maybe": g.get("a_verifier") if g else None}
+    rejects = [{"league": names.get(r.get("league"), r.get("league")), "title": (r.get("title") or "")[:160], "seen": r.get("seen")}
+               for r in (idx.get("rejects") or [])[:400]]
+    return {"generated": idx.get("generated"), "leagues": leagues, "rejects": rejects, "rejects_total": idx.get("rejects_total"),
+            "ghosts_date": ghosts_date}
+
+
 # ---------- The roadmap ----------
 
 def cells(line: str) -> list:
@@ -377,6 +414,7 @@ def main(argv: list):
             "search": attempt("search console", lambda: search_console(today)),
             "crawler": attempt("crawler", crawler),
             "roadmap": attempt("roadmap", lambda: roadmap(today)),
+            "index": attempt("index", index),
             "errors": errors}
     html = page(data)
     if out:
