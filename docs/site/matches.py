@@ -934,8 +934,10 @@ def shared(text: str, ext: str) -> str:
 
 
 def page(title: str, description: str, canonical: str, body: str, ld: list[dict],
-         image: tuple[str, int, int] | None = None, paths: dict[str, str] | None = None) -> str:
-    """[image]: (url, width, height) for link previews; the site's picture without one."""
+         image: tuple[str, int, int] | None = None, paths: dict[str, str] | None = None,
+         share_title: str | None = None) -> str:
+    """[image]: (url, width, height) for link previews; the site's picture without one. [share_title]: the title
+    a link preview shows (og:title) when it must differ from the page's: a match page's, without the score."""
     image = image or ((SITE + SITE_IMAGE, 1200, 630) if SITE_IMAGE else None)
     body = MARK.sub(r'<time datetime="\1" data-f="\2">\3</time>', body)
     title, description = MARK.sub(r"\3", title), MARK.sub(r"\3", description)
@@ -995,7 +997,7 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
 {alt}<link rel="icon" href="/assets/icon.svg?v=124e2392" type="image/svg+xml">
 <link rel="icon" href="/assets/icon-32.png?v=124e2392" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=124e2392">
-<meta property="og:title" content="{e(title)}">
+<meta property="og:title" content="{e(share_title or title)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:type" content="website">
@@ -1241,14 +1243,16 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
 
     official = [v for v in m["videos"] if v.get("official")]
     if fr:
-        title = (f"{name}" + (f" ({s['home']}-{s['away']})" if s else "")
-                 + f", résumé vidéo{' officiel' if official else ''}, {d.day} {MONTHS[d.month - 1]} {d.year} · {lname}")
+        tail = f", résumé vidéo{' officiel' if official else ''}, {d.day} {MONTHS[d.month - 1]} {d.year} · {lname}"
+        title = f"{name}" + (f" ({s['home']}-{s['away']})" if s else "") + tail
+        share = name + tail
         desc = (f"Toutes les vidéos de {name}, {lname}, {long_date(d)} : {len(vids)} versions, leur langue, "
                 f"leur durée, et celles qui passent en France.")
     else:
         date = T("date", d=d.day, month=TEXTS[L]["months"][d.month - 1], y=d.year + TEXTS[L].get("era", 0))
         title = T("title_official" if official else "title", name=name, league=lname, date=date,
                   score=f" ({score(s['home'], s['away'])})" if s else "")
+        share = T("title_official" if official else "title", name=name, league=lname, date=date, score="")
         desc = T("desc", name=name, league=lname, date=long_date(d), n=len(vids))
 
     def info(v: dict) -> str:
@@ -1401,7 +1405,9 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
                    "embedUrl": f"https://www.youtube.com/embed/{v['id']}"})
     # The preview shows the version to watch first (else the first one): YouTube's largest
     # thumbnail (see probe_thumbnails), picked above.
-    return page(title, desc, url, body, ld, image)
+    # A link to a match page never tells the score (Threads, a message, a chat: « no score, ever », the user's rule
+    # for the account, 10 Dec 2026; seen by the user on a Threads card, 20 Dec 2026). Google's title keeps it.
+    return page(title, desc, url, body, ld, image, share_title=MARK.sub(r"\3", share))
 
 
 def home_url() -> str:
