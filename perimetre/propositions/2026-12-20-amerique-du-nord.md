@@ -110,3 +110,18 @@ Ce qu'on a déjà :
 - **Décision de l'utilisateur (20 déc.)** :
   - scores de la NHL : « Wikipédia » (plutôt que balldontlie payant ou une NHL sans score) ;
   - résumés NHL en français : « Oui », comme version française.
+
+## NHL par Wikipédia, mesures d'android (20 déc., branche nhl-wikipedia efaf0898, fermée)
+- **Ce qui est lu :** les 32 pages de saison, soit 1 344 matchs. Le classement vient du modèle
+  « 2026–27 NHL standings ».
+- **Fraîcheur, mesurée le 20 déc. vers 1 h UTC :**
+  - tous les scores sont là jusqu'au 9 déc. ;
+  - ensuite ils manquent de plus en plus : 12 sur 13 le 12 déc., 6 sur 8 le 17, 3 sur 9 le 19 ;
+  - cinq pages d'équipe n'avaient pas bougé depuis 8 à 10 jours.
+
+  Un score NHL peut donc manquer plusieurs jours.
+- **Fiabilité :** 5 désaccords entre deux pages sur 555 matchs joués. Dans le doute, pas de score.
+- **Coût :** 24 à 48 requêtes par jour à Wikipédia, rien sur le quota YouTube.
+- **Version française :** seuls « Canadiens » et « Sénateurs » ont été vus en français ; un nom
+  français inconnu est écarté.
+- **Les playoffs (avril) ne sont pas encore lus :** à prévoir avant mi-avril 2027.
