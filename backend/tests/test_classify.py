@@ -597,3 +597,13 @@ def test_the_womens_league_by_its_name():
     from highlights.classify import classify
     src = next(s for s in SOURCES_BY_KEY.values() if "ligue1" in s.leagues)
     assert classify("Une fin de match RENVERSANTE, le résumé de OM / Montpellier FC - Arkema Première Ligue 2026-27", src) is None
+
+
+def test_a_cup_by_its_turkish_name():
+    from highlights.catalog import SOURCES_BY_KEY
+    from highlights.classify import classify
+    a = classify("Nice - Toulouse | MAÇ ÖZETİ | Fransa Kupası Son 32 Turu - 2026/2027", SOURCES_BY_KEY["beintr"])
+    b = classify("Liverpool - Bournemouth - Maç Özeti - İngiltere Lig Kupası | Çeyrek Final", SOURCES_BY_KEY["ssport"])
+    assert (a.league, b.league) == ("cdf", "carabao")  # the cup's own game (the scope, 20 Dec 2026), not Ligue 1's
+    # another cup in Turkish, one we do not follow: no league game either
+    assert classify("Galatasaray - Fenerbahçe | MAÇ ÖZETİ | Ziraat Türkiye Kupası", SOURCES_BY_KEY["beintr"]) is None

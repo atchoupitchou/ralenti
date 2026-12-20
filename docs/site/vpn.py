@@ -106,7 +106,7 @@ TV_NAMES = {"android": "Android TV", "fire": "Fire TV", "apple": "Apple TV"}
 # The guide's texts (perimetre/textes/vpn.md). {placeholders} are filled from the feed.
 T = {
     "fr": dict(
-        title="VPN et résumés de foot : pourquoi certaines vidéos sont bloquées, et comment les voir",
+        title="VPN et résumés de sport : pourquoi certaines vidéos sont bloquées, et comment les voir",
         description="Les chaînes officielles réservent une partie de leurs résumés à certains pays. Ce qu’on voit "
                     "depuis ton pays, quand un VPN aide, et quelles offres marchent sur la TV.",
         h1="VPN et résumés : <em>ce qui s’ouvre chez toi</em>",

@@ -14,14 +14,27 @@ private val BUILT_IN = mapOf(
         "proleague", "gsl", "uel", "uecl", "unl", "saudi", "j1", "mls", "ligamx", "brasileirao", "lpf"),
 )
 
+/** Countries whose own leagues come before the big five in a preset. */
+private val HOME_FIRST = setOf("US", "CA")
+
 private val BUILT_IN_HOME = mapOf(
     "GB" to listOf("epl", "facup"), "ES" to listOf("laliga", "copadelrey"), "IT" to listOf("seriea", "coppaitalia"),
     "DE" to listOf("bundesliga", "pokal"), "FR" to listOf("ligue1", "cdf"), "TH" to listOf("thaileague"), "VN" to listOf("vleague"),
-    "MX" to listOf("ligamx"), "US" to listOf("mls", "nba"), "CA" to listOf("mls", "nba"), "BR" to listOf("brasileirao"),
+    "MX" to listOf("ligamx"), "US" to listOf("nfl", "nba", "nhl", "mls"), "CA" to listOf("nfl", "nba", "nhl", "mls"),
+    "BR" to listOf("brasileirao"),
     "AR" to listOf("lpf"), "PT" to listOf("ligaportugal"), "NL" to listOf("eredivisie"),
     "TR" to listOf("superlig"), "SA" to listOf("saudi"), "BE" to listOf("proleague"), "GR" to listOf("gsl"),
     "JP" to listOf("j1"),
 )
+
+/** North America's leagues (the user, 20 Dec 2026: « oui, un groupe Amérique du Nord »): one group in Settings, in
+ *  this order whatever their sport, and their games read away @ home. As /web's and /tv's NORTH_AMERICA. */
+val NORTH_AMERICA = listOf("nba", "nhl", "nfl")
+
+/** The leagues of [all] that make the « Amérique du Nord » group, in its order; none when only one is there (the
+ *  NBA alone stays with basketball, as before the NHL and the NFL). */
+fun <T> northAmerica(all: List<T>, key: (T) -> String): List<T> =
+    NORTH_AMERICA.mapNotNull { k -> all.firstOrNull { key(it) == k } }.takeIf { it.size > 1 }.orEmpty()
 
 /** [leagues]: the home rows in order. [added]: the country's leagues the preset itself lacks. */
 class PresetPlan(val leagues: List<String>, val added: List<String>)
@@ -47,7 +60,10 @@ fun presetLeagues(preset: String, feed: Feed?, country: String = deviceCountry()
     val home = ((feed?.homeLeagues?.takeIf { it.isNotEmpty() } ?: BUILT_IN_HOME)[country].orEmpty())
         .filter { known == null || it in known }
     val big = base.take(5)
-    val front = home.filter { it in big }
+    // The United States and Canada: their own leagues before the five big European ones (the user, 20 Dec 2026:
+    // « NFL, NBA, NHL, MLB (quand ça sera en place) et MLS »), so the NFL has its row on a TV's home, which shows
+    // eight; elsewhere a country's league leads only when it is one of the five.
+    val front = if (country in HOME_FIRST) home else home.filter { it in big }
     val leagues = (front + big + home + base.drop(5)).distinct()
     return PresetPlan(leagues, home.filter { it !in base })
 }

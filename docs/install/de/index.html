@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ralenti, alle Highlights deiner Spiele an einem Ort">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Ralenti", "url": "https://ralenti.app/de/", "applicationCategory": "SportsApplication", "operatingSystem": "Android TV, Google TV, Fire OS, Android, Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "inLanguage": "de", "description": "Nie mehr Kanal für Kanal suchen. Ralenti sammelt die Highlights, die Ligen und Sender auf YouTube veröffentlichen, für die Wettbewerbe, denen du folgst. Kostenlos, ohne Werbung, ohne Konto.", "publisher": {"@id": "https://ralenti.app/#org"}}, {"@context": "https://schema.org", "@type": "Organization", "@id": "https://ralenti.app/#org", "name": "Ralenti", "url": "https://ralenti.app/", "email": "contact@ralenti.app", "logo": "https://ralenti.app/assets/icon.svg"}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Ralenti", "url": "https://ralenti.app/de/", "applicationCategory": "SportsApplication", "operatingSystem": "Android TV, Google TV, Fire OS, Android, Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "inLanguage": "de", "description": "Nie mehr Kanal für Kanal suchen. Ralenti sammelt die Highlights, die Ligen und Sender auf YouTube veröffentlichen: Fußball, Basketball, Rugby und MMA, über 40 Wettbewerbe. Kostenlos, ohne Werbung, ohne Konto.", "publisher": {"@id": "https://ralenti.app/#org"}}, {"@context": "https://schema.org", "@type": "Organization", "@id": "https://ralenti.app/#org", "name": "Ralenti", "url": "https://ralenti.app/", "email": "contact@ralenti.app", "logo": "https://ralenti.app/assets/icon.svg"}]</script>
 <link rel="alternate" hreflang="fr" href="https://ralenti.app/">
 <link rel="alternate" hreflang="en" href="https://ralenti.app/en/">
 <link rel="alternate" hreflang="de" href="https://ralenti.app/de/">
@@ -136,6 +136,7 @@
   .card { background: var(--panel); border-radius: var(--radius); padding: 1.4rem 1.4rem .6rem; }
   .card p { color: var(--muted); font-size: 1rem; }
   .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin-top: 2rem; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin: 2rem 0 1.6rem; }
   figure { margin: 0; }
   figcaption { color: var(--muted); font-size: .95rem; margin-top: .6rem; }
   .split > div > p { color: var(--muted); max-width: 32rem; }
@@ -269,9 +270,9 @@
     html.mo .hero > .shot { animation: settle 1.6s cubic-bezier(.16, 1, .3, 1) .2s backwards; }
     @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
     @keyframes settle { from { opacity: 0; transform: scale(1.045); } to { opacity: 1; transform: none; } }
-    html.mo :is(main > section > *, .cards .card, .pair figure, .phones figure, .sport) { opacity: 0; transform: translateY(26px);
+    html.mo :is(main > section > *, .cards .card, .pair figure, .three figure, .sport) { opacity: 0; transform: translateY(26px);
       transition: opacity .9s cubic-bezier(.16, 1, .3, 1), transform .9s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 90ms); }
-    html.mo :is(main > section > *, .cards .card, .pair figure, .phones figure, .sport).in { opacity: 1; transform: none; }
+    html.mo :is(main > section > *, .cards .card, .pair figure, .three figure, .sport).in { opacity: 1; transform: none; }
   }
   /* The logo's signature, drawn by the script under the bar: the ball may rise a little above the logo and the ▶ comes
      in from above, inside the bar. */
@@ -550,7 +551,7 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
   <div class="hero split">
     <div>
       <h1>Alle Highlights deiner Spiele, <em>an einem Ort</em></h1>
-      <p class="lead">Nie mehr Kanal für Kanal suchen. Ralenti sammelt die Highlights, die Ligen und Sender auf YouTube veröffentlichen, für die Wettbewerbe, denen du folgst. Kostenlos, ohne Werbung, ohne Konto.</p>
+      <p class="lead">Nie mehr Kanal für Kanal suchen. Ralenti sammelt die Highlights, die Ligen und Sender auf YouTube veröffentlichen: Fußball, Basketball, Rugby und MMA, über 40 Wettbewerbe. Kostenlos, ohne Werbung, ohne Konto.</p>
       <div class="get">
         <div class="hv atv">
           <div class="actions"><a class="btn" href="../ralenti.apk">App herunterladen</a><a class="btn ghost" href="#installer">So wird’s installiert</a></div>
@@ -589,34 +590,25 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
     </div>
     <div class="pair">
       <figure><img class="shot" src="../assets/de/versions.jpg" alt="Die Versionen eines Spiels, von der besten für dich bis zur am wenigsten passenden" loading="lazy" width="1440" height="810"><figcaption>Alle Versionen eines Spiels, die beste für dich zuerst.</figcaption></figure>
-      <figure><img class="shot" src="../assets/de/reglages.jpg" alt="Die Wiedergabe-Einstellungen: Player, Auflösung, Untertitel" loading="lazy" width="1440" height="810"><figcaption>Die Videos laufen in der App, wenn der Kanal es erlaubt, sonst in YouTube. Ohne Untertitel, außer du willst sie, und in 1080p auf Android TV.</figcaption></figure>
+      <figure><img class="shot" src="../assets/de/reglages.jpg" alt="Die Wiedergabe-Einstellungen: Player, Auflösung, Untertitel" loading="lazy" width="1440" height="810"><figcaption>Die Videos laufen in der App, wenn der Kanal es erlaubt, sonst in YouTube. Du wählst die Auflösung und kannst die Ergebnisse ausblenden.</figcaption></figure>
     </div>
   </section>
 
   <section id="competitions">
     <h2>Die Wettbewerbe</h2>
-    <p class="measure muted">Fußball, Basketball, Rugby und MMA: 41 Wettbewerbe. Beim ersten Öffnen behält Ralenti die deines Landes; die anderen fügst du in den Einstellungen hinzu.</p>
+    <p class="measure muted">Fußball, Basketball, Rugby und MMA: über 40 Wettbewerbe, und es werden mehr. Beim ersten Öffnen behält Ralenti die deines Landes; die anderen fügst du in den Einstellungen hinzu.</p>
     <div class="sports"><div class="sport fb"><h3>Fußball <small>29</small></h3><div class="grp"><h4>Die großen Fünf</h4><ul><li><a href="match/epl/"><img class="fl" src="../assets/flags/gb-eng.svg" alt="" width="20" height="15">Premier League<i aria-hidden="true">›</i></a></li><li><a href="match/laliga/"><img class="fl" src="../assets/flags/es.svg" alt="" width="20" height="15">LaLiga<i aria-hidden="true">›</i></a></li><li><a href="match/seriea/"><img class="fl" src="../assets/flags/it.svg" alt="" width="20" height="15">Serie A<i aria-hidden="true">›</i></a></li><li><a href="match/bundesliga/"><img class="fl" src="../assets/flags/de.svg" alt="" width="20" height="15">Bundesliga<i aria-hidden="true">›</i></a></li><li><a href="match/ligue1/"><img class="fl" src="../assets/flags/fr.svg" alt="" width="20" height="15">Ligue 1<i aria-hidden="true">›</i></a></li></ul></div><div class="grp"><h4>Nationale Pokale</h4><ul><li><a href="match/cdf/"><img class="fl" src="../assets/flags/fr.svg" alt="" width="20" height="15">Coupe de France<i aria-hidden="true">›</i></a></li><li><a href="match/facup/"><img class="fl" src="../assets/flags/gb-eng.svg" alt="" width="20" height="15">FA Cup<i aria-hidden="true">›</i></a></li><li><a href="match/carabao/"><img class="fl" src="../assets/flags/gb-eng.svg" alt="" width="20" height="15">Carabao Cup<i aria-hidden="true">›</i></a></li><li><a href="match/copadelrey/"><img class="fl" src="../assets/flags/es.svg" alt="" width="20" height="15">Copa del Rey<i aria-hidden="true">›</i></a></li><li><a href="match/coppaitalia/"><img class="fl" src="../assets/flags/it.svg" alt="" width="20" height="15">Coppa Italia<i aria-hidden="true">›</i></a></li><li><a href="match/pokal/"><img class="fl" src="../assets/flags/de.svg" alt="" width="20" height="15">DFB-Pokal<i aria-hidden="true">›</i></a></li></ul></div><div class="grp"><h4>Europapokale und Nationalteams</h4><ul><li><a href="match/ucl/"><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Champions League<i aria-hidden="true">›</i></a></li><li><a href="match/uel/"><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Europa League<i aria-hidden="true">›</i></a></li><li><a href="match/uecl/"><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Conference League<i aria-hidden="true">›</i></a></li><li><a href="match/unl/"><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Nations League<i aria-hidden="true">›</i></a></li></ul></div><div class="grp"><h4>Übriges Europa</h4><ul><li><a href="match/eredivisie/"><img class="fl" src="../assets/flags/nl.svg" alt="" width="20" height="15">Eredivisie<i aria-hidden="true">›</i></a></li><li><a href="match/ligaportugal/"><img class="fl" src="../assets/flags/pt.svg" alt="" width="20" height="15">Liga Portugal<i aria-hidden="true">›</i></a></li><li><a href="match/superlig/"><img class="fl" src="../assets/flags/tr.svg" alt="" width="20" height="15">Süper Lig<i aria-hidden="true">›</i></a></li><li><img class="fl" src="../assets/flags/be.svg" alt="" width="20" height="15">Pro League</li><li><img class="fl" src="../assets/flags/gr.svg" alt="" width="20" height="15">Super League</li></ul></div><div class="grp"><h4>Amerika</h4><ul><li><img class="fl" src="../assets/flags/mx.svg" alt="" width="20" height="15">Liga MX</li><li><a href="match/mls/"><img class="fl" src="../assets/flags/us.svg" alt="" width="20" height="15">MLS<i aria-hidden="true">›</i></a></li><li><img class="fl" src="../assets/flags/ar.svg" alt="" width="20" height="15">Liga Profesional</li><li><a href="match/brasileirao/"><img class="fl" src="../assets/flags/br.svg" alt="" width="20" height="15">Brasileirão<i aria-hidden="true">›</i></a></li></ul></div><div class="grp"><h4>Asien und Naher Osten</h4><ul><li><a href="match/saudi/"><img class="fl" src="../assets/flags/sa.svg" alt="" width="20" height="15">Saudi Pro League<i aria-hidden="true">›</i></a></li><li><a href="match/j1/"><img class="fl" src="../assets/flags/jp.svg" alt="" width="20" height="15">J1 League<i aria-hidden="true">›</i></a></li><li><img class="fl" src="../assets/flags/th.svg" alt="" width="20" height="15">Thai League 1</li><li><img class="fl" src="../assets/flags/vn.svg" alt="" width="20" height="15">V.League 1</li><li><span class="fl" aria-hidden="true">🌏</span>ASEAN Cup</li></ul></div></div><div class="side"><div class="sport"><h3>Basketball <small>3</small></h3><ul><li><a href="match/nba/"><img class="fl" src="../assets/flags/us.svg" alt="" width="20" height="15">NBA<i aria-hidden="true">›</i></a></li><li><img class="fl" src="../assets/flags/fr.svg" alt="" width="20" height="15">Betclic Élite</li><li><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">EuroLeague</li></ul></div><div class="sport"><h3>Rugby <small>5</small></h3><ul><li><img class="fl" src="../assets/flags/fr.svg" alt="" width="20" height="15">Top 14</li><li><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Champions Cup</li><li><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Challenge Cup</li><li><span class="fl" aria-hidden="true">🌍</span>Six Nations</li><li><span class="fl" aria-hidden="true">🌍</span>Nations Championship</li></ul></div><div class="sport"><h3>MMA <small>4</small></h3><ul><li><a href="match/ufc/">UFC<i aria-hidden="true">›</i></a></li><li><a href="match/pfl/">PFL<i aria-hidden="true">›</i></a></li><li><a href="match/oktagon/">Oktagon<i aria-hidden="true">›</i></a></li><li><a href="match/cagewarriors/">Cage Warriors<i aria-hidden="true">›</i></a></li></ul></div></div></div>
   </section>
 
-  <section class="split">
-    <div>
-      <h2>Auch auf dem Handy</h2>
-      <p>Dieselbe App lässt sich auf einem Android-Handy installieren. Der Feed ordnet die Spiele nach Tag, mit einem Filter pro Liga und pro Format. Auf der Seite eines Spiels ist das Video oben und die anderen Versionen darunter. Dreh das Handy quer für den Vollbildmodus.</p>
+  <section id="explorer">
+    <h2>Jedes Spiel hat seine Seite</h2>
+    <p class="measure muted">In Entdecken hat jedes Spiel seine Seite: alle Versionen, ihre Länge, ihre Sprache und die Länder, in denen sie laufen. Pokale haben ihren Turnierbaum, MMA-Abende ihre Fight Card. In 14 Sprachen.</p>
+    <div class="three">
+      <figure><img class="shot" src="../assets/de/explorer_coupe.jpg" alt="" loading="lazy" width="960" height="600"><figcaption>Ein Pokal, Runde für Runde.</figcaption></figure>
+      <figure><img class="shot" src="../assets/de/explorer_match.jpg" alt="" loading="lazy" width="960" height="600"><figcaption>Ein Spiel und alle seine Versionen.</figcaption></figure>
+      <figure><img class="shot" src="../assets/de/explorer_combat.jpg" alt="" loading="lazy" width="960" height="600"><figcaption>Ein Kampf und sein Abend.</figcaption></figure>
     </div>
-    <div class="phones">
-      <figure><img class="shot" src="../assets/de/tel_fil.jpg" alt="Der Feed von Ralenti auf einem Handy" loading="lazy" width="540" height="1105"><figcaption>Der Feed, Tag für Tag.</figcaption></figure>
-      <figure><img class="shot" src="../assets/de/tel_match.jpg" alt="Die Seite eines Spiels auf einem Handy: das Video oben, die Versionen darunter" loading="lazy" width="540" height="1105"><figcaption>Ein Spiel und alle seine Versionen.</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="split flip web" id="web">
-    <div>
-      <h2>Die Web-Version, ohne Installation</h2>
-      <p>Auf einem Samsung- oder LG-Fernseher öffnest du den Browser und gibst <code>ralenti.app/tv</code> ein: Ralenti öffnet sich, mit der Fernbedienung. Auf einem iPhone, einem Handy oder einem Computer ist es <code>ralenti.app/web</code>.</p>
-      <div class="actions"><a class="btn" href="../web/">ralenti.app/web öffnen</a></div>
-    </div>
-    <a href="../web/" tabindex="-1"><img class="shot" src="../assets/de/web.jpg" alt="" loading="lazy" width="1440" height="900"></a>
+    <div class="actions"><a class="btn" href="match/">Entdecken öffnen</a></div>
   </section>
 
   <section id="installer">
@@ -690,7 +682,7 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
     </div>
   </section>
 </main>
-<div class="sg-box" data-v="t-f706c402bd" data-thanks="Danke! Wir sehen uns jeden Vorschlag an." data-error="Das Senden hat nicht geklappt. Versuch es gleich noch einmal." data-sending="Wird gesendet…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">Ein Übersetzungsfehler? Schlag etwas Besseres vor</button></p><dialog class="sg" aria-labelledby="sg-t" lang="de">
+<div class="sg-box" data-v="t-0c866bf1aa" data-thanks="Danke! Wir sehen uns jeden Vorschlag an." data-error="Das Senden hat nicht geklappt. Versuch es gleich noch einmal." data-sending="Wird gesendet…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">Ein Übersetzungsfehler? Schlag etwas Besseres vor</button></p><dialog class="sg" aria-labelledby="sg-t" lang="de">
   <form method="dialog" novalidate>
     <div class="sg-head"><h2 id="sg-t">Eine bessere Übersetzung vorschlagen</h2><button type="button" class="sg-x" aria-label="Schließen">×</button></div>
     <label>Der aktuelle Text (optional)<textarea name="current" dir="auto" maxlength="500" rows="2"></textarea></label>
@@ -797,7 +789,7 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
     const rank = list => list.forEach((el, i) => { el.style.setProperty("--i", Math.min(i, 4)); io.observe(el); });
     document.querySelectorAll("main > section").forEach(s => {
       rank([...s.children]);
-      s.querySelectorAll(".cards, .pair, .phones, .sports").forEach(g => rank([...g.querySelectorAll(":scope > .card, :scope > figure, :scope > .sport, :scope > .side > .sport")]));
+      s.querySelectorAll(".cards, .pair, .three, .sports").forEach(g => rank([...g.querySelectorAll(":scope > .card, :scope > figure, :scope > .sport, :scope > .side > .sport")]));
     });
   }
 </script>

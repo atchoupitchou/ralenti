@@ -337,3 +337,24 @@ def test_closed_until_its_publication(monkeypatch):
     except Exception:
         pass  # a job without network may fail; a missing name must not
     assert asked == []
+
+
+def test_a_schedule_that_breaks_does_not_stop_the_run(monkeypatch):
+    """One source's page changed its shape (a cup's Wikipedia page, 20 Dec 2026: TypeError in cups.parse) and the
+    whole feed run stopped: any error in a schedule's job is logged and the others go on."""
+    from highlights import schedules
+    def boom(*a, **k):
+        raise TypeError("normalize() argument 2 must be str, not None")
+    monkeypatch.setattr(schedules.cups, "games", boom)
+    for name in ("mls", "saudi", "j1", "superlig", "euroleague", "ao", "nba"):
+        if hasattr(schedules, name):
+            monkeypatch.setattr(schedules, name, boom)
+    monkeypatch.setattr(mma, "games", boom)
+    monkeypatch.setattr(schedules, "_get", boom)  # no network in a test
+    monkeypatch.delenv("BALLDONTLIE_KEY", raising=False)
+    db = sqlite3.connect(":memory:")
+    db.row_factory = sqlite3.Row
+    from highlights.matches import ensure_schema
+    ensure_schema(db)
+    db.execute("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)")
+    schedules.fetch(db, 1797700000)

@@ -54,7 +54,18 @@ def load(path: Path = TABLE) -> dict[str, list[str]]:
     return out
 
 
-BADGES = load()
+def north_america() -> dict[str, list[str]]:
+    """The NHL's and the NFL's teams, until scope's table has them (teams.BADGE_COLOURS): the key's code as the
+    abbreviation, the same contrast rule."""
+    from .teams import BADGE_COLOURS
+    out = {}
+    for key, (c1, c2, *ring) in BADGE_COLOURS.items():
+        text = c2 if contrast(c1, c2) >= 3 else max(("#000000", "#FFFFFF"), key=lambda c: contrast(c1, c))
+        out[key] = [key.split(":", 1)[1], c1, text, ring[0] if ring else c2]
+    return out
+
+
+BADGES = {**north_america(), **load()}  # scope's entry wins
 
 
 def with_badge(league: str, code: str, name: str) -> list[str]:

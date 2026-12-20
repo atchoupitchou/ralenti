@@ -47,7 +47,7 @@ T = {
         about_desc="Une appli gratuite, sans publicité et sans compte, qui rassemble les résumés officiels publiés sur YouTube.",
         what_t="Ralenti, c’est quoi ?",
         what="Une appli gratuite, sans publicité et sans compte, qui rassemble les <b>résumés officiels</b> de football, "
-             "de basket et de rugby publiés sur YouTube. Elle les range par match et par journée, et lance la version "
+             "de basket, de rugby et de MMA publiés sur YouTube. Elle les range par match et par journée, et lance la version "
              "qui te convient : dans ta langue, visible dans ton pays.",
         official_t="Uniquement des sources officielles",
         official="Ralenti ne montre que des vidéos publiées par les ligues, les clubs et les chaînes qui ont les droits. "
@@ -101,7 +101,7 @@ T = {
         about_desc="A free app, without ads or an account, that gathers the official highlights published on YouTube.",
         what_t="What is Ralenti?",
         what="A free app, without ads or an account, that gathers the <b>official highlights</b> of football, "
-             "basketball and rugby published on YouTube. It sorts them by game and by matchday, and plays the version "
+             "basketball, rugby and MMA published on YouTube. It sorts them by game and by matchday, and plays the version "
              "that suits you: in your language, watchable in your country.",
         official_t="Only official sources",
         official="Ralenti only shows videos published by the leagues, the clubs and the channels that hold the rights. "
@@ -155,7 +155,7 @@ T = {
         about_desc="Eine kostenlose App ohne Werbung und ohne Konto, die die offiziellen Highlights von YouTube sammelt.",
         what_t="Was ist Ralenti?",
         what="Eine kostenlose App ohne Werbung und ohne Konto, die die <b>offiziellen Highlights</b> aus Fußball, "
-             "Basketball und Rugby von YouTube sammelt. Sie ordnet sie nach Spiel und Spieltag und startet die Version, "
+             "Basketball, Rugby und MMA von YouTube sammelt. Sie ordnet sie nach Spiel und Spieltag und startet die Version, "
              "die zu dir passt: in deiner Sprache, in deinem Land abspielbar.",
         official_t="Nur offizielle Quellen",
         official="Ralenti zeigt nur Videos, die Ligen, Vereine und Sender mit den Rechten veröffentlicht haben. Nie eine "
@@ -212,7 +212,7 @@ T = {
         about_desc="Una app gratuita, sin anuncios y sin cuenta, que reúne los resúmenes oficiales publicados en YouTube.",
         what_t="¿Qué es Ralenti?",
         what="Una app gratuita, sin anuncios y sin cuenta, que reúne los <b>resúmenes oficiales</b> de fútbol, "
-             "baloncesto y rugby publicados en YouTube. Los ordena por partido y por jornada, y pone la versión que te "
+             "baloncesto, rugby y MMA publicados en YouTube. Los ordena por partido y por jornada, y pone la versión que te "
              "conviene: en tu idioma, visible en tu país.",
         official_t="Solo fuentes oficiales",
         official="Ralenti solo muestra vídeos publicados por las ligas, los clubes y las cadenas que tienen los "
@@ -266,7 +266,7 @@ T = {
         about_desc="Un’app gratuita, senza pubblicità e senza account, che raccoglie gli highlights ufficiali pubblicati su YouTube.",
         what_t="Cos’è Ralenti?",
         what="Un’app gratuita, senza pubblicità e senza account, che raccoglie gli <b>highlights ufficiali</b> di "
-             "calcio, basket e rugby pubblicati su YouTube. Li ordina per partita e per giornata, e avvia la versione "
+             "calcio, basket, rugby e MMA pubblicati su YouTube. Li ordina per partita e per giornata, e avvia la versione "
              "giusta per te: nella tua lingua, visibile nel tuo paese.",
         official_t="Solo fonti ufficiali",
         official="Ralenti mostra solo video pubblicati dalle leghe, dai club e dai canali che hanno i diritti. Mai copie, "
@@ -319,7 +319,7 @@ T = {
         about_desc="Uma app gratuita, sem publicidade e sem conta, que reúne os resumos oficiais publicados no YouTube.",
         what_t="O que é o Ralenti?",
         what="Uma app gratuita, sem publicidade e sem conta, que reúne os <b>resumos oficiais</b> de futebol, "
-             "basquetebol e râguebi publicados no YouTube. Organiza-os por jogo e por jornada, e põe a versão que te "
+             "basquetebol, râguebi e MMA publicados no YouTube. Organiza-os por jogo e por jornada, e põe a versão que te "
              "convém: na tua língua, visível no teu país.",
         official_t="Só fontes oficiais",
         official="O Ralenti só mostra vídeos publicados pelas ligas, pelos clubes e pelos canais que têm os direitos. "
@@ -371,8 +371,8 @@ T = {
         about_title="Sobre o Ralenti",
         about_desc="Um app gratuito, sem anúncios e sem conta, que reúne os resumos oficiais publicados no YouTube.",
         what_t="O que é o Ralenti?",
-        what="Um app gratuito, sem anúncios e sem conta, que reúne os <b>resumos oficiais</b> de futebol, basquete e "
-             "rúgbi publicados no YouTube. Ele organiza tudo por jogo e por rodada, e toca a versão certa para você: no "
+        what="Um app gratuito, sem anúncios e sem conta, que reúne os <b>resumos oficiais</b> de futebol, basquete, "
+             "rúgbi e MMA publicados no YouTube. Ele organiza tudo por jogo e por rodada, e toca a versão certa para você: no "
              "seu idioma, disponível no seu país.",
         official_t="Só fontes oficiais",
         official="O Ralenti só mostra vídeos publicados pelas ligas, pelos clubes e pelos canais que têm os direitos. "
@@ -425,7 +425,7 @@ T = {
         about_desc="Een gratis app, zonder reclame en zonder account, die de officiële samenvattingen van YouTube verzamelt.",
         what_t="Wat is Ralenti?",
         what="Een gratis app, zonder reclame en zonder account, die de <b>officiële samenvattingen</b> van voetbal, "
-             "basketbal en rugby van YouTube verzamelt. Ze ordent ze per wedstrijd en per speelronde, en start de versie "
+             "basketbal, rugby en MMA van YouTube verzamelt. Ze ordent ze per wedstrijd en per speelronde, en start de versie "
              "die bij je past: in jouw taal, te zien in jouw land.",
         official_t="Alleen officiële bronnen",
         official="Ralenti toont alleen video’s van de competities, clubs en zenders die de rechten hebben. Nooit een "
@@ -477,7 +477,7 @@ T = {
         about_title="Ralenti hakkında",
         about_desc="YouTube’da yayınlanan resmî özetleri bir araya getiren ücretsiz, reklamsız ve hesapsız bir uygulama.",
         what_t="Ralenti nedir?",
-        what="YouTube’da yayınlanan futbol, basketbol ve ragbi <b>resmî özetlerini</b> bir araya getiren ücretsiz, "
+        what="YouTube’da yayınlanan futbol, basketbol, ragbi ve MMA <b>resmî özetlerini</b> bir araya getiren ücretsiz, "
              "reklamsız ve hesapsız bir uygulama. Onları maça ve haftaya göre sıralar ve sana uyan sürümü açar: senin "
              "dilinde, ülkende izlenebilir.",
         official_t="Yalnızca resmî kaynaklar",
@@ -536,7 +536,7 @@ T = {
         about_desc="Μια δωρεάν εφαρμογή, χωρίς διαφημίσεις και χωρίς λογαριασμό, που συγκεντρώνει τις επίσημες περιλήψεις του YouTube.",
         what_t="Τι είναι το Ralenti;",
         what="Μια δωρεάν εφαρμογή, χωρίς διαφημίσεις και χωρίς λογαριασμό, που συγκεντρώνει τις <b>επίσημες "
-             "περιλήψεις</b> ποδοσφαίρου, μπάσκετ και ράγκμπι από το YouTube. Τις οργανώνει ανά αγώνα και αγωνιστική, "
+             "περιλήψεις</b> ποδοσφαίρου, μπάσκετ, ράγκμπι και MMA από το YouTube. Τις οργανώνει ανά αγώνα και αγωνιστική, "
              "και παίζει την έκδοση που σου ταιριάζει: στη γλώσσα σου, διαθέσιμη στη χώρα σου.",
         official_t="Μόνο επίσημες πηγές",
         official="Το Ralenti δείχνει μόνο βίντεο που ανεβάζουν οι λίγκες, οι σύλλογοι και τα κανάλια με τα δικαιώματα. "
@@ -586,7 +586,7 @@ T = {
         about_title="حول Ralenti",
         about_desc="تطبيق مجاني، بلا إعلانات ولا حساب، يجمع الملخصات الرسمية المنشورة على YouTube.",
         what_t="ما هو Ralenti؟",
-        what="تطبيق مجاني، بلا إعلانات ولا حساب، يجمع <b>الملخصات الرسمية</b> لكرة القدم وكرة السلة والرغبي "
+        what="تطبيق مجاني، بلا إعلانات ولا حساب، يجمع <b>الملخصات الرسمية</b> لكرة القدم وكرة السلة والرغبي وMMA "
              "المنشورة على YouTube. يرتّبها حسب المباراة والجولة، ويشغّل النسخة التي تناسبك: بلغتك، ومتاحة "
              "للمشاهدة في بلدك.",
         official_t="مصادر رسمية فقط",
@@ -636,7 +636,7 @@ T = {
         about_title="Ralentiについて",
         about_desc="YouTubeで公開された公式ハイライトをまとめる、無料で広告なし、アカウント不要のアプリ。",
         what_t="Ralentiとは？",
-        what="YouTubeで公開されたサッカー、バスケットボール、ラグビーの<b>公式ハイライト</b>をまとめる、無料で広告なし、"
+        what="YouTubeで公開されたサッカー、バスケットボール、ラグビー、MMAの<b>公式ハイライト</b>をまとめる、無料で広告なし、"
              "アカウント不要のアプリです。試合と節ごとに整理し、あなたに合ったものを再生します：あなたの言語で、あなたの国で見られるものを。",
         official_t="公式のものだけ",
         official="Ralentiは、権利を持つリーグ、クラブ、チャンネルが公開した動画だけを表示します。コピーや海賊版のリンクは一切ありません。"
@@ -685,7 +685,7 @@ T = {
         about_title="เกี่ยวกับ Ralenti",
         about_desc="แอปฟรี ไม่มีโฆษณา ไม่ต้องมีบัญชี ที่รวมไฮไลต์ทางการที่เผยแพร่บน YouTube",
         what_t="Ralenti คืออะไร",
-        what="แอปฟรี ไม่มีโฆษณา ไม่ต้องมีบัญชี ที่รวม<b>ไฮไลต์ทางการ</b>ของฟุตบอล บาสเกตบอล และรักบี้ที่เผยแพร่บน YouTube "
+        what="แอปฟรี ไม่มีโฆษณา ไม่ต้องมีบัญชี ที่รวม<b>ไฮไลต์ทางการ</b>ของฟุตบอล บาสเกตบอล รักบี้ และ MMA ที่เผยแพร่บน YouTube "
              "จัดเรียงตามแมตช์และนัด แล้วเปิดเวอร์ชันที่เหมาะกับคุณ: เป็นภาษาของคุณ และดูได้ในประเทศของคุณ",
         official_t="แหล่งทางการเท่านั้น",
         official="Ralenti แสดงเฉพาะวิดีโอที่ลีก สโมสร และช่องที่ถือลิขสิทธิ์เผยแพร่ ไม่มีคลิปก๊อปปี้ ไม่มีลิงก์เถื่อน "
@@ -737,7 +737,7 @@ T = {
         about_desc="Ứng dụng miễn phí, không quảng cáo, không cần tài khoản, tập hợp video tóm tắt chính thức trên YouTube.",
         what_t="Ralenti là gì?",
         what="Một ứng dụng miễn phí, không quảng cáo, không cần tài khoản, tập hợp <b>video tóm tắt chính thức</b> bóng "
-             "đá, bóng rổ và bóng bầu dục đăng trên YouTube. Ứng dụng sắp xếp theo trận và theo vòng đấu, và mở phiên "
+             "đá, bóng rổ, bóng bầu dục và MMA đăng trên YouTube. Ứng dụng sắp xếp theo trận và theo vòng đấu, và mở phiên "
              "bản hợp với bạn: bằng ngôn ngữ của bạn, xem được ở quốc gia của bạn.",
         official_t="Chỉ nguồn chính thức",
         official="Ralenti chỉ hiện video do các giải đấu, câu lạc bộ và kênh có bản quyền đăng. Không bao giờ có bản "

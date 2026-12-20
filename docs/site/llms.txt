@@ -1,8 +1,8 @@
 # Ralenti
 
-> Ralenti is a free app that gathers official sports highlights published on YouTube by leagues, clubs and broadcasters (football, basketball, rugby), match by match. It runs on Android TV, Google TV, Fire TV, Android phones and in any browser (ralenti.app/web, and ralenti.app/tv on a smart TV), in $languages languages, with no account and no ads. It only shows official videos, never pirated content, and tells viewers which version of each highlight plays in their country.
+> Ralenti is a free app that gathers official sports highlights published on YouTube by leagues, clubs and broadcasters (football, basketball, rugby, MMA), match by match. It runs on Android TV, Google TV, Fire TV, Android phones and in any browser (ralenti.app/web, and ralenti.app/tv on a smart TV), in $languages languages, with no account and no ads. It only shows official videos, never pirated content, and tells viewers which version of each highlight plays in their country.
 
-Ralenti covers $competitions competitions, among them the Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, the UEFA Champions League, Europa League and Conference League, the Eredivisie, Liga Portugal, the Saudi Pro League, the Süper Lig, the Belgian Pro League, the Greek Super League, MLS, Liga MX, Argentina's Liga Profesional, the Brasileirão, Japan's J1 League, the NBA, the EuroLeague, the Top 14 and European rugby cups. Highlights are usually available a few hours after the final whistle.
+Ralenti covers $competitions+ competitions, among them the Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, the UEFA Champions League, Europa League and Conference League, the Eredivisie, Liga Portugal, the Saudi Pro League, the Süper Lig, the Belgian Pro League, the Greek Super League, MLS, Liga MX, Argentina's Liga Profesional, the Brasileirão, Japan's J1 League, the NBA, the EuroLeague, the Top 14 and European rugby cups, the national cups of England, France, Germany, Italy and Spain (FA Cup, Carabao Cup, Coupe de France, DFB-Pokal, Coppa Italia, Copa del Rey), and in MMA the UFC, the PFL, Oktagon and Cage Warriors. Highlights are usually available a few hours after the final whistle.
 
 ## Watch
 - [Web app](https://ralenti.app/web/): highlights in the browser, on a computer or a phone
@@ -10,7 +10,7 @@ Ralenti covers $competitions competitions, among them the Premier League, LaLiga
 - [Install on Android TV, Google TV or Fire TV](https://ralenti.app/en/): download with the Downloader app, step by step
 
 ## Match pages
-- [All matches](https://ralenti.app/match/): one page per game with every official highlight, its length, its language and the countries where it plays
+- [All matches](https://ralenti.app/match/): one page per game with every official highlight, its length, its language and the countries where it plays; cups have their bracket, MMA events their fight card
 - [Match sitemap](https://ralenti.app/sitemap-matches.xml)
 - [All matches, in English](https://ralenti.app/en/match/): the same pages in English, saying where each version plays
 - [Match sitemap, English](https://ralenti.app/sitemap-matches-en.xml)
