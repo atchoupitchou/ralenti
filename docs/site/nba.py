@@ -134,23 +134,23 @@ CSS = """
   font: 800 13px/1 "Big Shoulders", Impact, sans-serif; letter-spacing: .06em; flex: none; }
 .tri.big { min-width: 0; padding: 0 .3em; font-size: 30px; line-height: 1.25; border-radius: 8px; vertical-align: .12em; margin-inline-end: .35em; }
 .nba .r { grid-template-columns: 3rem 1fr 4.6rem 1fr 3.2rem; }
-.tabs { display: inline-flex; gap: .2rem; padding: .25rem; border: 1px solid #ffffff24; border-radius: 99px; margin: 1rem 0 .2rem; flex-wrap: wrap; }
-.tabs button { font: 600 .88rem/1 Barlow, system-ui, sans-serif; padding: .5rem .95rem; border-radius: 99px; border: 0; background: none; color: #dfe7e2; cursor: pointer; }
-.tabs button.on { background: var(--accent); color: var(--bg); } .tabs button[disabled] { cursor: default; color: #dfe7e2; }
+.tabs { display: inline-flex; gap: .2rem; padding: .25rem; border: 1px solid color-mix(in srgb, var(--ink) 14.12%, transparent); border-radius: 99px; margin: 1rem 0 .2rem; flex-wrap: wrap; }
+.tabs button { font: 600 .88rem/1 Barlow, system-ui, sans-serif; padding: .5rem .95rem; border-radius: 99px; border: 0; background: none; color: var(--ink2); cursor: pointer; }
+.tabs button.on { background: var(--accent); color: var(--on-accent); } .tabs button[disabled] { cursor: default; color: var(--ink2); }
 .tabs button small { font-weight: 400; color: var(--muted); font-size: .78rem; }
 .st { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.6rem; margin-top: .6rem; }
 .st h3 { font: 800 1.2rem/1.1 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; margin: .4rem 0 .5rem; }
 .st ol { list-style: none; margin: 0; padding: 0; }
 .st li a { display: grid; grid-template-columns: 1.8rem auto 1fr auto; align-items: center; gap: .7rem; padding: .45rem .25rem;
-  border-bottom: 1px solid var(--panel); color: #fff; text-decoration: none; font-size: .95rem; }
-.st li a:hover { background: var(--panel); } .st li i { font-style: normal; color: var(--muted); font-size: .85rem; }
-.st li em { font-style: normal; color: #c9d3cd; font-variant-numeric: tabular-nums; }
-.st li:nth-child(6), .st li:nth-child(10) { border-bottom: 1.5px dashed #ffffff55; }
+  border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; font-size: .95rem; }
+.st li a:hover { background: var(--pill); } .st li i { font-style: normal; color: var(--muted); font-size: .85rem; }
+.st li em { font-style: normal; color: var(--ink3); font-variant-numeric: tabular-nums; }
+.st li:nth-child(6), .st li:nth-child(10) { border-bottom: 1.5px dashed color-mix(in srgb, var(--ink) 33.33%, transparent); }
 .stn { color: var(--muted); font-size: .85rem; max-width: 46rem; line-height: 1.5; margin: .3rem 0 0; }
 .qt { border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 0; width: auto; }
 .qt th, .qt td { padding: .15rem .55rem; text-align: center; border: 0; font-size: .9rem; }
 .qt th { color: var(--muted); font-weight: 600; } .qt td:first-child, .qt th:first-child { text-align: start; padding-inline-start: 0; }
-.qt td:last-child { font-weight: 700; color: #fff; }
+.qt td:last-child { font-weight: 700; color: var(--ink); }
 .tmsub { color: var(--muted); margin: .1rem 0 0; }
 @media (max-width: 40rem) { .nba .r { grid-template-columns: 2.4rem 1fr 3.9rem 1fr 1.8rem; } .st { grid-template-columns: 1fr; } }
 """
