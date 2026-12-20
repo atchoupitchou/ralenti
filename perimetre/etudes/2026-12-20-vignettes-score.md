@@ -90,3 +90,8 @@ championnats n'en ont pas : Brasileirão, Pro League, Liga MX, LPF et Top 14.
     vidéo que celle mise en avant ;
   - la mise en ligne se fera de nuit, dès que l'orchestrateur relaie le oui de l'utilisateur.
 - **20 déc., l'utilisateur, relayé par l'orchestrateur :** « oui aux deux », pour l'image sans score et pour le changement IndexNow. Android publie de nuit.
+- **En ligne le 20 déc.** (main 67ccafd5, cache purgé). Vérifié sur
+  `/match/bundesliga/2026-12-20-schalke-gladbach/` : l'image de partage vient d'AIS Play, sans
+  score, et la vidéo lue n'a pas changé.
+- **Pour chaque nouvelle chaîne :** donner son étiquette à android (t1q), qui la recopie dans
+  `docs/site/thumb_score.json`.
