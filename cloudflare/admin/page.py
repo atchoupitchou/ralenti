@@ -342,6 +342,8 @@ def index_block(data: dict) -> tuple:
     total, cards, tables = 0, "", ""
     for mode, title, note in MODES:
         rows = by.get(mode) or []
+        if not rows:  # a way no league uses any more says nothing (calendar without index, emptied on 20 Dec 2026)
+            continue
         surveyed = [x for x in rows if x["ghosts"] is not None]
         g = sum(x["ghosts"] for x in surveyed)
         total += g
