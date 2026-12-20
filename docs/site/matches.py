@@ -909,6 +909,31 @@ def thumbnail(vid: str) -> tuple[str, int, int]:
     return _THUMB_CACHE.get(vid) or (f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg", 480, 360)
 
 
+# Does a source write the final score on its thumbnails? True yes, False never, None by chance; scope reads the
+# channels and gives the labels (perimetre/etudes/2026-12-20-vignettes-score.json, copied here as it changes).
+THUMB_SCORE: dict = json.loads((Path(__file__).parent / "thumb_score.json").read_text(encoding="utf-8"))
+
+
+def share_candidates(videos: list[dict]) -> list[dict]:
+    """The videos whose thumbnail may be a shared link's picture: the one shown first when its source never writes
+    the score, else every video of the game from such a source, else the one shown first as before (the user,
+    20 Dec 2026, on what a shared link should show: « Sans le score »). A source not read yet counts as one that
+    may write it. The video played is not this function's business."""
+    top = best(videos) or (videos[0] if videos else None)
+    if not top:
+        return []
+    clean = [v for v in videos if THUMB_SCORE.get(v.get("src")) is False]
+    return [top] if top in clean or not clean else clean
+
+
+def share_picture(videos: list[dict]) -> tuple[str, int, int] | None:
+    """The picture of a link to a game's page: among share_candidates, the largest thumbnail, then the most seen."""
+    cands = share_candidates(videos)
+    if not cands:
+        return None
+    return thumbnail(max(cands, key=lambda v: (thumbnail(v["id"])[1], v.get("views") or 0))["id"])
+
+
 # The site's sharing picture (1200×630), when the install site has it; set by build().
 SITE_IMAGE: str | None = None
 
@@ -1362,8 +1387,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
     # Google's Events report wants a place and a date on every event (Search Console, 10 Dec 2026):
     # the game is described only where its stadium is known, and the league is no longer a second,
     # dateless event (superEvent). EventScheduled stays for played games: schema.org has no "played".
-    pic = top or (vids[0] if vids else None)
-    image = thumbnail(pic["id"]) if pic else None
+    image = share_picture(m["videos"])  # a thumbnail without the score when one of the game's sources has one
     event = None
     venue = m.get("stadium") or ({"name": NBA.arena(m)} if league == "nba" and NBA.arena(m) else None)
     if venue:
@@ -3921,7 +3945,7 @@ def mma_build(league: str, folder: Path, root: Path, urls: list) -> tuple[int, d
                               "videos": b["videos"], "checked": data.get("checked"), "mma": {"night": n, "bout": b}})
     if not any(mma_has(n) for n in nights):
         return 0, None
-    probe_thumbnails([(best(m["videos"]) or m["videos"][0])["id"] for m in games])
+    probe_thumbnails([v["id"] for m in games for v in share_candidates(m["videos"])])
     (root / league).mkdir(parents=True, exist_ok=True)
     (root / league / "index.html").write_text(mma_league_page(league, nights), encoding="utf-8")
     urls.append((f"{SITE}{P()}/match/{league}/", data.get("checked")))
@@ -4005,7 +4029,7 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
                     print(f"  {league}/{g['slug']}: mis de côté (une seule version)", file=sys.stderr)
             games.sort(key=lambda gm: gm[1]["date"], reverse=True)
         listed = [g for g, _ in games]
-        probe_thumbnails([(best(m["videos"]) or m["videos"][0])["id"] for _, m in games if m["videos"]])
+        probe_thumbnails([v["id"] for _, m in games for v in share_candidates(m["videos"])])
         cur_file = folder / "current.json"
         current = [nations_named(x) for x in load(cur_file)] if cur_file.exists() else []
         sch_file = folder / "schedule.json"
