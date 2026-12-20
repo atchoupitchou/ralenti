@@ -38,3 +38,4 @@ d'android (t1q).
 
 - 20 déc., décision de l'utilisateur rapportée par le périmètre (t1v), pas reçue par moi directement : « 1. oui, un groupe Amérique du Nord. 2. Oui. » Le périmètre lui demande s'il valide les maquettes, puis confie le travail.
 - 20 déc., l'utilisateur, sur l'ordre d'office aux États-Unis et au Canada : « NFL, NBA, NHL, MLB (quand ça sera en place) et MLS ». Confié à android (t1q, home_leagues) et web (t17, repli).
+- 20 déc., décisions rapportées par le périmètre (t1v) : scores de la NHL : « Wikipédia » ; résumés NHL en français comme version française : « Oui ». La page de match NHL perd donc le tableau « Par période » de la maquette (Wikipédia ne le donne pas) ; elle garde le score final, « prol. » ou « t.a.b. », la patinoire, le classement et le prochain match. Rien d'autre ne change.
