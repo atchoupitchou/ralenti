@@ -1,0 +1,130 @@
+<style>
+.ad{max-width:1180px;margin:0 auto;padding:16px 18px 60px;color:#e8efe9;font-size:15px;line-height:1.4}
+.ad *{box-sizing:border-box}
+.ad h1{font-size:26px;margin:0;display:flex;align-items:baseline;gap:10px}
+.ad h1 small{font:500 12px/1 inherit;font-family:Barlow,system-ui,sans-serif;letter-spacing:.08em;color:#b9f100;border:1px solid #b9f100;border-radius:20px;padding:3px 8px;text-transform:uppercase}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding-bottom:12px;border-bottom:1px solid #22302a;margin-bottom:6px}
+.maj{color:#9fb0a6;font-size:13px}.maj b{color:#e8efe9;font-weight:600}
+.jump{display:flex;gap:6px;overflow:auto;padding:10px 0 4px;position:sticky;top:0;background:#0a1711;z-index:2}
+.jump a{white-space:nowrap;text-decoration:none;color:#e8efe9;border:1px solid #26342d;border-radius:20px;padding:7px 12px;font-weight:600;font-size:13px;background:#131f1a}
+.jump a b{color:#ff8f7a;font-weight:700}
+.ad h2{font-size:22px;margin:30px 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ad h2 span{font:500 13px/1.3 Barlow,system-ui,sans-serif;color:#9fb0a6;text-transform:none;letter-spacing:0}
+.lede{color:#9fb0a6;margin:0 0 12px;font-size:14px}
+.card{background:#131f1a;border:1px solid #22302a;border-radius:14px;padding:14px}
+.dec{display:grid;gap:8px}
+.d{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:start}
+.d b{font-weight:600;font-size:16px}.d p{margin:0;color:#b9c4be;grid-column:1;font-size:14px}
+.age{font-size:12px;font-weight:700;border-radius:20px;padding:3px 9px;white-space:nowrap;background:#1d2b25;color:#cfd9d3;grid-row:1;grid-column:2}
+.age.old{background:#3a1814;color:#ffb3a5}
+.who{font-size:12px;color:#8a9b91;grid-column:1}
+.more{display:block;text-align:center;color:#b9f100;font-weight:600;padding:10px;border:1px dashed #2c3b33;border-radius:12px;font-size:14px}
+.late{border-color:#6b2a22;background:#1c1513}
+.late h3,.next h3{margin:0 0 8px;font:700 12px/1 Barlow,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#ffb3a5;display:flex;gap:6px;align-items:center}
+.next h3{color:#b9f100}
+.l{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:8px 0;border-top:1px solid #2b201d}
+.l:first-of-type{border-top:0}.l b{font-weight:600}.l small{grid-column:1;color:#b9a8a3;font-size:13px}
+.l em{font-style:normal;font-weight:700;color:#ffb3a5;font-size:13px;white-space:nowrap}
+.tl{position:relative;margin:0;padding:0 0 0 22px;list-style:none}
+.tl:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:#26342d}
+.tl li{position:relative;padding:7px 0}
+.tl li:before{content:"";position:absolute;left:-21px;top:13px;width:10px;height:10px;border-radius:50%;background:#0a1711;border:2px solid #b9f100}
+.tl li.m{padding:12px 0 2px;font:700 12px/1 Barlow,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a9b91}
+.tl li.m:before{display:none}
+.tl time{display:inline-block;min-width:74px;color:#b9f100;font-weight:700;font-size:13px}
+.tl b{font-weight:600}.tl small{display:block;color:#9fb0a6;font-size:13px;margin-left:78px}
+.grid{display:grid;gap:10px;align-items:start}
+.bigv{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bigv strong{font:700 54px/1 "Big Shoulders Display",Barlow,system-ui,sans-serif;color:#fff}
+.bigv span{color:#b9c4be}
+.meter{height:10px;border-radius:5px;background:#1d2b25;margin:10px 0 4px;position:relative}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:#b9f100}
+.meter.warn i{background:#f2b84b}.meter.bad i{background:#ff7a63}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:#8a9b91}
+.kpi h3{margin:0 0 6px;font:600 13px/1.2 Barlow,system-ui,sans-serif;color:#9fb0a6}
+.kpi .v{font:700 30px/1 "Big Shoulders Display",Barlow,system-ui,sans-serif;color:#fff}
+.kpi .v small{font:500 13px/1 Barlow,system-ui,sans-serif;color:#9fb0a6;margin-left:6px}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;margin-top:6px}
+.st.ok{color:#b9f100}.st.warn{color:#f2b84b}.st.bad{color:#ff9d8a}
+.bars{display:grid;gap:7px;margin-top:8px}
+.hb{display:grid;grid-template-columns:110px 1fr 34px;gap:8px;align-items:center;font-size:13px}
+.hb span{color:#cfd9d3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb i{height:8px;border-radius:0 4px 4px 0;background:#7fa61c;display:block}
+.hb b{text-align:right;font-weight:600}
+.days{display:flex;gap:4px;margin-top:8px}.days i{flex:1;height:22px;border-radius:4px;background:#24402a;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;color:#b9c4be}
+.days i.f{background:#5a231c;color:#ffd0c6;font-weight:700}
+svg.sp{width:100%;height:84px;display:block;margin-top:8px}
+.note{font-size:12px;color:#8a9b91;margin-top:6px}
+@media(min-width:900px){.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}.four{grid-template-columns:repeat(4,1fr)}.dec{grid-template-columns:1fr 1fr 1fr}.dec .more{grid-column:1/-1}}
+</style>
+<div class="ad">
+<div class="top"><h1>Ralenti <small>admin</small></h1><div class="maj">Mis à jour <b>il y a 12 min</b> · dim. 20 déc., 14 h 05</div></div>
+<nav class="jump"><a href="#">À décider <b>12</b></a><a href="#">Feuille de route <b>3 en retard</b></a><a href="#">Audience</a><a href="#">Robot</a></nav>
+
+<h2>À décider <span>12 sujets t’attendent, le plus ancien depuis 11 jours</span></h2>
+<div class="dec">
+ <div class="card d"><b>Amérique du Nord : publier ?</b><span class="age">aujourd’hui</span><p>NHL et NFL prêtes en version de test, relues par ux.</p><span class="who">demandé par android</span></div>
+ <div class="card d"><b>Play Store : créer le compte</b><span class="age">6 jours</span><p>Compte développeur (25 $, pièce d’identité) et 12 testeurs avec une télé.</p><span class="who">demandé par android</span></div>
+ <div class="card d"><b>Fire TV récentes : que dire ?</b><span class="age old">10 jours</span><p>Ralenti ne s’y installe pas. Prévenir sur le site, ou viser le magasin Amazon.</p><span class="who">demandé par périmètre</span></div>
+ <a class="more">Voir les 9 autres, du plus récent au plus ancien</a>
+</div>
+
+<h2>Feuille de route <span>tenue par l’orchestrateur</span></h2>
+<div class="grid two">
+ <div class="card late"><h3>⚠ En retard · 3</h3>
+  <div class="l"><b>Migrer la clé YouTube</b><em>3 jours de retard</em><small>prévu jeu. 17 déc. · android</small></div>
+  <div class="l"><b>Bilan du mode index</b><em>2 jours de retard</em><small>prévu ven. 18 déc. · périmètre</small></div>
+  <div class="l"><b>Appli Samsung hors store</b><em>sans nouvelle depuis 9 jours</em><small>en cours depuis le 10 déc. · web</small></div>
+ </div>
+ <div class="card next"><h3>Prochains objectifs</h3>
+  <ul class="tl">
+   <li class="m">Décembre</li>
+   <li><time>21 – 27</time><b>Audit de sécurité</b><small>android, web</small></li>
+   <li><time>mar. 22</time><b>Calendrier argentin, après le tirage</b><small>périmètre</small></li>
+   <li><time>mar. 29</time><b>Réponse de Proton attendue</b><small>toi</small></li>
+   <li class="m">Janvier</li>
+   <li><time>dim. 10</time><b>Tennis en version de test</b><small>android, web, ux</small></li>
+   <li><time>lun. 18</time><b>Open d’Australie : tennis public</b><small>ton oui</small></li>
+   <li class="m">Plus tard</li>
+   <li><time>février</time><b>K League 1 et le coréen</b><small>périmètre</small></li>
+   <li><time>1er mars</time><b>Vérification des développeurs Google</b><small>échéance fixée par Google</small></li>
+   <li><time>fin mars</time><b>MLB</b><small>avant : la taille du flux</small></li>
+  </ul>
+  <a class="more" style="margin-top:8px">14 sujets en cours · 6 sans date</a>
+ </div>
+</div>
+
+<h2>Audience <span>les semaines avant les jours</span></h2>
+<div class="grid two">
+ <div class="card"><div class="kpi"><h3>Appareils qui utilisent Ralenti, par jour</h3></div>
+  <div class="bigv"><strong>14</strong><span>en moyenne sur 7 jours · 16 hier</span></div>
+  <div class="meter"><i style="width:14%"></i></div><div class="scale"><span>0</span><span>seuil : 100 par jour</span></div>
+  <svg class="sp" viewBox="0 0 300 84" preserveAspectRatio="none" aria-label="Appareils par jour sur 30 jours"><line x1="0" x2="300" y1="6" y2="6" stroke="#5c6b62" stroke-dasharray="3 4"/><polyline fill="none" stroke="#b9f100" stroke-width="2" stroke-linejoin="round" points="0,78 10,77 20,78 30,76 40,77 50,75 60,76 70,74 80,75 90,74 100,72 110,73 120,74 130,72 140,71 150,72 160,70 170,72 180,71 190,69 200,70 210,71 220,69 230,70 240,68 250,70 260,69 270,67 280,70 290,69 300,68"/><circle cx="300" cy="68" r="4" fill="#b9f100" stroke="#131f1a" stroke-width="2"/></svg>
+  <div class="scale"><span>20 nov.</span><span>pointillé : 100</span><span>19 déc.</span></div>
+  <div class="note">Appli Android, /tv et /web réunis, sans tes télés de test ni les robots.</div>
+ </div>
+ <div class="grid">
+  <div class="grid two" style="grid-template-columns:1fr 1fr">
+   <div class="card kpi"><h3>Visites du site, par jour</h3><div class="v">47<small>sur 7 jours</small></div><div class="note">50 hier · 41 la semaine d’avant</div></div>
+   <div class="card kpi"><h3>Appli téléchargée</h3><div class="v">19<small>cette semaine</small></div><div class="note">23 la semaine d’avant</div></div>
+  </div>
+  <div class="card kpi"><h3>Google, 7 derniers jours connus <span style="font-weight:400">(jusqu’au 17 déc.)</span></h3><div class="v">6 480<small>affichages</small> &nbsp;112<small>clics</small></div>
+   <div class="bars"><div class="hb"><span>résumé psg</span><i style="width:100%"></i><b>21</b></div><div class="hb"><span>ralenti app</span><i style="width:67%"></i><b>14</b></div><div class="hb"><span>lecce inter résumé</span><i style="width:43%"></i><b>9</b></div></div>
+  </div>
+ </div>
+</div>
+<div class="grid three" style="margin-top:10px">
+ <div class="card kpi"><h3>D’où viennent les visites (7 jours)</h3><div class="bars"><div class="hb"><span>France</span><i style="width:100%"></i><b>148</b></div><div class="hb"><span>États-Unis</span><i style="width:36%"></i><b>53</b></div><div class="hb"><span>Allemagne</span><i style="width:20%"></i><b>29</b></div><div class="hb"><span>Thaïlande</span><i style="width:14%"></i><b>21</b></div><div class="hb"><span>Autres (31 pays)</span><i style="width:53%"></i><b>78</b></div></div></div>
+ <div class="card kpi"><h3>Par où elles arrivent</h3><div class="bars"><div class="hb"><span>Google</span><i style="width:100%"></i><b>121</b></div><div class="hb"><span>Adresse tapée</span><i style="width:80%"></i><b>97</b></div><div class="hb"><span>Threads</span><i style="width:38%"></i><b>46</b></div><div class="hb"><span>GitHub</span><i style="width:21%"></i><b>26</b></div><div class="hb"><span>Autres</span><i style="width:32%"></i><b>39</b></div></div></div>
+ <div class="card kpi"><h3>Pages les plus vues</h3><div class="bars"><div class="hb"><span>Accueil</span><i style="width:100%"></i><b>164</b></div><div class="hb"><span>/web</span><i style="width:63%"></i><b>103</b></div><div class="hb"><span>Explorer</span><i style="width:44%"></i><b>72</b></div><div class="hb"><span>Ligue 1</span><i style="width:23%"></i><b>38</b></div><div class="hb"><span>Ralenti &amp; VPN</span><i style="width:13%"></i><b>22</b></div></div></div>
+</div>
+
+<h2>Robot <span>les quatre limites des ajouts</span></h2>
+<div class="grid four">
+ <div class="card kpi"><h3>Quota YouTube du jour</h3><div class="v">4 120<small>sur 6 000</small></div><div class="meter"><i style="width:69%"></i></div><span class="st ok">✓ sous la limite</span><div class="note">remis à zéro à 9 h, heure de Paris</div></div>
+ <div class="card kpi"><h3>Durée d’un passage</h3><div class="v">4 min 10<small>sur 7 min</small></div><div class="meter"><i style="width:60%"></i></div><span class="st ok">✓ sous la limite</span><div class="note">le plus long sur 7 jours : 6 min 40</div></div>
+ <div class="card kpi"><h3>Taille du flux</h3><div class="v">1,54 Mo<small>sur 2 Mo</small></div><div class="meter warn"><i style="width:77%"></i></div><span class="st warn">▲ plus qu’un quart de marge</span><div class="note">+ 0,21 Mo depuis le 13 déc.</div></div>
+ <div class="card kpi"><h3>Passages en échec, 7 jours</h3><div class="v">2<small>sur 672</small></div><div class="days"><i>L</i><i>M</i><i>M</i><i>J</i><i>V</i><i class="f">S 2</i><i>D</i></div><span class="st bad">✕ samedi 19, 16 h 30 et 16 h 45</span></div>
+</div>
+<p class="note" style="margin-top:18px">Page privée, en lecture seule. Chiffres d’exemple sur cette maquette.</p>
+</div>

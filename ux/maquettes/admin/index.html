@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin privé : maquette</title><style>
+:root{color-scheme:light dark;--bg:#f6f7f5;--fg:#0A1610;--mut:#56615a;--card:#fff;--line:#dfe3df;--acc:#4d6b00;--old:#a33;--new:#1a7f37}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1511;--fg:#eef2ee;--mut:#9aa69e;--card:#16201b;--line:#26322b;--acc:#B6F000;--old:#ff8f8f;--new:#7ee08f}}
+body{margin:0;font:17px/1.6 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:920px;margin:0 auto;padding:36px 22px 70px}
+h1{font-size:1.7rem;line-height:1.25;margin:0 0 8px}h2{font-size:1.3rem;margin:46px 0 10px}h3{font-size:1.05rem;margin:26px 0 6px}
+p,li{max-width:70ch}.lead{color:var(--mut)}
+figure{margin:16px 0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0A1610}
+figure img{width:100%;display:block}figure.ph{max-width:390px}
+figcaption{background:var(--card);padding:10px 14px;font-size:.92rem;color:var(--mut)}
+.q{border-left:4px solid var(--acc);background:var(--card);padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:.92rem;margin:10px 0;min-width:560px}td,th{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.old{color:var(--old);text-decoration:line-through}.new{color:var(--new);font-weight:600}
+.gh{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:14px 0;font-size:.95rem}
+.gh .c{text-align:center}.gh table{min-width:0;width:100%}.gh code{font-size:.88em}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:0 .6em;font-size:.8rem;margin:2px;color:var(--mut)}
+.tag.n{border-color:var(--new);color:var(--new)}
+</style></head><body><main>
+<h1>Admin privé : maquette</h1>
+<p class="lead">Ta décision du 20 décembre, transmise par le périmètre (t1v) : « oui pour l'admin, lance les étapes 1 et 2 », et « je voudrais avoir une visualisation de la feuille de route, celle tenue par orchestre, avec les prochains objectifs, les projets en retard ». Voici la page, pensée pour le téléphone d'abord. Elle se lit seulement : aucun bouton ne change quoi que ce soit. Les chiffres sont des exemples, sauf les seuils.</p>
+<div class="q"><b>À trancher :</b><br>
+<b>1. « À décider » :</b> les trois sujets les plus récents d'abord, le reste replié. D'accord, ou préfères-tu les plus anciens en premier ?<br>
+<b>2. La feuille de route</b> en deux blocs, « En retard » puis une frise des prochaines dates, plutôt qu'un diagramme à barres qui ne tient pas sur un téléphone. D'accord ?</div>
+
+<h2>1. Sur téléphone, dans l'ordre de lecture</h2>
+<figure class="ph"><img src="img/tel-1.png" alt="Haut de la page"><figcaption>En tête : l'heure de mise à jour, quatre raccourcis, puis ce qui t'attend.</figcaption></figure>
+<figure class="ph"><img src="img/tel-2.png" alt="Feuille de route"><figcaption>La feuille de route : les retards en rouge, puis les prochaines dates.</figcaption></figure>
+<figure class="ph"><img src="img/tel-3.png" alt="Audience"><figcaption>L'audience : les appareils face au seuil de 100, puis le site et Google.</figcaption></figure>
+<figure class="ph"><img src="img/tel-4.png" alt="Robot"><figcaption>Le robot : les quatre limites qui commandent les ajouts.</figcaption></figure>
+
+<h2>2. Sur ordinateur</h2>
+<figure><img src="img/admin-1280.png" alt="La page entière sur ordinateur"><figcaption>La même page, en colonnes.</figcaption></figure>
+
+<h2>3. Les choix faits</h2>
+<ul>
+<li><b>« À décider » montre trois sujets,</b> pas douze. La feuille de route en compte douze aujourd'hui, certains depuis onze jours ; la ligne du titre dit combien attendent et depuis quand, et un sujet de plus de sept jours a sa pastille en rouge.</li>
+<li><b>Chaque sujet tient en un titre court et une phrase.</b> Les lignes de la feuille de route font aujourd'hui plusieurs centaines de caractères : l'orchestrateur (t1z) devra écrire pour chacune un titre d'environ 40 caractères et une date. C'est la seule demande nouvelle que cette maquette crée.</li>
+<li><b>« En retard » regroupe deux cas :</b> une échéance passée, ou un sujet en cours sans nouvelle depuis plus de sept jours.</li>
+<li><b>La frise ne montre que ce qui a une date ;</b> les sujets en cours et ceux sans date sont comptés et repliés.</li>
+<li><b>L'audience donne d'abord la moyenne sur sept jours,</b> le chiffre d'hier en petit : à 16 appareils par jour, un écart de 5 d'un jour à l'autre ne veut rien dire.</li>
+<li><b>Chaque limite du robot dit son état en mots</b> (« sous la limite », « plus qu'un quart de marge »), pas seulement en couleur.</li>
+<li><b>En tête, « Mis à jour il y a 12 min » :</b> si la machine qui fabrique la page est éteinte, cette ligne passe en rouge au-delà de deux heures.</li>
+</ul>
+
+<h2>4. Ce qui n'y est pas encore</h2>
+<ul>
+<li><b>Les brouillons pour X,</b> avec leur bouton « Publier » : prévus dans la proposition, ils viendront en troisième étape, une fois le ton réglé.</li>
+<li><b>Les revenus et les partenariats :</b> plus tard.</li>
+<li><b>La porte :</b> admin.ralenti.app n'existe pas encore. Quand web (t17) l'aura posée, je vérifierai sans être connecté qu'elle demande bien le code, avant qu'aucune donnée n'y soit mise.</li>
+</ul>
+</main></body></html>
