@@ -122,6 +122,13 @@ def _plain(s: str) -> str:
     s = re.sub(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>", "", s, flags=re.S)
     s = re.sub(r"<!--.*?-->", "", s, flags=re.S)
     s = re.sub(r"\{\{\s*(?:nowrap|nobr)\s*\|([^{}]*)\}\}", r"\1", s, flags=re.I)
+    # The French page's link to a club without its article yet: « {{Lien|trad=CO Les Ulis|fr=Club Omnisports des
+    # Ulis|texte=CO Les Ulis}} » reads « CO Les Ulis » (texte, else fr, else its first field).
+    def lien(m: re.Match) -> str:
+        f = [x.strip() for x in m.group(1).split("|")]
+        named = dict(x.split("=", 1) for x in f if "=" in x)
+        return named.get("texte") or named.get("fr") or next((x for x in f if "=" not in x), "")
+    s = re.sub(r"\{\{\s*lien\s*\|([^{}]*)\}\}", lien, s, flags=re.I)
     s = re.sub(r"\{\{[^{}]*\}\}", "", s)
     s = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", s)
     s = re.sub(r"\[https?://\S+\s*([^\]]*)\]", r"\1", s)
@@ -267,7 +274,8 @@ def parse(wikitext: str, cup: str, year: int) -> list[dict]:
             m = re.search(r"(\d+):(\d+)\s*i\.\s*E\.", res)
             pens = (int(m.group(1)), int(m.group(2))) if m else None
             aet = bool(re.search(r"n\.\s*V\.", res)) or bool(pens)
-        names = [x.get("name") or x.get("open") if x else "?" for x in (home, away)]
+        # A side written on the page with neither a club nor a text (a box half filled in): « ? », as an empty one
+        names = [(x.get("name") or x.get("open") if x else None) or "?" for x in (home, away)]
         gid = f"{year}-{stage}-{slug(names[0])}-{slug(names[1])}" + (f"-{leg}" if leg else "")
         if gid in seen:  # a replay, or the box written twice: the later one
             games[seen[gid]] = None

@@ -21,7 +21,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 
 from .catalog import HOME_LEAGUES, LANGUAGES, LEAGUES, PRESETS, SOURCES_BY_KEY, SHORT_NAMES
-from . import cups, mma
+from . import catalog, cups, mma
 from .classify import classify, team_name
 from .teams import TEAMS
 
@@ -29,7 +29,7 @@ FEED_VERSION = 1
 # What the feed keeps (trim, once rounds.annotate has numbered the games):
 # - each league and club cup, its last 4 rounds; a round is football-data.org's matchday or
 #   stage when known, else the week the games were played (a cup's round 1 stays until round 5);
-# - the NBA, two weeks;
+# - the NBA and the NHL, two weeks (the NFL as the leagues: its last 4 weeks);
 # - national teams' tournaments, the whole edition, until a month after its last game.
 ROUNDS_KEPT = 4
 NBA_DAYS = 14
@@ -53,9 +53,10 @@ def _classified_videos(db: sqlite3.Connection, since: int):
         "SELECT * FROM videos WHERE published>=? AND (live IS NULL OR live='none') "
         "ORDER BY published", (since,))
     ties = cards = None
+    closed = catalog.closed_leagues()
     for r in rows:
         src = SOURCES_BY_KEY.get(r["source"])
-        if src is None:
+        if src is None or (closed and src.leagues and set(src.leagues) <= closed):  # a league not published yet
             continue
         c = classify(r["title"], src, duration=r["duration"] if r["enriched"] else None,
                      audio_lang=r["audio_lang"],
@@ -95,7 +96,9 @@ _FOOTBALL_LEAGUES = {lg["key"] for lg in LEAGUES
 # Index mode (perimetre/methodes/index-des-matchs.md): in these competitions a game exists only as a fixture of
 # the organiser's schedule (schedules.py, ext_matches), and a video joins one only when it names both clubs and
 # comes out after the kickoff and less than INDEX_DAYS after it. The others still make games from the titles.
-INDEX_LEAGUES = {"uel", "uecl", "unl", "euroleague", "mls", "saudi", "j1", "superlig", "nba", "ao", *cups.CUPS}
+# The NFL too, once balldontlie's schedule is there (schedules.nfl). The NHL has no schedule we may read
+# (schedules.py): its games are made from its own channel's titles, which date them.
+INDEX_LEAGUES = {"uel", "uecl", "unl", "euroleague", "mls", "saudi", "j1", "superlig", "nba", "nfl", "ao", *cups.CUPS}
 MMA = set(mma.LEAGUES)  # fighters and nights, from the cards (mma.py)
 MMA_DAYS = 45  # the nights the feed keeps (a league holds one to four a month)
 TENNIS = {"ao"}  # players, not clubs: the draws give their names (schedules.ao), the titles spell them their way
@@ -237,6 +240,10 @@ def group_matches(items, index: dict | None = None, rejected: list | None = None
             key = (c.league, *sorted(c.teams), fx)
             m = open_matches.get(key)
             gap = 0  # the fixture is the game
+        elif c.day:  # the NHL's titles date the game: the same two teams two nights in a row are two games
+            key = (*key, c.day)
+            m = open_matches.get(key)
+            gap = 0
         else:
             m = open_matches.get(key)
             gap = r["published"] - m["date"] if m else 0
@@ -244,7 +251,7 @@ def group_matches(items, index: dict | None = None, rejected: list | None = None
         # Past six days, only a game already seen holds a late repost: a lone video (a debate nine days before,
         # « QUEM SERÁ O CAMPEÃO? ») would date the game by it.
         if m is None or gap > hours * 3600 or (gap > 6 * 24 * 3600 and len(m["videos"]) == 1):
-            day = datetime.fromtimestamp(r["published"], timezone.utc).strftime("%Y%m%d")
+            day = c.day or datetime.fromtimestamp(r["published"], timezone.utc).strftime("%Y%m%d")
             m = {
                 "id": f"{c.league}-{key[1]}-{key[2]}-{day}".lower().replace(":", "."),
                 "league": c.league,
@@ -259,6 +266,10 @@ def group_matches(items, index: dict | None = None, rejected: list | None = None
                 m["round"] = {"stage": found[3]}  # the draw's: rounds.annotate leaves tennis alone
             if fixture:  # the schedule knows who is at home, and when the game began
                 m["kickoff"], m["_home"] = fixture[1], fixture[2]
+            elif c.home:  # the NHL's and the NFL's own titles: « Away vs. Home »
+                m["_home"] = c.home
+            if c.md or (c.stage and c.home):  # the NFL's week or play-off round, as its title says it
+                m["round"] = {"stage": c.stage} if c.stage else {"md": c.md}
             open_matches[key] = m
             matches.append(m)
         if any(v["id"] == r["id"] for v in m["videos"]):
@@ -336,7 +347,7 @@ def trim(feed: dict, now: int) -> None:
     kept = []
     for lg, ms in by_league.items():
         ms.sort(key=lambda m: m["date"], reverse=True)
-        if lg == "nba":
+        if lg in ("nba", "nhl"):
             kept += [m for m in ms if m["date"] >= now - NBA_DAYS * 86400]
         elif lg in MMA:  # by the night's day, so that a night stays or goes whole
             kept += [m for m in ms if m["kickoff"] >= now - MMA_DAYS * 86400]

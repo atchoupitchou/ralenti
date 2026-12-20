@@ -165,7 +165,7 @@ internal fun languagesOf(state: UiState): List<Pair<String, String>> {
 // ---------- Pickers, shared by the first-run steps and Settings ----------
 
 /** The sports in the order the pickers list them; a sport not listed here comes after. */
-private val SPORT_ORDER = listOf("football", "basketball", "rugby", "tennis", "mma")
+private val SPORT_ORDER = listOf("football", "basketball", "hockey", "american_football", "rugby", "tennis", "mma")
 
 @Composable
 fun sportName(sport: String): String = when (sport) {
@@ -174,6 +174,8 @@ fun sportName(sport: String): String = when (sport) {
     "rugby" -> stringResource(R.string.sport_rugby)
     "tennis" -> stringResource(R.string.sport_tennis)
     "mma" -> stringResource(R.string.sport_mma)
+    "hockey" -> stringResource(R.string.sport_hockey)
+    "american_football" -> stringResource(R.string.sport_american_football)
     else -> sport.replaceFirstChar { it.uppercase() }
 }
 
@@ -201,7 +203,8 @@ internal class LeagueGroup(val label: String, val emoji: String?, val leagues: L
 
 /**
  * The checklist's groups: L'essentiel, then the other football by continent (Europe, Americas,
- * Middle East, Asia), then one group per other sport.
+ * Middle East, Asia), then « Amérique du Nord » (the NBA, the NHL, the NFL together, whatever their sport: the
+ * user, 20 Dec 2026), then one group per other sport with what is left (basketball: Betclic Élite, EuroLeague).
  */
 @Composable
 internal fun leagueGroups(state: UiState): List<LeagueGroup> {
@@ -213,7 +216,9 @@ internal fun leagueGroups(state: UiState): List<LeagueGroup> {
     val groups = mutableListOf<LeagueGroup>()
     if (ess.isNotEmpty()) groups += LeagueGroup(stringResource(R.string.group_big5), sportEmoji("football"), ess)
     for (c in Continent.entries) byContinent[c]?.let { groups += LeagueGroup(regionName(c), null, it) }
-    for ((sport, inSport) in sportsOf(leagues)) if (sport != "football")
+    val na = dev.highlights.tv.data.northAmerica(leagues) { it.key }
+    if (na.isNotEmpty()) groups += LeagueGroup(stringResource(R.string.group_north_america), null, na)
+    for ((sport, inSport) in sportsOf(leagues - na.toSet())) if (sport != "football")
         groups += LeagueGroup(sportName(sport), sportEmoji(sport), inSport)
     return groups
 }

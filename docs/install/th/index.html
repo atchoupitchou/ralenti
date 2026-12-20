@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ralenti ไฮไลท์ทุกแมตช์ที่คุณติดตาม รวมไว้ในที่เดียว">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Ralenti", "url": "https://ralenti.app/th/", "applicationCategory": "SportsApplication", "operatingSystem": "Android TV, Google TV, Fire OS, Android, Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "inLanguage": "th", "description": "ไม่ต้องไล่หาทีละช่องอีกต่อไป Ralenti รวบรวมไฮไลท์ที่ลีกและผู้ถ่ายทอดสดลงไว้บน YouTube สำหรับรายการที่คุณติดตาม ฟรี ไม่มีโฆษณา ไม่ต้องสมัครบัญชี", "publisher": {"@id": "https://ralenti.app/#org"}}, {"@context": "https://schema.org", "@type": "Organization", "@id": "https://ralenti.app/#org", "name": "Ralenti", "url": "https://ralenti.app/", "email": "contact@ralenti.app", "logo": "https://ralenti.app/assets/icon.svg"}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Ralenti", "url": "https://ralenti.app/th/", "applicationCategory": "SportsApplication", "operatingSystem": "Android TV, Google TV, Fire OS, Android, Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "inLanguage": "th", "description": "ไม่ต้องไล่หาทีละช่องอีกต่อไป Ralenti รวบรวมไฮไลท์ที่ลีกและผู้ถ่ายทอดสดลงไว้บน YouTube ทั้งฟุตบอล บาสเกตบอล รักบี้ และ MMA รวมกว่า 40 รายการ ฟรี ไม่มีโฆษณา ไม่ต้องสมัครบัญชี", "publisher": {"@id": "https://ralenti.app/#org"}}, {"@context": "https://schema.org", "@type": "Organization", "@id": "https://ralenti.app/#org", "name": "Ralenti", "url": "https://ralenti.app/", "email": "contact@ralenti.app", "logo": "https://ralenti.app/assets/icon.svg"}]</script>
 <link rel="alternate" hreflang="fr" href="https://ralenti.app/">
 <link rel="alternate" hreflang="en" href="https://ralenti.app/en/">
 <link rel="alternate" hreflang="de" href="https://ralenti.app/de/">
@@ -136,6 +136,7 @@
   .card { background: var(--panel); border-radius: var(--radius); padding: 1.4rem 1.4rem .6rem; }
   .card p { color: var(--muted); font-size: 1rem; }
   .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin-top: 2rem; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin: 2rem 0 1.6rem; }
   figure { margin: 0; }
   figcaption { color: var(--muted); font-size: .95rem; margin-top: .6rem; }
   .split > div > p { color: var(--muted); max-width: 32rem; }
@@ -269,9 +270,9 @@
     html.mo .hero > .shot { animation: settle 1.6s cubic-bezier(.16, 1, .3, 1) .2s backwards; }
     @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
     @keyframes settle { from { opacity: 0; transform: scale(1.045); } to { opacity: 1; transform: none; } }
-    html.mo :is(main > section > *, .cards .card, .pair figure, .phones figure, .sport) { opacity: 0; transform: translateY(26px);
+    html.mo :is(main > section > *, .cards .card, .pair figure, .three figure, .sport) { opacity: 0; transform: translateY(26px);
       transition: opacity .9s cubic-bezier(.16, 1, .3, 1), transform .9s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 90ms); }
-    html.mo :is(main > section > *, .cards .card, .pair figure, .phones figure, .sport).in { opacity: 1; transform: none; }
+    html.mo :is(main > section > *, .cards .card, .pair figure, .three figure, .sport).in { opacity: 1; transform: none; }
   }
   /* The logo's signature, drawn by the script under the bar: the ball may rise a little above the logo and the ▶ comes
      in from above, inside the bar. */
@@ -550,7 +551,7 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
   <div class="hero split">
     <div>
       <h1>ไฮไลท์ทุกแมตช์ของคุณ <em>รวมไว้ในที่เดียว</em></h1>
-      <p class="lead">ไม่ต้องไล่หาทีละช่องอีกต่อไป Ralenti รวบรวมไฮไลท์ที่ลีกและผู้ถ่ายทอดสดลงไว้บน YouTube สำหรับรายการที่คุณติดตาม ฟรี ไม่มีโฆษณา ไม่ต้องสมัครบัญชี</p>
+      <p class="lead">ไม่ต้องไล่หาทีละช่องอีกต่อไป Ralenti รวบรวมไฮไลท์ที่ลีกและผู้ถ่ายทอดสดลงไว้บน YouTube ทั้งฟุตบอล บาสเกตบอล รักบี้ และ MMA รวมกว่า 40 รายการ ฟรี ไม่มีโฆษณา ไม่ต้องสมัครบัญชี</p>
       <div class="get">
         <div class="hv atv">
           <div class="actions"><a class="btn" href="../ralenti.apk">ดาวน์โหลดแอป</a><a class="btn ghost" href="#installer">วิธีติดตั้ง</a></div>
@@ -589,34 +590,25 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
     </div>
     <div class="pair">
       <figure><img class="shot" src="../assets/th/versions.jpg" alt="เวอร์ชันต่าง ๆ ของแมตช์ เรียงจากที่เหมาะกับคุณที่สุด" loading="lazy" width="1440" height="810"><figcaption>ทุกเวอร์ชันของแมตช์ เวอร์ชันที่เหมาะกับคุณที่สุดขึ้นก่อน</figcaption></figure>
-      <figure><img class="shot" src="../assets/th/reglages.jpg" alt="การตั้งค่าการเล่น: เครื่องเล่น ความละเอียด คำบรรยาย" loading="lazy" width="1440" height="810"><figcaption>วิดีโอเล่นในแอปเมื่อช่องอนุญาต ไม่เช่นนั้นจะเปิดใน YouTube ไม่มีคำบรรยายถ้าคุณไม่ต้องการ และความละเอียด 1080p บน Android TV</figcaption></figure>
+      <figure><img class="shot" src="../assets/th/reglages.jpg" alt="การตั้งค่าการเล่น: เครื่องเล่น ความละเอียด คำบรรยาย" loading="lazy" width="1440" height="810"><figcaption>วิดีโอเล่นในแอปเมื่อช่องอนุญาต ไม่เช่นนั้นจะเปิดใน YouTube คุณเลือกความละเอียดได้ และซ่อนผลการแข่งขันได้</figcaption></figure>
     </div>
   </section>
 
   <section id="competitions">
     <h2>รายการแข่งขัน</h2>
-    <p class="measure muted">ฟุตบอล บาสเกตบอล รักบี้ และ MMA รวม 41 รายการ เมื่อเปิดครั้งแรก Ralenti จะเก็บรายการของประเทศคุณไว้ ส่วนรายการอื่นเพิ่มได้ในการตั้งค่า</p>
+    <p class="measure muted">ฟุตบอล บาสเกตบอล รักบี้ และ MMA รวมกว่า 40 รายการ และเพิ่มขึ้นเรื่อย ๆ เมื่อเปิดครั้งแรก Ralenti จะเก็บรายการของประเทศคุณไว้ ส่วนรายการอื่นเพิ่มได้ในการตั้งค่า</p>
     <div class="sports"><div class="sport fb"><h3>ฟุตบอล <small>29</small></h3><div class="grp"><h4>5 ลีกใหญ่</h4><ul><li><a href="match/epl/"><img class="fl" src="../assets/flags/gb-eng.svg" alt="" width="20" height="15">Premier League<i aria-hidden="true">›</i></a></li><li><a href="match/laliga/"><img class="fl" src="../assets/flags/es.svg" alt="" width="20" height="15">LaLiga<i aria-hidden="true">›</i></a></li><li><a href="match/seriea/"><img class="fl" src="../assets/flags/it.svg" alt="" width="20" height="15">Serie A<i aria-hidden="true">›</i></a></li><li><a href="match/bundesliga/"><img class="fl" src="../assets/flags/de.svg" alt="" width="20" height="15">Bundesliga<i aria-hidden="true">›</i></a></li><li><a href="match/ligue1/"><img class="fl" src="../assets/flags/fr.svg" alt="" width="20" height="15">Ligue 1<i aria-hidden="true">›</i></a></li></ul></div><div class="grp"><h4>ฟุตบอลถ้วยในประเทศ</h4><ul><li><a href="match/cdf/"><img class="fl" src="../assets/flags/fr.svg" alt="" width="20" height="15">Coupe de France<i aria-hidden="true">›</i></a></li><li><a href="match/facup/"><img class="fl" src="../assets/flags/gb-eng.svg" alt="" width="20" height="15">FA Cup<i aria-hidden="true">›</i></a></li><li><a href="match/carabao/"><img class="fl" src="../assets/flags/gb-eng.svg" alt="" width="20" height="15">Carabao Cup<i aria-hidden="true">›</i></a></li><li><a href="match/copadelrey/"><img class="fl" src="../assets/flags/es.svg" alt="" width="20" height="15">Copa del Rey<i aria-hidden="true">›</i></a></li><li><a href="match/coppaitalia/"><img class="fl" src="../assets/flags/it.svg" alt="" width="20" height="15">Coppa Italia<i aria-hidden="true">›</i></a></li><li><a href="match/pokal/"><img class="fl" src="../assets/flags/de.svg" alt="" width="20" height="15">DFB-Pokal<i aria-hidden="true">›</i></a></li></ul></div><div class="grp"><h4>ถ้วยยุโรปและทีมชาติ</h4><ul><li><a href="match/ucl/"><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Champions League<i aria-hidden="true">›</i></a></li><li><a href="match/uel/"><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Europa League<i aria-hidden="true">›</i></a></li><li><a href="match/uecl/"><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Conference League<i aria-hidden="true">›</i></a></li><li><a href="match/unl/"><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Nations League<i aria-hidden="true">›</i></a></li></ul></div><div class="grp"><h4>ยุโรปอื่น ๆ</h4><ul><li><a href="match/eredivisie/"><img class="fl" src="../assets/flags/nl.svg" alt="" width="20" height="15">Eredivisie<i aria-hidden="true">›</i></a></li><li><a href="match/ligaportugal/"><img class="fl" src="../assets/flags/pt.svg" alt="" width="20" height="15">Liga Portugal<i aria-hidden="true">›</i></a></li><li><a href="match/superlig/"><img class="fl" src="../assets/flags/tr.svg" alt="" width="20" height="15">Süper Lig<i aria-hidden="true">›</i></a></li><li><img class="fl" src="../assets/flags/be.svg" alt="" width="20" height="15">Pro League</li><li><img class="fl" src="../assets/flags/gr.svg" alt="" width="20" height="15">Super League</li></ul></div><div class="grp"><h4>อเมริกา</h4><ul><li><img class="fl" src="../assets/flags/mx.svg" alt="" width="20" height="15">Liga MX</li><li><a href="match/mls/"><img class="fl" src="../assets/flags/us.svg" alt="" width="20" height="15">MLS<i aria-hidden="true">›</i></a></li><li><img class="fl" src="../assets/flags/ar.svg" alt="" width="20" height="15">Liga Profesional</li><li><a href="match/brasileirao/"><img class="fl" src="../assets/flags/br.svg" alt="" width="20" height="15">Brasileirão<i aria-hidden="true">›</i></a></li></ul></div><div class="grp"><h4>เอเชียและตะวันออกกลาง</h4><ul><li><a href="match/saudi/"><img class="fl" src="../assets/flags/sa.svg" alt="" width="20" height="15">Saudi Pro League<i aria-hidden="true">›</i></a></li><li><a href="match/j1/"><img class="fl" src="../assets/flags/jp.svg" alt="" width="20" height="15">J1 League<i aria-hidden="true">›</i></a></li><li><img class="fl" src="../assets/flags/th.svg" alt="" width="20" height="15">Thai League 1</li><li><img class="fl" src="../assets/flags/vn.svg" alt="" width="20" height="15">V.League 1</li><li><span class="fl" aria-hidden="true">🌏</span>ASEAN Cup</li></ul></div></div><div class="side"><div class="sport"><h3>บาสเกตบอล <small>3</small></h3><ul><li><a href="match/nba/"><img class="fl" src="../assets/flags/us.svg" alt="" width="20" height="15">NBA<i aria-hidden="true">›</i></a></li><li><img class="fl" src="../assets/flags/fr.svg" alt="" width="20" height="15">Betclic Élite</li><li><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">EuroLeague</li></ul></div><div class="sport"><h3>รักบี้ <small>5</small></h3><ul><li><img class="fl" src="../assets/flags/fr.svg" alt="" width="20" height="15">Top 14</li><li><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Champions Cup</li><li><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Challenge Cup</li><li><span class="fl" aria-hidden="true">🌍</span>Six Nations</li><li><span class="fl" aria-hidden="true">🌍</span>Nations Championship</li></ul></div><div class="sport"><h3>MMA <small>4</small></h3><ul><li><a href="match/ufc/">UFC<i aria-hidden="true">›</i></a></li><li><a href="match/pfl/">PFL<i aria-hidden="true">›</i></a></li><li><a href="match/oktagon/">Oktagon<i aria-hidden="true">›</i></a></li><li><a href="match/cagewarriors/">Cage Warriors<i aria-hidden="true">›</i></a></li></ul></div></div></div>
   </section>
 
-  <section class="split">
-    <div>
-      <h2>บนมือถือก็ได้</h2>
-      <p>แอปเดียวกันติดตั้งบนมือถือ Android ได้ หน้าฟีดเรียงแมตช์ตามวัน มีตัวกรองตามลีกและตามรูปแบบ ในหน้าของแต่ละแมตช์ วิดีโออยู่ด้านบน เวอร์ชันอื่นอยู่ด้านล่าง หมุนมือถือเป็นแนวนอนเพื่อดูเต็มจอ</p>
+  <section id="explorer">
+    <h2>ทุกแมตช์มีหน้าของตัวเอง</h2>
+    <p class="measure muted">ใน “สำรวจ” ทุกแมตช์มีหน้าของตัวเอง: ทุกเวอร์ชัน ความยาว ภาษา และประเทศที่ดูได้ ฟุตบอลถ้วยมีสายการแข่งขัน อีเวนต์ MMA มีรายการคู่ชก รองรับ 14 ภาษา</p>
+    <div class="three">
+      <figure><img class="shot" src="../assets/th/explorer_coupe.jpg" alt="" loading="lazy" width="960" height="600"><figcaption>ฟุตบอลถ้วย ทีละรอบ</figcaption></figure>
+      <figure><img class="shot" src="../assets/th/explorer_match.jpg" alt="" loading="lazy" width="960" height="600"><figcaption>หนึ่งแมตช์กับทุกเวอร์ชัน</figcaption></figure>
+      <figure><img class="shot" src="../assets/th/explorer_combat.jpg" alt="" loading="lazy" width="960" height="600"><figcaption>หนึ่งไฟต์กับอีเวนต์ของมัน</figcaption></figure>
     </div>
-    <div class="phones">
-      <figure><img class="shot" src="../assets/th/tel_fil.jpg" alt="ฟีดของ Ralenti บนมือถือ" loading="lazy" width="540" height="1105"><figcaption>ฟีด เรียงวันต่อวัน</figcaption></figure>
-      <figure><img class="shot" src="../assets/th/tel_match.jpg" alt="หน้าของแมตช์บนมือถือ: วิดีโออยู่ด้านบน เวอร์ชันอื่นอยู่ด้านล่าง" loading="lazy" width="540" height="1105"><figcaption>หนึ่งแมตช์กับทุกเวอร์ชัน</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="split flip web" id="web">
-    <div>
-      <h2>เวอร์ชันเว็บ ไม่ต้องติดตั้ง</h2>
-      <p>บนทีวี Samsung หรือ LG เปิดเบราว์เซอร์แล้วพิมพ์ <code>ralenti.app/tv</code> Ralenti จะเปิดขึ้น ใช้รีโมตได้เลย บน iPhone โทรศัพท์ หรือคอมพิวเตอร์ ใช้ <code>ralenti.app/web</code></p>
-      <div class="actions"><a class="btn" href="../web/">เปิด ralenti.app/web</a></div>
-    </div>
-    <a href="../web/" tabindex="-1"><img class="shot" src="../assets/th/web.jpg" alt="" loading="lazy" width="1440" height="900"></a>
+    <div class="actions"><a class="btn" href="match/">เปิด “สำรวจ”</a></div>
   </section>
 
   <section id="installer">
@@ -690,7 +682,7 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
     </div>
   </section>
 </main>
-<div class="sg-box" data-v="t-fe7f988d09" data-thanks="ขอบคุณ! เราอ่านทุกข้อเสนอ" data-error="ส่งไม่สำเร็จ ลองใหม่อีกครั้งในอีกสักครู่" data-sending="กำลังส่ง…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">เจอคำแปลผิดไหม? เสนอคำแปลที่ดีกว่า</button></p><dialog class="sg" aria-labelledby="sg-t" lang="th">
+<div class="sg-box" data-v="t-ce7b1915a5" data-thanks="ขอบคุณ! เราอ่านทุกข้อเสนอ" data-error="ส่งไม่สำเร็จ ลองใหม่อีกครั้งในอีกสักครู่" data-sending="กำลังส่ง…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">เจอคำแปลผิดไหม? เสนอคำแปลที่ดีกว่า</button></p><dialog class="sg" aria-labelledby="sg-t" lang="th">
   <form method="dialog" novalidate>
     <div class="sg-head"><h2 id="sg-t">เสนอคำแปลที่ดีกว่า</h2><button type="button" class="sg-x" aria-label="ปิด">×</button></div>
     <label>ข้อความปัจจุบัน (ไม่บังคับ)<textarea name="current" dir="auto" maxlength="500" rows="2"></textarea></label>
@@ -797,7 +789,7 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
     const rank = list => list.forEach((el, i) => { el.style.setProperty("--i", Math.min(i, 4)); io.observe(el); });
     document.querySelectorAll("main > section").forEach(s => {
       rank([...s.children]);
-      s.querySelectorAll(".cards, .pair, .phones, .sports").forEach(g => rank([...g.querySelectorAll(":scope > .card, :scope > figure, :scope > .sport, :scope > .side > .sport")]));
+      s.querySelectorAll(".cards, .pair, .three, .sports").forEach(g => rank([...g.querySelectorAll(":scope > .card, :scope > figure, :scope > .sport, :scope > .side > .sport")]));
     });
   }
 </script>

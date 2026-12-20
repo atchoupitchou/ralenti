@@ -114,6 +114,7 @@
   .card { background: var(--panel); border-radius: var(--radius); padding: 1.4rem 1.4rem .6rem; }
   .card p { color: var(--muted); font-size: 1rem; }
   .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin-top: 2rem; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin: 2rem 0 1.6rem; }
   figure { margin: 0; }
   figcaption { color: var(--muted); font-size: .95rem; margin-top: .6rem; }
   .split > div > p { color: var(--muted); max-width: 32rem; }
@@ -233,9 +234,9 @@
     html.mo .hero > .shot { animation: settle 1.6s cubic-bezier(.16, 1, .3, 1) .2s backwards; }
     @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
     @keyframes settle { from { opacity: 0; transform: scale(1.045); } to { opacity: 1; transform: none; } }
-    html.mo :is(main > section > *, .cards .card, .pair figure, .phones figure, .sport) { opacity: 0; transform: translateY(26px);
+    html.mo :is(main > section > *, .cards .card, .pair figure, .three figure, .sport) { opacity: 0; transform: translateY(26px);
       transition: opacity .9s cubic-bezier(.16, 1, .3, 1), transform .9s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 90ms); }
-    html.mo :is(main > section > *, .cards .card, .pair figure, .phones figure, .sport).in { opacity: 1; transform: none; }
+    html.mo :is(main > section > *, .cards .card, .pair figure, .three figure, .sport).in { opacity: 1; transform: none; }
   }
   /* The logo's signature, drawn by the script under the bar: the ball may rise a little above the logo and the ▶ comes
      in from above, inside the bar. */
@@ -548,7 +549,7 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
 <main class="wrap doc">
 <h1><span lang="en">Ralenti</span> hakkında</h1>
 <h2><span lang="en">Ralenti</span> nedir?</h2>
-<p>YouTube’da yayınlanan futbol, basketbol ve ragbi <b>resmî özetlerini</b> bir araya getiren ücretsiz, reklamsız ve hesapsız bir uygulama. Onları maça ve haftaya göre sıralar ve sana uyan sürümü açar: senin dilinde, ülkende izlenebilir.</p>
+<p>YouTube’da yayınlanan futbol, basketbol, ragbi ve MMA <b>resmî özetlerini</b> bir araya getiren ücretsiz, reklamsız ve hesapsız bir uygulama. Onları maça ve haftaya göre sıralar ve sana uyan sürümü açar: senin dilinde, ülkende izlenebilir.</p>
 <h2>Yalnızca resmî kaynaklar</h2>
 <p>Ralenti yalnızca hakları olan liglerin, kulüplerin ve kanalların yayınladığı videoları gösterir. Asla kopya yok, asla korsan bağlantı yok. Bir özet başka bir ülkeye ayrılmışsa, Ralenti bunu aşmak yerine söyler.</p>
 <h2>Nerede kullanılır</h2>

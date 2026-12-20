@@ -357,4 +357,11 @@
     <string name="tennis_round_final">決賽</string>
     <string name="fmt_hl_short">短版精華</string>
     <string name="fmt_hl_long">長版精華</string>
+    <string name="group_north_america">北美</string>
+    <string name="sport_hockey">冰球</string>
+    <string name="sport_american_football">美式足球</string>
+    <string name="stage_wild_card">外卡賽</string>
+    <string name="stage_divisional">分區季後賽</string>
+    <string name="stage_conference">聯會冠軍賽</string>
+    <string name="stage_super_bowl">超級盃</string>
 </resources>

@@ -205,13 +205,16 @@ fun Context.dayLabel(epochSec: Long): String {
     }
 }
 
-/** "Matchday 13", "League phase · Matchday 5", "First round · Celtics – Heat", "Week of 1 December". */
+/** The NFL counts weeks, not matchdays: its « md » reads « Week 15 » (as /web and /tv). */
+fun weeksForMatchdays(league: dev.highlights.tv.data.League?) = league?.sport == "american_football"
+
+/** "Matchday 13", "League phase · Matchday 5", "First round · Celtics – Heat", "Week of 1 December", "Week 15". */
 fun Context.roundLabel(m: dev.highlights.tv.data.Match, league: dev.highlights.tv.data.League?): String {
     // MMA: the night and its day, « UFC 335 · SAM 12/12 », « Fight Night · SAM 5/12 » (UX: the whole bill would
     // repeat the names of the card below).
     m.event?.let { return nightName(it.name, league?.name) + " · " + matchDate(m) }
     val r = m.round
-    val md = r?.md?.let { getString(R.string.round_md, it) }
+    val md = r?.md?.let { getString(if (weeksForMatchdays(league)) R.string.round_week else R.string.round_md, it) }
     val stage = r?.stage?.let { s ->
         when (s) {
             "LEAGUE_STAGE" -> R.string.stage_league_stage
@@ -225,6 +228,10 @@ fun Context.roundLabel(m: dev.highlights.tv.data.Match, league: dev.highlights.t
             "CONF_SEMIS" -> R.string.stage_conf_semis
             "CONF_FINALS" -> R.string.stage_conf_finals
             "FINALS" -> R.string.stage_finals
+            "WILD_CARD" -> R.string.stage_wild_card  // the NFL's play-offs
+            "DIVISIONAL" -> R.string.stage_divisional
+            "CONFERENCE" -> R.string.stage_conference
+            "SUPER_BOWL" -> R.string.stage_super_bowl
             else -> null
         }?.let(::getString) ?: s
     } ?: r?.cup?.let { c ->  // a national cup before its round of 16: « 32es de finale », « 2e tour »
@@ -267,8 +274,9 @@ fun dayMonth(epochSec: Long, locale: Locale = dev.highlights.tv.data.digitsLocal
  *  right-to-left mark: Compose takes the direction from the first strong letter outside the isolates, and « vs »
  *  would turn the line left to right, the home team on the left. */
 /** The NBA writes the visitor first, « Lakers @ Timberwolves », as its thumbnails do (the user, 17 Dec 2026):
- *  the other way round reads as the fixture upside down. Every other competition keeps home, then away. */
-fun awayFirst(m: dev.highlights.tv.data.Match) = m.league == "nba"
+ *  the other way round reads as the fixture upside down. The NHL and the NFL as it (20 Dec 2026). Every other
+ *  competition keeps home, then away. */
+fun awayFirst(m: dev.highlights.tv.data.Match) = m.league in dev.highlights.tv.data.NORTH_AMERICA
 
 /** A game's two sides in the order they are written: 0 is the home side, 1 the visitor (Badges.of). */
 fun sides(m: dev.highlights.tv.data.Match) = if (awayFirst(m)) listOf(1, 0) else listOf(0, 1)

@@ -10,7 +10,20 @@ line below. Language codes are ISO 639-1; country is ISO 3166-1 alpha-2, or
 LATAM / INT for multi-country channels.
 """
 
+import os
 from dataclasses import dataclass, field
+
+# The NHL and the NFL (the user, 20 Dec 2026: « oui, un groupe Amérique du Nord »), built and waiting for their
+# publication (the user's yes). While False their channels are not read, their schedule is not fetched, and nothing
+# names them: LEAGUES, HOME_LEAGUES and so the feed and the site's counts are what they were before them.
+# True opens both; NORTH_AMERICA_OPEN=1 in the environment does it for a trial build.
+NORTH_AMERICA_OPEN = False or os.environ.get("NORTH_AMERICA_OPEN") == "1"
+# One summary per game on each league's own channel; their teams in teams.py, their titles in classify.north_america.
+NORTH_AMERICA = [
+    {"key": "nhl", "name": "NHL", "sport": "hockey", "color": "#111111"},
+    {"key": "nfl", "name": "NFL", "sport": "american_football", "color": "#013369"},
+]
+_NA_KEYS = [lg["key"] for lg in NORTH_AMERICA]
 
 LEAGUES = [
     {"key": "nba", "name": "NBA", "sport": "basketball", "color": "#1D428A"},
@@ -66,6 +79,8 @@ LEAGUES = [
     {"key": "oktagon", "name": "Oktagon", "sport": "mma", "color": "#F2A900"},
     {"key": "cagewarriors", "name": "Cage Warriors", "sport": "mma", "color": "#8B1E2D"},
 ]
+if NORTH_AMERICA_OPEN:
+    LEAGUES[1:1] = NORTH_AMERICA  # right after the NBA
 LEAGUE_KEYS = [lg["key"] for lg in LEAGUES]
 
 # The ready-made choices of Settings > Leagues, in the order of their home rows; "all" is every
@@ -83,6 +98,9 @@ PRESETS = {
               "mls", "ligamx", "brasileirao", "lpf"],
 }
 
+# The United States' and Canada's own order (the user, 20 Dec 2026: « NFL, NBA, NHL, MLB (quand ça sera en place) et
+# MLS »): the NFL first, so that it has its row on a TV's home, which shows eight.
+_NA_HOME = [k for k in ("nfl", "nba", "nhl", "mls") if NORTH_AMERICA_OPEN or k not in _NA_KEYS]
 # The country's own football league, by the device's country: one among the big five comes first,
 # any other is added to Essential and Scout right after the big five.
 # With it, the country's cup (the user, 19 Dec 2026: « oui pour l'arbre et la coupe de son pays par défaut »): the
@@ -90,7 +108,10 @@ PRESETS = {
 HOME_LEAGUES = {
     "GB": ["epl", "facup"], "ES": ["laliga", "copadelrey"], "IT": ["seriea", "coppaitalia"],
     "DE": ["bundesliga", "pokal"], "FR": ["ligue1", "cdf"],
-    "TH": ["thaileague"], "VN": ["vleague"], "MX": ["ligamx"], "US": ["mls", "nba"], "CA": ["mls", "nba"],
+    "TH": ["thaileague"], "VN": ["vleague"], "MX": ["ligamx"],
+    # The NHL and the NFL as the NBA (the user, 20 Dec 2026, to UX's second question: « Oui. »), once they are open.
+    "US": _NA_HOME,
+    "CA": _NA_HOME,
     "BR": ["brasileirao"], "AR": ["lpf"], "PT": ["ligaportugal"], "NL": ["eredivisie"],
     "TR": ["superlig"], "SA": ["saudi"], "BE": ["proleague"], "GR": ["gsl"],
     "JP": ["j1"],
@@ -148,6 +169,12 @@ SOURCES = [
     # --- English ---------------------------------------------------------
     Source("nba", "NBA", "UCWJ2lWNubArHWmf3FIHbfcQ", "en", "US", ("nba",), True),
     Source("pl", "Premier League", "UCG5qGWdu8nIRZqJ_GgDwQ-w", "en", "GB", ("epl",), True),
+    # The NHL's and the NFL's own channels: a summary of every game (« Islanders vs. Golden Knights | NHL Highlights |
+    # Dec 18, 2026 », 10 min; « San Francisco 49ers vs Los Angeles Chargers Highlights | 2026 NFL Season Week 15 »,
+    # 14 min) among lone goals, clips, shows, previews and whole games, all left out (classify.north_america).
+    # Playable everywhere, the NHL's but in Russia and Belarus (scope's AJOUTS, 20 Dec 2026).
+    Source("nhl", "NHL", "UCqFMzb-4AUf6WAIbl132QKA", "en", "US", ("nhl",), True),
+    Source("nfl", "NFL", "UCDVYQ4Zhbm3S2dlz7P1GBDg", "en", "US", ("nfl",), True),
     Source("skyfootball", "Sky Sports Football", "UCZ7wY7MRDSygp63HIEfdQZA", "en", "GB",
            ("bundesliga", "ligue1", "laliga", "seriea")),
     Source("skypl", "Sky Sports Premier League", "UCNAf1k0yIjyGu3k9BwAg3lg", "en", "GB", ("epl",)),
@@ -356,7 +383,21 @@ SOURCES_BY_KEY = {s.key: s for s in SOURCES}
 MMA_OPEN = True
 # Channels built and waiting for their publication (the user's yes): not read, so the feed holds nothing of them.
 PENDING_SOURCES = {"videoland", "dazntw"}
-LIVE_SOURCES = [s for s in SOURCES if (MMA_OPEN or not s.mma) and s.key not in PENDING_SOURCES]
+
+
+def closed_leagues() -> set:
+    """The leagues built and not published yet (NORTH_AMERICA_OPEN): the feed makes no game of them."""
+    return set() if NORTH_AMERICA_OPEN else set(_NA_KEYS)
+
+
+def live_sources() -> list:
+    """The channels the crawler reads: not MMA's while it is closed, nor those of closed leagues alone."""
+    closed = closed_leagues()
+    return [s for s in SOURCES if (MMA_OPEN or not s.mma) and s.key not in PENDING_SOURCES
+            and not (s.leagues and set(s.leagues) <= closed)]
+
+
+LIVE_SOURCES = live_sources()
 LANGUAGES = {"en": "English", "fr": "Français", "es": "Español", "de": "Deutsch", "it": "Italiano",
              "pt": "Português", "nl": "Nederlands", "tr": "Türkçe", "ar": "العربية",
              "th": "ไทย", "vi": "Tiếng Việt", "el": "Ελληνικά", "ja": "日本語", "zh": "中文"}

@@ -67,7 +67,7 @@ HOME = {"en": "GB", "de": "DE", "es": "ES", "it": "IT", "pt": "PT", "pt-BR": "BR
 
 T = {
     "en": dict(
-        title="VPNs and football highlights: why some videos are blocked, and how to watch them",
+        title="VPNs and sports highlights: why some videos are blocked, and how to watch them",
         description="Official channels keep some of their highlights for certain countries. What you can watch where "
                     "you are, when a VPN helps, and which offers work on a TV.",
         h1="VPNs and highlights: <em>what plays where you are</em>",
@@ -145,7 +145,7 @@ T = {
         back="The VPN guide", home="Home", legal="Legal notice", privacy="Privacy", about="About",
     ),
     "de": dict(
-        title="VPN und Fußball-Highlights: warum manche Videos gesperrt sind und wie du sie siehst",
+        title="VPN und Sport-Highlights: warum manche Videos gesperrt sind und wie du sie siehst",
         description="Offizielle Kanäle behalten einen Teil ihrer Highlights bestimmten Ländern vor. Was bei dir läuft, "
                     "wann ein VPN hilft und welche Angebote auf dem Fernseher funktionieren.",
         h1="VPN und Highlights: <em>was bei dir läuft</em>",
@@ -223,7 +223,7 @@ T = {
         back="Der VPN-Ratgeber", home="Startseite", legal="Impressum", privacy="Datenschutz", about="Über Ralenti",
     ),
     "es": dict(
-        title="VPN y resúmenes de fútbol: por qué algunos vídeos están bloqueados y cómo verlos",
+        title="VPN y resúmenes deportivos: por qué algunos vídeos están bloqueados y cómo verlos",
         description="Los canales oficiales reservan parte de sus resúmenes a ciertos países. Lo que puedes ver desde "
                     "tu país, cuándo ayuda un VPN y qué ofertas funcionan en la tele.",
         h1="VPN y resúmenes: <em>lo que se ve desde tu país</em>",
@@ -301,7 +301,7 @@ T = {
         back="La guía VPN", home="Inicio", legal="Aviso legal", privacy="Privacidad", about="Acerca de",
     ),
     "it": dict(
-        title="VPN e highlights di calcio: perché alcuni video sono bloccati e come vederli",
+        title="VPN e highlights sportivi: perché alcuni video sono bloccati e come vederli",
         description="I canali ufficiali riservano parte dei loro highlights ad alcuni paesi. Cosa vedi dal tuo paese, "
                     "quando serve una VPN e quali offerte funzionano sulla TV.",
         h1="VPN e highlights: <em>cosa vedi dove sei</em>",
@@ -379,7 +379,7 @@ T = {
         back="La guida VPN", home="Home", legal="Note legali", privacy="Privacy", about="Chi siamo",
     ),
     "pt": dict(
-        title="VPN e resumos de futebol: porque alguns vídeos estão bloqueados e como vê-los",
+        title="VPN e resumos de desporto: porque alguns vídeos estão bloqueados e como vê-los",
         description="Os canais oficiais reservam parte dos resumos a certos países. O que vês no teu país, quando uma "
                     "VPN ajuda e que ofertas funcionam na TV.",
         h1="VPN e resumos: <em>o que vês onde estás</em>",
@@ -457,7 +457,7 @@ T = {
         back="O guia VPN", home="Início", legal="Informação legal", privacy="Privacidade", about="Sobre",
     ),
     "pt-BR": dict(
-        title="VPN e melhores momentos de futebol: por que alguns vídeos são bloqueados e como assistir",
+        title="VPN e melhores momentos do esporte: por que alguns vídeos são bloqueados e como assistir",
         description="Os canais oficiais reservam parte dos resumos a alguns países. O que você vê no seu país, quando "
                     "uma VPN ajuda e quais ofertas funcionam na TV.",
         h1="VPN e resumos: <em>o que passa onde você está</em>",
@@ -535,7 +535,7 @@ T = {
         back="O guia de VPN", home="Início", legal="Aviso legal", privacy="Privacidade", about="Sobre",
     ),
     "nl": dict(
-        title="VPN en voetbalsamenvattingen: waarom sommige video’s geblokkeerd zijn en hoe je ze ziet",
+        title="VPN en sportsamenvattingen: waarom sommige video’s geblokkeerd zijn en hoe je ze ziet",
         description="Officiële kanalen houden een deel van hun samenvattingen voor bepaalde landen. Wat je ziet waar "
                     "je bent, wanneer een VPN helpt en welke aanbiedingen op de tv werken.",
         h1="VPN en samenvattingen: <em>wat bij jou speelt</em>",
@@ -771,7 +771,7 @@ T = {
         back="Ο οδηγός VPN", home="Αρχική", legal="Νομικές πληροφορίες", privacy="Απόρρητο", about="Σχετικά",
     ),
     "ar": dict(
-        title="الـVPN وملخصات كرة القدم: لماذا تُحجب بعض الفيديوهات، وكيف تشاهدها",
+        title="الـVPN والملخصات الرياضية: لماذا تُحجب بعض الفيديوهات، وكيف تشاهدها",
         description="تحتفظ القنوات الرسمية ببعض ملخصاتها لبلدان معيّنة. ما يمكنك مشاهدته حيث أنت، ومتى يفيد الـVPN، "
                     "وأي العروض تعمل على التلفزيون.",
         h1="الـVPN والملخصات: <em>ما يعمل حيث أنت</em>",
@@ -845,7 +845,7 @@ T = {
         back="دليل الـVPN", home="الرئيسية", legal="معلومات قانونية", privacy="الخصوصية", about="حول",
     ),
     "ja": dict(
-        title="VPNとサッカーのハイライト：見られない動画がある理由と、見る方法",
+        title="VPNとスポーツのハイライト：見られない動画がある理由と、見る方法",
         description="公式チャンネルはハイライトの一部を特定の国だけに公開しています。今いる国で何が見られるか、VPNが役立つとき、テレビで使えるサービス。",
         h1="VPNとハイライト：<wbr><em>今いる場所で<wbr>見られるもの</em>",
         why_t="一部のハイライトが<wbr>見られない理由",
@@ -915,7 +915,7 @@ T = {
         back="VPNガイド", home="ホーム", legal="運営者情報", privacy="プライバシー", about="Ralentiについて",
     ),
     "th": dict(
-        title="VPN กับไฮไลต์ฟุตบอล: ทำไมบางคลิปถูกบล็อก และดูได้อย่างไร",
+        title="VPN กับไฮไลต์กีฬา: ทำไมบางคลิปถูกบล็อก และดูได้อย่างไร",
         description="ช่องทางการสงวนไฮไลต์บางส่วนไว้ให้บางประเทศ ดูอะไรได้บ้างในที่ที่คุณอยู่ VPN ช่วยเมื่อไร "
                     "และบริการไหนใช้กับทีวีได้",
         h1="VPN กับไฮไลต์: <em>ดูอะไรได้ในที่ที่คุณอยู่</em>",
@@ -988,7 +988,7 @@ T = {
         back="คู่มือ VPN", home="หน้าแรก", legal="ข้อมูลทางกฎหมาย", privacy="ความเป็นส่วนตัว", about="เกี่ยวกับ",
     ),
     "vi": dict(
-        title="VPN và video tóm tắt bóng đá: vì sao một số video bị chặn, và cách xem",
+        title="VPN và video tóm tắt thể thao: vì sao một số video bị chặn, và cách xem",
         description="Các kênh chính thức chỉ dành một phần video tóm tắt cho một số quốc gia. Bạn xem được gì ở nơi "
                     "bạn ở, khi nào VPN có ích, và dịch vụ nào dùng được trên TV.",
         h1="VPN và video tóm tắt: <em>xem được gì ở nơi bạn ở</em>",

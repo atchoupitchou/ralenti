@@ -114,6 +114,7 @@
   .card { background: var(--panel); border-radius: var(--radius); padding: 1.4rem 1.4rem .6rem; }
   .card p { color: var(--muted); font-size: 1rem; }
   .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin-top: 2rem; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin: 2rem 0 1.6rem; }
   figure { margin: 0; }
   figcaption { color: var(--muted); font-size: .95rem; margin-top: .6rem; }
   .split > div > p { color: var(--muted); max-width: 32rem; }
@@ -233,9 +234,9 @@
     html.mo .hero > .shot { animation: settle 1.6s cubic-bezier(.16, 1, .3, 1) .2s backwards; }
     @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
     @keyframes settle { from { opacity: 0; transform: scale(1.045); } to { opacity: 1; transform: none; } }
-    html.mo :is(main > section > *, .cards .card, .pair figure, .phones figure, .sport) { opacity: 0; transform: translateY(26px);
+    html.mo :is(main > section > *, .cards .card, .pair figure, .three figure, .sport) { opacity: 0; transform: translateY(26px);
       transition: opacity .9s cubic-bezier(.16, 1, .3, 1), transform .9s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 90ms); }
-    html.mo :is(main > section > *, .cards .card, .pair figure, .phones figure, .sport).in { opacity: 1; transform: none; }
+    html.mo :is(main > section > *, .cards .card, .pair figure, .three figure, .sport).in { opacity: 1; transform: none; }
   }
   /* The logo's signature, drawn by the script under the bar: the ball may rise a little above the logo and the ▶ comes
      in from above, inside the bar. */
@@ -548,7 +549,7 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
 <main class="wrap doc">
 <h1>Sobre o Ralenti</h1>
 <h2>O que é o Ralenti?</h2>
-<p>Uma app gratuita, sem publicidade e sem conta, que reúne os <b>resumos oficiais</b> de futebol, basquetebol e râguebi publicados no YouTube. Organiza-os por jogo e por jornada, e põe a versão que te convém: na tua língua, visível no teu país.</p>
+<p>Uma app gratuita, sem publicidade e sem conta, que reúne os <b>resumos oficiais</b> de futebol, basquetebol, râguebi e MMA publicados no YouTube. Organiza-os por jogo e por jornada, e põe a versão que te convém: na tua língua, visível no teu país.</p>
 <h2>Só fontes oficiais</h2>
 <p>O Ralenti só mostra vídeos publicados pelas ligas, pelos clubes e pelos canais que têm os direitos. Nunca uma cópia, nunca uma ligação pirata. Quando um resumo está reservado a outro país, o Ralenti diz isso em vez de o contornar.</p>
 <h2>Onde o usar</h2>

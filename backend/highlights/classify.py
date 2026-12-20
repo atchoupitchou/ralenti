@@ -52,9 +52,15 @@ def _phrase_re(phrases) -> re.Pattern:
     return re.compile(rf"(?<![{_W}])(" + "|".join(re.escape(a) for a in alts) + rf")(?![{_W}])")
 
 
+# The NHL and the NFL are read on their own channels only, each against its own table (north_america): « Kings »,
+# « Jets », « Giants », « Rangers », « New York » never reach the titles of the NBA's or of football's channels.
+OWN_TITLES = ("nhl", "nfl")
+
 # alias -> [(league, team_key)]; "europe" holds the cup-only clubs, "nations" the national teams.
 _ALIASES: dict[str, list[tuple[str, str]]] = {}
 for _lg, _teams in [*TEAMS.items(), ("europe", EUROPE), ("nations", NATIONS)]:
+    if _lg in OWN_TITLES:
+        continue
     for _key, (_name, _aliases) in _teams.items():
         for _a in _aliases:
             _n = normalize(_a).strip()
@@ -317,6 +323,10 @@ class Classified:
     lang: str
     stage: str | None = None  # tennis: the round the title names (« Quarterfinal »), checked against the draw
     fixture: tuple | None = None  # MMA: the bout or the night found on the cards (mma.resolve): (id, kickoff, details)
+    # The NHL and the NFL (north_america), whose titles say more than the two teams:
+    md: int | None = None  # the NFL's week (« Week 15 »); its play-off round is in stage (« WILD_CARD »)
+    day: str | None = None  # the NHL's day of the game, as the title dates it (« Dec 18, 2026 »: "20261218")
+    home: str | None = None  # the home team's key: these titles put the visitors first (« Away vs. Home »)
 
 
 def season_start(now: datetime) -> int:
@@ -497,6 +507,84 @@ def mma(title: str, source: Source, duration: int | None) -> Classified | None:
     return Classified(league, (), fmt, source.lang, "NIGHT" if night else None)
 
 
+# The NHL's and the NFL's own channels (scope's AJOUTS, 20 Dec 2026; their uploads of 13 to 19 Dec 2026). A game's
+# summary is titled one way only, the visitors first:
+#   « Islanders vs. Golden Knights | NHL Highlights | Dec 18, 2026 »
+#   « Blackhawks vs. Senators | Global Series Germany | NHL Highlights | Dec 18, 2026 »
+#   « San Francisco 49ers vs Los Angeles Chargers Highlights | 2026 NFL Season Week 15 »
+#   « Tennessee Titans vs. Detroit Lions Game Highlights | NFL 2026 Season Week 14 »
+# Everything else goes: lone goals and plays, shows, previews (« … | 2026 Week 15 Game Preview »), endings (« Bills vs
+# Packers Week 14 Ending »), whole games (« Mahomes vs. Burrow! … FULL GAME | … »), the NHL's French summaries
+# (« Canadiens vs Sabres 18/12/26 | Faits saillants »: the scope asked for the English one only).
+_NA_ALIASES = {lg: {normalize(a).strip(): key for key, (_name, aliases) in TEAMS[lg].items() for a in aliases}
+               for lg in OWN_TITLES}
+_NA_ALIAS_RE = {lg: _phrase_re(al) for lg, al in _NA_ALIASES.items()}
+_NA_REJECT_RE = _phrase_re(["preview", "preseason", "pre season", "pro bowl", "all star", "throwback", "full game",
+                            "mic d up", "micd up", "rookie", "prospect", "prospects", "draft", "combine"])
+_NHL_DAY_RE = re.compile(r"^([A-Z][a-z]{2})[a-z]*\.? (\d{1,2}), (\d{4})$")
+_MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+# The NFL's play-off rounds, as the feed names them; the Super Bowl before the conference it may name.
+_NFL_STAGES = [("SUPER_BOWL", r" super bowl "), ("WILD_CARD", r" wild ?card "), ("DIVISIONAL", r" divisional "),
+               ("CONFERENCE", r" (?:afc|nfc|conference) championship ")]
+_NFL_WEEK_RE = re.compile(r" week (\d{1,2}) ")
+
+
+def nfl_season(when: datetime) -> int:
+    """The NFL's season by its first year: September to the Super Bowl in February."""
+    return when.year if when.month >= 6 else when.year - 1
+
+
+def _na_fixture(league: str, segment: str) -> tuple[str, str] | None:
+    """« Away vs. Home », then nothing but « Highlights » or « Game Highlights »: the two teams' keys. A misspelt
+    city before the nickname passes (« Indianapolis Colts vs Philadephia Eagles »), a headline does not."""
+    sides = re.split(r" (?:vs|at) ", normalize(segment).strip())
+    if len(sides) != 2:
+        return None
+    sides[1] = re.sub(r"(?: game)? highlights$", "", sides[1])
+    keys = []
+    for side in sides:
+        hits = list(_NA_ALIAS_RE[league].finditer(side))
+        if len(hits) != 1 or hits[0].end() != len(side) or len(side[:hits[0].start()].split()) > 2:
+            return None
+        keys.append(_NA_ALIASES[league][hits[0].group(1)])
+    return (keys[0], keys[1]) if keys[0] != keys[1] else None
+
+
+def north_america(title: str, source: Source, duration: int | None, published: datetime | None) -> Classified | None:
+    league = source.leagues[0]
+    if duration is not None and duration < MIN_DURATION:
+        return None
+    parts = [p.strip() for p in title.split("|")]
+    norm = normalize(title)
+    if len(parts) < 2 or _NA_REJECT_RE.search(norm):
+        return None
+    teams = _na_fixture(league, parts[0])
+    if not teams:
+        return None
+    md = stage = day = None
+    if league == "nhl":
+        if "NHL Highlights" not in parts[1:]:
+            return None
+        m = _NHL_DAY_RE.match(parts[-1])
+        if m and m[1].lower() in _MONTHS:
+            day = f"{m[3]}{_MONTHS.index(m[1].lower()) + 1:02d}{int(m[2]):02d}"
+    else:
+        if " highlights " not in norm:
+            return None
+        rest = normalize(" | ".join(parts[1:]))
+        if published is not None:  # « (Chiefs vs. Patriots Week 6 2018) »: another season's game
+            season = nfl_season(published)
+            if any(int(y) not in (season, season + 1) for y in _YEAR_RE.findall(title)):
+                return None
+        stage = next((s for s, rx in _NFL_STAGES if re.search(rx, rest)), None)
+        week = _NFL_WEEK_RE.search(rest)
+        md = int(week[1]) if week and not stage else None
+        if not stage and not md:
+            return None
+    # Summaries of 10 to 15 minutes: « extended » by their length, as the NBA's.
+    return Classified(league, teams, detect_format(norm, duration), source.lang, stage, md=md, day=day, home=teams[1])
+
+
 # The national cups, named in the title or in the description's first line (beIN: « #CoupedeFrance »), or
 # unnamed on the cup's own channel. Their clubs come from every division: the classifier names no team, the
 # tie is found among the cup's fixtures (cups.resolve, in build._classified_videos).
@@ -569,6 +657,8 @@ def classify(title: str, source: Source, *, duration: int | None = None,
         return tennis(title, source, duration)
     if source.mma or (source.mma_titles and re.search(source.mma_titles, normalize(title))):
         return mma(title, source, duration)
+    if source.leagues and all(lg in OWN_TITLES for lg in source.leagues):
+        return north_america(title, source, duration, published)
     if source.tail:
         title = re.sub(source.tail, "", title)
     norm = normalize(title)

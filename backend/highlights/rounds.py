@@ -7,6 +7,10 @@
   The series and their round come from our own games: in the playoffs two teams only meet in
   one series, and a team's n-th opponent is its n-th round. (nba.com and ESPN only answer
   browsers, so their schedules are left alone.)
+- NHL: as the NBA, {"week": 12} (weeks from Monday, the first one holding the season's first game), then the
+  play-off series by round. Its games are our own, made from the league's titles.
+- NFL: {"md": 15} for week 15, then {"stage": "WILD_CARD"}, "DIVISIONAL", "CONFERENCE", "SUPER_BOWL": from
+  balldontlie's schedule (schedules.nfl), else as the league's own title says it (classify.north_america).
 - Other leagues: no round; the apps group those by week.
 
 Each league also gets its clubs this season, as [key, name]: from football-data.org's games
@@ -33,15 +37,15 @@ SIZES = {"nba": 30, "epl": 20, "laliga": 20, "seriea": 20, "bundesliga": 18, "li
          "eredivisie": 18, "ligaportugal": 18, "saudi": 18, "superlig": 18, "proleague": 18, "gsl": 14, "j1": 20, "betclicelite": 16,
          "euroleague": 20, "ucl": 36, "uel": 36, "uecl": 36, "top14": 14, "sixnations": 6,
          "nationschamp": 12, "thaileague": 16, "vleague": 14,
-         "ligamx": 18, "mls": 30, "lpf": 30, "brasileirao": 20}
+         "ligamx": 18, "mls": 30, "lpf": 30, "brasileirao": 20, "nhl": 32, "nfl": 32}
 # When each season starts (month, day): a club seen since then plays this season.
-SEASON_START = {"nba": (10, 1), "ucl": (9, 15), "uel": (9, 15), "uecl": (9, 15),
+SEASON_START = {"nba": (10, 1), "nhl": (9, 15), "ucl": (9, 15), "uel": (9, 15), "uecl": (9, 15),
                 "nationschamp": (7, 1), "sixnations": (1, 15), "championscup": (10, 1), "challengecup": (10, 1),
                 "ligamx": (7, 1), "mls": (2, 1), "lpf": (7, 1), "brasileirao": (1, 15)}
 DEFAULT_START = (8, 1)
 # Leagues whose table in teams.py is exactly this season's clubs: their list is the table, even
 # before every club has been seen (a channel added mid-season only brings its latest videos).
-FULL_TABLES = {"thaileague", "vleague", "ligamx", "mls", "lpf", "proleague", "gsl", "j1"}
+FULL_TABLES = {"thaileague", "vleague", "ligamx", "mls", "lpf", "proleague", "gsl", "j1", "nhl", "nfl"}
 
 # NBA 2026-27 (nba.com schedule): week 1 starts Tuesday 20 October; the regular season ends
 # Sunday 11 April, the play-in follows, the playoffs start on the Saturday. Dates are US Eastern.
@@ -49,6 +53,12 @@ NBA_WEEK1 = date(2026, 10, 20)
 NBA_REGULAR_END = date(2027, 4, 11)
 NBA_PLAYOFFS = date(2027, 4, 17)
 NBA_ROUNDS = ["FIRST_ROUND", "CONF_SEMIS", "CONF_FINALS", "FINALS"]
+# NHL 2026-27 (Wikipedia's « 2026–27 NHL season », read 19 Dec 2026): the regular season from Tuesday 29 September
+# to Saturday 10 April; the league counts its weeks from Monday (« Top Saves of Week 11 » for 7 to 13 December). No
+# play-in; the last round is the Stanley Cup Final, « FINAL » (the apps' « FINALS » reads « NBA Finals »).
+NHL_WEEK1 = date(2026, 9, 28)
+NHL_REGULAR_END = date(2027, 4, 10)
+NHL_ROUNDS = ["FIRST_ROUND", "CONF_SEMIS", "CONF_FINALS", "FINAL"]
 # A game's highlights come out after the final buzzer: Eastern day of tip-off, roughly.
 _ET_SHIFT = timedelta(hours=5 + 3)
 
@@ -85,15 +95,16 @@ def _et_day(ts: int) -> date:
     return (datetime.fromtimestamp(ts, timezone.utc) - _ET_SHIFT).date()
 
 
-def nba_rounds(games: list[dict]) -> dict[str, dict]:
+def nba_rounds(games: list[dict], week1: date = NBA_WEEK1, regular_end: date = NBA_REGULAR_END,
+               playoffs: date = NBA_PLAYOFFS, stages: list = NBA_ROUNDS) -> dict[str, dict]:
     """NBA games (id, teams, date) -> round, by date; the postseason by series."""
     out = {}
     series_of: dict[str, list[frozenset]] = defaultdict(list)  # team -> its playoff opponents, in order
     for g in sorted(games, key=lambda g: g["date"]):
         day = _et_day(g["date"])
-        if day <= NBA_REGULAR_END:
-            out[g["id"]] = {"week": (day - NBA_WEEK1).days // 7 + 1} if day >= NBA_WEEK1 else None
-        elif day < NBA_PLAYOFFS:
+        if day <= regular_end:
+            out[g["id"]] = {"week": (day - week1).days // 7 + 1} if day >= week1 else None
+        elif day < playoffs:
             out[g["id"]] = {"stage": "PLAY_IN"}
         else:
             pair = frozenset(g["teams"])
@@ -101,8 +112,13 @@ def nba_rounds(games: list[dict]) -> dict[str, dict]:
                 if pair not in series_of[t]:
                     series_of[t].append(pair)
             n = max(series_of[t].index(pair) for t in pair)
-            out[g["id"]] = {"stage": NBA_ROUNDS[min(n, 3)], "series": "-".join(sorted(pair))}
+            out[g["id"]] = {"stage": stages[min(n, 3)], "series": "-".join(sorted(pair))}
     return out
+
+
+def nhl_rounds(games: list[dict]) -> dict[str, dict]:
+    """NHL games -> round, as the NBA's: the week, then the play-off series (no play-in)."""
+    return nba_rounds(games, NHL_WEEK1, NHL_REGULAR_END, NHL_REGULAR_END + timedelta(days=1), NHL_ROUNDS)
 
 
 # Clubs once met only in the cups ("europe:CLB"), now in a league of their own (Dec 2026).
@@ -147,10 +163,11 @@ def annotate(db: sqlite3.Connection, feed: dict, now: int) -> None:
     from . import cups
     from .build import MMA, TENNIS
     nba = nba_rounds([m for m in feed["matches"] if m["league"] == "nba" and "teams" in m])
+    nba.update(nhl_rounds([m for m in feed["matches"] if m["league"] == "nhl" and "teams" in m]))
     for m in feed["matches"]:
         if "teams" not in m or m["league"] in TENNIS or m["league"] in MMA:  # tennis: the round comes with the draw's game (build)
             continue
-        if m["league"] == "nba":
+        if m["league"] in ("nba", "nhl"):
             rnd = nba.get(m["id"])
         else:
             # The latest game of the two clubs that kicked off before these highlights.

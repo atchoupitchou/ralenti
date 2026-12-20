@@ -141,8 +141,8 @@ EN = {
     "min": "{n} min",
     "season_over": "Season over",
     "groups": ["Leagues", "European cups", "Season over"],
-    "index_h1": "Football highlights, game by game",
-    "index_title": "Football highlights, game by game · Ralenti",
+    "index_h1": "Highlights, game by game",
+    "index_title": "Every highlight, game by game · Ralenti",
     "index_desc": "Premier League, LaLiga, Champions League… every game with all its video versions, and where each one plays.",
     "footer": 'Ralenti gathers the videos that leagues and broadcasters post on YouTube; it hosts none of them. '
               'Data: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
@@ -274,8 +274,8 @@ ES.update({
     "week_none": "Esta semana hay pocos resúmenes en español: la página de cada partido muestra todas las versiones.",
     "season_over": "Temporada terminada",
     "groups": ["Ligas", "Copas de Europa", "Temporada terminada"],
-    "index_h1": "Resúmenes de fútbol, partido a partido",
-    "index_title": "Resúmenes de fútbol, partido a partido · Ralenti",
+    "index_h1": "Resúmenes, partido a partido",
+    "index_title": "Todos los resúmenes, partido a partido · Ralenti",
     "index_desc": "LaLiga, Premier League, Champions League… cada partido con todas sus versiones en vídeo y dónde se ve cada una.",
     "footer": 'Ralenti reúne los vídeos que las ligas y los canales publican en YouTube; no aloja ninguno. '
               'Datos: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
@@ -403,8 +403,8 @@ PT.update({
     "week_none": "Esta semana há poucos resumos em português: a página de cada jogo mostra todas as versões.",
     "season_over": "Época terminada",
     "groups": ["Ligas", "Taças europeias", "Época terminada"],
-    "index_h1": "Resumos de futebol, jogo a jogo",
-    "index_title": "Resumos de futebol, jogo a jogo · Ralenti",
+    "index_h1": "Resumos, jogo a jogo",
+    "index_title": "Todos os resumos, jogo a jogo · Ralenti",
     "index_desc": "Liga Portugal, Premier League, Liga dos Campeões… cada jogo com todas as versões em vídeo e onde cada uma está disponível.",
     "footer": 'O Ralenti reúne os vídeos que as ligas e os canais publicam no YouTube; não aloja nenhum. '
               'Dados: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
@@ -464,8 +464,8 @@ PT_BR.update({
     "week_none": "Esta semana há poucos melhores momentos em português: a página de cada jogo mostra todas as versões.",
     "season_over": "Temporada encerrada",
     "groups": ["Ligas", "Copas europeias", "Temporada encerrada"],
-    "index_h1": "Melhores momentos do futebol, jogo a jogo",
-    "index_title": "Melhores momentos do futebol, jogo a jogo · Ralenti",
+    "index_h1": "Melhores momentos, jogo a jogo",
+    "index_title": "Todos os melhores momentos, jogo a jogo · Ralenti",
     "index_desc": "Brasileirão, Premier League, Champions League… cada jogo com todas as versões em vídeo e onde cada uma está disponível.",
     "footer": 'O Ralenti reúne os vídeos que as ligas e os canais publicam no YouTube; não hospeda nenhum. '
               'Dados: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
@@ -595,8 +595,8 @@ DE.update({
     "min": "{n} Min.",
     "season_over": "Saison beendet",
     "groups": ["Ligen", "Europapokale", "Saison beendet"],
-    "index_h1": "Fußball-Highlights, Spiel für Spiel",
-    "index_title": "Fußball-Highlights, Spiel für Spiel · Ralenti",
+    "index_h1": "Highlights, Spiel für Spiel",
+    "index_title": "Alle Highlights, Spiel für Spiel · Ralenti",
     "index_desc": "Bundesliga, Premier League, Champions League… jedes Spiel mit allen Videoversionen und wo jede verfügbar ist.",
     "footer": 'Ralenti sammelt die Videos, die Ligen und Sender auf YouTube veröffentlichen; es hostet keines davon. '
               'Daten: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
@@ -723,8 +723,8 @@ IT.update({
     "week_none": "Questa settimana ci sono pochi highlights in italiano: la pagina di ogni partita mostra tutte le versioni.",
     "season_over": "Stagione conclusa",
     "groups": ["Campionati", "Coppe europee", "Stagione conclusa"],
-    "index_h1": "Highlights di calcio, partita per partita",
-    "index_title": "Highlights di calcio, partita per partita · Ralenti",
+    "index_h1": "Highlights, partita per partita",
+    "index_title": "Tutti gli highlights, partita per partita · Ralenti",
     "index_desc": "Serie A, Premier League, Champions League… ogni partita con tutte le versioni video e dove è disponibile ciascuna.",
     "footer": 'Ralenti raccoglie i video che leghe ed emittenti pubblicano su YouTube; non ne ospita nessuno. '
               'Dati: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
@@ -849,8 +849,8 @@ NL.update({
     "week_none": "Deze week zijn er weinig samenvattingen in het Nederlands: de pagina van elke wedstrijd toont alle versies.",
     "season_over": "Seizoen afgelopen",
     "groups": ["Competities", "Europese bekers", "Seizoen afgelopen"],
-    "index_h1": "Voetbalsamenvattingen, wedstrijd per wedstrijd",
-    "index_title": "Voetbalsamenvattingen, wedstrijd per wedstrijd · Ralenti",
+    "index_h1": "Samenvattingen, wedstrijd per wedstrijd",
+    "index_title": "Alle samenvattingen, wedstrijd per wedstrijd · Ralenti",
     "index_desc": "Eredivisie, Premier League, Champions League… elke wedstrijd met alle videoversies en waar elke versie te zien is.",
     "footer": 'Ralenti verzamelt de video’s die competities en zenders op YouTube zetten; het host er zelf geen. '
               'Data: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
@@ -981,8 +981,8 @@ TR.update({
     "week_none": "Bu hafta Türkçe özet az: her maçın sayfası tüm versiyonları gösteriyor.",
     "season_over": "Sezon bitti",
     "groups": ["Ligler", "Avrupa kupaları", "Sezon bitti"],
-    "index_h1": "Futbol özetleri, maç maç",
-    "index_title": "Futbol özetleri, maç maç · Ralenti",
+    "index_h1": "Özetler, maç maç",
+    "index_title": "Tüm özetler, maç maç · Ralenti",
     "index_desc": "Premier League, LaLiga, Şampiyonlar Ligi… her maç, tüm video versiyonları ve her birinin nerede izlenebildiğiyle.",
     "footer": 'Ralenti, liglerin ve yayıncıların YouTube’da yayımladığı videoları bir araya getirir; hiçbirini barındırmaz. '
               'Veriler: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
@@ -1112,8 +1112,8 @@ JA.update({
     "week_none": "今週は日本語のハイライトがほとんどありません。各試合のページで全バージョンを見られます。",
     "season_over": "シーズン終了",
     "groups": ["リーグ", "欧州カップ戦", "シーズン終了"],
-    "index_h1": "サッカーのハイライトを試合ごとに",
-    "index_title": "サッカーのハイライトを試合ごとに · Ralenti",
+    "index_h1": "ハイライトを試合ごとに",
+    "index_title": "すべてのハイライトを試合ごとに · Ralenti",
     "index_desc": "プレミアリーグ、ラ・リーガ、チャンピオンズリーグ… 全試合の全動画バージョンと、視聴できる国。",
     "footer": 'Ralentiは、リーグや放送局がYouTubeで公開している動画をまとめています。動画をホストすることはありません。'
               'データ：<a href="https://www.football-data.org/">Football-Data.org</a>。 · '
@@ -1243,8 +1243,8 @@ TH.update({
     "week_none": "สัปดาห์นี้มีไฮไลท์ภาษาไทยน้อย หน้าของแต่ละนัดแสดงทุกเวอร์ชัน",
     "season_over": "จบฤดูกาล",
     "groups": ["ลีก", "ถ้วยยุโรป", "จบฤดูกาล"],
-    "index_h1": "ไฮไลท์ฟุตบอล ทีละนัด",
-    "index_title": "ไฮไลท์ฟุตบอล ทีละนัด · Ralenti",
+    "index_h1": "ไฮไลท์ ทีละนัด",
+    "index_title": "ไฮไลท์ทั้งหมด ทีละนัด · Ralenti",
     "index_desc": "พรีเมียร์ลีก ลาลีกา แชมเปียนส์ลีก… ทุกนัด ทุกเวอร์ชันวิดีโอ และประเทศที่ดูได้",
     "footer": 'Ralenti รวบรวมวิดีโอที่ลีกและผู้ถ่ายทอดเผยแพร่บน YouTube โดยไม่ได้โฮสต์วิดีโอใดเลย '
               'ข้อมูล: <a href="https://www.football-data.org/">Football-Data.org</a> · '
@@ -1363,8 +1363,8 @@ VI.update({
     "week_none": "Tuần này có ít highlights tiếng Việt: trang của mỗi trận có mọi phiên bản.",
     "season_over": "Mùa giải đã kết thúc",
     "groups": ["Giải vô địch", "Cúp châu Âu", "Mùa giải đã kết thúc"],
-    "index_h1": "Highlights bóng đá, từng trận",
-    "index_title": "Highlights bóng đá, từng trận · Ralenti",
+    "index_h1": "Highlights, từng trận",
+    "index_title": "Mọi highlights, từng trận · Ralenti",
     "index_desc": "Ngoại hạng Anh, La Liga, Champions League… mọi trận, mọi phiên bản video và nơi xem được của từng bản.",
     "footer": 'Ralenti tập hợp video mà các giải đấu và đài truyền hình đăng trên YouTube; Ralenti không lưu trữ video nào. '
               'Dữ liệu: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
@@ -1496,8 +1496,8 @@ EL.update({
     "week_none": "Λίγα στιγμιότυπα στα ελληνικά αυτή την εβδομάδα: η σελίδα κάθε αγώνα δείχνει όλες τις εκδοχές.",
     "season_over": "Η σεζόν τελείωσε",
     "groups": ["Πρωταθλήματα", "Ευρωπαϊκά κύπελλα", "Η σεζόν τελείωσε"],
-    "index_h1": "Στιγμιότυπα ποδοσφαίρου, αγώνα-αγώνα",
-    "index_title": "Στιγμιότυπα ποδοσφαίρου, αγώνα-αγώνα · Ralenti",
+    "index_h1": "Στιγμιότυπα, αγώνα-αγώνα",
+    "index_title": "Όλα τα στιγμιότυπα, αγώνα-αγώνα · Ralenti",
     "index_desc": "Premier League, LaLiga, Champions League… κάθε αγώνας, όλες οι εκδοχές βίντεο και πού παίζει η καθεμία.",
     "footer": 'Το Ralenti συγκεντρώνει τα βίντεο που δημοσιεύουν στο YouTube τα πρωταθλήματα και οι τηλεοπτικοί σταθμοί· δεν φιλοξενεί κανένα. '
               'Δεδομένα: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
@@ -1642,8 +1642,8 @@ AR.update({
     "week_none": "ملخصات قليلة بالعربية هذا الأسبوع: صفحة كل مباراة تعرض كل النسخ.",
     "season_over": "انتهى الموسم",
     "groups": ["الدوريات", "الكؤوس الأوروبية", "انتهى الموسم"],
-    "index_h1": "ملخصات كرة القدم، مباراة بمباراة",
-    "index_title": "ملخصات كرة القدم، مباراة بمباراة · Ralenti",
+    "index_h1": "الملخصات، مباراة بمباراة",
+    "index_title": "كل الملخصات، مباراة بمباراة · Ralenti",
     "index_desc": "الدوري الإنجليزي، الدوري الإسباني، دوري أبطال أوروبا… كل مباراة، كل نسخ الفيديو والبلدان التي تعمل فيها كل نسخة.",
     "footer": 'يجمع Ralenti الفيديوهات التي تنشرها الدوريات والقنوات على YouTube، ولا يستضيف أيًّا منها. '
               'البيانات: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
