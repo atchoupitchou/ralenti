@@ -241,7 +241,9 @@ def paris(iso: str) -> dt.datetime:
 
 
 def mins(s: int) -> str:
-    return "%d min %02d" % divmod(int(s), 60) if s >= 60 else "%d s" % s
+    """6 min 36, held together by no-break spaces; 7 min for a round number."""
+    m, sec = divmod(int(s), 60)
+    return ("%d\u00a0min\u00a0%02d" % (m, sec) if sec else "%d\u00a0min" % m) if s >= 60 else "%d\u00a0s" % s
 
 
 LONG_GUESS = 600  # a run of ten minutes or more is taken as one that rebuilt every match page, until the crawler says so itself
@@ -259,15 +261,15 @@ def duration(runs: list, limit: int) -> str:
     bars = ""
     for r in last:
         t = paris(r["at"])
-        tip = "%d h %02d · %s" % (t.hour, t.minute, mins(r["seconds"])) + (" · pages de match refaites" if full(r) else "") + ("" if r["ok"] else " · échec")
+        tip = "%d\u00a0h\u00a0%02d · %s" % (t.hour, t.minute, mins(r["seconds"])) + (" · pages de match refaites" if full(r) else "") + ("" if r["ok"] else " · échec")
         bars += f'<i class="{"lg" if full(r) else ""}" style="height:{max(2, round(height * r["seconds"] / top))}px" title="{tip}"></i>'
     first = paris(last[0]["at"])
-    state = ('<span class="st warn">▲ médiane au-dessus de %s</span>' % mins(limit).replace(" 00", "") if median > limit else '<span class="st ok">✓ médiane sous la limite</span>')
+    state = ('<span class="st warn">▲ médiane au-dessus de %s</span>' % mins(limit) if median > limit else '<span class="st ok">✓ médiane sous la limite</span>')
     longs = sum(1 for r in last if full(r))
     note = (f'<i class="sw"></i> {longs} passage{"s" if longs > 1 else ""} long{"s" if longs > 1 else ""} : les pages de match refaites, c’est normal. ' if longs else "") + f"Le plus long : {mins(secs[-1])}."
     return (f'<div class="card kpi dur"><h3>Durée d’un passage</h3><div class="v">{mins(median)}<small>médiane, {len(last)} passages</small></div>'
             f'<div class="runs" style="height:{height}px"><span class="lim" style="bottom:{round(height * limit / top)}px"></span>{bars}</div>'
-            f'<div class="ax"><span>{first.hour} h {first.minute:02d}</span><span>pointillé : {mins(limit).replace(" 00", "")}</span><span>maintenant</span></div>{state}'
+            f'<div class="ax"><span>{first.hour} h {first.minute:02d}</span><span>pointillé : {mins(limit)}</span><span>maintenant</span></div>{state}'
             f'<div class="note">{note}</div></div>')
 
 
