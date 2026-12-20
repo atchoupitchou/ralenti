@@ -1,0 +1,52 @@
+==Schedule and results==
+
+===Preseason===
+The Winnipeg Jets 2026 pre-season schedule was released on June 17, 2026.<ref>{{cite news |date=June 17, 2026 |title=Jets announce 2026 pre-season schedule |url=https://www.nhl.com/jets/news/jets-announce-2026-pre-season-schedule |work=Winnipeg Jets (NHL) |access-date=June 17, 2026}}</ref>
+{{Game log start|title=}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#041E41 5px solid; border-bottom:#0060A5 5px solid;|title=2026 preseason: 1–2–1 (home: 1–0–1; road: 0–2–0)| Game| Date| Visitor| Score| Home| OT| Decision| Location| Attendance| Record| Recap}}
+|- {{Game-lost}}
+| 1 || September 19 || Winnipeg || 2–5 || [[2026–27 Edmonton Oilers season|Edmonton]] ||  || [[Thomas Milic|Milic]] || [[Rogers Place]] || 15,730 || 0–1–0 || <ref>{{cite web |title=Winnipeg Jets - Edmonton Oilers - Sep 19, 2026 |url=https://www.nhl.com/gamecenter/wpg-vs-edm/2026/09/19/2026010003 |website=NHL.com |access-date=September 19, 2026 |date=September 19, 2026}}</ref>
+|-
+{{Game log section end}}
+{{Game log end}}
+
+===Regular season===
+The Winnipeg Jets regular season schedule was released on July 16, 2026.<ref>{{cite news |last=Minuk |first=David |date=July 16, 2026 |title=Winnipeg Jets 2026-27 schedule released |url=https://illegalcurve.com/winnipeg-jets-2026-27-schedule-released/ |work=Illegal Curve |access-date=July 16, 2026}}</ref>
+{{Game log start|style=background:#FFFFFF; border-top:#041E41 5px solid; border-bottom:#0060A5 5px solid;|title= 2026–27 game log}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#041E41 2px solid; border-bottom:#0060A5 2px solid;|title=October: 4–7–3 (home: 2–4–1; road: 2–3–2)| Game| Date| Visitor| Score| Home| OT| Decision| Location| Attendance| Record| Points| Recap}}
+|- {{Game-won}}
+| 3 || October 5 || Winnipeg || 3–2 || [[2026–27 Pittsburgh Penguins season|Pittsburgh]] ||  || [[Clay Stevenson|Stevenson]] || [[PPG Paints Arena]] || 17,767 || 2–0–1 || 5 || <ref>{{cite web |title=Winnipeg Jets - Pittsburgh Penguins - Oct 5, 2026 |url=https://www.nhl.com/gamecenter/wpg-vs-pit/2026/10/05/2026020042 |website=NHL.com |access-date=October 5, 2026 |date=October 5, 2026}}</ref>
+|- {{Game-won}}
+| 4 || October 7 || [[2026–27 Colorado Avalanche season|Colorado]] || 2–3 || Winnipeg ||  || Skinner || Canada Life Centre || 14,006 || 3–0–1 || 7 || <ref>{{cite web |title=Colorado Avalanche - Winnipeg Jets - Oct 7, 2026 |url=https://www.nhl.com/gamecenter/col-vs-wpg/2026/10/07/2026020054 |website=NHL.com |access-date=October 7, 2026 |date=October 7, 2026}}</ref>
+|- {{Game-lost}}
+| 8 || October 17 || [[2026–27 Carolina Hurricanes season|Carolina]] || 3–2 || Winnipeg ||  || Stevenson || Canada Life Centre || 14,415 || 4–2–2 || 10 || <ref>{{cite web |title=Carolina Hurricanes - Winnipeg Jets - Oct 17, 2026 |url=https://www.nhl.com/gamecenter/car-vs-wpg/2026/10/17/2026020122 |website=NHL.com |access-date=October 17, 2026 |date=October 17, 2026}}</ref>
+|- {{Game-lost}} 
+| 11 || October 25 || [[2026–27 Montreal Canadiens season|Montreal]] || 2–1 || Winnipeg ||  || Skinner || [[Princess Auto Stadium]] || 32,342<br>([[2026 Heritage Classic|outdoors]]) || 4–4–3 || 11 || <ref>{{cite web |title=Montreal Canadiens - Winnipeg Jets - Oct 25, 2026 |url= https://www.nhl.com/gamecenter/mtl-vs-wpg/2026/10/25/2026020182 |website=NHL.com |access-date=October 25, 2026 |date=October 25, 2026}}</ref>
+|- {{Game-lost}}
+| 13 || October 29 || Winnipeg || 4–6 || [[2026–27 Tampa Bay Lightning season|Tampa Bay]] ||  || Skinner || [[Benchmark International Arena]] || 19,092 || 4–6–3 || 11 || <ref>{{cite web |title=Winnipeg Jets - Tampa Bay Lightning - Oct 29, 2026 |url=https://www.nhl.com/gamecenter/wpg-vs-tbl/2026/10/29/2026020204 |website=NHL.com |access-date=October 29, 2026 |date=October 29, 2026}}</ref>
+{{Game log section end}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#041E41 2px solid; border-bottom:#0060A5 2px solid;|title=November: 10–4–1 (home: 5–2–1; road: 5–2–0)| Game| Date| Visitor| Score| Home| OT| Decision| Location| Attendance| Record| Points| Recap}}
+|- {{Game-lost}}
+| 15 || November 1 || Winnipeg || 0–7 || [[2026–27 Carolina Hurricanes season|Carolina]] ||  || [[Stuart Skinner|Skinner]] || [[Lenovo Center]] || 18,818 || 4–8–3 || 11 || <ref>{{cite web |title=Winnipeg Jets - Carolina Hurricanes - Nov 1, 2026 |url=https://www.nhl.com/gamecenter/wpg-vs-car/2026/11/01/2026020227 |website=NHL.com |access-date=November 1, 2026 |date=November 1, 2026}}</ref>
+|- {{Game-won}}
+| 16 || November 3 || Winnipeg || 5–4 || [[2026–27 Montreal Canadiens season|Montreal]] || OT || Skinner || [[Bell Centre]] || 20,962 || 5–8–3 || 13 || <ref>{{cite web |title=Winnipeg Jets - Montreal Canadiens - Nov 3, 2026 |url=https://www.nhl.com/gamecenter/wpg-vs-mtl/2026/11/03/2026020237 |website=NHL.com |access-date=November 3, 2026 |date=November 3, 2026}}</ref>
+|- {{Game-won}}
+| 18 || November 8 || [[2026–27 Tampa Bay Lightning season|Tampa Bay]] || 3–4 || Winnipeg ||  || Skinner || Canada Life Centre || 14,307 || 7–8–3 || 17 || <ref>{{cite web |title=Tampa Bay Lightning - Winnipeg Jets - Nov 8, 2026 |url=https://www.nhl.com/gamecenter/tbl-vs-wpg/2026/11/08/2026020280 |website=NHL.com |access-date=November 8, 2026 |date=November 8, 2026}}</ref>
+{{Game log section end}}
+{{Game log section start|hide=n|style=background:#FFFFFF; border-top:#041E41 2px solid; border-bottom:#0060A5 2px solid;|title=December: 3–3–1 (home: 2–0–0; road: 1–3–1)| Game| Date| Visitor| Score| Home| OT| Decision| Location| Attendance| Record| Points| Recap}}
+{{Game log section end}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#041E41 2px solid; border-bottom:#0060A5 2px solid;|title=January: 0–0–0 (home: 0–0–0; road: 0–0–0)| Game| Date| Visitor| Score| Home| OT| Decision| Location| Attendance| Record| Points| Recap}}
+{{Game log section end}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#041E41 2px solid; border-bottom:#0060A5 2px solid;|title=February: 0–0–0 (home: 0–0–0; road: 0–0–0)| Game| Date| Visitor| Score| Home| OT| Decision| Location| Attendance| Record| Points| Recap}}
+{{Game log section end}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#041E41 2px solid; border-bottom:#0060A5 2px solid;|title=March: 0–0–0 (home: 0–0–0; road: 0–0–0)| Game| Date| Visitor| Score| Home| OT| Decision| Location| Attendance| Record| Points| Recap}}
+{{Game log section end}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#041E41 2px solid; border-bottom:#0060A5 2px solid;|title=April: 0–0–0 (home: 0–0–0; road: 0–0–0)| Game| Date| Visitor| Score| Home| OT| Decision| Location| Attendance| Record| Points| Recap}}
+{{Game log section end}}
+|-
+| 
+{{legend2|#cfc|Win (2 Points)|border=1px solid #666}}
+{{legend2|#fcc|Loss (0 points)|border=1px solid #666}}
+{{legend2|#fff|Overtime/shootout loss (1 point)|border=1px solid #666}}
+{{Game log end}}
+

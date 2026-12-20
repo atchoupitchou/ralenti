@@ -40,6 +40,36 @@ def test_nhl_summaries(title, teams, day):
     assert r.fmt == "extended" and r.md is None and r.stage is None
 
 
+@pytest.mark.parametrize("title,teams,day", [
+    # the channel's two French summaries of 13 to 19 Dec 2026: the same game's French version (the user, 20 Dec 2026)
+    ("Canadiens vs Sabres 18/12/26 | Faits saillants", ("MTL", "BUF"), "20261218"),
+    ("Blackhawks vs Sénateurs | Série globale de la LNH Allemagne 2026 | 18/12/26 | Faits saillants", ("CHI", "OTT"), "20261218"),
+    ("Maple Leafs vs Canadiens 2/1/27 | Faits saillants", ("TOR", "MTL"), "20270102"),  # made up: a day of one digit
+])
+def test_nhl_french_summaries(title, teams, day):
+    r = c(title, "nhl", duration=600)
+    assert (r.league, r.teams, r.day, r.home, r.lang, r.fmt) == ("nhl", teams, day, teams[1], "fr", "extended")
+
+
+@pytest.mark.parametrize("title", [
+    "CANADIENS : Larkin a tracé le chemin à suivre",  # the channel's French clips and shows, 16 and 17 Dec 2026
+    "Le père Noël rend visite à la LNH!",
+    # made up, on the summaries' model: no day, a day that is none, one team, the preseason, a clip's length
+    "Canadiens vs Sabres | Faits saillants",
+    "Canadiens vs Sabres 31/02/27 | Faits saillants",
+    "Canadiens 18/12/26 | Faits saillants",
+    "Les Canadiens écrasent les Sabres 18/12/26 | Faits saillants",
+    "Canadiens vs Sabres 24/09/26 | Présaison | Faits saillants",
+    "Canadiens vs Sabres | 18/12/26 | 19/12/26 | Faits saillants",
+])
+def test_nhl_french_clips_are_dropped(title):
+    assert c(title, "nhl", duration=600) is None
+
+
+def test_a_french_clip_is_no_summary():
+    assert c("Canadiens vs Sabres 18/12/26 | Faits saillants", "nhl", duration=60) is None
+
+
 @pytest.mark.parametrize("title,teams,week", [
     ("San Francisco 49ers vs Los Angeles Chargers Highlights | 2026 NFL Season Week 15", ("SF", "LAC"), 15),
     ("Pittsburgh Steelers vs Jacksonville Jaguars Game Highlights | 2026 NFL Season Week 14", ("PIT", "JAX"), 14),
@@ -58,8 +88,6 @@ def test_nfl_summaries(title, teams, week):
 # ---------- real titles, dropped ----------
 
 @pytest.mark.parametrize("title", [
-    "Canadiens vs Sabres 18/12/26 | Faits saillants",  # the French summary: the scope asked for the English one
-    "Blackhawks vs Sénateurs | Série globale de la LNH Allemagne 2026 | 18/12/26 | Faits saillants",
     "Sabres tie it LATE, win it INSTANTLY in OT vs. Canadiens",
     "Erik Karlsson ties it AND wins it in OT for Penguins over Kraken!",
     "Lightning SHOCK Flames with comeback victory in OT!",
@@ -155,10 +183,63 @@ def test_balldontlie_nfl_games():
     out = schedules.nfl_games([g(1, 15, False, "2026-12-18T01:15:00.000Z"), g(2, 1, True, "2027-01-10T21:30:00.000Z"),
                                g(3, 2, True, "2027-01-17T21:30:00.000Z"), g(4, 3, True, "2027-01-25T20:00:00.000Z"),
                                g(5, 4, True, "2027-02-01T20:00:00.000Z"), g(6, 5, True, "2027-02-08T23:30:00.000Z")])
-    assert out[0] == (1, 1797556500, 15, None, ["LAC", "Los Angeles Chargers"], ["SF", "San Francisco 49ers"])
+    assert out[0] == (1, 1797556500, 15, None, ["LAC", "Los Angeles Chargers"], ["SF", "San Francisco 49ers"])  # « Final » without its score: no result
     assert [(x[0], x[2], x[3]) for x in out[1:]] == [(2, None, "WILD_CARD"), (3, None, "DIVISIONAL"), (4, None, "CONFERENCE"),
                                                      (6, None, "SUPER_BOWL")]  # 4, the Pro Bowl, is no game of ours
     assert schedules._key("nfl", ["LAC", "Los Angeles Chargers"]) == "LAC" and schedules._key("nfl", ["AFC", "AFC"]) is None
+
+
+def _bdl(home, visitors, status="Final", post=True, venue="Bank of America Stadium"):
+    side = lambda name, v: {f"{name}_score": v[0], **{f"{name}_q{i}": x for i, x in enumerate(v[1:5], 1)}, f"{name}_ot": v[5]}
+    team = lambda a: {"abbreviation": a, "full_name": a}
+    return {"id": 1256288, "week": 1, "postseason": post, "date": "2026-01-10T21:30:00.000Z", "status": status, "venue": venue,
+            "home_team": team("CAR"), "visitor_team": team("LAR"), **side("home_team", home), **side("visitor_team", visitors)}
+
+
+def test_balldontlie_nfl_scores_by_quarter():
+    """The scores as balldontlie's free plan gave them on 19 Dec 2026 (last season's play-offs): a quarter without
+    points is null, overtime is one more number on the side that scored in it, the status says « Final/OT »."""
+    # Rams 34, Panthers 31 (10 Jan 2026)
+    assert schedules.nfl_result(_bdl([31, None, 14, 3, 14, None], [34, 7, 10, 3, 14, None])) == (
+        "FINISHED", 31, 34, {"q": [[0, 14, 3, 14], [7, 10, 3, 14]], "post": True, "venue": "Bank of America Stadium"})
+    # Bills 30, Broncos 33 in overtime (17 Jan 2026): both sides get their overtime
+    assert schedules.nfl_result(_bdl([33, 3, 17, 3, 7, 3], [30, 7, 3, 7, 13, None], "Final/OT", venue=None)) == (
+        "FINISHED", 33, 30, {"q": [[3, 17, 3, 7, 3], [7, 3, 7, 13, 0]], "post": True})
+    # quarters that do not add up to the score are left out; the score stays
+    assert schedules.nfl_result(_bdl([31, 7, 14, 3, 14, None], [34, 7, 10, 3, 14, None], post=False, venue=None)) == ("FINISHED", 31, 34, None)
+    assert schedules.nfl_result(_bdl([31, None, None, None, None, None], [34, None, None, None, None, None], post=False, venue=None)) == ("FINISHED", 31, 34, None)
+    # not over, or over without its score: no result
+    assert schedules.nfl_result(_bdl([7, 7, None, None, None, None], [3, 3, None, None, None, None], "3rd Quarter")) is None
+    assert schedules.nfl_result(_bdl([None] * 6, [None] * 6)) is None
+    game = schedules.nfl_games([_bdl([31, None, 14, 3, 14, None], [34, 7, 10, 3, 14, None])])[0]
+    assert game[:6] == (1256288, 1768080600, None, "WILD_CARD", ["CAR", "CAR"], ["LAR", "LAR"])
+    assert game[6:] == ("FINISHED", 31, 34, {"q": [[0, 14, 3, 14], [7, 10, 3, 14]], "post": True, "venue": "Bank of America Stadium"})
+
+
+def test_nfl_scores_are_stored_for_the_pages_not_for_the_feed(monkeypatch):
+    """schedules.fetch keeps the NFL's score and quarters in ext_matches (no match page reads them yet); the feed's
+    game has none of it."""
+    monkeypatch.setattr(catalog, "NORTH_AMERICA_OPEN", True)
+    monkeypatch.setenv("BALLDONTLIE_KEY", "x")
+    for name in ("uefa", "euroleague", "mls", "saudi", "j1", "superlig", "ao", "nba"):
+        monkeypatch.setattr(schedules, name, lambda *a, **k: [])
+    monkeypatch.setattr(schedules.cups, "games", lambda *a, **k: [])
+    monkeypatch.setattr(schedules.mma, "games", lambda *a, **k: [])
+    monkeypatch.setattr(schedules.nhl_pages, "games", lambda *a, **k: [])
+    g = _bdl([31, None, 14, 3, 14, None], [34, 7, 10, 3, 14, None], post=False)
+    g.update(week=15, date="2026-12-18T01:15:00.000Z", home_team={"abbreviation": "LAC", "full_name": "Los Angeles Chargers"},
+             visitor_team={"abbreviation": "SF", "full_name": "San Francisco 49ers"})
+    monkeypatch.setattr(schedules, "nfl", lambda now: schedules.nfl_games([g]))
+    db = crawl.connect(":memory:")
+    matches.ensure_schema(db)
+    schedules.fetch(db, _ts(2026, 12, 19, 19))
+    row = db.execute("SELECT status, score_home, score_away, home_key, away_key, matchday, details FROM ext_matches WHERE league='nfl'").fetchone()
+    assert tuple(row)[:6] == ("FINISHED", 31, 34, "LAC", "SF", 15)
+    assert json.loads(row["details"]) == {"q": [[0, 14, 3, 14], [7, 10, 3, 14]], "venue": "Bank of America Stadium"}
+    assert "nfl" not in matches.EXT_PAGES and db.execute("SELECT COUNT(*) FROM games WHERE league='nfl'").fetchone()[0] == 0
+    rows = [_row("a", "nfl", "San Francisco 49ers vs Los Angeles Chargers Highlights | 2026 NFL Season Week 15", _ts(2026, 12, 18, 5), 840)]
+    game, = build.group_matches(_items(rows), build.fixtures(db), [])
+    assert set(game) == {"id", "league", "home", "away", "date", "videos", "kickoff", "round", "teams"} and game["teams"] == ["LAC", "SF"]
 
 
 # ---------- the teams ----------
@@ -340,12 +421,22 @@ def test_closed_until_their_publication(monkeypatch):
     monkeypatch.setattr(schedules.cups, "games", lambda *a, **k: [])
     monkeypatch.setattr(schedules.mma, "games", lambda *a, **k: [])
     monkeypatch.setattr(schedules, "nfl", lambda *a, **k: asked.append("nfl") or [])
+    # nor Wikipedia's pages for the NHL: no request leaves, no row and no standings are stored
+    monkeypatch.setattr(schedules.nhl_pages, "_api", lambda params: asked.append("wikipedia") or {"query": {"pages": []}})
     schedules.fetch(db, _ts(2026, 12, 19, 19))
     assert asked == []
+    assert db.execute("SELECT COUNT(*) FROM ext_matches WHERE league IN ('nhl', 'nfl')").fetchone()[0] == 0
+    assert db.execute("SELECT COUNT(*) FROM meta WHERE k LIKE 'nhl%' OR k LIKE 'ext_fetched:n_l'").fetchone()[0] == 0
+    # with Wikipedia's games stored all the same (the switch turned off again), the feed does not read them
+    db.execute("INSERT INTO ext_matches (id, league, kickoff, home_key, away_key, updated) VALUES "
+               "('nhl:20261218-VGK-NYI', 'nhl', 0, 'NYI', 'VGK', 0)")
+    assert build.build_feed(db, _ts(2026, 12, 19, 19)) == feed
+    db.execute("DELETE FROM ext_matches WHERE league='nhl'")
     monkeypatch.setattr(catalog, "NORTH_AMERICA_OPEN", True)
     db.execute("DELETE FROM meta WHERE k LIKE 'ext_fetched:%'")
     schedules.fetch(db, _ts(2026, 12, 19, 19))
-    assert asked == ["nfl"]
+    assert asked == ["nfl", "wikipedia"]  # the NHL's job asks for the revisions; none comes back, nothing is stored
+    assert db.execute("SELECT COUNT(*) FROM ext_matches WHERE league='nhl'").fetchone()[0] == 0
     assert {"nhl", "nfl"} <= {s.key for s in catalog.live_sources()}
 
 

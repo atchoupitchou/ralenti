@@ -1,0 +1,71 @@
+==Schedule and results==
+
+===Preseason===
+{{Game log start|title=2026 preseason game log|style=background:#FFFFFF; border-top:#000000 5px solid; border-bottom:#FCB514 5px solid;}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#000000 5px solid; border-bottom:#FCB514 5px solid;|title=September: 2–2–0 (home: 1–1–0; road: 1–1–0)| #| Date| Visitor| Score| Home| OT| Location| Attendance| Record}}
+|- {{Game-won}}
+| 1 || September 21 || [[2026–27 Buffalo Sabres season|Buffalo]] || 1–4 || Pittsburgh ||  || [[PPG Paints Arena]] || 11,947 || 1–0–0
+|-
+{{Game log section end}}
+|- style="text-align:center;"
+|'''''Legend'''''
+{{Legend2|#cfc|Win}}
+{{Legend2|#fcc|Loss}}
+{{Legend2|#fff|OT/SO Loss}}
+{{Game log end}}
+
+===Regular season===
+The regular season schedule was released on July 16, 2026.<ref>{{cite web |date=July 16, 2026 |title=Pittsburgh Penguins regular season 2026–27 |url=https://www.nhl.com/penguins/schedule/2026/fullseason |work=NHL.com |access-date=July 16, 2026}}</ref>
+{{Game log start|style=background:#FFFFFF; border-top:#000000 5px solid; border-bottom:#FCB514 5px solid;|title=2026–27 game log}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#000000 2px solid; border-bottom:#FCB514 2px solid;|title=September: 1–0–0 (home: 0–0–0; road: 1–0–0)|# |Date |Visitor |Score |Home |OT |Arena |Decision |Attendance |Record |Points |Recap }}
+|-
+{{Game log section end}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#000000 2px solid; border-bottom:#FCB514 2px solid;|title=October: 4–7–2 (home: 4–1–1; road: 0–6–1)|# |Date |Visitor |Score |Home |OT |Arena |Decision |Attendance |Record |Points |Recap }}
+|- {{Game-won}}
+| 2 || October 3 || [[2026–27 Montreal Canadiens season|Montreal]] || 5–6 || Pittsburgh || OT || [[PPG Paints Arena]] || [[Artūrs Šilovs|Šilovs]] (2–0–0) || 18,382 || 2–0–0 || 4 || <ref>{{cite web |title=Montreal Canadiens – Pittsburgh Penguins – Oct 3, 2026 |url=https://www.nhl.com/gamecenter/mtl-vs-pit/2026/10/03/2026020026 |website=NHL.com |access-date=October 3, 2026 |date=October 3, 2026}}</ref>
+|- {{Game-lost}}
+| 3 || October 5 || [[2026–27 Winnipeg Jets season|Winnipeg]] || 3–2 || Pittsburgh || || PPG Paints Arena || [[Sergei Murashov|Murashov]] (0–1–0) || 17,767 || 2–1–0 || 4 || <ref>{{cite web |title=Winnipeg Jets – Pittsburgh Penguins – Oct 5, 2026 |url=https://www.nhl.com/gamecenter/wpg-vs-pit/2026/10/05/2026020042 |website=NHL.com |access-date=October 5, 2026 |date=October 5, 2026}}</ref>
+|- {{Game-lost}}
+| 8 || October 16 || Pittsburgh || 2–5 || [[2026–27 Colorado Avalanche season|Colorado]] || || [[Ball Arena]] || Šilovs (3–2–0) || 18,111 || 3–4–1 || 7 || <ref>{{cite web |title=Pittsburgh Penguins – Colorado Avalanche – Oct 16, 2026 |url=https://www.nhl.com/gamecenter/pit-vs-col/2026/10/16/2026020119 |website=NHL.com |access-date=October 16, 2026 |date=October 16, 2026}}</ref>
+|- {{Game-lost}}
+| 14 || October 31 || Pittsburgh || 4–5 || Montreal || || [[Bell Centre]] || Murashov (0–4–1) || 20,962 || 5–7–2 || 12 || <ref>{{cite web |title=Pittsburgh Penguins – Montreal Canadiens – Oct 31, 2026 |url=https://www.nhl.com/gamecenter/pit-vs-mtl/2026/10/31/2026020223 |website=NHL.com |access-date=October 31, 2026 |date=October 31, 2026}}</ref>
+|-
+{{Game log section end}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#000000 2px solid; border-bottom:#FCB514 2px solid;|title=November: 4–9–0 (home: 1–6–0; road: 3–3–0)|# |Date |Visitor |Score |Home |OT |Arena |Decision |Attendance |Record |Points |Recap }}
+|- {{Game-won}}
+| 25 || November 27 || Pittsburgh || 6–3 || [[2026–27 Buffalo Sabres season|Buffalo]] || || [[KeyBank Center]] || Murashov (3–6–1) || 19,070 || 8–15–2 || 18 || <ref>{{cite web |title=Pittsburgh Penguins – Buffalo Sabres – Nov 27, 2026 |url=https://www.nhl.com/gamecenter/pit-vs-buf/2026/11/27/2026020413 |website=NHL.com |access-date=November 27, 2026 |date=November 27, 2026}}</ref>
+|-
+{{Game log section end}}
+{{Game log section start|hide=n|style=background:#FFFFFF; border-top:#000000 2px solid; border-bottom:#FCB514 2px solid;|title=December: 3–1–0 (home: 2–1–0; road: 1–0–0)|# |Date |Visitor |Score |Home |OT |Arena |Decision |Attendance |Record |Points |Recap }}
+|- <!-- {{Game-won}}, {{Game-lost}}, {{Game-otl}} -->
+| 33 || December 12 || Pittsburgh || – || [[2026–27 Tampa Bay Lightning season|Tampa Bay]] || || [[Benchmark International Arena]] ||  ||  ||  ||  || <ref>{{cite web |title=Pittsburgh Penguins – Tampa Bay Lightning – Dec 12, 2026 |url=https://www.nhl.com/gamecenter/pit-vs-tbl/2026/12/12/2026020516 |website=NHL.com |access-date=December 12, 2026 |date=December 12, 2026}}</ref>
+|- <!-- {{Game-won}}, {{Game-lost}}, {{Game-otl}} -->
+| 34 || December 15 || Tampa Bay || – || Pittsburgh || || PPG Paints Arena ||  ||  ||  ||  || <ref>{{cite web |title=Tampa Bay Lightning – Pittsburgh Penguins – Dec 15, 2026 |url=https://www.nhl.com/gamecenter/tbl-vs-pit/2026/12/15/2026020540 |website=NHL.com |access-date=December 15, 2026 |date=December 15, 2026}}</ref>
+|- <!-- {{Game-won}}, {{Game-lost}}, {{Game-otl}} -->
+| 37 || December 22 || [[2026–27 Buffalo Sabres season|Buffalo]] || – || Pittsburgh || || PPG Paints Arena ||  ||  ||  ||  || <ref>{{cite web |title=Buffalo Sabres – Pittsburgh Penguins – Dec 22, 2026 |url=https://www.nhl.com/gamecenter/buf-vs-pit/2026/12/22/2026020593 |website=NHL.com |access-date=December 22, 2026 |date=December 22, 2026}}</ref>
+|- <!-- {{Game-won}}, {{Game-lost}}, {{Game-otl}} -->
+| 38 || December 26 || Pittsburgh || – || [[2026–27 Carolina Hurricanes season|Carolina]] || || [[Lenovo Center]] ||  ||  ||  ||  || <ref>{{cite web |title=Pittsburgh Penguins – Carolina Hurricanes – Dec 26, 2026 |url=https://www.nhl.com/gamecenter/pit-vs-car/2026/12/26/2026020606 |website=NHL.com |access-date=December 26, 2026 |date=December 26, 2026}}</ref>
+|- <!-- {{Game-won}}, {{Game-lost}}, {{Game-otl}} -->
+| 39 || December 29 || Carolina || – || Pittsburgh || || PPG Paints Arena ||  ||  ||  ||  || <ref>{{cite web |title=Carolina Hurricanes – Pittsburgh Penguins – Dec 29, 2026 |url=https://www.nhl.com/gamecenter/car-vs-pit/2026/12/29/2026020630 |website=NHL.com |access-date=December 29, 2026 |date=December 29, 2026}}</ref>
+|-
+{{Game log section end}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#000000 2px solid; border-bottom:#FCB514 2px solid;|title=January: 0–0–0 (home: 0–0–0; road: 0–0–0)|# |Date |Visitor |Score |Home |OT |Arena |Decision |Attendance |Record |Points |Recap }}
+|-
+{{Game log section end}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#000000 2px solid; border-bottom:#FCB514 2px solid;|title=February: 0–0–0 (home: 0–0–0; road: 0–0–0)|# |Date |Visitor |Score |Home |OT |Arena |Decision |Attendance |Record |Points |Recap }}
+|-
+{{Game log section end}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#000000 2px solid; border-bottom:#FCB514 2px solid;|title=March: 0–0–0 (home: 0–0–0; road: 0–0–0)|# |Date |Visitor |Score |Home |OT |Arena |Decision |Attendance |Record |Points |Recap }}
+|-
+{{Game log section end}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#000000 2px solid; border-bottom:#FCB514 2px solid;|title=April: 0–0–0 (home: 0–0–0; road: 0–0–0)|# |Date |Visitor |Score |Home |OT |Arena |Decision |Attendance |Record |Points |Recap }}
+|-
+{{Game log section end}}
+|-
+|
+'''''Legend''''':
+{{legend2|#cfc|Win (2 points)|border=1px solid #ccffcc}}
+{{legend2|#fcc|Loss (0 points)|border=1px solid #ffcccc}}
+{{legend2|#fff|Overtime/shootout loss (1 point)|border=1px solid #AAAAAA}}
+{{game log end}}
+

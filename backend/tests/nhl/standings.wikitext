@@ -1,0 +1,252 @@
+{{<includeonly>safesubst:</includeonly>#switch: {{{1}}}
+|Atlantic={{#invoke:Sports table|main|style=WL OTL tiebreak|param1_valid=y
+|matches_text=game(s)
+|table_header=[[Atlantic Division (NHL)|Atlantic Division]]
+|sortable_table=yes
+|pld_header={{abbr|GP|Games played}} |tiebr_header = {{abbr|RW|Regulation wins}}
+<!-- |split3=yes -->
+
+|update = December 18, 2026
+|source = National Hockey League<ref name="nhl-div">{{cite web |url=https://www.nhl.com/standings/2026/division |title=NHL Hockey Standings |website=NHL.com |publisher=National Hockey League}}</ref>
+|class_rules=(…)
+|team1=OTT 
+|win_OTT=22|loss_OTT=10|OTloss_OTT=5|tiebr_OTT=19|gf_OTT=117|ga_OTT=102|status_OTT=
+|team2=FLA |win_FLA=20|loss_FLA=10|OTloss_FLA=5|tiebr_FLA=18|gf_FLA=115|ga_FLA=101|status_FLA=
+|team3=TBL
+|win_TBL=19|loss_TBL=11|OTloss_TBL=4|tiebr_TBL=16|gf_TBL=108|ga_TBL=104|status_TBL=
+|team4=MTL |win_MTL=17|loss_MTL=12|OTloss_MTL=7|tiebr_MTL=12|gf_MTL=104|ga_MTL=108|status_MTL=
+|team5=BOS |win_BOS=19|loss_BOS=14|OTloss_BOS=1|tiebr_BOS=14|gf_BOS=118|ga_BOS=105|status_BOS=
+|team6=BUF |win_BUF=17|loss_BUF=13|OTloss_BUF=5|tiebr_BUF=11|gf_BUF=112|ga_BUF=116|status_BUF=
+|team7=TOR |win_TOR=12|loss_TOR=18|OTloss_TOR=6|tiebr_TOR=10|gf_TOR=104|ga_TOR=119|status_TOR=
+|team8=DET |win_DET=12|loss_DET=18|OTloss_DET=5|tiebr_DET=10|gf_DET=91|ga_DET=111|status_DET=
+
+|name_BOS=[[2026–27 Boston Bruins season|Boston Bruins]]
+|name_BUF=[[2026–27 Buffalo Sabres season|Buffalo Sabres]]
+|name_DET=[[2026–27 Detroit Red Wings season|Detroit Red Wings]]
+|name_FLA=[[2026–27 Florida Panthers season|Florida Panthers]]
+|name_MTL=[[2026–27 Montreal Canadiens season|Montreal Canadiens]]
+|name_OTT=[[2026–27 Ottawa Senators season|Ottawa Senators]]
+|name_TBL=[[2026–27 Tampa Bay Lightning season|Tampa Bay Lightning]]
+|name_TOR=[[2026–27 Toronto Maple Leafs season|Toronto Maple Leafs]]
+}}
+|Metropolitan={{#invoke:Sports table|main|style=WL OTL tiebreak|param1_valid=y
+|matches_text=game(s)
+|table_header=[[Metropolitan Division]]
+|sortable_table=yes
+|pld_header={{abbr|GP|Games played}} |tiebr_header = {{abbr|RW|Regulation wins}}
+<!-- |split3=yes -->
+
+|update = December 18, 2026
+|source = National Hockey League<ref name="nhl-div">{{cite web |url=https://www.nhl.com/standings/2026/division |title=NHL Hockey Standings |website=NHL.com |publisher=National Hockey League}}</ref>
+|class_rules=(…)
+|team1=CAR |win_CAR=27|loss_CAR=5|OTloss_CAR=3|tiebr_CAR=23|gf_CAR=142|ga_CAR=73|status_CAR=
+|team2=NJD 
+|win_NJD=26|loss_NJD=9|OTloss_NJD=0|tiebr_NJD=20|gf_NJD=143|ga_NJD=98|status_NJD=
+|team3=NYI
+|win_NYI=16|loss_NYI=12|OTloss_NYI=7|tiebr_NYI=11|gf_NYI=101|ga_NYI=101|status_NYI=
+|team4=NYR |win_NYR=18|loss_NYR=16|OTloss_NYR=2|tiebr_NYR=17|gf_NYR=100|ga_NYR=113|status_NYR=
+|team5=WSH 
+|win_WSH=18|loss_WSH=14|OTloss_WSH=0|tiebr_WSH=16|gf_WSH=116|ga_WSH=107|status_WSH=
+|team6=PHI |win_PHI=14|loss_PHI=17|OTloss_PHI=6|tiebr_PHI=12|gf_PHI=101|ga_PHI=118|status_PHI=
+|team7=PIT
+|win_PIT=15|loss_PIT=18|OTloss_PIT=3|tiebr_PIT=7|gf_PIT=112|ga_PIT=123|status_PIT=
+|team8=CBJ |win_CBJ=15|loss_CBJ=17|OTloss_CBJ=1|tiebr_CBJ=8|gf_CBJ=87|ga_CBJ=106|status_CBJ=
+
+|name_CAR=[[2026–27 Carolina Hurricanes season|Carolina Hurricanes]]
+|name_CBJ=[[2026–27 Columbus Blue Jackets season|Columbus Blue Jackets]]
+|name_NJD=[[2026–27 New Jersey Devils season|New Jersey Devils]]
+|name_NYI=[[2026–27 New York Islanders season|New York Islanders]]
+|name_NYR=[[2026–27 New York Rangers season|New York Rangers]]
+|name_PHI=[[2026–27 Philadelphia Flyers season|Philadelphia Flyers]]
+|name_PIT=[[2026–27 Pittsburgh Penguins season|Pittsburgh Penguins]]
+|name_WSH=[[2026–27 Washington Capitals season|Washington Capitals]]
+}}
+|Central={{#invoke:Sports table|main|style=WL OTL tiebreak|param1_valid=y
+|matches_text=game(s)
+|table_header=[[Central Division (NHL)|Central Division]]
+|sortable_table=yes
+|pld_header={{abbr|GP|Games played}} |tiebr_header = {{abbr|RW|Regulation wins}}
+<!--|split3=yes-->
+
+|update = December 18, 2026
+|source = National Hockey League<ref name="nhl-div">{{cite web |url=https://www.nhl.com/standings/2026/division |title=NHL Hockey Standings |website=NHL.com |publisher=National Hockey League}}</ref>
+|class_rules=(…)
+|team1=MIN |win_MIN=24|loss_MIN=7|OTloss_MIN=6|tiebr_MIN=21|gf_MIN=129|ga_MIN=94|status_MIN=
+|team2=COL
+|win_COL=21|loss_COL=9|OTloss_COL=5|tiebr_COL=18|gf_COL=134|ga_COL=98|status_COL=
+|team3=UTA |win_UTA=20|loss_UTA=13|OTloss_UTA=4|tiebr_UTA=14|gf_UTA=121|ga_UTA=122|status_UTA=
+|team4=NSH |win_NSH=18|loss_NSH=10|OTloss_NSH=7|tiebr_NSH=14|gf_NSH=115|ga_NSH=106|status_NSH=
+|team5=DAL
+|win_DAL=20|loss_DAL=11|OTloss_DAL=2|tiebr_DAL=14|gf_DAL=101|ga_DAL=88|status_DAL=
+|team6=STL
+|win_STL=18|loss_STL=14|OTloss_STL=4|tiebr_STL=15|gf_STL=118|ga_STL=119|status_STL=
+|team7=WPG |win_WPG=17|loss_WPG=14|OTloss_WPG=5|tiebr_WPG=13|gf_WPG=111|ga_WPG=114|status_WPG=
+|team8=CHI
+|win_CHI=13|loss_CHI=20|OTloss_CHI=2|tiebr_CHI=10|gf_CHI=88|ga_CHI=133|status_CHI=
+
+|name_CHI=[[2026–27 Chicago Blackhawks season|Chicago Blackhawks]]
+|name_COL=[[2026–27 Colorado Avalanche season|Colorado Avalanche]]
+|name_DAL=[[2026–27 Dallas Stars season|Dallas Stars]]
+|name_MIN=[[2026–27 Minnesota Wild season|Minnesota Wild]]
+|name_NSH=[[2026–27 Nashville Predators season|Nashville Predators]]
+|name_STL=[[2026–27 St. Louis Blues season|St. Louis Blues]]
+|name_UTA=[[2026–27 Utah Mammoth season|Utah Mammoth]]
+|name_WPG=[[2026–27 Winnipeg Jets season|Winnipeg Jets]]
+}}
+|Pacific={{#invoke:Sports table|main|style=WL OTL tiebreak|param1_valid=y
+|matches_text=game(s)
+|table_header=[[Pacific Division (NHL)|Pacific Division]]
+|sortable_table=yes
+|pld_header={{abbr|GP|Games played}} |tiebr_header = {{abbr|RW|Regulation wins}}
+<!--|split3=yes-->
+
+|update = December 18, 2026
+|source = National Hockey League<ref name="nhl-div">{{cite web |url=https://www.nhl.com/standings/2026/division |title=NHL Hockey Standings |website=NHL.com |publisher=National Hockey League}}</ref>
+|class_rules=(…)
+
+|team1=EDM |win_EDM=25|loss_EDM=8|OTloss_EDM=4|tiebr_EDM=19|gf_EDM=135|ga_EDM=101|status_EDM=
+|team2=VGK |win_VGK=19|loss_VGK=8|OTloss_VGK=9|tiebr_VGK=16|gf_VGK=124|ga_VGK=110|status_VGK=
+|team3=ANA
+|win_ANA=17|loss_ANA=17|OTloss_ANA=3|tiebr_ANA=15|gf_ANA=135|ga_ANA=137|status_ANA=
+|team4=SJS |win_SJS=17|loss_SJS=18|OTloss_SJS=3|tiebr_SJS=8|gf_SJS=110|ga_SJS=145|status_SJS=
+|team5=SEA |win_SEA=15|loss_SEA=13|OTloss_SEA=6|tiebr_SEA=12|gf_SEA=116|ga_SEA=123|status_SEA=
+|team6=CGY
+|win_CGY=14|loss_CGY=18|OTloss_CGY=4|tiebr_CGY=13|gf_CGY=91|ga_CGY=129|status_CGY=
+|team7=LAK |win_LAK=14|loss_LAK=16|OTloss_LAK=2|tiebr_LAK=9|gf_LAK=94|ga_LAK=103|status_LAK=
+|team8=VAN
+|win_VAN=7|loss_VAN=28|OTloss_VAN=2|tiebr_VAN=4|gf_VAN=96|ga_VAN=162|status_VAN=
+
+|name_ANA=[[2026–27 Anaheim Ducks season|Anaheim Ducks]]
+|name_CGY=[[2026–27 Calgary Flames season|Calgary Flames]]
+|name_EDM=[[2026–27 Edmonton Oilers season|Edmonton Oilers]]
+|name_LAK=[[2026–27 Los Angeles Kings season|Los Angeles Kings]]
+|name_SJS=[[2026–27 San Jose Sharks season|San Jose Sharks]]
+|name_SEA=[[2026–27 Seattle Kraken season|Seattle Kraken]]
+|name_VAN=[[2026–27 Vancouver Canucks season|Vancouver Canucks]]
+|name_VGK=[[2026–27 Vegas Golden Knights season|Vegas Golden Knights]]
+}}
+|Eastern Conference Wild Card={{#invoke:Sports table|main|style=WL OTL tiebreak|param1_valid=y
+|matches_text=game(s)
+|table_header=[[Eastern Conference (NHL)|Eastern Conference]] Wild Card
+|sortable_table=yes
+|pld_header={{abbr|GP|Games played}} |tiebr_header = {{abbr|RW|Regulation wins}}
+|split2=yes
+
+|update = December 18, 2026
+|source = National Hockey League<ref name="nhl-wc">{{cite web |url=https://www.nhl.com/standings/2026/wildcard |title=NHL Hockey Standings |website=NHL.com |publisher=National Hockey League}}</ref>
+|class_rules=(…)
+
+|team1=MTL |win_MTL=17|loss_MTL=12|OTloss_MTL=7|tiebr_MTL=12|gf_MTL=104|ga_MTL=108|status_MTL=
+|team2=BOS |win_BOS=19|loss_BOS=14|OTloss_BOS=1|tiebr_BOS=14|gf_BOS=118|ga_BOS=105|status_BOS=
+|team3=BUF |win_BUF=17|loss_BUF=13|OTloss_BUF=5|tiebr_BUF=11|gf_BUF=112|ga_BUF=116|status_BUF=
+|team4=NYR |win_NYR=18|loss_NYR=16|OTloss_NYR=2|tiebr_NYR=17|gf_NYR=100|ga_NYR=113|status_NYR=
+|team5=WSH
+|win_WSH=18|loss_WSH=14|OTloss_WSH=0|tiebr_WSH=16|gf_WSH=116|ga_WSH=107|status_WSH=
+|team6=PHI |win_PHI=14|loss_PHI=17|OTloss_PHI=6|tiebr_PHI=12|gf_PHI=101|ga_PHI=118|status_PHI=
+|team7=PIT |win_PIT=15|loss_PIT=18|OTloss_PIT=3|tiebr_PIT=7|gf_PIT=112|ga_PIT=123|status_PIT=
+|team8=CBJ |win_CBJ=15|loss_CBJ=17|OTloss_CBJ=1|tiebr_CBJ=8|gf_CBJ=87|ga_CBJ=106|status_CBJ=
+|team9=TOR |win_TOR=12|loss_TOR=18|OTloss_TOR=6|tiebr_TOR=10|gf_TOR=104|ga_TOR=119|status_TOR=
+|team10=DET |win_DET=12|loss_DET=18|OTloss_DET=5|tiebr_DET=10|gf_DET=91|ga_DET=111|status_DET=
+
+|name_CAR=[[2026–27 Carolina Hurricanes season|Carolina Hurricanes]]
+|name_BOS=[[2026–27 Boston Bruins season|Boston Bruins]]
+|name_BUF=[[2026–27 Buffalo Sabres season|Buffalo Sabres]]
+|name_CBJ=[[2026–27 Columbus Blue Jackets season|Columbus Blue Jackets]]
+|name_DET=[[2026–27 Detroit Red Wings season|Detroit Red Wings]]
+|name_FLA=[[2026–27 Florida Panthers season|Florida Panthers]]
+|name_MTL=[[2026–27 Montreal Canadiens season|Montreal Canadiens]]
+|name_NJD=[[2026–27 New Jersey Devils season|New Jersey Devils]]
+|name_NYI=[[2026–27 New York Islanders season|New York Islanders]]
+|name_NYR=[[2026–27 New York Rangers season|New York Rangers]]
+|name_OTT=[[2026–27 Ottawa Senators season|Ottawa Senators]]
+|name_PHI=[[2026–27 Philadelphia Flyers season|Philadelphia Flyers]]
+|name_PIT=[[2026–27 Pittsburgh Penguins season|Pittsburgh Penguins]]
+|name_TBL=[[2026–27 Tampa Bay Lightning season|Tampa Bay Lightning]]
+|name_TOR=[[2026–27 Toronto Maple Leafs season|Toronto Maple Leafs]]
+|name_WSH=[[2026–27 Washington Capitals season|Washington Capitals]]
+
+|group_header=<abbr title="Division">Div</abbr>
+|group_BOS=[[Atlantic Division (NHL)|AT]]
+|group_BUF=[[Atlantic Division (NHL)|AT]]
+|group_CAR=[[Metropolitan Division|ME]]
+|group_CBJ=[[Metropolitan Division|ME]]
+|group_DET=[[Atlantic Division (NHL)|AT]]
+|group_FLA=[[Atlantic Division (NHL)|AT]]
+|group_MTL=[[Atlantic Division (NHL)|AT]]
+|group_NJD=[[Metropolitan Division|ME]]
+|group_NYI=[[Metropolitan Division|ME]]
+|group_NYR=[[Metropolitan Division|ME]]
+|group_OTT=[[Atlantic Division (NHL)|AT]]
+|group_PHI=[[Metropolitan Division|ME]]
+|group_PIT=[[Metropolitan Division|ME]]
+|group_TBL=[[Atlantic Division (NHL)|AT]]
+|group_TOR=[[Atlantic Division (NHL)|AT]]
+|group_WSH=[[Metropolitan Division|ME]]
+}}
+|Western Conference Wild Card={{#invoke:Sports table|main|style=WL OTL tiebreak|param1_valid=y
+|matches_text=game(s)
+|table_header=[[Western Conference (NHL)|Western Conference]] Wild Card
+|sortable_table=yes
+|pld_header={{abbr|GP|Games played}} |tiebr_header = {{abbr|RW|Regulation wins}}
+|split2=yes
+
+|update = December 18, 2026
+|source = National Hockey League<ref name="nhl-wc">{{cite web |url=https://www.nhl.com/standings/2026/wildcard |title=NHL Hockey Standings |website=NHL.com |publisher=National Hockey League}}</ref>
+|class_rules=(…)
+
+|team1=NSH |win_NSH=18|loss_NSH=10|OTloss_NSH=7|tiebr_NSH=14|gf_NSH=115|ga_NSH=106|status_NSH=
+|team2=DAL
+|win_DAL=20|loss_DAL=11|OTloss_DAL=2|tiebr_DAL=14|gf_DAL=101|ga_DAL=88|status_DAL=
+|team3=STL
+|win_STL=18|loss_STL=14|OTloss_STL=4|tiebr_STL=15|gf_STL=118|ga_STL=119|status_STL=
+|team4=WPG |win_WPG=17|loss_WPG=14|OTloss_WPG=5|tiebr_WPG=13|gf_WPG=111|ga_WPG=114|status_WPG=
+|team5=SJS |win_SJS=17|loss_SJS=18|OTloss_SJS=3|tiebr_SJS=8|gf_SJS=110|ga_SJS=145|status_SJS=
+|team6=SEA |win_SEA=15|loss_SEA=13|OTloss_SEA=6|tiebr_SEA=12|gf_SEA=116|ga_SEA=123|status_SEA=
+|team7=CGY
+|win_CGY=14|loss_CGY=18|OTloss_CGY=4|tiebr_CGY=13|gf_CGY=91|ga_CGY=129|status_CGY=
+|team8=LAK |win_LAK=14|loss_LAK=16|OTloss_LAK=2|tiebr_LAK=9|gf_LAK=94|ga_LAK=103|status_LAK=
+|team9=CHI
+|win_CHI=13|loss_CHI=20|OTloss_CHI=2|tiebr_CHI=10|gf_CHI=88|ga_CHI=133|status_CHI=
+|team10=VAN
+|win_VAN=7|loss_VAN=28|OTloss_VAN=2|tiebr_VAN=4|gf_VAN=96|ga_VAN=162|status_VAN=
+
+|name_ANA=[[2026–27 Anaheim Ducks season|Anaheim Ducks]]
+|name_CGY=[[2026–27 Calgary Flames season|Calgary Flames]]
+|name_CHI=[[2026–27 Chicago Blackhawks season|Chicago Blackhawks]]
+|name_COL=[[2026–27 Colorado Avalanche season|Colorado Avalanche]]
+|name_DAL=[[2026–27 Dallas Stars season|Dallas Stars]]
+|name_EDM=[[2026–27 Edmonton Oilers season|Edmonton Oilers]]
+|name_LAK=[[2026–27 Los Angeles Kings season|Los Angeles Kings]]
+|name_MIN=[[2026–27 Minnesota Wild season|Minnesota Wild]]
+|name_NSH=[[2026–27 Nashville Predators season|Nashville Predators]]
+|name_SJS=[[2026–27 San Jose Sharks season|San Jose Sharks]]
+|name_SEA=[[2026–27 Seattle Kraken season|Seattle Kraken]]
+|name_STL=[[2026–27 St. Louis Blues season|St. Louis Blues]]
+|name_UTA=[[2026–27 Utah Mammoth season|Utah Mammoth]]
+|name_VAN=[[2026–27 Vancouver Canucks season|Vancouver Canucks]]
+|name_VGK=[[2026–27 Vegas Golden Knights season|Vegas Golden Knights]]
+|name_WPG=[[2026–27 Winnipeg Jets season|Winnipeg Jets]]
+
+|show_groups=yes
+|group_header=<abbr title="Division">Div</abbr> 
+|group_ANA=[[Pacific Division (NHL)|PA]]
+|group_CGY=[[Pacific Division (NHL)|PA]]
+|group_CHI=[[Central Division (NHL)|CE]]
+|group_COL=[[Central Division (NHL)|CE]]
+|group_DAL=[[Central Division (NHL)|CE]]
+|group_EDM=[[Pacific Division (NHL)|PA]]
+|group_LAK=[[Pacific Division (NHL)|PA]]
+|group_MIN=[[Central Division (NHL)|CE]]
+|group_NSH=[[Central Division (NHL)|CE]]
+|group_SJS=[[Pacific Division (NHL)|PA]]
+|group_SEA=[[Pacific Division (NHL)|PA]]
+|group_STL=[[Central Division (NHL)|CE]]
+|group_UTA=[[Central Division (NHL)|CE]]
+|group_VAN=[[Pacific Division (NHL)|PA]]
+|group_VGK=[[Pacific Division (NHL)|PA]]
+|group_WPG=[[Central Division (NHL)|CE]]
+}}
+}}<noinclude>
+{{Multiple sports table preview|Atlantic|Metropolitan|Central|Pacific|Eastern Conference Wild Card|Western Conference Wild Card}}
+[[Category:2026–27 NHL standings templates]]
+</noinclude>

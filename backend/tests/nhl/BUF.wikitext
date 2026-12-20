@@ -1,0 +1,107 @@
+==Season summary==
+===Off-season===
+(…)
+
+=== Regular season ===
+The team started the season riddled with injuries, with starting goaltender [[Alex Lyon (ice hockey)|Alex Lyon]], forward [[Jason Zucker]], centre [[Tyson Kozak]], centre [[Sam Carrick]], centre [[Jiří Kulich]],<ref>{{cite press release|url=https://www.foxsports.com/articles/nhl/buffalo-takes-losing-streak-into-game-against-san-jose|title=Buffalo takes losing streak into game against San Jose|d (…)
+
+==Schedule and results==
+
+===Preseason===
+The preseason schedule was published on June 23, 2026.
+{| class="toccolours collapsible collapsed" style="width:90%; clear:both; margin:1.5em auto; text-align:center;"
+|-
+! colspan="10" style="background:#FFFFFF; border-top:#003087 5px solid; border-bottom:#FCB514 5px solid;"|2026 preseason game log: 1–2–1 (Home: 1–1–0; Road: 0–1–1)
+|- style="background:#ddd;"
+! # !! Date !! Visitor !! Score !! Home !! OT !! Decision !! Attendance !! Record !! Recap
+|- {{Game-lost}}
+| 1 || September 21 || Buffalo || 1–4 || [[2026–27 Pittsburgh Penguins season|Pittsburgh]] || || [[Alex Lyon (ice hockey)|Lyon]] || 11,947 || 0–1–0 || <ref>{{cite web |title=Buffalo Sabres - Pittsburgh Penguins - Sep 21, 2026 |url=https://www.nhl.com/gamecenter/buf-vs-pit/2026/09/21/2026010016 |website=NHL.com |access-date=September 22, 2026 |date=September 21, 2026}}</ref>
+|-
+| colspan="10" style="text-align:center;"|
+|}
+
+===Regular season===
+The regular season schedule was published on July 16, 2026.
+{| class="toccolours" style="width:90%; clear:both; margin:1.5em auto; text-align:center;"
+|-
+! colspan="12" style="background:#FFFFFF; border-top:#003087 5px solid; border-bottom:#FCB514 5px solid;"|2026–27 game log
+|-
+| colspan="12"|
+{| class="toccolours collapsible collapsed" style="width:100%;"
+|-
+! colspan="12" style="background:#FFFFFF; border-top:#003087 2px solid; border-bottom:#FCB514 2px solid;"|October: 7–4–3: 17 points (Home: 3–3–0; Road: 4–1–3)
+|- style="background:#ddd;"
+! # !! Date !! Visitor !! Score !! Home !! OT !! Decision !! Logo !! Attendance !! Record !! Points !! Recap
+|- style="background:#ffc;"
+| 7 || October 13 || Buffalo || 3–4 || [[2026–27 Montreal Canadiens season|Montreal]] || SO || Luukkonen  <small>(2–2–1)</small> || Main || 20,962 || 3–3–1 || 7 || <ref>{{cite web |title=Buffalo Sabres - Montreal Canadiens - Oct 13, 2026 |url=https://www.nhl.com/gamecenter/buf-vs-mtl/2026/10/13/2026020092 |website=NHL.com |access-date=October 13, 2026 |date=October 13, 2026}}</ref>
+|- style="background:#ffc;"
+| 9 || October 17 || Buffalo || 3–4 || Montreal || OT || Luukkonen  <small>(3–2–2)</small> || Main || 20,962 || 4–3–2 || 10 || <ref>{{cite web |title=Buffalo Sabres - Montreal Canadiens - Oct 17, 2026 |url=https://www.nhl.com/gamecenter/buf-vs-mtl/2026/10/17/2026020126 |website=NHL.com |access-date=October 17, 2026| date=October 17, 2026}}</ref>
+|}
+|-
+| colspan="12"|
+{| class="toccolours collapsible collapsed" style="width:100%;"
+|-
+! colspan="12" style="background:#FFFFFF; border-top:#003087 2px solid; border-bottom:#FCB514 2px solid;"|November: 4–7–1: 9 points (Home: 2–4–0; Road: 2–3–1)
+|- style="background:#ddd;"
+! # !! Date !! Visitor !! Score !! Home !! OT !! Decision !! Logo !! Attendance !! Record !! Points !! Recap
+|- {{Game-lost}}
+| 18 || November 11 || [[2026–27 Tampa Bay Lightning season|Tampa Bay]] || 8–3 || Buffalo || || Luukkonen <small>(5–4–3)</small>  || Main || 19,070 || 8–7–3 || 19 || <ref>{{cite web |title=Tampa Bay Lightning - Buffalo Sabres - Nov 11, 2026 |url=https://www.nhl.com/gamecenter/tbl-vs-buf/2026/11/11/2026020293|website=NHL.com |access-date=November 11, 2026 |date=November 11, 2026}}</ref>
+|-{{Game-won}}
+| 24 || November 22 || Buffalo || 6–2 || Tampa Bay || || Luukkonen <small>(7–4–3)</small> || Main || 19,092 || 10–10–4 || 24 || <ref>{{cite web |title=Buffalo Sabres - Tampa Bay Lightning - Nov 22, 2026 |url=https://www.nhl.com/gamecenter/buf-vs-tbl/2026/11/22/2026020374 |access-date=November 22, 2026 |date=November 22, 2026}}</ref>
+|-{{Game-won}}
+| 25 || November 25 || [[2026–27 New York Rangers season|NY Rangers]] || 1–5 || Buffalo || || Luukkonen <small>(8–4–3)</small>  || Remix || 19,070 || 11–10–4 || 26 || <ref>{{cite web |title=New York Rangers - Buffalo Sabres - Nov 25, 2026 |url=https://www.nhl.com/gamecenter/nyr-vs-buf/2026/11/25/2026020387 |access-date=November 25, 2026 |date=November 25, 2026}}</ref>
+|-{{Game-lost}}
+| 26 || November 27 || [[2026–27 Pittsburgh Penguins season|Pittsburgh]] || 6–3 || Buffalo || || Luukkonen <small>(8–5–3)</small> || Alt || 19,070 || 11–11–4 || 26 || <ref>{{cite web |title=Pittsburgh Penguins - Buffalo Sabres - Nov 27, 2026 |url=https://www.nhl.com/gamecenter/pit-vs-buf/2026/11/27/2026020413 |access-date=November 27, 2026 |date=November 27, 2026}}</ref>
+|}
+|-
+| colspan="12"|
+{| class="toccolours collapsible" style="width:100%;"
+|-
+! colspan="12" style="background:#FFFFFF; border-top:#003087 2px solid; border-bottom:#FCB514 2px solid;"|December: 6–2–1: 13 points (Home: 3–1–0; Road: 3–1–1)
+|- style="background:#ddd;"
+! # !! Date !! Visitor !! Score !! Home !! OT !! Decision !! Logo !! Attendance !! Record !! Points !! Recap
+|-{{Game-won}}
+| 35 || December 18 || [[2026–27 Montreal Canadiens season|Montreal]] || 3–4 || Buffalo || OT || Ellis <small>(6–4–1)</small> || Remix || 19,070 || 17–13–5 || 39 || <ref>{{cite web |title=Montréal Canadiens - Buffalo Sabres - Dec 18, 2026 |url=https://www.nhl.com/gamecenter/mtl-vs-buf/2026/12/18/2026020559 |access-date=December 18, 2026 |date=December 18, 2026}}</ref>
+|- <!-- {{Game-won}}, {{Game-lost}}, {{Game-otl}} -->
+| 37 || December 22 || Buffalo || – || [[2026–27 Pittsburgh Penguins season|Pittsburgh]] || || || || || || ||
+|}
+|-
+| colspan="12"|
+{| class="toccolours collapsible collapsed" style="width:100%;"
+|-
+! colspan="12" style="background:#FFFFFF; border-top:#003087 2px solid; border-bottom:#FCB514 2px solid;"|January: 0–0–0: 0 points (Home: 0–0–0; Road: 0–0–0)
+|- style="background:#ddd;"
+! # !! Date !! Visitor !! Score !! Home !! OT !! Decision !! Logo !! Attendance !! Record !! Points !! Recap
+|}
+|-
+| colspan="12"|
+{| class="toccolours collapsible collapsed" style="width:100%;"
+|-
+! colspan="12" style="background:#FFFFFF; border-top:#003087 2px solid; border-bottom:#FCB514 2px solid;"|February: 0–0–0: 0 points (Home: 0–0–0; Road: 0–0–0)
+|- style="background:#ddd;"
+! # !! Date !! Visitor !! Score !! Home !! OT !! Decision !! Logo !! Attendance !! Record !! Points !! Recap
+|}
+|-
+| colspan="12"|
+{| class="toccolours collapsible collapsed" style="width:100%;"
+|-
+! colspan="12" style="background:#FFFFFF; border-top:#003087 2px solid; border-bottom:#FCB514 2px solid;"|March: 0–0–0: 0 points (Home: 0–0–0; Road: 0–0–0)
+|- style="background:#ddd;"
+! # !! Date !! Visitor !! Score !! Home !! OT !! Decision !! Logo !! Attendance !! Record !! Points !! Recap
+|}
+|-
+| colspan="12"|
+{| class="toccolours collapsible collapsed" style="width:100%;"
+|-
+! colspan="12" style="background:#FFFFFF; border-top:#003087 2px solid; border-bottom:#FCB514 2px solid;"|April: 0–0–0: 0 points (Home: 0–0–0; Road: 0–0–0)
+|- style="background:#ddd;"
+! # !! Date !! Visitor !! Score !! Home !! OT !! Decision !! Logo !! Attendance !! Record !! Points !! Recap
+|}
+|-
+| colspan="12" style="text-align:center;"|
+'''''Legend''''':
+{{legend2|#cfc|Win (2 points)|border=1px solid #ccffcc}}
+{{legend2|#fcc|Loss (0 points)|border=1px solid #ffcccc}}
+{{legend2|#ffc|Overtime/shootout loss (1 point)|border=1px solid #ffffcc}}
+|}
+
