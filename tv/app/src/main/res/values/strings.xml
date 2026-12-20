@@ -343,6 +343,13 @@
     <!-- Tennis (Australian Open 2027): the cards' bottom line « Quart de finale · Dames », in the singular -->
     <string name="sport_tennis">Tennis</string>
     <string name="sport_mma">MMA</string>
+    <string name="group_north_america">North America</string>
+    <string name="sport_hockey">Ice hockey</string>
+    <string name="sport_american_football">American football</string>
+    <string name="stage_wild_card">Wild Card round</string>
+    <string name="stage_divisional">Divisional round</string>
+    <string name="stage_conference">Conference Championship</string>
+    <string name="stage_super_bowl">Super Bowl</string>
     <string name="fmt_full">Full fight</string>
     <string name="mma_night">The event</string>
     <string name="w_atomweight">Atomweight</string>

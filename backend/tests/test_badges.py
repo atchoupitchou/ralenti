@@ -28,5 +28,5 @@ def test_feed_entry(monkeypatch):
 def test_scope_table_reads_whole():
     # Every entry of the real table passes, and every text colour reads on its background.
     raw = json.loads(badges.TABLE.read_text())["teams"]
-    assert len(badges.BADGES) == len(raw)
+    assert len(badges.load()) == len(raw)
     assert all(badges.contrast(c1, c2) >= 3 for _, c1, c2, _ in badges.BADGES.values())
