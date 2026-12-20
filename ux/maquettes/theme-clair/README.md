@@ -4,7 +4,7 @@ Demande directe de l'utilisateur, relayée par l'orchestrateur (t1z) : « j'aime
 claire du site/aujourd'hui on n'a que la version sombre. et un toggle pour passer de l'un à
 l'autre, comme cela se fait si souvent. »
 
-Document montré : https://claude.ai/artifact/Sj5sJQDgP4EKPAaEC4SMxu — **pas validé, rien confié.**
+Document montré : https://claude.ai/artifact/Sj5sJQDgP4EKPAaEC4SMxu — **validé en L3 le 20 décembre, confié à web (t17) ; publication sur un oui à part.** Voir « Retenu » en bas.
 Les écrans sont les pages en ligne recolorées par `light.js` (direction, pas le détail).
 
 ## Palette proposée
@@ -75,3 +75,23 @@ Le user : « 1. C2, essaie avec des variations encore plus claires. (tout en gar
 | L3 | #FCFEFA | #F7F9F5 | #ECF0E9 | #E4E8E0 |
 
 Pas d'ombre, filet sur chaque carte. Captures `x-l*-*.png` (dont /web), script `var3.js`. Question posée : L1, L2 ou L3. Ensuite : confier à web (t17) le site, les pages de match, les pages VPN et /web.
+
+## Retenu : L3 (20 décembre)
+
+Le user : « L2 et L3 sont très similaires. » puis « confie L3 à web. » Oui pour confier, pas encore pour publier.
+
+| Rôle | Sombre (aujourd'hui) | Clair retenu |
+|---|---|---|
+| fond | #0A1610 | #FCFEFA |
+| carte | #15221B | #F7F9F5, filet 1 px #E4E8E0, pas d'ombre |
+| carte 2, pastilles, champs neutres | #1C2C23 | #ECF0E9 |
+| traits, séparateurs | #26362D / #2C3D33 | #E4E8E0 |
+| texte | #FFFFFF | #0E1A14 |
+| texte secondaire | #A7B3AC | #55635B |
+| accent en fond (boutons) | #B6F000, texte #0A1610 | inchangé |
+| accent en texte | #B6F000 | #4A6B00 |
+| accent en trait | #B6F000 | #8DB600 |
+
+Bouton, comportement : voir plus haut (rond à gauche de la langue, départ = thème de l'appareil,
+localStorage, script dans `<head>`). Portée : site, pages VPN, /web (« Oui » du user) ; pages de match
+(matches.py, android t1q) ; /tv et Android TV restent sombres.
