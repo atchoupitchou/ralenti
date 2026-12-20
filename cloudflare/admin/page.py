@@ -357,7 +357,7 @@ def index_block(data: dict) -> tuple:
             else:
                 cell = (f'<span class="fa">{x["ghosts"]}</span>' if x["ghosts"] else "<span>0</span>") + (f'<small>+{x["maybe"]} ?</small>' if x["maybe"] else "")
             return f'<tr><th title="{e(x["name"])}">{e(x["name"])}</th><td>{n(x["matches"])}</td><td>{n(x["videos"])}</td><td>{n(x["rejected_7d"])}</td><td>{cell}</td></tr>'
-        head = '<thead><tr><th></th><td>Matchs</td><td>Vidéos</td><td>Écartées\u00a07\u00a0j</td><td>Fantômes</td></tr></thead>'
+        head = '<thead><tr><th></th><td>Matchs</td><td>Vidéos</td><td>Écartées<br class="nb"> 7\u00a0j</td><td>Fantômes</td></tr></thead>'
         if not rows:
             body = '<p class="none">Aucune compétition.</p>'
         elif not shown and not surveyed:  # the fights: one line while all is quiet
@@ -378,7 +378,9 @@ def index_block(data: dict) -> tuple:
         title = r["title"] if len(r["title"]) <= 72 else r["title"][:72].rstrip() + "…"
         return f'<li><b>{e(r["league"] or "?")}</b>{day} · {e(title)}</li>'
     if rej:
-        more = (f'<details class="fold"><summary class="more">Voir les {n(len(rej))}, de la plus récente à la plus ancienne</summary><ul>{"".join(li(r) for r in rej[3:])}</ul></details>'
+        total_rej = ix.get("rejects_total") or len(rej)
+        label = (f"Voir les {n(len(rej))} plus récentes ({n(total_rej)} en tout)" if total_rej > len(rej) else f"Voir les {n(len(rej))}, de la plus récente à la plus ancienne")
+        more = (f'<details class="fold"><summary class="more">{label}</summary><ul>{"".join(li(r) for r in rej[3:])}</ul></details>'
                 if len(rej) > 3 else "")
         rejected = f'<div class="card rej"><h3>Dernières vidéos écartées</h3><ul>{"".join(li(r) for r in rej[:3])}</ul>{more}</div>'
     else:
@@ -507,8 +509,10 @@ svg.sp{width:100%;height:84px;display:block;margin-top:8px}
 .idxsum em{font-style:normal;font-size:12px;font-weight:700;opacity:.75}.idxsum em.ok{color:#b9f100;opacity:1}.idxsum em.bad{color:#ff9d8a;opacity:1}
 @media(min-width:900px){.idxsum{grid-template-columns:repeat(4,1fr)}}
 .idx table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px;font-variant-numeric:tabular-nums;table-layout:fixed}
-.idx thead th{width:auto}.idx thead td{width:42px;font-size:11px;opacity:.65;text-align:right;padding:0 0 4px 6px}.idx thead td:nth-child(3){width:46px}.idx thead td:nth-child(4){width:68px}.idx thead td:nth-child(5){width:60px}
-.idx tbody th{text-align:left;font-weight:600;padding:6px 0;border-top:1px solid #22322a;overflow-wrap:anywhere}
+.idx thead th{width:auto}.idx thead td{width:42px;font-size:11px;opacity:.65;text-align:right;padding:0 0 4px 6px}.idx thead td:nth-child(3){width:46px}.idx thead td:nth-child(4){width:68px}.idx thead td:nth-child(5){width:60px}.idx br.nb{display:none}
+@media(max-width:600px){.idx br.nb{display:inline}.idx thead td{vertical-align:bottom}.idx thead td:nth-child(2){width:40px}.idx thead td:nth-child(3){width:42px}.idx thead td:nth-child(4){width:44px}.idx thead td:nth-child(5){width:60px}}
+@media(max-width:380px){.idx tbody th{font-size:13px}}
+.idx tbody th{text-align:left;font-weight:600;padding:6px 0;border-top:1px solid #22322a;overflow-wrap:normal;word-break:normal;hyphens:none}
 .idx tbody td{text-align:right;padding:6px 0 6px 6px;border-top:1px solid #22322a;white-space:nowrap}
 .idx td small{display:block;font-size:11px;opacity:.7}
 .idx .fa{display:inline-block;min-width:1.6em;text-align:center;border-radius:99px;background:#4a1d17;color:#ff9d8a;font-weight:700;padding:0 6px}
