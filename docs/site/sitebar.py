@@ -18,6 +18,8 @@ Right to left (Arabic), the bar turns round with the page's mirror (web/rtl_css.
 import json
 from html import escape
 
+import theme
+
 # The site's languages by their own names, in the app's order: Latin scripts first, then the others.
 NAMES = [("de", "Deutsch"), ("en", "English"), ("es", "Español"), ("fr", "Français"), ("it", "Italiano"),
          ("nl", "Nederlands"), ("pt", "Português (Portugal)"), ("pt-BR", "Português (Brasil)"), ("vi", "Tiếng Việt"),
@@ -99,6 +101,7 @@ def site_bar(lang: str, up: str, pages: dict = None, split: bool = False, curren
     <a class="sb-brand" href="{up}{home(lang)}" dir="ltr"><img src="{up}assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
     <nav class="sb-links" aria-label="Ralenti">{links}</nav>
     <div class="sb-end">
+      {theme.button(lang)}
       <details class="sb-lang">
         <summary aria-label="{escape(lab)}: {escape(name)}"><span class="sb-long">{escape(name)}</span><span class="sb-short">{code(lang)}</span></summary>
         <ul class="sb-menu">{"".join(items)}</ul>
@@ -112,7 +115,7 @@ def site_bar(lang: str, up: str, pages: dict = None, split: bool = False, curren
   </div>
 </header>
 """
-    css = CSS + _mirror(CSS)
+    css = theme.VARS + CSS + theme.CSS + _mirror(CSS)
     if split:
         return html, css, script(HINTS)
     return html + f"<script>{script(hints)}</script>\n", css
@@ -124,7 +127,7 @@ HINTS = {l: T[l][5:7] for l, _ in NAMES}
 
 def script(hints: dict) -> str:
     """The bar's script; hints: {lang: (line, switch)} of the languages it may offer."""
-    return SCRIPT.replace("$hints", json.dumps(hints, ensure_ascii=False))
+    return SCRIPT.replace("$hints", json.dumps(hints, ensure_ascii=False)) + theme.JS
 
 
 SCRIPT = """
@@ -183,55 +186,56 @@ SCRIPT = """
 CSS = """
   /* The site's bar (sitebar.py). */
   /* A solid ground over its whole height, language line included: nothing shows through when the page scrolls (UX). */
-  .sb { position: sticky; top: 0; z-index: 10; background: #0A1610; border-bottom: 1px solid var(--line, #2C3D33);
+  .sb { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line);
     padding-top: env(safe-area-inset-top); font-family: Barlow, system-ui, sans-serif;
-    /* Its own measures and colours, the install site's, so it is the same bar on every page whatever the page defines
+    /* Its own measures, the install site's (the colours are theme.py's, on every page), so it is the same bar on every page whatever the page defines
        (the news page had no --gutter and 17 px text: the logo sat 20 px off, UX). */
-    --gutter: clamp(1.1rem, .6rem + 2.5vw, 2.5rem); --line: #26362D; --muted: #A7B3AC; --accent: #B6F000; --on-accent: #0A1610;
-    --panel: #15221B; font-size: clamp(1rem, .94rem + .3vw, 1.125rem); line-height: 1.6; }
+    --gutter: clamp(1.1rem, .6rem + 2.5vw, 2.5rem);
+    font-size: clamp(1rem, .94rem + .3vw, 1.125rem); line-height: 1.6; }
   .sb-row { max-width: 74rem; margin: 0 auto; box-sizing: border-box; min-height: 4.2rem; display: flex; align-items: center; gap: .6rem 1.5rem;
     padding: .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-right)) .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-left)); }
   /* The logo (12 Dec 2026, ux/logo/README.md): its feet on the letters' baseline, as tall as the capitals (0.8 of Big
      Shoulders' size), 0.22 of the size before the R; left of the word in every language. */
   .sb-brand { --wm: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); display: flex; align-items: baseline; gap: calc(var(--wm) * .22); min-height: 2.75rem;
-    color: #fff; text-decoration: none; flex: none; }
+    color: var(--ink); text-decoration: none; flex: none; }
   .sb-brand img { height: calc(var(--wm) * .8); width: auto; }
   .sb-brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: var(--wm); text-transform: uppercase; line-height: 1; }
   .sb-links { display: flex; gap: .2rem; flex: 1; }
-  .sb-links a, .sb-panel a { color: #fff; text-decoration: none; font-weight: 500; font-size: 1.05rem; padding: 0 .85rem; min-height: 2.75rem; display: inline-flex; align-items: center; border-radius: 999px; white-space: nowrap; }
+  .sb-links a, .sb-panel a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 1.05rem; padding: 0 .85rem; min-height: 2.75rem; display: inline-flex; align-items: center; border-radius: 999px; white-space: nowrap; }
   .sb-end { display: flex; align-items: center; gap: .75rem; margin-left: auto; }
   .sb details { position: relative; }
   .sb summary { list-style: none; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; box-sizing: border-box;
-    color: #fff; border: 1px solid var(--line, #2C3D33); border-radius: 999px; padding: 0 1.1rem; font-weight: 600; font-size: 1rem; }
+    color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 0 1.1rem; font-weight: 600; font-size: 1rem; }
   .sb summary::-webkit-details-marker { display: none; }
   .sb-lang summary::after { content: ""; width: .4rem; height: .4rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.12rem) rotate(45deg); }
   .sb-lang[open] summary::after { transform: translateY(.1rem) rotate(-135deg); }
   .sb-short { display: none; }
   .sb-menu { position: absolute; right: 0; top: calc(100% + .45rem); z-index: 20; margin: 0; padding: .45rem; list-style: none; min-width: 15rem;
-    background: #15221B; border: 1px solid var(--line, #2C3D33); border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.5); max-height: calc(100vh - 6rem); overflow: auto; }
-  .sb-menu li.sb-sep { border-top: 1px solid var(--line, #2C3D33); margin-top: .3rem; padding-top: .3rem; }
-  .sb-menu a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; padding: 0 .8rem; border-radius: 8px; color: #fff; text-decoration: none; font-size: 1rem; }
-  .sb-menu a[aria-current] { background: var(--accent, #C6F135); color: var(--on-accent, #0A1610); font-weight: 600; }
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px var(--shade, rgba(0,0,0,.5)); max-height: calc(100vh - 6rem); overflow: auto; }
+  .sb-menu li.sb-sep { border-top: 1px solid var(--line); margin-top: .3rem; padding-top: .3rem; }
+  .sb-menu a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; padding: 0 .8rem; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 1rem; }
+  .sb-menu a[aria-current] { background: var(--accent); color: var(--on-accent); font-weight: 600; }
   .sb-menu a[aria-current]::after { content: "✓"; }
-  .sb-open, .sb-open-m { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.4rem; border-radius: 999px; background: var(--accent, #C6F135); color: var(--on-accent, #0A1610) !important; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .sb-open, .sb-open-m { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.4rem; border-radius: 999px; background: var(--accent); color: var(--on-accent) !important; font-weight: 600; text-decoration: none; white-space: nowrap; }
   .sb-more { display: none; }
-  .sb-more summary { width: 2.75rem; padding: 0; justify-content: center; background: #15221B; border-color: transparent; }
+  .sb-more summary { width: 2.75rem; padding: 0; justify-content: center; background: var(--panel); border-color: transparent; }
   .sb-panel { position: absolute; right: 0; top: calc(100% + .45rem); z-index: 20; width: 15rem; display: flex; flex-direction: column; gap: .2rem; padding: .6rem;
-    background: #15221B; border: 1px solid var(--line, #2C3D33); border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px var(--shade, rgba(0,0,0,.5)); }
   .sb-panel .sb-open-m { justify-content: center; margin-top: .4rem; }
   /* Where you are (the user: « Regarder » lit on /web, « Explorer » on the match pages): the text link on the panel's
      ground with a lime underline; the lime button keeps its colours inside a ring of the page's ground and lime. */
-  .sb-links a[aria-current], .sb-panel a[aria-current]:not(.sb-open-m) { background: var(--panel, #15221B); font-weight: 600;
-    text-decoration: underline; text-decoration-color: var(--accent, #B6F000); text-decoration-thickness: 2px; text-underline-offset: .35em; }
-  .sb-open[aria-current], .sb-open-m[aria-current] { box-shadow: 0 0 0 2px #0A1610, 0 0 0 4px var(--accent, #B6F000); }
+  .sb-links a[aria-current], .sb-panel a[aria-current]:not(.sb-open-m) { background: var(--panel); font-weight: 600;
+    text-decoration: underline; text-decoration-color: var(--accent-line); text-decoration-thickness: 2px; text-underline-offset: .35em; }
+  .sb-open[aria-current], .sb-open-m[aria-current] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent-line); }
   .sb-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .2rem .5rem; padding: .4rem 1rem; font-size: .92rem;
-    color: var(--muted, #A7B3AC); border-bottom: 1px solid var(--line, #2C3D33); }
-  .sb-hint a { color: var(--accent, #C6F135); font-weight: 600; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .3rem; }
-  .sb-hint button { background: none; border: 0; color: var(--muted, #A7B3AC); font: inherit; font-size: 1.1rem; min-width: 2.75rem; min-height: 2.75rem; cursor: pointer; }
+    color: var(--muted); border-bottom: 1px solid var(--line); }
+  .sb-hint a { color: var(--accent-ink); font-weight: 600; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .3rem; }
+  .sb-hint button { background: none; border: 0; color: var(--muted); font: inherit; font-size: 1.1rem; min-width: 2.75rem; min-height: 2.75rem; cursor: pointer; }
   @media (hover: hover) {
-    .sb-links a:hover, .sb-panel a:not(.sb-open-m):hover, .sb-menu a:not([aria-current]):hover { background: var(--panel, #13241B); }
-    .sb summary:hover { border-color: #fff; }
+    .sb-links a:hover, .sb-panel a:not(.sb-open-m):hover, .sb-menu a:not([aria-current]):hover { background: var(--panel); }
+    .sb summary:hover { border-color: var(--ink); }
     .sb-open:hover, .sb-open-m:hover { background: #fff; }
+    html[data-theme="light"] :is(.sb-open, .sb-open-m):hover { background: #C6F432; }
   }
   /* Motion (the user, 12 Dec 2026: « oui pour tous sauf le logo »): the language menu and ☰ slide 6 px in 180 ms, the
      arrow turns; between the site's pages, the browser's own cross-fade where it has one (nothing elsewhere). */
