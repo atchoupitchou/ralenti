@@ -360,9 +360,10 @@ DESC = {
     "el": "Τα στιγμιότυπα κάθε αγώνα του NBA, νύχτα με τη νύχτα, με όλες τις εκδοχές και πού παίζει η καθεμία.",
     "ar": "ملخصات كل مباريات الدوري الأمريكي لكرة السلة، ليلة بليلة، بكل نسخها وأين تُعرض كل نسخة.",
 }
+# On a phone the night's name gives way (it pushed the arrow 20 px past a 390 px screen: UX, 20 Dec 2026).
 CSS += """
 .nba details.old summary b { width: 17rem; }
-@media (max-width: 640px) { .nba details.old summary b { width: auto; font-size: 1rem; } }
+@media (max-width: 640px) { .nba details.old summary b { width: auto; font-size: 1rem; flex: 0 1 auto; } .nba details.old summary > span { white-space: nowrap; } }
 """
 CSS += """
 @media (max-width: 640px) { .tabs { flex-wrap: nowrap; gap: 0; } .tabs button { padding: .5rem .6rem; font-size: .82rem; white-space: nowrap; }
