@@ -32,3 +32,15 @@ Pour les mêmes pages et les mêmes recherches, du 21 déc. au 2 janv. :
 
 Le changement marche si le taux de clic dépasse environ 1,5 % en Thaïlande, sans que la position
 baisse. Si oui, on étend le même titre aux pages d'équipe.
+
+## Règle de décision (l'utilisateur, 20 déc., à la proposition d'android : « ça me va. excellent. »)
+
+- Regarder **la position et les clics** pour les recherches thaïes et japonaises de la Premier
+  League, pas seulement les clics.
+- **Si la position recule nettement, on revient à l'ancien titre.** C'est une fusion et un
+  passage du robot, demandés à android.
+- **Vérifier aussi que Google affiche bien notre titre** et ne le réécrit pas :
+  - on cherche « ไฮไลท์พรีเมียร์ลีก » et « プレミアリーグ ハイライト » dans le Chrome de
+    l'utilisateur, réglé sur la Thaïlande ou le Japon si possible ;
+  - jamais par un script, à cause de la page « sorry » de Google ;
+  - si le titre est réécrit, le taux de clic ne mesure pas notre titre.
