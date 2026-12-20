@@ -308,7 +308,8 @@ def door(data: dict, today: dt.date) -> str:
     cells = ""
     for k in week:
         d, r = dt.date.fromisoformat(k), get(k, "door_refused")
-        cells += f'<i{" class=\"f\"" if r >= 10 else " class=\"z\""}>{"LMMJVSD"[d.weekday()]}{" %d" % r if r else ""}</i>'
+        # No red threshold yet (the user, 20 Dec 2026: « on attend quelques jours »): N is set around 27 Dec from ordinary days.
+        cells += f'<i class="z">{"LMMJVSD"[d.weekday()]}{" %d" % r if r else ""}</i>'
     t = today.isoformat()
     return (f'<div class="grid two"><div class="card kpi"><h3>Renvoyées à la connexion, 7 jours</h3><div class="v">{n(login)}<small>arrivées sans session</small></div>'
             f'<div class="note">aujourd’hui : {n(get(t, "door_login"))} · la porte Cloudflare Access les arrête avant la page ; tes propres arrivées sans session comptent aussi</div></div>'
