@@ -74,6 +74,17 @@ def _get(url: str, timeout: float = 15) -> bytes:
         return r.read()
 
 
+# The Data API's quota spent by this process, by method: every call here costs one unit, and Google counts a call
+# that it refuses too. Read by stats.record after a run.
+API_UNITS: dict[str, int] = {}
+
+
+def _api(method: str, query: str) -> bytes:
+    """One call to the YouTube Data API ([method]: « playlistItems », « videos »), counted."""
+    API_UNITS[method] = API_UNITS.get(method, 0) + 1
+    return _get(f"https://www.googleapis.com/youtube/v3/{method}?{query}")
+
+
 def _parse_feed(xml: bytes) -> list[dict]:
     root = ET.fromstring(xml)
     out = []
@@ -120,7 +131,7 @@ def fetch_source_api(src: Source, api_key: str, pages: int = 1, until: int | Non
         if token:
             q["pageToken"] = token
         try:
-            data = json.loads(_get("https://www.googleapis.com/youtube/v3/playlistItems?" + urllib.parse.urlencode(q)))
+            data = json.loads(_api("playlistItems", urllib.parse.urlencode(q)))
         except (urllib.error.URLError, TimeoutError, ValueError) as exc:
             log.debug("%s: API playlist failed: %s", src.key, exc)
             break
@@ -211,7 +222,7 @@ def enrich(db: sqlite3.Connection, api_key: str, max_age_days: int = 21) -> int:
         q = urllib.parse.urlencode({"part": "contentDetails,snippet,status,statistics", "id": ",".join(batch),
                                     "key": api_key, "maxResults": 50})
         try:
-            data = json.loads(_get(f"https://www.googleapis.com/youtube/v3/videos?{q}"))
+            data = json.loads(_api("videos", q))
         except urllib.error.HTTPError as exc:
             log.warning("YouTube API error %s: %s", exc.code, exc.read()[:300])
             break

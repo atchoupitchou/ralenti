@@ -13,10 +13,11 @@ import argparse
 import logging
 import os
 import sys
+import time
 from contextlib import closing
 from pathlib import Path
 
-from . import build, catalog, crawl, matches, rounds, schedules
+from . import build, catalog, crawl, matches, rounds, schedules, stats
 from .catalog import SOURCES_BY_KEY
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -62,6 +63,29 @@ def main(argv=None):
     Path(a.db).parent.mkdir(parents=True, exist_ok=True)
 
     def refresh():
+        """One run, then its figures (stats.py): also when it fails, so that the quota it spent is not lost."""
+        started = time.time()
+        crawl.API_UNITS.clear()
+        try:
+            work()
+        except BaseException:
+            figures(started, ok=False)
+            raise
+        figures(started, ok=True)
+
+    def figures(started: float, ok: bool):
+        try:
+            feed_file = Path(a.out) / "feed.json"
+            size = feed_file.stat().st_size if ok and feed_file.exists() else None
+            with closing(crawl.connect(a.db)) as db:
+                data = stats.record(db, started, time.time(), size, ok)
+            stats.write(data, Path(a.db).with_name("runs.json"))
+            logging.info("YouTube quota: %d units this run, %d today (Pacific day %s)", data["runs"][-1]["units"],
+                         data["quota"][data["runs"][-1]["day"]], data["runs"][-1]["day"])
+        except Exception as exc:  # the figures never stop a run
+            logging.warning("run figures skipped: %s", exc)
+
+    def work():
         # a fresh connection each time: serve() calls this from another thread
         with closing(crawl.connect(a.db)) as db:
             crawl.crawl(db, api_key, pages=int(os.environ.get("CRAWL_PAGES") or 1))
