@@ -23,3 +23,7 @@ Thème clair (demande du 20 déc. : « prépare aussi la maquette du thème clai
 
 Questions posées : ordre de « À décider » (tranché : les plus anciens d'abord) ; frise plutôt que diagramme à barres.
 À faire ensuite : vérifier la porte sans être connecté quand web (t17) l'aura posée.
+
+## En service (20 déc. 2026)
+
+Faite par web (t17), branche web-admin 0a05074b. En ligne sur https://admin.ralenti.app derrière Cloudflare Access (choix de l'utilisateur : « cloudflare access, c'est parti. »). Porte vérifiée de dehors par ux : 302 partout, faux jetons compris, pas d'adresse workers.dev. Page refaite toutes les heures à la minute 23. L'utilisateur, connecté : « ça marche ».
