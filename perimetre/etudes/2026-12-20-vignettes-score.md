@@ -79,3 +79,13 @@ championnats n'en ont pas : Brasileirão, Pro League, Liga MX, LPF et Top 14.
 - C'est confié à android le 20 déc. Les étiquettes par chaîne sont dans
   `perimetre/etudes/2026-12-20-vignettes-score.json` : `true` avec le score, `false` sans,
   `null` par hasard.
+
+## Suivi
+
+- **20 déc., android :**
+  - c'est construit sur la branche `image-sans-score`, commit 4f8d99ef ;
+  - les étiquettes sont recopiées dans `docs/site/thumb_score.json`. Quand j'étiquette une
+    nouvelle chaîne, je le dis à android, qui recopie ;
+  - essai sur 751 pages : toutes ont une image sans score, et une seule a dû prendre une autre
+    vidéo que celle mise en avant ;
+  - la mise en ligne se fera de nuit, dès que l'orchestrateur relaie le oui de l'utilisateur.
