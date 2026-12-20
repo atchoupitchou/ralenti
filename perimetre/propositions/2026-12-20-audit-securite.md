@@ -4,7 +4,7 @@
 « cyber » dès 10 000 utilisateurs par jour. L'orchestrateur a proposé un audit tout de suite et
 l'agent plus tôt. L'utilisateur : « 1. ok 2. périmètre, c'est lui qui est chargé des études. »
 
-**Statut :** proposé, en attente de l'utilisateur.
+**Statut :** les deux questions sont réglées le 20 déc. (voir la fin).
 
 **Méthode :** j'ai lu des fichiers et des réglages :
 - l'API GitHub, avec le jeton de `gh` ;
@@ -299,3 +299,15 @@ série :**
    premier geste, avant tout le reste.
 2. Veux-tu la règle « aucun agent n'envoie une clé dehors » dans CLAUDE.md, et le compte des
    tentatives dans l'admin ?
+
+## Réponses de l'utilisateur (20 déc. 2026, relayées mot pour mot par l'orchestrateur)
+
+1. **Copie de la clé de signature :** d'abord « aucune idée, c'est toi qui crée l'apk depuis
+   debian-vitry, non ? et je ne pense pas que tu ne me l'ai jamais communiquée. ». Android lui a
+   indiqué le seul exemplaire, dans `~/.config/highlights-signing/`. Il a copié lui-même les deux
+   fichiers, puis : « C'est copié sur le NAS ».
+2. **Règle et compteur :** « oui pour la règle, oui pour le compte des tentatives ».
+   - La règle est écrite dans CLAUDE.md : branche orchestre, commit 24274b8b, à fusionner par
+     android.
+   - Le compteur est en ligne sur l'admin, bloc « Porte ». Ux a mis le seuil rouge à 10 refus par
+     jour ; l'utilisateur doit encore le confirmer.
