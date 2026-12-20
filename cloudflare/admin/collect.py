@@ -40,6 +40,7 @@ HOME = pathlib.Path.home()
 CFG = HOME / ".config/ralenti"
 KEEP = HOME / ".local/share/ralenti/admin"
 HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
 ROADMAP = [HOME / "git/youtube/.claude/worktrees/orchestre/orchestre/FEUILLE-DE-ROUTE.md",  # the orchestrator's own copy, to the minute
            HERE.parent.parent / "orchestre/FEUILLE-DE-ROUTE.md"]
 REPO = "atchoupitchou/ralenti"
@@ -275,15 +276,9 @@ def roadmap(today: dt.date) -> dict:
 # ---------- The page ----------
 
 def page(data: dict) -> str:
-    """The page, with its numbers inside (one file to fetch). The layout is UX's (admin/page.html, from the mock-up
-    the user picks); until it exists, a plain reading of the same numbers."""
-    tpl = HERE / "page.html"
-    blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    if tpl.exists():
-        return tpl.read_text(encoding="utf-8").replace("/*DATA*/null", blob)
-    return ("<!DOCTYPE html><html lang=\"fr\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
-            "<meta name=\"robots\" content=\"noindex\"><title>Ralenti · admin</title><pre id=\"d\"></pre><script>var DATA = " + blob
-            + ";document.getElementById('d').textContent = JSON.stringify(DATA, null, 1);</script></html>")
+    """The page, whole: UX's layout (page.py), filled here; nothing is fetched by the reader's browser."""
+    import page as layout
+    return layout.render(data)
 
 
 # ---------- R2 (the S3 way, signed here: no tool to install) ----------
