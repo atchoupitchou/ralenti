@@ -1765,11 +1765,14 @@ def last_round(games: list[dict], others: list[dict] = ()) -> tuple[dict, dateti
     return best
 
 
-def title_names(full: str, short: str, d: datetime) -> list[str]:
+def title_names(full: str, short: str, d: datetime, stage: str = "") -> list[str]:
     """A round's names for a title, in the order they are tried: « Matchday 17 (20 Dec) », « MD17 (20 Dec) »,
     « Matchday 17 », « MD17 », and the day alone as a last resort. The day as the page writes it (day_mon), but
     « 12/20 » in Japanese: « 12月20日 » is as wide as sixteen Latin letters."""
     date = title_date(d)
+    fracs = TITLE.fractions(L, stage)
+    if fracs:  # a knockout round: « 1/32 de final (18 dic.) », « 1/32 (18 dic.) » before its date or its name goes
+        return list(dict.fromkeys([*(TITLE.paren(L, r, date) for r in (full, *fracs)), full, fracs[0], date]))
     return [TITLE.paren(L, full, date), TITLE.paren(L, short, date), full, short, date]  # the first two: with the date
 
 
@@ -1798,7 +1801,7 @@ def round_names(g: dict, d: datetime) -> list[str]:
         return [TITLE.TEXTS[L]["night"].format(span=days_span(mo - timedelta(days=1), mo)), day_mon(mo)]
     stage, md = r.get("stage"), r.get("md") or g.get("matchday")
     if stage and (stage in STAGES or CUP.stage(L, stage, g.get("league") or "")):
-        full = short = round_label(g)
+        return title_names(round_label(g), "", d, stage)
     elif md:
         short = f"J{md}" if fr else T("md_short", n=md)
         full = short if fr else T("matchday", n=md)
@@ -2640,7 +2643,8 @@ def cup_page(league: str, games: list[dict], ties: list[dict]) -> str:
     played = [g for g in rounds[with_videos[-1]] if g["videos"]] if with_videos else []
     names = []
     if played:  # the last round with a video, and the day of its latest tie with one
-        names = title_names(label_of(with_videos[-1]), cup_short(with_videos[-1], league), max(when(g["date"]) for g in played))
+        names = title_names(label_of(with_videos[-1]), cup_short(with_videos[-1], league),
+                            max(when(g["date"]) for g in played), with_videos[-1])
     return page(*latest_meta(lname, the, names, title, desc), url, body, ld)
 
 

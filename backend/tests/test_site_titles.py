@@ -188,6 +188,42 @@ def test_the_cups_descriptions_join_their_articles():
             assert not re.search(r"\b(de [ao]|di (la|il|lo)|de el) ", site.league_desc(league)), (lang, league)
 
 
+def test_no_cup_title_loses_its_round_or_its_date():
+    """UX, 20 Dec 2026: « Treintaidosavos de final (18 dic.) » does not fit after « Últimos resúmenes de la Copa de
+    Francia », so the round is written « 1/32 de final (18 dic.) », then « 1/32 (18 dic.) », in the title only."""
+    d = site.when("2026-09-18T19:00:00Z")  # the longest month
+    for lang in site.LANGS:
+        site.set_lang(lang)
+        sep = TITLE.TEXTS[lang].get("sep", " · ")
+        for league in [*site.CUP.CUPS, "ucl", "uel", "uecl"]:
+            lname, the = site.league_names(league)
+            head = site.title_head(lname, the)
+            for stage in TITLE.FRACTIONS:
+                g = {"round": {"stage": stage}, "date": "2026-09-18T19:00:00Z", "league": league}
+                names = (site.title_names(site.round_label(g), site.cup_short(stage, league), d, stage)
+                         if league in site.CUP.CUPS else site.round_names(g, d))
+                title, desc = site.latest_meta(lname, the, names, "plain", site.league_desc(league))
+                body = title.removesuffix(sep + "Ralenti")
+                assert body in [sep.join([head, n]) for n in names[:3]], (lang, title)  # a round and its date
+                assert site.title_date(d) in title and TITLE.width(title) <= TITLE.TITLE_MAX, (lang, title)
+                assert TITLE.width(desc) <= TITLE.DESC_MAX and desc.startswith(TITLE.TEXTS[lang]["free"]), (lang, desc)
+    d = site.when("2026-12-18T19:00:00Z")
+    for lang, title in (("es", "Últimos resúmenes de la Copa de Francia · 1/32 de final (18 dic.)"),
+                        ("it", "Ultimi highlights della Coppa di Francia · 1/32 (18 dic.)"),
+                        ("de", "Aktuelle Highlights der Coupe de France · 1/32-Finale (18. Dez.)"),
+                        ("nl", "Laatste samenvattingen van de Coupe de France · 1/32 (18 dec.)"),
+                        ("pt-br", "Últimos melhores momentos da Copa da França · 1/32 (18 dez.)"),
+                        ("en", "Latest Coupe de France highlights · Round of 64 (18 Dec)"),
+                        ("fr", "Derniers résumés de la Coupe de France · 32es de finale (18 déc.)")):
+        site.set_lang(lang)
+        lname, the = site.league_names("cdf")
+        g = {"round": {"stage": "LAST_64"}, "date": "2026-12-18T19:00:00Z", "league": "cdf"}
+        names = site.title_names(site.round_label(g), site.cup_short("LAST_64", "cdf"), d, "LAST_64")
+        assert site.latest_meta(lname, the, names, "plain", "x")[0] == title
+    assert TITLE.fractions("it", "LAST_32") == ["16esimi di finale", "1/16"] and TITLE.fractions("en", "LAST_16") == ["Last 16", "1/8"]
+    assert TITLE.fractions("fr", "SEMI_FINALS") == [] and set(TITLE.FRAC) == set(site.LANGS)
+
+
 def test_a_width_counts_what_a_result_shows():
     assert TITLE.width("Ralenti") == 7
     assert TITLE.width("最新ハイライト") == 14  # full-width: two each

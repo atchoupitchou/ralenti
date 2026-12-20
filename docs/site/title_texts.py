@@ -20,6 +20,9 @@ is played, not every fifteen minutes.
   lead   then the last round, before the sentence the page already had; bare: the same without « latest »
   paren  a round and its date
   date   the date in a title where the page's own short date is too wide for one (Japanese: « 12/20 »)
+  frac   a knockout round as a fraction, in a title only (the page's cards keep their names), when its name and
+         its date do not fit even without « · Ralenti »: « 1/32 de final (18 dic.) », before the bare « 1/32 (18 dic.) »
+         and long before the date or the round goes (UX, 20 Dec 2026). {n}: 32 for the round of 64; {teams}: 64
   night  the NBA's round: the night, named by its two dates (« Night of 18 – 19 Dec »: true in Paris and in New York)
 """
 import re
@@ -58,6 +61,25 @@ TEXTS = {
            "paren": "{round} \u200f({date})", "night": "ليلة {span}", "sep": " \u200f· "},
 }
 
+FRACTIONS = {"LAST_64": 32, "LAST_32": 16, "LAST_16": 8, "QUARTER_FINALS": 4}  # the semi-finals and the final fit
+FRAC = {
+    "fr": {"LAST_64": "32es", "LAST_32": "16es", "LAST_16": "8es", "QUARTER_FINALS": "Quarts"},
+    "en": "Last {teams}", "es": "1/{n} de final", "pt": "1/{n} de final", "pt-br": "1/{n} de final",
+    "de": "1/{n}-Finale", "nl": "1/{n} finale", "tr": "1/{n} final",
+    "it": {"LAST_64": "32esimi di finale", "LAST_32": "16esimi di finale", "LAST_16": "Ottavi", "QUARTER_FINALS": "Quarti"},
+    "ja": "ベスト{teams}", "th": "รอบ {teams}", "vi": "Vòng 1/{n}", "el": "1/{n}", "ar": "دور {teams}",
+}
+
+
+def fractions(lang: str, stage: str) -> list[str]:
+    """« 1/32 de final », then the bare « 1/32 »; nothing for a round that is not one of FRACTIONS."""
+    n = FRACTIONS.get(stage)
+    if not n:
+        return []
+    f = FRAC[lang]
+    return [f[stage] if isinstance(f, dict) else f.format(n=n, teams=2 * n), f"1/{n}"]
+
+
 TITLE_MAX = 65  # Google cuts a title around 60 Latin letters, about 30 full-width ones
 DESC_MAX = 155
 
@@ -93,7 +115,8 @@ def paren(lang: str, label: str, date: str) -> str:
 def title(lang: str, head_: str, rounds: list[str], limit: int | None = None) -> str:
     """« head · round · Ralenti », no wider than [limit]. [rounds]: the round's names in the order they are tried
     (« Matchday 17 (20 Dec) », « MD17 (20 Dec) », « Matchday 17 », « MD17 », « 20 Dec »). Too wide, « · Ralenti »
-    goes first; then the round takes its short name, then loses its date; the league's name never goes."""
+    goes first; then the round takes its short name (a knockout round its fraction, then the bare one), then loses
+    its date; the league's name never goes."""
     sep = TEXTS[lang].get("sep", " · ")
     return fit(lang, [sep.join([head_, r]) for r in rounds] + [head_], limit)
 
