@@ -409,6 +409,8 @@
   /** A country's flag as a small picture (flags/, flag-icons): Windows and older TVs don't draw
    *  emoji flags. LATAM and the unknown get a globe. GB-ENG: England. */
   function flag(cc) {
+    // Chinese: the character 中 in place of a flag, Taiwan and Hong Kong both read it (the user, 20 Dec 2026; as the Android app).
+    if (cc === "ZH") return el("span", { class: "flag-g flag-zh", "aria-hidden": "true" }, "\u4E2D");
     if (cc === "LATAM") return el("span", { class: "flag-g", "aria-hidden": "true" }, "\uD83C\uDF0E");
     if (!cc || !/^[A-Z]{2}(-[A-Z]{3})?$/.test(cc)) return el("span", { class: "flag-g", "aria-hidden": "true" }, "\uD83C\uDF10");
     return el("img", { class: "flag", src: "flags/" + cc.toLowerCase() + ".svg", alt: "", "aria-hidden": "true", width: 20, height: 15 });
@@ -1970,7 +1972,7 @@
   }
   /** A flag for a language: the channel's own country when it speaks it, else the usual one. */
   function langCountry(lang, srcCountry) {
-    var usual = { en: "GB", fr: "FR", es: "ES", de: "DE", it: "IT", pt: "PT", nl: "NL", tr: "TR", ar: "SA", th: "TH", vi: "VN", el: "GR", ja: "JP", ko: "KR" };
+    var usual = { en: "GB", fr: "FR", es: "ES", de: "DE", it: "IT", pt: "PT", nl: "NL", tr: "TR", ar: "SA", th: "TH", vi: "VN", el: "GR", ja: "JP", ko: "KR", zh: "ZH" };
     var same = { en: ["GB", "US", "AU", "IE", "CA"], fr: ["FR", "BE", "CH", "CA"], es: ["ES", "MX", "AR", "LATAM"],
       de: ["DE", "AT", "CH"], pt: ["PT", "BR"], ar: ["SA", "AE", "QA"] };
     return (same[lang] || []).indexOf(srcCountry) >= 0 ? srcCountry : (usual[lang] || "INT");
@@ -2456,7 +2458,7 @@
   }
   function tvLanguages(choices, pick, key) {
     return el("div", { class: "tvs-langs" }, choices.map(function (c) {
-      var code = c[0] || c[3], cc = code === "pt-BR" ? "BR" : code === "zh-Hant" ? null : langCountry(code.slice(0, 2));  // Traditional Chinese: no flag, Hong Kong reads it too (the user, 20 Dec 2026)
+      var code = c[0] || c[3], cc = code === "pt-BR" ? "BR" : code === "zh-Hant" ? "ZH" : langCountry(code.slice(0, 2));  // Traditional Chinese: 中, no flag
       if (cc === "INT") cc = null;
       return button({ class: "option tvs-lang" + (c[0] ? "" : " auto") + (c[2] ? " on" : ""), "data-key": key + (c[0] || "auto"), onclick: function () { pick(c[0]); } },
         el("span", { class: "fl" }, cc ? flag(cc) : "🌐"), el("b", null, c[1]));

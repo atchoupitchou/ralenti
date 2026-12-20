@@ -428,6 +428,7 @@ html.tv .ltile .rk { width: 1.5rem; height: 1.5rem; margin-top: -.75rem; font-si
 /* Flags as pictures (app.js flag): the height of the text, a hair of rounding. */
 img.flag { display: inline-block; width: auto; height: .8em; vertical-align: -.05em; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
 .flag-g { font-style: normal; }
+.flag-zh { font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; font-weight: 600; }
 .ltile .fl img.flag { height: .75em; vertical-align: 0; }
 /* The league on a card: its flag and short code. */
 .card .league .lcode { white-space: nowrap; font-weight: 600; letter-spacing: .03em; }
