@@ -1,0 +1,63 @@
+==Schedule and results==
+
+===Preseason===
+The preseason schedule was published on June 24, 2026.<ref>{{cite web |title=2026 New York Rangers Preseason Schedule |url=https://www.nhl.com/rangers/news/2026-new-york-rangers-preseason-schedule |website=NHL.com |access-date=September 14, 2026 |date=June 24, 2026}}</ref>
+{{Game log start|title=}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#0033A0 5px solid; border-bottom:#C8102E 5px solid;|title=2026 preseason game log: 2–2–0 (home: 1–1–0; road: 1–1–0)| Game| Date| Opponent| Score| OT| Decision| Location| Attendance| Record}}
+|- style="background:#fcc;"
+| 1 || September 21 || @ [[2026–27 New Jersey Devils season|New Jersey]] || 2–3 || || [[Dylan Garand|Garand]] || [[Prudential Center]] || 11,156 || 0–1–0
+|-
+{{Game log section end}}
+{{Game log end}}
+
+===Regular season===
+The regular season schedule was published on July 16, 2026.<ref>{{cite web |title=NHL releases 2026-27 regular-season schedule |url=https://www.nhl.com/news/nhl-releases-2026-27-regular-season-schedule |website=NHL.com |access-date=September 14, 2026 |date=July 16, 2026}}</ref>
+{{Game log start|style=background:#FFFFFF; border-top:#0033A0 5px solid; border-bottom:#C8102E 5px solid;|title=2026–27 game log}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#0033A0 2px solid; border-bottom:#C8102E 2px solid;|title=September: 0–1–0, 0 points (home: 0–0–0; road: 0–1–0)| Game| Date| Opponent| Score| OT| Decision| Location| Attendance| Record| Points| Recap}}
+|-
+{{Game log section end}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#0033A0 2px solid; border-bottom:#C8102E 2px solid;|title=October: 7–5–1, 15 points (home: 6–1–0; road: 1–4–1)| Game| Date| Opponent| Score| OT| Decision| Location| Attendance| Record| Points| Recap}}
+|- {{Game-won}}
+| 2 || October 1 || [[2026–27 Tampa Bay Lightning season|Tampa Bay]] || 5–1 || || [[Igor Shesterkin|Shesterkin]] || [[Madison Square Garden]] || 18,006 || 1–1–0 || 2 || <ref>{{cite web |title=Tampa Bay Lightning - New York Rangers - Oct 1, 2026 |url=https://www.nhl.com/gamecenter/tbl-vs-nyr/2026/10/01/2026020010 |website=NHL.com |access-date=October 1, 2026 |date=October 1, 2026}}</ref>
+|- {{Game-won}}
+| 8 || October 13 || Tampa Bay || 4–1 || || Garand || Madison Square Garden || 17,076 || 6–2–0 || 12 || <ref>{{cite web |title=Tampa Bay Lightning - New York Rangers - Oct 13, 2026 |url=https://www.nhl.com/gamecenter/tbl-vs-nyr/2026/10/13/2026020095 |website=NHL.com |access-date=October 13, 2026 |date=October 13, 2026}}</ref>
+|-
+{{Game log section end}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#0033A0 2px solid; border-bottom:#C8102E 2px solid;|title=November: 7–6–0, 14 points (home: 4–3–0; road: 3–3–0)| Game| Date| Opponent| Score| OT| Decision| Location| Attendance| Record| Points| Recap}}
+|- {{Game-won}} 
+| 22 || November 16 || [[2026–27 Montreal Canadiens season|Montreal]] || 3–1 || || Korpisalo || Madison Square Garden || 18,006 || 13–8–1 || 27 || <ref>{{cite web |title=Montreal Canadiens - New York Rangers - Nov 16, 2026 |url=https://www.nhl.com/gamecenter/mtl-vs-nyr/2026/11/16/2026020331 |website=NHL.com |access-date=November 16, 2026 |date=November 16, 2026}}</ref>
+|- {{Game-lost}}
+| 23 || November 22 || @ [[2026–27 Carolina Hurricanes season|Carolina]] || 2–5 || || Garand || Madison Square Garden || 18,006 || 13–9–1 || 27 || <ref>{{cite web |title=Carolina Hurricanes - New York Rangers - Nov 22, 2026 |url=https://www.nhl.com/gamecenter/car-vs-nyr/2026/11/22/2026020373 |website=NHL.com |access-date=November 22, 2026 |date=November 22, 2026}}</ref>
+|- {{Game-lost}}
+| 24 || November 25 || @ [[2026–27 Buffalo Sabres season|Buffalo]] || 1–5 || || Korpisalo || [[KeyBank Center]] || 19,070 || 13–10–1 || 27 || <ref>{{cite web |title=New York Rangers - Buffalo Sabres - Nov 25, 2026 |url=https://www.nhl.com/gamecenter/nyr-vs-buf/2026/11/25/2026020387 |website=NHL.com |access-date=November 25, 2026 |date=November 25, 2026}}</ref>
+|- {{Game-lost}}
+| 27 || November 30 || Carolina || 0–5 || || Korpisalo || Madison Square Garden || 17,413 || 14–12–1 || 29 || <ref>{{cite web |title=Carolina Hurricanes - New York Rangers - Nov 30, 2026 |url=https://www.nhl.com/gamecenter/car-vs-nyr/2026/11/30/2026020431 |website=NHL.com |access-date=November 30, 2026 |date=November 30, 2026}}</ref>
+|-
+{{Game log section end}}
+{{Game log section start|hide=n|style=background:#FFFFFF; border-top:#0033A0 2px solid; border-bottom:#C8102E 2px solid;|title=December: 2–2–1, 5 points (home: 1–1–1; road: 1–1–0)| Game| Date| Opponent| Score| OT| Decision| Location| Attendance| Record| Points| Recap}}
+|- {{Game-otl}}
+| 29 || December 5 || [[2026–27 Colorado Avalanche season|Colorado]] || 3–4 || OT || [[Joonas Korpisalo|Korpisalo]] || Madison Square Garden || 18,006 || 15–12–2 || 32 || <ref>{{cite web |title=Colorado Avalanche - New York Rangers - Dec 5, 2026 |url=https://www.nhl.com/gamecenter/col-vs-nyr/2026/12/05/2026020470 |website=NHL.com |access-date=December 5, 2026 |date=December 5, 2026}}</ref>
+|- {{Game-lost}}
+| 31 || December 8 || @ [[2026–27 Carolina Hurricanes season|Carolina]] || 0–6 || || Garand || [[Lenovo Center]] || 18,800 || 15–14–2 || 32 || <ref>{{cite web |title=New York Rangers - Carolina Hurricanes - Dec 8, 2026 |url=https://www.nhl.com/gamecenter/nyr-vs-car/2026/12/08/2026020490 |website=NHL.com |access-date=December 8, 2026 |date=December 8, 2026}}</ref>
+|-
+{{Game log section end}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#0033A0 2px solid; border-bottom:#C8102E 2px solid;|title=January: 0–0–0, 0 points (home: 0–0–0; road: 0–0–0)| Game| Date| Opponent| Score| OT| Decision| Location| Attendance| Record| Points| Recap}}
+|-
+{{Game log section end}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#0033A0 2px solid; border-bottom:#C8102E 2px solid;|title=February: 0–0–0, 0 points (home: 0–0–0; road: 0–0–0)| Game| Date| Opponent| Score| OT| Decision| Location| Attendance| Record| Points| Recap}}
+|-
+{{Game log section end}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#0033A0 2px solid; border-bottom:#C8102E 2px solid;|title=March: 0–0–0, 0 points (home: 0–0–0; road: 0–0–0)| Game| Date| Opponent| Score| OT| Decision| Location| Attendance| Record| Points| Recap}}
+|-
+{{Game log section end}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#0033A0 2px solid; border-bottom:#C8102E 2px solid;|title=April: 0–0–0, 0 points (home: 0–0–0; road: 0–0–0)| Game| Date| Opponent| Score| OT| Decision| Location| Attendance| Record| Points| Recap}}
+|-
+{{Game log section end}}
+|-
+|
+'''''Legend''''':
+{{legend2|#cfc|Win (2 points)|border=1px solid #aaa}}
+{{legend2|#fcc|Loss (0 points)|border=1px solid #aaa}}
+{{legend2|#fff|Overtime/shootout loss (1 point)|border=1px solid #aaa}}
+{{Game log end}}
+

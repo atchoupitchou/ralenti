@@ -1,0 +1,77 @@
+== Schedule and results ==
+=== Preseason ===
+{{Game log start|title=}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#013E7D 5px solid; border-bottom:#013E7D 5px solid;|title=2026 preseason game log: 2–1–1 (Home: 1–0–1; Road: 1–1–0)| Game| Date| Opponent| Score| OT| Location| Attendance| Record}}
+|- {{Game-won}}
+| 1 || September 20 || [[2026–27 Nashville Predators season|Nashville]] || [https://www.nhl.com/gamecenter/nsh-vs-tbl/2026/09/20/2026010011 2–1] ||  || [[Benchmark International Arena]] || 13,374 || 1–0–0
+|-
+{{Game log section end}}
+|-
+| Lightning score listed first;
+{{legend2|#CCFFCC|Win|border=1px solid #000000}}
+{{legend2|#FFCCCC|Loss|border=1px solid #000000}}
+{{legend2|#fff|Overtime/shootout loss|border=1px solid black}}
+{{Game log end}}
+
+=== Regular season ===
+{{Game log start|hide=y|style=background:#FFFFFF; border-top:#013E7D 5px solid; border-bottom:#013E7D 5px solid;|title=2026–27 game log}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#013E7D 2px solid; border-bottom:#013E7D 2px solid;|title=October: 8–3–2, 18 points (Home: 6–0–0; Road: 2–3–2)||Game |Date |Opponent |Score |OT |Decision |Location |Attendance |Record |Points |Recap }}
+|- {{Game-lost}}
+| 1 || October 1 || @ [[2026–27 New York Rangers season|New York Rangers]] || 1–5 ||  || [[Andrei Vasilevskiy|Vasilevskiy]] || [[Madison Square Garden]] || 18,006 || 0–1–0 || 0 || <ref>{{cite web |title=Tampa Bay Lightning - New York Rangers - Oct 1, 2026 |url=https://www.nhl.com/gamecenter/tbl-vs-nyr/2026/10/01/2026020010 |website=NHL.com |access-date=October 1, 2026 |date=October 1, 2026}}</ref> 
+|- {{Game-lost}}
+| 6 || October 13 || @ New York Rangers || 1–4 ||  || Vasilevskiy || Madison Square Garden || 17,076 || 4–2–0 || 8 || <ref>{{cite web |title=Tampa Bay Lightning - New York Rangers - Oct 13, 2026 |url=https://www.nhl.com/gamecenter/tbl-vs-nyr/2026/10/13/2026020095 |website=NHL.com |access-date=October 13, 2026 |date=October 13, 2026}}</ref> 
+|- {{Game-lost}}
+| 10 || October 23 || @ [[2026–27 Colorado Avalanche season|Colorado Avalanche]] || 3–6 ||  || Vasilevskiy || [[Ball Arena]] || 18,104 || 7–3–0 || 14 || <ref>{{cite web |title=Tampa Bay Lightning - Colorado Avalanche - Oct 23, 2026 |url=https://www.nhl.com/gamecenter/tbl-vs-col/2026/10/23/2026020167 |website=NHL.com |access-date=October 23, 2026 |date=October 23, 2026}}</ref>  
+|- {{Game-won}}
+| 12 || October 29 || [[2026–27 Winnipeg Jets season|Winnipeg Jets]] || 6–4 ||  || Vasilevskiy || Benchmark International Arena || 19,092 || 8–3–1 || 17 || <ref>{{cite web |title=Winnipeg Jets - Tampa Bay Lightning - Oct 29, 2026 |url=https://www.nhl.com/gamecenter/wpg-vs-tbl/2026/10/29/2026020204 |website=NHL.com |access-date=October 29, 2026 |date=October 29, 2026}}</ref> 
+|-
+{{Game log section end}}
+|-
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#013E7D 2px solid; border-bottom:#013E7D 2px solid;|title=November: 8–5–0, 16 points (Home: 4–4–0; Road: 4–1–0)||Game |Date |Opponent |Score |OT |Decision |Location |Attendance |Record |Points |Recap }}
+|- {{Game-lost}}
+| 17 || November 8 || @ [[2026–27 Winnipeg Jets season|Winnipeg Jets]] || 3–4 ||  || Vasilevskiy || [[Canada Life Centre]] || 14,307 || 11–4–2 || 24 || <ref>{{cite web |title=Tampa Bay Lightning - Winnipeg Jets - Nov 8, 2026 |url=https://www.nhl.com/gamecenter/tbl-vs-wpg/2026/11/08/2026020280 |website=NHL.com |access-date=November 8, 2026 |date=November 8, 2026}}</ref>
+|- {{Game-won}}
+| 18 || November 11 || @ [[2026–27 Buffalo Sabres season|Buffalo Sabres]] || 8–3 ||  || Vasilevskiy || [[KeyBank Center]] || 19,070 || 12–4–2 || 26 || <ref>{{cite web |title=Tampa Bay Lightning - Buffalo Sabres - Nov 11, 2026 |url=https://www.nhl.com/gamecenter/tbl-vs-buf/2026/11/11/2026020293 |website=NHL.com |access-date=November 11, 2026 |date=November 11, 2026}}</ref>
+|- {{Game-lost}}
+| 23 || November 22 || [[2026–27 Buffalo Sabres season|Buffalo Sabres]] || 2–6 ||  || Hildeby || Benchmark International Arena || 19,092 || 15–6–2 || 32 || <ref>{{cite web |title=Buffalo Sabres - Tampa Bay Lightning - Nov 22, 2026 |url=https://www.nhl.com/gamecenter/buf-vs-tbl/2026/11/22/2026020374 |website=NHL.com |access-date=November 22, 2026 |date=November 22, 2026}}</ref>
+|- {{Game-lost}}
+| 24 || November 25 || [[2026–27 Carolina Hurricanes season|Carolina Hurricanes]] || 1–4 ||  || Vasilevskiy || Benchmark International Arena || 19,092 || 15–7–2 || 32 || <ref>{{cite web |title=Carolina Hurricanes - Tampa Bay Lightning - Nov 25, 2026 |url=https://www.nhl.com/gamecenter/car-vs-tbl/2026/11/25/2026020388 |website=NHL.com |access-date=November 25, 2026 |date=November 25, 2026}}</ref>
+|-
+{{Game log section end}}
+|-
+{{Game log section start|hide=n|style=background:#FFFFFF; border-top:#013E7D 2px solid; border-bottom:#013E7D 2px solid;|title=December: 1–1–1, 3 points (Home: 0–0–1; Road: 1–1–0)||Game |Date |Opponent |Score |OT |Decision |Location |Attendance |Record |Points |Recap }}
+|- {{Game-won}}
+| 27 || December 2 || @ [[2026–27 Montreal Canadiens season|Montreal Canadiens]] || 2–1 ||  || [[Andrei Vasilevskiy|Vasilevsky]] || [[Bell Centre]] || 20,962 || 17–8–2 || 36 || <ref>{{cite web |title=Tampa Bay Lightning - Montreal Canadiens - Dec 2, 2026 |url=https://www.nhl.com/gamecenter/tbl-vs-mtl/2026/12/02/2026020445 |website=NHL.com |access-date=December 2, 2026 |date=December 2, 2026}}</ref>
+|- {{Game-otl}}
+| 31 || December 12 || [[2026–27 Pittsburgh Penguins season|Pittsburgh Penguins]] || 1-2 || OT || Vasilevsky || Benchmark International Arena ||  || 17-10-4 || 38 || 
+|- <!-- {{Game-won}}, {{Game-lost}}, {{Game-otl}} -->
+| 33 || December 15 || @ Pittsburgh Penguins || – ||  ||  || [[PPG Paints Arena]] ||  || 0–0–0 ||  || 
+|- <!-- {{Game-won}}, {{Game-lost}}, {{Game-otl}} -->
+| 39 || December 28 || @ [[2026–27 Carolina Hurricanes season|Carolina Hurricanes]] || – ||  ||  || [[Lenovo Center]] ||  || 0–0–0 ||  || 
+|- <!-- {{Game-won}}, {{Game-lost}}, {{Game-otl}} -->
+| 41 || December 31 || Montreal Canadiens || – ||  ||  || Benchmark International Arena ||  || 0–0–0 ||  || 
+|-
+{{Game log section end}}
+|-
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#013E7D 2px solid; border-bottom:#013E7D 2px solid;|title=January: 0–0–0, 0 points (Home: 0–0–0; Road: 0–0–0)||Game |Date |Opponent |Score |OT |Decision |Location |Attendance |Record |Points |Recap }}
+|-
+{{Game log section end}}
+|-
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#013E7D 2px solid; border-bottom:#013E7D 2px solid;|title=February: 0–0–0, 0 points (Home: 0–0–0; Road: 0–0–0)||Game |Date |Opponent |Score |OT |Decision |Location |Attendance |Record |Points |Recap }}
+|-
+{{Game log section end}}
+|-
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#013E7D 2px solid; border-bottom:#013E7D 2px solid;|title=March: 0–0–0, 0 points (Home: 0–0–0; Road: 0–0–0)||Game |Date |Opponent |Score |OT |Decision |Location |Attendance |Record |Points |Recap }}
+|-
+{{Game log section end}}
+|-
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#013E7D 2px solid; border-bottom:#013E7D 2px solid;|title=April: 0–0–0, 0 points (Home: 0–0–0; Road: 0–0–0)||Game |Date |Opponent |Score |OT |Decision |Location |Attendance |Record |Points |Recap }}
+|-
+{{Game log section end}}
+|-
+| Lightning score listed first;
+{{legend2|#CCFFCC|Win|border=1px solid #000000}}
+{{legend2|#FFCCCC|Loss|border=1px solid #000000}}
+{{legend2|#fff|Overtime/shootout loss|border=1px solid black}}
+{{Game log end}}
+

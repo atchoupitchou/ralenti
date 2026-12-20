@@ -970,7 +970,7 @@ TEAMS["nhl"] = {
     "NJD": ("Devils", ["devils", "new jersey", "new jersey devils"]),
     "NYI": ("Islanders", ["islanders", "new york islanders"]),
     "NYR": ("Rangers", ["rangers", "new york rangers"]),
-    "OTT": ("Senators", ["senators", "sens", "ottawa", "ottawa senators"]),
+    "OTT": ("Senators", ["senators", "senateurs", "sens", "ottawa", "ottawa senators"]),  # « Sénateurs »: the French summaries
     "PHI": ("Flyers", ["flyers", "philadelphia", "philadelphia flyers"]),
     "PIT": ("Penguins", ["penguins", "pens", "pittsburgh", "pittsburgh penguins"]),
     "SJS": ("Sharks", ["sharks", "san jose", "san jose sharks"]),

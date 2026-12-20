@@ -10,10 +10,13 @@
   forbid automated reading of its sites (scope's perimetre/propositions/2026-12-16-tennis-open-australie.md).
 
 - The NFL (balldontlie.io, the NBA's key: its games are in the free plan, checked 19 Dec 2026): the season's games,
-  their week, their home team, their kick-off. Not the NHL: balldontlie keeps its games for the paid plans (401),
-  and the NHL's terms of service (29 Oct 2025, section 2) forbid « unauthorized spidering, scraping, or harvesting of
-  content » and « any other unauthorized automated means to compile information », so api-web.nhle.com is left alone
-  although its robots.txt allows everything: the NHL's games are made from its own channel's titles (build.py).
+  their week, their home team, their kick-off, and once played their score, by quarter. Not the NHL: balldontlie
+  keeps its games for the paid plans (401), and the NHL's terms of service (29 Oct 2025, section 2) forbid
+  « unauthorized spidering, scraping, or harvesting of content » and « any other unauthorized automated means to
+  compile information », so api-web.nhle.com is left alone although its robots.txt allows everything.
+- The NHL (English Wikipedia's 32 team season pages, the user's choice of 20 Dec 2026, nhl.py): each game's day, its
+  home team, its score, « OT » or « SO », both records; no hour, so no kick-off. Its games are still made from its
+  own channel's titles (build.py), which these rows only correct.
 
 Games land in ext_matches with the columns rounds.annotate reads from fd_matches (stage, matchday,
 our team keys), at most once an hour per competition. A failure only leaves the rounds out.
@@ -36,14 +39,16 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-from . import catalog, cups, mma
+from . import catalog, cups, mma, nhl as nhl_pages
 from .matches import EXT_PAGES, ensure_schema, team_key
 
 log = logging.getLogger(__name__)
 
 FETCH_EVERY = 3600
 # The J.League's site: once a day is plenty; Wikipedia's draws at each run; the NFL's season whole, four times a day
-EVERY = {"j1": 86400, "ao": 900, "nfl": 6 * 3600}
+EVERY = {"j1": 86400, "ao": 900, "nfl": 6 * 3600, "nhl": nhl_pages.EVERY}
+# Scores kept although the league has no match page yet (matches.EXT_PAGES): they wait for the pages (the feed has none).
+SCORES_KEPT = {"nhl", "nfl"}
 UA = "ralenti-crawler (+https://ralenti.app)"  # Wikipedia asks for a way to reach us
 
 
@@ -334,8 +339,26 @@ def nba(now: datetime, back: int = 3) -> list[tuple]:
 NFL_POST = {1: "WILD_CARD", 2: "DIVISIONAL", 3: "CONFERENCE", 5: "SUPER_BOWL"}
 
 
+def nfl_result(g: dict) -> tuple | None:
+    """A finished NFL game's (status, home score, visitors' score, details), for the match pages to come. details,
+    as the NBA's: "q", the points by quarter then overtime, home first (a quarter without points comes as null;
+    left out if the quarters do not add up to the score), "post" for a play-off game, "venue"."""
+    hs, vs = g.get("home_team_score"), g.get("visitor_team_score")
+    if not str(g.get("status") or "").startswith("Final") or None in (hs, vs):  # « Final », « Final/OT »
+        return None
+    sides = ("home_team", "visitor_team")
+    q = [[g.get(f"{side}_q{i}") or 0 for i in range(1, 5)] for side in sides]
+    if any(g.get(f"{side}_ot") is not None for side in sides):  # overtime: both sides, even the one without points
+        q = [x + [g.get(f"{side}_ot") or 0] for x, side in zip(q, sides)]
+    known = any(g.get(f"{side}_q{i}") is not None for side in sides for i in range(1, 5))
+    details = {k: v for k, v in (("q", q if known and (sum(q[0]), sum(q[1])) == (hs, vs) else None),
+                                 ("post", bool(g.get("postseason"))), ("venue", g.get("venue"))) if v}
+    return "FINISHED", hs, vs, details or None
+
+
 def nfl_games(data: list) -> list[tuple]:
-    """balldontlie's NFL games -> (id, kick-off, week, play-off round, home, visitors)."""
+    """balldontlie's NFL games -> (id, kick-off, week, play-off round, home, visitors), and for a finished game
+    its result (nfl_result)."""
     out = []
     for g in data:
         post = bool(g.get("postseason"))
@@ -344,7 +367,7 @@ def nfl_games(data: list) -> list[tuple]:
             continue
         names = [[(g.get(s) or {}).get("abbreviation"), (g.get(s) or {}).get("full_name")]
                  for s in ("home_team", "visitor_team")]
-        out.append((g["id"], _ts(g["date"]), None if post else g.get("week"), stage, *names))
+        out.append((g["id"], _ts(g["date"]), None if post else g.get("week"), stage, *names, *(nfl_result(g) or ())))
     return out
 
 
@@ -526,8 +549,8 @@ def _key(league: str, names: list) -> str | None:
         return None if not name or open_side else cups.key(league, name)
     if league in mma.LEAGUES:  # a fighter: his name's slug; the night's own row has none
         return f"mma:{mma.slug(names[0])}" if names[0] else None
-    if league in ("j1", "nba", "ao"):
-        return names[0]  # j1() and ao() give the key itself, balldontlie the NBA's abbreviations (ours)
+    if league in ("j1", "nba", "ao", "nhl"):
+        return names[0]  # j1(), ao() and nhl.games give the key itself, balldontlie the NBA's abbreviations (ours)
     if league == "nfl":  # balldontlie's abbreviations are our keys; « AFC », « TBD » before a play-off game is set
         from .teams import TEAMS
         return names[0] if names[0] in TEAMS["nfl"] else None
@@ -574,6 +597,8 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
         jobs["nba"] = lambda: nba(nowdt, back)
         if catalog.NORTH_AMERICA_OPEN:
             jobs["nfl"] = lambda: nfl(nowdt)
+    if catalog.NORTH_AMERICA_OPEN:  # Wikipedia's team pages: two calls an hour at most, no key
+        jobs["nhl"] = lambda: nhl_pages.games(db, nowdt)
     stored = 0
     for league, job in jobs.items():
         last = db.execute("SELECT v FROM meta WHERE k=?", (f"ext_fetched:{league}",)).fetchone()
@@ -601,7 +626,7 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
                                 home[-1] or home[0], away[-1] or away[0]))
                     stored += 1
                     continue
-            if league not in (*EXT_PAGES, "ao", *cups.CUPS) or None in (sh, sa):
+            if league not in (*EXT_PAGES, "ao", *cups.CUPS, *SCORES_KEPT) or None in (sh, sa):
                 status, sh, sa = None, None, None
             elif league == "superlig" and not _confirmed(db, str(gid), (sh, sa), budget):
                 status, sh, sa = None, None, None
@@ -615,9 +640,10 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
                        (f"{league}:{gid}", league, kickoff, md, stage, hk, ak, now, status, sh, sa,
                         home[-1] or home[0], away[-1] or away[0], details))
             stored += 1
-        if league in cups.CUPS or league in mma.LEAGUES:
+        if league in cups.CUPS or league in mma.LEAGUES or league == "nhl":
             # A tie's id is made of its clubs: once « Lens or Nice » is decided, the row it had goes. A bout's
-            # too: a fighter replaced the week before leaves no row behind.
+            # too: a fighter replaced the week before leaves no row behind. And an NHL game's, of its day and
+            # its teams: a game moved to another day, or a page's mistake put right.
             missed = set()
             db.execute("DELETE FROM ext_matches WHERE league=? AND updated<?", (league, now))
         if missed:
