@@ -100,6 +100,11 @@ _FOOTBALL_LEAGUES = {lg["key"] for lg in LEAGUES
 # channel's titles, which date them; Wikipedia's team pages (nhl.py) then say which of the two plays at home and on
 # which day — they give no hour, so there is no kick-off to wait for, and a game stays without one.
 INDEX_LEAGUES = {"uel", "uecl", "unl", "euroleague", "mls", "saudi", "j1", "superlig", "nba", "nfl", "ao", *cups.CUPS}
+# The leagues read at football-data.org, in index mode since 20 Dec 2026 with the schedule already kept for the
+# match pages (fd_matches): the titles alone made 18 games that never were there — basketball's Liga Endesa taken
+# for LaLiga, Liga Portugal 2, archives of « 10 años de goles », a cup game filed in the league (scope's
+# 2026-12-20-bilan-mode-index.md; the user: « oui, publie »).
+FD_INDEX = {"ligue1", "epl", "laliga", "seriea", "bundesliga", "eredivisie", "ligaportugal", "brasileirao", "ucl"}
 MMA = set(mma.LEAGUES)  # fighters and nights, from the cards (mma.py)
 MMA_DAYS = 45  # the nights the feed keeps (a league holds one to four a month)
 TENNIS = {"ao"}  # players, not clubs: the draws give their names (schedules.ao), the titles spell them their way
@@ -116,7 +121,7 @@ def fixtures(db: sqlite3.Connection) -> dict[tuple, list[tuple[int, str]]]:
         rows = db.execute("SELECT id, league, kickoff, home_key, away_key, stage, home_name, away_name, "
                           f"{'details' if 'details' in cols else 'NULL'} FROM ext_matches").fetchall()
     except sqlite3.OperationalError:
-        return out
+        rows = []
     for i, league, kickoff, home, away, stage, home_name, away_name, details in rows:
         if league in TENNIS and home and away:
             # The draw's games in one list, with the players' names: the titles' names are matched to them.
@@ -127,6 +132,15 @@ def fixtures(db: sqlite3.Connection) -> dict[tuple, list[tuple[int, str]]]:
             TEAMS[league][away] = (away_name,)
         elif league in INDEX_LEAGUES and home and away:
             out.setdefault((league, frozenset((home, away))), []).append((kickoff, i, home))
+    try:  # football-data.org's leagues: their own table, the match pages' (matches.py)
+        marks = ",".join("?" * len(FD_INDEX))
+        for i, league, kickoff, home, away in db.execute(
+                f"SELECT id, league, kickoff, home_key, away_key FROM fd_matches WHERE league IN ({marks}) "
+                "AND home_key IS NOT NULL AND away_key IS NOT NULL AND kickoff IS NOT NULL "
+                "AND COALESCE(status, '') NOT IN ('POSTPONED', 'CANCELLED', 'SUSPENDED')", sorted(FD_INDEX)):
+            out.setdefault((league, frozenset((home, away))), []).append((kickoff, f"fd:{i}", home))
+    except sqlite3.OperationalError:  # no table: these leagues keep making games from the titles
+        pass
     return out
 
 

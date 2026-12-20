@@ -70,7 +70,7 @@ def index_report(db: sqlite3.Connection, now: float | None = None) -> dict:
         k = lg["key"]
         if k in closed:
             continue
-        methods[k] = ("cartes" if k in build.MMA else "index" if k in build.INDEX_LEAGUES
+        methods[k] = ("cartes" if k in build.MMA else "index" if k in build.INDEX_LEAGUES or k in build.FD_INDEX
                       else "calendrier" if k in matches.COMPETITIONS else "titres")
     try:
         total = db.execute("SELECT COUNT(*) FROM index_rejects").fetchone()[0]
