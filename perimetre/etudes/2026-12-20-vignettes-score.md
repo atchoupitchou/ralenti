@@ -71,3 +71,11 @@ championnats n'en ont pas : Brasileirão, Pro League, Liga MX, LPF et Top 14.
      vu le match. C'est possible pour 83 % des matchs.
    - Dans les deux cas, la vidéo qu'on joue ne change pas ; seule l'image change. Le changement est
      dans `matches.py` (android) et ne coûte aucun quota.
+
+## Décision (20 déc. 2026)
+
+- **L'utilisateur choisit l'image sans le score : « Sans le score ».** Il répondait à la question
+  « Quelle image veux-tu sur un lien partagé ? Je confie à android, et on publie dès ton bon ? ».
+- C'est confié à android le 20 déc. Les étiquettes par chaîne sont dans
+  `perimetre/etudes/2026-12-20-vignettes-score.json` : `true` avec le score, `false` sans,
+  `null` par hasard.
