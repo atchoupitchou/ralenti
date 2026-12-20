@@ -20,6 +20,9 @@ const body = fs.readFileSync(__dirname + '/body.html', 'utf8');
     const ov = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     console.log(w, 'overflow', ov, 'height', await p.evaluate(() => document.documentElement.scrollHeight));
     await p.screenshot({ path: __dirname + '/img/' + (th === 'light' ? 'clair-' : '') + 'admin-' + w + '.png', fullPage: true });
+    { const y = await p.evaluate(() => document.getElementById('index').getBoundingClientRect().top + scrollY - 10);
+      const h = await p.evaluate(() => document.documentElement.scrollHeight);
+      await p.screenshot({ path: __dirname + '/img/idx-' + th + '-' + w + '.png', fullPage: true, clip: { x: 0, y, width: w, height: h - y } }); }
     if (w === 390) {
       const h = await p.evaluate(() => document.documentElement.scrollHeight);
       let i = 1;

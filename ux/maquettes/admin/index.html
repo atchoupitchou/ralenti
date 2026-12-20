@@ -20,6 +20,18 @@ figcaption{background:var(--card);padding:10px 14px;font-size:.92rem;color:var(-
 <p class="lead">Ta décision du 20 décembre, transmise par le périmètre (t1v) : « oui pour l'admin, lance les étapes 1 et 2 », et « je voudrais avoir une visualisation de la feuille de route, celle tenue par orchestre, avec les prochains objectifs, les projets en retard ». Voici la page, pensée pour le téléphone d'abord. Elle se lit seulement : aucun bouton ne change quoi que ce soit. Les chiffres sont des exemples, sauf les seuils.</p>
 <div class="q"><b>Tranché, le 20 déc. :</b> « 1. plus anciens d'abord 2. oui, la frise ». Les sujets qui attendent depuis le plus longtemps passent en tête ; la feuille de route garde « En retard » puis la frise.</div>
 
+<h2>Nouveau : l'index des matchs</h2>
+<p>Ta question : « où est-ce que je peux consulter cet index ? ou est-ce juste un fichier json ? », puis « oui, page index ». Aujourd'hui, l'index n'est qu'une table dans la base du robot. Il devient le dernier bloc de l'admin, avec les vrais chiffres du 20 déc.</p>
+<ul>
+<li><b>En haut,</b> les quatre façons dont une vidéo trouve son match, avec le nombre de compétitions et de fantômes de chacune. On voit d'un coup d'œil où sont les fantômes : 18 dans les 9 ligues lues chez football-data.org, 5 au Nations Championship, aucun en mode index.</li>
+<li><b>Dessous, un tableau par façon.</b> Ne restent ouvertes que les compétitions qui ont une vidéo écartée dans les 7 derniers jours ou un fantôme. Les autres sont repliées (« et 15 autres sans écartée ni fantôme »).</li>
+<li><b>« +1 ? »</b> : un fantôme probable, pas encore vérifié.</li>
+<li><b>Les fantômes viennent du relevé du périmètre (t1v),</b> fait à la main. Leur date est donnée sous le titre. Le prochain relevé les mettra à jour.</li>
+<li><b>En bas,</b> les trois dernières vidéos écartées. Les 400 autres se déplient.</li>
+</ul>
+<figure class="ph"><img src="img/idx-dark-390.png" alt="Index des matchs, téléphone"><figcaption>Sur téléphone.</figcaption></figure>
+<figure><img src="img/idx-light-1280.png" alt="Index des matchs, ordinateur, en clair"><figcaption>Sur ordinateur, en clair.</figcaption></figure>
+
 <h2>Nouveau : la durée des passages</h2>
 <p>Ta question : « le robot qui prend 7m08 au lieu de 7minutes : qu'est-ce qu'on en pense ? ne devrait-on pas aussi afficher un historique de la durée des X derniers passages ? », puis « oui, historique des passages ». La carte montre les 24 derniers passages, soit les 6 dernières heures, avec les vraies durées du 20 déc. Le gros chiffre est la médiane : un passage lent isolé ne la fait pas bouger. L'alerte s'allume seulement si la médiane dépasse 7 min. Les passages hachurés refont toutes les pages de match : ils durent 12 à 17 min, et c'est normal. Au survol d'une barre, on voit l'heure et la durée.</p>
 <figure class="ph"><img src="img/dur-dark-390.png" alt="Carte Durée d'un passage, téléphone"><figcaption>Sur téléphone.</figcaption></figure>
