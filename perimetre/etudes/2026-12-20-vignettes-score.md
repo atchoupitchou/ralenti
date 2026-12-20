@@ -89,3 +89,4 @@ championnats n'en ont pas : Brasileirão, Pro League, Liga MX, LPF et Top 14.
   - essai sur 751 pages : toutes ont une image sans score, et une seule a dû prendre une autre
     vidéo que celle mise en avant ;
   - la mise en ligne se fera de nuit, dès que l'orchestrateur relaie le oui de l'utilisateur.
+- **20 déc., l'utilisateur, relayé par l'orchestrateur :** « oui aux deux », pour l'image sans score et pour le changement IndexNow. Android publie de nuit.
