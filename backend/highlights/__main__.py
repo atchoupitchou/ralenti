@@ -84,6 +84,8 @@ def main(argv=None):
             stats.write(data, Path(a.db).with_name("runs.json"))
             Path(a.db).with_name("index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")) + "\n",
                                                           encoding="utf-8")
+            for d in index.get("cup_doubles", []):
+                logging.warning("cup: %s is in two ties of %s %s (%s): one is another club", d["club"], d["cup"], d["round"], ", ".join(d["written"]))
             logging.info("YouTube quota: %d units this run, %d today (Pacific day %s)", data["runs"][-1]["units"],
                          data["quota"][data["runs"][-1]["day"]], data["runs"][-1]["day"])
         except Exception as exc:  # the figures never stop a run

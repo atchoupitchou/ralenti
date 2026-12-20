@@ -407,6 +407,23 @@ def index(db) -> dict[str, list[tuple]]:
     return out
 
 
+def doubles(db) -> list[dict]:
+    """A club written into two ties of one round of a cup, against different clubs: it cannot be, so one of the two
+    is another club under its name (« Paris FC » filed as PSG, 20 Dec 2026). For index.json and the run's log."""
+    try:
+        rows = db.execute("SELECT league, stage, home_key, away_key, home_name, away_name FROM ext_matches "
+                          "WHERE league IN (%s) AND home_key IS NOT NULL AND away_key IS NOT NULL AND stage IS NOT NULL"
+                          % ",".join("?" * len(CUPS)), list(CUPS)).fetchall()
+    except Exception:  # no table yet
+        return []
+    seen: dict[tuple, dict[str, str]] = {}
+    for lg, stage, hk, ak, hn, an in rows:
+        for mine, other, name in ((hk, ak, hn), (ak, hk, an)):
+            seen.setdefault((lg, stage, mine), {})[other] = name or ""
+    return [{"cup": lg, "round": stage, "club": k, "written": sorted(set(v.values()))}
+            for (lg, stage, k), v in sorted(seen.items()) if len(v) > 1]
+
+
 def early(stage: str | None) -> bool:
     return bool(stage) and (stage == "PRELIMINARY" or stage.startswith("ROUND_"))
 

@@ -216,3 +216,17 @@ def test_a_whole_name_wins_over_a_shortened_one():
         for k, (name, aliases) in TEAMS[c[2]].items():
             for n in (name, *aliases):
                 assert cups.key(cup, n) == f"{c[2]}:{k}", (cup, n)
+
+
+def test_a_club_in_two_ties_of_one_round_is_reported():
+    import sqlite3
+    db = sqlite3.connect(":memory:")
+    assert cups.doubles(db) == []
+    db.execute("CREATE TABLE ext_matches (league, stage, home_key, away_key, home_name, away_name)")
+    db.executemany("INSERT INTO ext_matches VALUES (?,?,?,?,?,?)", [
+        ("cdf", "LAST_64", "ligue1:PSG", "club:FC Sochaux-Montbéliard", "Paris FC", "FC Sochaux-Montbéliard"),
+        ("cdf", "LAST_64", "club:Saint-Pierre de Milizac", "ligue1:PSG", "Saint-Pierre de Milizac", "Paris Saint-Germain"),
+        ("cdf", "LAST_32", "club:US Concarneau", "ligue1:PSG", "US Concarneau", "Paris Saint-Germain"),
+        ("coppa", "SEMI_FINALS", "seriea:INT", "seriea:MIL", "Inter", "Milan"),  # two legs: the same two clubs
+        ("coppa", "SEMI_FINALS", "seriea:MIL", "seriea:INT", "Milan", "Inter")])
+    assert cups.doubles(db) == [{"cup": "cdf", "round": "LAST_64", "club": "ligue1:PSG", "written": ["Paris FC", "Paris Saint-Germain"]}]

@@ -60,7 +60,7 @@ REJECTS = 400  # the videos set aside that index.json lists, the latest first; t
 def index_report(db: sqlite3.Connection, now: float | None = None) -> dict:
     """index.json, for the admin's « Index des matchs » (UX's mock-up, 20 Dec 2026): how each competition finds a
     video's game, and the videos index mode set aside because they fit no fixture (build.build_feed)."""
-    from . import build, catalog, matches
+    from . import build, catalog, cups, matches
 
     import time
     now = time.time() if now is None else now
@@ -98,6 +98,8 @@ def index_report(db: sqlite3.Connection, now: float | None = None) -> dict:
             "generated": datetime.fromtimestamp(now, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "leagues": {k: {"mode": m, "rejected_7d": week.get(k, 0),
                             **({} if still is None else {"rejected_now": now_by.get(k, 0)})} for k, m in methods.items()},
+            # A club in two ties of one cup round: a name filed under the wrong club (cups.doubles); empty when all is well
+            "cup_doubles": cups.doubles(db),
             "rejects_total": total, **({} if still is None else {"current": len(still)}),
             "rejects": [{"id": i, "league": lg, "title": t,
                          "seen": datetime.fromtimestamp(seen, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
