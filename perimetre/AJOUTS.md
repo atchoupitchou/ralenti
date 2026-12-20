@@ -96,8 +96,19 @@ flux.
 - **Données des matchs** (calendrier, scores, séries), au choix d'android :
   - balldontlie, déjà utilisé pour la NBA, s'il couvre ces ligues dans l'offre gratuite ;
   - sinon `api-web.nhle.com` et `statsapi.mlb.com`, après avoir lu leurs conditions.
-- **Coût :** environ 30 unités de quota par jour par chaîne. Mesurer le poids du flux après la
-  NHL et la NFL ; la MLB attend la décision sur les 2 Mo.
+- **Scores de la NHL : Wikipédia** (l'utilisateur, 20 déc. : « Wikipédia »). balldontlie fait
+  payer la NHL, et les conditions de la NHL interdisent la collecte. On lit les pages de
+  saison des équipes, par exemple « 2026–27 Montreal Canadiens season », section « Schedule and
+  results », par l'API de Wikipédia et avec un User-Agent générique, comme pour le tennis :
+  - on y trouve la date, l'adversaire, le score, « OT » ou « SO », et le bilan ;
+  - le classement vient de la page « 2026–27 NHL season » ;
+  - il n'y a pas le détail par période : le tableau de la maquette tombe pour la NHL ;
+  - si une page est en retard, la carte reste sans score.
+- **Résumés NHL en français : oui, comme version française** (l'utilisateur, 20 déc. : « Oui »).
+  Ils viennent de la même chaîne, avec des titres comme « Canadiens vs Sabres 18/12/26 | Faits
+  saillants ».
+- **Coût :** environ 60 unités de quota par jour pour la NHL et 75 pour la NFL, mesurées par
+  android ; le flux pèse +66 ko. La MLB attend la décision sur les 2 Mo.
 - **Pas de nouvelle langue.**
 - **Après :** les diffuseurs canadiens (Sportsnet, TSN), comme diffuseurs domestiques, dans un
   second temps.

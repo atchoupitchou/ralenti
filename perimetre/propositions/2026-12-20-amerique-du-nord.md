@@ -107,3 +107,6 @@ Ce qu'on a déjà :
 - **Poids :** +66 ko, le flux passe à environ 1,65 Mo.
 - **Résumés en français sur la chaîne NHL** (« Canadiens vs Sabres 18/12/26 | Faits saillants ») :
   écartés pour l'instant ; ils pourraient servir de version française.
+- **Décision de l'utilisateur (20 déc.)** :
+  - scores de la NHL : « Wikipédia » (plutôt que balldontlie payant ou une NHL sans score) ;
+  - résumés NHL en français : « Oui », comme version française.
