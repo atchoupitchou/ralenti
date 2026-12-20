@@ -5,7 +5,7 @@ et 2. » ; « je voudrais avoir une visualisation de la feuille de route, celle 
 avec les prochains objectifs, les projets en retard ». Proposition :
 `perimetre/propositions/2026-12-20-admin.md` (perimetre 114cc498).
 
-Document montré : https://claude.ai/artifact/VqkHNyPrmG2goiahhatEhK — **pas validé, rien confié.**
+Document montré : https://claude.ai/artifact/VqkHNyPrmG2goiahhatEhK — **validé le 20 déc. : « 1. plus anciens d'abord 2. oui, la frise » ; confié à web (t17).**
 `body.html` est la page maquettée (chiffres d'exemple), `cap.js` la capture.
 
 Ordre de la page, téléphone d'abord, lecture seule :
@@ -21,5 +21,5 @@ Besoin créé : un titre court (~40 caractères) et une date par ligne de la feu
 
 Thème clair (demande du 20 déc. : « prépare aussi la maquette du thème clair (avec un toggle clair/sombre également) ») : palette L3 du site, bouton lune/soleil à côté de l'heure, départ = réglage de l'appareil, choix gardé. Captures img/clair-*.
 
-Questions posées : ordre de « À décider » (récents d'abord ?) ; frise plutôt que diagramme à barres.
+Questions posées : ordre de « À décider » (tranché : les plus anciens d'abord) ; frise plutôt que diagramme à barres.
 À faire ensuite : vérifier la porte sans être connecté quand web (t17) l'aura posée.
