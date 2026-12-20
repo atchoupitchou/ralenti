@@ -308,12 +308,12 @@ def door(data: dict, today: dt.date) -> str:
     cells = ""
     for k in week:
         d, r = dt.date.fromisoformat(k), get(k, "door_refused")
-        cells += f'<i class="f">{"LMMJVSD"[d.weekday()]} {r}</i>' if r else f'<i>{"LMMJVSD"[d.weekday()]}</i>'
+        cells += f'<i{" class=\"f\"" if r >= 10 else " class=\"z\""}>{"LMMJVSD"[d.weekday()]}{" %d" % r if r else ""}</i>'
     t = today.isoformat()
     return (f'<div class="grid two"><div class="card kpi"><h3>Renvoyées à la connexion, 7 jours</h3><div class="v">{n(login)}<small>arrivées sans session</small></div>'
             f'<div class="note">aujourd’hui : {n(get(t, "door_login"))} · la porte Cloudflare Access les arrête avant la page ; tes propres arrivées sans session comptent aussi</div></div>'
             f'<div class="card kpi"><h3>Refusées (403), 7 jours</h3><div class="v">{n(refused)}<small>après la porte</small></div><div class="days">{cells}</div>'
-            f'<div class="note">aujourd’hui : {n(get(t, "door_refused"))} · connexion faite mais identité refusée, ou jeton rejeté par la page · ouvertures réussies aujourd’hui : {n(get(t, "door_opened"))}</div></div></div>'
+            f'<div class="note">ouvertures réussies aujourd’hui : {n(get(t, "door_opened"))} · refus aujourd’hui : {n(get(t, "door_refused"))} · connexion faite mais identité refusée, ou jeton rejeté par la page</div></div></div>'
             '<p class="note">Un compte seulement : ni adresse IP ni identité demandées ou gardées. Jours en heure UTC.</p>')
 
 
@@ -400,7 +400,7 @@ details.fold{grid-column:1/-1}details.fold[open]>.more{border-style:solid}
 .hb i{height:8px;border-radius:0 4px 4px 0;background:#7fa61c;display:block}
 .hb b{text-align:right;font-weight:600}
 .days{display:flex;gap:4px;margin-top:8px}.days i{flex:1;height:22px;border-radius:4px;background:#24402a;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;color:#b9c4be}
-.days i.f{background:#5a231c;color:#ffd0c6;font-weight:700}
+.days i.f{background:#5a231c;color:#ffd0c6;font-weight:700}.days i.z{background:#1d2b25}
 svg.sp{width:100%;height:84px;display:block;margin-top:8px}
 .note{font-size:12px;color:#8a9b91;margin-top:6px}.note.bad{color:#ff9d8a}
 @media(min-width:900px){.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}.four{grid-template-columns:repeat(4,1fr)}.dec{grid-template-columns:1fr 1fr 1fr}}
@@ -438,7 +438,7 @@ svg.sp{width:100%;height:84px;display:block;margin-top:8px}
 .light .st.ok{color:#4A6B00}.light .st.warn{color:#9A5B00}.light .st.bad{color:#B3261E}
 .light .hb span{color:#3D4A43}.light .hb i{background:#8DB600}
 .light .days i{background:#DCEBC8;color:#33452A}
-.light .days i.f{background:#F6CFC5;color:#8A1F12}
+.light .days i.f{background:#F6CFC5;color:#8A1F12}.light .days i.z{background:#ECF0E9;color:#3D4A43}
 .light svg.sp line{stroke:#AEB8B1}.light svg.sp polyline{stroke:#6E9A00}.light svg.sp circle{fill:#6E9A00;stroke:#F7F9F5}
 </style>
 </head>
