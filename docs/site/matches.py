@@ -25,6 +25,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sitebar  # noqa: E402  the site's bar, one source with the install site (web)
+import sitefoot  # noqa: E402  the site's foot, the same on every page (web)
 import match_texts  # noqa: E402  the texts of every language but French
 import build as site_build  # noqa: E402  the install site (web's): the competitions' groups and their names
 from nation_names import nation_name  # noqa: E402  national teams in the page's language
@@ -713,7 +714,7 @@ th, td { text-align: left; padding: .65rem .5rem; border-bottom: 1px solid var(-
 th { color: var(--muted); font-weight: 600; font-size: .85rem; }
 .pok { display: block; color: var(--accent); font-weight: 600; white-space: nowrap; }
 td.d { white-space: nowrap; }
-.tag { display: inline-block; font-size: .75rem; font-weight: 600; color: var(--on-accent); background: var(--accent); border-radius: 999px; padding: 0 .5rem; margin-left: .3rem; vertical-align: .1em; }
+.tag { display: inline-block; white-space: nowrap; font-size: .75rem; font-weight: 600; color: var(--on-accent); background: var(--accent); border-radius: 999px; padding: 0 .5rem; margin-left: .3rem; vertical-align: .1em; }
 .t { color: var(--muted); font-size: .85rem; display: block; }
 @media (max-width: 40rem) { thead { display: none; } tr { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); } td { border: 0; padding: .1rem 0; } td:first-child { grid-column: 1 / -1; } }
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; background: var(--panel2); border-radius: var(--radius); padding: 1.2rem 1.4rem; margin: 2.6rem 0 0; }
@@ -737,8 +738,6 @@ ul.games .soon b { font-weight: 600; color: #fff; }
 .none { color: var(--muted); }
 [hidden] { display: none !important; }
 @media (hover: hover) { ul.games a:hover { background: var(--panel2); } }
-footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); margin-top: 3rem; padding: 1.4rem 0 calc(2.4rem + env(safe-area-inset-bottom)); }
-footer a { color: var(--muted); }
 """
 
 # Motion on the match, league, team and hub pages (the user, 11 Dec 2026, on UX's mock-up of a league page: « Oui pour
@@ -941,17 +940,16 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
     bar_html, bar_css, bar_js = sitebar.site_bar(bar_code(L), "/", pages=pages, split=True, current="explore")  # its script shared
     ld = ld + [{"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": canonical,
                 "inLanguage": "fr" if L == "fr" else TEXTS[L]["html_lang"]}]
-    if L == "fr":
-        foot = ('Ralenti rassemble les vidéos que les ligues et les diffuseurs publient sur YouTube ; il n’en héberge aucune.\n'
-                'Données foot : <a href="https://www.football-data.org/">Football-Data.org</a>. · <a href="/">ralenti.app</a> · '
-                '<a href="https://github.com/atchoupitchou/ralenti">code source</a>')
-    else:
-        foot = T("footer", home=home())
-    foot = foot.replace('<a href="https://www.football-data.org/">Football-Data.org</a>', credit())
-    if CREDIT and all(lg in MMA.LEAGUES for lg in CREDIT):  # no football on an MMA page
-        foot = foot.replace("Données foot :", "Données :")
-    if CREDIT == ["nba"] or not CREDIT:  # no football on its pages; the hub and the team pages credit balldontlie too
-        foot = foot.replace(*NBA.DATA[L])
+    # The site's foot, the same on every page (web's sitefoot.py; the user, 20 Dec 2026). The data's sources are on
+    # its « Sources des données » page. No form on a French page, and no version read: the pages stay light.
+    foot_html, foot_css = sitefoot.site_foot(bar_code(L), "/", suggest=L != "fr", version=None)
+    # Wikipedia's licence (CC BY-SA) asks to be named where its data is shown: one short line above the foot on the
+    # pages made with it — the national cups, MMA, the Süper Lig's calendar (UX, 20 Dec 2026).
+    wiki = ""
+    if any(LEAGUE_SOURCE.get(lg) == "wikipedia.org" or lg == "superlig" for lg in CREDIT):
+        label = "Données :" if L == "fr" else re.search(r"([^.。;>·]+[:：])\s*<a href=\"https://www\.football-data\.org/\"", T("footer", home="")).group(1).strip()
+        name, url = SCORE_SOURCES["wikipedia.org"]
+        wiki = f'<p class="wk">{e(label)} <a href="{url}">{e("Wikipédia (CC BY-SA)" if L == "fr" else name)}</a></p>\n'
     ld_json = "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
                       + "</script>\n" for x in ld)
     # The stylesheet and scripts in shared files (one per language and kind of page, named after their
@@ -961,11 +959,12 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
     css = STYLE + FACTS_CSS + ("" if L == "fr" else TEXTS[L].get("css", ""))
     if rtl():  # the page's mirror under html[dir=rtl] (web/rtl_css.py); the bar brings its own
         css += sitebar._mirror(css)
-    sg_html, sg_css, sg_js = suggest.suggest(bar_code(L), split=True, version=texts_version()) if L != "fr" else ("", "", "")
+    sg_html, sg_css, sg_js = suggest.suggest(bar_code(L), link=False, split=True, version=texts_version()) if L != "fr" else ("", "", "")
     css += bar_css + body_css + sg_css  # in the order they had in the page; the form's mirror is in sg_css
     if rtl() and body_css:
         css += sitebar._mirror(body_css)
     css += MOTION_CSS  # after the mirror: it sets its own direction for Arabic
+    css += foot_css + "footer.ft { margin-top: 3rem; }\n.wk { color: var(--muted); font-size: .85rem; margin: 2.2rem 0 0; }\n.wk a { color: var(--muted); }\n"  # with its own mirror; our page ends without a margin
     css_url = shared(css, "css")
     js_url = shared(bar_js + ";\n" + PLAYER_JS + ("" if L == "fr" else GEO_JS + sg_js) + ";\n" + TIME_JS, "js")
     out = f"""<!DOCTYPE html>
@@ -992,9 +991,8 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
 {bar_html}
 <div class="wrap">
 {body}
-{sg_html}<footer>{foot}</footer>
-</div>
-<script src="{js_url}" defer></script>
+{wiki}{sg_html}</div>
+{foot_html}<script src="{js_url}" defer></script>
 </body>
 </html>
 """
