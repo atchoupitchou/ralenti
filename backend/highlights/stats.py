@@ -52,3 +52,38 @@ def write(data: dict, path: Path) -> None:
     out = {"note": "YouTube Data API units by Pacific day (Google's reset), and each run of the crawler",
            "today": {"day": last["day"], "units": data["quota"].get(last["day"], 0)} if last else None, **data}
     path.write_text(json.dumps(out, separators=(",", ":")) + "\n")
+
+
+REJECTS = 400  # the videos set aside that index.json lists, the latest first
+
+
+def index_report(db: sqlite3.Connection, now: float | None = None) -> dict:
+    """index.json, for the admin's « Index des matchs » (UX's mock-up, 20 Dec 2026): how each competition finds a
+    video's game, and the videos index mode set aside because they fit no fixture (build.build_feed)."""
+    from . import build, catalog, matches
+
+    import time
+    now = time.time() if now is None else now
+    closed = catalog.closed_leagues()
+    methods = {}
+    for lg in catalog.LEAGUES:
+        k = lg["key"]
+        if k in closed:
+            continue
+        methods[k] = ("cartes" if k in build.MMA else "index" if k in build.INDEX_LEAGUES
+                      else "calendrier" if k in matches.COMPETITIONS else "titres")
+    try:
+        total = db.execute("SELECT COUNT(*) FROM index_rejects").fetchone()[0]
+        rows = db.execute("SELECT id, league, title, seen FROM index_rejects ORDER BY seen DESC, id LIMIT ?", (REJECTS,)).fetchall()
+        week = dict(db.execute("SELECT league, COUNT(*) FROM index_rejects WHERE seen >= ? GROUP BY league", (now - 7 * 86400,)))
+    except sqlite3.OperationalError:  # no video set aside yet
+        total, rows, week = 0, [], {}
+    return {"note": "How each competition finds a video's game (index: the organiser's schedule; calendrier: "
+                    "football-data.org; titres: the titles alone; cartes: the fight cards), and the videos index "
+                    "mode set aside, the latest first (seen: first time)",
+            "generated": datetime.fromtimestamp(now, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "leagues": {k: {"mode": m, "rejected_7d": week.get(k, 0)} for k, m in methods.items()},
+            "rejects_total": total,
+            "rejects": [{"id": i, "league": lg, "title": t,
+                         "seen": datetime.fromtimestamp(seen, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+                        for i, lg, t, seen in rows]}

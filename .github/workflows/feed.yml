@@ -73,8 +73,8 @@ jobs:
           git -c user.name=feed-bot -c user.email=feed-bot@users.noreply.github.com commit -qm state --allow-empty
           cp /tmp/site.tree /tmp/threads.json /tmp/threads.enc . 2>/dev/null || true
           # Each run's figures (highlights/stats.py: YouTube quota by Pacific day, duration, feed size), for the admin.
-          cp "$GITHUB_WORKSPACE/backend/data/runs.json" . 2>/dev/null || true
-          git add highlights.db $(ls site.tree threads.json threads.enc runs.json 2>/dev/null)
+          cp "$GITHUB_WORKSPACE/backend/data/runs.json" "$GITHUB_WORKSPACE/backend/data/index.json" . 2>/dev/null || true
+          git add highlights.db $(ls site.tree threads.json threads.enc runs.json index.json 2>/dev/null)
           git -c user.name=feed-bot -c user.email=feed-bot@users.noreply.github.com commit -qm "state $(date -u +%FT%TZ)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" state
 

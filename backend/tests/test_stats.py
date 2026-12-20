@@ -50,3 +50,23 @@ def test_every_api_call_is_counted(monkeypatch):
     assert crawl.API_UNITS == {"videos": 2, "playlistItems": 1}
     assert seen[0] == "https://www.googleapis.com/youtube/v3/videos?id=x&key=SECRET"
     crawl.API_UNITS.clear()
+
+
+def test_index_report_methods_and_rejects():
+    import sqlite3
+    from highlights import build, catalog, matches
+    db = sqlite3.connect(":memory:")
+    r = stats.index_report(db)
+    assert r["rejects"] == [] and r["rejects_total"] == 0
+    modes = {k: v["mode"] for k, v in r["leagues"].items()}
+    assert set(modes.values()) <= {"index", "calendrier", "titres", "cartes"}
+    assert modes["ligue1"] == "calendrier" and modes["nba"] == "index" and modes["ufc"] == "cartes"
+    assert not set(modes) & catalog.closed_leagues() and r["leagues"]["uel"]["rejected_7d"] == 0
+    db.execute("CREATE TABLE index_rejects (id TEXT PRIMARY KEY, league TEXT, title TEXT, seen INTEGER)")
+    db.executemany("INSERT INTO index_rejects VALUES (?,?,?,?)",
+                   [(f"v{i:04d}", "uel", f"Titre é {i}", 1797700000 + i) for i in range(stats.REJECTS + 5)])
+    r = stats.index_report(db, now=1797700000 + 7 * 86400 + 100)
+    assert r["leagues"]["uel"]["rejected_7d"] == stats.REJECTS + 5 - 100 and r["leagues"]["nba"]["rejected_7d"] == 0
+    assert r["rejects_total"] == stats.REJECTS + 5 and len(r["rejects"]) == stats.REJECTS
+    assert r["rejects"][0] == {"id": f"v{stats.REJECTS + 4:04d}", "league": "uel", "title": f"Titre é {stats.REJECTS + 4}",
+                               "seen": datetime.fromtimestamp(1797700000 + stats.REJECTS + 4, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}

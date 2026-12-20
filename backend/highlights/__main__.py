@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import os
 import sys
@@ -79,7 +80,10 @@ def main(argv=None):
             size = feed_file.stat().st_size if ok and feed_file.exists() else None
             with closing(crawl.connect(a.db)) as db:
                 data = stats.record(db, started, time.time(), size, ok)
+                index = stats.index_report(db)
             stats.write(data, Path(a.db).with_name("runs.json"))
+            Path(a.db).with_name("index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")) + "\n",
+                                                          encoding="utf-8")
             logging.info("YouTube quota: %d units this run, %d today (Pacific day %s)", data["runs"][-1]["units"],
                          data["quota"][data["runs"][-1]["day"]], data["runs"][-1]["day"])
         except Exception as exc:  # the figures never stop a run
