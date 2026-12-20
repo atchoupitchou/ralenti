@@ -354,7 +354,7 @@ def test_the_catalog_closed_is_what_it_was():
     if catalog.NORTH_AMERICA_OPEN:
         pytest.skip("published")
     assert not {"nhl", "nfl"} & set(catalog.LEAGUE_KEYS)
-    assert catalog.HOME_LEAGUES["US"] == catalog.HOME_LEAGUES["CA"] == ["mls", "nba"]
+    assert catalog.HOME_LEAGUES["US"] == catalog.HOME_LEAGUES["CA"] == ["nba", "mls"]
     assert not {"nhl", "nfl"} & {s.key for s in catalog.LIVE_SOURCES}
     assert catalog.LEAGUES[1]["key"] == "epl"
 
@@ -368,6 +368,6 @@ def test_the_catalog_open():
             "[s.channel_id for s in c.SOURCES if s.key in ('nhl', 'nfl')]]))")
     out = subprocess.run([sys.executable, "-c", code], cwd=Path(__file__).resolve().parents[1], capture_output=True, text=True,
                          env={**os.environ, "NORTH_AMERICA_OPEN": "1"}, check=True).stdout
-    assert json.loads(out) == [["nba", "nhl", "nfl"], ["hockey", "american_football"], ["mls", "nba", "nhl", "nfl"],
-                               ["mls", "nba", "nhl", "nfl"], ["nfl", "nhl"],
+    assert json.loads(out) == [["nba", "nhl", "nfl"], ["hockey", "american_football"], ["nfl", "nba", "nhl", "mls"],
+                               ["nfl", "nba", "nhl", "mls"], ["nfl", "nhl"],
                                ["UCqFMzb-4AUf6WAIbl132QKA", "UCDVYQ4Zhbm3S2dlz7P1GBDg"]]

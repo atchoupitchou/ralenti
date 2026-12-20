@@ -26,7 +26,14 @@ class NorthAmericaTest {
 
     @Test fun homeLeaguesOfTheUnitedStatesAndCanada() {
         for (country in listOf("US", "CA"))
-            assertEquals(listOf("mls", "nba", "nhl", "nfl"), presetLeagues("essential", null, country).added)
+            assertEquals(listOf("nfl", "nba", "nhl", "mls"), presetLeagues("essential", null, country).added)
+    }
+
+    @Test fun theirOwnLeaguesBeforeTheBigFive() {
+        for (country in listOf("US", "CA"))
+            assertEquals(listOf("nfl", "nba", "nhl", "mls", "epl"), presetLeagues("essential", null, country).leagues.take(5))
+        assertEquals("ligue1", presetLeagues("essential", null, "FR").leagues.first())
+        assertEquals("epl", presetLeagues("essential", null, "TH").leagues.first())
     }
 
     @Test fun visitorsFirst() {

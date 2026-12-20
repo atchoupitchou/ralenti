@@ -98,6 +98,9 @@ PRESETS = {
               "mls", "ligamx", "brasileirao", "lpf"],
 }
 
+# The United States' and Canada's own order (the user, 20 Dec 2026: « NFL, NBA, NHL, MLB (quand ça sera en place) et
+# MLS »): the NFL first, so that it has its row on a TV's home, which shows eight.
+_NA_HOME = [k for k in ("nfl", "nba", "nhl", "mls") if NORTH_AMERICA_OPEN or k not in _NA_KEYS]
 # The country's own football league, by the device's country: one among the big five comes first,
 # any other is added to Essential and Scout right after the big five.
 # With it, the country's cup (the user, 19 Dec 2026: « oui pour l'arbre et la coupe de son pays par défaut »): the
@@ -107,8 +110,8 @@ HOME_LEAGUES = {
     "DE": ["bundesliga", "pokal"], "FR": ["ligue1", "cdf"],
     "TH": ["thaileague"], "VN": ["vleague"], "MX": ["ligamx"],
     # The NHL and the NFL as the NBA (the user, 20 Dec 2026, to UX's second question: « Oui. »), once they are open.
-    "US": ["mls", "nba", *(_NA_KEYS if NORTH_AMERICA_OPEN else ())],
-    "CA": ["mls", "nba", *(_NA_KEYS if NORTH_AMERICA_OPEN else ())],
+    "US": _NA_HOME,
+    "CA": _NA_HOME,
     "BR": ["brasileirao"], "AR": ["lpf"], "PT": ["ligaportugal"], "NL": ["eredivisie"],
     "TR": ["superlig"], "SA": ["saudi"], "BE": ["proleague"], "GR": ["gsl"],
     "JP": ["j1"],

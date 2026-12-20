@@ -713,7 +713,7 @@ th, td { text-align: left; padding: .65rem .5rem; border-bottom: 1px solid var(-
 th { color: var(--muted); font-weight: 600; font-size: .85rem; }
 .pok { display: block; color: var(--accent); font-weight: 600; white-space: nowrap; }
 td.d { white-space: nowrap; }
-.tag { display: inline-block; font-size: .75rem; font-weight: 600; color: var(--on-accent); background: var(--accent); border-radius: 999px; padding: 0 .5rem; margin-left: .3rem; vertical-align: .1em; }
+.tag { display: inline-block; white-space: nowrap; font-size: .75rem; font-weight: 600; color: var(--on-accent); background: var(--accent); border-radius: 999px; padding: 0 .5rem; margin-left: .3rem; vertical-align: .1em; }
 .t { color: var(--muted); font-size: .85rem; display: block; }
 @media (max-width: 40rem) { thead { display: none; } tr { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); } td { border: 0; padding: .1rem 0; } td:first-child { grid-column: 1 / -1; } }
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; background: var(--panel2); border-radius: var(--radius); padding: 1.2rem 1.4rem; margin: 2.6rem 0 0; }
@@ -3496,9 +3496,19 @@ MMA_JS = """(function () {
 })();"""
 
 
+# « di l’UFC », « de o UFC »: Italian and Portuguese join the preposition and the league's article.
+_JOINED = {"it": (("di l’", "dell’"), ("di il ", "del "), ("di la ", "della ")),
+           "pt": (("de o ", "do "), ("de a ", "da ")), "pt-br": (("de o ", "do "), ("de a ", "da "))}
+
+
 def mw(key: str, **kw) -> str:
     v = MMA.TEXTS[L][key]
-    return v.format(**kw) if kw else v
+    if not kw:
+        return v
+    v = v.format(**kw)
+    for a, b in _JOINED.get(L, ()):
+        v = v.replace(a, b)
+    return v
 
 
 def mplural(key: str, n: int) -> str:
@@ -3744,7 +3754,8 @@ def mma_league_page(league: str, nights: list[dict]) -> str:
         {"@type": "ListItem", "position": 1, "name": "Ralenti", "item": SITE + home()},
         {"@type": "ListItem", "position": 2, "name": matches, "item": f"{SITE}{P()}/match/"},
         {"@type": "ListItem", "position": 3, "name": lname, "item": url}]}]
-    title = (f"Résumés {de(the)} : toutes les vidéos de chaque combat · Ralenti" if fr else T("league_title", name=lname, the=the))
+    # A bout, not a game: MMA's own title in every language (UX's round of 19 Dec 2026).
+    title = mw("league_title", name=lname, the=de(the) if fr else the)
     return page(title, mw("league_desc", name=lname, the=de(the) if fr else the), url, body, ld)
 
 
