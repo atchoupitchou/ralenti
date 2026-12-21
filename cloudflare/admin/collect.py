@@ -82,7 +82,8 @@ def zone_and_account() -> tuple:
 
 
 def own(ip: str, prefixes: list) -> bool:
-    return any(ip.startswith(p) for p in prefixes)
+    # A whole IPv4 address is matched exactly (« 1.2.3.4 » must not set « 1.2.3.40 » aside); anything else is a prefix.
+    return any(ip == p if re.fullmatch(r"\d+\.\d+\.\d+\.\d+", p) else ip.startswith(p) for p in prefixes)
 
 
 def requests_of(zone: str, day: dt.date, host: str, extra: str) -> list:
