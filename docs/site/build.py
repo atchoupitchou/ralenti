@@ -1764,6 +1764,7 @@ PAGE = Template("""<!DOCTYPE html>
 <html lang="$code">
 <head>
 <meta charset="utf-8">
+<script>(function(){var t=null;try{t=localStorage.getItem("ralenti-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$title</title>
 <meta name="description" content="$description">
@@ -1821,7 +1822,7 @@ $redirect<style>
   *, *::before, *::after { box-sizing: border-box; }
   html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5rem; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-  body { margin: 0; color: #fff; font: 400 var(--text)/1.6 Barlow, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; color: var(--ink); font: 400 var(--text)/1.6 Barlow, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   /* Barlow and Big Shoulders have no Thai: the system's Thai font, and room for the marks above the line. */
   /* Big Shoulders and Barlow have no Greek letters: Fira Sans (Extra Condensed for the titles) has them, OFL too. */
   @font-face { font-family: "Fira Sans Extra Condensed"; src: url(${up}assets/fira_sans_extra_condensed_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
@@ -1847,19 +1848,19 @@ $redirect<style>
   p { margin: 0 0 1rem; }
   p, li { text-wrap: pretty; }
   .measure { max-width: 46rem; }
-  a { color: var(--accent); text-underline-offset: .18em; }
+  a { color: var(--accent-ink); text-underline-offset: .18em; }
   .muted { color: var(--muted); }
   code { background: var(--panel); border: 1px solid var(--line); padding: .05rem .4rem; border-radius: 6px; font-size: .9em; overflow-wrap: anywhere; }
   :focus { outline: none; }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  :focus-visible { outline: 3px solid var(--accent-line); outline-offset: 3px; border-radius: 6px; }
 
   /* Buttons: at least 44 px high, side by side when they fit. */
   .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.6rem; }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3.2rem; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 1.1rem; padding: .7rem 1.5rem; border-radius: 999px; text-decoration: none; transition: background-color .15s, transform .15s; }
-  .btn.ghost { background: var(--panel); color: #fff; border: 1px solid var(--line); }
+  .btn.ghost { background: var(--panel); color: var(--ink); border: 1px solid var(--line); }
   .btn:active { transform: scale(.98); }
   @media (hover: hover) {
-    .btn:hover { background: #fff; color: var(--on-accent); }
+    .btn:hover { background: var(--btn-hover); color: var(--on-accent); }
   }
   @media (max-width: 30rem) { .actions .btn { flex: 1 1 100%; } }
 
@@ -1875,7 +1876,7 @@ $redirect<style>
   .hero h1 { font-size: var(--h1); }
   /* Side by side with the screenshot, a smaller title keeps the text column about as tall as the picture. */
   @media (min-width: 60rem) { .hero h1 { font-size: clamp(3rem, 1rem + 3.6vw, 3.6rem); } } /* capped: the column stops growing at 69rem */
-  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero h1 em { font-style: normal; color: var(--accent-ink); }
   .hero .lead { font-size: clamp(1.08rem, 1rem + .4vw, 1.25rem); color: var(--muted); margin-top: 1.2rem; max-width: 32rem; }
 
   section { padding: var(--space) 0; border-top: 1px solid var(--line); }
@@ -1908,7 +1909,7 @@ $redirect<style>
   .hv.desk .actions { display: inline-grid; grid-template-columns: minmax(0, max-content); }
   @media (max-width: 30rem) { .hv.desk .actions { display: grid; grid-template-columns: 1fr; } }
   .or-web a { color: var(--muted); text-underline-offset: .2em; }
-  .or-web a:hover { color: #fff; }
+  .or-web a:hover { color: var(--ink); }
   .get .note { color: var(--muted); font-size: .98rem; margin: .8rem 0 0; max-width: 32rem; }
   .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
   .get .meta .version:not(:empty)::after { content: " · "; }
@@ -1921,19 +1922,25 @@ $redirect<style>
   .nv li { position: relative; padding: 0 0 1.25rem; padding-inline-start: 1.4rem; display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: .2rem 1rem; }
   .nv li::before { content: ""; position: absolute; inset-inline-start: -6px; top: .5rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
   .nv time { color: var(--muted); font-size: .9rem; padding-top: .15rem; }
-  .nv b { display: block; color: #fff; font-size: 1.05rem; }
+  .nv b { display: block; color: var(--ink); font-size: 1.05rem; }
   .nv p { margin: .15rem 0 0; color: var(--muted); font-size: .95rem; line-height: 1.45; }
-  .nv .k { display: inline-block; font: 600 .68rem Barlow, sans-serif; text-transform: uppercase; letter-spacing: .05em; border: 1px solid #3a4a40; color: #cfd8d2; border-radius: 99px; padding: .05rem .5rem; margin-inline-end: .5rem; vertical-align: .12em; }
-  .nv .k.comp { border-color: var(--accent); color: var(--accent); }
+  .nv .k { display: inline-block; font: 600 .68rem Barlow, sans-serif; text-transform: uppercase; letter-spacing: .05em; border: 1px solid var(--line); color: var(--muted); border-radius: 99px; padding: .05rem .5rem; margin-inline-end: .5rem; vertical-align: .12em; }
+  .nv .k.comp { border-color: var(--accent-line); color: var(--accent-ink); }
   .nv .k.lang { border-color: #6cb6ff; color: #9fd0ff; }
   .nv .k.device { border-color: #ffb86b; color: #ffcf9c; }
-  .nv-all > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin-top: .2rem; color: var(--accent); font-weight: 600; }
+  /* A card's hairline: 1 px in the light theme, nothing in the dark (never a shadow; UX, L3). */
+  .card, .sport, .ask { box-shadow: inset 0 0 0 1px var(--card-line); }
+  html[data-theme="light"] .nv .k.lang { border-color: #5B9BDD; color: #1F5FA8; }
+  html[data-theme="light"] .nv .k.device { border-color: #D9923B; color: #8A4F0B; }
+  /* The light theme: the app's screenshots stay dark, under a lighter shadow. */
+  html[data-theme="light"] .shot { box-shadow: 0 24px 60px rgba(14,26,20,.16); }
+  .nv-all > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin-top: .2rem; color: var(--accent-ink); font-weight: 600; }
   .nv-all > summary::-webkit-details-marker { display: none; }
   .nv-all > summary::after { content: ""; width: .45rem; height: .45rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.15rem) rotate(45deg); transition: transform .15s; }
   .nv-all[open] > summary::after { transform: translateY(.1rem) rotate(-135deg); }
   .nv-all .nv { margin-top: .6rem; }
   @media (max-width: 40rem) { .nv li { grid-template-columns: minmax(0, 1fr); } .nv time { padding: 0; } }
-  .get .meta .beta { display: inline-block; padding: .05rem .5rem; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 600; font-size: .8rem; text-decoration: none; vertical-align: .05em; }
+  .get .meta .beta { display: inline-block; padding: .05rem .5rem; border: 1px solid var(--accent-line); border-radius: 999px; color: var(--accent-ink); font-weight: 600; font-size: .8rem; text-decoration: none; vertical-align: .05em; }
   .get .meta .beta:hover { background: var(--accent); color: var(--on-accent); }
   .fi { display: none; }
   html[data-fire] .fi { display: inline; }
@@ -1948,13 +1955,13 @@ $redirect<style>
   .hv { display: none; }
   html:not([data-device]) .hv.atv { display: block; }
   .devices { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: 1.4rem; font-size: .92rem; }
-  .devices a { color: #fff; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: .4rem .8rem; min-height: 2.2rem; display: inline-flex; align-items: center; }
+  .devices a { color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: .4rem .8rem; min-height: 2.2rem; display: inline-flex; align-items: center; }
   .devices.tabs { margin: 1.2rem 0 2rem; font-size: 1rem; }
   .devices.tabs a { padding: .55rem 1rem; min-height: 2.75rem; }
   .panel h3 { margin-bottom: 1rem; }
   html:not([data-device]) .panel { margin-bottom: 2rem; }
   html[data-device] .panel h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  @media (hover: hover) { .devices a:hover { background: var(--panel); } .more summary:hover { color: #fff; } }
+  @media (hover: hover) { .devices a:hover { background: var(--panel); } .more summary:hover { color: var(--ink); } }
 $device_css
 
   /* On the root, for a browser in another language: a bar offering its own page. */
@@ -1973,10 +1980,10 @@ $device_css
   .sport li { display: flex; }
   .sport li, .sport li a { align-items: center; gap: .45rem; background: var(--panel2); border-radius: 999px; padding: .3rem .8rem; font-size: .95rem; }
   .sport li:has(a) { padding: 0; background: none; }
-  .sport li a { display: flex; color: inherit; text-decoration: none; box-shadow: inset 0 0 0 1px #3A5245; }
-  .sport li a i { font-style: normal; color: var(--accent); }
-  @media (hover: hover) { .sport li a:hover { box-shadow: inset 0 0 0 1.5px var(--accent); } }
-  .sport li a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sport li a { display: flex; color: inherit; text-decoration: none; box-shadow: inset 0 0 0 1px var(--chip-line); }
+  .sport li a i { font-style: normal; color: var(--accent-ink); }
+  @media (hover: hover) { .sport li a:hover { box-shadow: inset 0 0 0 1.5px var(--accent-line); } }
+  .sport li a:focus-visible { outline: 2px solid var(--accent-line); outline-offset: 2px; }
   .sport .fl { width: 20px; height: 15px; border-radius: 2px; flex: none; object-fit: cover; }
   .sport span.fl { width: auto; height: auto; line-height: 1; }
   .about { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.6rem, 1rem + 2vw, 3rem); align-items: start; }
@@ -1985,12 +1992,12 @@ $device_css
   .about-head .lead { color: var(--muted); font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); margin: 0 0 1.4rem; max-width: 30rem; }
   .promises { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.6rem 2rem; }
   .promises li { display: flex; gap: 1rem; align-items: flex-start; }
-  .promises .ico { flex: none; width: 2.6rem; height: 2.6rem; padding: .6rem; border-radius: 50%; background: var(--panel); fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .promises .ico { flex: none; width: 2.6rem; height: 2.6rem; padding: .6rem; border-radius: 50%; background: var(--panel); fill: none; stroke: var(--accent-ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .promises b { display: block; font-size: 1.08rem; margin: .15rem 0 .3rem; }
   .promises p { color: var(--muted); margin: 0; font-size: .98rem; }
-  .ask { margin-top: clamp(2rem, 1.4rem + 2vw, 3rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; background: var(--panel); border-radius: var(--radius); padding: 1.3rem 1.5rem; border-left: 3px solid var(--accent); }
+  .ask { margin-top: clamp(2rem, 1.4rem + 2vw, 3rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; background: var(--panel); border-radius: var(--radius); padding: 1.3rem 1.5rem; border-left: 3px solid var(--accent-line); }
   .ask p { margin: 0; color: var(--muted); max-width: 40rem; }
-  .ask b { color: #fff; display: block; font-size: 1.1rem; margin-bottom: .2rem; }
+  .ask b { color: var(--ink); display: block; font-size: 1.1rem; margin-bottom: .2rem; }
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
   /* Motion (the user, 12 Dec 2026: « oui, confie A, B »), only for those who did not ask for less, and only upright,
@@ -2261,7 +2268,7 @@ DEVICES = ["atv", "tv", "ios", "phone", "desk"]
 DEVICE_CSS = "\n".join(
     f'  html[data-device="{d}"] .hv.{d} {{ display: block; }}\n'
     f'  html[data-device="{d}"] .panel:not(.{d}) {{ display: none; }}\n'
-    f'  html[data-device="{d}"] .devices a[data-dev="{d}"] {{ background: var(--accent); color: var(--on-accent); border-color: var(--accent); }}'
+    f'  html[data-device="{d}"] .devices a[data-dev="{d}"] {{ background: var(--accent); color: var(--on-accent); border-color: var(--accent-line); }}'
     for d in DEVICES)
 
 
@@ -2287,6 +2294,7 @@ NEWS_PAGE = """<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>(function(){var t=null;try{t=localStorage.getItem("ralenti-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ralenti · Nouveautés</title>
 <meta name="description" content="Ce qui a changé dans Ralenti, version par version.">
@@ -2302,20 +2310,20 @@ NEWS_PAGE = """<!DOCTYPE html>
      wider than on the other pages (UX). */
   @font-face { font-family: Barlow; src: url("../assets/barlow_semibold.ttf"); font-weight: 600; font-display: swap; }
   :root { color-scheme: dark; }
-  body { margin: 0; background: #0A1610; color: #fff; font: 17px/1.5 Barlow, system-ui, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Barlow, system-ui, sans-serif; }
   /* The site's column, as under the bar on the other pages (UX: the title sat at 352 px, not on the logo's line); the
      reading width stays 46rem. */
   *, *::before, *::after { box-sizing: border-box; }
   .wrap { max-width: 74rem; margin: 0 auto; padding: 24px max(clamp(1.1rem, .6rem + 2.5vw, 2.5rem), env(safe-area-inset-right)) 60px max(clamp(1.1rem, .6rem + 2.5vw, 2.5rem), env(safe-area-inset-left)); }
   .wrap > * { max-width: 46rem; }
   h1 { font: 800 clamp(2.4rem, 6vw, 3.6rem)/1 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; margin: 32px 0 6px; }
-  .sub, .when, li { color: #A7B3AC; }
-  article { background: #15221B; border-radius: 14px; padding: 16px 20px; margin-top: 16px; }
+  .sub, .when, li { color: var(--muted); }
+  article { box-shadow: inset 0 0 0 1px var(--card-line); background: var(--panel); border-radius: 14px; padding: 16px 20px; margin-top: 16px; }
   article h2 { display: flex; align-items: baseline; gap: 12px; margin: 0; font: 800 1.7rem "Big Shoulders", Impact, sans-serif; }
   .when { font: 400 .95rem Barlow, system-ui, sans-serif; }
   article p { margin: 8px 0 4px; }
   ul { margin: 6px 0 0; padding-left: 1.2em; }
-  a { color: #C6F432; }
+  a { color: var(--accent-ink); }
   @font-face { font-family: "Fira Sans Extra Condensed"; src: url(../assets/fira_sans_extra_condensed_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
   @font-face { font-family: "Fira Sans"; src: url(../assets/fira_sans_regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Fira Sans"; src: url(../assets/fira_sans_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
@@ -2546,7 +2554,7 @@ def structured_data(lang: str, strings: dict) -> str:
     }, {
         "@context": "https://schema.org", "@type": "Organization", "@id": "https://ralenti.app/#org",
         "name": "Ralenti", "url": "https://ralenti.app/", "email": "contact@ralenti.app",
-        "logo": "https://ralenti.app/assets/icon.svg",
+        "logo": "https://ralenti.app/assets/icon.svg", "sameAs": sitefoot.SAME_AS,
     }]
     return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
@@ -2574,6 +2582,7 @@ RTL = {"ar"}
 import sys  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "web"))
 import rtl_css  # noqa: E402
+import theme  # noqa: E402  (the dark and light themes' variables, script and button)
 import sitebar  # noqa: E402  (the bar on top of every page)
 import news_texts  # noqa: E402  (the home's timeline, « En bêta, amélioré chaque jour »)
 import home_texts
@@ -2756,23 +2765,23 @@ PRIVACY_APP_PAGE = """<!DOCTYPE html>
   @font-face { font-family: "Barlow"; src: url(/assets/barlow_regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Barlow"; src: url(/assets/barlow_semibold.ttf) format("truetype"); font-weight: 600; font-display: swap; }
   :root { color-scheme: dark; }
-  html { background: #0A1610; }
-  body { margin: 0; color: #fff; font: 400 clamp(1rem, .94rem + .3vw, 1.125rem)/1.6 Barlow, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  html { background: var(--bg); }
+  body { margin: 0; color: var(--ink); font: 400 clamp(1rem, .94rem + .3vw, 1.125rem)/1.6 Barlow, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   main { max-width: 42rem; margin: 0 auto; padding: clamp(1.5rem, 1rem + 2.5vw, 3rem) clamp(1.1rem, .6rem + 2.5vw, 2.5rem) 4rem; }
   .brand { display: flex; align-items: baseline; gap: calc(1.9rem * .22); margin: 0 0 clamp(2rem, 1.5rem + 2vw, 3rem); }
   .brand img { height: calc(1.9rem * .8); width: auto; }
   .brand span { font: 800 1.9rem/1 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; letter-spacing: .01em; }
   h1 { font: 800 clamp(2rem, 1.4rem + 2.6vw, 3rem)/1.05 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; letter-spacing: .01em; margin: 0 0 .6rem; text-wrap: balance; }
   h2 { font: 800 clamp(1.3rem, 1.1rem + .9vw, 1.6rem)/1.15 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; letter-spacing: .01em; margin: 2.2rem 0 .6rem; }
-  p, li { color: #A7B3AC; }
+  p, li { color: var(--muted); }
   p { margin: 0 0 .8rem; }
   ul { margin: 0 0 .8rem; padding-inline-start: 1.2rem; }
   li { margin: 0 0 .5rem; }
-  b, strong { color: #fff; font-weight: 600; }
-  a { color: #C6F432; }
-  code { font-size: .92em; color: #fff; }
-  .meta { color: #7E8C84; font-size: .95em; margin-bottom: 1.6rem; }
-  .lead { color: #fff; font-size: 1.1em; }
+  b, strong { color: var(--ink); font-weight: 600; }
+  a { color: var(--accent-ink); }
+  code { font-size: .92em; color: var(--ink); }
+  .meta { color: var(--muted); font-size: .95em; margin-bottom: 1.6rem; }
+  .lead { color: var(--ink); font-size: 1.1em; }
 </style>
 </head>
 <body>
@@ -2812,6 +2821,7 @@ SAMSUNG_PAGE = """<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>(function(){var t=null;try{t=localStorage.getItem("ralenti-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ralenti sur une TV Samsung</title>
 <meta name="theme-color" content="#0A1610">
@@ -2819,10 +2829,10 @@ SAMSUNG_PAGE = """<!DOCTYPE html>
 <link rel="icon" href="../assets/icon-32.png?v=124e2392" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=124e2392">
 <style>
-  body { margin: 0; background: #0A1610; color: #fff; font: 1.1rem/1.6 system-ui, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 1.1rem/1.6 system-ui, sans-serif; }
   main { max-width: 38rem; margin: 0 auto; padding: 3rem 1.4rem; }
   h1 { font-size: 1.6rem; margin: 0 0 1rem; }
-  p { color: #b9c4bd; } a { color: #c6f432; } code { color: #fff; }
+  p { color: var(--muted); } a { color: var(--accent-ink); } code { color: var(--ink); }
 </style>
 </head>
 <body>
@@ -2891,6 +2901,7 @@ NOT_FOUND_PAGE = """<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>(function(){var t=null;try{t=localStorage.getItem("ralenti-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Ralenti</title>
@@ -2914,15 +2925,15 @@ NOT_FOUND_PAGE = """<!DOCTYPE html>
   @font-face { font-family: "Noto Sans JP"; src: url(/assets/noto_sans_jp_regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Noto Sans JP"; src: url(/assets/noto_sans_jp_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
   :root { color-scheme: dark; }
-  html { background: #0A1610; }
-  body { margin: 0; color: #fff; font: 400 clamp(1rem, .94rem + .3vw, 1.125rem)/1.6 Barlow, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  html { background: var(--bg); }
+  body { margin: 0; color: var(--ink); font: 400 clamp(1rem, .94rem + .3vw, 1.125rem)/1.6 Barlow, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   main { max-width: 40rem; margin: 0 auto; padding: clamp(2rem, 1.4rem + 3vw, 4rem) clamp(1.1rem, .6rem + 2.5vw, 2.5rem) 4rem; }
   h1 { font: 800 clamp(2rem, 1.4rem + 2.6vw, 3rem)/1.05 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; letter-spacing: .01em; margin: 0 0 1.2rem; text-wrap: balance; }
-  p { color: #A7B3AC; margin: 0 0 .8rem; }
-  a { color: #C6F432; }
+  p { color: var(--muted); margin: 0 0 .8rem; }
+  a { color: var(--accent-ink); }
   .go { font-weight: 600; font-size: 1.15em; }
   .go a { display: inline-block; padding: .5rem 0; }
-  .all a { color: #A7B3AC; display: inline-block; padding: .5rem 0; }
+  .all a { color: var(--muted); display: inline-block; padding: .5rem 0; }
   html:lang(el) body { font-family: "Fira Sans", Barlow, system-ui, sans-serif; }
   html:lang(el) h1 { font-family: "Fira Sans Extra Condensed", "Big Shoulders", sans-serif; }
   html:lang(ja) body { font-family: Barlow, "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; word-break: auto-phrase; line-break: strict; }
@@ -2967,6 +2978,9 @@ $BARS
 </body>
 </html>
 """
+# Two pages without the site's bar, which brings the colour variables elsewhere: they take them here (theme.py).
+SAMSUNG_PAGE = SAMSUNG_PAGE.replace("<style>", "<style>" + theme.VARS, 1)
+PRIVACY_APP_PAGE = PRIVACY_APP_PAGE.replace("<style>", "<style>" + theme.VARS, 1)
 _a, _b = NOT_FOUND_PAGE.index("<style>") + len("<style>"), NOT_FOUND_PAGE.index("</style>")
 NOT_FOUND_PAGE = NOT_FOUND_PAGE[:_b] + FONTS_AR.replace("${up}", "/") + rtl_css.mirror(NOT_FOUND_PAGE[_a:_b]) + NOT_FOUND_PAGE[_b:]
 

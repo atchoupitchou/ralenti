@@ -1,0 +1,106 @@
+==Schedule and results==
+=== Preseason ===
+The Avalanche's preseason schedule was released on June 22, 2026.<ref>{{cite web |url=https://www.nhl.com/avalanche/news/avalanche-announces-2026-27-preseason-schedule |title=Avalanche Announces 2026-27 Preseason Schedule}}</ref>
+{{Game log start|title=}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#8A2432 5px solid; border-bottom:#236093 5px solid;|title=2026 preseason game log: 2–2–0 (home: 2–0–0; road: 0–2–0) | #| Date| Visitor| Score| Home| OT| Decision| Arena| Attendance| Record| Recap}}
+|- {{Game-won}}
+| 1 || September 20 || [[2026-27 Utah Mammoth season|Utah]] || 1–4 || Colorado || || [[Ilya Nabokov|Nabokov]] || [[Ball Arena]] || 14,403 || 1–0–0 || <ref>{{cite web |title=Utah Mammoth - Colorado Avalanche - Sep 20, 2026 |url=https://www.nhl.com/gamecenter/uta-vs-col/2026/09/20/2026010012 |website=NHL.com |access-date=September 20, 2026 |date=September 20, 2026}}</ref>
+|-
+{{Game log section end}}
+|- style="text-align:center;"
+|'''''Legend'''''
+{{Legend2|#cfc|Win}}
+{{Legend2|#fcc|Loss}}
+{{Legend2|#fff|OT/SO Loss}}
+{{Game log end}}
+
+=== Regular season ===
+{| class="toccolours" style="width:90%; clear:both; margin:1.5em auto; text-align:center;"
+|-
+! colspan="11" style="background:#FFFFFF; border-top:#6F263D 5px solid; border-bottom:#236192 5px solid;"|2026-27 game log
+|-
+| colspan="11"|
+{| class="toccolours collapsible collapsed" style="width:100%;"
+|-
+! colspan="11" style="background:#FFFFFF; border-top:#6F263D 2px solid; border-bottom:#236192 2px solid;"|September: 1–0–0 (home: 1–0–0; road: 0–0–0) = 2 points
+|- style="background:#ddd;"
+! # !! Date !! Opponent !! Score !! OT !! Decision !! Location !! Attendance !! Record !! Pts !! Recap
+|}
+|-
+| colspan="11"|
+{| class="toccolours collapsible collapsed" style="width:100%;"
+|-
+! colspan="11" style="background:#FFFFFF; border-top:#6F263D 2px solid; border-bottom:#236192 2px solid;"|October: 7–5–1 (home: 5–1–1; road: 2–4–0) = 15 points
+|- style="background:#ddd;"
+! # !! Date !! Opponent !! Score !! OT !! Decision !! Location !! Attendance !! Record !! Pts !! Recap
+|- {{Game-lost}}
+| 3 || October 7 || @ [[2026–27 Winnipeg Jets season|Winnipeg]] || 2–3 || || Blackwood || [[Canada Life Centre]] || 14,006 || 2–1–0 || 4 || <ref>{{cite web |title=Colorado Avalanche – Winnipeg Jets – Oct 7, 2026 |url=https://www.nhl.com/gamecenter/col-vs-wpg/2026/10/07/2026020054 |website=NHL.com |access-date=October 7, 2026 |date=October 7, 2026}}</ref>   
+|- {{Game-won}}
+| 8 || October 16 || [[2026–27 Pittsburgh Penguins season|Pittsburgh]] || 5–2 || || Blackwood || Ball Arena || 18,111 || 5–2–1 || 11 || <ref>{{cite web |title=Pittsburgh Penguins – Colorado Avalanche – Oct 16, 2026 |url=https://www.nhl.com/gamecenter/pit-vs-col/2026/10/16/2026020119 |website=NHL.com |access-date=October 16, 2026 |date=October 16, 2026}}</ref> 
+|- {{Game-won}}
+| 11 || October 23 || [[2026–27 Tampa Bay Lightning season|Tampa Bay]] || 6–3 || || Blackwood || Ball Arena || 18,104 || 6–4–1 || 13 || <ref>{{cite web |title=Tampa Bay Lightning - Colorado Avalanche - Oct 23, 2026 |url=https://www.nhl.com/gamecenter/tbl-vs-col/2026/10/23/2026020167 |website=NHL.com |access-date=October 23, 2026 |date=October 23, 2026}}</ref>  
+|}
+|-
+| colspan="11"|
+{| class="toccolours collapsible collapsed" style="width:100%;"
+|-
+! colspan="11" style="background:#FFFFFF; border-top:#6F263D 2px solid; border-bottom:#236192 2px solid;"|November: 8–2–2 (home: 4–0–1; road: 4–2–1) = 18 points
+|- style="background:#ddd;"
+! # !! Date !! Opponent !! Score !! OT !! Decision !! Location !! Attendance !! Record !! Pts !! Recap
+|- {{Game-won}}
+| 21 || November 14 || @ [[2026–27 Montreal Canadiens season|Montreal]] || 4–1 || || Blackwood || [[Bell Centre]] || 20,962 || 12–6–3 || 27 || <ref>{{cite web |title=Colorado Avalanche - Montreal Canadiens - Nov 14, 2026 |url=https://www.nhl.com/gamecenter/col-vs-mtl/2026/11/14/2026020315 |website=NHL.com |access-date=November 19, 2026 |date=November 14, 2026}}</ref>
+|- {{Game-won}}
+| 24 || November 25 || Montreal || 6–0 || || Blackwood || Ball Arena || 18,114 || 14–7–3 || 31 || <ref>{{cite web |title=Montréal Canadiens - Colorado Avalanche - Nov 25, 2026 |url=https://www.nhl.com/gamecenter/mtl-vs-col/2026/11/25/2026020397 |website=NHL.com |access-date=November 25, 2026 |date=November 25, 2026}}</ref>
+|}
+|-
+| colspan="11"|
+{| class="toccolours collapsible" style="width:100%;"
+|-
+! colspan="11" style="background:#FFFFFF; border-top:#6F263D 2px solid; border-bottom:#236192 2px solid;"|December: 4–1–0 (home: 0–0–0; road: 4–1–0) = 8 points
+|- style="background:#ddd;"
+! # !! Date !! Opponent !! Score !! OT !! Decision !! Location !! Attendance !! Record !! Points !! Recap
+|- {{Game-won}}
+| 29 || December 5 || @ [[2026–27 New York Rangers season|NY Rangers]] || 4–3 || OT || Wedgewood || [[Madison Square Garden]] || 18,006 || 19–7–3 || 41 || <ref>{{cite web |title=Colorado Avalanche - New York Rangers - Dec 5, 2026 |url=https://www.nhl.com/gamecenter/col-vs-nyr/2026/12/05/2026020470 |website=NHL.com |access-date=December 5, 2026 |date=December 5, 2026}}</ref>
+|- <!-- {{Game-won}}, {{Game-lost}}, {{Game-otl}} -->
+| 35 || December 18 || [[2026–27 Carolina Hurricanes season|Carolina]] || – || ||  || Ball Arena ||  || 0–0–0 ||  || 
+|}
+|-
+| colspan="11"|
+{| class="toccolours collapsible collapsed" style="width:100%;"
+|-
+! colspan="11" style="background:#FFFFFF; border-top:#6F263D 2px solid; border-bottom:#236192 2px solid;"|January: 0–0–0 (home: 0–0–0; road: 0–0–0) = 0 points
+|- style="background:#ddd;"
+! # !! Date !! Opponent !! Score !! OT !! Decision !! Location !! Attendance !! Record !! Pts !! Recap
+|}
+|-
+| colspan="11"|
+{| class="toccolours collapsible collapsed" style="width:100%;"
+|-
+! colspan="11" style="background:#FFFFFF; border-top:#6F263D 2px solid; border-bottom:#236192 2px solid;"|February: 0–0–0 (home: 0–0–0; road: 0–0–0) = 0 points
+|- style="background:#ddd;"
+! # !! Date !! Opponent !! Score !! OT !! Decision !! Location !! Attendance !! Record !! Pts !! Recap
+|}
+|-
+| colspan="11"|
+{| class="toccolours collapsible collapsed" style="width:100%;"
+|-
+! colspan="11" style="background:#FFFFFF; border-top:#6F263D 2px solid; border-bottom:#236192 2px solid;"|March: 0–0–0 (home: 0–0–0; road: 0–0–0) = 0 points
+|- style="background:#ddd;"
+! # !! Date !! Opponent !! Score !! OT !! Decision !! Location !! Attendance !! Record !! Pts !! Recap
+|}
+|-
+| colspan="11"|
+{| class="toccolours collapsible collapsed" style="width:100%;"
+|-
+! colspan="11" style="background:#FFFFFF; border-top:#6F263D 2px solid; border-bottom:#236192 2px solid;"|April: 0–0–0 (home: 0–0–0; road: 0–0–0) = 0 points
+|- style="background:#ddd;"
+! # !! Date !! Opponent !! Score !! OT !! Decision !! Location !! Attendance !! Record !! Pts !! Recap
+|}
+|-
+| colspan="11" style="text-align:center;"|
+'''''Legend''''':
+{{legend2|#cfc|Win (2 points)|border=1px solid #AAAAAA}}
+{{legend2|#fcc|Loss (0 points)|border=1px solid #AAAAAA}}
+{{legend2|#fff|OT/SO loss (1 point)|border=1px solid #AAAAAA}}
+|}
+

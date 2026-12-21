@@ -77,6 +77,7 @@
     <string name="quality_h">Το Ralenti παίρνει την καλύτερη έως αυτό το όριο. Πιο ψηλά θέλει περισσότερο εύρος ζώνης. Την ώρα που βλέπεις: ▲ ▼.</string>
     <string name="quality_auto">Αυτόματα</string>
     <string name="play_with">Πρόγραμμα αναπαραγωγής</string>
+    <string name="play_with_h">Διάλεξε το πρόγραμμα αναπαραγωγής του YouTube αν έχεις YouTube Premium ή αν το ενσωματωμένο κολλάει.</string>
     <string name="official_app">Επίσημη εφαρμογή</string>
     <string name="installed_tv">Εγκατεστημένη σε αυτή την τηλεόραση</string>
     <string name="vpn_app">Εφαρμογή VPN</string>

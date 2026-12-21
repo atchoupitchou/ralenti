@@ -78,6 +78,7 @@
     <string name="quality_h">Ralenti prend la meilleure jusqu\'à ce plafond. Plus c\'est haut, plus il faut de débit. Pendant la lecture : ▲ ▼.</string>
     <string name="quality_auto">Auto</string>
     <string name="play_with">Lecteur</string>
+    <string name="play_with_h">Choisis le lecteur YouTube si tu as YouTube Premium, ou si le lecteur intégré ralentit.</string>
     <string name="official_app">Appli officielle</string>
     <string name="installed_tv">Installée sur cette TV</string>
     <string name="vpn_app">Appli VPN</string>

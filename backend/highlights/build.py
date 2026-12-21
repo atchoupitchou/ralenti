@@ -21,7 +21,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 
 from .catalog import HOME_LEAGUES, LANGUAGES, LEAGUES, PRESETS, SOURCES_BY_KEY, SHORT_NAMES
-from . import catalog, cups, mma
+from . import catalog, cups, mma, nhl
 from .classify import classify, team_name
 from .teams import TEAMS
 
@@ -96,9 +96,15 @@ _FOOTBALL_LEAGUES = {lg["key"] for lg in LEAGUES
 # Index mode (perimetre/methodes/index-des-matchs.md): in these competitions a game exists only as a fixture of
 # the organiser's schedule (schedules.py, ext_matches), and a video joins one only when it names both clubs and
 # comes out after the kickoff and less than INDEX_DAYS after it. The others still make games from the titles.
-# The NFL too, once balldontlie's schedule is there (schedules.nfl). The NHL has no schedule we may read
-# (schedules.py): its games are made from its own channel's titles, which date them.
+# The NFL too, once balldontlie's schedule is there (schedules.nfl). The NHL's games are still made from its own
+# channel's titles, which date them; Wikipedia's team pages (nhl.py) then say which of the two plays at home and on
+# which day — they give no hour, so there is no kick-off to wait for, and a game stays without one.
 INDEX_LEAGUES = {"uel", "uecl", "unl", "euroleague", "mls", "saudi", "j1", "superlig", "nba", "nfl", "ao", *cups.CUPS}
+# The leagues read at football-data.org, in index mode since 20 Dec 2026 with the schedule already kept for the
+# match pages (fd_matches): the titles alone made 18 games that never were there — basketball's Liga Endesa taken
+# for LaLiga, Liga Portugal 2, archives of « 10 años de goles », a cup game filed in the league (scope's
+# 2026-12-20-bilan-mode-index.md; the user: « oui, publie »).
+FD_INDEX = {"ligue1", "epl", "laliga", "seriea", "bundesliga", "eredivisie", "ligaportugal", "brasileirao", "ucl"}
 MMA = set(mma.LEAGUES)  # fighters and nights, from the cards (mma.py)
 MMA_DAYS = 45  # the nights the feed keeps (a league holds one to four a month)
 TENNIS = {"ao"}  # players, not clubs: the draws give their names (schedules.ao), the titles spell them their way
@@ -115,7 +121,7 @@ def fixtures(db: sqlite3.Connection) -> dict[tuple, list[tuple[int, str]]]:
         rows = db.execute("SELECT id, league, kickoff, home_key, away_key, stage, home_name, away_name, "
                           f"{'details' if 'details' in cols else 'NULL'} FROM ext_matches").fetchall()
     except sqlite3.OperationalError:
-        return out
+        rows = []
     for i, league, kickoff, home, away, stage, home_name, away_name, details in rows:
         if league in TENNIS and home and away:
             # The draw's games in one list, with the players' names: the titles' names are matched to them.
@@ -126,6 +132,15 @@ def fixtures(db: sqlite3.Connection) -> dict[tuple, list[tuple[int, str]]]:
             TEAMS[league][away] = (away_name,)
         elif league in INDEX_LEAGUES and home and away:
             out.setdefault((league, frozenset((home, away))), []).append((kickoff, i, home))
+    try:  # football-data.org's leagues: their own table, the match pages' (matches.py)
+        marks = ",".join("?" * len(FD_INDEX))
+        for i, league, kickoff, home, away in db.execute(
+                f"SELECT id, league, kickoff, home_key, away_key FROM fd_matches WHERE league IN ({marks}) "
+                "AND home_key IS NOT NULL AND away_key IS NOT NULL AND kickoff IS NOT NULL "
+                "AND COALESCE(status, '') NOT IN ('POSTPONED', 'CANCELLED', 'SUSPENDED')", sorted(FD_INDEX)):
+            out.setdefault((league, frozenset((home, away))), []).append((kickoff, f"fd:{i}", home))
+    except sqlite3.OperationalError:  # no table: these leagues keep making games from the titles
+        pass
     return out
 
 
@@ -203,9 +218,10 @@ def _mma_match(c, r) -> dict:
     return m
 
 
-def group_matches(items, index: dict | None = None, rejected: list | None = None) -> list[dict]:
+def group_matches(items, index: dict | None = None, rejected: list | None = None, nhl_days: dict | None = None) -> list[dict]:
     """items: (row, Classified) sorted by published -> list of match dicts. index (see fixtures): the leagues
-    in it take their games from their fixtures only; the videos that fit none go to rejected."""
+    in it take their games from their fixtures only; the videos that fit none go to rejected. nhl_days (nhl.index):
+    the NHL's games as Wikipedia's team pages have them, for the home team and the day of those the titles make."""
     open_matches: dict[tuple, dict] = {}
     matches = []
     indexed = {k[0] for k in index or ()}
@@ -241,6 +257,9 @@ def group_matches(items, index: dict | None = None, rejected: list | None = None
             m = open_matches.get(key)
             gap = 0  # the fixture is the game
         elif c.day:  # the NHL's titles date the game: the same two teams two nights in a row are two games
+            page = nhl.game_of(nhl_days, c.teams, c.day) if nhl_days else None
+            if page:  # the pages' day and home team, whatever the title says
+                c = dataclasses.replace(c, day=page[0], home=page[1])
             key = (*key, c.day)
             m = open_matches.get(key)
             gap = 0
@@ -380,7 +399,8 @@ def build_feed(db: sqlite3.Connection, now: int | None = None) -> dict:
     now = now or int(time.time())
     stats_since = now - STATS_WINDOW_DAYS * 86400
     rejected: list = []
-    matches = group_matches(_classified_videos(db, now - HISTORY_DAYS * 86400), fixtures(db), rejected)
+    matches = group_matches(_classified_videos(db, now - HISTORY_DAYS * 86400), fixtures(db), rejected,
+                            nhl.index(db) if catalog.NORTH_AMERICA_OPEN else None)
     if rejected:  # kept for the week's check (scope): videos of a league in index mode that fit no fixture
         log.info("index mode: %d videos fit no fixture", len(rejected))
         try:
@@ -389,6 +409,12 @@ def build_feed(db: sqlite3.Connection, now: int | None = None) -> dict:
             db.commit()
         except sqlite3.OperationalError:
             pass
+    try:  # those set aside by this very run, for index.json (stats.index_report): the table keeps every one ever seen
+        db.execute("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)")
+        db.execute("INSERT OR REPLACE INTO meta VALUES ('index_rejects_now', ?)", (json.dumps(sorted(x[0] for x in rejected)),))
+        db.commit()
+    except sqlite3.OperationalError:
+        pass
     all_matches = [m for m in matches if m["date"] >= stats_since]
     matches.sort(key=lambda m: m["date"], reverse=True)
     used = {v["src"] for m in matches for v in m["videos"]}

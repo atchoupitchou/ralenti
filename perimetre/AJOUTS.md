@@ -62,6 +62,98 @@ Exemple suivi : Thai League 1, V.League 1, ASEAN Cup (8 décembre 2026, une demi
 **Travail (web)** : présélection par langue si besoin ; le reste (nom, couleur, clubs) vient du
 flux.
 
+### Cas en cours : l'Amérique du Nord (NHL, NFL, puis MLB), confiée le 20 déc. 2026
+
+- **Décision de l'utilisateur** (20 déc. 2026) : « oui, rédige et demande les maquettes à ux ».
+  Aux deux questions d'ux : « 1. oui, un groupe Amérique du Nord. 2. Oui. »
+- **Ce que couvre ce oui :** confier, puis publier dès son bon. Après le test, android pose la
+  question de la mise en ligne publique, avec l'avis d'ux.
+- **Proposition :** `propositions/2026-12-20-amerique-du-nord.md`.
+- **Maquettes à suivre :** https://claude.ai/artifact/VEBRyzMmAgHMzdzFUstSYk (branche ux,
+  `ux/maquettes/amerique-du-nord/`).
+
+| Ligue | Clé, sport | Chaîne | Pays | Lecteur | Titres | Quand |
+|---|---|---|---|---|---|---|
+| NHL | `nhl`, hockey | NHL, UCqFMzb-4AUf6WAIbl132QKA | partout sauf RU et BY | intégré | « Islanders vs. Golden Knights \| NHL Highlights \| Dec 18, 2026 », 10 min, environ 56 par semaine | maintenant |
+| NFL | `nfl`, football américain | NFL, UCDVYQ4Zhbm3S2dlz7P1GBDg | partout | intégré | « San Francisco 49ers vs Los Angeles Chargers Highlights \| 2026 NFL Season Week 15 », 14 min | maintenant : playoffs en janvier, Super Bowl mi-février |
+| MLB | `mlb`, baseball | MLB, UCoLrcjPV5PbUrUyXq5mjc_A | partout | intégré | « … Game Highlights », à vérifier à la reprise | fin mars 2027, après la décision sur les 2 Mo |
+
+- **Explorer et Réglages :**
+  - un seul groupe « Amérique du Nord » pour la NBA, la NHL, la NFL et la MLB ;
+  - la NHL et la NFL cochées d'office aux États-Unis et au Canada, comme la NBA.
+- **Écriture des scores, comme sur les maquettes :**
+  - « visiteur @ domicile », comme pour la NBA ;
+  - hockey : « prol. » ou « t.a.b. » sous le score ;
+  - NFL : la semaine, et les jours du match (jeudi, dimanche, lundi) ;
+  - MLB : « m. 2/3 » pour le 2e match d'une série de trois, et « 11 manches » quand il y a des
+    manches en plus ;
+  - un tableau des points par période, quart-temps ou manche.
+- **Les chaînes publient aussi autre chose, à écarter :**
+  - NHL : les buts seuls et les émissions ;
+  - NFL : les clips, la draft, les actualités ;
+  - MLB : les rétrospectives et les signatures (les titres disent « career highlights »,
+    « best… »).
+- **Données des matchs** (calendrier, scores, séries), au choix d'android :
+  - balldontlie, déjà utilisé pour la NBA, s'il couvre ces ligues dans l'offre gratuite ;
+  - sinon `api-web.nhle.com` et `statsapi.mlb.com`, après avoir lu leurs conditions.
+- **Scores de la NHL : Wikipédia** (l'utilisateur, 20 déc. : « Wikipédia »). balldontlie fait
+  payer la NHL, et les conditions de la NHL interdisent la collecte. On lit les pages de
+  saison des équipes, par exemple « 2026–27 Montreal Canadiens season », section « Schedule and
+  results », par l'API de Wikipédia et avec un User-Agent générique, comme pour le tennis :
+  - on y trouve la date, l'adversaire, le score, « OT » ou « SO », et le bilan ;
+  - le classement vient de la page « 2026–27 NHL season » ;
+  - il n'y a pas le détail par période : le tableau de la maquette tombe pour la NHL ;
+  - si une page est en retard, la carte reste sans score.
+- **Résumés NHL en français : oui, comme version française** (l'utilisateur, 20 déc. : « Oui »).
+  Ils viennent de la même chaîne, avec des titres comme « Canadiens vs Sabres 18/12/26 | Faits
+  saillants ».
+- **Coût :** environ 60 unités de quota par jour pour la NHL et 75 pour la NFL, mesurées par
+  android ; le flux pèse +66 ko. La MLB attend la décision sur les 2 Mo.
+- **Pas de nouvelle langue.**
+- **Après :** les diffuseurs canadiens (Sportsnet, TSN), comme diffuseurs domestiques, dans un
+  second temps.
+
+### Cas en cours : l'admin privé (admin.ralenti.app), étapes 1 et 2, confié le 20 déc. 2026
+
+- **Décision de l'utilisateur** (20 déc.) : « oui pour l'admin, lance les étapes 1 et 2. » Il
+  ajoute : « je voudrais avoir une visualisation de la feuille de route, celle tenue par
+  orchestre, avec les prochains objectifs, les projets en retard ».
+- **Proposition :** `propositions/2026-12-20-admin.md`.
+- **Règles :**
+  - lecture seule ;
+  - 0 € et 0 unité de quota ;
+  - rien de privé dans le dépôt ni dans les journaux de GitHub ;
+  - les adresses IP sont comptées en mémoire, jamais gardées.
+
+| Qui | Quoi | Quand |
+|---|---|---|
+| ux (t1w) | La maquette, téléphone d'abord. En tête : « qu'ai-je à décider aujourd'hui ? » (la section « En attente de l'utilisateur » de la feuille de route). Puis **la feuille de route en image : les prochains objectifs, datés, et les projets en retard en rouge**. Puis l'audience : appareils par jour face au seuil de 100, visites par pays, page et origine, Google, APK. Puis les budgets du robot. Ensuite, le choix de l'utilisateur | maintenant |
+| android (t1q) | Le compteur de quota YouTube dans le robot (unités par passage et par jour du Pacifique, le jour où Google remet le compteur à zéro). Un fichier de chiffres par passage sur la branche d'état : unités, durée, taille de `feed.json`, réussite ou échec | maintenant, sans attendre la maquette |
+| web (t17) | `cloudflare/admin/` : le programme Cloudflare qui sert la page depuis un espace R2 privé, avec `workers_dev = false` et `preview_urls = false`. Le script qui fabrique la page toutes les heures sur notre machine et l'envoie dans l'espace R2 (point de départ : mes scripts d'audience, que je fournis). La phrase de la page de confidentialité sur le décompte des appareils | la plomberie maintenant, l'affichage après la maquette choisie |
+| orchestrateur (t1z) | Rendre la feuille de route lisible par le script. Une colonne de date au format `2026-12-27` dans « Prévu » et « En cours » : une échéance quand il y en a une. Les noms de sections inchangés | maintenant |
+| l'utilisateur | Créer l'application Cloudflare Access sur `admin.ralenti.app` avec son e-mail. Créer une clé R2 limitée à l'espace de stockage de l'admin, en écriture | quand web le lui demande |
+
+- **Ce que montrent les étapes :**
+  - **Étape 1 :**
+    - ce qui attend l'utilisateur ;
+    - la feuille de route : prochains objectifs, projets en retard (échéance passée, ou ligne
+      « En cours » sans nouvelle depuis plus de 7 jours) ;
+    - les appareils distincts qui lisent `feed.json` par jour, face au seuil de 100, sans nos
+      deux TV de test ni les robots ;
+    - les visites de Web Analytics par pays, page et origine ;
+    - Search Console : courbe, principales recherches et pays ;
+    - les téléchargements de l'APK depuis un navigateur.
+  - **Étape 2 :**
+    - le quota du jour face à 6 000 ;
+    - la durée des passages face à 7 min ;
+    - la taille du flux face à 2 Mo ;
+    - les passages en échec sur 7 jours.
+- **Les chiffres du site sont gardés jour par jour par le script** (des totaux, sans adresses),
+  parce que Cloudflare n'en garde que 31 jours.
+- **Avant d'y mettre des données, ux vérifie que la porte tient :**
+  - sans être connecté, `admin.ralenti.app` demande le code ;
+  - aucune adresse `workers.dev` ni `r2.dev` ne répond.
+
 ## Une coupe nationale (en plus de « Une compétition »)
 
 En cours : les coupes des cinq grands, à intégrer le week-end du 19–20 décembre 2026. t1z
@@ -102,6 +194,7 @@ coordonne ; android part des études de scope et des maquettes d'ux.
   | Carabao | `espnfans` ; ESPN MX, nouvelle (`espnmx`, UC4vmPjKs8tJM0HMd9JmgZ-g) | étranger | Amérique latine (17) | intégré | 7–10 min, les grands matchs |
   | Carabao | `beinfr` | étranger | FR et outre-mer (13) | intégré | un résumé par match, 8 min |
   | Carabao | `monomax` | étranger | TH | intégré | un résumé par match, 4 min |
+  | Carabao | `ssport` | étranger | TR | **YouTube** pour 2 sur 3, intégré pour l'autre | quarts de finale, 6–11 min ; titre « İngiltere Lig Kupası » (relevé du 19 déc., signalé par android) |
   | Copa del Rey | `rfef` | officielle | partout | intégré | un résumé par match, ~3 min |
   | Copa del Rey | RTVE, Movistar Plus | domestique | — | — | rien sur YouTube |
   | Copa del Rey | `espnfc` | étranger | US, UM, VI | intégré | un résumé par match, 10–20 min |
@@ -116,6 +209,7 @@ coordonne ; android part des études de scope et des maquettes d'ux.
   | Coupe de France | `beinfr` | domestique (diffuse depuis le 18 déc.) | FR et outre-mer (13) | intégré | des résumés par match la saison passée ; pour les 32es, rien que des annonces au 19 déc. : à revérifier après le 20 |
   | Coupe de France | France TV Sport, nouvelle (`francetv`, UCRm-DLbhzojKd10edotYxMg) | domestique | FR et outre-mer (13) | **YouTube** | des résumés la saison passée, rien depuis fin octobre : à revérifier après le 20 |
   | Coupe de France | `beinusa` | étranger | US, CA, PR | intégré | un résumé par match, 12 min, le soir même |
+  | Coupe de France | `beintr` | étranger | TR | intégré | un résumé par match, 3–4 min, dès les 64es ; titre « Fransa Kupası » (relevé du 19 déc., signalé par android) |
   | DFB-Pokal | German Football, nouvelle (`germanfootball`, UC7am34-1rGU_ky1vWYnoOJQ) | officielle | partout | **YouTube** | un résumé par match, ~3 min (les 8 huitièmes) |
   | DFB-Pokal | `skyde` | domestique | DE, AT, LI, LU (quelques-unes AT, CH, DE) | **YouTube** pour 11 sur 16, intégré pour les autres | les 8 huitièmes, 1–2 min ; plus des interviews |
   | DFB-Pokal | `adsports` | étranger | 18 pays arabes | intégré | 6 huitièmes sur 8, 1–8 min |
@@ -123,6 +217,12 @@ coordonne ; android part des études de scope et des maquettes d'ux.
   | DFB-Pokal | L'ÉQUIPE, nouvelle (`lequipe`, UCyIV8rkza5Uk_sJIhqilBvQ) | étranger | FR et outre-mer (12) | intégré | 2 huitièmes sur 8, 6 min |
   | DFB-Pokal | `beinfr` | étranger | FR et outre-mer (13) | intégré | 1er tour seulement (Bayern) |
 
+  - **Noms des coupes en turc**, pour ranger les titres de `beintr` et `ssport` :
+    - « Fransa Kupası » (Coupe de France), « İngiltere Lig Kupası » (Carabao) ;
+    - et, s'ils apparaissent : « Federasyon Kupası » ou « FA Cup », « Kral Kupası » (Copa del
+      Rey), « İtalya Kupası », « Almanya Kupası » (DFB-Pokal).
+
+    Ni l'une ni l'autre n'a publié de FA Cup, de Copa, de Coppa ou de Pokal depuis fin novembre.
   - **Clubs déjà au catalogue :** chacun publie le résumé de ses propres matchs de coupe, dans
     tous les pays, avec le lecteur intégré :
     - Carabao : `mancity`, `everton`, `liverpool`, `sunderland`, `chelsea`, `spurs`,
@@ -186,6 +286,69 @@ Exemple suivi : thaï et vietnamien (0.6.0).
    la nouvelle page.
 5. Règle du `CLAUDE.md` (« every string exists in all N »), README.
 6. Relecture par une personne de langue maternelle, avant toute communication dans le pays.
+
+### Cas en cours : le chinois traditionnel (zh-Hant), confié le 20 déc. 2026
+
+Décision de l'utilisateur (20 déc., via t1z) : « oui, lance le chinois traditionnel et
+l'intégration des chaines taiwanaises des competitions qu'on couvre déjà, l'appli et /web suivront
+dans la foulée ». Et le 19 déc. : « nom des clubs en latin ».
+Proposition : `perimetre/propositions/2026-12-19-chinois-traditionnel.md`.
+
+- **Ce que couvre ce oui :** confier, et intégrer sur le canal de test. La mise en ligne publique
+  aura sa propre question à l'utilisateur, posée par android, avec l'avis d'ux et la relecture d'un
+  natif.
+- **La langue s'écrit pour Taïwan.** Un lecteur de Hong Kong la lit sans gêne.
+  - Code : `zh-Hant`.
+  - Android : `values-b+zh+Hant`, et `b+zh+Hant` dans `resourceConfigurations` et
+    `locales_config.xml`. Les appareils réglés sur zh-TW ou zh-HK doivent tomber dessus ; un
+    appareil en chinois simplifié (zh-CN) reste en anglais.
+  - Site : le dossier `/zh-hant/`, sur le modèle de `/pt-br/`. Le `hreflang` est `zh-Hant`, avec
+    `zh-TW` et `zh-HK` qui pointent vers les mêmes pages.
+  - Nom dans le sélecteur de langue : 繁體中文.
+- **Les noms de clubs, de joueurs et de combattants restent en lettres latines**, partout : cartes,
+  pages de match, d'équipe, tableau des coupes. Les ligues peuvent garder leur nom habituel ; par
+  exemple 英超 pour la Premier League est un choix de traduction, à relire par le natif.
+- **Ordre :**
+  1. **android :** les pages de match, d'équipe, de coupe et de MMA, et les actualités
+     (`match_texts.py` et les autres tables `*_texts.py`). Elles deviennent la 15e langue du site.
+  2. **android :** l'appli dans la foulée, dans la même version ou la suivante. Elle devient sa
+     15e langue.
+  3. **web :** /web, /tv et le site d'installation (`build.py`, `strings.web.json`), en même temps
+     que l'appli.
+- **Pas traduit au début :** les pages VPN, qui renvoient vers leur version anglaise. YouTube n'est
+  bloqué ni à Taïwan ni à Hong Kong.
+- **Écriture :**
+  - pas de police chinoise à télécharger : on prend celle du système (PingFang TC, Microsoft
+    JhengHei, Noto Sans CJK TC) ;
+  - vérifier la coupure des lignes (`line-break: strict`, pas de coupure au milieu d'un nom latin)
+    et la hauteur des cartes ;
+  - **ux** le vérifie sur l'Android TV et sur /web avant la question de mise en ligne.
+- **Les dates** s'écrivent à la chinoise : 12月20日, 週六.
+- **Volume :** environ 4 000 mots sans les pages VPN.
+
+**Deux chaînes taïwanaises, et seulement pour des compétitions déjà couvertes :**
+
+| Clé proposée | Chaîne | Compétitions | Pays | Lecteur | Ce qu'il faut prendre |
+|---|---|---|---|---|---|
+| `videoland` | 緯來體育台, UC3P83RUWwKbZ4bkhNti4ZuQ | `nba`, `ufc` | TW seul | intégré | NBA : les titres « 【2026-27 NBA】… 全場賽事精華｜FULL GAME HIGHLIGHTS », environ 3 par jour. UFC : « 【UFC終極格鬥冠軍賽】… 賽事精華 » |
+| `dazntw` | DAZN Taiwan, UCUQvHq78zYlM5Da79heC4Gw | `laliga` | TW seul | intégré | « 【西甲】第16輪 皇家馬德里 vs. 奧薩蘇納│Game Highlights », 5 min, toute la journée |
+
+- **Les deux chaînes sont nécessaires**, parce qu'à Taïwan :
+  - la NBA n'a aujourd'hui que 4 matchs sur 84 visibles : la chaîne de la NBA y est bloquée ;
+  - LaLiga n'en a que 52 sur 97.
+- **Les titres nomment les équipes en caractères chinois.** Le crawler a besoin d'alias chinois
+  pour les 30 équipes NBA et les 20 clubs de LaLiga, par exemple 洛杉磯湖人 (Lakers) et 皇家馬德里
+  (Real Madrid). Ces alias ne servent qu'à reconnaître les titres ; l'affichage reste en latin.
+  Les combattants de l'UFC sont déjà écrits en latin dans les titres.
+- **À écarter sur ces chaînes :**
+  - les clips de moins d'une minute ;
+  - les émissions (« NBA Daily », « NBA Podcast », « 緯來運動 STUDIO LIVE ») ;
+  - le basket et le volley taïwanais (TPBL, lycées), le baseball (CPBL), la NFL.
+- **Langue de commentaire `zh`** (« Une langue de commentaire » ci-dessus) :
+  - mots d'un résumé : 精華, 全場賽事精華, 賽事精華 ;
+  - `normalize()` doit garder les caractères chinois.
+- **Quota :** environ 50 unités par jour pour les deux.
+- **Hors de ce oui :** TPBL, CPBL, ELTA, Now Sports ; et le chinois simplifié.
 
 ## Une chaîne seule
 

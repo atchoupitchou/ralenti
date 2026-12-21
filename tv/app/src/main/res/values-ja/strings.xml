@@ -77,6 +77,7 @@
     <string name="quality_h">Ralentiはこの上限までで最高の画質を選びます。高いほど通信量が増えます。再生中は ▲ ▼。</string>
     <string name="quality_auto">自動</string>
     <string name="play_with">プレーヤー</string>
+    <string name="play_with_h">YouTube Premium をお持ちの場合や、内蔵プレーヤーが重い場合は YouTube プレーヤーを選んでください。</string>
     <string name="official_app">公式アプリ</string>
     <string name="installed_tv">このテレビにインストール済み</string>
     <string name="vpn_app">VPNアプリ</string>

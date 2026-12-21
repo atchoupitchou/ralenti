@@ -105,8 +105,8 @@ garde des conditions 2 à 4 quand un calendrier de journées existe.
   visible ; correctif d0cf223, attend un oui ;
 - **point de départ (passage du 11/12, 13 h 45 UTC) :** 31 vidéos rejetées, dont 25 NBA (présaison ou
   WNBA), 2 Saudi, 3 Süper Lig et 1 Ligue Europa ;
-- **bilan d'une semaine : vendredi 18 décembre 2026** (matchs hors index, taux de rattachement,
-  `index_rejects`, reports manqués en Süper Lig) ;
+- **bilan d'une semaine, rendu le 20 décembre 2026** (`perimetre/etudes/2026-12-20-bilan-mode-index.md`) :
+  aucun fantôme en mode index ; 18 dans les ligues de football-data.org, qu'il propose de passer en mode index ;
 - pages de match de ces compétitions : dans le cadre de l'option B, après ce bilan.
 
 **L'ordre de travail proposé :**
@@ -115,9 +115,7 @@ garde des conditions 2 à 4 quand un calendrier de journées existe.
    fixture, et pas seulement les journées. C'est le gain le plus rapide.
 2. **Süper Lig,** où les fantômes ont été vus, puis la NBA, la plus grosse.
 3. **Les autres, par vagues,** selon la fiche de chacune.
-4. **Une question pour l'utilisateur, à poser au moment de la vague 3 :** une API payante unique
-   couvrirait d'un coup tout le football restant. API-Football à 19 $ par mois, ou football-data.org
-   Standard à 49 € par mois. Il faut alors vérifier que ses 30 compétitions contiennent les nôtres.
+4. **Pas d'API payante** (consigne du 20 décembre 2026) : sources gratuites seulement, l'offre payante au plus mentionnée.
 
 ## Sources
 - API-Football : [prix](https://www.api-football.com/pricing). Le gratuit fait 100 appels par jour,

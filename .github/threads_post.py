@@ -202,6 +202,13 @@ def main() -> int:
             file.write_text(json.dumps(st, ensure_ascii=False, indent=1) + "\n")
         except (ThreadsError, urllib.error.URLError) as e:
             print(f"::warning title=Threads::the token does not work: {e}")
+    # A stop someone has looked at: THREADS_RESTART (the workflow) holds a Paris date and hour, « 2026-12-20 14:00 »;
+    # a stop older than it is lifted, once, since the next stop will be newer (the user, 20 Dec 2026: « relance
+    # Threads pour un essai »).
+    restart = os.environ.get("THREADS_RESTART", "")
+    if st.get("stopped") and restart and st["stopped"][:16] < restart:
+        print(f"threads: starting again (THREADS_RESTART {restart}); it had stopped at {st['stopped']}")
+        st["stopped_before"] = st.pop("stopped")
     if st.get("stopped"):
         print(f"::warning title=Threads::stopped since {st['stopped']}; nothing sent. Remove « stopped » from "
               "threads.json on the state branch to start again, slower.")
@@ -235,6 +242,13 @@ def main() -> int:
         step = "create"
         made = call("POST", "me/threads", media_type="TEXT", text=text, link_attachment=p["url"], access_token=tok)
         step = "publish"
+        for _ in range(6):  # wait for the container to be ready (up to 30 s); a failure to ask changes nothing
+            time.sleep(5)
+            try:
+                if call("GET", made["id"], fields="status", access_token=tok).get("status") != "IN_PROGRESS":
+                    break
+            except (ThreadsError, urllib.error.URLError):
+                break
         for attempt in range(3):  # the container may need a few seconds
             time.sleep(5 * (attempt + 1))
             try:

@@ -87,7 +87,7 @@ fun App(vm: AppViewModel) {
     fun startPlayback(m: Match, v: Video) {
         if (state.prefs.player == "auto" && vm.embed.shouldTry(v)) {
             if (stack.last() !is Screen.Player) push(Screen.Player(m.id, v.id))
-        } else Launcher.play(ctx, v.id, state.prefs.player)
+        } else Launcher.play(ctx, v.id, state.prefs.player, account = state.prefs.player == "youtube")
     }
 
     /**

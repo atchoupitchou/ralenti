@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Threads dans le pied de page : maquette</title><style>
+:root{color-scheme:light dark;--bg:#f6f7f5;--fg:#0A1610;--mut:#56615a;--card:#fff;--line:#dfe3df;--acc:#4d6b00;--old:#a33;--new:#1a7f37}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1511;--fg:#eef2ee;--mut:#9aa69e;--card:#16201b;--line:#26322b;--acc:#B6F000;--old:#ff8f8f;--new:#7ee08f}}
+body{margin:0;font:17px/1.6 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:920px;margin:0 auto;padding:36px 22px 70px}
+h1{font-size:1.7rem;line-height:1.25;margin:0 0 8px}h2{font-size:1.3rem;margin:46px 0 10px}h3{font-size:1.05rem;margin:26px 0 6px}
+p,li{max-width:70ch}.lead{color:var(--mut)}
+figure{margin:16px 0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0A1610}
+figure img{width:100%;display:block}figure.ph{max-width:390px}
+figcaption{background:var(--card);padding:10px 14px;font-size:.92rem;color:var(--mut)}
+.q{border-left:4px solid var(--acc);background:var(--card);padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:.92rem;margin:10px 0;min-width:560px}td,th{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.old{color:var(--old);text-decoration:line-through}.new{color:var(--new);font-weight:600}
+.gh{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:14px 0;font-size:.95rem}
+.gh .c{text-align:center}.gh table{min-width:0;width:100%}.gh code{font-size:.88em}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:0 .6em;font-size:.8rem;margin:2px;color:var(--mut)}
+.tag.n{border-color:var(--new);color:var(--new)}
+</style></head><body><main>
+<h1>Threads dans le pied de page : maquette</h1>
+<p class="lead">Ta décision du 20 décembre, transmise par le périmètre (t1v) : « Oui, les deux », pour un lien vers le compte Threads @ralenti.app dans le pied de page du site et des pages de match. Deux façons de le placer, chacune montrée aujourd'hui avec un seul compte, puis plus tard avec trois (Threads, X, Bluesky). Les icônes X et Bluesky ne sont là que pour montrer la place.</p>
+<div class="q"><b>À trancher :</b> A (une ligne de texte) ou B (des icônes rondes) ? Je recommande <b>A</b> tant qu'il n'y a qu'un compte.</div>
+
+<h2>A. Une ligne de texte dans « Participer »</h2>
+<figure><img src="img/a1-1280.png" alt="A, aujourd'hui"><figcaption>Aujourd'hui : « Suivre Ralenti sur Threads », quatrième ligne de la colonne.</figcaption></figure>
+<figure><img src="img/a3-1280.png" alt="A, avec trois comptes"><figcaption>Plus tard : la même ligne porte les trois noms, chacun cliquable.</figcaption></figure>
+<figure class="ph"><img src="img/a1-390.png" alt="A sur téléphone"><figcaption>Sur téléphone.</figcaption></figure>
+<ul>
+<li><b>Pour :</b> le pied de page ne grandit pas, car la colonne « Participer » est la plus courte. Le mot « Threads » se lit sans connaître le logo, et la ligne se traduit comme les autres.</li>
+<li><b>Contre :</b> rien n'attire l'œil ; c'est un lien parmi quinze.</li>
+</ul>
+
+<h2>B. Des icônes rondes à droite du nom</h2>
+<figure><img src="img/b1-1280.png" alt="B, aujourd'hui"><figcaption>Aujourd'hui : une seule icône, en haut à droite.</figcaption></figure>
+<figure><img src="img/b3-1280.png" alt="B, avec trois comptes"><figcaption>Plus tard : trois icônes côte à côte.</figcaption></figure>
+<figure class="ph"><img src="img/b3-390.png" alt="B sur téléphone"><figcaption>Sur téléphone : les icônes passent sous la phrase.</figcaption></figure>
+<ul>
+<li><b>Pour :</b> c'est l'usage sur la plupart des sites, et trois comptes tiennent sans rien pousser.</li>
+<li><b>Contre :</b> une icône seule paraît perdue, et celle de Threads est moins connue que le mot. Sur téléphone, le pied de page gagne une rangée.</li>
+</ul>
+
+<h2>Ce qui vaut pour les deux</h2>
+<ul>
+<li><b>Le même pied de page partout :</b> le site et les pages de match, dans les 14 langues.</li>
+<li><b>Le lien s'ouvre sur Threads</b> dans un nouvel onglet ; le site ne charge rien de Threads, donc aucun traceur.</li>
+<li><b>Pas dans l'appli ni dans /web :</b> le lien reste sur le site.</li>
+</ul>
+</main></body></html>

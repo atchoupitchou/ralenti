@@ -40,7 +40,7 @@ def pages(lang: str) -> dict:
 
 CSS = """
   dl.src { margin: 1.6rem 0 0; }
-  dl.src dt { font-weight: 600; color: #fff; margin-top: 1.3rem; }
+  dl.src dt { font-weight: 600; color: var(--ink); margin-top: 1.3rem; }
   dl.src dd { margin: .2rem 0 0; color: var(--muted); }
 """
 

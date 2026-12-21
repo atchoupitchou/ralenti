@@ -42,8 +42,9 @@
     for (var i = 0; i < l.length; i++) { var c = String(l[i]).slice(0, 2).toLowerCase(); if (byLang[c]) { lang = byLang[c]; break; } }
     return [lang, byCountry[geo], geo === "US" ? ["ligamx", "mls"] : null].filter(Boolean);
   }
+  var HOME_FIRST = { US: 1, CA: 1 };
   var BUILT_IN_HOME = { GB: ["epl", "facup"], ES: ["laliga", "copadelrey"], IT: ["seriea", "coppaitalia"], DE: ["bundesliga", "pokal"], FR: ["ligue1", "cdf"],
-    TH: ["thaileague"], VN: ["vleague"], MX: ["ligamx"], US: ["mls", "nba"], CA: ["mls", "nba"], BR: ["brasileirao"], AR: ["lpf"],
+    TH: ["thaileague"], VN: ["vleague"], MX: ["ligamx"], US: ["nfl", "nba", "nhl", "mlb", "mls"], CA: ["nfl", "nba", "nhl", "mlb", "mls"], BR: ["brasileirao"], AR: ["lpf"],
     PT: ["ligaportugal"], NL: ["eredivisie"], TR: ["superlig"], SA: ["saudi"], BE: ["proleague"], GR: ["gsl"], JP: ["j1"] };
   var FEED_LANGS = ["en", "fr", "es", "de", "it", "pt", "nl", "tr", "ar", "th", "vi", "el"];
   // Countries offered in Settings, besides those the feed's channels come from.
@@ -255,7 +256,9 @@
     var homes = feed && feed.home_leagues && Object.keys(feed.home_leagues).length ? feed.home_leagues : BUILT_IN_HOME;
     var home = (homes[country] || []).filter(has);
     var big = base.slice(0, 5);
-    var front = home.filter(function (k) { return big.indexOf(k) >= 0; });
+    // The United States and Canada: their own leagues before the five big European ones (the user, 20 Dec 2026);
+    // elsewhere a country's league leads only when it is one of the five.
+    var front = HOME_FIRST[country] ? home : home.filter(function (k) { return big.indexOf(k) >= 0; });
     return { leagues: uniq(front.concat(big, home, base.slice(5))),
       added: home.filter(function (k) { return base.indexOf(k) < 0; }) };
   }
@@ -429,7 +432,7 @@
   // MMA too (UX, 19 Dec 2026): a glove in profile, thumb showing, UFC red, the same on Android TV; no octagon (a stop sign alone).
   var gloveN = 0, GLOVE_SVG = '<svg viewBox="0 0 24 24"><defs><mask id="rl-glove"><rect width="24" height="24" fill="#fff"/><path d="M3.6 12.2C3.6 10.3 5 9.2 6.6 9.2C8 9.2 8.9 10 9.3 11.1L9.6 12H13.4C14.6 12 15.4 12.8 15.4 13.8C15.4 14.8 14.6 15.6 13.4 15.6H7.2C5.1 15.6 3.6 14.2 3.6 12.2Z" fill="#000" stroke="#000" stroke-width="2.6"/></mask></defs><path d="M7 7C7 4.2 9 2.2 11.8 2.2H15.6C18.6 2.2 20.6 4.3 20.6 7.3V12.4C20.6 15 18.9 16.6 16.6 16.6H9.6C8 16.6 7 15.5 7 13.9Z" fill="#D20A0A" mask="url(#rl-glove)"/><path d="M3.6 12.2C3.6 10.3 5 9.2 6.6 9.2C8 9.2 8.9 10 9.3 11.1L9.6 12H13.4C14.6 12 15.4 12.8 15.4 13.8C15.4 14.8 14.6 15.6 13.4 15.6H7.2C5.1 15.6 3.6 14.2 3.6 12.2Z" fill="#D20A0A"/><path d="M9.2 18.2H18.4V21C18.4 21.6 17.9 22 17.3 22H10.3C9.7 22 9.2 21.6 9.2 21Z" fill="#D20A0A"/></svg>';
   function sportEmoji(s) {
-    return s === "basketball" ? "🏀" : s === "rugby" ? "🏉" : s === "tennis" ? el("span", { class: "sp-ic", "aria-hidden": "true", html: TENNIS_SVG }) : s === "mma" ? el("span", { class: "sp-ic glove", "aria-hidden": "true", html: GLOVE_SVG.replace(/rl-glove/g, "rl-glove" + (++gloveN)) }) : "⚽";
+    return s === "basketball" ? "🏀" : s === "rugby" ? "🏉" : s === "hockey" ? "🏒" : s === "american_football" ? "🏈" : s === "baseball" ? "⚾" : s === "tennis" ? el("span", { class: "sp-ic", "aria-hidden": "true", html: TENNIS_SVG }) : s === "mma" ? el("span", { class: "sp-ic glove", "aria-hidden": "true", html: GLOVE_SVG.replace(/rl-glove/g, "rl-glove" + (++gloveN)) }) : "⚽";
   }
   /** A tennis game: two players rather than two clubs (the Australian Open's singles). */
   function isTennis(m) { return ((leaguesByKey[m.league] || {}).sport) === "tennis"; }
@@ -439,8 +442,12 @@
     return (isTennis(m) || m.event) && m.short && m.short[side] ? m.short[side] : name;
   }
   /** « Alcaraz – Djokovic »: the two sides, always in the feed's order (for tennis, the draw's, never the title's). */
-  /** NBA games read the American way, away @ home, as on their thumbnails (the user, 17 Dec 2026); others home – away. */
-  function awayFirst(m) { return m.league === "nba"; }
+  /** North American games read the American way, away @ home, as on their thumbnails (the user, 17 Dec 2026, for the
+   *  NBA; the NHL, the NFL and MLB as it, 20 Dec 2026); others home – away. */
+  /** North America's leagues (the user, 20 Dec 2026: « oui, un groupe Amérique du Nord »): one group in Settings, in
+   *  this order, and their games read away @ home. */
+  var NORTH_AMERICA = ["nba", "nhl", "nfl", "mlb"];
+  function awayFirst(m) { return NORTH_AMERICA.indexOf(m.league) >= 0; }
   function ord(m) { return awayFirst(m) ? [1, 0] : [0, 1]; }
   function sep(m, dash) { return awayFirst(m) ? " @ " : m.event ? " vs " : dash || " – "; }
   function fullName(m, side) { return side ? m.away : m.home; }
@@ -592,21 +599,37 @@
     var i = "ABCD".indexOf((m.round || {}).tier || "-");
     return i < 0 ? 9 : i;
   }
+  /** A stage's name: the app's text (stage_<code>), else the feed's code made readable (« Wild card »), so a stage
+   *  this version doesn't know yet is never shown raw. */
+  function stageText(code) {
+    if (!code) return null;
+    var key = STAGE_KEYS[code] || "stage_" + String(code).toLowerCase(), s = t(key);
+    return s !== key ? s : STAGE_KEYS[code] ? s : null;
+  }
+  function stageOrCode(code) {
+    var s = stageText(code);
+    if (s || !code) return s;
+    return String(code).toLowerCase().replace(/_/g, " ").replace(/(^| )[a-z]/g, function (c) { return c.toUpperCase(); });
+  }
+  /** The NFL counts weeks where football counts matchdays: the feed's round.md reads « Semaine 15 » (android, 20 Dec 2026). */
+  function mdLabel(m, md) {
+    return t(((leaguesByKey[m.league] || {}).sport) === "american_football" ? "round_week" : "round_md", md);
+  }
   function roundLabel(m) {
     var r = m.round || {};
     // A tennis round, one game's, in the singular (« Quart de finale », « 1er tour »): no matchday
     if (r.stage && isTennis(m)) return t("tennis_round_" + r.stage.toLowerCase());
     if (m.event) return m.event.name;  // MMA: the night, « UFC 335 »
-    var stage = STAGE_KEYS[r.stage] ? t(STAGE_KEYS[r.stage]) : null;
+    var stage = stageOrCode(r.stage);
     if (stage && r.series) {
       var two = String(r.series).split("-");
       return stage + " · " + teamName(m.league, two[0]) + " – " + teamName(m.league, two[1]);
     }
-    if (stage && r.md) return stage + " · " + t("round_md", r.md);
+    if (stage && r.md) return stage + " · " + mdLabel(m, r.md);
     if (stage) return stage;
     var cup = cupRound(r.cup);
     if (cup) return cup;
-    if (r.md) return t("round_md", r.md);
+    if (r.md) return mdLabel(m, r.md);
     if (r.week) return t("round_week", r.week);
     var d = new Date(m.date * 1000);
     d.setDate(d.getDate() - (d.getDay() + 5) % 7);
@@ -1377,7 +1400,7 @@
     return el("span", { class: "ytmark", role: "img", "aria-label": t("opens_youtube"), title: t("opens_youtube"), html: ICON.play });
   }
   /** A league's short name on the cards (Home.kt leagueCode). */
-  var LEAGUE_CODES = { nba: "NBA", epl: "PL", laliga: "LL", seriea: "SA", bundesliga: "BL", ligue1: "L1",
+  var LEAGUE_CODES = { nba: "NBA", nhl: "NHL", nfl: "NFL", mlb: "MLB", epl: "PL", laliga: "LL", seriea: "SA", bundesliga: "BL", ligue1: "L1",
     eredivisie: "ED", ligaportugal: "LP", saudi: "SPL", superlig: "SL", proleague: "JPL", gsl: "GSL", j1: "J1", betclicelite: "BE", euroleague: "EL",
     top14: "T14", sixnations: "6N", nationschamp: "NC", ucl: "UCL", uel: "UEL", uecl: "ECL", unl: "UNL",
     thaileague: "T1", vleague: "VL", aseancup: "AFF", ligamx: "MX", mls: "MLS", lpf: "LPF", brasileirao: "BR",
@@ -1428,12 +1451,12 @@
     var m = findMatch(view.id);
     var root = el("div", { class: "wrap" });
     var lg = m && leaguesByKey[m.league];
-    var stageKey = m && STAGE_KEYS[(m.round || {}).stage];
+    var stageName = m && stageOrCode((m.round || {}).stage);
     // Someone who opens a shared link sees where they are: Ralenti, then the way back (UX, match page).
     root.appendChild(el("div", { class: "bar" },
       button({ class: "icon-btn", "aria-label": t("back"), "data-key": "back", html: ICON.back, onclick: back }),
       el("span", { class: "crumb" }, el("b", null, lg ? lg.name : ""),
-        m && gameLine(m, true) ? el("span", null, " · " + gameLine(m, true)) : stageKey ? el("span", null, " · " + t(stageKey)) : null)));
+        m && gameLine(m, true) ? el("span", null, " · " + gameLine(m, true)) : stageName ? el("span", null, " · " + stageName) : null)));
     if (!m) {
       root.appendChild(el("div", { class: "empty" }, feed ? t("no_highlights", "") : (feedError ? t("feed_error", feedError) : t("loading"))));
       return root;
@@ -1941,7 +1964,7 @@
     if (same.length) {
       // The round is said just above the title: here its matchday is enough ("Les autres matchs · Journée 6").
       var md = (m.round || {}).md;
-      box.appendChild(el("div", { class: "hd" }, el("h2", null, el("span", { class: "pre" }, t("web_others") + " · "), md ? t("round_md", md) : label),
+      box.appendChild(el("div", { class: "hd" }, el("h2", null, el("span", { class: "pre" }, t("web_others") + " · "), md ? mdLabel(m, md) : label),
         pages ? el("a", { href: "../match/" + m.league + "/" }, t("web_all_n", same.length + 1) + FWD) : null));
       box.appendChild(el("div", { class: "mini-grid" }, same.slice(0, 30).map(function (x) {
         var best = ranked(x).filter(function (v) { return availableIn(v, prefs.country) !== false; })[0];
@@ -2160,7 +2183,7 @@
     betclicelite: ["europe", "FR"], euroleague: ["europe", "EU"], top14: ["europe", "FR"],
     championscup: ["europe", "EU"], challengecup: ["europe", "EU"], sixnations: ["europe", "\uD83C\uDF0D"],
     ufc: ["americas", "US"], pfl: ["americas", "US"], oktagon: ["europe", "CZ"], cagewarriors: ["europe", "GB"],
-    nba: ["americas", "US"], mls: ["americas", "US"], ligamx: ["americas", "MX"], lpf: ["americas", "AR"],
+    nba: ["americas", "US"], nhl: ["americas", "US"], nfl: ["americas", "US"], mlb: ["americas", "US"], mls: ["americas", "US"], ligamx: ["americas", "MX"], lpf: ["americas", "AR"],
     brasileirao: ["americas", "BR"], saudi: ["middle_east", "SA"], thaileague: ["asia", "TH"], vleague: ["asia", "VN"], j1: ["asia", "JP"],
     aseancup: ["asia", "\uD83C\uDF0F"], nationschamp: ["world", "\uD83C\uDF0D"] };
   function placeOf(key) {
@@ -2168,7 +2191,7 @@
     return { region: p[0], flag: /^[A-Z]{2}(-[A-Z]{3})?$/.test(p[1]) ? flag(p[1]) : el("span", { class: "flag-g" }, p[1]) };
   }
   var REGIONS = ["europe", "americas", "middle_east", "asia", "world"];
-  var SPORTS = ["football", "basketball", "rugby", "tennis", "mma"];  // as in the app; unknown sports last
+  var SPORTS = ["football", "basketball", "hockey", "american_football", "baseball", "rugby", "tennis", "mma"];  // as in the app; unknown sports last
   function sportsOf() {
     var groups = {}, order = [];
     (feed ? feed.leagues : []).forEach(function (l) {
@@ -2194,7 +2217,15 @@
       var here = rest.filter(function (l) { return placeOf(l.key).region === r; });
       if (here.length) groups.push([t("region_" + r), null, here]);
     });
-    sportsOf().forEach(function (x) { if (x[0] !== "football") groups.push([t("sport_" + x[0]), sportEmoji(x[0]), x[1]]); });
+    // « Amérique du Nord »: the NBA, the NHL, the NFL and MLB together, whatever their sport, after football's regions;
+    // the other sports keep what is left (basketball: Betclic Élite, EuroLeague).
+    var all = feed ? feed.leagues : [];
+    var na = NORTH_AMERICA.map(function (k) { return all.filter(function (l) { return l.key === k; })[0]; }).filter(Boolean);
+    if (na.length > 1) groups.push([t("group_north_america"), null, na]); else na = [];
+    sportsOf().forEach(function (x) {
+      var left = x[1].filter(function (l) { return na.indexOf(l) < 0; });
+      if (x[0] !== "football" && left.length) groups.push([t("sport_" + x[0]), sportEmoji(x[0]), left]);
+    });
     return groups;
   }
 
@@ -3023,6 +3054,26 @@
       return el("a", { class: cls, href: "#/", "aria-current": "page", onclick: function (e) {
         e.preventDefault(); closeAll(); toHome(); } }, w[2]);
     };
+    /** The round moon / sun button, as the site's (docs/site/theme.py): one touch switches the theme and keeps the
+     *  choice on the device, under the same key as the site. */
+    function themeButton(th, lang) {
+      if (!th) return null;
+      var words = th.T[lang] || th.T.en, root = document.documentElement;
+      var b = el("button", { type: "button", class: "th-btn", html: th.icons });
+      function name() {
+        var light = root.getAttribute("data-theme") === "light", s = words[light ? 1 : 0];
+        b.setAttribute("aria-label", s); b.title = s;
+        var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = th.bg[light ? 1 : 0];
+      }
+      b.onclick = function () {
+        var to = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+        root.setAttribute("data-theme", to);
+        try { localStorage.setItem(th.key, to); } catch (e) { /* private mode: the choice lasts the page */ }
+        name();
+      };
+      name();
+      return b;
+    }
     var name = "";
     var items = SB.names.filter(function (n) { return ALL[n[0]]; }).map(function (n) {
       if (n[0] === lang) name = n[1];
@@ -3043,7 +3094,7 @@
         el("a", { class: "sb-brand", href: up, dir: "ltr" }, el("img", { src: "../assets/logo.svg", alt: "", width: "70", height: "63" }),
           el("span", { lang: "en", translate: "no" }, "Ralenti")),
         el("nav", { class: "sb-links", "aria-label": "Ralenti" }, links()),
-        el("div", { class: "sb-end" }, langMenu, watch("sb-open"), more)));
+        el("div", { class: "sb-end" }, themeButton(SB.theme, lang), langMenu, watch("sb-open"), more)));
     var all = [langMenu, more];
     function closeAll(focus) { all.forEach(function (d) { if (d.open) { d.open = false; if (focus === d) d.querySelector("summary").focus(); } }); }
     all.forEach(function (d) {

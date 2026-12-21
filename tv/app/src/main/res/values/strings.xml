@@ -79,6 +79,7 @@
     <string name="quality_h">Ralenti takes the best up to this cap. Higher needs more bandwidth. While playing: ▲ ▼.</string>
     <string name="quality_auto">Auto</string>
     <string name="play_with">Player</string>
+    <string name="play_with_h">Choose the YouTube player if you have YouTube Premium, or if the built-in player is slow.</string>
     <string name="official_app">Official app</string>
     <string name="installed_tv">Installed on this TV</string>
     <string name="vpn_app">VPN app</string>

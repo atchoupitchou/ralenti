@@ -114,6 +114,13 @@ def test_the_tie_of_a_video():
     assert cdf_tie("Résumé : 6-1, Clermont ÉCRASE le Red Star !") == ("club:Clermont Foot", "club:Red Star FC")
     assert cdf_tie("Résumé : Reims ÉLIMINE AUX TIRS AU BUT Rouen !") == ("ligue1:SDR", "club:FC Rouen")
     assert cdf_tie("Résumé : EXPLOIT de SOCHAUX qui élimine une LIGUE 1 !") is None  # « sochaux » alone is half a name
+    assert cdf_tie("Résumé : Sochaux RENVERSE et ÉLIMINE Paris dans un match DINGUE !") == ("ligue1:PFC", "club:FC Sochaux-Montbéliard")
+    both_paris = cdf + _ties("cdf", [("Saint-Pierre de Milizac", "Paris Saint-Germain")], k - 86400)
+    for title, tie in (("Résumé : Sochaux RENVERSE et ÉLIMINE Paris dans un match DINGUE !", ("ligue1:PFC", "club:FC Sochaux-Montbéliard")),
+                       ("Coupe de France : le résumé de Paris FC vs FC Sochaux-Montbéliard (32e de finale)", ("ligue1:PFC", "club:FC Sochaux-Montbéliard")),
+                       ("Résumé : Le PSG SE RÉGALE face à la Saint-Pierre de Milizac", ("club:Saint-Pierre de Milizac", "ligue1:PSG")),
+                       ("Saint-Pierre Milizac - Paris Saint-Germain | MAÇ ÖZETİ", ("club:Saint-Pierre de Milizac", "ligue1:PSG"))):
+        assert cups.resolve(both_paris, title, k + 7200, cup="cdf") == tie, title
     assert cdf_tie("Résumé : le RED STAR s'incline lourdement") == ("club:Clermont Foot", "club:Red Star FC")
     assert cdf_tie("Résumé : le RED STAR s'incline lourdement", both=True) is None
     assert cdf_tie("Résumé : Saint-Étienne - Marseille") is None  # another club of the country: not this tie
@@ -198,3 +205,28 @@ def test_two_legs_without_headings():
 """
     a, b = cups.parse(page, "carabao", 2026)
     assert (a["leg"], b["leg"]) == (1, 2) and b["first"] == (0, 1)
+
+
+def test_a_whole_name_wins_over_a_shortened_one():
+    """« Paris FC » without its « FC » is « Paris », PSG's alias: the 32e de finale Paris FC – Sochaux went to PSG."""
+    from highlights import cups
+    from highlights.teams import TEAMS
+    assert cups.key("cdf", "Paris FC") == "ligue1:PFC" and cups.key("cdf", "Paris Saint-Germain") == "ligue1:PSG"
+    for cup, c in cups.CUPS.items():  # no club of our leagues is filed under another by any of its names
+        for k, (name, aliases) in TEAMS[c[2]].items():
+            for n in (name, *aliases):
+                assert cups.key(cup, n) == f"{c[2]}:{k}", (cup, n)
+
+
+def test_a_club_in_two_ties_of_one_round_is_reported():
+    import sqlite3
+    db = sqlite3.connect(":memory:")
+    assert cups.doubles(db) == []
+    db.execute("CREATE TABLE ext_matches (league, stage, home_key, away_key, home_name, away_name)")
+    db.executemany("INSERT INTO ext_matches VALUES (?,?,?,?,?,?)", [
+        ("cdf", "LAST_64", "ligue1:PSG", "club:FC Sochaux-Montbéliard", "Paris FC", "FC Sochaux-Montbéliard"),
+        ("cdf", "LAST_64", "club:Saint-Pierre de Milizac", "ligue1:PSG", "Saint-Pierre de Milizac", "Paris Saint-Germain"),
+        ("cdf", "LAST_32", "club:US Concarneau", "ligue1:PSG", "US Concarneau", "Paris Saint-Germain"),
+        ("coppa", "SEMI_FINALS", "seriea:INT", "seriea:MIL", "Inter", "Milan"),  # two legs: the same two clubs
+        ("coppa", "SEMI_FINALS", "seriea:MIL", "seriea:INT", "Milan", "Inter")])
+    assert cups.doubles(db) == [{"cup": "cdf", "round": "LAST_64", "club": "ligue1:PSG", "written": ["Paris FC", "Paris Saint-Germain"]}]

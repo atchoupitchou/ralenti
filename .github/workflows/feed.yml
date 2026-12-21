@@ -72,7 +72,9 @@ jobs:
           git init -q -b state
           git -c user.name=feed-bot -c user.email=feed-bot@users.noreply.github.com commit -qm state --allow-empty
           cp /tmp/site.tree /tmp/threads.json /tmp/threads.enc . 2>/dev/null || true
-          git add highlights.db $(ls site.tree threads.json threads.enc 2>/dev/null)
+          # Each run's figures (highlights/stats.py: YouTube quota by Pacific day, duration, feed size), for the admin.
+          cp "$GITHUB_WORKSPACE/backend/data/runs.json" "$GITHUB_WORKSPACE/backend/data/index.json" . 2>/dev/null || true
+          git add highlights.db $(ls site.tree threads.json threads.enc runs.json index.json 2>/dev/null)
           git -c user.name=feed-bot -c user.email=feed-bot@users.noreply.github.com commit -qm "state $(date -u +%FT%TZ)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" state
 
@@ -96,7 +98,13 @@ jobs:
           # The match and team pages on Cloudflare R2 as well (.github/r2_sync.py, only what changed), served by the
           # Worker cloudflare/pages on their addresses. GitHub Pages keeps them too until the switch is sure.
           if [ -n "$R2_ACCESS_KEY_ID" ]; then
-            python3 .github/r2_sync.py --site site || echo "::warning title=R2::r2_sync failed: the R2 copy of the match pages is stale (expired R2 key? renew R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY)"
+            python3 .github/r2_sync.py --site site --report /tmp/r2.json || echo "::warning title=R2::r2_sync failed: the R2 copy of the match pages is stale (expired R2 key? renew R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY)"
+          fi
+          # The run's figures learn how much of the pages it wrote again (pages_full, for the admin); never blocking.
+          if [ -f /tmp/r2.json ] && [ -f /tmp/state/runs.json ]; then
+            ( python3 .github/run_pages.py --state /tmp/state --report /tmp/r2.json && cd /tmp/state && git add highlights.db runs.json \
+              && git -c user.name=feed-bot -c user.email=feed-bot@users.noreply.github.com commit -q --amend -m "state $(date -u +%FT%TZ)" \
+              && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" state ) || echo "run figures: not updated"
           fi
           # The latest released APK, kept next to the install guide as a fallback: once Cloudflare
           # proxies ralenti.app, ralenti.app/ralenti.apk (short URL for the TV) redirects to R2.
@@ -170,6 +178,8 @@ jobs:
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_ENABLED: ${{ vars.THREADS_ENABLED }}
+          # Lifts, once, a stop older than this Paris date and hour (threads_post.py); empty: a stop stays.
+          THREADS_RESTART: "2026-12-20 14:00"
         run: |
           if [ ! -f /tmp/posts.json ]; then echo "no match pages"; exit 0; fi
           python3 .github/threads_post.py --posts /tmp/posts.json --feed site/feed.json --state /tmp/state

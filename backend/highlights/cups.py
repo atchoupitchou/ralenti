@@ -322,11 +322,14 @@ def key(cup: str, name: str) -> str:
     country = CUPS[cup][2]
     n = _norm(name)
     words = [w for w in n.split() if not w.isdigit()]  # « Stade brestois 29 »
-    forms = {n, " ".join(words), " ".join(w for w in words if w not in _ORG),
-             " ".join(w for w in words if w not in ("fc", "cf", "afc", "ac", "sc"))} - {""}
-    for k, (_, aliases) in TEAMS[country].items():
-        if forms & {_norm(a) for a in aliases}:
-            return f"{country}:{k}"
+    # The whole name first, then without its legal form, over every club before the next form: « Paris FC » is
+    # Paris FC, and only a bare « Paris » is PSG (the user, 21 Dec 2026: Paris FC – Sochaux was filed under PSG)
+    forms = [n, " ".join(words), " ".join(w for w in words if w not in ("fc", "cf", "afc", "ac", "sc")),
+             " ".join(w for w in words if w not in _ORG)]
+    for form in forms:
+        for k, (club, aliases) in TEAMS[country].items() if form else ():
+            if form in {_norm(a) for a in (club, *aliases)}:
+                return f"{country}:{k}"
     # « Clermont Foot 63 », « FC Versailles 78 », « FC Rouen 1899 »: the name without its number (UX)
     words = name.split()
     while len(words) > 1 and words[-1].isdigit():  # a number at the end only: « TSV 1860 München » keeps its own
@@ -371,6 +374,11 @@ def spellings(club_key: str, name: str) -> tuple[set[str], set[str]]:
     if not club_key.startswith("club:"):
         lg, k = club_key.split(":", 1)
         strong |= {_norm(a) for a in TEAMS[lg][k][1]}
+        # « Paris » for Paris FC: its town alone is PSG's name, so it counts only beside the other club
+        for a in strong:
+            town = " ".join(w for w in a.split() if w not in _ORG)
+            if town != a and len(town) >= 4:
+                weak.add(town)
     n = _norm(name)
     words = [w for w in n.split() if w not in _ORG and not w.isdigit()]
     for s in (n, " ".join(words)):
@@ -397,6 +405,23 @@ def index(db) -> dict[str, list[tuple]]:
             continue
         out.setdefault(lg, []).append((kickoff, hk, ak, spellings(hk, hn or ""), spellings(ak, an or "")))
     return out
+
+
+def doubles(db) -> list[dict]:
+    """A club written into two ties of one round of a cup, against different clubs: it cannot be, so one of the two
+    is another club under its name (« Paris FC » filed as PSG, 20 Dec 2026). For index.json and the run's log."""
+    try:
+        rows = db.execute("SELECT league, stage, home_key, away_key, home_name, away_name FROM ext_matches "
+                          "WHERE league IN (%s) AND home_key IS NOT NULL AND away_key IS NOT NULL AND stage IS NOT NULL"
+                          % ",".join("?" * len(CUPS)), list(CUPS)).fetchall()
+    except Exception:  # no table yet
+        return []
+    seen: dict[tuple, dict[str, str]] = {}
+    for lg, stage, hk, ak, hn, an in rows:
+        for mine, other, name in ((hk, ak, hn), (ak, hk, an)):
+            seen.setdefault((lg, stage, mine), {})[other] = name or ""
+    return [{"cup": lg, "round": stage, "club": k, "written": sorted(set(v.values()))}
+            for (lg, stage, k), v in sorted(seen.items()) if len(v) > 1]
 
 
 def early(stage: str | None) -> bool:
@@ -431,20 +456,22 @@ def resolve(ties: list[tuple], title: str, published: int, both: bool = False, c
             continue
         h, a = has(hs), has(as_)
         score = 2 * (h + a) + ((not h and has(hw)) + (not a and has(aw)) if h or a else 0)
-        if h and a or (not both and (h or a)):
-            best.append((score, kickoff, hk, ak))
+        if not h and not a and has(hw) and has(aw):
+            score = 3  # both by half a name, each beside the other: « Sochaux RENVERSE et ÉLIMINE Paris » (Paris FC)
+        if h and a or score == 3 or (not both and (h or a)):
+            best.append((score, kickoff, hk, ak, hs | hw | as_ | aw))
     if not best:
         return None
-    top = max(s for s, *_ in best)
-    fits = {(hk, ak) for s, _, hk, ak in best if s == top}
+    top = max(b[0] for b in best)
+    fits = {(hk, ak) for s, _, hk, ak, _ in best if s == top}
     if len({frozenset(f) for f in fits}) > 1:  # two ties fit as well: the title does not say which
         return None
-    _, _, hk, ak = max(b for b in best if b[0] == top)  # two legs: the latest begun
+    _, _, hk, ak, own = max((b for b in best if b[0] == top), key=lambda b: b[:4])  # two legs: the latest begun
     if top < 4 and cup:
         # One club only: not when the title names another club of the country, which is not in this tie
         # (« VILLARREAL CF 3 - 1 REAL SOCIEDAD », a league game whose description speaks of the cup).
         for k, words in league_clubs(cup).items():
-            if k not in (hk, ak) and has(words):
+            if k not in (hk, ak) and has(words - own):  # « Paris » is PSG's name and half of Paris FC's
                 return None
     return hk, ak
 

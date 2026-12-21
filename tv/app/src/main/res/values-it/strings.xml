@@ -78,6 +78,7 @@
     <string name="quality_h">Ralenti prende la migliore fino a questo limite. Più alta, più banda serve. Durante la riproduzione: ▲ ▼.</string>
     <string name="quality_auto">Auto</string>
     <string name="play_with">Lettore</string>
+    <string name="play_with_h">Scegli il player di YouTube se hai YouTube Premium o se il player integrato va a scatti.</string>
     <string name="official_app">App ufficiale</string>
     <string name="installed_tv">Installata su questa TV</string>
     <string name="vpn_app">App VPN</string>

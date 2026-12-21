@@ -155,31 +155,31 @@ assert PRIVACY.keys() == T.keys()
 CSS = """
   /* « Une erreur de traduction ? Propose mieux » (suggest.py): a quiet line, then a small dialog. */
   .sg-line { max-width: 74rem; margin: 2.5rem auto 0; padding: 0 clamp(1.1rem, .6rem + 2.5vw, 2.5rem); text-align: center; }
-  .sg-open { font: inherit; font-size: .95rem; color: #A7B3AC; background: none; border: 0; padding: .7rem .2rem; min-height: 44px;
+  .sg-open { font: inherit; font-size: .95rem; color: var(--muted); background: none; border: 0; padding: .7rem .2rem; min-height: 44px;
     text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
-  .sg-open:hover, .sg-open:focus-visible { color: #fff; }
-  dialog.sg { width: min(34rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; color: #fff; background: #15221B;
-    border: 1px solid #26362D; border-radius: 16px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
+  .sg-open:hover, .sg-open:focus-visible { color: var(--ink); }
+  dialog.sg { width: min(34rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; color: var(--ink); background: var(--panel);
+    border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 20px 60px var(--shade); }
   dialog.sg::backdrop { background: rgba(5, 12, 8, .7); }
   .sg form { padding: 1.2rem 1.3rem 1.3rem; display: grid; gap: .9rem; }
   .sg-head { display: flex; align-items: flex-start; gap: .8rem; }
   .sg h2 { flex: 1; margin: .35rem 0 0; font: 600 1.25rem/1.3 Barlow, system-ui, sans-serif; text-transform: none; letter-spacing: 0; }
-  .sg-x { flex: none; width: 44px; height: 44px; margin: -.3rem -.5rem 0 0; font-size: 1.6rem; line-height: 1; color: #A7B3AC;
+  .sg-x { flex: none; width: 44px; height: 44px; margin: -.3rem -.5rem 0 0; font-size: 1.6rem; line-height: 1; color: var(--muted);
     background: none; border: 0; border-radius: 50%; cursor: pointer; }
-  .sg-x:hover, .sg-x:focus-visible { color: #fff; background: #1C2C23; }
+  .sg-x:hover, .sg-x:focus-visible { color: var(--ink); background: var(--panel2); }
   .sg label { display: grid; gap: .35rem; font-weight: 600; font-size: .95rem; }
-  .sg textarea { font: inherit; font-weight: 400; color: #fff; background: #0A1610; border: 1px solid #26362D; border-radius: 10px;
+  .sg textarea { font: inherit; font-weight: 400; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
     padding: .6rem .7rem; min-height: 4.5rem; resize: vertical; }
-  .sg textarea:focus-visible { outline: 2px solid #C6F432; outline-offset: 1px; }
+  .sg textarea:focus-visible { outline: 2px solid var(--accent-line); outline-offset: 1px; }
   .sg-hp { position: absolute; left: -100vw; width: 1px; height: 1px; overflow: hidden; }
   .sg-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
   .sg-send { font: 600 1rem Barlow, system-ui, sans-serif; color: #0A1610; background: #C6F432; border: 0; border-radius: 999px;
     padding: .7rem 1.4rem; min-height: 44px; cursor: pointer; }
   .sg-send[disabled] { opacity: .6; cursor: progress; }
-  .sg-note { color: #A7B3AC; font-size: .9rem; margin: 0; }
+  .sg-note { color: var(--muted); font-size: .9rem; margin: 0; }
   .sg-msg { margin: 0; font-weight: 600; }
-  .sg-msg[data-ok] { color: #C6F432; }
-  .sg-msg[data-err] { color: #FFB4A8; }
+  .sg-msg[data-ok] { color: var(--accent-ink); }
+  .sg-msg[data-err] { color: var(--err); }
   .sg-ts:empty { display: none; }
 """
 

@@ -78,6 +78,7 @@
     <string name="quality_h">Ralenti nimmt die beste bis zu dieser Grenze. Höher braucht mehr Bandbreite. Beim Abspielen: ▲ ▼.</string>
     <string name="quality_auto">Auto</string>
     <string name="play_with">Player</string>
+    <string name="play_with_h">Wähle den YouTube-Player, wenn du YouTube Premium hast oder der eingebaute Player ruckelt.</string>
     <string name="official_app">Offizielle App</string>
     <string name="installed_tv">Auf diesem TV installiert</string>
     <string name="vpn_app">VPN-App</string>

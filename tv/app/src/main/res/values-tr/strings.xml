@@ -77,6 +77,7 @@
     <string name="quality_h">Ralenti bu sınıra kadar en iyisini alır. Daha yüksek, daha fazla bant genişliği ister. İzlerken: ▲ ▼.</string>
     <string name="quality_auto">Otomatik</string>
     <string name="play_with">Oynatıcı</string>
+    <string name="play_with_h">YouTube Premium\'un varsa veya yerleşik oynatıcı yavaşsa YouTube oynatıcısını seç.</string>
     <string name="official_app">Resmî uygulama</string>
     <string name="installed_tv">Bu TV\'de yüklü</string>
     <string name="vpn_app">VPN uygulaması</string>

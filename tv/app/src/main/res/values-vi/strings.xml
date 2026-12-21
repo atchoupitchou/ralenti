@@ -76,6 +76,7 @@
     <string name="quality_h">Ralenti chọn mức tốt nhất đến giới hạn này. Càng cao càng tốn băng thông. Khi đang phát: ▲ ▼.</string>
     <string name="quality_auto">Tự động</string>
     <string name="play_with">Trình phát</string>
+    <string name="play_with_h">Hãy chọn trình phát YouTube nếu bạn có YouTube Premium hoặc trình phát tích hợp bị chậm.</string>
     <string name="official_app">Ứng dụng chính thức</string>
     <string name="installed_tv">Đã cài trên TV này</string>
     <string name="vpn_app">Ứng dụng VPN</string>

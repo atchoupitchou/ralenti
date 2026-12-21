@@ -514,13 +514,18 @@ def mma(title: str, source: Source, duration: int | None) -> Classified | None:
 #   « San Francisco 49ers vs Los Angeles Chargers Highlights | 2026 NFL Season Week 15 »
 #   « Tennessee Titans vs. Detroit Lions Game Highlights | NFL 2026 Season Week 14 »
 # Everything else goes: lone goals and plays, shows, previews (« … | 2026 Week 15 Game Preview »), endings (« Bills vs
-# Packers Week 14 Ending »), whole games (« Mahomes vs. Burrow! … FULL GAME | … »), the NHL's French summaries
-# (« Canadiens vs Sabres 18/12/26 | Faits saillants »: the scope asked for the English one only).
+# Packers Week 14 Ending »), whole games (« Mahomes vs. Burrow! … FULL GAME | … »).
+# The NHL's channel also posts some games' summaries in French, the day written the French way; they are the same
+# game's French version (the user, 20 Dec 2026), the summaries only, not its French clips and shows:
+#   « Canadiens vs Sabres 18/12/26 | Faits saillants »
+#   « Blackhawks vs Sénateurs | Série globale de la LNH Allemagne 2026 | 18/12/26 | Faits saillants »
 _NA_ALIASES = {lg: {normalize(a).strip(): key for key, (_name, aliases) in TEAMS[lg].items() for a in aliases}
                for lg in OWN_TITLES}
 _NA_ALIAS_RE = {lg: _phrase_re(al) for lg, al in _NA_ALIASES.items()}
 _NA_REJECT_RE = _phrase_re(["preview", "preseason", "pre season", "pro bowl", "all star", "throwback", "full game",
-                            "mic d up", "micd up", "rookie", "prospect", "prospects", "draft", "combine"])
+                            "mic d up", "micd up", "rookie", "prospect", "prospects", "draft", "combine",
+                            "presaison", "pre saison", "preparatoire", "match des etoiles", "espoirs", "recrues"])
+_NHL_FR_DAY_RE = re.compile(r"(?:^| )(\d{1,2})/(\d{1,2})/(\d{2})$")
 _NHL_DAY_RE = re.compile(r"^([A-Z][a-z]{2})[a-z]*\.? (\d{1,2}), (\d{4})$")
 _MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
 # The NFL's play-off rounds, as the feed names them; the Super Bowl before the conference it may name.
@@ -558,11 +563,27 @@ def north_america(title: str, source: Source, duration: int | None, published: d
     norm = normalize(title)
     if len(parts) < 2 or _NA_REJECT_RE.search(norm):
         return None
+    md = stage = day = None
+    lang = source.lang
+    if league == "nhl" and parts[-1].lower() == "faits saillants":
+        # The French summary: its day ends the first part, or stands alone before « Faits saillants ».
+        dated = [(i, m) for i, p in enumerate(parts[:-1]) if (m := _NHL_FR_DAY_RE.search(p)) and (i == 0 or m.start() == 0)]
+        if len(dated) != 1:
+            return None
+        i, m = dated[0]
+        try:
+            day = f"{datetime(2000 + int(m[3]), int(m[2]), int(m[1])):%Y%m%d}"
+        except ValueError:
+            return None
+        if i == 0:
+            parts[0] = parts[0][:m.start()]
+        lang = "fr"
     teams = _na_fixture(league, parts[0])
     if not teams:
         return None
-    md = stage = day = None
-    if league == "nhl":
+    if league == "nhl" and lang == "fr":
+        pass
+    elif league == "nhl":
         if "NHL Highlights" not in parts[1:]:
             return None
         m = _NHL_DAY_RE.match(parts[-1])
@@ -582,7 +603,7 @@ def north_america(title: str, source: Source, duration: int | None, published: d
         if not stage and not md:
             return None
     # Summaries of 10 to 15 minutes: « extended » by their length, as the NBA's.
-    return Classified(league, teams, detect_format(norm, duration), source.lang, stage, md=md, day=day, home=teams[1])
+    return Classified(league, teams, detect_format(norm, duration), lang, stage, md=md, day=day, home=teams[1])
 
 
 # The national cups, named in the title or in the description's first line (beIN: « #CoupedeFrance »), or

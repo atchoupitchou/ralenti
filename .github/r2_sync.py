@@ -105,7 +105,7 @@ def url_of(key: str) -> list[str]:
     return [u, u.removesuffix("index.html")] if key.endswith("index.html") else [u]
 
 
-def main(site: Path, strip: bool) -> None:
+def main(site: Path, strip: bool, report: Path | None = None) -> None:
     here = files(site)
     sums = {k: hashlib.sha256(f.read_bytes()).hexdigest() for k, f in here.items()}
     c = s3()
@@ -135,6 +135,8 @@ def main(site: Path, strip: bool) -> None:
             if d.is_dir():
                 import shutil
                 shutil.rmtree(d)
+    if report:  # for the run's figures (.github/run_pages.py): how much of the pages this run wrote again
+        report.write_text(json.dumps({"sent": len(put), "deleted": len(gone), "files": len(here)}))
     print(f"r2: {len(put)} files sent, {len(gone)} deleted, {len(here)} in the bucket"
           + (" (taken out of GitHub Pages)" if strip else ""))
 
@@ -143,5 +145,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--site", type=Path, required=True)
     ap.add_argument("--strip", action="store_true", help="take the files out of site/ once they are in R2")
+    ap.add_argument("--report", type=Path, help="write {sent, deleted, files} there")
     a = ap.parse_args()
-    main(a.site, a.strip)
+    main(a.site, a.strip, a.report)

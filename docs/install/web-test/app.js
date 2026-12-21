@@ -3054,6 +3054,26 @@
       return el("a", { class: cls, href: "#/", "aria-current": "page", onclick: function (e) {
         e.preventDefault(); closeAll(); toHome(); } }, w[2]);
     };
+    /** The round moon / sun button, as the site's (docs/site/theme.py): one touch switches the theme and keeps the
+     *  choice on the device, under the same key as the site. */
+    function themeButton(th, lang) {
+      if (!th) return null;
+      var words = th.T[lang] || th.T.en, root = document.documentElement;
+      var b = el("button", { type: "button", class: "th-btn", html: th.icons });
+      function name() {
+        var light = root.getAttribute("data-theme") === "light", s = words[light ? 1 : 0];
+        b.setAttribute("aria-label", s); b.title = s;
+        var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = th.bg[light ? 1 : 0];
+      }
+      b.onclick = function () {
+        var to = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+        root.setAttribute("data-theme", to);
+        try { localStorage.setItem(th.key, to); } catch (e) { /* private mode: the choice lasts the page */ }
+        name();
+      };
+      name();
+      return b;
+    }
     var name = "";
     var items = SB.names.filter(function (n) { return ALL[n[0]]; }).map(function (n) {
       if (n[0] === lang) name = n[1];
@@ -3074,7 +3094,7 @@
         el("a", { class: "sb-brand", href: up, dir: "ltr" }, el("img", { src: "../assets/logo.svg", alt: "", width: "70", height: "63" }),
           el("span", { lang: "en", translate: "no" }, "Ralenti")),
         el("nav", { class: "sb-links", "aria-label": "Ralenti" }, links()),
-        el("div", { class: "sb-end" }, langMenu, watch("sb-open"), more)));
+        el("div", { class: "sb-end" }, themeButton(SB.theme, lang), langMenu, watch("sb-open"), more)));
     var all = [langMenu, more];
     function closeAll(focus) { all.forEach(function (d) { if (d.open) { d.open = false; if (focus === d) d.querySelector("summary").focus(); } }); }
     all.forEach(function (d) {
