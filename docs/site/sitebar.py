@@ -28,7 +28,7 @@ NAMES = [("de", "Deutsch"), ("en", "English"), ("es", "Español"), ("fr", "Fran�
 # In the tables, its pages not online yet: left out of the language menu until then (a caller's own pages decide otherwise).
 PENDING = set() if os.environ.get("RALENTI_PENDING") else {"zh-Hant"}  # the same switch as build.LANGS
 # A language without its own VPN pages reads another's (zh-Hant: the English ones; scope, 20 Dec 2026).
-VPN_FROM = {"zh-Hant": "en"}
+VPN_FROM = {}
 FIRST_NON_LATIN = "el"
 
 # explore (/match/), on my TV (install), watch (/web/), language (label), menu (label), « This site is also in … »,

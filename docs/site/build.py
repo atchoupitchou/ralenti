@@ -20,7 +20,7 @@ LIVE = ["fr", "en", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "ja", "th
 PENDING = ["zh-Hant"]
 LANGS = LIVE + (PENDING if os.environ.get("RALENTI_PENDING") else [])
 # Without VPN pages of their own: their links lead to another language's (sitebar.VPN_FROM).
-NO_VPN = {"zh-Hant"}
+NO_VPN = set()   # Traditional Chinese has its own since 21 Dec 2026 (vpn_zh_hant.py)
 # hreflang: Traditional Chinese answers for Taiwan and Hong Kong too.
 HREFLANG = {"zh-Hant": ["zh-Hant", "zh-TW", "zh-HK"]}
 
@@ -1850,7 +1850,7 @@ T: dict[str, dict[str, str]] = {
         lim2="少數精華會依頻道的要求在 YouTube 開啟：使用 YouTube 應用程式（如果你有 SmartTube 也可以）；網頁版會提供在那裡開啟的選項。",
         lim3="有些精華只在少數國家播放。Ralenti 會優先顯示你看得到的。",
         vpn_t="那 VPN 是做什麼用的？",
-        vpn1="大多數比賽都不需要。但有些頻道只對少數國家開放精華：例如在法國，美國頻道的影片可能會被封鎖。",
+        vpn1="大多數比賽都不需要。但有些頻道只對少數國家開放精華：例如在台灣，美國頻道的影片可能會被封鎖。",
         vpn2="遇到這種情況時，如果同一場比賽有其他版本，Ralenti 會改用另一個。如果沒有，VPN 可以讓你的連線經由另一個國家，影片就會像你人在當地一樣開啟。",
         vpn3="應用程式的 <b>VPN</b> 畫面會比較幾個方案，並連到它們的官方網站。目前這些連結都不是聯盟行銷連結：Ralenti 不從中賺錢。如果日後有變，該畫面會在相關方案上註明。",
         who_t="Ralenti 是誰做的",

@@ -1083,7 +1083,7 @@ _EL_ACC = "Ιανουάριο Φεβρουάριο Μάρτιο Απρίλιο �
 
 def date(lang, y, m, d=None):
     """A day ("9 December 2026"), or with d None a month ("December 2026"), as the language writes it."""
-    if lang == "ja":
+    if lang in ("ja", "zh-Hant"):
         return f"{y}年{m}月" + (f"{d}日" if d else "")
     if lang == "vi":
         return (f"{d} " if d else "") + f"tháng {m} năm {y}"
@@ -1098,7 +1098,7 @@ def date(lang, y, m, d=None):
 
 
 # Numbers: thousands separator, decimal mark, how a percentage and a euro price are written.
-_SEP = {"en": ",", "ja": ",", "th": ",", "pt": " "}
+_SEP = {"en": ",", "zh-Hant": ",", "ja": ",", "th": ",", "pt": " "}
 _COMMA_DECIMAL = {"de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "vi"}
 
 
@@ -1340,3 +1340,10 @@ PC = {
                  "TV, xem “{tv}”.",
                  "<b>Đóng rồi mở lại {web}</b> sau khi đổi quốc gia, để danh sách tóm tắt được cập nhật."]),
 }
+
+
+# Traditional Chinese: its texts live in vpn_zh_hant.py (one file for the guide, the technical page and the diagrams).
+import vpn_zh_hant as _zh  # noqa: E402
+
+T["zh-Hant"], PC["zh-Hant"], HOME["zh-Hant"] = _zh.T, _zh.PC, _zh.HOME
+IN["zh-Hant"] = {**_zh.IN, "TW": "在台灣"}  # Taiwan is the guide's « today » country, not one of the thirty pages
