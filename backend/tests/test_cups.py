@@ -230,3 +230,11 @@ def test_a_club_in_two_ties_of_one_round_is_reported():
         ("coppa", "SEMI_FINALS", "seriea:INT", "seriea:MIL", "Inter", "Milan"),  # two legs: the same two clubs
         ("coppa", "SEMI_FINALS", "seriea:MIL", "seriea:INT", "Milan", "Inter")])
     assert cups.doubles(db) == [{"cup": "cdf", "round": "LAST_64", "club": "ligue1:PSG", "written": ["Paris FC", "Paris Saint-Germain"]}]
+
+
+def test_a_division_mark_before_the_club():
+    """« (3) AS Cannes », the right-hand side of a French tie: the mark is the division, not the club's name."""
+    assert cups._club("(3) AS Cannes", "cdf")["name"] == "AS Cannes" and cups._club("(3) AS Cannes", "cdf")["level"] == 3
+    assert cups._club("'''(N2) US Créteil'''", "cdf") == {"name": "US Créteil", "tier": "N2", "level": cups.FR_LEVELS["N2"], "won": True}
+    assert cups._club("Nîmes Olympique (N1)", "cdf")["name"] == "Nîmes Olympique"
+    assert cups._club("Lens (1) ou Nice (1)", "cdf") == {"open": "Lens ou Nice"}

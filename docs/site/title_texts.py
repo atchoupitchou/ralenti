@@ -49,6 +49,9 @@ TEXTS = {
            "night": "{span} gecesi"},
     "ja": {"head": "{the} 最新ハイライト", "event": "{name} ハイライト", "free": "無料。", "lead": "最新：{round}。",
            "bare": "{round}。", "paren": "{round}（{date}）", "date": "{m}/{d}", "night": "{span}の夜", "glue": ""},
+    # Traditional Chinese, as Japanese: full-width brackets, « 12/20 », nothing between the words.
+    "zh-hant": {"head": "{the} 最新精華", "event": "{name} 精華", "free": "免費。", "lead": "最新：{round}。",
+                "bare": "{round}。", "paren": "{round}（{date}）", "date": "{m}/{d}", "night": "{span}之夜", "glue": ""},
     "th": {"head": "ไฮไลท์{the} ล่าสุด", "event": "ไฮไลท์ {name}", "free": "ดูฟรี", "lead": "ล่าสุด: {round}", "bare": "{round}",
            "night": "คืน {span}"},
     "vi": {"head": "Highlights {the} mới nhất", "event": "Highlights {name}", "free": "Miễn phí.",
@@ -67,7 +70,7 @@ FRAC = {
     "en": "Last {teams}", "es": "1/{n} de final", "pt": "1/{n} de final", "pt-br": "1/{n} de final",
     "de": "1/{n}-Finale", "nl": "1/{n} finale", "tr": "1/{n} final",
     "it": {"LAST_64": "32esimi di finale", "LAST_32": "16esimi di finale", "LAST_16": "Ottavi", "QUARTER_FINALS": "Quarti"},
-    "ja": "ベスト{teams}", "th": "รอบ {teams}", "vi": "Vòng 1/{n}", "el": "1/{n}", "ar": "دور {teams}",
+    "ja": "ベスト{teams}", "zh-hant": "{teams}強", "th": "รอบ {teams}", "vi": "Vòng 1/{n}", "el": "1/{n}", "ar": "دور {teams}",
 }
 
 
@@ -104,6 +107,8 @@ def head(lang: str, name: str, the: str, of: str = "", joins=(), key: str = "hea
     out = TEXTS[lang][key].format(name=name, the=the, of=of)
     for a, b in joins:
         out = out.replace(a, b)
+    if lang == "zh-hant":  # no space between two Chinese words (« 英超最新精華 »), one beside Latin (« NBA 最新精華 »): UX, 21 Dec 2026
+        out = re.sub(r"(?<=[\u3400-\u9fff]) (?=[\u3400-\u9fff])", "", out)
     return re.sub(r"\s+", " ", out).strip()
 
 

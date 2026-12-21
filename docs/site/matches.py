@@ -1571,6 +1571,8 @@ def night_label(m: dict) -> str:
     mo = NBA.morning(m)
     ev = mo - timedelta(days=1)
     label = nw("night", a=day_name(ev), b=day_name(mo), d=mo.day, d0=ev.day, mon=short_month(mo))
+    if L == "zh-hant":  # « 12月21–22日之夜 », as the page's title, not « 週一深夜至12月22日 週二 » (UX, 21 Dec 2026)
+        label = TITLE.TEXTS[L]["night"].format(span=days_span(ev, mo))
     NIGHTS[label] = (m["round"]["night"], mo)
     return label
 
