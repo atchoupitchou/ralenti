@@ -51,6 +51,15 @@ tab), and whoever restarts an agent updates the Address row.
   crawler's output in the feed workflow, so they stay with main.
 - The web side owns the install site (texts, layout, devices, screenshots). Main tells it when a
   release changes what the site must say (version, update steps, a new APK).
+- The **Gold Standard** (the user, 21 Dec 2026: « on nomme la version famille la Gold Standard ») is the private
+  reference edition of the app: the idealised, easiest and smoothest version, which measures how far the store and
+  sideloaded apps stand from it. It never leaves the family circle, and its code, notes and keys stay outside this
+  public repository: nothing here says what it contains. Android builds it; ask the user before anything about it
+  goes into a file of this repository.
+  Its agent, `gold_standard`, runs on another machine (`omarchy/gold_standard`, terminal `omarchy/t5`, folder
+  `~/Claude/ralenti-famille`). The orchestrator started it, so it can write to the orchestrator (one message per
+  step) and the orchestrator to it; it ends if the orchestrator's terminal ends (the user, 21 Dec 2026: « pas besoin
+  de --outlive-parent, car j'aimerais qu'il garde sa communication avec orchestre »).
 - Releases, version numbers and pushes of the feed or site happen from `main` only: web commits
   site changes on its branch, main merges and publishes them, then purges Cloudflare.
   Exception (the user, 20 Dec 2026: « oui », to « web publie le site seul, après ton oui »): changes that touch only
