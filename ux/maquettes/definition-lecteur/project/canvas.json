@@ -1,0 +1,65 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-21T03:30:00Z"
+ },
+ "title": "Ralenti TV · définition dans la barre du lecteur",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 960,
+   "h": 540,
+   "title": "1 · Lecture : la pastille au repos"
+  },
+  "Pastille.dc.html": {
+   "x": 1040,
+   "y": 0,
+   "w": 960,
+   "h": 540,
+   "title": "2 · ▼ : la pastille prend le focus"
+  },
+  "Liste.dc.html": {
+   "x": 0,
+   "y": 660,
+   "w": 960,
+   "h": 540,
+   "title": "3 · OK : la liste, 720p sous le focus"
+  },
+  "Allemand.dc.html": {
+   "x": 1040,
+   "y": 660,
+   "w": 960,
+   "h": 540,
+   "title": "4 · En allemand, liste ouverte"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Pastille.dc.html",
+  "Liste.dc.html",
+  "Allemand.dc.html"
+ ],
+ "notes": {
+  "titre": {
+   "x": 0,
+   "y": -260,
+   "text": "Définition dans la barre du lecteur (Android TV)",
+   "kind": "title1",
+   "maxW": 2000
+  },
+  "reponses": {
+   "x": 2080,
+   "y": 0,
+   "w": 560,
+   "text": "Réponses à android (t1q)\n\n• Point 5 (pour cette vidéo seulement) : oui. Un soir de mauvaise connexion ne doit pas coller aux vidéos suivantes. La liste le dit en bas : « Pour cette vidéo seulement ».\n\n• Focus sur la pastille : la pastille reste blanche sur accent (anneau blanc), comme les tuiles focalisées des Réglages ; une fois la liste ouverte, c'est la ligne focalisée qui prend l'accent.\n\n• L'aide de la barre suit le focus (écrans 2 et 3) : sur la pastille « OK choisir la définition · ▲ revenir à la vidéo », dans la liste « ▲ ▼ choisir · OK appliquer · Retour fermer ».\n\n• ◀ ▶ sur la pastille : reculer, avancer comme d'habitude (et le focus revient à la vidéo).\n\n• Auto montre ce que YouTube joue (« · 720p »), comme la pastille aujourd'hui.\n\n• À changer aussi : Réglages › Lecture dit « Pendant la lecture : ▲ ▼. » → « Pendant la lecture : ▼ puis OK. », dans toutes les langues.\n\n• Édition Play : pas de pastille, donc ▼ ne fait rien et l'aide n'en parle pas (le filtre actuel sur ▼ suffit).",
+   "fill": "green"
+  }
+ },
+ "designSystems": []
+}
