@@ -13,11 +13,11 @@ from pathlib import Path
 from string import Template
 
 OUT = Path(__file__).resolve().parent.parent / "install"
-LIVE = ["fr", "en", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "ja", "th", "vi", "ar"]
+LIVE = ["fr", "en", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "ja", "th", "vi", "ar", "zh-Hant"]
 # Written and wired, not online: built only with RALENTI_PENDING=1 in the environment (the site has no test channel;
 # build.py, legal.py, foot_pages.py and vpn.py all read LANGS from here). To put one online: move it to LIVE and
-# empty sitebar.PENDING. Traditional Chinese waits for the user's yes (scope's hand-off, 20 Dec 2026).
-PENDING = ["zh-Hant"]
+# take it out of sitebar.PENDING. Traditional Chinese went online on 21 Dec 2026 (the user: « Oui, tout, VPN chinois »).
+PENDING = []
 LANGS = LIVE + (PENDING if os.environ.get("RALENTI_PENDING") else [])
 # Without VPN pages of their own: their links lead to another language's (sitebar.VPN_FROM).
 NO_VPN = set()   # Traditional Chinese has its own since 21 Dec 2026 (vpn_zh_hant.py)

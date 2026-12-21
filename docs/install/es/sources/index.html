@@ -22,6 +22,9 @@
 <link rel="alternate" hreflang="th" href="https://ralenti.app/th/sources/">
 <link rel="alternate" hreflang="vi" href="https://ralenti.app/vi/sources/">
 <link rel="alternate" hreflang="ar" href="https://ralenti.app/ar/sources/">
+<link rel="alternate" hreflang="zh-Hant" href="https://ralenti.app/zh-hant/sources/">
+<link rel="alternate" hreflang="zh-TW" href="https://ralenti.app/zh-hant/sources/">
+<link rel="alternate" hreflang="zh-HK" href="https://ralenti.app/zh-hant/sources/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ralenti">
 <meta property="og:url" content="https://ralenti.app/es/sources/">
@@ -68,6 +71,11 @@
   html:lang(ja) body { font-family: Barlow, "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; line-height: 1.75; }
   html:lang(ja) :is(h1, h2, h3) { font-family: "Big Shoulders", "Noto Sans JP", "Hiragino Sans", sans-serif; line-height: 1.25; letter-spacing: 0; }
   html:lang(ja) body { word-break: auto-phrase; line-break: strict; }
+  /* Traditional Chinese: the system's font (none to download), lines never broken inside a Latin name. */
+  html:lang(zh-Hant) body { font-family: Barlow, "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.75; line-break: strict; }
+  html:lang(zh-Hant) :is(h1, h2, h3) { font-family: "Big Shoulders", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.25; letter-spacing: 0; word-break: keep-all; overflow-wrap: anywhere; }
+  html:lang(zh-Hant) .hero h1 { font-size: clamp(1.75rem, 1rem + 3.2vw, 3rem); }
+  html:lang(zh-Hant) .hero h1 em { display: block; }
   html:lang(th) body { font-family: Barlow, "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", Tahoma, sans-serif; }
   html:lang(th) :is(h1, h2, h3) { font-family: "Big Shoulders", "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", sans-serif; line-height: 1.35; }
   img { max-width: 100%; height: auto; display: block; }
@@ -514,7 +522,7 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
       <button type="button" class="th-btn" data-light="Cambiar al tema claro" data-dark="Cambiar al tema oscuro" aria-label="Cambiar al tema claro" title="Cambiar al tema claro" onclick="ralentiTheme(this)"><svg class="th-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a.75.75 0 0 0-.98-.92A10 10 0 1 0 21.3 15.6a.75.75 0 0 0-.9-1z"/></svg><svg class="th-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></g></svg></button>
       <details class="sb-lang">
         <summary aria-label="Idioma: Español"><span class="sb-long">Español</span><span class="sb-short">ES</span></summary>
-        <ul class="sb-menu"><li><a href="../../de/sources/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="../../en/sources/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="../../es/sources/" hreflang="es" lang="es" aria-current="page"><span>Español</span></a></li><li><a href="../../sources/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="../../it/sources/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="../../nl/sources/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="../../pt/sources/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="../../pt-br/sources/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="../../vi/sources/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="../../tr/sources/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="../../el/sources/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="../../ar/sources/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="../../th/sources/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="../../ja/sources/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul>
+        <ul class="sb-menu"><li><a href="../../de/sources/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="../../en/sources/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="../../es/sources/" hreflang="es" lang="es" aria-current="page"><span>Español</span></a></li><li><a href="../../sources/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="../../it/sources/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="../../nl/sources/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="../../pt/sources/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="../../pt-br/sources/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="../../vi/sources/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="../../tr/sources/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="../../el/sources/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="../../ar/sources/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="../../th/sources/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="../../ja/sources/" hreflang="ja" lang="ja"><span>日本語</span></a></li><li><a href="../../zh-hant/sources/" hreflang="zh-Hant" lang="zh-Hant"><span>繁體中文</span></a></li></ul>
       </details>
       <a class="sb-open" href="../../web/">Ver</a>
       <details class="sb-more">
@@ -557,7 +565,7 @@ html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
   });
   // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
   // This page in the site's other languages: the language menu's links.
-  var pages = {}, hints = {"fr": ["Ce site existe aussi en français", "Y aller"], "en": ["This site is also in English", "Switch"], "de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "it": ["Questo sito è anche in italiano", "Passa"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"]}, pick;
+  var pages = {}, hints = {"fr": ["Ce site existe aussi en français", "Y aller"], "en": ["This site is also in English", "Switch"], "de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "it": ["Questo sito è anche in italiano", "Passa"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "zh-Hant": ["本站也有繁體中文版", "切換"]}, pick;
   [].forEach.call(bar.querySelectorAll(".sb-menu a[hreflang]"), function (a) { pages[a.getAttribute("hreflang")] = a.getAttribute("href"); });
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
