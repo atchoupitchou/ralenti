@@ -3089,7 +3089,7 @@
         } }, el("span", { dir: SB.rtl.indexOf(n[0]) >= 0 ? "rtl" : null }, n[1])));
     });
     var langMenu = el("details", { class: "sb-lang" },
-      el("summary", { "aria-label": w[3] + ": " + name }, el("span", { class: "sb-long" }, name), el("span", { class: "sb-short" }, lang.toUpperCase())),
+      el("summary", { "aria-label": w[3] + ": " + name }, el("span", { class: "sb-long" }, name), el("span", { class: "sb-short" }, lang === "zh-Hant" ? "繁中" : lang.toUpperCase())),
       el("ul", { class: "sb-menu" }, items));
     var more = el("details", { class: "sb-more" },
       el("summary", { "aria-label": w[4], html: '<svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg>' }),
