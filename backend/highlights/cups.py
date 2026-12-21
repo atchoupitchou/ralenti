@@ -146,7 +146,9 @@ def _club(cell: str, cup: str) -> dict | None:
     text = _plain(cell)
     country = CUPS[cup][2]
     tier = level = None
-    m = re.search(r"\s*\(([^()]*)\)\s*$", text)
+    # The mark follows the club, or comes before it on the right-hand side of a French tie: « (3) AS Cannes », which
+    # the feed, /web and the page's address carried as the club's name until 21 Dec 2026 (UX's round).
+    m = re.search(r"\s*\(([^()]*)\)\s*$", text) or re.match(r"\s*\((\d|[A-Z]{1,2}\d)\)\s*(?=\S)", text)
     if m and " or " not in text and " ou " not in text:
         mark = m.group(1).strip()
         if mark in _ROMAN:  # the German page: « (III) »
@@ -156,7 +158,7 @@ def _club(cell: str, cup: str) -> dict | None:
             tier = TIERS[country].get(level)
         elif mark in FR_LEVELS or re.fullmatch(r"[A-Z]{1,2}\d", mark):
             tier, level = mark, FR_LEVELS.get(mark)
-        text = text[:m.start()].strip()
+        text = (text[:m.start()] + text[m.end():]).strip()
     if re.search(r"\b(?:or|ou)\b|^(?:winners?|vainqueur|loser)\b|\bmatch \d+\b", text, re.I):
         # « Lens (1) or Nice (1) »: the names without their levels
         return {"open": re.sub(r"\s*\((?:\d+|[A-Z]{1,2}\d)\)", "", text)}

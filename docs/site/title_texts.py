@@ -107,6 +107,8 @@ def head(lang: str, name: str, the: str, of: str = "", joins=(), key: str = "hea
     out = TEXTS[lang][key].format(name=name, the=the, of=of)
     for a, b in joins:
         out = out.replace(a, b)
+    if lang == "zh-hant":  # no space between two Chinese words (« 英超最新精華 »), one beside Latin (« NBA 最新精華 »): UX, 21 Dec 2026
+        out = re.sub(r"(?<=[\u3400-\u9fff]) (?=[\u3400-\u9fff])", "", out)
     return re.sub(r"\s+", " ", out).strip()
 
 
