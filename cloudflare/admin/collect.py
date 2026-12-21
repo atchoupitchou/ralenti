@@ -295,10 +295,11 @@ def index() -> dict:
         {"cup": names.get(x.get("cup"), x.get("cup")), "round": x.get("round"), "club": (x.get("club") or "").split(":")[-1],
          "written": [str(w) for w in x.get("written") or []]} for x in idx["cup_doubles"] or []]
     cross = None if "cross" not in idx else [
-        {"name": names.get(k, k), "sources": x.get("sources") or [], "games": x.get("games") or 0, "confirmed": x.get("confirmed") or 0,
+        {"name": names.get(k, k), "sources": x.get("sources") or [], "read": "games" in x,  # false: its second source is not read yet
+         "games": x.get("games") or 0, "confirmed": x.get("confirmed") or 0,
          "single": x.get("single") or 0, "n": len(x.get("differences") or []),
          "differences": [{"kind": d.get("kind"), "game": str(d.get("game") or "")[:120], "kickoff": d.get("kickoff"),
-                          "says": {str(s): (None if v is None else str(v)[:60]) for s, v in (d.get("says") or {}).items()}}
+                          "says": {str(s): (v if v is None or isinstance(v, (int, float)) else str(v)[:60]) for s, v in (d.get("says") or {}).items()}}
                          for d in (x.get("differences") or [])[:100]]}
         for k, x in (idx["cross"] or {}).items()]
     return {"generated": idx.get("generated"), "leagues": leagues, "rejects": rejects, "rejects_total": idx.get("rejects_total"), "current": idx.get("current"),

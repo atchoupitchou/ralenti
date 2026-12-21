@@ -357,7 +357,23 @@ def cross_block(ix: dict) -> str:
         return ""
     if not cross:
         return '<div class="card rej"><h3>Croisement des sources</h3><p class="none">Aucune compétition n’est encore lue dans plusieurs sources.</p></div>'
-    cross = sorted(cross, key=lambda x: (-x["n"], x["name"].lower()))
+    alone = [x for x in cross if not x.get("read", True)]  # the second source is not read yet: nothing to compare
+    cross = sorted((x for x in cross if x.get("read", True)), key=lambda x: (-x["n"], x["name"].lower()))
+
+    def when(v, ref=None) -> str:
+        """A kick-off in seconds, in Paris time; with its day when it is not the day of the line."""
+        t = dt.datetime.fromtimestamp(v, dt.timezone.utc).astimezone(PARIS)
+        hour = "%d\u00a0h\u00a0%02d" % (t.hour, t.minute)
+        return hour if ref is None or t.date() == ref else "%02d/%02d à %s" % (t.day, t.month, hour)
+
+    def said(kind, v, ref) -> str:
+        if v is None:
+            return "absent"
+        if kind in ("absent", "heure") and isinstance(v, (int, float)):
+            return when(v, ref)
+        if kind == "club":
+            return "club inconnu de nos tables" if v == "club not in our tables" else e(str(v))
+        return e(str(v))
     total = sum(x["n"] for x in cross)
     tr = lambda x: (f'<tr><th title="{e(", ".join(x["sources"]))}">{e(x["name"])}</th><td>{n(x["games"])}</td><td>{n(x["confirmed"])}</td><td>{n(x["single"])}</td>'
                     f'<td>{"<span class=fa>%d</span>" % x["n"] if x["n"] else "<span>0</span>"}</td></tr>')
@@ -371,14 +387,11 @@ def cross_block(ix: dict) -> str:
     items = []
     for x in hot:
         for d in x["differences"]:
-            day = ""
-            if d.get("kickoff"):
-                try:
-                    t = paris(d["kickoff"])
-                    day = " · %02d/%02d" % (t.day, t.month)
-                except ValueError:
-                    pass
-            says = " · ".join(f'{e(s)}\u00a0: {e(v) if v is not None else "absent"}' for s, v in d["says"].items())
+            day, ref = "", None
+            if isinstance(d.get("kickoff"), (int, float)):
+                ref = dt.datetime.fromtimestamp(d["kickoff"], dt.timezone.utc).astimezone(PARIS).date()
+                day = " · %02d/%02d" % (ref.day, ref.month)
+            says = " · ".join(f'{e(s)}\u00a0: {said(d["kind"], v, ref)}' for s, v in d["says"].items())
             items.append(f'<li><b>{e(x["name"])}</b>{day} · {e(d["game"])} · <em>{e(KINDS.get(d["kind"], d["kind"] or "?"))}</em>{" · " + says if says else ""}</li>')
     if items:
         label = f"Voir les {n(len(items))}" + (f" premiers ({n(total)} en tout)" if total > len(items) else "")
@@ -386,10 +399,18 @@ def cross_block(ix: dict) -> str:
         lst = f'<ul>{"".join(items[:3])}</ul>{more}'
     else:
         lst = ""
-    title = f'Croisement des sources · {n(total)} écart{"s" if total > 1 else ""}' if total else "Croisement des sources · aucun écart"
+    if not cross:
+        title = "Croisement des sources"
+        body = '<p class="none">Aucune compétition n’est encore lue dans deux sources.</p>'
+    else:
+        title = f'Croisement des sources · {n(total)} écart{"s" if total > 1 else ""}' if total else "Croisement des sources · aucun écart"
+    if alone:
+        k = len(alone)
+        lst += (f'<p class="note">{n(k)} compétition{"s" if k > 1 else ""} lue{"s" if k > 1 else ""} dans une seule source pour l’instant\u00a0: '
+                f'{e(", ".join(sorted(x["name"] for x in alone)))}.</p>')
     srcs = sorted({s for x in cross for s in x["sources"]})
     note = ("le calendrier de chaque compétition lu dans plusieurs sources, une semaine de part et d’autre"
-            + (" · sources : " + e(", ".join(srcs)) if srcs else ""))
+            + (" · sources : " + e(", ".join(srcs)) if srcs else "") + " · heures de Paris")
     return f'<div class="card rej idx cross"><h3>{title}</h3><p class="note">{note}</p>{body}{lst}</div>'
 
 
