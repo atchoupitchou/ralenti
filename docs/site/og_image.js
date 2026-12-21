@@ -32,6 +32,7 @@ h1 em { font-style: normal; color: #B6F000; }
 :lang(el) .url { font-family: "Fira Sans", sans-serif; }
 :lang(th) h1 { font-family: "Big Shoulders", "Noto Sans Thai", sans-serif; font-weight: 800; font-size: 60px; line-height: 1.25; }
 :lang(ja) h1 { font-family: "Big Shoulders", "Noto Sans JP", sans-serif; line-height: 1.2; word-break: auto-phrase; }
+:lang(zh-Hant) h1 { font-family: "Big Shoulders", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.25; letter-spacing: 0; font-size: 64px; word-break: keep-all; }
 :lang(vi) h1 { font-size: 68px; line-height: 1.05; }
 :lang(ar) h1 { left: auto; right: 64px; line-height: 1.3; letter-spacing: 0; }
 :lang(ar) .brand { left: auto; right: 64px; }

@@ -2258,9 +2258,9 @@ $sitebar
     <h2>$mp_t</h2>
     <p class="measure muted">$mp</p>
     <div class="three">
-      <figure><img class="shot" src="${shots}explorer_coupe.jpg" alt="" loading="lazy" width="960" height="600"><figcaption>$mp_cap1</figcaption></figure>
-      <figure><img class="shot" src="${shots}explorer_match.jpg" alt="" loading="lazy" width="960" height="600"><figcaption>$mp_cap2</figcaption></figure>
-      <figure><img class="shot" src="${shots}explorer_combat.jpg" alt="" loading="lazy" width="960" height="600"><figcaption>$mp_cap3</figcaption></figure>
+      <figure><img class="shot" src="${shots_exp}explorer_coupe.jpg" alt="" loading="lazy" width="960" height="600"><figcaption>$mp_cap1</figcaption></figure>
+      <figure><img class="shot" src="${shots_exp}explorer_match.jpg" alt="" loading="lazy" width="960" height="600"><figcaption>$mp_cap2</figcaption></figure>
+      <figure><img class="shot" src="${shots_exp}explorer_combat.jpg" alt="" loading="lazy" width="960" height="600"><figcaption>$mp_cap3</figcaption></figure>
     </div>
     <div class="actions"><a class="btn" href="match/">$mp_btn</a></div>
   </section>
@@ -2703,7 +2703,10 @@ def shots_of(lang: str, kind: str = "shots") -> str:
     """The folder of a language's screenshots (assets/<lang>/), or its share picture's code (assets/og-<lang>.jpg):
     the English ones until the language has its own."""
     code = lang.lower()
-    have = (OUT / "assets" / f"og-{code}.jpg").exists() if kind == "og" else (OUT / "assets" / code / "accueil.jpg").exists()
+    # "explorer": the three Explorer captures come from the match pages, which a language may not have yet
+    # (Traditional Chinese, 21 Dec 2026): its TV captures are then its own and these stay the English ones.
+    have = ((OUT / "assets" / f"og-{code}.jpg").exists() if kind == "og" else
+            (OUT / "assets" / code / ("explorer_match.jpg" if kind == "explorer" else "accueil.jpg")).exists())
     return code if have else "en"
 
 
@@ -2812,7 +2815,7 @@ def build() -> list[Path]:
         foot, foot_css = sitefoot.site_foot(lang, up)
         html = PAGE.substitute(
             dict(strings, open_src=open_source(strings["open_src"]), nv_t=news_texts.UI[lang][0], nv_lead=news_texts.UI[lang][1], nv_list=news_list(lang)), sitebar=bar, sitebar_css=bar_css, suggest=sg, suggest_css=sg_css, sitefoot=foot, sitefoot_css=foot_css, code=lang, current="BR" if lang == "pt-BR" else lang.upper(),
-            og_locale=OG_LOCALE[lang], og_code=shots_of(lang, "og"), self=path(lang), vpn_self=path(sitebar.VPN_FROM.get(lang, lang)), up=up, shots=f"{up}assets/{shots_of(lang)}/", alternates=alternates,
+            og_locale=OG_LOCALE[lang], og_code=shots_of(lang, "og"), self=path(lang), vpn_self=path(sitebar.VPN_FROM.get(lang, lang)), up=up, shots=f"{up}assets/{shots_of(lang)}/", shots_exp=f"{up}assets/{shots_of(lang, 'explorer')}/", alternates=alternates,
             redirect=redirect, version_js=json.dumps(strings["version"], ensure_ascii=False),
             chips=chips, coverage=coverage, device_css=DEVICE_CSS, jsonld=structured_data(lang, strings))
         html = latin_name(rtl_html(html, lang), lang)
