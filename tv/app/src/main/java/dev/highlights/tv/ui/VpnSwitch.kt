@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -109,13 +111,16 @@ fun CountryScreen(state: UiState, onScope: (Boolean) -> Unit, onOffers: () -> Un
                 Spacer(Modifier.height(14.dp))
                 Text(stringResource(R.string.country_more).caps(), fontFamily = Condensed, fontSize = 20.sp,
                     color = Color.White, letterSpacing = 0.8.sp)
-                Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                // The tiles share the tallest one's height: a long name takes two lines (Greek « Ηνωμένες Πολιτείες »
+                // was cut after its first word, UX on the Fire TV Stick, 21 Dec 2026).
+                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     best.forEachIndexed { i, (cc, n) ->
                         // Information only: the switch happens in the VPN app.
-                        Column(Modifier.width(160.dp).background(if (i == 0) PanelHi else Panel, RoundedCornerShape(14.dp))
+                        Column(Modifier.width(160.dp).fillMaxHeight().background(if (i == 0) PanelHi else Panel, RoundedCornerShape(14.dp))
                             .padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(flag(cc), fontSize = 20.sp)
-                            Text(ctx.countryName(cc), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                            Text(ctx.countryName(cc), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 2,
+                                lineHeight = 19.sp, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                             Text("+" + pluralStringResource(R.plurals.games, n, n), color = if (i == 0) Accent else Muted, fontSize = 13.sp)
                         }
                     }
