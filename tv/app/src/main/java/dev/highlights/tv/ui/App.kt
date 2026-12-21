@@ -21,10 +21,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.highlights.tv.AppViewModel
 import dev.highlights.tv.Launcher
 import dev.highlights.tv.R
+import dev.highlights.tv.data.HomeRows
 import dev.highlights.tv.data.Match
 import dev.highlights.tv.data.Ranking
 import dev.highlights.tv.data.Video
 import dev.highlights.tv.data.availableIn
+import dev.highlights.tv.data.passes
 
 sealed interface Screen {
     data object Home : Screen
@@ -90,6 +92,13 @@ fun App(vm: AppViewModel) {
         } else Launcher.play(ctx, v.id, state.prefs.player, account = state.prefs.player == "youtube")
     }
 
+    /** The version of [n] the built-in player would show after [v]: the same channel and length when it has it. */
+    fun pickFor(n: Match, v: Video, stats: Map<Pair<String, String>, dev.highlights.tv.data.SourceStat>): Video? {
+        val ok = Ranking.rankedVideos(n, state.prefs.copy(format = v.fmt), state.country, stats)
+            .filter { it.availableIn(state.country) != false && vm.embed.shouldTry(it) }
+        return ok.firstOrNull { it.src == v.src && it.fmt == v.fmt } ?: ok.firstOrNull()
+    }
+
     /**
      * What plays after [m]: the previous game of the same league (the feed is newest first), in a
      * version the built-in player can show, so the evening goes on without leaving the app.
@@ -99,15 +108,27 @@ fun App(vm: AppViewModel) {
         val feed = state.feed ?: return null
         if (state.prefs.player != "auto") return null
         val stats = Ranking.statsIndex(feed)
-        val prefs = state.prefs.copy(format = v.fmt)
         val later = feed.matches.filter { it.league == m.league }.dropWhile { it.id != m.id }.drop(1)
-        for (n in later) {
-            val ok = Ranking.rankedVideos(n, prefs, state.country, stats)
-                .filter { it.availableIn(state.country) != false && vm.embed.shouldTry(it) }
-            val pick = ok.firstOrNull { it.src == v.src && it.fmt == v.fmt } ?: ok.firstOrNull() ?: continue
-            return n to pick
-        }
+        for (n in later) return n to (pickFor(n, v, stats) ?: continue)
         return null
+    }
+
+    /**
+     * The end of a video (the user, 22 Dec 2026): the games of the same day, then the week's most watched, both in
+     * the followed leagues. By views, never by score: nothing here tells how a game went.
+     */
+    fun endCards(m: Match, v: Video): Pair<List<EndCard>, List<EndCard>> {
+        val feed = state.feed ?: return emptyList<EndCard>() to emptyList()
+        val stats = Ranking.statsIndex(feed)
+        val names = feed.leagues.associate { it.key to it.name }
+        val zone = java.util.TimeZone.getDefault()
+        fun day(x: Match) = (x.date * 1000 + zone.getOffset(x.date * 1000)) / 86_400_000
+        val pool = feed.matches.filter { it.id != m.id && it.league in state.prefs.leagues && it.passes(state.prefs.clubs) }
+        fun cards(l: List<Match>) = l.mapNotNull { n -> pickFor(n, v, stats)?.let { EndCard(n, it, names[n.league] ?: "") } }
+        val same = cards(pool.filter { day(it) == day(m) })
+        val week = cards(pool.filter { it.date >= System.currentTimeMillis() / 1000 - HomeRows.WEEK }
+            .sortedByDescending { n -> n.videos.maxOfOrNull { it.views ?: 0L } ?: 0L }.take(12))
+        return same to week
     }
 
     val actions = Actions(
@@ -172,6 +193,13 @@ fun App(vm: AppViewModel) {
                     val v = m?.videos?.find { it.id == s.videoId }
                     if (m == null || v == null) pop() else key(v.id) {
                         val next = remember(v.id, state.feed) { nextAfter(m, v) }
+                        val end = remember(v.id, state.feed) { endCards(m, v) }
+                        // The game's versions that play here, in the order of its page; the first other one the
+                        // built-in player can show is what the bar offers when this one is slow to come.
+                        val ranked = remember(v.id, state.feed) {
+                            Ranking.rankedVideos(m, state.prefs, state.country, state.feed?.let { Ranking.statsIndex(it) }.orEmpty())
+                                .filter { it.id == v.id || it.availableIn(state.country) != false }
+                        }
                         // After a chain, the versions page of the first game means nothing: home, on the last one.
                         fun close() {
                             if (stack.last() != s) return
@@ -225,6 +253,14 @@ fun App(vm: AppViewModel) {
                                         Launcher.play(ctx, v.id, "youtube")
                                     }
                                 }
+                            },
+                            versions = ranked.map { Version(it, state.feed?.sources?.get(it.src), state.feed?.languages?.get(it.lang) ?: it.lang.uppercase()) },
+                            onVersion = { o -> if (stack.last() == s) stack = stack.dropLast(1) + Screen.Player(m.id, o.id, chained = s.chained) },
+                            slowOther = ranked.firstOrNull { it.id != v.id && it.embed && vm.embed.shouldTry(it) },
+                            sameDay = end.first, mostWatched = end.second,
+                            leagueName = { k -> state.feed?.leagues?.firstOrNull { it.key == k }?.name ?: "" },
+                            onPick = { nm, nv ->
+                                if (stack.last() == s) { lastMatchId = nm.id; stack = stack.dropLast(1) + Screen.Player(nm.id, nv.id, chained = true) }
                             },
                             onNext = ::goNext,
                             onClose = ::close)

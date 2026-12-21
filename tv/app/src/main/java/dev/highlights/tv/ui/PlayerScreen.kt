@@ -104,12 +104,26 @@ fun PlayerScreen(
     subtitles: Boolean = false,
     language: String = "en",
     onSubtitles: (Boolean) -> Unit = {},
+    /**
+     * The bar's second line (the user, 22 Dec 2026). [versions]: this game's versions that play here, this one
+     * included, each with its channel and its language's name; [onVersion] plays another one from its start.
+     * [slowOther]: the version the bar offers when no picture has come after [SLOW_MS].
+     */
+    versions: List<Version> = emptyList(),
+    onVersion: (Video) -> Unit = {},
+    slowOther: Video? = null,
+    /** The end of the video: the games of the same day and the week's most watched, in the followed leagues. */
+    sameDay: List<EndCard> = emptyList(),
+    mostWatched: List<EndCard> = emptyList(),
+    onPick: (Match, Video) -> Unit = { _, _ -> },
+    leagueName: (String) -> String = { "" },
 ) {
     val failed by rememberUpdatedState(onFailed)
     val playingCb by rememberUpdatedState(onPlaying)
     val closeCb by rememberUpdatedState(onClose)
     val nextCb by rememberUpdatedState(onNext)
-    val hasNext by rememberUpdatedState(next != null)
+    val hasNext by rememberUpdatedState(next != null || sameDay.isNotEmpty() || mostWatched.isNotEmpty())
+    val versionCb by rememberUpdatedState(onVersion)
 
     var ready by remember { mutableStateOf(false) }
     var started by remember { mutableStateOf(false) }    // first frame shown: our cover goes away
@@ -129,9 +143,10 @@ fun PlayerScreen(
     var wantQ by remember { mutableStateOf(quality) }
     var playingQ by remember { mutableStateOf<String?>(null) }
     var availableQ by remember { mutableStateOf(emptyList<String>()) }
-    // The remote's focus: 0 the video, 1 the definition pill (Down), 2 its list (OK on the pill).
+    // The remote's focus: 0 the video (the timeline), 1 the pills of the second line (Down), 2 a pill's list (OK).
     var qFocus by remember { mutableIntStateOf(0) }
     var qIndex by remember { mutableIntStateOf(0) }
+    var pillAt by remember { mutableIntStateOf(0) }
     val steps = listOf("auto") + availableQ
     fun currentStep(): Int = steps.indexOf(wantQ).takeIf { it >= 0 }
         ?: steps.indexOfFirst { it != "auto" && QUALITIES.indexOf(it) >= QUALITIES.indexOf(wantQ) }.takeIf { it >= 0 }
@@ -143,6 +158,18 @@ fun PlayerScreen(
     val stutterCb by rememberUpdatedState(onStutter)
     val stutterOk by rememberUpdatedState(stutterOffer)
     var wantCC by remember { mutableStateOf(subtitles) }
+    // Subtitles: the tracks YouTube gives for this video and the one showing (read in its frame; none in the store
+    // edition, whose list is then Off and On). Speed: the rates YouTube gives; each video starts at 1×.
+    var ccTracks by remember { mutableStateOf(emptyList<CcTrack>()) }
+    var ccNow by remember { mutableStateOf("") }
+    var rates by remember { mutableStateOf(listOf(1.0)) }
+    var rate by remember { mutableStateOf(1.0) }
+    // No picture after SLOW_MS: the bar offers another version, and the loading goes on.
+    var slow by remember { mutableStateOf(false) }
+    // The end: which card has the focus, and whether the countdown still runs (any key stops it).
+    var endRow by remember { mutableIntStateOf(0) }
+    var endCol by remember { mutableIntStateOf(0) }
+    var counting by remember { mutableStateOf(true) }
     val subtitlesCb by rememberUpdatedState(onSubtitles)
     var seekTick by remember { mutableIntStateOf(0) }
 
@@ -184,6 +211,19 @@ fun PlayerScreen(
                     0 -> { done = true; if (hasNext) { ended = true; js("p.stopVideo()") } else closeCb() }
                 }
             }
+            @JavascriptInterface fun rates(list: String) = main.post {
+                rates = list.split(",").mapNotNull { it.toDoubleOrNull() }.filter { it > 0 }.distinct().sorted().ifEmpty { listOf(1.0) }
+            }
+            /** From YouTube's frame: the subtitle tracks ("code|kind<TAB>name" a line) and the one showing ("" for none). */
+            @JavascriptInterface fun tracks(list: String, now: String) = main.post {
+                ccTracks = list.split("\n").mapNotNull { l ->
+                    val (id, name) = l.split("\t").let { if (it.size == 2) it else return@mapNotNull null }
+                    if (!Regex("[A-Za-z0-9_-]{1,20}\\|[a-z]{0,10}").matches(id)) return@mapNotNull null
+                    val auto = id.endsWith("|asr")
+                    CcTrack(id, (if (auto) name.replace(Regex("\\s*[(（][^()（）]*[)）]\\s*$"), "") else name).take(60), auto)
+                }
+                ccNow = now
+            }
             @JavascriptInterface fun time(p: Double, d: Double) = main.post { pos = p; if (d > 0) dur = d }
             @JavascriptInterface fun error(code: Int) = main.post { fail() }
             /** From YouTube's frame: the definition playing and the ones this video has (best first). */
@@ -219,6 +259,7 @@ fun PlayerScreen(
         delay(10_000); if (!ready) fail()
         delay(15_000); if (!started) fail()
     }
+    LaunchedEffect(Unit) { delay(SLOW_MS); if (!started && !done && slowOther != null) slow = true }
 
     // Pause when the TV leaves the app (home button, input switch).
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -249,7 +290,7 @@ fun PlayerScreen(
     }
 
     BackHandler {
-        when (qFocus) {
+        when (if (ended) 0 else qFocus) {
             2 -> qFocus = 1
             1 -> qFocus = 0
             else -> { done = true; onClose() }
@@ -297,6 +338,47 @@ fun PlayerScreen(
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
 
+    // The second line: language (another video of the game), subtitles, definition (not in the store edition, where
+    // nothing may reach into YouTube's frame), speed.
+    val pills = remember { listOfNotNull(PILL_LANG, PILL_CC, PILL_Q.takeIf { !dev.highlights.tv.STORE }, PILL_SPEED) }
+    val offText = stringResource(R.string.player_cc_off)
+    val onText = stringResource(R.string.player_cc_on)
+    val autoText = stringResource(R.string.player_cc_auto)
+    // The app's language first, as YouTube names them.
+    val ccSorted = remember(ccTracks, language) { ccTracks.sortedByDescending { it.id.startsWith(language) } }
+    fun choices(pill: Int): List<Choice> = when (pill) {
+        PILL_LANG -> versions.map { Choice(listOfNotNull(it.language, it.source?.let { s -> s.short ?: s.name }).joinToString(" · "),
+            formatDuration(it.video.dur).ifEmpty { null }) }
+        PILL_CC -> listOf(Choice(offText)) + (ccSorted.map { Choice(it.name, autoText.takeIf { _ -> it.auto }) }.ifEmpty { listOf(Choice(onText)) })
+        PILL_Q -> steps.map { Choice(if (it == "auto") qualityText("auto", playingQ.takeIf { wantQ == "auto" }) ?: "Auto" else qualityLabel(it)) }
+        else -> rates.map { Choice(rateLabel(it)) }
+    }
+    fun current(pill: Int): Int = when (pill) {
+        PILL_LANG -> versions.indexOfFirst { it.video.id == video.id }
+        PILL_CC -> when { !wantCC -> 0; ccSorted.isEmpty() -> 1; else -> ccSorted.indexOfFirst { it.id == ccNow } + 1 }
+        PILL_Q -> currentStep()
+        else -> rates.indexOf(rate)
+    }
+    fun value(pill: Int): String = when (pill) {
+        PILL_LANG -> versions.firstOrNull { it.video.id == video.id }?.language ?: video.lang.uppercase()
+        PILL_CC -> if (!wantCC) offText else ccSorted.firstOrNull { it.id == ccNow }?.name ?: onText
+        PILL_Q -> qualityText(wantQ, playingQ) ?: "Auto"
+        else -> rateLabel(rate)
+    }
+    fun choose(pill: Int, i: Int) {
+        when (pill) {
+            PILL_LANG -> versions.getOrNull(i)?.takeIf { it.video.id != video.id }?.let { done = true; versionCb(it.video) }
+            // For this video only: Settings keeps its own yes or no (the remote's CC key changes that one).
+            PILL_CC -> when {
+                i == 0 -> { wantCC = false; js("setCC(false)") }
+                ccSorted.isEmpty() -> { wantCC = true; js("setCC(true)") }
+                else -> ccSorted.getOrNull(i - 1)?.let { wantCC = true; ccNow = it.id; js("setTrack('${it.id}')") }
+            }
+            PILL_Q -> steps.getOrNull(i)?.takeIf { it != wantQ }?.let { wantQ = it; js("setQ('$it')"); stutter.reset() }
+            else -> rates.getOrNull(i)?.let { rate = it; js("setRate($it)"); stutter.reset() }
+        }
+    }
+
     // Controls show on any key, then hide 3 s later while playing.
     var showControls by remember { mutableStateOf(true) }
     LaunchedEffect(lastKey, playing) {
@@ -324,25 +406,44 @@ fun PlayerScreen(
                     if (next != null) { done = true; onNext() }
                     return@onPreviewKeyEvent true
                 }
-                if (ended) return@onPreviewKeyEvent when (code) {
-                    KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER,
-                    KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, KeyEvent.KEYCODE_MEDIA_PLAY -> {
-                        // The OK that just paused the last seconds may repeat: not a "play now" yet.
-                        if (lastKey - lastToggle > 400) onNext()
-                        true
+                if (ended) {
+                    // The end's two rows: the arrows move between the cards, OK plays one, Back returns to the game.
+                    // The first key stops the countdown of the first card.
+                    val rows = endRows(next, sameDay, mostWatched, leagueName)
+                    val wasCounting = counting
+                    counting = false
+                    return@onPreviewKeyEvent when (code) {
+                        KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER,
+                        KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, KeyEvent.KEYCODE_MEDIA_PLAY -> {
+                            // The OK that just paused the last seconds may repeat: not a "play now" yet.
+                            if (lastKey - lastToggle > 400) {
+                                lastToggle = lastKey
+                                if (wasCounting && next != null && endRow == 0 && endCol == 0) onNext()
+                                else rows.getOrNull(endRow)?.cards?.getOrNull(endCol)?.let { onPick(it.match, it.video) }
+                            }
+                            true
+                        }
+                        KeyEvent.KEYCODE_DPAD_LEFT -> { endCol = (endCol - 1).coerceAtLeast(0); true }
+                        KeyEvent.KEYCODE_DPAD_RIGHT -> { endCol = (endCol + 1).coerceAtMost((rows.getOrNull(endRow)?.cards?.lastIndex ?: 0).coerceAtLeast(0)); true }
+                        KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> {
+                            endRow = (endRow + if (code == KeyEvent.KEYCODE_DPAD_UP) -1 else 1).coerceIn(0, (rows.lastIndex).coerceAtLeast(0))
+                            endCol = endCol.coerceAtMost((rows.getOrNull(endRow)?.cards?.lastIndex ?: 0).coerceAtLeast(0))
+                            true
+                        }
+                        KeyEvent.KEYCODE_BACK -> false
+                        else -> true
                     }
-                    KeyEvent.KEYCODE_BACK -> false
-                    else -> true
                 }
                 val ok = code == KeyEvent.KEYCODE_DPAD_CENTER || code == KeyEvent.KEYCODE_ENTER || code == KeyEvent.KEYCODE_NUMPAD_ENTER
-                // The definition's list: Up and Down choose, OK applies to this video, Back closes (BackHandler).
+                // A pill's list: Up and Down choose, OK applies, Back closes (BackHandler).
+                val pill = pills.getOrElse(pillAt) { PILL_LANG }
                 if (qFocus == 2) return@onPreviewKeyEvent when {
                     code == KeyEvent.KEYCODE_DPAD_UP -> { qIndex = (qIndex - 1).coerceAtLeast(0); true }
-                    code == KeyEvent.KEYCODE_DPAD_DOWN -> { qIndex = (qIndex + 1).coerceAtMost(steps.lastIndex); true }
+                    code == KeyEvent.KEYCODE_DPAD_DOWN -> { qIndex = (qIndex + 1).coerceAtMost(choices(pill).lastIndex); true }
                     ok -> {
                         if (lastKey - lastToggle > 400) {
                             lastToggle = lastKey
-                            steps.getOrNull(qIndex)?.takeIf { it != wantQ }?.let { wantQ = it; js("setQ('$it')"); stutter.reset() }
+                            choose(pill, qIndex)
                             qFocus = 0
                         }
                         true
@@ -357,7 +458,7 @@ fun PlayerScreen(
                         if (lastKey - lastToggle > 400) {
                             lastToggle = lastKey
                             // On the pill, OK opens the list; on the video it pauses.
-                            if (ok && qFocus == 1) { qIndex = currentStep(); qFocus = 2 }
+                            if (ok && qFocus == 1) { if (choices(pill).size > 1) { qIndex = current(pill).coerceAtLeast(0); qFocus = 2 } }
                             else js(if (playing) "p.pauseVideo()" else "p.playVideo()")
                         }
                         true
@@ -370,17 +471,22 @@ fun PlayerScreen(
                     }
                     KeyEvent.KEYCODE_MEDIA_PLAY -> { js("p.playVideo()"); true }
                     KeyEvent.KEYCODE_MEDIA_PAUSE -> { js("p.pauseVideo()"); true }
-                    // Seeking works from the pill too, and the focus goes back to the video.
-                    KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_MEDIA_REWIND -> { qFocus = 0; nudge(-1, e.nativeKeyEvent.repeatCount > 0); true }
-                    KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> { qFocus = 0; nudge(1, e.nativeKeyEvent.repeatCount > 0); true }
-                    // Down lights the definition pill, and changes nothing by itself (the user, 21 Dec 2026: Up and
+                    // On the pills, Left and Right go from one to the next; the remote's own rewind and forward keys
+                    // always seek.
+                    KeyEvent.KEYCODE_DPAD_LEFT -> { if (qFocus == 1) pillAt = (pillAt - 1).coerceAtLeast(0) else nudge(-1, e.nativeKeyEvent.repeatCount > 0); true }
+                    KeyEvent.KEYCODE_DPAD_RIGHT -> { if (qFocus == 1) pillAt = (pillAt + 1).coerceAtMost(pills.lastIndex) else nudge(1, e.nativeKeyEvent.repeatCount > 0); true }
+                    KeyEvent.KEYCODE_MEDIA_REWIND -> { qFocus = 0; nudge(-1, e.nativeKeyEvent.repeatCount > 0); true }
+                    KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> { qFocus = 0; nudge(1, e.nativeKeyEvent.repeatCount > 0); true }
+                    // Down lights the second line, and changes nothing by itself (the user, 21 Dec 2026: Up and
                     // Down used to change the definition, and a stray press froze the video while it reloaded).
-                    // availableQ stays empty in the store edition (nothing in YouTube's frame tells it): no pill.
-                    KeyEvent.KEYCODE_DPAD_DOWN -> { if (steps.size > 1 && e.nativeKeyEvent.repeatCount == 0) qFocus = 1; true }
-                    // Up: back to the video; or, while the bar offers it, on to the YouTube app.
+                    KeyEvent.KEYCODE_DPAD_DOWN -> { if (started && e.nativeKeyEvent.repeatCount == 0) qFocus = 1; true }
+                    // Up: back to the timeline; or, while the bar offers it, another version (the video is slow to
+                    // come) or the YouTube app (the picture stutters).
                     KeyEvent.KEYCODE_DPAD_UP -> {
                         if (qFocus == 1) qFocus = 0
-                        else if (offer && e.nativeKeyEvent.repeatCount == 0) { offer = false; done = true; stutterCb(true) }
+                        else if (e.nativeKeyEvent.repeatCount > 0) Unit
+                        else if (slow && !started && slowOther != null) { done = true; versionCb(slowOther) }
+                        else if (offer) { offer = false; done = true; stutterCb(true) }
                         true
                     }
                     else -> false
@@ -397,55 +503,143 @@ fun PlayerScreen(
                     Text(versus(match, "–"), fontFamily = Condensed, fontSize = 26.sp, color = Color.White)
                     Text(stringResource(R.string.player_loading), fontSize = 14.sp, color = Muted)
                 }
+                // The loading goes on; Up plays the other version.
+                val other = versions.firstOrNull { it.video.id == slowOther?.id }
+                if (slow && other != null) Text(stringResource(R.string.player_slow,
+                        listOfNotNull(other.source?.let { it.short ?: it.name }, other.language).joinToString(" · ")),
+                    fontSize = 18.sp, color = Accent, fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 76.dp))
             }
         }
 
         // Covers YouTube's end screen (suggestions, sometimes spoilers) with what comes next.
-        if (ended && next != null) UpNext(next, onGo = { nextCb() })
+        if (ended) EndScreen(match, endRows(next, sameDay, mostWatched, leagueName), endRow, endCol,
+            countdown = counting && next != null, onGo = { nextCb() })
 
         // Paused: no ▶ of ours in the middle, YouTube shows its own (the user, 10 Dec 2026); ours is in the bar.
 
         AnimatedVisibility(!ended && started && (showControls || !playing || qFocus > 0 || offer), enter = fadeIn(), exit = fadeOut(),
             modifier = Modifier.align(Alignment.BottomCenter)) {
             Controls(match, source, playing, scrub ?: pos, dur, seeking = scrub != null,
-                quality = if (dev.highlights.tv.STORE) null else qualityText(wantQ, playingQ), qFocus = qFocus, offer = offer)
+                pills = pills.map { pillTitle(it) to value(it) }, pillAt = pillAt, qFocus = qFocus, offer = offer,
+                versionsList = pills.getOrNull(pillAt) == PILL_LANG)
         }
-        // Above the pill, inside our bar's shade: never over YouTube's own row at the bottom.
-        if (!ended && started && qFocus == 2) QualityList(steps, qIndex, currentStep(), playingQ.takeIf { wantQ == "auto" },
-            Modifier.align(Alignment.BottomEnd).padding(end = 48.dp, bottom = 146.dp))
+        // Above the pills, inside our bar's shade: never over YouTube's own row at the bottom.
+        if (!ended && started && qFocus == 2) {
+            val pill = pills.getOrElse(pillAt) { PILL_LANG }
+            ChoiceList(
+                title = when (pill) {
+                    PILL_LANG -> stringResource(R.string.player_versions_title)
+                    PILL_CC -> stringResource(R.string.subtitles_title) + " · " + stringResource(R.string.player_cc_source)
+                    else -> pillTitle(pill)
+                },
+                choices = choices(pill), index = qIndex, current = current(pill),
+                foot = if (pill == PILL_LANG) null else stringResource(R.string.quality_this_video),
+                wide = pill == PILL_LANG || pill == PILL_CC,
+                modifier = Modifier.align(Alignment.BottomStart).padding(start = 48.dp, bottom = 218.dp))
+        }
     }
 }
 
+/** A version of the game in the bar's list: the video, its channel, its language as the feed names it. */
+data class Version(val video: Video, val source: SourceInfo?, val language: String)
+
+/** A card of the end's rows: the game, the version that would play, the league's name. */
+data class EndCard(val match: Match, val video: Video, val league: String)
+
+internal data class CcTrack(val id: String, val name: String, val auto: Boolean)
+internal data class Choice(val label: String, val detail: String? = null)
+
+internal const val PILL_LANG = 0
+internal const val PILL_CC = 1
+internal const val PILL_Q = 2
+internal const val PILL_SPEED = 3
+
+/**
+ * No picture after this long: the bar offers another version (UX's mock-up, 22 Dec 2026). Provisional: to be set just
+ * above a normal start once measured cold and warm on the Philips and the Fire TV Stick.
+ */
+internal const val SLOW_MS = 6_000L
+
+/** "1×", "1.25×" ("1,25×" where the language writes a comma), in Latin digits. */
+internal fun rateLabel(r: Double): String {
+    val sep = java.text.DecimalFormatSymbols.getInstance().decimalSeparator.takeIf { it == ',' } ?: '.'
+    return java.math.BigDecimal.valueOf(r).stripTrailingZeros().toPlainString().replace('.', sep) + "×"
+}
+
 @Composable
-private fun UpNext(next: Triple<Match, Video, SourceInfo?>, onGo: () -> Unit) {
-    val (m, v, src) = next
+private fun pillTitle(pill: Int): String = stringResource(when (pill) {
+    PILL_LANG -> R.string.lang_t
+    PILL_CC -> R.string.subtitles_title
+    PILL_Q -> R.string.quality_title
+    else -> R.string.player_speed
+})
+
+internal data class EndRow(val sameDay: Boolean, val cards: List<EndCard>)
+
+/** The end's rows: what follows first in "the same day", then the week's most watched; no game twice. */
+internal fun endRows(next: Triple<Match, Video, SourceInfo?>?, sameDay: List<EndCard>, mostWatched: List<EndCard>,
+                     league: (String) -> String): List<EndRow> {
+    val first = (listOfNotNull(next?.let { (m, v, _) -> EndCard(m, v, league(m.league)) }) +
+        sameDay.filter { it.match.id != next?.first?.id }).take(END_CARDS)
+    val second = mostWatched.filter { c -> first.none { it.match.id == c.match.id } }.take(END_CARDS)
+    return listOf(EndRow(true, first), EndRow(false, second)).filter { it.cards.isNotEmpty() }
+}
+
+private const val END_CARDS = 4
+
+/**
+ * Covers YouTube's end screen (suggestions, sometimes spoilers) with ours: the games of the same day, the first one
+ * with the countdown of "up next", and the week's most watched. No score, no thumbnail.
+ */
+@Composable
+private fun EndScreen(match: Match, rows: List<EndRow>, row: Int, col: Int, countdown: Boolean, onGo: () -> Unit) {
     var left by remember { mutableStateOf(UP_NEXT_SECONDS) }
-    LaunchedEffect(Unit) {
+    LaunchedEffect(countdown) {
+        if (!countdown) return@LaunchedEffect
         while (left > 0) { delay(1_000); left-- }
         onGo()
     }
-    Box(Modifier.fillMaxSize().background(Bg), contentAlignment = Alignment.Center) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(stringResource(R.string.up_next).caps(), fontSize = 15.sp, color = Accent, letterSpacing = 2.sp)
-            Text(versus(m, "–"), fontFamily = Condensed, fontSize = 40.sp, color = Color.White,
-                maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(listOfNotNull(src?.let { it.short ?: it.name }, formatDuration(v.dur).ifEmpty { null }).joinToString(" · "),
-                fontSize = 16.sp, color = Muted)
-            Box(Modifier.padding(top = 18.dp).size(width = 320.dp, height = 5.dp).clip(RoundedCornerShape(3.dp))
-                .background(Color.White.copy(alpha = 0.2f))) {
-                Box(Modifier.fillMaxWidth((UP_NEXT_SECONDS - left).toFloat() / UP_NEXT_SECONDS).height(5.dp).background(Accent))
+    val ctx = LocalContext.current
+    Column(Modifier.fillMaxSize().background(Bg).padding(horizontal = 48.dp, vertical = 36.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Text(stringResource(R.string.end_done, versus(match, "–")), fontFamily = Condensed, fontSize = 26.sp, color = Color.White,
+            maxLines = 1, overflow = TextOverflow.Ellipsis)
+        rows.forEachIndexed { r, (sameDay, cards) ->
+            Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(if (sameDay) R.string.end_same_day else R.string.end_most_watched).caps(), fontSize = 15.sp,
+                    color = Accent, letterSpacing = 2.sp)
+                Text("· " + if (sameDay) ctx.dayLabel(match.date) else stringResource(R.string.end_most_watched_h), fontSize = 14.sp, color = Muted)
             }
-            Text(stringResource(R.string.up_next_in, left), fontSize = 16.sp, color = Color.White)
-            Text(stringResource(R.string.up_next_keys), fontSize = 14.sp, color = Muted)
+            Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                cards.forEachIndexed { c, card ->
+                    val on = r == row && c == col
+                    Column(Modifier.weight(1f).height(118.dp)
+                        .then(if (on) Modifier.border(2.dp, Color.White, RoundedCornerShape(10.dp)) else Modifier)
+                        .background(if (on) Accent else Color.White.copy(alpha = 0.08f), RoundedCornerShape(10.dp))
+                        .padding(horizontal = 14.dp, vertical = 12.dp)) {
+                        Text(versus(card.match, "–"), fontFamily = Condensed, fontSize = 21.sp, lineHeight = 24.sp, maxLines = 2,
+                            overflow = TextOverflow.Ellipsis, color = if (on) OnAccent else Color.White, modifier = Modifier.weight(1f))
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(card.league, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                color = if (on) OnAccent else Muted, modifier = Modifier.weight(1f))
+                            if (countdown && r == 0 && c == 0) Text(stringResource(R.string.up_next_in, left), fontSize = 13.sp,
+                                fontWeight = FontWeight.SemiBold, color = if (on) OnAccent else Accent)
+                        }
+                    }
+                }
+                repeat(END_CARDS - cards.size) { Box(Modifier.weight(1f)) }
+            }
         }
+        Box(Modifier.weight(1f))
+        Text(stringResource(R.string.end_keys), fontSize = 14.sp, color = Muted)
     }
 }
 
-private const val UP_NEXT_SECONDS = 6
+private const val UP_NEXT_SECONDS = 8
 
 @Composable
 private fun Controls(match: Match, source: SourceInfo?, playing: Boolean, pos: Double, dur: Double, seeking: Boolean,
-                     quality: String? = null, qFocus: Int = 0, offer: Boolean = false) {
+                     pills: List<Pair<String, String>>, pillAt: Int, qFocus: Int = 0, offer: Boolean = false, versionsList: Boolean = false) {
     Column(
         Modifier
             .fillMaxWidth()
@@ -456,12 +650,13 @@ private fun Controls(match: Match, source: SourceInfo?, playing: Boolean, pos: D
             // ... and fades out over its last 20 dp instead of ending on a straight edge.
             .drawBehind {
                 val fade = (20.dp.toPx() / size.height).coerceIn(0f, 0.3f)
-                drawRect(Brush.verticalGradient(0f to Color.Transparent, 0.4f to Color.Black.copy(alpha = 0.72f),
+                drawRect(Brush.verticalGradient(0f to Color.Transparent, 0.35f to Color.Black.copy(alpha = 0.72f),
                     (1f - fade) to Color.Black.copy(alpha = 0.9f), 1f to Color.Transparent))
             }
             .padding(start = 48.dp, end = 48.dp, top = 60.dp, bottom = 12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
+        // First line: the timeline.
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             if (playing) Row(Modifier.size(30.dp).padding(7.dp), horizontalArrangement = Arrangement.SpaceBetween) {
                 repeat(2) { Box(Modifier.size(width = 5.dp, height = 16.dp).background(Color.White)) }
@@ -469,15 +664,9 @@ private fun Controls(match: Match, source: SourceInfo?, playing: Boolean, pos: D
             Text(versus(match, "–"), fontFamily = Condensed, fontSize = 24.sp, color = Color.White,
                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
             source?.let { Text(it.short ?: it.name, fontSize = 15.sp, color = Muted) }
-            if (quality != null) {
-                // With the focus: accent and a white ring, as the focused tiles of Settings; its list open: accent alone.
-                Text(quality,
-                    modifier = Modifier
-                        .then(if (qFocus == 1) Modifier.border(2.dp, Color.White, RoundedCornerShape(6.dp)) else Modifier)
-                        .background(if (qFocus > 0) Accent else Color.White.copy(alpha = 0.15f), RoundedCornerShape(6.dp))
-                        .padding(horizontal = 8.dp, vertical = 3.dp),
-                    fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = if (qFocus > 0) OnAccent else Color.White)
-            }
+            Text("${formatDuration(pos.toInt()).ifEmpty { "0:00" }} / ${formatDuration(dur.toInt())}",
+                fontSize = if (seeking) 20.sp else 14.sp, color = if (seeking) Accent else Color.White,
+                fontWeight = if (seeking) FontWeight.Bold else null)
         }
         val frac = if (dur > 0) (pos / dur).coerceIn(0.0, 1.0).toFloat() else 0f
         // Thicker while seeking, so the target reads from the sofa.
@@ -485,46 +674,63 @@ private fun Controls(match: Match, source: SourceInfo?, playing: Boolean, pos: D
         Box(Modifier.fillMaxWidth().height(bar).clip(RoundedCornerShape(4.dp)).background(Color.White.copy(alpha = 0.25f))) {
             Box(Modifier.fillMaxWidth(frac).height(bar).background(Accent))
         }
-        Row(Modifier.fillMaxWidth()) {
-            Text("${formatDuration(pos.toInt()).ifEmpty { "0:00" }} / ${formatDuration(dur.toInt())}",
-                fontSize = if (seeking) 20.sp else 14.sp, color = if (seeking) Accent else Color.White,
-                fontWeight = if (seeking) FontWeight.Bold else null, modifier = Modifier.weight(1f))
-            // The help follows the focus. The store edition has no definition key: that part of the line goes (« ▼ … »).
+        // Second line: the pills. With the focus: accent and a white ring, as the focused tiles of Settings; its
+        // list open: accent alone.
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            pills.forEachIndexed { i, (title, value) ->
+                val on = qFocus > 0 && i == pillAt
+                Row(Modifier
+                        .then(if (on && qFocus == 1) Modifier.border(2.dp, Color.White, RoundedCornerShape(6.dp)) else Modifier)
+                        .background(if (on) Accent else Color.White.copy(alpha = 0.15f), RoundedCornerShape(6.dp))
+                        .padding(horizontal = 10.dp, vertical = 4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(title, fontSize = 13.sp, color = if (on) OnAccent else Muted)
+                    Text(value, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, color = if (on) OnAccent else Color.White)
+                }
+            }
+        }
+        // Third line: the help, which follows the focus.
+        Row {
             if (offer && qFocus == 0) Text(stringResource(R.string.player_stutter), fontSize = 14.sp, color = Accent, fontWeight = FontWeight.SemiBold)
             else Text(stringResource(when {
                 qFocus == 1 -> R.string.player_keys_pill
+                qFocus == 2 && versionsList -> R.string.player_keys_versions
                 qFocus == 2 -> R.string.player_keys_list
                 playing -> R.string.player_keys
                 else -> R.string.player_keys_paused
-            }).let { keys ->
-                if (dev.highlights.tv.STORE) keys.split(" · ").filterNot { '▲' in it || '▼' in it }.joinToString(" · ") else keys
-            }, fontSize = 14.sp, color = Muted)
+            }), fontSize = 14.sp, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
 
-/** The definitions of this video, opened from the pill. [auto]: what YouTube plays when it chooses. */
+/** A pill's list, opened above the bar: at most [LIST_ROWS] lines show, around the one with the focus. */
 @Composable
-private fun QualityList(steps: List<String>, index: Int, current: Int, auto: String?, modifier: Modifier) {
-    Column(modifier.width(190.dp).background(Bg.copy(alpha = 0.96f), RoundedCornerShape(10.dp)).padding(vertical = 8.dp)) {
-        Text(stringResource(R.string.quality_title), fontSize = 12.sp, color = Muted,
+private fun ChoiceList(title: String, choices: List<Choice>, index: Int, current: Int, foot: String?, wide: Boolean, modifier: Modifier) {
+    val from = (index - LIST_ROWS / 2).coerceIn(0, (choices.size - LIST_ROWS).coerceAtLeast(0))
+    Column(modifier.width(if (wide) 400.dp else 190.dp).background(Bg.copy(alpha = 0.96f), RoundedCornerShape(10.dp)).padding(vertical = 8.dp)) {
+        Text(title, fontSize = 12.sp, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(start = 14.dp, end = 14.dp, bottom = 4.dp))
-        steps.forEachIndexed { i, q ->
+        choices.drop(from).take(LIST_ROWS).forEachIndexed { k, c ->
+            val i = from + k
             val on = i == index
             Row(Modifier.padding(horizontal = 6.dp).fillMaxWidth().height(32.dp)
                 .background(if (on) Accent else Color.Transparent, RoundedCornerShape(6.dp)).padding(horizontal = 8.dp),
-                verticalAlignment = Alignment.CenterVertically) {
-                Text(if (q == "auto") qualityText("auto", auto) ?: "Auto" else qualityLabel(q), fontSize = 15.sp, maxLines = 1,
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(if (i == current) "✓" else "", fontSize = 15.sp, color = if (on) OnAccent else Accent, modifier = Modifier.width(14.dp))
+                Text(c.label, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
                     fontWeight = if (on) FontWeight.SemiBold else null, color = if (on) OnAccent else Color.White,
                     modifier = Modifier.weight(1f))
-                if (i == current) Text("✓", fontSize = 15.sp, color = if (on) OnAccent else Accent)
+                c.detail?.let { Text(it, fontSize = 13.sp, maxLines = 1, color = if (on) OnAccent else Muted) }
             }
         }
-        Box(Modifier.padding(top = 6.dp).fillMaxWidth().height(1.dp).background(Color.White.copy(alpha = 0.12f)))
-        Text(stringResource(R.string.quality_this_video), fontSize = 12.sp, color = Muted,
-            modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 6.dp))
+        if (foot != null) {
+            Box(Modifier.padding(top = 6.dp).fillMaxWidth().height(1.dp).background(Color.White.copy(alpha = 0.12f)))
+            Text(foot, fontSize = 12.sp, color = Muted, modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 6.dp))
+        }
     }
 }
+
+private const val LIST_ROWS = 7
 
 /**
  * Whether the picture stutters: the share of frames YouTube's video element dropped over the last
@@ -591,22 +797,44 @@ private val CONTROLS = """
   // Definition: the page above sends the wish; the best level up to it is fixed on the player.
   // Asked in YouTube's frame, since the iframe API's own setPlaybackQuality no longer does anything.
   var ORDER=['hd2160','hd1440','hd1080','hd720','large','medium','small','tiny'], want=null, done='';
-  var cc=false, lang='', ccDone='';
+  var cc=false, lang='', ccDone='', track='';
   // Subtitles: off unless asked (YouTube may turn them on from its own settings); on, in the
   // viewer's language when the video has it, else in the video's own.
+  function tid(x){ return String(x.languageCode||'')+'|'+String(x.kind||''); }
+  // The tracks this video has, for our bar's list: read from the player's own answer, since the captions module
+  // only lists them once loaded (and stays unloaded while subtitles are off).
+  function tracks(mp){
+    var out=[];
+    try{
+      var r=mp.getPlayerResponse?mp.getPlayerResponse():null;
+      var l=r&&r.captions&&r.captions.playerCaptionsTracklistRenderer&&r.captions.playerCaptionsTracklistRenderer.captionTracks||[];
+      l.forEach(function(x){
+        var n=x.name?(x.name.simpleText||(x.name.runs&&x.name.runs[0]&&x.name.runs[0].text)||''):'';
+        out.push(tid(x)+'\t'+String(n||x.languageCode).replace(/[\t\n]/g,' '));
+      });
+    }catch(e){}
+    if(!out.length&&mp.getOption) (mp.getOption('captions','tracklist')||[]).forEach(function(x){
+      out.push(tid(x)+'\t'+String(x.displayName||x.languageName||x.languageCode).replace(/[\t\n]/g,' '));
+    });
+    return out.join('\n');
+  }
   function captions(mp, vid){
     if(!mp.getOption) return;
     var track=mp.getOption('captions','track')||{};
     if(!cc){
-      if(track.languageCode){ if(mp.unloadModule){ mp.unloadModule('captions'); mp.unloadModule('cc'); } }
+      // YouTube remembers a track picked in an earlier video and shows it again by itself: off means off.
+      var on=false; try{ on=!!(mp.isSubtitlesOn&&mp.isSubtitlesOn()); }catch(e){}
+      if(on&&mp.toggleSubtitles) mp.toggleSubtitles();
+      else if(track.languageCode||on){ if(mp.setOption) mp.setOption('captions','track',{}); if(mp.unloadModule){ mp.unloadModule('captions'); mp.unloadModule('cc'); } }
       return;
     }
     if(ccDone===vid&&track.languageCode) return;
     if(mp.loadModule) mp.loadModule('captions');
     var list=mp.getOption('captions','tracklist')||[];
     var mine=list.filter(function(x){ return x.languageCode&&x.languageCode.indexOf(lang)===0; });
-    // Chinese: the Traditional track before the Simplified one
-    var t=mine.filter(function(x){ return lang==='zh'&&/Hant|TW|HK/i.test(x.languageCode); })[0]||mine[0]||list[0];
+    // The track picked in our bar's list; else, Chinese: the Traditional track before the Simplified one
+    var t=list.filter(function(x){ return track&&tid(x)===track; })[0]||
+      mine.filter(function(x){ return lang==='zh'&&/Hant|TW|HK/i.test(x.languageCode); })[0]||mine[0]||list[0];
     if(t){ mp.setOption('captions','track',t); ccDone=vid; }
   }
   function apply(){
@@ -628,15 +856,17 @@ private val CONTROLS = """
     // Frames dropped by the video element (the page above judges whether it stutters), and what plays.
     var v=document.querySelector('video'), g=v&&v.getVideoPlaybackQuality?v.getVideoPlaybackQuality():null, info='';
     try{ var n=mp.getStatsForNerds?mp.getStatsForNerds():null; if(n) info=String(n.codecs||'')+' '+String(n.resolution||''); }catch(e){}
-    parent.postMessage({ralentiQ:mp.getPlaybackQuality(), ralentiQs:av, ralentiDrop:g?g.droppedVideoFrames:-1,
+    var now=cc&&mp.getOption?(mp.getOption('captions','track')||{}):{};
+    parent.postMessage({ralentiQ:mp.getPlaybackQuality(), ralentiQs:av, ralentiCCs:tracks(mp),
+      ralentiCC:now.languageCode?tid(now):'', ralentiDrop:g?g.droppedVideoFrames:-1,
       ralentiFrames:g?g.totalVideoFrames:-1, ralentiInfo:info.slice(0,120)}, '*');
   }
   window.addEventListener('message', function(e){
     var m=e.data;
     if(m&&typeof m.ralentiWant==='string'){
       if(m.ralentiWant!==want) done='';
-      if(!!m.ralentiCC!==cc) ccDone='';
-      want=m.ralentiWant; cc=!!m.ralentiCC; lang=String(m.ralentiLang||'');
+      if(!!m.ralentiCC!==cc||String(m.ralentiTrack||'')!==track) ccDone='';
+      want=m.ralentiWant; cc=!!m.ralentiCC; lang=String(m.ralentiLang||''); track=String(m.ralentiTrack||'');
       apply();
     }
   });
@@ -665,14 +895,22 @@ function make(start, cc){
   p=new YT.Player('p',{videoId:'$id',
     playerVars:vars,
     events:{
-      onReady:function(e){ Ralenti.ready(); e.target.playVideo(); },
+      onReady:function(e){
+        Ralenti.ready();
+        try{ Ralenti.rates((e.target.getAvailablePlaybackRates()||[1]).join(',')); }catch(x){}
+        if(rate!==1) e.target.setPlaybackRate(rate);
+        e.target.playVideo();
+      },
       onStateChange:function(e){ Ralenti.state(e.data); },
       onError:function(e){ Ralenti.error(e.data); }
     }});
 }
 setInterval(function(){ if(p&&p.getCurrentTime) Ralenti.time(p.getCurrentTime()||0,p.getDuration()||0); },500);
-var wantQ='$quality', wantCC=$subtitles;
-function tell(){ var f=document.querySelector('iframe'); if(f) f.contentWindow.postMessage({ralentiWant:wantQ, ralentiCC:wantCC, ralentiLang:'$lang'},'*'); }
+var wantQ='$quality', wantCC=$subtitles, wantTrack='', rate=1;
+function tell(){ var f=document.querySelector('iframe'); if(f) f.contentWindow.postMessage({ralentiWant:wantQ, ralentiCC:wantCC, ralentiTrack:wantTrack, ralentiLang:'$lang'},'*'); }
+// Speed: the iframe API's own call. The store edition builds its player again for subtitles: the rate follows.
+function setRate(r){ rate=r; if(p&&p.setPlaybackRate) p.setPlaybackRate(r); }
+function setTrack(id){ wantTrack=id; wantCC=true; tell(); }
 function setQ(q){ wantQ=q; tell(); }
 function setCC(on){
   wantCC=on;
@@ -685,6 +923,7 @@ var told=${dev.highlights.tv.STORE}?0:setInterval(tell,1000);
 window.addEventListener('message', function(e){
   var d=e.data; if(!d||typeof d.ralentiQ!=='string') return;
   clearInterval(told); Ralenti.quality(d.ralentiQ, (d.ralentiQs||[]).join(','));
+  Ralenti.tracks(String(d.ralentiCCs||''), String(d.ralentiCC||''));
   if(d.ralentiFrames>=0) Ralenti.frames(d.ralentiDrop|0, d.ralentiFrames|0, String(d.ralentiInfo||''));
 });
 </script></body></html>"""
