@@ -15,7 +15,7 @@ import matches as site  # noqa: E402  docs/site/matches.py (not highlights.match
 import title_texts as TITLE  # noqa: E402
 sys.path.remove(str(SITE))
 
-FREE = re.compile("gratuit|free|gratis|grátis|kostenlos|ücretsiz|無料|ฟรี|miễn phí|δωρεάν|مجانا", re.I)
+FREE = re.compile("gratuit|free|gratis|grátis|kostenlos|ücretsiz|無料|免費|ฟรี|miễn phí|δωρεάν|مجانا", re.I)
 
 
 @pytest.fixture(autouse=True)
