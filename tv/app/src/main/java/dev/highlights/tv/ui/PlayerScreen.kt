@@ -303,9 +303,10 @@ fun PlayerScreen(
         showControls = true
         if (playing) { delay(3_000); showControls = false }
     }
-    // The pill gives the focus back to the video after 5 s without a key, the list after 15 s.
+    // The pill gives the focus back to the video after 10 s without a key (the user, 21 Dec 2026: « ok, 10 s avec
+    // relance à chaque touche »; 5 s were gone before the help was read), the list after 15 s. Any key starts the count again.
     LaunchedEffect(lastKey, qFocus) {
-        if (qFocus == 1) { delay(5_000); qFocus = 0 } else if (qFocus == 2) { delay(15_000); qFocus = 0 }
+        if (qFocus == 1) { delay(10_000); qFocus = 0 } else if (qFocus == 2) { delay(15_000); qFocus = 0 }
     }
     LaunchedEffect(offer) { if (offer) { delay(15_000); offer = false } }
 
