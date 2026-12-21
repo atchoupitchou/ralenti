@@ -150,9 +150,9 @@
     <string name="player_builtin">Στο Ralenti</string>
     <string name="player_builtin_h">Μένει στην εφαρμογή (αλλιώς YouTube)</string>
     <string name="player_loading">Φόρτωση…</string>
-    <string name="player_keys">OK παύση · ◀ ▶ μετακίνηση · ▼ ανάλυση · Πίσω έξοδος</string>
-    <string name="player_keys_paused">OK αναπαραγωγή · ◀ ▶ μετακίνηση · ▼ ανάλυση · Πίσω έξοδος</string>
-    <string name="player_keys_pill">OK επιλογή ανάλυσης · ▲ πίσω στο βίντεο</string>
+    <string name="player_keys">OK παύση · ◀ ▶ μετακίνηση · ▼ ρυθμίσεις · Πίσω έξοδος</string>
+    <string name="player_keys_paused">OK αναπαραγωγή · ◀ ▶ μετακίνηση · ▼ ρυθμίσεις · Πίσω έξοδος</string>
+    <string name="player_keys_pill">OK άνοιγμα · ◀ ▶ άλλη ρύθμιση · ▲ πίσω στον χρόνο</string>
     <string name="player_keys_list">▲ ▼ επιλογή · OK εφαρμογή · Πίσω κλείσιμο</string>
     <string name="quality_this_video">Μόνο για αυτό το βίντεο</string>
     <string name="player_stutter">Κολλάει η εικόνα; ▲ για το πρόγραμμα του YouTube</string>
@@ -376,4 +376,17 @@
     <string name="tennis_round_final">Τελικός</string>
     <string name="fmt_hl_short">Σύντομα στιγμιότυπα</string>
     <string name="fmt_hl_long">Εκτενή στιγμιότυπα</string>
+    <string name="player_speed">Ταχύτητα</string>
+    <string name="player_cc_off">Όχι</string>
+    <string name="player_cc_on">Ναι</string>
+    <string name="player_cc_auto">αυτόματοι</string>
+    <string name="player_cc_source">Από το YouTube</string>
+    <string name="player_versions_title">Εκδοχές αυτού του αγώνα</string>
+    <string name="player_keys_versions">OK παίζει αυτή την εκδοχή από την αρχή · Πίσω κλείσιμο</string>
+    <string name="player_slow">Αργεί. ▲ άλλη εκδοχή: %1$s</string>
+    <string name="end_done">%1$s · τέλος</string>
+    <string name="end_same_day">Την ίδια μέρα</string>
+    <string name="end_most_watched">Τα πιο δημοφιλή</string>
+    <string name="end_most_watched_h">αυτή την εβδομάδα, στις διοργανώσεις σου</string>
+    <string name="end_keys">OK προβολή · Πίσω στον αγώνα</string>
 </resources>

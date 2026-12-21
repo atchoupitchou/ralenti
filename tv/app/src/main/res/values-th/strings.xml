@@ -146,9 +146,9 @@
     <string name="player_builtin">ใน Ralenti</string>
     <string name="player_builtin_h">เล่นในแอป (ไม่งั้นเปิด YouTube)</string>
     <string name="player_loading">กำลังโหลด…</string>
-    <string name="player_keys">OK หยุดชั่วคราว · ◀ ▶ เลื่อน · ▼ ความละเอียด · ย้อนกลับ ออก</string>
-    <string name="player_keys_paused">OK เล่น · ◀ ▶ เลื่อน · ▼ ความละเอียด · ย้อนกลับ ออก</string>
-    <string name="player_keys_pill">OK เลือกความละเอียด · ▲ กลับไปที่วิดีโอ</string>
+    <string name="player_keys">OK หยุดชั่วคราว · ◀ ▶ เลื่อน · ▼ ตั้งค่า · ย้อนกลับ ออก</string>
+    <string name="player_keys_paused">OK เล่น · ◀ ▶ เลื่อน · ▼ ตั้งค่า · ย้อนกลับ ออก</string>
+    <string name="player_keys_pill">OK เปิด · ◀ ▶ การตั้งค่าอื่น · ▲ กลับไปที่แถบเวลา</string>
     <string name="player_keys_list">▲ ▼ เลือก · OK ใช้ · ย้อนกลับ ปิด</string>
     <string name="quality_this_video">เฉพาะวิดีโอนี้</string>
     <string name="player_stutter">ภาพกระตุกใช่ไหม ▲ เพื่อเปลี่ยนไปใช้ตัวเล่น YouTube</string>
@@ -368,4 +368,17 @@
     <string name="tennis_round_final">รอบชิงชนะเลิศ</string>
     <string name="fmt_hl_short">ไฮไลต์สั้น</string>
     <string name="fmt_hl_long">ไฮไลต์ยาว</string>
+    <string name="player_speed">ความเร็ว</string>
+    <string name="player_cc_off">ปิด</string>
+    <string name="player_cc_on">เปิด</string>
+    <string name="player_cc_auto">อัตโนมัติ</string>
+    <string name="player_cc_source">จาก YouTube</string>
+    <string name="player_versions_title">เวอร์ชันของแมตช์นี้</string>
+    <string name="player_keys_versions">OK เล่นเวอร์ชันนี้ตั้งแต่ต้น · ย้อนกลับ ปิด</string>
+    <string name="player_slow">ใช้เวลานาน ▲ เวอร์ชันอื่น: %1$s</string>
+    <string name="end_done">%1$s · จบแล้ว</string>
+    <string name="end_same_day">วันเดียวกัน</string>
+    <string name="end_most_watched">ดูมากที่สุด</string>
+    <string name="end_most_watched_h">สัปดาห์นี้ ในลีกของคุณ</string>
+    <string name="end_keys">OK ดู · ย้อนกลับ กลับไปที่แมตช์</string>
 </resources>

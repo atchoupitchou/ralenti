@@ -152,9 +152,9 @@
     <string name="player_builtin">In Ralenti</string>
     <string name="player_builtin_h">Stays in the app (else YouTube)</string>
     <string name="player_loading">Loading…</string>
-    <string name="player_keys">OK pause · ◀ ▶ seek · ▼ definition · Back exit</string>
-    <string name="player_keys_paused">OK play · ◀ ▶ seek · ▼ definition · Back exit</string>
-    <string name="player_keys_pill">OK choose the definition · ▲ back to the video</string>
+    <string name="player_keys">OK pause · ◀ ▶ seek · ▼ settings · Back exit</string>
+    <string name="player_keys_paused">OK play · ◀ ▶ seek · ▼ settings · Back exit</string>
+    <string name="player_keys_pill">OK open · ◀ ▶ other settings · ▲ back to the timeline</string>
     <string name="player_keys_list">▲ ▼ choose · OK apply · Back close</string>
     <string name="quality_this_video">For this video only</string>
     <string name="player_stutter">Stuttering picture? ▲ switches to the YouTube player</string>
@@ -380,4 +380,17 @@
     <string name="tennis_round_final">Final</string>
     <string name="fmt_hl_short">Short highlights</string>
     <string name="fmt_hl_long">Extended highlights</string>
+    <string name="player_speed">Speed</string>
+    <string name="player_cc_off">Off</string>
+    <string name="player_cc_on">On</string>
+    <string name="player_cc_auto">auto-generated</string>
+    <string name="player_cc_source">From YouTube</string>
+    <string name="player_versions_title">This game\'s versions</string>
+    <string name="player_keys_versions">OK plays this version from the start · Back close</string>
+    <string name="player_slow">Taking a while. ▲ another version: %1$s</string>
+    <string name="end_done">%1$s · finished</string>
+    <string name="end_same_day">The same day</string>
+    <string name="end_most_watched">Most watched</string>
+    <string name="end_most_watched_h">this week, in your leagues</string>
+    <string name="end_keys">OK watch · Back to the game</string>
 </resources>

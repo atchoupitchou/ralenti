@@ -150,9 +150,9 @@
     <string name="player_builtin">Ralenti\'de</string>
     <string name="player_builtin_h">Uygulamada kalır (yoksa YouTube)</string>
     <string name="player_loading">Yükleniyor…</string>
-    <string name="player_keys">OK duraklat · ◀ ▶ sar · ▼ kalite · Geri çık</string>
-    <string name="player_keys_paused">OK oynat · ◀ ▶ sar · ▼ kalite · Geri çık</string>
-    <string name="player_keys_pill">OK kaliteyi seç · ▲ videoya dön</string>
+    <string name="player_keys">OK duraklat · ◀ ▶ sar · ▼ ayarlar · Geri çık</string>
+    <string name="player_keys_paused">OK oynat · ◀ ▶ sar · ▼ ayarlar · Geri çık</string>
+    <string name="player_keys_pill">OK aç · ◀ ▶ diğer ayar · ▲ zaman çubuğuna dön</string>
     <string name="player_keys_list">▲ ▼ seç · OK uygula · Geri kapat</string>
     <string name="quality_this_video">Yalnızca bu video için</string>
     <string name="player_stutter">Görüntü takılıyor mu? ▲ ile YouTube oynatıcısına geç</string>
@@ -376,4 +376,17 @@
     <string name="tennis_round_final">Final</string>
     <string name="fmt_hl_short">Kısa özet</string>
     <string name="fmt_hl_long">Uzun özet</string>
+    <string name="player_speed">Hız</string>
+    <string name="player_cc_off">Kapalı</string>
+    <string name="player_cc_on">Açık</string>
+    <string name="player_cc_auto">otomatik</string>
+    <string name="player_cc_source">YouTube\'dan</string>
+    <string name="player_versions_title">Bu maçın sürümleri</string>
+    <string name="player_keys_versions">OK bu sürümü baştan oynatır · Geri kapat</string>
+    <string name="player_slow">Uzun sürüyor. ▲ başka bir sürüm: %1$s</string>
+    <string name="end_done">%1$s · bitti</string>
+    <string name="end_same_day">Aynı gün</string>
+    <string name="end_most_watched">En çok izlenenler</string>
+    <string name="end_most_watched_h">bu hafta, liglerinde</string>
+    <string name="end_keys">OK izle · Geri maça dön</string>
 </resources>

@@ -151,9 +151,9 @@
     <string name="player_builtin">En Ralenti</string>
     <string name="player_builtin_h">Sin salir de la app (si no, YouTube)</string>
     <string name="player_loading">Cargando…</string>
-    <string name="player_keys">OK pausa · ◀ ▶ retroceder, avanzar · ▼ resolución · Atrás salir</string>
-    <string name="player_keys_paused">OK reproducir · ◀ ▶ retroceder, avanzar · ▼ resolución · Atrás salir</string>
-    <string name="player_keys_pill">OK elegir la resolución · ▲ volver al vídeo</string>
+    <string name="player_keys">OK pausa · ◀ ▶ retroceder, avanzar · ▼ ajustes · Atrás salir</string>
+    <string name="player_keys_paused">OK reproducir · ◀ ▶ retroceder, avanzar · ▼ ajustes · Atrás salir</string>
+    <string name="player_keys_pill">OK abrir · ◀ ▶ otro ajuste · ▲ volver al tiempo</string>
     <string name="player_keys_list">▲ ▼ elegir · OK aplicar · Atrás cerrar</string>
     <string name="quality_this_video">Solo para este vídeo</string>
     <string name="player_stutter">¿La imagen va a saltos? ▲ para pasar al reproductor de YouTube</string>
@@ -379,4 +379,17 @@
     <string name="tennis_round_final">Final</string>
     <string name="fmt_hl_short">Resumen corto</string>
     <string name="fmt_hl_long">Resumen largo</string>
+    <string name="player_speed">Velocidad</string>
+    <string name="player_cc_off">No</string>
+    <string name="player_cc_on">Sí</string>
+    <string name="player_cc_auto">automáticos</string>
+    <string name="player_cc_source">De YouTube</string>
+    <string name="player_versions_title">Versiones de este partido</string>
+    <string name="player_keys_versions">OK reproduce esta versión desde el principio · Atrás cerrar</string>
+    <string name="player_slow">Está tardando. ▲ otra versión: %1$s</string>
+    <string name="end_done">%1$s · terminado</string>
+    <string name="end_same_day">El mismo día</string>
+    <string name="end_most_watched">Los más vistos</string>
+    <string name="end_most_watched_h">esta semana, en tus ligas</string>
+    <string name="end_keys">OK ver · Atrás volver al partido</string>
 </resources>

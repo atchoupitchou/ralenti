@@ -146,9 +146,9 @@
     <string name="player_builtin">Trong Ralenti</string>
     <string name="player_builtin_h">Ở lại trong ứng dụng (nếu không thì YouTube)</string>
     <string name="player_loading">Đang tải…</string>
-    <string name="player_keys">OK tạm dừng · ◀ ▶ tua · ▼ độ phân giải · Quay lại để thoát</string>
-    <string name="player_keys_paused">OK phát · ◀ ▶ tua · ▼ độ phân giải · Quay lại để thoát</string>
-    <string name="player_keys_pill">OK chọn độ phân giải · ▲ quay lại video</string>
+    <string name="player_keys">OK tạm dừng · ◀ ▶ tua · ▼ cài đặt · Quay lại để thoát</string>
+    <string name="player_keys_paused">OK phát · ◀ ▶ tua · ▼ cài đặt · Quay lại để thoát</string>
+    <string name="player_keys_pill">OK mở · ◀ ▶ cài đặt khác · ▲ quay lại thanh thời gian</string>
     <string name="player_keys_list">▲ ▼ chọn · OK áp dụng · Quay lại để đóng</string>
     <string name="quality_this_video">Chỉ cho video này</string>
     <string name="player_stutter">Hình bị giật? ▲ để chuyển sang trình phát YouTube</string>
@@ -368,4 +368,17 @@
     <string name="tennis_round_final">Chung kết</string>
     <string name="fmt_hl_short">Tóm tắt ngắn</string>
     <string name="fmt_hl_long">Tóm tắt dài</string>
+    <string name="player_speed">Tốc độ</string>
+    <string name="player_cc_off">Tắt</string>
+    <string name="player_cc_on">Bật</string>
+    <string name="player_cc_auto">tự động</string>
+    <string name="player_cc_source">Từ YouTube</string>
+    <string name="player_versions_title">Các bản của trận này</string>
+    <string name="player_keys_versions">OK phát bản này từ đầu · Quay lại để đóng</string>
+    <string name="player_slow">Đang tải lâu. ▲ bản khác: %1$s</string>
+    <string name="end_done">%1$s · đã xem xong</string>
+    <string name="end_same_day">Cùng ngày</string>
+    <string name="end_most_watched">Xem nhiều nhất</string>
+    <string name="end_most_watched_h">tuần này, trong các giải của bạn</string>
+    <string name="end_keys">OK xem · Quay lại trận đấu</string>
 </resources>

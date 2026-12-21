@@ -150,9 +150,9 @@
     <string name="player_builtin">In Ralenti</string>
     <string name="player_builtin_h">Blijft in de app (anders YouTube)</string>
     <string name="player_loading">Laden…</string>
-    <string name="player_keys">OK pauze · ◀ ▶ spoelen · ▼ kwaliteit · Terug stoppen</string>
-    <string name="player_keys_paused">OK afspelen · ◀ ▶ spoelen · ▼ kwaliteit · Terug stoppen</string>
-    <string name="player_keys_pill">OK kwaliteit kiezen · ▲ terug naar de video</string>
+    <string name="player_keys">OK pauze · ◀ ▶ spoelen · ▼ instellingen · Terug stoppen</string>
+    <string name="player_keys_paused">OK afspelen · ◀ ▶ spoelen · ▼ instellingen · Terug stoppen</string>
+    <string name="player_keys_pill">OK openen · ◀ ▶ andere instelling · ▲ terug naar de tijdlijn</string>
     <string name="player_keys_list">▲ ▼ kiezen · OK toepassen · Terug sluiten</string>
     <string name="quality_this_video">Alleen voor deze video</string>
     <string name="player_stutter">Hapert het beeld? ▲ om naar de YouTube-speler te gaan</string>
@@ -376,4 +376,17 @@
     <string name="tennis_round_final">Finale</string>
     <string name="fmt_hl_short">Korte samenvatting</string>
     <string name="fmt_hl_long">Lange samenvatting</string>
+    <string name="player_speed">Snelheid</string>
+    <string name="player_cc_off">Uit</string>
+    <string name="player_cc_on">Aan</string>
+    <string name="player_cc_auto">automatisch</string>
+    <string name="player_cc_source">Van YouTube</string>
+    <string name="player_versions_title">Versies van deze wedstrijd</string>
+    <string name="player_keys_versions">OK start deze versie vanaf het begin · Terug sluiten</string>
+    <string name="player_slow">Dit duurt lang. ▲ andere versie: %1$s</string>
+    <string name="end_done">%1$s · afgelopen</string>
+    <string name="end_same_day">Dezelfde dag</string>
+    <string name="end_most_watched">Meest bekeken</string>
+    <string name="end_most_watched_h">deze week, in jouw competities</string>
+    <string name="end_keys">OK kijken · Terug naar de wedstrijd</string>
 </resources>

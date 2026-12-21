@@ -138,9 +138,9 @@
     <string name="player_builtin">داخل Ralenti</string>
     <string name="player_builtin_h">يبقى في التطبيق، وإلا ففي YouTube</string>
     <string name="player_loading">جارٍ التحميل…</string>
-    <string name="player_keys">OK إيقاف مؤقت · ◀ ▶ تقديم وترجيع · ▼ الدقة · Back خروج</string>
-    <string name="player_keys_paused">OK تشغيل · ◀ ▶ تقديم وترجيع · ▼ الدقة · Back خروج</string>
-    <string name="player_keys_pill">OK اختيار الدقة · ▲ العودة إلى الفيديو</string>
+    <string name="player_keys">OK إيقاف مؤقت · ◀ ▶ تقديم وترجيع · ▼ الإعدادات · Back خروج</string>
+    <string name="player_keys_paused">OK تشغيل · ◀ ▶ تقديم وترجيع · ▼ الإعدادات · Back خروج</string>
+    <string name="player_keys_pill">OK فتح · ◀ ▶ إعداد آخر · ▲ العودة إلى شريط الوقت</string>
     <string name="player_keys_list">▲ ▼ اختيار · OK تطبيق · Back إغلاق</string>
     <string name="quality_this_video">لهذا الفيديو فقط</string>
     <string name="player_stutter">الصورة متقطعة؟ ▲ للانتقال إلى مشغّل YouTube</string>
@@ -420,4 +420,17 @@
     <string name="tennis_round_final">النهائي</string>
     <string name="fmt_hl_short">ملخص قصير</string>
     <string name="fmt_hl_long">ملخص طويل</string>
+    <string name="player_speed">السرعة</string>
+    <string name="player_cc_off">بدون</string>
+    <string name="player_cc_on">مع</string>
+    <string name="player_cc_auto">تلقائية</string>
+    <string name="player_cc_source">من YouTube</string>
+    <string name="player_versions_title">نسخ هذه المباراة</string>
+    <string name="player_keys_versions">OK تشغيل هذه النسخة من البداية · Back إغلاق</string>
+    <string name="player_slow">يتأخر التحميل. ▲ نسخة أخرى: %1$s</string>
+    <string name="end_done">%1$s · انتهى</string>
+    <string name="end_same_day">في اليوم نفسه</string>
+    <string name="end_most_watched">الأكثر مشاهدة</string>
+    <string name="end_most_watched_h">هذا الأسبوع، في دورياتك</string>
+    <string name="end_keys">OK مشاهدة · Back العودة إلى المباراة</string>
 </resources>

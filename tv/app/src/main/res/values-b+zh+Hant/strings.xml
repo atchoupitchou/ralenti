@@ -149,9 +149,9 @@
     <string name="player_builtin">在 Ralenti 內</string>
     <string name="player_builtin_h">留在 App 內播放（否則開啟 YouTube）</string>
     <string name="player_loading">載入中…</string>
-    <string name="player_keys">OK 暫停 · ◀ ▶ 快轉倒轉 · ▼ 畫質 · 返回 離開</string>
-    <string name="player_keys_paused">OK 播放 · ◀ ▶ 快轉倒轉 · ▼ 畫質 · 返回 離開</string>
-    <string name="player_keys_pill">OK 選擇畫質 · ▲ 回到影片</string>
+    <string name="player_keys">OK 暫停 · ◀ ▶ 快轉倒轉 · ▼ 設定 · 返回 離開</string>
+    <string name="player_keys_paused">OK 播放 · ◀ ▶ 快轉倒轉 · ▼ 設定 · 返回 離開</string>
+    <string name="player_keys_pill">OK 開啟 · ◀ ▶ 其他設定 · ▲ 回到時間軸</string>
     <string name="player_keys_list">▲ ▼ 選擇 · OK 套用 · 返回 關閉</string>
     <string name="quality_this_video">僅限這部影片</string>
     <string name="player_stutter">畫面卡頓嗎？▲ 改用 YouTube 播放器</string>
@@ -369,4 +369,17 @@
     <string name="stage_divisional">分區季後賽</string>
     <string name="stage_conference">聯會冠軍賽</string>
     <string name="stage_super_bowl">超級盃</string>
+    <string name="player_speed">播放速度</string>
+    <string name="player_cc_off">關閉</string>
+    <string name="player_cc_on">開啟</string>
+    <string name="player_cc_auto">自動產生</string>
+    <string name="player_cc_source">由 YouTube 提供</string>
+    <string name="player_versions_title">這場比賽的版本</string>
+    <string name="player_keys_versions">OK 從頭播放這個版本 · 返回 關閉</string>
+    <string name="player_slow">載入較久。▲ 另一個版本：%1$s</string>
+    <string name="end_done">%1$s · 播放完畢</string>
+    <string name="end_same_day">同一天</string>
+    <string name="end_most_watched">最多人看</string>
+    <string name="end_most_watched_h">本週，你關注的聯賽</string>
+    <string name="end_keys">OK 觀看 · 返回 回到比賽</string>
 </resources>

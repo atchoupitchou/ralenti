@@ -151,9 +151,9 @@
     <string name="player_builtin">In Ralenti</string>
     <string name="player_builtin_h">Resta nell\'app (altrimenti YouTube)</string>
     <string name="player_loading">Caricamento…</string>
-    <string name="player_keys">OK pausa · ◀ ▶ indietro, avanti · ▼ risoluzione · Indietro esci</string>
-    <string name="player_keys_paused">OK riproduci · ◀ ▶ indietro, avanti · ▼ risoluzione · Indietro esci</string>
-    <string name="player_keys_pill">OK scegli la risoluzione · ▲ torna al video</string>
+    <string name="player_keys">OK pausa · ◀ ▶ indietro, avanti · ▼ impostazioni · Indietro esci</string>
+    <string name="player_keys_paused">OK riproduci · ◀ ▶ indietro, avanti · ▼ impostazioni · Indietro esci</string>
+    <string name="player_keys_pill">OK apri · ◀ ▶ altra impostazione · ▲ torna al tempo</string>
     <string name="player_keys_list">▲ ▼ scegli · OK applica · Indietro chiudi</string>
     <string name="quality_this_video">Solo per questo video</string>
     <string name="player_stutter">Il video va a scatti? ▲ per passare al player di YouTube</string>
@@ -379,4 +379,17 @@
     <string name="tennis_round_final">Finale</string>
     <string name="fmt_hl_short">Sintesi breve</string>
     <string name="fmt_hl_long">Sintesi lunga</string>
+    <string name="player_speed">Velocità</string>
+    <string name="player_cc_off">No</string>
+    <string name="player_cc_on">Sì</string>
+    <string name="player_cc_auto">automatici</string>
+    <string name="player_cc_source">Da YouTube</string>
+    <string name="player_versions_title">Versioni di questa partita</string>
+    <string name="player_keys_versions">OK avvia questa versione dall\'inizio · Indietro chiudi</string>
+    <string name="player_slow">Ci mette un po\'. ▲ un\'altra versione: %1$s</string>
+    <string name="end_done">%1$s · terminato</string>
+    <string name="end_same_day">Lo stesso giorno</string>
+    <string name="end_most_watched">I più visti</string>
+    <string name="end_most_watched_h">questa settimana, nei tuoi campionati</string>
+    <string name="end_keys">OK guarda · Indietro torna alla partita</string>
 </resources>

@@ -151,9 +151,9 @@
     <string name="player_builtin">In Ralenti</string>
     <string name="player_builtin_h">Bleibt in der App (sonst YouTube)</string>
     <string name="player_loading">Lädt…</string>
-    <string name="player_keys">OK Pause · ◀ ▶ spulen · ▼ Auflösung · Zurück beenden</string>
-    <string name="player_keys_paused">OK Wiedergabe · ◀ ▶ spulen · ▼ Auflösung · Zurück beenden</string>
-    <string name="player_keys_pill">OK Auflösung wählen · ▲ zurück zum Video</string>
+    <string name="player_keys">OK Pause · ◀ ▶ spulen · ▼ Einstellungen · Zurück beenden</string>
+    <string name="player_keys_paused">OK Wiedergabe · ◀ ▶ spulen · ▼ Einstellungen · Zurück beenden</string>
+    <string name="player_keys_pill">OK öffnen · ◀ ▶ andere Einstellung · ▲ zurück zur Zeitleiste</string>
     <string name="player_keys_list">▲ ▼ wählen · OK übernehmen · Zurück schließen</string>
     <string name="quality_this_video">Nur für dieses Video</string>
     <string name="player_stutter">Ruckelt das Bild? ▲ wechselt zum YouTube-Player</string>
@@ -379,4 +379,17 @@
     <string name="tennis_round_final">Finale</string>
     <string name="fmt_hl_short">Kurze Highlights</string>
     <string name="fmt_hl_long">Lange Highlights</string>
+    <string name="player_speed">Tempo</string>
+    <string name="player_cc_off">Aus</string>
+    <string name="player_cc_on">An</string>
+    <string name="player_cc_auto">automatisch</string>
+    <string name="player_cc_source">Von YouTube</string>
+    <string name="player_versions_title">Versionen dieses Spiels</string>
+    <string name="player_keys_versions">OK startet diese Version von vorn · Zurück schließen</string>
+    <string name="player_slow">Das dauert. ▲ andere Version: %1$s</string>
+    <string name="end_done">%1$s · beendet</string>
+    <string name="end_same_day">Am selben Tag</string>
+    <string name="end_most_watched">Meistgesehen</string>
+    <string name="end_most_watched_h">diese Woche, in deinen Ligen</string>
+    <string name="end_keys">OK ansehen · Zurück zum Spiel</string>
 </resources>

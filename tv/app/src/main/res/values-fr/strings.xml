@@ -151,9 +151,9 @@
     <string name="player_builtin">Dans Ralenti</string>
     <string name="player_builtin_h">Reste dans l\'appli (sinon YouTube)</string>
     <string name="player_loading">Chargement…</string>
-    <string name="player_keys">OK pause · ◀ ▶ reculer, avancer · ▼ définition · Retour quitter</string>
-    <string name="player_keys_paused">OK lecture · ◀ ▶ reculer, avancer · ▼ définition · Retour quitter</string>
-    <string name="player_keys_pill">OK choisir la définition · ▲ revenir à la vidéo</string>
+    <string name="player_keys">OK pause · ◀ ▶ reculer, avancer · ▼ réglages · Retour quitter</string>
+    <string name="player_keys_paused">OK lecture · ◀ ▶ reculer, avancer · ▼ réglages · Retour quitter</string>
+    <string name="player_keys_pill">OK ouvrir · ◀ ▶ autre réglage · ▲ revenir au temps</string>
     <string name="player_keys_list">▲ ▼ choisir · OK appliquer · Retour fermer</string>
     <string name="quality_this_video">Pour cette vidéo seulement</string>
     <string name="player_stutter">La lecture saccade ? ▲ pour passer au lecteur YouTube</string>
@@ -379,4 +379,17 @@
     <string name="tennis_round_final">Finale</string>
     <string name="fmt_hl_short">Le résumé court</string>
     <string name="fmt_hl_long">Le résumé long</string>
+    <string name="player_speed">Vitesse</string>
+    <string name="player_cc_off">Non</string>
+    <string name="player_cc_on">Oui</string>
+    <string name="player_cc_auto">automatiques</string>
+    <string name="player_cc_source">Donnés par YouTube</string>
+    <string name="player_versions_title">Les versions de ce match</string>
+    <string name="player_keys_versions">OK lance cette version depuis le début · Retour fermer</string>
+    <string name="player_slow">Ça tarde. ▲ une autre version : %1$s</string>
+    <string name="end_done">%1$s · terminé</string>
+    <string name="end_same_day">Le même jour</string>
+    <string name="end_most_watched">Les plus regardés</string>
+    <string name="end_most_watched_h">cette semaine, dans tes ligues</string>
+    <string name="end_keys">OK regarder · Retour revenir au match</string>
 </resources>
