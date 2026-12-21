@@ -79,6 +79,7 @@
     <string name="quality_h">Ralenti 會在這個上限內選最高畫質。畫質越高，需要的頻寬越大。播放時：▲ ▼。</string>
     <string name="quality_auto">自動</string>
     <string name="play_with">播放器</string>
+    <string name="play_with_h">如果你有 YouTube Premium，或內建播放器不順暢，請選擇 YouTube 播放器。</string>
     <string name="official_app">官方 App</string>
     <string name="installed_tv">已安裝在這台電視</string>
     <string name="vpn_app">VPN App</string>
