@@ -1740,7 +1740,7 @@
     var sndEl = el("span", { class: "snd" }, t("web_ok_for_sound"));
     var fill = el("i"), bar = el("div", { class: "prog" }, fill), time = el("span", { class: "time" });
     var src = source(v.src);
-    // Two lines (the user, 22 Dec 2026): the timeline, then the pills (language, subtitles, speed). All of it in our
+    // Two lines (the user, 22 Dec 2026): the timeline, then the pills (language, speed). All of it in our
     // bar, under the picture: nothing of YouTube's player is hidden or covered.
     var slow = el("div", { class: "slow" }), pills = el("div", { class: "pills" }), list = el("div", { class: "tvp-list" });
     var ctl = el("div", { class: "tvp-ctl" },
@@ -1748,7 +1748,7 @@
       bar, el("div", { class: "row pl" }, pills, time), tvKeysEl = el("div", { class: "keys" }, t("player_keys")), slow, list);
     stage.appendChild(cover); stage.appendChild(ctl);
     tvp = { keys: tvKeysEl, snd: sndEl, m: m, v: v, stage: stage, ctl: ctl, bar: bar, fill: fill, time: time, icon: icon, cover: cover,
-      slow: slow, pills: pills, list: list, zone: "time", pill: 0, items: null, sel: 0, subs: null, rate: 1,
+      slow: slow, pills: pills, list: list, zone: "time", pill: 0, items: null, sel: 0, rate: 1,
       at: Date.now(), pos: 0, dur: v.dur || 0, scrub: null, run: 0, lastSeek: 0, started: false, ended: false };
     tvp.tick = setInterval(tvpUpdate, 500);
     tvpDraw();
@@ -1757,7 +1757,14 @@
   /** Without a picture after this long, the bar offers another version while the loading goes on. Provisional: to be
    *  set just above a normal start once measured on the TVs (UX, 22 Dec 2026). */
   var TVP_SLOW_MS = 6000;
-  function langOf(v) { return (feed.languages || {})[v.lang] || String(v.lang || "").toUpperCase(); }
+  var langNames = null;
+  /** A version's language, named in the app's language (« Anglais », not « English »: UX, 22 Dec 2026); the feed's
+   *  own name where the browser cannot name languages (older TVs). */
+  function langOf(v) {
+    var own = (feed.languages || {})[v.lang] || String(v.lang || "").toUpperCase(), n = null;
+    try { langNames = langNames || new Intl.DisplayNames([LOC], { type: "language" }); n = langNames.of(v.lang); } catch (e) { /* no Intl.DisplayNames */ }
+    return n && n !== v.lang ? n.charAt(0).toLocaleUpperCase(LOC) + n.slice(1) : own;
+  }
   /** The game's other versions that play here, as the versions page lists them; the one playing always among them. */
   function tvpVersions() {
     var l = ranked(tvp.m).filter(function (x) { return triable(x) && visibleHere(x) && availableIn(x, prefs.country) !== false; });
@@ -1768,20 +1775,15 @@
     var s; try { s = new Intl.NumberFormat(LOC, { maximumFractionDigits: 2 }).format(r); } catch (e) { s = String(r); }
     return s + "×";
   }
-  /** The subtitle tracks YouTube gives for this video, the app's language first. */
-  function tvpTracks() {
-    var l = [], mine = UI.split("-")[0];
-    try { l = player.yt.getOption("captions", "tracklist") || []; } catch (e) { /* no module yet */ }
-    function first(x) { return String(x.languageCode || "").split("-")[0] === mine ? 0 : 1; }
-    return l.slice().sort(function (a, b) { return first(a) - first(b); });
-  }
   function tvpRates() {
     var r = []; try { r = player.yt.getAvailablePlaybackRates() || []; } catch (e) { /* not ready */ }
     return r.length ? r : [1];
   }
   function tvpPillList() {
+    // No subtitles pill: for sports highlights YouTube's embedded player lists no track (tried on five channels with
+    // the module loaded, 22 Dec 2026), and a list holding only « Off » is no setting. No definition either: the
+    // embedded player ignores the request.
     return [{ k: "lang", label: t("lang_t"), value: langOf(tvp.v) },
-      { k: "cc", label: t("subtitles_title"), value: tvp.subs ? tvp.subs.name : t("player_cc_off") },
       { k: "speed", label: t("player_speed"), value: rateLabel(tvp.rate) }];
   }
   /** The pills, the open list and the help line, from tvp.zone ("time", "pills", "list"). */
@@ -1814,7 +1816,7 @@
   function tvpHelp() {
     var k = tvp.zone === "list" ? tvpPillList()[tvp.pill].k : "";
     var keys = tvp.zone === "pills" ? t("player_keys_pill")
-      : k === "lang" ? t("player_keys_versions") : k === "cc" ? t("quality_this_video") + " · " + t("player_keys_list") : k ? t("player_keys_list")
+      : k === "lang" ? t("player_keys_versions") : k ? t("player_keys_list")
       : t(tvp.stage.classList.contains("needs-ok") ? "web_ok_to_start" : tvpPlaying() || !tvp.started ? "player_keys" : "player_keys_paused");
     if (tvp.keys.textContent !== keys) tvp.keys.textContent = keys;
   }
@@ -1827,26 +1829,6 @@
         var s = source(x.src);
         return { text: langOf(x) + " · " + (s.short || s.name), side: x.dur ? duration(x.dur) : "", cur: x === tvp.v, go: function () { tvpSwitch(x); } };
       });
-    } else if (k === "cc") {
-      tvp.head = t("subtitles_title") + " · " + t("player_cc_source");
-      var tracks = tvpTracks();
-      // The module is unloaded while subtitles are off: loaded to read its tracks, then off again unless one is chosen.
-      if (!tracks.length && !tvp.ccAsked) {
-        tvp.ccAsked = true;
-        try { player.yt.loadModule("captions"); } catch (e) { /* not now */ }
-        [700, 1800].forEach(function (ms) {
-          setTimeout(function () {
-            if (!tvp || tvp.subs) return;
-            var open = tvp.zone === "list" && tvpPillList()[tvp.pill].k === "cc";
-            if (open && tvpTracks().length && tvp.items.length === 1) { var at = tvp.sel; tvpOpenList(); tvp.sel = at; tvpDraw(); }
-            if (ms > 1000) tvpCaptionsOff(player.yt);
-          }, ms);
-        });
-      }
-      items = [{ text: t("player_cc_off"), cur: !tvp.subs, go: function () { tvpSubs(null); } }].concat(tracks.map(function (tr) {
-        return { text: tr.languageName || tr.displayName || tr.languageCode, side: tr.kind === "asr" ? t("player_cc_auto") : "",
-          cur: !!tvp.subs && tvp.subs.code === tr.languageCode && tvp.subs.kind === tr.kind, go: function () { tvpSubs(tr); } };
-      }));
     } else {
       tvp.head = t("player_speed");
       items = tvpRates().map(function (r) { return { text: rateLabel(r), cur: r === tvp.rate, go: function () { tvpRate(r); } }; });
@@ -1862,20 +1844,6 @@
     var m = tvp.m;
     tvStart(m, x, true);
     location.replace("#/m/" + encodeURIComponent(m.id) + "/p/" + encodeURIComponent(x.id));
-  }
-  function tvpCaptionsOff(p) {
-    try { if (p && p.setOption) p.setOption("captions", "track", {}); } catch (e) { /* no module */ }
-    try { if (p && p.unloadModule) { p.unloadModule("captions"); p.unloadModule("cc"); } } catch (e) { /* not loaded */ }
-  }
-  /** Subtitles for this video only: a track of YouTube's, or none. */
-  function tvpSubs(tr) {
-    var p = player.yt;
-    tvp.subs = tr ? { code: tr.languageCode, kind: tr.kind, name: tr.languageName || tr.displayName || tr.languageCode } : null;
-    if (!tr) { tvpCaptionsOff(p); return; }
-    function apply() { try { p.loadModule("captions"); p.setOption("captions", "track", { languageCode: tr.languageCode }); } catch (e) { /* not now */ } }
-    apply();
-    var forTvp = tvp;
-    setTimeout(function () { if (tvp === forTvp && tvp.subs && tvp.subs.code === tr.languageCode) apply(); }, 800);
   }
   /** One of YouTube's speeds, for this video only: the next one starts at 1× again (tvStart). */
   function tvpRate(r) {
@@ -2333,7 +2301,6 @@
 
   /** Subtitles off, as on Android TV, whatever YouTube remembers (UX: English ones showed on Tizen). */
   function noCaptions(p) {
-    if (TV && tvp && (tvp.subs || tvp.zone === "list")) return;  // chosen in the bar for this video, or its list is open
     try { if (p.unloadModule) { p.unloadModule("captions"); p.unloadModule("cc"); } } catch (e) { /* not loaded */ }
   }
   /** A TV browser may refuse to start a video by itself, and reports it as unstarted, cued, endless
