@@ -200,6 +200,7 @@ FROM_PRICE = {
 for _l, _pc in vpn_texts.PC.items():  # « Sur ordinateur, avec ralenti.app/web »
     T[_l].update(_pc)
 LANGS = build.LANGS
+VPN_LANGS = [l for l in LANGS if l not in build.NO_VPN]  # the VPN pages' languages; the legal pages take them all
 
 
 def plays(v, country):
@@ -279,6 +280,8 @@ def pct(a, b, lang=None):
 def date_s(lang, y, m, d=None):
     if lang == "fr":
         return (f"{d}{'er' if d == 1 else ''} " if d else "") + f"{MONTHS_FR[m - 1]} {y}"
+    if lang == "zh-Hant":
+        return f"{y}年{m}月" + (f"{d}日" if d else "")
     return vpn_texts.date(lang, y, m, d)
 
 
@@ -403,10 +406,11 @@ $sitefoot
 
 def page(lang, path, title, description, body, up, langs=None):
     """path: from the language's root ("vpn/pays/fr/"); up: from the page to the site's root."""
-    t = T[lang]
-    langs = LANGS if langs is None else langs
+    # A language without VPN pages has no texts here: its foot's names do (the legal, sources and licences pages).
+    t = T.get(lang) or dict(zip(("i_title", "about", "legal", "privacy"), build.FOOT[lang]), home="Ralenti")
+    langs = (VPN_LANGS if path.startswith("vpn/") else LANGS) if langs is None else langs
     title, description = title.replace("<wbr>", ""), description.replace("<wbr>", "")  # break points: titles only
-    alternates = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}/{build.path(l)}{path}">' for l in langs)
+    alternates = "\n".join(f'<link rel="alternate" hreflang="{h}" href="{SITE}/{build.path(l)}{path}">' for l in langs for h in build.hreflangs(l))
     bar, bar_css = build.sitebar.site_bar(lang, up, {l: up + build.path(l) + path for l in langs})
     # « Une erreur de traduction ? Propose mieux »: the guide and the technique page, not in French (scope).
     sg, sg_css = (build.suggest.suggest(lang, version=build.suggest.fingerprint(t, build.suggest.T.get(lang)))
@@ -662,7 +666,7 @@ def main(feed_path, out, rights_path=None):
         written.append(p)
         urls.append(f"{SITE}/{rel}/")
 
-    for lang in LANGS:
+    for lang in VPN_LANGS:
         base = build.path(lang)
         day = date_s(lang, d.year, d.month, d.day)
         write(base + "vpn", guide(st, lang, "FR" if lang == "fr" else vpn_texts.HOME[lang]))
@@ -689,4 +693,4 @@ if __name__ == "__main__":
     ap.add_argument("--out", required=True, type=Path, help="the assembled site (vpn/ is written in it)")
     ap.add_argument("--rights", type=Path, help="the scope's rights file (default: the newest perimetre/droits/*.json)")
     a = ap.parse_args()
-    print(f"vpn.py: {len(main(a.feed, a.out, a.rights))} pages in {a.out}, {len(LANGS)} languages")
+    print(f"vpn.py: {len(main(a.feed, a.out, a.rights))} pages in {a.out}, {len(VPN_LANGS)} languages")

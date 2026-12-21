@@ -16,6 +16,7 @@ elsewhere, and the line « This site is also in English · Switch » when the br
 Right to left (Arabic), the bar turns round with the page's mirror (web/rtl_css.py).
 """
 import json
+import os
 from html import escape
 
 import theme
@@ -23,7 +24,11 @@ import theme
 # The site's languages by their own names, in the app's order: Latin scripts first, then the others.
 NAMES = [("de", "Deutsch"), ("en", "English"), ("es", "Español"), ("fr", "Français"), ("it", "Italiano"),
          ("nl", "Nederlands"), ("pt", "Português (Portugal)"), ("pt-BR", "Português (Brasil)"), ("vi", "Tiếng Việt"),
-         ("tr", "Türkçe"), ("el", "Ελληνικά"), ("ar", "العربية"), ("th", "ไทย"), ("ja", "日本語")]
+         ("tr", "Türkçe"), ("el", "Ελληνικά"), ("ar", "العربية"), ("th", "ไทย"), ("ja", "日本語"), ("zh-Hant", "繁體中文")]
+# In the tables, its pages not online yet: left out of the language menu until then (a caller's own pages decide otherwise).
+PENDING = set() if os.environ.get("RALENTI_PENDING") else {"zh-Hant"}  # the same switch as build.LANGS
+# A language without its own VPN pages reads another's (zh-Hant: the English ones; scope, 20 Dec 2026).
+VPN_FROM = {"zh-Hant": "en"}
 FIRST_NON_LATIN = "el"
 
 # explore (/match/), on my TV (install), watch (/web/), language (label), menu (label), « This site is also in … »,
@@ -42,6 +47,7 @@ T = {
     "ar": ("استكشف", "على تلفازي", "شاهد", "اللغة", "القائمة", "هذا الموقع متاح أيضًا بالعربية", "انتقل", "Ralenti & VPN"),
     "th": ("สำรวจ", "บนทีวีของฉัน", "ดูเลย", "ภาษา", "เมนู", "เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน", "Ralenti & VPN"),
     "ja": ("さがす", "テレビで使う", "今すぐ見る", "言語", "メニュー", "このサイトは日本語でもご覧いただけます", "切り替える", "Ralenti & VPN"),
+    "zh-Hant": ("探索", "在我的電視上", "觀看", "語言", "選單", "本站也有繁體中文版", "切換", "Ralenti & VPN"),
     "vi": ("Khám phá", "Trên TV của tôi", "Xem", "Ngôn ngữ", "Menu", "Trang này cũng có bằng tiếng Việt", "Chuyển", "Ralenti & VPN"),
 }
 RTL = {"ar"}
@@ -59,8 +65,8 @@ def _mirror(css: str) -> str:
 
 
 def code(lang: str) -> str:
-    """The short form on a phone: FR, EN… and PT-BR."""
-    return lang.upper()
+    """The short form on a phone: FR, EN… and PT-BR; Traditional Chinese by its usual short name, 繁中 (android saw « ZH-HANT »)."""
+    return {"zh-Hant": "繁中"}.get(lang, lang.upper())
 
 
 def home(lang: str) -> str:
@@ -70,7 +76,8 @@ def home(lang: str) -> str:
 
 # The languages that have their own match pages (matches.py): there, « Explorer » leads to <lang>/match/, elsewhere to
 # the French ones at /match/. Add a language once its pages are online.
-MATCH_LANGS = {"fr", "en", "es", "pt", "pt-BR", "de", "it", "nl", "tr", "ja", "th", "vi", "el", "ar"}
+# zh-Hant: its match pages are written and held back (matches.ZH_HANT_PAGES); no page in zh-Hant is built without them.
+MATCH_LANGS = {"fr", "en", "es", "pt", "pt-BR", "de", "it", "nl", "tr", "ja", "th", "vi", "el", "ar", "zh-Hant"}
 
 
 def site_bar(lang: str, up: str, pages: dict = None, split: bool = False, current: str = None) -> tuple:
@@ -79,13 +86,13 @@ def site_bar(lang: str, up: str, pages: dict = None, split: bool = False, curren
     (the match pages: 4.6 KB less on each). It reads the page's language from data-lang and the pages in the other
     languages from the language menu's links. current: "explore" (the match pages) or "watch" (/web), that link
     marked aria-current="page" and shown as where you are (the user, 11 Dec 2026)."""
-    pages = pages if pages is not None else {l: up + home(l) for l, _ in NAMES}
+    pages = pages if pages is not None else {l: up + home(l) for l, _ in NAMES if l not in PENDING or l == lang}
     m, i, o, lab, menu, _, _, v = T[lang]
     here = ' aria-current="page"'
     ex, wa = (here if current == "explore" else ""), (here if current == "watch" else "")
     links = (f'<a href="{up}{home(lang) if lang in MATCH_LANGS else ""}match/"{ex}>{escape(m)}</a>'
              f'<a href="{up}{home(lang)}#installer">{escape(i)}</a>'
-             f'<a href="{up}{home(lang)}vpn/">{escape(v)}</a>')
+             f'<a href="{up}{home(VPN_FROM.get(lang, lang))}vpn/">{escape(v)}</a>')
     items = []
     for l, name in NAMES:
         if l not in pages:
@@ -168,7 +175,7 @@ SCRIPT = """
   try { pick = localStorage.getItem("lang"); } catch (e) {}
   if (pick) return;
   var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
-    return /^pt-br/i.test(l) ? "pt-BR" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+    return /^pt-br/i.test(l) ? "pt-BR" : /^zh-(hant|tw|hk|mo)/i.test(l) ? "zh-Hant" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
   if (!want || want === lang || !hints[want]) return;
   var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
   line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";

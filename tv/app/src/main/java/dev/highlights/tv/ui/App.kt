@@ -87,7 +87,7 @@ fun App(vm: AppViewModel) {
     fun startPlayback(m: Match, v: Video) {
         if (state.prefs.player == "auto" && vm.embed.shouldTry(v)) {
             if (stack.last() !is Screen.Player) push(Screen.Player(m.id, v.id))
-        } else Launcher.play(ctx, v.id, state.prefs.player)
+        } else Launcher.play(ctx, v.id, state.prefs.player, account = state.prefs.player == "youtube")
     }
 
     /**
@@ -185,7 +185,16 @@ fun App(vm: AppViewModel) {
                         }
                         PlayerScreen(m, v, state.feed?.sources?.get(v.src),
                             quality = state.prefs.quality,
-                            onQuality = { q -> vm.updatePrefs { it.copy(quality = q) } },
+                            // Stutter: offered three times at most, where YouTube's app can take over; taking it
+                            // makes YouTube the player from then on (Settings › Lecteur undoes it).
+                            stutterOffer = !dev.highlights.tv.STORE && state.prefs.stutterOffers < 3 && Launcher.youtubeInstalled(ctx),
+                            onStutter = { took ->
+                                if (took) {
+                                    vm.updatePrefs { it.copy(player = "youtube") }
+                                    pop()
+                                    Launcher.play(ctx, v.id, "youtube", account = true)
+                                } else vm.updatePrefs { it.copy(stutterOffers = it.stutterOffers + 1) }
+                            },
                             subtitles = state.prefs.subtitles,
                             language = state.prefs.videoLang,
                             onSubtitles = { on -> vm.updatePrefs { it.copy(subtitles = on) } },

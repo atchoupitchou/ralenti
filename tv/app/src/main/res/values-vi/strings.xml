@@ -73,9 +73,10 @@
     <string name="subtitles_on_h">Bằng ngôn ngữ của bạn nếu có</string>
     <string name="hw_decoders">Định dạng thiết bị này tự giải mã: %1$s</string>
     <string name="quality_title">Độ phân giải</string>
-    <string name="quality_h">Ralenti chọn mức tốt nhất đến giới hạn này. Càng cao càng tốn băng thông. Khi đang phát: ▲ ▼.</string>
+    <string name="quality_h">Ralenti chọn mức tốt nhất đến giới hạn này. Càng cao càng tốn băng thông. Khi đang phát: ▼ rồi OK.</string>
     <string name="quality_auto">Tự động</string>
     <string name="play_with">Trình phát</string>
+    <string name="play_with_h">Hãy chọn trình phát YouTube nếu bạn có YouTube Premium hoặc trình phát tích hợp bị chậm.</string>
     <string name="official_app">Ứng dụng chính thức</string>
     <string name="installed_tv">Đã cài trên TV này</string>
     <string name="vpn_app">Ứng dụng VPN</string>
@@ -145,8 +146,12 @@
     <string name="player_builtin">Trong Ralenti</string>
     <string name="player_builtin_h">Ở lại trong ứng dụng (nếu không thì YouTube)</string>
     <string name="player_loading">Đang tải…</string>
-    <string name="player_keys">OK tạm dừng · ◀ ▶ tua · ▲ ▼ độ phân giải · Quay lại để thoát</string>
-    <string name="player_keys_paused">OK phát · ◀ ▶ tua · ▲ ▼ độ phân giải · Quay lại để thoát</string>
+    <string name="player_keys">OK tạm dừng · ◀ ▶ tua · ▼ độ phân giải · Quay lại để thoát</string>
+    <string name="player_keys_paused">OK phát · ◀ ▶ tua · ▼ độ phân giải · Quay lại để thoát</string>
+    <string name="player_keys_pill">OK chọn độ phân giải · ▲ quay lại video</string>
+    <string name="player_keys_list">▲ ▼ chọn · OK áp dụng · Quay lại để đóng</string>
+    <string name="quality_this_video">Chỉ cho video này</string>
+    <string name="player_stutter">Hình bị giật? ▲ để chuyển sang trình phát YouTube</string>
     <string name="player_fallback">Mở trong YouTube theo yêu cầu của %1$s…</string>
     <string name="player_opening">Đang mở YouTube…</string>
     <string name="up_next">Tiếp theo</string>

@@ -180,6 +180,17 @@ SOURCES = {
         ("الملاعب وشارات الأندية وألقابها", "جداول يحرّرها Ralenti يدويًا: ملاعب مُكمَّلة أو مصحَّحة، واختصار كل نادٍ وألوانه، وأسماؤه الأخرى. بلا أي شعار لنادٍ."),
         ("الرغبي وThai League 1 وV.League 1", "لا جدول مباريات: تُعرَف المباريات من عناوين الفيديوهات."),
     ]),
+    "zh-Hant": ("資料來源", "Ralenti 顯示的影片、賽程和比分從哪裡來。", "Ralenti 不產生任何比賽資料：資料都讀取自發布者。以下是你所看到內容的來源。", [
+        ("影片", "YouTube，透過 YouTube Data API：標題、長度、觀看次數，以及每部影片可播放的國家。影片都留在 YouTube 上，Ralenti 不複製任何影片。"),
+        ("足球", "{fd}：五大聯賽、Eredivisie、Liga Portugal、Brasileirão 和 Champions League 的賽程、比分、積分榜和球場。"),
+        ("歐洲盃賽和 Nations League", "UEFA：Europa League、Conference League 和 Nations League；Champions League 則包含球場、裁判和進球者。"),
+        ("MLS、Saudi Pro League、J.League、EuroLeague", "各賽事的主辦單位：MLS、Saudi Pro League、J.League 和 EuroLeague 自行發布賽程和比分。"),
+        ("NBA", "{bdl}：賽程、比分和排名。"),
+        ("國內盃賽和 Süper Lig", "維基百科，採用 {cc} 授權：盃賽的輪次和對戰表（英文版；DFB-Pokal 用德文版），以及 Süper Lig 的賽程（土耳其文版）。Süper Lig 的比分來自土耳其足球協會（TFF）。"),
+        ("你的國家", "你連線所在的國家，由我們自己的服務（geo.ralenti.app）讀取，用來判斷哪些影片在你所在地看得到。不會保存任何資料。"),
+        ("球場、球隊徽章和暱稱", "由 Ralenti 手動維護的表格：補充或修正的球場、每支球隊的縮寫和代表色，以及它的其他名稱。不使用任何球隊標誌。"),
+        ("橄欖球、Thai League 1、V.League 1", "沒有賽程表：比賽是從影片標題辨識出來的。"),
+    ]),
 }
 
 # title, description, then (label, sentence) × 5: the code, the fonts, the flags, Wikipedia's data, names and marks
@@ -282,6 +293,13 @@ LICENCES = {
         ("بيانات ويكيبيديا", "أدوار الكؤوس وجداولها مأخوذة من ويكيبيديا، بموجب ترخيص {cc}."),
         ("الأسماء والعلامات", "أسماء الدوريات والأندية والقنوات وYouTube ملك لأصحابها. لا يعرض Ralenti أي شعار لنادٍ ولا علاقة له بأي منها."),
     ]),
+    "zh-Hant": ("授權條款", "Ralenti 的程式碼、字型和資料的授權條款。", [
+        ("Ralenti 的程式碼", "開放原始碼，採用 {mit}。所有程式碼都公開在 {gh}。"),
+        ("字型", "Big Shoulders、Barlow、Fira Sans、Noto Sans JP、Noto Sans Arabic 和 Noto Kufi Arabic，採用 {ofl}。"),
+        ("國旗", "圖案來自 {fi}，採用 MIT 授權。"),
+        ("維基百科的資料", "盃賽的輪次和對戰表來自維基百科，採用 {cc} 授權。"),
+        ("名稱與商標", "聯賽、球隊、轉播單位和 YouTube 的名稱屬於各自的所有人。Ralenti 不顯示任何球隊標誌，也與它們沒有任何關係。"),
+    ]),
 }
 # the MIT licence and the Open Font License, as each language names them in the sentences above
 NAMES = {
@@ -292,6 +310,7 @@ NAMES = {
     "tr": ("MIT lisansı", "SIL Open Font License 1.1"), "el": ("άδεια MIT", "SIL Open Font License 1.1"),
     "ja": ("MITライセンス", "SIL Open Font License 1.1"), "th": ("สัญญาอนุญาต MIT", "SIL Open Font License 1.1"),
     "vi": ("giấy phép MIT", "SIL Open Font License 1.1"), "ar": ("رخصة MIT", "SIL Open Font License 1.1"),
+    "zh-Hant": ("MIT 授權", "SIL Open Font License 1.1"),
 }
 assert set(SOURCES) == set(LICENCES) == set(NAMES)
 assert all(len(v[3]) == 9 for v in SOURCES.values()) and all(len(v[2]) == 5 for v in LICENCES.values())

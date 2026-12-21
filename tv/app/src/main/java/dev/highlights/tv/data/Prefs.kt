@@ -16,6 +16,7 @@ data class Prefs(
     val player: String = "auto",          // auto (built-in player, YouTube app as fallback) | youtube | smarttube
     val quality: String = "hd1080",       // built-in player: the best definition up to this one (see QUALITIES)
     val subtitles: Boolean = false,       // built-in player: YouTube's subtitles
+    val stutterOffers: Int = 0,           // built-in player: times the bar offered YouTube's app for a stuttering picture
     val vpnPackage: String? = null,
     val feedUrl: String = BuildConfig.FEED_URL,
     val clubs: Map<String, Set<String>> = emptyMap(),  // league -> clubs shown; no entry = all of them
@@ -60,6 +61,7 @@ class PrefsStore(context: Context) {
             player = sp.getString("player", d.player)!!,
             quality = sp.getString("quality", d.quality)!!.takeIf { it in QUALITIES } ?: d.quality,
             subtitles = sp.getBoolean("subtitles", d.subtitles),
+            stutterOffers = sp.getInt("stutter_offers", d.stutterOffers),
             // Local for a new install; someone already set up who never chose stays international.
             onlyHere = if (sp.contains("only_here")) sp.getBoolean("only_here", d.onlyHere) else !sp.getBoolean("onboarded", false),
             vpnPackage = sp.getString("vpnPackage", null),
@@ -96,6 +98,7 @@ class PrefsStore(context: Context) {
             .putString("player", p.player)
             .putString("quality", p.quality)
             .putBoolean("subtitles", p.subtitles)
+            .putInt("stutter_offers", p.stutterOffers)
             .putString("vpnPackage", p.vpnPackage)
             .putString("home_country", p.homeCountry)
             .putString("feedUrl", p.feedUrl)

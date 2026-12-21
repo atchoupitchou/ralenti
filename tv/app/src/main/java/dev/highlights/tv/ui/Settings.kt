@@ -144,8 +144,14 @@ private val DEFAULT_LANGUAGES = listOf(
 val LANG_FLAGS = mapOf("en" to "GB", "fr" to "FR", "es" to "ES", "de" to "DE", "it" to "IT",
     "pt" to "PT", "nl" to "NL", "tr" to "TR", "ar" to "SA", "th" to "TH", "vi" to "VN", "el" to "GR", "ja" to "JP")
 
+/** Chinese has no flag: Taiwan writes it and Hong Kong reads it too (the user, 20 Dec 2026: « tuile sans drapeau »). */
+const val ZH_MARK = "中"
+
+/** The mark of a highlights language: its usual country's flag, « 中 » for Chinese, null when it has none. */
+fun langMark(lang: String): String? = LANG_FLAGS[lang]?.let { flag(it) } ?: ZH_MARK.takeIf { lang == "zh" }
+
 /** Languages the app speaks that the feed may not have videos in yet, by their own name. */
-private val OWN_LANGUAGES = mapOf("ja" to "日本語", "nl" to "Nederlands", "tr" to "Türkçe", "el" to "Ελληνικά")
+private val OWN_LANGUAGES = mapOf("ja" to "日本語", "nl" to "Nederlands", "tr" to "Türkçe", "el" to "Ελληνικά", "zh" to "中文")
 
 internal fun leaguesOf(state: UiState) = state.feed?.leagues ?: DEFAULT_LEAGUES
 internal fun languagesOf(state: UiState): List<Pair<String, String>> {
@@ -458,7 +464,7 @@ private fun LeagueOrder(leagues: List<League>, order: List<String>, onMove: (Str
 class LangChoice(val code: String?, val label: String, val flagOf: String)
 
 internal fun langFlag(code: String): String =
-    (if (code == "pt-BR") "BR" else LANG_FLAGS[code.substringBefore("-")])?.let { flag(it) } ?: "🌐"
+    if (code == "pt-BR") flag("BR") else langMark(code.substringBefore("-")) ?: "🌐"
 
 /**
  * A language list on the TV: the default first, as wide as two tiles with the flag of the language
@@ -516,8 +522,7 @@ internal fun appLangChoices(): List<LangChoice> {
 /** « Résumés en premier dans »: the app's language, then the languages the feed has highlights in. */
 @Composable
 internal fun vidLangChoices(state: UiState): List<LangChoice> =
-    listOf(LangChoice(null, stringResource(R.string.vid_lang_app), java.util.Locale.getDefault().let {
-        if (it.language == "pt" && it.country == "BR") "pt-BR" else it.language })) +
+    listOf(LangChoice(null, stringResource(R.string.vid_lang_app), java.util.Locale.getDefault().let { AppLanguage.codeOf(it) ?: it.language })) +
         languagesOf(state).sortedBy { AppLanguage.order(it.first) }.map { (code, name) -> LangChoice(code, name, code) }
 
 /** A new app language: saved, then the screen drawn again in it. */
@@ -758,9 +763,10 @@ private fun LazyListScope.playerTab(state: UiState, update: ((Prefs) -> Prefs) -
     }
     item {
         val hasSmartTube = !dev.highlights.tv.STORE && Launcher.smartTubeInstalled(LocalContext.current)
-        Section(stringResource(R.string.play_with), null) {
+        Section(stringResource(R.string.play_with), stringResource(R.string.play_with_h)) {
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                SmallTile(p.player == "auto", stringResource(R.string.player_builtin), stringResource(R.string.player_builtin_h)) { update { it.copy(player = "auto") } }
+                // Choosing the built-in player again brings the stutter offer back.
+                SmallTile(p.player == "auto", stringResource(R.string.player_builtin), stringResource(R.string.player_builtin_h)) { update { it.copy(player = "auto", stutterOffers = 0) } }
                 SmallTile(p.player == "youtube", "YouTube", stringResource(R.string.official_app)) { update { it.copy(player = "youtube") } }
                 if (hasSmartTube) SmallTile(p.player == "smarttube", "SmartTube", stringResource(R.string.installed_tv)) {
                     update { it.copy(player = "smarttube") }

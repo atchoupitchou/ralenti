@@ -773,7 +773,24 @@ _ARABIC = {
                "VEN": "فينيسيا|فينيزيا", "PAL": "باليرمو", "FRO": "فروزينوني", "SAL": "ساليرنيتانا",
                "SAM": "سامبدوريا", "SPE": "سبيزيا"},
 }
-for _lg, _names in list(_THAI.items()) + list(_ARABIC.items()):
+# Chinese spellings, traditional characters (Taiwan: 緯來體育台 for the NBA, DAZN Taiwan for LaLiga), to read titles
+# only: what the apps and the pages show stays in Latin letters (the user, 19 Dec 2026). No bare nickname: 國王 is
+# also the New Taipei Kings of Taiwan's league.
+_CHINESE = {
+    "nba": {"ATL": "亞特蘭大老鷹", "BOS": "波士頓塞爾提克", "BKN": "布魯克林籃網", "CHA": "夏洛特黃蜂", "CHI": "芝加哥公牛",
+            "CLE": "克里夫蘭騎士", "DAL": "達拉斯獨行俠", "DEN": "丹佛金塊", "DET": "底特律活塞", "GSW": "金州勇士",
+            "HOU": "休士頓火箭", "IND": "印第安那溜馬|印第安納溜馬", "LAC": "洛杉磯快艇", "LAL": "洛杉磯湖人", "MEM": "曼菲斯灰熊",
+            "MIA": "邁阿密熱火", "MIL": "密爾瓦基公鹿", "MIN": "明尼蘇達灰狼", "NOP": "紐奧良鵜鶘", "NYK": "紐約尼克",
+            "OKC": "奧克拉荷馬雷霆", "ORL": "奧蘭多魔術", "PHI": "費城七六人|費城76人", "PHX": "鳳凰城太陽", "POR": "波特蘭拓荒者",
+            "SAC": "沙加緬度國王", "SAS": "聖安東尼奧馬刺", "TOR": "多倫多暴龍", "UTA": "猶他爵士", "WAS": "華盛頓巫師"},
+    "laliga": {"RMA": "皇家馬德里", "FCB": "巴塞隆納", "ATM": "馬德里競技", "ATH": "畢爾包競技", "RSO": "皇家社會",
+               "BET": "皇家貝提斯", "VIL": "比利亞雷亞爾", "VAL": "瓦倫西亞", "SEV": "塞維利亞", "CEL": "塞爾塔維戈|塞爾塔",
+               "OSA": "奧薩蘇納", "RAY": "巴列卡諾", "GET": "赫塔菲", "ALA": "阿拉維斯", "ESP": "皇家西班牙人|西班牙人",
+               "LEV": "萊萬特", "ELC": "埃爾切", "RAC": "桑坦德", "MAL": "馬拉加", "DEP": "拉科魯尼亞",
+               "GIR": "赫羅納|吉羅納", "MLL": "馬約卡", "OVI": "奧維耶多", "LPA": "拉斯帕爾馬斯", "LEG": "雷加利斯",
+               "VLL": "瓦拉多利德"},
+}
+for _lg, _names in list(_THAI.items()) + list(_ARABIC.items()) + list(_CHINESE.items()):
     _table = EUROPE if _lg == "europe" else TEAMS[_lg]
     for _key, _spellings in _names.items():
         _table[_key][1].extend(_spellings.split("|"))

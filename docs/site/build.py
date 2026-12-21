@@ -8,11 +8,25 @@ a language picked on the site is remembered and honoured at once.
     python3 docs/site/build.py     # writes docs/install/index.html, docs/install/<lang>/index.html,
                                    # docs/install/sitemap.xml and docs/install/robots.txt
 """
+import os
 from pathlib import Path
 from string import Template
 
 OUT = Path(__file__).resolve().parent.parent / "install"
-LANGS = ["fr", "en", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "ja", "th", "vi", "ar"]
+LIVE = ["fr", "en", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "ja", "th", "vi", "ar"]
+# Written and wired, not online: built only with RALENTI_PENDING=1 in the environment (the site has no test channel;
+# build.py, legal.py, foot_pages.py and vpn.py all read LANGS from here). To put one online: move it to LIVE and
+# empty sitebar.PENDING. Traditional Chinese waits for the user's yes (scope's hand-off, 20 Dec 2026).
+PENDING = ["zh-Hant"]
+LANGS = LIVE + (PENDING if os.environ.get("RALENTI_PENDING") else [])
+# Without VPN pages of their own: their links lead to another language's (sitebar.VPN_FROM).
+NO_VPN = {"zh-Hant"}
+# hreflang: Traditional Chinese answers for Taiwan and Hong Kong too.
+HREFLANG = {"zh-Hant": ["zh-Hant", "zh-TW", "zh-HK"]}
+
+
+def hreflangs(lang: str) -> list:
+    return HREFLANG.get(lang, [lang])
 ROOT_LANG = "fr"
 
 
@@ -1758,6 +1772,116 @@ T: dict[str, dict[str, str]] = {
         sport_mma="MMA",
         sport_tennis="テニス",
     ),
+    "zh-Hant": dict(
+        title="Ralenti，你關注的比賽精華全都在這裡",
+        description="Ralenti 彙整各聯賽與轉播單位在 YouTube 上發布的精華，支援 Android TV、手機、Samsung 或 LG 電視、iPhone 和電腦。免費、無廣告、免註冊。",
+        lang="Ralenti 使用你電視的語言，並優先顯示該語言的精華。兩者都可以在「設定」中更改。",
+        languages="語言",
+        h1="你關注的比賽精華，<em>全都在這裡</em>",
+        lead="不必再一個頻道一個頻道地找。Ralenti 彙整各聯賽與轉播單位在 YouTube 上發布的精華，涵蓋你關注的賽事。免費、無廣告、免註冊。",
+        download="下載應用程式",
+        how="如何安裝",
+        get_atv="適用於 Android TV 和 Google TV。直接在電視上安裝，只要幾分鐘。",
+        get_phone="適用於 Android 手機。一分鐘就能裝好。",
+        open="觀看",
+        get_tv="不需安裝：Ralenti 直接在電視的瀏覽器中開啟。加入書籤，下次更好找。",
+        get_ios="不需安裝：用 Safari 開啟 Ralenti，然後點選<b>分享 → 加入主畫面</b>。",
+        open_web="用瀏覽器觀看",
+        or_web="或用瀏覽器觀看",
+        install_tv="安裝到我的電視",
+        get_desk="在電視上看：在電視的瀏覽器（Samsung、LG）輸入 <code>ralenti.app/tv</code>，或在 Android TV 上安裝應用程式。",
+        other="其他裝置？",
+        open_src="開放原始碼，採用 <L>MIT 授權</L>，程式碼在 <G>GitHub</G>",
+        shot_alt="Ralenti 在電視上的主畫面：最新的比賽放大顯示，接著每個聯賽一列",
+        leagues="選擇你的賽事和順序：在電視上，本週有比賽的賽事各占主畫面一列；在手機上，每項賽事一個篩選器。",
+        leagues_t="你的聯賽",
+        length="Ralenti 知道你從哪裡觀看。「我的國家」顯示你所在地看得到的內容，「所有地區」再加上其餘的，並標上鎖頭。",
+        length_t="你的國家",
+        lang_t="你的語言",
+        version="版本 {v} · {n} MB",
+        versions_alt="一場比賽的各個版本，從最適合你的排到最不適合的",
+        versions_cap="一場比賽的所有版本，最適合你的排在最前面。",
+        player_alt="播放設定：播放器、解析度、字幕",
+        player_cap="頻道允許時，影片直接在應用程式內播放，否則在 YouTube 播放。你可以選擇解析度，也可以隱藏比分。",
+        cov="足球、籃球、橄欖球和 MMA：超過 {n} 項賽事，而且持續增加。第一次開啟時，Ralenti 會保留你所在國家的賽事；其他的可以在「設定」中加入。",
+        cov_t="賽事",
+        phone="同一個應用程式也能安裝在 Android 手機上。動態依日期排列比賽，可依聯賽和類型篩選。在比賽頁面上，影片在上方，其他版本在下方。把手機橫放即可全螢幕觀看。",
+        phone_t="手機上也能用",
+        feed_alt="Ralenti 在手機上的動態",
+        feed_cap="動態，一天一天排列。",
+        game_alt="手機上的比賽頁面：影片在上方，各版本在下方",
+        game_cap="一場比賽和它的所有版本。",
+        web="在 Samsung 或 LG 電視上，開啟瀏覽器並輸入 <code>ralenti.app/tv</code>：Ralenti 就會開啟，用遙控器操作。在 iPhone、手機或電腦上，請用 <code>ralenti.app/web</code>。",
+        web_t="網頁版，不需安裝",
+        web_btn="開啟 ralenti.app/web",
+        inst_t="安裝 Ralenti",
+        inst_lead="選擇你的裝置，步驟就在下方。",
+        tv_t="在 Android TV 或 Google TV 上",
+        tv1="在電視上，從 Play 商店安裝 <b>Downloader</b> 應用程式（AFTVnews 出品；Fire TV 請用 Amazon Appstore）。",
+        tv1_fire="在 Fire TV 上，從 Amazon Appstore 安裝 <b>Downloader</b> 應用程式（AFTVnews 出品）：搜尋「Downloader」。",
+        tv4_fire="Fire TV 會詢問是否允許 Downloader 安裝應用程式。不在 Appstore 上架的應用程式都會這樣，請接受（設定 → 我的 Fire TV → 開發人員選項 → 安裝未知的應用程式 → Downloader）。",
+        tv2="開啟 Downloader，在網址欄輸入 <code>ralenti.app</code>，然後按 <b>Go</b>。",
+        tv3="在這個頁面上，選擇<b>下載應用程式</b>。",
+        tv4="Android 會詢問是否允許 Downloader 安裝應用程式。不在 Play 商店上架的應用程式都會這樣，請接受（設定 → 應用程式 → 安全性 → 不明來源 → Downloader）。",
+        tv5="按<b>安裝</b>，再按<b>開啟</b>。馬上就能用：聯賽會依你的國家選好，Ralenti 也會使用你的語言。之後隨時都能更改。",
+        tv_other_t="在電視上的其他方法",
+        tv_other1="<b>從手機</b>：先在手機上下載檔案，再用「Send Files to TV」應用程式傳到電視。",
+        tv_other2="<b>從電腦</b>：在電視上開啟 ADB 偵錯，然後執行 <code>adb connect TV_IP</code> 和 <code>adb install ralenti.apk</code>。",
+        st_t="在 Samsung 或 LG 電視上",
+        st1="開啟電視的瀏覽器：Samsung 是 <b>Internet</b>，LG 是 <b>Web Browser</b>。",
+        st2="用遙控器在網址列輸入 <code>ralenti.app/tv</code>。",
+        st3="把這個頁面加入瀏覽器的書籤。下次只要按兩下就能開啟 Ralenti。",
+        st4="馬上就能用：聯賽會依你的國家選好，Ralenti 也會使用你的語言。之後隨時都能更改。",
+        ios_t="在 iPhone 或 iPad 上",
+        io1="用 Safari 開啟 <code>ralenti.app/web</code>。",
+        io2="點選<b>分享</b>，再點選<b>加入主畫面</b>。",
+        io3="從新的圖示開啟 Ralenti：它會像應用程式一樣全螢幕顯示。",
+        ph_t="在 Android 手機上",
+        ph1="在手機上用瀏覽器開啟 <code>ralenti.app</code>，選擇<b>下載應用程式</b>。",
+        ph2="開啟下載的檔案。Android 會要求你允許瀏覽器安裝應用程式，請接受。",
+        ph3="按<b>安裝</b>，再按<b>開啟</b>。馬上就能用。",
+        desk_t="在電腦上",
+        dk1="用瀏覽器開啟 <code>ralenti.app/web</code>。不需安裝。",
+        dk2="想在電視上看，請改在上方清單中選擇你的電視。",
+        updates="Ralenti 直接在應用程式內更新。有新版本時，主畫面上方（或「設定 → 關於」）會出現綠色按鈕。Android 會請你確認，你的設定會保留。第一次更新時，需要允許 Ralenti 安裝應用程式。",
+        updates_t="更新",
+        lim_t="開始前先知道",
+        lim1="Ralenti 不會傳送通知：想看當天的精華時，自己開啟就好。",
+        lim2="少數精華會依頻道的要求在 YouTube 開啟：使用 YouTube 應用程式（如果你有 SmartTube 也可以）；網頁版會提供在那裡開啟的選項。",
+        lim3="有些精華只在少數國家播放。Ralenti 會優先顯示你看得到的。",
+        vpn_t="那 VPN 是做什麼用的？",
+        vpn1="大多數比賽都不需要。但有些頻道只對少數國家開放精華：例如在法國，美國頻道的影片可能會被封鎖。",
+        vpn2="遇到這種情況時，如果同一場比賽有其他版本，Ralenti 會改用另一個。如果沒有，VPN 可以讓你的連線經由另一個國家，影片就會像你人在當地一樣開啟。",
+        vpn3="應用程式的 <b>VPN</b> 畫面會比較幾個方案，並連到它們的官方網站。目前這些連結都不是聯盟行銷連結：Ralenti 不從中賺錢。如果日後有變，該畫面會在相關方案上註明。",
+        who_t="Ralenti 是誰做的",
+        who_lead="一個小型的獨立專案，免費且無廣告。Ralenti 不向你要求任何東西，所有程式碼都公開：每一項承諾你都可以自行查證。",
+        who_code="在 GitHub 上閱讀程式碼",
+        who_p1_t="獨立",
+        who_p1="與任何聯賽、球隊、轉播單位或 YouTube 都沒有關係。沒有人付錢換取優先顯示。",
+        who_p2_t="不蒐集你的資料",
+        who_p2="不需帳號、電子郵件或電話號碼。你的設定只留在你的裝置上。",
+        who_p3_t="只看你的國家",
+        who_p3="網頁版只會查詢你的連線位於哪個國家，以便知道哪些精華在當地看得到。",
+        who_p4_t="直接來自 YouTube",
+        who_p4="Ralenti 不複製任何影片：它播放的是各聯賽與轉播單位在 YouTube 上發布的影片，並遵守 YouTube 的規則。",
+        beta="Beta",
+        who_ask_t="有問題、發現錯誤，或有想法？",
+        who_ask="到 GitHub 寫給我們。問題和回答都是公開的，對大家都有幫助。",
+        who_ask_btn="提出問題",
+        source="原始碼",
+        fonts="Big Shoulders 和 Barlow 字型採用 SIL Open Font License",
+        news="最新消息",
+        dev_atv="Android TV、Google TV",
+        dev_desk="電腦",
+        dev_ios="iPhone、iPad",
+        dev_phone="Android 手機",
+        dev_tv="Samsung 或 LG 電視",
+        sport_basketball="籃球",
+        sport_football="足球",
+        sport_rugby="橄欖球",
+        sport_mma="MMA",
+        sport_tennis="網球",
+    ),
 }
 
 PAGE = Template("""<!DOCTYPE html>
@@ -1838,6 +1962,11 @@ $redirect<style>
   html:lang(ja) body { font-family: Barlow, "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; line-height: 1.75; }
   html:lang(ja) :is(h1, h2, h3) { font-family: "Big Shoulders", "Noto Sans JP", "Hiragino Sans", sans-serif; line-height: 1.25; letter-spacing: 0; }
   html:lang(ja) body { word-break: auto-phrase; line-break: strict; }
+  /* Traditional Chinese: the system's font (none to download), lines never broken inside a Latin name. */
+  html:lang(zh-Hant) body { font-family: Barlow, "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.75; line-break: strict; }
+  html:lang(zh-Hant) :is(h1, h2, h3) { font-family: "Big Shoulders", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.25; letter-spacing: 0; word-break: keep-all; overflow-wrap: anywhere; }
+  html:lang(zh-Hant) .hero h1 { font-size: clamp(1.75rem, 1rem + 3.2vw, 3rem); }
+  html:lang(zh-Hant) .hero h1 em { display: block; }
   html:lang(th) body { font-family: Barlow, "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", Tahoma, sans-serif; }
   html:lang(th) :is(h1, h2, h3) { font-family: "Big Shoulders", "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", sans-serif; line-height: 1.35; }
   img { max-width: 100%; height: auto; display: block; }
@@ -2178,7 +2307,7 @@ $sitebar
       <p>$vpn1</p>
       <p>$vpn2</p>
       <p class="muted">$vpn3</p>
-      <p><a href="${up}${self}vpn/">$vpn_more →</a></p>
+      <p><a href="${up}${vpn_self}vpn/">$vpn_more →</a></p>
     </div>
   </section>
 
@@ -2247,7 +2376,8 @@ $sitefoot
 
 # og:locale of each page.
 OG_LOCALE = {"fr": "fr_FR", "en": "en_GB", "de": "de_DE", "es": "es_ES", "it": "it_IT", "pt": "pt_PT", "pt-BR": "pt_BR",
-             "nl": "nl_NL", "tr": "tr_TR", "el": "el_GR", "ja": "ja_JP", "th": "th_TH", "vi": "vi_VN", "ar": "ar_AR"}
+             "nl": "nl_NL", "tr": "tr_TR", "el": "el_GR", "ja": "ja_JP", "th": "th_TH", "vi": "vi_VN", "ar": "ar_AR",
+             "zh-Hant": "zh_TW"}
 
 # Only on the root. A language picked before on the site is honoured at once. Otherwise nothing moves:
 # search engines read the root in English with no stored choice, and must find the French page there; a browser
@@ -2286,6 +2416,7 @@ NEWS_T = {
     "tr": ["Yenilikler", "Ralenti’de neyin değiştiği, sürüm sürüm.", "Yenilikler yüklenemedi."],
     "el": ["Τι νέο υπάρχει", "Τι άλλαξε στο Ralenti, έκδοση προς έκδοση.", "Δεν ήταν δυνατή η φόρτωση των νέων."],
     "ja": ["新着情報", "Ralentiの変更点を、バージョンごとに。", "新着情報を読み込めませんでした。"],
+    "zh-Hant": ["最新消息", "Ralenti 各版本的變更內容。", "無法載入變更紀錄。"],
     "th": ["มีอะไรใหม่", "สิ่งที่เปลี่ยนไปใน Ralenti ในแต่ละเวอร์ชัน", "โหลดรายการอัปเดตไม่ได้"],
     "vi": ["Có gì mới", "Những thay đổi của Ralenti qua từng phiên bản.", "Không tải được danh sách thay đổi."],
     "ar": ["الجديد", "ما تغيّر في Ralenti، إصدارًا بعد إصدار.", "تعذّر تحميل سجل التغييرات."],
@@ -2333,6 +2464,11 @@ NEWS_PAGE = """<!DOCTYPE html>
   html:lang(ja) body, html:lang(ja) .when { font-family: Barlow, "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; }
   html:lang(ja) :is(h1, article h2) { font-family: "Big Shoulders", "Noto Sans JP", sans-serif; line-height: 1.25; }
   html:lang(ja) body { word-break: auto-phrase; line-break: strict; }
+  /* Traditional Chinese: the system's font (none to download), lines never broken inside a Latin name. */
+  html:lang(zh-Hant) body { font-family: Barlow, "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.75; line-break: strict; }
+  html:lang(zh-Hant) :is(h1, h2, h3) { font-family: "Big Shoulders", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.25; letter-spacing: 0; word-break: keep-all; overflow-wrap: anywhere; }
+  html:lang(zh-Hant) .hero h1 { font-size: clamp(1.75rem, 1rem + 3.2vw, 3rem); }
+  html:lang(zh-Hant) .hero h1 em { display: block; }
   html:lang(el) body, html:lang(el) .when { font-family: "Fira Sans", Barlow, system-ui, sans-serif; }
   html:lang(el) :is(h1, article h2) { font-family: "Fira Sans Extra Condensed", "Big Shoulders", sans-serif; }
 </style>
@@ -2348,7 +2484,9 @@ $$BARS
   var ui = "en";
   for (var i = 0; i < langs.length; i++) {
     var l = String(langs[i]), base = l.split("-")[0].toLowerCase();
+    if (have.indexOf(l) >= 0) { ui = l; break; }
     if (/^pt-BR$/i.test(l)) { ui = "pt-BR"; break; }
+    if (/^zh-(hant|tw|hk|mo)/i.test(l) && have.indexOf("zh-Hant") >= 0) { ui = "zh-Hant"; break; }
     if (have.indexOf(base) >= 0) { ui = base; break; }
   }
   window.NEWS_UI = ui;
@@ -2452,6 +2590,8 @@ PLACES = {
     "vleague": ("asia", "vn"), "j1": ("asia", "jp"), "aseancup": ("asia", "🌏"), "nationschamp": ("world", "🌍"),
 }
 # The groups' names: the big five, European cups and national teams, rest of Europe, the Americas, Asia and Middle East.
+# « Coupes nationales » for a language the cups' pages (cup_texts.W) don't speak yet.
+NATCUPS_T = {"zh-Hant": "國內盃賽"}
 GROUP_T = {
     "fr": ("Les cinq grands", "Coupes d’Europe et sélections", "Reste de l’Europe", "Amériques", "Asie et Moyen-Orient"),
     "en": ("The big five", "European cups and national teams", "Rest of Europe", "Americas", "Asia and Middle East"),
@@ -2465,6 +2605,7 @@ GROUP_T = {
     "el": ("Τα πέντε μεγάλα πρωταθλήματα", "Ευρωπαϊκά κύπελλα και εθνικές ομάδες", "Υπόλοιπη Ευρώπη", "Αμερική",
            "Ασία και Μέση Ανατολή"),
     "ja": ("5大リーグ", "欧州カップ戦と代表戦", "その他のヨーロッパ", "南北アメリカ", "アジアと中東"),
+    "zh-Hant": ("五大聯賽", "歐洲盃賽與國家隊", "歐洲其他聯賽", "美洲", "亞洲與中東"),
     "th": ("5 ลีกใหญ่", "ถ้วยยุโรปและทีมชาติ", "ยุโรปอื่น ๆ", "อเมริกา", "เอเชียและตะวันออกกลาง"),
     "vi": ("5 giải lớn", "Cúp châu Âu và đội tuyển", "Phần còn lại của châu Âu", "Châu Mỹ", "Châu Á và Trung Đông"),
     "ar": ("الدوريات الخمس الكبرى", "الكؤوس الأوروبية والمنتخبات", "بقية أوروبا", "الأمريكتان", "آسيا والشرق الأوسط"),
@@ -2498,7 +2639,7 @@ def competitions(lang: str, up: str, strings: dict, sports: dict[str, list[tuple
         if not any(k in ks for ks in groups.values()):
             groups[REGION_GROUP.get(PLACES.get(k, ("world",))[0], "asia")].append(k)
     import cup_texts
-    titles = dict(zip([g for g, _ in FOOTBALL_GROUPS if g != "natcups"], GROUP_T[lang]), natcups=cup_texts.W[lang.lower()]["group"])
+    titles = dict(zip([g for g, _ in FOOTBALL_GROUPS if g != "natcups"], GROUP_T[lang]), natcups=(cup_texts.W.get(lang.lower()) or {"group": NATCUPS_T[lang]})["group"])
     football = "".join(f'<div class="grp"><h4>{titles[g]}</h4><ul>' + "".join(chip(k, names[k]) for k in ks) + "</ul></div>"
                        for g, ks in groups.items() if ks)
     side = "".join(box(s, "<ul>" + "".join(chip(k, n) for k, n in lst) + "</ul>", len(lst))
@@ -2556,6 +2697,14 @@ def structured_data(lang: str, strings: dict) -> str:
         "logo": "https://ralenti.app/assets/icon.svg", "sameAs": sitefoot.SAME_AS,
     }]
     return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+
+
+def shots_of(lang: str, kind: str = "shots") -> str:
+    """The folder of a language's screenshots (assets/<lang>/), or its share picture's code (assets/og-<lang>.jpg):
+    the English ones until the language has its own."""
+    code = lang.lower()
+    have = (OUT / "assets" / f"og-{code}.jpg").exists() if kind == "og" else (OUT / "assets" / code / "accueil.jpg").exists()
+    return code if have else "en"
 
 
 def tens(n: int) -> int:
@@ -2638,7 +2787,7 @@ def build() -> list[Path]:
     sports = leagues_by_sport()
     pages = leagues_with_pages()
     alternates = "\n".join(
-        [f'<link rel="alternate" hreflang="{l}" href="https://ralenti.app/{path(l)}">' for l in LANGS]
+        [f'<link rel="alternate" hreflang="{h}" href="https://ralenti.app/{path(l)}">' for l in LANGS for h in hreflangs(l)]
         + ['<link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/">'])
     written = []
     for lang in LANGS:
@@ -2663,7 +2812,7 @@ def build() -> list[Path]:
         foot, foot_css = sitefoot.site_foot(lang, up)
         html = PAGE.substitute(
             dict(strings, open_src=open_source(strings["open_src"]), nv_t=news_texts.UI[lang][0], nv_lead=news_texts.UI[lang][1], nv_list=news_list(lang)), sitebar=bar, sitebar_css=bar_css, suggest=sg, suggest_css=sg_css, sitefoot=foot, sitefoot_css=foot_css, code=lang, current="BR" if lang == "pt-BR" else lang.upper(),
-            og_locale=OG_LOCALE[lang], og_code=lang.lower(), self=path(lang), up=up, shots=f"{up}assets/{lang.lower()}/", alternates=alternates,
+            og_locale=OG_LOCALE[lang], og_code=shots_of(lang, "og"), self=path(lang), vpn_self=path(sitebar.VPN_FROM.get(lang, lang)), up=up, shots=f"{up}assets/{shots_of(lang)}/", alternates=alternates,
             redirect=redirect, version_js=json.dumps(strings["version"], ensure_ascii=False),
             chips=chips, coverage=coverage, device_css=DEVICE_CSS, jsonld=structured_data(lang, strings))
         html = latin_name(rtl_html(html, lang), lang)
@@ -2707,7 +2856,7 @@ def build() -> list[Path]:
     (OUT / "llms.txt").write_text(llms_txt(), encoding="utf-8")
     written.append(OUT / "llms.txt")
     written.append(OUT / "404.html")
-    links ="".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="https://ralenti.app/{path(l)}"/>' for l in LANGS)
+    links ="".join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="https://ralenti.app/{path(l)}"/>' for l in LANGS for h in hreflangs(l))
     links += '\n    <xhtml:link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/"/>'
     urls = [f"  <url>\n    <loc>https://ralenti.app/{path(l)}</loc>{links}\n  </url>" for l in LANGS]
     urls.append("  <url>\n    <loc>https://ralenti.app/web/</loc>\n  </url>")
@@ -2737,6 +2886,7 @@ FOOT = {
     "tr": ("Ülkende neler açılıyor", "Hakkında", "Yasal bilgiler", "Gizlilik"),
     "el": ("Τι παίζει στη χώρα σου", "Σχετικά", "Νομικές πληροφορίες", "Απόρρητο"),
     "ja": ("あなたの国で見られるもの", "Ralentiについて", "運営者情報", "プライバシー"),
+    "zh-Hant": ("你所在的國家看得到什麼", "關於 Ralenti", "法律資訊", "隱私權"),
     "th": ("ดูอะไรได้บ้างในประเทศของคุณ", "เกี่ยวกับ", "ข้อมูลทางกฎหมาย", "ความเป็นส่วนตัว"),
     "vi": ("Xem được gì ở nước bạn", "Giới thiệu", "Thông tin pháp lý", "Quyền riêng tư"),
     "ar": ("ما يعمل في بلدك", "حول", "معلومات قانونية", "الخصوصية"),
@@ -2878,12 +3028,13 @@ GONE_MATCH = {
     "nl": ("Van deze wedstrijd staat geen samenvatting meer online.", "Bekijk de wedstrijden van deze competitie →", "Alle wedstrijden →"),
     "tr": ("Bu maçın özeti artık yayında değil.", "Bu turnuvanın maçlarına bak →", "Tüm maçlar →"),
     "el": ("Αυτός ο αγώνας δεν έχει πια στιγμιότυπα online.", "Δες τους αγώνες αυτής της διοργάνωσης →", "Όλοι οι αγώνες →"),
+    "zh-Hant": ("這場比賽的精華已經下架。", "查看這項賽事的比賽 →", "所有比賽 →"),
     "ja": ("この試合のハイライトはもう公開されていません。", "この大会の試合を見る →", "すべての試合 →"),
     "th": ("แมตช์นี้ไม่มีไฮไลต์ออนไลน์แล้ว", "ดูแมตช์อื่นของรายการนี้ →", "แมตช์ทั้งหมด →"),
     "vi": ("Trận này không còn video tóm tắt trên mạng.", "Xem các trận của giải này →", "Tất cả các trận →"),
     "ar": ("لم يعد ملخص هذه المباراة متاحًا على الإنترنت.", "شاهد مباريات هذه البطولة ←", "كل المباريات ←"),
 }
-assert GONE_MATCH.keys() == set(LANGS)
+assert GONE_MATCH.keys() >= set(LANGS)
 
 
 def not_found_page() -> str:
@@ -2937,6 +3088,8 @@ NOT_FOUND_PAGE = """<!DOCTYPE html>
   html:lang(el) h1 { font-family: "Fira Sans Extra Condensed", "Big Shoulders", sans-serif; }
   html:lang(ja) body { font-family: Barlow, "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; word-break: auto-phrase; line-break: strict; }
   html:lang(ja) h1 { font-family: "Big Shoulders", "Noto Sans JP", sans-serif; line-height: 1.25; }
+  html:lang(zh-Hant) body { font-family: Barlow, "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-break: strict; }
+  html:lang(zh-Hant) h1 { font-family: "Big Shoulders", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
   html:lang(th) body { font-family: Barlow, "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", Tahoma, sans-serif; }
   html:lang(th) h1 { font-family: "Big Shoulders", "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", sans-serif; line-height: 1.35; }
 </style>

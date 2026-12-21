@@ -75,9 +75,10 @@
     <string name="subtitles_on_h">Dans ta langue si possible</string>
     <string name="hw_decoders">Formats que cet appareil décode lui-même : %1$s</string>
     <string name="quality_title">Définition</string>
-    <string name="quality_h">Ralenti prend la meilleure jusqu\'à ce plafond. Plus c\'est haut, plus il faut de débit. Pendant la lecture : ▲ ▼.</string>
+    <string name="quality_h">Ralenti prend la meilleure jusqu\'à ce plafond. Plus c\'est haut, plus il faut de débit. Pendant la lecture : ▼ puis OK.</string>
     <string name="quality_auto">Auto</string>
     <string name="play_with">Lecteur</string>
+    <string name="play_with_h">Choisis le lecteur YouTube si tu as YouTube Premium, ou si le lecteur intégré ralentit.</string>
     <string name="official_app">Appli officielle</string>
     <string name="installed_tv">Installée sur cette TV</string>
     <string name="vpn_app">Appli VPN</string>
@@ -150,8 +151,12 @@
     <string name="player_builtin">Dans Ralenti</string>
     <string name="player_builtin_h">Reste dans l\'appli (sinon YouTube)</string>
     <string name="player_loading">Chargement…</string>
-    <string name="player_keys">OK pause · ◀ ▶ reculer, avancer · ▲ ▼ définition · Retour quitter</string>
-    <string name="player_keys_paused">OK lecture · ◀ ▶ reculer, avancer · ▲ ▼ définition · Retour quitter</string>
+    <string name="player_keys">OK pause · ◀ ▶ reculer, avancer · ▼ définition · Retour quitter</string>
+    <string name="player_keys_paused">OK lecture · ◀ ▶ reculer, avancer · ▼ définition · Retour quitter</string>
+    <string name="player_keys_pill">OK choisir la définition · ▲ revenir à la vidéo</string>
+    <string name="player_keys_list">▲ ▼ choisir · OK appliquer · Retour fermer</string>
+    <string name="quality_this_video">Pour cette vidéo seulement</string>
+    <string name="player_stutter">La lecture saccade ? ▲ pour passer au lecteur YouTube</string>
     <string name="player_fallback">S’ouvre dans YouTube, à la demande de %1$s…</string>
     <string name="player_opening">Ouverture de YouTube…</string>
     <string name="up_next">À suivre</string>

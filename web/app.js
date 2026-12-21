@@ -60,6 +60,8 @@
     var l = browserLangs();
     for (var i = 0; i < l.length; i++) {
       if (/^pt-br/i.test(l[i]) && ALL["pt-BR"]) return "pt-BR";
+      // Traditional Chinese for Taiwan, Hong Kong and Macau; a browser in Simplified Chinese (zh-CN) stays in English.
+      if (/^zh-(hant|tw|hk|mo)/i.test(l[i]) && ALL["zh-Hant"]) return "zh-Hant";
       var c = String(l[i]).slice(0, 2).toLowerCase(); if (ALL[c]) return c;
     }
     return "en";
@@ -410,6 +412,8 @@
   /** A country's flag as a small picture (flags/, flag-icons): Windows and older TVs don't draw
    *  emoji flags. LATAM and the unknown get a globe. GB-ENG: England. */
   function flag(cc) {
+    // Chinese: the character 中 in place of a flag, Taiwan and Hong Kong both read it (the user, 20 Dec 2026; as the Android app).
+    if (cc === "ZH") return el("span", { class: "flag-g flag-zh", "aria-hidden": "true" }, "\u4E2D");
     if (cc === "LATAM") return el("span", { class: "flag-g", "aria-hidden": "true" }, "\uD83C\uDF0E");
     if (!cc || !/^[A-Z]{2}(-[A-Z]{3})?$/.test(cc)) return el("span", { class: "flag-g", "aria-hidden": "true" }, "\uD83C\uDF10");
     return el("img", { class: "flag", src: "flags/" + cc.toLowerCase() + ".svg", alt: "", "aria-hidden": "true", width: 20, height: 15 });
@@ -505,7 +509,7 @@
    * The short form each country uses for a game's date. With the time only when the kick-off is known.
    *   fr  DIM 6/12 17h30     de  SO 6.12. 17:30    es, it  DOM 6/12 17:30
    *   pt, pt-BR  DOM 6/12 17h30   vi  CN 6/12 17h30, T4 2/12   th  อา. 6/12 17:30
-   *   ja  12/6(日) 17:30
+   *   ja  12/6(日) 17:30     zh-Hant  週日 12/6 17:30
    *   en-US  SUN 12/6 5:30 PM     other English  SUN 6/12 17:30 (also the fallback)
    */
   var KICK_US = UI === "en" && /^en-US/i.test(String(browserLangs()[0]));
@@ -518,6 +522,7 @@
     else try { wd = d.toLocaleDateString(KICK_US ? "en-US" : LOC, { weekday: "short" }).replace(/\.$/, "").toUpperCase();
       if (UI === "el") wd = wd.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch (e) { /* old browser */ }
     var s = UI === "ja" ? mon + "/" + day + (wd ? "(" + wd + ")" : "")
+      : UI === "zh-Hant" ? (wd ? wd + " " : "") + mon + "/" + day  // 週六 12/20 20:45, as the Android app
       : (wd ? wd + " " : "") + (UI === "de" ? day + "." + mon + "." : KICK_US ? mon + "/" + day : day + "/" + mon);
     if (m.kickoff && !isTennis(m) && !m.event) {  // a tennis day's or an MMA night's: no hour
       var h = d.getHours(), mm = ("0" + d.getMinutes()).slice(-2);
@@ -1990,7 +1995,7 @@
   }
   /** A flag for a language: the channel's own country when it speaks it, else the usual one. */
   function langCountry(lang, srcCountry) {
-    var usual = { en: "GB", fr: "FR", es: "ES", de: "DE", it: "IT", pt: "PT", nl: "NL", tr: "TR", ar: "SA", th: "TH", vi: "VN", el: "GR", ja: "JP", ko: "KR" };
+    var usual = { en: "GB", fr: "FR", es: "ES", de: "DE", it: "IT", pt: "PT", nl: "NL", tr: "TR", ar: "SA", th: "TH", vi: "VN", el: "GR", ja: "JP", ko: "KR", zh: "ZH" };
     var same = { en: ["GB", "US", "AU", "IE", "CA"], fr: ["FR", "BE", "CH", "CA"], es: ["ES", "MX", "AR", "LATAM"],
       de: ["DE", "AT", "CH"], pt: ["PT", "BR"], ar: ["SA", "AE", "QA"] };
     return (same[lang] || []).indexOf(srcCountry) >= 0 ? srcCountry : (usual[lang] || "INT");
@@ -2317,7 +2322,7 @@
 
   /** The feed's commentary languages, and the app's own even with no video in it yet. */
   var OWN_NAMES = { en: "English", fr: "Français", de: "Deutsch", es: "Español", it: "Italiano", pt: "Português", nl: "Nederlands",
-    tr: "Türkçe", el: "Ελληνικά", ja: "日本語", th: "ไทย", vi: "Tiếng Việt", ar: "العربية" };
+    tr: "Türkçe", el: "Ελληνικά", ja: "日本語", th: "ไทย", vi: "Tiếng Việt", ar: "العربية", zh: "中文" };
   function commentaryLanguages() {
     var langs = {}, from = feed && feed.languages ? feed.languages : { en: "English" }, own = UI.slice(0, 2);
     for (var k in from) langs[k] = from[k];
@@ -2325,10 +2330,10 @@
     return langs;
   }
   /** « Langue de l'appli »: [code, label, chosen]; null follows the TV's or the browser's. */
-  var UI_NAMES = { pt: "Português (Portugal)", "pt-BR": "Português (Brasil)" };
+  var UI_NAMES = { pt: "Português (Portugal)", "pt-BR": "Português (Brasil)", "zh-Hant": "繁體中文" };
   function uiName(code) { return UI_NAMES[code] || OWN_NAMES[code] || code; }
   /** Both lists in one order (UX): by the name shown, Latin scripts first; others after. */
-  var LANG_ORDER = ["de", "en", "es", "fr", "it", "nl", "pt", "pt-BR", "vi", "tr", "el", "ar", "th", "ja"];
+  var LANG_ORDER = ["de", "en", "es", "fr", "it", "nl", "pt", "pt-BR", "vi", "tr", "el", "ar", "th", "ja", "zh-Hant", "zh"];
   function byLangOrder(a, b) {
     var i = LANG_ORDER.indexOf(a), j = LANG_ORDER.indexOf(b);
     return (i < 0 ? 99 : i) - (j < 0 ? 99 : j) || (a < b ? -1 : a > b ? 1 : 0);
@@ -2484,7 +2489,7 @@
   }
   function tvLanguages(choices, pick, key) {
     return el("div", { class: "tvs-langs" }, choices.map(function (c) {
-      var code = c[0] || c[3], cc = code === "pt-BR" ? "BR" : langCountry(code.slice(0, 2));
+      var code = c[0] || c[3], cc = code === "pt-BR" ? "BR" : code === "zh-Hant" ? "ZH" : langCountry(code.slice(0, 2));  // Traditional Chinese: 中, no flag
       if (cc === "INT") cc = null;
       return button({ class: "option tvs-lang" + (c[0] ? "" : " auto") + (c[2] ? " on" : ""), "data-key": key + (c[0] || "auto"), onclick: function () { pick(c[0]); } },
         el("span", { class: "fl" }, cc ? flag(cc) : "🌐"), el("b", null, c[1]));
@@ -3048,7 +3053,7 @@
     var up = "../" + home(lang);
     var links = function () {
       return [el("a", { href: "../" + (SB.match_langs.indexOf(lang) >= 0 ? home(lang) : "") + "match/" }, w[0]),
-        el("a", { href: up + "#installer" }, w[1]), el("a", { href: up + "vpn/" }, w[7])];
+        el("a", { href: up + "#installer" }, w[1]), el("a", { href: "../" + home((SB.vpn_from || {})[lang] || lang) + "vpn/" }, w[7])];  // no VPN pages of its own: another language's
     };
     var watch = function (cls) {
       return el("a", { class: cls, href: "#/", "aria-current": "page", onclick: function (e) {
@@ -3084,7 +3089,7 @@
         } }, el("span", { dir: SB.rtl.indexOf(n[0]) >= 0 ? "rtl" : null }, n[1])));
     });
     var langMenu = el("details", { class: "sb-lang" },
-      el("summary", { "aria-label": w[3] + ": " + name }, el("span", { class: "sb-long" }, name), el("span", { class: "sb-short" }, lang.toUpperCase())),
+      el("summary", { "aria-label": w[3] + ": " + name }, el("span", { class: "sb-long" }, name), el("span", { class: "sb-short" }, lang === "zh-Hant" ? "繁中" : lang.toUpperCase())),
       el("ul", { class: "sb-menu" }, items));
     var more = el("details", { class: "sb-more" },
       el("summary", { "aria-label": w[4], html: '<svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg>' }),

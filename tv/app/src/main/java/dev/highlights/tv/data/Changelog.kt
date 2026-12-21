@@ -30,7 +30,8 @@ data class ChangelogEntry(
 
 /** [texts] in [lang] ("pt-BR" falls back to "pt"), else English, else French, else any. */
 fun pickLanguage(texts: Map<String, String>, lang: String): String =
-    texts[lang] ?: texts[lang.substringBefore('-')] ?: texts["en"] ?: texts["fr"] ?: texts.values.firstOrNull().orEmpty()
+    // Traditional Chinese is « zh-Hant » in the tables, « zh-TW », « zh-HK » or « zh-Hant-TW » on a device.
+    texts[lang] ?: texts["zh-Hant"].takeIf { Regex("^zh-(Hant|TW|HK|MO)").containsMatchIn(lang) } ?: texts[lang.substringBefore('-')] ?: texts["en"] ?: texts["fr"] ?: texts.values.firstOrNull().orEmpty()
 
 object ChangelogStore {
     private val json = Json { ignoreUnknownKeys = true }

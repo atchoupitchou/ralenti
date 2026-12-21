@@ -36,6 +36,9 @@ NAMES["es"]["coppaitalia"] = ("Copa de Italia", "la Copa de Italia")
 NAMES["ar"] = {cup: (n, n) for cup, n in {"cdf": "كأس فرنسا", "facup": "كأس الاتحاد الإنجليزي", "carabao": "كأس كاراباو",
                                           "copadelrey": "كأس الملك", "coppaitalia": "كأس إيطاليا", "pokal": "كأس ألمانيا"}.items()}
 NAMES["th"] = {cup: (n, f" {n} ") for cup, n in _OWN.items()}
+# Traditional Chinese: the cups' usual names in Taiwan (a native reader reviews them).
+NAMES["zh-hant"] = {cup: (n, n) for cup, n in {"cdf": "法國盃", "facup": "英格蘭足總盃", "carabao": "英格蘭聯賽盃",
+                                               "copadelrey": "西班牙國王盃", "coppaitalia": "義大利盃", "pokal": "德國盃"}.items()}
 
 # The names a reader may type in Explorer's finder, whatever the page's language.
 OTHER = {"cdf": ["Coupe de France", "French Cup"], "facup": ["FA Cup", "Coupe d’Angleterre"],
@@ -55,6 +58,10 @@ STAGES = {
     "nl": {"LAST_64": "Laatste 64", "LAST_32": "Laatste 32", "PRELIMINARY": "Voorronde", "n": "Ronde {n}", "one": "Ronde 1"},
     "tr": {"LAST_64": "Son 64", "LAST_32": "Son 32", "PRELIMINARY": "Ön eleme turu", "n": "{n}. tur", "one": "1. tur"},
     "ja": {"LAST_64": "ラウンド64", "LAST_32": "ラウンド32", "PRELIMINARY": "予備予選", "n": "{n}回戦", "one": "1回戦"},
+    # « 第七輪 » for a cup's round, in Chinese numerals: « 第7輪 » is a league's matchday (match_texts), and the two
+    # labels must differ (matches.CUP_LABELS)
+    "zh-hant": {"LAST_64": "64強", "LAST_32": "32強", "PRELIMINARY": "資格賽", "n": "盃賽第{n}輪", "one": "第一輪",
+                **{f"ROUND_{i}": f"第{c}輪" for i, c in enumerate("一 二 三 四 五 六 七 八 九 十 十一 十二 十三 十四".split(), 1)}},
     "th": {"LAST_64": "รอบ 64 ทีม", "LAST_32": "รอบ 32 ทีม", "PRELIMINARY": "รอบคัดเลือก", "n": "รอบที่ {n}", "one": "รอบที่ 1"},
     "vi": {"LAST_64": "Vòng 1/32", "LAST_32": "Vòng 1/16", "PRELIMINARY": "Vòng sơ loại", "n": "Vòng {n}", "one": "Vòng 1"},
     "el": {"LAST_64": "Φάση των 64", "LAST_32": "Φάση των 32", "PRELIMINARY": "Προκριματικός γύρος", "n": "Γύρος {n}", "one": "Γύρος 1"},
@@ -233,6 +240,17 @@ W = {
            "early": "في الأدوار الأولى تُعرض فقط مباريات أندية دورياتنا.",
            "desc": "ملخصات كل مباراة في {name}، دوراً بدور، مع جميع النسخ وجدول الأدوار النهائية.",
            "level": "الدرجة {n}"},
+    "zh-hant": {"group": "各國盃賽", "rounds": "各輪賽事", "bracket": "淘汰賽對戰表", "from16": "16強起",
+                "upset": "爆冷：", "pens": "點球 {a}-{b}", "aet": "延長賽",
+                "through": "{team} 晉級", "through_pens": "{team} 在點球大戰中晉級（{a}-{b}）",
+                "through_aet": "{team} 在延長賽後晉級", "champion": "{team} 奪冠",
+                "through_agg": "{team} 晉級，兩回合總比分 {a}-{b}",
+                "leg1": "首回合", "leg2": "次回合", "two_clubs": "兩支球隊", "next_round": "下一輪",
+                "legend": "由左至右。每場比賽都連到它的頁面與精華。勝隊以白色顯示；尚未抽籤的對戰以虛線表示。",
+                "bracket_later": "對戰表從16強起顯示。",
+                "early": "前幾輪只顯示我們收錄的聯賽球隊的比賽。",
+                "desc": "{name}每場比賽的精華，逐輪整理，附所有版本與淘汰賽對戰表。",
+                "level": "第{n}級聯賽"},
 }
 
 

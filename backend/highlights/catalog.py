@@ -160,6 +160,9 @@ class Source:
     tennis: bool = False
     # An MMA channel: its videos are matched against the cards of its leagues' nights (classify.mma, mma.resolve).
     mma: bool = False
+    # A channel of several sports whose MMA videos are told by their title (緯來體育台: « 【UFC終極格鬥冠軍賽】… », beside
+    # the NBA): a regex on the normalized title; those videos go the MMA way, on the channel's MMA leagues.
+    mma_titles: str = ""
 
 
 SOURCES = [
@@ -260,6 +263,13 @@ SOURCES = [
     Source("ufcparamount", "UFC on Paramount+", "UCS-uZIRjDlmyYHw2jUyCxzQ", "en", "US", ("ufc",), mma=True,
            title_must=r" highlights "),  # « … | A vs. B | UFC 335 Mini Fight Highlights »; the rest is interviews and debates
     Source("ufceurosport", "UFC op Eurosport", "UCoTDQKmywlUKKARUBYt-gSg", "nl", "NL", ("ufc",), mma=True),
+    # Taiwan (the scope's AJOUTS, « le chinois traditionnel », 20 Dec 2026): only what we already cover. 緯來 posts a
+    # summary of each NBA game it shows and of each UFC bout, among Taiwanese basketball, volleyball and talk shows;
+    # DAZN Taiwan a summary of every LaLiga game among clips of everything else. Team names are in Chinese (teams._CHINESE).
+    Source("videoland", "緯來體育台", "UC3P83RUWwKbZ4bkhNti4ZuQ", "zh", "TW", ("nba", "ufc"), check_description=False,
+           title_must=r" (?:nba .*全場賽事精華|ufc .*賽事精華) ", mma_titles=r" ufc "),
+    Source("dazntw", "DAZN Taiwan", "UCUQvHq78zYlM5Da79heC4Gw", "zh", "TW", ("laliga",), check_description=False,
+           title_must=r" 西甲 .* game highlights "),
     Source("rmccombat", "RMC Sport Combat", "UCDqrC9HH1w7hyZCspmukU6A", "fr", "FR", ("ufc", "pfl"), embed=False, mma=True,
            title_must=r" resume | best of "),  # its summaries (« … ? (Résumé) »); the rest is talk shows
     Source("pfl", "PFL MMA", "UCPrONRG9hO1f-OrxW-WH-xg", "en", "US", ("pfl",), True, mma=True),
@@ -371,6 +381,8 @@ SOURCES_BY_KEY = {s.key: s for s in SOURCES}
 # MMA is public since 0.26.0 (the user, 20 Dec 2026). False closes it again: its channels unread, its nights
 # unfetched, the feed without it.
 MMA_OPEN = True
+# Channels built and waiting for their publication (the user's yes): not read, so the feed holds nothing of them.
+PENDING_SOURCES = {"videoland", "dazntw"}
 
 
 def closed_leagues() -> set:
@@ -381,13 +393,14 @@ def closed_leagues() -> set:
 def live_sources() -> list:
     """The channels the crawler reads: not MMA's while it is closed, nor those of closed leagues alone."""
     closed = closed_leagues()
-    return [s for s in SOURCES if (MMA_OPEN or not s.mma) and not (s.leagues and set(s.leagues) <= closed)]
+    return [s for s in SOURCES if (MMA_OPEN or not s.mma) and s.key not in PENDING_SOURCES
+            and not (s.leagues and set(s.leagues) <= closed)]
 
 
 LIVE_SOURCES = live_sources()
 LANGUAGES = {"en": "English", "fr": "Français", "es": "Español", "de": "Deutsch", "it": "Italiano",
              "pt": "Português", "nl": "Nederlands", "tr": "Türkçe", "ar": "العربية",
-             "th": "ไทย", "vi": "Tiếng Việt", "el": "Ελληνικά", "ja": "日本語"}
+             "th": "ไทย", "vi": "Tiếng Việt", "el": "Ελληνικά", "ja": "日本語", "zh": "中文"}
 
 
 # Short names for the TV screen, where the flag and language are shown separately.

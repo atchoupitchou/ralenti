@@ -74,9 +74,10 @@
     <string name="subtitles_on_h">できればあなたの言語で</string>
     <string name="hw_decoders">この端末が自分でデコードできる形式：%1$s</string>
     <string name="quality_title">画質</string>
-    <string name="quality_h">Ralentiはこの上限までで最高の画質を選びます。高いほど通信量が増えます。再生中は ▲ ▼。</string>
+    <string name="quality_h">Ralentiはこの上限までで最高の画質を選びます。高いほど通信量が増えます。再生中は ▼ のあと OK。</string>
     <string name="quality_auto">自動</string>
     <string name="play_with">プレーヤー</string>
+    <string name="play_with_h">YouTube Premium をお持ちの場合や、内蔵プレーヤーが重い場合は YouTube プレーヤーを選んでください。</string>
     <string name="official_app">公式アプリ</string>
     <string name="installed_tv">このテレビにインストール済み</string>
     <string name="vpn_app">VPNアプリ</string>
@@ -146,8 +147,12 @@
     <string name="player_builtin">Ralentiで再生</string>
     <string name="player_builtin_h">アプリ内で再生（できないときはYouTube）</string>
     <string name="player_loading">読み込み中…</string>
-    <string name="player_keys">OK 一時停止 · ◀ ▶ 戻す・進める · ▲ ▼ 画質 · 戻る 終了</string>
-    <string name="player_keys_paused">OK 再生 · ◀ ▶ 戻す・進める · ▲ ▼ 画質 · 戻る 終了</string>
+    <string name="player_keys">OK 一時停止 · ◀ ▶ 戻す・進める · ▼ 画質 · 戻る 終了</string>
+    <string name="player_keys_paused">OK 再生 · ◀ ▶ 戻す・進める · ▼ 画質 · 戻る 終了</string>
+    <string name="player_keys_pill">OK 画質を選ぶ · ▲ 動画に戻る</string>
+    <string name="player_keys_list">▲ ▼ 選ぶ · OK 適用 · 戻る 閉じる</string>
+    <string name="quality_this_video">この動画のみ</string>
+    <string name="player_stutter">映像がカクつきますか？ ▲ で YouTube プレーヤーに切り替え</string>
     <string name="player_fallback">%1$sの希望により、YouTubeで開きます…</string>
     <string name="player_opening">YouTubeを開いています…</string>
     <string name="up_next">次の動画</string>

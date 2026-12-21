@@ -2,6 +2,30 @@
  "_comment": "Ralenti's changelog: one entry per public version (x.y), newest first; its fixes (x.y.z) are listed in releases and told in its notes. The first paragraph is what the update screen shows. The feed workflow publishes it as ralenti.app/changelog.json and takes version.json's notes from it. A fix with something to tell has its own short notes under fixes (x.y.z → language → text): the update screen shows them instead of the x.y's.",
  "versions": [
   {
+   "version": "0.27",
+   "releases": [
+    "0.27.0"
+   ],
+   "date": "2026-12-21",
+   "notes": {
+    "fr": "Ralenti parle le chinois traditionnel (繁體中文). Lecteur intégré : la définition se choisit dans une liste, ▼ puis OK, pour la vidéo en cours. Si la lecture saccade, la barre propose de passer au lecteur YouTube.",
+    "en": "Ralenti now speaks Traditional Chinese (繁體中文). Built-in player: pick the video quality from a list, ▼ then OK, for the current video. If playback stutters, the bar offers to switch to the YouTube player.",
+    "de": "Ralenti spricht jetzt traditionelles Chinesisch (繁體中文). Integrierter Player: Die Auflösung wählst du aus einer Liste, ▼ dann OK, für das laufende Video. Ruckelt die Wiedergabe, bietet die Leiste den Wechsel zum YouTube-Player an.",
+    "es": "Ralenti ya habla chino tradicional (繁體中文). Reproductor integrado: la definición se elige en una lista, ▼ y luego OK, para el vídeo en curso. Si la reproducción va a saltos, la barra propone pasar al reproductor de YouTube.",
+    "it": "Ralenti ora parla il cinese tradizionale (繁體中文). Lettore integrato: la definizione si sceglie da un elenco, ▼ poi OK, per il video in corso. Se la riproduzione va a scatti, la barra propone di passare al lettore di YouTube.",
+    "pt": "O Ralenti já fala chinês tradicional (繁體中文). Leitor integrado: a definição escolhe-se numa lista, ▼ e depois OK, para o vídeo em curso. Se a reprodução ficar aos soluços, a barra propõe passar para o leitor do YouTube.",
+    "pt-BR": "O Ralenti agora fala chinês tradicional (繁體中文). Player integrado: a definição é escolhida em uma lista, ▼ e depois OK, para o vídeo em andamento. Se a reprodução travar, a barra oferece trocar para o player do YouTube.",
+    "th": "Ralenti รองรับภาษาจีนตัวเต็มแล้ว (繁體中文) เครื่องเล่นในตัว: เลือกความละเอียดจากรายการ กด ▼ แล้ว OK สำหรับวิดีโอที่กำลังเล่น หากภาพกระตุก แถบจะเสนอให้เปลี่ยนไปใช้เครื่องเล่นของ YouTube",
+    "vi": "Ralenti đã có tiếng Trung phồn thể (繁體中文). Trình phát tích hợp: chọn độ phân giải trong danh sách, ▼ rồi OK, cho video đang xem. Nếu video bị giật, thanh điều khiển sẽ đề nghị chuyển sang trình phát YouTube.",
+    "ja": "Ralentiが繁体字中国語（繁體中文）に対応しました。内蔵プレーヤー：▼、OKの順で、再生中の動画の画質をリストから選べます。再生がカクつくときは、バーにYouTubeプレーヤーへの切り替えが表示されます。",
+    "nl": "Ralenti spreekt nu traditioneel Chinees (繁體中文). Ingebouwde speler: je kiest de resolutie uit een lijst, ▼ en dan OK, voor de huidige video. Hapert het afspelen, dan stelt de balk voor om naar de YouTube-speler te gaan.",
+    "tr": "Ralenti artık Geleneksel Çince konuşuyor (繁體中文). Yerleşik oynatıcı: çözünürlük, oynatılan video için bir listeden seçilir, ▼ sonra OK. Oynatma takılırsa çubuk YouTube oynatıcısına geçmeyi önerir.",
+    "el": "Το Ralenti μιλά πλέον παραδοσιακά κινεζικά (繁體中文). Ενσωματωμένο πρόγραμμα αναπαραγωγής: η ανάλυση επιλέγεται από λίστα, ▼ και μετά OK, για το βίντεο που παίζει. Αν η αναπαραγωγή κολλάει, η μπάρα προτείνει το πρόγραμμα αναπαραγωγής του YouTube.",
+    "ar": "‏Ralenti يتحدث الآن الصينية التقليدية (繁體中文). المشغّل المدمج: تُختار الدقة من قائمة، ▼ ثم OK، للفيديو الجاري. إذا تقطّع التشغيل، يقترح الشريط الانتقال إلى مشغّل YouTube.",
+    "zh-Hant": "Ralenti 現在支援繁體中文。內建播放器：按 ▼ 再按 OK，即可從清單為目前的影片選擇畫質。播放不順時，控制列會提供改用 YouTube 播放器的選項。"
+   }
+  },
+  {
    "version": "0.26",
    "releases": [
     "0.26.0"

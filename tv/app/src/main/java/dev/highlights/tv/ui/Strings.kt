@@ -2,6 +2,7 @@ package dev.highlights.tv.ui
 
 import android.content.Context
 import dev.highlights.tv.R
+import dev.highlights.tv.data.AppLanguage
 import dev.highlights.tv.data.Region
 import dev.highlights.tv.data.flag
 import java.text.SimpleDateFormat
@@ -57,7 +58,10 @@ fun Context.inCountry(cc: String): String? {
         org.json.JSONObject(assets.open("country_in.json").bufferedReader().use { it.readText() })
     }.getOrNull()?.also { countryIn = it } ?: return null
     val loc = Locale.getDefault()
-    return listOf("${loc.language}-${loc.country}", loc.language)
+    // Chinese is one table, « zh-Hant », and only for a Traditional Chinese locale (zh-CN reads the app in English).
+    val keys = if (loc.language == "zh") listOfNotNull("zh-Hant".takeIf { AppLanguage.traditionalChinese(loc) })
+        else listOf("${loc.language}-${loc.country}", loc.language)
+    return keys
         .firstNotNullOfOrNull { all.optJSONObject(it)?.optString(cc)?.takeIf { s -> s.isNotEmpty() } }
 }
 
@@ -83,13 +87,19 @@ fun Context.notIn(cc: String?): String = when {
 fun Context.countryName(cc: String): String = when (cc) {
     "LATAM" -> getString(R.string.latam)
     "INT" -> getString(R.string.intl)
+    // Android's Chinese names for these two are the long official ones (« 中國香港特別行政區 »): the usual ones, as the match pages.
+    "HK", "MO" -> if (AppLanguage.traditionalChinese()) (if (cc == "HK") "香港" else "澳門") else Locale("", cc).getDisplayCountry(Locale.getDefault())
     else -> Locale("", cc).getDisplayCountry(Locale.getDefault())
 }
+
+/** Traditional Chinese week days, Sunday first (Calendar.DAY_OF_WEEK - 1): « 週六 », as the match pages. */
+private val ZH_DAYS = listOf("週日", "週一", "週二", "週三", "週四", "週五", "週六")
+private fun zhDay(d: java.util.Date) = ZH_DAYS[Calendar.getInstance().apply { time = d }.get(Calendar.DAY_OF_WEEK) - 1]
 
 /**
  * When a game was played, in each country's usual short form, in the device's time zone:
  * fr "DIM 6/12 17h30", de "SO 6.12. 17:30", es/it "DOM 6/12 17:30", pt "DOM 6/12 17h30",
- * vi "CN 6/12 17h30", th "อา. 6/12 17:30", ja "12/6 (日) 17:30", en-US "SUN 12/6 5:30 PM", else "SUN 6/12 17:30".
+ * vi "CN 6/12 17h30", th "อา. 6/12 17:30", ja "12/6 (日) 17:30", zh-Hant "週日 12/6 17:30", en-US "SUN 12/6 5:30 PM", else "SUN 6/12 17:30".
  * Without a known kick-off, the day the first highlights came out, without the time.
  */
 /** League names the feed gives in English, said in the app's language (« Open d'Australie », UX). */
@@ -156,7 +166,8 @@ fun Context.matchDate(m: dev.highlights.tv.data.Match): String {
     fun f(pattern: String, l: Locale = loc) = SimpleDateFormat(pattern, l).format(at)
     fun abbr(l: Locale) = f("EEE", l).trimEnd('.').uppercase(l)
     val us = loc.language == "en" && loc.country == "US"
-    val (day, date, time) = when (loc.language) {
+    // Simplified Chinese reads the app in English: its dates too.
+    val (day, date, time) = when (loc.language.takeUnless { it == "zh" && !AppLanguage.traditionalChinese(loc) }) {
         "fr" -> Triple(abbr(loc), f("d/M"), f("H'h'mm"))
         "de" -> Triple(abbr(loc), f("d.M."), f("H:mm"))
         "es", "it" -> Triple(abbr(loc), f("d/M"), f("H:mm"))
@@ -164,6 +175,7 @@ fun Context.matchDate(m: dev.highlights.tv.data.Match): String {
         "vi" -> Triple(if (dow == Calendar.SUNDAY) "CN" else "T$dow", f("d/M"), f("H'h'mm"))
         "th" -> Triple(listOf("อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส.")[dow - 1], f("d/M"), f("H:mm"))
         "ja" -> Triple(f("M/d"), "(" + f("E") + ")", f("H:mm"))  // 12/6(日) 17:30
+        "zh" -> Triple(ZH_DAYS[dow - 1], f("M/d"), f("H:mm"))  // 週六 12/20 20:45: the month first, as Taiwan writes it
         "nl" -> Triple(abbr(loc), f("d/M"), f("H:mm"))  // ZO 6/12 20:45
         "ar" -> Triple(f("EEEE"), f("d/M"), f("H:mm"))  // الأربعاء 9/12 21:00: Arabic has no short day names
         "tr" -> Triple(abbr(loc), f("d.M"), f("H:mm"))  // PAZ 6.12 20:45
@@ -187,6 +199,7 @@ fun Context.dayLabel(epochSec: Long): String {
     return when {
         same(day, today) -> getString(R.string.today)
         same(day, yesterday) -> getString(R.string.yesterday)
+        AppLanguage.traditionalChinese() -> SimpleDateFormat("M月d日", Locale.ROOT).format(day.time) + " " + zhDay(day.time)  // 12月20日 週六
         else -> SimpleDateFormat("EEEE d MMMM", dev.highlights.tv.data.digitsLocale()).format(day.time)
             .replaceFirstChar { it.titlecase(Locale.getDefault()) }
     }
@@ -246,11 +259,12 @@ fun Context.clubsSummary(league: dev.highlights.tv.data.League, clubs: Map<Strin
     return getString(R.string.clubs) + " · " + getString(R.string.clubs_count, picked.size, league.teams.size)
 }
 
-/** "1 December"; in French the first of the month is "1er décembre". */
+/** "1 December"; in French the first of the month is "1er décembre"; in Traditional Chinese « 12月1日 ». */
 fun dayMonth(epochSec: Long, locale: Locale = dev.highlights.tv.data.digitsLocale()): String {
     val d = java.util.Date(epochSec * 1000)
     val c = Calendar.getInstance().apply { time = d }
-    return if (locale.language == "fr" && c.get(Calendar.DAY_OF_MONTH) == 1)
+    return if (AppLanguage.traditionalChinese(locale)) SimpleDateFormat("M月d日", Locale.ROOT).format(d)
+    else if (locale.language == "fr" && c.get(Calendar.DAY_OF_MONTH) == 1)
         "1er " + SimpleDateFormat("MMMM", locale).format(d)
     else SimpleDateFormat("d MMMM", locale).format(d)
 }

@@ -707,7 +707,7 @@ private fun HeroInfo(m: Match, v: Video, league: League?, state: UiState, inLeag
                 Text("·", color = Muted, fontSize = 15.sp)
             }
             Icon(VoiceIcon, feed.languages[v.lang] ?: v.lang, tint = facts, modifier = Modifier.size(17.dp))
-            Text(LANG_FLAGS[v.lang]?.let { flag(it) } ?: v.lang.uppercase(), fontSize = 16.sp)
+            Text(langMark(v.lang) ?: v.lang.uppercase(), fontSize = 16.sp)
             Text("·", color = Muted, fontSize = 15.sp)
             Text(LocalContext.current.fmtLabel(v.fmt, v.dur, feed.football(m.league)) + formatDuration(v.dur).let { if (it.isEmpty()) "" else " $it" },
                 color = facts, fontSize = 15.sp, lineHeight = 20.sp, maxLines = 1)

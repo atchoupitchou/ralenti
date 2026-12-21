@@ -73,9 +73,10 @@
     <string name="subtitles_on_h">เป็นภาษาของคุณถ้าเป็นไปได้</string>
     <string name="hw_decoders">รูปแบบที่อุปกรณ์นี้ถอดรหัสได้เอง: %1$s</string>
     <string name="quality_title">ความละเอียด</string>
-    <string name="quality_h">Ralenti เลือกความละเอียดสูงสุดไม่เกินค่านี้ ยิ่งสูงยิ่งใช้เน็ตมาก ระหว่างเล่น: ▲ ▼</string>
+    <string name="quality_h">Ralenti เลือกความละเอียดสูงสุดไม่เกินค่านี้ ยิ่งสูงยิ่งใช้เน็ตมาก ระหว่างเล่น: ▼ แล้วกด OK</string>
     <string name="quality_auto">อัตโนมัติ</string>
     <string name="play_with">เครื่องเล่น</string>
+    <string name="play_with_h">เลือกเครื่องเล่นของ YouTube หากคุณมี YouTube Premium หรือเครื่องเล่นในแอปทำงานช้า</string>
     <string name="official_app">แอปทางการ</string>
     <string name="installed_tv">ติดตั้งบนทีวีนี้แล้ว</string>
     <string name="vpn_app">แอป VPN</string>
@@ -145,8 +146,12 @@
     <string name="player_builtin">ใน Ralenti</string>
     <string name="player_builtin_h">เล่นในแอป (ไม่งั้นเปิด YouTube)</string>
     <string name="player_loading">กำลังโหลด…</string>
-    <string name="player_keys">OK หยุดชั่วคราว · ◀ ▶ เลื่อน · ▲ ▼ ความละเอียด · ย้อนกลับ ออก</string>
-    <string name="player_keys_paused">OK เล่น · ◀ ▶ เลื่อน · ▲ ▼ ความละเอียด · ย้อนกลับ ออก</string>
+    <string name="player_keys">OK หยุดชั่วคราว · ◀ ▶ เลื่อน · ▼ ความละเอียด · ย้อนกลับ ออก</string>
+    <string name="player_keys_paused">OK เล่น · ◀ ▶ เลื่อน · ▼ ความละเอียด · ย้อนกลับ ออก</string>
+    <string name="player_keys_pill">OK เลือกความละเอียด · ▲ กลับไปที่วิดีโอ</string>
+    <string name="player_keys_list">▲ ▼ เลือก · OK ใช้ · ย้อนกลับ ปิด</string>
+    <string name="quality_this_video">เฉพาะวิดีโอนี้</string>
+    <string name="player_stutter">ภาพกระตุกใช่ไหม ▲ เพื่อเปลี่ยนไปใช้ตัวเล่น YouTube</string>
     <string name="player_fallback">เปิดใน YouTube ตามคำขอของ %1$s…</string>
     <string name="player_opening">กำลังเปิด YouTube…</string>
     <string name="up_next">ถัดไป</string>
