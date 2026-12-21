@@ -15,6 +15,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,6 +26,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
@@ -90,9 +92,13 @@ fun PlayerScreen(
     onFailed: () -> Unit,
     onNext: () -> Unit,
     onClose: () -> Unit,
-    /** The preferred definition (Prefs.quality), changed here with Up/Down and saved by [onQuality]. */
+    /** The preferred definition (Prefs.quality): where each video starts. The bar's list changes it for this video only. */
     quality: String = "hd1080",
-    onQuality: (String) -> Unit = {},
+    /**
+     * Not null: when the picture stutters, the bar offers the YouTube app once. Called with false when
+     * the offer shows, with true when the viewer takes it (Up).
+     */
+    onStutter: ((Boolean) -> Unit)? = null,
     /** Subtitles (Prefs.subtitles), in [language] when the video has it; the remote's CC key toggles them. */
     subtitles: Boolean = false,
     language: String = "en",
@@ -122,8 +128,18 @@ fun PlayerScreen(
     var wantQ by remember { mutableStateOf(quality) }
     var playingQ by remember { mutableStateOf<String?>(null) }
     var availableQ by remember { mutableStateOf(emptyList<String>()) }
-    var qualityTouched by remember { mutableLongStateOf(-10_000L) }
-    val qualityCb by rememberUpdatedState(onQuality)
+    // The remote's focus: 0 the video, 1 the definition pill (Down), 2 its list (OK on the pill).
+    var qFocus by remember { mutableIntStateOf(0) }
+    var qIndex by remember { mutableIntStateOf(0) }
+    val steps = listOf("auto") + availableQ
+    fun currentStep(): Int = steps.indexOf(wantQ).takeIf { it >= 0 }
+        ?: steps.indexOfFirst { it != "auto" && QUALITIES.indexOf(it) >= QUALITIES.indexOf(wantQ) }.takeIf { it >= 0 }
+        ?: steps.lastIndex
+    // Stutter: the frames YouTube's video element drops, read in its frame.
+    val stutter = remember { Stutter() }
+    var offered by remember { mutableStateOf(false) }
+    var offer by remember { mutableStateOf(false) }
+    val stutterCb by rememberUpdatedState(onStutter)
     var wantCC by remember { mutableStateOf(subtitles) }
     val subtitlesCb by rememberUpdatedState(onSubtitles)
     var seekTick by remember { mutableIntStateOf(0) }
@@ -161,7 +177,7 @@ fun PlayerScreen(
                 if (done) return@post
                 when (s) {
                     1 -> { playing = true; if (!started) { started = true; playingCb() } }
-                    2 -> playing = false
+                    2 -> { playing = false; stutter.reset() }
                     // The end: the next highlight after a countdown, or back to the list.
                     0 -> { done = true; if (hasNext) { ended = true; js("p.stopVideo()") } else closeCb() }
                 }
@@ -172,6 +188,14 @@ fun PlayerScreen(
             @JavascriptInterface fun quality(current: String, available: String) = main.post {
                 playingQ = current
                 availableQ = available.split(",").filter { it in QUALITIES && it != "auto" }
+            }
+            /** From YouTube's frame: frames dropped and frames in all since the video began, and what plays ("vp09… 1920x1080@50"). */
+            @JavascriptInterface fun frames(dropped: Int, total: Int, info: String) = main.post {
+                if (done || !playing || scrub != null) { stutter.reset(); return@post }
+                val bad = stutter.add(SystemClock.uptimeMillis(), dropped.toLong(), total.toLong())
+                if (android.util.Log.isLoggable("RalentiPlayer", android.util.Log.DEBUG))
+                    android.util.Log.d("RalentiPlayer", "frames dropped=$dropped total=$total stutter=$bad $info")
+                if (bad && !offered && stutterCb != null) { offered = true; offer = true; stutterCb?.invoke(false) }
             }
         }, "Ralenti")
         // The id goes into the page's JavaScript: never anything but a plain YouTube id (the feed
@@ -217,11 +241,18 @@ fun PlayerScreen(
         delay(450)                     // more presses coming: wait for the last one
         js("p&&p.seekTo&&p.seekTo($t,true)")
         pos = t
+        stutter.reset()                // a seek drops frames of its own
         delay(1_500)                   // the player catches up: keep showing the target meanwhile
         if (scrub == t) scrub = null
     }
 
-    BackHandler { done = true; onClose() }
+    BackHandler {
+        when (qFocus) {
+            2 -> qFocus = 1
+            1 -> qFocus = 0
+            else -> { done = true; onClose() }
+        }
+    }
 
     // A media session while the player is on screen (TV quality: the remote's and Bluetooth media keys
     // wherever the focus is, Google TV's "now playing", the Assistant's "pause"). Android's own, no library.
@@ -270,6 +301,11 @@ fun PlayerScreen(
         showControls = true
         if (playing) { delay(3_000); showControls = false }
     }
+    // The pill gives the focus back to the video after 5 s without a key, the list after 15 s.
+    LaunchedEffect(lastKey, qFocus) {
+        if (qFocus == 1) { delay(5_000); qFocus = 0 } else if (qFocus == 2) { delay(15_000); qFocus = 0 }
+    }
+    LaunchedEffect(offer) { if (offer) { delay(15_000); offer = false } }
 
     Box(
         Modifier
@@ -295,13 +331,31 @@ fun PlayerScreen(
                     KeyEvent.KEYCODE_BACK -> false
                     else -> true
                 }
+                val ok = code == KeyEvent.KEYCODE_DPAD_CENTER || code == KeyEvent.KEYCODE_ENTER || code == KeyEvent.KEYCODE_NUMPAD_ENTER
+                // The definition's list: Up and Down choose, OK applies to this video, Back closes (BackHandler).
+                if (qFocus == 2) return@onPreviewKeyEvent when {
+                    code == KeyEvent.KEYCODE_DPAD_UP -> { qIndex = (qIndex - 1).coerceAtLeast(0); true }
+                    code == KeyEvent.KEYCODE_DPAD_DOWN -> { qIndex = (qIndex + 1).coerceAtMost(steps.lastIndex); true }
+                    ok -> {
+                        if (lastKey - lastToggle > 400) {
+                            lastToggle = lastKey
+                            steps.getOrNull(qIndex)?.takeIf { it != wantQ }?.let { wantQ = it; js("setQ('$it')"); stutter.reset() }
+                            qFocus = 0
+                        }
+                        true
+                    }
+                    code == KeyEvent.KEYCODE_BACK -> false
+                    else -> true
+                }
                 when (code) {
                     KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER,
                     KeyEvent.KEYCODE_SPACE, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE -> {
                         // A remote that repeats OK must not pause and resume at once.
                         if (lastKey - lastToggle > 400) {
                             lastToggle = lastKey
-                            js(if (playing) "p.pauseVideo()" else "p.playVideo()")
+                            // On the pill, OK opens the list; on the video it pauses.
+                            if (ok && qFocus == 1) { qIndex = currentStep(); qFocus = 2 }
+                            else js(if (playing) "p.pauseVideo()" else "p.playVideo()")
                         }
                         true
                     }
@@ -313,24 +367,17 @@ fun PlayerScreen(
                     }
                     KeyEvent.KEYCODE_MEDIA_PLAY -> { js("p.playVideo()"); true }
                     KeyEvent.KEYCODE_MEDIA_PAUSE -> { js("p.pauseVideo()"); true }
-                    KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_MEDIA_REWIND -> { nudge(-1, e.nativeKeyEvent.repeatCount > 0); true }
-                    KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> { nudge(1, e.nativeKeyEvent.repeatCount > 0); true }
-                    // Up: a sharper picture, Down: a lighter one. Saved as the preference for every video.
-                    KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> {
-                        // availableQ stays empty in the store edition (nothing in YouTube's frame tells it): no change.
-                        val steps = listOf("auto") + availableQ
-                        if (steps.size > 1) {
-                            val i = steps.indexOf(wantQ).takeIf { it >= 0 }
-                                ?: steps.indexOfFirst { it != "auto" && QUALITIES.indexOf(it) >= QUALITIES.indexOf(wantQ) }.takeIf { it >= 0 }
-                                ?: steps.lastIndex
-                            val j = (if (code == KeyEvent.KEYCODE_DPAD_UP) i - 1 else i + 1).coerceIn(0, steps.lastIndex)
-                            if (steps[j] != wantQ) {
-                                wantQ = steps[j]
-                                qualityCb(wantQ)
-                                js("setQ('$wantQ')")
-                            }
-                            qualityTouched = lastKey
-                        }
+                    // Seeking works from the pill too, and the focus goes back to the video.
+                    KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_MEDIA_REWIND -> { qFocus = 0; nudge(-1, e.nativeKeyEvent.repeatCount > 0); true }
+                    KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> { qFocus = 0; nudge(1, e.nativeKeyEvent.repeatCount > 0); true }
+                    // Down lights the definition pill, and changes nothing by itself (the user, 21 Dec 2026: Up and
+                    // Down used to change the definition, and a stray press froze the video while it reloaded).
+                    // availableQ stays empty in the store edition (nothing in YouTube's frame tells it): no pill.
+                    KeyEvent.KEYCODE_DPAD_DOWN -> { if (steps.size > 1 && e.nativeKeyEvent.repeatCount == 0) qFocus = 1; true }
+                    // Up: back to the video; or, while the bar offers it, on to the YouTube app.
+                    KeyEvent.KEYCODE_DPAD_UP -> {
+                        if (qFocus == 1) qFocus = 0
+                        else if (offer && e.nativeKeyEvent.repeatCount == 0) { offer = false; done = true; stutterCb?.invoke(true) }
                         true
                     }
                     else -> false
@@ -355,11 +402,14 @@ fun PlayerScreen(
 
         // Paused: no ▶ of ours in the middle, YouTube shows its own (the user, 10 Dec 2026); ours is in the bar.
 
-        AnimatedVisibility(!ended && started && (showControls || !playing), enter = fadeIn(), exit = fadeOut(),
+        AnimatedVisibility(!ended && started && (showControls || !playing || qFocus > 0 || offer), enter = fadeIn(), exit = fadeOut(),
             modifier = Modifier.align(Alignment.BottomCenter)) {
             Controls(match, source, playing, scrub ?: pos, dur, seeking = scrub != null,
-                quality = if (dev.highlights.tv.STORE) null else qualityText(wantQ, playingQ), qualityActive = lastKey - qualityTouched < 3_000)
+                quality = if (dev.highlights.tv.STORE) null else qualityText(wantQ, playingQ), qFocus = qFocus, offer = offer)
         }
+        // Above the pill, inside our bar's shade: never over YouTube's own row at the bottom.
+        if (!ended && started && qFocus == 2) QualityList(steps, qIndex, currentStep(), playingQ.takeIf { wantQ == "auto" },
+            Modifier.align(Alignment.BottomEnd).padding(end = 48.dp, bottom = 146.dp))
     }
 }
 
@@ -392,7 +442,7 @@ private const val UP_NEXT_SECONDS = 6
 
 @Composable
 private fun Controls(match: Match, source: SourceInfo?, playing: Boolean, pos: Double, dur: Double, seeking: Boolean,
-                     quality: String? = null, qualityActive: Boolean = false) {
+                     quality: String? = null, qFocus: Int = 0, offer: Boolean = false) {
     Column(
         Modifier
             .fillMaxWidth()
@@ -417,10 +467,13 @@ private fun Controls(match: Match, source: SourceInfo?, playing: Boolean, pos: D
                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
             source?.let { Text(it.short ?: it.name, fontSize = 15.sp, color = Muted) }
             if (quality != null) {
-                Text(if (qualityActive) "▲ $quality ▼" else quality,
-                    modifier = Modifier.background(if (qualityActive) Accent else Color.White.copy(alpha = 0.15f), RoundedCornerShape(6.dp))
+                // With the focus: accent and a white ring, as the focused tiles of Settings; its list open: accent alone.
+                Text(quality,
+                    modifier = Modifier
+                        .then(if (qFocus == 1) Modifier.border(2.dp, Color.White, RoundedCornerShape(6.dp)) else Modifier)
+                        .background(if (qFocus > 0) Accent else Color.White.copy(alpha = 0.15f), RoundedCornerShape(6.dp))
                         .padding(horizontal = 8.dp, vertical = 3.dp),
-                    fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = if (qualityActive) OnAccent else Color.White)
+                    fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = if (qFocus > 0) OnAccent else Color.White)
             }
         }
         val frac = if (dur > 0) (pos / dur).coerceIn(0.0, 1.0).toFloat() else 0f
@@ -433,11 +486,62 @@ private fun Controls(match: Match, source: SourceInfo?, playing: Boolean, pos: D
             Text("${formatDuration(pos.toInt()).ifEmpty { "0:00" }} / ${formatDuration(dur.toInt())}",
                 fontSize = if (seeking) 20.sp else 14.sp, color = if (seeking) Accent else Color.White,
                 fontWeight = if (seeking) FontWeight.Bold else null, modifier = Modifier.weight(1f))
-            // The store edition has no definition keys: their part of the line goes (« ▲ ▼ … »).
-            Text(stringResource(if (playing) R.string.player_keys else R.string.player_keys_paused).let { keys ->
+            // The help follows the focus. The store edition has no definition key: that part of the line goes (« ▼ … »).
+            if (offer && qFocus == 0) Text(stringResource(R.string.player_stutter), fontSize = 14.sp, color = Accent, fontWeight = FontWeight.SemiBold)
+            else Text(stringResource(when {
+                qFocus == 1 -> R.string.player_keys_pill
+                qFocus == 2 -> R.string.player_keys_list
+                playing -> R.string.player_keys
+                else -> R.string.player_keys_paused
+            }).let { keys ->
                 if (dev.highlights.tv.STORE) keys.split(" · ").filterNot { '▲' in it || '▼' in it }.joinToString(" · ") else keys
             }, fontSize = 14.sp, color = Muted)
         }
+    }
+}
+
+/** The definitions of this video, opened from the pill. [auto]: what YouTube plays when it chooses. */
+@Composable
+private fun QualityList(steps: List<String>, index: Int, current: Int, auto: String?, modifier: Modifier) {
+    Column(modifier.width(190.dp).background(Bg.copy(alpha = 0.96f), RoundedCornerShape(10.dp)).padding(vertical = 8.dp)) {
+        Text(stringResource(R.string.quality_title), fontSize = 12.sp, color = Muted,
+            modifier = Modifier.padding(start = 14.dp, end = 14.dp, bottom = 4.dp))
+        steps.forEachIndexed { i, q ->
+            val on = i == index
+            Row(Modifier.padding(horizontal = 6.dp).fillMaxWidth().height(32.dp)
+                .background(if (on) Accent else Color.Transparent, RoundedCornerShape(6.dp)).padding(horizontal = 8.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                Text(if (q == "auto") qualityText("auto", auto) ?: "Auto" else qualityLabel(q), fontSize = 15.sp, maxLines = 1,
+                    fontWeight = if (on) FontWeight.SemiBold else null, color = if (on) OnAccent else Color.White,
+                    modifier = Modifier.weight(1f))
+                if (i == current) Text("✓", fontSize = 15.sp, color = if (on) OnAccent else Accent)
+            }
+        }
+        Box(Modifier.padding(top = 6.dp).fillMaxWidth().height(1.dp).background(Color.White.copy(alpha = 0.12f)))
+        Text(stringResource(R.string.quality_this_video), fontSize = 12.sp, color = Muted,
+            modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 6.dp))
+    }
+}
+
+/**
+ * Whether the picture stutters: the share of frames YouTube's video element dropped over the last
+ * [window] ms of steady playback. A start, a seek or a change of definition drops frames of its own:
+ * [reset] then, and the first [settle] ms after it do not count.
+ */
+internal class Stutter(private val window: Long = 20_000, private val settle: Long = 5_000, private val share: Double = 0.10) {
+    private val samples = ArrayDeque<Triple<Long, Long, Long>>()
+    private var first = -1L
+    fun reset() { samples.clear(); first = -1 }
+    /** A reading: uptime in ms, frames dropped and frames in all since the video began. True when it stutters. */
+    fun add(now: Long, dropped: Long, total: Long): Boolean {
+        if (first < 0) first = now
+        if (now - first < settle) return false
+        if (samples.isNotEmpty() && total < samples.last().third) samples.clear()   // another video element: its counts start again
+        samples.addLast(Triple(now, dropped, total))
+        while (now - samples.first().first > window) samples.removeFirst()
+        val (t0, d0, n0) = samples.first()
+        val frames = total - n0
+        return now - t0 >= window * 3 / 4 && frames >= 200 && (dropped - d0).toDouble() / frames >= share
     }
 }
 
@@ -516,7 +620,11 @@ private val CONTROLS = """
         if(mp.setPlaybackQuality) mp.setPlaybackQuality(q);
       }
     }
-    parent.postMessage({ralentiQ:mp.getPlaybackQuality(), ralentiQs:av}, '*');
+    // Frames dropped by the video element (the page above judges whether it stutters), and what plays.
+    var v=document.querySelector('video'), g=v&&v.getVideoPlaybackQuality?v.getVideoPlaybackQuality():null, info='';
+    try{ var n=mp.getStatsForNerds?mp.getStatsForNerds():null; if(n) info=String(n.codecs||'')+' '+String(n.resolution||''); }catch(e){}
+    parent.postMessage({ralentiQ:mp.getPlaybackQuality(), ralentiQs:av, ralentiDrop:g?g.droppedVideoFrames:-1,
+      ralentiFrames:g?g.totalVideoFrames:-1, ralentiInfo:info.slice(0,120)}, '*');
   }
   window.addEventListener('message', function(e){
     var m=e.data;
@@ -569,5 +677,6 @@ var told=${dev.highlights.tv.STORE}?0:setInterval(tell,1000);
 window.addEventListener('message', function(e){
   var d=e.data; if(!d||typeof d.ralentiQ!=='string') return;
   clearInterval(told); Ralenti.quality(d.ralentiQ, (d.ralentiQs||[]).join(','));
+  if(d.ralentiFrames>=0) Ralenti.frames(d.ralentiDrop|0, d.ralentiFrames|0, String(d.ralentiInfo||''));
 });
 </script></body></html>"""

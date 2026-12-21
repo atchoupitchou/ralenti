@@ -75,7 +75,7 @@
     <string name="subtitles_on_h">Na tua língua, se possível</string>
     <string name="hw_decoders">Formatos que este aparelho descodifica sozinho: %1$s</string>
     <string name="quality_title">Resolução</string>
-    <string name="quality_h">O Ralenti escolhe a melhor até este limite. Quanto mais alta, mais débito é preciso. Durante a reprodução: ▲ ▼.</string>
+    <string name="quality_h">O Ralenti escolhe a melhor até este limite. Quanto mais alta, mais débito é preciso. Durante a reprodução: ▼ e depois OK.</string>
     <string name="quality_auto">Auto</string>
     <string name="play_with">Leitor</string>
     <string name="play_with_h">Escolhe o leitor do YouTube se tens YouTube Premium ou se o leitor integrado estiver lento.</string>
@@ -151,8 +151,12 @@
     <string name="player_builtin">No Ralenti</string>
     <string name="player_builtin_h">Fica na app (senão, no YouTube)</string>
     <string name="player_loading">A carregar…</string>
-    <string name="player_keys">OK pausa · ◀ ▶ recuar, avançar · ▲ ▼ resolução · Voltar sair</string>
-    <string name="player_keys_paused">OK reproduzir · ◀ ▶ recuar, avançar · ▲ ▼ resolução · Voltar sair</string>
+    <string name="player_keys">OK pausa · ◀ ▶ recuar, avançar · ▼ resolução · Voltar sair</string>
+    <string name="player_keys_paused">OK reproduzir · ◀ ▶ recuar, avançar · ▼ resolução · Voltar sair</string>
+    <string name="player_keys_pill">OK escolher a resolução · ▲ voltar ao vídeo</string>
+    <string name="player_keys_list">▲ ▼ escolher · OK aplicar · Voltar fechar</string>
+    <string name="quality_this_video">Só para este vídeo</string>
+    <string name="player_stutter">O vídeo está aos soluços? ▲ para passar ao leitor do YouTube</string>
     <string name="player_fallback">Abre no YouTube, a pedido de %1$s…</string>
     <string name="player_opening">A abrir o YouTube…</string>
     <string name="up_next">A seguir</string>

@@ -75,7 +75,7 @@
     <string name="subtitles_on_h">En tu idioma si se puede</string>
     <string name="hw_decoders">Formatos que este dispositivo decodifica solo: %1$s</string>
     <string name="quality_title">Resolución</string>
-    <string name="quality_h">Ralenti coge la mejor hasta este tope. Cuanto más alta, más ancho de banda. Durante la reproducción: ▲ ▼.</string>
+    <string name="quality_h">Ralenti coge la mejor hasta este tope. Cuanto más alta, más ancho de banda. Durante la reproducción: ▼ y luego OK.</string>
     <string name="quality_auto">Auto</string>
     <string name="play_with">Reproductor</string>
     <string name="play_with_h">Elige el reproductor de YouTube si tienes YouTube Premium o si el reproductor integrado va lento.</string>
@@ -151,8 +151,12 @@
     <string name="player_builtin">En Ralenti</string>
     <string name="player_builtin_h">Sin salir de la app (si no, YouTube)</string>
     <string name="player_loading">Cargando…</string>
-    <string name="player_keys">OK pausa · ◀ ▶ retroceder, avanzar · ▲ ▼ resolución · Atrás salir</string>
-    <string name="player_keys_paused">OK reproducir · ◀ ▶ retroceder, avanzar · ▲ ▼ resolución · Atrás salir</string>
+    <string name="player_keys">OK pausa · ◀ ▶ retroceder, avanzar · ▼ resolución · Atrás salir</string>
+    <string name="player_keys_paused">OK reproducir · ◀ ▶ retroceder, avanzar · ▼ resolución · Atrás salir</string>
+    <string name="player_keys_pill">OK elegir la resolución · ▲ volver al vídeo</string>
+    <string name="player_keys_list">▲ ▼ elegir · OK aplicar · Atrás cerrar</string>
+    <string name="quality_this_video">Solo para este vídeo</string>
+    <string name="player_stutter">¿La imagen va a saltos? ▲ para pasar al reproductor de YouTube</string>
     <string name="player_fallback">Se abre en YouTube, a petición de %1$s…</string>
     <string name="player_opening">Abriendo YouTube…</string>
     <string name="up_next">A continuación</string>

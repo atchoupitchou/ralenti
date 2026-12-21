@@ -75,7 +75,7 @@
     <string name="subtitles_on_h">In deiner Sprache, wenn möglich</string>
     <string name="hw_decoders">Formate, die dieses Gerät selbst dekodiert: %1$s</string>
     <string name="quality_title">Auflösung</string>
-    <string name="quality_h">Ralenti nimmt die beste bis zu dieser Grenze. Höher braucht mehr Bandbreite. Beim Abspielen: ▲ ▼.</string>
+    <string name="quality_h">Ralenti nimmt die beste bis zu dieser Grenze. Höher braucht mehr Bandbreite. Beim Abspielen: ▼, dann OK.</string>
     <string name="quality_auto">Auto</string>
     <string name="play_with">Player</string>
     <string name="play_with_h">Wähle den YouTube-Player, wenn du YouTube Premium hast oder der eingebaute Player ruckelt.</string>
@@ -151,8 +151,12 @@
     <string name="player_builtin">In Ralenti</string>
     <string name="player_builtin_h">Bleibt in der App (sonst YouTube)</string>
     <string name="player_loading">Lädt…</string>
-    <string name="player_keys">OK Pause · ◀ ▶ spulen · ▲ ▼ Auflösung · Zurück beenden</string>
-    <string name="player_keys_paused">OK Wiedergabe · ◀ ▶ spulen · ▲ ▼ Auflösung · Zurück beenden</string>
+    <string name="player_keys">OK Pause · ◀ ▶ spulen · ▼ Auflösung · Zurück beenden</string>
+    <string name="player_keys_paused">OK Wiedergabe · ◀ ▶ spulen · ▼ Auflösung · Zurück beenden</string>
+    <string name="player_keys_pill">OK Auflösung wählen · ▲ zurück zum Video</string>
+    <string name="player_keys_list">▲ ▼ wählen · OK übernehmen · Zurück schließen</string>
+    <string name="quality_this_video">Nur für dieses Video</string>
+    <string name="player_stutter">Ruckelt das Bild? ▲ wechselt zum YouTube-Player</string>
     <string name="player_fallback">Öffnet sich in YouTube, auf Wunsch von %1$s…</string>
     <string name="player_opening">YouTube wird geöffnet…</string>
     <string name="up_next">Als Nächstes</string>

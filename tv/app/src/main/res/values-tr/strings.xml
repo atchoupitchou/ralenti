@@ -74,7 +74,7 @@
     <string name="subtitles_on_h">Mümkünse senin dilinde</string>
     <string name="hw_decoders">Bu cihazın kendisinin çözdüğü biçimler: %1$s</string>
     <string name="quality_title">Görüntü kalitesi</string>
-    <string name="quality_h">Ralenti bu sınıra kadar en iyisini alır. Daha yüksek, daha fazla bant genişliği ister. İzlerken: ▲ ▼.</string>
+    <string name="quality_h">Ralenti bu sınıra kadar en iyisini alır. Daha yüksek, daha fazla bant genişliği ister. İzlerken: ▼, sonra OK.</string>
     <string name="quality_auto">Otomatik</string>
     <string name="play_with">Oynatıcı</string>
     <string name="play_with_h">YouTube Premium\'un varsa veya yerleşik oynatıcı yavaşsa YouTube oynatıcısını seç.</string>
@@ -150,8 +150,12 @@
     <string name="player_builtin">Ralenti\'de</string>
     <string name="player_builtin_h">Uygulamada kalır (yoksa YouTube)</string>
     <string name="player_loading">Yükleniyor…</string>
-    <string name="player_keys">OK duraklat · ◀ ▶ sar · ▲ ▼ kalite · Geri çık</string>
-    <string name="player_keys_paused">OK oynat · ◀ ▶ sar · ▲ ▼ kalite · Geri çık</string>
+    <string name="player_keys">OK duraklat · ◀ ▶ sar · ▼ kalite · Geri çık</string>
+    <string name="player_keys_paused">OK oynat · ◀ ▶ sar · ▼ kalite · Geri çık</string>
+    <string name="player_keys_pill">OK kaliteyi seç · ▲ videoya dön</string>
+    <string name="player_keys_list">▲ ▼ seç · OK uygula · Geri kapat</string>
+    <string name="quality_this_video">Yalnızca bu video için</string>
+    <string name="player_stutter">Görüntü takılıyor mu? ▲ ile YouTube oynatıcısına geç</string>
     <string name="player_fallback">%1$s isteğiyle YouTube’da açılır…</string>
     <string name="player_opening">YouTube açılıyor…</string>
     <string name="up_next">Sıradaki</string>

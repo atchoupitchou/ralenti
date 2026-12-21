@@ -74,7 +74,7 @@
     <string name="subtitles_on_h">Στη γλώσσα σου αν γίνεται</string>
     <string name="hw_decoders">Μορφές που αποκωδικοποιεί μόνη της αυτή η συσκευή: %1$s</string>
     <string name="quality_title">Ανάλυση</string>
-    <string name="quality_h">Το Ralenti παίρνει την καλύτερη έως αυτό το όριο. Πιο ψηλά θέλει περισσότερο εύρος ζώνης. Την ώρα που βλέπεις: ▲ ▼.</string>
+    <string name="quality_h">Το Ralenti παίρνει την καλύτερη έως αυτό το όριο. Πιο ψηλά θέλει περισσότερο εύρος ζώνης. Την ώρα που βλέπεις: ▼ και μετά OK.</string>
     <string name="quality_auto">Αυτόματα</string>
     <string name="play_with">Πρόγραμμα αναπαραγωγής</string>
     <string name="play_with_h">Διάλεξε το πρόγραμμα αναπαραγωγής του YouTube αν έχεις YouTube Premium ή αν το ενσωματωμένο κολλάει.</string>
@@ -150,8 +150,12 @@
     <string name="player_builtin">Στο Ralenti</string>
     <string name="player_builtin_h">Μένει στην εφαρμογή (αλλιώς YouTube)</string>
     <string name="player_loading">Φόρτωση…</string>
-    <string name="player_keys">OK παύση · ◀ ▶ μετακίνηση · ▲ ▼ ανάλυση · Πίσω έξοδος</string>
-    <string name="player_keys_paused">OK αναπαραγωγή · ◀ ▶ μετακίνηση · ▲ ▼ ανάλυση · Πίσω έξοδος</string>
+    <string name="player_keys">OK παύση · ◀ ▶ μετακίνηση · ▼ ανάλυση · Πίσω έξοδος</string>
+    <string name="player_keys_paused">OK αναπαραγωγή · ◀ ▶ μετακίνηση · ▼ ανάλυση · Πίσω έξοδος</string>
+    <string name="player_keys_pill">OK επιλογή ανάλυσης · ▲ πίσω στο βίντεο</string>
+    <string name="player_keys_list">▲ ▼ επιλογή · OK εφαρμογή · Πίσω κλείσιμο</string>
+    <string name="quality_this_video">Μόνο για αυτό το βίντεο</string>
+    <string name="player_stutter">Κολλάει η εικόνα; ▲ για το πρόγραμμα του YouTube</string>
     <string name="player_fallback">Ανοίγει στο YouTube, κατ’ επιλογή του καναλιού %1$s…</string>
     <string name="player_opening">Άνοιγμα του YouTube…</string>
     <string name="up_next">Ακολουθεί</string>
