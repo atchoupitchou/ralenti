@@ -40,6 +40,9 @@ object Launcher {
         startOrToast(ctx, Intent(Intent.ACTION_VIEW, uri))
     }
 
+    /** Whether YouTube's own app is there to take a video over. */
+    fun youtubeInstalled(ctx: Context) = installed(ctx, YOUTUBE_TV) || installed(ctx, YOUTUBE)
+
     private fun startOrToast(ctx: Context, intent: Intent) {
         try {
             ctx.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))

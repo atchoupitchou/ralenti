@@ -74,7 +74,7 @@
     <string name="subtitles_on_h">In jouw taal als het kan</string>
     <string name="hw_decoders">Formaten die dit toestel zelf decodeert: %1$s</string>
     <string name="quality_title">Beeldkwaliteit</string>
-    <string name="quality_h">Ralenti neemt de beste tot dit maximum. Hoger vraagt meer bandbreedte. Tijdens het kijken: ▲ ▼.</string>
+    <string name="quality_h">Ralenti neemt de beste tot dit maximum. Hoger vraagt meer bandbreedte. Tijdens het kijken: ▼ en dan OK.</string>
     <string name="quality_auto">Auto</string>
     <string name="play_with">Speler</string>
     <string name="play_with_h">Kies de YouTube-speler als je YouTube Premium hebt of als de ingebouwde speler hapert.</string>
@@ -150,8 +150,12 @@
     <string name="player_builtin">In Ralenti</string>
     <string name="player_builtin_h">Blijft in de app (anders YouTube)</string>
     <string name="player_loading">Laden…</string>
-    <string name="player_keys">OK pauze · ◀ ▶ spoelen · ▲ ▼ kwaliteit · Terug stoppen</string>
-    <string name="player_keys_paused">OK afspelen · ◀ ▶ spoelen · ▲ ▼ kwaliteit · Terug stoppen</string>
+    <string name="player_keys">OK pauze · ◀ ▶ spoelen · ▼ kwaliteit · Terug stoppen</string>
+    <string name="player_keys_paused">OK afspelen · ◀ ▶ spoelen · ▼ kwaliteit · Terug stoppen</string>
+    <string name="player_keys_pill">OK kwaliteit kiezen · ▲ terug naar de video</string>
+    <string name="player_keys_list">▲ ▼ kiezen · OK toepassen · Terug sluiten</string>
+    <string name="quality_this_video">Alleen voor deze video</string>
+    <string name="player_stutter">Hapert het beeld? ▲ om naar de YouTube-speler te gaan</string>
     <string name="player_fallback">Opent in YouTube, op verzoek van %1$s…</string>
     <string name="player_opening">YouTube wordt geopend…</string>
     <string name="up_next">Hierna</string>

@@ -74,7 +74,7 @@
     <string name="subtitles_on_h">بلغتك إن أمكن</string>
     <string name="hw_decoders">الصيغ التي يفك هذا الجهاز ترميزها بنفسه: %1$s</string>
     <string name="quality_title">الدقة</string>
-    <string name="quality_h">يختار Ralenti الأفضل حتى هذا الحد. الأعلى يحتاج سرعة إنترنت أكبر. أثناء المشاهدة: ▲ ▼.</string>
+    <string name="quality_h">يختار Ralenti الأفضل حتى هذا الحد. الأعلى يحتاج سرعة إنترنت أكبر. أثناء المشاهدة: ▼ ثم OK.</string>
     <string name="quality_auto">تلقائي</string>
     <string name="play_with">المشغّل</string>
     <string name="play_with_h">اختر مشغّل YouTube إذا كان لديك YouTube Premium أو إذا كان المشغّل المدمج بطيئًا.</string>
@@ -138,8 +138,12 @@
     <string name="player_builtin">داخل Ralenti</string>
     <string name="player_builtin_h">يبقى في التطبيق، وإلا ففي YouTube</string>
     <string name="player_loading">جارٍ التحميل…</string>
-    <string name="player_keys">OK إيقاف مؤقت · ◀ ▶ تقديم وترجيع · ▲ ▼ الدقة · Back خروج</string>
-    <string name="player_keys_paused">OK تشغيل · ◀ ▶ تقديم وترجيع · ▲ ▼ الدقة · Back خروج</string>
+    <string name="player_keys">OK إيقاف مؤقت · ◀ ▶ تقديم وترجيع · ▼ الدقة · Back خروج</string>
+    <string name="player_keys_paused">OK تشغيل · ◀ ▶ تقديم وترجيع · ▼ الدقة · Back خروج</string>
+    <string name="player_keys_pill">OK اختيار الدقة · ▲ العودة إلى الفيديو</string>
+    <string name="player_keys_list">▲ ▼ اختيار · OK تطبيق · Back إغلاق</string>
+    <string name="quality_this_video">لهذا الفيديو فقط</string>
+    <string name="player_stutter">الصورة متقطعة؟ ▲ للانتقال إلى مشغّل YouTube</string>
     <string name="player_fallback">يُفتح في YouTube بطلب من %1$s…</string>
     <string name="player_opening">جارٍ فتح YouTube…</string>
     <string name="up_next">التالي</string>
