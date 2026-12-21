@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mettre à jour ralenti.app et la page GitHub : maquette</title><style>
+:root{color-scheme:light dark;--bg:#f6f7f5;--fg:#0A1610;--mut:#56615a;--card:#fff;--line:#dfe3df;--acc:#4d6b00;--old:#a33;--new:#1a7f37}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1511;--fg:#eef2ee;--mut:#9aa69e;--card:#16201b;--line:#26322b;--acc:#B6F000;--old:#ff8f8f;--new:#7ee08f}}
+body{margin:0;font:17px/1.6 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:920px;margin:0 auto;padding:36px 22px 70px}
+h1{font-size:1.7rem;line-height:1.25;margin:0 0 8px}h2{font-size:1.3rem;margin:46px 0 10px}h3{font-size:1.05rem;margin:26px 0 6px}
+p,li{max-width:70ch}.lead{color:var(--mut)}
+figure{margin:16px 0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0A1610}
+figure img{width:100%;display:block}figure.ph{max-width:390px}
+figcaption{background:var(--card);padding:10px 14px;font-size:.92rem;color:var(--mut)}
+.q{border-left:4px solid var(--acc);background:var(--card);padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:.92rem;margin:10px 0;min-width:560px}td,th{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.old{color:var(--old);text-decoration:line-through}.new{color:var(--new);font-weight:600}
+.gh{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:14px 0;font-size:.95rem}
+.gh .c{text-align:center}.gh table{min-width:0;width:100%}.gh code{font-size:.88em}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:0 .6em;font-size:.8rem;margin:2px;color:var(--mut)}
+.tag.n{border-color:var(--new);color:var(--new)}
+</style></head><body><main>
+<h1>Mettre à jour ralenti.app et la page GitHub : maquette</h1>
+<p class="lead">Ta demande du 20 décembre, transmise par l'orchestrateur (t1z) : préparer la maquette pour mettre à jour le site et la page GitHub. J'ai relu les deux comme un visiteur qui arrive aujourd'hui. Rien n'est confié à web (t17) ni à android (t1q) avant ton choix.</p>
+
+<div class="q"><b>Validée le 20 décembre</b> : « oui pour l'accueil et pour github, 100+ channels aussi ». Les sports restent comptés exactement. Questions posées :<br>
+<b>1. L'accueil.</b> Je propose de retirer les deux sections « Aussi sur téléphone » et « La version web », et de mettre à leur place une seule section « Chaque match a sa page », qui montre Explorer. D'accord ?<br>
+<b>2. La page GitHub.</b> Le texte proposé en partie 3 te convient-il ?</div>
+
+<h2>1. Ce qui est périmé aujourd'hui</h2>
+<div class="tw"><table>
+<tr><th>Où</th><th>Ce que ça dit</th><th>Ce qui est vrai</th></tr>
+<tr><td>Accueil, grande image du haut</td><td>Du football seulement, l'ancien écran avec l'épingle 📍, un match japonais en vedette</td><td>Quatre sports, des coupes, l'écran actuel</td></tr>
+<tr><td>Accueil, captures du téléphone et du web</td><td>L'épingle 📍, « + 25 autres ligues »</td><td>L'épingle a été retirée le 15 décembre ; il y a 36 autres ligues</td></tr>
+<tr><td>Accueil</td><td>Rien sur Explorer, sauf le mot dans la barre</td><td>Pages de match en 14 langues, tableaux des coupes, pages de club, soirées de MMA : c'est la partie du site la plus visitée</td></tr>
+<tr><td>« À propos »</td><td>« football, basket et rugby »</td><td>Le MMA aussi</td></tr>
+<tr><td>Le fichier lu par les assistants (llms.txt)</td><td>« football, basketball, rugby »</td><td>Le MMA aussi, et les coupes nationales</td></tr>
+<tr><td>GitHub, en-tête et bandeau</td><td>31 compétitions, 85 chaînes, 3 sports</td><td>41 compétitions, 108 chaînes, 4 sports. Proposé : « 40+ competitions (and counting) », pour ne plus avoir à corriger le nombre</td></tr>
+<tr><td>GitHub, tableau des compétitions</td><td>Ni coupes nationales, ni MMA</td><td>Six coupes, quatre ligues de MMA</td></tr>
+<tr><td>GitHub, « d'où viennent les scores »</td><td>football-data.org seulement</td><td>Aussi l'UEFA, les organisateurs, balldontlie pour la NBA, Wikipédia pour les coupes et le MMA</td></tr>
+<tr><td>GitHub</td><td>Rien sur la bêta ni sur les nouveautés</td><td>Le service est en bêta, avec une chronologie sur le site</td></tr>
+</table></div>
+<p>Déjà à jour, je n'y touche pas : le bloc « Les compétitions » (41), la section « En bêta, amélioré chaque jour », le pied de page, « Sources des données » et « Licences ».</p>
+
+<h2>2. L'accueil de ralenti.app</h2>
+
+<h3>a. Le haut de page</h3>
+<figure><img src="img/avant-hero.png" alt="Le haut de page actuel"><figcaption>Aujourd'hui.</figcaption></figure>
+<figure><img src="img/m-hero-1280.png" alt="Le haut de page proposé"><figcaption>Proposé. L'image est provisoire : c'est la version web pour télé, en attendant une vraie capture d'Android TV.</figcaption></figure>
+<ul>
+<li><b>La phrase</b> nomme les sports et le nombre : « … publient sur YouTube : football, basket, rugby et MMA, 41 compétitions. » Elle remplace « pour les compétitions que tu suis » ; le texte ne s'allonge pas d'une ligne.</li>
+<li><b>L'image</b> montre l'écran actuel avec plusieurs sports : Ligue 1, Coupe de France, NBA, UFC, Ligue des champions, Top 14.</li>
+<li><b>Le reste ne bouge pas :</b> le titre, les deux boutons, la pastille « Bêta ».</li>
+</ul>
+
+<h3>b. Une section « Chaque match a sa page », à la place de deux autres</h3>
+<figure><img src="img/m-explorer-1280.png" alt="La section Explorer proposée"><figcaption>Proposé : Explorer en trois images, puis un bouton.</figcaption></figure>
+<figure class="ph"><img src="img/m-explorer-390.png" alt="La section Explorer sur téléphone"><figcaption>Sur téléphone.</figcaption></figure>
+<p>Elle prend la place de ces deux sections :</p>
+<figure><img src="img/avant-tel.png" alt="La section Aussi sur téléphone"><figcaption>Retirée : « Aussi sur téléphone ».</figcaption></figure>
+<figure><img src="img/avant-web.png" alt="La section La version web"><figcaption>Retirée : « La version web, sans rien installer ».</figcaption></figure>
+<ul>
+<li><b>Pourquoi les retirer :</b> les deux répètent ce que disent déjà le haut de page (« Regarder dans le navigateur », « ralenti.app/tv ») et la section « Installer Ralenti », qui a un onglet par appareil. Leurs captures sont périmées.</li>
+<li><b>Ce qu'on y gagne :</b> l'accueil perd une section et gagne la seule chose qu'il ne montrait pas.</li>
+<li><b>Ce qu'on y perd :</b> les deux captures du téléphone. Une seule pourrait aller dans l'onglet « Téléphone Android » de « Installer Ralenti ».</li>
+</ul>
+
+<h3>c. Les autres captures de l'accueil</h3>
+<figure><img src="img/avant-ecrans.png" alt="Les captures des versions et des réglages"><figcaption>Aujourd'hui : les versions d'un match et les réglages.</figcaption></figure>
+<p>Les textes sont justes. Les deux captures sont à refaire sur l'appli 0.26 par android (t1q), dans les langues du site, en même temps que celle du haut de page.</p>
+
+<h3>d. Deux retouches de texte</h3>
+<ul>
+<li><b>« À propos » :</b> « les résumés officiels de football, de basket, de rugby et de MMA ».</li>
+<li><b>Le fichier lu par les assistants :</b> même ajout, plus les coupes nationales dans la liste.</li>
+</ul>
+
+<h2>3. La page GitHub</h2>
+<p>Elle est en anglais, je la laisse en anglais. Je ne touche qu'au haut de la page ; la partie pour les développeurs (lancer le robot, construire l'appli, publier) reste telle quelle.</p>
+
+<h3>a. Le bandeau « About »</h3>
+<div class="gh">
+<p><span class="old">Every sports highlight on YouTube, sorted for you: 31 competitions, 85 official channels, one place. Android TV, phone and web. No account, no algorithm.</span></p>
+<p><span class="new">Every sports highlight on YouTube, sorted for you: football, basketball, rugby and MMA, 40+ competitions (and counting), one place. Android TV, phone and web. No account, no algorithm. In beta.</span></p>
+<p>Mots-clés ajoutés : <span class="tag n">mma</span><span class="tag n">ufc</span><span class="tag n">rugby-union</span> — les vingt actuels restent.</p>
+</div>
+
+<h3>b. Le haut du README</h3>
+<div class="gh">
+<p class="c"><b>Every sports highlight on YouTube, sorted for you.</b><br>
+<span class="old">31 competitions · 85 official channels · 3 sports · 14 languages</span><br>
+<span class="new">40+ competitions (and counting) · 100+ official channels · 4 sports · 14 languages</span> · no account, no algorithm</p>
+<p class="c">Watch in your browser · Install on Android TV or phone · Match pages · <span class="new">What's new</span></p>
+<p class="c"><span class="new">In beta: something changes almost every day. The timeline is on ralenti.app.</span></p>
+<p class="c" style="color:var(--mut)">[ image : la télé et le téléphone, à refaire avec l'écran actuel ]</p>
+</div>
+
+<h3>c. « What it covers »</h3>
+<div class="gh"><table>
+<tr><th>Sport</th><th>Competitions</th></tr>
+<tr><td>⚽ Football</td><td>Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, … <span class="new">Coupe de France, FA Cup, Carabao Cup, Copa del Rey, Coppa Italia, DFB-Pokal</span>, Champions League, Europa League, Conference League, Nations League, ASEAN Cup</td></tr>
+<tr><td>🏀 Basketball</td><td>NBA, EuroLeague, Betclic Élite</td></tr>
+<tr><td>🏉 Rugby</td><td>Top 14, Champions Cup, Challenge Cup, Six Nations, Nations Championship</td></tr>
+<tr><td><span class="new">🥊 MMA</span></td><td><span class="new">UFC, PFL, Oktagon, Cage Warriors</span></td></tr>
+</table></div>
+
+<h3>d. « Where it runs »</h3>
+<div class="gh"><table>
+<tr><td>Android TV, Google TV, Fire TV</td><td>APK from ralenti.app</td></tr>
+<tr><td>Android phones</td><td>the same APK</td></tr>
+<tr><td>Samsung, LG, iPhone, iPad, computers</td><td>ralenti.app/web/ in the browser</td></tr>
+<tr><td><span class="new">Any browser, no app</span></td><td><span class="new">ralenti.app/match/ : one page per game, cup brackets, club pages and MMA cards, in 14 languages</span></td></tr>
+</table></div>
+
+<h3>e. D'où viennent les scores</h3>
+<div class="gh">
+<p><span class="old">Scores, dates and matchdays come from football-data.org.</span></p>
+<p><span class="new">Scores, dates and matchdays come from football-data.org, UEFA, each competition's organiser, balldontlie (NBA) and Wikipedia (national cups, MMA). The full list is on ralenti.app/sources/.</span></p>
+</div>
+
+<h2>4. Pour que ça ne se périme plus</h2>
+<ul>
+<li><b>Le nombre de compétitions</b> du README devient « 40+ (and counting) » : il reste vrai jusqu'à 50. Le nombre de chaînes devient « 100+ » sur le même principe. Le nombre de sports reste exact (4) : il se compte encore aisément.</li>
+<li><b>Les captures</b> sont à refaire à chaque version qui change un écran montré sur l'accueil.</li>
+</ul>
+
+<h2>5. Ce que je laisse hors de la maquette</h2>
+<ul>
+<li><b>Ce qui n'est pas public :</b> le tennis, l'appli du Play Store, le foot féminin.</li>
+<li><b>Le VPN :</b> rien de nouveau ; le README garde ses mentions actuelles.</li>
+</ul>
+</main></body></html>

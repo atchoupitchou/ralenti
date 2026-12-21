@@ -9,6 +9,21 @@ Lecture du flux : ~0,29 s par Mo (1,2 Mo : 0,34 s ; 2 Mo : 0,58 s ; 3 Mo : 0,87 
 1,2 Mo, ~1,3 s à 3 Mo. L'appli affiche d'abord le flux gardé, puis vérifie. Détail dans
 `perimetre/methodes/budget-des-ajouts.md`. À refaire à chaque ajout (demandé le 19 déc.).
 
+Mesure du 19 déc., flux en ligne avec les six coupes : **1,50 Mo**.
+
+| | À froid | À chaud |
+|---|---|---|
+| Téléchargement | 709 ms | 356 à 366 ms |
+| Lecture | 813 ms | 406 ms |
+| Total avant affichage | ~1,5 s | ~0,8 s |
+
+La lecture suit la règle du 12 déc. (0,29 s par Mo donne 0,43 s à 1,5 Mo).
+
+Mesure du 19 déc. avec le MMA (branche mma, e4b601d, 75 jours d'historique des dix chaînes) :
+flux **1,572 Mo** (+77 Ko, +5 %), 103 entrées et 135 vidéos sur 15 soirées. Lecture sur le Stick :
+850 ms la première fois, 426 ms ensuite (+5 %). Passage du robot : +6 s la première fois, puis +2,6 s
+une fois par heure. Quota : ~250 unités par jour.
+
 ## /tv (t17, 19 déc., Chromium sans tête, processeur bridé, 5 lancements à froid, médiane)
 
 De l'arrivée du flux à la première carte :
