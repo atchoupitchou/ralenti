@@ -497,7 +497,9 @@ private val CONTROLS = """
     if(ccDone===vid&&track.languageCode) return;
     if(mp.loadModule) mp.loadModule('captions');
     var list=mp.getOption('captions','tracklist')||[];
-    var t=list.filter(function(x){ return x.languageCode&&x.languageCode.indexOf(lang)===0; })[0]||list[0];
+    var mine=list.filter(function(x){ return x.languageCode&&x.languageCode.indexOf(lang)===0; });
+    // Chinese: the Traditional track before the Simplified one
+    var t=mine.filter(function(x){ return lang==='zh'&&/Hant|TW|HK/i.test(x.languageCode); })[0]||mine[0]||list[0];
     if(t){ mp.setOption('captions','track',t); ccDone=vid; }
   }
   function apply(){
@@ -545,7 +547,10 @@ function onYouTubeIframeAPIReady(){ make(0, $subtitles); }
 function make(start, cc){
   if(!document.getElementById('p')){ var d=document.createElement('div'); d.id='p'; document.body.appendChild(d); }
   var vars={autoplay:1,controls:${if (touch) 1 else 0},disablekb:1,fs:0,rel:0,iv_load_policy:3,playsinline:1};
-  if(${dev.highlights.tv.STORE}){ vars.hl='$lang'; vars.cc_lang_pref='$lang'; if(cc) vars.cc_load_policy=1; if(start>0) vars.start=Math.floor(start); }
+  // Chinese here is Traditional (zh-Hant): without it YouTube's own labels come in Simplified (UX on the Fire TV
+  // Stick, 21 Dec 2026: « 更多视频 »). hl is the iframe's official parameter for the player's interface language.
+  if('$lang'==='zh') vars.hl='zh-TW';
+  if(${dev.highlights.tv.STORE}){ vars.hl=vars.hl||'$lang'; vars.cc_lang_pref='$lang'==='zh'?'zh-Hant':'$lang'; if(cc) vars.cc_load_policy=1; if(start>0) vars.start=Math.floor(start); }
   p=new YT.Player('p',{videoId:'$id',
     playerVars:vars,
     events:{
