@@ -395,8 +395,10 @@ def cross_block(ix: dict) -> str:
             items.append(f'<li><b>{e(x["name"])}</b>{day} · {e(d["game"])} · <em>{e(KINDS.get(d["kind"], d["kind"] or "?"))}</em>{" · " + says if says else ""}</li>')
     if items:
         label = f"Voir les {n(len(items))}" + (f" premiers ({n(total)} en tout)" if total > len(items) else "")
-        more = f'<details class="fold"><summary class="more">{label}</summary><ul>{"".join(items[3:])}</ul></details>' if len(items) > 3 else ""
-        lst = f'<ul>{"".join(items[:3])}</ul>{more}'
+        if len(items) > 5:  # a fold only past five; opened, its button sits under what it showed (UX)
+            lst = f'<ul>{"".join(items[:3])}</ul><details class="fold under"><summary class="more">{label}</summary><ul>{"".join(items[3:])}</ul></details>'
+        else:
+            lst = f'<ul>{"".join(items)}</ul>'
     else:
         lst = ""
     if not cross:
@@ -628,7 +630,7 @@ svg.sp{width:100%;height:84px;display:block;margin-top:8px}
 .idx .none,.rej .none{font-size:14px;margin:8px 0 0;opacity:.85}
 .rej{margin-top:10px}.rej p.note{margin:8px 0 0}.rej ul{margin:8px 0 10px;padding:0;list-style:none;font-size:13px}.rej li{padding:6px 0;border-top:1px solid #22322a;overflow-wrap:anywhere}
 .dbl{margin-bottom:10px}.dbl ul{margin:0;padding:0;list-style:none;font-size:14px}.dbl li{padding:4px 0;overflow-wrap:anywhere}.dbl p.note{margin:6px 0 0}
-.cross.idx details{margin-top:8px}.cross.idx details.solo thead{visibility:visible}.cross.idx thead td:nth-child(n){width:46px}.cross.idx thead td:nth-child(3){width:66px}.cross.idx thead td:nth-child(4){width:60px}.cross.idx thead td:nth-child(5){width:52px}.cross ul{margin-top:12px}.cross li em{font-style:normal;font-weight:700;color:#ff9d8a}.light .cross li em{color:#B3261E}
+.cross.idx details{margin-top:8px}.cross.idx details.solo thead{visibility:visible}.cross.idx thead td:nth-child(n){width:46px}.cross.idx thead td:nth-child(3){width:66px}.cross.idx thead td:nth-child(4){width:60px}.cross.idx thead td:nth-child(5){width:52px}.cross ul{margin-top:12px}.cross details.under[open]{display:flex;flex-direction:column-reverse}.cross details.under[open] ul{margin:0 0 10px}.cross details.under[open]{margin-top:0}.cross li em{font-style:normal;font-weight:700;color:#ff9d8a}.light .cross li em{color:#B3261E}
 .light .idx p.note,.light .idx thead td{color:#55635B;opacity:1}
 .light .idx tbody th,.light .idx tbody td,.light .rej li{border-top-color:#E4E8E0}
 .light .idx .fa{background:#FDE3DD;color:#9A2A1C}
