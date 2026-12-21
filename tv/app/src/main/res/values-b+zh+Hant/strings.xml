@@ -76,7 +76,7 @@
     <string name="subtitles_on_h">盡量使用你的語言</string>
     <string name="hw_decoders">本裝置可自行解碼的格式：%1$s</string>
     <string name="quality_title">畫質</string>
-    <string name="quality_h">Ralenti 會在這個上限內選最高畫質。畫質越高，需要的頻寬越大。播放時：▲ ▼。</string>
+    <string name="quality_h">Ralenti 會在這個上限內選最高畫質。畫質越高，需要的頻寬越大。播放時：▼ 再按 OK。</string>
     <string name="quality_auto">自動</string>
     <string name="play_with">播放器</string>
     <string name="play_with_h">如果你有 YouTube Premium，或內建播放器不順暢，請選擇 YouTube 播放器。</string>
@@ -149,8 +149,12 @@
     <string name="player_builtin">在 Ralenti 內</string>
     <string name="player_builtin_h">留在 App 內播放（否則開啟 YouTube）</string>
     <string name="player_loading">載入中…</string>
-    <string name="player_keys">OK 暫停 · ◀ ▶ 快轉倒轉 · ▲ ▼ 畫質 · 返回 離開</string>
-    <string name="player_keys_paused">OK 播放 · ◀ ▶ 快轉倒轉 · ▲ ▼ 畫質 · 返回 離開</string>
+    <string name="player_keys">OK 暫停 · ◀ ▶ 快轉倒轉 · ▼ 畫質 · 返回 離開</string>
+    <string name="player_keys_paused">OK 播放 · ◀ ▶ 快轉倒轉 · ▼ 畫質 · 返回 離開</string>
+    <string name="player_keys_pill">OK 選擇畫質 · ▲ 回到影片</string>
+    <string name="player_keys_list">▲ ▼ 選擇 · OK 套用 · 返回 關閉</string>
+    <string name="quality_this_video">僅限這部影片</string>
+    <string name="player_stutter">畫面卡頓嗎？▲ 改用 YouTube 播放器</string>
     <string name="player_fallback">應 %1$s 要求，在 YouTube 開啟…</string>
     <string name="player_opening">正在開啟 YouTube…</string>
     <string name="up_next">接著播放</string>
