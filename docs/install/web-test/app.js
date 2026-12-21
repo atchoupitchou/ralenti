@@ -1638,6 +1638,7 @@
       // sound given in the same key press, as OK on 🔇 does (UX, 7th test: unmuted first, it stayed muted).
       var st = p.getPlayerState ? p.getPlayerState() : -1;
       p.mute();
+      try { p.setPlaybackRate(1); } catch (e) { /* not ready */ }
       if (player.cued === v.id && st !== 0 && st !== 1) p.playVideo(); else p.loadVideoById(v.id);
       player.cued = null;
       if (gesture || tvSoundOk) p.unMute();
@@ -1739,18 +1740,160 @@
     var sndEl = el("span", { class: "snd" }, t("web_ok_for_sound"));
     var fill = el("i"), bar = el("div", { class: "prog" }, fill), time = el("span", { class: "time" });
     var src = source(v.src);
+    // Two lines (the user, 22 Dec 2026): the timeline, then the pills (language, subtitles, speed). All of it in our
+    // bar, under the picture: nothing of YouTube's player is hidden or covered.
+    var slow = el("div", { class: "slow" }), pills = el("div", { class: "pills" }), list = el("div", { class: "tvp-list" });
     var ctl = el("div", { class: "tvp-ctl" },
-      el("div", { class: "row" }, icon, el("b", { class: "ti" }, fullSides(m)), sndEl, el("span", { class: "src" }, src.short || src.name)),
-      bar, el("div", { class: "row" }, time, tvKeysEl = el("span", { class: "keys" }, t("web_player_keys"))));
+      el("div", { class: "row" }, icon, el("b", { class: "ti" }, fullSides(m)), sndEl, el("span", { class: "src" }, (src.short || src.name) + " · " + langOf(v))),
+      bar, el("div", { class: "row" }, time), pills, tvKeysEl = el("div", { class: "keys" }, t("player_keys")), slow, list);
     stage.appendChild(cover); stage.appendChild(ctl);
     tvp = { keys: tvKeysEl, snd: sndEl, m: m, v: v, stage: stage, ctl: ctl, bar: bar, fill: fill, time: time, icon: icon, cover: cover,
+      slow: slow, pills: pills, list: list, zone: "time", pill: 0, items: null, sel: 0, subs: null, rate: 1,
       at: Date.now(), pos: 0, dur: v.dur || 0, scrub: null, run: 0, lastSeek: 0, started: false, ended: false };
     tvp.tick = setInterval(tvpUpdate, 500);
+    tvpDraw();
+    tvpShow();
+  }
+  /** Without a picture after this long, the bar offers another version while the loading goes on. Provisional: to be
+   *  set just above a normal start once measured on the TVs (UX, 22 Dec 2026). */
+  var TVP_SLOW_MS = 6000;
+  function langOf(v) { return (feed.languages || {})[v.lang] || String(v.lang || "").toUpperCase(); }
+  /** The game's other versions that play here, as the versions page lists them; the one playing always among them. */
+  function tvpVersions() {
+    var l = ranked(tvp.m).filter(function (x) { return triable(x) && visibleHere(x) && availableIn(x, prefs.country) !== false; });
+    if (l.indexOf(tvp.v) < 0) l.unshift(tvp.v);
+    return l;
+  }
+  function rateLabel(r) {
+    var s; try { s = new Intl.NumberFormat(LOC, { maximumFractionDigits: 2 }).format(r); } catch (e) { s = String(r); }
+    return s + "×";
+  }
+  /** The subtitle tracks YouTube gives for this video, the app's language first. */
+  function tvpTracks() {
+    var l = [], mine = UI.split("-")[0];
+    try { l = player.yt.getOption("captions", "tracklist") || []; } catch (e) { /* no module yet */ }
+    function first(x) { return String(x.languageCode || "").split("-")[0] === mine ? 0 : 1; }
+    return l.slice().sort(function (a, b) { return first(a) - first(b); });
+  }
+  function tvpRates() {
+    var r = []; try { r = player.yt.getAvailablePlaybackRates() || []; } catch (e) { /* not ready */ }
+    return r.length ? r : [1];
+  }
+  function tvpPillList() {
+    return [{ k: "lang", label: t("lang_t"), value: langOf(tvp.v) },
+      { k: "cc", label: t("subtitles_title"), value: tvp.subs ? tvp.subs.name : t("player_cc_off") },
+      { k: "speed", label: t("player_speed"), value: rateLabel(tvp.rate) }];
+  }
+  /** The pills, the open list and the help line, from tvp.zone ("time", "pills", "list"). */
+  function tvpDraw() {
+    if (!tvp) return;
+    var ps = tvpPillList(), on = null;
+    tvp.pills.textContent = "";
+    ps.forEach(function (p, i) {
+      var e = el("span", { class: "pill" + (tvp.zone !== "time" && i === tvp.pill ? " on" : "") }, el("small", null, p.label), p.value);
+      if (i === tvp.pill) on = e;
+      tvp.pills.appendChild(e);
+    });
+    tvp.ctl.classList.toggle("dim", tvp.zone !== "time");
+    tvp.ctl.classList.toggle("listing", tvp.zone === "list");
+    tvp.list.textContent = "";
+    if (tvp.zone === "list" && tvp.items) {
+      tvp.list.appendChild(el("span", { class: "h" }, tvp.head));
+      // Seven lines at most, around the one chosen.
+      var n = tvp.items.length, from = Math.max(0, Math.min(tvp.sel - 3, n - 7));
+      tvp.items.slice(from, from + 7).forEach(function (it, i) {
+        tvp.list.appendChild(el("div", { class: (it.cur ? "cur" : "") + (from + i === tvp.sel ? " f" : "") }, (it.cur ? "✓ " : "") + it.text, it.side ? el("span", null, it.side) : null));
+      });
+      if (on) {
+        if (RTL) { tvp.list.style.left = "auto"; tvp.list.style.right = (tvp.ctl.clientWidth - on.offsetLeft - on.offsetWidth) + "px"; }
+        else tvp.list.style.left = on.offsetLeft + "px";
+      }
+    }
+    tvpHelp();
+  }
+  function tvpHelp() {
+    var k = tvp.zone === "list" ? tvpPillList()[tvp.pill].k : "";
+    var keys = tvp.zone === "pills" ? t("player_keys_pill")
+      : k === "lang" ? t("player_keys_versions") : k === "cc" ? t("quality_this_video") + " · " + t("player_keys_list") : k ? t("player_keys_list")
+      : t(tvp.stage.classList.contains("needs-ok") ? "web_ok_to_start" : tvpPlaying() || !tvp.started ? "player_keys" : "player_keys_paused");
+    if (tvp.keys.textContent !== keys) tvp.keys.textContent = keys;
+  }
+  /** OK on a pill: its list, above the bar. */
+  function tvpOpenList() {
+    var k = tvpPillList()[tvp.pill].k, items;
+    if (k === "lang") {
+      tvp.head = t("lang_t") + " · " + t("player_versions_title");
+      items = tvpVersions().map(function (x) {
+        var s = source(x.src);
+        return { text: langOf(x) + " · " + (s.short || s.name), side: x.dur ? duration(x.dur) : "", cur: x === tvp.v, go: function () { tvpSwitch(x); } };
+      });
+    } else if (k === "cc") {
+      tvp.head = t("subtitles_title") + " · " + t("player_cc_source");
+      var tracks = tvpTracks();
+      // The module is unloaded while subtitles are off: loaded to read its tracks, then off again unless one is chosen.
+      if (!tracks.length && !tvp.ccAsked) {
+        tvp.ccAsked = true;
+        try { player.yt.loadModule("captions"); } catch (e) { /* not now */ }
+        [700, 1800].forEach(function (ms) {
+          setTimeout(function () {
+            if (!tvp || tvp.subs) return;
+            var open = tvp.zone === "list" && tvpPillList()[tvp.pill].k === "cc";
+            if (open && tvpTracks().length && tvp.items.length === 1) { var at = tvp.sel; tvpOpenList(); tvp.sel = at; tvpDraw(); }
+            if (ms > 1000) tvpCaptionsOff(player.yt);
+          }, ms);
+        });
+      }
+      items = [{ text: t("player_cc_off"), cur: !tvp.subs, go: function () { tvpSubs(null); } }].concat(tracks.map(function (tr) {
+        return { text: tr.languageName || tr.displayName || tr.languageCode, side: tr.kind === "asr" ? t("player_cc_auto") : "",
+          cur: !!tvp.subs && tvp.subs.code === tr.languageCode && tvp.subs.kind === tr.kind, go: function () { tvpSubs(tr); } };
+      }));
+    } else {
+      tvp.head = t("player_speed");
+      items = tvpRates().map(function (r) { return { text: rateLabel(r), cur: r === tvp.rate, go: function () { tvpRate(r); } }; });
+    }
+    tvp.items = items; tvp.sel = 0;
+    items.forEach(function (it, i) { if (it.cur) tvp.sel = i; });
+    tvp.zone = "list";
+    tvpDraw();
+  }
+  /** Another version of the game: another video, from its start. */
+  function tvpSwitch(x) {
+    if (!tvp || x === tvp.v) return;
+    var m = tvp.m;
+    tvStart(m, x, true);
+    location.replace("#/m/" + encodeURIComponent(m.id) + "/p/" + encodeURIComponent(x.id));
+  }
+  function tvpCaptionsOff(p) {
+    try { if (p && p.setOption) p.setOption("captions", "track", {}); } catch (e) { /* no module */ }
+    try { if (p && p.unloadModule) { p.unloadModule("captions"); p.unloadModule("cc"); } } catch (e) { /* not loaded */ }
+  }
+  /** Subtitles for this video only: a track of YouTube's, or none. */
+  function tvpSubs(tr) {
+    var p = player.yt;
+    tvp.subs = tr ? { code: tr.languageCode, kind: tr.kind, name: tr.languageName || tr.displayName || tr.languageCode } : null;
+    if (!tr) { tvpCaptionsOff(p); return; }
+    function apply() { try { p.loadModule("captions"); p.setOption("captions", "track", { languageCode: tr.languageCode }); } catch (e) { /* not now */ } }
+    apply();
+    var forTvp = tvp;
+    setTimeout(function () { if (tvp === forTvp && tvp.subs && tvp.subs.code === tr.languageCode) apply(); }, 800);
+  }
+  /** One of YouTube's speeds, for this video only: the next one starts at 1× again (tvStart). */
+  function tvpRate(r) {
+    tvp.rate = r;
+    try { player.yt.setPlaybackRate(r); } catch (e) { /* not ready */ }
+  }
+  /** A key outside the timeline: the focus goes back to it alone after 10 s without one (the definition pill's rule on
+   *  Android TV, 21 Dec 2026, for every pill). */
+  function tvpTouch() {
+    if (!tvp) return;
+    clearTimeout(tvp.zoneTimer);
+    if (tvp.zone !== "time") tvp.zoneTimer = setTimeout(function () { if (tvp) { tvp.zone = "time"; tvpDraw(); tvpShow(); } }, 10000);
+    tvpDraw();
     tvpShow();
   }
   function clearTvp() {
     if (!tvp) return;
-    clearInterval(tvp.tick); clearInterval(tvp.count); clearTimeout(tvp.hideTimer); clearTimeout(tvp.seekTimer); clearTimeout(tvp.stall);
+    clearInterval(tvp.tick); clearInterval(tvp.count); clearTimeout(tvp.hideTimer); clearTimeout(tvp.seekTimer); clearTimeout(tvp.stall); clearTimeout(tvp.zoneTimer);
     [tvp.cover, tvp.ctl, tvp.card].forEach(function (x) { if (x && x.parentNode) x.remove(); });
     tvp = null;
   }
@@ -1781,9 +1924,19 @@
     tvp.ctl.classList.toggle("seeking", tvp.scrub != null);
     tvp.icon.className = "pp" + (tvpPlaying() ? " on" : "");
     // Paused, OK plays (Android TV, 0.16.0-test.2).
-    var keys = t(tvp.stage.classList.contains("needs-ok") ? "web_ok_to_start" : tvpPlaying() || !tvp.started ? "web_player_keys" : "web_player_keys_paused");
-    if (tvp.keys.textContent !== keys) tvp.keys.textContent = keys;
+    tvpHelp();
     if (!tvpPlaying()) tvp.ctl.classList.add("show");
+    // No picture yet: another version offered in our bar, the loading left alone; ▲ takes it.
+    var late = !tvp.started && !tvp.ended && Date.now() - tvp.at > TVP_SLOW_MS;
+    if (late && !tvp.slowTo) {
+      var other = tvpVersions().filter(function (x) { return x !== tvp.v; })[0];
+      if (other) {
+        var os = source(other.src);
+        tvp.slowTo = other;
+        tvp.slow.textContent = t("player_slow", (os.short || os.name) + " · " + langOf(other));
+        tvp.ctl.classList.add("slow");
+      }
+    } else if (!late && tvp.slowTo) { tvp.slowTo = null; tvp.ctl.classList.remove("slow"); }
     // The keys always reach the app: the shield takes the focus back from wherever it went.
     var sh = tvp.stage.querySelector(".shield"), ae = document.activeElement;
     if (sh && ae !== sh && view.name === "play" && !tvp.stage.querySelector(".poster")) sh.focus({ preventScroll: true });
@@ -1803,7 +1956,7 @@
     tvp.keyAt = Date.now();
     tvp.ctl.classList.add("show");
     clearTimeout(tvp.hideTimer);
-    tvp.hideTimer = setTimeout(function () { if (tvp && tvpPlaying() && tvp.scrub == null && !tvp.ctl.classList.contains("snd")) { tvp.ctl.classList.remove("show"); tvpUpdate(); } }, 3000);
+    tvp.hideTimer = setTimeout(function () { if (tvp && tvpPlaying() && tvp.scrub == null && tvp.zone === "time" && !tvp.ctl.classList.contains("snd")) { tvp.ctl.classList.remove("show"); tvpUpdate(); } }, 3000);
     tvpUpdate();
   }
   /** 10 s a press; 20 s from the 4th quick press; 30 s from the 7th or while held. The bar moves at
@@ -1838,29 +1991,62 @@
     }
     return null;
   }
-  /** The end: what's next, covering YouTube's end screen, then it plays after 6 s; else back to the list. */
+  /** The version of x the player can show here, in the wanted length when it has one. */
+  function playable(x, fmt) {
+    return ranked(x, fmt).filter(function (y) { return availableIn(y, prefs.country) !== false && triable(y) && visibleHere(y); })[0];
+  }
+  /** The end, over YouTube's end screen: two rows (the user, 22 Dec 2026). « The same day »: that day's games in the
+   *  followed leagues, what came next until now first, with its countdown, which the first key stops. « Most watched »:
+   *  this week's, in the followed leagues, by views. No score on any card; Back returns to the game. */
   function tvpEnded() {
     if (!tvp || tvp.ended) return;
-    var n = nextAfter(tvp.m, tvp.v);
-    if (!n) { back(); return; }
-    tvp.ended = true; tvp.next = n; tvp.left = 6;
-    var src = source(n[1].src);
-    var fill = el("i"), left = el("span", { class: "in" }, t("up_next_in", tvp.left));
-    var card = el("div", { class: "tvp-next" }, el("span", { class: "k" }, t("up_next")),
-      el("b", null, n[0].home + " – " + n[0].away),
-      el("span", { class: "m" }, [src.short || src.name, n[1].dur ? duration(n[1].dur) : null].filter(Boolean).join(" · ")),
-      el("div", { class: "prog" }, fill), left, el("span", { class: "m" }, t("up_next_keys")));
-    tvp.stage.appendChild(card);
-    tvp.card = card;
-    if (tvAlive()) tvPreload(n[1].id);
+    var m = tvp.m, v = tvp.v, n = nextAfter(m, v), seen = {}, same = [], top = [];
+    var mine = followed().map(function (l) { return l.key; }), when = function (x) { return x.kickoff || x.date; };
+    var day = dayKey(when(m)), weekAgo = Date.now() / 1000 - 7 * 86400;
+    seen[m.id] = 1;
+    if (n) { same.push(n); seen[n[0].id] = 1; }
+    feed.matches.forEach(function (x) {
+      if (seen[x.id] || mine.indexOf(x.league) < 0 || dayKey(when(x)) !== day) return;
+      var pk = playable(x, v.fmt); if (pk) { same.push([x, pk]); seen[x.id] = 1; }
+    });
+    same = same.slice(0, 4);
+    feed.matches.forEach(function (x) {
+      if (seen[x.id] && same.some(function (s) { return s[0] === x; }) || x === m || mine.indexOf(x.league) < 0 || when(x) < weekAgo) return;
+      var pk = playable(x, v.fmt);
+      if (pk) top.push([x, pk, Math.max.apply(null, x.videos.map(function (y) { return y.views || 0; }))]);
+    });
+    top = top.sort(function (a, b) { return b[2] - a[2]; }).slice(0, 4);
+    var rows = [[t("end_same_day"), dayLabel(when(m)), same], [t("end_most_watched"), t("end_most_watched_h"), top]].filter(function (r) { return r[2].length; });
+    if (!rows.length) { back(); return; }
+    tvp.ended = true; tvp.rows = rows.map(function (r) { return r[2]; }); tvp.er = 0; tvp.ec = 0;
+    tvp.left = n ? 6 : 0;
+    var count = n ? el("span", { class: "count" }, t("up_next_in", tvp.left)) : null;
+    tvp.cardEls = [];
+    var end = el("div", { class: "tvp-end" }, el("h4", null, t("end_done", fullSides(m))), rows.map(function (r, ri) {
+      var els = r[2].map(function (g, ci) {
+        var lg = leaguesByKey[g[0].league] || { name: g[0].league };
+        return el("div", { class: "card" },
+          el("div", { class: "th" }, noSpoil() ? spoilerPic(g[0]) : el("img", { src: thumb(g[1].id), alt: "" }), ri === 0 && ci === 0 ? count : null),
+          el("div", { class: "tx" }, sides(g[0]), el("span", null, lg.name)));
+      });
+      tvp.cardEls.push(els);
+      return el("div", { class: "row" }, el("p", null, el("b", null, r[0]), " · " + lowerFirst(r[1])), el("div", { class: "cards" }, els));
+    }), el("div", { class: "keys" }, t("end_keys")));
+    tvp.stage.appendChild(end);
+    tvp.ctl.style.display = "none";  // our bar leaves with the video
+    tvp.card = end; tvp.count_el = count;
+    tvpEndDraw();
+    if (n && tvAlive()) tvPreload(n[1].id);
     tvp.endedAt = Date.now();
-    tvp.count = setInterval(function () {
+    if (n) tvp.count = setInterval(function () {
       if (!tvp) return;
       tvp.left--;
-      fill.style.width = (6 - tvp.left) / 6 * 100 + "%";
-      left.textContent = t("up_next_in", Math.max(0, tvp.left));
-      if (tvp.left <= 0) tvpGoNext();
+      count.textContent = t("up_next_in", Math.max(0, tvp.left));
+      if (tvp.left <= 0) { tvp.next = n; tvpGoNext(); }
     }, 1000);
+  }
+  function tvpEndDraw() {
+    tvp.cardEls.forEach(function (els, r) { els.forEach(function (e, c) { e.classList.toggle("f", r === tvp.er && c === tvp.ec); }); });
   }
   function tvpGoNext(gesture) {
     if (!tvp || !tvp.next) return;
@@ -1875,20 +2061,49 @@
   function tvpKey(e, code, k) {
     if (!tvp) return false;
     var ok = code === 13 || k === "Enter" || code === 415 || code === 10252 || k === "MediaPlayPause" || k === " ";
+    var left = code === 37 || k === "ArrowLeft", right = code === 39 || k === "ArrowRight", up = code === 38 || k === "ArrowUp", down = code === 40 || k === "ArrowDown";
+    var isBack = BACK_KEYS[code] || k === "GoBack" || k === "BrowserBack", side = (right ? 1 : -1) * (RTL ? -1 : 1);
     if (tvp.ended) {
-      if (ok) { if (Date.now() - tvp.endedAt > 400) tvpGoNext(true); e.preventDefault(); return true; }
-      return !(BACK_KEYS[code] || k === "GoBack" || k === "BrowserBack");
+      if (ok) { if (Date.now() - tvp.endedAt > 400) { tvp.next = tvp.rows[tvp.er][tvp.ec]; tvpGoNext(true); } e.preventDefault(); return true; }
+      if (isBack) return false;
+      if (left || right || up || down) {
+        // The first key stops the countdown.
+        clearInterval(tvp.count); if (tvp.count_el && tvp.count_el.parentNode) tvp.count_el.remove();
+        if (up || down) tvp.er = Math.max(0, Math.min(tvp.rows.length - 1, tvp.er + (down ? 1 : -1)));
+        else tvp.ec += side;
+        tvp.ec = Math.max(0, Math.min(tvp.rows[tvp.er].length - 1, tvp.ec));
+        tvpEndDraw();
+        e.preventDefault();
+      }
+      return true;
     }
     var now = Date.now();
+    if (code === 412) { tvpSeek(-1, e.repeat); e.preventDefault(); return true; }
+    if (code === 417) { tvpSeek(1, e.repeat); e.preventDefault(); return true; }
+    if (tvp.zone === "list") {
+      if (up || down) tvp.sel = Math.max(0, Math.min(tvp.items.length - 1, tvp.sel + (down ? 1 : -1)));
+      else if (ok) { var it = tvp.items[tvp.sel]; tvp.zone = "pills"; if (it) it.go(); }
+      else if (isBack) tvp.zone = "pills";
+      else if (!(left || right)) return false;
+      e.preventDefault(); tvpTouch(); return true;
+    }
+    if (tvp.zone === "pills") {
+      if (left || right) tvp.pill = Math.max(0, Math.min(tvpPillList().length - 1, tvp.pill + side));
+      else if (ok) tvpOpenList();
+      else if (up || isBack) tvp.zone = "time";
+      else if (!down) return false;
+      e.preventDefault(); tvpTouch(); return true;
+    }
     if (ok) {
       tvpShow();
       // A remote that repeats OK must not pause and resume at once.
       if (now - (tvp.lastToggle || 0) > 400) { tvp.lastToggle = now; togglePlay(); }
       e.preventDefault(); return true;
     }
-    if (code === 37 || code === 412 || k === "ArrowLeft") { tvpSeek(-1, e.repeat); e.preventDefault(); return true; }
-    if (code === 39 || code === 417 || k === "ArrowRight") { tvpSeek(1, e.repeat); e.preventDefault(); return true; }
-    if (code === 38 || code === 40) { tvpShow(); e.preventDefault(); return true; }
+    if (left) { tvpSeek(-1, e.repeat); e.preventDefault(); return true; }
+    if (right) { tvpSeek(1, e.repeat); e.preventDefault(); return true; }
+    if (down) { tvp.zone = "pills"; tvpTouch(); e.preventDefault(); return true; }
+    if (up) { if (tvp.slowTo) tvpSwitch(tvp.slowTo); else tvpShow(); e.preventDefault(); return true; }
     return false;
   }
 
@@ -2117,6 +2332,7 @@
 
   /** Subtitles off, as on Android TV, whatever YouTube remembers (UX: English ones showed on Tizen). */
   function noCaptions(p) {
+    if (TV && tvp && (tvp.subs || tvp.zone === "list")) return;  // chosen in the bar for this video, or its list is open
     try { if (p.unloadModule) { p.unloadModule("captions"); p.unloadModule("cc"); } } catch (e) { /* not loaded */ }
   }
   /** A TV browser may refuse to start a video by itself, and reports it as unstarted, cued, endless
