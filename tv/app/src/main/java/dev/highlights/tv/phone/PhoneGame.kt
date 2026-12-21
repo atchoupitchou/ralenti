@@ -2,7 +2,6 @@ package dev.highlights.tv.phone
 
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.content.res.Configuration
 import android.os.Handler
 import android.os.Looper
 import android.view.ViewGroup
@@ -14,6 +13,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -51,7 +51,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
@@ -87,7 +86,8 @@ import dev.highlights.tv.data.formatDuration
 import dev.highlights.tv.data.isVideoId
 import dev.highlights.tv.ui.Accent
 import dev.highlights.tv.ui.Condensed
-import dev.highlights.tv.ui.LANG_FLAGS
+import dev.highlights.tv.ui.Scoreboard
+import dev.highlights.tv.ui.langMark
 import dev.highlights.tv.ui.Muted
 import dev.highlights.tv.ui.Panel
 import dev.highlights.tv.ui.Pill
@@ -95,8 +95,12 @@ import dev.highlights.tv.ui.SpoilerArt
 import dev.highlights.tv.ui.YOUTUBE_ORIGINS
 import dev.highlights.tv.ui.ago
 import dev.highlights.tv.ui.matchDate
+import dev.highlights.tv.ui.gameLine
 import dev.highlights.tv.ui.countryName
+import dev.highlights.tv.ui.notIn
+import dev.highlights.tv.ui.viewsLabel
 import dev.highlights.tv.ui.fmtLabel
+import dev.highlights.tv.ui.football
 import dev.highlights.tv.ui.frameScript
 import dev.highlights.tv.ui.playerHtml
 import kotlinx.coroutines.delay
@@ -130,17 +134,17 @@ fun PhoneGame(m: Match, state: UiState, vm: AppViewModel, onBack: () -> Unit) {
             currentId = other.id
             Toast.makeText(ctx, R.string.player_other_version, Toast.LENGTH_SHORT).show()
         } else {
-            Toast.makeText(ctx, R.string.player_fallback, Toast.LENGTH_SHORT).show()
+            val name = feed?.sources?.get(v.src)?.name  // the same words as the match pages and /web (UX)
+            Toast.makeText(ctx, if (name != null) ctx.getString(R.string.player_fallback, name)
+                else ctx.getString(R.string.player_opening), Toast.LENGTH_SHORT).show()
             Launcher.play(ctx, v.id, "youtube")
         }
     }
 
-    val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
-    FullScreen(landscape)
     val player: @Composable (Modifier) -> Unit = { mod ->
         Box(mod.background(Color.Black)) {
             if (builtIn) key(current.id) {
-                PhonePlayer(current, state.prefs.quality, state.prefs.subtitles, state.prefs.language,
+                PhonePlayer(current, state.prefs.quality, state.prefs.subtitles, state.prefs.videoLang,
                     onPlaying = { vm.embed.worked(current) }, onFailed = { failed(current) })
             } else {
                 // The YouTube app plays it: the picture, and a button.
@@ -156,6 +160,11 @@ fun PhoneGame(m: Match, state: UiState, vm: AppViewModel, onBack: () -> Unit) {
         }
     }
     // One tree whatever the orientation, so the player (and the video) survives turning the phone.
+    // Sideways or upright from the space the page gets: with a language chosen in Ralenti, the activity's context
+    // is a copy whose configuration was frozen at launch, and its orientation showed the sideways layout upright.
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+    val landscape = maxWidth > maxHeight
+    FullScreen(landscape)
     val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     Column(Modifier.fillMaxSize().then(if (landscape) Modifier else Modifier.statusBarsPadding())) {
         if (!landscape) Row(Modifier.fillMaxWidth().height(52.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -168,21 +177,22 @@ fun PhoneGame(m: Match, state: UiState, vm: AppViewModel, onBack: () -> Unit) {
         if (!landscape) LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = bottom + 16.dp)) {
             item {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("${m.home} – ${m.away}", fontFamily = Condensed, fontWeight = FontWeight.ExtraBold, fontSize = 28.sp,
+                    Text(dev.highlights.tv.ui.versus(m, "–"), fontFamily = Scoreboard, fontWeight = FontWeight.ExtraBold, fontSize = 28.sp,
                         color = Color.White, lineHeight = 30.sp)
                     val versions = if (m.videos.size > 1) stringResource(R.string.versions_n, m.videos.size) + " · " else ""
-                    Text(versions + ctx.matchDate(m), color = Muted, fontSize = 13.sp)
+                    Text(versions + listOfNotNull(ctx.gameLine(m), ctx.matchDate(m)).joinToString(" · "), color = Muted, fontSize = 13.sp)
                 }
             }
             items(ranked, key = { it.id }) { v ->
-                VersionRow(v, v.id == current.id, state, best = v == ranked.first()) { currentId = v.id }
+                VersionRow(v, v.id == current.id, state, best = v == ranked.first(), football = state.feed?.football(m.league) ?: true) { currentId = v.id }
             }
         }
+    }
     }
 }
 
 @Composable
-private fun VersionRow(v: Video, playing: Boolean, state: UiState, best: Boolean, onClick: () -> Unit) {
+private fun VersionRow(v: Video, playing: Boolean, state: UiState, best: Boolean, football: Boolean = true, onClick: () -> Unit) {
     val ctx = LocalContext.current
     val src = state.feed?.sources?.get(v.src)
     val available = v.availableIn(state.country)
@@ -205,11 +215,12 @@ private fun VersionRow(v: Video, playing: Boolean, state: UiState, best: Boolean
                     modifier = Modifier.weight(1f, fill = false))
                 if (best) Pill(stringResource(R.string.best_for_you), bg = Accent, fg = Color.Black, size = 10)
             }
-            Text("${LANG_FLAGS[v.lang]?.let { flag(it) } ?: v.lang} · ${ctx.fmtLabel(v.fmt)} · ${ctx.ago(v.published)}",
+            Text("${langMark(v.lang) ?: v.lang} · ${ctx.fmtLabel(v.fmt, v.dur, football)} · ${ctx.ago(v.published)}" +
+                (v.views?.let { " · ${ctx.viewsLabel(it)}" } ?: ""),
                 color = Muted, fontSize = 12.sp, maxLines = 1)
             if (available == false) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 Icon(Icons.Default.Lock, null, tint = Color(0xFFFF8A80), modifier = Modifier.size(12.dp))
-                Text(stringResource(R.string.not_in, state.country?.let { ctx.countryName(it) } ?: ""),
+                Text(ctx.notIn(state.country),
                     color = Color(0xFFFF8A80), fontSize = 12.sp)
             }
         }
@@ -252,7 +263,7 @@ private fun PhonePlayer(video: Video, quality: String, subtitles: Boolean, langu
             setBackgroundColor(android.graphics.Color.BLACK)
             settings.javaScriptEnabled = true
             settings.mediaPlaybackRequiresUserGesture = false
-            if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+            if (!dev.highlights.tv.STORE && WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
                 WebViewCompat.addDocumentStartJavaScript(this, frameScript(codecsToAvoid(VideoCodecs.hardware)), YOUTUBE_ORIGINS)
             }
         }

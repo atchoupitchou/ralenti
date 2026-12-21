@@ -89,12 +89,29 @@ data class Match(
     val teams: List<String> = emptyList(),  // catalog keys, for the club filter ("epl:ARS" in the cups)
     val round: Round? = null,
     val kickoff: Long? = null,  // the organiser's kick-off time, when the feed knows it (epoch seconds)
-)
+    val short: List<String> = emptyList(),  // tennis: the players' surnames, in the draw's order (« Alcaraz », « Djokovic »)
+    val draw: String? = null,  // tennis: "MS" (men's singles) or "WS" (women's)
+    val event: Event? = null,  // MMA: the night, and for a bout its place on the card
+) {
+    /** MMA: the night's own entry, its videos of the whole night (« La soirée »): one name, no opponent. */
+    val isNight: Boolean get() = event?.night == true
+
+    /** The names a card shows: a tennis player's surname, else the club's name. */
+    val homeShort: String get() = short.getOrNull(0) ?: home
+    val awayShort: String get() = short.getOrNull(1) ?: away
+}
+
+/** MMA (backend/highlights/mma.py): the night (« UFC 335 »); for a bout its place on the card (1: the main event),
+ *  its part of the card ("main", "prelim", "early"), its weight class ("LIGHTWEIGHT"), a belt at stake. */
+@Serializable
+data class Event(val name: String, val order: Int? = null, val card: String? = null, val weight: String? = null,
+                 val women: Boolean = false, val title: Boolean = false, val night: Boolean = false)
 
 /** Matchday, cup stage, NBA week or playoff series: see backend/highlights/rounds.py. */
 @Serializable
 data class Round(val md: Int? = null, val stage: String? = null, val week: Int? = null, val series: String? = null,
-                 val tier: String? = null)  // the Nations League's A to D
+                 val tier: String? = null,  // the Nations League's A to D
+                 val cup: String? = null)   // a national cup's early round: "LAST_64", "ROUND_2", "PRELIMINARY"
 
 @Serializable
 data class Video(
@@ -110,6 +127,8 @@ data class Video(
     val checked: Boolean = false,
     /** false when the uploader disabled the embedded player: hand off to the YouTube app. */
     val embed: Boolean = true,
+    /** YouTube's view count; null when unknown or hidden by the channel. */
+    val views: Long? = null,
 ) {
     val thumbnail get() = "https://i.ytimg.com/vi/$id/hqdefault.jpg"  // 4:3 with bars, cropped to 16:9 by the cards
     /** 480x360 with letterbox bars: cropped to 16:9 the bars disappear. */

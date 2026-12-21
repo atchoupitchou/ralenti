@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""Ralenti's Threads account (@ralenti.app): announces the big games' highlights, one message per game.
+
+Run by the feed workflow after the site is deployed (the link must already work); never blocks it.
+The scope's texts and rhythm (perimetre/textes/reseaux.md, perimetre/propositions/2026-12-10-communaute.md,
+« rythme »), the user's yes of 10 and 15 Dec 2026:
+- only the official Threads API; no score, ever; the link goes to the match page, never to YouTube;
+- weeks 1 and 2: the big games only, at most 5 messages a day, 15 min apart at least, none at night (Paris);
+- no automatic interaction (no reply, like, follow, mention);
+- the first error from Threads stops the account for good (state « stopped »), until someone looks.
+
+It posts only when the repository variable THREADS_ENABLED is 1; otherwise it prints what it would post.
+
+The token: the secret THREADS_TOKEN, the long-lived token of 60 days. Every 30 days the script renews it
+(th_refresh_token) and keeps the new one in the state branch, which is public: encrypted with openssl, the
+secret as the key. A new secret (a token made again by hand) wins over the stored one if that one fails.
+
+Usage: threads_post.py --posts posts.json --state /tmp/state       (the workflow)
+       threads_post.py --posts posts.json --sample 3                (messages to show, nothing sent)
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+API = "https://graph.threads.net/v1.0"
+PARIS = ZoneInfo("Europe/Paris")
+BIG = {"epl", "laliga", "seriea", "bundesliga", "ligue1", "ucl"}          # L'essentiel
+LATE = {"uel", "uecl"}                                                      # from the quarter-finals
+LATE_STAGES = {"QUARTER_FINALS", "SEMI_FINALS", "FINAL"}
+PER_DAY = 5             # weeks 1 and 2; grouping by day and league comes before more (reseaux.md)
+GAP = 15 * 60           # between two messages
+NIGHT = (23, 8)         # no message from 23:00 to 8:00, Paris
+WAIT = 5 * 3600         # without an official version: 3 h after the end (kick-off + ~2 h)
+WINDOW = 30 * 3600      # a game older than that is not announced any more
+RENEW = 30 * 86400
+# The NBA (the user, 16 Dec 2026: « post about spurs and top 4-seed game only »): the Spurs' games, and the games
+# between two teams in their conference's top 4, from ESPN's public standings. No match pages for the NBA: the
+# link opens the game in the web app. Posted in the morning like the rest (the night rule stays).
+SPURS = "SAS"
+ESPN = {"SA": "SAS", "NO": "NOP", "NY": "NYK", "GS": "GSW", "UTAH": "UTA", "WSH": "WAS"}
+
+
+# One tag per message, the competition's: Threads keeps one topic per post (the user, 16 Dec 2026: « ok »).
+TAGS = {"epl": "PremierLeague", "laliga": "LaLiga", "seriea": "SerieA", "bundesliga": "Bundesliga", "ligue1": "Ligue1",
+        "ucl": "LigueDesChampions", "uel": "LigueEuropa", "uecl": "LigueConférence", "nba": "NBA"}
+
+
+def message(p: dict) -> str:
+    n, m = p["versions"], p["here"]
+    if n == 1:
+        count = "1 version, visible en France." if m else "1 version ; elle ne passe pas en France sans VPN."
+    elif m == 0:
+        count = f"{n} versions ; aucune ne passe en France sans VPN."
+    else:
+        count = f"{n} versions, dont {m} visible{'s' if m > 1 else ''} en France."
+    name = f"{p['away']} @ {p['home']}" if p["league"] == "nba" else f"{p['home']} – {p['away']}"  # the NBA's own order
+    return f"Résumé {name}\n{'#' + TAGS[p['league']] if p['league'] in TAGS else p['league_name']} · {p['round']}\n\n{count}\n{p['url']}"
+
+
+def nba_top4() -> set[str]:
+    """The teams in their conference's top 4 today; empty if ESPN does not answer (then the Spurs only)."""
+    try:
+        req = urllib.request.Request("https://site.api.espn.com/apis/v2/sports/basketball/nba/standings",
+                                     headers={"User-Agent": "ralenti-feed-workflow"})
+        data = json.load(urllib.request.urlopen(req, timeout=20))
+        top = set()
+        for conf in data["children"]:
+            for e in conf["standings"]["entries"]:
+                seed = next(x["value"] for x in e["stats"] if x["name"] == "playoffSeed")
+                if seed and seed <= 4:
+                    a = e["team"]["abbreviation"]
+                    top.add(ESPN.get(a, a))
+        return top
+    except Exception as e:
+        print(f"threads: no NBA standings ({e}): the Spurs only")
+        return set()
+
+
+def nba_posts(feed: dict) -> list[dict]:
+    """The NBA games worth a message, in the shape of matches.py --posts."""
+    top, official = nba_top4(), {k for k, v in feed.get("sources", {}).items() if v.get("official")}
+    out = []
+    for m in feed.get("matches", []):
+        t = m.get("teams") or []
+        if m["league"] != "nba" or len(t) != 2 or not (SPURS in t or all(x in top for x in t)):
+            continue
+        vs = m["videos"]
+        here = [v for v in vs if not v.get("region") or ("FR" in v["region"]["allowed"] if "allowed" in v["region"]
+                                                          else "FR" not in v["region"].get("blocked", []))]
+        ts = m.get("kickoff") or m["date"]
+        out.append({"league": "nba", "league_name": "NBA", "slug": m["id"], "home": m["home"], "away": m["away"],
+                    "url": f"https://ralenti.app/web/#/m/{m['id']}", "round": "Saison régulière", "stage": None,
+                    "kickoff": datetime.fromtimestamp(ts, timezone.utc).isoformat(), "versions": len(vs),
+                    "here": len(here), "official": any(v["src"] in official for v in vs),
+                    "views": sum(v.get("views") or 0 for v in vs)})
+    return out
+
+
+def big(p: dict) -> bool:
+    return p["league"] in BIG or p["league"] == "nba" or (p["league"] in LATE and p.get("stage") in LATE_STAGES)
+
+
+def kickoff(p: dict) -> float:
+    return datetime.fromisoformat(p["kickoff"].replace("Z", "+00:00")).timestamp()
+
+
+def call(method: str, path: str, **params) -> dict:
+    """The Threads API; raises ThreadsError with Meta's message (never the token)."""
+    url = path if path.startswith("http") else f"{API}/{path}"
+    data = urllib.parse.urlencode(params).encode()
+    req = (urllib.request.Request(url, data=data, method="POST") if method == "POST"
+           else urllib.request.Request(f"{url}?{data.decode()}"))
+    req.add_header("User-Agent", "ralenti-feed-workflow")
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        try:
+            err = json.load(e).get("error", {})
+        except Exception:
+            err = {}
+        raise ThreadsError(e.code, err.get("code"), err.get("message", "")[:200])
+
+
+class ThreadsError(Exception):
+    def __init__(self, status, code, text):
+        super().__init__(f"HTTP {status}, code {code}: {text}")
+        self.status = status
+
+
+def openssl(args: list[str], data: str, key: str) -> str:
+    r = subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-a", "-A", *args, "-pass", "env:K"],
+                       input=data, capture_output=True, text=True, env={**os.environ, "K": key}, timeout=30)
+    if r.returncode:
+        raise RuntimeError("openssl failed")
+    return r.stdout.strip()
+
+
+def token(folder: Path, st: dict, now: float, live: bool) -> str:
+    """The current token: the renewed one in the state if it decrypts, else the secret; renewed every 30 days."""
+    secret = os.environ["THREADS_TOKEN"].strip()
+    tok, enc = secret, folder / "threads.enc"
+    if enc.exists():
+        try:
+            tok = openssl(["-d"], enc.read_text(), secret) or secret
+        except RuntimeError:
+            print("threads: the stored token does not decrypt with the secret (a new secret?): the secret is used")
+    print(f"::add-mask::{tok}")
+    if live and now - st.get("renewed", 0) > RENEW:
+        st["renewed"] = now  # also after a failure: one try a month, not one per run
+        try:
+            new = call("GET", "https://graph.threads.net/refresh_access_token",
+                       grant_type="th_refresh_token", access_token=tok)["access_token"]
+            print(f"::add-mask::{new}")
+            enc.write_text(openssl([], new, secret) + "\n")
+            tok = new
+            print("threads: token renewed for 60 days")
+        except (ThreadsError, RuntimeError, KeyError) as e:
+            print(f"::warning title=Threads::the token was not renewed ({e}); it lasts 60 days from its last renewal")
+    return tok
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--posts", type=Path, required=True, help="matches.py --posts")
+    ap.add_argument("--feed", type=Path, help="feed.json, for the NBA (no match pages)")
+    ap.add_argument("--state", type=Path, help="the state folder (threads.json, threads.enc)")
+    ap.add_argument("--sample", type=int, help="print this many messages of big games, send nothing")
+    a = ap.parse_args()
+    posts = json.loads(a.posts.read_text(encoding="utf-8"))
+    # The NBA comes from the feed only, with its rule (the Spurs, the top 4). Its match pages, live since
+    # 17 Dec 2026, also arrive in --posts: every game of the league, and under another name than the feed's,
+    # so a game would be announced twice. They are left out here.
+    posts = [p for p in posts if p["league"] != "nba"]
+    if a.feed and a.feed.exists():
+        posts += nba_posts(json.loads(a.feed.read_text(encoding="utf-8")))
+
+    if a.sample:
+        for p in sorted(filter(big, posts), key=kickoff, reverse=True)[:a.sample]:
+            print(message(p), end="\n\n---\n\n")
+        return 0
+
+    now = time.time()
+    file = a.state / "threads.json"
+    st = json.loads(file.read_text()) if file.exists() else {}
+    st.setdefault("posted", {})
+    live = os.environ.get("THREADS_ENABLED") == "1" and bool(os.environ.get("THREADS_TOKEN"))
+    if os.environ.get("THREADS_TOKEN") and not live and not st.get("checked"):
+        try:  # once, read-only: is the secret a working token, and whose
+            me = call("GET", "me", fields="username", access_token=os.environ["THREADS_TOKEN"].strip())
+            print(f"threads: the token works, account @{me.get('username')}")
+            st["checked"] = now
+            file.write_text(json.dumps(st, ensure_ascii=False, indent=1) + "\n")
+        except (ThreadsError, urllib.error.URLError) as e:
+            print(f"::warning title=Threads::the token does not work: {e}")
+    # A stop someone has looked at: THREADS_RESTART (the workflow) holds a Paris date and hour, « 2026-12-20 14:00 »;
+    # a stop older than it is lifted, once, since the next stop will be newer (the user, 20 Dec 2026: « relance
+    # Threads pour un essai »).
+    restart = os.environ.get("THREADS_RESTART", "")
+    if st.get("stopped") and restart and st["stopped"][:16] < restart:
+        print(f"threads: starting again (THREADS_RESTART {restart}); it had stopped at {st['stopped']}")
+        st["stopped_before"] = st.pop("stopped")
+    if st.get("stopped"):
+        print(f"::warning title=Threads::stopped since {st['stopped']}; nothing sent. Remove « stopped » from "
+              "threads.json on the state branch to start again, slower.")
+        return 0
+
+    hour = datetime.fromtimestamp(now, PARIS).hour
+    today = datetime.fromtimestamp(now, PARIS).date().isoformat()
+    sent_today = sum(1 for t in st["posted"].values() if datetime.fromtimestamp(t, PARIS).date().isoformat() == today)
+    ready = [p for p in posts if big(p) and f"{p['league']}/{p['slug']}" not in st["posted"]
+             and now - WINDOW < kickoff(p) and (p["official"] or now > kickoff(p) + WAIT)]
+    why = ("night in Paris" if hour >= NIGHT[0] or hour < NIGHT[1] else
+           f"{PER_DAY} messages today" if sent_today >= PER_DAY else
+           "less than 15 min since the last one" if now - st.get("last", 0) < GAP else
+           "nothing ready" if not ready else "")
+    print(f"threads: {len(ready)} big game(s) ready, {sent_today} sent today" + (f"; waiting: {why}" if why else ""))
+    if why:
+        return 0
+    p = max(ready, key=lambda p: (p["views"], kickoff(p)))  # the most watched first
+    text = message(p)
+    if not live:
+        print("threads: THREADS_ENABLED is not 1, would post:\n" + text)
+        return 0
+
+    tok = token(a.state, st, now, live)
+    step = "limit"  # said with the error: which call Threads refused
+    try:
+        use = call("GET", "me/threads_publishing_limit", fields="quota_usage,config", access_token=tok)
+        used = (use.get("data") or [{}])[0].get("quota_usage", 0)
+        if used > 50:  # we send a handful a day: something else is posting
+            raise ThreadsError(0, None, f"quota_usage {used} in 24 h")
+        step = "create"
+        made = call("POST", "me/threads", media_type="TEXT", text=text, link_attachment=p["url"], access_token=tok)
+        step = "publish"
+        for _ in range(6):  # wait for the container to be ready (up to 30 s); a failure to ask changes nothing
+            time.sleep(5)
+            try:
+                if call("GET", made["id"], fields="status", access_token=tok).get("status") != "IN_PROGRESS":
+                    break
+            except (ThreadsError, urllib.error.URLError):
+                break
+        for attempt in range(3):  # the container may need a few seconds
+            time.sleep(5 * (attempt + 1))
+            try:
+                done = call("POST", "me/threads_publish", creation_id=made["id"], access_token=tok)
+                break
+            except ThreadsError as e:
+                if attempt == 2 or e.status < 500 and "not ready" not in str(e).lower():
+                    raise
+        st["posted"][f"{p['league']}/{p['slug']}"] = now
+        st["last"] = now
+        print(f"threads: posted {done.get('id')}: {p['home']} – {p['away']}")
+    except (ThreadsError, urllib.error.URLError, KeyError) as e:
+        if isinstance(e, urllib.error.URLError) or getattr(e, "status", 0) >= 500:
+            print(f"::warning title=Threads::network or server error, next run tries again: {e}")
+        else:
+            st["stopped"] = f"{datetime.fromtimestamp(now, PARIS):%Y-%m-%d %H:%M}: {e} ({step}: {p['league']}/{p['slug']})"
+            print(f"::warning title=Threads::stopped at {step}, {p['league']}/{p['slug']}: {e}")
+    finally:
+        cutoff = now - 7 * 86400
+        st["posted"] = {k: t for k, t in st["posted"].items() if t > cutoff}
+        file.write_text(json.dumps(st, ensure_ascii=False, indent=1) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

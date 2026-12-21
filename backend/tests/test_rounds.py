@@ -44,7 +44,8 @@ def test_annotate_rounds_and_clubs():
     rounds.annotate(db, feed, k + 86400)
     assert feed["matches"][0]["round"] == {"md": 13}
     assert "round" not in feed["matches"][1]
-    assert feed["leagues"][0]["teams"] == [["SB29", "Brest"], ["SRFC", "Rennes"]]
+    assert [t[:2] for t in feed["leagues"][0]["teams"]] == [["SB29", "Brest"], ["SRFC", "Rennes"]]
+    assert feed["leagues"][0]["teams"][0][2:] == ["SB29", "#E30613", "#FFFFFF", "#FFFFFF"]  # its badge (badges.py)
 
 
 def test_j1_schedule_page(monkeypatch):
@@ -52,6 +53,8 @@ def test_j1_schedule_page(monkeypatch):
     from highlights import schedules
     page = ("<table><tr><td>2026/27</td><td>Ｊ１ </td><td>第１９節第１日</td><td>26/12/12(土)</td><td> 14:00</td>"
             "<td>清水</td><td>vs</td><td>神戸</td><td>アイスタ</td></tr>"
+            "<tr><td>2026/27</td><td>Ｊ１ </td><td>第１節第１日</td><td>26/08/07(金)</td><td>19:26</td>"
+            "<td>横浜FM</td><td>3-4</td><td>鹿島</td><td>MUFG国立</td></tr>"
             "<tr><td>2026/27</td><td>Ｊ１ </td><td>第３８節第１日</td><td>27/06/06(日)</td><td></td>"
             "<td>岡山</td><td>vs</td><td>福岡</td><td>ＪＦＥス</td></tr></table>")
 
@@ -61,4 +64,51 @@ def test_j1_schedule_page(monkeypatch):
         def read(self): return page.encode()
     monkeypatch.setattr(schedules.urllib.request, "urlopen", lambda *a, **k: R())
     games = schedules.j1(datetime(2026, 12, 10, tzinfo=timezone.utc))
-    assert games == [("19-SHI-KOB", 1797051600, 19, None, ["SHI", "清水"], ["KOB", "神戸"])]  # 12 Dec 14:00 JST
+    assert games == [("19-SHI-KOB", 1797051600, 19, None, ["SHI", "清水"], ["KOB", "神戸"], None, None, None),  # 12 Dec 14:00 JST
+                     ("1-YFM-KAS", 1786098360, 1, None, ["YFM", "横浜FM"], ["KAS", "鹿島"], "FINISHED", 3, 4)]  # played
+
+
+def test_a_super_lig_score_counts_once_the_tff_gives_it(monkeypatch):
+    from highlights import crawl, schedules
+    db = crawl.connect(":memory:")
+    db.execute("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)")
+    calls = []
+    monkeypatch.setattr(schedules, "tff_score", lambda mid: calls.append(mid) or {"1": (2, 2), "2": (1, 0)}[mid])
+    budget = [5]
+    assert schedules._confirmed(db, "1", (2, 2), budget)
+    assert not schedules._confirmed(db, "2", (0, 1), budget)  # Wikipedia wrong: not kept
+    assert schedules._confirmed(db, "1", (2, 2), budget) and calls == ["1", "2"]  # read once
+    assert not schedules._confirmed(db, "3", (1, 1), [0])  # no reads left this run: later
+
+
+def test_tff_down_stops_the_checks_for_the_run(monkeypatch):
+    import sqlite3
+    import urllib.error
+    from highlights import schedules
+    calls = []
+
+    def down(mid):
+        calls.append(mid)
+        raise urllib.error.URLError("timed out")
+    monkeypatch.setattr(schedules, "tff_score", down)
+    db = sqlite3.connect(":memory:")
+    db.execute("CREATE TABLE meta (k TEXT PRIMARY KEY, v TEXT)")
+    budget = [40]
+    assert not any(schedules._confirmed(db, str(i), (1, 0), budget) for i in range(5))
+    assert calls == ["0"]
+
+
+def test_a_super_lig_game_wikipedia_has_not_scored_takes_the_tff_report(monkeypatch):
+    # 14 Dec 2026: Wikipedia stopped at round 12; the TFF's reports had rounds 13 to 15 (UX's evening round).
+    import sqlite3
+    from highlights import schedules
+    db = sqlite3.connect(":memory:")
+    db.execute("CREATE TABLE meta (k TEXT PRIMARY KEY, v TEXT)")
+    ko = 1_796_065_200  # 30 Nov 2026, 21:00 in Turkey
+    reports = {"1": (1, 1, ko), "2": (None, None, ko), "3": (2, 0, ko)}
+    calls = []
+    monkeypatch.setattr(schedules, "tff_report", lambda mid: calls.append(mid) or reports[mid])
+    assert schedules._tff_result(db, "1", ko + 3 * 3600, [5]) == (1, 1, ko)
+    assert schedules._tff_result(db, "1", ko + 3 * 3600, [0]) == (1, 1, ko) and calls == ["1"]  # read once
+    assert schedules._tff_result(db, "2", ko + 3 * 3600, [5]) is None  # not played
+    assert schedules._tff_result(db, "3", ko + 3600, [5]) is None  # under way: no live score

@@ -7,8 +7,9 @@ import org.junit.Test
 class PresetsTest {
     @Test fun countryLeagueAmongTheBigFiveComesFirst() {
         val p = presetLeagues("essential", null, "FR")
-        assertEquals(listOf("ligue1", "epl", "laliga", "seriea", "bundesliga", "ucl"), p.leagues)
-        assertEquals(emptyList<String>(), p.added)
+        // the country's league first, its cup right after the big five (the user, 19 Dec 2026)
+        assertEquals(listOf("ligue1", "epl", "laliga", "seriea", "bundesliga", "cdf", "ucl"), p.leagues)
+        assertEquals(listOf("cdf"), p.added)
         assertEquals(listOf("thaileague"), presetLeagues("essential", null, "TH").added)
     }
 

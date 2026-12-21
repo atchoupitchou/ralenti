@@ -1,0 +1,10 @@
+<resources>
+    <!-- Android 12+: the system's start screen. On a phone, only the background: the launch animation starts from
+         its ball, and the still logo there would give its end away, then blink (UX, 12 Dec 2026). -->
+    <style name="Theme.Highlights" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="android:windowSplashScreenBackground">@color/bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+    </style>
+</resources>

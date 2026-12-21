@@ -37,6 +37,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.ClickableSurfaceDefaults
+import androidx.compose.ui.res.pluralStringResource
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
@@ -55,10 +56,20 @@ fun MatchScreen(m: Match, fmt: String?, state: UiState, actions: Actions) {
     val feed = state.feed!!
     val league = feed.leagues.find { it.key == m.league }
     // Opened from a length tab: versions of that length come first.
-    val ranked = remember(m, fmt, state.prefs, state.country) {
-        Ranking.rankedVideos(m, state.prefs.copy(format = fmt ?: state.prefs.format), state.country, Ranking.statsIndex(feed))
+    val all = remember(m, fmt, state.prefs, state.country) {
+        Ranking.rankedVideos(m, state.prefs, state.country, Ranking.statsIndex(feed))
             .sortedBy { if (fmt != null && it.fmt != fmt) 1 else 0 }
     }
+    // « Mon pays »: the versions that do not play here are left out, one line says they exist (UX, 15 Dec 2026).
+    // « Partout » keeps them, with their lock. A game with none playing here shows them all rather than nothing.
+    val ranked = remember(all, state.prefs.onlyHere, state.country) {
+        if (!state.prefs.onlyHere || state.country == null) all
+        else all.filter { it.availableIn(state.country) != false }.ifEmpty { all }
+    }
+    // Counted in the whole feed: in « Mon pays », state.feed has already lost the versions that do not play here.
+    // None when the locked ones are shown anyway (« Partout », or a game with nothing playing here).
+    val elsewhere = if (!state.prefs.onlyHere || state.country == null || ranked.any { it.availableIn(state.country) == false }) 0
+        else ((state.allFeed?.matches?.find { it.id == m.id } ?: m).videos).count { it.availableIn(state.country) == false }
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
     // The OK that opened this page can arrive more than once: ignore presses for a moment.
@@ -71,11 +82,16 @@ fun MatchScreen(m: Match, fmt: String?, state: UiState, actions: Actions) {
             Column(Modifier.padding(start = 48.dp, top = 32.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     league?.let { LeagueChip(it, size = 13) }
-                    Text((league?.let(::leagueEmoji) ?: sportEmoji(null)) + "  " +
-                        DateFormat.getDateInstance(DateFormat.FULL).format(Date(m.date * 1000)), color = Muted, fontSize = 14.sp)
+                    SportMark(league, 14)
+                    Text(
+                        // MMA: the night's day, not the first video's.
+                        listOfNotNull(LocalContext.current.gameLine(m),
+                            DateFormat.getDateInstance(DateFormat.FULL).format(Date((if (m.event != null) m.kickoff ?: m.date else m.date) * 1000))).joinToString(" · "),
+                        color = Muted, fontSize = 14.sp)
                 }
-                TeamLine(m.home, crest = 44.dp, size = 36)
-                TeamLine(m.away, crest = 44.dp, size = 36)
+                for (i in if (m.isNight) listOf(0) else sides(m))  // the NBA: the visitor first, as everywhere else in the app
+                    TeamLine(if (i == 0) m.home else m.away, crest = if (m.event != null && !m.isNight) 0.dp else 44.dp, size = 36,
+                        badge = dev.highlights.tv.data.Badges.of(m, i))
                 Text(LocalContext.current.resources.getQuantityString(R.plurals.match_versions, ranked.size, ranked.size),
                     color = Muted, fontSize = 14.sp)
             }
@@ -93,7 +109,7 @@ fun MatchScreen(m: Match, fmt: String?, state: UiState, actions: Actions) {
                     shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(12.dp)),
                     colors = rowColors(),
                     border = rowBorder(),
-                    scale = ClickableSurfaceDefaults.scale(focusedScale = 1.02f),
+                    scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),  // full width: growing would cross the 48 dp TV safe area; the frame shows the focus
                 ) {
                     Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(18.dp)) {
@@ -120,12 +136,13 @@ fun MatchScreen(m: Match, fmt: String?, state: UiState, actions: Actions) {
                                 val glass = Color.White.copy(alpha = 0.12f)  // visible on both row colours
                                 Pill(feed.languages[v.lang] ?: v.lang.uppercase(), bg = glass, size = 12)
                                 val ctx = LocalContext.current
-                                Pill(ctx.fmtLabel(v.fmt), bg = glass, size = 12)
+                                Pill(ctx.fmtLabel(v.fmt, v.dur, feed.football(m.league)), bg = glass, size = 12)
                                 Pill(ctx.getString(R.string.posted, ctx.ago(v.published)), bg = glass, size = 12)
+                                if (v.views != null) Pill(ctx.viewsLabel(v.views), bg = glass, size = 12)
                                 if (opensInYouTube(v, state)) Pill(stringResource(R.string.opens_youtube), bg = glass, size = 12)
                             }
                             when (available) {
-                                false -> Pill(stringResource(R.string.not_in, "${flag(state.country!!)} ${state.country}") +
+                                false -> Pill(LocalContext.current.notIn(state.country) +
                                     LocalContext.current.whereAvailable(v.region),
                                     bg = Warn.copy(alpha = 0.2f), fg = Warn, icon = Icons.Default.Lock, size = 12)
                                 true -> Text(stringResource(R.string.available_here), color = Ok, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
@@ -135,6 +152,23 @@ fun MatchScreen(m: Match, fmt: String?, state: UiState, actions: Actions) {
                                 Text(v.title, color = Muted, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         }
+                    }
+                }
+            }
+            // Focusable, so Down reaches it (a plain line under the last card was never seen on the TV, UX); OK opens
+            // the country screen, as on /tv.
+            if (elsewhere > 0) item {
+                Surface(
+                    onClick = actions.openCountry,
+                    shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(12.dp)),
+                    colors = rowColors(),
+                    border = rowBorder(),
+                    scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
+                ) {
+                    Row(Modifier.padding(horizontal = 18.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                        Text(pluralStringResource(R.plurals.versions_elsewhere, elsewhere, elsewhere), fontSize = 15.sp)
+                        Text(stringResource(R.string.see_other_country) + " →", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }

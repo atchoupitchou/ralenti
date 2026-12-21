@@ -27,8 +27,10 @@ private val PLACES = mapOf(
     "top14" to Place(Continent.Europe, flag("FR")),
     "championscup" to Place(Continent.Europe, flag("EU")),
     "challengecup" to Place(Continent.Europe, flag("EU")),
-    "sixnations" to Place(Continent.Europe, flag("EU")),
+    "sixnations" to Place(Continent.Europe, "🌍"),  // England, Scotland, Wales are outside the EU (the user, 14 Dec 2026: « oui, mets un globe pour le Six Nations »)
     "nba" to Place(Continent.Americas, flag("US")),
+    "nhl" to Place(Continent.Americas, flag("US")),
+    "nfl" to Place(Continent.Americas, flag("US")),
     "mls" to Place(Continent.Americas, flag("US")),
     "ligamx" to Place(Continent.Americas, flag("MX")),
     "lpf" to Place(Continent.Americas, flag("AR")),

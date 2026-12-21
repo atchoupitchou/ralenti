@@ -2,6 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
+<script>(function(){var t=null;try{t=localStorage.getItem("ralenti-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ralenti, alle samenvattingen van je wedstrijden op één plek</title>
 <meta name="description" content="Ralenti verzamelt de samenvattingen die competities en zenders op YouTube zetten, op Android TV, telefoon, Samsung- of LG-tv, iPhone en computer. Gratis, zonder reclame, zonder account.">
@@ -19,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ralenti, alle samenvattingen van je wedstrijden op één plek">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Ralenti", "url": "https://ralenti.app/nl/", "applicationCategory": "SportsApplication", "operatingSystem": "Android TV, Google TV, Fire OS, Android, Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "inLanguage": "nl", "description": "Nooit meer kanaal voor kanaal zoeken. Ralenti verzamelt de samenvattingen die competities en zenders op YouTube zetten, voor de competities die jij volgt. Gratis, zonder reclame, zonder account.", "publisher": {"@id": "https://ralenti.app/#org"}}, {"@context": "https://schema.org", "@type": "Organization", "@id": "https://ralenti.app/#org", "name": "Ralenti", "url": "https://ralenti.app/", "email": "contact@ralenti.app", "logo": "https://ralenti.app/assets/icon.svg"}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Ralenti", "url": "https://ralenti.app/nl/", "applicationCategory": "SportsApplication", "operatingSystem": "Android TV, Google TV, Fire OS, Android, Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "inLanguage": "nl", "description": "Nooit meer kanaal voor kanaal zoeken. Ralenti verzamelt de samenvattingen die competities en zenders op YouTube zetten: voetbal, basketbal, rugby en MMA, meer dan 40 competities. Gratis, zonder reclame, zonder account.", "publisher": {"@id": "https://ralenti.app/#org"}}, {"@context": "https://schema.org", "@type": "Organization", "@id": "https://ralenti.app/#org", "name": "Ralenti", "url": "https://ralenti.app/", "email": "contact@ralenti.app", "logo": "https://ralenti.app/assets/icon.svg", "sameAs": ["https://www.threads.com/@ralenti.app", "https://github.com/atchoupitchou/ralenti"]}]</script>
 <link rel="alternate" hreflang="fr" href="https://ralenti.app/">
 <link rel="alternate" hreflang="en" href="https://ralenti.app/en/">
 <link rel="alternate" hreflang="de" href="https://ralenti.app/de/">
@@ -33,8 +34,14 @@
 <link rel="alternate" hreflang="ja" href="https://ralenti.app/ja/">
 <link rel="alternate" hreflang="th" href="https://ralenti.app/th/">
 <link rel="alternate" hreflang="vi" href="https://ralenti.app/vi/">
+<link rel="alternate" hreflang="ar" href="https://ralenti.app/ar/">
+<link rel="alternate" hreflang="zh-Hant" href="https://ralenti.app/zh-hant/">
+<link rel="alternate" hreflang="zh-TW" href="https://ralenti.app/zh-hant/">
+<link rel="alternate" hreflang="zh-HK" href="https://ralenti.app/zh-hant/">
 <link rel="alternate" hreflang="x-default" href="https://ralenti.app/en/">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon.svg?v=124e2392" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png?v=124e2392" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=124e2392">
 <script>
   // Which device the visitor is on, so the page leads with its own way in. A choice made on the page wins.
   (function () {
@@ -48,6 +55,8 @@
     }
     document.documentElement.setAttribute("data-device", d);
     if (/AFT[A-Z0-9]|Amazon Fire TV|FireTV/.test(u)) document.documentElement.setAttribute("data-fire", "");
+    // The page's motion (below) only once this script has run: without it, nothing is ever hidden.
+    if ("IntersectionObserver" in window) document.documentElement.classList.add("mo");
   })();
 </script>
 <style>
@@ -68,7 +77,7 @@
   *, *::before, *::after { box-sizing: border-box; }
   html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5rem; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-  body { margin: 0; color: #fff; font: 400 var(--text)/1.6 Barlow, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; color: var(--ink); font: 400 var(--text)/1.6 Barlow, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   /* Barlow and Big Shoulders have no Thai: the system's Thai font, and room for the marks above the line. */
   /* Big Shoulders and Barlow have no Greek letters: Fira Sans (Extra Condensed for the titles) has them, OFL too. */
   @font-face { font-family: "Fira Sans Extra Condensed"; src: url(../assets/fira_sans_extra_condensed_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
@@ -84,6 +93,11 @@
   html:lang(ja) body { font-family: Barlow, "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; line-height: 1.75; }
   html:lang(ja) :is(h1, h2, h3) { font-family: "Big Shoulders", "Noto Sans JP", "Hiragino Sans", sans-serif; line-height: 1.25; letter-spacing: 0; }
   html:lang(ja) body { word-break: auto-phrase; line-break: strict; }
+  /* Traditional Chinese: the system's font (none to download), lines never broken inside a Latin name. */
+  html:lang(zh-Hant) body { font-family: Barlow, "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.75; line-break: strict; }
+  html:lang(zh-Hant) :is(h1, h2, h3) { font-family: "Big Shoulders", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.25; letter-spacing: 0; word-break: keep-all; overflow-wrap: anywhere; }
+  html:lang(zh-Hant) .hero h1 { font-size: clamp(1.75rem, 1rem + 3.2vw, 3rem); }
+  html:lang(zh-Hant) .hero h1 em { display: block; }
   html:lang(th) body { font-family: Barlow, "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", Tahoma, sans-serif; }
   html:lang(th) :is(h1, h2, h3) { font-family: "Big Shoulders", "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", sans-serif; line-height: 1.35; }
   img { max-width: 100%; height: auto; display: block; }
@@ -94,48 +108,19 @@
   p { margin: 0 0 1rem; }
   p, li { text-wrap: pretty; }
   .measure { max-width: 46rem; }
-  a { color: var(--accent); text-underline-offset: .18em; }
+  a { color: var(--accent-ink); text-underline-offset: .18em; }
   .muted { color: var(--muted); }
   code { background: var(--panel); border: 1px solid var(--line); padding: .05rem .4rem; border-radius: 6px; font-size: .9em; overflow-wrap: anywhere; }
   :focus { outline: none; }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-
-  /* Header: stays on top, translucent where the browser can blur behind it. */
-  .top { position: sticky; top: 0; z-index: 10; background: rgba(10, 22, 16, .94); border-bottom: 1px solid transparent; padding-top: env(safe-area-inset-top); }
-  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-    .top { background: rgba(10, 22, 16, .72); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
-  }
-  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: .6rem 1rem; flex-wrap: wrap; min-height: 4.2rem; padding-top: .55rem; padding-bottom: .55rem; }
-  .brand { display: flex; align-items: center; gap: .7rem; color: #fff; text-decoration: none; }
-  .brand img { height: clamp(1.8rem, 1.4rem + 1.2vw, 2.4rem); width: auto; }
-  .brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); text-transform: uppercase; line-height: 1; }
-  nav.langs { display: flex; gap: .15rem; }
-  .lang-pick { position: relative; }
-  .lang-btn { display: none; }
-  /* On a phone the twelve languages don't fit on a line: one button with the current one opens the list.
-     Only once the head script has run (data-device), so without scripts the links still wrap in view. */
-  @media (max-width: 52rem) {
-    nav.langs { flex-wrap: wrap; }
-    html[data-device] .lang-btn { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; padding: 0 .9rem; border-radius: 999px;
-      background: var(--panel); color: #fff; border: 1px solid var(--line); font: 600 .95rem Barlow, system-ui, sans-serif; cursor: pointer; }
-    html[data-device] .lang-btn::after { content: ""; width: .4rem; height: .4rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.12rem) rotate(45deg); }
-    html[data-device] .lang-pick.open .lang-btn::after { transform: translateY(.1rem) rotate(-135deg); }
-    html[data-device] nav.langs { position: absolute; right: 0; top: calc(100% + .4rem); z-index: 20; width: 13.5rem;
-      display: none; grid-template-columns: repeat(3, 1fr); gap: .3rem; padding: .5rem; background: #13241B; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 50px rgba(0,0,0,.5); }
-    html[data-device] .lang-pick.open nav.langs { display: grid; }
-    html[data-device] nav.langs a { min-height: 2.75rem; display: flex; align-items: center; justify-content: center; }
-  }
-  nav.langs a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: .9rem; padding: .35rem .55rem; border-radius: 999px; min-width: 2.4rem; text-align: center; }
-  nav.langs a[aria-current] { color: var(--on-accent); background: var(--accent); }
+  :focus-visible { outline: 3px solid var(--accent-line); outline-offset: 3px; border-radius: 6px; }
 
   /* Buttons: at least 44 px high, side by side when they fit. */
   .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.6rem; }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3.2rem; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 1.1rem; padding: .7rem 1.5rem; border-radius: 999px; text-decoration: none; transition: background-color .15s, transform .15s; }
-  .btn.ghost { background: var(--panel); color: #fff; border: 1px solid var(--line); }
+  .btn.ghost { background: var(--panel); color: var(--ink); border: 1px solid var(--line); }
   .btn:active { transform: scale(.98); }
   @media (hover: hover) {
-    nav.langs a:not([aria-current]):hover { color: #fff; background: var(--panel); }
-    .btn:hover { background: #fff; color: var(--on-accent); }
+    .btn:hover { background: var(--btn-hover); color: var(--on-accent); }
   }
   @media (max-width: 30rem) { .actions .btn { flex: 1 1 100%; } }
 
@@ -151,7 +136,7 @@
   .hero h1 { font-size: var(--h1); }
   /* Side by side with the screenshot, a smaller title keeps the text column about as tall as the picture. */
   @media (min-width: 60rem) { .hero h1 { font-size: clamp(3rem, 1rem + 3.6vw, 3.6rem); } } /* capped: the column stops growing at 69rem */
-  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero h1 em { font-style: normal; color: var(--accent-ink); }
   .hero .lead { font-size: clamp(1.08rem, 1rem + .4vw, 1.25rem); color: var(--muted); margin-top: 1.2rem; max-width: 32rem; }
 
   section { padding: var(--space) 0; border-top: 1px solid var(--line); }
@@ -160,6 +145,7 @@
   .card { background: var(--panel); border-radius: var(--radius); padding: 1.4rem 1.4rem .6rem; }
   .card p { color: var(--muted); font-size: 1rem; }
   .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin-top: 2rem; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin: 2rem 0 1.6rem; }
   figure { margin: 0; }
   figcaption { color: var(--muted); font-size: .95rem; margin-top: .6rem; }
   .split > div > p { color: var(--muted); max-width: 32rem; }
@@ -183,10 +169,39 @@
   .hv.desk .actions { display: inline-grid; grid-template-columns: minmax(0, max-content); }
   @media (max-width: 30rem) { .hv.desk .actions { display: grid; grid-template-columns: 1fr; } }
   .or-web a { color: var(--muted); text-underline-offset: .2em; }
-  .or-web a:hover { color: #fff; }
+  .or-web a:hover { color: var(--ink); }
   .get .note { color: var(--muted); font-size: .98rem; margin: .8rem 0 0; max-width: 32rem; }
   .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
   .get .meta .version:not(:empty)::after { content: " · "; }
+  .get .meta .bt { margin-inline-end: .5rem; }
+  #nouveautes { scroll-margin-top: 5rem; }
+  /* « En bêta, amélioré chaque jour »: the changes along a line, the newest first (UX's mock-up, ux/maquettes/nouveautes). */
+  .nv-head { max-width: 46rem; }
+  .nv-head .lead { color: var(--muted); font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); margin: .8rem 0 0; }
+  .nv { list-style: none; margin: 1.6rem 0 0; padding: 0; border-inline-start: 2px solid var(--line); max-width: 52rem; }
+  .nv li { position: relative; padding: 0 0 1.25rem; padding-inline-start: 1.4rem; display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: .2rem 1rem; }
+  .nv li::before { content: ""; position: absolute; inset-inline-start: -6px; top: .5rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .nv time { color: var(--muted); font-size: .9rem; padding-top: .15rem; }
+  .nv b { display: block; color: var(--ink); font-size: 1.05rem; }
+  .nv p { margin: .15rem 0 0; color: var(--muted); font-size: .95rem; line-height: 1.45; }
+  .nv .k { display: inline-block; font: 600 .68rem Barlow, sans-serif; text-transform: uppercase; letter-spacing: .05em; border: 1px solid var(--line); color: var(--muted); border-radius: 99px; padding: .05rem .5rem; margin-inline-end: .5rem; vertical-align: .12em; }
+  .nv .k.comp { border-color: var(--accent-line); color: var(--accent-ink); }
+  .nv .k.lang { border-color: #6cb6ff; color: #9fd0ff; }
+  .nv .k.device { border-color: #ffb86b; color: #ffcf9c; }
+  /* A card's hairline: 1 px in the light theme, nothing in the dark (never a shadow; UX, L3). */
+  .card, .sport, .ask { box-shadow: inset 0 0 0 1px var(--card-line); }
+  html[data-theme="light"] .nv .k.lang { border-color: #5B9BDD; color: #1F5FA8; }
+  html[data-theme="light"] .nv .k.device { border-color: #D9923B; color: #8A4F0B; }
+  /* The light theme: the app's screenshots stay dark, under a lighter shadow. */
+  html[data-theme="light"] .shot { box-shadow: 0 24px 60px rgba(14,26,20,.16); }
+  .nv-all > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin-top: .2rem; color: var(--accent-ink); font-weight: 600; }
+  .nv-all > summary::-webkit-details-marker { display: none; }
+  .nv-all > summary::after { content: ""; width: .45rem; height: .45rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.15rem) rotate(45deg); transition: transform .15s; }
+  .nv-all[open] > summary::after { transform: translateY(.1rem) rotate(-135deg); }
+  .nv-all .nv { margin-top: .6rem; }
+  @media (max-width: 40rem) { .nv li { grid-template-columns: minmax(0, 1fr); } .nv time { padding: 0; } }
+  .get .meta .beta { display: inline-block; padding: .05rem .5rem; border: 1px solid var(--accent-line); border-radius: 999px; color: var(--accent-ink); font-weight: 600; font-size: .8rem; text-decoration: none; vertical-align: .05em; }
+  .get .meta .beta:hover { background: var(--accent); color: var(--on-accent); }
   .fi { display: none; }
   html[data-fire] .fi { display: inline; }
   html[data-fire] .nf { display: none; }
@@ -200,71 +215,392 @@
   .hv { display: none; }
   html:not([data-device]) .hv.atv { display: block; }
   .devices { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: 1.4rem; font-size: .92rem; }
-  .devices a { color: #fff; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: .4rem .8rem; min-height: 2.2rem; display: inline-flex; align-items: center; }
+  .devices a { color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: .4rem .8rem; min-height: 2.2rem; display: inline-flex; align-items: center; }
   .devices.tabs { margin: 1.2rem 0 2rem; font-size: 1rem; }
   .devices.tabs a { padding: .55rem 1rem; min-height: 2.75rem; }
   .panel h3 { margin-bottom: 1rem; }
   html:not([data-device]) .panel { margin-bottom: 2rem; }
   html[data-device] .panel h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  @media (hover: hover) { .devices a:hover { background: var(--panel); } .more summary:hover { color: #fff; } }
+  @media (hover: hover) { .devices a:hover { background: var(--panel); } .more summary:hover { color: var(--ink); } }
   html[data-device="atv"] .hv.atv { display: block; }
   html[data-device="atv"] .panel:not(.atv) { display: none; }
-  html[data-device="atv"] .devices a[data-dev="atv"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  html[data-device="atv"] .devices a[data-dev="atv"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent-line); }
   html[data-device="tv"] .hv.tv { display: block; }
   html[data-device="tv"] .panel:not(.tv) { display: none; }
-  html[data-device="tv"] .devices a[data-dev="tv"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  html[data-device="tv"] .devices a[data-dev="tv"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent-line); }
   html[data-device="ios"] .hv.ios { display: block; }
   html[data-device="ios"] .panel:not(.ios) { display: none; }
-  html[data-device="ios"] .devices a[data-dev="ios"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  html[data-device="ios"] .devices a[data-dev="ios"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent-line); }
   html[data-device="phone"] .hv.phone { display: block; }
   html[data-device="phone"] .panel:not(.phone) { display: none; }
-  html[data-device="phone"] .devices a[data-dev="phone"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  html[data-device="phone"] .devices a[data-dev="phone"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent-line); }
   html[data-device="desk"] .hv.desk { display: block; }
   html[data-device="desk"] .panel:not(.desk) { display: none; }
-  html[data-device="desk"] .devices a[data-dev="desk"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  html[data-device="desk"] .devices a[data-dev="desk"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent-line); }
 
   /* On the root, for a browser in another language: a bar offering its own page. */
-  .lang-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem 1.2rem; background: var(--panel2); border-bottom: 1px solid var(--line); padding: .55rem var(--gutter); padding-top: calc(.55rem + env(safe-area-inset-top)); font-size: .95rem; }
-  .lang-hint a { font-weight: 600; }
-  .lang-hint button { background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; padding: .3rem .4rem; min-height: 2.2rem; }
 
   /* Every competition, by sport. */
-  .sports { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin-top: 1.6rem; }
+  /* Football in groups on the left, the other sports stacked on the right, each box as tall as its content (UX's A). */
+  .sports { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin-top: 1.6rem; align-items: start; }
+  @media (min-width: 56rem) { .sports { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+  .sports .side { display: grid; gap: inherit; }
   .sport { background: var(--panel); border-radius: var(--radius); padding: 1.3rem 1.4rem; }
+  .sport h3 small { color: var(--muted); font: 600 1rem/1 Barlow, system-ui, sans-serif; margin-inline-start: .3rem; }
+  .sport h4 { margin: 0 0 .5rem; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .sport .grp + .grp { margin-top: 1.1rem; }
   .sport ul { list-style: none; padding: 0; margin: .6rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem; }
-  .sport li { background: var(--panel2); border-radius: 999px; padding: .25rem .75rem; font-size: .95rem; }
+  .sport .grp ul { margin: 0; }
+  .sport li { display: flex; }
+  .sport li, .sport li a { align-items: center; gap: .45rem; background: var(--panel2); border-radius: 999px; padding: .3rem .8rem; font-size: .95rem; }
+  .sport li:has(a) { padding: 0; background: none; }
+  .sport li a { display: flex; color: inherit; text-decoration: none; box-shadow: inset 0 0 0 1px var(--chip-line); }
+  .sport li a i { font-style: normal; color: var(--accent-ink); }
+  @media (hover: hover) { .sport li a:hover { box-shadow: inset 0 0 0 1.5px var(--accent-line); } }
+  .sport li a:focus-visible { outline: 2px solid var(--accent-line); outline-offset: 2px; }
+  .sport .fl { width: 20px; height: 15px; border-radius: 2px; flex: none; object-fit: cover; }
+  .sport span.fl { width: auto; height: auto; line-height: 1; }
   .about { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.6rem, 1rem + 2vw, 3rem); align-items: start; }
   @media (min-width: 60rem) { .about { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); } }
   .about-head h2 { margin-bottom: .8rem; }
   .about-head .lead { color: var(--muted); font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); margin: 0 0 1.4rem; max-width: 30rem; }
   .promises { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.6rem 2rem; }
   .promises li { display: flex; gap: 1rem; align-items: flex-start; }
-  .promises .ico { flex: none; width: 2.6rem; height: 2.6rem; padding: .6rem; border-radius: 50%; background: var(--panel); fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .promises .ico { flex: none; width: 2.6rem; height: 2.6rem; padding: .6rem; border-radius: 50%; background: var(--panel); fill: none; stroke: var(--accent-ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .promises b { display: block; font-size: 1.08rem; margin: .15rem 0 .3rem; }
   .promises p { color: var(--muted); margin: 0; font-size: .98rem; }
-  .ask { margin-top: clamp(2rem, 1.4rem + 2vw, 3rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; background: var(--panel); border-radius: var(--radius); padding: 1.3rem 1.5rem; border-left: 3px solid var(--accent); }
+  .ask { margin-top: clamp(2rem, 1.4rem + 2vw, 3rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; background: var(--panel); border-radius: var(--radius); padding: 1.3rem 1.5rem; border-left: 3px solid var(--accent-line); }
   .ask p { margin: 0; color: var(--muted); max-width: 40rem; }
-  .ask b { color: #fff; display: block; font-size: 1.1rem; margin-bottom: .2rem; }
+  .ask b { color: var(--ink); display: block; font-size: 1.1rem; margin-bottom: .2rem; }
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+  /* Motion (the user, 12 Dec 2026: « oui, confie A, B »), only for those who did not ask for less, and only upright,
+     so Arabic moves the same. A: once, at opening, the title, its line and the buttons rise 22 px one after the
+     other, and the TV picture settles from 104.5 %. B: the sections' blocks and cards rise 26 px as they come on
+     screen (the script at the bottom adds .in). Both wait for html.mo, which the script in <head> sets. */
+  @media (prefers-reduced-motion: no-preference) {
+    html.mo .hero h1, html.mo .hero .lead, html.mo .hero .get { animation: rise 1.1s cubic-bezier(.16, 1, .3, 1) backwards; }
+    html.mo .hero .lead { animation-delay: .15s; }
+    html.mo .hero .get { animation-delay: .3s; }
+    html.mo .hero > .shot { animation: settle 1.6s cubic-bezier(.16, 1, .3, 1) .2s backwards; }
+    @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+    @keyframes settle { from { opacity: 0; transform: scale(1.045); } to { opacity: 1; transform: none; } }
+    html.mo :is(main > section > *, .cards .card, .pair figure, .three figure, .sport) { opacity: 0; transform: translateY(26px);
+      transition: opacity .9s cubic-bezier(.16, 1, .3, 1), transform .9s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 90ms); }
+    html.mo :is(main > section > *, .cards .card, .pair figure, .three figure, .sport).in { opacity: 1; transform: none; }
+  }
+  /* The logo's signature, drawn by the script under the bar: the ball may rise a little above the logo and the ▶ comes
+     in from above, inside the bar. */
+  .sb-brand .sb-sig { height: calc(var(--wm) * .8); width: calc(var(--wm) * .8 * 69.54 / 62.71); overflow: visible; clip-path: inset(-60% -15% -4% -15%); }
+
+  /* Arabic: Noto Kufi Arabic (titles) and Noto Sans Arabic (text), OFL, cut to the Arabic letters, under our families'
+     names for those letters only, as in the web app: Latin letters and digits stay ours. */
+  @font-face { font-family: "Big Shoulders"; src: url(../assets/noto_kufi_arabic_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; size-adjust: 78%; }
+  @font-face { font-family: "Barlow"; src: url(../assets/noto_sans_arabic_regular.woff2) format("woff2"); font-weight: 400; font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+  @font-face { font-family: "Barlow"; src: url(../assets/noto_sans_arabic_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+  :lang(ar) * { letter-spacing: normal !important; }
+html[dir=rtl] .wrap { padding-left: max(var(--gutter), env(safe-area-inset-right)); padding-right: max(var(--gutter), env(safe-area-inset-left)); }
+html[dir=rtl] ol.steps li { padding-left: 0; padding-right: 3.2rem; }
+html[dir=rtl] ol.steps li::before { left: auto; right: 0; }
+html[dir=rtl] ul.plain { padding-left: 0; padding-right: 1.2rem; }
+</style>
+<style>
+  /* The two themes (theme.py). html[data-theme] wins over a page's own :root. */
+  :root { color-scheme: dark; --bg: #0A1610; --panel: #15221B; --panel2: #1C2C23; --line: #26362D; --ink: #fff; --muted: #A7B3AC; --accent: #B6F000; --on-accent: #0A1610; --accent-ink: #B6F000; --accent-line: #B6F000; --card-line: transparent; --shade: rgba(0,0,0,.5); --ink2: #e6ece8; --chip-line: #3A5245; --btn-hover: #fff; --err: #FFB4A8; }
+  html[data-theme="light"] { color-scheme: light; --bg: #FCFEFA; --panel: #F7F9F5; --panel2: #ECF0E9; --line: #E4E8E0; --ink: #0E1A14; --muted: #55635B; --accent: #B6F000; --on-accent: #0A1610; --accent-ink: #4A6B00; --accent-line: #8DB600; --card-line: #E4E8E0; --shade: rgba(14,26,20,.12); --ink2: #26332C; --chip-line: #D3DBD0; --btn-hover: #C6F432; --err: #B3261E; }
+
+  /* The site's bar (sitebar.py). */
+  /* A solid ground over its whole height, language line included: nothing shows through when the page scrolls (UX). */
+  .sb { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line);
+    padding-top: env(safe-area-inset-top); font-family: Barlow, system-ui, sans-serif;
+    /* Its own measures, the install site's (the colours are theme.py's, on every page), so it is the same bar on every page whatever the page defines
+       (the news page had no --gutter and 17 px text: the logo sat 20 px off, UX). */
+    --gutter: clamp(1.1rem, .6rem + 2.5vw, 2.5rem);
+    font-size: clamp(1rem, .94rem + .3vw, 1.125rem); line-height: 1.6; }
+  /* Its own keyboard outline, the site's: /web clears every outline (:focus) and the bar's links showed nothing (UX, 20 Dec 2026). */
+  .sb :is(a, summary, button):focus-visible { outline: 3px solid var(--accent-line); outline-offset: 3px; }
+  .sb-row { max-width: 74rem; margin: 0 auto; box-sizing: border-box; min-height: 4.2rem; display: flex; align-items: center; gap: .6rem 1.5rem;
+    padding: .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-right)) .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-left)); }
+  /* The logo (12 Dec 2026, ux/logo/README.md): its feet on the letters' baseline, as tall as the capitals (0.8 of Big
+     Shoulders' size), 0.22 of the size before the R; left of the word in every language. */
+  .sb-brand { --wm: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); display: flex; align-items: baseline; gap: calc(var(--wm) * .22); min-height: 2.75rem;
+    color: var(--ink); text-decoration: none; flex: none; }
+  .sb-brand img { height: calc(var(--wm) * .8); width: auto; }
+  .sb-brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: var(--wm); text-transform: uppercase; line-height: 1; }
+  .sb-links { display: flex; gap: .2rem; flex: 1; }
+  .sb-links a, .sb-panel a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 1.05rem; padding: 0 .85rem; min-height: 2.75rem; display: inline-flex; align-items: center; border-radius: 999px; white-space: nowrap; }
+  .sb-end { display: flex; align-items: center; gap: .75rem; margin-left: auto; }
+  .sb details { position: relative; }
+  .sb summary { list-style: none; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; box-sizing: border-box;
+    color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 0 1.1rem; font-weight: 600; font-size: 1rem; }
+  .sb summary::-webkit-details-marker { display: none; }
+  .sb-lang summary::after { content: ""; width: .4rem; height: .4rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.12rem) rotate(45deg); }
+  .sb-lang[open] summary::after { transform: translateY(.1rem) rotate(-135deg); }
+  .sb-short { display: none; }
+  .sb-menu { position: absolute; right: 0; top: calc(100% + .45rem); z-index: 20; margin: 0; padding: .45rem; list-style: none; min-width: 15rem;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px var(--shade, rgba(0,0,0,.5)); max-height: calc(100vh - 6rem); overflow: auto; }
+  .sb-menu li.sb-sep { border-top: 1px solid var(--line); margin-top: .3rem; padding-top: .3rem; }
+  .sb-menu a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; padding: 0 .8rem; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 1rem; }
+  .sb-menu a[aria-current] { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .sb-menu a[aria-current]::after { content: "✓"; }
+  .sb-open, .sb-open-m { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.4rem; border-radius: 999px; background: var(--accent); color: var(--on-accent) !important; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .sb-more { display: none; }
+  .sb-more summary { width: 2.75rem; padding: 0; justify-content: center; background: var(--panel); border-color: transparent; }
+  .sb-panel { position: absolute; right: 0; top: calc(100% + .45rem); z-index: 20; width: 15rem; display: flex; flex-direction: column; gap: .2rem; padding: .6rem;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px var(--shade, rgba(0,0,0,.5)); }
+  .sb-panel .sb-open-m { justify-content: center; margin-top: .4rem; }
+  /* Where you are (the user: « Regarder » lit on /web, « Explorer » on the match pages): the text link on the panel's
+     ground with a lime underline; the lime button keeps its colours inside a ring of the page's ground and lime. */
+  .sb-links a[aria-current], .sb-panel a[aria-current]:not(.sb-open-m) { background: var(--panel); font-weight: 600;
+    text-decoration: underline; text-decoration-color: var(--accent-line); text-decoration-thickness: 2px; text-underline-offset: .35em; }
+  .sb-open[aria-current], .sb-open-m[aria-current] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent-line); }
+  .sb-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .2rem .5rem; padding: .4rem 1rem; font-size: .92rem;
+    color: var(--muted); border-bottom: 1px solid var(--line); }
+  .sb-hint a { color: var(--accent-ink); font-weight: 600; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .3rem; }
+  .sb-hint button { background: none; border: 0; color: var(--muted); font: inherit; font-size: 1.1rem; min-width: 2.75rem; min-height: 2.75rem; cursor: pointer; }
+  @media (hover: hover) {
+    .sb-links a:hover, .sb-panel a:not(.sb-open-m):hover, .sb-menu a:not([aria-current]):hover { background: var(--panel); }
+    .sb summary:hover { border-color: var(--ink); }
+    .sb-open:hover, .sb-open-m:hover { background: #fff; }
+    html[data-theme="light"] :is(.sb-open, .sb-open-m):hover { background: #C6F432; }
+  }
+  /* Motion (the user, 12 Dec 2026: « oui pour tous sauf le logo »): the language menu and ☰ slide 6 px in 180 ms, the
+     arrow turns; between the site's pages, the browser's own cross-fade where it has one (nothing elsewhere). */
+  @view-transition { navigation: auto; }
+  .sb details[open] > .sb-menu, .sb details[open] > .sb-panel { animation: sb-drop .18s cubic-bezier(.2, .7, .2, 1); }
+  @keyframes sb-drop { from { opacity: 0; transform: translateY(-6px); } }
+  .sb-lang summary::after { transition: transform .18s cubic-bezier(.2, .7, .2, 1); }
+  .sb summary { transition: border-color .16s; }
+  @media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none; }
+    .sb details[open] > .sb-menu, .sb details[open] > .sb-panel { animation: none; }
+    .sb-lang summary::after, .sb summary { transition: none; }
+  }
+  /* Just above the ☰ menu, the longer labels (« Δεν παίζει το βίντεο; », « Português (Portugal) ») need the room:
+     the language shows its code already. */
+  @media (max-width: 68rem) {
+    .sb-long { display: none; }
+    .sb-short { display: inline; }
+  }
+  /* Narrower: the links go into the ☰ menu, the language shows its code. */
+  @media (max-width: 60rem) {
+    .sb-links, .sb-open { display: none; }
+    .sb-more { display: block; }
+    .sb-long { display: none; }
+    .sb-short { display: inline; }
+    .sb-end { gap: .5rem; }
+    .sb-lang summary { padding: 0 .9rem; }
+  }
+
+  .th-btn { flex: none; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; padding: 0; border-radius: 999px; cursor: pointer;
+    background: none; border: 1px solid var(--line); color: var(--ink); font: inherit; }
+  .th-btn:hover { background: var(--panel2); }
+  .th-btn:focus-visible { outline: 2px solid var(--accent-line); outline-offset: 2px; }
+  .th-btn .th-moon, html[data-theme="light"] .th-btn .th-sun { display: none; }
+  html[data-theme="light"] .th-btn .th-moon { display: block; }
+html[dir=rtl] .sb-row { padding-left: max(var(--gutter, 1.25rem), env(safe-area-inset-right)); padding-right: max(var(--gutter, 1.25rem), env(safe-area-inset-left)); }
+html[dir=rtl] .sb-end { margin-left: 0; margin-right: auto; }
+html[dir=rtl] .sb-menu { left: 0; right: auto; }
+html[dir=rtl] .sb-panel { left: 0; right: auto; }
+
+  /* « Une erreur de traduction ? Propose mieux » (suggest.py): a quiet line, then a small dialog. */
+  .sg-line { max-width: 74rem; margin: 2.5rem auto 0; padding: 0 clamp(1.1rem, .6rem + 2.5vw, 2.5rem); text-align: center; }
+  .sg-open { font: inherit; font-size: .95rem; color: var(--muted); background: none; border: 0; padding: .7rem .2rem; min-height: 44px;
+    text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+  .sg-open:hover, .sg-open:focus-visible { color: var(--ink); }
+  dialog.sg { width: min(34rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; color: var(--ink); background: var(--panel);
+    border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 20px 60px var(--shade); }
+  dialog.sg::backdrop { background: rgba(5, 12, 8, .7); }
+  .sg form { padding: 1.2rem 1.3rem 1.3rem; display: grid; gap: .9rem; }
+  .sg-head { display: flex; align-items: flex-start; gap: .8rem; }
+  .sg h2 { flex: 1; margin: .35rem 0 0; font: 600 1.25rem/1.3 Barlow, system-ui, sans-serif; text-transform: none; letter-spacing: 0; }
+  .sg-x { flex: none; width: 44px; height: 44px; margin: -.3rem -.5rem 0 0; font-size: 1.6rem; line-height: 1; color: var(--muted);
+    background: none; border: 0; border-radius: 50%; cursor: pointer; }
+  .sg-x:hover, .sg-x:focus-visible { color: var(--ink); background: var(--panel2); }
+  .sg label { display: grid; gap: .35rem; font-weight: 600; font-size: .95rem; }
+  .sg textarea { font: inherit; font-weight: 400; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+    padding: .6rem .7rem; min-height: 4.5rem; resize: vertical; }
+  .sg textarea:focus-visible { outline: 2px solid var(--accent-line); outline-offset: 1px; }
+  .sg-hp { position: absolute; left: -100vw; width: 1px; height: 1px; overflow: hidden; }
+  .sg-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+  .sg-send { font: 600 1rem Barlow, system-ui, sans-serif; color: #0A1610; background: #C6F432; border: 0; border-radius: 999px;
+    padding: .7rem 1.4rem; min-height: 44px; cursor: pointer; }
+  .sg-send[disabled] { opacity: .6; cursor: progress; }
+  .sg-note { color: var(--muted); font-size: .9rem; margin: 0; }
+  .sg-msg { margin: 0; font-weight: 600; }
+  .sg-msg[data-ok] { color: var(--accent-ink); }
+  .sg-msg[data-err] { color: var(--err); }
+  .sg-ts:empty { display: none; }
+html[dir=rtl] .sg-x { margin-left: -.5rem; margin-right: 0; }
+html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
+
+footer.ft { border-top: 1px solid var(--line); margin-top: 0; padding: 2.6rem 0 calc(2.4rem + env(safe-area-inset-bottom)); color: var(--muted);
+  font: 400 .95rem/1.5 Barlow, system-ui, sans-serif; text-align: start; }
+/* Its own gutter and full width, whatever the page gives its .wrap (the release notes' page narrowed the foot to 46 rem and
+   set it 20 px off; UX, 20 Dec 2026). */
+footer.ft { --gutter: clamp(1.1rem, .6rem + 2.5vw, 2.5rem); }
+footer.ft .wrap > * { max-width: none; }
+footer.ft .wrap { max-width: 74rem; margin: 0 auto; box-sizing: border-box; padding-top: 0; padding-bottom: 0; padding-left: max(var(--gutter, 1.25rem), env(safe-area-inset-left)); padding-right: max(var(--gutter, 1.25rem), env(safe-area-inset-right)); }
+.ft-top { display: flex; gap: .4rem 1.4rem; align-items: baseline; flex-wrap: wrap; margin-bottom: 1.8rem; }
+.ft-brand { font: 800 1.7rem "Big Shoulders", Impact, sans-serif; color: var(--ink); text-decoration: none; letter-spacing: .01em; text-transform: uppercase; }
+.ft-top p { margin: 0; max-width: 34rem; }
+.ft-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem 2rem; }
+.ft-cols h3 { font: 600 .78rem Barlow, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .07em; color: var(--accent-ink); margin: 0 0 .6rem; }
+.ft-cols a { display: block; color: var(--ink2); text-decoration: none; padding: .28rem 0; }
+.ft-cols a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+.ft-b { font: 600 .66rem Barlow, system-ui, sans-serif; border: 1px solid var(--accent-line); color: var(--accent-ink); border-radius: 99px; padding: 0 .4rem; margin-left: .3rem; vertical-align: .1em; }
+.ft-bot { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1.2rem; display: flex; gap: 1rem 2rem; justify-content: space-between; flex-wrap: wrap; font-size: .85rem; }
+.ft-bot > span:first-child { max-width: 40rem; }
+.ft-legal a { color: var(--muted); }
+@media (max-width: 700px) { .ft-cols { grid-template-columns: 1fr 1fr; } .ft-cols a { padding: .5rem 0; } }
+html[dir=rtl] footer.ft .wrap { padding-left: max(var(--gutter, 1.25rem), env(safe-area-inset-right)); padding-right: max(var(--gutter, 1.25rem), env(safe-area-inset-left)); }
+html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="./"><img src="../assets/logo.svg" alt="" width="96" height="32"><span>Ralenti</span></a>
-    <div class="lang-pick">
-      <button class="lang-btn" type="button" aria-expanded="false" aria-controls="langs" aria-label="Taal">NL</button>
-      <nav class="langs" id="langs" aria-label="Taal"><a href="../" hreflang="fr" lang="fr">FR</a><a href="../en/" hreflang="en" lang="en">EN</a><a href="../de/" hreflang="de" lang="de">DE</a><a href="../es/" hreflang="es" lang="es">ES</a><a href="../it/" hreflang="it" lang="it">IT</a><a href="../pt/" hreflang="pt" lang="pt">PT</a><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">BR</a><a href="../nl/" hreflang="nl" lang="nl" aria-current="page">NL</a><a href="../tr/" hreflang="tr" lang="tr">TR</a><a href="../el/" hreflang="el" lang="el">EL</a><a href="../ja/" hreflang="ja" lang="ja">JA</a><a href="../th/" hreflang="th" lang="th">TH</a><a href="../vi/" hreflang="vi" lang="vi">VI</a></nav>
+<header class="sb" data-lang="nl">
+  <div class="sb-row">
+    <a class="sb-brand" href="../nl/" dir="ltr"><img src="../assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
+    <nav class="sb-links" aria-label="Ralenti"><a href="../nl/match/">Ontdekken</a><a href="../nl/#installer">Op mijn tv</a><a href="../nl/vpn/">Ralenti &amp; VPN</a></nav>
+    <div class="sb-end">
+      <button type="button" class="th-btn" data-light="Naar het lichte thema" data-dark="Naar het donkere thema" aria-label="Naar het lichte thema" title="Naar het lichte thema" onclick="ralentiTheme(this)"><svg class="th-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a.75.75 0 0 0-.98-.92A10 10 0 1 0 21.3 15.6a.75.75 0 0 0-.9-1z"/></svg><svg class="th-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></g></svg></button>
+      <details class="sb-lang">
+        <summary aria-label="Taal: Nederlands"><span class="sb-long">Nederlands</span><span class="sb-short">NL</span></summary>
+        <ul class="sb-menu"><li><a href="../de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="../en/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="../es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="../" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="../it/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="../nl/" hreflang="nl" lang="nl" aria-current="page"><span>Nederlands</span></a></li><li><a href="../pt/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="../vi/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="../tr/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="../el/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="../ar/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="../th/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="../ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li><li><a href="../zh-hant/" hreflang="zh-Hant" lang="zh-Hant"><span>繁體中文</span></a></li></ul>
+      </details>
+      <a class="sb-open" href="../web/">Kijken</a>
+      <details class="sb-more">
+        <summary aria-label="Menu"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
+        <div class="sb-panel"><a href="../nl/match/">Ontdekken</a><a href="../nl/#installer">Op mijn tv</a><a href="../nl/vpn/">Ralenti &amp; VPN</a><a class="sb-open-m" href="../web/">Kijken</a></div>
+      </details>
     </div>
   </div>
 </header>
+<script>
+(function () {
+  var bar = document.querySelector("header.sb");
+  if (!bar) return;
+  var all = bar.querySelectorAll("details"), lang = bar.getAttribute("data-lang");
+  // A link to an anchor lands below the bar, whatever its height (one line or two).
+  function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
+  pad(); window.addEventListener("resize", pad);
+  function close(d, focus) { if (d.open) { d.open = false; if (focus) d.querySelector("summary").focus(); } }
+  [].forEach.call(all, function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      [].forEach.call(all, function (o) { if (o !== d) o.open = false; });
+      var cur = d.querySelector("[aria-current]");
+      if (cur && d.matches(":focus-within")) cur.focus();
+    });
+    d.addEventListener("keydown", function (e) {
+      var items = [].slice.call(d.querySelectorAll(".sb-menu a, .sb-panel a")), at = items.indexOf(document.activeElement);
+      if (e.key === "Escape") { close(d, true); e.preventDefault(); }
+      else if (d.open && (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Home" || e.key === "End")) {
+        var next = e.key === "Home" ? 0 : e.key === "End" ? items.length - 1
+          : at < 0 ? (e.key === "ArrowDown" ? 0 : items.length - 1) : (at + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+        items[next].focus(); e.preventDefault();
+      }
+    });
+  });
+  document.addEventListener("click", function (e) { [].forEach.call(all, function (d) { if (!d.contains(e.target)) d.open = false; }); });
+  // A language picked here is kept: the root sends there next time.
+  [].forEach.call(bar.querySelectorAll(".sb-menu a"), function (a) {
+    a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
+  });
+  // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
+  // This page in the site's other languages: the language menu's links.
+  var pages = {}, hints = {"de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "en": ["This site is also in English", "Switch"], "es": ["Este sitio también está en español", "Cambiar"], "fr": ["Ce site existe aussi en français", "Y aller"], "it": ["Questo sito è anche in italiano", "Passa"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"], "zh-Hant": ["本站也有繁體中文版", "切換"]}, pick;
+  [].forEach.call(bar.querySelectorAll(".sb-menu a[hreflang]"), function (a) { pages[a.getAttribute("hreflang")] = a.getAttribute("href"); });
+  try { pick = localStorage.getItem("lang"); } catch (e) {}
+  if (pick) return;
+  var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
+    return /^pt-br/i.test(l) ? "pt-BR" : /^zh-(hant|tw|hk|mo)/i.test(l) ? "zh-Hant" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+  if (!want || want === lang || !hints[want]) return;
+  var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
+  line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
+  line.appendChild(document.createTextNode(hints[want][0] + " · "));
+  go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
+  go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
+  no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", lang); } catch (e) {} line.remove(); });
+  line.appendChild(go); line.appendChild(no);
+  bar.insertBefore(line, bar.firstChild); pad();
+  no.addEventListener("click", pad);
+})();
+
+function ralentiThemeName() {
+  var light = document.documentElement.getAttribute("data-theme") === "light";
+  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#FCFEFA" : "#0A1610";  // the browser's own bar
+  [].forEach.call(document.querySelectorAll(".th-btn"), function (b) {
+    var s = b.getAttribute(light ? "data-dark" : "data-light"); b.setAttribute("aria-label", s); b.title = s;
+  });
+}
+function ralentiTheme() {
+  var to = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", to);
+  try { localStorage.setItem("ralenti-theme", to); } catch (e) { /* private mode: the choice lasts the page */ }
+  ralentiThemeName();
+}
+ralentiThemeName();
+</script>
+
+<script>
+  // The logo's signature (the user, 12 Dec 2026: « oui, confie et publie dès ton bon »; ux/logo/README.md and
+  // reference.html, setT and bandD): on this page, once, the ▶ falls on a football, which sinks till only its arc
+  // shows, then « RALENTI » fades in; the last frame is the logo itself. Nothing moves for those who asked for less.
+  (function () {
+    var a = document.querySelector(".sb-brand"), img = a && a.querySelector("img"), word = a && a.querySelector("span");
+    if (!img || !word || !window.matchMedia || !matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+    var box = document.createElement("span");
+    box.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-35.02 -80.93 69.54 62.71" aria-hidden="true" class="sb-sig" width="70" height="63"><defs><mask id="k38" maskUnits="userSpaceOnUse" x="-999" y="-999" width="2000" height="2000"><rect x="-999" y="-999" width="2000" height="2000" fill="#fff"/><path class="mt" d="M-28.02 -73.93L19.98 -53.93L19.98 -53.93L17.98 -53.09L15.98 -52.26L13.98 -51.43L11.98 -50.59L9.98 -49.76L7.98 -48.93L5.98 -48.09L3.98 -47.26L1.98 -46.43L-0.02 -45.59L-2.02 -44.76L-4.02 -43.93L-6.02 -43.09L-8.02 -42.26L-10.02 -41.43L-12.02 -40.59L-14.02 -39.76L-16.02 -38.93L-18.02 -38.09L-20.02 -37.26L-22.02 -36.43L-24.02 -35.59L-26.02 -34.76L-28.02 -33.93Z" fill="#000" stroke="#000" stroke-width="12" stroke-linejoin="round"/><path d="M-28.79 -35.77L-26.79 -36.61L-24.79 -37.44L-22.79 -38.27L-20.79 -39.11L-18.79 -39.94L-16.79 -40.77L-14.79 -41.61L-12.79 -42.44L-10.79 -43.27L-8.79 -44.11L-6.79 -44.94L-4.79 -45.77L-2.79 -46.61L-0.79 -47.44L1.21 -48.27L3.21 -49.11L5.21 -49.94L7.21 -50.77L9.21 -51.61L11.21 -52.44L13.21 -53.27L15.21 -54.11L17.21 -54.94L19.21 -55.77L23.44 -45.62L21.44 -44.79L19.44 -43.95L17.44 -43.12L15.44 -42.29L13.44 -41.45L11.44 -40.62L9.44 -39.79L7.44 -38.95L5.44 -38.12L3.44 -37.29L1.44 -36.45L-0.56 -35.62L-2.56 -34.79L-4.56 -33.95L-6.56 -33.12L-8.56 -32.29L-10.56 -31.45L-12.56 -30.62L-14.56 -29.79L-16.56 -28.95L-18.56 -28.12L-20.56 -27.29L-22.56 -26.45L-24.56 -25.62Z" fill="#000"/><circle cx="-28.02" cy="-33.93" r="9.00" fill="#000"/><circle cx="19.98" cy="-53.93" r="9.00" fill="#000"/></mask></defs><g class="mv" transform="translate(0 -59.21)"><path class="band" fill="#B6F000" fill-rule="evenodd" data-m="url(#k38)" stroke="#B6F000" stroke-width="4" stroke-linejoin="round" d="M-37.00 0A37 37 0 1 1 37.00 0A37 37 0 1 1 -37.00 0ZM-29.00 0A29 29 0 1 1 29.00 0A29 29 0 1 1 -29.00 0Z"/></g><clipPath id="gc13"><rect x="-500" y="-500" width="1000" height="481.79"/></clipPath><g clip-path="url(#gc13)"><g class="mv" transform="translate(0 -59.21)"><clipPath id="ic14"><circle cx="0" cy="0" r="27.50"/></clipPath><g class="pat" clip-path="url(#ic14)" fill="#B6F000" stroke="#B6F000" stroke-width="2.40" stroke-linecap="round"><path d="M0.00 -10.80L10.27 -3.34L6.35 8.74L-6.35 8.74L-10.27 -3.34Z" stroke-linejoin="round"/><path d="M0.00 -19.98L-9.76 -27.07L-6.03 -38.54L6.03 -38.54L9.76 -27.07Z" stroke-linejoin="round"/><line x1="0.00" y1="-10.80" x2="0.00" y2="-19.98"/><line x1="9.76" y1="-27.07" x2="19.04" y2="-26.21"/><path d="M19.00 -6.17L22.73 -17.65L34.79 -17.65L38.52 -6.17L28.76 0.92Z" stroke-linejoin="round"/><line x1="10.27" y1="-3.34" x2="19.00" y2="-6.17"/><line x1="28.76" y1="0.92" x2="30.81" y2="10.01"/><path d="M11.74 16.16L23.81 16.16L27.53 27.64L17.77 34.72L8.02 27.64Z" stroke-linejoin="round"/><line x1="6.35" y1="8.74" x2="11.74" y2="16.16"/><line x1="8.02" y1="27.64" x2="0.00" y2="32.40"/><path d="M-11.74 16.16L-8.02 27.64L-17.77 34.72L-27.53 27.64L-23.81 16.16Z" stroke-linejoin="round"/><line x1="-6.35" y1="8.74" x2="-11.74" y2="16.16"/><line x1="-23.81" y1="16.16" x2="-30.81" y2="10.01"/><path d="M-19.00 -6.17L-28.76 0.92L-38.52 -6.17L-34.79 -17.65L-22.73 -17.65Z" stroke-linejoin="round"/><line x1="-10.27" y1="-3.34" x2="-19.00" y2="-6.17"/><line x1="-22.73" y1="-17.65" x2="-19.04" y2="-26.21"/></g></g></g><g class="mv" transform="translate(0 -59.21)"><g class="fall" transform="translate(0 -40)"><g class="tri" data-bx="-28.02" data-by="-33.93" transform="translate(-28.02 -33.93) scale(1.000 1.000) translate(28.02 33.93)"><path d="M-28.02 -73.93L19.98 -53.93L19.98 -53.93L17.98 -53.09L15.98 -52.26L13.98 -51.43L11.98 -50.59L9.98 -49.76L7.98 -48.93L5.98 -48.09L3.98 -47.26L1.98 -46.43L-0.02 -45.59L-2.02 -44.76L-4.02 -43.93L-6.02 -43.09L-8.02 -42.26L-10.02 -41.43L-12.02 -40.59L-14.02 -39.76L-16.02 -38.93L-18.02 -38.09L-20.02 -37.26L-22.02 -36.43L-24.02 -35.59L-26.02 -34.76L-28.02 -33.93Z" fill="none" stroke="#B6F000" stroke-width="12" stroke-linejoin="round"/></g></g></g></svg>';
+    var el = box.firstChild, fall = el.querySelector(".fall"), tri = el.querySelector(".tri"), mvs = el.querySelectorAll(".mv"),
+      band = el.querySelector(".band"), pat = el.querySelector(".pat");
+    var R0 = 33, W = 12, RC = 2, YL = -R0 * Math.cos(113 / 2 * Math.PI / 180), DROP = R0 + W / 2 - YL + 2,
+      TF = .85, TS = .22, TK = 1.9, END = TF + TS + TK, f2 = function (n) { return n.toFixed(2); };
+    function circ(q) { return "M" + f2(-q) + " 0A" + q + " " + q + " 0 1 1 " + f2(q) + " 0A" + q + " " + q + " 0 1 1 " + f2(-q) + " 0Z"; }
+    function bandD(yl) {
+      var Ro = R0 + W / 2 - RC, Ri = R0 - W / 2 + RC, y = yl - RC;
+      if (y >= Ro) return circ(Ro) + circ(Ri);
+      var xo = Math.sqrt(Ro * Ro - y * y), lg = y > 0 ? 1 : 0, top = "M" + f2(-xo) + " " + f2(y) + "A" + f2(Ro) + " " + f2(Ro) + " 0 " + lg + " 1 " + f2(xo) + " " + f2(y);
+      if (y >= Ri) return top + "Z" + circ(Ri);
+      var xi = Math.sqrt(Ri * Ri - y * y);
+      return top + "L" + f2(xi) + " " + f2(y) + "A" + f2(Ri) + " " + f2(Ri) + " 0 " + lg + " 0 " + f2(-xi) + " " + f2(y) + "Z";
+    }
+    function setT(T) {
+      var fy = T < TF ? -(1 - Math.pow(T / TF, 3)) * 95 : 0, sq = 1, bx = tri.getAttribute("data-bx"), by = tri.getAttribute("data-by");
+      if (T >= TF && T < TF + TS) sq = 1 - .07 * Math.sin(Math.PI * (T - TF) / TS);
+      fall.setAttribute("transform", "translate(0 " + f2(fy) + ")");
+      tri.setAttribute("transform", "translate(" + bx + " " + by + ") scale(" + (2 - sq).toFixed(3) + " " + sq.toFixed(3) + ") translate(" + -bx + " " + -by + ")");
+      var u = T < TF ? 0 : Math.min(1, (T - TF) / (TS + TK)), y = -DROP * (1 - (T < TF ? 0 : 1 - Math.pow(1 - u, 3)));
+      for (var i = 0; i < mvs.length; i++) mvs[i].setAttribute("transform", "translate(0 " + f2(y) + ")");
+      band.setAttribute("d", bandD(YL - y));
+      var FS = TF + TS + TK * .45;
+      pat.style.opacity = T < FS ? 1 : Math.max(0, 1 - (T - FS) / (END - FS));
+      if (T < TF) mvs[0].removeAttribute("mask"); else mvs[0].setAttribute("mask", band.getAttribute("data-m"));
+      el.style.opacity = Math.min(1, T / .25);
+    }
+    setT(0);
+    img.parentNode.replaceChild(el, img);
+    word.style.opacity = 0;
+    var t0 = performance.now() + 300;
+    function step(t) {
+      var T = Math.max(0, (t - t0) / 1000);
+      setT(Math.min(T, END));
+      if (T >= END - .5 && word.style.opacity === "0") { word.style.transition = "opacity .5s"; word.style.opacity = 1; }
+      if (T < END) requestAnimationFrame(step); else el.parentNode.replaceChild(img, el);
+    }
+    requestAnimationFrame(step);
+  })();
+</script>
 
 <main class="wrap">
   <div class="hero split">
     <div>
       <h1>Alle samenvattingen van je wedstrijden, <em>op één plek</em></h1>
-      <p class="lead">Nooit meer kanaal voor kanaal zoeken. Ralenti verzamelt de samenvattingen die competities en zenders op YouTube zetten, voor de competities die jij volgt. Gratis, zonder reclame, zonder account.</p>
+      <p class="lead">Nooit meer kanaal voor kanaal zoeken. Ralenti verzamelt de samenvattingen die competities en zenders op YouTube zetten: voetbal, basketbal, rugby en MMA, meer dan 40 competities. Gratis, zonder reclame, zonder account.</p>
       <div class="get">
         <div class="hv atv">
           <div class="actions"><a class="btn" href="../ralenti.apk">Download de app</a><a class="btn ghost" href="#installer">Zo installeer je hem</a></div>
@@ -277,60 +613,51 @@
           <p class="or-web"><a href="../web/">of kijk in de browser</a></p>
         </div>
         <div class="hv tv">
-          <div class="actions"><a class="btn" href="../tv/">Open Ralenti</a></div>
+          <div class="actions"><a class="btn" href="../tv/">Kijken</a></div>
           <p class="note">Niets te installeren: Ralenti opent in de browser van de tv. Zet hem bij je bladwijzers om hem terug te vinden.</p>
         </div>
         <div class="hv ios">
-          <div class="actions"><a class="btn" href="../web/">Open Ralenti</a></div>
+          <div class="actions"><a class="btn" href="../web/">Kijken</a></div>
           <p class="note">Niets te installeren: open Ralenti in Safari en kies dan <b>Deel → Zet op beginscherm</b>.</p>
         </div>
         <div class="hv desk">
           <div class="actions"><a class="btn" href="../web/">Kijken in de browser</a><a class="btn ghost" href="#installer">Installeren op mijn tv</a></div>
           <p class="note">Voor je tv: typ <code>ralenti.app/tv</code> in de browser van de tv (Samsung, LG), of installeer de app op Android TV.</p>
         </div>
-        <p class="meta"><span class="version"></span><a href="https://github.com/atchoupitchou/ralenti">Open source, op GitHub</a></p>
+        <p class="meta"><span class="bt"><a class="beta" href="#nouveautes">Beta</a></span><span class="version"></span><span class="src">Open source onder de <a href="https://github.com/atchoupitchou/ralenti/blob/main/LICENSE">MIT-licentie</a>, op <a href="https://github.com/atchoupitchou/ralenti">GitHub</a></span></p>
         <details class="more"><summary>Een ander apparaat?</summary><nav class="devices" aria-label="Een ander apparaat?"><a href="#i-atv" data-dev="atv">Android TV, Google TV</a><a href="#i-tv" data-dev="tv">Samsung- of LG-tv</a><a href="#i-ios" data-dev="ios">iPhone, iPad</a><a href="#i-phone" data-dev="phone">Android-telefoon</a><a href="#i-desk" data-dev="desk">Computer</a></nav></details>
       </div>
     </div>
-    <img class="shot" src="../assets/accueil.jpg" alt="Het startscherm van Ralenti op een tv: de laatste wedstrijd groot, daarna een rij per competitie" width="1440" height="810" fetchpriority="high">
+    <img class="shot" src="../assets/nl/accueil.jpg" alt="Het startscherm van Ralenti op een tv: de laatste wedstrijd groot, daarna een rij per competitie" width="1440" height="810" fetchpriority="high">
   </div>
 
   <section>
     <div class="cards">
-      <div class="card"><h3>Jouw competities</h3><p>Kies je competities en hun volgorde: een rij per competitie op de tv, een filter per competitie op de telefoon.</p></div>
-      <div class="card"><h3>Jouw lengte</h3><p>Van een wedstrijd verschijnen vaak meerdere vormen: de doelpunten, de samenvatting, de ingekorte wedstrijd. Ralenti speelt de vorm af die jij het liefst ziet.</p></div>
-      <div class="card"><h3>Jouw taal</h3><p>Elk land heeft zijn commentatoren. Ralenti zet die in jouw taal vooraan en biedt de andere versies aan als je wilt. De app zelf spreekt nog geen Nederlands: hij opent in het Engels.</p></div>
+      <div class="card"><h3>Jouw competities</h3><p>Kies je competities en hun volgorde: op de tv een rij op het startscherm voor de competities die deze week speelden, op de telefoon een filter per competitie.</p></div>
+      <div class="card"><h3>Je land</h3><p>Ralenti ziet waar je vandaan kijkt. „Mijn land” toont wat bij jou speelt, „Overal” voegt de rest toe, met een slotje.</p></div>
+      <div class="card"><h3>Jouw taal</h3><p>Ralenti spreekt die van je tv en zet samenvattingen in die taal vooraan. Beide verander je in Instellingen.</p></div>
     </div>
     <div class="pair">
-      <figure><img class="shot" src="../assets/versions.jpg" alt="De versies van een wedstrijd, van de beste voor jou tot de minst geschikte" loading="lazy" width="1440" height="810"><figcaption>Alle versies van een wedstrijd, de beste voor jou eerst.</figcaption></figure>
-      <figure><img class="shot" src="../assets/reglages.jpg" alt="Afspeelinstellingen: speler, resolutie, ondertitels" loading="lazy" width="1440" height="810"><figcaption>Video’s spelen in de app af, in 1080p, zonder ondertitels tenzij je ze wilt.</figcaption></figure>
+      <figure><img class="shot" src="../assets/nl/versions.jpg" alt="De versies van een wedstrijd, van de beste voor jou tot de minst geschikte" loading="lazy" width="1440" height="810"><figcaption>Alle versies van een wedstrijd, de beste voor jou eerst.</figcaption></figure>
+      <figure><img class="shot" src="../assets/nl/reglages.jpg" alt="Afspeelinstellingen: speler, resolutie, ondertitels" loading="lazy" width="1440" height="810"><figcaption>Video’s spelen in de app af als het kanaal dat toestaat, anders in YouTube. Jij kiest de resolutie, en je kunt de uitslagen verbergen.</figcaption></figure>
     </div>
   </section>
 
   <section id="competitions">
     <h2>De competities</h2>
-    <p class="measure muted">Voetbal, basketbal en rugby, voorlopig. Je kiest de jouwe de eerste keer dat je de app opent.</p>
-    <div class="sports"><div class="sport"><h3>Voetbal</h3><ul><li>Premier League</li><li>LaLiga</li><li>Serie A</li><li>Bundesliga</li><li>Ligue 1</li><li>Eredivisie</li><li>Liga Portugal</li><li>Saudi Pro League</li><li>Süper Lig</li><li>Pro League</li><li>Super League</li><li>Liga MX</li><li>MLS</li><li>Liga Profesional</li><li>Brasileirão</li><li>J1 League</li><li>Thai League 1</li><li>V.League 1</li><li>Champions League</li><li>Europa League</li><li>Conference League</li><li>Nations League</li><li>ASEAN Cup</li></ul></div><div class="sport"><h3>Basketbal</h3><ul><li>NBA</li><li>Betclic Élite</li><li>EuroLeague</li></ul></div><div class="sport"><h3>Rugby</h3><ul><li>Top 14</li><li>Champions Cup</li><li>Challenge Cup</li><li>Six Nations</li><li>Nations Championship</li></ul></div></div>
+    <p class="measure muted">Voetbal, basketbal, rugby en MMA: meer dan 40 competities, en er komen er meer bij. De eerste keer houdt Ralenti die van jouw land; de andere voeg je toe in Instellingen.</p>
+    <div class="sports"><div class="sport fb"><h3>Voetbal <small>29</small></h3><div class="grp"><h4>De grote vijf</h4><ul><li><a href="match/epl/"><img class="fl" src="../assets/flags/gb-eng.svg" alt="" width="20" height="15">Premier League<i aria-hidden="true">›</i></a></li><li><a href="match/laliga/"><img class="fl" src="../assets/flags/es.svg" alt="" width="20" height="15">LaLiga<i aria-hidden="true">›</i></a></li><li><a href="match/seriea/"><img class="fl" src="../assets/flags/it.svg" alt="" width="20" height="15">Serie A<i aria-hidden="true">›</i></a></li><li><a href="match/bundesliga/"><img class="fl" src="../assets/flags/de.svg" alt="" width="20" height="15">Bundesliga<i aria-hidden="true">›</i></a></li><li><a href="match/ligue1/"><img class="fl" src="../assets/flags/fr.svg" alt="" width="20" height="15">Ligue 1<i aria-hidden="true">›</i></a></li></ul></div><div class="grp"><h4>Nationale bekers</h4><ul><li><a href="match/cdf/"><img class="fl" src="../assets/flags/fr.svg" alt="" width="20" height="15">Coupe de France<i aria-hidden="true">›</i></a></li><li><a href="match/facup/"><img class="fl" src="../assets/flags/gb-eng.svg" alt="" width="20" height="15">FA Cup<i aria-hidden="true">›</i></a></li><li><a href="match/carabao/"><img class="fl" src="../assets/flags/gb-eng.svg" alt="" width="20" height="15">Carabao Cup<i aria-hidden="true">›</i></a></li><li><a href="match/copadelrey/"><img class="fl" src="../assets/flags/es.svg" alt="" width="20" height="15">Copa del Rey<i aria-hidden="true">›</i></a></li><li><a href="match/coppaitalia/"><img class="fl" src="../assets/flags/it.svg" alt="" width="20" height="15">Coppa Italia<i aria-hidden="true">›</i></a></li><li><a href="match/pokal/"><img class="fl" src="../assets/flags/de.svg" alt="" width="20" height="15">DFB-Pokal<i aria-hidden="true">›</i></a></li></ul></div><div class="grp"><h4>Europese bekers en landenteams</h4><ul><li><a href="match/ucl/"><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Champions League<i aria-hidden="true">›</i></a></li><li><a href="match/uel/"><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Europa League<i aria-hidden="true">›</i></a></li><li><a href="match/uecl/"><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Conference League<i aria-hidden="true">›</i></a></li><li><a href="match/unl/"><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Nations League<i aria-hidden="true">›</i></a></li></ul></div><div class="grp"><h4>Rest van Europa</h4><ul><li><a href="match/eredivisie/"><img class="fl" src="../assets/flags/nl.svg" alt="" width="20" height="15">Eredivisie<i aria-hidden="true">›</i></a></li><li><a href="match/ligaportugal/"><img class="fl" src="../assets/flags/pt.svg" alt="" width="20" height="15">Liga Portugal<i aria-hidden="true">›</i></a></li><li><a href="match/superlig/"><img class="fl" src="../assets/flags/tr.svg" alt="" width="20" height="15">Süper Lig<i aria-hidden="true">›</i></a></li><li><img class="fl" src="../assets/flags/be.svg" alt="" width="20" height="15">Pro League</li><li><img class="fl" src="../assets/flags/gr.svg" alt="" width="20" height="15">Super League</li></ul></div><div class="grp"><h4>Amerika</h4><ul><li><img class="fl" src="../assets/flags/mx.svg" alt="" width="20" height="15">Liga MX</li><li><a href="match/mls/"><img class="fl" src="../assets/flags/us.svg" alt="" width="20" height="15">MLS<i aria-hidden="true">›</i></a></li><li><img class="fl" src="../assets/flags/ar.svg" alt="" width="20" height="15">Liga Profesional</li><li><a href="match/brasileirao/"><img class="fl" src="../assets/flags/br.svg" alt="" width="20" height="15">Brasileirão<i aria-hidden="true">›</i></a></li></ul></div><div class="grp"><h4>Azië en Midden-Oosten</h4><ul><li><a href="match/saudi/"><img class="fl" src="../assets/flags/sa.svg" alt="" width="20" height="15">Saudi Pro League<i aria-hidden="true">›</i></a></li><li><a href="match/j1/"><img class="fl" src="../assets/flags/jp.svg" alt="" width="20" height="15">J1 League<i aria-hidden="true">›</i></a></li><li><img class="fl" src="../assets/flags/th.svg" alt="" width="20" height="15">Thai League 1</li><li><img class="fl" src="../assets/flags/vn.svg" alt="" width="20" height="15">V.League 1</li><li><span class="fl" aria-hidden="true">🌏</span>ASEAN Cup</li></ul></div></div><div class="side"><div class="sport"><h3>Basketbal <small>3</small></h3><ul><li><a href="match/nba/"><img class="fl" src="../assets/flags/us.svg" alt="" width="20" height="15">NBA<i aria-hidden="true">›</i></a></li><li><img class="fl" src="../assets/flags/fr.svg" alt="" width="20" height="15">Betclic Élite</li><li><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">EuroLeague</li></ul></div><div class="sport"><h3>Rugby <small>5</small></h3><ul><li><img class="fl" src="../assets/flags/fr.svg" alt="" width="20" height="15">Top 14</li><li><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Champions Cup</li><li><img class="fl" src="../assets/flags/eu.svg" alt="" width="20" height="15">Challenge Cup</li><li><span class="fl" aria-hidden="true">🌍</span>Six Nations</li><li><span class="fl" aria-hidden="true">🌍</span>Nations Championship</li></ul></div><div class="sport"><h3>MMA <small>4</small></h3><ul><li><a href="match/ufc/">UFC<i aria-hidden="true">›</i></a></li><li><a href="match/pfl/">PFL<i aria-hidden="true">›</i></a></li><li><a href="match/oktagon/">Oktagon<i aria-hidden="true">›</i></a></li><li><a href="match/cagewarriors/">Cage Warriors<i aria-hidden="true">›</i></a></li></ul></div></div></div>
   </section>
 
-  <section class="split">
-    <div>
-      <h2>Ook op je telefoon</h2>
-      <p>Dezelfde app werkt op een Android-telefoon. De feed zet de wedstrijden per dag, met een filter per competitie en per vorm. Op de pagina van een wedstrijd staat de video bovenaan en de andere versies eronder. Draai de telefoon om op volledig scherm te kijken.</p>
+  <section id="explorer">
+    <h2>Elke wedstrijd heeft zijn pagina</h2>
+    <p class="measure muted">In Ontdekken heeft elke wedstrijd zijn pagina: alle versies, hun lengte, hun taal en de landen waar ze te zien zijn. Bekers hebben hun schema, MMA-gala’s hun fight card. In 15 talen.</p>
+    <div class="three">
+      <figure><img class="shot" src="../assets/nl/explorer_coupe.jpg" alt="" loading="lazy" width="960" height="600"><figcaption>Een beker, ronde na ronde.</figcaption></figure>
+      <figure><img class="shot" src="../assets/nl/explorer_match.jpg" alt="" loading="lazy" width="960" height="600"><figcaption>Een wedstrijd en al zijn versies.</figcaption></figure>
+      <figure><img class="shot" src="../assets/nl/explorer_combat.jpg" alt="" loading="lazy" width="960" height="600"><figcaption>Een gevecht en zijn gala.</figcaption></figure>
     </div>
-    <div class="phones">
-      <figure><img class="shot" src="../assets/tel_fil.jpg" alt="De feed van Ralenti op een telefoon, gefilterd op de Premier League" loading="lazy" width="540" height="1105"><figcaption>De feed, dag per dag.</figcaption></figure>
-      <figure><img class="shot" src="../assets/tel_match.jpg" alt="De pagina van een wedstrijd op een telefoon: de video bovenaan, de versies eronder" loading="lazy" width="540" height="1105"><figcaption>Een wedstrijd en al zijn versies.</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="split flip web" id="web">
-    <div>
-      <h2>De webversie, niets te installeren</h2>
-      <p>Op een Samsung- of LG-tv open je de browser en typ je <code>ralenti.app/tv</code>: Ralenti opent, met de afstandsbediening. Op een iPhone, een telefoon of een computer is het <code>ralenti.app/web</code>.</p>
-      <div class="actions"><a class="btn" href="../web/">Open ralenti.app/web</a></div>
-    </div>
-    <a href="../web/" tabindex="-1"><img class="shot" src="../assets/web.jpg" alt="" loading="lazy" width="1440" height="900"></a>
+    <div class="actions"><a class="btn" href="match/">Ontdekken openen</a></div>
   </section>
 
   <section id="installer">
@@ -339,13 +666,13 @@
     <nav class="devices tabs" aria-label="Ralenti installeren"><a href="#i-atv" data-dev="atv">Android TV, Google TV</a><a href="#i-tv" data-dev="tv">Samsung- of LG-tv</a><a href="#i-ios" data-dev="ios">iPhone, iPad</a><a href="#i-phone" data-dev="phone">Android-telefoon</a><a href="#i-desk" data-dev="desk">Computer</a></nav>
     <div class="panel atv" id="i-atv">
       <h3>Op Android TV of Google TV</h3>
-      <ol class="steps"><li><span class="nf">Installeer op de tv de app <b>Downloader</b> (van AFTVnews) uit de Play Store (op Fire TV: de Amazon Appstore).</span><span class="fi">Installeer op de Fire TV de app <b>Downloader</b> (van AFTVnews) uit de Amazon Appstore: zoek op “Downloader”.</span></li><li>Open Downloader, typ <code>ralenti.app</code> in het adresveld en kies <b>Go</b>.</li><li>Kies op deze pagina <b>Download de app</b>.</li><li><span class="nf">Android vraagt of Downloader apps mag installeren. Dat is normaal voor een app van buiten de Play Store: sta het toe (Instellingen → Apps → Beveiliging → Onbekende bronnen → Downloader).</span><span class="fi">Fire TV vraagt of Downloader apps mag installeren. Dat is normaal voor een app van buiten de Appstore: sta het toe (Instellingen → Mijn Fire TV → Opties voor ontwikkelaars → Onbekende apps installeren → Downloader).</span></li><li><b>Installeren</b>, dan <b>Openen</b>. Drie vragen (competities, lengte, taal) en je bent klaar.</li></ol>
+      <ol class="steps"><li><span class="nf">Installeer op de tv de app <b>Downloader</b> (van AFTVnews) uit de Play Store (op Fire TV: de Amazon Appstore).</span><span class="fi">Installeer op de Fire TV de app <b>Downloader</b> (van AFTVnews) uit de Amazon Appstore: zoek op “Downloader”.</span></li><li>Open Downloader, typ <code>ralenti.app</code> in het adresveld en kies <b>Go</b>.</li><li>Kies op deze pagina <b>Download de app</b>.</li><li><span class="nf">Android vraagt of Downloader apps mag installeren. Dat is normaal voor een app van buiten de Play Store: sta het toe (Instellingen → Apps → Beveiliging → Onbekende bronnen → Downloader).</span><span class="fi">Fire TV vraagt of Downloader apps mag installeren. Dat is normaal voor een app van buiten de Appstore: sta het toe (Instellingen → Mijn Fire TV → Opties voor ontwikkelaars → Onbekende apps installeren → Downloader).</span></li><li><b>Installeren</b>, dan <b>Openen</b>. Je bent meteen klaar: je competities worden gekozen op basis van je land, en Ralenti spreekt jouw taal. Je verandert alles wanneer je wilt.</li></ol>
       <h4>Op de tv, andere manieren</h4>
       <ul class="plain"><li><b>Vanaf een telefoon</b>: download het bestand op de telefoon en stuur het naar de tv met de app “Send Files to TV”.</li><li><b>Vanaf een computer</b>: zet ADB-foutopsporing aan op de tv, dan <code>adb connect TV_IP</code> en <code>adb install ralenti.apk</code>.</li></ul>
     </div>
     <div class="panel tv" id="i-tv">
       <h3>Op een Samsung- of LG-tv</h3>
-      <ol class="steps"><li>Open de browser van de tv: <b>Internet</b> op Samsung, <b>Webbrowser</b> op LG.</li><li>Typ met de afstandsbediening <code>ralenti.app/tv</code> in de adresbalk.</li><li>Zet de pagina bij de bladwijzers van de browser. De volgende keer is Ralenti twee klikken ver.</li><li>Drie vragen (competities, lengte, taal) en je bent klaar.</li></ol>
+      <ol class="steps"><li>Open de browser van de tv: <b>Internet</b> op Samsung, <b>Webbrowser</b> op LG.</li><li>Typ met de afstandsbediening <code>ralenti.app/tv</code> in de adresbalk.</li><li>Zet de pagina bij de bladwijzers van de browser. De volgende keer is Ralenti twee klikken ver.</li><li>Je bent meteen klaar: je competities worden gekozen op basis van je land, en Ralenti spreekt jouw taal. Je verandert alles wanneer je wilt.</li></ol>
     </div>
     <div class="panel ios" id="i-ios">
       <h3>Op iPhone of iPad</h3>
@@ -353,7 +680,7 @@
     </div>
     <div class="panel phone" id="i-phone">
       <h3>Op een Android-telefoon</h3>
-      <ol class="steps"><li>Open op de telefoon <code>ralenti.app</code> in de browser en kies <b>Download de app</b>.</li><li>Open het gedownloade bestand. Android vraagt je de browser apps te laten installeren: sta het toe.</li><li><b>Installeren</b>, dan <b>Openen</b>. Dezelfde drie vragen, en je bent klaar.</li></ol>
+      <ol class="steps"><li>Open op de telefoon <code>ralenti.app</code> in de browser en kies <b>Download de app</b>.</li><li>Open het gedownloade bestand. Android vraagt je de browser apps te laten installeren: sta het toe.</li><li><b>Installeren</b>, dan <b>Openen</b>. Je bent meteen klaar.</li></ol>
     </div>
     <div class="panel desk" id="i-desk">
       <h3>Op een computer</h3>
@@ -362,14 +689,13 @@
     <div class="panel atv phone">
       <h4>Updates</h4>
       <p class="measure">Ralenti werkt zichzelf bij vanuit de app. Als er een versie uitkomt, verschijnt bovenaan het startscherm een groene knop (of in Instellingen → Over). Android vraagt je te bevestigen, en je instellingen blijven. De eerste keer moet je Ralenti toestaan apps te installeren.</p>
-      <p class="muted measure">Heb je een versie ouder dan 0.5, installeer dan nog één keer met Downloader. Die vervangt de oude en houdt je instellingen.</p>
     </div>
   </section>
 
   <section class="twocol">
     <div>
       <h2>Goed om te weten voor je begint</h2>
-      <ul class="plain"><li>Ralenti stuurt geen meldingen: je opent hem wanneer je de samenvattingen van de dag wilt zien.</li><li>Een paar kanalen staan hun video’s alleen op YouTube toe. De video opent dan in de YouTube-app (of SmartTube als je die hebt); de webversie stelt voor hem daar te openen.</li><li>Sommige samenvattingen spelen maar in een paar landen. Ralenti laat je eerst zien wat je kunt bekijken.</li></ul>
+      <ul class="plain"><li>Ralenti stuurt geen meldingen: je opent hem wanneer je de samenvattingen van de dag wilt zien.</li><li>Een paar samenvattingen openen in YouTube, op verzoek van hun kanaal: in de YouTube-app (of SmartTube als je die hebt); de webversie stelt voor ze daar te openen.</li><li>Sommige samenvattingen spelen maar in een paar landen. Ralenti laat je eerst zien wat je kunt bekijken.</li></ul>
     </div>
     <div id="vpn">
       <h2>En waar dient een vpn voor?</h2>
@@ -378,6 +704,11 @@
       <p class="muted">Het scherm <b>VPN</b> van de app vergelijkt een paar aanbiedingen en linkt naar hun officiële sites. Vandaag is geen van die links een affiliatelink: Ralenti verdient er niets aan. Verandert dat, dan zegt het scherm het bij elke betrokken aanbieding.</p>
       <p><a href="../nl/vpn/">Wat er in jouw land speelt →</a></p>
     </div>
+  </section>
+
+  <section id="nouveautes">
+    <div class="nv-head"><h2>In beta, elke dag beter</h2><p class="lead">Ralenti verandert bijna elke dag: nieuwe schermen, nieuwe competities, nieuwe talen, nieuwe apparaten om het op te installeren. Dit zijn de laatste veranderingen.</p></div>
+    <ul class="nv"><li><time datetime="2026-12-20">20 dec</time><div><b><span class="k comp">Competities</span>MMA is er</b><p>UFC, PFL, Oktagon en Cage Warriors: elk gala in de volgorde van de fight card, met het hele gevecht wanneer de organisatie het plaatst. Voeg ze toe aan je competities.</p></div></li><li><time datetime="2026-12-19">19 dec</time><div><b><span class="k comp">Competities</span>Zes nationale bekers</b><p>Coupe de France, FA Cup, Carabao Cup, Copa del Rey, Coppa Italia, DFB-Pokal. Elke beker heeft zijn wedstrijdpagina’s en zijn eindschema, en de beker van jouw land staat er vanzelf bij.</p></div></li><li><time datetime="2026-12-17">17 dec</time><div><b><span class="k comp">Competities</span>De NBA heeft zijn wedstrijdpagina’s</b><p>Elke wedstrijd heeft zijn pagina, met de uitploeg eerst, zoals in de Verenigde Staten. En in de Verenigde Staten en Canada staat de NBA er vanzelf bij.</p></div></li><li><time datetime="2026-12-15">15 dec</time><div><b><span class="k screen">Schermen</span>Makkelijker te lezen</b><p>In „Mijn land” toont een wedstrijd alleen de versies die bij jou spelen.</p></div></li><li><time datetime="2026-12-14">14 dec</time><div><b><span class="k screen">Schermen</span>Een embleem voor elke club</b><p>Elke club heeft zijn kleuren en de afkorting van zijn fans (OL, OM, BVB, BAR…), op de tv, op het web en op de site.</p></div></li></ul><details class="nv-all"><summary>De hele geschiedenis · 26</summary><ul class="nv"><li><time datetime="2026-12-14">14 dec</time><div><b><span class="k screen">Schermen</span>Ontdekken als inhoudsopgave</b><p>Alle competities op één pagina, die van jou bovenaan in haar groep.</p></div></li><li><time datetime="2026-12-14">14 dec</time><div><b><span class="k comp">Competities</span>Nog vier competities hebben hun pagina’s</b><p>Saudi Pro League, J1 League, MLS en Süper Lig. Ook de Nations League, per divisie A tot D.</p></div></li><li><time datetime="2026-12-12">12 dec</time><div><b><span class="k screen">Schermen</span>Een nieuw logo</b><p>De ▶ op de boog van een bal: samen vormen ze een R.</p></div></li><li><time datetime="2026-12-12">12 dec</time><div><b><span class="k screen">Schermen</span>Een club zoeken op zijn bijnaam</b><p>In Ontdekken vindt „OM” Marseille en „Barça” Barcelona.</p></div></li><li><time datetime="2026-12-11">11 dec</time><div><b><span class="k screen">Schermen</span>Een pagina voor elke club</b><p>Alle wedstrijden van een club, competitie en bekers door elkaar, in de volgorde van de kalender.</p></div></li><li><time datetime="2026-12-11">11 dec</time><div><b><span class="k screen">Schermen</span>Geen vragen meer bij de eerste start</b><p>Ralenti opent met jouw samenvattingen, met de grote competities en die van jouw land.</p></div></li><li><time datetime="2026-12-10">10 dec</time><div><b><span class="k lang">Talen</span>Ralenti spreekt Arabisch</b><p>De hele app en de site, van rechts naar links.</p></div></li><li><time datetime="2026-12-10">10 dec</time><div><b><span class="k lang">Talen</span>Japans, Nederlands, Turks en Grieks</b><p>Vier talen erbij, in de app en op de site.</p></div></li><li><time datetime="2026-12-10">10 dec</time><div><b><span class="k screen">Schermen</span>Mijn land of Overal</b><p>Eén schakelaar kiest tussen wat bij jou speelt en al de rest.</p></div></li><li><time datetime="2026-12-10">10 dec</time><div><b><span class="k lang">Talen</span>De wedstrijdpagina’s in 14 talen</b><p>Elke wedstrijd heeft zijn pagina in de taal van de bezoeker.</p></div></li><li><time datetime="2026-12-10">10 dec</time><div><b><span class="k comp">Competities</span>De J1 League</b><p>De Japanse competitie, met Engels commentaar en overal te zien.</p></div></li><li><time datetime="2026-12-09">9 dec</time><div><b><span class="k comp">Competities</span>België en Griekenland</b><p>De Belgische Pro League, in het Frans en in het Nederlands, en de Griekse Super League.</p></div></li><li><time datetime="2026-12-09">9 dec</time><div><b><span class="k screen">Schermen</span>Je competities in één beweging</b><p>De essentie, Scout of Alles: drie voorkeuzes in plaats van de competities één voor één aan te vinken.</p></div></li><li><time datetime="2026-12-09">9 dec</time><div><b><span class="k device">Apparaten</span>Op tv’s van Samsung en LG</b><p>ralenti.app/tv, in de browser van de tv.</p></div></li><li><time datetime="2026-12-08">8 dec</time><div><b><span class="k comp">Competities</span>Noord- en Zuid-Amerika</b><p>Liga MX, MLS, Liga Profesional en Brasileirão, met de Europese rugbybekers.</p></div></li><li><time datetime="2026-12-08">8 dec</time><div><b><span class="k lang">Talen</span>Thai, Vietnamees en Portugees</b><p>Ook Braziliaans-Portugees.</p></div></li><li><time datetime="2026-12-08">8 dec</time><div><b><span class="k device">Apparaten</span>Op een Android-telefoon</b><p>De app installeer je ook op je telefoon, en hij werkt zich bij vanuit de app zelf.</p></div></li><li><time datetime="2026-12-08">8 dec</time><div><b><span class="k comp">Competities</span>Basketbal en rugby</b><p>EuroLeague, Betclic Élite, Top 14 en Six Nations. In het voetbal de Süper Lig, de Thai League 1 en de V.League 1.</p></div></li><li><time datetime="2026-12-07">7 dec</time><div><b><span class="k device">Apparaten</span>In de browser</b><p>Ralenti werkt op een computer, een iPhone en een Android-telefoon, zonder iets te installeren.</p></div></li><li><time datetime="2026-12-06">6 dec</time><div><b><span class="k comp">Competities</span>De Europese bekers en de Nations League</b><p>Champions League, Europa League en Conference League.</p></div></li><li><time datetime="2026-12-05">5 dec</time><div><b><span class="k device">Apparaten</span>Eerste versie, op Android TV</b><p>De samenvattingen van 9 competities, uit een dertigtal officiële YouTube-kanalen.</p></div></li></ul></details>
   </section>
 
   <section id="ralenti">
@@ -400,23 +731,86 @@
     </div>
   </section>
 </main>
-
-<footer>
-  <div class="wrap">Ralenti · <a href="../web/">ralenti.app/web</a> · <a href="../nouveautes/">Wat is er nieuw</a> · <a href="../nl/vpn/">VPN</a> · <a href="../nl/a-propos/">Over Ralenti</a> · <a href="../nl/mentions-legales/">Juridische informatie</a> · <a href="../nl/confidentialite/">Privacy</a> · <a href="https://github.com/atchoupitchou/ralenti">broncode</a> · Lettertypen Big Shoulders en Barlow onder de SIL Open Font License</div>
-</footer>
+<div class="sg-box" data-v="t-8ceee886ea" data-thanks="Bedankt! We bekijken elk voorstel." data-error="Versturen is niet gelukt. Probeer het zo nog eens." data-sending="Bezig met versturen…"><p class="sg-line"><button type="button" class="sg-open" aria-haspopup="dialog">Een vertaalfout? Stel iets beters voor</button></p><dialog class="sg" aria-labelledby="sg-t" lang="nl">
+  <form method="dialog" novalidate>
+    <div class="sg-head"><h2 id="sg-t">Een betere vertaling voorstellen</h2><button type="button" class="sg-x" aria-label="Sluiten">×</button></div>
+    <label>De huidige tekst (optioneel)<textarea name="current" dir="auto" maxlength="500" rows="2"></textarea></label>
+    <label>Jouw versie<textarea name="yours" dir="auto" maxlength="500" rows="3" required></textarea></label>
+    <label class="sg-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <div class="sg-ts"></div>
+    <div class="sg-foot"><button type="submit" class="sg-send">Versturen</button><p class="sg-note">Geen account of e-mail nodig.</p></div>
+    <p class="sg-msg" role="status" aria-live="polite"></p>
+  </form>
+</dialog></div>
 <script>
-  // On a phone, the language button opens and closes the list; a tap elsewhere or Escape closes it.
-  (function () {
-    var pick = document.querySelector(".lang-pick"), btn = pick.querySelector(".lang-btn");
-    function set(open) { pick.classList.toggle("open", open); btn.setAttribute("aria-expanded", open); }
-    btn.addEventListener("click", function (e) { e.stopPropagation(); set(!pick.classList.contains("open")); });
-    document.addEventListener("click", function (e) { if (!pick.contains(e.target)) set(false); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && pick.classList.contains("open")) { set(false); btn.focus(); } });
-  })();
-  // A language picked in the header is kept for the next visit to the root.
-  document.querySelectorAll("nav.langs a").forEach(a => a.addEventListener("click", () => {
-    try { localStorage.setItem("lang", a.hreflang); } catch (e) {}
-  }));
+(function () {
+  // The suggestion form (suggest.py): opens on the page, sends to https://api.ralenti.app/suggest with a Turnstile token.
+  var box = document.querySelector(".sg-box");
+  if (!box) return;
+  var d = box.querySelector("dialog.sg"), f = d.querySelector("form");
+  var open = box.querySelector(".sg-open"), msg = f.querySelector(".sg-msg"), send = f.querySelector(".sg-send");
+  var key = "0x4AAAAAAGqy7wAf6IpQQb4U", widget = null, token = "", waiting = null;
+  function turnstile() {  // loaded once, when the form first opens
+    if (!key || widget !== null) return;
+    widget = "";
+    window.sgTurnstile = function () {
+      widget = window.turnstile.render(f.querySelector(".sg-ts"), { sitekey: key, appearance: "interaction-only",
+        language: document.documentElement.lang,
+        callback: function (t) { token = t; if (waiting) { var w = waiting; waiting = null; w(); } },
+        "expired-callback": function () { token = ""; },
+        "error-callback": function () { token = ""; if (waiting) { var w = waiting; waiting = null; w(); } } });
+    };
+    var s = document.createElement("script");
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=sgTurnstile&render=explicit"; s.async = true;
+    document.head.appendChild(s);
+  }
+  window.sgOpen = function () {
+    var g = window.getSelection && window.getSelection(), sel = "";  // the text as written, not as the titles' capitals show it
+    if (g && g.rangeCount && !g.isCollapsed) sel = g.getRangeAt(0).cloneContents().textContent.replace(/\s+/g, " ").trim().slice(0, 500);
+    if (sel && !f.current.value) f.current.value = sel;
+    msg.textContent = ""; msg.removeAttribute("data-ok"); msg.removeAttribute("data-err");
+    f.hidden = false; send.disabled = false;
+    if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+    turnstile();
+    (sel ? f.yours : f.current).focus();
+  };
+  if (open) open.addEventListener("click", window.sgOpen);
+  d.querySelector(".sg-x").addEventListener("click", function () { d.close ? d.close() : d.removeAttribute("open"); });
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!f.yours.value.trim()) { f.yours.focus(); return; }
+    send.disabled = true; send.setAttribute("aria-busy", "true");  // the wait for Turnstile and the Worker can take seconds
+    var label = send.textContent; send.textContent = box.dataset.sending;
+    var go = function () {
+      fetch("https://api.ralenti.app/suggest", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+        page: location.origin + location.pathname, lang: document.documentElement.lang, current: f.current.value.trim(),
+        proposal: f.yours.value.trim(), website: f.website.value, token: token, v: box.dataset.v || "" }) })
+        .then(function (r) { if (!r.ok) throw r.status;
+          msg.textContent = box.dataset.thanks; msg.setAttribute("data-ok", ""); msg.removeAttribute("data-err");
+          f.current.value = ""; f.yours.value = ""; token = "";
+          if (window.turnstile && widget) window.turnstile.reset(widget); })
+        .catch(function () {
+          msg.textContent = box.dataset.error; msg.setAttribute("data-err", ""); msg.removeAttribute("data-ok");
+          token = ""; if (window.turnstile && widget) window.turnstile.reset(widget); })
+        .then(function () { send.disabled = false; send.removeAttribute("aria-busy"); send.textContent = label; });
+    };
+    if (token || !key || !window.turnstile) go(); else { waiting = go; setTimeout(function () { if (waiting) { waiting = null; go(); } }, 8000); }
+  });
+})();
+</script>
+<footer class="ft"><div class="wrap">
+<div class="ft-top"><a class="ft-brand" href="../nl/" lang="en" translate="no" dir="ltr">Ralenti</a><p>Alle samenvattingen van jouw wedstrijden, op één plek. Gratis, zonder reclame, zonder account.</p></div>
+<nav class="ft-cols" aria-label="Voettekst">
+<div><h3>Kijken</h3><a href="../web/">In de browser</a><a href="../nl/#installer">Op mijn tv</a><a href="../nl/#i-phone">Op mijn telefoon</a><a href="../nl/vpn/pays/">Wat er in jouw land speelt</a></div>
+<div><h3>Ontdekken</h3><a href="../nl/match/">Alle competities</a><a href="../nl/match/#football">Voetbal</a><a href="../nl/match/#basket">Basketbal</a><a href="../nl/match/#mma">MMA</a><a href="../nl/match/#chercher">Een club zoeken</a></div>
+<div><h3>Ralenti</h3><a href="../nl/#nouveautes">Wat is er nieuw <span class="ft-b">Beta</span></a><a href="../nouveautes/">Versienotities</a><a href="../nl/a-propos/">Over Ralenti</a><a href="../nl/vpn/">Ralenti &amp; VPN</a></div>
+<div><h3>Meedoen</h3><a href="https://github.com/atchoupitchou/ralenti/issues">Een vraag, een fout?</a><a href="#" onclick="if(window.sgOpen){sgOpen();return false}">Een betere vertaling voorstellen</a><a href="https://github.com/atchoupitchou/ralenti">Lees de code op GitHub</a><a href="https://www.threads.com/@ralenti.app" target="_blank" rel="noopener">Volg Ralenti op Threads</a></div>
+</nav>
+<div class="ft-bot"><span>Ralenti verzamelt de video’s die competities en zenders op YouTube zetten; het host er geen enkele. Geen band met een competitie, club, zender of YouTube.</span>
+<span class="ft-legal"><a href="../nl/mentions-legales/">Juridische informatie</a> · <a href="../nl/confidentialite/">Privacy</a> · <a href="../nl/sources/">Gegevensbronnen</a> · <a href="../nl/licences/">Licenties</a><span class="ft-v" data-t="versie {v}" hidden></span><script>fetch("../version.json").then(function(r){return r.ok?r.json():null}).then(function(v){var s=document.querySelector(".ft-v");if(v&&v.version&&s){s.textContent=" · "+s.getAttribute("data-t").replace("{v}",v.version);s.hidden=false}}).catch(function(){})</script></span></div>
+</div></footer>
+
+<script>
   // Picking another device shows its button and its steps, here and on the next visit.
   document.querySelectorAll("[data-dev]").forEach(a => a.addEventListener("click", e => {
     e.preventDefault();
@@ -424,11 +818,29 @@
     const more = a.closest("details"); if (more) more.open = false;
     try { localStorage.setItem("device", a.dataset.dev); } catch (x) {}
   }));
+  // The foot's « Sur mon téléphone » (…#i-phone): the phone's steps, whatever the visitor's device.
+  function toPhone() {
+    if (location.hash !== "#i-phone") return;
+    document.documentElement.setAttribute("data-device", "phone");
+    document.getElementById("installer").scrollIntoView();
+  }
+  toPhone(); addEventListener("hashchange", toPhone);
   // The version on offer, from the file the app itself checks.
   fetch("../version.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(v => {
     if (v && v.version) document.querySelectorAll(".version").forEach(s => s.textContent =
       "Versie {v} · {n} MB".replace("{v}", v.version).replace("{n}", Math.round(v.size / 1e6)));
   }).catch(() => {});
+  // Each block shows as it comes on screen, the ones side by side a little after each other (90 ms a step, at most 4).
+  if (document.documentElement.classList.contains("mo")) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), {rootMargin: "0px 0px -8% 0px"});
+    const rank = list => list.forEach((el, i) => { el.style.setProperty("--i", Math.min(i, 4)); io.observe(el); });
+    document.querySelectorAll("main > section").forEach(s => {
+      rank([...s.children]);
+      s.querySelectorAll(".cards, .pair, .three, .sports").forEach(g => rank([...g.querySelectorAll(":scope > .card, :scope > figure, :scope > .sport, :scope > .side > .sport")]));
+    });
+  }
 </script>
 </body>
 </html>

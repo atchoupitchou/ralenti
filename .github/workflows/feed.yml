@@ -26,7 +26,7 @@ permissions:
 jobs:
   crawl:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20  # a change to the shared stylesheet resends every page to R2 and purges them all (~10 min, 14 Dec 2026)
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -40,11 +40,17 @@ jobs:
             git show FETCH_HEAD:highlights.db > backend/data/highlights.db
             # The install pages last purged from Cloudflare's cache (git tree of docs/install).
             git show FETCH_HEAD:site.tree > /tmp/site.tree 2>/dev/null || true
+            # The Threads account: what was posted, and the renewed token, encrypted (.github/threads_post.py).
+            git show FETCH_HEAD:threads.json > /tmp/threads.json 2>/dev/null || rm -f /tmp/threads.json
+            git show FETCH_HEAD:threads.enc > /tmp/threads.enc 2>/dev/null || rm -f /tmp/threads.enc
           fi
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Pillow, for the team pages' link previews (matches.py team_image; without it, the site's picture); boto3, for R2
+        run: pip install -q pillow boto3 || true
 
       - name: Crawl and build the feed
         working-directory: backend
@@ -57,6 +63,7 @@ jobs:
           VPN_AFF_PROTONVPN: ${{ secrets.VPN_AFF_PROTONVPN }}
           VPN_AFF_PIA: ${{ secrets.VPN_AFF_PIA }}
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+          BALLDONTLIE_KEY: ${{ secrets.BALLDONTLIE_KEY }}
         run: python -m highlights run
 
       - name: Save the state
@@ -64,8 +71,10 @@ jobs:
           mkdir /tmp/state && cp backend/data/highlights.db /tmp/state/ && cd /tmp/state
           git init -q -b state
           git -c user.name=feed-bot -c user.email=feed-bot@users.noreply.github.com commit -qm state --allow-empty
-          cp /tmp/site.tree . 2>/dev/null || true
-          git add highlights.db site.tree 2>/dev/null || git add highlights.db
+          cp /tmp/site.tree /tmp/threads.json /tmp/threads.enc . 2>/dev/null || true
+          # Each run's figures (highlights/stats.py: YouTube quota by Pacific day, duration, feed size), for the admin.
+          cp "$GITHUB_WORKSPACE/backend/data/runs.json" "$GITHUB_WORKSPACE/backend/data/index.json" . 2>/dev/null || true
+          git add highlights.db $(ls site.tree threads.json threads.enc runs.json index.json 2>/dev/null)
           git -c user.name=feed-bot -c user.email=feed-bot@users.noreply.github.com commit -qm "state $(date -u +%FT%TZ)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" state
 
@@ -76,15 +85,26 @@ jobs:
           cp -r docs/install/. site/
           # Match pages (prototype: Ligue 1), after docs/install: the script adds its sitemap to robots.txt.
           if [ -f docs/site/matches.py ] && [ -d backend/out/matches ]; then
-            python3 docs/site/matches.py --data backend/out/matches --out site
+            python3 docs/site/matches.py --data backend/out/matches --out site --posts /tmp/posts.json
           fi
           # VPN pages (what each country sees, the offers): from today's feed, never blocking the rest.
           if [ -f docs/site/vpn.py ]; then
-            python3 docs/site/vpn.py --feed site/feed.json --out site || echo "vpn pages: failed"
+            python3 docs/site/vpn.py --feed site/feed.json --out site || echo "::error title=VPN pages::vpn.py failed: the VPN pages it had not written yet answer 404 until it is fixed"
           fi
           # IndexNow: the match pages new or changed, the VPN pages once a day; never blocking.
           if [ -f docs/site/indexnow.py ]; then
             python3 docs/site/indexnow.py --site site || echo "indexnow: failed"
+          fi
+          # The match and team pages on Cloudflare R2 as well (.github/r2_sync.py, only what changed), served by the
+          # Worker cloudflare/pages on their addresses. GitHub Pages keeps them too until the switch is sure.
+          if [ -n "$R2_ACCESS_KEY_ID" ]; then
+            python3 .github/r2_sync.py --site site --report /tmp/r2.json || echo "::warning title=R2::r2_sync failed: the R2 copy of the match pages is stale (expired R2 key? renew R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY)"
+          fi
+          # The run's figures learn how much of the pages it wrote again (pages_full, for the admin); never blocking.
+          if [ -f /tmp/r2.json ] && [ -f /tmp/state/runs.json ]; then
+            ( python3 .github/run_pages.py --state /tmp/state --report /tmp/r2.json && cd /tmp/state && git add highlights.db runs.json \
+              && git -c user.name=feed-bot -c user.email=feed-bot@users.noreply.github.com commit -q --amend -m "state $(date -u +%FT%TZ)" \
+              && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" state ) || echo "run figures: not updated"
           fi
           # The latest released APK, kept next to the install guide as a fallback: once Cloudflare
           # proxies ralenti.app, ralenti.app/ralenti.apk (short URL for the TV) redirects to R2.
@@ -96,6 +116,9 @@ jobs:
           fi
         env:
           GH_TOKEN: ${{ github.token }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          CF_PURGE_TOKEN: ${{ secrets.CF_PURGE_TOKEN }}
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
@@ -145,5 +168,22 @@ jobs:
           PY
           # Remember it: the next runs skip the purge until docs/install changes again.
           cd /tmp/state && echo "$tree" > site.tree && git add site.tree
+          git -c user.name=feed-bot -c user.email=feed-bot@users.noreply.github.com commit -q --amend -m "state $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" state
+
+      # Threads (@ralenti.app): the big games' highlights, after the deploy so that the link works. Posts only
+      # when the repository variable THREADS_ENABLED is 1; never blocks the feed.
+      - name: Threads
+        continue-on-error: true
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_ENABLED: ${{ vars.THREADS_ENABLED }}
+          # Lifts, once, a stop older than this Paris date and hour (threads_post.py); empty: a stop stays.
+          THREADS_RESTART: "2026-12-20 14:00"
+        run: |
+          if [ ! -f /tmp/posts.json ]; then echo "no match pages"; exit 0; fi
+          python3 .github/threads_post.py --posts /tmp/posts.json --feed site/feed.json --state /tmp/state
+          cd /tmp/state && git add $(ls threads.json threads.enc 2>/dev/null) 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
           git -c user.name=feed-bot -c user.email=feed-bot@users.noreply.github.com commit -q --amend -m "state $(date -u +%FT%TZ)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" state

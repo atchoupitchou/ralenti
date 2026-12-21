@@ -1,0 +1,21 @@
+name = "ralenti-suggest"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+
+# Translation suggestions from the site's pages (scope's perimetre/propositions/2026-12-11-suggestions-traduction.md):
+# POST api.ralenti.app/suggest, read on Mondays by GET api.ralenti.app/suggest/export. Its own address, as
+# geo.ralenti.app: our tokens may create a Worker's domain, not a route on ralenti.app.
+routes = [{ pattern = "api.ralenti.app", custom_domain = true }]
+
+# The suggestions: one Durable Object with its own SQLite database (part of Workers, free at this volume).
+[[durable_objects.bindings]]
+name = "BOX"
+class_name = "Suggestions"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Suggestions"]
+
+# Secrets (wrangler secret put): TURNSTILE_SECRET, EXPORT_KEY (~/.config/ralenti/suggest.key).

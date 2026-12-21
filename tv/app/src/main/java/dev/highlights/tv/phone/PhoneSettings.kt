@@ -1,5 +1,6 @@
 package dev.highlights.tv.phone
 
+import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -21,6 +22,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
@@ -46,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
+import dev.highlights.tv.ui.caps
 import dev.highlights.tv.BuildConfig
 import dev.highlights.tv.R
 import dev.highlights.tv.UiState
@@ -63,6 +66,7 @@ import dev.highlights.tv.data.CUSTOM
 import dev.highlights.tv.data.PRESETS
 import dev.highlights.tv.data.PresetPlan
 import dev.highlights.tv.data.presetLeagues
+import dev.highlights.tv.data.presetCountry
 import dev.highlights.tv.data.gamesPerWeek
 import dev.highlights.tv.ui.presetName
 import dev.highlights.tv.ui.presetHint
@@ -75,6 +79,11 @@ import dev.highlights.tv.ui.Muted
 import dev.highlights.tv.ui.Panel
 import dev.highlights.tv.ui.fmtLabel
 import dev.highlights.tv.ui.languagesOf
+import dev.highlights.tv.ui.LangChoice
+import dev.highlights.tv.ui.langFlag
+import dev.highlights.tv.ui.appLangChoices
+import dev.highlights.tv.ui.vidLangChoices
+import dev.highlights.tv.ui.pickAppLang
 import dev.highlights.tv.ui.leaguesOf
 import dev.highlights.tv.ui.sportEmoji
 import androidx.compose.foundation.border
@@ -137,11 +146,9 @@ fun LengthChips(selected: String, onPick: (String) -> Unit) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun LanguageChips(languages: List<Pair<String, String>>, selected: String, onPick: (String) -> Unit) {
+fun LanguageChips(choices: List<LangChoice>, selected: String?, onPick: (String?) -> Unit) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        languages.forEach { (code, name) ->
-            PChip(selected == code, name, { onPick(code) }, leading = LANG_FLAGS[code]?.let { flag(it) })
-        }
+        choices.forEach { c -> PChip(selected == c.code, c.label, { onPick(c.code) }, leading = langFlag(c.flagOf)) }
     }
 }
 
@@ -149,11 +156,25 @@ fun LanguageChips(languages: List<Pair<String, String>>, selected: String, onPic
 @OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
 @Composable
 fun PhoneSettings(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onBack: () -> Unit,
-                  onCheckUpdate: () -> Unit, onUpdate: () -> Unit) {
+                  onCheckUpdate: () -> Unit, onUpdate: () -> Unit, toSpoilers: Boolean = false) {
     val p = state.prefs
+    // From the home's « Spoiler-free » pill: down to that setting (lazy items: scroll until it is laid out).
+    val list = androidx.compose.foundation.lazy.rememberLazyListState()
+    // Below the sticky header (status bar + 56 dp), not under it.
+    val headerPx = with(androidx.compose.ui.platform.LocalDensity.current) {
+        (WindowInsets.statusBars.getTop(this) + 64.dp.roundToPx())
+    }
+    androidx.compose.runtime.LaunchedEffect(toSpoilers) {
+        if (!toSpoilers) return@LaunchedEffect
+        repeat(20) {
+            list.layoutInfo.visibleItemsInfo.firstOrNull { it.key == "spoilers" }?.let { list.animateScrollToItem(it.index, -headerPx); return@LaunchedEffect }
+            if (!list.canScrollForward) return@LaunchedEffect
+            list.scrollBy(600f)
+        }
+    }
     val leagues = leaguesOf(state)
     val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-    LazyColumn(Modifier.fillMaxSize(),
+    LazyColumn(Modifier.fillMaxSize(), state = list,
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = bottom + 24.dp),
         verticalArrangement = Arrangement.spacedBy(26.dp)) {
         stickyHeader {
@@ -197,28 +218,29 @@ fun PhoneSettings(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onBack: ()
             }
         }
         item {
+            val ctx = LocalContext.current
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                PSectionTitle(stringResource(R.string.fav_length), stringResource(R.string.fav_length_h))
-                LengthChips(p.format) { f -> update { it.copy(format = f) } }
+                PSectionTitle(stringResource(R.string.app_lang), null)
+                LanguageChips(appLangChoices(), p.appLang) { c -> if (c != p.appLang) pickAppLang(ctx, c, update) }
             }
         }
         item {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                PSectionTitle(stringResource(R.string.fav_lang), stringResource(R.string.fav_lang_h))
-                LanguageChips(languagesOf(state), p.language) { l -> update { it.copy(language = l) } }
+                PSectionTitle(stringResource(R.string.vid_lang), null)
+                LanguageChips(vidLangChoices(state), p.language) { c -> update { it.copy(language = c) } }
             }
         }
         item {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                PSectionTitle(stringResource(R.string.only_here), stringResource(if (p.onlyHere) R.string.mode_local_h else R.string.mode_intl_h))
+                PSectionTitle(stringResource(R.string.country_what), stringResource(if (p.onlyHere) R.string.switch_mine_h else R.string.switch_all_h))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    PChip(p.onlyHere, stringResource(R.string.only_here_on), { update { it.copy(onlyHere = true) } },
+                    PChip(p.onlyHere, stringResource(R.string.switch_mine), { update { it.copy(onlyHere = true) } },
                         leading = state.country?.let { flag(it) } ?: "📍")
-                    PChip(!p.onlyHere, stringResource(R.string.only_here_off), { update { it.copy(onlyHere = false) } }, leading = "🌍")
+                    PChip(!p.onlyHere, stringResource(R.string.switch_all), { update { it.copy(onlyHere = false) } }, leading = "🌍")
                 }
             }
         }
-        item {
+        item(key = "spoilers") {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 PSectionTitle(stringResource(R.string.spoilers), stringResource(R.string.spoilers_h))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -326,61 +348,6 @@ internal fun RoundIcon(icon: ImageVector, label: String?, enabled: Boolean = tru
     }
 }
 
-/** First run: what Ralenti is, then the four choices on one page to scroll, and a button that stays. */
-@Composable
-fun PhoneOnboarding(state: UiState, update: ((Prefs) -> Prefs) -> Unit, onDone: () -> Unit) {
-    val p = state.prefs
-    Column(Modifier.fillMaxSize()) {
-        LazyColumn(Modifier.weight(1f).fillMaxWidth(),
-            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(28.dp)) {
-            item {
-                Column(Modifier.statusBarsPadding().padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Logo(34.dp)
-                    Spacer(Modifier.height(8.dp))
-                    Text(stringResource(R.string.intro_title).uppercase(), fontFamily = Condensed, fontWeight = FontWeight.ExtraBold,
-                        fontSize = 34.sp, lineHeight = 36.sp, color = Color.White)
-                    Text(stringResource(R.string.intro_sub), color = Muted, fontSize = 16.sp)
-                }
-            }
-            item {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    PSectionTitle(stringResource(R.string.onb_leagues_t), stringResource(R.string.onb_leagues_h))
-                    PresetChips(state) { k -> update { it.copy(preset = k) } }
-                }
-            }
-            item {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    PSectionTitle(stringResource(R.string.onb_length_t), stringResource(R.string.onb_length_h))
-                    LengthChips(p.format) { f -> update { it.copy(format = f) } }
-                }
-            }
-            item {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    PSectionTitle(stringResource(R.string.onb_lang_t), stringResource(R.string.onb_lang_h))
-                    LanguageChips(languagesOf(state), p.language) { l -> update { it.copy(language = l) } }
-                }
-            }
-            item {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    PSectionTitle(stringResource(R.string.mode_t),
-                        stringResource(if (p.onlyHere) R.string.mode_local_h else R.string.mode_intl_h))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        PChip(p.onlyHere, stringResource(R.string.only_here_on), { update { it.copy(onlyHere = true) } }, leading = "📍")
-                        PChip(!p.onlyHere, stringResource(R.string.only_here_off), { update { it.copy(onlyHere = false) } }, leading = "🌍")
-                    }
-                }
-            }
-        }
-        Column(Modifier.fillMaxWidth().background(Panel).navigationBarsPadding().padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            PButton(stringResource(R.string.start_watching), onDone, Modifier.fillMaxWidth(), enabled = p.leagues.isNotEmpty())
-            if (p.leagues.isEmpty()) Text(stringResource(R.string.pick_one_league), color = Muted, fontSize = 13.sp,
-                modifier = Modifier.align(Alignment.CenterHorizontally))
-        }
-    }
-}
-
 /** Which clubs of one league the lists show: All, None, then each club to tick. Saved at once. */
 @OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
 @Composable
@@ -429,7 +396,7 @@ private fun PresetChips(state: UiState, onPick: (String) -> Unit) {
         }
     }
     val plan = if (p.preset == CUSTOM) PresetPlan(p.customLeagues.ifEmpty { p.leagues }.filter { it in names }, emptyList())
-        else presetLeagues(p.preset, state.allFeed)
+        else presetLeagues(p.preset, state.allFeed, p.presetCountry)
     val home = plan.added.mapNotNull { names[it] }.takeIf { it.isNotEmpty() }
         ?.let { stringResource(R.string.preset_home, it.joinToString(", ")) }
     Text(listOfNotNull(stringResource(presetHint(p.preset)), home).joinToString(" "), color = Muted, fontSize = 14.sp)

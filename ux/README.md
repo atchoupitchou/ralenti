@@ -31,6 +31,14 @@ Devant chaque écran, procède en deux temps :
      états « chargement », « vide » et « erreur » sont dessinés eux aussi.
    - **Cohérence** : mêmes composants, mêmes couleurs, mêmes mots d'un écran à l'autre et d'un
      appareil à l'autre.
+   - **Notre texte face à l'image d'à côté** : sur chaque carte, lis notre texte puis la
+     vignette. L'ordre des équipes, les noms, le score, la langue et la date doivent dire la
+     même chose. Si la vignette dit « Lakers @ Timberwolves » et la carte « Timberwolves –
+     Lakers », l'œil lit l'affiche à l'envers (l'utilisateur, 17 décembre 2026).
+   - **Les usages de chaque sport** : écris un match comme l'écrivent ses fans et ses
+     diffuseurs. En NBA, l'équipe qui se déplace s'écrit d'abord, avec « @ » ; au foot,
+     l'équipe qui reçoit d'abord, avec un tiret ; au tennis, l'ordre du tableau. À chaque
+     nouveau sport ou nouvelle ligue, cherche ses usages avant de juger.
 
 Fais tes remarques ou tes suggestions franchement, chacune rattachée à l'intention de l'écran :
 « cet écran veut faire X ; tel détail l'en empêche ; je propose Y ». Quand l'intention même te
@@ -87,6 +95,22 @@ Pour chaque parcours, note :
 - la lisibilité à 3 mètres sur TV : taille des textes, contraste, focus visible ;
 - les temps d'attente, les écrans vides, les sauts et les clignotements ;
 - les écarts entre appareils pour un même parcours.
+
+## La cohérence entre les trois interfaces
+
+Android TV, `/tv` et `/web` doivent rester cohérents dans le style et dans le sens. Depuis le
+10 décembre 2026, Android TV n'est plus la référence dont les autres se rapprochent : une bonne
+idée peut naître dans n'importe laquelle des trois. Les mots de l'utilisateur : « il va arriver
+que certaines bonnes idées soient appliquées dans Android TV ou dans /tv ou /web et je compte sur
+ux ou orchestre pour vérifier cela. »
+
+À chaque revue, et à chaque fois qu'android ou web annonce un changement visible fait dans une
+seule interface :
+- dis si le changement est une bonne idée à porter dans les autres, ou un écart à corriger ;
+- s'il faut le porter, propose-le à l'utilisateur comme une trouvaille ordinaire, puis passe-le
+  à l'agent concerné et préviens l'orchestrateur (`hc send t1z`) ;
+- quand Android et le web diffèrent, ne donne pas raison à Android par défaut : garde la version
+  la plus claire.
 
 ## Les textes traduits
 

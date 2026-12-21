@@ -10,4 +10,10 @@
     <locale android:name="pt-BR" />
     <locale android:name="th" />
     <locale android:name="vi" />
+    <locale android:name="ja" />
+    <locale android:name="nl" />
+    <locale android:name="tr" />
+    <locale android:name="el" />
+    <locale android:name="ar" />
+    <locale android:name="zh-Hant" />
 </locale-config>

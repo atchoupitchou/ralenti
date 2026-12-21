@@ -2,6 +2,7 @@ package dev.highlights.tv.phone
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -43,6 +44,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.pluralStringResource
+import dev.highlights.tv.ui.caps
 import dev.highlights.tv.ui.hiddenCount
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -65,13 +67,16 @@ import dev.highlights.tv.data.formatDuration
 import dev.highlights.tv.ui.Accent
 import dev.highlights.tv.ui.Bg
 import dev.highlights.tv.ui.Condensed
+import dev.highlights.tv.ui.Scoreboard
 import dev.highlights.tv.ui.Logo
 import dev.highlights.tv.ui.Muted
+import dev.highlights.tv.ui.PanelHi
 import dev.highlights.tv.ui.Panel
 import dev.highlights.tv.ui.Pill
 import dev.highlights.tv.ui.SpoilerArt
 import dev.highlights.tv.ui.ago
 import dev.highlights.tv.ui.matchDate
+import dev.highlights.tv.ui.gameLine
 import dev.highlights.tv.ui.clubsSummary
 import dev.highlights.tv.ui.dayLabel
 import dev.highlights.tv.ui.roundLabel
@@ -92,33 +97,31 @@ import java.util.Locale
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, onRefresh: () -> Unit,
-              onUpdate: () -> Unit, onClubs: (String) -> Unit = {}, onLocal: (Boolean) -> Unit = {}) {
+              onUpdate: () -> Unit, onClubs: (String) -> Unit = {}, onLocal: (Boolean) -> Unit = {},
+              onSpoilers: () -> Unit = onSettings, welcome: Boolean = false, onWelcomeOk: () -> Unit = {}) {
     val ctx = LocalContext.current
     val feed = state.feed
     val prefs = state.prefs
     var leagueKey by rememberSaveable { mutableStateOf<String?>(null) }
-    var fmt by rememberSaveable { mutableStateOf<String?>(null) }
     if (leagueKey != null && leagueKey !in prefs.leagues) leagueKey = null
 
     val leagues = remember(feed) { feed?.leagues.orEmpty().associateBy { it.key } }
     val followed = prefs.leagues.mapNotNull { leagues[it] }
-    val days = remember(feed, prefs, state.country, leagueKey, fmt) {
+    val days = remember(feed, prefs, state.country, leagueKey) {
         if (feed == null) return@remember emptyList()
         val stats = Ranking.statsIndex(feed)
         feed.matches
             .filter { if (leagueKey == null) it.league in prefs.leagues else it.league == leagueKey }
             .filter { it.passes(prefs.clubs) }
             .mapNotNull { m ->
-                val vs = if (fmt == null) m.videos else m.videos.filter { it.fmt == fmt }
-                if (vs.isEmpty()) null
-                else m to Ranking.rankedVideos(m.copy(videos = vs), prefs.copy(format = fmt ?: prefs.format), state.country, stats).first()
+                if (m.videos.isEmpty()) null else m to Ranking.rankedVideos(m, prefs, state.country, stats).first()
             }
             // All leagues: by day. One league: by matchday (cup round, NBA week or series).
             .groupBy { if (leagueKey == null) "day-" + dayKey(it.first.date) else groupKey(it.first) }.toList()
             .map { (k, g) -> k to (if (leagueKey == null) g else byTier(g)) }
     }
     // A week of the feed, or a league's latest round, then more on demand.
-    var chunks by rememberSaveable(leagueKey, fmt) { mutableIntStateOf(1) }
+    var chunks by rememberSaveable(leagueKey) { mutableIntStateOf(1) }
     val newest = days.firstOrNull()?.second?.first()?.first?.date
     val shown = when {
         newest == null -> days
@@ -134,16 +137,11 @@ fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, o
                 verticalAlignment = Alignment.CenterVertically) {
                 Logo(28.dp)
                 Spacer(Modifier.weight(1f))
-                // International: where YouTube places us and whether a VPN is on. Local stays light.
-                if (!prefs.onlyHere) state.country?.let { cc ->
-                    Text("${flag(cc)} $cc · " + stringResource(if (state.vpnOn) R.string.vpn_state_on else R.string.vpn_state_off),
-                        color = if (state.vpnOn) Accent else Muted, fontSize = 13.sp)
-                }
-                // Local or international: one tap switches, as on the TV.
+                // Where YouTube places us (VPN included), always; then my country or everywhere, one tap.
+                state.country?.let { cc -> Text("📍 ${flag(cc)} $cc", color = if (state.vpnOn) Accent else Muted, fontSize = 13.sp) }
                 Spacer(Modifier.width(8.dp))
-                PChip(false, if (prefs.onlyHere) stringResource(R.string.only_here_on) else stringResource(R.string.only_here_off),
-                    { onLocal(!prefs.onlyHere) },
-                    leading = if (prefs.onlyHere) state.country?.let { flag(it) } ?: "📍" else "🌍")
+                PChip(false, stringResource(if (prefs.onlyHere) R.string.switch_mine else R.string.switch_all),
+                    { onLocal(!prefs.onlyHere) }, leading = if (prefs.onlyHere) "🟠" else "🟢")
                 Box(Modifier.size(48.dp).clip(CircleShape).clickable(onClick = onSettings), contentAlignment = Alignment.Center) {
                     Icon(Icons.Default.Settings, stringResource(R.string.settings), tint = Color.White, modifier = Modifier.size(22.dp))
                 }
@@ -165,26 +163,37 @@ fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, o
                 }
             }
         }
+        // First run (0.20): what was chosen, once, with the way to add more.
+        if (welcome) item(key = "welcome") {
+            Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)
+                .background(Panel, RoundedCornerShape(14.dp)).padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(pluralStringResource(R.plurals.welcome_ready, followed.size, followed.size), color = Color.White, fontSize = 14.sp)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    PButton("+ " + stringResource(R.string.add_leagues), onSettings)
+                    PButton(stringResource(R.string.welcome_ok), onWelcomeOk, primary = false)
+                }
+            }
+        }
         // Pinned while scrolling: the two filters.
         stickyHeader {
             Column(Modifier.fillMaxWidth().background(Bg).padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    // Spoiler-free on: said first, else the plain thumbnails look like they don't load (UX);
+                    // the header has no room left on a phone. A tap opens the setting.
+                    if (prefs.spoilerFree) item { PChip(false, stringResource(R.string.spoiler_free), onSpoilers, leading = "🙈") }
                     item { PChip(leagueKey == null, stringResource(R.string.tab_all), { leagueKey = null }) }
                     items(followed, key = { it.key }) { lg ->
                         PChip(leagueKey == lg.key, lg.name, { leagueKey = if (leagueKey == lg.key) null else lg.key },
                             leading = sportEmoji(lg.sport))
                     }
+                    // Always there, after the leagues (0.20).
+                    item(key = "add") { AddChip(stringResource(R.string.add_leagues), onSettings) }
                 }
                 // A fresh row per league: the Teams chip comes in first and must start on screen.
                 key(leagueKey) { LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     // In a league: which clubs to show, first.
                     leagueKey?.let { leagues[it] }?.takeIf { it.teams.isNotEmpty() }?.let { lg ->
                         item(key = "clubs") { PChip(lg.key in prefs.clubs, ctx.clubsSummary(lg, prefs.clubs), { onClubs(lg.key) }) }
-                    }
-                    val tabs = listOf(null to R.string.tab_all, "short" to R.string.tab_short,
-                        "extended" to R.string.tab_extended, "condensed" to R.string.tab_condensed)
-                    items(tabs, key = { it.first ?: "all" }) { (f, label) ->
-                        PChip(fmt == f, stringResource(label), { fmt = f })
                     }
                 } }
             }
@@ -215,12 +224,25 @@ fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, o
         shown.forEach { (day, games) ->
             item(key = day) {
                 val first = games.first().first
-                Text((if (leagueKey == null) ctx.dayLabel(first.date) else ctx.roundLabel(first, leagues[first.league])).uppercase(), fontFamily = Condensed, fontWeight = FontWeight.ExtraBold,
+                Text((if (leagueKey == null) ctx.dayLabel(first.date) else ctx.roundLabel(first, leagues[first.league])).caps(), fontFamily = Condensed, fontWeight = FontWeight.ExtraBold,
                     fontSize = 18.sp, color = Color.White, letterSpacing = 0.6.sp,
                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 18.dp, bottom = 6.dp))
             }
             items(games, key = { it.first.id }) { (m, v) ->
                 GameRow(m, v, leagues[m.league], state, showLeague = leagueKey == null) { onOpen(m) }
+            }
+            // After the first day: the competitions not followed, a few by name (0.20).
+            if (leagueKey == null && day == shown.first().first) {
+                val others = feed?.leagues.orEmpty().filter { it.key !in prefs.leagues }.sortedBy { it.sport != followed.firstOrNull()?.sport }
+                if (others.isNotEmpty()) item(key = "more") {
+                    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).clip(RoundedCornerShape(14.dp))
+                        .border(1.dp, PanelHi, RoundedCornerShape(14.dp)).clickable(onClick = onSettings).padding(14.dp)) {
+                        Text(pluralStringResource(R.plurals.more_leagues_n, others.size, others.size), color = Color.White,
+                            fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                        Text(others.take(3).joinToString(" · ") { it.name }, color = Muted, fontSize = 13.sp, maxLines = 1,
+                            overflow = TextOverflow.Ellipsis)
+                    }
+                }
             }
         }
         if (shown.size < days.size) item(key = "older") {
@@ -257,10 +279,13 @@ private fun GameRow(m: Match, v: Video, league: League?, state: UiState, showLea
                     Text(league.name, color = Muted, fontSize = 12.sp, maxLines = 1)
                 }
             }
-            Text("${m.home} – ${m.away}", fontFamily = Condensed, fontWeight = FontWeight.ExtraBold, fontSize = 19.sp,
+            Text(dev.highlights.tv.ui.versus(m, "–", short = true), fontFamily = Scoreboard, fontWeight = FontWeight.ExtraBold, fontSize = 19.sp,
                 color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 21.sp)
             val versions = if (m.videos.size > 1) " · " + stringResource(R.string.versions_n, m.videos.size) else ""
-            Text("${src?.short ?: src?.name ?: v.src} · ${ctx.matchDate(m)}$versions", color = Muted, fontSize = 12.sp,
+            // The channel isolated, as on the TV: « CANAL+ » would read « +CANAL » inside an Arabic line (UX).
+            // Tennis: the round and the draw where the channel would be, « Quart de finale · Dames » (UX).
+            val who = ctx.gameLine(m) ?: "\u2068${src?.short ?: src?.name ?: v.src}\u2069"
+            Text("$who · ${ctx.matchDate(m)}$versions", color = Muted, fontSize = 12.sp,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }

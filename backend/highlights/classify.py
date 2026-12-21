@@ -21,7 +21,8 @@ from .teams import EUROPE, NATIONS, TEAMS
 
 
 _AR_FOLD = str.maketrans({"\u0649": "\u064a", "\u0629": "\u0647", "\u0671": "\u0627"})
-_W = "a-z0-9\u03b1-\u03c9\u0621-\u064a\u0e01-\u0e4e"  # word characters, for whole-word matching
+_JA = "\u3041-\u3096\u30a1-\u30fa\u30fc\u4e00-\u9fff"  # kana, the long-vowel mark, kanji
+_W = "a-z0-9\u03b1-\u03c9\u0621-\u064a\u0e01-\u0e4e" + _JA  # word characters, for whole-word matching
 
 
 def normalize(text: str) -> str:
@@ -36,7 +37,13 @@ def normalize(text: str) -> str:
     text = text.replace("\u0640", "").translate(_AR_FOLD)
     # Thai letters are kept too, but not ฯ and ๆ (abbreviation and repeat marks: "แมนฯ ซิตี").
     # Greek letters are kept (Greek Super League titles), without their accents.
-    text = re.sub(r"[^a-z0-9\u03b1-\u03c9\u0621-\u064a\u0e01-\u0e2e\u0e30-\u0e3a\u0e40-\u0e45\u0e47-\u0e4e]+", " ", text)
+    # Japanese is kept too (J1 titles): NFKD has already turned full-width Ｊ１ into j1 and split
+    # the voiced kana (ゼ is セ once its mark is dropped, the same in titles and aliases). Japanese
+    # has no spaces: one goes where it meets Latin letters or digits (アントラーズvsＦＣ町田).
+    text = re.sub(rf"[^a-z0-9\u03b1-\u03c9\u0621-\u064a\u0e01-\u0e2e\u0e30-\u0e3a\u0e40-\u0e45\u0e47-\u0e4e{_JA}]+", " ", text)
+    # "vs" right after a Japanese name is glued to a Latin one after it: マリノスvsＦＣ東京.
+    text = re.sub(rf"(?<=[{_JA}])vs(?=[a-z0-9])", "vs ", text)
+    text = re.sub(rf"(?<=[{_JA}])(?=[a-z0-9])|(?<=[a-z0-9])(?=[{_JA}])", " ", text)
     return f" {text.strip()} "
 
 
@@ -45,9 +52,15 @@ def _phrase_re(phrases) -> re.Pattern:
     return re.compile(rf"(?<![{_W}])(" + "|".join(re.escape(a) for a in alts) + rf")(?![{_W}])")
 
 
+# The NHL and the NFL are read on their own channels only, each against its own table (north_america): « Kings »,
+# « Jets », « Giants », « Rangers », « New York » never reach the titles of the NBA's or of football's channels.
+OWN_TITLES = ("nhl", "nfl")
+
 # alias -> [(league, team_key)]; "europe" holds the cup-only clubs, "nations" the national teams.
 _ALIASES: dict[str, list[tuple[str, str]]] = {}
 for _lg, _teams in [*TEAMS.items(), ("europe", EUROPE), ("nations", NATIONS)]:
+    if _lg in OWN_TITLES:
+        continue
     for _key, (_name, _aliases) in _teams.items():
         for _a in _aliases:
             _n = normalize(_a).strip()
@@ -138,6 +151,9 @@ _REJECTS = [
     "ligue 2", "2 bundesliga", "3 liga", "serie b", "serie c", "segunda", "hypermotion",
     "laliga 2", "efl", "championship", "league one", "league two", "carabao", "fa cup",
     "coupe de france", "copa del rey", "coppa italia", "dfb pokal", "pokal",
+    # Turkish names of the cups (« Fransa Kupası », « İngiltere Lig Kupası »): no league games (Nice – Toulouse stood in
+    # Ligue 1, 20 Dec 2026); the cups we follow are named in NATIONAL
+    "kupasi", "kupa",
     "supercopa", "supercoppa", "supercup", "trophee des champions", "community shield",
     # hashtag spellings, as found in descriptions (#Ligue2BKT, #DFBPokal...)
     "ligue2", "ligue2bkt", "2bundesliga", "dfbpokal", "serieb", "laliga2", "laligahypermotion",
@@ -171,6 +187,9 @@ _REJECTS = [
     "handball", "starligue", "daikinstarligue", "liquimolystarligue", "handextra", "hand extra", "proligue",
     # women / youth / exhibition
     "women", "womens", "feminine", "femenino", "femminile", "frauen", "wsl", "liga f",
+    # the women's leagues by their own names (« Arkema Première Ligue » carried no word above: OM – Montpellier, 18 Dec 2026)
+    "arkema", "premiere ligue", "feminin", "feminines", "feminins", "femenina", "femminili", "ladies", "damen",
+    "vrouwen", "kadinlar", "frauen bundesliga", "serie a femminile", "seconde ligue", "女子",
     "u17", "u19", "u21", "u23", "primavera", "youth", "academy", "friendly", "amical",
     "amistoso", "summer league", "g league", "wnba", "preseason", "pre season",
     # not a recent game
@@ -206,7 +225,11 @@ _CUP_REJECT_RE = _phrase_re([r for r in _REJECTS if r not in set(_CUP_TERMS)] + 
 
 # Checked on the title only: Brazilian channels name these in every description.
 _TITLE_REJECT_RE = _phrase_re(["copa do brasil", "libertadores", "sul americana", "carioca",
-                               "paulistao", "copa do mundo", "eliminatorias"])
+                               "paulistao", "copa do mundo", "eliminatorias",
+                               # lists of goals across seasons or weeks, not a game (« Beşiktaş'ın Galatasaray'a
+                               # Attığı En Güzel 10 Gol », « Fenerbahçe'nin İlk 11 Haftada Attığı Tüm Goller »): scope,
+                               # 11 Dec 2026. Titles only: a game's description says « Zabarnyi'nin attığı golle ».
+                               "en guzel", "attigi", "tum goller", "all goals", "best goals"])
 
 # Clubs kept for one competition (Source.only): what they post around a game that is not the game.
 _CLUB_REJECT_RE = _phrase_re([
@@ -225,8 +248,39 @@ _HIGHLIGHT_RE = _phrase_re([
     "mac ozeti", "ozet", "genis ozet", "goller", "samenvatting", "doelpunten",
     "ملخص", "اهداف", "ملخص مباراه",
     "ไฮไลท์", "ไฮไลต์", "ไฮไลท์ฟุตบอล", "ไฮไลต์ฟุตบอล", "tom tat",
-    "match recap", "recap", "sestrih", "στιγμιοτυπα",
+    "match recap", "recap", "sestrih", "στιγμιοτυπα", "ハイライト",
+    "精華", "賽事精華", "全場賽事精華", "全場精華",  # Chinese (Taiwan): a title has no spaces, each compound is its own word
 ])
+
+# Talk around a game, on any channel (UX, the user 14 Dec 2026: Stan Sport's « MAURICIO POCHETTINO: 'We DOMINATED but
+# you NEED to score goals' 🗣️ » played as the game's highlights). A goal word alone (« goals ») does not make a title a
+# highlight then: only these words do.
+_STRONG_HIGHLIGHT_RE = _phrase_re([w for w in [
+    "highlights", "highlight", "resume", "resumes video", "resumen", "sintesi", "zusammenfassung", "temps forts",
+    "extended", "condensed", "full match", "full game", "partido completo", "match complet", "partita integrale",
+    "melhores momentos", "resumo", "compacto", "jogo completo", "mac ozeti", "ozet", "genis ozet", "samenvatting",
+    "ملخص", "ملخص مباراه", "ไฮไลท์", "ไฮไลต์", "ไฮไลท์ฟุตบอล", "ไฮไลต์ฟุตบอล", "tom tat", "match recap", "recap",
+    "sestrih", "στιγμιοτυπα", "ハイライト"]])
+# A name, a colon, then a quotation: « POCHETTINO: 'We DOMINATED…' », « Arteta : "On a…" ».
+_QUOTED_RE = re.compile(r"^[^:'\"‘’“”«»|]{2,40}\s*:\s*['\"‘“«]")
+# What the description's first line says a talk is.
+_TALK_DESC_RE = _phrase_re([
+    "speaks to the media", "speaks to the press", "spoke to the media", "spoke to the press", "press conference",
+    "post match interview", "post match press", "reacts to", "reacted to", "reflects on", "speaks after",
+    "spoke after", "speaks to", "conference de presse", "reagit", "rueda de prensa", "conferencia de prensa",
+    "declaraciones", "conferenza stampa", "pressekonferenz", "interview", "entrevista", "intervista", "roportaj",
+    "basin toplantisi", "مؤتمر صحفي",
+])
+
+
+def is_talk(title: str, first_line: str) -> bool:
+    """An interview, a press conference, a reaction: a quotation or 🗣 in the title, or a description that says
+    so, and no word of a highlight (a goal word alone is not one) in the title."""
+    norm = normalize(title)
+    if _STRONG_HIGHLIGHT_RE.search(norm):
+        return False
+    return "🗣" in title or bool(_QUOTED_RE.search(title)) or bool(_TALK_DESC_RE.search(first_line))
+
 
 # Checked on the description's first line, for official channels only (see classify).
 _DESC_HIGHLIGHT_RE = _phrase_re([
@@ -257,7 +311,7 @@ _LANG_MARKERS = {
     "nl": ["samenvatting", "doelpunten", "speeldag", "tegen", "het"],
 }
 
-FORMATS = ("short", "extended", "condensed")
+FORMATS = ("short", "extended", "condensed")  # and "full", a whole MMA bout (« Le combat entier », mma())
 MIN_DURATION = 75  # shorter is a clip, not a highlight
 
 
@@ -267,6 +321,12 @@ class Classified:
     teams: tuple[str, str]  # in title order
     fmt: str
     lang: str
+    stage: str | None = None  # tennis: the round the title names (« Quarterfinal »), checked against the draw
+    fixture: tuple | None = None  # MMA: the bout or the night found on the cards (mma.resolve): (id, kickoff, details)
+    # The NHL and the NFL (north_america), whose titles say more than the two teams:
+    md: int | None = None  # the NFL's week (« Week 15 »); its play-off round is in stage (« WILD_CARD »)
+    day: str | None = None  # the NHL's day of the game, as the title dates it (« Dec 18, 2026 »: "20261218")
+    home: str | None = None  # the home team's key: these titles put the visitors first (« Away vs. Home »)
 
 
 def season_start(now: datetime) -> int:
@@ -299,12 +359,16 @@ def detect_teams(norm: str, hint: tuple = ()) -> tuple[str, tuple[str, str]] | N
     candidates = [lg for lg, keys in per_league.items() if len(keys) >= 2]
     named = [lg for lg in KEYWORD_ONLY if _LEAGUE_KW_RE[lg].search(norm)]
     dedicated = hint[0] if len(hint) == 1 else None
+    # The sport of a dedicated channel, or named in the title, rules out the others.
+    # So does a channel whose leagues are all of one sport: beIN's « NBA Extra » (NBA and EuroLeague) titles
+    # « REAL MADRID – VALENCE », and the game is not LaLiga's (the user, 18 Dec 2026).
+    sports = {SPORT.get(lg) for lg in hint}
+    sport = SPORT.get(dedicated) if dedicated else next(iter(sports)) if len(sports) == 1 else None
+    own = set(hint) if sport and sport != "football" else {dedicated}  # there, its leagues need no keyword
     if named:
         candidates = [lg for lg in candidates if lg in named]
     else:
-        candidates = [lg for lg in candidates if lg not in KEYWORD_ONLY or lg == dedicated]
-    # The sport of a dedicated channel, or named in the title, rules out the others.
-    sport = SPORT.get(dedicated) if dedicated else None
+        candidates = [lg for lg in candidates if lg not in KEYWORD_ONLY or lg in own]
     sport = sport or ("basketball" if " basketball " in norm else "rugby" if " rugby " in norm else None)
     if sport and sport != "football":
         candidates = [lg for lg in candidates if SPORT.get(lg) == sport]
@@ -375,12 +439,256 @@ def detect_lang(norm: str, source: Source, audio_lang: str | None) -> str:
     return best if scores[best] > scores["en"] else "en"
 
 
+# « Carlos Alcaraz v Novak Djokovic Extended Highlights | Australian Open 2026 Final »: full matches, press
+# conferences, interviews and day highlights do not fit; the doubles, wheelchair and junior games do, and
+# find no singles game in the draws (build.group_matches).
+_TENNIS_RE = re.compile(r"^(?P<a>[^|]+?) v (?P<b>[^|]+?) (?:Extended )?Highlights \| Australian Open (?P<y>\d{4}) (?P<r>.+)$")
+_TENNIS_ROUNDS = {"first round": "LAST_128", "second round": "LAST_64", "third round": "LAST_32",
+                  "fourth round": "LAST_16", "quarterfinal": "QUARTER_FINALS", "quarterfinals": "QUARTER_FINALS",
+                  "semifinal": "SEMI_FINALS", "semifinals": "SEMI_FINALS", "final": "FINAL"}
+
+
+def tennis(title: str, source: Source, duration: int | None) -> Classified | None:
+    m = _TENNIS_RE.match(title.strip())
+    if not m or "/" in m["a"] + m["b"]:  # « Kubler/Polmans »: a doubles pair
+        return None
+    rnd = m["r"].strip().lower()
+    if re.search(r"qualif|previa|pre-|kids", rnd):
+        return None
+    if duration is not None and duration < MIN_DURATION:
+        return None
+    # The teams are the names as written: build matches them to the draw's players (keys and spellings).
+    return Classified(source.leagues[0], (m["a"].strip(), m["b"].strip()), detect_format(normalize(title), duration),
+                      source.lang, _TENNIS_ROUNDS.get(rnd))
+
+
+# MMA: the fighters come from the nights' cards (mma.resolve, in build._classified_videos), the classifier only
+# sorts the kinds of videos. A video of the whole night (« Every Knockout & Submission From UFC 335 », « Full
+# Event ») joins the night; talk, face-offs, weigh-ins and best-ofs across nights join nothing.
+_MMA_NIGHT_RE = _phrase_re(["every knockout", "every ko", "every finish", "all finishes", "finishes from", "full card",
+                            "full main card", "full event", "event recap", "best of highlights", "best of", "toute la soiree",
+                            "alle finishes", "alle kampfe"])
+_MMA_FULL_RE = _phrase_re(["full fight", "free fight", "full bout", "cely zapas", "ganzer kampf", "kompletter kampf",
+                           "combat complet", "combat entier", "combat en integralite", "hele gevecht"])
+_MMA_TALK_RE = _phrase_re([
+    "press conference", "conference", "interview", "interviews", "ceremonials", "face off", "face a face", "faceoff", "face offs", "face 2 face", "face to face",
+    "weigh in", "weigh ins", "staredown", "react", "reacts", "reaction", "reactions", "breaks down", "breakdown",
+    "lookahead", "preview", "before the bell", "unlocked", "news", "spotlight", "oida", "archiv", "embedded",
+    "countdown", "marathon", "compilation", "top finishes", "greatest", "finalist chat", "chat", "trailer", "promo",
+    "walkout", "calls out", "call out", "predictions", "picks", "open workout", "workouts", "media day",
+    "behind the scenes", "vlog", "podcast", "deep waters", "reflects", "road to", "fastest finishes", "biggest",
+    "live", "watch party", "ceremonial", "momente nach", "nach dem kampf", "top 5", "top 10", "best of", "debrief",
+    "analyse", "analysis", "pesee", "conference de presse", "avant combat", "chances", "prono", "pronostic", "vooruitblik",
+    "nabeschouwing", "persconferentie", "mic d up", "micd up", "all access", "inside", "bts", "shorts", "full fight marathon",
+    "cold open", "debate", "debates",
+])
+# What a whole bout's title may carry beside it (« Full Fight + Weigh-Ins + Interview ») does not make it talk;
+# these still do.
+_MMA_NEVER_RE = _phrase_re(["marathon", "compilation", "top finishes", "fastest finishes", "biggest", "greatest", "replay",
+                            "top 5", "top 10", "best of"])
+
+
+_MMA_LEAGUES = {lg["key"] for lg in LEAGUES if lg.get("sport") == "mma"}
+
+
+def mma(title: str, source: Source, duration: int | None) -> Classified | None:
+    norm = normalize(title)
+    if duration is not None and duration < MIN_DURATION:
+        return None
+    if source.title_must and not re.search(source.title_must, norm):
+        return None
+    night = bool(_MMA_NIGHT_RE.search(norm))
+    # « Full Fight Highlights » (Eurosport) is a summary, not the whole bout.
+    whole = bool(_MMA_FULL_RE.search(norm)) and not re.search(r" (?:fight|bout) highlights ", norm)
+    if not night and (_MMA_NEVER_RE if whole else _MMA_TALK_RE).search(norm):
+        return None
+    fmt = "full" if whole and not night else detect_format(norm, duration)
+    league = next((lg for lg in source.leagues if lg in _MMA_LEAGUES), source.leagues[0])
+    return Classified(league, (), fmt, source.lang, "NIGHT" if night else None)
+
+
+# The NHL's and the NFL's own channels (scope's AJOUTS, 20 Dec 2026; their uploads of 13 to 19 Dec 2026). A game's
+# summary is titled one way only, the visitors first:
+#   « Islanders vs. Golden Knights | NHL Highlights | Dec 18, 2026 »
+#   « Blackhawks vs. Senators | Global Series Germany | NHL Highlights | Dec 18, 2026 »
+#   « San Francisco 49ers vs Los Angeles Chargers Highlights | 2026 NFL Season Week 15 »
+#   « Tennessee Titans vs. Detroit Lions Game Highlights | NFL 2026 Season Week 14 »
+# Everything else goes: lone goals and plays, shows, previews (« … | 2026 Week 15 Game Preview »), endings (« Bills vs
+# Packers Week 14 Ending »), whole games (« Mahomes vs. Burrow! … FULL GAME | … »).
+# The NHL's channel also posts some games' summaries in French, the day written the French way; they are the same
+# game's French version (the user, 20 Dec 2026), the summaries only, not its French clips and shows:
+#   « Canadiens vs Sabres 18/12/26 | Faits saillants »
+#   « Blackhawks vs Sénateurs | Série globale de la LNH Allemagne 2026 | 18/12/26 | Faits saillants »
+_NA_ALIASES = {lg: {normalize(a).strip(): key for key, (_name, aliases) in TEAMS[lg].items() for a in aliases}
+               for lg in OWN_TITLES}
+_NA_ALIAS_RE = {lg: _phrase_re(al) for lg, al in _NA_ALIASES.items()}
+_NA_REJECT_RE = _phrase_re(["preview", "preseason", "pre season", "pro bowl", "all star", "throwback", "full game",
+                            "mic d up", "micd up", "rookie", "prospect", "prospects", "draft", "combine",
+                            "presaison", "pre saison", "preparatoire", "match des etoiles", "espoirs", "recrues"])
+_NHL_FR_DAY_RE = re.compile(r"(?:^| )(\d{1,2})/(\d{1,2})/(\d{2})$")
+_NHL_DAY_RE = re.compile(r"^([A-Z][a-z]{2})[a-z]*\.? (\d{1,2}), (\d{4})$")
+_MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+# The NFL's play-off rounds, as the feed names them; the Super Bowl before the conference it may name.
+_NFL_STAGES = [("SUPER_BOWL", r" super bowl "), ("WILD_CARD", r" wild ?card "), ("DIVISIONAL", r" divisional "),
+               ("CONFERENCE", r" (?:afc|nfc|conference) championship ")]
+_NFL_WEEK_RE = re.compile(r" week (\d{1,2}) ")
+
+
+def nfl_season(when: datetime) -> int:
+    """The NFL's season by its first year: September to the Super Bowl in February."""
+    return when.year if when.month >= 6 else when.year - 1
+
+
+def _na_fixture(league: str, segment: str) -> tuple[str, str] | None:
+    """« Away vs. Home », then nothing but « Highlights » or « Game Highlights »: the two teams' keys. A misspelt
+    city before the nickname passes (« Indianapolis Colts vs Philadephia Eagles »), a headline does not."""
+    sides = re.split(r" (?:vs|at) ", normalize(segment).strip())
+    if len(sides) != 2:
+        return None
+    sides[1] = re.sub(r"(?: game)? highlights$", "", sides[1])
+    keys = []
+    for side in sides:
+        hits = list(_NA_ALIAS_RE[league].finditer(side))
+        if len(hits) != 1 or hits[0].end() != len(side) or len(side[:hits[0].start()].split()) > 2:
+            return None
+        keys.append(_NA_ALIASES[league][hits[0].group(1)])
+    return (keys[0], keys[1]) if keys[0] != keys[1] else None
+
+
+def north_america(title: str, source: Source, duration: int | None, published: datetime | None) -> Classified | None:
+    league = source.leagues[0]
+    if duration is not None and duration < MIN_DURATION:
+        return None
+    parts = [p.strip() for p in title.split("|")]
+    norm = normalize(title)
+    if len(parts) < 2 or _NA_REJECT_RE.search(norm):
+        return None
+    md = stage = day = None
+    lang = source.lang
+    if league == "nhl" and parts[-1].lower() == "faits saillants":
+        # The French summary: its day ends the first part, or stands alone before « Faits saillants ».
+        dated = [(i, m) for i, p in enumerate(parts[:-1]) if (m := _NHL_FR_DAY_RE.search(p)) and (i == 0 or m.start() == 0)]
+        if len(dated) != 1:
+            return None
+        i, m = dated[0]
+        try:
+            day = f"{datetime(2000 + int(m[3]), int(m[2]), int(m[1])):%Y%m%d}"
+        except ValueError:
+            return None
+        if i == 0:
+            parts[0] = parts[0][:m.start()]
+        lang = "fr"
+    teams = _na_fixture(league, parts[0])
+    if not teams:
+        return None
+    if league == "nhl" and lang == "fr":
+        pass
+    elif league == "nhl":
+        if "NHL Highlights" not in parts[1:]:
+            return None
+        m = _NHL_DAY_RE.match(parts[-1])
+        if m and m[1].lower() in _MONTHS:
+            day = f"{m[3]}{_MONTHS.index(m[1].lower()) + 1:02d}{int(m[2]):02d}"
+    else:
+        if " highlights " not in norm:
+            return None
+        rest = normalize(" | ".join(parts[1:]))
+        if published is not None:  # « (Chiefs vs. Patriots Week 6 2018) »: another season's game
+            season = nfl_season(published)
+            if any(int(y) not in (season, season + 1) for y in _YEAR_RE.findall(title)):
+                return None
+        stage = next((s for s, rx in _NFL_STAGES if re.search(rx, rest)), None)
+        week = _NFL_WEEK_RE.search(rest)
+        md = int(week[1]) if week and not stage else None
+        if not stage and not md:
+            return None
+    # Summaries of 10 to 15 minutes: « extended » by their length, as the NBA's.
+    return Classified(league, teams, detect_format(norm, duration), lang, stage, md=md, day=day, home=teams[1])
+
+
+# The national cups, named in the title or in the description's first line (beIN: « #CoupedeFrance »), or
+# unnamed on the cup's own channel. Their clubs come from every division: the classifier names no team, the
+# tie is found among the cup's fixtures (cups.resolve, in build._classified_videos).
+NATIONAL = {
+    "facup": ["fa cup", "emirates fa cup", "facup", "emiratesfacup", "كاس الاتحاد الانجليزي", "federasyon kupasi"],
+    "carabao": ["carabao cup", "carabao", "carabaocup", "efl cup", "كاس الرابطه الانجليزيه", "كاس كاراباو", "คาราบาว คัพ", "ingiltere lig kupasi"],
+    "copadelrey": ["copa del rey", "copadelrey", "copadelreymapfre", "coupe du roi", "كاس ملك اسبانيا", "kral kupasi"],
+    "coppaitalia": ["coppa italia", "coppaitalia", "coppa italia frecciarossa", "coupe d italie", "copa italia",
+                    "copa de italia", "italian cup", "كاس ايطاليا", "κυπελλο ιταλιας", "italya kupasi"],
+    "cdf": ["coupe de france", "coupedefrance", "copa de francia", "french cup", "كاس فرنسا", "fransa kupasi"],
+    "pokal": ["dfb pokal", "dfbpokal", "dfb cup", "german cup", "coupe d allemagne", "copa de alemania", "copa alemana",
+              "كاس المانيا", "κυπελλο γερμανιας", "almanya kupasi"],
+}
+_NATIONAL_RE = {cup: _phrase_re(kws) for cup, kws in NATIONAL.items()}
+_NATIONAL_TERMS = {kw for kws in NATIONAL.values() for kw in kws} | set(_CUP_TERMS) | {"efl", "more", "pokal", "كاس", "κυπελλο", "kupasi", "kupa"}
+# Other cups that share a name, the women's and youth cups, draws, shoot-outs shown whole, live shows.
+_NATIONAL_REJECT_RE = _phrase_re([r for r in _REJECTS if r not in _NATIONAL_TERMS] + [
+    "full game", "full match", "re live", "relive", "in voller lange", "chang fa cup", "chang", "ofb cup", "ofb pokal", "uniqa", "landespokal", "scottish", "scottish cup", "scottish league cup", "premier league cup", "fa trophy",
+    "fa vase", "fa youth cup", "womens fa cup", "adobe", "copa de la reina", "copadelareina", "reina", "juvenil",
+    "primera federacion", "primerafederacion", "segunda federacion", "futsal", "futbol sala", "supercopa",
+    "draw", "sorteo", "tirage", "tirage au sort", "sorteggio", "shootout", "penalty shootout", "unedited",
+    "live", "matchday live", "minuto a minuto", "inside", "behind the scenes", "ambiente", "previa", "avant match",
+    "reactions", "rueda", "conferencia", "all goals", "every angle", "bts", "vlog", "shorts", "gambardella",
+])
+_KEY_MOMENTS_RE = _phrase_re(["key moments", "match highlights", "extended highlights"])
+
+
+def national_cup(title: str, norm: str, first_line: str, source: Source, duration: int | None,
+                 audio_lang: str | None, published: datetime | None) -> Classified | None | bool:
+    """A national cup's summary: Classified without teams (see NATIONAL), None when the video is the cup's but
+    no summary of a tie, False when it has nothing to do with a national cup."""
+    named = [cup for cup, rx in _NATIONAL_RE.items() if rx.search(norm)]
+    # A short first line (« [RÉSUMÉ VIDÉO] #CoupedeFrance »), not a paragraph that speaks of the cup in passing;
+    # and not an ad for what the channel streams (check_description).
+    if not named and source.check_description and len(first_line) < 120:
+        named = [cup for cup, rx in _NATIONAL_RE.items() if rx.search(first_line)]
+    own = source.leagues[0] if len(source.leagues) == 1 and source.leagues[0] in NATIONAL else None
+    if len(named) > 1:  # « Copa del Rey + Carabao Cup Reaction »
+        return None
+    cup = named[0] if named else own
+    if not cup:
+        return False
+    if source.only and cup not in source.only:
+        return None
+    if duration is not None and duration < MIN_DURATION:
+        return None
+    if _NATIONAL_REJECT_RE.search(norm) or _TITLE_REJECT_RE.search(norm):
+        return None
+    # The cup's own channel titles a summary with the score alone (« … | Guiseley 2-4 Notts County | … »).
+    sure = bool(_STRONG_HIGHLIGHT_RE.search(norm) or _KEY_MOMENTS_RE.search(norm)
+                or (own and source.official and _SCORE_RE.search(title)))
+    if not (sure or _HIGHLIGHT_RE.search(norm)):
+        return None
+    if published is not None:
+        current = season_start(published)
+        if any(int(m.group(1)) != current for m in _SEASON_RE.finditer(title)):
+            return None
+    if is_talk(title, first_line):
+        return None
+    return Classified(cup, (), detect_format(norm, duration), detect_lang(norm, source, audio_lang),
+                      # One club is enough to find the tie (« EXPLOIT de BAYONNE ») only for a summary that
+                      # names its cup: « 91 Goals in 24 Games » and the EFL's league games need both.
+                      None if named and sure else "BOTH")
+
+
 def classify(title: str, source: Source, *, duration: int | None = None,
              audio_lang: str | None = None, published: datetime | None = None,
              description: str = "") -> Classified | None:
+    if source.tennis:
+        return tennis(title, source, duration)
+    if source.mma or (source.mma_titles and re.search(source.mma_titles, normalize(title))):
+        return mma(title, source, duration)
+    if source.leagues and all(lg in OWN_TITLES for lg in source.leagues):
+        return north_america(title, source, duration, published)
     if source.tail:
         title = re.sub(source.tail, "", title)
     norm = normalize(title)
+    cup_game = national_cup(title, norm, normalize(description.strip().split("\n", 1)[0]) if description else " ",
+                            source, duration, audio_lang, published)
+    if cup_game is not False:
+        return cup_game
+    if source.cups_only:
+        return None
     if source.only:
         if duration is not None and not _CLUB_MIN <= duration <= _CLUB_MAX:
             return None
@@ -413,6 +721,8 @@ def classify(title: str, source: Source, *, duration: int | None = None,
         if source.this_season_only and any(int(y) not in (current, current + 1)
                                            for y in _YEAR_RE.findall(title)):
             return None
+    if not from_desc and is_talk(title, first_line):
+        return None
     where = first_line if from_desc else norm
     if cup:
         teams = detect_cup_teams(where, cup)
@@ -422,6 +732,8 @@ def classify(title: str, source: Source, *, duration: int | None = None,
     if not found:
         return None
     league, teams = found
+    if source.title_must and not re.search(source.title_must, norm):
+        return None
     if source.only and league not in source.only:
         return None
     return Classified(league, teams, detect_format(norm, duration), detect_lang(norm, source, audio_lang))
@@ -430,5 +742,8 @@ def classify(title: str, source: Source, *, duration: int | None = None,
 def team_name(league: str, key: str) -> str:
     if ":" in key:  # a cup game: the club's own league is in the key
         league, key = key.split(":", 1)
+        if league == "club":  # a national cup's club from no league of ours: Wikipedia's name, made short
+            from .cups import short_name
+            return short_name(key)
         return {"europe": EUROPE, "nations": NATIONS}.get(league, TEAMS.get(league, {}))[key][0]
     return TEAMS[league][key][0]

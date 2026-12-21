@@ -16,9 +16,14 @@ object Geo {
     private val YT_COUNTRY = Regex("""\[\[\["[A-Za-z-]*","([A-Z]{2})"""")
 
     suspend fun country(client: OkHttpClient): String? = withContext(Dispatchers.IO) {
-        val fast = client.newBuilder().callTimeout(3, TimeUnit.SECONDS).build()
-        youtube(fast) ?: cloudflare(fast)
+        forced() ?: client.newBuilder().callTimeout(3, TimeUnit.SECONDS).build().let { youtube(it) ?: cloudflare(it) }
     }
+
+    /** Debug builds only, for screenshots by country: adb shell setprop debug.ralenti.country JP. */
+    private fun forced(): String? = if (!dev.highlights.tv.BuildConfig.DEBUG) null else runCatching {
+        Class.forName("android.os.SystemProperties").getMethod("get", String::class.java)
+            .invoke(null, "debug.ralenti.country") as String
+    }.getOrNull()?.trim()?.uppercase()?.takeIf { it.length == 2 }
 
     private fun youtube(client: OkHttpClient): String? = runCatching {
         client.newCall(Request.Builder().url("https://www.youtube.com/sw.js_data")

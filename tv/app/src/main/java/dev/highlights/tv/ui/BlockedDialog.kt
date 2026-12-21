@@ -6,7 +6,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -33,6 +34,7 @@ import dev.highlights.tv.data.Video
 import dev.highlights.tv.data.flag
 
 /** The chosen version is region-blocked where the user appears to be. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun BlockedDialog(video: Video, country: String?, vpnOn: Boolean, others: Boolean, onDismiss: () -> Unit, onVpn: () -> Unit,
                   onOtherVersions: () -> Unit, onPlayAnyway: () -> Unit) {
@@ -40,34 +42,39 @@ fun BlockedDialog(video: Video, country: String?, vpnOn: Boolean, others: Boolea
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
     Dialog(onDismissRequest = onDismiss) {
         Column(
-            Modifier.width(760.dp).background(Panel, RoundedCornerShape(20.dp)).padding(32.dp),
+            Modifier.width(820.dp).background(Panel, RoundedCornerShape(20.dp)).padding(32.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Box(Modifier.size(40.dp).background(Accent.copy(alpha = 0.2f), CircleShape), contentAlignment = Alignment.Center) {
                 Icon(Icons.Default.Lock, null, tint = Accent, modifier = Modifier.size(20.dp))
             }
             val ctx = LocalContext.current
-            Text(ctx.getString(R.string.not_in, country?.let { "${flag(it)} ${ctx.countryName(it)}" }
-                ?: ctx.getString(R.string.your_country)).uppercase(),
+            Text(ctx.notIn(country).caps(),
                 fontFamily = Condensed, fontSize = 26.sp, color = Color.White)
             // Where it does play, by name: "Only visible from: United States 🇺🇸".
             val allowed = video.region?.allowed
             if (!allowed.isNullOrEmpty()) Text(ctx.getString(R.string.blocked_only,
-                if (allowed.size <= 3) allowed.joinToString(", ") { "${ctx.countryName(it)} ${flag(it)}" }
+                if (allowed.size <= 3) allowed.joinToString(", ") { "${flag(it)} ${ctx.countryName(it)}" }
                 else allowed.take(8).joinToString(" ") { flag(it) } + if (allowed.size > 8) " +${allowed.size - 8}" else ""),
                 color = Muted, fontSize = 15.sp)
-            // Every button on one line. "Other versions" only when one of them plays here.
-            Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            // The buttons wrap onto a second line rather than run off the window (long languages).
+            // "Other versions" only when one of them plays here.
+            FlowRow(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 @Composable fun Label(id: Int, bold: Boolean = false) =
                     Text(ctx.getString(id), fontWeight = if (bold) FontWeight.Bold else null, maxLines = 1, softWrap = false)
-                val vpnFirst = vpnOn || !others
+                // The store edition offers no VPN: other versions first, then play anyway.
+                val vpnFirst = !dev.highlights.tv.STORE && (vpnOn || !others)
                 if (vpnFirst) Button(onClick = onVpn, modifier = Modifier.focusRequester(focus), colors = buttonColors(primary = true)) {
                     Label(if (vpnOn) R.string.vpn_change_country else R.string.open_vpn, bold = true)
                 }
                 if (others) Button(onClick = onOtherVersions, modifier = if (vpnFirst) Modifier else Modifier.focusRequester(focus),
                     colors = buttonColors(primary = !vpnFirst)) { Label(R.string.other_versions, bold = !vpnFirst) }
-                if (!vpnFirst) Button(onClick = onVpn, colors = buttonColors()) { Label(R.string.open_vpn) }
-                Button(onClick = onPlayAnyway, colors = buttonColors()) { Label(R.string.play_anyway) }
+                if (!vpnFirst && !dev.highlights.tv.STORE) Button(onClick = onVpn, colors = buttonColors()) { Label(R.string.open_vpn) }
+                Button(onClick = onPlayAnyway, colors = buttonColors(primary = dev.highlights.tv.STORE && !others),
+                    modifier = if (dev.highlights.tv.STORE && !others) Modifier.focusRequester(focus) else Modifier) {
+                    Label(R.string.play_anyway, bold = dev.highlights.tv.STORE && !others)
+                }
             }
         }
     }

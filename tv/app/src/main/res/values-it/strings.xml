@@ -38,7 +38,7 @@
     <string name="official">Ufficiale</string>
     <string name="posted">pubblicato %1$s</string>
     <string name="nowhere">non disponibile da nessuna parte</string>
-    <string name="available_in">disponibile in: %1$s</string>
+    <string name="available_in">visibile in %1$s</string>
     <string name="step_n">Passo %1$d di %2$d</string>
     <string name="onb_leagues_t">Quali leghe segui?</string>
     <string name="onb_leagues_h">Una scelta pronta per iniziare. Potrai spuntare le leghe una per una in Impostazioni › Leghe.</string>
@@ -52,7 +52,7 @@
     <string name="pick_one_league">Scegli almeno una lega</string>
     <string name="changes_apply">Salvato man mano</string>
     <string name="leagues">Campionati</string>
-    <string name="leagues_h">Una riga per lega nella home</string>
+    <string name="leagues_h">Una riga nella home per quelle che hanno giocato questa settimana</string>
     <string name="phone_leagues_h">Il tuo feed mostra solo queste, con un filtro per ciascuna in alto</string>
     <string name="order_title">Ordine</string>
     <string name="order_h">OK per prendere una lega, ◀ ▶ per spostarla, OK per lasciarla.</string>
@@ -75,9 +75,10 @@
     <string name="subtitles_on_h">Nella tua lingua se possibile</string>
     <string name="hw_decoders">Formati che questo dispositivo decodifica da solo: %1$s</string>
     <string name="quality_title">Risoluzione</string>
-    <string name="quality_h">Ralenti prende la migliore fino a questo limite. Più alta, più banda serve. Durante la riproduzione: ▲ ▼.</string>
+    <string name="quality_h">Ralenti prende la migliore fino a questo limite. Più alta, più banda serve. Durante la riproduzione: ▼ poi OK.</string>
     <string name="quality_auto">Auto</string>
     <string name="play_with">Lettore</string>
+    <string name="play_with_h">Scegli il player di YouTube se hai YouTube Premium o se il player integrato va a scatti.</string>
     <string name="official_app">App ufficiale</string>
     <string name="installed_tv">Installata su questa TV</string>
     <string name="vpn_app">App VPN</string>
@@ -94,7 +95,7 @@
     <string name="what_short">Gol e grandi occasioni</string>
     <string name="what_extended">La partita raccontata</string>
     <string name="what_condensed">Tutta la partita, senza pause</string>
-    <string name="sources_h">Su 4 settimane. Ordinati per partite coperte, poi la tua durata (%1$s), poi la velocità di pubblicazione. OK apre il canale.</string>
+    <string name="sources_h">Su 4 settimane. Ordinati per partite coperte, poi per velocità di pubblicazione. OK apre il canale.</string>
     <string name="no_channel_in">Ancora nessun canale in %1$s.</string>
     <string name="available_langs">Disponibile in: %1$s.</string>
     <string name="mostly">soprattutto %1$s</string>
@@ -138,21 +139,26 @@
     <string name="vpn_official">Sito ufficiale</string>
     <string name="vpn_checked">Prezzi di %1$s, potrebbero essere cambiati</string>
     <string name="vpn_none">Ancora nessuna app VPN su questa TV</string>
-    <string name="perk_unblock">La migliore per sbloccare</string>
+    <string name="perk_unblock">La migliore per lo streaming</string>
     <string name="perk_devices">Miglior rapporto qualità-prezzo</string>
     <string name="perk_simple">App più semplici</string>
     <string name="perk_privacy">Privacy prima di tutto</string>
     <string name="perk_cheap">Il più economico</string>
-    <string name="vpn_headline">Sbloccare gli highlights</string>
-    <string name="vpn_pick">La scelta di Ralenti</string>
+    <string name="vpn_headline">Guardare gli highlights di altri paesi</string>
     <string name="vpn_speed">Velocità</string>
     <string name="vpn_apps">App: %1$s</string>
     <string name="vpn_free_limited">Gratis, ma senza scegliere il paese</string>
     <string name="player_builtin">In Ralenti</string>
     <string name="player_builtin_h">Resta nell\'app (altrimenti YouTube)</string>
     <string name="player_loading">Caricamento…</string>
-    <string name="player_keys">OK pausa · ◀ ▶ avanti, indietro · ▲ ▼ risoluzione · Indietro esci</string>
-    <string name="player_fallback">Questo canale consente solo YouTube. Apro YouTube…</string>
+    <string name="player_keys">OK pausa · ◀ ▶ indietro, avanti · ▼ risoluzione · Indietro esci</string>
+    <string name="player_keys_paused">OK riproduci · ◀ ▶ indietro, avanti · ▼ risoluzione · Indietro esci</string>
+    <string name="player_keys_pill">OK scegli la risoluzione · ▲ torna al video</string>
+    <string name="player_keys_list">▲ ▼ scegli · OK applica · Indietro chiudi</string>
+    <string name="quality_this_video">Solo per questo video</string>
+    <string name="player_stutter">Il video va a scatti? ▲ per passare al player di YouTube</string>
+    <string name="player_fallback">Si apre su YouTube, su richiesta di %1$s…</string>
+    <string name="player_opening">Apro YouTube…</string>
     <string name="up_next">A seguire</string>
     <string name="up_next_in">Tra %1$d s</string>
     <string name="up_next_keys">OK subito · Indietro annulla</string>
@@ -161,7 +167,7 @@
     <string name="vpn_on_title">VPN connessa</string>
     <string name="vpn_on_unknown">Non si sa ancora dove risulta la TV.</string>
     <string name="vpn_on_all">La TV risulta in %1$s. Tutte le versioni delle tue leghe si vedono qui.</string>
-    <string name="vpn_on_where">I paesi che sbloccano di più</string>
+    <string name="vpn_on_where">I paesi dove si vedono più highlights</string>
     <string name="vpn_on_switch">Cambia paese in %1$s</string>
     <string name="vpn_on_offers">Confronta le offerte VPN</string>
     <string name="vpn_on_back">Cambia paese nella tua app VPN e torna qui, Ralenti se ne accorgerà.</string>
@@ -179,7 +185,7 @@
     <string name="update_title">Ralenti %1$s è disponibile</string>
     <string name="update_current">Hai la versione %1$s. Le impostazioni restano.</string>
     <string name="update_downloading">Download… %1$d %%</string>
-    <string name="update_confirm">Conferma «Aggiorna» sullo schermo di Android. Ralenti si chiude durante l\'installazione, riaprilo dopo.</string>
+    <string name="update_confirm">Conferma l’installazione nella schermata che si apre. Ralenti si chiude durante l’installazione, riaprilo dopo.</string>
     <string name="update_failed">Aggiornamento non riuscito: %1$s</string>
     <string name="update_permission">La prima volta Android chiede di permettere a Ralenti di installare app. Attiva l\'interruttore e torna con Indietro, l\'aggiornamento continua.</string>
     <string name="update_retry">Riprova</string>
@@ -204,6 +210,11 @@
     <string name="round_week_of">Settimana del %1$s</string>
     <string name="stage_league_stage">Fase campionato</string>
     <string name="stage_playoffs">Spareggi</string>
+    <string name="stage_last_64">Trentaduesimi di finale</string>
+    <string name="stage_last_32">Sedicesimi di finale</string>
+    <string name="stage_preliminary">Turno preliminare</string>
+    <string name="stage_round_n">Turno %1$d</string>
+    <string name="stage_round_1">Turno 1</string>
     <string name="stage_last_16">Ottavi di finale</string>
     <string name="stage_quarter_finals">Quarti di finale</string>
     <string name="stage_semi_finals">Semifinali</string>
@@ -231,7 +242,7 @@
     <string name="sport_all">Scegli tutte</string>
     <string name="sport_none">Togli tutte</string>
     <string name="reset_title">Ricomincia da zero</string>
-    <string name="reset_h">Cancella tutte le scelte (campionati, squadre, durata, lingua, lettore) e ripropone le domande del primo avvio.</string>
+    <string name="reset_h">Cancella tutte le scelte (campionati, squadre, lingua, lettore) e ripropone le domande del primo avvio.</string>
     <string name="reset_btn">Reimposta l’app</string>
     <string name="only_here">Locale o internazionale</string>
     <string name="only_here_off">Internazionale</string>
@@ -240,12 +251,12 @@
         <item quantity="one">%1$d partita nascosta: solo in altri paesi</item>
         <item quantity="other">%1$d partite nascoste: solo in altri paesi</item>
     </plurals>
-    <string name="hidden_here_action">Vedi in internazionale</string>
+    <string name="hidden_here_action">Vedi ovunque</string>
     <string name="mode_t">Locale o internazionale?</string>
     <string name="mode_local_h">Gli highlights che YouTube mostra nel tuo paese.</string>
     <string name="mode_intl_h">Highlights da tutti i paesi; ti serve una VPN per quelli bloccati da te.</string>
     <string name="ready_t">Tutto pronto</string>
-    <string name="ready_h">Campionati, durata e lingua scelti in base al tuo paese. Puoi cambiare tutto nelle Impostazioni.</string>
+    <string name="ready_h">Leghe scelte in base al tuo paese. Ralenti parla la lingua della tua TV. Cambi tutto nelle Impostazioni.</string>
     <string name="go_watch">Guarda gli highlights</string>
     <string name="go_customize">Prima personalizza</string>
     <string name="reset_confirm_t">Cancellare tutto?</string>
@@ -276,4 +287,96 @@
     <string name="test_on">Versioni di prova attive: Ralenti proporrà le versioni in prova.</string>
     <string name="test_off">Versioni di prova disattivate.</string>
     <string name="test_badge">prova</string>
+    <!-- 0.16: the country and what you see -->
+    <string name="switch_mine">Il mio paese</string>
+    <string name="switch_all">Ovunque</string>
+    <string name="switch_mine_h">Solo ciò che si vede qui.</string>
+    <string name="switch_all_h">Tutto, con un lucchetto su ciò che è bloccato qui.</string>
+    <string name="country_from">La tua TV guarda da</string>
+    <string name="country_via">tramite %1$s</string>
+    <string name="country_what">Cosa vedi</string>
+    <string name="country_more">Per vedere di più, cambia paese</string>
+    <string name="country_pick_vpn">Scegli una VPN</string>
+    <string name="not_in_place">Non disponibile %1$s</string>
+    <string name="not_in_code">Non disponibile · %1$s</string>
+    <string name="not_here">Non disponibile qui</string>
+    <plurals name="hidden_locked">
+        <item quantity="one">%1$d partita con il lucchetto</item>
+        <item quantity="other">%1$d partite con il lucchetto</item>
+    </plurals>
+    <plurals name="views">
+        <item quantity="one">%1$s visualizzazione</item>
+        <item quantity="other">%1$s visualizzazioni</item>
+    </plurals>
+    <string name="views_millions">%1$s di visualizzazioni</string>
+    <string name="available_only">solo %1$s</string>
+    <string name="home_more_t">Le tue altre competizioni</string>
+    <string name="home_rest">Le tue competizioni sono in pausa questa settimana · le trovi tutte a sinistra</string>
+    <string name="lang_t">Lingua</string>
+    <string name="app_lang">Lingua dell’app</string>
+    <string name="app_lang_auto">Come la TV (%1$s)</string>
+    <string name="vid_lang">Sintesi prima in</string>
+    <string name="vid_lang_app">La lingua dell’app</string>
+    <!-- 0.20: the first run is the home itself, with a one-line banner (the user, UX) -->
+    <plurals name="welcome_ready">
+        <item quantity="one">Tutto pronto. %d lega scelta per il tuo paese, e solo gli highlights visibili da te.</item>
+        <item quantity="other">Tutto pronto. %d leghe scelte per il tuo paese, e solo gli highlights visibili da te.</item>
+    </plurals>
+    <string name="add_leagues">Aggiungi leghe</string>
+    <plurals name="more_leagues_n">
+        <item quantity="one">+ %d altra lega</item>
+        <item quantity="other">+ %d altre leghe</item>
+    </plurals>
+    <string name="welcome_ok">OK</string>
+    <!-- After 0.20: the Settings grid's first group (the user: « Big5 et Champions plutôt »); the preset keeps « L'essentiel » -->
+    <string name="group_big5">I 5 grandi campionati e la Champions League</string>
+    <!-- After 0.20: a preset replacing a hand-made list, for 5 s (UX, web's wording) -->
+    <string name="list_replaced">Elenco sostituito</string>
+    <string name="undo">Annulla</string>
+    <string name="country_line">Paese: %1$s</string>
+    <string name="country_auto">(automatico)</string>
+    <string name="change">Cambia</string>
+    <plurals name="versions_elsewhere">
+        <item quantity="one">%1$d altra versione si vede in altri paesi.</item>
+        <item quantity="other">Altre %1$d versioni si vedono in altri paesi.</item>
+    </plurals>
+    <string name="setting_value" formatted="true">%1$s: %2$s</string>
+    <string name="vpn_opens_from">Si apre da %1$s o dalla pagina di una partita</string>
+    <string name="country_word">Paese</string>
+    <string name="see_other_country">Guarda da un altro paese</string>
+    <!-- Tennis (Australian Open 2027): the cards' bottom line « Quart de finale · Dames », in the singular -->
+    <string name="sport_tennis">Tennis</string>
+    <string name="sport_mma">MMA</string>
+    <string name="group_north_america">Nord America</string>
+    <string name="sport_hockey">Hockey su ghiaccio</string>
+    <string name="sport_american_football">Football americano</string>
+    <string name="stage_wild_card">Wild Card</string>
+    <string name="stage_divisional">Divisional Round</string>
+    <string name="stage_conference">Finale di Conference</string>
+    <string name="stage_super_bowl">Super Bowl</string>
+    <string name="fmt_full">L\'incontro intero</string>
+    <string name="mma_night">La serata</string>
+    <string name="w_atomweight">Pesi atomo</string>
+    <string name="w_strawweight">Pesi paglia</string>
+    <string name="w_flyweight">Pesi mosca</string>
+    <string name="w_bantamweight">Pesi gallo</string>
+    <string name="w_featherweight">Pesi piuma</string>
+    <string name="w_lightweight">Pesi leggeri</string>
+    <string name="w_welterweight">Pesi welter</string>
+    <string name="w_middleweight">Pesi medi</string>
+    <string name="w_light_heavyweight">Pesi mediomassimi</string>
+    <string name="w_heavyweight">Pesi massimi</string>
+    <string name="w_catchweight">Catchweight</string>
+    <string name="league_ao">Australian Open</string>
+    <string name="draw_ms">Maschile</string>
+    <string name="draw_ws">Femminile</string>
+    <string name="tennis_round_last_128">Primo turno</string>
+    <string name="tennis_round_last_64">Secondo turno</string>
+    <string name="tennis_round_last_32">Terzo turno</string>
+    <string name="tennis_round_last_16">Ottavi di finale</string>
+    <string name="tennis_round_quarter_finals">Quarti di finale</string>
+    <string name="tennis_round_semi_finals">Semifinale</string>
+    <string name="tennis_round_final">Finale</string>
+    <string name="fmt_hl_short">Sintesi breve</string>
+    <string name="fmt_hl_long">Sintesi lunga</string>
 </resources>

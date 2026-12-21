@@ -11,4 +11,5 @@ log = json.loads((Path(__file__).parent / "app/src/main/assets/changelog.json").
 entry = next((e for e in log["versions"] if e["version"] == xy), None)
 if entry is None:
     sys.exit(f"no changelog entry for {xy}: write it first")
-print(entry["notes"]["fr"] + "\n\nS'installe depuis l'appli (bouton vert en haut).")
+notes = (entry.get("fixes") or {}).get(re.sub(r"-.*", "", version)) or entry["notes"]  # a fix's own notes, if any
+print(notes["fr"] + "\n\nS'installe depuis l'appli (bouton vert en haut).")

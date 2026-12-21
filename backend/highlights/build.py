@@ -7,9 +7,11 @@ never waits on the network. It can be served from this machine or any CDN.
 
 from __future__ import annotations
 
+import dataclasses
 import gzip
 import hashlib
 import json
+import logging
 import os
 from pathlib import Path
 import sqlite3
@@ -19,13 +21,15 @@ from collections import defaultdict
 from datetime import datetime, timezone
 
 from .catalog import HOME_LEAGUES, LANGUAGES, LEAGUES, PRESETS, SOURCES_BY_KEY, SHORT_NAMES
+from . import catalog, cups, mma, nhl
 from .classify import classify, team_name
+from .teams import TEAMS
 
 FEED_VERSION = 1
 # What the feed keeps (trim, once rounds.annotate has numbered the games):
 # - each league and club cup, its last 4 rounds; a round is football-data.org's matchday or
 #   stage when known, else the week the games were played (a cup's round 1 stays until round 5);
-# - the NBA, two weeks;
+# - the NBA and the NHL, two weeks (the NFL as the leagues: its last 4 weeks);
 # - national teams' tournaments, the whole edition, until a month after its last game.
 ROUNDS_KEPT = 4
 NBA_DAYS = 14
@@ -33,26 +37,50 @@ TOURNAMENTS = {"unl", "aseancup", "sixnations", "nationschamp"}
 EDITION_GAP_DAYS = 45      # a longer pause starts another edition (or the Nations League's finals)
 EDITION_STAYS_DAYS = 35
 HISTORY_DAYS = 75          # the oldest game the feed may keep
+log = logging.getLogger(__name__)
+
 STATS_WINDOW_DAYS = 35     # history used to rank sources
 SAME_MATCH_HOURS = 60    # versions of one game are published within this span
 # Football leagues: a pair meets twice a season, months apart, and some channels repost a
 # game days later (beIN Türkiye's "13. HAFTA MAÇ ÖZETİ"). Not the cups (two legs a week
 # apart) nor the NBA (the same two teams can meet two nights in a row).
-LEAGUE_SAME_MATCH_HOURS = 6 * 24
+# beIN SPORTS Australia posts some Süper Lig games a week later (Alanyaspor–Trabzonspor, 8 and 14 Nov 2026).
+LEAGUE_SAME_MATCH_HOURS = 10 * 24
 
 
 def _classified_videos(db: sqlite3.Connection, since: int):
     rows = db.execute(
         "SELECT * FROM videos WHERE published>=? AND (live IS NULL OR live='none') "
         "ORDER BY published", (since,))
+    ties = cards = None
+    closed = catalog.closed_leagues()
     for r in rows:
         src = SOURCES_BY_KEY.get(r["source"])
-        if src is None:
+        if src is None or (closed and src.leagues and set(src.leagues) <= closed):  # a league not published yet
             continue
         c = classify(r["title"], src, duration=r["duration"] if r["enriched"] else None,
                      audio_lang=r["audio_lang"],
                      published=datetime.fromtimestamp(r["published"], timezone.utc),
                      description=r["description"])
+        if c and c.league in cups.CUPS:
+            # A national cup: the classifier names the cup, the cup's fixtures say which tie (cups.resolve).
+            if ties is None:
+                ties = cups.index(db)
+            teams = cups.resolve(ties.get(c.league, []), r["title"], r["published"], both=c.stage == "BOTH", cup=c.league)
+            c = dataclasses.replace(c, teams=teams, stage=None) if teams else None
+        elif c and c.league in mma.LEAGUES:
+            # MMA: the cards say which bout the title names, or which night for a video of the whole night;
+            # a channel that follows two leagues (RMC Sport: the UFC and the PFL) is tried on each.
+            if cards is None:
+                cards = mma.index(db)
+            found = None
+            for lg in (lg for lg in src.leagues if lg in mma.LEAGUES):
+                found = mma.resolve(cards.get(lg, {}), lg, r["title"], r["published"], c.stage == "NIGHT")
+                if found:
+                    c = dataclasses.replace(c, league=lg, teams=found[3] or (), stage=None, fixture=found[:3])
+                    break
+            if not found:
+                c = None
         if c:
             yield r, c
 
@@ -65,16 +93,184 @@ _FOOTBALL_LEAGUES = {lg["key"] for lg in LEAGUES
                      and lg["key"] not in _SERIES_LEAGUES}
 
 
-def group_matches(items) -> list[dict]:
-    """items: (row, Classified) sorted by published -> list of match dicts."""
+# Index mode (perimetre/methodes/index-des-matchs.md): in these competitions a game exists only as a fixture of
+# the organiser's schedule (schedules.py, ext_matches), and a video joins one only when it names both clubs and
+# comes out after the kickoff and less than INDEX_DAYS after it. The others still make games from the titles.
+# The NFL too, once balldontlie's schedule is there (schedules.nfl). The NHL's games are still made from its own
+# channel's titles, which date them; Wikipedia's team pages (nhl.py) then say which of the two plays at home and on
+# which day — they give no hour, so there is no kick-off to wait for, and a game stays without one.
+INDEX_LEAGUES = {"uel", "uecl", "unl", "euroleague", "mls", "saudi", "j1", "superlig", "nba", "nfl", "ao", *cups.CUPS}
+# The leagues read at football-data.org, in index mode since 20 Dec 2026 with the schedule already kept for the
+# match pages (fd_matches): the titles alone made 18 games that never were there — basketball's Liga Endesa taken
+# for LaLiga, Liga Portugal 2, archives of « 10 años de goles », a cup game filed in the league (scope's
+# 2026-12-20-bilan-mode-index.md; the user: « oui, publie »).
+FD_INDEX = {"ligue1", "epl", "laliga", "seriea", "bundesliga", "eredivisie", "ligaportugal", "brasileirao", "ucl"}
+MMA = set(mma.LEAGUES)  # fighters and nights, from the cards (mma.py)
+MMA_DAYS = 45  # the nights the feed keeps (a league holds one to four a month)
+TENNIS = {"ao"}  # players, not clubs: the draws give their names (schedules.ao), the titles spell them their way
+INDEX_DAYS = 7
+
+
+def fixtures(db: sqlite3.Connection) -> dict[tuple, list[tuple[int, str]]]:
+    """(league, frozenset of both clubs' keys) -> [(kickoff, fixture id)], for the leagues in index mode that
+    have a schedule (none yet, or no table: the league keeps making games from the titles)."""
+    out: dict[tuple, list[tuple[int, str]]] = {}
+    try:
+        # details came on 16 Dec 2026 (matches.ensure_schema): a database not yet migrated keeps its schedules.
+        cols = {r[1] for r in db.execute("PRAGMA table_info(ext_matches)")}
+        rows = db.execute("SELECT id, league, kickoff, home_key, away_key, stage, home_name, away_name, "
+                          f"{'details' if 'details' in cols else 'NULL'} FROM ext_matches").fetchall()
+    except sqlite3.OperationalError:
+        rows = []
+    for i, league, kickoff, home, away, stage, home_name, away_name, details in rows:
+        if league in TENNIS and home and away:
+            # The draw's games in one list, with the players' names: the titles' names are matched to them.
+            players = (json.loads(details) if details else {}).get("players") or [{}, {}]
+            short = tuple(p.get("short") or n.split()[-1] for p, n in zip(players, (home_name, away_name)))
+            out.setdefault((league, None), []).append((kickoff, i, stage, (home, home_name), (away, away_name), short))
+            TEAMS.setdefault(league, {})[home] = (home_name,)
+            TEAMS[league][away] = (away_name,)
+        elif league in INDEX_LEAGUES and home and away:
+            out.setdefault((league, frozenset((home, away))), []).append((kickoff, i, home))
+    try:  # football-data.org's leagues: their own table, the match pages' (matches.py)
+        marks = ",".join("?" * len(FD_INDEX))
+        for i, league, kickoff, home, away in db.execute(
+                f"SELECT id, league, kickoff, home_key, away_key FROM fd_matches WHERE league IN ({marks}) "
+                "AND home_key IS NOT NULL AND away_key IS NOT NULL AND kickoff IS NOT NULL "
+                "AND COALESCE(status, '') NOT IN ('POSTPONED', 'CANCELLED', 'SUSPENDED')", sorted(FD_INDEX)):
+            out.setdefault((league, frozenset((home, away))), []).append((kickoff, f"fd:{i}", home))
+    except sqlite3.OperationalError:  # no table: these leagues keep making games from the titles
+        pass
+    return out
+
+
+_PARTICLES = {"de", "la", "del", "der", "van", "von", "da", "di", "dos", "du", "le"}
+
+
+def same_player(written: str, draw: str) -> bool:
+    """« Alexander Shevchenko » is the draw's « Aleksandr Shevchenko », « Guiomar Maristany » its « Guiomar
+    Maristany Zuleta De Reales »: the same first initial and a surname word in common."""
+    from .schedules import player_key
+    t, f = player_key(written).split("-"), player_key(draw).split("-")
+    if t == f or sorted(t) == sorted(f):  # « Zhuoxuan Bai » is Wikipedia's « Bai Zhuoxuan »
+        return True
+    return bool(t[0] and f[0] and t[0][0] == f[0][0] and (set(t[1:]) & set(f[1:])) - _PARTICLES)
+
+
+def tennis_fixture(index: dict, league: str, c, published: int) -> tuple[str, tuple, tuple, str] | None:
+    """The draw's game of a tennis video: its two players, its round if the title names one, begun less than
+    INDEX_DAYS before. Returns the game's id, the players' keys and their surnames, in the draw's order (the
+    titles often put the winner first, UX), and its round."""
+    a, b = c.teams
+    fits = []
+    for kickoff, i, stage, (hk, hn), (ak, an), short in index.get((league, None), ()):
+        if not 0 <= published - kickoff <= INDEX_DAYS * 86400 or (c.stage and stage and c.stage != stage):
+            continue
+        if (same_player(a, hn) and same_player(b, an)) or (same_player(a, an) and same_player(b, hn)):
+            fits.append((kickoff, i, (hk, ak), short, stage))
+    if not fits:
+        return None
+    return max(fits)[1:]
+
+
+def fixture_of(index: dict, league: str, teams, published: int) -> tuple[str, int, str | None] | None:
+    """The fixture a video belongs to: its two clubs, out after the kickoff and less than INDEX_DAYS after.
+    Returns its id, its kickoff and its home club (the schedule's, not the title's: « Spurs at Cavaliers »)."""
+    fits = [(kickoff, i, (home or [None])[0]) for kickoff, i, *home in index.get((league, frozenset(teams)), ())
+            if 0 <= published - kickoff <= INDEX_DAYS * 86400]
+    if not fits:
+        return None
+    kickoff, i, home = max(fits)  # two meetings in a week (EuroLeague play-offs): the latest begun
+    return i, kickoff, home
+
+
+def _video(r, c) -> dict:
+    v = {"id": r["id"], "src": r["source"], "title": r["title"], "lang": c.lang,
+         "fmt": c.fmt, "published": r["published"]}
+    if r["enriched"]:
+        v["checked"] = True  # duration and region come from the API
+    if r["duration"]:
+        v["dur"] = r["duration"]
+    if r["views"]:
+        v["views"] = r["views"]
+    if r["region"]:
+        v["region"] = json.loads(r["region"])
+    if r["embeddable"] == 0 or not getattr(SOURCES_BY_KEY.get(r["source"]), "embed", True):  # no embedded player (the uploader, or a refusal on playing): YouTube
+        v["embed"] = False
+    return v
+
+
+def _mma_match(c, r) -> dict:
+    """An MMA bout, or a night's own entry (the videos of the whole night: « La soirée »). "event": the night's
+    name, and for a bout its place on the card (1: the main event), its part of the card ("main", "prelim",
+    "early"), its weight class, "women", "title" when a belt is at stake. The result stays out of the feed, as
+    the scores do."""
+    fid, kickoff, d = c.fixture
+    event = {"name": d["night"]["name"]}
+    m = {"id": f"{c.league}-{fid.split(':', 1)[-1]}", "league": c.league, "home": d["night"]["name"], "away": "",
+         "date": r["published"], "videos": [], "kickoff": kickoff, "teams": [], "event": event}
+    if "order" in d:
+        event.update({k: d[k] for k in ("order", "card", "weight", "women", "title") if d.get(k)})
+        if d.get("bill"):
+            m["_bill"] = tuple(d["bill"])
+    else:
+        event["night"] = True
+    return m
+
+
+def group_matches(items, index: dict | None = None, rejected: list | None = None, nhl_days: dict | None = None) -> list[dict]:
+    """items: (row, Classified) sorted by published -> list of match dicts. index (see fixtures): the leagues
+    in it take their games from their fixtures only; the videos that fit none go to rejected. nhl_days (nhl.index):
+    the NHL's games as Wikipedia's team pages have them, for the home team and the day of those the titles make."""
     open_matches: dict[tuple, dict] = {}
     matches = []
+    indexed = {k[0] for k in index or ()}
     for r, c in items:
+        found = fixture = None
+        if c.league in MMA:
+            m = open_matches.get(c.fixture[0])
+            if m is None:
+                m = open_matches[c.fixture[0]] = _mma_match(c, r)
+                matches.append(m)
+            if not any(v["id"] == r["id"] for v in m["videos"]):
+                m["videos"].append(_video(r, c))
+                m.setdefault("_orders", []).append(c.teams)
+                if getattr(SOURCES_BY_KEY.get(r["source"]), "official", False):
+                    m.setdefault("_league_orders", []).append(c.teams)
+            continue
+        if c.league in TENNIS:  # no game without the draw's: the names as written are no keys
+            found = tennis_fixture(index or {}, c.league, c, r["published"])
+            if found is None:
+                if rejected is not None:
+                    rejected.append((r["id"], c.league, r["title"]))
+                continue
+            c = dataclasses.replace(c, teams=found[1])
         key = (c.league, *sorted(c.teams))
-        m = open_matches.get(key)
+        if c.league in indexed or found:
+            fixture = None if found else fixture_of(index, c.league, c.teams, r["published"])
+            fx = found[0] if found else fixture and fixture[0]
+            if fx is None:
+                if rejected is not None:
+                    rejected.append((r["id"], c.league, r["title"]))
+                continue
+            key = (c.league, *sorted(c.teams), fx)
+            m = open_matches.get(key)
+            gap = 0  # the fixture is the game
+        elif c.day:  # the NHL's titles date the game: the same two teams two nights in a row are two games
+            page = nhl.game_of(nhl_days, c.teams, c.day) if nhl_days else None
+            if page:  # the pages' day and home team, whatever the title says
+                c = dataclasses.replace(c, day=page[0], home=page[1])
+            key = (*key, c.day)
+            m = open_matches.get(key)
+            gap = 0
+        else:
+            m = open_matches.get(key)
+            gap = r["published"] - m["date"] if m else 0
         hours = LEAGUE_SAME_MATCH_HOURS if c.league in _FOOTBALL_LEAGUES else SAME_MATCH_HOURS
-        if m is None or r["published"] - m["date"] > hours * 3600:
-            day = datetime.fromtimestamp(r["published"], timezone.utc).strftime("%Y%m%d")
+        # Past six days, only a game already seen holds a late repost: a lone video (a debate nine days before,
+        # « QUEM SERÁ O CAMPEÃO? ») would date the game by it.
+        if m is None or gap > hours * 3600 or (gap > 6 * 24 * 3600 and len(m["videos"]) == 1):
+            day = c.day or datetime.fromtimestamp(r["published"], timezone.utc).strftime("%Y%m%d")
             m = {
                 "id": f"{c.league}-{key[1]}-{key[2]}-{day}".lower().replace(":", "."),
                 "league": c.league,
@@ -83,27 +279,37 @@ def group_matches(items) -> list[dict]:
                 "date": r["published"],
                 "videos": [],
             }
+            if c.league in TENNIS:  # « MS », « WS »: the men's or the women's singles, from the game's id
+                m["draw"] = fx.split(":", 1)[-1].split("-")[1]  # "ao:2027-WS-3-1-5"
+                m["short"] = list(found[2])  # the cards' names: « Alcaraz – Djokovic »
+                m["round"] = {"stage": found[3]}  # the draw's: rounds.annotate leaves tennis alone
+            if fixture:  # the schedule knows who is at home, and when the game began
+                m["kickoff"], m["_home"] = fixture[1], fixture[2]
+            elif c.home:  # the NHL's and the NFL's own titles: « Away vs. Home »
+                m["_home"] = c.home
+            if c.md or (c.stage and c.home):  # the NFL's week or play-off round, as its title says it
+                m["round"] = {"stage": c.stage} if c.stage else {"md": c.md}
             open_matches[key] = m
             matches.append(m)
         if any(v["id"] == r["id"] for v in m["videos"]):
             continue
-        v = {"id": r["id"], "src": r["source"], "title": r["title"], "lang": c.lang,
-             "fmt": c.fmt, "published": r["published"]}
-        if r["enriched"]:
-            v["checked"] = True  # duration and region come from the API
-        if r["duration"]:
-            v["dur"] = r["duration"]
-        if r["views"]:
-            v["views"] = r["views"]
-        if r["region"]:
-            v["region"] = json.loads(r["region"])
-        if r["embeddable"] == 0:  # the uploader disabled the embedded player: hand off to YouTube
-            v["embed"] = False
-        m["videos"].append(v)
+        m["videos"].append(_video(r, c))
         m.setdefault("_orders", []).append(c.teams)
     for m in matches:  # display the order most versions use (home team first)
         orders = m.pop("_orders")
-        home, away = max(set(orders), key=orders.count)
+        if m["league"] in MMA:
+            own, bill = m.pop("_league_orders", None), m.pop("_bill", None)
+            if orders[0]:
+                # A bout: the bill's order (UX: the result stays hidden, and the page writes the winner first) —
+                # the league's own title, else the night's name or the card as announced, else most titles.
+                a, b = own[0] if own else bill or max(orders, key=orders.count)
+                m["home"], m["away"] = a, b
+                m["short"] = [mma.surname(a), mma.surname(b)]
+                m["teams"] = [f"mma:{mma.slug(a)}", f"mma:{mma.slug(b)}"]
+            continue
+        home, away = max(orders, key=orders.count)  # a tie: the first video's order, the same at every run
+        if m.pop("_home", None) == away:  # the schedule's home club, whatever the titles say (« A at B »)
+            home, away = away, home
         m["home"], m["away"] = team_name(m["league"], home), team_name(m["league"], away)
         m["teams"] = [home, away]  # catalog keys ("league:KEY" in the cups), for the club filter
     return matches
@@ -145,8 +351,8 @@ def source_stats(matches: list[dict]) -> list[dict]:
 
 def _round_unit(m: dict):
     r = m.get("round")
-    if r and ("md" in r or "stage" in r):
-        return ("round", r.get("stage"), r.get("md"))
+    if r and ("md" in r or "stage" in r or "cup" in r):
+        return ("round", r.get("stage") or r.get("cup"), r.get("md"))
     # Highlights of a Sunday evening's game come out on Monday: the week starts on Tuesday.
     y, w, _ = datetime.fromtimestamp(m["date"] - 36 * 3600, timezone.utc).isocalendar()
     return ("week", y, w)
@@ -160,8 +366,10 @@ def trim(feed: dict, now: int) -> None:
     kept = []
     for lg, ms in by_league.items():
         ms.sort(key=lambda m: m["date"], reverse=True)
-        if lg == "nba":
+        if lg in ("nba", "nhl"):
             kept += [m for m in ms if m["date"] >= now - NBA_DAYS * 86400]
+        elif lg in MMA:  # by the night's day, so that a night stays or goes whole
+            kept += [m for m in ms if m["kickoff"] >= now - MMA_DAYS * 86400]
         elif lg in TOURNAMENTS:
             if ms[0]["date"] < now - EDITION_STAYS_DAYS * 86400:
                 continue
@@ -190,17 +398,34 @@ def build_feed(db: sqlite3.Connection, now: int | None = None) -> dict:
     """Every game since HISTORY_DAYS: rounds.annotate numbers them, then trim keeps the feed's."""
     now = now or int(time.time())
     stats_since = now - STATS_WINDOW_DAYS * 86400
-    matches = group_matches(_classified_videos(db, now - HISTORY_DAYS * 86400))
+    rejected: list = []
+    matches = group_matches(_classified_videos(db, now - HISTORY_DAYS * 86400), fixtures(db), rejected,
+                            nhl.index(db) if catalog.NORTH_AMERICA_OPEN else None)
+    if rejected:  # kept for the week's check (scope): videos of a league in index mode that fit no fixture
+        log.info("index mode: %d videos fit no fixture", len(rejected))
+        try:
+            db.execute("CREATE TABLE IF NOT EXISTS index_rejects (id TEXT PRIMARY KEY, league TEXT, title TEXT, seen INTEGER)")
+            db.executemany("INSERT OR IGNORE INTO index_rejects VALUES (?,?,?,?)", [(*x, now) for x in rejected])
+            db.commit()
+        except sqlite3.OperationalError:
+            pass
+    try:  # those set aside by this very run, for index.json (stats.index_report): the table keeps every one ever seen
+        db.execute("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)")
+        db.execute("INSERT OR REPLACE INTO meta VALUES ('index_rejects_now', ?)", (json.dumps(sorted(x[0] for x in rejected)),))
+        db.commit()
+    except sqlite3.OperationalError:
+        pass
     all_matches = [m for m in matches if m["date"] >= stats_since]
-    for m in matches:
-        for v in m["videos"]:
-            v.pop("views", None)
     matches.sort(key=lambda m: m["date"], reverse=True)
     used = {v["src"] for m in matches for v in m["videos"]}
     return {
         "version": FEED_VERSION,
         "generated": now,
-        "leagues": LEAGUES,
+        # A tennis tournament only while it has games: before, the apps would offer an empty tile (and the
+        # published versions, which don't know tennis, would show it as football).
+        # A national cup too: it is listed once a video has joined one of its ties.
+        "leagues": [lg for lg in LEAGUES if lg["key"] not in (*TENNIS, *cups.CUPS, *MMA)
+                    or any(m["league"] == lg["key"] for m in matches)],
         "presets": PRESETS,
         "home_leagues": HOME_LEAGUES,
         "languages": LANGUAGES,
@@ -219,7 +444,10 @@ def vpn_offers() -> dict:
     data = json.loads((Path(__file__).parent / "vpns.json").read_text())
     for o in data["offers"]:
         o["affiliate"] = os.environ.get(f"VPN_AFF_{o['key'].upper()}", "")
-    return {"checked": data["checked"], "offers": data["offers"]}
+    # In ralenti.app/vpn/'s written rule (vpn.py): a free version first, then the cheapest, then by name;
+    # every client shows them in this order (UX, the user, 11 Dec 2026).
+    offers = sorted(data["offers"], key=lambda o: (not o["free_tier"], o["price"], o["name"].lower()))
+    return {"checked": data["checked"], "offers": offers}
 
 
 def write_feed(feed: dict, out_dir: str) -> str:

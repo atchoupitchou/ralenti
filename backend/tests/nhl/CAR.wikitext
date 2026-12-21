@@ -1,0 +1,84 @@
+==Schedule and results==
+
+===Preseason===
+The Carolina Hurricanes preseason schedule was released on June 26, 2026.<ref>{{cite news |date=June 26, 2026 |title=Hurricanes Announce 2026 Exhibition Schedule |url=https://www.nhl.com/hurricanes/news/hurricanes-announce-2026-exhibition-schedule |work=NHL |publisher=Canes PR @CanesPR |access-date=September 3, 2026}}</ref>
+{{Game log start|style=|title=}}
+{{Game log section start| Game| Date| Opponent| Score| OT| Decision| Location| Attendance| Record| Recap| hide=y | style=background:#FFFFFF; border-top:#000000 2px solid; border-bottom:#CC0000 2px solid;|title=2026 preseason game log: 3–3–0 (Home: 2–2–0; Road: 1–1–0)}}
+|- {{Game-lost}}
+| {{tooltip|P1|Prospect showcase game}} || September 13 || [[2026–27 Nashville Predators season|Nashville]] || 1–4 || || [[Ruslan Khazheyev|Khazheyev]] || [[Morrisville, North Carolina|Lane Arena]] || N/A || 0–1–0 || <ref>{{cite web |title=Recap: Canes' Prospects Fall To Preds |url=https://www.nhl.com/hurricanes/news/recap-canes-prospects-fall-to-preds |website=NHL.com |access-date=September 14, 2026 |date=September 13, 2026|first1=Walt|last1=Ruff|first2=Peter|last2=Dewar}}</ref>
+|- {{Game-lost}}
+| {{tooltip|P2|Prospect showcase game}} || September 15 || [[2026–27 Tampa Bay Lightning season|Tampa Bay]] || 2–4 || || [[Zachary Jovanovski|Jovanovski]] || Lane Arena || N/A || 0–2–0 || <ref>{{cite web |title=Recap: Canes Close Prospect Showcase With Loss To Bolts |url=https://www.nhl.com/hurricanes/news/recap-canes-close-prospect-showcase-with-loss-to-bolts |website=NHL.com |access-date=September 15, 2026 |date=September 15, 2026|first1=Walt|last1=Ruff|first2=Peter|last2=Dewar}}</ref>
+|- {{Game-lost}}
+| 1 || September 20 || @ [[2026–27 Florida Panthers season|Florida]] || 3–6 ||  || [[Pyotr Kochetkov|Kochetkov]] || [[Amerant Bank Arena]] || 16,147 || 0–3–0 || <ref>{{cite web |title=Carolina - Florida - Sep 20, 2026 |url=https://www.nhl.com/gamecenter/car-vs-fla/2026/09/20/2026010010 |website=NHL.com |access-date=September 4, 2026 |date=September 20, 2026}}</ref>
+|- {{Game-won}}
+{{Game log section end}}
+|-
+|
+{{legend2|#cfc|Win|border=1px solid #ccffcc}}
+{{legend2|#fcc|Loss|border=1px solid #ffcccc}}
+{{legend2|#fff|Overtime/shootout loss|border=1px solid #AAAAAA}}
+{{Game log end}}
+
+===Regular season===
+The Carolina Hurricanes regular season schedule was released on July 16, 2026.<ref>{{cite news |date=July 16, 2026 |title=Carolina Hurricanes Schedule 2026-27 |url=https://www.espn.com/nhl/team/schedule/_/name/car/seasontype/2 |work=NHL |publisher=ESPN |access-date=September 3, 2026}}</ref>
+{{Game log start|style=background:#FFFFFF; border-top:#000000 5px solid; border-bottom:#CC0000 5px solid;|title=2026–27 game log}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#000000 2px solid; border-bottom:#CC0000 2px solid;||title=September: 0–0–1 (Home: 0–0–1; Road: 0–0–0)| Game| Date| Opponent| Score| OT| Decision| Location| Attendance| Record| Points| Recap}}
+|-
+{{Game log section end}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#000000 2px solid; border-bottom:#CC0000 2px solid;||title=October: 11–2–1 (Home: 4–1–0; Road: 7–1–1)| Game| Date| Opponent| Score| OT| Decision| Location| Attendance| Record| Points| Recap}}
+|- {{Game-won}}
+| 4 || October 6 || @ [[2026–27 Montreal Canadiens season|Montreal]] || 6–4 || || Bussi (1–1–1) || [[Bell Centre]] || 20,962 || 2–1–1  || 5 || <ref>{{cite web |title=Carolina - Montreal - Oct 6, 2026 |url=https://www.nhl.com/gamecenter/car-vs-mtl/2026/10/06/2026020045 |website=NHL.com |access-date=October 6, 2026 |date=October 6, 2026}}</ref>
+|- {{Game-won}}
+| 9 || October 17 || @ [[2026–27 Winnipeg Jets season|Winnipeg]] || 3–2 || || Kochetkov (5–0–0) || [[Canada Life Centre]] || 14,415 || 7–1–1 || 15 || <ref>{{cite web |title=Carolina - Winnipeg - Oct 17, 2026 |url=https://www.nhl.com/gamecenter/car-vs-wpg/2026/10/17/2026020122 |website=NHL.com |access-date=October 17, 2026 |date=October 17, 2026}}</ref>
+|-
+{{Game log section end}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#000000 2px solid; border-bottom:#CC0000 2px solid;||title=November: 10–1–1 (Home: 5–0–1; Road: 5–1–0)| Game| Date| Opponent| Score| OT| Decision| Location| Attendance| Record| Points| Recap}}
+|- {{Game-won}}
+| 16 || November 1 || [[2026–27 Winnipeg Jets season|Winnipeg]] || 7–0 || || [[Pyotr Kochetkov|Kochetkov]] (10–0–0) || [[Lenovo Center]] || 18,818 || 12–2–2 || 26 || <ref>{{cite web |title=Winnipeg - Carolina - Nov 1, 2026 |url=https://www.nhl.com/gamecenter/wpg-vs-car/2026/11/01/2026020227 |website=NHL.com |access-date=November 1, 2026 |date=November 1, 2026}}</ref>
+|- {{Game-won}}
+| 20{{Note label|Note1|A|A}} || November 12 || @ [[2026–27 Seattle Kraken season|Seattle]] || 4–1 || || Bussi (4–2–2) || [[Veikkaus Arena]] || 12,523 || 15–3–2 || 32 || <ref>{{cite web |title=Carolina - Seattle - Nov 12, 2026 |url=https://www.nhl.com/gamecenter/car-vs-sea/2026/11/12/2026020309 |website=NHL.com |access-date=November 12, 2026 |date=November 12, 2026}}</ref>
+|- {{Game-won}}
+| 21{{Note label|Note1|A|A}} || November 14 || Seattle || 5–1 || || Kochetkov (12–1–0) || Veikkaus Arena || 12,813 || 16–3–2 || 34 || <ref>{{cite web |title=Seattle - Carolina - Nov 14, 2026 |url=https://www.nhl.com/gamecenter/sea-vs-car/2026/11/14/2026020321 |website=NHL.com |access-date=November 14, 2026 |date=November 14, 2026}}</ref>
+|- {{Game-otl}}
+| 22 || November 19 || [[2026–27 Montreal Canadiens season|Montreal]] || 1–2 || OT || Kochetkov (12–1–1) || Lenovo Center || 18,838 || 16–3–3 || 35 || <ref>{{cite web |title=Montreal - Carolina - Nov 19, 2026 |url=https://www.nhl.com/gamecenter/mtl-vs-car/2026/11/19/2026020352 |website=NHL.com |access-date=November 19, 2026 |date=November 19, 2026}}</ref>
+|- {{Game-won}}
+| 24 || November 22 || @ [[2026–27 New York Rangers season|NY Rangers]] || 5–2 || || Bussi (5–2–2) || [[Madison Square Garden]] || 18,006 || 18–3–3 || 39 || <ref>{{cite web |title=Carolina - NY Rangers - Nov 22, 2026 |url=https://www.nhl.com/gamecenter/car-vs-nyr/2026/11/22/2026020373 |website=NHL.com |access-date=November 22, 2026 |date=November 22, 2026}}</ref>
+|- {{Game-won}}
+| 25 || November 25 || @ [[2026–27 Tampa Bay Lightning season|Tampa Bay]] || 3–1 || || Bussi (6–2–2) || [[Benchmark International Arena]] || 19,092 || 19–3–3 || 41 || <ref>{{cite web |title=Carolina - Tampa Bay - Nov 25, 2026 |url=https://www.nhl.com/gamecenter/car-vs-tbl/2026/11/25/2026020388 |website=NHL.com |access-date=November 25, 2026 |date=November 25, 2026}}</ref>
+|- {{Game-won}}
+| 27 || November 30 || @ NY Rangers || 5–0 || || Bussi (7–2–2) || Madison Square Garden || 17,413 || 21–3–3 || 45 || <ref>{{cite web |title=Carolina - NY Rangers - Nov 30, 2026 |url=https://www.nhl.com/gamecenter/car-vs-nyr/2026/11/30/2026020431 |website=NHL.com |access-date=November 30, 2026 |date=November 30, 2026}}</ref>
+|-
+{{Game log section end}}
+{{Game log section start|hide=n|style=background:#FFFFFF; border-top:#000000 2px solid; border-bottom:#CC0000 2px solid;||title=December: 6–2–0 (Home: 4–1–0; Road: 2–1–0)| Game| Date| Opponent| Score| OT| Decision| Location| Attendance| Record| Points| Recap}}
+|- {{Game-won}}
+| 30 || December 8 || [[2026–27 New York Rangers season|NY Rangers]] || 6–0 || || Kochetkov (15–2–1) || Lenovo Center || 18,800 || 23–4–3 || 49 || <ref>{{cite web |title=NY Rangers - Carolina - Dec 8, 2026 |url=https://www.nhl.com/gamecenter/nyr-vs-car/2026/12/08/2026020490 |website=NHL.com |access-date=December 8, 2026 |date=December 8, 2026}}</ref>
+|- {{Game-won}}
+| 35 || December 18 || @ [[2026–27 Colorado Avalanche season|Colorado]] || 4–3 || OT || Kochetkov (18–2–1) || [[Ball Arena]] || 18,107 || 27–5–3 || 57 || <ref>{{cite web |title=Carolina - Colorado - Dec 18, 2026 |url=https://www.nhl.com/gamecenter/car-vs-col/2026/12/18/2026020565 |website=NHL.com |access-date=December 18, 2026 |date=December 18, 2026}}</ref>
+|- <!-- {{Game-won}}, {{Game-lost}} {{Game-otl}} -->
+| 37 || December 26 || [[2026–27 Pittsburgh Penguins season|Pittsburgh]] || – || ||  || Lenovo Center ||  ||  ||  || <ref>{{cite web |title=Pittsburgh - Carolina - Dec 26, 2026 |url=https://www.nhl.com/gamecenter/pit-vs-car/2026/12/26/2026020606 |website=NHL.com |access-date=December 26, 2026 |date=December 26, 2026}}</ref>
+|- <!-- {{Game-won}}, {{Game-lost}} {{Game-otl}} -->
+| 38 || December 28 || [[2026–27 Tampa Bay Lightning season|Tampa Bay]] || – || ||  || Lenovo Center ||  ||  ||  || <ref>{{cite web |title=Tampa Bay - Carolina - Dec 28, 2026 |url=https://www.nhl.com/gamecenter/tbl-vs-car/2026/12/28/2026020623 |website=NHL.com |access-date=December 28, 2026 |date=December 28, 2026}}</ref>
+|- <!-- {{Game-won}}, {{Game-lost}} {{Game-otl}} -->
+| 39 || December 29 || @ Pittsburgh || – || ||  || [[PPG Paints Arena]] ||  ||  ||  || <ref>{{cite web |title=Carolina - Pittsburgh - Dec 29, 2026 |url=https://www.nhl.com/gamecenter/car-vs-pit/2026/12/29/2026020630 |website=NHL.com |access-date=December 29, 2026 |date=December 29, 2026}}</ref>
+|-
+{{Game log section end}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#000000 2px solid; border-bottom:#CC0000 2px solid;||title=January: 0–0–0 (Home: 0–0–0; Road: 0–0–0)| Game| Date| Opponent| Score| OT| Decision| Location| Attendance| Record| Points| Recap}}
+|-
+{{Game log section end}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#000000 2px solid; border-bottom:#CC0000 2px solid;||title=February: 0–0–0 (Home: 0–0–0; Road: 0–0–0)| Game| Date| Opponent| Score| OT| Decision| Location| Attendance| Record| Points| Recap}}
+|-
+{{Game log section end}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#000000 2px solid; border-bottom:#CC0000 2px solid;||title=March: 0–0–0 (Home: 0–0–0; Road: 0–0–0)| Game| Date| Opponent| Score| OT| Decision| Location| Attendance| Record| Points| Recap}}
+|-
+{{Game log section end}}
+{{Game log section start|hide=y|style=background:#FFFFFF; border-top:#000000 2px solid; border-bottom:#CC0000 2px solid;||title=April: 0–0–0 (Home: 0–0–0; Road: 0–0–0)| Game| Date| Opponent| Score| OT| Decision| Location| Attendance| Record| Points| Recap}}
+|-
+{{Game log section end}}
+|
+{{legend2|#cfc|Win (2 points)|border=1px solid #ccffcc}}
+{{legend2|#fcc|Loss (0 points)|border=1px solid #ffcccc}}
+{{legend2|#fff|Overtime/shootout loss (1 point)|border=1px solid #AAAAAA}}
+<br>'''''Notes:'''''<br>
+{{Note label|Note1|A|A}} – Game played at [[Veikkaus Arena]] in [[Helsinki]], Finland
+{{Game log end}}
+

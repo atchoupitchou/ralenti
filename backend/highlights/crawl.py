@@ -23,7 +23,7 @@ import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 
-from .catalog import SOURCES, Source
+from .catalog import LIVE_SOURCES, SOURCES, Source
 
 log = logging.getLogger(__name__)
 
@@ -74,6 +74,17 @@ def _get(url: str, timeout: float = 15) -> bytes:
         return r.read()
 
 
+# The Data API's quota spent by this process, by method: every call here costs one unit, and Google counts a call
+# that it refuses too. Read by stats.record after a run.
+API_UNITS: dict[str, int] = {}
+
+
+def _api(method: str, query: str) -> bytes:
+    """One call to the YouTube Data API ([method]: « playlistItems », « videos »), counted."""
+    API_UNITS[method] = API_UNITS.get(method, 0) + 1
+    return _get(f"https://www.googleapis.com/youtube/v3/{method}?{query}")
+
+
 def _parse_feed(xml: bytes) -> list[dict]:
     root = ET.fromstring(xml)
     out = []
@@ -120,7 +131,7 @@ def fetch_source_api(src: Source, api_key: str, pages: int = 1, until: int | Non
         if token:
             q["pageToken"] = token
         try:
-            data = json.loads(_get("https://www.googleapis.com/youtube/v3/playlistItems?" + urllib.parse.urlencode(q)))
+            data = json.loads(_api("playlistItems", urllib.parse.urlencode(q)))
         except (urllib.error.URLError, TimeoutError, ValueError) as exc:
             log.debug("%s: API playlist failed: %s", src.key, exc)
             break
@@ -165,8 +176,9 @@ def parse_iso_duration(s: str) -> int:
 
 
 RECHECK_DAYS = 7      # the match pages show each video's countries: ask again after a week
-RECHECK_WITHIN = 120  # ... for videos up to this old (a season's pages)
+RECHECK_WITHIN = 120  # ... for videos up to this old, until a build has listed the rounds kept
 BACKLOG = 5000        # older or stale videos per run: 100 API units, on top of the new ones
+VIEWS_FRESH_H = 72    # the view counts of videos up to this old are asked again every hour (the apps rank by them)
 # A channel's history, once: the feed shows four rounds, and a tournament from its first game.
 # 1 API unit per 50 videos; the busiest channels post ~10 a day.
 BACKFILL_DAYS = 75
@@ -182,33 +194,51 @@ def enrich(db: sqlite3.Connection, api_key: str, max_age_days: int = 21) -> int:
     # Then a few hundred from the backlog: videos never asked (found before the API key, or
     # too old for the pass above), and those whose countries were last checked a week ago.
     # Deleted or private ones get duration 0 below, and leave the match pages.
+    # The videos rechecked are those of the match pages' rounds kept (matches.kept_rounds, written by the
+    # last build), whatever their age; before a first build, those of the last RECHECK_WITHIN days.
+    db.execute("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)")
+    kept = db.execute("SELECT v FROM meta WHERE k='kept_videos'").fetchone()
+    db.execute("CREATE TEMP TABLE IF NOT EXISTS kept (id TEXT PRIMARY KEY)")
+    db.execute("DELETE FROM kept")
+    db.executemany("INSERT OR IGNORE INTO kept VALUES (?)", [(i,) for i in json.loads(kept[0])] if kept else [])
+    recent = "published>=?" if kept is None else "id IN (SELECT id FROM kept) AND ?>0"
     ids += [r[0] for r in db.execute(
         "SELECT id FROM videos WHERE published<? AND (enriched=0 OR embeddable IS NULL) "
-        "UNION ALL SELECT id FROM videos WHERE enriched=1 AND duration>0 AND published>=? "
+        f"UNION ALL SELECT id FROM videos WHERE enriched=1 AND duration>0 AND {recent} "
         "AND (region_checked IS NULL OR region_checked<?) LIMIT ?",
         (since, now - RECHECK_WITHIN * 86400, now - RECHECK_DAYS * 86400, BACKLOG))]
+    # The view counts move fast the first days: those videos are asked again once an hour (about
+    # 25 units a time; the channels' listings already take most of the daily quota).
+    db.execute("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)")
+    last = db.execute("SELECT v FROM meta WHERE k='views_refreshed'").fetchone()
+    if last is None or now - int(last[0]) >= 3600:
+        ids += [r[0] for r in db.execute(
+            "SELECT id FROM videos WHERE enriched=1 AND duration>0 AND published>=?", (now - VIEWS_FRESH_H * 3600,))]
+        db.execute("INSERT OR REPLACE INTO meta VALUES ('views_refreshed', ?)", (str(now),))
     ids = list(dict.fromkeys(ids))
     done = 0
     for i in range(0, len(ids), 50):
         batch = ids[i:i + 50]
-        q = urllib.parse.urlencode({"part": "contentDetails,snippet,status", "id": ",".join(batch),
+        q = urllib.parse.urlencode({"part": "contentDetails,snippet,status,statistics", "id": ",".join(batch),
                                     "key": api_key, "maxResults": 50})
         try:
-            data = json.loads(_get(f"https://www.googleapis.com/youtube/v3/videos?{q}"))
+            data = json.loads(_api("videos", q))
         except urllib.error.HTTPError as exc:
             log.warning("YouTube API error %s: %s", exc.code, exc.read()[:300])
             break
         found = set()
         for item in data.get("items", []):
             cd, sn, st = item.get("contentDetails", {}), item.get("snippet", {}), item.get("status", {})
+            views = item.get("statistics", {}).get("viewCount")  # absent when the uploader hides it
             rr = cd.get("regionRestriction")
             db.execute(
                 "UPDATE videos SET duration=?, audio_lang=?, region=?, live=?, embeddable=?, enriched=1, "
-                "region_checked=? WHERE id=?",
+                "region_checked=?, views=COALESCE(?, views) WHERE id=?",
                 (parse_iso_duration(cd.get("duration", "")),
                  sn.get("defaultAudioLanguage") or sn.get("defaultLanguage"),
                  json.dumps(rr) if rr else None, sn.get("liveBroadcastContent"),
-                 int(bool(st.get("embeddable", True))), int(time.time()), item["id"]))
+                 int(bool(st.get("embeddable", True))), int(time.time()),
+                 int(views) if views is not None else None, item["id"]))
             found.add(item["id"])
         for vid in set(batch) - found:  # deleted or private
             db.execute("UPDATE videos SET enriched=1, duration=0, embeddable=0, region_checked=? WHERE id=?",
@@ -218,13 +248,27 @@ def enrich(db: sqlite3.Connection, api_key: str, max_age_days: int = 21) -> int:
     return done
 
 
-def crawl(db: sqlite3.Connection, api_key: str | None = None, sources=SOURCES, pages: int = 1) -> dict:
+API_NET_S = 3600  # every channel's list through the API once an hour, in case its RSS lags
+
+
+def crawl(db: sqlite3.Connection, api_key: str | None = None, sources=LIVE_SOURCES, pages: int = 1) -> dict:
     done = {r[0] for r in db.execute("SELECT source FROM backfilled")}
-    until = int(time.time()) - BACKFILL_DAYS * 86400
+    now = int(time.time())
+    until = now - BACKFILL_DAYS * 86400
+    # The API listing costs a unit a channel: 90 channels every 15 min took ~8,600 of the 10,000 a day (Dec 2026).
+    # It is asked only when the RSS may have missed videos (its 15 all new, or no answer), for a channel not
+    # backfilled yet, and for all once an hour.
+    db.execute("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)")
+    last = db.execute("SELECT v FROM meta WHERE k='api_listed'").fetchone()
+    net = last is None or now - int(last[0]) >= API_NET_S
+    known = {r[0] for r in db.execute("SELECT id FROM videos WHERE published>=?", (now - 60 * 86400,))}
+    asked = []
 
     def fetch(src):
         entries = fetch_source(src)
-        if api_key:  # RSS first: it carries the view counts the API listing lacks
+        gap = not entries or not any(e["id"] in known for e in entries)
+        if api_key and (net or gap or src.key not in done):  # RSS first: it carries the view counts the API listing lacks
+            asked.append(src.key)
             seen = {e["id"] for e in entries}
             more = (fetch_source_api(src, api_key, pages) if src.key in done
                     else fetch_source_api(src, api_key, BACKFILL_PAGES, until))
@@ -238,8 +282,12 @@ def crawl(db: sqlite3.Connection, api_key: str | None = None, sources=SOURCES, p
             if src.key not in done and entries:  # an empty answer (API down) tries again next run
                 db.execute("INSERT OR REPLACE INTO backfilled VALUES (?, ?)", (src.key, int(time.time())))
         db.commit()
+    if api_key and net:
+        db.execute("INSERT OR REPLACE INTO meta VALUES ('api_listed', ?)", (str(now),))
+        db.commit()
     enriched = enrich(db, api_key) if api_key else 0
-    log.info("crawl: %d new videos, %d enriched", sum(new.values()), enriched)
+    log.info("crawl: %d new videos, %d enriched, %d channels listed through the API%s",
+             sum(new.values()), enriched, len(asked), " (hourly)" if net else "")
     return {"new": new, "enriched": enriched}
 
 

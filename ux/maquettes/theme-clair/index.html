@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Version claire du site : maquette</title><style>
+:root{color-scheme:light dark;--bg:#f6f7f5;--fg:#0A1610;--mut:#56615a;--card:#fff;--line:#dfe3df;--acc:#4d6b00;--old:#a33;--new:#1a7f37}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1511;--fg:#eef2ee;--mut:#9aa69e;--card:#16201b;--line:#26322b;--acc:#B6F000;--old:#ff8f8f;--new:#7ee08f}}
+body{margin:0;font:17px/1.6 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:920px;margin:0 auto;padding:36px 22px 70px}
+h1{font-size:1.7rem;line-height:1.25;margin:0 0 8px}h2{font-size:1.3rem;margin:46px 0 10px}h3{font-size:1.05rem;margin:26px 0 6px}
+p,li{max-width:70ch}.lead{color:var(--mut)}
+figure{margin:16px 0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0A1610}
+figure img{width:100%;display:block}figure.ph{max-width:390px}
+figcaption{background:var(--card);padding:10px 14px;font-size:.92rem;color:var(--mut)}
+.q{border-left:4px solid var(--acc);background:var(--card);padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:.92rem;margin:10px 0;min-width:560px}td,th{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.old{color:var(--old);text-decoration:line-through}.new{color:var(--new);font-weight:600}
+.gh{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:14px 0;font-size:.95rem}
+.gh .c{text-align:center}.gh table{min-width:0;width:100%}.gh code{font-size:.88em}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:0 .6em;font-size:.8rem;margin:2px;color:var(--mut)}
+.tag.n{border-color:var(--new);color:var(--new)}
+</style></head><body><main>
+<h1>Version claire du site : maquette</h1>
+<p class="lead">Ta demande du 20 décembre, transmise par l'orchestrateur (t1z) : « j'aimerais une version claire du site/aujourd'hui on n'a que la version sombre. et un toggle pour passer de l'un à l'autre, comme cela se fait si souvent. » Les écrans sont les vraies pages du site, recolorées. Rien n'est confié avant ton choix.</p>
+<p><i>/web passe en clair avec le site : ta réponse « Oui » du 20 décembre. /tv et l’appli télé restent sombres.</i></p>
+
+<h2>Le travail fini, à valider avant la sortie</h2>
+<p>Ton choix : « confie L3 à web. » web (t17) a fait le site, les pages VPN et /web. android (t1q) a fait les pages de match en reprenant le thème de web. J'ai relu toutes les pages en clair et en sombre, sur ordinateur et sur téléphone, y compris en arabe. Les deux défauts que j'avais relevés sont corrigés. Rien n'est en ligne pour l'instant.</p>
+<div class="q"><b>À décider :</b> on met tout en ligne en une fois, le site, /web et les pages de match ? Il y aura un bouton lune/soleil à gauche du choix de la langue. Au départ, le site suit le réglage clair ou sombre de l'appareil. /tv et l'appli télé restent sombres.</div>
+<figure><img src="build/site-accueil-1280.png" alt="Accueil du site en clair"><figcaption>Accueil du site.</figcaption></figure>
+<figure class="ph"><img src="build/site-accueil-390.png" alt="Accueil sur téléphone"><figcaption>Accueil sur téléphone.</figcaption></figure>
+<figure><img src="build/site-vpn-1280.png" alt="Page VPN"><figcaption>Ralenti &amp; VPN.</figcaption></figure>
+<figure><img src="build/web-accueil-1280.png" alt="/web en clair"><figcaption>/web, accueil.</figcaption></figure>
+<figure class="ph"><img src="build/web-reglages-390.png" alt="Réglages de /web"><figcaption>Réglages de /web sur téléphone : les tuiles des ligues sont pâles, et leur nom se lit.</figcaption></figure>
+<figure class="ph"><img src="build/match-explorer-390.png" alt="Explorer"><figcaption>Explorer sur téléphone.</figcaption></figure>
+<figure><img src="build/match-ligue1-1280.png" alt="Page Ligue 1"><figcaption>Page de la Ligue 1.</figcaption></figure>
+<figure class="ph"><img src="build/match-match-390.png" alt="Page de match"><figcaption>Page d'un match sur téléphone.</figcaption></figure>
+<figure><img src="build/match-equipe-nba-1280.png" alt="Page d'équipe NBA"><figcaption>Page d'une équipe NBA.</figcaption></figure>
+
+<h2>C2, encore plus clair</h2>
+<p>Tes réponses : « C2, essaie avec des variations encore plus claires. (tout en gardant ce léger ton vert bien entendu) » et « Oui » pour /web en même temps que le site. Les trois gardent le filet de C2, la pointe de vert et l’écart entre carte et fond : seule la clarté monte.</p>
+<table style="border-collapse:collapse;margin:10px 0;font-size:14px"><tr><td style="padding:4px 12px 4px 0"></td><td style="padding:4px 12px 4px 0"><b>Fond</b></td><td style="padding:4px 12px 4px 0"><b>Carte</b></td><td style="padding:4px 12px 4px 0"><b>Pastilles</b></td><td style="padding:4px 12px 4px 0"><b>Filet</b></td></tr><tr><td style="padding:4px 12px 4px 0">C2 (d’avant)</td><td style="padding:4px 12px 4px 0">#F9FBF7</td><td style="padding:4px 12px 4px 0">#F0F3ED</td><td style="padding:4px 12px 4px 0">#E4E8E1</td><td style="padding:4px 12px 4px 0">#E3E7E0</td></tr><tr><td style="padding:4px 12px 4px 0">L1</td><td style="padding:4px 12px 4px 0">#FAFCF8</td><td style="padding:4px 12px 4px 0">#F4F7F1</td><td style="padding:4px 12px 4px 0">#E8ECE4</td><td style="padding:4px 12px 4px 0">#E6EAE2</td></tr><tr><td style="padding:4px 12px 4px 0"><b>L2</b></td><td style="padding:4px 12px 4px 0">#FBFDF9</td><td style="padding:4px 12px 4px 0">#F5F8F3</td><td style="padding:4px 12px 4px 0">#EAEEE7</td><td style="padding:4px 12px 4px 0">#E4E8E0</td></tr><tr><td style="padding:4px 12px 4px 0">L3</td><td style="padding:4px 12px 4px 0">#FCFEFA</td><td style="padding:4px 12px 4px 0">#F7F9F5</td><td style="padding:4px 12px 4px 0">#ECF0E9</td><td style="padding:4px 12px 4px 0">#E4E8E0</td></tr></table>
+<div class="q"><b>Tranché : L3.</b> L1, L2 ou L3 ? Je recommande <b>L2</b>. Dans L3, la carte ne se distingue presque plus du fond et seul le filet la dessine : c’est le plus proche de Cloudflare. L2 garde un rien de relief.</div>
+<h3 style="margin:26px 0 6px">L1</h3>
+<figure><img src="x-l1-accueil.png" alt="L1, accueil"><figcaption>Accueil.</figcaption></figure>
+<figure><img src="x-l1-match.png" alt="L1, match"><figcaption>Page de match.</figcaption></figure>
+<h3 style="margin:26px 0 6px">L2 (recommandée)</h3>
+<figure><img src="x-l2-accueil.png" alt="L2, accueil"><figcaption>Accueil.</figcaption></figure>
+<figure><img src="x-l2-match.png" alt="L2, match"><figcaption>Page de match.</figcaption></figure>
+<figure><img src="x-l2-web.png" alt="L2, /web"><figcaption>/web passe en clair avec le site (ta réponse « Oui »). Les durées restent sombres sur les vignettes.</figcaption></figure>
+<figure class="ph"><img src="x-l2-ligue.png" alt="L2, ligue sur téléphone"><figcaption>Sur téléphone.</figcaption></figure>
+<h3 style="margin:26px 0 6px">L3</h3>
+<figure><img src="x-l3-accueil.png" alt="L3, accueil"><figcaption>Accueil.</figcaption></figure>
+<figure><img src="x-l3-match.png" alt="L3, match"><figcaption>Page de match.</figcaption></figure>
+<figure><img src="x-l3-web.png" alt="L3, /web"><figcaption>/web.</figcaption></figure>
+<h2>Versions précédentes</h2>
+<h2>C, un poil plus clair, à la Cloudflare</h2>
+<p>Ton choix : « plutôt C, avec un fond et une carte un poil plus clair. Regarde un peu ce qui se fait du côté de CloudFlare en design d'interface ». J'ai lu le système de design de Cloudflare, Kumo, publié sur GitHub (thème clair de son tableau de bord).</p>
+<ul>
+<li><b>La page n'est jamais blanc pur.</b> Le fond est presque blanc (98,75 % de clarté). Le blanc est réservé aux champs et aux boutons.</li>
+<li><b>Des marches minuscules.</b> Il y a 1 à 3 points de clarté entre deux couches : fond, carte, zone en retrait. La différence de couleur ne suffit pas à elle seule.</li>
+<li><b>Un filet très clair autour des cartes</b> (93,5 % de clarté) fait le travail. Il est presque invisible à l'œil, mais la carte tient. L'ombre est réduite à presque rien.</li>
+<li><b>Un gris neutre</b> pour Cloudflare. Je garde chez nous une pointe de vert, sinon le citron jure.</li>
+</ul>
+<p>J'en ai tiré deux versions de C. Le fond passe de #F5F7F2 à <b>#F9FBF7</b> et la carte de #EBEFE7 à <b>#F0F3ED</b> : les deux sont plus clairs et gardent le même écart. Les pastilles passent à #E4E8E1.</p>
+<div><i>Tu as choisi C2.</i> Question d’alors : C1 (sans filet) ou C2 (avec le filet, à la Cloudflare) ? Je recommande <b>C2</b> : avec des marches aussi douces, le filet garde la carte nette sur un écran moins bon ou en plein soleil.</div>
+<h3 style="margin:26px 0 6px">C1. Plus clair, sans filet</h3>
+<figure><img src="w-c1-accueil.png" alt="C1, accueil"><figcaption>Accueil.</figcaption></figure>
+<figure><img src="w-c1-match.png" alt="C1, match"><figcaption>Page de match.</figcaption></figure>
+<figure class="ph"><img src="w-c1-ligue.png" alt="C1, ligue sur téléphone"><figcaption>Sur téléphone.</figcaption></figure>
+<h3 style="margin:26px 0 6px">C2. Plus clair, avec le filet (recommandée)</h3>
+<figure><img src="w-c2-accueil.png" alt="C2, accueil"><figcaption>Accueil : filet #E3E7E0 autour des cartes.</figcaption></figure>
+<figure><img src="w-c2-match.png" alt="C2, match"><figcaption>Page de match.</figcaption></figure>
+<figure class="ph"><img src="w-c2-ligue.png" alt="C2, ligue sur téléphone"><figcaption>Sur téléphone.</figcaption></figure>
+<p style="color:var(--muted)">Source : <a href="https://github.com/cloudflare/kumo/blob/main/packages/kumo/src/styles/theme-kumo.css">cloudflare/kumo, theme-kumo.css</a>.</p>
+<h2>Carte et fond : quatre autres accords</h2>
+<p>Ta remarque du 20 décembre : « je trouve que le blanc de la carte s'intègre mal avec le fond blanc cassé. fais-moi d'autres propositions afin de créer une transition visuelle plus douce. » Dans les quatre, la carte n'est plus blanche pure et n'a plus d'ombre. Je recommande <b>C</b>.</p>
+<p><i>Tu as choisi C le 20 décembre.</i></p>
+<h3 style="margin:26px 0 6px">A. Fond blanc, cartes teintées</h3>
+<figure><img src="v-a-accueil.png" alt="A, accueil"><figcaption>L'inverse de la première maquette : la page est blanche, les cartes prennent le ton cassé.</figcaption></figure>
+<figure><img src="v-a-match.png" alt="A, match"><figcaption>Sur une page de match.</figcaption></figure>
+<h3 style="margin:26px 0 6px">B. Même fond, carte à peine plus claire, un filet</h3>
+<figure><img src="v-b-accueil.png" alt="B, accueil"><figcaption>La carte se détache par un trait fin, presque pas par sa couleur.</figcaption></figure>
+<figure><img src="v-b-match.png" alt="B, match"><figcaption>Sur une page de match.</figcaption></figure>
+<h3 style="margin:26px 0 6px">C. Même fond, carte un ton plus foncé (recommandée)</h3>
+<figure><img src="v-c-accueil.png" alt="C, accueil"><figcaption>La carte est du même vert-gris que le fond, un cran en dessous. Ni trait ni ombre.</figcaption></figure>
+<figure><img src="v-c-match.png" alt="C, match"><figcaption>Sur une page de match.</figcaption></figure>
+<figure class="ph"><img src="v-c-ligue.png" alt="C, ligue sur téléphone"><figcaption>Sur téléphone.</figcaption></figure>
+<h3 style="margin:26px 0 6px">D. Fond plus soutenu, carte claire</h3>
+<figure><img src="v-d-accueil.png" alt="D, accueil"><figcaption>Le fond descend d'un cran, la carte reste claire sans être blanche.</figcaption></figure>
+<figure><img src="v-d-match.png" alt="D, match"><figcaption>Sur une page de match.</figcaption></figure>
+<ul>
+<li><b>Pourquoi C :</b> c'est la logique du thème sombre, retournée. En sombre, la carte est le même vert que le fond, un cran plus clair ; en clair, un cran plus foncé. Aucun blanc pur ne vient trancher.</li>
+<li><b>A</b> est la plus lumineuse, mais la page blanche fatigue plus sur un grand écran.</li>
+<li><b>B</b> est la plus discrète ; elle ajoute des traits partout.</li>
+<li><b>D</b> garde l'idée de la première maquette en l'adoucissant ; l'ensemble est un peu plus gris.</li>
+</ul>
+<h2>La première maquette, pour mémoire</h2>
+<h2>1. L'accueil</h2>
+<figure><img src="accueil-1280.png" alt="Accueil en clair"><figcaption>Le haut de l'accueil. Le bouton clair / sombre est le rond à gauche de la langue.</figcaption></figure>
+<figure><img src="accueil-1280-1.png" alt="Les compétitions en clair"><figcaption>Les compétitions.</figcaption></figure>
+<figure><img src="accueil-1280-2.png" alt="Pied de page en clair"><figcaption>Le bas de page.</figcaption></figure>
+<figure class="ph"><img src="accueil-390.png" alt="Accueil en clair sur téléphone"><figcaption>Sur téléphone.</figcaption></figure>
+
+<h2>2. Explorer, une ligue, un match</h2>
+<figure class="ph"><img src="explorer-390.png" alt="Explorer en clair"><figcaption>Le sommaire d'Explorer.</figcaption></figure>
+<figure class="ph"><img src="ligue-390.png" alt="Page de la Ligue 1 en clair"><figcaption>La page d'une ligue.</figcaption></figure>
+<figure><img src="match-1280.png" alt="Page de match en clair"><figcaption>La page d'un match. La vignette et le lecteur de YouTube ne changent pas.</figcaption></figure>
+
+<h2>3. Les pages VPN</h2>
+<figure><img src="vpn-1280.png" alt="Page VPN en clair"><figcaption>« Ralenti &amp; VPN ».</figcaption></figure>
+
+<h2>4. Les choix faits</h2>
+<ul>
+<li><b>La palette :</b> fond blanc cassé légèrement vert, cartes blanches, texte presque noir. Le vert citron reste la couleur des boutons, avec leur texte foncé.</li>
+<li><b>Le vert citron ne sert plus de couleur de texte :</b> sur fond clair il serait illisible. Les mots en vert (« au même endroit », les scores, les petits titres) passent en vert foncé.</li>
+<li><b>Ce qui ne change pas :</b> les pastilles des ligues et des clubs, les drapeaux, les vignettes des vidéos, et le lecteur de YouTube, qu'on ne recouvre jamais.</li>
+<li><b>Les captures de l'appli restent sombres,</b> puisque l'appli de télé l'est.</li>
+<li><b>Le bouton :</b> un rond dans la barre du haut, à gauche de la langue, avec une lune en clair et un soleil en sombre. Un toucher bascule. Pas de troisième position « suivre l'appareil » : c'est le réglage de départ.</li>
+<li><b>Au premier chargement,</b> le site prend le thème de l'appareil (clair le jour sur un téléphone réglé ainsi, sombre sinon). Dès que tu touches le bouton, ton choix est gardé sur cet appareil, sans cookie.</li>
+<li><b>Pas d'éclair sombre puis clair :</b> le thème est posé avant que la page ne se dessine.</li>
+<li><b>Le logo :</b> le triangle reste vert citron et le nom passe en foncé. Sur blanc, le triangle ressort moins que sur noir ; à juger sur la maquette.</li>
+</ul>
+
+<h2>5. La portée</h2>
+<div class="tw"><table>
+<tr><th>Où</th><th>Proposition</th><th>Pourquoi</th></tr>
+<tr><td>Le site, les pages de match, les pages VPN</td><td>Clair et sombre, avec le bouton</td><td>C'est ta demande</td></tr>
+<tr><td>/web</td><td>Dans la foulée (la question ci-dessus)</td><td>Même barre, on y arrive depuis le site</td></tr>
+<tr><td>/tv, appli Android TV</td><td>Restent sombres</td><td>Une télé se regarde dans le noir ; toutes les applis de télé sont sombres</td></tr>
+<tr><td>Appli sur téléphone</td><td>Plus tard, si /web clair plaît</td><td>Elle suivrait le réglage du téléphone</td></tr>
+</table></div>
+<p>Cette maquette est une recoloration automatique : elle montre la direction, pas chaque détail. Web (t17) construira à partir des couleurs listées dans le dossier, et je relirai page par page avant de te demander ton accord pour la mise en ligne.</p>
+</main></body></html>

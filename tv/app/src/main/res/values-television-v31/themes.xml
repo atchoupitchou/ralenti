@@ -1,0 +1,8 @@
+<resources>
+    <!-- On a TV the logo never moves: the system's start screen keeps the app's icon. -->
+    <style name="Theme.Highlights" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="android:windowSplashScreenBackground">@color/bg</item>
+    </style>
+</resources>

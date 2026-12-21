@@ -38,7 +38,6 @@ def test_detects_league_and_teams(title, src, league, teams):
 
 @pytest.mark.parametrize("title,src,desc", [
     ("Résumé : METZ met une CLAQUE à CLERMONT et passe QUATRIÈME !", "beinfr", "[📺RÉSUMÉ] ⚽️ #Ligue2BKT"),
-    ("Résumé : TRIPLÉ D'EBNOUTALIB, Francfort COLLE CINQ BUTS à Dortmund !", "beinfr", "[📺 RÉSUMÉ VIDÉO] 🇩🇪 #DFBPokal"),
     ("Sheffield United vs. West Ham United: Extended Highlights | EFL Championship | CBS Sports Golazo", "golazo", ""),
     ("BOLOGNA-ROMA 0-2 | CLASSIC HIGHLIGHTS SERIE A 2025/26", "seriea", ""),
     ("FC Barcelona 4 - 1 Celta 2019/20 PARTIDO COMPLETO", "laliga", ""),
@@ -48,6 +47,8 @@ def test_detects_league_and_teams(title, src, league, teams):
     ("Samenvatting Vitesse - Willem II", "espnnl",
      "De samenvatting van Vitesse - Willem II, een wedstrijd in speelronde 18 van de Keuken Kampioen Divisie"),
     ("Highlights | #SLBenficaB 2-0 AFS | Liga Portugal 2 Meu Super", "benfica", ""),
+    ("Beşiktaş'ın Galatasaray'a Attığı En Güzel 10 Gol | Trendyol Süper Lig", "beintr", ""),
+    ("Fenerbahçe'nin İlk 11 Haftada Attığı Tüm Goller | Trendyol Süper Lig", "beintr", ""),
 ])
 def test_rejects(title, src, desc):
     assert c(title, src, description=desc) is None
@@ -521,3 +522,111 @@ def test_j1(title, teams):
 ])
 def test_j1_rejects(title, dur):
     assert c(title, "jleague", duration=dur) is None
+
+
+# The J.League's Japanese channel: J1 kept, J2, J3 and the U-21 sides of J1 clubs dropped;
+# "vs" glued to a Latin name (vsＦＣ東京, vsV・ファーレン).
+@pytest.mark.parametrize("title,teams", [
+    ("【公式】ハイライト：ＦＣ町田ゼルビアvsファジアーノ岡山 明治安田Ｊ１リーグ 第18節 2026/12/6", ("MAC", "OKA")),
+    ("【公式】ハイライト：横浜Ｆ・マリノスvsＦＣ東京 明治安田Ｊ１リーグ 第17節 2026/11/29", ("YFM", "FCT")),
+    ("【公式】ハイライト：水戸ホーリーホックvsV・ファーレン長崎 明治安田Ｊ１リーグ 第17節 2026/11/29", ("MIT", "NGS")),
+    ("【公式】ハイライト：東京ヴェルディvs京都サンガF.C. 明治安田Ｊ１リーグ 第18節 2026/12/5", ("VER", "KYO")),
+    ("【公式】ハイライト：U-21 浦和レッズvsU-21 ガンバ大阪 Ｕ－２１ Ｊリーグ 交流戦ラウンド 第3節 2026/11/29", None),
+    ("【公式】ハイライト：ベガルタ仙台vs湘南ベルマーレ 明治安田Ｊ２リーグ 第21節 2026/12/6", None),
+    ("【公式】ハイライト：レノファ山口ＦＣvsロアッソ熊本 明治安田Ｊ３リーグ 第21節 2026/12/9", None),
+])
+def test_j1_japanese(title, teams):
+    r = c(title, "jleagueja", duration=185)
+    if teams is None:
+        assert r is None
+    else:
+        assert (r.league, r.teams, r.lang) == ("j1", teams, "ja")
+
+
+def test_a_games_description_may_say_attigi():
+    """« attığı » rejects a title (a list of goals), not a description (« Zabarnyi'nin attığı golle »)."""
+    assert c("Paris Saint-Germain - Troyes | 10. Hafta MAÇ ÖZETİ | Ligue 1 McDonald's - 2026/2027", "beintr",
+             description="Parc des Princes'te oynanan maçın 39. dakikasında Zabarnyi'nin attığı golle PSG önde.")
+
+
+# AD Sports (Abu Dhabi, Arabic): the Serie A's summaries only, titled by their score (scope, 14 Dec 2026).
+@pytest.mark.parametrize("title,expected", [
+    ("نابولي 1 - 1 ميلان | الجولة 15 - الدوري الإيطالي موسم 2026 - 2027", ("NAP", "MIL")),
+    ("انتر 3 - 3 تورينو | الجولة 15 - الدوري الإيطالي موسم 2026 - 2027", ("INT", "TOR")),
+    ("لاتسيو 2 - 1 روما | الجولة 15 - الدوري الإيطالي موسم 2026 - 2027", ("LAZ", "ROM")),
+    ("يوفنتوس 2 - 0 فيورنتينا | الجولة 15 - الدوري الإيطالي موسم 2026 - 2027 | المباراة كاملة", None),
+    ("مباشر | الدوري الإيطالي", None),
+    ("الظفرة 1 - 0 النصر | الجولة 11 - دوري أدنوك للمحترفين موسم 2026 - 2027", None),
+    ("برنامج Full-Time | 13 ديسمبر 2026", None),
+])
+def test_ad_sports_keeps_serie_a_summaries_only(title, expected):
+    c = classify(title, S["adsports"])
+    assert (c and c.teams) == expected
+    if c:
+        assert (c.league, c.lang) == ("seriea", "ar")
+
+
+def test_an_interview_is_no_highlight_on_any_channel():
+    # Stan Sport, 13 Dec 2026: « goals » made it a highlight, played as the game's « Le résumé » (UX).
+    title = "MAURICIO POCHETTINO: 'We DOMINATED but you NEED to score goals' 🗣️ Man United lose to Crystal Palace"
+    desc = "Mauricio Pochettino speaks to the media after Manchester United's 2-1 loss to Crystal Palace in Matchweek 15."
+    assert classify(title, S["stansport"], duration=443, description=desc) is None
+    # A highlight that quotes someone stays one.
+    assert classify("Arteta: 'We were brilliant' | Arsenal 3-0 Chelsea | Premier League Highlights", S["stansport"],
+                    duration=443, description="Watch the highlights.")
+
+
+def test_a_basketball_channel_never_files_into_football():
+    """beIN's « NBA Extra » carries the NBA and the EuroLeague, and titles in French without the league's name:
+    « REAL MADRID – VALENCE » was filed in LaLiga (the user, 18 Dec 2026)."""
+    from highlights.catalog import SOURCES
+    bein = next(s for s in SOURCES if s.key == "nbaextra")
+    for title, league, teams in [
+        ("Résumé : REAL MADRID – VALENCE, un exploit de Théo MALEDON et des Merengue ?", "euroleague", ("RMA", "VBC")),
+        ("Résumé : PANATHINAIKOS - OLYMPIACOS, CHOC entre les MEILLEURES ÉQUIPES d'EUROPE", "euroleague", ("PAO", "OLY")),
+        ("Résumé : BARÇA - PARIS, NADIR HIFI EN HÉROS dans un match de DINGUE !", "euroleague", ("BAR", "PRS")),
+        ("Résumé : LAKERS @ WOLVES, DONCIC en mode HISTORIQUE", "nba", ("LAL", "MIN")),
+    ]:
+        c = classify(title, bein, duration=600)
+        assert c and (c.league, c.teams) == (league, teams), title
+
+
+def test_the_womens_league_by_its_name():
+    """« Arkema Première Ligue » is the women's league: its OM – Montpellier is no Ligue 1 game (the user, 20 Dec 2026)."""
+    from highlights.catalog import SOURCES_BY_KEY
+    from highlights.classify import classify
+    src = next(s for s in SOURCES_BY_KEY.values() if "ligue1" in s.leagues)
+    assert classify("Une fin de match RENVERSANTE, le résumé de OM / Montpellier FC - Arkema Première Ligue 2026-27", src) is None
+
+
+def test_a_cup_by_its_turkish_name():
+    from highlights.catalog import SOURCES_BY_KEY
+    from highlights.classify import classify
+    a = classify("Nice - Toulouse | MAÇ ÖZETİ | Fransa Kupası Son 32 Turu - 2026/2027", SOURCES_BY_KEY["beintr"])
+    b = classify("Liverpool - Bournemouth - Maç Özeti - İngiltere Lig Kupası | Çeyrek Final", SOURCES_BY_KEY["ssport"])
+    assert (a.league, b.league) == ("cdf", "carabao")  # the cup's own game (the scope, 20 Dec 2026), not Ligue 1's
+    # another cup in Turkish, one we do not follow: no league game either
+    assert classify("Galatasaray - Fenerbahçe | MAÇ ÖZETİ | Ziraat Türkiye Kupası", SOURCES_BY_KEY["beintr"]) is None
+
+
+def test_taiwan_s_channels():
+    """緯來體育台 (the NBA and the UFC among Taiwanese sports) and DAZN Taiwan (LaLiga): Chinese team names read from
+    the titles, the rest of what they post left out (the scope's hand-off of 20 Dec 2026)."""
+    from highlights.catalog import LIVE_SOURCES, SOURCES_BY_KEY
+    from highlights.classify import classify
+    v, d = SOURCES_BY_KEY["videoland"], SOURCES_BY_KEY["dazntw"]
+    c = classify("【2026-27 NBA】12/19#洛杉磯湖人 vs #明尼蘇達灰狼 全場賽事精華｜FULL GAME HIGHLIGHTS", v, duration=600)
+    assert (c.league, set(c.teams), c.lang) == ("nba", {"LAL", "MIN"}, "zh")
+    c = classify("【2026-27 NBA】12/18 #達拉斯獨行俠 vs #費城七六人 全場賽事精華｜ FULL GAME HIGHLIGHTS", v, duration=600)
+    assert set(c.teams) == {"DAL", "PHI"}
+    c = classify("【UFC終極格鬥冠軍賽】Charles Oliveira vs Diego Lopes 賽事精華｜20261213｜2026 UFC 鎖定緯來！", v, duration=300)
+    assert c.league == "ufc"  # its bout is found on the night's card, as any MMA channel's
+    c = classify("【西甲】第16輪 皇家馬德里 vs. 奧薩蘇納│Game Highlights", d, duration=300)
+    assert (c.league, set(c.teams)) == ("laliga", {"RMA", "OSA"})
+    for title, src in (("【2026-27 TPBL】12/19 #高雄全家海神 vs #新北國王 全場賽事精華｜#KaohsiungAquas vs #NewTaipeiKings FULL GAME HIGHLIGHTS", v),
+                       ("2026.12.19 NBA Daily｜2026-27 NBA 賽季 請鎖定 緯來體育台 APP！", v),
+                       ("12/19 115學年度高級中等學校籃球甲級聯賽女生組｜複賽｜永平高中 vs 北一女中 全場精華", v),
+                       ("【西甲】第16輪五大進球│Top 5 Goals of the Week", d),
+                       ("開賽不到5分鐘就破蛋 #McCaffrey 50碼達陣 2026.12.18 舊金山49人 vs 洛杉磯閃電", d)):
+        assert classify(title, src, duration=300) is None, title
+    assert {"videoland", "dazntw"} <= {s.key for s in LIVE_SOURCES}  # read since 21 Dec 2026

@@ -10,7 +10,20 @@ line below. Language codes are ISO 639-1; country is ISO 3166-1 alpha-2, or
 LATAM / INT for multi-country channels.
 """
 
+import os
 from dataclasses import dataclass, field
+
+# The NHL and the NFL (the user, 20 Dec 2026: « oui, un groupe Amérique du Nord »), built and waiting for their
+# publication (the user's yes). While False their channels are not read, their schedule is not fetched, and nothing
+# names them: LEAGUES, HOME_LEAGUES and so the feed and the site's counts are what they were before them.
+# True opens both; NORTH_AMERICA_OPEN=1 in the environment does it for a trial build.
+NORTH_AMERICA_OPEN = False or os.environ.get("NORTH_AMERICA_OPEN") == "1"
+# One summary per game on each league's own channel; their teams in teams.py, their titles in classify.north_america.
+NORTH_AMERICA = [
+    {"key": "nhl", "name": "NHL", "sport": "hockey", "color": "#111111"},
+    {"key": "nfl", "name": "NFL", "sport": "american_football", "color": "#013369"},
+]
+_NA_KEYS = [lg["key"] for lg in NORTH_AMERICA]
 
 LEAGUES = [
     {"key": "nba", "name": "NBA", "sport": "basketball", "color": "#1D428A"},
@@ -41,13 +54,33 @@ LEAGUES = [
     {"key": "uecl", "name": "Conference League", "sport": "football", "color": "#16A34A"},
     {"key": "unl", "name": "Nations League", "sport": "football", "color": "#1E3A8A"},
     {"key": "aseancup", "name": "ASEAN Cup", "sport": "football", "color": "#0B6E4F"},
+    # The national cups of the big five (the user, 19 Dec 2026), the DFB-Pokal among them although its own channel
+    # refuses the embedded player (« ralenti enverra vers youtube, aucun problème avec cela »): their ties come
+    # from Wikipedia's season pages (cups.py), a video joins one by its clubs' names.
+    {"key": "facup", "name": "FA Cup", "sport": "football", "color": "#C8102E"},
+    {"key": "carabao", "name": "Carabao Cup", "sport": "football", "color": "#00A650"},
+    {"key": "copadelrey", "name": "Copa del Rey", "sport": "football", "color": "#B8860B"},
+    {"key": "coppaitalia", "name": "Coppa Italia", "sport": "football", "color": "#00794C"},
+    {"key": "cdf", "name": "Coupe de France", "sport": "football", "color": "#1F3A93"},
+    {"key": "pokal", "name": "DFB-Pokal", "sport": "football", "color": "#1A8F3C"},
     # Rugby union: only counted when the title names the competition, or on its own channel.
     {"key": "top14", "name": "Top 14", "sport": "rugby", "color": "#0B3D91"},
     {"key": "championscup", "name": "Champions Cup", "sport": "rugby", "color": "#00205B"},
     {"key": "challengecup", "name": "Challenge Cup", "sport": "rugby", "color": "#6D2077"},
     {"key": "sixnations", "name": "Six Nations", "sport": "rugby", "color": "#0E4C92"},
     {"key": "nationschamp", "name": "Nations Championship", "sport": "rugby", "color": "#7A1E3A"},
+    # Tennis: the Australian Open's singles, men and women; the players come from the organiser's draws
+    # (schedules.ao), one video per game on its own channel.
+    {"key": "ao", "name": "Australian Open", "sport": "tennis", "color": "#0091D2"},
+    # MMA (the user, 19 Dec 2026: « je valide la maquette. »): each league is a competition; its nights and their
+    # cards come from Wikipedia (mma.py), a video joins a bout by its two fighters' names. In nobody's defaults.
+    {"key": "ufc", "name": "UFC", "sport": "mma", "color": "#D20A0A"},
+    {"key": "pfl", "name": "PFL", "sport": "mma", "color": "#1565C0"},
+    {"key": "oktagon", "name": "Oktagon", "sport": "mma", "color": "#F2A900"},
+    {"key": "cagewarriors", "name": "Cage Warriors", "sport": "mma", "color": "#8B1E2D"},
 ]
+if NORTH_AMERICA_OPEN:
+    LEAGUES[1:1] = NORTH_AMERICA  # right after the NBA
 LEAGUE_KEYS = [lg["key"] for lg in LEAGUES]
 
 # The ready-made choices of Settings > Leagues, in the order of their home rows; "all" is every
@@ -65,11 +98,20 @@ PRESETS = {
               "mls", "ligamx", "brasileirao", "lpf"],
 }
 
+# The United States' and Canada's own order (the user, 20 Dec 2026: « NFL, NBA, NHL, MLB (quand ça sera en place) et
+# MLS »): the NFL first, so that it has its row on a TV's home, which shows eight.
+_NA_HOME = [k for k in ("nfl", "nba", "nhl", "mls") if NORTH_AMERICA_OPEN or k not in _NA_KEYS]
 # The country's own football league, by the device's country: one among the big five comes first,
 # any other is added to Essential and Scout right after the big five.
+# With it, the country's cup (the user, 19 Dec 2026: « oui pour l'arbre et la coupe de son pays par défaut »): the
+# other cups, and the Carabao Cup, stay in « + Ajouter des ligues ».
 HOME_LEAGUES = {
-    "GB": ["epl"], "ES": ["laliga"], "IT": ["seriea"], "DE": ["bundesliga"], "FR": ["ligue1"],
-    "TH": ["thaileague"], "VN": ["vleague"], "MX": ["ligamx"], "US": ["mls"], "CA": ["mls"],
+    "GB": ["epl", "facup"], "ES": ["laliga", "copadelrey"], "IT": ["seriea", "coppaitalia"],
+    "DE": ["bundesliga", "pokal"], "FR": ["ligue1", "cdf"],
+    "TH": ["thaileague"], "VN": ["vleague"], "MX": ["ligamx"],
+    # The NHL and the NFL as the NBA (the user, 20 Dec 2026, to UX's second question: « Oui. »), once they are open.
+    "US": _NA_HOME,
+    "CA": _NA_HOME,
     "BR": ["brasileirao"], "AR": ["lpf"], "PT": ["ligaportugal"], "NL": ["eredivisie"],
     "TR": ["superlig"], "SA": ["saudi"], "BE": ["proleague"], "GR": ["gsl"],
     "JP": ["j1"],
@@ -97,18 +139,42 @@ class Source:
     # A club's channel kept for one competition only ("ucl"): everything else it posts is dropped,
     # and so are its vlogs, warm-ups and interviews that name the competition (see classify).
     only: tuple = field(default_factory=tuple)
+    # A broadcaster followed for the national cups alone (the foreign rights holders of scope's table): what it
+    # posts of the leagues is left out, until someone decides to follow it for them too.
+    cups_only: bool = False
+    # False when the channel's videos are refused by the embedded player although the API calls them embeddable
+    # (error 150 on playing): the apps then send them to YouTube straight away. Checked from France on 14 Dec 2026,
+    # three recent videos per channel, all refused (UX's « prêt pour Wiloo » report, point 2).
+    embed: bool = True
     # The channel's name at the end of each title ("... - PAOK TV"), cut before reading the teams:
     # a club's name in it would pass for the opponent.
     tail: str = ""
     # A channel posting each game in several languages: a word of the title gives the language,
     # before YouTube's audio language (often "en", whatever is spoken). {"samenvatting": "nl"}
     title_langs: dict = field(default_factory=dict)
+    # A regex the normalized title must match: a channel posting several divisions with the same
+    # clubs (the J.League's Japanese channel: J1, J2, J3 and U-21 sides, " j1 " keeps the J1).
+    title_must: str = ""
+    # A tennis channel: « X v Y Highlights | Australian Open 2026 Quarterfinal », the players matched
+    # against the organiser's draws (classify.tennis, build.group_matches).
+    tennis: bool = False
+    # An MMA channel: its videos are matched against the cards of its leagues' nights (classify.mma, mma.resolve).
+    mma: bool = False
+    # A channel of several sports whose MMA videos are told by their title (緯來體育台: « 【UFC終極格鬥冠軍賽】… », beside
+    # the NBA): a regex on the normalized title; those videos go the MMA way, on the channel's MMA leagues.
+    mma_titles: str = ""
 
 
 SOURCES = [
     # --- English ---------------------------------------------------------
     Source("nba", "NBA", "UCWJ2lWNubArHWmf3FIHbfcQ", "en", "US", ("nba",), True),
     Source("pl", "Premier League", "UCG5qGWdu8nIRZqJ_GgDwQ-w", "en", "GB", ("epl",), True),
+    # The NHL's and the NFL's own channels: a summary of every game (« Islanders vs. Golden Knights | NHL Highlights |
+    # Dec 18, 2026 », 10 min; « San Francisco 49ers vs Los Angeles Chargers Highlights | 2026 NFL Season Week 15 »,
+    # 14 min) among lone goals, clips, shows, previews and whole games, all left out (classify.north_america).
+    # Playable everywhere, the NHL's but in Russia and Belarus (scope's AJOUTS, 20 Dec 2026).
+    Source("nhl", "NHL", "UCqFMzb-4AUf6WAIbl132QKA", "en", "US", ("nhl",), True),
+    Source("nfl", "NFL", "UCDVYQ4Zhbm3S2dlz7P1GBDg", "en", "US", ("nfl",), True),
     Source("skyfootball", "Sky Sports Football", "UCZ7wY7MRDSygp63HIEfdQZA", "en", "GB",
            ("bundesliga", "ligue1", "laliga", "seriea")),
     Source("skypl", "Sky Sports Premier League", "UCNAf1k0yIjyGu3k9BwAg3lg", "en", "GB", ("epl",)),
@@ -120,6 +186,25 @@ SOURCES = [
            ("seriea", "bundesliga")),
     Source("bundesliga", "Bundesliga", "UC6UL29enLNe4mqwTfAyeNuw", "en", "DE", ("bundesliga",), True),
     Source("seriea", "Serie A", "UCBJeMCIeLQos7wacox4hmLQ", "multi", "IT", ("seriea",), True),
+    # The cups' own channels (scope's study, 18 Dec 2026): one summary per tie, played in 249 countries, embeddable.
+    # The EFL's titles do not name the cup (« Fleetwood Town v Everton Highlights »), and it posts its three
+    # leagues too: a video joins a Carabao Cup tie only when both its clubs play it that week.
+    Source("facup", "The Emirates FA Cup", "UCChcWqwYXCEs657MQ00qVWA", "en", "INT", ("facup",), True),
+    Source("efl", "EFL", "UCCmo_NIuQR5eU4AvBa6sEQQ", "en", "INT", ("carabao",), True),
+    Source("rfef", "RFEF", "UCQBxzdEPXjy05MtpfbdtMxQ", "es", "INT", ("copadelrey",), True),
+    # The cups' domestic and foreign broadcasters (the user, 19 Dec 2026: « de leur diffuseur domestique, mais
+    # également des diffuseurs étrangers »; scope's table in perimetre/AJOUTS.md). The DFB's and France TV's
+    # videos refuse the embedded player: they open in YouTube. Sky Sport DE refuses it video by video
+    # (status.embeddable, read for every video).
+    Source("germanfootball", "German Football", "UC7am34-1rGU_ky1vWYnoOJQ", "en", "INT", ("pokal",), True, embed=False),
+    Source("francetv", "France tv sport", "UCRm-DLbhzojKd10edotYxMg", "fr", "FR", ("cdf",), embed=False),
+    # TNT Sports Football (UC4i_9WvfPRTuRWEaWyfKuFw) is left out: for the men's FA Cup it posts one compilation
+    # per round (27 min), which belongs to no tie; its per-game summaries are the women's cup.
+    Source("beinnz", "beIN SPORTS NZ", "UCHb1M5Q_v4O42HP8s-ysP0A", "en", "NZ", ("facup", "carabao"), cups_only=True),
+    Source("espndeportes", "ESPN Deportes", "UC08mnbiC4FykqpHqbEWgFcg", "es", "US", ("carabao", "copadelrey"),
+           cups_only=True),
+    Source("espnmx", "ESPN MX", "UC4vmPjKs8tJM0HMd9JmgZ-g", "es", "MX", ("carabao", "pokal"), cups_only=True),
+    Source("lequipe", "L'ÉQUIPE", "UCyIV8rkza5Uk_sJIhqilBvQ", "fr", "FR", ("pokal",), cups_only=True),
     Source("stansport", "Stan Sport", "UC0jPwNs4B7yJySNewHan5hQ", "en", "AU", ("epl",)),
     Source("beinau", "beIN SPORTS Australia", "UCsY7UM8d2sGHhWP_nj7WYjQ", "en", "AU",
            ("laliga", "seriea", "bundesliga")),
@@ -168,19 +253,44 @@ SOURCES = [
     Source("slavia", "SK Slavia Praha", "UCPi3_GbTljPZ6b2Laiw-Z5g", "multi", "CZ", ("ucl",), this_season_only=True, only=("ucl",)),
     Source("feyenoord", "Feyenoord", "UCg_DGzRRIQlXpHxCrMMiAIQ", "nl", "NL", ("ucl",), this_season_only=True, only=("ucl",)),
     Source("brugge", "Club Brugge", "UCr4sbmZGQY9T4p4KcknxSNw", "en", "BE", ("ucl",), this_season_only=True, only=("ucl",)),
+    # Tennis: the Australian Open's own channel, two versions per singles game (3-4 and 8 min), open everywhere.
+    Source("ausopen", "Australian Open", "UCeTKJSW1NTAkf27nNmjWt5A", "en", "AU", ("ao",), True, tennis=True),
+    # MMA (scope's perimetre/etudes/2026-12-18-mma.md): the leagues' own channels, and the UFC's broadcasters in
+    # the United States, France and the Netherlands (the user, 19 Dec 2026: the domestic and the foreign
+    # broadcasters; one that refuses the embedded player opens YouTube). The UFC's recent videos play in the
+    # Americas only. Oktagon's Czech and Slovak channel waits for Czech among the languages.
+    Source("ufc", "UFC", "UCvgfXK4nTYKudb0rFR6noLA", "en", "US", ("ufc",), True, mma=True),
+    Source("ufcparamount", "UFC on Paramount+", "UCS-uZIRjDlmyYHw2jUyCxzQ", "en", "US", ("ufc",), mma=True,
+           title_must=r" highlights "),  # « … | A vs. B | UFC 335 Mini Fight Highlights »; the rest is interviews and debates
+    Source("ufceurosport", "UFC op Eurosport", "UCoTDQKmywlUKKARUBYt-gSg", "nl", "NL", ("ufc",), mma=True),
+    # Taiwan (the scope's AJOUTS, « le chinois traditionnel », 20 Dec 2026): only what we already cover. 緯來 posts a
+    # summary of each NBA game it shows and of each UFC bout, among Taiwanese basketball, volleyball and talk shows;
+    # DAZN Taiwan a summary of every LaLiga game among clips of everything else. Team names are in Chinese (teams._CHINESE).
+    Source("videoland", "緯來體育台", "UC3P83RUWwKbZ4bkhNti4ZuQ", "zh", "TW", ("nba", "ufc"), check_description=False,
+           title_must=r" (?:nba .*全場賽事精華|ufc .*賽事精華) ", mma_titles=r" ufc "),
+    Source("dazntw", "DAZN Taiwan", "UCUQvHq78zYlM5Da79heC4Gw", "zh", "TW", ("laliga",), check_description=False,
+           title_must=r" 西甲 .* game highlights "),
+    Source("rmccombat", "RMC Sport Combat", "UCDqrC9HH1w7hyZCspmukU6A", "fr", "FR", ("ufc", "pfl"), embed=False, mma=True,
+           title_must=r" resume | best of "),  # its summaries (« … ? (Résumé) »); the rest is talk shows
+    Source("pfl", "PFL MMA", "UCPrONRG9hO1f-OrxW-WH-xg", "en", "US", ("pfl",), True, mma=True),
+    Source("pfleurope", "PFL Europe", "UCCpJFBYHhRV3crya1I9-GDQ", "en", "GB", ("pfl",), True, mma=True),
+    Source("pflmena", "PFL MENA", "UC3pBazMiNcMv5Xg1ewXT7Yw", "en", "SA", ("pfl",), True, mma=True),
+    Source("oktagonde", "OKTAGON MMA Deutschland", "UCPDA6plTpy144szEE_lAw3A", "de", "DE", ("oktagon",), True, mma=True),
+    Source("oktagonglobal", "OKTAGON MMA Global", "UC7y1hgxxuSAb-0i5WChFNrw", "en", "CZ", ("oktagon",), True, mma=True),
+    Source("cagewarriors", "Cage Warriors", "UCg5E4hWlXrJX7Ukx80941FA", "en", "GB", ("cagewarriors",), True, mma=True),
     # --- French ----------------------------------------------------------
     Source("beinfr", "beIN SPORTS France", "UCfj4kQ6_mYO5r4hzX5KloVw", "fr", "FR",
-           ("bundesliga", "ligue1")),
+           ("bundesliga", "ligue1"), embed=False),
     Source("daznfr", "DAZN France", "UC3ABnxyYGryqn2bSLyQKkYQ", "fr", "FR", ("laliga", "seriea", "betclicelite")),
     Source("canalsport", "CANAL+ Sport", "UC8ggH3zU61XO0nMskSQwZdA", "fr", "FR", ("epl",)),
     Source("primefr", "Prime Video Sport France", "UCAbK-X3uoh2v9ytK4K0J3_Q", "fr", "FR", ("nba",)),
-    Source("nbaextra", "NBA Extra - beIN SPORTS France", "UCcMGbm0EYWh1SZZ8MsM75tw", "fr", "FR", ("nba", "euroleague")),
+    Source("nbaextra", "NBA Extra - beIN SPORTS France", "UCcMGbm0EYWh1SZZ8MsM75tw", "fr", "FR", ("nba", "euroleague"), embed=False),
     # French-speaking Africa; its Premier League highlights are also open in France (not its Ligue 1).
     Source("canalafr", "CANAL+ Sport Afrique", "UCAr8_yIBSIEsZ5fTIIqIKGQ", "fr", "FR", ("epl", "ligue1", "laliga")),
-    Source("ligue1", "Ligue 1 McDonald's", "UCQsH5XtIc9hONE1BQjucM0g", "fr", "FR", ("ligue1",), True),
+    Source("ligue1", "Ligue 1 McDonald's", "UCQsH5XtIc9hONE1BQjucM0g", "fr", "FR", ("ligue1",), True, embed=False),
     Source("top14", "TOP 14", "UCWrD2VhZdO-_W8QDBxiXmeg", "fr", "FR", ("top14",), True),
     # --- Spanish ---------------------------------------------------------
-    Source("laliga", "LaLiga", "UCTv-XvfzLX3i4IGWAm4sbmA", "es", "ES", ("laliga",), True),
+    Source("laliga", "LaLiga", "UCTv-XvfzLX3i4IGWAm4sbmA", "es", "ES", ("laliga",), True, embed=False),
     Source("dazns", "DAZN España", "UCK-mxP4hLap1t3dp4bPbSBg", "es", "ES",
            ("laliga", "epl", "seriea", "bundesliga")),
     Source("espnfans", "ESPN Fans (LatAm)", "UCFmMw7yTuLTCuMhpZD5dVsg", "es", "LATAM",
@@ -193,9 +303,9 @@ SOURCES = [
     Source("skyit", "Sky Sport Italia", "UCAvNr5DMVncoJnJAotXOjOQ", "it", "IT",
            ("seriea", "bundesliga", "epl")),
     # --- Portuguese ------------------------------------------------------
-    Source("sporttv", "SPORT TV", "UCINrlkmrXi4a-kOl6unb51A", "pt", "PT", ("ligaportugal",)),
+    Source("sporttv", "SPORT TV", "UCINrlkmrXi4a-kOl6unb51A", "pt", "PT", ("ligaportugal",), embed=False),
     Source("sportingcp", "Sporting CP", "UCnJj6L93JX3Jrhzv81ayywA", "pt", "PT", ("ligaportugal",)),
-    Source("benfica", "SL Benfica", "UC8zrah5cNf2c3jKKeD_Z3fw", "pt", "PT", ("ligaportugal",)),
+    Source("benfica", "SL Benfica", "UC8zrah5cNf2c3jKKeD_Z3fw", "pt", "PT", ("ligaportugal",), embed=False),
     Source("cazetv", "CazéTV", "UCZiYbVptd3PVPf4f6eR6UaQ", "pt", "BR", ("laliga", "ligue1", "seriea")),
     Source("nbabrasil", "NBA Brasil", "UCsiCOcr5SZAWlJMfcw9P__w", "pt", "BR", ("nba",), True),
     # --- Belgium: the league's own channel, every game in French and Dutch, open everywhere ---
@@ -212,19 +322,39 @@ SOURCES = [
            tail=r"[-|\s]*PAOK TV\s*$"),
     Source("aek", "AEK FC", "UCX8HprRO1BYnQ6Mu2nB9VsQ", "el", "GR", ("gsl",), this_season_only=True, only=("gsl",),
            tail=r"[-|\s]*(ΑΕΚ|AEK) F\.?C\.?\s*$"),
+    # More versions for a league that seldom has two (the user to scope, 14 Dec 2026, perimetre/propositions/
+    # 2026-12-14-chaines-ligues-une-version.md). Novasports (Greece only) posts one video a game, « Ατρόμητος -
+    # Ολυμπιακός: 1-2 (MD 14, 13/12/2026) », and the Premier League, Bundesliga, Eredivisie... in Greek: its
+    # Super League only. Panathinaikos posts « Panathinaikos v Aris (SLGR) | Highlights 06.12.26 », open everywhere.
+    Source("novasports", "Novasports", "UCEIbXco8hU9oDHXGo1kwIlA", "el", "GR", ("gsl",), score_titles=True, this_season_only=True,
+           only=("gsl",)),
+    Source("pao", "Panathinaikos FC", "UCvDGYaeFq9sBdj0cGnZ_Uhg", "el", "GR", ("gsl",), this_season_only=True,
+           only=("gsl",)),
     # --- Dutch -----------------------------------------------------------
     Source("espnnl", "ESPN NL", "UCXnPiEv1DoUCDAqDUXT9shQ", "nl", "NL", ("eredivisie",)),
     # --- Turkish ---------------------------------------------------------
-    Source("beintr", "beIN SPORTS Türkiye", "UCPe9vNjHF1kEExT5kHwc7aw", "tr", "TR", ("superlig", "epl", "ligue1")),
-    Source("ssport", "S Sport", "UCpdSUUHlxMjO0c5824FGcsA", "tr", "TR", ("laliga", "nba")),
+    Source("beintr", "beIN SPORTS Türkiye", "UCPe9vNjHF1kEExT5kHwc7aw", "tr", "TR", ("superlig", "epl", "ligue1", "cdf")),
+    Source("ssport", "S Sport", "UCpdSUUHlxMjO0c5824FGcsA", "tr", "TR", ("laliga", "nba", "carabao"), embed=False),
     # --- Arabic ----------------------------------------------------------
     Source("thmanyah", "Thmanyah Sports", "UCj-2hfXdYPPNcLqcBeW3y8g", "ar", "SA", ("saudi",)),
+    # Abu Dhabi: Serie A in Arabic, playable everywhere (scope, 14 Dec 2026: « ad sports, bonne idée. à
+    # intégrer. »). Titles give the score only (« نابولي 1 - 1 ميلان | الجولة 15 - الدوري الإيطالي … »);
+    # the Serie A's name is required, and full games (« المباراة كاملة »), live streams (« مباشر ») and the
+    # UAE league (« دوري أدنوك ») or the « Full-Time » show never name it.
+    Source("adsports", "AD Sports", "UCF8Fpc7bPHC8Jrflci-mUiQ", "ar", "AE", ("seriea",), score_titles=True,
+           title_must=r"^(?!.*(المباراه كامله|مباشر)).*الدوري الايطالي"),
     # --- The Americas: the leagues' own channels, open everywhere; ge tv (Globo), Brazil only -------
     # Both descriptions open with boilerplate ("... y Liga BBVA Expansión MX") or the round
     # ("pasó a Cuartos"): the titles are enough.
     Source("ligamx", "LIGA BBVA MX", "UCq8BPLXtFeiSFOvmJrknWGg", "es", "MX", ("ligamx",), True, score_titles=True,
            check_description=False),
     Source("mls", "Major League Soccer", "UCSZbXT5TLLW_i-5W8FZpFsg", "en", "US", ("mls",), True),
+    # The same, in Spanish (« Resumen de Partido: Vancouver Whitecaps FC vs. St. Louis CITY SC | … »), open everywhere.
+    Source("mlses", "MLS Español", "UCiI2VXTiJW0erXRuuuo2ahQ", "es", "INT", ("mls",), True),
+    # TV Azteca (Mexico only): the Liga MX games it airs, « Resumen | Cruz Azul vs Chivas | … | Liga MX » and
+    # « RESUMEN EXTENDIDO »; not its halves (« RESUMEN PRIMER/SEGUNDO TIEMPO »).
+    Source("aztecadeportes", "TV Azteca Deportes", "UCe3Ev4a4Sm9L5aO9sJJ_WXw", "es", "MX", ("ligamx",),
+           check_description=False, title_must=r"^(?!.*\b(primer|segundo) tiempo\b)"),
     Source("lpf", "Liga Profesional de Fútbol", "UCJmCVoUfCBQb9lcfXIS8nXQ", "es", "AR", ("lpf",), True,
            score_titles=True, check_description=False),
     Source("getv", "ge tv", "UCgCKagVhzGnZcuP9bSMgMCg", "pt", "BR", ("brasileirao",)),
@@ -236,6 +366,10 @@ SOURCES = [
     # open everywhere. It also posts J2, J3, U21, a weekly show, full matches and shorts.
     Source("jleague", "J.LEAGUE International", "UCmQp6ZaAejJKKkXc_Y_lh1A", "en", "JP", ("j1",), True,
            this_season_only=True, tail=r"^[^|]*\|\s*(?=[^|]+ vs\.? [^|]+ HIGHLIGHTS)"),  # the hook before the game
+    # The league's own Japanese channel: one 3-minute highlight per game of J1, J2, J3 and U-21,
+    # Japan only, Japanese commentary (no audio language declared: ja is set here). J1 only.
+    Source("jleagueja", "Jリーグ公式ハイライト", "UCyzs0YrgWiL2wdROpajnO1Q", "ja", "JP", ("j1",), True,
+           check_description=False, title_must=r" j1 リ"),
     Source("thaileague", "Thai League", "UCHTEwXoFZY8BZTGskr53zSQ", "th", "TH", ("thaileague",), True),
     # --- Vietnamese: FPT Play's channels, Vietnam only for the European games ------------
     Source("fptbongda", "FPT Bóng Đá", "UC4LvrpNXujjbGOS4RDvr41g", "vi", "VN", ("epl",), check_description=False),
@@ -244,9 +378,30 @@ SOURCES = [
 ]
 
 SOURCES_BY_KEY = {s.key: s for s in SOURCES}
+# MMA is public since 0.26.0 (the user, 20 Dec 2026). False closes it again: its channels unread, its nights
+# unfetched, the feed without it.
+MMA_OPEN = True
+# Channels built and waiting for their publication (the user's yes): not read, so the feed holds nothing of them.
+# Taiwan's two (videoland, dazntw) are read since 21 Dec 2026 (the user: « Oui, tout, VPN chinois »).
+PENDING_SOURCES: set = set()
+
+
+def closed_leagues() -> set:
+    """The leagues built and not published yet (NORTH_AMERICA_OPEN): the feed makes no game of them."""
+    return set() if NORTH_AMERICA_OPEN else set(_NA_KEYS)
+
+
+def live_sources() -> list:
+    """The channels the crawler reads: not MMA's while it is closed, nor those of closed leagues alone."""
+    closed = closed_leagues()
+    return [s for s in SOURCES if (MMA_OPEN or not s.mma) and s.key not in PENDING_SOURCES
+            and not (s.leagues and set(s.leagues) <= closed)]
+
+
+LIVE_SOURCES = live_sources()
 LANGUAGES = {"en": "English", "fr": "Français", "es": "Español", "de": "Deutsch", "it": "Italiano",
              "pt": "Português", "nl": "Nederlands", "tr": "Türkçe", "ar": "العربية",
-             "th": "ไทย", "vi": "Tiếng Việt", "el": "Ελληνικά"}
+             "th": "ไทย", "vi": "Tiếng Việt", "el": "Ελληνικά", "ja": "日本語", "zh": "中文"}
 
 
 # Short names for the TV screen, where the flag and language are shown separately.
@@ -268,6 +423,8 @@ SHORT_NAMES = {
     "skypl": "Sky Sports PL",
     "nbcsports": "NBC Sports",
     "golazo": "CBS Golazo",
+    "germanfootball": "DFB", "francetv": "France tv", "beinnz": "beIN NZ",
+    "espndeportes": "ESPN Deportes", "espnmx": "ESPN MX", "lequipe": "L'Équipe",
     "beinusa": "beIN US",
     "espnfc": "ESPN FC",
     "daznfootball": "DAZN",
@@ -324,4 +481,5 @@ SHORT_NAMES = {
     "beintr": "beIN TR",
     "ssport": "S Sport",
     "thmanyah": "Thmanyah",
+    "adsports": "AD Sports",
 }

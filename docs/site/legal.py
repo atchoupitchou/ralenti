@@ -19,24 +19,24 @@ import vpn  # noqa: E402  (the same page frame as the VPN pages)
 import legal_texts  # noqa: E402
 
 ROOT = HERE.parent.parent
-# The languages the app speaks: one strings.xml each.
-N_LANGS = len(list((ROOT / "tv/app/src/main/res").glob("values*/strings.xml")))
+# How many languages Ralenti speaks, as the site lists them.
+N_LANGS = len(vpn.LANGS)  # the languages the site and the app speak in public (Arabic with 0.19, on site-019)
 # A private person, no address published (LCEN art. 6-III-2). Once affiliate links earn money,
 # the publisher becomes professional and this needs a full identity.
 EDITOR = "Antoine Nguyen"
 # --anonymous: the same notice without the name (allowed while the publishing is not professional).
 ANONYMOUS = "--anonymous" in sys.argv
-MAIL = '<a href="mailto:contact@ralenti.app">contact@ralenti.app</a>'
+MAIL = '<!--email_off--><a href="mailto:contact@ralenti.app">contact@ralenti.app</a><!--/email_off-->'  # Cloudflare's Email Obfuscation leaves it readable without JavaScript
 
 # The day the texts last changed: the privacy page shows it. Move it when a text changes.
-UPDATED = (2026, 12, 10)
+UPDATED = (2026, 12, 20)
 
 
 def pages(lang):
     """slug -> (title, description, body) in lang."""
     t = {k: v for k, v in legal_texts.T[lang].items()}
     fill = lambda s: s.format(editor=EDITOR, mail=MAIL, n=N_LANGS,  # noqa: E731
-                              tv='<a href="{up}tv/">ralenti.app/tv</a>', date=vpn.date_s(lang, *UPDATED))
+                              tv='<a href="{up}tv/">ralenti.app/tv</a>', web='<a href="{up}web/">ralenti.app/web</a>', date=vpn.date_s(lang, *UPDATED))
     gh = "GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, " + t["usa"]
     cf = "Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, " + t["usa"]
     colon = "\u00a0: " if lang == "fr" else ("：" if lang == "ja" else ": ")
@@ -51,8 +51,10 @@ def pages(lang):
 <h2>{t['content_h']}</h2>
 <p>{fill(t['content1'])}</p>
 <p>{t['content2']}</p>"""
+    # The translation suggestions' form (suggest.py), just before « your rights ».
+    items = t["items"][:-1] + [vpn.build.suggest.PRIVACY[lang]] + t["items"][-1:]
     privacy = (f"<h1>{t['privacy_title']}</h1>\n<div class=\"figure\"><p><b>{t['brief']}</b></p></div>\n<ul>\n"
-               + "".join(f"<li><b>{b}</b>{fill(rest)}</li>\n" for b, rest in t["items"])
+               + "".join(f"<li><b>{b}</b>{fill(rest)}</li>\n" for b, rest in items)
                + f"</ul>\n<p class=\"small\">{fill(t['updated'])}</p>")
     about = f"""<h1>{t['about_title']}</h1>
 <h2>{t['what_t']}</h2>

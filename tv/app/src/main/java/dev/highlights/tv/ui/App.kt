@@ -31,8 +31,10 @@ sealed interface Screen {
     data class MatchDetail(val id: String, val fmt: String? = null) : Screen
     data object Sources : Screen
     data object Settings : Screen
+    data object SpoilerSettings : Screen  // Settings › Playback, focus on the checked spoilers choice
     data object LeagueSettings : Screen   // Settings, focus on the leagues' checked preset
-    data object Vpn : Screen
+    data object Vpn : Screen         // the VPN offers
+    data object Country : Screen     // where the TV watches from, and what you see
     data object Update : Screen
     data class Clubs(val league: String) : Screen
     data class Player(val matchId: String, val videoId: String, val chained: Boolean = false) : Screen
@@ -49,19 +51,35 @@ class Actions(
     val openUrl: (String) -> Unit,
     val openUpdate: () -> Unit = {},
     val openClubs: (String) -> Unit = {},
-    val setLocal: (Boolean) -> Unit = {},  // local: only what plays here; international: every broadcaster
+    val setLocal: (Boolean) -> Unit = {},  // my country: only what plays here; everywhere: locks included
+    val openCountry: () -> Unit = {},
+    val openSpoilers: () -> Unit = openSettings,
+    val welcome: Boolean = false,  // the first run's one-line banner, this session only (0.20)
 )
 
 @Composable
 fun App(vm: AppViewModel) {
-    val state by vm.state.collectAsStateWithLifecycle()
+    val raw by vm.state.collectAsStateWithLifecycle()
     val ctx = LocalContext.current
-    var stack by remember { mutableStateOf(listOf<Screen>(Screen.Home)) }
+    val state = remember(raw, ctx) { ctx.localized(raw) }
+    // Back from a new app language: still in Settings › Language.
+    var stack by remember { mutableStateOf(if (dev.highlights.tv.data.AppLanguage.reopen) listOf(Screen.Home, Screen.Settings) else listOf<Screen>(Screen.Home)) }
     var blocked by remember { mutableStateOf<Pair<Match, Video>?>(null) }
     var lastMatchId by remember { mutableStateOf<String?>(null) }
     val holder = rememberSaveableStateHolder()
 
-    fun push(s: Screen) { stack = stack + s }
+    // 0.20: no first-run screens; the home itself, with a one-line banner for this session only (the user, UX).
+    // It goes after a first play, a change of leagues or any other screen opened, and never comes back.
+    var welcomeNow by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(state.prefs.onboarded, state.prefs.welcome) {
+        if (!state.prefs.onboarded || state.prefs.welcome) {
+            stack = listOf(Screen.Home)  // after "Start over" in Settings too
+            welcomeNow = true
+            vm.updatePrefs { it.copy(onboarded = true, welcome = false) }
+        }
+    }
+
+    fun push(s: Screen) { welcomeNow = false; stack = stack + s }
     fun pop() { stack = stack.dropLast(1) }
     var lastPlay by remember { mutableStateOf(0L) }
 
@@ -69,7 +87,7 @@ fun App(vm: AppViewModel) {
     fun startPlayback(m: Match, v: Video) {
         if (state.prefs.player == "auto" && vm.embed.shouldTry(v)) {
             if (stack.last() !is Screen.Player) push(Screen.Player(m.id, v.id))
-        } else Launcher.play(ctx, v.id, state.prefs.player)
+        } else Launcher.play(ctx, v.id, state.prefs.player, account = state.prefs.player == "youtube")
     }
 
     /**
@@ -99,6 +117,7 @@ fun App(vm: AppViewModel) {
             val now = SystemClock.uptimeMillis()
             if (now - lastPlay > 1500) {
                 lastPlay = now
+                welcomeNow = false
                 if (v.availableIn(state.country) == false) blocked = m to v
                 else startPlayback(m, v)
             }
@@ -107,29 +126,28 @@ fun App(vm: AppViewModel) {
             lastMatchId = m.id
             if (stack.last() !is Screen.MatchDetail) push(Screen.MatchDetail(m.id, fmt))
         },
+        // The store edition shows no VPN button: these do nothing there.
         openVpn = {
-            val pkg = state.prefs.vpnPackage ?: Launcher.vpnApps(ctx).singleOrNull()?.pkg
-            if (pkg == null || !Launcher.openApp(ctx, pkg)) push(Screen.Vpn)
+            if (!dev.highlights.tv.STORE) {
+                val pkg = state.prefs.vpnPackage ?: Launcher.vpnApps(ctx).singleOrNull()?.pkg
+                if (pkg == null || !Launcher.openApp(ctx, pkg)) push(Screen.Country)
+            }
         },
-        openVpnGuide = { if (stack.last() != Screen.Vpn) push(Screen.Vpn) },
+        openVpnGuide = { if (!dev.highlights.tv.STORE && stack.last() != Screen.Vpn) push(Screen.Vpn) },
         openSources = { push(Screen.Sources) },
         openSettings = { push(Screen.Settings) },
         openLeagueSettings = { push(Screen.LeagueSettings) },
+        openSpoilers = { push(Screen.SpoilerSettings) },
         openUrl = { url -> Launcher.openUrl(ctx, url, state.prefs.player) },
         openUpdate = { if (stack.last() != Screen.Update) push(Screen.Update) },
         openClubs = { lg -> if (stack.last() !is Screen.Clubs) push(Screen.Clubs(lg)) },
         setLocal = { on -> vm.updatePrefs { it.copy(onlyHere = on) } },
+        openCountry = { if (stack.last() != Screen.Country) push(Screen.Country) },
+        welcome = welcomeNow,
     )
 
     HighlightsTheme {
         Box(Modifier.fillMaxSize().background(Bg)) {
-            if (!state.prefs.onboarded) {
-                // After "Start over" in Settings, the first run ends on the home screen.
-                LaunchedEffect(Unit) { stack = listOf(Screen.Home) }
-                OnboardingScreen(state, vm::updatePrefs,
-                    onDone = { vm.updatePrefs { it.copy(onboarded = true) } })
-                return@Box
-            }
             BackHandler(enabled = stack.size > 1) { stack = stack.dropLast(1) }
             when (val s = stack.last()) {
                 Screen.Home -> holder.SaveableStateProvider("home") {
@@ -141,14 +159,12 @@ fun App(vm: AppViewModel) {
                 }
                 Screen.Sources -> SourcesScreen(state, actions)
                 is Screen.Clubs -> ClubsScreen(state, s.league, vm::updatePrefs)
-                // VPN already up: help to switch country; otherwise (or on request) the offers.
-                Screen.Vpn -> {
-                    var offers by rememberSaveable { mutableStateOf(false) }
-                    if (state.vpnOn && !offers) VpnSwitchScreen(state, onOffers = { offers = true }) else VpnScreen(state)
-                }
-                Screen.Settings, Screen.LeagueSettings -> SettingsScreen(state, vm::updatePrefs, onDone = { stack = stack.dropLast(1) },
+                Screen.Vpn -> VpnScreen(state)
+                Screen.Country -> CountryScreen(state, onScope = { all -> vm.updatePrefs { it.copy(onlyHere = !all) } },
+                    onOffers = { push(Screen.Vpn) })
+                Screen.Settings, Screen.LeagueSettings, Screen.SpoilerSettings -> SettingsScreen(state, vm::updatePrefs, onDone = { stack = stack.dropLast(1) },
                     onCheckUpdate = { vm.checkUpdate(manual = true) }, onOpenUpdate = actions.openUpdate,
-                    intoLeagues = s == Screen.LeagueSettings)
+                    intoLeagues = s == Screen.LeagueSettings, intoSpoilers = s == Screen.SpoilerSettings, onCountry = actions.openCountry)
                 Screen.Update -> if (state.update == null) pop() else
                     UpdateScreen(state, onInstall = vm::installUpdate, onLater = { stack = stack.dropLast(1) })
                 is Screen.Player -> {
@@ -169,9 +185,18 @@ fun App(vm: AppViewModel) {
                         }
                         PlayerScreen(m, v, state.feed?.sources?.get(v.src),
                             quality = state.prefs.quality,
-                            onQuality = { q -> vm.updatePrefs { it.copy(quality = q) } },
+                            // Stutter: offered three times at most, where YouTube's app can take over; taking it
+                            // makes YouTube the player from then on (Settings › Lecteur undoes it).
+                            stutterOffer = !dev.highlights.tv.STORE && state.prefs.stutterOffers < 3 && Launcher.youtubeInstalled(ctx),
+                            onStutter = { took ->
+                                if (took) {
+                                    vm.updatePrefs { it.copy(player = "youtube") }
+                                    pop()
+                                    Launcher.play(ctx, v.id, "youtube", account = true)
+                                } else vm.updatePrefs { it.copy(stutterOffers = it.stutterOffers + 1) }
+                            },
                             subtitles = state.prefs.subtitles,
-                            language = state.prefs.language,
+                            language = state.prefs.videoLang,
                             onSubtitles = { on -> vm.updatePrefs { it.copy(subtitles = on) } },
                             next = next?.let { (nm, nv) -> Triple(nm, nv, state.feed?.sources?.get(nv.src)) },
                             onPlaying = { vm.embed.worked(v) },
@@ -193,7 +218,10 @@ fun App(vm: AppViewModel) {
                                         Toast.makeText(ctx, R.string.player_other_version, Toast.LENGTH_SHORT).show()
                                     } else {
                                         pop()
-                                        Toast.makeText(ctx, R.string.player_fallback, Toast.LENGTH_SHORT).show()
+                                        // The same words as the match pages and /web (UX, the user 14 Dec 2026)
+                                        val name = state.feed?.sources?.get(v.src)?.name
+                                        Toast.makeText(ctx, if (name != null) ctx.getString(R.string.player_fallback, name)
+                                            else ctx.getString(R.string.player_opening), Toast.LENGTH_SHORT).show()
                                         Launcher.play(ctx, v.id, "youtube")
                                     }
                                 }

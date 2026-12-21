@@ -1,6 +1,6 @@
 # Ce que Ralenti couvre aujourd'hui
 
-*État au 9 décembre 2026, appli 0.13.0 (Belgique, Grèce, chaînes de clubs pour la C1, journal des nouveautés, canal de test). À tenir à jour à chaque ajout ou retrait.*
+*État au 11 décembre 2026, appli 0.20.0 (premier lancement sans question : l'accueil s'ouvre directement, avec les grandes ligues et celle du pays ; calendriers officiels pour 17 compétitions, dont la NBA et la Süper Lig) ; avant : 0.19.0 (14 langues, dont l'arabe ; J1 en japonais), 0.13.0 (Belgique, Grèce, chaînes de clubs pour la C1, journal des nouveautés, canal de test). À tenir à jour à chaque ajout ou retrait.*
 
 ## En une phrase
 
@@ -10,17 +10,21 @@ visible dans ton pays. Gratuit, sans pub, sans compte.
 
 ## Langues
 
-- **Interface (appli Android, appli web, site) : 9.** Français, anglais, allemand, espagnol,
-  italien, portugais du Portugal, portugais du Brésil (0.7.0), thaï, vietnamien. Chaque texte
-  existe dans les neuf. Les traductions thaïes, vietnamiennes et brésiliennes n'ont pas été
-  relues par une personne de langue maternelle.
-- **À venir (règle du 9 décembre : une ligue apporte la langue de son pays) :** japonais avec la
-  J1 (lancé), puis arabe pour la Saudi Pro League (après le japonais, avec une mise en page de
-  droite à gauche), puis coréen avec la K League en février.
-- **En cours (décidé le 9 décembre) :** néerlandais, turc et grec. Le site d'installation les
-  parle depuis la 0.13.0 ; l'appli web est prête ; l'appli Android suit. Le journal des nouveautés
-  est sur `ralenti.app/nouveautes/`.
-- **Commentaire des vidéos : 11.** Les huit ci-dessus, plus néerlandais, turc et arabe.
+- **Interface (appli Android, appli web, site) : 14** depuis la 0.19.0 (10 décembre 2026) :
+  - français, anglais, allemand, espagnol, italien ;
+  - portugais du Portugal, portugais du Brésil (0.7.0) ;
+  - thaï, vietnamien ;
+  - japonais, néerlandais, turc, grec (0.17.0) ;
+  - arabe, de droite à gauche (0.19.0).
+
+  Le grec s'affiche dans la police du système, car nos polices n'ont pas de grec. Les traductions
+  thaïe, vietnamienne, brésilienne, japonaise, néerlandaise, turque et grecque n'ont pas été relues
+  par une personne de langue maternelle. Le journal des nouveautés est sur `ralenti.app/nouveautes/`.
+- **À venir (règle du 9 décembre : une ligue apporte la langue de son pays) :**
+  - le coréen, avec la K League, en février.
+- **Commentaire des vidéos : 12.** Les langues de l'interface sauf le grec et le portugais du Brésil (compté avec le portugais) :
+  français, anglais, allemand, espagnol, italien, portugais, thaï, vietnamien, néerlandais, turc,
+  japonais (J1, 0.17.0), arabe.
 - **Pages de matchs** (`ralenti.app/match/<ligue>/…`, 8 compétitions) : en français seulement, et elles répondent à la
   question « où voir ce match depuis la France ».
 
@@ -39,10 +43,25 @@ visible dans ton pays. Gratuit, sans pub, sans compte.
 Pas encore tenté : Play Store, Amazon Appstore (pour Ralenti lui-même), App Store, magasins
 Samsung et LG, Roku, Apple TV.
 
+Amazon Appstore, piste notée le 10 décembre 2026 sur un signal d'ux :
+- **Pourquoi :** sur Fire TV, une appli installée hors magasin n'a que son icône carrée entre deux
+  bandes grises ; une appli du magasin remplit la tuile. Le magasin est aussi un canal pour toucher
+  les utilisateurs de Fire TV.
+- **À étudier avant :**
+  1. **Vega OS.** Depuis le Fire TV Stick 4K Select, les nouvelles clés Fire TV tournent sous
+     Vega OS, un système Linux qui ne lit pas les APK, même installés à la main
+     ([Amazon](https://developer.amazon.com/apps-and-games/blogs/2026/10/port-your-tv-app-to-react-native-with-adbt)).
+     Notre APK ne marche que sur les Fire TV plus anciens (Fire OS). Pour Vega, il faudrait une
+     appli React Native, ou une appli web si Vega en accepte.
+  2. **La politique du magasin** sur les applis qui montrent des vidéos YouTube : la propriété
+     intellectuelle et le contenu publié par des utilisateurs
+     ([politique de contenu](https://developer.amazon.com/docs/policy-center/understanding-content-policy)).
+  3. **Le compte développeur,** à faire avec la décision sur la forme de l'entreprise.
+
 Les fichiers APK sont servis par `dl.ralenti.app`. Le flux (`feed.json`) est reconstruit toutes
 les 15 minutes par GitHub Actions et servi par GitHub Pages derrière Cloudflare.
 
-## Sports et compétitions : 3 sports, 31 compétitions, 84 chaînes
+## Sports et compétitions : 3 sports, 31 compétitions, 86 chaînes
 
 Mesuré dans le flux en ligne le 8 décembre 2026, appli 0.7.5. Le flux garde 4 journées par championnat (4 semaines quand la journée n'est pas connue), 2 semaines pour la NBA, et les tournois de sélections en entier : 1 154 matchs, 1,1 Mo.
 
@@ -114,7 +133,7 @@ Mesuré dans le flux en ligne le 8 décembre 2026, appli 0.7.5. Le flux garde 4 
 | détectée par vidéo (`multi`) | 2 : Serie A (officielle), EPCR (officielle, Champions Cup et Challenge Cup) |
 | Italiano (`it`) | 1 : Sky Sport Italia |
 | Nederlands (`nl`) | 1 : ESPN NL |
-| العربية (`ar`) | 1 : Thmanyah Sports |
+| العربية (`ar`) | 2 : Thmanyah Sports, AD Sports (Serie A, depuis le 14 décembre 2026 ; les résumés récents sont visibles partout, ceux des journées 12 à 14 limités à une vingtaine de pays arabes) |
 
 Une chaîne n'entre que si elle publie des résumés de matchs reconnaissables dans le titre
 (les deux équipes). Les chaînes de clubs de Premier League sont là parce que leurs longs résumés
@@ -142,6 +161,12 @@ Pas encore défini noir sur blanc. Ce que l'appli suppose aujourd'hui :
 
 À préciser avec l'utilisateur : profils visés, pays prioritaires, façon de les toucher.
 
+## Décidé, pas encore en ligne
+
+| Quoi | Où on en est | Date |
+|---|---|---|
+| Tennis : Open d'Australie 2027 (17-31 janv.), simple messieurs et simple dames, chaîne officielle | L'utilisateur a dit « oui » pour viser l'Open d'Australie, puis : « on intègre le tableau féminin, car ralentie.app n'arrivera pas d'ici là. et ça peut être considérer pour sexiste de ne pas intégrer la moitié d'une compétition ». Confié à ux (maquettes), android et web. Proposition `propositions/2026-12-16-tennis-open-australie.md`. | 2026-12-16 |
+
 ## Écarté ou pas encore fait, et pourquoi
 
 | Quoi | Pourquoi | Date |
@@ -149,7 +174,7 @@ Pas encore défini noir sur blanc. Ce que l'appli suppose aujourd'hui :
 | Indonésie | Vidio Sports (Premier League) : extraits d'environ 1 min, aucun intégrable (0/50). Seule la Super League locale passe partout (Liga1Match, Indosiar). | 2026-12-08 |
 | « BÓNG ĐÁ VIỆT NAM », « TRÊN ĐỈNH TRỜI ÂU » (Vietnam) | Statut officiel non vérifié ; semblent liées à FPT. | 2026-12-08 |
 | Calendriers nba.com et ESPN | Refusent les robots ; on ne se fait pas passer pour un navigateur. Manches NBA estimées. | 2026-12 |
-| WSL (foot féminin anglais) | Chaîne officielle complète, mais l'utilisateur la garde pour un projet à part centré sur le sport féminin (Ralentie.app). | 2026-12-08 |
+| WSL (foot féminin anglais) | Chaîne officielle complète, mais l'utilisateur la garde pour un projet à part centré sur le sport féminin (Ralentie.app). Le 16 déc., l'utilisateur : « si d'ici février 2027, je n'ai pas commencé le projet ralentie, alors on songera à intégrer le foot féminin dans ralenti » : point début février 2027. | 2026-12-08 |
 | Chaînes PSV, RTBF Sport, Sporza | Étudiées le 8 décembre ; non ajoutées. La Pro League, Feyenoord et Club Brugge (pour la C1) sont entrés le 9 décembre. Aux Pays-Bas, Ziggo garde les résumés de Ligue des champions. | 2026-12-09 |
 | Liens affiliés VPN | Aucun aujourd'hui ; l'appli et le site le disent. | 2026-12-08 |
 

@@ -39,7 +39,7 @@
     <string name="official">Official</string>
     <string name="posted">posted %1$s</string>
     <string name="nowhere">not available anywhere</string>
-    <string name="available_in">available in %1$s</string>
+    <string name="available_in">visible in %1$s</string>
     <string name="step_n">Step %1$d of %2$d</string>
     <string name="onb_leagues_t">Which leagues do you follow?</string>
     <string name="onb_leagues_h">Pick a ready-made list to start. You can tick leagues one by one later in Settings › Leagues.</string>
@@ -53,7 +53,7 @@
     <string name="pick_one_league">Pick at least one league</string>
     <string name="changes_apply">Saved as you go</string>
     <string name="leagues">Leagues</string>
-    <string name="leagues_h">One row per league on the home screen</string>
+    <string name="leagues_h">A row on the home screen for those that played this week</string>
     <string name="phone_leagues_h">Your feed shows only these, with a filter for each at the top</string>
     <string name="order_title">Order</string>
     <string name="order_h">OK to grab a league, ◀ ▶ to move it, OK to drop it.</string>
@@ -76,9 +76,10 @@
     <string name="subtitles_on_h">In your language if possible</string>
     <string name="hw_decoders">Formats this device decodes itself: %1$s</string>
     <string name="quality_title">Definition</string>
-    <string name="quality_h">Ralenti takes the best up to this cap. Higher needs more bandwidth. While playing: ▲ ▼.</string>
+    <string name="quality_h">Ralenti takes the best up to this cap. Higher needs more bandwidth. While playing: ▼ then OK.</string>
     <string name="quality_auto">Auto</string>
     <string name="play_with">Player</string>
+    <string name="play_with_h">Choose the YouTube player if you have YouTube Premium, or if the built-in player is slow.</string>
     <string name="official_app">Official app</string>
     <string name="installed_tv">Installed on this TV</string>
     <string name="vpn_app">VPN app</string>
@@ -95,7 +96,7 @@
     <string name="what_short">Goals and big chances</string>
     <string name="what_extended">The game, told</string>
     <string name="what_condensed">The whole game, stoppages cut</string>
-    <string name="sources_h">Over 4 weeks. Ranked by games covered, then your length (%1$s), then how fast they post. OK opens the channel.</string>
+    <string name="sources_h">Over 4 weeks. Ranked by games covered, then how fast they post. OK opens the channel.</string>
     <string name="no_channel_in">No channel in %1$s yet.</string>
     <string name="available_langs">Available in: %1$s.</string>
     <string name="mostly">mostly %1$s</string>
@@ -139,21 +140,26 @@
     <string name="vpn_official">Official website</string>
     <string name="vpn_checked">Prices checked %1$s, may have changed</string>
     <string name="vpn_none">No VPN app on this TV yet</string>
-    <string name="perk_unblock">Best at unblocking</string>
+    <string name="perk_unblock">Best for streaming</string>
     <string name="perk_devices">Best value</string>
     <string name="perk_simple">Simplest apps</string>
     <string name="perk_privacy">Privacy first</string>
     <string name="perk_cheap">Cheapest</string>
-    <string name="vpn_headline">Unblock highlights</string>
-    <string name="vpn_pick">Ralenti\'s pick</string>
+    <string name="vpn_headline">See highlights from other countries</string>
     <string name="vpn_speed">Speed</string>
     <string name="vpn_apps">Apps: %1$s</string>
     <string name="vpn_free_limited">Free, but no choice of country</string>
     <string name="player_builtin">In Ralenti</string>
     <string name="player_builtin_h">Stays in the app (else YouTube)</string>
     <string name="player_loading">Loading…</string>
-    <string name="player_keys">OK pause · ◀ ▶ seek · ▲ ▼ definition · Back exit</string>
-    <string name="player_fallback">This channel only allows YouTube. Opening YouTube…</string>
+    <string name="player_keys">OK pause · ◀ ▶ seek · ▼ definition · Back exit</string>
+    <string name="player_keys_paused">OK play · ◀ ▶ seek · ▼ definition · Back exit</string>
+    <string name="player_keys_pill">OK choose the definition · ▲ back to the video</string>
+    <string name="player_keys_list">▲ ▼ choose · OK apply · Back close</string>
+    <string name="quality_this_video">For this video only</string>
+    <string name="player_stutter">Stuttering picture? ▲ switches to the YouTube player</string>
+    <string name="player_fallback">Opens in YouTube, at %1$s’s request…</string>
+    <string name="player_opening">Opening YouTube…</string>
     <string name="up_next">Up next</string>
     <string name="up_next_in">In %1$d s</string>
     <string name="up_next_keys">OK now · Back cancel</string>
@@ -162,7 +168,7 @@
     <string name="vpn_on_title">VPN connected</string>
     <string name="vpn_on_unknown">Can\'t tell yet where the TV appears.</string>
     <string name="vpn_on_all">The TV appears in %1$s. Every version of your leagues plays here.</string>
-    <string name="vpn_on_where">Countries that unlock the most</string>
+    <string name="vpn_on_where">Countries where the most highlights play</string>
     <string name="vpn_on_switch">Change country in %1$s</string>
     <string name="vpn_on_offers">Compare VPN offers</string>
     <string name="vpn_on_back">Change country in your VPN app and come back, Ralenti will notice.</string>
@@ -180,7 +186,7 @@
     <string name="update_title">Ralenti %1$s is available</string>
     <string name="update_current">You have version %1$s. Your settings are kept.</string>
     <string name="update_downloading">Downloading… %1$d %%</string>
-    <string name="update_confirm">Confirm “Update” on Android\'s screen. Ralenti closes while it installs, open it again afterwards.</string>
+    <string name="update_confirm">Confirm the installation on the screen that opens. Ralenti closes while it installs, open it again afterwards.</string>
     <string name="update_failed">Couldn’t update: %1$s</string>
     <string name="update_permission">The first time, Android asks to let Ralenti install apps. Turn the switch on and come back with Back, the update carries on.</string>
     <string name="update_retry">Try again</string>
@@ -205,6 +211,11 @@
     <string name="round_week_of">Week of %1$s</string>
     <string name="stage_league_stage">League phase</string>
     <string name="stage_playoffs">Knockout play-offs</string>
+    <string name="stage_last_64">Round of 64</string>
+    <string name="stage_last_32">Round of 32</string>
+    <string name="stage_preliminary">Preliminary round</string>
+    <string name="stage_round_n">Round %1$d</string>
+    <string name="stage_round_1">Round 1</string>
     <string name="stage_last_16">Round of 16</string>
     <string name="stage_quarter_finals">Quarter-finals</string>
     <string name="stage_semi_finals">Semi-finals</string>
@@ -232,7 +243,7 @@
     <string name="sport_all">Select all</string>
     <string name="sport_none">Clear all</string>
     <string name="reset_title">Start over</string>
-    <string name="reset_h">Clears every choice (leagues, clubs, length, language, player) and goes back to the first-run questions.</string>
+    <string name="reset_h">Clears every choice (leagues, clubs, language, player) and goes back to the first-run questions.</string>
     <string name="reset_btn">Reset the app</string>
     <string name="only_here">Local or international</string>
     <string name="only_here_off">International</string>
@@ -241,12 +252,12 @@
         <item quantity="one">%1$d game hidden: only shown in other countries</item>
         <item quantity="other">%1$d games hidden: only shown in other countries</item>
     </plurals>
-    <string name="hidden_here_action">See international</string>
+    <string name="hidden_here_action">See everywhere</string>
     <string name="mode_t">Local or international?</string>
     <string name="mode_local_h">The highlights YouTube shows in your country.</string>
     <string name="mode_intl_h">Highlights from every country; you need a VPN for those blocked where you are.</string>
     <string name="ready_t">All set</string>
-    <string name="ready_h">Leagues, length and language picked from your country. You can change everything in Settings.</string>
+    <string name="ready_h">Leagues picked from your country. Ralenti speaks your TV’s language. Change anything in Settings.</string>
     <string name="go_watch">Watch highlights</string>
     <string name="go_customize">Customise first</string>
     <string name="reset_confirm_t">Erase everything?</string>
@@ -277,4 +288,96 @@
     <string name="test_on">Test versions on: Ralenti will offer versions being tested.</string>
     <string name="test_off">Test versions off.</string>
     <string name="test_badge">test</string>
+    <!-- 0.16: the country and what you see -->
+    <string name="switch_mine">My country</string>
+    <string name="switch_all">Everywhere</string>
+    <string name="switch_mine_h">Only what plays here.</string>
+    <string name="switch_all_h">Everything, with a lock on what is blocked here.</string>
+    <string name="country_from">Your TV is watching from</string>
+    <string name="country_via">via %1$s</string>
+    <string name="country_what">What you see</string>
+    <string name="country_more">To see more, switch country</string>
+    <string name="country_pick_vpn">Choose a VPN</string>
+    <string name="not_in_place">Unavailable %1$s</string>
+    <string name="not_in_code">Unavailable · %1$s</string>
+    <string name="not_here">Unavailable here</string>
+    <plurals name="hidden_locked">
+        <item quantity="one">%1$d game with a lock</item>
+        <item quantity="other">%1$d games with a lock</item>
+    </plurals>
+    <plurals name="views">
+        <item quantity="one">%1$s view</item>
+        <item quantity="other">%1$s views</item>
+    </plurals>
+    <string name="views_millions">%1$s views</string>
+    <string name="available_only">%1$s only</string>
+    <string name="home_more_t">Your other competitions</string>
+    <string name="home_rest">Your competitions are resting this week · find them all on the left</string>
+    <string name="lang_t">Language</string>
+    <string name="app_lang">App language</string>
+    <string name="app_lang_auto">Same as the TV (%1$s)</string>
+    <string name="vid_lang">Highlights first in</string>
+    <string name="vid_lang_app">The app’s language</string>
+    <!-- 0.20: the first run is the home itself, with a one-line banner (the user, UX) -->
+    <plurals name="welcome_ready">
+        <item quantity="one">All set. %d league picked for your country, and only the highlights you can watch where you are.</item>
+        <item quantity="other">All set. %d leagues picked for your country, and only the highlights you can watch where you are.</item>
+    </plurals>
+    <string name="add_leagues">Add leagues</string>
+    <plurals name="more_leagues_n">
+        <item quantity="one">+ %d more league</item>
+        <item quantity="other">+ %d more leagues</item>
+    </plurals>
+    <string name="welcome_ok">OK</string>
+    <!-- After 0.20: the Settings grid's first group (the user: « Big5 et Champions plutôt »); the preset keeps « L'essentiel » -->
+    <string name="group_big5">Big 5 and Champions League</string>
+    <!-- After 0.20: a preset replacing a hand-made list, for 5 s (UX, web's wording) -->
+    <string name="list_replaced">List replaced</string>
+    <string name="undo">Undo</string>
+    <string name="country_line">Country: %1$s</string>
+    <string name="country_auto">(automatic)</string>
+    <string name="change">Change</string>
+    <plurals name="versions_elsewhere">
+        <item quantity="one">%1$d other version plays in other countries.</item>
+        <item quantity="other">%1$d other versions play in other countries.</item>
+    </plurals>
+    <string name="setting_value" formatted="true">%1$s: %2$s</string>
+    <string name="vpn_opens_from">Opens from %1$s, or from a match page</string>
+    <string name="country_word">Country</string>
+    <string name="see_other_country">Watch from another country</string>
+    <!-- Tennis (Australian Open 2027): the cards' bottom line « Quart de finale · Dames », in the singular -->
+    <string name="sport_tennis">Tennis</string>
+    <string name="sport_mma">MMA</string>
+    <string name="group_north_america">North America</string>
+    <string name="sport_hockey">Ice hockey</string>
+    <string name="sport_american_football">American football</string>
+    <string name="stage_wild_card">Wild Card round</string>
+    <string name="stage_divisional">Divisional round</string>
+    <string name="stage_conference">Conference Championship</string>
+    <string name="stage_super_bowl">Super Bowl</string>
+    <string name="fmt_full">Full fight</string>
+    <string name="mma_night">The event</string>
+    <string name="w_atomweight">Atomweight</string>
+    <string name="w_strawweight">Strawweight</string>
+    <string name="w_flyweight">Flyweight</string>
+    <string name="w_bantamweight">Bantamweight</string>
+    <string name="w_featherweight">Featherweight</string>
+    <string name="w_lightweight">Lightweight</string>
+    <string name="w_welterweight">Welterweight</string>
+    <string name="w_middleweight">Middleweight</string>
+    <string name="w_light_heavyweight">Light heavyweight</string>
+    <string name="w_heavyweight">Heavyweight</string>
+    <string name="w_catchweight">Catchweight</string>
+    <string name="league_ao">Australian Open</string>
+    <string name="draw_ms">Men</string>
+    <string name="draw_ws">Women</string>
+    <string name="tennis_round_last_128">1st round</string>
+    <string name="tennis_round_last_64">2nd round</string>
+    <string name="tennis_round_last_32">3rd round</string>
+    <string name="tennis_round_last_16">4th round</string>
+    <string name="tennis_round_quarter_finals">Quarter-final</string>
+    <string name="tennis_round_semi_finals">Semi-final</string>
+    <string name="tennis_round_final">Final</string>
+    <string name="fmt_hl_short">Short highlights</string>
+    <string name="fmt_hl_long">Extended highlights</string>
 </resources>

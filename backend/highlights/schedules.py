@@ -5,14 +5,33 @@
 - MLS (mlssoccer.com's stats API): regular season matchdays, then the playoff rounds.
 - Saudi Pro League (the league's fantasy game): gameweeks.
 - J1 League (data.j-league.or.jp, one page for the season): rounds and kick-off times (JST).
+- The Australian Open (Wikipedia's draw pages, through the MediaWiki API, CC BY-SA): the men's and women's
+  singles brackets, players and rounds, no times nor scores, during the tournament only. Tennis Australia's terms
+  forbid automated reading of its sites (scope's perimetre/propositions/2026-12-16-tennis-open-australie.md).
+
+- The NFL (balldontlie.io, the NBA's key: its games are in the free plan, checked 19 Dec 2026): the season's games,
+  their week, their home team, their kick-off, and once played their score, by quarter. Not the NHL: balldontlie
+  keeps its games for the paid plans (401), and the NHL's terms of service (29 Oct 2025, section 2) forbid
+  « unauthorized spidering, scraping, or harvesting of content » and « any other unauthorized automated means to
+  compile information », so api-web.nhle.com is left alone although its robots.txt allows everything.
+- The NHL (English Wikipedia's 32 team season pages, the user's choice of 20 Dec 2026, nhl.py): each game's day, its
+  home team, its score, « OT » or « SO », both records; no hour, so no kick-off. Its games are still made from its
+  own channel's titles (build.py), which these rows only correct.
 
 Games land in ext_matches with the columns rounds.annotate reads from fd_matches (stage, matchday,
 our team keys), at most once an hour per competition. A failure only leaves the rounds out.
+The competitions of matches.EXT_PAGES also keep each game's status and final score, from the same source,
+for their match pages (step 1 of scope's perimetre/propositions/2026-12-14-pages-match-toutes-competitions.md):
+the Süper Lig's from Wikipedia, each one only once the TFF's match report gives the same.
 """
 from __future__ import annotations
 
 import json
+from pathlib import Path
+import os
 import logging
+import re
+import unicodedata
 import sqlite3
 import time
 import urllib.error
@@ -20,26 +39,18 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-from .matches import ensure_schema, team_key
+from . import catalog, cups, mma, nhl as nhl_pages
+from .matches import EXT_PAGES, ensure_schema, team_key
 
 log = logging.getLogger(__name__)
 
 FETCH_EVERY = 3600
-EVERY = {"j1": 86400}  # the J.League's site: once a day is plenty
-UA = "ralenti-crawler"
+# The J.League's site: once a day is plenty; Wikipedia's draws at each run; the NFL's season whole, four times a day
+EVERY = {"j1": 86400, "ao": 900, "nfl": 6 * 3600, "nhl": nhl_pages.EVERY}
+# Scores kept although the league has no match page yet (matches.EXT_PAGES): they wait for the pages (the feed has none).
+SCORES_KEPT = {"nhl", "nfl"}
+UA = "ralenti-crawler (+https://ralenti.app)"  # Wikipedia asks for a way to reach us
 
-SCHEMA = """
-CREATE TABLE IF NOT EXISTS ext_matches (
-    id TEXT PRIMARY KEY,      -- "<league>:<the organiser's match id>"
-    league TEXT NOT NULL,
-    kickoff INTEGER NOT NULL,
-    matchday INTEGER,
-    stage TEXT,               -- NULL in a league's regular rounds, else as football-data.org names it
-    home_key TEXT, away_key TEXT,
-    updated INTEGER NOT NULL
-);
-CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT);
-"""
 
 UEFA = {"uel": 14, "uecl": 2019, "unl": 2014}
 _UEFA_STAGES = {"knock-out play-off": "PLAYOFFS", "play-offs": "PLAYOFFS", "round of 16": "LAST_16",
@@ -90,7 +101,7 @@ def uefa(league: str, now: datetime) -> list[tuple]:
                     continue
             names = [[t.get("internationalName"), (t.get("translations") or {}).get("displayName", {}).get("EN")]
                      for t in (m.get("homeTeam") or {}, m.get("awayTeam") or {})]
-            out.append((m["id"], _ts(m["kickOffTime"]["dateTime"]), md, stage, *names))
+            out.append((m["id"], _ts(m["kickOffTime"]["dateTime"]), md, stage, *names))  # scores: matches.fetch_uefa
         if len(page) < 200:
             return out
         offset += 200
@@ -132,7 +143,11 @@ def mls(now: datetime) -> list[tuple]:
                 if stage is None:
                     continue
             names = [[m.get(f"{s}_team_name"), m.get(f"{s}_team_short_name")] for s in ("home", "away")]
-            out.append((m["match_id"], _ts(m["planned_kickoff_time"]), md, stage, *names))
+            # The goals after extra time, without a shoot-out (football-data's fullTime)
+            done = m.get("match_status") == "finalWhistle"
+            out.append((m["match_id"], _ts(m["planned_kickoff_time"]), md, stage, *names,
+                        "FINISHED" if done else None, m.get("home_team_goals") if done else None,
+                        m.get("away_team_goals") if done else None))
     return out
 
 
@@ -142,8 +157,240 @@ def saudi(now: datetime) -> list[tuple]:
     base = "https://en.fantasy.spl.com.sa/api"
     teams = {t["id"]: [t.get("name"), t.get("short_name")] for t in _get(f"{base}/bootstrap-static/")["teams"]}
     return [(f["id"], _ts(f["kickoff_time"]), f.get("event"), None, teams.get(f["team_h"], [None, None]),
-             teams.get(f["team_a"], [None, None]))
+             teams.get(f["team_a"], [None, None]), "FINISHED" if f.get("finished") else None,
+             f.get("team_h_score") if f.get("finished") else None, f.get("team_a_score") if f.get("finished") else None)
             for f in _get(f"{base}/fixtures/") if f.get("kickoff_time") and f.get("event")]
+
+
+def superlig(now: datetime) -> list[tuple]:
+    """Turkish Wikipedia's template of the season's games (scope's fiche, perimetre/methodes/fiches/superlig.md):
+    each game's date, time in Turkey, round, clubs and TFF match id. While the time is not set the date is the
+    round's (its Sunday, even after the games: 28 Nov 2026 for games played from the 27th)."""
+    import re
+    year = now.year if now.month >= 7 else now.year - 1
+    page = f"Şablon:{year}-{str(year + 1)[2:]} Süper Lig maçları/maçlar"
+    q = urllib.parse.urlencode({"action": "parse", "format": "json", "prop": "wikitext", "page": page})
+    text = _get(f"https://tr.wikipedia.org/w/api.php?{q}")["parse"]["wikitext"]["*"]
+    trt = timezone(timedelta(hours=3))
+
+    def field(box: str, name: str) -> str:
+        m = re.search(rf"^\|[ \t]*{name}[ \t]*=[ \t]*(.*)$", box, re.M)  # not into the next line when empty
+        return m.group(1).strip() if m else ""
+
+    def club(cell: str) -> list:
+        m = re.search(r"\[\[([^|\]]+)(?:\|([^\]]+))?\]\]", cell)
+        if not m:
+            return [cell or None, cell or None]
+        return [re.sub(r"\s*\(.*\)$", "", m.group(1)), m.group(2) or m.group(1)]
+
+    out = []
+    for box in text.split("{{Kapanabilir futbol maçı kutusu")[1:]:
+        day = re.search(r"\|(\d{4})\|(\d{1,2})\|(\d{1,2})", field(box, "tarih"))
+        rnd = re.match(r"\d+", field(box, "tur"))
+        if not (day and rnd):
+            continue
+        hm = re.match(r"(\d{1,2})[.:](\d\d)", field(box, "zaman"))
+        kickoff = datetime(*(int(x) for x in day.groups()), *((int(hm.group(1)), int(hm.group(2))) if hm else (0, 0)),
+                           tzinfo=trt)
+        if not hm:  # no time yet: the date is the round's nominal Sunday, its games run from the Friday
+            kickoff -= timedelta(days=3)
+        home, away = club(field(box, "takım1")), club(field(box, "takım2"))
+        mid = re.search(r"macID=(\d+)", field(box, "rapor"))
+        # The score as Wikipedia writes it ("2 - 2"): fetch() keeps it only once the TFF's report agrees.
+        sc = re.fullmatch(r"(\d+)\s*[-–]\s*(\d+)", field(box, "sonuç"))
+        out.append((mid.group(1) if mid else f"{rnd.group(0)}-{home[1]}-{away[1]}", int(kickoff.timestamp()),
+                    int(rnd.group(0)), None, home, away, "FINISHED" if sc and mid else None,
+                    int(sc.group(1)) if sc and mid else None, int(sc.group(2)) if sc and mid else None))
+    return out
+
+
+TFF_CHECKS = 40  # TFF match reports read per run at most (108 the first time, then about nine a week)
+
+
+def tff_report(mid: str) -> tuple[int | None, int | None, int | None]:
+    """The Turkish federation's match report (tff.org, the id Wikipedia links to): home and away score (None
+    before the game) and the kickoff (« 30.11.2026 - 21:00 », Turkey's time)."""
+    import re
+    req = urllib.request.Request(f"https://www.tff.org/Default.aspx?pageID=29&macID={mid}",
+                                 headers={"User-Agent": "Mozilla/5.0 (ralenti)"})
+    with urllib.request.urlopen(req, timeout=10) as r:
+        page = r.read().decode("utf-8", "replace")
+    home = re.search(r'lblTakim1Skor"[^>]*>\s*(\d+)\s*<', page)
+    # The away score has no id of its own: the first number after the away team's link, before the match code.
+    rest = re.search(r'lnkTakim2"[^>]*>.*?</a>(.*?)Ma\S Kodu', page, re.S)
+    away = re.search(r">\s*(\d+)\s*<", rest.group(1)) if rest else None
+    day = re.search(r'lblTarih"[^>]*>\s*(\d{1,2})\.(\d{1,2})\.(\d{4})\s*-\s*(\d{1,2}):(\d\d)', page)  # « 6.12.2026 - 13:30 »
+    kickoff = None
+    if day:
+        d, mo, y, h, mi = (int(x) for x in day.groups())
+        kickoff = int(datetime(y, mo, d, h, mi, tzinfo=timezone(timedelta(hours=3))).timestamp())
+    return (int(home.group(1)) if home and away else None, int(away.group(1)) if home and away else None, kickoff)
+
+
+def tff_score(mid: str) -> tuple[int, int] | None:
+    """The final score on the TFF's match report."""
+    sh, sa, _ = tff_report(mid)
+    return None if sh is None else (sh, sa)
+
+
+def _tff_result(db: sqlite3.Connection, mid: str, now: int, budget: list[int]) -> tuple[int, int, int] | None:
+    """A played Süper Lig game Wikipedia has not scored yet (14 Dec 2026: nothing after round 12): its score and
+    kickoff from the TFF's report, kept once the game is over (2 h 30 after its kickoff, never a live score)."""
+    k = f"tffrep:{mid}"
+    seen = db.execute("SELECT v FROM meta WHERE k=?", (k,)).fetchone()
+    if seen:
+        sh, sa, ko = (int(x) for x in seen[0].split(","))
+        return sh, sa, ko
+    if budget[0] <= 0:
+        return None
+    budget[0] -= 1
+    try:
+        sh, sa, ko = tff_report(mid)
+    except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+        log.warning("tff.org %s: %s; no more reports this run", mid, exc)
+        budget[0] = 0
+        return None
+    if sh is None or ko is None or now < ko + 9000:
+        return None
+    db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (k, f"{sh},{sa},{ko}"))
+    return sh, sa, ko
+
+
+def _confirmed(db: sqlite3.Connection, mid: str, score: tuple[int, int], budget: list[int]) -> bool:
+    """Whether the TFF's report gives this Süper Lig score; each game's report is read once, while it agrees."""
+    k = f"tff:{mid}"
+    seen = db.execute("SELECT v FROM meta WHERE k=?", (k,)).fetchone()
+    if seen and seen[0] == f"{score[0]}-{score[1]}":
+        return True
+    if budget[0] <= 0:
+        return False
+    budget[0] -= 1
+    try:
+        got = tff_score(mid)
+    except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+        # tff.org down: no more reports this run (14 Dec 2026, each try took 2 minutes and the run hit its 20).
+        log.warning("tff.org %s: %s; no more reports this run", mid, exc)
+        budget[0] = 0
+        return False
+    if got is None:
+        return False
+    db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (k, f"{got[0]}-{got[1]}"))
+    if got != score:
+        log.warning("Süper Lig %s: Wikipedia gives %d-%d, the TFF %d-%d; not kept", mid, *score, *got)
+    return got == score
+
+
+def _balldontlie_key() -> str | None:
+    """The NBA source's key: BALLDONTLIE_KEY (the workflow's secret), else ~/.config/ralenti/balldontlie.key."""
+    key = os.environ.get("BALLDONTLIE_KEY")
+    if not key:
+        path = Path.home() / ".config/ralenti/balldontlie.key"
+        key = path.read_text().strip() if path.exists() else None
+    return key or None
+
+
+def nba_season(now: datetime) -> datetime:
+    """The first of October before the season's games (they begin in the second half of the month)."""
+    return datetime(now.year if now.month >= 8 else now.year - 1, 10, 1, tzinfo=timezone.utc)
+
+
+def nba_night(kickoff: int) -> int:
+    """The NBA's « matchday », for the match pages (UX, 16 Dec 2026): the night, as Paris lives it, numbered by its
+    morning from 1 October (games from 1 to 4:30 a.m.; one at 6 p.m. on Christmas Day is that night's too)."""
+    from zoneinfo import ZoneInfo
+    morning = (datetime.fromtimestamp(kickoff, ZoneInfo("Europe/Paris")) + timedelta(hours=12)).date()
+    return (morning - nba_season(datetime(morning.year, morning.month, morning.day, tzinfo=timezone.utc)).date()).days
+
+
+def nba(now: datetime, back: int = 3) -> list[tuple]:
+    """balldontlie.io (scope's fiche, perimetre/methodes/fiches/nba.md): the games from `back` days ago to a week
+    ahead, 100 a page; the free plan allows 5 requests a minute, so a pause between pages."""
+    key = _balldontlie_key()
+    out, cursor = [], None
+    while True:
+        q = {"start_date": (now - timedelta(days=back)).date(), "end_date": (now + timedelta(days=7)).date(),
+             "per_page": 100}
+        if cursor:
+            q["cursor"] = cursor
+        req = urllib.request.Request("https://api.balldontlie.io/v1/games?" + urllib.parse.urlencode(q),
+                                     headers={"User-Agent": UA, "Authorization": key})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            data = json.load(r)
+        for g in data.get("data", []):
+            when = g.get("datetime") or (g.get("date") or "")[:10] + "T00:00:00Z"
+            names = [[(g.get(s) or {}).get("abbreviation"), (g.get(s) or {}).get("full_name")]
+                     for s in ("home_team", "visitor_team")]
+            final = g.get("status") == "Final" and None not in (g.get("home_team_score"), g.get("visitor_team_score"))
+            # The match pages' rich version (UX, 16 Dec 2026): points by quarter, overtimes, the NBA Cup's stage.
+            q = [[g.get(f"{side}_q{i}") for i in range(1, 5)] + [x for x in (g.get(f"{side}_ot{i}") for i in range(1, 4))
+                                                                  if x is not None] for side in ("home", "visitor")]
+            details = {k: v for k, v in (("q", q if final and None not in q[0] + q[1] else None),
+                                         ("cup", g.get("ist_stage")), ("post", g.get("postseason") or None)) if v}
+            out.append((g["id"], _ts(when), nba_night(_ts(when)), "PLAYOFFS" if g.get("postseason") else None, *names,
+                        "FINISHED" if final else None, g.get("home_team_score") if final else None,
+                        g.get("visitor_team_score") if final else None, details or None))
+        cursor = (data.get("meta") or {}).get("next_cursor")
+        if not cursor:
+            return out
+        time.sleep(13)
+
+
+# balldontlie numbers the play-off weeks from 1 again (its 2025 season, read 19 Dec 2026): 4 is the Pro Bowl.
+NFL_POST = {1: "WILD_CARD", 2: "DIVISIONAL", 3: "CONFERENCE", 5: "SUPER_BOWL"}
+
+
+def nfl_result(g: dict) -> tuple | None:
+    """A finished NFL game's (status, home score, visitors' score, details), for the match pages to come. details,
+    as the NBA's: "q", the points by quarter then overtime, home first (a quarter without points comes as null;
+    left out if the quarters do not add up to the score), "post" for a play-off game, "venue"."""
+    hs, vs = g.get("home_team_score"), g.get("visitor_team_score")
+    if not str(g.get("status") or "").startswith("Final") or None in (hs, vs):  # « Final », « Final/OT »
+        return None
+    sides = ("home_team", "visitor_team")
+    q = [[g.get(f"{side}_q{i}") or 0 for i in range(1, 5)] for side in sides]
+    if any(g.get(f"{side}_ot") is not None for side in sides):  # overtime: both sides, even the one without points
+        q = [x + [g.get(f"{side}_ot") or 0] for x, side in zip(q, sides)]
+    known = any(g.get(f"{side}_q{i}") is not None for side in sides for i in range(1, 5))
+    details = {k: v for k, v in (("q", q if known and (sum(q[0]), sum(q[1])) == (hs, vs) else None),
+                                 ("post", bool(g.get("postseason"))), ("venue", g.get("venue"))) if v}
+    return "FINISHED", hs, vs, details or None
+
+
+def nfl_games(data: list) -> list[tuple]:
+    """balldontlie's NFL games -> (id, kick-off, week, play-off round, home, visitors), and for a finished game
+    its result (nfl_result)."""
+    out = []
+    for g in data:
+        post = bool(g.get("postseason"))
+        stage = NFL_POST.get(g.get("week")) if post else None
+        if not g.get("date") or (post and not stage):
+            continue
+        names = [[(g.get(s) or {}).get("abbreviation"), (g.get(s) or {}).get("full_name")]
+                 for s in ("home_team", "visitor_team")]
+        out.append((g["id"], _ts(g["date"]), None if post else g.get("week"), stage, *names, *(nfl_result(g) or ())))
+    return out
+
+
+def nfl(now: datetime) -> list[tuple]:
+    """balldontlie.io's NFL games (the free plan, 5 requests a minute, the NBA's key): the whole season, 100 a
+    page, and from January its play-offs asked by name, in case the first list leaves them out."""
+    from .classify import nfl_season
+    key = _balldontlie_key()
+    out = []
+    for extra in ([], [("postseason", "true")]) if now.month <= 2 else ([],):
+        cursor = None
+        while True:
+            q = [("seasons[]", nfl_season(now)), ("per_page", 100), *extra] + ([("cursor", cursor)] if cursor else [])
+            req = urllib.request.Request("https://api.balldontlie.io/nfl/v1/games?" + urllib.parse.urlencode(q),
+                                         headers={"User-Agent": UA, "Authorization": key})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                data = json.load(r)
+            out += nfl_games(data.get("data", []))
+            cursor = (data.get("meta") or {}).get("next_cursor")
+            time.sleep(13)
+            if not cursor:
+                break
+    return out
 
 
 # data.j-league.or.jp's short names (full-width letters as it writes them) -> teams.py keys.
@@ -178,14 +425,135 @@ def j1(now: datetime) -> list[tuple]:
         y, mo, d = (int(x) for x in day.groups())
         kickoff = int(datetime(2000 + y, mo, d, int(hm.group(1)), int(hm.group(2)), tzinfo=jst).timestamp())
         home, away = J1_CLUBS.get(cells[5]), J1_CLUBS.get(cells[7])
+        sc = re.fullmatch(r"(\d+)-(\d+)", unicodedata.normalize("NFKC", cells[6]))  # "3-4" once played, else "vs"
         out.append((f"{md.group(1)}-{home or cells[5]}-{away or cells[7]}", kickoff, int(md.group(1)), None,
-                    [home, cells[5]], [away, cells[7]]))
+                    [home, cells[5]], [away, cells[7]], "FINISHED" if sc else None,
+                    int(sc.group(1)) if sc else None, int(sc.group(2)) if sc else None))
+    return out
+
+
+# Tennis: Wikipedia's draws (never ausopen.com: Tennis Australia's conditions of use, 3(g), forbid robots).
+AO_DRAWS = {"Men's singles": "MS", "Women's singles": "WS"}
+AO_ROUNDS = {"first round": "LAST_128", "second round": "LAST_64", "third round": "LAST_32", "fourth round": "LAST_16",
+             "quarterfinals": "QUARTER_FINALS", "semifinals": "SEMI_FINALS", "final": "FINAL"}
+# The main draw's first day (a Sunday), by year: the pages give no times, so a round's games are dated from
+# the first day it is played (11:00 in Melbourne). A video is matched to them from then, for build.INDEX_DAYS.
+AO_START = {2026: (1, 18), 2027: (1, 17)}
+AO_ROUND_DAY = {"LAST_128": 0, "LAST_64": 2, "LAST_32": 5, "LAST_16": 7, "QUARTER_FINALS": 9, "SEMI_FINALS": 11,
+                "FINAL": 13}
+_AEDT = timezone(timedelta(hours=11))  # Melbourne in January
+
+
+def player_key(name: str) -> str:
+    """A player's key: the full name, in ASCII words ("Aryna Sabalenka" -> "aryna-sabalenka")."""
+    ascii_ = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    return "-".join(re.findall(r"[a-z0-9]+", ascii_))
+
+
+def ao_active(now: datetime) -> bool:
+    """From the draw (a few days before the first Sunday) to the week after the final: Wikipedia is asked
+    nothing the rest of the year."""
+    return (1, 10) <= (now.month, now.day) <= (2, 7)
+
+
+def _bracket_player(cell: str) -> tuple[str, str | None, str] | None:
+    """A bracket place -> (the player's name from the link's page without « (tennis) », the name shown
+    « C Alcaraz » less its initial or None, the flag's country code); None for an empty place."""
+    m = re.search(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]", cell)
+    if not m:
+        return None
+    shown = re.fullmatch(r"(?:[A-Z][a-z]?\.?(?:-[A-Z]\.?)? )(.+)", (m.group(2) or "").strip())
+    flag = re.search(r"\{\{flagicon\|([A-Z]*)", cell)
+    return re.sub(r"\s*\([^)]*\)$", "", m.group(1)).strip(), shown.group(1) if shown else None, \
+        flag.group(1) if flag else ""
+
+
+def _set_games(cell: str) -> tuple[int | None, str]:
+    """« '''7<sup>7</sup>''' » -> (7, ""); « 1<sup>r</sup> » -> (1, "ret"); « <small>w/o</small> » -> (None, "w/o")."""
+    if "w/o" in cell:
+        return None, "w/o"
+    g = re.match(r"\W*(\d+)", cell)
+    return (int(g.group(1)) if g else None), ("ret" if re.search(r"<sup>\s*r", cell) else "")
+
+
+def ao_draw(wikitext: str, year: int, draw: str) -> list[tuple]:
+    """A draw page's brackets -> its games, each between the players of a pair of places (RD1-team01 and
+    RD1-team02 ...), once both are known. Once played, the result: (status, sets won by each, details), the
+    details a dict of the players (full name, surname, country, seed), the sets' games and how it ended."""
+    month, day = AO_START[year]
+    first = datetime(year, month, day, 11, tzinfo=_AEDT)
+    # The finals' bracket writes the full names only: the surnames come from the sections'.
+    surnames = {m.group(1): m.group(2) for m in
+                re.finditer(r"\[\[([^\]|(]+?)(?: \([^)]*\))?\|[A-Z][a-z]?\.?(?:-[A-Z]\.?)? ([^\]]+)\]\]", wikitext)}
+    out = []
+    for n, body in enumerate(re.split(r"\{\{\d+TeamBracket", wikitext)[1:]):
+        body = body.split("\n}}", 1)[0]
+        field = dict(((k, int(i), j), v.strip()) for k, i, j, v in
+                     re.findall(r"^\| *(RD\d+-(?:team|seed|score))0*(\d+)(-\d+)? *=(.*)$", body, re.M))
+        names = {k: AO_ROUNDS.get(v.strip().lower()) for k, v in re.findall(r"^\| *RD(\d+) *= *(.+)$", body, re.M)}
+        for (key, place, _), cell in field.items():
+            rd = key.split("-")[0][2:]
+            if not key.endswith("team") or place % 2 == 0 or not names.get(rd):
+                continue
+            sides = [(_bracket_player(field.get((f"RD{rd}-team", p, ""), "")), field.get((f"RD{rd}-team", p, ""), ""),
+                      field.get((f"RD{rd}-seed", p, ""), "")) for p in (place, place + 1)]
+            if not all(s[0] for s in sides):
+                continue
+            stage = names[rd]
+            players = [{"name": pl[0], "short": pl[1] or surnames.get(pl[0]) or pl[0].split()[-1], "country": pl[2],
+                        **({"seed": seed} if seed else {})} for pl, _, seed in sides]
+            sets, end = [], ""
+            for k in range(1, 6):
+                (h, eh), (a, ea) = (_set_games(field.get((f"RD{rd}-score", p, f"-{k}"), "")) for p in (place, place + 1))
+                end = end or eh or ea
+                if h is not None and a is not None:
+                    sets.append([h, a])
+            won = [cell.startswith("'''") for _, cell, _ in sides]
+            result = (None, None, None, None)
+            if any(won) and (sets or end):
+                # Completed sets only: a retirement leaves the last one unfinished.
+                done = [(h, a) for h, a in sets if max(h, a) == 7 or (max(h, a) >= 6 and abs(h - a) >= 2)]
+                wins = [sum(1 for h, a in done if (h > a) == (i == 0)) for i in (0, 1)]
+                result = ("FINISHED", wins[0], wins[1],
+                          {"players": players, "sets": sets, "winner": won.index(True), **({"end": end} if end else {})})
+            elif players:
+                result = (None, None, None, {"players": players})
+            kickoff = int((first + timedelta(days=AO_ROUND_DAY[stage])).timestamp())
+            out.append((f"{year}-{draw}-{n}-{rd}-{place}", kickoff, None, stage,
+                        [player_key(players[0]["name"]), players[0]["name"]],
+                        [player_key(players[1]["name"]), players[1]["name"]], *result))
+    return out
+
+
+def ao(now: datetime, year: int | None = None) -> list[tuple]:
+    """Both singles draws, from their Wikipedia pages (two reads)."""
+    year = year or now.year
+    if year not in AO_START:
+        log.warning("schedule ao: no first day for %d in AO_START", year)
+        return []
+    out = []
+    for title, draw in AO_DRAWS.items():
+        q = urllib.parse.urlencode({"action": "parse", "page": f"{year} Australian Open – {title}", "prop": "wikitext",
+                                    "format": "json", "formatversion": 2, "redirects": 1})
+        j = _get(f"https://en.wikipedia.org/w/api.php?{q}")
+        if "parse" not in j:  # {"error": {"code": "missingtitle"}}: no page yet
+            continue
+        out += ao_draw(j["parse"]["wikitext"], year, draw)
     return out
 
 
 def _key(league: str, names: list) -> str | None:
-    if league == "j1":
-        return names[0]  # j1() gives the key itself
+    if league in cups.CUPS:  # a tie not decided yet (« Lens or Nice ») has no key
+        name = names[0] or ""
+        open_side = re.search(r"\b(?:or|ou)\b|^(?:winners?|vainqueur|loser)\b|\bmatch \d+\b", name, re.I)
+        return None if not name or open_side else cups.key(league, name)
+    if league in mma.LEAGUES:  # a fighter: his name's slug; the night's own row has none
+        return f"mma:{mma.slug(names[0])}" if names[0] else None
+    if league in ("j1", "nba", "ao", "nhl"):
+        return names[0]  # j1(), ao() and nhl.games give the key itself, balldontlie the NBA's abbreviations (ours)
+    if league == "nfl":  # balldontlie's abbreviations are our keys; « AFC », « TBD » before a play-off game is set
+        from .teams import TEAMS
+        return names[0] if names[0] in TEAMS["nfl"] else None
     lg = "ucl" if league in ("uel", "uecl") else league  # club cups: "league:KEY", as for the Champions League
     if league == "unl":
         from .classify import _ALIAS_RE, _ALIASES, normalize
@@ -201,14 +569,36 @@ def _key(league: str, names: list) -> str | None:
 def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
     """Refreshes ext_matches, each competition at most once an hour. Returns the games stored."""
     now = now or int(time.time())
-    ensure_schema(db)  # rounds.annotate reads both tables
-    db.executescript(SCHEMA)
+    ensure_schema(db)  # rounds.annotate reads both tables; ext_matches is made there too
     nowdt = datetime.fromtimestamp(now, timezone.utc)
     jobs = {lg: (lambda lg=lg: uefa(lg, nowdt)) for lg in UEFA}
     jobs["euroleague"] = lambda: euroleague(nowdt)
     jobs["mls"] = lambda: mls(nowdt)
     jobs["saudi"] = lambda: saudi(nowdt)
     jobs["j1"] = lambda: j1(nowdt)
+    jobs["superlig"] = lambda: superlig(nowdt)
+    if ao_active(nowdt):
+        jobs["ao"] = lambda: ao(nowdt)
+    for cup in cups.CUPS:  # Wikipedia's season pages: five calls an hour
+        jobs[cup] = lambda cup=cup: cups.games(db, cup, nowdt)
+    for lg in mma.LEAGUES if catalog.MMA_OPEN else ():  # Wikipedia's lists of nights, and the pages of the nights around today
+        jobs[lg] = lambda lg=lg: mma.games(db, lg, nowdt)
+    if _balldontlie_key():  # until the key is there, the NBA keeps making its games from the titles
+        # Once a day as far back as the feed looks (HISTORY_DAYS, and a week for the last videos), every hour
+        # the last three days: the games stay in ext_matches.
+        whole = db.execute("SELECT v FROM meta WHERE k='ext_whole:nba'").fetchone()
+        back = 82 if not whole or now - int(whole[0]) > 86400 else 3
+        # The standings count every game of the season: once per season, from its first day (the scores came
+        # with the match pages, 16 Dec 2026); the rows stay in ext_matches.
+        season = nba_season(nowdt)
+        done = db.execute("SELECT v FROM meta WHERE k='ext_season:nba'").fetchone()
+        if not done or done[0] != str(season.year):
+            back = max(back, (nowdt - season).days + 1)
+        jobs["nba"] = lambda: nba(nowdt, back)
+        if catalog.NORTH_AMERICA_OPEN:
+            jobs["nfl"] = lambda: nfl(nowdt)
+    if catalog.NORTH_AMERICA_OPEN:  # Wikipedia's team pages: two calls an hour at most, no key
+        jobs["nhl"] = lambda: nhl_pages.games(db, nowdt)
     stored = 0
     for league, job in jobs.items():
         last = db.execute("SELECT v FROM meta WHERE k=?", (f"ext_fetched:{league}",)).fetchone()
@@ -216,20 +606,52 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
             continue
         try:
             games = job()
-        except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as exc:
-            log.warning("schedule %s: %s", league, exc)
+        except Exception as exc:  # a page that changed its shape stops its own schedule, never the feed's run
+            log.warning("schedule %s: %s: %s", league, type(exc).__name__, exc)
             continue
-        missed = set()
-        for gid, kickoff, md, stage, home, away in games:
+        missed, budget = set(), [TFF_CHECKS]
+        # The latest first: the TFF's reports are read a few at a time, and the pages begin with the last rounds.
+        for gid, kickoff, md, stage, home, away, *result in sorted(games, key=lambda g: -g[1]):
+            status, sh, sa, *more = result or (None, None, None)
+            details = json.dumps(more[0], ensure_ascii=False) if more and more[0] else None
+            if league == "superlig" and None in (sh, sa) and str(gid).isdigit() and kickoff <= now:
+                got = _tff_result(db, str(gid), now, budget)
+                if got:  # the TFF's own report: no other source to confirm against
+                    sh, sa, kickoff = got
+                    hk, ak = _key(league, home), _key(league, away)
+                    db.execute("INSERT OR REPLACE INTO ext_matches (id, league, kickoff, matchday, stage, home_key, "
+                               "away_key, updated, status, score_home, score_away, home_name, away_name) "
+                               "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                               (f"{league}:{gid}", league, kickoff, md, stage, hk, ak, now, "FINISHED", sh, sa,
+                                home[-1] or home[0], away[-1] or away[0]))
+                    stored += 1
+                    continue
+            if league not in (*EXT_PAGES, "ao", *cups.CUPS, *SCORES_KEPT) or None in (sh, sa):
+                status, sh, sa = None, None, None
+            elif league == "superlig" and not _confirmed(db, str(gid), (sh, sa), budget):
+                status, sh, sa = None, None, None
             hk, ak = _key(league, home), _key(league, away)
             for k, n in ((hk, home), (ak, away)):
                 if k is None and (n[0] or n[-1]) and "TBC" not in (n[0] or n[-1]):
                     missed.add(n[0] or n[-1])
-            db.execute("INSERT OR REPLACE INTO ext_matches VALUES (?,?,?,?,?,?,?,?)",
-                       (f"{league}:{gid}", league, kickoff, md, stage, hk, ak, now))
+            db.execute("INSERT OR REPLACE INTO ext_matches (id, league, kickoff, matchday, stage, home_key, away_key, "
+                       "updated, status, score_home, score_away, home_name, away_name, details) "
+                       "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                       (f"{league}:{gid}", league, kickoff, md, stage, hk, ak, now, status, sh, sa,
+                        home[-1] or home[0], away[-1] or away[0], details))
             stored += 1
+        if league in cups.CUPS or league in mma.LEAGUES or league == "nhl":
+            # A tie's id is made of its clubs: once « Lens or Nice » is decided, the row it had goes. A bout's
+            # too: a fighter replaced the week before leaves no row behind. And an NHL game's, of its day and
+            # its teams: a game moved to another day, or a page's mistake put right.
+            missed = set()
+            db.execute("DELETE FROM ext_matches WHERE league=? AND updated<?", (league, now))
         if missed:
             log.warning("schedule %s: teams not recognized: %s", league, ", ".join(sorted(missed)))
         db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (f"ext_fetched:{league}", str(now)))
+        if league == "nba" and back >= 82:
+            db.execute("INSERT OR REPLACE INTO meta VALUES ('ext_whole:nba', ?)", (str(now),))
+        if league == "nba" and back > (nowdt - nba_season(nowdt)).days:
+            db.execute("INSERT OR REPLACE INTO meta VALUES ('ext_season:nba', ?)", (str(nba_season(nowdt).year),))
         db.commit()
     return stored

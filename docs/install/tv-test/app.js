@@ -42,8 +42,9 @@
     for (var i = 0; i < l.length; i++) { var c = String(l[i]).slice(0, 2).toLowerCase(); if (byLang[c]) { lang = byLang[c]; break; } }
     return [lang, byCountry[geo], geo === "US" ? ["ligamx", "mls"] : null].filter(Boolean);
   }
-  var BUILT_IN_HOME = { GB: ["epl"], ES: ["laliga"], IT: ["seriea"], DE: ["bundesliga"], FR: ["ligue1"],
-    TH: ["thaileague"], VN: ["vleague"], MX: ["ligamx"], US: ["mls"], CA: ["mls"], BR: ["brasileirao"], AR: ["lpf"],
+  var HOME_FIRST = { US: 1, CA: 1 };
+  var BUILT_IN_HOME = { GB: ["epl", "facup"], ES: ["laliga", "copadelrey"], IT: ["seriea", "coppaitalia"], DE: ["bundesliga", "pokal"], FR: ["ligue1", "cdf"],
+    TH: ["thaileague"], VN: ["vleague"], MX: ["ligamx"], US: ["nfl", "nba", "nhl", "mlb", "mls"], CA: ["nfl", "nba", "nhl", "mlb", "mls"], BR: ["brasileirao"], AR: ["lpf"],
     PT: ["ligaportugal"], NL: ["eredivisie"], TR: ["superlig"], SA: ["saudi"], BE: ["proleague"], GR: ["gsl"], JP: ["j1"] };
   var FEED_LANGS = ["en", "fr", "es", "de", "it", "pt", "nl", "tr", "ar", "th", "vi", "el"];
   // Countries offered in Settings, besides those the feed's channels come from.
@@ -54,22 +55,58 @@
 
   var ALL = window.RALENTI_STRINGS || {};
   function browserLangs() { return navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]; }
-  var UI = (function () {
+  var CHOSEN_UI = (function () { try { return JSON.parse(localStorage.getItem(STORE) || "{}").uiLang || null; } catch (e) { return null; } })();
+  var AUTO_UI = (function () {
     var l = browserLangs();
     for (var i = 0; i < l.length; i++) {
       if (/^pt-br/i.test(l[i]) && ALL["pt-BR"]) return "pt-BR";
+      // Traditional Chinese for Taiwan, Hong Kong and Macau; a browser in Simplified Chinese (zh-CN) stays in English.
+      if (/^zh-(hant|tw|hk|mo)/i.test(l[i]) && ALL["zh-Hant"]) return "zh-Hant";
       var c = String(l[i]).slice(0, 2).toLowerCase(); if (ALL[c]) return c;
     }
     return "en";
   })();
+  var UI = CHOSEN_UI && ALL[CHOSEN_UI] ? CHOSEN_UI : AUTO_UI;
   document.documentElement.lang = UI;
+  /** Arabic: written right to left (app.css's mirror, made by rtl_css.py); digits stay Latin, as team names. */
+  var RTL = /^(ar|he|fa|ur)$/.test(UI);
+  document.documentElement.dir = RTL ? "rtl" : "ltr";
+  var LOC = RTL ? UI + "-u-nu-latn" : UI;
+  /** « Voir tout → » points forward, whichever way the language runs (‹ › need nothing: browsers mirror them). */
+  var FWD = RTL ? " ←" : " →";
+  /** How far a row is scrolled from its start (right to left: browsers count scrollLeft three ways). */
+  var RTL_SCROLL = !RTL ? "ltr" : (function () {
+    var d = document.createElement("div"), c = document.createElement("div");
+    d.dir = "rtl"; d.style.cssText = "position:absolute;top:-99px;width:4px;height:1px;overflow:scroll";
+    c.style.cssText = "width:8px;height:1px"; d.appendChild(c); document.documentElement.appendChild(d);
+    var kind = d.scrollLeft > 0 ? "default" : (d.scrollLeft = 1, d.scrollLeft === 0 ? "negative" : "reverse");
+    d.parentNode.removeChild(d);
+    return kind;
+  })();
+  /** A Latin name inside an Arabic line, kept whole: « CANAL+ » would otherwise read « +CANAL » (FSI … PDI, as <bdi>). */
+  function bidiName(name) { return RTL && name && name.charAt(0) !== "\u2068" ? "\u2068" + name + "\u2069" : name; }
+  function fromStart(el) {
+    var x = el.scrollLeft, max = el.scrollWidth - el.clientWidth;
+    return RTL_SCROLL === "negative" ? -x : RTL_SCROLL === "default" ? max - x : x;
+  }
   var TXT = ALL[UI] || ALL.en || {};
 
+  /** « Indisponible ici » inside a line: « … · indisponible ici ». */
+  function lowerFirst(str) { return str ? str.charAt(0).toLocaleLowerCase(UI) + str.slice(1) : str; }
   /** t("not_in", "France"): {1}, {2}… replaced. */
   function t(key) {
     var s = TXT[key]; if (s == null) s = (ALL.en || {})[key]; if (s == null) return key;
     var args = arguments;
     return String(s).replace(/\{(\d)\}/g, function (_, n) { return args[+n]; });
+  }
+  /** « en France », « aux États-Unis »: the country's "in" form in the app's language, or null. */
+  function inPlace(cc) { return (TXT._in || {})[cc || prefs.country || ""] || null; }
+  /** « Indisponible en France » / « Indisponible · 🇨🇮 CI » (country_in.json, a form per language). */
+  function notInHere(cc) {
+    cc = cc || prefs.country || "";
+    if (!cc) return t("not_here");
+    var f = (TXT._in || {})[cc];
+    return f ? t("not_in_place", f) : tWith("not_in_code", [flag(cc), " " + cc]);
   }
   /** Plurals: days_ago and the like. */
   function tn(key, n) {
@@ -87,6 +124,8 @@
     for (var i = 0; i < l.length; i++) { var m = /-([A-Za-z]{2})$/.exec(l[i]); if (m) return m[1].toUpperCase(); }
     return null;
   }
+  /** The language whose highlights come first: the one chosen, else the app's. */
+  function favLang() { return prefs.language || (UI === "pt-BR" ? "pt" : UI); }
   function defaultLanguage() {
     var l = browserLangs();
     for (var i = 0; i < l.length; i++) { var c = String(l[i]).slice(0, 2).toLowerCase(); if (FEED_LANGS.indexOf(c) >= 0) return c; }
@@ -94,8 +133,8 @@
   }
   var prefs = (function () {
     // countryChoice: "auto" (geo.ralenti.app, else the browser's locale), "" (unknown) or a code.
-    var d = { onboarded: false, preset: "essential", leagues: BUILT_IN.essential.slice(), customLeagues: [], format: "extended", language: defaultLanguage(),
-      countryChoice: "auto", geo: null, geoVpn: null, failed: [], clubs: {}, onlyHere: false };
+    var d = { onboarded: false, banner: false, preset: "essential", leagues: BUILT_IN.essential.slice(), customLeagues: [], format: "extended", language: null, uiLang: null, spoilers: "all",
+      countryChoice: "auto", geo: null, geoVpn: null, failed: [], clubs: {}, onlyHere: false, homeCountry: null, homePending: false };
     try {
       var saved = JSON.parse(localStorage.getItem(STORE) || "{}");
       d.onlyHere = !Object.keys(saved).length;
@@ -106,6 +145,18 @@
         if (!legacyDefaults(saved.geo).some(same)) { d.preset = CUSTOM; d.customLeagues = saved.leagues.slice(); }
       }
       for (var k in d) if (saved[k] !== undefined) d[k] = saved[k];
+      // Before 0.18 the language was always set, first to the browser's: that one now follows the app's.
+      if (d.language === defaultLanguage()) d.language = null;
+      // The first visit opens on the home, filled (the user, 11 Dec 2026: no welcome screens); the banner says
+      // once what was chosen. A visitor who stopped half-way through the old screens is a first visit too.
+      if (!d.onboarded) { d.onboarded = true; d.banner = true; }
+      // The country whose league joins L'essentiel, fixed once so a VPN never changes the list (UX, 0.20, as on
+      // Android): on a first visit the first country 📍 sees (the device's region until then); for a visitor from
+      // before 0.20, the device's region, as it was, so nobody's list moves.
+      if (saved.homeCountry === undefined) {
+        if (d.banner) d.homePending = true;
+        else d.homeCountry = localeCountry() || d.geo || null;
+      }
     } catch (e) { /* private mode: defaults */ }
     return d;
   })();
@@ -129,7 +180,9 @@
       var cc = g && typeof g.country === "string" && /^[A-Z]{2}$/.test(g.country) ? g.country : null;
       var vpn = g && typeof g.vpn === "boolean" ? g.vpn : null;
       if (!cc || (cc === prefs.geo && vpn === prefs.geoVpn)) return;
-      prefs.geo = cc; prefs.geoVpn = vpn; save();
+      prefs.geo = cc; prefs.geoVpn = vpn;
+      if (prefs.homePending) { prefs.homeCountry = cc; prefs.homePending = false; }
+      save();
       render();
     }).catch(function () { /* offline or blocked: keep the last one */ });
   }
@@ -163,12 +216,18 @@
   // ---------- Feed ----------
 
   var feed = null, feedError = null, statsIndex = {}, leaguesByKey = {};
+  var LEAGUE_NAMES = { ao: "league_ao" };  // the feed's English name otherwise
 
   function setFeed(f) {
     f.matches = (f.matches || []).map(function (m) {
       m.videos = (m.videos || []).filter(function (v) { return VIDEO_ID.test(v.id); });
       return m;
     }).filter(function (m) { return m.videos.length; });
+    if (RTL) Object.keys(f.sources || {}).forEach(function (k) {
+      var src = f.sources[k];
+      if (src.name) src.name = bidiName(src.name);
+      if (src.short) src.short = bidiName(src.short);
+    });
     feed = f;
     statsIndex = {};
     (f.stats || []).forEach(function (s) {
@@ -176,7 +235,10 @@
       if (!statsIndex[k] || statsIndex[k].matches < s.matches) statsIndex[k] = s;
     });
     leaguesByKey = {};
-    (f.leagues || []).forEach(function (l) { leaguesByKey[l.key] = l; });
+    (f.leagues || []).forEach(function (l) {
+      if (LEAGUE_NAMES[l.key] && t(LEAGUE_NAMES[l.key]) !== LEAGUE_NAMES[l.key]) l.name = t(LEAGUE_NAMES[l.key]);
+      leaguesByKey[l.key] = l;
+    });
     settlePreset();
   }
   /**
@@ -196,7 +258,9 @@
     var homes = feed && feed.home_leagues && Object.keys(feed.home_leagues).length ? feed.home_leagues : BUILT_IN_HOME;
     var home = (homes[country] || []).filter(has);
     var big = base.slice(0, 5);
-    var front = home.filter(function (k) { return big.indexOf(k) >= 0; });
+    // The United States and Canada: their own leagues before the five big European ones (the user, 20 Dec 2026);
+    // elsewhere a country's league leads only when it is one of the five.
+    var front = HOME_FIRST[country] ? home : home.filter(function (k) { return big.indexOf(k) >= 0; });
     return { leagues: uniq(front.concat(big, home, base.slice(5))),
       added: home.filter(function (k) { return base.indexOf(k) < 0; }) };
   }
@@ -208,10 +272,10 @@
     if (PRESETS.indexOf(prefs.preset) < 0) prefs.preset = "essential";
     prefs.leagues = presetPlan(prefs.preset, presetCountry()).leagues;
   }
-  /** The country whose league joins L'essentiel and Scout: the one picked in Settings, else the
-   *  browser's (as Android's locale: a VPN doesn't change it), else the connection's. */
+  /** The country whose league joins L'essentiel and Scout: the one picked in Settings, else the one fixed once
+   *  (homeCountry), else, until 📍 is known, the browser's region. */
   function presetCountry() {
-    return prefs.countryChoice !== "auto" ? prefs.country || "" : localeCountry() || prefs.geo || "";
+    return prefs.countryChoice !== "auto" ? prefs.country || "" : prefs.homeCountry || localeCountry() || prefs.geo || "";
   }
   /** Ticking, unticking or moving a league: the list becomes the user's own. */
   function ownList() { prefs.preset = CUSTOM; }
@@ -222,7 +286,7 @@
     return feed.matches.filter(function (m) { return keys.indexOf(m.league) >= 0 && m.date >= since; }).length;
   }
 
-  var lastLoad = 0;
+  var lastLoad = 0, arrive = false;
   function loadFeed() {
     lastLoad = Date.now();
     var firstFeed = !feed;
@@ -234,6 +298,7 @@
       // The text itself, kept for a quick start after YouTube: no second copy made by stringify.
       try { sessionStorage.setItem(STORE + ".feed", text); } catch (e) { /* too big or private */ }
     }).catch(function (e) { feedError = e.message || String(e); }).then(function () {
+      arrive = firstFeed && !!feed && !TV;
       render();
       // On a TV the first games arrive after the header got the focus: the remote starts on them.
       if (TV && firstFeed && feed && !resumeFocus()) focusFirst();
@@ -256,15 +321,14 @@
   function sourceScore(stat, format) {
     var fm = stat.formats || {}, total = 0;
     for (var k in fm) total += fm[k];
-    var share = (fm[format] || 0) / Math.max(total, 1);
+    var share = format ? (fm[format] || 0) / Math.max(total, 1) : 0;
     var length = Math.min((stat.medianDur || 0) / 600, 1);
     var speed = 1 / (1 + (stat.medianDelayH || 0) / 6);
     return stat.coverage * 0.55 + share * 0.25 + length * 0.1 + speed * 0.1;
   }
   function videoScore(v, league, format) {
-    var s = v.lang === prefs.language ? 100 : v.lang === "en" ? 20 : 0;
-    var d = Math.abs(FORMATS.indexOf(v.fmt) - FORMATS.indexOf(format));
-    s += d === 0 ? 40 : d === 1 ? 15 : 0;
+    var s = v.lang === favLang() ? 100 : v.lang === "en" ? 20 : 0;
+    if (format) { var d = Math.abs(FORMATS.indexOf(v.fmt) - FORMATS.indexOf(format)); s += d === 0 ? 40 : d === 1 ? 15 : 0; }
     var a = availableIn(v, prefs.country);
     s += a === true ? 25 : a === false ? -80 : 0;
     var st = statsIndex[league + "|" + v.src];
@@ -273,8 +337,32 @@
     return s;
   }
   function ranked(m, format) {
-    var f = format || prefs.format;
-    return m.videos.slice().sort(function (a, b) { return videoScore(b, m.league, f) - videoScore(a, m.league, f); });
+    var f = format || null;
+    var byScore = function (a, b) { return videoScore(b, m.league, f) - videoScore(a, m.league, f); };
+    // By views (user's yes, 10 Dec. 2026): what plays here, then the user's language, then the most viewed;
+    // while a version has no count or the most viewed has under 5,000, the order stays as it was.
+    var vs = m.videos, top = 0, all = vs.every(function (v) { if (typeof v.views === "number") { top = Math.max(top, v.views); return true; } return false; });
+    if (!all || top < 5000) return vs.slice().sort(byScore);
+    return vs.slice().sort(function (a, b) {
+      var ha = availableIn(a, prefs.country) !== false, hb = availableIn(b, prefs.country) !== false;
+      if (ha !== hb) return ha ? -1 : 1;
+      var la = a.lang === favLang(), lb = b.lang === favLang();
+      if (la !== lb) return la ? -1 : 1;
+      return b.views - a.views || byScore(a, b);
+    });
+  }
+  /** « 120 k vues », « 8 400 vues »: compact from 10,000 on, in the app's language; null without a count. */
+  function viewsLabel(v) {
+    if (typeof v.views !== "number") return null;
+    // As YouTube writes them (UX): « 120.000 » in Italian until a million; « 1,2 M » in European Portuguese.
+    var n = v.views, txt, loc = UI === "pt" ? "pt-PT" : LOC, from = UI === "it" ? 1e6 : 10000;
+    try { txt = new Intl.NumberFormat(loc, n >= from ? { notation: "compact", maximumFractionDigits: n >= 1e6 ? 1 : 0 } : {}).format(n); }
+    catch (e) { txt = String(n); }
+    // Millions take "de" in some languages: « 1,2 M de vues », but « 15,6 k vues ».
+    if (n >= 1e6) return t("views_millions", txt);
+    var p = TXT.views || (ALL.en || {}).views || {}, form = "other";
+    try { form = new Intl.PluralRules(UI).select(n); } catch (e) { form = n === 1 ? "one" : "other"; }
+    return String(p[form] || p.other || "{1}").replace("{1}", txt);
   }
 
   // ---------- Small helpers ----------
@@ -305,6 +393,10 @@
     return el.apply(null, args);
   }
   var ICON = {
+    list: '<svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>',
+    cal: '<svg viewBox="0 0 24 24"><path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg>',
+    bell: '<svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.630 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>',
+    info: '<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>',
     gear: '<svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1L11 21h4l.4-2.9a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>',
     back: '<svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>',
     up: '<svg viewBox="0 0 24 24"><path d="M7.4 15.4 12 10.8l4.6 4.6L18 14l-6-6-6 6z"/></svg>',
@@ -320,6 +412,8 @@
   /** A country's flag as a small picture (flags/, flag-icons): Windows and older TVs don't draw
    *  emoji flags. LATAM and the unknown get a globe. GB-ENG: England. */
   function flag(cc) {
+    // Chinese: the character 中 in place of a flag, Taiwan and Hong Kong both read it (the user, 20 Dec 2026; as the Android app).
+    if (cc === "ZH") return el("span", { class: "flag-g flag-zh", "aria-hidden": "true" }, "\u4E2D");
     if (cc === "LATAM") return el("span", { class: "flag-g", "aria-hidden": "true" }, "\uD83C\uDF0E");
     if (!cc || !/^[A-Z]{2}(-[A-Z]{3})?$/.test(cc)) return el("span", { class: "flag-g", "aria-hidden": "true" }, "\uD83C\uDF10");
     return el("img", { class: "flag", src: "flags/" + cc.toLowerCase() + ".svg", alt: "", "aria-hidden": "true", width: 20, height: 15 });
@@ -336,7 +430,61 @@
     if (cc === "INT") return t("intl");
     try { return regionNames ? regionNames.of(cc) : cc; } catch (e) { return cc; }
   }
-  function sportEmoji(s) { return s === "basketball" ? "🏀" : s === "rugby" ? "🏉" : "⚽"; }
+  // Tennis is drawn, a ball with its two seams (UX, 16 Dec 2026: the 🎾 shows as a grey racket without a colour emoji font).
+  var TENNIS_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">' +
+    '<circle cx="12" cy="12" r="9"/><path d="M6.6 4.8c2.8 4 2.8 10.4 0 14.4M17.4 4.8c-2.8 4-2.8 10.4 0 14.4"/></svg>';
+  // MMA too (UX, 19 Dec 2026): a glove in profile, thumb showing, UFC red, the same on Android TV; no octagon (a stop sign alone).
+  var gloveN = 0, GLOVE_SVG = '<svg viewBox="0 0 24 24"><defs><mask id="rl-glove"><rect width="24" height="24" fill="#fff"/><path d="M3.6 12.2C3.6 10.3 5 9.2 6.6 9.2C8 9.2 8.9 10 9.3 11.1L9.6 12H13.4C14.6 12 15.4 12.8 15.4 13.8C15.4 14.8 14.6 15.6 13.4 15.6H7.2C5.1 15.6 3.6 14.2 3.6 12.2Z" fill="#000" stroke="#000" stroke-width="2.6"/></mask></defs><path d="M7 7C7 4.2 9 2.2 11.8 2.2H15.6C18.6 2.2 20.6 4.3 20.6 7.3V12.4C20.6 15 18.9 16.6 16.6 16.6H9.6C8 16.6 7 15.5 7 13.9Z" fill="#D20A0A" mask="url(#rl-glove)"/><path d="M3.6 12.2C3.6 10.3 5 9.2 6.6 9.2C8 9.2 8.9 10 9.3 11.1L9.6 12H13.4C14.6 12 15.4 12.8 15.4 13.8C15.4 14.8 14.6 15.6 13.4 15.6H7.2C5.1 15.6 3.6 14.2 3.6 12.2Z" fill="#D20A0A"/><path d="M9.2 18.2H18.4V21C18.4 21.6 17.9 22 17.3 22H10.3C9.7 22 9.2 21.6 9.2 21Z" fill="#D20A0A"/></svg>';
+  function sportEmoji(s) {
+    return s === "basketball" ? "🏀" : s === "rugby" ? "🏉" : s === "hockey" ? "🏒" : s === "american_football" ? "🏈" : s === "baseball" ? "⚾" : s === "tennis" ? el("span", { class: "sp-ic", "aria-hidden": "true", html: TENNIS_SVG }) : s === "mma" ? el("span", { class: "sp-ic glove", "aria-hidden": "true", html: GLOVE_SVG.replace(/rl-glove/g, "rl-glove" + (++gloveN)) }) : "⚽";
+  }
+  /** A tennis game: two players rather than two clubs (the Australian Open's singles). */
+  function isTennis(m) { return ((leaguesByKey[m.league] || {}).sport) === "tennis"; }
+  /** The name on a card: a club's, or a player's surname (the feed's m.short, « Bai », « Maristany Zuleta De Reales »). */
+  function sideName(m, side) {
+    var name = side ? m.away : m.home;
+    return (isTennis(m) || m.event) && m.short && m.short[side] ? m.short[side] : name;
+  }
+  /** « Alcaraz – Djokovic »: the two sides, always in the feed's order (for tennis, the draw's, never the title's). */
+  /** North American games read the American way, away @ home, as on their thumbnails (the user, 17 Dec 2026, for the
+   *  NBA; the NHL, the NFL and MLB as it, 20 Dec 2026); others home – away. */
+  /** North America's leagues (the user, 20 Dec 2026: « oui, un groupe Amérique du Nord »): one group in Settings, in
+   *  this order, and their games read away @ home. */
+  var NORTH_AMERICA = ["nba", "nhl", "nfl", "mlb"];
+  function awayFirst(m) { return NORTH_AMERICA.indexOf(m.league) >= 0; }
+  function ord(m) { return awayFirst(m) ? [1, 0] : [0, 1]; }
+  function sep(m, dash) { return awayFirst(m) ? " @ " : m.event ? " vs " : dash || " – "; }
+  function fullName(m, side) { return side ? m.away : m.home; }
+  function scoreOf(m, side) { return side ? m.score.away : m.score.home; }
+  /** MMA (event, backend/highlights/mma.py): a bout of a night (« UFC 335 »), or the night's own entry, its videos of the
+   *  whole night, with one name (home: « UFC 335 », no away). */
+  function isNight(m) { return !!(m.event && m.event.night); }
+  /** The sides to draw: one for a night's own entry, else both in the reading order. */
+  function drawnSides(m) { return isNight(m) ? [0] : ord(m); }
+  var WEIGHTS = ["ATOMWEIGHT", "STRAWWEIGHT", "FLYWEIGHT", "BANTAMWEIGHT", "FEATHERWEIGHT", "LIGHTWEIGHT", "WELTERWEIGHT",
+    "MIDDLEWEIGHT", "LIGHT_HEAVYWEIGHT", "HEAVYWEIGHT", "CATCHWEIGHT"];
+  /** « UFC 335 · Poids légers » under a bout's card, « La soirée » under the night's own; an unknown class left out. */
+  /** Under a card the night's name stops before « : » (« UFC Fight Night »); a page gives it whole. */
+  function mmaLine(m, whole) {
+    var e = m.event;
+    if (!e) return null;
+    if (e.night) return t("mma_night");
+    return [bidiName(whole ? e.name : e.name.split(":")[0].trim()), WEIGHTS.indexOf(e.weight) >= 0 ? t("w_" + e.weight.toLowerCase()) : null].filter(Boolean).join(" · ");
+  }
+  /** What a card says of its game beside the day: tennis's round and draw, MMA's night and weight class (Strings.kt gameLine). */
+  function gameLine(m, whole) { return isTennis(m) ? tennisLine(m) : mmaLine(m, whole); }
+  /** The place on an MMA card: the night's own videos, then the main event (1) and down the card (Clubs.kt byTier). */
+  function cardRank(m) { var e = m.event; return e ? (e.night ? 0 : e.order || 99) : 0; }
+  function sides(m, dash) { if (isNight(m)) return bidiName(m.home); var o = ord(m); return bidiName(sideName(m, o[0])) + sep(m, dash) + bidiName(sideName(m, o[1])); }
+  function fullSides(m) { if (isNight(m)) return bidiName(m.home); var o = ord(m); return bidiName(fullName(m, o[0])) + sep(m) + bidiName(fullName(m, o[1])); }
+  function scoreLine(m, dash) { var o = ord(m); return scoreOf(m, o[0]) + (awayFirst(m) ? " @ " : dash) + scoreOf(m, o[1]); }
+  /** « Quart de finale · Dames »: a tennis game's round and draw, in place of the channel on its card. */
+  function tennisLine(m) {
+    var d = m.draw === "WS" ? t("draw_ws") : m.draw === "MS" ? t("draw_ms") : null;
+    return [roundLabel(m), d].filter(Boolean).join(" · ");
+  }
+  /** More than one sport followed: only then do the ⚽ 🏀 🏉 (and 🏆 on /tv's rows) say something (UX, 15 Dec). */
+  function manySports() { var s = {}; followed().forEach(function (l) { s[l.sport || "football"] = 1; }); return Object.keys(s).length > 1; }
   function duration(sec) { return sec > 0 ? Math.floor(sec / 60) + ":" + ("0" + sec % 60).slice(-2) : ""; }
   function ago(epoch) {
     var h = Math.floor((Date.now() / 1000 - epoch) / 3600);
@@ -349,7 +497,7 @@
     var k = dayKey(epoch), now = Date.now() / 1000;
     if (k === dayKey(now)) return t("today");
     if (k === dayKey(now - 86400)) return t("yesterday");
-    var d = new Date(epoch * 1000), s = d.toLocaleDateString(UI, { weekday: "long", day: "numeric", month: "long" });
+    var d = new Date(epoch * 1000), s = d.toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long" });
     if (UI === "fr" && d.getDate() === 1) s = s.replace(/\b1 /, "1er ");  // "mardi 1er décembre"
     return s.charAt(0).toUpperCase() + s.slice(1);
   }
@@ -361,7 +509,7 @@
    * The short form each country uses for a game's date. With the time only when the kick-off is known.
    *   fr  DIM 6/12 17h30     de  SO 6.12. 17:30    es, it  DOM 6/12 17:30
    *   pt, pt-BR  DOM 6/12 17h30   vi  CN 6/12 17h30, T4 2/12   th  อา. 6/12 17:30
-   *   ja  12/6(日) 17:30
+   *   ja  12/6(日) 17:30     zh-Hant  週日 12/6 17:30
    *   en-US  SUN 12/6 5:30 PM     other English  SUN 6/12 17:30 (also the fallback)
    */
   var KICK_US = UI === "en" && /^en-US/i.test(String(browserLangs()[0]));
@@ -371,18 +519,28 @@
     // Thai and Vietnamese have short forms browsers don't give: อา. จ. … and CN T2 … T7.
     if (UI === "th") wd = ["อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส."][d.getDay()];
     else if (UI === "vi") wd = d.getDay() ? "T" + (d.getDay() + 1) : "CN";
-    else try { wd = d.toLocaleDateString(KICK_US ? "en-US" : UI, { weekday: "short" }).replace(/\.$/, "").toUpperCase();
+    else try { wd = d.toLocaleDateString(KICK_US ? "en-US" : LOC, { weekday: "short" }).replace(/\.$/, "").toUpperCase();
       if (UI === "el") wd = wd.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch (e) { /* old browser */ }
     var s = UI === "ja" ? mon + "/" + day + (wd ? "(" + wd + ")" : "")
+      : UI === "zh-Hant" ? (wd ? wd + " " : "") + mon + "/" + day  // 週六 12/20 20:45, as the Android app
       : (wd ? wd + " " : "") + (UI === "de" ? day + "." + mon + "." : KICK_US ? mon + "/" + day : day + "/" + mon);
-    if (m.kickoff) {
+    if (m.kickoff && !isTennis(m) && !m.event) {  // a tennis day's or an MMA night's: no hour
       var h = d.getHours(), mm = ("0" + d.getMinutes()).slice(-2);
       s += " " + (KICK_US ? (h % 12 || 12) + ":" + mm + (h < 12 ? " AM" : " PM")
         : ("0" + h).slice(-2) + (KICK_H[UI] ? "h" : ":") + mm);
     }
     return s;
   }
-  function fmtLabel(f) { return t(f === "short" ? "fmt_short" : f === "condensed" ? "fmt_condensed" : "fmt_extended"); }
+  /** A version's kind. Every sport but football (the user, 17 Dec 2026): the length decides, under 10 minutes the short
+   *  summary, from 10 the long one; « Le match condensé » stays. Football keeps « Les buts » and « Le résumé ». */
+  var FMT_SHORT = "fmt_hl_short", FMT_LONG = "fmt_hl_long", SHORT_MAX = 600;
+  function fmtLabel(f, m, dur) {
+    var lg = m && leaguesByKey[m.league];
+    if (f === "full") return t("fmt_full");  // MMA: the whole bout
+    if (lg && lg.sport && lg.sport !== "football" && f !== "condensed")
+      return t(dur > 0 ? (dur < SHORT_MAX ? FMT_SHORT : FMT_LONG) : f === "short" ? FMT_SHORT : FMT_LONG);
+    return t(f === "short" ? "fmt_short" : f === "condensed" ? "fmt_condensed" : "fmt_extended");
+  }
   function thumb(id) { return "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg"; }
   // A thumbnail fetched when it nears the screen. TV browsers before Chromium 76 (Tizen 5.5, webOS 5)
   // ignore loading="lazy" and would decode a hundred images at once: an observer does it for them.
@@ -393,7 +551,8 @@
         lazyIO.unobserve(e.target); e.target.src = e.target.getAttribute("data-src");
       });
     }, { rootMargin: "600px 0px" }) : null;
-  function thumbImg(id) {
+  function thumbImg(id, m) {
+    if (noSpoil() && (m = m || matchOf(id))) return spoilerPic(m);
     if (!lazyIO) return el("img", { src: thumb(id), alt: "", loading: "lazy" });
     var i = el("img", { alt: "", "data-src": thumb(id) });
     lazyIO.observe(i);
@@ -431,27 +590,57 @@
     QUARTER_FINALS: "stage_quarter_finals", SEMI_FINALS: "stage_semi_finals", FINAL: "stage_final",
     PLAY_IN: "stage_play_in", FIRST_ROUND: "stage_first_round", CONF_SEMIS: "stage_conf_semis",
     CONF_FINALS: "stage_conf_finals", FINALS: "stage_finals" };
+  /** A national cup's round before its last 16 (round.cup, a field of its own so the published apps never show the code). */
+  function cupRound(c) {
+    if (!c) return null;
+    if (c === "LAST_64") return t("stage_last_64");
+    if (c === "LAST_32") return t("stage_last_32");
+    if (c === "PRELIMINARY") return t("stage_preliminary");
+    var n = /^ROUND_(\d+)$/.exec(c);
+    return n ? (+n[1] === 1 ? t("stage_round_1") : t("stage_round_n", +n[1])) : null;
+  }
   /** The row a game goes in inside a league: its matchday, stage or series, else its week (Tuesday to Monday). */
   function tierRank(m) {
     var i = "ABCD".indexOf((m.round || {}).tier || "-");
     return i < 0 ? 9 : i;
   }
+  /** A stage's name: the app's text (stage_<code>), else the feed's code made readable (« Wild card »), so a stage
+   *  this version doesn't know yet is never shown raw. */
+  function stageText(code) {
+    if (!code) return null;
+    var key = STAGE_KEYS[code] || "stage_" + String(code).toLowerCase(), s = t(key);
+    return s !== key ? s : STAGE_KEYS[code] ? s : null;
+  }
+  function stageOrCode(code) {
+    var s = stageText(code);
+    if (s || !code) return s;
+    return String(code).toLowerCase().replace(/_/g, " ").replace(/(^| )[a-z]/g, function (c) { return c.toUpperCase(); });
+  }
+  /** The NFL counts weeks where football counts matchdays: the feed's round.md reads « Semaine 15 » (android, 20 Dec 2026). */
+  function mdLabel(m, md) {
+    return t(((leaguesByKey[m.league] || {}).sport) === "american_football" ? "round_week" : "round_md", md);
+  }
   function roundLabel(m) {
     var r = m.round || {};
-    var stage = STAGE_KEYS[r.stage] ? t(STAGE_KEYS[r.stage]) : null;
+    // A tennis round, one game's, in the singular (« Quart de finale », « 1er tour »): no matchday
+    if (r.stage && isTennis(m)) return t("tennis_round_" + r.stage.toLowerCase());
+    if (m.event) return m.event.name;  // MMA: the night, « UFC 335 »
+    var stage = stageOrCode(r.stage);
     if (stage && r.series) {
       var two = String(r.series).split("-");
       return stage + " · " + teamName(m.league, two[0]) + " – " + teamName(m.league, two[1]);
     }
-    if (stage && r.md) return stage + " · " + t("round_md", r.md);
+    if (stage && r.md) return stage + " · " + mdLabel(m, r.md);
     if (stage) return stage;
-    if (r.md) return t("round_md", r.md);
+    var cup = cupRound(r.cup);
+    if (cup) return cup;
+    if (r.md) return mdLabel(m, r.md);
     if (r.week) return t("round_week", r.week);
     var d = new Date(m.date * 1000);
     d.setDate(d.getDate() - (d.getDay() + 5) % 7);
     // "1er décembre" in French on the first of the month, as the Android app writes it.
-    var dm = UI === "fr" && d.getDate() === 1 ? "1er " + d.toLocaleDateString(UI, { month: "long" })
-      : d.toLocaleDateString(UI, { day: "numeric", month: "long" });
+    var dm = UI === "fr" && d.getDate() === 1 ? "1er " + d.toLocaleDateString(LOC, { month: "long" })
+      : d.toLocaleDateString(LOC, { day: "numeric", month: "long" });
     return t("round_week_of", dm);
   }
   /** A game's address to send, the same for both apps: ralenti.app/m/<id> (m-test/ from a test
@@ -463,7 +652,7 @@
   function canShare() { return !!navigator.share && !MOUSE; }
   function share(m) {
     var url = shareUrl(m);
-    if (canShare()) { navigator.share({ title: m.home + " – " + m.away, url: url }).catch(function () { /* closed */ }); return; }
+    if (canShare()) { navigator.share({ title: fullSides(m), url: url }).catch(function () { /* closed */ }); return; }
     copyLink(m);
   }
   function copyLink(m) {
@@ -478,6 +667,14 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(copied, old); else old();
   }
   var toastTimer = 0;
+  function toastAction(msg, label, fn) {
+    var e = document.getElementById("toast");
+    e.textContent = "";
+    e.appendChild(el("span", null, msg + " \u00B7 "));
+    e.appendChild(el("button", { type: "button", class: "toast-act", onclick: function () { e.className = ""; fn(); } }, label));
+    e.className = "show act";
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { e.className = ""; }, 5000);
+  }
   function toast(msg) {
     var e = document.getElementById("toast");
     e.textContent = msg; e.className = "show";
@@ -489,15 +686,19 @@
   var view = { name: "home" }, scrollMemory = {};
   function route() {
     var h = location.hash.replace(/^#\/?/, "");
-    // A shared game opens at once, with the defaults for the country; the first-run questions come
-    // when the visitor leaves it for the home screen.
-    if (!prefs.onboarded && h.indexOf("welcome") !== 0 && h.indexOf("m/") !== 0) { location.replace("#/welcome"); return null; }
-    if (h.indexOf("m/") === 0) return { name: "game", id: decodeURIComponent(h.slice(2)) };
+    // The welcome screens are gone (first launch, 0.20): an old #/welcome… address becomes the home's.
+    if (h.indexOf("welcome") === 0) { location.replace("#/"); return null; }
+    if (h.indexOf("m/") === 0) {
+      // TV: #/m/<id> lists the versions, #/m/<id>/p/<video> plays one full screen.
+      var mp = h.slice(2).split("/p/");
+      if (TV && mp.length === 2) return { name: "play", id: decodeURIComponent(mp[0]), vid: decodeURIComponent(mp[1]) };
+      return { name: "game", id: decodeURIComponent(mp[0]) };
+    }
     if (h === "settings") return { name: "settings" };
     if (h === "vpn") return { name: "vpn" };
-    if (h === "news") return { name: "news" };
+    if (h === "sources" && TV) return { name: "sources" };
+    if (h === "news") { if (TV) tvTab = "news"; return { name: TV ? "settings" : "news" }; }
     if (h.indexOf("teams/") === 0) return { name: "teams", league: decodeURIComponent(h.slice(6)) };
-    if (h.indexOf("welcome") === 0) return { name: "welcome", step: +(h.split("/")[1] || 0) };
     return { name: "home" };
   }
   function go(hash) { location.hash = hash; }
@@ -507,6 +708,13 @@
       confirmDialog("exit", t("web_exit_t"), null, t("web_exit_ok"), function () { toShell({ ralenti: "exit" }); });
       return true;
     }
+    if (view.name === "play" && tvChained) {
+      tvChained = false;
+      // Over the list it came from, when that list was opened in the app; else home in place of the player.
+      if (tvListFromApp) history.go(-2); else location.replace("#/");
+      return true;
+    }
+    tvChained = false;
     if (history.length > 1 && view.cameFromApp) history.back(); else go("#/");
     return true;
   }
@@ -518,25 +726,39 @@
     r.cameFromApp = cameFromApp;
     // A short cross-fade where the browser has view transitions (not on TVs, not with reduced motion).
     var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // (Not between the first-visit steps: they slide in on their own.)
-    var steps = r.name === "welcome" && view.name === "welcome";
-    if (document.startViewTransition && !TV && !calm && !steps) document.startViewTransition(function () { showView(r); });
+    if (document.startViewTransition && !TV && !calm) document.startViewTransition(function () { showView(r); });
     else showView(r);
   });
 
   // focusOnShow: the button the next page opens on ("More competitions" → the chosen preset).
   var lastFocusKey = null, focusMemory = {}, focusOnShow = null;
+  /** The first league not followed yet in Settings' list (the ways to more leagues open there). */
+  function firstUnfollowed() { return app.querySelector(".ltile:not(.on)"); }
   function showView(r) {
-    if (view.name === "game" && r.name !== "game") destroyPlayer();
+    if (r.name === "game") tvListFromApp = !!r.cameFromApp;
+    if ((r.name === "game" || r.name === "play") && prefs.banner) { prefs.banner = false; save(); }
+    if (TV) { if (view.name === "play" && r.name !== "play") tvStop(); }
+    else if (view.name === "game" && r.name !== view.name) destroyPlayer();
     r.key = location.hash || "#/";
+    if (r.name !== "settings") settingsOpen = {};  // the « Changer » lists close on leaving
     view = r;
     render();
     var y = scrollMemory[r.key];
     window.scrollTo(0, r.name === "home" && y ? y : 0);
     if (TV) {
-      var want = focusOnShow || focusMemory[r.key];
-      var was = want && app.querySelector('[data-key="' + want + '"]');
-      if (was && focusables().indexOf(was) >= 0) was.focus({ preventScroll: true }); else focusFirst();
+      // TV settings open on the menu, as on Android TV (the home's "More competitions" goes to the preset).
+      var hostShield = r.name === "play" && tvHost && tvHost.querySelector(".poster .btn, .shield");
+      if (hostShield) { hostShield.focus({ preventScroll: true }); focusOnShow = null; return; }
+      var want = focusOnShow || (r.name === "settings" ? "tab-" + tvTab : focusMemory[r.key]);
+      var was = want === "first-unfollowed" ? firstUnfollowed() : want && app.querySelector('[data-key="' + want + '"]');
+      if (was && focusables().indexOf(was) >= 0) {
+        was.focus({ preventScroll: true });
+        if (want === "first-unfollowed") was.scrollIntoView({ block: "center" });
+      } else focusFirst();
+    } else if (focusOnShow === "first-unfollowed") {
+      // In the browser the list is below the presets: scrolled to it.
+      var fu = firstUnfollowed();
+      if (fu) { fu.focus({ preventScroll: true }); fu.scrollIntoView({ block: "center" }); }
     } else if (focusOnShow) {
       var to = app.querySelector('[data-key="' + focusOnShow + '"]');
       if (to) to.focus({ preventScroll: true });
@@ -552,54 +774,115 @@
 
   function render() {
     var focusedKey = document.activeElement && document.activeElement.getAttribute("data-key");
-    if (view.name === "game" && player.view === view.id && document.getElementById("stage")) {
+    // TV settings: the tab keeps its scroll when a choice redraws it.
+    var tvBody = app.querySelector(".tvs-body"), tvScroll = tvBody ? [tvBody.getAttribute("data-tab"), tvBody.scrollTop] : null;
+    if (view.name === "play" && player.view === view.id && player.current && player.current.id === view.vid && (TV ? app.querySelector(".tvp-ph") : document.getElementById("stage"))) {
+      // the player keeps running
+    } else if (view.name === "game" && !TV && player.view === view.id && document.getElementById("stage")) {
       renderGameSide(); // the player keeps running: only the text and versions are redrawn
     } else {
       app.textContent = "";
-      add(app, view.name === "game" ? gameView() : view.name === "settings" ? settingsView()
-        : view.name === "vpn" ? vpnView() : view.name === "teams" ? teamsView() : view.name === "news" ? newsView()
-        : view.name === "welcome" ? welcomeView() : TV ? tvHomeView() : homeView());
+      add(app, view.name === "play" ? tvPlayerView() : view.name === "game" ? (TV ? tvMatchView() : gameView()) : view.name === "settings" ? (TV ? tvSettingsView() : settingsView())
+        : view.name === "sources" ? tvSourcesView() : view.name === "vpn" ? vpnView() : view.name === "teams" ? teamsView() : view.name === "news" ? (TV ? tvSettingsView() : newsView())
+        : TV ? tvHomeView() : homeView());
     }
+    tvBody = app.querySelector(".tvs-body");
+    if (tvBody && tvScroll && tvScroll[0] === tvBody.getAttribute("data-tab")) tvBody.scrollTop = tvScroll[1];
     if (focusedKey) {
       var again = app.querySelector('[data-key="' + focusedKey + '"]');
       if (again) again.focus({ preventScroll: true });
+      if (again && tvBody && tvBody.contains(again)) again.scrollIntoView({ block: "nearest" });
     }
+  }
+
+  /** « Regarder », lit in the site bar: back to the app's home, « Tout », at the top, the player or a window
+   *  closed; Mon pays / Partout and the leagues untouched. Already there: the feed again (the user: a click at the
+   *  top did nothing). */
+  function toHome() {
+    var filtered = !!homeFilter.league, scrolled = window.scrollY > 4;
+    homeFilter.league = null; homeFilter.more = 0;
+    try { sessionStorage.setItem(STORE + ".filter", JSON.stringify(homeFilter)); } catch (e) { /* ignore */ }
+    if (view.name !== "home") { scrollMemory["#/"] = scrollMemory[""] = 0; go("#/"); return; }
+    if (filtered || scrolled || app.querySelector(".modal")) { render(); window.scrollTo(0, 0); return; }
+    loadFeed();
   }
 
   function header() {
     return el("div", { class: "top" },
-      el("div", { class: "brand" }, el("img", { src: "../assets/logo.svg", alt: "" }), el("span", null, "Ralenti")),
-      // International: where you appear to be, and the way to the VPN screen (the app's 📍 button). Left of the switch, so the switch doesn't slide when it appears.
-      prefs.onlyHere ? null : hasVpnOffers()
-        ? (function () {
-            var label = (prefs.country ? prefs.country + " · " : "") +
-              (vpnState() === "on" ? t("vpn_state_on") : vpnState() === "off" ? t("vpn_state_off") : "VPN");
-            return button({ class: "where-btn icon-only" + (vpnState() === "on" ? " vpn-on" : ""), "data-key": "to-vpn-top",
-              "aria-label": label, title: label, onclick: function () { go("#/vpn"); } },
-              el("span", { class: "pin", html: ICON.pin }), el("span", { class: "tip", "aria-hidden": "true" }, label));
-          })()
-        : prefs.country ? el("span", { class: "where" }, flag(prefs.country), " " + prefs.country) : null,
-      // Local (only what plays in the country YouTube sees us in) or international (every broadcaster):
-      // one press switches. Local is the light mode, for those without a VPN (Home.kt).
-      // Both words side by side, the active one filled: what you're in, and what a press gives.
-      button({ class: "mode-switch icon-only", "data-key": "mode", role: "switch", "aria-checked": prefs.onlyHere ? "true" : "false",
-        "aria-label": t("only_here"), onclick: function () { setLocal(!prefs.onlyHere); } },
-        el("span", { class: prefs.onlyHere ? "on" : "" }, prefs.country ? [flag(prefs.country), " "] : null, t("only_here_on")),
-        el("span", { class: prefs.onlyHere ? "" : "on" }, "\uD83C\uDF0D " + t("only_here_off")),
-        el("span", { class: "tip", "aria-hidden": "true" }, t(prefs.onlyHere ? "switch_to_intl" : "switch_to_local"))),
+      el("span", { class: "grow" }), spoilerMark(), scopeSwitch(),
       button({ class: "icon-btn", "aria-label": t("settings"), "data-key": "settings", html: ICON.gear, onclick: function () { go("#/settings"); } }));
   }
 
   function setLocal(on) { prefs.onlyHere = on; save(); render(); }
 
+  // ---------- First visit: the banner, and the ways to more leagues ----------
+
+  /** Settings' leagues, opened straight on the chosen preset (the banner, the chip, the card). The banner goes. */
+  function openLeagues() {
+    prefs.banner = false; save();
+    focusOnShow = "first-unfollowed"; tvTab = "leagues"; go("#/settings");
+  }
+  /** On a TV the banner lasts one session at most (UX): shown once, then gone at the next start. */
+  if (TV && prefs.banner) { var bannerSession = true; prefs.banner = false; save(); }
+  function bannerOn() { return TV ? !!bannerSession : prefs.banner; }
+  /** « C'est prêt. 6 ligues choisies pour ton pays, et seulement les résumés visibles chez toi. » + Add / OK
+   *  (TV: « ▲ Ajouter des ligues », the up arrow leads to the button in the top bar). */
+  function firstBanner() {
+    if (!bannerOn() || !feed) return null;
+    var text = el("span", { class: "fb-t" }, tn("welcome_ready", followed().length));
+    if (TV) return el("div", { class: "first-banner tv", role: "status" }, text, el("span", { class: "fb-hint" }, "\u25B2 " + t("add_leagues")));
+    return el("div", { class: "first-banner", role: "status" }, text,
+      el("span", { class: "fb-acts" },
+        button({ class: "btn small", "data-key": "fb-add", onclick: openLeagues }, "+ " + t("add_leagues")),
+        button({ class: "btn ghost small", "data-key": "fb-ok", onclick: function () { prefs.banner = false; save(); render(); } }, t("welcome_ok"))));
+  }
+  /** The leagues of the feed the user doesn't follow, the busiest of the last 7 days first. */
+  function unfollowed() {
+    var mine = {}, n = {}, since = Date.now() / 1000 - 7 * 86400;
+    prefs.leagues.forEach(function (k) { mine[k] = true; });
+    feed.matches.forEach(function (m) { if (m.date >= since) n[m.league] = (n[m.league] || 0) + 1; });
+    return feed.leagues.filter(function (l) { return !mine[l.key]; })
+      .sort(function (a, b) { return (n[b.key] || 0) - (n[a.key] || 0); });
+  }
+  /** « + 25 autres ligues · NBA, Top 14, Europa League… » at the end of the first row; opens Settings' leagues. */
+  function moreLeaguesCard() {
+    var rest = unfollowed();
+    if (!rest.length) return null;
+    var names = rest.slice(0, 4).map(function (l) { return l.name; }).join(", ") + (rest.length > 4 ? "\u2026" : "");
+    var kids = [el("span", { class: "ml-n" }, tn("more_leagues_n", rest.length)), el("span", { class: "ml-ex" }, names)];
+    return TV ? button({ class: "tvc tvl more-card", "data-key": "more-card", onclick: openLeagues }, kids)
+      : button({ class: "card more-card", "data-key": "more-card", onclick: openLeagues }, kids);
+  }
+  /** The chip after the leagues' chips, always there. */
+  function addLeaguesChip() {
+    return button({ class: "chip add", "data-key": "add-leagues", onclick: openLeagues }, "+ " + t("add_leagues"));
+  }
+  /** Mon pays ● Partout: off (orange), only what plays here; on (green), everything, locks included. The
+   *  country itself names the left side, « 🇫🇷 France ● Partout »: the 📍 chip went into the switch, to recall where
+   *  a VPN placed you; one button, one action (UX, 15 Dec: « retirer pour gagner en clarté »). */
+  function scopeSwitch(cls) {
+    var all = !prefs.onlyHere, cc = prefs.country;
+    return button({ class: "scope-switch" + (all ? " all" : "") + (cc && vpnState() === "on" ? " vpn-on" : "") + (cls ? " " + cls : ""),
+      "data-key": "mode", role: "switch", "aria-checked": all ? "true" : "false",
+      "aria-label": cc ? countryName(cc) + ", " + t("switch_mine") + " / " + t("switch_all") : null,
+      onclick: function () { setLocal(!prefs.onlyHere); } },
+      el("span", { class: "mine" }, cc ? [flag(cc), " " + (countryName(cc).length <= 12 ? countryName(cc) : cc)] : t("switch_mine")),
+      el("span", { class: "knob", "aria-hidden": "true" }, el("i")),
+      el("span", { class: "everywhere" }, t("switch_all")));
+  }
+
   function homeView() {
-    var root = el("div", { class: "wrap" }, header());
+    var root = el("div", { class: "wrap" + (arrive ? " arrive" : "") }, header());
+    arrive = false;
+    if (!feed && !feedError && !TV) { root.appendChild(skeleton()); return root; }
     if (!feed) {
       root.appendChild(el("div", { class: "empty" }, feedError ? t("feed_error", feedError) : t("loading"),
         feedError ? el("div", null, button({ class: "btn", onclick: loadFeed }, t("retry"))) : null));
       return root;
     }
     var leagues = followed();
+    var fb = firstBanner(); if (fb) root.appendChild(fb);
+    homeFilter.fmt = null;  // no length filter any more
     if (homeFilter.league && prefs.leagues.indexOf(homeFilter.league) < 0) homeFilter.league = null;
     function setFilter(k, v) {
       homeFilter[k] = v; homeFilter.more = 0;
@@ -612,22 +895,30 @@
       if (!teamShown(m)) return;
       m.videos.forEach(function (v) { if (visibleHere(v)) fmtHas[v.fmt] = true; });
     });
-    root.appendChild(el("div", { class: "filters" },
-      el("div", { class: "chips" },
+    // With the rows (wide screens), the competitions that played in the last 7 days first, the resting ones last.
+    var chipLeagues = leagues;
+    if (WIDE.matches) {
+      var since = Date.now() / 1000 - 7 * 86400, played = {};
+      feed.matches.forEach(function (m) { if (m.date >= since) played[m.league] = true; });
+      chipLeagues = leagues.filter(function (l) { return played[l.key]; }).concat(leagues.filter(function (l) { return !played[l.key]; }));
+    }
+    var many = manySports();  // else the ⚽ says nothing (UX, 15 Dec)
+    var chipTrack = el("div", { class: "chips" },
         button({ class: "chip" + (homeFilter.league ? "" : " on"), "data-key": "lg-all", onclick: function () { setFilter("league", null); } }, t("tab_all")),
-        leagues.map(function (l) {
+        chipLeagues.map(function (l) {
           return button({ class: "chip" + (homeFilter.league === l.key ? " on" : ""), "data-key": "lg-" + l.key,
             onclick: function () { setFilter("league", homeFilter.league === l.key ? null : l.key); } },
-            el("span", { class: "em" }, sportEmoji(l.sport)), l.name);
-        })),
-      el("div", { class: "chips" }, teamsChip(homeFilter.league),
-        [[null, "tab_all"], ["short", "tab_short"], ["extended", "tab_extended"], ["condensed", "tab_condensed"]].map(function (f) {
-        // Lengths with nothing to show are left out: fewer words in the bar (Home.kt).
-        if (f[0] && homeFilter.fmt !== f[0] && !fmtHas[f[0]]) return null;
-        return button({ class: "chip" + (homeFilter.fmt === f[0] ? " on" : ""), "data-key": "fmt-" + f[0],
-          onclick: function () { setFilter("fmt", f[0]); } }, t(f[1]));
-      }))));
+            many ? el("span", { class: "em" }, sportEmoji(l.sport)) : null, l.name);
+        }), addLeaguesChip());
+    root.appendChild(el("div", { class: "filters" }, scrollRow(chipTrack, "chips-row"),
+      el("div", { class: "chips" }, teamsChip(homeFilter.league))));
 
+    // Tablet and computer: the rows of the TV home (track A); phones and a competition's page: by day.
+    if (!homeFilter.league && WIDE.matches) {
+      webRows(root);
+      root.appendChild(footer());
+      return root;
+    }
     var days = [], byDay = {}, hiddenBy = {}, hiddenAll = 0;
     feed.matches.slice().sort(function (a, b) { return b.date - a.date; }).forEach(function (m) {
       if (homeFilter.league ? m.league !== homeFilter.league : prefs.leagues.indexOf(m.league) < 0) return;
@@ -645,9 +936,9 @@
     // (Clubs.kt byTier). Only the tiered games move, among their own places.
     days.forEach(function (k) {
       var g = byDay[k], at = [];
-      g.forEach(function (x, i) { if (tierRank(x[0]) < 9) at.push(i); });
+      g.forEach(function (x, i) { if (tierRank(x[0]) < 9 || x[0].event) at.push(i); });
       var tiered = at.map(function (i) { return [g[i], i]; })
-        .sort(function (a, b) { return tierRank(a[0][0]) - tierRank(b[0][0]) || a[1] - b[1]; });
+        .sort(function (a, b) { return tierRank(a[0][0]) - tierRank(b[0][0]) || cardRank(a[0][0]) - cardRank(b[0][0]) || a[1] - b[1]; });
       at.forEach(function (i, j) { g[i] = tiered[j][0]; });
     });
     // A long feed (four rounds a league) would slow a TV's browser: the last 7 days (on a league's page,
@@ -686,14 +977,79 @@
         render();
         var first = document.querySelector('[data-key="' + nextFocus + '"]');
         if (first) first.focus();
-      } }, t(homeFilter.league ? "web_more_rounds" : "web_more_days"))));
-    // Under the last day: where the other competitions are (Home.kt).
-    if (!homeFilter.league) root.appendChild(el("div", { class: "more-leagues" },
-      button({ class: "link", "data-key": "more-leagues", onclick: function () { focusOnShow = "preset-" + prefs.preset; go("#/settings"); } }, t("more_leagues"))));
+      } }, t(homeFilter.league ? ((leaguesByKey[homeFilter.league] || {}).sport === "mma" ? "web_more_nights" : "web_more_rounds") : "web_more_days"))));
     root.appendChild(footer());
     return root;
   }
 
+
+  /** From 520 px wide: the home in rows, as on TVs. */
+  var WIDE = window.matchMedia ? window.matchMedia("(min-width: 520px)") : { matches: false };
+  if (!TV && WIDE.addEventListener) WIDE.addEventListener("change", function () { if (view.name === "home") render(); });
+  /** A track that scrolls sideways (trackpad, finger), with ‹ › discs on hover, hidden at either end. */
+  function scrollRow(track, cls) {
+    var arrow = function (dir) {
+      var glyph = dir < 0 ? "‹" : "›";
+      return button({ class: "hrow-arrow " + (dir < 0 ? "prev" : "next"), "aria-label": glyph, tabindex: "-1",
+        onclick: function () { track.scrollBy({ left: (RTL ? -dir : dir) * track.clientWidth * 0.8, behavior: "smooth" }); } }, glyph);
+    };
+    var row = el("div", { class: "hrow" + (cls ? " " + cls : "") }, arrow(-1), track, arrow(1));
+    var ends = function () {
+      row.classList.toggle("at-start", fromStart(track) <= 2);
+      row.classList.toggle("at-end", fromStart(track) + track.clientWidth >= track.scrollWidth - 2);
+    };
+    track.addEventListener("scroll", ends, { passive: true });
+    requestAnimationFrame(ends);
+    return row;
+  }
+  /** While the feed loads: two rows of grey cards that shimmer (UX, the user: « oui »), the word for screen readers. */
+  function skeleton() {
+    var row = function () {
+      var cards = [];
+      for (var i = 0; i < 6; i++) cards.push(el("div", { class: "card ph", "aria-hidden": "true" }, el("div", { class: "thumb shim" }),
+        el("div", { class: "txt" }, el("i", { class: "l shim" }), el("i", { class: "l2 shim" }))));
+      return el("section", { class: "home-row" }, el("i", { class: "row-h ph-h shim", "aria-hidden": "true" }),
+        el("div", { class: "hrow" }, el("div", { class: "hrow-track" }, cards)));
+    };
+    return el("div", { class: "skeleton", role: "status", "aria-busy": "true" }, el("span", { class: "sr" }, t("loading")), row(), row());
+  }
+  function webRows(root) {
+    var data = tvShelves(true), firstRow = true;
+    data.shelves.forEach(function (s) {
+      var pick = function () { homeFilter.league = s.league.key; homeFilter.more = 0;
+        try { sessionStorage.setItem(STORE + ".filter", JSON.stringify(homeFilter)); } catch (e) { /* ignore */ } render(); scrollTo(0, 0); };
+      var head = el("h2", { class: "row-h" }, s.league && !s.tiles
+        ? button({ class: "link row-title", "data-key": "row-" + s.key, onclick: pick }, s.title, " ›") : s.title);
+      var items = s.tiles
+        ? s.tiles.map(function (x) { return webLeagueTile(x[0], x[1]); })
+        : s.items.map(function (p) { return card(p[0], p[1], s.showLeague); });
+      if (items.length && firstRow) { firstRow = false; var mc = moreLeaguesCard(); if (mc) items.push(mc); }
+      if (!items.length) {
+        root.appendChild(head);
+        root.appendChild(s.hidden
+          ? el("div", { class: "vpn-note hidden-here" }, el("span", null, tn("hidden_here", s.hidden)),
+            button({ class: "btn ghost", "data-key": "intl-" + s.key, onclick: function () { setLocal(false); } }, t("hidden_here_action")))
+          : el("p", { class: "muted" }, t("no_highlights", s.title)));
+        return;
+      }
+      var row = scrollRow(el("div", { class: "hrow-track" + (s.tiles ? " tiles" : "") }, items));
+      root.appendChild(el("section", { class: "home-row", "data-shelf": s.key }, head, row));
+    });
+    if (data.resting) root.appendChild(el("p", { class: "muted resting" }, t("home_rest_web")));
+  }
+  /** « Tes autres compétitions » in the browser: a tile per competition, opening its page. */
+  function webLeagueTile(lg, games) {
+    games = games.slice().sort(function (a, b) { return b.date - a.date; });
+    var last = games[0];
+    return button({ class: "card comp-tile", "data-key": "lt-" + lg.key, onclick: function () {
+        homeFilter.league = lg.key; homeFilter.more = 0;
+        try { sessionStorage.setItem(STORE + ".filter", JSON.stringify(homeFilter)); } catch (e) { /* ignore */ }
+        render(); scrollTo(0, 0);
+      } },
+      el("div", { class: "txt" }, el("div", { class: "teams" }, el("span", { class: "code", style: "background:" + safeColor(lg.color) }, leagueCode(lg.key, lg.name)), el("span", { class: "nm" }, lg.name)),
+        el("div", { class: "meta" }, gameDay(last)),
+        el("div", { class: "meta" }, [roundLabel(last), tn("games", games.length)].filter(Boolean).join(" · "))));
+  }
 
   // ---------- The TV home (ralenti.app/tv): Android TV's Home.kt, screen for screen ----------
   // A rail of leagues on the left, the focused game large at the top over its picture, then a row
@@ -710,9 +1066,17 @@
     var k = roundLabel(items[0][0]) || dayKey(items[0][0].date);
     return items.filter(function (p) { return (roundLabel(p[0]) || dayKey(p[0].date)) === k; });
   }
+  /** An MMA league's row (Clubs.kt): the latest night in the card's order, then the nights before, 15 cards at most. */
+  function nightsRow(items) {
+    var nights = [];
+    items.forEach(function (p) { var n = p[0].event.name; if (nights.indexOf(n) < 0) nights.push(n); });
+    return items.map(function (p, i) { return [p, i]; })
+      .sort(function (a, b) { return nights.indexOf(a[0][0].event.name) - nights.indexOf(b[0][0].event.name) || cardRank(a[0][0]) - cardRank(b[0][0]) || a[1] - b[1]; })
+      .slice(0, 15).map(function (x) { return x[0]; });
+  }
   function byTier(items) {
     return items.map(function (p, i) { return [p, i]; })
-      .sort(function (a, b) { return tierRank(a[0][0]) - tierRank(b[0][0]) || a[1] - b[1]; })
+      .sort(function (a, b) { return tierRank(a[0][0]) - tierRank(b[0][0]) || cardRank(a[0][0]) - cardRank(b[0][0]) || a[1] - b[1]; })
       .map(function (x) { return x[0]; });
   }
   /** Theme.kt vivid: a dark league colour lightened so it shows on the background. */
@@ -724,7 +1088,7 @@
     if (0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2] >= 0.12) return h;
     return "rgb(" + rgb.map(function (v) { return Math.round(v + (255 - v) * 0.3); }).join(",") + ")";
   }
-  var CUPS = ["ucl", "uel", "uecl", "unl"];
+  var CUPS = ["ucl", "uel", "uecl", "unl", "facup", "carabao", "copadelrey", "coppaitalia", "cdf", "pokal"];  // a trophy; UEFA's, then the national cups
   // Theme.kt Crest: not the club's badge, a coloured roundel with its short name, the colour picked
   // from the name as Android does (Java's String.hashCode), so a club has the same colour on both.
   var CREST_PALETTE = ["#E53935", "#1E88E5", "#43A047", "#FB8C00", "#8E24AA", "#00ACC1",
@@ -742,15 +1106,56 @@
       : w.slice(0, 3).map(function (x) { return x.slice(0, 1); }).join("");
     return a.toUpperCase();
   }
-  function crest(name) {
+  /** A team of a match, from the feed: matches[].teams gives its code (« OL », in a cup « ligue1:OL »), the match's
+   *  league's teams its row [code, name, initials, background, text] (the user, 14 Dec 2026: « sigle d'usage et
+   *  pastille A »; the crawler picks the text colour by contrast, so every screen draws the same roundel). */
+  function teamOf(m, side) {
+    var code = m.teams && m.teams[side], lg = leaguesByKey[m.league];
+    // A night has no fighter: its roundel carries the league's code (UFC), not « U33 » from « UFC 335 ».
+    if (isNight(m)) return LEAGUE_CODES[m.league] ? { code: LEAGUE_CODES[m.league], row: null } : null;
+    if (!code) return null;
+    var row = null;
+    if (lg && lg.teams) for (var i = 0; i < lg.teams.length; i++) if (lg.teams[i][0] === code) { row = lg.teams[i]; break; }
+    // A player: the initials of the draw's name for a roundel (« carlos-alcaraz »: CA), like a club's code.
+    if (isTennis(m) || m.event) { var w = code.slice(code.indexOf(":") + 1).split("-"); return { code: (w[0].charAt(0) + (w.length > 1 ? w[w.length - 1].charAt(0) : "")).toUpperCase(), row: row }; }
+    return { code: code.slice(code.indexOf(":") + 1), row: row };
+  }
+  var HEX = /^#[0-9A-Fa-f]{6}$/;
+  function crest(name, team) {
+    var row = team && team.row;
+    if (row && row[2] && HEX.test(row[3] || "") && HEX.test(row[4] || "")) {
+      // The ring is decoration (UX): the club's own colour (row[5]) even when it doesn't contrast; the initials must.
+      var s = String(row[2]), ring = HEX.test(row[5] || "") ? row[5] : row[4];
+      return el("span", { class: "crest pa n" + Math.min(Math.max(s.length, 2), 5), style: "--c:" + row[3] + ";--t:" + row[4] + ";--r:" + ring,
+        "aria-hidden": "true" }, el("span", null, s));
+    }
+    // Not in the clubs' table: the former roundel, with the feed's code rather than letters made from the name.
     var c = CREST_PALETTE[(javaHash(name) & 0x7fffffff) % CREST_PALETTE.length];
-    var light = c === "#FDD835";
-    return el("span", { class: "crest" + (light ? " light" : ""), style: "--c:" + c, "aria-hidden": "true" }, teamAbbrev(name));
+    var light = c === "#FDD835", t = team && team.code ? team.code : teamAbbrev(name);
+    return el("span", { class: "crest" + (light ? " light" : "") + " n" + Math.min(Math.max(t.length, 2), 5), style: "--c:" + c,
+      "aria-hidden": "true" }, el("span", null, t));
   }
   function maxres(id) { return "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg"; }
+  /** « Sans spoilers » (Settings › Lecture): no YouTube thumbnail, title or score, since they often give it away. */
+  function noSpoil() { return prefs.spoilers === "free"; }
+  function teamColor(name) { return CREST_PALETTE[(javaHash(name) & 0x7fffffff) % CREST_PALETTE.length]; }
+  /** In place of a thumbnail, as on Android TV: the league's colour, darkened, and the two teams' badges with « VS ». */
+  function spoilerPic(m) {
+    var lg = leaguesByKey[m.league] || { color: "#445" };
+    return el("div", { class: "nospoil", style: "background-color:" + safeColor(lg.color), "aria-hidden": "true" },
+      isNight(m) ? el("div", { class: "vs" }, crest(m.home, null))
+        : el("div", { class: "vs" }, crest(fullName(m, ord(m)[0]), teamOf(m, ord(m)[0])), el("i", null, awayFirst(m) ? "@" : "VS"), crest(fullName(m, ord(m)[1]), teamOf(m, ord(m)[1]))));
+  }
+  var matchOfVideo = null;
+  function matchOf(id) {
+    if (!matchOfVideo) { matchOfVideo = {}; (feed ? feed.matches : []).forEach(function (m) { m.videos.forEach(function (v) { matchOfVideo[v.id] = m; }); }); }
+    return matchOfVideo[id] || null;
+  }
 
-  function tvShelves() {
-    var leagues = followed(), lk = tvState.league, fmt = tvState.fmt;
+  var TV_ROWS_MAX = 8;
+  function tvShelves(home) {
+    tvState.fmt = null;  // no length filter any more
+    var leagues = followed(), lk = home ? null : tvState.league, fmt = null;
     var inScope = feed.matches.slice().sort(function (a, b) { return b.date - a.date; }).filter(function (m) {
       return (lk ? m.league === lk : prefs.leagues.indexOf(m.league) >= 0) && teamShown(m);
     });
@@ -766,10 +1171,20 @@
     var shelves = [];
     if (!lk) {
       if (leagues.length > 1 && picked.length) shelves.push({ key: "latest", title: t("latest"), items: picked.slice(0, 15), latest: true, showLeague: true });
-      leagues.forEach(function (lg) {
+      // A row per competition that played in the last 7 days (the game's date), in the rail's order; the others keep
+      // their place in the rail only. At most 8 rows: past that, the last row has a tile per remaining competition.
+      var since = Date.now() / 1000 - 7 * 86400, recent = {};
+      inScope.forEach(function (m) { if (m.date >= since) (recent[m.league] = recent[m.league] || []).push(m); });
+      var active = leagues.filter(function (lg) { return recent[lg.key]; });
+      var room = TV_ROWS_MAX - shelves.length, rest = [];
+      if (active.length > room) { rest = active.slice(room - 1); active = active.slice(0, room - 1); }
+      active.forEach(function (lg) {
         shelves.push({ key: lg.key, title: lg.name, league: lg, hidden: hidden[lg.key] || 0,
-          items: byTier(latestRound(picked.filter(function (p) { return p[0].league === lg.key; }))) });
+          items: (function (its) { return lg.sport === "mma" ? nightsRow(its.filter(function (p) { return p[0].event; })) : byTier(latestRound(its)); })(picked.filter(function (p) { return p[0].league === lg.key; })) });
       });
+      if (rest.length) shelves.push({ key: "others", title: t("home_more_t"), items: [],
+        tiles: rest.map(function (lg) { return [lg, recent[lg.key]]; }) });
+      if (!active.length && !rest.length) shelves.resting = true;
     } else {
       var groups = [], byKey = {};
       picked.forEach(function (p) {
@@ -779,7 +1194,7 @@
       });
       groups.forEach(function (k) { shelves.push({ key: k, title: k, league: leaguesByKey[lk], items: byTier(byKey[k]), inLeague: true }); });
     }
-    return { shelves: shelves, counts: counts };
+    return { shelves: shelves, counts: counts, resting: !!shelves.resting };
   }
 
   function tvHomeView() {
@@ -803,25 +1218,30 @@
       backdrop.textContent = ""; heroBox.textContent = "";
       if (!p) return;
       var m = p[0], v = p[1], lg = leaguesByKey[m.league] || { name: m.league, color: "#888" };
-      var img = el("img", { alt: "", src: maxres(v.id) });
-      img.onerror = function () { if (img.src !== thumb(v.id)) img.src = thumb(v.id); };
-      backdrop.appendChild(img);
+      if (!noSpoil()) {
+        var img = el("img", { alt: "", src: maxres(v.id) });
+        img.onerror = function () { if (img.src !== thumb(v.id)) img.src = thumb(v.id); };
+        backdrop.appendChild(img);
+      }
       backdrop.appendChild(el("div", { class: "shade" }));
       var src = source(v.src), blocked = availableIn(v, prefs.country) === false;
       heroBox.appendChild(el("div", { class: "l1" },
         tvState.league ? null : el("span", { class: "lchip", style: "background:" + safeColor(lg.color) }, lg.name),
-        el("span", { class: "when" }, kickLabel(m))));
-      heroBox.appendChild(el("div", { class: "l2" }, crest(m.home), el("span", null, m.home), el("i", null, "VS"), crest(m.away), el("span", null, m.away)));
+        el("span", { class: "when" }, (gameLine(m) ? gameLine(m) + " · " : "") + kickLabel(m))));
+      var o = ord(m);
+      heroBox.appendChild(isNight(m) ? el("div", { class: "l2" }, crest(m.home, null), el("span", null, m.home))
+        : el("div", { class: "l2" }, crest(fullName(m, o[0]), teamOf(m, o[0])), el("span", null, fullName(m, o[0])), el("i", null, awayFirst(m) ? "@" : "VS"),
+        crest(fullName(m, o[1]), teamOf(m, o[1])), el("span", null, fullName(m, o[1]))));
       // Channel, spoken language (a voice and a flag), length: a dot only between two of them (UX).
       var facts = [src.official ? null : el("span", null, src.short || src.name),
         v.lang ? el("span", { class: "lang", title: (feed.languages || {})[v.lang] || v.lang },
           el("span", { class: "voice", html: ICON.voice }), flag(langCountry(v.lang, src.country) || "")) : null,
-        el("span", null, fmtLabel(v.fmt) + (v.dur ? " " + duration(v.dur) : ""))].filter(Boolean);
+        el("span", null, fmtLabel(v.fmt, m, v.dur) + (v.dur ? " " + duration(v.dur) : ""))].filter(Boolean);
       heroBox.appendChild(el("div", { class: "l3" },
         facts.map(function (f, i) { return i ? [el("i", null, "·"), f] : f; }),
-        blocked ? el("span", { class: "pill warn" }, el("span", { class: "ico", html: ICON.lock }), t("not_in", prefs.country || ""))
+        blocked ? el("span", { class: "pill warn" }, el("span", { class: "ico", html: ICON.lock }), notInHere())
           : youtubeOnly(v) ? el("span", { class: "pill" }, t("opens_youtube")) : null,
-        m.videos.length > 1 ? el("span", { class: "muted" }, t("versions_n", m.videos.length)) : null));
+        m.videos.filter(visibleHere).length > 1 ? el("span", { class: "muted" }, t("versions_n", m.videos.filter(visibleHere).length)) : null));
     }
     showHero(hero);
 
@@ -832,39 +1252,36 @@
         el("span", { class: "ic", html: icon }), el("span", { class: "tip", "aria-hidden": "true" }, label));
     }
     var bar = el("div", { class: "tvh-top" },
-      el("div", { class: "tabs" },
-        [[null, "tab_all"], ["short", "tab_short"], ["extended", "tab_extended"], ["condensed", "tab_condensed"]].map(function (f) {
-          if (f[0] && !data.counts[f[0]] && tvState.fmt !== f[0]) return null;
-          return button({ class: "tvh-tab" + (tvState.fmt === f[0] ? " on" : ""), "data-key": "fmt-" + f[0],
-            onclick: function () { tvState.fmt = f[0]; tvState.hero = null; tvSave(); render(); } }, t(f[1]));
-        })),
-      local || !hasVpnOffers() ? null : topBtn("to-vpn-top", ICON.pin,
-        (prefs.country ? prefs.country + " · " : "") + t(vpnState() === "on" ? "vpn_state_on" : "vpn_state_off"),
-        function () { go("#/vpn"); }, vpnState() === "on" ? " hi" : ""),
-      button({ class: "tvh-mode icon-only", "data-key": "mode", role: "switch", "aria-checked": local ? "true" : "false",
-        "aria-label": t("only_here"), onclick: function () { setLocal(!local); } },
-        el("span", { class: local ? "on" : "" }, prefs.country ? [flag(prefs.country), " "] : null, t("only_here_on")),
-        el("span", { class: local ? "" : "on" }, "🌍 " + t("only_here_off")),
-        el("span", { class: "tip", "aria-hidden": "true" }, t(local ? "switch_to_intl" : "switch_to_local"))),
+      el("div", { class: "tabs" }, tvState.league ? null : addLeaguesChip()),
+      spoilerMark("tvh-spoil"), scopeSwitch("tvh-scope"),
       topBtn("sources", ICON.star, t("best_channels"), function () { go("#/sources"); }),
       topBtn("settings", ICON.gear, t("settings"), function () { go("#/settings"); }));
 
-    var rows = el("div", { class: "tvh-rows" });
+    var rows = el("div", { class: "tvh-rows" }, tvState.league ? null : firstBanner());
+    var firstShelf = !tvState.league;
     shelves.forEach(function (s) {
+      if (s.tiles) {
+        rows.appendChild(el("section", { class: "tvh-shelf", "data-shelf": s.key }, el("h2", null, el("b", { style: "background:var(--muted)" }), s.title),
+          el("div", { class: "tvh-row" }, s.tiles.map(function (x) { return tvLeagueTile(x[0], x[1]); }))));
+        return;
+      }
       if (!s.items.length && tvState.league) return;
       var color = s.latest ? "var(--accent)" : vivid(s.league && s.league.color);
       var box = el("section", { class: "tvh-shelf", "data-shelf": s.key },
         el("h2", null, el("b", { style: "background:" + color }), s.title,
-          s.latest ? el("i", { class: "dot" }) : s.league && !s.inLeague ? el("span", { class: "em" }, CUPS.indexOf(s.league.key) >= 0 ? "\uD83C\uDFC6" : sportEmoji(s.league.sport)) : null));
+          s.latest ? el("i", { class: "dot" }) : s.league && !s.inLeague && manySports() ? el("span", { class: "em" }, CUPS.indexOf(s.league.key) >= 0 ? "\uD83C\uDFC6" : sportEmoji(s.league.sport)) : null));
       if (!s.items.length) box.appendChild(s.hidden
         ? el("div", { class: "tvh-note" }, tn("hidden_here", s.hidden),
           button({ class: "btn ghost", "data-key": "intl-" + s.key, onclick: function () { setLocal(false); } }, t("hidden_here_action")))
         : el("div", { class: "tvh-note" }, t("no_highlights", s.title)));
-      else box.appendChild(el("div", { class: "tvh-row" }, s.items.map(function (p) { return tvCard(p[0], p[1], s.showLeague); })));
+      else {
+        var cards = s.items.map(function (p) { return tvCard(p[0], p[1], s.showLeague); });
+        if (firstShelf) { firstShelf = false; var mc = moreLeaguesCard(); if (mc) cards.push(mc); }
+        box.appendChild(el("div", { class: "tvh-row" }, cards));
+      }
       rows.appendChild(box);
     });
-    if (!tvState.league) rows.appendChild(el("div", { class: "tvh-more" },
-      button({ class: "link", "data-key": "more-leagues", onclick: function () { focusOnShow = "preset-" + prefs.preset; go("#/settings"); } }, t("more_leagues"))));
+    if (data.resting) rows.appendChild(el("div", { class: "tvh-note" }, t("home_rest")));
 
     // The focused card: the banner describes it, its row scrolls to it, and the rows put it right under the banner.
     rows.addEventListener("focusin", function (e) {
@@ -872,9 +1289,10 @@
       var shelf = e.target.closest && e.target.closest(".tvh-shelf");
       if (shelf) rows.scrollTop = shelf.offsetTop - rows.offsetTop;
       if (!c) return;
-      var row = c.parentNode, pad = row.firstChild.offsetLeft;
-      if (c.offsetLeft - row.scrollLeft < pad || c.offsetLeft + c.offsetWidth - row.scrollLeft > row.clientWidth - pad)
-        row.scrollLeft = c.offsetLeft - pad;
+      var row = c.parentNode, rr = row.getBoundingClientRect(), cr = c.getBoundingClientRect();
+      var cs = getComputedStyle(row), pad = parseFloat(RTL ? cs.paddingRight : cs.paddingLeft) || 0;
+      if (cr.left < rr.left + pad || cr.right > rr.right - pad)
+        row.scrollLeft += RTL ? cr.right - (rr.right - pad) : cr.left - (rr.left + pad);
       var id = c.getAttribute("data-id");
       if (id !== tvState.hero && byId[id]) { tvState.hero = id; tvSave(); showHero(byId[id]); }
     });
@@ -899,18 +1317,33 @@
     return root;
   }
 
+  /** « Tes autres compétitions »: the code on its colour, the name, the last game's date, then the round and games in 7 days;
+   *  OK opens the competition, as its rail item does. */
+  /** The day of a game, short and without its time: « MAR 8/12 ». */
+  function gameDay(m) { return kickLabel({ date: m.kickoff || m.date }); }
+  function tvLeagueTile(lg, games) {
+    games = games.slice().sort(function (a, b) { return b.date - a.date; });
+    var last = games[0], round = roundLabel(last);
+    return button({ class: "tvc tvl", "data-key": "lt-" + lg.key, onclick: function () {
+        tvState.league = lg.key; tvState.hero = null; tvSave(); render();
+        var c = app.querySelector(".tvc"); if (c) c.focus();
+      } },
+      el("div", { class: "t1" }, el("span", { class: "code", style: "background:" + safeColor(lg.color) }, leagueCode(lg.key, lg.name)), el("span", { class: "nm" }, lg.name)),
+      el("div", { class: "t2" }, gameDay(last)),
+      el("div", { class: "t2" }, [round, tn("games", games.length)].filter(Boolean).join(" · ")));
+  }
   /** A card as on Android TV: the picture with its length (and the league on Derniers matchs), then the teams and one line. */
   function tvCard(m, v, showLeague) {
     var lg = leaguesByKey[m.league] || { name: m.league, color: "#888" };
     var blocked = availableIn(v, prefs.country) === false;
     var src = source(v.src);
-    var line = (src.official ? [] : [src.short || src.name]).concat([kickLabel(m)]).join(" · ");
+    var line = (isTennis(m) ? [roundLabel(m)] : m.event ? [mmaLine(m)] : src.official ? [] : [src.short || src.name]).concat(m.event ? [] : [kickLabel(m)]).join(" · ");
     return button({ class: "tvc", "data-key": "m-" + m.id, "data-id": m.id, onclick: function () { go("#/m/" + encodeURIComponent(m.id)); } },
-      el("div", { class: "pic" }, thumbImg(v.id),
+      el("div", { class: "pic" }, thumbImg(v.id, m),
         showLeague ? el("span", { class: "lchip", style: "background:" + safeColor(lg.color) }, lg.name) : null,
         blocked ? el("span", { class: "lock", html: ICON.lock }) : youtubeOnly(v) ? ytMark() : null,
         v.dur ? el("span", { class: "dur" }, duration(v.dur)) : null),
-      el("div", { class: "t1" }, m.home + " vs " + m.away),
+      el("div", { class: "t1" }, sides(m, " vs ")),
       el("div", { class: "t2" }, line));
   }
 
@@ -934,7 +1367,7 @@
     if (!lg) { page.appendChild(el("p", { class: "muted" }, feed ? view.league : t("loading"))); return page; }
     var all = (lg.teams || []).map(function (x) { return x[0]; });
     var c = clubsOf(lg.key);
-    page.appendChild(el("p", { class: "muted" }, sportEmoji(lg.sport) + " " + lg.name));
+    page.appendChild(el("p", { class: "muted" }, sportEmoji(lg.sport), " " + lg.name));
     page.appendChild(el("div", { class: "team-acts" },
       button({ class: "chip" + (c ? "" : " on"), "data-key": "teams-all", onclick: function () { setClubs(lg.key, null); } }, t("clubs_all")),
       button({ class: "chip" + (c && !c.length ? " on" : ""), "data-key": "teams-none", onclick: function () { setClubs(lg.key, []); } }, t("clubs_none"))));
@@ -954,16 +1387,17 @@
     var lg = leaguesByKey[m.league] || { name: m.league, color: "#888" };
     var blocked = availableIn(v, prefs.country) === false;
     // The league's own channel goes unsaid: the picture and the row already name the league.
-    var meta = source(v.src).official ? [] : [source(v.src).short || source(v.src).name];
+    var tennis = isTennis(m);
+    var meta = gameLine(m) ? [gameLine(m)] : source(v.src).official ? [] : [source(v.src).short || source(v.src).name];
     return button({ class: "card", "data-key": "m-" + m.id, onclick: function () { go("#/m/" + encodeURIComponent(m.id)); } },
       el("div", { class: "thumb" },
-        thumbImg(v.id),
+        thumbImg(v.id, m),
         v.dur ? el("span", { class: "dur" }, duration(v.dur)) : null,
         blocked ? el("span", { class: "lock", html: ICON.lock }) : youtubeOnly(v) ? ytMark() : null),
       el("div", { class: "txt" },
         el("div", { class: "league" }, el("time", { class: "kick" }, kickLabel(m)),
-          showLeague ? el("span", { class: "lcode", title: lg.name }, placeOf(m.league).flag, " " + leagueCode(m.league, lg.name)) : null),
-        el("div", { class: "teams" }, m.home + " – " + m.away),
+          showLeague ? el("span", { class: "lcode", title: lg.name }, tennis ? sportEmoji("tennis") : m.event ? null : placeOf(m.league).flag, (m.event ? "" : " ") + leagueCode(m.league, lg.name)) : null),
+        el("div", { class: "teams" }, sides(m)),
         meta.length ? el("div", { class: "meta" }, meta.join(" · ")) : null));
   }
   /** Only opens in YouTube: YouTube's red play mark in the picture's corner, where the lock goes (Home.kt). */
@@ -971,11 +1405,11 @@
     return el("span", { class: "ytmark", role: "img", "aria-label": t("opens_youtube"), title: t("opens_youtube"), html: ICON.play });
   }
   /** A league's short name on the cards (Home.kt leagueCode). */
-  var LEAGUE_CODES = { nba: "NBA", epl: "PL", laliga: "LL", seriea: "SA", bundesliga: "BL", ligue1: "L1",
+  var LEAGUE_CODES = { nba: "NBA", nhl: "NHL", nfl: "NFL", mlb: "MLB", epl: "PL", laliga: "LL", seriea: "SA", bundesliga: "BL", ligue1: "L1",
     eredivisie: "ED", ligaportugal: "LP", saudi: "SPL", superlig: "SL", proleague: "JPL", gsl: "GSL", j1: "J1", betclicelite: "BE", euroleague: "EL",
     top14: "T14", sixnations: "6N", nationschamp: "NC", ucl: "UCL", uel: "UEL", uecl: "ECL", unl: "UNL",
     thaileague: "T1", vleague: "VL", aseancup: "AFF", ligamx: "MX", mls: "MLS", lpf: "LPF", brasileirao: "BR",
-    championscup: "CC", challengecup: "ChC" };
+    championscup: "CC", challengecup: "ChC", ao: "AO", facup: "FA", carabao: "EFL", copadelrey: "CdR", coppaitalia: "CI", cdf: "CdF", pokal: "DFB", ufc: "UFC", pfl: "PFL", oktagon: "OKT", cagewarriors: "CW" };
   function leagueCode(key, name) { return LEAGUE_CODES[key] || String(name || key).slice(0, 3).toUpperCase(); }
   /** Where "Open in YouTube" goes. A Samsung TV's browser gets YouTube's TV interface: the desktop site
    *  stops there at its cookie window. Return stays inside YouTube; the Tizen app will open the YouTube app. */
@@ -987,6 +1421,7 @@
   function footer() {
     return el("div", { class: "foot" },
       feed ? el("span", null, t("web_updated", ago(feed.generated))) : null,
+      el("a", { href: "../", class: "focusable", lang: "en", translate: "no" }, "ralenti.app"),  // the site: the logo now stays in the app
       el("a", { href: "../", class: "focusable" }, t("web_android")),
       el("a", { href: "https://github.com/atchoupitchou/ralenti", class: "focusable" }, t("web_source")));
   }
@@ -1006,6 +1441,7 @@
     return ytApi;
   }
   function destroyPlayer() {
+    clearTvp();
     if (player.yt && player.yt.destroy) try { player.yt.destroy(); } catch (e) { /* gone */ }
     if (SHELL) toShell({ ralenti: "playing", on: false });
     player = { view: null, yt: null, current: null, list: [], ready: false, wantFull: false };
@@ -1020,13 +1456,12 @@
     var m = findMatch(view.id);
     var root = el("div", { class: "wrap" });
     var lg = m && leaguesByKey[m.league];
-    var stageKey = m && STAGE_KEYS[(m.round || {}).stage];
+    var stageName = m && stageOrCode((m.round || {}).stage);
     // Someone who opens a shared link sees where they are: Ralenti, then the way back (UX, match page).
     root.appendChild(el("div", { class: "bar" },
-      TV || SHELL ? null : el("a", { class: "brand", href: "../" }, el("img", { src: "../assets/logo.svg", alt: "" }), el("span", null, "Ralenti")),
-      TV || SHELL ? null : el("span", { class: "sep" }),
       button({ class: "icon-btn", "aria-label": t("back"), "data-key": "back", html: ICON.back, onclick: back }),
-      el("span", { class: "crumb" }, el("b", null, lg ? lg.name : ""), stageKey ? el("span", null, " · " + t(stageKey)) : null)));
+      el("span", { class: "crumb" }, el("b", null, lg ? lg.name : ""),
+        m && gameLine(m, true) ? el("span", null, " · " + gameLine(m, true)) : stageName ? el("span", null, " · " + stageName) : null)));
     if (!m) {
       root.appendChild(el("div", { class: "empty" }, feed ? t("no_highlights", "") : (feedError ? t("feed_error", feedError) : t("loading"))));
       return root;
@@ -1049,10 +1484,412 @@
       el("a", { href: "../" }, "Ralenti"), " · " + t("web_tagline") + " · " + t("web_free_line") + " · ",
       el("a", { href: "../#installer" }, t("web_install_tv"))));
     if (first) startPlayer(stage, first);
-    else if (availableIn(player.current, prefs.country) === false) showPoster(stage, player.current, t("web_blocked_here", countryName(prefs.country)), false, true);
+    else if (availableIn(player.current, prefs.country) === false) showPoster(stage, player.current, notInHere(), false, true);
     else { var yo = youtubeOnly(player.current); showPoster(stage, player.current, yo ? t("web_only_yt", source(player.current.src).name) : t("web_none_here"), yo); }
     renderGameSide();
     return root;
+  }
+
+  // ---------- TV: a game's versions (MatchScreen.kt), then the full-screen player ----------
+
+  var tvOpenedAt = 0;
+  /** Every version of one game, best first for this user, with where each plays. OK plays one full
+   *  screen; a version only YouTube may show opens there. */
+  function tvMatchView() {
+    var m = findMatch(view.id);
+    var root = el("div", { class: "tvm" });
+    if (!m) {
+      root.appendChild(el("div", { class: "tvh-empty" }, el("p", null, feed ? t("no_highlights", "") : feedError ? t("feed_error", feedError) : t("loading"))));
+      return root;
+    }
+    tvOpenedAt = Date.now();
+    tvPrepare(ranked(m).filter(function (x) { return triable(x) && visibleHere(x); })[0]);
+    var lg = leaguesByKey[m.league] || { name: m.league, color: "#888" };
+    // Local: only what plays here, as on Android TV (the count too).
+    var list = ranked(m).filter(visibleHere);
+    var top = list[0] || ranked(m)[0];
+    var bd = el("div", { class: "tvm-bd" });
+    if (top && !noSpoil()) {
+      var img = el("img", { alt: "", src: maxres(top.id) });
+      img.onerror = function () { if (img.src !== thumb(top.id)) img.src = thumb(top.id); };
+      bd.appendChild(img);
+    }
+    bd.appendChild(el("div", { class: "shade" }));
+    var d = new Date((m.event && m.kickoff || m.date) * 1000), day;  // MMA: the night's day
+    try { day = d.toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long", year: "numeric" }); } catch (e) { day = d.toDateString(); }
+    var head = el("div", { class: "tvm-head" }, bd,
+      el("div", { class: "tvm-id" },
+        el("div", { class: "l1" }, el("span", { class: "lchip", style: "background:" + safeColor(lg.color) }, lg.name),
+          el("span", { class: "when" }, CUPS.indexOf(lg.key) >= 0 ? "\uD83C\uDFC6" : sportEmoji(lg.sport), "  " + day + (gameLine(m) ? " · " + gameLine(m) : ""))),
+        drawnSides(m).map(function (i) { return el("div", { class: "tm" }, crest(fullName(m, i), teamOf(m, i)), el("span", null, fullName(m, i)), m.score && !noSpoil() ? el("b", null, scoreOf(m, i)) : null); }),
+        el("div", { class: "n" }, tn("match_versions", list.length))));
+    root.appendChild(head);
+    var rows = el("div", { class: "tvm-rows" });
+    list.forEach(function (v, i) {
+      var src = source(v.src), a = availableIn(v, prefs.country);
+      var langName = (feed.languages || {})[v.lang] || String(v.lang || "").toUpperCase();
+      rows.appendChild(button({ class: "tvm-row", "data-key": "v-" + v.id, onclick: function () { tvPlay(m, v); }, onfocus: function () { tvCueSoon(v); } },
+        el("div", { class: "pic" }, thumbImg(v.id, m), v.dur ? el("span", { class: "dur" }, duration(v.dur)) : null),
+        el("div", { class: "txt" },
+          el("div", { class: "nm" }, flag(src.country), el("span", null, src.name || v.src),
+            i === 0 && list.length > 1 && a !== false ? el("span", { class: "pill best" }, "★ " + t("best_for_you")) : null,
+            src.official ? el("span", { class: "pill" }, t("official")) : null),
+          el("div", { class: "pills" }, el("span", { class: "pill" }, langName), el("span", { class: "pill" }, fmtLabel(v.fmt, m, v.dur)),
+            el("span", { class: "pill" }, t("posted", ago(v.published))),
+            viewsLabel(v) ? el("span", { class: "pill" }, viewsLabel(v)) : null,
+            !triable(v) ? el("span", { class: "pill" }, t("opens_youtube")) : null),
+          a === false ? el("div", null, el("span", { class: "pill warn" }, el("span", { class: "ico", html: ICON.lock }),
+              notInHere(), whereAvailable(v)))
+            : a === true ? el("div", { class: "ok" }, t("available_here")) : null,
+          noSpoil() ? null : el("div", { class: "ti" }, v.title || ""))));
+    });
+    // « Mon pays »: the versions kept for other countries, in one line (Android TV, 3b238d0; UX « retirer », 15 Dec).
+    var hiddenN = m.videos.length - list.length;
+    if (hiddenN > 0) rows.appendChild(el("div", { class: "tvh-note tvm-hidden" }, tn("versions_elsewhere", hiddenN),
+      button({ class: "btn ghost", "data-key": "to-vpn-hidden", onclick: function () { go("#/vpn"); } }, t("see_other_country") + FWD)));
+    root.appendChild(rows);
+    return root;
+  }
+  /** " · disponible dans : 🇫🇷 🇧🇪 +3" (Strings.kt whereAvailable). */
+  function whereAvailable(v) {
+    var a = v.region && v.region.allowed;
+    if (!a) return null;
+    if (!a.length) return " · " + t("nowhere");
+    if (a.length === 1) return [" · ", tWith("available_only", [flag(a[0])])];
+    return [" · ", tWith("available_in", a.slice(0, 8).map(function (c, i) { return [i ? " " : "", flag(c)]; })), a.length > 8 ? " +" + (a.length - 8) : ""];
+  }
+  /** OK on a version: the built-in player, or YouTube when the channel allows only YouTube. The OK
+   *  that opened the page may come twice: nothing for a second (MatchScreen.kt). */
+  function tvPlay(m, v) {
+    if (Date.now() - tvOpenedAt < 1000) return;
+    if (!triable(v)) {
+      // The channel's name when the feed knows it, as on the « Voir sur YouTube » poster.
+      var src = feed && feed.sources && feed.sources[v.src];
+      toast(src && src.name ? t("player_fallback", src.name) : t("player_opening"));
+      toYouTube(v.id); return;
+    }
+    // Started here, inside the key press: a TV browser lets a video start only close to one (UX, Tizen 10).
+    tvStart(m, v, true);
+    go("#/m/" + encodeURIComponent(m.id) + "/p/" + encodeURIComponent(v.id));
+  }
+  /** The full-screen player lives outside the pages, made once and kept: re-creating YouTube's frame
+   *  for each video took longer than a TV browser keeps a key press valid, so nothing started alone. */
+  var tvHost = null;
+  function tvHostStage(cue) {
+    if (!tvHost) {
+      tvHost = el("div", { class: "tvp", id: "tvp-host" });
+      var stage = el("div", { class: "stage tvp-stage", id: "stage" });
+      tvHost.appendChild(stage);
+      document.body.appendChild(tvHost);
+      startPlayer(stage, null, cue);
+      player.cued = cue ? cue.id : null;
+    }
+    return tvHost.firstChild;
+  }
+  /** The kept player never got ready (UX, Tizen 10: "Loading…" for good): a new one for this video. */
+  function tvRebuild(v) {
+    var stage = tvHostStage();
+    if (player.yt && player.yt.destroy) try { player.yt.destroy(); } catch (e) { /* gone */ }
+    player.yt = null; player.ready = false; player.pending = null; player.cued = null;
+    player.rebuilt = (player.rebuilt || 0) + 1;
+    startPlayer(stage, v);
+    var m = findMatch(player.view); if (m) tvPlayerChrome(stage, m, v);
+    // Without a key press it will likely wait for one: say so now (gone as soon as it plays).
+    stage.classList.add("needs-ok");
+  }
+  function tvAlive() { var f = document.getElementById("yt"); return !!(player.yt && player.ready && f && f.tagName === "IFRAME" && tvHost && tvHost.contains(f)); }
+  /** Made while the versions page shows, so OK finds it ready. */
+  function tvPrepare(cue) {
+    if (!TV) return;
+    var had = !!tvHost;
+    tvHostStage(cue);
+    if (had && cue) tvCue(cue);
+  }
+  /** Cues v in the kept player while it waits off screen. */
+  function tvCue(v) {
+    if (!v || !tvAlive() || !tvOff() || player.cued === v.id || !triable(v)) return;
+    tvPreload(v.id);
+  }
+  /** Loads id muted in the kept player and holds it at the start (paused if the browser lets it play). */
+  function tvPreload(id) {
+    try { player.yt.mute(); player.yt.loadVideoById(id); player.cued = id; } catch (e) { /* not now */ }
+  }
+  /** A preloaded video that started by itself, off screen or behind what's next: held at the start. */
+  function tvHolding() { return tvOff() || !!(tvp && tvp.ended); }
+  var tvCueTimer = null;
+  function tvCueSoon(v) { clearTimeout(tvCueTimer); tvCueTimer = setTimeout(function () { tvCue(v); }, 250); }
+  /** Plays v full screen; gesture: called from the key press itself. */
+  function tvStart(m, v, gesture) {
+    var stage = tvHostStage();
+    if (!tvAlive() && !stage.querySelector("iframe, #yt")) { player.yt = null; player.ready = false; startPlayer(stage, null); }
+    player.view = m.id;
+    player.list = ranked(m).filter(function (x) { return triable(x); });
+    player.current = v;
+    player.infoEl = player.listEl = null;
+    player.stageEl = stage;
+    player.needsSound = false; player.userPaused = false;
+    stage.classList.remove("needs-ok", "paused", "muted");
+    tvHost.classList.add("on");
+    tvPlayerChrome(stage, m, v);
+    if (tvAlive()) {
+      var p = player.yt;
+      // With a key press the sound is allowed; else muted, which browsers allow (unmuted once it plays).
+      // Preloaded already: play, which starts at once; else load. Started muted (always allowed), the
+      // sound given in the same key press, as OK on 🔇 does (UX, 7th test: unmuted first, it stayed muted).
+      var st = p.getPlayerState ? p.getPlayerState() : -1;
+      p.mute();
+      if (player.cued === v.id && st !== 0 && st !== 1) p.playVideo(); else p.loadVideoById(v.id);
+      player.cued = null;
+      if (gesture || tvSoundOk) p.unMute();
+      startWatch(p, stage);
+    } else {
+      player.pending = v.id;  // played when the frame is ready
+      clearTimeout(player.readyTimer);
+      player.readyTimer = setTimeout(function () { if (!player.ready && player.current === v && !tvOff()) tvRebuild(v); }, 4000);
+    }
+  }
+  function tvStop() {
+    if (!tvHost) return;
+    player.cued = null;
+    clearTimeout(player.readyTimer);
+    tvHost.classList.remove("on");
+    clearTvp();
+    player.pending = null;
+    clearTimeout(player.watch);
+    if (tvAlive()) try { player.yt.stopVideo(); } catch (e) { /* gone */ }
+  }
+  /** The kept player is off screen: nothing may start it again. */
+  function tvOff() { return TV && tvHost && !tvHost.classList.contains("on"); }
+  function toYouTube(id) {
+    if (SHELL) { toShell({ ralenti: "youtube", id: id }); return; }
+    location.href = ytUrl(id);
+  }
+  /** The full-screen player: OK pauses, ◀ ▶ seek, Back returns to the versions. At the end, back too. */
+  function tvPlayerView() {
+    var m = findMatch(view.id);
+    var root = el("div", { class: "tvp" });
+    var v = m && m.videos.filter(function (x) { return x.id === view.vid; })[0];
+    if (!v) { root.appendChild(el("div", { class: "tvh-empty" }, el("p", null, feed ? t("no_highlights", "") : t("loading")))); return root; }
+    // Already started by the OK (or by what's next): the page under it is only a black placeholder.
+    if (!(tvp && tvp.v === v && player.current === v && tvHost && tvHost.classList.contains("on"))) tvStart(m, v, false);
+    root.classList.add("tvp-ph");
+    return root;
+  }
+
+  // ---------- TV: the best channels per league (Sources.kt), the home's star ----------
+
+  var MEDALS = ["#FFC94D", "#CFD8DC", "#D7A15E"];
+  var srcLang = null;
+  /** "Which channel has the best highlights?", per league, in the chosen language: covered games,
+   *  then the user's length, then speed (Ranking.bestSources). OK opens the channel on YouTube. */
+  function tvSourcesView() {
+    var root = el("div", { class: "tvsrc" });
+    if (!feed) { root.appendChild(el("p", { class: "muted" }, t("loading"))); return root; }
+    var lang = srcLang || favLang(), langs = feed.languages || {}, stats = feed.stats || [];
+    root.appendChild(el("h1", null, t("best_channels")));
+    root.appendChild(el("p", { class: "h" }, t("sources_h")));
+    root.appendChild(el("div", { class: "langs" }, Object.keys(langs).map(function (code) {
+      return button({ class: "chip" + (code === lang ? " on" : ""), "data-key": "sl-" + code,
+        onclick: function () { srcLang = code; render(); } }, code === lang ? "\u2713 " + langs[code] : langs[code]);
+    })));
+    var order = function (k) { var i = prefs.leagues.indexOf(k); return i < 0 ? 99 : i; };
+    feed.leagues.slice().sort(function (a, b) { return order(a.key) - order(b.key); }).forEach(function (lg) {
+      var ranked = stats.filter(function (s) { return s.league === lg.key && s.lang === lang; })
+        .sort(function (a, b) { return sourceScore(b) - sourceScore(a); });
+      root.appendChild(el("h2", null, el("i", { style: "background:" + vivid(lg.color) }), el("span", null, lg.name),
+        el("span", { class: "em" }, CUPS.indexOf(lg.key) >= 0 ? "🏆" : sportEmoji(lg.sport))));
+      if (!ranked.length) {
+        var seen = {}, others = stats.filter(function (s) { return s.league === lg.key; })
+          .sort(function (a, b) { return sourceScore(b) - sourceScore(a); })
+          .map(function (s) { return s.lang; }).filter(function (l) { return !seen[l] && (seen[l] = 1); }).slice(0, 3)
+          .map(function (l) { return langs[l] || l; });
+        root.appendChild(el("p", { class: "none" }, t("no_channel_in", langs[lang] || lang) + (others.length ? " " + t("available_langs", others.join(", ")) : "")));
+      }
+      ranked.slice(0, 4).forEach(function (s, i) {
+        var src = source(s.src), fm = s.formats || {}, main = null;
+        for (var f in fm) if (main === null || fm[f] > fm[main]) main = f;
+        root.appendChild(button({ class: "tvsrc-row", "data-key": "src-" + lg.key + "-" + s.src + "-" + s.lang,
+          onclick: function () { if (src.channel) location.href = "https://www.youtube.com/channel/" + encodeURIComponent(src.channel) + "/videos"; } },
+          el("span", { class: "rank", style: i < 3 ? "background:" + MEDALS[i] + ";color:var(--bg)" : null }, String(i + 1)),
+          el("div", { class: "txt" },
+            el("div", { class: "nm" }, flag(s.country), el("b", null, src.name || s.src), el("span", { class: "c" }, countryName(s.country)),
+              src.official ? el("span", { class: "pill" }, t("official")) : null),
+            el("div", { class: "facts" }, [s.medianDur ? "~" + duration(s.medianDur) : null,
+              main ? t("mostly", fmtLabel(main, { league: lg.key }, s.medianDur)) : null,
+              (s.medianDelayH || 0) < 0.5 ? t("first_to_post") : t("after_first", String(s.medianDelayH))].filter(Boolean).join("  ·  "))),
+          el("div", { class: "cov" }, el("b", null, t("games_of", s.matches, s.of)),
+            el("i", { class: "fbar" }, el("i", { style: "width:" + Math.round(Math.max(0, Math.min(1, s.coverage || 0)) * 100) + "%" })))));
+      });
+    });
+    return root;
+  }
+
+  // ---------- TV player controls (PlayerScreen.kt): Ralenti's bar, seeking that speeds up, what's next ----------
+
+  var tvp = null, tvChained = false, tvListFromApp = false, tvSoundOk = false;  // chained: playing what came next, Back goes home (App.kt)  // { m, v, stage, ctl, bar, fill, time, icon, pos, dur, scrub, run, lastSeek, seekTimer, hideTimer, tick, started, ended, next, left }
+  /** Ralenti's own bar over the video, a cover until the first frame (no spoiling title card), and
+   *  at the end the next game of the league with a countdown. */
+  function tvPlayerChrome(stage, m, v) {
+    clearTvp();
+    var tvKeysEl;
+    var cover = el("div", { class: "tvp-cover" }, el("img", { src: "../assets/logo.svg", alt: "" }),
+      el("b", null, fullSides(m)), el("span", null, t("player_loading")));
+    var icon = el("span", { class: "pp" });
+    // Muted by the browser's rule: in our bar, not over YouTube's title.
+    var sndEl = el("span", { class: "snd" }, t("web_ok_for_sound"));
+    var fill = el("i"), bar = el("div", { class: "prog" }, fill), time = el("span", { class: "time" });
+    var src = source(v.src);
+    var ctl = el("div", { class: "tvp-ctl" },
+      el("div", { class: "row" }, icon, el("b", { class: "ti" }, fullSides(m)), sndEl, el("span", { class: "src" }, src.short || src.name)),
+      bar, el("div", { class: "row" }, time, tvKeysEl = el("span", { class: "keys" }, t("web_player_keys"))));
+    stage.appendChild(cover); stage.appendChild(ctl);
+    tvp = { keys: tvKeysEl, snd: sndEl, m: m, v: v, stage: stage, ctl: ctl, bar: bar, fill: fill, time: time, icon: icon, cover: cover,
+      at: Date.now(), pos: 0, dur: v.dur || 0, scrub: null, run: 0, lastSeek: 0, started: false, ended: false };
+    tvp.tick = setInterval(tvpUpdate, 500);
+    tvpShow();
+  }
+  function clearTvp() {
+    if (!tvp) return;
+    clearInterval(tvp.tick); clearInterval(tvp.count); clearTimeout(tvp.hideTimer); clearTimeout(tvp.seekTimer); clearTimeout(tvp.stall);
+    [tvp.cover, tvp.ctl, tvp.card].forEach(function (x) { if (x && x.parentNode) x.remove(); });
+    tvp = null;
+  }
+  function tvpPlaying() { var p = player.yt; return !!(p && p.getPlayerState && p.getPlayerState() === 1); }
+  function tvpUpdate() {
+    if (!tvp) return;
+    var p = player.yt;
+    if (p && p.getCurrentTime) {
+      tvp.pos = p.getCurrentTime() || 0;
+      var d = p.getDuration && p.getDuration(); if (d > 0) tvp.dur = d;
+      // The cover goes at the first frame; if the browser waits for an OK, the cover says so (UX:
+      // YouTube's own start screen showed through).
+      if (!tvp.started && tvpPlaying() && tvp.pos > 0) tvp.started = true;
+      if (!tvp.started && Date.now() - tvp.at > 2500 && !tvpPlaying()) tvp.stage.classList.add("needs-ok");
+      // The cover only until YouTube shows its player for this video; then YouTube's player as it is.
+      var st0 = p.getPlayerState ? p.getPlayerState() : -1;
+      if (tvp.cover.parentNode && (tvp.started || st0 !== -1 || tvp.stage.classList.contains("needs-ok"))) tvp.cover.remove();
+    }
+    // Test builds: what the player says, on the cover, for the reports from the TVs.
+    if (window.RALENTI_TEST && tvp.cover.parentNode) {
+      var dg = tvp.cover.querySelector(".dg") || tvp.cover.appendChild(el("i", { class: "dg" }));
+      dg.textContent = "api " + (window.YT && window.YT.Player ? "✓" : "✗") + " · ready " + (player.ready ? "✓" : "✗") + " · state " + (p && p.getPlayerState ? p.getPlayerState() : "–")
+        + " · muted " + (p && p.isMuted ? (p.isMuted() ? "✓" : "✗") : "–") + " · rebuilt " + (player.rebuilt || 0) + " · " + Math.round((Date.now() - tvp.at) / 1000) + " s";
+    }
+    var at = tvp.scrub != null ? tvp.scrub : tvp.pos;
+    tvp.fill.style.width = (tvp.dur > 0 ? Math.max(0, Math.min(1, at / tvp.dur)) * 100 : 0) + "%";
+    tvp.time.textContent = (duration(Math.floor(at)) || "0:00") + " / " + duration(Math.floor(tvp.dur));
+    tvp.ctl.classList.toggle("seeking", tvp.scrub != null);
+    tvp.icon.className = "pp" + (tvpPlaying() ? " on" : "");
+    // Paused, OK plays (Android TV, 0.16.0-test.2).
+    var keys = t(tvp.stage.classList.contains("needs-ok") ? "web_ok_to_start" : tvpPlaying() || !tvp.started ? "web_player_keys" : "web_player_keys_paused");
+    if (tvp.keys.textContent !== keys) tvp.keys.textContent = keys;
+    if (!tvpPlaying()) tvp.ctl.classList.add("show");
+    // The keys always reach the app: the shield takes the focus back from wherever it went.
+    var sh = tvp.stage.querySelector(".shield"), ae = document.activeElement;
+    if (sh && ae !== sh && view.name === "play" && !tvp.stage.querySelector(".poster")) sh.focus({ preventScroll: true });
+    var st = p && p.getPlayerState ? p.getPlayerState() : -1;
+    // YouTube shows its title and a big sign while paused, buffering or seeking: covered by ours.
+    var muted = !!(player.needsSound && tvp.started && st === 1 && !tvp.ended);
+    tvp.ctl.classList.toggle("snd", muted);
+    if (muted) tvp.ctl.classList.add("show");
+    // Muted 5 s with no key: only the pill stays, so the bar doesn't sit on the video's lower third (UX).
+    if (!muted) tvp.mutedAt = 0; else if (!tvp.mutedAt) tvp.mutedAt = Date.now();
+    var quiet = Date.now() - Math.max(tvp.mutedAt || 0, tvp.keyAt || 0);
+    tvp.ctl.classList.toggle("mini", muted && quiet > 5000 && tvp.scrub == null);
+  }
+  /** Any key shows the bar; it hides 3 s later while playing. */
+  function tvpShow() {
+    if (!tvp) return;
+    tvp.keyAt = Date.now();
+    tvp.ctl.classList.add("show");
+    clearTimeout(tvp.hideTimer);
+    tvp.hideTimer = setTimeout(function () { if (tvp && tvpPlaying() && tvp.scrub == null && !tvp.ctl.classList.contains("snd")) { tvp.ctl.classList.remove("show"); tvpUpdate(); } }, 3000);
+    tvpUpdate();
+  }
+  /** 10 s a press; 20 s from the 4th quick press; 30 s from the 7th or while held. The bar moves at
+   *  once; YouTube gets one seek when the presses stop (PlayerScreen.kt nudge). */
+  function tvpSeek(dir, held) {
+    if (!tvp) return;
+    var now = Date.now();
+    tvp.run = now - tvp.lastSeek < 700 ? tvp.run + 1 : 0;
+    tvp.lastSeek = now; tvp.seekDir = dir;
+    var step = held || tvp.run >= 6 ? 30 : tvp.run >= 3 ? 20 : 10;
+    var end = tvp.dur > 1 ? tvp.dur - 1 : 1e9;
+    tvp.scrub = Math.max(0, Math.min(end, (tvp.scrub != null ? tvp.scrub : tvp.pos) + dir * step));
+    tvpShow();
+    clearTimeout(tvp.seekTimer);
+    tvp.seekTimer = setTimeout(function () {
+      if (!tvp) return;
+      var target = tvp.scrub, p = player.yt;
+      if (p && p.seekTo) p.seekTo(target, true);
+      tvp.pos = target;
+      tvp.seekTimer = setTimeout(function () { if (tvp && tvp.scrub === target) { tvp.scrub = null; tvpShow(); } }, 1500);
+    }, 450);
+  }
+  /** The previous game of the same league, in a version the player can show; same channel and length
+   *  when that game has it (App.kt nextAfter). */
+  function nextAfter(m, v) {
+    var later = feed.matches.filter(function (x) { return x.league === m.league; });
+    later = later.slice(later.indexOf(m) + 1);
+    for (var i = 0; i < later.length; i++) {
+      var ok = ranked(later[i], v.fmt).filter(function (x) { return availableIn(x, prefs.country) !== false && triable(x) && visibleHere(x); });
+      var pick = ok.filter(function (x) { return x.src === v.src && x.fmt === v.fmt; })[0] || ok[0];
+      if (pick) return [later[i], pick];
+    }
+    return null;
+  }
+  /** The end: what's next, covering YouTube's end screen, then it plays after 6 s; else back to the list. */
+  function tvpEnded() {
+    if (!tvp || tvp.ended) return;
+    var n = nextAfter(tvp.m, tvp.v);
+    if (!n) { back(); return; }
+    tvp.ended = true; tvp.next = n; tvp.left = 6;
+    var src = source(n[1].src);
+    var fill = el("i"), left = el("span", { class: "in" }, t("up_next_in", tvp.left));
+    var card = el("div", { class: "tvp-next" }, el("span", { class: "k" }, t("up_next")),
+      el("b", null, n[0].home + " – " + n[0].away),
+      el("span", { class: "m" }, [src.short || src.name, n[1].dur ? duration(n[1].dur) : null].filter(Boolean).join(" · ")),
+      el("div", { class: "prog" }, fill), left, el("span", { class: "m" }, t("up_next_keys")));
+    tvp.stage.appendChild(card);
+    tvp.card = card;
+    if (tvAlive()) tvPreload(n[1].id);
+    tvp.endedAt = Date.now();
+    tvp.count = setInterval(function () {
+      if (!tvp) return;
+      tvp.left--;
+      fill.style.width = (6 - tvp.left) / 6 * 100 + "%";
+      left.textContent = t("up_next_in", Math.max(0, tvp.left));
+      if (tvp.left <= 0) tvpGoNext();
+    }, 1000);
+  }
+  function tvpGoNext(gesture) {
+    if (!tvp || !tvp.next) return;
+    var n = tvp.next;
+    clearTvp();
+    tvChained = true;
+    tvStart(n[0], n[1], !!gesture);
+    // In place of this one: Back from the next game returns to the list it came from.
+    location.replace("#/m/" + encodeURIComponent(n[0].id) + "/p/" + encodeURIComponent(n[1].id));
+  }
+  /** The remote on the full-screen player. True when the key was used. */
+  function tvpKey(e, code, k) {
+    if (!tvp) return false;
+    var ok = code === 13 || k === "Enter" || code === 415 || code === 10252 || k === "MediaPlayPause" || k === " ";
+    if (tvp.ended) {
+      if (ok) { if (Date.now() - tvp.endedAt > 400) tvpGoNext(true); e.preventDefault(); return true; }
+      return !(BACK_KEYS[code] || k === "GoBack" || k === "BrowserBack");
+    }
+    var now = Date.now();
+    if (ok) {
+      tvpShow();
+      // A remote that repeats OK must not pause and resume at once.
+      if (now - (tvp.lastToggle || 0) > 400) { tvp.lastToggle = now; togglePlay(); }
+      e.preventDefault(); return true;
+    }
+    if (code === 37 || code === 412 || k === "ArrowLeft") { tvpSeek(-1, e.repeat); e.preventDefault(); return true; }
+    if (code === 39 || code === 417 || k === "ArrowRight") { tvpSeek(1, e.repeat); e.preventDefault(); return true; }
+    if (code === 38 || code === 40) { tvpShow(); e.preventDefault(); return true; }
+    return false;
   }
 
   /** The title, actions and versions: redrawn without touching the player. */
@@ -1067,22 +1904,22 @@
     var lg = leaguesByKey[m.league];
     var seen = m.videos.filter(function (v) { return availableIn(v, prefs.country) !== false; }).length;
     add(info, [
-      el("div", { class: "ctx" }, (lg ? lg.name + " · " : "") + roundLabel(m)),
-      el("h1", null, el("span", null, m.home), m.score ? el("b", { class: "score" }, m.score.home + " – " + m.score.away) : el("span", { class: "vs" }, "–"), el("span", null, m.away)),
+      el("div", { class: "ctx" }, (lg ? lg.name + " · " : "") + (gameLine(m, true) || roundLabel(m))),
+      isNight(m) ? el("h1", null, el("span", null, m.home)) : el("h1", null, el("span", null, fullName(m, ord(m)[0])), m.score && !noSpoil() ? el("b", { class: "score" }, scoreLine(m, " – ")) : el("span", { class: "vs" }, awayFirst(m) ? "@" : m.event ? "vs" : "–"), el("span", null, fullName(m, ord(m)[1]))),
       el("div", { class: "sub" }, el("time", null, longWhen(m)),
         " · " + (m.videos.length > 1 ? t("versions_n", m.videos.length) : t("web_one_version"))
-        + (prefs.country && m.videos.length > 1 && seen && seen < m.videos.length
-          ? ", " + (seen === 1 ? t("web_visible_one", countryName(prefs.country)) : t("web_visible_n", seen, countryName(prefs.country))) : "")),
+        + (inPlace() && m.videos.length > 1 && seen && seen < m.videos.length
+          ? ", " + (seen === 1 ? t("web_visible_one", inPlace()) : t("web_visible_n", seen, inPlace())) : "")),
       noneHere && (hasVpnOffers() || vpnState() === "on") ? el("div", { class: "vpn-note" },
-        el("span", null, t("web_vpn_all_blocked", countryName(prefs.country))),
+        el("span", null, inPlace() ? t("web_none_in", inPlace()) : t("web_none_here")),
         button({ class: "btn ghost", "data-key": "to-vpn", onclick: function () { go("#/vpn"); } },
           vpnState() === "on" ? t("vpn_change_country") : t("vpn_headline"))) : null,
-      // Share first; no Open on YouTube among the actions (the player has its own link) (UX).
+      // Share first; no Open on YouTube among the actions (the player has its own link), no full screen
+      // (the player has its own; ours trapped the iPhone home-screen app, the user 14 Dec) (UX).
       // On a TV, as before: only YouTube, for the TVs that hand videos to their YouTube app.
       TV ? (playing ? el("div", { class: "actions" }, el("a", { class: "btn ghost focusable", "data-key": "yt", href: ytUrl(cur.id), rel: "noopener" }, t("web_open_youtube"))) : null)
       : el("div", { class: "actions" },
         canShare() ? button({ class: "btn", "data-key": "share", onclick: function () { share(m); } }, t("web_share")) : null,
-        noneHere ? null : button({ class: "btn ghost", "data-key": "full", onclick: fullscreen }, t("web_fullscreen")),
         button({ class: "btn" + (canShare() ? " ghost" : ""), "data-key": "copy", onclick: function () { copyLink(m); } }, t("web_copy_link"))),
       TV && playing ? el("div", { class: "hint" }, t("web_remote")) : null
     ]);
@@ -1091,34 +1928,29 @@
       var src = source(v.src), a = availableIn(v, prefs.country);
       return button({ class: "version" + (v.id === cur.id ? " on" : ""), "data-key": "v-" + v.id,
         onclick: function () { switchTo(v); } },
-        el("div", { class: "thumb" }, thumbImg(v.id),
+        el("div", { class: "thumb" }, thumbImg(v.id, m),
           v.dur ? el("span", { class: "dur" }, duration(v.dur)) : null),
         el("div", { class: "txt" },
           el("div", { class: "name" }, flag(src.country), " " + (src.short || src.name),
             i === 0 && player.list.length > 1 && a !== false && triable(v) ? el("span", { class: "badge" }, t("best_for_you")) : null),
-          el("div", { class: "meta" }, flag(langCountry(v.lang, src.country)), " · " + fmtLabel(v.fmt) + " · " + ago(v.published)),
-          a === false ? el("div", { class: "blocked" }, "🔒 ", onlyFrom(v) ? tWith("blocked_only", onlyFrom(v)) : t("not_in", countryName(prefs.country))) : null,
+          el("div", { class: "meta" }, flag(langCountry(v.lang, src.country)), " · " + fmtLabel(v.fmt, m, v.dur) + " · " + ago(v.published) + (viewsLabel(v) ? " · " + viewsLabel(v) : "")),
+          a === false ? el("div", { class: "blocked" }, "🔒 ", notInHere(), whereAvailable(v)) : null,
           youtubeOnly(v) ? el("div", { class: "yt-note" }, t("opens_youtube")) : null));
     }));
     // Local: the versions kept for other countries are not listed; say which, and where they play (UX).
     var hidden = player.list.length < m.videos.length ? ranked(m).filter(function (v) { return !visibleHere(v); }) : [];
+    // Only how many, not which: « Partout » lists them with their lock and countries (UX, 15 Dec: « retirer »).
     if (hidden.length) list.appendChild(el("div", { class: "hidden-versions" },
-      el("b", null, el("span", { class: "ico", html: ICON.lock }), hidden.length === 1 ? t("web_hidden_one", countryName(prefs.country))
-        : t("web_hidden_n", hidden.length, countryName(prefs.country))),
-      el("ul", null, hidden.map(function (v) {
-        var a = (v.region && v.region.allowed) || [];
-        return el("li", null, [source(v.src).short || source(v.src).name, fmtLabel(v.fmt).toLowerCase() + (v.dur ? " " + duration(v.dur) : "")]
-          .concat(a.length && a.length <= 3 ? [a.map(countryName).join(", ")] : []).join(" · "));
-      })),
-      hasVpnOffers() ? button({ class: "link", "data-key": "to-vpn-hidden", onclick: function () { go("#/vpn"); } }, t("vpn_headline") + " →") : null));
+      el("p", null, tn("versions_elsewhere", hidden.length)),
+      button({ class: "link", "data-key": "to-vpn-hidden", onclick: function () { go("#/vpn"); } }, t("see_other_country") + FWD)));
   }
 
   /** "Mardi 8 décembre, 21:00": the day in full, and the time when we know it. */
   function longWhen(m) {
     var d = new Date((m.kickoff || m.date) * 1000), s = "";
-    try { s = d.toLocaleDateString(UI, { weekday: "long", day: "numeric", month: "long" }); } catch (e) { s = d.toDateString(); }
+    try { s = d.toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long" }); } catch (e) { s = d.toDateString(); }
     s = s.charAt(0).toUpperCase() + s.slice(1);
-    if (m.kickoff) try { s += ", " + d.toLocaleTimeString(UI, { hour: "2-digit", minute: "2-digit" }); } catch (e) { /* old browser */ }
+    if (m.kickoff && !m.event) try { s += ", " + d.toLocaleTimeString(UI, { hour: "2-digit", minute: "2-digit" }); } catch (e) { /* old browser */ }
     return s;
   }
 
@@ -1137,51 +1969,49 @@
     if (same.length) {
       // The round is said just above the title: here its matchday is enough ("Les autres matchs · Journée 6").
       var md = (m.round || {}).md;
-      box.appendChild(el("div", { class: "hd" }, el("h2", null, el("span", { class: "pre" }, t("web_others") + " · "), md ? t("round_md", md) : label),
-        pages ? el("a", { href: "../match/" + m.league + "/" }, t("web_all_n", same.length + 1) + " →") : null));
+      box.appendChild(el("div", { class: "hd" }, el("h2", null, el("span", { class: "pre" }, t("web_others") + " · "), md ? mdLabel(m, md) : label),
+        pages ? el("a", { href: "../match/" + m.league + "/" }, t("web_all_n", same.length + 1) + FWD) : null));
       box.appendChild(el("div", { class: "mini-grid" }, same.slice(0, 30).map(function (x) {
         var best = ranked(x).filter(function (v) { return availableIn(v, prefs.country) !== false; })[0];
         var blocked = !best;
         return el("a", { class: "mini focusable" + (blocked ? " bl" : ""), href: "#/m/" + encodeURIComponent(x.id), "data-key": "mini-" + x.id },
-          el("div", { class: "th" }, thumbImg((best || ranked(x)[0]).id), blocked ? el("span", { class: "lk", html: ICON.lock }) : null),
-          el("div", { class: "sc" }, el("span", null, x.home),
-            x.score ? el("b", null, x.score.home + "–" + x.score.away) : el("i", null, "–"), el("span", null, x.away)),
+          el("div", { class: "th" }, thumbImg((best || ranked(x)[0]).id, x), blocked ? el("span", { class: "lk", html: ICON.lock }) : null),
+          el("div", { class: "sc" }, el("span", null, sideName(x, ord(x)[0])),
+            x.score && !noSpoil() ? el("b", null, scoreLine(x, "–")) : el("i", null, awayFirst(x) ? "@" : "–"), el("span", null, sideName(x, ord(x)[1]))),
           el("div", { class: "mt" }, kickLabel(x) + " · " + (x.videos.length > 1 ? t("versions_n", x.videos.length) : t("web_one_version"))
-            + (blocked ? " · " + t("web_blocked_short") : "")));
+            + (blocked ? " · " + lowerFirst(t("not_here")) : "")));
       })));
     }
     if (pages) {
       var lg = leaguesByKey[m.league];
-      var links = (m.teams || []).map(function (k, i) {
+      var links = ord(m).filter(function (i) { return (m.teams || [])[i] != null; }).map(function (i) { var k = m.teams[i];
         return el("a", { href: "../match/" + m.league + "/?equipe=" + encodeURIComponent(String(k).split(":").pop()) },
           t("web_team_games", i ? m.away : m.home));
       });
-      links.push(el("a", { href: "../match/" + m.league + "/" }, t("web_all_rounds", lg ? lg.name : m.league) + " →"));
+      links.push(el("a", { href: "../match/" + m.league + "/" }, t(m.event ? "web_all_nights" : "web_all_rounds", lg ? lg.name : m.league) + FWD));
       box.appendChild(el("div", { class: "team-links" }, links));
     }
     return box;
   }
   /** A flag for a language: the channel's own country when it speaks it, else the usual one. */
   function langCountry(lang, srcCountry) {
-    var usual = { en: "GB", fr: "FR", es: "ES", de: "DE", it: "IT", pt: "PT", nl: "NL", tr: "TR", ar: "SA", th: "TH", vi: "VN", el: "GR" };
+    var usual = { en: "GB", fr: "FR", es: "ES", de: "DE", it: "IT", pt: "PT", nl: "NL", tr: "TR", ar: "SA", th: "TH", vi: "VN", el: "GR", ja: "JP", ko: "KR", zh: "ZH" };
     var same = { en: ["GB", "US", "AU", "IE", "CA"], fr: ["FR", "BE", "CH", "CA"], es: ["ES", "MX", "AR", "LATAM"],
       de: ["DE", "AT", "CH"], pt: ["PT", "BR"], ar: ["SA", "AE", "QA"] };
     return (same[lang] || []).indexOf(srcCountry) >= 0 ? srcCountry : (usual[lang] || "INT");
   }
 
   /** "United States 🇺🇸", "France, Belgium, Switzerland", flags only past three; null when not a short list. */
-  function onlyFrom(v) {
-    var a = v.region && v.region.allowed;
-    if (!a || !a.length) return null;
-    if (a.length === 1) return [countryName(a[0]) + " ", flag(a[0])];
-    if (a.length <= 3) return a.map(countryName).join(", ");
-    return a.slice(0, 12).map(function (c, i) { return [i ? " " : "", flag(c)]; });
-  }
   function showPoster(stage, v, msg, ytOnly, blocked) {
     stage = stage || player.stageEl; if (!stage) return;
     stage.classList.remove("needs-ok");
-    stage.textContent = "";
-    stage.appendChild(el("div", { class: "poster" + (ytOnly ? " yt-only" : "") + (blocked ? " blocked" : ""), style: "background-image:url(" + thumb(v.id) + ")" },
+    if (TV && tvHost && tvHost.contains(stage)) {
+      clearTvp(); [].slice.call(stage.querySelectorAll(".poster")).forEach(function (x) { x.remove(); });
+      if (tvAlive()) try { player.yt.stopVideo(); } catch (e) { /* gone */ }
+    } else stage.textContent = "";
+    var pm = noSpoil() ? matchOf(v.id) : null;
+    stage.appendChild(el("div", { class: "poster" + (ytOnly ? " yt-only" : "") + (blocked ? " blocked" : "") + (pm ? " spoilfree" : "") + (pm && msg ? " with-msg" : ""), style: pm ? null : "background-image:url(" + thumb(v.id) + ")" },
+      pm ? spoilerPic(pm) : null,
       msg ? el("div", { class: "msg" }, ytOnly ? el("a", { class: "btn focusable", "data-key": "poster-yt", href: ytUrl(v.id), target: TV ? null : "_blank", rel: "noopener" },
           el("span", { class: "ico", html: ICON.play }), t("web_watch_yt")) : null,
         blocked ? el("span", { class: "ico", html: ICON.lock }) : null,
@@ -1189,9 +2019,12 @@
         ytOnly || blocked ? null : el("div", null,
           el("a", { class: "btn focusable", "data-key": "poster-yt", href: ytUrl(v.id), target: TV ? null : "_blank", rel: "noopener" }, t("web_open_youtube"))))
         : el("div", { class: "play", html: ICON.play })));
+    // Full screen on a TV: OK must reach « Voir sur YouTube », not the shield of a player that cannot play.
+    var pb = TV && tvHost && tvHost.contains(stage) && !tvOff() && stage.querySelector(".poster .btn");
+    if (pb) pb.focus({ preventScroll: true });
   }
 
-  function startPlayer(stage, v) {
+  function startPlayer(stage, v, cue) {
     stage.textContent = ""; stage.classList.remove("needs-ok");
     var holder = el("div", { id: "yt" });
     stage.appendChild(holder);
@@ -1199,34 +2032,56 @@
       el("span", { class: "play", html: ICON.play })));
     var forView = player.view;
     loadYouTubeApi().then(function (YT) {
-      if (player.view !== forView || !document.getElementById("yt")) return;
+      if ((v && player.view !== forView) || !document.getElementById("yt")) return;
       player.yt = new YT.Player("yt", {
-        videoId: v.id,
-        playerVars: { autoplay: 1, playsinline: 1, rel: 0, iv_load_policy: 3, cc_load_policy: 0,
+        videoId: v ? v.id : cue ? cue.id : undefined,
+        playerVars: { autoplay: v ? 1 : 0, playsinline: 1, rel: 0, iv_load_policy: 3, cc_load_policy: 0, mute: TV && view.name === "play" && !tvSoundOk ? 1 : 0,
           controls: TV ? 0 : 1, fs: TV ? 0 : 1, disablekb: TV ? 1 : 0, hl: UI, origin: location.origin },
         events: {
           onReady: function (e) {
-            player.ready = true; e.target.playVideo();
-            // A TV browser may refuse to start a video by itself (Samsung's, even after keys were
-            // pressed): with YouTube's controls hidden, nothing would show it. A play sign on the
-            // player then says OK starts it.
-            var p = e.target;
-            setTimeout(function () {
-              var st = p.getPlayerState ? p.getPlayerState() : -1;
-              // Blocked shows as unstarted or as endless buffering (Tizen 10).
-              if (player.yt === p && st !== 1 && st !== 2 && st !== 0) stage.classList.add("needs-ok");
-            }, 3000);
+            player.ready = true;
+            if (TV) { var fr = e.target.getIframe && e.target.getIframe(); if (fr) { fr.setAttribute("tabindex", "-1"); fr.setAttribute("inert", ""); } }
+            if (!v) {
+              // The kept TV player: a video was chosen before it was ready.
+              clearTimeout(player.readyTimer);
+              if (!player.pending && cue && tvOff()) tvPreload(cue.id);
+              if (player.pending) { var id = player.pending; player.pending = null; if (!tvSoundOk) e.target.mute(); e.target.loadVideoById(id); startWatch(e.target, stage); }
+              return;
+            }
+            e.target.playVideo();
+            noCaptions(e.target);
+            startWatch(e.target, stage);
           },
           onStateChange: function (e) {
+            if (TV && e.data === -1 && tvRefusedQuietly(e.target)) return;
             if (e.data === 1) stage.classList.remove("needs-ok");
+            if (TV) {
+              stage.classList.toggle("paused", e.data === 2);
+              if (e.data === 1 && tvHost && tvHost.contains(stage) && tvHolding()) { e.target.pauseVideo(); e.target.seekTo(0, true); return; }
+              if (e.data === 1) { player.userPaused = false; noCaptions(e.target); soundBack(e.target, stage); }
+            }
+            if (e.data === 0 && view.name === "play" && tvp) tvpEnded();
             if (SHELL) toShell({ ralenti: "playing", on: e.data === 1 || e.data === 3 });
           },
-          onError: function (e) { if (window.console) console.warn("YouTube error " + e.data + " on " + player.current.id); refused(e.data); }
+          onError: function (e) { if (!player.current) return;  // the kept /tv player's preload, before any choice
+            if (window.console) console.warn("YouTube error " + e.data + " on " + player.current.id); refused(e.data); }
         }
       });
     });
   }
 
+  /** The kept TV player, given a video its channel keeps for YouTube with loadVideoById, sends no
+   *  onError: it shows YouTube's raw « Vidéo non disponible » and goes back to unstarted, its video data
+   *  carrying an errorCode (UX, 14 Dec: never leave that on screen). Taken as a 150, once per video. */
+  function tvRefusedQuietly(p) {
+    var d = p.getVideoData ? p.getVideoData() : null, id = d && d.errorCode && d.video_id;
+    if (!id) return false;
+    for (var i = 0; i < prefs.failed.length; i++) if (prefs.failed[i][0] === id && prefs.failed[i][2] === prefs.country) return true;
+    if (player.cued === id) player.cued = null;
+    // On screen: our « Voir sur YouTube » poster, or the next version. Preloaded off screen: OK will open YouTube.
+    if (!tvOff() && player.current && player.current.id === id) refused(150); else markFailed(id, 150);
+    return true;
+  }
   /** YouTube refused the current version here (2 bad id, 5 HTML5, 100 gone, 101/150/153 not embeddable or blocked). */
   function refused(code) {
     var v = player.current;
@@ -1242,12 +2097,17 @@
 
   function switchTo(v) {
     player.current = v;
+    // Full screen on a TV: the address follows the version playing (render() then keeps the player).
+    if (view.name === "play") location.replace("#/m/" + encodeURIComponent(player.view) + "/p/" + encodeURIComponent(v.id));
     var stage = player.stageEl;
     if (!triable(v)) {
       showPoster(stage, v, youtubeOnly(v) ? t("web_only_yt", source(v.src).name) : t("web_none_here"), youtubeOnly(v));
       player.yt = null;
+    } else if (TV && tvHost && view.name === "play") {
+      var m0 = findMatch(player.view); if (m0) tvStart(m0, v, false);
     } else if (player.yt && player.ready && player.yt.loadVideoById) {
       player.yt.loadVideoById(v.id);
+      if (TV) startWatch(player.yt, player.stageEl);
     } else {
       startPlayer(stage, v);
     }
@@ -1255,20 +2115,65 @@
     window.scrollTo(0, 0);
   }
 
+  /** Subtitles off, as on Android TV, whatever YouTube remembers (UX: English ones showed on Tizen). */
+  function noCaptions(p) {
+    try { if (p.unloadModule) { p.unloadModule("captions"); p.unloadModule("cc"); } } catch (e) { /* not loaded */ }
+  }
+  /** A TV browser may refuse to start a video by itself, and reports it as unstarted, cued, endless
+   *  buffering or paused, depending on the browser (Tizen 10 left YouTube's start screen). So: look
+   *  at what plays. Not playing with the sound: muted, which browsers allow; still not: the cover
+   *  says OK starts it. */
+  function startWatch(p, stage) {
+    if (!TV) {
+      setTimeout(function () { var st = p.getPlayerState ? p.getPlayerState() : -1; if (player.yt === p && st !== 1 && st !== 2 && st !== 0) stage.classList.add("needs-ok"); }, 3000);
+      return;
+    }
+    clearTimeout(player.watch);
+    var tries = 0;
+    (function check() {
+      player.watch = setTimeout(function () {
+        if (player.yt !== p || !p.getPlayerState || tvOff()) return;
+        var st = p.getPlayerState();
+        if (st === 1 || st === 0 || (st === 2 && player.userPaused)) return;
+        tries++;
+        if (p.isMuted && !p.isMuted() && tries === 1) { muteToPlay(p, stage); check(); }
+        else stage.classList.add("needs-ok");
+      }, 2000);
+    })();
+  }
+  function muteToPlay(p, stage) {
+    tvSoundOk = false;
+    player.needsSound = true;
+    p.mute(); p.playVideo();
+    stage.classList.add("muted");
+  }
+  /** Started muted to be allowed to start: the sound back once it plays; if that stops it, muted
+   *  again and OK gives the sound. Once the sound played, the next videos start with it. */
+  function soundBack(p, stage) {
+    if (player.needsSound || !p.isMuted || !p.isMuted()) return;
+    p.unMute();
+    stage.classList.remove("muted");
+    setTimeout(function () {
+      if (player.yt !== p || !p.getPlayerState || tvOff()) return;
+      if (p.getPlayerState() === 1) tvSoundOk = true; else if (!player.userPaused) muteToPlay(p, stage);
+    }, 1200);
+  }
   function togglePlay() {
-    var p = player.yt; if (!p || !p.getPlayerState) return;
-    if (p.getPlayerState() === 1) p.pauseVideo(); else p.playVideo();
+    var p = player.yt;
+    if (TV && tvHost && view.name === "play" && player.current && !(p && player.ready && p.getPlayerState)) { tvRebuild(player.current); return; }
+    if (!p || !p.getPlayerState) return;
+    // Muted by the browser's rule: this OK is the gesture that brings the sound.
+    if (player.needsSound && p.unMute) {
+      player.needsSound = false; p.unMute(); player.stageEl && player.stageEl.classList.remove("muted");
+      if (p.getPlayerState() !== 1) p.playVideo();
+      return;
+    }
+    if (player.stageEl) player.stageEl.classList.remove("needs-ok");
+    if (p.getPlayerState() === 1) { player.userPaused = true; p.pauseVideo(); } else { player.userPaused = false; p.playVideo(); }
   }
   function seek(sec) {
     var p = player.yt; if (!p || !p.getCurrentTime) return;
     p.seekTo(Math.max(0, p.getCurrentTime() + sec), true);
-  }
-  function fullscreen() {
-    var s = player.stageEl; if (!s) return;
-    var req = s.requestFullscreen || s.webkitRequestFullscreen;
-    if (req) { req.call(s); return; }
-    // iPhone Safari has no element full screen: YouTube's own button does it (controls=1, fs=1).
-    s.classList.toggle("full");
   }
 
   // ---------- Settings ----------
@@ -1277,11 +2182,13 @@
   var PLACES = {
     epl: ["europe", "GB-ENG"], laliga: ["europe", "ES"], seriea: ["europe", "IT"], bundesliga: ["europe", "DE"],
     ligue1: ["europe", "FR"], eredivisie: ["europe", "NL"], ligaportugal: ["europe", "PT"], superlig: ["europe", "TR"],
-    proleague: ["europe", "BE"], gsl: ["europe", "GR"],
+    proleague: ["europe", "BE"], gsl: ["europe", "GR"], ao: ["world", "AU"],
+    facup: ["europe", "GB-ENG"], carabao: ["europe", "GB-ENG"], copadelrey: ["europe", "ES"], coppaitalia: ["europe", "IT"], cdf: ["europe", "FR"], pokal: ["europe", "DE"],
     ucl: ["europe", "EU"], uel: ["europe", "EU"], uecl: ["europe", "EU"], unl: ["europe", "EU"],
     betclicelite: ["europe", "FR"], euroleague: ["europe", "EU"], top14: ["europe", "FR"],
-    championscup: ["europe", "EU"], challengecup: ["europe", "EU"], sixnations: ["europe", "EU"],
-    nba: ["americas", "US"], mls: ["americas", "US"], ligamx: ["americas", "MX"], lpf: ["americas", "AR"],
+    championscup: ["europe", "EU"], challengecup: ["europe", "EU"], sixnations: ["europe", "\uD83C\uDF0D"],
+    ufc: ["americas", "US"], pfl: ["americas", "US"], oktagon: ["europe", "CZ"], cagewarriors: ["europe", "GB"],
+    nba: ["americas", "US"], nhl: ["americas", "US"], nfl: ["americas", "US"], mlb: ["americas", "US"], mls: ["americas", "US"], ligamx: ["americas", "MX"], lpf: ["americas", "AR"],
     brasileirao: ["americas", "BR"], saudi: ["middle_east", "SA"], thaileague: ["asia", "TH"], vleague: ["asia", "VN"], j1: ["asia", "JP"],
     aseancup: ["asia", "\uD83C\uDF0F"], nationschamp: ["world", "\uD83C\uDF0D"] };
   function placeOf(key) {
@@ -1289,7 +2196,7 @@
     return { region: p[0], flag: /^[A-Z]{2}(-[A-Z]{3})?$/.test(p[1]) ? flag(p[1]) : el("span", { class: "flag-g" }, p[1]) };
   }
   var REGIONS = ["europe", "americas", "middle_east", "asia", "world"];
-  var SPORTS = ["football", "basketball", "rugby"];  // as in the app; unknown sports last
+  var SPORTS = ["football", "basketball", "hockey", "american_football", "baseball", "rugby", "tennis", "mma"];  // as in the app; unknown sports last
   function sportsOf() {
     var groups = {}, order = [];
     (feed ? feed.leagues : []).forEach(function (l) {
@@ -1307,13 +2214,23 @@
       return football.filter(function (l) { return l.key === k; })[0];
     }).filter(Boolean);
     var groups = [];
-    if (ess.length) groups.push([t("preset_essential"), sportEmoji("football"), ess]);
+    // Its own name, not the preset's: on Scout or Tout it read as if L'essentiel were still on (the user: « Big5 et
+    // Champions plutôt »); Europe stays for the other European leagues.
+    if (ess.length) groups.push([t("group_big5"), sportEmoji("football"), ess]);
     var rest = football.filter(function (l) { return ess.indexOf(l) < 0; });
     REGIONS.forEach(function (r) {
       var here = rest.filter(function (l) { return placeOf(l.key).region === r; });
       if (here.length) groups.push([t("region_" + r), null, here]);
     });
-    sportsOf().forEach(function (x) { if (x[0] !== "football") groups.push([t("sport_" + x[0]), sportEmoji(x[0]), x[1]]); });
+    // « Amérique du Nord »: the NBA, the NHL, the NFL and MLB together, whatever their sport, after football's regions;
+    // the other sports keep what is left (basketball: Betclic Élite, EuroLeague).
+    var all = feed ? feed.leagues : [];
+    var na = NORTH_AMERICA.map(function (k) { return all.filter(function (l) { return l.key === k; })[0]; }).filter(Boolean);
+    if (na.length > 1) groups.push([t("group_north_america"), null, na]); else na = [];
+    sportsOf().forEach(function (x) {
+      var left = x[1].filter(function (l) { return na.indexOf(l) < 0; });
+      if (x[0] !== "football" && left.length) groups.push([t("sport_" + x[0]), sportEmoji(x[0]), left]);
+    });
     return groups;
   }
 
@@ -1325,7 +2242,7 @@
     var ranks = followed().map(function (x) { return x.key; });
     return groups.map(function (g, gi) {
       var inGroup = g[2], all = inGroup.every(function (l) { return prefs.leagues.indexOf(l.key) >= 0; });
-      return [el("div", { class: "sport" }, el("span", null, (g[1] ? g[1] + " " : "") + g[0]),
+      return [el("div", { class: "sport" }, el("span", null, g[1] ? [g[1], " "] : null, g[0]),
           inGroup.length > 1 ? button({ class: "glink", "data-key": "all-" + gi, onclick: function () {
             var keys = inGroup.map(function (l) { return l.key; });
             if (all) prefs.leagues = prefs.leagues.filter(function (k) { return keys.indexOf(k) < 0; });
@@ -1347,65 +2264,135 @@
     });
   }
 
-  /** The presets, the current one marked, and Custom when the list is the user's own. A click
-   *  applies one at once. Each says what it holds; focused or pointed at, it also names the
-   *  country's league it adds (Settings.kt PresetPicker). Also the first run's leagues step. */
-  function presetOptions(onChange) {
-    var own = prefs.customLeagues && prefs.customLeagues.length ? prefs.customLeagues : prefs.leagues;
-    var keys = PRESETS.concat(prefs.preset === CUSTOM || (prefs.customLeagues || []).length ? [CUSTOM] : []);
-    return el("div", { class: "options presets" }, keys.map(function (k) {
-      var plan = k === CUSTOM ? { leagues: own.filter(function (x) { return leaguesByKey[x]; }), added: [] } : presetPlan(k, presetCountry());
+  /** The browser's presets: a line of three chips « L'essentiel · 6 », the one in use full, a sentence under it
+   *  saying what it holds (or « Personnalisé · N compétitions » for a list of one's own). A click lights its
+   *  leagues in the grid below, a short flash on those that change; over a list of one's own it offers to undo. */
+  function presetBar(onChange) {
+    var chips = el("div", { class: "pchips", role: "group", "aria-label": t("presets_t") }, PRESETS.map(function (k) {
+      var on = prefs.preset === k, n = presetPlan(k, presetCountry()).leagues.length;
+      return button({ class: "chip" + (on ? " on" : ""), "data-key": "preset-" + k, "aria-pressed": on ? "true" : "false",
+        onclick: function () { pickPreset(k, onChange); } }, t("preset_" + k), el("span", { class: "pn" }, "\u00A0\u00B7 " + n));
+    }));
+    var desc;
+    if (prefs.preset === CUSTOM) desc = t("preset_custom") + " \u00B7 " + t("preset_count", followed().length, gamesPerWeek(prefs.leagues));
+    else {
+      var plan = presetPlan(prefs.preset, presetCountry());
       var names = plan.added.filter(function (x) { return leaguesByKey[x]; }).map(function (x) { return leaguesByKey[x].name; });
-      return button({ class: "option" + (prefs.preset === k ? " on" : ""), "data-key": "preset-" + k,
-        "aria-pressed": prefs.preset === k ? "true" : "false",
-        onclick: function () {
-          if (prefs.preset === k) return;
-          prefs.preset = k;
-          if (k === CUSTOM && prefs.customLeagues.length) prefs.leagues = prefs.customLeagues.slice();  // the list kept aside
-          save(); onChange();
-        } },
-        el("b", null, t("preset_" + k)),
-        el("span", null, t("preset_" + k + "_h"), names.length ? el("i", { class: "home" }, " " + t("preset_home", names.join(", "))) : null),
-        el("span", { class: "count" }, t("preset_count", plan.leagues.length, gamesPerWeek(plan.leagues))));
-    }));
-  }
-  function formatOptions(onChange) {
-    return el("div", { class: "options" }, FORMATS.map(function (f) {
-      return button({ class: "option" + (prefs.format === f ? " on" : ""), "data-key": "f-" + f,
-        onclick: function () { prefs.format = f; save(); onChange(); } },
-        el("b", null, t("tab_" + f) + " · " + t("len_" + f)), el("span", null, t("what_" + f)));
-    }));
-  }
-  function languageOptions(onChange) {
-    var langs = feed && feed.languages ? feed.languages : { en: "English" };
-    return el("div", { class: "wrapchips" }, Object.keys(langs).map(function (code) {
-      return button({ class: "chip" + (prefs.language === code ? " on" : ""), "data-key": "l-" + code,
-        onclick: function () { prefs.language = code; save(); onChange(); } }, langs[code]);
-    }));
-  }
-
-  function settingsView() {
-    var page = el("div", { class: "page" });
-    page.appendChild(el("div", { class: "bar" },
-      button({ class: "icon-btn", "aria-label": t("back"), "data-key": "back", html: ICON.back, onclick: back })));
-    page.appendChild(el("h1", null, t("settings")));
-    if (!feed) { page.appendChild(el("p", { class: "muted" }, t("loading"))); return page; }
-
-    page.appendChild(el("div", { class: "section" }, el("h2", null, t("presets_t")), el("p", null, t(TV ? "presets_h" : MOUSE ? "web_presets_h_mouse" : "phone_presets_h")), presetOptions(render)));
-    page.appendChild(el("div", { class: "section" }, el("h2", null, t("leagues")), el("p", null, t("phone_leagues_h")), leagueChips(render)));
-    var shown = followed();
-    if (shown.length > 1) {
-      page.appendChild(el("div", { class: "section" }, el("h2", null, t("order_title")),
-        el("div", { class: "order" }, shown.map(function (l, i) {
-          return el("div", { class: "row" },
-            el("span", { class: "muted" }, i + 1), el("span", { class: "lbl" }, sportEmoji(l.sport) + " " + l.name),
-            button({ class: "icon-btn", "data-key": "up-" + l.key, "aria-label": "↑", html: ICON.up, disabled: i === 0, onclick: function () { move(l.key, -1); } }),
-            button({ class: "icon-btn", "data-key": "down-" + l.key, "aria-label": "↓", html: ICON.down, disabled: i === shown.length - 1, onclick: function () { move(l.key, 1); } }));
-        }))));
+      desc = t("preset_" + prefs.preset + "_h") + " \u00B7 " + t("preset_count", plan.leagues.length, gamesPerWeek(plan.leagues))
+        + (names.length ? " \u00B7 " + t("preset_home", names.join(", ")) : "");
     }
-    page.appendChild(el("div", { class: "section" }, el("h2", null, t("fav_length")), formatOptions(render)));
-    page.appendChild(el("div", { class: "section" }, el("h2", null, t("fav_lang")), el("p", null, t("onb_lang_h")), languageOptions(render)));
+    return [el("div", { class: "pchips-row" }, chips), el("p", { class: "pdesc" }, desc),
+      TV && undoList ? el("div", { class: "pundo" }, el("span", null, t("web_list_replaced")),
+        button({ class: "btn ghost", "data-key": "undo-list", onclick: undoList.undo }, t("web_undo"))) : null];
+  }
+  function pickPreset(k, onChange) {
+    if (prefs.preset === k) return;
+    var before = prefs.leagues.slice(), own = prefs.preset === CUSTOM;
+    prefs.preset = k; save();
+    var changed = before.filter(function (x) { return prefs.leagues.indexOf(x) < 0; })
+      .concat(prefs.leagues.filter(function (x) { return before.indexOf(x) < 0; }));
+    // A list made by hand isn't lost to a click: « Liste remplacée · Annuler » for 5 s; on the TV a line under the
+    // chips that ▼ reaches (no long press; a toast can't take the remote's focus).
+    var undo = function () {
+      clearUndo(); prefs.preset = CUSTOM; prefs.leagues = before.slice(); save(); render(); flashLeagues(changed);
+      if (TV) focusKey("preset-" + k);
+    };
+    if (own && TV) {
+      clearUndo();
+      undoList = { undo: undo, timer: setTimeout(function () {
+        var had = document.activeElement && document.activeElement.getAttribute("data-key") === "undo-list";
+        undoList = null;
+        if (view.name === "settings") { render(); if (had) focusKey("preset-" + prefs.preset); }
+      }, 5000) };
+    }
+    onChange(); flashLeagues(changed);
+    if (own && !TV) toastAction(t("web_list_replaced"), t("web_undo"), undo);
+  }
+  var undoList = null;
+  function clearUndo() { if (undoList) clearTimeout(undoList.timer); undoList = null; }
+  /** A short glow on the tiles that just went on or off. */
+  function flashLeagues(keys) {
+    keys.forEach(function (k) {
+      var e = app.querySelector('[data-key="pick-' + k + '"]');
+      if (!e) return;
+      e.classList.remove("flash"); void e.offsetWidth; e.classList.add("flash");
+      setTimeout(function () { e.classList.remove("flash"); }, 700);
+    });
+  }
 
+  /** The feed's commentary languages, and the app's own even with no video in it yet. */
+  var OWN_NAMES = { en: "English", fr: "Français", de: "Deutsch", es: "Español", it: "Italiano", pt: "Português", nl: "Nederlands",
+    tr: "Türkçe", el: "Ελληνικά", ja: "日本語", th: "ไทย", vi: "Tiếng Việt", ar: "العربية", zh: "中文" };
+  function commentaryLanguages() {
+    var langs = {}, from = feed && feed.languages ? feed.languages : { en: "English" }, own = UI.slice(0, 2);
+    for (var k in from) langs[k] = from[k];
+    if (!langs[own] && OWN_NAMES[own]) langs[own] = OWN_NAMES[own];
+    return langs;
+  }
+  /** « Langue de l'appli »: [code, label, chosen]; null follows the TV's or the browser's. */
+  var UI_NAMES = { pt: "Português (Portugal)", "pt-BR": "Português (Brasil)", "zh-Hant": "繁體中文" };
+  function uiName(code) { return UI_NAMES[code] || OWN_NAMES[code] || code; }
+  /** Both lists in one order (UX): by the name shown, Latin scripts first; others after. */
+  var LANG_ORDER = ["de", "en", "es", "fr", "it", "nl", "pt", "pt-BR", "vi", "tr", "el", "ar", "th", "ja", "zh-Hant", "zh"];
+  function byLangOrder(a, b) {
+    var i = LANG_ORDER.indexOf(a), j = LANG_ORDER.indexOf(b);
+    return (i < 0 ? 99 : i) - (j < 0 ? 99 : j) || (a < b ? -1 : a > b ? 1 : 0);
+  }
+  function appLangChoices() {
+    var auto = t(TV ? "app_lang_auto" : "web_app_lang_auto", uiName(AUTO_UI));
+    return [[null, auto, !prefs.uiLang, AUTO_UI]].concat(Object.keys(ALL).sort(byLangOrder).map(function (code) { return [code, uiName(code), prefs.uiLang === code]; }));
+  }
+  /** « Résumés en premier dans »: null follows the app's language. */
+  function vidLangChoices() {
+    var langs = commentaryLanguages();
+    return [[null, t("vid_lang_app"), !prefs.language, UI]].concat(Object.keys(langs).sort(byLangOrder).map(function (code) { return [code, langs[code], prefs.language === code]; }));
+  }
+  function setUiLang(code) {
+    if ((prefs.uiLang || null) === code) return;
+    prefs.uiLang = code; save();
+    location.reload();  // every text is read once, at start
+  }
+  function spoilerChoices() {
+    return [["all", t("show_everything"), t("show_everything_h")], ["free", t("spoiler_free"), t("spoiler_free_h")]].map(function (c) {
+      return c.concat([prefs.spoilers === c[0]]);
+    });
+  }
+  function setSpoilers(v, onChange) { prefs.spoilers = v; save(); onChange(); }
+  /** Shown while spoiler-free, by the switch, so missing thumbnails don't look like a fault; opens the setting. */
+  function spoilerMark(cls) {
+    if (!noSpoil()) return null;
+    return button({ class: "spoil-mark " + (cls || ""), "data-key": "spoil-mark",
+      onclick: function () { if (TV) { tvTab = "player"; focusOnShow = "sp-free"; } else focusOnShow = "sp-free"; go("#/settings"); } }, t("spoiler_free"));
+  }
+  function setVidLang(code, onChange) { prefs.language = code; save(); onChange(); }
+  /** Settings opened with « Changer » (UX, 15 Dec: the lists only once asked for); closed again on leaving. */
+  var settingsOpen = {};
+  /** « Pays : France (automatique) · Changer », and what Changer opens under it. */
+  function choiceLine(key, label, value, open) {
+    var line = el("div", { class: "choice-line" }, el("span", { class: "v" }, t("setting_value", label, value)),
+      button({ class: "chip", "data-key": "change-" + key, "aria-expanded": settingsOpen[key] ? "true" : "false",
+        onclick: function () { settingsOpen[key] = !settingsOpen[key]; render(); if (settingsOpen[key]) focusKey("change-" + key); } }, t("change")));
+    return [line].concat(settingsOpen[key] ? open() : []);
+  }
+  function languageChips(onChange) {
+    var row = function (choices, pick, key) {
+      return el("div", { class: "wrapchips" }, choices.map(function (c) {
+        return button({ class: "chip" + (c[2] ? " on" : ""), "data-key": key + (c[0] || "auto"), onclick: function () { pick(c[0]); } }, c[1]);
+      }));
+    };
+    var chosen = function (choices) { return choices.filter(function (c) { return c[2]; }).map(function (c) { return c[1]; })[0] || ""; };
+    var app = appLangChoices(), vid = vidLangChoices();
+    return [el("div", { class: "section lang" },
+        choiceLine("ui", t("app_lang"), chosen(app), function () { return [row(app, setUiLang, "ui-")]; }),
+        choiceLine("vid", t("vid_lang"), chosen(vid), function () { return [row(vid, function (c) { setVidLang(c, onChange); }, "l-")]; })),
+      el("div", { class: "section spoilers" }, el("h2", null, t("spoilers")), el("p", null, t("spoilers_h")),
+        el("div", { class: "wrapchips" }, spoilerChoices().map(function (c) {
+          return button({ class: "chip" + (c[3] ? " on" : ""), "data-key": "sp-" + c[0], onclick: function () { setSpoilers(c[0], onChange); } }, c[1]);
+        })))];
+  }
+
+  /** Where YouTube sees the visitor: found from the network, none, or a country picked by hand. */
+  function countrySelect() {
     var countries = COUNTRIES.slice();
     Object.keys(feed.sources || {}).forEach(function (k) { var c = feed.sources[k].country; if (c && c.length === 2 && countries.indexOf(c) < 0) countries.push(c); });
     if (prefs.country && countries.indexOf(prefs.country) < 0) countries.push(prefs.country);
@@ -1417,20 +2404,43 @@
         t("web_country_auto") + (detected ? " · " + countryName(detected) : "")),
       el("option", { value: "", selected: choice === "" }, t("web_country_unknown")),
       countries.map(function (c) { return el("option", { value: c, selected: c === choice }, countryName(c)); }));
-    page.appendChild(el("div", { class: "section" }, el("h2", null, t("web_country")), el("p", null, t("web_country_h")), sel));
-    page.appendChild(el("div", { class: "section" }, el("h2", null, t("only_here")),
-      el("div", { class: "options" }, [true, false].map(function (on) {
-        var n = on ? blockedGames() : 0, facts = on
-          ? [prefs.country ? [flag(prefs.country), " " + prefs.country] : null, n ? tn("hidden_here", n) : null].filter(Boolean)
-            .map(function (x, i) { return [i ? " · " : "", x]; }) : null;
-        return button({ class: "option" + (prefs.onlyHere === on ? " on" : ""), "data-key": on ? "only-here-on" : "only-here-off",
-          onclick: function () { setLocal(on); } },
-          el("b", null, on ? (prefs.country ? flag(prefs.country) : "\uD83D\uDCCD") : "\uD83C\uDF0D", " " + t(on ? "only_here_on" : "only_here_off")),
-          el("span", null, t(on ? "mode_local_h" : "mode_intl_h")), facts && facts.length ? el("span", { class: "facts" }, facts) : null);
-      }))));
+    return sel;
+  }
+  /** « France (automatique) », « France », or « Je ne sais pas »: the country as chosen in Settings. */
+  function countryLine() {
+    var choice = prefs.countryChoice, detected = prefs.geo || localeCountry();
+    if (choice === "auto") return detected ? countryName(detected) + " " + t("country_auto") : t("web_country_auto");
+    return choice ? countryName(choice) : t("web_country_unknown");
+  }
+  function settingsView() {
+    var page = el("div", { class: "page settings" });
+    page.appendChild(el("div", { class: "bar" },
+      button({ class: "icon-btn", "aria-label": t("back"), "data-key": "back", html: ICON.back, onclick: back })));
+    page.appendChild(el("h1", null, t("settings")));
+    if (!feed) { page.appendChild(el("p", { class: "muted" }, t("loading"))); return page; }
+
+    // The presets on one line over the leagues they light up (the user: « ils doivent tenir sur une barre et chaque
+    // clic illumine les ligues sélectionnées »), one section.
+    page.appendChild(el("div", { class: "section" }, el("h2", null, t("leagues")), el("p", null, t("phone_leagues_h")),
+      presetBar(render), leagueChips(render)));
+    var shown = followed();
+    if (shown.length > 1) {
+      page.appendChild(el("div", { class: "section" }, el("h2", null, t("order_title")),
+        el("div", { class: "order" }, shown.map(function (l, i) {
+          return el("div", { class: "row" },
+            el("span", { class: "muted" }, i + 1), el("span", { class: "lbl" }, manySports() ? [sportEmoji(l.sport), " "] : null, l.name),
+            button({ class: "icon-btn", "data-key": "up-" + l.key, "aria-label": "↑", html: ICON.up, disabled: i === 0, onclick: function () { move(l.key, -1); } }),
+            button({ class: "icon-btn", "data-key": "down-" + l.key, "aria-label": "↓", html: ICON.down, disabled: i === shown.length - 1, onclick: function () { move(l.key, 1); } }));
+        }))));
+    }
+    languageChips(render).forEach(function (sec) { page.appendChild(sec); });
+
+    page.appendChild(el("div", { class: "section" }, choiceLine("country", t("web_country"), countryLine(), function () {
+      return [el("p", null, t("web_country_h")), countrySelect()];
+    })));
     if (hasVpnOffers()) page.appendChild(el("div", { class: "section" }, el("h2", null, t("vpn_title")), el("p", null, t("web_vpn_intro")),
       button({ class: "btn ghost", "data-key": "to-vpn", onclick: function () { go("#/vpn"); } }, t("vpn_headline"))));
-    page.appendChild(el("div", { class: "section" }, el("h2", null, t("reset_title")), el("p", null, t("reset_h")),
+    page.appendChild(el("div", { class: "section" }, el("h2", null, t("reset_title")), el("p", null, t("web_reset_h")),
       button({ class: "btn ghost", "data-key": "reset", onclick: confirmReset }, t("reset_btn"))));
     // What changed, version by version (Settings › News on Android), from ralenti.app/changelog.json.
     var latest = changelog && changelog[0];
@@ -1441,6 +2451,149 @@
     if (!changelog) loadChangelog();
     page.appendChild(footer());
     return page;
+  }
+
+  // ---------- TV settings (Settings.kt): the menu on the left, the chosen tab on the right ----------
+
+  // No Lecture tab: the web app plays in YouTube's own player, with nothing to choose (no SmartTube,
+  // no quality or subtitles of its own). Focusing a tab shows it; Right goes in, Left and Back come back.
+  var TV_TABS = [["leagues", "tab_leagues", "list"], ["highlights", "lang_t", "voice"], ["player", "tab_player", "play"], ["vpn", "tab_vpn", "pin"],
+    ["news", "tab_news", "bell"], ["about", "tab_about", "info"]];
+  var tvTab = "leagues", tvHeld = null, tvPassing = false;
+  try { tvTab = sessionStorage.getItem(STORE + ".tvtab") || tvTab; } catch (e) { /* ignore */ }
+  function setTvTab(k) {
+    if (tvTab === k) return;
+    tvTab = k; tvHeld = null;
+    try { sessionStorage.setItem(STORE + ".tvtab", k); } catch (e) { /* ignore */ }
+    render();
+  }
+  function tvSection(title, hint, body) {
+    return el("div", { class: "tvs-sec" }, el("h2", null, title), hint && hint.length ? el("p", null, hint) : null, body);
+  }
+  /** A tile with a title and a two-line hint (Settings.kt SmallTile). */
+  function tvTile(key, on, title, hint, onClick, wide) {
+    return button({ class: "option tvs-tile" + (on ? " on" : "") + (wide ? " wide" : ""), "data-key": key,
+      "aria-pressed": on ? "true" : "false", onclick: onClick }, el("b", null, title), el("span", null, hint));
+  }
+  /** The home rows in order: OK picks a league up, ◀ ▶ move it, OK or Back drops it (Settings.kt LeagueOrder). */
+  function tvOrder() {
+    var shown = followed();
+    return el("div", null, el("div", { class: "tvs-order" }, shown.map(function (l, i) {
+      var held = tvHeld === l.key;
+      return button({ class: "tvs-ord" + (held ? " held" : ""), "data-key": "ord-" + l.key,
+        onclick: function () { tvHeld = held ? null : l.key; render(); } },
+        held ? el("span", { class: "ar" }, "◀") : null, el("b", null, String(i + 1)),
+        el("span", { class: "dot", style: "background:" + vivid(l.color) }), el("span", { class: "nm" }, l.name),
+        held ? el("span", { class: "ar" }, "▶") : null);
+    })), tvHeld ? el("p", { class: "tvs-moving" }, t("order_moving")) : null);
+  }
+  function tvLanguages(choices, pick, key) {
+    return el("div", { class: "tvs-langs" }, choices.map(function (c) {
+      var code = c[0] || c[3], cc = code === "pt-BR" ? "BR" : code === "zh-Hant" ? "ZH" : langCountry(code.slice(0, 2));  // Traditional Chinese: 中, no flag
+      if (cc === "INT") cc = null;
+      return button({ class: "option tvs-lang" + (c[0] ? "" : " auto") + (c[2] ? " on" : ""), "data-key": key + (c[0] || "auto"), onclick: function () { pick(c[0]); } },
+        el("span", { class: "fl" }, cc ? flag(cc) : "🌐"), el("b", null, c[1]));
+    }));
+  }
+  /** « Langue de l'appli : Comme la TV (français) · Changer »: a button; OK opens the list just under it, the focus
+   *  on the current choice, and a choice closes it (Android TV, t1q 15 Dec; UX « retirer pour gagner en clarté »). */
+  function tvChoiceLine(key, label, value, open, current) {
+    var on = !!settingsOpen[key];
+    return el("div", { class: "tvs-sec" }, button({ class: "option tvs-line", "data-key": "change-" + key, "aria-expanded": on ? "true" : "false",
+      onclick: function () {
+        settingsOpen[key] = !on; render();
+        focusKey(settingsOpen[key] && current ? current : "change-" + key);
+      } }, el("b", null, t("setting_value", label, value)), el("span", { class: "chg" }, "· " + t("change"))),
+      on ? open() : null);
+  }
+  function tvTabBody() {
+    if (!feed) return [el("p", { class: "muted" }, feedError ? t("feed_error", feedError) : t("loading"))];
+    if (tvTab === "leagues") {
+      var out = [tvSection(t("leagues"), t("leagues_h"), el("div", { class: "tvs-presets" }, presetBar(render),
+        el("div", { class: "tvs-leagues" }, leagueChips(render))))];
+      if (followed().length > 1) out.push(tvSection(t("order_title"), t("order_h"), tvOrder()));
+      return out;
+    }
+    if (tvTab === "highlights") {
+      var app = appLangChoices(), vid = vidLangChoices();
+      var cur = function (choices, key) { var c = choices.filter(function (x) { return x[2]; })[0]; return c ? [c[1], key + (c[0] || "auto")] : ["", null]; };
+      var a = cur(app, "ui-"), v = cur(vid, "l-");
+      return [tvChoiceLine("ui", t("app_lang"), a[0], function () { return tvLanguages(app, setUiLang, "ui-"); }, a[1]),
+        tvChoiceLine("vid", t("vid_lang"), v[0], function () {
+          return tvLanguages(vid, function (c) { settingsOpen.vid = false; setVidLang(c, render); focusKey("change-vid"); }, "l-");
+        }, v[1])];
+    }
+    if (tvTab === "player") return [tvSection(t("spoilers"), t("spoilers_h"), el("div", { class: "tvs-langs tvs-spoil" }, spoilerChoices().map(function (c) {
+      return button({ class: "option tvs-lang" + (c[3] ? " on" : ""), "data-key": "sp-" + c[0], onclick: function () { setSpoilers(c[0], render); } },
+        el("b", null, c[1]), el("span", { class: "sub" }, c[2]));
+    })))];
+    if (tvTab === "vpn") {
+      var secs = [tvChoiceLine("country", t("web_country"), countryLine(), function () {
+        return el("div", null, el("p", null, t("web_country_h")), countrySelect());
+      }, "country")];
+      if (hasVpnOffers()) secs.push(tvSection(t("vpn_title"), t("web_vpn_intro"),
+        button({ class: "btn ghost", "data-key": "to-vpn", onclick: function () { go("#/vpn"); } }, t("vpn_headline"))));
+      return secs;
+    }
+    if (tvTab === "news") {
+      if (!changelog) { loadChangelog(); return [el("p", { class: "muted" }, t("loading"))]; }
+      if (!changelog.length) return [tvSection(t("tab_news"), t("web_news_none"), null)];
+      return [el("div", { class: "tvs-sec" }, el("h2", null, t("tab_news")), el("p", null, versionLine()))].concat(newsCards());
+    }
+    if (!changelog) loadChangelog();
+    return [tvSection(t("version"), versionLine(), el("div", { class: "tvs-row" },
+        button({ class: "btn ghost", "data-key": "about-news", onclick: function () { setTvTab("news"); focusKey("tab-news"); } }, t("tab_news")))),
+      tvSection(t("reset_title"), t("web_reset_h"), el("div", { class: "tvs-row" },
+        button({ class: "btn ghost", "data-key": "reset", onclick: confirmReset }, t("reset_btn"))))];
+  }
+  function versionLine() {
+    var latest = changelog && changelog[0];
+    var v = /^\d/.test(window.RALENTI_VERSION || "") ? window.RALENTI_VERSION : latest ? latest.releases[latest.releases.length - 1] || latest.version : "";
+    return "Ralenti " + v;
+  }
+  function focusKey(k) { var e = app.querySelector('[data-key="' + k + '"]'); if (e) e.focus({ preventScroll: true }); }
+  function tvSettingsView() {
+    var menu = el("div", { class: "tvs-menu" }, el("h1", null, t("settings")),
+      TV_TABS.map(function (x) {
+        return button({ class: "tvs-tab" + (x[0] === tvTab ? " on" : ""), "data-key": "tab-" + x[0],
+          onfocus: function () { if (!tvPassing) setTvTab(x[0]); }, onclick: function () { setTvTab(x[0]); } },
+          el("i", { class: "mark" }), el("span", { class: "ic", html: ICON[x[2]] }), el("span", null, t(x[1])));
+      }), el("p", { class: "tvs-saved" }, t("changes_apply")));
+    return el("div", { class: "tvs" }, menu, el("div", { class: "tvs-body", "data-tab": tvTab }, tvTabBody()));
+  }
+  /** The remote in TV settings: a held league moves with ◀ ▶ and stays put on ▲ ▼; Right from the
+   *  menu enters the tab; Left into the menu and Back inside a tab land on the tab; Back on the menu
+   *  leaves, unless no league is followed (an empty home). True when the key was used. */
+  function tvSettingsKey(dir, code, k, e) {
+    var cur = document.activeElement, inMenu = cur && cur.closest && cur.closest(".tvs-menu");
+    var isBack = BACK_KEYS[code] || k === "GoBack" || k === "BrowserBack";
+    if (app.querySelector(".modal")) return false;
+    if (tvHeld) {
+      if (dir === "left" || dir === "right") { move(tvHeld, (dir === "left") !== RTL ? -1 : 1); focusKey("ord-" + tvHeld); }
+      else if (isBack) { tvHeld = null; render(); }
+      else if (!dir) return false;
+      e.preventDefault(); return true;
+    }
+    if (inMenu && dir === "right") { if (tvSettingsEnter()) e.preventDefault(); return true; }
+    if (!inMenu && isBack && cur && cur !== document.body) { focusKey("tab-" + tvTab); e.preventDefault(); return true; }
+    if (inMenu && isBack && !prefs.leagues.length) { e.preventDefault(); return true; }
+    if (!inMenu && dir === "left") {
+      // Passing into the menu lands on the open tab, without opening the one level with the focus.
+      tvPassing = true;
+      moveFocus("left");
+      tvPassing = false;
+      var now = document.activeElement;
+      if (now !== cur && now.closest && now.closest(".tvs-menu")) focusKey("tab-" + tvTab);
+      e.preventDefault(); return true;
+    }
+    return false;
+  }
+  /** Right from the menu: the tab's checked choice (the preset in use), else its first button. */
+  function tvSettingsEnter() {
+    var body = app.querySelector(".tvs-body");
+    var to = body && (body.querySelector(".option.on") || body.querySelector(".focusable"));
+    if (to) { to.focus({ preventScroll: true }); to.scrollIntoView({ block: "nearest" }); }
+    return !!to;
   }
 
   // ---------- News ----------
@@ -1464,7 +2617,7 @@
   function shortDate(iso) {
     var d = new Date(iso + "T12:00:00");
     if (isNaN(d)) return iso || "";
-    try { return d.toLocaleDateString(UI, { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return iso; }
+    try { return d.toLocaleDateString(LOC, { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return iso; }
   }
   function newsView() {
     var page = el("div", { class: "page news" });
@@ -1473,20 +2626,24 @@
     page.appendChild(el("h1", null, t("tab_news")));
     if (!changelog) { loadChangelog(); page.appendChild(el("p", { class: "muted" }, t("loading"))); return page; }
     if (!changelog.length) { page.appendChild(el("p", { class: "muted" }, t("feed_error"))); return page; }
-    changelog.forEach(function (v) {
+    add(page, newsCards());
+    return page;
+  }
+  /** One focusable card per version, newest first, so the remote scrolls through them. */
+  function newsCards() {
+    return changelog.map(function (v) {
       var r = v.releases || [];
       // The summary first, then lines starting with "- ".
       var all = notesOf(v).split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
       var lines = all.filter(function (l) { return /^[-•]\s/.test(l); });
       var parts = [all.filter(function (l) { return !/^[-•]\s/.test(l); }).join(" ")];
       // Focusable, so the remote scrolls through the versions one by one.
-      page.appendChild(el("div", { class: "news-card focusable", tabindex: "0", "data-key": "v-" + v.version },
+      return el("div", { class: "news-card focusable", tabindex: "0", "data-key": "v-" + v.version },
         el("div", { class: "news-head" }, el("b", null, v.version),
           el("span", { class: "muted" }, [shortDate(v.date), r.length > 1 ? r[0] + " – " + r[r.length - 1] : null].filter(Boolean).join(" · "))),
         el("p", { class: "lead" }, parts[0].trim()),
-        lines.length ? el("ul", null, lines.map(function (l) { return el("li", null, l.replace(/^[-•]\s*/, "")); })) : null));
+        lines.length ? el("ul", null, lines.map(function (l) { return el("li", null, l.replace(/^[-•]\s*/, "")); })) : null);
     });
-    return page;
   }
   /** The followed games that no version plays here: what "only here" hides (or would). */
   function blockedGames() {
@@ -1513,18 +2670,20 @@
     cancel.focus();
   }
   function confirmReset() { confirmDialog("reset", t("reset_confirm_t"), t("reset_confirm_h"), t("reset_btn"), resetPrefs); }
-  /** Every choice back to a first visit's, the first-run questions included. What the device found
+  /** Every choice back to a first visit's, the first visit's banner included. What the device found
    *  (its country, the videos that don't play here) stays. */
   function resetPrefs() {
-    var keep = { geo: prefs.geo, geoVpn: prefs.geoVpn, failed: prefs.failed };
+    var keep = { geo: prefs.geo, geoVpn: prefs.geoVpn, failed: prefs.failed, homeCountry: prefs.homeCountry, homePending: prefs.homePending }, hadUi = prefs.uiLang;
     try { localStorage.removeItem(STORE); sessionStorage.removeItem(STORE + ".filter"); } catch (e) { /* ignore */ }
     for (var k in prefs) delete prefs[k];
-    prefs.onboarded = false; prefs.preset = "essential"; prefs.leagues = []; prefs.customLeagues = []; prefs.format = "extended";
-    prefs.language = defaultLanguage(); prefs.countryChoice = "auto"; prefs.clubs = {}; prefs.onlyHere = true;
+    prefs.onboarded = true; prefs.banner = true; prefs.preset = "essential"; prefs.leagues = []; prefs.customLeagues = []; prefs.format = "extended";
+    prefs.language = null; prefs.uiLang = null; prefs.countryChoice = "auto"; prefs.clubs = {}; prefs.onlyHere = true;
     for (k in keep) prefs[k] = keep[k];
     homeFilter = { league: null, fmt: null };
     save();
-    location.replace("#/welcome");
+    if (TV) bannerSession = true;
+    location.replace("#/");
+    if (hadUi) location.reload();
   }
   /** Swaps a league with its visible neighbour (Prefs.kt moveLeague). */
   function move(key, dir) {
@@ -1571,30 +2730,42 @@
     if (home && home !== prefs.geo) return "on";
     return home || prefs.geoVpn === false ? "off" : null;
   }
+  /** The offers in the order and by the rule of ralenti.app/vpn/ (vpn.py): a free version first, then the cheapest,
+   *  then by name; no pick of ours (UX: the page's rule, one for the site and the apps). */
+  function vpnOffers() {
+    return feed.vpns.offers.slice().sort(function (a, b) {
+      var pa = typeof a.price === "number" ? a.price : Infinity, pb = typeof b.price === "number" ? b.price : Infinity;
+      return (b.free_tier ? 1 : 0) - (a.free_tier ? 1 : 0) || pa - pb
+        || String(a.name || "").toLowerCase().localeCompare(String(b.name || "").toLowerCase());
+    });
+  }
   function hasVpnOffers() { return !!(feed && feed.vpns && feed.vpns.offers && feed.vpns.offers.length); }
   function httpsUrl(u) { return typeof u === "string" && /^https:\/\/[^\s"<>]+$/.test(u) ? u : null; }
   /** "2026-12" -> "décembre 2026" in the page's language. */
   function monthName(yyyyMm) {
     var m = /^(\d{4})-(\d{2})$/.exec(yyyyMm || "");
     if (!m) return yyyyMm || "";
-    try { return new Date(+m[1], +m[2] - 1, 1).toLocaleDateString(UI, { month: "long", year: "numeric" }); } catch (e) { return yyyyMm; }
+    try { return new Date(+m[1], +m[2] - 1, 1).toLocaleDateString(LOC, { month: "long", year: "numeric" }); } catch (e) { return yyyyMm; }
   }
   /** The countries where most versions of the followed leagues blocked here would play (from allow lists). */
   function unlockCountries() {
     if (!prefs.country || !feed) return [];
+    // One count, in matches (UX): the matches with a version blocked here that plays there.
     var count = {};
     feed.matches.forEach(function (m) {
       if (prefs.leagues.indexOf(m.league) < 0) return;
+      var here = {};
       m.videos.forEach(function (v) {
         if (availableIn(v, prefs.country) !== false || !v.region || !v.region.allowed) return;
-        v.region.allowed.forEach(function (c) { if (/^[A-Z]{2}$/.test(c)) count[c] = (count[c] || 0) + 1; });
+        v.region.allowed.forEach(function (c) { if (/^[A-Z]{2}$/.test(c)) here[c] = 1; });
       });
+      Object.keys(here).forEach(function (c) { count[c] = (count[c] || 0) + 1; });
     });
     return Object.keys(count).sort(function (a, b) { return count[b] - count[a]; }).slice(0, 3)
       .map(function (c) { return [c, count[c]]; });
   }
 
-  function offerCard(o, i) {
+  function offerCard(o) {
     var link = httpsUrl(o.affiliate) || httpsUrl(o.url);
     var affiliate = !!httpsUrl(o.affiliate);
     var facts = [];
@@ -1605,116 +2776,66 @@
     if (o.free_tier) facts.push(t("vpn_free_limited"));
     var price = typeof o.price === "number"
       ? o.price.toLocaleString(UI, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : null;
-    return el("div", { class: "offer" + (i === 0 ? " pick" : "") },
-      i === 0 ? el("span", { class: "badge pick-badge" }, "★ " + t("vpn_pick")) : null,
+    return el("div", { class: "offer" },
       el("div", { class: "head" },
         VPN_LOGOS[o.key] ? el("img", { src: "vpn/" + o.key + ".png", alt: "", width: 52, height: 52 })
           : el("span", { class: "logo-letter" }, String(o.name || "?").charAt(0)),
         el("div", null, el("b", null, o.name), PERKS[o.perk] ? el("span", null, t("perk_" + o.perk)) : null)),
-      price ? el("div", { class: "price" }, el("span", { class: "display" }, price),
-        el("span", null, " " + t("vpn_per_month", "").trim()), el("small", null, t("vpn_long_plan"))) : null,
       typeof o.speed === "number" ? el("div", { class: "speed" }, el("span", null, t("vpn_speed")),
         [1, 2, 3].map(function (n) { return el("i", { class: n <= o.speed ? "on" : "" }); })) : null,
       el("ul", { class: "facts" }, facts.map(function (f) { return el("li", null, f); })),
       link ? el("a", { class: "btn focusable", "data-key": "offer-" + o.key, href: link, target: "_blank",
         rel: affiliate ? "sponsored noopener" : "noopener" }, t("web_vpn_see")) : null,
-      el("div", { class: "fine" }, t(affiliate ? "vpn_affiliate" : "vpn_official")));
+      // The price in small by the link, never as the card's headline (the user, 15 Dec: « aucun incentive à afficher
+      // le prix d'offres VPN qui n'ont pas encore passé de partenariat avec moi »).
+      el("div", { class: "fine" }, t(affiliate ? "vpn_affiliate" : "vpn_official") + (price ? " · " + t("web_vpn_from", t("vpn_per_month", price)) : "")));
+  }
+
+  /** The site's line on links, read before the first offer (UX, 14 Dec): only while no offer is affiliated,
+   *  since an affiliated one says so on its card (vpn_affiliate). */
+  function linksLine() {
+    return vpnOffers().some(function (o) { return httpsUrl(o.affiliate); }) ? null
+      : el("p", { class: "muted small vpn-links" }, t("web_vpn_links"));
   }
 
   function vpnView() {
     var page = el("div", { class: "page vpn" });
     page.appendChild(el("div", { class: "bar" },
       button({ class: "icon-btn", "aria-label": t("back"), "data-key": "back", html: ICON.back, onclick: back })));
-    var on = vpnState() === "on";
-    page.appendChild(el("h1", null, on ? t("vpn_change_country") : t("vpn_headline")));
-    if (on) page.appendChild(el("p", { class: "lead" }, t("web_vpn_on_intro")));
-    else {
-      page.appendChild(el("p", { class: "lead" }, t("web_vpn_most")));
-      page.appendChild(el("p", { class: "muted" }, t("web_vpn_intro")));
-    }
-    if (prefs.country) page.appendChild(el("p", { class: "where-now" + (vpnState() ? " " + vpnState() : "") },
-      tWith("web_vpn_you_are", [flag(prefs.country), " " + countryName(prefs.country)]),
-      vpnState() ? " · " + t(on ? "vpn_state_on" : "vpn_state_off") : null));
-    if (TV && !on) page.appendChild(el("p", { class: "hint" }, t("web_vpn_tv")));
+    var on = vpnState() === "on", cc = prefs.country;
+    // Where the TV watches from: the country on its own line, so no preposition to agree.
+    page.appendChild(el("p", { class: "country-from" }, t(TV ? "country_from" : "web_country_from")));
+    page.appendChild(el("h1", { class: "country-now" }, cc ? [flag(cc), " " + countryName(cc)] : "\uD83D\uDCCD ?"));
+    if (vpnState()) page.appendChild(el("p", { class: "country-via" + (on ? " on" : "") }, t(on ? "vpn_state_on" : "vpn_state_off")));
+    // What you see: the bar's switch, and what each side means.
+    var what = el("div", { class: "section" }, el("h2", null, t("country_what")), scopeSwitch("big"),
+      el("p", { class: "muted" }, t(prefs.onlyHere ? "switch_mine_h" : "switch_all_h")));
+    page.appendChild(what);
     if (!feed) { page.appendChild(el("p", { class: "muted" }, t("loading"))); return page; }
+    // The count stays in both states (UX): hidden with My country, with a lock with Everywhere.
+    var nb = blockedGames();
+    if (nb) what.appendChild(el("p", { class: "country-count" }, tn(prefs.onlyHere ? "hidden_here" : "hidden_locked", nb)));
 
     var where = unlockCountries();
-    if (where.length) page.appendChild(el("div", { class: "section" }, el("h2", null, t("vpn_on_where")),
+    if (where.length) page.appendChild(el("div", { class: "section" }, el("h2", null, t("country_more")),
       el("p", null, on ? t("web_vpn_on_where_h") : t("web_vpn_where_h")),
       el("div", { class: "wrapchips" }, where.map(function (w) {
-        return el("span", { class: "chip static" }, flag(w[0]), " " + countryName(w[0]), el("span", { class: "more" }, tn("vpn_on_more", w[1])));
+        return el("span", { class: "chip static" }, flag(w[0]), " " + countryName(w[0]), el("span", { class: "more" }, "+" + tn("games", w[1])));
       }))));
     else if (on) page.appendChild(el("p", { class: "muted" }, t("web_vpn_on_nothing")));
     if (!hasVpnOffers()) { if (!on) page.appendChild(el("p", { class: "muted" }, t("vpn_none"))); return page; }
     // With a VPN already on, the offers stay folded: a small link, not the page.
     if (on) {
       page.appendChild(el("details", { class: "offers-fold" }, el("summary", { class: "focusable", tabindex: "0" }, t("web_vpn_offers")),
-        el("div", { class: "offers" }, feed.vpns.offers.map(offerCard))));
+        linksLine(), el("div", { class: "offers" }, vpnOffers().map(offerCard))));
       return page;
     }
-    page.appendChild(el("div", { class: "offers" }, feed.vpns.offers.map(offerCard)));
+    page.appendChild(el("div", { class: "section" }, el("h2", null, t("country_pick_vpn")),
+      TV ? el("p", { class: "hint" }, t("web_vpn_tv")) : el("p", { class: "muted" }, t("web_vpn_intro")), linksLine()));
+    page.appendChild(el("div", { class: "offers" }, vpnOffers().map(offerCard)));
     page.appendChild(el("p", { class: "muted small" }, t("vpn_on_back")));
     if (feed.vpns.checked) page.appendChild(el("p", { class: "muted small" }, t("vpn_checked", monthName(feed.vpns.checked))));
     return page;
-  }
-
-  // ---------- First run ----------
-
-  var onbFrom = null; // the step shown last: where the bar starts from and which way the step slides in
-  function onbDone() { prefs.onboarded = true; save(); location.replace("#/"); }
-  /** Local (what YouTube shows in your country) or international (every country, a VPN for the rest).
-   *  A tile chooses and moves on (Settings.kt ModePicker). */
-  function modeOptions(onPick) {
-    return el("div", { class: "options mode-opts" }, [[true, "only_here_on", "mode_local_h"], [false, "only_here_off", "mode_intl_h"]].map(function (o) {
-      return button({ class: "option" + (prefs.onlyHere === o[0] ? " on" : ""), "data-key": o[0] ? "mode-local" : "mode-intl",
-        onclick: function () { prefs.onlyHere = o[0]; save(); onPick(); } },
-        el("b", null, o[0] ? (prefs.country ? flag(prefs.country) : "\uD83D\uDCCD") : "\uD83C\uDF0D", " " + t(o[1])), el("span", null, t(o[2])));
-    }));
-  }
-  /** First run, as on Android TV (0.10.0): 0 local or international, 1 ready (watch, or customize first),
-   *  2-4 leagues, length, language. */
-  function welcomeView() {
-    var step = view.step || 0, from = onbFrom;
-    onbFrom = step;
-    var moved = from !== null && from !== step;
-    var custom = step >= 2, n = step - 1;  // customizing: 1 to 3
-    var shell = el("div", { class: "onb" + (custom ? "" : " intro") });
-    var fill = null;
-    if (custom) {
-      var pct = function (k) { return Math.round(Math.max(k, 0) / 3 * 100); };
-      fill = el("i", { style: "width:" + pct(moved && from >= 2 ? from - 1 : n) + "%" });
-      if (moved) requestAnimationFrame(function () { requestAnimationFrame(function () { fill.style.width = pct(n) + "%"; }); });
-    }
-    shell.appendChild(el("div", { class: "onb-top" },
-      step > 0
-        ? button({ class: "icon-btn", "aria-label": t("back"), "data-key": "prev", html: ICON.back, onclick: function () { history.back(); } })
-        : el("img", { class: "onb-logo", src: "../assets/logo.svg", alt: "Ralenti" }),
-      custom ? el("div", { class: "onb-bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "3", "aria-valuenow": String(n),
-        "aria-label": t("step_n", n, 3) }, fill) : el("div", { class: "onb-space" }),
-      el("span", { class: "onb-count", "aria-hidden": "true" }, custom ? n + " / 3" : "")));
-    var body = el("div", { class: "onb-body" + (moved ? (step > from ? " fwd" : " back") : "") });
-    var foot = el("div", { class: "onb-foot" });
-    if (step === 0) {
-      add(body, [el("p", { class: "lead" }, t("intro_sub")), el("h1", null, t("mode_t")),
-        modeOptions(function () { go("#/welcome/1"); })]);
-    } else if (step === 1) {
-      add(body, [el("h1", null, t("ready_t")), el("p", { class: "lead" }, t("ready_h"))]);
-      add(foot, [button({ class: "btn", "data-key": "go-watch", onclick: onbDone }, t("go_watch")),
-        button({ class: "btn ghost", "data-key": "go-customize", onclick: function () { go("#/welcome/2"); } }, t("go_customize"))]);
-    } else {
-      var keys = [null, null, "onb_leagues", "onb_length", "onb_lang"][step];
-      add(body, [el("h1", null, t(keys + "_t")), el("p", { class: "hint" }, t(keys + "_h"))]);
-      if (!feed) body.appendChild(el("p", { class: "muted" }, feedError ? t("feed_error", feedError) : t("loading")));
-      else add(body, step === 2 ? el("div", { class: "onb-leagues" }, presetOptions(render)) : step === 3 ? formatOptions(render) : languageOptions(render));
-      var stuck = step === 2 && feed && !followed().length;
-      add(foot, [button({ class: "btn" + (stuck ? " dim" : ""), "data-key": "next", "aria-disabled": stuck ? "true" : null,
-        onclick: function () { if (stuck) return; if (step < 4) go("#/welcome/" + (step + 1)); else onbDone(); } },
-        t(step < 4 ? "next" : "start_watching")),
-        el("span", { class: "onb-err", role: "status" }, stuck ? t("pick_one_league") : "")]);
-    }
-    shell.appendChild(body);
-    shell.appendChild(foot);
-    return shell;
   }
 
   // ---------- Remote control: arrows move the focus, OK clicks, Back goes back ----------
@@ -1729,7 +2850,7 @@
   }
   function focusFirst() {
     // In order of preference (one selector list would pick whichever comes first on the page).
-    var order = [".tvc", ".card", ".shield", ".option.on", ".chip.on", ".btn", ".focusable"];
+    var order = [".tvs-tab.on", ".page.vpn .scope-switch", ".tvm-row", ".tvsrc .chip.on", ".tvc", ".card", ".shield", ".option.on", ".chip.on", ".btn", ".focusable"];
     for (var i = 0; i < order.length; i++) {
       var pick = app.querySelector(order[i]);
       if (pick) { pick.focus({ preventScroll: true }); return; }
@@ -1739,6 +2860,15 @@
     var cur = document.activeElement;
     var list = focusables();
     if (!cur || list.indexOf(cur) < 0) { focusFirst(); return; }
+    // In the TV home's top bar, ◀ ▶ stay in the bar: from 📍 to the switch, not down into the cards.
+    var topBar = (dir === "left" || dir === "right") && cur.closest && cur.closest(".tvh-top");
+    if (topBar) list = list.filter(function (e) { return topBar.contains(e); });
+    // ▲ from the rows goes up to the top bar (« + Ajouter des ligues », as the first visit's banner says), never
+    // sideways into the rail, which ◀ reaches.
+    if (dir === "up" && cur.closest && cur.closest(".tvh-rows")) list = list.filter(function (e) { return !e.closest(".tvh-rail"); });
+    var firstShelf = dir === "up" && cur.closest && cur.closest(".tvh-shelf");
+    var addBtn = firstShelf && firstShelf === app.querySelector(".tvh-shelf") && app.querySelector('.tvh-top [data-key="add-leagues"]');
+    if (addBtn) { addBtn.focus({ preventScroll: true }); return; }
     var a = cur.getBoundingClientRect();
     var ax = a.left + a.width / 2, ay = a.top + a.height / 2;
     var best = null, bestScore = Infinity;
@@ -1856,11 +2986,18 @@
     return true;
   }
 
+  if (TV) window.addEventListener("blur", function () {
+    setTimeout(function () {
+      var sh = view.name === "play" && player.stageEl && player.stageEl.querySelector(".shield");
+      if (sh && document.activeElement && document.activeElement.tagName === "IFRAME") sh.focus({ preventScroll: true });
+    }, 0);
+  });
   var BACK_KEYS = { 10009: 1, 461: 1, 8: 1, 27: 1, 166: 1 };  // Tizen, webOS, Backspace, Escape, BrowserBack
   document.addEventListener("keydown", function (e) {
     var tag = (e.target && e.target.tagName) || "";
     if (tag === "INPUT" || tag === "TEXTAREA") return;
     var k = e.key, code = e.keyCode;
+    if (TV && view.name === "play" && !(player.stageEl && player.stageEl.querySelector(".poster")) && tvpKey(e, code, k)) return;
     var onPlayer = document.activeElement && document.activeElement.classList.contains("shield");
     if (onPlayer && (k === "ArrowLeft" || code === 37)) { seek(-10); e.preventDefault(); return; }
     if (onPlayer && (k === "ArrowRight" || code === 39)) { seek(10); e.preventDefault(); return; }
@@ -1869,6 +3006,7 @@
     if (code === 417) { seek(10); return; }
     if (tag === "SELECT" && (code === 38 || code === 40)) return;  // the list itself
     var dir = { 37: "left", 38: "up", 39: "right", 40: "down" }[code];
+    if (TV && view.name === "settings" && tvSettingsKey(dir, code, k, e)) return;
     if (dir && (TV || document.activeElement !== document.body)) {
       if (TV || e.target.classList.contains("focusable")) { moveFocus(dir); e.preventDefault(); }
       return;
@@ -1902,6 +3040,91 @@
       if (e.source === window.parent && e.data && e.data.ralenti === "visibility") onHidden(!!e.data.hidden);
     });
   }
+
+  // ---------- The site's bar (the user's option A, 11 Dec 2026) ----------
+  // The same bar as on ralenti.app (docs/site/sitebar.py), above the app's own: the logo leads to the site,
+  // Explorer, Sur ma télé and Vidéo bloquée ? to its pages, « Regarder » is lit (here) and brings the app's home
+  // back; the language menu changes the app's language, as Settings › Langue does. Not on TVs.
+  function siteBar() {
+    var SB = window.RALENTI_SITEBAR;
+    if (!SB || TV || SHELL) return;
+    var lang = SB.T[UI] ? UI : "en", w = SB.T[lang];
+    var home = function (l) { return l === "fr" ? "" : l.toLowerCase() + "/"; };
+    var up = "../" + home(lang);
+    var links = function () {
+      return [el("a", { href: "../" + (SB.match_langs.indexOf(lang) >= 0 ? home(lang) : "") + "match/" }, w[0]),
+        el("a", { href: up + "#installer" }, w[1]), el("a", { href: "../" + home((SB.vpn_from || {})[lang] || lang) + "vpn/" }, w[7])];  // no VPN pages of its own: another language's
+    };
+    var watch = function (cls) {
+      return el("a", { class: cls, href: "#/", "aria-current": "page", onclick: function (e) {
+        e.preventDefault(); closeAll(); toHome(); } }, w[2]);
+    };
+    /** The round moon / sun button, as the site's (docs/site/theme.py): one touch switches the theme and keeps the
+     *  choice on the device, under the same key as the site. */
+    function themeButton(th, lang) {
+      if (!th) return null;
+      var words = th.T[lang] || th.T.en, root = document.documentElement;
+      var b = el("button", { type: "button", class: "th-btn", html: th.icons });
+      function name() {
+        var light = root.getAttribute("data-theme") === "light", s = words[light ? 1 : 0];
+        b.setAttribute("aria-label", s); b.title = s;
+        var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = th.bg[light ? 1 : 0];
+      }
+      b.onclick = function () {
+        var to = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+        root.setAttribute("data-theme", to);
+        try { localStorage.setItem(th.key, to); } catch (e) { /* private mode: the choice lasts the page */ }
+        name();
+      };
+      name();
+      return b;
+    }
+    var name = "";
+    var items = SB.names.filter(function (n) { return ALL[n[0]]; }).map(function (n) {
+      if (n[0] === lang) name = n[1];
+      return el("li", { class: n[0] === SB.first_non_latin ? "sb-sep" : null },
+        el("a", { href: "#", hreflang: n[0], lang: n[0], "aria-current": n[0] === lang ? "page" : null, onclick: function (e) {
+          e.preventDefault(); closeAll();
+          if (n[0] !== lang) setUiLang(n[0] === AUTO_UI ? null : n[0]);
+        } }, el("span", { dir: SB.rtl.indexOf(n[0]) >= 0 ? "rtl" : null }, n[1])));
+    });
+    var langMenu = el("details", { class: "sb-lang" },
+      el("summary", { "aria-label": w[3] + ": " + name }, el("span", { class: "sb-long" }, name), el("span", { class: "sb-short" }, lang === "zh-Hant" ? "繁中" : lang.toUpperCase())),
+      el("ul", { class: "sb-menu" }, items));
+    var more = el("details", { class: "sb-more" },
+      el("summary", { "aria-label": w[4], html: '<svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg>' }),
+      el("div", { class: "sb-panel" }, links(), watch("sb-open-m")));
+    var bar = el("header", { class: "sb", "data-lang": lang },
+      el("div", { class: "sb-row" },
+        el("a", { class: "sb-brand", href: up, dir: "ltr" }, el("img", { src: "../assets/logo.svg", alt: "", width: "70", height: "63" }),
+          el("span", { lang: "en", translate: "no" }, "Ralenti")),
+        el("nav", { class: "sb-links", "aria-label": "Ralenti" }, links()),
+        el("div", { class: "sb-end" }, themeButton(SB.theme, lang), langMenu, watch("sb-open"), more)));
+    var all = [langMenu, more];
+    function closeAll(focus) { all.forEach(function (d) { if (d.open) { d.open = false; if (focus === d) d.querySelector("summary").focus(); } }); }
+    all.forEach(function (d) {
+      d.addEventListener("toggle", function () {
+        if (!d.open) return;
+        all.forEach(function (o) { if (o !== d) o.open = false; });
+        var cur = d.querySelector(".sb-menu [aria-current]");
+        if (cur && d.matches(":focus-within")) cur.focus();
+      });
+      d.addEventListener("keydown", function (e) {
+        var list = [].slice.call(d.querySelectorAll(".sb-menu a, .sb-panel a")), at = list.indexOf(document.activeElement);
+        if (e.key === "Escape") { closeAll(d); e.preventDefault(); }
+        else if (d.open && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+          var next = at < 0 ? (e.key === "ArrowDown" ? 0 : list.length - 1) : (at + (e.key === "ArrowDown" ? 1 : -1) + list.length) % list.length;
+          list[next].focus(); e.preventDefault();
+        }
+      });
+    });
+    document.addEventListener("click", function (e) { all.forEach(function (d) { if (!d.contains(e.target)) d.open = false; }); });
+    document.body.insertBefore(bar, app);
+    // The app's sticky rows (the chips, the player) sit under the bar, whatever its height.
+    var pad = function () { document.documentElement.style.setProperty("--sb-h", bar.offsetHeight + "px"); };
+    pad(); window.addEventListener("resize", pad);
+  }
+  siteBar();
 
   // ---------- Start ----------
 

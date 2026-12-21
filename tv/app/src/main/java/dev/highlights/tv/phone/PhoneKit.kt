@@ -20,12 +20,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
+import dev.highlights.tv.ui.caps
 import dev.highlights.tv.ui.Accent
 import dev.highlights.tv.ui.Condensed
 import dev.highlights.tv.ui.Muted
@@ -70,6 +72,26 @@ fun PChip(selected: Boolean, label: String, onClick: () -> Unit, modifier: Modif
     }
 }
 
+/** « + Ajouter des ligues »: a chip drawn dashed, so it reads as a way in, not a league. */
+@Composable
+fun AddChip(label: String, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(20.dp)
+    Row(
+        Modifier.clip(shape)
+            .drawBehind {
+                drawRoundRect(PanelHi, cornerRadius = androidx.compose.ui.geometry.CornerRadius(20.dp.toPx()),
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(1.5.dp.toPx(),
+                        pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx()))))
+            }
+            .clickable(onClick = onClick)
+            .heightIn(min = 40.dp)
+            .padding(horizontal = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text("+ $label", color = Muted, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+    }
+}
+
 @Composable
 fun PButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier, primary: Boolean = true,
             enabled: Boolean = true) {
@@ -90,7 +112,7 @@ fun PButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier, p
 @Composable
 fun PSectionTitle(title: String, hint: String? = null, modifier: Modifier = Modifier) {
     androidx.compose.foundation.layout.Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(title.uppercase(), fontFamily = Condensed, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp,
+        Text(title.caps(), fontFamily = Condensed, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp,
             color = Color.White, letterSpacing = 0.6.sp)
         if (hint != null) Text(hint, color = Muted, fontSize = 13.sp, lineHeight = 17.sp)
     }

@@ -10,13 +10,15 @@
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import os
 import sys
+import time
 from contextlib import closing
 from pathlib import Path
 
-from . import build, crawl, matches, rounds, schedules
+from . import build, catalog, crawl, cross, matches, rounds, schedules, stats
 from .catalog import SOURCES_BY_KEY
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -62,11 +64,47 @@ def main(argv=None):
     Path(a.db).parent.mkdir(parents=True, exist_ok=True)
 
     def refresh():
+        """One run, then its figures (stats.py): also when it fails, so that the quota it spent is not lost."""
+        started = time.time()
+        crawl.API_UNITS.clear()
+        try:
+            work()
+        except BaseException:
+            figures(started, ok=False)
+            raise
+        figures(started, ok=True)
+
+    def figures(started: float, ok: bool):
+        try:
+            feed_file = Path(a.out) / "feed.json"
+            size = feed_file.stat().st_size if ok and feed_file.exists() else None
+            with closing(crawl.connect(a.db)) as db:
+                data = stats.record(db, started, time.time(), size, ok)
+                index = stats.index_report(db)
+            stats.write(data, Path(a.db).with_name("runs.json"))
+            Path(a.db).with_name("index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")) + "\n",
+                                                          encoding="utf-8")
+            for d in index.get("cup_doubles", []):
+                logging.warning("cup: %s is in two ties of %s %s (%s): one is another club", d["club"], d["cup"], d["round"], ", ".join(d["written"]))
+            logging.info("YouTube quota: %d units this run, %d today (Pacific day %s)", data["runs"][-1]["units"],
+                         data["quota"][data["runs"][-1]["day"]], data["runs"][-1]["day"])
+        except Exception as exc:  # the figures never stop a run
+            logging.warning("run figures skipped: %s", exc)
+
+    def work():
         # a fresh connection each time: serve() calls this from another thread
         with closing(crawl.connect(a.db)) as db:
             crawl.crawl(db, api_key, pages=int(os.environ.get("CRAWL_PAGES") or 1))
-            pages = match_pages(db)  # first: it fetches the games the rounds come from
-            schedules.fetch(db)  # the rounds football-data.org leaves out
+            schedules.fetch(db)  # the rounds football-data.org leaves out, and the scores of matches.EXT_PAGES
+            try:
+                cross.fetch(db)  # the leagues' games read at a second source, for index.json's « cross »
+            except Exception as exc:  # the second source never stops a run
+                logging.warning("second source: %s", exc)
+            try:
+                cross.fetch_organisers(db)  # the organisers' own schedules, once a day (« usage fair »)
+            except Exception as exc:
+                logging.warning("organisers: %s", exc)
+            pages = match_pages(db)  # before the feed: it fetches the games the rounds come from
             feed = build.build_feed(db)
             rounds.annotate(db, feed, feed["generated"])
             build.trim(feed, feed["generated"])
@@ -87,11 +125,19 @@ def main(argv=None):
             except Exception as exc:  # no network: the pages from the games already stored
                 logging.warning("football-data.org: %s", exc)
             try:
+                matches.fetch_uefa(db)  # the Europa, Conference and Nations League, whole from UEFA
+            except Exception as exc:
+                logging.warning("UEFA games: %s", exc)
+            try:
                 matches.fetch_details(db)  # stadium and scorers from the organiser (UEFA)
             except Exception as exc:
                 logging.warning("organiser details: %s", exc)
             cur = matches.current_rounds(db)
             matches.write_current(cur, Path(a.out) / "matches", matches.schedules(db, cur))
+            if matches.CUP_PAGES:
+                matches.write_cups(matches.cup_ties(db), Path(a.out) / "matches")
+            if matches.MMA_PAGES and catalog.MMA_OPEN:
+                matches.write_mma(matches.mma_nights(db), Path(a.out) / "matches")
             return matches.build_pages(db)
         except Exception as exc:
             logging.warning("match pages skipped: %s", exc)
@@ -103,8 +149,8 @@ def main(argv=None):
         refresh()
     elif a.cmd == "build":
         with closing(crawl.connect(a.db)) as db:
-            pages = match_pages(db)  # first: it fetches the games the rounds come from
-            schedules.fetch(db)  # the rounds football-data.org leaves out
+            schedules.fetch(db)  # the rounds football-data.org leaves out, and the scores of matches.EXT_PAGES
+            pages = match_pages(db)  # before the feed: it fetches the games the rounds come from
             feed = build.build_feed(db)
             rounds.annotate(db, feed, feed["generated"])
             build.trim(feed, feed["generated"])

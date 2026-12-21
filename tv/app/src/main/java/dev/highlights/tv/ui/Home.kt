@@ -48,6 +48,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.PlayArrow
@@ -77,11 +78,13 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -98,6 +101,7 @@ import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import dev.highlights.tv.UiState
+import dev.highlights.tv.data.HomeRows
 import dev.highlights.tv.data.League
 import dev.highlights.tv.data.latestRound
 import dev.highlights.tv.data.byTier
@@ -124,14 +128,20 @@ private class Shelf(
     val latest: Boolean = false,
     val hidden: Int = 0,          // games of this row "only here" hides
     val inLeague: Boolean = false,  // a matchday row on a league page: no emoji, the rail names the league
+    val others: List<LeagueTile> = emptyList(),  // "Your other competitions": one tile per competition
 )
 
+/** A tile of "Your other competitions": its last game, its round, its games of the week. */
+private class LeagueTile(val league: League, val last: Match, val games: Int)
+
 // Screen split about 40 / 30 / 30: banner (tabs + focused game), then two rows of five cards.
-private val HERO_HEIGHT = 206.dp
+private val HERO_HEIGHT = 221.dp
 private val BACKDROP_H = 300.dp  // the picture runs on behind the first row, fading out
 private val CARD_W = 150.dp
 private val CARD_GAP = 12.dp
-private val RAIL_W = 76.dp
+// TV safe area (Google's TV quality guidelines, the user via t1w 14 Dec 2026): nothing that matters within
+// 48 dp of the left and right edges or 27 dp of the top and bottom; rows of cards still scroll to the edge.
+private val RAIL_W = 112.dp
 private val EDGE = 28.dp          // left edge of the content, right of the rail
 
 @Composable
@@ -142,9 +152,8 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
     val followed = prefs.leagues.mapNotNull { leagues[it] }
     val ctx = LocalContext.current
 
-    // The two filters: league (rail) and length (tabs). null = all.
+    // The league filter (rail). null = all.
     var leagueKey by rememberSaveable { mutableStateOf<String?>(null) }
-    var fmt by rememberSaveable { mutableStateOf<String?>(null) }
     if (leagueKey != null && leagueKey !in prefs.leagues) leagueKey = null
     BackHandler(enabled = leagueKey != null) { leagueKey = null }
 
@@ -152,35 +161,28 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
         feed.matches.filter { if (leagueKey == null) it.league in prefs.leagues else it.league == leagueKey }
             .filter { it.passes(prefs.clubs) }
     }
-    val counts = remember(inScope) {
-        Ranking.FORMATS.associateWith { f -> inScope.count { m -> m.videos.any { it.fmt == f } } }
-    }
     // With "only here" on: the games it hides, for a word on the rows it empties.
-    val hiddenGames = remember(state.allFeed, prefs, state.country, leagueKey, fmt) {
+    val hiddenGames = remember(state.allFeed, prefs, state.country, leagueKey) {
         val country = state.country
         if (!prefs.onlyHere || country == null) emptyList()
         else state.allFeed?.matches.orEmpty()
             .filter { if (leagueKey == null) it.league in prefs.leagues else it.league == leagueKey }
             .filter { it.passes(prefs.clubs) }
-            .filter { m ->
-                val vs = if (fmt == null) m.videos else m.videos.filter { it.fmt == fmt }
-                vs.isNotEmpty() && vs.all { it.availableIn(country) == false }
-            }
+            .filter { m -> m.videos.isNotEmpty() && m.videos.all { it.availableIn(country) == false } }
     }
-    val shelves = remember(feed, prefs, state.country, leagueKey, fmt) {
+    val shelves = remember(feed, prefs, state.country, leagueKey) {
         val stats = Ranking.statsIndex(feed)
-        val wanted = fmt ?: prefs.format
-        // With a length tab on, only games that have that length, and that version is the one shown.
-        fun pick(m: Match): Pair<Match, Video>? {
-            val vs = if (fmt == null) m.videos else m.videos.filter { it.fmt == fmt }
-            if (vs.isEmpty()) return null
-            return m to Ranking.rankedVideos(m.copy(videos = vs), prefs.copy(format = wanted), state.country, stats).first()
-        }
+        fun pick(m: Match): Pair<Match, Video>? =
+            if (m.videos.isEmpty()) null else m to Ranking.rankedVideos(m, prefs, state.country, stats).first()
         val picked = inScope.mapNotNull(::pick)  // newest first
         if (leagueKey == null) buildList {
             if (followed.size > 1 && picked.isNotEmpty()) add(Shelf("latest", ctx.getString(R.string.latest), null, picked.take(15),
                 showLeague = true, latest = true))
-            for (lg in followed) {
+            val weekAgo = System.currentTimeMillis() / 1000 - HomeRows.WEEK
+            val plan = HomeRows.plan(followed) { lg ->
+                inScope.any { it.league == lg.key && it.date >= weekAgo } || hiddenGames.any { it.league == lg.key && it.date >= weekAgo }
+            }
+            for (lg in plan.rows) {
                 val items = byTier(latestRound(picked.filter { it.first.league == lg.key }))
                 val gone = hiddenGames.filter { it.league == lg.key }
                 // Hidden in the row's round; on an emptied row, in the latest round hidden.
@@ -188,6 +190,11 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
                     else gone.firstOrNull()?.let { g -> gone.count { groupKey(it) == groupKey(g) } } ?: 0
                 add(Shelf(lg.key, lg.name, lg, items, hidden = hidden))
             }
+            if (plan.others.isNotEmpty()) add(Shelf("others", ctx.getString(R.string.home_more_t), null, emptyList(),
+                others = plan.others.mapNotNull { lg ->
+                    val games = inScope.filter { it.league == lg.key }
+                    games.maxByOrNull { it.date }?.let { LeagueTile(lg, it, games.count { g -> g.date >= weekAgo }) }
+                }))
         } else {
             val lg = leagues[leagueKey]
             // One row per matchday (cup round, NBA week or series), newest first.
@@ -198,12 +205,15 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
         }
     }
     val byId = remember(shelves) { shelves.flatMap { it.items }.associateBy { it.first.id } }
+    // « + N autres ligues » at the end of the first row: the feed's competitions not followed, a few named (0.20).
+    val notFollowed = remember(feed, prefs.leagues) { feed.leagues.filter { it.key !in prefs.leagues }.sortedBy { it.sport != followed.firstOrNull()?.sport } }
+    val moreRow = if (leagueKey == null && notFollowed.isNotEmpty()) shelves.firstOrNull { it.items.isNotEmpty() }?.key else null
 
     // Back from YouTube or another screen: focus the game we left from (first row that has it), else the newest.
     val all = shelves.flatMap { s -> s.items.map { s.key to it.first.id } }
     val target = focusMatchId?.let { id -> all.firstOrNull { it.second == id } } ?: all.firstOrNull()
     val focus = remember { FocusRequester() }
-    // Focus moves to the games on arrival and after picking a league, not when a length tab changes.
+    // Focus moves to the games on arrival and after picking a league.
     var focusTick by remember { mutableIntStateOf(0) }
     val column = rememberLazyListState()
     LaunchedEffect(focusTick) {
@@ -244,9 +254,9 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
             Box(Modifier.fillMaxWidth().height(HERO_HEIGHT)) {
                 Column {
                     val clubLeague = leagueKey?.let { leagues[it] }?.takeIf { it.teams.isNotEmpty() }
-                    TopBar(state, actions, fmt, counts,
-                        clubs = clubLeague?.let { lg -> ctx.clubsSummary(lg, prefs.clubs) to { actions.openClubs(lg.key) } }
-                    ) { fmt = it }
+                    TopBar(state, actions,
+                        clubs = clubLeague?.let { lg -> ctx.clubsSummary(lg, prefs.clubs) to { actions.openClubs(lg.key) } })
+                    if (actions.welcome && leagueKey == null) WelcomeLine(followed.size)
                     hero?.let { (m, v) -> HeroInfo(m, v, leagues[m.league], state, inLeague = leagueKey != null) }
                 }
             }
@@ -255,8 +265,7 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
                 val where = leagueKey?.let { leagues[it]?.name } ?: ctx.getString(R.string.your_leagues)
                 if (noClub) Text(ctx.getString(R.string.clubs_empty, where), color = Muted, fontSize = 16.sp,
                     modifier = Modifier.padding(horizontal = EDGE, vertical = 12.dp))
-                else Text(fmt?.let { ctx.getString(R.string.no_highlights_fmt, ctx.fmtLabel(it), where) }
-                    ?: ctx.getString(R.string.no_highlights, where), color = Muted, fontSize = 16.sp,
+                else Text(ctx.getString(R.string.no_highlights, where), color = Muted, fontSize = 16.sp,
                     modifier = Modifier.padding(horizontal = EDGE, vertical = 12.dp))
                 if (hiddenGames.isNotEmpty()) HiddenNote(hiddenGames.size, actions)
             }
@@ -267,27 +276,22 @@ fun HomeScreen(state: UiState, actions: Actions, focusMatchId: String?, onRefres
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 items(shelves.filter { it.items.isNotEmpty() || leagueKey == null }, key = { it.key }) { shelf ->
-                    ShelfRow(shelf, leagues, state, actions, fmt,
+                    ShelfRow(shelf, leagues, state, actions,
+                        more = notFollowed.takeIf { shelf.key == moreRow },
                         targetId = target?.takeIf { it.first == shelf.key }?.second, focus = focus,
-                        rowScroll = rowScroll, onFocused = { heroId = it })
+                        rowScroll = rowScroll, onFocused = { heroId = it },
+                        onLeague = { key -> leagueKey = key; heroId = null; focusTick++ })
                 }
-                // Under the last row: where the other competitions are.
-                if (leagueKey == null) item(key = "more") {
-                    Surface(
-                        onClick = actions.openLeagueSettings,
-                        modifier = Modifier.padding(start = EDGE - 10.dp, top = 6.dp),
-                        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(8.dp)),
-                        colors = ClickableSurfaceDefaults.colors(containerColor = Color.Transparent, contentColor = Muted,
-                            focusedContainerColor = Color.White, focusedContentColor = Bg),
-                    ) {
-                        Text(stringResource(R.string.more_leagues), fontSize = 15.sp,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp))
-                    }
+                // No followed competition has played for a week: say so, the rail still has them all.
+                if (leagueKey == null && followed.isNotEmpty() && shelves.none { !it.latest }) item(key = "rest") {
+                    Text(stringResource(R.string.home_rest), color = Muted, fontSize = 15.sp,
+                        modifier = Modifier.padding(horizontal = EDGE, vertical = 4.dp))
                 }
             } }
         }
         if (railOpen) Box(Modifier.fillMaxSize().background(Bg.copy(alpha = 0.6f)))  // dims the games behind
-        Rail(followed, leagueKey, railOpen, { railOpen = it }, Modifier.align(Alignment.TopStart)) { key ->
+        Rail(followed, leagueKey, railOpen, { railOpen = it }, Modifier.align(Alignment.TopStart),
+            onAdd = actions.openLeagueSettings) { key ->
             leagueKey = key
             heroId = null
             focusTick++
@@ -326,7 +330,7 @@ internal fun leagueCode(lg: League) = when (lg.key) {
     "ucl" -> "UCL"; "uel" -> "UEL"; "uecl" -> "ECL"; "unl" -> "UNL"
     "j1" -> "J1"; "thaileague" -> "T1"; "vleague" -> "VL"; "aseancup" -> "AFF"
     "ligamx" -> "MX"; "mls" -> "MLS"; "lpf" -> "LPF"; "brasileirao" -> "BR"
-    "championscup" -> "CC"; "challengecup" -> "ChC"
+    "championscup" -> "CC"; "challengecup" -> "ChC"; "ao" -> "AO"
     else -> lg.name.take(3).uppercase()
 }
 
@@ -337,15 +341,15 @@ internal fun leagueCode(lg: League) = when (lg.key) {
  */
 @Composable
 private fun Rail(leagues: List<League>, selected: String?, expanded: Boolean, onExpanded: (Boolean) -> Unit,
-                 modifier: Modifier, onSelect: (String?) -> Unit) {
+                 modifier: Modifier, onAdd: () -> Unit, onSelect: (String?) -> Unit) {
     val current = remember { FocusRequester() }
     Column(
-        modifier.fillMaxHeight().width(if (expanded) 260.dp else RAIL_W)
+        modifier.fillMaxHeight().width(if (expanded) 296.dp else RAIL_W)
             .background(if (expanded) Panel else Bg)
             .onFocusChanged { onExpanded(it.hasFocus) }
             .focusProperties { enter = { current } }
             .focusGroup()
-            .padding(horizontal = 12.dp, vertical = 22.dp),
+            .padding(start = 48.dp, end = 12.dp, top = 28.dp, bottom = 28.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Box(Modifier.height(40.dp).padding(start = 9.dp), contentAlignment = Alignment.CenterStart) {
@@ -364,8 +368,14 @@ private fun Rail(leagues: List<League>, selected: String?, expanded: Boolean, on
                     if (selected == lg.key) Modifier.focusRequester(current) else Modifier) {
                     Box(Modifier.size(34.dp, 26.dp).background(parseColor(lg.color), RoundedCornerShape(6.dp))
                         .padding(horizontal = 2.dp), contentAlignment = Alignment.Center) {
-                        Text(leagueCode(lg), fontFamily = Condensed, fontSize = 13.sp, color = Color.White, maxLines = 1)
+                        Text(leagueCode(lg), fontFamily = Scoreboard, fontSize = 13.sp, color = Color.White, maxLines = 1)
                     }
+                }
+            }
+            // Always there, after the leagues: the way to follow more (0.20).
+            RailItem(expanded, false, stringResource(R.string.add_leagues), onAdd) {
+                Box(Modifier.size(34.dp, 26.dp).border(1.5.dp, Muted, RoundedCornerShape(6.dp)), contentAlignment = Alignment.Center) {
+                    Icon(Icons.Default.Add, null, modifier = Modifier.size(18.dp))
                 }
             }
         }
@@ -397,57 +407,35 @@ private fun RailItem(expanded: Boolean, selected: Boolean, label: String, onClic
     }
 }
 
-// ---------- Top bar: length tabs, then VPN, best channels and settings at the right ----------
+// ---------- Top bar: the country at the left; what you see, best channels and settings at the right ----------
 
 @Composable
-private fun TopBar(state: UiState, actions: Actions, fmt: String?, counts: Map<String, Int>,
-                   clubs: Pair<String, () -> Unit>? = null, onFormat: (String?) -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(start = EDGE, end = 36.dp, top = 12.dp, bottom = 2.dp),
+private fun TopBar(state: UiState, actions: Actions, clubs: Pair<String, () -> Unit>? = null) {
+    Row(Modifier.fillMaxWidth().padding(start = EDGE, end = 48.dp, top = 27.dp, bottom = 2.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         // Nothing above this row: Up stays put instead of jumping into the rail.
         val top = Modifier.focusProperties { up = FocusRequester.Cancel }
-        // The tabs take what the buttons leave, and scroll if a language or an extra button needs
-        // more: the buttons on the right always stay on screen.
-        Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()).padding(vertical = 6.dp),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            // Lengths with nothing to show are left out, and no counts: fewer words in the bar.
-            Chip(fmt == null, { onFormat(null) }, stringResource(R.string.tab_all), top, check = false, small = true)
-            for (f in Ranking.FORMATS) {
-                if ((counts[f] ?: 0) == 0 && fmt != f) continue
-                val label = stringResource(when (f) {
-                    "short" -> R.string.tab_short; "extended" -> R.string.tab_extended; else -> R.string.tab_condensed
-                })
-                Chip(fmt == f, { onFormat(f) }, label, top, check = false, small = true)
-            }
-            Text(
-                when {
-                    state.refreshing -> stringResource(R.string.updating)
-                    state.error != null -> stringResource(R.string.offline)
-                    else -> ""
-                },
-                color = Muted, fontSize = 13.sp, maxLines = 1,
-            )
+        val status = when {
+            state.refreshing -> stringResource(R.string.updating)
+            state.error != null -> stringResource(R.string.offline)
+            else -> null
         }
+        status?.let { Text(it, color = Muted, fontSize = 13.sp, maxLines = 1, softWrap = false) }
+        Spacer(Modifier.weight(1f))
         // In a league: which clubs to show.
         clubs?.let { (label, open) -> TopButton(Icons.Default.Person, label, open, top, compact = true) }
         // A new version: one press to install it, no Downloader. Red, icon only: the row has no room left.
         if (state.update != null) TopButton(Icons.Default.Refresh, stringResource(R.string.update_short), actions.openUpdate,
             top, compact = true, highlight = true)
-        // Local (only what plays in the country YouTube sees us in) or international (every
-        // broadcaster): one press switches. Local is the light mode, for those without a VPN.
-        val local = state.prefs.onlyHere
-        // International: where YouTube places us, and whether a VPN is on: the way to the VPN screen.
-        // Left of the switch, so the switch stays put under the focus when it appears.
-        if (!local) {
-            val vpnState = stringResource(if (state.vpnOn) R.string.vpn_state_on else R.string.vpn_state_off)
-            TopButton(Icons.Default.Place, state.country?.let { "${flag(it)} $it · $vpnState" } ?: vpnState, actions.openVpnGuide, top,
-                compact = true, highlight = state.vpnOn)
-        }
-        ModeSwitch(local, state.country, { actions.setLocal(!local) }, top)
-        // Icons only, so the length tabs keep their room; the name shows while the button has focus.
+        // Spoiler-free on: said next to the switch, else the plain thumbnails look like a bug (UX). OK opens the setting.
+        if (state.prefs.spoilerFree) TopButton(null, stringResource(R.string.spoiler_free), actions.openSpoilers, top)
+        // The country where YouTube sees the TV (only what plays there) or everywhere (locks included): one press
+        // switches. The country is named in the switch, no longer in a chip of its own (UX, 15 Dec 2026).
+        ScopeSwitch(!state.prefs.onlyHere, { actions.setLocal(!state.prefs.onlyHere) }, top, state.country)
+        // Icons only; the name shows while the button has focus.
         TopButton(Icons.Default.Star, stringResource(R.string.best_channels), actions.openSources, top, compact = true)
         TopButton(Icons.Default.Settings, stringResource(R.string.settings), actions.openSettings,
-            top.focusProperties { right = FocusRequester.Cancel }, compact = true)
+            top.focusProperties { end = FocusRequester.Cancel }, compact = true)
     }
 }
 
@@ -489,62 +477,73 @@ private fun BoxScope.FocusCaption(label: String) {
 }
 
 /**
- * Local and International side by side, the active one filled, the other outlined: one press
- * switches. Focused, the caption says what the press will do.
+ * "Mon pays ● Partout": a switch. Off, the knob sits left in orange and « Mon pays » is lit (only
+ * what plays here); on, it sits right in green and « Partout » is lit (everything, locks included).
+ * Both words always show, so it says where you are and what the press will do.
  */
 @Composable
-private fun ModeSwitch(local: Boolean, country: String?, onToggle: () -> Unit, modifier: Modifier = Modifier) {
-    var focused by remember { mutableStateOf(false) }
-    Box {
-        Surface(
-            onClick = onToggle,
-            modifier = modifier.onFocusChanged { focused = it.isFocused },
-            shape = ClickableSurfaceDefaults.shape(CircleShape),
-            colors = ClickableSurfaceDefaults.colors(containerColor = Color.Black.copy(alpha = 0.5f),
-                focusedContainerColor = Color.White),
-            scale = ClickableSurfaceDefaults.scale(focusedScale = 1.06f),
-        ) {
-            Row(Modifier.padding(4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                ModeSegment((country?.let { flag(it) + " " } ?: "") + stringResource(R.string.only_here_on), local, focused)
-                ModeSegment("🌍 " + stringResource(R.string.only_here_off), !local, focused)
+fun ScopeSwitch(all: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier, country: String? = null) {
+    val ctx = LocalContext.current
+    val on = if (all) Accent else MINE
+    Surface(
+        onClick = onToggle,
+        modifier = modifier,
+        shape = ClickableSurfaceDefaults.shape(CircleShape),
+        colors = ClickableSurfaceDefaults.colors(containerColor = Color.Black.copy(alpha = 0.5f),
+            focusedContainerColor = Color.Black.copy(alpha = 0.75f)),
+        border = ClickableSurfaceDefaults.border(focusedBorder = Border(BorderStroke(2.dp, Color.White), shape = CircleShape)),
+        scale = ClickableSurfaceDefaults.scale(focusedScale = 1.06f),
+    ) {
+        Row(Modifier.padding(horizontal = 14.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            // « 🇫🇷 France » where the country is known, else « Mon pays ».
+            Text(country?.let { "${flag(it)} ${ctx.countryName(it)}" } ?: stringResource(R.string.switch_mine), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
+                color = if (all) Color.White.copy(alpha = 0.5f) else MINE)
+            Box(Modifier.size(width = 38.dp, height = 22.dp).background(on.copy(alpha = 0.3f), CircleShape).padding(3.dp),
+                contentAlignment = if (all) Alignment.CenterEnd else Alignment.CenterStart) {
+                Box(Modifier.size(16.dp).background(on, CircleShape))
             }
+            Text(stringResource(R.string.switch_all), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
+                color = if (all) Accent else Color.White.copy(alpha = 0.5f))
         }
-        if (focused) FocusCaption(stringResource(if (local) R.string.switch_to_intl else R.string.switch_to_local))
     }
 }
 
-@Composable
-private fun ModeSegment(label: String, active: Boolean, focused: Boolean) {
-    val pill = RoundedCornerShape(50)
-    Text(label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
-        color = when { active -> OnAccent; focused -> Bg; else -> Color.White },
-        modifier = (if (active) Modifier.background(Accent, pill)
-            else Modifier.border(1.5.dp, if (focused) Bg.copy(alpha = 0.5f) else Color.White.copy(alpha = 0.45f), pill))
-            .padding(horizontal = 12.dp, vertical = 5.dp))
-}
+/** The orange of « Mon pays ». */
+val MINE = Color(0xFFFF9F43)
 
 @Composable
-private fun ShelfRow(shelf: Shelf, leagues: Map<String, League>, state: UiState, actions: Actions, fmt: String?,
-                     targetId: String?, focus: FocusRequester, rowScroll: BringIntoViewSpec,
-                     onFocused: (String) -> Unit) {
+private fun ShelfRow(shelf: Shelf, leagues: Map<String, League>, state: UiState, actions: Actions,
+                     more: List<League>? = null, targetId: String?, focus: FocusRequester, rowScroll: BringIntoViewSpec,
+                     onFocused: (String) -> Unit, onLeague: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(Modifier.padding(horizontal = EDGE), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             val color = if (shelf.latest) Accent else shelf.league?.let { vivid(parseColor(it.color)) } ?: Accent
             Box(Modifier.size(4.dp, 16.dp).background(color, RoundedCornerShape(2.dp)))
-            Text(shelf.title.uppercase(), fontFamily = Condensed, fontSize = 16.sp,
+            Text((if (shelf.league != null && !shelf.inLeague) shelf.title.uppercase() else shelf.title.caps()), fontFamily = if (shelf.league != null && !shelf.inLeague) Scoreboard else Condensed, fontSize = 16.sp,
                 color = Color.White, letterSpacing = 0.8.sp)
             if (shelf.latest) Box(Modifier.size(8.dp).background(Accent, CircleShape))
-            else if (shelf.league != null && !shelf.inLeague) Text(leagueEmoji(shelf.league), fontSize = 16.sp)
+            // The sport's mark only when more than one sport is followed (UX, 15 Dec 2026): 🏆 of the cups too.
+            else if (shelf.league != null && !shelf.inLeague &&
+                state.prefs.leagues.mapNotNull { leagues[it]?.sport ?: "football" }.distinct().size > 1)
+                SportMark(shelf.league)
             shelf.note?.let {
                 Text("  $it", color = Muted, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
-        if (shelf.items.isEmpty() && shelf.hidden > 0) {
+        if (shelf.others.isNotEmpty()) {
+            CompositionLocalProvider(LocalBringIntoViewSpec provides rowScroll) { LazyRow(
+                contentPadding = PaddingValues(horizontal = EDGE),
+                horizontalArrangement = Arrangement.spacedBy(CARD_GAP),
+            ) {
+                items(shelf.others, key = { it.league.key }) { t -> LeagueTileCard(t) { onLeague(t.league.key) } }
+            } }
+        } else if (shelf.items.isEmpty() && shelf.hidden > 0) {
             HiddenNote(shelf.hidden, actions)
         } else if (shelf.items.isEmpty()) {
             val ctx = LocalContext.current
-            Text(fmt?.let { ctx.getString(R.string.no_games_fmt, ctx.fmtLabel(it)) } ?: ctx.getString(R.string.no_games), color = Muted, modifier = Modifier.padding(horizontal = EDGE))
+            Text(ctx.getString(R.string.no_games), color = Muted, modifier = Modifier.padding(horizontal = EDGE))
         } else {
             val rowState = rememberLazyListState()
             LaunchedEffect(targetId) {
@@ -561,15 +560,80 @@ private fun ShelfRow(shelf: Shelf, leagues: Map<String, League>, state: UiState,
                 items(shelf.items, key = { it.first.id }) { (m, v) ->
                     MatchCard(
                         m, v, leagues[m.league], state,
-                        showLeague = shelf.showLeague,
-                        onClick = { actions.openMatch(m, fmt) },
+                        showLeague = shelf.showLeague, inLeague = shelf.inLeague,
+                        onClick = { actions.openMatch(m, null) },
                         onFocus = { onFocused(m.id) },
                         modifier = if (m.id == targetId) Modifier.focusRequester(focus) else Modifier,
                     )
                 }
+                if (more != null) item(key = "more") { MoreLeaguesCard(more, actions.openLeagueSettings) }
             } }
             // Nearly empty: say why, so Ralenti does not look broken.
             if (shelf.hidden > 0 && shelf.items.size < 3) HiddenNote(shelf.hidden, actions)
+        }
+    }
+}
+
+/** Code on its colour and name, then two lines: the last game's day, then « Matchday 15 · 8 games ». */
+@Composable
+private fun LeagueTileCard(t: LeagueTile, onClick: () -> Unit) {
+    val ctx = LocalContext.current
+    Surface(
+        onClick = onClick,
+        modifier = Modifier.width(CARD_W * 1.5f + CARD_GAP / 2),
+        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
+        colors = ClickableSurfaceDefaults.colors(containerColor = Panel, contentColor = Color.White,
+            focusedContainerColor = Color.White, focusedContentColor = Bg),
+        scale = ClickableSurfaceDefaults.scale(focusedScale = 1.04f),
+    ) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Box(Modifier.size(34.dp, 26.dp).background(parseColor(t.league.color), RoundedCornerShape(6.dp))
+                    .padding(horizontal = 2.dp), contentAlignment = Alignment.Center) {
+                    Text(leagueCode(t.league), fontFamily = Scoreboard, fontSize = 13.sp, color = Color.White, maxLines = 1)
+                }
+                Text(t.league.name, fontFamily = Condensed, fontSize = 17.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            Text(ctx.matchDate(t.last.copy(kickoff = null)), fontSize = 14.sp, maxLines = 1,
+                modifier = Modifier.graphicsLayer { alpha = 0.75f })
+            Text(ctx.roundLabel(t.last, t.league) + " · " +
+                ctx.resources.getQuantityString(R.plurals.games, t.games, t.games),
+                fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.graphicsLayer { alpha = 0.75f })
+        }
+    }
+}
+
+/** The first run's banner, one line under the top bar: what was chosen, and where to add (the rail). */
+@Composable
+private fun WelcomeLine(count: Int) {
+    val ctx = LocalContext.current
+    val arrow = if (LocalLayoutDirection.current == LayoutDirection.Rtl) "▶" else "◀"
+    Row(Modifier.padding(start = EDGE, end = 48.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text(ctx.resources.getQuantityString(R.plurals.welcome_ready, count, count), color = Color.White, fontSize = 16.sp,
+            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+        Text("$arrow " + stringResource(R.string.add_leagues), color = Accent, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+    }
+}
+
+/** « + N autres ligues » and three of them by name: opens Settings › Leagues. */
+@Composable
+private fun MoreLeaguesCard(others: List<League>, onClick: () -> Unit) {
+    val ctx = LocalContext.current
+    Surface(
+        onClick = onClick,
+        modifier = Modifier.width(CARD_W).aspectRatio(16f / 9f),
+        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
+        colors = ClickableSurfaceDefaults.colors(containerColor = Panel, contentColor = Color.White,
+            focusedContainerColor = Color.White, focusedContentColor = Bg),
+        border = ClickableSurfaceDefaults.border(border = Border(BorderStroke(1.5.dp, Muted.copy(alpha = 0.5f)), shape = RoundedCornerShape(10.dp))),
+        scale = ClickableSurfaceDefaults.scale(focusedScale = 1.04f),
+    ) {
+        Column(Modifier.fillMaxSize().padding(horizontal = 14.dp, vertical = 8.dp), verticalArrangement = Arrangement.Center) {
+            Text(ctx.resources.getQuantityString(R.plurals.more_leagues_n, others.size, others.size),
+                fontFamily = Condensed, fontSize = 18.sp, lineHeight = 19.sp, maxLines = 2)
+            Text(others.take(3).joinToString(" · ") { it.name }, fontSize = 12.sp, maxLines = 1,
+                overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp).graphicsLayer { alpha = 0.75f })
         }
     }
 }
@@ -620,28 +684,35 @@ private fun HeroInfo(m: Match, v: Video, league: League?, state: UiState, inLeag
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             // In a league, the rail already says which: no badge.
             if (!inLeague) league?.let { LeagueChip(it, size = 12) }
-            Text(LocalContext.current.matchDate(m), color = Muted, fontSize = 14.sp)
+            // Line heights set: Noto Sans Arabic's taller lines would push the facts onto the row title.
+            Text(listOfNotNull(LocalContext.current.gameLine(m), LocalContext.current.matchDate(m)).joinToString(" · "),
+                color = Muted, fontSize = 14.sp, lineHeight = 18.sp)
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            TeamLine(m.home, crest = 36.dp, size = 32)
-            Text("VS", fontFamily = Condensed, fontSize = 20.sp, color = Muted)
-            TeamLine(m.away, crest = 36.dp, size = 32)
+            val (a, b) = sides(m)
+            // A fighter has no club, no colours: his name without a roundel (UX); a night keeps its league's letters.
+            val crest = if (m.event != null && !m.isNight) 0.dp else 36.dp
+            TeamLine(if (a == 0) m.home else m.away, crest = crest, size = 32, badge = dev.highlights.tv.data.Badges.of(m, a))
+            if (!m.isNight) {  // an MMA night's own entry has one name
+                Text(if (awayFirst(m)) "@" else "VS", fontFamily = Scoreboard, fontSize = 20.sp, color = Muted)
+                TeamLine(if (b == 0) m.home else m.away, crest = crest, size = 32, badge = dev.highlights.tv.data.Badges.of(m, b))
+            }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             // Channel, spoken language, length: each said once (the language as a voice icon and a flag).
             val facts = Color(0xFFCCCCCC)
             // The league's own channel goes unsaid, as on the cards.
             if (src?.official != true) {
-                Text(src?.short ?: src?.name ?: v.src, color = facts, fontSize = 15.sp, maxLines = 1)
+                Text(src?.short ?: src?.name ?: v.src, color = facts, fontSize = 15.sp, lineHeight = 20.sp, maxLines = 1)
                 Text("·", color = Muted, fontSize = 15.sp)
             }
             Icon(VoiceIcon, feed.languages[v.lang] ?: v.lang, tint = facts, modifier = Modifier.size(17.dp))
-            Text(LANG_FLAGS[v.lang]?.let { flag(it) } ?: v.lang.uppercase(), fontSize = 16.sp)
+            Text(langMark(v.lang) ?: v.lang.uppercase(), fontSize = 16.sp)
             Text("·", color = Muted, fontSize = 15.sp)
-            Text(LocalContext.current.fmtLabel(v.fmt) + formatDuration(v.dur).let { if (it.isEmpty()) "" else " $it" },
-                color = facts, fontSize = 15.sp, maxLines = 1)
+            Text(LocalContext.current.fmtLabel(v.fmt, v.dur, feed.football(m.league)) + formatDuration(v.dur).let { if (it.isEmpty()) "" else " $it" },
+                color = facts, fontSize = 15.sp, lineHeight = 20.sp, maxLines = 1)
             // Only the exception is shown: "available" is the normal case and needs no badge.
-            if (available == false) Pill(stringResource(R.string.not_in, state.country ?: ""),
+            if (available == false) Pill(LocalContext.current.notIn(state.country),
                 bg = Warn.copy(alpha = 0.25f), fg = Warn, icon = Icons.Default.Lock, size = 13)
             else if (opensInYouTube(v, state)) Pill(stringResource(R.string.opens_youtube), bg = Color(0x33FFFFFF), size = 13)
             if (m.videos.size > 1) Text(stringResource(R.string.versions_n, m.videos.size), color = Muted, fontSize = 14.sp)
@@ -652,7 +723,7 @@ private fun HeroInfo(m: Match, v: Video, league: League?, state: UiState, inLeag
 /** YouTube-style card: rounded thumbnail that grows with a white outline on focus, text underneath. */
 @Composable
 fun MatchCard(m: Match, v: Video, league: League?, state: UiState, showLeague: Boolean,
-              onClick: () -> Unit, onFocus: () -> Unit,
+              onClick: () -> Unit, onFocus: () -> Unit, inLeague: Boolean = false,
               modifier: Modifier = Modifier, width: Dp = CARD_W) {
     var focused by remember { mutableStateOf(false) }
     val available = v.availableIn(state.country)
@@ -692,14 +763,21 @@ fun MatchCard(m: Match, v: Video, league: League?, state: UiState, showLeague: B
             }
         }
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text("${m.home} vs ${m.away}", maxLines = 1, overflow = TextOverflow.Ellipsis,
+            Text(versus(m, short = true), maxLines = 1, overflow = TextOverflow.Ellipsis,
                 fontWeight = FontWeight.SemiBold, fontSize = 13.sp,
                 color = if (focused) Color.White else Color(0xFFDDDDDD))
             val src = state.feed?.sources?.get(v.src)
             // The league's own channel goes unsaid: the row and the picture already name the league.
             val channel = if (src?.official == true) null else src?.short ?: src?.name ?: v.src
             // Channel and day for every card; one that only opens in YouTube has the mark on its picture.
-            val line = listOfNotNull(channel, LocalContext.current.matchDate(m))
+            // The channel isolated: « CANAL+ » would read « +CANAL » inside an Arabic line.
+            // Tennis: the round and the draw, « Quart de finale · Dames » (its channel is the tournament's own).
+            // MMA: the night and the weight class alone, « UFC 335 · Poids légers »: with the channel and the day the
+            // line was cut (a row holds several nights, the night's name tells them apart; the day is above).
+            // In the league's own row « UFC » is said already (« Fight Night · Poids moyens »); in its view the row
+            // names the night, the weight class is enough.
+            val line = if (m.event != null) listOfNotNull(LocalContext.current.mmaLine(m, league?.name.takeIf { !showLeague }, night = !inLeague, card = true))
+                else listOfNotNull(channel?.let { "\u2068$it\u2069" }, LocalContext.current.gameLine(m), LocalContext.current.matchDate(m))
             Text(line.joinToString(" · "),
                 color = Muted, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
@@ -712,9 +790,12 @@ fun SpoilerArt(m: Match, league: League?) {
     val c = vivid(parseColor(league?.color ?: "#303030"))
     Box(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(c, Bg))), contentAlignment = Alignment.Center) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            Crest(m.home, 34.dp)
-            Text("VS", fontFamily = Condensed, fontSize = 14.sp, color = Color.White.copy(alpha = 0.85f))
-            Crest(m.away, 34.dp)
+            val (a, b) = sides(m)
+            Crest(if (a == 0) m.home else m.away, 34.dp, dev.highlights.tv.data.Badges.of(m, a))
+            if (!m.isNight) {
+                Text(if (awayFirst(m)) "@" else "VS", fontFamily = Scoreboard, fontSize = 14.sp, color = Color.White.copy(alpha = 0.85f))
+                Crest(if (b == 0) m.home else m.away, 34.dp, dev.highlights.tv.data.Badges.of(m, b))
+            }
         }
     }
 }

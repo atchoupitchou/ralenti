@@ -1,7 +1,5 @@
 package dev.highlights.tv.ui
 
-import androidx.compose.foundation.Image
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.tv.material3.Typography
@@ -64,19 +62,47 @@ val Ok = Color(0xFF2BA640)
 val Warn = Color(0xFFFF6B6B)
 
 /** Big Shoulders Display: the wordmark and scoreboard face (team names, titles, chips). */
-val Condensed = FontFamily(
+internal val Shoulders = FontFamily(
     Font(R.font.big_shoulders_extrabold, FontWeight.Normal),
     Font(R.font.big_shoulders_bold, FontWeight.Bold),
     Font(R.font.big_shoulders_extrabold, FontWeight.ExtraBold),
 )
 
 /** Barlow: everything else. */
-val Body = FontFamily(
+private val Barlow = FontFamily(
     Font(R.font.barlow_regular, FontWeight.Normal),
     Font(R.font.barlow_medium, FontWeight.Medium),
     Font(R.font.barlow_semibold, FontWeight.SemiBold),
     Font(R.font.barlow_bold, FontWeight.Bold),
 )
+
+/**
+ * Arabic (0.19): neither face has Arabic letters. Noto Kufi Arabic for what Big Shoulders draws,
+ * Noto Sans Arabic for the rest; Latin team names then come from the system font.
+ */
+private val KufiArabic = FontFamily(
+    Font(R.font.noto_kufi_arabic_bold, FontWeight.Normal),
+    Font(R.font.noto_kufi_arabic_bold, FontWeight.Bold),
+    Font(R.font.noto_kufi_arabic_bold, FontWeight.ExtraBold),
+)
+private val SansArabic = FontFamily(
+    Font(R.font.noto_sans_arabic_regular, FontWeight.Normal),
+    Font(R.font.noto_sans_arabic_regular, FontWeight.Medium),
+    Font(R.font.noto_sans_arabic_semibold, FontWeight.SemiBold),
+    Font(R.font.noto_sans_arabic_bold, FontWeight.Bold),
+)
+
+/** True while the app speaks Arabic (read at each use: the language can change without a restart). */
+fun arabic(): Boolean = java.util.Locale.getDefault().language == "ar"
+
+val Condensed: FontFamily get() = if (arabic()) KufiArabic else Shoulders
+val Body: FontFamily get() = if (arabic()) SansArabic else Barlow
+
+/** Names that stay in Latin letters in every language (teams, leagues, their codes): always Big Shoulders. */
+val Scoreboard: FontFamily get() = Shoulders
+
+/** Language names, each in its own script: Barlow for the Latin ones in every language (the system font is wider). */
+val NamesFace: FontFamily get() = Barlow
 
 private fun bodyTypography() = Typography().run {
     fun TextStyle.b() = copy(fontFamily = Body)
@@ -112,11 +138,15 @@ fun parseColor(hex: String): Color = runCatching {
 /** League colours like Ligue 1's navy vanish on black: lift the dark ones. */
 fun vivid(c: Color): Color = if (c.luminance() < 0.12f) lerp(c, Color.White, 0.3f) else c
 
-fun sportEmoji(sport: String?) = when (sport) { "basketball" -> "🏀"; "rugby" -> "🏉"; else -> "⚽" }
+fun sportEmoji(sport: String?) = when (sport) {
+    "basketball" -> "🏀"; "rugby" -> "🏉"; "tennis" -> "🎾"; "mma" -> "🥊"
+    "hockey" -> "🏒"; "american_football" -> "🏈"  // as /web and /tv
+    else -> "⚽"
+}
 
 /** A trophy for the European cups, else the sport's ball. */
 fun leagueEmoji(lg: dev.highlights.tv.data.League) =
-    if (lg.key in dev.highlights.tv.data.CUPS) "🏆" else sportEmoji(lg.sport)
+    if (lg.key in dev.highlights.tv.data.CUPS || lg.key in dev.highlights.tv.data.NATIONAL_CUPS) "🏆" else sportEmoji(lg.sport)
 
 // ---------- Small pieces ----------
 
@@ -148,25 +178,76 @@ fun KeyCap(text: String) {
 
 @Composable
 fun LeagueChip(league: League, modifier: Modifier = Modifier, size: Int = 11) {
-    Text(
-        league.name.uppercase(),
-        modifier = modifier
-            .background(parseColor(league.color), RoundedCornerShape(5.dp))
-            .border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(5.dp))
-            .padding(horizontal = 7.dp, vertical = 2.dp),
-        color = Color.White, fontFamily = Condensed, fontSize = size.sp, letterSpacing = 0.6.sp,
-    )
+    val box = modifier
+        .background(parseColor(league.color), RoundedCornerShape(5.dp))
+        .border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(5.dp))
+        .padding(horizontal = 7.dp, vertical = 2.dp)
+    if (league.sport == "tennis") {  // the drawn ball and the tournament's initials, « AO » (UX)
+        Row(box, verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            Icon(TennisIcon, null, tint = Color.White, modifier = Modifier.size((size * 1.15f).dp))
+            Text(league.key.uppercase(), color = Color.White, fontFamily = Scoreboard, fontSize = size.sp, letterSpacing = 0.6.sp)
+        }
+        return
+    }
+    Text(league.name.uppercase(), modifier = box,
+        color = Color.White, fontFamily = Scoreboard, fontSize = size.sp, letterSpacing = 0.6.sp)
 }
 
-/** App mark: a basketball and a football slowing into a play triangle, and the wordmark. */
+/** A sport's mark beside a row's title or a game's line: its emoji, and for MMA the drawn glove (UX, 19 Dec 2026:
+ *  the same glove as /web and /tv, where 🥊 is grey or missing without a colour emoji font). */
+@Composable
+fun SportMark(league: League?, size: Int = 16) {
+    if (league?.sport == "mma") Icon(GloveIcon, null, tint = Color.Unspecified, modifier = Modifier.size((size * 1.15f).dp))
+    else Text(league?.let(::leagueEmoji) ?: sportEmoji(null), fontSize = size.sp)
+}
+
+/** A boxing glove in profile, the UFC's red: the same three shapes as /web's GLOVE_SVG (web/app.js); the thumb is
+ *  set off by an outline of the background's colour where the SVG uses a mask. */
+val GloveIcon: ImageVector by lazy {
+    val red = androidx.compose.ui.graphics.SolidColor(Color(0xFFD20A0A))
+    val thumb = "M3.6 12.2C3.6 10.3 5 9.2 6.6 9.2C8 9.2 8.9 10 9.3 11.1L9.6 12H13.4C14.6 12 15.4 12.8 15.4 13.8C15.4 14.8 14.6 15.6 13.4 15.6H7.2C5.1 15.6 3.6 14.2 3.6 12.2Z"
+    fun nodes(d: String) = androidx.compose.ui.graphics.vector.PathParser().parsePathString(d).toNodes()
+    ImageVector.Builder("Glove", 24.dp, 24.dp, 24f, 24f).apply {
+        addPath(nodes("M7 7C7 4.2 9 2.2 11.8 2.2H15.6C18.6 2.2 20.6 4.3 20.6 7.3V12.4C20.6 15 18.9 16.6 16.6 16.6H9.6C8 16.6 7 15.5 7 13.9Z"), fill = red)
+        addPath(nodes(thumb), fill = androidx.compose.ui.graphics.SolidColor(Bg),
+            stroke = androidx.compose.ui.graphics.SolidColor(Bg), strokeLineWidth = 2.6f)
+        addPath(nodes(thumb), fill = red)
+        addPath(nodes("M9.2 18.2H18.4V21C18.4 21.6 17.9 22 17.3 22H10.3C9.7 22 9.2 21.6 9.2 21Z"), fill = red)
+    }.build()
+}
+
+/** A tennis ball and its two seams, drawn: the 🎾 emoji is grey without a colour emoji font (UX). */
+val TennisIcon: ImageVector by lazy {
+    ImageVector.Builder("Tennis", 24.dp, 24.dp, 24f, 24f).apply {
+        // The same as /web's TENNIS_SVG (web/app.js).
+        listOf("M12,3a9,9 0,1 1,0 18a9,9 0,1 1,0 -18z",
+               "M6.6,4.8c2.8,4 2.8,10.4 0,14.4", "M17.4,4.8c-2.8,4 -2.8,10.4 0,14.4").forEach {
+            addPath(androidx.compose.ui.graphics.vector.PathParser().parsePathString(it).toNodes(), fill = null,
+                stroke = androidx.compose.ui.graphics.SolidColor(Color.Black), strokeLineWidth = 2.2f,
+                strokeLineCap = androidx.compose.ui.graphics.StrokeCap.Round)
+        }
+    }.build()
+}
+
+/**
+ * The logo and « RALENTI » on one baseline (ux/logo): the arc's feet stand on the letters' baseline, the logo as tall
+ * as the capitals, 0.22 × the letters' size between them; the word in Big Shoulders ExtraBold whatever the language.
+ * [size] keeps its old meaning for the screens that place it: the word's size is about [size] × 1.05.
+ */
 @Composable
 fun Logo(size: Dp = 30.dp, wordmark: Boolean = true) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(size * 0.35f)) {
-        // Without the wordmark (the collapsed rail) only the compact, square mark fits.
-        if (wordmark) Image(painterResource(R.drawable.ralenti_mark), null, Modifier.size(width = size * 8f / 3f, height = size))
-        else Image(painterResource(R.drawable.ralenti_icon), null, Modifier.size(size * 1.25f))
-        if (wordmark) Text("Ralenti", fontFamily = Condensed, fontWeight = FontWeight.ExtraBold,
-            fontSize = (size.value * 1.05f).sp, color = Color.White)
+    val fs = size * 1.05f
+    val markH = fs * 0.80f  // Big Shoulders' capitals are 0.80 of its size
+    val mark = Modifier.size(width = markH * (RalentiMark.WIDTH / RalentiMark.HEIGHT), height = markH)
+    if (!wordmark) {  // the collapsed rail: the logo alone
+        RalentiMarkStill(mark)
+        return
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(fs * 0.22f)) {
+        RalentiMarkStill(mark.alignBy { it.measuredHeight })
+        Text("RALENTI", Modifier.alignByBaseline(), fontFamily = Shoulders, fontWeight = FontWeight.ExtraBold,
+            fontSize = with(LocalDensity.current) { fs.toSp() }, color = Color.White, maxLines = 1, softWrap = false)
     }
 }
 
@@ -192,6 +273,16 @@ private val NBA_CODES = mapOf(
 )
 
 /** "Man City" -> MCI, "Lakers" -> LAL, "Nottingham Forest" -> NFO. */
+/** Capitals in the TV's language for our own words: Turkish i → İ, Greek capitals without accents (ΑΓΩΝΕΣ).
+ * Names of leagues and teams keep plain capitals: CHAMPIONS LEAGUE, not CHAMPİONS. */
+fun String.caps(): String {
+    val loc = java.util.Locale.getDefault()
+    val up = uppercase(loc)
+    return if (loc.language != "el") up
+    else java.text.Normalizer.normalize(up, java.text.Normalizer.Form.NFD).replace(Regex("\\p{Mn}"), "")
+        .let { java.text.Normalizer.normalize(it, java.text.Normalizer.Form.NFC) }
+}
+
 fun teamAbbrev(name: String): String {
     NBA_CODES[name]?.let { return it }
     val w = name.split(' ', '-').filter { it.isNotBlank() && it.lowercase() !in NOISE }
@@ -203,28 +294,42 @@ fun teamAbbrev(name: String): String {
     }.uppercase()
 }
 
-/** Not the club's real badge: a coloured roundel with its short name, like a scoreboard. */
+/** Not the club's real badge: a roundel with its abbreviation. With a badge from the feed (data/Badges.kt), the club's
+ * colour, its abbreviation and a ring in its second colour (UX's option A); otherwise the old scoreboard roundel. */
 @Composable
-fun Crest(name: String, size: Dp) {
+fun Crest(name: String, size: Dp, badge: dev.highlights.tv.data.Badge? = null) {
+    val text = badge?.text ?: teamAbbrev(name)
+    // As on /web and /tv (web/app.css): 0.42 of the diameter for two letters, 0.36 for three, and four or five
+    // (LOSC, ESTAC) scaled down to fit (×0.8, ×0.66).
+    val k = when (text.length) { in 0..2 -> 0.42f; 3 -> 0.36f; 4 -> 0.36f * 0.8f; else -> 0.36f * 0.66f }
+    val fs = with(LocalDensity.current) { (size * k).toSp() }
+    val bg = badge?.bg?.let { Color(it) }
+    val fg = badge?.fg?.let { Color(it) }
+    if (bg != null && fg != null) {
+        Box(
+            Modifier.size(size).background(bg, CircleShape).border(size * 3f / 64f, badge.ring?.let { Color(it) } ?: fg, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) { Text(text, fontFamily = Scoreboard, fontSize = fs, color = fg, maxLines = 1, softWrap = false) }
+        return
+    }
     val c = teamColor(name)
-    val fs = with(LocalDensity.current) { (size * 0.34f).toSp() }
     Box(
         Modifier.size(size)
             .background(Brush.linearGradient(listOf(lerp(c, Color.White, 0.15f), lerp(c, Color.Black, 0.25f))), CircleShape)
             .border(2.dp, Color.White.copy(alpha = 0.3f), CircleShape),
         contentAlignment = Alignment.Center,
     ) {
-        Text(teamAbbrev(name), fontFamily = Condensed, fontSize = fs,
+        Text(text, fontFamily = Scoreboard, fontSize = fs, maxLines = 1, softWrap = false,
             color = if (c.luminance() > 0.5f) Color.Black else Color.White)
     }
 }
 
 /** One line of the scoreboard: crest + big condensed team name. */
 @Composable
-fun TeamLine(name: String, crest: Dp = 38.dp, size: Int = 32) {
+fun TeamLine(name: String, crest: Dp = 38.dp, size: Int = 32, badge: dev.highlights.tv.data.Badge? = null) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Crest(name, crest)
-        Text(name.uppercase(), fontFamily = Condensed, fontSize = size.sp, color = Color.White,
+        if (crest > 0.dp) Crest(name, crest, badge)  // 0: a name alone (an MMA fighter)
+        Text(name.uppercase(), fontFamily = Scoreboard, fontSize = size.sp, color = Color.White,
             maxLines = 1, letterSpacing = 0.5.sp)
     }
 }
@@ -308,7 +413,8 @@ fun OptionTile(
     val shape = RoundedCornerShape(14.dp)
     Surface(
         onClick = onClick,
-        modifier = modifier.size(width, height),
+        // Arabic's lines are taller (Noto Sans Arabic): 15 % more room, or a tile's last line is cut.
+        modifier = modifier.size(width, if (arabic()) height * 1.15f else height),
         shape = ClickableSurfaceDefaults.shape(shape),
         colors = rowColors(),
         border = ClickableSurfaceDefaults.border(

@@ -49,7 +49,7 @@ private val MEDALS = listOf(Color(0xFFFFC94D), Color(0xFFCFD8DC), Color(0xFFD7A1
 @Composable
 fun SourcesScreen(state: UiState, actions: Actions) {
     val feed = state.feed ?: return
-    var lang by remember { mutableStateOf(state.prefs.language) }
+    var lang by remember { mutableStateOf(state.prefs.videoLang) }
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
     val ctx = LocalContext.current
@@ -60,30 +60,30 @@ fun SourcesScreen(state: UiState, actions: Actions) {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text(stringResource(R.string.best_channels).uppercase(), fontFamily = Condensed, fontSize = 36.sp, color = Color.White)
-            Text(stringResource(R.string.sources_h, ctx.fmtLabel(state.prefs.format)),
+            Text(stringResource(R.string.best_channels).caps(), fontFamily = Condensed, fontSize = 36.sp, color = Color.White)
+            Text(stringResource(R.string.sources_h),
                 color = Muted, fontSize = 15.sp)
         }
         item {
             LazyRow(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 items(feed.languages.entries.toList(), key = { it.key }) { (code, name) ->
                     Chip(selected = code == lang, onClick = { lang = code }, label = name,
-                        modifier = if (code == state.prefs.language) Modifier.focusRequester(first) else Modifier)
+                        modifier = if (code == state.prefs.videoLang) Modifier.focusRequester(first) else Modifier)
                 }
             }
         }
         for (league in feed.leagues.sortedBy { state.prefs.leagues.indexOf(it.key).let { i -> if (i < 0) 99 else i } }) {
-            val ranked = Ranking.bestSources(feed, league.key, lang, state.prefs.format)
+            val ranked = Ranking.bestSources(feed, league.key, lang)
             item(key = league.key) {
                 Row(Modifier.padding(top = 16.dp), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Box(Modifier.size(5.dp, 22.dp).background(vivid(parseColor(league.color)), RoundedCornerShape(3.dp)))
-                    Text(league.name.uppercase(), fontFamily = Condensed, fontSize = 22.sp, color = Color.White)
-                    Text(leagueEmoji(league), fontSize = 16.sp)
+                    Text(league.name.uppercase(), fontFamily = Scoreboard, fontSize = 22.sp, color = Color.White)
+                    SportMark(league)
                 }
                 if (ranked.isEmpty()) {
                     val others = feed.stats.filter { it.league == league.key }
-                        .sortedByDescending { Ranking.sourceScore(it, state.prefs.format) }
+                        .sortedByDescending { Ranking.sourceScore(it) }
                         .map { it.lang }.distinct().take(3)
                         .joinToString(", ") { feed.languages[it] ?: it }
                     Text(ctx.getString(R.string.no_channel_in, feed.languages[lang] ?: lang) +
@@ -126,7 +126,7 @@ private fun SourceRow(rank: Int, s: SourceStat, state: UiState, actions: Actions
                 val mainFormat = s.formats.maxByOrNull { it.value }?.key
                 Text(listOfNotNull(
                     s.medianDur?.let { "~${formatDuration(it)}" },
-                    mainFormat?.let { ctx.getString(R.string.mostly, ctx.fmtLabel(it)) },
+                    mainFormat?.let { ctx.getString(R.string.mostly, ctx.fmtLabel(it, s.medianDur, state.feed!!.football(s.league))) },
                     if (s.medianDelayH < 0.5) ctx.getString(R.string.first_to_post)
                     else ctx.getString(R.string.after_first, s.medianDelayH.toString()),
                 ).joinToString("  ·  "), color = Muted, fontSize = 14.sp)

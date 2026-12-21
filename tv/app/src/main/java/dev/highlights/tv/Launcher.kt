@@ -15,25 +15,33 @@ object Launcher {
 
     data class App(val pkg: String, val label: String)
 
-    fun play(ctx: Context, videoId: String, player: String) {
+    /** [account]: the whole YouTube app, signed in, instead of its quick player that comes back at the end. */
+    fun play(ctx: Context, videoId: String, player: String, account: Boolean = false) {
         val uri = Uri.parse("https://www.youtube.com/watch?v=$videoId")
         val order = when (player) {
-            "smarttube" -> SMARTTUBE + YOUTUBE_TV + YOUTUBE
+            "smarttube" -> if (STORE) listOf(YOUTUBE_TV, YOUTUBE) else SMARTTUBE + YOUTUBE_TV + YOUTUBE
             else -> listOf(YOUTUBE_TV, YOUTUBE)
         }
         for (pkg in order.filter { installed(ctx, it) }) {
             try {
-                // Asks YouTube to close at the end of the video, back to Ralenti; not every
-                // YouTube app honours it.
-                ctx.startActivity(Intent(Intent.ACTION_VIEW, uri).setPackage(pkg)
-                    .putExtra("finish_on_ended", true).putExtra("force_fullscreen", true)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                // finish_on_ended asks YouTube to close at the end of the video, back to Ralenti. YouTube for
+                // Android TV then plays in a player of its own, signed out of the account: one Back to Ralenti,
+                // but ads even with Premium (measured on the Philips, 21 Dec 2026). Whoever chose YouTube as
+                // their player wants their account: the whole app, without the extra; it does not close at the
+                // end. The built-in player's fallback (a video that refuses embedding) keeps the quick way back.
+                val intent = Intent(Intent.ACTION_VIEW, uri).setPackage(pkg).putExtra("force_fullscreen", true)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                if (!account) intent.putExtra("finish_on_ended", true)
+                ctx.startActivity(intent)
                 return
             } catch (_: ActivityNotFoundException) {
             }
         }
         startOrToast(ctx, Intent(Intent.ACTION_VIEW, uri))
     }
+
+    /** Whether YouTube's own app is there to take a video over. */
+    fun youtubeInstalled(ctx: Context) = installed(ctx, YOUTUBE_TV) || installed(ctx, YOUTUBE)
 
     private fun startOrToast(ctx: Context, intent: Intent) {
         try {
@@ -49,6 +57,11 @@ object Launcher {
         val uri = Uri.parse(url)
         if (uri.scheme != "https") return  // links come from the feed: no http, intent: or file:
         val pkg = listOf(YOUTUBE_TV, YOUTUBE).firstOrNull { installed(ctx, it) }
+        // The store edition never sends the TV to a browser (many have none, and Play's TV review refuses it).
+        if (STORE && pkg == null) {
+            Toast.makeText(ctx, R.string.install_youtube, Toast.LENGTH_LONG).show()
+            return
+        }
         try {
             ctx.startActivity(Intent(Intent.ACTION_VIEW, uri).apply { pkg?.let { setPackage(it) } }
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -57,7 +70,7 @@ object Launcher {
         }
     }
 
-    fun smartTubeInstalled(ctx: Context) = SMARTTUBE.any { installed(ctx, it) }
+    fun smartTubeInstalled(ctx: Context) = !STORE && SMARTTUBE.any { installed(ctx, it) }
 
     /**
      * Well-known VPN apps. Many (NordVPN included) keep their VpnService private, so the

@@ -104,7 +104,7 @@ TEAMS = {
         "VLL": ("Valladolid", ["valladolid", "real valladolid"]),
         "RAC": ("Racing Santander", ["racing santander", "racing de santander", "racing club de santander"]),
         "MAL": ("Málaga", ["malaga", "malaga cf"]),
-        "DEP": ("Deportivo", ["deportivo la coruna", "deportivo de la coruna", "depor"]),
+        "DEP": ("Deportivo", ["deportivo la coruna", "deportivo de la coruna", "deportivo a coruna", "la corogne", "depor"]),
         "ALM": ("Almería", ["almeria", "ud almeria"]),
         "GRA": ("Granada", ["granada", "granada cf"]),
         "CAD": ("Cádiz", ["cadiz", "cadiz cf"]),
@@ -190,11 +190,11 @@ TEAMS = {
         "TFC": ("Toulouse", ["toulouse", "tolosa"]),
         "FCN": ("Nantes", ["nantes", "fc nantes"]),
         "AJA": ("Auxerre", ["auxerre", "aj auxerre"]),
-        "SCO": ("Angers", ["angers", "sco angers"]),
+        "SCO": ("Angers", ["angers", "sco angers", "anger sco"]),
         "HAC": ("Le Havre", ["le havre", "havre", "hac"]),
         "FCL": ("Lorient", ["lorient", "fc lorient"]),
         "FCM": ("Metz", ["metz", "fc metz"]),
-        "PFC": ("Paris FC", ["paris fc"]),
+        "PFC": ("Paris FC", ["paris fc", "paris football club"]),  # « PARIS FOOTBALL CLUB » in Ligue 1's descriptions
         "ESTAC": ("Troyes", ["troyes", "estac", "es troyes", "estac troyes"]),
         "LMFC": ("Le Mans", ["le mans", "le mans fc"]),
         "MHSC": ("Montpellier", ["montpellier"]),
@@ -300,7 +300,7 @@ TEAMS = {
         "KOC": ("Kocaelispor", ["kocaelispor"]),
         "COR": ("Çorum", ["corum fk", "corum"]),
         "ERZ": ("Erzurumspor", ["erzurumspor fk", "erzurumspor"]),
-        "AMD": ("Amedspor", ["amed sf", "amedspor", "amed sportif"]),
+        "AMD": ("Amedspor", ["amed sf", "amed sfk", "amedspor", "amed sportif"]),
         "ANT": ("Antalyaspor", ["antalyaspor"]),
         "KAY": ("Kayserispor", ["kayserispor"]),
         "BOD": ("Bodrum", ["bodrum fk", "bodrumspor", "bodrum"]),
@@ -395,10 +395,10 @@ TEAMS = {
     },
     "euroleague": {
         "RMA": ("Real Madrid", ["real madrid"]),
-        "BAR": ("Barcelona", ["fc barcelona", "barcelona", "barca"]),
+        "BAR": ("Barcelona", ["fc barcelona", "barcelona", "barca", "fc barcelone", "barcelone"]),
         "BKN": ("Baskonia", ["kosner baskonia", "baskonia", "vitoria"]),
-        "VBC": ("Valencia", ["valencia basket", "valencia"]),
-        "OLY": ("Olympiacos", ["olympiacos", "olympiakos", "olympiacos piraeus"]),
+        "VBC": ("Valencia", ["valencia basket", "valencia", "valence"]),  # beIN's French titles
+        "OLY": ("Olympiacos", ["olympiacos", "olympiakos", "olympiacos piraeus", "olympiakos piraeus"]),
         "PAO": ("Panathinaikos", ["panathinaikos aktor", "panathinaikos"]),
         "FEN": ("Fenerbahçe", ["fenerbahce beko", "fenerbahce", "fener"]),
         "EFS": ("Anadolu Efes", ["anadolu efes", "efes"]),
@@ -407,8 +407,8 @@ TEAMS = {
         "HTA": ("Hapoel Tel Aviv", ["hapoel tel aviv", "hapoel"]),
         "ZAL": ("Žalgiris", ["zalgiris kaunas", "zalgiris"]),
         "PAR": ("Partizan", ["partizan mozzart bet", "partizan"]),
-        "CZV": ("Crvena zvezda", ["crvena zvezda meridianbet", "crvena zvezda", "red star"]),
-        "BAY": ("Bayern", ["fc bayern munich", "bayern munich", "bayern"]),
+        "CZV": ("Crvena zvezda", ["crvena zvezda meridianbet", "crvena zvezda", "red star", "etoile rouge de belgrade", "etoile rouge"]),
+        "BAY": ("Bayern", ["fc bayern munich", "bayern munich", "bayern munchen", "bayern muenchen", "bayern"]),
         "MON": ("Monaco", ["as monaco", "monaco"]),
         "PRS": ("Paris", ["paris basketball", "paris"]),
         "ASV": ("ASVEL", ["ldlc asvel", "asvel", "lyon villeurbanne"]),
@@ -660,27 +660,28 @@ TEAMS["proleague"] = {
 # Japan, Meiji Yasuda J1 League 2026-27 (August to June, a winter break): 20 clubs, English names
 # as the J.LEAGUE International channel titles them. Its J2, J3 and U21 games are rejected by
 # classify.py, and their clubs are not here.
+# The J.League's Japanese channel spells the clubs in Japanese (full-width ＦＣ, Ｆ・), see catalog.
 TEAMS["j1"] = {
-    "KAS": ("Kashima Antlers", ["kashima antlers", "kashima"]),
-    "KSW": ("Kashiwa Reysol", ["kashiwa reysol", "kashiwa"]),
-    "URA": ("Urawa Reds", ["urawa reds", "urawa red diamonds", "urawa"]),
-    "FCT": ("FC Tokyo", ["fc tokyo"]),
-    "VER": ("Tokyo Verdy", ["tokyo verdy", "verdy"]),
-    "MAC": ("Machida Zelvia", ["fc machida zelvia", "machida zelvia", "machida"]),
-    "KAW": ("Kawasaki Frontale", ["kawasaki frontale", "frontale"]),
-    "YFM": ("Yokohama F. Marinos", ["yokohama f marinos", "yokohama marinos", "f marinos"]),
-    "JEF": ("JEF United Chiba", ["jef united chiba", "jef united", "jef chiba"]),
-    "MIT": ("Mito HollyHock", ["mito hollyhock", "mito"]),
-    "SHI": ("Shimizu S-Pulse", ["shimizu s pulse", "shimizu"]),
-    "NAG": ("Nagoya Grampus", ["nagoya grampus", "nagoya"]),
-    "KYO": ("Kyoto Sanga", ["kyoto sanga f c", "kyoto sanga fc", "kyoto sanga", "kyoto"]),
-    "GAM": ("Gamba Osaka", ["gamba osaka", "gamba"]),
-    "CER": ("Cerezo Osaka", ["cerezo osaka", "cerezo"]),
-    "KOB": ("Vissel Kobe", ["vissel kobe", "vissel"]),
-    "OKA": ("Fagiano Okayama", ["fagiano okayama", "okayama"]),
-    "HIR": ("Sanfrecce Hiroshima", ["sanfrecce hiroshima", "sanfrecce", "hiroshima"]),
-    "FUK": ("Avispa Fukuoka", ["avispa fukuoka", "avispa"]),
-    "NGS": ("V-Varen Nagasaki", ["v varen nagasaki", "v varen", "nagasaki"]),
+    "KAS": ("Kashima Antlers", ["kashima antlers", "kashima", "鹿島アントラーズ"]),
+    "KSW": ("Kashiwa Reysol", ["kashiwa reysol", "kashiwa", "柏レイソル"]),
+    "URA": ("Urawa Reds", ["urawa reds", "urawa red diamonds", "urawa", "浦和レッズ"]),
+    "FCT": ("FC Tokyo", ["fc tokyo", "ＦＣ東京"]),
+    "VER": ("Tokyo Verdy", ["tokyo verdy", "verdy", "東京ヴェルディ"]),
+    "MAC": ("Machida Zelvia", ["fc machida zelvia", "machida zelvia", "machida", "ＦＣ町田ゼルビア", "町田ゼルビア"]),
+    "KAW": ("Kawasaki Frontale", ["kawasaki frontale", "frontale", "川崎フロンターレ"]),
+    "YFM": ("Yokohama F. Marinos", ["yokohama f marinos", "yokohama marinos", "f marinos", "横浜Ｆ・マリノス", "横浜F・マリノス"]),
+    "JEF": ("JEF United Chiba", ["jef united chiba", "jef united", "jef chiba", "ジェフユナイテッド千葉", "ジェフ千葉"]),
+    "MIT": ("Mito HollyHock", ["mito hollyhock", "mito", "水戸ホーリーホック"]),
+    "SHI": ("Shimizu S-Pulse", ["shimizu s pulse", "shimizu", "清水エスパルス"]),
+    "NAG": ("Nagoya Grampus", ["nagoya grampus", "nagoya", "名古屋グランパス"]),
+    "KYO": ("Kyoto Sanga", ["kyoto sanga f c", "kyoto sanga fc", "kyoto sanga", "kyoto", "京都サンガF.C.", "京都サンガ"]),
+    "GAM": ("Gamba Osaka", ["gamba osaka", "gamba", "ガンバ大阪"]),
+    "CER": ("Cerezo Osaka", ["cerezo osaka", "cerezo", "セレッソ大阪"]),
+    "KOB": ("Vissel Kobe", ["vissel kobe", "vissel", "ヴィッセル神戸"]),
+    "OKA": ("Fagiano Okayama", ["fagiano okayama", "okayama", "ファジアーノ岡山"]),
+    "HIR": ("Sanfrecce Hiroshima", ["sanfrecce hiroshima", "sanfrecce", "hiroshima", "サンフレッチェ広島"]),
+    "FUK": ("Avispa Fukuoka", ["avispa fukuoka", "avispa", "アビスパ福岡"]),
+    "NGS": ("V-Varen Nagasaki", ["v varen nagasaki", "v varen", "nagasaki", "V・ファーレン長崎", "Ｖ・ファーレン長崎"]),
 }
 # Greece, Stoiximan Super League 2026-27: 14 clubs. Titles are in Greek: each club also in Greek
 # letters (normalize() drops the accents; both the nominative and the genitive where titles use it).
@@ -762,7 +763,34 @@ _THAI = {
                "FCK": "โคเปนเฮเกน", "DZG": "ดินาโม ซาเกร็บ", "CZV": "เรดสตาร์ เบลเกรด", "YB": "ยัง บอยส์",
                "PAF": "ปาฟอส", "KAI": "ไคราต", "QAR": "คาราบัก"},
 }
-for _lg, _names in _THAI.items():
+# Arabic spellings (AD Sports, Serie A), already folded as titles are (ة→ه, ى→ي, أ/إ/آ→ا).
+_ARABIC = {
+    "seriea": {"INT": "انتر|انتر ميلان|الانتر", "MIL": "ميلان|اي سي ميلان", "JUV": "يوفنتوس|اليوفي",
+               "NAP": "نابولي", "ROM": "روما", "LAZ": "لاتسيو", "ATA": "اتالانتا", "FIO": "فيورنتينا",
+               "BOL": "بولونيا", "TOR": "تورينو", "GEN": "جنوي", "UDI": "اودينيزي", "LEC": "ليتشي",
+               "CAG": "كالياري", "VER": "فيرونا|هيلاس فيرونا", "COM": "كومو", "PAR": "بارما",
+               "SAS": "ساسولو", "PIS": "بيزا", "CRE": "كريمونيزي", "EMP": "امبولي", "MON": "مونزا",
+               "VEN": "فينيسيا|فينيزيا", "PAL": "باليرمو", "FRO": "فروزينوني", "SAL": "ساليرنيتانا",
+               "SAM": "سامبدوريا", "SPE": "سبيزيا"},
+}
+# Chinese spellings, traditional characters (Taiwan: 緯來體育台 for the NBA, DAZN Taiwan for LaLiga), to read titles
+# only: what the apps and the pages show stays in Latin letters (the user, 19 Dec 2026). No bare nickname: 國王 is
+# also the New Taipei Kings of Taiwan's league.
+_CHINESE = {
+    "nba": {"ATL": "亞特蘭大老鷹", "BOS": "波士頓塞爾提克", "BKN": "布魯克林籃網", "CHA": "夏洛特黃蜂", "CHI": "芝加哥公牛",
+            "CLE": "克里夫蘭騎士", "DAL": "達拉斯獨行俠", "DEN": "丹佛金塊", "DET": "底特律活塞", "GSW": "金州勇士",
+            "HOU": "休士頓火箭", "IND": "印第安那溜馬|印第安納溜馬", "LAC": "洛杉磯快艇", "LAL": "洛杉磯湖人", "MEM": "曼菲斯灰熊",
+            "MIA": "邁阿密熱火", "MIL": "密爾瓦基公鹿", "MIN": "明尼蘇達灰狼", "NOP": "紐奧良鵜鶘|紐澳良鵜鶘", "NYK": "紐約尼克",
+            "OKC": "奧克拉荷馬雷霆", "ORL": "奧蘭多魔術", "PHI": "費城七六人|費城76人", "PHX": "鳳凰城太陽", "POR": "波特蘭拓荒者",
+            "SAC": "沙加緬度國王", "SAS": "聖安東尼奧馬刺", "TOR": "多倫多暴龍", "UTA": "猶他爵士", "WAS": "華盛頓巫師"},
+    "laliga": {"RMA": "皇家馬德里", "FCB": "巴塞隆納", "ATM": "馬德里競技", "ATH": "畢爾包競技", "RSO": "皇家社會",
+               "BET": "皇家貝提斯", "VIL": "比利亞雷亞爾", "VAL": "瓦倫西亞", "SEV": "塞維利亞", "CEL": "塞爾塔維戈|塞爾塔",
+               "OSA": "奧薩蘇納", "RAY": "巴列卡諾", "GET": "赫塔菲", "ALA": "阿拉維斯", "ESP": "皇家西班牙人|西班牙人",
+               "LEV": "萊萬特", "ELC": "埃爾切", "RAC": "桑坦德", "MAL": "馬拉加", "DEP": "拉科魯尼亞",
+               "GIR": "赫羅納|吉羅納", "MLL": "馬約卡", "OVI": "奧維耶多", "LPA": "拉斯帕爾馬斯", "LEG": "雷加利斯",
+               "VLL": "瓦拉多利德"},
+}
+for _lg, _names in list(_THAI.items()) + list(_ARABIC.items()) + list(_CHINESE.items()):
     _table = EUROPE if _lg == "europe" else TEAMS[_lg]
     for _key, _spellings in _names.items():
         _table[_key][1].extend(_spellings.split("|"))
@@ -931,4 +959,107 @@ TEAMS["brasileirao"] = {
     "OPE": ("Operário", ["operario"]),
     "ACL": ("Athletic Club", ["athletic club"]),
     "SBE": ("São Bernardo", ["sao bernardo"]),
+}
+
+# North America's NHL and NFL (the user, 20 Dec 2026: « oui, un groupe Amérique du Nord »). Keys and names are
+# balldontlie's (its teams lists, 19 Dec 2026: the NHL's tricodes, the NFL's own abbreviations, two or three
+# letters), the display name the nickname, as for the NBA; « Mammoth » is the NHL's own titles' name for Utah.
+# Their nicknames repeat the NBA's and each other's (Kings, Jets, Giants, Rangers, Panthers, Cardinals) and their
+# cities too (New York, Los Angeles): these two tables are read on the leagues' own channels only, by
+# classify.north_america, never by the titles of other channels (classify.OWN_TITLES).
+TEAMS["nhl"] = {
+    "ANA": ("Ducks", ["ducks", "anaheim", "anaheim ducks"]),
+    "BOS": ("Bruins", ["bruins", "boston", "boston bruins"]),
+    "BUF": ("Sabres", ["sabres", "buffalo", "buffalo sabres"]),
+    "CGY": ("Flames", ["flames", "calgary", "calgary flames"]),
+    "CAR": ("Hurricanes", ["hurricanes", "canes", "carolina", "carolina hurricanes"]),
+    "CHI": ("Blackhawks", ["blackhawks", "chicago", "chicago blackhawks"]),
+    "COL": ("Avalanche", ["avalanche", "avs", "colorado", "colorado avalanche"]),
+    "CBJ": ("Blue Jackets", ["blue jackets", "columbus", "columbus blue jackets"]),
+    "DAL": ("Stars", ["stars", "dallas", "dallas stars"]),
+    "DET": ("Red Wings", ["red wings", "detroit", "detroit red wings"]),
+    "EDM": ("Oilers", ["oilers", "edmonton", "edmonton oilers"]),
+    "FLA": ("Panthers", ["panthers", "florida", "florida panthers"]),
+    "LAK": ("Kings", ["kings", "la kings", "los angeles", "los angeles kings"]),
+    "MIN": ("Wild", ["wild", "minnesota", "minnesota wild"]),
+    "MTL": ("Canadiens", ["canadiens", "habs", "montreal", "montreal canadiens"]),
+    "NSH": ("Predators", ["predators", "preds", "nashville", "nashville predators"]),
+    "NJD": ("Devils", ["devils", "new jersey", "new jersey devils"]),
+    "NYI": ("Islanders", ["islanders", "new york islanders"]),
+    "NYR": ("Rangers", ["rangers", "new york rangers"]),
+    "OTT": ("Senators", ["senators", "senateurs", "sens", "ottawa", "ottawa senators"]),  # « Sénateurs »: the French summaries
+    "PHI": ("Flyers", ["flyers", "philadelphia", "philadelphia flyers"]),
+    "PIT": ("Penguins", ["penguins", "pens", "pittsburgh", "pittsburgh penguins"]),
+    "SJS": ("Sharks", ["sharks", "san jose", "san jose sharks"]),
+    "SEA": ("Kraken", ["kraken", "seattle", "seattle kraken"]),
+    "STL": ("Blues", ["blues", "st louis", "st louis blues"]),
+    "TBL": ("Lightning", ["lightning", "bolts", "tampa bay", "tampa bay lightning"]),
+    "TOR": ("Maple Leafs", ["maple leafs", "leafs", "toronto", "toronto maple leafs"]),
+    "UTA": ("Mammoth", ["mammoth", "utah", "utah mammoth", "utah hockey club"]),
+    "VAN": ("Canucks", ["canucks", "vancouver", "vancouver canucks"]),
+    "VGK": ("Golden Knights", ["golden knights", "vegas", "vegas golden knights"]),
+    "WSH": ("Capitals", ["capitals", "caps", "washington", "washington capitals"]),
+    "WPG": ("Jets", ["jets", "winnipeg", "winnipeg jets"]),
+}
+TEAMS["nfl"] = {
+    "ARI": ("Cardinals", ["cardinals", "arizona", "arizona cardinals"]),
+    "ATL": ("Falcons", ["falcons", "atlanta", "atlanta falcons"]),
+    "BAL": ("Ravens", ["ravens", "baltimore", "baltimore ravens"]),
+    "BUF": ("Bills", ["bills", "buffalo", "buffalo bills"]),
+    "CAR": ("Panthers", ["panthers", "carolina", "carolina panthers"]),
+    "CHI": ("Bears", ["bears", "chicago", "chicago bears"]),
+    "CIN": ("Bengals", ["bengals", "cincinnati", "cincinnati bengals"]),
+    "CLE": ("Browns", ["browns", "cleveland", "cleveland browns"]),
+    "DAL": ("Cowboys", ["cowboys", "dallas", "dallas cowboys"]),
+    "DEN": ("Broncos", ["broncos", "denver", "denver broncos"]),
+    "DET": ("Lions", ["lions", "detroit", "detroit lions"]),
+    "GB": ("Packers", ["packers", "green bay", "green bay packers"]),
+    "HOU": ("Texans", ["texans", "houston", "houston texans"]),
+    "IND": ("Colts", ["colts", "indianapolis", "indianapolis colts"]),
+    "JAX": ("Jaguars", ["jaguars", "jags", "jacksonville", "jacksonville jaguars"]),
+    "KC": ("Chiefs", ["chiefs", "kansas city", "kansas city chiefs"]),
+    "LV": ("Raiders", ["raiders", "las vegas", "las vegas raiders"]),
+    "LAC": ("Chargers", ["chargers", "la chargers", "los angeles chargers"]),
+    "LAR": ("Rams", ["rams", "la rams", "los angeles rams"]),
+    "MIA": ("Dolphins", ["dolphins", "miami", "miami dolphins"]),
+    "MIN": ("Vikings", ["vikings", "minnesota", "minnesota vikings"]),
+    "NE": ("Patriots", ["patriots", "pats", "new england", "new england patriots"]),
+    "NO": ("Saints", ["saints", "new orleans", "new orleans saints"]),
+    "NYG": ("Giants", ["giants", "new york giants"]),
+    "NYJ": ("Jets", ["jets", "new york jets"]),
+    "PHI": ("Eagles", ["eagles", "philadelphia", "philadelphia eagles"]),
+    "PIT": ("Steelers", ["steelers", "pittsburgh", "pittsburgh steelers"]),
+    "SF": ("49ers", ["49ers", "niners", "san francisco", "san francisco 49ers"]),
+    "SEA": ("Seahawks", ["seahawks", "seattle", "seattle seahawks"]),
+    "TB": ("Buccaneers", ["buccaneers", "bucs", "tampa bay", "tampa bay buccaneers"]),
+    "TEN": ("Titans", ["titans", "tennessee", "tennessee titans"]),
+    "WSH": ("Commanders", ["commanders", "washington", "washington commanders"]),
+}
+
+# Their badges, as scope's table gives the NBA's (badges.py): background, abbreviation's colour, and a ring when it is
+# not the abbreviation's. The abbreviation is the key. From the teams' usual colours, typed in by hand (19 Dec 2026)
+# and not reviewed by scope yet: an entry in perimetre/clubs/pastilles.json takes over as soon as there is one.
+BADGE_COLOURS = {
+    "nhl:ANA": ("#F47A38", "#000000"), "nhl:BOS": ("#000000", "#FFB81C"), "nhl:BUF": ("#003087", "#FFB81C"),
+    "nhl:CGY": ("#C8102E", "#F1BE48"), "nhl:CAR": ("#CE1126", "#FFFFFF", "#000000"), "nhl:CHI": ("#CF0A2C", "#FFFFFF", "#000000"),
+    "nhl:COL": ("#6F263D", "#FFFFFF", "#236192"), "nhl:CBJ": ("#002654", "#FFFFFF", "#CE1126"), "nhl:DAL": ("#006847", "#FFFFFF"),
+    "nhl:DET": ("#CE1126", "#FFFFFF"), "nhl:EDM": ("#041E42", "#FF4C00"), "nhl:FLA": ("#C8102E", "#FFFFFF", "#B9975B"),
+    "nhl:LAK": ("#111111", "#A2AAAD"), "nhl:MIN": ("#154734", "#DDCBA4"), "nhl:MTL": ("#AF1E2D", "#FFFFFF", "#192168"),
+    "nhl:NSH": ("#FFB81C", "#041E42"), "nhl:NJD": ("#CE1126", "#FFFFFF", "#000000"), "nhl:NYI": ("#00539B", "#FFFFFF", "#F47D30"),
+    "nhl:NYR": ("#0038A8", "#FFFFFF", "#CE1126"), "nhl:OTT": ("#000000", "#DA1A32"), "nhl:PHI": ("#F74902", "#000000"),
+    "nhl:PIT": ("#000000", "#FCB514"), "nhl:SJS": ("#006D75", "#FFFFFF"), "nhl:SEA": ("#001628", "#99D9D9"),
+    "nhl:STL": ("#002F87", "#FCB514"), "nhl:TBL": ("#002868", "#FFFFFF"), "nhl:TOR": ("#00205B", "#FFFFFF"),
+    "nhl:UTA": ("#010101", "#6CACE4"), "nhl:VAN": ("#00205B", "#FFFFFF", "#00843D"), "nhl:VGK": ("#333F42", "#B4975A"),
+    "nhl:WSH": ("#C8102E", "#FFFFFF", "#041E42"), "nhl:WPG": ("#041E42", "#FFFFFF", "#AC162C"),
+    "nfl:ARI": ("#97233F", "#FFFFFF"), "nfl:ATL": ("#000000", "#FFFFFF", "#A71930"), "nfl:BAL": ("#241773", "#FFFFFF", "#9E7C0C"),
+    "nfl:BUF": ("#00338D", "#FFFFFF", "#C60C30"), "nfl:CAR": ("#000000", "#0085CA"), "nfl:CHI": ("#0B162A", "#FFFFFF", "#C83803"),
+    "nfl:CIN": ("#FB4F14", "#000000"), "nfl:CLE": ("#311D00", "#FF3C00"), "nfl:DAL": ("#003594", "#FFFFFF", "#869397"),
+    "nfl:DEN": ("#FB4F14", "#002244"), "nfl:DET": ("#0076B6", "#FFFFFF", "#B0B7BC"), "nfl:GB": ("#203731", "#FFB612"),
+    "nfl:HOU": ("#03202F", "#FFFFFF", "#A71930"), "nfl:IND": ("#002C5F", "#FFFFFF"), "nfl:JAX": ("#006778", "#FFFFFF", "#D7A22A"),
+    "nfl:KC": ("#E31837", "#FFFFFF", "#FFB81C"), "nfl:LV": ("#000000", "#A5ACAF"), "nfl:LAC": ("#0080C6", "#FFFFFF", "#FFC20E"),
+    "nfl:LAR": ("#003594", "#FFD100"), "nfl:MIA": ("#008E97", "#FFFFFF", "#FC4C02"), "nfl:MIN": ("#4F2683", "#FFC62F"),
+    "nfl:NE": ("#002244", "#FFFFFF", "#C60C30"), "nfl:NO": ("#101820", "#D3BC8D"), "nfl:NYG": ("#0B2265", "#FFFFFF", "#A71930"),
+    "nfl:NYJ": ("#125740", "#FFFFFF"), "nfl:PHI": ("#004C54", "#A5ACAF"), "nfl:PIT": ("#101820", "#FFB612"),
+    "nfl:SF": ("#AA0000", "#FFFFFF", "#B3995D"), "nfl:SEA": ("#002244", "#69BE28"), "nfl:TB": ("#D50A0A", "#FFFFFF", "#34302B"),
+    "nfl:TEN": ("#0C2340", "#4B92DB"), "nfl:WSH": ("#5A1414", "#FFB612"),
 }

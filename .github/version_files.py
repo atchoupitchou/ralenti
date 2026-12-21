@@ -36,8 +36,13 @@ def texts_for(version, body):
         entries = json.loads(CHANGELOG.read_text())["versions"]
     except (OSError, ValueError, KeyError):
         return {}
-    xy = ".".join(re.sub(r"-.*", "", version).split(".")[:2])
-    return next((e["notes"] for e in entries if e["version"] == xy), {})
+    base = re.sub(r"-.*", "", version)
+    xy = ".".join(base.split(".")[:2])
+    entry = next((e for e in entries if e["version"] == xy), None)
+    if entry is None:
+        return {}
+    # A fix with its own notes (0.22.2: Arabic team order) tells them, not the x.y's news again.
+    return (entry.get("fixes") or {}).get(base) or entry["notes"]
 
 
 def on_r2(url, apk):

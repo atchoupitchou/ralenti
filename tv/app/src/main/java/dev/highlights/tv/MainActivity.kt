@@ -18,6 +18,9 @@ import dev.highlights.tv.ui.App
 class MainActivity : ComponentActivity() {
     private val vm: AppViewModel by viewModels()
 
+    override fun attachBaseContext(base: android.content.Context) =
+        super.attachBaseContext(dev.highlights.tv.data.AppLanguage.wrap(base))
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Coil skips the network when it thinks the device is offline, and Fire OS 6 (Fire TV

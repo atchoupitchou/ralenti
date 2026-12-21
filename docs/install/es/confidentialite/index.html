@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>(function(){var t=null;try{t=localStorage.getItem("ralenti-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacidad · Ralenti</title>
 <meta name="description" content="Ralenti no te pide nada, no te conoce y no guarda nada sobre ti.">
@@ -20,6 +21,10 @@
 <link rel="alternate" hreflang="ja" href="https://ralenti.app/ja/confidentialite/">
 <link rel="alternate" hreflang="th" href="https://ralenti.app/th/confidentialite/">
 <link rel="alternate" hreflang="vi" href="https://ralenti.app/vi/confidentialite/">
+<link rel="alternate" hreflang="ar" href="https://ralenti.app/ar/confidentialite/">
+<link rel="alternate" hreflang="zh-Hant" href="https://ralenti.app/zh-hant/confidentialite/">
+<link rel="alternate" hreflang="zh-TW" href="https://ralenti.app/zh-hant/confidentialite/">
+<link rel="alternate" hreflang="zh-HK" href="https://ralenti.app/zh-hant/confidentialite/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ralenti">
 <meta property="og:url" content="https://ralenti.app/es/confidentialite/">
@@ -29,7 +34,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icon.svg?v=124e2392" type="image/svg+xml">
+<link rel="icon" href="../../assets/icon-32.png?v=124e2392" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=124e2392">
 <style>
   @font-face { font-family: "Big Shoulders"; src: url(../../assets/big_shoulders_extrabold.ttf) format("truetype"); font-weight: 800; font-display: swap; }
   @font-face { font-family: "Barlow"; src: url(../../assets/barlow_regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
@@ -48,7 +55,7 @@
   *, *::before, *::after { box-sizing: border-box; }
   html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5rem; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-  body { margin: 0; color: #fff; font: 400 var(--text)/1.6 Barlow, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; color: var(--ink); font: 400 var(--text)/1.6 Barlow, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   /* Barlow and Big Shoulders have no Thai: the system's Thai font, and room for the marks above the line. */
   /* Big Shoulders and Barlow have no Greek letters: Fira Sans (Extra Condensed for the titles) has them, OFL too. */
   @font-face { font-family: "Fira Sans Extra Condensed"; src: url(../../assets/fira_sans_extra_condensed_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
@@ -64,6 +71,11 @@
   html:lang(ja) body { font-family: Barlow, "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; line-height: 1.75; }
   html:lang(ja) :is(h1, h2, h3) { font-family: "Big Shoulders", "Noto Sans JP", "Hiragino Sans", sans-serif; line-height: 1.25; letter-spacing: 0; }
   html:lang(ja) body { word-break: auto-phrase; line-break: strict; }
+  /* Traditional Chinese: the system's font (none to download), lines never broken inside a Latin name. */
+  html:lang(zh-Hant) body { font-family: Barlow, "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.75; line-break: strict; }
+  html:lang(zh-Hant) :is(h1, h2, h3) { font-family: "Big Shoulders", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.25; letter-spacing: 0; word-break: keep-all; overflow-wrap: anywhere; }
+  html:lang(zh-Hant) .hero h1 { font-size: clamp(1.75rem, 1rem + 3.2vw, 3rem); }
+  html:lang(zh-Hant) .hero h1 em { display: block; }
   html:lang(th) body { font-family: Barlow, "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", Tahoma, sans-serif; }
   html:lang(th) :is(h1, h2, h3) { font-family: "Big Shoulders", "Noto Sans Thai", "Sukhumvit Set", "Leelawadee UI", sans-serif; line-height: 1.35; }
   img { max-width: 100%; height: auto; display: block; }
@@ -74,48 +86,19 @@
   p { margin: 0 0 1rem; }
   p, li { text-wrap: pretty; }
   .measure { max-width: 46rem; }
-  a { color: var(--accent); text-underline-offset: .18em; }
+  a { color: var(--accent-ink); text-underline-offset: .18em; }
   .muted { color: var(--muted); }
   code { background: var(--panel); border: 1px solid var(--line); padding: .05rem .4rem; border-radius: 6px; font-size: .9em; overflow-wrap: anywhere; }
   :focus { outline: none; }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-
-  /* Header: stays on top, translucent where the browser can blur behind it. */
-  .top { position: sticky; top: 0; z-index: 10; background: rgba(10, 22, 16, .94); border-bottom: 1px solid transparent; padding-top: env(safe-area-inset-top); }
-  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-    .top { background: rgba(10, 22, 16, .72); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
-  }
-  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: .6rem 1rem; flex-wrap: wrap; min-height: 4.2rem; padding-top: .55rem; padding-bottom: .55rem; }
-  .brand { display: flex; align-items: center; gap: .7rem; color: #fff; text-decoration: none; }
-  .brand img { height: clamp(1.8rem, 1.4rem + 1.2vw, 2.4rem); width: auto; }
-  .brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); text-transform: uppercase; line-height: 1; }
-  nav.langs { display: flex; gap: .15rem; }
-  .lang-pick { position: relative; }
-  .lang-btn { display: none; }
-  /* On a phone the twelve languages don't fit on a line: one button with the current one opens the list.
-     Only once the head script has run (data-device), so without scripts the links still wrap in view. */
-  @media (max-width: 52rem) {
-    nav.langs { flex-wrap: wrap; }
-    html[data-device] .lang-btn { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; padding: 0 .9rem; border-radius: 999px;
-      background: var(--panel); color: #fff; border: 1px solid var(--line); font: 600 .95rem Barlow, system-ui, sans-serif; cursor: pointer; }
-    html[data-device] .lang-btn::after { content: ""; width: .4rem; height: .4rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.12rem) rotate(45deg); }
-    html[data-device] .lang-pick.open .lang-btn::after { transform: translateY(.1rem) rotate(-135deg); }
-    html[data-device] nav.langs { position: absolute; right: 0; top: calc(100% + .4rem); z-index: 20; width: 13.5rem;
-      display: none; grid-template-columns: repeat(3, 1fr); gap: .3rem; padding: .5rem; background: #13241B; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 50px rgba(0,0,0,.5); }
-    html[data-device] .lang-pick.open nav.langs { display: grid; }
-    html[data-device] nav.langs a { min-height: 2.75rem; display: flex; align-items: center; justify-content: center; }
-  }
-  nav.langs a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: .9rem; padding: .35rem .55rem; border-radius: 999px; min-width: 2.4rem; text-align: center; }
-  nav.langs a[aria-current] { color: var(--on-accent); background: var(--accent); }
+  :focus-visible { outline: 3px solid var(--accent-line); outline-offset: 3px; border-radius: 6px; }
 
   /* Buttons: at least 44 px high, side by side when they fit. */
   .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.6rem; }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3.2rem; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 1.1rem; padding: .7rem 1.5rem; border-radius: 999px; text-decoration: none; transition: background-color .15s, transform .15s; }
-  .btn.ghost { background: var(--panel); color: #fff; border: 1px solid var(--line); }
+  .btn.ghost { background: var(--panel); color: var(--ink); border: 1px solid var(--line); }
   .btn:active { transform: scale(.98); }
   @media (hover: hover) {
-    nav.langs a:not([aria-current]):hover { color: #fff; background: var(--panel); }
-    .btn:hover { background: #fff; color: var(--on-accent); }
+    .btn:hover { background: var(--btn-hover); color: var(--on-accent); }
   }
   @media (max-width: 30rem) { .actions .btn { flex: 1 1 100%; } }
 
@@ -131,7 +114,7 @@
   .hero h1 { font-size: var(--h1); }
   /* Side by side with the screenshot, a smaller title keeps the text column about as tall as the picture. */
   @media (min-width: 60rem) { .hero h1 { font-size: clamp(3rem, 1rem + 3.6vw, 3.6rem); } } /* capped: the column stops growing at 69rem */
-  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero h1 em { font-style: normal; color: var(--accent-ink); }
   .hero .lead { font-size: clamp(1.08rem, 1rem + .4vw, 1.25rem); color: var(--muted); margin-top: 1.2rem; max-width: 32rem; }
 
   section { padding: var(--space) 0; border-top: 1px solid var(--line); }
@@ -140,6 +123,7 @@
   .card { background: var(--panel); border-radius: var(--radius); padding: 1.4rem 1.4rem .6rem; }
   .card p { color: var(--muted); font-size: 1rem; }
   .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin-top: 2rem; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin: 2rem 0 1.6rem; }
   figure { margin: 0; }
   figcaption { color: var(--muted); font-size: .95rem; margin-top: .6rem; }
   .split > div > p { color: var(--muted); max-width: 32rem; }
@@ -163,10 +147,39 @@
   .hv.desk .actions { display: inline-grid; grid-template-columns: minmax(0, max-content); }
   @media (max-width: 30rem) { .hv.desk .actions { display: grid; grid-template-columns: 1fr; } }
   .or-web a { color: var(--muted); text-underline-offset: .2em; }
-  .or-web a:hover { color: #fff; }
+  .or-web a:hover { color: var(--ink); }
   .get .note { color: var(--muted); font-size: .98rem; margin: .8rem 0 0; max-width: 32rem; }
   .get .meta { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
   .get .meta .version:not(:empty)::after { content: " · "; }
+  .get .meta .bt { margin-inline-end: .5rem; }
+  #nouveautes { scroll-margin-top: 5rem; }
+  /* « En bêta, amélioré chaque jour »: the changes along a line, the newest first (UX's mock-up, ux/maquettes/nouveautes). */
+  .nv-head { max-width: 46rem; }
+  .nv-head .lead { color: var(--muted); font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); margin: .8rem 0 0; }
+  .nv { list-style: none; margin: 1.6rem 0 0; padding: 0; border-inline-start: 2px solid var(--line); max-width: 52rem; }
+  .nv li { position: relative; padding: 0 0 1.25rem; padding-inline-start: 1.4rem; display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: .2rem 1rem; }
+  .nv li::before { content: ""; position: absolute; inset-inline-start: -6px; top: .5rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .nv time { color: var(--muted); font-size: .9rem; padding-top: .15rem; }
+  .nv b { display: block; color: var(--ink); font-size: 1.05rem; }
+  .nv p { margin: .15rem 0 0; color: var(--muted); font-size: .95rem; line-height: 1.45; }
+  .nv .k { display: inline-block; font: 600 .68rem Barlow, sans-serif; text-transform: uppercase; letter-spacing: .05em; border: 1px solid var(--line); color: var(--muted); border-radius: 99px; padding: .05rem .5rem; margin-inline-end: .5rem; vertical-align: .12em; }
+  .nv .k.comp { border-color: var(--accent-line); color: var(--accent-ink); }
+  .nv .k.lang { border-color: #6cb6ff; color: #9fd0ff; }
+  .nv .k.device { border-color: #ffb86b; color: #ffcf9c; }
+  /* A card's hairline: 1 px in the light theme, nothing in the dark (never a shadow; UX, L3). */
+  .card, .sport, .ask { box-shadow: inset 0 0 0 1px var(--card-line); }
+  html[data-theme="light"] .nv .k.lang { border-color: #5B9BDD; color: #1F5FA8; }
+  html[data-theme="light"] .nv .k.device { border-color: #D9923B; color: #8A4F0B; }
+  /* The light theme: the app's screenshots stay dark, under a lighter shadow. */
+  html[data-theme="light"] .shot { box-shadow: 0 24px 60px rgba(14,26,20,.16); }
+  .nv-all > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin-top: .2rem; color: var(--accent-ink); font-weight: 600; }
+  .nv-all > summary::-webkit-details-marker { display: none; }
+  .nv-all > summary::after { content: ""; width: .45rem; height: .45rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.15rem) rotate(45deg); transition: transform .15s; }
+  .nv-all[open] > summary::after { transform: translateY(.1rem) rotate(-135deg); }
+  .nv-all .nv { margin-top: .6rem; }
+  @media (max-width: 40rem) { .nv li { grid-template-columns: minmax(0, 1fr); } .nv time { padding: 0; } }
+  .get .meta .beta { display: inline-block; padding: .05rem .5rem; border: 1px solid var(--accent-line); border-radius: 999px; color: var(--accent-ink); font-weight: 600; font-size: .8rem; text-decoration: none; vertical-align: .05em; }
+  .get .meta .beta:hover { background: var(--accent); color: var(--on-accent); }
   .fi { display: none; }
   html[data-fire] .fi { display: inline; }
   html[data-fire] .nf { display: none; }
@@ -180,64 +193,108 @@
   .hv { display: none; }
   html:not([data-device]) .hv.atv { display: block; }
   .devices { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: 1.4rem; font-size: .92rem; }
-  .devices a { color: #fff; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: .4rem .8rem; min-height: 2.2rem; display: inline-flex; align-items: center; }
+  .devices a { color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: .4rem .8rem; min-height: 2.2rem; display: inline-flex; align-items: center; }
   .devices.tabs { margin: 1.2rem 0 2rem; font-size: 1rem; }
   .devices.tabs a { padding: .55rem 1rem; min-height: 2.75rem; }
   .panel h3 { margin-bottom: 1rem; }
   html:not([data-device]) .panel { margin-bottom: 2rem; }
   html[data-device] .panel h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  @media (hover: hover) { .devices a:hover { background: var(--panel); } .more summary:hover { color: #fff; } }
+  @media (hover: hover) { .devices a:hover { background: var(--panel); } .more summary:hover { color: var(--ink); } }
 
 
   /* On the root, for a browser in another language: a bar offering its own page. */
-  .lang-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem 1.2rem; background: var(--panel2); border-bottom: 1px solid var(--line); padding: .55rem var(--gutter); padding-top: calc(.55rem + env(safe-area-inset-top)); font-size: .95rem; }
-  .lang-hint a { font-weight: 600; }
-  .lang-hint button { background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; padding: .3rem .4rem; min-height: 2.2rem; }
 
   /* Every competition, by sport. */
-  .sports { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin-top: 1.6rem; }
+  /* Football in groups on the left, the other sports stacked on the right, each box as tall as its content (UX's A). */
+  .sports { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(.8rem, .5rem + 1vw, 1.2rem); margin-top: 1.6rem; align-items: start; }
+  @media (min-width: 56rem) { .sports { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+  .sports .side { display: grid; gap: inherit; }
   .sport { background: var(--panel); border-radius: var(--radius); padding: 1.3rem 1.4rem; }
+  .sport h3 small { color: var(--muted); font: 600 1rem/1 Barlow, system-ui, sans-serif; margin-inline-start: .3rem; }
+  .sport h4 { margin: 0 0 .5rem; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .sport .grp + .grp { margin-top: 1.1rem; }
   .sport ul { list-style: none; padding: 0; margin: .6rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem; }
-  .sport li { background: var(--panel2); border-radius: 999px; padding: .25rem .75rem; font-size: .95rem; }
+  .sport .grp ul { margin: 0; }
+  .sport li { display: flex; }
+  .sport li, .sport li a { align-items: center; gap: .45rem; background: var(--panel2); border-radius: 999px; padding: .3rem .8rem; font-size: .95rem; }
+  .sport li:has(a) { padding: 0; background: none; }
+  .sport li a { display: flex; color: inherit; text-decoration: none; box-shadow: inset 0 0 0 1px var(--chip-line); }
+  .sport li a i { font-style: normal; color: var(--accent-ink); }
+  @media (hover: hover) { .sport li a:hover { box-shadow: inset 0 0 0 1.5px var(--accent-line); } }
+  .sport li a:focus-visible { outline: 2px solid var(--accent-line); outline-offset: 2px; }
+  .sport .fl { width: 20px; height: 15px; border-radius: 2px; flex: none; object-fit: cover; }
+  .sport span.fl { width: auto; height: auto; line-height: 1; }
   .about { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.6rem, 1rem + 2vw, 3rem); align-items: start; }
   @media (min-width: 60rem) { .about { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); } }
   .about-head h2 { margin-bottom: .8rem; }
   .about-head .lead { color: var(--muted); font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); margin: 0 0 1.4rem; max-width: 30rem; }
   .promises { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.6rem 2rem; }
   .promises li { display: flex; gap: 1rem; align-items: flex-start; }
-  .promises .ico { flex: none; width: 2.6rem; height: 2.6rem; padding: .6rem; border-radius: 50%; background: var(--panel); fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .promises .ico { flex: none; width: 2.6rem; height: 2.6rem; padding: .6rem; border-radius: 50%; background: var(--panel); fill: none; stroke: var(--accent-ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .promises b { display: block; font-size: 1.08rem; margin: .15rem 0 .3rem; }
   .promises p { color: var(--muted); margin: 0; font-size: .98rem; }
-  .ask { margin-top: clamp(2rem, 1.4rem + 2vw, 3rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; background: var(--panel); border-radius: var(--radius); padding: 1.3rem 1.5rem; border-left: 3px solid var(--accent); }
+  .ask { margin-top: clamp(2rem, 1.4rem + 2vw, 3rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; background: var(--panel); border-radius: var(--radius); padding: 1.3rem 1.5rem; border-left: 3px solid var(--accent-line); }
   .ask p { margin: 0; color: var(--muted); max-width: 40rem; }
-  .ask b { color: #fff; display: block; font-size: 1.1rem; margin-bottom: .2rem; }
+  .ask b { color: var(--ink); display: block; font-size: 1.1rem; margin-bottom: .2rem; }
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+  /* Motion (the user, 12 Dec 2026: « oui, confie A, B »), only for those who did not ask for less, and only upright,
+     so Arabic moves the same. A: once, at opening, the title, its line and the buttons rise 22 px one after the
+     other, and the TV picture settles from 104.5 %. B: the sections' blocks and cards rise 26 px as they come on
+     screen (the script at the bottom adds .in). Both wait for html.mo, which the script in <head> sets. */
+  @media (prefers-reduced-motion: no-preference) {
+    html.mo .hero h1, html.mo .hero .lead, html.mo .hero .get { animation: rise 1.1s cubic-bezier(.16, 1, .3, 1) backwards; }
+    html.mo .hero .lead { animation-delay: .15s; }
+    html.mo .hero .get { animation-delay: .3s; }
+    html.mo .hero > .shot { animation: settle 1.6s cubic-bezier(.16, 1, .3, 1) .2s backwards; }
+    @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+    @keyframes settle { from { opacity: 0; transform: scale(1.045); } to { opacity: 1; transform: none; } }
+    html.mo :is(main > section > *, .cards .card, .pair figure, .three figure, .sport) { opacity: 0; transform: translateY(26px);
+      transition: opacity .9s cubic-bezier(.16, 1, .3, 1), transform .9s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 90ms); }
+    html.mo :is(main > section > *, .cards .card, .pair figure, .three figure, .sport).in { opacity: 1; transform: none; }
+  }
+  /* The logo's signature, drawn by the script under the bar: the ball may rise a little above the logo and the ▶ comes
+     in from above, inside the bar. */
+  .sb-brand .sb-sig { height: calc(var(--wm) * .8); width: calc(var(--wm) * .8 * 69.54 / 62.71); overflow: visible; clip-path: inset(-60% -15% -4% -15%); }
+
+  /* Arabic: Noto Kufi Arabic (titles) and Noto Sans Arabic (text), OFL, cut to the Arabic letters, under our families'
+     names for those letters only, as in the web app: Latin letters and digits stay ours. */
+  @font-face { font-family: "Big Shoulders"; src: url(../../assets/noto_kufi_arabic_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; size-adjust: 78%; }
+  @font-face { font-family: "Barlow"; src: url(../../assets/noto_sans_arabic_regular.woff2) format("woff2"); font-weight: 400; font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+  @font-face { font-family: "Barlow"; src: url(../../assets/noto_sans_arabic_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+  :lang(ar) * { letter-spacing: normal !important; }
+html[dir=rtl] .wrap { padding-left: max(var(--gutter), env(safe-area-inset-right)); padding-right: max(var(--gutter), env(safe-area-inset-left)); }
+html[dir=rtl] ol.steps li { padding-left: 0; padding-right: 3.2rem; }
+html[dir=rtl] ol.steps li::before { left: auto; right: 0; }
+html[dir=rtl] ul.plain { padding-left: 0; padding-right: 1.2rem; }
 
   .doc { padding-top: clamp(2rem, 1rem + 3vw, 3.5rem); padding-bottom: var(--space); }
   /* Text in a reading column; the tables may use the page's whole width. */
   .doc > :not(.tbl) { max-width: 46rem; }
   .doc h1 { font-size: clamp(2.4rem, 1.4rem + 4vw, 4rem); margin: 0 0 1rem; }
-  .doc h1 em { font-style: normal; color: var(--accent); }
+  .doc h1 em { font-style: normal; color: var(--accent-ink); }
   .doc h2 { font-size: var(--h2); margin: 2.6rem 0 .8rem; }
   .doc p, .doc li { color: var(--muted); }
-  .doc p b, .doc li b { color: #fff; font-weight: 600; }
+  .doc p b, .doc li b { color: var(--ink); font-weight: 600; }
   .doc ol, .doc ul { padding-left: 1.3rem; }
   .doc li { margin: .4rem 0; }
-  .figure { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.3rem; color: #fff; }
-  .figure p { color: #fff; margin: 0; }
+  .figure { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.3rem; color: var(--ink); }
+  .figure p { color: var(--ink); margin: 0; }
   .tbl { width: 100%; overflow-x: auto; margin: 1rem 0; }
   table { border-collapse: collapse; width: 100%; font-size: .98rem; }
   th, td { text-align: left; padding: .6rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-  thead th { color: #fff; font-weight: 600; white-space: nowrap; }
+  thead th { color: var(--ink); font-weight: 600; white-space: nowrap; }
   tbody th { color: var(--muted); font-weight: 400; white-space: nowrap; }
-  td { color: #fff; }
+  td { color: var(--ink); }
   td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .bar { display: inline-block; height: .5rem; border-radius: 99px; background: var(--accent); vertical-align: middle; margin-left: .5rem; }
   .small { font-size: .9rem; }
   .crumbs { color: var(--muted); font-size: .95rem; margin: 0 0 1.4rem; }
   .crumbs a { color: var(--muted); }
-  dl.faq dt { color: #fff; font-weight: 600; margin-top: 1.2rem; }
+  dl.faq dt { color: var(--ink); font-weight: 600; margin-top: 1.2rem; }
   dl.faq dd { margin: .3rem 0 0; color: var(--muted); }
   .doc .chips { padding-left: 0; }
   .offer-cards { display: none; }
@@ -248,47 +305,391 @@
     .offer h3 { font-size: 1.5rem; margin: 0 0 .5rem; }
     .offer dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; margin: 0; }
     .offer dt { color: var(--muted); }
-    .offer dd { margin: 0; color: #fff; }
+    .offer dd { margin: 0; color: var(--ink); }
   }
-  tr.sport th { color: var(--accent); font-weight: 600; padding-top: 1.4rem; text-transform: uppercase; letter-spacing: .04em; font-size: .85rem; }
+  /* Japanese titles break only where a <wbr> or punctuation allows, not inside a word (UX); never past the edge. */
+  html:lang(ja) .doc :is(h1, h2) { word-break: keep-all; overflow-wrap: anywhere; }
+  .tbl.how table { table-layout: fixed; }
+  .tbl.how th, .tbl.how td { white-space: normal; }
+  .tbl.how tbody th { color: var(--ink); }
+  @media (max-width: 40rem) {
+    .tbl.how thead { display: none; }
+    .tbl.how tr, .tbl.how th, .tbl.how td { display: block; }
+    .tbl.how tr { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: .6rem .9rem; margin-bottom: .8rem; }
+    .tbl.how th, .tbl.how td { border: 0; padding: .3rem 0; }
+    .tbl.how td::before { content: attr(data-l); display: block; color: var(--muted); font-size: .85rem; }
+  }
+  tr.sport th { color: var(--accent-ink); font-weight: 600; padding-top: 1.4rem; text-transform: uppercase; letter-spacing: .04em; font-size: .85rem; }
   .doc .tbl { max-width: 64rem; }
   .tbl.offers table { table-layout: fixed; }
   .tbl.offers thead th:first-child { width: 22%; }
   .tbl.offers tbody th { white-space: normal; }
   /* On a phone, the most open country goes under the competition's name. */
   .alt { display: none; }
+  @media (min-width: 40.01rem) { .tbl.rights table { table-layout: fixed; } }
+  .tbl.rights td:nth-child(4) { white-space: normal; }
   @media (max-width: 40rem) {
-    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3) { display: none; }
+    .tbl.leagues th:nth-child(3), .tbl.leagues td:nth-child(3), .tbl.leagues th:nth-child(4), .tbl.leagues td:nth-child(4) { display: none; }
     .alt { display: block; color: var(--muted); font-size: .85rem; margin-top: .15rem; }
-    .tbl.leagues tbody th { white-space: normal; color: #fff; }
+    .tbl.leagues tbody th { white-space: normal; color: var(--ink); }
+    /* The country list: the most blocked competition goes under the country. */
+    .tbl.countries th:nth-child(3), .tbl.countries td:nth-child(3) { display: none; }
+    .tbl.countries tbody th { white-space: normal; }
   }
   .chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
-  .chips li { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: .2rem .7rem; color: #fff; margin: 0; font-size: .92rem; }
+  .chips li { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: .2rem .7rem; color: var(--ink); margin: 0; font-size: .92rem; }
+  .figure, .offer, .chips li, .tbl.how tr { box-shadow: inset 0 0 0 1px var(--card-line); }
+
+  /* The diagrams of /vpn/technique/: wide on a computer, tall on a phone (the words stay at 14 px or more). */
+  .doc > figure.sch { max-width: 64rem; margin: 1.6rem 0 2rem; }
+  .sch h3 { font-size: 1.5rem; margin: 0 0 .6rem; }
+  .sch svg { display: block; width: 100%; height: auto; font-family: inherit; }
+  .sch .sch-tall { display: none; max-width: 24rem; }
+  .sch figcaption { color: var(--muted); margin-top: .6rem; max-width: 46rem; }
+  .sch-legend { margin-top: 1.4rem; }
+  @media (max-width: 60rem) {
+    .sch .sch-wide { display: none; }
+    .sch .sch-tall { display: block; }
+  }
+html[dir=rtl] .doc ol, html[dir=rtl] .doc ul { padding-left: 0; padding-right: 1.3rem; }
+html[dir=rtl] th, html[dir=rtl] td { text-align: right; }
+html[dir=rtl] .bar { margin-left: 0; margin-right: .5rem; }
+html[dir=rtl] .doc .chips { padding-left: 0; padding-right: 0; }
+</style>
+<style>
+  /* The two themes (theme.py). html[data-theme] wins over a page's own :root. */
+  :root { color-scheme: dark; --bg: #0A1610; --panel: #15221B; --panel2: #1C2C23; --line: #26362D; --ink: #fff; --muted: #A7B3AC; --accent: #B6F000; --on-accent: #0A1610; --accent-ink: #B6F000; --accent-line: #B6F000; --card-line: transparent; --shade: rgba(0,0,0,.5); --ink2: #e6ece8; --chip-line: #3A5245; --btn-hover: #fff; --err: #FFB4A8; }
+  html[data-theme="light"] { color-scheme: light; --bg: #FCFEFA; --panel: #F7F9F5; --panel2: #ECF0E9; --line: #E4E8E0; --ink: #0E1A14; --muted: #55635B; --accent: #B6F000; --on-accent: #0A1610; --accent-ink: #4A6B00; --accent-line: #8DB600; --card-line: #E4E8E0; --shade: rgba(14,26,20,.12); --ink2: #26332C; --chip-line: #D3DBD0; --btn-hover: #C6F432; --err: #B3261E; }
+
+  /* The site's bar (sitebar.py). */
+  /* A solid ground over its whole height, language line included: nothing shows through when the page scrolls (UX). */
+  .sb { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line);
+    padding-top: env(safe-area-inset-top); font-family: Barlow, system-ui, sans-serif;
+    /* Its own measures, the install site's (the colours are theme.py's, on every page), so it is the same bar on every page whatever the page defines
+       (the news page had no --gutter and 17 px text: the logo sat 20 px off, UX). */
+    --gutter: clamp(1.1rem, .6rem + 2.5vw, 2.5rem);
+    font-size: clamp(1rem, .94rem + .3vw, 1.125rem); line-height: 1.6; }
+  /* Its own keyboard outline, the site's: /web clears every outline (:focus) and the bar's links showed nothing (UX, 20 Dec 2026). */
+  .sb :is(a, summary, button):focus-visible { outline: 3px solid var(--accent-line); outline-offset: 3px; }
+  .sb-row { max-width: 74rem; margin: 0 auto; box-sizing: border-box; min-height: 4.2rem; display: flex; align-items: center; gap: .6rem 1.5rem;
+    padding: .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-right)) .55rem max(var(--gutter, 1.25rem), env(safe-area-inset-left)); }
+  /* The logo (12 Dec 2026, ux/logo/README.md): its feet on the letters' baseline, as tall as the capitals (0.8 of Big
+     Shoulders' size), 0.22 of the size before the R; left of the word in every language. */
+  .sb-brand { --wm: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem); display: flex; align-items: baseline; gap: calc(var(--wm) * .22); min-height: 2.75rem;
+    color: var(--ink); text-decoration: none; flex: none; }
+  .sb-brand img { height: calc(var(--wm) * .8); width: auto; }
+  .sb-brand span { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: var(--wm); text-transform: uppercase; line-height: 1; }
+  .sb-links { display: flex; gap: .2rem; flex: 1; }
+  .sb-links a, .sb-panel a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 1.05rem; padding: 0 .85rem; min-height: 2.75rem; display: inline-flex; align-items: center; border-radius: 999px; white-space: nowrap; }
+  .sb-end { display: flex; align-items: center; gap: .75rem; margin-left: auto; }
+  .sb details { position: relative; }
+  .sb summary { list-style: none; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; box-sizing: border-box;
+    color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 0 1.1rem; font-weight: 600; font-size: 1rem; }
+  .sb summary::-webkit-details-marker { display: none; }
+  .sb-lang summary::after { content: ""; width: .4rem; height: .4rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.12rem) rotate(45deg); }
+  .sb-lang[open] summary::after { transform: translateY(.1rem) rotate(-135deg); }
+  .sb-short { display: none; }
+  .sb-menu { position: absolute; right: 0; top: calc(100% + .45rem); z-index: 20; margin: 0; padding: .45rem; list-style: none; min-width: 15rem;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px var(--shade, rgba(0,0,0,.5)); max-height: calc(100vh - 6rem); overflow: auto; }
+  .sb-menu li.sb-sep { border-top: 1px solid var(--line); margin-top: .3rem; padding-top: .3rem; }
+  .sb-menu a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; padding: 0 .8rem; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 1rem; }
+  .sb-menu a[aria-current] { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .sb-menu a[aria-current]::after { content: "✓"; }
+  .sb-open, .sb-open-m { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.4rem; border-radius: 999px; background: var(--accent); color: var(--on-accent) !important; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .sb-more { display: none; }
+  .sb-more summary { width: 2.75rem; padding: 0; justify-content: center; background: var(--panel); border-color: transparent; }
+  .sb-panel { position: absolute; right: 0; top: calc(100% + .45rem); z-index: 20; width: 15rem; display: flex; flex-direction: column; gap: .2rem; padding: .6rem;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px var(--shade, rgba(0,0,0,.5)); }
+  .sb-panel .sb-open-m { justify-content: center; margin-top: .4rem; }
+  /* Where you are (the user: « Regarder » lit on /web, « Explorer » on the match pages): the text link on the panel's
+     ground with a lime underline; the lime button keeps its colours inside a ring of the page's ground and lime. */
+  .sb-links a[aria-current], .sb-panel a[aria-current]:not(.sb-open-m) { background: var(--panel); font-weight: 600;
+    text-decoration: underline; text-decoration-color: var(--accent-line); text-decoration-thickness: 2px; text-underline-offset: .35em; }
+  .sb-open[aria-current], .sb-open-m[aria-current] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent-line); }
+  .sb-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .2rem .5rem; padding: .4rem 1rem; font-size: .92rem;
+    color: var(--muted); border-bottom: 1px solid var(--line); }
+  .sb-hint a { color: var(--accent-ink); font-weight: 600; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .3rem; }
+  .sb-hint button { background: none; border: 0; color: var(--muted); font: inherit; font-size: 1.1rem; min-width: 2.75rem; min-height: 2.75rem; cursor: pointer; }
+  @media (hover: hover) {
+    .sb-links a:hover, .sb-panel a:not(.sb-open-m):hover, .sb-menu a:not([aria-current]):hover { background: var(--panel); }
+    .sb summary:hover { border-color: var(--ink); }
+    .sb-open:hover, .sb-open-m:hover { background: #fff; }
+    html[data-theme="light"] :is(.sb-open, .sb-open-m):hover { background: #C6F432; }
+  }
+  /* Motion (the user, 12 Dec 2026: « oui pour tous sauf le logo »): the language menu and ☰ slide 6 px in 180 ms, the
+     arrow turns; between the site's pages, the browser's own cross-fade where it has one (nothing elsewhere). */
+  @view-transition { navigation: auto; }
+  .sb details[open] > .sb-menu, .sb details[open] > .sb-panel { animation: sb-drop .18s cubic-bezier(.2, .7, .2, 1); }
+  @keyframes sb-drop { from { opacity: 0; transform: translateY(-6px); } }
+  .sb-lang summary::after { transition: transform .18s cubic-bezier(.2, .7, .2, 1); }
+  .sb summary { transition: border-color .16s; }
+  @media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none; }
+    .sb details[open] > .sb-menu, .sb details[open] > .sb-panel { animation: none; }
+    .sb-lang summary::after, .sb summary { transition: none; }
+  }
+  /* Just above the ☰ menu, the longer labels (« Δεν παίζει το βίντεο; », « Português (Portugal) ») need the room:
+     the language shows its code already. */
+  @media (max-width: 68rem) {
+    .sb-long { display: none; }
+    .sb-short { display: inline; }
+  }
+  /* Narrower: the links go into the ☰ menu, the language shows its code. */
+  @media (max-width: 60rem) {
+    .sb-links, .sb-open { display: none; }
+    .sb-more { display: block; }
+    .sb-long { display: none; }
+    .sb-short { display: inline; }
+    .sb-end { gap: .5rem; }
+    .sb-lang summary { padding: 0 .9rem; }
+  }
+
+  .th-btn { flex: none; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; padding: 0; border-radius: 999px; cursor: pointer;
+    background: none; border: 1px solid var(--line); color: var(--ink); font: inherit; }
+  .th-btn:hover { background: var(--panel2); }
+  .th-btn:focus-visible { outline: 2px solid var(--accent-line); outline-offset: 2px; }
+  .th-btn .th-moon, html[data-theme="light"] .th-btn .th-sun { display: none; }
+  html[data-theme="light"] .th-btn .th-moon { display: block; }
+html[dir=rtl] .sb-row { padding-left: max(var(--gutter, 1.25rem), env(safe-area-inset-right)); padding-right: max(var(--gutter, 1.25rem), env(safe-area-inset-left)); }
+html[dir=rtl] .sb-end { margin-left: 0; margin-right: auto; }
+html[dir=rtl] .sb-menu { left: 0; right: auto; }
+html[dir=rtl] .sb-panel { left: 0; right: auto; }
+
+  /* « Une erreur de traduction ? Propose mieux » (suggest.py): a quiet line, then a small dialog. */
+  .sg-line { max-width: 74rem; margin: 2.5rem auto 0; padding: 0 clamp(1.1rem, .6rem + 2.5vw, 2.5rem); text-align: center; }
+  .sg-open { font: inherit; font-size: .95rem; color: var(--muted); background: none; border: 0; padding: .7rem .2rem; min-height: 44px;
+    text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+  .sg-open:hover, .sg-open:focus-visible { color: var(--ink); }
+  dialog.sg { width: min(34rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; color: var(--ink); background: var(--panel);
+    border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 20px 60px var(--shade); }
+  dialog.sg::backdrop { background: rgba(5, 12, 8, .7); }
+  .sg form { padding: 1.2rem 1.3rem 1.3rem; display: grid; gap: .9rem; }
+  .sg-head { display: flex; align-items: flex-start; gap: .8rem; }
+  .sg h2 { flex: 1; margin: .35rem 0 0; font: 600 1.25rem/1.3 Barlow, system-ui, sans-serif; text-transform: none; letter-spacing: 0; }
+  .sg-x { flex: none; width: 44px; height: 44px; margin: -.3rem -.5rem 0 0; font-size: 1.6rem; line-height: 1; color: var(--muted);
+    background: none; border: 0; border-radius: 50%; cursor: pointer; }
+  .sg-x:hover, .sg-x:focus-visible { color: var(--ink); background: var(--panel2); }
+  .sg label { display: grid; gap: .35rem; font-weight: 600; font-size: .95rem; }
+  .sg textarea { font: inherit; font-weight: 400; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+    padding: .6rem .7rem; min-height: 4.5rem; resize: vertical; }
+  .sg textarea:focus-visible { outline: 2px solid var(--accent-line); outline-offset: 1px; }
+  .sg-hp { position: absolute; left: -100vw; width: 1px; height: 1px; overflow: hidden; }
+  .sg-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+  .sg-send { font: 600 1rem Barlow, system-ui, sans-serif; color: #0A1610; background: #C6F432; border: 0; border-radius: 999px;
+    padding: .7rem 1.4rem; min-height: 44px; cursor: pointer; }
+  .sg-send[disabled] { opacity: .6; cursor: progress; }
+  .sg-note { color: var(--muted); font-size: .9rem; margin: 0; }
+  .sg-msg { margin: 0; font-weight: 600; }
+  .sg-msg[data-ok] { color: var(--accent-ink); }
+  .sg-msg[data-err] { color: var(--err); }
+  .sg-ts:empty { display: none; }
+html[dir=rtl] .sg-x { margin-left: -.5rem; margin-right: 0; }
+html[dir=rtl] .sg-hp { left: auto; right: -100vw; }
+
+footer.ft { border-top: 1px solid var(--line); margin-top: 0; padding: 2.6rem 0 calc(2.4rem + env(safe-area-inset-bottom)); color: var(--muted);
+  font: 400 .95rem/1.5 Barlow, system-ui, sans-serif; text-align: start; }
+/* Its own gutter and full width, whatever the page gives its .wrap (the release notes' page narrowed the foot to 46 rem and
+   set it 20 px off; UX, 20 Dec 2026). */
+footer.ft { --gutter: clamp(1.1rem, .6rem + 2.5vw, 2.5rem); }
+footer.ft .wrap > * { max-width: none; }
+footer.ft .wrap { max-width: 74rem; margin: 0 auto; box-sizing: border-box; padding-top: 0; padding-bottom: 0; padding-left: max(var(--gutter, 1.25rem), env(safe-area-inset-left)); padding-right: max(var(--gutter, 1.25rem), env(safe-area-inset-right)); }
+.ft-top { display: flex; gap: .4rem 1.4rem; align-items: baseline; flex-wrap: wrap; margin-bottom: 1.8rem; }
+.ft-brand { font: 800 1.7rem "Big Shoulders", Impact, sans-serif; color: var(--ink); text-decoration: none; letter-spacing: .01em; text-transform: uppercase; }
+.ft-top p { margin: 0; max-width: 34rem; }
+.ft-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem 2rem; }
+.ft-cols h3 { font: 600 .78rem Barlow, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .07em; color: var(--accent-ink); margin: 0 0 .6rem; }
+.ft-cols a { display: block; color: var(--ink2); text-decoration: none; padding: .28rem 0; }
+.ft-cols a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+.ft-b { font: 600 .66rem Barlow, system-ui, sans-serif; border: 1px solid var(--accent-line); color: var(--accent-ink); border-radius: 99px; padding: 0 .4rem; margin-left: .3rem; vertical-align: .1em; }
+.ft-bot { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1.2rem; display: flex; gap: 1rem 2rem; justify-content: space-between; flex-wrap: wrap; font-size: .85rem; }
+.ft-bot > span:first-child { max-width: 40rem; }
+.ft-legal a { color: var(--muted); }
+@media (max-width: 700px) { .ft-cols { grid-template-columns: 1fr 1fr; } .ft-cols a { padding: .5rem 0; } }
+html[dir=rtl] footer.ft .wrap { padding-left: max(var(--gutter, 1.25rem), env(safe-area-inset-right)); padding-right: max(var(--gutter, 1.25rem), env(safe-area-inset-left)); }
+html[dir=rtl] .ft-b { margin-left: 0; margin-right: .3rem; }
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="../../es/"><img src="../../assets/logo.svg" alt="" width="96" height="32"><span>Ralenti</span></a>
+<header class="sb" data-lang="es">
+  <div class="sb-row">
+    <a class="sb-brand" href="../../es/" dir="ltr"><img src="../../assets/logo.svg" alt="" width="70" height="63"><span lang="en" translate="no">Ralenti</span></a>
+    <nav class="sb-links" aria-label="Ralenti"><a href="../../es/match/">Explorar</a><a href="../../es/#installer">En mi tele</a><a href="../../es/vpn/">Ralenti &amp; VPN</a></nav>
+    <div class="sb-end">
+      <button type="button" class="th-btn" data-light="Cambiar al tema claro" data-dark="Cambiar al tema oscuro" aria-label="Cambiar al tema claro" title="Cambiar al tema claro" onclick="ralentiTheme(this)"><svg class="th-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a.75.75 0 0 0-.98-.92A10 10 0 1 0 21.3 15.6a.75.75 0 0 0-.9-1z"/></svg><svg class="th-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></g></svg></button>
+      <details class="sb-lang">
+        <summary aria-label="Idioma: Español"><span class="sb-long">Español</span><span class="sb-short">ES</span></summary>
+        <ul class="sb-menu"><li><a href="../../de/confidentialite/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="../../en/confidentialite/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="../../es/confidentialite/" hreflang="es" lang="es" aria-current="page"><span>Español</span></a></li><li><a href="../../confidentialite/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="../../it/confidentialite/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="../../nl/confidentialite/" hreflang="nl" lang="nl"><span>Nederlands</span></a></li><li><a href="../../pt/confidentialite/" hreflang="pt" lang="pt"><span>Português (Portugal)</span></a></li><li><a href="../../pt-br/confidentialite/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="../../vi/confidentialite/" hreflang="vi" lang="vi"><span>Tiếng Việt</span></a></li><li><a href="../../tr/confidentialite/" hreflang="tr" lang="tr"><span>Türkçe</span></a></li><li class="sb-sep"><a href="../../el/confidentialite/" hreflang="el" lang="el"><span>Ελληνικά</span></a></li><li><a href="../../ar/confidentialite/" hreflang="ar" lang="ar"><span dir="rtl">العربية</span></a></li><li><a href="../../th/confidentialite/" hreflang="th" lang="th"><span>ไทย</span></a></li><li><a href="../../ja/confidentialite/" hreflang="ja" lang="ja"><span>日本語</span></a></li><li><a href="../../zh-hant/confidentialite/" hreflang="zh-Hant" lang="zh-Hant"><span>繁體中文</span></a></li></ul>
+      </details>
+      <a class="sb-open" href="../../web/">Ver</a>
+      <details class="sb-more">
+        <summary aria-label="Menú"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="2"/></svg></summary>
+        <div class="sb-panel"><a href="../../es/match/">Explorar</a><a href="../../es/#installer">En mi tele</a><a href="../../es/vpn/">Ralenti &amp; VPN</a><a class="sb-open-m" href="../../web/">Ver</a></div>
+      </details>
+    </div>
   </div>
 </header>
+<script>
+(function () {
+  var bar = document.querySelector("header.sb");
+  if (!bar) return;
+  var all = bar.querySelectorAll("details"), lang = bar.getAttribute("data-lang");
+  // A link to an anchor lands below the bar, whatever its height (one line or two).
+  function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 16) + "px"; }
+  pad(); window.addEventListener("resize", pad);
+  function close(d, focus) { if (d.open) { d.open = false; if (focus) d.querySelector("summary").focus(); } }
+  [].forEach.call(all, function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      [].forEach.call(all, function (o) { if (o !== d) o.open = false; });
+      var cur = d.querySelector("[aria-current]");
+      if (cur && d.matches(":focus-within")) cur.focus();
+    });
+    d.addEventListener("keydown", function (e) {
+      var items = [].slice.call(d.querySelectorAll(".sb-menu a, .sb-panel a")), at = items.indexOf(document.activeElement);
+      if (e.key === "Escape") { close(d, true); e.preventDefault(); }
+      else if (d.open && (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Home" || e.key === "End")) {
+        var next = e.key === "Home" ? 0 : e.key === "End" ? items.length - 1
+          : at < 0 ? (e.key === "ArrowDown" ? 0 : items.length - 1) : (at + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+        items[next].focus(); e.preventDefault();
+      }
+    });
+  });
+  document.addEventListener("click", function (e) { [].forEach.call(all, function (d) { if (!d.contains(e.target)) d.open = false; }); });
+  // A language picked here is kept: the root sends there next time.
+  [].forEach.call(bar.querySelectorAll(".sb-menu a"), function (a) {
+    a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
+  });
+  // The browser speaks another of the site's languages: one quiet line offers it, until a choice is made.
+  // This page in the site's other languages: the language menu's links.
+  var pages = {}, hints = {"fr": ["Ce site existe aussi en français", "Y aller"], "en": ["This site is also in English", "Switch"], "de": ["Diese Seite gibt es auch auf Deutsch", "Wechseln"], "it": ["Questo sito è anche in italiano", "Passa"], "pt": ["Este site também está em português de Portugal", "Mudar"], "pt-BR": ["Este site também está em português do Brasil", "Mudar"], "nl": ["Deze site is er ook in het Nederlands", "Wisselen"], "tr": ["Bu site Türkçe olarak da var", "Geç"], "el": ["Ο ιστότοπος υπάρχει και στα ελληνικά", "Αλλαγή"], "ja": ["このサイトは日本語でもご覧いただけます", "切り替える"], "th": ["เว็บไซต์นี้มีภาษาไทยด้วย", "เปลี่ยน"], "vi": ["Trang này cũng có bằng tiếng Việt", "Chuyển"], "ar": ["هذا الموقع متاح أيضًا بالعربية", "انتقل"], "zh-Hant": ["本站也有繁體中文版", "切換"]}, pick;
+  [].forEach.call(bar.querySelectorAll(".sb-menu a[hreflang]"), function (a) { pages[a.getAttribute("hreflang")] = a.getAttribute("href"); });
+  try { pick = localStorage.getItem("lang"); } catch (e) {}
+  if (pick) return;
+  var want = (navigator.languages || [navigator.language || ""]).map(function (l) {
+    return /^pt-br/i.test(l) ? "pt-BR" : /^zh-(hant|tw|hk|mo)/i.test(l) ? "zh-Hant" : String(l).slice(0, 2).toLowerCase(); }).filter(function (l) { return l in pages || l === lang; })[0];
+  if (!want || want === lang || !hints[want]) return;
+  var line = document.createElement("div"), go = document.createElement("a"), no = document.createElement("button");
+  line.className = "sb-hint"; line.lang = want; if (want === "ar") line.dir = "rtl";
+  line.appendChild(document.createTextNode(hints[want][0] + " · "));
+  go.href = pages[want]; go.hreflang = want; go.textContent = hints[want][1];
+  go.addEventListener("click", function () { try { localStorage.setItem("lang", want); } catch (e) {} });
+  no.type = "button"; no.setAttribute("aria-label", "×"); no.textContent = "×";
+  no.addEventListener("click", function () { try { localStorage.setItem("lang", lang); } catch (e) {} line.remove(); });
+  line.appendChild(go); line.appendChild(no);
+  bar.insertBefore(line, bar.firstChild); pad();
+  no.addEventListener("click", pad);
+})();
+
+function ralentiThemeName() {
+  var light = document.documentElement.getAttribute("data-theme") === "light";
+  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#FCFEFA" : "#0A1610";  // the browser's own bar
+  [].forEach.call(document.querySelectorAll(".th-btn"), function (b) {
+    var s = b.getAttribute(light ? "data-dark" : "data-light"); b.setAttribute("aria-label", s); b.title = s;
+  });
+}
+function ralentiTheme() {
+  var to = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", to);
+  try { localStorage.setItem("ralenti-theme", to); } catch (e) { /* private mode: the choice lasts the page */ }
+  ralentiThemeName();
+}
+ralentiThemeName();
+</script>
+
 <main class="wrap doc">
 <h1>Privacidad</h1>
 <div class="figure"><p><b>En resumen: Ralenti no te pide nada, no te conoce y no guarda nada sobre ti.</b></p></div>
 <ul>
 <li><b>Sin cuenta, sin anuncios, sin rastreadores publicitarios.</b></li>
-<li><b>Tus ajustes se quedan en tu dispositivo</b>: idiomas, ligas, duración preferida, Local o Internacional. Se guardan en la memoria de la app (Android) o del navegador (<code>localStorage</code>). No se envían a ningún sitio, y «Restablecer» los borra.</li>
+<li><b>Tus ajustes se quedan en tu dispositivo</b>: idioma de la app, idioma de los resúmenes, ligas, Mi país o Todo. Se guardan en la memoria de la app (Android) o del navegador (<code>localStorage</code>). No se envían a ningún sitio, y «Restablecer» los borra.</li>
 <li><b>País de tu conexión.</b> Para saber qué vídeos se ven en tu país, Ralenti lee el país donde YouTube sitúa tu conexión. No lee tu dirección exacta y solo guarda ese país en tu dispositivo.</li>
 <li><b>Vídeos.</b> Los vídeos se reproducen con el reproductor de YouTube o en la app de YouTube. Durante la reproducción se aplica la <a href="https://policies.google.com/privacy">política de privacidad de Google</a>.</li>
-<li><b>Medición de audiencia del sitio.</b> El sitio (<code>ralenti.app</code> y la app web <code>/tv</code>) cuenta las visitas con Cloudflare Web Analytics: un pequeño script, añadido por Cloudflare, sin cookies, que no sigue a nadie de un sitio a otro y no guarda la dirección IP. La app de Android no lo tiene.</li>
-<li><b>Registros técnicos.</b> Nuestros proveedores de alojamiento (GitHub, Cloudflare) guardan, como cualquier servidor, registros técnicos de acceso (dirección IP, hora) por seguridad. No sacamos ningún perfil de ellos.</li>
+<li><b>Medición de audiencia del sitio.</b> El sitio (<code>ralenti.app</code> y las apps web <code>/web</code> y <code>/tv</code>) cuenta las visitas con Cloudflare Web Analytics: un pequeño script, añadido por Cloudflare, sin cookies, que no sigue a nadie de un sitio a otro y no guarda la dirección IP. La app de Android no lo tiene.</li>
+<li><b>Registros técnicos.</b> Nuestros proveedores de alojamiento (GitHub, Cloudflare) guardan, como cualquier servidor, registros técnicos de acceso (dirección IP, hora) por seguridad. No sacamos ningún perfil de ellos. Cada día contamos en ellos los dispositivos que han cargado la lista de resúmenes, que usan las apps; solo usamos las direcciones IP para ese recuento y nunca las guardamos.</li>
 <li><b>Enlaces a ofertas de VPN.</b> Si un enlace pasa a ser de afiliado, el proveedor puede saber que vienes de Ralenti al hacer clic. Nunca recibimos tu identidad.</li>
-<li><b>Tus derechos (RGPD).</b> Como no guardamos datos sobre ti, no hay nada que consultar ni borrar. Para cualquier pregunta: <a href="mailto:contact@ralenti.app">contact@ralenti.app</a>. También puedes dirigirte a la autoridad francesa de protección de datos, la <a href="https://www.cnil.fr">CNIL</a>.</li>
+<li><b>Sugerencias de traducción.</b> Si propones una traducción con el formulario al pie de las páginas, guardamos la página, el idioma, el texto que citas y tu propuesta, con la fecha. Nada más: ni nombre, ni correo, ni dirección IP. Estas sugerencias solo sirven para corregir nuestros textos, y las borramos al cabo de un año. Para comprobar que escribe una persona, el formulario usa Cloudflare Turnstile, que puede analizar señales técnicas del navegador, sin cookies publicitarias.</li>
+<li><b>Tus derechos (RGPD).</b> Como no guardamos datos sobre ti, no hay nada que consultar ni borrar. Para cualquier pregunta: <!--email_off--><a href="mailto:contact@ralenti.app">contact@ralenti.app</a><!--/email_off-->. También puedes dirigirte a la autoridad francesa de protección de datos, la <a href="https://www.cnil.fr">CNIL</a>.</li>
 </ul>
-<p class="small">Última actualización: 10 de diciembre de 2026.</p>
+<p class="small">Última actualización: 20 de diciembre de 2026.</p>
 </main>
-<footer>
-  <div class="wrap">Ralenti · <a href="../../es/">Inicio</a> · <a href="../../tv/">ralenti.app/tv</a> · <a href="../../es/vpn/">VPN</a> · <a href="../../es/vpn/pays/">Lo que se ve desde cada país</a> · <a href="../../es/a-propos/">Acerca de</a> · <a href="../../es/mentions-legales/">Aviso legal</a> · <a href="../../es/confidentialite/">Privacidad</a></div>
-</footer>
+<div class="sg-box" data-v="t-5ba952a23c" data-thanks="¡Gracias! Revisamos cada propuesta." data-error="No se pudo enviar. Inténtalo de nuevo en un momento." data-sending="Enviando…"><dialog class="sg" aria-labelledby="sg-t" lang="es">
+  <form method="dialog" novalidate>
+    <div class="sg-head"><h2 id="sg-t">Proponer una traducción mejor</h2><button type="button" class="sg-x" aria-label="Cerrar">×</button></div>
+    <label>El texto actual (opcional)<textarea name="current" dir="auto" maxlength="500" rows="2"></textarea></label>
+    <label>Tu versión<textarea name="yours" dir="auto" maxlength="500" rows="3" required></textarea></label>
+    <label class="sg-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <div class="sg-ts"></div>
+    <div class="sg-foot"><button type="submit" class="sg-send">Enviar</button><p class="sg-note">No hace falta cuenta ni correo.</p></div>
+    <p class="sg-msg" role="status" aria-live="polite"></p>
+  </form>
+</dialog></div>
+<script>
+(function () {
+  // The suggestion form (suggest.py): opens on the page, sends to https://api.ralenti.app/suggest with a Turnstile token.
+  var box = document.querySelector(".sg-box");
+  if (!box) return;
+  var d = box.querySelector("dialog.sg"), f = d.querySelector("form");
+  var open = box.querySelector(".sg-open"), msg = f.querySelector(".sg-msg"), send = f.querySelector(".sg-send");
+  var key = "0x4AAAAAAGqy7wAf6IpQQb4U", widget = null, token = "", waiting = null;
+  function turnstile() {  // loaded once, when the form first opens
+    if (!key || widget !== null) return;
+    widget = "";
+    window.sgTurnstile = function () {
+      widget = window.turnstile.render(f.querySelector(".sg-ts"), { sitekey: key, appearance: "interaction-only",
+        language: document.documentElement.lang,
+        callback: function (t) { token = t; if (waiting) { var w = waiting; waiting = null; w(); } },
+        "expired-callback": function () { token = ""; },
+        "error-callback": function () { token = ""; if (waiting) { var w = waiting; waiting = null; w(); } } });
+    };
+    var s = document.createElement("script");
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=sgTurnstile&render=explicit"; s.async = true;
+    document.head.appendChild(s);
+  }
+  window.sgOpen = function () {
+    var g = window.getSelection && window.getSelection(), sel = "";  // the text as written, not as the titles' capitals show it
+    if (g && g.rangeCount && !g.isCollapsed) sel = g.getRangeAt(0).cloneContents().textContent.replace(/\s+/g, " ").trim().slice(0, 500);
+    if (sel && !f.current.value) f.current.value = sel;
+    msg.textContent = ""; msg.removeAttribute("data-ok"); msg.removeAttribute("data-err");
+    f.hidden = false; send.disabled = false;
+    if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+    turnstile();
+    (sel ? f.yours : f.current).focus();
+  };
+  if (open) open.addEventListener("click", window.sgOpen);
+  d.querySelector(".sg-x").addEventListener("click", function () { d.close ? d.close() : d.removeAttribute("open"); });
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!f.yours.value.trim()) { f.yours.focus(); return; }
+    send.disabled = true; send.setAttribute("aria-busy", "true");  // the wait for Turnstile and the Worker can take seconds
+    var label = send.textContent; send.textContent = box.dataset.sending;
+    var go = function () {
+      fetch("https://api.ralenti.app/suggest", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+        page: location.origin + location.pathname, lang: document.documentElement.lang, current: f.current.value.trim(),
+        proposal: f.yours.value.trim(), website: f.website.value, token: token, v: box.dataset.v || "" }) })
+        .then(function (r) { if (!r.ok) throw r.status;
+          msg.textContent = box.dataset.thanks; msg.setAttribute("data-ok", ""); msg.removeAttribute("data-err");
+          f.current.value = ""; f.yours.value = ""; token = "";
+          if (window.turnstile && widget) window.turnstile.reset(widget); })
+        .catch(function () {
+          msg.textContent = box.dataset.error; msg.setAttribute("data-err", ""); msg.removeAttribute("data-ok");
+          token = ""; if (window.turnstile && widget) window.turnstile.reset(widget); })
+        .then(function () { send.disabled = false; send.removeAttribute("aria-busy"); send.textContent = label; });
+    };
+    if (token || !key || !window.turnstile) go(); else { waiting = go; setTimeout(function () { if (waiting) { waiting = null; go(); } }, 8000); }
+  });
+})();
+</script>
+<footer class="ft"><div class="wrap">
+<div class="ft-top"><a class="ft-brand" href="../../es/" lang="en" translate="no" dir="ltr">Ralenti</a><p>Todos los resúmenes de tus partidos, en un solo lugar. Gratis, sin anuncios, sin cuenta.</p></div>
+<nav class="ft-cols" aria-label="Pie de página">
+<div><h3>Ver</h3><a href="../../web/">En el navegador</a><a href="../../es/#installer">En mi tele</a><a href="../../es/#i-phone">En mi móvil</a><a href="../../es/vpn/pays/">Lo que se ve desde tu país</a></div>
+<div><h3>Explorar</h3><a href="../../es/match/">Todas las competiciones</a><a href="../../es/match/#football">Fútbol</a><a href="../../es/match/#basket">Baloncesto</a><a href="../../es/match/#mma">MMA</a><a href="../../es/match/#chercher">Buscar un club</a></div>
+<div><h3>Ralenti</h3><a href="../../es/#nouveautes">Novedades <span class="ft-b">Beta</span></a><a href="../../nouveautes/">Notas de versión</a><a href="../../es/a-propos/">Acerca de</a><a href="../../es/vpn/">Ralenti &amp; VPN</a></div>
+<div><h3>Participar</h3><a href="https://github.com/atchoupitchou/ralenti/issues">¿Una pregunta, un fallo?</a><a href="#" onclick="if(window.sgOpen){sgOpen();return false}">Proponer una traducción mejor</a><a href="https://github.com/atchoupitchou/ralenti">Leer el código en GitHub</a><a href="https://www.threads.com/@ralenti.app" target="_blank" rel="noopener">Seguir a Ralenti en Threads</a></div>
+</nav>
+<div class="ft-bot"><span>Ralenti reúne los vídeos que las ligas y las cadenas publican en YouTube; no aloja ninguno. Sin relación con ninguna liga, club, cadena ni con YouTube.</span>
+<span class="ft-legal"><a href="../../es/mentions-legales/">Aviso legal</a> · <a href="../../es/confidentialite/">Privacidad</a> · <a href="../../es/sources/">Fuentes de los datos</a> · <a href="../../es/licences/">Licencias</a><span class="ft-v" data-t="versión {v}" hidden></span><script>fetch("../../version.json").then(function(r){return r.ok?r.json():null}).then(function(v){var s=document.querySelector(".ft-v");if(v&&v.version&&s){s.textContent=" · "+s.getAttribute("data-t").replace("{v}",v.version);s.hidden=false}}).catch(function(){})</script></span></div>
+</div></footer>
+
 </body>
 </html>
