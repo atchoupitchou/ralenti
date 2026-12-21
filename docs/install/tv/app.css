@@ -1174,3 +1174,6 @@ html[dir=rtl].tv .spoil-mark { margin-left: calc(10 * var(--dp)); margin-right: 
 html[dir=rtl] .spoil-mark { margin-left: 4px; margin-right: 0; }
 }
 html[dir=rtl] header.sb .sb-row { padding-left: max(var(--pad), var(--safe-right)); padding-right: max(var(--pad), var(--safe-left)); }
+
+/* The dark theme's variables (docs/site/theme.py): /tv has no other. */
+:root { --bg: #0A1610; --panel: #15221B; --panel2: #1C2C23; --line: #26362D; --ink: #fff; --muted: #A7B3AC; --accent: #B6F000; --on-accent: #0A1610; --accent-ink: #B6F000; --accent-line: #B6F000; --card-line: transparent; --shade: rgba(0,0,0,.5); --ink2: #e6ece8; --chip-line: #3A5245; --btn-hover: #fff; --err: #FFB4A8; }

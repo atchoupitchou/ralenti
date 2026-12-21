@@ -804,7 +804,8 @@ html.tv .tvsrc-row.focusable:focus { background: var(--panel2); box-shadow: 0 0 
 /* The player's second line (the user, 22 Dec 2026): pills under the timeline, their list above the bar, the offer of
    another version when the video is slow to start, and the two rows at the end. */
 .tvp-ctl > .keys { display: block; }
-.tvp-ctl .pills { display: flex; margin-top: calc(2 * var(--dp)); }
+.tvp-ctl .pills { display: flex; flex: 1; margin-top: calc(2 * var(--dp)); }
+.tvp-ctl .pl .time { flex: none; }
 .tvp-ctl .pills .pill { border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: calc(5 * var(--dp)) calc(14 * var(--dp)); margin-inline-end: calc(10 * var(--dp));
   white-space: nowrap; color: var(--ink); font-size: calc(15 * var(--dp)); background: rgba(0,0,0,.35); }
 .tvp-ctl .pills .pill small { color: var(--muted); font-size: calc(13 * var(--dp)); margin-inline-end: calc(7 * var(--dp)); }
@@ -836,8 +837,9 @@ html[dir="rtl"] .tvp-ctl .slow { left: auto; right: calc(48 * var(--dp)); }
 .tvp-end .row p { margin: 0 0 calc(8 * var(--dp)); color: var(--muted); font-size: calc(16 * var(--dp)); }
 .tvp-end .row p b { color: var(--ink); }
 .tvp-end .cards { display: flex; }
-.tvp-end .card { flex: 0 0 23%; margin-inline-end: 2%; border-radius: calc(9 * var(--dp)); overflow: hidden; background: var(--panel); border: calc(3 * var(--dp)) solid transparent; box-sizing: border-box; }
-.tvp-end .card.f { border-color: var(--accent); transform: scale(1.04); }
+.tvp-end .cards .card { flex: 0 0 23%; margin-inline-end: 2%; border-radius: calc(9 * var(--dp)); overflow: hidden; background: var(--panel); border: calc(3 * var(--dp)) solid transparent; box-sizing: border-box; }
+.tvp-end .cards .card.f { border-color: var(--accent); transform: scale(1.04); }
+.tvp-end .cards .card { display: block; width: auto; margin: 0; margin-inline-end: 2%; padding: 0; }
 .tvp-end .card .th { position: relative; padding-top: 50%; overflow: hidden; background: #000; }
 .tvp-end .card .th > img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
 .tvp-end .card .th > .count { position: absolute; right: calc(7 * var(--dp)); bottom: calc(7 * var(--dp)); background: var(--accent); color: var(--on-accent); border-radius: 999px;
@@ -1218,3 +1220,6 @@ html[dir=rtl].tv .spoil-mark { margin-left: calc(10 * var(--dp)); margin-right: 
 html[dir=rtl] .spoil-mark { margin-left: 4px; margin-right: 0; }
 }
 html[dir=rtl] header.sb .sb-row { padding-left: max(var(--pad), var(--safe-right)); padding-right: max(var(--pad), var(--safe-left)); }
+
+/* The dark theme's variables (docs/site/theme.py): /tv has no other. */
+:root { --bg: #0A1610; --panel: #15221B; --panel2: #1C2C23; --line: #26362D; --ink: #fff; --muted: #A7B3AC; --accent: #B6F000; --on-accent: #0A1610; --accent-ink: #B6F000; --accent-line: #B6F000; --card-line: transparent; --shade: rgba(0,0,0,.5); --ink2: #e6ece8; --chip-line: #3A5245; --btn-hover: #fff; --err: #FFB4A8; }

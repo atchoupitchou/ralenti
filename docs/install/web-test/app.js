@@ -1745,7 +1745,7 @@
     var slow = el("div", { class: "slow" }), pills = el("div", { class: "pills" }), list = el("div", { class: "tvp-list" });
     var ctl = el("div", { class: "tvp-ctl" },
       el("div", { class: "row" }, icon, el("b", { class: "ti" }, fullSides(m)), sndEl, el("span", { class: "src" }, (src.short || src.name) + " · " + langOf(v))),
-      bar, el("div", { class: "row" }, time), pills, tvKeysEl = el("div", { class: "keys" }, t("player_keys")), slow, list);
+      bar, el("div", { class: "row pl" }, pills, time), tvKeysEl = el("div", { class: "keys" }, t("player_keys")), slow, list);
     stage.appendChild(cover); stage.appendChild(ctl);
     tvp = { keys: tvKeysEl, snd: sndEl, m: m, v: v, stage: stage, ctl: ctl, bar: bar, fill: fill, time: time, icon: icon, cover: cover,
       slow: slow, pills: pills, list: list, zone: "time", pill: 0, items: null, sel: 0, subs: null, rate: 1,
@@ -1799,9 +1799,9 @@
     tvp.list.textContent = "";
     if (tvp.zone === "list" && tvp.items) {
       tvp.list.appendChild(el("span", { class: "h" }, tvp.head));
-      // Seven lines at most, around the one chosen.
-      var n = tvp.items.length, from = Math.max(0, Math.min(tvp.sel - 3, n - 7));
-      tvp.items.slice(from, from + 7).forEach(function (it, i) {
+      // Five lines at most, around the one chosen.
+      var n = tvp.items.length, from = Math.max(0, Math.min(tvp.sel - 2, n - 5));
+      tvp.items.slice(from, from + 5).forEach(function (it, i) {
         tvp.list.appendChild(el("div", { class: (it.cur ? "cur" : "") + (from + i === tvp.sel ? " f" : "") }, (it.cur ? "✓ " : "") + it.text, it.side ? el("span", null, it.side) : null));
       });
       if (on) {
@@ -2026,7 +2026,8 @@
       var els = r[2].map(function (g, ci) {
         var lg = leaguesByKey[g[0].league] || { name: g[0].league };
         return el("div", { class: "card" },
-          el("div", { class: "th" }, noSpoil() ? spoilerPic(g[0]) : el("img", { src: thumb(g[1].id), alt: "" }), ri === 0 && ci === 0 ? count : null),
+          // The crests, never the video's picture: a thumbnail often carries the score.
+          el("div", { class: "th" }, spoilerPic(g[0]), ri === 0 && ci === 0 ? count : null),
           el("div", { class: "tx" }, sides(g[0]), el("span", null, lg.name)));
       });
       tvp.cardEls.push(els);
