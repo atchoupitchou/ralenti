@@ -100,6 +100,10 @@ def main(argv=None):
                 cross.fetch(db)  # the leagues' games read at a second source, for index.json's « cross »
             except Exception as exc:  # the second source never stops a run
                 logging.warning("second source: %s", exc)
+            try:
+                cross.fetch_organisers(db)  # the organisers' own schedules, once a day (« usage fair »)
+            except Exception as exc:
+                logging.warning("organisers: %s", exc)
             pages = match_pages(db)  # before the feed: it fetches the games the rounds come from
             feed = build.build_feed(db)
             rounds.annotate(db, feed, feed["generated"])
