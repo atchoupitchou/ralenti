@@ -18,7 +18,7 @@ import time
 from contextlib import closing
 from pathlib import Path
 
-from . import build, catalog, crawl, matches, rounds, schedules, stats
+from . import build, catalog, crawl, cross, matches, rounds, schedules, stats
 from .catalog import SOURCES_BY_KEY
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -96,6 +96,10 @@ def main(argv=None):
         with closing(crawl.connect(a.db)) as db:
             crawl.crawl(db, api_key, pages=int(os.environ.get("CRAWL_PAGES") or 1))
             schedules.fetch(db)  # the rounds football-data.org leaves out, and the scores of matches.EXT_PAGES
+            try:
+                cross.fetch(db)  # the leagues' games read at a second source, for index.json's « cross »
+            except Exception as exc:  # the second source never stops a run
+                logging.warning("second source: %s", exc)
             pages = match_pages(db)  # before the feed: it fetches the games the rounds come from
             feed = build.build_feed(db)
             rounds.annotate(db, feed, feed["generated"])
