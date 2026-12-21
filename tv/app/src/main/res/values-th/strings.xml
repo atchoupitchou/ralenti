@@ -76,6 +76,7 @@
     <string name="quality_h">Ralenti เลือกความละเอียดสูงสุดไม่เกินค่านี้ ยิ่งสูงยิ่งใช้เน็ตมาก ระหว่างเล่น: ▲ ▼</string>
     <string name="quality_auto">อัตโนมัติ</string>
     <string name="play_with">เครื่องเล่น</string>
+    <string name="play_with_h">เลือกเครื่องเล่นของ YouTube หากคุณมี YouTube Premium หรือเครื่องเล่นในแอปทำงานช้า</string>
     <string name="official_app">แอปทางการ</string>
     <string name="installed_tv">ติดตั้งบนทีวีนี้แล้ว</string>
     <string name="vpn_app">แอป VPN</string>

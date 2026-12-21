@@ -78,6 +78,7 @@
     <string name="quality_h">Ralenti coge la mejor hasta este tope. Cuanto más alta, más ancho de banda. Durante la reproducción: ▲ ▼.</string>
     <string name="quality_auto">Auto</string>
     <string name="play_with">Reproductor</string>
+    <string name="play_with_h">Elige el reproductor de YouTube si tienes YouTube Premium o si el reproductor integrado va lento.</string>
     <string name="official_app">App oficial</string>
     <string name="installed_tv">Instalada en esta TV</string>
     <string name="vpn_app">App de VPN</string>

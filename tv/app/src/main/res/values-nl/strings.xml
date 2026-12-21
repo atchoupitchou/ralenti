@@ -77,6 +77,7 @@
     <string name="quality_h">Ralenti neemt de beste tot dit maximum. Hoger vraagt meer bandbreedte. Tijdens het kijken: ▲ ▼.</string>
     <string name="quality_auto">Auto</string>
     <string name="play_with">Speler</string>
+    <string name="play_with_h">Kies de YouTube-speler als je YouTube Premium hebt of als de ingebouwde speler hapert.</string>
     <string name="official_app">Officiële app</string>
     <string name="installed_tv">Geïnstalleerd op deze tv</string>
     <string name="vpn_app">Vpn-app</string>

@@ -15,7 +15,8 @@ object Launcher {
 
     data class App(val pkg: String, val label: String)
 
-    fun play(ctx: Context, videoId: String, player: String) {
+    /** [account]: the whole YouTube app, signed in, instead of its quick player that comes back at the end. */
+    fun play(ctx: Context, videoId: String, player: String, account: Boolean = false) {
         val uri = Uri.parse("https://www.youtube.com/watch?v=$videoId")
         val order = when (player) {
             "smarttube" -> if (STORE) listOf(YOUTUBE_TV, YOUTUBE) else SMARTTUBE + YOUTUBE_TV + YOUTUBE
@@ -23,11 +24,15 @@ object Launcher {
         }
         for (pkg in order.filter { installed(ctx, it) }) {
             try {
-                // Asks YouTube to close at the end of the video, back to Ralenti; not every
-                // YouTube app honours it.
-                ctx.startActivity(Intent(Intent.ACTION_VIEW, uri).setPackage(pkg)
-                    .putExtra("finish_on_ended", true).putExtra("force_fullscreen", true)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                // finish_on_ended asks YouTube to close at the end of the video, back to Ralenti. YouTube for
+                // Android TV then plays in a player of its own, signed out of the account: one Back to Ralenti,
+                // but ads even with Premium (measured on the Philips, 21 Dec 2026). Whoever chose YouTube as
+                // their player wants their account: the whole app, without the extra; it does not close at the
+                // end. The built-in player's fallback (a video that refuses embedding) keeps the quick way back.
+                val intent = Intent(Intent.ACTION_VIEW, uri).setPackage(pkg).putExtra("force_fullscreen", true)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                if (!account) intent.putExtra("finish_on_ended", true)
+                ctx.startActivity(intent)
                 return
             } catch (_: ActivityNotFoundException) {
             }
