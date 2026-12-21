@@ -4,6 +4,7 @@ import dev.highlights.tv.data.Match
 import dev.highlights.tv.data.Video
 import dev.highlights.tv.ui.EndCard
 import dev.highlights.tv.ui.endRows
+import dev.highlights.tv.ui.languageName
 import dev.highlights.tv.ui.rateLabel
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -36,5 +37,12 @@ class PlayerEndTest {
         assertEquals("1.25×", rateLabel(1.25))
         java.util.Locale.setDefault(java.util.Locale.FRENCH)
         assertEquals("0,5×", rateLabel(0.5))
+    }
+
+    @Test fun `a language reads in the app's own`() {
+        java.util.Locale.setDefault(java.util.Locale.FRENCH)
+        assertEquals("Anglais", languageName("en", "English"))
+        assertEquals("Italien", languageName("it", null))
+        assertEquals("Xx", languageName("xx", "Xx"))
     }
 }

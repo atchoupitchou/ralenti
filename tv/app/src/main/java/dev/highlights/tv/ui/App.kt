@@ -254,7 +254,7 @@ fun App(vm: AppViewModel) {
                                     }
                                 }
                             },
-                            versions = ranked.map { Version(it, state.feed?.sources?.get(it.src), state.feed?.languages?.get(it.lang) ?: it.lang.uppercase()) },
+                            versions = ranked.map { Version(it, state.feed?.sources?.get(it.src), languageName(it.lang, state.feed?.languages?.get(it.lang))) },
                             onVersion = { o -> if (stack.last() == s) stack = stack.dropLast(1) + Screen.Player(m.id, o.id, chained = s.chained) },
                             slowOther = ranked.firstOrNull { it.id != v.id && it.embed && vm.embed.shouldTry(it) },
                             sameDay = end.first, mostWatched = end.second,
@@ -279,4 +279,15 @@ fun App(vm: AppViewModel) {
             }
         }
     }
+}
+
+/**
+ * A highlight's language in the app's own (« Anglais », not « English »: UX's read of the player's list, 22 Dec 2026),
+ * else as the feed names it.
+ */
+internal fun languageName(code: String, fallback: String?): String {
+    val here = java.util.Locale.getDefault()
+    val name = java.util.Locale.forLanguageTag(code).getDisplayLanguage(here)
+    return if (name.isBlank() || name.equals(code, ignoreCase = true)) fallback ?: code.uppercase()
+    else name.replaceFirstChar { it.titlecase(here) }
 }
