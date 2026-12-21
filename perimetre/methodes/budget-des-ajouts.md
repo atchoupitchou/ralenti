@@ -62,6 +62,21 @@ les 14 langues, et la manière de lire ses scores.
 de jours gardés pour les ligues très chargées, ou un flux par sport (changement d'architecture,
 à étudier avec android et ux).
 
+## Pas d'abonnement payant (l'utilisateur, 20 déc. 2026)
+
+« part du principe que je vais refuser de payer des api payantes tant que le projet ne donne pas
+des signes fort d'audience et de viabilité économique future. en gros, j'accepte de payer les
+outils d'IA car ils me servent aussi à d'autres usages, j'accepte de payer pour développer sur les
+plateformes d'application, mais je vais très probablement refuser de payer mensuellement des
+fonctionnalités qui apportent du confort à une audience non-existante. »
+
+- Chaque ajout se conçoit avec des sources gratuites : chaînes YouTube, offres gratuites
+  d'API, Wikipédia, données ouvertes.
+- Une option payante n'est jamais la recommandation. Si c'est la seule façon de faire, la
+  proposition le dit, avec la version gratuite moins riche qu'on peut faire sans elle.
+- Restent acceptés : les outils d'IA, et les frais des magasins d'applis (le compte développeur).
+- Ce principe sera revu quand l'audience et la viabilité économique donneront des signes forts.
+
 ## La fiche à remplir pour chaque ajout
 
 | | Valeur |
