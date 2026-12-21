@@ -383,7 +383,7 @@ def cross_block(ix: dict) -> str:
     if quiet:
         k = len(quiet)
         label = (f'et {n(k)} autre{"s" if k > 1 else ""} sans écart' if hot else f'{n(k)} compétition{"s" if k > 1 else ""}, sans écart')
-        body += f'<details class="fold"><summary class="more">{label}</summary><table>{head}<tbody>{"".join(tr(x) for x in quiet)}</tbody></table></details>'
+        body += f'<details class="fold{"" if hot else " solo"}"><summary class="more">{label}</summary><table>{head}<tbody>{"".join(tr(x) for x in quiet)}</tbody></table></details>'
     items = []
     for x in hot:
         for d in x["differences"]:
@@ -409,6 +409,9 @@ def cross_block(ix: dict) -> str:
         lst += (f'<p class="note">{n(k)} compétition{"s" if k > 1 else ""} lue{"s" if k > 1 else ""} dans une seule source pour l’instant\u00a0: '
                 f'{e(", ".join(sorted(x["name"] for x in alone)))}.</p>')
     srcs = sorted({s for x in cross for s in x["sources"]})
+    games, conf = sum(x["games"] for x in cross), sum(x["confirmed"] for x in cross)
+    if cross:  # the whole in one line, readable with every fold closed
+        body = f'<p class="none">{n(conf)} match{"s" if conf > 1 else ""} confirmé{"s" if conf > 1 else ""} par deux sources sur {n(games)}.</p>' + body
     note = ("le calendrier de chaque compétition lu dans plusieurs sources, une semaine de part et d’autre"
             + (" · sources : " + e(", ".join(srcs)) if srcs else "") + " · heures de Paris")
     return f'<div class="card rej idx cross"><h3>{title}</h3><p class="note">{note}</p>{body}{lst}</div>'
@@ -625,7 +628,7 @@ svg.sp{width:100%;height:84px;display:block;margin-top:8px}
 .idx .none,.rej .none{font-size:14px;margin:8px 0 0;opacity:.85}
 .rej{margin-top:10px}.rej p.note{margin:8px 0 0}.rej ul{margin:8px 0 10px;padding:0;list-style:none;font-size:13px}.rej li{padding:6px 0;border-top:1px solid #22322a;overflow-wrap:anywhere}
 .dbl{margin-bottom:10px}.dbl ul{margin:0;padding:0;list-style:none;font-size:14px}.dbl li{padding:4px 0;overflow-wrap:anywhere}.dbl p.note{margin:6px 0 0}
-.cross.idx details{margin-top:8px}.cross.idx thead td:nth-child(n){width:46px}.cross.idx thead td:nth-child(3){width:66px}.cross.idx thead td:nth-child(4){width:60px}.cross.idx thead td:nth-child(5){width:52px}.cross ul{margin-top:12px}.cross li em{font-style:normal;font-weight:700;color:#ff9d8a}.light .cross li em{color:#B3261E}
+.cross.idx details{margin-top:8px}.cross.idx details.solo thead{visibility:visible}.cross.idx thead td:nth-child(n){width:46px}.cross.idx thead td:nth-child(3){width:66px}.cross.idx thead td:nth-child(4){width:60px}.cross.idx thead td:nth-child(5){width:52px}.cross ul{margin-top:12px}.cross li em{font-style:normal;font-weight:700;color:#ff9d8a}.light .cross li em{color:#B3261E}
 .light .idx p.note,.light .idx thead td{color:#55635B;opacity:1}
 .light .idx tbody th,.light .idx tbody td,.light .rej li{border-top-color:#E4E8E0}
 .light .idx .fa{background:#FDE3DD;color:#9A2A1C}
