@@ -156,3 +156,11 @@ doivent exister dans nos clés. Un club de Ligue 1 ou de Ligue 2 est connu, et u
   - **Ce qui serait perdu :** les détails des matchs.
   - **Deux choix :** remplacer l'UEFA maintenant, ou garder l'UEFA le temps de lui demander un
     accord écrit.
+- **Décision de l'utilisateur (21 déc.), ses mots :** « on garde l'UEFA tant qu'on en fait un usage
+  "fair". les dispositifs anti-robot ne sont pas tant pour empêcher toute lecture automatisée de
+  robot mais c'est avant tout une mesure de protection pour éviter que seuls les robots utilisent la
+  bande passante du site de l'UEFA. »
+  - **Ce que veut dire un usage « fair » :** peu d'appels, avec un cache ; l'UA du robot avec
+    contact ; aucune reprise des textes ni des images de l'UEFA.
+  - **La surveillance :** fixturedownload reste le croisement et le secours, au cas où l'UEFA
+    bloquerait le robot.
