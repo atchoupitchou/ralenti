@@ -14,8 +14,7 @@ whole too, from current.json: its games to come say when, those played without a
 --preview lifts the first two rules to try the layout on data without scores. The pages are written
 at each publication, never committed.
 
-Traditional Chinese (/zh-hant/match/) is written but not online: ZH_HANT_PAGES below keeps it out of the build;
---zh-hant (or ZH_HANT_PAGES=1 in the environment) builds it too, for a preview.
+Traditional Chinese (/zh-hant/match/) is online since 21 Dec 2026 (ZH_HANT_PAGES below; False takes it out again).
 """
 import argparse
 import html
@@ -50,11 +49,10 @@ import mma_texts as MMA  # noqa: E402  MMA: weight classes, results, the nights'
 # /en/match/ (the same slugs). French pages answer "where can I watch it from France"; English ones say
 # where each version plays, and a small script adds "plays in your country" (geo.ralenti.app).
 TEXTS = match_texts.TEXTS
-# Traditional Chinese (zh-Hant, /zh-hant/) has its texts but its pages are not online: a public version waits for the
-# user's yes, a native reader and UX (scope's hand-off, 20 Dec 2026). While this is False, it is not built, and the
-# other languages' pages do not name it (hreflang, the bar's menu, the sitemaps): their output is what it was.
-# True, --zh-hant or ZH_HANT_PAGES=1 builds it, for a preview.
-ZH_HANT_PAGES = False
+# Traditional Chinese (zh-Hant, /zh-hant/) is online (the user, 21 Dec 2026: « Oui, tout, VPN chinois »), not read by a
+# native reader yet. False closes it again: it is not built, and the other languages' pages do not name it (hreflang,
+# the bar's menu, the sitemaps); --zh-hant or ZH_HANT_PAGES=1 then builds it for a preview.
+ZH_HANT_PAGES = True
 HELD = {"zh-hant"}  # the languages TEXTS has that are not built
 
 

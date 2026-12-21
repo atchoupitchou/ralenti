@@ -629,4 +629,4 @@ def test_taiwan_s_channels():
                        ("【西甲】第16輪五大進球│Top 5 Goals of the Week", d),
                        ("開賽不到5分鐘就破蛋 #McCaffrey 50碼達陣 2026.12.18 舊金山49人 vs 洛杉磯閃電", d)):
         assert classify(title, src, duration=300) is None, title
-    assert not {"videoland", "dazntw"} & {s.key for s in LIVE_SOURCES}  # closed until their publication
+    assert {"videoland", "dazntw"} <= {s.key for s in LIVE_SOURCES}  # read since 21 Dec 2026

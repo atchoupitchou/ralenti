@@ -382,7 +382,8 @@ SOURCES_BY_KEY = {s.key: s for s in SOURCES}
 # unfetched, the feed without it.
 MMA_OPEN = True
 # Channels built and waiting for their publication (the user's yes): not read, so the feed holds nothing of them.
-PENDING_SOURCES = {"videoland", "dazntw"}
+# Taiwan's two (videoland, dazntw) are read since 21 Dec 2026 (the user: « Oui, tout, VPN chinois »).
+PENDING_SOURCES: set = set()
 
 
 def closed_leagues() -> set:

@@ -42,9 +42,9 @@ def test_no_page_style_takes_the_form_s_class():
             assert not re.search(r"(?m)^\s*\.sg\b[^-]", f.read_text()), f.name
 
 
-def test_traditional_chinese_is_written_and_held_back():
-    """zh-hant has its entry in every table the match pages read, and is not built until matches.ZH_HANT_PAGES (or
-    --zh-hant) says so: the other languages' pages do not name it (hreflang, the bar's menu, the sitemaps)."""
+def test_traditional_chinese_is_online_and_can_be_held_back():
+    """zh-hant has its entry in every table the match pages read and is built since 21 Dec 2026; with
+    matches.ZH_HANT_PAGES False the other languages' pages no longer name it (hreflang, the bar's menu, the sitemaps)."""
     sys.path.insert(0, str(SITE))
     try:
         import cup_texts
@@ -59,8 +59,8 @@ def test_traditional_chinese_is_written_and_held_back():
     finally:
         sys.path.remove(str(SITE))
     z = "zh-hant"
-    assert z in matches.TEXTS and z not in matches.LANGS and not matches.ZH_HANT_PAGES
-    assert z in matches.site_langs(True) and matches.site_langs(True)[:-1] == matches.LANGS
+    assert z in matches.TEXTS and z in matches.LANGS and matches.ZH_HANT_PAGES
+    assert z not in matches.site_langs(False) and matches.site_langs(False) == matches.LANGS[:-1]
     for table in (matches.TEXTS, mma_texts.TEXTS, cup_texts.W, cup_texts.NAMES, cup_texts.STAGES, eta_texts.W, nba.W,
                   nba.CUP_STAGE, team_texts.TT):
         assert set(table["en"]) <= set(table[z]), set(table["en"]) - set(table[z])
@@ -68,7 +68,7 @@ def test_traditional_chinese_is_written_and_held_back():
         assert z in table
     t = matches.TEXTS[z]
     assert (t["html_lang"], t["og_locale"], t["home"], t["hreflang_also"]) == ("zh-Hant", "zh_TW", "/zh-hant/", ["zh-TW", "zh-HK"])
-    assert t["vpn"] == "/en/vpn/"  # the VPN pages are not translated
+    assert t["vpn"] == "/zh-hant/vpn/"  # the VPN pages exist in Chinese since 21 Dec 2026
     assert "zh-Hant" in sitebar.T and "zh-Hant" in suggest.T and "zh-Hant" in sitebar.MATCH_LANGS
     # a cup's round and a league's matchday never share a label (matches.CUP_LABELS)
     assert cup_texts.stage(z, "ROUND_7") != t["matchday"].format(n=7)

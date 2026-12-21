@@ -1669,7 +1669,7 @@ ZH_HANT.update({
     "find_none": '找不到這個名稱的球隊或賽事',  # the finder found nothing (UX, the user, 13 Dec)
     "comp_here": ('{n}項賽事在這裡有專頁 · App 共追蹤{k}項', '{n}項賽事在這裡有專頁 · App 共追蹤{k}項'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
     # The VPN pages are not translated: the English ones (scope, 20 Dec 2026; sitebar.VPN_FROM for the bar).
-    "html_lang": "zh-Hant", "og_locale": "zh_TW", "home": "/zh-hant/", "vpn": "/en/vpn/", "css": CSS_ZH_HANT,
+    "html_lang": "zh-Hant", "og_locale": "zh_TW", "home": "/zh-hant/", "vpn": "/zh-hant/vpn/", "css": CSS_ZH_HANT,
     "hreflang_also": ["zh-TW", "zh-HK"],  # the same pages for a reader in Taiwan or in Hong Kong
     "keep_case": True, "sep": "、", "cities": EN["cities"], "colon": "：",
     "gap": "", "comma": "，",  # « 3953個版本已收錄 », « Hull City – Tottenham，12月14日 週一 »
