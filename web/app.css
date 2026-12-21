@@ -336,6 +336,9 @@ html.tv .tvh-top .chip.add { min-height: calc(38 * var(--dp)); padding: 0 calc(1
 @font-face { font-family: "Noto Sans JP"; src: url(../assets/noto_sans_jp_regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Noto Sans JP"; src: url(../assets/noto_sans_jp_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
 @font-face { font-family: "Noto Sans JP"; src: url(../assets/noto_sans_jp_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+/* Traditional Chinese: the system's font, none to download; lines never broken inside a Latin name. */
+:lang(zh-Hant) body { font-family: Barlow, "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-break: strict; }
+:lang(zh-Hant) h1, :lang(zh-Hant) h2, :lang(zh-Hant) h3, :lang(zh-Hant) .display, :lang(zh-Hant) .ltile, :lang(zh-Hant) .news-head b { font-family: "Big Shoulders", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-height: 1.25; }
 :lang(ja) body { font-family: Barlow, "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; word-break: auto-phrase; line-break: strict; }
 :lang(ja) h1, :lang(ja) h2, :lang(ja) h3, :lang(ja) .display, :lang(ja) .teams, :lang(ja) .welcome .three b, :lang(ja) .ltile, :lang(ja) .news-head b { font-family: "Big Shoulders", "Noto Sans JP", "Hiragino Sans", sans-serif; line-height: 1.25; }
 /* Arabic: Noto Kufi Arabic for titles and Noto Sans Arabic for text (OFL, cut to the Arabic letters), under our
@@ -425,6 +428,7 @@ html.tv .ltile .rk { width: 1.5rem; height: 1.5rem; margin-top: -.75rem; font-si
 /* Flags as pictures (app.js flag): the height of the text, a hair of rounding. */
 img.flag { display: inline-block; width: auto; height: .8em; vertical-align: -.05em; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
 .flag-g { font-style: normal; }
+.flag-zh { font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; font-weight: 600; }
 .ltile .fl img.flag { height: .75em; vertical-align: 0; }
 /* The league on a card: its flag and short code. */
 .card .league .lcode { white-space: nowrap; font-weight: 600; letter-spacing: .03em; }

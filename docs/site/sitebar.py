@@ -16,6 +16,7 @@ elsewhere, and the line « This site is also in English · Switch » when the br
 Right to left (Arabic), the bar turns round with the page's mirror (web/rtl_css.py).
 """
 import json
+import os
 from html import escape
 
 import theme
@@ -25,7 +26,7 @@ NAMES = [("de", "Deutsch"), ("en", "English"), ("es", "Español"), ("fr", "Fran�
          ("nl", "Nederlands"), ("pt", "Português (Portugal)"), ("pt-BR", "Português (Brasil)"), ("vi", "Tiếng Việt"),
          ("tr", "Türkçe"), ("el", "Ελληνικά"), ("ar", "العربية"), ("th", "ไทย"), ("ja", "日本語"), ("zh-Hant", "繁體中文")]
 # In the tables, its pages not online yet: left out of the language menu until then (a caller's own pages decide otherwise).
-PENDING = {"zh-Hant"}
+PENDING = set() if os.environ.get("RALENTI_PENDING") else {"zh-Hant"}  # the same switch as build.LANGS
 # A language without its own VPN pages reads another's (zh-Hant: the English ones; scope, 20 Dec 2026).
 VPN_FROM = {"zh-Hant": "en"}
 FIRST_NON_LATIN = "el"
@@ -64,8 +65,8 @@ def _mirror(css: str) -> str:
 
 
 def code(lang: str) -> str:
-    """The short form on a phone: FR, EN… and PT-BR."""
-    return lang.upper()
+    """The short form on a phone: FR, EN… and PT-BR; Traditional Chinese by its usual short name, 繁中 (android saw « ZH-HANT »)."""
+    return {"zh-Hant": "繁中"}.get(lang, lang.upper())
 
 
 def home(lang: str) -> str:

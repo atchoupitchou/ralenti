@@ -127,6 +127,7 @@ SAME_AS = [THREADS, "https://github.com/atchoupitchou/ralenti"]
 # The last line of « Participer », a plain link opened in a new tab (the user's choice A, 20 Dec 2026: « A tant qu'il
 # n'y a qu'un compte. B quand je trouve des trucs à dire sur X » — B, round icons, comes with a second account).
 FOLLOW = {
+    "zh-Hant": "在 Threads 上追蹤 Ralenti",
     "fr": "Suivre Ralenti sur Threads", "en": "Follow Ralenti on Threads", "de": "Ralenti auf Threads folgen",
     "es": "Seguir a Ralenti en Threads", "it": "Segui Ralenti su Threads", "pt": "Seguir o Ralenti no Threads",
     "pt-BR": "Seguir o Ralenti no Threads", "nl": "Volg Ralenti op Threads", "tr": "Ralenti’yi Threads’te takip et",

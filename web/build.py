@@ -38,8 +38,18 @@ APPS = (_only,) if _only in ("web", "tv") else ("web", "tv")
 OUT = ROOT / "docs" / "install"  # each app in OUT/<app>[-test]
 RES = ROOT / "tv" / "app" / "src" / "main" / "res"
 # A language joins once the Android app has its texts (values-xx/strings.xml): the web takes most of them.
-LANGS = [l for l in ["en", "fr", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "ja", "th", "vi", "ar"]
-         if (RES / ("values" if l == "en" else "values-" + l.replace("-", "-r")) / "strings.xml").exists()]
+def res_folder(lang: str) -> str:
+    """The Android folder of a language's texts: values-fr, values-pt-rBR, and values-b+zh+Hant for a script."""
+    if lang == "en":
+        return "values"
+    return "values-b+" + lang.replace("-", "+") if len(lang.split("-")[-1]) == 4 else "values-" + lang.replace("-", "-r")
+
+
+# On the test channel only (--test) until the user says yes to it in public: Traditional Chinese (scope, 20 Dec 2026:
+# « ce oui vaut test seulement »). To open it: empty PENDING.
+PENDING = {"zh-Hant"}
+LANGS = [l for l in ["en", "fr", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "ja", "th", "vi", "ar", "zh-Hant"]
+         if (RES / res_folder(l) / "strings.xml").exists() and (TEST or l not in PENDING)]
 
 # The Android texts the web uses.
 KEYS = """
@@ -88,7 +98,7 @@ def android_text(s: str) -> str:
 
 
 def strings(lang: str) -> dict:
-    folder = RES / ("values" if lang == "en" else "values-" + lang.replace("-", "-r"))
+    folder = RES / res_folder(lang)
     found = {}
     for e in ET.parse(folder / "strings.xml").getroot():
         name = e.get("name")
@@ -129,7 +139,7 @@ def site_bar_data() -> str:
     """The site bar's words in every language, its languages' names and those with match pages: /web draws the
     same bar as the site (sitebar.py), in the app's language, and changes that language from its menu."""
     data = {"T": sitebar.T, "names": sitebar.NAMES, "first_non_latin": sitebar.FIRST_NON_LATIN,
-            "match_langs": sorted(sitebar.MATCH_LANGS), "rtl": sorted(sitebar.RTL),
+            "match_langs": sorted(sitebar.MATCH_LANGS), "rtl": sorted(sitebar.RTL), "vpn_from": sitebar.VPN_FROM,
             "theme": {"T": theme.T, "icons": theme.MOON + theme.SUN, "key": theme.KEY, "bg": [theme.DARK["bg"], theme.LIGHT["bg"]]}}
     return "window.RALENTI_SITEBAR = " + json.dumps(data, ensure_ascii=False, sort_keys=True) + ";\n"
 
