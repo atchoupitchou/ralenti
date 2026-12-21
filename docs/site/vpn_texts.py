@@ -21,7 +21,7 @@ IN = {
            "DE": "in Deutschland", "AT": "in Österreich", "ES": "in Spanien", "PT": "in Portugal", "IT": "in Italien",
            "NL": "in den Niederlanden", "BR": "in Brasilien", "MX": "in Mexiko", "AR": "in Argentinien",
            "MA": "in Marokko", "DZ": "in Algerien", "TN": "in Tunesien", "SN": "im Senegal",
-           "CI": "in der Côte d’Ivoire", "JP": "in Japan", "TH": "in Thailand", "VN": "in Vietnam",
+           "CI": "in der Côte d’Ivoire", "JP": "in Japan", "TW": "in Taiwan", "HK": "in Hongkong", "TH": "in Thailand", "VN": "in Vietnam",
            "TR": "in der Türkei", "GR": "in Griechenland", "SA": "in Saudi-Arabien", "AU": "in Australien"},
     "es": _from("es", "desde {n}", GB="desde el Reino Unido"),
     "it": _from("it", "in {n}", MC="a Monaco", US="negli Stati Uniti", GB="nel Regno Unito", NL="nei Paesi Bassi"),
@@ -30,21 +30,21 @@ IN = {
            "DE": "na Alemanha", "AT": "na Áustria", "ES": "em Espanha", "PT": "em Portugal", "IT": "em Itália",
            "NL": "nos Países Baixos", "BR": "no Brasil", "MX": "no México", "AR": "na Argentina", "MA": "em Marrocos",
            "DZ": "na Argélia", "TN": "na Tunísia", "SN": "no Senegal", "CI": "na Costa do Marfim", "JP": "no Japão",
-           "TH": "na Tailândia", "VN": "no Vietname", "TR": "na Turquia", "GR": "na Grécia",
+           "TW": "em Taiwan", "HK": "em Hong Kong", "TH": "na Tailândia", "VN": "no Vietname", "TR": "na Turquia", "GR": "na Grécia",
            "SA": "na Arábia Saudita", "AU": "na Austrália"},
     "pt-BR": {"FR": "na França", "BE": "na Bélgica", "CH": "na Suíça", "LU": "em Luxemburgo", "MC": "em Mônaco",
               "CA": "no Canadá", "US": "nos Estados Unidos", "GB": "no Reino Unido", "IE": "na Irlanda",
               "DE": "na Alemanha", "AT": "na Áustria", "ES": "na Espanha", "PT": "em Portugal", "IT": "na Itália",
               "NL": "na Holanda", "BR": "no Brasil", "MX": "no México", "AR": "na Argentina", "MA": "no Marrocos",
               "DZ": "na Argélia", "TN": "na Tunísia", "SN": "no Senegal", "CI": "na Costa do Marfim",
-              "JP": "no Japão", "TH": "na Tailândia", "VN": "no Vietnã", "TR": "na Turquia", "GR": "na Grécia",
+              "JP": "no Japão", "TW": "em Taiwan", "HK": "em Hong Kong", "TH": "na Tailândia", "VN": "no Vietnã", "TR": "na Turquia", "GR": "na Grécia",
               "SA": "na Arábia Saudita", "AU": "na Austrália"},
     "nl": _from("nl", "in {n}", US="in de Verenigde Staten", GB="in het Verenigd Koninkrijk"),
     "tr": {"FR": "Fransa’da", "BE": "Belçika’da", "CH": "İsviçre’de", "LU": "Lüksemburg’da", "MC": "Monako’da",
            "CA": "Kanada’da", "US": "ABD’de", "GB": "Birleşik Krallık’ta", "IE": "İrlanda’da", "DE": "Almanya’da",
            "AT": "Avusturya’da", "ES": "İspanya’da", "PT": "Portekiz’de", "IT": "İtalya’da", "NL": "Hollanda’da",
            "BR": "Brezilya’da", "MX": "Meksika’da", "AR": "Arjantin’de", "MA": "Fas’ta", "DZ": "Cezayir’de",
-           "TN": "Tunus’ta", "SN": "Senegal’de", "CI": "Fildişi Sahili’nde", "JP": "Japonya’da", "TH": "Tayland’da",
+           "TN": "Tunus’ta", "SN": "Senegal’de", "CI": "Fildişi Sahili’nde", "JP": "Japonya’da", "TW": "Tayvan’da", "HK": "Hong Kong’da", "TH": "Tayland’da",
            "VN": "Vietnam’da", "TR": "Türkiye’de", "GR": "Yunanistan’da", "SA": "Suudi Arabistan’da",
            "AU": "Avustralya’da"},
     "el": {"FR": "στη Γαλλία", "BE": "στο Βέλγιο", "CH": "στην Ελβετία", "LU": "στο Λουξεμβούργο",
@@ -52,7 +52,7 @@ IN = {
            "IE": "στην Ιρλανδία", "DE": "στη Γερμανία", "AT": "στην Αυστρία", "ES": "στην Ισπανία",
            "PT": "στην Πορτογαλία", "IT": "στην Ιταλία", "NL": "στην Ολλανδία", "BR": "στη Βραζιλία",
            "MX": "στο Μεξικό", "AR": "στην Αργεντινή", "MA": "στο Μαρόκο", "DZ": "στην Αλγερία",
-           "TN": "στην Τυνησία", "SN": "στη Σενεγάλη", "CI": "στην Ακτή Ελεφαντοστού", "JP": "στην Ιαπωνία",
+           "TN": "στην Τυνησία", "SN": "στη Σενεγάλη", "CI": "στην Ακτή Ελεφαντοστού", "JP": "στην Ιαπωνία", "TW": "στην Ταϊβάν", "HK": "στο Χονγκ Κονγκ",
            "TH": "στην Ταϊλάνδη", "VN": "στο Βιετνάμ", "TR": "στην Τουρκία", "GR": "στην Ελλάδα",
            "SA": "στη Σαουδική Αραβία", "AU": "στην Αυστραλία"},
     "ja": _from("ja", "{n}で", US="アメリカで"),
@@ -1346,4 +1346,4 @@ PC = {
 import vpn_zh_hant as _zh  # noqa: E402
 
 T["zh-Hant"], PC["zh-Hant"], HOME["zh-Hant"] = _zh.T, _zh.PC, _zh.HOME
-IN["zh-Hant"] = {**_zh.IN, "TW": "在台灣"}  # Taiwan is the guide's « today » country, not one of the thirty pages
+IN["zh-Hant"] = _zh.IN

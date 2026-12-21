@@ -93,6 +93,7 @@ FROM_FR = {
     "PT": "depuis le Portugal", "IT": "depuis l’Italie", "NL": "depuis les Pays-Bas", "BR": "depuis le Brésil",
     "MX": "depuis le Mexique", "AR": "depuis l’Argentine", "MA": "depuis le Maroc", "DZ": "depuis l’Algérie",
     "TN": "depuis la Tunisie", "SN": "depuis le Sénégal", "CI": "depuis la Côte d’Ivoire", "JP": "depuis le Japon",
+    "TW": "depuis Taïwan", "HK": "depuis Hong Kong",
     "TH": "depuis la Thaïlande", "VN": "depuis le Vietnam", "TR": "depuis la Turquie", "GR": "depuis la Grèce",
     "SA": "depuis l’Arabie saoudite", "AU": "depuis l’Australie",
 }

@@ -41,7 +41,7 @@ Ralenti covers 40+ competitions, among them the Premier League, LaLiga, Serie A,
 
 ## Why a highlight is blocked in your country
 - [VPN guide](https://ralenti.app/en/vpn/): why official channels restrict highlights to some countries, and how to watch on a TV
-- [What plays in each country](https://ralenti.app/en/vpn/pays/): for 30 countries, the share of games with a visible highlight, updated daily, and for 15 of them the TV rights holders
+- [What plays in each country](https://ralenti.app/en/vpn/pays/): for 32 countries, the share of games with a visible highlight, updated daily, and for 15 of them the TV rights holders
 
 ## About
 - [About Ralenti](https://ralenti.app/en/a-propos/)

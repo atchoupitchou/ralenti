@@ -153,11 +153,11 @@ SCHEMA = dict(
         "全家都經過義大利，連沒有 VPN App 的 Samsung 或 LG 電視也是。",
         "把 VPN 裝在路由器上時，家裡每一台裝置都經過義大利的伺服器")])
 
-# « in <country> », and the countries' names (countries.json has no Chinese: these are the site's thirty).
+# « in <country> », and the countries' names.
 COUNTRIES = {"FR": "法國", "BE": "比利時", "CH": "瑞士", "LU": "盧森堡", "MC": "摩納哥", "CA": "加拿大", "US": "美國", "GB": "英國",
              "IE": "愛爾蘭", "DE": "德國", "AT": "奧地利", "ES": "西班牙", "PT": "葡萄牙", "IT": "義大利", "NL": "荷蘭", "BR": "巴西",
              "MX": "墨西哥", "AR": "阿根廷", "MA": "摩洛哥", "DZ": "阿爾及利亞", "TN": "突尼西亞", "SN": "塞內加爾", "CI": "象牙海岸",
-             "JP": "日本", "TH": "泰國", "VN": "越南", "TR": "土耳其", "GR": "希臘", "SA": "沙烏地阿拉伯", "AU": "澳洲"}
+             "JP": "日本", "TW": "台灣", "HK": "香港", "TH": "泰國", "VN": "越南", "TR": "土耳其", "GR": "希臘", "SA": "沙烏地阿拉伯", "AU": "澳洲"}
 IN = {c: "在" + n for c, n in COUNTRIES.items()}
-HOME = "TW"   # not one of the thirty: the guide's « today » line falls back as vpn.py decides
+HOME = "TW"
 FROM_PRICE = "VPN 訂閱每月 {p} 起"
