@@ -760,7 +760,7 @@ private fun LazyListScope.playerTab(state: UiState, update: ((Prefs) -> Prefs) -
         val hasSmartTube = !dev.highlights.tv.STORE && Launcher.smartTubeInstalled(LocalContext.current)
         Section(stringResource(R.string.play_with), stringResource(R.string.play_with_h)) {
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                SmallTile(p.player == "auto", stringResource(R.string.player_builtin), stringResource(R.string.player_builtin_h)) { update { it.copy(player = "auto") } }
+                SmallTile(p.player == "auto", stringResource(R.string.player_builtin), stringResource(R.string.player_builtin_h)) { update { it.copy(player = "auto", stutterOffers = 0) }   // chosen again: the stutter offer may come back }
                 SmallTile(p.player == "youtube", "YouTube", stringResource(R.string.official_app)) { update { it.copy(player = "youtube") } }
                 if (hasSmartTube) SmallTile(p.player == "smarttube", "SmartTube", stringResource(R.string.installed_tv)) {
                     update { it.copy(player = "smarttube") }
