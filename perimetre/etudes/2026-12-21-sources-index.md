@@ -129,3 +129,30 @@ doivent exister dans nos clés. Un club de Ligue 1 ou de Ligue 2 est connu, et u
    - **Les organisateurs :** leurs données sont les meilleures mais interdites. Faut-il écrire à
      l'UEFA, à la LFP et à la Lega Serie A pour demander un accord écrit, en commençant par la
      Lega Serie A, que ses conditions prévoient ? Envoyer ces lettres demande son accord.
+
+## Suite du 21 déc.
+- **Fait par android (d7079943) :**
+  - fixturedownload est croisé avec football-data.org sur les 8 ligues : 73 matchs identiques sur 73
+    dans la fenêtre du jour ;
+  - les différences sont dans `index.json`, à la clé « cross » ;
+  - trois noms sont à ajouter (R. Racing Club, RC Deportivo, Académico).
+- **La règle des coupes est en place :**
+  - le nom entier d'un club est essayé avant tout raccourci (1108ad7b) ;
+  - `cup_doubles` signale un club qui apparaît deux fois dans le même tour.
+- **Wikipédia, on garde l'API.** Je me range à l'avis d'android :
+  - l'étiquette de Wikimedia pour les robots demande justement l'API : un UA avec contact,
+    `maxlag`, plusieurs titres par appel, les numéros de révision ;
+  - le `Disallow: /w/` du robots.txt vise l'exploration des pages ;
+  - `?action=raw`, page par page, ferait plus d'appels.
+- **À trancher avec l'utilisateur : match.uefa.com.**
+  - Le robot le lit aujourd'hui pour la Ligue Europa, la Conférence, la Ligue des nations, et pour
+    les détails des matchs.
+  - Les conditions de l'UEFA interdisent les « robots, spiders, or scripts ».
+  - **Il existe des remplaçants permis pour le calendrier :**
+    - fixturedownload, avec `europa-league-2026` (144 matchs), `conference-league-2026` (108) et
+      `nations-league-2026` (164), heure UTC et scores ;
+    - en.wikipedia pour les phases à élimination directe ;
+    - football-data.org pour la Ligue des champions.
+  - **Ce qui serait perdu :** les détails des matchs.
+  - **Deux choix :** remplacer l'UEFA maintenant, ou garder l'UEFA le temps de lui demander un
+    accord écrit.
