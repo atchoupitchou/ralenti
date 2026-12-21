@@ -195,7 +195,7 @@ FROM_PRICE = {
     "es": "suscripción VPN desde {p}/mes", "it": "abbonamento VPN da {p}/mese", "pt": "subscrição de VPN desde {p}/mês",
     "pt-BR": "assinatura de VPN a partir de {p}/mês", "nl": "vpn-abonnement vanaf {p}/maand",
     "tr": "VPN aboneliği ayda {p}’dan başlıyor", "el": "συνδρομή VPN από {p}/μήνα", "ar": "اشتراك VPN ابتداءً من {p} شهريًا",
-    "ja": "VPNは月額{p}から", "th": "แพ็กเกจ VPN เริ่มต้น {p}/เดือน", "vi": "gói VPN từ {p}/tháng",
+    "zh-Hant": vpn_texts._zh.FROM_PRICE, "ja": "VPNは月額{p}から", "th": "แพ็กเกจ VPN เริ่มต้น {p}/เดือน", "vi": "gói VPN từ {p}/tháng",
 }
 for _l, _pc in vpn_texts.PC.items():  # « Sur ordinateur, avec ralenti.app/web »
     T[_l].update(_pc)
@@ -467,7 +467,7 @@ def guide(st, lang, country):
             mark = f' <span class="small">({t["affiliate"]})</span>' if o.get("affiliate") else ""
             rel = "sponsored noopener" if o.get("affiliate") else "noopener"
             p = t["price"].format(p=f"{o['price']:.2f}".replace(".", ",")) if lang == "fr" else vpn_texts.price(lang, o["price"])
-            sep = "・" if lang == "ja" else "\u00a0· "
+            sep = "・" if lang in ("ja", "zh-Hant") else "\u00a0· "
             return (f'<a href="{escape(href)}" rel="{rel}">{t["visit"]}</a>{mark}'
                     f'<span class="small">{sep}{FROM_PRICE[lang].format(p=p)}</span>')
 
@@ -499,7 +499,7 @@ def guide(st, lang, country):
         f"<div class=\"offer\"><h3>{escape(o['name'])}</h3><dl>"
         + "".join(f"<dt>{t['row_' + r]}</dt><dd>{cell(o, r)}</dd>" for r in rows) + "</dl></div>" for o in offers)
         + "</div>")
-    colon = "\u00a0: " if lang == "fr" else ("：" if lang == "ja" else ": ")
+    colon = "\u00a0: " if lang == "fr" else ("：" if lang in ("ja", "zh-Hant") else ": ")
     opinion = "".join(f"<li><b>{escape(o['name'])}</b>{colon}{t['opinion'][o['perk']]}</li>"
                       for o in offers if o.get("perk") in t["opinion"])
     faq = "".join(f"<dt>{q}</dt><dd>{a.format(up=root)}</dd>" for q, a in t["faq"])
@@ -638,7 +638,7 @@ def index_page(st, lang, date):
         n, total = st.count(c)
         worst = min(st.by_league(c), key=lambda r: (r[1] / r[2]) if r[2] else 1)
         worst_s = f"{league_name(st.leagues[worst[0]], lang)} ({worst[1]}/{worst[2]})"
-        colon = " : " if lang == "fr" else "：" if lang == "ja" else ": "
+        colon = " : " if lang == "fr" else "：" if lang in ("ja", "zh-Hant") else ": "
         rows.append(f"<tr><th scope=\"row\"><a href=\"{c.lower()}/\">{escape(COUNTRIES['names'][lang][c])}</a>"
                     f"<span class=\"alt\">{escape(t['i_worst'] + colon + worst_s)}</span></th>"
                     f"<td class=\"num\">{num(n, lang)} / {num(total, lang)} ({pct(n, total, lang)})<span class=\"bar\" style=\"width:{pct(n, total) * 0.8:.0f}px\"></span></td>"

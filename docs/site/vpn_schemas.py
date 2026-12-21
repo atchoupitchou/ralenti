@@ -222,12 +222,15 @@ L = {
 }
 
 GREEN, GREY, MUTED, PANEL, PANEL_ON, LINE, FRAME = "#C6F135", "#7E8C84", "#A7B3AC", "#15221B", "#1B2A21", "#3A4D42", "#0E1A14"
-WIDE_SCRIPT = {"ja", "th", "ar"}  # no capitals, no letter spacing
+import vpn_zh_hant as _zh  # noqa: E402
+
+L["zh-Hant"] = _zh.SCHEMA
+WIDE_SCRIPT = {"ja", "th", "ar", "zh-Hant"}  # no capitals, no letter spacing
 
 
 def _w(text, fs, lang):
     """A rough width of text at font size fs, enough to shrink a label that would overflow its box."""
-    k = 1.0 if lang == "ja" else 0.62 if lang in ("th", "ar") else 0.56
+    k = 1.0 if lang in ("ja", "zh-Hant") else 0.62 if lang in ("th", "ar") else 0.56
     return len(text) * fs * k
 
 

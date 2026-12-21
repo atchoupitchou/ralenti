@@ -13,14 +13,14 @@ from pathlib import Path
 from string import Template
 
 OUT = Path(__file__).resolve().parent.parent / "install"
-LIVE = ["fr", "en", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "ja", "th", "vi", "ar"]
+LIVE = ["fr", "en", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "ja", "th", "vi", "ar", "zh-Hant"]
 # Written and wired, not online: built only with RALENTI_PENDING=1 in the environment (the site has no test channel;
 # build.py, legal.py, foot_pages.py and vpn.py all read LANGS from here). To put one online: move it to LIVE and
-# empty sitebar.PENDING. Traditional Chinese waits for the user's yes (scope's hand-off, 20 Dec 2026).
-PENDING = ["zh-Hant"]
+# take it out of sitebar.PENDING. Traditional Chinese went online on 21 Dec 2026 (the user: « Oui, tout, VPN chinois »).
+PENDING = []
 LANGS = LIVE + (PENDING if os.environ.get("RALENTI_PENDING") else [])
 # Without VPN pages of their own: their links lead to another language's (sitebar.VPN_FROM).
-NO_VPN = {"zh-Hant"}
+NO_VPN = set()   # Traditional Chinese has its own since 21 Dec 2026 (vpn_zh_hant.py)
 # hreflang: Traditional Chinese answers for Taiwan and Hong Kong too.
 HREFLANG = {"zh-Hant": ["zh-Hant", "zh-TW", "zh-HK"]}
 
@@ -1850,7 +1850,7 @@ T: dict[str, dict[str, str]] = {
         lim2="少數精華會依頻道的要求在 YouTube 開啟：使用 YouTube 應用程式（如果你有 SmartTube 也可以）；網頁版會提供在那裡開啟的選項。",
         lim3="有些精華只在少數國家播放。Ralenti 會優先顯示你看得到的。",
         vpn_t="那 VPN 是做什麼用的？",
-        vpn1="大多數比賽都不需要。但有些頻道只對少數國家開放精華：例如在法國，美國頻道的影片可能會被封鎖。",
+        vpn1="大多數比賽都不需要。但有些頻道只對少數國家開放精華：例如在台灣，美國頻道的影片可能會被封鎖。",
         vpn2="遇到這種情況時，如果同一場比賽有其他版本，Ralenti 會改用另一個。如果沒有，VPN 可以讓你的連線經由另一個國家，影片就會像你人在當地一樣開啟。",
         vpn3="應用程式的 <b>VPN</b> 畫面會比較幾個方案，並連到它們的官方網站。目前這些連結都不是聯盟行銷連結：Ralenti 不從中賺錢。如果日後有變，該畫面會在相關方案上註明。",
         who_t="Ralenti 是誰做的",
@@ -2258,9 +2258,9 @@ $sitebar
     <h2>$mp_t</h2>
     <p class="measure muted">$mp</p>
     <div class="three">
-      <figure><img class="shot" src="${shots}explorer_coupe.jpg" alt="" loading="lazy" width="960" height="600"><figcaption>$mp_cap1</figcaption></figure>
-      <figure><img class="shot" src="${shots}explorer_match.jpg" alt="" loading="lazy" width="960" height="600"><figcaption>$mp_cap2</figcaption></figure>
-      <figure><img class="shot" src="${shots}explorer_combat.jpg" alt="" loading="lazy" width="960" height="600"><figcaption>$mp_cap3</figcaption></figure>
+      <figure><img class="shot" src="${shots_exp}explorer_coupe.jpg" alt="" loading="lazy" width="960" height="600"><figcaption>$mp_cap1</figcaption></figure>
+      <figure><img class="shot" src="${shots_exp}explorer_match.jpg" alt="" loading="lazy" width="960" height="600"><figcaption>$mp_cap2</figcaption></figure>
+      <figure><img class="shot" src="${shots_exp}explorer_combat.jpg" alt="" loading="lazy" width="960" height="600"><figcaption>$mp_cap3</figcaption></figure>
     </div>
     <div class="actions"><a class="btn" href="match/">$mp_btn</a></div>
   </section>
@@ -2703,7 +2703,10 @@ def shots_of(lang: str, kind: str = "shots") -> str:
     """The folder of a language's screenshots (assets/<lang>/), or its share picture's code (assets/og-<lang>.jpg):
     the English ones until the language has its own."""
     code = lang.lower()
-    have = (OUT / "assets" / f"og-{code}.jpg").exists() if kind == "og" else (OUT / "assets" / code / "accueil.jpg").exists()
+    # "explorer": the three Explorer captures come from the match pages, which a language may not have yet
+    # (Traditional Chinese, 21 Dec 2026): its TV captures are then its own and these stay the English ones.
+    have = ((OUT / "assets" / f"og-{code}.jpg").exists() if kind == "og" else
+            (OUT / "assets" / code / ("explorer_match.jpg" if kind == "explorer" else "accueil.jpg")).exists())
     return code if have else "en"
 
 
@@ -2812,7 +2815,7 @@ def build() -> list[Path]:
         foot, foot_css = sitefoot.site_foot(lang, up)
         html = PAGE.substitute(
             dict(strings, open_src=open_source(strings["open_src"]), nv_t=news_texts.UI[lang][0], nv_lead=news_texts.UI[lang][1], nv_list=news_list(lang)), sitebar=bar, sitebar_css=bar_css, suggest=sg, suggest_css=sg_css, sitefoot=foot, sitefoot_css=foot_css, code=lang, current="BR" if lang == "pt-BR" else lang.upper(),
-            og_locale=OG_LOCALE[lang], og_code=shots_of(lang, "og"), self=path(lang), vpn_self=path(sitebar.VPN_FROM.get(lang, lang)), up=up, shots=f"{up}assets/{shots_of(lang)}/", alternates=alternates,
+            og_locale=OG_LOCALE[lang], og_code=shots_of(lang, "og"), self=path(lang), vpn_self=path(sitebar.VPN_FROM.get(lang, lang)), up=up, shots=f"{up}assets/{shots_of(lang)}/", shots_exp=f"{up}assets/{shots_of(lang, 'explorer')}/", alternates=alternates,
             redirect=redirect, version_js=json.dumps(strings["version"], ensure_ascii=False),
             chips=chips, coverage=coverage, device_css=DEVICE_CSS, jsonld=structured_data(lang, strings))
         html = latin_name(rtl_html(html, lang), lang)

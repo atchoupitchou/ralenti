@@ -849,4 +849,7 @@ EXTRA = {
             "<b>Tốc độ</b> tùy sức mạnh của router: với WireGuard, một router đời mới thừa sức cho video 4K."]),
 }
 
+import vpn_zh_hant as _zh  # noqa: E402
+
+HOW["zh-Hant"], EXTRA["zh-Hant"] = _zh.HOW, _zh.EXTRA
 T = {l: {**HOW[l], **EXTRA[l]} for l in HOW}
