@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecteur à deux lignes</title>
+<meta name="claude:search" content="Maquette du lecteur de l'application télé Ralenti : une barre à deux lignes, chronologie en haut, langue, sous-titres, définition et vitesse en bas, et un écran de fin qui propose la vidéo suivante sur deux rangées. Écrans de télévision dessinés, schéma des délais avant de proposer une autre version, touches de la télécommande.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a1210;--panel:#121c19;--line:#22302b;--ink:#eef3ef;--mute:#9aa8a1;--acc:#c6f432;--accInk:#0a1210;--warn:#ff8a5c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px);margin-top:.2em}h3{font-size:22px}
+p{max-width:68ch;margin:.4em 0 .8em}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+.lead{font-size:18px;color:var(--ink)}
+.small{font-size:14px;color:var(--mute)}
+.acc{color:var(--acc)}
+.q{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:18px}
+.q div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.q b{display:block;font-family:"Barlow Condensed";font-size:21px;margin-bottom:4px}
+/* tv */
+.tvs{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))}
+figure{margin:0}
+figcaption{margin-top:10px;font-size:15px;color:var(--mute);max-width:60ch}
+figcaption b{color:var(--ink)}
+.tv{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;border:6px solid #050807;box-shadow:0 18px 40px #0008;container-type:inline-size}
+.vid{position:absolute;inset:0;background:linear-gradient(160deg,#2b4a3a 0%,#173126 45%,#0d1d17 100%)}
+.vid::before{content:"";position:absolute;left:8%;right:8%;top:38%;height:30%;background:radial-gradient(ellipse at 50% 100%,#3f7a54 0%,#24533a 60%,transparent 61%);opacity:.9}
+.vid::after{content:"image de la vidéo YouTube";position:absolute;top:6%;left:4%;font-size:2.2cqw;color:#ffffff55}
+.ytc{position:absolute;right:3%;top:5%;font-size:1.8cqw;color:#ffffff66;border:1px dashed #ffffff44;border-radius:4px;padding:.3cqw .8cqw}
+.bar{position:absolute;left:0;right:0;bottom:0;padding:2.2cqw 3.5cqw 2.6cqw;background:linear-gradient(0deg,#0a1210f2 0%,#0a1210e0 70%,#0a121000);font-size:1.9cqw}
+.title{font-weight:600;font-size:2.4cqw;margin-bottom:1cqw}
+.title span{color:var(--mute);font-weight:400}
+.tl{display:flex;align-items:center;gap:1.4cqw}
+.tl .t{font-variant-numeric:tabular-nums;color:var(--mute)}
+.track{flex:1;height:.7cqw;border-radius:1cqw;background:#ffffff30;position:relative}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:1cqw;background:var(--acc)}
+.track u{position:absolute;top:50%;width:2cqw;height:2cqw;margin:-1cqw;border-radius:50%;background:#fff}
+.focus .track{height:1cqw}.focus .track u{box-shadow:0 0 0 .5cqw var(--acc)}
+.pills{display:flex;gap:1.1cqw;margin-top:1.6cqw;flex-wrap:nowrap}
+.pill{border:.18cqw solid #ffffff30;border-radius:5cqw;padding:.6cqw 1.6cqw;white-space:nowrap;color:var(--ink)}
+.pill small{color:var(--mute);font-size:1.6cqw;margin-right:.6cqw}
+.pill.on{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.pill.on small{color:#0a1210aa}
+.dim .tl{opacity:.55}
+.help{margin-top:1.3cqw;font-size:1.6cqw;color:var(--mute)}
+.help b{color:var(--ink);font-weight:600}
+.list{position:absolute;bottom:20.5cqw;background:#121c19f5;border:.18cqw solid var(--line);border-radius:1.4cqw;padding:.8cqw;font-size:1.85cqw;min-width:30cqw;box-shadow:0 1cqw 3cqw #0009}
+.list div{display:flex;gap:1.2cqw;justify-content:space-between;padding:.7cqw 1.2cqw;border-radius:.9cqw;white-space:nowrap}
+.list div span{color:var(--mute)}
+.list div.cur{color:var(--acc)}
+.list div.f{background:var(--acc);color:var(--accInk)}
+.list div.f span{color:#0a1210bb}
+.list .h{font-size:1.5cqw;color:var(--mute);padding:.4cqw 1.2cqw .6cqw;display:block}
+.toast{position:absolute;left:3.5cqw;bottom:20.5cqw;background:#121c19f2;border:.18cqw solid var(--acc);border-radius:1.2cqw;padding:1cqw 1.6cqw;font-size:2cqw}
+.spin{display:inline-block;width:2cqw;height:2cqw;border-radius:50%;border:.35cqw solid #ffffff30;border-top-color:var(--acc);vertical-align:-.3cqw;margin-right:1cqw}
+/* end screen */
+.end{position:absolute;inset:0;background:#0a1210;padding:3cqw 3.5cqw;font-size:1.8cqw}
+.end h4{margin:0 0 .4cqw;font:600 2.6cqw Barlow}
+.end .row{margin-top:1.8cqw}
+.end .row p{margin:0 0 .8cqw;font-size:1.9cqw;color:var(--mute);max-width:none}
+.end .row p b{color:var(--ink)}
+.cards{display:flex;gap:1.4cqw}
+.card{flex:0 0 21cqw;border-radius:1cqw;overflow:hidden;background:var(--panel);border:.2cqw solid transparent}
+.card .th{height:10cqw;background:linear-gradient(150deg,#2c4f3e,#122a20)}
+.card .tx{padding:.7cqw 1cqw;font-size:1.65cqw;line-height:1.3}
+.card .tx span{display:block;color:var(--mute);font-size:1.45cqw}
+.card.f{border-color:var(--acc);transform:scale(1.04)}
+.card.f .th{position:relative}
+.count{position:absolute;right:.8cqw;bottom:.8cqw;background:var(--acc);color:var(--accInk);border-radius:3cqw;padding:.2cqw 1cqw;font-weight:600;font-size:1.5cqw}
+/* delays */
+.steps{display:grid;gap:14px;margin-top:10px}
+.lane b{display:block;margin-bottom:6px;font-weight:600}
+.axis{position:relative;height:38px;background:var(--panel);border-radius:8px;overflow:hidden;display:flex}
+.seg{height:100%;display:flex;align-items:center;padding-inline:8px;font-size:13px;white-space:nowrap;overflow:hidden;border-right:2px solid var(--bg)}
+.wait{background:#2a3631;color:var(--mute)}
+.fail{background:var(--warn);color:#1a0d06;font-weight:600}
+.offer{background:var(--acc);color:var(--accInk);font-weight:600}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500}
+kbd{font:600 14px Barlow;background:#22302b;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.note{font-size:14px;color:var(--mute);margin-top:6px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band"><div class="wrap">
+<h1>Lecteur : une ligne pour le temps, une pour le reste</h1>
+<p class="lead">Ta demande du 22 déc., après Atalanta – Napoli, mise en écrans pour Android TV, /tv et les trois éditions. La barre garde la chronologie en haut. Dessous, quatre pastilles : <b>langue</b>, <b>sous-titres</b>, <b>définition</b>, <b>vitesse</b>. En fin de vidéo, deux rangées de suite. Si la vidéo tarde, l'offre d'une autre version vient à 6 s, sans couper le chargement.</p>
+<p class="small">Tout reste dans notre barre, sous l'image : aucun élément du lecteur YouTube n'est caché ni couvert. Les matchs et les chaînes sont des exemples.</p>
+<div class="q">
+ <div><b>Question 1 : la seconde rangée de fin</b>« Le plus de buts » demande une source de scores en plus, et dit avant la lecture quel match a été fou. « Les plus regardés » ne dit rien du résultat et ne coûte rien : le flux classe déjà par vues. Je recommande <span class="acc">les plus regardés</span>.</div>
+ <div><b>Question 2 : le nom de la pastille</b>Une « langue », chez nous, c'est une autre vidéo du même match, sur une autre chaîne : elle reprend au début. Je recommande d'écrire <span class="acc">« Langue »</span> avec la chaîne à côté, comme tu l'as dit, plutôt que « Version ».</div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Les écrans</h2>
+<div class="tvs">
+
+<figure>
+<div class="tv"><div class="vid"></div><div class="ytc">éléments YouTube</div>
+<div class="bar focus">
+ <div class="title">Atalanta – Napoli <span>· Sky Sport Italia · italien</span></div>
+ <div class="tl"><span class="t">2:41</span><div class="track"><i style="width:44%"></i><u style="left:44%"></u></div><span class="t">6:05</span></div>
+ <div class="pills"><span class="pill"><small>Langue</small>Italien</span><span class="pill"><small>Sous-titres</small>Non</span><span class="pill"><small>Définition</small>1080p</span><span class="pill"><small>Vitesse</small>1×</span></div>
+ <div class="help"><b>◀ ▶</b> reculer, avancer · <b>▼</b> réglages · <b>OK</b> pause</div>
+</div></div>
+<figcaption><b>1. La barre s'ouvre sur la chronologie.</b> Comme aujourd'hui : ◀ ▶ par 10 s, puis 20 et 30 s quand on insiste. La seconde ligne est visible, ce qui montre qu'elle existe, mais seule la chronologie a le focus.</figcaption>
+</figure>
+
+<figure>
+<div class="tv"><div class="vid"></div><div class="ytc">éléments YouTube</div>
+<div class="list" style="left:3.5cqw"><span class="h">Langue · 4 versions de ce match</span>
+ <div class="cur">✓ Italien · Sky Sport Italia <span>6 min</span></div>
+ <div class="f">Anglais · CBS Sports Golazo <span>10 min</span></div>
+ <div>Français · beIN SPORTS <span>5 min</span></div>
+ <div>Portugais · ESPN Brasil <span>4 min</span></div>
+</div>
+<div class="bar dim">
+ <div class="title">Atalanta – Napoli <span>· Sky Sport Italia · italien</span></div>
+ <div class="tl"><span class="t">2:41</span><div class="track"><i style="width:44%"></i></div><span class="t">6:05</span></div>
+ <div class="pills"><span class="pill on"><small>Langue</small>Italien</span><span class="pill"><small>Sous-titres</small>Non</span><span class="pill"><small>Définition</small>1080p</span><span class="pill"><small>Vitesse</small>1×</span></div>
+ <div class="help"><b>OK</b> lance cette version depuis le début · <b>Retour</b> ferme</div>
+</div></div>
+<figcaption><b>2. Langue : les autres vidéos du match.</b> ▼ puis OK ouvre la liste. On n'y voit que ce qui se regarde dans ton pays, comme sur la page des versions. La ligne d'aide prévient que la vidéo repart du début, puisque c'est une autre vidéo.</figcaption>
+</figure>
+
+<figure>
+<div class="tv"><div class="vid"></div><div class="ytc">éléments YouTube</div>
+<div class="list" style="left:19cqw"><span class="h">Sous-titres · donnés par YouTube</span>
+ <div class="cur">✓ Non</div>
+ <div class="f">Français <span>traduction automatique</span></div>
+ <div>Italien <span>automatiques</span></div>
+ <div>Anglais <span>traduction automatique</span></div>
+</div>
+<div class="bar dim">
+ <div class="title">Atalanta – Napoli <span>· Sky Sport Italia · italien</span></div>
+ <div class="tl"><span class="t">2:41</span><div class="track"><i style="width:44%"></i></div><span class="t">6:05</span></div>
+ <div class="pills"><span class="pill"><small>Langue</small>Italien</span><span class="pill on"><small>Sous-titres</small>Non</span><span class="pill"><small>Définition</small>1080p</span><span class="pill"><small>Vitesse</small>1×</span></div>
+ <div class="help"><b>OK</b> choisit, pour cette vidéo seulement</div>
+</div></div>
+<figcaption><b>3. Sous-titres : les pistes que YouTube donne.</b> La langue de l'appli vient en tête. Le choix ne vaut que pour cette vidéo, comme la définition (21 déc.) ; le réglage oui/non reste dans les paramètres. Sur la référence privée, il faut d'abord les ajouter à son lecteur.</figcaption>
+</figure>
+
+<figure>
+<div class="tv"><div class="vid"></div><div class="ytc">éléments YouTube</div>
+<div class="list" style="left:52cqw;min-width:20cqw"><span class="h">Vitesse</span>
+ <div>0,75×</div><div class="cur">✓ 1×</div><div class="f">1,25×</div><div>1,5×</div><div>2×</div>
+</div>
+<div class="bar dim">
+ <div class="title">Atalanta – Napoli <span>· Sky Sport Italia · italien</span></div>
+ <div class="tl"><span class="t">2:41</span><div class="track"><i style="width:44%"></i></div><span class="t">6:05</span></div>
+ <div class="pills"><span class="pill"><small>Langue</small>Italien</span><span class="pill"><small>Sous-titres</small>Non</span><span class="pill"><small>Définition</small>1080p</span><span class="pill on"><small>Vitesse</small>1×</span></div>
+ <div class="help"><b>◀ ▶</b> passe d'une pastille à l'autre · <b>▲</b> revient au temps</div>
+</div></div>
+<figcaption><b>4. Vitesse.</b> Seulement les vitesses que YouTube propose pour la vidéo. La vitesse revient à 1× à la vidéo suivante, parce qu'un résumé accéléré par erreur gâche le match d'après. Dans l'édition Play, la pastille Définition n'existe pas : il en reste trois.</figcaption>
+</figure>
+
+<figure>
+<div class="tv"><div class="vid"></div><div class="ytc">éléments YouTube</div>
+<div class="toast"><span class="spin"></span>Ça tarde. <b>▲</b> une autre version : <b>CBS Sports Golazo · anglais</b></div>
+<div class="bar">
+ <div class="title">Atalanta – Napoli <span>· Sky Sport Italia · italien</span></div>
+ <div class="tl"><span class="t">0:00</span><div class="track"><i style="width:0"></i></div><span class="t">--:--</span></div>
+ <div class="pills"><span class="pill"><small>Langue</small>Italien</span><span class="pill"><small>Sous-titres</small>Non</span><span class="pill"><small>Définition</small>Auto</span><span class="pill"><small>Vitesse</small>1×</span></div>
+ <div class="help">le chargement continue pendant ce temps</div>
+</div></div>
+<figcaption><b>5. Ça tarde : l'offre arrive à 6 s.</b> Si rien ne s'affiche au bout de 6 s, la barre propose la version suivante sans arrêter le chargement : ▲ pour y aller, rien à faire pour attendre. Le passage automatique, quand YouTube échoue, reste là. Le chiffre de 6 s n'est qu'une proposition, à fixer après la mesure (plus bas).</figcaption>
+</figure>
+
+<figure>
+<div class="tv"><div class="end">
+ <h4>Atalanta – Napoli · terminé</h4>
+ <div class="row"><p><b>Le même jour</b> · samedi 20 déc.</p>
+  <div class="cards"><div class="card f"><div class="th"><span class="count">dans 8 s</span></div><div class="tx">Venezia – Monza<span>Serie A</span></div></div><div class="card"><div class="th"></div><div class="tx">Sunderland – Crystal Palace<span>Premier League</span></div></div><div class="card"><div class="th"></div><div class="tx">Union Berlin – Hoffenheim<span>Bundesliga</span></div></div><div class="card"><div class="th"></div><div class="tx">Rayo – Málaga<span>LaLiga</span></div></div></div></div>
+ <div class="row"><p><b>Les plus regardés</b> · cette semaine, dans tes ligues</p>
+  <div class="cards"><div class="card"><div class="th"></div><div class="tx">Leverkusen – Leipzig<span>DFB-Pokal</span></div></div><div class="card"><div class="th"></div><div class="tx">Benfica – Braga<span>Liga Portugal</span></div></div><div class="card"><div class="th"></div><div class="tx">Rennes – Monaco<span>Ligue 1</span></div></div><div class="card"><div class="th"></div><div class="tx">Granada – Athletic<span>Copa del Rey</span></div></div></div></div>
+</div></div>
+<figcaption><b>6. Fin de vidéo : deux rangées.</b> La carte « À suivre » d'aujourd'hui devient la première carte de la première rangée, avec le même compte à rebours, qui s'arrête dès qu'une touche bouge. En haut, les matchs du même jour dans tes ligues ; en bas, ceux de la question 1. Aucune carte n'affiche de score, et Retour revient au match.</figcaption>
+</figure>
+
+</div>
+</div></section>
+
+<section class="band" style="background:#0e1815"><div class="wrap">
+<h2>Le délai avant une autre version</h2>
+<p>Tu as attendu « probablement 20 secondes » sur la référence privée. Le code en explique trois causes possibles ; il faut encore les chronométrer à froid sur le Fire TV Stick et la Philips. Ce soir le Fire TV servait à quelqu'un, je n'y ai pas touché.</p>
+<div class="steps">
+ <div class="lane"><b>Référence privée, aujourd'hui (son lecteur, puis le lecteur intégré)</b>
+  <div class="axis"><div class="seg wait" style="width:50%">son lecteur : jusqu'à 40 s pour trouver les flux, puis 20 s sans image</div><div class="seg wait" style="width:42%">lecteur intégré : 10 s, puis 25 s</div><div class="seg fail" style="width:8%">appli YouTube</div></div>
+  <div class="ticks"><span>0</span><span>pire cas ≈ 2 min</span></div></div>
+ <div class="lane"><b>Éditions publiques, aujourd'hui</b>
+  <div class="axis"><div class="seg wait" style="width:30%">10 s sans lecteur</div><div class="seg wait" style="width:45%">25 s sans image</div><div class="seg fail" style="width:25%">appli YouTube</div></div>
+  <div class="ticks"><span>0</span><span>10 s</span><span>25 s</span><span></span></div>
+  <p class="note">Quand YouTube refuse la vidéo (pays, intégration), on passe déjà tout de suite à une autre version. Le détecteur de saccades, lui, ne peut parler qu'au bout d'environ 20 s : 5 s de mise en route puis 15 s d'observation.</p></div>
+ <div class="lane"><b>Proposé, pour les trois éditions</b>
+  <div class="axis"><div class="seg wait" style="width:18%">6 s</div><div class="seg offer" style="width:57%">▲ une autre version, pendant que le chargement continue</div><div class="seg fail" style="width:25%">échec : version suivante</div></div>
+  <div class="ticks"><span>0</span><span>6 s</span><span>ensuite, mêmes limites qu'aujourd'hui</span></div></div>
+</div>
+<p class="note">Mesure à faire avant de fixer le seuil : démarrage à froid et à chaud, sur la Philips et le Fire TV Stick, éditions publiques et référence privée, avec Atalanta – Napoli en tête. On fixe le seuil juste au-dessus d'un démarrage normal. Android peut la faire, sinon moi au prochain moment libre de la télé.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>La télécommande</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Touche</th><th>Sur la chronologie</th><th>Sur les pastilles</th><th>Dans une liste</th></tr></thead>
+<tbody>
+<tr><td><kbd>◀ ▶</kbd></td><td>recule, avance (10, 20, 30 s)</td><td>pastille voisine</td><td>sans effet</td></tr>
+<tr><td><kbd>▼</kbd></td><td>va aux pastilles</td><td>sans effet</td><td>choix suivant</td></tr>
+<tr><td><kbd>▲</kbd></td><td>offre d'une autre version, si elle est affichée</td><td>revient au temps</td><td>choix précédent</td></tr>
+<tr><td><kbd>OK</kbd></td><td>pause, lecture</td><td>ouvre la liste</td><td>choisit et ferme</td></tr>
+<tr><td><kbd>Retour</kbd></td><td>quitte la vidéo</td><td>revient au temps</td><td>ferme la liste</td></tr>
+</tbody></table></div>
+<p class="note">Le focus revient tout seul à la chronologie au bout de 10 s sans touche, et chaque touche relance ce délai : c'est la règle de la pastille de définition (21 déc.), étendue aux quatre pastilles. Rien ne se fait par appui long.</p>
+<h3 style="margin-top:28px">Selon l'édition</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Édition</th><th>Pastilles</th><th>À construire d'abord</th></tr></thead>
+<tbody>
+<tr><td>Hors Play (sideload), /tv</td><td>les quatre</td><td>liste des sous-titres, vitesse</td></tr>
+<tr><td>Play</td><td>Langue, Sous-titres, Vitesse</td><td>idem ; la définition reste absente</td></tr>
+<tr><td>Référence privée</td><td>les quatre</td><td>sous-titres et vitesse dans son lecteur</td></tr>
+</tbody></table></div>
+</div></section>
+
+</body>
+</html>
