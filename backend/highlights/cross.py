@@ -17,8 +17,12 @@ from .crawl import UA
 # fixturedownload.com/feed/json/<slug>-<season's first year>: clubs, kickoff in UTC, score. Not the Brasileirão.
 FIXTUREDOWNLOAD = {"epl": "epl", "ligue1": "ligue-1", "laliga": "la-liga", "seriea": "serie-a", "bundesliga": "bundesliga",
                    "eredivisie": "eredivisie", "ligaportugal": "primeira-liga", "ucl": "champions-league"}
+# The competitions read at UEFA (ext_matches) take the same second source (scope, 21 Dec 2026; the user keeps UEFA:
+# « on garde l'UEFA tant qu'on en fait un usage "fair" »): a crossing, and a fallback if UEFA closes
+FIXTUREDOWNLOAD_EXT = {"uel": "europa-league", "uecl": "conference-league", "unl": "nations-league"}
 # Names this source writes that our aliases do not hold
-NAMES = {("laliga", "R. Racing Club"): "RAC", ("laliga", "RC Deportivo"): "DEP", ("ligaportugal", "Académico"): "ACA"}
+NAMES = {("laliga", "R. Racing Club"): "RAC", ("laliga", "RC Deportivo"): "DEP", ("ligaportugal", "Académico"): "ACA",
+         ("unl", "Türki?ye"): "nations:TUR"}
 EVERY = 6 * 3600   # each league, four times a day: eight calls every six hours
 AROUND = 7 * 86400  # the games report() looks at: a week each side of now, those the index files videos under
 SAME_TIME = 3 * 3600
@@ -37,8 +41,13 @@ def season(now: int) -> int:
 
 
 def _key(league: str, name: str) -> str | None:
+    if (league, name) in NAMES:
+        return NAMES[league, name]
+    if league in FIXTUREDOWNLOAD_EXT:  # "ucl:KEY", "nations:FRA": as schedules.fetch stores them
+        from . import schedules
+        return schedules._key(league, [name, None]) if name else None
     from .matches import team_key
-    return NAMES.get((league, name)) or team_key(league, {"name": name})
+    return team_key(league, {"name": name})
 
 
 def rows(league: str, games: list[dict]) -> list[tuple]:
@@ -66,7 +75,7 @@ def fetch(db: sqlite3.Connection, now: int | None = None, get=None) -> int:
             return json.load(r)
 
     n = 0
-    for league, slug in FIXTUREDOWNLOAD.items():
+    for league, slug in {**FIXTUREDOWNLOAD, **FIXTUREDOWNLOAD_EXT}.items():
         last = db.execute("SELECT v FROM meta WHERE k=?", (f"x_fetched:fixturedownload:{league}",)).fetchone()
         if last and now - int(last[0]) < EVERY:
             continue
@@ -86,16 +95,17 @@ def report(db: sqlite3.Connection, now: int | None = None) -> dict:
     of now. A difference: {"kind": "absent" | "heure" | "score" | "club", "game", "kickoff", "says": {source: …}}."""
     now = now or int(time.time())
     out: dict = {}
-    for league in FIXTUREDOWNLOAD:
+    for league in (*FIXTUREDOWNLOAD, *FIXTUREDOWNLOAD_EXT):
+        first, table = ("uefa.com", "ext_matches") if league in FIXTUREDOWNLOAD_EXT else ("football-data.org", "fd_matches")
         try:
-            fd = db.execute("SELECT home_key, away_key, kickoff, status, score_home, score_away FROM fd_matches "
+            fd = db.execute(f"SELECT home_key, away_key, kickoff, status, score_home, score_away FROM {table} "
                             "WHERE league=? AND home_key IS NOT NULL AND away_key IS NOT NULL", (league,)).fetchall()
             fx = db.execute("SELECT home_key, away_key, kickoff, score_home, score_away, home_name, away_name "
                             "FROM x_matches WHERE source='fixturedownload' AND league=?", (league,)).fetchall()
         except sqlite3.OperationalError:  # a table is not there yet
             continue
         if not fx:  # not read yet: one source, and nothing to compare
-            out[league] = {"sources": ["football-data.org"]}
+            out[league] = {"sources": [first]}
             continue
         diffs, confirmed, single, games = [], 0, 0, 0
         theirs: dict = {}
@@ -114,18 +124,18 @@ def report(db: sqlite3.Connection, now: int | None = None) -> dict:
             other = min(theirs.get((h, a), []), key=lambda o: abs(o[0] - k), default=None)
             if other is None:
                 single += 1
-                diffs.append({"kind": "absent", "game": f"{h} – {a}", "kickoff": k, "says": {"football-data.org": k, "fixturedownload": None}})
+                diffs.append({"kind": "absent", "game": f"{h} – {a}", "kickoff": k, "says": {first: k, "fixturedownload": None}})
                 continue
             confirmed += 1
             if abs(other[0] - k) > SAME_TIME:
-                diffs.append({"kind": "heure", "game": f"{h} – {a}", "kickoff": k, "says": {"football-data.org": k, "fixturedownload": other[0]}})
+                diffs.append({"kind": "heure", "game": f"{h} – {a}", "kickoff": k, "says": {first: k, "fixturedownload": other[0]}})
             elif status == "FINISHED" and None not in (sh, sa, other[1], other[2]) and (sh, sa) != (other[1], other[2]):
                 diffs.append({"kind": "score", "game": f"{h} – {a}", "kickoff": k,
-                              "says": {"football-data.org": f"{sh}-{sa}", "fixturedownload": f"{other[1]}-{other[2]}"}})
+                              "says": {first: f"{sh}-{sa}", "fixturedownload": f"{other[1]}-{other[2]}"}})
         for (h, a), seen in theirs.items():  # a game the second source has and the first has not, in the window
             for k, *_ in seen:
                 if (h, a) not in mine and abs(k - now) <= AROUND:
-                    diffs.append({"kind": "absent", "game": f"{h} – {a}", "kickoff": k, "says": {"football-data.org": None, "fixturedownload": k}})
-        out[league] = {"sources": ["football-data.org", "fixturedownload.com"], "games": games, "confirmed": confirmed,
+                    diffs.append({"kind": "absent", "game": f"{h} – {a}", "kickoff": k, "says": {first: None, "fixturedownload": k}})
+        out[league] = {"sources": [first, "fixturedownload.com"], "games": games, "confirmed": confirmed,
                        "single": single, "differences": sorted(diffs, key=lambda d: -d["kickoff"])[:LISTED]}
     return out

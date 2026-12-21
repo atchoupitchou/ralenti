@@ -26,12 +26,13 @@ def test_the_second_source_is_read_four_times_a_day_and_its_clubs_take_our_keys(
         calls.append(url)
         return [_fx("Paris SG", "Paris FC", NOW), _fx("R. Racing Club", "Nowhere United", NOW)]
 
-    assert cross.fetch(db, NOW, get) == 2 * len(cross.FIXTUREDOWNLOAD) and len(calls) == len(cross.FIXTUREDOWNLOAD)
+    n = len(cross.FIXTUREDOWNLOAD) + len(cross.FIXTUREDOWNLOAD_EXT)
+    assert cross.fetch(db, NOW, get) == 2 * n and len(calls) == n
     assert "https://fixturedownload.com/feed/json/ligue-1-2026" in calls and cross.season(NOW + 60 * 86400) == 2026
     assert db.execute("SELECT home_key, away_key FROM x_matches WHERE league='ligue1' ORDER BY home_name").fetchall() == [("PSG", "PFC"), (None, None)]
     assert db.execute("SELECT home_key FROM x_matches WHERE league='laliga' AND home_name LIKE 'R.%'").fetchone() == ("RAC",)
     assert cross.fetch(db, NOW + 3600, get) == 0 and cross.fetch(db, NOW + cross.EVERY, get) > 0
-    assert db.execute("SELECT COUNT(*) FROM x_matches").fetchone()[0] == 2 * len(cross.FIXTUREDOWNLOAD)  # replaced, not added
+    assert db.execute("SELECT COUNT(*) FROM x_matches").fetchone()[0] == 2 * n  # replaced, not added
 
 
 def test_the_report_says_where_two_sources_differ():
