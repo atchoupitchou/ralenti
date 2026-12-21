@@ -288,8 +288,31 @@ def index() -> dict:
     # (android, 20 Dec 2026). Absent while the crawler does not say: the page then shows the whole list.
     rejects = [{"league": names.get(r.get("league"), r.get("league")), "title": (r.get("title") or "")[:160], "seen": r.get("seen"),
                 **({"still": bool(r["still"])} if "still" in r else {})} for k, r in enumerate(idx.get("rejects") or []) if k < 400 or r.get("still")]  # every video still set aside, however old
+    # A club written in two games of one cup round (two clubs filed under one), and what the sources of a league's
+    # calendar disagree on (android, 21 Dec 2026; the user: « l'index des matchs doit être construit sur un croisement
+    # de sources »). None while the crawler does not give the key: the page then says nothing of it.
+    clubs = {x["key"]: {t[0]: t[1] for t in x.get("teams") or [] if len(t) > 1} for x in feed.get("leagues", [])}
+
+    def game(league, d) -> str:
+        """« RCL – LOSC » with the feed's club names (UX); the crawler's keys stay where the feed has no name, and a
+        « club » difference already carries the names its source wrote."""
+        g = str(d.get("game") or "")
+        if d.get("kind") != "club":
+            g = " – ".join(clubs.get(league, {}).get(k, k) for k in g.split(" – "))
+        return g[:120]
+    doubles = None if "cup_doubles" not in idx else [
+        {"cup": names.get(x.get("cup"), x.get("cup")), "round": x.get("round"), "club": (x.get("club") or "").split(":")[-1],
+         "written": [str(w) for w in x.get("written") or []]} for x in idx["cup_doubles"] or []]
+    cross = None if "cross" not in idx else [
+        {"name": names.get(k, k), "sources": x.get("sources") or [], "read": "games" in x,  # false: its second source is not read yet
+         "games": x.get("games") or 0, "confirmed": x.get("confirmed") or 0,
+         "single": x.get("single") or 0, "n": len(x.get("differences") or []),
+         "differences": [{"kind": d.get("kind"), "game": game(k, d), "kickoff": d.get("kickoff"),
+                          "says": {str(s): (v if v is None or isinstance(v, (int, float)) else str(v)[:60]) for s, v in (d.get("says") or {}).items()}}
+                         for d in (x.get("differences") or [])[:100]]}
+        for k, x in (idx["cross"] or {}).items()]
     return {"generated": idx.get("generated"), "leagues": leagues, "rejects": rejects, "rejects_total": idx.get("rejects_total"), "current": idx.get("current"),
-            "ghosts_date": ghosts_date}
+            "ghosts_date": ghosts_date, "cup_doubles": doubles, "cross": cross}
 
 
 # ---------- The roadmap ----------

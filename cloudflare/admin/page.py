@@ -329,6 +329,96 @@ MODES = [("index", "Mode index", "le match existe d’abord au calendrier, la vi
          ("cartes", "Cartes des soirées", "combats rattachés par la carte de chaque soirée")]
 
 
+ROUNDS = {"LAST_128": "64es de finale", "LAST_64": "32es de finale", "LAST_32": "16es de finale", "LAST_16": "8es de finale",
+          "QUARTER_FINALS": "quarts de finale", "SEMI_FINALS": "demi-finales", "FINAL": "finale"}
+KINDS = {"absent": "absent d’une source", "heure": "heure", "score": "score", "club": "club"}
+
+
+def doubles_alert(ix: dict) -> str:
+    """Two clubs the robot files under one, seen as one club written in two games of a cup round (the Paris FC under
+    PSG bug, 21 Dec 2026). Nothing while there is none."""
+    rows = ix.get("cup_doubles") or []
+    if not rows:
+        return ""
+    li = ""
+    for x in rows:
+        names = " et ".join("«\u00a0%s\u00a0»" % e(w) for w in x["written"]) or e(x["club"])
+        rnd = ROUNDS.get(x.get("round"), (x.get("round") or "").replace("_", " ").lower())
+        li += f'<li><b>{e(x["cup"] or "?")}</b>{" · " + e(rnd) if rnd else ""} · {names} rangés sous le même club ({e(x["club"])})</li>'
+    return (f'<div class="card late dbl"><h3>{"Clubs confondus" if len(rows) > 1 else "Club confondu"} dans une coupe · {n(len(rows))}</h3><ul>{li}</ul>'
+            '<p class="note">Le même club est écrit dans deux matchs d’un même tour : deux clubs différents sont rangés sous un seul, et l’un des deux matchs porte un mauvais nom.</p></div>')
+
+
+def cross_block(ix: dict) -> str:
+    """What the sources of a league's calendar disagree on, a week each side: a table of the leagues read in several
+    sources, then the differences, three shown and the rest folded."""
+    cross = ix.get("cross")
+    if cross is None:
+        return ""
+    if not cross:
+        return '<div class="card rej"><h3>Croisement des sources</h3><p class="none">Aucune compétition n’est encore lue dans plusieurs sources.</p></div>'
+    alone = [x for x in cross if not x.get("read", True)]  # the second source is not read yet: nothing to compare
+    cross = sorted((x for x in cross if x.get("read", True)), key=lambda x: (-x["n"], x["name"].lower()))
+
+    def when(v, ref=None) -> str:
+        """A kick-off in seconds, in Paris time; with its day when it is not the day of the line."""
+        t = dt.datetime.fromtimestamp(v, dt.timezone.utc).astimezone(PARIS)
+        hour = "%d\u00a0h\u00a0%02d" % (t.hour, t.minute)
+        return hour if ref is None or t.date() == ref else "%02d/%02d à %s" % (t.day, t.month, hour)
+
+    def said(kind, v, ref) -> str:
+        if v is None:
+            return "absent"
+        if kind in ("absent", "heure") and isinstance(v, (int, float)):
+            return when(v, ref)
+        if kind == "club":
+            return "club inconnu de nos tables" if v == "club not in our tables" else e(str(v))
+        return e(str(v))
+    total = sum(x["n"] for x in cross)
+    tr = lambda x: (f'<tr><th title="{e(", ".join(x["sources"]))}">{e(x["name"])}</th><td>{n(x["games"])}</td><td>{n(x["confirmed"])}</td><td>{n(x["single"])}</td>'
+                    f'<td>{"<span class=fa>%d</span>" % x["n"] if x["n"] else "<span>0</span>"}</td></tr>')
+    head = '<thead><tr><th></th><td>Matchs</td><td>Confirmés</td><td>1 source</td><td>Écarts</td></tr></thead>'
+    hot, quiet = [x for x in cross if x["n"]], [x for x in cross if not x["n"]]
+    body = f'<table>{head}<tbody>{"".join(tr(x) for x in hot)}</tbody></table>' if hot else ""
+    if quiet:
+        k = len(quiet)
+        label = (f'et {n(k)} autre{"s" if k > 1 else ""} sans écart' if hot else f'{n(k)} compétition{"s" if k > 1 else ""}, sans écart')
+        body += f'<details class="fold{"" if hot else " solo"}"><summary class="more">{label}</summary><table>{head}<tbody>{"".join(tr(x) for x in quiet)}</tbody></table></details>'
+    items = []
+    for x in hot:
+        for d in x["differences"]:
+            day, ref = "", None
+            if isinstance(d.get("kickoff"), (int, float)):
+                ref = dt.datetime.fromtimestamp(d["kickoff"], dt.timezone.utc).astimezone(PARIS).date()
+                day = " · %02d/%02d" % (ref.day, ref.month)
+            says = " · ".join(f'{e(s)}\u00a0: {said(d["kind"], v, ref)}' for s, v in d["says"].items())
+            items.append(f'<li><b>{e(x["name"])}</b>{day} · {e(d["game"])} · <em>{e(KINDS.get(d["kind"], d["kind"] or "?"))}</em>{" · " + says if says else ""}</li>')
+    if items:
+        label = f"Voir les {n(len(items))}" + (f" premiers ({n(total)} en tout)" if total > len(items) else "")
+        if len(items) > 5:  # a fold only past five; opened, its button sits under what it showed (UX)
+            lst = f'<ul>{"".join(items[:3])}</ul><details class="fold under"><summary class="more">{label}</summary><ul>{"".join(items[3:])}</ul></details>'
+        else:
+            lst = f'<ul>{"".join(items)}</ul>'
+    else:
+        lst = ""
+    if not cross:
+        title = "Croisement des sources"
+        body = '<p class="none">Aucune compétition n’est encore lue dans deux sources.</p>'
+    else:
+        title = f'Croisement des sources · {n(total)} écart{"s" if total > 1 else ""}' if total else "Croisement des sources · aucun écart"
+    if alone:
+        k = len(alone)
+        lst += (f'<p class="note">{n(k)} compétition{"s" if k > 1 else ""} lue{"s" if k > 1 else ""} dans une seule source pour l’instant\u00a0: '
+                f'{e(", ".join(sorted(x["name"] for x in alone)))}.</p>')
+    srcs = sorted({s for x in cross for s in x["sources"]})
+    games, conf = sum(x["games"] for x in cross), sum(x["confirmed"] for x in cross)
+    if cross:  # the whole in one line, readable with every fold closed
+        body = f'<p class="none">{n(conf)} match{"s" if conf > 1 else ""} confirmé{"s" if conf > 1 else ""} par deux sources sur {n(games)}.</p>' + body
+    note = ("le calendrier de chaque compétition lu dans plusieurs sources, une semaine de part et d’autre"
+            + (" · sources : " + e(", ".join(srcs)) if srcs else "") + " · heures de Paris")
+    return f'<div class="card rej idx cross"><h3>{title}</h3><p class="note">{note}</p>{body}{lst}</div>'
+
+
 def index_block(data: dict) -> tuple:
     """(html, ghosts): four cards, one per way a video finds its match, then a table per way where only the leagues with
     a video still set aside or a ghost stay open, then the last videos set aside (UX's mock-up, ux 0738d0b0)."""
@@ -401,7 +491,7 @@ def index_block(data: dict) -> tuple:
         rejected = f'<div class="card rej"><h3>Dernières vidéos écartées</h3><ul>{"".join(li(r) for r in rej[:3])}</ul>{more}</div>'
     else:
         rejected = '<div class="card rej"><h3>Dernières vidéos écartées</h3><p class="none">Aucune.</p></div>'
-    return f'<div class="idxsum">{cards}</div><div class="grid two idx">{tables}</div>{rejected}', total
+    return f'{doubles_alert(ix)}<div class="idxsum">{cards}</div><div class="grid two idx">{tables}</div>{cross_block(ix)}{rejected}', total
 
 
 def door(data: dict, today: dt.date) -> str:
@@ -435,6 +525,9 @@ def render(data: dict) -> str:
     gdate = (data.get("index") or {}).get("ghosts_date")
     index_sub = "comment chaque vidéo trouve son match" + (" · fantômes relevés par périmètre le " + day_s(dt.date.fromisoformat(gdate), False) if gdate else " · fantômes non relevés")
     index_nav = "" if ghosts is None else ("%d fantôme%s" % (ghosts, "s" if ghosts > 1 else ""))
+    dbl = len((data.get("index") or {}).get("cup_doubles") or [])
+    if dbl:  # the alert comes first: it is a wrong name on a public page
+        index_nav = "%d club%s confondu%s" % (dbl, "s" if dbl > 1 else "", "s" if dbl > 1 else "") + (" · " + index_nav if ghosts else "")
     errors = data.get("errors") or {}
     err = ('<p class="note bad">Sources en panne à cette mise à jour : ' + e(" ; ".join(errors)) + ".</p>") if errors else ""
     local = made.astimezone(PARIS)  # the script below writes the reader's own hour
@@ -536,6 +629,8 @@ svg.sp{width:100%;height:84px;display:block;margin-top:8px}
 .idx details{margin-top:8px}.idx details table{margin-top:8px}.idx details thead{visibility:collapse}
 .idx .none,.rej .none{font-size:14px;margin:8px 0 0;opacity:.85}
 .rej{margin-top:10px}.rej p.note{margin:8px 0 0}.rej ul{margin:8px 0 10px;padding:0;list-style:none;font-size:13px}.rej li{padding:6px 0;border-top:1px solid #22322a;overflow-wrap:anywhere}
+.dbl{margin-bottom:10px}.dbl ul{margin:0;padding:0;list-style:none;font-size:14px}.dbl li{padding:4px 0;overflow-wrap:anywhere}.dbl p.note{margin:6px 0 0}
+.cross.idx details{margin-top:8px}.cross.idx details.solo thead{visibility:visible}.cross.idx thead td:nth-child(n){width:46px}.cross.idx thead td:nth-child(3){width:66px}.cross.idx thead td:nth-child(4){width:60px}.cross.idx thead td:nth-child(5){width:52px}.cross ul{margin-top:12px}.cross details.under[open]{display:flex;flex-direction:column-reverse}.cross details.under[open] ul{margin:0 0 10px}.cross details.under[open]{margin-top:0}.cross li em{font-style:normal;font-weight:700;color:#ff9d8a}.light .cross li em{color:#B3261E}
 .light .idx p.note,.light .idx thead td{color:#55635B;opacity:1}
 .light .idx tbody th,.light .idx tbody td,.light .rej li{border-top-color:#E4E8E0}
 .light .idx .fa{background:#FDE3DD;color:#9A2A1C}
