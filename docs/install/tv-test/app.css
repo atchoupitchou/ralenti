@@ -801,6 +801,52 @@ html.tv .tvsrc-row.focusable:focus { background: var(--panel2); box-shadow: 0 0 
   background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: calc(20 * var(--dp)); }
 .tvp .stage > .tvp-top { bottom: auto; height: calc(110 * var(--dp)); }
 .tvp .stage > .tvp-mid { inset: auto; left: 50%; top: 50%; width: calc(130 * var(--dp)); height: calc(130 * var(--dp)); }
+/* The player's second line (the user, 22 Dec 2026): pills under the timeline, their list above the bar, the offer of
+   another version when the video is slow to start, and the two rows at the end. */
+.tvp-ctl > .keys { display: block; }
+.tvp-ctl .pills { display: flex; flex: 1; margin-top: calc(2 * var(--dp)); }
+.tvp-ctl .pl .time { flex: none; }
+.tvp-ctl .pills .pill { border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: calc(5 * var(--dp)) calc(14 * var(--dp)); margin-inline-end: calc(10 * var(--dp));
+  white-space: nowrap; color: var(--ink); font-size: calc(15 * var(--dp)); background: rgba(0,0,0,.35); }
+.tvp-ctl .pills .pill small { color: var(--muted); font-size: calc(13 * var(--dp)); margin-inline-end: calc(7 * var(--dp)); }
+.tvp-ctl .pills .pill.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.tvp-ctl .pills .pill.on small { color: var(--on-accent); opacity: .7; }
+.tvp-ctl.dim .prog, .tvp-ctl.dim .time { opacity: .55; }
+.tvp-ctl .slow, .tvp-list { position: absolute; bottom: 100%; left: calc(48 * var(--dp)); margin-bottom: calc(-24 * var(--dp)); display: none;
+  background: rgba(21,34,27,.96); border-radius: calc(10 * var(--dp)); color: var(--ink); box-shadow: 0 calc(6 * var(--dp)) calc(20 * var(--dp)) rgba(0,0,0,.6); }
+html[dir="rtl"] .tvp-ctl .slow { left: auto; right: calc(48 * var(--dp)); }
+.tvp-ctl .slow { border: 1px solid var(--accent); padding: calc(9 * var(--dp)) calc(16 * var(--dp)); font-size: calc(17 * var(--dp)); }
+.tvp-ctl.slow .slow { display: block; }
+.tvp-ctl .slow::before { content: ""; display: inline-block; width: calc(14 * var(--dp)); height: calc(14 * var(--dp)); border-radius: 50%; vertical-align: calc(-2 * var(--dp));
+  margin-inline-end: calc(10 * var(--dp)); border: calc(3 * var(--dp)) solid rgba(255,255,255,.3); border-top-color: var(--accent); animation: tvp-spin 1s linear infinite; }
+@keyframes tvp-spin { to { transform: rotate(360deg); } }
+.tvp-ctl.listing .slow { display: none; }
+.tvp-list { border: 1px solid var(--line); padding: calc(7 * var(--dp)); font-size: calc(16 * var(--dp)); min-width: calc(250 * var(--dp)); }
+.tvp-ctl.listing .tvp-list { display: block; }
+.tvp-list .h { display: block; font-size: calc(13 * var(--dp)); color: var(--muted); padding: calc(3 * var(--dp)) calc(10 * var(--dp)) calc(6 * var(--dp)); white-space: nowrap; }
+.tvp-list div { display: flex; justify-content: space-between; padding: calc(6 * var(--dp)) calc(10 * var(--dp)); border-radius: calc(7 * var(--dp)); white-space: nowrap; }
+.tvp-list div span { color: var(--muted); margin-inline-start: calc(18 * var(--dp)); }
+.tvp-list div.cur { color: var(--accent-ink); }
+.tvp-list div.f { background: var(--accent); color: var(--on-accent); }
+.tvp-list div.f span { color: var(--on-accent); opacity: .75; }
+.tvp-ctl.mini .pills, .tvp-ctl.mini > .keys { display: none; }
+.tvp-end { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 3; background: var(--bg); padding: calc(30 * var(--dp)) calc(48 * var(--dp)); display: flex; flex-direction: column; justify-content: center; }
+.tvp .stage > .tvp-end { width: auto; height: auto; }
+.tvp-end h4 { margin: 0; font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; text-transform: uppercase; font-size: calc(28 * var(--dp)); color: var(--ink); }
+.tvp-end .row { margin-top: calc(18 * var(--dp)); }
+.tvp-end .row p { margin: 0 0 calc(8 * var(--dp)); color: var(--muted); font-size: calc(16 * var(--dp)); }
+.tvp-end .row p b { color: var(--ink); }
+.tvp-end .cards { display: flex; }
+.tvp-end .cards .card { flex: 0 0 23%; margin-inline-end: 2%; border-radius: calc(9 * var(--dp)); overflow: hidden; background: var(--panel); border: calc(3 * var(--dp)) solid transparent; box-sizing: border-box; }
+.tvp-end .cards .card.f { border-color: var(--accent); transform: scale(1.04); }
+.tvp-end .cards .card { display: block; width: auto; margin: 0; margin-inline-end: 2%; padding: 0; }
+.tvp-end .card .th { position: relative; padding-top: 50%; overflow: hidden; background: #000; }
+.tvp-end .card .th > img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.tvp-end .card .th > .count { position: absolute; right: calc(7 * var(--dp)); bottom: calc(7 * var(--dp)); background: var(--accent); color: var(--on-accent); border-radius: 999px;
+  padding: calc(2 * var(--dp)) calc(10 * var(--dp)); font-weight: 600; font-size: calc(14 * var(--dp)); }
+.tvp-end .card .tx { padding: calc(7 * var(--dp)) calc(10 * var(--dp)); font-size: calc(15 * var(--dp)); line-height: 1.3; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tvp-end .card .tx span { display: block; color: var(--muted); font-size: calc(13 * var(--dp)); overflow: hidden; text-overflow: ellipsis; }
+.tvp-end .keys { margin-top: calc(18 * var(--dp)); color: var(--muted); font-size: calc(14 * var(--dp)); }
 #tvp-host { z-index: 50; }
 /* Waiting on screen but transparent: a hidden frame may never get ready (Tizen 10). */
 #tvp-host:not(.on) { opacity: 0; pointer-events: none; }
@@ -1174,3 +1220,6 @@ html[dir=rtl].tv .spoil-mark { margin-left: calc(10 * var(--dp)); margin-right: 
 html[dir=rtl] .spoil-mark { margin-left: 4px; margin-right: 0; }
 }
 html[dir=rtl] header.sb .sb-row { padding-left: max(var(--pad), var(--safe-right)); padding-right: max(var(--pad), var(--safe-left)); }
+
+/* The dark theme's variables (docs/site/theme.py): /tv has no other. */
+:root { --bg: #0A1610; --panel: #15221B; --panel2: #1C2C23; --line: #26362D; --ink: #fff; --muted: #A7B3AC; --accent: #B6F000; --on-accent: #0A1610; --accent-ink: #B6F000; --accent-line: #B6F000; --card-line: transparent; --shade: rgba(0,0,0,.5); --ink2: #e6ece8; --chip-line: #3A5245; --btn-hover: #fff; --err: #FFB4A8; }

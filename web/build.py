@@ -80,6 +80,9 @@ tab_leagues tab_highlights tab_vpn changes_apply leagues_h order_h order_moving 
 match_versions official posted available_here player_fallback player_opening
 sources_h no_channel_in available_langs mostly first_to_post after_first games_of
 up_next up_next_in up_next_keys
+player_speed player_versions_title
+player_keys player_keys_paused player_keys_pill player_keys_list player_keys_versions player_slow
+end_done end_same_day end_most_watched end_most_watched_h end_keys
 switch_mine switch_all switch_mine_h switch_all_h country_from country_via country_what country_more country_pick_vpn not_in_place not_in_code not_here hidden_locked views views_millions available_only
 home_more_t home_rest
 spoilers spoilers_h show_everything show_everything_h spoiler_free spoiler_free_h tab_player
@@ -144,6 +147,13 @@ def site_bar_data() -> str:
     return "window.RALENTI_SITEBAR = " + json.dumps(data, ensure_ascii=False, sort_keys=True) + ";\n"
 
 
+def tv_theme_css() -> str:
+    """/tv stays dark and has no bar, but app.css reads the theme's variables (--ink, --accent-ink…) since the light
+    theme: without them its texts fell back to the browser's black (20 to 22 Dec 2026)."""
+    return "\n/* The dark theme's variables (docs/site/theme.py): /tv has no other. */\n:root { " + " ".join(
+        "--%s: %s;" % kv for kv in theme.DARK.items()) + " }\n"
+
+
 def site_bar_css() -> str:
     """The bar's own rules (they carry their right-to-left mirror)."""
     return "\n/* The site's bar (docs/site/sitebar.py), at the top of /web. */\n" + theme.VARS + sitebar.CSS + theme.CSS + sitebar._mirror(sitebar.CSS)
@@ -193,7 +203,7 @@ def build_app(app: str) -> None:
     files = {
         "strings.js": "window.RALENTI_STRINGS = " + json.dumps(table, ensure_ascii=False, sort_keys=True) + ";\n"
         + (site_bar_data() if app == "web" else ""),
-        "app.css": app_css() + (site_bar_css() if app == "web" else ""),
+        "app.css": app_css() + (site_bar_css() if app == "web" else tv_theme_css()),
         "app.js": (SRC / "app.js").read_text(encoding="utf-8"),
     }
     # Each file's own hash in its address: a new version is never served from a stale cache.
