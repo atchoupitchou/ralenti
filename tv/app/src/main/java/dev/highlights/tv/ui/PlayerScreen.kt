@@ -95,10 +95,11 @@ fun PlayerScreen(
     /** The preferred definition (Prefs.quality): where each video starts. The bar's list changes it for this video only. */
     quality: String = "hd1080",
     /**
-     * Not null: when the picture stutters, the bar offers the YouTube app once. Called with false when
-     * the offer shows, with true when the viewer takes it (Up).
+     * [stutterOffer]: when the picture stutters, the bar offers the YouTube app, once in this video.
+     * [onStutter] is called with false when the offer shows, with true when the viewer takes it (Up).
      */
-    onStutter: ((Boolean) -> Unit)? = null,
+    stutterOffer: Boolean = false,
+    onStutter: (Boolean) -> Unit = {},
     /** Subtitles (Prefs.subtitles), in [language] when the video has it; the remote's CC key toggles them. */
     subtitles: Boolean = false,
     language: String = "en",
@@ -140,6 +141,7 @@ fun PlayerScreen(
     var offered by remember { mutableStateOf(false) }
     var offer by remember { mutableStateOf(false) }
     val stutterCb by rememberUpdatedState(onStutter)
+    val stutterOk by rememberUpdatedState(stutterOffer)
     var wantCC by remember { mutableStateOf(subtitles) }
     val subtitlesCb by rememberUpdatedState(onSubtitles)
     var seekTick by remember { mutableIntStateOf(0) }
@@ -195,7 +197,7 @@ fun PlayerScreen(
                 val bad = stutter.add(SystemClock.uptimeMillis(), dropped.toLong(), total.toLong())
                 if (android.util.Log.isLoggable("RalentiPlayer", android.util.Log.DEBUG))
                     android.util.Log.d("RalentiPlayer", "frames dropped=$dropped total=$total stutter=$bad $info")
-                if (bad && !offered && stutterCb != null) { offered = true; offer = true; stutterCb?.invoke(false) }
+                if (bad && !offered && stutterOk) { offered = true; offer = true; stutterCb(false) }
             }
         }, "Ralenti")
         // The id goes into the page's JavaScript: never anything but a plain YouTube id (the feed
@@ -377,7 +379,7 @@ fun PlayerScreen(
                     // Up: back to the video; or, while the bar offers it, on to the YouTube app.
                     KeyEvent.KEYCODE_DPAD_UP -> {
                         if (qFocus == 1) qFocus = 0
-                        else if (offer && e.nativeKeyEvent.repeatCount == 0) { offer = false; done = true; stutterCb?.invoke(true) }
+                        else if (offer && e.nativeKeyEvent.repeatCount == 0) { offer = false; done = true; stutterCb(true) }
                         true
                     }
                     else -> false
