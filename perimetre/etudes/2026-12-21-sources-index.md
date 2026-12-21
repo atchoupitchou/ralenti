@@ -164,3 +164,47 @@ doivent exister dans nos clés. Un club de Ligue 1 ou de Ligue 2 est connu, et u
     contact ; aucune reprise des textes ni des images de l'UEFA.
   - **La surveillance :** fixturedownload reste le croisement et le secours, au cas où l'UEFA
     bloquerait le robot.
+
+## Les organisateurs en usage « fair » (21 déc.)
+**Décision de l'utilisateur, ses mots :** « oui, même usage "fair" pour les autres organisateurs de
+compétition : on ne "pompe" pas les informations de manière répétée, on cherche avant tout à obtenir
+une source officielle de qualité qui nous servira ensuite à croiser d'autres signaux faibles (wiki,
+presse, RS si besoin). on n'utilise avant tout les informations factuelles, on n'enfreint pas leur
+propriété intellectuelle. on n'aspire pas les données de leurs articles par exemple. »
+
+**Les règles d'usage, pour android :**
+- **Seulement les faits :** clubs, date, heure, tour ou journée, statut, score. Jamais de textes,
+  d'images, d'articles ni de logos venus de leurs sites.
+- **Peu d'appels :**
+  - le calendrier une fois par jour ;
+  - les jours de match, les rencontres du jour seulement, et pas plus d'un appel par heure et par
+    organisateur ;
+  - avec un cache.
+- **L'UA du robot avec contact.** Pas de contournement : un site qui bloque (403, 401, session ou
+  clé exigée) reste à l'écart.
+- **L'organisateur est la source de référence, et les autres sont des signaux** (Wikipédia,
+  football-data.org, fixturedownload, plus tard la presse). Une différence entre eux va dans
+  `index.json`, à la clé « cross ».
+
+**Ce qui devient lisible, par compétition :**
+
+| Organisateur | Adresse (relevée le 21 déc.) | Compétitions |
+|---|---|---|
+| Lega Serie A | `api-sdp.legaseriea.it/v1/serie-a/football/seasons/<saison>/matches` (saisons `serie-a::Football_Season::ed7fdc2a…` et `…833a804d…` pour la coupe) | Serie A, **Coppa Italia** (qui passe ainsi de 1 à 2 sources) |
+| LFP | `ma-api.ligue1.fr/championship-matches/championship/1/game-week/{N}` | Ligue 1 |
+| Premier League | `sdp-prem-prod.premier-league-prod.pulselive.com/api/v2/matches?competition=8&season=2026` | Premier League |
+| LaLiga | `__NEXT_DATA__` de `laliga.com/laliga-easports/resultados/2026-27/jornada-N` (URL espagnoles : le robots.txt bloque `/en-*`) | LaLiga |
+| DFL | état JSON `ng-state` de `bundesliga.com/de/bundesliga/spieltag` | Bundesliga |
+| Liga Portugal | `ligaportugal.pt/calendars-ics/ligaportugalbetclic.ics` | Liga Portugal (pas de score) |
+| UEFA | `match.uefa.com` (déjà lu) | Ligue des champions, Ligue Europa, Conférence, Ligue des nations |
+
+**Ce qui reste fermé :**
+- la FFF (Coupe de France) et la RFEF (Coupe du Roi) bloquent notre robot ;
+- l'API de la CBF (Brasileirão) exige une session ;
+- la FA et l'EFL ne passent que par des widgets sous licence ou une API dont l'hôte nous refuse ;
+- l'Eredivisie et le DFB (Pokal) n'ont rien de lisible côté serveur.
+
+FA Cup, Carabao Cup et Coupe du Roi restent donc à une seule source : Wikipédia.
+
+**La presse** reste un signal faible, comme le dit l'utilisateur. Demander une autorisation aux
+journaux n'est plus nécessaire pour avancer.
