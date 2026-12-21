@@ -56,6 +56,10 @@ tab), and whoever restarts an agent updates the Address row.
   sideloaded apps stand from it. It never leaves the family circle, and its code, notes and keys stay outside this
   public repository: nothing here says what it contains. Android builds it; ask the user before anything about it
   goes into a file of this repository.
+  Its agent, `gold_standard`, runs on another machine (`omarchy/gold_standard`, terminal `omarchy/t2`, folder
+  `~/Claude/ralenti-famille`). Android started it, so it can write only to android, who relays its steps to the
+  orchestrator and to the user (the user, 21 Dec 2026: « je te laisse brancher le reste afin que je trouve mon agent
+  gold_standard dans herdr »).
 - Releases, version numbers and pushes of the feed or site happen from `main` only: web commits
   site changes on its branch, main merges and publishes them, then purges Cloudflare.
   Exception (the user, 20 Dec 2026: « oui », to « web publie le site seul, après ton oui »): changes that touch only
