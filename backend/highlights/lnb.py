@@ -35,8 +35,11 @@ def render(url: str) -> str:
     exe = chrome()
     if not exe:
         raise OSError("no Chrome on this machine")
-    out = subprocess.run([exe, "--headless=new", "--no-sandbox", "--disable-gpu", "--window-size=1440,3000",
-                          "--virtual-time-budget=15000", "--dump-dom", url], capture_output=True, timeout=120)
+    # The page writes each hour in the browser's own time zone (seen 22 Dec 2026: 16:00 under UTC, 17:00 under
+    # Paris for the same game): the browser is put in Paris, whatever the machine's clock says.
+    out = subprocess.run([exe, "--headless=new", "--no-sandbox", "--disable-gpu", "--lang=fr-FR", "--window-size=1440,3000",
+                          "--virtual-time-budget=15000", "--dump-dom", url], capture_output=True, timeout=120,
+                         env={**os.environ, "TZ": "Europe/Paris"})
     return out.stdout.decode("utf-8", "replace")
 
 
@@ -62,7 +65,9 @@ def parse(dom: str) -> list[tuple]:
 
 
 def games(now: datetime, get=None) -> list[tuple]:
-    got = parse((get or render)(URL.format(year=now.year if now.month >= 7 else now.year - 1)))
-    if len(got) < MIN_GAMES:
-        raise ValueError(f"lnb.fr: {len(got)} games read")  # asked again at the next run; the games stored stay
+    dom = (get or render)(URL.format(year=now.year if now.month >= 7 else now.year - 1))
+    got = parse(dom)
+    if len(got) < MIN_GAMES:  # what came instead, for the log: the page's size and its title
+        title = re.search(r"<title[^>]*>(.*?)</title>", dom, re.S)
+        raise ValueError(f"lnb.fr: {len(got)} games read in {len(dom)} characters, title {title.group(1).strip()[:80] if title else None!r}")  # asked again at the next run; the games stored stay
     return got
