@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -49,6 +50,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -94,6 +97,7 @@ import dev.highlights.tv.ui.Pill
 import dev.highlights.tv.ui.SpoilerArt
 import dev.highlights.tv.ui.YOUTUBE_ORIGINS
 import dev.highlights.tv.ui.ago
+import dev.highlights.tv.ui.dayLabel
 import dev.highlights.tv.ui.matchDate
 import dev.highlights.tv.ui.gameLine
 import dev.highlights.tv.ui.countryName
@@ -110,7 +114,7 @@ import kotlinx.coroutines.delay
  * best one; a tap on another switches. Turned sideways, the player fills the screen.
  */
 @Composable
-fun PhoneGame(m: Match, state: UiState, vm: AppViewModel, onBack: () -> Unit) {
+fun PhoneGame(m: Match, state: UiState, vm: AppViewModel, onBack: () -> Unit, onPick: (Match) -> Unit = {}) {
     val ctx = LocalContext.current
     val feed = state.feed
     val league = feed?.leagues?.find { it.key == m.league }
@@ -125,6 +129,21 @@ fun PhoneGame(m: Match, state: UiState, vm: AppViewModel, onBack: () -> Unit) {
     var currentId by rememberSaveable(m.id) { mutableStateOf(firstPick.id) }
     val current = ranked.find { it.id == currentId } ?: ranked.first()
     val builtIn = state.prefs.player == "auto" && vm.embed.shouldTry(current)
+    // The end of the video (scope's 2026-12-22-video-suivante.md): the frame keeps its place with « ↻ Revoir »,
+    // the two rows come below; the first card of the same day starts by itself after 8 s, unless a finger moves.
+    var ended by remember(current.id) { mutableStateOf(false) }
+    var replays by remember(current.id) { mutableStateOf(0) }
+    var counting by remember(current.id) { mutableStateOf(true) }
+    val rows = remember(ended, feed, state.prefs) {
+        if (!ended || feed == null) emptyList() else {
+            val stats = Ranking.statsIndex(feed)
+            val (same, week) = dev.highlights.tv.ui.endCards(feed, state.prefs, m, System.currentTimeMillis() / 1000) { n ->
+                Ranking.rankedVideos(n, state.prefs, state.country, stats)
+                    .firstOrNull { it.availableIn(state.country) != false && vm.embed.shouldTry(it) }
+            }
+            dev.highlights.tv.ui.endRows(same, week)
+        }
+    }
 
     /** The built-in player gave up on [v]: the next version it can try, else the YouTube app. */
     fun failed(v: Video) {
@@ -143,9 +162,17 @@ fun PhoneGame(m: Match, state: UiState, vm: AppViewModel, onBack: () -> Unit) {
 
     val player: @Composable (Modifier) -> Unit = { mod ->
         Box(mod.background(Color.Black)) {
-            if (builtIn) key(current.id) {
+            if (builtIn && ended) Box(Modifier.fillMaxSize()) {
+                Text(stringResource(R.string.end_done, dev.highlights.tv.ui.versus(m, "–")), color = Color.White, fontSize = 15.sp,
+                    maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.align(Alignment.Center).padding(horizontal = 24.dp))
+                Text(stringResource(R.string.end_replay), color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.align(Alignment.TopEnd).padding(8.dp).clip(RoundedCornerShape(8.dp))
+                        .background(Color.White.copy(alpha = 0.15f)).clickable { ended = false; replays++ }
+                        .padding(horizontal = 12.dp, vertical = 8.dp))
+            } else if (builtIn) key(current.id, replays) {
                 PhonePlayer(current, state.prefs.quality, state.prefs.subtitles, state.prefs.videoLang,
-                    onPlaying = { vm.embed.worked(current) }, onFailed = { failed(current) })
+                    onPlaying = { vm.embed.worked(current) }, onFailed = { failed(current) },
+                    onEnded = { ended = true; counting = true })
             } else {
                 // The YouTube app plays it: the picture, and a button.
                 Box(Modifier.fillMaxSize().clickable { Launcher.play(ctx, current.id, state.prefs.player) }) {
@@ -162,8 +189,13 @@ fun PhoneGame(m: Match, state: UiState, vm: AppViewModel, onBack: () -> Unit) {
     // One tree whatever the orientation, so the player (and the video) survives turning the phone.
     // Sideways or upright from the space the page gets: with a language chosen in Ralenti, the activity's context
     // is a copy whose configuration was frozen at launch, and its orientation showed the sideways layout upright.
-    BoxWithConstraints(Modifier.fillMaxSize()) {
-    val landscape = maxWidth > maxHeight
+    // The first gesture anywhere stops the countdown.
+    BoxWithConstraints(Modifier.fillMaxSize().pointerInput(Unit) {
+        awaitPointerEventScope { while (true) { awaitPointerEvent(PointerEventPass.Initial); counting = false } }
+    }) {
+    // Sideways the video has the whole screen: at its end the page comes back, as upright, for the rows.
+    val wide = maxWidth > maxHeight
+    val landscape = wide && !ended
     FullScreen(landscape)
     val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     Column(Modifier.fillMaxSize().then(if (landscape) Modifier else Modifier.statusBarsPadding())) {
@@ -173,7 +205,7 @@ fun PhoneGame(m: Match, state: UiState, vm: AppViewModel, onBack: () -> Unit) {
             }
             Text(league?.name ?: "", color = Muted, fontSize = 14.sp)
         }
-        player(if (landscape) Modifier.fillMaxSize() else Modifier.fillMaxWidth().aspectRatio(16f / 9f))
+        player(if (landscape) Modifier.fillMaxSize() else if (wide) Modifier.fillMaxWidth().height(64.dp) else Modifier.fillMaxWidth().aspectRatio(16f / 9f))
         if (!landscape) LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = bottom + 16.dp)) {
             item {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -183,11 +215,55 @@ fun PhoneGame(m: Match, state: UiState, vm: AppViewModel, onBack: () -> Unit) {
                     Text(versions + listOfNotNull(ctx.gameLine(m), ctx.matchDate(m)).joinToString(" · "), color = Muted, fontSize = 13.sp)
                 }
             }
+            if (ended) item {
+                PhoneEnd(m, rows, counting, onPick = { c -> onPick(c.match) })
+            }
             items(ranked, key = { it.id }) { v ->
                 VersionRow(v, v.id == current.id, state, best = v == ranked.first(), football = state.feed?.football(m.league) ?: true) { currentId = v.id }
             }
         }
     }
+    }
+}
+
+/** The end's rows under the video: two and a half cards on screen, the rest by the finger. No score, no thumbnail. */
+@Composable
+private fun PhoneEnd(m: Match, rows: List<dev.highlights.tv.ui.EndRow>, counting: Boolean, onPick: (dev.highlights.tv.ui.EndCard) -> Unit) {
+    val ctx = LocalContext.current
+    val first = rows.firstOrNull()?.takeIf { it.sameDay }?.cards?.firstOrNull()
+    val go by rememberUpdatedState(onPick)
+    var left by remember { mutableStateOf(8) }
+    LaunchedEffect(counting, first?.match?.id) {
+        if (!counting || first == null) return@LaunchedEffect
+        while (left > 0) { delay(1_000); left-- }
+        go(first)
+    }
+    Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (rows.isEmpty()) Text(stringResource(R.string.end_all_today), color = Muted, fontSize = 15.sp, modifier = Modifier.padding(16.dp))
+        rows.forEach { (sameDay, cards) ->
+            Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(stringResource(if (sameDay) R.string.end_same_day else R.string.end_not_to_miss).uppercase(), color = Accent,
+                    fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                Text("· " + if (sameDay) ctx.dayLabel(m.date) else stringResource(R.string.end_most_watched_h), color = Muted, fontSize = 12.sp)
+            }
+            LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                items(cards, key = { it.match.id }) { card ->
+                    val next = counting && card === first
+                    Column(Modifier.fillParentMaxWidth(0.38f).height(124.dp).clip(RoundedCornerShape(12.dp)).background(Panel)
+                        .then(if (next) Modifier.border(1.dp, Accent, RoundedCornerShape(12.dp)) else Modifier)
+                        .clickable { onPick(card) }.padding(10.dp)) {
+                        if (card.match.event == null) Row(Modifier.padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            dev.highlights.tv.ui.Crest(card.match.home, 26.dp, dev.highlights.tv.data.Badges.of(card.match, 0))
+                            dev.highlights.tv.ui.Crest(card.match.away, 26.dp, dev.highlights.tv.data.Badges.of(card.match, 1))
+                        }
+                        Text(dev.highlights.tv.ui.versus(card.match, "–"), color = Color.White, fontFamily = Condensed, fontSize = 16.sp,
+                            lineHeight = 18.sp, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                        Text(if (next) stringResource(R.string.up_next_in, left) else card.league, fontSize = 11.sp, maxLines = 1,
+                            overflow = TextOverflow.Ellipsis, color = if (next) Accent else Muted)
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -250,11 +326,12 @@ private fun FullScreen(on: Boolean) {
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
 private fun PhonePlayer(video: Video, quality: String, subtitles: Boolean, language: String,
-                        onPlaying: () -> Unit, onFailed: () -> Unit) {
+                        onPlaying: () -> Unit, onFailed: () -> Unit, onEnded: () -> Unit = {}) {
     val ctx = LocalContext.current
     val main = remember { Handler(Looper.getMainLooper()) }
     val failedCb by rememberUpdatedState(onFailed)
     val playingCb by rememberUpdatedState(onPlaying)
+    val endedCb by rememberUpdatedState(onEnded)
     var ready by remember { mutableStateOf(false) }
     var done by remember { mutableStateOf(false) }
     val web = remember {
@@ -273,7 +350,13 @@ private fun PhonePlayer(video: Video, quality: String, subtitles: Boolean, langu
         var started = false
         web.addJavascriptInterface(object {
             @JavascriptInterface fun ready() = main.post { ready = true }
-            @JavascriptInterface fun state(s: Int) = main.post { if (s == 1 && !started) { started = true; playingCb() } }
+            @JavascriptInterface fun state(s: Int) = main.post {
+                if (s == 1 && !started) { started = true; playingCb() }
+                if (s == 0 && started && !done) endedCb()  // the end: our rows, in place of YouTube's suggestions
+            }
+            @JavascriptInterface fun rates(list: String) = Unit
+            @JavascriptInterface fun tracks(list: String, now: String) = Unit
+            @JavascriptInterface fun frames(dropped: Int, total: Int, info: String) = Unit
             @JavascriptInterface fun time(p: Double, d: Double) = Unit
             @JavascriptInterface fun error(code: Int) = main.post { fail() }
             @JavascriptInterface fun quality(current: String, available: String) = Unit

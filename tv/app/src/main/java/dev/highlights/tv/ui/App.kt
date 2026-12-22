@@ -116,21 +116,15 @@ fun App(vm: AppViewModel) {
     }
 
     /**
-     * The end of a video (the user, 22 Dec 2026): the games of the same day, then the week's most watched, both in
-     * the followed leagues. By views, never by score: nothing here tells how a game went.
+     * The end of a video (scope's 2026-12-22-video-suivante.md): the games of the same day — the same league
+     * first, then the followed leagues, then the others — and « À ne pas rater », the week's games of the followed
+     * leagues in the order of the feed's note (how lively a game was; the views between equals). Nothing here
+     * tells how a game went: no score, and the rows stay as they are without spoilers.
      */
     fun endCards(m: Match, v: Video): Pair<List<EndCard>, List<EndCard>> {
         val feed = state.feed ?: return emptyList<EndCard>() to emptyList()
         val stats = Ranking.statsIndex(feed)
-        val names = feed.leagues.associate { it.key to it.name }
-        val zone = java.util.TimeZone.getDefault()
-        fun day(x: Match) = (x.date * 1000 + zone.getOffset(x.date * 1000)) / 86_400_000
-        val pool = feed.matches.filter { it.id != m.id && it.league in state.prefs.leagues && it.passes(state.prefs.clubs) }
-        fun cards(l: List<Match>) = l.mapNotNull { n -> pickFor(n, v, stats)?.let { EndCard(n, it, names[n.league] ?: "") } }
-        val same = cards(pool.filter { day(it) == day(m) })
-        val week = cards(pool.filter { it.date >= System.currentTimeMillis() / 1000 - HomeRows.WEEK }
-            .sortedByDescending { n -> n.videos.maxOfOrNull { it.views ?: 0L } ?: 0L }.take(12))
-        return same to week
+        return endCards(feed, state.prefs, m, System.currentTimeMillis() / 1000) { pickFor(it, v, stats) }
     }
 
     val actions = Actions(
@@ -301,3 +295,25 @@ internal fun languageName(code: String, fallback: String?): String {
     return if (name.isBlank() || name.equals(code, ignoreCase = true)) fallback ?: code.uppercase()
     else name.replaceFirstChar { it.titlecase(here) }
 }
+
+/** The end's two lists for [m], before the rows keep four each: [pick] gives the version a card would play, or none. */
+internal fun endCards(feed: dev.highlights.tv.data.Feed, prefs: dev.highlights.tv.data.Prefs, m: Match, now: Long,
+                      pick: (Match) -> Video?): Pair<List<EndCard>, List<EndCard>> {
+    val names = feed.leagues.associate { it.key to it.name }
+    val zone = java.util.TimeZone.getDefault()
+    fun day(x: Match) = (x.date * 1000 + zone.getOffset(x.date * 1000)) / 86_400_000
+    fun followed(x: Match) = x.league in prefs.leagues && x.passes(prefs.clubs)
+    fun cards(l: List<Match>) = l.mapNotNull { n -> pick(n)?.let { EndCard(n, it, names[n.league] ?: "") } }
+    val others = feed.matches.filter { it.id != m.id }
+    val same = cards(endSameDay(others.filter { day(it) == day(m) }, m.league, ::followed))
+    val week = cards(endNotToMiss(others.filter { followed(it) && it.date >= now - HomeRows.WEEK }).take(12))
+    return same to week
+}
+
+/** The same day's games: the league just watched first, then the followed leagues, then the others. */
+internal fun endSameDay(games: List<Match>, league: String, followed: (Match) -> Boolean): List<Match> =
+    games.sortedBy { if (it.league == league) 0 else if (followed(it)) 1 else 2 }
+
+/** « À ne pas rater »: by the feed's note, then by the views. */
+internal fun endNotToMiss(games: List<Match>): List<Match> =
+    games.sortedWith(compareByDescending<Match> { it.note }.thenByDescending { n -> n.videos.maxOfOrNull { it.views ?: 0L } ?: 0L })

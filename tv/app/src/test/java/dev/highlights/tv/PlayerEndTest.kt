@@ -3,7 +3,9 @@ package dev.highlights.tv
 import dev.highlights.tv.data.Match
 import dev.highlights.tv.data.Video
 import dev.highlights.tv.ui.EndCard
+import dev.highlights.tv.ui.endNotToMiss
 import dev.highlights.tv.ui.endRows
+import dev.highlights.tv.ui.endSameDay
 import dev.highlights.tv.ui.languageName
 import dev.highlights.tv.ui.rateLabel
 import org.junit.Assert.assertEquals
@@ -15,20 +17,30 @@ class PlayerEndTest {
     private val video = Video("abcdefghijk", "dazn", "t", "fr", "extended", 0L)
     private fun card(id: String) = EndCard(match(id), video, "Serie A")
 
-    @Test fun `what follows comes first, and no game shows twice`() {
-        val rows = endRows(Triple(match("n"), video, null), listOf(card("a"), card("n"), card("b")),
-            listOf(card("a"), card("x"), card("n")), league = { "Serie A" })
+    @Test fun `the same day first, and no game shows twice`() {
+        val rows = endRows(listOf(card("n"), card("a"), card("b")), listOf(card("a"), card("x"), card("n")))
         assertEquals(listOf("n", "a", "b"), rows[0].cards.map { it.match.id })
         assertEquals(true, rows[0].sameDay)
         assertEquals(listOf("x"), rows[1].cards.map { it.match.id })
     }
 
     @Test fun `an empty row is left out, and four cards at most`() {
-        val rows = endRows(null, emptyList(), (1..6).map { card("m$it") }, league = { "" })
+        val rows = endRows(emptyList(), (1..6).map { card("m$it") })
         assertEquals(1, rows.size)
         assertEquals(false, rows[0].sameDay)
         assertEquals(4, rows[0].cards.size)
-        assertEquals(emptyList<Any>(), endRows(null, emptyList(), emptyList()) { "" })
+        assertEquals(emptyList<Any>(), endRows(emptyList(), emptyList()))
+    }
+
+    @Test fun `the same day, the league just watched, then the followed ones, then the others`() {
+        val games = listOf(Match("o", "nba", "A", "B", 0L, emptyList()), Match("f", "epl", "A", "B", 0L, emptyList()), match("s"))
+        assertEquals(listOf("s", "f", "o"), endSameDay(games, "seriea") { it.league == "epl" }.map { it.id })
+    }
+
+    @Test fun `not to miss, by the note then by the views`() {
+        fun game(id: String, note: Int, views: Long) = Match(id, "seriea", "A", "B", 0L, listOf(video.copy(views = views)), note = note)
+        val games = listOf(game("dull", 0, 900), game("good", 2, 10), game("best", 3, 1), game("seen", 2, 50))
+        assertEquals(listOf("best", "seen", "good", "dull"), endNotToMiss(games).map { it.id })
     }
 
     @Test fun `a rate reads without needless zeros`() {

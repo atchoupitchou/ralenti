@@ -126,7 +126,7 @@ fun PlayerScreen(
     val playingCb by rememberUpdatedState(onPlaying)
     val closeCb by rememberUpdatedState(onClose)
     val nextCb by rememberUpdatedState(onNext)
-    val hasNext by rememberUpdatedState(next != null || sameDay.isNotEmpty() || mostWatched.isNotEmpty())
+    val pickCb by rememberUpdatedState(onPick)
     val versionCb by rememberUpdatedState(onVersion)
 
     var ready by remember { mutableStateOf(false) }
@@ -212,7 +212,7 @@ fun PlayerScreen(
                     1 -> { playing = true; if (!started) { started = true; playingCb() } }
                     2 -> { playing = false; stutter.reset() }
                     // The end: the next highlight after a countdown, or back to the list.
-                    0 -> { done = true; if (hasNext) { ended = true; js("p.stopVideo()") } else closeCb() }
+                    0 -> { done = true; ended = true; js("p.stopVideo()") }  // nothing to offer: « C'est tout pour aujourd'hui »
                 }
             }
             @JavascriptInterface fun rates(list: String) = main.post {
@@ -413,8 +413,7 @@ fun PlayerScreen(
                 if (ended) {
                     // The end's two rows: the arrows move between the cards, OK plays one, Back returns to the game.
                     // The first key stops the countdown of the first card.
-                    val rows = endRows(next, sameDay, mostWatched, leagueName)
-                    val wasCounting = counting
+                    val rows = endRows(sameDay, mostWatched)
                     counting = false
                     return@onPreviewKeyEvent when (code) {
                         KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER,
@@ -422,8 +421,7 @@ fun PlayerScreen(
                             // The OK that just paused the last seconds may repeat: not a "play now" yet.
                             if (lastKey - lastToggle > 400) {
                                 lastToggle = lastKey
-                                if (wasCounting && next != null && endRow == 0 && endCol == 0) onNext()
-                                else rows.getOrNull(endRow)?.cards?.getOrNull(endCol)?.let { onPick(it.match, it.video) }
+                                rows.getOrNull(endRow)?.cards?.getOrNull(endCol)?.let { onPick(it.match, it.video) }
                             }
                             true
                         }
@@ -521,8 +519,11 @@ fun PlayerScreen(
         }
 
         // Covers YouTube's end screen (suggestions, sometimes spoilers) with what comes next.
-        if (ended) EndScreen(match, endRows(next, sameDay, mostWatched, leagueName), endRow, endCol,
-            countdown = counting && next != null, onGo = { nextCb() })
+        // The countdown belongs to the first game of the same day; « À ne pas rater » never starts by itself.
+        if (ended) endRows(sameDay, mostWatched).let { rows ->
+            EndScreen(match, rows, endRow, endCol, countdown = counting && rows.firstOrNull()?.sameDay == true,
+                onGo = { rows.firstOrNull()?.cards?.firstOrNull()?.let { pickCb(it.match, it.video) } })
+        }
 
         // Paused: no ▶ of ours in the middle, YouTube shows its own (the user, 10 Dec 2026); ours is in the bar.
 
@@ -585,12 +586,13 @@ internal fun pillTitle(pill: Int): String = stringResource(when (pill) {
 
 internal data class EndRow(val sameDay: Boolean, val cards: List<EndCard>)
 
-/** The end's rows: what follows first in "the same day", then the week's most watched; no game twice. */
-internal fun endRows(next: Triple<Match, Video, SourceInfo?>?, sameDay: List<EndCard>, mostWatched: List<EndCard>,
-                     league: (String) -> String): List<EndRow> {
-    val first = (listOfNotNull(next?.let { (m, v, _) -> EndCard(m, v, league(m.league)) }) +
-        sameDay.filter { it.match.id != next?.first?.id }).take(END_CARDS)
-    val second = mostWatched.filter { c -> first.none { it.match.id == c.match.id } }.take(END_CARDS)
+/**
+ * The end's rows (scope's 2026-12-22-video-suivante.md): the games of the same day, then « À ne pas rater », the
+ * week's games in the order of the feed's note; no game twice, an empty row is left out.
+ */
+internal fun endRows(sameDay: List<EndCard>, notToMiss: List<EndCard>): List<EndRow> {
+    val first = sameDay.take(END_CARDS)
+    val second = notToMiss.filter { c -> first.none { it.match.id == c.match.id } }.take(END_CARDS)
     return listOf(EndRow(true, first), EndRow(false, second)).filter { it.cards.isNotEmpty() }
 }
 
@@ -598,7 +600,7 @@ private const val END_CARDS = 4
 
 /**
  * Covers YouTube's end screen (suggestions, sometimes spoilers) with ours: the games of the same day, the first one
- * with the countdown of "up next", and the week's most watched. No score, no thumbnail.
+ * with the countdown of "up next", and the week's games not to miss. No score, no thumbnail, no mark on a card.
  */
 @Composable
 internal fun EndScreen(match: Match, rows: List<EndRow>, row: Int, col: Int, countdown: Boolean, onGo: () -> Unit) {
@@ -614,7 +616,7 @@ internal fun EndScreen(match: Match, rows: List<EndRow>, row: Int, col: Int, cou
             maxLines = 1, overflow = TextOverflow.Ellipsis)
         rows.forEachIndexed { r, (sameDay, cards) ->
             Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(if (sameDay) R.string.end_same_day else R.string.end_most_watched).caps(), fontSize = 15.sp,
+                Text(stringResource(if (sameDay) R.string.end_same_day else R.string.end_not_to_miss).caps(), fontSize = 15.sp,
                     color = Accent, letterSpacing = 2.sp)
                 Text("· " + if (sameDay) ctx.dayLabel(match.date) else stringResource(R.string.end_most_watched_h), fontSize = 14.sp, color = Muted)
             }
@@ -643,8 +645,9 @@ internal fun EndScreen(match: Match, rows: List<EndRow>, row: Int, col: Int, cou
                 repeat(END_CARDS - cards.size) { Box(Modifier.weight(1f)) }
             }
         }
+        if (rows.isEmpty()) Text(stringResource(R.string.end_all_today), fontSize = 20.sp, color = Muted, modifier = Modifier.padding(top = 24.dp))
         Box(Modifier.weight(1f))
-        Text(stringResource(R.string.end_keys), fontSize = 14.sp, color = Muted)
+        if (rows.isNotEmpty()) Text(stringResource(R.string.end_keys), fontSize = 14.sp, color = Muted)
     }
 }
 
