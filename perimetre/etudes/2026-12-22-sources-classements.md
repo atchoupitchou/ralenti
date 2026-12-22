@@ -68,3 +68,12 @@ la grille non.
   passerait de 1,70 à ≈1,72 Mo.
 - **Option :** un fichier `classements.json` à part, lu seulement par la page de compétition,
   laisse le flux inchangé.
+
+## Pour la maquette d'ux (22 déc. au soir)
+- **Date :** le champ `update` des tables. Les modèles NBA et NFL n'en ont pas : prendre la date
+  de dernière modification du modèle, donnée par l'API.
+- **Journée couverte :** le nombre de matchs joués par la plupart des clubs.
+- **« En retard » :** comparer avec la journée jouée selon nos calendriers en mode index.
+- **NBA, NHL, NFL :** classements par conférence et par division, dans les modèles « 2026–27 NBA
+  East standings » (et West), « 2026–27 NHL standings », « 2026 AFC standings » (et NFC).
+  Seule la NHL a une date `update`.
