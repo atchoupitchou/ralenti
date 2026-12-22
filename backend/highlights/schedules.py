@@ -612,7 +612,9 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
     pages_read = db.execute("SELECT v FROM meta WHERE k='ext_pages:proleague'").fetchone()
     belgian_pages = not pages_read or now - int(pages_read[0]) >= proleague.PAGES_EVERY
     jobs["proleague"] = lambda: proleague.games(nowdt, belgian_pages)
-    if lnb.chrome():  # the LNB's calendar page needs a browser: the runner's Chrome, once a day
+    # The LNB's calendar page needs a browser. Not on GitHub's machines: lnb.fr answers them « 403 Forbidden »
+    # (seen 22 Dec 2026, twice), so nothing is asked from there and the league stays made from the titles.
+    if lnb.chrome() and not os.environ.get("GITHUB_ACTIONS"):
         jobs["betclicelite"] = lambda: lnb.games(nowdt)
     if ao_active(nowdt):
         jobs["ao"] = lambda: ao(nowdt)
