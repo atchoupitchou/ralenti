@@ -1,6 +1,6 @@
 import pytest
 
-from highlights import lnb, proleague, rugby, schedules
+from highlights import lnb, proleague, rugby, schedules, standings
 
 
 @pytest.fixture(autouse=True)
@@ -12,4 +12,6 @@ def no_network_for_the_calendars(monkeypatch, tmp_path):
     monkeypatch.setattr(rugby, "wikitext", closed)
     monkeypatch.setattr(lnb, "STORED", tmp_path / "lnb_games.json")  # nor the LNB's reading of the day
     monkeypatch.setattr(proleague, "get", closed)  # nor proleague.be
+    monkeypatch.setattr(standings, "wikitext", closed)  # nor the standings' tables
+    monkeypatch.setattr(standings, "draw", closed)
     monkeypatch.setattr(schedules, "THAI_TOURNAMENTS", {})  # nor the Thai League's API: no season, no call

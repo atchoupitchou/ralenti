@@ -18,6 +18,9 @@ ALLOWED = {
     (".player.ytc .yt::after", "#fff"),
     (".bd", "#fff"),  # a league's badge: its code in white on the league's colour
     (".wk .bd", "#fff"),
+    # The standings' zone marks (ux/maquettes/classement): a code of colours, the same on the light and the dark ground
+    (".cl .z1", "#2f9e44"), (".cl .z2", "#74b816"), (".cl .z3", "#fab005"), (".cl .z4", "#e8590c"),
+    (".cl .z5", "#c92a2a"), (".cl .z6", "#ff8787"),
 }
 LITERAL = re.compile(r"#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?)\(|(?<![-\w])(?:white|black)(?![-\w])")
 # The accent as a ground only: as a text it is --accent-ink, as a stroke --accent-line (lime on white cannot be read).

@@ -22,6 +22,8 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.parse
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -31,6 +33,7 @@ import sitebar  # noqa: E402  the site's bar, one source with the install site (
 import sitefoot  # noqa: E402  the site's foot, the same on every page (web)
 import theme  # noqa: E402  the two themes, dark and light: the head script, and the colours the bar carries (web)
 import match_texts  # noqa: E402  the texts of every language but French
+from standings_texts import STANDINGS as STANDINGS_TEXTS  # noqa: E402  the standings block's words, French too
 import build as site_build  # noqa: E402  the install site (web's): the competitions' groups and their names
 from nation_names import nation_name  # noqa: E402  national teams in the page's language
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "backend"))
@@ -2370,6 +2373,7 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
             parts.append(f'<section class="rd" id="{anchor(label)}"{cup_of(gs)}><div class="rh"><h2>{e(label)}</h2>'
                          f'<span>{round_stats(gs)}{tz_label()}</span></div>'
                          + (f'<p class="hl">{miss} {hl}</p>' if hl else "") + grid + "</section>")
+            parts.append(standings_block(league, games + current + (schedule or [])))
             parts.append('<div class="olds">')
         else:
             parts.append(f'<details class="old" id="{anchor(label)}"{cup_of(gs)}><summary><b>{e(phase_strip(label))}</b>'
@@ -2382,7 +2386,7 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
     h1 = f"Résumés {e(de(the))}" if fr else e(T("league_h1", name=lname, the=the))
     cta, disc = (("Tous ces résumés sur ta télé, dans l’ordre de tes ligues.", "Découvrir Ralenti") if fr else
                  (T("cta_list"), T("discover")))
-    body = f"""<style>{LEAGUE_CSS}</style>
+    body = f"""<style>{LEAGUE_CSS}{STANDINGS_CSS if TABLES.get(league) and STANDINGS_PAGES else ""}</style>
 {crumbs_nav([("Ralenti", home()), (matches, f"{P()}/match/"), (lname, None)])}
 <h1 class="lt">{h1}</h1>
 <div class="hd">{syn}{team_bar(league, games, current)}</div>
@@ -3641,6 +3645,128 @@ def team_link(league: str, t: dict) -> str:
     """A team's name, linking to its page when it has one (the user via UX: the names lead to the team)."""
     slug = CLUB_SLUG.get(team_id(league, t["key"])) if t.get("key") else None
     return f'<a class="tl" href="{team_url(slug)}">{e(t["name"])}</a>' if slug else e(t["name"])
+TABLES: dict[str, dict] = {}  # league -> its standings (standings.json, the robot's reading of Wikipedia's tables)
+STANDINGS_PAGES = False  # the block « Classement » on the league pages: off until the user has seen a test page
+EUROPE_PHASE = {"ucl", "uel", "uecl"}  # their league phase comes later, with its tabs (ux/maquettes/classement, 4)
+
+
+def played_round(games: list[dict], now: float, clubs: int = 0) -> int | None:
+    """The last round our calendars call played: at least half of a whole round's games (clubs / 2 of them) have
+    kicked off three hours ago. Two games brought forward do not make their round the one played (LaLiga's 23rd
+    round, two games on 2 Dec 2026)."""
+    by_md: dict[int, list[bool]] = {}
+    for g in games:
+        md = (g.get("round") or {}).get("md") or g.get("matchday")
+        stage = (g.get("round") or {}).get("stage")
+        if not md or (stage and stage not in ("LEAGUE_STAGE", "REGULAR_SEASON")):
+            continue
+        at = g.get("kickoff") or g.get("date")
+        try:
+            ts = at if isinstance(at, (int, float)) else datetime.fromisoformat(str(at).replace("Z", "+00:00")).timestamp()
+        except ValueError:
+            continue
+        by_md.setdefault(int(md), []).append(ts + 3 * 3600 < now)
+    done = [md for md, flags in by_md.items() if sum(flags) * 2 >= max(len(flags), clubs // 2)]
+    return max(done) if done else None
+
+
+def standings_block(league: str, games: list[dict], now: float | None = None) -> str:
+    """The block « Classement » under the round shown (the user, 22 Dec 2026: « b : le bloc en dessous de la journée
+    affichée. possibilité de le réduire via un clic sur chevron dans la barre "classement", oui affichage G N P
+    sur ordinateur »). Nothing when there is no table, or when it is two rounds or more behind our calendars;
+    one round behind, the block says so."""
+    table = TABLES.get(league)
+    if not (STANDINGS_PAGES and table and table.get("rows")) or league in EUROPE_PHASE:
+        return ""
+    (title, after, club, counts, diff, pts, lead, source, dated, wiki, aria, zone_names, _, missing) = STANDINGS_TEXTS[L]
+    rows = table["rows"]
+    counts_played = [r["pld"] for r in rows]
+    n = max(set(counts_played), key=counts_played.count)  # the round most clubs have played
+    ours = played_round(games, now or time.time(), len(rows))
+    behind = (ours - n) if ours else 0
+    if behind >= 2:
+        return ""
+    names = {}
+    for g in games:
+        for side in ("home", "away"):
+            t = g.get(side) or {}
+            if t.get("key") and t.get("name"):
+                names.setdefault(t["key"], t)
+    zones = {"ucl": ("z1", 0), "uclq": ("z2", 1), "uel": ("z3", 2), "uecl": ("z4", 3), "relplayoff": ("z6", 4), "out": ("z5", 5)}
+
+    def name_of(r: dict) -> str:
+        t = names.get(r.get("key"))
+        return team_link(league, t) if t else e(r["name"])
+
+    def tr(r: dict, wide: bool) -> str:
+        z = zones.get(r.get("zone") or "", ("", 0))[0]
+        late = ' class="d late"' if r["pld"] < n else ' class="d"'
+        gd = r["gf"] - r["ga"] if r.get("gf") is not None and r.get("ga") is not None else None
+        gd_text = "" if gd is None else ("+" if gd > 0 else "−" if gd < 0 else "") + str(abs(gd))
+        return (f'<tr><td class="n"><i class="{z}"></i>{r["pos"]}</td><td class="c">{name_of(r)}</td><td{late}>{r["pld"]}</td>'
+                + ("".join(f'<td class="wide d">{"" if r.get(k) is None else r[k]}</td>' for k in ("w", "d", "l")) if wide else "")
+                + f'<td class="d"><span class="dl" dir="ltr">{gd_text}</span></td><td class="p">{r["pts"]}</td></tr>')
+
+    def tbl(part: list[dict], wide: bool) -> str:
+        head = (f'<tr><th class="c" colspan="2">{e(club)}</th><th>{e(counts[0])}</th>'
+                + ("".join(f'<th class="wide">{e(x)}</th>' for x in counts[1:]) if wide else "")
+                + f'<th>{e(diff)}</th><th>{e(pts)}</th></tr>')
+        return "<table>" + head + "".join(tr(r, wide) for r in part) + "</table>"
+
+    half = (len(rows) + 1) // 2
+    body = (f'<div class="one">{tbl(rows, False)}</div><div class="cols"><div>{tbl(rows[:half], True)}</div>'
+            f'<div>{tbl(rows[half:], True)}</div></div>')
+    present = sorted({zones[r["zone"]] for r in rows if r.get("zone") in zones}, key=lambda z: z[1])
+    legend = ('<div class="lg">' + "".join(f'<span><i class="{z}"></i>{e(zone_names[k])}</span>' for z, k in present) + "</div>") if present else ""
+    link = (f'<a href="https://en.wikipedia.org/wiki/{urllib.parse.quote(table["page"].replace(" ", "_"))}" rel="noopener">{e(wiki)}</a>')
+    src = e(source).replace("{w}", link)
+    if table.get("updated"):
+        y, mo, d = (int(x) for x in table["updated"].split("-"))
+        src += e(dated.format(d=d, m=short_month(datetime(y, mo, d)), n=mo))
+    sub = "après la 1re journée" if (L == "fr" and n == 1) else after.format(n=n)
+    if behind == 1:
+        src = e(missing.format(n=ours)) + " · " + src
+    first = rows[0]
+    leader = names.get(first.get("key"), {}).get("name") or first["name"]
+    return (f'<details class="rd cl" id="classement" open><summary class="rh" aria-label="{e(aria)}"><span class="tx"><h2>{e(title)}</h2>'
+            f'<span class="sub">{e(sub)}</span><span class="lead">{e(lead.format(club=leader, pts=first["pts"]))}</span></span>'
+            # « › » in Arabic too: the browser mirrors the character itself right to left (it shows « ‹ »)
+            f'<em aria-hidden="true">›</em></summary><p class="src">{src}</p>{body}{legend}</details>'
+            + STANDINGS_JS)
+
+
+# The reader's choice (closed or open) is kept for every competition, under one key.
+STANDINGS_JS = """<script>(function(){var d=document.getElementById("classement");if(!d)return;
+try{if(localStorage.getItem("ralenti.classement")==="0")d.open=false;}catch(e){}
+d.addEventListener("toggle",function(){try{localStorage.setItem("ralenti.classement",d.open?"1":"0");}catch(e){}});})();</script>"""
+
+STANDINGS_CSS = """
+.cl{margin-top:28px}.cl .src{font-size:13px;color:var(--muted);margin:2px 0 10px}.cl .src a{color:inherit}
+.cl table{display:table}.cl tr{display:table-row;padding:0;border-bottom:0}.cl td,.cl th{display:table-cell}.cl td:first-child{grid-column:auto}
+.cl .one{display:none}.cl .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.cl table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.cl th{font-size:12px;font-weight:600;color:var(--muted);text-align:end;padding:6px 6px;border-bottom:1px solid var(--line)}
+.cl th.c{text-align:start}
+.cl td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:end;font-size:15px}
+.cl td.c{text-align:start;font-weight:600;width:100%}.cl th:nth-child(n+2),.cl td.d{width:44px}.cl td.p{width:40px;font-weight:700}
+.cl td.c a{color:inherit;text-decoration:none}.cl td.c a:hover{text-decoration:underline}
+.cl td.n{width:36px;min-width:36px;box-sizing:border-box;text-align:start;color:var(--muted);position:relative;padding-inline-start:12px}
+.cl td.n i{position:absolute;inset-inline-start:0;top:6px;bottom:6px;width:4px;border-radius:2px}
+.cl td.d,.cl th:not(.c){min-width:34px}.cl .d{color:var(--muted)}.cl td.late{color:var(--ink);font-weight:700}
+.cl .z1{background:#2f9e44}.cl .z2{background:#74b816}.cl .z3{background:#fab005}.cl .z4{background:#e8590c}.cl .z5{background:#c92a2a}.cl .z6{background:#ff8787}
+.cl .lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin-top:10px}
+.cl .lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:5px;vertical-align:-1px}
+@media(max-width:760px){.cl .cols{display:none}.cl .one{display:block}.cl td{padding:6px 5px}}
+.cl>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.6rem;flex-wrap:nowrap;padding:.6rem 0 .5rem}
+.cl>summary::-webkit-details-marker{display:none}
+.cl>summary h2{margin:0;line-height:1.1;color:var(--ink)}.cl>summary .tx{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .6rem}
+.cl>summary .lead{display:none;color:var(--ink);font-weight:600;font-size:.85rem}.cl:not([open])>summary .lead{display:inline}
+.cl>summary em{font-style:normal;margin-inline-start:auto;flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--chip-line,var(--line));display:grid;place-items:center;color:var(--accent-ink);font-size:1.25rem;line-height:1;transition:transform .15s}
+.cl>summary:hover em{background:var(--panel)}
+.cl[open]>summary em{transform:rotate(90deg)}html[dir=rtl] details.cl[open]>summary em{transform:rotate(-90deg)}
+.cl .dl{unicode-bidi:isolate;direction:ltr;display:inline-block}
+"""
+
 TEAM_INDEX: dict[str, str] = {}  # club key -> its page's slug, for the links to it
 TEAM_RANK: dict[str, list[tuple[int, str, str]]] = {}  # league -> its clubs (views of their highlights, name, slug), most watched first
 
@@ -3995,6 +4121,8 @@ def mma_build(league: str, folder: Path, root: Path, urls: list) -> tuple[int, d
 
 def build(data: Path, out: Path, preview: bool, min_channels: int = 1) -> int:
     """Every language, French first; returns the pages written."""
+    if (data / "standings.json").exists():  # the robot's reading of Wikipedia's tables (backend/highlights/standings.py)
+        TABLES.update(json.loads((data / "standings.json").read_text(encoding="utf-8")))
     # The thumbnails found by the last build (published with the site), so that only new videos
     # are asked again.
     try:
@@ -4176,11 +4304,15 @@ if __name__ == "__main__":
     ap.add_argument("--min-channels", type=int, default=1, help="channels a match needs to be published")
     ap.add_argument("--zh-hant", action="store_true", help="also build Traditional Chinese (/zh-hant/), not online yet: "
                                                            "for a preview")
+    ap.add_argument("--standings", action="store_true", help="show the block « Classement » on the league pages: not "
+                                                             "online yet, for a test page")
     ap.add_argument("--posts", type=Path, help="also write the match pages' facts (teams, round, versions) for "
                                                ".github/threads_post.py")
     a = ap.parse_args()
     if a.zh_hant:
         enable_zh_hant()
+    if a.standings:
+        globals()["STANDINGS_PAGES"] = True
     print(f"{build(a.data, a.out, a.preview, a.min_channels)} pages de match")
     if a.posts:
         a.posts.write_text(json.dumps(POSTS, ensure_ascii=False), encoding="utf-8")
