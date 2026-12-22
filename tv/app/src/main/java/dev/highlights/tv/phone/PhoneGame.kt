@@ -205,9 +205,10 @@ fun PhoneGame(m: Match, state: UiState, vm: AppViewModel, onBack: () -> Unit, on
             }
             Text(league?.name ?: "", color = Muted, fontSize = 14.sp)
         }
-        player(if (landscape) Modifier.fillMaxSize() else if (wide) Modifier.fillMaxWidth().height(64.dp) else Modifier.fillMaxWidth().aspectRatio(16f / 9f))
+        player(if (landscape) Modifier.fillMaxSize() else if (wide) Modifier.fillMaxWidth().height(56.dp) else Modifier.fillMaxWidth().aspectRatio(16f / 9f))
         if (!landscape) LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = bottom + 16.dp)) {
-            item {
+            // Sideways at the end, the band above already names the game: the room goes to the two rows.
+            if (!(wide && ended)) item {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(dev.highlights.tv.ui.versus(m, "–"), fontFamily = Scoreboard, fontWeight = FontWeight.ExtraBold, fontSize = 28.sp,
                         color = Color.White, lineHeight = 30.sp)
@@ -238,7 +239,7 @@ private fun PhoneEnd(m: Match, rows: List<dev.highlights.tv.ui.EndRow>, counting
         while (left > 0) { delay(1_000); left-- }
         go(first)
     }
-    Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.padding(top = if (wide) 6.dp else 12.dp), verticalArrangement = Arrangement.spacedBy(if (wide) 6.dp else 8.dp)) {
         if (rows.isEmpty()) Text(stringResource(R.string.end_all_today), color = Muted, fontSize = 15.sp, modifier = Modifier.padding(16.dp))
         rows.forEach { (sameDay, cards) ->
             Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
