@@ -48,7 +48,10 @@ button{font:inherit;color:inherit}
 .pinno{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accbg);color:var(--accfg);font-size:12px;font-weight:700;margin-right:4px}
 .st{white-space:nowrap;font-size:12px;border-radius:99px;padding:0 7px;border:1px solid var(--line);margin-left:4px}.st.todo{border-color:var(--red);color:var(--red)}
 .re{font-size:13px;color:var(--mut);margin-top:4px}
-.add{margin-top:auto;padding-top:8px}
+/* The field follows the last note; on a wide screen the notes stay in view while the page scrolls (the user, 23 Dec 2026: the field sat at the very bottom, far from the capture). */
+.add{margin-top:10px}
+/* The list of marks scrolls in its own column too: a long list no longer makes the page longer than the capture. */
+@media(min-width:1001px){.notes,.side{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto}}
 .add textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);padding:8px;min-height:72px;resize:vertical}
 .add .row{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap}
 .btn{background:var(--accbg);color:var(--accfg);border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;min-height:40px}.btn:disabled{opacity:.5}
