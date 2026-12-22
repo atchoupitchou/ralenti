@@ -57,7 +57,7 @@ back games best_for_you fav_length leagues loading no_highlights not_in
 order_title phone_leagues_h
 retry settings tab_all tab_short tab_extended tab_condensed your_leagues next
 versions_n fmt_short fmt_extended fmt_condensed today yesterday just_now
-hours_ago days_ago player_other_version nowhere available_in latam intl len_short len_extended
+hours_ago days_ago player_other_version player_other_version_named player_other_version_same nowhere available_in latam intl len_short len_extended
 len_condensed what_short what_extended what_condensed sport_football sport_basketball sport_rugby
 feed_error tab_about player_loading
 vpn_title vpn_headline vpn_per_month vpn_long_plan vpn_devices vpn_unlimited vpn_countries vpn_refund

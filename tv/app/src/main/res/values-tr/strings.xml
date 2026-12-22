@@ -180,6 +180,8 @@
         <item quantity="other">+%1$d sürüm</item>
     </plurals>
     <string name="player_other_version">Burada izlenemez: başka bir sürüm</string>
+    <string name="player_other_version_named">%1$s burada oynatılamıyor · yerine %2$s</string>
+    <string name="player_other_version_same">Bu sürüm burada oynatılamıyor · %1$s kanalından bir başkası</string>
     <string name="update_short">Güncelle</string>
     <string name="update_title">Ralenti %1$s çıktı</string>
     <string name="update_current">Sende %1$s sürümü var. Ayarların korunur.</string>

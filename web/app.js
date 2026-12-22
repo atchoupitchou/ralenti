@@ -682,10 +682,10 @@
     e.className = "show act";
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { e.className = ""; }, 5000);
   }
-  function toast(msg) {
+  function toast(msg, ms) {
     var e = document.getElementById("toast");
     e.textContent = msg; e.className = "show";
-    clearTimeout(toastTimer); toastTimer = setTimeout(function () { e.className = ""; }, 3500);
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { e.className = ""; }, ms || 3500);
   }
 
   // ---------- Router ----------
@@ -2353,6 +2353,13 @@
     if (!tvOff() && player.current && player.current.id === id) refused(150); else markFailed(id, 150);
     return true;
   }
+  /** « Serie A ne joue pas ici · DAZN FR à la place »: the refused channel and the one that takes over, by their short
+   *  names; one channel for both, « une autre de DAZN FR »; a name missing, the plain line (gold_standard and UX, 22 Dec 2026). */
+  function replacedText(from, to) {
+    var a = source(from.src), b = source(to.src), an = a.short || a.name, bn = b.short || b.name;
+    if (!an || !bn) return t("player_other_version");
+    return from.src === to.src || an === bn ? t("player_other_version_same", bn) : t("player_other_version_named", an, bn);
+  }
   /** YouTube refused the current version here (2 bad id, 5 HTML5, 100 gone, 101/150/153 not embeddable or blocked). */
   function refused(code) {
     var v = player.current;
@@ -2362,7 +2369,7 @@
       var o = player.list[i];
       if (o.id !== v.id && triable(o) && availableIn(o, prefs.country) !== false) { next = o; break; }
     }
-    if (next) { toast(t("player_other_version")); switchTo(next); }
+    if (next) { toast(replacedText(v, next), 5000); switchTo(next); }
     else { showPoster(null, v, code === 101 || code === 150 ? t("web_only_yt", source(v.src).name) : t("web_none_here"), code === 101 || code === 150); renderGameSide(); }
   }
 
