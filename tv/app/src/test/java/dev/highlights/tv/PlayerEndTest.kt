@@ -64,4 +64,12 @@ class PlayerEndTest {
         assertEquals("Italien", languageName("it", null))
         assertEquals("Xx", languageName("xx", "Xx"))
     }
+
+    @Test fun aReplacedVersionNamesItsChannels() {
+        val dazn = dev.highlights.tv.data.SourceInfo(name = "DAZN France", short = "DAZN FR", country = "FR")
+        val serie = dev.highlights.tv.data.SourceInfo(name = "Serie A", country = "IT")
+        assertEquals(listOf("Serie A", "DAZN FR"), dev.highlights.tv.ui.otherVersionNames(serie, dazn))
+        assertEquals(listOf("Serie A"), dev.highlights.tv.ui.otherVersionNames(serie, serie))
+        assertEquals(emptyList<String>(), dev.highlights.tv.ui.otherVersionNames(null, dazn))
+    }
 }

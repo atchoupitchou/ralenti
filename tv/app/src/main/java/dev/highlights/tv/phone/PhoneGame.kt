@@ -151,7 +151,8 @@ fun PhoneGame(m: Match, state: UiState, vm: AppViewModel, onBack: () -> Unit, on
         val other = ranked.firstOrNull { it.id != v.id && it.availableIn(state.country) != false && vm.embed.shouldTry(it) }
         if (other != null) {
             currentId = other.id
-            Toast.makeText(ctx, R.string.player_other_version, Toast.LENGTH_SHORT).show()
+            Toast.makeText(ctx, dev.highlights.tv.ui.otherVersionText(ctx, feed?.sources?.get(v.src),
+                feed?.sources?.get(other.src)), Toast.LENGTH_LONG).show()
         } else {
             val name = feed?.sources?.get(v.src)?.name  // the same words as the match pages and /web (UX)
             Toast.makeText(ctx, if (name != null) ctx.getString(R.string.player_fallback, name)

@@ -241,7 +241,8 @@ fun App(vm: AppViewModel) {
                                         .firstOrNull { it.id != v.id && it.availableIn(state.country) != false && vm.embed.shouldTry(it) }
                                     if (other != null) {
                                         stack = stack.dropLast(1) + Screen.Player(m.id, other.id)
-                                        Toast.makeText(ctx, R.string.player_other_version, Toast.LENGTH_SHORT).show()
+                                        Toast.makeText(ctx, otherVersionText(ctx, state.feed?.sources?.get(v.src),
+                                            state.feed?.sources?.get(other.src)), Toast.LENGTH_LONG).show()
                                     } else {
                                         pop()
                                         // The same words as the match pages and /web (UX, the user 14 Dec 2026)
@@ -289,6 +290,26 @@ fun App(vm: AppViewModel) {
  * A highlight's language in the app's own (« Anglais », not « English »: UX's read of the player's list, 22 Dec 2026),
  * else as the feed names it.
  */
+/** What the two sources of a replaced version are called on screen: [refused, shown], or one name when both are the
+ *  same channel, or nothing when a name is missing. */
+internal fun otherVersionNames(from: dev.highlights.tv.data.SourceInfo?, to: dev.highlights.tv.data.SourceInfo?): List<String> {
+    val a = from?.let { it.short ?: it.name }?.takeIf { it.isNotBlank() } ?: return emptyList()
+    val b = to?.let { it.short ?: it.name }?.takeIf { it.isNotBlank() } ?: return emptyList()
+    return if (a == b) listOf(b) else listOf(a, b)
+}
+
+/** The version the viewer chose does not play here and another one starts: the message names both channels, so that
+ *  a change of language is no surprise (gold_standard and UX, 22 Dec 2026). */
+internal fun otherVersionText(ctx: android.content.Context, from: dev.highlights.tv.data.SourceInfo?,
+                              to: dev.highlights.tv.data.SourceInfo?): String {
+    val n = otherVersionNames(from, to)
+    return when (n.size) {
+        2 -> ctx.getString(R.string.player_other_version_named, n[0], n[1])
+        1 -> ctx.getString(R.string.player_other_version_same, n[0])
+        else -> ctx.getString(R.string.player_other_version)
+    }
+}
+
 internal fun languageName(code: String, fallback: String?): String {
     val here = java.util.Locale.getDefault()
     val name = java.util.Locale.forLanguageTag(code).getDisplayLanguage(here)

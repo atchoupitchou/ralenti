@@ -181,6 +181,8 @@
         <item quantity="other">+%1$d versiones</item>
     </plurals>
     <string name="player_other_version">No disponible aquí: otra versión</string>
+    <string name="player_other_version_named">%1$s no se reproduce aquí · %2$s en su lugar</string>
+    <string name="player_other_version_same">Esta versión no se reproduce aquí · otra de %1$s</string>
     <string name="update_short">Actualizar</string>
     <string name="update_title">Ralenti %1$s está disponible</string>
     <string name="update_current">Tienes la versión %1$s. Se conservan tus ajustes.</string>
