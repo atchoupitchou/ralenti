@@ -594,11 +594,17 @@ internal data class EndRow(val sameDay: Boolean, val cards: List<EndCard>)
  */
 internal fun endRows(sameDay: List<EndCard>, notToMiss: List<EndCard>): List<EndRow> {
     val first = sameDay.take(END_CARDS)
-    val second = notToMiss.filter { c -> first.none { it.match.id == c.match.id } }.take(END_CARDS)
+    // Two games of one league at most among the four (UX, 23 Dec 2026: the NBA, which plays every night, took five
+    // of the first six), then the next of another league; a viewer of one league alone still gets four.
+    val rest = notToMiss.filter { c -> first.none { it.match.id == c.match.id } }
+    val perLeague = mutableMapOf<String, Int>()
+    val mixed = rest.filter { c -> perLeague.merge(c.match.league, 1, Int::plus)!! <= END_PER_LEAGUE }
+    val second = (mixed + rest.filter { it !in mixed }).take(END_CARDS)
     return listOf(EndRow(true, first), EndRow(false, second)).filter { it.cards.isNotEmpty() }
 }
 
 private const val END_CARDS = 4
+private const val END_PER_LEAGUE = 2
 
 /**
  * Covers YouTube's end screen (suggestions, sometimes spoilers) with ours: the games of the same day, the first one

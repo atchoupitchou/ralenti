@@ -32,6 +32,13 @@ class PlayerEndTest {
         assertEquals(emptyList<Any>(), endRows(emptyList(), emptyList()))
     }
 
+    @Test fun `not to miss, two games of one league at most, unless there is nothing else`() {
+        fun of(id: String, league: String) = EndCard(Match(id, league, "A", "B", 0L, emptyList()), video, league)
+        val nba = (1..5).map { of("n$it", "nba") }
+        assertEquals(listOf("n1", "n2", "e1", "s1"), endRows(emptyList(), nba + of("e1", "epl") + of("s1", "seriea"))[0].cards.map { it.match.id })
+        assertEquals(listOf("n1", "n2", "e1", "n3"), endRows(emptyList(), nba + of("e1", "epl"))[0].cards.map { it.match.id })
+    }
+
     @Test fun `the same day, the league just watched, then the followed ones, then the others`() {
         val games = listOf(Match("o", "nba", "A", "B", 0L, emptyList()), Match("f", "epl", "A", "B", 0L, emptyList()), match("s"))
         assertEquals(listOf("s", "f", "o"), endSameDay(games, "seriea") { it.league == "epl" }.map { it.id })
