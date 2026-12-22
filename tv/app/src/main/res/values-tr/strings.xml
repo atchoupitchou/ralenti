@@ -155,7 +155,7 @@
     <string name="player_keys_pill">OK aç · ◀ ▶ diğer ayar · ▲ zaman çubuğuna dön</string>
     <string name="player_keys_list">▲ ▼ seç · OK uygula · Geri kapat</string>
     <string name="quality_this_video">Yalnızca bu video için</string>
-    <string name="player_stutter">Görüntü takılıyor mu? ▲ ile YouTube oynatıcısına geç</string>
+    <string name="player_stutter">Takılıyor mu? ▲ bu videoyu YouTube\'da açar</string>
     <string name="player_fallback">%1$s isteğiyle YouTube’da açılır…</string>
     <string name="player_opening">YouTube açılıyor…</string>
     <string name="up_next">Sıradaki</string>
@@ -389,4 +389,8 @@
     <string name="end_most_watched">En çok izlenenler</string>
     <string name="end_most_watched_h">bu hafta, liglerinde</string>
     <string name="end_keys">OK izle · Geri maça dön</string>
+    <string name="keep_youtube_title">Oynatıcı olarak YouTube kalsın mı?</string>
+    <string name="keep_youtube_body">Sonraki videolar YouTube uygulamasında açılır. Ayarlardan değiştirebilirsin.</string>
+    <string name="keep_youtube_yes">Evet, YouTube</string>
+    <string name="keep_youtube_no">Hayır, Ralenti\'de kal</string>
 </resources>

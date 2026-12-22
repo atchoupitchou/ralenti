@@ -154,7 +154,7 @@
     <string name="player_keys_pill">OK 開啟 · ◀ ▶ 其他設定 · ▲ 回到時間軸</string>
     <string name="player_keys_list">▲ ▼ 選擇 · OK 套用 · 返回 關閉</string>
     <string name="quality_this_video">僅限這部影片</string>
-    <string name="player_stutter">畫面卡頓嗎？▲ 改用 YouTube 播放器</string>
+    <string name="player_stutter">畫面卡頓嗎？▲ 用 YouTube 開啟這部影片</string>
     <string name="player_fallback">應 %1$s 要求，在 YouTube 開啟…</string>
     <string name="player_opening">正在開啟 YouTube…</string>
     <string name="up_next">接著播放</string>
@@ -382,4 +382,8 @@
     <string name="end_most_watched">最多人看</string>
     <string name="end_most_watched_h">本週，你關注的聯賽</string>
     <string name="end_keys">OK 觀看 · 返回 回到比賽</string>
+    <string name="keep_youtube_title">要繼續用 YouTube 播放嗎？</string>
+    <string name="keep_youtube_body">之後的影片會用 YouTube app 開啟。可在設定中更改。</string>
+    <string name="keep_youtube_yes">是，用 YouTube</string>
+    <string name="keep_youtube_no">否，留在 Ralenti</string>
 </resources>

@@ -151,7 +151,7 @@
     <string name="player_keys_pill">OK mở · ◀ ▶ cài đặt khác · ▲ quay lại thanh thời gian</string>
     <string name="player_keys_list">▲ ▼ chọn · OK áp dụng · Quay lại để đóng</string>
     <string name="quality_this_video">Chỉ cho video này</string>
-    <string name="player_stutter">Hình bị giật? ▲ để chuyển sang trình phát YouTube</string>
+    <string name="player_stutter">Video bị giật? ▲ mở video này trong YouTube</string>
     <string name="player_fallback">Mở trong YouTube theo yêu cầu của %1$s…</string>
     <string name="player_opening">Đang mở YouTube…</string>
     <string name="up_next">Tiếp theo</string>
@@ -381,4 +381,8 @@
     <string name="end_most_watched">Xem nhiều nhất</string>
     <string name="end_most_watched_h">tuần này, trong các giải của bạn</string>
     <string name="end_keys">OK xem · Quay lại trận đấu</string>
+    <string name="keep_youtube_title">Giữ YouTube làm trình phát?</string>
+    <string name="keep_youtube_body">Các video tiếp theo sẽ mở trong ứng dụng YouTube. Có thể đổi trong phần cài đặt.</string>
+    <string name="keep_youtube_yes">Có, YouTube</string>
+    <string name="keep_youtube_no">Không, ở lại Ralenti</string>
 </resources>

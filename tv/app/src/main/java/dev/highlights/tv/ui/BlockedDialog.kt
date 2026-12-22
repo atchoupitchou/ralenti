@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.ui.res.stringResource
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -74,6 +76,31 @@ fun BlockedDialog(video: Video, country: String?, vpnOn: Boolean, others: Boolea
                 Button(onClick = onPlayAnyway, colors = buttonColors(primary = dev.highlights.tv.STORE && !others),
                     modifier = if (dev.highlights.tv.STORE && !others) Modifier.focusRequester(focus) else Modifier) {
                     Label(R.string.play_anyway, bold = dev.highlights.tv.STORE && !others)
+                }
+            }
+        }
+    }
+}
+
+/**
+ * After the stutter offer sent one video to the YouTube app: should YouTube stay the player? Asked apart, and found
+ * on the way back (the user, 22 Dec 2026). The focus starts on No: nothing changes by a stray OK.
+ */
+@Composable
+fun KeepYoutubeDialog(onYes: () -> Unit, onNo: () -> Unit) {
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
+    Dialog(onDismissRequest = onNo) {
+        Column(Modifier.width(720.dp).background(Panel, RoundedCornerShape(20.dp)).padding(32.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(stringResource(R.string.keep_youtube_title).caps(), fontFamily = Condensed, fontSize = 26.sp, color = Color.White)
+            Text(stringResource(R.string.keep_youtube_body), color = Muted, fontSize = 15.sp)
+            Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Button(onClick = onNo, modifier = Modifier.focusRequester(focus), colors = buttonColors(primary = true)) {
+                    Text(stringResource(R.string.keep_youtube_no), fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false)
+                }
+                Button(onClick = onYes, colors = buttonColors()) {
+                    Text(stringResource(R.string.keep_youtube_yes), maxLines = 1, softWrap = false)
                 }
             }
         }

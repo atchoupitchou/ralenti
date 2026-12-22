@@ -151,7 +151,7 @@
     <string name="player_keys_pill">OK เปิด · ◀ ▶ การตั้งค่าอื่น · ▲ กลับไปที่แถบเวลา</string>
     <string name="player_keys_list">▲ ▼ เลือก · OK ใช้ · ย้อนกลับ ปิด</string>
     <string name="quality_this_video">เฉพาะวิดีโอนี้</string>
-    <string name="player_stutter">ภาพกระตุกใช่ไหม ▲ เพื่อเปลี่ยนไปใช้ตัวเล่น YouTube</string>
+    <string name="player_stutter">ภาพกระตุกใช่ไหม ▲ เปิดวิดีโอนี้ใน YouTube</string>
     <string name="player_fallback">เปิดใน YouTube ตามคำขอของ %1$s…</string>
     <string name="player_opening">กำลังเปิด YouTube…</string>
     <string name="up_next">ถัดไป</string>
@@ -381,4 +381,8 @@
     <string name="end_most_watched">ดูมากที่สุด</string>
     <string name="end_most_watched_h">สัปดาห์นี้ ในลีกของคุณ</string>
     <string name="end_keys">OK ดู · ย้อนกลับ กลับไปที่แมตช์</string>
+    <string name="keep_youtube_title">ใช้ YouTube เป็นเครื่องเล่นต่อไปไหม</string>
+    <string name="keep_youtube_body">วิดีโอถัดไปจะเปิดในแอป YouTube เปลี่ยนได้ในการตั้งค่า</string>
+    <string name="keep_youtube_yes">ใช่ ใช้ YouTube</string>
+    <string name="keep_youtube_no">ไม่ ใช้ Ralenti ต่อ</string>
 </resources>

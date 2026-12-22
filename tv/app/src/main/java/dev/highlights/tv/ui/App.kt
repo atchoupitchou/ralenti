@@ -67,6 +67,8 @@ fun App(vm: AppViewModel) {
     // Back from a new app language: still in Settings › Language.
     var stack by remember { mutableStateOf(if (dev.highlights.tv.data.AppLanguage.reopen) listOf(Screen.Home, Screen.Settings) else listOf<Screen>(Screen.Home)) }
     var blocked by remember { mutableStateOf<Pair<Match, Video>?>(null) }
+    // The stutter offer just sent a video to the YouTube app: the question waits for the way back.
+    var keepYoutube by remember { mutableStateOf(false) }
     var lastMatchId by remember { mutableStateOf<String?>(null) }
     val holder = rememberSaveableStateHolder()
 
@@ -213,12 +215,13 @@ fun App(vm: AppViewModel) {
                         }
                         PlayerScreen(m, v, state.feed?.sources?.get(v.src),
                             quality = state.prefs.quality,
-                            // Stutter: offered three times at most, where YouTube's app can take over; taking it
-                            // makes YouTube the player from then on (Settings › Lecteur undoes it).
+                            // Stutter: offered three times at most, where YouTube's app can take over. Taking it opens
+                            // this video only in YouTube (the user, 22 Dec 2026: « oui, ▲ = cette vidéo seulement »);
+                            // a separate question, found on the way back, asks whether YouTube stays the player.
                             stutterOffer = !dev.highlights.tv.STORE && state.prefs.stutterOffers < 3 && Launcher.youtubeInstalled(ctx),
                             onStutter = { took ->
                                 if (took) {
-                                    vm.updatePrefs { it.copy(player = "youtube") }
+                                    keepYoutube = true
                                     pop()
                                     Launcher.play(ctx, v.id, "youtube", account = true)
                                 } else vm.updatePrefs { it.copy(stutterOffers = it.stutterOffers + 1) }
@@ -267,6 +270,9 @@ fun App(vm: AppViewModel) {
                     }
                 }
             }
+            if (keepYoutube) KeepYoutubeDialog(
+                onYes = { keepYoutube = false; vm.updatePrefs { it.copy(player = "youtube") } },
+                onNo = { keepYoutube = false })
             blocked?.let { (m, v) ->
                 BlockedDialog(
                     video = v, country = state.country, vpnOn = state.vpnOn,

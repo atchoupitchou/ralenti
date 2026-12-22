@@ -157,7 +157,7 @@
     <string name="player_keys_pill">OK open · ◀ ▶ other settings · ▲ back to the timeline</string>
     <string name="player_keys_list">▲ ▼ choose · OK apply · Back close</string>
     <string name="quality_this_video">For this video only</string>
-    <string name="player_stutter">Stuttering picture? ▲ switches to the YouTube player</string>
+    <string name="player_stutter">Stuttering? ▲ opens this video in YouTube</string>
     <string name="player_fallback">Opens in YouTube, at %1$s’s request…</string>
     <string name="player_opening">Opening YouTube…</string>
     <string name="up_next">Up next</string>
@@ -393,4 +393,8 @@
     <string name="end_most_watched">Most watched</string>
     <string name="end_most_watched_h">this week, in your leagues</string>
     <string name="end_keys">OK watch · Back to the game</string>
+    <string name="keep_youtube_title">Keep YouTube as the player?</string>
+    <string name="keep_youtube_body">The next videos would open in the YouTube app. You can change this in Settings.</string>
+    <string name="keep_youtube_yes">Yes, YouTube</string>
+    <string name="keep_youtube_no">No, stay in Ralenti</string>
 </resources>
