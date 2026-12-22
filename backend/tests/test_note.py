@@ -7,7 +7,8 @@ from highlights import note
 def test_football_goalless_and_one_sided_games_stay_low():
     assert note.football((0, 0)) == 0
     assert note.football((1, 0)) == 0
-    assert note.football((4, 0), half=(2, 0)) == 1  # many goals, no turn
+    assert note.football((4, 0), half=(2, 0)) == 0  # many goals, no contest
+    assert note.football((3, 1)) == 1 and note.football((1, 5)) == 1  # six goals one way: no more than a 4-2
 
 
 def test_football_turns_count_more_than_goals():

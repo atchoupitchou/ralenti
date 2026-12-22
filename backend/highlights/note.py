@@ -3,7 +3,7 @@ the user, 22 Dec 2026: « buts et retournements, sinon les vues »). The apps ra
 rater » by it. The score itself never leaves the database: the note says a game is lively, not who won.
 
 - Football: the goals, and above all the turns — a goal that levels, a lead that changes hands, a goal after the
-  85th minute that changes the result, a shoot-out. From the goals' minutes when the organiser gives them
+  85th minute that changes the result, a shoot-out; a win by three goals or more without a turn loses a step. From the goals' minutes when the organiser gives them
   (org_details), else from half-time and full-time (fd_matches), else from the final score alone.
 - The NBA and the NFL: how close it ended, the lead changing hands from one quarter to the next, overtime.
 - No free score (MMA, rugby, the leagues read from the titles, the NHL for now): the video's views against the
@@ -13,7 +13,7 @@ Each rule gives points on its own scale; the note is then the game's rank among 
 (UX, 23 Dec 2026: the views gave a 3 to one game in three, half-time scores to one in forty — « la méthode
 diffère, pas le match »): the top tenth at 3, the next quarter at 2, the next 30 % at 1 (SHARES). In a scored
 game's rank the views count for a third (BILL): the week's big game moves up. A game under
-its rule's floor (a goalless draw, fewer views than usual) stays at 0 whatever its rank, and a league with fewer
+its rule's floor (a goalless draw, fewer views than its channel's median) stays at 0 whatever its rank, and a league with fewer
 than MIN_LEAGUE games keeps the rule's own steps.
 """
 from __future__ import annotations
@@ -27,6 +27,7 @@ AGES = (86400, 3 * 86400, 7 * 86400)  # a video's age class: the first day, thre
 MIN_CHANNEL = 5  # a channel's median needs as many videos of that age
 QUARTERS = {"nba": (3, 6, 10), "nfl": (3, 8, 14)}  # the final gap worth 3, 2, 1
 SHARES = (0.10, 0.35, 0.65)  # of a league's games: above the first a 3, the second a 2, the third a 1
+WHOLE = 40 * 60  # seconds: a longer video is the whole game, not highlights
 BILL = 1 / 3  # the weight of the views in a scored game's place
 MIN_LEAGUE = 10  # fewer games of one rule in a league: the rule's own steps
 
@@ -76,7 +77,9 @@ def football_points(final: tuple[int, int], half: tuple[int, int] | None = None,
                 levels, turns = max(levels, 1), 1
         elif half and half[0] == half[1] and half[0]:
             levels = max(levels, 1)
-    return min(total, 6) * 0.5 + levels + turns * 1.5 + min(late, 1) + (1.5 if pens else 0)
+    # Three goals apart or more and never level again: goals without a contest, a step less (UX, 23 Dec 2026).
+    one_sided = abs(final[0] - final[1]) >= 3 and not levels and not turns
+    return min(total, 6) * 0.5 + levels + turns * 1.5 + min(late, 1) + (1.5 if pens else 0) - (1.5 if one_sided else 0)
 
 
 def quarters(q: list, gaps: tuple[int, int, int]) -> int:
@@ -100,6 +103,10 @@ def quarters_points(q: list, gaps: tuple[int, int, int]) -> float:
 
 def by_views(ratio: float) -> int:
     return 3 if ratio >= 3 else 2 if ratio >= 1.8 else 1 if ratio >= 1.2 else 0
+
+
+def _highlights(m: dict) -> list:
+    return [v for v in m["videos"] if v.get("views") and (v.get("dur") or 0) <= WHOLE]
 
 
 def _age(seconds: int) -> int:
@@ -152,11 +159,15 @@ def _scores(db: sqlite3.Connection) -> dict:
 def annotate(db: sqlite3.Connection, matches: list[dict], fx_of: dict, football_leagues: set, now: int) -> None:
     """Sets "note" (1 to 3; none is 0) on each game. fx_of: game id -> its fixture's id (build.group_matches)."""
     scores = _scores(db)
+    # A video's views count against the median of its channel's videos of the same league and age (a channel's
+    # rugby is not measured against its football), else of the channel's at that age. A whole game (WHOLE) is
+    # another audience than the highlights': left out (UX, 23 Dec 2026: a « JOGO COMPLETO » lifted a 6-0).
     by_channel: dict = {}
     for m in matches:
-        for v in m["videos"]:
-            if v.get("views"):
-                by_channel.setdefault((v["src"], _age(now - v["published"])), []).append(v["views"])
+        for v in _highlights(m):
+            age = _age(now - v["published"])
+            by_channel.setdefault((v["src"], age), []).append(v["views"])
+            by_channel.setdefault((v["src"], age, m["league"]), []).append(v["views"])
     medians = {k: statistics.median(vs) for k, vs in by_channel.items() if len(vs) >= MIN_CHANNEL}
     groups: dict = {}  # (league, rule) -> [[points, floor, the rule's own note, views against the channel's, game]]
     for m in matches:
@@ -166,14 +177,18 @@ def annotate(db: sqlite3.Connection, matches: list[dict], fx_of: dict, football_
             n = scores.get(fx)
             if n is None and isinstance(fx, str) and fx.split(":", 1)[-1].isdigit():
                 n = scores.get(int(fx.split(":", 1)[-1])) if m["league"] in ("uel", "uecl", "unl") else None
-        ratios = [v["views"] / medians[k] for v in m["videos"]
-                  if v.get("views") and medians.get(k := (v["src"], _age(now - v["published"])))]
+        ratios = []
+        for v in _highlights(m):
+            age = _age(now - v["published"])
+            median = medians.get((v["src"], age, m["league"])) or medians.get((v["src"], age))
+            if median:
+                ratios.append(v["views"] / median)
         seen = max(ratios) if ratios else None
         if n is not None:
             own = min(3, int(n[0])) if m["league"] in QUARTERS else _grade(n[0])
             groups.setdefault((m["league"], "score"), []).append([n[0], n[1], own, seen, m])
         elif seen is not None:
-            groups.setdefault((m["league"], "views"), []).append([seen, 1.2, by_views(seen), seen, m])
+            groups.setdefault((m["league"], "views"), []).append([seen, 1, by_views(seen), seen, m])
     for (_, rule), games in groups.items():
         if len(games) < MIN_LEAGUE:
             for points, floor, own, _, m in games:
