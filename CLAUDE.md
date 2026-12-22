@@ -99,14 +99,16 @@ tab), and whoever restarts an agent updates the Address row.
 
 ## Shared machine (12 GB RAM)
 
-- One Android emulator at a time, and it belongs to the Android side. Build with
-  `./gradlew --no-daemon` and run slow builds in an `hc` terminal.
+- No Android or Tizen emulator and no heavy Android build on debian-vitry any more (the user, 22 Dec 2026:
+  « tu peux mettre à jour le CLAUDE.md »; emulators, SDK images and Gradle cache were removed on 22 Dec to free the
+  disk): they run on omarchy, through forge (20 GB RAM: several emulators at once if a task needs it, still one
+  heavy task at a time by default). Here remain signing (JDK 17, apksigner), adb to the TVs and quick checks.
 - The web side tests in a headless browser, not in the emulator.
 - The UX agent looks at the web app in a headless browser and at Android TV on the real devices
   (the Philips TV and the Fire TV Stick, through adb, after checking nobody is watching), never in
   the emulator: it asks the Android side for emulator screenshots when it needs them.
-- Toolchains: JDK 17 at `~/.local/opt/jdk17`, Android SDK at `~/Android/Sdk`, AVDs under
-  `~/.config/.android/avd` (set `ANDROID_AVD_HOME`), Node at `~/.local/opt/node`.
+- Toolchains here: JDK 17 at `~/.local/opt/jdk17`, Android SDK at `~/Android/Sdk` (build-tools 35.0.0 and
+  platform-tools only), Node at `~/.local/opt/node`. Emulators, system images and AVDs live on omarchy (forge).
 
 ## Keys and secrets
 
