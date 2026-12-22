@@ -79,3 +79,12 @@ de l'argent sur Google Play (ce n'est pas le cas de Ralenti).
 - Account type : https://support.google.com/googleplay/android-developer/answer/13634885
 - Android device verification : https://support.google.com/googleplay/android-developer/answer/14316361
 - Testing requirements : https://support.google.com/googleplay/android-developer/answer/14151465
+
+## Sans téléphone Android (22 déc.)
+L'utilisateur n'a ni téléphone ni tablette Android à lui. D'après l'aide (answer/14316361) :
+l'appareil n'est exigé qu'avant de rendre une appli disponible ; il doit être physique, non rooté,
+Android 10 ou plus ; un émulateur, une VM ou une télé Android ne comptent pas (l'appli Play
+Console n'existe que pour téléphone, tablette et ordinateur) ; un même appareil peut vérifier
+plusieurs comptes. Les étapes 1 à 8 se font donc avant Noël, l'étape 9 en janvier, avec
+l'appareil d'un proche (gratuit) ou un téléphone d'occasion (environ 40 à 80 €). Un appareil du
+travail seulement avec l'accord de l'employeur : déconseillé.
