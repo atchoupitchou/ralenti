@@ -102,3 +102,21 @@ Ce que cela veut dire :
 
 Les trois questions sont tranchées. Prochaine étape : les maquettes d'ux, puis le choix de
 l'utilisateur, puis la construction par android et web.
+
+## Maquettes et confiance (22-23 déc.)
+- **Maquettes d'ux :** `ux/maquettes/video-suivante/`. L'utilisateur y a répondu, relayé par ux :
+  - pas de marque par carte ;
+  - la carte suivante se lance seule au bout de 8 s sur téléphone, comme à la télé.
+- **Le titre de la rangée 2 :** l'utilisateur, ses mots : « plutôt que "plein de rebondissements"
+  qui est un terme peu usité, je mettrais juste "à ne pas rater" ». Il s'écrit dans les huit
+  langues de l'appli.
+- **Les scores visibles hors mode sans spoilers :** pas pour l'instant. Ils ne couvrent que deux
+  tiers des matchs, et ce serait le seul endroit de l'appli à en montrer. Ce sera une étude à part
+  si l'utilisateur la veut.
+- **23 déc., l'utilisateur, à « je confie le travail à android et web sur cette base, et on
+  publie dès ton bon ? » :** « OUI ».
+  - **android (t1q) :** la note de rebondissements calculée par le robot, puis ajoutée au flux
+    sans le score ; l'écran sur Android TV et sur téléphone.
+  - **web (t17) :** l'écran sur /tv et /web.
+  - **Publication :** dès le bon de l'utilisateur, avec le lecteur à deux lignes, après l'essai
+    d'ux sur les télés.
