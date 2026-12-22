@@ -203,3 +203,10 @@ commits attendent le bon de l'utilisateur.
   matchs le lendemain sur chrome. tu as déjà la liste des matchs passés et du calendrier. on reste
   en mode index ». Seule omarchy (forge) lit lnb.fr, une fois par jour. debian-vitry prend la page
   chez forge et pousse le fichier. L'avis contraire de périmètre est dépassé.
+- **Recul réparé (7a610c20) :** pendant deux passages, le flux n'a montré que 10 matchs de Betclic
+  Élite sur 31. Le flux gardait les 4 dernières journées, et les matchs qui n'ont pas de numéro de
+  journée n'étaient plus comptés. Betclic Élite et Pro League comptent désormais par semaines.
+  Contrôle de périmètre sur le flux en ligne (22 déc. au soir) : Nations Championship 24, Top 14 28,
+  Champions Cup 24, Challenge Cup 18, V.League 27, Thai League 25, Pro League 36, Grèce 28 (27 avec
+  coup d'envoi), Betclic Élite 31 (10 avec coup d'envoi), Liga MX 23. Mêmes chiffres qu'android,
+  aucun autre recul.
