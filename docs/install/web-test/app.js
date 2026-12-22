@@ -1981,7 +1981,15 @@
       var pk = pick(x);
       if (pk) top.push([x, pk, endNote(x), Math.max.apply(null, x.videos.map(function (y) { return y.views || 0; })), i]);
     });
-    top = top.sort(function (p, q) { return q[2] - p[2] || q[3] - p[3] || p[4] - q[4]; }).slice(0, 4);
+    top.sort(function (p, q) { return q[2] - p[2] || q[3] - p[3] || p[4] - q[4]; });
+    // At most two games of one league among the four, then the next of another league; with nothing else (one league
+    // followed), the row is still filled up to four (android and UX, 23 Dec 2026: a rule of the row, not of the note).
+    var perLeague = {}, kept = [], rest = [];
+    top.forEach(function (g) {
+      var k = g[0].league;
+      if (kept.length < 4 && (perLeague[k] || 0) < 2) { perLeague[k] = (perLeague[k] || 0) + 1; kept.push(g); } else rest.push(g);
+    });
+    top = kept.concat(rest).slice(0, 4);
     return { next: same[0] || null,
       list: [[t("end_same_day"), dayLabel(when(m)), same], [t("end_not_to_miss"), t("end_most_watched_h"), top]].filter(function (r) { return r[2].length; }) };
   }
