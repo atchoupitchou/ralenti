@@ -8,8 +8,13 @@ to its mark, so two dates can be compared.
 
     carnet ajouter FILE.png --repere "Barre du lecteur" --appareil "Fire TV Stick" --edition "Android TV" \\
                             --version 0.28.0-test.3 --par android
-    carnet prendre --page URL [--taille 1920x1080] [--attendre 1500]  --repere … --appareil … --edition … --version … --par …
-    carnet prendre --adb SERIAL                                        --repere … (the same five)
+    carnet prendre --page URL [--comme tv|ordi|tel] [--attendre 1500]  --repere … --edition … --par …
+    carnet prendre --adb SERIAL --appareil "Fire TV Stick"             --repere … --edition … --par …
+
+« prendre » reads the version on what it captures (the page's own number and build, the installed package's on a TV):
+a version typed by hand makes the history lie (UX, 22 Dec 2026). --version is for « ajouter », and for a page that
+states none. A page is opened as the device it is meant for: /tv as a Samsung TV, 1920 × 1080 (a computer is sent
+to /web, and that capture would compare nothing); the device's name says what was imitated.
     carnet repondre NOTE "texte" --par web [--fait]     an agent's answer under the user's note
     carnet relever      the user's new notes, read from the private bucket and handed to the orchestrator (cron, 5 min)
     carnet publier      sends the page and the index again
@@ -56,6 +61,12 @@ SITE = "https://admin.ralenti.app/carnet.html"
 EDITIONS = ["Android TV", "Play", "la référence privée", "/tv", "/web", "site"]
 AGENTS = ["android", "web", "ux", "perimetre", "orchestre", "gold_standard"]
 OURS = "app.ralenti"  # every edition's package starts with it
+# How a page is opened: the device's name in the notebook, the screen, the identity sent.
+AS = {"tv": ("navigateur, comme une télé Samsung 1920 × 1080", "1920x1080",
+             "Mozilla/5.0 (SMART-TV; LINUX; Tizen 8.0) AppleWebKit/537.36 (KHTML, like Gecko) 108.0.5359.1/8.0 TV Safari/537.36"),
+      "ordi": ("navigateur, comme un ordinateur 1440 × 900", "1440x900", ""),
+      "tel": ("navigateur, comme un téléphone 390 × 844", "390x844",
+              "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1")}
 TYPES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp"}
 
 
@@ -65,7 +76,7 @@ def say(*a):
 
 def slug(text: str) -> str:
     s = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
-    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:60] or "x"
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:80] or "x"
 
 
 def load() -> dict:
@@ -196,9 +207,24 @@ def take(a) -> pathlib.Path:
     tmp.mkdir(parents=True, exist_ok=True)
     out = tmp / "prise.png"
     if a.page:
-        w, h = (a.taille or "1920x1080").lower().split("x")
-        node("page", a.page, out, w, h, a.attendre)
+        how = a.comme or ("tv" if a.edition == "/tv" else "ordi")
+        if a.edition == "/tv" and how != "tv":
+            sys.exit("carnet: a /tv capture is taken as a TV (--comme tv): another device is sent to /web")
+        name, size, ua = AS[how]
+        w, h = size.split("x")
+        got = node("page", a.page, out, w, h, a.attendre, ua)
+        if a.edition in ("/tv", "/web") and not re.search(r"/%s(-test)?/" % a.edition[1:], got.get("url", "")):
+            sys.exit("carnet: the page ended at %s, which is not %s (nothing filed)" % (got.get("url", "?"), a.edition))
+        a.appareil = a.appareil or name
+        read = " ".join(x for x in (got.get("version"), got.get("build")) if x)
+        if read:
+            channel = re.search(r"/((?:tv|web)(?:-test)?)/", got["url"])
+            a.version = ((("/" + channel.group(1) + " ") if channel else "") + read).strip()
+        elif not a.version:
+            sys.exit("carnet: this page states no version: give --version (the site's commit, for instance)")
         return out
+    if not a.appareil:
+        sys.exit("carnet: --appareil names the TV (« Fire TV Stick », « Philips »)")
     serial, ours = a.adb, False
     if ":" in serial and serial.encode() not in adb("devices").stdout:
         adb("connect", serial)
@@ -208,6 +234,12 @@ def take(a) -> pathlib.Path:
         m = re.search(r"mCurrentFocus=.*?\s([\w.]+)/", focus)
         if not m or not m.group(1).startswith(OURS):
             sys.exit("carnet: Ralenti is not in the foreground on %s (nothing captured: another screen could show an account)" % serial)
+        pkg = adb("shell", "dumpsys", "package", m.group(1), serial=serial).stdout.decode(errors="replace")
+        v = re.search(r"versionName=(\S+)", pkg)
+        if v:
+            a.version = v.group(1)
+        elif not a.version:
+            sys.exit("carnet: the version of %s could not be read: give --version" % m.group(1))
         png = adb("exec-out", "screencap", "-p", serial=serial).stdout
         if not png.startswith(b"\x89PNG"):
             sys.exit("carnet: no picture from " + serial)
@@ -304,11 +336,11 @@ def main():
     p = argparse.ArgumentParser(prog="carnet", description="Le carnet de captures de l'admin.")
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    def filing(q):
+    def filing(q, taken=False):
         q.add_argument("--repere", required=True, help="l'écran, ex. « Barre du lecteur »")
-        q.add_argument("--appareil", required=True, help="ex. « Fire TV Stick », « Philips », « navigateur sans écran »")
+        q.add_argument("--appareil", required=not taken, help="ex. « Fire TV Stick », « Philips » ; pour une page, dit par --comme")
         q.add_argument("--edition", required=True, help=" | ".join(EDITIONS))
-        q.add_argument("--version", required=True, help="ex. 0.28.0-test.3, ou « /tv-test 8bf9281f »")
+        q.add_argument("--version", required=not taken, help="ex. 0.28.0-test.3 ; « prendre » la lit sur ce qu'il capture")
         q.add_argument("--par", required=True, help=" | ".join(AGENTS))
 
     q = sub.add_parser("ajouter", help="range une image déjà prise")
@@ -318,9 +350,9 @@ def main():
     g = q.add_mutually_exclusive_group(required=True)
     g.add_argument("--page", help="adresse d'une page")
     g.add_argument("--adb", help="numéro ou adresse:port de l'appareil")
-    q.add_argument("--taille", help="pour une page : 1920x1080 par défaut")
+    q.add_argument("--comme", choices=sorted(AS), help="pour une page : l'appareil imité (tv pour /tv, sinon ordi)")
     q.add_argument("--attendre", default="1500", help="pour une page : attente en ms avant la capture")
-    filing(q)
+    filing(q, taken=True)
     q = sub.add_parser("repondre", help="la réponse d'un agent sous une note")
     q.add_argument("note")
     q.add_argument("texte")

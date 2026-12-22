@@ -1,12 +1,13 @@
 // The notebook's two picture jobs, done by the headless browser already on the machine (no image library to install):
 //   node carnet_shot.js webp IN.png OUT.webp [WIDTH]         a WebP copy, WIDTH wide at most (1920)
-//   node carnet_shot.js page URL OUT.png WIDTH HEIGHT WAIT   a page's screenshot after WAIT ms
-// Prints one JSON line: {"w":…, "h":…} (the written picture's size). Called by carnet.py.
+//   node carnet_shot.js page URL OUT.png WIDTH HEIGHT WAIT [USER-AGENT]   a page's screenshot after WAIT ms
+// Prints one JSON line: {"w":…, "h":…} (the written picture's size) and, for a page, where it ended (a computer is
+// sent from /tv to /web) and the version it shows of itself. Called by carnet.py.
 const { chromium } = require("playwright-core");
 const fs = require("fs");
 
 (async () => {
-  const [mode, a, b, c, d, e] = process.argv.slice(2);
+  const [mode, a, b, c, d, e, ua] = process.argv.slice(2);
   const browser = await chromium.launch();
   try {
     if (mode === "webp") {
@@ -28,11 +29,15 @@ const fs = require("fs");
       console.log(JSON.stringify({ w: out.w, h: out.h }));
     } else if (mode === "page") {
       const w = +(c || 1920), h = +(d || 1080);
-      const page = await browser.newPage({ viewport: { width: w, height: h } });
+      const page = await browser.newPage(Object.assign({ viewport: { width: w, height: h }, locale: "fr-FR", timezoneId: "Europe/Paris" }, ua ? { userAgent: ua } : {}));
       await page.goto(a, { waitUntil: "load", timeout: 45000 });
       await page.waitForTimeout(+(e || 1500));
       await page.screenshot({ path: b });
-      console.log(JSON.stringify({ w, h }));
+      const said = await page.evaluate(() => {
+        const js = [...document.scripts].map((s) => (s.getAttribute("src") || "").match(/app\.js\?v=([0-9a-f]{6,12})/)).find(Boolean);
+        return { version: typeof window.RALENTI_VERSION === "string" ? window.RALENTI_VERSION : "", build: js ? js[1] : "" };
+      });
+      console.log(JSON.stringify({ w, h, url: page.url(), version: said.version, build: said.build }));
     } else {
       throw new Error("mode: webp or page");
     }

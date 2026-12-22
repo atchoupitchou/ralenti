@@ -20,6 +20,9 @@ button{font:inherit;color:inherit}
 .flt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .chip{border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:13px;color:var(--mut);background:none;cursor:pointer;min-height:32px}
 .chip.on{background:var(--accbg);color:var(--accfg);border-color:var(--accbg)}.chip:disabled{opacity:.5;cursor:default}
+.fold{display:none;width:100%;text-align:left;background:none;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:14.5px;font-weight:600;cursor:pointer;min-height:44px}
+.fold span{font-weight:400;color:var(--mut)}.fold i{font-style:normal;float:right;color:var(--mut)}
+@media(max-width:1000px){.fold{display:block}.side.shut .flt,.side.shut h3,.side.shut #reps{display:none}.side:not(.shut) .fold{margin-bottom:10px}}
 .rep{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:9px 10px;cursor:pointer;margin:2px 0}
 .rep:hover{background:color-mix(in srgb,var(--acc) 8%,transparent)}.rep.on{background:color-mix(in srgb,var(--acc) 16%,transparent)}
 .rep b{display:block;font-size:14.5px}.rep span{font-size:13px;color:var(--mut)}
@@ -43,7 +46,7 @@ button{font:inherit;color:inherit}
 .n.hi{outline:2px solid var(--acc)}.n.else{opacity:.7}
 .n header{font-size:12.5px;color:var(--mut);margin-bottom:2px;white-space:normal}.n header b{color:var(--fg)}
 .pinno{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accbg);color:var(--accfg);font-size:12px;font-weight:700;margin-right:4px}
-.st{font-size:12px;border-radius:99px;padding:0 7px;border:1px solid var(--line);margin-left:4px}.st.todo{border-color:var(--red);color:var(--red)}
+.st{white-space:nowrap;font-size:12px;border-radius:99px;padding:0 7px;border:1px solid var(--line);margin-left:4px}.st.todo{border-color:var(--red);color:var(--red)}
 .re{font-size:13px;color:var(--mut);margin-top:4px}
 .add{margin-top:auto;padding-top:8px}
 .add textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);padding:8px;min-height:72px;resize:vertical}
@@ -59,7 +62,7 @@ button:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid va
 </style></head><body>
 <div class="top"><b>Ralenti · admin</b><a href="./#decider">À décider</a><a href="./#route">Feuille de route</a><a href="./#audience">Audience</a><a href="./#robot">Robot</a><a href="./#index">Index</a><a href="./#porte">Porte</a><a class="on" href="carnet.html">Carnet</a><span class="r" id="made"></span></div>
 <div class="cols" id="cols">
- <div class="side"><div class="flt" id="flt"></div><h3>Repères</h3><div id="reps"></div></div>
+ <div class="side shut" id="side"><button class="fold" id="fold" aria-expanded="false"></button><div class="flt" id="flt"></div><h3>Repères</h3><div id="reps"></div></div>
  <div class="main">
   <div class="meta" id="meta"></div>
   <div class="tools"><button class="chip" id="cmp">Comparer avec la précédente</button><button class="chip" id="pinmode">Épingler une note</button><button class="chip" id="pins">Masquer les épingles</button></div>
@@ -71,7 +74,7 @@ button:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid va
   <h3 id="nh">Notes</h3>
   <div id="nl"></div>
   <div class="add">
-   <textarea id="txt" maxlength="2000" placeholder="Écrire une note sur cette capture. « Épingler une note » puis un clic sur l'image l'attache à un endroit."></textarea>
+   <textarea id="txt" maxlength="2000" placeholder="Écrire une note sur cette capture"></textarea>
    <div class="row"><button class="btn" id="send">Envoyer à l'orchestre</button><span class="eg" id="hint"></span></div>
   </div>
  </div>
@@ -102,14 +105,22 @@ button:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid va
     return all.concat(wait.filter(function (n) { return n.mark === m.id; }));
   }
   function todo(n) { return n.state !== "fait"; }
-  function go(id, shot) { cur = id; ix = null; cmp = false; sel = null; draft = null; pinning = false; var m = mark(); if (m && shot) m.shots.forEach(function (s, i) { if (s.id === shot) ix = i; }); draw(); }
+  function go(id, shot) { $("side").classList.add("shut"); cur = id; ix = null; cmp = false; sel = null; draft = null; pinning = false; var m = mark(); if (m && shot) m.shots.forEach(function (s, i) { if (s.id === shot) ix = i; }); draw(); }
 
   function draw() {
     var eds = ["Toutes"]; D.marks.forEach(function (m) { if (eds.indexOf(m.edition) < 0) eds.push(m.edition); });
     $("flt").textContent = "";
     if (eds.length > 2) eds.forEach(function (e) { $("flt").appendChild(el("button", { class: "chip" + (e === ed ? " on" : ""), text: e, onclick: function () { ed = e; ix = null; sel = null; draft = null; draw(); } })); });
     var vis = D.marks.filter(function (m) { return ed === "Toutes" || m.edition === ed; });
-    if (!vis.some(function (m) { return m.id === cur; })) { cur = vis[0] ? vis[0].id : null; ix = null; }
+    if (!vis.some(function (m) { return m.id === cur; })) {  // the mark with the most notes to do, else the latest capture
+      var best = vis[0], most = 0; vis.forEach(function (m) { var t = notesOf(m).filter(todo).length; if (t > most) { most = t; best = m; } });
+      cur = best ? best.id : null; ix = null;
+    }
+    var now = mark(), shut = $("side").classList.contains("shut");
+    $("fold").textContent = ""; $("fold").setAttribute("aria-expanded", String(!shut));
+    $("fold").appendChild(el("i", { text: shut ? "▾" : "▴" }));
+    $("fold").appendChild(document.createTextNode(now ? now.name + " " : "Repères "));
+    $("fold").appendChild(el("span", { text: now ? "· " + now.edition + " · " + vis.length + " repère" + (vis.length > 1 ? "s" : "") : "" }));
     $("reps").textContent = "";
     vis.forEach(function (m) {
       var t = notesOf(m).filter(todo).length;
@@ -171,13 +182,13 @@ button:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid va
     here.forEach(function (n, i) {
       var box = el("div", { class: "n" + (sel === n.id ? " hi" : ""), onclick: function () { sel = n.id; draw(); } },
         el("header", null, n.pin ? el("span", { class: "pinno", text: i + 1 }) : null, el("b", { text: n.who || "toi" }), " · " + when(n.at, true),
-          el("span", { class: "st" + (todo(n) ? " todo" : ""), text: n.local ? "envoyée, relevée sous 5 min" : todo(n) ? "à faire" : "fait" })), n.text);
+          el("span", { class: "st" + (todo(n) ? " todo" : ""), text: n.local ? "envoyée" : todo(n) ? "à faire" : "fait" })), n.text);
       (n.replies || []).forEach(function (r) { box.appendChild(el("div", { class: "re", text: "↳ " + r.by + ", " + when(r.at, true) + " : " + r.text })); });
       $("nl").appendChild(box);
     });
     if (!here.length) $("nl").appendChild(el("p", { class: "eg", text: "Pas encore de note sur cette capture." }));
     $("hint").className = "eg" + (fail ? " bad" : "");
-    $("hint").textContent = fail || (draft ? "Épingle posée sur la capture" : "Sans épingle : note sur toute la capture");
+    $("hint").textContent = fail || (draft ? "Épingle posée : la note s'attache à cet endroit." : "Sans épingle, la note porte sur toute la capture. « Épingler une note », puis un clic sur l'image, l'attache à un endroit.");
     $("send").disabled = sending;
   }
 
@@ -191,6 +202,7 @@ button:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid va
     document.body.appendChild(box);
   }
 
+  $("fold").onclick = function () { $("side").classList.toggle("shut"); draw(); };
   $("cmp").onclick = function () { cmp = !cmp; draw(); };
   $("pins").onclick = function () { showPins = !showPins; draw(); };
   $("pinmode").onclick = function () { pinning = !pinning; showPins = true; draw(); };
