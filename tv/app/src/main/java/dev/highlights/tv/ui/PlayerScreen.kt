@@ -613,10 +613,15 @@ private fun EndScreen(match: Match, rows: List<EndRow>, row: Int, col: Int, coun
             Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 cards.forEachIndexed { c, card ->
                     val on = r == row && c == col
-                    Column(Modifier.weight(1f).height(118.dp)
+                    Column(Modifier.weight(1f).height(150.dp)
                         .then(if (on) Modifier.border(2.dp, Color.White, RoundedCornerShape(10.dp)) else Modifier)
                         .background(if (on) Accent else Color.White.copy(alpha = 0.08f), RoundedCornerShape(10.dp))
                         .padding(horizontal = 14.dp, vertical = 12.dp)) {
+                        // The two crests, as /tv's cards: read from afar, and never a score (a fight has names alone).
+                        if (card.match.event == null) Row(Modifier.padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Crest(card.match.home, 30.dp, dev.highlights.tv.data.Badges.of(card.match, 0))
+                            Crest(card.match.away, 30.dp, dev.highlights.tv.data.Badges.of(card.match, 1))
+                        }
                         Text(versus(card.match, "–"), fontFamily = Condensed, fontSize = 21.sp, lineHeight = 24.sp, maxLines = 2,
                             overflow = TextOverflow.Ellipsis, color = if (on) OnAccent else Color.White, modifier = Modifier.weight(1f))
                         Row(verticalAlignment = Alignment.CenterVertically) {
