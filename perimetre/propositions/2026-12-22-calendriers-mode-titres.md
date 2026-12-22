@@ -156,3 +156,16 @@ index** ; restent en titres la Pro League, l'Argentine (mi-janvier) et la Coupe 
 Date de la décision LNB corrigée en 22 déc. dans le code (0a9b5fb8) ; le message de c113def1
 garde « 23 Dec ». **Six commits** attendent le bon : 515bc3fe, c91faffb, a4f9a38b, 38427a8d,
 c113def1, 0a9b5fb8.
+
+### Pro League belge : source datée trouvée (22 déc. 2026, question de l'utilisateur)
+Question de l'utilisateur, mot pour mot : « il faut ajouter le championnat belge non ? ».
+- **proleague.be, sans navigateur :** `/jpl-kalender` liste la journée en cours ; chaque page de
+  match (`/wedstrijden/…`) porte les matchs de la journée avec jour, heure UTC, état et score, et
+  les 5 derniers matchs de chaque club. Deux lectures par jour, matchs gardés au fil des jours.
+- **Conditions :** robots.txt interdit `/api/`, `/preview/`, `/_next/`, pas le reste. Pas de
+  conditions d'utilisation, seulement une politique de confidentialité et une politique de cookies ;
+  « All rights reserved » en pied de page.
+- **Écartés :** la page rendue dans un navigateur, qui appelle `/api/` ; rbfa.be, qui refuse les
+  robots ; Wikipédia fr et nl, qui n'ont que des tableaux sans dates.
+- **Supposé :** la page passe à la journée suivante après la journée jouée. Attend l'avis de
+  l'utilisateur.
