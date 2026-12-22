@@ -31,7 +31,14 @@ tab), and whoever restarts an agent updates the Address row.
   page to see the whole project. The other agents tell it with `hc send` when a step starts or ends,
   and as soon as the user gives them a decision directly (what was decided, in the user's words).
   It follows up on stalled work and on dates that come due, and reminds the user of decisions they
-  owe, a few at a time. It writes no code, decides nothing, publishes nothing, and does not hand out
+  owe. Each question to the user carries a number from 1 to 20 (the user, 22 Dec 2026: « chaque
+  question posée a un chiffre de 1 à 20 »): the number stays until the user has answered and the
+  subject is closed; a freed number is reused (the lowest free one); with 20 open, none is opened
+  before one closes. Only what waits for the user's decision takes a number; each question stands on
+  its own, with its context and a recommendation; the open ones are listed in a table at the end of
+  the message and in the roadmap. The orchestrator says when it closes one; the user closes one
+  with « laisse tomber N ». « QN? » from the user means he wants more on the subject: the
+  orchestrator files a capture in the admin (the notebook) that he can view and comment. It writes no code, decides nothing, publishes nothing, and does not hand out
   work: scope hands out product work, UX its findings, main releases.
 - The user's feedback inbox (the user, 21 Dec 2026: « ajoute à CLAUDE.md ton rôle de tri ») is a
   Telegram bot read by a relay on debian-vitry that hands each message to the orchestrator (text, or
@@ -66,8 +73,16 @@ tab), and whoever restarts an agent updates the Address row.
   what needs RAM, disk or computing power: heavy builds (unsigned APK + short SHA-256), page and emulator captures,
   measurements, work on big files. One heavy task at a time, with a queue it keeps. The user wants android to hand it its
   heavy work as often as it can (« beaucoup de travail passe par lui et c'est souvent lui que j'attends »). It decides
-  nothing and publishes nothing; no key ever reaches it (signing stays on debian-vitry); it knows nothing of the Gold
-  Standard and never connects to the TVs. The orchestrator started it, so it ends if the orchestrator's terminal ends.
+  nothing and publishes nothing; no key ever reaches it (signing stays on debian-vitry); it may film, and drive with
+  key presses, the TVs of the apartment (Fire TV Stick, Philips), whatever the edition of the app, public or
+  private (the user, 22 Dec 2026: « j'autorise forge à faire des captures vidéos depuis sur la firetv ou la
+  philips (bien entendu, à condition que l'appartement ne soit pas loué en airbnb) »; « oui, forge peut filmer
+  quelque soit l'édition »; « oui » to the key presses). Rules: only when `appart-libre HH:MM` (command on
+  debian-vitry, answer by homelab: oui / non / doute, never the calendar link) says « oui »; « doute » means ask the
+  user, « non » means never. One adb connection per TV, kept by forge with a lock; the others disconnect first or
+  go through it. TV muted, state restored. No capture where one of the user's accounts shows, no app installed or
+  removed without being asked, the code and keys of the private reference never touched. A film of a private
+  edition goes only to the agent that asked, never to a public repository. The orchestrator started it, so it ends if the orchestrator's terminal ends.
 - Releases, version numbers and pushes of the feed or site happen from `main` only: web commits
   site changes on its branch, main merges and publishes them, then purges Cloudflare.
   Exception (the user, 20 Dec 2026: « oui », to « web publie le site seul, après ton oui »): changes that touch only
