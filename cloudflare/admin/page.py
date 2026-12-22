@@ -523,6 +523,85 @@ def door(data: dict, today: dt.date) -> str:
             '<p class="note">Un compte seulement : ni adresse IP ni identité demandées ou gardées. Jours en heure UTC.</p>')
 
 
+def md_inline(s: str) -> str:
+    """One line of a study: escaped first, then **bold**, `code` and [text](https://…) links only."""
+    s = e(s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    return re.sub(r"\[([^\]]+)\]\((https://[^)\s]+)\)", r'<a href="\2" rel="noopener noreferrer" target="_blank">\1</a>', s)
+
+
+def md_html(md: str) -> str:
+    """A study's simple Markdown (titles, paragraphs, « - » lists, « | » tables), with no HTML of its own let through."""
+    out, para, items, rows = [], [], [], []
+
+    def flush():
+        if para:
+            out.append("<p>" + md_inline(" ".join(para)) + "</p>")
+        if items:
+            out.append("<ul>" + "".join("<li>" + md_inline(i) + "</li>" for i in items) + "</ul>")
+        if rows:
+            body = [r for r in rows if not all(re.fullmatch(r":?-{2,}:?", c) for c in r)]
+            head = body.pop(0) if len(body) < len(rows) and body else None
+            out.append('<div class="tw"><table>' + ("<thead><tr>" + "".join("<th>" + md_inline(c) + "</th>" for c in head) + "</tr></thead>" if head else "")
+                       + "<tbody>" + "".join("<tr>" + "".join("<td>" + md_inline(c) + "</td>" for c in r) + "</tr>" for r in body) + "</tbody></table></div>")
+        para.clear(), items.clear(), rows.clear()
+
+    for line in md.split("\n"):
+        t = line.strip()
+        h = re.match(r"(#{1,4})\s+(.*)", t)
+        if not t:
+            flush()
+        elif h:
+            flush()
+            out.append("<h%d>%s</h%d>" % (4 if len(h.group(1)) <= 2 else 5, md_inline(h.group(2)), 4 if len(h.group(1)) <= 2 else 5))
+        elif t.startswith("|"):
+            if para or items:
+                flush()
+            rows.append([c.strip() for c in t.strip("|").split("|")])
+        elif re.match(r"[-*]\s+", t):
+            if para or rows:
+                flush()
+            items.append(re.sub(r"^[-*]\s+", "", t))
+        elif items and line.startswith(" "):  # a list line that goes on
+            items[-1] += " " + t
+        else:
+            if items or rows:
+                flush()
+            para.append(t)
+    flush()
+    return "".join(out)
+
+
+def studies(data: dict, today: dt.date) -> tuple:
+    """Scope's three studies (the user, 23 Dec 2026), kept true every two days: one card each, its date, what it says
+    today and what changed, the whole text folded. Returns the cards and how many are late or missing."""
+    got = data.get("studies")
+    if got is None:
+        return '<div class="card"><div class="note">Les études n’ont pas pu être lues.</div></div>', 0
+    cards, late = "", 0
+    for s in got:
+        if s.get("missing"):
+            late += 1
+            cards += f'<div class="card etu"><h3 class="calm">{e(s["title"])}</h3><div class="note">Pas encore déposée par le périmètre.</div></div>'
+            continue
+        try:
+            d = dt.date.fromisoformat(s.get("maj") or s["file_day"])
+        except ValueError:
+            d = dt.date.fromisoformat(s["file_day"])
+        age = (today - d).days
+        old = age > 2
+        late += old
+        when = "mise à jour " + ("aujourd’hui" if age <= 0 else "hier" if age == 1 else "le " + day_s(d))
+        cards += (f'<div class="card etu"><h3 class="calm">{e(s["title"])}</h3>'
+                  f'<div class="st {"bad" if old else "ok"}">{when}{" · en retard (tous les 2 jours)" if old else ""}</div>'
+                  + (f'<p class="sum">{md_inline(s["summary"])}</p>' if s.get("summary") else "")
+                  + (f'<div class="note">Depuis la fois d’avant : {md_inline(s["change"])}</div>' if s.get("change") else "")
+                  + (f'<details><summary class="more">Lire l’étude</summary><div class="md">{md_html(s["body"])}</div></details>' if s.get("body") else "")
+                  + "</div>")
+    return '<div class="grid three etus">' + cards + "</div>", late
+
+
 def render(data: dict) -> str:
     made = dt.datetime.fromisoformat(data["made"])
     today = made.astimezone(PARIS).date()
@@ -536,12 +615,14 @@ def render(data: dict) -> str:
     dbl = len((data.get("index") or {}).get("cup_doubles") or [])
     if dbl:  # the alert comes first: it is a wrong name on a public page
         index_nav = "%d club%s confondu%s" % (dbl, "s" if dbl > 1 else "", "s" if dbl > 1 else "") + (" · " + index_nav if ghosts else "")
+    stu_html, stu_late = studies(data, today)
     errors = data.get("errors") or {}
     err = ('<p class="note bad">Sources en panne à cette mise à jour : ' + e(" ; ".join(errors)) + ".</p>") if errors else ""
     local = made.astimezone(PARIS)  # the script below writes the reader's own hour
     return PAGE.replace("$ICONS", ICONS).replace("$MADE_ISO", data["made"]).replace("$MADE", f"{day_s(local.date())}, {local.hour} h {local.minute:02d}") \
         .replace("$DEC_N", str(dec_n)).replace("$OLDEST", days_s(oldest)).replace("$LATE", ("%d en retard" % late_n) if late_n else "à jour") \
         .replace("$DECIDE", dec_html).replace("$ROADMAP", road_html).replace("$AUDIENCE", audience(data, today)).replace("$ROBOT", robot(data, today)).replace("$DOOR", door(data, today)).replace("$INDEX_SUB", index_sub).replace("$INDEX_NAV", index_nav).replace("$INDEX", index_html) \
+        .replace("$STUDIES", stu_html).replace("$STU_NAV", ("%d en retard" % stu_late) if stu_late else "") \
         .replace("$ERRORS", err).replace("$ROAD_AT", road_at(road))
 
 
@@ -656,6 +737,13 @@ svg.sp{width:100%;height:84px;display:block;margin-top:8px}
 .light .idx h3 em.ok{color:#4A6B00}.light .idx h3 em.bad{color:#B3261E}
 .dur .v small{display:block;margin:5px 0 0}
 .note{font-size:12px;color:#8a9b91;margin-top:6px}.note.bad{color:#ff9d8a}
+.etu{display:flex;flex-direction:column}.etu h3.calm{line-height:1.25;margin-bottom:2px}.etu .sum{margin:8px 0 0;font-size:15px}.etu details{margin-top:auto;padding-top:10px}
+.etus .etu:has(details[open]){grid-column:1/-1}
+.md{font-size:15px;line-height:1.5;max-width:78ch;overflow-wrap:anywhere}.md h4{font-size:17px;margin:18px 0 4px}.md h5{font-size:14px;margin:14px 0 2px;text-transform:uppercase;letter-spacing:.06em;color:#9fb0a6}
+.md p{margin:8px 0}.md ul{margin:8px 0;padding-left:20px}.md li{margin:3px 0}.md a{color:#b9f100}.md code{font-size:13px;background:#1d2b25;border-radius:4px;padding:1px 4px}
+.md .tw{overflow-x:auto;margin:10px 0}.md table{border-collapse:collapse;font-size:14px;min-width:min(100%,420px)}
+.md th,.md td{text-align:left;vertical-align:top;padding:6px 14px 6px 0;border-top:1px solid #22322a}.md thead th{border-top:0;font-size:12px;color:#9fb0a6;font-weight:700}
+.light .md h5,.light .md thead th{color:#55635B}.light .md a{color:#4A6B00}.light .md code{background:#ECF0E9}.light .md th,.light .md td{border-top-color:#E4E8E0}
 @media(min-width:900px){.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}.four{grid-template-columns:repeat(4,1fr)}.dec{grid-template-columns:1fr 1fr 1fr}}
 .tg{width:40px;height:40px;border-radius:50%;border:1px solid #26342d;background:#131f1a;color:#e8efe9;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .tg svg{width:18px;height:18px}.tg .sun{display:none}
@@ -702,7 +790,7 @@ svg.sp{width:100%;height:84px;display:block;margin-top:8px}
 <div class="ad">
 <div class="top"><h1>Ralenti <small>admin</small></h1><div class="right"><div class="maj" id="maj" data-made="$MADE_ISO">Mis à jour <b id="ago">…</b> · <span id="at">$MADE</span></div>
 <button class="tg" id="tg" type="button" aria-label="Passer au thème clair"><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></div>
-<nav class="jump"><a href="#decider">À décider <b>$DEC_N</b></a><a href="#route">Feuille de route <b>$LATE</b></a><a href="#audience">Audience</a><a href="#robot">Robot</a><a href="#index">Index <b>$INDEX_NAV</b></a><a href="#porte">Porte</a><a href="carnet.html">Carnet</a></nav>
+<nav class="jump"><a href="#decider">À décider <b>$DEC_N</b></a><a href="#route">Feuille de route <b>$LATE</b></a><a href="#audience">Audience</a><a href="#robot">Robot</a><a href="#index">Index <b>$INDEX_NAV</b></a><a href="#etudes">Études <b>$STU_NAV</b></a><a href="#porte">Porte</a><a href="carnet.html">Carnet</a></nav>
 
 <h2 id="decider">À décider <span>$DEC_N sujets t’attendent, le plus ancien depuis $OLDEST</span></h2>
 $DECIDE
@@ -718,6 +806,9 @@ $ROBOT
 
 <h2 id="index">Index des matchs <span>$INDEX_SUB</span></h2>
 $INDEX
+
+<h2 id="etudes">Études <span>tenues par le périmètre, tous les 2 jours</span></h2>
+$STUDIES
 
 <h2 id="porte">Porte <span>les tentatives sur admin.ralenti.app</span></h2>
 $DOOR

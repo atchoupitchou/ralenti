@@ -318,6 +318,35 @@ def index() -> dict:
 
 # ---------- The roadmap ----------
 
+# Scope's periodic studies (the user, 23 Dec 2026: « j'aimerais que périmètre mette à jour l'admin avec les études que
+# je lui demande périodiquement […] tous les 2 jours »). Scope leaves three Markdown files here, outside the repository:
+# the admin's data never passes through it. Four header lines (titre, maj, resume, change), an empty line, the text.
+STUDIES_DIR = HOME / ".local/share/ralenti/etudes"
+STUDIES = [("cout-humain", "Coût humain hypothétique du projet"), ("cout-tokens", "Coût en tokens"),
+           ("chances-reussite", "Chances de réussite (jalon audience)")]
+
+
+def studies() -> list:
+    out = []
+    for key, title in STUDIES:
+        f = STUDIES_DIR / (key + ".md")
+        if not f.exists():
+            out.append({"key": key, "title": title, "missing": True})
+            continue
+        head, _, body = f.read_text(encoding="utf-8", errors="replace")[:300_000].replace("\r\n", "\n").partition("\n\n")
+        got = {"key": key, "title": title, "body": body.strip(),
+               "file_day": dt.datetime.fromtimestamp(f.stat().st_mtime).date().isoformat()}
+        for line in head.split("\n"):
+            k, sep, v = line.partition(":")
+            if sep and k.strip().lower() in ("titre", "maj", "resume", "change"):
+                got[{"titre": "title", "maj": "maj", "resume": "summary", "change": "change"}[k.strip().lower()]] = v.strip()[:400]
+            elif line.strip():  # not a header: the file has none, all of it is the text
+                got["body"] = (head + "\n\n" + body).strip()
+                break
+        out.append(got)
+    return out
+
+
 def cells(line: str) -> list:
     return [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
 
@@ -443,6 +472,7 @@ def main(argv: list):
             "crawler": attempt("crawler", crawler),
             "roadmap": attempt("roadmap", lambda: roadmap(today)),
             "index": attempt("index", index),
+            "studies": attempt("studies", studies),
             "errors": errors}
     html = page(data)
     if out:
