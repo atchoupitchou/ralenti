@@ -389,4 +389,7 @@
     <string name="player_stutter_leaves">畫面卡頓嗎？▲ 在 YouTube 觀看（會離開 Ralenti）</string>
     <string name="player_slow_youtube">載入很久嗎？▲ 用 YouTube 開啟這部影片</string>
     <string name="player_slow_leaves">載入很久嗎？▲ 在 YouTube 觀看（會離開 Ralenti）</string>
+    <string name="end_not_to_miss">不容錯過</string>
+    <string name="end_all_today">今天就到這裡</string>
+    <string name="end_replay">↻ 重看</string>
 </resources>

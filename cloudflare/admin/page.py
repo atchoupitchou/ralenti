@@ -138,7 +138,7 @@ def roadmap(road: dict, today: dt.date) -> tuple:
         title = row.get("Titre") or short(row.get("Sujet", ""))
         lh += (f'<div class="l"><b>{e(title)}</b><em>{days_s((today - due).days)} de retard</em>'
                f'<small>prévu {day_s(due)} · {e(plain(row.get("Qui", "")))}</small></div>')
-    late_html = f'<div class="card late"><h3>⚠ En retard · {len(late)}</h3>{lh}</div>' if late else '<div class="card"><h3 class="calm">Rien en retard</h3><div class="note">Aucune échéance passée dans « En cours » ni « Prévu ».</div></div>'
+    late_html = f'<div class="card late"><h3>⚠ En retard · {len(late)}</h3><div class="lates">{lh}</div></div>' if late else '<div class="card"><h3 class="calm">Rien en retard</h3><div class="note">Aucune échéance passée dans « En cours » ni « Prévu ».</div></div>'
     dated, undated, running = [], [], 0
     for s in road.get("sections", []):
         if s["title"].startswith("Fait") or s["title"].lower().startswith("en attente") or "Sujet" not in s["columns"]:
@@ -153,24 +153,29 @@ def roadmap(road: dict, today: dt.date) -> tuple:
             elif not m:
                 undated.append((title, plain(row.get("Qui", "")), plain(row.get("Quand", "") or row.get("État", ""))))
     dated.sort()
-    def frieze(rows) -> str:
-        out, month = "", None
+    def frieze(rows) -> list:
+        """One list a month."""
+        out, month = [], None
         for d, title, who in rows:
             if (d.year, d.month) != month:
                 month = (d.year, d.month)
-                out += f'<li class="m">{MONTHS_LONG[d.month - 1]}{"" if d.year == today.year else " %d" % d.year}</li>'
-            out += f'<li><time>{DAYS[d.weekday()]} {d.day}</time><div><b>{e(title)}</b><small>{e(who)}</small></div></li>'
+                out.append(f'<li class="m">{MONTHS_LONG[d.month - 1]}{"" if d.year == today.year else " %d" % d.year}</li>')
+            out[-1] += f'<li><time>{DAYS[d.weekday()]} {d.day}</time><div><b>{e(title)}</b><small>{e(who)}</small></div></li>'
         return out
-    tl, later = frieze(dated[:8]), dated[8:]
+    # The next eight dates, three months at most: a month a column on a wide screen (UX, 22 Dec 2026).
+    months = sorted({(d.year, d.month) for d, _, _ in dated[:8]})[:3]
+    shown = [x for x in dated[:8] if (x[0].year, x[0].month) in months]
+    cols, later = frieze(shown), dated[len(shown):]
     if not dated:
-        tl = '<li class="m">Aucune date à venir dans la feuille de route</li>'
+        cols = ['<li class="m">Aucune date à venir dans la feuille de route</li>']
+    tl = '<div class="months" style="--k:%d">%s</div>' % (len(cols), "".join('<ul class="tl">%s</ul>' % c for c in cols))
     fold = ""
     if undated or later:
         label = (f"{len(later)} dates plus tard · " if later else "") + f"{running} sujets en cours · {len(undated)} sans date"
-        more = f'<ul class="tl">{frieze(later)}</ul>' if later else ""
+        more = f'<ul class="tl">{"".join(frieze(later))}</ul>' if later else ""
         fold = (f'<details class="fold"><summary class="more">{label}</summary>{more}<div class="und">'
                 + "".join(f'<div class="l"><b>{e(t)}</b><small>{e(w)}{" · " + e(q[:90]) if q else ""}</small></div>' for t, w, q in undated) + "</div></details>")
-    return (f'<div class="grid two">{late_html}<div class="card next"><h3>Prochains objectifs</h3><ul class="tl">{tl}</ul>{fold}</div></div>', len(late))
+    return (f'<div class="grid">{late_html}<div class="card next"><h3>Prochains objectifs</h3>{tl}{fold}</div></div>', len(late))
 
 
 def spark(values: list, limit: int) -> str:
@@ -266,11 +271,11 @@ def duration(runs: list, limit: int) -> str:
     first = paris(last[0]["at"])
     state = ('<span class="st warn">▲ médiane au-dessus de %s</span>' % mins(limit) if median > limit else '<span class="st ok">✓ médiane sous la limite</span>')
     longs = sum(1 for r in last if full(r))
-    note = (f'<i class="sw"></i> {longs} passage{"s" if longs > 1 else ""} long{"s" if longs > 1 else ""} : les pages de match refaites, c’est normal. ' if longs else "") + f"Le plus long : {mins(secs[-1])}."
+    note = (f'<i class="sw"></i> {longs} long{"s" if longs > 1 else ""} (pages refaites) · ' if longs else "") + f"max {mins(secs[-1])}"
     return (f'<div class="card kpi dur"><h3>Durée d’un passage</h3><div class="v">{mins(median)}<small>médiane, {len(last)} passages</small></div>'
             f'<div class="runs" style="height:{height}px"><span class="lim" style="bottom:{round(height * limit / top)}px"></span>{bars}</div>'
             f'<div class="ax"><span>{first.hour} h {first.minute:02d}</span><span>pointillé : {mins(limit)}</span><span>maintenant</span></div>{state}'
-            f'<div class="note">{note}</div></div>')
+            f'<div class="note one" title="Hachuré : un passage long, qui a refait les pages de match ; c’est normal.">{note}</div></div>')
 
 
 def robot(data: dict, today: dt.date) -> str:
@@ -420,7 +425,8 @@ def cross_block(ix: dict) -> str:
 
 
 def index_block(data: dict) -> tuple:
-    """(html, ghosts): four cards, one per way a video finds its match, then a table per way where only the leagues with
+    """(html, ghosts): a table per way a video finds its match, its count and ghosts in the title (no tiles: UX, 22 Dec
+    2026), the first on the left, the others and the sources' crossing stacked on the right; in each, only the leagues with
     a video still set aside or a ghost stay open, then the last videos set aside (UX's mock-up, ux 0738d0b0)."""
     ix = data.get("index")
     if not ix or not ix.get("leagues"):
@@ -429,7 +435,7 @@ def index_block(data: dict) -> tuple:
     for x in ix["leagues"].values():
         by.setdefault(x.get("mode"), []).append(x)
     plural = lambda k, word: "%s %s%s" % (n(k), word, "s" if k > 1 else "")
-    total, cards, tables = 0, "", ""
+    total, tables = 0, []
     for mode, title, note in MODES:
         rows = by.get(mode) or []
         if not rows:  # a way no league uses any more says nothing (calendar without index, emptied on 20 Dec 2026)
@@ -438,7 +444,7 @@ def index_block(data: dict) -> tuple:
         g = sum(x["ghosts"] for x in surveyed)
         total += g
         em = ('<em>fantômes non relevés</em>' if not surveyed else f'<em class="bad">{plural(g, "fantôme")}</em>' if g else '<em class="ok">0 fantôme</em>')
-        cards += f'<div class="card"><b>{len(rows)}</b><span>{title}</span>{em}</div>'
+        count = plural(len(rows), "compétition") if not tables else n(len(rows))  # the word once, in the first title
         hot = lambda x: x["rejected"] or x["ghosts"] or x["maybe"]
         rows.sort(key=lambda x: (-(x["ghosts"] or 0), -(x["maybe"] or 0), -x["rejected"], x["name"].lower()))
         shown, quiet = [x for x in rows if hot(x)], [x for x in rows if not hot(x)]
@@ -459,7 +465,7 @@ def index_block(data: dict) -> tuple:
             if quiet:
                 label = f'et {plural(len(quiet), "autre")} sans écartée ni fantôme' if shown else f'{plural(len(quiet), "compétition")}, sans écartée ni fantôme'
                 body += f'<details class="fold"><summary class="more">{label}</summary><table>{head}<tbody>{"".join(tr(x) for x in quiet)}</tbody></table></details>'
-        tables += f'<div class="card"><h3>{title}</h3><p class="note">{note}</p>{body}</div>'
+        tables.append(f'<div class="card"><h3>{title} · {count} · {em}</h3><p class="note">{note}</p>{body}</div>')
     rej = ix.get("rejects") or []
 
     def li(r) -> str:
@@ -491,7 +497,9 @@ def index_block(data: dict) -> tuple:
         rejected = f'<div class="card rej"><h3>Dernières vidéos écartées</h3><ul>{"".join(li(r) for r in rej[:3])}</ul>{more}</div>'
     else:
         rejected = '<div class="card rej"><h3>Dernières vidéos écartées</h3><p class="none">Aucune.</p></div>'
-    return f'{doubles_alert(ix)}<div class="idxsum">{cards}</div><div class="grid two idx">{tables}</div>{cross_block(ix)}{rejected}', total
+    right = "".join(tables[1:]) + cross_block(ix)
+    cols = (tables[0] if tables else "") + (f'<div class="col">{right}</div>' if right else "")
+    return f'{doubles_alert(ix)}<div class="grid two idx">{cols}</div>{rejected}', total
 
 
 def door(data: dict, today: dt.date) -> str:
@@ -595,7 +603,12 @@ details.fold{grid-column:1/-1}details.fold[open]>.more{border-style:solid}
 .tl time{color:#b9f100;font-weight:700;font-size:13px}
 .tl b{font-weight:600}.tl small{display:block;color:#9fb0a6;font-size:13px}
 .next details{margin-top:8px}
-.grid{display:grid;gap:10px;align-items:start}
+.grid{display:grid;gap:10px;align-items:stretch}
+.col{display:grid;gap:10px;align-content:start}.col .rej{margin-top:0}
+.lates,.months{display:grid;gap:0 28px}
+@media(min-width:900px){.lates{grid-template-columns:1fr 1fr}.lates .l:nth-child(2){border-top:0}.months{grid-template-columns:repeat(var(--k,3),minmax(0,1fr))}}
+.months .tl li.m:first-child{padding-top:2px}
+.note.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bigv{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .bigv strong{font:700 54px/1 "Big Shoulders Display",Barlow,system-ui,sans-serif;color:#fff}
 .bigv span{color:#b9c4be}
@@ -622,10 +635,7 @@ svg.sp{width:100%;height:84px;display:block;margin-top:8px}
 .note .sw{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:3px}
 .runs .lim{position:absolute;left:0;right:0;border-top:1.5px dashed #9aa79f;z-index:1}
 .ax{display:flex;justify-content:space-between;font-size:11px;opacity:.7}
-.idxsum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.idxsum .card{padding:12px 14px}.idxsum b{display:block;font-size:26px;line-height:1.1}.idxsum span{display:block;font-size:13px;opacity:.8}
-.idxsum em{font-style:normal;font-size:12px;font-weight:700;opacity:.75}.idxsum em.ok{color:#b9f100;opacity:1}.idxsum em.bad{color:#ff9d8a;opacity:1}
-@media(min-width:900px){.idxsum{grid-template-columns:repeat(4,1fr)}}
+.idx h3 em{font-style:normal}.idx h3 em.ok{color:#b9f100}.idx h3 em.bad{color:#ff9d8a}
 .idx table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px;font-variant-numeric:tabular-nums;table-layout:fixed}
 .idx thead th{width:auto}.idx thead td{width:42px;font-size:11px;opacity:.65;text-align:right;padding:0 0 4px 6px}.idx thead td:nth-child(3){width:46px}.idx thead td:nth-child(4){width:68px}.idx thead td:nth-child(5){width:60px}
 @media(max-width:600px){.idx thead td:nth-child(2){width:42px}.idx thead td:nth-child(3){width:44px}.idx thead td:nth-child(4){width:56px}.idx thead td:nth-child(5){width:60px}}
@@ -643,7 +653,7 @@ svg.sp{width:100%;height:84px;display:block;margin-top:8px}
 .light .idx p.note,.light .idx thead td{color:#55635B;opacity:1}
 .light .idx tbody th,.light .idx tbody td,.light .rej li{border-top-color:#E4E8E0}
 .light .idx .fa{background:#FDE3DD;color:#9A2A1C}
-.light .idxsum em.ok{color:#4A6B00}.light .idxsum em.bad{color:#B3261E}
+.light .idx h3 em.ok{color:#4A6B00}.light .idx h3 em.bad{color:#B3261E}
 .dur .v small{display:block;margin:5px 0 0}
 .note{font-size:12px;color:#8a9b91;margin-top:6px}.note.bad{color:#ff9d8a}
 @media(min-width:900px){.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}.four{grid-template-columns:repeat(4,1fr)}.dec{grid-template-columns:1fr 1fr 1fr}}
@@ -692,7 +702,7 @@ svg.sp{width:100%;height:84px;display:block;margin-top:8px}
 <div class="ad">
 <div class="top"><h1>Ralenti <small>admin</small></h1><div class="right"><div class="maj" id="maj" data-made="$MADE_ISO">Mis à jour <b id="ago">…</b> · <span id="at">$MADE</span></div>
 <button class="tg" id="tg" type="button" aria-label="Passer au thème clair"><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></div>
-<nav class="jump"><a href="#decider">À décider <b>$DEC_N</b></a><a href="#route">Feuille de route <b>$LATE</b></a><a href="#audience">Audience</a><a href="#robot">Robot</a><a href="#index">Index <b>$INDEX_NAV</b></a><a href="#porte">Porte</a></nav>
+<nav class="jump"><a href="#decider">À décider <b>$DEC_N</b></a><a href="#route">Feuille de route <b>$LATE</b></a><a href="#audience">Audience</a><a href="#robot">Robot</a><a href="#index">Index <b>$INDEX_NAV</b></a><a href="#porte">Porte</a><a href="carnet.html">Carnet</a></nav>
 
 <h2 id="decider">À décider <span>$DEC_N sujets t’attendent, le plus ancien depuis $OLDEST</span></h2>
 $DECIDE

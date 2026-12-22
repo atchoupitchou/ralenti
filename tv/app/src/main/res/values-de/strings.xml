@@ -399,4 +399,7 @@
     <string name="player_stutter_leaves">Ruckelt das Bild? ▲ in YouTube ansehen (verlässt Ralenti)</string>
     <string name="player_slow_youtube">Dauert es? ▲ öffnet dieses Video in YouTube</string>
     <string name="player_slow_leaves">Dauert es? ▲ in YouTube ansehen (verlässt Ralenti)</string>
+    <string name="end_not_to_miss">Nicht verpassen</string>
+    <string name="end_all_today">Das war\'s für heute</string>
+    <string name="end_replay">↻ Nochmal ansehen</string>
 </resources>

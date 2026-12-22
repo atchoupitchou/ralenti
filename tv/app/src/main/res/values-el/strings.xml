@@ -396,4 +396,7 @@
     <string name="player_stutter_leaves">Κολλάει; ▲ προβολή στο YouTube (έξοδος από το Ralenti)</string>
     <string name="player_slow_youtube">Αργεί; ▲ ανοίγει αυτό το βίντεο στο YouTube</string>
     <string name="player_slow_leaves">Αργεί; ▲ προβολή στο YouTube (έξοδος από το Ralenti)</string>
+    <string name="end_not_to_miss">Μην τα χάσεις</string>
+    <string name="end_all_today">Αυτά για σήμερα</string>
+    <string name="end_replay">↻ Ξανά</string>
 </resources>

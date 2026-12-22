@@ -1894,16 +1894,21 @@
     // Paused, OK plays (Android TV, 0.16.0-test.2).
     tvpHelp();
     if (!tvpPlaying()) tvp.ctl.classList.add("show");
-    // No picture yet: another version offered in our bar, the loading left alone; ▲ takes it.
-    var late = !tvp.started && !tvp.ended && Date.now() - tvp.at > TVP_SLOW_MS;
+    // An offer in our bar, the loading left alone, the same conduct as Android TV (android, 22 Dec 2026). No picture
+    // after 6 s: ▲ takes the game's other version that plays here (the mock-up the user validated), and only when
+    // there is none, opens this video in YouTube (« Ça tarde ? »: nobody has seen a stutter yet, UX). The player
+    // loading again in the middle for as long: ▲ opens THIS video in YouTube (the user, 22 Dec 2026: « oui, ▲ =
+    // cette vidéo seulement »). On a Samsung or LG TV that leaves Ralenti, and the texts say so. /tv has no player
+    // setting, so nothing is asked afterwards (UX, 22 Dec 2026).
+    var st3 = !!(p && p.getPlayerState && p.getPlayerState() === 3);
+    tvp.bufAt = tvp.started && st3 ? tvp.bufAt || Date.now() : 0;
+    var late = !tvp.ended
+      && (tvp.started ? !!tvp.bufAt && Date.now() - tvp.bufAt > TVP_SLOW_MS : Date.now() - tvp.at > TVP_SLOW_MS);
     if (late && !tvp.slowTo) {
-      var other = tvpVersions().filter(function (x) { return x !== tvp.v; })[0];
-      if (other) {
-        var os = source(other.src);
-        tvp.slowTo = other;
-        tvp.slow.textContent = t("player_slow", (os.short || os.name) + " · " + langOf(other));
-        tvp.ctl.classList.add("slow");
-      }
+      var other = tvp.started ? null : tvpVersions().filter(function (x) { return x !== tvp.v; })[0], os = other && source(other.src);
+      tvp.slowTo = other || "yt";
+      tvp.slow.textContent = other ? t("player_slow", (os.short || os.name) + " · " + langOf(other)) : t(tvp.started ? "player_stutter_leaves" : "player_slow_leaves");
+      tvp.ctl.classList.add("slow");
     } else if (!late && tvp.slowTo) { tvp.slowTo = null; tvp.ctl.classList.remove("slow"); }
     // The keys always reach the app: the shield takes the focus back from wherever it went.
     var sh = tvp.stage.querySelector(".shield"), ae = document.activeElement;
@@ -1987,7 +1992,7 @@
     var rows = [[t("end_same_day"), dayLabel(when(m)), same], [t("end_most_watched"), t("end_most_watched_h"), top]].filter(function (r) { return r[2].length; });
     if (!rows.length) { back(); return; }
     tvp.ended = true; tvp.rows = rows.map(function (r) { return r[2]; }); tvp.er = 0; tvp.ec = 0;
-    tvp.left = n ? 6 : 0;
+    tvp.left = n ? 8 : 0;  // as on Android TV and in the mock-up
     var count = n ? el("span", { class: "count" }, t("up_next_in", tvp.left)) : null;
     tvp.cardEls = [];
     var end = el("div", { class: "tvp-end" }, el("h4", null, t("end_done", fullSides(m))), rows.map(function (r, ri) {
@@ -2072,7 +2077,7 @@
     if (left) { tvpSeek(-1, e.repeat); e.preventDefault(); return true; }
     if (right) { tvpSeek(1, e.repeat); e.preventDefault(); return true; }
     if (down) { tvp.zone = "pills"; tvpTouch(); e.preventDefault(); return true; }
-    if (up) { if (tvp.slowTo) tvpSwitch(tvp.slowTo); else tvpShow(); e.preventDefault(); return true; }
+    if (up) { if (tvp.slowTo === "yt") location.href = ytUrl(tvp.v.id); else if (tvp.slowTo) tvpSwitch(tvp.slowTo); else tvpShow(); e.preventDefault(); return true; }
     return false;
   }
 
