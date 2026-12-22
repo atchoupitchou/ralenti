@@ -1,0 +1,1654 @@
+Torneo Clausura 2027
+== Torneo regular ==
+* ''El calendario completo según la [https://d1ezr1jf3kzw59.cloudfront.net/docs/publicaciones/ligamx/2026-2027/2/calendario-liga-mx-torneo-clausura-2027.pdf página oficial].''
+* ''Los horarios son correspondientes al tiempo del centro de México ([[UTC-6]]).''<ref>[http://www.cenam.mx/hora_oficial/ Hora Oficial en los Estados Unidos Mexicanos]</ref>
+* ''El calendario fue dado a conocer el 13 de diciembre de 2026''.<ref>{{Cita web|url=https://www.ligamx.net/cancha/detallenoticia/48233/calendario-oficial-del-torneo-clausura-2027|título=Calendario oficial del Torneo Clausura 2027|fecha=2026-12-13|fechaacceso=2026-12-14|sitioweb=www.ligamx.net}}</ref>
+<center>
+{| class="wikitable mw-collapsible mw-collapsed" style="font-size:95%; text-align: center; width: 95%;"
+|- 
+! colspan="9" style=" background: #006699" width="100%;" align="center" | <span style="color:#ffffff"> '''Jornada 1'''
+|-
+! width="125" |Local
+! width="65" |Resultado
+! width="125" |Visitante
+! width="130" |Estadio
+! width="100" |Fecha
+! width="40" |Hora
+! width="50" |Espectadores
+! width="10" |{{ama}}
+! width="10" |{{expulsado}}
+|- align="center" 
+|[[Atlante Fútbol Club|Atlante]] 
+|vs.
+|[[Querétaro Fútbol Club|Querétaro]]
+|[[Estadio]]
+| rowspan="3" |8 de enero
+|19:00
+|
+|
+|
+|- align="center"
+|[[Atlas Fútbol Club|Atlas]]
+|vs.
+|[[Club León|León]]
+|[[Estadio]]
+| rowspan="2" |21:00
+|
+|
+|
+|- align="center"
+|[[Fútbol Club Juárez|Juárez]]
+|vs.
+|[[Club de Fútbol Cruz Azul|Cruz Azul]]
+|[[Estadio]]
+|
+|
+|
+|- align="center"
+|[[Club Atlético de San Luis|Atlético de San Luis]]
+|vs.
+|[[Club Universidad Nacional|Pumas UNAM]]
+|[[Estadio]]
+| rowspan="4" |9 de enero
+|17:00
+|
+|
+|
+|- align="center"
+|[[Tigres de la UANL|Tigres UANL]]
+|vs.
+|[[Club Santos Laguna|Santos Laguna]]
+|[[Estadio]]
+| rowspan="2" |19:00
+|
+|
+|
+|- align="center"
+|[[Club América|América]]
+|vs.
+|[[Club Necaxa|Necaxa]]
+|[[Estadio]]
+|
+|
+|
+|- align="center"
+|[[Club Tijuana|Tijuana]]
+|vs.
+|[[Club Deportivo Guadalajara (México)|Guadalajara]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Deportivo Toluca Fútbol Club|Toluca]]
+|vs.
+|[[Club Puebla|Puebla]]
+|[[Estadio]]
+| rowspan="2" |10 de enero
+|18:00
+|
+|
+|
+|- align="center"
+|[[Club de Fútbol Pachuca|Pachuca]]
+|vs.
+|[[Club de Fútbol Monterrey|Monterrey]]
+|[[Estadio]]
+|20:00
+|
+|
+|
+|}
+{| class="wikitable mw-collapsible mw-collapsed" style="font-size:95%; text-align: center; width: 95%;"
+|-
+! colspan="9" style=" background: #006699" width="100%;" align="center" | <span style="color:#ffffff"> '''Jornada 2'''
+|-
+! width="125" |Local
+! width="65" |Resultado
+! width="125" |Visitante
+! width="130" |Estadio
+! width="100" |Fecha
+! width="40" |Hora
+! width="50" |Espectadores
+! width="10" |{{ama}}
+! width="10" |{{expulsado}}
+|- align="center"
+|[[Club Necaxa|Necaxa]]
+|vs.
+|[[Tigres de la UANL|Tigres UANL]]
+|[[Estadio]]
+| rowspan="3" |15 de enero
+|19:00
+|
+|
+|
+|- align="center"
+|[[Club Puebla|Puebla]]
+|vs.
+|[[Querétaro Fútbol Club|Querétaro]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Club Tijuana|Tijuana]]
+|vs.
+|[[Club América|América]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Club Deportivo Guadalajara (México)|Guadalajara]]
+|vs.
+|[[Club Atlético de San Luis|Atlético de San Luis]]
+|[[Estadio]]
+| rowspan="3" |16 de enero
+|17:00
+|
+|
+|
+|- align="center"
+|[[Club de Fútbol Monterrey|Monterrey]]
+|vs.
+|[[Atlas Fútbol Club|Atlas]]
+|[[Estadio]]
+|19:00
+|
+|
+|
+|- align="center"
+|[[Club de Fútbol Cruz Azul|Cruz Azul]]
+|vs.
+|[[Club de Fútbol Pachuca|Pachuca]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Club Universidad Nacional|Pumas UNAM]]
+|vs.
+|[[Fútbol Club Juárez|Juárez]]
+ |[[Estadio]]
+| rowspan="3" |17 de enero
+|12:00
+|
+|
+|
+|- align="center"
+|[[Club Santos Laguna|Santos Laguna]]
+|vs.
+|[[Deportivo Toluca Fútbol Club|Toluca]]
+|[[Estadio]]
+|17:00
+|
+|
+|
+|- align="center"
+|[[Club León|León]]
+|vs.
+|[[Atlante Fútbol Club|Atlante]]
+|[[Estadio]]
+|19:00
+|
+|
+|
+|}
+{| class="wikitable mw-collapsible mw-collapsed" style="font-size:95%; text-align: center; width: 95%;"
+|-
+! colspan="9" style=" background: #006699" width="100%;" align="center" | <span style="color:#ffffff"> '''Jornada 3'''
+|-
+! width="125" |Local
+! width="65" |Resultado
+! width="125" |Visitante
+! width="130" |Estadio
+! width="100" |Fecha
+! width="40" |Hora
+! width="50" |Espectadores
+! width="10" |{{ama}}
+! width="10" |{{expulsado}}
+|- align="center"
+|[[Club Atlético de San Luis|Atlético de San Luis]]
+|vs.
+|[[Club de Fútbol Monterrey|Monterrey]]
+|[[Estadio]]
+| rowspan="3" |22 de enero
+| rowspan="2" |19:00
+|
+|
+|
+|- align="center"
+|[[Fútbol Club Juárez|Juárez]]
+|vs.
+|[[Deportivo Toluca Fútbol Club|Toluca]]
+|[[Estadio]]
+|
+|
+|
+|- align="center"
+|[[Atlante Fútbol Club|Atlante]]
+|vs.
+|[[Club de Fútbol Cruz Azul|Cruz Azul]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Club de Fútbol Pachuca|Pachuca]]
+|vs.
+|[[Club Santos Laguna|Santos Laguna]]
+|[[Estadio]]
+| rowspan="4" |23 de enero
+|17:00
+|
+|
+|
+|- align="center"
+|[[Club Puebla|Puebla]]
+|vs.
+|[[Club Tijuana|Tijuana]]
+|[[Estadio]]
+| rowspan="2" |19:00
+|
+|
+|
+|- align="center"
+|[[Club América|América]]
+|vs.
+|[[Club León|León]]
+|[[Estadio]]
+|
+|
+|
+|- align="center"
+|[[Tigres de la UANL|Tigres UANL]]
+|vs.
+|[[Club Deportivo Guadalajara (México)|Guadalajara]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Atlas Fútbol Club|Atlas]]
+|vs.
+|[[Club Necaxa|Necaxa]]
+|[[Estadio]]
+| rowspan="2" |24 de enero
+|17:00
+|
+|
+|
+|- align="center"
+|[[Querétaro Fútbol Club|Querétaro]]
+|vs.
+|[[Club Universidad Nacional|Pumas UNAM]]
+|[[Estadio]]
+|19:00
+|
+|
+|
+|}
+{| class="wikitable mw-collapsible mw-collapsed" style="font-size:95%; text-align: center; width: 95%;"
+|-
+! colspan="9" style=" background: #006699" width="100%;" align="center" | <span style="color:#ffffff"> '''Jornada 4'''
+|-
+! width="125" |Local
+! width="65" |Resultado
+! width="125" |Visitante
+! width="130" |Estadio
+! width="100" |Fecha
+! width="40" |Hora
+! width="50" |Espectadores
+! width="10" |{{ama}}
+! width="10" |{{expulsado}}
+|- align="center"
+|[[Club León|León]]
+|vs.
+|[[Tigres de la UANL|Tigres UANL]]
+|[[Estadio]]
+| rowspan="3" |29 de enero
+|19:00
+|
+|
+|
+|- align="center"
+|[[Club Tijuana|Tijuana]]
+|vs.
+|[[Club de Fútbol Pachuca|Pachuca]]
+|[[Estadio]]
+| rowspan="2" |21:00
+|
+|
+|
+|- align="center"
+|[[Club Universidad Nacional|Pumas UNAM]]
+|vs.
+|[[Atlas Fútbol Club|Atlas]]
+|[[Estadio]]
+|
+|
+|
+|- align="center"
+|[[Club Deportivo Guadalajara (México)|Guadalajara]]
+|vs.
+|[[Club Puebla|Puebla]]
+|[[Estadio]]
+| rowspan="5" |30 de enero
+| rowspan="2" |17:00
+|
+|
+|
+|- align="center"
+|[[Club Santos Laguna|Santos Laguna]]
+|vs.
+|[[Club Atlético de San Luis|Atlético de San Luis]]
+|[[Estadio]]
+|
+|
+|
+|- align="center"
+|[[Deportivo Toluca Fútbol Club|Toluca]]
+|vs.
+|[[Querétaro Fútbol Club|Querétaro]]
+|[[Estadio]]
+| rowspan="2" |19:00
+|
+|
+|
+|- align="center"
+|[[Club América|América]]
+|vs.
+|[[Fútbol Club Juárez|Juárez]]
+|[[Estadio]]
+|
+|
+|
+|- align="center"
+|[[Club de Fútbol Monterrey|Monterrey]]
+|vs.
+|[[Atlante Fútbol Club|Atlante]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Club de Fútbol Cruz Azul|Cruz Azul]]
+|vs.
+|[[Club Necaxa|Necaxa]]
+|[[Estadio]]
+|31 de enero
+|17:00
+|
+|
+|
+|}
+{| class="wikitable mw-collapsible mw-collapsed" style="font-size:95%; text-align: center; width: 95%;"
+|-
+! colspan="9" style=" background: #006699" width="100%;" align="center" | <span style="color:#ffffff"> '''Jornada 5'''
+|-
+! width="125" |Local
+! width="65" |Resultado
+! width="125" |Visitante
+! width="130" |Estadio
+! width="100" |Fecha
+! width="40" |Hora
+! width="50" |Espectadores
+! width="10" |{{ama}}
+! width="10" |{{expulsado}}
+|- align="center"
+|[[Atlante Fútbol Club|Atlante]]
+|vs.
+|[[Club Tijuana|Tijuana]]
+|[[Estadio]]
+| rowspan="2" |5 de febrero
+|19:00
+|
+|
+|
+|- align="center"
+|[[Club Puebla|Puebla]]
+|vs.
+|[[Club América|América]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Club Necaxa|Necaxa]]
+|vs.
+|[[Club Santos Laguna|Santos Laguna]]
+|[[Estadio]]
+| rowspan="4" |6 de febrero
+|17:00
+|
+|
+|
+|- align="center"
+|[[Club Deportivo Guadalajara (México)|Guadalajara]]
+|vs.
+|[[Club de Fútbol Pachuca|Pachuca]]
+|[[Estadio]]
+|17:00
+|
+|
+|
+|- align="center"
+|[[Tigres de la UANL|Tigres UANL]]
+|vs.
+|[[Atlas Fútbol Club|Atlas]]
+|[[Estadio]]
+|19:00
+|
+|
+|
+|- align="center"
+|[[Club de Fútbol Cruz Azul|Cruz Azul]]
+|vs.
+|[[Club de Fútbol Monterrey|Monterrey]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Club Atlético de San Luis|Atlético de San Luis]]
+|vs.
+|[[Deportivo Toluca Fútbol Club|Toluca]]
+|[[Estadio]]
+| rowspan="3" |7 de febrero
+|17:00
+|
+|
+|
+|- align="center"
+|[[Querétaro Fútbol Club|Querétaro]]
+|vs.
+|[[Fútbol Club Juárez|Juárez]]
+|[[Estadio]]
+|19:00
+|
+|
+|
+|- align="center"
+|[[Club León|León]]
+|vs.
+|[[Club Universidad Nacional|Pumas UNAM]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|}
+{| class="wikitable mw-collapsible mw-collapsed" style="font-size:95%; text-align: center; width: 95%;"
+|-
+! colspan="9" style="background: #006699" width="100%;" align="center" | <span style="color:#ffffff"> '''Jornada 6'''
+|-
+! width="125" |Local
+! width="65" |Resultado
+! width="125" |Visitante
+! width="130" |Estadio
+! width="100" |Fecha
+! width="40" |Hora
+! width="50" |Espectadores
+! width="10" |{{ama}}
+! width="10" |{{expulsado}}
+|- align="center"
+|[[Club Tijuana|Tijuana]]
+|vs.
+|[[Club Necaxa|Necaxa]]
+|[[Estadio]]
+|11 de febrero
+|21:00
+|
+|
+|
+|- align="center"
+|[[Atlante Fútbol Club|Atlante]]
+|vs.
+|[[Tigres de la UANL|Tigres UANL]]
+|[[Estadio]]
+| rowspan="3" |12 de febrero
+|19:00
+|
+|
+|
+|- align="center"
+|[[Atlas Fútbol Club|Atlas]]
+|vs.
+|[[Club Atlético de San Luis|Atlético de San Luis]]
+|[[Estadio]]
+| rowspan="2" |21:00
+|
+|
+|
+|- align="center"
+|[[Fútbol Club Juárez|Juárez]]
+|vs.
+|[[Club Deportivo Guadalajara (México)|Guadalajara]]
+|[[Estadio]]
+|
+|
+|
+|- align="center"
+|[[Club de Fútbol Monterrey|Monterrey]]
+|vs.
+|[[Club Puebla|Puebla]]
+|[[Estadio]]
+| rowspan="5" |13 de febrero
+| rowspan="2" |17:00
+|
+|
+|
+|- align="center"
+|[[Club de Fútbol Pachuca|Pachuca]]
+|vs.
+|[[Club Universidad Nacional|Pumas UNAM]]
+|[[Estadio]]
+|
+|
+|
+|- align="center"
+|[[Deportivo Toluca Fútbol Club|Toluca]]
+|vs.
+|[[Club León|León]]
+|[[Estadio]]
+| rowspan="2" |19:00
+|
+|
+|
+|- align="center"
+|[[Club Santos Laguna|Santos Laguna]]
+|vs.
+|[[Club de Fútbol Cruz Azul|Cruz Azul]]
+|[[Estadio]]
+|
+|
+|
+|- align="center"
+|[[Club América|América]]
+|vs.
+|[[Querétaro Fútbol Club|Querétaro]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|}
+{| class="wikitable mw-collapsible mw-collapsed" style="font-size:95%; text-align: center; width: 95%;"
+|-
+! colspan="9" style="background: #006699" width="100%;" align="center" | <span style="color:#ffffff"> '''Jornada 7'''
+|-
+! width="125" |Local
+! width="65" |Resultado
+! width="125" |Visitante
+! width="130" |Estadio
+! width="100" |Fecha
+! width="40" |Hora
+! width="50" |Espectadores
+! width="10" |{{ama}}
+! width="10" |{{expulsado}}
+|- align="center"
+|[[Club Necaxa|Necaxa]]
+|vs.
+|[[Deportivo Toluca Fútbol Club|Toluca]]
+|[[Estadio]]
+| rowspan="2" |19 de febrero
+|19:00
+|
+|
+|
+|- align="center"
+|[[Club Puebla|Puebla]]
+|vs.
+|[[Atlas Fútbol Club|Atlas]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Querétaro Fútbol Club|Querétaro]]
+|vs.
+|[[Club Tijuana|Tijuana]]
+|[[Estadio]]
+| rowspan="4" |20 de febrero
+|17:00
+|
+|
+|
+|- align="center"
+|[[Club Deportivo Guadalajara (México)|Guadalajara]]
+|vs.
+|[[Club Santos Laguna|Santos Laguna]]
+|[[Estadio]]
+|17:00
+|
+|
+|
+|- align="center"
+|[[Club de Fútbol Monterrey|Monterrey]]
+|vs.
+|[[Club León|León]]
+|[[Estadio]]
+|19:00
+|
+|
+|
+|- align="center"
+|[[Club de Fútbol Cruz Azul|Cruz Azul]]
+|vs.
+|[[Tigres de la UANL|Tigres UANL]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Club Universidad Nacional|Pumas UNAM]]
+|vs.
+|[[Atlante Fútbol Club|Atlante]]
+|[[Estadio]]
+| rowspan="3" |21 de febrero
+|12:00
+|
+|
+|
+|- align="center"
+|[[Club de Fútbol Pachuca|Pachuca]]
+|vs.
+|[[Fútbol Club Juárez|Juárez]]
+|[[Estadio]]
+|18:00
+|
+|
+|
+|- align="center"
+|[[Club Atlético de San Luis|Atlético de San Luis]]
+|vs.
+|[[Club América|América]]
+|[[Estadio]]
+|20:00
+|
+|
+|
+|}
+{| class="wikitable mw-collapsible mw-collapsed" style="font-size:95%; text-align: center; width: 95%;"
+|- 
+! colspan="9" style=" background: #006699" width="100%;" align="center" | <span style="color:#ffffff"> '''Jornada 8'''
+|-
+! width="125" |Local
+! width="65" |Resultado
+! width="125" |Visitante
+! width="130" |Estadio
+! width="100" |Fecha
+! width="40" |Hora
+! width="50" |Espectadores
+! width="10" |{{ama}}
+! width="10" |{{expulsado}}
+|- align="center" 
+|[[Fútbol Club Juárez|Juárez]]
+|vs.
+|[[Club de Fútbol Monterrey|Monterrey]]
+|[[Estadio]]
+| rowspan="3" |26 de febrero
+|19:00
+|
+|
+|
+|- align="center"
+|[[Atlante Fútbol Club|Atlante]]
+|vs.
+|[[Club Puebla|Puebla]]
+|[[Estadio]]
+|19:00
+|
+|
+|
+|- align="center"
+|[[Tigres de la UANL|Tigres UANL]]
+|vs.
+|[[Club de Fútbol Pachuca|Pachuca]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Querétaro Fútbol Club|Querétaro]]
+|vs.
+|[[Club Deportivo Guadalajara (México)|Guadalajara]]
+|[[Estadio]]
+| rowspan="3" |27 de febrero
+|17:00
+|
+|
+|
+|- align="center"
+|[[Atlas Fútbol Club|Atlas]]
+|vs.
+|[[Deportivo Toluca Fútbol Club|Toluca]]
+|[[Estadio]]
+|19:00
+|
+|
+|
+|- align="center"
+|[[Club América|América]]
+|vs.
+|[[Club de Fútbol Cruz Azul|Cruz Azul]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Club Universidad Nacional|Pumas UNAM]]
+|vs.
+|[[Club Santos Laguna|Santos Laguna]]
+|[[Estadio]]
+| rowspan="3" |28 de febrero
+|17:00
+|
+|
+|
+|- align="center"
+|[[Club León|León]]
+|vs.
+|[[Club Necaxa|Necaxa]]
+|[[Estadio]]
+|19:00
+|
+|
+|
+|- align="center"
+|[[Club Tijuana|Tijuana]]
+|vs.
+|[[Club Atlético de San Luis|Atlético de San Luis]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|}
+{| class="wikitable mw-collapsible mw-collapsed" style="font-size:95%; text-align: center; width: 95%;"
+|- 
+! colspan="9" style=" background: #006699" width="100%;" align="center" | <span style="color:#ffffff"> '''Jornada 9'''
+|-
+! width="125" |Local
+! width="65" |Resultado
+! width="125" |Visitante
+! width="130" |Estadio
+! width="100" |Fecha
+! width="40" |Hora
+! width="50" |Espectadores
+! width="10" |{{ama}}
+! width="10" |{{expulsado}}
+|- align="center" 
+|[[Club Atlético de San Luis|Atlético de San Luis]]
+|vs.
+|[[Tigres de la UANL|Tigres UANL]]
+|[[Estadio]]
+| rowspan="3" |5 de marzo
+|19:00
+|
+|
+|
+|- align="center"
+|[[Club Necaxa|Necaxa]]
+|vs.
+|[[Club Universidad Nacional|Pumas UNAM]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Club Puebla|Puebla]]
+|vs.
+|[[Fútbol Club Juárez|Juárez]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Club Deportivo Guadalajara (México)|Guadalajara]]
+|vs.
+|[[Club León|León]]
+|[[Estadio]]
+| rowspan="3" |6 de marzo
+|17:00
+|
+|
+|
+|- align="center"
+|[[Club América|América]]
+|vs.
+|[[Atlas Fútbol Club|Atlas]]
+|[[Estadio]]
+|19:00
+|
+|
+|
+|- align="center"
+|[[Deportivo Toluca Fútbol Club|Toluca]]
+|vs.
+|[[Club de Fútbol Cruz Azul|Cruz Azul]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Club Santos Laguna|Santos Laguna]]
+|vs.
+|[[Club Tijuana|Tijuana]]
+|[[Estadio]]
+| rowspan="3" |7 de marzo
+|17:00
+|
+|
+|
+|- align="center"
+|[[Club de Fútbol Pachuca|Pachuca]]
+|vs.
+|[[Atlante Fútbol Club|Atlante]]
+|[[Estadio]]
+|19:00
+|
+|
+|
+|- align="center"
+|[[Club de Fútbol Monterrey|Monterrey]]
+|vs.
+|[[Querétaro Fútbol Club|Querétaro]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|}
+{| class="wikitable mw-collapsible mw-collapsed" style="font-size:95%; text-align: center; width: 95%;"
+|- 
+! colspan="9" style=" background: #006699" width="100%;" align="center" | <span style="color:#ffffff"> '''Jornada 10'''
+|-
+! width="125" |Local
+! width="65" |Resultado
+! width="125" |Visitante
+! width="130" |Estadio
+! width="100" |Fecha
+! width="40" |Hora
+! width="50" |Espectadores
+! width="10" |{{ama}}
+! width="10" |{{expulsado}}
+|- align="center" 
+|[[Querétaro Fútbol Club|Querétaro]]
+|vs.
+|[[Club Atlético de San Luis|Atlético de San Luis]]
+|[[Estadio]]
+| rowspan="3" |12 de marzo
+| rowspan="2" |19:00
+|
+|
+|
+|- align="center"
+|[[Atlante Fútbol Club|Atlante]]
+|vs.
+|[[Fútbol Club Juárez|Juárez]]
+|[[Estadio]]
+|
+|
+|
+|- align="center"
+|[[Tigres de la UANL|Tigres UANL]]
+|vs.
+|[[Club Universidad Nacional|Pumas UNAM]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Club León|León]]
+|vs.
+|[[Club Puebla|Puebla]]
+|[[Estadio]]
+| rowspan="3" |13 de marzo
+|17:00
+|
+|
+|
+|- align="center"
+|[[Deportivo Toluca Fútbol Club|Toluca]]
+|vs.
+|[[Club América|América]]
+|[[Estadio]]
+|19:00
+|
+|
+|
+|- align="center"
+|[[Club de Fútbol Cruz Azul|Cruz Azul]]
+|vs.
+|[[Club Deportivo Guadalajara (México)|Guadalajara]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Atlas Fútbol Club|Atlas]]
+|vs.
+|[[Club Santos Laguna|Santos Laguna]]
+|[[Estadio]]
+| rowspan="3" |14 de marzo
+|17:00
+|
+|
+|
+|- align="center"
+|[[Club Necaxa|Necaxa]]
+|vs.
+|[[Club de Fútbol Pachuca|Pachuca]]
+|[[Estadio]]
+|19:00
+|
+|
+|
+|- align="center"
+|[[Club Tijuana|Tijuana]]
+|vs.
+|[[Club de Fútbol Monterrey|Monterrey]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|}
+{| class="wikitable mw-collapsible mw-collapsed" style="font-size:95%; text-align: center; width: 95%;"
+|- 
+! colspan="9" style=" background: #006699" width="100%;" align="center" | <span style="color:#ffffff"> '''Jornada 11'''
+|-
+! width="125" |Local
+! width="65" |Resultado
+! width="125" |Visitante
+! width="130" |Estadio
+! width="100" |Fecha
+! width="40" |Hora
+! width="50" |Espectadores
+! width="10" |{{ama}}
+! width="10" |{{expulsado}}
+|- align="center" 
+|[[Club Atlético de San Luis|Atlético de San Luis]]
+|vs.
+|[[Club León|León]]
+|[[Estadio]]
+| rowspan="3" |19 de marzo
+| rowspan="2" |19:00
+|
+|
+|
+|- align="center"
+|[[Tigres de la UANL|Tigres UANL]]
+|vs.
+|[[Querétaro Fútbol Club|Querétaro]]
+|[[Estadio]]
+|
+|
+|
+|- align="center"
+|[[Club Puebla|Puebla]]
+|vs.
+|[[Club de Fútbol Cruz Azul|Cruz Azul]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Club de Fútbol Pachuca|Pachuca]]
+|vs.
+|[[Club América|América]]
+|[[Estadio]]
+| rowspan="4" |20 de marzo
+|17:00
+|
+|
+|
+|- align="center"
+|[[Fútbol Club Juárez|Juárez]]
+|vs.
+|[[Club Necaxa|Necaxa]]
+|[[Estadio]]
+| rowspan="2" |19:00
+|
+|
+|
+|- align="center"
+|[[Club de Fútbol Monterrey|Monterrey]]
+|vs.
+|[[Deportivo Toluca Fútbol Club|Toluca]]
+|[[Estadio]]
+|
+|
+|
+|- align="center"
+|[[Club Deportivo Guadalajara (México)|Guadalajara]]
+|vs.
+|[[Atlas Fútbol Club|Atlas]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Club Santos Laguna|Santos Laguna]]
+|vs.
+|[[Atlante Fútbol Club|Atlante]]
+|[[Estadio]]
+| rowspan="2" |21 de marzo
+|17:00
+|
+|
+|
+|- align="center"
+|[[Club Universidad Nacional|Pumas UNAM]]
+|vs.
+|[[Club Tijuana|Tijuana]]
+|[[Estadio]]
+|19:00
+|
+|
+|
+|}
+{| class="wikitable mw-collapsible mw-collapsed" style="font-size:95%; text-align: center; width: 95%;"
+|- 
+! colspan="9" style=" background: #006699" width="100%;" align="center" | <span style="color:#ffffff"> '''Jornada 12'''
+|-
+! width="125" |Local
+! width="65" |Resultado
+! width="125" |Visitante
+! width="130" |Estadio
+! width="100" |Fecha
+! width="40" |Hora
+! width="50" |Espectadores
+! width="10" |{{ama}}
+! width="10" |{{expulsado}}
+|- align="center"
+|[[Fútbol Club Juárez|Juárez]]
+|vs.
+|[[Club Atlético de San Luis|Atlético de San Luis]]
+|[[Estadio]]
+| rowspan="2" |2 de abril
+|19:00
+|
+|
+|
+|- align="center"
+|[[Club Puebla|Puebla]]
+|vs.
+|[[Tigres de la UANL|Tigres UANL]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Atlas Fútbol Club|Atlas]]
+|vs.
+|[[Club Tijuana|Tijuana]]
+|[[Estadio]]
+| rowspan="4" |3 de abril
+| rowspan="2" |17:00
+|
+|
+|
+|- align="center"
+|[[Club León|León]]
+|vs.
+|[[Club Santos Laguna|Santos Laguna]]
+|[[Estadio]]
+|
+|
+|
+|- align="center"
+|[[Deportivo Toluca Fútbol Club|Toluca]]
+|vs.
+|[[Club Deportivo Guadalajara (México)|Guadalajara]]
+|[[Estadio]]
+|19:00
+|
+|
+|
+|- align="center"
+|[[Club de Fútbol Cruz Azul|Cruz Azul]]
+|vs.
+|[[Club Universidad Nacional|Pumas UNAM]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Querétaro Fútbol Club|Querétaro]]
+|vs.
+|[[Club de Fútbol Pachuca|Pachuca]]
+|[[Estadio]]
+| rowspan="3" |4 de abril
+|16:00
+|
+|
+|
+|- align="center"
+|[[Club de Fútbol Monterrey|Monterrey]]
+|vs.
+|[[Club Necaxa|Necaxa]]
+|[[Estadio]]
+|18:00
+|
+|
+|
+|- align="center"
+|[[Club América|América]]
+|vs.
+|[[Atlante Fútbol Club|Atlante]]
+|[[Estadio]]
+|20:00
+|
+|
+|
+|}
+{| class="wikitable mw-collapsible mw-collapsed" style="font-size:95%; text-align: center; width: 95%;"
+|-
+! colspan="9" style=" background: #006699" width="100%;" align="center" | <span style="color:#ffffff"> '''Jornada 13'''
+|-
+! width="125" |Local
+! width="65" |Resultado
+! width="125" |Visitante
+! width="130" |Estadio
+! width="100" |Fecha
+! width="40" |Hora
+! width="50" |Espectadores
+! width="10" |{{ama}}
+! width="10" |{{expulsado}}
+|- align="center"
+|[[Atlante Fútbol Club|Atlante]]
+|vs.
+|[[Atlas Fútbol Club|Atlas]]
+|[[Estadio]]
+| rowspan="2" |9 de abril
+|19:00
+|
+|
+|
+|- align="center"
+|[[Club Tijuana|Tijuana]]
+|vs.
+|[[Deportivo Toluca Fútbol Club|Toluca]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Club León|León]]
+|vs.
+|[[Club de Fútbol Cruz Azul|Cruz Azul]]
+|[[Estadio]]
+| rowspan="4" |10 de abril
+|17:00
+|
+|
+|
+|- align="center"
+|[[Tigres de la UANL|Tigres UANL]]
+|vs.
+|[[Fútbol Club Juárez|Juárez]]
+|[[Estadio]]
+| rowspan="2" |19:00
+|
+|
+|
+|- align="center"
+|[[Club Santos Laguna|Santos Laguna]]
+|vs.
+|[[Club de Fútbol Monterrey|Monterrey]]
+|[[Estadio]]
+|
+|
+|
+|- align="center"
+|[[Club Deportivo Guadalajara (México)|Guadalajara]]
+|vs.
+|[[Club América|América]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Club Universidad Nacional|Pumas UNAM]]
+|vs.
+|[[Club Puebla|Puebla]]
+|[[Estadio]]
+| rowspan="3" |11 de abril
+|12:00
+|
+|
+|
+|- align="center"
+|[[Club Necaxa|Necaxa]]
+|vs.
+|[[Querétaro Fútbol Club|Querétaro]]
+|[[Estadio]]
+|17:00
+|
+|
+|
+|- align="center"
+|[[Club de Fútbol Pachuca|Pachuca]]
+|vs.
+|[[Club Atlético de San Luis|Atlético de San Luis]]
+|[[Estadio]]
+|19:00
+|
+|
+|
+|}
+{| class="wikitable mw-collapsible mw-collapsed" style="font-size:95%; text-align: center; width: 95%;"
+|-
+! colspan="9" style=" background: #006699" width="100%;" align="center" | <span style="color:#ffffff"> '''Jornada 14'''
+|-
+! width="125" |Local
+! width="65" |Resultado
+! width="125" |Visitante
+! width="130" |Estadio
+! width="100" |Fecha
+! width="40" |Hora
+! width="50" |Espectadores
+! width="10" |{{ama}}
+! width="10" |{{expulsado}}
+|- align="center"
+|[[Club Puebla|Puebla]]
+|vs.
+|[[Club Necaxa|Necaxa]]
+|[[Estadio]]
+| rowspan="3" |16 de abril
+|19:00
+|
+|
+|
+|- align="center"
+|[[Club Atlético de San Luis|Atlético de San Luis]]
+|vs.
+|[[Atlante Fútbol Club|Atlante]]
+|[[Estadio]]
+| rowspan="2" |21:00
+|
+|
+|
+|- align="center"
+|[[Fútbol Club Juárez|Juárez]]
+|vs.
+|[[Club Santos Laguna|Santos Laguna]]
+|[[Estadio]]
+|
+|
+|
+|- align="center"
+|[[Deportivo Toluca Fútbol Club|Toluca]]
+|vs.
+|[[Tigres de la UANL|Tigres UANL]]
+|[[Estadio]]
+| rowspan="3" |17 de abril
+|17:00
+|
+|
+|
+|- align="center"
+|[[Club Universidad Nacional|Pumas UNAM]]
+|vs.
+|[[Club Deportivo Guadalajara (México)|Guadalajara]]
+|[[Estadio]]
+|19:00
+|
+|
+|
+|- align="center"
+|[[Club de Fútbol Monterrey|Monterrey]]
+|vs.
+|[[Club América|América]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Club de Fútbol Pachuca|Pachuca]]
+|vs.
+|[[Club León|León]]
+|[[Estadio]]
+| rowspan="3" |18 de abril
+|17:00
+|
+|
+|
+|- align="center"
+|[[Querétaro Fútbol Club|Querétaro]]
+|vs.
+|[[Atlas Fútbol Club|Atlas]]
+|[[Estadio]]
+|19:00
+|
+|
+|
+|- align="center"
+|[[Club de Fútbol Cruz Azul|Cruz Azul]]
+|vs.
+|[[Club Tijuana|Tijuana]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|}
+{| class="wikitable mw-collapsible mw-collapsed" style="font-size:95%; text-align: center; width: 95%;"
+|-
+! colspan="9" style=" background: #006699" width="100%;" align="center" | <span style="color:#ffffff"> '''Jornada 15'''
+|-
+! width="125" |Local
+! width="65" |Resultado
+! width="125" |Visitante
+! width="130" |Estadio
+! width="100" |Fecha
+! width="40" |Hora
+! width="50" |Espectadores
+! width="10" |{{ama}}
+! width="10" |{{expulsado}}
+|- align="center"
+|[[Deportivo Toluca Fútbol Club|Toluca]]
+|vs.
+|[[Club de Fútbol Pachuca|Pachuca]]
+|[[Estadio]]
+| rowspan="2" |23 de abril
+|19:00
+|
+|
+|
+|- align="center"
+|[[Atlante Fútbol Club|Atlante]]
+|vs.
+|[[Club Deportivo Guadalajara (México)|Guadalajara]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Club León|León]]
+|vs.
+|[[Querétaro Fútbol Club|Querétaro]]
+|[[Estadio]]
+| rowspan="3" |24 de abril
+|17:00
+|
+|
+|
+|- align="center"
+|[[Tigres de la UANL|Tigres UANL]]
+|vs.
+|[[Club de Fútbol Monterrey|Monterrey]]
+|[[Estadio]]
+|19:00
+|
+|
+|
+|- align="center"
+|[[Club América|América]]
+|vs.
+|[[Club Universidad Nacional|Pumas UNAM]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Club Necaxa|Necaxa]]
+|vs.
+|[[Club Atlético de San Luis|Atlético de San Luis]]
+|[[Estadio]]
+| rowspan="4" |25 de abril
+| rowspan="2" |17:00
+|
+|
+|
+|- align="center"
+|[[Club Santos Laguna|Santos Laguna]]
+|vs.
+|[[Club Puebla|Puebla]]
+|[[Estadio]]
+|
+|
+|
+|- align="center"
+|[[Atlas Fútbol Club|Atlas]]
+|vs.
+|[[Club de Fútbol Cruz Azul|Cruz Azul]]
+|[[Estadio]]
+|19:00
+|
+|
+|
+|- align="center"
+|[[Club Tijuana|Tijuana]]
+|vs.
+|[[Fútbol Club Juárez|Juárez]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|}
+{| class="wikitable mw-collapsible mw-collapsed" style="font-size:95%; text-align: center; width: 95%;"
+|-
+! colspan="9" style=" background: #006699" width="100%;" align="center" | <span style="color:#ffffff"> '''Jornada 16'''
+|-
+! width="125" |Local
+! width="65" |Resultado
+! width="125" |Visitante
+! width="130" |Estadio
+! width="100" |Fecha
+! width="40" |Hora
+! width="50" |Espectadores
+! width="10" |{{ama}}
+! width="10" |{{expulsado}}
+|- align="center"
+|[[Club Atlético de San Luis|Atlético de San Luis]]
+|vs.
+|[[Club Puebla|Puebla]]
+|[[Estadio]]
+| rowspan="2" |30 de abril
+|19:00
+|
+|
+|
+|- align="center"
+|[[Atlante Fútbol Club|Atlante]]
+|vs.
+|[[Club Necaxa|Necaxa]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Fútbol Club Juárez|Juárez]]
+|vs.
+|[[Club León|León]]
+|[[Estadio]]
+| rowspan="5" |1 de mayo
+| rowspan="2" |17:00
+|
+|
+|
+|- align="center"
+|[[Club de Fútbol Pachuca|Pachuca]]
+|vs.
+|[[Atlas Fútbol Club|Atlas]]
+|[[Estadio]]
+|
+|
+|
+|- align="center"
+|[[Tigres de la UANL|Tigres UANL]]
+|vs.
+|[[Club Tijuana|Tijuana]]
+|[[Estadio]]
+| rowspan="2" |19:00
+|
+|
+|
+|- align="center"
+|[[Club Universidad Nacional|Pumas UNAM]]
+|vs.
+|[[Deportivo Toluca Fútbol Club|Toluca]]
+|[[Estadio]]
+|
+|
+|
+|- align="center"
+|[[Club Santos Laguna|Santos Laguna]]
+|vs.
+|[[Club América|América]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Club Deportivo Guadalajara (México)|Guadalajara]]
+|vs.
+|[[Club de Fútbol Monterrey|Monterrey]]
+|[[Estadio]]
+| rowspan="2" |2 de mayo
+|17:00
+|
+|
+|
+|- align="center"
+|[[Club de Fútbol Cruz Azul|Cruz Azul]]
+|vs.
+|[[Querétaro Fútbol Club|Querétaro]]
+|[[Estadio]]
+|19:00
+|
+|
+|
+|}
+{| class="wikitable mw-collapsible mw-collapsed" style="font-size:95%; text-align: center; width: 95%;"
+|-
+! colspan="9" style=" background: #006699" width="100%;" align="center" | <span style="color:#ffffff"> '''Jornada 17'''
+|-
+! width="125" |Local
+! width="65" |Resultado
+! width="125" |Visitante
+! width="130" |Estadio
+! width="100" |Fecha
+! width="40" |Hora
+! width="50" |Espectadores
+! width="10" |{{ama}}
+! width="10" |{{expulsado}}
+|- align="center"
+|[[Club Puebla|Puebla]]
+|vs.
+|[[Club de Fútbol Pachuca|Pachuca]]
+|[[Estadio]]
+| rowspan="2" |7 de mayo
+|19:00
+|
+|
+|
+|- align="center"
+|[[Deportivo Toluca Fútbol Club|Toluca]]
+|vs.
+|[[Atlante Fútbol Club|Atlante]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Atlas Fútbol Club|Atlas]]
+|vs.
+|[[Fútbol Club Juárez|Juárez]]
+|[[Estadio]]
+| rowspan="4" |8 de mayo
+| rowspan="2" |17:00
+|
+|
+|
+|- align="center"
+|[[Querétaro Fútbol Club|Querétaro]]
+|vs.
+|[[Club Santos Laguna|Santos Laguna]]
+|[[Estadio]]
+|
+|
+|
+|- align="center"
+|[[Club América|América]]
+|vs.
+|[[Tigres de la UANL|Tigres UANL]]
+|[[Estadio]]
+|19:00
+|
+|
+|
+|- align="center"
+|[[Club de Fútbol Monterrey|Monterrey]]
+|vs.
+|[[Club Universidad Nacional|Pumas UNAM]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|- align="center"
+|[[Club León|León]]
+|vs.
+|[[Club Tijuana|Tijuana]]
+|[[Estadio]]
+| rowspan="3" |9 de mayo
+|17:00
+|
+|
+|
+|- align="center"
+|[[Club Necaxa|Necaxa]]
+|vs.
+|[[Club Deportivo Guadalajara (México)|Guadalajara]]
+|[[Estadio]]
+|19:00
+|
+|
+|
+|- align="center"
+|[[Club de Fútbol Cruz Azul|Cruz Azul]]
+|vs.
+|[[Club Atlético de San Luis|Atlético de San Luis]]
+|[[Estadio]]
+|21:00
+|
+|
+|
+|}
+</center>
+

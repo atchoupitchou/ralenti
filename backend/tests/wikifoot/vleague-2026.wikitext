@@ -1,0 +1,1455 @@
+{{football box collapsible
+|date = 4 tháng 9 năm 2026
+|time = 18:00
+|score = 0–2<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{TPĐN}}
+|team2 = {{TCVT}}
+}}
+
+{{football box collapsible
+|date = 5 tháng 9 năm 2026
+|time = 18:00
+|score = 3–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{CAHCM}}
+|team2 = {{HNFC}}
+}}
+
+{{football box collapsible
+|date = 5 tháng 9 năm 2026
+|time = 18:00
+|score = 1–4<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{HPFC}}
+|team2 = {{NBFC}}
+}}
+
+{{football box collapsible
+|date = 5 tháng 9 năm 2026
+|time = 19:15
+|score = 2–0<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{CAHN}}
+|team2 = {{HLHT}}
+}}
+
+{{football box collapsible
+|date = 6 tháng 9 năm 2026
+|time = 17:00
+|score = 3–2<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{THFC}}
+|team2 = {{SHBĐN}}
+}}
+
+{{football box collapsible
+|date = 6 tháng 9 năm 2026
+|time = 18:00
+|score = 4–0<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{TXNĐ}}
+|team2 = {{HAGL}}
+}}
+
+{{football box collapsible
+|date = 6 tháng 9 năm 2026
+|time = 18:00
+|score = 1–0<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{SLNA}}
+|team2 = {{BNFC}}
+}}
+
+{{football box collapsible
+|date = 10 tháng 9 năm 2026
+|time = 19:15
+|score = 0–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{TCVT}}
+|team2 = {{CAHN}}
+}}
+
+{{football box collapsible
+|date = 11 tháng 9 năm 2026
+|time = 18:00
+|score = 3–0<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{SHBĐN}}
+|team2 = {{TXNĐ}}
+}}
+
+{{football box collapsible
+|date = 11 tháng 9 năm 2026
+|time = 18:00
+|score = 2–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{NBFC}}
+|team2 = {{THFC}}
+}}
+
+{{football box collapsible
+|date = 11 tháng 9 năm 2026
+|time = 18:00
+|score = 1–0<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{BNFC}}
+|team2 = {{CAHCM}}
+}}
+
+{{football box collapsible
+|date = 12 tháng 9 năm 2026
+|time = 19:15
+|score = 1–4<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{HNFC}}
+|team2 = {{SLNA}}
+}}
+
+{{football box collapsible
+|date = 13 tháng 9 năm 2026
+|time = 17:00
+|score = 1–3<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{HAGL}}
+|team2 = {{HPFC}}
+}}
+
+{{football box collapsible
+|date = 13 tháng 9 năm 2026
+|time = 18:00
+|score = 1–0<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{HLHT}}
+|team2 = {{TPĐN}}
+}}
+
+{{football box collapsible
+|date = 20 tháng 9 năm 2026
+|time = 18:00
+|score = 0–3<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{TPĐN}}
+|team2 = {{CAHN}}
+}}
+
+{{football box collapsible
+|date = 9 tháng 10 năm 2026
+|time = 19:15
+|score = 1–3<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{TCVT}}
+|team2 = {{HLHT}}
+}}
+
+{{football box collapsible
+|date = 10 tháng 10 năm 2026
+|time = 17:00
+|score = 3–0<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{HAGL}}
+|team2 = {{SHBĐN}}
+}}
+
+{{football box collapsible
+|date = 10 tháng 10 năm 2026
+|time = 18:00
+|score = 1–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{TXNĐ}}
+|team2 = {{NBFC}}
+}}
+
+{{football box collapsible
+|date = 10 tháng 10 năm 2026
+|time = 18:00
+|score = 1–2<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{HPFC}}
+|team2 = {{THFC}}
+}}
+
+{{football box collapsible
+|date = 11 tháng 10 năm 2026
+|time = 18:00
+|score = 1–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{SLNA}}
+|team2 = {{CAHCM}}
+}}
+
+{{football box collapsible
+|date = 11 tháng 10 năm 2026
+|time = 19:15
+|score = 1–0<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{HNFC}}
+|team2 = {{BNFC}}
+}}
+
+{{football box collapsible
+|date = 17 tháng 10 năm 2026
+|time = 17:00
+|score = 0–2<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{THFC}}
+|team2 = {{TXNĐ}}
+}}
+
+{{football box collapsible
+|date = 17 tháng 10 năm 2026
+|time = 18:00
+|score = 1–5<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{SHBĐN}}
+|team2 = {{HPFC}}
+}}
+
+{{football box collapsible
+|date = 17 tháng 10 năm 2026
+|time = 18:00
+|score = 2–2<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{HLHT}}
+|team2 = {{SLNA}}
+}}
+
+{{football box collapsible
+|date = 18 tháng 10 năm 2026
+|time = 18:00
+|score = 4–3<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{NBFC}}
+|team2 = {{HAGL}}
+}}
+
+{{football box collapsible
+|date = 18 tháng 10 năm 2026
+|time = 18:00
+|score = 0–0<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{BNFC}}
+|team2 = {{TPĐN}}
+}}
+
+{{football box collapsible
+|date = 18 tháng 10 năm 2026
+|time = 19:15
+|score = 1–2<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{CAHN}}
+|team2 = {{HNFC}}
+}}
+
+{{football box collapsible
+|date = 19 tháng 10 năm 2026
+|time = 18:00
+|score = 1–0<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{CAHCM}}
+|team2 = {{TCVT}} 
+}}
+
+{{football box collapsible
+|date = 22 tháng 10 năm 2026
+|time = 19:15
+|score = 1–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{CAHN}}
+|team2 = {{THFC}}
+}}
+
+{{football box collapsible
+|date = 23 tháng 10 năm 2026
+|time = 17:00
+|score = 0–2<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{HAGL}}
+|team2 = {{SLNA}}
+}}
+
+{{football box collapsible
+|date = 23 tháng 10 năm 2026
+|time = 19:15
+|score = 2–2<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{TCVT}}
+|team2 = {{BNFC}}
+}}
+
+{{football box collapsible
+|date = 24 tháng 10 năm 2026
+|time = 18:00
+|score = 0–4<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{TPĐN}}
+|team2 = {{TXNĐ}}
+}}
+
+{{football box collapsible
+|date = 24 tháng 10 năm 2026
+|time = 18:00
+|score = 2–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{HLHT}}
+|team2 = {{HPFC}}
+}}
+
+{{football box collapsible
+|date = 25 tháng 10 năm 2026
+|time = 18:00
+|score = 1–0<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{SHBĐN}}
+|team2 = {{HNFC}}
+}}
+
+{{football box collapsible
+|date = 25 tháng 10 năm 2026
+|time = 18:00
+|score = 0–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{NBFC}}
+|team2 = {{CAHCM}}
+}}
+
+{{football box collapsible
+|date = 30 tháng 10 năm 2026
+|time = 17:00
+|score = 1–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{THFC}} 
+|team2 = {{HLHT}}
+}}
+
+{{football box collapsible
+|date = 30 tháng 10 năm 2026
+|time = 18:00
+|score = 1–0<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{BNFC}} 
+|team2 = {{HAGL}}
+}}
+
+{{football box collapsible
+|date = 30 tháng 10 năm 2026
+|time = 18:00
+|score = 2–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{HNFC}}
+|team2 = {{NBFC}}
+}}
+
+{{football box collapsible
+|date = 31 tháng 10 năm 2026
+|time = 18:00
+|score = 1–0<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{HPFC}}
+|team2 = {{TPĐN}}
+}}
+
+{{football box collapsible
+|date = 31 tháng 10 năm 2026
+|time = 18:00
+|score = 1–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{SLNA}}
+|team2 = {{CAHN}}
+}}
+
+{{football box collapsible
+|date = 31 tháng 10 năm 2026
+|time = 18:00
+|score = 3–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{TXNĐ}}
+|team2 = {{TCVT}} 
+}}
+
+{{football box collapsible
+|date = 1 tháng 11 năm 2026
+|time = 18:00
+|score = 0–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{CAHCM}}
+|team2 = {{SHBĐN}}
+}}
+
+{{football box collapsible
+|date = 6 tháng 11 năm 2026
+|time = 18:00
+|score = 1–0<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{TPĐN}}
+|team2 = {{SHBĐN}}
+}}
+
+{{football box collapsible
+|date = 6 tháng 11 năm 2026
+|time = 18:00
+|score = 1–2<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{HLHT}}
+|team2 = {{TXNĐ}}
+}}
+
+{{football box collapsible
+|date = 7 tháng 11 năm 2026
+|time = 17:00
+|score = 2–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{HAGL}}
+|team2 = {{HNFC}}
+}}
+
+{{football box collapsible
+|date = 7 tháng 11 năm 2026
+|time = 18:00
+|score = 2–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{NBFC}}
+|team2 = {{BNFC}}
+}}
+
+{{football box collapsible
+|date = 7 tháng 11 năm 2026
+|time = 18:00
+|score = 2–2<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{HPFC}}
+|team2 = {{SLNA}}
+}}
+
+{{football box collapsible
+|date = 7 tháng 11 năm 2026
+|time = 19:15
+|score = 2–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{CAHN}}
+|team2 = {{CAHCM}}
+}}
+
+{{football box collapsible
+|date = 8 tháng 11 năm 2026
+|time = 19:15
+|score = 1–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{TCVT}}
+|team2 = {{THFC}}
+}}
+
+{{football box collapsible
+|date = 20 tháng 11 năm 2026
+|time = 17:00
+|score = 2–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{THFC}}
+|team2 = {{HAGL}}
+}}
+
+{{football box collapsible
+|date = 20 tháng 11 năm 2026
+|time = 19:15
+|score = 0–0<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{TCVT}}
+|team2 = {{SLNA}}
+}}
+
+{{football box collapsible
+|date = 21 tháng 11 năm 2026
+|time = 18:00
+|score = 2–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{TXNĐ}}
+|team2 = {{HPFC}}
+}}
+
+{{football box collapsible
+|date = 21 tháng 11 năm 2026
+|time = 18:00
+|score = 1–3<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{TPĐN}}
+|team2 = {{HNFC}}
+}}
+
+{{football box collapsible
+|date = 22 tháng 11 năm 2026
+|time = 18:00
+|score = 0–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{SHBĐN}}
+|team2 = {{NBFC}} 
+}}
+
+{{football box collapsible
+|date = 22 tháng 11 năm 2026
+|time = 18:00
+|score = 2–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{HLHT}}
+|team2 = {{CAHCM}}
+}}
+
+{{football box collapsible
+|date = 25 tháng 12 năm 2026
+|time = 19:15
+|score = –<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{CAHN}}
+|team2 = {{BNFC}}
+}}
+
+{{football box collapsible
+|date = 27 tháng 11 năm 2026
+|time = 18:00
+|score = 1–0<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{SLNA}}
+|team2 = {{NBFC}}
+}}
+
+{{football box collapsible
+|date = 27 tháng 11 năm 2026
+|time = 18:00
+|score = 0–0<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{TXNĐ}}
+|team2 = {{CAHN}}
+}}
+
+{{football box collapsible
+|date = 28 tháng 11 năm 2026
+|time = 18:00
+|score = 2–4<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{CAHCM}}
+|team2 = {{HAGL}}
+}}
+
+{{football box collapsible
+|date = 28 tháng 11 năm 2026
+|time = 18:00
+|score = 0–0<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{BNFC}}
+|team2 = {{SHBĐN}}
+}}
+
+{{football box collapsible
+|date = 28 tháng 11 năm 2026
+|time = 19:15
+|score = 2–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{HNFC}}
+|team2 = {{HLHT}}
+}}
+
+{{football box collapsible
+|date = 29 tháng 11 năm 2026
+|time = 17:00
+|score = 1–0<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{THFC}}
+|team2 = {{TPĐN}}
+}}
+
+{{football box collapsible
+|date = 29 tháng 11 năm 2026
+|time = 18:00
+|score = 3–2<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{HPFC}}
+|team2 = {{TCVT}}
+}}
+
+{{football box collapsible
+|date = 4 tháng 12 năm 2026
+|time = 18:00
+|score = 1–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{CAHCM}}
+|team2 = {{TXNĐ}}
+}}
+
+{{football box collapsible
+|date = 5 tháng 12 năm 2026
+|time = 17:00
+|score = 0–2<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{HAGL}}
+|team2 = {{TPĐN}}
+}}
+
+{{football box collapsible
+|date = 5 tháng 12 năm 2026
+|time = 18:00
+|score = 3–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{BNFC}}
+|team2 = {{HLHT}}
+}}
+
+{{football box collapsible
+|date = 6 tháng 12 năm 2026
+|time = 18:00
+|score = 0–0<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{SLNA}}
+|team2 = {{THFC}}
+}}
+
+{{football box collapsible
+|date = 6 tháng 12 năm 2026
+|time = 18:00
+|score = 0–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{NBFC}}
+|team2 = {{CAHN}}
+}}
+
+{{football box collapsible
+|date = 6 tháng 12 năm 2026
+|time = 19:15
+|score = 2–0<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{HNFC}}
+|team2 = {{HPFC}}
+}}
+
+{{football box collapsible
+|date = 7 tháng 12 năm 2026
+|time = 18:00
+|score = 1–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{SHBĐN}}
+|team2 = {{TCVT}}
+}}
+
+{{football box collapsible
+|date = 11 tháng 12 năm 2026
+|time = 18:00
+|score = 2–0<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{TXNĐ}}
+|team2 = {{SLNA}}
+}}
+
+{{football box collapsible
+|date = 11 tháng 12 năm 2026
+|time = 19:15
+|score = 0–3<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{TCVT}}
+|team2 = {{HNFC}}
+}}
+
+{{football box collapsible
+|date = 12 tháng 12 năm 2026
+|time = 18:00
+|score = 3–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{HPFC}}
+|team2 = {{BNFC}}
+}}
+
+{{football box collapsible
+|date = 12 tháng 12 năm 2026
+|time = 18:00
+|score = 1–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{HLHT}}
+|team2 = {{SHBĐN}}
+}}
+
+{{football box collapsible
+|date = 12 tháng 12 năm 2026
+|time = 18:00
+|score = 2–3<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{TPĐN}}
+|team2 = {{NBFC}}
+}}
+
+{{football box collapsible
+|date = 13 tháng 12 năm 2026
+|time = 17:00
+|score = 0–4<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{THFC}}
+|team2 = {{CAHCM}}
+}}
+
+{{football box collapsible
+|date = 13 tháng 12 năm 2026
+|time = 19:15
+|score = 3–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{CAHN}}
+|team2 = {{HAGL}}
+}}
+
+{{football box collapsible
+|date = 16 tháng 12 năm 2026
+|time = 18:00
+|score = 1–0<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{TXNĐ}}
+|team2 = {{BNFC}}
+}}
+
+{{football box collapsible
+|date = 16 tháng 12 năm 2026
+|time = 18:00
+|score = 3–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{SLNA}}
+|team2 = {{SHBĐN}}
+}}
+
+{{football box collapsible
+|date = 17 tháng 12 năm 2026
+|time = 17:00
+|score = 2–4<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{THFC}}
+|team2 = {{HNFC}}
+}}
+
+{{football box collapsible
+|date = 17 tháng 12 năm 2026
+|time = 18:00
+|score = 0–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{HLHT}}
+|team2 = {{NBFC}}
+}}
+
+{{football box collapsible
+|date = 17 tháng 12 năm 2026
+|time = 19:15
+|score = 3–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{CAHN}}
+|team2 = {{HPFC}}
+}}
+
+{{football box collapsible
+|date = 18 tháng 12 năm 2026
+|time = 19:15
+|score = 1–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{TCVT}}
+|team2 = {{HAGL}}
+}}
+
+{{football box collapsible
+|date = 25 tháng 12 năm 2026
+|time = 18:00
+|score = –<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{CAHCM}}
+|team2 = {{TPĐN}}
+}}
+
+{{football box collapsible
+|date = 20 tháng 12 năm 2026
+|time = 18:00
+|score = 1–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{TPĐN}}
+|team2 = {{SLNA}}
+}}
+
+{{football box collapsible
+|date = 21 tháng 12 năm 2026
+|time = 18:00
+|score = 2–3<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{SHBĐN}}
+|team2 = {{CAHN}}
+}}
+
+{{football box collapsible
+|date = 21 tháng 12 năm 2026
+|time = 18:00
+|score = 1–3<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{HPFC}}
+|team2 = {{CAHCM}}
+}}
+
+{{football box collapsible
+|date = 21 tháng 12 năm 2026
+|time = 18:00
+|score = 0–1<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{BNFC}}
+|team2 = {{THFC}}
+}}
+
+{{football box collapsible
+|date = 21 tháng 12 năm 2026
+|time = 19:15
+|score = 1–3<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{HNFC}}
+|team2 = {{TXNĐ}}
+}}
+
+{{football box collapsible
+|date = 22 tháng 12 năm 2026
+|time = 17:00
+|score = 1–0<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{HAGL}}
+|team2 = {{HLHT}}
+}}
+
+{{football box collapsible
+|date = 22 tháng 12 năm 2026
+|time = 18:00
+|score = 1–0<br>[[Tập tin:VAR System Logo.svg|30px]]
+|team1 = {{NBFC}}
+|team2 = {{TCVT}}
+}}
+
+{{football box collapsible
+|date = 8 tháng 1 năm 2027
+|time = 19:15
+|score = –
+|team1 = {{TCVT}}
+|team2 = {{CAHCM}}
+}}
+
+{{football box collapsible
+|date = 9 tháng 1 năm 2027
+|time = 17:00
+|score = –
+|team1 = {{HAGL}}
+|team2 = {{NBFC}}
+}}
+
+{{football box collapsible
+|date = 9 tháng 1 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{TPĐN}}
+|team2 = {{BNFC}}
+}}
+
+{{football box collapsible
+|date = 9 tháng 1 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{SLNA}}
+|team2 = {{HLHT}}
+}}
+
+{{football box collapsible
+|date = 10 tháng 1 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{HPFC}}
+|team2 = {{SHBĐN}}
+}}
+
+{{football box collapsible
+|date = 10 tháng 1 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{TXNĐ}}
+|team2 = {{THFC}}
+}}
+
+{{football box collapsible
+|date = 10 tháng 1 năm 2027
+|time = 19:15
+|score = –
+|team1 = {{HNFC}}
+|team2 = {{CAHN}}
+}}
+
+{{football box collapsible
+|date = 15 tháng 1 năm 2027
+|time = 19:15
+|score = –
+|team1 = {{CAHN}}
+|team2 = {{TPĐN}}
+}}
+
+{{football box collapsible
+|date = 16 tháng 1 năm 2027
+|time = 17:00
+|score = –
+|team1 = {{THFC}}
+|team2 = {{HPFC}}
+}}
+
+{{football box collapsible
+|date = 16 tháng 1 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{HLHT}}
+|team2 = {{TCVT}}
+}}
+
+{{football box collapsible
+|date = 16 tháng 1 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{SHBĐN}}
+|team2 = {{HAGL}}
+}}
+
+{{football box collapsible
+|date = 17 tháng 1 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{BNFC}}
+|team2 = {{HNFC}}
+}}
+
+{{football box collapsible
+|date = 17 tháng 1 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{CAHCM}}
+|team2 = {{SLNA}}
+}}
+
+{{football box collapsible
+|date = 17 tháng 1 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{NBFC}}
+|team2 = {{TXNĐ}}
+}}
+
+{{football box collapsible
+|date = 22 tháng 1 năm 2027
+|time = 17:00
+|score = –
+|team1 = {{HAGL}}
+|team2 = {{TCVT}}
+}}
+
+{{football box collapsible
+|date = 23 tháng 1 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{BNFC}}
+|team2 = {{TXNĐ}}
+}}
+
+{{football box collapsible
+|date = 23 tháng 1 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{NBFC}}
+|team2 = {{HLHT}}
+}}
+
+{{football box collapsible
+|date = 23 tháng 1 năm 2027
+|time = 19:15
+|score = –
+|team1 = {{HNFC}}
+|team2 = {{THFC}}
+}}
+
+{{football box collapsible
+|date = 24 tháng 1 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{TPĐN}}
+|team2 = {{CAHCM}}
+}}
+
+{{football box collapsible
+|date = 24 tháng 1 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{HPFC}}
+|team2 = {{CAHN}}
+}}
+
+{{football box collapsible
+|date = 24 tháng 1 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{SHBĐN}}
+|team2 = {{SLNA}}
+}}
+
+{{football box collapsible
+|date = 19 tháng 2 năm 2027
+|time = 19:15
+|score = –
+|team1 = {{CAHCM}}
+|team2 = {{HPFC}}
+}}
+
+{{football box collapsible
+|date = 20 tháng 2 năm 2027
+|time = 17:00
+|score = –
+|team1 = {{THFC}}
+|team2 = {{BNFC}}
+}}
+
+{{football box collapsible
+|date = 20 tháng 2 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{HLHT}}
+|team2 = {{HAGL}}
+}}
+
+{{football box collapsible
+|date = 20 tháng 2 năm 2027
+|time =
+|score = –
+|team1 = {{TCVT}}
+|team2 = {{NBFC}}
+}}
+
+{{football box collapsible
+|date = 21 tháng 2 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{SLNA}}
+|team2 = {{TPĐN}}
+}}
+
+{{football box collapsible
+|date = 21 tháng 2 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{TXNĐ}}
+|team2 = {{HNFC}}
+}}
+
+{{football box collapsible
+|date = 21 tháng 2 năm 2027
+|time = 19:15
+|score = –
+|team1 = {{CAHN}}
+|team2 = {{SHBĐN}}
+}}
+
+{{football box collapsible
+|date = 26 tháng 2 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{SHBĐN}}
+|team2 = {{BNFC}}
+}}
+
+{{football box collapsible
+|date = 27 tháng 2 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{TPĐN}}
+|team2 = {{THFC}}
+}}
+
+{{football box collapsible
+|date = 27 tháng 2 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{HLHT}}
+|team2 = {{HNFC}}
+}}
+
+{{football box collapsible
+|date = 27 tháng 2 năm 2027
+|time = 19:15
+|score = –
+|team1 = {{TCVT}}
+|team2 = {{HPFC}}
+}}
+
+{{football box collapsible
+|date = 28 tháng 2 năm 2027
+|time = 17:00
+|score = –
+|team1 = {{HAGL}}
+|team2 = {{CAHCM}}
+}}
+
+{{football box collapsible
+|date = 28 tháng 2 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{NBFC}}
+|team2 = {{SLNA}}
+}}
+
+{{football box collapsible
+|date = 28 tháng 2 năm 2027
+|time = 19:15
+|score = –
+|team1 = {{CAHN}}
+|team2 = {{TXNĐ}}
+}}
+
+{{football box collapsible
+|date = 6 tháng 3 năm 2027
+|time = 17:00
+|score = –
+|team1 = {{HAGL}}
+|team2 = {{THFC}}
+}}
+
+{{football box collapsible
+|date = 6 tháng 3 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{SLNA}}
+|team2 = {{TCVT}}
+}}
+
+{{football box collapsible
+|date = 6 tháng 3 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{HPFC}}
+|team2 = {{TXNĐ}}
+}}
+
+{{football box collapsible
+|date = 7 tháng 3 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{NBFC}}
+|team2 = {{SHBĐN}}
+}}
+
+{{football box collapsible
+|date = 7 tháng 3 năm 2027
+|time = 19:15
+|score = –
+|team1 = {{CAHCM}}
+|team2 = {{HLHT}}
+}}
+
+{{football box collapsible
+|date = 7 tháng 3 năm 2027
+|time = 19:15
+|score = –
+|team1 = {{HNFC}}
+|team2 = {{TPĐN}}
+}}
+
+{{football box collapsible
+|date = 8 tháng 3 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{BNFC}}
+|team2 = {{CAHN}}
+}}
+
+{{football box collapsible
+|date = 12 tháng 3 năm 2027
+|time = 19:15
+|score = –
+|team1 = {{HNFC}}
+|team2 = {{HAGL}}
+}}
+
+{{football box collapsible
+|date = 13 tháng 3 năm 2027
+|time = 17:00
+|score = –
+|team1 = {{THFC}}
+|team2 = {{TCVT}}
+}}
+
+{{football box collapsible
+|date = 13 tháng 3 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{SLNA}}
+|team2 = {{HPFC}}
+}}
+
+{{football box collapsible
+|date = 13 tháng 3 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{BNFC}}
+|team2 = {{NBFC}}
+}}
+
+{{football box collapsible
+|date = 14 tháng 3 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{SHBĐN}}
+|team2 = {{TTĐN}}
+}}
+
+{{football box collapsible
+|date = 14 tháng 3 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{TXNĐ}}
+|team2 = {{HLHT}}
+}}
+
+{{football box collapsible
+|date = 14 tháng 3 năm 2027
+|time = 19:15
+|score = –
+|team1 = {{CAHCM}}
+|team2 = {{CAHN}}
+}}
+
+{{football box collapsible
+|date = 19 tháng 3 năm 2027
+|time =
+|score = –
+|team1 = {{SHBĐN}}
+|team2 = {{CAHCM}}
+}}
+
+{{football box collapsible
+|date = 20 tháng 3 năm 2027
+|time =
+|score = –
+|team1 = {{TTĐN}}
+|team2 = {{HPFC}}
+}}
+
+{{football box collapsible
+|date = 20 tháng 3 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{NBFC}}
+|team2 = {{HNFC}}
+}}
+
+{{football box collapsible
+|date = 20 tháng 3 năm 2027
+|time = 19:15
+|score = –
+|team1 = {{CAHN}}
+|team2 = {{SLNA}}
+}}
+
+{{football box collapsible
+|date = 21 tháng 3 năm 2027
+|time = 17:00
+|score = –
+|team1 = {{HAGL}}
+|team2 = {{BNFC}}
+}}
+
+{{football box collapsible
+|date = 21 tháng 3 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{HLHT}}
+|team2 = {{THFC}}
+}}
+
+{{football box collapsible
+|date = 21 tháng 3 năm 2027
+|time = 19:15
+|score = –
+|team1 = {{TCVT}}
+|team2 = {{TXNĐ}}
+}}
+
+{{football box collapsible
+|date = tháng 4 năm 2027
+|time = 17:00
+|score = –
+|team1 = {{THFC}}
+|team2 = {{CAHN}}
+}}
+
+{{football box collapsible
+|date = tháng 4 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{BNFC}}
+|team2 = {{TCVT}}
+}}
+
+{{football box collapsible
+|date = tháng 4 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{SLNA}}
+|team2 = {{HAGL}}
+}}
+
+{{football box collapsible
+|date = tháng 4 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{TXNĐ}}
+|team2 = {{TPĐN}}
+}}
+
+{{football box collapsible
+|date = tháng 4 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{HPFC}}
+|team2 = {{HLHT}}
+}}
+
+{{football box collapsible
+|date = tháng 4 năm 2027
+|time = 19:15
+|score = –
+|team1 = {{CAHCM}}
+|team2 = {{NBFC}}
+}}
+
+{{football box collapsible
+|date = tháng 4 năm 2027
+|time = 19:15
+|score = –
+|team1 = {{HNFC}}
+|team2 = {{SHBĐN}}
+}}
+
+{{football box collapsible
+|date = tháng 5 năm 2027
+|time = 17:00
+|score = –
+|team1 = {{THFC}}
+|team2 = {{SLNA}}
+}}
+
+{{football box collapsible
+|date = tháng 5 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{TPĐN}}
+|team2 = {{HAGL}}
+}}
+
+{{football box collapsible
+|date = tháng 5 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{HLHT}}
+|team2 = {{BNFC}}
+}}
+
+{{football box collapsible
+|date = tháng 5 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{TXNĐ}}
+|team2 = {{CAHCM}}
+}}
+
+{{football box collapsible
+|date = tháng 5 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{HPFC}}
+|team2 = {{HNFC}}
+}}
+
+{{football box collapsible
+|date = tháng 5 năm 2027
+|time = 19:15
+|score = –
+|team1 = {{CAHN}}
+|team2 = {{NBFC}}
+}}
+
+{{football box collapsible
+|date = tháng 5 năm 2027
+|time = 19:15
+|score = –
+|team1 = {{TCVT}}
+|team2 = {{SHBĐN}}
+}}
+
+{{football box collapsible
+|date = tháng 5 năm 2027
+|time = 17:00
+|score = –
+|team1 = {{HAGL}}
+|team2 = {{CAHN}}
+}}
+
+{{football box collapsible
+|date = tháng 5 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{BNFC}}
+|team2 = {{HPFC}}
+}}
+
+{{football box collapsible
+|date = tháng 5 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{SLNA}}
+|team2 = {{TXNĐ}}
+}}
+
+{{football box collapsible
+|date = tháng 5 năm 2027
+|time =
+|score = –
+|team1 = {{SHBĐN}}
+|team2 = {{HLHT}}
+}}
+
+{{football box collapsible
+|date = tháng 5 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{NBFC}}
+|team2 = {{TPĐN}}
+}}
+
+{{football box collapsible
+|date = tháng 5 năm 2027
+|time = 19:15
+|score = –
+|team1 = {{CAHCM}}
+|team2 = {{THFC}}
+}}
+
+{{football box collapsible
+|date = tháng 5 năm 2027
+|time = 19:15
+|score = –
+|team1 = {{HNFC}}
+|team2 = {{TCVT}}
+}}
+
+{{football box collapsible
+|date = tháng 5 năm 2027
+|time = 17:00
+|score = –
+|team1 = {{THFC}}
+|team2 = {{NBFC}}
+}}
+
+{{football box collapsible
+|date = tháng 5 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{HPFC}}
+|team2 = {{HAGL}}
+}}
+
+{{football box collapsible
+|date = tháng 5 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{TPĐN}}
+|team2 = {{HLHT}}
+}}
+
+{{football box collapsible
+|date = tháng 5 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{TXNĐ}}
+|team2 = {{SHBĐN}}
+}}
+
+{{football box collapsible
+|date = tháng 5 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{SLNA}}
+|team2 = {{HNFC}}
+}}
+
+{{football box collapsible
+|date = tháng 5 năm 2027
+|time = 19:15
+|score = –
+|team1 = {{CAHCM}}
+|team2 = {{BNFC}}
+}}
+
+{{football box collapsible
+|date = tháng 5 năm 2027
+|time = 19:15
+|score = –
+|team1 = {{CAHN}}
+|team2 = {{TCVT}}
+}}
+
+{{football box collapsible
+|date = tháng 5 năm 2027
+|time = 17:00
+|score = –
+|team1 = {{HAGL}}
+|team2 = {{TXNĐ}}
+}}
+
+{{football box collapsible
+|date = tháng 5 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{SHBĐN}}
+|team2 = {{THFC}}
+}}
+
+{{football box collapsible
+|date = tháng 5 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{BNFC}}
+|team2 = {{SLNA}}
+}}
+
+{{football box collapsible
+|date = tháng 5 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{HLHT}}
+|team2 = {{CAHN}}
+}}
+
+{{football box collapsible
+|date = tháng 5 năm 2027
+|time = 18:00
+|score = –
+|team1 = {{NBFC}}
+|team2 = {{HPFC}}
+}}
+
+{{football box collapsible
+|date = tháng 5 năm 2027
+|time = 19:15
+|score = –
+|team1 = {{HNFC}}
+|team2 = {{CAHCM}}
+}}
+
+{{football box collapsible
+|date = tháng 5 năm 2027
+|time = 19:15
+|score = –
+|team1 = {{TCVT}}
+|team2 = {{SHBĐN}}
+}}

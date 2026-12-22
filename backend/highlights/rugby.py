@@ -35,6 +35,9 @@ PAGES = {
     "championscup": {2026: ("fr", "match", ("Champions Cup 2026-2027",))},
     "challengecup": {2026: ("fr", "match", ("Challenge Cup 2026-2027",))},
     "top14": {2026: ("fr", "rounds", ("Championnat de France de rugby à XV 2026-2027",))},
+    # Football leagues without a schedule of their own (wikifoot.py): the V.League's season, Liga MX's tournament
+    "vleague": {2026: ("vi", "vleague", ("Giải bóng đá Vô địch Quốc gia 2026–27",))},
+    "ligamx": {2027: ("es", "ligamx", ("Torneo Clausura 2027 (México)",))},
 }
 # The second source (cross.py), read the same way
 SECOND = {
@@ -42,7 +45,7 @@ SECOND = {
     "championscup": {2026: ("en", "rugbybox", ("2026–27 European Rugby Champions Cup pool stage",))},
     "challengecup": {2026: ("en", "rugbybox", ("2026–27 EPCR Challenge Cup pool stage",))},
 }
-SEASONS = {"championscup", "challengecup", "top14"}  # filed under the year they begin in, played from autumn to June
+SEASONS = {"championscup", "challengecup", "top14", "vleague"}  # filed under the year they begin in, played from autumn to June
 # Wikipedia's country codes that are not our keys, and names its pages write that our aliases do not hold
 CODES = {"IRE": "IRL", "SA": "RSA", "NZ": "NZL"}
 NAMES = {"edimbourg rugby": "EDI", "paris": "SF"}  # the Top 14's rounds write « Paris » for the Stade Français
@@ -190,10 +193,12 @@ _KINDS = {"rugbybox": rugbybox, "match": match_rugby, "rounds": rounds}
 
 def read(table: dict, league: str, now: datetime, get=None) -> list[dict]:
     """Every game of the pages to read now, each once (the day and the two sides make a game)."""
+    from . import wikifoot
+    kinds = {**_KINDS, "vleague": wikifoot.vleague, "ligamx": wikifoot.ligamx}
     lang, kind, names = pages(table, league, now) or ("", "", ())
     seen: dict = {}
     for page in names:
-        for g in _KINDS[kind]((get or wikitext)(lang, page), league):
+        for g in kinds[kind]((get or wikitext)(lang, page), league):
             day = datetime.fromtimestamp(g["kickoff"], timezone.utc).strftime("%Y%m%d")
             seen[day, g["home"][1], g["away"][1]] = g
     if names and not seen:

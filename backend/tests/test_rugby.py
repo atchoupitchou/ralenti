@@ -111,6 +111,8 @@ def only_rugby(monkeypatch):
     calls = []
 
     def wikitext(lang, page):
+        if page not in FILES:  # the football leagues' pages (test_wikifoot.py)
+            raise OSError("not this test's")
         calls.append(page)
         return get(lang, page)
 

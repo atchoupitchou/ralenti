@@ -46,7 +46,7 @@ log = logging.getLogger(__name__)
 
 FETCH_EVERY = 3600
 # The J.League's site: once a day is plenty; Wikipedia's draws at each run; the NFL's season whole, four times a day
-EVERY = {"j1": 86400, "ao": 900, "nfl": 6 * 3600, "nhl": nhl_pages.EVERY, **{lg: rugby.EVERY for lg in rugby.PAGES}}
+EVERY = {"j1": 86400, "thaileague": 86400, "ao": 900, "nfl": 6 * 3600, "nhl": nhl_pages.EVERY, **{lg: rugby.EVERY for lg in rugby.PAGES}}
 # Scores kept although the league has no match page yet (matches.EXT_PAGES): they wait for the pages (the feed has none).
 SCORES_KEPT = {"nhl", "nfl"}
 UA = "ralenti-crawler (+https://ralenti.app)"  # Wikipedia asks for a way to reach us
@@ -160,6 +160,36 @@ def saudi(now: datetime) -> list[tuple]:
              teams.get(f["team_a"], [None, None]), "FINISHED" if f.get("finished") else None,
              f.get("team_h_score") if f.get("finished") else None, f.get("team_a_score") if f.get("finished") else None)
             for f in _get(f"{base}/fixtures/") if f.get("kickoff_time") and f.get("event")]
+
+
+THAI_API = "https://competition.tl.prod.c0d1um.io/thaileague/api/match-day-match-public/"
+THAI_TOURNAMENTS = {2026: 224}  # Thai League 1 2026/27; the next season's id is in the site's season list
+
+
+def thaileague(now: datetime, get=None) -> list[tuple]:
+    """The Thai League's own public API (its site's, no key, no written terms: read as UEFA's is, the facts only,
+    once a day; scope, 22 Dec 2026): the season's 240 games, their day and hour in Bangkok, their round. A game
+    cancelled is left out."""
+    tournament = THAI_TOURNAMENTS.get(now.year if now.month >= 7 else now.year - 1)
+    if not tournament:
+        return []
+    bkk, out, url = timezone(timedelta(hours=7)), [], f"{THAI_API}?tournament={tournament}&page=1"
+    for _ in range(12):  # 40 games a page; « next » names the following one
+        page = (get or _get)(url)
+        for g in page.get("results") or []:
+            day = re.fullmatch(r"(\d{4})-(\d\d)-(\d\d)", g.get("start_date") or "")
+            hm = re.fullmatch(r"(\d{1,2}):(\d\d)(?::\d\d)?", g.get("start_time") or "")
+            if not day or g.get("is_cancel"):
+                continue
+            at = datetime(*(int(x) for x in day.groups()), *((int(hm.group(1)), int(hm.group(2))) if hm else (0, 0)), tzinfo=bkk)
+            md = str(g.get("match_day_name") or "")
+            out.append((g["id"], int(at.timestamp()), int(md) if md.isdigit() else None, None,
+                        [g.get("home_team_name_en"), g.get("home_team_alias")], [g.get("away_team_name_en"), g.get("away_team_alias")],
+                        None, None, None, None if hm else {"day": True}))
+        url = page.get("next")
+        if not url or not url.startswith(THAI_API):
+            break
+    return out
 
 
 def superlig(now: datetime) -> list[tuple]:
@@ -577,6 +607,7 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
     jobs["saudi"] = lambda: saudi(nowdt)
     jobs["j1"] = lambda: j1(nowdt)
     jobs["superlig"] = lambda: superlig(nowdt)
+    jobs["thaileague"] = lambda: thaileague(nowdt)
     if ao_active(nowdt):
         jobs["ao"] = lambda: ao(nowdt)
     for cup in cups.CUPS:  # Wikipedia's season pages: five calls an hour
