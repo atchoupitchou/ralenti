@@ -84,3 +84,12 @@ clic sur chevron dans la barre "classement", oui affichage G N P sur ordinateur.
 - ux met la maquette à jour et confie la construction.
 - Périmètre fait garder « Source : Wikipédia (CC BY-SA) » à l'écran, avec un lien.
 - Rien de public avant le bon de l'utilisateur sur une version à voir. Aucune dépense, quota 0.
+
+## Correction (android, 22 déc. au soir, branche classement 8c16a231)
+- Beaucoup de tables ne portent pas victoires, nuls et défaites (`win_`/`draw_`/`loss_`, vus sur
+  la Pro League), mais les scores des matchs. C'est le module de Wikipédia qui calcule et ordonne
+  les clubs (égalités, points retirés). Ce que j'écrivais plus haut est donc partiel.
+- Android ne recalcule rien. Il demande à Wikipédia de dessiner la table (API, 2 appels par
+  ligue et par jour) et lit les lignes dans ce dessin.
+- Vu : Ligue 1 (Marseille 26 pts avec son point retiré), Premier League, Ligue des champions.
+- Classements gardés dans `classements.json` à part : le flux ne grossit pas.
