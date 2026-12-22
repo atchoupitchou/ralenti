@@ -172,7 +172,7 @@ fun PhoneGame(m: Match, state: UiState, vm: AppViewModel, onBack: () -> Unit, on
             } else if (builtIn) key(current.id, replays) {
                 PhonePlayer(current, state.prefs.quality, state.prefs.subtitles, state.prefs.videoLang,
                     onPlaying = { vm.embed.worked(current) }, onFailed = { failed(current) },
-                    onEnded = { ended = true; counting = true })
+                    onEnded = { dev.highlights.tv.ui.EndSeen.ids += m.id; ended = true; counting = true })
             } else {
                 // The YouTube app plays it: the picture, and a button.
                 Box(Modifier.fillMaxSize().clickable { Launcher.play(ctx, current.id, state.prefs.player) }) {
@@ -258,8 +258,13 @@ private fun PhoneEnd(m: Match, rows: List<dev.highlights.tv.ui.EndRow>, counting
                         }
                         Text(dev.highlights.tv.ui.versus(card.match, "–"), color = Color.White, fontFamily = Condensed, fontSize = 16.sp,
                             lineHeight = 18.sp, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-                        Text(if (next) stringResource(R.string.up_next_in, left) else card.league, fontSize = 11.sp, maxLines = 1,
-                            overflow = TextOverflow.Ellipsis, color = if (next) Accent else Muted)
+                        // The league, and at the end of its line the countdown, as on the TV.
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(card.league, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, color = Muted,
+                                modifier = Modifier.weight(1f))
+                            if (next) Text(stringResource(R.string.up_next_in, left), fontSize = 11.sp, maxLines = 1,
+                                fontWeight = FontWeight.SemiBold, color = Accent)
+                        }
                     }
                 }
             }

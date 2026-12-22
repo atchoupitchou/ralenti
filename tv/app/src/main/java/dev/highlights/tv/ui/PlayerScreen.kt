@@ -212,7 +212,7 @@ fun PlayerScreen(
                     1 -> { playing = true; if (!started) { started = true; playingCb() } }
                     2 -> { playing = false; stutter.reset() }
                     // The end: the next highlight after a countdown, or back to the list.
-                    0 -> { done = true; ended = true; js("p.stopVideo()") }  // nothing to offer: « C'est tout pour aujourd'hui »
+                    0 -> { done = true; ended = true; EndSeen.ids += match.id; js("p.stopVideo()") }  // nothing to offer: « C'est tout pour aujourd'hui »
                 }
             }
             @JavascriptInterface fun rates(list: String) = main.post {
@@ -649,7 +649,7 @@ internal fun EndScreen(match: Match, rows: List<EndRow>, row: Int, col: Int, cou
         }
         if (rows.isEmpty()) Text(stringResource(R.string.end_all_today), fontSize = 20.sp, color = Muted, modifier = Modifier.padding(top = 24.dp))
         if (rows.isEmpty()) Text(stringResource(R.string.end_replay), fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = OnAccent,
-            modifier = Modifier.border(2.dp, Color.White, RoundedCornerShape(8.dp)).background(Accent, RoundedCornerShape(8.dp))
+            modifier = Modifier.padding(top = 14.dp).border(2.dp, Color.White, RoundedCornerShape(8.dp)).background(Accent, RoundedCornerShape(8.dp))
                 .padding(horizontal = 18.dp, vertical = 10.dp))
         Box(Modifier.weight(1f))
         if (rows.isNotEmpty()) Text(stringResource(R.string.end_keys), fontSize = 14.sp, color = Muted)

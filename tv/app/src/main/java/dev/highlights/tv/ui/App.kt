@@ -304,7 +304,9 @@ internal fun endCards(feed: dev.highlights.tv.data.Feed, prefs: dev.highlights.t
     fun day(x: Match) = (x.date * 1000 + zone.getOffset(x.date * 1000)) / 86_400_000
     fun followed(x: Match) = x.league in prefs.leagues && x.passes(prefs.clubs)
     fun cards(l: List<Match>) = l.mapNotNull { n -> pick(n)?.let { EndCard(n, it, names[n.league] ?: "") } }
-    val others = feed.matches.filter { it.id != m.id }
+    // Not the games already watched to their end since the app started: two games of one day would send the
+    // viewer from one to the other without end (seen on the phone, 23 Dec 2026).
+    val others = feed.matches.filter { it.id != m.id && it.id !in EndSeen.ids }
     val same = cards(endSameDay(others.filter { day(it) == day(m) }, m.league, ::followed))
     val week = cards(endNotToMiss(others.filter { followed(it) && it.date >= now - HomeRows.WEEK }).take(12))
     return same to week
@@ -317,3 +319,6 @@ internal fun endSameDay(games: List<Match>, league: String, followed: (Match) ->
 /** « À ne pas rater »: by the feed's note, then by the views. */
 internal fun endNotToMiss(games: List<Match>): List<Match> =
     games.sortedWith(compareByDescending<Match> { it.note }.thenByDescending { n -> n.videos.maxOfOrNull { it.views ?: 0L } ?: 0L })
+
+/** The games watched to their end since the app started: the end screen does not offer them again. */
+object EndSeen { val ids: MutableSet<String> = java.util.Collections.synchronizedSet(mutableSetOf()) }
