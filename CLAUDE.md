@@ -78,7 +78,8 @@ tab), and whoever restarts an agent updates the Address row.
   private (the user, 22 Dec 2026: « j'autorise forge à faire des captures vidéos depuis sur la firetv ou la
   philips (bien entendu, à condition que l'appartement ne soit pas loué en airbnb) »; « oui, forge peut filmer
   quelque soit l'édition »; « oui » to the key presses). Rules: only when `appart-libre HH:MM` (command on
-  debian-vitry, answer by homelab: oui / non / doute, never the calendar link) says « oui »; « doute » means ask the
+  debian-vitry, by homelab: oui / non / doute, never the calendar link; forge has no access to debian-vitry: it asks
+  the orchestrator, who runs it and gives it the one word) says « oui »; « doute » means ask the
   user, « non » means never. One adb connection per TV, kept by forge with a lock; the others disconnect first or
   go through it. TV muted, state restored. No capture where one of the user's accounts shows, no app installed or
   removed without being asked, the code and keys of the private reference never touched. A film of a private
