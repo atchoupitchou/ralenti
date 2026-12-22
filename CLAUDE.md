@@ -60,6 +60,14 @@ tab), and whoever restarts an agent updates the Address row.
   `~/Claude/ralenti-famille`; its address changes each time the orchestrator starts it again, so check `hc ls`). The orchestrator started it, so it can write to the orchestrator (one message per
   step) and the orchestrator to it; it ends if the orchestrator's terminal ends (the user, 21 Dec 2026: « pas besoin
   de --outlive-parent, car j'aimerais qu'il garde sa communication avec orchestre »).
+- **forge** (the user, 23 Dec 2026: « forge, ok », « je te confie la ligne dans CLAUDE.md ») is the heavy-work agent, on
+  `omarchy` (20 GB RAM, 10 cores; `omarchy/forge`, folder `~/Claude/forge`, outside any Ralenti repository; its address
+  changes each time the orchestrator starts it, so check `hc ls`). Android, web, UX, scope and the orchestrator hand it
+  what needs RAM, disk or computing power: heavy builds (unsigned APK + short SHA-256), page and emulator captures,
+  measurements, work on big files. One heavy task at a time, with a queue it keeps. The user wants android to hand it its
+  heavy work as often as it can (« beaucoup de travail passe par lui et c'est souvent lui que j'attends »). It decides
+  nothing and publishes nothing; no key ever reaches it (signing stays on debian-vitry); it knows nothing of the Gold
+  Standard and never connects to the TVs. The orchestrator started it, so it ends if the orchestrator's terminal ends.
 - Releases, version numbers and pushes of the feed or site happen from `main` only: web commits
   site changes on its branch, main merges and publishes them, then purges Cloudflare.
   Exception (the user, 20 Dec 2026: « oui », to « web publie le site seul, après ton oui »): changes that touch only
