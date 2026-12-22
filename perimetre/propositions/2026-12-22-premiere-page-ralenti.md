@@ -57,3 +57,10 @@ Ce qui ferait monter la chance : un article dans un grand média français, la f
 
 Search Console, chaque semaine : impressions et position sur « ralenti » filtré sur la France ;
 la ligne entre dans l'étude « Chances de réussite » de l'admin.
+
+## Décision de l'utilisateur (22 déc. 2026)
+
+« Oui, publie dès mon bon. » Pour les points 1 et 2 : web (t17) ajoute les données WebSite et
+Organization à l'accueil ; ux (t1w) maquette le nom dans le titre de l'accueil, l'utilisateur
+choisit, web construit. Confié à web et ux, orchestre (t1z) prévenu. Presse, annuaires et vidéo
+restent proposés.
