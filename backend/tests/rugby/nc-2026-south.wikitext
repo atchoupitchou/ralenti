@@ -1,0 +1,143 @@
+{{rugbybox
+|date = 4 July 2026
+|time = 19:10 [[NZST]] ([[UTC+12]])
+|team1 = (1 BP) {{ru-rt|NZL}}
+|score = 34–32
+|team2 = {{ru|FRA}} (2 BP)
+}}
+
+{{rugbybox
+|date = 4 July 2026
+|time = 17:40 [[Japan_Standard_Time|JST]] ([[UTC+9]]) 
+|team1 = {{ru-rt|JPN}}
+|score = 27–10
+|team2 = {{ru|ITA}}
+}}
+
+{{rugbybox
+|date = 4 July 2026
+|time = 20:10 [[Australian Eastern Standard Time|AEST]] ([[UTC+10]])
+|team1 = (2 BP) {{ru-rt|AUS}}
+|score = 31–33
+|team2 = {{ru|IRE}} (1 BP)
+}}
+
+{{rugbybox
+|date = 4 July 2026
+|time = 14:10 [[British Summer Time|BST]] ([[UTC+1]])
+|team1 = {{ru-rt|FIJ}}
+|score = 24–39
+|team2 = {{ru|WAL}} (1 BP)
+}}
+
+{{rugbybox
+|date = 4 July 2026
+|time = 17:40 [[South African Standard Time|SAST]] ([[UTC+2]])
+|team1 = (1 BP) {{ru-rt|RSA}}
+|score = 45–21
+|team2 = {{ru|ENG}}
+}}
+
+{{rugbybox
+|date = 4 July 2026
+|time = 16:10 [[Time in Argentina|ART]] ([[UTC-03]])
+|team1 = (1 BP) {{ru-rt|ARG}}
+|score = 38–47
+|team2 = {{ru|SCO}} (1 BP)
+}}
+
+{{rugbybox
+|date = 11 July 2026
+|time = 17:10 [[NZST]] ([[UTC+12]])
+|team1 = (1 BP) {{ru-rt|NZL}}
+|score = 47–17
+|team2 = {{ru|ITA}}
+}}
+
+{{rugbybox
+|date = 11 July 2026
+|time = 17:40 [[Australian Eastern Standard Time|AEST]] ([[UTC+10]])
+|team1 = (1 BP) {{ru-rt|AUS}}
+|score = 26–42
+|team2 = {{ru|FRA}} (1 BP)
+}}
+
+{{rugbybox
+|date = 11 July 2026
+|time = 20:10 [[Australian Eastern Standard Time|AEST]] ([[UTC+10]])
+|team1 = {{ru-rt|JPN}}
+|score = 20–36
+|team2 = {{ru|IRE}} (1 BP)
+}}
+
+{{rugbybox
+|date = 11 July 2026
+|time = 14:10 [[British Summer Time|BST]] ([[UTC+1]])
+|team1 = {{ru-rt|FIJ}}
+|score = 8–73
+|team2 = {{ru|ENG}} (1 BP)
+}}
+
+{{rugbybox
+|date = 11 July 2026
+|time = 17:40 [[South African Standard Time|SAST]] ([[UTC+2]])
+|team1 = (1 BP) {{ru-rt|RSA}}
+|score = 42–28
+|team2 = {{ru|SCO}} (1 BP)
+}}
+
+{{rugbybox
+|date = 11 July 2026
+|time = 16:10 [[Time in Argentina|ART]] ([[UTC-03]])
+|team1 = (1 BP) {{ru-rt|ARG}}
+|score = 35–21
+|team2 = {{ru|WAL}}
+}}
+
+{{rugbybox
+|date = 18 July 2026
+|time = 19:10 [[NZST]] ([[UTC+12]])
+|team1 = (1 BP) {{ru-rt|NZL}}
+|score = 40–21
+|team2 = {{ru|IRE}}
+}}
+
+{{rugbybox
+|date = 18 July 2026
+|time = 17:40 [[Japan Standard Time|JST]] ([[UTC+9]]) 
+|team1 = {{ru-rt|JPN}}
+|score = 15–42
+|team2 = {{ru|FRA}} (1 BP)
+}}
+
+{{rugbybox
+|date = 18 July 2026
+|time = 18:10 [[Australian Western Standard Time|AWST]] ([[UTC+8]])
+|team1 = (1 BP) {{ru-rt|AUS}}
+|score = 57–10
+|team2 = {{ru|ITA}}
+}}
+
+{{rugbybox
+|date = 18 July 2026
+|time = 14:10 [[British Summer Time|BST]] ([[UTC+1]])
+|team1 = {{ru-rt|FIJ}}
+|score = 17–33
+|team2 = {{ru|SCO}} (1 BP)
+}}
+
+{{rugbybox
+|date = 18 July 2026
+|time = 17:40 [[South African Standard Time|SAST]] ([[UTC+2]])
+|team1 = (1 BP) {{ru-rt|RSA}}
+|score = 43–0
+|team2 = {{ru|WAL}}
+}}
+
+{{rugbybox
+|date = 18 July 2026
+|time = 16:10 [[Time in Argentina|ART]] ([[UTC-03]])
+|team1= (1 BP) {{ru-rt|ARG}}
+|score = 24–31
+|team2 = {{ru|ENG}} (1 BP)
+}}

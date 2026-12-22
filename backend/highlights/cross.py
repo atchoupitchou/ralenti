@@ -165,6 +165,28 @@ def fetch(db: sqlite3.Connection, now: int | None = None, get=None) -> int:
     return n
 
 
+def fetch_wikipedia(db: sqlite3.Connection, now: int | None = None, get=None) -> int:
+    """Rugby's second source: French Wikipedia's page of the edition (rugby.FR_PAGES), once a day."""
+    from datetime import datetime, timezone
+    from . import rugby
+    now = now or int(time.time())
+    ensure_schema(db)
+    n, nowdt = 0, datetime.fromtimestamp(now, timezone.utc)
+    for league in rugby.FR_PAGES:
+        last = db.execute("SELECT v FROM meta WHERE k=?", (f"x_fetched:fr.wikipedia:{league}",)).fetchone()
+        if (last and now - int(last[0]) < rugby.EVERY) or not rugby.pages(rugby.FR_PAGES, league, nowdt):
+            continue
+        games = rugby.second(league, nowdt, get)
+        if not games:
+            raise ValueError(f"fr.wikipedia {league}: no game read")
+        db.execute("DELETE FROM x_matches WHERE source='fr.wikipedia' AND league=?", (league,))
+        db.executemany("INSERT INTO x_matches VALUES (?,?,?,?,?,?,?,?,?,?)", games)
+        db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (f"x_fetched:fr.wikipedia:{league}", str(now)))
+        db.commit()
+        n += len(games)
+    return n
+
+
 def _words(name: str) -> set[str]:
     from .classify import normalize
     return {w for w in normalize(name or "").split() if len(w) >= 5}
@@ -229,6 +251,8 @@ def report(db: sqlite3.Connection, now: int | None = None) -> dict:
               "ext_matches" if lg in FIXTUREDOWNLOAD_EXT else "fd_matches", "fixturedownload", "fixturedownload.com")
              for lg in (*FIXTUREDOWNLOAD, *FIXTUREDOWNLOAD_EXT)]
     pairs += [(lg, "wikipedia", "ext_matches", "legaseriea", "legaseriea.it") for lg in LEGA]
+    from . import rugby
+    pairs += [(lg, "en.wikipedia.org", "ext_matches", "fr.wikipedia", "fr.wikipedia.org") for lg in rugby.FR_PAGES]
     for league, first, table, source, site in pairs:
         try:
             ours = db.execute(f"SELECT home_key, away_key, kickoff, status, score_home, score_away, home_name, away_name FROM {table} "
@@ -240,5 +264,9 @@ def report(db: sqlite3.Connection, now: int | None = None) -> dict:
         if not theirs:
             out[league] = {"sources": [first]}
             continue
+        if league in rugby.FR_PAGES:  # a final on neutral ground: the two pages do not name the same side first
+            ours = [r if r[0] <= r[1] else (r[1], r[0], r[2], r[3], r[5], r[4], r[7], r[6]) for r in ours]
+            theirs = [r if not (r[0] and r[1]) or r[0] <= r[1] else (r[1], r[0], r[2], r[4], r[3], r[6], r[5], r[7])
+                      for r in theirs]
         out[league] = {"sources": [first, site], **compare(first, ours, source, theirs, now)}
     return out

@@ -1,0 +1,143 @@
+{{rugbybox
+|date = 6 November 2026
+|time = 20:10 [[Greenwich Mean Time|GMT]] ([[UTC+0]])
+|team1 = (1 BP) {{ru-rt|IRE}}
+|score = 42–12
+|team2 = {{ru|ARG}}
+}}
+
+{{rugbybox
+|date = 7 November 2026
+|time = 12:40 [[Central European Time|CET]] ([[UTC+1]])
+|team1 = {{ru-rt|ITA}}
+|score = 7–66
+|team2 = {{ru|RSA}} (1 BP)
+}}
+
+{{rugbybox
+|date = 7 November 2026
+|time = 14:10 [[Greenwich Mean Time|GMT]] ([[UTC+0]])
+|team1 = {{ru-rt|SCO}}
+|score = 21–43
+|team2 = {{ru|NZL}} (1 BP)
+}}
+
+{{rugbybox
+|date = 7 November 2026
+|time = 16:40 [[Greenwich Mean Time|GMT]] ([[UTC+0]])
+|team1 = (1 BP) {{ru-rt|WAL}}
+|score = 28–21
+|team2 = {{ru|JPN}} (1 BP)
+}}
+
+{{rugbybox
+|date = 7 November 2026
+|time = 21:10 [[Central European Time|CET]] ([[UTC+1]])
+|team1 = (1 BP) {{ru-rt|FRA}}
+|score = 54–17
+|team2 = {{ru|FIJ}}
+}}
+
+{{rugbybox
+|date = 8 November 2026
+|time = 15:10 [[Greenwich Mean Time|GMT]] ([[UTC+0]])
+|team1 = (1 BP) {{ru-rt|ENG}}
+|score = 45–22
+|team2 = {{ru|AUS}}
+}}
+
+{{rugbybox
+|date = 13 November 2026
+|time = 21:10 [[Central European Time|CET]] ([[UTC+1]])
+|team1 = {{ru-rt|FRA}}
+|score = 21–19
+|team2 = {{ru|RSA}} (1 BP)
+}}
+
+{{rugbybox
+|date = 14 November 2026
+|time = 12:40 [[Central European Time|CET]] ([[UTC+1]])
+|team1 = (1 BP) {{ru-rt|ITA}}
+|score = 14–19
+|team2 = {{ru|ARG}}
+}}
+
+{{rugbybox
+|date = 14 November 2026
+|time = 14:10 [[Greenwich Mean Time|GMT]] ([[UTC+0]])
+|team1 = (1 BP) {{ru-rt|WAL}}
+|score = 35–28
+|team2 = {{ru|NZL}} (2 BP)
+}}
+
+{{rugbybox
+|date = 14 November 2026
+|time = 16:40 [[Greenwich Mean Time|GMT]] ([[UTC+0]])
+|team1 = (1 BP) {{ru-rt|ENG}}
+|score = 78–15
+|team2 = {{ru|JPN}}
+}}
+
+{{rugbybox
+|date = 14 November 2026
+|time = 20:10 [[Greenwich Mean Time|GMT]] ([[UTC+0]])
+|team1 = (1 BP) {{ru-rt|IRE}}
+|score = 43–15
+|team2 = {{ru|FIJ}}
+}}
+
+{{rugbybox
+|date = 15 November 2026
+|time = 15:10 [[Greenwich Mean Time|GMT]] ([[UTC+0]])
+|team1 = {{ru-rt|SCO}}
+|score = 15–12
+|team2 = {{ru|AUS}} (1 BP)
+}}
+
+{{rugbybox
+|date = 21 November 2026
+|time = 14:10 [[Greenwich Mean Time|GMT]] ([[UTC+0]])
+|team1 = (1 BP) {{ru-rt|ENG}}
+|score = 37–12
+|team2 = {{ru|NZL}}
+}}
+
+{{rugbybox
+|date = 21 November 2026
+|time = 14:10 [[Greenwich Mean Time|GMT]] ([[UTC+0]])
+|team1 = (1 BP) {{ru-rt|SCO}}
+|score = 67–5
+|team2 = {{ru|JPN}}
+}}
+
+{{rugbybox
+|date = 21 November 2026
+|time = 16:40 [[Greenwich Mean Time|GMT]] ([[UTC+0]])
+|team1 = {{ru-rt|IRE}}
+|score = 20–17
+|team2 = {{ru|RSA}} (1 BP)
+}}
+
+{{rugbybox
+|date = 21 November 2026
+|time = 17:40 [[Central European Time|CET]] ([[UTC+1]])
+|team1 = (1 BP) {{ru-rt|ITA}}
+|score = 16–21
+|team2 = {{ru|FIJ}}
+}}
+
+{{rugbybox
+|date = 21 November 2026
+|time = 20:10 [[Greenwich Mean Time|GMT]] ([[UTC+0]])
+|team1 = (2 BP) {{ru-rt|WAL}}
+|score = 26–29
+|team2 = {{ru|AUS}} (1 BP)
+}}
+
+{{rugbybox
+|date = 21 November 2026
+|time = 21:10 [[Central European Time|CET]] ([[UTC+1]])
+|team1 = (1 BP) {{ru-rt|FRA}}
+|score = 45–17
+|team2 = {{ru|ARG}}
+}}

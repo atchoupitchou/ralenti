@@ -1,0 +1,47 @@
+{{rugbybox
+|date = 27 November 2026
+|time = 16:40 [[GMT]] ([[UTC+0]])
+|team1 = {{ru-rt|FIJ}}
+|score = [[2026 Nations Championship Finals#Eleventh place final|21–23]]
+|team2 = {{ru|ITA}}
+}}
+
+{{rugbybox
+|date = 28 November 2026
+|time = 13:10 [[GMT]] ([[UTC+0]]) 
+|team1 = {{ru-rt|WAL}}
+|score = [[2026 Nations Championship Finals#Ninth place final|40–10]]
+|team2 = {{ru|JPN}}
+}}
+
+{{rugbybox
+|date = 29 November 2026
+|time = 13:10 [[GMT]] ([[UTC+0]])
+|team1 = {{ru-rt|SCO}}
+|score = [[2026 Nations Championship Finals#Seventh place final|26–34]]
+|team2 = {{ru|ARG}}
+}}
+
+{{rugbybox
+|date = 27 November 2026
+|time = 20:10 [[GMT]] ([[UTC+0]])
+|team1 = {{ru-rt|IRE}} 
+|score = [[2026 Nations Championship Finals#Fifth place final|38–14]]
+|team2 = {{ru|AUS}}
+}}
+
+{{rugbybox
+|date = 28 November 2026
+|time = 16:40 [[GMT]] ([[UTC+0]])
+|team1 = {{ru-rt|ENG}}
+|score = [[2026 Nations Championship Finals#Third place final|8–26]]
+|team2 = {{ru|NZL}}
+}}
+
+{{rugbybox
+|date = 29 November 2026
+|time = 16:40 [[GMT]] ([[UTC+0]])
+|team1 = {{ru-rt|RSA}}
+|score = [[2026 Nations Championship Finals#Nations Championship Final|34–40]]
+|team2 = {{ru|FRA}}
+}}

@@ -101,6 +101,10 @@ def main(argv=None):
             except Exception as exc:  # the second source never stops a run
                 logging.warning("second source: %s", exc)
             try:
+                cross.fetch_wikipedia(db)  # rugby's games read a second time on French Wikipedia, once a day
+            except Exception as exc:
+                logging.warning("second source (wikipedia): %s", exc)
+            try:
                 cross.fetch_organisers(db)  # the organisers' own schedules, once a day (« usage fair »)
             except Exception as exc:
                 logging.warning("organisers: %s", exc)

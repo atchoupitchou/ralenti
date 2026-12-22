@@ -21,7 +21,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 
 from .catalog import HOME_LEAGUES, LANGUAGES, LEAGUES, PRESETS, SOURCES_BY_KEY, SHORT_NAMES
-from . import catalog, cups, mma, nhl, note
+from . import catalog, cups, mma, nhl, note, rugby
 from .classify import classify, team_name
 from .teams import TEAMS
 
@@ -99,7 +99,10 @@ _FOOTBALL_LEAGUES = {lg["key"] for lg in LEAGUES
 # The NFL too, once balldontlie's schedule is there (schedules.nfl). The NHL's games are still made from its own
 # channel's titles, which date them; Wikipedia's team pages (nhl.py) then say which of the two plays at home and on
 # which day — they give no hour, so there is no kick-off to wait for, and a game stays without one.
-INDEX_LEAGUES = {"uel", "uecl", "unl", "euroleague", "mls", "saudi", "j1", "superlig", "nba", "nfl", "ao", *cups.CUPS}
+# Rugby since 22 Dec 2026 (rugby.py: Wikipedia's pages of each edition; the user: « Mise en place du mode index pour
+# toutes les compétitions en cours »).
+INDEX_LEAGUES = {"uel", "uecl", "unl", "euroleague", "mls", "saudi", "j1", "superlig", "nba", "nfl", "ao", *cups.CUPS,
+                 *rugby.EN_PAGES}
 # The leagues read at football-data.org, in index mode since 20 Dec 2026 with the schedule already kept for the
 # match pages (fd_matches): the titles alone made 18 games that never were there — basketball's Liga Endesa taken
 # for LaLiga, Liga Portugal 2, archives of « 10 años de goles », a cup game filed in the league (scope's

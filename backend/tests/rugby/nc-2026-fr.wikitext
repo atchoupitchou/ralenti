@@ -1,0 +1,335 @@
+{{Match rugby
+  |date         = {{date|4 juillet 2026}}
+  |heure        = {{heure|9|10|fuseau=[[Heure d'été d'Europe centrale|CEST]]}}
+  |score        = '''34''' - 32
+  |équipe1      = '''{{Nouvelle-Zélande rugby|d}}'''
+  |équipe2      = {{France rugby}}
+}}
+
+{{Match rugby
+  |date         = {{date|4 juillet 2026}}
+  |heure        = {{heure|10|40|fuseau=[[Heure d'été d'Europe centrale|CEST]]}}
+  |score        = '''27''' - 10
+  |équipe1      = '''{{Japon rugby|d}}'''
+  |équipe2      = {{Italie rugby}}
+}}
+
+{{Match rugby
+  |date         = {{date|4 juillet 2026}}
+  |heure        = {{heure|12|10|fuseau=[[Heure d'été d'Europe centrale|CEST]]}}
+  |score        = 31 - '''33'''
+  |équipe1      = {{Australie rugby|d}}
+  |équipe2      = '''{{Irlande rugby}}'''
+}}
+
+{{Match rugby
+  |date         = {{date|4 juillet 2026}}
+  |heure        = {{heure|15|10|fuseau=[[Heure d'été d'Europe centrale|CEST]]}}
+  |score        = 24 - '''39'''
+  |équipe1      = {{Fidji rugby|d}}
+  |équipe2      = '''{{Pays de Galles rugby}}'''
+}}
+
+{{Match rugby
+  |date         = {{date|4 juillet 2026}}
+  |heure        = {{heure|17|40|fuseau=[[Heure d'été d'Europe centrale|CEST]]}}
+  |score        = '''45''' - 21
+  |équipe1      = '''{{Afrique du Sud rugby|d}}'''
+  |équipe2      = {{Angleterre rugby}}
+}}
+
+{{Match rugby
+  |date         = {{date|4 juillet 2026}}
+  |heure        = {{heure|21|10|fuseau=[[Heure d'été d'Europe centrale|CEST]]}}
+  |score        = 38 - '''47'''
+  |équipe1      = {{Argentine rugby|d}}
+  |équipe2      = {{Écosse rugby}}
+}}
+
+{{Match rugby
+  |date         = {{date|11 juillet 2026}}
+  |heure        = {{heure|7|10|fuseau=[[Heure d'été d'Europe centrale|CEST]]}}
+  |score        = '''47''' - 17
+  |équipe1      = '''{{Nouvelle-Zélande rugby|d}}'''
+  |équipe2      = {{Italie rugby}}
+}}
+
+{{Match rugby
+  |date         = {{date|11 juillet 2026}}
+  |heure        = {{heure|9|40|fuseau=[[Heure d'été d'Europe centrale|CEST]]}}
+  |score        = 26 - '''42'''
+  |équipe1      = {{Australie rugby|d}}
+  |équipe2      = '''{{France rugby}}'''
+}}
+
+{{Match rugby
+  |date         = {{date|11 juillet 2026}}
+  |heure        = {{heure|12|10|fuseau=[[Heure d'été d'Europe centrale|CEST]]}}
+  |score        = 20 - '''36'''
+  |équipe1      = {{Japon rugby|d}}
+  |équipe2      = '''{{Irlande rugby}}'''
+}}
+
+{{Match rugby
+  |date         = {{date|11 juillet 2026}}
+  |heure        = {{heure|15|10|fuseau=[[Heure d'été d'Europe centrale|CEST]]}}
+  |score        = 8 - '''73'''
+  |équipe1      = {{Fidji rugby|d}}
+  |équipe2      = '''{{Angleterre rugby}}'''
+}}
+
+{{Match rugby
+  |date         = {{date|11 juillet 2026}}
+  |heure        = {{heure|17|40|fuseau=[[Heure d'été d'Europe centrale|CEST]]}}
+  |score        = '''42''' - 28
+  |équipe1      = '''{{Afrique du Sud rugby|d}}'''
+  |équipe2      = {{Écosse rugby}}
+}}
+
+{{Match rugby
+  |date         = {{date|11 juillet 2026}}
+  |heure        = {{heure|21|10|fuseau=[[Heure d'été d'Europe centrale|CEST]]}}
+  |score        = '''35''' - 21
+  |équipe1      = '''{{Argentine rugby|d}}'''
+  |équipe2      = {{Pays de Galles rugby}}
+}}
+
+{{Match rugby
+  |date         = {{date|18 juillet 2026}}
+  |heure        = {{heure|9|10|fuseau=[[Heure d'été d'Europe centrale|CEST]]}}
+  |score        = '''40''' - 21
+  |équipe1      = '''{{Nouvelle-Zélande rugby|d}}'''
+  |équipe2      = {{Irlande rugby}}
+}}
+
+{{Match rugby
+  |date         = {{date|18 juillet 2026}}
+  |heure        = {{heure|10|40|fuseau=[[Heure d'été d'Europe centrale|CEST]]}}
+  |score        = 15 - '''42''' 
+  |équipe1      = {{Japon rugby|d}}
+  |équipe2      = '''{{France rugby}}'''
+}}
+
+{{Match rugby
+  |date         = {{date|18 juillet 2026}}
+  |heure        = {{heure|12|10|fuseau=[[Heure d'été d'Europe centrale|CEST]]}}
+  |score        = '''57''' - 10
+  |équipe1      = '''{{Australie rugby|d}}'''
+  |équipe2      = {{Italie rugby}}
+}}
+
+{{Match rugby
+  |date         = {{date|18 juillet 2026}}
+  |heure        = {{heure|15|10|fuseau=[[Heure d'été d'Europe centrale|CEST]]}}
+  |score        = 17 - '''33'''
+  |équipe1      = {{Fidji rugby|d}}
+  |équipe2      = '''{{Écosse rugby}}'''
+}}
+
+{{Match rugby
+  |date         = {{date|18 juillet 2026}}
+  |heure        = {{heure|17|40|fuseau=[[Heure d'été d'Europe centrale|CEST]]}}
+  |score        = '''43''' - 0
+  |équipe1      = '''{{Afrique du Sud rugby|d}}'''
+  |équipe2      = {{Pays de Galles rugby}}
+}}
+
+{{Match rugby
+  |date         = {{date|18 juillet 2026}}
+  |heure        = {{heure|21|10|fuseau=[[Heure d'été d'Europe centrale|CEST]]}}
+  |score        = 24 - '''31'''
+  |équipe1      = {{Argentine rugby|d}}
+  |équipe2      = '''{{Angleterre rugby}}'''
+}}
+
+{{Match rugby
+  |date         = {{date|6 novembre 2026}}
+  |heure        = {{heure|21|10|fuseau=[[Heure normale d'Europe centrale|CET]]}}
+  |score        = '''42''' - 12
+  |équipe1      = '''{{Irlande rugby|d}}'''
+  |équipe2      = {{Argentine rugby}}
+}}
+
+{{Match rugby
+  |date         = {{date|7 novembre 2026}}
+  |heure        = {{heure|12|40|fuseau=[[Heure normale d'Europe centrale|CET]]}}
+  |score        = 7 - '''66'''
+  |équipe1      = {{Italie rugby|d}}
+  |équipe2      = '''{{Afrique du Sud rugby}}'''
+}}
+
+{{Match rugby
+  |date         = {{date|7 novembre 2026}}
+  |heure        = {{heure|15|10|fuseau=[[Heure normale d'Europe centrale|CET]]}}
+  |score        = 21 - '''43'''
+  |équipe1      = {{Écosse rugby|d}}
+  |équipe2      = '''{{Nouvelle-Zélande rugby}}'''
+}}
+
+{{Match rugby
+  |date         = {{date|7 novembre 2026}}
+  |heure        = {{heure|17|40|fuseau=[[Heure normale d'Europe centrale|CET]]}}
+  |score        = '''28''' - 21
+  |équipe1      = '''{{Pays de Galles rugby|d}}'''
+  |équipe2      = {{Japon rugby}}
+}}
+
+{{Match rugby
+  |date         = {{date|7 novembre 2026}}
+  |heure        = {{heure|21|10|fuseau=[[Heure normale d'Europe centrale|CET]]}}
+  |score        = '''54''' - 17
+  |équipe1      = '''{{France rugby|d}}'''
+  |équipe2      = {{Fidji rugby}}
+}}
+
+{{Match rugby
+  |date         = {{date|8 novembre 2026}}
+  |heure        = {{heure|16|10|fuseau=[[Heure normale d'Europe centrale|CET]]}}
+  |score        = '''45''' - 22
+  |équipe1      = '''{{Angleterre rugby|d}}'''
+  |équipe2      = {{Australie rugby}}
+}}
+
+{{Match rugby
+  |date         = {{date|13 novembre 2026}}
+  |heure        = {{heure|21|10|fuseau=[[Heure normale d'Europe centrale|CET]]}}
+  |score        = '''21''' - 19
+  |équipe1      = '''{{France rugby|d}}'''
+  |équipe2      = {{Afrique du Sud rugby}}
+}}
+
+{{Match rugby
+  |date         = {{date|14 novembre 2026}}
+  |heure        = {{heure|12|40|fuseau=[[Heure normale d'Europe centrale|CET]]}}
+  |score        = 14 - '''19'''
+  |équipe1      = {{Italie rugby|d}}
+  |équipe2      = '''{{Argentine rugby}}'''
+}}
+
+{{Match rugby
+  |date         = {{date|14 novembre 2026}}
+  |heure        = {{heure|15|10|fuseau=[[Heure normale d'Europe centrale|CET]]}}
+  |score        = '''35''' - 28
+  |équipe1      = '''{{Pays de Galles rugby|d}}'''
+  |équipe2      = {{Nouvelle-Zélande rugby}}
+}}
+
+{{Match rugby
+  |date         = {{date|14 novembre 2026}}
+  |heure        = {{heure|17|40|fuseau=[[Heure normale d'Europe centrale|CET]]}}
+  |score        = '''78''' - 15
+  |équipe1      = '''{{Angleterre rugby|d}}'''
+  |équipe2      = {{Japon rugby}}
+}}
+
+{{Match rugby
+  |date         = {{date|14 novembre 2026}}
+  |heure        = {{heure|21|10|fuseau=[[Heure normale d'Europe centrale|CET]]}}
+  |score        = '''43''' - 15
+  |équipe1      = '''{{Irlande rugby|d}}'''
+  |équipe2      = {{Fidji rugby}}
+}}
+
+{{Match rugby
+  |date         = {{date|15 novembre 2026}}
+  |heure        = {{heure|16|10|fuseau=[[Heure normale d'Europe centrale|CET]]}}
+  |score        = '''15''' - 12
+  |équipe1      = '''{{Écosse rugby|d}}'''
+  |équipe2      = {{Australie rugby}}
+}}
+
+{{Match rugby
+  |date         = {{date|21 novembre 2026}}
+  |heure        = {{heure|15|10|fuseau=[[Heure normale d'Europe centrale|CET]]}}
+  |score        = '''37''' - 12
+  |équipe1      = '''{{Angleterre rugby|d}}'''
+  |équipe2      = {{Nouvelle-Zélande rugby}}
+}}
+
+{{Match rugby
+  |date         = {{date|21 novembre 2026}}
+  |heure        = {{heure|15|10|fuseau=[[Heure normale d'Europe centrale|CET]]}}
+  |score        = '''67''' - 5
+  |équipe1      = '''{{Écosse rugby|d}}'''
+  |équipe2      = {{Japon rugby}}
+}}
+
+{{Match rugby
+  |date         = {{date|21 novembre 2026}}
+  |heure        = {{heure|17|40|fuseau=[[Heure normale d'Europe centrale|CET]]}}
+  |score        = '''20''' - 17
+  |équipe1      = '''{{Irlande rugby|d}}'''
+  |équipe2      = {{Afrique du Sud rugby}}
+}}
+
+{{Match rugby
+  |date         = {{date|21 novembre 2026}}
+  |heure        = {{heure|17|40|fuseau=[[Heure normale d'Europe centrale|CET]]}}
+  |score        = 16 - '''21'''
+  |équipe1      = {{Italie rugby|d}}
+  |équipe2      = '''{{Fidji rugby}}'''
+}}
+
+{{Match rugby
+  |date         = {{date|21 novembre 2026}}
+  |heure        = {{heure|21|10|fuseau=[[Heure normale d'Europe centrale|CET]]}}
+  |score        = '''45''' - 17
+  |équipe1      = '''{{France rugby|d}}'''
+  |équipe2      = {{Argentine rugby}}
+}}
+
+{{Match rugby
+  |date         = {{date|21 novembre 2026}}
+  |heure        = {{heure|21|10|fuseau=[[Heure normale d'Europe centrale|CET]]}}
+  |score        = 26 - '''29'''
+  |équipe1      = {{Pays de Galles rugby|d}}
+  |équipe2      = '''{{Australie rugby}}'''
+}}
+
+{{Match rugby
+  |date       = {{date|27|11|2026}}
+  |heure      = {{heure|17|40|fuseau=[[Heure normale d'Europe centrale|CET]]}}
+  |score      = '''23''' - 21
+  |équipe1    = '''{{Italie rugby|d}}'''
+  |équipe2    = {{Fidji rugby}}
+}}
+
+{{Match rugby
+  |date       = {{date|27|11|2026}}
+  |heure      = {{heure|21|10|fuseau=[[Heure normale d'Europe centrale|CET]]}}
+  |score      = '''38''' - 14
+  |équipe1    = '''{{Irlande rugby|d}}'''
+  |équipe2    = {{Australie rugby}}
+}}
+
+{{Match rugby
+  |date       = {{date|28|11|2026}}
+  |heure      = {{heure|14|10|fuseau=[[Heure normale d'Europe centrale|CET]]}}
+  |score      = '''40''' - 10
+  |équipe1    = '''{{Galles rugby|d}}'''
+  |équipe2    = {{Japon rugby}}
+}}
+
+{{Match rugby
+  |date       = {{date|28|11|2026}}
+  |heure      = {{heure|17|40|fuseau=[[Heure normale d'Europe centrale|CET]]}}
+  |score      = 8 - '''26'''
+  |équipe1    = {{Angleterre rugby|d}}
+  |équipe2    = '''{{Nouvelle-Zélande rugby}}'''
+}}
+
+{{Match rugby
+  |date       = {{date|29|11|2026}}
+  |heure      = {{heure|14|10|fuseau=[[Heure normale d'Europe centrale|CET]]}}
+  |score      = 26 - '''34'''
+  |équipe1    = {{Écosse rugby|d}}
+  |équipe2    = '''{{Argentine rugby}}'''
+}}
+
+{{Match rugby
+  |date       = {{date|29|11|2026}}
+  |heure      = {{heure|17|40|fuseau=[[Heure normale d'Europe centrale|CET]]}}
+  |score      = '''40''' - 34
+  |équipe1    = '''{{France rugby|d}}'''
+  |équipe2    = {{Afrique du Sud rugby}}
+}}
