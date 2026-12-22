@@ -85,7 +85,7 @@ jobs:
           cp -r docs/install/. site/
           # Match pages (prototype: Ligue 1), after docs/install: the script adds its sitemap to robots.txt.
           if [ -f docs/site/matches.py ] && [ -d backend/out/matches ]; then
-            python3 docs/site/matches.py --data backend/out/matches --out site --posts /tmp/posts.json
+            python3 docs/site/matches.py --data backend/out/matches --out site --posts /tmp/posts.json --standings
           fi
           # VPN pages (what each country sees, the offers): from today's feed, never blocking the rest.
           if [ -f docs/site/vpn.py ]; then
