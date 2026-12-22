@@ -1,4 +1,4 @@
-{"read": 1797968374, "games": [
+{"read": 1797973627, "games": [
 ["20261213-ASV-PAR", 1797184800, 11, null, ["ASV", "Lyon-Villeurbanne"], ["PAR", "Paris"]],
 ["20261217-NAN-MSB", 1797534000, 13, null, ["NAN", "Nanterre"], ["MSB", "Le Mans"]],
 ["20261218-ROA-SLU", 1797620400, 12, null, ["ROA", "Roanne"], ["SLU", "Nancy"]],
@@ -30,13 +30,5 @@
 ["20270109-SQB-BCM", 1799514000, 15, null, ["SQB", "Saint-Quentin"], ["BCM", "Gravelines-Dunkerque"]],
 ["20270110-BOU-ASV", 1799595000, 15, null, ["BOU", "Boulazac"], ["ASV", "Lyon-Villeurbanne"]],
 ["20270110-NAN-PAR", 1799604000, 15, null, ["NAN", "Nanterre"], ["PAR", "Paris"]],
-["20270115-ECH-BCM", 1800039600, 16, null, ["ECH", "Chalon/Saône"], ["BCM", "Gravelines-Dunkerque"]],
-["20270116-CHO-SLU", 1800120600, 16, null, ["CHO", "Cholet"], ["SLU", "Nancy"]],
-["20270116-MSB-SQB", 1800118800, 16, null, ["MSB", "Le Mans"], ["SQB", "Saint-Quentin"]],
-["20270116-PAR-ASV", 1800127800, 16, null, ["PAR", "Paris"], ["ASV", "Lyon-Villeurbanne"]],
-["20270116-PAU-NAN", 1800118800, 16, null, ["PAU", "Pau-Lacq-Orthez"], ["NAN", "Nanterre"]],
-["20270116-SIG-JLB", 1800120600, 16, null, ["SIG", "Strasbourg"], ["JLB", "Bourg-en-Bresse"]],
-["20270117-CSP-JDA", 1800208800, 16, null, ["CSP", "Limoges"], ["JDA", "Dijon"]],
-["20270117-ROA-BOU", 1800199800, 16, null, ["ROA", "Roanne"], ["BOU", "Boulazac"]],
-["20270122-SQB-PAU", 1800644400, 17, null, ["SQB", "Saint-Quentin"], ["PAU", "Pau-Lacq-Orthez"]]
+["20270115-ECH-BCM", 1800039600, 16, null, ["ECH", "Chalon/Saône"], ["BCM", "Gravelines-Dunkerque"]]
 ]}
