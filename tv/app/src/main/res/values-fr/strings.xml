@@ -396,4 +396,5 @@
     <string name="keep_youtube_body">Les vidéos suivantes s\'ouvriraient dans l\'appli YouTube. Ça se change dans les réglages.</string>
     <string name="keep_youtube_yes">Oui, YouTube</string>
     <string name="keep_youtube_no">Non, rester dans Ralenti</string>
+    <string name="player_stutter_leaves">La lecture saccade ? ▲ regarder dans YouTube (quitte Ralenti)</string>
 </resources>

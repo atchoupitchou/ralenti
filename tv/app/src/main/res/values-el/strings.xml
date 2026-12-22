@@ -393,4 +393,5 @@
     <string name="keep_youtube_body">Τα επόμενα βίντεο θα ανοίγουν στην εφαρμογή YouTube. Αλλάζει από τις ρυθμίσεις.</string>
     <string name="keep_youtube_yes">Ναι, YouTube</string>
     <string name="keep_youtube_no">Όχι, μένω στο Ralenti</string>
+    <string name="player_stutter_leaves">Κολλάει; ▲ προβολή στο YouTube (έξοδος από το Ralenti)</string>
 </resources>

@@ -437,4 +437,5 @@
     <string name="keep_youtube_body">ستُفتح الفيديوهات التالية في تطبيق YouTube. يمكنك تغيير ذلك من الإعدادات.</string>
     <string name="keep_youtube_yes">نعم، YouTube</string>
     <string name="keep_youtube_no">لا، البقاء في Ralenti</string>
+    <string name="player_stutter_leaves">هل يتقطع العرض؟ ▲ المشاهدة في YouTube (يخرج من Ralenti)</string>
 </resources>

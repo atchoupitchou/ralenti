@@ -393,4 +393,5 @@
     <string name="keep_youtube_body">De volgende video\'s zouden in de YouTube-app openen. Je wijzigt dit in de instellingen.</string>
     <string name="keep_youtube_yes">Ja, YouTube</string>
     <string name="keep_youtube_no">Nee, in Ralenti blijven</string>
+    <string name="player_stutter_leaves">Hapert het beeld? ▲ kijken in YouTube (verlaat Ralenti)</string>
 </resources>

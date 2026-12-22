@@ -394,4 +394,5 @@
     <string name="keep_youtube_body">Os próximos vídeos abririam no app do YouTube. Dá para mudar nos ajustes.</string>
     <string name="keep_youtube_yes">Sim, YouTube</string>
     <string name="keep_youtube_no">Não, ficar no Ralenti</string>
+    <string name="player_stutter_leaves">Travando? ▲ assistir no YouTube (sai do Ralenti)</string>
 </resources>

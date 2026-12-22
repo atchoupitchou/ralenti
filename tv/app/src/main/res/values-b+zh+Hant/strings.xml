@@ -386,4 +386,5 @@
     <string name="keep_youtube_body">之後的影片會用 YouTube app 開啟。可在設定中更改。</string>
     <string name="keep_youtube_yes">是，用 YouTube</string>
     <string name="keep_youtube_no">否，留在 Ralenti</string>
+    <string name="player_stutter_leaves">畫面卡頓嗎？▲ 在 YouTube 觀看（會離開 Ralenti）</string>
 </resources>

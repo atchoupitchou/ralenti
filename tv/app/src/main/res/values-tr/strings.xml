@@ -393,4 +393,5 @@
     <string name="keep_youtube_body">Sonraki videolar YouTube uygulamasında açılır. Ayarlardan değiştirebilirsin.</string>
     <string name="keep_youtube_yes">Evet, YouTube</string>
     <string name="keep_youtube_no">Hayır, Ralenti\'de kal</string>
+    <string name="player_stutter_leaves">Takılıyor mu? ▲ YouTube\'da izle (Ralenti\'den çıkar)</string>
 </resources>
