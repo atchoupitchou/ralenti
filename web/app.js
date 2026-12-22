@@ -1894,17 +1894,19 @@
     // Paused, OK plays (Android TV, 0.16.0-test.2).
     tvpHelp();
     if (!tvpPlaying()) tvp.ctl.classList.add("show");
-    // No picture yet: another version offered in our bar, the loading left alone; ▲ takes it.
-    var late = !tvp.started && !tvp.ended && Date.now() - tvp.at > TVP_SLOW_MS;
+    // No picture yet, or the player loading again in the middle for as long: in our bar, ▲ opens THIS video in
+    // YouTube (the user, 22 Dec 2026: « oui, ▲ = cette vidéo seulement »); the loading is left alone. On a Samsung or
+    // LG TV that leaves Ralenti, and the text says so; the game's other versions stay in the Language pill. /tv has
+    // no player setting, so nothing is asked afterwards (UX, 22 Dec 2026).
+    var st3 = !!(p && p.getPlayerState && p.getPlayerState() === 3);
+    tvp.bufAt = tvp.started && st3 ? tvp.bufAt || Date.now() : 0;
+    var late = !tvp.ended
+      && (tvp.started ? !!tvp.bufAt && Date.now() - tvp.bufAt > TVP_SLOW_MS : Date.now() - tvp.at > TVP_SLOW_MS);
     if (late && !tvp.slowTo) {
-      var other = tvpVersions().filter(function (x) { return x !== tvp.v; })[0];
-      if (other) {
-        var os = source(other.src);
-        tvp.slowTo = other;
-        tvp.slow.textContent = t("player_slow", (os.short || os.name) + " · " + langOf(other));
-        tvp.ctl.classList.add("slow");
-      }
-    } else if (!late && tvp.slowTo) { tvp.slowTo = null; tvp.ctl.classList.remove("slow"); }
+      tvp.slowTo = true;
+      tvp.slow.textContent = t("player_stutter_leaves");
+      tvp.ctl.classList.add("slow");
+    } else if (!late && tvp.slowTo) { tvp.slowTo = false; tvp.ctl.classList.remove("slow"); }
     // The keys always reach the app: the shield takes the focus back from wherever it went.
     var sh = tvp.stage.querySelector(".shield"), ae = document.activeElement;
     if (sh && ae !== sh && view.name === "play" && !tvp.stage.querySelector(".poster")) sh.focus({ preventScroll: true });
@@ -2072,7 +2074,7 @@
     if (left) { tvpSeek(-1, e.repeat); e.preventDefault(); return true; }
     if (right) { tvpSeek(1, e.repeat); e.preventDefault(); return true; }
     if (down) { tvp.zone = "pills"; tvpTouch(); e.preventDefault(); return true; }
-    if (up) { if (tvp.slowTo) tvpSwitch(tvp.slowTo); else tvpShow(); e.preventDefault(); return true; }
+    if (up) { if (tvp.slowTo && tvp.v) location.href = ytUrl(tvp.v.id); else tvpShow(); e.preventDefault(); return true; }
     return false;
   }
 
