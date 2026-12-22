@@ -221,7 +221,8 @@ fun App(vm: AppViewModel) {
                             stutterOffer = !dev.highlights.tv.STORE && state.prefs.stutterOffers < 3 && Launcher.youtubeInstalled(ctx),
                             onStutter = { took ->
                                 if (took) {
-                                    keepYoutube = true
+                                    // After a No, not asked again for 7 days (UX): ▲ still opens the video in YouTube.
+                                    keepYoutube = System.currentTimeMillis() - state.prefs.keepYoutubeNo > 7 * 86_400_000L
                                     pop()
                                     Launcher.play(ctx, v.id, "youtube", account = true)
                                 } else vm.updatePrefs { it.copy(stutterOffers = it.stutterOffers + 1) }
@@ -272,7 +273,7 @@ fun App(vm: AppViewModel) {
             }
             if (keepYoutube) KeepYoutubeDialog(
                 onYes = { keepYoutube = false; vm.updatePrefs { it.copy(player = "youtube") } },
-                onNo = { keepYoutube = false })
+                onNo = { keepYoutube = false; vm.updatePrefs { it.copy(keepYoutubeNo = System.currentTimeMillis()) } })
             blocked?.let { (m, v) ->
                 BlockedDialog(
                     video = v, country = state.country, vpnOn = state.vpnOn,

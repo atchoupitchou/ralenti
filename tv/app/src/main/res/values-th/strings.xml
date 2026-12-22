@@ -382,7 +382,7 @@
     <string name="end_most_watched_h">สัปดาห์นี้ ในลีกของคุณ</string>
     <string name="end_keys">OK ดู · ย้อนกลับ กลับไปที่แมตช์</string>
     <string name="keep_youtube_title">ใช้ YouTube เป็นเครื่องเล่นต่อไปไหม</string>
-    <string name="keep_youtube_body">วิดีโอถัดไปจะเปิดในแอป YouTube เปลี่ยนได้ในการตั้งค่า</string>
+    <string name="keep_youtube_body">วิดีโอถัดไปจะเปิดในแอป YouTube เปลี่ยนได้ที่ %1$s</string>
     <string name="keep_youtube_yes">ใช่ ใช้ YouTube</string>
     <string name="keep_youtube_no">ไม่ ใช้ Ralenti ต่อ</string>
     <string name="player_stutter_leaves">ภาพกระตุกใช่ไหม ▲ ดูใน YouTube (ออกจาก Ralenti)</string>

@@ -390,7 +390,7 @@
     <string name="end_most_watched_h">αυτή την εβδομάδα, στις διοργανώσεις σου</string>
     <string name="end_keys">OK προβολή · Πίσω στον αγώνα</string>
     <string name="keep_youtube_title">Να μείνει το YouTube ως πρόγραμμα αναπαραγωγής;</string>
-    <string name="keep_youtube_body">Τα επόμενα βίντεο θα ανοίγουν στην εφαρμογή YouTube. Αλλάζει από τις ρυθμίσεις.</string>
+    <string name="keep_youtube_body">Τα επόμενα βίντεο θα ανοίγουν στην εφαρμογή YouTube. Το αλλάζεις από %1$s.</string>
     <string name="keep_youtube_yes">Ναι, YouTube</string>
     <string name="keep_youtube_no">Όχι, μένω στο Ralenti</string>
     <string name="player_stutter_leaves">Κολλάει; ▲ προβολή στο YouTube (έξοδος από το Ralenti)</string>

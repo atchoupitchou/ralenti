@@ -382,7 +382,7 @@
     <string name="end_most_watched_h">tuần này, trong các giải của bạn</string>
     <string name="end_keys">OK xem · Quay lại trận đấu</string>
     <string name="keep_youtube_title">Giữ YouTube làm trình phát?</string>
-    <string name="keep_youtube_body">Các video tiếp theo sẽ mở trong ứng dụng YouTube. Có thể đổi trong phần cài đặt.</string>
+    <string name="keep_youtube_body">Các video tiếp theo sẽ mở trong ứng dụng YouTube. Bạn có thể đổi trong %1$s.</string>
     <string name="keep_youtube_yes">Có, YouTube</string>
     <string name="keep_youtube_no">Không, ở lại Ralenti</string>
     <string name="player_stutter_leaves">Video bị giật? ▲ xem trong YouTube (thoát Ralenti)</string>

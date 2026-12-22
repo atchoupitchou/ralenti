@@ -434,7 +434,7 @@
     <string name="end_most_watched_h">هذا الأسبوع، في دورياتك</string>
     <string name="end_keys">OK مشاهدة · Back العودة إلى المباراة</string>
     <string name="keep_youtube_title">هل تريد إبقاء YouTube مشغّلاً؟</string>
-    <string name="keep_youtube_body">ستُفتح الفيديوهات التالية في تطبيق YouTube. يمكنك تغيير ذلك من الإعدادات.</string>
+    <string name="keep_youtube_body">ستُفتح الفيديوهات التالية في تطبيق YouTube. يمكنك تغيير ذلك من %1$s.</string>
     <string name="keep_youtube_yes">نعم، YouTube</string>
     <string name="keep_youtube_no">لا، البقاء في Ralenti</string>
     <string name="player_stutter_leaves">هل يتقطع العرض؟ ▲ المشاهدة في YouTube (يخرج من Ralenti)</string>

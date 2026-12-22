@@ -393,7 +393,7 @@
     <string name="end_most_watched_h">esta semana, en tus ligas</string>
     <string name="end_keys">OK ver · Atrás volver al partido</string>
     <string name="keep_youtube_title">¿Dejar YouTube como reproductor?</string>
-    <string name="keep_youtube_body">Los próximos vídeos se abrirían en la app de YouTube. Se cambia en Ajustes.</string>
+    <string name="keep_youtube_body">Los próximos vídeos se abrirán en la app de YouTube. Podrás cambiarlo en %1$s.</string>
     <string name="keep_youtube_yes">Sí, YouTube</string>
     <string name="keep_youtube_no">No, seguir en Ralenti</string>
     <string name="player_stutter_leaves">¿Va a saltos? ▲ ver en YouTube (sale de Ralenti)</string>

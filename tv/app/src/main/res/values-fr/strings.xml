@@ -393,7 +393,7 @@
     <string name="end_most_watched_h">cette semaine, dans tes ligues</string>
     <string name="end_keys">OK regarder · Retour revenir au match</string>
     <string name="keep_youtube_title">Garder YouTube comme lecteur ?</string>
-    <string name="keep_youtube_body">Les vidéos suivantes s\'ouvriraient dans l\'appli YouTube. Ça se change dans les réglages.</string>
+    <string name="keep_youtube_body">Les prochaines vidéos s\'ouvriront dans l\'appli YouTube. Tu pourras changer ça dans %1$s.</string>
     <string name="keep_youtube_yes">Oui, YouTube</string>
     <string name="keep_youtube_no">Non, rester dans Ralenti</string>
     <string name="player_stutter_leaves">La lecture saccade ? ▲ regarder dans YouTube (quitte Ralenti)</string>

@@ -393,7 +393,7 @@
     <string name="end_most_watched_h">esta semana, nas tuas ligas</string>
     <string name="end_keys">OK ver · Voltar ao jogo</string>
     <string name="keep_youtube_title">Manter o YouTube como leitor?</string>
-    <string name="keep_youtube_body">Os próximos vídeos abririam na app do YouTube. Muda-se nas definições.</string>
+    <string name="keep_youtube_body">Os próximos vídeos vão abrir na app do YouTube. Podes mudar isto em %1$s.</string>
     <string name="keep_youtube_yes">Sim, YouTube</string>
     <string name="keep_youtube_no">Não, ficar no Ralenti</string>
     <string name="player_stutter_leaves">Aos soluços? ▲ ver no YouTube (sai do Ralenti)</string>

@@ -381,7 +381,7 @@
     <string name="end_most_watched_h">今週、フォロー中のリーグ</string>
     <string name="end_keys">OK 見る · 戻る 試合に戻る</string>
     <string name="keep_youtube_title">YouTube をプレーヤーにしますか？</string>
-    <string name="keep_youtube_body">次の動画から YouTube アプリで開きます。設定で変更できます。</string>
+    <string name="keep_youtube_body">次の動画から YouTube アプリで開きます。%1$s で変更できます。</string>
     <string name="keep_youtube_yes">はい、YouTube</string>
     <string name="keep_youtube_no">いいえ、Ralenti のまま</string>
     <string name="player_stutter_leaves">カクつきますか？▲ YouTube で見る（Ralenti を終了します）</string>

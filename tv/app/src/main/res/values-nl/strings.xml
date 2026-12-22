@@ -390,7 +390,7 @@
     <string name="end_most_watched_h">deze week, in jouw competities</string>
     <string name="end_keys">OK kijken · Terug naar de wedstrijd</string>
     <string name="keep_youtube_title">YouTube als speler houden?</string>
-    <string name="keep_youtube_body">De volgende video\'s zouden in de YouTube-app openen. Je wijzigt dit in de instellingen.</string>
+    <string name="keep_youtube_body">De volgende video\'s openen in de YouTube-app. Je wijzigt dit onder %1$s.</string>
     <string name="keep_youtube_yes">Ja, YouTube</string>
     <string name="keep_youtube_no">Nee, in Ralenti blijven</string>
     <string name="player_stutter_leaves">Hapert het beeld? ▲ kijken in YouTube (verlaat Ralenti)</string>
