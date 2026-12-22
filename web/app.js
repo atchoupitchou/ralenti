@@ -1985,10 +1985,11 @@
   /** One card of the end: the crests, never the video's picture (a thumbnail often carries the score), no mark. */
   function endCard(g, count, tag, attrs) {
     var lg = leaguesByKey[g[0].league] || { name: g[0].league };
-    attrs = attrs || {}; attrs.class = "card";
+    attrs = attrs || {}; attrs.class = "card" + (count ? " next" : "");
+    // The countdown in the text band, at the end of the league's line: never on a crest (UX, 23 Dec 2026).
     return el(tag || "div", attrs,
-      el("div", { class: "th" }, spoilerPic(g[0]), count || null),
-      el("div", { class: "tx" }, sides(g[0]), el("span", null, lg.name)));
+      el("div", { class: "th" }, spoilerPic(g[0])),
+      el("div", { class: "tx" }, sides(g[0]), el("span", null, lg.name)), count || null);
   }
   /** The end on a TV, in place of the finished video: the two rows; the first card of « The same day » has a
    *  countdown of 8 s, which the first key stops. No row at all: « That's all for today ». Back returns to the game. */
@@ -2003,7 +2004,9 @@
       var els = r[2].map(function (g, ci) { return endCard(g, n && g === n ? count : null); });
       tvp.cardEls.push(els);
       return el("div", { class: "row" }, el("p", null, el("b", null, r[0]), " · " + lowerFirst(r[1])), el("div", { class: "cards" }, els));
-    }), rows.length ? el("div", { class: "keys" }, t("end_keys")) : el("p", { class: "none" }, t("end_all_today")));
+    }), rows.length ? el("div", { class: "keys" }, t("end_keys"))
+      // No row: « Watch again » in focus, so that OK does something; Back returns to the game as everywhere (UX, 23 Dec 2026).
+      : [el("p", { class: "none" }, t("end_all_today")), el("div", null, el("span", { class: "again" }, t("end_replay")))]);
     tvp.stage.appendChild(end);
     tvp.ctl.style.display = "none";  // our bar leaves with the video
     tvp.card = end; tvp.count_el = count;
@@ -2064,7 +2067,7 @@
     });
     stage.appendChild(end);
     var timer = null, evs = ["touchstart", "keydown", "wheel", "mousedown"];
-    var quiet = function () { clearInterval(timer); timer = null; if (count && count.parentNode) count.remove(); };
+    var quiet = function () { clearInterval(timer); timer = null; if (count && count.parentNode) { count.parentNode.classList.remove("next"); count.remove(); } };
     wend = { stop: function () {
       quiet(); evs.forEach(function (x) { document.removeEventListener(x, quiet, true); });
     } };
@@ -2096,11 +2099,11 @@
     var left = code === 37 || k === "ArrowLeft", right = code === 39 || k === "ArrowRight", up = code === 38 || k === "ArrowUp", down = code === 40 || k === "ArrowDown";
     var isBack = BACK_KEYS[code] || k === "GoBack" || k === "BrowserBack", side = (right ? 1 : -1) * (RTL ? -1 : 1);
     if (tvp.ended) {
-      if (ok) { if (tvp.rows.length && Date.now() - tvp.endedAt > 400) { tvp.next = tvp.rows[tvp.er][tvp.ec]; tvpGoNext(true); } e.preventDefault(); return true; }
+      if (ok) { if (Date.now() - tvp.endedAt > 400) { tvp.next = tvp.rows.length ? tvp.rows[tvp.er][tvp.ec] : [tvp.m, tvp.v]; tvpGoNext(true); } e.preventDefault(); return true; }
       if (isBack) return false;
       if ((left || right || up || down) && tvp.rows.length) {
         // The first key stops the countdown.
-        clearInterval(tvp.count); if (tvp.count_el && tvp.count_el.parentNode) tvp.count_el.remove();
+        clearInterval(tvp.count); if (tvp.count_el && tvp.count_el.parentNode) { tvp.count_el.parentNode.classList.remove("next"); tvp.count_el.remove(); }
         if (up || down) tvp.er = Math.max(0, Math.min(tvp.rows.length - 1, tvp.er + (down ? 1 : -1)));
         else tvp.ec += side;
         tvp.ec = Math.max(0, Math.min(tvp.rows[tvp.er].length - 1, tvp.ec));
