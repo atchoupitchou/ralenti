@@ -81,6 +81,7 @@ async function note(request, env, url) {
   if (raw.length > 12000) return refuse(413, "Too long.");
   let b;
   try { b = JSON.parse(raw); } catch (e) { return refuse(400, "Unreadable."); }
+  if (!b || typeof b !== "object") return refuse(400, "Unreadable.");  // « null » or a number is valid JSON
   const text = typeof b.text === "string" ? b.text.trim() : "";
   if (!text || text.length > 2000) return refuse(400, "A note of 1 to 2,000 characters.");
   if (!/^[a-z0-9-]{1,80}$/.test(b.mark || "") || !/^[0-9A-Za-z]{1,40}$/.test(b.shot || "")) return refuse(400, "Unknown capture.");
