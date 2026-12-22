@@ -476,6 +476,13 @@
   /** The place on an MMA card: the night's own videos, then the main event (1) and down the card (Clubs.kt byTier). */
   function cardRank(m) { var e = m.event; return e ? (e.night ? 0 : e.order || 99) : 0; }
   function sides(m, dash) { if (isNight(m)) return bidiName(m.home); var o = ord(m); return bidiName(sideName(m, o[0])) + sep(m, dash) + bidiName(sideName(m, o[1])); }
+  /** The same for a card that wraps: each side is one block, so a line breaks only around the dash, never inside
+   *  a team's name unless the name alone is wider than the card (UX, 22 Dec 2026: in Arabic « Athletic Club – Real | Betis » read as another game). */
+  function sidesEl(m) {
+    if (isNight(m)) return bidiName(m.home);
+    var o = ord(m);
+    return [el("span", { class: "sd" }, bidiName(sideName(m, o[0]))), sep(m), el("span", { class: "sd" }, bidiName(sideName(m, o[1])))];
+  }
   function fullSides(m) { if (isNight(m)) return bidiName(m.home); var o = ord(m); return bidiName(fullName(m, o[0])) + sep(m) + bidiName(fullName(m, o[1])); }
   function scoreLine(m, dash) { var o = ord(m); return scoreOf(m, o[0]) + (awayFirst(m) ? " @ " : dash) + scoreOf(m, o[1]); }
   /** « Quart de finale · Dames »: a tennis game's round and draw, in place of the channel on its card. */
@@ -1397,7 +1404,7 @@
       el("div", { class: "txt" },
         el("div", { class: "league" }, el("time", { class: "kick" }, kickLabel(m)),
           showLeague ? el("span", { class: "lcode", title: lg.name }, tennis ? sportEmoji("tennis") : m.event ? null : placeOf(m.league).flag, (m.event ? "" : " ") + leagueCode(m.league, lg.name)) : null),
-        el("div", { class: "teams" }, sides(m)),
+        el("div", { class: "teams" }, sidesEl(m)),
         meta.length ? el("div", { class: "meta" }, meta.join(" · ")) : null));
   }
   /** Only opens in YouTube: YouTube's red play mark in the picture's corner, where the lock goes (Home.kt). */

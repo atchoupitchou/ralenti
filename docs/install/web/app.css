@@ -118,6 +118,7 @@ html.tv .lock { width: 2.6rem; height: 2.6rem; right: .6rem; top: .6rem; } html.
 html.tv .card .txt { padding: 0 1rem; }
 .league { color: var(--muted); font-size: .85rem; display: flex; align-items: center; gap: 6px; }
 .teams { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; font-size: 1.4rem; font-size: clamp(1.3rem, 1.15rem + .5vw, 1.6rem); line-height: 1.05; margin: 3px 0; overflow-wrap: anywhere; }
+.teams .sd { display: inline-block; max-width: 100%; }
 .meta { color: var(--muted); font-size: .9rem; }
 @media (min-width: 560px) { .card .meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
 .empty { color: var(--muted); padding: 48px 0; text-align: center; }
