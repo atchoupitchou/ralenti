@@ -1,0 +1,119 @@
+{{rugbybox
+|date = 5 February 2027
+|time = 20:10 [[Greenwich Mean Time|GMT]]
+|team1 = {{ru-rt|IRE}}
+|score = 
+|team2 = {{ru|ENG}}
+}}
+
+{{rugbybox
+|date = 6 February 2027
+|time = 14:10 [[Greenwich Mean Time|GMT]]
+|team1 = {{ru-rt|SCO}}
+|score = 
+|team2 = {{ru|ITA}}
+}}
+
+{{rugbybox
+|date = 6 February 2027
+|time = 17:40 [[Central European Time|CET]]
+|team1 = {{ru-rt|FRA}}
+|score = 
+|team2 = {{ru|WAL}}
+}}
+
+{{rugbybox
+|date = 13 February 2027
+|time = 15:10 [[Central European Time|CET]]
+|team1 = {{ru-rt|ITA}}
+|score = 
+|team2 = {{ru|IRE}}
+}}
+
+{{rugbybox
+|date = 13 February 2027
+|time = 16:40 [[Greenwich Mean Time|GMT]]
+|team1 = {{ru-rt|SCO}}
+|score = 
+|team2 = {{ru|WAL}}
+}}
+
+{{rugbybox
+|date = 14 February 2027
+|time = 15:10 [[Greenwich Mean Time|GMT]]
+|team1 = {{ru-rt|ENG}}
+|score = 
+|team2 = {{ru|FRA}}
+}}
+
+{{rugbybox
+|date = 20 February 2027
+|time = 14:10 [[Greenwich Mean Time|GMT]]
+|team1 = {{ru-rt|WAL}}
+|score = 
+|team2 = {{ru|IRE}}
+}}
+
+{{rugbybox
+|date = 20 February 2027
+|time = 16:40 [[Greenwich Mean Time|GMT]]
+|team1 = {{ru-rt|ENG}}
+|score = 
+|team2 = {{ru|ITA}}
+}}
+
+{{rugbybox
+|date = 21 February 2027
+|time = 16:10 [[Central European Time|CET]]
+|team1 = {{ru-rt|FRA}}
+|score = 
+|team2 = {{ru|SCO}}
+}}
+
+{{rugbybox
+|date = 5 March 2027
+|time = 20:10 [[Greenwich Mean Time|GMT]]
+|team1 = {{ru-rt|SCO}}
+|score = 
+|team2 = {{ru|IRE}}
+}}
+
+{{rugbybox
+|date = 6 March 2027
+|time = 15:10 [[Central European Time|CET]]
+|team1 = {{ru-rt|ITA}}
+|score = 
+|team2 = {{ru|FRA}}
+}}
+
+{{rugbybox
+|date = 6 March 2027
+|time = 16:40 [[Greenwich Mean Time|GMT]]
+|team1 = {{ru-rt|WAL}}
+|score = 
+|team2 = {{ru|ENG}}
+}}
+
+{{rugbybox
+|date = 13 March 2027
+|time = 15:10 [[Central European Time|CET]]
+|team1 = {{ru-rt|ITA}}
+|score = 
+|team2 = {{ru|WAL}}
+}}
+
+{{rugbybox
+|date = 13 March 2027
+|time = 16:40 [[Greenwich Mean Time|GMT]]
+|team1 = {{ru-rt|ENG}}
+|score = 
+|team2 = {{ru|SCO}}
+}}
+
+{{rugbybox
+|date = 13 March 2027
+|time = 20:10 [[Greenwich Mean Time|GMT]]
+|team1 = {{ru-rt|IRE}}
+|score = 
+|team2 = {{ru|FRA}}
+}}

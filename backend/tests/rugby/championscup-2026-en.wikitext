@@ -1,0 +1,383 @@
+{{rugbybox
+|date = 17 October 2026
+|time = 13:00
+|home = [[Sale Sharks]] {{flagicon|ENG}}
+|score = 27–47
+|away = {{flagicon|SCO}} [[Glasgow Warriors]] (1 BP)
+}}
+
+{{rugbybox
+|date = 17 October 2026
+|time = 16:15
+|home = [[ASM Clermont Auvergne|Clermont]] {{flagicon|FRA}}
+|score = 23–48
+|away = {{flagicon|IRE|rugby union}} [[Leinster Rugby|Leinster]] (1 BP)
+}}
+
+{{rugbybox
+|date = 18 October 2026
+|time = 14:00
+|home = (1 BP) [[Section Paloise|Pau]] {{flagicon|FRA}}
+|score = 41–17
+|away = {{flagicon|ENG}} [[Leicester Tigers]]
+}}
+
+{{rugbybox
+|date = 11 December 2026
+|time = 20:00
+|home = (1 BP) [[Glasgow Warriors]] {{flagicon|SCO}}
+|score = 43–12
+|away = {{flagicon|FRA}} [[Section Paloise|Pau]]
+}}
+
+{{rugbybox
+|date = 12 December 2026
+|time = 15:15
+|home = [[Leicester Tigers]] {{flagicon|ENG}}
+|score = 28–14
+|away = {{flagicon|FRA}} [[ASM Clermont Auvergne|Clermont]]
+}}
+
+{{rugbybox
+|date = 12 December 2026
+|time = 17:30
+|home = (1 BP) [[Leinster Rugby|Leinster]] {{flagicon|IRE|rugby union}}
+|score = 31–34
+|away = {{flagicon|ENG}} [[Sale Sharks]]
+}}
+
+{{rugbybox
+|date = 8 January 2027
+|time = 20:00
+|home = [[Glasgow Warriors]] {{flagicon|SCO}}
+|score =
+|away = {{flagicon|ENG}} [[Leicester Tigers]]
+}}
+
+{{rugbybox
+|date = 9 January 2027
+|time = 17:30
+|home = [[Leinster Rugby|Leinster]] {{flagicon|IRE|rugby union}}
+|score =
+|away = {{flagicon|FRA}} [[Section Paloise|Pau]]
+}}
+
+{{rugbybox
+|date = 10 January 2027
+|time = 17:30
+|home = [[Sale Sharks]] {{flagicon|ENG}}
+|score =
+|away = {{flagicon|FRA}} [[ASM Clermont Auvergne|Clermont]]
+}}
+
+{{rugbybox
+|date = 16 January 2027
+|time = 14:00
+|home = [[Section Paloise|Pau]] {{flagicon|FRA}}
+|score =
+|away = {{flagicon|ENG}} [[Sale Sharks]]
+}}
+
+{{rugbybox
+|date = 16 January 2027
+|time = 21:00
+|home = [[ASM Clermont Auvergne|Clermont]] {{flagicon|FRA}}
+|score =
+|away = {{flagicon|SCO}} [[Glasgow Warriors]]
+}}
+
+{{rugbybox
+|date = 16 January 2027
+|time = 20:00
+|home = [[Leicester Tigers]] {{flagicon|ENG}}
+|score =
+|away = {{flagicon|IRE|rugby union}} [[Leinster Rugby|Leinster]]
+}}
+
+{{rugbybox
+|date = 17 October 2026
+|time = 17:30
+|home = [[Connacht Rugby|Connacht]] {{flagicon|IRE|rugby union}}
+|score = 45–36
+|away = {{flagicon|ENG}} [[Saracens F.C.|Saracens]]
+}}
+
+{{rugbybox
+|date = 17 October 2026
+|time = 18:30
+|home = (1 BP) [[Stade Rochelais|La Rochelle]] {{flagicon|FRA}}
+|score = 31–14
+|away = {{flagicon|RSA}} [[Lions (United Rugby Championship)|Lions]]
+}}
+
+{{rugbybox
+|date = 18 October 2026
+|time = 16:15
+|home = [[Stade Toulousain|Toulouse]] {{flagicon|FRA}}
+|score = 43–40
+|away = {{flagicon|ENG}} [[Exeter Chiefs]] (1 BP)
+}}
+
+{{rugbybox
+|date = 12 December 2026
+|time = 15:00
+|home = [[Lions (United Rugby Championship)|Lions]] {{flagicon|RSA}}
+|score = 7–28
+|away = {{flagicon|FRA}} [[Stade Toulousain|Toulouse]] (1 BP)
+}}
+
+{{rugbybox
+|date = 12 December 2026
+|time = 17:30
+|home = [[Saracens F.C.|Saracens]] {{flagicon|ENG}}
+|score = 26–29
+|away = {{flagicon|FRA}} [[Stade Rochelais|La Rochelle]]
+}}
+
+{{rugbybox
+|date = 13 December 2026
+|time = 13:00
+|home = [[Exeter Chiefs]] {{flagicon|ENG}}
+|score = 19–28
+|away = {{flagicon|IRE|rugby union}} [[Connacht Rugby|Connacht]]
+}}
+
+{{rugbybox
+|date = 9 January 2027
+|time = 15:15
+|home = [[Exeter Chiefs]] {{flagicon|ENG}}
+|score =
+|away = {{flagicon|FRA}} [[Stade Rochelais|La Rochelle]]
+}}
+
+{{rugbybox
+|date = 9 January 2027
+|time = 20:00
+|home = [[Connacht Rugby|Connacht]] {{flagicon|IRE|rugby union}}
+|score =
+|away = {{flagicon|FRA}} [[Stade Toulousain|Toulouse]]
+}}
+
+{{rugbybox
+|date = 9 January 2027
+|time = 15:15
+|home = [[Saracens F.C.|Saracens]] {{flagicon|ENG}}
+|score =
+|away = {{flagicon|RSA}} [[Lions (United Rugby Championship)|Lions]]
+}}
+
+{{rugbybox
+|date = 16 January 2027
+|time = 15:00
+|home = [[Lions (United Rugby Championship)|Lions]] {{flagicon|RSA}}
+|score =
+|away = {{flagicon|ENG}} [[Exeter Chiefs]]
+}}
+
+{{rugbybox
+|date = 16 January 2027
+|time = 18:30
+|home = [[Stade Rochelais|La Rochelle]] {{flagicon|FRA}}
+|score =
+|away = {{flagicon|IRE|rugby union}} [[Connacht Rugby|Connacht]]
+}}
+
+{{rugbybox
+|date = 17 January 2027
+|time = 16:15
+|home = [[Stade Toulousain|Toulouse]] {{flagicon|FRA}}
+|score =
+|away = {{flagicon|ENG}} [[Saracens F.C.|Saracens]]
+}}
+
+{{rugbybox
+|date = 16 October 2026
+|time = 20:00
+|home = [[Gloucester Rugby|Gloucester]] {{flagicon|ENG}}
+|score = 36–36
+|away = {{flagicon|FRA}} [[Union Bordeaux Bègles|Bordeaux Bègles]]
+}}
+
+{{rugbybox
+|date = 17 October 2026
+|time = 16:15
+|home = (1 BP) [[Stormers]] {{flagicon|RSA}}
+|score = 49–12
+|away = {{flagicon|ENG}} [[Bristol Bears]]
+}}
+
+{{rugbybox
+|date = 17 October 2026
+|time = 20:00
+|home = [[Munster Rugby|Munster]] {{flagicon|IRE|rugby union}}
+|score = 33–25
+|away = {{flagicon|FRA}} [[Racing 92]]
+}}
+
+{{rugbybox
+|date = 12 December 2026
+|time = 20:00
+|home = (1 BP) [[Bristol Bears]] {{flagicon|ENG}}
+|score = 14–15
+|away = {{flagicon|IRE|rugby union}} [[Munster Rugby|Munster]]
+}}
+
+{{rugbybox
+|date = 13 December 2026
+|time = 16:15
+|home = (1 BP) [[Union Bordeaux Bègles|Bordeaux Bègles]] {{flagicon|FRA}}
+|score = 31–17
+|away = {{flagicon|RSA}} [[Stormers]]
+}}
+
+{{rugbybox
+|date = 13 December 2026
+|time = 18:30
+|home = (1 BP) [[Racing 92]] {{flagicon|FRA}}
+|score = 52–24
+|away = {{flagicon|ENG}} [[Gloucester Rugby|Gloucester]]
+}}
+
+{{rugbybox
+|date = 9 January 2027
+|time = 13:00
+|home = [[Gloucester Rugby|Gloucester]] {{flagicon|ENG}}
+|score =
+|away = {{flagicon|RSA}} [[Stormers]]
+}}
+
+{{rugbybox
+|date = 10 January 2027
+|time = 14:00
+|home = [[Racing 92]] {{flagicon|FRA}}
+|score =
+|away = {{flagicon|ENG}} [[Bristol Bears]]
+}}
+
+{{rugbybox
+|date = 10 January 2027
+|time = 16:15
+|home = [[Union Bordeaux Bègles|Bordeaux Bègles]] {{flagicon|FRA}}
+|score =
+|away = {{flagicon|IRE|rugby union}} [[Munster Rugby|Munster]]
+}}
+
+{{rugbybox
+|date = 16 January 2027
+|time = 17:15
+|home = [[Stormers]] {{flagicon|RSA}}
+|score =
+|away = {{flagicon|FRA}} [[Racing 92]]
+}}
+
+{{rugbybox
+|date = 16 January 2027
+|time = 15:15
+|home = [[Bristol Bears]] {{flagicon|ENG}}
+|score =
+|away = {{flagicon|FRA}} [[Union Bordeaux Bègles|Bordeaux Bègles]]
+}}
+
+{{rugbybox
+|date = 16 January 2027
+|time = 17:30
+|home = [[Munster Rugby|Munster]] {{flagicon|IRE|rugby union}}
+|score =
+|away = {{flagicon|ENG}} [[Gloucester Rugby|Gloucester]]
+}}
+
+{{rugbybox
+|date = 17 October 2026
+|time = 14:00
+|home = (1 BP) [[Bulls (rugby union)|Bulls]] {{flagicon|RSA}}
+|score = 56–20
+|away = {{flagicon|FRA}} [[Stade Français Paris]]
+}}
+
+{{rugbybox
+|date = 17 October 2026
+|time = 20:00
+|home = [[Bath Rugby]] {{flagicon|ENG}}
+|score = 14–32
+|away = {{flagicon|FRA}} [[Montpellier Hérault Rugby|Montpellier]]
+}}
+
+{{rugbybox
+|date = 18 October 2026
+|time = 17:30
+|home = [[Northampton Saints]] {{flagicon|ENG}}
+|score = 28–12
+|away = {{flagicon|WAL}} [[Cardiff Rugby|Cardiff]]
+}}
+
+{{rugbybox
+|date = 11 December 2026
+|time = 20:00
+|home = (1 BP) [[Stade Français Paris]] {{flagicon|FRA}}
+|score = 31–38
+|away = {{flagicon|ENG}} [[Northampton Saints]]
+}}
+
+{{rugbybox
+|date = 12 December 2026
+|time = 16:15
+|home = (1 BP) [[Montpellier Hérault Rugby|Montpellier]] {{flagicon|FRA}}
+|score = 26–29
+|away = {{flagicon|RSA}} [[Bulls (rugby union)|Bulls]]
+}}
+
+{{rugbybox
+|date = 12 December 2026
+|time = 20:00
+|home = (1 BP) [[Cardiff Rugby|Cardiff]] {{flagicon|WAL}}
+|score = 35–40
+|away = {{flagicon|ENG}} [[Bath Rugby|Bath]]
+}}
+
+{{rugbybox
+|date = 9 January 2027
+|time = 17:00
+|home = [[Bulls (rugby union)|Bulls]] {{flagicon|RSA}}
+|score =
+|away = {{flagicon|ENG}} [[Bath Rugby|Bath]]
+}}
+
+{{rugbybox
+|date = 9 January 2027
+|time = 18:30
+|home = [[Montpellier Hérault Rugby|Montpellier]] {{flagicon|FRA}}
+|score =
+|away = {{flagicon|ENG}} [[Northampton Saints]]
+}}
+
+{{rugbybox
+|date = 9 January 2027
+|time = 21:00
+|home = [[Stade Français Paris]] {{flagicon|FRA}}
+|score =
+|away = {{flagicon|WAL}} [[Cardiff Rugby|Cardiff]]
+}}
+
+{{rugbybox
+|date = 15 January 2027
+|time = 20:00
+|home = [[Northampton Saints]] {{flagicon|ENG}}
+|score =
+|away = {{flagicon|RSA}} [[Bulls (rugby union)|Bulls]]
+}}
+
+{{rugbybox
+|date = 15 January 2027
+|time = 20:00
+|home = [[Cardiff Rugby|Cardiff]] {{flagicon|WAL}}
+|score =
+|away = {{flagicon|FRA}} [[Montpellier Hérault Rugby|Montpellier]]
+}}
+
+{{rugbybox
+|date = 17 January 2027
+|time = 17:30
+|home = [[Bath Rugby|Bath]] {{flagicon|ENG}}
+|score =
+|away = {{flagicon|FRA}} [[Stade Français Paris]]
+}}

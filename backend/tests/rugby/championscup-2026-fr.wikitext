@@ -1,0 +1,503 @@
+{{Match rugby
+  |date                  = {{date|17|10|2026}}
+  |heure                 = {{Heure|14}}
+  |score                 = 27 - '''47'''
+  |équipe1               = [[Sale Sharks]] {{ENG-d}}
+  |équipe2               = {{SCO-d}} '''[[Glasgow Warriors]]'''
+}}
+
+{{Match rugby
+  |date                  = {{date|17|10|2026}}
+  |heure                 = {{Heure|16|15}}
+  |score                 = 23 - '''48'''
+  |équipe1               = [[ASM Clermont Auvergne]] {{FRA-d}}
+  |équipe2               = {{IRL rugby-d}} '''[[Leinster Rugby|Leinster]]'''
+}}
+
+{{Match rugby
+  |date                  = {{date|18|10|2026}}
+  |heure                 = {{Heure|14}}
+  |score                 = '''41''' - 17
+  |équipe1               = '''[[Section paloise (rugby à XV)|Section paloise]]''' {{FRA-d}}
+  |équipe2               = {{ENG-d}} [[Leicester Tigers]]
+}}
+
+{{Match rugby
+  |date                  = {{date|11|12|2026}}
+  |heure                 = {{Heure|21}}
+  |score                 = '''43''' - 12
+  |équipe1               = '''[[Glasgow Warriors]]''' {{SCO-d}}
+  |équipe2               = {{FRA-d}} [[Section paloise (rugby à XV)|Section paloise]]
+}}
+
+{{Match rugby
+  |date                  = {{date|12|12|2026}}
+  |heure                 = {{Heure|16|15}}
+  |score                 = '''28''' - 14
+  |équipe1               = '''[[Leicester Tigers]]''' {{ENG-d}}
+  |équipe2               = {{FRA-d}} [[ASM Clermont Auvergne]]
+}}
+
+{{Match rugby
+  |date                  = {{date|12|12|2026}}
+  |heure                 = {{Heure|18|30}}
+  |score                 = 31 - '''34'''
+  |équipe1               = [[Leinster Rugby|Leinster]] {{IRL rugby-d}}
+  |équipe2               = {{ENG-d}} '''[[Sale Sharks]]'''
+}}
+
+{{Match rugby
+  |date                  = {{date|8|1|2027}}
+  |heure                 = {{Heure|21}}
+  |score                 = 
+  |équipe1               = [[Glasgow Warriors]] {{SCO-d}}
+  |équipe2               = {{ENG-d}} [[Leicester Tigers]]
+}}
+
+{{Match rugby
+  |date                  = {{date|9|1|2027}}
+  |heure                 = {{Heure|18|30}}
+  |score                 = 
+  |équipe1               = [[Leinster Rugby|Leinster]] {{IRL rugby-d}}
+  |équipe2               = {{FRA-d}} [[Section paloise (rugby à XV)|Section paloise]]
+}}
+
+{{Match rugby
+  |date                  = {{date|10|1|2027}}
+  |heure                 = {{Heure|18|30}}
+  |score                 = 
+  |équipe1               = [[Sale Sharks]] {{ENG-d}}
+  |équipe2               = {{FRA-d}} [[ASM Clermont Auvergne]]
+}}
+
+{{Match rugby
+  |date                  = {{date|16|1|2027}}
+  |heure                 = {{Heure|14}}
+  |score                 = 
+  |équipe1               = [[Section paloise (rugby à XV)|Section paloise]] {{FRA-d}}
+  |équipe2               = {{ENG-d}} [[Sale Sharks]]
+}}
+
+{{Match rugby
+  |date                  = {{date|16|1|2027}}
+  |heure                 = {{Heure|21}}
+  |score                 = 
+  |équipe1               = [[ASM Clermont Auvergne]] {{FRA-d}}
+  |équipe2               = {{SCO-d}} [[Glasgow Warriors]]
+}}
+
+{{Match rugby
+  |date                  = {{date|16|1|2027}}
+  |heure                 = {{Heure|21}}
+  |score                 = 
+  |équipe1               = [[Leicester Tigers]] {{ENG-d}}
+  |équipe2               = {{IRL rugby-d}} [[Leinster Rugby|Leinster]]
+}}
+
+{{Match rugby
+  |date                  = {{date|17|10|2026}}
+  |heure                 = {{Heure|18|30}}
+  |score                 = '''45''' - 36
+  |équipe1               = '''[[Connacht Rugby|Connacht]]''' {{IRL rugby-d}}
+  |équipe2               = {{ENG-d}} [[Saracens]]
+}}
+
+{{Match rugby
+  |date                  = {{date|17|10|2026}}
+  |heure                 = {{Heure|18|30}}
+  |score                 = '''31''' - 14
+  |équipe1               = '''[[Stade rochelais]]''' {{FRA-d}}
+  |équipe2               = {{RSA-d}} [[Lions (rugby à XV)|Lions]]
+}}
+
+{{Match rugby
+  |date                  = {{date|18|10|2026}}
+  |heure                 = {{Heure|16|15}}
+  |score                 = '''43''' - 40
+  |équipe1               = '''[[Stade toulousain]]''' {{FRA-d}}
+  |équipe2               = {{ENG-d}} [[Exeter Chiefs]]
+}}
+
+{{Match rugby
+  |date                  = {{date|12|12|2026}}
+  |heure                 = {{Heure|14}}
+  |score                 = 7 - '''28'''
+  |équipe1               = [[Lions (rugby à XV)|Lions]] {{RSA-d}}
+  |équipe2               = {{FRA-d}} '''[[Stade toulousain]]'''
+}}
+
+{{Match rugby
+  |date                  = {{date|12|12|2026}}
+  |heure                 = {{Heure|18|30}}
+  |score                 = 26 - '''29'''
+  |équipe1               = [[Saracens]] {{ENG-d}}
+  |équipe2               = {{FRA-d}} '''[[Stade rochelais]]'''
+}}
+
+{{Match rugby
+  |date                  = {{date|13|12|2026}}
+  |heure                 = {{Heure|14}}
+  |score                 = 19 - '''28'''
+  |équipe1               = [[Exeter Chiefs]] {{ENG-d}}
+  |équipe2               = {{IRL rugby-d}} '''[[Connacht Rugby|Connacht]]'''
+}}
+
+{{Match rugby
+  |date                  = {{date|9|1|2027}}
+  |heure                 = {{Heure|16|15}}
+  |score                 = 
+  |équipe1               = [[Exeter Chiefs]] {{ENG-d}}
+  |équipe2               = {{FRA-d}} [[Stade rochelais]]
+}}
+
+{{Match rugby
+  |date                  = {{date|9|1|2027}}
+  |heure                 = {{Heure|21}}
+  |score                 = 
+  |équipe1               = [[Connacht Rugby|Connacht]] {{IRL rugby-d}}
+  |équipe2               = {{FRA-d}} [[Stade toulousain]]
+}}
+
+{{Match rugby
+  |date                  = {{date|10|1|2027}}
+  |heure                 = {{Heure|16|15}}
+  |score                 = 
+  |équipe1               = [[Saracens]] {{ENG-d}}
+  |équipe2               = {{RSA-d}} [[Lions (rugby à XV)|Lions]]
+}}
+
+{{Match rugby
+  |date                  = {{date|16|1|2027}}
+  |heure                 = {{Heure|14}}
+  |score                 = 
+  |équipe1               = [[Lions (rugby à XV)|Lions]] {{RSA-d}}
+  |équipe2               = {{ENG-d}} [[Exeter Chiefs]]
+}}
+
+{{Match rugby
+  |date                  = {{date|16|1|2027}}
+  |heure                 = {{Heure|18|30}}
+  |score                 = 
+  |équipe1               = [[Stade rochelais]] {{FRA-d}}
+  |équipe2               = {{IRL rugby-d}} [[Connacht Rugby|Connacht]]
+}}
+
+{{Match rugby
+  |date                  = {{date|17|1|2027}}
+  |heure                 = {{Heure|16|15}}
+  |score                 = 
+  |équipe1               = [[Stade toulousain]] {{FRA-d}}
+  |équipe2               = {{ENG-d}} [[Saracens]]
+}}
+
+{{Match rugby
+  |date                  = {{date|16|10|2026}}
+  |heure                 = {{Heure|21}}
+  |score                 = 36 - 36
+  |équipe1               = [[Gloucester Rugby]] {{ENG-d}}
+  |équipe2               = {{FRA-d}} [[Union Bordeaux Bègles]]
+}}
+
+{{Match rugby
+  |date                  = {{date|17|10|2026}}
+  |heure                 = {{Heure|16|15}}
+  |score                 = '''49''' - 12
+  |équipe1               = '''[[Stormers]]''' {{RSA-d}}
+  |équipe2               = {{ENG-d}} [[Bristol Bears]]
+}}
+
+{{Match rugby
+  |date                  = {{date|17|10|2026}}
+  |heure                 = {{Heure|21}}
+  |score                 = '''33''' - 25
+  |équipe1               = '''[[Munster Rugby|Munster]]''' {{IRL rugby-d}}
+  |équipe2               = {{FRA-d}} [[Racing 92]]
+}}
+
+{{Match rugby
+  |date                  = {{date|12|12|2026}}
+  |heure                 = {{Heure|21}}
+  |score                 = 14 - '''15'''
+  |équipe1               = [[Bristol Bears]] {{ENG-d}}
+  |équipe2               = {{IRL rugby-d}} '''[[Munster Rugby|Munster]]'''
+}}
+
+{{Match rugby
+  |date                  = {{date|13|12|2026}}
+  |heure                 = {{Heure|16|15}}
+  |score                 = '''31''' - 17
+  |équipe1               = '''[[Union Bordeaux Bègles]]''' {{FRA-d}}
+  |équipe2               = {{RSA-d}} [[Stormers]]
+}}
+
+{{Match rugby
+  |date                  = {{date|13|12|2026}}
+  |heure                 = {{Heure|18|30}}
+  |score                 = '''52''' - 24
+  |équipe1               = '''[[Racing 92]]''' {{FRA-d}}
+  |équipe2               = {{ENG-d}} [[Gloucester Rugby]]
+}}
+
+{{Match rugby
+  |date                  = {{date|9|1|2027}}
+  |heure                 = {{Heure|14}}
+  |score                 = 
+  |équipe1               = [[Gloucester Rugby]] {{ENG-d}}
+  |équipe2               = {{RSA-d}} [[Stormers]]
+}}
+
+{{Match rugby
+  |date                  = {{date|10|1|2027}}
+  |heure                 = {{Heure|14}}
+  |score                 = 
+  |équipe1               = [[Racing 92]] {{FRA-d}}
+  |équipe2               = {{ENG-d}} [[Bristol Bears]]
+}}
+
+{{Match rugby
+  |date                  = {{date|10|1|2027}}
+  |heure                 = {{Heure|16|15}}
+  |score                 = 
+  |équipe1               = [[Union Bordeaux Bègles]] {{FRA-d}}
+  |équipe2               = {{IRL rugby-d}} [[Munster Rugby|Munster]]
+}}
+
+{{Match rugby
+  |date                  = {{date|16|1|2027}}
+  |heure                 = {{Heure|16|15}}
+  |score                 = 
+  |équipe1               = [[Stormers]] {{RSA-d}}
+  |équipe2               = {{FRA-d}} [[Racing 92]]
+}}
+
+{{Match rugby
+  |date                  = {{date|16|1|2027}}
+  |heure                 = {{Heure|16|15}}
+  |score                 = 
+  |équipe1               = [[Bristol Bears]] {{ENG-d}}
+  |équipe2               = {{FRA-d}} [[Union Bordeaux Bègles]]
+}}
+
+{{Match rugby
+  |date                  = {{date|16|1|2027}}
+  |heure                 = {{Heure|18|30}}
+  |score                 = 
+  |équipe1               = [[Munster Rugby|Munster]] {{IRL rugby-d}}
+  |équipe2               = {{ENG-d}} [[Gloucester Rugby]]
+}}
+
+{{Match rugby
+  |date                  = {{date|17|10|2026}}
+  |heure                 = {{Heure|14}}
+  |score                 = '''56''' - 20
+  |équipe1               = '''[[Bulls (rugby à XV)|Bulls]]''' {{RSA-d}}
+  |équipe2               = {{FRA-d}} [[Stade français Paris rugby|Stade français Paris]]
+}}
+
+{{Match rugby
+  |date                  = {{date|17|10|2026}}
+  |heure                 = {{Heure|21}}
+  |score                 = 14 - '''32'''
+  |équipe1               = [[Bath Rugby]] {{ENG-d}}
+  |équipe2               = {{FRA-d}} '''[[Montpellier Hérault Rugby|Montpellier HR]]'''
+}}
+
+{{Match rugby
+  |date                  = {{date|18|10|2026}}
+  |heure                 = {{Heure|18|30}}
+  |score                 = '''28''' - 12
+  |équipe1               = '''[[Northampton Saints]]''' {{ENG-d}}
+  |équipe2               = {{WAL-d}} [[Cardiff Rugby]]
+}}
+
+{{Match rugby
+  |date                  = {{date|11|12|2026}}
+  |heure                 = {{Heure|21}}
+  |score                 = 31 - '''38'''
+  |équipe1               = [[Stade français Paris rugby|Stade français Paris]] {{FRA-d}}
+  |équipe2               = {{ENG-d}} '''[[Northampton Saints]]'''
+}}
+
+{{Match rugby
+  |date                  = {{date|12|12|2026}}
+  |heure                 = {{Heure|16|15}}
+  |score                 = 26 - '''29'''
+  |équipe1               = [[Montpellier Hérault Rugby|Montpellier HR]] {{FRA-d}}
+  |équipe2               = {{RSA-d}} '''[[Bulls (rugby à XV)|Bulls]]'''
+}}
+
+{{Match rugby
+  |date                  = {{date|12|12|2026}}
+  |heure                 = {{Heure|21}}
+  |score                 = 35 - '''40'''
+  |équipe1               = [[Cardiff Rugby]] {{WAL-d}}
+  |équipe2               = {{ENG-d}} '''[[Bath Rugby]]'''
+}}
+
+{{Match rugby
+  |date                  = {{date|9|1|2027}}
+  |heure                 = {{Heure|16|15}}
+  |score                 = 
+  |équipe1               = [[Bulls (rugby à XV)|Bulls]] {{RSA-d}}
+  |équipe2               = {{ENG-d}} [[Bath Rugby]]
+}}
+
+{{Match rugby
+  |date                  = {{date|9|1|2027}}
+  |heure                 = {{Heure|18|30}}
+  |score                 = 
+  |équipe1               = [[Montpellier Hérault Rugby|Montpellier HR]] {{FRA-d}}
+  |équipe2               = {{ENG-d}} [[Northampton Saints]]
+}}
+
+{{Match rugby
+  |date                  = {{date|9|1|2027}}
+  |heure                 = {{Heure|21}}
+  |score                 = 
+  |équipe1               = [[Stade français Paris rugby|Stade français Paris]] {{FRA-d}}
+  |équipe2               = {{WAL-d}} [[Cardiff Rugby]]
+}}
+
+{{Match rugby
+  |date                  = {{date|15|1|2027}}
+  |heure                 = {{Heure|21}}
+  |score                 = 
+  |équipe1               = [[Northampton Saints]] {{ENG-d}}
+  |équipe2               = {{RSA-d}} [[Bulls (rugby à XV)|Bulls]]
+}}
+
+{{Match rugby
+  |date                  = {{date|15|1|2027}}
+  |heure                 = {{Heure|21}}
+  |score                 = 
+  |équipe1               = [[Cardiff Rugby]] {{WAL-d}}
+  |équipe2               = {{FRA-d}} [[Montpellier Hérault Rugby|Montpellier HR]]
+}}
+
+{{Match rugby
+  |date                  = {{date|17|1|2027}}
+  |heure                 = {{Heure|18|30}}
+  |score                 = 
+  |équipe1               = [[Bath Rugby]] {{ENG-d}}
+  |équipe2               = {{FRA-d}} [[Stade français Paris rugby|Stade français Paris]]
+}}
+
+{{Match rugby
+  |date         = 
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}
+
+{{Match rugby
+  |date         = 
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}
+
+{{Match rugby
+  |date         = 
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}
+
+{{Match rugby
+  |date         = 
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}
+
+{{Match rugby
+  |date         = 
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}
+
+{{Match rugby
+  |date         = 
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}
+
+{{Match rugby
+  |date         = 
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}
+
+{{Match rugby
+  |date         = 
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}
+
+{{Match rugby
+  |date         = 
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}
+
+{{Match rugby
+  |date         = 
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}
+
+{{Match rugby
+  |date         = 
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}
+
+{{Match rugby
+  |date         = 
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}
+
+{{Match rugby
+  |date         = 
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}
+
+{{Match rugby
+  |date         = 
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}
+
+{{Match rugby
+  |date         = {{date|22|5|2027}}
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}

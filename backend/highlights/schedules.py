@@ -46,7 +46,7 @@ log = logging.getLogger(__name__)
 
 FETCH_EVERY = 3600
 # The J.League's site: once a day is plenty; Wikipedia's draws at each run; the NFL's season whole, four times a day
-EVERY = {"j1": 86400, "ao": 900, "nfl": 6 * 3600, "nhl": nhl_pages.EVERY, **{lg: rugby.EVERY for lg in rugby.EN_PAGES}}
+EVERY = {"j1": 86400, "ao": 900, "nfl": 6 * 3600, "nhl": nhl_pages.EVERY, **{lg: rugby.EVERY for lg in rugby.PAGES}}
 # Scores kept although the league has no match page yet (matches.EXT_PAGES): they wait for the pages (the feed has none).
 SCORES_KEPT = {"nhl", "nfl"}
 UA = "ralenti-crawler (+https://ralenti.app)"  # Wikipedia asks for a way to reach us
@@ -549,7 +549,7 @@ def _key(league: str, names: list) -> str | None:
         return None if not name or open_side else cups.key(league, name)
     if league in mma.LEAGUES:  # a fighter: his name's slug; the night's own row has none
         return f"mma:{mma.slug(names[0])}" if names[0] else None
-    if league in ("j1", "nba", "ao", "nhl", *rugby.EN_PAGES):
+    if league in ("j1", "nba", "ao", "nhl", *rugby.PAGES):
         return names[0]  # j1(), ao(), nhl.games and rugby.games give the key itself, balldontlie the NBA's abbreviations (ours)
     if league == "nfl":  # balldontlie's abbreviations are our keys; « AFC », « TBD » before a play-off game is set
         from .teams import TEAMS
@@ -599,8 +599,8 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
             jobs["nfl"] = lambda: nfl(nowdt)
     if catalog.NORTH_AMERICA_OPEN:  # Wikipedia's team pages: two calls an hour at most, no key
         jobs["nhl"] = lambda: nhl_pages.games(db, nowdt)
-    for lg in rugby.EN_PAGES:  # Wikipedia's pages of the edition, once a day; between two editions the rows stay
-        if rugby.pages(rugby.EN_PAGES, lg, nowdt):
+    for lg in rugby.PAGES:  # Wikipedia's pages of the edition, once a day; between two editions the rows stay
+        if rugby.pages(rugby.PAGES, lg, nowdt):
             jobs[lg] = lambda lg=lg: rugby.games(lg, nowdt)
     stored = 0
     for league, job in jobs.items():
@@ -643,7 +643,7 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
                        (f"{league}:{gid}", league, kickoff, md, stage, hk, ak, now, status, sh, sa,
                         home[-1] or home[0], away[-1] or away[0], details))
             stored += 1
-        if league in cups.CUPS or league in mma.LEAGUES or league == "nhl" or (league in rugby.EN_PAGES and games):
+        if league in cups.CUPS or league in mma.LEAGUES or league == "nhl" or league in rugby.PAGES:
             # A tie's id is made of its clubs: once « Lens or Nice » is decided, the row it had goes. A bout's
             # too: a fighter replaced the week before leaves no row behind. And an NHL game's, of its day and
             # its teams: a game moved to another day, or a page's mistake put right. And a rugby game's, of its day

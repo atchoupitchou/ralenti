@@ -102,7 +102,7 @@ _FOOTBALL_LEAGUES = {lg["key"] for lg in LEAGUES
 # Rugby since 22 Dec 2026 (rugby.py: Wikipedia's pages of each edition; the user: « Mise en place du mode index pour
 # toutes les compétitions en cours »).
 INDEX_LEAGUES = {"uel", "uecl", "unl", "euroleague", "mls", "saudi", "j1", "superlig", "nba", "nfl", "ao", *cups.CUPS,
-                 *rugby.EN_PAGES}
+                 *rugby.PAGES}
 # The leagues read at football-data.org, in index mode since 20 Dec 2026 with the schedule already kept for the
 # match pages (fd_matches): the titles alone made 18 games that never were there — basketball's Liga Endesa taken
 # for LaLiga, Liga Portugal 2, archives of « 10 años de goles », a cup game filed in the league (scope's
@@ -112,6 +112,7 @@ MMA = set(mma.LEAGUES)  # fighters and nights, from the cards (mma.py)
 MMA_DAYS = 45  # the nights the feed keeps (a league holds one to four a month)
 TENNIS = {"ao"}  # players, not clubs: the draws give their names (schedules.ao), the titles spell them their way
 INDEX_DAYS = 7
+DAY_ONLY = "day"  # fixtures()'s key for a league's games whose hour is not known: (league, DAY_ONLY) -> their ids
 
 
 def fixtures(db: sqlite3.Connection) -> dict[tuple, list[tuple[int, str]]]:
@@ -135,6 +136,8 @@ def fixtures(db: sqlite3.Connection) -> dict[tuple, list[tuple[int, str]]]:
             TEAMS[league][away] = (away_name,)
         elif league in INDEX_LEAGUES and home and away:
             out.setdefault((league, frozenset((home, away))), []).append((kickoff, i, home))
+            if details and '"day"' in details:  # the day only (the Top 14: its round's first day), no hour
+                out.setdefault((league, DAY_ONLY), set()).add(i)
     try:  # football-data.org's leagues: their own table, the match pages' (matches.py)
         marks = ",".join("?" * len(FD_INDEX))
         for i, league, kickoff, home, away in db.execute(
@@ -178,9 +181,11 @@ def tennis_fixture(index: dict, league: str, c, published: int) -> tuple[str, tu
 
 def fixture_of(index: dict, league: str, teams, published: int) -> tuple[str, int, str | None] | None:
     """The fixture a video belongs to: its two clubs, out after the kickoff and less than INDEX_DAYS after.
-    Returns its id, its kickoff and its home club (the schedule's, not the title's: « Spurs at Cavaliers »)."""
+    Returns its id, its kickoff and its home club (the schedule's, not the title's: « Spurs at Cavaliers »).
+    A game known by its day only (or by its round's first day) takes a day more on each side."""
+    loose = index.get((league, DAY_ONLY), ())
     fits = [(kickoff, i, (home or [None])[0]) for kickoff, i, *home in index.get((league, frozenset(teams)), ())
-            if 0 <= published - kickoff <= INDEX_DAYS * 86400]
+            if (-86400 if i in loose else 0) <= published - kickoff <= (INDEX_DAYS + (1 if i in loose else 0)) * 86400]
     if not fits:
         return None
     kickoff, i, home = max(fits)  # two meetings in a week (EuroLeague play-offs): the latest begun
@@ -288,8 +293,10 @@ def group_matches(items, index: dict | None = None, rejected: list | None = None
                 m["round"] = {"stage": found[3]}  # the draw's: rounds.annotate leaves tennis alone
             if fx_of is not None and (c.league in indexed or found):
                 fx_of[m["id"]] = fx  # for the note (note.annotate): the fixture stays out of the feed
-            if fixture:  # the schedule knows who is at home, and when the game began
-                m["kickoff"], m["_home"] = fixture[1], fixture[2]
+            if fixture:  # the schedule knows who is at home, and when the game began (unless it gives the day only)
+                m["_home"] = fixture[2]
+                if fixture[0] not in index.get((c.league, DAY_ONLY), ()):
+                    m["kickoff"] = fixture[1]
             elif c.home:  # the NHL's and the NFL's own titles: « Away vs. Home »
                 m["_home"] = c.home
             if c.md or (c.stage and c.home):  # the NFL's week or play-off round, as its title says it

@@ -166,22 +166,21 @@ def fetch(db: sqlite3.Connection, now: int | None = None, get=None) -> int:
 
 
 def fetch_wikipedia(db: sqlite3.Connection, now: int | None = None, get=None) -> int:
-    """Rugby's second source: French Wikipedia's page of the edition (rugby.FR_PAGES), once a day."""
+    """Rugby's second source: the other Wikipedia's page of the edition (rugby.SECOND), once a day."""
     from datetime import datetime, timezone
     from . import rugby
     now = now or int(time.time())
     ensure_schema(db)
     n, nowdt = 0, datetime.fromtimestamp(now, timezone.utc)
-    for league in rugby.FR_PAGES:
-        last = db.execute("SELECT v FROM meta WHERE k=?", (f"x_fetched:fr.wikipedia:{league}",)).fetchone()
-        if (last and now - int(last[0]) < rugby.EVERY) or not rugby.pages(rugby.FR_PAGES, league, nowdt):
+    for league in rugby.SECOND:
+        there = rugby.pages(rugby.SECOND, league, nowdt)
+        last = db.execute("SELECT v FROM meta WHERE k=?", (f"x_fetched:wikipedia:{league}",)).fetchone()
+        if not there or (last and now - int(last[0]) < rugby.EVERY):
             continue
         games = rugby.second(league, nowdt, get)
-        if not games:
-            raise ValueError(f"fr.wikipedia {league}: no game read")
-        db.execute("DELETE FROM x_matches WHERE source='fr.wikipedia' AND league=?", (league,))
+        db.execute("DELETE FROM x_matches WHERE source LIKE '%.wikipedia' AND league=?", (league,))
         db.executemany("INSERT INTO x_matches VALUES (?,?,?,?,?,?,?,?,?,?)", games)
-        db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (f"x_fetched:fr.wikipedia:{league}", str(now)))
+        db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (f"x_fetched:wikipedia:{league}", str(now)))
         db.commit()
         n += len(games)
     return n
@@ -252,7 +251,9 @@ def report(db: sqlite3.Connection, now: int | None = None) -> dict:
              for lg in (*FIXTUREDOWNLOAD, *FIXTUREDOWNLOAD_EXT)]
     pairs += [(lg, "wikipedia", "ext_matches", "legaseriea", "legaseriea.it") for lg in LEGA]
     from . import rugby
-    pairs += [(lg, "en.wikipedia.org", "ext_matches", "fr.wikipedia", "fr.wikipedia.org") for lg in rugby.FR_PAGES]
+    for lg, by_year in rugby.SECOND.items():  # the first page in one language, the second in the other
+        first, second = next(iter(rugby.PAGES[lg].values()))[0], next(iter(by_year.values()))[0]
+        pairs.append((lg, f"{first}.wikipedia.org", "ext_matches", f"{second}.wikipedia", f"{second}.wikipedia.org"))
     for league, first, table, source, site in pairs:
         try:
             ours = db.execute(f"SELECT home_key, away_key, kickoff, status, score_home, score_away, home_name, away_name FROM {table} "
@@ -264,7 +265,7 @@ def report(db: sqlite3.Connection, now: int | None = None) -> dict:
         if not theirs:
             out[league] = {"sources": [first]}
             continue
-        if league in rugby.FR_PAGES:  # a final on neutral ground: the two pages do not name the same side first
+        if league in rugby.SECOND:  # a final on neutral ground: the two pages do not name the same side first
             ours = [r if r[0] <= r[1] else (r[1], r[0], r[2], r[3], r[5], r[4], r[7], r[6]) for r in ours]
             theirs = [r if not (r[0] and r[1]) or r[0] <= r[1] else (r[1], r[0], r[2], r[4], r[3], r[6], r[5], r[7])
                       for r in theirs]

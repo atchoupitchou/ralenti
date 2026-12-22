@@ -1,0 +1,610 @@
+==== Détails des résultats ====
+Les points marqués par chaque équipe sont inscrits dans les colonnes centrales (3-4) alors que les essais marqués sont donnés dans les colonnes latérales (1-6). Les points de bonus sont symbolisés par une bordure bleue pour les bonus offensifs (trois essais de plus que l'adversaire), orange pour les bonus défensifs (défaite par moins de cinq points d'écart), rouge si les deux bonus sont cumulés.
+
+{{boîte déroulante/début|titre=Matchs aller|alignB=center|couleurFondT=transparent|couleurFondB=transparent|arrondi=0.6em}}
+{|width="100%" align="center" border="0" cellpadding="0" cellspacing="5"
+|- valign="top" align="left"
+| width="50%" |
+;; {{1re|journée}}
+
+{{Petit|samedi 5 et dimanche 6 septembre 2026}}
+{| class="wikitable gauche" cellpadding="0" cellspacing="0" style="font-size:90%;"
+|----
+|3||'''Bayonne'''||{{bonus|left|}}'''27'''||{{bonus|right|d}}26||Toulon||2
+|----
+|4||'''Castres'''||{{bonus|left|}}'''29'''||{{bonus|right|}}20||Vannes||2
+|----
+|4||'''Lyon'''||{{bonus|left|}}'''40'''||{{bonus|right|d}}36||Clermont||5
+|----
+|3||Montpellier||{{bonus|left|}}19||{{bonus|right|}}'''27'''||'''Pau'''||3
+|---- 
+|4||'''Paris'''||{{bonus|left|}}'''28'''||{{bonus|right|d}}26||Perpignan||2
+|----
+|10||'''Bordeaux Bègles'''||{{bonus|left|o}}'''64'''||{{bonus|right|}}5||Racing 92||1
+|---- style="border-top:2px solid black;"
+|3||'''La Rochelle'''||{{bonus|left|}}'''30'''||{{bonus|right|d}}27||Toulouse||3
+|}
+
+| width="50%" |
+;; {{2e|journée}}
+
+{{Petit|samedi 12 et dimanche 13 septembre 2026}}
+{| class="wikitable gauche" cellpadding="0" cellspacing="0" style="font-size:90%;"
+|----
+|6||'''Perpignan'''||{{bonus|left|}}'''43'''||{{bonus|right|}}29||Castres||4
+|---- 
+|2||Vannes||{{bonus|left|}}12||{{bonus|right|}}'''26'''||'''Montpellier'''||3
+|----
+|3||'''Clermont'''||{{bonus|left|}}'''25'''||{{bonus|right|}}16||Paris||1
+|----
+|10||'''Pau'''||{{bonus|left|o}}'''70'''||{{bonus|right|}}28||Bayonne||4
+|----
+|4||Racing 92||{{bonus|left|}}31||{{bonus|right|o}}'''48'''||'''Lyon'''||8
+|----
+|3||Toulon||{{bonus|left|d}}20||{{bonus|right|}}'''21'''||'''La Rochelle'''||2
+|---- style="border-top:2px solid black;"
+|8||'''Toulouse||{{bonus|left|o}}'''48'''||{{bonus|right|}}12||Bordeaux Bègles||2
+|}
+{{Clr}}
+|}
+
+{|width="100%" align="center" border="0" cellpadding="0" cellspacing="5"
+|- valign="top" align="left"
+| width="50%" |
+;; {{3e|journée}}
+
+{{Petit|samedi 19 et dimanche 20 septembre 2026}}
+{| class="wikitable gauche" cellpadding="0" cellspacing="0" style="font-size:90%;"
+|----
+|4||'''Castres'''||{{bonus|left|}}'''29'''||{{bonus|right|d}}27||Toulon||4
+|----
+|7||'''Bayonne'''||{{bonus|left|o}}'''46'''||{{bonus|right|}}24||Clermont||4
+|----
+|1||La Rochelle||{{bonus|left|}}10||{{bonus|right|}}'''20'''||'''Racing 92'''||2
+|----
+|7||'''Lyon'''||{{bonus|left|o}}'''51'''||{{bonus|right|}}25||Pau||4
+|----
+|8||'''Montpellier'''||{{bonus|left|o}}'''50'''||{{bonus|right|}}13||Perpignan||1
+|---- 
+|2||Vannes||{{bonus|left|}}23||{{bonus|right|}}'''29'''||'''Toulouse'''||4
+|---- style="border-top:2px solid black;"
+|6||'''Bordeaux Bègles'''||{{bonus|left|o}}'''40'''||{{bonus|right|}}10||Paris||1
+|}
+
+| width="50%" |
+;; {{4e|journée}}
+
+{{Petit|samedi 26 et dimanche 27 septembre 2026}}
+{| class="wikitable gauche" cellpadding="0" cellspacing="0" style="font-size:90%;"
+|----
+|5||'''Perpignan'''||{{bonus|left|}}'''38'''||{{bonus|right|}}25||Bordeaux Bègles||3
+|----
+|3||'''Clermont'''||{{bonus|left|o}}'''20'''||{{bonus|right|}}6||Castres||0
+|----
+|5||'''Paris'''||{{bonus|left|o}}'''31'''||{{bonus|right|}}10||Lyon||1
+|----
+|1||Racing 92||{{bonus|left|d}}17||{{bonus|right|}}'''20'''||'''Bayonne'''||2
+|----
+|4||'''Toulon'''||{{bonus|left|o}}'''28'''||{{bonus|right|}}10||Vannes||1
+|----
+|5||'''Pau'''||{{bonus|left|o}}'''39'''||{{bonus|right|}}17||La Rochelle||2
+|---- style="border-top:2px solid black;"
+|6||'''Toulouse'''||{{bonus|left|o}}'''40'''||{{bonus|right|}}18||Montpellier||3
+|}
+{{Clr}}
+|}
+
+{|width="100%" align="center" border="0" cellpadding="0" cellspacing="5"
+|- valign="top" align="left"
+| width="50%" |
+;; {{5e|journée}}
+
+{{Petit|samedi 3 et dimanche 4 octobre 2026}}
+{| class="wikitable gauche" cellpadding="0" cellspacing="0" style="font-size:90%;"
+|----
+|8||'''Bordeaux Bègles'''||{{bonus|left|o}}'''51'''||{{bonus|right|}}28||Lyon||4
+|----
+|4||'''Bayonne'''||{{bonus|left|}}'''35'''||{{bonus|right|d}}32||Paris||5
+|---- 
+|6||Vannes||{{bonus|left|d}}40||{{bonus|right|}}'''43'''||'''Pau'''||6
+|----
+|6||'''La Rochelle'''||{{bonus|left|o}}'''38'''||{{bonus|right|}}13||Clermont||1
+|----
+|8||'''Racing 92'''||{{bonus|left|o}}'''55'''||{{bonus|right|}}25||Perpignan||3
+|----
+|1||Castres||{{bonus|left|d}}7||{{bonus|right|}}'''8'''||'''Toulouse'''||1
+|---- style="border-top:2px solid black;"
+|3||'''Montpellier'''||{{bonus|left|o}}'''28'''||{{bonus|right|}}0||Toulon||0
+|}
+
+| width="50%" |
+;; {{6e|journée}}
+
+{{Petit|samedi 10 et dimanche 11 octobre 2026}}
+{| class="wikitable gauche" cellpadding="0" cellspacing="0" style="font-size:90%;"
+|----
+|4||'''Paris'''||{{bonus|left|}}'''30'''||{{bonus|right|}}22||Montpellier||3
+|----
+|3||'''Perpignan'''||{{bonus|left|}}'''21'''||{{bonus|right|}}12||Vannes||2
+|----
+|1||Lyon||{{bonus|left|}}16||{{bonus|right|o}}'''28'''||'''La Rochelle'''||4
+|----
+|4||'''Pau'''||{{bonus|left|}}'''35'''||{{bonus|right|}}26||Castres||2
+|----
+|2||'''Toulon'''||{{bonus|left|}}'''29'''||{{bonus|right|}}15||Racing 92||2
+|----
+|3||Clermont||{{bonus|left|d}}22||{{bonus|right|}}'''23'''||'''Bordeaux Bègles'''||2
+|---- style="border-top:2px solid black;"
+|7||'''Toulouse'''||{{bonus|left|o}}'''45'''||{{bonus|right|}}34||Bayonne||4
+|}
+{{Clr}}
+|}
+
+{|width="100%" align="center" border="0" cellpadding="0" cellspacing="5"
+|- valign="top" align="left"
+| width="50%" |
+;; {{7e|journée}}
+
+{{Petit|samedi 24 et dimanche 25 octobre 2026}}
+{| class="wikitable gauche" cellpadding="0" cellspacing="0" style="font-size:90%;"
+|---- 
+|3||'''Vannes'''||{{bonus|left|}}'''27'''||{{bonus|right|d}}26||Clermont||2
+|----
+|3||Bayonne||{{bonus|left|d}}27||{{bonus|right|}}'''31'''||'''Lyon'''||5
+|----
+|1||'''Castres'''||{{bonus|left|}}'''16'''||{{bonus|right|}}8||Paris||1
+|----
+|2||Racing 92||{{bonus|left|d}}17||{{bonus|right|}}'''20'''||'''Montpellier'''||3
+|----
+|6||'''Toulouse'''||{{bonus|left|}}'''38'''||{{bonus|right|d}}33||Perpignan||5
+|----
+|6||'''Toulon'''||{{bonus|left|o}}'''41'''||{{bonus|right|}}20||Pau||2
+|---- style="border-top:2px solid black;"
+|3||La Rochelle||{{bonus|left|}}19||{{bonus|right|}}'''25'''||'''Bordeaux Bègles'''||1
+|}
+
+| width="50%" |
+;; {{8e|journée}}
+
+{{Petit|samedi 31 octobre et dimanche 1er novembre 2026}}
+{| class="wikitable gauche" cellpadding="0" cellspacing="0" style="font-size:90%;"
+|----
+|4||'''Clermont'''||{{bonus|left|}}'''37'''||{{bonus|right|}}30||Racing 92||3
+|----
+|3||'''Bordeaux Bègles'''||{{bonus|left|}}'''19'''||{{bonus|right|d}}14||Bayonne||2
+|----
+|8||'''Lyon'''||{{bonus|left|o}}'''48'''||{{bonus|right|}}25||Vannes||3
+|----
+|6||'''Paris'''||{{bonus|left|o}}'''43'''||{{bonus|right|}}24||La Rochelle||2
+|---- 
+|3||Perpignan||{{bonus|left|d}}24||{{bonus|right|}}'''25'''||'''Toulon'''||3
+|---- style="border-top:2px solid black;"
+|10||'''Montpellier'''||{{bonus|left|o}}'''69'''||{{bonus|right|}}10||Castres||1
+|----
+|4||'''Pau'''||{{bonus|left|}}'''34'''||{{bonus|right|}}14||Toulouse||2
+|}
+{{Clr}}
+|}
+
+{|width="100%" align="center" border="0" cellpadding="0" cellspacing="5"
+|- valign="top" align="left"
+| width="50%" |
+;; {{9e|journée}}
+
+{{Petit|samedi 7 et dimanche 8 novembre 2026}}
+{| class="wikitable gauche" cellpadding="0" cellspacing="0" style="font-size:90%;"
+|----
+|3||'''Toulouse'''||{{bonus|left|}}'''28'''||{{bonus|right|}}18||Clermont||2
+|----
+|4||Castres||{{bonus|left|d}}28||{{bonus|right|}}'''30'''||'''Racing 92'''||3
+|----
+|3||'''Montpellier'''||{{bonus|left|}}'''21'''||{{bonus|right|d}}19||Lyon||1
+|----
+|9||'''Pau'''||{{bonus|left|o}}'''63'''||{{bonus|right|}}26||Perpignan||4
+|----
+|5||'''Toulon'''||{{bonus|left|o}}'''43'''||{{bonus|right|}}23||Paris||2
+|---- style="border-top:2px solid black;"
+|3||'''Vannes'''||{{bonus|left|}}'''23'''||{{bonus|right|}}14||Bordeaux Bègles||1
+|---- 
+|3||'''La Rochelle'''||{{bonus|left|}}'''22'''||{{bonus|right|d}}18||Bayonne||2
+|}
+
+| width="50%" |
+;; {{10e|journée}}
+
+{{Petit|samedi 28 et dimanche 29 novembre 2026}}
+{| class="wikitable gauche" cellpadding="0" cellspacing="0" style="font-size:90%;"
+|----
+|6||'''Bordeaux Bègles'''||{{bonus|left|o}}'''40'''||{{bonus|right|}}10||Montpellier||1
+|----
+|6||'''Bayonne'''||{{bonus|left|o}}'''41'''||{{bonus|right|}}12||Castres||2
+|----
+|4||'''La Rochelle'''||{{bonus|left|}}'''34'''||{{bonus|right|}}23||Perpignan||2
+|----
+|4||Paris||{{bonus|left|}}28||{{bonus|right|}}28||Vannes||3
+|---- 
+|4||'''Racing 92'''||{{bonus|left|}}'''29'''||{{bonus|right|d}}27||Pau||3
+|----
+|4||'''Lyon'''||{{bonus|left|}}'''35'''||{{bonus|right|}}22||Toulouse||3
+|---- style="border-top:2px solid black;"
+|4||'''Clermont'''||{{bonus|left|}}'''40'''||{{bonus|right|}}14||Toulon||2
+|}
+{{Clr}}
+|}
+
+{|width="100%" align="center" border="0" cellpadding="0" cellspacing="5"
+|- valign="top" align="left"
+| width="50%" |
+;; {{11e|journée}}
+
+{{Petit|samedi 5 et dimanche 6 décembre 2026}}
+{| class="wikitable gauche" cellpadding="0" cellspacing="0" style="font-size:90%;"
+|----
+|5||'''Toulouse'''||{{bonus|left|o}}'''29'''||{{bonus|right|}}12||Racing 92||2
+|----
+|1||Perpignan||{{bonus|left|d}}16||{{bonus|right|}}'''17'''||'''Clermont'''||2
+|----
+|6||'''Vannes'''||{{bonus|left|o}}'''38'''||{{bonus|right|}}22||Bayonne||3
+|----
+|2||Castres||{{bonus|left|d}}18||{{bonus|right|}}'''20'''||'''Lyon'''||2
+|----
+|6||'''Montpellier'''||{{bonus|left|o}}'''45'''||{{bonus|right|}}25||La Rochelle||3
+|----
+|6||'''Pau'''||{{bonus|left|o}}'''45'''||{{bonus|right|}}9||Paris||0
+|---- style="border-top:2px solid black;"
+|3||'''Toulon'''||{{bonus|left|o}}'''20'''||{{bonus|right|}}6||Bordeaux Bègles||0
+|}
+
+| width="50%" |
+;; {{12e|journée}}
+
+{{Petit|samedi 19 et dimanche 20 décembre 2026}}
+{| class="wikitable gauche" cellpadding="0" cellspacing="0" style="font-size:90%;"
+|----
+|3||'''Lyon'''||{{bonus|left|}}'''28'''||{{bonus|right|}}15||Toulon||2
+|----
+|10||'''Bayonne'''||{{bonus|left|o}}'''68'''||{{bonus|right|}}27||Perpignan||4
+|----
+|2||'''Clermont'''||{{bonus|left|}}'''20'''||{{bonus|right|d}}16||Montpellier||1
+|----
+|2||La Rochelle||{{bonus|left|}}12||{{bonus|right|}}'''25'''||'''Castres'''||3
+|---- 
+|5||'''Racing 92'''||{{bonus|left|}}'''44'''||{{bonus|right|}}34||Vannes||5
+|----
+|4||'''Paris'''||{{bonus|left|}}'''32'''||{{bonus|right|d}}'''28'''||Toulouse||4
+|---- style="border-top:2px solid black;"
+|1||Bordeaux Bègles||{{bonus|left|}}7||{{bonus|right|o}}'''30'''||'''Pau'''||4
+|}
+{{Clr}}
+|}
+
+{|width="100%" align="center" border="0" cellpadding="0" cellspacing="5"
+|- valign="top" align="left"
+| width="50%" |
+;; {{13e|journée}}
+
+{{Petit|samedi 26 et dimanche 27 décembre 2026}}
+{| class="wikitable gauche" cellpadding="0" cellspacing="0" style="font-size:90%;"
+|----
+| ||Pau||{{bonus|left|}}||{{bonus|right|}}||Clermont||
+|----
+| ||Perpignan||{{bonus|left|}}||{{bonus|right|}}||Lyon||
+|---- 
+| ||Vannes||{{bonus|left|}}||{{bonus|right|}}||La Rochelle||
+|----
+| ||Castres||{{bonus|left|}}||{{bonus|right|}}||Bordeaux Bègles||
+|----
+| ||Montpellier||{{bonus|left|}}||{{bonus|right|}}||Bayonne||
+|----
+| ||Racing 92||{{bonus|left|}}||{{bonus|right|}}||Paris||
+|----
+| ||Toulouse||{{bonus|left|}}||{{bonus|right|}}||Toulon||
+|}
+{{Clr}}
+|}
+{{boîte déroulante/fin}}
+
+{{boîte déroulante/début|titre=Matchs retour|alignB=center|couleurFondT=transparent|couleurFondB=transparent|arrondi=0.6em}}
+{|width="100%" align="center" border="0" cellpadding="0" cellspacing="5"
+|- valign="top" align="left"
+| width="50%" |
+;; {{14e|journée}}
+
+{{Petit|samedi 2 et dimanche 3 janvier 2027}}
+{| class="wikitable gauche" cellpadding="0" cellspacing="0" style="font-size:90%;"
+|----
+| ||Bayonne||{{bonus|left|}}||{{bonus|right|}}||Toulouse||
+|----
+| ||Bordeaux Bègles||{{bonus|left|}}||{{bonus|right|}}||Perpignan||
+|----
+| ||Clermont||{{bonus|left|}}||{{bonus|right|}}||Vannes||
+|----
+| ||La Rochelle||{{bonus|left|}}||{{bonus|right|}}||Pau||
+|----
+| ||Lyon||{{bonus|left|}}||{{bonus|right|}}||Racing 92||
+|----
+| ||Paris||{{bonus|left|}}||{{bonus|right|}}||Castres||
+|---- 
+| ||Toulon||{{bonus|left|}}||{{bonus|right|}}||Montpellier||
+|}
+
+| width="50%" |
+;; {{15e|journée}}
+
+{{Petit|samedi 23 et dimanche 24 janvier 2027}}
+{| class="wikitable gauche" cellpadding="0" cellspacing="0" style="font-size:90%;"
+|----
+| ||Castres||{{bonus|left|}}||{{bonus|right|}}||Clermont||
+|----
+| ||Montpellier||{{bonus|left|}}||{{bonus|right|}}||Paris||
+|----
+| ||Pau||{{bonus|left|}}||{{bonus|right|}}||Lyon||
+|----
+| ||Racing 92||{{bonus|left|}}||{{bonus|right|}}||Bordeaux Bègles||
+|----
+| ||Toulon||{{bonus|left|}}||{{bonus|right|}}||Bayonne||
+|----
+| ||Toulouse||{{bonus|left|}}||{{bonus|right|}}||La Rochelle||
+|---- 
+| ||Vannes||{{bonus|left|}}||{{bonus|right|}}||Perpignan||
+|}
+{{Clr}}
+|}
+
+{|width="100%" align="center" border="0" cellpadding="0" cellspacing="5"
+|- valign="top" align="left"
+| width="50%" |
+;; {{16e|journée}}
+
+{{Petit|samedi 30 et dimanche 31 janvier 2027}}
+{| class="wikitable gauche" cellpadding="0" cellspacing="0" style="font-size:90%;"
+|----
+| ||Bordeaux Bègles||{{bonus|left|}}||{{bonus|right|}}||Vannes||
+|----
+| ||Clermont||{{bonus|left|}}||{{bonus|right|}}||Toulouse||
+|----
+| ||La Rochelle||{{bonus|left|}}||{{bonus|right|}}||Toulon||
+|----
+| ||Lyon||{{bonus|left|}}||{{bonus|right|}}||Bayonne||
+|----
+| ||Pau||{{bonus|left|}}||{{bonus|right|}}||Montpellier||
+|----
+| ||Perpignan||{{bonus|left|}}||{{bonus|right|}}||Paris||
+|---- 
+| ||Racing 92||{{bonus|left|}}||{{bonus|right|}}||Castres||
+|}
+
+| width="50%" |
+;; {{17e|journée}}
+
+{{Petit|samedi 20 et dimanche 21 février 2027}}
+{| class="wikitable gauche" cellpadding="0" cellspacing="0" style="font-size:90%;"
+|----
+| ||Bayonne||{{bonus|left|}}||{{bonus|right|}}||La Rochelle||
+|----
+| ||Montpellier||{{bonus|left|}}||{{bonus|right|}}||Racing 92||
+|----
+| ||Paris||{{bonus|left|}}||{{bonus|right|}}||Bordeaux Bègles||
+|----
+| ||Perpignan||{{bonus|left|}}||{{bonus|right|}}||Pau||
+|----
+| ||Toulon||{{bonus|left|}}||{{bonus|right|}}||Clermont||
+|----
+| ||Toulouse||{{bonus|left|}}||{{bonus|right|}}||Lyon||
+|---- 
+| ||Vannes||{{bonus|left|}}||{{bonus|right|}}||Castres||
+|}
+{{Clr}}
+|}
+
+{|width="100%" align="center" border="0" cellpadding="0" cellspacing="5"
+|- valign="top" align="left"
+| width="50%" |
+;; {{18e|journée}}
+
+{{Petit|samedi 27 et dimanche 28 février 2027}}
+{| class="wikitable gauche" cellpadding="0" cellspacing="0" style="font-size:90%;"
+|----
+| ||Bordeaux Bègles||{{bonus|left|}}||{{bonus|right|}}||Toulon||
+|----
+| ||Castres||{{bonus|left|}}||{{bonus|right|}}||Perpignan||
+|----
+| ||Clermont||{{bonus|left|}}||{{bonus|right|}}||Bayonne||
+|----
+| ||La Rochelle||{{bonus|left|}}||{{bonus|right|}}||Paris||
+|----
+| ||Lyon||{{bonus|left|}}||{{bonus|right|}}||Montpellier||
+|----
+| ||Pau||{{bonus|left|}}||{{bonus|right|}}||Vannes||
+|---- 
+| ||Racing 92||{{bonus|left|}}||{{bonus|right|}}||Toulouse||
+|}
+
+| width="50%" |
+;; {{19e|journée}}
+
+{{Petit|samedi 20 et dimanche 21 mars 2027}}
+{| class="wikitable gauche" cellpadding="0" cellspacing="0" style="font-size:90%;"
+|----
+| ||Bayonne||{{bonus|left|}}||{{bonus|right|}}||Bordeaux Bègles||
+|----
+| ||Castres||{{bonus|left|}}||{{bonus|right|}}||La Rochelle||
+|----
+| ||Montpellier||{{bonus|left|}}||{{bonus|right|}}||Clermont||
+|----
+| ||Paris||{{bonus|left|}}||{{bonus|right|}}||Pau||
+|----
+| ||Perpignan||{{bonus|left|}}||{{bonus|right|}}||Racing 92||
+|----
+| ||Toulon||{{bonus|left|}}||{{bonus|right|}}||Lyon||
+|---- 
+| ||Toulouse||{{bonus|left|}}||{{bonus|right|}}||Vannes||
+|}
+{{Clr}}
+|}
+
+{|width="100%" align="center" border="0" cellpadding="0" cellspacing="5"
+|- valign="top" align="left"
+| width="50%" |
+;; {{20e|journée}}
+
+{{Petit|samedi 27 et dimanche 28 mars 2027}}
+{| class="wikitable gauche" cellpadding="0" cellspacing="0" style="font-size:90%;"
+|----
+| ||Bayonne||{{bonus|left|}}||{{bonus|right|}}||Montpellier||
+|----
+| ||Bordeaux Bègles||{{bonus|left|}}||{{bonus|right|}}||Toulouse||
+|----
+| ||Clermont||{{bonus|left|}}||{{bonus|right|}}||Pau||
+|----
+| ||Lyon||{{bonus|left|}}||{{bonus|right|}}||Castres||
+|----
+| ||Perpignan||{{bonus|left|}}||{{bonus|right|}}||La Rochelle||
+|----
+| ||Racing 92||{{bonus|left|}}||{{bonus|right|}}||Toulon||
+|---- 
+| ||Vannes||{{bonus|left|}}||{{bonus|right|}}||Paris||
+|}
+
+| width="50%" |
+;; {{21e|journée}}
+
+{{Petit|samedi 17 et dimanche 18 avril 2027}}
+{| class="wikitable gauche" cellpadding="0" cellspacing="0" style="font-size:90%;"
+|----
+| ||Castres||{{bonus|left|}}||{{bonus|right|}}||Bayonne||
+|----
+| ||La Rochelle||{{bonus|left|}}||{{bonus|right|}}||Vannes||
+|----
+| ||Lyon||{{bonus|left|}}||{{bonus|right|}}||Perpignan||
+|----
+| ||Montpellier||{{bonus|left|}}||{{bonus|right|}}||Bordeaux Bègles||
+|----
+| ||Paris||{{bonus|left|}}||{{bonus|right|}}||Clermont||
+|----
+| ||Pau||{{bonus|left|}}||{{bonus|right|}}||Racing 92||
+|---- 
+| ||Toulon||{{bonus|left|}}||{{bonus|right|}}||Toulouse||
+|}
+{{Clr}}
+|}
+
+{|width="100%" align="center" border="0" cellpadding="0" cellspacing="5"
+|- valign="top" align="left"
+| width="50%" |
+;; {{22e|journée}}
+
+{{Petit|samedi 24 et dimanche 25 avril 2027}}
+{| class="wikitable gauche" cellpadding="0" cellspacing="0" style="font-size:90%;"
+|----
+| ||Bayonne||{{bonus|left|}}||{{bonus|right|}}||Pau||
+|----
+| ||Bordeaux Bègles||{{bonus|left|}}||{{bonus|right|}}||La Rochelle||
+|----
+| ||Clermont||{{bonus|left|}}||{{bonus|right|}}||Lyon||
+|----
+| ||Paris||{{bonus|left|}}||{{bonus|right|}}||Racing 92||
+|----
+| ||Perpignan||{{bonus|left|}}||{{bonus|right|}}||Montpellier||
+|----
+| ||Toulouse||{{bonus|left|}}||{{bonus|right|}}||Castres||
+|---- 
+| ||Vannes||{{bonus|left|}}||{{bonus|right|}}||Toulon||
+|}
+
+| width="50%" |
+;; {{23e|journée}}
+
+{{Petit|samedi 8 et dimanche 9 mai 2027}}
+{| class="wikitable gauche" cellpadding="0" cellspacing="0" style="font-size:90%;"
+|----
+| ||Bayonne||{{bonus|left|}}||{{bonus|right|}}||Vannes||
+|----
+| ||Clermont||{{bonus|left|}}||{{bonus|right|}}||Perpignan||
+|----
+| ||Lyon||{{bonus|left|}}||{{bonus|right|}}||Paris||
+|----
+| ||Montpellier||{{bonus|left|}}||{{bonus|right|}}||Toulouse||
+|----
+| ||Pau||{{bonus|left|}}||{{bonus|right|}}||Bordeaux Bègles||
+|----
+| ||Racing 92||{{bonus|left|}}||{{bonus|right|}}||La Rochelle||
+|---- 
+| ||Toulon||{{bonus|left|}}||{{bonus|right|}}||Castres||
+|}
+{{Clr}}
+|}
+
+{|width="100%" align="center" border="0" cellpadding="0" cellspacing="5"
+|- valign="top" align="left"
+| width="50%" |
+;; {{24e|journée}}
+
+{{Petit|samedi 15 et dimanche 16 mai 2027}}
+{| class="wikitable gauche" cellpadding="0" cellspacing="0" style="font-size:90%;"
+|----
+| ||Bordeaux Bègles||{{bonus|left|}}||{{bonus|right|}}||Clermont||
+|----
+| ||Castres||{{bonus|left|}}||{{bonus|right|}}||Montpellier||
+|----
+| ||La Rochelle||{{bonus|left|}}||{{bonus|right|}}||Lyon||
+|----
+| ||Paris||{{bonus|left|}}||{{bonus|right|}}||Toulon||
+|----
+| ||Perpignan||{{bonus|left|}}||{{bonus|right|}}||Bayonne||
+|----
+| ||Toulouse||{{bonus|left|}}||{{bonus|right|}}||Pau||
+|---- 
+| ||Vannes||{{bonus|left|}}||{{bonus|right|}}||Racing 92||
+|}
+
+| width="50%" |
+;; {{25e|journée}}
+
+{{Petit|samedi 29 et dimanche 30 mai 2027}}
+{| class="wikitable gauche" cellpadding="0" cellspacing="0" style="font-size:90%;"
+|----
+| ||Bayonne||{{bonus|left|}}||{{bonus|right|}}||Racing 92||
+|----
+| ||Castres||{{bonus|left|}}||{{bonus|right|}}||Pau||
+|----
+| ||Clermont||{{bonus|left|}}||{{bonus|right|}}||La Rochelle||
+|----
+| ||Lyon||{{bonus|left|}}||{{bonus|right|}}||Bordeaux Bègles||
+|----
+| ||Montpellier||{{bonus|left|}}||{{bonus|right|}}||Vannes||
+|----
+| ||Toulon||{{bonus|left|}}||{{bonus|right|}}||Perpignan||
+|---- 
+| ||Toulouse||{{bonus|left|}}||{{bonus|right|}}||Paris||
+|}
+{{Clr}}
+|}
+
+{|width="100%" align="center" border="0" cellpadding="0" cellspacing="5"
+|- valign="top" align="left"
+| width="50%" |
+;; {{26e|journée}}
+
+{{Petit|samedi 5 et dimanche 6 juin 2027}}
+{| class="wikitable gauche" cellpadding="0" cellspacing="0" style="font-size:90%;"
+|----
+| ||Bordeaux Bègles||{{bonus|left|}}||{{bonus|right|}}||Castres||
+|----
+| ||La Rochelle||{{bonus|left|}}||{{bonus|right|}}||Montpellier||
+|----
+| ||Paris||{{bonus|left|}}||{{bonus|right|}}||Bayonne||
+|----
+| ||Pau||{{bonus|left|}}||{{bonus|right|}}||Toulon||
+|----
+| ||Perpignan||{{bonus|left|}}||{{bonus|right|}}||Toulouse||
+|----
+| ||Racing 92||{{bonus|left|}}||{{bonus|right|}}||Clermont||
+|---- 
+| ||Vannes||{{bonus|left|}}||{{bonus|right|}}||Lyon||
+|}
+{{Clr}}
+|}
+{{boîte déroulante/fin}}
+
+=== Barrage d'accession ===

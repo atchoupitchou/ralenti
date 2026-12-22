@@ -1,0 +1,287 @@
+{{rugbybox
+|date = 16 October 2026
+|time = 20:00
+|home = [[Dragons RFC|Dragons]] {{flagicon|WAL}}
+|score = 29–14
+|away = {{flagicon|FRA}} [[USA Perpignan|Perpignan]]
+}}
+
+{{rugbybox
+|date = 17 October 2026
+|time = 16:15
+|home = [[Zebre Parma]] {{flagicon|ITA}}
+|score = 21–40
+|away = {{flagicon|IRE|rugby union}} [[Ulster Rugby|Ulster]] (1 BP)
+}}
+
+{{rugbybox
+|date = 18 October 2026
+|time = 14:00
+|home = [[Aviron Bayonnais|Bayonne]] {{flagicon|FRA}}
+|score = 29–27
+|away = {{flagicon|RSA}} [[Cheetahs (rugby union)|Cheetahs]] (1 BP)
+}}
+
+{{rugbybox
+|date = 12 December 2026
+|time = 13:00
+|home = (1 BP) [[Ulster Rugby|Ulster]] {{flagicon|IRE|rugby union}}
+|score = 29–14
+|away = {{flagicon|FRA}} [[Aviron Bayonnais|Bayonne]]
+}}
+
+{{rugbybox
+|date = 13 December 2026
+|time = 13:00
+|home = (1 BP) [[Cheetahs (rugby union)|Cheetahs]] {{flagicon|RSA}} 
+|score = 26–29
+|away = {{flagicon|WAL}} [[Dragons RFC|Dragons]]
+}}
+
+{{rugbybox
+|date = 13 December 2026
+|time = 16:15
+|home = (1 BP) [[USA Perpignan|Perpignan]] {{flagicon|FRA}}
+|score = 54–19
+|away = {{flagicon|ITA}} [[Zebre Parma]]
+}}
+
+{{rugbybox
+|date = 8 January 2027
+|time = 20:00
+|home = [[Dragons RFC|Dragons]] {{flagicon|WAL}}
+|score =
+|away = {{flagicon|FRA}} [[Aviron Bayonnais|Bayonne]]
+}}
+
+{{rugbybox
+|date = 10 January 2027
+|time = 14:00
+|home = [[USA Perpignan|Perpignan]] {{flagicon|FRA}}
+|score =
+|away = {{flagicon|IRE|rugby union}} [[Ulster Rugby|Ulster]]
+}}
+
+{{rugbybox
+|date = 10 January 2027
+|time = 18:30
+|home = [[Zebre Parma]] {{flagicon|ITA}}
+|score =
+|away = {{flagicon|RSA}} [[Cheetahs (rugby union)|Cheetahs]]
+}}
+
+{{rugbybox
+|date = 16 January 2026
+|time = 14:00
+|home = [[Aviron Bayonnais|Bayonne]] {{flagicon|FRA}}
+|score =
+|away = {{flagicon|ITA}} [[Zebre Parma]]
+}}
+
+{{rugbybox
+|date = 16 January 2027
+|time = 15:15
+|home = [[Ulster Rugby|Ulster]] {{flagicon|IRE|rugby union}}
+|score =
+|away = {{flagicon|WAL}} [[Dragons RFC|Dragons]]
+}}
+
+{{rugbybox
+|date = 17 January 2027
+|time = 15:15
+|home = [[Cheetahs (rugby union)|Cheetahs]] {{flagicon|RSA}}
+|score =
+|away = {{flagicon|FRA}} [[USA Perpignan|Perpignan]]
+}}
+
+{{rugbybox
+|date = 17 October 2026
+|time = 14:00
+|home = [[Lyon OU Rugby|Lyon]] {{flagicon|FRA}}
+|score = 33–40
+|away = {{flagicon|RSA}} [[Sharks (rugby union)|Sharks]]
+}}
+
+{{rugbybox
+|date = 17 October 2026
+|time = 20:00
+|home = [[Scarlets]] {{flagicon|WAL}}
+|score = 47–14
+|away = {{flagicon|ENG}} [[Newcastle Red Bulls]]
+}}
+
+{{rugbybox
+|date = 18 October 2026
+|time = 18:30
+|home = [[Castres Olympique|Castres]] {{flagicon|FRA}}
+|score = 18–9
+|away = {{flagicon|ITA}} [[Benetton Rugby|Benetton]]
+}}
+
+{{rugbybox
+|date = 12 December 2026
+|time = 18:30
+|home = (1 BP) [[Benetton Rugby|Benetton]] {{flagicon|ITA}}
+|score = 43–19
+|away = {{flagicon|FRA}} [[Lyon OU Rugby|Lyon]]
+}}
+
+{{rugbybox
+|date = 12 December 2026
+|time = 19:30
+|home = [[Sharks (rugby union)|Sharks]] {{flagicon|RSA}}
+|score = 48–14
+|away = {{flagicon|WAL}} [[Scarlets]]
+}}
+
+{{rugbybox
+|date = 12 December 2026
+|time = 20:00
+|home = (1 BP) [[Newcastle Red Bulls]] {{flagicon|ENG}}
+|score = 52–38
+|away = {{flagicon|FRA}} [[Castres Olympique|Castres]]
+}}
+
+{{rugbybox
+|date = 8 January 2027
+|time = 20:00
+|home = [[Newcastle Red Bulls]] {{flagicon|ENG}}
+|score =
+|away = {{flagicon|ITA}} [[Benetton Rugby|Benetton]]
+}}
+
+{{rugbybox
+|date = 9 January 2027
+|time = 15:00
+|home = [[Sharks (rugby union)|Sharks]] {{flagicon|RSA}}
+|score =
+|away = {{flagicon|FRA}} [[Castres Olympique|Castres]]
+}}
+
+{{rugbybox
+|date = 9 January 2027
+|time = 20:00
+|home = [[Scarlets]] {{flagicon|WAL}}
+|score =
+|away = {{flagicon|FRA}} [[Lyon OU Rugby|Lyon]]
+}}
+
+{{rugbybox
+|date = 16 January 2027
+|time = 16:15
+|home = [[Castres Olympique|Castres]] {{flagicon|FRA}}
+|score =
+|away = {{flagicon|WAL}} [[Scarlets]]
+}}
+
+{{rugbybox
+|date = 16 January 2027
+|time = 17:30
+|home = [[Benetton Rugby|Benetton]] {{flagicon|ITA}}
+|score =
+|away = {{flagicon|RSA}} [[Sharks (rugby union)|Sharks]]
+}}
+
+{{rugbybox
+|date = 17 January 2027
+|time = 14:00
+|home = [[Lyon OU Rugby|Lyon]] {{flagicon|FRA}}
+|score =
+|away = {{flagicon|ENG}} [[Newcastle Red Bulls]]
+}}
+
+{{rugbybox
+|date = 16 October 2026
+|time = 20:00
+|home = [[Edinburgh Rugby|Edinburgh]] {{flagicon|SCO}}
+|score = 17–27
+|away = {{flagicon|FRA}} [[RC Toulon|Toulon]]
+}}
+
+{{rugbybox
+|date = 17 October 2026
+|time = 16:00
+|home = [[Black Lion (rugby union)|Black Lion]] {{flagicon|GEO}}
+|score = 14–39
+|away = {{flagicon|WAL}} [[Ospreys (rugby union)|Ospreys]] (1 BP)
+}}
+
+{{rugbybox
+|date = 18 October 2026
+|time = 13:00
+|home = (1 BP) [[Harlequin F.C.|Harlequins]] {{flagicon|ENG}}
+|score = 57–19
+|away = {{flagicon|FRA}} [[Rugby Club Vannes|Vannes]]
+}}
+
+{{rugbybox
+|date = 12 December 2026
+|time = 13:00
+|home = [[Ospreys (rugby union)|Ospreys]] {{flagicon|WAL}}
+|score = 18–17
+|away = {{flagicon|ENG}} [[Harlequin F.C.|Harlequins]] (1 BP)
+}}
+
+{{rugbybox
+|date = 12 December 2026
+|time = 21:00
+|home = (1 BP) [[RC Toulon|Toulon]] {{flagicon|FRA}}
+|score = 33–15
+|away = {{flagicon|GEO}} [[Black Lion (rugby union)|Black Lion]]
+}}
+
+{{rugbybox
+|date = 13 December 2026
+|time = 14:00
+|home = [[Rugby Club Vannes|Vannes]] {{flagicon|FRA}}
+|score = 22–20
+|away = {{flagicon|SCO}} [[Edinburgh Rugby|Edinburgh]] (1 BP)
+}}
+
+{{rugbybox
+|date = 9 January 2027
+|time = 13:00
+|home = [[Edinburgh Rugby|Edinburgh]] {{flagicon|SCO}}
+|score =
+|away = {{flagicon|ENG}} [[Harlequin F.C.|Harlequins]]
+}}
+
+{{rugbybox
+|date = 9 January 2027
+|time = 14:00
+|home = [[RC Toulon|Toulon]] {{flagicon|FRA}}
+|score =
+|away = {{flagicon|WAL}} [[Ospreys (rugby union)|Ospreys]]
+}}
+
+{{rugbybox
+|date = 10 January 2027
+|time = 14:00
+|home = [[Rugby Club Vannes|Vannes]] {{flagicon|FRA}}
+|score =
+|away = {{flagicon|GEO}} [[Black Lion (rugby union)|Black Lion]]
+}}
+
+{{rugbybox
+|date = 15 January 2027
+|time = 20:00
+|home = [[Harlequin F.C.|Harlequins]] {{flagicon|ENG}}
+|score =
+|away = {{flagicon|FRA}} [[RC Toulon|Toulon]]
+}}
+
+{{rugbybox
+|date = 16 January 2027
+|time = 20:00
+|home = [[Ospreys (rugby union)|Ospreys]] {{flagicon|WAL}}
+|score =
+|away = {{flagicon|FRA}} [[Rugby Club Vannes|Vannes]]
+}}
+
+{{rugbybox
+|date = 17 January 2027
+|time = 17:00
+|home = [[Black Lion (rugby union)|Black Lion]] {{flagicon|GEO}}
+|score =
+|away = {{flagicon|SCO}} [[Edinburgh Rugby|Edinburgh]]
+}}

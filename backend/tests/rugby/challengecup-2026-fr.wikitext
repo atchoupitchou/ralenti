@@ -1,0 +1,407 @@
+{{Match rugby
+  |date                  = {{date|16|10|2026}}
+  |heure                 = {{Heure|21}}
+  |score                 = '''29''' - 14
+  |équipe1               = '''[[Dragons RFC]]''' {{WAL-d}}
+  |équipe2               = {{FRA-d}} [[Union sportive Arlequins perpignanais|USA Perpignan]]
+}}
+
+{{Match rugby
+  |date                  = {{date|17|10|2026}}
+  |heure                 = {{Heure|16|15}}
+  |score                 = 21 - '''40'''
+  |équipe1               = [[Zebre Parma]] {{ITA-d}}
+  |équipe2               = {{IRL rugby-d}} '''[[Ulster Rugby|Ulster]]'''
+}}
+
+{{Match rugby
+  |date                  = {{date|18|10|2026}}
+  |heure                 = {{Heure|14}}
+  |score                 = '''29''' - 27
+  |équipe1               = '''[[Aviron bayonnais rugby pro|Aviron bayonnais]]''' {{FRA-d}}
+  |équipe2               = {{RSA-d}} [[Cheetahs]]
+}}
+
+{{Match rugby
+  |date                  = {{date|12|12|2026}}
+  |heure                 = {{Heure|14}}
+  |score                 = '''29''' - 14
+  |équipe1               = '''[[Ulster Rugby|Ulster]]''' {{IRL rugby-d}}
+  |équipe2               = {{FRA-d}} [[Aviron bayonnais rugby pro|Aviron bayonnais]]
+}}
+
+{{Match rugby
+  |date                  = {{date|13|12|2026}}
+  |heure                 = {{Heure|14}}
+  |score                 = 26 - '''29''' 
+  |équipe1               = [[Cheetahs]] {{RSA-d}}
+  |équipe2               = {{WAL-d}} '''[[Dragons RFC]]'''
+}}
+
+{{Match rugby
+  |date                  = {{date|13|12|2026}}
+  |heure                 = {{Heure|16|15}}
+  |score                 = '''54''' - 19
+  |équipe1               = '''[[Union sportive Arlequins perpignanais|USA Perpignan]]''' {{FRA-d}}
+  |équipe2               = {{ITA-d}} [[Zebre Parma]]
+}}
+
+{{Match rugby
+  |date                  = {{date|8|1|2027}}
+  |heure                 = {{Heure|21}}
+  |score                 = 
+  |équipe1               = [[Dragons RFC]] {{WAL-d}}
+  |équipe2               = {{FRA-d}} [[Aviron bayonnais rugby pro|Aviron bayonnais]]
+}}
+
+{{Match rugby
+  |date                  = {{date|10|1|2027}}
+  |heure                 = {{Heure|14}}
+  |score                 = 
+  |équipe1               = [[Union sportive Arlequins perpignanais|USA Perpignan]] {{FRA-d}}
+  |équipe2               = {{IRL rugby-d}} [[Ulster Rugby|Ulster]]
+}}
+
+{{Match rugby
+  |date                  = {{date|10|1|2027}}
+  |heure                 = {{Heure|18|30}}
+  |score                 = 
+  |équipe1               = [[Zebre Parma]] {{ITA-d}}
+  |équipe2               = {{RSA-d}} [[Cheetahs]]
+}}
+
+{{Match rugby
+  |date                  = {{date|16|1|2027}}
+  |heure                 = {{Heure|14}}
+  |score                 = 
+  |équipe1               = [[Aviron bayonnais rugby pro|Aviron bayonnais]] {{FRA-d}}
+  |équipe2               = {{ITA-d}} [[Zebre Parma]]
+}}
+
+{{Match rugby
+  |date                  = {{date|16|1|2027}}
+  |heure                 = {{Heure|16|15}}
+  |score                 = 
+  |équipe1               = [[Ulster Rugby|Ulster]] {{IRL rugby-d}}
+  |équipe2               = {{WAL-d}} [[Dragons RFC]]
+}}
+
+{{Match rugby
+  |date                  = {{date|17|1|2027}}
+  |heure                 = {{Heure|16|15}}
+  |score                 = 
+  |équipe1               = [[Cheetahs]] {{RSA-d}}
+  |équipe2               = {{FRA-d}} [[Union sportive Arlequins perpignanais|USA Perpignan]]
+}}
+
+{{Match rugby
+  |date                  = {{date|17|10|2026}}
+  |heure                 = {{Heure|14}}
+  |score                 = 33 - '''40'''
+  |équipe1               = [[Lyon olympique universitaire rugby|Lyon OU]] {{FRA-d}}
+  |équipe2               = {{RSA-d}} '''[[Sharks (rugby à XV)|Sharks]]'''
+}}
+
+{{Match rugby
+  |date                  = {{date|17|10|2026}}
+  |heure                 = {{Heure|21}}
+  |score                 = '''47''' - 14
+  |équipe1               = '''[[Scarlets]]''' {{WAL-d}}
+  |équipe2               = {{ENG-d}} [[Newcastle Red Bulls]]
+}}
+
+{{Match rugby
+  |date                  = {{date|18|10|2026}}
+  |heure                 = {{Heure|18|30}}
+  |score                 = '''18''' - 9
+  |équipe1               = '''[[Castres olympique]]''' {{FRA-d}}
+  |équipe2               = {{ITA-d}} [[Benetton Rugby Trévise|Benetton Trévise]]
+}}
+
+{{Match rugby
+  |date                  = {{date|12|12|2026}}
+  |heure                 = {{Heure|18|30}}
+  |score                 ='''43''' - 19
+  |équipe1               = '''[[Benetton Rugby Trévise|Benetton Trévise]]''' {{ITA-d}}
+  |équipe2               = {{FRA-d}} [[Lyon olympique universitaire rugby|Lyon OU]]
+}}
+
+{{Match rugby
+  |date                  = {{date|12|12|2026}}
+  |heure                 = {{Heure|18|30}}
+  |score                 = '''48''' - 14
+  |équipe1               = '''[[Sharks (rugby à XV)|Sharks]] {{RSA-d}}'''
+  |équipe2               = {{WAL-d}} [[Scarlets]]
+}}
+
+{{Match rugby
+  |date                  = {{date|12|12|2026}}
+  |heure                 = {{Heure|21}}
+  |score                 = '''52''' - 38
+  |équipe1               = '''[[Newcastle Red Bulls]]''' {{ENG-d}}
+  |équipe2               = {{FRA-d}} [[Castres olympique]]
+}}
+
+{{Match rugby
+  |date                  = {{date|8|1|2027}}
+  |heure                 = {{Heure|21}}
+  |score                 = 
+  |équipe1               = [[Newcastle Red Bulls]] {{ENG-d}}
+  |équipe2               = {{ITA-d}} [[Benetton Rugby Trévise|Benetton Trévise]]
+}}
+
+{{Match rugby
+  |date                  = {{date|9|1|2027}}
+  |heure                 = {{Heure|14}}
+  |score                 = 
+  |équipe1               = [[Sharks (rugby à XV)|Sharks]] {{RSA-d}}
+  |équipe2               = {{FRA-d}} [[Castres olympique]]
+}}
+
+{{Match rugby
+  |date                  = {{date|9|1|2027}}
+  |heure                 = {{Heure|21}}
+  |score                 = 
+  |équipe1               = [[Scarlets]] {{WAL-d}}
+  |équipe2               = {{FRA-d}} [[Lyon olympique universitaire rugby|Lyon OU]]
+}}
+
+{{Match rugby
+  |date                  = {{date|16|1|2027}}
+  |heure                 = {{Heure|16|15}}
+  |score                 = 
+  |équipe1               = [[Castres olympique]] {{FRA-d}}
+  |équipe2               = {{WAL-d}} [[Scarlets]]
+}}
+
+{{Match rugby
+  |date                  = {{date|16|1|2027}}
+  |heure                 = {{Heure|18|30}}
+  |score                 = 
+  |équipe1               = [[Benetton Rugby Trévise|Benetton Trévise]] {{ITA-d}}
+  |équipe2               = {{RSA-d}} [[Sharks (rugby à XV)|Sharks]]
+}}
+
+{{Match rugby
+  |date                  = {{date|17|1|2027}}
+  |heure                 = {{Heure|14}}
+  |score                 = 
+  |équipe1               = [[Lyon olympique universitaire rugby|Lyon OU]] {{FRA-d}}
+  |équipe2               = {{ENG-d}} [[Newcastle Red Bulls]]
+}}
+
+{{Match rugby
+  |date                  = {{date|16|10|2026}}
+  |heure                 = {{Heure|21}}
+  |score                 = 17 - '''27'''
+  |équipe1               = [[Édimbourg Rugby]] {{SCO-d}}
+  |équipe2               = {{FRA-d}} '''[[Rugby club toulonnais|RC Toulon]]'''
+}}
+
+{{Match rugby
+  |date                  = {{date|17|10|2026}}
+  |heure                 = {{Heure|14}}
+  |score                 = 14 - '''39'''
+  |équipe1               = [[Black Lion]] {{GEO-d}}
+  |équipe2               = {{WAL-d}} '''[[Ospreys]]'''
+}}
+
+{{Match rugby
+  |date                  = {{date|18|10|2026}}
+  |heure                 = {{Heure|14}}
+  |score                 = '''57''' - 19
+  |équipe1               = '''[[Harlequins]]''' {{ENG-d}}
+  |équipe2               = {{FRA-d}} [[Rugby club vannetais|RC Vannes]]
+}}
+
+{{Match rugby
+  |date                  = {{date|12|12|2026}}
+  |heure                 = {{Heure|14}}
+  |score                 = '''18''' - 17
+  |équipe1               = '''[[Ospreys]]''' {{WAL-d}}
+  |équipe2               = {{ENG-d}} [[Harlequins]]
+}}
+
+{{Match rugby
+  |date                  = {{date|12|12|2026}}
+  |heure                 = {{Heure|21}}
+  |score                 = '''33''' - 15
+  |équipe1               = '''[[Rugby club toulonnais|RC Toulon]]''' {{FRA-d}}
+  |équipe2               = {{GEO-d}} [[Black Lion]]
+}}
+
+{{Match rugby
+  |date                  = {{date|13|12|2026}}
+  |heure                 = {{Heure|14}}
+  |score                 = '''22''' - 20
+  |équipe1               = '''[[Rugby club vannetais|RC Vannes]]''' {{FRA-d}}
+  |équipe2               = {{SCO-d}} [[Édimbourg Rugby]]
+}}
+
+{{Match rugby
+  |date                  = {{date|9|1|2027}}
+  |heure                 = {{Heure|14}}
+  |score                 = 
+  |équipe1               = [[Édimbourg Rugby]] {{SCO-d}}
+  |équipe2               = {{ENG-d}} [[Harlequins]]
+}}
+
+{{Match rugby
+  |date                  = {{date|9|1|2027}}
+  |heure                 = {{Heure|14}}
+  |score                 = 
+  |équipe1               = [[Rugby club toulonnais|RC Toulon]] {{FRA-d}}
+  |équipe2               = {{WAL-d}} [[Ospreys]]
+}}
+
+{{Match rugby
+  |date                  = {{date|10|1|2027}}
+  |heure                 = {{Heure|14}}
+  |score                 = 
+  |équipe1               = [[Rugby club vannetais|RC Vannes]] {{FRA-d}}
+  |équipe2               = {{GEO-d}} [[Black Lion]]
+}}
+
+{{Match rugby
+  |date                  = {{date|15|1|2027}}
+  |heure                 = {{Heure|21}}
+  |score                 = 
+  |équipe1               = [[Harlequins]] {{ENG-d}}
+  |équipe2               = {{FRA-d}} [[Rugby club toulonnais|RC Toulon]]
+}}
+
+{{Match rugby
+  |date                  = {{date|16|1|2027}}
+  |heure                 = {{Heure|21}}
+  |score                 = 
+  |équipe1               = [[Ospreys]] {{WAL-d}}
+  |équipe2               = {{FRA-d}} [[Rugby club vannetais|RC Vannes]]
+}}
+
+{{Match rugby
+  |date                  = {{date|17|1|2027}}
+  |heure                 = {{Heure|14}}
+  |score                 = 
+  |équipe1               =[[Black Lion]] {{GEO-d}}
+  |équipe2               = {{SCO-d}} [[Édimbourg Rugby]]
+}}
+
+{{Match rugby
+  |date         = 
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}
+
+{{Match rugby
+  |date         = 
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}
+
+{{Match rugby
+  |date         = 
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}
+
+{{Match rugby
+  |date         = 
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}
+
+{{Match rugby
+  |date         = 
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}
+
+{{Match rugby
+  |date         = 
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}
+
+{{Match rugby
+  |date         = 
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}
+
+{{Match rugby
+  |date         = 
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}
+
+{{Match rugby
+  |date         = 
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}
+
+{{Match rugby
+  |date         = 
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}
+
+{{Match rugby
+  |date         = 
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}
+
+{{Match rugby
+  |date         = 
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}
+
+{{Match rugby
+  |date         = 
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}
+
+{{Match rugby
+  |date         = 
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}
+
+{{Match rugby
+  |date         = {{date|21|5|2027}}
+  |heure        = 
+  |score        = 
+  |équipe1      = {{-d}} 
+  |équipe2      = {{-d}}
+}}

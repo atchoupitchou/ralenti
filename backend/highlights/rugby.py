@@ -2,11 +2,17 @@
 cours »; scope's perimetre/propositions/2026-12-22-calendriers-mode-titres.md). Free sources only: the organisers'
 sites and World Rugby's API forbid robots, Wikipedia's text is CC BY-SA and read through the MediaWiki API.
 
-- The Nations Championship: English Wikipedia's three pages of the edition ({{rugbybox}}: day, hour and its offset,
-  both teams), crossed with French Wikipedia's page ({{Match rugby}}: the same games in Paris time).
+- The Nations Championship and the Six Nations: English Wikipedia's pages of the edition ({{rugbybox}}: day, hour and
+  its offset, both teams). The Nations Championship is crossed with French Wikipedia's page ({{Match rugby}}, the
+  same games in Paris time); the Six Nations has no second source yet (its French page is not written).
+- The Champions Cup and the Challenge Cup: French Wikipedia's page of the season ({{Match rugby}}: every game, pools
+  and finals, in Paris time), crossed with English Wikipedia's pool stage page (the day only: its hours are the
+  ground's, without their offset).
+- The Top 14: French Wikipedia's page of the season, round by round: the round's days and its seven games, no hour.
+  A game's day is then its round's first day, and it stays without a kick-off in the feed.
 
 The games land in ext_matches (schedules.fetch) with our team keys, no score and no round: build.py files a video
-under a game of this list only (index mode), nothing changes on screen.
+under a game of this list only (index mode), nothing else changes on screen.
 """
 from __future__ import annotations
 
@@ -20,14 +26,28 @@ from zoneinfo import ZoneInfo
 UA = "ralenti-crawler (+https://ralenti.app)"  # Wikipedia asks for a way to reach us
 EVERY = 86400  # the pages are read once a day
 
-# league -> edition's year -> English Wikipedia's pages. An edition is read from its year to the next spring, as
-# long as the feed may hold its videos; the Nations Championship is not played in 2027 (World Cup).
-EN_PAGES = {"nationschamp": {2026: ("2026 Nations Championship", "2026 Nations Championship Southern Hemisphere Series",
-                                    "2026 Nations Championship Northern Hemisphere Series")}}
-# The same edition on French Wikipedia, the second source (cross.py)
-FR_PAGES = {"nationschamp": {2026: ("Championnat des nations 2026",)}}
-# Wikipedia's country codes that are not our keys
+# league -> the season's or edition's first year -> (language, kind of page, pages). The Nations Championship is
+# not played in 2027 (World Cup).
+PAGES = {
+    "nationschamp": {2026: ("en", "rugbybox", ("2026 Nations Championship", "2026 Nations Championship Southern Hemisphere Series",
+                                               "2026 Nations Championship Northern Hemisphere Series"))},
+    "sixnations": {2027: ("en", "rugbybox", ("2027 Six Nations Championship",))},
+    "championscup": {2026: ("fr", "match", ("Champions Cup 2026-2027",))},
+    "challengecup": {2026: ("fr", "match", ("Challenge Cup 2026-2027",))},
+    "top14": {2026: ("fr", "rounds", ("Championnat de France de rugby à XV 2026-2027",))},
+}
+# The second source (cross.py), read the same way
+SECOND = {
+    "nationschamp": {2026: ("fr", "match", ("Championnat des nations 2026",))},
+    "championscup": {2026: ("en", "rugbybox", ("2026–27 European Rugby Champions Cup pool stage",))},
+    "challengecup": {2026: ("en", "rugbybox", ("2026–27 EPCR Challenge Cup pool stage",))},
+}
+SEASONS = {"championscup", "challengecup", "top14"}  # filed under the year they begin in, played from autumn to June
+# Wikipedia's country codes that are not our keys, and names its pages write that our aliases do not hold
 CODES = {"IRE": "IRL", "SA": "RSA", "NZ": "NZL"}
+NAMES = {"edimbourg rugby": "EDI", "paris": "SF"}  # the Top 14's rounds write « Paris » for the Stade Français
+# The hour's zone when a page gives its name only
+ZONES = {"GMT": 0, "WET": 0, "UTC": 0, "BST": 1, "IST": 1, "CET": 1, "WEST": 1, "CEST": 2, "SAST": 2}
 _MONTHS = {m: i + 1 for i, m in enumerate(("january", "february", "march", "april", "may", "june", "july", "august",
                                            "september", "october", "november", "december"))}
 _MOIS = {m: i + 1 for i, m in enumerate(("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
@@ -35,10 +55,13 @@ _MOIS = {m: i + 1 for i, m in enumerate(("janvier", "février", "mars", "avril",
 _PARIS = ZoneInfo("Europe/Paris")
 
 
-def pages(table: dict, league: str, now: datetime) -> tuple:
-    """The edition's pages to read now: this year's, or last year's until the end of March."""
+def pages(table: dict, league: str, now: datetime) -> tuple | None:
+    """(language, kind, pages) to read now, or None between two editions. A season filed under 2026 is read from
+    July 2026 to June 2027; an edition played within one year, that year and until the end of March after."""
     by_year = table.get(league, {})
-    return by_year.get(now.year) or (by_year.get(now.year - 1, ()) if now.month <= 3 else ())
+    if league in SEASONS:
+        return by_year.get(now.year if now.month >= 7 else now.year - 1)
+    return by_year.get(now.year) or (by_year.get(now.year - 1) if now.month <= 3 else None)
 
 
 def wikitext(lang: str, page: str) -> str:
@@ -60,62 +83,139 @@ def _boxes(text: str, name: str):
         yield fields
 
 
-def rugbybox(text: str, league: str, teams: dict) -> list[tuple]:
-    """English Wikipedia's {{rugbybox}}es as schedules' rows: (id, kickoff, None, None, [home key], [away key]).
-    A box without a day, an hour or two teams of ours is left out (a final whose teams are not known yet)."""
+def _side(league: str, cell: str) -> tuple[str | None, str]:
+    """(our key, the name as written) of a box's side: a national team's code (« {{ru|IRE}} »), or a club's link
+    (« {{SCO-d}} '''[[Glasgow Warriors]]''' », « [[Lions (rugby à XV)|Lions]] {{RSA-d}} »)."""
+    from .classify import normalize
+    from .matches import team_key
+    from .teams import TEAMS
+    code = re.search(r"\{\{\s*ru(?:-rt)?\s*\|\s*([A-Za-z]+)", cell)
+    if code:
+        key = CODES.get(code.group(1).upper(), code.group(1).upper())
+        return (key if key in TEAMS[league] else None), code.group(1)
+    link = re.search(r"\[\[([^|\]]+)(?:\|([^\]]+))?\]\]", cell)
+    nation = re.search(r"\{\{\s*([^{}|]+?)\s+rugby\s*(?:\|[^{}]*)?\}\}", cell)  # « {{Nouvelle-Zélande rugby|d}} »
+    names = [link.group(2), re.sub(r"\s*\(.*\)$", "", link.group(1))] if link else [nation.group(1)] if nation else []
+    names = [n.strip() for n in names if n and n.strip()]
+    for name in names:
+        key = NAMES.get(normalize(name).strip()) or team_key(league, {"name": name})
+        if key:
+            return key, names[0]
+    return None, names[0] if names else ""
+
+
+def rugbybox(text: str, league: str) -> list[dict]:
+    """English Wikipedia's {{rugbybox}}es: {"kickoff", "timed", "home", "away" (key, name), "score"}. An hour with
+    neither an offset nor a zone we know is the ground's: the day only is kept (noon UTC). A box without a day or
+    without two sides is left out (a final whose teams are not known yet)."""
     out = []
     for f in _boxes(text, "rugbybox"):
         day = re.search(r"(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})", f.get("date", ""))
-        hm = re.match(r"(\d{1,2}):(\d\d)", f.get("time", ""))
-        off = re.search(r"UTC\s*(?:([+−–-])\s*(\d{1,2})(?::?(\d\d))?)?", f.get("time", ""))
-        sides = [re.search(r"\{\{\s*ru(?:-rt)?\s*\|\s*([A-Za-z]+)", f.get(k, "")) for k in ("team1", "team2")]
-        if not (day and hm and off and all(sides)) or day.group(2).lower() not in _MONTHS:
+        when = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", f.get("time", ""))
+        hm = re.match(r"(\d{1,2}):(\d\d)", when)
+        off = re.search(r"UTC\s*([+−–-])\s*(\d{1,2})(?::?(\d\d))?", when)
+        zone = next((ZONES[z] for z in re.findall(r"\b[A-Z]{3,4}\b", when) if z in ZONES), None)
+        home, away = (_side(league, f.get(a) or f.get(b, "")) for a, b in (("team1", "home"), ("team2", "away")))
+        if not day or day.group(2).lower() not in _MONTHS or not (home[1] and away[1]):
             continue
-        home, away = (CODES.get(s.group(1).upper(), s.group(1).upper()) for s in sides)
-        if home not in teams or away not in teams:
-            continue
-        delta = timedelta(hours=int(off.group(2) or 0), minutes=int(off.group(3) or 0)) * (1 if off.group(1) in (None, "+") else -1)
-        at = datetime(int(day.group(3)), _MONTHS[day.group(2).lower()], int(day.group(1)), int(hm.group(1)),
-                      int(hm.group(2)), tzinfo=timezone(delta))
-        out.append((f"{at.astimezone(timezone.utc):%Y%m%d}-{home}-{away}", int(at.timestamp()), None, None, [home], [away]))
+        ymd = int(day.group(3)), _MONTHS[day.group(2).lower()], int(day.group(1))
+        if hm and (off or zone is not None):
+            delta = (timedelta(hours=int(off.group(2)), minutes=int(off.group(3) or 0)) * (1 if off.group(1) == "+" else -1)
+                     if off else timedelta(hours=zone))
+            at, timed = datetime(*ymd, int(hm.group(1)), int(hm.group(2)), tzinfo=timezone(delta)), True
+        else:
+            at, timed = datetime(*ymd, 12, tzinfo=timezone.utc), False
+        sc = re.search(r"(\d+)\s*[–-]\s*(\d+)\s*(?:\]\])?\s*$", f.get("score", ""))
+        out.append({"kickoff": int(at.timestamp()), "timed": timed, "home": home, "away": away,
+                    "score": (int(sc.group(1)), int(sc.group(2))) if sc else None})
     return out
 
 
-def games(league: str, now: datetime, get=None) -> list[tuple]:
-    """The edition's games, every page read; no page to read (between two editions): no game, and the rows stay."""
-    from .teams import TEAMS
+def _fr_day(text: str) -> tuple[int, int, int] | None:
+    """« 4 juillet 2026 », « 1er novembre 2026 », « {{date|27|11|2026}} », « {{date|5|septembre|2026}} »."""
+    m = re.search(r"(\d{1,2})(?:er)?[\s|]+([a-zéû]+|\d{1,2})[\s|]+(\d{4})", text)
+    if not m:
+        return None
+    month = int(m.group(2)) if m.group(2).isdigit() else _MOIS.get(m.group(2))
+    return (int(m.group(3)), month, int(m.group(1))) if month and 1 <= month <= 12 else None
+
+
+def match_rugby(text: str, league: str) -> list[dict]:
+    """French Wikipedia's {{Match rugby}} boxes, as rugbybox gives them: the hour is Paris's (« {{Heure|14}} »)."""
+    out = []
+    for f in _boxes(text, "Match rugby"):
+        ymd = _fr_day(f.get("date", ""))
+        hm = re.search(r"\{\{\s*heure\s*\|\s*(\d{1,2})\s*(?:\|\s*(\d{1,2}))?", f.get("heure", ""), re.I)
+        home, away = _side(league, f.get("équipe1", "")), _side(league, f.get("équipe2", ""))
+        if not ymd or not (home[1] and away[1]):
+            continue
+        at = datetime(*ymd, int(hm.group(1)) if hm else 12, int(hm.group(2) or 0) if hm else 0, tzinfo=_PARIS)
+        sc = re.fullmatch(r"(\d+)\s*[-–]\s*(\d+)", f.get("score", "").replace("'", "").strip())
+        out.append({"kickoff": int(at.timestamp()), "timed": bool(hm), "home": home, "away": away,
+                    "score": (int(sc.group(1)), int(sc.group(2))) if sc and sc.group(0) != "0 - 0" else None})
+    return out
+
+
+def rounds(text: str, league: str) -> list[dict]:
+    """French Wikipedia's season page, round by round (« ;; {{13e|journée}} », then « samedi 26 et dimanche
+    27 décembre 2026 », then a table's rows « | ||Pau||…||…||Clermont|| »): each game on its round's first day,
+    without an hour."""
+    out = []
+    for part in re.split(r"^;+\s*\{\{\s*\d+(?:re|e|ère)\s*\|\s*journée\s*\}\}", text, flags=re.M)[1:]:
+        part = re.split(r"^=+[^=\n]+=+\s*$", part, flags=re.M)[0]  # the last round ends with its section
+        days = re.search(r"\{\{\s*Petit\s*\|([^{}]*)\}\}", part)
+        if not days:
+            continue
+        # « samedi 5 et dimanche 6 septembre 2026 », « mardi 29 décembre 2026 et samedi 2 janvier 2027 »: the first
+        # day named, with the first month and the first year written after it.
+        first = re.search(r"(\d{1,2})(?:er)?\b", days.group(1))
+        month = re.search(r"\b(" + "|".join(_MOIS) + r")\b", days.group(1))
+        year = re.search(r"\b(20\d\d)\b", days.group(1))
+        if not (first and month and year):
+            continue
+        at = datetime(int(year.group(1)), _MOIS[month.group(1)], int(first.group(1)), tzinfo=_PARIS)
+        table = part[days.end():].split("\n|}")[0]
+        for row in re.split(r"^\|-+.*$", table, flags=re.M):
+            cells = [re.sub(r"\{\{[^{}]*\}\}|'''?", "", c).strip() for c in row.strip().lstrip("|").split("||")]
+            if len(cells) < 6 or not cells[1] or not cells[4]:
+                continue
+            sc = (cells[2], cells[3]) if cells[2].isdigit() and cells[3].isdigit() else None
+            out.append({"kickoff": int(at.timestamp()), "timed": False, "home": _side(league, f"[[{cells[1]}]]"),
+                        "away": _side(league, f"[[{cells[4]}]]"), "score": sc and (int(sc[0]), int(sc[1]))})
+    return out
+
+
+_KINDS = {"rugbybox": rugbybox, "match": match_rugby, "rounds": rounds}
+
+
+def read(table: dict, league: str, now: datetime, get=None) -> list[dict]:
+    """Every game of the pages to read now, each once (the day and the two sides make a game)."""
+    lang, kind, names = pages(table, league, now) or ("", "", ())
     seen: dict = {}
-    for page in pages(EN_PAGES, league, now):
-        for g in rugbybox((get or wikitext)("en", page), league, TEAMS[league]):
-            seen[g[0]] = g  # a game written on two pages counts once
-    if not seen and pages(EN_PAGES, league, now):
+    for page in names:
+        for g in _KINDS[kind]((get or wikitext)(lang, page), league):
+            day = datetime.fromtimestamp(g["kickoff"], timezone.utc).strftime("%Y%m%d")
+            seen[day, g["home"][1], g["away"][1]] = g
+    if names and not seen:
         raise ValueError(f"{league}: no game read")  # pages that changed their shape: the games read before stay
     return list(seen.values())
 
 
-def match_rugby(text: str, league: str) -> list[tuple]:
-    """French Wikipedia's {{Match rugby}} boxes as cross.py's rows (x_matches): the hour is Paris's."""
-    from .matches import team_key
+def games(league: str, now: datetime, get=None) -> list[tuple]:
+    """schedules' rows: (id, kickoff, None, None, [home key, name], [away key, name], None, None, None, details).
+    A side our tables do not know keeps a null key (schedules.fetch says so in the log) and its game is in no
+    index. « day »: the hour is not known, the kick-off stays out of the feed."""
     out = []
-    for f in _boxes(text, "Match rugby"):
-        when = f.get("date", "")
-        day = re.search(r"(\d{1,2})(?:er)?\s+([a-zéû]+)\s+(\d{4})", when)
-        if not day:  # « {{date|27|11|2026}} »
-            num = re.search(r"\|\s*(\d{1,2})\s*\|\s*(\d{1,2})\s*\|\s*(\d{4})", when)
-            day = num and re.match(r"(\d+) (\S+) (\d+)", f"{num.group(1)} {list(_MOIS)[int(num.group(2)) - 1]} {num.group(3)}")
-        hm = re.search(r"\{\{\s*heure\s*\|\s*(\d{1,2})\s*(?:\|\s*(\d{1,2}))?", f.get("heure", ""))
-        names = [re.sub(r"\s+rugby.*$", "", m.group(1)).strip() if m else "" for m in
-                 (re.search(r"\{\{\s*([^{}|]+?)\s*(?:\|[^{}]*)?\}\}", f.get(k, "")) for k in ("équipe1", "équipe2"))]
-        if not (day and all(names)) or day.group(2) not in _MOIS:
-            continue
-        at = datetime(int(day.group(3)), _MOIS[day.group(2)], int(day.group(1)), int(hm.group(1)) if hm else 12,
-                      int(hm.group(2) or 0) if hm else 0, tzinfo=_PARIS)
-        sc = re.fullmatch(r"(\d+)\s*[-–]\s*(\d+)", f.get("score", "").replace("'", "").strip())
-        out.append(("fr.wikipedia", league, int(at.timestamp()), team_key(league, {"name": names[0]}),
-                    team_key(league, {"name": names[1]}), names[0], names[1],
-                    int(sc.group(1)) if sc else None, int(sc.group(2)) if sc else None, 1 if hm else 0))
+    for g in read(PAGES, league, now, get):
+        (hk, hn), (ak, an) = g["home"], g["away"]
+        day = datetime.fromtimestamp(g["kickoff"], timezone.utc).strftime("%Y%m%d")
+        out.append((f"{day}-{hk or hn}-{ak or an}", g["kickoff"], None, None, [hk, hn], [ak, an], None, None, None,
+                    None if g["timed"] else {"day": True}))
     return out
 
 
 def second(league: str, now: datetime, get=None) -> list[tuple]:
-    return [g for page in pages(FR_PAGES, league, now) for g in match_rugby((get or wikitext)("fr", page), league)]
+    """The second source's games as cross.py's rows (x_matches)."""
+    lang = (pages(SECOND, league, now) or ("",))[0]
+    return [(f"{lang}.wikipedia", league, g["kickoff"], g["home"][0], g["away"][0], g["home"][1], g["away"][1],
+             *(g["score"] or (None, None)), 1 if g["timed"] else 0) for g in read(SECOND, league, now, get)]

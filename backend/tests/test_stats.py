@@ -60,7 +60,7 @@ def test_index_report_methods_and_rejects():
     assert r["rejects"] == [] and r["rejects_total"] == 0
     modes = {k: v["mode"] for k, v in r["leagues"].items()}
     assert set(modes.values()) <= {"index", "calendrier", "titres", "cartes"}
-    assert modes["ligue1"] == "index" and modes["nba"] == "index" and modes["top14"] == "titres" and modes["ufc"] == "cartes"
+    assert modes["ligue1"] == "index" and modes["nba"] == "index" and modes["top14"] == "index" and modes["vleague"] == "titres" and modes["ufc"] == "cartes"
     assert not set(modes) & catalog.closed_leagues() and r["leagues"]["uel"]["rejected_7d"] == 0
     db.execute("CREATE TABLE index_rejects (id TEXT PRIMARY KEY, league TEXT, title TEXT, seen INTEGER)")
     db.executemany("INSERT INTO index_rejects VALUES (?,?,?,?)",
