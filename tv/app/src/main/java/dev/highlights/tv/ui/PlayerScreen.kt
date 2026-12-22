@@ -113,6 +113,9 @@ fun PlayerScreen(
     versions: List<Version> = emptyList(),
     onVersion: (Video) -> Unit = {},
     slowOther: Video? = null,
+    /** No other version to offer when this one is slow to come: the bar offers the YouTube app for this video ([onSlowYoutube]). */
+    slowYoutube: Boolean = false,
+    onSlowYoutube: () -> Unit = {},
     /** The end of the video: the games of the same day and the week's most watched, in the followed leagues. */
     sameDay: List<EndCard> = emptyList(),
     mostWatched: List<EndCard> = emptyList(),
@@ -260,7 +263,7 @@ fun PlayerScreen(
         delay(10_000); if (!ready) fail()
         delay(15_000); if (!started) fail()
     }
-    LaunchedEffect(Unit) { delay(SLOW_MS); if (!started && !done && slowOther != null) slow = true }
+    LaunchedEffect(Unit) { delay(SLOW_MS); if (!started && !done && (slowOther != null || slowYoutube)) slow = true }
 
     // Pause when the TV leaves the app (home button, input switch).
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -487,6 +490,7 @@ fun PlayerScreen(
                         if (qFocus == 1) qFocus = 0
                         else if (e.nativeKeyEvent.repeatCount > 0) Unit
                         else if (slow && !started && slowOther != null) { done = true; versionCb(slowOther) }
+                        else if (slow && !started && slowYoutube) { done = true; onSlowYoutube() }
                         else if (offer) { offer = false; done = true; stutterCb(true) }
                         true
                     }
@@ -508,6 +512,9 @@ fun PlayerScreen(
                 val other = versions.firstOrNull { it.video.id == slowOther?.id }
                 if (slow && other != null) Text(stringResource(R.string.player_slow,
                         listOfNotNull(other.source?.let { it.short ?: it.name }, other.language).joinToString(" · ")),
+                    fontSize = 18.sp, color = Accent, fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 76.dp))
+                else if (slow && slowOther == null && slowYoutube) Text(stringResource(R.string.player_slow_youtube),
                     fontSize = 18.sp, color = Accent, fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 76.dp))
             }

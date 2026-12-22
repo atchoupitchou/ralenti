@@ -261,6 +261,9 @@ fun App(vm: AppViewModel) {
                             versions = ranked.map { Version(it, state.feed?.sources?.get(it.src), languageName(it.lang, state.feed?.languages?.get(it.lang))) },
                             onVersion = { o -> if (stack.last() == s) stack = stack.dropLast(1) + Screen.Player(m.id, o.id, chained = s.chained) },
                             slowOther = ranked.firstOrNull { it.id != v.id && it.embed && vm.embed.shouldTry(it) },
+                            // No other version: the YouTube app for this video, where it is there (not in the store edition).
+                            slowYoutube = !dev.highlights.tv.STORE && Launcher.youtubeInstalled(ctx),
+                            onSlowYoutube = { pop(); Launcher.play(ctx, v.id, "youtube", account = true) },
                             sameDay = end.first, mostWatched = end.second,
                             leagueName = { k -> state.feed?.leagues?.firstOrNull { it.key == k }?.name ?: "" },
                             onPick = { nm, nv ->

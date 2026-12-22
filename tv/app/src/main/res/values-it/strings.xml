@@ -397,4 +397,6 @@
     <string name="keep_youtube_yes">Sì, YouTube</string>
     <string name="keep_youtube_no">No, resto in Ralenti</string>
     <string name="player_stutter_leaves">Va a scatti? ▲ guarda su YouTube (esce da Ralenti)</string>
+    <string name="player_slow_youtube">Ci mette troppo? ▲ apre questo video in YouTube</string>
+    <string name="player_slow_leaves">Ci mette troppo? ▲ guarda su YouTube (esce da Ralenti)</string>
 </resources>
