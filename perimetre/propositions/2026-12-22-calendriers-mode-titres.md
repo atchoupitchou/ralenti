@@ -153,3 +153,6 @@ connu, nouvel essai une heure après un échec. Simulé : 77 → 77 matchs, aucu
 heures de coup d'envoi ajoutées, un côté domicile corrigé (Bourg – Strasbourg). Pas vu : le Chrome
 des machines GitHub (s'il manque, la compétition reste en mode titres). **Dix compétitions en
 index** ; restent en titres la Pro League, l'Argentine (mi-janvier) et la Coupe d'Asie du Sud-Est.
+Date de la décision LNB corrigée en 22 déc. dans le code (0a9b5fb8) ; le message de c113def1
+garde « 23 Dec ». **Six commits** attendent le bon : 515bc3fe, c91faffb, a4f9a38b, 38427a8d,
+c113def1, 0a9b5fb8.
