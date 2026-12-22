@@ -98,3 +98,15 @@ compétitions en cours. » ; à la formule « C'est ma décision : oui, android 
 autres dans cet ordre, publication dès mon bon » : « C'est ma décision. » Travail confié à android
 (t1q) par l'orchestrateur ; la publication attend son bon. Relevé mensuel, plus un relevé une
 semaine après chaque nouvelle compétition ou chaîne.
+
+## Avancement (android, branche `calendriers`, pas publié)
+| Étape | Commit | Compétitions | Sources | Effet simulé sur le flux |
+|---|---|---|---|---|
+| 1 | 515bc3fe | Nations Championship 2026 | en + fr.wikipedia, 42/42 identiques | 28 → 24 matchs (4 fantômes retirés) |
+| 2 | c91faffb | Top 14, Champions Cup, Challenge Cup, Six Nations 2027 | fr.wikipedia (coupes croisées avec en) ; Top 14 et Six Nations source unique | aucun match perdu ; heures de coup d'envoi ajoutées |
+| 3 | a4f9a38b | V.League, Thai League, Liga MX | vi.wikipedia ; API du site de la Thai League ; es.wikipedia | aucun changement de matchs ; heures ajoutées |
+
+Désaccords tranchés par périmètre avec la page d'epcrugby.com (lue une fois à la main, 22 déc.) :
+Saracens–Lions le 10 janv. 2027 (la page française a raison) ; Bayonne–Zebre, année mal tapée
+côté anglais. Au-delà du dernier match daté d'une liste, une vidéo refait son match par le titre
+au lieu d'être écartée. Reste : Pro League, Grèce, Betclic Élite (tableaux des résultats), Argentine.
