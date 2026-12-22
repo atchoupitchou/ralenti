@@ -1957,9 +1957,12 @@
   function endNote(x) { return typeof x.note === "number" ? x.note : 0; }
   /** The end's two rows (the user, 22 and 23 Dec 2026), each a list of [game, version]. « The same day »: that day's
    *  games, the same league first, then the followed leagues, then the rest. « Not to miss »: this week's, in the
-   *  followed leagues, by the crawler's note, then by views; without the game just seen nor the first row's. An empty
-   *  row is left out. Both stay in the mode without spoilers. */
+   *  followed leagues, by the crawler's note, then by views; without the first row's games. A game watched to the end
+   *  since the app was opened is offered in neither row: two games left alone played each other without end (android,
+   *  22 Dec 2026). An empty row is left out. Both stay in the mode without spoilers. */
+  var endSeen = {};  // the games watched to the end since the app was opened
   function endRows(m, v) {
+    endSeen[m.id] = 1;
     var mine = followed().map(function (l) { return l.key; }), when = function (x) { return x.kickoff || x.date; };
     var day = dayKey(when(m)), weekAgo = Date.now() / 1000 - 7 * 86400, same = [], top = [], inSame = {};
     var pick = function (x) {
@@ -1967,14 +1970,14 @@
       return ok.filter(function (y) { return y.src === v.src && y.fmt === v.fmt; })[0] || ok[0];
     };
     feed.matches.forEach(function (x, i) {
-      if (x === m || !leaguesByKey[x.league] || dayKey(when(x)) !== day) return;
+      if (endSeen[x.id] || !leaguesByKey[x.league] || dayKey(when(x)) !== day) return;
       var pk = pick(x);
       if (pk) same.push([x, pk, x.league === m.league ? 0 : mine.indexOf(x.league) >= 0 ? 1 : 2, i]);
     });
     same = same.sort(function (p, q) { return p[2] - q[2] || p[3] - q[3]; }).slice(0, 4);
     same.forEach(function (g) { inSame[g[0].id] = 1; });
     feed.matches.forEach(function (x, i) {
-      if (x === m || inSame[x.id] || mine.indexOf(x.league) < 0 || when(x) < weekAgo) return;
+      if (endSeen[x.id] || inSame[x.id] || mine.indexOf(x.league) < 0 || when(x) < weekAgo) return;
       var pk = pick(x);
       if (pk) top.push([x, pk, endNote(x), Math.max.apply(null, x.videos.map(function (y) { return y.views || 0; })), i]);
     });
