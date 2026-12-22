@@ -39,14 +39,14 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-from . import catalog, cups, mma, nhl as nhl_pages, rugby
+from . import catalog, cups, lnb, mma, nhl as nhl_pages, rugby
 from .matches import EXT_PAGES, ensure_schema, team_key
 
 log = logging.getLogger(__name__)
 
 FETCH_EVERY = 3600
 # The J.League's site: once a day is plenty; Wikipedia's draws at each run; the NFL's season whole, four times a day
-EVERY = {"j1": 86400, "thaileague": 86400, "ao": 900, "nfl": 6 * 3600, "nhl": nhl_pages.EVERY, **{lg: rugby.EVERY for lg in rugby.PAGES}}
+EVERY = {"j1": 86400, "thaileague": 86400, "betclicelite": lnb.EVERY, "ao": 900, "nfl": 6 * 3600, "nhl": nhl_pages.EVERY, **{lg: rugby.EVERY for lg in rugby.PAGES}}
 # Scores kept although the league has no match page yet (matches.EXT_PAGES): they wait for the pages (the feed has none).
 SCORES_KEPT = {"nhl", "nfl"}
 UA = "ralenti-crawler (+https://ralenti.app)"  # Wikipedia asks for a way to reach us
@@ -579,7 +579,7 @@ def _key(league: str, names: list) -> str | None:
         return None if not name or open_side else cups.key(league, name)
     if league in mma.LEAGUES:  # a fighter: his name's slug; the night's own row has none
         return f"mma:{mma.slug(names[0])}" if names[0] else None
-    if league in ("j1", "nba", "ao", "nhl", *rugby.PAGES):
+    if league in ("j1", "nba", "ao", "nhl", "betclicelite", *rugby.PAGES):
         return names[0]  # j1(), ao(), nhl.games and rugby.games give the key itself, balldontlie the NBA's abbreviations (ours)
     if league == "nfl":  # balldontlie's abbreviations are our keys; « AFC », « TBD » before a play-off game is set
         from .teams import TEAMS
@@ -608,6 +608,8 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
     jobs["j1"] = lambda: j1(nowdt)
     jobs["superlig"] = lambda: superlig(nowdt)
     jobs["thaileague"] = lambda: thaileague(nowdt)
+    if lnb.chrome():  # the LNB's calendar page needs a browser: the runner's Chrome, once a day
+        jobs["betclicelite"] = lambda: lnb.games(nowdt)
     if ao_active(nowdt):
         jobs["ao"] = lambda: ao(nowdt)
     for cup in cups.CUPS:  # Wikipedia's season pages: five calls an hour
@@ -638,6 +640,9 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
         last = db.execute("SELECT v FROM meta WHERE k=?", (f"ext_fetched:{league}",)).fetchone()
         if last and now - int(last[0]) < EVERY.get(league, FETCH_EVERY):
             continue
+        if league == "betclicelite":  # a browser is slow to fail: a reading that fails is tried again in an hour
+            db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (f"ext_fetched:{league}", str(now - lnb.EVERY + 3600)))
+            db.commit()
         try:
             games = job()
         except Exception as exc:  # a page that changed its shape stops its own schedule, never the feed's run
@@ -681,6 +686,9 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
             # and its teams too.
             missed = set()
             db.execute("DELETE FROM ext_matches WHERE league=? AND updated<?", (league, now))
+        if league == "betclicelite" and games:  # the window read today: a game moved inside it leaves no row behind
+            db.execute("DELETE FROM ext_matches WHERE league=? AND updated<? AND kickoff>=?",
+                       (league, now, min(g[1] for g in games)))
         if missed:
             log.warning("schedule %s: teams not recognized: %s", league, ", ".join(sorted(missed)))
         db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (f"ext_fetched:{league}", str(now)))

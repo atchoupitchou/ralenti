@@ -1,6 +1,6 @@
 import pytest
 
-from highlights import rugby, schedules
+from highlights import lnb, rugby, schedules
 
 
 @pytest.fixture(autouse=True)
@@ -10,4 +10,5 @@ def no_network_for_the_calendars(monkeypatch):
     def closed(lang, page):
         raise OSError("no network in a test")
     monkeypatch.setattr(rugby, "wikitext", closed)
+    monkeypatch.setattr(lnb, "chrome", lambda: None)  # nor a browser for the LNB's page
     monkeypatch.setattr(schedules, "THAI_TOURNAMENTS", {})  # nor the Thai League's API: no season, no call

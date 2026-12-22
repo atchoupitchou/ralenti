@@ -1,0 +1,68 @@
+"""The Betclic Élite's games from the LNB's own site (the user, 23 Dec 2026, with the site's terms at hand: « Rien ne
+s'oppose à consulter le site et récupérer les résultats depuis un agent et un navigateur chrome »).
+
+lnb.fr's calendar page is drawn by its own script: read without a browser it is empty, and its /api/ is closed to
+robots (robots.txt), so the page is rendered once a day in the runner's Chrome, as a visitor's would, and the games
+are read in what it shows: about thirty of them around today (round, both clubs, day and hour in Paris). The games
+of each day's reading stay in ext_matches; before the first one known and after the last, the league makes its
+games from the titles (build.WINDOWED).
+"""
+from __future__ import annotations
+
+import html
+import os
+import re
+import shutil
+import subprocess
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+URL = "https://lnb.fr/fr/calendar/betclicelite?did=1&abbrev=PROA&yid={year}&cid=317"
+EVERY = 86400
+MIN_GAMES = 8  # a page that shows fewer has not finished drawing, or changed its shape
+NAMES: dict = {}  # the page's names that our aliases would not hold (none on 23 Dec 2026)
+_MON = {m: i + 1 for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"))}
+_PARIS = ZoneInfo("Europe/Paris")
+_GAME = re.compile(r"\|J(\d+)\|([^|]+?) ?\|(?:\d+\|-\|\d+|\d\d:\d\d)\|([^|]+?) ?\|(\d{1,2}) ([A-Za-z]{3})\.? (20\d\d) ?\|(\d\d):(\d\d)\|")
+
+
+def chrome() -> str | None:
+    return os.environ.get("CHROME") or next((p for p in map(shutil.which, ("google-chrome", "chromium", "chromium-browser")) if p), None)
+
+
+def render(url: str) -> str:
+    """The page as a browser shows it, its script run (fifteen seconds of the page's own time)."""
+    exe = chrome()
+    if not exe:
+        raise OSError("no Chrome on this machine")
+    out = subprocess.run([exe, "--headless=new", "--no-sandbox", "--disable-gpu", "--window-size=1440,3000",
+                          "--virtual-time-budget=15000", "--dump-dom", url], capture_output=True, timeout=120)
+    return out.stdout.decode("utf-8", "replace")
+
+
+def _key(name: str) -> str | None:
+    from .classify import normalize
+    from .matches import team_key
+    return NAMES.get(normalize(name).strip()) or team_key("betclicelite", {"name": name})
+
+
+def parse(dom: str) -> list[tuple]:
+    """schedules' rows: (id, kickoff, round, None, [home key, name], [away key, name])."""
+    text = html.unescape(re.sub(r"<script.*?</script>|<style.*?</style>", "", dom, flags=re.S))
+    text = re.sub(r"\|[\s|]*", "|", re.sub(r"<[^>]+>", "|", text))
+    out = {}
+    for md, home, away, day, mon, year, hh, mm in _GAME.findall(text):
+        if mon.lower() not in _MON:
+            continue
+        at = datetime(int(year), _MON[mon.lower()], int(day), int(hh), int(mm), tzinfo=_PARIS)
+        hk, ak = _key(home), _key(away)
+        out[f"{at:%Y%m%d}-{hk or home}-{ak or away}"] = (f"{at:%Y%m%d}-{hk or home}-{ak or away}", int(at.timestamp()),
+                                                        int(md), None, [hk, home], [ak, away])
+    return list(out.values())
+
+
+def games(now: datetime, get=None) -> list[tuple]:
+    got = parse((get or render)(URL.format(year=now.year if now.month >= 7 else now.year - 1)))
+    if len(got) < MIN_GAMES:
+        raise ValueError(f"lnb.fr: {len(got)} games read")  # asked again at the next run; the games stored stay
+    return got

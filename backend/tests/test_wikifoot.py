@@ -113,3 +113,60 @@ def test_greece_comes_from_openfootball_by_the_day_and_a_postponed_game_is_found
     # A game that had its video on its day is not taken again by a later one
     day = build.fixture_of(index, "gsl", ("PAO", "AEK"), at(2026, 11, 1, 21, 0), claimed)
     assert day and build.fixture_of(index, "gsl", ("PAO", "AEK"), at(2026, 11, 20, 21, 0), claimed) is None
+
+
+def test_the_betclic_elite_is_read_in_the_page_a_browser_draws(monkeypatch):
+    from highlights import lnb
+    dom = (HERE / "lnb-calendar.html").read_text()
+    urls = []
+
+    def render(url):
+        urls.append(url)
+        return dom
+
+    got = {g[0]: g for g in lnb.games(NOW, render)}
+    assert "yid=2026" in urls[0] and len(got) == 30 and all(g[4][0] and g[5][0] for g in got.values())
+    assert got["20261213-ASV-PAR"][1:3] == (at(2026, 12, 13, 18, 0), 11)  # 19:00 in Paris, round 11
+    assert got["20261219-JLB-SIG"][4] == ["JLB", "Bourg-en-Bresse"] and got["20261219-PAU-ECH"][5] == ["ECH", "Chalon/Saône"]
+    try:
+        lnb.games(NOW, lambda url: "<html>a page not drawn yet</html>")
+        assert False
+    except ValueError:
+        pass
+    # Stored once a day through the runner's Chrome; without a browser nothing is asked
+    db = _feed_db()
+    for name in ("uefa", "euroleague", "mls", "saudi", "j1", "superlig"):
+        monkeypatch.setattr(schedules, name, lambda *a, **k: [])
+    monkeypatch.setattr(schedules.cups, "games", lambda *a, **k: [])
+    monkeypatch.setattr(schedules.mma, "games", lambda *a, **k: [])
+    monkeypatch.setattr(schedules.nhl_pages, "games", lambda *a, **k: [])
+    monkeypatch.setattr(schedules, "ao_active", lambda now: False)
+    monkeypatch.setattr(schedules, "_balldontlie_key", lambda: None)
+    now = int(NOW.timestamp())
+    assert schedules.fetch(db, now) == 0
+    monkeypatch.setattr(lnb, "chrome", lambda: "/usr/bin/google-chrome")
+    monkeypatch.setattr(lnb, "render", render)
+    assert schedules.fetch(db, now) == 30 and schedules.fetch(db, now + 3600) == 0
+    index = build.fixtures(db)
+    first, last = index["betclicelite", build.BEFORE], index["betclicelite", build.PAST_END]
+    assert first == at(2026, 12, 13, 18, 0) and last > first
+    assert build.fixture_of(index, "betclicelite", ("SIG", "JLB"), at(2026, 12, 19, 22, 0)) == ("betclicelite:20261219-JLB-SIG", at(2026, 12, 19, 19, 30), "JLB")
+
+    class C:
+        league, teams, fmt, lang, day, home, md, stage = "betclicelite", ("ASV", "PAU"), "highlights", "fr", None, None, None, None
+
+    def video(i, published):
+        return ({"id": i, "source": "lnb", "title": i, "published": published, "enriched": 0, "duration": 0,
+                 "views": 0, "region": None, "embeddable": 1}, C())
+
+    rejected = []
+    # Before the window (7 November): the title makes the game. Inside it, a pair that does not play: set aside.
+    got = build.group_matches([video("november", at(2026, 11, 7, 21, 0)), video("ghost", at(2026, 12, 20, 21, 0))], index, rejected)
+    assert [m["videos"][0]["id"] for m in got] == ["november"] and [r[0] for r in rejected] == ["ghost"]
+    # A reading that fails is tried again an hour later, not at every run
+    def broken(url):
+        raise OSError("the browser did not start")
+    monkeypatch.setattr(lnb, "render", broken)
+    assert schedules.fetch(db, now + 86400) == 0 and schedules.fetch(db, now + 86400 + 900) == 0
+    assert int(db.execute("SELECT v FROM meta WHERE k='ext_fetched:betclicelite'").fetchone()[0]) == now + 3600
+    assert db.execute("SELECT COUNT(*) FROM ext_matches WHERE league='betclicelite'").fetchone()[0] == 30

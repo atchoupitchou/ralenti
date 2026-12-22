@@ -102,11 +102,15 @@ _FOOTBALL_LEAGUES = {lg["key"] for lg in LEAGUES
 # Rugby since 22 Dec 2026 (rugby.py: Wikipedia's pages of each edition; the user: « Mise en place du mode index pour
 # toutes les compétitions en cours »).
 INDEX_LEAGUES = {"uel", "uecl", "unl", "euroleague", "mls", "saudi", "j1", "superlig", "nba", "nfl", "ao", *cups.CUPS,
-                 *rugby.PAGES, "thaileague"}
+                 *rugby.PAGES, "thaileague", "betclicelite"}
 # Lists written by hand (Wikipedia's pages, rugby.PAGES): a round not dated yet, a final phase not drawn yet are not
 # in them. Past the list's last game a video is no ghost: the league makes its games from the titles again until
 # the page is written (fixtures()'s (league, PAST_END) -> the last kick-off).
 PAST_END = "end"
+# The Betclic Élite's list is the window its site shows around today (lnb.py), kept day after day: before its first
+# game too, the titles make the games (fixtures()'s (league, BEFORE) -> the first kick-off).
+WINDOWED = {"betclicelite"}
+BEFORE = "start"
 # The leagues read at football-data.org, in index mode since 20 Dec 2026 with the schedule already kept for the
 # match pages (fd_matches): the titles alone made 18 games that never were there — basketball's Liga Endesa taken
 # for LaLiga, Liga Portugal 2, archives of « 10 años de goles », a cup game filed in the league (scope's
@@ -142,8 +146,10 @@ def fixtures(db: sqlite3.Connection) -> dict[tuple, list[tuple[int, str]]]:
             out.setdefault((league, frozenset((home, away))), []).append((kickoff, i, home))
             if details and '"day"' in details:  # the day only (the Top 14: its round's first day), no hour
                 out.setdefault((league, DAY_ONLY), set()).add(i)
-            if league in rugby.PAGES:
+            if league in rugby.PAGES or league in WINDOWED:
                 out[league, PAST_END] = max(kickoff, out.get((league, PAST_END), 0))
+            if league in WINDOWED:
+                out[league, BEFORE] = min(kickoff, out.get((league, BEFORE), kickoff))
     try:  # football-data.org's leagues: their own table, the match pages' (matches.py)
         marks = ",".join("?" * len(FD_INDEX))
         for i, league, kickoff, home, away in db.execute(
@@ -275,7 +281,8 @@ def group_matches(items, index: dict | None = None, rejected: list | None = None
             c = dataclasses.replace(c, teams=found[1])
         key = (c.league, *sorted(c.teams))
         past = (index or {}).get((c.league, PAST_END))
-        by_index = c.league in indexed and not (past and r["published"] > past + (INDEX_DAYS + 1) * 86400)
+        by_index = c.league in indexed and not (past and r["published"] > past + (INDEX_DAYS + 1) * 86400) \
+            and r["published"] >= (index or {}).get((c.league, BEFORE), 0)
         if by_index or found:
             fixture = None if found else fixture_of(index, c.league, c.teams, r["published"], claimed)
             fx = found[0] if found else fixture and fixture[0]
