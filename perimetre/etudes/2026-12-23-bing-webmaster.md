@@ -163,3 +163,51 @@ d'un site neuf sans aucun lien entrant.
    pages de ligue, `/match/`. Je peux le faire dans sa session, avec son accord.
 4. **Des liens entrants :** Bing n'en connaît aucun.
 5. **Contrôle vers le 27 déc.,** comme prévu.
+
+## 7. Le message au support de Bing (rédigé le 23 déc.)
+
+**La demande :** l'utilisateur, relayé par l'orchestrateur, ses mots : « oui pour le message au
+support de Bing, qui le rédige ? ». C'est moi qui rédige. L'utilisateur relit et envoie lui-même.
+
+**La date de l'échec :**
+- Bing affiche « 08 Dec 2024 » ;
+- le registre de `.app` (RDAP) date l'enregistrement de ralenti.app du **6 déc. 2026** ;
+- l'échec date donc très probablement du **8 déc. 2026**, deux jours après l'achat, quand le
+  domaine ne répondait pas encore. L'année 2024 serait une erreur d'affichage de Bing, ou un
+  ancien enregistrement du même nom.
+
+Le message cite la date telle que Bing l'affiche, et signale l'écart.
+
+**Comment l'envoyer :**
+- Dans Bing Webmaster Tools, cliquer sur l'icône « ? » (Help) en haut à droite, puis « Contact
+  us » ou « Get support ». On peut aussi passer par le lien « Bing Webmaster support » de
+  l'Inspection d'URL de l'accueil.
+- Choisir le site `ralenti.app`, catégorie « Indexing / Crawling ».
+- Le texte ne contient ni clé, ni jeton, ni identifiant de compte.
+
+**Le texte :**
+
+> Subject: ralenti.app – home page stuck on an old DNS failure, nothing crawled
+>
+> Hello,
+>
+> Our site https://ralenti.app/ (verified in Bing Webmaster Tools) has no page crawled or
+> indexed.
+>
+> - URL Inspection of https://ralenti.app/ shows "Discovered but not crawled". The last crawl
+>   attempt is dated 08 Dec 2024, failed on DNS. The domain was registered on 6 Dec 2026, so
+>   this attempt probably happened right after registration, before DNS was live. No new
+>   attempt has been made since.
+> - The site has been online since then. The Live URL test passes ("URL can be indexed by
+>   Bing"), robots.txt allows everything, and our server logs show no blocked Bingbot request.
+> - We requested indexing of the home page on 20 Dec 2026. Nothing has changed.
+> - 16 sitemaps are submitted and read with status "Success" (about 21,000 URLs).
+> - IndexNow reports 1.2M URLs submitted, 0 crawled, 0 indexed. We have since limited our
+>   submissions to new or changed pages, at most 2,000 a day.
+> - No message or penalty is shown in the account.
+>
+> Could you:
+> 1. clear the old DNS failure and recrawl the home page, and
+> 2. tell us if any rule or flag prevents the site from being crawled?
+>
+> Thank you.
