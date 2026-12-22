@@ -210,3 +210,7 @@ commits attendent le bon de l'utilisateur.
   Champions Cup 24, Challenge Cup 18, V.League 27, Thai League 25, Pro League 36, Grèce 28 (27 avec
   coup d'envoi), Betclic Élite 31 (10 avec coup d'envoi), Liga MX 23. Mêmes chiffres qu'android,
   aucun autre recul.
+- **Décision de l'utilisateur (22 déc. 2026, en direct à android) :** « dans ce cas, on rapatrie le
+  script de la lnb vers debian-vitry. il sera exécuté en local. » Le script de 6 h 10 de
+  debian-vitry lit lui-même lnb.fr dans son Chrome, une fois par jour, et pousse le fichier. Le
+  minuteur de forge est désactivé. Premier passage local : 23 déc.
