@@ -575,7 +575,7 @@ def md_html(md: str) -> str:
 
 def studies(data: dict, today: dt.date) -> tuple:
     """Scope's three studies (the user, 23 Dec 2026), kept true every two days: one card each, its date, what it says
-    today and what changed, the whole text folded. Returns the cards and how many are late or missing."""
+    today and what changed, the whole text behind « Lire l’étude ». Returns the cards and how many are late or missing."""
     got = data.get("studies")
     if got is None:
         return '<div class="card"><div class="note">Les études n’ont pas pu être lues.</div></div>', 0
@@ -597,9 +597,11 @@ def studies(data: dict, today: dt.date) -> tuple:
                   f'<div class="st {"bad" if old else "ok"}">{when}{" · en retard (tous les 2 jours)" if old else ""}</div>'
                   + (f'<p class="sum">{md_inline(s["summary"])}</p>' if s.get("summary") else "")
                   + (f'<div class="note">Depuis la fois d’avant : {md_inline(s["change"])}</div>' if s.get("change") else "")
-                  + (f'<details><summary class="more">Lire l’étude</summary><div class="md">{md_html(s["body"])}</div></details>' if s.get("body") else "")
+                  + (f'<button class="more" type="button">Lire l’étude</button><div class="md">{md_html(s["body"])}</div>' if s.get("body") else "")
                   + "</div>")
-    return '<div class="grid three etus">' + cards + "</div>", late
+    # A wide screen: the three cards keep their row, the open study shows under it, across the page (UX, 23 Dec 2026:
+    # a card that grew pushed the two others down and left a third of the row empty). A phone: it unfolds in its card.
+    return '<div class="grid three etus">' + cards + '<div class="card etu-panel" id="etu-panel"></div></div>', late
 
 
 def render(data: dict) -> str:
@@ -737,8 +739,12 @@ svg.sp{width:100%;height:84px;display:block;margin-top:8px}
 .light .idx h3 em.ok{color:#4A6B00}.light .idx h3 em.bad{color:#B3261E}
 .dur .v small{display:block;margin:5px 0 0}
 .note{font-size:12px;color:#8a9b91;margin-top:6px}.note.bad{color:#ff9d8a}
-.etu{display:flex;flex-direction:column}.etu h3.calm{line-height:1.25;margin-bottom:2px}.etu .sum{margin:8px 0 0;font-size:15px}.etu details{margin-top:auto;padding-top:10px}
-.etus .etu:has(details[open]){grid-column:1/-1}
+.etu{display:flex;flex-direction:column}.etu h3.calm{line-height:1.25;margin-bottom:2px}.etu .sum{margin:8px 0 10px;font-size:15px}.etu .note{margin-bottom:10px}
+button.more{width:100%;background:none;font:600 14px/1.3 inherit;font-family:inherit}.etu>button.more{margin-top:auto}
+.etu.on{border-color:#b9f100}.etu.on>button.more{border-style:solid}
+.etu>.md{display:none}.etu.on>.md{display:block}.etu-panel{display:none}
+@media(min-width:900px){.etu.on>.md{display:none}.etu-panel.on{display:block;grid-column:1/-1;border-color:#b9f100}.etu-panel button.more{width:auto;padding:10px 28px;margin-top:14px}}
+.light .etu.on,.light .etu-panel.on{border-color:#8DB600}.light button.more{color:#4A6B00;border-color:#C9D2C6}
 .md{font-size:15px;line-height:1.5;max-width:78ch;overflow-wrap:anywhere}.md h4{font-size:17px;margin:18px 0 4px}.md h5{font-size:14px;margin:14px 0 2px;text-transform:uppercase;letter-spacing:.06em;color:#9fb0a6}
 .md p{margin:8px 0}.md ul{margin:8px 0;padding-left:20px}.md li{margin:3px 0}.md a{color:#b9f100}.md code{font-size:13px;background:#1d2b25;border-radius:4px;padding:1px 4px}
 .md .tw{overflow-x:auto;margin:10px 0}.md table{border-collapse:collapse;font-size:14px;min-width:min(100%,420px)}
@@ -830,6 +836,28 @@ $ERRORS
   try { var names = new Intl.DisplayNames(["fr"], { type: "region" });
     [].forEach.call(document.querySelectorAll("#cc .hb span"), function (el) { if (/^[A-Z]{2}$/.test(el.textContent)) el.textContent = names.of(el.textContent); });
   } catch (e) { /* the two letters stay */ }
+  // The studies: one open at a time. Its text shows in the panel under the row (wide screen) or in its card (phone):
+  // both are filled, the style sheet picks.
+  var panel = document.getElementById("etu-panel"), cards = [].slice.call(document.querySelectorAll(".etus .etu"));
+  function study(card) {
+    cards.forEach(function (c) {
+      var on = c === card, b = c.querySelector("button.more");
+      c.className = "card etu" + (on ? " on" : "");
+      if (b) b.textContent = on ? "Fermer" : "Lire l’étude";
+    });
+    if (!panel) return;
+    panel.textContent = ""; panel.className = "card etu-panel" + (card ? " on" : "");
+    if (!card) return;
+    var h = document.createElement("h3"), body = card.querySelector(".md").cloneNode(true), close = document.createElement("button");
+    h.className = "calm"; h.textContent = card.querySelector("h3").textContent;
+    close.className = "more"; close.type = "button"; close.textContent = "Fermer";
+    close.onclick = function () { study(null); card.scrollIntoView({ block: "nearest" }); };
+    panel.appendChild(h); panel.appendChild(body); panel.appendChild(close);
+  }
+  cards.forEach(function (c) {
+    var b = c.querySelector("button.more");
+    if (b) b.onclick = function () { study(c.className.indexOf(" on") < 0 ? c : null); };
+  });
   var tg = document.getElementById("tg"), root = document.documentElement;
   function name() { tg.setAttribute("aria-label", root.className === "light" ? "Passer au thème sombre" : "Passer au thème clair"); }
   tg.onclick = function () {
