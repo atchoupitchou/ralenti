@@ -56,6 +56,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -568,7 +569,7 @@ internal fun rateLabel(r: Double): String {
 }
 
 @Composable
-private fun pillTitle(pill: Int): String = stringResource(when (pill) {
+internal fun pillTitle(pill: Int): String = stringResource(when (pill) {
     PILL_LANG -> R.string.lang_t
     PILL_CC -> R.string.subtitles_title
     PILL_Q -> R.string.quality_title
@@ -593,7 +594,7 @@ private const val END_CARDS = 4
  * with the countdown of "up next", and the week's most watched. No score, no thumbnail.
  */
 @Composable
-private fun EndScreen(match: Match, rows: List<EndRow>, row: Int, col: Int, countdown: Boolean, onGo: () -> Unit) {
+internal fun EndScreen(match: Match, rows: List<EndRow>, row: Int, col: Int, countdown: Boolean, onGo: () -> Unit) {
     var left by remember { mutableStateOf(UP_NEXT_SECONDS) }
     LaunchedEffect(countdown) {
         if (!countdown) return@LaunchedEffect
@@ -613,7 +614,7 @@ private fun EndScreen(match: Match, rows: List<EndRow>, row: Int, col: Int, coun
             Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 cards.forEachIndexed { c, card ->
                     val on = r == row && c == col
-                    Column(Modifier.weight(1f).height(150.dp)
+                    Column(Modifier.weight(1f).height(134.dp)
                         .then(if (on) Modifier.border(2.dp, Color.White, RoundedCornerShape(10.dp)) else Modifier)
                         .background(if (on) Accent else Color.White.copy(alpha = 0.08f), RoundedCornerShape(10.dp))
                         .padding(horizontal = 14.dp, vertical = 12.dp)) {
@@ -643,14 +644,15 @@ private fun EndScreen(match: Match, rows: List<EndRow>, row: Int, col: Int, coun
 private const val UP_NEXT_SECONDS = 8
 
 @Composable
-private fun Controls(match: Match, source: SourceInfo?, playing: Boolean, pos: Double, dur: Double, seeking: Boolean,
-                     pills: List<Pair<String, String>>, pillAt: Int, qFocus: Int = 0, offer: Boolean = false, versionsList: Boolean = false) {
+internal fun Controls(match: Match, source: SourceInfo?, playing: Boolean, pos: Double, dur: Double, seeking: Boolean,
+                     pills: List<Pair<String, String>>, pillAt: Int, qFocus: Int = 0, offer: Boolean = false, versionsList: Boolean = false,
+                     lift: Dp = 52.dp) {
     Column(
         Modifier
             .fillMaxWidth()
             // Above YouTube's own bottom row (logo, "More videos"), which must stay visible: the shade
             // stops at our bar and never covers it.
-            .padding(bottom = 52.dp)
+            .padding(bottom = lift)
             // Dark enough to read the help line and the channel on a white picture (UX, 10 Dec 2026).
             // ... and fades out over its last 20 dp instead of ending on a straight edge.
             .drawBehind {
@@ -710,7 +712,7 @@ private fun Controls(match: Match, source: SourceInfo?, playing: Boolean, pos: D
 
 /** A pill's list, opened above the bar: at most [LIST_ROWS] lines show, around the one with the focus. */
 @Composable
-private fun ChoiceList(title: String, choices: List<Choice>, index: Int, current: Int, foot: String?, wide: Boolean, modifier: Modifier) {
+internal fun ChoiceList(title: String, choices: List<Choice>, index: Int, current: Int, foot: String?, wide: Boolean, modifier: Modifier) {
     val from = (index - LIST_ROWS / 2).coerceIn(0, (choices.size - LIST_ROWS).coerceAtLeast(0))
     Column(modifier.width(if (wide) 400.dp else 190.dp).background(Bg.copy(alpha = 0.96f), RoundedCornerShape(10.dp)).padding(vertical = 8.dp)) {
         Text(title, fontSize = 12.sp, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis,
@@ -760,7 +762,7 @@ internal class Stutter(private val window: Long = 20_000, private val settle: Lo
 }
 
 /** "Auto · 720p" when YouTube chooses, else what plays ("1080p"), or the wish while loading. */
-private fun qualityText(want: String, playing: String?): String? {
+internal fun qualityText(want: String, playing: String?): String? {
     val now = playing?.takeIf { it in QUALITIES && it != "auto" }?.let { qualityLabel(it) }
     return when {
         want == "auto" -> listOfNotNull("Auto", now).joinToString(" · ")
