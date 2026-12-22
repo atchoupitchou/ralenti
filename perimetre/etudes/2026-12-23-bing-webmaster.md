@@ -211,3 +211,28 @@ Le message cite la date telle que Bing l'affiche, et signale l'écart.
 > 2. tell us if any rule or flag prevents the site from being crawled?
 >
 > Thank you.
+
+## 8. Envoyé le 23 déc. 2026
+L'utilisateur l'a envoyé lui-même par le formulaire de Bing Webmaster.
+- **Catégorie :** « Crawling issue / Bing is not crawling my website ».
+- **Ce qui s'est passé :** l'assistant Copilot du formulaire a résumé la demande, l'utilisateur
+  a confirmé, et Copilot a répondu : « A support request has been created. You will receive a
+  confirmation email shortly ». Aucun numéro de demande n'a été donné.
+- **La réponse** arrivera à l'adresse de contact du site.
+
+**Le formulaire est limité à environ 440 caractères.** Le texte réellement envoyé est donc plus
+court que celui de la section 7 :
+
+> Hello, ralenti.app (verified) has no page crawled. URL Inspection says "Discovered but not
+> crawled": the only attempt failed on DNS (shown as 08 Dec 2024; domain registered 6 Dec 2026)
+> and was never retried. Live URL test passes, robots.txt allows all. Please clear it, recrawl
+> the home page, and tell us if a rule blocks crawling. Thanks.
+
+Ne sont pas dans ce texte : le chiffre IndexNow, les plans du site et la demande d'indexation du
+20 déc.
+
+**Le suivi :**
+- **Dans Cloudflare,** le passage de Bingbot sur l'accueil et sur des pages de match.
+- **Dans Bing Webmaster,** l'état de l'accueil dans l'Inspection d'URL.
+- **L'orchestrateur est prévenu** dès que quelque chose change, ou le 30 déc. s'il n'y a pas de
+  réponse.
