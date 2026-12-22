@@ -388,4 +388,7 @@
     <string name="player_stutter_leaves">ภาพกระตุกใช่ไหม ▲ ดูใน YouTube (ออกจาก Ralenti)</string>
     <string name="player_slow_youtube">ใช้เวลานานใช่ไหม ▲ เปิดวิดีโอนี้ใน YouTube</string>
     <string name="player_slow_leaves">ใช้เวลานานใช่ไหม ▲ ดูใน YouTube (ออกจาก Ralenti)</string>
+    <string name="end_not_to_miss">ห้ามพลาด</string>
+    <string name="end_all_today">วันนี้มีเท่านี้</string>
+    <string name="end_replay">↻ ดูอีกครั้ง</string>
 </resources>

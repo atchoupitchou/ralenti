@@ -397,4 +397,7 @@
     <string name="player_stutter_leaves">Travando? ▲ assistir no YouTube (sai do Ralenti)</string>
     <string name="player_slow_youtube">Demorando? ▲ abre este vídeo no YouTube</string>
     <string name="player_slow_leaves">Demorando? ▲ assistir no YouTube (sai do Ralenti)</string>
+    <string name="end_not_to_miss">Imperdíveis</string>
+    <string name="end_all_today">Por hoje é só</string>
+    <string name="end_replay">↻ Rever</string>
 </resources>

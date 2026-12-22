@@ -387,4 +387,7 @@
     <string name="player_stutter_leaves">カクつきますか？▲ YouTube で見る（Ralenti を終了します）</string>
     <string name="player_slow_youtube">時間がかかりますか？▲ でこの動画を YouTube で開く</string>
     <string name="player_slow_leaves">時間がかかりますか？▲ YouTube で見る（Ralenti を終了します）</string>
+    <string name="end_not_to_miss">見逃せない</string>
+    <string name="end_all_today">今日はここまで</string>
+    <string name="end_replay">↻ もう一度見る</string>
 </resources>

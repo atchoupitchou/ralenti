@@ -388,4 +388,7 @@
     <string name="player_stutter_leaves">Video bị giật? ▲ xem trong YouTube (thoát Ralenti)</string>
     <string name="player_slow_youtube">Tải lâu quá? ▲ mở video này trong YouTube</string>
     <string name="player_slow_leaves">Tải lâu quá? ▲ xem trong YouTube (thoát Ralenti)</string>
+    <string name="end_not_to_miss">Không thể bỏ lỡ</string>
+    <string name="end_all_today">Hôm nay chỉ có vậy</string>
+    <string name="end_replay">↻ Xem lại</string>
 </resources>

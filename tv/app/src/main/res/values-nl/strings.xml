@@ -396,4 +396,7 @@
     <string name="player_stutter_leaves">Hapert het beeld? ▲ kijken in YouTube (verlaat Ralenti)</string>
     <string name="player_slow_youtube">Duurt het lang? ▲ opent deze video in YouTube</string>
     <string name="player_slow_leaves">Duurt het lang? ▲ kijken in YouTube (verlaat Ralenti)</string>
+    <string name="end_not_to_miss">Niet te missen</string>
+    <string name="end_all_today">Dat was het voor vandaag</string>
+    <string name="end_replay">↻ Opnieuw bekijken</string>
 </resources>

@@ -399,4 +399,7 @@
     <string name="player_stutter_leaves">La lecture saccade ? ▲ regarder dans YouTube (quitte Ralenti)</string>
     <string name="player_slow_youtube">Ça tarde ? ▲ ouvre cette vidéo dans YouTube</string>
     <string name="player_slow_leaves">Ça tarde ? ▲ regarder dans YouTube (quitte Ralenti)</string>
+    <string name="end_not_to_miss">À ne pas rater</string>
+    <string name="end_all_today">C\'est tout pour aujourd\'hui</string>
+    <string name="end_replay">↻ Revoir</string>
 </resources>

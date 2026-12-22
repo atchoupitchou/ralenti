@@ -396,4 +396,7 @@
     <string name="player_stutter_leaves">Takılıyor mu? ▲ YouTube\'da izle (Ralenti\'den çıkar)</string>
     <string name="player_slow_youtube">Uzun mu sürüyor? ▲ bu videoyu YouTube\'da açar</string>
     <string name="player_slow_leaves">Uzun mu sürüyor? ▲ YouTube\'da izle (Ralenti\'den çıkar)</string>
+    <string name="end_not_to_miss">Kaçırma</string>
+    <string name="end_all_today">Bugünlük bu kadar</string>
+    <string name="end_replay">↻ Tekrar izle</string>
 </resources>

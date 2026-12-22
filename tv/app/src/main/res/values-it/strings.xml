@@ -399,4 +399,7 @@
     <string name="player_stutter_leaves">Va a scatti? ▲ guarda su YouTube (esce da Ralenti)</string>
     <string name="player_slow_youtube">Ci mette troppo? ▲ apre questo video in YouTube</string>
     <string name="player_slow_leaves">Ci mette troppo? ▲ guarda su YouTube (esce da Ralenti)</string>
+    <string name="end_not_to_miss">Da non perdere</string>
+    <string name="end_all_today">Per oggi è tutto</string>
+    <string name="end_replay">↻ Rivedi</string>
 </resources>

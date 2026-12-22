@@ -440,4 +440,7 @@
     <string name="player_stutter_leaves">هل يتقطع العرض؟ ▲ المشاهدة في YouTube (يخرج من Ralenti)</string>
     <string name="player_slow_youtube">هل يتأخر التحميل؟ ▲ يفتح هذا الفيديو في YouTube</string>
     <string name="player_slow_leaves">هل يتأخر التحميل؟ ▲ المشاهدة في YouTube (يخرج من Ralenti)</string>
+    <string name="end_not_to_miss">لا تفوّتها</string>
+    <string name="end_all_today">هذا كل شيء لليوم</string>
+    <string name="end_replay">↻ إعادة المشاهدة</string>
 </resources>

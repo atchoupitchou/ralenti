@@ -400,4 +400,7 @@
     <string name="player_stutter_leaves">Stuttering? ▲ watch in YouTube (leaves Ralenti)</string>
     <string name="player_slow_youtube">Taking a while? ▲ opens this video in YouTube</string>
     <string name="player_slow_leaves">Taking a while? ▲ watch in YouTube (leaves Ralenti)</string>
+    <string name="end_not_to_miss">Not to be missed</string>
+    <string name="end_all_today">That\'s all for today</string>
+    <string name="end_replay">↻ Watch again</string>
 </resources>
