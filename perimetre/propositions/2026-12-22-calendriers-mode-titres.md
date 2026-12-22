@@ -110,3 +110,17 @@ Désaccords tranchés par périmètre avec la page d'epcrugby.com (lue une fois 
 Saracens–Lions le 10 janv. 2027 (la page française a raison) ; Bayonne–Zebre, année mal tapée
 côté anglais. Au-delà du dernier match daté d'une liste, une vidéo refait son match par le titre
 au lieu d'être écartée. Reste : Pro League, Grèce, Betclic Élite (tableaux des résultats), Argentine.
+
+## Étape 4 : les tableaux des résultats ne suffisent pas (22 déc. au soir)
+Android a mesuré la règle « case vide après 3 jours = fantôme » : elle retirerait 53 matchs sur
+197 (Pro League 21/63, Grèce 10/64, Betclic Élite 22/70), dont de vrais matchs. Les tableaux
+retardent : sur la page anglaise de la Pro League, mise à jour le 20 déc., le classement compte
+135 matchs joués et le tableau 121 cases. La règle proposée plus haut est abandonnée.
+
+Remplaçant trouvé par périmètre : **openfootball** (GitHub, CC0, domaine public).
+- **Grèce :** `openfootball/europe/greece/2026-27_gr1.txt`, 182 matchs datés avec l'heure ; deux
+  exemples d'android vérifiés (Panathinaikos–AEK 1er nov., PAOK–Volos 6 déc.). Mis à jour le
+  1er oct. : dates des journées suivantes telles que publiées alors. Proposé en mode index.
+- **Belgique :** `openfootball/belgium/2026-27/be1.txt`, les 34 journées et toutes les affiches,
+  mais dates seulement pour les journées 1 à 7. Index « par affiche » possible, pas par date.
+- **Betclic Élite :** aucune source datée gratuite et permise. Reste en mode titres.
