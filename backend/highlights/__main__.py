@@ -117,6 +117,11 @@ def main(argv=None):
             feed = build.build_feed(db)
             rounds.annotate(db, feed, feed["generated"])
             build.trim(feed, feed["generated"])
+            # The feed's videos, for crawl.enrich: those left without a view count are asked again once a week
+            db.execute("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)")
+            db.execute("INSERT OR REPLACE INTO meta VALUES ('feed_videos', ?)",
+                       (json.dumps(sorted(v["id"] for m in feed["matches"] for v in m["videos"])),))
+            db.commit()
         build.write_feed(feed, a.out)
         logging.info("feed: %d matches, %d videos", len(feed["matches"]),
                      sum(len(m["videos"]) for m in feed["matches"]))
