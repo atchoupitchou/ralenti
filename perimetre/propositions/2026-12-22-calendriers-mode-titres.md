@@ -138,3 +138,12 @@ Remplaçant trouvé par périmètre : **openfootball** (GitHub, CC0, domaine pub
   Championship, 2 matchs de coupe grecs), aucune vidéo réelle écartée. Pas vu : un passage du
   robot avec ce code, Liga MX et Six Nations en conditions réelles (janvier, février).
 - **Suite périmètre :** relevé une semaine après la mise en ligne des quatre commits.
+
+### Betclic Élite : décision de l'utilisateur (22 déc. 2026, en direct à android)
+Mot pour mot : « Rien ne s'oppose à consulter le site et récupérer les résultats depuis un agent
+et un navigateur chrome ». Vérifié par android : les conditions de lnb.fr n'ont pas de clause sur
+la lecture automatique ; robots.txt autorise tout sauf /api/ et /admin. Android construit
+l'index à partir de la page calendrier, lue une fois par jour dans un navigateur, sans appeler
+/api/ ; les matchs sont gardés au fil des jours et, hors de la période connue, le robot se rabat
+sur les titres. Source unique. Le constat « aucune source permise » plus haut est dépassé pour la
+Betclic Élite : il ne valait que pour l'API. Pas publié, attend le bon de l'utilisateur.
