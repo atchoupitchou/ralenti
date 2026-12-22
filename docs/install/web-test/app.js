@@ -1441,7 +1441,7 @@
     return ytApi;
   }
   function destroyPlayer() {
-    clearTvp();
+    clearTvp(); clearWend();
     if (player.yt && player.yt.destroy) try { player.yt.destroy(); } catch (e) { /* gone */ }
     if (SHELL) toShell({ ralenti: "playing", on: false });
     player = { view: null, yt: null, current: null, list: [], ready: false, wantFull: false };
@@ -1952,60 +1952,58 @@
       tvp.seekTimer = setTimeout(function () { if (tvp && tvp.scrub === target) { tvp.scrub = null; tvpShow(); } }, 1500);
     }, 450);
   }
-  /** The previous game of the same league, in a version the player can show; same channel and length
-   *  when that game has it (App.kt nextAfter). */
-  function nextAfter(m, v) {
-    var later = feed.matches.filter(function (x) { return x.league === m.league; });
-    later = later.slice(later.indexOf(m) + 1);
-    for (var i = 0; i < later.length; i++) {
-      var ok = ranked(later[i], v.fmt).filter(function (x) { return availableIn(x, prefs.country) !== false && triable(x) && visibleHere(x); });
-      var pick = ok.filter(function (x) { return x.src === v.src && x.fmt === v.fmt; })[0] || ok[0];
-      if (pick) return [later[i], pick];
-    }
-    return null;
+  /** The game's note by the crawler (goals and turnarounds, else the views: the user, 22 Dec 2026), 1 to 3, never the
+   *  score; absent means 0 (android, 23 Dec 2026). */
+  function endNote(x) { return typeof x.note === "number" ? x.note : 0; }
+  /** The end's two rows (the user, 22 and 23 Dec 2026), each a list of [game, version]. « The same day »: that day's
+   *  games, the same league first, then the followed leagues, then the rest. « Not to miss »: this week's, in the
+   *  followed leagues, by the crawler's note, then by views; without the game just seen nor the first row's. An empty
+   *  row is left out. Both stay in the mode without spoilers. */
+  function endRows(m, v) {
+    var mine = followed().map(function (l) { return l.key; }), when = function (x) { return x.kickoff || x.date; };
+    var day = dayKey(when(m)), weekAgo = Date.now() / 1000 - 7 * 86400, same = [], top = [], inSame = {};
+    var pick = function (x) {
+      var ok = ranked(x, v.fmt).filter(function (y) { return availableIn(y, prefs.country) !== false && triable(y) && visibleHere(y); });
+      return ok.filter(function (y) { return y.src === v.src && y.fmt === v.fmt; })[0] || ok[0];
+    };
+    feed.matches.forEach(function (x, i) {
+      if (x === m || !leaguesByKey[x.league] || dayKey(when(x)) !== day) return;
+      var pk = pick(x);
+      if (pk) same.push([x, pk, x.league === m.league ? 0 : mine.indexOf(x.league) >= 0 ? 1 : 2, i]);
+    });
+    same = same.sort(function (p, q) { return p[2] - q[2] || p[3] - q[3]; }).slice(0, 4);
+    same.forEach(function (g) { inSame[g[0].id] = 1; });
+    feed.matches.forEach(function (x, i) {
+      if (x === m || inSame[x.id] || mine.indexOf(x.league) < 0 || when(x) < weekAgo) return;
+      var pk = pick(x);
+      if (pk) top.push([x, pk, endNote(x), Math.max.apply(null, x.videos.map(function (y) { return y.views || 0; })), i]);
+    });
+    top = top.sort(function (p, q) { return q[2] - p[2] || q[3] - p[3] || p[4] - q[4]; }).slice(0, 4);
+    return { next: same[0] || null,
+      list: [[t("end_same_day"), dayLabel(when(m)), same], [t("end_not_to_miss"), t("end_most_watched_h"), top]].filter(function (r) { return r[2].length; }) };
   }
-  /** The version of x the player can show here, in the wanted length when it has one. */
-  function playable(x, fmt) {
-    return ranked(x, fmt).filter(function (y) { return availableIn(y, prefs.country) !== false && triable(y) && visibleHere(y); })[0];
+  /** One card of the end: the crests, never the video's picture (a thumbnail often carries the score), no mark. */
+  function endCard(g, count, tag, attrs) {
+    var lg = leaguesByKey[g[0].league] || { name: g[0].league };
+    attrs = attrs || {}; attrs.class = "card";
+    return el(tag || "div", attrs,
+      el("div", { class: "th" }, spoilerPic(g[0]), count || null),
+      el("div", { class: "tx" }, sides(g[0]), el("span", null, lg.name)));
   }
-  /** The end, over YouTube's end screen: two rows (the user, 22 Dec 2026). « The same day »: that day's games in the
-   *  followed leagues, what came next until now first, with its countdown, which the first key stops. « Most watched »:
-   *  this week's, in the followed leagues, by views. No score on any card; Back returns to the game. */
+  /** The end on a TV, in place of the finished video: the two rows; the first card of « The same day » has a
+   *  countdown of 8 s, which the first key stops. No row at all: « That's all for today ». Back returns to the game. */
   function tvpEnded() {
     if (!tvp || tvp.ended) return;
-    var m = tvp.m, v = tvp.v, n = nextAfter(m, v), seen = {}, same = [], top = [];
-    var mine = followed().map(function (l) { return l.key; }), when = function (x) { return x.kickoff || x.date; };
-    var day = dayKey(when(m)), weekAgo = Date.now() / 1000 - 7 * 86400;
-    seen[m.id] = 1;
-    if (n) { same.push(n); seen[n[0].id] = 1; }
-    feed.matches.forEach(function (x) {
-      if (seen[x.id] || mine.indexOf(x.league) < 0 || dayKey(when(x)) !== day) return;
-      var pk = playable(x, v.fmt); if (pk) { same.push([x, pk]); seen[x.id] = 1; }
-    });
-    same = same.slice(0, 4);
-    feed.matches.forEach(function (x) {
-      if (seen[x.id] && same.some(function (s) { return s[0] === x; }) || x === m || mine.indexOf(x.league) < 0 || when(x) < weekAgo) return;
-      var pk = playable(x, v.fmt);
-      if (pk) top.push([x, pk, Math.max.apply(null, x.videos.map(function (y) { return y.views || 0; }))]);
-    });
-    top = top.sort(function (a, b) { return b[2] - a[2]; }).slice(0, 4);
-    var rows = [[t("end_same_day"), dayLabel(when(m)), same], [t("end_most_watched"), t("end_most_watched_h"), top]].filter(function (r) { return r[2].length; });
-    if (!rows.length) { back(); return; }
+    var m = tvp.m, v = tvp.v, er = endRows(m, v), rows = er.list, n = er.next;
     tvp.ended = true; tvp.rows = rows.map(function (r) { return r[2]; }); tvp.er = 0; tvp.ec = 0;
     tvp.left = n ? 8 : 0;  // as on Android TV and in the mock-up
     var count = n ? el("span", { class: "count" }, t("up_next_in", tvp.left)) : null;
     tvp.cardEls = [];
     var end = el("div", { class: "tvp-end" }, el("h4", null, t("end_done", fullSides(m))), rows.map(function (r, ri) {
-      var els = r[2].map(function (g, ci) {
-        var lg = leaguesByKey[g[0].league] || { name: g[0].league };
-        return el("div", { class: "card" },
-          // The crests, never the video's picture: a thumbnail often carries the score.
-          el("div", { class: "th" }, spoilerPic(g[0]), ri === 0 && ci === 0 ? count : null),
-          el("div", { class: "tx" }, sides(g[0]), el("span", null, lg.name)));
-      });
+      var els = r[2].map(function (g, ci) { return endCard(g, n && g === n ? count : null); });
       tvp.cardEls.push(els);
       return el("div", { class: "row" }, el("p", null, el("b", null, r[0]), " · " + lowerFirst(r[1])), el("div", { class: "cards" }, els));
-    }), el("div", { class: "keys" }, t("end_keys")));
+    }), rows.length ? el("div", { class: "keys" }, t("end_keys")) : el("p", { class: "none" }, t("end_all_today")));
     tvp.stage.appendChild(end);
     tvp.ctl.style.display = "none";  // our bar leaves with the video
     tvp.card = end; tvp.count_el = count;
@@ -2017,6 +2015,66 @@
       tvp.left--;
       count.textContent = t("up_next_in", Math.max(0, tvp.left));
       if (tvp.left <= 0) { tvp.next = n; tvpGoNext(); }
+    }, 1000);
+  }
+
+  // ---------- /web: the end, in the player's frame ----------
+
+  var wend = null;  // { count, stop }
+  function clearWend() {
+    if (!wend) return;
+    wend.stop();
+    if (player.stageEl) player.stageEl.classList.remove("ended");
+    wend = null;
+  }
+  /** The end on /web (the validated mock-up, 22 Dec 2026): the player's frame becomes the end's screen, at the same
+   *  size, with « Watch again »; on a phone the frame keeps its place and the two rows scroll under it. YouTube's
+   *  player is gone, so nothing of it is covered. The first card of « The same day » starts by itself after 8 s, as
+   *  on a TV; the mouse moving on the screen, a touch, a key or the wheel stops the countdown. */
+  function webEnded() {
+    var m = findMatch(player.view), v = player.current, stage = player.stageEl;
+    if (!m || !v || !stage || wend || view.name !== "game") return;
+    var er = endRows(m, v), n = er.next, left = 8;
+    if (player.yt && player.yt.destroy) try { player.yt.destroy(); } catch (e) { /* gone */ }
+    player.yt = null; player.ready = false;
+    stage.textContent = ""; stage.classList.remove("needs-ok"); stage.classList.add("ended");
+    var open = function (g) { clearWend(); location.replace("#/m/" + encodeURIComponent(g[0].id)); };
+    var count = n ? el("span", { class: "count" }, t("up_next_in", left)) : null;
+    var cards = [];
+    var rows = er.list.map(function (r) {
+      var els = r[2].map(function (g) {
+        return endCard(g, n && g === n ? count : null, "a",
+          { href: "#/m/" + encodeURIComponent(g[0].id), onclick: function (e) { e.preventDefault(); open(g); } });
+      });
+      cards.push(els);
+      return el("div", { class: "row" }, el("p", null, el("b", null, r[0]), " · " + lowerFirst(r[1])), el("div", { class: "cards" }, els));
+    });
+    var end = el("div", { class: "web-end" },
+      el("div", { class: "head" }, el("h4", null, t("end_done", fullSides(m))),
+        button({ class: "again", onclick: function () { clearWend(); startPlayer(stage, v); } }, t("end_replay"))),
+      rows.length ? el("div", { class: "rows" }, rows) : el("p", { class: "none" }, t("end_all_today")));
+    // The arrows go from card to card, Enter opens the one in focus.
+    end.addEventListener("keydown", function (e) {
+      var d = { 37: [0, -1], 39: [0, 1], 38: [-1, 0], 40: [1, 0] }[e.keyCode], r, c;
+      for (r = 0; d && r < cards.length; r++) if ((c = cards[r].indexOf(document.activeElement)) >= 0) break;
+      if (!d || r >= cards.length) return;
+      r = Math.max(0, Math.min(cards.length - 1, r + d[0]));
+      cards[r][Math.max(0, Math.min(cards[r].length - 1, c + d[1] * (RTL ? -1 : 1)))].focus();
+      e.preventDefault(); e.stopPropagation();
+    });
+    stage.appendChild(end);
+    var timer = null, evs = ["touchstart", "keydown", "wheel", "mousedown"];
+    var quiet = function () { clearInterval(timer); timer = null; if (count && count.parentNode) count.remove(); };
+    wend = { stop: function () {
+      quiet(); evs.forEach(function (x) { document.removeEventListener(x, quiet, true); });
+    } };
+    evs.forEach(function (x) { document.addEventListener(x, quiet, true); });
+    end.addEventListener("mousemove", quiet);
+    if (n) timer = setInterval(function () {
+      if (document.hidden) return;  // not while the page is out of sight
+      left--;
+      count.textContent = t("up_next_in", Math.max(0, left));
+      if (left <= 0) open(n);
     }, 1000);
   }
   function tvpEndDraw() {
@@ -2038,9 +2096,9 @@
     var left = code === 37 || k === "ArrowLeft", right = code === 39 || k === "ArrowRight", up = code === 38 || k === "ArrowUp", down = code === 40 || k === "ArrowDown";
     var isBack = BACK_KEYS[code] || k === "GoBack" || k === "BrowserBack", side = (right ? 1 : -1) * (RTL ? -1 : 1);
     if (tvp.ended) {
-      if (ok) { if (Date.now() - tvp.endedAt > 400) { tvp.next = tvp.rows[tvp.er][tvp.ec]; tvpGoNext(true); } e.preventDefault(); return true; }
+      if (ok) { if (tvp.rows.length && Date.now() - tvp.endedAt > 400) { tvp.next = tvp.rows[tvp.er][tvp.ec]; tvpGoNext(true); } e.preventDefault(); return true; }
       if (isBack) return false;
-      if (left || right || up || down) {
+      if ((left || right || up || down) && tvp.rows.length) {
         // The first key stops the countdown.
         clearInterval(tvp.count); if (tvp.count_el && tvp.count_el.parentNode) tvp.count_el.remove();
         if (up || down) tvp.er = Math.max(0, Math.min(tvp.rows.length - 1, tvp.er + (down ? 1 : -1)));
@@ -2193,6 +2251,7 @@
   /** "United States 🇺🇸", "France, Belgium, Switzerland", flags only past three; null when not a short list. */
   function showPoster(stage, v, msg, ytOnly, blocked) {
     stage = stage || player.stageEl; if (!stage) return;
+    clearWend();
     stage.classList.remove("needs-ok");
     if (TV && tvHost && tvHost.contains(stage)) {
       clearTvp(); [].slice.call(stage.querySelectorAll(".poster")).forEach(function (x) { x.remove(); });
@@ -2214,6 +2273,7 @@
   }
 
   function startPlayer(stage, v, cue) {
+    clearWend();
     stage.textContent = ""; stage.classList.remove("needs-ok");
     var holder = el("div", { id: "yt" });
     stage.appendChild(holder);
@@ -2250,6 +2310,7 @@
               if (e.data === 1) { player.userPaused = false; noCaptions(e.target); soundBack(e.target, stage); }
             }
             if (e.data === 0 && view.name === "play" && tvp) tvpEnded();
+            if (e.data === 0 && !TV) webEnded();
             if (SHELL) toShell({ ralenti: "playing", on: e.data === 1 || e.data === 3 });
           },
           onError: function (e) { if (!player.current) return;  // the kept /tv player's preload, before any choice
