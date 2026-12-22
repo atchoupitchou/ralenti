@@ -108,3 +108,58 @@ un plan du site.
    explorées. Puis au bilan de mi-janvier.
 
 Le budget des ajouts n'est pas touché : aucun appel à YouTube, aucune taille ajoutée au flux.
+
+## 5. Lu dans Bing Webmaster (23 déc., session ouverte par l'utilisateur sur debian-vitry)
+
+L'utilisateur précise que ses « 100k adresses » viennent de « l'outil indexnow ».
+
+**IndexNow (« Indexing Insights ») :**
+- **Totaux :** 1,2 million d'adresses envoyées, **0 explorée, 0 indexée**.
+- **Les envois par jour, du 11 au 20 déc. :** 109,5K, 121,6K, 64,1K, 118,1K, 368,2K, 31,2K,
+  100,8K, 46,7K, 176,5K et **100,5K**. Le rapport s'arrête au 20 déc. : il a environ trois jours
+  de retard.
+- **La seule source est « Self »,** c'est-à-dire notre clé, donc notre robot.
+- **Sur les 10 dernières heures,** 2 000 adresses sont parties, notre plafond.
+
+**Conclusion sur les 100 000 adresses :** ce n'est pas un nouvel envoi de l'utilisateur. C'est
+la dernière barre du rapport, le 20 déc., la journée où l'ancien réglage tournait encore, avant
+le plafond mis en ligne ce jour-là à 16 h 30 UTC. Depuis, le plafond de 2 000 par jour tient.
+
+**Le reste :**
+- **Soumission d'URL :** un quota de **100 par jour**, inchangé. Une seule adresse a été
+  soumise : l'accueil, le 20 déc.
+- **Site Explorer :** aucune page indexée.
+- **Liens entrants :** aucun.
+- **Notifications :** une seule, générique, datée d'il y a 12 jours : « Improve the search
+  presence ». **Aucun avertissement ni sanction.**
+
+**L'inspection de `https://ralenti.app/` dans l'index de Bing est la vraie trouvaille :**
+- l'accueil est **toujours « Discovered but not crawled »** ;
+- la dernière exploration date du **8 déc. 2024, et a échoué sur le DNS** ;
+- Bing n'a pas réessayé depuis, ni après la demande d'indexation du 20 déc. Les lectures de
+  Bingbot du 20 déc., visibles dans Cloudflare, étaient le test « Live URL », pas une
+  exploration.
+
+L'accueil de ce domaine est donc bloqué sur un échec vieux de deux ans, probablement celui d'un
+ancien propriétaire du domaine.
+
+**L'inspection de `/match/epl/` :** « Discovered but not crawled », découverte le 11 déc. 2026,
+avec le message générique « has some issues which are preventing indexation ». C'est le cas
+d'un site neuf sans aucun lien entrant.
+
+## 6. La recommandation, revue
+1. **Écrire au support de Bing Webmaster** (gratuit, formulaire « Contact us » dans l'outil) :
+   - l'accueil est bloqué sur un échec DNS du 8 déc. 2024, qui précède notre domaine actuel ;
+   - le site répond depuis, et le test « Live URL » réussit ;
+   - 1,2 million d'adresses ont été envoyées par IndexNow, 0 explorée.
+   
+   **C'est le levier le plus direct.** Le message part au nom de l'utilisateur : il l'envoie
+   lui-même, ou me donne son oui pour un texte que je rédige.
+2. **IndexNow : baisser de 2 000 à environ 200 adresses par jour,** les pages nouvelles d'abord,
+   jusqu'à ce que Bing explore. Il n'y a pas de sanction, mais 1,2 million d'envois et zéro
+   exploration montrent qu'il n'en tient pas compte. C'est la part d'android, sur le oui de
+   l'utilisateur.
+3. **Soumission d'URL (100 par jour) :** chaque jour, une dizaine de pages clés : l'accueil, les
+   pages de ligue, `/match/`. Je peux le faire dans sa session, avec son accord.
+4. **Des liens entrants :** Bing n'en connaît aucun.
+5. **Contrôle vers le 27 déc.,** comme prévu.
