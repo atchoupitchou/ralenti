@@ -77,3 +77,10 @@ la grille non.
 - **NBA, NHL, NFL :** classements par conférence et par division, dans les modèles « 2026–27 NBA
   East standings » (et West), « 2026–27 NHL standings », « 2026 AFC standings » (et NFC).
   Seule la NHL a une date `update`.
+
+## Décision (22 déc. 2026, en direct à orchestre)
+Mot pour mot : « b : le bloc en dessous de la journée affichée. possibilité de le réduire via un
+clic sur chevron dans la barre "classement", oui affichage G N P sur ordinateur. »
+- ux met la maquette à jour et confie la construction.
+- Périmètre fait garder « Source : Wikipédia (CC BY-SA) » à l'écran, avec un lien.
+- Rien de public avant le bon de l'utilisateur sur une version à voir. Aucune dépense, quota 0.
