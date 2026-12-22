@@ -17,7 +17,11 @@ import json
 import re
 import urllib.parse
 import urllib.request
+import logging
+import sqlite3
+import time
 from datetime import datetime, timezone
+from pathlib import Path
 
 from .rugby import UA, wikitext
 
@@ -51,6 +55,8 @@ ZONES = (
     (r"^(?:CH|TOP|CPO|TPO|PO\d|POC|CHPO)", "top"),
 )
 LEAGUE_PHASE = {"ucl", "uel", "uecl"}  # 1 to 8 go through, 9 to 24 play off, 25 to 36 are out
+EVERY = 86400  # each table once a day: two calls a league (the page, then its drawing)
+log = logging.getLogger(__name__)
 _MONTHS = {m: i + 1 for i, m in enumerate(("january", "february", "march", "april", "may", "june", "july", "august",
                                            "september", "october", "november", "december"))}
 
@@ -153,3 +159,42 @@ def read(league: str, page: str, get=None, render=None) -> dict | None:
             r["zone"] = where[r["pos"]]
     return {"page": page, "updated": updated(source), "complete": bool(re.search(r"\|\s*update\s*=\s*complete", source)),
             "rows": table}
+
+
+def fetch(db: sqlite3.Connection, now: int | None = None, get=None, render=None) -> int:
+    """Each league's table once a day, kept in meta (« standings:<league> »). A table that cannot be read keeps
+    the one of the day before; the pages show its own date. Returns the tables read."""
+    now = now or int(time.time())
+    db.execute("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)")
+    at = datetime.fromtimestamp(now, timezone.utc)
+    done = 0
+    for league, page in TABLES.get(at.year if at.month >= 7 else at.year - 1, {}).items():
+        last = db.execute("SELECT v FROM meta WHERE k=?", (f"standings_fetched:{league}",)).fetchone()
+        if last and now - int(last[0]) < EVERY:
+            continue
+        # Told before the call: a refusal is not asked again before tomorrow
+        db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (f"standings_fetched:{league}", str(now)))
+        db.commit()
+        try:
+            table = read(league, page, get, render)
+        except Exception as exc:  # one table never stops the others, nor the run
+            log.warning("standings %s: %s: %s", league, type(exc).__name__, exc)
+            continue
+        if not table:
+            log.warning("standings %s: no table read on « %s »", league, page)
+            continue
+        table["read"] = now
+        db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (f"standings:{league}", json.dumps(table, ensure_ascii=False)))
+        db.commit()
+        done += 1
+    return done
+
+
+def write(db: sqlite3.Connection, out_dir: Path) -> int:
+    """standings.json beside the match pages' data, for docs/site/matches.py: {league: table}. Apart from the
+    feed, which the apps read and which stays as it is."""
+    db.execute("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)")
+    tables = {k.split(":", 1)[1]: json.loads(v) for k, v in db.execute("SELECT k, v FROM meta WHERE k LIKE 'standings:%'")}
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "standings.json").write_text(json.dumps(tables, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    return len(tables)

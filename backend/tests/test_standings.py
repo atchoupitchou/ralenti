@@ -31,3 +31,26 @@ def test_pages_without_a_table_and_zones():
     assert [standings.zone(k) for k in ("CLLS", "CL3Q", "ELLS", "ECLPO", "RPO", "REL", "XYZ")] == \
         ["ucl", "uclq", "uel", "uecl", "relplayoff", "out", None]
     assert standings.updated("|update=complete") is None and standings.updated("| update = 9 December 2026\n") == "2026-12-09"
+
+
+def test_the_tables_are_kept_once_a_day_and_written_beside_the_match_pages(tmp_path):
+    import json
+    from highlights import crawl
+    page, drawn, asked = (HERE / "ligue1.wikitext").read_text(), (HERE / "ligue1.html").read_text(), []
+
+    def get(lang, name):
+        asked.append(name)
+        if "Ligue 1" not in name:
+            raise OSError("this one is down today")
+        return page
+
+    db = crawl.connect(str(tmp_path / "t.db"))
+    now = 1797980000  # 22 Dec 2026
+    assert standings.fetch(db, now, get, lambda s: drawn) == 1 and len(asked) == len(standings.TABLES[2026])
+    assert standings.fetch(db, now + 3600, get, lambda s: drawn) == 0 and len(asked) == len(standings.TABLES[2026])
+    assert standings.write(db, tmp_path / "matches") == 1
+    out = json.loads((tmp_path / "matches" / "standings.json").read_text())
+    assert list(out) == ["ligue1"] and out["ligue1"]["read"] == now and out["ligue1"]["rows"][0]["key"] == "PSG"
+    # The next day a table that fails keeps yesterday's
+    assert standings.fetch(db, now + 86400, lambda lang, name: (_ for _ in ()).throw(OSError("down")), lambda s: drawn) == 0
+    assert standings.write(db, tmp_path / "matches") == 1

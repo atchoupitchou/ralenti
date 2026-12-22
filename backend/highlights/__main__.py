@@ -18,7 +18,7 @@ import time
 from contextlib import closing
 from pathlib import Path
 
-from . import build, catalog, crawl, cross, matches, rounds, schedules, stats
+from . import build, catalog, crawl, cross, matches, rounds, schedules, standings, stats
 from .catalog import SOURCES_BY_KEY
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -108,6 +108,11 @@ def main(argv=None):
                 cross.fetch_organisers(db)  # the organisers' own schedules, once a day (« usage fair »)
             except Exception as exc:
                 logging.warning("organisers: %s", exc)
+            try:
+                standings.fetch(db)  # the leagues' tables on English Wikipedia, once a day, for the competition pages
+                standings.write(db, Path(a.out) / "matches")
+            except Exception as exc:
+                logging.warning("standings: %s", exc)
             pages = match_pages(db)  # before the feed: it fetches the games the rounds come from
             feed = build.build_feed(db)
             rounds.annotate(db, feed, feed["generated"])
@@ -154,6 +159,11 @@ def main(argv=None):
     elif a.cmd == "build":
         with closing(crawl.connect(a.db)) as db:
             schedules.fetch(db)  # the rounds football-data.org leaves out, and the scores of matches.EXT_PAGES
+            try:
+                standings.fetch(db)  # the leagues' tables on English Wikipedia, once a day, for the competition pages
+                standings.write(db, Path(a.out) / "matches")
+            except Exception as exc:
+                logging.warning("standings: %s", exc)
             pages = match_pages(db)  # before the feed: it fetches the games the rounds come from
             feed = build.build_feed(db)
             rounds.annotate(db, feed, feed["generated"])
