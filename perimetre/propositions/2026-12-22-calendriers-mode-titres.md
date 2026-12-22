@@ -176,3 +176,15 @@ ne retire rien aujourd'hui, il protège à partir de maintenant. Pas vu : le pas
 journée 17 après les 26 et 27 déc. ; périmètre le regarde le 28 déc. **Onze compétitions en
 index** ; restent en titres l'Argentine (mi-janvier) et la Coupe d'Asie du Sud-Est (2028). Huit
 commits attendent le bon de l'utilisateur.
+
+## En ligne (22 déc. 2026)
+- Bon de l'utilisateur, en direct à android : « tu as mon bon. » main = 710a8080 puis 862f54bb.
+  Passage du robot réussi : 8 min, quota 0, flux 1,69 Mo.
+- Vu dans le flux : Nations Championship 24 matchs (les 4 doublons partis), Top 14 28/28,
+  Champions Cup 24/24, Challenge Cup 18/18, V.League 27/27, Thai League 25/25, Pro League 36/36,
+  Grèce 27/28 avec coup d'envoi.
+- **Écart :** sur la machine de GitHub, la lecture de lnb.fr a rendu 0 match. La Betclic Élite
+  reste en mode titres, rien de cassé. Correctif 862f54bb : navigateur à l'heure de Paris, journal
+  de ce que la page rend.
+- Pas vu : Six Nations et Liga MX (janvier, février).
+- Relevé à une semaine : 29 déc. ; journée 17 de la Pro League vérifiée le 28 déc.
