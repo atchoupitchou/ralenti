@@ -54,3 +54,41 @@ def test_the_tables_are_kept_once_a_day_and_written_beside_the_match_pages(tmp_p
     # The next day a table that fails keeps yesterday's
     assert standings.fetch(db, now + 86400, lambda lang, name: (_ for _ in ()).throw(OSError("down")), lambda s: drawn) == 0
     assert standings.write(db, tmp_path / "matches") == 1
+
+
+def _site():
+    import importlib
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "docs" / "site"))
+    return importlib.import_module("matches")
+
+
+def test_the_block_on_a_league_page(monkeypatch):
+    site = _site()
+    page, drawn = (HERE / "ligue1.wikitext").read_text(), (HERE / "ligue1.html").read_text()
+    table = standings.read("ligue1", "Template:2026–27 Ligue 1 table", get=lambda lang, name: page, render=lambda s: drawn)
+    now = 1797980000  # 22 Dec 2026
+    played = lambda md, days: {"round": {"md": md}, "date": now - days * 86400, "home": {"key": "PSG", "name": "PSG"},
+                               "away": {"key": "OM", "name": "Marseille"}}
+    monkeypatch.setattr(site, "TABLES", {"ligue1": table})
+    monkeypatch.setattr(site, "L", "fr")
+    # Off until the user has seen a test page
+    assert site.standings_block("ligue1", [played(14, 9)], now) == ""
+    monkeypatch.setattr(site, "STANDINGS_PAGES", True)
+    block = site.standings_block("ligue1", [played(14, 9)], now)
+    assert block.startswith('<details class="rd cl" id="classement" open>') and "après la 14e journée" in block
+    assert "En tête : PSG, 35 pts" in block and "mis à jour le 13 déc." in block and "CC BY-SA" in block
+    assert 'href="https://en.wikipedia.org/wiki/Template%3A2026%E2%80%9327_Ligue_1_table"' in block
+    assert block.count("<tr>") == 18 * 2 + 3 and block.count('class="wide d"') == 18 * 3  # one table for phones, two columns
+    assert ">Ligue des champions<" in block and ">Relégation<" in block and "n’y est pas encore" not in block
+    # One round behind our calendars: said; two: no block
+    assert "La 15e journée n’y est pas encore" in site.standings_block("ligue1", [played(14, 9), played(15, 2)], now)
+    assert site.standings_block("ligue1", [played(15, 9), played(16, 2)], now) == ""
+    # A league phase waits for its tabs; every language has its words
+    monkeypatch.setattr(site, "TABLES", {"ligue1": table, "ucl": table})
+    assert site.standings_block("ucl", [played(6, 9)], now) == ""
+    for lang in ["fr", *site.TEXTS]:
+        monkeypatch.setattr(site, "L", lang)
+        assert 'id="classement"' in site.standings_block("ligue1", [played(14, 9)], now), lang
+    monkeypatch.setattr(site, "L", "ar")
+    assert "<em aria-hidden=\"true\">‹</em>" in site.standings_block("ligue1", [played(14, 9)], now)
