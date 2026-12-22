@@ -8,9 +8,17 @@ rater » by it. The score itself never leaves the database: the note says a game
 - The NBA and the NFL: how close it ended, the lead changing hands from one quarter to the next, overtime.
 - No free score (MMA, rugby, the leagues read from the titles, the NHL for now): the video's views against the
   median of its channel's videos of the same age.
+
+Each rule gives points on its own scale; the note is then the game's rank among its league's games of the feed
+(UX, 23 Dec 2026: the views gave a 3 to one game in three, half-time scores to one in forty — « la méthode
+diffère, pas le match »): the top tenth at 3, the next quarter at 2, the next 30 % at 1 (SHARES). In a scored
+game's rank the views count for a third (BILL): the week's big game moves up. A game under
+its rule's floor (a goalless draw, fewer views than usual) stays at 0 whatever its rank, and a league with fewer
+than MIN_LEAGUE games keeps the rule's own steps.
 """
 from __future__ import annotations
 
+import bisect
 import json
 import sqlite3
 import statistics
@@ -18,6 +26,9 @@ import statistics
 AGES = (86400, 3 * 86400, 7 * 86400)  # a video's age class: the first day, three days, the week, later
 MIN_CHANNEL = 5  # a channel's median needs as many videos of that age
 QUARTERS = {"nba": (3, 6, 10), "nfl": (3, 8, 14)}  # the final gap worth 3, 2, 1
+SHARES = (0.10, 0.35, 0.65)  # of a league's games: above the first a 3, the second a 2, the third a 1
+BILL = 1 / 3  # the weight of the views in a scored game's place
+MIN_LEAGUE = 10  # fewer games of one rule in a league: the rule's own steps
 
 
 def _grade(points: float) -> int:
@@ -31,8 +42,12 @@ def _minute(text) -> int:
         return 0
 
 
-def football(final: tuple[int, int], half: tuple[int, int] | None = None, goals: list | None = None,
-             pens: bool = False) -> int:
+def football(final, half=None, goals=None, pens: bool = False) -> int:
+    return _grade(football_points(final, half, goals, pens))
+
+
+def football_points(final: tuple[int, int], half: tuple[int, int] | None = None, goals: list | None = None,
+                    pens: bool = False) -> float:
     """goals: [(minute, 0 home or 1 away)] in order, used only when they add up to the final score."""
     total = sum(final)
     levels = turns = late = 0
@@ -61,11 +76,15 @@ def football(final: tuple[int, int], half: tuple[int, int] | None = None, goals:
                 levels, turns = max(levels, 1), 1
         elif half and half[0] == half[1] and half[0]:
             levels = max(levels, 1)
-    return _grade(min(total, 6) * 0.5 + levels + turns * 1.5 + min(late, 1) + (1.5 if pens else 0))
+    return min(total, 6) * 0.5 + levels + turns * 1.5 + min(late, 1) + (1.5 if pens else 0)
 
 
 def quarters(q: list, gaps: tuple[int, int, int]) -> int:
-    """q: the points by quarter then overtime, home first."""
+    return min(3, int(quarters_points(q, gaps)))
+
+
+def quarters_points(q: list, gaps: tuple[int, int, int]) -> float:
+    """q: the points by quarter then overtime, home first. The closer of two games of the same step ranks first."""
     home, away = ([x or 0 for x in side] for side in q)
     gap = abs(sum(home) - sum(away))
     points = 3 if gap <= gaps[0] else 2 if gap <= gaps[1] else 1 if gap <= gaps[2] else 0
@@ -76,7 +95,7 @@ def quarters(q: list, gaps: tuple[int, int, int]) -> int:
             ahead = h > a
             turns += led is not None and ahead != led
             led = ahead
-    return min(3, points + (turns >= 2) + (len(home) > 4))
+    return points + (turns >= 2) + (len(home) > 4) + max(0, 1 - gap / (gaps[2] + 1)) * 0.9 * (points > 0)
 
 
 def by_views(ratio: float) -> int:
@@ -88,7 +107,7 @@ def _age(seconds: int) -> int:
 
 
 def _scores(db: sqlite3.Connection) -> dict:
-    """fixture id (build.fixtures') -> the note of a finished game with a score."""
+    """fixture id (build.fixtures') -> (points, floor) of a finished game with a score: under the floor, a 0."""
     out: dict = {}
     try:
         cols = {r[1] for r in db.execute("PRAGMA table_info(fd_matches)")}
@@ -106,7 +125,7 @@ def _scores(db: sqlite3.Connection) -> dict:
                 goals = [(_minute(g.get("minute")), (g.get("side") == "away") ^ (g.get("type") == "OWN"))
                          for g in json.loads(details[i])]
                 goals = sorted((m, int(s)) for m, s in goals)
-            n = football((sh, sa), (hh, ha) if hh is not None and ha is not None else None, goals)
+            n = (football_points((sh, sa), (hh, ha) if hh is not None and ha is not None else None, goals), 1.5)
             out[f"fd:{i}"] = n
             if i < 0:  # UEFA's cups: the index knows them by « uel:<UEFA's id> » (schedules.py)
                 out[-i] = n
@@ -122,9 +141,9 @@ def _scores(db: sqlite3.Connection) -> dict:
             d = json.loads(d) if d else {}
             if league in QUARTERS:
                 if d.get("q"):
-                    out[i] = quarters(d["q"], QUARTERS[league])
+                    out[i] = (quarters_points(d["q"], QUARTERS[league]), 1)
             elif isinstance(sh, int) and isinstance(sa, int) and "sets" not in d and "players" not in d:
-                out[i] = football((sh, sa), pens=bool(d.get("pens")))
+                out[i] = (football_points((sh, sa), pens=bool(d.get("pens"))), 1.5)
     except sqlite3.OperationalError:
         pass
     return out
@@ -139,6 +158,7 @@ def annotate(db: sqlite3.Connection, matches: list[dict], fx_of: dict, football_
             if v.get("views"):
                 by_channel.setdefault((v["src"], _age(now - v["published"])), []).append(v["views"])
     medians = {k: statistics.median(vs) for k, vs in by_channel.items() if len(vs) >= MIN_CHANNEL}
+    groups: dict = {}  # (league, rule) -> [[points, floor, the rule's own note, views against the channel's, game]]
     for m in matches:
         fx = fx_of.get(m.get("id"))
         n = None
@@ -146,9 +166,41 @@ def annotate(db: sqlite3.Connection, matches: list[dict], fx_of: dict, football_
             n = scores.get(fx)
             if n is None and isinstance(fx, str) and fx.split(":", 1)[-1].isdigit():
                 n = scores.get(int(fx.split(":", 1)[-1])) if m["league"] in ("uel", "uecl", "unl") else None
-        if n is None:
-            ratios = [v["views"] / medians[k] for v in m["videos"]
-                      if v.get("views") and medians.get(k := (v["src"], _age(now - v["published"])))]
-            n = by_views(max(ratios)) if ratios else 0
-        if n:
-            m["note"] = n
+        ratios = [v["views"] / medians[k] for v in m["videos"]
+                  if v.get("views") and medians.get(k := (v["src"], _age(now - v["published"])))]
+        seen = max(ratios) if ratios else None
+        if n is not None:
+            own = min(3, int(n[0])) if m["league"] in QUARTERS else _grade(n[0])
+            groups.setdefault((m["league"], "score"), []).append([n[0], n[1], own, seen, m])
+        elif seen is not None:
+            groups.setdefault((m["league"], "views"), []).append([seen, 1.2, by_views(seen), seen, m])
+    for (_, rule), games in groups.items():
+        if len(games) < MIN_LEAGUE:
+            for points, floor, own, _, m in games:
+                if points >= floor and own:
+                    m["note"] = own
+            continue
+        # The game's place in its league, from 0 (the best) to 1: by the rule's points, and for a third by how
+        # much it was watched (BILL) — the big game of the week counts (UX, 23 Dec 2026: « l'affiche et l'enjeu »).
+        by_points = _places([g[0] for g in games])
+        by_views_ = _places([g[3] for g in games])
+        mixed = [p if rule == "views" else (1 - BILL) * p + BILL * v for p, v in zip(by_points, by_views_)]
+        for place, (points, floor, _, _, m) in zip(_places([-x for x in mixed]), games):
+            n = 3 - sum(place >= share for share in SHARES)
+            if points >= floor and n:  # under the floor (a goalless draw, fewer views than usual): 0 whatever the rank
+                m["note"] = n
+
+
+def _places(values: list) -> list:
+    """Each value's place among them, from 0 (the highest) to 1: the share above it, a tie counted by half. None,
+    unknown, sits in the middle."""
+    known = sorted(v for v in values if v is not None)
+    out = []
+    for v in values:
+        if v is None or not known:
+            out.append(0.5)
+            continue
+        above = len(known) - bisect.bisect_right(known, v)
+        same = bisect.bisect_right(known, v) - bisect.bisect_left(known, v)
+        out.append((above + same / 2) / len(known))
+    return out

@@ -64,3 +64,26 @@ def test_annotate_without_tables():
     ms = [{"id": "x", "league": "epl", "videos": []}]
     note.annotate(sqlite3.connect(":memory:"), ms, {"x": "fd:7"}, {"epl"}, now=0)
     assert ms == [{"id": "x", "league": "epl", "videos": []}]
+
+
+def test_a_league_is_ranked_on_one_scale_whatever_the_rule():
+    # Thirty games known by their views alone, another league's thirty by their scores: a tenth of each at 3.
+    by_views = [{"id": f"v{i}", "league": "top14", "videos": [_video("b", 100 + 40 * i)]} for i in range(30)]
+    db = sqlite3.connect(":memory:")
+    db.execute("CREATE TABLE fd_matches (id INTEGER, status TEXT, score_home INTEGER, score_away INTEGER)")
+    db.executemany("INSERT INTO fd_matches VALUES (?, 'FINISHED', ?, 0)", [(i, i % 7) for i in range(30)])
+    scored = [{"id": f"s{i}", "league": "epl", "videos": []} for i in range(30)]
+    note.annotate(db, by_views + scored, {f"s{i}": f"fd:{i}" for i in range(30)}, {"epl"}, now=3600)
+    for games in (by_views, scored):
+        assert 2 <= sum(m.get("note") == 3 for m in games) <= 4
+        assert sum("note" in m for m in games) <= 20
+    assert all("note" not in m for i, m in enumerate(scored) if i % 7 < 3)  # 2-0 and less: under the floor
+
+
+def test_the_most_watched_of_two_equal_games_ranks_first():
+    db = sqlite3.connect(":memory:")
+    db.execute("CREATE TABLE fd_matches (id INTEGER, status TEXT, score_home INTEGER, score_away INTEGER)")
+    db.executemany("INSERT INTO fd_matches VALUES (?, 'FINISHED', 2, 2)", [(i,) for i in range(20)])
+    ms = [{"id": f"s{i}", "league": "epl", "videos": [_video("a", 100 + i)]} for i in range(20)]
+    note.annotate(db, ms, {f"s{i}": f"fd:{i}" for i in range(20)}, {"epl"}, now=3600)
+    assert ms[-1]["note"] == 3 and ms[0].get("note", 0) < ms[-1]["note"]
