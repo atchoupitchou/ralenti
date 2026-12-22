@@ -2692,6 +2692,11 @@ def structured_data(lang: str, strings: dict) -> str:
         "inLanguage": lang, "description": re.sub(r"<[^>]+>", "", strings["lead"]),
         "publisher": {"@id": "https://ralenti.app/#org"},
     }, {
+        # The site's name as search engines should print it (scope, 22 Dec 2026: « Ralenti » on the first page):
+        # "Ralenti", not the domain. Google reads the name on the root home page; the other languages say the same.
+        "@context": "https://schema.org", "@type": "WebSite", "name": "Ralenti", "alternateName": "Ralenti.app",
+        "url": url, "inLanguage": lang, "publisher": {"@id": "https://ralenti.app/#org"},
+    }, {
         "@context": "https://schema.org", "@type": "Organization", "@id": "https://ralenti.app/#org",
         "name": "Ralenti", "url": "https://ralenti.app/", "email": "contact@ralenti.app",
         "logo": "https://ralenti.app/assets/icon.svg", "sameAs": sitefoot.SAME_AS,
