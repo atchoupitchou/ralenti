@@ -193,3 +193,8 @@ commits attendent le bon de l'utilisateur.
   reste en mode titres. Lire la page depuis debian-vitry contournerait ce refus : android a posé la
   question à l'utilisateur. Avis de périmètre : non ; garder le mode titres, et demander à la LNB un
   accès ou un fichier si l'on y tient.
+- **Betclic Élite, suite (22 déc. au soir, c18619a6) :** la page est lue par forge sur omarchy,
+  puis le fichier `backend/highlights/lnb_games.json` est poussé depuis debian-vitry (cron 6 h 10).
+  Le robot de GitHub lit ce fichier : 40 matchs, journées 11 à 17. La page ne dessine pas toujours
+  les mêmes matchs (30 à 40) ; un match déjà connu reste donc dans le fichier. Mot de l'utilisateur
+  demandé à android. Pas vu : le robot lisant le fichier, les déclenchements du matin.
