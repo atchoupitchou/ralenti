@@ -1,4 +1,4 @@
-"""The Betclic Élite's games from the LNB's own site (the user, 23 Dec 2026, with the site's terms at hand: « Rien ne
+"""The Betclic Élite's games from the LNB's own site (the user, 22 Dec 2026, with the site's terms at hand: « Rien ne
 s'oppose à consulter le site et récupérer les résultats depuis un agent et un navigateur chrome »).
 
 lnb.fr's calendar page is drawn by its own script: read without a browser it is empty, and its /api/ is closed to
@@ -20,7 +20,7 @@ from zoneinfo import ZoneInfo
 URL = "https://lnb.fr/fr/calendar/betclicelite?did=1&abbrev=PROA&yid={year}&cid=317"
 EVERY = 86400
 MIN_GAMES = 8  # a page that shows fewer has not finished drawing, or changed its shape
-NAMES: dict = {}  # the page's names that our aliases would not hold (none on 23 Dec 2026)
+NAMES: dict = {}  # the page's names that our aliases would not hold (none on 22 Dec 2026)
 _MON = {m: i + 1 for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"))}
 _PARIS = ZoneInfo("Europe/Paris")
 _GAME = re.compile(r"\|J(\d+)\|([^|]+?) ?\|(?:\d+\|-\|\d+|\d\d:\d\d)\|([^|]+?) ?\|(\d{1,2}) ([A-Za-z]{3})\.? (20\d\d) ?\|(\d\d):(\d\d)\|")
