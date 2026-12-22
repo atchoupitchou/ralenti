@@ -88,7 +88,7 @@ def test_the_block_on_a_league_page(monkeypatch):
     early = [played(14, 9)] * 9 + [played(23, 20), played(23, 20)]
     assert site.played_round(early, now, 18) == 14 and 'id="classement"' in site.standings_block("ligue1", early, now)
     # On a phone the site's general rule (each table line a grid) must not reach the block
-    assert ".cl tr{display:table-row" in site.STANDINGS_CSS and "html[dir=rtl] details.cl[open]>summary em" in site.STANDINGS_CSS
+    assert ".cl tr{display:table-row" in site.STANDINGS_CSS and "html[dir=rtl] details.cl:not([open])>summary em{transform:scaleX(-1)}" in site.STANDINGS_CSS
     # A league phase waits for its tabs; every language has its words
     monkeypatch.setattr(site, "TABLES", {"ligue1": table, "ucl": table})
     assert site.standings_block("ucl", [played(6, 9)], now) == ""

@@ -1746,7 +1746,8 @@ details.old summary { display: flex; align-items: center; gap: .8rem; padding: .
 details.old summary::-webkit-details-marker { display: none; }
 details.old summary b { font: 800 1.15rem/1 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; width: 7.5rem; flex: none; }
 details.old summary span { color: var(--muted); } details.old summary em { font-style: normal; margin-left: auto; color: var(--accent-ink); transition: transform .15s; }
-details.old[open] summary em { transform: rotate(90deg); } details.old .g { margin: 0 0 .8rem; }
+details.old[open] summary em { transform: rotate(90deg); }
+/* Right to left: the chevron is kept out of the text's direction (a browser may or may not mirror « › » itself), then turned by us: « ‹ » closed, down when open */ details.old summary em { direction: ltr; unicode-bidi: isolate; display: inline-block; } html[dir=rtl] details.old:not([open]) summary em { transform: scaleX(-1); } html[dir=rtl] details.old[open] summary em { transform: rotate(90deg); } details.old .g { margin: 0 0 .8rem; }
 .olds { margin-top: 1rem; }
 .nx .late { margin: .6rem 0 0; color: var(--muted2); font-size: .9rem; }
 .teams { display: flex; gap: .35rem; flex-wrap: wrap; margin: -.4rem 0 1.2rem; }
@@ -2379,7 +2380,7 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
             parts.append(f'<details class="old" id="{anchor(label)}"{cup_of(gs)}><summary><b>{e(phase_strip(label))}</b>'
                          f'<span>{round_stats(gs, versions=False)}</span>'
                          + (f'<span class="x">{miss} {e(game_name(best_g, league=league))}</span>' if best_g else "")
-                         + f'<em aria-hidden="true">{"‹" if rtl() else "›"}</em></summary>{grid}</details>')
+                         + f'<em aria-hidden="true">›</em></summary>{grid}</details>')
     if len(rounds) >= 1 and not days:
         parts.append("</div>")
     matches = explore()
@@ -2678,7 +2679,7 @@ def cup_page(league: str, games: list[dict], ties: list[dict]) -> str:
         else:
             olds.append(f'<details class="old" id="{anchor(label)}"><summary><b>{e(label)}</b>'
                         f'<span>{date_span(gs)} · {count(gs)} · {state_word(False)}</span>'
-                        f'<em aria-hidden="true">{"‹" if rtl() else "›"}</em></summary>{grid}</details>')
+                        f'<em aria-hidden="true">›</em></summary>{grid}</details>')
     for st in reversed([st for st in stages if CUP_STAGES.index(st) <= CUP_STAGES.index(now)]):
         gs, label = rounds[st], label_of(st)
         up_g = upset(gs)
@@ -2694,7 +2695,7 @@ def cup_page(league: str, games: list[dict], ties: list[dict]) -> str:
             olds.append(f'<details class="old" id="{anchor(label)}"><summary><b>{e(label)}</b>'
                         f'<span>{round_stats(gs, versions=False)}</span>'
                         + (f'<span class="x">{e(word)} {name_dv(best_g)}</span>' if best_g else "")
-                        + f'<em aria-hidden="true">{"‹" if rtl() else "›"}</em></summary>{grid}</details>')
+                        + f'<em aria-hidden="true">›</em></summary>{grid}</details>')
     if olds:
         parts.append('<div class="olds">' + "".join(olds) + "</div>")
     if any(st == "PRELIMINARY" or st.startswith("ROUND_") for st in stages):
@@ -2799,7 +2800,7 @@ def tiered_rounds(league: str, days: dict[str, list[tuple[str, list[dict]]]]) ->
                 out.append(f'<details class="old" id="{anchor(label)}"><summary><b>{e(name)}</b>'
                            f'<span>{round_stats(gs, versions=False).split(" · ", 1)[-1]}</span>'
                            + (f'<span class="x">{miss} {e(game_name(best_g, league=league))}</span>' if best_g else "")
-                           + f'<em aria-hidden="true">{"‹" if rtl() else "›"}</em></summary>{grid}</details>')
+                           + f'<em aria-hidden="true">›</em></summary>{grid}</details>')
         out.append("</div></section>")
     return out
 
@@ -3763,7 +3764,7 @@ STANDINGS_CSS = """
 .cl>summary .lead{display:none;color:var(--ink);font-weight:600;font-size:.85rem}.cl:not([open])>summary .lead{display:inline}
 .cl>summary em{font-style:normal;margin-inline-start:auto;flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--chip-line,var(--line));display:grid;place-items:center;color:var(--accent-ink);font-size:1.25rem;line-height:1;transition:transform .15s}
 .cl>summary:hover em{background:var(--panel)}
-.cl[open]>summary em{transform:rotate(90deg)}html[dir=rtl] details.cl[open]>summary em{transform:rotate(-90deg)}
+.cl>summary em{direction:ltr;unicode-bidi:isolate}.cl[open]>summary em{transform:rotate(90deg)}html[dir=rtl] details.cl:not([open])>summary em{transform:scaleX(-1)}html[dir=rtl] details.cl[open]>summary em{transform:rotate(90deg)}
 .cl .dl{unicode-bidi:isolate;direction:ltr;display:inline-block}
 """
 
