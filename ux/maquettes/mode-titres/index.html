@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avec ou sans calendrier : comment Ralenti range les vidéos</title>
+<style>
+:root{--bg:#0A1610;--card:#111f17;--fg:#f2f5ef;--mut:#9fb0a5;--acc:#c6f432;--line:#24362b;--bad:#ff8a7a;--badbg:#2a1512}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:30px;margin:0 0 6px}h2{font-size:22px;margin:44px 0 8px}h3{font-size:16px;margin:0 0 10px}
+p{max-width:74ch;margin:8px 0}.mut{color:var(--mut)}.acc{color:var(--acc)}.bad{color:var(--bad)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--card)}
+.box.good{border-color:var(--acc)}.box.warn{border-color:var(--bad)}
+.flow{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.step{background:#0d1912;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:15px}
+.arrow{text-align:center;color:var(--mut);line-height:1}
+.vid{display:flex;gap:10px;align-items:center;background:#0d1912;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:14px}
+.vid .th{flex:0 0 64px;height:36px;border-radius:4px;background:linear-gradient(135deg,#2c4a37,#14261b);display:grid;place-items:center;font-size:16px}
+.vid small{display:block;color:var(--mut)}
+.card{border-radius:10px;padding:12px 14px;margin:8px 0;background:#18291f;border:1px solid var(--line)}
+.card .t{font-weight:700;font-size:17px}.card .d{color:var(--mut);font-size:13px}
+.card .n{font-size:13px;margin-top:4px}
+.card.ghost{background:var(--badbg);border:1px dashed var(--bad)}
+.lbl{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:1px 9px;margin-left:6px;vertical-align:2px}
+.lbl.g{background:var(--acc);color:#0A1610}.lbl.b{background:var(--bad);color:#2a1512}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 12px;font-size:14px}
+.chip.rugby{border-color:var(--acc)}
+.chip b{font-weight:600}.chip span{color:var(--mut);font-size:12px;margin-left:4px}
+table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}
+th,td{text-align:left;padding:10px;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:13px}
+.q{border:1px solid var(--acc);border-radius:12px;padding:16px 18px;margin-top:20px;background:var(--card)}
+@media(max-width:760px){.two{grid-template-columns:1fr}table,tbody,tr,td{display:block}tr:first-child{display:none}tr{border-top:1px solid var(--line);padding:8px 0}td{border:0;padding:4px 0}}
+.vid>div{min-width:0;overflow-wrap:anywhere}
+</style></head><body><main>
+
+<h1>Comment Ralenti range les vidéos en matchs</h1>
+<p class="mut">Pour ta réponse sur le bilan du périmètre, 22 déc. 2026. Ce qu'on appelait le « mode titres », c'est simplement <b>« sans calendrier »</b>, et le « mode index », c'est <b>« avec calendrier »</b>.</p>
+
+<h2>Les deux façons de faire</h2>
+<p>Chaque jour, le robot trouve des vidéos de résumés sur YouTube. Il doit dire de quel match chacune parle, pour les ranger sur une seule carte par match.</p>
+<div class="two">
+ <div class="box good"><h3>✅ Avec calendrier <span class="lbl g">25 compétitions</span></h3>
+  <p class="mut" style="margin-top:0">Ralenti connaît à l'avance les vrais matchs : qui joue qui, et quand.</p>
+  <div class="flow">
+   <div class="step">📺 Une vidéo arrive : « Galles – Nouvelle-Zélande, les temps forts »</div><div class="arrow">↓</div>
+   <div class="step">📅 Ce match est-il dans le calendrier ? Oui, samedi 14 nov.</div><div class="arrow">↓</div>
+   <div class="step">⏱ La vidéo est-elle sortie après le coup d'envoi, et moins de 7 jours après ? Oui.</div><div class="arrow">↓</div>
+   <div class="step">✅ Elle va sur la carte de ce match. Sinon, elle est mise de côté.</div>
+  </div></div>
+ <div class="box warn"><h3>⚠️ Sans calendrier <span class="lbl b">13 compétitions</span></h3>
+  <p class="mut" style="margin-top:0">Ralenti ne connaît pas les matchs. Il devine le match en lisant le titre de la vidéo.</p>
+  <div class="flow">
+   <div class="step">📺 Une vidéo arrive : « Galles – Nouvelle-Zélande, les temps forts »</div><div class="arrow">↓</div>
+   <div class="step">🔤 Le titre contient deux équipes : c'est donc un match.</div><div class="arrow">↓</div>
+   <div class="step">🗓 Quel jour ? Le jour où la vidéo est sortie, faute de mieux.</div><div class="arrow">↓</div>
+   <div class="step bad">❓ Ralenti ne peut pas savoir si ce match a vraiment eu lieu ce jour-là, ni si c'est un vieux match ou une compilation.</div>
+  </div></div>
+</div>
+
+<h2>Un vrai exemple : Galles – Nouvelle-Zélande</h2>
+<p>Le match s'est joué le samedi 14 novembre. Deux chaînes en ont publié un résumé, à trois jours d'écart :</p>
+<div class="vid"><div class="th">🏉</div><div>« Galles-Nuova Zelanda 35-28: gli highlights | Rugby Nations Championship »<small>Sky Sport Italia · samedi 14 nov., le soir du match · 6 min</small></div></div>
+<div class="vid"><div class="th">🏉</div><div>« HIGHLIGHTS | Wales v New Zealand | An EPIC encounter for the ages in Cardiff »<small>Chaîne officielle du tournoi · mardi 17 nov., trois jours après · 9 min</small></div></div>
+<div class="two">
+ <div class="box warn"><h3>Aujourd'hui, sans calendrier</h3>
+  <div class="card"><div class="t">Galles – Nouvelle-Zélande</div><div class="d">samedi 14 nov.</div><div class="n">1 vidéo : Sky Sport Italia</div></div>
+  <div class="card ghost"><div class="t">Galles – Nouvelle-Zélande <span class="lbl b">n'a pas eu lieu</span></div><div class="d">mardi 17 nov.</div><div class="n">1 vidéo : chaîne officielle</div></div>
+  <p class="mut">Deux cartes pour un seul match. La seconde annonce un match qui ne s'est pas joué ce jour-là : c'est ce que le bilan appelait un « fantôme ».</p></div>
+ <div class="box good"><h3>Avec un calendrier</h3>
+  <div class="card"><div class="t">Galles – Nouvelle-Zélande</div><div class="d">samedi 14 nov.</div><div class="n">2 vidéos : Sky Sport Italia, chaîne officielle</div></div>
+  <p class="mut">Une seule carte, à la bonne date. La vidéo du mardi la rejoint, puisqu'elle sort moins de 7 jours après le match.</p></div>
+</div>
+<p>La même chose est arrivée à quatre autres matchs de ce tournoi en novembre (Irlande – Fidji, Angleterre – Japon, Italie – Argentine…), et deux de plus sont probables. Le rugby est le seul cas que le relevé ait vu. Il ne voit pas tout, en revanche : une compilation (« les 10 plus beaux essais du Stade Toulousain contre le Racing ») ou un vieux match remis en ligne passeraient pour un match du jour, et le test ne le remarquerait pas.</p>
+
+<h2>Les compétitions de chaque côté</h2>
+<h3 class="warn">⚠️ Sans calendrier : 13 compétitions (280 matchs dans le flux de ce soir)</h3>
+<div class="chips">
+ <div class="chip rugby"><b>🏉 Nations Championship</b><span>28 · 5 cartes en trop, 2 probables</span></div>
+ <div class="chip rugby"><b>🏉 Top 14</b><span>28</span></div>
+ <div class="chip rugby"><b>🏉 Champions Cup</b><span>24</span></div>
+ <div class="chip rugby"><b>🏉 Challenge Cup</b><span>18</span></div>
+ <div class="chip rugby"><b>🏉 Tournoi des Six Nations</b><span>pas encore de match</span></div>
+ <div class="chip"><b>🏀 Betclic Élite</b><span>31</span></div>
+ <div class="chip"><b>⚽ Pro League (Belgique)</b><span>36</span></div>
+ <div class="chip"><b>⚽ Super League (Grèce)</b><span>28</span></div>
+ <div class="chip"><b>⚽ V.League 1 (Viêt Nam)</b><span>27</span></div>
+ <div class="chip"><b>⚽ Thai League 1</b><span>25</span></div>
+ <div class="chip"><b>⚽ Liga MX</b><span>23</span></div>
+ <div class="chip"><b>⚽ Liga Profesional (Argentine)</b><span>12</span></div>
+ <div class="chip"><b>⚽ Coupe d'Asie du Sud-Est</b><span>pas encore de match</span></div>
+</div>
+<p class="mut">En vert, les cinq compétitions de rugby, qu'on traiterait en premier. Le chiffre après chaque nom est son nombre de matchs dans le flux ce soir.</p>
+<h3 style="margin-top:22px">✅ Avec calendrier : déjà en place</h3>
+<div class="chips">
+ <div class="chip">⚽ Premier League</div><div class="chip">⚽ LaLiga</div><div class="chip">⚽ Serie A</div><div class="chip">⚽ Bundesliga</div><div class="chip">⚽ Ligue 1</div><div class="chip">⚽ Eredivisie</div><div class="chip">⚽ Liga Portugal</div><div class="chip">⚽ Brasileirão</div><div class="chip">⚽ Süper Lig</div><div class="chip">⚽ Saudi Pro League</div><div class="chip">⚽ J1 League</div><div class="chip">⚽ MLS</div>
+ <div class="chip">⚽ Champions League</div><div class="chip">⚽ Europa League</div><div class="chip">⚽ Conference League</div><div class="chip">⚽ Nations League</div>
+ <div class="chip">⚽ Coupe de France</div><div class="chip">⚽ Copa del Rey</div><div class="chip">⚽ Coppa Italia</div><div class="chip">⚽ DFB-Pokal</div><div class="chip">⚽ FA Cup</div><div class="chip">⚽ Carabao Cup</div>
+ <div class="chip">🏀 NBA</div><div class="chip">🏀 EuroLeague</div><div class="chip">🎾 Open d'Australie <span>(en janvier)</span></div>
+ <div class="chip">🥊 UFC, PFL, Oktagon, Cage Warriors <span>(à part : rangés par les cartes des soirées)</span></div>
+</div>
+<p class="mut">Le dernier relevé, le 22 déc., ne trouve aucune carte en trop de ce côté, sur 1 027 matchs.</p>
+
+<h2>Ce que changeraient les deux propositions</h2>
+<table>
+<tr><th></th><th>Ce qu'on fait</th><th>Ce que tu verras</th><th>Ce que ça coûte</th></tr>
+<tr><td><b class="acc">(a)</b> Un calendrier gratuit pour ces 13 compétitions</td>
+<td>Le périmètre cherche un calendrier gratuit pour chacune (Wikipédia, site de l'organisateur), rugby d'abord. Puis android les branche une à une.</td>
+<td>Plus de match en double ni de match inventé dans ces compétitions, comme dans l'exemple ci-dessus. Une vidéo dont le match n'est pas encore au calendrier attend au lieu d'apparaître tout de suite.</td>
+<td>Aucun argent, ni quota YouTube. Du travail pour le périmètre et android, compétition par compétition.</td></tr>
+<tr><td><b class="acc">(b)</b> Un relevé chaque mois</td>
+<td>Le périmètre refait chaque mois le même relevé, et à chaque nouvelle compétition : il lit le flux et la base du robot, sans rien changer.</td>
+<td>Rien dans l'appli. Le chiffre des cartes en trop par compétition est mis à jour sur la page Index de l'admin.</td>
+<td>Une lecture par mois, sans quota YouTube.</td></tr>
+</table>
+
+<div class="q"><b>La question de l'orchestre :</b> « oui aux deux » ? Avec (a), les cinq compétitions de rugby passent en premier, puis les huit autres, une à une. Rien n'est mis en ligne dans l'appli sans ton bon, compétition par compétition ou en une fois, comme tu préfères.</div>
+<p class="mut" style="margin-top:24px">Sources : bilan du périmètre (perimetre/etudes/2026-12-20-bilan-mode-index.md, relevé du 22 déc.), fantomes.json, flux public du 22 déc. au soir (1 399 matchs). Préparé par ux (t1w).</p>
+</main></body></html>
