@@ -25,7 +25,7 @@ def table(rows,head,start=1,wide=True):
     b=''
     for k,(club,z,j,g,n,p,bp,bc,*rest) in enumerate(rows,start):
         pts=3*g+n; d=bp-bc
-        b+=f'<tr><td class="n"><i class="{z}"></i>{k}</td><td class="c">{club}</td><td class="d">{j}</td>'+(f'<td class="wide d">{g}</td><td class="wide d">{n}</td><td class="wide d">{p}</td>' if wide else '')+f'<td class="d">{d:+d}</td><td class="p">{pts}</td></tr>'
+        b+=f'<tr><td class="n"><i class="{z}"></i>{k}</td><td class="c">{club}</td><td class="d"{" style=\'color:var(--ink);font-weight:700\'" if j==13 and len(rows)<20 and rows[0][2]==14 else ""}>{j}</td>'+(f'<td class="wide d">{g}</td><td class="wide d">{n}</td><td class="wide d">{p}</td>' if wide else '')+f'<td class="d">{d:+d}</td><td class="p">{pts}</td></tr>'
     return f'<table>{h}{b}</table>'
 FR=dict(club='Club',J='J',GNP=['G','N','P'],diff='+/−',pts='Pts')
 def block(title,sub,src,rows,legend,split,mark=True):
@@ -33,16 +33,16 @@ def block(title,sub,src,rows,legend,split,mark=True):
     cols=f'<div class="one">{table(rows,FR)}</div><div class="cols"><div>{table(rows[:half],FR)}</div><div>{table(rows[half:],FR,start=half+1)}</div></div>'
     lg='<div class="lg">'+''.join(f'<span><i class="{z}"></i>{t}</span>' for z,t in legend)+'</div>'
     return f'<section class="rd cl{" mk" if mark else ""}" id="classement"><div class="rh"><h2>{title}</h2><span>{sub}</span></div><p class="src">{src}</p>{cols}{lg}</section>'
-L1=[('PSG','z1',14,10,3,1,31,9),('Marseille','z1',14,9,3,2,28,13),('Lens','z1',14,9,2,3,24,13),('Monaco','z2',14,8,2,4,27,19),('Lille','z3',14,7,4,3,22,15),('Rennes','z4',14,7,3,4,25,20),('Lyon','',14,6,4,4,20,17),('Strasbourg','',14,6,3,5,19,18),('Nice','',14,5,4,5,18,19),('Toulouse','',14,5,4,5,17,17),('Lorient','',14,5,3,6,16,20),('Brest','',14,4,4,6,15,21),('Angers','',14,4,4,6,12,18),('Le Havre','',14,4,3,7,14,22),('Paris FC','',14,3,5,6,15,21),('Auxerre','z5',14,3,4,7,13,22),('Troyes','z5',14,2,5,7,12,23),('Le Mans','z5',14,2,2,10,10,30)]
+L1=[('PSG','z1',14,10,3,1,31,9),('Marseille','z1',14,9,3,2,28,13),('Lens','z1',14,9,2,3,24,13),('Monaco','z2',14,8,2,4,27,19),('Lille','z3',13,7,4,2,22,15),('Rennes','z4',14,7,3,4,25,20),('Lyon','',14,6,4,4,20,17),('Strasbourg','',14,6,3,5,19,18),('Nice','',14,5,4,5,18,19),('Toulouse','',14,5,4,5,17,17),('Lorient','',14,5,3,6,16,20),('Brest','',14,4,4,6,15,21),('Angers','',14,4,4,6,12,18),('Le Havre','',14,4,3,7,14,22),('Paris FC','',14,3,5,6,15,21),('Auxerre','z5',14,3,4,7,13,22),('Troyes','z5',14,2,5,7,12,23),('Le Mans','z5',14,2,2,10,10,30)]
 L1z=[('z1','Ligue des champions'),('z2','LdC, tour préliminaire'),('z3','Ligue Europa'),('z4','Ligue Conférence'),('z5','Barrage (16e), relégation (17e, 18e)')]
 s=open('l1-live.html').read()
 s=s.replace('<head>','<head><base href="https://ralenti.app/match/">',1).replace('</head>',CSS+'</head>',1)
-blk=block('Classement','après la 14e journée','Source : Wikipédia, mis à jour le 14 déc. · chiffres de la maquette inventés',L1,L1z,9)
+blk=block('Classement','après la 14e journée','Source : <a href="#" style="color:inherit">Wikipédia</a> (CC BY-SA), mis à jour le 13 déc. · chiffres de la maquette inventés',L1,L1z,9)
 assert s.count('<div class="olds">')==1
 open('l1.html','w').write(s.replace('<div class="olds">',blk+'<div class="olds">'))
 # stale state
 L1r=[(r[0],r[1],13,*r[3:]) for r in L1]
-blk2=block('Classement','après la 13e journée','La 14e journée n’y est pas encore · Source : Wikipédia, mis à jour le 7 déc.',L1r,L1z,9)
+blk2=block('Classement','après la 13e journée','La 14e journée n’y est pas encore · Source : <a href="#" style="color:inherit">Wikipédia</a> (CC BY-SA), mis à jour le 7 déc.',L1r,L1z,9)
 open('l1-retard.html','w').write(s.replace('<div class="olds">',blk2+'<div class="olds">'))
 # UCL league phase, 36 clubs
 import random;random.seed(4)
@@ -56,6 +56,6 @@ for k,c in enumerate(clubs):
 rows.sort(key=lambda r:(-(3*r[3]+r[4]),-(r[6]-r[7])))
 rows=[(r[0],'z1' if i<8 else ('z3' if i<24 else 'z5'),*r[2:]) for i,r in enumerate(rows)]
 u=open('ucl-live.html').read().replace('<head>','<head><base href="https://ralenti.app/match/">',1).replace('</head>',CSS+'</head>',1)
-ub=block('Phase de ligue : classement','après la 6e journée sur 8','Source : Wikipédia, mis à jour le 11 déc. · chiffres de la maquette inventés',rows,[('z1','1 à 8 : huitièmes de finale'),('z3','9 à 24 : barrages'),('z5','25 à 36 : éliminés')],18)
+ub=block('Phase de ligue : classement','après la 6e journée sur 8','Source : <a href="#" style="color:inherit">Wikipédia</a> (CC BY-SA), mis à jour le 11 déc. · chiffres de la maquette inventés',rows,[('z1','1 à 8 : huitièmes de finale'),('z3','9 à 24 : barrages'),('z5','25 à 36 : éliminés')],18)
 i=u.find('<div class="olds">'); assert i>0
 open('ucl.html','w').write(u[:i]+ub+u[i:])
