@@ -198,3 +198,8 @@ commits attendent le bon de l'utilisateur.
   Le robot de GitHub lit ce fichier : 40 matchs, journées 11 à 17. La page ne dessine pas toujours
   les mêmes matchs (30 à 40) ; un match déjà connu reste donc dans le fichier. Mot de l'utilisateur
   demandé à android. Pas vu : le robot lisant le fichier, les déclenchements du matin.
+- **Décision de l'utilisateur (22 déc. 2026, en direct à orchestre, relayée mot pour mot) :**
+  « je suis pas en centre de données. on va demander à forge d'aller récupérer les résultats de
+  matchs le lendemain sur chrome. tu as déjà la liste des matchs passés et du calendrier. on reste
+  en mode index ». Seule omarchy (forge) lit lnb.fr, une fois par jour. debian-vitry prend la page
+  chez forge et pousse le fichier. L'avis contraire de périmètre est dépassé.
