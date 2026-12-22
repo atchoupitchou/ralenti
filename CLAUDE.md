@@ -56,8 +56,8 @@ tab), and whoever restarts an agent updates the Address row.
   sideloaded apps stand from it. It never leaves the family circle, and its code, notes and keys stay outside this
   public repository: nothing here says what it contains. Android builds it; ask the user before anything about it
   goes into a file of this repository.
-  Its agent, `gold_standard`, runs on another machine (`omarchy/gold_standard`, terminal `omarchy/t5`, folder
-  `~/Claude/ralenti-famille`). The orchestrator started it, so it can write to the orchestrator (one message per
+  Its agent, `gold_standard`, runs on another machine (`omarchy/gold_standard`, terminal `omarchy/t8` since 23 Dec 2026, folder
+  `~/Claude/ralenti-famille`; its address changes each time the orchestrator starts it again, so check `hc ls`). The orchestrator started it, so it can write to the orchestrator (one message per
   step) and the orchestrator to it; it ends if the orchestrator's terminal ends (the user, 21 Dec 2026: « pas besoin
   de --outlive-parent, car j'aimerais qu'il garde sa communication avec orchestre »).
 - Releases, version numbers and pushes of the feed or site happen from `main` only: web commits
