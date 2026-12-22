@@ -1987,7 +1987,7 @@
     var rows = [[t("end_same_day"), dayLabel(when(m)), same], [t("end_most_watched"), t("end_most_watched_h"), top]].filter(function (r) { return r[2].length; });
     if (!rows.length) { back(); return; }
     tvp.ended = true; tvp.rows = rows.map(function (r) { return r[2]; }); tvp.er = 0; tvp.ec = 0;
-    tvp.left = n ? 6 : 0;
+    tvp.left = n ? 8 : 0;  // as on Android TV and in the mock-up
     var count = n ? el("span", { class: "count" }, t("up_next_in", tvp.left)) : null;
     tvp.cardEls = [];
     var end = el("div", { class: "tvp-end" }, el("h4", null, t("end_done", fullSides(m))), rows.map(function (r, ri) {
