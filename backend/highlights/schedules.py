@@ -39,14 +39,14 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-from . import catalog, cups, lnb, mma, nhl as nhl_pages, rugby
+from . import catalog, cups, lnb, mma, nhl as nhl_pages, proleague, rugby
 from .matches import EXT_PAGES, ensure_schema, team_key
 
 log = logging.getLogger(__name__)
 
 FETCH_EVERY = 3600
 # The J.League's site: once a day is plenty; Wikipedia's draws at each run; the NFL's season whole, four times a day
-EVERY = {"j1": 86400, "thaileague": 86400, "betclicelite": lnb.EVERY, "ao": 900, "nfl": 6 * 3600, "nhl": nhl_pages.EVERY, **{lg: rugby.EVERY for lg in rugby.PAGES}}
+EVERY = {"j1": 86400, "thaileague": 86400, "betclicelite": lnb.EVERY, "proleague": proleague.EVERY, "ao": 900, "nfl": 6 * 3600, "nhl": nhl_pages.EVERY, **{lg: rugby.EVERY for lg in rugby.PAGES}}
 # Scores kept although the league has no match page yet (matches.EXT_PAGES): they wait for the pages (the feed has none).
 SCORES_KEPT = {"nhl", "nfl"}
 UA = "ralenti-crawler (+https://ralenti.app)"  # Wikipedia asks for a way to reach us
@@ -608,6 +608,10 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
     jobs["j1"] = lambda: j1(nowdt)
     jobs["superlig"] = lambda: superlig(nowdt)
     jobs["thaileague"] = lambda: thaileague(nowdt)
+    # proleague.be: its calendar page twice a day, the round's nine game pages once a day
+    pages_read = db.execute("SELECT v FROM meta WHERE k='ext_pages:proleague'").fetchone()
+    belgian_pages = not pages_read or now - int(pages_read[0]) >= proleague.PAGES_EVERY
+    jobs["proleague"] = lambda: proleague.games(nowdt, belgian_pages)
     if lnb.chrome():  # the LNB's calendar page needs a browser: the runner's Chrome, once a day
         jobs["betclicelite"] = lambda: lnb.games(nowdt)
     if ao_active(nowdt):
@@ -692,6 +696,8 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
         if missed:
             log.warning("schedule %s: teams not recognized: %s", league, ", ".join(sorted(missed)))
         db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (f"ext_fetched:{league}", str(now)))
+        if league == "proleague" and belgian_pages:
+            db.execute("INSERT OR REPLACE INTO meta VALUES ('ext_pages:proleague', ?)", (str(now),))
         if league == "nba" and back >= 82:
             db.execute("INSERT OR REPLACE INTO meta VALUES ('ext_whole:nba', ?)", (str(now),))
         if league == "nba" and back > (nowdt - nba_season(nowdt)).days:

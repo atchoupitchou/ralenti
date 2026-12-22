@@ -102,14 +102,14 @@ _FOOTBALL_LEAGUES = {lg["key"] for lg in LEAGUES
 # Rugby since 22 Dec 2026 (rugby.py: Wikipedia's pages of each edition; the user: « Mise en place du mode index pour
 # toutes les compétitions en cours »).
 INDEX_LEAGUES = {"uel", "uecl", "unl", "euroleague", "mls", "saudi", "j1", "superlig", "nba", "nfl", "ao", *cups.CUPS,
-                 *rugby.PAGES, "thaileague", "betclicelite"}
+                 *rugby.PAGES, "thaileague", "betclicelite", "proleague"}
 # Lists written by hand (Wikipedia's pages, rugby.PAGES): a round not dated yet, a final phase not drawn yet are not
 # in them. Past the list's last game a video is no ghost: the league makes its games from the titles again until
 # the page is written (fixtures()'s (league, PAST_END) -> the last kick-off).
 PAST_END = "end"
 # The Betclic Élite's list is the window its site shows around today (lnb.py), kept day after day: before its first
 # game too, the titles make the games (fixtures()'s (league, BEFORE) -> the first kick-off).
-WINDOWED = {"betclicelite"}
+WINDOWED = {"betclicelite", "proleague"}  # and the Pro League's: its site's round of the day (proleague.py)
 BEFORE = "start"
 # The leagues read at football-data.org, in index mode since 20 Dec 2026 with the schedule already kept for the
 # match pages (fd_matches): the titles alone made 18 games that never were there — basketball's Liga Endesa taken

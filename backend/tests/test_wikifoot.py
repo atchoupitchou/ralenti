@@ -170,3 +170,55 @@ def test_the_betclic_elite_is_read_in_the_page_a_browser_draws(monkeypatch):
     assert schedules.fetch(db, now + 86400) == 0 and schedules.fetch(db, now + 86400 + 900) == 0
     assert int(db.execute("SELECT v FROM meta WHERE k='ext_fetched:betclicelite'").fetchone()[0]) == now + 3600
     assert db.execute("SELECT COUNT(*) FROM ext_matches WHERE league='betclicelite'").fetchone()[0] == 30
+
+
+def test_the_pro_league_is_read_on_its_calendar_page_then_on_its_game_pages(monkeypatch):
+    from highlights import proleague
+    asked = []
+
+    def site(url):
+        asked.append(url)
+        if url == proleague.CALENDAR:
+            return (HERE / "proleague-kalender.html").read_text()
+        if url.endswith("-737"):
+            return (HERE / "proleague-wedstrijd-737.html").read_text()
+        raise OSError("not kept for the tests")
+
+    got = {g[0]: g for g in proleague.games(NOW, False, site)}
+    assert len(got) == 9 and asked == [proleague.CALENDAR]  # the round being played, one page
+    assert got["737"][1:4] == (at(2026, 12, 26, 17, 15), 16, None) and got["737"][4:] == (["OHL", "oh-leuven"], ["WES", "kvc-westerlo"])
+    assert got["731"][5] == ["STV", "stvv"] and all(g[4][0] and g[5][0] for g in got.values())
+    # With the game pages: both clubs' last five games, this season's only (the page also names older meetings)
+    more = {g[0]: g for g in proleague.games(NOW, True, site)}
+    assert len(asked) == 1 + 10 and len(more) == 19 and more["737"] == got["737"]
+    assert more["715"][1:3] == (at(2026, 12, 13, 15, 0), 14) and "80" not in more  # 80: Westerlo – OH Leuven, 2025-26
+    assert proleague.allowed(proleague.CALENDAR) and not any(  # robots.txt: never
+        proleague.allowed(proleague.SITE + bad) for bad in ("/api/x", "/preview/x", "/_next/x"))
+    assert not proleague.allowed("https://example.org/jpl-kalender")
+    try:
+        proleague.games(NOW, False, lambda url: "<html>another shape</html>")
+        assert False
+    except ValueError:
+        pass
+    # Stored twice a day, the game pages once; a game moved keeps its row (the site's own number)
+    db = _feed_db()
+    for name in ("uefa", "euroleague", "mls", "saudi", "j1", "superlig"):
+        monkeypatch.setattr(schedules, name, lambda *a, **k: [])
+    monkeypatch.setattr(schedules.cups, "games", lambda *a, **k: [])
+    monkeypatch.setattr(schedules.mma, "games", lambda *a, **k: [])
+    monkeypatch.setattr(schedules.nhl_pages, "games", lambda *a, **k: [])
+    monkeypatch.setattr(schedules, "ao_active", lambda now: False)
+    monkeypatch.setattr(schedules, "_balldontlie_key", lambda: None)
+    monkeypatch.setattr(proleague, "get", site)
+    now, asked[:] = int(NOW.timestamp()), []
+    assert schedules.fetch(db, now) == 19 and len(asked) == 10
+    assert schedules.fetch(db, now + 3600) == 0 and len(asked) == 10
+    assert schedules.fetch(db, now + 12 * 3600) == 9 and len(asked) == 11  # the calendar page alone
+    assert schedules.fetch(db, now + 24 * 3600) == 19 and len(asked) == 21
+    assert db.execute("SELECT COUNT(*) FROM ext_matches WHERE league='proleague'").fetchone()[0] == 19
+    assert tuple(db.execute("SELECT home_key, away_key, matchday, kickoff FROM ext_matches WHERE id='proleague:737'").fetchone()) \
+        == ("OHL", "WES", 16, at(2026, 12, 26, 17, 15))
+    index = build.fixtures(db)
+    assert index["proleague", build.BEFORE] == at(2026, 11, 7, 15, 0) and index["proleague", build.PAST_END] == at(2026, 12, 27, 18, 15)
+    assert build.fixture_of(index, "proleague", ("WES", "CLB"), at(2026, 12, 13, 18, 0)) == ("proleague:715", at(2026, 12, 13, 15, 0), "CLB")
+    assert build.fixture_of(index, "proleague", ("WES", "CLB"), at(2026, 12, 13, 14, 0)) is None  # before the kick-off
