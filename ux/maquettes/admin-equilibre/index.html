@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin : équilibre des blocs</title>
+<meta name="claude:search" content="Revue de mise en page de l'admin de Ralenti : blocs de hauteurs inégales et espaces perdus dans la feuille de route, le robot, l'index des matchs et la porte ; schémas avant et après, avec une règle commune et une question.">
+<style>
+:root{color-scheme:light;--fg:#1c2420;--mut:#66706a;--line:#dfe3df;--card:#fff;--bg:#f6f7f4;--acc:#6f9a0c;--red:#fbe9e9;--gap:#f3d7a6}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px)}
+h1{font-size:clamp(26px,4vw,36px);margin:0 0 8px}h2{font-size:22px;margin:44px 0 6px}p,li{max-width:72ch}.mut{color:var(--mut)}
+.q{border-left:4px solid var(--acc);background:#fff;padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:12px}@media(max-width:760px){.pair{grid-template-columns:minmax(0,1fr)}}
+.pair>div>b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:6px}
+.sk{position:relative;background:#eceee9;border-radius:8px;padding:8px;display:grid;gap:6px;align-items:start}
+.bx{background:var(--card);border:1px solid var(--line);border-radius:6px;font-size:12px;padding:6px 8px;color:var(--mut);overflow:hidden}
+.bx.r{background:var(--red)}.gp{background:repeating-linear-gradient(45deg,var(--gap) 0 6px,#fff3dc 6px 12px);border-radius:6px;font-size:11.5px;color:#8a5a00;padding:4px 8px;display:flex;align-items:center}
+.st{align-items:stretch}
+small.k{display:inline-block;width:12px;height:12px;border-radius:3px;background:repeating-linear-gradient(45deg,var(--gap) 0 3px,#fff3dc 3px 6px);vertical-align:-1px}
+</style></head><body><div class="w">
+<h1>Admin : équilibre des blocs</h1>
+<p class="mut">Relevé le 22 déc. à 3 h 05 sur la page telle qu'elle est construite, à 1440 px et sur téléphone. Les hauteurs sont mesurées ; <small class="k"></small> = espace perdu.</p>
+<div class="q"><b>Une règle pour toute la page :</b> les cartes d'une même rangée ont la même hauteur, et quand une colonne finit plus tôt, le bloc suivant y monte au lieu d'ouvrir une nouvelle rangée. Rien n'est ajouté ; on retire seulement les trois petites tuiles de l'index, dont les chiffres passent dans le titre de leur tableau.</div>
+
+<h2>1. Feuille de route : 274 px à gauche, 639 à droite</h2>
+<p>« En retard » s'arrête au tiers, la frise des objectifs descend seule. Mieux : « En retard » sur toute la largeur, ses quatre lignes en deux colonnes ; puis la frise sur toute la largeur, un mois par colonne (décembre · janvier · février).</p>
+<div class="pair"><div><b>Aujourd'hui</b><div class="sk" style="grid-template-columns:1fr 1fr"><div style="display:grid;gap:6px"><div class="bx r" style="height:80px">En retard · 4</div><div class="gp" style="height:104px">365 px perdus</div></div><div class="bx" style="height:190px">Prochains objectifs : déc., janv., févr. l'un sous l'autre</div></div></div>
+<div><b>Proposé</b><div class="sk"><div class="bx r" style="height:44px">En retard · 4 &nbsp;— deux colonnes de deux</div><div class="sk" style="grid-template-columns:repeat(3,1fr);padding:0;background:none"><div class="bx" style="height:96px">Décembre · 3</div><div class="bx" style="height:96px">Janvier · 4</div><div class="bx" style="height:96px">Février · 1<br><br>6 plus tard · 20 en cours · 35 sans date</div></div></div></div></div>
+
+<h2>2. Robot : quatre cartes de 152, 275, 152 et 191 px</h2>
+<p>Les bas sont en escalier. Les cartes prennent la hauteur de la plus haute ; la note « 1 passage long… » de la durée passe sur une ligne, ce qui ramène la rangée vers 220 px.</p>
+<div class="pair"><div><b>Aujourd'hui</b><div class="sk" style="grid-template-columns:repeat(4,1fr)"><div class="bx" style="height:60px">Quota</div><div class="bx" style="height:110px">Durée</div><div class="bx" style="height:60px">Taille</div><div class="bx" style="height:76px">Échecs</div></div></div>
+<div><b>Proposé</b><div class="sk st" style="grid-template-columns:repeat(4,1fr)"><div class="bx" style="height:88px">Quota</div><div class="bx">Durée</div><div class="bx">Taille</div><div class="bx">Échecs</div></div></div></div>
+
+<h2>3. Index des matchs : le plus déséquilibré</h2>
+<p>Trois tuiles dans une grille de quatre laissent 318 px vides (sur téléphone, la troisième tuile reste seule sur sa ligne). Dessous, « Mode index » fait 566 px et « Sans calendrier » 190 : la colonne de droite est vide sur 376 px, pendant que « Cartes des soirées » ouvre une rangée à gauche.<br>Mieux : retirer les tuiles et mettre leurs chiffres dans le titre des tableaux (« Mode index · 25 compétitions · 0 fantôme ») ; à droite, sous « Sans calendrier », monter « Cartes des soirées » puis « Croisement des sources ». Les deux colonnes finissent à peu près ensemble ; « Vidéos encore écartées » reste sur toute la largeur.</p>
+<div class="pair"><div><b>Aujourd'hui</b><div class="sk"><div class="sk" style="grid-template-columns:repeat(4,1fr);padding:0;background:none"><div class="bx" style="height:34px">25</div><div class="bx" style="height:34px">13</div><div class="bx" style="height:34px">4</div><div class="gp" style="height:34px">vide</div></div><div class="sk" style="grid-template-columns:1fr 1fr;padding:0;background:none"><div style="display:grid;gap:6px"><div class="bx" style="height:170px">Mode index</div><div class="bx" style="height:34px">Cartes des soirées</div></div><div style="display:grid;gap:6px"><div class="bx" style="height:58px">Sans calendrier</div><div class="gp" style="height:146px">376 px perdus</div></div></div><div class="bx" style="height:40px">Croisement des sources</div><div class="bx" style="height:50px">Vidéos encore écartées</div></div></div>
+<div><b>Proposé</b><div class="sk"><div class="sk" style="grid-template-columns:1fr 1fr;padding:0;background:none"><div class="bx" style="height:170px">Mode index · 25 · 0 fantôme</div><div style="display:grid;gap:6px"><div class="bx" style="height:58px">Sans calendrier · 13 · 5 fantômes</div><div class="bx" style="height:40px">Cartes des soirées · 4</div><div class="bx" style="height:60px">Croisement des sources</div></div></div><div class="bx" style="height:50px">Vidéos encore écartées</div></div></div></div>
+
+<h2>4. Les petites</h2>
+<ul>
+<li><b>Audience</b>, la rangée « D'où · Par où · Pages les plus vues » : la troisième a une ligne de plus ; même hauteur pour les trois.</li>
+<li><b>Porte</b> : les deux cartes à la même hauteur.</li>
+<li><b>Grand écran</b> (1920 px) : la page garde sa largeur de lecture, c'est voulu ; je n'y touche pas.</li>
+</ul>
+</div></body></html>
