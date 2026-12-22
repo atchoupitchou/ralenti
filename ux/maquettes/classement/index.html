@@ -26,7 +26,7 @@ table.t{border-collapse:collapse;margin:10px 0;font-size:14.5px}table.t td,table
 <h2>1. Ligue 1 : le cas simple</h2>
 <p>Le bloc « Classement » se place <b>sous la journée ouverte, au-dessus des journées repliées</b>. Ce qu'on vient voir (les résumés de la dernière journée) reste en haut ; le classement répond juste après à « et donc, ça donne quoi ? ».</p>
 <ul>
-<li>Colonnes : rang, club (lien vers sa page club), J, G N P (ordinateur seulement), +/−, Pts. Le téléphone garde J, +/−, Pts.</li>
+<li>Colonnes : rang, club (lien vers sa page club), J, G N P (ordinateur, choix de l'utilisateur), +/−, Pts. Le téléphone garde J, +/−, Pts.</li>
 <li>Zones (Ligue des champions, Europa, relégation…) en barre fine à gauche, avec légende : pas de fond coloré sur la ligne.</li>
 <li>Sous le titre : « après la 14e journée », déduit des matchs joués par la plupart des clubs (Wikipédia ne l'écrit pas). Un club avec un match en retard le montre dans sa colonne J, en gras (Lille, 13).</li>
 <li>Ligne source : « Source : Wikipédia (CC BY-SA) » avec lien, et la date « update » de la table. La licence oblige à la citer (étude du périmètre, 8094ab1e).</li>
@@ -34,7 +34,14 @@ table.t{border-collapse:collapse;margin:10px 0;font-size:14.5px}table.t td,table
 <div class="row"><figure><img src="img/l1-1280.png" alt="Ligue 1 sur ordinateur, thème clair"><figcaption>Ordinateur, clair : deux colonnes de 9 clubs</figcaption></figure><figure><img src="img/l1-390.png" alt="Ligue 1 sur téléphone"><figcaption>Téléphone : une colonne, J +/− Pts</figcaption></figure></div>
 <figure class="wide1" style="margin-top:14px"><img src="img/l1-1280-sombre.png" alt="Ligue 1 sur ordinateur, thème sombre"><figcaption>Thème sombre : mêmes variables que le site, rien de nouveau à dessiner</figcaption></figure>
 
-<h2>2. Source en retard ou absente</h2>
+<h2>2. Réduire le bloc</h2>
+<p>Décision de l'utilisateur (22 déc.) : le bloc se réduit par un clic sur un chevron dans sa barre. Toute la barre est cliquable ; le chevron rond, à droite, montre que c'est possible (› fermé, ⌄ ouvert, comme les journées repliées juste dessous). Réduit, la barre garde une ligne : « après la 14e journée · En tête : PSG, 33 pts ».</p>
+<ul><li><b>Ouvert par défaut.</b></li>
+<li><b>Le choix est retenu</b> dans le navigateur (stockage local), pour toutes les compétitions : qui réduit le classement de la Ligue 1 le trouve réduit aussi sur la Liga. Un seul réglage, rien d'autre à apprendre.</li>
+<li>Sans JavaScript, le bloc s'ouvre et se ferme quand même (élément « details » natif), il ne retient simplement pas le choix.</li>
+<li>Conférences (NBA, NHL, NFL) : la ligne réduite donne les deux premiers, « En tête : Thunder (Ouest), Cavaliers (Est) ».</li></ul>
+<div class="row"><figure><img src="img/l1-reduit-1280.png" alt="Bloc réduit sur ordinateur"><figcaption>Réduit, ordinateur</figcaption></figure><figure><img src="img/l1-reduit-390.png" alt="Bloc réduit sur téléphone"><figcaption>Réduit, téléphone</figcaption></figure></div>
+<h2>3. Source en retard ou absente</h2>
 <p>Le classement vient d'une source extérieure, jamais calculé par nous (un résultat manquant fausserait tout). Trois états :</p>
 <table class="t"><tr><th>État</th><th>Ce que la page montre</th></tr>
 <tr><td>À jour (dernière journée comprise)</td><td>« après la 14e journée » + source, date</td></tr>
@@ -42,11 +49,11 @@ table.t{border-collapse:collapse;margin:10px 0;font-size:14.5px}table.t td,table
 <tr><td>Deux journées ou plus, ou pas de source</td><td><b>Pas de bloc.</b> La page redevient celle d'aujourd'hui</td></tr></table>
 <div class="row"><figure><img src="img/l1-retard-390.png" alt="Classement en retard d'une journée sur téléphone"><figcaption>Une journée de retard, téléphone</figcaption></figure><div></div></div>
 
-<h2>3. Ligue des champions : phase de ligue, puis tableau</h2>
+<h2>4. Ligue des champions : phase de ligue, puis tableau</h2>
 <p>Pendant la phase de ligue, le même bloc avec 36 clubs (deux colonnes de 18) et trois zones : 1–8 huitièmes, 9–24 barrages, 25–36 éliminés. Dès les barrages, le bloc devient deux onglets <b>« Phase de ligue · Tableau final »</b>, le tableau étant celui de la maquette des coupes déjà validée (19 déc., <a href="https://claude.ai/artifact/N96HCW7gH8FUtemdcFsMr5" style="color:var(--acc)">maquette coupes</a>), ouvert par défaut.</p>
 <figure class="wide1"><img src="img/ucl-1280.png" alt="Ligue des champions, classement de la phase de ligue"><figcaption>Ligue des champions, après la 6e journée sur 8</figcaption></figure>
 
-<h2>4. Les autres cas</h2>
+<h2>5. Les autres cas</h2>
 <table class="t"><tr><th>Compétition</th><th>Bloc</th></tr>
 <tr><td>Championnats (foot, rugby, basket européen, hand…)</td><td>Classement comme la Ligue 1 ; zones selon la ligue</td></tr>
 <tr><td>Coupes nationales</td><td>Le « Tableau final » déjà validé, rien de neuf</td></tr>
@@ -56,13 +63,14 @@ table.t{border-collapse:collapse;margin:10px 0;font-size:14.5px}table.t td,table
 <tr><td>Tennis, MMA</td><td>Rien : leurs pages restent comme elles sont</td></tr>
 <tr><td>Tournois courts (Six Nations, coupes d'Asie)</td><td>Classement du tournoi s'il a une source, sinon rien</td></tr></table>
 
-<h2>5. Langues</h2>
-<p>Seuls les en-têtes de colonnes et la ligne « après la Ne journée » se traduisent, avec les abréviations de chaque pays : J/Pts en français, P/Pts en anglais, Sp./Pkt. en allemand, PJ/Pts en espagnol, G/Pti en italien, 試合/勝点 en japonais, لعب/نقاط en arabe (tableau en miroir, rang à droite). Le chiffre +/− reste en chiffres latins comme les scores des pages.</p>
-
-<h2>6. Et les applis ?</h2>
+<h2>6. Quinze langues</h2>
+<p>Le texte à traduire, pour les 15 langues des pages de match. Les mots « journée » existent déjà dans les tables des pages de match : on les reprend tels quels, pour que « après la 14e journée » dise la même chose que l'onglet « Journée 14 ». Le téléphone n'affiche que la 1re colonne de la liste J G N P (J). Pas de relecture par un locuteur natif, comme pour les pages de match.</p>
+<div style="overflow-x:auto"><table class="t" style="font-size:13px"><tr><th>Langue</th><th>Titre</th><th>Sous-titre</th><th>Club</th><th>J G N P</th><th>+/−</th><th>Pts</th><th>Réduit</th><th>Source</th><th>Chevron (lecteur d'écran)</th></tr><tr><td>fr</td><td>Classement</td><td>après la 14e journée</td><td>Club</td><td>J · G · N · P</td><td>+/−</td><td>Pts</td><td>En tête : PSG, 33 pts</td><td>Source : Wikipédia (CC BY-SA), mis à jour le 13 déc.</td><td>Réduire ou afficher le classement</td></tr><tr><td>en</td><td>Standings</td><td>after matchday 14</td><td>Club</td><td>P · W · D · L</td><td>+/−</td><td>Pts</td><td>Leader: PSG, 33 pts</td><td>Source: Wikipedia (CC BY-SA), updated 13 Dec</td><td>Hide or show the standings</td></tr><tr><td>de</td><td>Tabelle</td><td>nach dem 14. Spieltag</td><td>Verein</td><td>Sp. · S · U · N</td><td>+/−</td><td>Pkt.</td><td>Spitze: PSG, 33 Pkt.</td><td>Quelle: Wikipedia (CC BY-SA), Stand 13. Dez.</td><td>Tabelle aus- oder einblenden</td></tr><tr><td>es</td><td>Clasificación</td><td>tras la jornada 14</td><td>Club</td><td>PJ · G · E · P</td><td>+/−</td><td>Pts</td><td>Líder: PSG, 33 pts</td><td>Fuente: Wikipedia (CC BY-SA), actualizado el 13 dic.</td><td>Ocultar o mostrar la clasificación</td></tr><tr><td>it</td><td>Classifica</td><td>dopo la 14ª giornata</td><td>Squadra</td><td>G · V · N · P</td><td>+/−</td><td>Pt</td><td>In testa: PSG, 33 pt</td><td>Fonte: Wikipedia (CC BY-SA), aggiornata al 13 dic.</td><td>Nascondi o mostra la classifica</td></tr><tr><td>pt</td><td>Classificação</td><td>após a 14.ª jornada</td><td>Clube</td><td>J · V · E · D</td><td>+/−</td><td>Pts</td><td>Líder: PSG, 33 pts</td><td>Fonte: Wikipédia (CC BY-SA), atualizada a 13 dez.</td><td>Ocultar ou mostrar a classificação</td></tr><tr><td>pt-BR</td><td>Classificação</td><td>após a 14ª rodada</td><td>Clube</td><td>J · V · E · D</td><td>SG</td><td>Pts</td><td>Líder: PSG, 33 pts</td><td>Fonte: Wikipédia (CC BY-SA), atualizada em 13 dez.</td><td>Ocultar ou mostrar a classificação</td></tr><tr><td>nl</td><td>Stand</td><td>na speelronde 14</td><td>Club</td><td>GS · W · G · V</td><td>+/−</td><td>Ptn</td><td>Koploper: PSG, 33 ptn</td><td>Bron: Wikipedia (CC BY-SA), bijgewerkt 13 dec.</td><td>Stand verbergen of tonen</td></tr><tr><td>el</td><td>Βαθμολογία</td><td>μετά την 14η αγωνιστική</td><td>Ομάδα</td><td>Αγ · Ν · Ι · Η</td><td>+/−</td><td>Βαθ.</td><td>Πρώτη: PSG, 33 βαθ.</td><td>Πηγή: Wikipedia (CC BY-SA), ενημέρωση 13 Δεκ.</td><td>Απόκρυψη ή εμφάνιση βαθμολογίας</td></tr><tr><td>tr</td><td>Puan durumu</td><td>14. haftadan sonra</td><td>Takım</td><td>O · G · B · M</td><td>+/−</td><td>P</td><td>Lider: PSG, 33 puan</td><td>Kaynak: Vikipedi (CC BY-SA), 13 Ara. güncellemesi</td><td>Puan durumunu gizle veya göster</td></tr><tr><td>ja</td><td>順位表</td><td>第14節終了時点</td><td>クラブ</td><td>試合 · 勝 · 分 · 敗</td><td>得失</td><td>勝点</td><td>首位：PSG（勝点33）</td><td>出典：ウィキペディア（CC BY-SA）、12月13日更新</td><td>順位表を閉じる・開く</td></tr><tr><td>th</td><td>ตารางคะแนน</td><td>หลังนัดที่ 14</td><td>สโมสร</td><td>แข่ง · ชนะ · เสมอ · แพ้</td><td>+/−</td><td>แต้ม</td><td>จ่าฝูง: PSG 33 แต้ม</td><td>ที่มา: วิกิพีเดีย (CC BY-SA) อัปเดต 13 ธ.ค.</td><td>ซ่อนหรือแสดงตารางคะแนน</td></tr><tr><td>vi</td><td>Bảng xếp hạng</td><td>sau vòng 14</td><td>CLB</td><td>Tr · T · H · B</td><td>HS</td><td>Đ</td><td>Dẫn đầu: PSG, 33 điểm</td><td>Nguồn: Wikipedia (CC BY-SA), cập nhật 13/12</td><td>Ẩn hoặc hiện bảng xếp hạng</td></tr><tr><td dir=rtl>ar</td><td dir=rtl>الترتيب</td><td dir=rtl>بعد الجولة 14</td><td dir=rtl>النادي</td><td dir=rtl>لعب · فاز · تعادل · خسر</td><td dir=rtl>الفارق</td><td dir=rtl>نقاط</td><td dir=rtl>المتصدر: PSG، 33 نقطة</td><td dir=rtl>المصدر: ويكيبيديا (CC BY-SA)، آخر تحديث 13 ديسمبر</td><td dir=rtl>إخفاء الترتيب أو إظهاره</td></tr><tr><td>zh-Hant</td><td>積分榜</td><td>第14輪後</td><td>球隊</td><td>賽 · 勝 · 和 · 負</td><td>得失球</td><td>積分</td><td>榜首：PSG，33分</td><td>來源：維基百科（CC BY-SA），12月13日更新</td><td>收起或展開積分榜</td></tr></table></div>
+<p>En arabe, le tableau est en miroir (rang et barre de zone à droite, chevron à gauche) et les écarts « +22 » restent lisibles grâce à un isolement de gauche à droite :</p>
+<figure class="wide1"><img src="img/l1-ar-1280-sombre.png" alt="Classement en arabe sur ordinateur, thème sombre"><figcaption>Arabe, ordinateur, sombre</figcaption></figure>
+<div class="row" style="margin-top:14px"><figure><img src="img/l1-ar-390.png" alt="Classement en arabe sur téléphone"><figcaption>Arabe, téléphone</figcaption></figure><div></div></div>
+<h2>7. Et les applis ?</h2>
 <p>Recommandé : <b>pas de classement dans les applis</b> (Android TV, /tv, /web). Les cartes des applis cachent les scores ; un classement les dévoilerait. C'est la même règle que pour les coupes (« Pas de tableau dans l'appli »). Les pages de compétition montrent déjà les scores, donc le bloc n'y dévoile rien de plus.</p>
 
-<div class="q"><b>À trancher</b> (commentez directement sur la page) :
-<ul><li>Place : <b>sous la journée ouverte</b> (recommandé), ou tout en haut avant les journées, ou dans un onglet « Classement » à côté des onglets de journées ?</li>
-<li>Ordinateur : G N P gardés, ou seulement J +/− Pts comme sur téléphone ?</li></ul></div>
+<div class="q"><b>Décidé par l'utilisateur, 22 déc.</b> : « b : le bloc en dessous de la journée affichée. possibilité de le réduire via un clic sur chevron dans la barre "classement", oui affichage G N P sur ordinateur. »</div>
 </main></body></html>
