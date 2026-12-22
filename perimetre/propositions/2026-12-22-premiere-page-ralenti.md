@@ -64,3 +64,11 @@ la ligne entre dans l'étude « Chances de réussite » de l'admin.
 Organization à l'accueil ; ux (t1w) maquette le nom dans le titre de l'accueil, l'utilisateur
 choisit, web construit. Confié à web et ux, orchestre (t1z) prévenu. Presse, annuaires et vidéo
 restent proposés.
+
+## En ligne (22 déc. 2026)
+Points 1 et 2 en ligne (main 0d176e51, web) : donnée WebSite (« Ralenti », « Ralenti.app ») et
+« Ralenti » en tête du h1 de l'accueil. Test des résultats enrichis de Google passé par périmètre
+dans le Chrome de l'utilisateur : 2 éléments valides (Organization, application), avertissements
+non bloquants sur l'application. WebSite n'est pas un résultat enrichi : le test ne l'affiche pas,
+c'est normal. Point de départ de la mesure : en France, 0 impression sur « ralenti » seul ;
+« site ralenti » position ~29 ; hors France position moyenne 6,4. Relevé chaque lundi.
