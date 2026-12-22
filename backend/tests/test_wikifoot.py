@@ -133,7 +133,7 @@ def test_the_betclic_elite_is_read_in_the_page_a_browser_draws(monkeypatch):
         assert False
     except ValueError:
         pass
-    # Stored once a day through the runner's Chrome; without a browser nothing is asked
+    # Without the file nothing is stored
     db = _feed_db()
     for name in ("uefa", "euroleague", "mls", "saudi", "j1", "superlig"):
         monkeypatch.setattr(schedules, name, lambda *a, **k: [])
@@ -144,9 +144,8 @@ def test_the_betclic_elite_is_read_in_the_page_a_browser_draws(monkeypatch):
     monkeypatch.setattr(schedules, "_balldontlie_key", lambda: None)
     now = int(NOW.timestamp())
     assert schedules.fetch(db, now) == 0
-    monkeypatch.setattr(lnb, "chrome", lambda: "/usr/bin/google-chrome")
-    monkeypatch.setattr(lnb, "render", render)
-    assert schedules.fetch(db, now) == 30 and schedules.fetch(db, now + 3600) == 0
+    assert lnb.keep(dom, now) == 30  # the morning's page, drawn at home: its games go to the file the robot reads
+    assert schedules.fetch(db, now) == 30 and schedules.fetch(db, now + 1800) == 0
     index = build.fixtures(db)
     first, last = index["betclicelite", build.BEFORE], index["betclicelite", build.PAST_END]
     assert first == at(2026, 12, 13, 18, 0) and last > first
@@ -163,12 +162,14 @@ def test_the_betclic_elite_is_read_in_the_page_a_browser_draws(monkeypatch):
     # Before the window (7 November): the title makes the game. Inside it, a pair that does not play: set aside.
     got = build.group_matches([video("november", at(2026, 11, 7, 21, 0)), video("ghost", at(2026, 12, 20, 21, 0))], index, rejected)
     assert [m["videos"][0]["id"] for m in got] == ["november"] and [r[0] for r in rejected] == ["ghost"]
-    # A reading that fails is tried again an hour later, not at every run
-    def broken(url):
-        raise OSError("the browser did not start")
-    monkeypatch.setattr(lnb, "render", broken)
-    assert schedules.fetch(db, now + 86400) == 0 and schedules.fetch(db, now + 86400 + 900) == 0
-    assert int(db.execute("SELECT v FROM meta WHERE k='ext_fetched:betclicelite'").fetchone()[0]) == now + 3600
+    # A page that came without its games (a refusal, another shape) leaves the file as it was
+    before = lnb.STORED.read_text()
+    try:
+        lnb.keep("<html><title>403 Forbidden</title></html>", now + 86400)
+        assert False
+    except ValueError as exc:
+        assert "403 Forbidden" in str(exc)
+    assert lnb.STORED.read_text() == before and schedules.fetch(db, now + 86400) == 30
     assert db.execute("SELECT COUNT(*) FROM ext_matches WHERE league='betclicelite'").fetchone()[0] == 30
 
 

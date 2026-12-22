@@ -3,18 +3,25 @@ s'oppose à consulter le site et récupérer les résultats depuis un agent et u
 
 lnb.fr's calendar page is drawn by its own script: read without a browser it is empty, and its /api/ is closed to
 robots (robots.txt), so the page is rendered once a day in the runner's Chrome, as a visitor's would, and the games
-are read in what it shows: about thirty of them around today (round, both clubs, day and hour in Paris). The games
+are read in what it shows: about thirty of them around today (round, both clubs, day and hour in Paris).
+
+lnb.fr answers GitHub's machines « 403 Forbidden », so the page is not read by the robot there (the user, 22 Dec
+2026: « je suis pas en centre de données. on va demander à forge d'aller récupérer les résultats de matchs le
+lendemain sur chrome. […] on reste en mode index »): once a day, in the morning, a home machine draws the page in
+its Chrome, the games are written to lnb_games.json and pushed, and the robot reads that file. The games
 of each day's reading stay in ext_matches; before the first one known and after the last, the league makes its
 games from the titles (build.WINDOWED).
 """
 from __future__ import annotations
 
 import html
+import json
 import os
 import re
 import shutil
 import subprocess
 from datetime import datetime
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 URL = "https://lnb.fr/fr/calendar/betclicelite?did=1&abbrev=PROA&yid={year}&cid=317"
@@ -64,10 +71,32 @@ def parse(dom: str) -> list[tuple]:
     return list(out.values())
 
 
+STORED = Path(__file__).with_name("lnb_games.json")
+
+
 def games(now: datetime, get=None) -> list[tuple]:
     dom = (get or render)(URL.format(year=now.year if now.month >= 7 else now.year - 1))
     got = parse(dom)
     if len(got) < MIN_GAMES:  # what came instead, for the log: the page's size and its title
         title = re.search(r"<title[^>]*>(.*?)</title>", dom, re.S)
-        raise ValueError(f"lnb.fr: {len(got)} games read in {len(dom)} characters, title {title.group(1).strip()[:80] if title else None!r}")  # asked again at the next run; the games stored stay
+        raise ValueError(f"lnb.fr: {len(got)} games read in {len(dom)} characters, title {title.group(1).strip()[:80] if title else None!r}")
     return got
+
+
+def stored() -> list[tuple]:
+    """The last reading kept in the repository (lnb_games.json), for the machines lnb.fr turns away."""
+    return [tuple(g) for g in json.loads(STORED.read_text())["games"]]
+
+
+def keep(dom: str, read: int) -> int:
+    """Writes a page's games to lnb_games.json; a page without its games changes nothing (ValueError)."""
+    got = sorted(games(datetime.now(_PARIS), lambda url: dom))
+    lines = ",\n".join(json.dumps(g, ensure_ascii=False) for g in got)  # one game a line: a day's change reads well
+    STORED.write_text('{"read": %d, "games": [\n%s\n]}\n' % (read, lines))
+    return len(got)
+
+
+if __name__ == "__main__":  # python -m highlights.lnb page.html: the page as a browser in Paris drew it
+    import sys
+    page = Path(sys.argv[1])
+    print(keep(page.read_text(errors="replace"), int(page.stat().st_mtime)), "games kept")

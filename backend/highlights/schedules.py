@@ -46,7 +46,7 @@ log = logging.getLogger(__name__)
 
 FETCH_EVERY = 3600
 # The J.League's site: once a day is plenty; Wikipedia's draws at each run; the NFL's season whole, four times a day
-EVERY = {"j1": 86400, "thaileague": 86400, "betclicelite": lnb.EVERY, "proleague": proleague.EVERY, "ao": 900, "nfl": 6 * 3600, "nhl": nhl_pages.EVERY, **{lg: rugby.EVERY for lg in rugby.PAGES}}
+EVERY = {"j1": 86400, "thaileague": 86400, "betclicelite": 3600, "proleague": proleague.EVERY, "ao": 900, "nfl": 6 * 3600, "nhl": nhl_pages.EVERY, **{lg: rugby.EVERY for lg in rugby.PAGES}}
 # Scores kept although the league has no match page yet (matches.EXT_PAGES): they wait for the pages (the feed has none).
 SCORES_KEPT = {"nhl", "nfl"}
 UA = "ralenti-crawler (+https://ralenti.app)"  # Wikipedia asks for a way to reach us
@@ -612,10 +612,9 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
     pages_read = db.execute("SELECT v FROM meta WHERE k='ext_pages:proleague'").fetchone()
     belgian_pages = not pages_read or now - int(pages_read[0]) >= proleague.PAGES_EVERY
     jobs["proleague"] = lambda: proleague.games(nowdt, belgian_pages)
-    # The LNB's calendar page needs a browser. Not on GitHub's machines: lnb.fr answers them « 403 Forbidden »
-    # (seen 22 Dec 2026, twice), so nothing is asked from there and the league stays made from the titles.
-    if lnb.chrome() and not os.environ.get("GITHUB_ACTIONS"):
-        jobs["betclicelite"] = lambda: lnb.games(nowdt)
+    # lnb.fr turns GitHub's machines away: the robot reads the last reading kept in the repository (lnb.py)
+    if lnb.STORED.exists():
+        jobs["betclicelite"] = lnb.stored
     if ao_active(nowdt):
         jobs["ao"] = lambda: ao(nowdt)
     for cup in cups.CUPS:  # Wikipedia's season pages: five calls an hour
@@ -646,9 +645,6 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
         last = db.execute("SELECT v FROM meta WHERE k=?", (f"ext_fetched:{league}",)).fetchone()
         if last and now - int(last[0]) < EVERY.get(league, FETCH_EVERY):
             continue
-        if league == "betclicelite":  # a browser is slow to fail: a reading that fails is tried again in an hour
-            db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (f"ext_fetched:{league}", str(now - lnb.EVERY + 3600)))
-            db.commit()
         try:
             games = job()
         except Exception as exc:  # a page that changed its shape stops its own schedule, never the feed's run

@@ -4,12 +4,12 @@ from highlights import lnb, proleague, rugby, schedules
 
 
 @pytest.fixture(autouse=True)
-def no_network_for_the_calendars(monkeypatch):
+def no_network_for_the_calendars(monkeypatch, tmp_path):
     """schedules.fetch reads rugby's pages whatever the test is about: never on the network (a test that needs
     them gives its own pages)."""
     def closed(*a):
         raise OSError("no network in a test")
     monkeypatch.setattr(rugby, "wikitext", closed)
-    monkeypatch.setattr(lnb, "chrome", lambda: None)  # nor a browser for the LNB's page
+    monkeypatch.setattr(lnb, "STORED", tmp_path / "lnb_games.json")  # nor the LNB's reading of the day
     monkeypatch.setattr(proleague, "get", closed)  # nor proleague.be
     monkeypatch.setattr(schedules, "THAI_TOURNAMENTS", {})  # nor the Thai League's API: no season, no call
