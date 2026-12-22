@@ -156,7 +156,7 @@
     <string name="player_keys_pill">OK öffnen · ◀ ▶ andere Einstellung · ▲ zurück zur Zeitleiste</string>
     <string name="player_keys_list">▲ ▼ wählen · OK übernehmen · Zurück schließen</string>
     <string name="quality_this_video">Nur für dieses Video</string>
-    <string name="player_stutter">Ruckelt das Bild? ▲ wechselt zum YouTube-Player</string>
+    <string name="player_stutter">Ruckelt das Bild? ▲ öffnet dieses Video in YouTube</string>
     <string name="player_fallback">Öffnet sich in YouTube, auf Wunsch von %1$s…</string>
     <string name="player_opening">YouTube wird geöffnet…</string>
     <string name="up_next">Als Nächstes</string>
@@ -392,4 +392,9 @@
     <string name="end_most_watched">Meistgesehen</string>
     <string name="end_most_watched_h">diese Woche, in deinen Ligen</string>
     <string name="end_keys">OK ansehen · Zurück zum Spiel</string>
+    <string name="keep_youtube_title">YouTube als Player behalten?</string>
+    <string name="keep_youtube_body">Die nächsten Videos starten in der YouTube-App. Ändern kannst du das unter %1$s.</string>
+    <string name="keep_youtube_yes">Ja, YouTube</string>
+    <string name="keep_youtube_no">Nein, in Ralenti bleiben</string>
+    <string name="player_stutter_leaves">Ruckelt das Bild? ▲ in YouTube ansehen (verlässt Ralenti)</string>
 </resources>

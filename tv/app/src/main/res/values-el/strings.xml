@@ -155,7 +155,7 @@
     <string name="player_keys_pill">OK άνοιγμα · ◀ ▶ άλλη ρύθμιση · ▲ πίσω στον χρόνο</string>
     <string name="player_keys_list">▲ ▼ επιλογή · OK εφαρμογή · Πίσω κλείσιμο</string>
     <string name="quality_this_video">Μόνο για αυτό το βίντεο</string>
-    <string name="player_stutter">Κολλάει η εικόνα; ▲ για το πρόγραμμα του YouTube</string>
+    <string name="player_stutter">Κολλάει; ▲ ανοίγει αυτό το βίντεο στο YouTube</string>
     <string name="player_fallback">Ανοίγει στο YouTube, κατ’ επιλογή του καναλιού %1$s…</string>
     <string name="player_opening">Άνοιγμα του YouTube…</string>
     <string name="up_next">Ακολουθεί</string>
@@ -389,4 +389,9 @@
     <string name="end_most_watched">Τα πιο δημοφιλή</string>
     <string name="end_most_watched_h">αυτή την εβδομάδα, στις διοργανώσεις σου</string>
     <string name="end_keys">OK προβολή · Πίσω στον αγώνα</string>
+    <string name="keep_youtube_title">Να μείνει το YouTube ως πρόγραμμα αναπαραγωγής;</string>
+    <string name="keep_youtube_body">Τα επόμενα βίντεο θα ανοίγουν στην εφαρμογή YouTube. Το αλλάζεις από %1$s.</string>
+    <string name="keep_youtube_yes">Ναι, YouTube</string>
+    <string name="keep_youtube_no">Όχι, μένω στο Ralenti</string>
+    <string name="player_stutter_leaves">Κολλάει; ▲ προβολή στο YouTube (έξοδος από το Ralenti)</string>
 </resources>
