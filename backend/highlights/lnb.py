@@ -7,8 +7,8 @@ are read in what it shows: about thirty of them around today (round, both clubs,
 
 lnb.fr answers GitHub's machines « 403 Forbidden », so the page is not read by the robot there (the user, 22 Dec
 2026: « je suis pas en centre de données. on va demander à forge d'aller récupérer les résultats de matchs le
-lendemain sur chrome. […] on reste en mode index »): once a day, in the morning, a home machine draws the page in
-its Chrome, the games are written to lnb_games.json and pushed, and the robot reads that file. The games
+lendemain sur chrome. […] on reste en mode index », then « on rapatrie le script de la lnb vers debian-vitry. il
+sera exécuté en local. »): once a day, in the morning, the user's machine at home draws the page in its Chrome, the games are written to lnb_games.json and pushed, and the robot reads that file. The games
 of each day's reading stay in ext_matches; before the first one known and after the last, the league makes its
 games from the titles (build.WINDOWED).
 """
