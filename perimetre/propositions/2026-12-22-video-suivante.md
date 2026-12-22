@@ -88,3 +88,17 @@ football.
   l'écran sur Android.
 - **web (t17) :** l'écran sur /tv et /web.
 - Rien n'est public sans le oui de l'utilisateur.
+
+## Décision de l'utilisateur (22 déc.)
+Ses mots :
+1. « la ligne rebondissement dit juste que la vidéo suivante sera agréable, ça me convient. »
+2. « buts et retournements, sinon les vues. »
+
+Ce que cela veut dire :
+- **Le mode sans spoilers :** la ligne « rebondissements » reste affichée, même dans ce mode.
+- **L'indicateur :** la note compte les buts et les retournements (égalisations, changements de
+  mené, remontées) quand un score gratuit existe. Sinon, elle prend les vues rapportées à la
+  médiane de la chaîne.
+
+Les trois questions sont tranchées. Prochaine étape : les maquettes d'ux, puis le choix de
+l'utilisateur, puis la construction par android et web.
