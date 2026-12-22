@@ -188,3 +188,8 @@ commits attendent le bon de l'utilisateur.
   de ce que la page rend.
 - Pas vu : Six Nations et Liga MX (janvier, février).
 - Relevé à une semaine : 29 déc. ; journée 17 de la Pro League vérifiée le 28 déc.
+- **Betclic Élite, cause :** lnb.fr répond « 403 Forbidden » aux machines de GitHub (passage
+  51165508920) et se lit depuis la maison. Le robot ne demande plus la page (e62484db) et la ligue
+  reste en mode titres. Lire la page depuis debian-vitry contournerait ce refus : android a posé la
+  question à l'utilisateur. Avis de périmètre : non ; garder le mode titres, et demander à la LNB un
+  accès ou un fichier si l'on y tient.
