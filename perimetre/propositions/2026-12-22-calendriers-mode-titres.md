@@ -124,3 +124,17 @@ Remplaçant trouvé par périmètre : **openfootball** (GitHub, CC0, domaine pub
 - **Belgique :** `openfootball/belgium/2026-27/be1.txt`, les 34 journées et toutes les affiches,
   mais dates seulement pour les journées 1 à 7. Index « par affiche » possible, pas par date.
 - **Betclic Élite :** aucune source datée gratuite et permise. Reste en mode titres.
+
+### Étape 4 construite (android, 38427a8d, branche calendriers, pas publiée)
+- **Grèce en mode index** (openfootball) : jour seul, ±1 jour, pas d'heure affichée. Match
+  reporté : une vidéo hors de tout jour prend le dernier match de son affiche resté sans vidéo
+  (Atromitos–AEK, joué le 16 déc. au lieu du 16 oct.) ; règle aussi pour le Top 14. Simulé :
+  71 → 69 matchs, les 2 retirés sont des matchs de coupe rangés en championnat ; 110 vidéos sur
+  112 gardées, aucune vraie perdue.
+- **Restent en mode titres :** Pro League (l'index « par affiche » n'est pas construit : sans
+  date il ne retirerait presque rien), Betclic Élite, Argentine (calendrier 2027 mi-janvier),
+  Coupe d'Asie du Sud-Est (2028).
+- **Bilan :** 9 compétitions en index. Ensemble simulé : 6 matchs en moins (4 doublons du Nations
+  Championship, 2 matchs de coupe grecs), aucune vidéo réelle écartée. Pas vu : un passage du
+  robot avec ce code, Liga MX et Six Nations en conditions réelles (janvier, février).
+- **Suite périmètre :** relevé une semaine après la mise en ligne des quatre commits.
