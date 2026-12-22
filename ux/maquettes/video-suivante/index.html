@@ -55,7 +55,7 @@ figure{margin:0}figcaption{font-size:14px;color:var(--mut);margin-top:8px}
 <section class="band"><div class="wrap">
 <h1>Vidéo suivante : la fin de lecture</h1>
 <p class="lead">Ton idée, étudiée par le périmètre (t1v) et tranchée le 22 déc. : « la ligne rebondissement dit juste que la vidéo suivante sera agréable, ça me convient » et « buts et retournements, sinon les vues ». Un seul écran pour toutes les éditions, adapté à la télé, à l'ordinateur et au téléphone.</p>
-<div class="q"><b>Ma recommandation.</b> L'écran existe déjà en test sur Android TV et /tv, avec « Le même jour » et « Les plus regardés » ; la deuxième rangée devient <b>« Plein de rebondissements »</b>, classée par la note du robot (buts et retournements, sinon les vues). <b>Aucune marque par carte</b> : ni flammes ni étoiles, seul le titre de la rangée promet un bon match. Ainsi un match ne paraît jamais « moins bien » qu'un autre, et rien du score ne fuit. Le même écran arrive sur /web et sur le téléphone.</div>
+<div class="q"><b>Ma recommandation.</b> L'écran existe déjà en test sur Android TV et /tv, avec « Le même jour » et « Les plus regardés » ; la deuxième rangée devient <b>« À ne pas rater »</b>, classée par la note du robot (buts et retournements, sinon les vues). <b>Aucune marque par carte</b> : ni flammes ni étoiles, seul le titre de la rangée promet un bon match. Ainsi un match ne paraît jamais « moins bien » qu'un autre, et rien du score ne fuit. Le même écran arrive sur /web et sur le téléphone.</div>
 
 <h2>Sur la télé : Android TV et /tv</h2>
 <figure><div class="scr tv"><div class="in" id="tv"></div></div>
@@ -72,7 +72,7 @@ figure{margin:0}figcaption{font-size:14px;color:var(--mut);margin-top:8px}
 <h3 style="margin-top:0">Les règles communes</h3>
 <ul>
 <li><b>Rangée 1, « Le même jour » :</b> la même ligue en tête, puis tes ligues, puis le reste. La première carte est « À suivre ».</li>
-<li><b>Rangée 2, « Plein de rebondissements » :</b> cette semaine, dans tes ligues, classée par la note du robot. Le match qu'on vient de voir et ceux de la rangée 1 n'y sont pas.</li>
+<li><b>Rangée 2, « À ne pas rater » :</b> cette semaine, dans tes ligues, classée par la note du robot. Le match qu'on vient de voir et ceux de la rangée 1 n'y sont pas.</li>
 <li><b>Quatre cartes par rangée</b> sur télé et ordinateur ; sur téléphone, deux et demie à l'écran, et on fait défiler.</li>
 <li><b>Écussons, jamais de vignette YouTube :</b> elles portent souvent le score.</li>
 <li><b>Même en mode sans spoilers,</b> les deux rangées restent, comme tu l'as décidé.</li>
@@ -85,7 +85,7 @@ figure{margin:0}figcaption{font-size:14px;color:var(--mut);margin-top:8px}
 <h2>Deux questions</h2>
 <div class="tw"><table>
 <tr><th>Question</th><th>Ma recommandation</th><th>L'autre choix</th></tr>
-<tr><td>1. Une marque par carte dans « Plein de rebondissements » ?</td><td><b>Non :</b> seul le titre de la rangée promet. Rien ne compare les matchs entre eux, rien ne laisse deviner un score.</td><td>Une à trois flammes par carte, selon la note : plus parlant, mais un match à une flamme paraît décevant, et cela dit déjà quelque chose du score.</td></tr>
+<tr><td>1. Une marque par carte dans « À ne pas rater » ?</td><td><b>Non :</b> seul le titre de la rangée promet. Rien ne compare les matchs entre eux, rien ne laisse deviner un score.</td><td>Une à trois flammes par carte, selon la note : plus parlant, mais un match à une flamme paraît décevant, et cela dit déjà quelque chose du score.</td></tr>
 <tr><td>2. Sur téléphone, la carte suivante se lance seule au bout de 8 s ?</td><td><b>Oui, comme sur la télé,</b> arrêté au premier geste : la même conduite partout.</td><td>Pas de compte à rebours sur téléphone : on choisit soi-même. Moins de surprise si le téléphone est posé, mais une conduite de plus à retenir.</td></tr>
 </table></div>
 </div></section>
@@ -94,10 +94,10 @@ const S=[['Venezia – Monza','Serie A','VEN','#f60','MON','#d10'],['Lecce – C
 const B=[['Leverkusen – Leipzig','DFB-Pokal','B04','#e32221','RBL','#dd0741'],['Benfica – Braga','Liga Portugal','SLB','#e2001a','SCB','#c8102e'],['Rennes – Monaco','Ligue 1','SRF','#d81e05','ASM','#e3001b'],['Granada – Athletic','Copa del Rey','GRA','#c8102e','ATH','#ee2523']];
 const bg=['linear-gradient(160deg,#1a5aa0,#0d2a4d)','linear-gradient(160deg,#9a2a33,#3a1220)','linear-gradient(160deg,#6a2a7a,#25103a)','linear-gradient(160deg,#a03a1a,#3a1610)'];
 const card=(m,i,first)=>`<div class="c${first?' f':''}"><div class="art" style="background:${bg[i%4]}"><span class="cr" style="background:${m[3]}">${m[2]}</span><span class="vs">VS</span><span class="cr" style="background:${m[5]}">${m[4]}</span></div>${first?'<span class="cd">Dans 8 s</span>':''}<div class="tx"><b>${m[0]}</b><span>${m[1]}</span></div></div>`;
-const rows=n=>`<p class="rl"><b>Le même jour</b> <span>· samedi 20 décembre</span></p><div class="row">${S.slice(0,n).map((m,i)=>card(m,i,i==0)).join('')}</div><p class="rl"><b>Plein de rebondissements</b> <span>· cette semaine, dans tes ligues</span></p><div class="row">${B.slice(0,n).map((m,i)=>card(m,i+1)).join('')}</div>`;
+const rows=n=>`<p class="rl"><b>Le même jour</b> <span>· samedi 20 décembre</span></p><div class="row">${S.slice(0,n).map((m,i)=>card(m,i,i==0)).join('')}</div><p class="rl"><b>À ne pas rater</b> <span>· cette semaine, dans tes ligues</span></p><div class="row">${B.slice(0,n).map((m,i)=>card(m,i+1)).join('')}</div>`;
 document.getElementById('tv').innerHTML=`<p class="ttl">Atalanta – Napoli · terminé</p>${rows(4)}<p class="help">OK regarder · ▼ rangée suivante · Retour revenir au match</p>`;
 document.getElementById('web').innerHTML=`<span class="rv">↻ Revoir</span><p class="ttl">Atalanta – Napoli · terminé</p>${rows(4)}`;
 const hs=a=>`<div class="hs">${a.map((m,i)=>card(m,i,a===S&&i==0)).join('')}</div>`;
-document.getElementById('ph').innerHTML=`<div class="vid"><div><b>Atalanta – Napoli</b>terminé<br><span class="rv2">↻ Revoir</span></div></div><div class="sec"><p class="rl"><b>Le même jour</b> <span>· sam. 20 déc.</span></p>${hs(S)}</div><div class="sec"><p class="rl"><b>Plein de rebondissements</b></p>${hs(B)}</div><p class="gm">Serie A · samedi 20 décembre · DAZN FR</p>`;
+document.getElementById('ph').innerHTML=`<div class="vid"><div><b>Atalanta – Napoli</b>terminé<br><span class="rv2">↻ Revoir</span></div></div><div class="sec"><p class="rl"><b>Le même jour</b> <span>· sam. 20 déc.</span></p>${hs(S)}</div><div class="sec"><p class="rl"><b>À ne pas rater</b></p>${hs(B)}</div><p class="gm">Serie A · samedi 20 décembre · DAZN FR</p>`;
 }</script>
 </body></html>
