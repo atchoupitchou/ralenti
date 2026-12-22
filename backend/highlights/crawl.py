@@ -207,6 +207,17 @@ def enrich(db: sqlite3.Connection, api_key: str, max_age_days: int = 21) -> int:
         f"UNION ALL SELECT id FROM videos WHERE enriched=1 AND duration>0 AND {recent} "
         "AND (region_checked IS NULL OR region_checked<?) LIMIT ?",
         (since, now - RECHECK_WITHIN * 86400, now - RECHECK_DAYS * 86400, BACKLOG))]
+    # The feed's videos left without a view count: once a week. 212 of them on 22 Dec 2026 had last been asked
+    # before the views were (rugby, the Pro League, Liga MX: in the feed, on no match page, so never in « kept »).
+    # A channel that hides its counter costs one line in a request of fifty, once a week.
+    shown = db.execute("SELECT v FROM meta WHERE k='feed_videos'").fetchone()
+    if shown:
+        db.execute("CREATE TEMP TABLE IF NOT EXISTS shown (id TEXT PRIMARY KEY)")
+        db.execute("DELETE FROM shown")
+        db.executemany("INSERT OR IGNORE INTO shown VALUES (?)", [(i,) for i in json.loads(shown[0])])
+        ids += [r[0] for r in db.execute(
+            "SELECT id FROM videos WHERE id IN (SELECT id FROM shown) AND views IS NULL AND enriched=1 AND duration>0 "
+            "AND (region_checked IS NULL OR region_checked<?)", (now - RECHECK_DAYS * 86400,))]
     # The view counts move fast the first days: those videos are asked again once an hour (about
     # 25 units a time; the channels' listings already take most of the daily quota).
     db.execute("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)")
