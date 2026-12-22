@@ -180,6 +180,8 @@
         <item quantity="other">+%1$d εκδόσεις</item>
     </plurals>
     <string name="player_other_version">Μη διαθέσιμο εδώ: άλλη έκδοση</string>
+    <string name="player_other_version_named">%1$s: δεν παίζει εδώ · στη θέση του %2$s</string>
+    <string name="player_other_version_same">Αυτή η έκδοση δεν παίζει εδώ · άλλη από %1$s</string>
     <string name="update_short">Ενημέρωση</string>
     <string name="update_title">Το Ralenti %1$s είναι διαθέσιμο</string>
     <string name="update_current">Έχεις την έκδοση %1$s. Οι ρυθμίσεις σου διατηρούνται.</string>

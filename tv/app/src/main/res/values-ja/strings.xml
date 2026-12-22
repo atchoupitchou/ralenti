@@ -175,6 +175,8 @@
         <item quantity="other">+%1$d本</item>
     </plurals>
     <string name="player_other_version">ここでは視聴不可：別の動画を再生します</string>
+    <string name="player_other_version_named">%1$sはここでは再生できません · 代わりに%2$s</string>
+    <string name="player_other_version_same">この動画はここでは再生できません · %1$sの別の動画</string>
     <string name="update_short">アップデート</string>
     <string name="update_title">Ralenti %1$s が利用できます</string>
     <string name="update_current">いまのバージョンは%1$sです。設定はそのまま残ります。</string>

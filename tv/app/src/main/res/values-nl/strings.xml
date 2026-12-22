@@ -180,6 +180,8 @@
         <item quantity="other">+%1$d versies</item>
     </plurals>
     <string name="player_other_version">Hier niet beschikbaar: een andere versie</string>
+    <string name="player_other_version_named">%1$s speelt hier niet af · %2$s in de plaats</string>
+    <string name="player_other_version_same">Deze versie speelt hier niet af · een andere van %1$s</string>
     <string name="update_short">Bijwerken</string>
     <string name="update_title">Ralenti %1$s is beschikbaar</string>
     <string name="update_current">Je hebt versie %1$s. Je instellingen blijven bewaard.</string>

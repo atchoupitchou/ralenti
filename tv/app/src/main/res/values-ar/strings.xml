@@ -160,6 +160,8 @@
     <string name="vpn_on_back">غيّر البلد في تطبيق الـVPN ثم عُد، سيلاحظ Ralenti ذلك.</string>
     <string name="vpn_on_no_app">غيّر البلد في تطبيق الـVPN ثم عُد، سيلاحظ Ralenti ذلك.</string>
     <string name="player_other_version">غير متاح هنا: نسخة أخرى</string>
+    <string name="player_other_version_named">%1$s لا يعمل هنا · %2$s بدلاً منه</string>
+    <string name="player_other_version_same">هذه النسخة لا تعمل هنا · نسخة أخرى من %1$s</string>
     <string name="update_short">تحديث</string>
     <string name="update_title">Ralenti %1$s متاح</string>
     <string name="update_current">لديك النسخة %1$s. إعداداتك محفوظة.</string>
