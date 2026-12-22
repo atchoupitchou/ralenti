@@ -1,7 +1,7 @@
 {
   "date": "2026-12-22",
   "source": "perimetre/etudes/2026-12-20-bilan-mode-index.md",
-  "note": "Matchs fantômes relevés dans feed.json, par clé du flux. surs : relus à la main. a_verifier : peut-être de vrais matchs, ou des doublons probables. Une ligue absente n'a pas été relevée ; 0 veut dire relevée, sans fantôme vu (le test ne voit pas un fantôme dont la paire d'équipes est unique dans une ligue sans index). Sports de combat non relevés : rattachés par les cartes. Relevé du 22 déc. (flux de 1 399 matchs, base du robot de 16 h 27 UTC) : 0 match sans coup d'envoi dans les 25 compétitions en mode index ; Nations Championship inchangé (5 sûrs, 2 probables) ; les 7 paires de Liga MX sont la Liguilla (aller-retour).",
+  "note": "Matchs fantômes relevés dans feed.json, par clé du flux. surs : relus à la main. a_verifier : peut-être de vrais matchs, ou des doublons probables. Une ligue absente n'a pas été relevée ; 0 veut dire relevée, sans fantôme vu (le test ne voit pas un fantôme dont la paire d'équipes est unique dans une ligue sans index). Sports de combat non relevés : rattachés par les cartes. Relevé du 22 déc. (flux de 1 399 matchs, base du robot de 16 h 27 UTC) : 0 match sans coup d'envoi dans les 25 compétitions en mode index ; Nations Championship inchangé (5 sûrs, 2 probables) ; les 7 paires de Liga MX sont la Liguilla (aller-retour). Correction du 22 déc. au soir : 4 fantômes sûrs, pas 5 (erreur de compte de périmètre, la liste n'en nommait que quatre) ; les 2 « probables » sont de vrais matchs (Wikipédia, vu par android).",
   "ligues": {
     "laliga": {
       "surs": 0,
@@ -40,8 +40,8 @@
       "a_verifier": 0
     },
     "nationschamp": {
-      "surs": 5,
-      "a_verifier": 2
+      "surs": 4,
+      "a_verifier": 0
     },
     "top14": {
       "surs": 0,

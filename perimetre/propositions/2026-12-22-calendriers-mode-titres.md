@@ -18,7 +18,7 @@ Sources relevées le 22 déc. sans compte, sans clé, sans quota YouTube. Source
   chaque match avec sa date et son heure.
 - **L'API d'ESPN couvrirait presque tout, mais ses conditions interdisent les robots** (« robot,
   spider, script »). Je ne la propose pas.
-- **Les 5 fantômes du Nations Championship peuvent être retirés tout de suite** : Wikipédia liste
+- **Les 4 fantômes du Nations Championship peuvent être retirés tout de suite** : Wikipédia liste
   les 42 matchs de l'édition 2026, tous joués.
 
 ## Par compétition, dans l'ordre proposé
@@ -76,7 +76,7 @@ compétitions en mode titres.
 
 ## Ce que je propose de confier à android (t1q)
 Dans cet ordre, une compétition à la fois, chaque étape mesurée par un relevé :
-1. le rugby (Nations Championship 2026 d'abord, ce qui retire ses 5 fantômes ; puis Top 14,
+1. le rugby (Nations Championship 2026 d'abord, ce qui retire ses 4 fantômes ; puis Top 14,
    Champions Cup, Challenge Cup, Six Nations) ;
 2. V.League, Thai League, Liga MX ;
 3. les tableaux des résultats : Pro League, Grèce, Betclic Élite ;
