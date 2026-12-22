@@ -96,4 +96,5 @@ def test_the_block_on_a_league_page(monkeypatch):
         monkeypatch.setattr(site, "L", lang)
         assert 'id="classement"' in site.standings_block("ligue1", [played(14, 9)], now), lang
     monkeypatch.setattr(site, "L", "ar")
-    assert "<em aria-hidden=\"true\">‹</em>" in site.standings_block("ligue1", [played(14, 9)], now)
+    # The browser mirrors « › » itself in a right-to-left page: written « ‹ », it pointed the wrong way (forge, 22 Dec)
+    assert "<em aria-hidden=\"true\">›</em>" in site.standings_block("ligue1", [played(14, 9)], now)

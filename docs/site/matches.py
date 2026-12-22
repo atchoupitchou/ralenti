@@ -3730,7 +3730,8 @@ def standings_block(league: str, games: list[dict], now: float | None = None) ->
     leader = names.get(first.get("key"), {}).get("name") or first["name"]
     return (f'<details class="rd cl" id="classement" open><summary class="rh" aria-label="{e(aria)}"><span class="tx"><h2>{e(title)}</h2>'
             f'<span class="sub">{e(sub)}</span><span class="lead">{e(lead.format(club=leader, pts=first["pts"]))}</span></span>'
-            f'<em aria-hidden="true">{"‹" if rtl() else "›"}</em></summary><p class="src">{src}</p>{body}{legend}</details>'
+            # « › » in Arabic too: the browser mirrors the character itself right to left (it shows « ‹ »)
+            f'<em aria-hidden="true">›</em></summary><p class="src">{src}</p>{body}{legend}</details>'
             + STANDINGS_JS)
 
 
