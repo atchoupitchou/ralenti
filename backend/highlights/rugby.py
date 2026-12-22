@@ -38,6 +38,8 @@ PAGES = {
     # Football leagues without a schedule of their own (wikifoot.py): the V.League's season, Liga MX's tournament
     "vleague": {2026: ("vi", "vleague", ("Giải bóng đá Vô địch Quốc gia 2026–27",))},
     "ligamx": {2027: ("es", "ligamx", ("Torneo Clausura 2027 (México)",))},
+    # openfootball's text files (public domain), by their path on raw.githubusercontent.com
+    "gsl": {2026: ("openfootball", "football_txt", ("europe/master/greece/2026-27_gr1.txt",))},
 }
 # The second source (cross.py), read the same way
 SECOND = {
@@ -45,7 +47,7 @@ SECOND = {
     "championscup": {2026: ("en", "rugbybox", ("2026–27 European Rugby Champions Cup pool stage",))},
     "challengecup": {2026: ("en", "rugbybox", ("2026–27 EPCR Challenge Cup pool stage",))},
 }
-SEASONS = {"championscup", "challengecup", "top14", "vleague"}  # filed under the year they begin in, played from autumn to June
+SEASONS = {"championscup", "challengecup", "top14", "vleague", "gsl"}  # filed under the year they begin in, played from autumn to June
 # Wikipedia's country codes that are not our keys, and names its pages write that our aliases do not hold
 CODES = {"IRE": "IRL", "SA": "RSA", "NZ": "NZL"}
 NAMES = {"edimbourg rugby": "EDI", "paris": "SF"}  # the Top 14's rounds write « Paris » for the Stade Français
@@ -68,6 +70,10 @@ def pages(table: dict, league: str, now: datetime) -> tuple | None:
 
 
 def wikitext(lang: str, page: str) -> str:
+    if lang == "openfootball":
+        req = urllib.request.Request(f"https://raw.githubusercontent.com/openfootball/{page}", headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.read().decode("utf-8")
     q = urllib.parse.urlencode({"action": "parse", "format": "json", "formatversion": 2, "prop": "wikitext",
                                 "redirects": 1, "page": page})
     req = urllib.request.Request(f"https://{lang}.wikipedia.org/w/api.php?{q}", headers={"User-Agent": UA})
@@ -194,7 +200,7 @@ _KINDS = {"rugbybox": rugbybox, "match": match_rugby, "rounds": rounds}
 def read(table: dict, league: str, now: datetime, get=None) -> list[dict]:
     """Every game of the pages to read now, each once (the day and the two sides make a game)."""
     from . import wikifoot
-    kinds = {**_KINDS, "vleague": wikifoot.vleague, "ligamx": wikifoot.ligamx}
+    kinds = {**_KINDS, "vleague": wikifoot.vleague, "ligamx": wikifoot.ligamx, "football_txt": wikifoot.football_txt}
     lang, kind, names = pages(table, league, now) or ("", "", ())
     seen: dict = {}
     for page in names:

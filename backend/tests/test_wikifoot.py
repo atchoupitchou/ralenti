@@ -12,11 +12,12 @@ from highlights import build, crawl, matches, rugby, schedules
 
 HERE = Path(__file__).parent / "wikifoot"
 NOW = datetime(2026, 12, 22, 12, 0, tzinfo=timezone.utc)
-FILES = {"Giải bóng đá Vô địch Quốc gia 2026–27": "vleague-2026", "Torneo Clausura 2027 (México)": "ligamx-2027"}
+FILES = {"Giải bóng đá Vô địch Quốc gia 2026–27": "vleague-2026.wikitext", "Torneo Clausura 2027 (México)": "ligamx-2027.wikitext",
+         "europe/master/greece/2026-27_gr1.txt": "gsl-2026.txt"}
 
 
 def get(lang, page):
-    return (HERE / f"{FILES[page]}.wikitext").read_text()
+    return (HERE / FILES[page]).read_text()
 
 
 def at(*a):
@@ -89,3 +90,26 @@ def test_past_the_last_game_of_a_handwritten_list_the_titles_make_the_games_agai
     got = build.group_matches([video("ghost", at(2026, 11, 3, 12, 0)), video("may", at(2027, 5, 9, 14, 0))],
                               index, rejected)
     assert [m["videos"][0]["id"] for m in got] == ["may"] and [r[0] for r in rejected] == ["ghost"]
+
+
+def test_greece_comes_from_openfootball_by_the_day_and_a_postponed_game_is_found_again():
+    got = {g[0]: g for g in rugby.games("gsl", NOW, get)}
+    assert len(got) == 182 and all(g[4][0] and g[5][0] and g[9] == {"day": True} for g in got.values())
+    assert got["20261031-PAO-AEK"][1] == at(2026, 10, 31, 22, 0)  # Sun Nov 1, midnight in Athens (the id keeps the UTC day)
+    assert max(got).startswith("202703")  # « Sat Mar 20 »: the year turned with January
+    db = _feed_db()
+    for gid, kickoff, _, _, home, away, *_, details in got.values():
+        db.execute("INSERT INTO ext_matches (id, league, kickoff, home_key, away_key, updated, details) VALUES (?,?,?,?,?,?,?)",
+                   (f"gsl:{gid}", "gsl", kickoff, home[0], away[0], 0, json.dumps(details)))
+    index, claimed = build.fixtures(db), {}
+    # A cup game filed in the league on 28 October: the league's PAOK – AEK is a month later
+    assert build.fixture_of(index, "gsl", ("PAOK", "AEK"), at(2026, 10, 28, 21, 0), claimed) is None
+    # Atromitos – AEK, round 7, was postponed from 16 October to 16 December: the list still says October, no video
+    # came then, so December's first video takes the game and the next ones join it; later ones do not
+    first = build.fixture_of(index, "gsl", ("ATR", "AEK"), at(2026, 12, 16, 21, 0), claimed)
+    assert first and first[0] == "gsl:20261016-ATR-AEK"
+    assert build.fixture_of(index, "gsl", ("ATR", "AEK"), at(2026, 12, 17, 9, 0), claimed) == first
+    assert build.fixture_of(index, "gsl", ("ATR", "AEK"), at(2026, 12, 30, 9, 0), claimed) is None
+    # A game that had its video on its day is not taken again by a later one
+    day = build.fixture_of(index, "gsl", ("PAO", "AEK"), at(2026, 11, 1, 21, 0), claimed)
+    assert day and build.fixture_of(index, "gsl", ("PAO", "AEK"), at(2026, 11, 20, 21, 0), claimed) is None

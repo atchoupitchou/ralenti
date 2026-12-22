@@ -185,16 +185,29 @@ def tennis_fixture(index: dict, league: str, c, published: int) -> tuple[str, tu
     return max(fits)[1:]
 
 
-def fixture_of(index: dict, league: str, teams, published: int) -> tuple[str, int, str | None] | None:
+def fixture_of(index: dict, league: str, teams, published: int, claimed: dict | None = None) -> tuple[str, int, str | None] | None:
     """The fixture a video belongs to: its two clubs, out after the kickoff and less than INDEX_DAYS after.
     Returns its id, its kickoff and its home club (the schedule's, not the title's: « Spurs at Cavaliers »).
-    A game known by its day only (or by its round's first day) takes a day more on each side."""
+    A game known by its day only (or by its round's first day) takes a day more on each side; and such a list,
+    written by hand, does not move a postponed game: a video that fits no day takes the pair's last game before it
+    that no video has claimed yet — Atromitos – AEK, round 7, played in December — and the videos of the days after
+    join it there (claimed: fixture -> when a late video took it, None when a video came on its day)."""
     loose = index.get((league, DAY_ONLY), ())
-    fits = [(kickoff, i, (home or [None])[0]) for kickoff, i, *home in index.get((league, frozenset(teams)), ())
+    games = index.get((league, frozenset(teams)), ())
+    fits = [(kickoff, i, (home or [None])[0]) for kickoff, i, *home in games
             if (-86400 if i in loose else 0) <= published - kickoff <= (INDEX_DAYS + (1 if i in loose else 0)) * 86400]
+    if not fits and claimed is not None:
+        fits = [(kickoff, i, (home or [None])[0]) for kickoff, i, *home in games
+                if i in loose and kickoff < published and (i not in claimed or (
+                    claimed[i] is not None and 0 <= published - claimed[i] <= INDEX_DAYS * 86400))]
+        late = True
+    else:
+        late = False
     if not fits:
         return None
     kickoff, i, home = max(fits)  # two meetings in a week (EuroLeague play-offs): the latest begun
+    if claimed is not None:
+        claimed.setdefault(i, published if late else None)
     return i, kickoff, home
 
 
@@ -239,6 +252,7 @@ def group_matches(items, index: dict | None = None, rejected: list | None = None
     open_matches: dict[tuple, dict] = {}
     matches = []
     indexed = {k[0] for k in index or ()}
+    claimed: dict = {}  # the fixtures videos have joined so far (fixture_of)
     for r, c in items:
         found = fixture = None
         if c.league in MMA:
@@ -263,7 +277,7 @@ def group_matches(items, index: dict | None = None, rejected: list | None = None
         past = (index or {}).get((c.league, PAST_END))
         by_index = c.league in indexed and not (past and r["published"] > past + (INDEX_DAYS + 1) * 86400)
         if by_index or found:
-            fixture = None if found else fixture_of(index, c.league, c.teams, r["published"])
+            fixture = None if found else fixture_of(index, c.league, c.teams, r["published"], claimed)
             fx = found[0] if found else fixture and fixture[0]
             if fx is None:
                 if rejected is not None:

@@ -7,6 +7,7 @@ the pages (rugby.PAGES) and stores the games; here are these leagues' own shapes
   (« tháng 5 năm 2027 ») is left out until the page dates it.
 - Liga MX: Spanish Wikipedia's page of the tournament, a table per round (home, « vs. » or the score, away, ground,
   day, hour in Mexico City); a day or an hour written once covers the rows below it (rowspan).
+- Greece's Super League: openfootball's text file of the season (public domain), every game by its day.
 """
 from __future__ import annotations
 
@@ -73,4 +74,33 @@ def ligamx(text: str, league: str) -> list[dict]:
             sc = re.fullmatch(r"(\d+)\s*[-–]\s*(\d+)", re.sub(r"'''?", "", cells[1]).strip())
             out.append({"kickoff": int(at.timestamp()), "timed": bool(hour), "home": _side(league, cells[0]),
                         "away": _side(league, cells[2]), "score": (int(sc.group(1)), int(sc.group(2))) if sc else None})
+    return out
+
+
+_MON = {m: i + 1 for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"))}
+OPENFOOTBALL_ZONES = {"gsl": ZoneInfo("Europe/Athens")}
+
+
+def football_txt(text: str, league: str) -> list[dict]:
+    """openfootball's « Football.TXT » (github.com/openfootball, public domain; scope, 22 Dec 2026): a day's line
+    (« Sat Aug 22 2026 », then « Sun Aug 23 »: the year is written once and turns with January), then its games,
+    « 20:00   Kalamata  2-3 (1-1)  Aris Thessaloniki » or « Kalamata   v   Panetolikos », the hour written once for
+    the games that share it. The files are written by hand and seldom: the days of the rounds to come are those
+    announced when the file was written, so every game is kept by its day only (a day more on each side)."""
+    from .rugby import _side
+    zone, out, ymd = OPENFOOTBALL_ZONES[league], [], None
+    for line in text.splitlines():
+        day = re.match(r"\s*(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+([A-Z][a-z]{2})\s+(\d{1,2})(?:\s+(20\d\d))?\s*$", line)
+        if day:
+            month, year = _MON[day.group(1).lower()], int(day.group(3)) if day.group(3) else None
+            if year is None and ymd:
+                year = ymd[0] + (1 if month < ymd[1] else 0)
+            ymd = (year, month, int(day.group(2))) if year else None
+            continue
+        game = re.match(r"\s+(?:\d{1,2}:\d\d\s+)?(\S.*?)\s{2,}(?:v|(\d+)-(\d+)(?:\s*\([^)]*\))*)\s{2,}(\S.*?)\s*$", line)
+        if not game or not ymd or game.group(1).startswith("("):
+            continue
+        sc = (int(game.group(2)), int(game.group(3))) if game.group(2) else None
+        out.append({"kickoff": int(datetime(*ymd, tzinfo=zone).timestamp()), "timed": False,
+                    "home": _side(league, f"[[{game.group(1)}]]"), "away": _side(league, f"[[{game.group(4)}]]"), "score": sc})
     return out
