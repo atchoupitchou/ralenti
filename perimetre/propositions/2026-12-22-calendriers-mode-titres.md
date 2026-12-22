@@ -147,3 +147,9 @@ l'index à partir de la page calendrier, lue une fois par jour dans un navigateu
 /api/ ; les matchs sont gardés au fil des jours et, hors de la période connue, le robot se rabat
 sur les titres. Source unique. Le constat « aucune source permise » plus haut est dépassé pour la
 Betclic Élite : il ne valait que pour l'API. Pas publié, attend le bon de l'utilisateur.
+Construite (android, c113def1) : page calendrier lnb.fr lue une fois par jour dans Chrome,
+~30 matchs gardés au fil des jours, repli sur les titres avant le 13 déc. et après le dernier match
+connu, nouvel essai une heure après un échec. Simulé : 77 → 77 matchs, aucune vidéo écartée, dix
+heures de coup d'envoi ajoutées, un côté domicile corrigé (Bourg – Strasbourg). Pas vu : le Chrome
+des machines GitHub (s'il manque, la compétition reste en mode titres). **Dix compétitions en
+index** ; restent en titres la Pro League, l'Argentine (mi-janvier) et la Coupe d'Asie du Sud-Est.
