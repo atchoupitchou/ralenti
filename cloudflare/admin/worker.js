@@ -5,9 +5,10 @@
  * Two locks. Cloudflare Access stands in front of the address and lets one e-mail in. This Worker does not take
  * that on trust: it checks the signed token Access adds to each request (Cf-Access-Jwt-Assertion) — signature,
  * audience, expiry, e-mail — and refuses everything else, so a mistake in the Access settings shows a 403, not
- * the numbers. Read only (GET and HEAD), but for one thing: a note the user writes in the capture notebook
- * (POST /carnet/note, the user, 22 Dec 2026: « J'écris »). The note goes to a key this Worker makes itself, bounded
- * in size, stored as text and never read back as a page; our machine collects it.
+ * the numbers. Read only (GET and HEAD), but for two things: a note the user writes in the capture notebook
+ * (POST /carnet/note, the user, 22 Dec 2026: « J'écris ») and an answer on a roadmap subject (POST /route/note). Each
+ * goes to a key this Worker makes itself, bounded in size, stored as text and never read back as a page; our machine
+ * collects it.
  */
 const TYPES = { html: "text/html; charset=utf-8", json: "application/json; charset=utf-8", js: "text/javascript; charset=utf-8",
   css: "text/css; charset=utf-8", svg: "image/svg+xml", png: "image/png", webp: "image/webp", woff2: "font/woff2", ttf: "font/ttf" };
@@ -95,17 +96,41 @@ async function note(request, env, url) {
   return new Response(JSON.stringify({ id, at }), { status: 201, headers: { ...HEADERS, "Content-Type": "application/json; charset=utf-8" } });
 }
 
+/** An answer on a roadmap subject, from the admin's page (the user, 22 Dec 2026). Same door and same rule as a
+ * notebook note: the key is made here, the text is kept as it is. « kind » says whether the user sends a decision or a
+ * remark; the subject is a key the page made from the roadmap's title, checked for its shape only (the machine that
+ * collects the notes knows the roadmap). */
+async function routeNote(request, env, url) {
+  if (request.headers.get("Origin") !== url.origin) return refuse(403, "Another origin.");
+  if (!/^application\/json\b/.test(request.headers.get("Content-Type") || "")) return refuse(415, "JSON only.");
+  const raw = await request.text();
+  if (raw.length > 12000) return refuse(413, "Too long.");
+  let b;
+  try { b = JSON.parse(raw); } catch (e) { return refuse(400, "Unreadable."); }
+  if (!b || typeof b !== "object") return refuse(400, "Unreadable.");
+  const text = typeof b.text === "string" ? b.text.trim() : "";
+  if (!text || text.length > 2000) return refuse(400, "A note of 1 to 2,000 characters.");
+  if (!/^[a-z0-9-]{1,80}$/.test(b.topic || "")) return refuse(400, "Unknown subject.");
+  if (b.kind !== "decision" && b.kind !== "remarque") return refuse(400, "A decision or a remark.");
+  const title = typeof b.title === "string" ? b.title.trim().slice(0, 200) : "";
+  const at = new Date().toISOString().replace(/\.\d+Z$/, "Z");
+  const id = "r" + at.replace(/[-:TZ]/g, "") + "-" + [...crypto.getRandomValues(new Uint8Array(4))].map((x) => x.toString(16).padStart(2, "0")).join("");
+  await env.ADMIN.put("route/notes/in/" + id + ".json", JSON.stringify({ id, at, topic: b.topic, title, kind: b.kind, text }),
+    { httpMetadata: { contentType: "application/json; charset=utf-8" } });
+  return new Response(JSON.stringify({ id, at }), { status: 201, headers: { ...HEADERS, "Content-Type": "application/json; charset=utf-8" } });
+}
+
 export default {
   async fetch(request, env) {
     if (!env.ACCESS_TEAM || !env.ACCESS_AUD || !env.ACCESS_EMAIL) return refuse(403, "Closed.");
     const method = request.method, url = new URL(request.url);
-    const writing = method === "POST" && url.pathname === "/carnet/note";
+    const writing = method === "POST" && (url.pathname === "/carnet/note" || url.pathname === "/route/note");
     if (method !== "GET" && method !== "HEAD" && !writing) return refuse(405, "Read only.");
     let who = null;
     try { who = await signedIn(request, env); } catch (e) { return refuse(503, "The sign-in could not be checked."); }
     if (typeof who === "string") return refuse(403, "Sign in through Cloudflare Access. (" + who + ")");
 
-    if (writing) return note(request, env, url);
+    if (writing) return url.pathname === "/route/note" ? routeNote(request, env, url) : note(request, env, url);
     const path = url.pathname;
     const name = path === "/" ? "index.html" : decodeURIComponent(path.slice(1));
     if (!/^[\w.-]+(\/[\w.-]+)*$/.test(name) || name.indexOf("..") >= 0) return refuse(404, "Not found.");

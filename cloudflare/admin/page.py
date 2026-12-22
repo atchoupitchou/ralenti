@@ -12,6 +12,7 @@ import datetime as dt
 import zoneinfo
 import json
 import re
+import unicodedata
 from html import escape as e
 
 PARIS = zoneinfo.ZoneInfo("Europe/Paris")
@@ -52,6 +53,25 @@ def short(text: str, limit: int = 62) -> str:
     if len(s) > limit:
         s = s[:limit].rsplit(" ", 1)[0].rstrip(",;:") + "…"
     return s[:1].upper() + s[1:]
+
+
+def subject_title(row: dict) -> str:
+    """A roadmap subject's title on this page; the thread of the user's answers hangs on it (route.py)."""
+    return row.get("Titre") or short(row.get("Sujet", ""))
+
+
+def topic(title: str) -> str:
+    """The key of a subject's thread: its title in plain lower-case letters (as carnet.py's slug)."""
+    s = unicodedata.normalize("NFKD", plain(title)).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:80] or "x"
+
+
+def answer(title: str, state: str, *context) -> str:
+    """The « Répondre » button of a subject (UX's mock-up, ux/maquettes/route-commentaires): it opens the panel, which
+    shows the subject in full: its state and each (label, text) of the context."""
+    ctx = "\n".join("%s\t%s" % (k, plain(v)) for k, v in context if plain(v or ""))
+    return ('<button class="rp" type="button" data-topic="%s" data-title="%s" data-state="%s" data-ctx="%s">Répondre</button>'
+            % (topic(title), e(plain(title)), e(state), e(ctx)))
 
 
 def since(text: str, today: dt.date):
@@ -115,13 +135,15 @@ def decide(road: dict, today: dt.date) -> tuple:
         row = dict(zip(cols, r))
         d = since(row.get("Depuis", ""), today)
         age = (today - d).days if d else None
-        items.append((age if age is not None else -1, row.get("Titre") or short(row.get("Sujet", "")), plain(row.get("Ce qu'il faut", "")), plain(row.get("Détail", ""))))
+        items.append((age if age is not None else -1, subject_title(row), plain(row.get("Ce qu'il faut", "")), plain(row.get("Détail", "")),
+                      answer(subject_title(row), "En attente de toi" + (" · depuis le " + day_s(d, False) if d else ""),
+                             ("Le sujet", row.get("Sujet", "")), ("Ce qu’il faut", row.get("Ce qu'il faut", "")), ("Détail", row.get("Détail", "")))))
     items.sort(key=lambda x: -x[0])
 
     def card(it) -> str:
-        age, title, what, detail = it
+        age, title, what, detail, button = it
         badge = f'<span class="age{" old" if age > 7 else ""}">{days_s(age)}</span>' if age >= 0 else '<span class="age">sans date</span>'
-        return f'<div class="card d"><b>{e(title)}</b>{badge}<p>{e(what)}</p></div>'
+        return f'<div class="card d"><b>{e(title)}</b>{badge}<p>{e(what)}</p>{button}</div>'
     html = "".join(card(i) for i in items[:3])
     if len(items) > 3:
         html += (f'<details class="fold"><summary class="more">Voir les {len(items) - 3} autres, du plus ancien au plus récent</summary>'
@@ -131,13 +153,15 @@ def decide(road: dict, today: dt.date) -> tuple:
 
 def roadmap(road: dict, today: dt.date) -> tuple:
     """(html, late count): « En retard », then the frieze of the next dates; what has no date is counted and folded."""
+    context = lambda row: [(k, row.get(k, "")) for k in ("Sujet", "Qui", "Quand", "État", "Détail")]
     late = road.get("late", [])
     lh = ""
     for x in late:
         row, due = x["row"], dt.date.fromisoformat(x["due"])
-        title = row.get("Titre") or short(row.get("Sujet", ""))
+        title = subject_title(row)
+        button = answer(title, f"En retard de {days_s((today - due).days)} · prévu {day_s(due)}", *context(row))
         lh += (f'<div class="l"><b>{e(title)}</b><em>{days_s((today - due).days)} de retard</em>'
-               f'<small>prévu {day_s(due)} · {e(plain(row.get("Qui", "")))}</small></div>')
+               f'<small>prévu {day_s(due)} · {e(plain(row.get("Qui", "")))}</small>{button}</div>')
     late_html = f'<div class="card late"><h3>⚠ En retard · {len(late)}</h3><div class="lates">{lh}</div></div>' if late else '<div class="card"><h3 class="calm">Rien en retard</h3><div class="note">Aucune échéance passée dans « En cours » ni « Prévu ».</div></div>'
     dated, undated, running = [], [], 0
     for s in road.get("sections", []):
@@ -147,23 +171,26 @@ def roadmap(road: dict, today: dt.date) -> tuple:
             row = dict(zip(s["columns"], r))
             running += s["title"].startswith("En cours")
             m = re.search(r"\d{4}-\d{2}-\d{2}", row.get("Échéance", ""))
-            title = row.get("Titre") or short(row.get("Sujet", ""))
+            title = subject_title(row)
+            kind = "En cours" if s["title"].startswith("En cours") else "Prévu"
             if m and m.group(0) >= today.isoformat():
-                dated.append((dt.date.fromisoformat(m.group(0)), title, plain(row.get("Qui", ""))))
+                d = dt.date.fromisoformat(m.group(0))
+                dated.append((d, title, plain(row.get("Qui", "")), answer(title, f"{kind} · {day_s(d)}", *context(row))))
             elif not m:
-                undated.append((title, plain(row.get("Qui", "")), plain(row.get("Quand", "") or row.get("État", ""))))
+                undated.append((title, plain(row.get("Qui", "")), plain(row.get("Quand", "") or row.get("État", "")),
+                                answer(title, kind + " · sans date", *context(row))))
     dated.sort()
     def frieze(rows) -> list:
         """One list a month."""
         out, month = [], None
-        for d, title, who in rows:
+        for d, title, who, button in rows:
             if (d.year, d.month) != month:
                 month = (d.year, d.month)
                 out.append(f'<li class="m">{MONTHS_LONG[d.month - 1]}{"" if d.year == today.year else " %d" % d.year}</li>')
-            out[-1] += f'<li><time>{DAYS[d.weekday()]} {d.day}</time><div><b>{e(title)}</b><small>{e(who)}</small></div></li>'
+            out[-1] += f'<li><time>{DAYS[d.weekday()]} {d.day}</time><div><b>{e(title)}</b><small>{e(who)}</small>{button}</div></li>'
         return out
     # The next eight dates, three months at most: a month a column on a wide screen (UX, 22 Dec 2026).
-    months = sorted({(d.year, d.month) for d, _, _ in dated[:8]})[:3]
+    months = sorted({(x[0].year, x[0].month) for x in dated[:8]})[:3]
     shown = [x for x in dated[:8] if (x[0].year, x[0].month) in months]
     cols, later = frieze(shown), dated[len(shown):]
     if not dated:
@@ -174,7 +201,7 @@ def roadmap(road: dict, today: dt.date) -> tuple:
         label = (f"{len(later)} dates plus tard · " if later else "") + f"{running} sujets en cours · {len(undated)} sans date"
         more = f'<ul class="tl">{"".join(frieze(later))}</ul>' if later else ""
         fold = (f'<details class="fold"><summary class="more">{label}</summary>{more}<div class="und">'
-                + "".join(f'<div class="l"><b>{e(t)}</b><small>{e(w)}{" · " + e(q[:90]) if q else ""}</small></div>' for t, w, q in undated) + "</div></details>")
+                + "".join(f'<div class="l"><b>{e(t)}</b><small>{e(w)}{" · " + e(q[:90]) if q else ""}</small>{b}</div>' for t, w, q, b in undated) + "</div></details>")
     return (f'<div class="grid">{late_html}<div class="card next"><h3>Prochains objectifs</h3>{tl}{fold}</div></div>', len(late))
 
 
@@ -790,19 +817,51 @@ button.more{width:100%;background:none;font:600 14px/1.3 inherit;font-family:inh
 .light .runs i.lg,.light .note .sw{background:repeating-linear-gradient(135deg,#8A958E 0 2px,transparent 2px 4px);box-shadow:inset 0 0 0 1px #8A958E}
 .light .runs .lim{border-top-color:#55635B}
 .light svg.sp line{stroke:#AEB8B1}.light svg.sp polyline{stroke:#6E9A00}.light svg.sp circle{fill:#6E9A00;stroke:#F7F9F5}
+.rp{grid-column:1/-1;justify-self:start;margin-top:6px;font:600 12.5px/1.2 Barlow,system-ui,sans-serif;color:#b9f100;background:#0f1a15;border:1px solid #2c3b33;border-radius:20px;padding:5px 11px;white-space:nowrap;cursor:pointer}
+.tl .rp{display:inline-block}
+.rp.wt{color:#f2b84b;border-color:#5a4520}.rp.new{background:#b9f100;color:#0a1711;border-color:#b9f100}.rp.sel{outline:2px solid #b9f100;outline-offset:1px}
+.rt{box-sizing:border-box;position:fixed;top:0;right:0;bottom:0;width:400px;max-width:100%;z-index:5;background:#131f1a;border-left:1px solid #2c3b33;box-shadow:-8px 0 30px #0008;padding:16px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;font-size:14px;color:#e8efe9}
+.rt[hidden]{display:none}
+.rt *{box-sizing:border-box}
+.rt header{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:start}
+.rt h3{margin:0;font:600 17px/1.3 Barlow,system-ui,sans-serif}.rt .x{font-size:22px;line-height:1;background:none;border:0;color:#9fb0a6;cursor:pointer;padding:0 4px}
+.rt .st{font-size:12px;color:#9fb0a6}.rt .st.ok{color:#b9f100}.rt .st.wt{color:#f2b84b}.rt .st.err{color:#ff8f7a}
+.rt .ctx{background:#0f1a15;border-radius:10px;padding:8px 10px;font-size:13px;color:#b9c4be;display:grid;gap:4px;overflow-wrap:anywhere}.rt .ctx b{color:#e8efe9;font-weight:600}
+.rt .th{display:flex;flex-direction:column;gap:6px}
+.rt .msg{border-radius:10px;padding:8px 11px;max-width:92%;white-space:pre-wrap;overflow-wrap:anywhere}
+.rt .me{background:#22331a;align-self:flex-end}.rt .or{background:#0f1a15;border:1px solid #26342d;align-self:flex-start}
+.rt .me+.st{align-self:flex-end}
+.rt .msg .h{font-size:11.5px;color:#9fb0a6;margin-bottom:2px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.rt .tag{font-size:10.5px;font-weight:700;border-radius:4px;padding:1px 5px;text-transform:uppercase;letter-spacing:.04em}.rt .tag.d{background:#b9f100;color:#0a1711}.rt .tag.r{background:#2c3b33;color:#cfd9d3}
+.rt textarea{width:100%;min-height:84px;border:1px solid #2c3b33;border-radius:10px;padding:8px 10px;font:inherit;background:#0a1711;color:#e8efe9;resize:vertical}
+.rt .btns{display:flex;gap:8px;flex-wrap:wrap}
+.rt .btn{border-radius:10px;padding:9px 13px;font:600 14px/1 Barlow,system-ui,sans-serif;border:1px solid #b9f100;background:none;color:#b9f100;cursor:pointer}.rt .btn.p{background:#b9f100;color:#0a1711}.rt .btn:disabled{opacity:.5;cursor:default}
+.rt .hint{font-size:12px;color:#9fb0a6}
+.rtdone{margin-top:10px}.rtdone .rp{margin:6px 6px 0 0}.rtdone h3{margin:0;font:700 12px/1 Barlow,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a9b91}
+@media(max-width:700px){.rt{width:100%;border-left:0}}
+.light .rp{color:#4A6B00;background:#fff;border-color:#C9D2C6}.light .rp.wt{color:#8A5A00;border-color:#E8CF9C;background:#FFF8EC}.light .rp.new{background:#6F9A0C;color:#fff;border-color:#6F9A0C}.light .rp.sel{outline-color:#6F9A0C}
+.light .rt{background:#fff;border-left-color:#E4E8E0;box-shadow:-8px 0 30px #0002;color:#0E1A14}.light .rt .x,.light .rt .st,.light .rt .hint,.light .rt .msg .h{color:#55635B}
+.light .rt .st.ok{color:#4A6B00}.light .rt .st.wt{color:#8A5A00}.light .rt .st.err{color:#B3261E}
+.light .rt .ctx{background:#F7F9F5;color:#55635B}.light .rt .ctx b{color:#0E1A14}
+.light .rt .me{background:#EEF5DC}.light .rt .or{background:#F7F9F5;border-color:#E4E8E0}
+.light .rt .tag.d{background:#6F9A0C;color:#fff}.light .rt .tag.r{background:#E4E7E0;color:#55635B}
+.light .rt textarea{background:#fff;color:#0E1A14;border-color:#C9D2C6}
+.light .rt .btn{border-color:#6F9A0C;color:#4A6B00}.light .rt .btn.p{background:#6F9A0C;color:#fff}
+.light .rtdone h3{color:#55635B}
 </style>
 </head>
 <body>
 <div class="ad">
 <div class="top"><h1>Ralenti <small>admin</small></h1><div class="right"><div class="maj" id="maj" data-made="$MADE_ISO">Mis à jour <b id="ago">…</b> · <span id="at">$MADE</span></div>
 <button class="tg" id="tg" type="button" aria-label="Passer au thème clair"><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></div>
-<nav class="jump"><a href="#decider">À décider <b>$DEC_N</b></a><a href="#route">Feuille de route <b>$LATE</b></a><a href="#audience">Audience</a><a href="#robot">Robot</a><a href="#index">Index <b>$INDEX_NAV</b></a><a href="#etudes">Études <b>$STU_NAV</b></a><a href="#porte">Porte</a><a href="carnet.html">Carnet</a></nav>
+<nav class="jump"><a href="#decider">À décider <b>$DEC_N</b></a><a href="#route">Feuille de route <b>$LATE</b><b id="rt-nav"></b></a><a href="#audience">Audience</a><a href="#robot">Robot</a><a href="#index">Index <b>$INDEX_NAV</b></a><a href="#etudes">Études <b>$STU_NAV</b></a><a href="#porte">Porte</a><a href="carnet.html">Carnet</a></nav>
 
 <h2 id="decider">À décider <span>$DEC_N sujets t’attendent, le plus ancien depuis $OLDEST</span></h2>
 $DECIDE
 
 <h2 id="route">Feuille de route <span>tenue par l’orchestrateur · $ROAD_AT</span></h2>
 $ROADMAP
+<div class="card rtdone" id="rt-done" hidden><h3>Fils des sujets terminés · gardés 30 jours</h3></div>
 
 <h2 id="audience">Audience <span>les semaines avant les jours</span></h2>
 $AUDIENCE
@@ -821,6 +880,7 @@ $DOOR
 $ERRORS
 <p class="note" style="margin-top:18px">Page privée, en lecture seule, refaite toutes les heures sur notre machine.</p>
 </div>
+<aside class="rt" id="rt" hidden aria-label="Répondre sur un sujet de la feuille de route"></aside>
 <script>
 (function () {
   var maj = document.getElementById("maj"), made = new Date(maj.getAttribute("data-made"));
@@ -866,6 +926,150 @@ $ERRORS
     name();
   };
   name();
+})();
+// The user's answers on the roadmap (the user, 22 Dec 2026; UX's mock-up ux/maquettes/route-commentaires). One thread
+// per subject. A note is POSTed to the Worker (route/note), collected by our machine within five minutes and handed to
+// the orchestrator, whose answers come back in route/index.json. Every text is written as text, never as HTML.
+(function () {
+  var pane = document.getElementById("rt"), done = document.getElementById("rt-done"), nav = document.getElementById("rt-nav");
+  if (!pane) return;
+  var threads = {}, open = null, draft = {}, error = "";
+  function store(k, v) {
+    try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ }
+    return null;
+  }
+  var pending = store("route.pending") || [], seen = store("route.seen") || {};
+  function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+  function when(iso, short) {
+    var d = new Date(iso); if (isNaN(d)) return "";
+    var h = d.getHours() + " h " + ("0" + d.getMinutes()).slice(-2);
+    try { return short ? h : d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + ", " + h; } catch (e) { return h; }
+  }
+  function notes(topic) {
+    var t = threads[topic], list = t ? t.notes.slice() : [], ids = {};
+    list.forEach(function (n) { ids[n.id] = 1; });
+    pending.forEach(function (n) { if (n.topic === topic && !ids[n.id]) list.push(n); });
+    return list;
+  }
+  function fresh(topic) {  // the orchestrator's answers not yet opened
+    var k = 0, last = seen[topic] || "";
+    notes(topic).forEach(function (n) { (n.replies || []).forEach(function (r) { if (r.at > last) k++; }); });
+    return k;
+  }
+  function label(b) {
+    var topic = b.getAttribute("data-topic"), list = notes(topic), k = fresh(topic), total = list.length;
+    list.forEach(function (n) { total += (n.replies || []).length; });
+    var last = list[list.length - 1], cls = "rp";
+    if (!list.length) b.textContent = "Répondre";
+    else if (k) { b.textContent = k + (k > 1 ? " réponses" : " réponse"); cls += " new"; }
+    else if (!last.read) { b.textContent = "● envoyé"; cls += " wt"; }
+    else b.textContent = total + (total > 1 ? " messages" : " message");
+    b.className = cls + (open === b ? " sel" : "");
+  }
+  function buttons() { return [].slice.call(document.querySelectorAll("button.rp")); }
+  function labels() {
+    var here = {}, k = 0;
+    buttons().forEach(function (b) { if (!b.hasAttribute("data-done")) here[b.getAttribute("data-topic")] = 1; });
+    // A thread whose subject is no longer on the page (it went to « Fait »): listed under the roadmap.
+    [].slice.call(done.querySelectorAll("button")).forEach(function (b) { if (b !== open) done.removeChild(b); });
+    Object.keys(threads).forEach(function (topic) {
+      if (here[topic] || (open && open.getAttribute("data-topic") === topic && open.hasAttribute("data-done"))) return;
+      var b = el("button", "rp");
+      b.type = "button"; b.setAttribute("data-topic", topic); b.setAttribute("data-title", threads[topic].title || topic);
+      b.setAttribute("data-done", "1"); b.setAttribute("data-state", threads[topic].closed ? "Terminé · fil en lecture seule" : "Sujet déplacé dans la feuille de route");
+      b.setAttribute("data-ctx", ""); b.onclick = function () { show(b); };
+      done.appendChild(b);
+    });
+    done.hidden = !done.querySelector("button");
+    buttons().forEach(function (b) {
+      label(b);
+      if (b.hasAttribute("data-done")) b.textContent = b.getAttribute("data-title") + " · " + b.textContent;
+      k += fresh(b.getAttribute("data-topic")) && !b.hasAttribute("data-dup") ? fresh(b.getAttribute("data-topic")) : 0;
+    });
+    nav.textContent = k ? " · " + k + (k > 1 ? " réponses" : " réponse") : "";
+  }
+  function render() {
+    var b = open, topic = b.getAttribute("data-topic"), t = threads[topic], closed = !!(t && t.closed), list = notes(topic);
+    var keep = pane.querySelector("textarea"), had = keep && document.activeElement === keep;
+    if (keep) draft[topic] = keep.value;
+    pane.textContent = "";
+    var head = el("header"), x = el("button", "x", window.innerWidth <= 700 ? "←" : "×");
+    x.type = "button"; x.setAttribute("aria-label", "Fermer"); x.onclick = close;
+    head.appendChild(el("h3", "", b.getAttribute("data-title"))); head.appendChild(x);
+    head.appendChild(el("span", "st", b.getAttribute("data-state")));
+    pane.appendChild(head);
+    var ctx = el("div", "ctx");
+    b.getAttribute("data-ctx").split(String.fromCharCode(10)).forEach(function (line) {
+      var i = line.indexOf(String.fromCharCode(9)); if (i < 0) return;
+      var row = el("div"); row.appendChild(el("b", "", line.slice(0, i) + " : ")); row.appendChild(document.createTextNode(line.slice(i + 1)));
+      ctx.appendChild(row);
+    });
+    if (ctx.firstChild) pane.appendChild(ctx);
+    var th = el("div", "th");
+    list.forEach(function (n) {
+      var m = el("div", "msg me"), h = el("div", "h", "toi · " + when(n.at) + " ");
+      h.appendChild(el("span", "tag " + (n.kind === "decision" ? "d" : "r"), n.kind === "decision" ? "décision" : "remarque"));
+      m.appendChild(h); m.appendChild(document.createTextNode(n.text)); th.appendChild(m);
+      th.appendChild(n.read ? el("span", "st ok", "✓ lu par l’orchestre · " + when(n.read, true)) : el("span", "st wt", "● envoyé · l’orchestre le reçoit d’ici 5 min"));
+      (n.replies || []).forEach(function (r) {
+        var a = el("div", "msg or"); a.appendChild(el("div", "h", "orchestre · " + when(r.at))); a.appendChild(document.createTextNode(r.text)); th.appendChild(a);
+      });
+    });
+    if (th.firstChild) pane.appendChild(th);
+    if (closed) { pane.appendChild(el("span", "hint", "Ce sujet est terminé : son fil reste lisible 30 jours.")); }
+    else {
+      var ta = el("textarea"); ta.placeholder = list.length ? "Ta réponse…" : "Ta réponse sur ce sujet…"; ta.maxLength = 2000; ta.value = draft[topic] || "";
+      var row = el("div", "btns"), d = el("button", "btn p", "C’est ma décision"), r = el("button", "btn", "Remarque");
+      d.type = r.type = "button";
+      d.onclick = function () { send(topic, "decision", ta, [d, r]); }; r.onclick = function () { send(topic, "remarque", ta, [d, r]); };
+      row.appendChild(d); row.appendChild(r);
+      pane.appendChild(ta); pane.appendChild(row);
+      if (error) pane.appendChild(el("span", "st err", error));
+      pane.appendChild(el("span", "hint", "Une décision est relayée aux agents mot pour mot. Une remarque est lue par l’orchestre, sans rien lancer."));
+      if (had) ta.focus();
+    }
+    var last = seen[topic] || "", newest = last;
+    list.forEach(function (n) { (n.replies || []).forEach(function (r) { if (r.at > newest) newest = r.at; }); });
+    if (newest !== last) { seen[topic] = newest; store("route.seen", seen); }
+  }
+  function show(b) { open = b; error = ""; pane.hidden = false; render(); labels(); var ta = pane.querySelector("textarea"); if (ta && window.innerWidth > 700) ta.focus(); }
+  function close() {
+    var ta = pane.querySelector("textarea"), b = open;
+    if (ta && b) draft[b.getAttribute("data-topic")] = ta.value;
+    open = null; pane.hidden = true; labels(); if (b && document.contains(b)) b.focus();
+  }
+  function send(topic, kind, ta, btns) {
+    var text = ta.value.trim(); if (!text) { ta.focus(); return; }
+    btns.forEach(function (x) { x.disabled = true; });
+    var title = open.getAttribute("data-title");
+    fetch("route/note", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ topic: topic, title: title, kind: kind, text: text }) })
+      .then(function (r) { if (r.status !== 201) throw new Error("réponse " + r.status); return r.json(); })
+      .then(function (j) {
+        pending.push({ id: j.id, at: j.at, topic: topic, title: title, kind: kind, text: text, replies: [] }); store("route.pending", pending);
+        ta.value = ""; draft[topic] = ""; error = ""; if (open) render(); labels();
+      })
+      .catch(function (e) { error = "Pas envoyé (" + e.message + ") : ton texte est resté dans le champ. Recharge la page si la porte a expiré."; if (open) render(); });
+  }
+  function load() {
+    fetch("route/index.json", { cache: "no-store" }).then(function (r) { if (r.status === 404) return { threads: {} }; if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        threads = d.threads || {};
+        var ids = {};
+        Object.keys(threads).forEach(function (k) { threads[k].notes.forEach(function (n) { ids[n.id] = 1; }); });
+        var left = pending.filter(function (n) { return !ids[n.id]; });
+        if (left.length !== pending.length) { pending = left; store("route.pending", pending); }
+        if (open) render(); labels();
+      }).catch(function () { /* the buttons keep their last state */ });
+  }
+  var first = {};
+  buttons().forEach(function (b) {  // a subject shown twice (late and in a list) counts once
+    var t = b.getAttribute("data-topic"); if (first[t]) b.setAttribute("data-dup", "1"); first[t] = 1;
+    b.onclick = function () { show(b); };
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && open) close(); });
+  labels(); load();
+  setInterval(function () { if (!document.hidden) load(); }, 60000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) load(); });
 })();
 </script>
 </body>
