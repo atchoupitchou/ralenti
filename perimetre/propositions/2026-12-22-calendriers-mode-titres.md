@@ -169,3 +169,10 @@ Question de l'utilisateur, mot pour mot : « il faut ajouter le championnat belg
   robots ; Wikipédia fr et nl, qui n'ont que des tableaux sans dates.
 - **Supposé :** la page passe à la journée suivante après la journée jouée. Attend l'avis de
   l'utilisateur.
+Construite (android, bed7fc46 et 710a8080) : simulation de forge sur la base réelle, 54 matchs lus
+(journées 11 à 16), 72 → 72 matchs, 144 → 144 vidéos, 45 coups d'envoi ajoutés ; les journées 1
+à 10 restent faites par les titres. Flux publié inchangé (1,70 Mo, +945 octets avant tri). L'index
+ne retire rien aujourd'hui, il protège à partir de maintenant. Pas vu : le passage de la page à la
+journée 17 après les 26 et 27 déc. ; périmètre le regarde le 28 déc. **Onze compétitions en
+index** ; restent en titres l'Argentine (mi-janvier) et la Coupe d'Asie du Sud-Est (2028). Huit
+commits attendent le bon de l'utilisateur.
