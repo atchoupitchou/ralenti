@@ -89,8 +89,12 @@ def stored() -> list[tuple]:
 
 
 def keep(dom: str, read: int) -> int:
-    """Writes a page's games to lnb_games.json; a page without its games changes nothing (ValueError)."""
-    got = sorted(games(datetime.now(_PARIS), lambda url: dom))
+    """Writes a page's games to lnb_games.json, after those kept from the days before; a page without its games
+    changes nothing (ValueError)."""
+    got = games(datetime.now(_PARIS), lambda url: dom)
+    first = min(g[1] for g in got)  # the games played before the page's window stay, for two months
+    old = [g for g in (stored() if STORED.exists() else []) if first - 60 * 86400 < g[1] < first]
+    got = sorted(old + got)
     lines = ",\n".join(json.dumps(g, ensure_ascii=False) for g in got)  # one game a line: a day's change reads well
     STORED.write_text('{"read": %d, "games": [\n%s\n]}\n' % (read, lines))
     return len(got)
