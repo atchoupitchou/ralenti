@@ -92,8 +92,12 @@ def keep(dom: str, read: int) -> int:
     """Writes a page's games to lnb_games.json, after those kept from the days before; a page without its games
     changes nothing (ValueError)."""
     got = games(datetime.now(_PARIS), lambda url: dom)
-    first = min(g[1] for g in got)  # the games played before the page's window stay, for two months
-    old = [g for g in (stored() if STORED.exists() else []) if first - 60 * 86400 < g[1] < first]
+    # The page does not always draw the same games (30 to 40 of them, seen 22 Dec 2026): the games kept from the
+    # days before stay for two months, unless today's page gives the same game (its id, or the same home and away
+    # clubs within ten days: a game moved).
+    first, ids = min(g[1] for g in got), {g[0] for g in got}
+    moved = lambda g: any(n[4][0] == g[4][0] and n[5][0] == g[5][0] and abs(n[1] - g[1]) < 10 * 86400 for n in got)
+    old = [g for g in (stored() if STORED.exists() else []) if g[1] > first - 60 * 86400 and g[0] not in ids and not moved(g)]
     got = sorted(old + got)
     lines = ",\n".join(json.dumps(g, ensure_ascii=False) for g in got)  # one game a line: a day's change reads well
     STORED.write_text('{"read": %d, "games": [\n%s\n]}\n' % (read, lines))

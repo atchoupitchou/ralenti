@@ -172,10 +172,12 @@ def test_the_betclic_elite_is_read_in_the_page_a_browser_draws(monkeypatch):
     assert lnb.STORED.read_text() == before and schedules.fetch(db, now + 86400) == 30
     # A later page whose window begins after some games kept: those stay in the file
     all_ids = {g[0] for g in lnb.stored()}
-    recent = sorted(lnb.stored(), key=lambda g: g[1])[10:]
+    recent = sorted(lnb.stored(), key=lambda g: g[1])[10:-3]  # nor does the page always draw every game
+    late = list(recent[-1]); late[0], late[1] = "moved", late[1] + 2 * 86400  # one game moved by two days
+    gone, recent = recent[-1][0], recent[:-1] + [tuple(late)]
     monkeypatch.setattr(lnb, "games", lambda now, get=None: recent)
     assert lnb.keep("the page of a later morning", now + 2 * 86400) == 30
-    assert {g[0] for g in lnb.stored()} == all_ids and len(all_ids) == 30
+    assert {g[0] for g in lnb.stored()} == all_ids - {gone} | {"moved"} and len(all_ids) == 30
 
 
 def test_the_pro_league_is_read_on_its_calendar_page_then_on_its_game_pages(monkeypatch):
