@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Carnet · Ralenti admin</title>
+<!-- The capture notebook of the private admin (UX's mock-up ux/maquettes/carnet, validated by the user on 22 Dec 2026).
+     A static page: it reads carnet/index.json and the pictures from the same private bucket, behind the same door.
+     Sent by carnet.py (« carnet publier »); it holds no data. -->
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f5,#0d1511);--fg:light-dark(#0A1610,#eef2ee);--mut:light-dark(#56615a,#9aa69e);--card:light-dark(#fff,#16201b);--line:light-dark(#dfe3df,#26322b);--acc:light-dark(#4d6b00,#B6F000);--accbg:light-dark(#4d6b00,#B6F000);--accfg:light-dark(#fff,#0A1610);--red:light-dark(#a33,#ff8f8f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+.top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:10px max(3vw,14px);border-bottom:1px solid var(--line);font-size:14px;background:var(--card)}
+.top b{font-size:15px}.top a{color:var(--mut);text-decoration:none;padding:6px 0}.top a.on{color:var(--fg);border-bottom:2px solid var(--acc)}
+.top .r{margin-left:auto;color:var(--mut)}.top .r.old{color:var(--red)}
+.cols{display:grid;grid-template-columns:270px minmax(0,1fr) 310px;min-height:calc(100vh - 50px)}
+@media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}.side{border-right:0!important;border-bottom:1px solid var(--line)}.notes{border-left:0!important;border-top:1px solid var(--line)}}
+.side{border-right:1px solid var(--line);padding:12px;background:var(--card)}
+.side h3,.notes h3{font-size:13px;color:var(--mut);font-weight:600;margin:6px 4px 8px}
+.flt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chip{border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:13px;color:var(--mut);background:none;cursor:pointer;min-height:32px}
+.chip.on{background:var(--accbg);color:var(--accfg);border-color:var(--accbg)}.chip:disabled{opacity:.5;cursor:default}
+.fold{display:none;width:100%;text-align:left;background:none;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:14.5px;font-weight:600;cursor:pointer;min-height:44px}
+.fold span{font-weight:400;color:var(--mut)}.fold i{font-style:normal;float:right;color:var(--mut)}
+@media(max-width:1000px){.fold{display:block}.side.shut .flt,.side.shut h3,.side.shut #reps{display:none}.side:not(.shut) .fold{margin-bottom:10px}}
+.rep{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:9px 10px;cursor:pointer;margin:2px 0}
+.rep:hover{background:color-mix(in srgb,var(--acc) 8%,transparent)}.rep.on{background:color-mix(in srgb,var(--acc) 16%,transparent)}
+.rep b{display:block;font-size:14.5px}.rep span{font-size:13px;color:var(--mut)}
+.rep i{font-style:normal;float:right;font-size:12px;background:var(--red);color:var(--bg);border-radius:99px;padding:0 7px;margin-left:6px}
+.main{padding:14px 16px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--mut);margin:0 0 10px}.meta b{color:var(--fg)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.stage{display:grid;gap:10px}.stage.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:600px){.stage.two{grid-template-columns:minmax(0,1fr)}}
+.cap small{display:block;font-size:12.5px;color:var(--mut);margin:4px 0 0}
+.pic{position:relative;border-radius:6px;overflow:hidden;background:#000;line-height:0;cursor:zoom-in}
+.pic.mine.pinning{cursor:crosshair}
+.pic img{width:100%;height:auto;display:block}
+.older{display:inline-block;margin-top:8px;font-size:13.5px;color:var(--red);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;margin-top:10px;border-top:1px solid var(--line)}
+.strip button{flex:none;width:136px;background:none;border:2px solid transparent;border-radius:8px;padding:3px;cursor:pointer;text-align:left}
+.strip button.on{border-color:var(--acc)}.strip img{width:100%;height:auto;display:block;border-radius:4px;background:#000;aspect-ratio:16/9;object-fit:cover}
+.strip button span{display:block;font-size:12px;color:var(--mut);padding:3px 2px 0;line-height:1.3}
+.notes{border-left:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;background:var(--card)}
+.n{border-radius:8px;padding:8px 10px;margin:0 0 8px;background:color-mix(in srgb,var(--fg) 4%,transparent);font-size:14px;cursor:pointer;overflow-wrap:anywhere;white-space:pre-wrap}
+.n.hi{outline:2px solid var(--acc)}.n.else{opacity:.7}
+.n header{font-size:12.5px;color:var(--mut);margin-bottom:2px;white-space:normal}.n header b{color:var(--fg)}
+.pinno{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accbg);color:var(--accfg);font-size:12px;font-weight:700;margin-right:4px}
+.st{white-space:nowrap;font-size:12px;border-radius:99px;padding:0 7px;border:1px solid var(--line);margin-left:4px}.st.todo{border-color:var(--red);color:var(--red)}
+.re{font-size:13px;color:var(--mut);margin-top:4px}
+.add{margin-top:auto;padding-top:8px}
+.add textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);padding:8px;min-height:72px;resize:vertical}
+.add .row{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.btn{background:var(--accbg);color:var(--accfg);border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;min-height:40px}.btn:disabled{opacity:.5}
+.eg{font-size:13px;color:var(--mut)}.bad{color:var(--red)}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pin{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:var(--accbg);color:var(--accfg);display:grid;place-items:center;font-weight:700;font-size:13px;line-height:1;border:2px solid #0A1610;cursor:pointer;padding:0}
+.pin.hi{box-shadow:0 0 0 4px #c6f43280}.pin.done{opacity:.55}
+.full{position:fixed;inset:0;z-index:9;background:#000e;display:grid;place-items:center;cursor:zoom-out}
+.full img{max-width:100vw;max-height:100vh;display:block}
+.empty{padding:40px 16px;color:var(--mut);max-width:60ch}
+</style></head><body>
+<div class="top"><b>Ralenti · admin</b><a href="./#decider">À décider</a><a href="./#route">Feuille de route</a><a href="./#audience">Audience</a><a href="./#robot">Robot</a><a href="./#index">Index</a><a href="./#porte">Porte</a><a class="on" href="carnet.html">Carnet</a><span class="r" id="made"></span></div>
+<div class="cols" id="cols">
+ <div class="side shut" id="side"><button class="fold" id="fold" aria-expanded="false"></button><div class="flt" id="flt"></div><h3>Repères</h3><div id="reps"></div></div>
+ <div class="main">
+  <div class="meta" id="meta"></div>
+  <div class="tools"><button class="chip" id="cmp">Comparer avec la précédente</button><button class="chip" id="pinmode">Épingler une note</button><button class="chip" id="pins">Masquer les épingles</button></div>
+  <div class="stage" id="stage"></div>
+  <div id="olderbox"></div>
+  <div class="strip" id="strip"></div>
+ </div>
+ <div class="notes">
+  <h3 id="nh">Notes</h3>
+  <div id="nl"></div>
+  <div class="add">
+   <textarea id="txt" maxlength="2000" placeholder="Écrire une note sur cette capture"></textarea>
+   <div class="row"><button class="btn" id="send">Envoyer à l'orchestre</button><span class="eg" id="hint"></span></div>
+  </div>
+ </div>
+</div>
+<script>
+(function () {
+  var D = { marks: [], notes: [] }, ed = "Toutes", cur = null, ix = null, cmp = false, showPins = true, pinning = false, sel = null, draft = null, sending = false, fail = "";
+  var $ = function (id) { return document.getElementById(id); };
+  var MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+  function el(tag, attrs) {
+    var e = document.createElement(tag), k;
+    for (k in attrs || {}) { if (attrs[k] == null || attrs[k] === false) continue; if (k === "text") e.textContent = attrs[k]; else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); }
+    for (var i = 2; i < arguments.length; i++) { var c = arguments[i]; if (c == null || c === false) continue; e.appendChild(typeof c === "object" ? c : document.createTextNode(String(c))); }
+    return e;
+  }
+  function when(iso, hour) {
+    var d = new Date(iso); if (isNaN(d)) return "";
+    return (d.getDate() === 1 ? "1er" : d.getDate()) + " " + MONTHS[d.getMonth()] + (hour ? ", " + ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2) : "");
+  }
+  function img(m, s) { return "carnet/img/" + m.id + "/" + s.id + ".webp"; }
+  function mark() { for (var i = 0; i < D.marks.length; i++) if (D.marks[i].id === cur) return D.marks[i]; return null; }
+  // Notes just sent wait here until the machine's next round has put them in the index.
+  function pending() { try { return JSON.parse(localStorage.getItem("carnet.pending") || "[]"); } catch (e) { return []; } }
+  function notesOf(m) {
+    var ids = {}, all = D.notes.filter(function (n) { ids[n.id] = 1; return n.mark === m.id; });
+    var wait = pending().filter(function (n) { return !ids[n.id]; });
+    try { localStorage.setItem("carnet.pending", JSON.stringify(wait)); } catch (e) { /* private mode */ }
+    return all.concat(wait.filter(function (n) { return n.mark === m.id; }));
+  }
+  function todo(n) { return n.state !== "fait"; }
+  function go(id, shot) { $("side").classList.add("shut"); cur = id; ix = null; cmp = false; sel = null; draft = null; pinning = false; var m = mark(); if (m && shot) m.shots.forEach(function (s, i) { if (s.id === shot) ix = i; }); draw(); }
+
+  function draw() {
+    var eds = ["Toutes"]; D.marks.forEach(function (m) { if (eds.indexOf(m.edition) < 0) eds.push(m.edition); });
+    $("flt").textContent = "";
+    if (eds.length > 2) eds.forEach(function (e) { $("flt").appendChild(el("button", { class: "chip" + (e === ed ? " on" : ""), text: e, onclick: function () { ed = e; ix = null; sel = null; draft = null; draw(); } })); });
+    var vis = D.marks.filter(function (m) { return ed === "Toutes" || m.edition === ed; });
+    if (!vis.some(function (m) { return m.id === cur; })) {  // the mark with the most notes to do, else the latest capture
+      var best = vis[0], most = 0; vis.forEach(function (m) { var t = notesOf(m).filter(todo).length; if (t > most) { most = t; best = m; } });
+      cur = best ? best.id : null; ix = null;
+    }
+    var now = mark(), shut = $("side").classList.contains("shut");
+    $("fold").textContent = ""; $("fold").setAttribute("aria-expanded", String(!shut));
+    $("fold").appendChild(el("i", { text: shut ? "▾" : "▴" }));
+    $("fold").appendChild(document.createTextNode(now ? now.name + " " : "Repères "));
+    $("fold").appendChild(el("span", { text: now ? "· " + now.edition + " · " + vis.length + " repère" + (vis.length > 1 ? "s" : "") : "" }));
+    $("reps").textContent = "";
+    vis.forEach(function (m) {
+      var t = notesOf(m).filter(todo).length;
+      $("reps").appendChild(el("button", { class: "rep" + (m.id === cur ? " on" : ""), onclick: function () { go(m.id); } },
+        t ? el("i", { text: t }) : null, el("b", { text: m.name }), el("span", { text: m.device + " · " + m.edition + " · " + m.shots.length + " capture" + (m.shots.length > 1 ? "s" : "") })));
+    });
+    var m = mark();
+    if (!m || !m.shots.length) {
+      $("meta").textContent = ""; $("strip").textContent = ""; $("nl").textContent = ""; $("olderbox").textContent = "";
+      $("stage").className = "stage"; $("stage").textContent = "";
+      $("stage").appendChild(el("p", { class: "empty", text: "Aucune capture pour l'instant. Les agents en rangent une à chaque version de test et à chaque ronde du soir, pour les écrans touchés." }));
+      return;
+    }
+    if (ix == null || ix >= m.shots.length) ix = m.shots.length - 1;
+    var s = m.shots[ix], prev = m.shots[ix - 1], notes = notesOf(m), here = notes.filter(function (n) { return n.shot === s.id; });
+    if (history.replaceState) history.replaceState(null, "", "#" + m.id + "/" + s.id);
+    $("meta").textContent = "";
+    [["b", m.name], [0, m.device], [0, m.edition], [0, "version ", s.version], [0, when(s.at, true)], [0, "par " + s.by]].forEach(function (p) {
+      $("meta").appendChild(p[0] ? el("span", null, el("b", { text: p[1] })) : el("span", null, p[1], p[2] ? el("b", { text: p[2] }) : null));
+    });
+    $("stage").className = "stage" + (cmp && prev ? " two" : "");
+    $("stage").textContent = "";
+    function one(shot, mine) {
+      var pic = el("div", { class: "pic" + (mine ? " mine" + (pinning ? " pinning" : "") : "") }, el("img", { src: img(m, shot), alt: m.name + ", " + when(shot.at) + ", version " + shot.version, width: shot.w, height: shot.h }));
+      pic.addEventListener("click", function (e) {
+        if (e.target.closest(".pin")) return;
+        if (mine && pinning) {
+          var b = pic.getBoundingClientRect();
+          draft = [Math.round((e.clientX - b.left) / b.width * 100), Math.round((e.clientY - b.top) / b.height * 100)];
+          pinning = false; draw(); $("txt").focus(); return;
+        }
+        full(img(m, shot));
+      });
+      if (mine && showPins) {
+        here.forEach(function (n, i) { if (n.pin) pic.appendChild(el("button", { class: "pin" + (sel === n.id ? " hi" : "") + (todo(n) ? "" : " done"), style: "left:" + n.pin[0] + "%;top:" + n.pin[1] + "%", text: i + 1, "aria-label": "Note " + (i + 1), onclick: function () { sel = n.id; draw(); } })); });
+        if (draft) pic.appendChild(el("span", { class: "pin hi", style: "left:" + draft[0] + "%;top:" + draft[1] + "%", text: "+" }));
+      }
+      return el("div", { class: "cap" }, pic, el("small", { text: when(shot.at, true) + " · " + shot.version }));
+    }
+    if (cmp && prev) $("stage").appendChild(one(prev, false));
+    $("stage").appendChild(one(s, true));
+    // Notes left on older captures must not be lost while moving on (UX).
+    var older = notes.filter(function (n) { return todo(n) && n.shot < s.id; }).sort(function (a, b) { return a.shot < b.shot ? -1 : 1; });
+    $("olderbox").textContent = "";
+    if (older.length) $("olderbox").appendChild(el("button", { class: "older", text: older.length + " note" + (older.length > 1 ? "s" : "") + " à faire sur des captures plus anciennes", onclick: function () { go(m.id, older[0].shot); sel = older[0].id; draw(); } }));
+    $("cmp").disabled = !prev; $("cmp").classList.toggle("on", cmp && !!prev); $("cmp").textContent = prev ? "Comparer avec la précédente" : "Première capture du repère";
+    $("pins").textContent = showPins ? "Masquer les épingles" : "Montrer les épingles";
+    $("pinmode").classList.toggle("on", pinning); $("pinmode").textContent = pinning ? "Clique sur l'image…" : draft ? "Déplacer l'épingle" : "Épingler une note";
+    $("strip").textContent = "";
+    m.shots.forEach(function (k, i) {
+      var n = notes.filter(function (x) { return x.shot === k.id && todo(x); }).length;
+      var b = el("button", { class: i === ix ? "on" : "", onclick: function () { ix = i; sel = null; draft = null; draw(); } }, el("img", { src: img(m, k), alt: "", loading: "lazy" }),
+        el("span", null, when(k.at, true), el("br"), k.version + (n ? " · " + n + " note" + (n > 1 ? "s" : "") : "")));
+      $("strip").appendChild(b);
+      if (i === ix && b.scrollIntoView) b.scrollIntoView({ block: "nearest", inline: "nearest" });
+    });
+    $("nh").textContent = "Notes sur cette capture · " + here.length;
+    $("nl").textContent = "";
+    here.forEach(function (n, i) {
+      var box = el("div", { class: "n" + (sel === n.id ? " hi" : ""), onclick: function () { sel = n.id; draw(); } },
+        el("header", null, n.pin ? el("span", { class: "pinno", text: i + 1 }) : null, el("b", { text: n.who || "toi" }), " · " + when(n.at, true),
+          el("span", { class: "st" + (todo(n) ? " todo" : ""), text: n.local ? "envoyée" : todo(n) ? "à faire" : "fait" })), n.text);
+      (n.replies || []).forEach(function (r) { box.appendChild(el("div", { class: "re", text: "↳ " + r.by + ", " + when(r.at, true) + " : " + r.text })); });
+      $("nl").appendChild(box);
+    });
+    if (!here.length) $("nl").appendChild(el("p", { class: "eg", text: "Pas encore de note sur cette capture." }));
+    $("hint").className = "eg" + (fail ? " bad" : "");
+    $("hint").textContent = fail || (draft ? "Épingle posée : la note s'attache à cet endroit." : "Sans épingle, la note porte sur toute la capture. « Épingler une note », puis un clic sur l'image, l'attache à un endroit.");
+    $("send").disabled = sending;
+  }
+
+  function full(src) {
+    var box = el("div", { class: "full", role: "dialog", "aria-label": "Capture en plein écran" }, el("img", { src: src, alt: "" }));
+    function close() { if (box.parentNode) box.remove(); document.removeEventListener("keydown", key); window.removeEventListener("popstate", close); }
+    function key(e) { if (e.key === "Escape") { close(); if (history.state && history.state.full) history.back(); } }
+    box.addEventListener("click", function () { close(); if (history.state && history.state.full) history.back(); });
+    document.addEventListener("keydown", key); window.addEventListener("popstate", close);
+    history.pushState({ full: 1 }, "");  // Back closes it, on a phone too
+    document.body.appendChild(box);
+  }
+
+  $("fold").onclick = function () { $("side").classList.toggle("shut"); draw(); };
+  $("cmp").onclick = function () { cmp = !cmp; draw(); };
+  $("pins").onclick = function () { showPins = !showPins; draw(); };
+  $("pinmode").onclick = function () { pinning = !pinning; showPins = true; draw(); };
+  $("send").onclick = function () {
+    var m = mark(), text = $("txt").value.trim(); if (!m || !text || sending) return;
+    var s = m.shots[ix];
+    sending = true; fail = ""; draw();
+    fetch("carnet/note", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mark: m.id, shot: s.id, pin: draft, text: text }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (n) {
+        var p = pending(); p.push({ id: n.id, mark: m.id, shot: s.id, pin: draft, text: text, at: n.at, who: "toi", state: "à faire", local: true });
+        try { localStorage.setItem("carnet.pending", JSON.stringify(p)); } catch (e) { /* private mode */ }
+        $("txt").value = ""; draft = null; sel = n.id;
+      })
+      .catch(function (e) { fail = "La note n'est pas partie (" + e.message + "). Ton texte est gardé ici : réessaie."; })
+      .then(function () { sending = false; draw(); });
+  };
+
+  function load(first) {
+    fetch("carnet/index.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+      D = d;
+      var min = Math.round((Date.now() - new Date(d.made)) / 60000);
+      $("made").textContent = "Mis à jour " + (min < 1 ? "à l'instant" : min < 90 ? "il y a " + min + " min" : "le " + when(d.made, true));
+      if (first) { var h = decodeURIComponent(location.hash.slice(1)).split("/"); if (h[0]) { go(h[0], h[1]); return; } }
+      draw();
+    }).catch(function (e) { if (first) { $("stage").textContent = ""; $("stage").appendChild(el("p", { class: "empty bad", text: "Le carnet n'a pas pu être lu (" + e.message + ")." })); } });
+  }
+  load(true);
+  setInterval(function () { if (!document.hidden && !$("txt").value && !draft) load(false); }, 120000);
+})();
+</script>
+</body></html>

@@ -5,10 +5,12 @@
  * Two locks. Cloudflare Access stands in front of the address and lets one e-mail in. This Worker does not take
  * that on trust: it checks the signed token Access adds to each request (Cf-Access-Jwt-Assertion) — signature,
  * audience, expiry, e-mail — and refuses everything else, so a mistake in the Access settings shows a 403, not
- * the numbers. Read only: GET and HEAD.
+ * the numbers. Read only (GET and HEAD), but for one thing: a note the user writes in the capture notebook
+ * (POST /carnet/note, the user, 22 Dec 2026: « J'écris »). The note goes to a key this Worker makes itself, bounded
+ * in size, stored as text and never read back as a page; our machine collects it.
  */
 const TYPES = { html: "text/html; charset=utf-8", json: "application/json; charset=utf-8", js: "text/javascript; charset=utf-8",
-  css: "text/css; charset=utf-8", svg: "image/svg+xml", png: "image/png", woff2: "font/woff2", ttf: "font/ttf" };
+  css: "text/css; charset=utf-8", svg: "image/svg+xml", png: "image/png", webp: "image/webp", woff2: "font/woff2", ttf: "font/ttf" };
 const HEADERS = {
   "Cache-Control": "private, no-store",
   "X-Robots-Tag": "noindex, nofollow, noarchive",
@@ -70,15 +72,41 @@ async function signedIn(request, env) {
   return claims;
 }
 
+/** A note from the notebook's page. Only reached with a checked token of the one account. The caller chooses no
+ * path: the key is made here. The text is kept as it is; the page writes it as text, never as HTML. */
+async function note(request, env, url) {
+  if (request.headers.get("Origin") !== url.origin) return refuse(403, "Another origin.");
+  if (!/^application\/json\b/.test(request.headers.get("Content-Type") || "")) return refuse(415, "JSON only.");
+  const raw = await request.text();
+  if (raw.length > 12000) return refuse(413, "Too long.");
+  let b;
+  try { b = JSON.parse(raw); } catch (e) { return refuse(400, "Unreadable."); }
+  if (!b || typeof b !== "object") return refuse(400, "Unreadable.");  // « null » or a number is valid JSON
+  const text = typeof b.text === "string" ? b.text.trim() : "";
+  if (!text || text.length > 2000) return refuse(400, "A note of 1 to 2,000 characters.");
+  if (!/^[a-z0-9-]{1,80}$/.test(b.mark || "") || !/^[0-9A-Za-z]{1,40}$/.test(b.shot || "")) return refuse(400, "Unknown capture.");
+  if (!(await env.ADMIN.head("carnet/img/" + b.mark + "/" + b.shot + ".webp"))) return refuse(400, "Unknown capture.");
+  const pct = (v) => Math.max(0, Math.min(100, Math.round(Number(v))));
+  const pin = Array.isArray(b.pin) && b.pin.length === 2 && b.pin.every((v) => Number.isFinite(Number(v))) ? [pct(b.pin[0]), pct(b.pin[1])] : null;
+  const at = new Date().toISOString().replace(/\.\d+Z$/, "Z");
+  const id = "n" + at.replace(/[-:TZ]/g, "") + "-" + [...crypto.getRandomValues(new Uint8Array(4))].map((x) => x.toString(16).padStart(2, "0")).join("");
+  await env.ADMIN.put("carnet/notes/in/" + id + ".json", JSON.stringify({ id, at, mark: b.mark, shot: b.shot, pin, text }),
+    { httpMetadata: { contentType: "application/json; charset=utf-8" } });
+  return new Response(JSON.stringify({ id, at }), { status: 201, headers: { ...HEADERS, "Content-Type": "application/json; charset=utf-8" } });
+}
+
 export default {
   async fetch(request, env) {
     if (!env.ACCESS_TEAM || !env.ACCESS_AUD || !env.ACCESS_EMAIL) return refuse(403, "Closed.");
-    if (request.method !== "GET" && request.method !== "HEAD") return refuse(405, "Read only.");
+    const method = request.method, url = new URL(request.url);
+    const writing = method === "POST" && url.pathname === "/carnet/note";
+    if (method !== "GET" && method !== "HEAD" && !writing) return refuse(405, "Read only.");
     let who = null;
     try { who = await signedIn(request, env); } catch (e) { return refuse(503, "The sign-in could not be checked."); }
     if (typeof who === "string") return refuse(403, "Sign in through Cloudflare Access. (" + who + ")");
 
-    const path = new URL(request.url).pathname;
+    if (writing) return note(request, env, url);
+    const path = url.pathname;
     const name = path === "/" ? "index.html" : decodeURIComponent(path.slice(1));
     if (!/^[\w.-]+(\/[\w.-]+)*$/.test(name) || name.indexOf("..") >= 0) return refuse(404, "Not found.");
     const object = await env.ADMIN.get(name);
