@@ -216,7 +216,7 @@ fun PhoneGame(m: Match, state: UiState, vm: AppViewModel, onBack: () -> Unit, on
                 }
             }
             if (ended) item {
-                PhoneEnd(m, rows, counting, onPick = { c -> onPick(c.match) })
+                PhoneEnd(m, rows, counting, wide, onPick = { c -> onPick(c.match) })
             }
             items(ranked, key = { it.id }) { v ->
                 VersionRow(v, v.id == current.id, state, best = v == ranked.first(), football = state.feed?.football(m.league) ?: true) { currentId = v.id }
@@ -228,7 +228,7 @@ fun PhoneGame(m: Match, state: UiState, vm: AppViewModel, onBack: () -> Unit, on
 
 /** The end's rows under the video: two and a half cards on screen, the rest by the finger. No score, no thumbnail. */
 @Composable
-private fun PhoneEnd(m: Match, rows: List<dev.highlights.tv.ui.EndRow>, counting: Boolean, onPick: (dev.highlights.tv.ui.EndCard) -> Unit) {
+private fun PhoneEnd(m: Match, rows: List<dev.highlights.tv.ui.EndRow>, counting: Boolean, wide: Boolean, onPick: (dev.highlights.tv.ui.EndCard) -> Unit) {
     val ctx = LocalContext.current
     val first = rows.firstOrNull()?.takeIf { it.sameDay }?.cards?.firstOrNull()
     val go by rememberUpdatedState(onPick)
@@ -249,7 +249,10 @@ private fun PhoneEnd(m: Match, rows: List<dev.highlights.tv.ui.EndRow>, counting
             LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 items(cards, key = { it.match.id }) { card ->
                     val next = counting && card === first
-                    Column(Modifier.fillParentMaxWidth(0.38f).height(124.dp).clip(RoundedCornerShape(12.dp)).background(Panel)
+                    // Sideways (UX, 23 Dec 2026): four cards across, the league right under the names, so that both rows
+                    // nearly fit on the screen.
+                    Column((if (wide) Modifier.fillParentMaxWidth(0.235f) else Modifier.fillParentMaxWidth(0.38f).height(124.dp))
+                        .clip(RoundedCornerShape(12.dp)).background(Panel)
                         .then(if (next) Modifier.border(1.dp, Accent, RoundedCornerShape(12.dp)) else Modifier)
                         .clickable { onPick(card) }.padding(10.dp)) {
                         if (card.match.event == null) Row(Modifier.padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -257,7 +260,8 @@ private fun PhoneEnd(m: Match, rows: List<dev.highlights.tv.ui.EndRow>, counting
                             dev.highlights.tv.ui.Crest(card.match.away, 26.dp, dev.highlights.tv.data.Badges.of(card.match, 1))
                         }
                         Text(dev.highlights.tv.ui.versus(card.match, "–"), color = Color.White, fontFamily = Condensed, fontSize = 16.sp,
-                            lineHeight = 18.sp, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                            lineHeight = 18.sp, maxLines = if (wide) 1 else 2, overflow = TextOverflow.Ellipsis,
+                            modifier = if (wide) Modifier.padding(bottom = 4.dp) else Modifier.weight(1f))
                         // The league, and at the end of its line the countdown, as on the TV.
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(card.league, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, color = Muted,
