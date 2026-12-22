@@ -2006,6 +2006,8 @@ $redirect<style>
   /* Side by side with the screenshot, a smaller title keeps the text column about as tall as the picture. */
   @media (min-width: 60rem) { .hero h1 { font-size: clamp(3rem, 1rem + 3.6vw, 3.6rem); } } /* capped: the column stops growing at 69rem */
   .hero h1 em { font-style: normal; color: var(--accent-ink); }
+  /* The name above the sentence, inside the h1 (the user, 23 Dec 2026, choice A): search engines read « Ralenti Tous… » */
+  .hero h1 .nm { display: block; font-size: .42em; line-height: 1; letter-spacing: .08em; color: var(--accent-ink); margin-bottom: .25em; }
   .hero .lead { font-size: clamp(1.08rem, 1rem + .4vw, 1.25rem); color: var(--muted); margin-top: 1.2rem; max-width: 32rem; }
 
   section { padding: var(--space) 0; border-top: 1px solid var(--line); }
@@ -2204,7 +2206,7 @@ $sitebar
 <main class="wrap">
   <div class="hero split">
     <div>
-      <h1>$h1</h1>
+      <h1><span class="nm">Ralenti</span> $h1</h1>
       <p class="lead">$lead</p>
       <div class="get">
         <div class="hv atv">
