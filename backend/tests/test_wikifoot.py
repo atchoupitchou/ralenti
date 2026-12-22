@@ -230,3 +230,13 @@ def test_the_pro_league_is_read_on_its_calendar_page_then_on_its_game_pages(monk
     assert index["proleague", build.BEFORE] == at(2026, 11, 7, 15, 0) and index["proleague", build.PAST_END] == at(2026, 12, 27, 18, 15)
     assert build.fixture_of(index, "proleague", ("WES", "CLB"), at(2026, 12, 13, 18, 0)) == ("proleague:715", at(2026, 12, 13, 15, 0), "CLB")
     assert build.fixture_of(index, "proleague", ("WES", "CLB"), at(2026, 12, 13, 14, 0)) is None  # before the kick-off
+
+
+def test_a_league_whose_rounds_are_known_for_the_last_weeks_only_keeps_its_weeks():
+    """22 Dec 2026: with rounds on its last ten games only, the Betclic Élite lost the 21 games before them."""
+    now = at(2026, 12, 22, 21, 0)
+    games = [{"league": "betclicelite", "date": now - d * 86400, **({"round": {"md": 14 - d // 7}} if d < 10 else {})}
+             for d in (2, 3, 9, 10, 17, 24, 31, 38)]
+    feed = {"matches": [dict(g) for g in games]}
+    build.trim(feed, now)
+    assert len(feed["matches"]) == 6  # four weeks, not the three games of the two rounds known

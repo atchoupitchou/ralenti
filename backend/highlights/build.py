@@ -422,6 +422,8 @@ def trim(feed: dict, now: int) -> None:
             kept += edition
         else:
             units = [_round_unit(m) for m in ms]
+            if lg in WINDOWED:  # their rounds are known for the last weeks only: the weeks count, as before the index
+                units = [_round_unit({"date": m["date"]}) for m in ms]
             if any(u[0] == "round" for u in units):  # games football-data.org missed follow the dates
                 units = [u if u[0] == "round" else None for u in units]
             latest: list = []
