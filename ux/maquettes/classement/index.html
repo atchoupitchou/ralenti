@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Où en est la compétition : classement sur la page de compétition</title>
+<style>
+:root{--bg:#0A1610;--card:#111f17;--fg:#f2f5ef;--mut:#9fb0a5;--acc:#c6f432;--line:#24362b}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:30px;margin:0 0 6px}h2{font-size:22px;margin:40px 0 8px}h3{font-size:15px;color:var(--mut);margin:18px 0 8px;font-weight:600}
+p{max-width:74ch;margin:8px 0}.mut{color:var(--mut)}b.a{color:var(--acc)}
+.opt{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--card);margin-top:16px}
+.opt.rec{border-color:var(--acc)}
+.tag{display:inline-block;background:var(--acc);color:#0A1610;font-weight:700;font-size:13px;border-radius:99px;padding:1px 10px;margin-left:8px;vertical-align:middle}
+.row{display:grid;grid-template-columns:3fr 1fr;gap:14px;align-items:start}
+.row img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+figure{margin:0}figcaption{font-size:13px;color:var(--mut);margin-top:4px}
+code{background:#1b2b21;padding:1px 5px;border-radius:4px}
+ul{margin:8px 0;padding-left:20px}
+@media(max-width:760px){.row{grid-template-columns:1fr}}
+.row{grid-template-columns:3fr 1.1fr}.wide1 img{width:100%;border-radius:8px;border:1px solid var(--line)}
+table.t{border-collapse:collapse;margin:10px 0;font-size:14.5px}table.t td,table.t th{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}table.t th{color:var(--mut);font-weight:600}
+.q{border:1px solid var(--acc);border-radius:12px;padding:16px 18px;background:var(--card);margin-top:16px}
+@media(max-width:760px){table.t{display:block;overflow-x:auto}}</style></head><body><main>
+<h1>Où en est la compétition</h1>
+<p class="mut">ux · 22 déc. 2026 · demande de l'orchestre (décision de l'utilisateur : « c'est le genre d'information qui est parfaitement cohérente avec son environnement »). Rendus sur des copies des vraies pages ralenti.app/match/, bloc ajouté entouré d'orange. <b>Chiffres inventés</b> : la source reste à trouver (périmètre).</p>
+
+<h2>1. Ligue 1 : le cas simple</h2>
+<p>Le bloc « Classement » se place <b>sous la journée ouverte, au-dessus des journées repliées</b>. Ce qu'on vient voir (les résumés de la dernière journée) reste en haut ; le classement répond juste après à « et donc, ça donne quoi ? ».</p>
+<ul>
+<li>Colonnes : rang, club (lien vers sa page club), J, G N P (ordinateur seulement), +/−, Pts. Le téléphone garde J, +/−, Pts.</li>
+<li>Zones (Ligue des champions, Europa, relégation…) en barre fine à gauche, avec légende : pas de fond coloré sur la ligne.</li>
+<li>Sous le titre : « après la 14e journée » et la ligne source + date de mise à jour.</li>
+</ul>
+<div class="row"><figure><img src="img/l1-1280.png" alt="Ligue 1 sur ordinateur, thème clair"><figcaption>Ordinateur, clair : deux colonnes de 9 clubs</figcaption></figure><figure><img src="img/l1-390.png" alt="Ligue 1 sur téléphone"><figcaption>Téléphone : une colonne, J +/− Pts</figcaption></figure></div>
+<figure class="wide1" style="margin-top:14px"><img src="img/l1-1280-sombre.png" alt="Ligue 1 sur ordinateur, thème sombre"><figcaption>Thème sombre : mêmes variables que le site, rien de nouveau à dessiner</figcaption></figure>
+
+<h2>2. Source en retard ou absente</h2>
+<p>Le classement vient d'une source extérieure, jamais calculé par nous (un résultat manquant fausserait tout). Trois états :</p>
+<table class="t"><tr><th>État</th><th>Ce que la page montre</th></tr>
+<tr><td>À jour (dernière journée comprise)</td><td>« après la 14e journée » + source, date</td></tr>
+<tr><td>Une journée de retard</td><td>« après la 13e journée » + « La 14e journée n'y est pas encore » : on le dit, on ne cache rien</td></tr>
+<tr><td>Deux journées ou plus, ou pas de source</td><td><b>Pas de bloc.</b> La page redevient celle d'aujourd'hui</td></tr></table>
+<div class="row"><figure><img src="img/l1-retard-390.png" alt="Classement en retard d'une journée sur téléphone"><figcaption>Une journée de retard, téléphone</figcaption></figure><div></div></div>
+
+<h2>3. Ligue des champions : phase de ligue, puis tableau</h2>
+<p>Pendant la phase de ligue, le même bloc avec 36 clubs (deux colonnes de 18) et trois zones : 1–8 huitièmes, 9–24 barrages, 25–36 éliminés. Dès les barrages, le bloc devient deux onglets <b>« Phase de ligue · Tableau final »</b>, le tableau étant celui de la maquette des coupes déjà validée (19 déc., <a href="https://claude.ai/artifact/N96HCW7gH8FUtemdcFsMr5" style="color:var(--acc)">maquette coupes</a>), ouvert par défaut.</p>
+<figure class="wide1"><img src="img/ucl-1280.png" alt="Ligue des champions, classement de la phase de ligue"><figcaption>Ligue des champions, après la 6e journée sur 8</figcaption></figure>
+
+<h2>4. Les autres cas</h2>
+<table class="t"><tr><th>Compétition</th><th>Bloc</th></tr>
+<tr><td>Championnats (foot, rugby, basket européen, hand…)</td><td>Classement comme la Ligue 1 ; zones selon la ligue</td></tr>
+<tr><td>Coupes nationales</td><td>Le « Tableau final » déjà validé, rien de neuf</td></tr>
+<tr><td>Ligue des champions, Europa, Conférence</td><td>Phase de ligue puis onglets (section 3)</td></tr>
+<tr><td>Top 14, Pro D2 (barrages)</td><td>Classement, puis onglet « Phases finales » au printemps</td></tr>
+<tr><td>NBA, NHL, NFL</td><td>Classement par conférence, à la place des deux listes « Les 30 franchises » (les mêmes clubs, triés, avec bilan V-D)</td></tr>
+<tr><td>Tennis, MMA</td><td>Rien : leurs pages restent comme elles sont</td></tr>
+<tr><td>Tournois courts (Six Nations, coupes d'Asie)</td><td>Classement du tournoi s'il a une source, sinon rien</td></tr></table>
+
+<h2>5. Langues</h2>
+<p>Seuls les en-têtes de colonnes et la ligne « après la Ne journée » se traduisent, avec les abréviations de chaque pays : J/Pts en français, P/Pts en anglais, Sp./Pkt. en allemand, PJ/Pts en espagnol, G/Pti en italien, 試合/勝点 en japonais, لعب/نقاط en arabe (tableau en miroir, rang à droite). Le chiffre +/− reste en chiffres latins comme les scores des pages.</p>
+
+<h2>6. Et les applis ?</h2>
+<p>Recommandé : <b>pas de classement dans les applis</b> (Android TV, /tv, /web). Les cartes des applis cachent les scores ; un classement les dévoilerait. C'est la même règle que pour les coupes (« Pas de tableau dans l'appli »). Les pages de compétition montrent déjà les scores, donc le bloc n'y dévoile rien de plus.</p>
+
+<div class="q"><b>À trancher</b> (commentez directement sur la page) :
+<ul><li>Place : <b>sous la journée ouverte</b> (recommandé), ou tout en haut avant les journées, ou dans un onglet « Classement » à côté des onglets de journées ?</li>
+<li>Ordinateur : G N P gardés, ou seulement J +/− Pts comme sur téléphone ?</li></ul></div>
+</main></body></html>
