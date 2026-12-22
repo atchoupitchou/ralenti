@@ -1,0 +1,93 @@
+# Un calendrier gratuit pour les 13 compétitions en mode titres
+
+22 déc. 2026. Décision de l'utilisateur (22 déc., à l'orchestrateur, mot pour mot) : « oui pour
+trouver une ou plusieurs sources de calendrier gratuites pour TOUTES les compétitions sans
+calendriers (s'applique également aux compétitions à venir) + oui pour le relevé mensuel (mesurer
+impact si le relevé est hebdomadaire) ».
+
+Sources relevées le 22 déc. sans compte, sans clé, sans quota YouTube. Sources gratuites seulement.
+
+## En bref
+- **12 des 13 compétitions ont au moins une source gratuite et permise : Wikipédia.** La 13e, la
+  Coupe d'Asie du Sud-Est, ne rejoue qu'en 2028.
+- **Une idée simple couvre 6 championnats : le tableau des résultats de Wikipédia.** Dans un
+  championnat où chaque équipe reçoit chacune des autres une fois, une case remplie (« A reçoit B :
+  2-1 ») suffit à dire que le match a eu lieu, même sans date. Une vidéo dont la case est vide est
+  un fantôme.
+- **Le rugby a de meilleures sources que le reste** : Wikipédia en français et en anglais donne
+  chaque match avec sa date et son heure.
+- **L'API d'ESPN couvrirait presque tout, mais ses conditions interdisent les robots** (« robot,
+  spider, script »). Je ne la propose pas.
+- **Les 5 fantômes du Nations Championship peuvent être retirés tout de suite** : Wikipédia liste
+  les 42 matchs de l'édition 2026, tous joués.
+
+## Par compétition, dans l'ordre proposé
+
+| # | Compétition | Source 1 (permise) | Source 2 | Ce qui manque |
+|---|---|---|---|---|
+| 1 | Nations Championship | en.wikipedia « 2026 Nations Championship » et ses deux sous-pages (date, heure, score des 42 matchs) | fr.wikipedia « Championnat des nations 2026 » (42 matchs, heure de Paris) | rien ; pas d'édition en 2027 (Coupe du monde) |
+| 2 | Top 14 | fr.wikipedia : chaque journée avec ses 7 matchs et ses scores, dates de la journée (pas l'heure) | TheSportsDB, clé publique de test : date, heure, journée (conditions floues, limite de débit sévère) | l'heure exacte si TheSportsDB n'est pas retenu |
+| 3 | Champions Cup | fr.wikipedia « Champions Cup 2026-2027 » : 63 matchs, date et heure de Paris | en.wikipedia « … pool stage » : 48 matchs de poule | — |
+| 4 | Challenge Cup | fr.wikipedia « Challenge Cup 2026-2027 » : 51 matchs | en.wikipedia « … pool stage » : 36 matchs de poule | — |
+| 5 | Six Nations 2027 | en.wikipedia « 2027 Six Nations Championship » : 15 matchs datés | fixturedownload.com (« usage personnel et non commercial ») | la page française n'existe pas encore |
+| 6 | V.League 1 | vi.wikipedia : 182 matchs, date, heure, score, lien vers le rapport de la VPF | en.wikipedia : tableau des résultats | — |
+| 7 | Thai League 1 | API publique de la Thai League (celle du site officiel, sans connexion) : 240 matchs, date, heure, journée | en.wikipedia : tableau des résultats | conditions de l'API non écrites : même cas que l'UEFA, gardée en usage raisonnable |
+| 8 | Liga MX (Clausura 2027) | es.wikipedia « Torneo Clausura 2027 (México) » : 153 matchs, date et heure | — (le site de la Liga MX n'a rien de lisible) | une seule source ; la Liguilla s'ajoute au tirage |
+| 9 | Pro League (Belgique) | en, fr et nl.wikipedia : tableau des résultats | — (proleague.be interdit son API) | les play-offs (pas de tableau croisé) |
+| 10 | Super League (Grèce) | en et el.wikipedia : tableau des résultats | — (slgr.gr bloque nos robots) | les play-offs |
+| 11 | Betclic Élite | en.wikipedia : tableau des résultats (99 cases sur 240) | — (l'API de la LNB demande une autorisation) | les play-offs ; mise à jour de Wikipédia plus lente |
+| 12 | Liga Profesional (Argentine) | es.wikipedia « Campeonato de Primera División 2027 » | — | le calendrier 2027 n'est pas encore publié ; à revoir mi-janvier |
+| 13 | Coupe d'Asie du Sud-Est | en.wikipedia, page de l'édition | — | prochaine édition en 2028 |
+
+**Ce qui reste fermé :** les sites de la LNR, de la Ligue de rugby, de World Rugby, des Six Nations,
+de la Pro League, de la Super League grecque, d'ESPN et de la LNB interdisent la lecture
+automatique ou demandent une clé. L'API de World Rugby couvrirait les 5 compétitions de rugby :
+on pourrait lui écrire pour demander un accord, mais l'envoi demande le oui de l'utilisateur.
+
+## Règle proposée
+- **Une source avec dates et heures** (rugby, V.League, Thai League, Liga MX) : même mode index que
+  les ligues de football ; une vidéo entre si un match du calendrier lui correspond.
+- **Un tableau des résultats seul** (Pro League, Grèce, Betclic Élite) : une vidéo entre si sa case
+  est remplie, ou si elle est vide mais que le match est à venir dans les 3 jours suivant sa
+  publication (Wikipédia se met à jour avec retard). Les play-offs restent en mode titres.
+- **Une seule source** : le match entre, marqué « source unique » dans l'admin, comme les coupes.
+- **Toute compétition ajoutée à l'avenir** dit, dans sa proposition, quelle source gratuite lui sert
+  de calendrier (étape ajoutée à `perimetre/AJOUTS.md`, « Une compétition »).
+
+## Relevé mensuel ou hebdomadaire
+Ce que coûte un relevé, mesuré sur celui du 22 déc. : environ 15 minutes d'agent, autour de 2 $ de
+jetons, 0 unité de quota (tout se lit dans la base du robot).
+
+| | Mensuel | Hebdomadaire |
+|---|---|---|
+| Relevés par mois | 1 | 4 à 5 |
+| Coût par mois | ~2 $ | ~8 à 10 $ |
+| Délai moyen avant de voir un fantôme | ~15 jours (30 au pire) | ~3 jours (7 au pire) |
+
+**Ce qu'aurait changé l'hebdomadaire :** les fantômes du Nations Championship (vidéos des 14 au
+17 nov.) ont été vus le 20 déc., 33 à 36 jours plus tard ; un relevé hebdomadaire les aurait vus
+vers le 21 nov. Depuis le passage au mode index (20 déc.), aucun fantôme dans les 25 compétitions
+concernées : les vidéos écartées l'ont toutes été à juste titre.
+
+**Recommandation :** mensuel, plus un relevé une semaine après chaque nouvelle compétition ou
+chaîne. Les nouvelles chaînes sont le vrai risque : les chaînes de Taïwan ont apporté 24 des 27
+vidéos écartées de la semaine. Le relevé hebdomadaire ne vaudrait que tant qu'il reste des
+compétitions en mode titres.
+
+## Ce que je propose de confier à android (t1q)
+Dans cet ordre, une compétition à la fois, chaque étape mesurée par un relevé :
+1. le rugby (Nations Championship 2026 d'abord, ce qui retire ses 5 fantômes ; puis Top 14,
+   Champions Cup, Challenge Cup, Six Nations) ;
+2. V.League, Thai League, Liga MX ;
+3. les tableaux des résultats : Pro League, Grèce, Betclic Élite ;
+4. Argentine (dès que le calendrier 2027 paraît) et Coupe d'Asie du Sud-Est (2028).
+
+Interface : rien ne change à l'écran ; l'admin gagne les 12 compétitions dans sa page index.
+Ce qui touche au flux passe en ligne avec le oui de l'utilisateur, comme d'habitude.
+
+## Pas vérifié
+- les conditions de TheSportsDB, de fixturedownload et de l'API de la Thai League ne sont pas
+  écrites clairement ;
+- à quelle vitesse les pages Wikipédia de Grèce, de Belgique et de Betclic Élite sont mises à jour
+  après un match (relevé : 99 à 122 cases remplies, cohérent avec la mi-saison) ;
+- le décalage horaire à appliquer aux pages anglaises (heure locale du stade).
