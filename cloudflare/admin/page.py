@@ -745,7 +745,7 @@ button.more{width:100%;background:none;font:600 14px/1.3 inherit;font-family:inh
 .etu>.md{display:none}.etu.on>.md{display:block}.etu-panel{display:none}
 @media(min-width:900px){.etu.on>.md{display:none}.etu-panel.on{display:block;grid-column:1/-1;border-color:#b9f100}.etu-panel button.more{width:auto;padding:10px 28px;margin-top:14px}}
 .light .etu.on,.light .etu-panel.on{border-color:#8DB600}.light button.more{color:#4A6B00;border-color:#C9D2C6}
-.md{font-size:15px;line-height:1.5;max-width:78ch;overflow-wrap:anywhere}.md h4{font-size:17px;margin:18px 0 4px}.md h5{font-size:14px;margin:14px 0 2px;text-transform:uppercase;letter-spacing:.06em;color:#9fb0a6}
+.md{font-size:15px;line-height:1.5;overflow-wrap:anywhere}.md p,.md ul,.md h4,.md h5{max-width:78ch}.md h4{font-size:17px;margin:18px 0 4px}.md h5{font-size:14px;margin:14px 0 2px;text-transform:uppercase;letter-spacing:.06em;color:#9fb0a6}
 .md p{margin:8px 0}.md ul{margin:8px 0;padding-left:20px}.md li{margin:3px 0}.md a{color:#b9f100}.md code{font-size:13px;background:#1d2b25;border-radius:4px;padding:1px 4px}
 .md .tw{overflow-x:auto;margin:10px 0}.md table{border-collapse:collapse;font-size:14px;min-width:min(100%,420px)}
 .md th,.md td{text-align:left;vertical-align:top;padding:6px 14px 6px 0;border-top:1px solid #22322a}.md thead th{border-top:0;font-size:12px;color:#9fb0a6;font-weight:700}
