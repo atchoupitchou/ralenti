@@ -82,8 +82,13 @@ def test_the_block_on_a_league_page(monkeypatch):
     assert block.count("<tr>") == 18 * 2 + 3 and block.count('class="wide d"') == 18 * 3  # one table for phones, two columns
     assert ">Ligue des champions<" in block and ">Relégation<" in block and "n’y est pas encore" not in block
     # One round behind our calendars: said; two: no block
-    assert "La 15e journée n’y est pas encore" in site.standings_block("ligue1", [played(14, 9), played(15, 2)], now)
-    assert site.standings_block("ligue1", [played(15, 9), played(16, 2)], now) == ""
+    assert "La 15e journée n’y est pas encore" in site.standings_block("ligue1", [played(14, 9)] + [played(15, 2)] * 5, now)
+    assert site.standings_block("ligue1", [played(15, 9)] * 5 + [played(16, 2)] * 5, now) == ""
+    # Two games of a later round brought forward do not make the table late (LaLiga, 2 Dec 2026)
+    early = [played(14, 9)] * 9 + [played(23, 20), played(23, 20)]
+    assert site.played_round(early, now, 18) == 14 and 'id="classement"' in site.standings_block("ligue1", early, now)
+    # On a phone the site's general rule (each table line a grid) must not reach the block
+    assert ".cl tr{display:table-row" in site.STANDINGS_CSS and "html[dir=rtl] details.cl[open]>summary em" in site.STANDINGS_CSS
     # A league phase waits for its tabs; every language has its words
     monkeypatch.setattr(site, "TABLES", {"ligue1": table, "ucl": table})
     assert site.standings_block("ucl", [played(6, 9)], now) == ""

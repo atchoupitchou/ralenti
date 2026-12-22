@@ -54,6 +54,8 @@ ZONES = (
     (r"^(?:REL|R\d?$|ELIM|OUT)", "out"),
     (r"^(?:CH|TOP|CPO|TPO|PO\d|POC|CHPO)", "top"),
 )
+# Wikipedia's names that our aliases do not hold (forge's test build, 22 Dec 2026)
+NAMES = {("thaileague", "Port"): "POR", ("vleague", "Cong An Ho Chi Minh City"): "CAS", ("vleague", "Haiphong"): "HPH"}
 LEAGUE_PHASE = {"ucl", "uel", "uecl"}  # 1 to 8 go through, 9 to 24 play off, 25 to 36 are out
 EVERY = 86400  # each table once a day: two calls a league (the page, then its drawing)
 log = logging.getLogger(__name__)
@@ -151,7 +153,8 @@ def read(league: str, page: str, get=None, render=None) -> dict | None:
     if len(table) < 4:
         return None
     for r in table:
-        r["key"] = team_key(league, {"name": r["name"]}) or (r["page"] and team_key(league, {"name": r["page"]}))
+        r["key"] = (NAMES.get((league, r["name"])) or team_key(league, {"name": r["name"]})
+                    or (r["page"] and team_key(league, {"name": r["page"]})))
         r.pop("page")
         if league in LEAGUE_PHASE:  # the three zones of UEFA's league phase, by the rank alone
             r["zone"] = "top" if r["pos"] <= 8 else "playoff" if r["pos"] <= 24 else "out"

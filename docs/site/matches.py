@@ -3650,8 +3650,10 @@ STANDINGS_PAGES = False  # the block « Classement » on the league pages: off u
 EUROPE_PHASE = {"ucl", "uel", "uecl"}  # their league phase comes later, with its tabs (ux/maquettes/classement, 4)
 
 
-def played_round(games: list[dict], now: float) -> int | None:
-    """The last round our calendars call played: at least half of its games have kicked off three hours ago."""
+def played_round(games: list[dict], now: float, clubs: int = 0) -> int | None:
+    """The last round our calendars call played: at least half of a whole round's games (clubs / 2 of them) have
+    kicked off three hours ago. Two games brought forward do not make their round the one played (LaLiga's 23rd
+    round, two games on 2 Dec 2026)."""
     by_md: dict[int, list[bool]] = {}
     for g in games:
         md = (g.get("round") or {}).get("md") or g.get("matchday")
@@ -3664,7 +3666,7 @@ def played_round(games: list[dict], now: float) -> int | None:
         except ValueError:
             continue
         by_md.setdefault(int(md), []).append(ts + 3 * 3600 < now)
-    done = [md for md, flags in by_md.items() if sum(flags) * 2 >= len(flags)]
+    done = [md for md, flags in by_md.items() if sum(flags) * 2 >= max(len(flags), clubs // 2)]
     return max(done) if done else None
 
 
@@ -3680,7 +3682,7 @@ def standings_block(league: str, games: list[dict], now: float | None = None) ->
     rows = table["rows"]
     counts_played = [r["pld"] for r in rows]
     n = max(set(counts_played), key=counts_played.count)  # the round most clubs have played
-    ours = played_round(games, now or time.time())
+    ours = played_round(games, now or time.time(), len(rows))
     behind = (ours - n) if ours else 0
     if behind >= 2:
         return ""
@@ -3703,7 +3705,7 @@ def standings_block(league: str, games: list[dict], now: float | None = None) ->
         gd_text = "" if gd is None else ("+" if gd > 0 else "−" if gd < 0 else "") + str(abs(gd))
         return (f'<tr><td class="n"><i class="{z}"></i>{r["pos"]}</td><td class="c">{name_of(r)}</td><td{late}>{r["pld"]}</td>'
                 + ("".join(f'<td class="wide d">{"" if r.get(k) is None else r[k]}</td>' for k in ("w", "d", "l")) if wide else "")
-                + f'<td class="d"><span class="dl">{gd_text}</span></td><td class="p">{r["pts"]}</td></tr>')
+                + f'<td class="d"><span class="dl" dir="ltr">{gd_text}</span></td><td class="p">{r["pts"]}</td></tr>')
 
     def tbl(part: list[dict], wide: bool) -> str:
         head = (f'<tr><th class="c" colspan="2">{e(club)}</th><th>{e(counts[0])}</th>'
@@ -3739,6 +3741,7 @@ d.addEventListener("toggle",function(){try{localStorage.setItem("ralenti.classem
 
 STANDINGS_CSS = """
 .cl{margin-top:28px}.cl .src{font-size:13px;color:var(--muted);margin:2px 0 10px}.cl .src a{color:inherit}
+.cl table{display:table}.cl tr{display:table-row;padding:0;border-bottom:0}.cl td,.cl th{display:table-cell}.cl td:first-child{grid-column:auto}
 .cl .one{display:none}.cl .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
 .cl table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .cl th{font-size:12px;font-weight:600;color:var(--muted);text-align:end;padding:6px 6px;border-bottom:1px solid var(--line)}
@@ -3759,7 +3762,7 @@ STANDINGS_CSS = """
 .cl>summary .lead{display:none;color:var(--ink);font-weight:600;font-size:.85rem}.cl:not([open])>summary .lead{display:inline}
 .cl>summary em{font-style:normal;margin-inline-start:auto;flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--chip-line,var(--line));display:grid;place-items:center;color:var(--accent-ink);font-size:1.25rem;line-height:1;transition:transform .15s}
 .cl>summary:hover em{background:var(--panel)}
-.cl[open]>summary em{transform:rotate(90deg)}[dir=rtl] .cl[open]>summary em{transform:rotate(-90deg)}
+.cl[open]>summary em{transform:rotate(90deg)}html[dir=rtl] details.cl[open]>summary em{transform:rotate(-90deg)}
 .cl .dl{unicode-bidi:isolate;direction:ltr;display:inline-block}
 """
 
