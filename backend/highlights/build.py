@@ -21,7 +21,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 
 from .catalog import HOME_LEAGUES, LANGUAGES, LEAGUES, PRESETS, SOURCES_BY_KEY, SHORT_NAMES
-from . import catalog, cups, mma, nhl
+from . import catalog, cups, mma, nhl, note
 from .classify import classify, team_name
 from .teams import TEAMS
 
@@ -218,7 +218,7 @@ def _mma_match(c, r) -> dict:
     return m
 
 
-def group_matches(items, index: dict | None = None, rejected: list | None = None, nhl_days: dict | None = None) -> list[dict]:
+def group_matches(items, index: dict | None = None, rejected: list | None = None, nhl_days: dict | None = None, fx_of: dict | None = None) -> list[dict]:
     """items: (row, Classified) sorted by published -> list of match dicts. index (see fixtures): the leagues
     in it take their games from their fixtures only; the videos that fit none go to rejected. nhl_days (nhl.index):
     the NHL's games as Wikipedia's team pages have them, for the home team and the day of those the titles make."""
@@ -283,6 +283,8 @@ def group_matches(items, index: dict | None = None, rejected: list | None = None
                 m["draw"] = fx.split(":", 1)[-1].split("-")[1]  # "ao:2027-WS-3-1-5"
                 m["short"] = list(found[2])  # the cards' names: « Alcaraz – Djokovic »
                 m["round"] = {"stage": found[3]}  # the draw's: rounds.annotate leaves tennis alone
+            if fx_of is not None and (c.league in indexed or found):
+                fx_of[m["id"]] = fx  # for the note (note.annotate): the fixture stays out of the feed
             if fixture:  # the schedule knows who is at home, and when the game began
                 m["kickoff"], m["_home"] = fixture[1], fixture[2]
             elif c.home:  # the NHL's and the NFL's own titles: « Away vs. Home »
@@ -399,8 +401,9 @@ def build_feed(db: sqlite3.Connection, now: int | None = None) -> dict:
     now = now or int(time.time())
     stats_since = now - STATS_WINDOW_DAYS * 86400
     rejected: list = []
+    fx_of: dict = {}
     matches = group_matches(_classified_videos(db, now - HISTORY_DAYS * 86400), fixtures(db), rejected,
-                            nhl.index(db) if catalog.NORTH_AMERICA_OPEN else None)
+                            nhl.index(db) if catalog.NORTH_AMERICA_OPEN else None, fx_of)
     if rejected:  # kept for the week's check (scope): videos of a league in index mode that fit no fixture
         log.info("index mode: %d videos fit no fixture", len(rejected))
         try:
@@ -415,6 +418,7 @@ def build_feed(db: sqlite3.Connection, now: int | None = None) -> dict:
         db.commit()
     except sqlite3.OperationalError:
         pass
+    note.annotate(db, matches, fx_of, {lg["key"] for lg in LEAGUES if lg["sport"] == "football"}, now)
     all_matches = [m for m in matches if m["date"] >= stats_since]
     matches.sort(key=lambda m: m["date"], reverse=True)
     used = {v["src"] for m in matches for v in m["videos"]}
