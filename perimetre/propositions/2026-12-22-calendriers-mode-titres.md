@@ -91,3 +91,10 @@ Ce qui touche au flux passe en ligne avec le oui de l'utilisateur, comme d'habit
 - à quelle vitesse les pages Wikipédia de Grèce, de Belgique et de Betclic Élite sont mises à jour
   après un match (relevé : 99 à 122 cases remplies, cohérent avec la mi-saison) ;
 - le décalage horaire à appliquer aux pages anglaises (heure locale du stade).
+
+## Décision (22 déc. 2026)
+L'utilisateur, dans l'admin, à l'orchestrateur : « Mise en place du mode index pour toutes les
+compétitions en cours. » ; à la formule « C'est ma décision : oui, android fait le rugby puis les
+autres dans cet ordre, publication dès mon bon » : « C'est ma décision. » Travail confié à android
+(t1q) par l'orchestrateur ; la publication attend son bon. Relevé mensuel, plus un relevé une
+semaine après chaque nouvelle compétition ou chaîne.
