@@ -121,3 +121,15 @@ ordinaire, c'est ≈ 80 000 par jour, soit ≈ 2,4 millions par mois.
   - le comportement au-delà de la limite des Workers ;
   - la part de nos propres visites dans les ≈ 33 par jour ;
   - l'origine du lien qui a déclenché les robots du 22 (un partage, sans doute).
+
+## Facturation vue par l'utilisateur (23 déc.)
+
+L'utilisateur a envoyé une capture du tableau de bord de facturation de Cloudflare. Elle confirme le dépassement :
+
+- **4,50 $ facturés**, tous en « R2 Storage Class A Operations », pour l'usage observé du 7 au 23 déc. ;
+- la somme est comptée **le 19 déc.**, le jour où le cumul des écritures a passé le million (≈ 0,92 million jusqu'au 18, puis 223 000 le 19) ;
+- la page affiche un coût moyen de 0,26 $ par jour.
+
+Le montant correspond à un million entier au tarif public, ce qui laisse penser que la facturation se fait par tranche d'un million.
+
+**À ce rythme :** le cumul en est à ≈ 1,53 million au 23 déc. et monte d'≈ 80 000 écritures par jour. Il passerait 2 millions vers le 29 déc., soit **4,50 $ de plus avant la fin du cycle**, puis environ 9 à 14 $ par mois si rien ne change.
