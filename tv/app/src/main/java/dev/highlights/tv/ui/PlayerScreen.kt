@@ -194,7 +194,7 @@ fun PlayerScreen(
             // Not in the store edition: YouTube's rules forbid changing its player; subtitles then go through
             // the iframe's own parameters, the definition is YouTube's.
             if (!dev.highlights.tv.STORE && WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
-                WebViewCompat.addDocumentStartJavaScript(this, frameScript(codecsToAvoid(VideoCodecs.hardware)), YOUTUBE_ORIGINS)
+                WebViewCompat.addDocumentStartJavaScript(this, frameScript(codecsForFrame()), YOUTUBE_ORIGINS)
             }
         }
     }
@@ -794,6 +794,15 @@ internal fun qualityText(want: String, playing: String?): String? {
         want == "auto" -> listOfNotNull("Auto", now).joinToString(" · ")
         else -> now ?: qualityLabel(want)
     }
+}
+
+/** The codecs hidden from YouTube. A measuring switch, off unless set by adb (« setprop log.tag.RalentiH264 DEBUG »):
+ *  VP9 is hidden as well where the chip decodes H.264, to compare the two at 50 frames a second on a TV that drops
+ *  half of them (the Philips, forge's measures of 23 Dec 2026; the user remembered that the codec's choice had mattered). */
+internal fun codecsForFrame(): List<String> {
+    val avoid = codecsToAvoid(VideoCodecs.hardware)
+    return if (android.util.Log.isLoggable("RalentiH264", android.util.Log.DEBUG) && VideoCodecs.AVC in VideoCodecs.hardware)
+        (avoid + "vp9").distinct() else avoid
 }
 
 internal val YOUTUBE_ORIGINS = setOf("https://www.youtube.com", "https://www.youtube-nocookie.com")
