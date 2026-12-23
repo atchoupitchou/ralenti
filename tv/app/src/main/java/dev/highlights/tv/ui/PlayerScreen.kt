@@ -265,7 +265,8 @@ fun PlayerScreen(
             if (android.util.Log.isLoggable("RalentiPlayer", android.util.Log.DEBUG))
                 android.util.Log.d("RalentiPlayer", "page loads for ${video.id} (held $holdMs ms)")
             web.loadDataWithBaseURL("https://ralenti.app/", playerHtml(video.id, quality.takeIf { it in QUALITIES } ?: "hd1080", subtitles,
-                language.takeIf { Regex("[a-z]{2}").matches(it) } ?: "en"), "text/html", "utf-8", null)
+                language.takeIf { Regex("[a-z]{2}").matches(it) } ?: "en",
+                mute = android.util.Log.isLoggable("RalentiMute", android.util.Log.DEBUG)), "text/html", "utf-8", null)
         }
         if (holdMs > 0) main.postDelayed(load, holdMs) else load.run()
         onDispose {
@@ -950,7 +951,8 @@ private val CONTROLS = """
 
 /** controls=0: our own controls. rel=0: suggestions from the same channel only. */
 /** [touch]: YouTube's own controls, for a phone; the TV draws its own and drives the player by remote. */
-internal fun playerHtml(id: String, quality: String, subtitles: Boolean, lang: String, touch: Boolean = false) = """
+/** [mute]: for measurements on a TV in a home (the adb switch RalentiMute): the player starts with its sound off. */
+internal fun playerHtml(id: String, quality: String, subtitles: Boolean, lang: String, touch: Boolean = false, mute: Boolean = false) = """
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>html,body{margin:0;background:#000;height:100%;overflow:hidden}#p{width:100vw;height:100vh}</style>
 </head><body><div id="p"></div>
@@ -971,6 +973,7 @@ function make(start, cc){
     playerVars:vars,
     events:{
       onReady:function(e){
+        if($mute){ try{ e.target.mute(); }catch(x){} }
         Ralenti.ready();
         try{ Ralenti.rates((e.target.getAvailablePlaybackRates()||[1]).join(',')); }catch(x){}
         if(rate!==1) e.target.setPlaybackRate(rate);
