@@ -2815,7 +2815,7 @@ def team_bar(league: str, games: list[dict], current: list[dict]) -> str:
     """"Filtrer par équipe…", the same field as on /match/; without JavaScript, a "Choisir une équipe"
     link opening the list (?equipe=KEY keeps the choice)."""
     clubs = sorted({(t["key"], t["name"]) for g in list(games) + list(current) for t in (g["home"], g["away"])
-                    if t.get("key")}, key=lambda c: (norm_name(c[1]), c[1], c[0]))  # names alike once normalised
+                    if t.get("key")}, key=lambda c: (norm_name(c[1]) if any(x.isalnum() for x in norm_name(c[1])) else c[1].casefold(), c[1], c[0]))  # names alike once normalised
     # (Arabic, Greek, Japanese, Thai, Chinese: all empty) kept their set's chance order, and five pages of the Nations
     # League were written again at every run for nothing (forge, 23 Dec 2026)
     if len(clubs) < 3:
