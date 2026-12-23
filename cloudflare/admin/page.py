@@ -854,7 +854,7 @@ button.more{width:100%;background:none;font:600 14px/1.3 inherit;font-family:inh
 <div class="ad">
 <div class="top"><h1>Ralenti <small>admin</small></h1><div class="right"><div class="maj" id="maj" data-made="$MADE_ISO">Mis à jour <b id="ago">…</b> · <span id="at">$MADE</span></div>
 <button class="tg" id="tg" type="button" aria-label="Passer au thème clair"><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></div>
-<nav class="jump"><a href="#decider">À décider <b>$DEC_N</b></a><a href="#route">Feuille de route <b>$LATE</b><b id="rt-nav"></b></a><a href="#audience">Audience</a><a href="#robot">Robot</a><a href="#index">Index <b>$INDEX_NAV</b></a><a href="#etudes">Études <b>$STU_NAV</b></a><a href="#porte">Porte</a><a href="carnet.html">Carnet</a></nav>
+<nav class="jump"><a href="#decider">À décider <b>$DEC_N</b></a><a href="#route">Feuille de route <b>$LATE</b><b id="rt-nav"></b></a><a href="#audience">Audience</a><a href="#robot">Robot</a><a href="#index">Index <b>$INDEX_NAV</b></a><a href="#etudes">Études <b>$STU_NAV</b></a><a href="#porte">Porte</a><a href="carnet.html">Carnet</a><a href="schema.html">Schéma</a></nav>
 
 <h2 id="decider">À décider <span>$DEC_N sujets t’attendent, le plus ancien depuis $OLDEST</span></h2>
 $DECIDE
