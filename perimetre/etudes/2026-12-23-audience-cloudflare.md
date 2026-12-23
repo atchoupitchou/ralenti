@@ -155,3 +155,32 @@ J'avais supposé qu'une bonne partie des écritures réécrivaient des pages ide
 **Cache :** il ne peut pas réussir aujourd'hui. Il garde une page 10 minutes, tout envoi de plus de 600 pages le vide entièrement, et les robots visitent 40 000 pages différentes. Android vérifie ce que Cloudflare offre en gratuit pour servir ces pages sans passer par le Worker.
 
 **Conséquence pour la suite :** toute modification d'un texte commun aux pages coûte environ 4 % du gratuit du mois. Elle compte donc dans le budget d'un ajout, au même titre que la durée du passage et la taille du flux.
+
+## Mesure de forge et règle d'android (23 déc. au soir)
+
+**Constat :** un passage ordinaire du robot n'écrit presque rien (1 fichier sur 41 785 entre deux passages). Une page envoyée correspond à une écriture facturée, à 4 % près (recoupé par web).
+
+| D'où viennent les écritures | Part |
+|---|---|
+| Quatre réécritures complètes des pages (21, 21, 22, 23 déc.) | 60 % |
+| Passages de 1 000 à 8 000 pages (bascule NBA du matin, corrigée ; les autres ne sont pas expliqués) | 25 % |
+| Le reste | 15 % |
+
+**Règle d'android jusqu'au 6 janv. inclus :**
+- aucune mise en ligne qui touche le gabarit ou les textes des pages de match ;
+- ces changements sont groupés et envoyés en une fois au début de la période suivante ;
+- toute exception passe par l'utilisateur, avec son prix : 38 000 écritures, de quoi entamer le troisième million ;
+- tout passage de plus de 1 000 pages fait l'objet d'une recherche de cause le jour même.
+
+**Chantier de janvier, envoyé en une fois :**
+- retirer la date « Pays vérifiés le … » (41 % des pages qui bougent en journée) ;
+- retirer le compteur « N v. » des autres matchs de la journée (31 %) ;
+- retirer le numéro de version des textes porté par toutes les pages hors français.
+
+Ce dernier point est la clé : c'est lui qui rendra supportable un ajout de langue ou de ligue.
+
+**Conséquence pour périmètre :**
+- Jusqu'au chantier de janvier, un ajout qui change les textes des pages de match (nouvelle langue, nouveau libellé) coûte une réécriture complète, soit 38 000 écritures.
+- Un ajout qui crée seulement de nouvelles pages ne coûte que ces pages (par exemple les pages d'une ligue).
+- Toute proposition doit donner ce chiffre.
+- L'objectif « nettement sous 32 000 par jour » est tenu en usage ordinaire (3 360 à 17 000 par jour), mais pas encore lors d'un ajout.
