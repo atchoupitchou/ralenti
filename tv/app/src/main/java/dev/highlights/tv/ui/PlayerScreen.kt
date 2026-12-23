@@ -263,8 +263,10 @@ fun PlayerScreen(
     LaunchedEffect(Unit) {
         // 20 s for the frame to be ready: the Fire TV Stick, opening a second player after a refusal, was not ready
         // in 10 (forge, 23 Dec 2026: three tries out of three ended in YouTube). « Ça prend du temps » shows from 6 s.
-        delay(20_000); if (!ready) fail(slow = true)
-        delay(15_000); if (!started) fail(slow = true)
+        // While the bar offers a way out (« Ça tarde. ▲ … », from 6 s), the person chooses to wait or to leave: the
+        // app does not leave Ralenti by itself (UX, 23 Dec 2026). With nothing to offer, it gives up as before.
+        delay(20_000); if (!ready && !slow) fail(slow = true)
+        delay(15_000); if (!started && !slow) fail(slow = true)
     }
     LaunchedEffect(Unit) { delay(SLOW_MS); if (!started && !done && (slowOther != null || slowYoutube)) slow = true }
 
