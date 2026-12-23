@@ -13,12 +13,13 @@ store (schema.html), never to the public site.
 
 The content file:
     made, by, intro               a date, who gathered it, the one-paragraph overview
+    risk                          one known risk, said under the overview (optional)
     lanes   [{title, note, nodes: [{label, sub, ai}]}]      the drawing's columns, left to right
     workshop {title, nodes: [...]}                          the band under the columns
     flows   ["A → B : what, how often", ...]
     groups  [{title, lead, ai, services: [{name, use, flow, cost, who, v, s}]}]
             v = what was verified (green), s = what is only supposed (grey); either may be empty
-    gaps    [{t, x}]              disagreements and holes, shown as they are
+    gaps    [{t, x, risk}]        disagreements and holes, shown as they are; risk: true spans the row
 """
 import json
 import pathlib
@@ -51,12 +52,14 @@ def state(s: dict) -> str:
 
 
 def service(s: dict) -> str:
-    rows = "".join(f"<dt>{label}</dt><dd>{e(s[key])}</dd>" for key, label in
-                   (("use", "À quoi il sert"), ("flow", "Qui parle à qui"), ("cost", "Coût et limites"), ("who", "Qui s’en occupe"))
-                   if s.get(key) and s[key] != "—")
+    def rows(keys):
+        return "".join(f"<dt>{label}</dt><dd>{e(s[key])}</dd>" for key, label in keys if s.get(key) and s[key] != "—")
     marks = (f'<p class="lv"><b>Vérifié</b> {e(s["v"])}</p>' if s.get("v") else "") + \
             (f'<p class="ls"><b>Supposé</b> {e(s["s"])}</p>' if s.get("s") else "")
-    return f'<article class="sv"><h4>{e(s["name"])}{state(s)}</h4><dl>{rows}</dl>{marks}</article>'
+    rest = rows((("flow", "Qui parle à qui"), ("cost", "Coût et limites"), ("who", "Qui s’en occupe")))
+    # On a phone the card shows its name, its mark and what it is for; a touch opens the rest (UX, 23 Dec 2026).
+    return (f'<article class="sv"><h4>{e(s["name"])}{state(s)}</h4><dl>{rows((("use", "À quoi il sert"),))}</dl>'
+            f'<details class="mo"><summary>Le détail</summary><dl>{rest}</dl>{marks}</details></article>')
 
 
 def render(c: dict) -> str:
@@ -71,14 +74,15 @@ def render(c: dict) -> str:
         f'<h2 id="{slug(g["title"])}"{" class=\"gia\"" if g.get("ai") else ""}>{e(g["title"])} <span>{len(g["services"])} services</span></h2>'
         + (f'<p class="lead">{e(g["lead"])}</p>' if g.get("lead") else "")
         + f'<div class="svs">{"".join(service(s) for s in g["services"])}</div>' for g in c["groups"])
-    gaps = "".join(f'<div class="gp"><b>{e(g["t"])}</b><p>{e(g["x"])}</p></div>' for g in c["gaps"])
+    gaps = "".join(f'<div class="gp{" rk" if g.get("risk") else ""}"><b>{e(g["t"])}</b><p>{e(g["x"])}</p></div>' for g in c["gaps"])
+    risk = f'<p class="risk"><b>Risque connu</b> {e(c["risk"])} <a href="#trous">Voir les trous</a></p>' if c.get("risk") else ""
     total = sum(len(g["services"]) for g in c["groups"])
     try:
         import page  # the admin page's own icons, when this runs beside it
         icons = page.ICONS
     except Exception:
         icons = ""
-    return (PAGE.replace("$ICONS", icons).replace("$MADE", e(c["made"])).replace("$BY", e(c["by"])).replace("$INTRO", e(c["intro"]))
+    return (PAGE.replace("$ICONS", icons).replace("$MADE", e(c["made"])).replace("$BY", e(c["by"])).replace("$INTRO", e(c["intro"])).replace("$RISK", risk)
             .replace("$LANES", lanes).replace("$WORKSHOP", workshop).replace("$FLOWS", flows).replace("$NAV", nav)
             .replace("$GROUPS", groups).replace("$GAPS_N", str(len(c["gaps"]))).replace("$GAPS", gaps).replace("$TOTAL", str(total)))
 
@@ -144,9 +148,15 @@ i.ia{font:700 10px/1 Barlow,system-ui,sans-serif;font-style:normal;letter-spacin
 .lv b{color:var(--v);font-weight:700;margin-inline-end:4px}.ls b{color:var(--s);font-weight:700;margin-inline-end:4px}
 .gps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .gp{background:var(--warnbg);border:1px solid var(--warnline);border-radius:14px;padding:12px 14px}
+.gp.rk{grid-column:1/-1}
+.risk{margin:10px 0 8px;max-width:820px;background:var(--warnbg);border:1px solid var(--warnline);border-radius:12px;padding:9px 12px;font-size:14px;color:var(--soft)}
+.risk b{color:var(--warn);margin-inline-end:6px}.risk a{color:var(--ink);white-space:nowrap}
+.mo>summary{display:none}.mo>dl{margin-top:5px}
 .gp b{font-size:15px}.gp p{margin:4px 0 0;color:var(--soft);font-size:14px}
 @media(max-width:900px){.map{grid-template-columns:1fr;}.ar{width:2px;height:18px;justify-self:center;margin:4px 0}.ar::after{right:-4px;top:auto;bottom:-1px;border-top:7px solid var(--mut);border-bottom:0;border-left:5px solid transparent;border-right:5px solid transparent}
 .wsn{grid-template-columns:1fr 1fr}.fl,.svs,.gps{grid-template-columns:1fr}}
+@media(max-width:700px){.mo>summary{display:block;list-style:none;cursor:pointer;margin-top:8px;padding:8px 10px;border:1px dashed var(--line2);border-radius:10px;color:var(--acc);font-weight:600;font-size:13px;text-align:center}
+.mo>summary::-webkit-details-marker{display:none}.mo[open]>summary{border-style:solid;color:var(--mut)}.mo[open]>summary::after{content:" · replier"}.mo>dl{margin-top:8px}}
 @media(max-width:520px){.wsn{grid-template-columns:1fr}.sv dl{grid-template-columns:1fr;gap:1px}.sv dd{margin-bottom:6px}.intro{font-size:16.5px}}
 </style>
 </head>
@@ -156,6 +166,7 @@ i.ia{font:700 10px/1 Barlow,system-ui,sans-serif;font-style:normal;letter-spacin
 <button class="tg" id="tg" type="button" aria-label="Changer de thème"><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></div>
 
 <p class="intro">$INTRO</p>
+$RISK
 <p class="by">$BY · État du $MADE · $TOTAL services</p>
 <div class="leg"><span><i class="v"></i>vérifié par l’agent qui s’en occupe</span><span><i class="s"></i>supposé, pas encore vérifié</span><span><i class="ia" style="margin:0">IA</i>un service d’intelligence artificielle</span></div>
 
@@ -172,6 +183,7 @@ $GROUPS
 <div class="gps">$GAPS</div>
 </div>
 <script>
+(function(){var q=window.matchMedia("(max-width:700px)");function set(){var d=document.querySelectorAll("details.mo");for(var i=0;i<d.length;i++)d[i].open=!q.matches}set();if(q.addEventListener)q.addEventListener("change",set)})();
 document.getElementById("tg").addEventListener("click",function(){var l=document.documentElement.className==="light"?"dark":"light";document.documentElement.className=l;try{localStorage.setItem("ralenti-theme",l)}catch(e){}});
 </script>
 </body>
