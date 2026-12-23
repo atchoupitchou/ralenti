@@ -392,6 +392,14 @@ def crawler() -> dict:
                                                             headers={"User-Agent": "ralenti-admin"}), timeout=60).read()
         r = json.loads(raw)
         out["quota_today"], out["quota"] = r.get("today"), r.get("quota")
+        # Pages sent to the store by day (one page sent is one R2 write), and how many of them in runs that rewrote
+        # every page: what the ordinary pace of writes is, without those (android and scope, 23 Dec 2026).
+        sent = {}
+        for x in r.get("runs", []):
+            d = sent.setdefault((x.get("t") or "")[:10], {"sent": 0, "full": 0})
+            d["sent"] += x.get("pages_sent") or 0
+            d["full"] += (x.get("pages_sent") or 0) if x.get("pages_full") else 0
+        out["pages_days"] = sent
         out["crawls"] = [{k: x.get(k) for k in ("t", "day", "units", "by", "seconds", "feed_bytes", "ok", "pages_full")} for x in r.get("runs", [])[-200:]]
         # A run that rebuilds every match page is long, and that is expected: the crawler says so itself (pages_full),
         # its record falling inside the workflow run. Without that word the page falls back on the length alone.
