@@ -133,3 +133,25 @@ L'utilisateur a envoyé une capture du tableau de bord de facturation de Cloudfl
 Le montant correspond à un million entier au tarif public, ce qui laisse penser que la facturation se fait par tranche d'un million.
 
 **À ce rythme :** le cumul en est à ≈ 1,53 million au 23 déc. et monte d'≈ 80 000 écritures par jour. Il passerait 2 millions vers le 29 déc., soit **4,50 $ de plus avant la fin du cycle**, puis environ 9 à 14 $ par mois si rien ne change.
+
+## Correction d'android (23 déc.)
+
+J'avais supposé qu'une bonne partie des écritures réécrivaient des pages identiques. C'était faux. Le robot n'envoie déjà que les fichiers dont l'empreinte a changé : les pages changent donc vraiment.
+
+**D'où viennent les écritures** (chiffres du robot, `runs.json`) : 108 959 le 21 déc., 77 926 le 22, 49 124 le 23 en cours de journée. Trois causes :
+
+1. **Chaque changement de texte ou de modèle réécrit toutes les pages.** C'est environ 37 000 à 40 000 écritures à chaque fois, soit 4 % du gratuit du mois :
+   - le classement, le 22 au soir ;
+   - le lien NBA, le 23 : un numéro de version porté par toutes les pages hors français ;
+   - deux fois le 21.
+2. **Le lien de nuit NBA réécrivait 7 000 pages chaque matin.** C'est corrigé ; android attend environ 700 écritures le 24.
+3. **Le fond ordinaire :** 60 à 220 pages par passage, soit 10 000 à 15 000 par jour. Ce n'est pas encore expliqué : android a demandé à forge quelles pages changent entre deux passages.
+
+**Pistes d'android :**
+- sortir des pages ce qui change partout à la fois (numéro de version, adresse de la feuille de style) ;
+- ne plus répéter sur chaque page de match le bloc de toute sa journée ;
+- regrouper les mises en ligne de texte.
+
+**Cache :** il ne peut pas réussir aujourd'hui. Il garde une page 10 minutes, tout envoi de plus de 600 pages le vide entièrement, et les robots visitent 40 000 pages différentes. Android vérifie ce que Cloudflare offre en gratuit pour servir ces pages sans passer par le Worker.
+
+**Conséquence pour la suite :** toute modification d'un texte commun aux pages coûte environ 4 % du gratuit du mois. Elle compte donc dans le budget d'un ajout, au même titre que la durée du passage et la taille du flux.
