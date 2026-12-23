@@ -226,8 +226,10 @@ fun App(vm: AppViewModel) {
                             onSubtitles = { on -> vm.updatePrefs { it.copy(subtitles = on) } },
                             next = next?.let { (nm, nv) -> Triple(nm, nv, state.feed?.sources?.get(nv.src)) },
                             onPlaying = { vm.embed.worked(v) },
-                            onFailed = {
-                                vm.embed.failed(v)
+                            onFailed = { slow ->
+                                // A player that was only slow is not held against its channel: two such « failures »
+                                // sent every later video of the channel to YouTube (forge on the stick, 23 Dec 2026).
+                                if (!slow) vm.embed.failed(v)
                                 if (s.chained) {
                                     // Nobody asked for this one: skip it rather than leave the app.
                                     val n = nextAfter(m, v)
@@ -239,7 +241,9 @@ fun App(vm: AppViewModel) {
                                     val stats = state.feed?.let { Ranking.statsIndex(it) }.orEmpty()
                                     val other = Ranking.rankedVideos(m, state.prefs, state.country, stats)
                                         .firstOrNull { it.id != v.id && it.availableIn(state.country) != false && vm.embed.shouldTry(it) }
-                                    if (other != null) {
+                                    // After a slow start, no other version in our player (it would be as slow, and
+                                    // « ne joue pas ici » would be false): this video in YouTube, said as such.
+                                    if (other != null && !slow) {
                                         stack = stack.dropLast(1) + Screen.Player(m.id, other.id)
                                         Toast.makeText(ctx, otherVersionText(ctx, state.feed?.sources?.get(v.src),
                                             state.feed?.sources?.get(other.src)), Toast.LENGTH_LONG).show()

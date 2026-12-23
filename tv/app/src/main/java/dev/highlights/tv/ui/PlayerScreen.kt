@@ -90,7 +90,8 @@ fun PlayerScreen(
     /** The highlight that follows, shown at the end with a countdown; null: back to the list. */
     next: Triple<Match, Video, SourceInfo?>?,
     onPlaying: () -> Unit,
-    onFailed: () -> Unit,
+    /** [slow]: nothing came in time (a slow device, a slow line), not a refusal by YouTube. */
+    onFailed: (slow: Boolean) -> Unit,
     onNext: () -> Unit,
     onClose: () -> Unit,
     /** The preferred definition (Prefs.quality): where each video starts. The bar's list changes it for this video only. */
@@ -199,8 +200,8 @@ fun PlayerScreen(
         }
     }
     fun js(code: String) = web.evaluateJavascript(code, null)
-    fun fail() {
-        if (!done) { done = true; failed() }
+    fun fail(slow: Boolean = false) {
+        if (!done) { done = true; failed(slow) }
     }
 
     DisposableEffect(Unit) {
@@ -260,8 +261,10 @@ fun PlayerScreen(
 
     // Nothing after 10 s, or no picture after 25 s: the YouTube app will do better.
     LaunchedEffect(Unit) {
-        delay(10_000); if (!ready) fail()
-        delay(15_000); if (!started) fail()
+        // 20 s for the frame to be ready: the Fire TV Stick, opening a second player after a refusal, was not ready
+        // in 10 (forge, 23 Dec 2026: three tries out of three ended in YouTube). « Ça prend du temps » shows from 6 s.
+        delay(20_000); if (!ready) fail(slow = true)
+        delay(15_000); if (!started) fail(slow = true)
     }
     LaunchedEffect(Unit) { delay(SLOW_MS); if (!started && !done && (slowOther != null || slowYoutube)) slow = true }
 
