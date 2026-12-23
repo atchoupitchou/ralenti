@@ -346,6 +346,75 @@ def robot(data: dict, today: dt.date) -> str:
     return f'<div class="grid four">{"".join(out)}</div>'
 
 
+def gauge(value: float, limit: float) -> tuple:
+    """(html, word) for a free allowance: a mark at half, amber past it, red from four fifths (scope, 23 Dec 2026)."""
+    share = value / limit if limit else 0
+    state = "bad" if share >= .8 else "warn" if share >= .5 else "ok"
+    word = ("✕ limite gratuite dépassée" if share > 1 else "▲ alerte : plus de 80 %" if share >= .8
+            else "▲ plus de la moitié" if share >= .5 else "✓ sous la moitié")
+    cls = "" if state == "ok" else " " + state
+    return (f'<div class="meter half{cls}"><i style="width:{min(100, max(1, round(100 * share)))}%"></i></div>'
+            f'<span class="st {state}">{word} · {round(100 * share)} %</span>')
+
+
+def big(v: float) -> str:
+    """1,53 million, 381 913."""
+    return (n(v / 1e6) + " million" + ("s" if v >= 2e6 else "")) if v >= 1e6 else n(int(v))
+
+
+def consumption(data: dict, today: dt.date) -> str:
+    """What Cloudflare counts against its free allowances, and what a visit costs in requests and writes
+    (the user, 23 Dec 2026: « ce sont des états de consommation qu'on doit suivre de près »)."""
+    u, lim, days = data.get("usage"), data["limits"], data.get("days", {})
+    if not u:
+        return '<div class="card kpi"><h3>Consommation Cloudflare</h3><div class="note">Cloudflare n’a pas répondu à cette mise à jour.</div></div>'
+    t, y = today.isoformat(), (today - dt.timedelta(days=1)).isoformat()
+    out = []
+    # Workers: a day's allowance, so today's count, with yesterday and the week's highest beside it
+    w = {d: sum(v.values()) for d, v in u["workers"].items()}
+    top = max(w, key=w.get) if w else t
+    out.append(f'<div class="card kpi"><h3>Requêtes des Workers, aujourd’hui</h3><div class="v">{n(w.get(t, 0))}<small>sur {n(lim["workers_day"])} par jour</small></div>{gauge(w.get(t, 0), lim["workers_day"])}'
+               f'<div class="note">hier : {n(w.get(y, 0))} · plus haut des 9 jours : {n(w.get(top, 0))} le {day_s(dt.date.fromisoformat(top), False)} ({round(100 * w.get(top, 0) / lim["workers_day"])} %) · jour en heure UTC</div>'
+               + bars([(k.replace("ralenti-", ""), v) for k, v in (u["workers"].get(y) or u["workers"].get(t) or {}).items()], 5)
+               + '<div class="note">par Worker, hier · au-delà de la limite, les requêtes en trop sont refusées</div></div>')
+    # R2 class A: a month's allowance, with where the month is heading
+    a_days = u["r2_a_days"]
+    a = sum(a_days.values())
+    last = [a_days.get((today - dt.timedelta(days=i)).isoformat(), 0) for i in range(1, 8)]
+    pace = sum(last) / max(1, len([x for x in last if x]))
+    end = (today.replace(day=28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1)
+    proj = a + pace * (end - today).days
+    extra = lambda v: max(0, -(-(v - lim["r2_a_month"]) // 1_000_000)) * 4.5  # billed by the million begun (Cloudflare's documentation, read by android on 23 Dec 2026)
+    out.append(f'<div class="card kpi"><h3>R2, opérations de classe A, ce mois</h3><div class="v">{big(a)}<small>sur 1 million gratuit</small></div>{gauge(a, lim["r2_a_month"])}'
+               f'<div class="note">écritures et listes · hier : {n(a_days.get(y, 0))} · rythme des 7 derniers jours : {n(int(pace))} par jour</div>'
+               f'<div class="note"><b>Fin du mois, à ce rythme : {big(proj)}</b> ({round(100 * proj / lim["r2_a_month"])} %)'
+               + (f' · coût estimé : {n(float(extra(a)))} $ à ce jour, {n(float(extra(proj)))} $ à la fin du mois (4,50 $ par million entamé au-delà du premier, d’après la documentation de Cloudflare lue par android)' if proj > lim["r2_a_month"] else '')
+               + '</div>' + bars([(k.replace("ralenti-", ""), v) for k, v in u["r2_a_buckets"].items()], 4)
+               + '<div class="note">par espace de stockage · pour rester gratuit : moins de 32 000 par jour</div></div>')
+    b = sum(u["r2_b_days"].values())
+    out.append(f'<div class="card kpi"><h3>R2, opérations de classe B, ce mois</h3><div class="v">{big(b)}<small>sur 10 millions gratuits</small></div>{gauge(b, lim["r2_b_month"])}'
+               f'<div class="note">lectures · hier : {n(u["r2_b_days"].get(y, 0))}</div></div>')
+    st = u["storage"]
+    total = sum(x["bytes"] for x in st.values())
+    out.append(f'<div class="card kpi"><h3>R2, stockage</h3><div class="v">{n(total / 1e9)} Go<small>sur {n(lim["r2_bytes"] / 1e9).split(",")[0]} Go gratuits</small></div>{gauge(total, lim["r2_bytes"])}'
+               + bars([(k.replace("ralenti-", ""), round(v["bytes"] / 1e6)) for k, v in st.items()], 4)
+               + f'<div class="note">en Mo, par espace · {n(sum(x["objects"] for x in st.values()))} fichiers</div></div>')
+    q = ((data.get("crawler") or {}).get("quota_today") or {}).get("units")
+    if q is not None:
+        out.append(f'<div class="card kpi"><h3>Quota YouTube du jour</h3><div class="v">{n(q)}<small>sur {n(lim["quota"])} (notre plafond)</small></div>{gauge(q, lim["quota"])}'
+                   '<div class="note">Google en donne 10 000 par jour ; le détail est dans « Robot »</div></div>')
+    # What one human visit costs: yesterday, a whole day
+    v = (days.get(y) or {}).get("visits")
+    if v:
+        out.append(f'<div class="card kpi"><h3>Coût d’une visite, hier</h3><div class="v">{n(round(w.get(y, 0) / v))}<small>requêtes de Worker par visite humaine</small></div>'
+                   f'<div class="v" style="margin-top:8px">{n(round(a_days.get(y, 0) / v))}<small>écritures R2 par visite humaine</small></div>'
+                   f'<div class="note">{n(v)} visites humaines hier pour {n(w.get(y, 0))} requêtes et {n(a_days.get(y, 0))} écritures · presque tout vient des robots et de nos propres passages, pas des visiteurs : '
+                   'si ces deux nombres ne baissent pas quand l’audience monte, la montée en charge coûtera</div></div>')
+    return (f'<div class="grid three">{"".join(out)}</div>'
+            '<p class="note">Limites de l’offre gratuite de Cloudflare. Repère à 50 %, alerte à 80 % (un message à l’orchestrateur, une fois par limite). '
+            'Mois compté du 1er, en heure UTC : supposé égal au mois de facturation, la facture elle-même n’est pas lisible par l’admin.</p>')
+
+
 def road_at(road: dict) -> str:
     try:
         d = dt.datetime.fromisoformat(road["updated"])
@@ -650,7 +719,7 @@ def render(data: dict) -> str:
     local = made.astimezone(PARIS)  # the script below writes the reader's own hour
     return PAGE.replace("$ICONS", ICONS).replace("$MADE_ISO", data["made"]).replace("$MADE", f"{day_s(local.date())}, {local.hour} h {local.minute:02d}") \
         .replace("$DEC_N", str(dec_n)).replace("$OLDEST", days_s(oldest)).replace("$LATE", ("%d en retard" % late_n) if late_n else "à jour") \
-        .replace("$DECIDE", dec_html).replace("$ROADMAP", road_html).replace("$AUDIENCE", audience(data, today)).replace("$ROBOT", robot(data, today)).replace("$DOOR", door(data, today)).replace("$INDEX_SUB", index_sub).replace("$INDEX_NAV", index_nav).replace("$INDEX", index_html) \
+        .replace("$DECIDE", dec_html).replace("$ROADMAP", road_html).replace("$AUDIENCE", audience(data, today)).replace("$ROBOT", robot(data, today)).replace("$CONSO", consumption(data, today)).replace("$DOOR", door(data, today)).replace("$INDEX_SUB", index_sub).replace("$INDEX_NAV", index_nav).replace("$INDEX", index_html) \
         .replace("$STUDIES", stu_html).replace("$STU_NAV", ("%d en retard" % stu_late) if stu_late else "") \
         .replace("$ERRORS", err).replace("$ROAD_AT", road_at(road))
 
@@ -725,6 +794,7 @@ details.fold{grid-column:1/-1}details.fold[open]>.more{border-style:solid}
 .meter{height:10px;border-radius:5px;background:#1d2b25;margin:10px 0 4px;position:relative}
 .meter i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:#b9f100}
 .meter.warn i{background:#f2b84b}.meter.bad i{background:#ff7a63}
+.meter.half::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1.5px;background:#9aa79f}
 .scale{display:flex;justify-content:space-between;font-size:12px;color:#8a9b91}
 .kpi h3{margin:0 0 6px;font:600 13px/1.2 Barlow,system-ui,sans-serif;color:#9fb0a6}
 .kpi .v{font:700 30px/1 "Big Shoulders Display",Barlow,system-ui,sans-serif;color:#fff}
@@ -808,6 +878,7 @@ button.more{width:100%;background:none;font:600 14px/1.3 inherit;font-family:inh
 .light .bigv span{color:#3D4A43}
 .light .kpi h3,.light .kpi .v small{color:#55635B}
 .light .meter{background:#E4E8E0}.light .meter i{background:#8DB600}
+.light .meter.half::after{background:#55635B}
 .light .meter.warn i{background:#D99A1E}.light .meter.bad i{background:#D9472F}
 .light .st.ok{color:#4A6B00}.light .st.warn{color:#9A5B00}.light .st.bad{color:#B3261E}
 .light .hb span{color:#3D4A43}.light .hb i{background:#8DB600}
@@ -854,7 +925,7 @@ button.more{width:100%;background:none;font:600 14px/1.3 inherit;font-family:inh
 <div class="ad">
 <div class="top"><h1>Ralenti <small>admin</small></h1><div class="right"><div class="maj" id="maj" data-made="$MADE_ISO">Mis à jour <b id="ago">…</b> · <span id="at">$MADE</span></div>
 <button class="tg" id="tg" type="button" aria-label="Passer au thème clair"><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></div>
-<nav class="jump"><a href="#decider">À décider <b>$DEC_N</b></a><a href="#route">Feuille de route <b>$LATE</b><b id="rt-nav"></b></a><a href="#audience">Audience</a><a href="#robot">Robot</a><a href="#index">Index <b>$INDEX_NAV</b></a><a href="#etudes">Études <b>$STU_NAV</b></a><a href="#porte">Porte</a><a href="carnet.html">Carnet</a><a href="schema.html">Schéma</a></nav>
+<nav class="jump"><a href="#decider">À décider <b>$DEC_N</b></a><a href="#route">Feuille de route <b>$LATE</b><b id="rt-nav"></b></a><a href="#audience">Audience</a><a href="#robot">Robot</a><a href="#conso">Consommation</a><a href="#index">Index <b>$INDEX_NAV</b></a><a href="#etudes">Études <b>$STU_NAV</b></a><a href="#porte">Porte</a><a href="carnet.html">Carnet</a><a href="schema.html">Schéma</a></nav>
 
 <h2 id="decider">À décider <span>$DEC_N sujets t’attendent, le plus ancien depuis $OLDEST</span></h2>
 $DECIDE
@@ -868,6 +939,9 @@ $AUDIENCE
 
 <h2 id="robot">Robot <span>les quatre limites des ajouts</span></h2>
 $ROBOT
+
+<h2 id="conso">Consommation <span>ce qui peut coûter, face aux limites gratuites</span></h2>
+$CONSO
 
 <h2 id="index">Index des matchs <span>$INDEX_SUB</span></h2>
 $INDEX

@@ -31,6 +31,7 @@ import hmac
 import json
 import pathlib
 import re
+import subprocess
 import sys
 import urllib.error
 import urllib.parse
@@ -49,7 +50,16 @@ ROBOT = re.compile(r"bot|crawl|spider|slurp|curl/|wget|python|go-http|headless|r
 # The thresholds the page compares with (perimetre/methodes/budget-des-ajouts.md; the user, 12 and 20 Dec 2026).
 EXACT_FROM = "2026-12-12"
 DOOR_FROM = "2026-12-20"  # the day admin.ralenti.app was created  # visits before that day are rounded figures: to show as such, or leave out
-LIMITS = {"devices": 100, "quota": 6000, "run_seconds": 420, "feed_bytes": 2_000_000}
+LIMITS = {"devices": 100, "quota": 6000, "run_seconds": 420, "feed_bytes": 2_000_000,
+          # Cloudflare's free allowances (scope's study of 23 Dec 2026; the user the same day: « ce sont des états de
+          # consommation qu'on doit suivre de près »). Past them R2 is billed; a Worker past its day is refused.
+          "workers_day": 100_000, "r2_a_month": 1_000_000, "r2_b_month": 10_000_000, "r2_bytes": 10_000_000_000}
+MARK, ALERT = .5, .8  # a mark at half an allowance, a word to the orchestrator at four fifths
+# What R2 counts as a class A operation (writes and lists) and as class B (reads); deletions are free.
+R2_A = {"ListBuckets", "PutBucket", "ListObjects", "PutObject", "CopyObject", "CompleteMultipartUpload", "CreateMultipartUpload",
+        "LifecycleStorageTierTransition", "ListMultipartUploads", "UploadPart", "UploadPartCopy", "ListParts", "PutBucketEncryption",
+        "PutBucketCors", "PutBucketLifecycleConfiguration"}
+R2_FREE = {"DeleteObject", "DeleteObjects", "DeleteBucket", "AbortMultipartUpload"}
 
 
 def note(*a):
@@ -86,6 +96,41 @@ def own(ip: str, prefixes: list) -> bool:
     return any(ip == p if re.fullmatch(r"\d+\.\d+\.\d+\.\d+", p) else ip.startswith(p) for p in prefixes)
 
 
+OURS = re.compile(r"^ralenti-[a-z]")  # ralenti-admin, ralenti-tournee, ralenti-research: our tools; the app says « Ralenti/1.2.3 »
+DESKTOP = re.compile(r"Windows NT|Macintosh|X11; ")
+TV = re.compile(r"tizen|web0s|webos|smart-?tv", re.I)
+
+
+def checker(ua: str) -> bool:
+    """A link checker or one of our own tools, not a person (scope's study, 23 Dec 2026: on 22 Dec a link to Ralenti
+    went round and antivirus, mail and social robots read the feed and the APK: 87 « devices », 36 « downloads »).
+    They give themselves away by a made-up name (« win10chrome117 »), or by a desktop browser years old (Chrome 70,
+    Firefox 15, the first Edge). A TV keeps its old engine for life: televisions are never judged by their version."""
+    if OURS.match(ua):
+        return True
+    if re.match(r"(Ralenti|okhttp|Dalvik)/", ua):
+        return False
+    if not ua.startswith("Mozilla/5.0 (") or "compatible;" in ua or "AppEngine" in ua:
+        return True
+    if DESKTOP.search(ua) and not TV.search(ua):
+        chrome, firefox = re.search(r"Chrome/(\d+)", ua), re.search(r"Firefox/(\d+)", ua)
+        return bool(chrome and int(chrome.group(1)) < 100 or firefox and int(firefox.group(1)) < 78)
+    return False
+
+
+def came_by(zone: str, day: dt.date, ips: set, extra: str) -> set:
+    """Among these addresses, those that also opened a page of the site that day (the free plan gives no referrer, so
+    this is how a person is told from a robot handed a bare link). Compared in memory, dropped with the function."""
+    ips, out = sorted(ips), set()
+    for i in range(0, len(ips), 200):
+        d = gql("""query($zone:String!,$s:Time!,$e:Time!,$host:String!,$ips:[String!]){viewer{zones(filter:{zoneTag:$zone}){
+          httpRequestsAdaptiveGroups(limit:10000,filter:{datetime_geq:$s,datetime_lt:$e,clientRequestHTTPHost:$host,requestSource:"eyeball",
+            clientRequestHTTPMethodName:"GET",clientIP_in:$ips,%s}){count dimensions{clientIP}}}}}""" % extra,
+                zone=zone, host=SITE, ips=ips[i:i + 200], s=day.isoformat() + "T00:00:00Z", e=(day + dt.timedelta(days=1)).isoformat() + "T00:00:00Z")
+        out |= {x["dimensions"]["clientIP"] for x in d["viewer"]["zones"][0]["httpRequestsAdaptiveGroups"]}
+    return out
+
+
 def requests_of(zone: str, day: dt.date, host: str, extra: str) -> list:
     """The day's requests to a host, grouped; in two halves, under the 10,000 groups a question may return."""
     rows = []
@@ -105,26 +150,43 @@ def requests_of(zone: str, day: dt.date, host: str, extra: str) -> list:
 def devices(zone: str, day: dt.date, prefixes: list) -> dict:
     """Devices that read the feed that day. Addresses are compared in memory and dropped with this function."""
     seen, by_country, by_kind, requests = set(), collections.Counter(), collections.Counter(), 0
-    for r in requests_of(zone, day, SITE, 'clientRequestPath:"/feed.json",edgeResponseStatus_in:[200,304]'):
+    rows = [r for r in requests_of(zone, day, SITE, 'clientRequestPath:"/feed.json",clientRequestHTTPMethodName:"GET",edgeResponseStatus_in:[200,304]')
+            if r["dimensions"]["userAgent"] and not ROBOT.search(r["dimensions"]["userAgent"]) and not checker(r["dimensions"]["userAgent"])
+            and not own(r["dimensions"]["clientIP"], prefixes)]
+    # A browser reads the feed from /web or /tv: the feed read bare, with no app page opened that day, is a robot.
+    browsers = {r["dimensions"]["clientIP"] for r in rows if r["dimensions"]["userAgent"].startswith("Mozilla/")}
+    paged = came_by(zone, day, browsers, 'clientRequestPath_in:["/web/","/tv/","/web-test/","/tv-test/","/web/index.html","/tv/index.html"]') if browsers else set()
+    for r in rows:
         k = r["dimensions"]
         ua = k["userAgent"] or ""
-        if not ua or ROBOT.search(ua) or own(k["clientIP"], prefixes):
+        if ua.startswith("Mozilla/") and k["clientIP"] not in paged:
             continue
         requests += r["count"]
         if k["clientIP"] not in seen:
             seen.add(k["clientIP"])
             by_country[k["clientCountryName"] or "?"] += 1
-            by_kind["app" if "okhttp" in ua.lower() or "ralenti" in ua.lower() else "tv" if re.search(r"tizen|web0s|webos|smart-?tv", ua, re.I) else "browser"] += 1
+            by_kind["app" if "okhttp" in ua.lower() or "ralenti" in ua.lower() else "tv" if TV.search(ua) else "browser"] += 1
     return {"devices": len(seen), "feed_requests": requests, "device_countries": dict(by_country.most_common(12)), "device_kinds": dict(by_kind)}
 
 
 def apk(zone: str, day: dt.date, prefixes: list) -> dict:
     """Downloads of the public APK that day: from a browser, and by the app updating itself."""
     out = collections.Counter()
+    rows = []
     for r in requests_of(zone, day, "dl." + SITE, 'clientRequestHTTPMethodName:"GET",edgeResponseStatus_in:[200,206]'):
         k = r["dimensions"]
         p, ua = k["clientRequestPath"], k["userAgent"] or ""
-        if not (p.startswith("/ralenti") and p.endswith(".apk")) or "-test" in p or ROBOT.search(ua) or own(k["clientIP"], prefixes):
+        if not (p.startswith("/ralenti") and p.endswith(".apk")) or "-test" in p or ROBOT.search(ua) or checker(ua) or own(k["clientIP"], prefixes):
+            continue
+        rows.append(r)
+    # A computer that fetches the APK without having opened one page of the site that day is a link checker (33 of
+    # them within the hour on 22 Dec). A phone or a TV following a shared link still counts.
+    desks = {r["dimensions"]["clientIP"] for r in rows if DESKTOP.search(r["dimensions"]["userAgent"] or "")}
+    paged = came_by(zone, day, desks, 'clientRequestPath_notlike:"%.json"') if desks else set()
+    for r in rows:
+        k = r["dimensions"]
+        ua = k["userAgent"] or ""
+        if DESKTOP.search(ua) and k["clientIP"] not in paged:
             continue
         out["apk_app" if "okhttp" in ua.lower() else "apk_browser"] += r["count"]
     return {"apk_app": out["apk_app"], "apk_browser": out["apk_browser"]}
@@ -160,13 +222,14 @@ def page_kind(p: str) -> str:
 def visits(account: str, first: dt.date, last: dt.date) -> dict:
     """Web Analytics by day: page views, visits, and the visits by country, kind of page and referring site.
     One question per day: over a longer span Cloudflare answers from a sample, and a day's 28 visits come back
-    as 30 or 70."""
+    as 30 or 70. Our own headless browsers (the evening round, the tests) are left out: Web Analytics gives no
+    address to set them aside by, but it names the browser (scope, 23 Dec 2026: 190 of the 211 visits of 21 Dec)."""
     days = {}
     day = first
     while day <= last:
         end = day
         d = gql("""query($acct:String!,$s:Date!,$e:Date!){viewer{accounts(filter:{accountTag:$acct}){
-          rumPageloadEventsAdaptiveGroups(limit:10000,filter:{date_geq:$s,date_leq:$e}){count sum{visits}
+          rumPageloadEventsAdaptiveGroups(limit:10000,filter:{date_geq:$s,date_leq:$e,userAgentBrowser_neq:"ChromeHeadless"}){count sum{visits}
             dimensions{date countryName refererHost requestPath}}}}}""", acct=account, s=day.isoformat(), e=end.isoformat())
         for x in d["viewer"]["accounts"][0]["rumPageloadEventsAdaptiveGroups"]:
             k, v = x["dimensions"], x["sum"]["visits"]
@@ -183,6 +246,88 @@ def visits(account: str, first: dt.date, last: dt.date) -> dict:
         for name in ("countries", "pages", "referrers"):
             t[name] = dict(t[name].most_common(15))
     return days
+
+
+# ---------- What Cloudflare counts against its free allowances ----------
+
+def usage(account: str, today: dt.date) -> dict:
+    """Workers requests by day and script (9 days), R2 operations of the month by class, R2 storage by bucket.
+    The month is the calendar month in UTC: SUPPOSED to be the billing month too (the bill itself is closed to our key)."""
+    acct = lambda q, **v: gql(q, a=account, **v)["viewer"]["accounts"][0]
+    w = acct("""query($a:String!,$s:Date!,$e:Date!){viewer{accounts(filter:{accountTag:$a}){
+      workersInvocationsAdaptive(limit:5000,filter:{date_geq:$s,date_leq:$e}){sum{requests} dimensions{date scriptName}}}}}""",
+             s=(today - dt.timedelta(days=8)).isoformat(), e=today.isoformat())["workersInvocationsAdaptive"]
+    workers = {}
+    for x in w:
+        workers.setdefault(x["dimensions"]["date"], {})[x["dimensions"]["scriptName"]] = x["sum"]["requests"]
+    first = today.replace(day=1)
+    ops = acct("""query($a:String!,$s:Time!,$e:Time!){viewer{accounts(filter:{accountTag:$a}){
+      r2OperationsAdaptiveGroups(limit:10000,filter:{datetime_geq:$s,datetime_lt:$e}){sum{requests} dimensions{date actionType bucketName}}}}}""",
+               s=first.isoformat() + "T00:00:00Z", e=(today + dt.timedelta(days=1)).isoformat() + "T00:00:00Z")["r2OperationsAdaptiveGroups"]
+    a_days, b_days, a_buckets = collections.Counter(), collections.Counter(), collections.Counter()
+    for x in ops:
+        k, c = x["dimensions"], x["sum"]["requests"]
+        if k["actionType"] in R2_FREE:
+            continue
+        if k["actionType"] in R2_A:
+            a_days[k["date"]] += c
+            a_buckets[k["bucketName"] or "(compte)"] += c
+        else:
+            b_days[k["date"]] += c
+    st = acct("""query($a:String!,$s:Time!,$e:Time!){viewer{accounts(filter:{accountTag:$a}){
+      r2StorageAdaptiveGroups(limit:100,filter:{datetime_geq:$s,datetime_lt:$e}){max{payloadSize metadataSize objectCount} dimensions{bucketName}}}}}""",
+              s=(today - dt.timedelta(days=1)).isoformat() + "T00:00:00Z", e=(today + dt.timedelta(days=1)).isoformat() + "T00:00:00Z")["r2StorageAdaptiveGroups"]
+    storage = {x["dimensions"]["bucketName"]: {"bytes": x["max"]["payloadSize"] + x["max"]["metadataSize"], "objects": x["max"]["objectCount"]} for x in st}
+    return {"workers": workers, "month": first.isoformat()[:7], "r2_a_days": dict(a_days), "r2_b_days": dict(b_days),
+            "r2_a_buckets": dict(a_buckets), "storage": storage}
+
+
+def shares(data: dict, today: dt.date) -> dict:
+    """Each allowance's share used, for the page and for the alert: {name: (measured, limit, share, period)}."""
+    u, lim, out = data.get("usage") or {}, data["limits"], {}
+    if u:
+        t = sum((u["workers"].get(today.isoformat()) or {}).values())
+        out["Requêtes des Workers, aujourd’hui"] = (t, lim["workers_day"], t / lim["workers_day"], today.isoformat())
+        for name, key, days in (("Opérations R2 de classe A, ce mois", "r2_a_month", u["r2_a_days"]), ("Opérations R2 de classe B, ce mois", "r2_b_month", u["r2_b_days"])):
+            v = sum(days.values())
+            out[name] = (v, lim[key], v / lim[key], u["month"])
+        b = sum(x["bytes"] for x in u["storage"].values())
+        out["Stockage R2"] = (b, lim["r2_bytes"], b / lim["r2_bytes"], u["month"])
+    q = ((data.get("crawler") or {}).get("quota_today") or {}).get("units")
+    if q is not None:
+        out["Quota YouTube du jour"] = (q, lim["quota"], q / lim["quota"], today.isoformat())
+    return out
+
+
+def alert(data: dict, today: dt.date):
+    """One message to the orchestrator the first time an allowance passes four fifths, per allowance and per period
+    (scope, 23 Dec 2026: « une alerte à 80 % qui va à l'orchestrateur »). What was said is kept in alerts.json."""
+    kept = KEEP / "alerts.json"
+    said = json.loads(kept.read_text()) if kept.exists() else {}
+    new = []
+    for name, (v, limit, share, period) in shares(data, today).items():
+        level = "dépassée" if share > 1 else "à 80 %" if share >= ALERT else None
+        if level and said.get(name) != [period, level]:
+            new.append((name, v, limit, share, level))
+            said[name] = [period, level]
+    if not new:
+        return
+    text = "admin (collecteur de web (t17)) → orchestre : consommation Cloudflare / YouTube, limite gratuite " + " ; ".join(
+        "%s : %s sur %s (%d %%), %s" % (name, f"{int(v):,}".replace(",", " "), f"{int(limit):,}".replace(",", " "), round(100 * share), level)
+        for name, v, limit, share, level in new) + ". Détail : section « Consommation » de l'admin. Un seul message par limite et par période."
+    if "--no-upload" in sys.argv:  # a trial: say what would go, send nothing, remember nothing
+        note("would tell the orchestrator:", text)
+        return
+    try:
+        sys.path.insert(0, str(HOME / ".local/share/ralenti/carnet/bin"))
+        import carnet
+        to = carnet.orchestrator()
+        if to and subprocess.run([str(carnet.HC), "send", to, text], capture_output=True, timeout=60).returncode == 0:
+            kept.write_text(json.dumps(said, ensure_ascii=False))
+        else:
+            note("alert not sent (no orchestrator terminal): kept for the next run")
+    except Exception as e:  # the page must still be made
+        note("alert failed:", type(e).__name__, str(e)[:120])
 
 
 # ---------- Search Console ----------
@@ -452,8 +597,10 @@ def main(argv: list):
             if day.isoformat() >= DOOR_FROM and day.isoformat() in days:
                 days[day.isoformat()].update(attempt("door " + day.isoformat(), lambda: door(zone, day)) or {})
         first = today - dt.timedelta(days=min(92, max(span, 3)))
+        fresh = (today - dt.timedelta(days=7)).isoformat()
         for d, t in (attempt("visits", lambda: visits(account, first, today)) or {}).items():
-            days.setdefault(d, {}).update(t)
+            if d >= fresh or "visits" not in days.get(d, {}):  # older: Cloudflare only has a sample left, the count made in time stays
+                days.setdefault(d, {}).update(t)
         if today.isoformat() in days:
             days[today.isoformat()]["partial"] = True  # the day is not over
         for d in days:
@@ -473,7 +620,9 @@ def main(argv: list):
             "roadmap": attempt("roadmap", lambda: roadmap(today)),
             "index": attempt("index", index),
             "studies": attempt("studies", studies),
+            "usage": attempt("usage", lambda: usage(ids[1], today)) if ids else None,
             "errors": errors}
+    attempt("alert", lambda: alert(data, today))
     html = page(data)
     if out:
         out.mkdir(parents=True, exist_ok=True)
