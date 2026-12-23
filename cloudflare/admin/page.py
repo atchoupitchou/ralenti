@@ -384,14 +384,21 @@ def consumption(data: dict, today: dt.date) -> str:
     pace = sum(last) / max(1, len([x for x in last if x]))
     start, end = (dt.date.fromisoformat(x) for x in u["period"])
     proj = a + pace * (end - today).days
-    proj_y = a + a_days.get(y, 0) * (end - today).days  # the week holds whole rewrites of every page, which android now forbids itself: yesterday's pace beside it
+    # The week holds whole rewrites of every page, which android now forbids itself. Beside it, the ordinary pace: what
+    # the robot says it sent on the last three whole days outside those rewrites (one page sent is one write); without
+    # the robot's count, yesterday's pace.
+    sent = (data.get("crawler") or {}).get("pages_days") or {}
+    three = [sent[k]["sent"] - sent[k]["full"] for k in ((today - dt.timedelta(days=i)).isoformat() for i in (1, 2, 3)) if k in sent]
+    calm = sum(three) / len(three) if three else a_days.get(y, 0)
+    proj_y = a + calm * (end - today).days
+    calm_s = (f'Hors réécritures complètes ({n(int(calm))} par jour, moyenne des {len(three)} derniers jours d’après le robot)' if three else 'Au rythme d’hier seulement')
     span = f'du {day_s(start, False)} au {day_s(end, False)}'
     extra = lambda v: max(0, -(-(v - lim["r2_a_month"]) // 1_000_000)) * 4.5  # billed by the million begun (Cloudflare's documentation, read by android on 23 Dec 2026)
     out.append(f'<div class="card kpi"><h3>R2, opérations de classe A, cette période</h3><div class="v">{big(a)}<small>sur 1 million gratuit</small></div>{gauge(a, lim["r2_a_month"])}'
                f'<div class="note">écritures et listes · hier : {n(a_days.get(y, 0))} · rythme des 7 derniers jours : {n(int(pace))} par jour</div>'
                f'<div class="note"><b>Fin de la période ({day_s(end, False)}), à ce rythme : {big(proj)}</b> ({round(100 * proj / lim["r2_a_month"])} %)'
                + (f' · coût estimé : {n(float(extra(a)))} $ à ce jour, {n(float(extra(proj)))} $ à la fin de la période (4,50 $ par million entamé au-delà du premier, d’après la documentation de Cloudflare lue par android)' if proj > lim["r2_a_month"] else '')
-               + f'</div><div class="note">Au rythme d’hier seulement : {big(proj_y)} ({round(100 * proj_y / lim["r2_a_month"])} %), soit {n(float(extra(proj_y)))} $. La moyenne des 7 jours contient des réécritures complètes des pages, qu’android ne fait plus.</div>'
+               + f'</div><div class="note">{calm_s} : {big(proj_y)} ({round(100 * proj_y / lim["r2_a_month"])} %), soit {n(float(extra(proj_y)))} $. La moyenne des 7 jours contient des réécritures complètes des pages, qu’android ne fait plus.</div>'
                + '<div class="cw">' + bars([(k.replace("ralenti-", ""), v) for k, v in u["r2_a_buckets"].items()], 4)
                + '</div><div class="note">par espace de stockage · pour rester gratuit : moins de 32 000 par jour</div></div>')
     b = sum(u["r2_b_days"].values())
@@ -414,7 +421,7 @@ def consumption(data: dict, today: dt.date) -> str:
                    'Une page vue par une personne ne demande elle-même que 1 à 5 requêtes (d’après android). Ce nombre doit baisser quand l’audience monte ; sinon la montée en charge coûtera. '
                    'Les écritures R2, elles, viennent du robot et ne dépendent pas des visites.</div></div>')
     paid = (f'<p class="paid"><b>Facturé à ce jour, estimé : {n(float(extra(a)))} $</b> · à ce rythme {n(float(extra(proj)))} $ à la fin de la période ({day_s(end, False)}), '
-            f'{n(float(extra(proj_y)))} $ au rythme d’hier · cause : écritures des pages (R2 classe A)</p>' if extra(proj) else
+            f'{n(float(extra(proj_y)))} $ {"hors réécritures complètes" if three else "au rythme d’hier"} · cause : écritures des pages (R2 classe A)</p>' if extra(proj) else
             '<p class="paid"><b>Rien à payer</b> : tout est sous les limites gratuites, et le reste à ce rythme.</p>')
     return (paid + f'<div class="grid three">{"".join(out)}</div>'
             '<p class="note">Limites de l’offre gratuite de Cloudflare. Repère à 50 %, alerte à 80 % (un message à l’orchestrateur, une fois par limite). '
