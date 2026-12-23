@@ -41,6 +41,12 @@ from highlights.catalog import LEAGUES as APP_LEAGUES  # noqa: E402  every compe
 from highlights.alt_names import names_for  # noqa: E402  the clubs' other names, for the finder
 from highlights import badges as club_badges  # noqa: E402  the clubs' badges (scope's table), for « Les grands clubs »
 import suggest  # noqa: E402  the translation suggestions' line and form (web), not on French pages
+
+# The right-to-left mirror of a style sheet is the same for the same text, and a build asked for it 122,268 times
+# for 53 different texts: more than half of its time (forge's profile, 23 Dec 2026). One answer per text, kept for
+# the build, in web's three modules as well; the pages come out the same to the character.
+import functools  # noqa: E402
+sitebar._mirror = sitefoot._mirror = suggest._mirror = functools.lru_cache(maxsize=None)(sitebar._mirror)
 from team_texts import TT  # noqa: E402  the team pages' texts, every language
 import eta_texts as ETA  # noqa: E402  « en français : tous les matchs, …, par DAZN » (UX, 17 Dec 2026)
 import cup_texts as CUP  # noqa: E402  the national cups: names, rounds, words (ux/maquettes/coupes)
@@ -2809,7 +2815,9 @@ def team_bar(league: str, games: list[dict], current: list[dict]) -> str:
     """"Filtrer par équipe…", the same field as on /match/; without JavaScript, a "Choisir une équipe"
     link opening the list (?equipe=KEY keeps the choice)."""
     clubs = sorted({(t["key"], t["name"]) for g in list(games) + list(current) for t in (g["home"], g["away"])
-                    if t.get("key")}, key=lambda c: norm_name(c[1]))
+                    if t.get("key")}, key=lambda c: (norm_name(c[1]), c[1], c[0]))  # names alike once normalised
+    # (Arabic, Greek, Japanese, Thai, Chinese: all empty) kept their set's chance order, and five pages of the Nations
+    # League were written again at every run for nothing (forge, 23 Dec 2026)
     if len(clubs) < 3:
         return ""
     def season(k: str, n: str) -> str:
