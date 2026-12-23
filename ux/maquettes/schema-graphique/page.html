@@ -6,9 +6,9 @@
 <title>Ralenti · Schéma graphique (maquette)</title>
 <style>
 :root{--bg:#0a1711;--card:#131f1a;--line:#22302a;--ink:#e8efe9;--mut:#9fb0a6;--soft:#b9c4be;--acc:#b9f100;--v:#4ad07a;--s:#8a9b91;--ia:#c9a7ff;--iabg:#241a3a;--warn:#ffb3a5;--warnbg:#1c1513;--warnline:#6b2a22;
---z-src:#16261f;--z-bot:#18231f;--z-pub:#14221c;--z-see:#17241e;--z-atl:#151c22;--edge:#46584e;--atl:#7fa7c9}
+--f-lit:#338ced;--f-pub:#00a888;--f-rev:#d28e05;--f-key:#f2575a;--f-atl:#a9b8b0;--z-src:#16261f;--z-bot:#18231f;--z-pub:#14221c;--z-see:#17241e;--z-atl:#151c22;--edge:#46584e;--atl:#7fa7c9}
 html.light{--bg:#FCFEFA;--card:#fff;--line:#E4E8E0;--ink:#0E1A14;--mut:#5b6861;--soft:#3d4a43;--acc:#4a6b00;--v:#1a7f3c;--s:#7b857f;--ia:#6a3fc4;--iabg:#f1eaff;--warn:#9a2c1c;--warnbg:#fff5f2;--warnline:#f0c4bb;
---z-src:#f3f7ef;--z-bot:#f1f5ee;--z-pub:#eff5ec;--z-see:#f3f6f0;--z-atl:#eef2f6;--edge:#a9b4ad;--atl:#3d6f99}
+--f-lit:#257de0;--f-pub:#00866c;--f-rev:#b88400;--f-key:#c8323f;--f-atl:#68756e;--z-src:#f3f7ef;--z-bot:#f1f5ee;--z-pub:#eff5ec;--z-see:#f3f6f0;--z-atl:#eef2f6;--edge:#a9b4ad;--atl:#3d6f99}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
 header{max-width:1240px;margin:0 auto;padding:18px 20px 8px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;border-bottom:1px solid var(--line)}
@@ -36,15 +36,21 @@ svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:14px
 .zone rect{rx:16px}
 .zt{font:700 14px system-ui;fill:var(--ink)}
 .zn{font:12px system-ui;fill:var(--mut)}
-.edge{fill:none;stroke:var(--edge);stroke-width:1.6;transition:opacity .2s,stroke .2s}
-.edge.atl{stroke-dasharray:5 4}
-.edge.hot{stroke:var(--acc);stroke-width:2.6}
-.edge.atl.hot{stroke:var(--atl)}
-.edge.hot.flow{stroke-dasharray:7 7;animation:run 1s linear infinite}
-@keyframes run{to{stroke-dashoffset:-14}}
-@media (prefers-reduced-motion:reduce){.edge.hot.flow{animation:none;stroke-dasharray:none}}
+.edge{fill:none;stroke-linecap:round;opacity:.8;transition:opacity .2s}
+.c-lit{stroke:var(--f-lit);stroke-width:1.8}
+.c-pub{stroke:var(--f-pub);stroke-width:3.4}
+.c-sert{stroke:var(--f-pub);stroke-width:2.2;stroke-dasharray:11 5}
+.c-rev{stroke:var(--f-rev);stroke-width:2.6;stroke-dasharray:.1 6}
+.c-atl{stroke:var(--f-atl);stroke-width:1.8;stroke-dasharray:5 4}
+.edge.hot{opacity:1}
+.edge.hot.c-lit,.edge.hot.c-atl{stroke-width:2.8}.edge.hot.c-pub{stroke-width:4.4}.edge.hot.c-sert{stroke-width:3.2}.edge.hot.c-rev{stroke-width:3.6}
+.edge.hot.c-sert,.edge.hot.c-rev,.edge.hot.c-atl{animation:run 1s linear infinite}
+@keyframes run{to{stroke-dashoffset:-16}}
+@media (prefers-reduced-motion:reduce){.edge.hot{animation:none!important}}
+.lock rect,.lock path{fill:none;stroke:var(--f-key);stroke-width:1.4}
+.lock circle{fill:var(--card);stroke:var(--f-key);stroke-width:1.4}
 .hit{fill:none;stroke:transparent;stroke-width:14;cursor:help}
-.node{cursor:pointer;transition:opacity .2s}
+.node{cursor:pointer;transition:opacity .2s;outline:none}.node:focus-visible circle.b{stroke:var(--acc);stroke-width:3}
 .node circle.b{fill:var(--card);stroke:var(--line);stroke-width:1.5}
 .node.st-s circle.b{stroke:var(--s);stroke-dasharray:3 3}
 .node.ai circle.ring{fill:none;stroke:var(--ia);stroke-width:2}
@@ -56,7 +62,12 @@ svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:14px
 .sd{stroke:var(--card);stroke-width:2}
 .dim{opacity:.18}
 .elab{font:600 11.5px system-ui;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
-.panel{position:fixed;top:14px;right:14px;bottom:14px;width:380px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 15px;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.4);z-index:4;display:none}.panel.open{display:block}
+.stage{position:relative}
+.panel{position:absolute;width:300px;max-height:380px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 13px;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:4;display:none}.panel.open{display:block}
+.more{margin-top:10px;width:100%}
+#fiche{margin-top:22px;border-top:1px solid var(--line);padding-top:12px;scroll-margin-top:10px}
+#fiche h2{font-size:19px;margin:0 0 4px}
+#fiche .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:0 22px}
 .panel h2{margin:0 0 2px;font-size:19px}
 .panel .sub{color:var(--mut);font-size:13px;margin-bottom:10px}
 .panel .x{float:right;margin:-4px -4px 0 8px}
@@ -71,19 +82,22 @@ svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:14px
 .c .vv b{color:var(--v)} .c .ss b{color:var(--s)}
 .iat{font:700 10.5px system-ui;color:var(--ia);background:var(--iabg);border:1px solid var(--ia);border-radius:5px;padding:0 4px;margin-inline-start:4px}
 .flows{margin:12px 0 0;padding:0;list-style:none;font-size:13px}
-.flows li{padding:5px 0;border-top:1px solid var(--line)}
+.flows li{padding:6px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:30px 1fr;gap:0 8px}.flows li svg{width:30px;height:12px;margin-top:4px;background:none}
 .flows li span{color:var(--mut)}
 .empty{color:var(--mut);font-size:14px}
 .empty ul{padding-inline-start:18px;margin:8px 0}
 .risk{background:var(--warnbg);border:1px solid var(--warnline);border-radius:10px;padding:8px 11px;margin:0 0 10px;font-size:13.5px}
 .risk b{color:var(--warn)}
 .tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12.5px;max-width:280px;display:none;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mut);font-size:12.5px;margin:10px 2px 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 10px}
+.legend .chip{font-weight:500}
 .legend svg{display:inline-block;width:34px;height:12px;vertical-align:middle;background:none}
+.note{color:var(--mut);font-size:12.5px;margin:6px 2px 0}
 @media (max-width:760px){
  .wrap{grid-template-columns:1fr}
  header b{font-size:22px}
- .panel{left:0;right:0;bottom:0;top:auto;width:auto;max-height:62vh;border-radius:16px 16px 0 0}
+ .panel{position:fixed;left:8px!important;right:8px;bottom:8px;top:auto!important;width:auto;max-height:36vh;border-radius:14px}
+ #fiche .grid{grid-template-columns:1fr}
  .tour{position:sticky;top:0;z-index:3}
 }
 </style>
@@ -96,121 +110,152 @@ svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:14px
  <button class="btn" id="theme" aria-label="Thème">☾</button>
 </header>
 <main>
- <p class="lead">Chaque bulle est un service, chaque flèche suit l’information. Touche une bulle : ses flèches s’allument et sa carte s’ouvre. Ou suis le trajet d’un résumé, de YouTube jusqu’à l’écran.</p>
+ <p class="lead">Chaque bulle est un service, chaque flèche suit l’information. Touche une bulle : ses flèches s’allument et un résumé s’ouvre à côté, sans cacher le dessin. Touche une catégorie de flèches pour ne voir qu’elle. Ou suis le trajet d’un résumé, de YouTube jusqu’à l’écran.</p>
  <div class="risk" id="risk"></div>
  <div class="bar">
   <button class="chip" id="go" aria-pressed="false">▶ Le trajet d’un résumé</button>
-  <span class="lab" style="margin-inline-start:8px">Montrer :</span>
-  <button class="chip" data-f="all" aria-pressed="true">Tout</button>
   <button class="chip ia" data-f="ai" aria-pressed="false"><span class="iat" style="margin:0">IA</span> l’IA</button>
   <button class="chip" data-f="s" aria-pressed="false"><span class="dot" style="background:var(--s)"></span> ce qui reste supposé</button>
-  <button class="chip" data-f="pub" aria-pressed="false">le chemin public</button>
-  <button class="chip" data-f="atl" aria-pressed="false">l’atelier</button>
  </div>
+ <div class="legend" id="legend" role="group" aria-label="Les flèches : touche une catégorie pour ne voir qu’elle"></div>
  <div class="tour" id="tour"><span class="n" id="tn"></span><p id="tt"></p><button class="btn" id="tp">←</button><button class="btn" id="tx">Suivant →</button><button class="btn" id="tq" aria-label="Fermer">✕</button></div>
- <div class="wrap">
-  <div>
-   <svg id="g" role="img" aria-label="Schéma des services de Ralenti"></svg>
-   <div class="legend">
-    <span><svg viewBox="0 0 34 12"><path d="M2 6H28" stroke="var(--edge)" stroke-width="2"/><path d="M26 2l6 4-6 4z" fill="var(--edge)"/></svg> le chemin d’un résumé</span>
-    <span><svg viewBox="0 0 34 12"><path d="M2 6H28" stroke="var(--edge)" stroke-width="2" stroke-dasharray="5 4"/><path d="M26 2l6 4-6 4z" fill="var(--edge)"/></svg> l’atelier (code, notes, essais)</span>
-    <span><svg viewBox="0 0 34 12"><circle cx="17" cy="6" r="5" fill="none" stroke="var(--ia)" stroke-width="2"/></svg> fait appel à l’IA</span>
-    <span><svg viewBox="0 0 34 12"><circle cx="17" cy="6" r="5" fill="none" stroke="var(--s)" stroke-width="1.5" stroke-dasharray="2 2"/></svg> contour pointillé : supposé</span>
-    <span><span class="dot" style="background:var(--v)"></span> vérifié · <span class="dot" style="background:var(--s)"></span> supposé</span>
-   </div>
-  </div>
+ <div class="stage" id="stage">
+  <svg id="g" role="img" aria-label="Schéma des services de Ralenti"></svg>
   <aside class="panel" id="p" aria-live="polite"></aside>
  </div>
+ <p class="note">La flèche suit l’information : elle part de qui la donne et va vers qui la reçoit, et dit quoi et comment (survol ou toucher). Anneau violet : fait appel à l’IA. Contour pointillé : supposé. Points : <span class="dot" style="background:var(--v)"></span> vérifié, <span class="dot" style="background:var(--s)"></span> supposé.</p>
+ <section id="fiche"></section>
 </main>
 <div class="tip" id="tip"></div>
 <script>
 const D=/*DATA*/;
-const NS='http://www.w3.org/2000/svg',g=document.getElementById('g'),P=document.getElementById('p'),tip=document.getElementById('tip');
+const NS='http://www.w3.org/2000/svg',g=document.getElementById('g'),P=document.getElementById('p'),tip=document.getElementById('tip'),F=document.getElementById('fiche'),stage=document.getElementById('stage');
 const mq=matchMedia('(max-width:760px)');
 const byId=Object.fromEntries(D.nodes.map(n=>[n.id,n]));
+const CATS=[
+ ['lit','lit','une source est lue','M2 6H27','c-lit'],
+ ['pub','publie','le robot dépose ce qui sera servi','M2 6H27','c-pub'],
+ ['sert','sert au public','du serveur à l’écran des gens','M2 6H27','c-sert'],
+ ['rev','réveille, prévient','un signal, pas des données','M2 6H27','c-rev'],
+ ['atl','fabrique et décide','l’atelier : l’utilisateur, les agents, les machines','M2 6H27','c-atl'],
+];
+const catName=Object.fromEntries(CATS.map(c=>[c[0],c[1]]));
 let sel=null,filt='all',step=-1;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||g).appendChild(e);return e}
+const sample=(c,key)=>`<svg viewBox="0 0 34 12" aria-hidden="true"><path d="M2 6H26" class="edge ${c}" style="opacity:1"/><path d="M25 2l7 4-7 4z" fill="var(--f-${c==='c-sert'?'pub':c.slice(2)})"/>${key?lockSvg(14,6):''}</svg>`;
+const lockSvg=(x,y)=>`<g class="lock" transform="translate(${x-6} ${y-6})"><circle cx="6" cy="6" r="6"/><path d="M4 5.5V4.2a2 2 0 0 1 4 0V5.5"/><rect x="3.2" y="5.5" width="5.6" height="3.8" rx="1"/></g>`;
 document.getElementById('risk').innerHTML='<b>Risque connu</b> '+esc(D.risk);
+const L=document.getElementById('legend');
+L.innerHTML='<span style="color:var(--mut);font-size:13px">Les flèches :</span>'+CATS.map(c=>`<button class="chip" data-c="${c[0]}" aria-pressed="false" title="${esc(c[2])}">${sample(c[4])}<b>${esc(c[1])}</b></button>`).join('')+
+ `<button class="chip" data-c="key" aria-pressed="false" title="la flèche passe par une clé, un jeton ou un accès protégé ; jamais son contenu"><svg viewBox="0 0 14 12" style="width:14px">${lockSvg(7,6)}</svg><b>passe par une clé ou un accès</b></button>`;
 function pos(n){return mq.matches?n.m:n.d}
 function edgePath(e){
  const A=byId[e.a],B=byId[e.b],[x1,y1]=pos(A),[x2,y2]=pos(B);
- const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L;
+ const dx=x2-x1,dy=y2-y1,Ln=Math.hypot(dx,dy)||1,ux=dx/Ln,uy=dy/Ln;
  const bend=mq.matches?e.bend*.6:e.bend,mx=(x1+x2)/2-uy*bend,my=(y1+y2)/2+ux*bend;
- // départ et arrivée au bord des bulles, en suivant la courbe
  const s1x=mx-x1,s1y=my-y1,l1=Math.hypot(s1x,s1y)||1,s2x=mx-x2,s2y=my-y2,l2=Math.hypot(s2x,s2y)||1;
- const ax=x1+s1x/l1*(A.r+3),ay=y1+s1y/l1*(A.r+3),bx=x2+s2x/l2*(B.r+7),by=y2+s2y/l2*(B.r+7);
+ const ax=x1+s1x/l1*(A.r+3),ay=y1+s1y/l1*(A.r+3),bx=x2+s2x/l2*(B.r+8),by=y2+s2y/l2*(B.r+8);
  return {d:`M${ax.toFixed(1)} ${ay.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`,lx:(ax+2*mx+bx)/4,ly:(ay+2*my+by)/4};
 }
 function draw(){
  g.innerHTML='';const m=mq.matches;
  g.setAttribute('viewBox',m?'0 0 400 1890':'0 0 1200 800');
  const defs=el('defs',{});
- for(const [id,c] of [['ar','var(--edge)'],['arh','var(--acc)'],['ara','var(--atl)']]){const mk=el('marker',{id,viewBox:'0 0 10 10',refX:'8',refY:'5',markerWidth:'7',markerHeight:'7',orient:'auto-start-reverse'},defs);el('path',{d:'M0 0L10 5L0 10z',fill:c},mk)}
+ for(const c of ['lit','pub','rev','atl']){const mk=el('marker',{id:'ar-'+c,viewBox:'0 0 10 10',refX:'7',refY:'5',markerWidth:'6',markerHeight:'6',markerUnits:'userSpaceOnUse',orient:'auto-start-reverse'},defs);mk.setAttribute('markerWidth','11');mk.setAttribute('markerHeight','11');el('path',{d:'M0 0L10 5L0 10z',fill:`var(--f-${c})`},mk)}
  for(const z of D.zones){const [x,y,w,h]=m?z.m:z.d,gz=el('g',{class:'zone'});el('rect',{x,y,width:w,height:h,fill:`var(--z-${z.id})`,stroke:'var(--line)'},gz);
   const t=el('text',{x:x+14,y:y+24,class:'zt'},gz);t.textContent=z.t;if(z.n){const n=el('text',{x:x+14,y:y+41,class:'zn'},gz);n.textContent=z.n}}
- const ge=el('g',{}),gl=el('g',{}),gn=el('g',{});
- D.edges.forEach((e,i)=>{const p=edgePath(e);e.p=p;{const A=pos(byId[e.a]),B=pos(byId[e.b]);e.len=Math.hypot(B[0]-A[0],B[1]-A[1])-byId[e.a].r-byId[e.b].r}
-  e.el=el('path',{d:p.d,class:'edge '+e.kind,'marker-end':'url(#ar)'},ge);
+ const ge=el('g',{}),gk=el('g',{}),gl=el('g',{}),gn=el('g',{});
+ D.edges.forEach(e=>{const p=edgePath(e);e.p=p;{const A=pos(byId[e.a]),B=pos(byId[e.b]);e.len=Math.hypot(B[0]-A[0],B[1]-A[1])-byId[e.a].r-byId[e.b].r}
+  e.el=el('path',{d:p.d,class:'edge c-'+e.cat,'marker-end':`url(#ar-${e.cat==='sert'?'pub':e.cat})`},ge);
   const h=el('path',{d:p.d,class:'hit'},ge);
-  h.addEventListener('pointerenter',ev=>showTip(ev,e));h.addEventListener('pointermove',ev=>moveTip(ev));h.addEventListener('pointerleave',()=>tip.style.display='none');
-  h.addEventListener('click',ev=>{showTip(ev,e)});
-  e.lab=el('text',{x:p.lx,y:p.ly,class:'elab','text-anchor':'middle',style:'display:none'},gl);e.lab.textContent=e.what.length>34?e.what.slice(0,32)+'…':e.what});
+  h.addEventListener('pointerenter',ev=>showTip(ev,e));h.addEventListener('pointermove',moveTip);h.addEventListener('pointerleave',()=>tip.style.display='none');
+  h.addEventListener('click',ev=>showTip(ev,e));
+  if(e.key){const k=document.createElementNS(NS,'g');k.innerHTML=lockSvg(p.lx,p.ly);gk.appendChild(k);e.k=k}
+  e.lab=el('text',{x:p.lx,y:p.ly+(e.key?-11:4),class:'elab','text-anchor':'middle',style:'display:none'},gl);e.lab.textContent=e.what.length>34?e.what.slice(0,32)+'…':e.what});
  for(const n of D.nodes){const [x,y]=pos(n);
   const gg=el('g',{class:'node st-'+n.st+(n.ai?' ai':''),tabindex:'0',role:'button','aria-label':n.label+', '+n.sub},gn);n.el=gg;
   if(n.ai)el('circle',{cx:x,cy:y,r:n.r+5,class:'ring'},gg);
   el('circle',{cx:x,cy:y,r:n.r,class:'b'},gg);
-  const big=n.r>=40,words=n.label;
-  const t=el('text',{x,y:y+(big?-1:2),class:'nl'},gg);t.textContent=words;
+  const big=n.r>=40;
+  const t=el('text',{x,y:y+(big?-1:2),class:'nl'},gg);t.textContent=n.label;
   if(big){const s=el('text',{x,y:y+14,class:'ns'},gg);s.textContent=n.sub.length>27?n.sub.slice(0,25)+'…':n.sub}
   else{const s=el('text',{x,y:y+n.r+15,class:'ns'},gg);s.textContent=n.sub}
   const col=n.st==='v'?['var(--v)']:n.st==='s'?['var(--s)']:['var(--v)','var(--s)'];
   col.forEach((c,i)=>el('circle',{cx:x+n.r*.72+i*9-(col.length-1)*4.5,cy:y-n.r*.72,r:5,fill:c,class:'sd'},gg));
   gg.addEventListener('click',()=>pick(n.id));gg.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick(n.id)}});
  }
- paint();
+ paint();place();
 }
-function showTip(ev,e){tip.innerHTML=`<b>${esc(byId[e.a].label)} → ${esc(byId[e.b].label)}</b><br>${esc(e.what)}<br><span style="color:var(--mut)">${esc(e.when)}</span>`;tip.style.display='block';moveTip(ev)}
+function showTip(ev,e){tip.innerHTML=`<b>${esc(byId[e.a].label)} → ${esc(byId[e.b].label)}</b> <span style="color:var(--mut)">· ${esc(catName[e.cat])}</span><br>${esc(e.what)}<br><span style="color:var(--mut)">${esc(e.how)} · ${esc(e.when)}</span>${e.key?'<br><span style="color:var(--f-key)">passe par une clé ou un accès</span>':''}`;tip.style.display='block';moveTip(ev)}
 function moveTip(ev){tip.style.left=Math.min(ev.clientX+12,innerWidth-290)+'px';tip.style.top=(ev.clientY+14)+'px'}
-function matchFilter(n){if(filt==='all')return true;if(filt==='ai')return n.ai;if(filt==='s')return n.st!=='v';return n.zone===filt||D.edges.some(e=>e.kind===filt&&(e.a===n.id||e.b===n.id))}
+function nodeOk(n){if(filt==='ai')return n.ai;if(filt==='s')return n.st!=='v';return true}
+function edgeOk(e){if(filt==='all'||filt==='ai'||filt==='s')return nodeOk(byId[e.a])&&nodeOk(byId[e.b]);if(filt==='key')return e.key;return e.cat===filt}
 function paint(){
- let hotN=new Set(),hotE=new Set(),lab=false;
- if(step>=0){const t=D.tour[step];t.n.forEach(x=>hotN.add(x));t.e.forEach(x=>hotE.add(x));lab=true}
- else if(sel){hotN.add(sel);D.edges.forEach(e=>{if(e.a===sel||e.b===sel){hotE.add(e.a+'>'+e.b);hotN.add(e.a);hotN.add(e.b)}});lab=true}
- const any=hotN.size>0;
- for(const n of D.nodes){const ok=any?hotN.has(n.id):matchFilter(n);n.el.classList.toggle('dim',!ok);n.el.classList.toggle('hot',any&&hotN.has(n.id)&&(step>=0||n.id!==sel));n.el.classList.toggle('sel',n.id===sel)}
- for(const e of D.edges){const k=e.a+'>'+e.b,h=hotE.has(k);
-  const longAtl=mq.matches&&e.kind==='atl'&&e.len>380&&filt!=='atl';
-  const ok=any?h:!longAtl&&(filt==='all'||(filt===e.kind)||(matchFilter(byId[e.a])&&matchFilter(byId[e.b])&&!['pub','atl'].includes(filt)));
-  e.el.classList.toggle('hot',h);e.el.classList.toggle('flow',h);e.el.classList.toggle('dim',!ok);
-  e.el.setAttribute('marker-end',h?(e.kind==='atl'?'url(#ara)':'url(#arh)'):'url(#ar)');
-  e.lab.style.display=(lab&&h&&e.len>(mq.matches?120:170))?'':'none'}
+ let hotN=new Set(),hotE=new Set();
+ if(step>=0){const t=D.tour[step];t.n.forEach(x=>hotN.add(x));t.e.forEach(x=>hotE.add(x))}
+ else if(sel){hotN.add(sel);D.edges.forEach(e=>{if(e.a===sel||e.b===sel){hotE.add(e.a+'>'+e.b);hotN.add(e.a);hotN.add(e.b)}})}
+ const any=hotN.size>0,edgeFilt=!['all','ai','s'].includes(filt);
+ const okN=new Set();if(edgeFilt)D.edges.filter(edgeOk).forEach(e=>{okN.add(e.a);okN.add(e.b)});
+ for(const n of D.nodes){const ok=any?hotN.has(n.id):edgeFilt?okN.has(n.id):nodeOk(n);n.el.classList.toggle('dim',!ok);n.el.classList.toggle('hot',any&&hotN.has(n.id)&&(step>=0||n.id!==sel));n.el.classList.toggle('sel',n.id===sel)}
+ for(const e of D.edges){const h=hotE.has(e.a+'>'+e.b);
+  const longAtl=mq.matches&&e.cat==='atl'&&e.len>380&&filt!=='atl';
+  const ok=any?h:(edgeFilt?edgeOk(e):!longAtl&&edgeOk(e));
+  e.el.classList.toggle('hot',h||(edgeFilt&&ok&&!any));e.el.classList.toggle('dim',!ok);
+  if(e.k)e.k.classList.toggle('dim',!ok);
+  e.lab.style.display=((any&&h)||(edgeFilt&&ok&&!any))&&e.len>e.lab.textContent.length*6.4+24?'':'none'}
+ L.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===filt));
+ document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filt));
 }
 function cardHTML(name){const c=D.cards[name];
  const rows=[['À quoi il sert',c.use],['Qui parle à qui',c.flow],['Coût et limites',c.cost],['Qui s’en occupe',c.who]].filter(r=>r[1]);
  const st=c.v&&c.s?'vérifié en partie':c.v?'vérifié':'supposé';
  return `<div class="c"><h3><span>${esc(c.name)}${c.ai?'<span class="iat">IA</span>':''}</span><small>${st}</small></h3><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>${c.v?`<p class="vv"><b>Vérifié</b> ${esc(c.v)}</p>`:''}${c.s?`<p class="ss"><b>Supposé</b> ${esc(c.s)}</p>`:''}</div>`}
+function flowLi(e){const out=e.a===sel,o=byId[out?e.b:e.a];
+ return `<li>${sample('c-'+e.cat,e.key)}<span><b>${out?'→ ':'← '}${esc(o.label)}</b> · ${esc(e.what)}<br><span>${esc(e.when)}</span></span></li>`}
 function panel(){
- if(!sel){P.classList.remove('open');P.innerHTML=`<div class="empty"><h2 style="color:var(--ink)">Touche une bulle</h2><p>Sa carte s’ouvre ici : à quoi sert le service, qui lui parle, ce qu’il coûte, qui s’en occupe, et ce qui est vérifié.</p><p>${D.nodes.length} bulles regroupent les ${Object.keys(D.cards).length} services de la page des cartes. État du ${esc(D.made)}.</p></div>`;return}
+ if(!sel){P.classList.remove('open');F.innerHTML=`<h2>La carte d’un service</h2><p class="empty">Touche une bulle : un résumé s’ouvre à côté, et sa carte complète vient ici, sous le dessin. ${D.nodes.length} bulles regroupent les ${Object.keys(D.cards).length} services de la page des cartes. État du ${esc(D.made)}.</p>`;return}
  const n=byId[sel],es=D.edges.filter(e=>e.a===sel||e.b===sel);
- P.innerHTML=`<button class="btn x" id="px" aria-label="Fermer">✕</button><h2>${esc(n.label)}${n.ai?'<span class="iat">IA</span>':''}</h2><div class="sub">${esc(n.sub)}</div>
- <ul class="flows">${es.map(e=>`<li>${e.a===sel?'→ '+esc(byId[e.b].label):'← '+esc(byId[e.a].label)} : ${esc(e.what)} <span>· ${esc(e.when)}</span></li>`).join('')}</ul>
- ${n.cards.map(cardHTML).join('')||'<p class="empty" style="margin-top:12px">Pas de carte à part : ce sont les pages servies par GitHub Pages et R2.</p>'}`;
+ const st=n.st==='v'?'vérifié':n.st==='s'?'supposé':'vérifié en partie';
+ P.innerHTML=`<button class="btn x" id="px" aria-label="Fermer">✕</button><h2>${esc(n.label)}${n.ai?'<span class="iat">IA</span>':''}</h2><div class="sub">${esc(n.sub)} · ${st}</div>
+ <ul class="flows">${es.map(flowLi).join('')}</ul>${n.cards.length?`<button class="btn more" id="pm">${n.cards.length>1?'Les '+n.cards.length+' cartes':'La carte complète'} ↓</button>`:''}`;
+ F.innerHTML=`<h2>${esc(n.label)}</h2><div class="sub" style="color:var(--mut)">${esc(n.sub)}</div><div class="grid">${n.cards.map(cardHTML).join('')||'<p class="empty">Pas de carte à part : ce sont les pages servies par GitHub Pages et R2.</p>'}</div>`;
  P.classList.add('open');document.getElementById('px').onclick=()=>pick(null);
+ const pm=document.getElementById('pm');if(pm)pm.onclick=()=>F.scrollIntoView({behavior:'smooth'});
+ place();
+}
+// la fiche se pose là où elle cache le moins de bulles et de flèches allumées, sans sortir du dessin
+function place(){
+ if(!sel||mq.matches){if(sel&&mq.matches){const r=byId[sel].el.getBoundingClientRect();if(r.bottom>innerHeight*.6||r.top<0)scrollBy({top:r.top-innerHeight*.25,behavior:'smooth'})}return}
+ const n=byId[sel],R=g.getBoundingClientRect(),k=R.width/1200,pw=P.offsetWidth,ph=P.offsetHeight;
+ const pts=[];const es=D.edges.filter(e=>e.a===sel||e.b===sel);
+ for(const id of new Set(es.flatMap(e=>[e.a,e.b]))){const m=byId[id],[x,y]=m.d,r=m.r+8;for(let a=0;a<6.28;a+=.5)pts.push([(x+Math.cos(a)*r)*k,(y+Math.sin(a)*r)*k,id===sel?9:3]);pts.push([x*k,y*k,id===sel?9:3])}
+ for(const e of es){const el=e.el,L=el.getTotalLength();for(let t=0;t<L;t+=14){const p=el.getPointAtLength(t);pts.push([p.x*k,p.y*k,1])}}
+ const [x,y]=n.d,cx=x*k,cy=y*k,rr=n.r*k+16,c=[];
+ for(const dy of [-ph/2,-ph+30,-30,-ph-rr,rr]){c.push([cx+rr,cy+dy]);c.push([cx-rr-pw,cy+dy]);c.push([cx-pw/2,cy+dy])}
+ c.push([8,8],[R.width-pw-8,8],[8,R.height-ph-8],[R.width-pw-8,R.height-ph-8]);
+ let best=null;
+ for(let [l,t] of c){l=Math.max(8,Math.min(l,R.width-pw-8));t=Math.max(8,Math.min(t,R.height-ph-8));
+  let sc=0;for(const [px,py,w] of pts)if(px>l-6&&px<l+pw+6&&py>t-6&&py<t+ph+6)sc+=w;
+  sc+=Math.hypot(l+pw/2-cx,t+ph/2-cy)/400;
+  if(!best||sc<best[0])best=[sc,l,t]}
+ P.style.left=best[1]+'px';P.style.top=best[2]+'px';
 }
 function pick(id){step=-1;tourUI();sel=(sel===id)?null:id;panel();paint()}
 const T=document.getElementById('tour');
 function tourUI(){T.classList.toggle('on',step>=0);document.getElementById('go').setAttribute('aria-pressed',step>=0);if(step<0)return;
  document.getElementById('tn').textContent=(step+1)+' / '+D.tour.length;document.getElementById('tt').textContent=D.tour[step].t;
  document.getElementById('tp').disabled=step===0;document.getElementById('tx').textContent=step===D.tour.length-1?'Fin':'Suivant →'}
-document.getElementById('go').onclick=()=>{sel=null;panel();step=step>=0?-1:0;tourUI();paint()};
+function setF(f){filt=(filt===f)?'all':f;sel=null;step=-1;tourUI();panel();paint()}
+document.getElementById('go').onclick=()=>{sel=null;filt='all';panel();step=step>=0?-1:0;tourUI();paint()};
 document.getElementById('tx').onclick=()=>{step=step>=D.tour.length-1?-1:step+1;tourUI();paint()};
 document.getElementById('tp').onclick=()=>{if(step>0)step--;tourUI();paint()};
 document.getElementById('tq').onclick=()=>{step=-1;tourUI();paint()};
-document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));sel=null;step=-1;tourUI();panel();paint()});
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>setF(b.dataset.f));
+L.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>setF(b.dataset.c));
 document.getElementById('theme').onclick=()=>document.documentElement.classList.toggle('light');
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){sel=null;step=-1;tourUI();panel();paint()}});
-mq.addEventListener('change',draw);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){sel=null;step=-1;filt='all';tourUI();panel();paint()}});
+mq.addEventListener('change',draw);addEventListener('resize',place);
 draw();panel();
 </script>
 </body>
