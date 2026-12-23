@@ -45,3 +45,20 @@ Lire l'export (`GET https://api.ralenti.app/suggest/export`, `Authorization: Bea
   d'identifiant d'appareil.
 - **Pas de Firebase ni de Google Analytics :** ce serait un traceur, contraire à la page de
   confidentialité et à la promesse de Ralenti.
+
+## Consommation Cloudflare, chaque lundi (depuis le 23 déc. 2026)
+
+Décision de l'utilisateur du 23 déc. 2026 : « des états de consommation qu'on doit suivre de près afin de maitriser une éventuelle montée en charge ».
+
+Chaque lundi, relever et noter dans l'étude de la semaine :
+
+| Ressource | Limite gratuite |
+|---|---|
+| Requêtes Workers, par jour et par script | 100 000 par jour |
+| Écritures R2 (classe A), cumul du mois et projection à la fin du mois | 1 million par mois |
+| Lectures R2 (classe B) | 10 millions par mois |
+| Stockage R2 | 10 Go |
+
+Ajouter les requêtes de Worker et les écritures par visite humaine.
+
+Au-delà de 50 % d'une limite, prévenir l'orchestrateur et android ; ne jamais attendre la facture. Scripts de relevé (hors dépôt, sans clé) : le collecteur de l'admin, importé.
