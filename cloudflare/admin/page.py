@@ -375,30 +375,33 @@ def consumption(data: dict, today: dt.date) -> str:
     top = max(w, key=w.get) if w else t
     out.append(f'<div class="card kpi"><h3>Requêtes des Workers, aujourd’hui</h3><div class="v">{n(w.get(t, 0))}<small>sur {n(lim["workers_day"])} par jour</small></div>{gauge(w.get(t, 0), lim["workers_day"])}'
                f'<div class="note">hier : {n(w.get(y, 0))} · plus haut des 9 jours : {n(w.get(top, 0))} le {day_s(dt.date.fromisoformat(top), False)} ({round(100 * w.get(top, 0) / lim["workers_day"])} %) · jour en heure UTC</div>'
-               + bars([(k.replace("ralenti-", ""), v) for k, v in (u["workers"].get(y) or u["workers"].get(t) or {}).items()], 5)
-               + '<div class="note">par Worker, hier · au-delà de la limite, les requêtes en trop sont refusées</div></div>')
+               + '<div class="cw">' + bars([(k.replace("ralenti-", ""), v) for k, v in (u["workers"].get(t) or {}).items()], 5)
+               + '</div><div class="note">par Worker, aujourd’hui · au-delà de la limite, les requêtes en trop sont refusées</div></div>')
     # R2 class A: a month's allowance, with where the month is heading
     a_days = u["r2_a_days"]
     a = sum(a_days.values())
     last = [a_days.get((today - dt.timedelta(days=i)).isoformat(), 0) for i in range(1, 8)]
     pace = sum(last) / max(1, len([x for x in last if x]))
-    end = (today.replace(day=28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1)
+    start, end = (dt.date.fromisoformat(x) for x in u["period"])
     proj = a + pace * (end - today).days
+    proj_y = a + a_days.get(y, 0) * (end - today).days  # the week holds whole rewrites of every page, which android now forbids itself: yesterday's pace beside it
+    span = f'du {day_s(start, False)} au {day_s(end, False)}'
     extra = lambda v: max(0, -(-(v - lim["r2_a_month"]) // 1_000_000)) * 4.5  # billed by the million begun (Cloudflare's documentation, read by android on 23 Dec 2026)
-    out.append(f'<div class="card kpi"><h3>R2, opérations de classe A, ce mois</h3><div class="v">{big(a)}<small>sur 1 million gratuit</small></div>{gauge(a, lim["r2_a_month"])}'
+    out.append(f'<div class="card kpi"><h3>R2, opérations de classe A, cette période</h3><div class="v">{big(a)}<small>sur 1 million gratuit</small></div>{gauge(a, lim["r2_a_month"])}'
                f'<div class="note">écritures et listes · hier : {n(a_days.get(y, 0))} · rythme des 7 derniers jours : {n(int(pace))} par jour</div>'
-               f'<div class="note"><b>Fin du mois, à ce rythme : {big(proj)}</b> ({round(100 * proj / lim["r2_a_month"])} %)'
-               + (f' · coût estimé : {n(float(extra(a)))} $ à ce jour, {n(float(extra(proj)))} $ à la fin du mois (4,50 $ par million entamé au-delà du premier, d’après la documentation de Cloudflare lue par android)' if proj > lim["r2_a_month"] else '')
-               + '</div>' + bars([(k.replace("ralenti-", ""), v) for k, v in u["r2_a_buckets"].items()], 4)
-               + '<div class="note">par espace de stockage · pour rester gratuit : moins de 32 000 par jour</div></div>')
+               f'<div class="note"><b>Fin de la période ({day_s(end, False)}), à ce rythme : {big(proj)}</b> ({round(100 * proj / lim["r2_a_month"])} %)'
+               + (f' · coût estimé : {n(float(extra(a)))} $ à ce jour, {n(float(extra(proj)))} $ à la fin de la période (4,50 $ par million entamé au-delà du premier, d’après la documentation de Cloudflare lue par android)' if proj > lim["r2_a_month"] else '')
+               + f'</div><div class="note">Au rythme d’hier seulement : {big(proj_y)} ({round(100 * proj_y / lim["r2_a_month"])} %), soit {n(float(extra(proj_y)))} $. La moyenne des 7 jours contient des réécritures complètes des pages, qu’android ne fait plus.</div>'
+               + '<div class="cw">' + bars([(k.replace("ralenti-", ""), v) for k, v in u["r2_a_buckets"].items()], 4)
+               + '</div><div class="note">par espace de stockage · pour rester gratuit : moins de 32 000 par jour</div></div>')
     b = sum(u["r2_b_days"].values())
-    out.append(f'<div class="card kpi"><h3>R2, opérations de classe B, ce mois</h3><div class="v">{big(b)}<small>sur 10 millions gratuits</small></div>{gauge(b, lim["r2_b_month"])}'
+    out.append(f'<div class="card kpi"><h3>R2, opérations de classe B, cette période</h3><div class="v">{big(b)}<small>sur 10 millions gratuits</small></div>{gauge(b, lim["r2_b_month"])}'
                f'<div class="note">lectures · hier : {n(u["r2_b_days"].get(y, 0))}</div></div>')
     st = u["storage"]
     total = sum(x["bytes"] for x in st.values())
     out.append(f'<div class="card kpi"><h3>R2, stockage</h3><div class="v">{n(total / 1e9)} Go<small>sur {n(lim["r2_bytes"] / 1e9).split(",")[0]} Go gratuits</small></div>{gauge(total, lim["r2_bytes"])}'
-               + bars([(k.replace("ralenti-", ""), round(v["bytes"] / 1e6)) for k, v in st.items()], 4)
-               + f'<div class="note">en Mo, par espace · {n(sum(x["objects"] for x in st.values()))} fichiers</div></div>')
+               + '<div class="cw">' + bars([(k.replace("ralenti-", ""), round(v["bytes"] / 1e6)) for k, v in st.items()], 4)
+               + f'</div><div class="note">en Mo, par espace · {n(sum(x["objects"] for x in st.values()))} fichiers</div></div>')
     q = ((data.get("crawler") or {}).get("quota_today") or {}).get("units")
     if q is not None:
         out.append(f'<div class="card kpi"><h3>Quota YouTube du jour</h3><div class="v">{n(q)}<small>sur {n(lim["quota"])} (notre plafond)</small></div>{gauge(q, lim["quota"])}'
@@ -406,13 +409,16 @@ def consumption(data: dict, today: dt.date) -> str:
     # What one human visit costs: yesterday, a whole day
     v = (days.get(y) or {}).get("visits")
     if v:
-        out.append(f'<div class="card kpi"><h3>Coût d’une visite, hier</h3><div class="v">{n(round(w.get(y, 0) / v))}<small>requêtes de Worker par visite humaine</small></div>'
-                   f'<div class="v" style="margin-top:8px">{n(round(a_days.get(y, 0) / v))}<small>écritures R2 par visite humaine</small></div>'
-                   f'<div class="note">{n(v)} visites humaines hier pour {n(w.get(y, 0))} requêtes et {n(a_days.get(y, 0))} écritures · presque tout vient des robots et de nos propres passages, pas des visiteurs : '
-                   'si ces deux nombres ne baissent pas quand l’audience monte, la montée en charge coûtera</div></div>')
-    return (f'<div class="grid three">{"".join(out)}</div>'
+        out.append(f'<div class="card kpi"><h3>Charge par visite humaine, hier (robots compris)</h3><div class="v">{n(round(w.get(y, 0) / v))}<small>requêtes de Worker pour une visite humaine</small></div>'
+                   f'<div class="note">{n(v)} visites humaines hier pour {n(w.get(y, 0))} requêtes : c’est toute la charge de la journée, robots et nos propres passages compris, divisée par les visites humaines. '
+                   'Une page vue par une personne ne demande elle-même que 1 à 5 requêtes (d’après android). Ce nombre doit baisser quand l’audience monte ; sinon la montée en charge coûtera. '
+                   'Les écritures R2, elles, viennent du robot et ne dépendent pas des visites.</div></div>')
+    paid = (f'<p class="paid"><b>Facturé à ce jour, estimé : {n(float(extra(a)))} $</b> · à ce rythme {n(float(extra(proj)))} $ à la fin de la période ({day_s(end, False)}), '
+            f'{n(float(extra(proj_y)))} $ au rythme d’hier · cause : écritures des pages (R2 classe A)</p>' if extra(proj) else
+            '<p class="paid"><b>Rien à payer</b> : tout est sous les limites gratuites, et le reste à ce rythme.</p>')
+    return (paid + f'<div class="grid three">{"".join(out)}</div>'
             '<p class="note">Limites de l’offre gratuite de Cloudflare. Repère à 50 %, alerte à 80 % (un message à l’orchestrateur, une fois par limite). '
-            'Mois compté du 1er, en heure UTC : supposé égal au mois de facturation, la facture elle-même n’est pas lisible par l’admin.</p>')
+            '' + f'Période de facturation {span}, en heure UTC : début lu sur la facture du 23 déc., retour au {day_s(end + dt.timedelta(days=1), False)} supposé (à confirmer dans Facturation) ; la facture elle-même n’est pas lisible par l’admin.</p>')
 
 
 def road_at(road: dict) -> str:
@@ -805,7 +811,9 @@ details.fold{grid-column:1/-1}details.fold[open]>.more{border-style:solid}
 .hb{display:grid;grid-template-columns:minmax(0,130px) 1fr 44px;gap:8px;align-items:center;font-size:13px}
 .hb span{color:#cfd9d3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hb i{height:8px;border-radius:0 4px 4px 0;background:#7fa61c;display:block}
-.hb b{text-align:right;font-weight:600}
+.hb b{text-align:right;font-weight:600;white-space:nowrap}
+.cw .hb{grid-template-columns:minmax(0,84px) 1fr 80px}
+.paid{margin:0 0 10px;font-size:15px}.paid b{font-weight:700}
 .days{display:flex;gap:4px;margin-top:8px}.days i{flex:1;height:22px;border-radius:4px;background:#24402a;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;color:#b9c4be}
 .days i.f{background:#5a231c;color:#ffd0c6;font-weight:700}.days i.z{background:#1d2b25}
 svg.sp{width:100%;height:84px;display:block;margin-top:8px}

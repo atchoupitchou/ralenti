@@ -54,6 +54,7 @@ LIMITS = {"devices": 100, "quota": 6000, "run_seconds": 420, "feed_bytes": 2_000
           # Cloudflare's free allowances (scope's study of 23 Dec 2026; the user the same day: « ce sont des états de
           # consommation qu'on doit suivre de près »). Past them R2 is billed; a Worker past its day is refused.
           "workers_day": 100_000, "r2_a_month": 1_000_000, "r2_b_month": 10_000_000, "r2_bytes": 10_000_000_000}
+BILLING_DAY = 7  # the day of the month Cloudflare's billing period starts: read on the user's bill of 23 Dec 2026 (« Usage observed Dec 7 - Dec 23 », « this cycle »); SUPPOSED to start again each 7th; admin.json may say otherwise ("billing_day")
 MARK, ALERT = .5, .8  # a mark at half an allowance, a word to the orchestrator at four fifths
 # What R2 counts as a class A operation (writes and lists) and as class B (reads); deletions are free.
 R2_A = {"ListBuckets", "PutBucket", "ListObjects", "PutObject", "CopyObject", "CompleteMultipartUpload", "CreateMultipartUpload",
@@ -250,9 +251,16 @@ def visits(account: str, first: dt.date, last: dt.date) -> dict:
 
 # ---------- What Cloudflare counts against its free allowances ----------
 
-def usage(account: str, today: dt.date) -> dict:
-    """Workers requests by day and script (9 days), R2 operations of the month by class, R2 storage by bucket.
-    The month is the calendar month in UTC: SUPPOSED to be the billing month too (the bill itself is closed to our key)."""
+def period(today: dt.date, day: int) -> tuple:
+    """(first day, last day) of the billing period today falls in."""
+    first = today.replace(day=day) if today.day >= day else (today.replace(day=1) - dt.timedelta(days=1)).replace(day=day)
+    nxt = (first.replace(day=28) + dt.timedelta(days=4)).replace(day=day)
+    return first, nxt - dt.timedelta(days=1)
+
+
+def usage(account: str, today: dt.date, billing_day: int = BILLING_DAY) -> dict:
+    """Workers requests by day and script (9 days), R2 operations of the billing period by class, R2 storage by bucket.
+    Counting from the 1st would show 0 % on 1 January while six billed days remain (scope, 23 Dec 2026)."""
     acct = lambda q, **v: gql(q, a=account, **v)["viewer"]["accounts"][0]
     w = acct("""query($a:String!,$s:Date!,$e:Date!){viewer{accounts(filter:{accountTag:$a}){
       workersInvocationsAdaptive(limit:5000,filter:{date_geq:$s,date_leq:$e}){sum{requests} dimensions{date scriptName}}}}}""",
@@ -260,7 +268,7 @@ def usage(account: str, today: dt.date) -> dict:
     workers = {}
     for x in w:
         workers.setdefault(x["dimensions"]["date"], {})[x["dimensions"]["scriptName"]] = x["sum"]["requests"]
-    first = today.replace(day=1)
+    first, last = period(today, billing_day)
     ops = acct("""query($a:String!,$s:Time!,$e:Time!){viewer{accounts(filter:{accountTag:$a}){
       r2OperationsAdaptiveGroups(limit:10000,filter:{datetime_geq:$s,datetime_lt:$e}){sum{requests} dimensions{date actionType bucketName}}}}}""",
                s=first.isoformat() + "T00:00:00Z", e=(today + dt.timedelta(days=1)).isoformat() + "T00:00:00Z")["r2OperationsAdaptiveGroups"]
@@ -278,7 +286,7 @@ def usage(account: str, today: dt.date) -> dict:
       r2StorageAdaptiveGroups(limit:100,filter:{datetime_geq:$s,datetime_lt:$e}){max{payloadSize metadataSize objectCount} dimensions{bucketName}}}}}""",
               s=(today - dt.timedelta(days=1)).isoformat() + "T00:00:00Z", e=(today + dt.timedelta(days=1)).isoformat() + "T00:00:00Z")["r2StorageAdaptiveGroups"]
     storage = {x["dimensions"]["bucketName"]: {"bytes": x["max"]["payloadSize"] + x["max"]["metadataSize"], "objects": x["max"]["objectCount"]} for x in st}
-    return {"workers": workers, "month": first.isoformat()[:7], "r2_a_days": dict(a_days), "r2_b_days": dict(b_days),
+    return {"workers": workers, "period": [first.isoformat(), last.isoformat()], "r2_a_days": dict(a_days), "r2_b_days": dict(b_days),
             "r2_a_buckets": dict(a_buckets), "storage": storage}
 
 
@@ -288,11 +296,11 @@ def shares(data: dict, today: dt.date) -> dict:
     if u:
         t = sum((u["workers"].get(today.isoformat()) or {}).values())
         out["Requêtes des Workers, aujourd’hui"] = (t, lim["workers_day"], t / lim["workers_day"], today.isoformat())
-        for name, key, days in (("Opérations R2 de classe A, ce mois", "r2_a_month", u["r2_a_days"]), ("Opérations R2 de classe B, ce mois", "r2_b_month", u["r2_b_days"])):
+        for name, key, days in (("Opérations R2 de classe A, cette période", "r2_a_month", u["r2_a_days"]), ("Opérations R2 de classe B, cette période", "r2_b_month", u["r2_b_days"])):
             v = sum(days.values())
-            out[name] = (v, lim[key], v / lim[key], u["month"])
+            out[name] = (v, lim[key], v / lim[key], u["period"][0])
         b = sum(x["bytes"] for x in u["storage"].values())
-        out["Stockage R2"] = (b, lim["r2_bytes"], b / lim["r2_bytes"], u["month"])
+        out["Stockage R2"] = (b, lim["r2_bytes"], b / lim["r2_bytes"], u["period"][0])
     q = ((data.get("crawler") or {}).get("quota_today") or {}).get("units")
     if q is not None:
         out["Quota YouTube du jour"] = (q, lim["quota"], q / lim["quota"], today.isoformat())
@@ -620,7 +628,7 @@ def main(argv: list):
             "roadmap": attempt("roadmap", lambda: roadmap(today)),
             "index": attempt("index", index),
             "studies": attempt("studies", studies),
-            "usage": attempt("usage", lambda: usage(ids[1], today)) if ids else None,
+            "usage": attempt("usage", lambda: usage(ids[1], today, int(cfg.get("billing_day", BILLING_DAY)))) if ids else None,
             "errors": errors}
     attempt("alert", lambda: alert(data, today))
     html = page(data)
