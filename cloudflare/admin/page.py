@@ -420,9 +420,13 @@ def consumption(data: dict, today: dt.date) -> str:
                    f'<div class="note">{n(v)} visites humaines hier pour {n(w.get(y, 0))} requêtes : c’est toute la charge de la journée, robots et nos propres passages compris, divisée par les visites humaines. '
                    'Une page vue par une personne ne demande elle-même que 1 à 5 requêtes (d’après android). Ce nombre doit baisser quand l’audience monte ; sinon la montée en charge coûtera. '
                    'Les écritures R2, elles, viennent du robot et ne dépendent pas des visites.</div></div>')
-    paid = (f'<p class="paid"><b>Facturé à ce jour, estimé : {n(float(extra(a)))} $</b> · à ce rythme {n(float(extra(proj)))} $ à la fin de la période ({day_s(end, False)}), '
-            f'{n(float(extra(proj_y)))} $ {"hors réécritures complètes" if three else "au rythme d’hier"} · cause : écritures des pages (R2 classe A)</p>' if extra(proj) else
-            '<p class="paid"><b>Rien à payer</b> : tout est sous les limites gratuites, et le reste à ce rythme.</p>')
+    # The likeliest figure first: a hurried eye keeps the first amount (UX, 23 Dec 2026). One whole rewrite of the pages
+    # is as many writes as there are pages in the store.
+    rewrite = (u["storage"].get("ralenti-pages") or {}).get("objects") or 38_000
+    ends = ([f'{n(float(extra(proj_y)))} $ sans réécriture complète'] + ([f'{n(float(extra(proj_y + rewrite)))} $ dès une seule'] if extra(proj_y + rewrite) != extra(proj_y) else [])
+            if three else [f'{n(float(extra(proj_y)))} $ au rythme d’hier']) + [f'{n(float(extra(proj)))} $ au rythme des 7 derniers jours']
+    paid = (f'<p class="paid"><b>Facturé à ce jour, estimé : {n(float(extra(a)))} $</b> · fin de période ({day_s(end, False)}) : {", ".join(ends)} · cause : écritures des pages (R2 classe A)</p>'
+            if extra(proj) else '<p class="paid"><b>Rien à payer</b> : tout est sous les limites gratuites, et le reste à ce rythme.</p>')
     return (paid + f'<div class="grid three">{"".join(out)}</div>'
             '<p class="note">Limites de l’offre gratuite de Cloudflare. Repère à 50 %, alerte à 80 % (un message à l’orchestrateur, une fois par limite). '
             '' + f'Période de facturation {span}, en heure UTC : début lu sur la facture du 23 déc., retour au {day_s(end + dt.timedelta(days=1), False)} supposé (à confirmer dans Facturation) ; la facture elle-même n’est pas lisible par l’admin.</p>')
