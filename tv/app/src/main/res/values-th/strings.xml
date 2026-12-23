@@ -378,6 +378,7 @@
     <string name="player_versions_title">เวอร์ชันของแมตช์นี้</string>
     <string name="player_keys_versions">OK เล่นเวอร์ชันนี้ตั้งแต่ต้น · ย้อนกลับ ปิด</string>
     <string name="player_slow">ใช้เวลานาน ▲ เวอร์ชันอื่น: %1$s</string>
+    <string name="player_slow_ok">OK: YouTube</string>
     <string name="end_done">%1$s · จบแล้ว</string>
     <string name="end_same_day">วันเดียวกัน</string>
     <string name="end_most_watched">ดูมากที่สุด</string>

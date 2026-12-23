@@ -466,8 +466,11 @@ fun PlayerScreen(
                         // A remote that repeats OK must not pause and resume at once.
                         if (lastKey - lastToggle > 400) {
                             lastToggle = lastKey
+                            // While the video is slow to come, OK does one thing only: this video in YouTube, where the
+                            // bar says so (UX, 23 Dec 2026); no pause, no reload.
+                            if (ok && !started && slow && slowOther != null && slowYoutube) { done = true; onSlowYoutube() }
                             // On the pill, OK opens the list; on the video it pauses.
-                            if (ok && qFocus == 1) { if (choices(pill).size > 1) { qIndex = current(pill).coerceAtLeast(0); qFocus = 2 } }
+                            else if (ok && qFocus == 1) { if (choices(pill).size > 1) { qIndex = current(pill).coerceAtLeast(0); qFocus = 2 } }
                             else js(if (playing) "p.pauseVideo()" else "p.playVideo()")
                         }
                         true
@@ -516,7 +519,8 @@ fun PlayerScreen(
                 // The loading goes on; Up plays the other version.
                 val other = versions.firstOrNull { it.video.id == slowOther?.id }
                 if (slow && other != null) Text(stringResource(R.string.player_slow,
-                        listOfNotNull(other.source?.let { it.short ?: it.name }, other.language).joinToString(" · ")),
+                        listOfNotNull(other.source?.let { it.short ?: it.name }, other.language).joinToString(" · "))
+                        + (if (slowYoutube) " · " + stringResource(R.string.player_slow_ok) else ""),
                     fontSize = 18.sp, color = Accent, fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 76.dp))
                 else if (slow && slowOther == null && slowYoutube) Text(stringResource(R.string.player_slow_youtube),

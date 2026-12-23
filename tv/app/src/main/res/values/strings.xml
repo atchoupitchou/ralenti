@@ -390,6 +390,7 @@
     <string name="player_versions_title">This game\'s versions</string>
     <string name="player_keys_versions">OK plays this version from the start · Back close</string>
     <string name="player_slow">Taking a while. ▲ another version: %1$s</string>
+    <string name="player_slow_ok">OK: YouTube</string>
     <string name="end_done">%1$s · finished</string>
     <string name="end_same_day">The same day</string>
     <string name="end_most_watched">Most watched</string>

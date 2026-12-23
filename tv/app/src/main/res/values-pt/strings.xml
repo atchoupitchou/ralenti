@@ -389,6 +389,7 @@
     <string name="player_versions_title">Versões deste jogo</string>
     <string name="player_keys_versions">OK reproduz esta versão desde o início · Voltar fechar</string>
     <string name="player_slow">Está a demorar. ▲ outra versão: %1$s</string>
+    <string name="player_slow_ok">OK: YouTube</string>
     <string name="end_done">%1$s · terminado</string>
     <string name="end_same_day">No mesmo dia</string>
     <string name="end_most_watched">Os mais vistos</string>

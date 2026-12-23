@@ -379,6 +379,7 @@
     <string name="player_versions_title">這場比賽的版本</string>
     <string name="player_keys_versions">OK 從頭播放這個版本 · 返回 關閉</string>
     <string name="player_slow">載入較久。▲ 另一個版本：%1$s</string>
+    <string name="player_slow_ok">OK：YouTube</string>
     <string name="end_done">%1$s · 播放完畢</string>
     <string name="end_same_day">同一天</string>
     <string name="end_most_watched">最多人看</string>

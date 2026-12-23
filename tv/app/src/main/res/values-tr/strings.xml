@@ -386,6 +386,7 @@
     <string name="player_versions_title">Bu maçın sürümleri</string>
     <string name="player_keys_versions">OK bu sürümü baştan oynatır · Geri kapat</string>
     <string name="player_slow">Uzun sürüyor. ▲ başka bir sürüm: %1$s</string>
+    <string name="player_slow_ok">OK: YouTube</string>
     <string name="end_done">%1$s · bitti</string>
     <string name="end_same_day">Aynı gün</string>
     <string name="end_most_watched">En çok izlenenler</string>

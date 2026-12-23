@@ -386,6 +386,7 @@
     <string name="player_versions_title">Εκδοχές αυτού του αγώνα</string>
     <string name="player_keys_versions">OK παίζει αυτή την εκδοχή από την αρχή · Πίσω κλείσιμο</string>
     <string name="player_slow">Αργεί. ▲ άλλη εκδοχή: %1$s</string>
+    <string name="player_slow_ok">OK: YouTube</string>
     <string name="end_done">%1$s · τέλος</string>
     <string name="end_same_day">Την ίδια μέρα</string>
     <string name="end_most_watched">Τα πιο δημοφιλή</string>

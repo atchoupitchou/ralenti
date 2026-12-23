@@ -430,6 +430,7 @@
     <string name="player_versions_title">نسخ هذه المباراة</string>
     <string name="player_keys_versions">OK تشغيل هذه النسخة من البداية · Back إغلاق</string>
     <string name="player_slow">يتأخر التحميل. ▲ نسخة أخرى: %1$s</string>
+    <string name="player_slow_ok">OK: YouTube</string>
     <string name="end_done">%1$s · انتهى</string>
     <string name="end_same_day">في اليوم نفسه</string>
     <string name="end_most_watched">الأكثر مشاهدة</string>

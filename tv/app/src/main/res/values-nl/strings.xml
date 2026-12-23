@@ -386,6 +386,7 @@
     <string name="player_versions_title">Versies van deze wedstrijd</string>
     <string name="player_keys_versions">OK start deze versie vanaf het begin · Terug sluiten</string>
     <string name="player_slow">Dit duurt lang. ▲ andere versie: %1$s</string>
+    <string name="player_slow_ok">OK: YouTube</string>
     <string name="end_done">%1$s · afgelopen</string>
     <string name="end_same_day">Dezelfde dag</string>
     <string name="end_most_watched">Meest bekeken</string>

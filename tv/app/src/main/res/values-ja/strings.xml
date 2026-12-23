@@ -377,6 +377,7 @@
     <string name="player_versions_title">この試合のバージョン</string>
     <string name="player_keys_versions">OK このバージョンを最初から再生 · 戻る 閉じる</string>
     <string name="player_slow">時間がかかっています。▲ 別のバージョン：%1$s</string>
+    <string name="player_slow_ok">OK：YouTube</string>
     <string name="end_done">%1$s · 再生終了</string>
     <string name="end_same_day">同じ日</string>
     <string name="end_most_watched">よく見られている試合</string>

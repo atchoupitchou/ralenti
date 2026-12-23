@@ -378,6 +378,7 @@
     <string name="player_versions_title">Các bản của trận này</string>
     <string name="player_keys_versions">OK phát bản này từ đầu · Quay lại để đóng</string>
     <string name="player_slow">Đang tải lâu. ▲ bản khác: %1$s</string>
+    <string name="player_slow_ok">OK: YouTube</string>
     <string name="end_done">%1$s · đã xem xong</string>
     <string name="end_same_day">Cùng ngày</string>
     <string name="end_most_watched">Xem nhiều nhất</string>
