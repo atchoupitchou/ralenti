@@ -116,6 +116,9 @@ fun PlayerScreen(
     slowOther: Video? = null,
     /** No other version to offer when this one is slow to come: the bar offers the YouTube app for this video ([onSlowYoutube]). */
     slowYoutube: Boolean = false,
+    /** A pause before the page loads. On the Fire TV Stick a player opened at the very moment the refused one closes
+     *  never became ready, while one opened a little later did (forge, 23 Dec 2026; the cause is not proven). */
+    holdMs: Long = 0,
     onSlowYoutube: () -> Unit = {},
     /** The end of the video: the games of the same day and the week's most watched, in the followed leagues. */
     sameDay: List<EndCard> = emptyList(),
@@ -206,7 +209,11 @@ fun PlayerScreen(
 
     DisposableEffect(Unit) {
         web.addJavascriptInterface(object {
-            @JavascriptInterface fun ready() = main.post { ready = true }
+            @JavascriptInterface fun ready() = main.post {
+                ready = true
+                if (android.util.Log.isLoggable("RalentiPlayer", android.util.Log.DEBUG))
+                    android.util.Log.d("RalentiPlayer", "player ready for ${video.id}")
+            }
             @JavascriptInterface fun state(s: Int) = main.post {
                 if (done) return@post
                 when (s) {
@@ -254,9 +261,15 @@ fun PlayerScreen(
         // is already filtered; this is the last line of defence).
         if (!isVideoId(video.id)) { main.post { fail() }; return@DisposableEffect onDispose { web.destroy() } }
         // YouTube asks embedders to identify themselves with a Referer: the page gets an https origin.
-        web.loadDataWithBaseURL("https://ralenti.app/", playerHtml(video.id, quality.takeIf { it in QUALITIES } ?: "hd1080", subtitles,
-            language.takeIf { Regex("[a-z]{2}").matches(it) } ?: "en"), "text/html", "utf-8", null)
+        val load = Runnable {
+            if (android.util.Log.isLoggable("RalentiPlayer", android.util.Log.DEBUG))
+                android.util.Log.d("RalentiPlayer", "page loads for ${video.id} (held $holdMs ms)")
+            web.loadDataWithBaseURL("https://ralenti.app/", playerHtml(video.id, quality.takeIf { it in QUALITIES } ?: "hd1080", subtitles,
+                language.takeIf { Regex("[a-z]{2}").matches(it) } ?: "en"), "text/html", "utf-8", null)
+        }
+        if (holdMs > 0) main.postDelayed(load, holdMs) else load.run()
         onDispose {
+            main.removeCallbacks(load)
             done = true
             web.removeJavascriptInterface("Ralenti")
             web.loadUrl("about:blank")

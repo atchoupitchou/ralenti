@@ -39,7 +39,8 @@ sealed interface Screen {
     data object Country : Screen     // where the TV watches from, and what you see
     data object Update : Screen
     data class Clubs(val league: String) : Screen
-    data class Player(val matchId: String, val videoId: String, val chained: Boolean = false) : Screen
+    /** [held]: opened in place of a version YouTube has just refused; its page loads a moment later (see PlayerScreen). */
+    data class Player(val matchId: String, val videoId: String, val chained: Boolean = false, val held: Boolean = false) : Screen
 }
 
 class Actions(
@@ -226,6 +227,7 @@ fun App(vm: AppViewModel) {
                             onSubtitles = { on -> vm.updatePrefs { it.copy(subtitles = on) } },
                             next = next?.let { (nm, nv) -> Triple(nm, nv, state.feed?.sources?.get(nv.src)) },
                             onPlaying = { vm.embed.worked(v) },
+                            holdMs = if (s.held) 800 else 0,
                             onFailed = { slow ->
                                 // A player that was only slow is not held against its channel: two such « failures »
                                 // sent every later video of the channel to YouTube (forge on the stick, 23 Dec 2026).
@@ -244,7 +246,7 @@ fun App(vm: AppViewModel) {
                                     // After a slow start, no other version in our player (it would be as slow, and
                                     // « ne joue pas ici » would be false): this video in YouTube, said as such.
                                     if (other != null && !slow) {
-                                        stack = stack.dropLast(1) + Screen.Player(m.id, other.id)
+                                        stack = stack.dropLast(1) + Screen.Player(m.id, other.id, held = true)
                                         Toast.makeText(ctx, otherVersionText(ctx, state.feed?.sources?.get(v.src),
                                             state.feed?.sources?.get(other.src)), Toast.LENGTH_LONG).show()
                                     } else {
