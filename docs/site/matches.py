@@ -2374,7 +2374,10 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
     frise = (f'<div class="fr"><button type="button" class="bk" aria-label="{"Journées précédentes" if fr else T("earlier")}" hidden>‹</button>'
              f'<nav class="cards" aria-label="{"Journées" if fr else T("rounds")}">{cards}</nav></div>') if cards else ""
     miss = "À ne pas rater :" if fr else T("dont_miss")
-    parts = ['<span id="derniers"></span>' + current_box(league, current, games)]  # the past games' pages link here
+    # « Les derniers matchs NBA → », on the past games' pages, comes here: to the last round played when the page
+    # lists one (forge: the first block is the night to come, folded under its programme), else to the top
+    latest = '<span id="derniers"></span>'
+    parts = [("" if rounds and not days else latest) + current_box(league, current, games)]
     if days:
         parts += tiered_rounds(league, days)
     for k, (label, gs) in enumerate([] if days else rounds.items()):
@@ -2384,7 +2387,7 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
         grid = '<div class="g">' + "".join(row(league, g) for g in (sorted(gs, key=lambda g: g["date"]) if is_night(gs[0])
                                                                     else gs)) + "</div>"
         if k == 0:
-            parts.append(f'<section class="rd" id="{anchor(label)}"{cup_of(gs)}><div class="rh"><h2>{e(label)}</h2>'
+            parts.append(latest + f'<section class="rd" id="{anchor(label)}"{cup_of(gs)}><div class="rh"><h2>{e(label)}</h2>'
                          f'<span>{round_stats(gs)}{tz_label()}</span></div>'
                          + (f'<p class="hl">{miss} {hl}</p>' if hl else "") + grid + "</section>")
             parts.append(standings_block(league, games + current + (schedule or [])))
