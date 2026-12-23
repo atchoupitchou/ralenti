@@ -230,7 +230,12 @@ fun PlayerScreen(
                 ccNow = now
             }
             @JavascriptInterface fun time(p: Double, d: Double) = main.post { pos = p; if (d > 0) dur = d }
-            @JavascriptInterface fun error(code: Int) = main.post { fail() }
+            @JavascriptInterface fun error(code: Int) = main.post {
+                // YouTube's own code (150: the owner refuses other sites; 100: gone), to tell a refusal from a slow start
+                if (android.util.Log.isLoggable("RalentiPlayer", android.util.Log.DEBUG))
+                    android.util.Log.d("RalentiPlayer", "player error $code on ${video.id}")
+                fail()
+            }
             /** From YouTube's frame: the definition playing and the ones this video has (best first). */
             @JavascriptInterface fun quality(current: String, available: String) = main.post {
                 playingQ = current
@@ -265,8 +270,14 @@ fun PlayerScreen(
         // in 10 (forge, 23 Dec 2026: three tries out of three ended in YouTube). « Ça prend du temps » shows from 6 s.
         // While the bar offers a way out (« Ça tarde. ▲ … », from 6 s), the person chooses to wait or to leave: the
         // app does not leave Ralenti by itself (UX, 23 Dec 2026). With nothing to offer, it gives up as before.
-        delay(20_000); if (!ready && !slow) fail(slow = true)
-        delay(15_000); if (!started && !slow) fail(slow = true)
+        delay(20_000)
+        if (!ready && android.util.Log.isLoggable("RalentiPlayer", android.util.Log.DEBUG))
+            android.util.Log.d("RalentiPlayer", "not ready after 20 s on ${video.id} (offer shown: $slow)")
+        if (!ready && !slow) fail(slow = true)
+        delay(15_000)
+        if (!started && android.util.Log.isLoggable("RalentiPlayer", android.util.Log.DEBUG))
+            android.util.Log.d("RalentiPlayer", "not started after 35 s on ${video.id} (offer shown: $slow)")
+        if (!started && !slow) fail(slow = true)
     }
     LaunchedEffect(Unit) { delay(SLOW_MS); if (!started && !done && (slowOther != null || slowYoutube)) slow = true }
 
