@@ -61,8 +61,16 @@
   @font-face { font-family: "Fira Sans Extra Condensed"; src: url(../assets/fira_sans_extra_condensed_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
   @font-face { font-family: "Fira Sans"; src: url(../assets/fira_sans_regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Fira Sans"; src: url(../assets/fira_sans_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
-  html:lang(el) body { font-family: "Fira Sans", Barlow, system-ui, sans-serif; }
+  /* The bar, the footer, the chips and the buttons name Barlow themselves, so the rule on body never reached them and
+     their Greek letters fell to a system font (the user, 24 Dec 2026: one font with the Greek letters). As for Arabic:
+     Fira under our families' names, for the Greek letters only, on every page (the language list says « Ελληνικά »). */
+  @font-face { font-family: "Big Shoulders"; src: url(../assets/fira_sans_extra_condensed_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; unicode-range: U+0370-03FF, U+1F00-1FFF; }
+  @font-face { font-family: Barlow; src: url(../assets/fira_sans_regular.woff2) format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0370-03FF, U+1F00-1FFF; }
+  @font-face { font-family: Barlow; src: url(../assets/fira_sans_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0370-03FF, U+1F00-1FFF; }
+  html:lang(el) :is(body, .sb, .sb *, footer, .k, .sg h2, .sg-send, button, input, select, textarea, small) { font-family: "Fira Sans", Barlow, system-ui, sans-serif; }
   html:lang(el) :is(h1, h2, h3) { font-family: "Fira Sans Extra Condensed", "Big Shoulders", sans-serif; }
+  /* The name in the bar is the mark: Big Shoulders in every language (UX, 24 Dec 2026). */
+  html:lang(el) .sb .sb-brand span { font-family: "Big Shoulders", Impact, sans-serif; }
   /* Japanese: Noto Sans JP (OFL, cut to the characters of our Japanese texts; others come from the system),
      Latin letters still in Barlow and Big Shoulders. Lines break between phrases, never inside a word. */
   @font-face { font-family: "Noto Sans JP"; src: url(../assets/noto_sans_jp_regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
@@ -115,6 +123,8 @@
   /* Side by side with the screenshot, a smaller title keeps the text column about as tall as the picture. */
   @media (min-width: 60rem) { .hero h1 { font-size: clamp(3rem, 1rem + 3.6vw, 3.6rem); } } /* capped: the column stops growing at 69rem */
   .hero h1 em { font-style: normal; color: var(--accent-ink); }
+  /* The name above the sentence, inside the h1 (the user, 23 Dec 2026, choice A): search engines read « Ralenti Tous… » */
+  .hero h1 .nm { display: block; font-size: .42em; line-height: 1; letter-spacing: .08em; color: var(--accent-ink); margin-bottom: .25em; }
   .hero .lead { font-size: clamp(1.08rem, 1rem + .4vw, 1.25rem); color: var(--muted); margin-top: 1.2rem; max-width: 32rem; }
 
   section { padding: var(--space) 0; border-top: 1px solid var(--line); }
