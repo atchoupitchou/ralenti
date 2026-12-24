@@ -6,7 +6,7 @@
    "releases": [
     "0.28.0"
    ],
-   "date": "2026-12-22",
+   "date": "2026-12-24",
    "notes": {
     "fr": "Lecteur intégré : une seconde ligne sous la chronologie, ▼ pour y aller. On y change la langue (une autre version du match), les sous-titres, la définition et la vitesse. Si la vidéo tarde, ▲ lance une autre version. À la fin, les matchs du même jour et ceux à ne pas rater cette semaine. Si l’image saccade, le lecteur baisse la définition de lui-même, et ta télé s’en souvient. Les vidéos qui restaient parfois sur l’écran d’attente démarrent maintenant.",
     "en": "Built-in player: a second line under the timeline, ▼ to reach it. Change the language (another version of the game), subtitles, definition and speed there. If the video is slow to start, ▲ plays another version. At the end: the same day's games and the week's not to be missed. If the picture stutters, the player lowers the definition by itself, and your TV remembers. Videos that sometimes stayed on the waiting screen now start.",
