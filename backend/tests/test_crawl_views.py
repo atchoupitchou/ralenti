@@ -81,4 +81,7 @@ def test_a_recheck_that_finds_the_same_countries_keeps_the_date_the_page_shows(m
     got = {r[0]: (r[1], r[2]) for r in db.execute("SELECT id, region_since, region_checked FROM videos")}
     assert all(checked >= now for _, checked in got.values())  # all five were asked again
     assert got["same"][0] == week and got["open"][0] == week
+    # the same countries in another order: what is stored (and listed on the page) stays as it was
+    assert db.execute("SELECT region FROM videos WHERE id='same'").fetchone()[0] == '{"blocked": ["FR", "DE"]}'
+    assert json.loads(db.execute("SELECT region FROM videos WHERE id='changed'").fetchone()[0]) == {"blocked": ["FR", "IT"]}
     assert got["changed"][0] >= now and got["closed"][0] >= now and got["gone"][0] >= now

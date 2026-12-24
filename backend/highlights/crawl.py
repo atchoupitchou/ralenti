@@ -192,6 +192,15 @@ def _countries(rr) -> tuple:
     return tuple((k, tuple(sorted(rr.get(k) or []))) for k in ("allowed", "blocked") if rr and k in rr)
 
 
+def _region(db: sqlite3.Connection, vid: str, rr) -> str | None:
+    """What is stored for a video's countries: the text already there when YouTube names the same countries in
+    another order (the page lists them in that order, and would be rewritten for nothing)."""
+    old = db.execute("SELECT region FROM videos WHERE id=?", (vid,)).fetchone()
+    if old and old[0] and rr and _countries(json.loads(old[0])) == _countries(rr):
+        return old[0]
+    return json.dumps(rr) if rr else None
+
+
 def _since(db: sqlite3.Connection, vid: str, rr, embeddable: int, keep_region: bool = False) -> int:
     """The date a match page shows under a video's countries: when YouTube's answer (countries, embedding) was first
     found as it is now. A weekly recheck that finds the same answer keeps it: the date in the page used to move with
@@ -269,7 +278,7 @@ def enrich(db: sqlite3.Connection, api_key: str, max_age_days: int = 21) -> int:
                 "region_checked=?, region_since=?, views=COALESCE(?, views) WHERE id=?",
                 (parse_iso_duration(cd.get("duration", "")),
                  sn.get("defaultAudioLanguage") or sn.get("defaultLanguage"),
-                 json.dumps(rr) if rr else None, sn.get("liveBroadcastContent"),
+                 _region(db, item["id"], rr), sn.get("liveBroadcastContent"),
                  emb, int(time.time()), _since(db, item["id"], rr, emb),
                  int(views) if views is not None else None, item["id"]))
             found.add(item["id"])
