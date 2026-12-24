@@ -671,8 +671,8 @@ def national_cup(title: str, norm: str, first_line: str, source: Source, duratio
                       None if named and sure else "BOTH")
 
 
-# « 6-1 », « 2(4)-(5)1 », « 1-1 (2-3) »: the part of a title that carries the score (Source.score_part).
-_SCORE_PART_RE = re.compile(r"\d\s*(\(\d+\))?\s*-\s*(\(\d+\))?\s*\d")
+# « 6-1 », « 2(4)-(5)1 », « 1-1 (2-3) », « 3-(2)-(2)2 »: the part of a title that carries the score (Source.score_part).
+_SCORE_PART_RE = re.compile(r"\d\s*(?:\(\d+\)\s*)?-\s*(?:\(\d+\)\s*-\s*)?(?:\(\d+\)\s*)?\d")
 _FIXTURE_LINE_RE = re.compile(r"\s*highlights from [^,]+,\s*([^,]+)", re.I)
 
 
@@ -704,7 +704,9 @@ def classify(title: str, source: Source, *, duration: int | None = None,
                  and any(_LEAGUE_KW_RE[lg].search(normalize(p)) for lg in source.leagues if lg in _LEAGUE_KW_RE)]
         # A channel of one competition does not always name it; one of several is read by its clubs then.
         said = named or ([LEAGUE_KEYWORDS[source.leagues[0]][0]] if len(source.leagues) == 1 else [])
-        found = _classify(" | ".join([_unsquash(scored[0], source.leagues), "highlights", *said]),
+        # the shoot-out's figures go: « 3-(2)-(2)2 » between two clubs is no score our reading of the sides knows
+        fixture = re.sub(r"-?\s*\(\d+\)\s*-?", " ", _unsquash(scored[0], source.leagues))
+        found = _classify(" | ".join([fixture, "highlights", *said]),
                           replace(source, title_must=""), duration=duration, audio_lang=audio_lang,
                           published=published, description=description)
         return found if found and found.league in source.leagues else None

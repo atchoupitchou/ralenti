@@ -700,3 +700,9 @@ def test_second_versions_from_abroad_keep_their_summaries_only():
     assert c("florugby", "Ulster Rugby vs. Aviron Bayonnais | Round 2 EPCR Challenge Cup Highlights (Dec. 12, 2026)", 315).league == "challengecup"
     assert c("supersport", "Bordeaux Begles v Stormers | Match Highlights | Champions Cup", 429).league == "championscup"
     assert c("supersport", "France v Springboks | Match Highlights | Nations Championship", 313) is None
+
+
+def test_fox_deportes_shoot_out_written_inside_the_score():
+    g = classify("Rosario Central  3-(2)-(2)2 Barracas Central | Cuartos de Final | Argentina 2026 | HIGHLIGHTS",
+                 S["foxdeportes"], duration=1037)
+    assert g and g.league == "lpf" and set(g.teams) == {"ROS", "BAR"}
