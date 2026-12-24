@@ -28,4 +28,6 @@ Pour les autres pages, l'`og:image` (et `twitter:image`) devient la vignette d'u
 
 - Parmi les versions sûres sans score du match choisi : d'abord la langue de la page, puis l'anglais, puis les autres.
 - Si le match choisi n'en a aucune dans la langue de la page ni en anglais, on passe au match suivant de la page qui en a une. Si aucun n'en a, on revient au match choisi, dans la langue qui reste.
+- Ce passage à un autre match ne remonte pas plus de 7 jours avant le match choisi (24 déc., après la seconde construction : en fr et de, l'Eredivisie montrait Willem II–Feyenoord du 5 déc. au lieu de Feyenoord–Twente du 20). Au-delà, on garde le match choisi dans sa langue : une image récente dans une autre langue trompe moins qu'un match vieux de deux semaines.
+- Une pub dans la vignette (« BLADE » sur l'Arabie saoudite) ne compte pas : seule la règle du score s'applique.
 - Les joueurs qui fêtent sont acceptés : la règle est « sans le score ».
