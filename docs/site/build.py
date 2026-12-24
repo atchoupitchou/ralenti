@@ -2879,7 +2879,10 @@ def build() -> list[Path]:
                        'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n",
                        encoding="utf-8")
     robots = OUT / "robots.txt"
-    robots.write_text("User-agent: *\nAllow: /\n\nSitemap: https://ralenti.app/sitemap.xml\n", encoding="utf-8")
+    # Two crawlers of paid SEO tools read thousands of match pages a day and bring no visitor: each of their requests
+    # counts against the Workers' free daily allowance (the user, 24 Dec 2026: « tu peux bloquer AhrefsBot et SemrushBot »).
+    robots.write_text("User-agent: AhrefsBot\nDisallow: /\n\nUser-agent: SemrushBot\nDisallow: /\n\n"
+                      "User-agent: *\nAllow: /\n\nSitemap: https://ralenti.app/sitemap.xml\n", encoding="utf-8")
     return written + [sitemap, robots]
 
 
