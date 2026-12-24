@@ -17,10 +17,11 @@ LIVE = ["fr", "en", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "ja", "th
 # Written and wired, not online: built only with RALENTI_PENDING=1 in the environment (the site has no test channel;
 # build.py, legal.py, foot_pages.py and vpn.py all read LANGS from here). To put one online: move it to LIVE and
 # take it out of sitebar.PENDING. Traditional Chinese went online on 21 Dec 2026 (the user: « Oui, tout, VPN chinois »).
-PENDING = []
+PENDING = ["id"]   # Indonesian (scope, 24 Dec 2026; the user: « oui, confie l'indonésien »): online with the grouped
+# send of January 2027, not before 7 Jan, on the user's yes
 LANGS = LIVE + (PENDING if os.environ.get("RALENTI_PENDING") else [])
 # Without VPN pages of their own: their links lead to another language's (sitebar.VPN_FROM).
-NO_VPN = set()   # Traditional Chinese has its own since 21 Dec 2026 (vpn_zh_hant.py)
+NO_VPN = {"id"}  # Indonesian reads the English ones (scope, 24 Dec 2026); Traditional Chinese has its own (vpn_zh_hant.py)
 # hreflang: Traditional Chinese answers for Taiwan and Hong Kong too.
 HREFLANG = {"zh-Hant": ["zh-Hant", "zh-TW", "zh-HK"]}
 
@@ -1772,6 +1773,128 @@ T: dict[str, dict[str, str]] = {
         sport_mma="MMA",
         sport_tennis="テニス",
     ),
+    "id": dict(
+        title="Ralenti, semua cuplikan pertandinganmu di satu tempat",
+        description="Ralenti mengumpulkan cuplikan yang diunggah liga dan stasiun TV ke YouTube, di Android TV,"
+                    " ponsel, TV Samsung atau LG, iPhone, dan komputer. Gratis, tanpa iklan, tanpa akun.",
+        lang="Ralenti memakai bahasa TV-mu dan mendahulukan cuplikan dalam bahasa itu. Keduanya bisa diubah di Setelan.",
+        languages="Bahasa",
+        h1="Semua cuplikan pertandinganmu, <em>di satu tempat</em>",
+        lead="Tak perlu lagi mencari dari channel ke channel. Ralenti mengumpulkan cuplikan yang diunggah liga dan "
+             "stasiun TV ke YouTube, untuk kompetisi yang kamu ikuti. Gratis, tanpa iklan, tanpa akun.",
+        download="Unduh aplikasi",
+        how="Cara memasangnya",
+        get_atv="Untuk Android TV dan Google TV. Dipasang dari TV dalam beberapa menit.",
+        get_phone="Untuk ponsel Android. Terpasang dalam semenit.",
+        open="Tonton",  # the bar's button, the same word (UX, 11 Dec 2026)
+        get_tv="Tak ada yang perlu dipasang: Ralenti terbuka di browser TV. Simpan sebagai bookmark agar mudah dibuka lagi.",
+        get_ios="Tak ada yang perlu dipasang: buka Ralenti di Safari, lalu <b>Bagikan → Tambah ke Layar Utama</b>.",
+        open_web="Tonton di browser",
+        or_web="atau tonton di browser",
+        install_tv="Pasang di TV saya",
+        get_desk="Untuk TV-mu: ketik <code>ralenti.app/tv</code> di browsernya (Samsung, LG), atau pasang "
+                 "aplikasinya di Android TV.",
+        other="Perangkat lain?",
+        open_src="Sumber terbuka di bawah <L>lisensi MIT</L>, di <G>GitHub</G>",
+        shot_alt="Layar utama Ralenti di TV: pertandingan terbaru tampil besar, lalu satu baris untuk tiap liga",
+        leagues="Pilih kompetisimu dan urutannya: di TV, satu baris di layar utama untuk kompetisi yang bertanding pekan ini; di ponsel, satu filter untuk tiap kompetisi.",
+        leagues_t="Liga-ligamu",
+        length="Ralenti tahu dari mana kamu menonton. “Negara saya” menampilkan yang bisa ditonton di tempatmu, “Di mana saja” menambahkan sisanya, dengan tanda gembok.",
+        length_t="Negaramu",
+        lang_t="Bahasamu",
+        version="Versi {v} · {n} MB",
+        versions_alt="Versi-versi sebuah pertandingan, dari yang paling cocok untukmu sampai yang paling kurang cocok",
+        versions_cap="Semua versi sebuah pertandingan, yang paling cocok untukmu lebih dulu.",
+        player_alt="Setelan pemutaran: pemutar, resolusi, subtitel",
+        player_cap="Video diputar di dalam aplikasi bila channelnya mengizinkan, kalau tidak di YouTube. Kamu memilih resolusinya, dan bisa menyembunyikan skor.",
+        cov="Sepak bola, basket, rugbi, dan MMA: lebih dari {n} kompetisi, dan terus bertambah. Saat pertama dibuka, Ralenti memilih kompetisi negaramu; yang lain kamu tambahkan di Setelan.",
+        cov_t="Kompetisinya",
+        phone="Aplikasi yang sama bisa dipasang di ponsel Android. Linimasanya mengurutkan pertandingan per hari, "
+              "dengan filter per liga dan per format. Di halaman sebuah pertandingan, videonya di atas dan versi "
+              "lainnya di bawah. Miringkan ponsel untuk menonton layar penuh.",
+        phone_t="Di ponselmu juga",
+        feed_alt="Linimasa Ralenti di ponsel",
+        feed_cap="Linimasa, hari demi hari.",
+        game_alt="Halaman sebuah pertandingan di ponsel: video di atas, versi-versinya di bawah",
+        game_cap="Satu pertandingan dan semua versinya.",
+        web='Di TV Samsung atau LG, buka browser dan ketik <code>ralenti.app/tv</code>: Ralenti terbuka dan dikendalikan dengan remote. Di iPhone, ponsel, atau komputer, alamatnya <code>ralenti.app/web</code>.',
+        web_t="Versi web, tanpa memasang apa pun",
+        web_btn="Buka ralenti.app/web",
+        inst_t="Memasang Ralenti",
+        inst_lead="Pilih perangkatmu, langkah-langkahnya ada di bawah.",
+        tv_t="Di Android TV atau Google TV",
+        tv1="Di TV, pasang aplikasi <b>Downloader</b> (dari AFTVnews) dari Play Store (di Fire TV: dari Amazon Appstore).",
+        tv1_fire='Di Fire TV, pasang aplikasi <b>Downloader</b> (dari AFTVnews) dari Amazon Appstore: cari “Downloader”.',
+        tv4_fire='Fire TV bertanya apakah Downloader boleh memasang aplikasi. Itu wajar untuk aplikasi di luar Appstore: izinkan (Settings → My Fire TV → Developer options → Install unknown apps → Downloader).',
+        tv2="Buka Downloader, ketik <code>ralenti.app</code> di kolom alamat, lalu pilih <b>Go</b>.",
+        tv3="Di halaman ini, pilih <b>Unduh aplikasi</b>.",
+        tv4="Android bertanya apakah Downloader boleh memasang aplikasi. Itu wajar untuk aplikasi di luar Play Store:"
+            " izinkan (Setelan → Aplikasi → Keamanan → Sumber tidak dikenal → Downloader).",
+        tv5="Pilih <b>Instal</b>, lalu <b>Buka</b>. Langsung siap dipakai: liga-ligamu dipilih menurut negaramu, dan Ralenti memakai bahasamu. Semuanya bisa kamu ubah kapan saja.",
+        tv_other_t="Di TV, cara lain",
+        tv_other1="<b>Dari ponsel</b>: unduh berkasnya di ponsel, lalu kirim ke TV dengan aplikasi “Send "
+                  "Files to TV”.",
+        tv_other2="<b>Dari komputer</b>: aktifkan debugging ADB di TV, lalu jalankan <code>adb connect TV_IP</code>"
+                  " dan <code>adb install ralenti.apk</code>.",
+        st_t="Di TV Samsung atau LG",
+        st1="Buka browser TV: <b>Internet</b> di Samsung, <b>Web Browser</b> di LG.",
+        st2="Di bilah alamat, ketik <code>ralenti.app/tv</code> dengan remote.",
+        st3="Tambahkan halaman itu ke bookmark browser. Lain kali, Ralenti tinggal dua klik.",
+        st4="Langsung siap dipakai: liga-ligamu dipilih menurut negaramu, dan Ralenti memakai bahasamu. Semuanya bisa kamu ubah kapan saja.",
+        ios_t="Di iPhone atau iPad",
+        io1="Buka <code>ralenti.app/web</code> di Safari.",
+        io2="Ketuk <b>Bagikan</b>, lalu <b>Tambah ke Layar Utama</b>.",
+        io3="Buka Ralenti dari ikon barunya: tampil layar penuh, seperti aplikasi.",
+        ph_t="Di ponsel Android",
+        ph1="Di ponsel, buka <code>ralenti.app</code> di browser dan pilih <b>Unduh aplikasi</b>.",
+        ph2="Buka berkas yang terunduh. Android meminta izin agar browser boleh memasang aplikasi: izinkan.",
+        ph3="Pilih <b>Instal</b>, lalu <b>Buka</b>. Langsung siap dipakai.",
+        desk_t="Di komputer",
+        dk1="Buka <code>ralenti.app/web</code> di browsermu. Tak ada yang perlu dipasang.",
+        dk2="Untuk menonton di TV, pilih TV-mu di daftar di atas.",
+        updates="Ralenti memperbarui diri dari dalam aplikasi. Saat versi baru keluar, sebuah tombol hijau muncul di"
+                " bagian atas layar utama (atau di Setelan → Tentang). Android memintamu mengonfirmasi, dan "
+                "setelanmu tetap tersimpan. Pertama kali, kamu perlu mengizinkan Ralenti memasang aplikasi.",
+        updates_t="Pembaruan",
+        lim_t="Yang perlu diketahui sebelum mulai",
+        lim1="Ralenti tidak mengirim notifikasi: kamu membukanya saat ingin melihat cuplikan hari itu.",
+        lim2="Beberapa cuplikan terbuka di YouTube, atas permintaan channelnya: di aplikasi YouTube (atau SmartTube kalau kamu punya); versi web menawarkan untuk membukanya di sana.",
+        lim3="Sebagian cuplikan hanya bisa ditonton di beberapa negara. Ralenti menampilkan lebih dulu yang bisa kamu tonton.",
+        vpn_t="Lalu, VPN untuk apa?",
+        vpn1="Untuk sebagian besar pertandingan, kamu tidak memerlukannya. Tetapi beberapa channel membatasi cuplikannya "
+             "untuk beberapa negara saja: dari Indonesia, video dari channel Eropa atau Amerika bisa saja diblokir.",
+        vpn2="Kalau itu terjadi, Ralenti beralih ke versi lain dari pertandingan yang sama bila ada. Kalau tidak ada, "
+             "VPN melewatkan koneksimu lewat negara lain, dan videonya terbuka seolah-olah kamu berada di sana.",
+        vpn3='Layar <b>VPN</b> di aplikasi membandingkan beberapa penawaran dan menautkan ke situs resminya. Saat ini tidak satu pun tautan itu tautan afiliasi: Ralenti tidak mendapat apa-apa. Kalau itu berubah, layarnya akan menyebutkannya pada tiap penawaran yang bersangkutan.',
+        who_t="Siapa di balik Ralenti",
+        who_lead='Proyek kecil yang independen, gratis, dan tanpa iklan. Ralenti tidak meminta apa pun darimu, dan seluruh kodenya terbuka untuk umum: kamu bisa memeriksa sendiri setiap janji ini.',
+        who_code='Baca kodenya di GitHub',
+        who_p1_t='Independen',
+        who_p1='Tidak terkait dengan liga, klub, stasiun TV mana pun, maupun YouTube. Tak ada yang membayar agar ditampilkan lebih dulu.',
+        who_p2_t='Tak ada data tentangmu',
+        who_p2='Tanpa akun, tanpa email, tanpa nomor telepon. Setelanmu tetap di perangkatmu.',
+        who_p3_t='Negaramu, tidak lebih',
+        who_p3='Versi web hanya menanyakan di negara mana koneksimu berada, untuk mengetahui cuplikan mana yang bisa ditonton di sana.',
+        who_p4_t='Langsung dari YouTube',
+        who_p4='Ralenti tidak menyalin video apa pun: ia memutar video yang diunggah liga dan stasiun TV ke YouTube, sesuai aturan YouTube.',
+        beta='Beta',
+        who_ask_t='Ada pertanyaan, bug, atau ide?',
+        who_ask='Tulis kepada kami di GitHub. Pertanyaan dan jawabannya terbuka untuk umum, jadi berguna bagi semua orang.',
+        who_ask_btn='Ajukan pertanyaanmu',
+        source="kode sumber",
+        fonts="Fon Big Shoulders dan Barlow di bawah SIL Open Font License",
+        news='Yang baru',
+        dev_atv="Android TV, Google TV",
+        dev_desk="Komputer",
+        dev_ios="iPhone, iPad",
+        dev_phone="Ponsel Android",
+        dev_tv="TV Samsung atau LG",
+        sport_basketball="Basket",
+        sport_football="Sepak bola",
+        sport_rugby="Rugbi",
+        sport_mma="MMA",
+        sport_tennis="Tenis",
+    ),
     "zh-Hant": dict(
         title="Ralenti，你關注的比賽精華全都在這裡",
         description="Ralenti 彙整各聯賽與轉播單位在 YouTube 上發布的精華，支援 Android TV、手機、Samsung 或 LG 電視、iPhone 和電腦。免費、無廣告、免註冊。",
@@ -2387,7 +2510,7 @@ $sitefoot
 # og:locale of each page.
 OG_LOCALE = {"fr": "fr_FR", "en": "en_GB", "de": "de_DE", "es": "es_ES", "it": "it_IT", "pt": "pt_PT", "pt-BR": "pt_BR",
              "nl": "nl_NL", "tr": "tr_TR", "el": "el_GR", "ja": "ja_JP", "th": "th_TH", "vi": "vi_VN", "ar": "ar_AR",
-             "zh-Hant": "zh_TW"}
+             "zh-Hant": "zh_TW", "id": "id_ID"}
 
 # Only on the root. A language picked before on the site is honoured at once. Otherwise nothing moves:
 # search engines read the root in English with no stored choice, and must find the French page there; a browser
@@ -2426,6 +2549,7 @@ NEWS_T = {
     "tr": ["Yenilikler", "Ralenti’de neyin değiştiği, sürüm sürüm.", "Yenilikler yüklenemedi."],
     "el": ["Τι νέο υπάρχει", "Τι άλλαξε στο Ralenti, έκδοση προς έκδοση.", "Δεν ήταν δυνατή η φόρτωση των νέων."],
     "ja": ["新着情報", "Ralentiの変更点を、バージョンごとに。", "新着情報を読み込めませんでした。"],
+    "id": ["Yang baru", "Perubahan Ralenti, versi demi versi.", "Catatan perubahan tidak dapat dimuat."],
     "zh-Hant": ["最新消息", "Ralenti 各版本的變更內容。", "無法載入變更紀錄。"],
     "th": ["มีอะไรใหม่", "สิ่งที่เปลี่ยนไปใน Ralenti ในแต่ละเวอร์ชัน", "โหลดรายการอัปเดตไม่ได้"],
     "vi": ["Có gì mới", "Những thay đổi của Ralenti qua từng phiên bản.", "Không tải được danh sách thay đổi."],
@@ -2609,7 +2733,7 @@ PLACES = {
 }
 # The groups' names: the big five, European cups and national teams, rest of Europe, the Americas, Asia and Middle East.
 # « Coupes nationales » for a language the cups' pages (cup_texts.W) don't speak yet.
-NATCUPS_T = {"zh-Hant": "國內盃賽"}
+NATCUPS_T = {"zh-Hant": "國內盃賽", "id": "Piala nasional"}
 GROUP_T = {
     "fr": ("Les cinq grands", "Coupes d’Europe et sélections", "Reste de l’Europe", "Amériques", "Asie et Moyen-Orient"),
     "en": ("The big five", "European cups and national teams", "Rest of Europe", "Americas", "Asia and Middle East"),
@@ -2623,6 +2747,7 @@ GROUP_T = {
     "el": ("Τα πέντε μεγάλα πρωταθλήματα", "Ευρωπαϊκά κύπελλα και εθνικές ομάδες", "Υπόλοιπη Ευρώπη", "Αμερική",
            "Ασία και Μέση Ανατολή"),
     "ja": ("5大リーグ", "欧州カップ戦と代表戦", "その他のヨーロッパ", "南北アメリカ", "アジアと中東"),
+    "id": ("Lima liga besar", "Piala Eropa dan tim nasional", "Eropa lainnya", "Amerika", "Asia dan Timur Tengah"),
     "zh-Hant": ("五大聯賽", "歐洲盃賽與國家隊", "歐洲其他聯賽", "美洲", "亞洲與中東"),
     "th": ("5 ลีกใหญ่", "ถ้วยยุโรปและทีมชาติ", "ยุโรปอื่น ๆ", "อเมริกา", "เอเชียและตะวันออกกลาง"),
     "vi": ("5 giải lớn", "Cúp châu Âu và đội tuyển", "Phần còn lại của châu Âu", "Châu Mỹ", "Châu Á và Trung Đông"),
@@ -2915,6 +3040,7 @@ FOOT = {
     "tr": ("Ülkende neler açılıyor", "Hakkında", "Yasal bilgiler", "Gizlilik"),
     "el": ("Τι παίζει στη χώρα σου", "Σχετικά", "Νομικές πληροφορίες", "Απόρρητο"),
     "ja": ("あなたの国で見られるもの", "Ralentiについて", "運営者情報", "プライバシー"),
+    "id": ("Yang bisa ditonton di negaramu", "Tentang", "Informasi hukum", "Privasi"),
     "zh-Hant": ("你所在的國家看得到什麼", "關於 Ralenti", "法律資訊", "隱私權"),
     "th": ("ดูอะไรได้บ้างในประเทศของคุณ", "เกี่ยวกับ", "ข้อมูลทางกฎหมาย", "ความเป็นส่วนตัว"),
     "vi": ("Xem được gì ở nước bạn", "Giới thiệu", "Thông tin pháp lý", "Quyền riêng tư"),
@@ -3057,6 +3183,7 @@ GONE_MATCH = {
     "nl": ("Van deze wedstrijd staat geen samenvatting meer online.", "Bekijk de wedstrijden van deze competitie →", "Alle wedstrijden →"),
     "tr": ("Bu maçın özeti artık yayında değil.", "Bu turnuvanın maçlarına bak →", "Tüm maçlar →"),
     "el": ("Αυτός ο αγώνας δεν έχει πια στιγμιότυπα online.", "Δες τους αγώνες αυτής της διοργάνωσης →", "Όλοι οι αγώνες →"),
+    "id": ("Pertandingan ini tidak lagi punya cuplikan yang tayang.", "Lihat pertandingan kompetisi ini →", "Semua pertandingan →"),
     "zh-Hant": ("這場比賽的精華已經下架。", "查看這項賽事的比賽 →", "所有比賽 →"),
     "ja": ("この試合のハイライトはもう公開されていません。", "この大会の試合を見る →", "すべての試合 →"),
     "th": ("แมตช์นี้ไม่มีไฮไลต์ออนไลน์แล้ว", "ดูแมตช์อื่นของรายการนี้ →", "แมตช์ทั้งหมด →"),

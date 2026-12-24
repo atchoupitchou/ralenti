@@ -768,6 +768,62 @@ T = {
              "trang của mình. Mỗi liên kết như vậy sẽ ghi rõ, và thứ tự các dịch vụ không phụ thuộc vào điều đó.",
         contact_t="Liên hệ",
     ),
+    "id": dict(
+        legal_title="Informasi hukum", legal_desc="Siapa yang menerbitkan dan menghosting ralenti.app.",
+        editor_anon='Seorang perorangan, yang telah memberikan identitasnya kepada penyedia hosting, sebagaimana diizinkan hukum Prancis (LCEN, pasal 6-III-2) · {mail}',
+        editor_h="Penerbit", editor="{editor}, perorangan · {mail}", director="Penanggung jawab publikasi: {editor}",
+        host_h="Hosting", host_site="Situs dan data", host_cdn="Distribusi dan berkas pemasangan", usa="Amerika Serikat",
+        content_h="Konten",
+        content1="Ralenti tidak menyimpan dan tidak menyiarkan video apa pun. Ralenti menautkan ke video yang diterbitkan di "
+                 "YouTube oleh pemegang haknya (liga, klub, stasiun TV) dan menampilkannya dengan pemutar resmi YouTube. "
+                 "Nama dan logo kompetisi serta klub adalah milik pemiliknya masing-masing. Untuk permintaan apa pun, "
+                 "tulis ke {mail}.",
+        content2="Penggunaan video tunduk pada <a href=\"https://www.youtube.com/t/terms\">persyaratan layanan "
+                 "YouTube</a>.",
+        privacy_title="Privasi", privacy_desc="Ralenti tidak meminta apa pun darimu, tidak mengenalmu, dan tidak menyimpan apa pun tentangmu.",
+        brief="Singkatnya: Ralenti tidak meminta apa pun darimu, tidak mengenalmu, dan tidak menyimpan apa pun tentangmu.",
+        items=[("Tanpa akun, tanpa iklan, tanpa pelacak iklan.", ""),
+               ("Setelanmu tetap di perangkatmu", ": bahasa aplikasi, bahasa cuplikan, liga, Negara saya atau Di mana saja. "
+                "Semuanya disimpan di memori aplikasi (Android) atau browser (<code>localStorage</code>). Tidak dikirim "
+                "ke mana pun, dan “Reset” menghapusnya."),
+               ("Negara koneksimu.", " Untuk mengetahui video mana yang bisa ditonton di tempatmu, Ralenti membaca negara "
+                "tempat YouTube menempatkan koneksimu. Ralenti tidak membaca alamat persismu dan tidak menyimpan negara "
+                "itu di mana pun selain di perangkatmu."),
+               ("Video.", " Video diputar di pemutar YouTube, atau di aplikasi YouTube. Selama video diputar, "
+                "<a href=\"https://policies.google.com/privacy\">kebijakan privasi Google</a> berlaku."),
+               ("Statistik situs.", " Situs ini (<code>ralenti.app</code> serta aplikasi web <code>/web</code> dan <code>/tv</code>) menghitung "
+                "kunjungan dengan Cloudflare Web Analytics: skrip kecil, ditambahkan oleh Cloudflare, tanpa cookie, yang "
+                "tidak mengikuti siapa pun dari satu situs ke situs lain dan tidak menyimpan alamat IP. Aplikasi Android tidak memilikinya."),
+               ("Log teknis.", " Penyedia hosting kami (GitHub, Cloudflare) menyimpan, seperti server mana pun, log akses "
+                "teknis (alamat IP, waktu) demi keamanan. Kami tidak membuat profil apa pun darinya."
+                " Setiap hari kami memakainya untuk menghitung perangkat yang memuat daftar cuplikan yang dipakai aplikasi; alamat IP hanya kami pakai untuk hitungan itu dan tidak pernah kami simpan."),
+               ("Tautan ke penawaran VPN.", " Jika sebuah tautan menjadi tautan afiliasi, penyedianya bisa tahu bahwa kamu "
+                "datang dari Ralenti saat kamu mengekliknya. Kami tidak pernah menerima identitasmu."),
+               ("Hak-hakmu (GDPR).", " Karena kami tidak menyimpan data apa pun tentangmu, tidak ada yang bisa dilihat atau "
+                "dihapus di pihak kami. Untuk pertanyaan apa pun: {mail}. Kamu juga bisa menghubungi otoritas "
+                "perlindungan data Prancis, <a href=\"https://www.cnil.fr\">CNIL</a>.")],
+        updated="Pembaruan terakhir: {date}.",
+        about_title="Tentang Ralenti",
+        about_desc="Aplikasi gratis, tanpa iklan dan tanpa akun, yang mengumpulkan cuplikan resmi yang diterbitkan di YouTube.",
+        what_t="Apa itu Ralenti?",
+        what="Aplikasi gratis, tanpa iklan dan tanpa akun, yang mengumpulkan <b>cuplikan resmi</b> sepak bola, "
+             "basket, rugbi, dan MMA yang diterbitkan di YouTube. Ralenti mengurutkannya per pertandingan dan per pekan, "
+             "lalu memutar versi yang cocok untukmu: dalam bahasamu, bisa ditonton di negaramu.",
+        official_t="Hanya sumber resmi",
+        official="Ralenti hanya menampilkan video yang diterbitkan oleh liga, klub, dan channel pemegang haknya. "
+                 "Tidak pernah salinan, tidak pernah tautan bajakan. Bila sebuah cuplikan hanya tersedia untuk negara "
+                 "lain, Ralenti mengatakannya, bukan mengakalinya.",
+        where_t="Di mana memakainya",
+        where=["Di Android TV, Google TV, dan Fire TV.", "Di ponsel Android.",
+               "Di browser TV Samsung atau LG: {tv} · di browser iPhone, iPad, atau komputer: {web}.", "Dalam {n} bahasa."],
+        who_t="Siapa pembuatnya",
+        who="Ralenti dibuat oleh Antoine, seorang penggemar olahraga, untuk orang-orang yang tidak sempat menonton "
+            "pertandingan secara utuh dan ingin cepat menemukan cuplikan kompetisi dan tim favoritnya.",
+        live_t="Bagaimana Ralenti bisa bertahan",
+        live="Ralenti gratis. Suatu hari Ralenti mungkin menerima komisi bila seseorang memilih penawaran VPN dari "
+             "halamannya. Setiap tautan semacam itu akan menyebutkannya, dan urutan penawaran tidak akan bergantung padanya.",
+        contact_t="Kontak",
+    ),
     "zh-Hant": dict(
         legal_title="法律資訊",
         legal_desc="ralenti.app 由誰發行、由誰代管。",

@@ -70,6 +70,9 @@ T = {
     "ar": ("خطأ في الترجمة؟ اقترح ترجمة أفضل", "اقترح ترجمة أفضل", "النص الحالي (اختياري)",
            "ترجمتك", "إرسال", "شكرًا! نقرأ كل اقتراح.",
            "لم يتم الإرسال. حاول مرة أخرى بعد قليل.", "لا حاجة إلى حساب أو بريد إلكتروني.", "إغلاق", "جارٍ الإرسال…"),
+    "id": ("Ada terjemahan yang keliru? Usulkan yang lebih baik", "Usulkan terjemahan yang lebih baik", "Teks saat ini (opsional)",
+           "Versimu", "Kirim", "Terima kasih! Kami membaca setiap usulan.",
+           "Pengiriman gagal. Coba lagi sebentar lagi.", "Tidak perlu akun atau email.", "Tutup", "Mengirim…"),
     "zh-Hant": ("翻譯有誤？歡迎提供更好的譯法", "提供更好的翻譯", "目前的文字（選填）",
                 "你的翻譯", "送出", "謝謝！每一則建議我們都會看。",
                 "傳送失敗，請稍後再試。", "不需要帳號或電子郵件。", "關閉", "傳送中…"),
@@ -129,6 +132,11 @@ PRIVACY = {
            "μας, και τις διαγράφουμε μετά από έναν χρόνο. Για να ελέγξει ότι γράφει άνθρωπος, η φόρμα χρησιμοποιεί το "
            "Cloudflare Turnstile, που μπορεί να αναλύσει τεχνικά σήματα του προγράμματος περιήγησης, χωρίς διαφημιστικά "
            "cookies."),
+    "id": ("Usulan terjemahan.", " Jika kamu mengusulkan terjemahan lewat formulir di bagian bawah halaman, kami mencatat "
+           "halamannya, bahasanya, teks yang kamu kutip, dan usulanmu, beserta tanggalnya. Tidak ada yang lain: tanpa nama, "
+           "tanpa alamat email, tanpa alamat IP. Usulan ini hanya dipakai untuk memperbaiki teks kami, dan kami "
+           "menghapusnya setelah satu tahun. Untuk memastikan bahwa yang menulis adalah manusia, formulir ini memakai "
+           "Cloudflare Turnstile, yang dapat menganalisis sinyal teknis dari browser, tanpa cookie iklan."),
     "zh-Hant": ("翻譯建議", "：當你用頁面底部的表單提供翻譯建議時，我們會記錄頁面、語言、你引用的文字和你的建議，以及日期。"
                 "除此之外什麼都不記錄：沒有姓名、沒有電子郵件地址、沒有 IP 位址。這些建議只用來修正我們的文字，一年後刪除。"
                 "為了確認是真人填寫，表單使用 Cloudflare Turnstile，它可能會分析瀏覽器的技術訊號，但不使用廣告 Cookie。"),
