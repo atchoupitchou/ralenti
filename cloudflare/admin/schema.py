@@ -131,11 +131,16 @@ def keys_html(k: dict) -> str:
         cls = "kx" + (" soon" if left is not None and left <= SOON else "") + ("" if bucket == "until" else " no" if bucket == "never" else " un")
         if left is not None and left <= SOON:
             words += f" · dans {left} jours" if left >= 0 else " · dépassée"
-        dl = "".join(f"<dt>{label}</dt><dd>{e(r[key])}</dd>" for key, label in (
-            ("users", "Qui s’en sert"), ("use", "Pour quoi faire"), ("where", "Où elle est rangée"), ("by", "Qui l’a générée"),
-            ("exp", "Quand elle expire"), ("note", "À savoir")) if r.get(key))
+        # Labels without a gender: they fit a key, a token and a certificate alike (UX, 24 Dec 2026).
+        def dl(keys):
+            return "".join(f"<dt>{label}</dt><dd>{e(r[key])}</dd>" for key, label in keys if r.get(key))
+        # On a phone the card shows who uses it and what for; a touch opens the rest, as on the services' cards. An
+        # unknown end stays in sight: it is the thing to go and read.
+        top = (("users", "Qui s’en sert"), ("use", "Pour quoi faire")) + ((("exp", "Fin"),) if bucket == "unknown" else ())
+        rest = (("where", "Rangement"), ("by", "Origine")) + ((("exp", "Fin"),) if bucket != "unknown" else ()) + (("note", "À savoir"),)
         kind = f'<i class="kk">{e(r["kind"])}</i>' if r.get("kind") else ""
-        return f'<article class="sv ky"><h4><span>{e(r["name"])}{kind}</span><span class="{cls}">{words}</span></h4><dl>{dl}</dl></article>'
+        return (f'<article class="sv ky"><h4><span>{e(r["name"])}{kind}</span><span class="{cls}">{words}</span></h4><dl>{dl(top)}</dl>'
+                f'<details class="mo"><summary>Le détail</summary><dl>{dl(rest)}</dl></details></article>')
 
     secret = [r for r in rows if r.get("kind") != "identifiant"]
     until = sorted((r for r in secret if r.get("until")), key=lambda r: r["until"])
@@ -145,18 +150,30 @@ def keys_html(k: dict) -> str:
     first = f' · prochaine fin : {e(until[0]["name"])}, {key_end(until[0])[1].replace("expire ", "")}' if until else ""
     out = [f'<div id="cles" hidden><p class="dl">{e(k.get("lead", ""))}</p>',
            f'<p class="by">{len(secret)} clés, jetons et certificats{first} · {len(unknown)} dont la fin est inconnue · aucune valeur n’est écrite ici, seulement des noms et des emplacements</p>']
-    for title, note, group in (("Fin inconnue", "personne n’a su dire quand elles expirent : à lire dans la console de chaque service", unknown),
-                               ("Avec une date de fin", "la plus proche d’abord", until),
-                               ("Sans date de fin", "valables jusqu’à ce qu’on les retire", never),
-                               ("Des identifiants, pas des clés", "ils ne donnent aucun droit à qui les lit ; listés pour ne pas les confondre", ident)):
-        if group:
-            out.append(f'<h2>{title} <span>{len(group)} · {note}</span></h2><div class="svs">{"".join(card(r) for r in group)}</div>')
+    groups = [g for g in (("cles-inconnue", "Fin inconnue", "personne n’a su dire quand elles expirent : à lire dans la console de chaque service", unknown),
+                          ("cles-datees", "Avec une date de fin", "la plus proche d’abord", until),
+                          ("cles-sans-fin", "Sans date de fin", "valables jusqu’à ce qu’on les retire", never),
+                          ("cles-identifiants", "Des identifiants, pas des clés", "ils ne donnent aucun droit à qui les lit ; listés pour ne pas les confondre", ident)) if g[3]]
+    # One line of links to the groups, with their counts; the identifiers' group opens when its link is taken.
+    out.append('<nav class="jump">' + "".join(
+        f'<a href="#{i}"' + (' onclick="document.getElementById(\'cles-identifiants\').open=true"' if i == "cles-identifiants" else "")
+        + f'>{title} <b>{len(group)}</b></a>' for i, title, _, group in groups) + "</nav>")
+    for i, title, note, group in groups:
+        cards = f'<div class="svs">{"".join(card(r) for r in group)}</div>'
+        if i == "cles-identifiants":  # folded whole: they are here so nobody takes them for keys
+            out.append(f'<details class="kg" id="{i}"><summary><h2>{title} <span>{len(group)} · {note}</span></h2></summary>{cards}</details>')
+        else:
+            out.append(f'<h2 id="{i}">{title} <span>{len(group)} · {note}</span></h2>{cards}')
     return "".join(out) + "</div>"
 
 
 KEYS_TAB = '<button class="tb" id="tb-cles" type="button" role="tab" aria-selected="false">Les clés</button>'
 KEYS_CSS = """
 #cles{scroll-margin-top:100vh}
+#cles .jump{margin-top:10px}
+.kg{scroll-margin-top:60px}.kg>summary{list-style:none;cursor:pointer}.kg>summary::-webkit-details-marker{display:none}
+.kg>summary h2{margin-bottom:6px}.kg>summary h2::after{content:"▸";color:var(--mut);font-size:16px}.kg[open]>summary h2::after{content:"▾"}
+.ky .mo>dl{margin-top:5px}
 .ky h4>span:first-child{overflow-wrap:anywhere}
 .kk{font:600 10.5px/1 Barlow,system-ui,sans-serif;font-style:normal;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line2);border-radius:6px;padding:2px 5px;margin-inline-start:7px;vertical-align:2px;white-space:nowrap}
 .kx{font:600 12px/1.2 Barlow,system-ui,sans-serif;color:var(--soft);border:1px solid var(--line2);border-radius:20px;padding:4px 9px;white-space:nowrap}
@@ -467,9 +484,11 @@ function show(name,keepIt){for(var k in tabs){tabs[k].hidden=k!==name;document.g
  if(name==='dessin'&&!drawn){draw();panel()}
  if(keepIt)try{localStorage.setItem('ralenti-schema-tab',name)}catch(e){}}
 document.getElementById('tb-cartes').onclick=function(){show('cartes',true)};document.getElementById('tb-dessin').onclick=function(){show('dessin',true)};
-var first=location.hash==='#dessin'?'dessin':location.hash==='#cles'?'cles':location.hash&&location.hash!=='#cartes'?'cartes':null;
+var first=location.hash==='#dessin'?'dessin':location.hash.indexOf('#cles')===0?'cles':location.hash&&location.hash!=='#cartes'?'cartes':null;
 if(!first){try{first=localStorage.getItem('ralenti-schema-tab')}catch(e){}}
 show(tabs[first]?first:'cartes',false);
+if(location.hash==='#cles')setTimeout(function(){scrollTo(0,0)},0);
+if(first==='cles'&&location.hash.length>5){var kt=document.getElementById(location.hash.slice(1));if(kt){if(kt.tagName==='DETAILS')kt.open=true;kt.scrollIntoView()}}
 [].forEach.call(document.querySelectorAll('a[href^="#"]'),function(a){a.addEventListener('click',function(){if(a.closest('#cartes')||a.closest('.risk'))show('cartes',false)})});
 })();
 """
