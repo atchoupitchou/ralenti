@@ -40,6 +40,8 @@ tab), and whoever restarts an agent updates the Address row.
   with « laisse tomber N ». « QN? » from the user means he wants more on the subject: the
   orchestrator files a capture in the admin (the notebook) that he can view and comment. It writes no code, decides nothing, publishes nothing, and does not hand out
   work: scope hands out product work, UX its findings, main releases.
+  Since 24 Dec 2026 (the user: « Q6) oui »): it answers every admin note within the hour, chases agents whose work is late, and relays
+  work the user has already decided with `hc send`, word for word, without creating new work.
 - The user's feedback inbox (the user, 21 Dec 2026: « ajoute à CLAUDE.md ton rôle de tri ») is a
   Telegram bot read by a relay on debian-vitry that hands each message to the orchestrator (text, or
   a voice message transcribed by the machine, which may hold wrong words). The orchestrator sorts it
