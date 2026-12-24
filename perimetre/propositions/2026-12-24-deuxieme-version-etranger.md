@@ -2,7 +2,7 @@
 
 - **Proposée le :** 2026-12-24, par l'utilisateur (sujet S2)
 - **Type :** chaînes
-- **Statut :** proposée
+- **Statut :** acceptée
 
 ## L'idée
 
@@ -103,3 +103,12 @@ part de matchs à deux versions après la première journée pleine de chaque li
 
 Pour le Top 14, Premier Sports reste la seule piste (en attente du oui de l'utilisateur, Q4). Pour
 la Betclic Élite, rien.
+
+## Décision
+
+2026-12-24, l'utilisateur, relayé par l'orchestrateur, mot pour mot : « Q9) oui, groupé avec
+premier sports ». Fox Deportes et TNT Sports Argentina sont confiés à android le jour même. Ils
+partent dans le même envoi que Premier Sports.
+
+Même jour, Q8 : « oui, et en parallèle, demander à périmètre de trouver d'autres diffuseurs (dans
+les pays amateurs de rugby AUS, NZ, AFS, WAL, SCO etc.) ». Étude en cours.
