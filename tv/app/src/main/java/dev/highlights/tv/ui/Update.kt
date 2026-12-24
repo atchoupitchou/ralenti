@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Button
 import androidx.tv.material3.Text
 import dev.highlights.tv.BuildConfig
+import androidx.compose.ui.text.style.TextOverflow
 import dev.highlights.tv.R
 import dev.highlights.tv.UiState
 import dev.highlights.tv.UpdatePhase
@@ -55,8 +56,10 @@ fun UpdateScreen(state: UiState, onInstall: () -> Unit, onLater: () -> Unit) {
         val notes = (if (info.texts.isNotEmpty()) pickLanguage(info.texts, java.util.Locale.getDefault().toLanguageTag()) else info.notes)
             .trim().substringBefore("\n\n").trim()
         if (notes.isNotBlank()) {
+            // The note takes what is left once every other line and the buttons have their height, and is cut
+            // with « … » beyond: a long one squeezed the buttons to one pixel (forge on the Philips, 0.28.0).
             Text(notes, color = Color.White, fontSize = 17.sp, lineHeight = 26.sp, maxLines = 9,
-                modifier = Modifier.width(900.dp))
+                overflow = TextOverflow.Ellipsis, modifier = Modifier.width(900.dp).weight(1f, fill = false))
         }
         // After the install the TV goes back to the app before: say Ralenti has to be opened again.
         if (phase != UpdatePhase.Installing) Text(stringResource(R.string.update_reopen), color = Muted, fontSize = 15.sp,
