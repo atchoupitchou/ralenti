@@ -48,3 +48,15 @@ def test_every_label_is_a_source_of_the_catalogue():
     labels = {k for k in matches.THUMB_SCORE if not k.startswith("_")}
     assert labels and all(v in (True, False, None) for k, v in matches.THUMB_SCORE.items() if not k.startswith("_"))
     assert not labels - known, sorted(labels - known)
+
+
+def test_a_page_of_games_takes_the_first_game_with_a_thumbnail_without_a_score(monkeypatch):
+    """A competition's, a night's or a team's page (the user, 24 Dec 2026, UX's « A »): never a score, the next game
+    instead; a list of videos (an MMA night's long summary) stands for a game; nothing clean: the page's own."""
+    setup(monkeypatch, {"clean": False, "score": True, "luck": None}, {"a": 1280, "b": 480, "c": 1280, "d": 480})
+    scored = {"videos": [video("a", "score"), video("x", "luck"), video("y", "unread")]}
+    game = {"videos": [video("b", "clean"), video("c", "score"), video("d", "clean", views=99)]}
+    assert "/vi/d/" in matches.page_picture([None, scored, game])[0]
+    assert "/vi/b/" in matches.page_picture([[video("b", "clean")], game])[0]
+    assert matches.page_picture([None, scored, {"videos": []}, []]) is None
+    assert matches.page_picture([]) is None

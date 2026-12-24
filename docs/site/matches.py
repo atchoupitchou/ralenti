@@ -971,6 +971,20 @@ def share_picture(videos: list[dict]) -> tuple[str, int, int] | None:
     return thumbnail(max(cands, key=lambda v: (thumbnail(v["id"])[1], v.get("views") or 0))["id"])
 
 
+def page_picture(games: list) -> tuple[str, int, int] | None:
+    """The picture of a link to a page that lists games (a competition, a cup, a night, a team): the thumbnail of the
+    first of these games that has a video from a source that never writes the score (the user, 24 Dec 2026, to UX's
+    « A »: such a link showed the app's poster, a TV screen with another sport's game). Stricter than a match page:
+    a thumbnail that may show a score is never taken, the next game is tried, and None leaves the page its own
+    picture. [games]: in the order of preference, None and repeats allowed; a list of videos stands for a game."""
+    for g in games:
+        videos = g if isinstance(g, list) else (g or {}).get("videos") or []
+        clean = [v for v in videos if THUMB_SCORE.get(v.get("src")) is False]
+        if clean:
+            return thumbnail(max(clean, key=lambda v: (thumbnail(v["id"])[1], v.get("views") or 0))["id"])
+    return None
+
+
 # The site's sharing picture (1200×630), when the install site has it; set by build().
 SITE_IMAGE: str | None = None
 
@@ -2420,7 +2434,9 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
     title = f"Résumés {de(the)} : toutes les vidéos de chaque match · Ralenti" if fr else T("league_title", name=lname, the=the)
     desc = league_desc(league)
     last = last_round(games, [*current, *(schedule or [])])
-    return page(*latest_meta(lname, the, round_names(*last) if last else [], title, desc), url, body, ld)
+    # The link's picture: the round on top's game not to miss, then its other games, then the earlier rounds'.
+    picture = page_picture([g for gs in strip.values() for g in (must_see(gs), *gs)] + current)
+    return page(*latest_meta(lname, the, round_names(*last) if last else [], title, desc), url, body, ld, image=picture)
 
 
 CUP_STAGES = ["PRELIMINARY", *(f"ROUND_{n}" for n in range(1, 15)), "LAST_64", "LAST_32", "LAST_16", "QUARTER_FINALS",
@@ -2745,7 +2761,9 @@ def cup_page(league: str, games: list[dict], ties: list[dict]) -> str:
     if played:  # the last round with a video, and the day of its latest tie with one
         names = title_names(label_of(with_videos[-1]), cup_short(with_videos[-1], league),
                             max(when(g["date"]) for g in played), with_videos[-1])
-    return page(*latest_meta(lname, the, names, title, desc), url, body, ld)
+    played = [rounds[st] for st in reversed(stages) if CUP_STAGES.index(st) <= CUP_STAGES.index(now)]
+    picture = page_picture([g for gs in played for g in (upset(gs) or must_see(gs), *gs)])
+    return page(*latest_meta(lname, the, names, title, desc), url, body, ld, image=picture)
 
 
 def cup_of(gs: list[dict]) -> str:
@@ -3622,7 +3640,8 @@ def team_pages(out: Path, urls: list) -> int:
             image = TEAM_IMAGES.get(c["slug"])
         f = out / team_url(c["slug"]).strip("/") / "index.html"
         f.parent.mkdir(parents=True, exist_ok=True)
-        f.write_text(team_page(c["slug"], c["name"], games, up, image, lags), encoding="utf-8")
+        # The link's picture: the club's last game with a thumbnail without a score, else its own card as before.
+        f.write_text(team_page(c["slug"], c["name"], games, up, page_picture(games) or image, lags), encoding="utf-8")
         urls.append((f"{SITE}{team_url(c['slug'])}", None))
         TEAM_INDEX[cid] = c["slug"]
         views = sum(v.get("views") or 0 for g in games for v in g["videos"])
@@ -4102,7 +4121,11 @@ def mma_league_page(league: str, nights: list[dict]) -> str:
     if not past:
         return page(*latest_meta(lname, the, [], title, desc), url, body, ld)
     bare = [f(past[0]["name"]).strip("\u2068\u2069") for f in (mma_short, lambda n: mma_label(league, n))]
-    return page(*event_meta(lname.strip("\u2068\u2069"), the, *bare, when(past[0]["date"]), title, desc), url, body, ld)
+    # The link's picture: the last night's long summary, else its main event, else its first bout with a clean one.
+    picture = page_picture([x for n in past for x in (
+        n["videos"], *sorted((b for b in n["bouts"] if b.get("page")), key=lambda b: b["order"]))])
+    return page(*event_meta(lname.strip("\u2068\u2069"), the, *bare, when(past[0]["date"]), title, desc), url, body, ld,
+                image=picture)
 
 
 def mma_build(league: str, folder: Path, root: Path, urls: list) -> tuple[int, dict | None]:
