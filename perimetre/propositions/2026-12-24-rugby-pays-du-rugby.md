@@ -69,5 +69,5 @@ de FloRugby (6 matchs) sont des clips de moins de 2 minutes : elles ne comptent 
 ## Recommandation
 
 Ajouter FloRugby et SuperSport. Elles ne demandent aucune réécriture de pages et peuvent donc
-partir avec l'envoi groupé ou juste après, au choix de l'utilisateur. La 3e journée de Champions
-Cup se joue le 9 janvier.
+partir avec l'envoi groupé ou juste après, au choix de l'utilisateur. Les coupes d'Europe reprennent en
+janvier.
