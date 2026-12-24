@@ -26,7 +26,7 @@ data class Prefs(
     val homeCountry: String? = null,     // hidden: also offer test versions (7 presses on the version number)
 ) {
     /** The language whose highlights come first: the chosen one, else the app's. */
-    val videoLang: String get() = language ?: java.util.Locale.getDefault().language
+    val videoLang: String get() = language ?: AppLanguage.languageOf()
 }
 
 /** SharedPreferences: read synchronously at startup, so the first frame already has them. */

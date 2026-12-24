@@ -24,7 +24,7 @@ android {
         versionCode = 99
         versionName = "0.27.0"
         buildConfigField("String", "FEED_URL", "\"$feedUrl\"")
-        resourceConfigurations += listOf("en", "fr", "es", "de", "it", "pt", "pt-rBR", "th", "vi", "ja", "nl", "tr", "el", "ar",
+        resourceConfigurations += listOf("en", "fr", "es", "de", "it", "pt", "pt-rBR", "th", "vi", "ja", "nl", "tr", "el", "ar", "in",
             "b+zh+Hant", "zh-rTW", "zh-rHK")  // drop other languages from libraries; Traditional Chinese is ours under its script, the libraries' under its regions
     }
 
