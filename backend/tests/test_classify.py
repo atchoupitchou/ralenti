@@ -670,3 +670,33 @@ def test_premier_sports_takes_the_competition_from_its_description():
     assert c("Raphinha makes it 4-1 | Barcelona v Real Madrid", "Watch LALIGA live on Premier Sports") is None
     # no line, no competition
     assert c("HIGHLIGHTS | Lyon 35-22 Toulouse | Hosts end Toulouse's winning streak", "Subscribe") is None
+
+
+def test_second_versions_from_abroad_keep_their_summaries_only():
+    """Fox Deportes, TNT Sports Argentina, FloRugby and SuperSport, on titles of scope's survey of 24 Dec 2026."""
+    def c(key, title, dur=700):
+        return classify(title, S[key], duration=dur)
+
+    # Fox Deportes: the part with the score gives the sides, whatever the headline says
+    g = c("foxdeportes", "CHIVAS 2(4)-(5)1 CRUZ AZUL (Global: 3-3) | ¡'La Máquina' es bicampeón! | HIGHLIGHTS | Liga MX")
+    assert g.league == "ligamx" and len(g.teams) == 2
+    assert c("foxdeportes", "RIVER PLATE 6-1 INDEPENDIENTE | El 'Millonario' jugará la gran final | HIGHLIGHTS | Liga Argentina").league == "lpf"
+    assert c("foxdeportes", "Al-Ittihad 4-4 Al-Shabab | RESUMEN | Jornada 9 | Saudi Pro League").league == "saudi"
+    # not ours: the super cups, the women's league, other countries, a league the user did not ask this channel for
+    assert c("foxdeportes", "Al Ahly 1-3 Al-Nassr | RESUMEN | Final | Saudi Super Cup") is None
+    assert c("foxdeportes", "CHIVAS 1-1 RAYADAS | Se dieron con todo en semifinal de Guadalajara | HIGHLIGHTS | Liga MX Femenil") is None
+    assert c("foxdeportes", "MILLONARIOS 2-2 DEPORTIVO CALI | 'Millos' no logró clasificar a la final | HIGHLIGHTS | Liga Dimayor") is None
+    assert c("foxdeportes", "Vancouver Whitecaps 1-0 New England Revolution | MLS CUP | Final 2026 | HIGHLIGHTS") is None
+    assert c("foxdeportes", "GOL de Cristiano Ronaldo | Al Nassr 1-0 Al Qadsiah", dur=60) is None
+    # TNT Sports Argentina: clubs as hashtags in one word, the league never named
+    g = c("tntar", "CENTRAL BAJÓ A BOCA Y JUGARÁ LA FINAL DEL CLAUSURA | #Rosariocentral 2-0 #Boca | Resumen")
+    assert g.league == "lpf" and set(g.teams) == {"ROS", "BOC"}
+    assert set(c("tntar", "INDEPENDIENTE LE GANÓ A ARGENTINOS Y PASÓ A CUARTOS| #Argentinosjrs 1-2 #Independiente | Resumen").teams) == {"ARG", "IND"}
+    assert c("tntar", "PALMEIRAS ES CAMPEÓN DE LA CONMEBOL LIBERTADORES 2026 | #Palmeiras 1-0 #Estudiantes(LP) | Resumen") is None
+    assert c("tntar", "RIVER GOLEÓ A BELGRANO Y ES EL CAMPEÓN DEL TROFEO DE CAMPEONES | #River 4-0 #Belgrano | Resumen") is None
+    assert c("tntar", "EN VIVO: Leonardo Ponzio habla en conferencia de prensa tras River vs. Independiente") is None
+    # FloRugby and SuperSport: the European cups' summaries
+    assert c("florugby", "Exeter Chiefs vs Connacht Rugby Highlights | Round 2 Investec Champions Cup 2026-27", 315).league == "championscup"
+    assert c("florugby", "Ulster Rugby vs. Aviron Bayonnais | Round 2 EPCR Challenge Cup Highlights (Dec. 12, 2026)", 315).league == "challengecup"
+    assert c("supersport", "Bordeaux Begles v Stormers | Match Highlights | Champions Cup", 429).league == "championscup"
+    assert c("supersport", "France v Springboks | Match Highlights | Nations Championship", 313) is None

@@ -160,6 +160,11 @@ class Source:
     # from Lyon 35-22 Toulouse, TOP 14, 12/12/2026 »). The video is kept only when that line names one of
     # the channel's competitions, and for that one.
     fixture_line: bool = False
+    # A broadcaster whose titles wrap the game in headlines (« ¡El 'Millonario' es campeón! », « POR PENALES, … »)
+    # that name other clubs and words meaning something else elsewhere (Fox Deportes, TNT Sports Argentina): only
+    # the part that carries the score (« RIVER PLATE 6-1 INDEPENDIENTE », « #River 6-1 #Independiente ») is read
+    # for the sides, with the parts naming one of the channel's competitions; title_must still reads the whole.
+    score_part: bool = False
     # A tennis channel: « X v Y Highlights | Australian Open 2026 Quarterfinal », the players matched
     # against the organiser's draws (classify.tennis, build.group_matches).
     tennis: bool = False
@@ -169,6 +174,11 @@ class Source:
     # the NBA): a regex on the normalized title; those videos go the MMA way, on the channel's MMA leagues.
     mma_titles: str = ""
 
+
+# What Fox Deportes and TNT Sports Argentina post beside our leagues with the same clubs: the super cups, the
+# continental cups, the reserves' and the women's leagues.
+_NOT_OURS = (r"(?!.*\b(super ?cup|supercopa|trofeo de campeones|copa argentina|libertadores|sudamericana|recopa"
+             r"|proyeccion|femenil|femenina|sub ?\d\d)\b)")
 
 SOURCES = [
     # --- English ---------------------------------------------------------
@@ -188,6 +198,15 @@ SOURCES = [
     Source("premiersports", "Premier Sports", "UCTj2CVogkBMbPejYWPh9GmA", "en", "GB",
            ("laliga", "top14", "championscup", "challengecup", "copadelrey", "coppaitalia"),
            fixture_line=True, title_must=r"^ ?highlights "),
+    # Second versions from abroad (scope's proposals of 24 Dec 2026, the user's « oui, groupé avec premier sports » and
+    # « Q1) oui puis envoi groupé »). FloRugby (US, CA): 5-minute summaries of both European cups, « X vs Y Highlights |
+    # Round 2 Investec Champions Cup 2026-27 »; its plays in capitals of under 2 minutes and its Top 14 clips are not
+    # summaries. SuperSport (South Africa, 49 African countries): « X v Y | Match Highlights | Champions Cup », when a
+    # South African side plays, among football and the URC.
+    Source("florugby", "FloRugby", "UC3Mj0nm-7grOYZuqgo-LhmQ", "en", "US", ("championscup", "challengecup"),
+           title_must=r" highlights ", this_season_only=True),
+    Source("supersport", "SuperSport", "UCZH6G3Z5XINU6r92QN1l5Lw", "en", "ZA", ("championscup", "challengecup"),
+           title_must=r" match highlights .*(champions|challenge) cup"),
     Source("skypl", "Sky Sports Premier League", "UCNAf1k0yIjyGu3k9BwAg3lg", "en", "GB", ("epl",)),
     Source("nbcsports", "NBC Sports", "UCqZQlzSHbVJrwrn5XvzrzcA", "en", "US", ("epl",)),
     Source("golazo", "CBS Sports Golazo", "UCET00YnetHT7tOpu12v8jxg", "en", "US", ("seriea",)),
@@ -368,6 +387,15 @@ SOURCES = [
            check_description=False, title_must=r"^(?!.*\b(primer|segundo) tiempo\b)"),
     Source("lpf", "Liga Profesional de Fútbol", "UCJmCVoUfCBQb9lcfXIS8nXQ", "es", "AR", ("lpf",), True,
            score_titles=True, check_description=False),
+    # Fox Deportes (the United States, in Spanish): « FC Juárez 3-3 Atlas FC | Jornada 17 | Liga MX | HIGHLIGHTS »,
+    # « RIVER PLATE 4-0 BELGRANO | … | HIGHLIGHTS | Liga Argentina », « Al-Ittihad 4-4 Al-Shabab | RESUMEN | Jornada 9
+    # | Saudi Pro League », 10 to 15 minutes, among lone goals (« GOL … »), shoot-outs, talk shows, the women's
+    # Liga MX and the leagues of Colombia and Guatemala. TNT Sports Argentina (Argentina): « … | #River 6-1
+    # #Independiente | Resumen », among streams of hours, press conferences, lone goals and the continental cups.
+    Source("foxdeportes", "FOX Deportes", "UC-2hhqBG5Su7s91_HmhaODQ", "es", "US", ("ligamx", "lpf", "saudi"),
+           score_part=True, check_description=False, title_must=r"^(?=.* (highlights|resumen) )" + _NOT_OURS),
+    Source("tntar", "TNT Sports Argentina", "UCI5RY8G0ar-hLIaUJvx58Lw", "es", "AR", ("lpf",),
+           score_part=True, check_description=False, title_must=r"^(?=.* resumen ?$)" + _NOT_OURS),
     Source("getv", "ge tv", "UCgCKagVhzGnZcuP9bSMgMCg", "pt", "BR", ("brasileirao",)),
     # --- Thai: most videos play in Thailand only (Monomax also in Cambodia, Laos, Myanmar) ----
     Source("monomax", "Monomax Sports", "UCRmaC25gopUxw-EOKbNm5Gg", "th", "TH", ("epl", "ligue1", "eredivisie")),

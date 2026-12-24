@@ -671,12 +671,43 @@ def national_cup(title: str, norm: str, first_line: str, source: Source, duratio
                       None if named and sure else "BOTH")
 
 
+# « 6-1 », « 2(4)-(5)1 », « 1-1 (2-3) »: the part of a title that carries the score (Source.score_part).
+_SCORE_PART_RE = re.compile(r"\d\s*(\(\d+\))?\s*-\s*(\(\d+\))?\s*\d")
 _FIXTURE_LINE_RE = re.compile(r"\s*highlights from [^,]+,\s*([^,]+)", re.I)
+
+
+def _unsquash(part: str, leagues: tuple) -> str:
+    """« #Rosariocentral 2-0 #Boca » -> « rosario central 2-0 Boca »: a club written as a hashtag, in one word,
+    gets back the name our tables know, among the clubs of these leagues."""
+    def name(m: re.Match) -> str:
+        tag = normalize(m.group(1)).replace(" ", "")
+        for lg in leagues:
+            for _, aliases in TEAMS.get(lg, {}).values():
+                for alias in aliases:
+                    if alias.replace(" ", "") == tag:
+                        return f" {alias} "
+        return f" {m.group(1)} "
+    return re.sub(r"#([^\s#|]+)", name, part)
 
 
 def classify(title: str, source: Source, *, duration: int | None = None,
              audio_lang: str | None = None, published: datetime | None = None,
              description: str = "") -> Classified | None:
+    if source.score_part:
+        if source.title_must and not re.search(source.title_must, normalize(title)):
+            return None
+        parts = [p.strip() for p in title.split("|")]
+        scored = [p for p in parts if _SCORE_PART_RE.search(p)]
+        if len(scored) != 1:
+            return None
+        named = [p for p in parts if p not in scored
+                 and any(_LEAGUE_KW_RE[lg].search(normalize(p)) for lg in source.leagues if lg in _LEAGUE_KW_RE)]
+        # A channel of one competition does not always name it; one of several is read by its clubs then.
+        said = named or ([LEAGUE_KEYWORDS[source.leagues[0]][0]] if len(source.leagues) == 1 else [])
+        found = _classify(" | ".join([_unsquash(scored[0], source.leagues), "highlights", *said]),
+                          replace(source, title_must=""), duration=duration, audio_lang=audio_lang,
+                          published=published, description=description)
+        return found if found and found.league in source.leagues else None
     if not source.fixture_line:
         return _classify(title, source, duration=duration, audio_lang=audio_lang, published=published,
                          description=description)
