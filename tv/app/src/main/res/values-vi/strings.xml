@@ -389,7 +389,7 @@
     <string name="keep_youtube_yes">Có, YouTube</string>
     <string name="keep_youtube_no">Không, ở lại Ralenti</string>
     <string name="player_stutter_leaves">Video bị giật? ▲ xem trong YouTube (thoát Ralenti)</string>
-    <string name="player_smoothed">Video bị giật: đã chuyển sang %1$s cho video này</string>
+    <string name="player_smoothed">Video bị giật: %1$s cho video này</string>
     <string name="player_slow_youtube">Tải lâu quá? ▲ mở video này trong YouTube</string>
     <string name="player_slow_leaves">Tải lâu quá? ▲ xem trong YouTube (thoát Ralenti)</string>
     <string name="end_not_to_miss">Không thể bỏ lỡ</string>
