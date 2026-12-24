@@ -188,13 +188,17 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             // so, without the update button, until the app was opened again (forge on the Philips, 0.28.0). Try
             // again by itself, a few times and further apart; once it answers, the update check that failed
             // with it is done again.
+            val log = android.util.Log.isLoggable("RalentiPlayer", android.util.Log.DEBUG)  // the measuring switch
             if (result.isFailure) {
+                val why = result.exceptionOrNull()?.javaClass?.simpleName
                 if (retries < RETRY_MS.size) {
                     val wait = RETRY_MS[retries++]
+                    if (log) android.util.Log.d("RalentiPlayer", "feed failed ($why): try $retries of ${RETRY_MS.size} in $wait ms")
                     retryJob?.cancel()
                     retryJob = viewModelScope.launch { delay(wait); refresh() }
-                }
+                } else if (log) android.util.Log.d("RalentiPlayer", "feed failed ($why): no more tries until the app comes back")
             } else {
+                if (log && retries > 0) android.util.Log.d("RalentiPlayer", "feed back after $retries tries: update checked again")
                 if (retries > 0) checkUpdate()
                 retries = 0
             }
