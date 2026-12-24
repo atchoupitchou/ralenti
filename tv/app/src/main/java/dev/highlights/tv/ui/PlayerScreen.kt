@@ -142,6 +142,7 @@ fun PlayerScreen(
     val versionCb by rememberUpdatedState(onVersion)
 
     var ready by remember { mutableStateOf(false) }
+    var alive by remember { mutableStateOf(false) }       // our page loaded in the WebView (not yet YouTube's player)
     var started by remember { mutableStateOf(false) }    // first frame shown: our cover goes away
     var playing by remember { mutableStateOf(false) }
     var pos by remember { mutableStateOf(0.0) }
@@ -221,6 +222,12 @@ fun PlayerScreen(
 
     DisposableEffect(Unit) {
         web.addJavascriptInterface(object {
+            /** The page's first line of script: it loaded. */
+            @JavascriptInterface fun alive() = main.post {
+                alive = true
+                if (android.util.Log.isLoggable("RalentiPlayer", android.util.Log.DEBUG))
+                    android.util.Log.d("RalentiPlayer", "page there for ${video.id}")
+            }
             @JavascriptInterface fun ready() = main.post {
                 ready = true
                 if (android.util.Log.isLoggable("RalentiPlayer", android.util.Log.DEBUG))
@@ -302,15 +309,26 @@ fun PlayerScreen(
                 mute = android.util.Log.isLoggable("RalentiMute", android.util.Log.DEBUG),
                 cap = smoothCap(smooth, 50).orEmpty()), "text/html", "utf-8", null)
         }
-        // A measuring switch (adb, « setprop log.tag.RalentiHold DEBUG »): a player opened less than 2 s after another one
-        // closed waits for the rest of them (forge, 24 Dec 2026: two starts in ten, opened 1 to 2 s after the last one
-        // closed, were not ready after 9 s on the Philips, as on the stick; to compare ten starts with and without).
-        val wait = if (android.util.Log.isLoggable("RalentiHold", android.util.Log.DEBUG))
-            maxOf(holdMs, 2000 - (SystemClock.uptimeMillis() - lastClosed)).coerceIn(0L, 2000L) else holdMs
-        if (wait > 0) main.postDelayed(load, wait) else load.run()
+        // A load the WebView loses: three starts in twenty on the Philips, opened right after another player closed,
+        // were not ready after 9 s, and their logs show that the page never began to load, while the next start
+        // worked (forge, 24 Dec 2026; waiting 2 s before loading did not help). The page says it is there with its
+        // first line of script: when it has not after RELOAD_MS, it is loaded again, twice at most.
+        var tries = 0
+        val again = object : Runnable {
+            override fun run() {
+                if (alive || done || tries >= 2) return
+                tries++
+                android.util.Log.d("RalentiPlayer", "no page after ${RELOAD_MS * tries} ms for ${video.id}: loaded again ($tries)")
+                load.run()
+                main.postDelayed(this, RELOAD_MS)
+            }
+        }
+        val first = Runnable { load.run(); main.postDelayed(again, RELOAD_MS) }
+        if (holdMs > 0) main.postDelayed(first, holdMs) else first.run()
         onDispose {
             lastClosed = SystemClock.uptimeMillis()
-            main.removeCallbacks(load)
+            main.removeCallbacks(first)
+            main.removeCallbacks(again)
             done = true
             web.removeJavascriptInterface("Ralenti")
             web.loadUrl("about:blank")
@@ -879,7 +897,10 @@ internal fun qualityText(want: String, playing: String?): String? {
     }
 }
 
-/** When the last player closed (uptime, ms): see the RalentiHold switch. */
+/** How long the page may take to show up in the WebView before it is loaded again (it is a string, not a download). */
+internal const val RELOAD_MS = 2_500L
+
+/** When the last player closed (uptime, ms), for the log. */
 private var lastClosed = 0L
 
 /** The definition a stuttering 50 or 60 frames-a-second video drops to: YouTube serves 480p at 25 or 30. */
@@ -1045,6 +1066,7 @@ internal fun playerHtml(id: String, quality: String, subtitles: Boolean, lang: S
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>html,body{margin:0;background:#000;height:100%;overflow:hidden}#p{width:100vw;height:100vh}</style>
 </head><body><div id="p"></div>
+<script>try{ Ralenti.alive(); }catch(e){}</script>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 var p;
