@@ -18,6 +18,7 @@ import dev.highlights.tv.data.visibleIn
 import dev.highlights.tv.data.CUSTOM
 import dev.highlights.tv.data.settlePreset
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -163,6 +164,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** The waits before each new try after a failed load: about two minutes in all, then the next return to the app. */
+    private val RETRY_MS = longArrayOf(5_000, 10_000, 15_000, 30_000, 60_000)
+    private var retries = 0
+    private var retryJob: Job? = null
+
     fun refresh() {
         if (refreshJob?.isActive == true) return
         refreshJob = viewModelScope.launch {
@@ -176,6 +182,20 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                         s.copy(refreshing = false, error = getApplication<Application>().getString(R.string.feed_error, e.message ?: e.javaClass.simpleName))
                     },
                 )
+            }
+            // A TV that wakes up opens the app before its network is back: the home said « offline » and stayed
+            // so, without the update button, until the app was opened again (forge on the Philips, 0.28.0). Try
+            // again by itself, a few times and further apart; once it answers, the update check that failed
+            // with it is done again.
+            if (result.isFailure) {
+                if (retries < RETRY_MS.size) {
+                    val wait = RETRY_MS[retries++]
+                    retryJob?.cancel()
+                    retryJob = viewModelScope.launch { delay(wait); refresh() }
+                }
+            } else {
+                if (retries > 0) checkUpdate()
+                retries = 0
             }
         }
     }

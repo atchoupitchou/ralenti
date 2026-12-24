@@ -182,7 +182,7 @@
     <string name="update_downloading">กำลังดาวน์โหลด… %1$d %%</string>
     <string name="update_confirm">ยืนยันการติดตั้งบนหน้าจอที่เปิดขึ้น Ralenti จะปิดระหว่างติดตั้ง แล้วเปิดใหม่อีกครั้ง</string>
     <string name="update_failed">อัปเดตไม่สำเร็จ: %1$s</string>
-    <string name="update_permission">ครั้งแรก Android จะขอให้อนุญาต Ralenti ติดตั้งแอป เปิดสวิตช์แล้วกดย้อนกลับ การอัปเดตจะดำเนินต่อ</string>
+    <string name="update_permission">ครั้งแรก Android จะขอให้อนุญาต Ralenti ติดตั้งแอป เปิดสวิตช์แล้วการอัปเดตจะดำเนินต่อ หากไม่มีอะไรเปิดขึ้น ให้กดย้อนกลับ</string>
     <string name="update_retry">ลองอีกครั้ง</string>
     <string name="update_install">ติดตั้งเลย</string>
     <string name="update_later">ไว้ทีหลัง</string>

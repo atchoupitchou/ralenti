@@ -185,7 +185,7 @@
     <string name="update_downloading">下載中… %1$d %%</string>
     <string name="update_confirm">請在開啟的畫面上確認安裝。安裝期間 Ralenti 會關閉，完成後請再開啟。</string>
     <string name="update_failed">無法更新：%1$s</string>
-    <string name="update_permission">第一次更新時，Android 會要求允許 Ralenti 安裝應用程式。打開開關後按「返回」回來，更新就會繼續。</string>
+    <string name="update_permission">第一次更新時，Android 會要求允許 Ralenti 安裝應用程式。打開開關後，更新就會繼續。若沒有任何畫面開啟，請按「返回」回來。</string>
     <string name="update_retry">再試一次</string>
     <string name="update_install">立即安裝</string>
     <string name="update_later">稍後</string>

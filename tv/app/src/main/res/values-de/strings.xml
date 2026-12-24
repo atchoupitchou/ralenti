@@ -189,7 +189,7 @@
     <string name="update_downloading">Wird geladen… %1$d %%</string>
     <string name="update_confirm">Bestätige die Installation auf dem Bildschirm, der sich öffnet. Ralenti schließt sich währenddessen, öffne es danach wieder.</string>
     <string name="update_failed">Update fehlgeschlagen: %1$s</string>
-    <string name="update_permission">Beim ersten Mal fragt Android, ob Ralenti Apps installieren darf. Schalter an, mit Zurück zurückkommen, das Update läuft weiter.</string>
+    <string name="update_permission">Beim ersten Mal fragt Android, ob Ralenti Apps installieren darf. Schalter an: Das Update läuft weiter. Öffnet sich nichts, mit Zurück zurückkommen.</string>
     <string name="update_retry">Erneut versuchen</string>
     <string name="update_install">Jetzt installieren</string>
     <string name="update_later">Später</string>
