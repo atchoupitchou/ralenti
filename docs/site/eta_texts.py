@@ -94,6 +94,12 @@ W = {
                 "a_or_b": "{a}或{b}支精華", "a_to_b": "{a}至{b}支精華",
                 "within_hour": "賽後一小時內", "after_end": "賽後{about}",
                 "by": "由 {ch} 發布", "or": "{a} 或 {b}"},
+    "id": {"head": "dalam {lang}: {x}", "sep": ", ", "all": "semua pertandingan", "k_of_n": "{k} dari {n} pertandingan",
+           "one": "satu video cuplikan per pekan", "one_night": "satu video cuplikan per malam",
+           "n": "{k} video cuplikan per pekan", "n_night": "{k} video cuplikan per malam",
+           "a_or_b": "{a} atau {b} video cuplikan", "a_to_b": "{a} sampai {b} video cuplikan",
+           "within_hour": "kurang dari satu jam setelah laga usai", "after_end": "{about} setelah laga usai",
+           "by": "oleh {ch}", "or": "{a} atau {b}"},
 }
 
 # A channel's short name: « beIN SPORTS France » is beIN Sports, « NBA Extra - beIN SPORTS France » too.

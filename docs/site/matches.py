@@ -15,6 +15,8 @@ whole too, from current.json: its games to come say when, those played without a
 at each publication, never committed.
 
 Traditional Chinese (/zh-hant/match/) is online since 21 Dec 2026 (ZH_HANT_PAGES below; False takes it out again).
+Indonesian (/id/match/) is written but not online: ID_PAGES below keeps it out of the build; --id (or ID_PAGES=1 in
+the environment) builds it too, for a preview, once the site's shared tables know the language.
 """
 import argparse
 import html
@@ -62,20 +64,31 @@ TEXTS = match_texts.TEXTS
 # native reader yet. False closes it again: it is not built, and the other languages' pages do not name it (hreflang,
 # the bar's menu, the sitemaps); --zh-hant or ZH_HANT_PAGES=1 then builds it for a preview.
 ZH_HANT_PAGES = True
-HELD = {"zh-hant"}  # the languages TEXTS has that are not built
+# Indonesian (id, /id/) has its texts but its pages are not online (prepared 24 Dec 2026 for January): a public version
+# waits for the user's yes, and the build for web's tables (sitebar.T, suggest.T, build.T and build.GROUP_T have no
+# "id" until its branch is merged). While this is False it is not built and no other page names it: their output is
+# what it was. True, --id or ID_PAGES=1 builds it, for a preview.
+ID_PAGES = False
+HELD = {"zh-hant", "id"}  # the languages TEXTS has that are not built
 
 
-def site_langs(zh_hant: bool = False) -> tuple:
-    return ("fr",) + tuple(l for l in TEXTS if l not in HELD or (l == "zh-hant" and zh_hant))
+def site_langs(zh_hant: bool = False, indonesian: bool = False) -> tuple:
+    return ("fr",) + tuple(l for l in TEXTS if l not in HELD or (l == "zh-hant" and zh_hant) or (l == "id" and indonesian))
 
 
-LANGS = site_langs(ZH_HANT_PAGES or os.environ.get("ZH_HANT_PAGES") == "1")
+LANGS = site_langs(ZH_HANT_PAGES or os.environ.get("ZH_HANT_PAGES") == "1", ID_PAGES or os.environ.get("ID_PAGES") == "1")
 
 
 def enable_zh_hant() -> None:
     """Builds /zh-hant/ too, and names it on the other languages' pages (--zh-hant)."""
     global LANGS
-    LANGS = site_langs(True)
+    LANGS = site_langs(True, "id" in LANGS)
+
+
+def enable_id() -> None:
+    """Builds /id/ too, and names it on the other languages' pages (--id)."""
+    global LANGS
+    LANGS = site_langs("zh-hant" in LANGS, True)
 
 
 L = "fr"
@@ -455,7 +468,7 @@ def kickoff(iso: str) -> str:
     """"mardi 2 décembre 2026 à 20 h 30", Paris time; "Tuesday 2 December 2026, 19:30 UTC"."""
     d = when(iso)
     if L != "fr":
-        return T("kickoff", date=long_date(d), hm=f"{d.hour:02d}:{d.minute:02d}")
+        return T("kickoff", date=long_date(d), hm=hm(d))
     return f"{long_date(d)} à {d.hour} h {d.minute:02d}"
 
 
@@ -485,6 +498,7 @@ TZ_TEXTS = {  # the time shown: the reader's, the stadium's; then the buttons' l
     "el": ("η ώρα σου", "τοπική ώρα", "Δείξε την τοπική ώρα του γηπέδου", "Δείξε την ώρα σου"),
     "ar": ("توقيتك", "التوقيت المحلي", "اعرض التوقيت المحلي للملعب", "اعرض توقيتك"),
     "zh-hant": ("你的時間", "當地時間", "顯示球場當地時間", "顯示你的時間"),
+    "id": ("waktumu", "waktu setempat", "Tampilkan waktu setempat stadion", "Tampilkan waktumu"),
 }
 
 
@@ -531,6 +545,8 @@ def time_script() -> str:
            "ck": "vers {hh} h" if fr else re.sub(r"\s*[（(]?UTC[)）]?", "", TEXTS[L]["clock"]).replace("{h:02d}", "{h2}").replace("{h}", "{hh}"),
            "cm": "vers minuit" if fr else re.sub(r"\s*[（(]?UTC[)）]?", "", TEXTS[L]["clock_midnight"]),
            "lab": TZ_TEXTS[L]}
+    if not fr and TEXTS[L].get("hm_sep"):  # « 20.45 »: only where it is not « : », the other languages' pages unchanged
+        cfg["hs"] = TEXTS[L]["hm_sep"]
     return (f'<script type="application/json" id="tzc">{json.dumps(cfg, ensure_ascii=False)}</script>'
             f'<style>{TIME_CSS}</style>')  # TIME_JS is in the shared file (t1z: 4.4 KB a page, ~15,700 pages)
 
@@ -570,7 +586,7 @@ TIME_JS = """(function () {
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function fill(s, o) { return s.replace(/\\{(\\w+)\\}/g, function (_, k) { return o[k] === undefined ? "" : o[k]; }); }
   function render(t) {
-    var d = new Date(t.getAttribute("datetime")), f = fields(d, t), hm = pad(f.h) + ":" + pad(f.i), k = t.dataset.f;
+    var d = new Date(t.getAttribute("datetime")), f = fields(d, t), hm = pad(f.h) + (C.hs || ":") + pad(f.i), k = t.dataset.f;
     if (k === "hm") {
       var b = zoned(d, C.base);  // a day's column: the day said when the game falls on another
       t.textContent = (b.d !== f.d ? C.ws[f.w] + " " : "") + hm;
@@ -1816,7 +1832,8 @@ WEEKDAYS_SHORT = ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."]
 
 
 def hm(d: datetime) -> str:
-    return f"{d.hour:02d}:{d.minute:02d}"
+    """« 20:45 »; « 20.45 » where the language writes the time with a dot (Indonesian: "hm_sep")."""
+    return f"{d.hour:02d}{':' if L == 'fr' else TEXTS[L].get('hm_sep', ':')}{d.minute:02d}"
 
 
 def date_span(games: list[dict]) -> str:
@@ -4323,6 +4340,7 @@ if __name__ == "__main__":
     ap.add_argument("--min-channels", type=int, default=1, help="channels a match needs to be published")
     ap.add_argument("--zh-hant", action="store_true", help="also build Traditional Chinese (/zh-hant/), not online yet: "
                                                            "for a preview")
+    ap.add_argument("--id", action="store_true", help="also build Indonesian (/id/), not online yet: for a preview")
     ap.add_argument("--standings", action="store_true", help="show the block « Classement » on the league pages: not "
                                                              "online yet, for a test page")
     ap.add_argument("--posts", type=Path, help="also write the match pages' facts (teams, round, versions) for "
@@ -4330,6 +4348,8 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if a.zh_hant:
         enable_zh_hant()
+    if a.id:
+        enable_id()
     if a.standings:
         globals()["STANDINGS_PAGES"] = True
     print(f"{build(a.data, a.out, a.preview, a.min_channels)} pages de match")

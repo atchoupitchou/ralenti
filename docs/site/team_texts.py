@@ -67,4 +67,8 @@ TT = {
                 "desc": "{team} 在{comps}的最近比賽，由新到舊，附精華的所有版本。",
                 "next": "下一場比賽", "then": "接下來", "all": "全部", "played": "已結束的比賽",
                 "season_of": "{team} 的整個球季 ›", "teams": "球隊", "team_of": "球隊"},
+    "id": {"clubs_of": "Klub {league}", "all_clubs": "Semua klub ›", "eta": "cuplikan {lang} {when}", "dir": "tim", "h1": "Cuplikan {team}", "title": "Cuplikan {team}: pertandingan terbaru · Ralenti",
+           "desc": "Pertandingan terbaru {team} di {comps}, dari yang paling baru, dengan semua versi cuplikannya.",
+           "next": "Pertandingan berikutnya", "then": "Setelah itu", "all": "Semua", "played": "Pertandingan yang sudah dimainkan",
+           "season_of": "Seluruh musim {team} ›", "teams": "Tim", "team_of": "Tim"},
 }

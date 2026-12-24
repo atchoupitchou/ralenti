@@ -39,6 +39,9 @@ NAMES["th"] = {cup: (n, f" {n} ") for cup, n in _OWN.items()}
 # Traditional Chinese: the cups' usual names in Taiwan (a native reader reviews them).
 NAMES["zh-hant"] = {cup: (n, n) for cup, n in {"cdf": "法國盃", "facup": "英格蘭足總盃", "carabao": "英格蘭聯賽盃",
                                                "copadelrey": "西班牙國王盃", "coppaitalia": "義大利盃", "pokal": "德國盃"}.items()}
+# Indonesian: the cups as Indonesia's sports pages name them (« Piala FA », « Piala Liga Inggris », « Coppa Italia »).
+NAMES["id"] = {cup: (n, n) for cup, n in {"cdf": "Piala Prancis", "facup": "Piala FA", "carabao": "Piala Liga Inggris",
+                                          "copadelrey": "Copa del Rey", "coppaitalia": "Coppa Italia", "pokal": "DFB-Pokal"}.items()}
 
 # The names a reader may type in Explorer's finder, whatever the page's language.
 OTHER = {"cdf": ["Coupe de France", "French Cup"], "facup": ["FA Cup", "Coupe d’Angleterre"],
@@ -64,6 +67,8 @@ STAGES = {
                 **{f"ROUND_{i}": f"第{c}輪" for i, c in enumerate("一 二 三 四 五 六 七 八 九 十 十一 十二 十三 十四".split(), 1)}},
     "th": {"LAST_64": "รอบ 64 ทีม", "LAST_32": "รอบ 32 ทีม", "PRELIMINARY": "รอบคัดเลือก", "n": "รอบที่ {n}", "one": "รอบที่ 1"},
     "vi": {"LAST_64": "Vòng 1/32", "LAST_32": "Vòng 1/16", "PRELIMINARY": "Vòng sơ loại", "n": "Vòng {n}", "one": "Vòng 1"},
+    # « Babak 7 » for a cup's round: « Pekan ke-7 » is a league's matchday (match_texts), and the two labels differ
+    "id": {"LAST_64": "Babak 64 besar", "LAST_32": "Babak 32 besar", "PRELIMINARY": "Babak pendahuluan", "n": "Babak {n}", "one": "Babak 1"},
     "el": {"LAST_64": "Φάση των 64", "LAST_32": "Φάση των 32", "PRELIMINARY": "Προκριματικός γύρος", "n": "Γύρος {n}", "one": "Γύρος 1"},
     "ar": {"LAST_64": "دور الـ64", "LAST_32": "دور الـ32", "PRELIMINARY": "الدور التمهيدي", "n": "الدور {n}", "one": "الدور 1"},
 }
@@ -251,6 +256,18 @@ W = {
                 "early": "前幾輪只顯示我們收錄的聯賽球隊的比賽。",
                 "desc": "{name}每場比賽的精華，逐輪整理，附所有版本與淘汰賽對戰表。",
                 "level": "第{n}級聯賽"},
+    "id": {"group": "Piala nasional", "rounds": "Babak", "bracket": "Bagan fase akhir", "from16": "mulai 16 besar",
+           "upset": "Kejutan:", "pens": "{a}-{b} adu penalti", "aet": "p.w.",
+           "through": "{team} lolos", "through_pens": "{team} lolos lewat adu penalti ({a}-{b})",
+           "through_aet": "{team} lolos setelah perpanjangan waktu", "champion": "{team} juara {the}",
+           "through_agg": "{team} lolos, agregat {a}-{b}",
+           "leg1": "Leg pertama", "leg2": "Leg kedua", "two_clubs": "Kedua klub", "next_round": "Babak berikutnya",
+           "legend": "Dari kiri ke kanan. Tiap laga menuju halamannya dan cuplikannya. Pemenang berwarna putih; "
+                     "laga yang belum diundi tetap bergaris putus-putus.",
+           "bracket_later": "Bagan fase akhir tampil mulai babak 16 besar.",
+           "early": "Di babak-babak awal, hanya laga klub dari liga-liga kami yang ditampilkan.",
+           "desc": "Cuplikan tiap pertandingan {name}, babak demi babak, dengan semua versinya dan bagan fase akhir.",
+           "level": "kasta {n}"},
 }
 
 

@@ -308,13 +308,23 @@ W = {
                 "record": "戰績", "rec": "{team} {w}勝{l}敗（{conf}第{rank}）", "w_in": "西區", "e_in": "東區",
                 "team_rec": "{full} · {w}勝{l}敗，{conf}第{rank}", "w": "西區", "e": "東區",
                 "window": "{a}–{b}", "groups": "分組賽", "cup_none": "NBA盃在10月下旬至12月中旬舉行。"},
+    "id": {"night": "Malam {a} ke {b} {d} {mon}", "night_long": "malam {a} ke {b}", "dm": "{wd}, {d}", "dmm": "{wd}, {d} {month}",
+           "standings": "30 tim", "west": "Wilayah Barat", "east": "Wilayah Timur",
+           "note": "Rekor musim reguler, dihitung dari hasil pertandingan. Garis putus-putus: batas tiket langsung ke playoff (6), "
+                   "lalu batas play-in (10). Tiap nama menuju musim tim itu.",
+           "rs": "Musim reguler", "cup": "NBA Cup", "po": "Playoff", "po_from": "mulai {d} April",
+           "filter": "Filter berdasarkan tim", "filter_ph": "⌕ Filter berdasarkan tim…", "all_teams": "Semua tim",
+           "pick": "Pilih tim", "arena": "Arena", "quarters": "Per kuarter", "ot": "OT",
+           "record": "Rekor", "rec": "{team} {w}-{l}, peringkat {rank} {conf}", "w_in": "Wilayah Barat", "e_in": "Wilayah Timur",
+           "team_rec": "{full} · {w}-{l}, peringkat {rank} {conf}", "w": "Wilayah Barat", "e": "Wilayah Timur",
+           "window": "{a}–{b}", "groups": "Fase grup", "cup_none": "NBA Cup berlangsung dari akhir Oktober sampai pertengahan Desember."},
 }
 
 # The league's name, with its article, in each language but French (matches.LEAGUES).
 NAMES = {"en": ("NBA", "the NBA"), "es": ("NBA", "la NBA"), "pt": ("NBA", "a NBA"), "pt-br": ("NBA", "a NBA"),
          "de": ("NBA", "der NBA"), "it": ("NBA", "l’NBA"), "nl": ("NBA", "de NBA"), "tr": ("NBA", "NBA"),
          "ja": ("NBA", "NBA"), "th": ("NBA", "NBA"), "vi": ("NBA", "NBA"), "el": ("NBA", "NBA"), "ar": ("NBA", "NBA"),
-         "zh-hant": ("NBA", "NBA")}
+         "zh-hant": ("NBA", "NBA"), "id": ("NBA", "NBA")}
 
 # The footer's « Football data: » on an NBA page: the words for data alone.
 DATA = {"fr": ("Données foot", "Données"), "en": ("Football data", "Data"), "es": ("Datos de fútbol", "Datos"),
@@ -322,7 +332,7 @@ DATA = {"fr": ("Données foot", "Données"), "en": ("Football data", "Data"), "e
         "it": ("Dati calcio", "Dati"), "nl": ("Voetbaldata", "Data"), "tr": ("Futbol verileri", "Veriler"),
         "ja": ("サッカーデータ", "データ"), "th": ("ข้อมูลฟุตบอล", "ข้อมูล"), "vi": ("Dữ liệu bóng đá", "Dữ liệu"),
         "el": ("Δεδομένα ποδοσφαίρου", "Δεδομένα"), "ar": ("بيانات كرة القدم", "البيانات"),
-        "zh-hant": ("足球資料來源", "資料來源")}
+        "zh-hant": ("足球資料來源", "資料來源"), "id": ("Data sepak bola", "Data")}
 
 # The NBA Cup's stages (balldontlie's ist_stage), French then the rest.
 CUP_STAGE = {
@@ -341,6 +351,7 @@ CUP_STAGE = {
     "el": {"Group": "Φάση ομίλων", "Quarterfinal": "Προημιτελικός", "Semifinal": "Ημιτελικός", "Championship": "Τελικός"},
     "ar": {"Group": "دور المجموعات", "Quarterfinal": "ربع النهائي", "Semifinal": "نصف النهائي", "Championship": "النهائي"},
     "zh-hant": {"Group": "分組賽", "Quarterfinal": "8強", "Semifinal": "4強", "Championship": "冠軍賽"},
+    "id": {"Group": "Fase grup", "Quarterfinal": "Perempat final", "Semifinal": "Semifinal", "Championship": "Final"},
 }
 
 
@@ -373,6 +384,7 @@ DESC = {
     "el": "Τα στιγμιότυπα κάθε αγώνα του NBA, νύχτα με τη νύχτα, με όλες τις εκδοχές και πού παίζει η καθεμία.",
     "ar": "ملخصات كل مباريات الدوري الأمريكي لكرة السلة، ليلة بليلة، بكل نسخها وأين تُعرض كل نسخة.",
     "zh-hant": "NBA每場比賽的精華，逐夜整理，附所有版本與各版本的可觀看地區。",
+    "id": "Cuplikan tiap pertandingan NBA, malam demi malam, dengan semua versinya dan negara tempat tiap versi tersedia.",
 }
 # On a phone the night's name gives way (it pushed the arrow 20 px past a 390 px screen: UX, 20 Dec 2026).
 CSS += """
