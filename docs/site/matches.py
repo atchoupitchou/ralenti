@@ -972,7 +972,8 @@ def share_picture(videos: list[dict]) -> tuple[str, int, int] | None:
 
 
 def page_picture(games: list) -> tuple[str, int, int] | None:
-    """The picture of a link to a page that lists games (a competition, a cup, a night, a team): the thumbnail of the
+    """The picture of a link to a page that lists games (a competition, a cup, an MMA league; a team's page keeps the
+    card that names the club, UX): the thumbnail of the
     first of these games that has a video from a source that never writes the score (the user, 24 Dec 2026, to UX's
     « A »: such a link showed the app's poster, a TV screen with another sport's game). Stricter than a match page:
     a thumbnail that may show a score is never taken, the next game is tried, and None leaves the page its own
@@ -3640,8 +3641,7 @@ def team_pages(out: Path, urls: list) -> int:
             image = TEAM_IMAGES.get(c["slug"])
         f = out / team_url(c["slug"]).strip("/") / "index.html"
         f.parent.mkdir(parents=True, exist_ok=True)
-        # The link's picture: the club's last game with a thumbnail without a score, else its own card as before.
-        f.write_text(team_page(c["slug"], c["name"], games, up, page_picture(games) or image, lags), encoding="utf-8")
+        f.write_text(team_page(c["slug"], c["name"], games, up, image, lags), encoding="utf-8")
         urls.append((f"{SITE}{team_url(c['slug'])}", None))
         TEAM_INDEX[cid] = c["slug"]
         views = sum(v.get("views") or 0 for g in games for v in g["videos"])
