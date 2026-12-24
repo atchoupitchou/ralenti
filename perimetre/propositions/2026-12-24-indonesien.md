@@ -112,3 +112,11 @@ des textes), l'appli, le flux, le Worker, les plafonds de GitHub Pages ; le robo
 
 Un seul oui, à partir du 7 janv. pour la mise en ligne (facturation du 7 déc. au 6 janv., gel des pages de match par android jusqu'au 6 janv.) : « je confie l'indonésien à android, web et ux, et on publie dès ton bon, dans
 l'envoi groupé de janvier ? »
+
+## Décision
+
+2026-12-24, l'utilisateur, directement : « oui, confie l'indonésien ».
+
+- Confié le même jour à android (t1q), web (t17) et ux (t1w).
+- Mise en ligne dans l'envoi groupé de janvier, pas avant le 7 janv. ; elle attend le bon de
+  l'utilisateur.
