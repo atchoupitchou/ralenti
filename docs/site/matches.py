@@ -4149,7 +4149,9 @@ def mma_build(league: str, folder: Path, root: Path, urls: list) -> tuple[int, d
                               "videos": b["videos"], "checked": data.get("checked"), "mma": {"night": n, "bout": b}})
     if not any(mma_has(n) for n in nights):
         return 0, None
-    probe_thumbnails([v["id"] for m in games for v in share_candidates(m["videos"])])
+    probe_thumbnails([v["id"] for m in games for v in share_candidates(m["videos"])]
+                     # the nights' own videos: the league page's link picture comes from them first (page_picture)
+                     + [v["id"] for n in nights for v in n["videos"] if THUMB_SCORE.get(v.get("src")) is False])
     (root / league).mkdir(parents=True, exist_ok=True)
     (root / league / "index.html").write_text(mma_league_page(league, nights), encoding="utf-8")
     urls.append((f"{SITE}{P()}/match/{league}/", data.get("checked")))
