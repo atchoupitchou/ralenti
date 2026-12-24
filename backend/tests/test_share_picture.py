@@ -34,11 +34,12 @@ def test_another_source_without_the_score_the_largest_then_the_most_seen(monkeyp
     assert "/vi/d/" in matches.share_picture(vs)[0]
 
 
-def test_no_clean_source_keeps_the_first_video(monkeypatch):
+def test_no_clean_source_gives_no_picture_the_page_shows_the_poster(monkeypatch):
+    """Never a score (UX's « A », 24 Dec 2026): by chance or unread counts as with the score."""
     setup(monkeypatch, {"club": True, "chance": None})
     vs = [video("a", "club", dur=900), video("e", "chance"), video("f", "unknown")]
-    assert matches.share_candidates(vs) == [vs[0]]
-    assert "/vi/a/" in matches.share_picture(vs)[0]
+    assert matches.share_candidates(vs) == []
+    assert matches.share_picture(vs) is None
     assert matches.share_picture([]) is None
 
 

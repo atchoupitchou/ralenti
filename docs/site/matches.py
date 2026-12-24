@@ -960,14 +960,16 @@ def scoreless(v: dict, league: str = "") -> bool:
 
 def share_candidates(videos: list[dict], league: str = "") -> list[dict]:
     """The videos whose thumbnail may be a shared link's picture: the one shown first when its source never writes
-    the score, else every video of the game from such a source, else the one shown first as before (the user,
-    20 Dec 2026, on what a shared link should show: « Sans le score »). A source not read yet counts as one that
-    may write it. The video played is not this function's business."""
+    the score, else every video of the game from such a source, else none: the link then shows the site's poster
+    (the user, 20 Dec 2026, on what a shared link should show: « Sans le score »; until 24 Dec 2026 the video
+    shown first was taken when no source was sure, and 2,301 match pages shared a score: forge's count, UX's « A »).
+    A source not read yet, or one that writes it by chance, counts as one that writes it. The video played is not
+    this function's business."""
     top = best(videos) or (videos[0] if videos else None)
     if not top:
         return []
     clean = [v for v in videos if scoreless(v, league)]
-    return [top] if top in clean or not clean else clean
+    return [top] if top in clean else clean
 
 
 def share_picture(videos: list[dict], league: str = "") -> tuple[str, int, int] | None:
