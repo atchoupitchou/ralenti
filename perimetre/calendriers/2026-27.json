@@ -675,7 +675,86 @@
  },
  "lpf": {
   "saison": "Apertura 2027",
-  "note": "Le tirage du calendrier aura lieu le mardi 22 décembre 2026 (comité exécutif de la LPF, relevé du 14 décembre). Début prévu le week-end du 24 janvier 2027, fin le 6 juin avec les phases finales ; une seule poule, sans matchs en semaine ni pendant les dates FIFA ; les 16 premiers après la 15e journée vont en phase finale. À compléter après le 22 décembre."
+  "journees": 15,
+  "source": "note de la LPF « Se conoció el fixture 2027 » (ligaprofesional.ar, 22 décembre 2026), recoupée avec La Página Millonaria (22 décembre) et Wikipédia en anglais (2027 AFA Liga Profesional de Fútbol) ; relevé du 24 décembre 2026",
+  "note": "Tirage le 22 décembre 2026. 30 équipes en une seule poule ; l'Apertura correspond aux journées 1 à 15 et le Clausura aux journées 16 à 30. La LPF ne donne que le dimanche de chaque journée : chaque plage va donc du vendredi au lundi (hypothèse, les horaires ne sont pas publiés). Les deux sources donnent les mêmes dimanches ; La Página Millonaria écrit 2024 pour la journée 3, une coquille. Pas de journée en semaine, ni pendant la date FIFA (pas de journée le 28 mars). Les jours et horaires des journées 1 à 9 seront publiés avant la fin de l'année : à relire vers le 31 décembre. Phase finale : les 16 premiers, en matchs secs (8es et quarts chez le mieux classé, demies et finale sur terrain neutre), finale le week-end du 6 juin 2027 ; les dates des 8es, des quarts et des demies ne sont pas publiées : à ajouter avant le 10 mai, sinon les 8es du 15-16 mai seraient rangés dans la journée 15.",
+  "rounds": [
+   {
+    "n": 1,
+    "start": "2027-01-22",
+    "end": "2027-01-25"
+   },
+   {
+    "n": 2,
+    "start": "2027-01-29",
+    "end": "2027-02-01"
+   },
+   {
+    "n": 3,
+    "start": "2027-02-05",
+    "end": "2027-02-08"
+   },
+   {
+    "n": 4,
+    "start": "2027-02-12",
+    "end": "2027-02-15"
+   },
+   {
+    "n": 5,
+    "start": "2027-02-19",
+    "end": "2027-02-22"
+   },
+   {
+    "n": 6,
+    "start": "2027-02-26",
+    "end": "2027-03-01"
+   },
+   {
+    "n": 7,
+    "start": "2027-03-05",
+    "end": "2027-03-08"
+   },
+   {
+    "n": 8,
+    "start": "2027-03-12",
+    "end": "2027-03-15"
+   },
+   {
+    "n": 9,
+    "start": "2027-03-19",
+    "end": "2027-03-22"
+   },
+   {
+    "n": 10,
+    "start": "2027-04-02",
+    "end": "2027-04-05"
+   },
+   {
+    "n": 11,
+    "start": "2027-04-09",
+    "end": "2027-04-12"
+   },
+   {
+    "n": 12,
+    "start": "2027-04-16",
+    "end": "2027-04-19"
+   },
+   {
+    "n": 13,
+    "start": "2027-04-23",
+    "end": "2027-04-26"
+   },
+   {
+    "n": 14,
+    "start": "2027-04-30",
+    "end": "2027-05-03"
+   },
+   {
+    "n": 15,
+    "start": "2027-05-07",
+    "end": "2027-05-10"
+   }
+  ]
  },
  "thaileague": {
   "saison": "2026-27",
