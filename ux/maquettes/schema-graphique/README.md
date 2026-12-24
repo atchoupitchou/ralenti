@@ -34,3 +34,16 @@ Nomenclature suivie, vérifiée :
 ## Pour web (t17)
 
 Ajouter à schema.json, par flèche : `from`, `to`, `what`, `how`, `when`, `cat` (lit | pub | sert | rev | atl), `key` (vrai ou faux : nom du service seulement, jamais de secret). Par bulle : `id`, `label`, `sub`, `zone`, la liste des cartes, la position (ordinateur, téléphone). Les positions sont dessinées à la main : c'est voulu, une disposition calculée brouillerait la lecture de gauche à droite. Pas de bibliothèque de graphes : du SVG écrit à la main, comme web le préférait.
+
+## Glisser les bulles (oui de l'utilisateur, 24 déc.)
+
+L'utilisateur : « Q3) oui, y'a du progrès, et je veux pouvoir glisser les bulles ». La place est gardée dans son navigateur. Comportement voulu, à construire par web :
+
+- **Toucher ou glisser.** Un appui suivi d'un déplacement de plus de 6 px glisse la bulle. Moins que ça, c'est un toucher : le résumé s'ouvre, comme aujourd'hui.
+- **Pendant le glissé** : les flèches suivent en direct et le résumé se ferme. Au lâcher, les étiquettes des flèches sont recalculées (affichées si la flèche est assez longue) et le résumé se rouvre, replacé près de la bulle.
+- **Limites** : la bulle reste dans le dessin. Les cadres des zones ne bougent pas ; une bulle sortie de sa zone garde sa couleur et son nom de zone dans le résumé. Pas d'aimant ni de grille.
+- **Mémoire** : la position est gardée dans le navigateur (localStorage), bulle par bulle, avec deux jeux séparés pour l'ordinateur et le téléphone. Une bulle qui n'existe plus est oubliée, et une nouvelle bulle prend sa place dessinée.
+- **« Remettre en place »** : le bouton apparaît dans la barre au-dessus du dessin dès qu'une bulle a bougé, et remet tout le dessin d'origine.
+- **Téléphone** : la bulle se glisse au doigt dès l'appui (`touch-action: none` sur les bulles seulement). Le reste du dessin fait défiler la page.
+- **Clavier** : une bulle qui a le focus se déplace de 10 px avec les flèches du clavier (40 px avec Maj), et Échap annule le glissé en cours.
+- **Le trajet d'un résumé** suit les positions déplacées.
