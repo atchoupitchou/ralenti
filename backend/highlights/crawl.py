@@ -64,6 +64,9 @@ def connect(path: str) -> sqlite3.Connection:
         db.execute("ALTER TABLE videos ADD COLUMN region_checked INTEGER")
         # Videos are enriched within minutes of being found: first_seen is close enough.
         db.execute("UPDATE videos SET region_checked=first_seen WHERE enriched=1")
+    if "region_since" not in cols:  # the date the match pages show: see enrich
+        db.execute("ALTER TABLE videos ADD COLUMN region_since INTEGER")
+        db.execute("UPDATE videos SET region_since=region_checked")
         db.commit()
     return db
 
@@ -185,6 +188,33 @@ BACKFILL_DAYS = 75
 BACKFILL_PAGES = 20
 
 
+def _countries(rr) -> tuple:
+    return tuple((k, tuple(sorted(rr.get(k) or []))) for k in ("allowed", "blocked") if rr and k in rr)
+
+
+def _region(db: sqlite3.Connection, vid: str, rr) -> str | None:
+    """What is stored for a video's countries: the text already there when YouTube names the same countries in
+    another order (the page lists them in that order, and would be rewritten for nothing)."""
+    old = db.execute("SELECT region FROM videos WHERE id=?", (vid,)).fetchone()
+    if old and old[0] and rr and _countries(json.loads(old[0])) == _countries(rr):
+        return old[0]
+    return json.dumps(rr) if rr else None
+
+
+def _since(db: sqlite3.Connection, vid: str, rr, embeddable: int, keep_region: bool = False) -> int:
+    """The date a match page shows under a video's countries: when YouTube's answer (countries, embedding) was first
+    found as it is now. A weekly recheck that finds the same answer keeps it: the date in the page used to move with
+    every recheck, and rewrote every match page once a week for that one line (forge, 24 Dec 2026: ≈150,000 page
+    writes a month)."""
+    old = db.execute("SELECT region, embeddable, region_since, region_checked FROM videos WHERE id=?", (vid,)).fetchone()
+    now = int(time.time())
+    if not old:
+        return now
+    was = old[2] or old[3]
+    same = (old[1] != 0) == (embeddable != 0) and (keep_region or _countries(json.loads(old[0]) if old[0] else None) == _countries(rr))
+    return was if was and same else now
+
+
 def enrich(db: sqlite3.Connection, api_key: str, max_age_days: int = 21) -> int:
     now = int(time.time())
     since = now - max_age_days * 86400
@@ -242,18 +272,19 @@ def enrich(db: sqlite3.Connection, api_key: str, max_age_days: int = 21) -> int:
             cd, sn, st = item.get("contentDetails", {}), item.get("snippet", {}), item.get("status", {})
             views = item.get("statistics", {}).get("viewCount")  # absent when the uploader hides it
             rr = cd.get("regionRestriction")
+            emb = int(bool(st.get("embeddable", True)))
             db.execute(
                 "UPDATE videos SET duration=?, audio_lang=?, region=?, live=?, embeddable=?, enriched=1, "
-                "region_checked=?, views=COALESCE(?, views) WHERE id=?",
+                "region_checked=?, region_since=?, views=COALESCE(?, views) WHERE id=?",
                 (parse_iso_duration(cd.get("duration", "")),
                  sn.get("defaultAudioLanguage") or sn.get("defaultLanguage"),
-                 json.dumps(rr) if rr else None, sn.get("liveBroadcastContent"),
-                 int(bool(st.get("embeddable", True))), int(time.time()),
+                 _region(db, item["id"], rr), sn.get("liveBroadcastContent"),
+                 emb, int(time.time()), _since(db, item["id"], rr, emb),
                  int(views) if views is not None else None, item["id"]))
             found.add(item["id"])
         for vid in set(batch) - found:  # deleted or private
-            db.execute("UPDATE videos SET enriched=1, duration=0, embeddable=0, region_checked=? WHERE id=?",
-                       (int(time.time()), vid))
+            db.execute("UPDATE videos SET enriched=1, duration=0, embeddable=0, region_since=?, region_checked=? WHERE id=?",
+                       (_since(db, vid, None, 0, keep_region=True), int(time.time()), vid))
         db.commit()
         done += len(batch)
     return done
