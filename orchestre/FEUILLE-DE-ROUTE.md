@@ -16,6 +16,7 @@ Dernière mise à jour : 12 décembre 2026, par l'orchestrateur (t1z).
 ## En attente de l'utilisateur
 | Sujet | Ce qu'il faut | Depuis | Détail | Titre |
 |---|---|---|---| --- |
+| Tableau « sujets en attente » S1, S2… à côté des questions (**Q2**) | « Garde-t-on les questions Q (décisions que toi seul prends) séparées d'un tableau S (sujets qui attendent quelqu'un d'autre, ou une date), ou tout dans les Q ? » | 24 déc. | je recommande Q + S séparés ; le récap Telegram enverrait les deux (S en bas, une ligne chacun) | Tableau S |
 | Référence privée : la suite (**Q6**) | « Détail dans la conversation » | 24 déc. | gold_standard recommande C puis B | Référence privée 2 |
 | Sauvegarde de debian-vitry (**Q1**, nouvelle question) : plan d'homelab (PBS du NAS-CutiPip, 03:30 chaque nuit, 7/4/3, chiffrement, essai de restauration, 0 €) | « Valides-tu ce plan, avec le chiffrement, et où est NAS-CutiPip ? » ; recommandation : oui aux deux | 23 déc. | homelab (t1 (homelab)) | Sauvegarde |
 | Statistiques de vues manquantes sur 231 vidéos de plus de 7 jours (Top 14 40 sur 49, Champions Cup 49, Pro League 36, Challenge Cup 34, Thai League 19) : pas de vues, pas de note ; la rangée « À ne pas rater » (7 jours) n'en souffre pas | dire si on les lit quand même (appels à YouTube : quota, budget 6 000 par jour) ou si on laisse ; recommandation : attendre, car aucun effet sur la rangée ni sur les nouveaux matchs | 22 déc. | android (t1q), message du 22 déc. ; à mesurer avant : le coût en unités de quota de 231 vidéos | Statistiques de vues manquantes |
