@@ -69,14 +69,20 @@ qu'en France. Le détail :
 
 | | Aujourd'hui | Avec l'indonésien |
 |---|---|---|
-| Pages | 41 965 | ~44 800 [H], à confirmer par forge |
-| Écritures R2 à la mise en ligne | — | ~45 000 si elle part seule ; ~2 800 de plus si elle part dans l'envoi groupé de janvier, qui réécrit déjà tout |
-| Écritures par jour en usage ordinaire | 3 360 à 17 000 | +7 % environ [H] |
+| Fichiers du site (sans les pages VPN) [M] | 41 965 | 44 636 (+2 671) |
+| Poids du site [M] | 955 Mo | 1 023 Mo (+68 Mo, +7 %) |
+| Construction des pages de match, d'équipe et de coupe [M] | 64 à 68 s | 68 à 72 s (+6 %) |
+| Passage ordinaire du robot | médiane 248 s, au plus 289 s [M] | ≈ 4 min 20, au plus ≈ 5 min [H], sous les 7 min |
+| Premier passage avec la langue | — | ≈ 15 min [H], au-dessus des 7 min, une fois |
+| Écritures R2 ce jour-là | — | ≈ 42 700 [M] : toutes les pages existantes changent une fois (hreflang, menu des langues, script commun), plus les 2 670 neuves |
+| Écritures par jour ensuite | 3 360 à 17 000 | +7 % environ [H] |
 | Requêtes Workers, jour le plus chargé | ~75 600 sur 100 000 | ~81 000 [H] |
-| Stockage R2 | 923 Mo | ~985 Mo sur 10 Go gratuits |
 
-**Mesure de forge (demandée le 24 déc.) :** durée de construction, nombre et taille des fichiers
-avec 15 et 16 langues, nombre de pages réécrites, durée du passage du robot. *En attente.*
+**Mesure de forge (24 déc., omarchy, main 3549c3e8, 16e langue factice copiée de l'anglais,
+hors réseau).** Aussi touchés : 49 fichiers du site d'installation et 526 des 527 pages VPN, qui
+changent alors même si elles restent en anglais. Pas vérifié : une vraie traduction (longueur
+des textes), l'appli, le flux, le Worker, les plafonds de GitHub Pages ; le robot complet n'a pas
+été lancé (il lui faut le réseau et des clés).
 
 - **La date compte.** Partie seule avant le 7 janv., la langue entamerait le troisième million
   d'écritures de la période (4,50 $). Dans l'envoi groupé de janvier, elle ne coûte que ses
@@ -104,5 +110,5 @@ avec 15 et 16 langues, nombre de pages réécrites, durée du passage du robot. 
 
 ## Ce qu'il faut à l'utilisateur
 
-Un seul oui : « je confie l'indonésien à android, web et ux, et on publie dès ton bon, dans
+Un seul oui, à partir du 7 janv. pour la mise en ligne (facturation du 7 déc. au 6 janv., gel des pages de match par android jusqu'au 6 janv.) : « je confie l'indonésien à android, web et ux, et on publie dès ton bon, dans
 l'envoi groupé de janvier ? »
