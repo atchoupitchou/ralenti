@@ -389,6 +389,7 @@
     <string name="player_versions_title">Versionen dieses Spiels</string>
     <string name="player_keys_versions">OK startet diese Version von vorn · Zurück schließen</string>
     <string name="player_slow">Das dauert. ▲ andere Version: %1$s</string>
+    <string name="player_slow_ok">OK: YouTube</string>
     <string name="end_done">%1$s · beendet</string>
     <string name="end_same_day">Am selben Tag</string>
     <string name="end_most_watched">Meistgesehen</string>
@@ -399,6 +400,7 @@
     <string name="keep_youtube_yes">Ja, YouTube</string>
     <string name="keep_youtube_no">Nein, in Ralenti bleiben</string>
     <string name="player_stutter_leaves">Ruckelt das Bild? ▲ in YouTube ansehen (verlässt Ralenti)</string>
+    <string name="player_smoothed">Es ruckelte: %1$s für dieses Video</string>
     <string name="player_slow_youtube">Dauert es? ▲ öffnet dieses Video in YouTube</string>
     <string name="player_slow_leaves">Dauert es? ▲ in YouTube ansehen (verlässt Ralenti)</string>
     <string name="end_not_to_miss">Nicht verpassen</string>

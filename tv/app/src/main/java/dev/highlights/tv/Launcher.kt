@@ -11,6 +11,8 @@ import android.widget.Toast
 object Launcher {
     private const val YOUTUBE_TV = "com.google.android.youtube.tv"
     private const val YOUTUBE = "com.google.android.youtube"
+    /** YouTube on a Fire TV: Amazon's own package (forge on the stick, 23 Dec 2026: the offers never showed there). */
+    private const val YOUTUBE_FIRE = "com.amazon.firetv.youtube"
     private val SMARTTUBE = listOf("com.teamsmart.videomanager.tv", "com.liskovsoft.smarttubetv.beta")
 
     data class App(val pkg: String, val label: String)
@@ -19,8 +21,8 @@ object Launcher {
     fun play(ctx: Context, videoId: String, player: String, account: Boolean = false) {
         val uri = Uri.parse("https://www.youtube.com/watch?v=$videoId")
         val order = when (player) {
-            "smarttube" -> if (STORE) listOf(YOUTUBE_TV, YOUTUBE) else SMARTTUBE + YOUTUBE_TV + YOUTUBE
-            else -> listOf(YOUTUBE_TV, YOUTUBE)
+            "smarttube" -> if (STORE) listOf(YOUTUBE_TV, YOUTUBE, YOUTUBE_FIRE) else SMARTTUBE + YOUTUBE_TV + YOUTUBE + YOUTUBE_FIRE
+            else -> listOf(YOUTUBE_TV, YOUTUBE, YOUTUBE_FIRE)
         }
         for (pkg in order.filter { installed(ctx, it) }) {
             try {
@@ -41,7 +43,7 @@ object Launcher {
     }
 
     /** Whether YouTube's own app is there to take a video over. */
-    fun youtubeInstalled(ctx: Context) = installed(ctx, YOUTUBE_TV) || installed(ctx, YOUTUBE)
+    fun youtubeInstalled(ctx: Context) = installed(ctx, YOUTUBE_TV) || installed(ctx, YOUTUBE) || installed(ctx, YOUTUBE_FIRE)
 
     private fun startOrToast(ctx: Context, intent: Intent) {
         try {

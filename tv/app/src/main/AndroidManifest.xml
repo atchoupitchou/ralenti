@@ -15,6 +15,7 @@
     <queries>
         <package android:name="com.google.android.youtube.tv" />
         <package android:name="com.google.android.youtube" />
+        <package android:name="com.amazon.firetv.youtube" />
         <package android:name="com.teamsmart.videomanager.tv" />
         <package android:name="com.liskovsoft.smarttubetv.beta" />
         <!-- VPN apps whose VpnService isn't exported (see Launcher.KNOWN_VPNS) -->

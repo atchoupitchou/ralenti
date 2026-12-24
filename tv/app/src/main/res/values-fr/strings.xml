@@ -389,6 +389,7 @@
     <string name="player_versions_title">Les versions de ce match</string>
     <string name="player_keys_versions">OK lance cette version depuis le début · Retour fermer</string>
     <string name="player_slow">Ça tarde. ▲ une autre version : %1$s</string>
+    <string name="player_slow_ok">OK : YouTube</string>
     <string name="end_done">%1$s · terminé</string>
     <string name="end_same_day">Le même jour</string>
     <string name="end_most_watched">Les plus regardés</string>
@@ -399,6 +400,7 @@
     <string name="keep_youtube_yes">Oui, YouTube</string>
     <string name="keep_youtube_no">Non, rester dans Ralenti</string>
     <string name="player_stutter_leaves">La lecture saccade ? ▲ regarder dans YouTube (quitte Ralenti)</string>
+    <string name="player_smoothed">Ça saccadait : %1$s pour cette vidéo</string>
     <string name="player_slow_youtube">Ça tarde ? ▲ ouvre cette vidéo dans YouTube</string>
     <string name="player_slow_leaves">Ça tarde ? ▲ regarder dans YouTube (quitte Ralenti)</string>
     <string name="end_not_to_miss">À ne pas rater</string>
