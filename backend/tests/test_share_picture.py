@@ -94,3 +94,14 @@ def test_a_page_of_games_reads_the_label_of_its_competition(monkeypatch):
     games = [{"videos": [video("a", "skyde", lang="de")]}, {"videos": [video("b", "clean", lang="en")]}]
     assert "/vi/b/" in matches.page_picture(games, "pokal")[0]
     assert "/vi/a/" in matches.page_picture(games, "nba")[0]
+
+
+def test_a_page_of_games_goes_back_seven_days_at_most_for_its_language(monkeypatch):
+    """UX, 24 Dec 2026: the Eredivisie's page in French kept a game of the 5th instead of the 20th's."""
+    setup(monkeypatch, {"clean": False}, {"nl": 1280, "en": 1280})
+    monkeypatch.setattr(matches, "L", "fr")
+    last = {"date": "2026-12-20T15:00:00Z", "videos": [video("nl", "clean", lang="nl")]}
+    old = {"date": "2026-12-05T15:00:00Z", "videos": [video("en", "clean", lang="en")]}
+    week = {"date": "2026-12-14T15:00:00Z", "videos": [video("en", "clean", lang="en")]}
+    assert "/vi/nl/" in matches.page_picture([last, old])[0]
+    assert "/vi/en/" in matches.page_picture([last, old, week])[0]

@@ -987,7 +987,9 @@ def page_picture(games: list, league: str = "") -> tuple[str, int, int] | None:
     picture. [games]: in the order of preference, None and repeats allowed; a list of videos stands for a game.
     The page's language counts (UX, after a Thai thumbnail on every language's Bundesliga page): in a game, the
     page's language first, then English, then the others; a game with neither gives way to the next one that has
-    one, and only when none has does the first game give what it has. The order changes, nothing is left out."""
+    one, and only when none has does the first game give what it has. The order changes, nothing is left out.
+    That next game is at most 7 days older than the first (UX: another game's picture from two weeks back misleads
+    more than a text in another language); a game without a date is not bounded."""
     mine = L.split("-")[0]
     tier = lambda v: 0 if (v.get("lang") or "").split("-")[0] == mine else 1 if v.get("lang") == "en" else 2
     cleans = []
@@ -995,8 +997,10 @@ def page_picture(games: list, league: str = "") -> tuple[str, int, int] | None:
         videos = g if isinstance(g, list) else (g or {}).get("videos") or []
         clean = [v for v in videos if scoreless(v, league)]
         if clean:
-            cleans.append(clean)
-    for clean in [c for c in cleans if min(map(tier, c)) < 2][:1] or cleans[:1]:
+            cleans.append((clean, when(g["date"]) if isinstance(g, dict) and g.get("date") else None))
+    floor = cleans[0][1] - timedelta(days=7) if cleans and cleans[0][1] else None
+    near = [c for c, d in cleans if min(map(tier, c)) < 2 and (floor is None or d is None or d >= floor)]
+    for clean in near[:1] or [c for c, _ in cleans[:1]]:
         return thumbnail(min(clean, key=lambda v: (tier(v), -thumbnail(v["id"])[1], -(v.get("views") or 0)))["id"])
     return None
 
@@ -4137,8 +4141,9 @@ def mma_league_page(league: str, nights: list[dict]) -> str:
         return page(*latest_meta(lname, the, [], title, desc), url, body, ld)
     bare = [f(past[0]["name"]).strip("\u2068\u2069") for f in (mma_short, lambda n: mma_label(league, n))]
     # The link's picture: the last night's long summary, else its main event, else its first bout with a clean one.
-    picture = page_picture([x for n in past for x in (
-        n["videos"], *sorted((b for b in n["bouts"] if b.get("page")), key=lambda b: b["order"]))], league)
+    picture = page_picture([{"videos": vs, "date": n["date"]} for n in past for vs in (
+        n["videos"], *(b["videos"] for b in sorted((b for b in n["bouts"] if b.get("page")), key=lambda b: b["order"])))],
+        league)
     return page(*event_meta(lname.strip("\u2068\u2069"), the, *bare, when(past[0]["date"]), title, desc), url, body, ld,
                 image=picture)
 
