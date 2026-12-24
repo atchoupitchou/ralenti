@@ -176,8 +176,9 @@ class Source:
 
 
 # What Fox Deportes and TNT Sports Argentina post beside our leagues with the same clubs: the super cups, the
-# continental cups, the reserves' and the women's leagues.
-_NOT_OURS = (r"(?!.*\b(super ?cup|supercopa|trofeo de campeones|copa argentina|libertadores|sudamericana|recopa"
+# continental cups, the reserves' and the women's leagues. The Trofeo de Campeones stays with the Liga Profesional,
+# which organises it and files it on its own channel (scope, 24 Dec 2026).
+_NOT_OURS = (r"(?!.*\b(super ?cup|supercopa|copa argentina|libertadores|sudamericana|recopa"
              r"|proyeccion|femenil|femenina|sub ?\d\d)\b)")
 
 SOURCES = [

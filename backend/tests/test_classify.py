@@ -693,7 +693,8 @@ def test_second_versions_from_abroad_keep_their_summaries_only():
     assert g.league == "lpf" and set(g.teams) == {"ROS", "BOC"}
     assert set(c("tntar", "INDEPENDIENTE LE GANÓ A ARGENTINOS Y PASÓ A CUARTOS| #Argentinosjrs 1-2 #Independiente | Resumen").teams) == {"ARG", "IND"}
     assert c("tntar", "PALMEIRAS ES CAMPEÓN DE LA CONMEBOL LIBERTADORES 2026 | #Palmeiras 1-0 #Estudiantes(LP) | Resumen") is None
-    assert c("tntar", "RIVER GOLEÓ A BELGRANO Y ES EL CAMPEÓN DEL TROFEO DE CAMPEONES | #River 4-0 #Belgrano | Resumen") is None
+    # the Trofeo de Campeones is the Liga Profesional's own: kept with it (scope)
+    assert c("tntar", "RIVER GOLEÓ A BELGRANO Y ES EL CAMPEÓN DEL TROFEO DE CAMPEONES | #River 4-0 #Belgrano | Resumen").league == "lpf"
     assert c("tntar", "EN VIVO: Leonardo Ponzio habla en conferencia de prensa tras River vs. Independiente") is None
     # FloRugby and SuperSport: the European cups' summaries
     assert c("florugby", "Exeter Chiefs vs Connacht Rugby Highlights | Round 2 Investec Champions Cup 2026-27", 315).league == "championscup"
