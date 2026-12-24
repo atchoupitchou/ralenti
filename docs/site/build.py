@@ -1959,7 +1959,9 @@ $redirect<style>
   @font-face { font-family: Barlow; src: url(${up}assets/fira_sans_regular.woff2) format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0370-03FF, U+1F00-1FFF; }
   @font-face { font-family: Barlow; src: url(${up}assets/fira_sans_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0370-03FF, U+1F00-1FFF; }
   html:lang(el) :is(body, .sb, .sb *, footer, .k, .sg h2, .sg-send, button, input, select, textarea, small) { font-family: "Fira Sans", Barlow, system-ui, sans-serif; }
-  html:lang(el) :is(h1, h2, h3, .sb-brand span) { font-family: "Fira Sans Extra Condensed", "Big Shoulders", sans-serif; }
+  html:lang(el) :is(h1, h2, h3) { font-family: "Fira Sans Extra Condensed", "Big Shoulders", sans-serif; }
+  /* The name in the bar is the mark: Big Shoulders in every language (UX, 24 Dec 2026). */
+  html:lang(el) .sb .sb-brand span { font-family: "Big Shoulders", Impact, sans-serif; }
   /* Japanese: Noto Sans JP (OFL, cut to the characters of our Japanese texts; others come from the system),
      Latin letters still in Barlow and Big Shoulders. Lines break between phrases, never inside a word. */
   @font-face { font-family: "Noto Sans JP"; src: url(${up}assets/noto_sans_jp_regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
@@ -2484,7 +2486,9 @@ NEWS_PAGE = """<!DOCTYPE html>
   @font-face { font-family: Barlow; src: url(../assets/fira_sans_regular.woff2) format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0370-03FF, U+1F00-1FFF; }
   @font-face { font-family: Barlow; src: url(../assets/fira_sans_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0370-03FF, U+1F00-1FFF; }
   html:lang(el) :is(body, .sb, .sb *, footer, .k, .sg h2, .sg-send, button, input, select, textarea, small, .when) { font-family: "Fira Sans", Barlow, system-ui, sans-serif; }
-  html:lang(el) :is(h1, article h2, .sb-brand span) { font-family: "Fira Sans Extra Condensed", "Big Shoulders", sans-serif; }
+  html:lang(el) :is(h1, article h2) { font-family: "Fira Sans Extra Condensed", "Big Shoulders", sans-serif; }
+  /* The name in the bar is the mark: Big Shoulders in every language (UX, 24 Dec 2026). */
+  html:lang(el) .sb .sb-brand span { font-family: "Big Shoulders", Impact, sans-serif; }
 </style>
 </head>
 <body>
@@ -3116,7 +3120,9 @@ NOT_FOUND_PAGE = """<!DOCTYPE html>
   @font-face { font-family: Barlow; src: url(/assets/fira_sans_regular.woff2) format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0370-03FF, U+1F00-1FFF; }
   @font-face { font-family: Barlow; src: url(/assets/fira_sans_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0370-03FF, U+1F00-1FFF; }
   html:lang(el) :is(body, .sb, .sb *, footer, .k, .sg h2, .sg-send, button, input, select, textarea, small) { font-family: "Fira Sans", Barlow, system-ui, sans-serif; }
-  html:lang(el) :is(h1, .sb-brand span) { font-family: "Fira Sans Extra Condensed", "Big Shoulders", sans-serif; }
+  html:lang(el) h1 { font-family: "Fira Sans Extra Condensed", "Big Shoulders", sans-serif; }
+  /* The name in the bar is the mark: Big Shoulders in every language (UX, 24 Dec 2026). */
+  html:lang(el) .sb .sb-brand span { font-family: "Big Shoulders", Impact, sans-serif; }
   html:lang(ja) body { font-family: Barlow, "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; word-break: auto-phrase; line-break: strict; }
   html:lang(ja) h1 { font-family: "Big Shoulders", "Noto Sans JP", sans-serif; line-height: 1.25; }
   html:lang(zh-Hant) body { font-family: Barlow, "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; line-break: strict; }
