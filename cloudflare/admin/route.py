@@ -101,12 +101,13 @@ def describe(n: dict, title: str, known: bool) -> str:
             % (title, "" if known else " (titre introuvable dans les sections ouvertes de la feuille de route)", KINDS[n["kind"]], n["text"], n["id"]))
 
 
-def collect_notes():
+def collect_notes(keys: list = None):
     """The user's new notes: from the bucket to the store, then to the orchestrator; one that could not be handed over
-    is tried again at the next run. Then the threads whose subject left the open sections are closed."""
+    is tried again at the next run. Then the threads whose subject left the open sections are closed.
+    `keys`: the waiting notes, when the caller already listed the bucket (passe.py)."""
     r2, store, changed = carnet.r2_cfg(), load(), False
     known = {n["id"] for n in store["notes"]}
-    for key in sorted(carnet.keys_under(r2, "route/notes/in/")):
+    for key in sorted(carnet.keys_under(r2, "route/notes/in/") if keys is None else keys):
         try:
             n = json.loads(carnet.s3(r2, "GET", key))
         except (ValueError, urllib.error.URLError):

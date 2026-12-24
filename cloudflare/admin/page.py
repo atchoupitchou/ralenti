@@ -909,7 +909,7 @@ button.more{width:100%;background:none;font:600 14px/1.3 inherit;font-family:inh
 .light svg.sp line{stroke:#AEB8B1}.light svg.sp polyline{stroke:#6E9A00}.light svg.sp circle{fill:#6E9A00;stroke:#F7F9F5}
 .rp{grid-column:1/-1;justify-self:start;margin-top:6px;font:600 12.5px/1.2 Barlow,system-ui,sans-serif;color:#b9f100;background:#0f1a15;border:1px solid #2c3b33;border-radius:20px;padding:5px 11px;white-space:nowrap;cursor:pointer}
 .tl .rp{display:inline-block}
-.rp.wt{color:#f2b84b;border-color:#5a4520}.rp.new{background:#b9f100;color:#0a1711;border-color:#b9f100}.rp.sel{outline:2px solid #b9f100;outline-offset:1px}
+.rp.wt{color:#f2b84b;border-color:#5a4520}.rp.nr{color:#9fb0a6}.rp.nr.wt{color:#f2b84b}.rp.new{background:#b9f100;color:#0a1711;border-color:#b9f100}.rp.sel{outline:2px solid #b9f100;outline-offset:1px}
 .rt{box-sizing:border-box;position:fixed;top:0;right:0;bottom:0;width:400px;max-width:100%;z-index:5;background:#131f1a;border-left:1px solid #2c3b33;box-shadow:-8px 0 30px #0008;padding:16px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;font-size:14px;color:#e8efe9}
 .rt[hidden]{display:none}
 .rt *{box-sizing:border-box}
@@ -929,7 +929,7 @@ button.more{width:100%;background:none;font:600 14px/1.3 inherit;font-family:inh
 .rt .hint{font-size:12px;color:#9fb0a6}
 .rtdone{margin-top:10px}.rtdone .rp{margin:6px 6px 0 0}.rtdone h3{margin:0;font:700 12px/1 Barlow,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a9b91}
 @media(max-width:700px){.rt{width:100%;border-left:0}}
-.light .rp{color:#4A6B00;background:#fff;border-color:#C9D2C6}.light .rp.wt{color:#8A5A00;border-color:#E8CF9C;background:#FFF8EC}.light .rp.new{background:#6F9A0C;color:#fff;border-color:#6F9A0C}.light .rp.sel{outline-color:#6F9A0C}
+.light .rp{color:#4A6B00;background:#fff;border-color:#C9D2C6}.light .rp.nr{color:#5c6b62}.light .rp.wt{color:#8A5A00;border-color:#E8CF9C;background:#FFF8EC}.light .rp.new{background:#6F9A0C;color:#fff;border-color:#6F9A0C}.light .rp.sel{outline-color:#6F9A0C}
 .light .rt{background:#fff;border-left-color:#E4E8E0;box-shadow:-8px 0 30px #0002;color:#0E1A14}.light .rt .x,.light .rt .st,.light .rt .hint,.light .rt .msg .h{color:#55635B}
 .light .rt .st.ok{color:#4A6B00}.light .rt .st.wt{color:#8A5A00}.light .rt .st.err{color:#B3261E}
 .light .rt .ctx{background:#F7F9F5;color:#55635B}.light .rt .ctx b{color:#0E1A14}
@@ -947,6 +947,7 @@ button.more{width:100%;background:none;font:600 14px/1.3 inherit;font-family:inh
 <nav class="jump"><a href="#decider">À décider <b>$DEC_N</b></a><a href="#route">Feuille de route <b>$LATE</b><b id="rt-nav"></b></a><a href="#audience">Audience</a><a href="#robot">Robot</a><a href="#conso">Consommation</a><a href="#index">Index <b>$INDEX_NAV</b></a><a href="#etudes">Études <b>$STU_NAV</b></a><a href="#porte">Porte</a><a href="carnet.html">Carnet</a><a href="schema.html">Schéma</a></nav>
 
 <h2 id="decider">À décider <span>$DEC_N sujets t’attendent, le plus ancien depuis $OLDEST</span></h2>
+<p hidden id="rt-wait-p"><a id="rt-wait" class="st" href="#route"></a></p>
 $DECIDE
 
 <h2 id="route">Feuille de route <span>tenue par l’orchestrateur · $ROAD_AT</span></h2>
@@ -1026,7 +1027,7 @@ $ERRORS
 (function () {
   var pane = document.getElementById("rt"), done = document.getElementById("rt-done"), nav = document.getElementById("rt-nav");
   if (!pane) return;
-  var threads = {}, open = null, draft = {}, error = "";
+  var threads = {}, open = null, draft = {}, error = "", WAIT = 72e5, asleep = document.getElementById("rt-wait");
   function store(k, v) {
     try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ }
     return null;
@@ -1037,6 +1038,9 @@ $ERRORS
     var d = new Date(iso); if (isNaN(d)) return "";
     var h = d.getHours() + " h " + ("0" + d.getMinutes()).slice(-2);
     try { return short ? h : d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + ", " + h; } catch (e) { return h; }
+  }
+  function day(iso) {  // the hour alone for today, the date with it before
+    return new Date(iso).toDateString() === new Date().toDateString() ? "à " + when(iso, true) : "le " + when(iso);
   }
   function notes(topic) {
     var t = threads[topic], list = t ? t.notes.slice() : [], ids = {};
@@ -1055,8 +1059,13 @@ $ERRORS
     var last = list[list.length - 1], cls = "rp";
     if (!list.length) b.textContent = "Répondre";
     else if (k) { b.textContent = k + (k > 1 ? " réponses" : " réponse"); cls += " new"; }
-    else if (!last.read) { b.textContent = "● envoyé"; cls += " wt"; }
-    else b.textContent = total + (total > 1 ? " messages" : " message");
+    else {
+      // a note the orchestrator has and did not answer: the card says so, so that the eye finds it (UX, 24 Dec 2026)
+      var wait = list.filter(function (n) { return n.read && !(n.replies || []).length; });
+      if (wait.length) { b.textContent = "sans réponse"; cls += " nr" + (Date.now() - Date.parse(wait[0].read) > WAIT ? " wt" : ""); }
+      else if (!last.read) { b.textContent = "● envoyé"; cls += " wt"; }
+      else b.textContent = total + (total > 1 ? " messages" : " message");
+    }
     b.className = cls + (open === b ? " sel" : "");
   }
   function buttons() { return [].slice.call(document.querySelectorAll("button.rp")); }
@@ -1080,6 +1089,19 @@ $ERRORS
       k += fresh(b.getAttribute("data-topic")) && !b.hasAttribute("data-dup") ? fresh(b.getAttribute("data-topic")) : 0;
     });
     nav.textContent = k ? " · " + k + (k > 1 ? " réponses" : " réponse") : "";
+    // What sleeps: the notes handed to the orchestrator that have no answer yet, the oldest first.
+    var wait = [];
+    Object.keys(threads).forEach(function (t) { if (!threads[t].closed) threads[t].notes.forEach(function (n) { if (n.read && !(n.replies || []).length) wait.push(n.at); }); });
+    wait.sort();
+    if (asleep) {
+      asleep.parentNode.hidden = !wait.length;
+      asleep.onclick = function (e) {  // down to the first card that waits
+        var b = document.querySelector("button.rp.nr:not([data-dup])"); e.preventDefault();
+        if (b) { b.scrollIntoView({ block: "center" }); b.focus(); }
+      };
+      asleep.className = "st" + (wait.length && Date.now() - Date.parse(wait[0]) > WAIT ? " warn" : "");
+      asleep.textContent = wait.length ? (wait.length > 1 ? wait.length + " de tes notes sont sans réponse de l’orchestre, la plus ancienne écrite " : "Une de tes notes est sans réponse de l’orchestre, écrite ") + day(wait[0]) : "";
+    }
   }
   function render() {
     var b = open, topic = b.getAttribute("data-topic"), t = threads[topic], closed = !!(t && t.closed), list = notes(topic);
@@ -1103,7 +1125,11 @@ $ERRORS
       var m = el("div", "msg me"), h = el("div", "h", "toi · " + when(n.at) + " ");
       h.appendChild(el("span", "tag " + (n.kind === "decision" ? "d" : "r"), n.kind === "decision" ? "décision" : "remarque"));
       m.appendChild(h); m.appendChild(document.createTextNode(n.text)); th.appendChild(m);
-      th.appendChild(n.read ? el("span", "st ok", "✓ lu par l’orchestre · " + when(n.read, true)) : el("span", "st wt", "● envoyé · l’orchestre le reçoit d’ici 5 min"));
+      // Three states (the user, 24 Dec 2026): sent, handed over and still without an answer (amber past two hours), answered.
+      var rep = n.replies || [];
+      th.appendChild(!n.read ? el("span", "st wt", "● envoyé · l’orchestre le reçoit d’ici 5 min")
+        : rep.length ? el("span", "st ok", "✓ répondu · " + day(rep[rep.length - 1].at))
+        : el("span", "st" + (Date.now() - Date.parse(n.read) > WAIT ? " wt" : ""), "✓ reçu par l’orchestre · " + day(n.read) + " · sans réponse"));
       (n.replies || []).forEach(function (r) {
         var a = el("div", "msg or"); a.appendChild(el("div", "h", "orchestre · " + when(r.at))); a.appendChild(document.createTextNode(r.text)); th.appendChild(a);
       });
