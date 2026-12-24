@@ -242,7 +242,7 @@
     <string name="switch_to_intl">انتقل إلى الدولي: كل البلدان</string>
     <string name="switch_to_local">انتقل إلى المحلي: بلدك فقط</string>
     <string name="blocked_only">متاح فقط من: %1$s</string>
-    <string name="update_reopen">بعد التثبيت، يعود التلفزيون إلى التطبيق السابق: افتح Ralenti مجددًا.</string>
+    <string name="update_reopen">بعد التثبيت، افتح Ralenti مجددًا. إذا بقيت شاشة إعدادات ظاهرة، اضغط Back أولًا.</string>
     <string name="vpn_auto">تلقائي</string>
     <string name="presets_t">قوائم جاهزة</string>
     <string name="presets_h">ضغطة OK واحدة تحدد دورياتك. التحديد أو إلغاء التحديد أدناه يجعل القائمة خاصة بك.</string>

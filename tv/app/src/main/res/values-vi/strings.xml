@@ -260,7 +260,7 @@
     <string name="switch_to_intl">Chuyển sang quốc tế: mọi quốc gia</string>
     <string name="switch_to_local">Chuyển sang trong nước: chỉ nước bạn</string>
     <string name="blocked_only">Chỉ xem được từ: %1$s</string>
-    <string name="update_reopen">Sau khi cài, TV quay về ứng dụng trước: hãy mở lại Ralenti.</string>
+    <string name="update_reopen">Sau khi cài, hãy mở lại Ralenti. Nếu màn hình cài đặt còn hiện, hãy bấm Quay lại trước.</string>
     <string name="vpn_auto">Tự động</string>
     <string name="presets_t">Gợi ý sẵn</string>
     <string name="presets_h">Một lần OK là chọn xong giải đấu. Đánh dấu hay bỏ bên dưới sẽ thành danh sách riêng của bạn.</string>

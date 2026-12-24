@@ -260,7 +260,7 @@
     <string name="switch_to_intl">เปลี่ยนเป็นนานาชาติ: ทุกประเทศ</string>
     <string name="switch_to_local">เปลี่ยนเป็นในประเทศ: เฉพาะประเทศของคุณ</string>
     <string name="blocked_only">ดูได้เฉพาะจาก: %1$s</string>
-    <string name="update_reopen">หลังติดตั้ง ทีวีจะกลับไปที่แอปก่อนหน้า: เปิด Ralenti อีกครั้ง</string>
+    <string name="update_reopen">หลังติดตั้ง ให้เปิด Ralenti อีกครั้ง หากหน้าจอการตั้งค่ายังค้างอยู่ ให้กดย้อนกลับก่อน</string>
     <string name="vpn_auto">อัตโนมัติ</string>
     <string name="presets_t">ชุดที่ตั้งไว้</string>
     <string name="presets_h">กด OK ครั้งเดียวเพื่อเลือกลีก ติ๊กหรือเอาออกด้านล่างจะกลายเป็นรายการของคุณเอง</string>

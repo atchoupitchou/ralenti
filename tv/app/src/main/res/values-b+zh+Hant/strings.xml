@@ -263,7 +263,7 @@
     <string name="switch_to_intl">切換為國際：所有國家</string>
     <string name="switch_to_local">切換為本地：只限你的國家</string>
     <string name="blocked_only">僅限以下地區觀看：%1$s</string>
-    <string name="update_reopen">安裝後，電視會回到前一個 App：請再開啟 Ralenti。</string>
+    <string name="update_reopen">安裝後，請再開啟 Ralenti。若仍停在設定畫面，請先按「返回」。</string>
     <string name="vpn_auto">自動</string>
     <string name="presets_t">預設組合</string>
     <string name="presets_h">按一次 OK 就選好聯賽。在下方勾選或取消，清單就成為你自己的。</string>

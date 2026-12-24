@@ -269,7 +269,7 @@
     <string name="switch_to_intl">Switch to international: every country</string>
     <string name="switch_to_local">Switch to local: only your country</string>
     <string name="blocked_only">Only visible from: %1$s</string>
-    <string name="update_reopen">After installing, the TV goes back to the previous app: open Ralenti again.</string>
+    <string name="update_reopen">After installing, open Ralenti again. If a settings screen stays up, press Back first.</string>
     <string name="vpn_auto">Automatic</string>
     <string name="presets_t">Presets</string>
     <string name="presets_h">One OK sets your leagues. Ticking or unticking below makes the list your own.</string>

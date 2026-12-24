@@ -266,7 +266,7 @@
     <string name="switch_to_intl">Uluslararasına geç: tüm ülkeler</string>
     <string name="switch_to_local">Yerele geç: yalnızca ülken</string>
     <string name="blocked_only">Yalnızca şuradan görülebilir: %1$s</string>
-    <string name="update_reopen">Kurulumdan sonra TV önceki uygulamaya döner: Ralenti\'yi yeniden aç.</string>
+    <string name="update_reopen">Kurulumdan sonra Ralenti\'yi yeniden aç. Bir ayar ekranı açık kalırsa önce Geri\'ye bas.</string>
     <string name="vpn_auto">Otomatik</string>
     <string name="presets_t">Hazır listeler</string>
     <string name="presets_h">Tek bir OK liglerini seçer. Aşağıda işaretlemek ya da kaldırmak listeyi senin yapar.</string>

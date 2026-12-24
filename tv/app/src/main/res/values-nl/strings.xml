@@ -266,7 +266,7 @@
     <string name="switch_to_intl">Naar internationaal: alle landen</string>
     <string name="switch_to_local">Naar lokaal: alleen je land</string>
     <string name="blocked_only">Alleen zichtbaar vanuit: %1$s</string>
-    <string name="update_reopen">Na de installatie gaat de tv terug naar de vorige app: open Ralenti opnieuw.</string>
+    <string name="update_reopen">Open Ralenti opnieuw na de installatie. Blijft er een instellingenscherm staan, druk dan eerst op Terug.</string>
     <string name="vpn_auto">Automatisch</string>
     <string name="presets_t">Voorkeuzes</string>
     <string name="presets_h">Eén OK kiest je competities. Aan- of uitvinken hieronder maakt de lijst van jou.</string>
