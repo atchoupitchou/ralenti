@@ -155,6 +155,11 @@ class Source:
     # A regex the normalized title must match: a channel posting several divisions with the same
     # clubs (the J.League's Japanese channel: J1, J2, J3 and U-21 sides, " j1 " keeps the J1).
     title_must: str = ""
+    # A broadcaster whose titles name the two sides but not the competition (Premier Sports: « HIGHLIGHTS | Lyon
+    # 35-22 Toulouse | … », rugby): the description's first line does, always in the same words (« Highlights
+    # from Lyon 35-22 Toulouse, TOP 14, 12/12/2026 »). The video is kept only when that line names one of
+    # the channel's competitions, and for that one.
+    fixture_line: bool = False
     # A tennis channel: « X v Y Highlights | Australian Open 2026 Quarterfinal », the players matched
     # against the organiser's draws (classify.tennis, build.group_matches).
     tennis: bool = False
@@ -177,6 +182,12 @@ SOURCES = [
     Source("nfl", "NFL", "UCDVYQ4Zhbm3S2dlz7P1GBDg", "en", "US", ("nfl",), True),
     Source("skyfootball", "Sky Sports Football", "UCZ7wY7MRDSygp63HIEfdQZA", "en", "GB",
            ("bundesliga", "ligue1", "laliga", "seriea")),
+    # Premier Sports (the user, 24 Dec 2026, « Q1) oui »; scope's proposal 28ad0f14): a second version for the
+    # Champions Cup, half of the Top 14 and the Coppa Italia, and LaLiga games readable in the UK and Ireland.
+    # Only its « HIGHLIGHTS | … » titles: its interviews and reactions name clubs and scores too.
+    Source("premiersports", "Premier Sports", "UCTj2CVogkBMbPejYWPh9GmA", "en", "GB",
+           ("laliga", "top14", "championscup", "challengecup", "copadelrey", "coppaitalia"),
+           fixture_line=True, title_must=r"^ ?highlights "),
     Source("skypl", "Sky Sports Premier League", "UCNAf1k0yIjyGu3k9BwAg3lg", "en", "GB", ("epl",)),
     Source("nbcsports", "NBC Sports", "UCqZQlzSHbVJrwrn5XvzrzcA", "en", "US", ("epl",)),
     Source("golazo", "CBS Sports Golazo", "UCET00YnetHT7tOpu12v8jxg", "en", "US", ("seriea",)),

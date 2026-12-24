@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 
 from .catalog import LANGUAGES, LEAGUES, Source
@@ -671,9 +671,37 @@ def national_cup(title: str, norm: str, first_line: str, source: Source, duratio
                       None if named and sure else "BOTH")
 
 
+_FIXTURE_LINE_RE = re.compile(r"\s*highlights from [^,]+,\s*([^,]+)", re.I)
+
+
 def classify(title: str, source: Source, *, duration: int | None = None,
              audio_lang: str | None = None, published: datetime | None = None,
              description: str = "") -> Classified | None:
+    if not source.fixture_line:
+        return _classify(title, source, duration=duration, audio_lang=audio_lang, published=published,
+                         description=description)
+    # The competition is the one the description's first line names, and none other: « Lyon 35-22 Toulouse »
+    # is football by its clubs and the Top 14 by that line.
+    if source.title_must and not re.search(source.title_must, normalize(title)):
+        return None
+    m = _FIXTURE_LINE_RE.match(description.strip().split("\n", 1)[0]) if description else None
+    if not m:
+        return None
+    said = normalize(m.group(1))
+    named = [lg for lg in source.leagues if (_LEAGUE_KW_RE.get(lg) or _NATIONAL_RE[lg]).search(said)]
+    if len(named) != 1:
+        return None
+    # The title's last part is a headline (« … | Sevilla outlast opponents in shootout »): it names other clubs and
+    # words that mean something else elsewhere, and is left out.
+    fixture = " | ".join(title.split("|")[:2]).strip()
+    found = _classify(f"{fixture} | {m.group(1).strip()}", replace(source, leagues=(named[0],)), duration=duration,
+                      audio_lang=audio_lang, published=published, description=description)
+    return found if found and found.league == named[0] else None
+
+
+def _classify(title: str, source: Source, *, duration: int | None = None,
+              audio_lang: str | None = None, published: datetime | None = None,
+              description: str = "") -> Classified | None:
     if source.tennis:
         return tennis(title, source, duration)
     if source.mma or (source.mma_titles and re.search(source.mma_titles, normalize(title))):

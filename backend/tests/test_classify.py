@@ -630,3 +630,43 @@ def test_taiwan_s_channels():
                        ("開賽不到5分鐘就破蛋 #McCaffrey 50碼達陣 2026.12.18 舊金山49人 vs 洛杉磯閃電", d)):
         assert classify(title, src, duration=300) is None, title
     assert {"videoland", "dazntw"} <= {s.key for s in LIVE_SOURCES}  # read since 21 Dec 2026
+
+
+def test_premier_sports_takes_the_competition_from_its_description():
+    """Premier Sports' titles name the two sides only: the description's first line names the competition
+    (scope's reading of 24 Dec 2026, 87 summaries out of 87), and nothing else decides."""
+    ps = S["premiersports"]
+
+    def c(title, line, dur=360):
+        return classify(title, ps, duration=dur, description=line + "\nSubscribe to Premier Sports")
+
+    # Lyon and Toulouse are football clubs too: the line says the Top 14
+    g = c("HIGHLIGHTS | Lyon 35-22 Toulouse | Hosts end Toulouse's winning streak",
+          "Highlights from Lyon 35-22 Toulouse, TOP 14, 12/12/2026")
+    assert g.league == "top14" and len(g.teams) == 2
+    assert c("HIGHLIGHTS | Athletic Club 2-1 Real Betis | 10-men complete impressive comeback",
+             "Highlights from Athletic Club 2-1 Real Betis, LALIGA EA Sports, 20/12/2026").league == "laliga"
+    assert c("HIGHLIGHTS | Racing 92 52-24 Gloucester Rugby | Home side produce commanding performance",
+             "Highlights from Racing 92 52-24 Gloucester Rugby, Investec Champions Cup, 13/12/2026").league == "championscup"
+    assert c("HIGHLIGHTS | Ospreys 18-17 Harlequins | Hosts claim hard-fought win in Swansea",
+             "Highlights from Ospreys 18-17 Harlequins, EPCR Challenge Cup, 13/12/2026").league == "challengecup"
+    # the headline's « shootout » is not a shoot-out shown whole
+    assert c("HIGHLIGHTS | Cartagena 1-1 Sevilla (0-2 on pens) | Sevilla outlast opponents in shootout",
+             "Highlights from Cartagena 1-1 Sevilla (0-2 on pens), Copa del Rey, Round of 32, 17/12/2026").league == "copadelrey"
+    assert c("HIGHLIGHTS | Bologna 1-1 Palermo (2-1 on pens) | Skorupski leads Rossoblu through Coppa shootout",
+             "Highlights from Bologna 1-1 Palermo (2-1 on pens), Coppa Italia, 03/12/2026").league == "coppaitalia"
+    # competitions it was not taken for, whatever the clubs
+    assert c("HIGHLIGHTS | Bayern Munich 6-1 Hertha BSC | Michael Olise makes scoring return",
+             "Highlights from Bayern Munich 6-1 Hertha BSC, DFB-Pokal, 02/12/2026") is None
+    assert c("HIGHLIGHTS | Inter 1-2 Lazio | Gattuso ends Lazio's wait for a trophy with Supercoppa glory",
+             "Highlights from Inter 1-2 Lazio, Supercoppa Italiana, 22/12/2026") is None
+    assert c("HIGHLIGHTS | River Plate 3-1 Lanús | Thiago Almada seals River's place",
+             "Highlights from River Plate 3-1 Lanús, Liga Profesional de Fútbol, 30/11/2026") is None
+    assert c("HIGHLIGHTS | Celtic 2-0 Rangers | Old Firm joy",
+             "Highlights from Celtic 2-0 Rangers, William Hill Premiership, 30/11/2026") is None
+    # its other videos name clubs and scores too
+    assert c("All ELEVEN goals from Atlético de Madrid vs Real Betis in under two mimutes 😱",
+             "Highlights from Atlético de Madrid 6-5 Real Betis, LALIGA EA Sports, 06/12/2026") is None
+    assert c("Raphinha makes it 4-1 | Barcelona v Real Madrid", "Watch LALIGA live on Premier Sports") is None
+    # no line, no competition
+    assert c("HIGHLIGHTS | Lyon 35-22 Toulouse | Hosts end Toulouse's winning streak", "Subscribe") is None
