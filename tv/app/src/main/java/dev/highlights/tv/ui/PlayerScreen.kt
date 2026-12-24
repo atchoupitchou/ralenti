@@ -104,8 +104,8 @@ fun PlayerScreen(
     onStutter: (Boolean) -> Unit = {},
     /**
      * What this TV learnt from a picture that stuttered at 50 or 60 frames a second (Prefs.smooth; the user,
-     * 24 Dec 2026: « Q2) A »): 0 nothing; 1 it asks YouTube for H.264 and plays such a video in 720p at most;
-     * 2 in 480p at most. When the stutter is measured, this video drops to 480p where it is, without loading
+     * 24 Dec 2026: « Q2) A »): 0 nothing; 1 it asks YouTube for H.264 and plays such a video in 720p at most
+     * (2: the same, after one stutter in 720p); 3 in 480p at most. When the stutter is measured, this video drops to 480p where it is, without loading
      * again (UX, 23 Dec 2026), the bar says so, and [onSmooth] is given the level to keep for the next ones.
      */
     smooth: Int = 0,
@@ -296,13 +296,20 @@ fun PlayerScreen(
         // YouTube asks embedders to identify themselves with a Referer: the page gets an https origin.
         val load = Runnable {
             if (android.util.Log.isLoggable("RalentiPlayer", android.util.Log.DEBUG))
-                android.util.Log.d("RalentiPlayer", "page loads for ${video.id} (held $holdMs ms)")
+                android.util.Log.d("RalentiPlayer", "page loads for ${video.id} (held $holdMs ms, ${SystemClock.uptimeMillis() - lastClosed} ms after the last player closed)")
             web.loadDataWithBaseURL("https://ralenti.app/", playerHtml(video.id, quality.takeIf { it in QUALITIES } ?: "hd1080", subtitles,
                 language.takeIf { Regex("[a-z]{2}").matches(it) } ?: "en",
-                mute = android.util.Log.isLoggable("RalentiMute", android.util.Log.DEBUG)), "text/html", "utf-8", null)
+                mute = android.util.Log.isLoggable("RalentiMute", android.util.Log.DEBUG),
+                cap = smoothCap(smooth, 50).orEmpty()), "text/html", "utf-8", null)
         }
-        if (holdMs > 0) main.postDelayed(load, holdMs) else load.run()
+        // A measuring switch (adb, « setprop log.tag.RalentiHold DEBUG »): a player opened less than 2 s after another one
+        // closed waits for the rest of them (forge, 24 Dec 2026: two starts in ten, opened 1 to 2 s after the last one
+        // closed, were not ready after 9 s on the Philips, as on the stick; to compare ten starts with and without).
+        val wait = if (android.util.Log.isLoggable("RalentiHold", android.util.Log.DEBUG))
+            maxOf(holdMs, 2000 - (SystemClock.uptimeMillis() - lastClosed)).coerceIn(0L, 2000L) else holdMs
+        if (wait > 0) main.postDelayed(load, wait) else load.run()
         onDispose {
+            lastClosed = SystemClock.uptimeMillis()
             main.removeCallbacks(load)
             done = true
             web.removeJavascriptInterface("Ralenti")
@@ -441,7 +448,7 @@ fun PlayerScreen(
                 ccSorted.isEmpty() -> { wantCC = true; js("setCC(true)") }
                 else -> ccSorted.getOrNull(i - 1)?.let { wantCC = true; ccNow = it.id; js("setTrack('${it.id}')") }
             }
-            PILL_Q -> steps.getOrNull(i)?.takeIf { it != wantQ }?.let { manualQ = true; wantQ = it; js("setQ('$it')"); stutter.reset() }
+            PILL_Q -> steps.getOrNull(i)?.takeIf { it != wantQ }?.let { manualQ = true; wantQ = it; js("capQ='';setQ('$it')"); stutter.reset() }
             else -> rates.getOrNull(i)?.let { rate = it; js("setRate($it)"); stutter.reset() }
         }
     }
@@ -865,6 +872,9 @@ internal fun qualityText(want: String, playing: String?): String? {
     }
 }
 
+/** When the last player closed (uptime, ms): see the RalentiHold switch. */
+private var lastClosed = 0L
+
 /** The definition a stuttering 50 or 60 frames-a-second video drops to: YouTube serves 480p at 25 or 30. */
 internal const val SMOOTH_NET = "large"
 
@@ -876,12 +886,13 @@ internal fun above(q: String, cap: String): Boolean = QUALITIES.indexOf(q).let {
 
 /** Where a TV that stuttered before starts a video of [fps] frames a second: 720p at level 1 (in H.264, which the
  *  Philips plays at 50 with 2 to 6 % of its frames lost, against 46 % in VP9 1080p: forge, 23 Dec 2026), 480p at
- *  level 2. Null: as the viewer wishes (any video at 25 or 30: 0.2 % lost in 1080p). */
-internal fun smoothCap(level: Int, fps: Int): String? = if (fps < 50) null else when (level) { 1 -> "hd720"; 2 -> SMOOTH_NET; else -> null }
+ *  level 3. Level 2 is level 1 after one stutter in 720p. Null: as the viewer wishes (any video at 25 or 30: 0.7 % lost in 1080p). */
+internal fun smoothCap(level: Int, fps: Int): String? = if (fps < 50) null else when (level) { 1, 2 -> "hd720"; 3 -> SMOOTH_NET; else -> null }
 
-/** The level kept after a measured stutter: H.264 and 720p first where the chip decodes H.264, else (or if that
- *  stuttered too) 480p. */
-internal fun nextSmooth(level: Int, avc: Boolean): Int = if (level == 0 && avc) 1 else 2
+/** The level kept after a measured stutter: H.264 and 720p first where the chip decodes H.264, else 480p. 720p must
+ *  stutter on two videos before the TV is kept in 480p: the Philips loses 4.8 % there, not far under the 10 % that
+ *  count, and one busy moment (forge's own measuring: 13 %) must not cost it the definition for good. */
+internal fun nextSmooth(level: Int, avc: Boolean): Int = if (level == 0) (if (avc) 1 else 3) else minOf(level + 1, 3)
 
 /** The codecs hidden from YouTube. VP9 is hidden as well where the chip decodes H.264, for a TV that stuttered
  *  ([h264], Prefs.smooth) or by the measuring switch (adb, « setprop log.tag.RalentiH264 DEBUG »: forge's measures of
@@ -926,7 +937,16 @@ private val CONTROLS = """
   // Definition: the page above sends the wish; the best level up to it is fixed on the player.
   // Asked in YouTube's frame, since the iframe API's own setPlaybackQuality no longer does anything.
   var ORDER=['hd2160','hd1440','hd1080','hd720','large','medium','small','tiny'], want=null, done='';
-  var cc=false, lang='', ccDone='', track='';
+  var cc=false, lang='', ccDone='', track='', cap='';
+  // Whether this video has a version at 50 or 60 frames a second, from the player's own answer: known before the
+  // first picture, so a TV that stuttered before starts such a video lower at once, without a change a second later.
+  function fast(mp){
+    try{
+      var r=mp.getPlayerResponse?mp.getPlayerResponse():null, f=r&&r.streamingData&&r.streamingData.adaptiveFormats||[];
+      for(var i=0;i<f.length;i++) if((f[i].fps|0)>=50) return true;
+    }catch(e){}
+    return false;
+  }
   // Subtitles: off unless asked (YouTube may turn them on from its own settings); on, in the
   // viewer's language when the video has it, else in the video's own.
   function tid(x){ return String(x.languageCode||'')+'|'+String(x.kind||''); }
@@ -972,12 +992,14 @@ private val CONTROLS = """
     captions(mp, mp.getVideoData?mp.getVideoData().video_id:'');
     var av=(mp.getAvailableQualityLevels()||[]).filter(function(q){ return ORDER.indexOf(q)>=0; });
     if(!av.length) return;
-    var key=want+'|'+av.join(',')+'|'+(mp.getVideoData?mp.getVideoData().video_id:'');
+    var eff=want;
+    if(cap&&want!=='auto'&&ORDER.indexOf(want)<ORDER.indexOf(cap)&&fast(mp)) eff=cap;
+    var key=eff+'|'+av.join(',')+'|'+(mp.getVideoData?mp.getVideoData().video_id:'');
     if(key!==done){
       done=key;
-      if(want==='auto'){ if(mp.setPlaybackQualityRange) mp.setPlaybackQualityRange('auto','auto'); }
+      if(eff==='auto'){ if(mp.setPlaybackQualityRange) mp.setPlaybackQualityRange('auto','auto'); }
       else {
-        var cap=ORDER.indexOf(want), q=av.filter(function(x){ return ORDER.indexOf(x)>=cap; })[0]||av[av.length-1];
+        var top=ORDER.indexOf(eff), q=av.filter(function(x){ return ORDER.indexOf(x)>=top; })[0]||av[av.length-1];
         if(mp.setPlaybackQualityRange) mp.setPlaybackQualityRange(q,q);
         if(mp.setPlaybackQuality) mp.setPlaybackQuality(q);
       }
@@ -993,7 +1015,7 @@ private val CONTROLS = """
   window.addEventListener('message', function(e){
     var m=e.data;
     if(m&&typeof m.ralentiWant==='string'){
-      if(m.ralentiWant!==want) done='';
+      cap=String(m.ralentiCap||'');
       if(!!m.ralentiCC!==cc||String(m.ralentiTrack||'')!==track) ccDone='';
       want=m.ralentiWant; cc=!!m.ralentiCC; lang=String(m.ralentiLang||''); track=String(m.ralentiTrack||'');
       apply();
@@ -1005,7 +1027,9 @@ private val CONTROLS = """
 /** controls=0: our own controls. rel=0: suggestions from the same channel only. */
 /** [touch]: YouTube's own controls, for a phone; the TV draws its own and drives the player by remote. */
 /** [mute]: for measurements on a TV in a home (the adb switch RalentiMute): the player starts with its sound off. */
-internal fun playerHtml(id: String, quality: String, subtitles: Boolean, lang: String, touch: Boolean = false, mute: Boolean = false) = """
+/** [cap]: the definition a video at 50 or 60 frames a second starts at, at most (Prefs.smooth); "" for none. */
+internal fun playerHtml(id: String, quality: String, subtitles: Boolean, lang: String, touch: Boolean = false, mute: Boolean = false,
+                        cap: String = "") = """
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>html,body{margin:0;background:#000;height:100%;overflow:hidden}#p{width:100vw;height:100vh}</style>
 </head><body><div id="p"></div>
@@ -1037,8 +1061,8 @@ function make(start, cc){
     }});
 }
 setInterval(function(){ if(p&&p.getCurrentTime) Ralenti.time(p.getCurrentTime()||0,p.getDuration()||0); },500);
-var wantQ='$quality', wantCC=$subtitles, wantTrack='', rate=1;
-function tell(){ var f=document.querySelector('iframe'); if(f) f.contentWindow.postMessage({ralentiWant:wantQ, ralentiCC:wantCC, ralentiTrack:wantTrack, ralentiLang:'$lang'},'*'); }
+var wantQ='$quality', wantCC=$subtitles, wantTrack='', rate=1, capQ='$cap';
+function tell(){ var f=document.querySelector('iframe'); if(f) f.contentWindow.postMessage({ralentiWant:wantQ, ralentiCap:capQ, ralentiCC:wantCC, ralentiTrack:wantTrack, ralentiLang:'$lang'},'*'); }
 // Speed: the iframe API's own call. The store edition builds its player again for subtitles: the rate follows.
 function setRate(r){ rate=r; if(p&&p.setPlaybackRate) p.setPlaybackRate(r); }
 function setTrack(id){ wantTrack=id; wantCC=true; tell(); }
