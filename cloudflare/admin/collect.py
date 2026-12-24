@@ -579,6 +579,38 @@ def put(r2: dict, name: str, body: bytes, ctype: str):
     urllib.request.urlopen(urllib.request.Request("https://" + host + path, data=body, method="PUT", headers=headers), timeout=120)
 
 
+# ---------- The roadmap, as soon as it changes ----------
+
+def refresh_roadmap() -> bool:
+    """The page again with the last measures kept and the roadmap as it is now, when the orchestrator's file changed
+    since the page was made (the user, 24 Dec 2026: « j'aimerais que l'admin soit mis à jour de manière plus réactive »).
+    Called every five minutes by passe.py: no measure is asked again, one page is written per change at most. True when
+    a page was sent."""
+    last = KEEP / "last.json"
+    path = next((p for p in ROADMAP if p.exists()), None)
+    cfg = json.loads((CFG / "admin.json").read_text()) if (CFG / "admin.json").exists() else {}
+    if not (path and last.exists() and cfg.get("r2", {}).get("account")):
+        return False
+    data = json.loads(last.read_text())
+    at = dt.datetime.fromtimestamp(path.stat().st_mtime, dt.timezone.utc).isoformat(timespec="seconds")
+    if (data.get("roadmap") or {}).get("updated") == at:
+        return False
+    was, data["roadmap"] = data.get("roadmap") or {}, roadmap(dt.datetime.now(dt.timezone.utc).date())
+    tmp = last.with_suffix(".tmp")
+    if all(was.get(k) == data["roadmap"].get(k) for k in ("intro", "sections", "late")):
+        tmp.write_text(json.dumps(data, ensure_ascii=False))  # the file was touched, not changed (a merge): nothing to send
+        tmp.replace(last)
+        return False
+    html = page(data)
+    r2 = dict(cfg["r2"])
+    r2.setdefault("bucket", "ralenti-admin")
+    put(r2, "index.html", html.encode(), "text/html; charset=utf-8")
+    tmp.write_text(json.dumps(data, ensure_ascii=False))
+    tmp.replace(last)
+    note("roadmap changed at", at, ": page sent,", len(html), "bytes")
+    return True
+
+
 # ---------- Main ----------
 
 def main(argv: list):
@@ -654,6 +686,10 @@ def main(argv: list):
     if not r2.get("account"):  # the account is the zone's own: no need to copy it by hand
         r2["account"] = zone_and_account()[1]
     put(r2, "index.html", html.encode(), "text/html; charset=utf-8")
+    tmp = (KEEP / "last.json").with_suffix(".tmp")  # what the page was made of, for refresh_roadmap(); never leaves the machine
+    tmp.write_text(json.dumps(data, ensure_ascii=False))
+    tmp.chmod(0o600)
+    tmp.replace(KEEP / "last.json")
     note("sent", len(html), "bytes;", len(errors), "source(s) down")
 
 
