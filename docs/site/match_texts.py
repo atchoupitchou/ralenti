@@ -1379,6 +1379,7 @@ CSS_EL = """
 @font-face { font-family: "Fira Sans"; src: url(/assets/fira_sans_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
 html:lang(el) :is(body, .sb, .sb *, footer, .k, .sg h2, .sg-send, button, input, select, textarea, small) { font-family: "Fira Sans", Barlow, system-ui, sans-serif; }
 html:lang(el) :is(h1, h2, h3, .sb-brand span, .r .s, .fc b, details.old summary b, details.nx summary b) { font-family: "Fira Sans Extra Condensed", "Big Shoulders", sans-serif; }
+html:lang(el) :is(.ch3, .res, .g.fg .r .s) { font-family: "Fira Sans", Barlow, system-ui, sans-serif; }
 """
 
 # Greek: months in the genitive after a day (13 Δεκεμβρίου 2026), as Intl writes them.
