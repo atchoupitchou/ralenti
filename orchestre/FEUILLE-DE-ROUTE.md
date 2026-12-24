@@ -18,6 +18,7 @@ Dernière mise à jour : 12 décembre 2026, par l'orchestrateur (t1z).
 |---|---|---|---| --- |
 | Publier la 0.28.0 sur Android TV (site) : lecteur à deux lignes, saccade, départs corrigés (**Q2**) | « Oui pour publier la 0.28.0 ? » (aujourd'hui 0.27.0 ; test.22 renumérotée, signée ici). Recommandation : oui, avis favorable d'ux ; avant le 25/12 18:00, après quoi plus rien ne se vérifie sur les télés. | 24 déc. | demande d'android (t1q (android)), branche lecteur-deux-lignes e1633f09 | Publier la 0.28.0 |
 | Économies R2 : confier thumbs.json stable à android et une liste unique pour les trois tâches de l'admin à web (**Q1**) | « Je confie à android le thumbs.json stable (−5 800 écritures par mois) et à web la liste unique de l'admin (−18 000 à −27 000 par mois) ? » Petits, sans effet pour le lecteur, sans réécriture de pages. Recommandation : oui. | 24 déc. | `perimetre/etudes/2026-12-24-r2-operations.md` (24ecfcd0) | Économies R2, deux petits travaux |
+| Lire dans tes consoles la fin des trois clés qui comptent : jeton GitHub du réveil (Worker feed-trigger), jeton Threads, auteur de la signature des APK (**Q3**) | « Peux-tu lire ces trois dates dans tes consoles et me les donner ? » Sans urgence (rien de daté n'expire avant le 6 déc. 2027), mais le réveil du robot en dépend. Recommandation : oui, avant janvier. | 24 déc. | onglet « Les clés » de l'admin (https://admin.ralenti.app/schema.html#cles) | Fins de trois clés à lire |
 
 ## Sujets en attente (S)
 
