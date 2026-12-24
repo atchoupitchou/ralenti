@@ -236,3 +236,9 @@ Ne sont pas dans ce texte : le chiffre IndexNow, les plans du site et la demande
 - **Dans Bing Webmaster,** l'état de l'accueil dans l'Inspection d'URL.
 - **L'orchestrateur est prévenu** dès que quelque chose change, ou le 30 déc. s'il n'y a pas de
   réponse.
+
+**24 déc. : première lecture de l'accueil.** Cloudflare montre que Bingbot a lu l'accueil (`/`) une fois, le 24 déc. vers 3 h UTC, et que le site a répondu normalement (code 200). C'est sa première vraie page, robots.txt et plans du site mis à part. Il n'a encore lu aucune page de match.
+
+Rien ne relie cette lecture à la demande au support, envoyée la veille : la coïncidence est probable, mais elle n'est pas prouvée. L'Inspection d'URL de l'accueil dans Bing Webmaster n'a pas été relue, et l'indexation n'est pas confirmée.
+
+Le suivi continue : lectures de pages de match dans Cloudflare, réponse du support d'ici le 30 déc.
