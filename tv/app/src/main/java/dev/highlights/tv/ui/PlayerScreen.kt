@@ -333,7 +333,9 @@ fun PlayerScreen(
             android.util.Log.d("RalentiPlayer", "not started after 35 s on ${video.id} (offer shown: $slow)")
         if (!started && !slow) fail(slow = true)
     }
-    LaunchedEffect(Unit) { delay(SLOW_MS); if (!started && !done && (slowOther != null || slowYoutube)) slow = true }
+    // Counted again from the moment the player is ready: on the Fire TV Stick the picture comes 7 to 7.5 s after OK
+    // on an ordinary start, and the line showed for half a second at every start (forge, 24 Dec 2026).
+    LaunchedEffect(ready) { delay(SLOW_MS); if (!started && !done && (slowOther != null || slowYoutube)) slow = true }
 
     // Pause when the TV leaves the app (home button, input switch).
     val lifecycle = LocalLifecycleOwner.current.lifecycle
