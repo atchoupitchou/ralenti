@@ -23,3 +23,9 @@ Pour les autres pages, l'`og:image` (et `twitter:image`) devient la vignette d'u
 - L'accueil, Explorer (`/match/`), `/web` et `/tv` gardent l'affiche de l'appli.
 - Le titre et la description de partage ne changent pas.
 - Le changement part avec la réécriture unique de l'indonésien, pour ne pas ajouter d'écritures R2.
+
+## Langue de la vignette (24 déc., après la première planche de forge)
+
+- Parmi les versions sûres sans score du match choisi : d'abord la langue de la page, puis l'anglais, puis les autres.
+- Si le match choisi n'en a aucune dans la langue de la page ni en anglais, on passe au match suivant de la page qui en a une. Si aucun n'en a, on revient au match choisi, dans la langue qui reste.
+- Les joueurs qui fêtent sont acceptés : la règle est « sans le score ».
