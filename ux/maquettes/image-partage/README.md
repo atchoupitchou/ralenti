@@ -1,0 +1,24 @@
+# Image de partage des pages de compétition, de soirée et d'équipe
+
+Choix de l'utilisateur le 24 déc. 2026 : « A, on suit ta reco ».
+
+Maquette : `index.html` (artefact « Image de partage des pages de compétition »). Dans le dépôt, la maquette garde des liens vers les vignettes, pas les images elles-mêmes.
+
+## La règle (A)
+
+Les pages de match gardent leur image actuelle : la vignette de la meilleure version, sans le score (`docs/site/thumb_score.json`, choix du 20 déc.).
+
+Pour les autres pages, l'`og:image` (et `twitter:image`) devient la vignette d'un match de la page, choisie avec la même règle sans le score :
+
+| Page | Match dont on prend la vignette |
+|---|---|
+| Compétition, journée en cours | le match « À ne pas rater » que la page affiche ; sinon le premier match de la journée qui a une version |
+| Soirée UFC ou MMA | le « résumé long » de la soirée s'il existe, sinon le combat principal, sinon le premier combat qui a une version |
+| Coupe (tour en cours) | le match « À ne pas rater » du tour, sinon le premier match du tour qui a une version |
+| Équipe | le dernier match de l'équipe qui a une version |
+
+- Si aucune version sans score n'existe pour ce match, on prend un autre match de la page. S'il n'y en a aucun, on garde l'affiche de l'appli : on ne montre jamais un score.
+- Une page sans aucune vidéo (une compétition qui commence) garde l'affiche de l'appli `assets/og-<langue>.jpg`.
+- L'accueil, Explorer (`/match/`), `/web` et `/tv` gardent l'affiche de l'appli.
+- Le titre et la description de partage ne changent pas.
+- Le changement part avec la réécriture unique de l'indonésien, pour ne pas ajouter d'écritures R2.
