@@ -947,6 +947,7 @@ button.more{width:100%;background:none;font:600 14px/1.3 inherit;font-family:inh
 <nav class="jump"><a href="#decider">À décider <b>$DEC_N</b></a><a href="#route">Feuille de route <b>$LATE</b><b id="rt-nav"></b></a><a href="#audience">Audience</a><a href="#robot">Robot</a><a href="#conso">Consommation</a><a href="#index">Index <b>$INDEX_NAV</b></a><a href="#etudes">Études <b>$STU_NAV</b></a><a href="#porte">Porte</a><a href="carnet.html">Carnet</a><a href="schema.html">Schéma</a></nav>
 
 <h2 id="decider">À décider <span>$DEC_N sujets t’attendent, le plus ancien depuis $OLDEST</span></h2>
+<p id="rt-wait" class="st" hidden></p>
 $DECIDE
 
 <h2 id="route">Feuille de route <span>tenue par l’orchestrateur · $ROAD_AT</span></h2>
@@ -1026,7 +1027,7 @@ $ERRORS
 (function () {
   var pane = document.getElementById("rt"), done = document.getElementById("rt-done"), nav = document.getElementById("rt-nav");
   if (!pane) return;
-  var threads = {}, open = null, draft = {}, error = "";
+  var threads = {}, open = null, draft = {}, error = "", WAIT = 72e5, asleep = document.getElementById("rt-wait");
   function store(k, v) {
     try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ }
     return null;
@@ -1037,6 +1038,9 @@ $ERRORS
     var d = new Date(iso); if (isNaN(d)) return "";
     var h = d.getHours() + " h " + ("0" + d.getMinutes()).slice(-2);
     try { return short ? h : d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + ", " + h; } catch (e) { return h; }
+  }
+  function day(iso) {  // the hour alone for today, the date with it before
+    return new Date(iso).toDateString() === new Date().toDateString() ? "à " + when(iso, true) : "le " + when(iso);
   }
   function notes(topic) {
     var t = threads[topic], list = t ? t.notes.slice() : [], ids = {};
@@ -1080,6 +1084,15 @@ $ERRORS
       k += fresh(b.getAttribute("data-topic")) && !b.hasAttribute("data-dup") ? fresh(b.getAttribute("data-topic")) : 0;
     });
     nav.textContent = k ? " · " + k + (k > 1 ? " réponses" : " réponse") : "";
+    // What sleeps: the notes handed to the orchestrator that have no answer yet, the oldest first.
+    var wait = [];
+    Object.keys(threads).forEach(function (t) { if (!threads[t].closed) threads[t].notes.forEach(function (n) { if (n.read && !(n.replies || []).length) wait.push(n.at); }); });
+    wait.sort();
+    if (asleep) {
+      asleep.hidden = !wait.length;
+      asleep.className = "st" + (wait.length && Date.now() - Date.parse(wait[0]) > WAIT ? " warn" : "");
+      asleep.textContent = wait.length ? (wait.length > 1 ? wait.length + " de tes notes sont sans réponse de l’orchestre, la plus ancienne écrite " : "Une de tes notes est sans réponse de l’orchestre, écrite ") + day(wait[0]) : "";
+    }
   }
   function render() {
     var b = open, topic = b.getAttribute("data-topic"), t = threads[topic], closed = !!(t && t.closed), list = notes(topic);
@@ -1103,7 +1116,11 @@ $ERRORS
       var m = el("div", "msg me"), h = el("div", "h", "toi · " + when(n.at) + " ");
       h.appendChild(el("span", "tag " + (n.kind === "decision" ? "d" : "r"), n.kind === "decision" ? "décision" : "remarque"));
       m.appendChild(h); m.appendChild(document.createTextNode(n.text)); th.appendChild(m);
-      th.appendChild(n.read ? el("span", "st ok", "✓ lu par l’orchestre · " + when(n.read, true)) : el("span", "st wt", "● envoyé · l’orchestre le reçoit d’ici 5 min"));
+      // Three states (the user, 24 Dec 2026): sent, handed over and still without an answer (amber past two hours), answered.
+      var rep = n.replies || [];
+      th.appendChild(!n.read ? el("span", "st wt", "● envoyé · l’orchestre le reçoit d’ici 5 min")
+        : rep.length ? el("span", "st ok", "✓ répondu · " + day(rep[rep.length - 1].at))
+        : el("span", "st" + (Date.now() - Date.parse(n.read) > WAIT ? " wt" : ""), "✓ remis à l’orchestre · " + day(n.read) + " · sans réponse"));
       (n.replies || []).forEach(function (r) {
         var a = el("div", "msg or"); a.appendChild(el("div", "h", "orchestre · " + when(r.at))); a.appendChild(document.createTextNode(r.text)); th.appendChild(a);
       });
