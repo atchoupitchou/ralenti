@@ -155,6 +155,7 @@ html.light{--f-lit:#257de0;--f-pub:#00866c;--f-rev:#b88400;--f-key:#c8323f;--f-a
 #dessin .hit{fill:none;stroke:transparent;stroke-width:14;cursor:help}
 #dessin .node{cursor:grab;transition:opacity .2s;outline:none;touch-action:none}
 #dessin .node.drag{cursor:grabbing}
+#dessin .node circle{touch-action:none}
 #dessin .node:focus-visible circle.b{stroke:var(--acc);stroke-width:3}
 #dessin .node circle.b{fill:var(--card);stroke:var(--line2);stroke-width:1.5}
 #dessin .node.st-s circle.b{stroke:var(--s);stroke-dasharray:3 3}
@@ -296,6 +297,8 @@ function hands(n){var gg=n.el,st=null,just=false,kb=null;
  function end(ev){if(!st)return;var was=st.on;st=null;gg.classList.remove('drag');
   if(was){just=true;setTimeout(function(){just=false},0);keep();paint();if(sel)panel()}}
  n.undo=function(){if(!st||!st.on)return false;var h=st.had;st=null;gg.classList.remove('drag');if(h)moved[lay()][n.id]=h;else delete moved[lay()][n.id];layNode(n);D.edges.forEach(function(e){if(e.a===n.id||e.b===n.id)layEdge(e)});just=true;setTimeout(function(){just=false},300);keep();paint();if(sel)panel();return true};
+ /* A finger on a bubble never scrolls the page: touch-action on the group alone is not always obeyed (UX, real touch events, 24 Dec 2026). */
+ gg.addEventListener('touchmove',function(ev){ev.preventDefault()},{passive:false});
  gg.addEventListener('pointerup',end);gg.addEventListener('pointercancel',end);
  gg.addEventListener('click',function(){if(just)return;pick(n.id)});
  gg.addEventListener('keydown',function(ev){
