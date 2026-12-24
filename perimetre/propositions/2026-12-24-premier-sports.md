@@ -1,6 +1,6 @@
 # Proposition : Premier Sports, deuxième source du Top 14 et de la Champions Cup (24 déc. 2026)
 
-- **Statut :** à l'étude. Sans engagement : l'utilisateur décide après lecture.
+- **Statut :** acceptée, confiée à android (t1q) le 24 déc. Rien ne s'écrit avant le 7 janv.
 - **Demande :** l'utilisateur, le 24 déc., via l'orchestrateur : « Q2) oui ». Il s'agit d'écrire
   cette proposition, pas encore de la faire.
 
@@ -94,5 +94,12 @@ Pas de nouvel écran ni de nouvelle chaîne de texte.
 
 ## Décision
 
-En attente de l'utilisateur. La question : « je confie Premier Sports à android, et on publie
-dès ton bon, à partir du 7 janv. ? »
+2026-12-24, l'utilisateur, directement, relayé mot pour mot par l'orchestrateur : « Q1) oui »,
+en réponse à « je confie Premier Sports à android, et on publie dès ton bon, à partir du
+7 janv. ? ».
+
+- Confié à android (t1q) le même jour, par l'orchestrateur, avec périmètre en copie.
+- Rien ne s'écrit avant le 7 janv.
+- La publication attend le bon de l'utilisateur : il le redonnera au moment de publier.
+- À vérifier après la première journée pleine : le rapprochement des matchs, et le coût réel en
+  quota.
