@@ -1,5 +1,5 @@
 {
- "_note": "Clé de source du flux -> la vignette montre le score final : true oui, false non, null par hasard ou parfois. Lu le 20 déc. 2026 (perimetre/etudes/2026-12-20-vignettes-score.md).",
+ "_note": "Clé de source du flux -> la vignette montre le score final : true oui, false non, null par hasard ou parfois. Lu le 20 déc. 2026 (perimetre/etudes/2026-12-20-vignettes-score.md). Une clé « source/compétition » l'emporte sur la clé de source pour cette compétition (ajout du 24 déc. : skyde/pokal, vu par forge).",
  "adsports": false,
  "aek": null,
  "aisplay": false,
@@ -89,6 +89,7 @@
  "seriea": false,
  "skweek": true,
  "skyde": false,
+ "skyde/pokal": true,
  "skyfootball": true,
  "skyit": true,
  "skypl": true,
