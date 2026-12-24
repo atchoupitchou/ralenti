@@ -148,3 +148,19 @@ mois, pour 10 millions gratuits. Aucun coût à prévoir tant que le trafic ne d
   suite ; une seule liste pour les trois tâches de l'admin ; les liens entre langues dans les plans de site avant toute nouvelle langue.
 - **À suivre :** la mesure de la journée du 24 (android, 25 déc.), et la consommation
   hebdomadaire du lundi (périmètre), avec alerte à 50 % du million.
+
+## Décision de l'utilisateur (24 déc.)
+
+Mot pour mot : « jusqu'à 3M au total : le but n'est pas de se priver d'écrire si on implémente une
+nouvelle langue ou une nouvelle compétition, ni de retarder de plusieurs jours si les modifications
+sont déjà conséquence. en revanche, faire une réécriture totale pour un changement mineur pourra
+attendre une mise à jour hebdo par exemple. »
+
+Ce que j'en retiens :
+- **Budget de la période en cours :** jusqu'à 3 millions d'écritures au total, soit 9 $ au plus
+  (4,50 $ de plus que ce qui est déjà payé).
+- **Une langue ou une compétition prête ne se retarde pas** pour économiser des écritures.
+- **Un changement mineur qui réécrit tout attend un envoi groupé**, par exemple une fois par semaine.
+- **Le but en temps normal reste inchangé :** être frugal et rester sous un million par mois.
+- Cela assouplit le gel d'android jusqu'au 6 janv. pour les ajouts conséquents. Les publications
+  attendent toujours le bon de l'utilisateur.
