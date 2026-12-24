@@ -21,8 +21,8 @@ android {
         applicationId = "app.ralenti.tv"
         minSdk = 23
         targetSdk = 35
-        versionCode = 120
-        versionName = "0.28.0-test.21"
+        versionCode = 121
+        versionName = "0.28.0-test.22"
         buildConfigField("String", "FEED_URL", "\"$feedUrl\"")
         resourceConfigurations += listOf("en", "fr", "es", "de", "it", "pt", "pt-rBR", "th", "vi", "ja", "nl", "tr", "el", "ar",
             "b+zh+Hant", "zh-rTW", "zh-rHK")  // drop other languages from libraries; Traditional Chinese is ours under its script, the libraries' under its regions

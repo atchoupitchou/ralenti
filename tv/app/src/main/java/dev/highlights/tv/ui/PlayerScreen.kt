@@ -1072,7 +1072,6 @@ internal fun playerHtml(id: String, quality: String, subtitles: Boolean, lang: S
 <style>html,body{margin:0;background:#000;height:100%;overflow:hidden}#p{width:100vw;height:100vh}</style>
 </head><body><div id="p"></div>
 <script>function st(s){ try{ Ralenti.step(s); }catch(e){} } st('page');</script>
-<script src="https://www.youtube.com/iframe_api" onload="st('api loaded')" onerror="st('api error')"></script>
 <script>
 var p;
 function onYouTubeIframeAPIReady(){ st('api ready'); make(0, $subtitles); }
@@ -1122,4 +1121,10 @@ window.addEventListener('message', function(e){
   Ralenti.tracks(String(d.ralentiCCs||''), String(d.ralentiCC||''));
   if(d.ralentiFrames>=0) Ralenti.frames(d.ralentiDrop|0, d.ralentiFrames|0, String(d.ralentiInfo||''));
 });
-</script></body></html>"""
+</script>
+<!-- YouTube's script comes AFTER the block that defines onYouTubeIframeAPIReady: it adds a second script (async,
+     www-widgetapi.js) which calls that function once and never again. Placed before, the second script, quick
+     when cached, sometimes ran first, found no function, and no player ever came: one start in five on the
+     Philips when players followed each other (forge, 24 Dec 2026, reproduced in Chromium). -->
+<script src="https://www.youtube.com/iframe_api" onload="st('api loaded')" onerror="st('api error')"></script>
+</body></html>"""
