@@ -104,7 +104,7 @@ OLD = {
     "tr": ("Ülkende neler açılıyor", "Hakkında", "Yasal bilgiler", "Gizlilik", "Kodu GitHub’da oku", "Beta"),
     "el": ("Τι παίζει στη χώρα σου", "Σχετικά", "Νομικές πληροφορίες", "Απόρρητο", "Διάβασε τον κώδικα στο GitHub", "Beta"),
     "ja": ("あなたの国で見られるもの", "Ralentiについて", "運営者情報", "プライバシー", "GitHubでコードを読む", "Beta"),
-    "id": ("Yang bisa ditonton di negaramu", "Tentang", "Informasi hukum", "Privasi", "Baca kodenya di GitHub", "Beta"),
+    "id": ("Yang tersedia di negaramu", "Tentang", "Informasi hukum", "Privasi", "Baca kodenya di GitHub", "Beta"),
     "zh-Hant": ("你所在的國家看得到什麼", "關於 Ralenti", "法律資訊", "隱私權", "在 GitHub 上閱讀程式碼", "Beta"),
     "th": ("ดูอะไรได้บ้างในประเทศของคุณ", "เกี่ยวกับ", "ข้อมูลทางกฎหมาย", "ความเป็นส่วนตัว", "อ่านโค้ดบน GitHub", "Beta"),
     "vi": ("Xem được gì ở nước bạn", "Giới thiệu", "Thông tin pháp lý", "Quyền riêng tư", "Đọc mã nguồn trên GitHub", "Beta"),
