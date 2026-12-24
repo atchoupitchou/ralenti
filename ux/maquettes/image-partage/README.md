@@ -13,10 +13,11 @@ Pour les autres pages, l'`og:image` (et `twitter:image`) devient la vignette d'u
 | Page | Match dont on prend la vignette |
 |---|---|
 | Compétition, journée en cours | le match « À ne pas rater » que la page affiche ; sinon le premier match de la journée qui a une version |
-| Soirée UFC ou MMA | le « résumé long » de la soirée s'il existe, sinon le combat principal, sinon le premier combat qui a une version |
+| Ligue de MMA (page de la ligue, dernière soirée) | le « résumé long » de la soirée s'il existe, sinon le combat principal, sinon le premier combat qui a une version |
 | Coupe (tour en cours) | le match « À ne pas rater » du tour, sinon le premier match du tour qui a une version |
-| Équipe | le dernier match de l'équipe qui a une version |
 
+- Pages d'équipe : elles gardent leur carte du club (`/equipe/<club>/apercu.jpg`), qui nomme le club (décidé avec android le 24 déc.).
+- Seules les sources étiquetées « sans score » donnent l'image ; « par hasard » ou pas encore lue, jamais.
 - Si aucune version sans score n'existe pour ce match, on prend un autre match de la page. S'il n'y en a aucun, on garde l'affiche de l'appli : on ne montre jamais un score.
 - Une page sans aucune vidéo (une compétition qui commence) garde l'affiche de l'appli `assets/og-<langue>.jpg`.
 - L'accueil, Explorer (`/match/`), `/web` et `/tv` gardent l'affiche de l'appli.
