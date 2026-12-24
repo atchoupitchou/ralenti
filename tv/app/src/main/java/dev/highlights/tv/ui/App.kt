@@ -222,6 +222,8 @@ fun App(vm: AppViewModel) {
                                     Launcher.play(ctx, v.id, "youtube", account = true)
                                 } else vm.updatePrefs { it.copy(stutterOffers = it.stutterOffers + 1) }
                             },
+                            smooth = state.prefs.smooth,
+                            onSmooth = { level -> vm.updatePrefs { it.copy(smooth = level) } },
                             subtitles = state.prefs.subtitles,
                             language = state.prefs.videoLang,
                             onSubtitles = { on -> vm.updatePrefs { it.copy(subtitles = on) } },

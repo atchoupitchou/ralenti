@@ -102,6 +102,14 @@ fun PlayerScreen(
      */
     stutterOffer: Boolean = false,
     onStutter: (Boolean) -> Unit = {},
+    /**
+     * What this TV learnt from a picture that stuttered at 50 or 60 frames a second (Prefs.smooth; the user,
+     * 24 Dec 2026: « Q2) A »): 0 nothing; 1 it asks YouTube for H.264 and plays such a video in 720p at most;
+     * 2 in 480p at most. When the stutter is measured, this video drops to 480p where it is, without loading
+     * again (UX, 23 Dec 2026), the bar says so, and [onSmooth] is given the level to keep for the next ones.
+     */
+    smooth: Int = 0,
+    onSmooth: (Int) -> Unit = {},
     /** Subtitles (Prefs.subtitles), in [language] when the video has it; the remote's CC key toggles them. */
     subtitles: Boolean = false,
     language: String = "en",
@@ -165,6 +173,10 @@ fun PlayerScreen(
     var offer by remember { mutableStateOf(false) }
     val stutterCb by rememberUpdatedState(onStutter)
     val stutterOk by rememberUpdatedState(stutterOffer)
+    val smoothCb by rememberUpdatedState(onSmooth)
+    var manualQ by remember { mutableStateOf(false) }   // the viewer chose a definition for this video: it is theirs
+    var netted by remember { mutableStateOf(false) }    // this video already dropped to the net
+    var note by remember { mutableStateOf<String?>(null) }  // « … passée en 480p » in the bar, for a while
     var wantCC by remember { mutableStateOf(subtitles) }
     // Subtitles: the tracks YouTube gives for this video and the one showing (read in its frame; none in the store
     // edition, whose list is then Off and On). Speed: the rates YouTube gives; each video starts at 1×.
@@ -198,7 +210,7 @@ fun PlayerScreen(
             // Not in the store edition: YouTube's rules forbid changing its player; subtitles then go through
             // the iframe's own parameters, the definition is YouTube's.
             if (!dev.highlights.tv.STORE && WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
-                WebViewCompat.addDocumentStartJavaScript(this, frameScript(codecsForFrame()), YOUTUBE_ORIGINS)
+                WebViewCompat.addDocumentStartJavaScript(this, frameScript(codecsForFrame(h264 = smooth >= 1)), YOUTUBE_ORIGINS)
             }
         }
     }
@@ -251,10 +263,25 @@ fun PlayerScreen(
             /** From YouTube's frame: frames dropped and frames in all since the video began, and what plays ("vp09… 1920x1080@50"). */
             @JavascriptInterface fun frames(dropped: Int, total: Int, info: String) = main.post {
                 if (done || !playing || scrub != null) { stutter.reset(); return@post }
+                val log = android.util.Log.isLoggable("RalentiPlayer", android.util.Log.DEBUG)
+                val fps = fpsOf(info)
+                val now = if (wantQ == "auto") playingQ ?: "auto" else wantQ
+                // A TV that stuttered before: its 50 and 60 frames-a-second videos start lower.
+                val cap = smoothCap(smooth, fps)
+                if (!manualQ && cap != null && above(now, cap)) {
+                    if (log) android.util.Log.d("RalentiPlayer", "smooth level $smooth: $now -> $cap at $fps fps ($info)")
+                    wantQ = cap; js("setQ('$cap')"); stutter.reset()
+                    return@post
+                }
                 val bad = stutter.add(SystemClock.uptimeMillis(), dropped.toLong(), total.toLong())
-                if (android.util.Log.isLoggable("RalentiPlayer", android.util.Log.DEBUG))
-                    android.util.Log.d("RalentiPlayer", "frames dropped=$dropped total=$total stutter=$bad $info")
-                if (bad && !offered && stutterOk) { offered = true; offer = true; stutterCb(false) }
+                if (log) android.util.Log.d("RalentiPlayer", "frames dropped=$dropped total=$total stutter=$bad $info")
+                if (bad && !manualQ && !netted && fps >= 50 && above(now, SMOOTH_NET)) {
+                    // The net: 480p, which YouTube serves at 25 or 30 frames a second, for this video.
+                    val level = nextSmooth(smooth, VideoCodecs.AVC in VideoCodecs.hardware)
+                    if (log) android.util.Log.d("RalentiPlayer", "stutter at $fps fps in $now: net $SMOOTH_NET, level $smooth -> $level")
+                    netted = true; wantQ = SMOOTH_NET; js("setQ('$SMOOTH_NET')"); stutter.reset()
+                    note = qualityLabel(SMOOTH_NET); smoothCb(level)
+                } else if (bad && !offered && stutterOk) { offered = true; offer = true; stutterCb(false) }
             }
         }, "Ralenti")
         // The id goes into the page's JavaScript: never anything but a plain YouTube id (the feed
@@ -408,7 +435,7 @@ fun PlayerScreen(
                 ccSorted.isEmpty() -> { wantCC = true; js("setCC(true)") }
                 else -> ccSorted.getOrNull(i - 1)?.let { wantCC = true; ccNow = it.id; js("setTrack('${it.id}')") }
             }
-            PILL_Q -> steps.getOrNull(i)?.takeIf { it != wantQ }?.let { wantQ = it; js("setQ('$it')"); stutter.reset() }
+            PILL_Q -> steps.getOrNull(i)?.takeIf { it != wantQ }?.let { manualQ = true; wantQ = it; js("setQ('$it')"); stutter.reset() }
             else -> rates.getOrNull(i)?.let { rate = it; js("setRate($it)"); stutter.reset() }
         }
     }
@@ -425,6 +452,7 @@ fun PlayerScreen(
         if (qFocus == 1) { delay(10_000); qFocus = 0 } else if (qFocus == 2) { delay(15_000); qFocus = 0 }
     }
     LaunchedEffect(offer) { if (offer) { delay(15_000); offer = false } }
+    LaunchedEffect(note) { if (note != null) { delay(10_000); note = null } }
 
     Box(
         Modifier
@@ -563,10 +591,10 @@ fun PlayerScreen(
 
         // Paused: no ▶ of ours in the middle, YouTube shows its own (the user, 10 Dec 2026); ours is in the bar.
 
-        AnimatedVisibility(!ended && started && (showControls || !playing || qFocus > 0 || offer), enter = fadeIn(), exit = fadeOut(),
+        AnimatedVisibility(!ended && started && (showControls || !playing || qFocus > 0 || offer || note != null), enter = fadeIn(), exit = fadeOut(),
             modifier = Modifier.align(Alignment.BottomCenter)) {
             Controls(match, source, playing, scrub ?: pos, dur, seeking = scrub != null,
-                pills = pills.map { pillTitle(it) to value(it) }, pillAt = pillAt, qFocus = qFocus, offer = offer,
+                pills = pills.map { pillTitle(it) to value(it) }, pillAt = pillAt, qFocus = qFocus, offer = offer, note = note,
                 versionsList = pills.getOrNull(pillAt) == PILL_LANG)
         }
         // Above the pills, inside our bar's shade: never over YouTube's own row at the bottom.
@@ -705,7 +733,7 @@ private const val UP_NEXT_SECONDS = 8
 
 @Composable
 internal fun Controls(match: Match, source: SourceInfo?, playing: Boolean, pos: Double, dur: Double, seeking: Boolean,
-                     pills: List<Pair<String, String>>, pillAt: Int, qFocus: Int = 0, offer: Boolean = false, versionsList: Boolean = false,
+                     pills: List<Pair<String, String>>, pillAt: Int, qFocus: Int = 0, offer: Boolean = false, note: String? = null, versionsList: Boolean = false,
                      lift: Dp = 52.dp) {
     Column(
         Modifier
@@ -759,6 +787,7 @@ internal fun Controls(match: Match, source: SourceInfo?, playing: Boolean, pos: 
         // Third line: the help, which follows the focus.
         Row {
             if (offer && qFocus == 0) Text(stringResource(R.string.player_stutter), fontSize = 14.sp, color = Accent, fontWeight = FontWeight.SemiBold)
+            else if (note != null && qFocus == 0) Text(stringResource(R.string.player_smoothed, note), fontSize = 14.sp, color = Accent, fontWeight = FontWeight.SemiBold)
             else Text(stringResource(when {
                 qFocus == 1 -> R.string.player_keys_pill
                 qFocus == 2 && versionsList -> R.string.player_keys_versions
@@ -830,12 +859,30 @@ internal fun qualityText(want: String, playing: String?): String? {
     }
 }
 
-/** The codecs hidden from YouTube. A measuring switch, off unless set by adb (« setprop log.tag.RalentiH264 DEBUG »):
- *  VP9 is hidden as well where the chip decodes H.264, to compare the two at 50 frames a second on a TV that drops
- *  half of them (the Philips, forge's measures of 23 Dec 2026; the user remembered that the codec's choice had mattered). */
-internal fun codecsForFrame(): List<String> {
+/** The definition a stuttering 50 or 60 frames-a-second video drops to: YouTube serves 480p at 25 or 30. */
+internal const val SMOOTH_NET = "large"
+
+/** Frames a second of what plays, from YouTube's own line ("avc1.64001f 1280x720@50"); 0 when it does not say. */
+internal fun fpsOf(info: String): Int = Regex("@(\\d{2,3})").find(info)?.groupValues?.get(1)?.toIntOrNull() ?: 0
+
+/** Whether definition [q] is higher than [cap] ("auto" is neither). */
+internal fun above(q: String, cap: String): Boolean = QUALITIES.indexOf(q).let { it >= 1 && it < QUALITIES.indexOf(cap) }
+
+/** Where a TV that stuttered before starts a video of [fps] frames a second: 720p at level 1 (in H.264, which the
+ *  Philips plays at 50 with 2 to 6 % of its frames lost, against 46 % in VP9 1080p: forge, 23 Dec 2026), 480p at
+ *  level 2. Null: as the viewer wishes (any video at 25 or 30: 0.2 % lost in 1080p). */
+internal fun smoothCap(level: Int, fps: Int): String? = if (fps < 50) null else when (level) { 1 -> "hd720"; 2 -> SMOOTH_NET; else -> null }
+
+/** The level kept after a measured stutter: H.264 and 720p first where the chip decodes H.264, else (or if that
+ *  stuttered too) 480p. */
+internal fun nextSmooth(level: Int, avc: Boolean): Int = if (level == 0 && avc) 1 else 2
+
+/** The codecs hidden from YouTube. VP9 is hidden as well where the chip decodes H.264, for a TV that stuttered
+ *  ([h264], Prefs.smooth) or by the measuring switch (adb, « setprop log.tag.RalentiH264 DEBUG »: forge's measures of
+ *  23 Dec 2026 on the Philips; the user remembered that the codec's choice had mattered). */
+internal fun codecsForFrame(h264: Boolean = false): List<String> {
     val avoid = codecsToAvoid(VideoCodecs.hardware)
-    return if (android.util.Log.isLoggable("RalentiH264", android.util.Log.DEBUG) && VideoCodecs.AVC in VideoCodecs.hardware)
+    return if ((h264 || android.util.Log.isLoggable("RalentiH264", android.util.Log.DEBUG)) && VideoCodecs.AVC in VideoCodecs.hardware)
         (avoid + "vp9").distinct() else avoid
 }
 

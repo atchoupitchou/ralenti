@@ -18,6 +18,7 @@ data class Prefs(
     val subtitles: Boolean = false,       // built-in player: YouTube's subtitles
     val keepYoutubeNo: Long = 0,          // when « keep YouTube as the player? » was last answered No (epoch ms): not asked again for 7 days
     val stutterOffers: Int = 0,           // built-in player: times the bar offered YouTube's app for a stuttering picture
+    val smooth: Int = 0,                  // built-in player, after a measured stutter at 50/60 fps: 1 H.264 and 720p for such videos, 2 480p
     val vpnPackage: String? = null,
     val feedUrl: String = BuildConfig.FEED_URL,
     val clubs: Map<String, Set<String>> = emptyMap(),  // league -> clubs shown; no entry = all of them
@@ -63,6 +64,7 @@ class PrefsStore(context: Context) {
             quality = sp.getString("quality", d.quality)!!.takeIf { it in QUALITIES } ?: d.quality,
             subtitles = sp.getBoolean("subtitles", d.subtitles),
             stutterOffers = sp.getInt("stutter_offers", d.stutterOffers),
+            smooth = sp.getInt("smooth", d.smooth).coerceIn(0, 2),
             keepYoutubeNo = sp.getLong("keep_youtube_no", d.keepYoutubeNo),
             // Local for a new install; someone already set up who never chose stays international.
             onlyHere = if (sp.contains("only_here")) sp.getBoolean("only_here", d.onlyHere) else !sp.getBoolean("onboarded", false),
@@ -101,6 +103,7 @@ class PrefsStore(context: Context) {
             .putString("quality", p.quality)
             .putBoolean("subtitles", p.subtitles)
             .putInt("stutter_offers", p.stutterOffers)
+            .putInt("smooth", p.smooth)
             .putLong("keep_youtube_no", p.keepYoutubeNo)
             .putString("vpnPackage", p.vpnPackage)
             .putString("home_country", p.homeCountry)

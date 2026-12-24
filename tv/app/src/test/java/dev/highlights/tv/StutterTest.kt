@@ -1,6 +1,12 @@
 package dev.highlights.tv
 
 import dev.highlights.tv.ui.Stutter
+import dev.highlights.tv.ui.above
+import dev.highlights.tv.ui.fpsOf
+import dev.highlights.tv.ui.nextSmooth
+import dev.highlights.tv.ui.smoothCap
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -36,5 +42,41 @@ class StutterTest {
         val s = Stutter()
         assertFalse(play(s, 30, 0.02))
         assertFalse(play(s, 12, 0.0, from = 31_000))
+    }
+
+    // The user, 24 Dec 2026, « Q2) A »: the player adapts by itself when a 50/60 fps video stutters.
+    @Test fun framesASecondAreReadFromYouTubesLine() {
+        assertEquals(50, fpsOf("vp09.00.41.08 1920x1080@50 / 1920x1080@50"))
+        assertEquals(25, fpsOf("avc1.4d401e 854x480@25"))
+        assertEquals(0, fpsOf(""))
+        assertEquals(0, fpsOf("avc1.64001f 1280x720"))
+    }
+
+    @Test fun aTvThatStutteredStartsItsFastVideosLower() {
+        assertNull(smoothCap(0, 50))
+        assertEquals("hd720", smoothCap(1, 50))
+        assertEquals("hd720", smoothCap(1, 60))
+        assertEquals("large", smoothCap(2, 50))
+        // 25 and 30 frames a second stay as the viewer wishes, whatever the TV learnt
+        assertNull(smoothCap(1, 25))
+        assertNull(smoothCap(2, 30))
+        assertNull(smoothCap(2, 0))
+    }
+
+    @Test fun onlyAHigherDefinitionIsLowered() {
+        assertTrue(above("hd1080", "hd720"))
+        assertTrue(above("hd2160", "large"))
+        assertTrue(above("hd720", "large"))
+        assertFalse(above("hd720", "hd720"))
+        assertFalse(above("large", "hd720"))
+        assertFalse(above("medium", "large"))
+        assertFalse(above("auto", "large"))
+    }
+
+    @Test fun h264FirstThenTheNet() {
+        assertEquals(1, nextSmooth(0, avc = true))
+        assertEquals(2, nextSmooth(0, avc = false))
+        assertEquals(2, nextSmooth(1, avc = true))
+        assertEquals(2, nextSmooth(2, avc = true))
     }
 }

@@ -400,6 +400,7 @@
     <string name="keep_youtube_yes">Sim, YouTube</string>
     <string name="keep_youtube_no">Não, ficar no Ralenti</string>
     <string name="player_stutter_leaves">Aos soluços? ▲ ver no YouTube (sai do Ralenti)</string>
+    <string name="player_smoothed">Estava aos soluços: agora em %1$s neste vídeo</string>
     <string name="player_slow_youtube">Está a demorar? ▲ abre este vídeo no YouTube</string>
     <string name="player_slow_leaves">Está a demorar? ▲ ver no YouTube (sai do Ralenti)</string>
     <string name="end_not_to_miss">A não perder</string>
