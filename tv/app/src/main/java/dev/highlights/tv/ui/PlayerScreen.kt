@@ -225,6 +225,12 @@ fun PlayerScreen(
                 ready = true
                 if (android.util.Log.isLoggable("RalentiPlayer", android.util.Log.DEBUG))
                     android.util.Log.d("RalentiPlayer", "player ready for ${video.id}")
+                // A measuring switch (adb, « setprop log.tag.RalentiRefuse DEBUG »): the first player of a game gives up
+                // as if YouTube had refused it, to try the replacement when no channel refuses that day (forge, 24 Dec 2026).
+                if (holdMs == 0L && android.util.Log.isLoggable("RalentiRefuse", android.util.Log.DEBUG)) {
+                    android.util.Log.d("RalentiPlayer", "refusal played for ${video.id} (RalentiRefuse)")
+                    fail()
+                }
             }
             @JavascriptInterface fun state(s: Int) = main.post {
                 if (done) return@post
