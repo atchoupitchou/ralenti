@@ -184,3 +184,19 @@ Ce dernier point est la clé : c'est lui qui rendra supportable un ajout de lang
 - Un ajout qui crée seulement de nouvelles pages ne coûte que ces pages (par exemple les pages d'une ligue).
 - Toute proposition doit donner ce chiffre.
 - L'objectif « nettement sous 32 000 par jour » est tenu en usage ordinaire (3 360 à 17 000 par jour), mais pas encore lors d'un ajout.
+
+## Le fond est expliqué (24 déc.)
+
+Forge a trouvé la cause des écritures de fond : la ligne « Pays vérifiés le <date> » des pages de match.
+
+- Le robot revérifie chaque vidéo tous les 7 jours. Comme la date affichée change, la page est réécrite dans ses quinze langues, pour cette seule ligne.
+- La preuve, par reconstruction : 5 040 pages calculées contre 5 056 envoyées le 24 déc. à 00 h 30 UTC.
+- Sans correction, toutes les pages seraient réécrites une fois par semaine, soit environ 150 000 écritures par mois, dont 14 000 le 29 déc.
+
+**La correction d'android** (branche date-pays, 6a19ef05, prête, pas en ligne) :
+- la date ne change plus quand la revérification donne la même réponse ;
+- aucune page n'est réécrite à la mise en ligne.
+
+**Ce qu'elle change pour le lecteur :** la date veut désormais dire « depuis quand c'est ainsi », et non plus « dernière vérification ». Reformuler la phrase est renvoyé à l'envoi groupé de janvier, avec l'avis d'ux.
+
+**Ce qu'il manque :** la vérification de forge, puis le oui de l'utilisateur.
