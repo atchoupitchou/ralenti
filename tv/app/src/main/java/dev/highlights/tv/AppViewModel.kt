@@ -175,7 +175,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         refreshJob = viewModelScope.launch {
             _state.update { it.copy(refreshing = true) }
             val result = runCatching { repo.fetch(_state.value.prefs.feedUrl) }
-            lastRefresh = System.currentTimeMillis()
+            // Dated on a success only: a return to the app within 30 s of a failed load tries again (forge).
+            if (result.isSuccess) lastRefresh = System.currentTimeMillis()
             _state.update { s ->
                 result.fold(
                     onSuccess = { f -> withFeed(s, f ?: s.allFeed).copy(refreshing = false, error = null) },
