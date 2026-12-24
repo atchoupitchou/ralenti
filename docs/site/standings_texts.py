@@ -68,7 +68,7 @@ STANDINGS = {
                 ("歐洲冠軍聯賽", "歐冠資格賽", "歐洲聯賽", "歐洲協會聯賽", "附加賽", "降級"),
                 ("十六強", "淘汰賽附加賽", "出局"), "第{n}輪尚未納入"),
     # Indonesian: M, M, S, K (main, menang, seri, kalah), SG (selisih gol), as its sports pages head their tables.
-    "id": ("Klasemen", "setelah pekan ke-{n}", "Klub", ("M", "M", "S", "K"), "SG", "Poin", "Pemuncak: {club}, {pts} poin",
+    "id": ("Klasemen", "setelah pekan ke-{n}", "Klub", ("Main", "M", "S", "K"), "SG", "Poin", "Pemuncak: {club}, {pts} poin",
            "Sumber: {w} (CC BY-SA)", ", diperbarui {d} {m}", "Wikipedia", "Sembunyikan atau tampilkan klasemen",
            ("Liga Champions", "Kualifikasi Liga Champions", "Liga Europa", "Conference League", "Play-off", "Degradasi"),
            ("Babak 16 besar", "Play-off fase gugur", "Tersingkir"), "Pekan ke-{n} belum masuk"),
