@@ -189,7 +189,7 @@
     <string name="update_downloading">Download… %1$d %%</string>
     <string name="update_confirm">Conferma l’installazione nella schermata che si apre. Ralenti si chiude durante l’installazione, riaprilo dopo.</string>
     <string name="update_failed">Aggiornamento non riuscito: %1$s</string>
-    <string name="update_permission">La prima volta Android chiede di permettere a Ralenti di installare app. Attiva l\'interruttore: l\'aggiornamento continua. Se non si apre nulla, torna con Indietro.</string>
+    <string name="update_permission">La prima volta Android chiede di permettere a Ralenti di installare app. Attiva l\'interruttore: l\'aggiornamento continua. Altrimenti, torna con Indietro.</string>
     <string name="update_retry">Riprova</string>
     <string name="update_install">Installa ora</string>
     <string name="update_later">Più tardi</string>

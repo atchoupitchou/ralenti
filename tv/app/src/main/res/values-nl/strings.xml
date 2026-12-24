@@ -188,7 +188,7 @@
     <string name="update_downloading">Downloaden… %1$d %%</string>
     <string name="update_confirm">Bevestig de installatie op het scherm dat opent. Ralenti sluit tijdens de installatie, open het daarna opnieuw.</string>
     <string name="update_failed">Bijwerken mislukt: %1$s</string>
-    <string name="update_permission">De eerste keer vraagt Android of Ralenti apps mag installeren. Zet de schakelaar aan: de update gaat verder. Opent er niets, kom dan terug met Terug.</string>
+    <string name="update_permission">De eerste keer vraagt Android of Ralenti apps mag installeren. Zet de schakelaar aan: de update gaat verder. Zo niet, kom terug met Terug.</string>
     <string name="update_retry">Opnieuw proberen</string>
     <string name="update_install">Nu installeren</string>
     <string name="update_later">Later</string>

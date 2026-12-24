@@ -189,7 +189,7 @@
     <string name="update_downloading">Téléchargement… %1$d %%</string>
     <string name="update_confirm">Confirme l’installation sur l’écran qui s’ouvre. Ralenti se ferme pendant l’installation, rouvre-le ensuite.</string>
     <string name="update_failed">Mise à jour impossible : %1$s</string>
-    <string name="update_permission">La première fois, Android demande d\'autoriser Ralenti à installer des applis. Active l\'interrupteur : la mise à jour reprend. Si rien ne s\'ouvre, reviens avec Retour.</string>
+    <string name="update_permission">La première fois, Android demande d\'autoriser Ralenti à installer des applis. Active l\'interrupteur : la mise à jour reprend. Sinon, reviens avec Retour.</string>
     <string name="update_retry">Réessayer</string>
     <string name="update_install">Installer maintenant</string>
     <string name="update_later">Plus tard</string>

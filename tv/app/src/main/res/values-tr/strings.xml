@@ -188,7 +188,7 @@
     <string name="update_downloading">İndiriliyor… %%%1$d</string>
     <string name="update_confirm">Açılan ekranda kurulumu onayla. Ralenti kurulum sırasında kapanır, sonra yeniden aç.</string>
     <string name="update_failed">Güncellenemedi: %1$s</string>
-    <string name="update_permission">İlk seferde Android, Ralenti\'nin uygulama yüklemesine izin vermeni ister. Anahtarı aç: güncelleme devam eder. Hiçbir şey açılmazsa Geri ile dön.</string>
+    <string name="update_permission">İlk seferde Android, Ralenti\'nin uygulama yüklemesine izin vermeni ister. Anahtarı aç: güncelleme devam eder. Olmazsa Geri ile dön.</string>
     <string name="update_retry">Tekrar dene</string>
     <string name="update_install">Şimdi kur</string>
     <string name="update_later">Sonra</string>

@@ -168,7 +168,7 @@
     <string name="update_downloading">جارٍ التنزيل… %1$d %%</string>
     <string name="update_confirm">أكِّد التثبيت في الشاشة التي تُفتح. يُغلق Ralenti أثناء التثبيت، ثم افتحه من جديد.</string>
     <string name="update_failed">تعذّر التحديث: %1$s</string>
-    <string name="update_permission">في المرة الأولى، يطلب Android السماح لـRalenti بتثبيت التطبيقات. فعّل المفتاح فيكمل التحديث. إذا لم يُفتح شيء، عُد بزر Back.</string>
+    <string name="update_permission">في المرة الأولى، يطلب Android السماح لـRalenti بتثبيت التطبيقات. فعّل المفتاح فيكمل التحديث. وإلا فعُد بزر Back.</string>
     <string name="update_retry">حاول مجددًا</string>
     <string name="update_install">ثبّت الآن</string>
     <string name="update_later">لاحقًا</string>

@@ -188,7 +188,7 @@
     <string name="update_downloading">Λήψη… %1$d %%</string>
     <string name="update_confirm">Επιβεβαίωσε την εγκατάσταση στην οθόνη που ανοίγει. Το Ralenti κλείνει κατά την εγκατάσταση, άνοιξέ το ξανά μετά.</string>
     <string name="update_failed">Η ενημέρωση απέτυχε: %1$s</string>
-    <string name="update_permission">Την πρώτη φορά το Android ζητά να επιτρέψεις στο Ralenti να εγκαθιστά εφαρμογές. Άνοιξε τον διακόπτη: η ενημέρωση συνεχίζει. Αν δεν ανοίξει τίποτα, γύρνα με το Πίσω.</string>
+    <string name="update_permission">Την πρώτη φορά το Android ζητά να επιτρέψεις στο Ralenti να εγκαθιστά εφαρμογές. Άνοιξε τον διακόπτη: η ενημέρωση συνεχίζει. Αλλιώς, γύρνα με το Πίσω.</string>
     <string name="update_retry">Δοκίμασε ξανά</string>
     <string name="update_install">Εγκατάσταση τώρα</string>
     <string name="update_later">Αργότερα</string>
