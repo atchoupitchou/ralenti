@@ -846,7 +846,10 @@ private const val LIST_ROWS = 7
  * [window] ms of steady playback. A start, a seek or a change of definition drops frames of its own:
  * [reset] then, and the first [settle] ms after it do not count.
  */
-internal class Stutter(private val window: Long = 20_000, private val settle: Long = 5_000, private val share: Double = 0.10) {
+internal class Stutter(private val window: Long = 20_000, private val settle: Long = 5_000, private val share: Double = 0.10,
+                       /** A heavy stutter is not left on screen for 20 s (UX, 24 Dec 2026: 48 % lost shows from the first
+                        *  second): [heavy] of the frames lost over the last [quick] ms is enough. */
+                       private val quick: Long = 8_000, private val heavy: Double = 0.30) {
     private val samples = ArrayDeque<Triple<Long, Long, Long>>()
     private var first = -1L
     fun reset() { samples.clear(); first = -1 }
@@ -859,6 +862,8 @@ internal class Stutter(private val window: Long = 20_000, private val settle: Lo
         while (now - samples.first().first > window) samples.removeFirst()
         val (t0, d0, n0) = samples.first()
         val frames = total - n0
+        val (qt, qd, qn) = samples.first { now - it.first <= quick }
+        if (now - qt >= quick * 3 / 4 && total - qn >= 100 && (dropped - qd).toDouble() / (total - qn) >= heavy) return true
         return now - t0 >= window * 3 / 4 && frames >= 200 && (dropped - d0).toDouble() / frames >= share
     }
 }
@@ -940,12 +945,17 @@ private val CONTROLS = """
   var cc=false, lang='', ccDone='', track='', cap='';
   // Whether this video has a version at 50 or 60 frames a second, from the player's own answer: known before the
   // first picture, so a TV that stuttered before starts such a video lower at once, without a change a second later.
+  // When the answer does not say, the video counts as fast: at 25 frames a second 720p shows less than a black
+  // second after the start of every fast video (UX, 24 Dec 2026).
+  var pace='';
   function fast(mp){
+    pace='unknown';
     try{
-      var r=mp.getPlayerResponse?mp.getPlayerResponse():null, f=r&&r.streamingData&&r.streamingData.adaptiveFormats||[];
-      for(var i=0;i<f.length;i++) if((f[i].fps|0)>=50) return true;
+      var r=mp.getPlayerResponse?mp.getPlayerResponse():null, f=r&&r.streamingData&&r.streamingData.adaptiveFormats||[], known=false;
+      for(var i=0;i<f.length;i++){ if(f[i].fps){ known=true; if((f[i].fps|0)>=50){ pace='fast'; return true; } } }
+      if(known){ pace='slow'; return false; }
     }catch(e){}
-    return false;
+    return true;
   }
   // Subtitles: off unless asked (YouTube may turn them on from its own settings); on, in the
   // viewer's language when the video has it, else in the video's own.
@@ -1010,7 +1020,7 @@ private val CONTROLS = """
     var now=cc&&mp.getOption?(mp.getOption('captions','track')||{}):{};
     parent.postMessage({ralentiQ:mp.getPlaybackQuality(), ralentiQs:av, ralentiCCs:tracks(mp),
       ralentiCC:now.languageCode?tid(now):'', ralentiDrop:g?g.droppedVideoFrames:-1,
-      ralentiFrames:g?g.totalVideoFrames:-1, ralentiInfo:info.slice(0,120)}, '*');
+      ralentiFrames:g?g.totalVideoFrames:-1, ralentiInfo:(info.slice(0,100)+(pace?' pace='+pace:''))}, '*');
   }
   window.addEventListener('message', function(e){
     var m=e.data;

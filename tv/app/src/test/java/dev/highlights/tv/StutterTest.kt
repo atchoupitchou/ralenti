@@ -26,7 +26,13 @@ class StutterTest {
 
     @Test fun smoothPlaybackIsNotStutter() = assertFalse(play(Stutter(), 120, 0.01))
     @Test fun aThirdOfTheFramesDroppedIsStutter() = assertTrue(play(Stutter(), 40, 0.33))
-    @Test fun notBeforeEnoughSteadyPlayback() = assertFalse(play(Stutter(), 15, 0.5))
+    // Heavy stutter (UX, 24 Dec 2026): 30 % or more over 8 s is enough, about 13 s after the start.
+    @Test fun notBeforeEnoughSteadyPlayback() = assertFalse(play(Stutter(), 9, 0.5))
+    @Test fun halfTheFramesDroppedIsSeenInThirteenSeconds() = assertTrue(play(Stutter(), 14, 0.48))
+    @Test fun aFifthOfTheFramesDroppedWaitsForTheLongRule() {
+        assertFalse(play(Stutter(), 18, 0.2))
+        assertTrue(play(Stutter(), 30, 0.2))
+    }
 
     @Test fun aBurstAfterASeekDoesNotCount() {
         val s = Stutter()
