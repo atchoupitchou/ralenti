@@ -221,12 +221,15 @@ fun PlayerScreen(
     }
 
     DisposableEffect(Unit) {
+        var retry: Runnable? = null
         web.addJavascriptInterface(object {
-            /** The page's first line of script: it loaded. */
-            @JavascriptInterface fun alive() = main.post {
-                alive = true
+            /** The page's steps on the way to a ready player, for the log: "page", "api loaded", "api error",
+             *  "api ready", "frame made", "frame loaded". YouTube's script that does not come is tried again at once. */
+            @JavascriptInterface fun step(what: String) = main.post {
+                if (what == "page") alive = true
                 if (android.util.Log.isLoggable("RalentiPlayer", android.util.Log.DEBUG))
-                    android.util.Log.d("RalentiPlayer", "page there for ${video.id}")
+                    android.util.Log.d("RalentiPlayer", "step ${what.take(20)} for ${video.id}")
+                if (what == "api error" && !done) retry?.let { main.removeCallbacks(it); main.post(it) }
             }
             @JavascriptInterface fun ready() = main.post {
                 ready = true
@@ -309,20 +312,22 @@ fun PlayerScreen(
                 mute = android.util.Log.isLoggable("RalentiMute", android.util.Log.DEBUG),
                 cap = smoothCap(smooth, 50).orEmpty()), "text/html", "utf-8", null)
         }
-        // A load the WebView loses: three starts in twenty on the Philips, opened right after another player closed,
-        // were not ready after 9 s, and their logs show that the page never began to load, while the next start
-        // worked (forge, 24 Dec 2026; waiting 2 s before loading did not help). The page says it is there with its
-        // first line of script: when it has not after RELOAD_MS, it is loaded again, twice at most.
+        // A player that never becomes ready: about one start in five on the Philips, opened right after another
+        // player closed (forge, 24 Dec 2026: 5 in 20; our page is there within 0.13 s every time, YouTube's player
+        // is not, and waiting 30 s does not bring it, while the next start works; waiting 2 s before loading did
+        // not help). Ready players take 1.3 to 1.7 s there, 2.1 to 2.6 s on the Fire TV Stick: when none is ready
+        // after RELOAD_MS, the page is loaded again, twice at most.
         var tries = 0
         val again = object : Runnable {
             override fun run() {
-                if (alive || done || tries >= 2) return
+                if (ready || done || tries >= 2) return
                 tries++
-                android.util.Log.d("RalentiPlayer", "no page after ${RELOAD_MS * tries} ms for ${video.id}: loaded again ($tries)")
+                android.util.Log.d("RalentiPlayer", "no player after ${RELOAD_MS * tries} ms for ${video.id} (page there: $alive): loaded again ($tries)")
                 load.run()
                 main.postDelayed(this, RELOAD_MS)
             }
         }
+        retry = again
         val first = Runnable { load.run(); main.postDelayed(again, RELOAD_MS) }
         if (holdMs > 0) main.postDelayed(first, holdMs) else first.run()
         onDispose {
@@ -897,8 +902,8 @@ internal fun qualityText(want: String, playing: String?): String? {
     }
 }
 
-/** How long the page may take to show up in the WebView before it is loaded again (it is a string, not a download). */
-internal const val RELOAD_MS = 2_500L
+/** How long YouTube's player may take to be ready before the page is loaded again. */
+internal const val RELOAD_MS = 4_500L
 
 /** When the last player closed (uptime, ms), for the log. */
 private var lastClosed = 0L
@@ -1066,11 +1071,11 @@ internal fun playerHtml(id: String, quality: String, subtitles: Boolean, lang: S
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>html,body{margin:0;background:#000;height:100%;overflow:hidden}#p{width:100vw;height:100vh}</style>
 </head><body><div id="p"></div>
-<script>try{ Ralenti.alive(); }catch(e){}</script>
-<script src="https://www.youtube.com/iframe_api"></script>
+<script>function st(s){ try{ Ralenti.step(s); }catch(e){} } st('page');</script>
+<script src="https://www.youtube.com/iframe_api" onload="st('api loaded')" onerror="st('api error')"></script>
 <script>
 var p;
-function onYouTubeIframeAPIReady(){ make(0, $subtitles); }
+function onYouTubeIframeAPIReady(){ st('api ready'); make(0, $subtitles); }
 // [cc]: the store edition's subtitles, by the iframe's official parameters in the viewer's language; changing
 // them builds the player again where it was (setCC below), since nothing else may reach into YouTube's frame.
 function make(start, cc){
@@ -1093,6 +1098,8 @@ function make(start, cc){
       onStateChange:function(e){ Ralenti.state(e.data); },
       onError:function(e){ Ralenti.error(e.data); }
     }});
+  var f=document.querySelector('iframe');
+  if(f){ st('frame made'); f.addEventListener('load', function(){ st('frame loaded'); }); }
 }
 setInterval(function(){ if(p&&p.getCurrentTime) Ralenti.time(p.getCurrentTime()||0,p.getDuration()||0); },500);
 var wantQ='$quality', wantCC=$subtitles, wantTrack='', rate=1, capQ='$cap';
