@@ -104,6 +104,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Every time the app comes back (from YouTube, from the VPN app...). */
     fun onStart() {
         detectCountry()
+        retries = 0  // a series used up during an outage or the TV's sleep starts again with each return (forge)
         if (System.currentTimeMillis() - lastRefresh > 30_000) refresh()
         // Each return to the app after an hour: Android keeps it in memory, so "reopening" it is a return.
         if (System.currentTimeMillis() - lastUpdateCheck > 3600_000L) checkUpdate()
