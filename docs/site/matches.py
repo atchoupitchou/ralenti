@@ -977,12 +977,20 @@ def page_picture(games: list) -> tuple[str, int, int] | None:
     first of these games that has a video from a source that never writes the score (the user, 24 Dec 2026, to UX's
     « A »: such a link showed the app's poster, a TV screen with another sport's game). Stricter than a match page:
     a thumbnail that may show a score is never taken, the next game is tried, and None leaves the page its own
-    picture. [games]: in the order of preference, None and repeats allowed; a list of videos stands for a game."""
+    picture. [games]: in the order of preference, None and repeats allowed; a list of videos stands for a game.
+    The page's language counts (UX, after a Thai thumbnail on every language's Bundesliga page): in a game, the
+    page's language first, then English, then the others; a game with neither gives way to the next one that has
+    one, and only when none has does the first game give what it has. The order changes, nothing is left out."""
+    mine = L.split("-")[0]
+    tier = lambda v: 0 if (v.get("lang") or "").split("-")[0] == mine else 1 if v.get("lang") == "en" else 2
+    cleans = []
     for g in games:
         videos = g if isinstance(g, list) else (g or {}).get("videos") or []
         clean = [v for v in videos if THUMB_SCORE.get(v.get("src")) is False]
         if clean:
-            return thumbnail(max(clean, key=lambda v: (thumbnail(v["id"])[1], v.get("views") or 0))["id"])
+            cleans.append(clean)
+    for clean in [c for c in cleans if min(map(tier, c)) < 2][:1] or cleans[:1]:
+        return thumbnail(min(clean, key=lambda v: (tier(v), -thumbnail(v["id"])[1], -(v.get("views") or 0)))["id"])
     return None
 
 
@@ -4149,9 +4157,11 @@ def mma_build(league: str, folder: Path, root: Path, urls: list) -> tuple[int, d
                               "videos": b["videos"], "checked": data.get("checked"), "mma": {"night": n, "bout": b}})
     if not any(mma_has(n) for n in nights):
         return 0, None
-    probe_thumbnails([v["id"] for m in games for v in share_candidates(m["videos"])]
-                     # the nights' own videos: the league page's link picture comes from them first (page_picture)
-                     + [v["id"] for n in nights for v in n["videos"] if THUMB_SCORE.get(v.get("src")) is False])
+    # the nights' own videos and every video without a score: the league page's link picture comes from them
+    probe_thumbnails(list(dict.fromkeys(
+        [v["id"] for m in games for v in share_candidates(m["videos"])]
+        + [v["id"] for vs in ([n["videos"] for n in nights] + [m["videos"] for m in games]) for v in vs
+           if THUMB_SCORE.get(v.get("src")) is False])))
     (root / league).mkdir(parents=True, exist_ok=True)
     (root / league / "index.html").write_text(mma_league_page(league, nights), encoding="utf-8")
     urls.append((f"{SITE}{P()}/match/{league}/", data.get("checked")))
@@ -4237,7 +4247,10 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
                     print(f"  {league}/{g['slug']}: mis de côté (une seule version)", file=sys.stderr)
             games.sort(key=lambda gm: gm[1]["date"], reverse=True)
         listed = [g for g, _ in games]
-        probe_thumbnails([v["id"] for _, m in games for v in share_candidates(m["videos"])])
+        # every video without a score too: the league page's link picture picks among them by language (page_picture)
+        probe_thumbnails(list(dict.fromkeys(
+            [v["id"] for _, m in games for v in share_candidates(m["videos"])]
+            + [v["id"] for _, m in games for v in m["videos"] if THUMB_SCORE.get(v.get("src")) is False])))
         cur_file = folder / "current.json"
         current = [nations_named(x) for x in load(cur_file)] if cur_file.exists() else []
         sch_file = folder / "schedule.json"

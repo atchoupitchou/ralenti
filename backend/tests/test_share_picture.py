@@ -60,3 +60,21 @@ def test_a_page_of_games_takes_the_first_game_with_a_thumbnail_without_a_score(m
     assert "/vi/b/" in matches.page_picture([[video("b", "clean")], game])[0]
     assert matches.page_picture([None, scored, {"videos": []}, []]) is None
     assert matches.page_picture([]) is None
+
+
+def test_a_page_of_games_prefers_its_language_then_english(monkeypatch):
+    """UX, 24 Dec 2026: the page's language, then English, then the rest; a game with neither gives way to the next
+    that has one; when none has, the first game gives what it has."""
+    setup(monkeypatch, {"clean": False, "score": True}, {"th": 1280, "de": 480, "en": 480, "tr": 1280})
+    thai = {"videos": [video("th", "clean", lang="th")]}
+    both = {"videos": [video("tr", "clean", lang="tr"), video("en", "clean", lang="en"), video("de", "clean", lang="de")]}
+    monkeypatch.setattr(matches, "L", "de")
+    assert "/vi/de/" in matches.page_picture([thai, both])[0]
+    monkeypatch.setattr(matches, "L", "fr")
+    assert "/vi/en/" in matches.page_picture([thai, both])[0]
+    monkeypatch.setattr(matches, "L", "th")
+    assert "/vi/th/" in matches.page_picture([thai, both])[0]
+    monkeypatch.setattr(matches, "L", "pt-BR")
+    assert "/vi/p/" in matches.page_picture([thai, {"videos": [video("p", "clean", lang="pt")]}])[0]
+    monkeypatch.setattr(matches, "L", "fr")
+    assert "/vi/th/" in matches.page_picture([thai, {"videos": [video("tr", "clean", lang="tr")]}])[0]
