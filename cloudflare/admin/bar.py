@@ -62,6 +62,7 @@ CSS = """
 .nb-t a{display:flex;align-items:center;gap:6px;padding:12px 12px 9px;font-weight:600;font-size:14.5px;line-height:1.2;color:var(--nm);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
 .nb-t a[aria-current]{color:var(--ni);border-color:var(--na)}
 .nb-t svg,.nb-t .sh{display:none}
+.nb-b[data-b=route]{background:var(--nl);color:var(--ni)}
 .nb-b{min-width:18px;padding:0 5px;border-radius:9px;font-size:11px;line-height:18px;text-align:center;background:var(--nr);color:#fff;font-weight:700}
 .nb-s{display:flex;gap:6px;flex-wrap:wrap;padding:12px 0 2px}
 .nb-s a{font-size:13px;font-weight:600;line-height:1.2;padding:6px 12px;border-radius:16px;border:1px solid var(--nl);color:var(--ni);text-decoration:none;background:var(--nc)}

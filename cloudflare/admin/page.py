@@ -723,7 +723,8 @@ def studies(data: dict, today: dt.date) -> tuple:
 def alerts(data: dict, today: dt.date, ghosts, doubles: int, studies_late: int) -> list:
     """What « Aujourd'hui » borrows from the other tabs, one line each with the view it lives in: (text, red?, view,
     its name). A free allowance or a robot's limit shows from half of it (the rule of the consumption watch), red past
-    the whole; then what the index and the studies flag. No new figure: only what the views already show."""
+    the whole; then the confused clubs and the late studies. The index's ghosts are a lasting state, not an alert:
+    they stay in their view (UX, 25 Dec 2026). No new figure: only what the views already show."""
     u, lim, c, out = data.get("usage") or {}, data.get("limits") or {}, data.get("crawler") or {}, []
 
     def share(name: str, value, limit, view: str, where: str, word: str = "de la limite gratuite"):
@@ -752,8 +753,6 @@ def alerts(data: dict, today: dt.date, ghosts, doubles: int, studies_late: int) 
             out.append(("%d passage%s du robot en échec, 7 jours" % (fails, "s" if fails > 1 else ""), False, "chiffres-robot", "Chiffres › Robot"))
     if doubles:
         out.append(("%d club%s confondu%s dans une coupe" % (doubles, "s" if doubles > 1 else "", "s" if doubles > 1 else ""), True, "rouages-index", "Rouages › Index"))
-    if ghosts:
-        out.append(("%d fantôme%s dans l’index" % (ghosts, "s" if ghosts > 1 else ""), False, "rouages-index", "Rouages › Index"))
     if studies_late:
         out.append(("%d étude%s en retard" % (studies_late, "s" if studies_late > 1 else ""), False, "rouages-etudes", "Rouages › Études"))
     return sorted(out, key=lambda x: not x[1])
@@ -777,9 +776,11 @@ def render(data: dict) -> str:
     err = ('<p class="note bad">Sources en panne à cette mise à jour : ' + e(" ; ".join(errors)) + ".</p>") if errors else ""
     local = made.astimezone(PARIS)  # the script below writes the reader's own hour
     al = alerts(data, today, ghosts, dbl, stu_late)
-    waits = dec_n + late_n + len(al)
-    line = ('<p class="vline r"><b>%s.</b> Le reste va bien.</p>' % ("Une chose t’attend" if waits == 1 else "%d choses t’attendent" % waits) if waits
-            else '<p class="vline"><b>Rien ne t’attend.</b> Tout va bien.</p>')
+    # Only a decision waits for the user; what is late or flagged is named after it, lower on the page (UX, 25 Dec 2026).
+    rest = " et ".join(x for x in ("%d retard%s" % (late_n, "s" if late_n > 1 else "") if late_n else "",
+                                   "%d alerte%s" % (len(al), "s" if len(al) > 1 else "") if al else "") if x)
+    line = ('<p class="vline%s"><b>%s.</b> %s</p>' % (" r" if dec_n else "", ("Une décision t’attend" if dec_n == 1 else "%d décisions t’attendent" % dec_n) if dec_n else "Rien ne t’attend",
+                                                    rest[0].upper() + rest[1:] + " plus bas." if rest else ("Le reste va bien." if dec_n else "Tout va bien.")))
     today_html = line + '<p hidden id="rt-wait-p"><a id="rt-wait" class="st" href="#aujourdhui"></a></p>'
     if dec_n:
         today_html += f'<h2 id="decider">À décider <span>{dec_n} sujet{"s" if dec_n > 1 else ""}, le plus ancien depuis {days_s(oldest)}</span></h2>{dec_html}'
@@ -788,7 +789,7 @@ def render(data: dict) -> str:
     if al:
         today_html += ('<h2>Alertes <span>ce que les autres onglets signalent</span></h2><div class="card als">'
                        + "".join(f'<a class="al{" bad" if red else ""}" href="#{view}"><span>{e(text)}</span><b>{e(where)}</b></a>' for text, red, view, where in al) + "</div>")
-    badges = {"aujourdhui": waits, "chiffres": sum(1 for a in al if a[2].startswith("chiffres") and a[1]), "rouages": sum(1 for a in al if a[2].startswith("rouages") and a[1])}
+    badges = {"aujourdhui": dec_n, "chiffres": sum(1 for a in al if a[2].startswith("chiffres") and a[1]), "rouages": sum(1 for a in al if a[2].startswith("rouages") and a[1])}
     return PAGE.replace("$ICONS", ICONS).replace("$MADE_ISO", data["made"]).replace("$MADE", f"{day_s(local.date())}, {local.hour} h {local.minute:02d}") \
         .replace("$DEC_N", str(dec_n)).replace("$OLDEST", days_s(oldest)).replace("$LATE", ("%d en retard" % late_n) if late_n else "à jour") \
         .replace("$FIRST", json.dumps(bar.FIRST)).replace("$OLD", json.dumps(bar.OLD)).replace("$TODAY", today_html).replace("$BADGES", json.dumps(badges)).replace("$BAR_CSS", bar.CSS).replace("$BAR", bar.html("home", "aujourdhui")).replace("$ROADMAP", road_html).replace("$AUDIENCE", audience(data, today)).replace("$ROBOT", robot(data, today)).replace("$CONSO", consumption(data, today)).replace("$DOOR", door(data, today)).replace("$INDEX_SUB", index_sub).replace("$INDEX_NAV", index_nav).replace("$INDEX", index_html) \
