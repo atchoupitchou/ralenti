@@ -645,9 +645,7 @@ def brought(days: dict, net: str, keys: list, match: str = "") -> int:
     return sum(v for k in keys for path, v in ((days.get(k, {}).get("social") or {}).get(net) or {}).items() if match in path)
 
 
-FIGURES = {"permission": "Statistiques de Threads indisponibles : le jeton n’en a pas la permission.",
-           "token": "Statistiques de Threads pas encore lues : il manque le jeton sur notre machine.",
-           "error": "Statistiques de Threads indisponibles : Meta n’a pas répondu à cette mise à jour"}
+FIGURES = {"permission": "Statistiques de Threads indisponibles : le jeton n’en a pas la permission."}
 LEAGUES = {"epl": "Premier League", "laliga": "La Liga", "seriea": "Serie A", "bundesliga": "Bundesliga", "ligue1": "Ligue 1",
            "ucl": "Ligue des champions", "uel": "Ligue Europa", "uecl": "Ligue Conférence", "nba": "NBA"}
 
@@ -670,30 +668,38 @@ def social(data: dict, today: dt.date) -> tuple:
             stop_line = "Threads est arrêté " + when if when else "Threads est arrêté"
             stop_html = (f'<div class="rs-stop"><p><b>{e(stop_line)}.</b> {e(what)} Rien n’est parti depuis.</p>'
                          f'<button type="button" class="rs-b f" id="rs-go" data-stop="{e(stop["raw"])}">Relancer Threads</button></div>')
-        figures = th.get("figures", "token")
+        figures, posted = th.get("figures", ""), th.get("posted") or []
         kpi = lambda v, label, small="": f'<div class="rs-k"><b>{v}</b>{label}{" <i>" + small + "</i>" if small else ""}</div>'
         visits = brought(days, "threads", week)
+        views = [m["views"] for m in posted if m.get("views") is not None]  # only if the robot writes them (shown to all or not: to be checked)
         kpis = ""
         if not figures:
-            fw = th.get("followers_week")
-            kpis += kpi(n(th["followers"]) if th.get("followers") is not None else "–", "abonnés", ("%+d en 7 j" % fw) if fw else "")
-            kpis += kpi(n(th.get("views") or 0), "vues, 7 j") + kpi(n(th.get("actions") or 0), "interactions, 7 j", "j’aime, réponses, reposts, citations")
-        kpis += kpi(n(visits), "visites amenées, 7 j", "1 pour %d vues" % round(th["views"] / visits) if not figures and visits and th.get("views") else "")
+            if views:
+                kpis += kpi(n(sum(views)), "vues, 7 j")
+            kpis += kpi(n(sum(m.get("actions") or 0 for m in posted)), "interactions, 7 j", "j’aime, réponses, reposts, citations")
+        kpis += kpi(n(visits), "visites amenées, 7 j", "1 pour %d vues" % round(sum(views) / visits) if views and visits else "")
         rows = ""
-        for m in th.get("posted") or []:
+        for m in posted:
             at = dt.datetime.fromisoformat(m["at"]).astimezone(PARIS).date()
             num = lambda v: "–" if v is None else n(v)
-            rows += (f'<tr><td>{day_s(at, False)} · {e(m["name"])}</td>' + ("" if figures else f'<td class="n">{num(m.get("views"))}</td><td class="n">{num(m.get("actions"))}</td>')
-                     + f'<td class="n">{n(brought(days, "threads", ever, "/match/" + m["key"])) if "/nba-" not in m["key"] and not m["key"].startswith("nba/") else "–"}</td></tr>')
-        table = ('<div class="tw"><table class="rs-t"><thead><tr><th>Message</th>' + ("" if figures else '<th class="n">vues</th><th class="n">inter.</th>')
-                 + f'<th class="n">visites</th></tr></thead><tbody>{rows}</tbody></table></div>') if rows else '<p class="note">Aucun message publié.</p>'
-        grey = "" if not figures else ('<p class="note">' + FIGURES.get(figures, FIGURES["error"])
-                                       + (" (" + e(th.get("figures_error", "")) + ")." if figures == "error" else "") + "</p>")
+            rows += (f'<tr><td>{day_s(at, False)} · {e(m["name"])}</td>' + ("" if figures else (f'<td class="n">{num(m.get("views"))}</td>' if views else "") + f'<td class="n">{num(m.get("actions"))}</td>')
+                     + f'<td class="n">{n(brought(days, "threads", ever, "/match/" + m["key"])) if not m["key"].startswith("nba/") else "–"}</td></tr>')
+        table = ('<div class="tw"><table class="rs-t"><thead><tr><th>Message</th>' + ("" if figures else ('<th class="n">vues</th>' if views else "") + '<th class="n">inter.</th>')
+                 + f'<th class="n">visites</th></tr></thead><tbody>{rows}</tbody></table></div>') if rows else '<p class="note">Aucun message publié ces 7 derniers jours.</p>'
+        grey = "" if not figures else '<p class="note">' + FIGURES["permission"] + "</p>"
+        fails = th.get("failed") or []
+        if fails:
+            grey += ('<p class="note">%d match%s écarté%s après un refus de Meta, sans arrêter le compte : ' % (len(fails), "s" if len(fails) > 1 else "", "s" if len(fails) > 1 else "")
+                     + e(" ; ".join(f["name"] for f in fails[:6])) + ".</p>")
+        read_at = ""
+        if th.get("figures_at"):
+            t = dt.datetime.fromisoformat(th["figures_at"]).astimezone(PARIS)
+            read_at = " Dernière lecture : %s, %d h %02d." % (day_s(t.date(), False), t.hour, t.minute)
         state = "arrêté" if stop else "actif"
         block = (f'<div class="card"><div class="rs-h"><h3>Threads · @ralenti.app</h3><span class="rs-st {"bad" if stop else "ok"}">{state}</span>'
                  + answer("Réseaux : Threads", "Threads · " + state, ("Arrêt", stop["raw"] if stop else "")) + "</div>"
                  + f'<div class="rs-ks">{kpis}</div>{table}{grey}'
-                 + '<p class="note">' + ("" if figures else "Vues et interactions : lues chez Threads, message par message. ")
+                 + '<p class="note">' + ("" if figures else "Interactions : les compteurs que Threads montre à tous sous chaque message, relevés par le robot toutes les 6 h au plus." + read_at + " ")
                  + "Visites : comptées chez nous, d’après la page d’où vient le visiteur ; un message de NBA ouvre l’appli web, sa visite ne se rattache pas à lui.</p></div>")
     drafts = ""
     for d in x["drafts"]:

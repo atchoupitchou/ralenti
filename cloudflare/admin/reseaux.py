@@ -6,9 +6,8 @@ X à l'avenir », then « oui, ça me va » to UX's mock-up, ux/maquettes/reseau
 What this module reads, for collect.py (every hour) and passe.py (every five minutes, the local files only):
 
     Threads   the robot's own state, threads.json of the public « state » branch: the messages posted, the stop and
-              its reason, the ids of the messages; a message's figures at Meta by its id, when this machine holds a
-              token allowed to read them (~/.config/ralenti/threads.token, read here and never shown: without it the
-              view says so and shows the visits only)
+              its reason, and the counters Threads shows everyone under a message, which the robot reads at Meta and
+              keeps there (the user, 25 Dec 2026, « Q1) A »); this machine holds no Threads token and asks Meta nothing
     X         the drafts UX writes in a private file of this machine (brouillons-x.json), and what the user did with
               each (opened in X, published, not published, set aside), which comes back through the admin's door as
               the roadmap's answers do and is kept beside the drafts (etats-x.json). No API of X: it is paid.
@@ -22,7 +21,6 @@ import os
 import pathlib
 import re
 import urllib.error
-import urllib.parse
 import urllib.request
 
 HOME = pathlib.Path.home()
@@ -30,10 +28,7 @@ TRIAL = pathlib.Path(os.environ["CARNET_ESSAI"]).resolve() if os.environ.get("CA
 DATA = TRIAL / "reseaux" if TRIAL else HOME / ".local/share/ralenti/reseaux"
 DRAFTS = DATA / "brouillons-x.json"   # UX's: {"brouillons": [{"id", "texte", "url", "ecrit"}]}; UX only adds
 STATES = DATA / "etats-x.json"        # ours: {id: {"state": ouvert | publie | non | ecarte, "at": iso}}
-FOLLOWERS = DATA / "abonnes.json"     # {day: followers}, to say « +3 en 7 j »
-TOKEN = HOME / ".config/ralenti/threads.token"
 STATE_URL = "https://raw.githubusercontent.com/atchoupitchou/ralenti/state/threads.json"
-API = "https://graph.threads.net/v1.0"
 NETWORKS = {"threads": ("threads.net", "threads.com"), "x": ("t.co", "x.com", "twitter.com")}
 X_STATES = ("ouvert", "publie", "non", "ecarte")
 X_TOPIC = "reseaux-x-"                # the subject of a draft's state, among the roadmap's answers
@@ -87,8 +82,8 @@ def named(key: str, given: dict) -> str:
     """A message's game as a reader names it (UX, 25 Dec 2026): the name the robot kept with the message when it has
     one; else the two clubs as the public match page writes them, « Liverpool – Tottenham », read once and kept; else
     the key, tidied (the NBA has no match page)."""
-    if isinstance(given.get(key), str) and given[key].strip():
-        return given[key].strip()[:120]
+    if isinstance(given.get(key), str) and given[key].strip():  # the robot's: the clubs, without the league
+        return LEAGUES.get(key.split("/")[0], key.split("/")[0].upper()) + " · " + given[key].strip()[:120]
     kept = read(NAMES, {})
     if key not in kept and not key.startswith("nba/") and re.fullmatch(r"[a-z0-9-]+/[a-z0-9-]+", key):
         try:
@@ -111,24 +106,11 @@ def stop_of(text: str) -> dict:
     return {"raw": text, "day": m.group(1), "hour": "%d h %s" % (int(m.group(2)), m.group(3)), "why": m.group(4), "step": m.group(5), "key": m.group(6)}
 
 
-def api(path: str, token: str, **params) -> dict:
-    url = API + "/" + path + "?" + urllib.parse.urlencode({**params, "access_token": token})
-    return json.load(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "ralenti-admin"}), timeout=30))
-
-
-def values(answer: dict) -> dict:
-    """{metric: number} of an insights answer, whichever of Meta's two shapes it has (a total, or a value per day)."""
-    out = {}
-    for x in answer.get("data") or []:
-        if isinstance(x.get("total_value"), dict):
-            out[x["name"]] = x["total_value"].get("value") or 0
-        else:
-            out[x["name"]] = sum(v.get("value") or 0 for v in x.get("values") or [])
-    return out
-
-
 def threads() -> dict:
-    """The account as the view shows it. « figures » says why a message's figures are missing: "" when they are there."""
+    """The account as the view shows it. A message's figures are the counters Threads shows everyone under it (likes,
+    replies, reposts, quotes; the views only if the robot writes them), which the robot reads at Meta every six hours
+    at most and keeps in its public state (the user, 25 Dec 2026, « Q1) A »): this machine holds no token and asks
+    Meta nothing. « figures »: "" when the robot reads them, « permission » when Meta refused its token."""
     st = json.load(urllib.request.urlopen(urllib.request.Request(STATE_URL, headers={"User-Agent": "ralenti-admin"}), timeout=30))
     given = st.get("names") if isinstance(st.get("names"), dict) else {}
     out = {"posted": [{"key": k, "at": dt.datetime.fromtimestamp(t, dt.timezone.utc).isoformat(timespec="seconds"), "name": named(k, given)}
@@ -137,38 +119,19 @@ def threads() -> dict:
            "last": dt.datetime.fromtimestamp(st["last"], dt.timezone.utc).isoformat(timespec="seconds") if st.get("last") else None}
     if out["stopped"] and out["stopped"].get("key"):
         out["stopped"]["name"] = named(out["stopped"]["key"], given)
-    ids = st.get("ids") or {}
-    if st.get("insights") is False:
-        out["figures"] = "permission"  # the robot asked Meta once: its token may not read the figures
-        return out
-    try:
-        token = TOKEN.read_text().strip()
-    except OSError:
-        token = ""
-    if not token:
-        out["figures"] = "token"  # never tried: this machine holds no token to read them with
-        return out
-    try:
-        since = int((now() - dt.timedelta(days=7)).timestamp())
-        week = values(api("me/threads_insights", token, metric="views,likes,replies,reposts,quotes", since=since, until=int(now().timestamp())))
-        out["views"] = week.get("views")
-        out["actions"] = sum(week.get(k) or 0 for k in ("likes", "replies", "reposts", "quotes"))
-        out["followers"] = values(api("me/threads_insights", token, metric="followers_count")).get("followers_count")
-        for p in out["posted"]:
-            if ids.get(p["key"]):
-                v = values(api(str(ids[p["key"]]) + "/insights", token, metric="views,likes,replies,reposts,quotes"))
-                p["views"], p["actions"] = v.get("views"), sum(v.get(k) or 0 for k in ("likes", "replies", "reposts", "quotes"))
-        out["figures"] = ""
-    except (urllib.error.URLError, ValueError, KeyError, TypeError) as err:
-        out["figures"] = "error"
-        out["figures_error"] = type(err).__name__ + (" %s" % err.code if isinstance(err, urllib.error.HTTPError) else "")  # never the address: it holds the token
-    if out.get("followers") is not None:
-        kept = read(FOLLOWERS, {})
-        kept[now().date().isoformat()] = out["followers"]
-        kept = {d: kept[d] for d in sorted(kept)[-60:]}
-        write(FOLLOWERS, kept)
-        before = [kept[d] for d in sorted(kept) if d <= (now().date() - dt.timedelta(days=7)).isoformat()]
-        out["followers_week"] = out["followers"] - before[-1] if before else None
+    failed = st.get("failed") if isinstance(st.get("failed"), dict) else {}
+    out["failed"] = [{"name": named(k, given), "why": str((v or {}).get("why", ""))[:200]} for k, v in failed.items() if isinstance(v, dict)]
+    figures = st.get("figures") if isinstance(st.get("figures"), dict) else {}
+    out["figures"] = "permission" if st.get("insights") is False else ""
+    if isinstance(st.get("figures_at"), (int, float)):
+        out["figures_at"] = dt.datetime.fromtimestamp(st["figures_at"], dt.timezone.utc).isoformat(timespec="seconds")
+    num = lambda v: v if isinstance(v, int) and not isinstance(v, bool) else None
+    for m in out["posted"]:
+        f = figures.get(m["key"])
+        if isinstance(f, dict):
+            got = [num(f.get(k)) for k in ("likes", "replies", "reposts", "quotes")]
+            m["actions"] = sum(v for v in got if v is not None) if any(v is not None for v in got) else None
+            m["views"] = num(f.get("views"))
     return out
 
 
