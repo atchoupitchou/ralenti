@@ -18,7 +18,7 @@ Dernière mise à jour : 12 décembre 2026, par l'orchestrateur (t1z).
 ## En attente de l'utilisateur
 | Sujet | Ce qu'il faut | Depuis | Détail | Titre |
 |---|---|---|---| --- |
-| Lire dans tes consoles la fin des trois clés qui comptent : jeton GitHub du réveil (Worker feed-trigger), jeton Threads, auteur de la signature des APK (**Q3**) | « Peux-tu lire ces trois dates dans tes consoles et me les donner ? » Sans urgence (rien de daté n'expire avant le 6 déc. 2027), mais le réveil du robot en dépend. Recommandation : oui, avant janvier. | 24 déc. | onglet « Les clés » de l'admin (https://admin.ralenti.app/schema.html#cles) | Fins de trois clés à lire |
+| Lire dans tes consoles la fin des trois clés qui comptent : jeton GitHub du réveil (Worker feed-trigger), jeton Threads, auteur de la signature des APK (**Q3**) | « Peux-tu lire ces trois dates dans tes consoles et me les donner ? » **25 déc., l'utilisateur lit trois jetons GitHub : « debian-vitry » expire le 10 déc. 2027, « cloudflare ralenti » le 7 déc. 2027, « ralenti » le 6 JANV. 2027 (dans 12 jours) ; on ne sait pas lequel est le réveil ni lequel sert aux passages (l'admin dit « passages » = 6 déc. 2027, ce qui ne colle pas avec « ralenti ») : à identifier d'urgence ; non vérifié.** Le réveil du robot en dépend. Recommandation : oui, avant janvier. | 24 déc. | onglet « Les clés » de l'admin (https://admin.ralenti.app/schema.html#cles) | Fins de trois clés à lire |
 
 ## Sujets en attente (S)
 
