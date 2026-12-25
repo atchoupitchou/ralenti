@@ -1,5 +1,7 @@
 # Organisation de l'admin (maquette, 24 déc. 2026)
 
+L'utilisateur, 25 déc. : « Q23 : ok en 5 parties. à l'usage, on verra comment améliorer l'ergonomie de l'admin. » Confiée à web (t17).
+
 La demande de l'utilisateur (24 déc.), relayée par orchestre (t1z) : « revoir la présentation de l'admin, les onglets commence un peu à déborder de partout : ça mérite un effort d'ergonomie et d'organisation ».
 
 `index.html` est la maquette interactive, sans les chiffres de l'admin. Elle propose cinq onglets :
