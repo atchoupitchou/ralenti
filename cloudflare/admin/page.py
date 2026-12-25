@@ -162,7 +162,10 @@ def ask_parts(cell: str) -> dict:
     if m:
         end = SENTENCE.match(flat[m.end():])
         advice = (m.group(1), (end.group(1) if end else flat[m.end():])[:400].strip().rstrip("*").strip())
-    return {"ask": ask.strip("* "), "facts": [], "advice": advice, "rest": text}
+    ask = ask.strip("* ")
+    if ask.startswith("«") and ask.endswith("»") and ask.count("«") == 1:  # the whole question in quotes: without them (UX)
+        ask = ask[1:-1].strip()
+    return {"ask": ask, "facts": [], "advice": advice, "rest": text}
 
 
 def decide(road: dict, today: dt.date) -> tuple:
