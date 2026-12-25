@@ -10,4 +10,4 @@ Artifact : https://claude.ai/artifact/A9DUCvDAH59wZVLoxQWave. Page : `index.html
 - Threads : vues et interactions par message (API Threads, gratuite, permission des statistiques du jeton), abonnés, visites amenées (comptées chez nous).
 - La règle d'arrêt moins cassante est d'android (branche threads-reprise a5851fc4), sa reprise demande son propre oui.
 
-En attente du choix de l'utilisateur ; rien n'est confié à web avant.
+L'utilisateur, 25 déc. (relayé par l'orchestre) : « Q2) oui, ça me va. » Confié à web (t17).
