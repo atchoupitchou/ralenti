@@ -70,11 +70,37 @@ def write(path: pathlib.Path, value):
 
 # ---------- Threads ----------
 
+LEAGUES = {"epl": "Premier League", "laliga": "La Liga", "seriea": "Serie A", "bundesliga": "Bundesliga", "ligue1": "Ligue 1",
+           "ucl": "Ligue des champions", "uel": "Ligue Europa", "uecl": "Ligue Conférence", "nba": "NBA"}
+NAMES = DATA / "noms.json"  # {key: name}, each read once on its public match page
+
+
 def name_of(key: str) -> str:
-    """« epl/2026-12-19-man-city-hull-city » → « EPL · Man City Hull City »: the state file keeps the key alone."""
+    """« epl/2026-12-19-man-city-hull-city » → « Premier League · Man City Hull City »: the state file keeps the key
+    alone, and a key does not say where one club's name ends."""
     league, _, slug = key.partition("/")
     slug = re.sub(r"^(\d{4}-\d{2}-\d{2}-|nba-)|-\d{8}$", "", slug)
-    return league.upper() + " · " + " ".join(w.upper() if league == "nba" and len(w) <= 3 else w.capitalize() for w in slug.split("-") if w)
+    return LEAGUES.get(league, league.upper()) + " · " + " ".join(w.upper() if league == "nba" and len(w) <= 3 else w.capitalize() for w in slug.split("-") if w)
+
+
+def named(key: str, given: dict) -> str:
+    """A message's game as a reader names it (UX, 25 Dec 2026): the name the robot kept with the message when it has
+    one; else the two clubs as the public match page writes them, « Liverpool – Tottenham », read once and kept; else
+    the key, tidied (the NBA has no match page)."""
+    if isinstance(given.get(key), str) and given[key].strip():
+        return given[key].strip()[:120]
+    kept = read(NAMES, {})
+    if key not in kept and not key.startswith("nba/") and re.fullmatch(r"[a-z0-9-]+/[a-z0-9-]+", key):
+        try:
+            html = urllib.request.urlopen(urllib.request.Request("https://ralenti.app/match/" + key + "/", headers={"User-Agent": "ralenti-admin"}), timeout=20).read(20000).decode("utf-8", "replace")
+            m = re.search(r'property="og:title" content="([^",]+ – [^",]+),', html)
+            if m:
+                import html as h
+                kept[key] = LEAGUES.get(key.split("/")[0], key.split("/")[0].upper()) + " · " + h.unescape(m.group(1))
+                write(NAMES, kept)
+        except (urllib.error.URLError, OSError, ValueError):
+            pass  # tried again at the next hour
+    return kept.get(key) or name_of(key)
 
 
 def stop_of(text: str) -> dict:
@@ -104,20 +130,23 @@ def values(answer: dict) -> dict:
 def threads() -> dict:
     """The account as the view shows it. « figures » says why a message's figures are missing: "" when they are there."""
     st = json.load(urllib.request.urlopen(urllib.request.Request(STATE_URL, headers={"User-Agent": "ralenti-admin"}), timeout=30))
-    out = {"posted": [{"key": k, "at": dt.datetime.fromtimestamp(t, dt.timezone.utc).isoformat(timespec="seconds"), "name": name_of(k)}
+    given = st.get("names") if isinstance(st.get("names"), dict) else {}
+    out = {"posted": [{"key": k, "at": dt.datetime.fromtimestamp(t, dt.timezone.utc).isoformat(timespec="seconds"), "name": named(k, given)}
                       for k, t in sorted((st.get("posted") or {}).items(), key=lambda x: -x[1])],
            "stopped": stop_of(st["stopped"]) if st.get("stopped") else None,
            "last": dt.datetime.fromtimestamp(st["last"], dt.timezone.utc).isoformat(timespec="seconds") if st.get("last") else None}
+    if out["stopped"] and out["stopped"].get("key"):
+        out["stopped"]["name"] = named(out["stopped"]["key"], given)
     ids = st.get("ids") or {}
-    if st.get("insights") is not True:
-        out["figures"] = "permission"  # the robot asked Meta once: its token may not read the figures (or has not asked yet)
+    if st.get("insights") is False:
+        out["figures"] = "permission"  # the robot asked Meta once: its token may not read the figures
         return out
     try:
         token = TOKEN.read_text().strip()
     except OSError:
         token = ""
     if not token:
-        out["figures"] = "token"  # the figures are allowed, but this machine holds no token to read them with
+        out["figures"] = "token"  # never tried: this machine holds no token to read them with
         return out
     try:
         since = int((now() - dt.timedelta(days=7)).timestamp())

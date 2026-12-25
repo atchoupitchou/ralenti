@@ -645,8 +645,11 @@ def brought(days: dict, net: str, keys: list, match: str = "") -> int:
     return sum(v for k in keys for path, v in ((days.get(k, {}).get("social") or {}).get(net) or {}).items() if match in path)
 
 
-FIGURES = {"permission": "le jeton n’en a pas la permission.", "token": "cette machine n’a pas de jeton pour les lire.",
-           "error": "Meta n’a pas répondu à cette mise à jour"}
+FIGURES = {"permission": "Statistiques de Threads indisponibles : le jeton n’en a pas la permission.",
+           "token": "Statistiques de Threads pas encore lues : il manque le jeton sur notre machine.",
+           "error": "Statistiques de Threads indisponibles : Meta n’a pas répondu à cette mise à jour"}
+LEAGUES = {"epl": "Premier League", "laliga": "La Liga", "seriea": "Serie A", "bundesliga": "Bundesliga", "ligue1": "Ligue 1",
+           "ucl": "Ligue des champions", "uel": "Ligue Europa", "uecl": "Ligue Conférence", "nba": "NBA"}
 
 
 def social(data: dict, today: dt.date) -> tuple:
@@ -663,11 +666,11 @@ def social(data: dict, today: dt.date) -> tuple:
         stop = th.get("stopped")
         if stop:
             when = "depuis le %s, %s" % (day_s(dt.date.fromisoformat(stop["day"]), False), stop["hour"]) if stop.get("day") else ""
-            what = ("Meta a refusé le message sur %s (%s)." % (name_of(stop["key"]), stop["why"]) if stop.get("key") else stop.get("why") or stop["raw"])
+            what = ("Meta a refusé le message sur %s (%s)." % (stop.get("name") or name_of(stop["key"]), stop["why"]) if stop.get("key") else stop.get("why") or stop["raw"])
             stop_line = "Threads est arrêté " + when if when else "Threads est arrêté"
             stop_html = (f'<div class="rs-stop"><p><b>{e(stop_line)}.</b> {e(what)} Rien n’est parti depuis.</p>'
                          f'<button type="button" class="rs-b f" id="rs-go" data-stop="{e(stop["raw"])}">Relancer Threads</button></div>')
-        figures = th.get("figures", "permission")
+        figures = th.get("figures", "token")
         kpi = lambda v, label, small="": f'<div class="rs-k"><b>{v}</b>{label}{" <i>" + small + "</i>" if small else ""}</div>'
         visits = brought(days, "threads", week)
         kpis = ""
@@ -684,7 +687,7 @@ def social(data: dict, today: dt.date) -> tuple:
                      + f'<td class="n">{n(brought(days, "threads", ever, "/match/" + m["key"])) if "/nba-" not in m["key"] and not m["key"].startswith("nba/") else "–"}</td></tr>')
         table = ('<div class="tw"><table class="rs-t"><thead><tr><th>Message</th>' + ("" if figures else '<th class="n">vues</th><th class="n">inter.</th>')
                  + f'<th class="n">visites</th></tr></thead><tbody>{rows}</tbody></table></div>') if rows else '<p class="note">Aucun message publié.</p>'
-        grey = "" if not figures else ('<p class="note">Statistiques de Threads indisponibles : ' + FIGURES.get(figures, FIGURES["error"])
+        grey = "" if not figures else ('<p class="note">' + FIGURES.get(figures, FIGURES["error"])
                                        + (" (" + e(th.get("figures_error", "")) + ")." if figures == "error" else "") + "</p>")
         state = "arrêté" if stop else "actif"
         block = (f'<div class="card"><div class="rs-h"><h3>Threads · @ralenti.app</h3><span class="rs-st {"bad" if stop else "ok"}">{state}</span>'
@@ -716,7 +719,7 @@ def name_of(key: str) -> str:
     the module that asks the network)."""
     league, _, slug = key.partition("/")
     slug = re.sub(r"^(\d{4}-\d{2}-\d{2}-|nba-)|-\d{8}$", "", slug)
-    return league.upper() + " · " + " ".join(w.upper() if league == "nba" and len(w) <= 3 else w.capitalize() for w in slug.split("-") if w)
+    return LEAGUES.get(league, league.upper()) + " · " + " ".join(w.upper() if league == "nba" and len(w) <= 3 else w.capitalize() for w in slug.split("-") if w)
 
 
 def md_inline(s: str) -> str:
