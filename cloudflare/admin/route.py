@@ -152,6 +152,60 @@ def collect_notes(keys: list = None):
         publish(store)
 
 
+REMIND_AFTER = 2 * 3600  # seconds a note may wait for its answer before the orchestrator is told, once
+LATE = DATA / "echeances.json"  # the late rows already told to the orchestrator
+
+
+def tell(to: str, text: str) -> bool:
+    if carnet.TRIAL:
+        carnet.say("would send to", to, ":", text)
+        return True
+    return subprocess.run([str(carnet.HC), "send", to, text], capture_output=True, timeout=60).returncode == 0
+
+
+def remind():
+    """The admin writes to the orchestrator by itself (the user, 24 Dec 2026, « oui » to « Admin : rappels à
+    l'orchestrateur »): ONE reminder for a note handed over two hours ago and still without an answer, and one message
+    when a roadmap row's date passes. Only this machine's files are written: nothing goes to the store."""
+    store, to, changed = load(), None, False
+    for n in store["notes"]:
+        if not n.get("read") or n.get("replies") or n.get("reminded") or n["topic"] in store["closed"]:
+            continue
+        if (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(n["read"])).total_seconds() < REMIND_AFTER:
+            continue
+        to = to or carnet.orchestrator()
+        if not to:
+            return
+        if tell(to, "route → orchestre : RAPPEL, une seule fois. Une note de l'utilisateur attend ta réponse depuis plus de 2 h"
+                    " (reçue le %s UTC) · sujet « %s » · %s, mot pour mot : « %s » · l'admin l'affiche « sans réponse » · pour lui répondre"
+                    " sous sa note : route repondre %s \"texte\""
+                    % (n["read"][:16].replace("T", " à "), store["titles"].get(n["topic"]) or n["title"] or n["topic"], KINDS[n["kind"]], n["text"], n["id"])):
+            n["reminded"], changed = now(), True
+    if changed:
+        save(store)
+    road = collect.roadmap(dt.date.today())
+    if not road.get("sections"):
+        return
+    late = {"%s|%s" % (page.subject_title(x["row"]), x["due"]): x for x in road["late"]}
+    if not LATE.exists():  # the first pass: the rows late today are known, the admin shows them
+        told = sorted(late)
+    else:
+        told = json.loads(LATE.read_text())
+        new = [k for k in late if k not in told]
+        if new:
+            to = to or carnet.orchestrator()
+            lines = " ; ".join("« %s » (échéance %s, section « %s », qui : %s)" % (page.subject_title(late[k]["row"]), late[k]["due"], late[k]["section"],
+                                                                               late[k]["row"].get("Qui") or late[k]["row"].get("Par") or "?") for k in new)
+            if not (to and tell(to, "route → orchestre : échéance passée dans la feuille de route, dit une seule fois par ligne : %s. L'admin "
+                                    "l'affiche « en retard » ; ferme la ligne, déplace sa date ou relance qui la tient." % lines)):
+                return
+        told = sorted(set(k for k in told if k in late) | set(new))
+        if told == json.loads(LATE.read_text()):
+            return
+    DATA.mkdir(parents=True, exist_ok=True)
+    LATE.write_text(json.dumps(told, ensure_ascii=False, indent=1))
+
+
 def reply(a):
     store = load()
     n = next((x for x in store["notes"] if x["id"] == a.note), None)
