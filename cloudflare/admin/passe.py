@@ -6,7 +6,8 @@ about 860 listings a day, counted by Cloudflare as writes; now 288.
     1. the user's notes on the captures      (carnet.collect)
     2. the user's notes on the roadmap       (route.collect_notes)
     2b. the orchestrator told, once          (route.remind: a note two hours without an answer, a row whose date passed)
-    3. the roadmap, if its file changed      (collect.refresh_roadmap: one page written per change, no measure asked again)
+    3. the roadmap, if its file changed, and the X drafts, if UX added one or the user answered one
+                                             (collect.refresh_roadmap: one page written per change, no measure asked again)
     4. the local mirror                      (miroir.sync, with what 1 to 3 just wrote)
 
 A task that fails does not stop the others; it is tried again at the next pass. No key is printed.

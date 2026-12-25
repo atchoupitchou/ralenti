@@ -37,6 +37,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import reseaux  # noqa: E402  Threads' state and the X drafts, for the « Réseaux » view
+
 HOME = pathlib.Path.home()
 CFG = HOME / ".config/ralenti"
 KEEP = HOME / ".local/share/ralenti/admin"
@@ -234,7 +237,7 @@ def visits(account: str, first: dt.date, last: dt.date) -> dict:
             dimensions{date countryName refererHost requestPath}}}}}""", acct=account, s=day.isoformat(), e=end.isoformat())
         for x in d["viewer"]["accounts"][0]["rumPageloadEventsAdaptiveGroups"]:
             k, v = x["dimensions"], x["sum"]["visits"]
-            t = days.setdefault(k["date"], {"pageviews": 0, "visits": 0, "countries": collections.Counter(), "pages": collections.Counter(), "referrers": collections.Counter()})
+            t = days.setdefault(k["date"], {"pageviews": 0, "visits": 0, "countries": collections.Counter(), "pages": collections.Counter(), "referrers": collections.Counter(), "social": {}})
             t["pageviews"] += x["count"]
             t["visits"] += v
             if v:
@@ -242,6 +245,10 @@ def visits(account: str, first: dt.date, last: dt.date) -> dict:
                 t["pages"][page_kind(k["requestPath"] or "/")] += v
                 ref = (k["refererHost"] or "").lower()
                 t["referrers"]["(direct)" if not ref or ref.endswith(SITE) else ref] += v
+                net = reseaux.network(ref)  # what a network brings, page by page: the « Réseaux » view
+                if net:
+                    by = t["social"].setdefault(net, {})
+                    by[k["requestPath"] or "/"] = by.get(k["requestPath"] or "/", 0) + v
         day = end + dt.timedelta(days=1)
     for t in days.values():
         for name in ("countries", "pages", "referrers"):
@@ -593,21 +600,31 @@ def refresh_roadmap() -> bool:
         return False
     data = json.loads(last.read_text())
     at = dt.datetime.fromtimestamp(path.stat().st_mtime, dt.timezone.utc).isoformat(timespec="seconds")
-    if (data.get("roadmap") or {}).get("updated") == at:
-        return False
-    was, data["roadmap"] = data.get("roadmap") or {}, roadmap(dt.datetime.now(dt.timezone.utc).date())
-    tmp = last.with_suffix(".tmp")
-    if all(was.get(k) == data["roadmap"].get(k) for k in ("intro", "sections", "late")):
-        tmp.write_text(json.dumps(data, ensure_ascii=False))  # the file was touched, not changed (a merge): nothing to send
-        tmp.replace(last)
+    tmp, touched, changed = last.with_suffix(".tmp"), False, []
+    if (data.get("roadmap") or {}).get("updated") != at:
+        was, data["roadmap"] = data.get("roadmap") or {}, roadmap(dt.datetime.now(dt.timezone.utc).date())
+        touched = True  # the file was touched; changed or not (a merge), its hour is kept
+        if not all(was.get(k) == data["roadmap"].get(k) for k in ("intro", "sections", "late")):
+            changed.append("roadmap changed at " + at)
+    # The X drafts and what the user did with them (the « Réseaux » view): this machine's own files, read at each pass.
+    x = reseaux.x_drafts()
+    if x != (data.get("social") or {}).get("x"):
+        data.setdefault("social", {})["x"] = x
+        changed.append("X drafts changed")
+    if not changed:
+        if touched:
+            tmp.write_text(json.dumps(data, ensure_ascii=False))
+            tmp.chmod(0o600)
+            tmp.replace(last)
         return False
     html = page(data)
     r2 = dict(cfg["r2"])
     r2.setdefault("bucket", "ralenti-admin")
     put(r2, "index.html", html.encode(), "text/html; charset=utf-8")
     tmp.write_text(json.dumps(data, ensure_ascii=False))
+    tmp.chmod(0o600)
     tmp.replace(last)
-    note("roadmap changed at", at, ": page sent,", len(html), "bytes")
+    note(" and ".join(changed), ": page sent,", len(html), "bytes")
     return True
 
 
@@ -649,6 +666,8 @@ def main(argv: list):
         for d, t in (attempt("visits", lambda: visits(account, first, today)) or {}).items():
             if d >= fresh or "visits" not in days.get(d, {}):  # older: Cloudflare only has a sample left, the count made in time stays
                 days.setdefault(d, {}).update(t)
+            elif "social" not in days[d]:  # a day counted before the « Réseaux » view: what is left of it, better than nothing
+                days[d]["social"] = t["social"]
         if today.isoformat() in days:
             days[today.isoformat()]["partial"] = True  # the day is not over
         for d in days:
@@ -668,6 +687,7 @@ def main(argv: list):
             "roadmap": attempt("roadmap", lambda: roadmap(today)),
             "index": attempt("index", index),
             "studies": attempt("studies", studies),
+            "social": {"threads": attempt("threads", reseaux.threads), "x": attempt("x drafts", reseaux.x_drafts)},
             "usage": attempt("usage", lambda: usage(ids[1], today, int(cfg.get("billing_day", BILLING_DAY)))) if ids else None,
             "errors": errors}
     attempt("alert", lambda: alert(data, today))
