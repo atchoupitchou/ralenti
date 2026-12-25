@@ -7,5 +7,7 @@ Proposition : numéro Q en pastille, la question d'aujourd'hui en une phrase, tr
 « Répondre » en bouton plein, l'historique plié ; pleine largeur, cartes empilées. Repli de l'admin pour une ligne
 qui ne suit pas la forme. orchestre accepte la règle d'écriture (25 déc.) ; question posée à l'utilisateur sous Q1.
 
+Validée par l'utilisateur le 25 déc. : « Q1) oui, confie à web ». Confiée à web (t17).
+
 Fichiers : index.html, decider-1280.png (clair), decider-390.png (sombre).
 Artefact : https://claude.ai/artifact/1YLUV8XnduuDZp5E2V2aXj
