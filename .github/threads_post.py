@@ -234,6 +234,7 @@ def main() -> int:
     if st.get("stopped") and restart and st["stopped"][:16] < restart:
         print(f"threads: starting again (THREADS_RESTART {restart}); it had stopped at {st['stopped']}")
         st["stopped_before"] = st.pop("stopped")
+        file.write_text(json.dumps(st, ensure_ascii=False, indent=1) + "\n")  # said at once: the admin reads it
     if st.get("stopped"):
         print(f"::warning title=Threads::stopped since {st['stopped']}; nothing sent. Remove « stopped » from "
               "threads.json on the state branch to start again, slower.")

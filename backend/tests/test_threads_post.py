@@ -105,3 +105,19 @@ def test_a_container_in_error_is_not_published(tmp_path, monkeypatch):
         return {"status": "ERROR", "error_message": "FAILED_DOWNLOADING_LINK"} if path == "box" else base(method, path, params)
     st = run(tmp_path, monkeypatch, answers)
     assert sent == [] and "container ERROR" in st["failed"]["epl/a"]["why"] and "stopped" not in st
+
+
+def test_a_lifted_stop_is_written_even_when_nothing_is_ready(tmp_path, monkeypatch):
+    def go(restart):
+        st = {"posted": {}, "stopped": "2026-12-20 15:02: HTTP 400, code -1: Fatal (publish: epl/x)", "insights": True}
+        (tmp_path / "threads.json").write_text(json.dumps(st))
+        (tmp_path / "posts.json").write_text("[]")
+        monkeypatch.setenv("THREADS_ENABLED", "1")
+        monkeypatch.setenv("THREADS_TOKEN", "x")
+        monkeypatch.setenv("THREADS_RESTART", restart)
+        monkeypatch.setattr(sys, "argv", ["threads_post.py", "--posts", str(tmp_path / "posts.json"), "--state", str(tmp_path)])
+        assert tp.main() == 0
+        return json.loads((tmp_path / "threads.json").read_text())
+    assert "stopped" in go("")
+    st = go("2026-12-25 10:58")
+    assert "stopped" not in st and st["stopped_before"].startswith("2026-12-20 15:02")
