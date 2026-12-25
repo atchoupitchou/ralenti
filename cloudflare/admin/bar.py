@@ -18,7 +18,7 @@ TABS = [  # (key, word, short word, icon, views)
     ("route", "Feuille de route", "Route", '<path d="M4 6h10M4 12h16M4 18h7"/><circle cx="18" cy="6" r="2"/>',
      [("objectifs", "Prochains objectifs"), ("termines", "Fils terminés")]),
     ("chiffres", "Chiffres", "Chiffres", '<path d="M5 20V11M12 20V4M19 20v-7"/>',
-     [("audience", "Audience"), ("robot", "Robot"), ("conso", "Consommation"), ("porte", "Porte")]),
+     [("audience", "Audience"), ("robot", "Robot"), ("conso", "Consommation"), ("porte", "Porte"), ("reseaux", "Réseaux")]),
     ("rouages", "Rouages", "Rouages", '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
      [("index", "Index des matchs"), ("schema", "Schéma"), ("etudes", "Études")]),
     ("carnet", "Carnet", "Carnet", '<rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M5 17l5-4 4 3 2-2 3 3"/>', []),

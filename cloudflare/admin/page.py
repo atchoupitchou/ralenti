@@ -13,6 +13,7 @@ import zoneinfo
 import json
 import re
 import unicodedata
+import urllib.parse
 from html import escape as e
 
 import bar  # the one bar of the admin's three pages
@@ -639,6 +640,88 @@ def door(data: dict, today: dt.date) -> str:
             '<p class="note">Un compte seulement : ni adresse IP ni identité demandées ou gardées. Jours en heure UTC.</p>')
 
 
+def brought(days: dict, net: str, keys: list, match: str = "") -> int:
+    """The visits a network brought over these days; `match`: to the pages whose address holds it."""
+    return sum(v for k in keys for path, v in ((days.get(k, {}).get("social") or {}).get(net) or {}).items() if match in path)
+
+
+FIGURES = {"permission": "Statistiques de Threads indisponibles : le jeton n’en a pas la permission.",
+           "token": "Statistiques de Threads pas encore lues : il manque le jeton sur notre machine.",
+           "error": "Statistiques de Threads indisponibles : Meta n’a pas répondu à cette mise à jour"}
+LEAGUES = {"epl": "Premier League", "laliga": "La Liga", "seriea": "Serie A", "bundesliga": "Bundesliga", "ligue1": "Ligue 1",
+           "ucl": "Ligue des champions", "uel": "Ligue Europa", "uecl": "Ligue Conférence", "nba": "NBA"}
+
+
+def social(data: dict, today: dt.date) -> tuple:
+    """(the « Réseaux » view, Threads' stop as a line for « Aujourd'hui » or "", the X drafts to see): UX's mock-up
+    ux/maquettes/reseaux (the user, 25 Dec 2026: « oui, ça me va »). Threads: its state, its figures when Meta gives
+    them, the visits its messages bring. X: the drafts UX wrote, opened in X by a link; no figure of X's own."""
+    so, days = data.get("social") or {}, data.get("days") or {}
+    th, x = so.get("threads"), so.get("x") or {"drafts": [], "published": 0}
+    week, ever = [(today - dt.timedelta(days=i)).isoformat() for i in range(7)], sorted(days)
+    stop_line = stop_html = ""
+    if th is None:
+        block = '<div class="card"><div class="rs-h"><h3>Threads · @ralenti.app</h3></div><div class="note bad">L’état de Threads n’a pas pu être lu à cette mise à jour.</div></div>'
+    else:
+        stop = th.get("stopped")
+        if stop:
+            when = "depuis le %s, %s" % (day_s(dt.date.fromisoformat(stop["day"]), False), stop["hour"]) if stop.get("day") else ""
+            what = ("Meta a refusé le message sur %s (%s)." % (stop.get("name") or name_of(stop["key"]), stop["why"]) if stop.get("key") else stop.get("why") or stop["raw"])
+            stop_line = "Threads est arrêté " + when if when else "Threads est arrêté"
+            stop_html = (f'<div class="rs-stop"><p><b>{e(stop_line)}.</b> {e(what)} Rien n’est parti depuis.</p>'
+                         f'<button type="button" class="rs-b f" id="rs-go" data-stop="{e(stop["raw"])}">Relancer Threads</button></div>')
+        figures = th.get("figures", "token")
+        kpi = lambda v, label, small="": f'<div class="rs-k"><b>{v}</b>{label}{" <i>" + small + "</i>" if small else ""}</div>'
+        visits = brought(days, "threads", week)
+        kpis = ""
+        if not figures:
+            fw = th.get("followers_week")
+            kpis += kpi(n(th["followers"]) if th.get("followers") is not None else "–", "abonnés", ("%+d en 7 j" % fw) if fw else "")
+            kpis += kpi(n(th.get("views") or 0), "vues, 7 j") + kpi(n(th.get("actions") or 0), "interactions, 7 j", "j’aime, réponses, reposts, citations")
+        kpis += kpi(n(visits), "visites amenées, 7 j", "1 pour %d vues" % round(th["views"] / visits) if not figures and visits and th.get("views") else "")
+        rows = ""
+        for m in th.get("posted") or []:
+            at = dt.datetime.fromisoformat(m["at"]).astimezone(PARIS).date()
+            num = lambda v: "–" if v is None else n(v)
+            rows += (f'<tr><td>{day_s(at, False)} · {e(m["name"])}</td>' + ("" if figures else f'<td class="n">{num(m.get("views"))}</td><td class="n">{num(m.get("actions"))}</td>')
+                     + f'<td class="n">{n(brought(days, "threads", ever, "/match/" + m["key"])) if "/nba-" not in m["key"] and not m["key"].startswith("nba/") else "–"}</td></tr>')
+        table = ('<div class="tw"><table class="rs-t"><thead><tr><th>Message</th>' + ("" if figures else '<th class="n">vues</th><th class="n">inter.</th>')
+                 + f'<th class="n">visites</th></tr></thead><tbody>{rows}</tbody></table></div>') if rows else '<p class="note">Aucun message publié.</p>'
+        grey = "" if not figures else ('<p class="note">' + FIGURES.get(figures, FIGURES["error"])
+                                       + (" (" + e(th.get("figures_error", "")) + ")." if figures == "error" else "") + "</p>")
+        state = "arrêté" if stop else "actif"
+        block = (f'<div class="card"><div class="rs-h"><h3>Threads · @ralenti.app</h3><span class="rs-st {"bad" if stop else "ok"}">{state}</span>'
+                 + answer("Réseaux : Threads", "Threads · " + state, ("Arrêt", stop["raw"] if stop else "")) + "</div>"
+                 + f'<div class="rs-ks">{kpis}</div>{table}{grey}'
+                 + '<p class="note">' + ("" if figures else "Vues et interactions : lues chez Threads, message par message. ")
+                 + "Visites : comptées chez nous, d’après la page d’où vient le visiteur ; un message de NBA ouvre l’appli web, sa visite ne se rattache pas à lui.</p></div>")
+    drafts = ""
+    for d in x["drafts"]:
+        intent = "https://x.com/intent/post?" + urllib.parse.urlencode({"text": d["text"], **({"url": d["url"]} if d["url"] else {})}, quote_via=urllib.parse.quote)
+        shown = d["text"] + ("\n" + d["url"].replace("https://", "") if d["url"] else "")
+        drafts += (f'<div class="rs-d" data-id="{e(d["id"])}" data-st="{e(d["state"])}"><pre>{e(shown)}</pre><div class="rs-m">'
+                   f'<span class="{"bad" if d["length"] > 280 else ""}">{d["length"]} / 280</span>'
+                   '<span class="rs-q" hidden>Publié ? <button type="button" class="rs-b f" data-x="publie">Oui</button><button type="button" class="rs-b" data-x="non">Non</button></span>'
+                   f'<span class="rs-a"><a class="rs-b f" href="{e(intent)}" target="_blank" rel="noopener noreferrer">Ouvrir dans X</a>'
+                   '<button type="button" class="rs-b" data-x="ecarte">Écarter</button></span></div><span class="st bad rs-e" hidden></span></div>')
+    k = len(x["drafts"])
+    xblock = ('<div class="card"><div class="rs-h"><h3>X</h3><span class="rs-st">à la main</span></div><div class="rs-ks">'
+              f'<div class="rs-k"><b id="rs-xn">{k}</b>brouillon{"s" if k > 1 else ""} à voir</div><div class="rs-k"><b>{n(x.get("published") or 0)}</b>publiés, 7 j</div>'
+              f'<div class="rs-k"><b>{n(brought(days, "x", week))}</b>visites amenées, 7 j</div></div>'
+              + (drafts or '<p class="note" id="rs-none">Aucun brouillon à voir.</p>')
+              + '<p class="note">« Ouvrir dans X » ouvre X avec le message déjà écrit : c’est toi qui postes, et tu peux le retoucher là-bas. '
+                'Un brouillon jamais ouvert s’efface au bout de 3 jours. Les chiffres propres à X (vues, j’aime) n’y sont pas : il faudrait son API, payante.</p></div>')
+    return f'<div class="rs" id="rs">{stop_html}<div class="rs-cols">{block}{xblock}</div></div>', stop_line, k
+
+
+def name_of(key: str) -> str:
+    """A message's game as the view names it: the state file keeps the key alone (reseaux.name_of, without importing
+    the module that asks the network)."""
+    league, _, slug = key.partition("/")
+    slug = re.sub(r"^(\d{4}-\d{2}-\d{2}-|nba-)|-\d{8}$", "", slug)
+    return LEAGUES.get(league, league.upper()) + " · " + " ".join(w.upper() if league == "nba" and len(w) <= 3 else w.capitalize() for w in slug.split("-") if w)
+
+
 def md_inline(s: str) -> str:
     """One line of a study: escaped first, then **bold**, `code` and [text](https://…) links only."""
     s = e(s)
@@ -720,12 +803,14 @@ def studies(data: dict, today: dt.date) -> tuple:
     return '<div class="grid three etus">' + cards + '<div class="card etu-panel" id="etu-panel"></div></div>', late
 
 
-def alerts(data: dict, today: dt.date, ghosts, doubles: int, studies_late: int) -> list:
+def alerts(data: dict, today: dt.date, ghosts, doubles: int, studies_late: int, stopped: str = "") -> list:
     """What « Aujourd'hui » borrows from the other tabs, one line each with the view it lives in: (text, red?, view,
     its name). A free allowance or a robot's limit shows from half of it (the rule of the consumption watch), red past
     the whole; then the confused clubs and the late studies. The index's ghosts are a lasting state, not an alert:
     they stay in their view (UX, 25 Dec 2026). No new figure: only what the views already show."""
     u, lim, c, out = data.get("usage") or {}, data.get("limits") or {}, data.get("crawler") or {}, []
+    if stopped:  # a network that stopped went five days unseen (20 to 25 Dec 2026): first of the alerts, in red
+        out.append((stopped, True, "chiffres-reseaux", "Chiffres › Réseaux"))
 
     def share(name: str, value, limit, view: str, where: str, word: str = "de la limite gratuite"):
         if value is None or not limit or value / limit < .5:
@@ -775,13 +860,16 @@ def render(data: dict) -> str:
     errors = data.get("errors") or {}
     err = ('<p class="note bad">Sources en panne à cette mise à jour : ' + e(" ; ".join(errors)) + ".</p>") if errors else ""
     local = made.astimezone(PARIS)  # the script below writes the reader's own hour
-    al = alerts(data, today, ghosts, dbl, stu_late)
+    soc_html, soc_stop, soc_drafts = social(data, today)
+    al = alerts(data, today, ghosts, dbl, stu_late, soc_stop)
     # Only a decision waits for the user; what is late or flagged is named after it, lower on the page (UX, 25 Dec 2026).
     rest = " et ".join(x for x in ("%d retard%s" % (late_n, "s" if late_n > 1 else "") if late_n else "",
                                    "%d alerte%s" % (len(al), "s" if len(al) > 1 else "") if al else "") if x)
     line = ('<p class="vline%s"><b>%s.</b> %s</p>' % (" r" if dec_n else "", ("Une décision t’attend" if dec_n == 1 else "%d décisions t’attendent" % dec_n) if dec_n else "Rien ne t’attend",
                                                     rest[0].upper() + rest[1:] + " plus bas." if rest else ("Le reste va bien." if dec_n else "Tout va bien.")))
     today_html = line + '<p hidden id="rt-wait-p"><a id="rt-wait" class="st" href="#aujourdhui"></a></p>'
+    if soc_drafts:  # a neutral line, never a red count (UX)
+        today_html += '<p><a class="st" href="#chiffres-reseaux">%d brouillon%s X à voir</a></p>' % (soc_drafts, "s" if soc_drafts > 1 else "")
     if dec_n:
         today_html += f'<h2 id="decider">À décider <span>{dec_n} sujet{"s" if dec_n > 1 else ""}, le plus ancien depuis {days_s(oldest)}</span></h2>{dec_html}'
     if late_n:
@@ -792,7 +880,7 @@ def render(data: dict) -> str:
     badges = {"aujourdhui": dec_n, "chiffres": sum(1 for a in al if a[2].startswith("chiffres") and a[1]), "rouages": sum(1 for a in al if a[2].startswith("rouages") and a[1])}
     return PAGE.replace("$ICONS", ICONS).replace("$MADE_ISO", data["made"]).replace("$MADE", f"{day_s(local.date())}, {local.hour} h {local.minute:02d}") \
         .replace("$DEC_N", str(dec_n)).replace("$OLDEST", days_s(oldest)).replace("$LATE", ("%d en retard" % late_n) if late_n else "à jour") \
-        .replace("$FIRST", json.dumps(bar.FIRST)).replace("$OLD", json.dumps(bar.OLD)).replace("$TODAY", today_html).replace("$BADGES", json.dumps(badges)).replace("$BAR_CSS", bar.CSS).replace("$BAR", bar.html("home", "aujourdhui")).replace("$ROADMAP", road_html).replace("$AUDIENCE", audience(data, today)).replace("$ROBOT", robot(data, today)).replace("$CONSO", consumption(data, today)).replace("$DOOR", door(data, today)).replace("$INDEX_SUB", index_sub).replace("$INDEX_NAV", index_nav).replace("$INDEX", index_html) \
+        .replace("$FIRST", json.dumps(bar.FIRST)).replace("$OLD", json.dumps(bar.OLD)).replace("$TODAY", today_html).replace("$BADGES", json.dumps(badges)).replace("$BAR_CSS", bar.CSS).replace("$BAR", bar.html("home", "aujourdhui")).replace("$ROADMAP", road_html).replace("$AUDIENCE", audience(data, today)).replace("$ROBOT", robot(data, today)).replace("$CONSO", consumption(data, today)).replace("$DOOR", door(data, today)).replace("$SOCIAL", soc_html).replace("$INDEX_SUB", index_sub).replace("$INDEX_NAV", index_nav).replace("$INDEX", index_html) \
         .replace("$STUDIES", stu_html).replace("$STU_NAV", ("%d en retard" % stu_late) if stu_late else "") \
         .replace("$ERRORS", err).replace("$ROAD_AT", road_at(road))
 
@@ -825,6 +913,30 @@ body{margin:0;font-family:Barlow,system-ui,-apple-system,"Segoe UI",sans-serif}
 .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding-bottom:12px;border-bottom:1px solid #22302a;margin-bottom:6px}
 .maj{color:#9fb0a6;font-size:13px}.maj b{color:#e8efe9;font-weight:600}.maj.stale b{color:#ff8f7a}
 $BAR_CSS
+.rs{color-scheme:dark;--rl:light-dark(#E4E8E0,#22302a);--ri:light-dark(#0E1A14,#e8efe9);--rm:light-dark(#55635B,#9fb0a6);--ra:light-dark(#4A6B00,#b9f100);--rr:light-dark(#B3261E,#ff9d8a);--rrb:light-dark(#FFF3F1,#2a1714);--rg:light-dark(#FCFEFA,#0a1711);color:var(--ri)}
+.light .rs{color-scheme:light}
+.rs-stop{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--rrb);border-radius:9px;padding:10px 13px;margin:0 0 10px;font-size:14.5px}
+.rs-stop p{margin:0;flex:1 1 260px}.rs-stop b{color:var(--rr)}
+.rs-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px;align-items:start}
+.rs-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}.rs-h h3{margin:0;font-size:15px}.rs-h .rp{margin-left:auto}
+.rs-st{font-size:11px;font-weight:700;padding:1px 8px;border-radius:9px;background:var(--rl);color:var(--rm)}
+.rs-st.bad{background:var(--rrb);color:var(--rr)}.rs-st.ok{color:var(--ra)}
+.rs-ks{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:0 0 10px}
+.rs-k{font-size:12px;color:var(--rm)}.rs-k b{display:block;font:700 24px/1.15 "Big Shoulders Display",Barlow,system-ui,sans-serif;color:var(--ri);font-variant-numeric:tabular-nums}
+.rs-k i{font-style:normal;font-size:11px;display:block}
+.rs-t{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.rs-t th,.rs-t td{text-align:left;padding:6px 6px 6px 0;border-top:1px solid var(--rl);vertical-align:top}
+.rs-t th{font-size:12px;color:var(--rm);font-weight:600;border-top:0}.rs-t .n{text-align:right;padding-right:0;padding-left:8px;white-space:nowrap}
+.rs-d{border-top:1px solid var(--rl);padding:10px 0}
+.rs-d pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.45 Barlow,system-ui,sans-serif;margin:0 0 8px;background:var(--rg);border:1px solid var(--rl);border-radius:8px;padding:8px 10px}
+.rs-m{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--rm)}
+.rs-m .bad{color:var(--rr);font-weight:700}
+.rs-a,.rs-q{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.rs-a{margin-left:auto}.rs-q{color:var(--ri);font-weight:600}
+.rs-b{font:700 13px/1.2 Barlow,system-ui,sans-serif;padding:7px 13px;border-radius:16px;border:1px solid var(--rl);color:var(--rm);background:none;cursor:pointer;text-decoration:none;white-space:nowrap}
+.rs-b.f{background:var(--ra);border-color:var(--ra);color:var(--rg)}
+.rs-b:disabled{opacity:.6;cursor:default}
+.rs-b:focus-visible{outline:2px solid var(--ra);outline-offset:2px}
+.rs [hidden]{display:none}
 .top{margin-bottom:0}
 .vw[hidden],.sv[hidden]{display:none}
 .vw>h2:first-child,.sv>h2:first-child{margin-top:18px}
@@ -1044,6 +1156,10 @@ $CONSO
 <h2 id="porte">Porte <span>les tentatives sur admin.ralenti.app</span></h2>
 $DOOR
 </div>
+<div class="sv" data-s="chiffres-reseaux" hidden>
+<h2 id="reseaux">Réseaux <span>ce que nos messages font venir, et ce qui attend d’être publié</span></h2>
+$SOCIAL
+</div>
 </section>
 
 <section class="vw" data-v="rouages" hidden>
@@ -1145,6 +1261,57 @@ $ERRORS
     b.onclick = function () { rows.forEach(function (r) { r.hidden = false; }); b.remove(); };
     (t.parentNode.className === "tw" ? t.parentNode : t).insertAdjacentElement("afterend", b);
   });
+})();
+// The « Réseaux » view. What the user does with an X draft (opened, published, not published, set aside) and the ask to
+// start Threads again go through the same door as an answer on the roadmap (route/note); the browser keeps each tap so
+// the view answers at once, until the page made by our machine says the same.
+(function () {
+  var box = document.getElementById("rs"); if (!box) return;
+  function store(k, v) {
+    try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ }
+    return null;
+  }
+  function post(topic, title, kind, text) {
+    return fetch("route/note", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ topic: topic, title: title, kind: kind, text: text }) })
+      .then(function (r) { if (r.status !== 201) throw new Error("réponse " + r.status); return r.json(); });
+  }
+  var local = store("reseaux.x") || {}, drafts = [].slice.call(box.querySelectorAll(".rs-d")), here = {};
+  function count() {
+    var k = drafts.filter(function (d) { return !d.hidden; }).length, b = document.getElementById("rs-xn");
+    if (b) { b.textContent = k; b.nextSibling.textContent = (k > 1 ? "brouillons" : "brouillon") + " à voir"; }
+  }
+  function apply(d, st) {
+    d.hidden = st === "publie" || st === "ecarte";
+    d.querySelector(".rs-q").hidden = st !== "ouvert";
+  }
+  function act(d, st) {
+    var id = d.getAttribute("data-id"), err = d.querySelector(".rs-e");
+    local[id] = st; store("reseaux.x", local); apply(d, st); count(); err.hidden = true;
+    post("reseaux-x-" + id, "Brouillon X", "remarque", st).catch(function (e) {
+      err.textContent = "Pas enregistré (" + e.message + ") : recharge la page si la porte a expiré."; err.hidden = false; d.hidden = false;
+    });
+  }
+  drafts.forEach(function (d) {
+    var id = d.getAttribute("data-id"), server = d.getAttribute("data-st");
+    here[id] = 1;
+    if (local[id] !== undefined && server === (local[id] === "non" ? "" : local[id])) delete local[id];  // the page caught up
+    apply(d, local[id] !== undefined ? local[id] : server);
+    d.querySelector("a.rs-b").addEventListener("click", function () { act(d, "ouvert"); });  // the link itself opens X in a new tab
+    [].forEach.call(d.querySelectorAll("button[data-x]"), function (b) { b.onclick = function () { act(d, b.getAttribute("data-x")); }; });
+  });
+  Object.keys(local).forEach(function (id) { if (!here[id]) delete local[id]; });  // a draft that left the page
+  store("reseaux.x", local); count();
+  var go = document.getElementById("rs-go");
+  if (go) {
+    var asked = function () { go.disabled = true; go.textContent = "Relance demandée"; };
+    if (store("reseaux.relance") === go.getAttribute("data-stop")) asked();
+    go.onclick = function () {
+      go.disabled = true;
+      post("reseaux-threads", "Réseaux : Threads", "decision", "Relance Threads")
+        .then(function () { store("reseaux.relance", go.getAttribute("data-stop")); asked(); })
+        .catch(function (e) { go.disabled = false; go.textContent = "Relancer Threads · pas envoyé (" + e.message + ")"; });
+    };
+  }
 })();
 // The user's answers on the roadmap (the user, 22 Dec 2026; UX's mock-up ux/maquettes/route-commentaires). One thread
 // per subject. A note is POSTed to the Worker (route/note), collected by our machine within five minutes and handed to

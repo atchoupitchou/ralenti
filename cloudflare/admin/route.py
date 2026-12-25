@@ -37,6 +37,7 @@ for folder in (HERE, HOME / ".local/share/ralenti/carnet/bin", HOME / ".local/sh
 import carnet  # noqa: E402  the bucket, the trial mode (CARNET_ESSAI), the orchestrator's address
 import collect  # noqa: E402  the roadmap, as the admin page reads it
 import page  # noqa: E402  a subject's title, as the admin page writes it
+import reseaux  # noqa: E402  what the user did with an X draft comes through the same door
 
 DATA = carnet.TRIAL / "data" if carnet.TRIAL else HOME / ".local/share/ralenti/route"
 STORE = DATA / "route.json"
@@ -115,6 +116,9 @@ def collect_notes(keys: list = None):
         ok = (isinstance(n, dict) and re.fullmatch(r"r[0-9a-z-]{6,40}", str(n.get("id", "")))
               and re.fullmatch(r"[a-z0-9-]{1,80}", str(n.get("topic", ""))) and n.get("kind") in KINDS
               and isinstance(n.get("text"), str) and 0 < len(n["text"]) <= 2000)
+        if ok and reseaux.x_note(n["topic"], n["text"], str(n.get("at", ""))):
+            carnet.s3(r2, "DELETE", key)  # a tap on an X draft (opened, published, set aside): kept beside the drafts, not a note
+            continue
         if ok and n["id"] not in known:
             store["notes"].append({"id": n["id"], "topic": n["topic"], "title": str(n.get("title", ""))[:200], "kind": n["kind"],
                                    "text": n["text"], "at": str(n.get("at", "")), "replies": [], "sent": False})
@@ -129,6 +133,8 @@ def collect_notes(keys: list = None):
             if topic in live:
                 changed |= store["closed"].pop(topic, None) is not None or store["titles"].get(topic) != live[topic]
                 store["titles"][topic] = live[topic]
+            elif topic.startswith("reseaux-"):
+                pass  # the « Réseaux » view's own thread: not a roadmap row, and never closed
             elif topic not in store["closed"]:
                 store["closed"][topic] = today.isoformat()
                 changed = True
@@ -140,7 +146,7 @@ def collect_notes(keys: list = None):
         if not to:
             carnet.say("route: the orchestrator's terminal was not found; the notes wait")
             break
-        text = describe(n, store["titles"].get(n["topic"]) or n["title"] or n["topic"], live is None or n["topic"] in live)
+        text = describe(n, store["titles"].get(n["topic"]) or n["title"] or n["topic"], live is None or n["topic"] in live or n["topic"].startswith("reseaux-"))
         if carnet.TRIAL:
             carnet.say("would send to", to, ":", text)
         elif subprocess.run([str(carnet.HC), "send", to, text], capture_output=True, timeout=60).returncode != 0:
