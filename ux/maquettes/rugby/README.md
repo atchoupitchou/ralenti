@@ -1,4 +1,6 @@
-# Page de match de rugby : maquette (24 déc. 2026)
+# Page de match de rugby : maquette (24 déc. 2026, validée le 25 déc.)
+
+L'utilisateur, 25 déc. : « q25) je valide ta maquette pour le rugby. »
 
 Demande d'android (t1q) : « peux-tu préparer la page de match de rugby (score en points, essais ?) ».
 Base : la page de match de foot en ligne (même gabarit, même CSS), avec un vrai match de Champions Cup :
