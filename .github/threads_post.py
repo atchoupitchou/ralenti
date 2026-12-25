@@ -46,6 +46,8 @@ NIGHT = (23, 8)         # no message from 23:00 to 8:00, Paris
 WAIT = 5 * 3600         # without an official version: 3 h after the end (kick-off + ~2 h)
 WINDOW = 30 * 3600      # a game older than that is not announced any more
 TRIES = 2               # a game whose message Threads refused is tried once more, then left
+FIGURES = ("likes", "replies", "reposts", "quotes")  # what anyone sees under a message
+FIGURES_EVERY = 6 * 3600  # between two readings of them
 ROW = 3                 # that many games refused in a row: the account stops, someone must look
 RENEW = 30 * 86400
 # The NBA (the user, 16 Dec 2026: « post about spurs and top 4-seed game only »): the Spurs' games, and the games
@@ -227,6 +229,21 @@ def main() -> int:
             pass
         if "insights" in st:
             file.write_text(json.dumps(st, ensure_ascii=False, indent=1) + "\n")
+    if live and st.get("insights") and st.get("ids") and now - st.get("figures_at", 0) > FIGURES_EVERY:
+        # What Threads shows to anyone under each of our messages, for the admin's « Réseaux » view (the user,
+        # 25 Dec 2026: « Q1) A »): likes, replies, reposts, quotes. Never the account's own figures (followers,
+        # views), nor the views of a message as long as nobody checked that Threads shows them to all.
+        tok, figures = token(a.state, st, now, live), st.setdefault("figures", {})
+        for key, tid in st["ids"].items():
+            try:
+                got = call("GET", f"{tid}/insights", metric=",".join(FIGURES), access_token=tok).get("data") or []
+                read = {m["name"]: (m.get("values") or [m.get("total_value") or {}])[0].get("value") for m in got}
+                figures[key] = {**{k: read[k] for k in FIGURES if isinstance(read.get(k), int)}, "t": int(now)}
+            except (ThreadsError, urllib.error.URLError, KeyError, IndexError, TypeError, AttributeError) as e:
+                print(f"threads: figures of {key} not read: {e}")
+        st["figures"] = {k: f for k, f in figures.items() if k in st["ids"]}
+        st["figures_at"] = now
+        file.write_text(json.dumps(st, ensure_ascii=False, indent=1) + "\n")
     # A stop someone has looked at: THREADS_RESTART (the workflow) holds a Paris date and hour, « 2026-12-20 14:00 »;
     # a stop older than it is lifted, once, since the next stop will be newer (the user, 20 Dec 2026: « relance
     # Threads pour un essai »).
@@ -299,7 +316,8 @@ def main() -> int:
                 if attempt == 2 or e.status < 500 and "not ready" not in str(e).lower():
                     raise
         st["posted"][key] = now
-        st.setdefault("ids", {})[key] = done.get("id")  # the admin reads a message's figures by it
+        st.setdefault("ids", {})[key] = done.get("id")  # a message's figures are read by it
+        st.setdefault("names", {})[key] = text.split("\n", 1)[0].removeprefix("Résumé ")  # « Liverpool – Tottenham »
         st["last"] = now
         st["failed_row"] = 0
         failed.pop(key, None)
@@ -324,6 +342,7 @@ def main() -> int:
         st["posted"] = {k: t for k, t in st["posted"].items() if t > cutoff}
         st["failed"] = {k: f for k, f in failed.items() if f["t"] > cutoff}
         st["ids"] = {k: i for k, i in st.get("ids", {}).items() if k in st["posted"]}
+        st["names"] = {k: n for k, n in st.get("names", {}).items() if k in st["posted"]}
         file.write_text(json.dumps(st, ensure_ascii=False, indent=1) + "\n")
     return 0
 

@@ -44,6 +44,10 @@ def threads(publish, mine=()):
             return {"data": [{"text": t} for t in mine]}
         if path == "me/threads":
             return {"id": "box"}
+        if path == "1/insights":
+            assert params["metric"] == "likes,replies,reposts,quotes"  # never the views, never the account's figures
+            return {"data": [{"name": "likes", "values": [{"value": 3}]}, {"name": "replies", "values": [{"value": 1}]},
+                             {"name": "reposts", "values": [{"value": 0}]}, {"name": "quotes", "total_value": {"value": 2}}]}
         if path == "box":
             return {"status": "FINISHED"}
         if path == "me/threads_publish":
@@ -121,3 +125,12 @@ def test_a_lifted_stop_is_written_even_when_nothing_is_ready(tmp_path, monkeypat
     assert "stopped" in go("")
     st = go("2026-12-25 10:58")
     assert "stopped" not in st and st["stopped_before"].startswith("2026-12-20 15:02")
+
+
+def test_public_figures_of_each_message_are_read_every_six_hours(tmp_path, monkeypatch):
+    st = run(tmp_path, monkeypatch, threads(lambda: {"id": "1"}), {"posted": {}, "insights": True})
+    assert st["names"] == {"epl/a": "Ha – Aa"} and "figures" not in st  # nothing to read before the first message
+    st["last"] = 9e12  # no new message at the next run
+    st = run(tmp_path, monkeypatch, threads(fatal), st)
+    assert st["figures"]["epl/a"] == {"likes": 3, "replies": 1, "reposts": 0, "quotes": 2, "t": int(st["figures_at"])}
+    assert not {"views", "followers"} & set(json.dumps(st).replace('"', " ").split())
