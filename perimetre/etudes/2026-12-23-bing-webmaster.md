@@ -242,3 +242,7 @@ Ne sont pas dans ce texte : le chiffre IndexNow, les plans du site et la demande
 Rien ne relie cette lecture à la demande au support, envoyée la veille : la coïncidence est probable, mais elle n'est pas prouvée. L'Inspection d'URL de l'accueil dans Bing Webmaster n'a pas été relue, et l'indexation n'est pas confirmée.
 
 Le suivi continue : lectures de pages de match dans Cloudflare, réponse du support d'ici le 30 déc.
+
+**25 déc. : première page de match.** Cloudflare montre que Bingbot a lu `/ja/match/j1/` (la page de la J1 League en japonais) le 24 déc. vers 22 h UTC, puis `/it/vpn/pays/ca/` le 25 déc. vers 3 h UTC. Le site a répondu normalement (code 200) les deux fois. Avec l'accueil du 24 déc., cela fait trois pages en deux jours : Bingbot explore de nouveau, mais très lentement.
+
+L'indexation n'est toujours pas confirmée : l'Inspection d'URL n'a pas été relue, et le support n'a pas répondu. Le suivi continue jusqu'au 30 déc.
