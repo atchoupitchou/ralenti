@@ -18,6 +18,7 @@ import dev.highlights.tv.data.visibleIn
 import dev.highlights.tv.data.CUSTOM
 import dev.highlights.tv.data.settlePreset
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -103,6 +104,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Every time the app comes back (from YouTube, from the VPN app...). */
     fun onStart() {
         detectCountry()
+        retries = 0  // a series used up during an outage or the TV's sleep starts again with each return (forge)
         if (System.currentTimeMillis() - lastRefresh > 30_000) refresh()
         // Each return to the app after an hour: Android keeps it in memory, so "reopening" it is a return.
         if (System.currentTimeMillis() - lastUpdateCheck > 3600_000L) checkUpdate()
@@ -163,12 +165,18 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** The waits before each new try after a failed load: about two minutes in all, then the next return to the app. */
+    private val RETRY_MS = longArrayOf(5_000, 10_000, 15_000, 30_000, 60_000)
+    private var retries = 0
+    private var retryJob: Job? = null
+
     fun refresh() {
         if (refreshJob?.isActive == true) return
         refreshJob = viewModelScope.launch {
             _state.update { it.copy(refreshing = true) }
             val result = runCatching { repo.fetch(_state.value.prefs.feedUrl) }
-            lastRefresh = System.currentTimeMillis()
+            // Dated on a success only: a return to the app within 30 s of a failed load tries again (forge).
+            if (result.isSuccess) lastRefresh = System.currentTimeMillis()
             _state.update { s ->
                 result.fold(
                     onSuccess = { f -> withFeed(s, f ?: s.allFeed).copy(refreshing = false, error = null) },
@@ -176,6 +184,24 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                         s.copy(refreshing = false, error = getApplication<Application>().getString(R.string.feed_error, e.message ?: e.javaClass.simpleName))
                     },
                 )
+            }
+            // A TV that wakes up opens the app before its network is back: the home said « offline » and stayed
+            // so, without the update button, until the app was opened again (forge on the Philips, 0.28.0). Try
+            // again by itself, a few times and further apart; once it answers, the update check that failed
+            // with it is done again.
+            val log = android.util.Log.isLoggable("RalentiPlayer", android.util.Log.DEBUG)  // the measuring switch
+            if (result.isFailure) {
+                val why = result.exceptionOrNull()?.javaClass?.simpleName
+                if (retries < RETRY_MS.size) {
+                    val wait = RETRY_MS[retries++]
+                    if (log) android.util.Log.d("RalentiPlayer", "feed failed ($why): try $retries of ${RETRY_MS.size} in $wait ms")
+                    retryJob?.cancel()
+                    retryJob = viewModelScope.launch { delay(wait); refresh() }
+                } else if (log) android.util.Log.d("RalentiPlayer", "feed failed ($why): no more tries until the app comes back")
+            } else {
+                if (log && retries > 0) android.util.Log.d("RalentiPlayer", "feed back after $retries tries: update checked again")
+                if (retries > 0) checkUpdate()
+                retries = 0
             }
         }
     }

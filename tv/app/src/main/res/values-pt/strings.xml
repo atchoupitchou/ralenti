@@ -189,7 +189,7 @@
     <string name="update_downloading">A transferir… %1$d %%</string>
     <string name="update_confirm">Confirma a instalação no ecrã que se abre. O Ralenti fecha-se durante a instalação; volta a abri-lo depois.</string>
     <string name="update_failed">Não foi possível atualizar: %1$s</string>
-    <string name="update_permission">Da primeira vez, o Android pede para autorizares o Ralenti a instalar apps. Liga o interruptor e volta com Voltar: a atualização continua.</string>
+    <string name="update_permission">Da primeira vez, o Android pede para autorizares o Ralenti a instalar apps. Liga o interruptor: a atualização continua. Senão, volta com Voltar.</string>
     <string name="update_retry">Tentar de novo</string>
     <string name="update_install">Instalar agora</string>
     <string name="update_later">Mais tarde</string>
@@ -268,7 +268,7 @@
     <string name="switch_to_intl">Mudar para internacional: todos os países</string>
     <string name="switch_to_local">Mudar para local: só o teu país</string>
     <string name="blocked_only">Visível só a partir de: %1$s</string>
-    <string name="update_reopen">Depois de instalar, a TV volta à app anterior: abre o Ralenti outra vez.</string>
+    <string name="update_reopen">Depois de instalar, abre o Ralenti outra vez. Se ficar um ecrã de definições, carrega primeiro em Voltar.</string>
     <string name="vpn_auto">Automática</string>
     <string name="presets_t">Predefinições</string>
     <string name="presets_h">Um OK escolhe as tuas ligas. Marcar ou desmarcar em baixo torna a lista tua.</string>

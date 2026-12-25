@@ -189,7 +189,7 @@
     <string name="update_downloading">Téléchargement… %1$d %%</string>
     <string name="update_confirm">Confirme l’installation sur l’écran qui s’ouvre. Ralenti se ferme pendant l’installation, rouvre-le ensuite.</string>
     <string name="update_failed">Mise à jour impossible : %1$s</string>
-    <string name="update_permission">La première fois, Android demande d\'autoriser Ralenti à installer des applis. Active l\'interrupteur et reviens avec Retour, la mise à jour reprend.</string>
+    <string name="update_permission">La première fois, Android demande d\'autoriser Ralenti à installer des applis. Active l\'interrupteur : la mise à jour reprend. Sinon, reviens avec Retour.</string>
     <string name="update_retry">Réessayer</string>
     <string name="update_install">Installer maintenant</string>
     <string name="update_later">Plus tard</string>
@@ -268,7 +268,7 @@
     <string name="switch_to_intl">Passer en international : tous les pays</string>
     <string name="switch_to_local">Passer en local : seulement ton pays</string>
     <string name="blocked_only">Visible seulement depuis : %1$s</string>
-    <string name="update_reopen">Après l\'installation, la TV revient à l\'appli d\'avant : rouvre Ralenti.</string>
+    <string name="update_reopen">Après l\'installation, rouvre Ralenti. Si un écran de réglages reste affiché, appuie d\'abord sur Retour.</string>
     <string name="vpn_auto">Automatique</string>
     <string name="presets_t">Préréglages</string>
     <string name="presets_h">Un OK choisit tes ligues. Cocher ou décocher en dessous en fait ta liste à toi.</string>

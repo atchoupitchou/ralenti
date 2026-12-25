@@ -188,7 +188,7 @@
     <string name="update_downloading">Λήψη… %1$d %%</string>
     <string name="update_confirm">Επιβεβαίωσε την εγκατάσταση στην οθόνη που ανοίγει. Το Ralenti κλείνει κατά την εγκατάσταση, άνοιξέ το ξανά μετά.</string>
     <string name="update_failed">Η ενημέρωση απέτυχε: %1$s</string>
-    <string name="update_permission">Την πρώτη φορά το Android ζητά να επιτρέψεις στο Ralenti να εγκαθιστά εφαρμογές. Άνοιξε τον διακόπτη και γύρνα με το Πίσω, η ενημέρωση συνεχίζει.</string>
+    <string name="update_permission">Την πρώτη φορά το Android ζητά να επιτρέψεις στο Ralenti να εγκαθιστά εφαρμογές. Άνοιξε τον διακόπτη: η ενημέρωση συνεχίζει. Αλλιώς, γύρνα με το Πίσω.</string>
     <string name="update_retry">Δοκίμασε ξανά</string>
     <string name="update_install">Εγκατάσταση τώρα</string>
     <string name="update_later">Αργότερα</string>
@@ -266,7 +266,7 @@
     <string name="switch_to_intl">Πέρασε σε διεθνές: όλες οι χώρες</string>
     <string name="switch_to_local">Πέρασε σε τοπικό: μόνο η χώρα σου</string>
     <string name="blocked_only">Ορατό μόνο από: %1$s</string>
-    <string name="update_reopen">Μετά την εγκατάσταση η τηλεόραση γυρνά στην προηγούμενη εφαρμογή: άνοιξε ξανά το Ralenti.</string>
+    <string name="update_reopen">Μετά την εγκατάσταση άνοιξε ξανά το Ralenti (πρώτα Πίσω, αν μείνει ανοιχτή μια ρύθμιση).</string>
     <string name="vpn_auto">Αυτόματα</string>
     <string name="presets_t">Έτοιμες λίστες</string>
     <string name="presets_h">Ένα OK ορίζει τα πρωταθλήματά σου. Τσεκάροντας ή ξετσεκάροντας παρακάτω, η λίστα γίνεται δική σου.</string>
