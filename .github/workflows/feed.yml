@@ -179,7 +179,7 @@ jobs:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_ENABLED: ${{ vars.THREADS_ENABLED }}
           # Lifts, once, a stop older than this Paris date and hour (threads_post.py); empty: a stop stays.
-          THREADS_RESTART: "2026-12-20 14:00"
+          THREADS_RESTART: "2026-12-25 10:58"
         run: |
           if [ ! -f /tmp/posts.json ]; then echo "no match pages"; exit 0; fi
           python3 .github/threads_post.py --posts /tmp/posts.json --feed site/feed.json --state /tmp/state
