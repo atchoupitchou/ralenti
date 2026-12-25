@@ -127,8 +127,48 @@ def summed(days: dict, keys: list, field: str) -> dict:
     return out
 
 
+MARKS = {"✓": "ok", "!": "wa", "✗": "no"}
+ASK_MAX = 400  # « Ce qu'il faut » past that is a journal, not a question: the card folds it (UX, 25 Dec 2026)
+SENTENCE = re.compile(r"(.+?[.?!…](?:\s*»)?)(?=\s|$)", re.S)
+ADVICE = re.compile(r"(?:^|(?<=[\s»*]))(Conseil|Recommandation)\s*:\s*")
+
+
+def ask_parts(cell: str) -> dict:
+    """What a waiting row asks, from its « Ce qu'il faut » cell as the orchestrator writes it (UX's mock-up
+    ux/maquettes/admin-decider): the question of today in one sentence; then up to three lines of where things stand,
+    each starting with ✓ (settled), ! (to watch) or ✗ (blocked); then « Conseil : … ». The lines are parted by <br> (a
+    Markdown table cell is one line); a ✓, a ✗ or « Conseil : » in the run of the text starts a line too. A cell longer than 400 signs,
+    or one that does not follow the form, gives its first sentence as the question, its « Conseil » or
+    « Recommandation » sentence as the advice, and everything else goes to the fold: the card never becomes a wall
+    again. {ask, facts: [(class, sign, text)], advice: (word, text) or None, rest: what the card does not show}."""
+    text = re.sub(r"\s*<br\s*/?>\s*", "\n", cell.replace("\\|", "|")).strip()
+    lines = [x.strip() for x in re.split(r"\n|\s+(?=[✓✗]\s)|\s+(?=\**(?:Conseil|Recommandation)\s*:)", text) if x.strip()]
+    if len(plain(" ".join(lines))) <= ASK_MAX and lines and lines[0].lstrip("* ")[:1] not in MARKS:  # the signs a reader sees
+        ask, facts, advice, rest = lines[0], [], None, []
+        for x in lines[1:]:
+            bare = x.lstrip("* ")
+            m = ADVICE.match(bare)
+            if m and advice is None:
+                advice = (m.group(1), bare[m.end():].strip().rstrip("*").strip() if x.startswith("*") else bare[m.end():].strip())
+            elif bare[:1] in MARKS and bare[1:2] in (" ", " ") and len(facts) < 3:
+                facts.append((MARKS[bare[0]], bare[0], x[x.index(bare[0]) + 1:].strip()))
+            else:
+                rest.append(x)
+        return {"ask": ask, "facts": facts, "advice": advice, "rest": "\n".join(rest)}
+    flat = " ".join(lines)
+    m = SENTENCE.match(flat)
+    ask = m.group(1) if m and len(m.group(1)) <= 260 else short(plain(flat), 200)
+    advice, m = None, ADVICE.search(flat)
+    if m:
+        end = SENTENCE.match(flat[m.end():])
+        advice = (m.group(1), (end.group(1) if end else flat[m.end():])[:400].strip().rstrip("*").strip())
+    return {"ask": ask.strip("* "), "facts": [], "advice": advice, "rest": text}
+
+
 def decide(road: dict, today: dt.date) -> tuple:
-    """(html, count, oldest in days): what waits for the user, the oldest first."""
+    """(html, count, oldest in days): what waits for the user, the oldest first. One card per subject, the full width,
+    read as a question and not as a journal: the number the user answers by (Q3), the question, where things stand,
+    the advice, the button; the history is folded beside it."""
     sec = next((s for s in road.get("sections", []) if s["title"].lower().startswith("en attente")), None)
     if not sec or not sec["rows"]:
         return '<div class="card"><div class="note">Rien n’attend ta décision.</div></div>', 0, 0
@@ -138,15 +178,24 @@ def decide(road: dict, today: dt.date) -> tuple:
         row = dict(zip(cols, r))
         d = since(row.get("Depuis", ""), today)
         age = (today - d).days if d else None
-        items.append((age if age is not None else -1, subject_title(row), plain(row.get("Ce qu'il faut", "")), plain(row.get("Détail", "")),
+        num = re.search(r"\(\*{0,2}([QS]\d{1,3})\*{0,2}\)", row.get("Sujet", ""))
+        items.append((age if age is not None else -1, subject_title(row), row.get("Ce qu'il faut", ""), row.get("Détail", ""), num.group(1) if num else "",
                       answer(subject_title(row), "En attente de toi" + (" · depuis le " + day_s(d, False) if d else ""),
                              ("Le sujet", row.get("Sujet", "")), ("Ce qu’il faut", row.get("Ce qu'il faut", "")), ("Détail", row.get("Détail", "")))))
     items.sort(key=lambda x: -x[0])
 
     def card(it) -> str:
-        age, title, what, detail, button = it
+        age, title, what, detail, num, button = it
         badge = f'<span class="age{" old" if age > 7 else ""}">{days_s(age)}</span>' if age >= 0 else '<span class="age">sans date</span>'
-        return f'<div class="card d"><b>{e(title)}</b>{badge}<p>{e(what)}</p>{button}</div>'
+        k = ask_parts(what)
+        facts = "".join(f'<li><span class="{cls}">{sign}</span><span>{md_inline(text)}</span></li>' for cls, sign, text in k["facts"])
+        advice = f'<p class="dc-adv"><b>{k["advice"][0]} :</b> {md_inline(k["advice"][1])}</p>' if k["advice"] and k["advice"][1] else ""
+        hist = [x for x in (k["rest"], detail.replace("\\|", "|").strip()) if x]
+        size = sum(len(plain(x)) for x in hist)
+        fold = (f'<details class="dc-h"><summary>Tout l’historique ({n(size)} signe{"s" if size > 1 else ""})</summary>'
+                + "".join("<p>" + "<br>".join(md_inline(line) for line in x.split("\n")) + "</p>" for x in hist) + "</details>") if hist else ""
+        return (f'<article class="card dc"><div class="dc-t">{"<span class=dc-q>%s</span>" % num if num else ""}<span class="dc-n">{e(plain(title))}</span>{badge}</div>'
+                f'<p class="dc-ask">{md_inline(k["ask"])}</p>{"<ul class=dc-f>%s</ul>" % facts if facts else ""}{advice}<div class="dc-act">{button}{fold}</div></article>')
     html = "".join(card(i) for i in items[:3])
     if len(items) > 3:
         html += (f'<details class="fold"><summary class="more">Voir les {len(items) - 3} autres, du plus ancien au plus récent</summary>'
@@ -961,7 +1010,24 @@ $BAR_CSS
 .ad h2{font-size:22px;margin:30px 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;scroll-margin-top:56px}
 .ad h2 span{font:500 13px/1.3 Barlow,system-ui,sans-serif;color:#9fb0a6;text-transform:none;letter-spacing:0}
 .card{background:#131f1a;border:1px solid #22302a;border-radius:14px;padding:14px;min-width:0}
-.dec{display:grid;gap:8px}.dec.in{margin-top:8px}
+.dec{display:grid;gap:10px}.dec.in{margin-top:10px}
+.dc{color-scheme:dark;--dl:light-dark(#E4E8E0,#22302a);--di:light-dark(#0E1A14,#e8efe9);--dm:light-dark(#55635B,#9fb0a6);--da:light-dark(#5B8A00,#b9f100);--dk:light-dark(#fff,#0a1711);--dg:light-dark(#EEF5DC,#1d2b10);--dr:light-dark(#B3261E,#ff9d8a);--dw:light-dark(#8A5A00,#f2b84b);padding:16px 18px;color:var(--di)}
+.light .dc{color-scheme:light}
+.dc-t{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--dm)}
+.dc-q{font-weight:800;font-size:13px;color:var(--dk);background:var(--da);border-radius:6px;padding:1px 7px}
+.dc-n{font-weight:600;color:var(--di)}.dc .age{margin-left:auto}
+.dc-ask{font-size:19px;line-height:1.35;font-weight:650;margin:10px 0 12px;max-width:60ch;overflow-wrap:anywhere}
+.dc-f{list-style:none;margin:0 0 12px;padding:0;max-width:70ch;font-size:14.5px}
+.dc-f li{display:grid;grid-template-columns:22px 1fr;gap:4px;padding:5px 0;border-top:1px solid var(--dl)}.dc-f li:first-child{border-top:0}
+.dc-f .ok{color:var(--da);font-weight:800}.dc-f .wa{color:var(--dw);font-weight:800}.dc-f .no{color:var(--dr);font-weight:800}
+.dc-adv{font-size:15px;background:var(--dg);border-radius:8px;padding:8px 12px;margin:0 0 12px;max-width:70ch}
+.dc-act{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.dc .rp{margin:0;font-size:14px;font-weight:700;padding:8px 16px}
+.dc .rp:not(.wt):not(.nr):not(.new){background:var(--da);color:var(--dk);border-color:var(--da)}
+.dc-h summary{cursor:pointer;font-size:13px;color:var(--dm);padding:6px 0}
+.dc-h[open]{flex-basis:100%}
+.dc-h p{font-size:13px;color:var(--dm);max-width:80ch;margin:6px 0;overflow-wrap:anywhere}
+.dc-h summary:focus-visible{outline:2px solid var(--da);outline-offset:2px}
 .d{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:start}
 .d b{font-weight:600;font-size:16px}.d p{margin:0;color:#b9c4be;grid-column:1/-1;font-size:14px}
 .age{font-size:12px;font-weight:700;border-radius:20px;padding:3px 9px;white-space:nowrap;background:#1d2b25;color:#cfd9d3;grid-row:1;grid-column:2}
@@ -1053,7 +1119,7 @@ button.more{width:100%;background:none;font:600 14px/1.3 inherit;font-family:inh
 .md .tw{overflow-x:auto;margin:10px 0}.md table{border-collapse:collapse;font-size:14px;min-width:min(100%,420px)}
 .md th,.md td{text-align:left;vertical-align:top;padding:6px 14px 6px 0;border-top:1px solid #22322a}.md thead th{border-top:0;font-size:12px;color:#9fb0a6;font-weight:700}
 .light .md h5,.light .md thead th{color:#55635B}.light .md a{color:#4A6B00}.light .md code{background:#ECF0E9}.light .md th,.light .md td{border-top-color:#E4E8E0}
-@media(min-width:900px){.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}.four{grid-template-columns:repeat(4,1fr)}.dec{grid-template-columns:1fr 1fr 1fr}}
+@media(min-width:900px){.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}.four{grid-template-columns:repeat(4,1fr)}}
 .tg{width:40px;height:40px;border-radius:50%;border:1px solid #26342d;background:#131f1a;color:#e8efe9;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .tg svg{width:18px;height:18px}.tg .sun{display:none}
 .right{display:flex;align-items:center;gap:12px}
