@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carte « À décider » de l'admin · maquette</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FCFEFA,#0a1711);--card:light-dark(#fff,#131f1a);--soft:light-dark(#F6F8F3,#101b16);--line:light-dark(#E4E8E0,#22302a);--ink:light-dark(#0E1A14,#e8efe9);--mut:light-dark(#5d6b63,#9fb0a6);--acc:light-dark(#5b8a00,#b9f100);--accink:light-dark(#fff,#0a1711);--accbg:light-dark(#eef6dc,#1d2b10);--red:light-dark(#c8323f,#f2575a);--redbg:light-dark(#fff3f1,#1c1513);--amb:light-dark(#a06a00,#e0a020)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.08;margin:0 0 12px}
+h2{font-size:23px;line-height:1.15;margin:44px 0 10px}
+p{max-width:72ch}
+.lead{font-size:18px;color:var(--mut);max-width:72ch}
+.note{font-size:13px;color:var(--mut)}
+.verdict{background:var(--accbg);border-radius:12px;padding:14px 18px;margin:18px 0;max-width:900px}
+ol.why{max-width:80ch;padding-left:22px}ol.why li{margin:6px 0}
+.frames{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start;margin-top:14px}
+@media(max-width:960px){.frames{grid-template-columns:minmax(0,1fr)}.phone{justify-self:center}}
+.cap{font-size:13px;color:var(--mut);margin:0 0 6px}
+.frame{border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden;padding:16px 18px 20px}
+.phone{width:340px;max-width:100%}.phone .frame{border-radius:26px;padding:14px}
+.top{font-size:14px;margin:0 0 16px;padding:8px 12px;border-radius:8px;background:var(--redbg)}
+.h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.h b{font-size:20px}.h span{font-size:13px;color:var(--mut)}
+/* the card, after */
+.dc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.dc .t{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.q{font-weight:800;font-size:13px;color:var(--accink);background:var(--acc);border-radius:6px;padding:1px 7px}
+.dc .t .name{font-weight:600;color:var(--ink)}
+.age{margin-left:auto;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--soft);color:var(--mut)}
+.age.old{background:var(--redbg);color:var(--red)}
+.ask{font-size:19px;line-height:1.35;font-weight:650;margin:10px 0 12px;max-width:60ch}
+.facts{list-style:none;margin:0 0 12px;padding:0;max-width:70ch;font-size:14.5px}
+.facts li{display:grid;grid-template-columns:22px 1fr;gap:4px;padding:5px 0;border-top:1px solid var(--line)}
+.facts li:first-child{border-top:0}
+.ok{color:var(--acc);font-weight:800}.wa{color:var(--amb);font-weight:800}.no{color:var(--red);font-weight:800}
+.advice{font-size:15px;background:var(--accbg);border-radius:8px;padding:8px 12px;margin:0 0 12px;max-width:70ch}
+.act{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn{all:unset;cursor:pointer;font-weight:700;font-size:14px;padding:7px 16px;border-radius:18px;background:var(--acc);color:var(--accink)}
+.btn:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+details.hist summary{cursor:pointer;font-size:13px;color:var(--mut)}
+details.hist p{font-size:13px;color:var(--mut);max-width:80ch}
+/* the card, before */
+.old-c{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px;max-width:390px;position:relative;max-height:420px;overflow:hidden}
+.old-c b{font-size:16px}.old-c p{font-size:14px;color:var(--mut);margin:4px 0}
+.old-c:after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,var(--soft))}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-bottom:8px}
+.tag.bad{background:var(--redbg);color:var(--red)}.tag.good{background:var(--accbg);color:var(--acc)}
+table{border-collapse:collapse;font-size:14px;max-width:900px;width:100%}
+td,th{border-top:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut)}
+code{font-size:13px;background:var(--soft);padding:1px 4px;border-radius:4px}
+</style>
+</head>
+<body>
+<main>
+<p class="note">Maquette ux · 25 déc. 2026 · demande de l'utilisateur : « je pense que tu peux améliorer ui sur cette page »</p>
+<h1>La carte « À décider » : une question, pas un journal</h1>
+<p class="lead">Aujourd'hui, la carte recopie toute la case « Ce qu'il faut » de la feuille de route : 1 900 signes d'historique, sans le numéro de la question. On ne voit ni ce qu'on te demande, ni ce qu'on te conseille.</p>
+
+<div class="verdict"><b>Proposition.</b> La carte montre, dans cet ordre : le numéro (Q3), la question en une phrase, trois lignes au plus sur où on en est, le conseil, le bouton. L'historique reste lisible, mais plié. Pour que ça marche, l'orchestre écrit ses lignes « En attente » dans cette forme ; si une ligne ne la suit pas, l'admin se rabat sur la première phrase et plie le reste.</div>
+
+<h2>Avant / après</h2>
+<div class="frames">
+<div>
+<p class="cap">Ordinateur, 1280 px · après</p>
+<div class="frame">
+<div class="top"><b>Une décision t'attend.</b> 1 retard et 3 alertes plus bas.</div>
+<div class="h"><b>À décider</b><span>1 sujet, le plus ancien depuis 1 jour</span></div>
+<article class="dc">
+<div class="t"><span class="q">Q3</span><span class="name">Fins de trois clés</span><span class="age">depuis 1 jour</span></div>
+<p class="ask">Peux-tu lire, dans tes réglages GitHub, la date de fin du jeton « debian-vitry » et me la donner&nbsp;?</p>
+<ul class="facts">
+<li><span class="ok">✓</span><span><b>Réveil du robot</b> (« cloudflare ralenti ») : fin le 7 déc. 2027.</span></li>
+<li><span class="ok">✓</span><span><b>Threads</b> : se renouvelle tout seul tous les 30 jours, rien à lire.</span></li>
+<li><span class="wa">!</span><span><b>« ralenti »</b> : fin le <b>6 janv. 2027</b>, dans 12 jours ; à quoi il sert reste à confirmer.</span></li>
+</ul>
+<p class="advice"><b>Conseil :</b> lire la date de « debian-vitry » et refaire « ralenti » avant janvier.</p>
+<div class="act"><button class="btn">Répondre</button>
+<details class="hist"><summary>Tout l'historique (1 900 signes)</summary><p>« Peux-tu lire ces trois dates dans tes consoles et me les donner ? » 25 déc., jeton Threads : lu dans .github/threads_post.py : jeton longue durée de 60 jours… (le texte entier de la feuille de route, tel quel)</p></details></div>
+</article>
+</div>
+</div>
+<div class="phone">
+<p class="cap">Téléphone, 390 px · après</p>
+<div class="frame">
+<div class="top"><b>Une décision t'attend.</b></div>
+<div class="h"><b>À décider</b><span>1 sujet</span></div>
+<article class="dc">
+<div class="t"><span class="q">Q3</span><span class="name">Fins de trois clés</span><span class="age">1 jour</span></div>
+<p class="ask">Peux-tu lire, dans tes réglages GitHub, la date de fin du jeton « debian-vitry » et me la donner&nbsp;?</p>
+<ul class="facts">
+<li><span class="ok">✓</span><span><b>Réveil</b> : fin le 7 déc. 2027.</span></li>
+<li><span class="ok">✓</span><span><b>Threads</b> : se renouvelle seul.</span></li>
+<li><span class="wa">!</span><span><b>« ralenti »</b> : fin le <b>6 janv.</b>, usage à confirmer.</span></li>
+</ul>
+<p class="advice"><b>Conseil :</b> lire « debian-vitry », refaire « ralenti » avant janvier.</p>
+<div class="act"><button class="btn">Répondre</button></div>
+<details class="hist" style="margin-top:10px"><summary>Tout l'historique</summary><p>(le texte entier, tel quel)</p></details>
+</article>
+</div>
+</div>
+</div>
+
+<p class="cap" style="margin-top:26px">Avant, tel qu'en service (début de la carte)</p>
+<div class="old-c"><b>Fins de trois clés à lire</b><p>« Peux-tu lire ces trois dates dans tes consoles et me les donner ? » 25 déc., jeton Threads : lu dans .github/threads_post.py : jeton longue durée de 60 jours, que le script renouvelle lui-même tous les 30 jours (th_refresh_token) et garde chiffré dans la branche state ; le secret THREADS_TOKEN n'est que la graine ; pas de date fixe à lire ; à vérifier : le journal du workflow dit « token renewed for 60 days » ; création probable dans Meta for Developers (non vérifié) ; publie seulement si THREADS_ENABLED=1 (état non vérifié). 25 déc., l'utilisateur lit trois jetons GitHub…</p></div>
+<p class="note">Les trois lignes et la question de l'« après » sont réécrites à la main depuis la feuille de route du 25 déc., pour la maquette : c'est à l'orchestre de les tenir à jour.</p>
+
+<h2>Ce qui change, et pourquoi</h2>
+<ol class="why">
+<li><b>Le numéro en tête</b> (Q3) : tu réponds par numéro ; aujourd'hui il est caché dans la case « Sujet », que la carte ne montre pas.</li>
+<li><b>La question, en une phrase, en gros</b> : c'est ce qu'on attend de toi. Si elle a changé en route (ici, deux dates sur trois sont déjà connues), la phrase dit la question d'aujourd'hui, pas celle du premier jour.</li>
+<li><b>Trois lignes au plus</b> sur où on en est, chacune avec ✓ (réglé), ! (à surveiller) ou ✗ (bloqué) : ce que tu sais déjà n'a pas à être relu.</li>
+<li><b>Le conseil</b> sur fond vert, toujours au même endroit, juste avant le bouton.</li>
+<li><b>L'historique plié</b> : rien n'est perdu, il s'ouvre d'un clic.</li>
+<li><b>Toute la largeur</b> : une carte seule occupait un tiers de l'écran et s'étirait en hauteur ; la question garde une largeur de lecture (60 signes), les cartes s'empilent l'une sous l'autre.</li>
+<li><b>« Répondre » en bouton plein</b> : c'est la seule action de la carte.</li>
+</ol>
+
+<h2>La forme d'une ligne « En attente », pour l'orchestre</h2>
+<table>
+<tr><th>Case</th><th>Ce qu'elle contient</th><th>Sur la carte</th></tr>
+<tr><td>Sujet</td><td>titre court + <code>(**Q3**)</code></td><td>titre et pastille Q3</td></tr>
+<tr><td>Ce qu'il faut</td><td>la question d'aujourd'hui en une phrase ; puis jusqu'à trois lignes <code>✓ …</code>, <code>! …</code>, <code>✗ …</code> ; puis <code>Conseil : …</code> — 400 signes au plus</td><td>question, lignes, conseil</td></tr>
+<tr><td>Détail</td><td>l'historique daté, aussi long qu'il faut</td><td>plié sous « Tout l'historique »</td></tr>
+</table>
+<p class="note">Si « Ce qu'il faut » dépasse 400 signes ou n'a pas cette forme, l'admin montre sa première phrase comme question, la phrase qui commence par « Recommandation » ou « Conseil » comme conseil, et plie tout le reste. La carte ne redevient jamais un mur.</p>
+
+<h2>Qui ferait quoi</h2>
+<ul>
+<li><b>orchestre</b> : réécrit ses lignes « En attente » dans cette forme (aujourd'hui une seule, Q3) et garde l'historique dans « Détail ».</li>
+<li><b>web</b> : la carte dans l'admin (pastille, question, lignes, conseil, pliage, pleine largeur), et le repli pour les lignes qui ne suivent pas la forme.</li>
+<li><b>ux</b> : relit la carte en service au 1440, au 390 et en thème clair.</li>
+</ul>
+</main>
+</body>
+</html>
