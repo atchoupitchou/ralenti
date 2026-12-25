@@ -164,3 +164,18 @@ Ce que j'en retiens :
 - **Le but en temps normal reste inchangé :** être frugal et rester sous un million par mois.
 - Cela assouplit le gel d'android jusqu'au 6 janv. pour les ajouts conséquents. Les publications
   attendent toujours le bon de l'utilisateur.
+
+## Première journée entière mesurée (25 déc.)
+
+Mesure d'android, lue dans `runs.json`, du 24 déc. 07:20 au 25 déc. 07:20 UTC [M] :
+- **5 069 pages envoyées** en 100 passages, contre 53 399 les 24 heures d'avant.
+- Dont **2 679 d'un seul passage** (police grecque des pages de match, voulu). Une journée
+  ordinaire fait donc **environ 2 400 écritures**, sous la fourchette estimée (3 000 à 6 000).
+- La nuit (22:30 → 07:15 UTC) : 415 pages en 37 passages.
+
+Ce que cela change :
+- **Fin de période :** à 2 400 à 6 000 par jour, on finit vers **1,5 à 1,6 million**. La
+  projection de 1,6 million tient, celle de 1,92 million de l'admin était trop haute. L'envoi
+  groupé (≈ 33 500 pages, plus l'indonésien ≈ 42 700) y ajoute ≈ 80 000, encore loin des 2 millions.
+- **Mois ordinaire :** 2 400 par jour donnent ≈ 72 000 écritures par mois, quatorze fois sous le
+  million.
