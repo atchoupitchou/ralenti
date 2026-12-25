@@ -62,8 +62,12 @@ button:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid va
 .full{position:fixed;inset:0;z-index:9;background:#000e;display:grid;place-items:center;cursor:zoom-out}
 .full img{max-width:100vw;max-height:100vh;display:block}
 .empty{padding:40px 16px;color:var(--mut);max-width:60ch}
+$BAR_CSS
+.top{border-bottom:0}.nb.sys{background:var(--card)}.nb.sys .nb-t{background:var(--card)}
+@media(max-width:700px){.cols{min-height:0}}
 </style></head><body>
-<div class="top"><b>Ralenti · admin</b><a href="./#decider">À décider</a><a href="./#route">Feuille de route</a><a href="./#audience">Audience</a><a href="./#robot">Robot</a><a href="./#index">Index</a><a href="./#porte">Porte</a><a class="on" href="carnet.html">Carnet</a><span class="r" id="made"></span></div>
+<div class="top"><b>Ralenti · admin</b><span class="r" id="made"></span></div>
+$BAR
 <div class="cols" id="cols">
  <div class="side shut" id="side"><button class="fold" id="fold" aria-expanded="false"></button><div class="flt" id="flt"></div><h3>Repères</h3><div id="reps"></div></div>
  <div class="main">
@@ -237,4 +241,4 @@ button:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid va
   setInterval(function () { if (!document.hidden && !$("txt").value && !draft) load(false); }, 120000);
 })();
 </script>
-</body></html>
+<script>$BAR_JS</script></body></html>

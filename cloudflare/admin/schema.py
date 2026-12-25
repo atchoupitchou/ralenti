@@ -34,6 +34,7 @@ import sys
 from html import escape as e
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import bar  # noqa: E402  the one bar of the admin's three pages
 
 CONTENT = pathlib.Path.home() / ".local/share/ralenti/schema-services/schema.json"
 
@@ -95,6 +96,7 @@ def render(c: dict) -> str:
         page_ = PAGE.replace("$DRAW_CSS", ".tabs{display:none}").replace("$DRAW_HTML", "").replace("$DRAW_JS", "")
     page_ = (page_.replace("$KEYS_TAB", KEYS_TAB if has_keys else "").replace("$KEYS_CSS", KEYS_CSS if has_keys else "")
              .replace("$KEYS_HTML", keys_html(c["keys"]) if has_keys else ""))
+    page_ = page_.replace("$BAR_CSS", bar.CSS).replace("$BAR", bar.html("schema", "rouages", "schema")).replace("</body>", "<script>" + bar.BADGES_JS + "</script></body>")
     return (page_.replace("$ICONS", icons).replace("$MADE", e(c["made"])).replace("$BY", e(c["by"])).replace("$INTRO", e(c["intro"])).replace("$RISK", risk)
             .replace("$LANES", lanes).replace("$WORKSHOP", workshop).replace("$FLOWS", flows).replace("$NAV", nav)
             .replace("$GROUPS", groups).replace("$GAPS_N", str(len(c["gaps"]))).replace("$GAPS", gaps).replace("$TOTAL", str(total)))
@@ -541,7 +543,7 @@ i.ia{font:700 10px/1 Barlow,system-ui,sans-serif;font-style:normal;letter-spacin
 .wsn{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.wsn .nd{margin-top:0}
 .fl{margin:12px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;color:var(--soft);font-size:14px}
 .fl li{padding-inline-start:14px;position:relative}.fl li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:2px;background:var(--mut)}
-.jump{display:flex;gap:6px;overflow:auto;padding:10px 0 6px;position:sticky;top:0;background:var(--bg);z-index:2;margin-top:22px}
+.jump{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 6px;margin-top:22px}
 .jump a{white-space:nowrap;text-decoration:none;color:var(--ink);border:1px solid var(--line2);border-radius:20px;padding:7px 12px;font-weight:600;font-size:13px;background:var(--card)}
 .jump a b{color:var(--mut);font-weight:600}.jump a.nia{border-color:var(--ia);color:var(--ia)}.jump a.gap b{color:var(--warn)}
 .svs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -565,13 +567,16 @@ i.ia{font:700 10px/1 Barlow,system-ui,sans-serif;font-style:normal;letter-spacin
 @media(max-width:700px){.mo>summary{display:block;list-style:none;cursor:pointer;margin-top:8px;padding:8px 10px;border:1px dashed var(--line2);border-radius:10px;color:var(--acc);font-weight:600;font-size:13px;text-align:center}
 .mo>summary::-webkit-details-marker{display:none}.mo[open]>summary{border-style:solid;color:var(--mut)}.mo[open]>summary::after{content:" · replier"}.mo>dl{margin-top:8px}}
 @media(max-width:520px){.wsn{grid-template-columns:1fr}.sv dl{grid-template-columns:1fr;gap:1px}.sv dd{margin-bottom:6px}.intro{font-size:16.5px}}
-$DRAW_CSS$KEYS_CSS</style>
+$DRAW_CSS$KEYS_CSS$BAR_CSS
+.top{border-bottom:0;padding-bottom:6px}
+@media(max-width:700px){.jump a{white-space:normal}}</style>
 </head>
 <body>
 <div class="ad">
-<div class="top"><h1>Ralenti <small>schéma des services</small></h1><div class="right"><a class="back" href="./">← Admin</a>
+<div class="top"><h1>Ralenti <small>admin</small></h1><div class="right">
 <button class="tg" id="tg" type="button" aria-label="Changer de thème"><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></div>
 
+$BAR
 <p class="intro">$INTRO</p>
 $RISK
 <p class="by">$BY · État du $MADE · $TOTAL services</p>
