@@ -1,0 +1,107 @@
+"""The Threads account: an error on one message sets that game aside, an error on the account stops it."""
+import importlib.util
+import json
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+import pytest
+
+spec = importlib.util.spec_from_file_location("threads_post", Path(__file__).parents[2] / ".github/threads_post.py")
+tp = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(tp)
+
+
+def run(tmp_path, monkeypatch, answers, state=None, games=("a", "b")):
+    """One run at noon in Paris, with Threads answering by `answers(method, path, params)`."""
+    now = datetime(2026, 12, 26, 11, 0, tzinfo=timezone.utc).timestamp()
+    posts = [{"league": "epl", "slug": s, "home": "H" + s, "away": "A" + s, "league_name": "Premier League", "round": "J1",
+              "versions": 2, "here": 1, "url": f"https://ralenti.app/match/epl/{s}/", "official": True, "views": 100 - i,
+              "kickoff": datetime.fromtimestamp(now - 4 * 3600, timezone.utc).isoformat()} for i, s in enumerate(games)]
+    (tmp_path / "posts.json").write_text(json.dumps(posts))
+    if state is not None:
+        (tmp_path / "threads.json").write_text(json.dumps(state))
+    monkeypatch.setenv("THREADS_ENABLED", "1")
+    monkeypatch.setenv("THREADS_TOKEN", "x")
+    monkeypatch.setenv("THREADS_RESTART", "")
+    monkeypatch.setattr(tp, "call", lambda method, path, **params: answers(method, path, params))
+    monkeypatch.setattr(tp, "token", lambda *a: "x")
+    monkeypatch.setattr(tp.time, "sleep", lambda s: None)
+    monkeypatch.setattr(tp.time, "time", lambda: now)
+    monkeypatch.setattr(sys, "argv", ["threads_post.py", "--posts", str(tmp_path / "posts.json"), "--state", str(tmp_path)])
+    assert tp.main() == 0
+    return json.loads((tmp_path / "threads.json").read_text())
+
+
+def threads(publish, mine=()):
+    def answers(method, path, params):
+        if path == "me/threads_publishing_limit":
+            return {"data": [{"quota_usage": 1}]}
+        if path == "me/threads_insights":
+            raise tp.ThreadsError(400, 10, "Application does not have permission for this action")
+        if path == "me/threads" and method == "GET":
+            return {"data": [{"text": t} for t in mine]}
+        if path == "me/threads":
+            return {"id": "box"}
+        if path == "box":
+            return {"status": "FINISHED"}
+        if path == "me/threads_publish":
+            return publish()
+        raise AssertionError(path)
+    return answers
+
+
+def fatal():
+    raise tp.ThreadsError(400, -1, "Fatal")
+
+
+def test_meta_fatal_sets_the_game_aside_and_the_account_goes_on(tmp_path, monkeypatch):
+    st = run(tmp_path, monkeypatch, threads(fatal))
+    assert "stopped" not in st and st["failed"]["epl/a"]["n"] == 1 and st["failed_row"] == 1
+    # the next run sends the same game once more, and it passes
+    st["last"] = 0
+    st = run(tmp_path, monkeypatch, threads(lambda: {"id": "1"}), st)
+    assert "epl/a" in st["posted"] and st["failed"] == {} and st["failed_row"] == 0
+    assert st["ids"] == {"epl/a": "1"} and st["insights"] is False  # for the admin's figures
+
+
+def test_a_game_refused_twice_is_left_and_the_next_one_goes(tmp_path, monkeypatch):
+    st = run(tmp_path, monkeypatch, threads(fatal))
+    st["last"] = 0
+    st = run(tmp_path, monkeypatch, threads(fatal), st)
+    assert st["failed"]["epl/a"]["n"] == 2 and "stopped" not in st
+    st["last"], sent = 0, []
+    st = run(tmp_path, monkeypatch, threads(lambda: sent.append(1) or {"id": "2"}), st)
+    assert "epl/b" in st["posted"] and "epl/a" not in st["posted"] and sent == [1]
+
+
+def test_three_refusals_in_a_row_stop_the_account(tmp_path, monkeypatch):
+    st = None
+    for _ in range(3):
+        st = run(tmp_path, monkeypatch, threads(fatal), st, games=("a", "b", "c"))
+        st["last"] = 0
+    assert "stopped" in st
+
+
+def test_a_refused_token_stops_at_once(tmp_path, monkeypatch):
+    def expired():
+        raise tp.ThreadsError(400, 190, "Error validating access token")
+    assert "stopped" in run(tmp_path, monkeypatch, threads(expired))
+
+
+def test_a_message_meta_published_while_answering_fatal_is_not_sent_twice(tmp_path, monkeypatch):
+    st = run(tmp_path, monkeypatch, threads(fatal))
+    st["last"], sent = 0, []
+    st = run(tmp_path, monkeypatch, threads(lambda: sent.append(1) or {"id": "3"},
+                                            mine=["Résumé Ha – Aa\nhttps://ralenti.app/match/epl/a/"]), st)
+    assert "epl/a" in st["posted"] and sent == [] and st["failed"] == {}
+
+
+def test_a_container_in_error_is_not_published(tmp_path, monkeypatch):
+    base, sent = threads(lambda: sent.append(1) or {"id": "4"}), []
+
+    def answers(method, path, params):
+        return {"status": "ERROR", "error_message": "FAILED_DOWNLOADING_LINK"} if path == "box" else base(method, path, params)
+    st = run(tmp_path, monkeypatch, answers)
+    assert sent == [] and "container ERROR" in st["failed"]["epl/a"]["why"] and "stopped" not in st
