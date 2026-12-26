@@ -1487,7 +1487,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
         crumbs[4] = (f"{MMA_SURNAME(m['home']['name'])} vs {MMA_SURNAME(m['away']['name'])}", None)
     if fr:
         head = ("<th>Version</th><th>Langue</th><th>Durée</th><th>Où elle passe</th>")
-        checked_p = (f'Pays vérifiés le {long_date(checked_on)}. Une chaîne peut changer ses restrictions ou retirer une vidéo.'
+        checked_p = (f'Pays revus chaque semaine, inchangés depuis le {long_date(checked_on)}. Une chaîne peut changer ses restrictions ou retirer une vidéo.'
                      if checked_on else "")
         cta = f'Tous les résumés {e(de(the))} sur ta télé, sans chercher chaîne par chaîne.'
         h1, all_v, disc = f"Résumé {e(name)}", f"Toutes les versions ({len(vids)})", "Découvrir Ralenti"
