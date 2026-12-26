@@ -245,4 +245,6 @@ Le suivi continue : lectures de pages de match dans Cloudflare, réponse du supp
 
 **25 déc. : première page de match.** Cloudflare montre que Bingbot a lu `/ja/match/j1/` (la page de la J1 League en japonais) le 24 déc. vers 22 h UTC, puis `/it/vpn/pays/ca/` le 25 déc. vers 3 h UTC. Le site a répondu normalement (code 200) les deux fois. Avec l'accueil du 24 déc., cela fait trois pages en deux jours : Bingbot explore de nouveau, mais très lentement.
 
+**26 déc. : il revient.** Bingbot a relu `/ja/match/j1/` le 26 déc. vers 8 h UTC, deux jours après sa première lecture. Il a aussi lu trois pages VPN par pays (`/de/vpn/pays/gb/`, `/tr/vpn/pays/us/`, `/nl/vpn/pays/us/`) et `/version.json`, toutes en code 200. Cela fait huit lectures depuis le 24 déc. : l'accueil, une page de match lue deux fois, quatre pages VPN et un fichier technique. Il revient sur une même page, ce qu'il fait quand il la garde en mémoire, mais il ne lit toujours que 2 à 3 pages par jour, sur environ 40 000.
+
 L'indexation n'est toujours pas confirmée : l'Inspection d'URL n'a pas été relue, et le support n'a pas répondu. Le suivi continue jusqu'au 30 déc.
