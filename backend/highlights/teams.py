@@ -891,7 +891,7 @@ TEAMS["mls"] = {
 }
 TEAMS["lpf"] = {
     "ALD": ("Aldosivi", ["aldosivi", "aldosiv"]),
-    "ARG": ("Argentinos Juniors", ["argentinos juniors", "argentinos"]),
+    "ARG": ("Argentinos Juniors", ["argentinos juniors", "argentinos jrs", "argentinos"]),
     "ATU": ("Atlético Tucumán", ["atletico tucuman", "atl tucuman"]),
     "BAN": ("Banfield", ["banfield"]),
     "BAR": ("Barracas Central", ["barracas central", "barracas"]),
