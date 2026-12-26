@@ -529,8 +529,9 @@ def ttime(league: str, g: dict, fmt: str, text: str) -> str:
 
 
 def tz_label() -> str:
-    """Once a block: which time the block shows. UTC said in every language but French (Paris time, as always)."""
-    return '<span class="tzl" hidden></span>' if L == "fr" else '<span class="tzl">UTC</span>'
+    """Once a block: which time the block shows, said without JavaScript too (UX, 12 Dec 2026: the short lines
+    gave an hour and no zone): Paris time in French, UTC elsewhere. TIME_JS then writes the reader's."""
+    return '<span class="tzl">heure de Paris</span>' if L == "fr" else '<span class="tzl">UTC</span>'
 
 
 def time_script() -> str:
@@ -742,6 +743,11 @@ STYLE = """
 @font-face { font-family: "Big Shoulders"; src: url(/assets/big_shoulders_extrabold.ttf) format("truetype"); font-weight: 800; font-display: swap; }
 @font-face { font-family: "Barlow"; src: url(/assets/barlow_regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Barlow"; src: url(/assets/barlow_semibold.ttf) format("truetype"); font-weight: 600; font-display: swap; }
+/* Our two families have no Greek letters: Fira under their names for those letters only, in every language (the
+   language list says « Ελληνικά », Greek clubs keep their names), as on the site's pages (build.py). */
+@font-face { font-family: "Big Shoulders"; src: url(/assets/fira_sans_extra_condensed_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; unicode-range: U+0370-03FF, U+1F00-1FFF; }
+@font-face { font-family: "Barlow"; src: url(/assets/fira_sans_regular.woff2) format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0370-03FF, U+1F00-1FFF; }
+@font-face { font-family: "Barlow"; src: url(/assets/fira_sans_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0370-03FF, U+1F00-1FFF; }
 :root { --gutter: clamp(1.1rem, .6rem + 2.5vw, 2.5rem); --radius: clamp(12px, .5rem + .6vw, 18px); }
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -1039,11 +1045,16 @@ MMA_SHOWN: list[dict] = []  # the MMA leagues with a page, for the hub
 SHARED: dict[str, str] = {}  # the shared files' paths under the site → their content
 
 
-def shared(text: str, ext: str) -> str:
-    """The path of a shared file holding text, named after its content so that a cache never serves an old one."""
+def shared(text: str, ext: str, name: str = "") -> str:
+    """The path of a shared file holding text. With a name (« base », « end », « app »), the file keeps its address
+    for the language whatever it holds: what every page of a language shares (the site's style, the bar, the
+    footer, the scripts) no longer changes every page's address of it, hence every page, each time a rule or a text
+    of the form moves (37,000 pages copied again for one corrected text, Dec 2026); caches keep a file ten minutes,
+    as they keep a page. Without a name it is named after its content: a part's own style, which only the pages
+    showing that part link to."""
     import hashlib
-    path = f"/match/s/{hashlib.sha256(text.encode()).hexdigest()[:12]}.{ext}"
-    SHARED[path] = text
+    path = f"/match/s/{name}-{bar_code(L)}.{ext}" if name else f"/match/s/{hashlib.sha256(text.encode()).hexdigest()[:12]}.{ext}"
+    assert SHARED.setdefault(path, text) == text, f"{path}: two contents under one name"
     return path
 
 
@@ -1091,17 +1102,25 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
     # content): a page weighs a third of what it did and the browser keeps them from page to page.
     body_css = "".join(re.findall(r"<style>(.*?)</style>", body, re.S))
     body = re.sub(r"<style>.*?</style>\n?", "", body, flags=re.S)
+    # Three sheets, in the order their rules had in one: what every page of the language shares before a part's own
+    # style (a fixed address), the style of the parts this page shows (named after its content), and what every page
+    # shares after it (a fixed address).
     css = STYLE + LOCAL_VARS + FACTS_CSS + ("" if L == "fr" else TEXTS[L].get("css", ""))
     if rtl():  # the page's mirror under html[dir=rtl] (web/rtl_css.py); the bar brings its own
         css += sitebar._mirror(css)
     sg_html, sg_css, sg_js = suggest.suggest(bar_code(L), link=False, split=True, version=texts_version()) if L != "fr" else ("", "", "")
-    css += bar_css + body_css + sg_css  # in the order they had in the page; the form's mirror is in sg_css
+    # Which texts a suggestion was made on is said by the shared script, not by each page: a corrected text changed
+    # the fingerprint on every page of the language.
+    sg_html, said = re.subn(r' data-v="([^"]*)"', "", sg_html, count=1)
+    assert said == (L != "fr")
+    sg_js = f'document.querySelectorAll(".sg-box").forEach(function (b) {{ b.dataset.v = {json.dumps(texts_version())}; }});\n' + sg_js if said else sg_js
     if rtl() and body_css:
-        css += sitebar._mirror(body_css)
-    css += MOTION_CSS  # after the mirror: it sets its own direction for Arabic
-    css += foot_css + "footer.ft { margin-top: 3rem; }\n.wk { color: var(--muted); font-size: .85rem; margin: 2.2rem 0 0; }\n.wk a { color: var(--muted); }\n"  # with its own mirror; our page ends without a margin
-    css_url = shared(css, "css")
-    js_url = shared(bar_js + ";\n" + PLAYER_JS + ("" if L == "fr" else GEO_JS + sg_js) + ";\n" + TIME_JS, "js")
+        body_css += sitebar._mirror(body_css)
+    end_css = sg_css + MOTION_CSS  # the form's mirror is in sg_css; the motion sets its own direction for Arabic
+    end_css += foot_css + "footer.ft { margin-top: 3rem; }\n.wk { color: var(--muted); font-size: .85rem; margin: 2.2rem 0 0; }\n.wk a { color: var(--muted); }\n"  # with its own mirror; our page ends without a margin
+    css_links = "".join(f'<link rel="stylesheet" href="{u}">\n' for u in (
+        shared(css + bar_css, "css", "base"), shared(body_css, "css") if body_css else "", shared(end_css, "css", "end")) if u)
+    js_url = shared(bar_js + ";\n" + PLAYER_JS + ("" if L == "fr" else GEO_JS + sg_js) + ";\n" + TIME_JS, "js", "app")
     out = f"""<!DOCTYPE html>
 <html lang="{"fr" if L == "fr" else TEXTS[L]["html_lang"]}"{' dir="rtl"' if rtl() else ""}>
 <head>
@@ -1121,8 +1140,7 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ralenti">
 <meta property="og:locale" content="{"fr_FR" if L == "fr" else TEXTS[L]["og_locale"]}">
-{og_image}{ld_json}<link rel="stylesheet" href="{css_url}">
-</head>
+{og_image}{ld_json}{css_links}</head>
 <body>
 {bar_html}
 <div class="wrap">
@@ -1305,6 +1323,9 @@ def round_box(m: dict, league: str, neighbours: list[dict], current: list[dict])
     lines = []
     for g in gs:
         r = row(league, g)
+        # Without the count of versions (« 4 v. »), which the competition's page says: here each new version of
+        # ANOTHER game rewrote every page of the round (31 % of the pages changed in a day, 24 Dec 2026).
+        r = re.sub(r'<span class="v">[^<]*</span></a>$', '<span class="v"></span></a>', r)
         if g is m:  # this page: shown, lit, without a link to itself
             r = re.sub(r'^<a class="r"([^>]*) href="[^"]*">', r'<div class="r me"\1 aria-current="page">', r)
             r = re.sub(r"</a>$", "</div>", r)
@@ -4227,7 +4248,7 @@ def build(data: Path, out: Path, preview: bool, min_channels: int = 1) -> int:
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(text, encoding="utf-8")
     (out / "match").mkdir(parents=True, exist_ok=True)
-    (out / "match" / "thumbs.json").write_text(json.dumps(_THUMB_CACHE, separators=(",", ":")), encoding="utf-8")
+    (out / "match" / "thumbs.json").write_text(json.dumps(_THUMB_CACHE, separators=(",", ":"), sort_keys=True), encoding="utf-8")  # in one order: the pool fills it in any, and the file was sent again at every run
     return written
 
 

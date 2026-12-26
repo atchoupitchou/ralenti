@@ -126,8 +126,9 @@ def main(site: Path, strip: bool, report: Path | None = None) -> None:
     for i in range(0, len(gone), 1000):
         c.delete_objects(Bucket=BUCKET, Delete={"Objects": [{"Key": k} for k in gone[i:i + 1000]], "Quiet": True})
     # Written last: if a run stops halfway, the next one sends again what this one could not confirm.
-    c.put_object(Bucket=BUCKET, Key=MANIFEST, Body=json.dumps(sums, separators=(",", ":")).encode(),
-                 ContentType="application/json")
+    if sums != old:  # a run that changed nothing writes nothing: the manifest alone was 96 writes a day
+        c.put_object(Bucket=BUCKET, Key=MANIFEST, Body=json.dumps(sums, separators=(",", ":")).encode(),
+                     ContentType="application/json")
     purge([u for k in put + gone for u in url_of(k)])
     if strip:
         for p in prefixes():
