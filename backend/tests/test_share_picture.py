@@ -106,3 +106,18 @@ def test_a_page_of_games_goes_back_seven_days_at_most_for_its_language(monkeypat
     week = {"date": "2026-12-14T15:00:00Z", "videos": [video("en", "clean", lang="en")]}
     assert "/vi/nl/" in matches.page_picture([last, old])[0]
     assert "/vi/en/" in matches.page_picture([last, old, week])[0]
+
+
+def test_a_video_without_any_thumbnail_is_never_a_page_s_picture():
+    """YouTube serves no size of it: the video is gone, the robot has not learnt it yet."""
+    mm = matches
+    src = next(k for k, v in mm.THUMB_SCORE.items() if v is False and "/" not in k)
+    alive, dead = video("alive000001", src, views=1), video("dead0000001", src, views=99)
+    old = dict(mm._THUMB_CACHE)
+    try:
+        mm._THUMB_CACHE.update({"alive000001": ("https://i.ytimg.com/vi/alive000001/hqdefault.jpg", 480, 360),
+                                "dead0000001": ("", 0, 0)})
+        assert mm.share_picture([dead, alive])[0].endswith("alive000001/hqdefault.jpg")
+        assert mm.share_picture([dead]) is None
+    finally:
+        mm._THUMB_CACHE.clear(); mm._THUMB_CACHE.update(old)

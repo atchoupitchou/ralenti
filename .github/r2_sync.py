@@ -20,6 +20,7 @@ import hashlib
 import json
 import mimetypes
 import os
+import re
 import sys
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -114,7 +115,9 @@ def main(site: Path, strip: bool, report: Path | None = None) -> None:
     except c.exceptions.NoSuchKey:
         old = {}
     put = [k for k in here if old.get(k) != sums[k]]
-    gone = [k for k in old if k not in here]
+    # A sheet named after its content stays when no page links to it any more: a page kept ten minutes by a cache
+    # still asks for it, and would show without its style (forge, 26 Dec 2026). A few small files a year.
+    gone = [k for k in old if k not in here and not re.fullmatch(r"match/s/[0-9a-f]{12}\.(css|js)", k)]
 
     def send(k: str) -> None:
         f = here[k]

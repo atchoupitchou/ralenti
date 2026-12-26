@@ -949,16 +949,23 @@ def probe_thumbnails(ids: list[str]) -> None:
     from concurrent.futures import ThreadPoolExecutor
 
     def one(vid: str) -> None:
-        for name, w, h in THUMBS[:-1]:
+        missing = 0
+        for name, w, h in THUMBS:
             url = f"https://i.ytimg.com/vi/{vid}/{name}.jpg"
             try:
                 with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=5) as r:
                     if r.status == 200:
                         _THUMB_CACHE[vid] = (url, w, h)
                         return
+            except urllib.error.HTTPError as err:
+                missing += err.code == 404
             except Exception:
                 pass
-        _THUMB_CACHE[vid] = (f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg", 480, 360)
+        # YouTube has none of its sizes: the video is gone (the robot learns it at its weekly recheck), and its
+        # picture must not be a page's (forge, 26 Dec 2026: a Turkish page shared a dead picture). A network
+        # failure says nothing: the smallest size, as before, and asked again at the next build.
+        if missing == len(THUMBS):
+            _THUMB_CACHE[vid] = ("", 0, 0)
 
     with ThreadPoolExecutor(16) as pool:
         list(pool.map(one, [v for v in set(ids) if v not in _THUMB_CACHE]))
@@ -966,6 +973,11 @@ def probe_thumbnails(ids: list[str]) -> None:
 
 def thumbnail(vid: str) -> tuple[str, int, int]:
     return _THUMB_CACHE.get(vid) or (f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg", 480, 360)
+
+
+def pictured(v: dict) -> bool:
+    """False for a video YouTube serves no thumbnail of (probe_thumbnails)."""
+    return _THUMB_CACHE.get(v["id"], ("?",))[0] != ""
 
 
 # Does a source write the final score on its thumbnails? True yes, False never, None by chance; scope reads the
@@ -990,13 +1002,13 @@ def share_candidates(videos: list[dict], league: str = "") -> list[dict]:
     top = best(videos) or (videos[0] if videos else None)
     if not top:
         return []
-    clean = [v for v in videos if scoreless(v, league)]
+    clean = [v for v in videos if scoreless(v, league) and pictured(v)]
     return [top] if top in clean else clean
 
 
 def share_picture(videos: list[dict], league: str = "") -> tuple[str, int, int] | None:
     """The picture of a link to a game's page: among share_candidates, the largest thumbnail, then the most seen."""
-    cands = share_candidates(videos, league)
+    cands = [v for v in share_candidates(videos, league) if pictured(v)]
     if not cands:
         return None
     return thumbnail(max(cands, key=lambda v: (thumbnail(v["id"])[1], v.get("views") or 0))["id"])
@@ -1019,7 +1031,7 @@ def page_picture(games: list, league: str = "") -> tuple[str, int, int] | None:
     cleans = []
     for g in games:
         videos = g if isinstance(g, list) else (g or {}).get("videos") or []
-        clean = [v for v in videos if scoreless(v, league)]
+        clean = [v for v in videos if scoreless(v, league) and pictured(v)]
         if clean:
             cleans.append((clean, when(g["date"]) if isinstance(g, dict) and g.get("date") else None))
     floor = cleans[0][1] - timedelta(days=7) if cleans and cleans[0][1] else None

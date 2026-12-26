@@ -257,7 +257,7 @@ W = {
                 "desc": "{name}每場比賽的精華，逐輪整理，附所有版本與淘汰賽對戰表。",
                 "level": "第{n}級聯賽"},
     "id": {"group": "Piala nasional", "rounds": "Babak", "bracket": "Bagan fase akhir", "from16": "mulai 16 besar",
-           "upset": "Kejutan:", "pens": "{a}-{b} adu penalti", "aet": "p.w.",
+           "upset": "Kejutan:", "pens": "{a}-{b} pen.", "aet": "p.w.",
            "through": "{team} lolos", "through_pens": "{team} lolos lewat adu penalti ({a}-{b})",
            "through_aet": "{team} lolos setelah perpanjangan waktu", "champion": "{team} juara {the}",
            "through_agg": "{team} lolos, agregat {a}-{b}",
