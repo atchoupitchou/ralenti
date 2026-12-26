@@ -960,14 +960,16 @@ def scoreless(v: dict, league: str = "") -> bool:
 
 def share_candidates(videos: list[dict], league: str = "") -> list[dict]:
     """The videos whose thumbnail may be a shared link's picture: the one shown first when its source never writes
-    the score, else every video of the game from such a source, else the one shown first as before (the user,
-    20 Dec 2026, on what a shared link should show: « Sans le score »). A source not read yet counts as one that
-    may write it. The video played is not this function's business."""
+    the score, else every video of the game from such a source, else none: the link then shows the site's poster
+    (the user, 20 Dec 2026, on what a shared link should show: « Sans le score »; until 24 Dec 2026 the video
+    shown first was taken when no source was sure, and 2,301 match pages shared a score: forge's count, UX's « A »).
+    A source not read yet, or one that writes it by chance, counts as one that writes it. The video played is not
+    this function's business."""
     top = best(videos) or (videos[0] if videos else None)
     if not top:
         return []
     clean = [v for v in videos if scoreless(v, league)]
-    return [top] if top in clean or not clean else clean
+    return [top] if top in clean else clean
 
 
 def share_picture(videos: list[dict], league: str = "") -> tuple[str, int, int] | None:
@@ -976,6 +978,33 @@ def share_picture(videos: list[dict], league: str = "") -> tuple[str, int, int] 
     if not cands:
         return None
     return thumbnail(max(cands, key=lambda v: (thumbnail(v["id"])[1], v.get("views") or 0))["id"])
+
+
+def page_picture(games: list, league: str = "") -> tuple[str, int, int] | None:
+    """The picture of a link to a page that lists games (a competition, a cup, an MMA league; a team's page keeps the
+    card that names the club, UX): the thumbnail of the
+    first of these games that has a video from a source that never writes the score (the user, 24 Dec 2026, to UX's
+    « A »: such a link showed the app's poster, a TV screen with another sport's game). Stricter than a match page:
+    a thumbnail that may show a score is never taken, the next game is tried, and None leaves the page its own
+    picture. [games]: in the order of preference, None and repeats allowed; a list of videos stands for a game.
+    The page's language counts (UX, after a Thai thumbnail on every language's Bundesliga page): in a game, the
+    page's language first, then English, then the others; a game with neither gives way to the next one that has
+    one, and only when none has does the first game give what it has. The order changes, nothing is left out.
+    That next game is at most 7 days older than the first (UX: another game's picture from two weeks back misleads
+    more than a text in another language); a game without a date is not bounded."""
+    mine = L.split("-")[0]
+    tier = lambda v: 0 if (v.get("lang") or "").split("-")[0] == mine else 1 if v.get("lang") == "en" else 2
+    cleans = []
+    for g in games:
+        videos = g if isinstance(g, list) else (g or {}).get("videos") or []
+        clean = [v for v in videos if scoreless(v, league)]
+        if clean:
+            cleans.append((clean, when(g["date"]) if isinstance(g, dict) and g.get("date") else None))
+    floor = cleans[0][1] - timedelta(days=7) if cleans and cleans[0][1] else None
+    near = [c for c, d in cleans if min(map(tier, c)) < 2 and (floor is None or d is None or d >= floor)]
+    for clean in near[:1] or [c for c, _ in cleans[:1]]:
+        return thumbnail(min(clean, key=lambda v: (tier(v), -thumbnail(v["id"])[1], -(v.get("views") or 0)))["id"])
+    return None
 
 
 # The site's sharing picture (1200×630), when the install site has it; set by build().
@@ -2427,7 +2456,9 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
     title = f"Résumés {de(the)} : toutes les vidéos de chaque match · Ralenti" if fr else T("league_title", name=lname, the=the)
     desc = league_desc(league)
     last = last_round(games, [*current, *(schedule or [])])
-    return page(*latest_meta(lname, the, round_names(*last) if last else [], title, desc), url, body, ld)
+    # The link's picture: the round on top's game not to miss, then its other games, then the earlier rounds'.
+    picture = page_picture([g for gs in strip.values() for g in (must_see(gs), *gs)] + current, league)
+    return page(*latest_meta(lname, the, round_names(*last) if last else [], title, desc), url, body, ld, image=picture)
 
 
 CUP_STAGES = ["PRELIMINARY", *(f"ROUND_{n}" for n in range(1, 15)), "LAST_64", "LAST_32", "LAST_16", "QUARTER_FINALS",
@@ -2752,7 +2783,9 @@ def cup_page(league: str, games: list[dict], ties: list[dict]) -> str:
     if played:  # the last round with a video, and the day of its latest tie with one
         names = title_names(label_of(with_videos[-1]), cup_short(with_videos[-1], league),
                             max(when(g["date"]) for g in played), with_videos[-1])
-    return page(*latest_meta(lname, the, names, title, desc), url, body, ld)
+    played = [rounds[st] for st in reversed(stages) if CUP_STAGES.index(st) <= CUP_STAGES.index(now)]
+    picture = page_picture([g for gs in played for g in (upset(gs) or must_see(gs), *gs)], league)
+    return page(*latest_meta(lname, the, names, title, desc), url, body, ld, image=picture)
 
 
 def cup_of(gs: list[dict]) -> str:
@@ -4109,7 +4142,12 @@ def mma_league_page(league: str, nights: list[dict]) -> str:
     if not past:
         return page(*latest_meta(lname, the, [], title, desc), url, body, ld)
     bare = [f(past[0]["name"]).strip("\u2068\u2069") for f in (mma_short, lambda n: mma_label(league, n))]
-    return page(*event_meta(lname.strip("\u2068\u2069"), the, *bare, when(past[0]["date"]), title, desc), url, body, ld)
+    # The link's picture: the last night's long summary, else its main event, else its first bout with a clean one.
+    picture = page_picture([{"videos": vs, "date": n["date"]} for n in past for vs in (
+        n["videos"], *(b["videos"] for b in sorted((b for b in n["bouts"] if b.get("page")), key=lambda b: b["order"])))],
+        league)
+    return page(*event_meta(lname.strip("\u2068\u2069"), the, *bare, when(past[0]["date"]), title, desc), url, body, ld,
+                image=picture)
 
 
 def mma_build(league: str, folder: Path, root: Path, urls: list) -> tuple[int, dict | None]:
@@ -4133,7 +4171,11 @@ def mma_build(league: str, folder: Path, root: Path, urls: list) -> tuple[int, d
                               "videos": b["videos"], "checked": data.get("checked"), "mma": {"night": n, "bout": b}})
     if not any(mma_has(n) for n in nights):
         return 0, None
-    probe_thumbnails([v["id"] for m in games for v in share_candidates(m["videos"], league)])
+    # the nights' own videos and every video without a score: the league page's link picture comes from them
+    probe_thumbnails(list(dict.fromkeys(
+        [v["id"] for m in games for v in share_candidates(m["videos"], league)]
+        + [v["id"] for vs in ([n["videos"] for n in nights] + [m["videos"] for m in games]) for v in vs
+           if scoreless(v, league)])))
     (root / league).mkdir(parents=True, exist_ok=True)
     (root / league / "index.html").write_text(mma_league_page(league, nights), encoding="utf-8")
     urls.append((f"{SITE}{P()}/match/{league}/", data.get("checked")))
@@ -4219,7 +4261,10 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
                     print(f"  {league}/{g['slug']}: mis de côté (une seule version)", file=sys.stderr)
             games.sort(key=lambda gm: gm[1]["date"], reverse=True)
         listed = [g for g, _ in games]
-        probe_thumbnails([v["id"] for _, m in games for v in share_candidates(m["videos"], league)])
+        # every video without a score too: the league page's link picture picks among them by language (page_picture)
+        probe_thumbnails(list(dict.fromkeys(
+            [v["id"] for _, m in games for v in share_candidates(m["videos"], league)]
+            + [v["id"] for _, m in games for v in m["videos"] if scoreless(v, league)])))
         cur_file = folder / "current.json"
         current = [nations_named(x) for x in load(cur_file)] if cur_file.exists() else []
         sch_file = folder / "schedule.json"
