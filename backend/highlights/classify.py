@@ -13,11 +13,11 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 
 from .catalog import LANGUAGES, LEAGUES, Source
-from .teams import EUROPE, NATIONS, TEAMS
+from .teams import EUROPE, NAMES, NATIONS, TEAMS
 
 
 _AR_FOLD = str.maketrans({"\u0649": "\u064a", "\u0629": "\u0647", "\u0671": "\u0627"})
@@ -102,6 +102,17 @@ LEAGUE_KEYWORDS = {
     "nationschamp": ["nations championship", "world rugby nations championship", "championnat des nations",
                      "campeonato de naciones", "campionato delle nazioni"],
 }
+
+
+def _named_too(table: dict) -> None:
+    """A competition's names in the table of other languages and alphabets (names.json) join its keywords."""
+    for names in NAMES["competitions"].values():
+        for comp, spellings in names.items():
+            if comp in table:
+                table[comp].extend(n for n in (normalize(x).strip() for x in spellings) if n not in table[comp])
+
+
+_named_too(LEAGUE_KEYWORDS)
 _LEAGUE_KW_RE = {lg: _phrase_re(kws) for lg, kws in LEAGUE_KEYWORDS.items()}
 
 # Their clubs share names with football clubs (Strasbourg, Real Madrid...): such a league counts
@@ -132,6 +143,7 @@ CUPS = {
                  "asean mitsubishi electric cup", "aff suzuki cup", "aff mitsubishi electric cup",
                  "อาเซียน คัพ", "ชิงแชมป์อาเซียน", "ฟุตบอลชิงแชมป์อาเซียน", "อาเซียน ฮุนได คัพ"],
 }
+_named_too(CUPS)
 NATIONAL_CUPS = {"unl", "aseancup"}
 _CUP_RE = {cup: _phrase_re(kws) for cup, kws in CUPS.items()}
 # Rejected in league games, fine in cup games: the cups' names and their rounds.
@@ -221,7 +233,9 @@ _REJECTS = [
 _REJECT_RE = _phrase_re(_REJECTS + _CUP_TERMS)
 # Rugby: "Nations Championship" is no EFL Championship, and its finals are played like league games.
 _RUGBY_REJECT_RE = _phrase_re([r for r in _REJECTS if r not in ("championship", "champions cup", "challenge cup")])
-_CUP_REJECT_RE = _phrase_re([r for r in _REJECTS if r not in set(_CUP_TERMS)] + _NOT_UEFA)
+# « دوري ابطال », « ابطال اوروبا » keep the Saudi league's channel clear of the cups; in a title that names the
+# Champions League whole (« دوري ابطال اوروبا », names.json) they are its own name.
+_CUP_REJECT_RE = _phrase_re([r for r in _REJECTS if r not in set(_CUP_TERMS) | {"دوري ابطال", "ابطال اوروبا"}] + _NOT_UEFA)
 
 # Checked on the title only: Brazilian channels name these in every description.
 _TITLE_REJECT_RE = _phrase_re(["copa do brasil", "libertadores", "sul americana", "carioca",
@@ -619,6 +633,7 @@ NATIONAL = {
     "pokal": ["dfb pokal", "dfbpokal", "dfb cup", "german cup", "coupe d allemagne", "copa de alemania", "copa alemana",
               "كاس المانيا", "κυπελλο γερμανιας", "almanya kupasi"],
 }
+_named_too(NATIONAL)
 _NATIONAL_RE = {cup: _phrase_re(kws) for cup, kws in NATIONAL.items()}
 _NATIONAL_TERMS = {kw for kws in NATIONAL.values() for kw in kws} | set(_CUP_TERMS) | {"efl", "more", "pokal", "كاس", "κυπελλο", "kupasi", "kupa"}
 # Other cups that share a name, the women's and youth cups, draws, shoot-outs shown whole, live shows.
@@ -671,9 +686,70 @@ def national_cup(title: str, norm: str, first_line: str, source: Source, duratio
                       None if named and sure else "BOTH")
 
 
+# « 6-1 », « 2(4)-(5)1 », « 1-1 (2-3) », « 3-(2)-(2)2 »: the part of a title that carries the score (Source.score_part).
+_SCORE_PART_RE = re.compile(r"\d\s*(?:\(\d+\)\s*)?-\s*(?:\(\d+\)\s*-\s*)?(?:\(\d+\)\s*)?\d")
+_FIXTURE_LINE_RE = re.compile(r"\s*highlights from [^,]+,\s*([^,]+)", re.I)
+
+
+def _unsquash(part: str, leagues: tuple) -> str:
+    """« #Rosariocentral 2-0 #Boca » -> « rosario central 2-0 Boca »: a club written as a hashtag, in one word,
+    gets back the name our tables know, among the clubs of these leagues."""
+    def name(m: re.Match) -> str:
+        tag = normalize(m.group(1)).replace(" ", "")
+        for lg in leagues:
+            for _, aliases in TEAMS.get(lg, {}).values():
+                for alias in aliases:
+                    if alias.replace(" ", "") == tag:
+                        return f" {alias} "
+        return f" {m.group(1)} "
+    return re.sub(r"#([^\s#|]+)", name, part)
+
+
 def classify(title: str, source: Source, *, duration: int | None = None,
              audio_lang: str | None = None, published: datetime | None = None,
              description: str = "") -> Classified | None:
+    if source.score_part:
+        if source.title_must and not re.search(source.title_must, normalize(title)):
+            return None
+        parts = [p.strip() for p in title.split("|")]
+        scored = [p for p in parts if _SCORE_PART_RE.search(p)]
+        if len(scored) != 1:
+            return None
+        named = [p for p in parts if p not in scored
+                 and any(_LEAGUE_KW_RE[lg].search(normalize(p)) for lg in source.leagues if lg in _LEAGUE_KW_RE)]
+        # A channel of one competition does not always name it; one of several is read by its clubs then.
+        said = named or ([LEAGUE_KEYWORDS[source.leagues[0]][0]] if len(source.leagues) == 1 else [])
+        # the shoot-out's figures go: « 3-(2)-(2)2 » between two clubs is no score our reading of the sides knows
+        fixture = re.sub(r"-?\s*\(\d+\)\s*-?", " ", _unsquash(scored[0], source.leagues))
+        found = _classify(" | ".join([fixture, "highlights", *said]),
+                          replace(source, title_must=""), duration=duration, audio_lang=audio_lang,
+                          published=published, description=description)
+        return found if found and found.league in source.leagues else None
+    if not source.fixture_line:
+        return _classify(title, source, duration=duration, audio_lang=audio_lang, published=published,
+                         description=description)
+    # The competition is the one the description's first line names, and none other: « Lyon 35-22 Toulouse »
+    # is football by its clubs and the Top 14 by that line.
+    if source.title_must and not re.search(source.title_must, normalize(title)):
+        return None
+    m = _FIXTURE_LINE_RE.match(description.strip().split("\n", 1)[0]) if description else None
+    if not m:
+        return None
+    said = normalize(m.group(1))
+    named = [lg for lg in source.leagues if (_LEAGUE_KW_RE.get(lg) or _NATIONAL_RE[lg]).search(said)]
+    if len(named) != 1:
+        return None
+    # The title's last part is a headline (« … | Sevilla outlast opponents in shootout »): it names other clubs and
+    # words that mean something else elsewhere, and is left out.
+    fixture = " | ".join(title.split("|")[:2]).strip()
+    found = _classify(f"{fixture} | {m.group(1).strip()}", replace(source, leagues=(named[0],)), duration=duration,
+                      audio_lang=audio_lang, published=published, description=description)
+    return found if found and found.league == named[0] else None
+
+
+def _classify(title: str, source: Source, *, duration: int | None = None,
+              audio_lang: str | None = None, published: datetime | None = None,
+              description: str = "") -> Classified | None:
     if source.tennis:
         return tennis(title, source, duration)
     if source.mma or (source.mma_titles and re.search(source.mma_titles, normalize(title))):

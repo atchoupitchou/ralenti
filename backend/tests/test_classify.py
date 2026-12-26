@@ -630,3 +630,106 @@ def test_taiwan_s_channels():
                        ("開賽不到5分鐘就破蛋 #McCaffrey 50碼達陣 2026.12.18 舊金山49人 vs 洛杉磯閃電", d)):
         assert classify(title, src, duration=300) is None, title
     assert {"videoland", "dazntw"} <= {s.key for s in LIVE_SOURCES}  # read since 21 Dec 2026
+
+
+def test_premier_sports_takes_the_competition_from_its_description():
+    """Premier Sports' titles name the two sides only: the description's first line names the competition
+    (scope's reading of 24 Dec 2026, 87 summaries out of 87), and nothing else decides."""
+    ps = S["premiersports"]
+
+    def c(title, line, dur=360):
+        return classify(title, ps, duration=dur, description=line + "\nSubscribe to Premier Sports")
+
+    # Lyon and Toulouse are football clubs too: the line says the Top 14
+    g = c("HIGHLIGHTS | Lyon 35-22 Toulouse | Hosts end Toulouse's winning streak",
+          "Highlights from Lyon 35-22 Toulouse, TOP 14, 12/12/2026")
+    assert g.league == "top14" and len(g.teams) == 2
+    assert c("HIGHLIGHTS | Athletic Club 2-1 Real Betis | 10-men complete impressive comeback",
+             "Highlights from Athletic Club 2-1 Real Betis, LALIGA EA Sports, 20/12/2026").league == "laliga"
+    assert c("HIGHLIGHTS | Racing 92 52-24 Gloucester Rugby | Home side produce commanding performance",
+             "Highlights from Racing 92 52-24 Gloucester Rugby, Investec Champions Cup, 13/12/2026").league == "championscup"
+    assert c("HIGHLIGHTS | Ospreys 18-17 Harlequins | Hosts claim hard-fought win in Swansea",
+             "Highlights from Ospreys 18-17 Harlequins, EPCR Challenge Cup, 13/12/2026").league == "challengecup"
+    # the headline's « shootout » is not a shoot-out shown whole
+    assert c("HIGHLIGHTS | Cartagena 1-1 Sevilla (0-2 on pens) | Sevilla outlast opponents in shootout",
+             "Highlights from Cartagena 1-1 Sevilla (0-2 on pens), Copa del Rey, Round of 32, 17/12/2026").league == "copadelrey"
+    assert c("HIGHLIGHTS | Bologna 1-1 Palermo (2-1 on pens) | Skorupski leads Rossoblu through Coppa shootout",
+             "Highlights from Bologna 1-1 Palermo (2-1 on pens), Coppa Italia, 03/12/2026").league == "coppaitalia"
+    # competitions it was not taken for, whatever the clubs
+    assert c("HIGHLIGHTS | Bayern Munich 6-1 Hertha BSC | Michael Olise makes scoring return",
+             "Highlights from Bayern Munich 6-1 Hertha BSC, DFB-Pokal, 02/12/2026") is None
+    assert c("HIGHLIGHTS | Inter 1-2 Lazio | Gattuso ends Lazio's wait for a trophy with Supercoppa glory",
+             "Highlights from Inter 1-2 Lazio, Supercoppa Italiana, 22/12/2026") is None
+    assert c("HIGHLIGHTS | River Plate 3-1 Lanús | Thiago Almada seals River's place",
+             "Highlights from River Plate 3-1 Lanús, Liga Profesional de Fútbol, 30/11/2026") is None
+    assert c("HIGHLIGHTS | Celtic 2-0 Rangers | Old Firm joy",
+             "Highlights from Celtic 2-0 Rangers, William Hill Premiership, 30/11/2026") is None
+    # its other videos name clubs and scores too
+    assert c("All ELEVEN goals from Atlético de Madrid vs Real Betis in under two mimutes 😱",
+             "Highlights from Atlético de Madrid 6-5 Real Betis, LALIGA EA Sports, 06/12/2026") is None
+    assert c("Raphinha makes it 4-1 | Barcelona v Real Madrid", "Watch LALIGA live on Premier Sports") is None
+    # no line, no competition
+    assert c("HIGHLIGHTS | Lyon 35-22 Toulouse | Hosts end Toulouse's winning streak", "Subscribe") is None
+
+
+def test_second_versions_from_abroad_keep_their_summaries_only():
+    """Fox Deportes, TNT Sports Argentina, FloRugby and SuperSport, on titles of scope's survey of 24 Dec 2026."""
+    def c(key, title, dur=700):
+        return classify(title, S[key], duration=dur)
+
+    # Fox Deportes: the part with the score gives the sides, whatever the headline says
+    g = c("foxdeportes", "CHIVAS 2(4)-(5)1 CRUZ AZUL (Global: 3-3) | ¡'La Máquina' es bicampeón! | HIGHLIGHTS | Liga MX")
+    assert g.league == "ligamx" and len(g.teams) == 2
+    assert c("foxdeportes", "RIVER PLATE 6-1 INDEPENDIENTE | El 'Millonario' jugará la gran final | HIGHLIGHTS | Liga Argentina").league == "lpf"
+    assert c("foxdeportes", "Al-Ittihad 4-4 Al-Shabab | RESUMEN | Jornada 9 | Saudi Pro League").league == "saudi"
+    # not ours: the super cups, the women's league, other countries, a league the user did not ask this channel for
+    assert c("foxdeportes", "Al Ahly 1-3 Al-Nassr | RESUMEN | Final | Saudi Super Cup") is None
+    assert c("foxdeportes", "CHIVAS 1-1 RAYADAS | Se dieron con todo en semifinal de Guadalajara | HIGHLIGHTS | Liga MX Femenil") is None
+    assert c("foxdeportes", "MILLONARIOS 2-2 DEPORTIVO CALI | 'Millos' no logró clasificar a la final | HIGHLIGHTS | Liga Dimayor") is None
+    assert c("foxdeportes", "Vancouver Whitecaps 1-0 New England Revolution | MLS CUP | Final 2026 | HIGHLIGHTS") is None
+    assert c("foxdeportes", "GOL de Cristiano Ronaldo | Al Nassr 1-0 Al Qadsiah", dur=60) is None
+    # TNT Sports Argentina: clubs as hashtags in one word, the league never named
+    g = c("tntar", "CENTRAL BAJÓ A BOCA Y JUGARÁ LA FINAL DEL CLAUSURA | #Rosariocentral 2-0 #Boca | Resumen")
+    assert g.league == "lpf" and set(g.teams) == {"ROS", "BOC"}
+    assert set(c("tntar", "INDEPENDIENTE LE GANÓ A ARGENTINOS Y PASÓ A CUARTOS| #Argentinosjrs 1-2 #Independiente | Resumen").teams) == {"ARG", "IND"}
+    assert c("tntar", "PALMEIRAS ES CAMPEÓN DE LA CONMEBOL LIBERTADORES 2026 | #Palmeiras 1-0 #Estudiantes(LP) | Resumen") is None
+    # the Trofeo de Campeones is the Liga Profesional's own: kept with it (scope)
+    assert c("tntar", "RIVER GOLEÓ A BELGRANO Y ES EL CAMPEÓN DEL TROFEO DE CAMPEONES | #River 4-0 #Belgrano | Resumen").league == "lpf"
+    assert c("tntar", "EN VIVO: Leonardo Ponzio habla en conferencia de prensa tras River vs. Independiente") is None
+    # FloRugby and SuperSport: the European cups' summaries
+    assert c("florugby", "Exeter Chiefs vs Connacht Rugby Highlights | Round 2 Investec Champions Cup 2026-27", 315).league == "championscup"
+    assert c("florugby", "Ulster Rugby vs. Aviron Bayonnais | Round 2 EPCR Challenge Cup Highlights (Dec. 12, 2026)", 315).league == "challengecup"
+    assert c("supersport", "Bordeaux Begles v Stormers | Match Highlights | Champions Cup", 429).league == "championscup"
+    assert c("supersport", "France v Springboks | Match Highlights | Nations Championship", 313) is None
+
+
+def test_fox_deportes_shoot_out_written_inside_the_score():
+    g = classify("Rosario Central  3-(2)-(2)2 Barracas Central | Cuartos de Final | Argentina 2026 | HIGHLIGHTS",
+                 S["foxdeportes"], duration=1037)
+    assert g and g.league == "lpf" and set(g.teams) == {"ROS", "BAR"}
+
+
+def test_bein_mena_reads_arabic_names_from_the_table():
+    """beIN SPORTS MENA (the user, 26 Dec 2026: « crée une table de correspondance des noms des clubs et competitions
+    dans différentes langues et alphabets »): clubs and competitions are read in Arabic from names.json; only the
+    summaries of our competitions come in."""
+    b = S["beinmena"]
+    c = classify("ملخص مباراة تشلسي وأستون فيلا | الدوري الإنجليزي الممتاز - الجولة 16", b)
+    assert (c.league, c.teams, c.lang) == ("epl", ("CHE", "AVL"), "ar")
+    c = classify("ملخص مباراة أتلتيك بيلباو وريال بيتيس | الدوري الإسباني - الجولة 17#الدوري_الإسباني", b)
+    assert (c.league, c.teams) == ("laliga", ("ATH", "BET"))
+    # the Champions League's whole name is no reject, the Asian and African ones stay out
+    c = classify("ملخص مباراة شتوتغارت وليل | دوري أبطال أوروبا - الجولة السادسة", b)
+    assert (c.league, c.teams) == ("ucl", ("bundesliga:VFB", "ligue1:LOSC"))
+    c = classify("ملخص مباراة ألمانيا وهولندا | دوري الأمم الأوروبية - الجولة السادسة", b)
+    assert (c.league, c.teams) == ("unl", ("nations:GER", "nations:NED"))
+    assert classify("‫🎬 ملخص مباراة ليفربول وتشلسي | كأس الرابطة الإنجليزية - دور الـ16‬", b).league == "carabao"
+    for other in ("ملخص مباراة الهلال والعين | دوري أبطال آسيا للنخبة - الجولة السادسة",
+                  "ملخص مباراة الزمالك ويانغ أفريكانز | دوري أبطال أفريقيا - الجولة 3",
+                  "ملخص مباراة مصر ومالاوي | تصفيات كأس أمم إفريقيا 2027 - الجولة الثالثة",
+                  "ملخص مواجهة فرنسا وقطر - المباراة الأولى | كأس العالم للبادل قطر 2026",
+                  "آرسنال ينجو من فخ اليونايتد وليفربول يحسم قمة الأنفيلد! | وقت إضافي",
+                  "إيليا غرويف يسجل بالخطأ في مرمى فريقه ليدز يونايتد، مانحاً أستون فيلا هدفاً! ⚽️"):
+        assert classify(other, b) is None, other
+    # the Saudi league's channel still keeps the cups out
+    assert classify("ملخص مباراة الهلال والنصر | دوري أبطال آسيا", S["thmanyah"]) is None

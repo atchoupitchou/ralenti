@@ -1,0 +1,506 @@
+{
+ "_note": "Names of clubs and competitions in other languages and alphabets, as channels write them in their titles (the user, 26 Dec 2026: « crée une table de correspondance des noms des clubs et competitions dans différentes langues et alphabets »). teams: language -> \"league:KEY\" -> spellings (\"europe\" for the cup-only clubs, \"nations\" for the national teams); competitions: language -> competition -> names. teams.py adds the spellings to each club's aliases, classify.py the names to each competition's keywords. Arabic: read by scope on beIN SPORTS MENA's titles, 20 Oct to 26 Dec 2026, every name seen in a real title.",
+ "teams": {
+  "ar": {
+   "bundesliga:B04": [
+    "باير ليفركوزن"
+   ],
+   "bundesliga:BVB": [
+    "بوروسيا دورتموند"
+   ],
+   "bundesliga:FCB": [
+    "بايرن ميونيخ"
+   ],
+   "bundesliga:RBL": [
+    "لايبتسيغ"
+   ],
+   "bundesliga:SCF": [
+    "فرايبورغ"
+   ],
+   "bundesliga:VFB": [
+    "شتوتغارت"
+   ],
+   "epl:ARS": [
+    "آرسنال",
+    "أرسنال"
+   ],
+   "epl:AVL": [
+    "أستون فيلا"
+   ],
+   "epl:BHA": [
+    "برايتون",
+    "برايتون آند هوف ألبيون",
+    "برايتون أند هوف ألبيون"
+   ],
+   "epl:BOU": [
+    "بورنموث"
+   ],
+   "epl:BRE": [
+    "برينتفورد"
+   ],
+   "epl:CHE": [
+    "تشلسي",
+    "تشيلسي"
+   ],
+   "epl:COV": [
+    "كوفنتري سيتي"
+   ],
+   "epl:CRY": [
+    "كريستال بالاس"
+   ],
+   "epl:EVE": [
+    "إيفرتون"
+   ],
+   "epl:FUL": [
+    "فولهام"
+   ],
+   "epl:HUL": [
+    "هال سيتي"
+   ],
+   "epl:IPS": [
+    "إبسويتش تاون",
+    "إيبسويتش تاون"
+   ],
+   "epl:LEE": [
+    "ليدز يونايتد"
+   ],
+   "epl:LIV": [
+    "ليفربول"
+   ],
+   "epl:MCI": [
+    "مانشستر سيتي"
+   ],
+   "epl:MUN": [
+    "مانشستر يونايتد"
+   ],
+   "epl:NEW": [
+    "نيوكاسل",
+    "نيوكاسل يونايتد"
+   ],
+   "epl:NFO": [
+    "نوتنغهام فورست",
+    "نوتينغهام فورست"
+   ],
+   "epl:SUN": [
+    "سندرلاند"
+   ],
+   "epl:TOT": [
+    "توتنهام",
+    "توتنهام هوتسبير"
+   ],
+   "eredivisie:AJA": [
+    "أياكس"
+   ],
+   "eredivisie:AZ": [
+    "ألكمار"
+   ],
+   "eredivisie:FEY": [
+    "فاينورد",
+    "فينورد"
+   ],
+   "eredivisie:PSV": [
+    "آيندهوفن",
+    "أيندهوفن",
+    "بي إس في أيندهوفن"
+   ],
+   "europe:BOD": [
+    "بودو غليمت",
+    "بودو/غليمت"
+   ],
+   "europe:CRA": [
+    "يونيفرسيتاتيا كرايوفا"
+   ],
+   "europe:CSK": [
+    "سسكا صوفيا",
+    "سيسكا صوفيا"
+   ],
+   "europe:CZV": [
+    "النجم الأحمر"
+   ],
+   "europe:EGN": [
+    "إغناتيا روغوزيني"
+   ],
+   "europe:FCK": [
+    "كوبنهاغن"
+   ],
+   "europe:FTC": [
+    "فرنسفاروشي"
+   ],
+   "europe:HEA": [
+    "هارت أوف ميدلوثيان",
+    "هارتس"
+   ],
+   "europe:JAB": [
+    "يابلونتس"
+   ],
+   "europe:JAG": [
+    "ياغيلونيا بياويستوك"
+   ],
+   "europe:LASK": [
+    "لاسك"
+   ],
+   "europe:LRI": [
+    "لينكولن ريد إمبس"
+   ],
+   "europe:LUG": [
+    "لوغانو"
+   ],
+   "europe:MJA": [
+    "ميالبو"
+   ],
+   "europe:OMO": [
+    "أومونيا"
+   ],
+   "europe:PAF": [
+    "بافوسو"
+   ],
+   "europe:PLZ": [
+    "فيكتوريا بلزن"
+   ],
+   "europe:RFS": [
+    "ريغا"
+   ],
+   "europe:SAB": [
+    "صباح",
+    "صباح الأذري"
+   ],
+   "europe:SHA": [
+    "شاختار دونيتسك",
+    "شاختار دونييتسك"
+   ],
+   "europe:SLA": [
+    "سلافيا براغ"
+   ],
+   "europe:SLO": [
+    "سلوفان براتيسلافا"
+   ],
+   "europe:THU": [
+    "ثون"
+   ],
+   "europe:VIK": [
+    "فايكنغ",
+    "فايكينغ",
+    "فايكينغ النرويجي"
+   ],
+   "europe:ZAL": [
+    "كاوناس زالغيريس"
+   ],
+   "gsl:AEK": [
+    "آيك أثينا"
+   ],
+   "gsl:OFI": [
+    "أوفي"
+   ],
+   "gsl:OLY": [
+    "أولمبياكوس"
+   ],
+   "gsl:PAO": [
+    "باناثيناكوس",
+    "باناثينايكوس"
+   ],
+   "laliga:ALA": [
+    "ألافيس",
+    "ديبورتيفو ألافيس"
+   ],
+   "laliga:ATH": [
+    "أتلتيك بلباو",
+    "أتلتيك بيلباو",
+    "أتلتيك كلوب"
+   ],
+   "laliga:ATM": [
+    "أتلتيكو مدريد",
+    "أتليتيكو مدريد"
+   ],
+   "laliga:BET": [
+    "ريال بيتيس"
+   ],
+   "laliga:CEL": [
+    "سيلتا فيغو",
+    "سلتا فيغو"
+   ],
+   "laliga:DEP": [
+    "ديبورتيفو لا كورونيا",
+    "ديبورتيفو لاكورونيا"
+   ],
+   "laliga:ELC": [
+    "إلتشي"
+   ],
+   "laliga:ESP": [
+    "إسبانيول"
+   ],
+   "laliga:FCB": [
+    "برشلونة"
+   ],
+   "laliga:GET": [
+    "خيتافي"
+   ],
+   "laliga:LEV": [
+    "ليفانتي"
+   ],
+   "laliga:MAL": [
+    "ملقا"
+   ],
+   "laliga:OSA": [
+    "أوساسونا"
+   ],
+   "laliga:RAC": [
+    "راسينغ سانتاندير"
+   ],
+   "laliga:RAY": [
+    "رايو فايكانو",
+    "رايو فاييكانو"
+   ],
+   "laliga:RMA": [
+    "ريال مدريد"
+   ],
+   "laliga:RSO": [
+    "ريال سوسيداد",
+    "ريال سوسييداد"
+   ],
+   "laliga:SEV": [
+    "إشبيلية"
+   ],
+   "laliga:VAL": [
+    "فالنسيا"
+   ],
+   "laliga:VIL": [
+    "فياريال"
+   ],
+   "ligaportugal:FCP": [
+    "بورتو"
+   ],
+   "ligaportugal:SCB": [
+    "سبورتينغ براغا"
+   ],
+   "ligaportugal:SCP": [
+    "سبورتينغ",
+    "سبورتينغ لشبونة"
+   ],
+   "ligaportugal:SLB": [
+    "بنفيكا"
+   ],
+   "ligue1:AJA": [
+    "أوكسير"
+   ],
+   "ligue1:ASM": [
+    "موناكو"
+   ],
+   "ligue1:ESTAC": [
+    "تروا"
+   ],
+   "ligue1:FCL": [
+    "لوريان"
+   ],
+   "ligue1:HAC": [
+    "لوهافر"
+   ],
+   "ligue1:LMFC": [
+    "لو مان"
+   ],
+   "ligue1:LOSC": [
+    "ليل"
+   ],
+   "ligue1:OGCN": [
+    "نيس"
+   ],
+   "ligue1:OL": [
+    "ليون"
+   ],
+   "ligue1:OM": [
+    "مارسيليا",
+    "مرسيليا"
+   ],
+   "ligue1:PFC": [
+    "باريس إف سي"
+   ],
+   "ligue1:PSG": [
+    "باريس سان جيرمان"
+   ],
+   "ligue1:RCL": [
+    "لونس",
+    "لانس"
+   ],
+   "ligue1:SB29": [
+    "بريست"
+   ],
+   "ligue1:SRFC": [
+    "رين"
+   ],
+   "ligue1:TFC": [
+    "تولوز"
+   ],
+   "nations:BEL": [
+    "بلجيكا"
+   ],
+   "nations:CRO": [
+    "كرواتيا"
+   ],
+   "nations:CZE": [
+    "جمهورية التشيك"
+   ],
+   "nations:DEN": [
+    "الدنمارك"
+   ],
+   "nations:ENG": [
+    "إنجلترا"
+   ],
+   "nations:ESP": [
+    "إسبانيا"
+   ],
+   "nations:FRA": [
+    "فرنسا"
+   ],
+   "nations:GER": [
+    "ألمانيا"
+   ],
+   "nations:GRE": [
+    "اليونان"
+   ],
+   "nations:ITA": [
+    "إيطاليا"
+   ],
+   "nations:NED": [
+    "هولندا"
+   ],
+   "nations:NOR": [
+    "النرويج"
+   ],
+   "nations:POR": [
+    "البرتغال"
+   ],
+   "nations:SRB": [
+    "صربيا"
+   ],
+   "nations:TUR": [
+    "تركيا"
+   ],
+   "nations:WAL": [
+    "ويلز"
+   ],
+   "proleague:CLB": [
+    "كلوب بروج"
+   ],
+   "proleague:STV": [
+    "سينت ترودين"
+   ],
+   "proleague:USG": [
+    "يونيون سان جيلواز"
+   ],
+   "saudi:AHL": [
+    "الأهلي",
+    "الأهلي السعودي"
+   ],
+   "saudi:HIL": [
+    "الهلال",
+    "الهلال السعودي"
+   ],
+   "saudi:ITT": [
+    "الاتحاد"
+   ],
+   "saudi:NAS": [
+    "النصر"
+   ],
+   "saudi:QAD": [
+    "القادسية"
+   ],
+   "seriea:ATA": [
+    "آتالانتا",
+    "أتالانتا"
+   ],
+   "seriea:COM": [
+    "كومو"
+   ],
+   "seriea:INT": [
+    "إنتر"
+   ],
+   "seriea:JUV": [
+    "يوفنتوس"
+   ],
+   "seriea:MIL": [
+    "ميلان"
+   ],
+   "seriea:NAP": [
+    "نابولي"
+   ],
+   "seriea:ROM": [
+    "روما"
+   ],
+   "superlig:ALA": [
+    "ألانيا سبور"
+   ],
+   "superlig:BJK": [
+    "بشكتاش",
+    "بشيكتاش"
+   ],
+   "superlig:COR": [
+    "تشوروم"
+   ],
+   "superlig:EYU": [
+    "أيوب سبور"
+   ],
+   "superlig:FEN": [
+    "فنربهتشه"
+   ],
+   "superlig:GAL": [
+    "غالطة سراي",
+    "غلطة سراي"
+   ],
+   "superlig:GAZ": [
+    "غازي عنتاب"
+   ],
+   "superlig:GOZ": [
+    "غوزتيبه"
+   ],
+   "superlig:KAS": [
+    "قاسم باشا"
+   ],
+   "superlig:KOC": [
+    "كوجالي سبور"
+   ],
+   "superlig:RIZ": [
+    "ريزاسبور",
+    "ريزة سبور"
+   ],
+   "superlig:TRA": [
+    "طرابزون سبور",
+    "طرابزون سبورت"
+   ]
+  }
+ },
+ "competitions": {
+  "ar": {
+   "epl": [
+    "الدوري الإنجليزي الممتاز",
+    "الدوري الانجليزي الممتاز"
+   ],
+   "laliga": [
+    "الدوري الإسباني"
+   ],
+   "superlig": [
+    "الدوري التركي الممتاز",
+    "الدوري التركي"
+   ],
+   "ligue1": [
+    "الدوري الفرنسي"
+   ],
+   "ucl": [
+    "دوري أبطال أوروبا"
+   ],
+   "uel": [
+    "الدوري الأوروبي"
+   ],
+   "uecl": [
+    "دوري المؤتمر الأوروبي"
+   ],
+   "unl": [
+    "دوري الأمم الأوروبية"
+   ],
+   "cdf": [
+    "كأس فرنسا"
+   ],
+   "carabao": [
+    "كأس الرابطة الإنجليزية"
+   ]
+  }
+ }
+}

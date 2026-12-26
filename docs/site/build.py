@@ -13,12 +13,12 @@ from pathlib import Path
 from string import Template
 
 OUT = Path(__file__).resolve().parent.parent / "install"
-LIVE = ["fr", "en", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "ja", "th", "vi", "ar", "zh-Hant"]
+LIVE = ["fr", "en", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "ja", "th", "vi", "ar", "zh-Hant", "id"]
 # Written and wired, not online: built only with RALENTI_PENDING=1 in the environment (the site has no test channel;
 # build.py, legal.py, foot_pages.py and vpn.py all read LANGS from here). To put one online: move it to LIVE and
 # take it out of sitebar.PENDING. Traditional Chinese went online on 21 Dec 2026 (the user: « Oui, tout, VPN chinois »).
-PENDING = ["id"]   # Indonesian (scope, 24 Dec 2026; the user: « oui, confie l'indonésien »): online with the grouped
-# send of January 2027, not before 7 Jan, on the user's yes
+# Indonesian went online on 26 Dec 2026 (the user, 26 Dec 2026: « site web, /match, /web et /tv en indonésien aujourd'hui »).
+PENDING = []
 LANGS = LIVE + (PENDING if os.environ.get("RALENTI_PENDING") else [])
 # Without VPN pages of their own: their links lead to another language's (sitebar.VPN_FROM).
 NO_VPN = {"id"}  # Indonesian reads the English ones (scope, 24 Dec 2026); Traditional Chinese has its own (vpn_zh_hant.py)

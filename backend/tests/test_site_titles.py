@@ -46,7 +46,7 @@ def event(league: str, name: str, date="2026-12-12T20:00:00Z") -> tuple[str, str
 
 
 def test_every_language_has_the_words():
-    assert set(TITLE.TEXTS) - {"zh-hant"} == set(site.LANGS) - {"zh-hant"}  # Chinese is written, its pages not online yet
+    assert set(TITLE.TEXTS) - site.HELD == set(site.LANGS) - site.HELD  # a held language may be written before its pages are online
     for lang, t in TITLE.TEXTS.items():
         assert {"head", "event", "free", "lead", "night"} <= set(t), lang
         assert "{round}" in t["lead"] and "{span}" in t["night"] and FREE.search(t["free"]), lang
@@ -221,7 +221,7 @@ def test_no_cup_title_loses_its_round_or_its_date():
         names = site.title_names(site.round_label(g), site.cup_short("LAST_64", "cdf"), d, "LAST_64")
         assert site.latest_meta(lname, the, names, "plain", "x")[0] == title
     assert TITLE.fractions("it", "LAST_32") == ["16esimi di finale", "1/16"] and TITLE.fractions("en", "LAST_16") == ["Last 16", "1/8"]
-    assert TITLE.fractions("fr", "SEMI_FINALS") == [] and set(TITLE.FRAC) - {"zh-hant"} == set(site.LANGS) - {"zh-hant"}
+    assert TITLE.fractions("fr", "SEMI_FINALS") == [] and set(TITLE.FRAC) - site.HELD == set(site.LANGS) - site.HELD
 
 
 def test_a_width_counts_what_a_result_shows():

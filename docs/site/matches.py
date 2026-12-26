@@ -15,6 +15,8 @@ whole too, from current.json: its games to come say when, those played without a
 at each publication, never committed.
 
 Traditional Chinese (/zh-hant/match/) is online since 21 Dec 2026 (ZH_HANT_PAGES below; False takes it out again).
+Indonesian (/id/match/) is online since 26 Dec 2026 (ID_PAGES below; False takes it out again; --id or ID_PAGES=1 in
+the environment then builds it for a preview).
 """
 import argparse
 import html
@@ -62,20 +64,29 @@ TEXTS = match_texts.TEXTS
 # native reader yet. False closes it again: it is not built, and the other languages' pages do not name it (hreflang,
 # the bar's menu, the sitemaps); --zh-hant or ZH_HANT_PAGES=1 then builds it for a preview.
 ZH_HANT_PAGES = True
-HELD = {"zh-hant"}  # the languages TEXTS has that are not built
+# Indonesian (id, /id/) is online (the user, 26 Dec 2026: « site web, /match, /web et /tv en indonésien aujourd'hui »),
+# not read by a native reader yet. False closes it again, as for Chinese; --id or ID_PAGES=1 then builds it for a preview.
+ID_PAGES = True
+HELD = {"zh-hant", "id"}  # the languages TEXTS has that are not built
 
 
-def site_langs(zh_hant: bool = False) -> tuple:
-    return ("fr",) + tuple(l for l in TEXTS if l not in HELD or (l == "zh-hant" and zh_hant))
+def site_langs(zh_hant: bool = False, indonesian: bool = False) -> tuple:
+    return ("fr",) + tuple(l for l in TEXTS if l not in HELD or (l == "zh-hant" and zh_hant) or (l == "id" and indonesian))
 
 
-LANGS = site_langs(ZH_HANT_PAGES or os.environ.get("ZH_HANT_PAGES") == "1")
+LANGS = site_langs(ZH_HANT_PAGES or os.environ.get("ZH_HANT_PAGES") == "1", ID_PAGES or os.environ.get("ID_PAGES") == "1")
 
 
 def enable_zh_hant() -> None:
     """Builds /zh-hant/ too, and names it on the other languages' pages (--zh-hant)."""
     global LANGS
-    LANGS = site_langs(True)
+    LANGS = site_langs(True, "id" in LANGS)
+
+
+def enable_id() -> None:
+    """Builds /id/ too, and names it on the other languages' pages (--id)."""
+    global LANGS
+    LANGS = site_langs("zh-hant" in LANGS, True)
 
 
 L = "fr"
@@ -455,7 +466,7 @@ def kickoff(iso: str) -> str:
     """"mardi 2 décembre 2026 à 20 h 30", Paris time; "Tuesday 2 December 2026, 19:30 UTC"."""
     d = when(iso)
     if L != "fr":
-        return T("kickoff", date=long_date(d), hm=f"{d.hour:02d}:{d.minute:02d}")
+        return T("kickoff", date=long_date(d), hm=hm(d))
     return f"{long_date(d)} à {d.hour} h {d.minute:02d}"
 
 
@@ -485,6 +496,7 @@ TZ_TEXTS = {  # the time shown: the reader's, the stadium's; then the buttons' l
     "el": ("η ώρα σου", "τοπική ώρα", "Δείξε την τοπική ώρα του γηπέδου", "Δείξε την ώρα σου"),
     "ar": ("توقيتك", "التوقيت المحلي", "اعرض التوقيت المحلي للملعب", "اعرض توقيتك"),
     "zh-hant": ("你的時間", "當地時間", "顯示球場當地時間", "顯示你的時間"),
+    "id": ("waktumu", "waktu setempat", "Tampilkan waktu setempat stadion", "Tampilkan waktumu"),
 }
 
 
@@ -515,8 +527,9 @@ def ttime(league: str, g: dict, fmt: str, text: str) -> str:
 
 
 def tz_label() -> str:
-    """Once a block: which time the block shows. UTC said in every language but French (Paris time, as always)."""
-    return '<span class="tzl" hidden></span>' if L == "fr" else '<span class="tzl">UTC</span>'
+    """Once a block: which time the block shows, said without JavaScript too (UX, 12 Dec 2026: the short lines
+    gave an hour and no zone): Paris time in French, UTC elsewhere. TIME_JS then writes the reader's."""
+    return '<span class="tzl">heure de Paris</span>' if L == "fr" else '<span class="tzl">UTC</span>'
 
 
 def time_script() -> str:
@@ -531,6 +544,8 @@ def time_script() -> str:
            "ck": "vers {hh} h" if fr else re.sub(r"\s*[（(]?UTC[)）]?", "", TEXTS[L]["clock"]).replace("{h:02d}", "{h2}").replace("{h}", "{hh}"),
            "cm": "vers minuit" if fr else re.sub(r"\s*[（(]?UTC[)）]?", "", TEXTS[L]["clock_midnight"]),
            "lab": TZ_TEXTS[L]}
+    if not fr and TEXTS[L].get("hm_sep"):  # « 20.45 »: only where it is not « : », the other languages' pages unchanged
+        cfg["hs"] = TEXTS[L]["hm_sep"]
     return (f'<script type="application/json" id="tzc">{json.dumps(cfg, ensure_ascii=False)}</script>'
             f'<style>{TIME_CSS}</style>')  # TIME_JS is in the shared file (t1z: 4.4 KB a page, ~15,700 pages)
 
@@ -570,7 +585,7 @@ TIME_JS = """(function () {
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function fill(s, o) { return s.replace(/\\{(\\w+)\\}/g, function (_, k) { return o[k] === undefined ? "" : o[k]; }); }
   function render(t) {
-    var d = new Date(t.getAttribute("datetime")), f = fields(d, t), hm = pad(f.h) + ":" + pad(f.i), k = t.dataset.f;
+    var d = new Date(t.getAttribute("datetime")), f = fields(d, t), hm = pad(f.h) + (C.hs || ":") + pad(f.i), k = t.dataset.f;
     if (k === "hm") {
       var b = zoned(d, C.base);  // a day's column: the day said when the game falls on another
       t.textContent = (b.d !== f.d ? C.ws[f.w] + " " : "") + hm;
@@ -662,14 +677,24 @@ def vlang() -> str:
     return L.split("-")[0]
 
 
+OTHER_SCRIPTS = {"ar", "el", "ja", "th", "zh"}
+
+
+def other_script(v: dict) -> bool:
+    """A version whose language is written in another alphabet than the page's: it never leads a page when one the
+    reader can at least read the title of exists (beIN SPORTS MENA's long Arabic summaries led German and Indonesian
+    pages, forge's measure of 26 Dec 2026)."""
+    return v["lang"] in OTHER_SCRIPTS and v["lang"] != vlang()
+
+
 def best(videos: list[dict]) -> dict | None:
     """The version to show first from France: one that plays here, official, French, the summary.
-    In another language: one in that language, then one that plays everywhere, official, the summary,
-    the longest."""
+    In another language: one in that language, then one that plays everywhere, one in the page's alphabet, official,
+    the summary, the longest."""
     rank = {"extended": 0, "condensed": 1, "short": 2}
     if L != "fr":
         vs = sorted(videos, key=lambda v: (not v.get("embed", True), v["lang"] != vlang(), not everywhere(v),
-                                           not v.get("official"), rank.get(v["fmt"], 3), -v["dur"]))
+                                           other_script(v), not v.get("official"), rank.get(v["fmt"], 3), -v["dur"]))
         return vs[0] if vs else None
     here = [v for v in videos if plays_here(v)]
     rank = {"extended": 0, "condensed": 1, "short": 2}
@@ -726,6 +751,11 @@ STYLE = """
 @font-face { font-family: "Big Shoulders"; src: url(/assets/big_shoulders_extrabold.ttf) format("truetype"); font-weight: 800; font-display: swap; }
 @font-face { font-family: "Barlow"; src: url(/assets/barlow_regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Barlow"; src: url(/assets/barlow_semibold.ttf) format("truetype"); font-weight: 600; font-display: swap; }
+/* Our two families have no Greek letters: Fira under their names for those letters only, in every language (the
+   language list says « Ελληνικά », Greek clubs keep their names), as on the site's pages (build.py). */
+@font-face { font-family: "Big Shoulders"; src: url(/assets/fira_sans_extra_condensed_extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; unicode-range: U+0370-03FF, U+1F00-1FFF; }
+@font-face { font-family: "Barlow"; src: url(/assets/fira_sans_regular.woff2) format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0370-03FF, U+1F00-1FFF; }
+@font-face { font-family: "Barlow"; src: url(/assets/fira_sans_semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0370-03FF, U+1F00-1FFF; }
 :root { --gutter: clamp(1.1rem, .6rem + 2.5vw, 2.5rem); --radius: clamp(12px, .5rem + .6vw, 18px); }
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -919,6 +949,7 @@ document.querySelectorAll("button.player").forEach(function (b) {
 # videos; the others are 4:3 with black bands.
 THUMBS = [("maxresdefault", 1280, 720), ("sddefault", 640, 480), ("hqdefault", 480, 360)]
 _THUMB_CACHE: dict[str, tuple[str, int, int]] = {}
+_ASKED: set[str] = set()  # the videos whose thumbnail this build has asked for
 
 
 def probe_thumbnails(ids: list[str]) -> None:
@@ -927,23 +958,46 @@ def probe_thumbnails(ids: list[str]) -> None:
     from concurrent.futures import ThreadPoolExecutor
 
     def one(vid: str) -> None:
-        for name, w, h in THUMBS[:-1]:
+        missing = 0
+        for name, w, h in THUMBS:
             url = f"https://i.ytimg.com/vi/{vid}/{name}.jpg"
             try:
                 with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=5) as r:
                     if r.status == 200:
                         _THUMB_CACHE[vid] = (url, w, h)
                         return
+            except urllib.error.HTTPError as err:
+                missing += err.code == 404
             except Exception:
                 pass
-        _THUMB_CACHE[vid] = (f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg", 480, 360)
+        # YouTube has none of its sizes: the video is gone (the robot learns it at its weekly recheck), and its
+        # picture must not be a page's (forge, 26 Dec 2026: a Turkish page shared a dead picture). A network
+        # failure says nothing: the smallest size, as before, and asked again at the next build.
+        if missing == len(THUMBS):
+            _THUMB_CACHE[vid] = ("", 0, 0)
 
+    # Asked again though known: the smallest size, which is also what a failed reading leaves, at every build (a
+    # few dozen), and every video about once a day, a ninety-sixth of them at each quarter of an hour. A video
+    # removed since its picture was found kept it for good, and one marked gone stayed gone (forge, 26 Dec 2026:
+    # 58 pages shared a dead picture).
+    import time
+    import zlib
+    slot = int(time.time() // 900) % 96
+    again = lambda v: (_THUMB_CACHE[v][0].endswith("/hqdefault.jpg") or zlib.crc32(v.encode()) % 96 == slot)
+    # once a build: each language asks for the same videos (forge: 1,360 requests for 60 videos)
+    ask = [v for v in set(ids) if v not in _ASKED and (v not in _THUMB_CACHE or again(v))]
+    _ASKED.update(ask)
     with ThreadPoolExecutor(16) as pool:
-        list(pool.map(one, [v for v in set(ids) if v not in _THUMB_CACHE]))
+        list(pool.map(one, ask))
 
 
 def thumbnail(vid: str) -> tuple[str, int, int]:
     return _THUMB_CACHE.get(vid) or (f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg", 480, 360)
+
+
+def pictured(v: dict) -> bool:
+    """False for a video YouTube serves no thumbnail of (probe_thumbnails)."""
+    return _THUMB_CACHE.get(v["id"], ("?",))[0] != ""
 
 
 # Does a source write the final score on its thumbnails? True yes, False never, None by chance; scope reads the
@@ -960,22 +1014,51 @@ def scoreless(v: dict, league: str = "") -> bool:
 
 def share_candidates(videos: list[dict], league: str = "") -> list[dict]:
     """The videos whose thumbnail may be a shared link's picture: the one shown first when its source never writes
-    the score, else every video of the game from such a source, else the one shown first as before (the user,
-    20 Dec 2026, on what a shared link should show: « Sans le score »). A source not read yet counts as one that
-    may write it. The video played is not this function's business."""
+    the score, else every video of the game from such a source, else none: the link then shows the site's poster
+    (the user, 20 Dec 2026, on what a shared link should show: « Sans le score »; until 24 Dec 2026 the video
+    shown first was taken when no source was sure, and 2,301 match pages shared a score: forge's count, UX's « A »).
+    A source not read yet, or one that writes it by chance, counts as one that writes it. The video played is not
+    this function's business."""
     top = best(videos) or (videos[0] if videos else None)
     if not top:
         return []
-    clean = [v for v in videos if scoreless(v, league)]
-    return [top] if top in clean or not clean else clean
+    clean = [v for v in videos if scoreless(v, league) and pictured(v)]
+    return [top] if top in clean else clean
 
 
 def share_picture(videos: list[dict], league: str = "") -> tuple[str, int, int] | None:
     """The picture of a link to a game's page: among share_candidates, the largest thumbnail, then the most seen."""
-    cands = share_candidates(videos, league)
+    cands = [v for v in share_candidates(videos, league) if pictured(v)]
     if not cands:
         return None
     return thumbnail(max(cands, key=lambda v: (thumbnail(v["id"])[1], v.get("views") or 0))["id"])
+
+
+def page_picture(games: list, league: str = "") -> tuple[str, int, int] | None:
+    """The picture of a link to a page that lists games (a competition, a cup, an MMA league; a team's page keeps the
+    card that names the club, UX): the thumbnail of the
+    first of these games that has a video from a source that never writes the score (the user, 24 Dec 2026, to UX's
+    « A »: such a link showed the app's poster, a TV screen with another sport's game). Stricter than a match page:
+    a thumbnail that may show a score is never taken, the next game is tried, and None leaves the page its own
+    picture. [games]: in the order of preference, None and repeats allowed; a list of videos stands for a game.
+    The page's language counts (UX, after a Thai thumbnail on every language's Bundesliga page): in a game, the
+    page's language first, then English, then the others; a game with neither gives way to the next one that has
+    one, and only when none has does the first game give what it has. The order changes, nothing is left out.
+    That next game is at most 7 days older than the first (UX: another game's picture from two weeks back misleads
+    more than a text in another language); a game without a date is not bounded."""
+    mine = L.split("-")[0]
+    tier = lambda v: 0 if (v.get("lang") or "").split("-")[0] == mine else 1 if v.get("lang") == "en" else 2
+    cleans = []
+    for g in games:
+        videos = g if isinstance(g, list) else (g or {}).get("videos") or []
+        clean = [v for v in videos if scoreless(v, league) and pictured(v)]
+        if clean:
+            cleans.append((clean, when(g["date"]) if isinstance(g, dict) and g.get("date") else None))
+    floor = cleans[0][1] - timedelta(days=7) if cleans and cleans[0][1] else None
+    near = [c for c, d in cleans if min(map(tier, c)) < 2 and (floor is None or d is None or d >= floor)]
+    for clean in near[:1] or [c for c, _ in cleans[:1]]:
+        return thumbnail(min(clean, key=lambda v: (tier(v), -thumbnail(v["id"])[1], -(v.get("views") or 0)))["id"])
+    return None
 
 
 # The site's sharing picture (1200×630), when the install site has it; set by build().
@@ -994,11 +1077,16 @@ MMA_SHOWN: list[dict] = []  # the MMA leagues with a page, for the hub
 SHARED: dict[str, str] = {}  # the shared files' paths under the site → their content
 
 
-def shared(text: str, ext: str) -> str:
-    """The path of a shared file holding text, named after its content so that a cache never serves an old one."""
+def shared(text: str, ext: str, name: str = "") -> str:
+    """The path of a shared file holding text. With a name (« base », « end », « app »), the file keeps its address
+    for the language whatever it holds: what every page of a language shares (the site's style, the bar, the
+    footer, the scripts) no longer changes every page's address of it, hence every page, each time a rule or a text
+    of the form moves (37,000 pages copied again for one corrected text, Dec 2026); caches keep a file ten minutes,
+    as they keep a page. Without a name it is named after its content: a part's own style, which only the pages
+    showing that part link to."""
     import hashlib
-    path = f"/match/s/{hashlib.sha256(text.encode()).hexdigest()[:12]}.{ext}"
-    SHARED[path] = text
+    path = f"/match/s/{name}-{bar_code(L)}.{ext}" if name else f"/match/s/{hashlib.sha256(text.encode()).hexdigest()[:12]}.{ext}"
+    assert SHARED.setdefault(path, text) == text, f"{path}: two contents under one name"
     return path
 
 
@@ -1046,17 +1134,25 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
     # content): a page weighs a third of what it did and the browser keeps them from page to page.
     body_css = "".join(re.findall(r"<style>(.*?)</style>", body, re.S))
     body = re.sub(r"<style>.*?</style>\n?", "", body, flags=re.S)
+    # Three sheets, in the order their rules had in one: what every page of the language shares before a part's own
+    # style (a fixed address), the style of the parts this page shows (named after its content), and what every page
+    # shares after it (a fixed address).
     css = STYLE + LOCAL_VARS + FACTS_CSS + ("" if L == "fr" else TEXTS[L].get("css", ""))
     if rtl():  # the page's mirror under html[dir=rtl] (web/rtl_css.py); the bar brings its own
         css += sitebar._mirror(css)
     sg_html, sg_css, sg_js = suggest.suggest(bar_code(L), link=False, split=True, version=texts_version()) if L != "fr" else ("", "", "")
-    css += bar_css + body_css + sg_css  # in the order they had in the page; the form's mirror is in sg_css
+    # Which texts a suggestion was made on is said by the shared script, not by each page: a corrected text changed
+    # the fingerprint on every page of the language.
+    sg_html, said = re.subn(r' data-v="([^"]*)"', "", sg_html, count=1)
+    assert said == (L != "fr")
+    sg_js = f'document.querySelectorAll(".sg-box").forEach(function (b) {{ b.dataset.v = {json.dumps(texts_version())}; }});\n' + sg_js if said else sg_js
     if rtl() and body_css:
-        css += sitebar._mirror(body_css)
-    css += MOTION_CSS  # after the mirror: it sets its own direction for Arabic
-    css += foot_css + "footer.ft { margin-top: 3rem; }\n.wk { color: var(--muted); font-size: .85rem; margin: 2.2rem 0 0; }\n.wk a { color: var(--muted); }\n"  # with its own mirror; our page ends without a margin
-    css_url = shared(css, "css")
-    js_url = shared(bar_js + ";\n" + PLAYER_JS + ("" if L == "fr" else GEO_JS + sg_js) + ";\n" + TIME_JS, "js")
+        body_css += sitebar._mirror(body_css)
+    end_css = sg_css + MOTION_CSS  # the form's mirror is in sg_css; the motion sets its own direction for Arabic
+    end_css += foot_css + "footer.ft { margin-top: 3rem; }\n.wk { color: var(--muted); font-size: .85rem; margin: 2.2rem 0 0; }\n.wk a { color: var(--muted); }\n"  # with its own mirror; our page ends without a margin
+    css_links = "".join(f'<link rel="stylesheet" href="{u}">\n' for u in (
+        shared(css + bar_css, "css", "base"), shared(body_css, "css") if body_css else "", shared(end_css, "css", "end")) if u)
+    js_url = shared(bar_js + ";\n" + PLAYER_JS + ("" if L == "fr" else GEO_JS + sg_js) + ";\n" + TIME_JS, "js", "app")
     out = f"""<!DOCTYPE html>
 <html lang="{"fr" if L == "fr" else TEXTS[L]["html_lang"]}"{' dir="rtl"' if rtl() else ""}>
 <head>
@@ -1076,8 +1172,7 @@ def page(title: str, description: str, canonical: str, body: str, ld: list[dict]
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ralenti">
 <meta property="og:locale" content="{"fr_FR" if L == "fr" else TEXTS[L]["og_locale"]}">
-{og_image}{ld_json}<link rel="stylesheet" href="{css_url}">
-</head>
+{og_image}{ld_json}{css_links}</head>
 <body>
 {bar_html}
 <div class="wrap">
@@ -1260,6 +1355,9 @@ def round_box(m: dict, league: str, neighbours: list[dict], current: list[dict])
     lines = []
     for g in gs:
         r = row(league, g)
+        # Without the count of versions (« 4 v. »), which the competition's page says: here each new version of
+        # ANOTHER game rewrote every page of the round (31 % of the pages changed in a day, 24 Dec 2026).
+        r = re.sub(r'<span class="v">[^<]*</span></a>$', '<span class="v"></span></a>', r)
         if g is m:  # this page: shown, lit, without a link to itself
             r = re.sub(r'^<a class="r"([^>]*) href="[^"]*">', r'<div class="r me"\1 aria-current="page">', r)
             r = re.sub(r"</a>$", "</div>", r)
@@ -1409,7 +1507,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
         crumbs[4] = (f"{MMA_SURNAME(m['home']['name'])} vs {MMA_SURNAME(m['away']['name'])}", None)
     if fr:
         head = ("<th>Version</th><th>Langue</th><th>Durée</th><th>Où elle passe</th>")
-        checked_p = (f'Pays vérifiés le {long_date(checked_on)}. Une chaîne peut changer ses restrictions ou retirer une vidéo.'
+        checked_p = (f'Pays revus chaque semaine, inchangés depuis le {long_date(checked_on)}. Une chaîne peut changer ses restrictions ou retirer une vidéo.'
                      if checked_on else "")
         cta = f'Tous les résumés {e(de(the))} sur ta télé, sans chercher chaîne par chaîne.'
         h1, all_v, disc = f"Résumé {e(name)}", f"Toutes les versions ({len(vids)})", "Découvrir Ralenti"
@@ -1823,7 +1921,8 @@ WEEKDAYS_SHORT = ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."]
 
 
 def hm(d: datetime) -> str:
-    return f"{d.hour:02d}:{d.minute:02d}"
+    """« 20:45 »; « 20.45 » where the language writes the time with a dot (Indonesian: "hm_sep")."""
+    return f"{d.hour:02d}{':' if L == 'fr' else TEXTS[L].get('hm_sep', ':')}{d.minute:02d}"
 
 
 def date_span(games: list[dict]) -> str:
@@ -2427,7 +2526,9 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
     title = f"Résumés {de(the)} : toutes les vidéos de chaque match · Ralenti" if fr else T("league_title", name=lname, the=the)
     desc = league_desc(league)
     last = last_round(games, [*current, *(schedule or [])])
-    return page(*latest_meta(lname, the, round_names(*last) if last else [], title, desc), url, body, ld)
+    # The link's picture: the round on top's game not to miss, then its other games, then the earlier rounds'.
+    picture = page_picture([g for gs in strip.values() for g in (must_see(gs), *gs)] + current, league)
+    return page(*latest_meta(lname, the, round_names(*last) if last else [], title, desc), url, body, ld, image=picture)
 
 
 CUP_STAGES = ["PRELIMINARY", *(f"ROUND_{n}" for n in range(1, 15)), "LAST_64", "LAST_32", "LAST_16", "QUARTER_FINALS",
@@ -2752,7 +2853,9 @@ def cup_page(league: str, games: list[dict], ties: list[dict]) -> str:
     if played:  # the last round with a video, and the day of its latest tie with one
         names = title_names(label_of(with_videos[-1]), cup_short(with_videos[-1], league),
                             max(when(g["date"]) for g in played), with_videos[-1])
-    return page(*latest_meta(lname, the, names, title, desc), url, body, ld)
+    played = [rounds[st] for st in reversed(stages) if CUP_STAGES.index(st) <= CUP_STAGES.index(now)]
+    picture = page_picture([g for gs in played for g in (upset(gs) or must_see(gs), *gs)], league)
+    return page(*latest_meta(lname, the, names, title, desc), url, body, ld, image=picture)
 
 
 def cup_of(gs: list[dict]) -> str:
@@ -4109,7 +4212,12 @@ def mma_league_page(league: str, nights: list[dict]) -> str:
     if not past:
         return page(*latest_meta(lname, the, [], title, desc), url, body, ld)
     bare = [f(past[0]["name"]).strip("\u2068\u2069") for f in (mma_short, lambda n: mma_label(league, n))]
-    return page(*event_meta(lname.strip("\u2068\u2069"), the, *bare, when(past[0]["date"]), title, desc), url, body, ld)
+    # The link's picture: the last night's long summary, else its main event, else its first bout with a clean one.
+    picture = page_picture([{"videos": vs, "date": n["date"]} for n in past for vs in (
+        n["videos"], *(b["videos"] for b in sorted((b for b in n["bouts"] if b.get("page")), key=lambda b: b["order"])))],
+        league)
+    return page(*event_meta(lname.strip("\u2068\u2069"), the, *bare, when(past[0]["date"]), title, desc), url, body, ld,
+                image=picture)
 
 
 def mma_build(league: str, folder: Path, root: Path, urls: list) -> tuple[int, dict | None]:
@@ -4133,7 +4241,11 @@ def mma_build(league: str, folder: Path, root: Path, urls: list) -> tuple[int, d
                               "videos": b["videos"], "checked": data.get("checked"), "mma": {"night": n, "bout": b}})
     if not any(mma_has(n) for n in nights):
         return 0, None
-    probe_thumbnails([v["id"] for m in games for v in share_candidates(m["videos"], league)])
+    # the nights' own videos and every video without a score: the league page's link picture comes from them
+    probe_thumbnails(list(dict.fromkeys(
+        [v["id"] for m in games for v in share_candidates(m["videos"], league)]
+        + [v["id"] for vs in ([n["videos"] for n in nights] + [m["videos"] for m in games]) for v in vs
+           if scoreless(v, league)])))
     (root / league).mkdir(parents=True, exist_ok=True)
     (root / league / "index.html").write_text(mma_league_page(league, nights), encoding="utf-8")
     urls.append((f"{SITE}{P()}/match/{league}/", data.get("checked")))
@@ -4168,15 +4280,16 @@ def build(data: Path, out: Path, preview: bool, min_channels: int = 1) -> int:
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(text, encoding="utf-8")
     (out / "match").mkdir(parents=True, exist_ok=True)
-    (out / "match" / "thumbs.json").write_text(json.dumps(_THUMB_CACHE, separators=(",", ":")), encoding="utf-8")
+    (out / "match" / "thumbs.json").write_text(json.dumps(_THUMB_CACHE, separators=(",", ":"), sort_keys=True), encoding="utf-8")  # in one order: the pool fills it in any, and the file was sent again at every run
     return written
 
 
 def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> int:
     """The pages of one language (L): /match/ in French, /<lang>/match/ else, and its sitemap."""
     global SITE_IMAGE
-    img = f"/assets/og-{L}.jpg"
-    SITE_IMAGE = img if (out / img.lstrip("/")).exists() else None
+    # The site's poster in this language, else the English one: a language whose poster is not drawn yet shared
+    # no picture at all (forge, 26 Dec 2026: 175 Indonesian pages).
+    SITE_IMAGE = next((i for i in (f"/assets/og-{L}.jpg", "/assets/og-en.jpg") if (out / i.lstrip("/")).exists()), None)
     root = out / P().strip("/") / "match" if L != "fr" else out / "match"
     urls = []
     written = 0
@@ -4219,7 +4332,10 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
                     print(f"  {league}/{g['slug']}: mis de côté (une seule version)", file=sys.stderr)
             games.sort(key=lambda gm: gm[1]["date"], reverse=True)
         listed = [g for g, _ in games]
-        probe_thumbnails([v["id"] for _, m in games for v in share_candidates(m["videos"], league)])
+        # every video without a score too: the league page's link picture picks among them by language (page_picture)
+        probe_thumbnails(list(dict.fromkeys(
+            [v["id"] for _, m in games for v in share_candidates(m["videos"], league)]
+            + [v["id"] for _, m in games for v in m["videos"] if scoreless(v, league)])))
         cur_file = folder / "current.json"
         current = [nations_named(x) for x in load(cur_file)] if cur_file.exists() else []
         sch_file = folder / "schedule.json"
@@ -4330,6 +4446,7 @@ if __name__ == "__main__":
     ap.add_argument("--min-channels", type=int, default=1, help="channels a match needs to be published")
     ap.add_argument("--zh-hant", action="store_true", help="also build Traditional Chinese (/zh-hant/), not online yet: "
                                                            "for a preview")
+    ap.add_argument("--id", action="store_true", help="also build Indonesian (/id/), not online yet: for a preview")
     ap.add_argument("--standings", action="store_true", help="show the block « Classement » on the league pages: not "
                                                              "online yet, for a test page")
     ap.add_argument("--posts", type=Path, help="also write the match pages' facts (teams, round, versions) for "
@@ -4337,6 +4454,8 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if a.zh_hant:
         enable_zh_hant()
+    if a.id:
+        enable_id()
     if a.standings:
         globals()["STANDINGS_PAGES"] = True
     print(f"{build(a.data, a.out, a.preview, a.min_channels)} pages de match")

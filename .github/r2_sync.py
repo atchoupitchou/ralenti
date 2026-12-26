@@ -20,6 +20,7 @@ import hashlib
 import json
 import mimetypes
 import os
+import re
 import sys
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -114,7 +115,9 @@ def main(site: Path, strip: bool, report: Path | None = None) -> None:
     except c.exceptions.NoSuchKey:
         old = {}
     put = [k for k in here if old.get(k) != sums[k]]
-    gone = [k for k in old if k not in here]
+    # A sheet named after its content stays when no page links to it any more: a page kept ten minutes by a cache
+    # still asks for it, and would show without its style (forge, 26 Dec 2026). A few small files a year.
+    gone = [k for k in old if k not in here and not re.fullmatch(r"match/s/[0-9a-f]{12}\.(css|js)", k)]
 
     def send(k: str) -> None:
         f = here[k]
@@ -126,8 +129,9 @@ def main(site: Path, strip: bool, report: Path | None = None) -> None:
     for i in range(0, len(gone), 1000):
         c.delete_objects(Bucket=BUCKET, Delete={"Objects": [{"Key": k} for k in gone[i:i + 1000]], "Quiet": True})
     # Written last: if a run stops halfway, the next one sends again what this one could not confirm.
-    c.put_object(Bucket=BUCKET, Key=MANIFEST, Body=json.dumps(sums, separators=(",", ":")).encode(),
-                 ContentType="application/json")
+    if sums != old:  # a run that changed nothing writes nothing: the manifest alone was 96 writes a day
+        c.put_object(Bucket=BUCKET, Key=MANIFEST, Body=json.dumps(sums, separators=(",", ":")).encode(),
+                     ContentType="application/json")
     purge([u for k in put + gone for u in url_of(k)])
     if strip:
         for p in prefixes():

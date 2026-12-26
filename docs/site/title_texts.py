@@ -56,6 +56,8 @@ TEXTS = {
            "night": "คืน {span}"},
     "vi": {"head": "Highlights {the} mới nhất", "event": "Highlights {name}", "free": "Miễn phí.",
            "lead": "Mới nhất: {round}.", "night": "Đêm {span}"},
+    "id": {"head": "Cuplikan {the} terbaru", "event": "Cuplikan {name}", "free": "Gratis.",
+           "lead": "Terbaru: {round}.", "night": "Malam {span}"},
     "el": {"head": "Τελευταία στιγμιότυπα {the}", "event": "Στιγμιότυπα {name}", "free": "Δωρεάν.",
            "lead": "Πιο πρόσφατα: {round}.", "night": "Νύχτα {span}"},
     # Right to left: a mark before the bracket and in each separator, else « UFC · UFC 335 (12 » makes one
@@ -71,6 +73,7 @@ FRAC = {
     "de": "1/{n}-Finale", "nl": "1/{n} finale", "tr": "1/{n} final",
     "it": {"LAST_64": "32esimi di finale", "LAST_32": "16esimi di finale", "LAST_16": "Ottavi", "QUARTER_FINALS": "Quarti"},
     "ja": "ベスト{teams}", "zh-hant": "{teams}強", "th": "รอบ {teams}", "vi": "Vòng 1/{n}", "el": "1/{n}", "ar": "دور {teams}",
+    "id": "{teams} besar",
 }
 
 

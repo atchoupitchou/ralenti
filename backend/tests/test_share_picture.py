@@ -34,11 +34,12 @@ def test_another_source_without_the_score_the_largest_then_the_most_seen(monkeyp
     assert "/vi/d/" in matches.share_picture(vs)[0]
 
 
-def test_no_clean_source_keeps_the_first_video(monkeypatch):
+def test_no_clean_source_gives_no_picture_the_page_shows_the_poster(monkeypatch):
+    """Never a score (UX's « A », 24 Dec 2026): by chance or unread counts as with the score."""
     setup(monkeypatch, {"club": True, "chance": None})
     vs = [video("a", "club", dur=900), video("e", "chance"), video("f", "unknown")]
-    assert matches.share_candidates(vs) == [vs[0]]
-    assert "/vi/a/" in matches.share_picture(vs)[0]
+    assert matches.share_candidates(vs) == []
+    assert matches.share_picture(vs) is None
     assert matches.share_picture([]) is None
 
 
@@ -50,9 +51,87 @@ def test_every_label_is_a_source_of_the_catalogue():
     assert not labels - known, sorted(labels - known)
 
 
+def test_a_page_of_games_takes_the_first_game_with_a_thumbnail_without_a_score(monkeypatch):
+    """A competition's, a night's or a team's page (the user, 24 Dec 2026, UX's « A »): never a score, the next game
+    instead; a list of videos (an MMA night's long summary) stands for a game; nothing clean: the page's own."""
+    setup(monkeypatch, {"clean": False, "score": True, "luck": None}, {"a": 1280, "b": 480, "c": 1280, "d": 480})
+    scored = {"videos": [video("a", "score"), video("x", "luck"), video("y", "unread")]}
+    game = {"videos": [video("b", "clean"), video("c", "score"), video("d", "clean", views=99)]}
+    assert "/vi/d/" in matches.page_picture([None, scored, game])[0]
+    assert "/vi/b/" in matches.page_picture([[video("b", "clean")], game])[0]
+    assert matches.page_picture([None, scored, {"videos": []}, []]) is None
+    assert matches.page_picture([]) is None
+
+
+def test_a_page_of_games_prefers_its_language_then_english(monkeypatch):
+    """UX, 24 Dec 2026: the page's language, then English, then the rest; a game with neither gives way to the next
+    that has one; when none has, the first game gives what it has."""
+    setup(monkeypatch, {"clean": False, "score": True}, {"th": 1280, "de": 480, "en": 480, "tr": 1280})
+    thai = {"videos": [video("th", "clean", lang="th")]}
+    both = {"videos": [video("tr", "clean", lang="tr"), video("en", "clean", lang="en"), video("de", "clean", lang="de")]}
+    monkeypatch.setattr(matches, "L", "de")
+    assert "/vi/de/" in matches.page_picture([thai, both])[0]
+    monkeypatch.setattr(matches, "L", "fr")
+    assert "/vi/en/" in matches.page_picture([thai, both])[0]
+    monkeypatch.setattr(matches, "L", "th")
+    assert "/vi/th/" in matches.page_picture([thai, both])[0]
+    monkeypatch.setattr(matches, "L", "pt-BR")
+    assert "/vi/p/" in matches.page_picture([thai, {"videos": [video("p", "clean", lang="pt")]}])[0]
+    monkeypatch.setattr(matches, "L", "fr")
+    assert "/vi/th/" in matches.page_picture([thai, {"videos": [video("tr", "clean", lang="tr")]}])[0]
+
+
 def test_a_source_may_write_the_score_in_one_competition_only(monkeypatch):
     """Sky Germany: no score on the NBA's thumbnails, one on every DFB-Pokal summary (forge, 24 Dec 2026)."""
     setup(monkeypatch, {"skyde": False, "skyde/pokal": True, "clean": False}, {"a": 1280, "b": 480})
     vs = [video("a", "skyde", official=True), video("b", "clean", official=False)]
     assert "/vi/b/" in matches.share_picture(vs, "pokal")[0]
     assert "/vi/a/" in matches.share_picture(vs, "nba")[0]
+
+
+def test_a_page_of_games_reads_the_label_of_its_competition(monkeypatch):
+    setup(monkeypatch, {"skyde": False, "skyde/pokal": True, "clean": False}, {"a": 1280, "b": 480})
+    monkeypatch.setattr(matches, "L", "de")
+    games = [{"videos": [video("a", "skyde", lang="de")]}, {"videos": [video("b", "clean", lang="en")]}]
+    assert "/vi/b/" in matches.page_picture(games, "pokal")[0]
+    assert "/vi/a/" in matches.page_picture(games, "nba")[0]
+
+
+def test_a_page_of_games_goes_back_seven_days_at_most_for_its_language(monkeypatch):
+    """UX, 24 Dec 2026: the Eredivisie's page in French kept a game of the 5th instead of the 20th's."""
+    setup(monkeypatch, {"clean": False}, {"nl": 1280, "en": 1280})
+    monkeypatch.setattr(matches, "L", "fr")
+    last = {"date": "2026-12-20T15:00:00Z", "videos": [video("nl", "clean", lang="nl")]}
+    old = {"date": "2026-12-05T15:00:00Z", "videos": [video("en", "clean", lang="en")]}
+    week = {"date": "2026-12-14T15:00:00Z", "videos": [video("en", "clean", lang="en")]}
+    assert "/vi/nl/" in matches.page_picture([last, old])[0]
+    assert "/vi/en/" in matches.page_picture([last, old, week])[0]
+
+
+def test_a_video_without_any_thumbnail_is_never_a_page_s_picture():
+    """YouTube serves no size of it: the video is gone, the robot has not learnt it yet."""
+    mm = matches
+    src = next(k for k, v in mm.THUMB_SCORE.items() if v is False and "/" not in k)
+    alive, dead = video("alive000001", src, views=1), video("dead0000001", src, views=99)
+    old = dict(mm._THUMB_CACHE)
+    try:
+        mm._THUMB_CACHE.update({"alive000001": ("https://i.ytimg.com/vi/alive000001/hqdefault.jpg", 480, 360),
+                                "dead0000001": ("", 0, 0)})
+        assert mm.share_picture([dead, alive])[0].endswith("alive000001/hqdefault.jpg")
+        assert mm.share_picture([dead]) is None
+    finally:
+        mm._THUMB_CACHE.clear(); mm._THUMB_CACHE.update(old)
+
+
+def test_a_version_in_another_alphabet_never_leads_a_page_that_has_another(monkeypatch):
+    """beIN SPORTS MENA's long Arabic summaries, open in 23 countries, led German and Indonesian pages whose other
+    versions were each kept to a few countries (forge, 26 Dec 2026): Arabic leads the Arabic page only."""
+    mena = {"region": {"allowed": ["QA", "SA"]}}
+    ar = video("a", "beinmena", lang="ar", dur=550, official=False, **mena)
+    en = video("b", "stansport", lang="en", fmt="short", dur=180, official=False, region={"allowed": ["AU"]})
+    for page, first in (("de", "b"), ("id", "b"), ("ja", "b"), ("ar", "a")):
+        monkeypatch.setattr(matches, "L", page)
+        assert matches.best([ar, en])["id"] == first, page
+    monkeypatch.setattr(matches, "L", "de")
+    assert matches.best([ar])["id"] == "a"  # alone, it still plays
+    assert matches.best([ar, video("c", "x", lang="en", embed=False)])["id"] == "a"  # one that plays in the page first
