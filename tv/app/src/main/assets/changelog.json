@@ -23,7 +23,8 @@
     "th": "ตัวเล่นในแอป: กด ▼ ใต้ไทม์ไลน์เพื่อเปลี่ยนภาษา คำบรรยาย ความละเอียด หรือความเร็ว กด ▲ เพื่อเล่นเวอร์ชันอื่นหากวิดีโอเริ่มช้า ตอนจบ: แมตช์ห้ามพลาด หากภาพกระตุก ความละเอียดจะลดลงเอง และทีวีของคุณจะจำไว้",
     "vi": "Trình phát tích hợp: ▼ dưới thanh thời gian để đổi ngôn ngữ, phụ đề, độ phân giải hoặc tốc độ; ▲ phát bản khác nếu video tải lâu. Khi hết video: các trận không thể bỏ lỡ. Nếu hình bị giật, độ phân giải tự giảm và TV của bạn sẽ ghi nhớ.",
     "ar": "المشغّل المدمج: ▼ تحت شريط الوقت لتغيير اللغة أو الترجمة أو الدقة أو السرعة؛ ▲ يشغّل نسخة أخرى إذا تأخر الفيديو. في النهاية، المباريات التي لا تُفوَّت. إذا تقطعت الصورة تنخفض الدقة من تلقاء نفسها ويتذكر تلفازك ذلك.",
-    "zh-Hant": "內建播放器：按時間軸下方的 ▼ 切換語言、字幕、畫質或播放速度；影片載入較久時，按 ▲ 播放另一個版本。播放結束後顯示不容錯過的比賽。畫面卡頓時畫質會自動降低，電視也會記住。"
+    "zh-Hant": "內建播放器：按時間軸下方的 ▼ 切換語言、字幕、畫質或播放速度；影片載入較久時，按 ▲ 播放另一個版本。播放結束後顯示不容錯過的比賽。畫面卡頓時畫質會自動降低，電視也會記住。",
+    "id": "Pemutar bawaan: ▼ di bawah garis waktu untuk mengganti bahasa, subtitle, resolusi, atau kecepatan; ▲ memutar versi lain jika video lama dimulai. Di akhir, pertandingan yang tak boleh dilewatkan. Jika gambar tersendat, resolusi turun sendiri, dan TV-mu mengingatnya."
    }
   },
   {
@@ -47,7 +48,8 @@
     "tr": "Ralenti artık Geleneksel Çince konuşuyor (繁體中文). Yerleşik oynatıcı: çözünürlük, oynatılan video için bir listeden seçilir, ▼ sonra OK. Oynatma takılırsa çubuk YouTube oynatıcısına geçmeyi önerir.",
     "el": "Το Ralenti μιλά πλέον παραδοσιακά κινεζικά (繁體中文). Ενσωματωμένο πρόγραμμα αναπαραγωγής: η ανάλυση επιλέγεται από λίστα, ▼ και μετά OK, για το βίντεο που παίζει. Αν η αναπαραγωγή κολλάει, η μπάρα προτείνει το πρόγραμμα αναπαραγωγής του YouTube.",
     "ar": "‏Ralenti يتحدث الآن الصينية التقليدية (繁體中文). المشغّل المدمج: تُختار الدقة من قائمة، ▼ ثم OK، للفيديو الجاري. إذا تقطّع التشغيل، يقترح الشريط الانتقال إلى مشغّل YouTube.",
-    "zh-Hant": "Ralenti 現在支援繁體中文。內建播放器：按 ▼ 再按 OK，即可從清單為目前的影片選擇畫質。播放不順時，控制列會提供改用 YouTube 播放器的選項。"
+    "zh-Hant": "Ralenti 現在支援繁體中文。內建播放器：按 ▼ 再按 OK，即可從清單為目前的影片選擇畫質。播放不順時，控制列會提供改用 YouTube 播放器的選項。",
+    "id": "Ralenti kini tersedia dalam bahasa Mandarin Tradisional (繁體中文). Pemutar bawaan: resolusi dipilih dari daftar, ▼ lalu OK, untuk video yang sedang diputar. Jika pemutaran tersendat, bilah menawarkan pindah ke pemutar YouTube."
    }
   },
   {
@@ -70,7 +72,8 @@
     "nl": "MMA is er: UFC, PFL, Oktagon en Cage Warriors, toe te voegen in Instellingen. Elk evenement in de volgorde van zijn fight card, van het hele evenement tot de gevechten, met het volledige gevecht wanneer de bond het plaatst.",
     "tr": "MMA geldi: UFC, PFL, Oktagon ve Cage Warriors, Ayarlar’dan eklenir. Her gece kart sırasıyla, gecenin özetinden dövüşlere, lig yayımladığında dövüşün tamamıyla.",
     "el": "Το MMA έφτασε: UFC, PFL, Oktagon και Cage Warriors, για προσθήκη στις Ρυθμίσεις. Κάθε βραδιά με τη σειρά της κάρτας της, από τα στιγμιότυπα όλης της βραδιάς ως τους αγώνες, με ολόκληρο τον αγώνα όταν τον δημοσιεύει η διοργάνωση.",
-    "ar": "وصلت الفنون القتالية المختلطة: UFC و PFL و Oktagon و Cage Warriors، تُضاف من الإعدادات. كل أمسية بترتيب بطاقتها، من ملخص الأمسية إلى النزالات، مع النزال كاملًا حين تنشره الرابطة."
+    "ar": "وصلت الفنون القتالية المختلطة: UFC و PFL و Oktagon و Cage Warriors، تُضاف من الإعدادات. كل أمسية بترتيب بطاقتها، من ملخص الأمسية إلى النزالات، مع النزال كاملًا حين تنشره الرابطة.",
+    "id": "MMA hadir: UFC, PFL, Oktagon, dan Cage Warriors, bisa ditambahkan di Setelan. Setiap ajang mengikuti urutan kartunya, dari « Seluruh ajang » sampai pertarungannya, dengan « Pertarungan lengkap » jika liganya mengunggahnya."
    }
   },
   {
@@ -93,7 +96,8 @@
     "nl": "Makkelijker te lezen: het land waaruit je tv kijkt staat in de schakelaar (🇫🇷 Frankrijk ● Overal), en Instellingen tonen je land en je talen elk op één regel, met ‘Wijzigen’.\n\nBij ‘Mijn land’ toont een wedstrijd alleen de versies die bij jou te zien zijn; één regel zegt hoeveel er elders te zien zijn. Een samenvatting die het kanaal op YouTube houdt, opent daar, met een melding.",
     "tr": "Okuması daha kolay: televizyonunun izlediği ülke artık anahtarın içinde (🇫🇷 Fransa ● Her yer), Ayarlar da ülkeni ve dillerini «Değiştir» ile birer satırda gösteriyor.\n\n«Ülkem» modunda bir maç yalnızca bulunduğun yerde açılan versiyonları gösterir; bir satır başka ülkelerde kaç tane olduğunu söyler. Kanalının YouTube'da tuttuğu bir özet orada açılır ve bunu söyler.",
     "el": "Πιο εύκολο στην ανάγνωση: η χώρα από την οποία βλέπει η τηλεόρασή σου είναι μέσα στον διακόπτη (🇫🇷 Γαλλία ● Παντού), και οι Ρυθμίσεις δείχνουν τη χώρα και τις γλώσσες σου από μία γραμμή η καθεμία, με «Αλλαγή».\n\nΣτο «Η χώρα μου», ένας αγώνας δείχνει μόνο τις εκδόσεις που παίζουν εκεί που είσαι· μια γραμμή λέει πόσες παίζουν αλλού. Ένα στιγμιότυπο που το κανάλι του κρατά στο YouTube ανοίγει εκεί, και το λέει.",
-    "ar": "أسهل في القراءة: البلد الذي يشاهد منه تلفازك صار داخل المفتاح (🇫🇷 فرنسا ● في كل مكان)، وتعرض الإعدادات بلدك ولغاتك كلًّا في سطر، مع «تغيير».\n\nفي «بلدي» لا تعرض المباراة إلا النسخ التي تُعرض حيث أنت، ويذكر سطر واحد كم نسخة تُعرض في بلدان أخرى. والملخص الذي تُبقيه قناته على يوتيوب يُفتح هناك، مع إشعار بذلك."
+    "ar": "أسهل في القراءة: البلد الذي يشاهد منه تلفازك صار داخل المفتاح (🇫🇷 فرنسا ● في كل مكان)، وتعرض الإعدادات بلدك ولغاتك كلًّا في سطر، مع «تغيير».\n\nفي «بلدي» لا تعرض المباراة إلا النسخ التي تُعرض حيث أنت، ويذكر سطر واحد كم نسخة تُعرض في بلدان أخرى. والملخص الذي تُبقيه قناته على يوتيوب يُفتح هناك، مع إشعار بذلك.",
+    "id": "Lebih mudah dibaca: negara tempat TV kamu menonton ada di tombol pilihan (🇫🇷 Prancis ● Di mana saja), dan Setelan menampilkan negara dan bahasamu masing-masing dalam satu baris, dengan « Ubah ».\n\nDi « Negara saya », sebuah laga hanya menampilkan versi yang bisa diputar di tempatmu; satu baris memberi tahu berapa yang bisa diputar di negara lain. Cuplikan yang oleh channel-nya hanya boleh diputar di YouTube dibuka di sana, dan itu diberitahukan."
    }
   },
   {
@@ -116,7 +120,8 @@
     "nl": "Op de tv heeft elke club zijn eigen badge: zijn kleuren en de afkorting die zijn fans gebruiken (OL, OM, BVB, BAR…), dezelfde als op de website.\n\nDe Six Nations staan nu onder een wereldbol in plaats van de Europese vlag.",
     "tr": "Televizyonda her kulübün kendi rozeti var: renkleri ve taraftarlarının kullandığı kısaltma (OL, OM, BVB, BAR…), sitedekiyle aynı.\n\nAltı Uluslar artık Avrupa bayrağı yerine bir dünya simgesinin altında.",
     "el": "Στην τηλεόραση, κάθε σύλλογος έχει το δικό του σήμα: τα χρώματά του και τα αρχικά που χρησιμοποιούν οι οπαδοί του (OL, OM, BVB, BAR…), ίδιο με τον ιστότοπο.\n\nΤο Six Nations εμφανίζεται πλέον κάτω από μια υδρόγειο αντί για τη σημαία της Ευρώπης.",
-    "ar": "على التلفاز، لكل نادٍ شارته: ألوانه والاختصار الذي يستخدمه مشجعوه (OL وOM وBVB وBAR…)، وهي نفسها على الموقع.\n\nبطولة الأمم الست تظهر الآن تحت رمز الكرة الأرضية بدل العلم الأوروبي."
+    "ar": "على التلفاز، لكل نادٍ شارته: ألوانه والاختصار الذي يستخدمه مشجعوه (OL وOM وBVB وBAR…)، وهي نفسها على الموقع.\n\nبطولة الأمم الست تظهر الآن تحت رمز الكرة الأرضية بدل العلم الأوروبي.",
+    "id": "Di TV, setiap klub punya lencananya sendiri: warnanya dan singkatan yang dipakai suporternya (OL, OM, BVB, BAR…), sama seperti di situs.\n\nSix Nations kini berada di bawah gambar bola dunia, bukan bendera Eropa."
    }
   },
   {
@@ -139,7 +144,8 @@
     "nl": "Op de tv houden het beginscherm, de instellingen en de versiepagina een marge rond het scherm: niets valt weg op tv’s die het beeld bijsnijden.\n\nTijdens een video werken de afspeel- en pauzeknoppen van de afstandsbediening altijd, en de tv weet wat er speelt: op Google TV de kaart ‘Wordt nu afgespeeld’ en ‘Hey Google, pauze’.",
     "tr": "Televizyonda ana ekran, ayarlar ve sürümler sayfası ekranın çevresinde boşluk bırakıyor: görüntüyü kırpan televizyonlarda hiçbir şey kesilmiyor.\n\nVideo sırasında kumandanın oynat ve duraklat tuşları her zaman çalışıyor ve televizyon neyin oynadığını biliyor: Google TV’de « Şu anda oynatılıyor » kartı ve « Hey Google, duraklat ».",
     "el": "Στην τηλεόραση, η αρχική, οι ρυθμίσεις και η σελίδα εκδοχών αφήνουν περιθώριο γύρω από την οθόνη: τίποτα δεν κόβεται στις τηλεοράσεις που περικόπτουν την εικόνα.\n\nΚατά τη διάρκεια ενός βίντεο, τα πλήκτρα αναπαραγωγής και παύσης του τηλεχειριστηρίου λειτουργούν πάντα, και η τηλεόραση ξέρει τι παίζει: στο Google TV, η κάρτα «Παίζει τώρα» και το «Hey Google, παύση».",
-    "ar": "على التلفاز، تترك الشاشة الرئيسية والإعدادات وصفحة النسخ هامشًا حول الشاشة: لا شيء يُقصّ على أجهزة التلفاز التي تقتطع أطراف الصورة.\n\nأثناء الفيديو، يعمل زرّا التشغيل والإيقاف المؤقت في جهاز التحكم دائمًا، ويعرف التلفاز ما يُعرض: على Google TV، بطاقة «قيد التشغيل» و«Hey Google، إيقاف مؤقت»."
+    "ar": "على التلفاز، تترك الشاشة الرئيسية والإعدادات وصفحة النسخ هامشًا حول الشاشة: لا شيء يُقصّ على أجهزة التلفاز التي تقتطع أطراف الصورة.\n\nأثناء الفيديو، يعمل زرّا التشغيل والإيقاف المؤقت في جهاز التحكم دائمًا، ويعرف التلفاز ما يُعرض: على Google TV، بطاقة «قيد التشغيل» و«Hey Google، إيقاف مؤقت».",
+    "id": "Di TV, beranda, setelan, dan halaman versi menyisakan margin di sekeliling layar: tidak ada yang terpotong di TV yang memangkas gambar.\n\nSaat video diputar, tombol putar dan jeda di remote selalu berfungsi, dan TV tahu apa yang sedang diputar: di Google TV, kartu « Sedang diputar » dan « Ok Google, jeda »."
    }
   },
   {
@@ -162,7 +168,8 @@
     "nl": "Nieuw logo: de ▶ op de boog van een bal, samen een R. Het vervangt het oude op het app-pictogram, de tv-banner en in de app.\n\nOp de telefoon opent de app met de ▶ die op een bal valt, de ene keer een voetbal, de andere keer een basketbal. Tikken slaat het over; staan de animaties van Android uit, dan verschijnt het logo meteen. Op de tv staat het logo stil.",
     "tr": "Yeni logo: bir topun yayına oturan ▶, birlikte bir R oluşturuyor. Eski logonun yerini uygulama simgesinde, TV afişinde ve uygulamanın içinde alıyor.\n\nTelefonda uygulama, ▶’nin bir topun üzerine düşmesiyle açılıyor; bir seferinde futbol, diğerinde basketbol topu. Dokununca geçilir; Android’de animasyonlar kapalıysa logo hemen görünür. TV’de logo hareketsiz kalır.",
     "el": "Νέο λογότυπο: το ▶ πάνω στο τόξο μιας μπάλας, μαζί ένα R. Αντικαθιστά το παλιό στο εικονίδιο της εφαρμογής, στο banner της τηλεόρασης και μέσα στην εφαρμογή.\n\nΣτο κινητό, η εφαρμογή ανοίγει με το ▶ να πέφτει πάνω σε μια μπάλα, μια φορά ποδοσφαίρου και μια μπάσκετ. Ένα άγγιγμα το παρακάμπτει· αν τα κινούμενα εφέ του Android είναι κλειστά, το λογότυπο εμφανίζεται αμέσως. Στην τηλεόραση το λογότυπο μένει ακίνητο.",
-    "ar": "شعار جديد: علامة ▶ فوق قوس كرة، ويشكّلان معًا حرف R. يحلّ محلّ الشعار القديم في أيقونة التطبيق ولافتة التلفزيون وداخل التطبيق.\n\nعلى الهاتف، يُفتح التطبيق مع علامة ▶ تسقط على كرة، مرة كرة قدم ومرة كرة سلة. لمسة واحدة تتخطّى الحركة؛ وإذا كانت الرسوم المتحركة في أندرويد متوقفة، يظهر الشعار مباشرة. على التلفزيون يبقى الشعار ثابتًا."
+    "ar": "شعار جديد: علامة ▶ فوق قوس كرة، ويشكّلان معًا حرف R. يحلّ محلّ الشعار القديم في أيقونة التطبيق ولافتة التلفزيون وداخل التطبيق.\n\nعلى الهاتف، يُفتح التطبيق مع علامة ▶ تسقط على كرة، مرة كرة قدم ومرة كرة سلة. لمسة واحدة تتخطّى الحركة؛ وإذا كانت الرسوم المتحركة في أندرويد متوقفة، يظهر الشعار مباشرة. على التلفزيون يبقى الشعار ثابتًا.",
+    "id": "Logo baru: ▶ yang bertumpu pada lengkung bola, bersama-sama membentuk huruf R. Logo ini menggantikan yang lama di ikon aplikasi, banner TV, dan di dalam aplikasi.\n\nDi ponsel, aplikasi terbuka dengan ▶ yang jatuh ke atas bola, sekali bola sepak, sekali bola basket. Satu ketukan melewati animasinya; jika animasi dimatikan di Android, logo langsung tampil. Di TV, logonya diam."
    },
    "fixes": {
     "0.22.2": {
@@ -179,7 +186,8 @@
      "pt-BR": "Pequenas correções.",
      "th": "แก้ไขเล็กน้อย",
      "tr": "Küçük düzeltmeler.",
-     "vi": "Một vài sửa lỗi nhỏ."
+     "vi": "Một vài sửa lỗi nhỏ.",
+     "id": "Beberapa perbaikan kecil."
     }
    }
   },
@@ -205,7 +213,8 @@
     "nl": "Instellingen › Competities: de voorinstellingen passen op één regel. OK licht hun competities op in de lijst; had je een eigen lijst, dan geeft « Ongedaan maken » die 5 seconden lang terug.\n\nDe eerste groep heet nu « Top 5-competities en Champions League ». In het Arabisch blijven tijden en duur in Latijnse cijfers.",
     "tr": "Ayarlar › Ligler: hazır seçimler tek satıra sığıyor. OK, liglerini listede yakar; kendi listen varsa « Geri al » onu 5 saniye boyunca geri verir.\n\nİlk grubun adı artık « 5 büyük lig ve Champions League ». Arapçada saatler ve süreler Latin rakamlarıyla kalır.",
     "el": "Ρυθμίσεις › Πρωταθλήματα: οι προεπιλογές χωρούν σε μία γραμμή. Το OK φωτίζει τα πρωταθλήματά τους στη λίστα· αν είχες δική σου λίστα, η « Αναίρεση » την επιστρέφει για 5 δευτερόλεπτα.\n\nΗ πρώτη ομάδα λέγεται τώρα « Τα 5 μεγάλα πρωταθλήματα και Champions League ». Στα αραβικά, ώρες και διάρκειες μένουν σε λατινικά ψηφία.",
-    "ar": "الإعدادات › الدوريات: الإعدادات الجاهزة في سطر واحد. يضيء OK دورياتها في القائمة؛ وإن كانت لديك قائمتك الخاصة، يعيدها « تراجع » خلال 5 ثوانٍ.\n\nاسم المجموعة الأولى الآن « الدوريات الخمس الكبرى وChampions League ». الأوقات والمدد بالأرقام اللاتينية."
+    "ar": "الإعدادات › الدوريات: الإعدادات الجاهزة في سطر واحد. يضيء OK دورياتها في القائمة؛ وإن كانت لديك قائمتك الخاصة، يعيدها « تراجع » خلال 5 ثوانٍ.\n\nاسم المجموعة الأولى الآن « الدوريات الخمس الكبرى وChampions League ». الأوقات والمدد بالأرقام اللاتينية.",
+    "id": "Setelan › Liga: preset muat dalam satu baris (Utama · 6, Scout · 20, Semua · 31). Sekali OK menyalakan liga-liganya di daftar; jika kamu sudah membuat daftar sendiri, « Urungkan » mengembalikannya selama 5 detik.\n\nGrup pertama kini bernama « Big 5 dan Liga Champions ». Dalam bahasa Arab, jam dan durasi tetap memakai angka Latin."
    }
   },
   {
@@ -228,7 +237,8 @@
     "nl": "Geen vragen meer bij de eerste start: Ralenti opent meteen op je samenvattingen, met de grote competities en die van je land.\n\nOm meer te volgen staat « + Competities toevoegen » altijd na je competities, en een kaart aan het eind van de eerste rij toont er een paar.",
     "tr": "İlk açılışta artık soru yok: Ralenti doğrudan özetlerinle açılır, büyük ligler ve ülkenin ligiyle.\n\nDaha fazlasını takip etmek için « + Lig ekle » liglerinin sonunda hep orada; ilk sıranın sonundaki bir kart da birkaçını gösterir.",
     "el": "Τέλος οι ερωτήσεις στο πρώτο άνοιγμα: το Ralenti ανοίγει κατευθείαν στα στιγμιότυπά σου, με τα μεγάλα πρωταθλήματα και της χώρας σου.\n\nΓια να ακολουθήσεις κι άλλα, το « + Προσθήκη πρωταθλημάτων » είναι πάντα εκεί, μετά τα πρωταθλήματά σου, και μια κάρτα στο τέλος της πρώτης σειράς δείχνει μερικά.",
-    "ar": "لا أسئلة بعد الآن عند الفتح الأول: يفتح Ralenti مباشرة على ملخصاتك، مع الدوريات الكبرى ودوري بلدك.\n\nلمتابعة المزيد، « + إضافة دوريات » موجود دائمًا بعد دورياتك، وبطاقة في آخر الصف الأول تعرض بعضها."
+    "ar": "لا أسئلة بعد الآن عند الفتح الأول: يفتح Ralenti مباشرة على ملخصاتك، مع الدوريات الكبرى ودوري بلدك.\n\nلمتابعة المزيد، « + إضافة دوريات » موجود دائمًا بعد دورياتك، وبطاقة في آخر الصف الأول تعرض بعضها.",
+    "id": "Tidak ada lagi pertanyaan saat pertama dibuka: Ralenti langsung menampilkan cuplikanmu, dengan liga-liga besar dan liga negaramu.\n\nUntuk mengikuti liga lain, « + Tambah liga » selalu ada di akhir daftar ligamu, dan sebuah kartu menampilkan beberapa di ujung baris pertama."
    }
   },
   {
@@ -251,7 +261,8 @@
     "nl": "Ralenti spreekt Arabisch: op een tv in het Arabisch verschijnt de hele app in het Arabisch, van rechts naar links. Je kunt het ook kiezen in Instellingen › Taal.\n\nTeamnamen blijven in Latijnse letters, zoals overal in de app.",
     "tr": "Ralenti Arapça konuşuyor: Arapçaya ayarlı bir TV’de tüm uygulama sağdan sola Arapça görünür. Ayarlar › Dil’den de seçebilirsin.\n\nTakım adları, uygulamanın geri kalanında olduğu gibi Latin harfleriyle kalır.",
     "el": "Το Ralenti μιλά αραβικά: σε τηλεόραση ρυθμισμένη στα αραβικά, όλη η εφαρμογή εμφανίζεται στα αραβικά, από δεξιά προς τα αριστερά. Μπορείς επίσης να τα επιλέξεις στις Ρυθμίσεις › Γλώσσα.\n\nΤα ονόματα των ομάδων μένουν με λατινικά γράμματα, όπως σε όλη την εφαρμογή.",
-    "ar": "Ralenti يتحدث العربية: على تلفزيون مضبوط على العربية، يظهر التطبيق كله بالعربية، من اليمين إلى اليسار. يمكنك أيضًا اختيارها في الإعدادات › اللغة.\n\nأسماء الفرق تبقى بالحروف اللاتينية، كما في باقي التطبيق."
+    "ar": "Ralenti يتحدث العربية: على تلفزيون مضبوط على العربية، يظهر التطبيق كله بالعربية، من اليمين إلى اليسار. يمكنك أيضًا اختيارها في الإعدادات › اللغة.\n\nأسماء الفرق تبقى بالحروف اللاتينية، كما في باقي التطبيق.",
+    "id": "Ralenti kini berbahasa Arab: di TV yang disetel ke bahasa Arab, seluruh aplikasi tampil dalam bahasa Arab, dari kanan ke kiri. Kamu juga bisa memilihnya di Setelan › Bahasa.\n\nNama tim tetap dalam huruf Latin, seperti di bagian lain aplikasi."
    }
   },
   {
@@ -273,7 +284,8 @@
     "ja": "Ralentiはテレビの言語で表示され、初回起動時の質問はなくなりました。設定 › 言語：「アプリの言語」（テレビと同じ、または13言語から）と「優先する動画の言語」（アプリの言語、またはほかの言語）。\n\n「ネタバレ」の設定は「再生」タブに移りました。",
     "nl": "Ralenti spreekt de taal van je tv, zonder vraag bij de eerste start. Instellingen › Taal: « Taal van de app » (zoals de tv, of een van de 13) en « Samenvattingen eerst in » (de taal van de app, of een andere).\n\nDe instelling « Spoilers » staat nu bij Afspelen.",
     "tr": "Ralenti TV’nin dilini konuşur, ilk açılışta soru sormaz. Ayarlar › Dil: « Uygulama dili » (TV ile aynı ya da 13 dilden biri) ve « Önce bu dildeki özetler » (uygulamanın dili ya da başka biri).\n\n« Spoiler » ayarı Oynatma sekmesine taşındı.",
-    "el": "Το Ralenti μιλά τη γλώσσα της τηλεόρασής σου, χωρίς ερώτηση στο πρώτο άνοιγμα. Ρυθμίσεις › Γλώσσα: « Γλώσσα της εφαρμογής » (όπως η τηλεόραση ή μία από τις 13) και « Πρώτα τα στιγμιότυπα στα » (τη γλώσσα της εφαρμογής ή άλλη).\n\nΗ ρύθμιση « Spoiler » μεταφέρθηκε στην καρτέλα Αναπαραγωγή."
+    "el": "Το Ralenti μιλά τη γλώσσα της τηλεόρασής σου, χωρίς ερώτηση στο πρώτο άνοιγμα. Ρυθμίσεις › Γλώσσα: « Γλώσσα της εφαρμογής » (όπως η τηλεόραση ή μία από τις 13) και « Πρώτα τα στιγμιότυπα στα » (τη γλώσσα της εφαρμογής ή άλλη).\n\nΗ ρύθμιση « Spoiler » μεταφέρθηκε στην καρτέλα Αναπαραγωγή.",
+    "id": "Ralenti memakai bahasa TV kamu, tanpa pertanyaan saat pertama dibuka. Setelan › Bahasa: « Bahasa aplikasi » (sama dengan TV, atau salah satu dari 13 bahasa) dan « Cuplikan lebih dulu dalam » (bahasa aplikasi, atau bahasa lain).\n\nSetelan « Spoiler » pindah ke tab Pemutaran."
    }
   },
   {
@@ -295,7 +307,8 @@
     "ja": "Ralentiが日本語、オランダ語、トルコ語、ギリシャ語に対応しました。テレビの言語をいずれかにすると、アプリ全体がその言語で表示されます。\n\nホームには今週試合のあった大会だけを、サイドバーの順に表示します。最大8列で、残りは「ほかの大会」にまとめます。",
     "nl": "Ralenti spreekt Japans, Nederlands, Turks en Grieks: op een tv die op een van deze talen staat, verschijnt de hele app in die taal.\n\nHet startscherm toont alleen de competities die deze week speelden, in de volgorde van de zijbalk: hoogstens 8 rijen, de rest als tegels in « Je andere competities ».",
     "tr": "Ralenti artık Japonca, Felemenkçe, Türkçe ve Yunanca konuşuyor: bu dillerden birine ayarlı bir TV'de uygulamanın tamamı o dilde görünür.\n\nAna ekran yalnızca bu hafta oynayan turnuvaları, kenar çubuğundaki sırayla gösterir: en fazla 8 sıra, diğerleri « Diğer turnuvaların » içinde kutucuk olarak.",
-    "el": "Το Ralenti μιλά ιαπωνικά, ολλανδικά, τουρκικά και ελληνικά: σε τηλεόραση ρυθμισμένη σε μία από αυτές τις γλώσσες, όλη η εφαρμογή εμφανίζεται σε αυτή τη γλώσσα.\n\nΗ αρχική δείχνει μόνο τις διοργανώσεις που έπαιξαν αυτή την εβδομάδα, με τη σειρά της πλαϊνής στήλης: έως 8 σειρές, οι υπόλοιπες ως πλακίδια στο « Οι άλλες διοργανώσεις σου »."
+    "el": "Το Ralenti μιλά ιαπωνικά, ολλανδικά, τουρκικά και ελληνικά: σε τηλεόραση ρυθμισμένη σε μία από αυτές τις γλώσσες, όλη η εφαρμογή εμφανίζεται σε αυτή τη γλώσσα.\n\nΗ αρχική δείχνει μόνο τις διοργανώσεις που έπαιξαν αυτή την εβδομάδα, με τη σειρά της πλαϊνής στήλης: έως 8 σειρές, οι υπόλοιπες ως πλακίδια στο « Οι άλλες διοργανώσεις σου ».",
+    "id": "Ralenti kini tersedia dalam bahasa Jepang, Belanda, Turki, dan Yunani: di TV yang disetel ke salah satu bahasa itu, seluruh aplikasi tampil dalam bahasa tersebut.\n\nBeranda hanya menampilkan kompetisi yang bertanding pekan ini, mengikuti urutan di rel: paling banyak 8 baris, sisanya berupa ubin di « Kompetisimu yang lain »."
    }
   },
   {
@@ -313,7 +326,8 @@
     "pt": "Em cima à esquerda, o país a partir do qual a tua TV vê, VPN incluída; à direita, « O meu país ● Tudo » escolhe o que vês. A ordenação por duração desaparece; cada vídeo mantém a sua duração. As versões de um jogo vão da mais vista à menos vista, com as visualizações.",
     "pt-BR": "No alto à esquerda, o país de onde sua TV assiste, VPN incluída; à direita, « Meu país ● Tudo » escolhe o que você vê. A ordenação por duração some; cada vídeo mantém sua duração. As versões de um jogo vão da mais vista à menos vista, com as visualizações.",
     "th": "มุมซ้ายบนคือประเทศที่ทีวีของคุณดูจาก รวม VPN ด้วย ทางขวา « ประเทศของฉัน ● ทุกที่ » เลือกสิ่งที่คุณเห็น การเรียงตามความยาวถูกนำออก แต่ละวิดีโอยังแสดงความยาวเหมือนเดิม คลิปของแต่ละแมตช์เรียงจากยอดดูมากไปน้อย พร้อมจำนวนการดู",
-    "vi": "Góc trên bên trái là quốc gia TV của bạn đang xem từ đó, kể cả VPN; bên phải, « Nước tôi ● Mọi nơi » chọn những gì bạn thấy. Bỏ sắp xếp theo độ dài; mỗi video vẫn hiện độ dài của nó. Các phiên bản của một trận xếp từ nhiều đến ít lượt xem, kèm số lượt xem."
+    "vi": "Góc trên bên trái là quốc gia TV của bạn đang xem từ đó, kể cả VPN; bên phải, « Nước tôi ● Mọi nơi » chọn những gì bạn thấy. Bỏ sắp xếp theo độ dài; mỗi video vẫn hiện độ dài của nó. Các phiên bản của một trận xếp từ nhiều đến ít lượt xem, kèm số lượt xem.",
+    "id": "Di kiri atas, negara tempat TV kamu menonton, termasuk lewat VPN; di kanan, « Negara saya ● Di mana saja » menentukan apa yang kamu lihat. Pengurutan menurut durasi dihapus; setiap video tetap menampilkan durasinya. Versi sebuah laga diurutkan dari yang paling banyak ditonton, lengkap dengan jumlah tayangannya."
    }
   },
   {
@@ -331,7 +345,8 @@
     "pt": "Uma versão que só abre no YouTube tem a marca do YouTube na imagem, e cada cartão mantém o canal e o dia do jogo.",
     "pt-BR": "Uma versão que só abre no YouTube tem a marca do YouTube na imagem, e cada card mantém o canal e o dia do jogo.",
     "th": "เวอร์ชันที่เปิดได้เฉพาะใน YouTube จะมีเครื่องหมาย YouTube บนภาพ และทุกการ์ดยังแสดงช่องและวันแข่ง",
-    "vi": "Phiên bản chỉ mở được trong YouTube có dấu YouTube trên ảnh, và mỗi thẻ vẫn giữ kênh và ngày thi đấu."
+    "vi": "Phiên bản chỉ mở được trong YouTube có dấu YouTube trên ảnh, và mỗi thẻ vẫn giữ kênh và ngày thi đấu.",
+    "id": "Versi yang hanya bisa dibuka di YouTube diberi tanda YouTube pada gambarnya, dan setiap kartu tetap menampilkan channel dan hari pertandingannya."
    }
   },
   {
@@ -349,7 +364,8 @@
     "pt": "O campeonato do Japão, a J1 League: cada jogo num resumo de uns dez minutos, comentado em inglês e visível em todo o lado.\n- Entra no Olheiro e no Tudo, e vem logo incluído no Japão.",
     "pt-BR": "O campeonato do Japão, a J1 League: cada jogo em um resumo de uns dez minutos, narrado em inglês e visível em qualquer lugar.\n- Entra no Olheiro e no Tudo, e já vem incluído no Japão.",
     "th": "ลีกญี่ปุ่น J1 League: ทุกนัดมีไฮไลท์ราวสิบนาที พากย์ภาษาอังกฤษ ดูได้ทุกที่\n- เพิ่มเข้าในแมวมองและทั้งหมด และมีให้เองเมื่ออยู่ในญี่ปุ่น",
-    "vi": "Giải vô địch Nhật Bản, J1 League: mỗi trận có tóm tắt khoảng mười phút, bình luận tiếng Anh, xem được ở mọi nơi.\n- Giải được thêm vào Tuyển trạch và Tất cả, và có sẵn khi ở Nhật Bản."
+    "vi": "Giải vô địch Nhật Bản, J1 League: mỗi trận có tóm tắt khoảng mười phút, bình luận tiếng Anh, xem được ở mọi nơi.\n- Giải được thêm vào Tuyển trạch và Tất cả, và có sẵn khi ở Nhật Bản.",
+    "id": "Liga Jepang, J1 League: setiap laga dalam cuplikan sekitar sepuluh menit, dengan komentar bahasa Inggris, bisa ditonton di mana saja.\n- Liga ini masuk ke Scout dan Semua, dan langsung disertakan di Jepang."
    }
   },
   {
@@ -367,7 +383,8 @@
     "pt": "Mais dois campeonatos: a Pro League belga, cada jogo em francês e em neerlandês, e a Super League grega (cerca de metade dos jogos, sobretudo visíveis na Grécia).\n- Nas noites de Liga dos Campeões, os resumos de 15 clubes (Bayern, PSG, Real Madrid, Barça…), visíveis quase em todo o lado.\n- Definições › Novidades conta o que muda, versão a versão; o número da versão, em Sobre, leva lá.",
     "pt-BR": "Mais dois campeonatos: a Pro League belga, cada jogo em francês e em holandês, e a Super League grega (cerca de metade dos jogos, principalmente visíveis na Grécia).\n- Nas noites de Champions League, os resumos de 15 clubes (Bayern, PSG, Real Madrid, Barça…), visíveis em quase todo lugar.\n- Configurações › Novidades conta o que muda, versão por versão; o número da versão, em Sobre, leva até lá.",
     "th": "เพิ่มอีกสองลีก: โปรลีกเบลเยียม ทุกนัดมีทั้งภาษาฝรั่งเศสและดัตช์ และซูเปอร์ลีกกรีซ (ราวครึ่งหนึ่งของนัดทั้งหมด ส่วนใหญ่ดูได้ในกรีซ)\n- คืนแชมเปี้ยนส์ลีก มีไฮไลท์จาก 15 สโมสร (บาเยิร์น, เปแอสเช, เรอัล มาดริด, บาร์ซา…) ดูได้แทบทุกที่\n- การตั้งค่า › มีอะไรใหม่ บอกสิ่งที่เปลี่ยนทีละเวอร์ชัน หมายเลขเวอร์ชันในหน้าเกี่ยวกับก็พาไปที่นั่น",
-    "vi": "Thêm hai giải: Pro League của Bỉ, mỗi trận có bản tiếng Pháp và tiếng Hà Lan, và Super League của Hy Lạp (khoảng một nửa số trận, chủ yếu xem được ở Hy Lạp).\n- Những đêm Champions League có tóm tắt từ 15 câu lạc bộ (Bayern, PSG, Real Madrid, Barça…), xem được gần như ở mọi nơi.\n- Cài đặt › Có gì mới kể lại những thay đổi, từng phiên bản một; số phiên bản trong mục Giới thiệu cũng dẫn tới đó."
+    "vi": "Thêm hai giải: Pro League của Bỉ, mỗi trận có bản tiếng Pháp và tiếng Hà Lan, và Super League của Hy Lạp (khoảng một nửa số trận, chủ yếu xem được ở Hy Lạp).\n- Những đêm Champions League có tóm tắt từ 15 câu lạc bộ (Bayern, PSG, Real Madrid, Barça…), xem được gần như ở mọi nơi.\n- Cài đặt › Có gì mới kể lại những thay đổi, từng phiên bản một; số phiên bản trong mục Giới thiệu cũng dẫn tới đó.",
+    "id": "Dua liga baru: Pro League Belgia, setiap laga dalam bahasa Prancis dan Belanda, dan Super League Yunani (sekitar separuh laga, sebagian besar bisa ditonton di Yunani).\n- Pada malam Liga Champions, cuplikan dari 15 klub (Bayern, PSG, Real Madrid, Barça…), bisa ditonton hampir di mana saja.\n- Setelan › Yang baru menceritakan apa yang berubah, versi demi versi; nomor versi, di Tentang, mengarah ke sana."
    }
   },
   {
@@ -385,7 +402,8 @@
     "pt": "Escolhe as tuas ligas de uma vez: O essencial (as 5 grandes ligas e a Liga dos Campeões, mais a liga do teu país), Olheiro (todo o futebol da Europa e das Américas) ou Tudo.\n- Podes sempre marcar as ligas uma a uma em Definições › Ligas, agora agrupadas por região e mais compactas.\n- Uma liga nova no Ralenti entra sozinha nas predefinições a que pertence.",
     "pt-BR": "Escolha suas ligas de uma vez: O essencial (as 5 grandes ligas e a Champions League, mais a liga do seu país), Olheiro (todo o futebol da Europa e das Américas) ou Tudo.\n- Você ainda pode marcar as ligas uma a uma em Configurações › Ligas, agora agrupadas por região e mais compactas.\n- Uma liga nova no Ralenti entra sozinha nas predefinições a que pertence.",
     "th": "เลือกลีกได้ในครั้งเดียว: ลีกหลัก (5 ลีกใหญ่และแชมเปียนส์ลีก รวมลีกของประเทศคุณ), แมวมอง (ฟุตบอลทั้งหมดของยุโรปและอเมริกา) หรือ ทั้งหมด\n- ยังเลือกทีละลีกได้ที่ การตั้งค่า › ลีก ซึ่งตอนนี้จัดกลุ่มตามภูมิภาคและกะทัดรัดขึ้น\n- ลีกใหม่ใน Ralenti จะเข้าไปอยู่ในชุดที่เกี่ยวข้องเอง",
-    "vi": "Chọn giải đấu chỉ trong một lần: Cốt lõi (5 giải hàng đầu châu Âu và Champions League, thêm giải của nước bạn), Tuyển trạch (toàn bộ bóng đá châu Âu và châu Mỹ) hoặc Tất cả.\n- Bạn vẫn có thể chọn từng giải trong Cài đặt › Giải đấu, nay được xếp theo khu vực và gọn hơn.\n- Một giải mới trong Ralenti sẽ tự vào các bộ gợi ý phù hợp."
+    "vi": "Chọn giải đấu chỉ trong một lần: Cốt lõi (5 giải hàng đầu châu Âu và Champions League, thêm giải của nước bạn), Tuyển trạch (toàn bộ bóng đá châu Âu và châu Mỹ) hoặc Tất cả.\n- Bạn vẫn có thể chọn từng giải trong Cài đặt › Giải đấu, nay được xếp theo khu vực và gọn hơn.\n- Một giải mới trong Ralenti sẽ tự vào các bộ gợi ý phù hợp.",
+    "id": "Pilih ligamu sekaligus: Utama (lima liga top Eropa dan Liga Champions, plus liga negaramu), Scout (semua sepak bola Eropa dan Amerika), atau Semua.\n- Kamu tetap bisa mencentang liga satu per satu di Setelan › Liga, kini dikelompokkan per kawasan dan lebih ringkas.\n- Liga yang ditambahkan ke Ralenti otomatis masuk ke preset yang sesuai."
    }
   },
   {
@@ -403,7 +421,8 @@
     "pt": "Um primeiro arranque em dois ecrãs: Local ou Internacional, depois ver já ou personalizar.\n- O botão Local / Internacional mostra as duas palavras.\n- Os vídeos que abrem no YouTube avisam antes.\n- A janela «indisponível aqui» indica os países onde o vídeo passa.\n- Recomeçar do zero pede confirmação.",
     "pt-BR": "Uma primeira abertura em duas telas: Local ou Internacional, depois assistir na hora ou personalizar.\n- O botão Local / Internacional mostra as duas palavras.\n- Os vídeos que abrem no YouTube avisam antes.\n- A janela \"indisponível aqui\" mostra os países onde o vídeo passa.\n- Começar do zero pede confirmação.",
     "th": "เปิดครั้งแรกในสองหน้าจอ: ในประเทศหรือนานาชาติ แล้วดูทันทีหรือปรับแต่งก่อน\n- ปุ่ม ในประเทศ / นานาชาติ แสดงทั้งสองคำ\n- วิดีโอที่จะเปิดใน YouTube บอกไว้ก่อนเล่น\n- หน้าต่าง \"ดูที่นี่ไม่ได้\" บอกชื่อประเทศที่ดูได้\n- การเริ่มใหม่ทั้งหมดจะถามยืนยันก่อน",
-    "vi": "Lần mở đầu tiên gồm hai màn hình: Trong nước hay Quốc tế, rồi xem ngay hoặc tùy chỉnh.\n- Nút Trong nước / Quốc tế hiện cả hai chữ.\n- Video sẽ mở trong YouTube được báo trước.\n- Cửa sổ \"không xem được ở đây\" nêu tên các nước xem được video.\n- Bắt đầu lại từ đầu sẽ hỏi xác nhận."
+    "vi": "Lần mở đầu tiên gồm hai màn hình: Trong nước hay Quốc tế, rồi xem ngay hoặc tùy chỉnh.\n- Nút Trong nước / Quốc tế hiện cả hai chữ.\n- Video sẽ mở trong YouTube được báo trước.\n- Cửa sổ \"không xem được ở đây\" nêu tên các nước xem được video.\n- Bắt đầu lại từ đầu sẽ hỏi xác nhận.",
+    "id": "Pertama kali dibuka, cukup dua layar: Lokal atau Internasional, lalu langsung menonton atau mengatur dulu.\n- Tombol Lokal / Internasional menampilkan kedua kata.\n- Video yang dibuka di YouTube memberi tahu sebelum kamu memutarnya.\n- Jendela « tidak tersedia di sini » menyebutkan negara tempat video bisa diputar.\n- Mulai dari awal kini meminta konfirmasi."
    }
   },
   {
@@ -422,7 +441,8 @@
     "pt": "Local ou internacional: um botão no canto superior direito. Em local, o Ralenti só mostra os resumos que se veem no teu país; em internacional, os de todos os canais.\n- Um ecrã inicial mais leve: separadores de duração sem números, botões Equipas e VPN reduzidos ao ícone, o canal oficial de uma liga já não se repete por baixo de cada jogo.",
     "pt-BR": "Local ou internacional: um botão no canto superior direito. No modo local, o Ralenti só mostra os resumos que dá para ver no seu país; no internacional, os de todos os canais.\n- Uma tela inicial mais leve: abas de duração sem números, botões Times e VPN reduzidos ao ícone, o canal oficial de uma liga não se repete mais embaixo de cada jogo.",
     "th": "ในประเทศหรือนานาชาติ: ปุ่มที่มุมขวาบน โหมดในประเทศแสดงเฉพาะไฮไลต์ที่ดูได้ในประเทศคุณ ส่วนนานาชาติแสดงของทุกช่อง\n- หน้าแรกโล่งขึ้น: แท็บความยาวไม่มีตัวเลข ปุ่มทีมและ VPN เหลือแค่ไอคอน ไม่แสดงช่องทางการของลีกซ้ำใต้ทุกแมตช์",
-    "vi": "Trong nước hay quốc tế: một nút ở góc trên bên phải. Trong nước chỉ hiện các tóm tắt xem được ở nước bạn; quốc tế hiện của mọi đài.\n- Màn hình chính nhẹ hơn: thẻ thời lượng không còn số, nút Đội và VPN chỉ còn biểu tượng, kênh chính thức của giải không lặp lại dưới mỗi trận."
+    "vi": "Trong nước hay quốc tế: một nút ở góc trên bên phải. Trong nước chỉ hiện các tóm tắt xem được ở nước bạn; quốc tế hiện của mọi đài.\n- Màn hình chính nhẹ hơn: thẻ thời lượng không còn số, nút Đội và VPN chỉ còn biểu tượng, kênh chính thức của giải không lặp lại dưới mỗi trận.",
+    "id": "Lokal atau internasional: sebuah tombol di kanan atas. Lokal hanya menampilkan cuplikan yang bisa ditonton di negaramu; internasional menampilkan cuplikan dari semua penyiar.\n- Beranda yang lebih ringan: tab durasi tanpa angka, tombol Tim dan VPN cukup dengan ikonnya, channel resmi sebuah liga tidak lagi diulang di bawah setiap laga."
    }
   },
   {
@@ -440,7 +460,8 @@
     "pt": "As ligas escolhem-se por desporto e depois por continente, com uma bandeira para cada competição.\n- Um botão escolhe todas as competições de um desporto.\n- Definições: «Recomeçar do zero» apaga todas as escolhas.\n- Liga das Nações: primeiro a liga A, depois B, C e D.",
     "pt-BR": "As ligas são escolhidas por esporte e depois por continente, com uma bandeira para cada competição.\n- Um botão escolhe todas as competições de um esporte.\n- Configurações: \"Começar do zero\" apaga todas as escolhas.\n- Liga das Nações: primeiro a liga A, depois B, C e D.",
     "th": "เลือกลีกตามกีฬาแล้วตามทวีป พร้อมธงของแต่ละรายการ\n- ปุ่มเดียวเลือกทุกรายการของกีฬานั้น\n- การตั้งค่า: \"เริ่มใหม่ทั้งหมด\" ล้างทุกตัวเลือก\n- เนชันส์ลีก: ลีก A ก่อน แล้วจึง B, C และ D",
-    "vi": "Chọn giải theo môn thể thao rồi theo châu lục, mỗi giải có lá cờ riêng.\n- Một nút chọn mọi giải của một môn.\n- Cài đặt: \"Bắt đầu lại\" xóa mọi lựa chọn.\n- Nations League: hạng A trước, rồi B, C và D."
+    "vi": "Chọn giải theo môn thể thao rồi theo châu lục, mỗi giải có lá cờ riêng.\n- Một nút chọn mọi giải của một môn.\n- Cài đặt: \"Bắt đầu lại\" xóa mọi lựa chọn.\n- Nations League: hạng A trước, rồi B, C và D.",
+    "id": "Liga dipilih menurut olahraga, lalu benua, dengan bendera untuk setiap kompetisi.\n- Satu tombol memilih semua kompetisi sebuah olahraga.\n- Setelan: « Mulai dari awal » menghapus semua pilihan.\n- Nations League: liga A lebih dulu, lalu B, C, dan D."
    }
   },
   {
@@ -459,7 +480,8 @@
     "pt": "Chegam as Américas: Liga MX, MLS, Liga Profesional e Brasileirão, com as taças europeias de râguebi (Champions Cup e Challenge Cup). O Ralenti também fala português do Brasil.\n- Cada liga guarda as suas quatro últimas jornadas.\n- A hora do pontapé de saída aparece quando é conhecida.",
     "pt-BR": "Chegam as Américas: Liga MX, MLS, Liga Profesional e Brasileirão, com as copas europeias de rúgbi (Champions Cup e Challenge Cup). O Ralenti também fala português do Brasil.\n- Cada liga guarda suas quatro últimas rodadas.\n- O horário do início do jogo aparece quando é conhecido.",
     "th": "อเมริกามาแล้ว: Liga MX, MLS, Liga Profesional และ Brasileirão พร้อมถ้วยยุโรปของรักบี้ (Champions Cup และ Challenge Cup) และ Ralenti พูดภาษาโปรตุเกสแบบบราซิลด้วย\n- แต่ละลีกเก็บ 4 นัดล่าสุดไว้\n- แสดงเวลาเริ่มแข่งเมื่อทราบ",
-    "vi": "Châu Mỹ đến: Liga MX, MLS, Liga Profesional và Brasileirão, cùng các cúp bóng bầu dục châu Âu (Champions Cup và Challenge Cup). Ralenti cũng nói tiếng Bồ Đào Nha Brazil.\n- Mỗi giải giữ bốn vòng gần nhất.\n- Giờ bóng lăn hiện khi đã biết."
+    "vi": "Châu Mỹ đến: Liga MX, MLS, Liga Profesional và Brasileirão, cùng các cúp bóng bầu dục châu Âu (Champions Cup và Challenge Cup). Ralenti cũng nói tiếng Bồ Đào Nha Brazil.\n- Mỗi giải giữ bốn vòng gần nhất.\n- Giờ bóng lăn hiện khi đã biết.",
+    "id": "Benua Amerika hadir: Liga MX, MLS, Liga Profesional, dan Brasileirão, bersama piala Eropa rugbi (Champions Cup, Challenge Cup). Ralenti juga tersedia dalam bahasa Portugis Brasil.\n- Setiap liga menyimpan empat pekan terakhirnya.\n- Jam kick-off ditampilkan jika sudah diketahui."
    }
   },
   {
@@ -477,7 +499,8 @@
     "pt": "O Ralenti fala tailandês e vietnamita.",
     "pt-BR": "O Ralenti fala tailandês e vietnamita.",
     "th": "Ralenti พูดภาษาไทยและภาษาเวียดนาม",
-    "vi": "Ralenti nói tiếng Thái và tiếng Việt."
+    "vi": "Ralenti nói tiếng Thái và tiếng Việt.",
+    "id": "Ralenti kini tersedia dalam bahasa Thai dan Vietnam."
    }
   },
   {
@@ -509,7 +532,8 @@
     "pt": "As atualizações chegam pela app, e o Ralenti tem o seu endereço: ralenti.app.\n- Novas competições: Süper Lig, Betclic Élite, EuroLeague, Top 14, Seis Nações, Nations Championship, Thai League 1, V.League 1 e ASEAN Cup.\n- O Ralenti instala-se também no telemóvel e fala português.\n- Um novo verde «relvado à noite», definições em separadores.\n- Um leitor mais fluido, em 1080p por omissão.\n- Escolhe as equipas a seguir em cada liga; os resumos ficam arrumados por jornada.\n- O teu país e o estado da VPN aparecem no topo do ecrã.\n- Correções para Fire TV e boxes Android.",
     "pt-BR": "As atualizações chegam pelo app, e o Ralenti tem seu endereço: ralenti.app.\n- Novas competições: Süper Lig, Betclic Élite, EuroLeague, Top 14, Seis Nações, Nations Championship, Thai League 1, V.League 1 e ASEAN Cup.\n- O Ralenti também pode ser instalado no celular e fala português.\n- Um novo verde \"gramado à noite\", configurações em abas.\n- Um player mais fluido, em 1080p por padrão.\n- Escolha os times a seguir em cada liga; os resumos ficam organizados por rodada.\n- Seu país e o estado da VPN aparecem no topo da tela.\n- Correções para Fire TV e TV boxes Android.",
     "th": "อัปเดตได้จากในแอป และ Ralenti มีที่อยู่ของตัวเอง: ralenti.app\n- รายการใหม่: Süper Lig, Betclic Élite, EuroLeague, Top 14, Six Nations, Nations Championship, Thai League 1, V.League 1 และ ASEAN Cup\n- ติดตั้งบนโทรศัพท์ได้ด้วย และพูดภาษาโปรตุเกส\n- โฉมใหม่สีเขียว \"สนามยามค่ำ\" การตั้งค่าเป็นแท็บ\n- เครื่องเล่นลื่นขึ้น ความละเอียด 1080p เป็นค่าเริ่มต้น\n- เลือกทีมที่จะติดตามในแต่ละลีก ไฮไลต์จัดเรียงตามนัด\n- ประเทศของคุณและสถานะ VPN แสดงที่ด้านบนของหน้าจอ\n- แก้ไขสำหรับ Fire TV และกล่อง Android",
-    "vi": "Cập nhật ngay trong ứng dụng, và Ralenti có địa chỉ riêng: ralenti.app.\n- Giải mới: Süper Lig, Betclic Élite, EuroLeague, Top 14, Six Nations, Nations Championship, Thai League 1, V.League 1 và ASEAN Cup.\n- Ralenti cài được cả trên điện thoại, và nói tiếng Bồ Đào Nha.\n- Giao diện xanh \"sân cỏ về đêm\" mới, cài đặt chia thẻ.\n- Trình phát mượt hơn, mặc định 1080p.\n- Chọn đội muốn theo dõi ở mỗi giải; tóm tắt xếp theo vòng đấu.\n- Nước của bạn và trạng thái VPN hiện ở đầu màn hình.\n- Sửa lỗi cho Fire TV và các hộp Android."
+    "vi": "Cập nhật ngay trong ứng dụng, và Ralenti có địa chỉ riêng: ralenti.app.\n- Giải mới: Süper Lig, Betclic Élite, EuroLeague, Top 14, Six Nations, Nations Championship, Thai League 1, V.League 1 và ASEAN Cup.\n- Ralenti cài được cả trên điện thoại, và nói tiếng Bồ Đào Nha.\n- Giao diện xanh \"sân cỏ về đêm\" mới, cài đặt chia thẻ.\n- Trình phát mượt hơn, mặc định 1080p.\n- Chọn đội muốn theo dõi ở mỗi giải; tóm tắt xếp theo vòng đấu.\n- Nước của bạn và trạng thái VPN hiện ở đầu màn hình.\n- Sửa lỗi cho Fire TV và các hộp Android.",
+    "id": "Pembaruan kini dilakukan dari dalam aplikasi, dan Ralenti punya alamat sendiri: ralenti.app.\n- Kompetisi baru: Süper Lig, Betclic Élite, EuroLeague, Top 14, Six Nations, Nations Championship, Thai League 1, V.League 1, dan ASEAN Cup.\n- Ralenti juga bisa dipasang di ponsel, dan tersedia dalam bahasa Portugis.\n- Tampilan hijau baru « lapangan di malam hari », setelan dalam bentuk tab.\n- Pemutar lebih lancar, 1080p secara default.\n- Pilih tim yang ingin diikuti di setiap liga; cuplikan dikelompokkan per pekan.\n- Negaramu dan status VPN tampil di bagian atas layar.\n- Perbaikan untuk Fire TV dan box Android."
    }
   },
   {
@@ -527,7 +551,8 @@
     "pt": "A Liga das Nações, e taças europeias muito mais completas.\n- A disponibilidade por país é perguntada ao próprio YouTube.\n- Se o leitor recusar um vídeo, o Ralenti tenta outra versão do mesmo jogo.\n- Avanço rápido mais fluido.",
     "pt-BR": "A Liga das Nações, e copas europeias muito mais completas.\n- A disponibilidade por país é perguntada ao próprio YouTube.\n- Se o player recusar um vídeo, o Ralenti tenta outra versão do mesmo jogo.\n- Avanço rápido mais fluido.",
     "th": "เนชันส์ลีก และถ้วยยุโรปที่ครบขึ้นมาก\n- ถาม YouTube โดยตรงว่าดูได้ในประเทศใดบ้าง\n- ถ้าเครื่องเล่นไม่ยอมเล่นวิดีโอ Ralenti จะลองเวอร์ชันอื่นของแมตช์เดียวกัน\n- กรอไปข้างหน้าลื่นขึ้น",
-    "vi": "Nations League, và các cúp châu Âu đầy đủ hơn nhiều.\n- Hỏi thẳng YouTube video xem được ở nước nào.\n- Nếu trình phát từ chối một video, Ralenti thử bản khác của cùng trận.\n- Tua nhanh mượt hơn."
+    "vi": "Nations League, và các cúp châu Âu đầy đủ hơn nhiều.\n- Hỏi thẳng YouTube video xem được ở nước nào.\n- Nếu trình phát từ chối một video, Ralenti thử bản khác của cùng trận.\n- Tua nhanh mượt hơn.",
+    "id": "Nations League, dan piala-piala Eropa yang jauh lebih lengkap.\n- Ketersediaan per negara ditanyakan langsung ke YouTube.\n- Jika pemutar menolak sebuah video, Ralenti mencoba versi lain dari laga yang sama.\n- Maju cepat lebih lancar."
    }
   },
   {
@@ -545,7 +570,8 @@
     "pt": "As taças europeias, um ecrã de boas-vindas e a mudança de país na tua VPN.",
     "pt-BR": "As copas europeias, uma tela de boas-vindas e a troca de país na sua VPN.",
     "th": "ถ้วยยุโรป หน้าต้อนรับ และการเปลี่ยนประเทศใน VPN ของคุณ",
-    "vi": "Các cúp châu Âu, màn hình chào mừng, và đổi nước trong VPN của bạn."
+    "vi": "Các cúp châu Âu, màn hình chào mừng, và đổi nước trong VPN của bạn.",
+    "id": "Piala-piala Eropa, layar sambutan, dan ganti negara di VPN-mu."
    }
   },
   {
@@ -563,7 +589,8 @@
     "pt": "A primeira versão do Ralenti para Android TV: os resumos de 9 ligas a partir de cerca de trinta canais oficiais do YouTube, sem algoritmo, num leitor integrado.",
     "pt-BR": "A primeira versão do Ralenti para Android TV: os resumos de 9 ligas a partir de uns trinta canais oficiais do YouTube, sem algoritmo, num player integrado.",
     "th": "Ralenti เวอร์ชันแรกสำหรับ Android TV: ไฮไลต์ 9 ลีกจากช่อง YouTube ทางการราวสามสิบช่อง ไม่มีอัลกอริทึม ในเครื่องเล่นในตัว",
-    "vi": "Phiên bản đầu tiên của Ralenti cho Android TV: tóm tắt 9 giải từ khoảng ba mươi kênh YouTube chính thức, không thuật toán, trong trình phát tích hợp."
+    "vi": "Phiên bản đầu tiên của Ralenti cho Android TV: tóm tắt 9 giải từ khoảng ba mươi kênh YouTube chính thức, không thuật toán, trong trình phát tích hợp.",
+    "id": "Versi pertama Ralenti untuk Android TV: cuplikan 9 liga dari sekitar tiga puluh channel YouTube resmi, tanpa algoritma, dalam pemutar bawaan."
    }
   }
  ]

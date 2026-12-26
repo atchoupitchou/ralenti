@@ -70,6 +70,10 @@ T = {
            "すべての大会", "新着情報", "質問や不具合は？",
            "Ralentiは、リーグや放送局がYouTubeに公開した動画をまとめます。動画そのものは一切保存しません。リーグ、クラブ、放送局、YouTubeとは関係ありません。",
            "データの提供元", "ライセンス", "バージョン {v}", "フッター"),
+    "id": ("Semua cuplikan pertandinganmu, di satu tempat. Gratis, tanpa iklan, tanpa akun.", "Ikut serta", "Di browser", "Di ponsel saya",
+           "Semua kompetisi", "Yang baru", "Ada pertanyaan atau bug?",
+           "Ralenti mengumpulkan video yang diunggah liga dan stasiun TV ke YouTube; tidak satu pun disimpan di sini. Tidak terkait dengan liga, klub, stasiun TV mana pun, maupun YouTube.",
+           "Sumber data", "Lisensi", "versi {v}", "Kaki halaman"),
     "zh-Hant": ("你關注的比賽精華，全都在這裡。免費、無廣告、免註冊。", "參與", "用瀏覽器看", "在我的手機上",
                 "所有賽事", "最新消息", "有問題或發現錯誤？",
                 "Ralenti 彙整各聯賽與轉播單位在 YouTube 上發布的影片，本身不存放任何影片。與任何聯賽、球隊、轉播單位或 YouTube 均無關聯。",
@@ -100,6 +104,7 @@ OLD = {
     "tr": ("Ülkende neler açılıyor", "Hakkında", "Yasal bilgiler", "Gizlilik", "Kodu GitHub’da oku", "Beta"),
     "el": ("Τι παίζει στη χώρα σου", "Σχετικά", "Νομικές πληροφορίες", "Απόρρητο", "Διάβασε τον κώδικα στο GitHub", "Beta"),
     "ja": ("あなたの国で見られるもの", "Ralentiについて", "運営者情報", "プライバシー", "GitHubでコードを読む", "Beta"),
+    "id": ("Yang tersedia di negaramu", "Tentang", "Informasi hukum", "Privasi", "Baca kodenya di GitHub", "Beta"),
     "zh-Hant": ("你所在的國家看得到什麼", "關於 Ralenti", "法律資訊", "隱私權", "在 GitHub 上閱讀程式碼", "Beta"),
     "th": ("ดูอะไรได้บ้างในประเทศของคุณ", "เกี่ยวกับ", "ข้อมูลทางกฎหมาย", "ความเป็นส่วนตัว", "อ่านโค้ดบน GitHub", "Beta"),
     "vi": ("Xem được gì ở nước bạn", "Giới thiệu", "Thông tin pháp lý", "Quyền riêng tư", "Đọc mã nguồn trên GitHub", "Beta"),
@@ -113,6 +118,7 @@ SPORTS = {
     "it": ("Calcio", "Basket", "MMA", "Cerca un club"), "pt": ("Futebol", "Basquetebol", "MMA", "Procurar um clube"),
     "pt-BR": ("Futebol", "Basquete", "MMA", "Buscar um clube"), "nl": ("Voetbal", "Basketbal", "MMA", "Een club zoeken"),
     "tr": ("Futbol", "Basketbol", "MMA", "Kulüp ara"), "el": ("Ποδόσφαιρο", "Μπάσκετ", "MMA", "Βρες μια ομάδα"),
+    "id": ("Sepak bola", "Basket", "MMA", "Cari klub"),
     "zh-Hant": ("足球", "籃球", "MMA", "搜尋球隊"),
     "ja": ("サッカー", "バスケットボール", "MMA", "クラブをさがす"), "th": ("ฟุตบอล", "บาสเกตบอล", "MMA", "ค้นหาสโมสร"),
     "vi": ("Bóng đá", "Bóng rổ", "MMA", "Tìm câu lạc bộ"), "ar": ("كرة القدم", "كرة السلة", "MMA", "ابحث عن نادٍ"),
@@ -127,6 +133,7 @@ SAME_AS = [THREADS, "https://github.com/atchoupitchou/ralenti"]
 # The last line of « Participer », a plain link opened in a new tab (the user's choice A, 20 Dec 2026: « A tant qu'il
 # n'y a qu'un compte. B quand je trouve des trucs à dire sur X » — B, round icons, comes with a second account).
 FOLLOW = {
+    "id": "Ikuti Ralenti di Threads",
     "zh-Hant": "在 Threads 上追蹤 Ralenti",
     "fr": "Suivre Ralenti sur Threads", "en": "Follow Ralenti on Threads", "de": "Ralenti auf Threads folgen",
     "es": "Seguir a Ralenti en Threads", "it": "Segui Ralenti su Threads", "pt": "Seguir o Ralenti no Threads",

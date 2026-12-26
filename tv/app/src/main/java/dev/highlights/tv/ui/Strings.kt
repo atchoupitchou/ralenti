@@ -60,7 +60,7 @@ fun Context.inCountry(cc: String): String? {
     val loc = Locale.getDefault()
     // Chinese is one table, « zh-Hant », and only for a Traditional Chinese locale (zh-CN reads the app in English).
     val keys = if (loc.language == "zh") listOfNotNull("zh-Hant".takeIf { AppLanguage.traditionalChinese(loc) })
-        else listOf("${loc.language}-${loc.country}", loc.language)
+        else AppLanguage.languageOf(loc).let { listOf("$it-${loc.country}", it) }
     return keys
         .firstNotNullOfOrNull { all.optJSONObject(it)?.optString(cc)?.takeIf { s -> s.isNotEmpty() } }
 }
@@ -99,7 +99,7 @@ private fun zhDay(d: java.util.Date) = ZH_DAYS[Calendar.getInstance().apply { ti
 /**
  * When a game was played, in each country's usual short form, in the device's time zone:
  * fr "DIM 6/12 17h30", de "SO 6.12. 17:30", es/it "DOM 6/12 17:30", pt "DOM 6/12 17h30",
- * vi "CN 6/12 17h30", th "อา. 6/12 17:30", ja "12/6 (日) 17:30", zh-Hant "週日 12/6 17:30", en-US "SUN 12/6 5:30 PM", else "SUN 6/12 17:30".
+ * vi "CN 6/12 17h30", th "อา. 6/12 17:30", ja "12/6 (日) 17:30", zh-Hant "週日 12/6 17:30", id "MIN 6/12 17.30", en-US "SUN 12/6 5:30 PM", else "SUN 6/12 17:30".
  * Without a known kick-off, the day the first highlights came out, without the time.
  */
 /** League names the feed gives in English, said in the app's language (« Open d'Australie », UX). */
@@ -167,7 +167,7 @@ fun Context.matchDate(m: dev.highlights.tv.data.Match): String {
     fun abbr(l: Locale) = f("EEE", l).trimEnd('.').uppercase(l)
     val us = loc.language == "en" && loc.country == "US"
     // Simplified Chinese reads the app in English: its dates too.
-    val (day, date, time) = when (loc.language.takeUnless { it == "zh" && !AppLanguage.traditionalChinese(loc) }) {
+    val (day, date, time) = when (AppLanguage.languageOf(loc).takeUnless { it == "zh" && !AppLanguage.traditionalChinese(loc) }) {
         "fr" -> Triple(abbr(loc), f("d/M"), f("H'h'mm"))
         "de" -> Triple(abbr(loc), f("d.M."), f("H:mm"))
         "es", "it" -> Triple(abbr(loc), f("d/M"), f("H:mm"))
@@ -179,6 +179,7 @@ fun Context.matchDate(m: dev.highlights.tv.data.Match): String {
         "nl" -> Triple(abbr(loc), f("d/M"), f("H:mm"))  // ZO 6/12 20:45
         "ar" -> Triple(f("EEEE"), f("d/M"), f("H:mm"))  // الأربعاء 9/12 21:00: Arabic has no short day names
         "tr" -> Triple(abbr(loc), f("d.M"), f("H:mm"))  // PAZ 6.12 20:45
+        "id" -> Triple(abbr(loc), f("d/M"), f("H.mm"))  // MIN 6/12 20.45: Indonesia writes the time with a dot
         // Greek capitals drop their accents: ΚΥΡ, not ΚΥΡ with a tonos.
         "el" -> Triple(java.text.Normalizer.normalize(abbr(loc), java.text.Normalizer.Form.NFD)
             .replace(Regex("\\p{Mn}"), ""), f("d/M"), f("H:mm"))

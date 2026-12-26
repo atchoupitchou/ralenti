@@ -22,13 +22,15 @@ from html import escape
 import theme
 
 # The site's languages by their own names, in the app's order: Latin scripts first, then the others.
-NAMES = [("de", "Deutsch"), ("en", "English"), ("es", "Español"), ("fr", "Français"), ("it", "Italiano"),
+NAMES = [("id", "Bahasa Indonesia"), ("de", "Deutsch"), ("en", "English"), ("es", "Español"), ("fr", "Français"), ("it", "Italiano"),
          ("nl", "Nederlands"), ("pt", "Português (Portugal)"), ("pt-BR", "Português (Brasil)"), ("vi", "Tiếng Việt"),
          ("tr", "Türkçe"), ("el", "Ελληνικά"), ("ar", "العربية"), ("th", "ไทย"), ("ja", "日本語"), ("zh-Hant", "繁體中文")]
 # In the tables, its pages not online yet: left out of the language menu until then (a caller's own pages decide otherwise).
-PENDING = set() if os.environ.get("RALENTI_PENDING") else set()  # the same switch as build.LANGS; nothing waits
-# A language without its own VPN pages reads another's (zh-Hant: the English ones; scope, 20 Dec 2026).
-VPN_FROM = {}
+PENDING = set() if os.environ.get("RALENTI_PENDING") else {"id"}  # the same switch as build.LANGS; Indonesian waits for
+# the grouped send of January 2027 and the user's yes (scope, 24 Dec 2026)
+# A language without its own VPN pages reads another's (Indonesian: the English ones; scope, 24 Dec 2026: « pas de
+# traduction VPN au début »).
+VPN_FROM = {"id": "en"}
 FIRST_NON_LATIN = "el"
 
 # explore (/match/), on my TV (install), watch (/web/), language (label), menu (label), « This site is also in … »,
@@ -49,6 +51,7 @@ T = {
     "ja": ("さがす", "テレビで使う", "今すぐ見る", "言語", "メニュー", "このサイトは日本語でもご覧いただけます", "切り替える", "Ralenti & VPN"),
     "zh-Hant": ("探索", "在我的電視上", "觀看", "語言", "選單", "本站也有繁體中文版", "切換", "Ralenti & VPN"),
     "vi": ("Khám phá", "Trên TV của tôi", "Xem", "Ngôn ngữ", "Menu", "Trang này cũng có bằng tiếng Việt", "Chuyển", "Ralenti & VPN"),
+    "id": ("Jelajahi", "Di TV saya", "Tonton", "Bahasa", "Menu", "Situs ini juga tersedia dalam bahasa Indonesia", "Ganti", "Ralenti & VPN"),
 }
 RTL = {"ar"}
 
@@ -77,7 +80,7 @@ def home(lang: str) -> str:
 # The languages that have their own match pages (matches.py): there, « Explorer » leads to <lang>/match/, elsewhere to
 # the French ones at /match/. Add a language once its pages are online.
 # zh-Hant: its match pages are written and held back (matches.ZH_HANT_PAGES); no page in zh-Hant is built without them.
-MATCH_LANGS = {"fr", "en", "es", "pt", "pt-BR", "de", "it", "nl", "tr", "ja", "th", "vi", "el", "ar", "zh-Hant"}
+MATCH_LANGS = {"fr", "en", "es", "pt", "pt-BR", "de", "it", "nl", "tr", "ja", "th", "vi", "el", "ar", "zh-Hant", "id"}
 
 
 def site_bar(lang: str, up: str, pages: dict = None, split: bool = False, current: str = None) -> tuple:
@@ -128,8 +131,9 @@ def site_bar(lang: str, up: str, pages: dict = None, split: bool = False, curren
     return html + f"<script>{script(hints)}</script>\n", css
 
 
-# The browser-language line's texts for every language, for the shared script.
-HINTS = {l: T[l][5:7] for l, _ in NAMES}
+# The browser-language line's texts for every language online, for the shared script: a held-back language (PENDING)
+# stays out, or the script changes and every match page is rewritten for nothing (forge's measure, 26 Dec 2026).
+HINTS = {l: T[l][5:7] for l, _ in NAMES if l not in PENDING}
 
 
 def script(hints: dict) -> str:

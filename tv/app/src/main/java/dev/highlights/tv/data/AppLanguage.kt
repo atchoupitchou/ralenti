@@ -16,11 +16,11 @@ object AppLanguage {
     const val KEY = "app_lang"
 
     /** The languages the app speaks, in the order both lists show (UX): by the name shown, Latin scripts first. */
-    val ORDER = listOf("de", "en", "es", "fr", "it", "nl", "pt", "pt-BR", "vi", "tr", "el", "ar", "th", "ja", "zh-Hant")
+    val ORDER = listOf("id", "de", "en", "es", "fr", "it", "nl", "pt", "pt-BR", "vi", "tr", "el", "ar", "th", "ja", "zh-Hant")
     private val SPOKEN = ORDER
 
     /** Each language in its own name; Portuguese twice, as the app speaks both. */
-    val NAMES = mapOf("de" to "Deutsch", "en" to "English", "es" to "Español", "fr" to "Français",
+    val NAMES = mapOf("id" to "Bahasa Indonesia", "de" to "Deutsch", "en" to "English", "es" to "Español", "fr" to "Français",
         "it" to "Italiano", "nl" to "Nederlands", "pt" to "Português (Portugal)", "pt-BR" to "Português (Brasil)",
         "vi" to "Tiếng Việt", "tr" to "Türkçe", "el" to "Ελληνικά", "ar" to "العربية", "th" to "ไทย", "ja" to "日本語",
         "zh-Hant" to "繁體中文")
@@ -47,11 +47,20 @@ object AppLanguage {
     fun traditionalChinese(l: Locale = Locale.getDefault()): Boolean = l.language == "zh" &&
         (l.script == "Hant" || (l.script.isEmpty() && l.country in setOf("TW", "HK", "MO")))
 
+    /**
+     * A language code as the feed, the site and the app's own tables write it: Indonesian is « id », which
+     * Android before 15 still reports by its old code « in » (Locale.getLanguage; the strings are in values-in).
+     */
+    fun modern(code: String): String = if (code == "in") "id" else code
+
+    /** [l]'s language, Indonesian as « id » on every Android. */
+    fun languageOf(l: Locale = Locale.getDefault()): String = modern(l.language)
+
     /** [l] as one of the app's languages ("pt-BR", "zh-Hant", else the bare language), or null when it speaks none of them. */
     fun codeOf(l: Locale): String? = when {
         l.language == "pt" && l.country == "BR" -> "pt-BR"
         l.language == "zh" -> "zh-Hant".takeIf { traditionalChinese(l) }
-        else -> l.language.takeIf { it in SPOKEN }
+        else -> languageOf(l).takeIf { it in SPOKEN }
     }
 
     /** The app language the TV's leads to: its own if the app speaks it, else English. */

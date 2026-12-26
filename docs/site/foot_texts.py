@@ -180,6 +180,18 @@ SOURCES = {
         ("الملاعب وشارات الأندية وألقابها", "جداول يحرّرها Ralenti يدويًا: ملاعب مُكمَّلة أو مصحَّحة، واختصار كل نادٍ وألوانه، وأسماؤه الأخرى. بلا أي شعار لنادٍ."),
         ("الرغبي وThai League 1 وV.League 1", "لا جدول مباريات: تُعرَف المباريات من عناوين الفيديوهات."),
     ]),
+    "id": ("Sumber data", "Dari mana video, jadwal, dan skor yang ditampilkan Ralenti berasal.",
+           "Ralenti tidak membuat data pertandingan apa pun: semuanya dibaca dari pihak yang menerbitkannya. Berikut asal dari apa yang kamu lihat.", [
+        ("Video", "YouTube, lewat YouTube Data API: judul, durasi, jumlah penayangan, dan negara tempat tiap video bisa ditonton. Videonya tetap di YouTube; Ralenti tidak menyalin satu pun."),
+        ("Sepak bola", "{fd}: jadwal, skor, klasemen, dan stadion lima liga besar, Liga Belanda, Liga Portugal, Liga Brasil, dan Liga Champions."),
+        ("Kompetisi Eropa dan Nations League", "UEFA: Liga Europa, Conference League, dan Nations League; untuk Liga Champions, stadion, wasit, dan pencetak golnya."),
+        ("MLS, Saudi Pro League, J.League, EuroLeague", 'Penyelenggara tiap kompetisi: MLS, Saudi Pro League, J.League, dan EuroLeague menerbitkan jadwal dan skornya sendiri.'),
+        ("NBA", "{bdl}: jadwal, skor, dan klasemen."),
+        ('Piala nasional dan Liga Turki', 'Wikipedia, di bawah lisensi {cc}: babak dan bagan piala (edisi bahasa Inggris; bahasa Jerman untuk DFB-Pokal) serta jadwal Liga Turki (edisi bahasa Turki). Skor Liga Turki berasal dari Federasi Sepak Bola Turki (TFF).'),
+        ("Negaramu", "Negara koneksimu, dibaca oleh layanan kami sendiri (geo.ralenti.app) untuk mengetahui video mana yang bisa ditonton di tempatmu. Tidak ada yang disimpan."),
+        ("Stadion, lencana, dan julukan klub", "Tabel yang dirawat sendiri oleh Ralenti: stadion yang dilengkapi atau dikoreksi, singkatan dan warna tiap klub, nama-nama lainnya. Tanpa logo klub."),
+        ("Rugbi, Thai League 1, V.League 1", "Tanpa jadwal: pertandingan dikenali dari judul videonya."),
+    ]),
     "zh-Hant": ("資料來源", "Ralenti 顯示的影片、賽程和比分從哪裡來。", "Ralenti 不產生任何比賽資料：資料都讀取自發布者。以下是你所看到內容的來源。", [
         ("影片", "YouTube，透過 YouTube Data API：標題、長度、觀看次數，以及每部影片可播放的國家。影片都留在 YouTube 上，Ralenti 不複製任何影片。"),
         ("足球", "{fd}：五大聯賽、Eredivisie、Liga Portugal、Brasileirão 和 Champions League 的賽程、比分、積分榜和球場。"),
@@ -293,6 +305,13 @@ LICENCES = {
         ("بيانات ويكيبيديا", "أدوار الكؤوس وجداولها مأخوذة من ويكيبيديا، بموجب ترخيص {cc}."),
         ("الأسماء والعلامات", "أسماء الدوريات والأندية والقنوات وYouTube ملك لأصحابها. لا يعرض Ralenti أي شعار لنادٍ ولا علاقة له بأي منها."),
     ]),
+    "id": ("Lisensi", "Lisensi kode, fon, dan data Ralenti.", [
+        ("Kode Ralenti", "Sumber terbuka, di bawah {mit}. Seluruh kodenya terbuka untuk umum, di {gh}."),
+        ("Fon", "Big Shoulders, Barlow, Fira Sans, Noto Sans JP, Noto Sans Arabic, dan Noto Kufi Arabic, di bawah {ofl}."),
+        ("Bendera", "Gambar dari {fi}, di bawah lisensi MIT."),
+        ("Data Wikipedia", "Babak dan bagan piala berasal dari Wikipedia, di bawah lisensi {cc}."),
+        ("Nama dan merek", "Nama liga, klub, stasiun TV, dan YouTube adalah milik pemiliknya masing-masing. Ralenti tidak menampilkan logo klub mana pun dan tidak terkait dengan satu pun dari mereka."),
+    ]),
     "zh-Hant": ("授權條款", "Ralenti 的程式碼、字型和資料的授權條款。", [
         ("Ralenti 的程式碼", "開放原始碼，採用 {mit}。所有程式碼都公開在 {gh}。"),
         ("字型", "Big Shoulders、Barlow、Fira Sans、Noto Sans JP、Noto Sans Arabic 和 Noto Kufi Arabic，採用 {ofl}。"),
@@ -310,6 +329,7 @@ NAMES = {
     "tr": ("MIT lisansı", "SIL Open Font License 1.1"), "el": ("άδεια MIT", "SIL Open Font License 1.1"),
     "ja": ("MITライセンス", "SIL Open Font License 1.1"), "th": ("สัญญาอนุญาต MIT", "SIL Open Font License 1.1"),
     "vi": ("giấy phép MIT", "SIL Open Font License 1.1"), "ar": ("رخصة MIT", "SIL Open Font License 1.1"),
+    "id": ("lisensi MIT", "SIL Open Font License 1.1"),
     "zh-Hant": ("MIT 授權", "SIL Open Font License 1.1"),
 }
 assert set(SOURCES) == set(LICENCES) == set(NAMES)
