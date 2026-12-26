@@ -50,10 +50,13 @@ FIGURES = ("likes", "replies", "reposts", "quotes")  # what anyone sees under a 
 FIGURES_EVERY = 6 * 3600  # between two readings of them
 ROW = 3                 # that many games refused in a row: the account stops, someone must look
 RENEW = 30 * 86400
-# The NBA (the user, 16 Dec 2026: « post about spurs and top 4-seed game only »): the Spurs' games, and the games
-# between two teams in their conference's top 4, from ESPN's public standings. No match pages for the NBA: the
+# The NBA (the user, 16 Dec 2026: « post about spurs and top 4-seed game only »; 26 Dec 2026: « augmente la selection
+# des matchs NBA aux équipes actuellement qualifiées pour les playoffs »): the Spurs' games, and the games between
+# two teams qualified for the play-offs today, the first six of each conference (the seventh to the tenth only
+# reach the play-in), from ESPN's public standings. No match pages for the NBA: the
 # link opens the game in the web app. Posted in the morning like the rest (the night rule stays).
 SPURS = "SAS"
+QUALIFIED = 6  # a conference's seeds that go straight to the play-offs
 ESPN = {"SA": "SAS", "NO": "NOP", "NY": "NYK", "GS": "GSW", "UTAH": "UTA", "WSH": "WAS"}
 
 
@@ -74,8 +77,8 @@ def message(p: dict) -> str:
     return f"Résumé {name}\n{'#' + TAGS[p['league']] if p['league'] in TAGS else p['league_name']} · {p['round']}\n\n{count}\n{p['url']}"
 
 
-def nba_top4() -> set[str]:
-    """The teams in their conference's top 4 today; empty if ESPN does not answer (then the Spurs only)."""
+def nba_qualified() -> set[str]:
+    """The teams qualified for the play-offs today (their conference's first six); empty if ESPN does not answer (then the Spurs only)."""
     try:
         req = urllib.request.Request("https://site.api.espn.com/apis/v2/sports/basketball/nba/standings",
                                      headers={"User-Agent": "ralenti-feed-workflow"})
@@ -84,7 +87,7 @@ def nba_top4() -> set[str]:
         for conf in data["children"]:
             for e in conf["standings"]["entries"]:
                 seed = next(x["value"] for x in e["stats"] if x["name"] == "playoffSeed")
-                if seed and seed <= 4:
+                if seed and seed <= QUALIFIED:
                     a = e["team"]["abbreviation"]
                     top.add(ESPN.get(a, a))
         return top
@@ -95,7 +98,7 @@ def nba_top4() -> set[str]:
 
 def nba_posts(feed: dict) -> list[dict]:
     """The NBA games worth a message, in the shape of matches.py --posts."""
-    top, official = nba_top4(), {k for k, v in feed.get("sources", {}).items() if v.get("official")}
+    top, official = nba_qualified(), {k for k, v in feed.get("sources", {}).items() if v.get("official")}
     out = []
     for m in feed.get("matches", []):
         t = m.get("teams") or []
@@ -192,7 +195,7 @@ def main() -> int:
     ap.add_argument("--sample", type=int, help="print this many messages of big games, send nothing")
     a = ap.parse_args()
     posts = json.loads(a.posts.read_text(encoding="utf-8"))
-    # The NBA comes from the feed only, with its rule (the Spurs, the top 4). Its match pages, live since
+    # The NBA comes from the feed only, with its rule (the Spurs, the qualified teams). Its match pages, live since
     # 17 Dec 2026, also arrive in --posts: every game of the league, and under another name than the feed's,
     # so a game would be announced twice. They are left out here.
     posts = [p for p in posts if p["league"] != "nba"]
