@@ -433,6 +433,8 @@ img.flag { display: inline-block; width: auto; height: .8em; vertical-align: -.0
 .ltile .fl img.flag { height: .75em; vertical-align: 0; }
 /* The league on a card: its flag and short code. */
 .card .league .lcode { white-space: nowrap; font-weight: 600; letter-spacing: .03em; }
+/* A long date (« MON 12/21 9:00 PM », US English) on a 320 px phone: the league goes to the next line, never past the card. */
+html:not(.tv) .card .league { flex-wrap: wrap; row-gap: 0; }
 /* "Select all / none" of a group: a green word at the heading's height, framed only when focused. */
 .glink { background: none; border: 0; padding: 4px 8px; margin-left: -4px; border-radius: 8px; color: var(--accent-ink); font: inherit; font-weight: 600; cursor: pointer; }
 .glink:hover { text-decoration: underline; }
