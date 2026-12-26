@@ -951,7 +951,14 @@ def thumbnail(vid: str) -> tuple[str, int, int]:
 THUMB_SCORE: dict = json.loads((Path(__file__).parent / "thumb_score.json").read_text(encoding="utf-8"))
 
 
-def share_candidates(videos: list[dict]) -> list[dict]:
+def scoreless(v: dict, league: str = "") -> bool:
+    """Does this video's source never write the score on its thumbnails, in this competition? A « source/league »
+    label comes before the source's own: Sky Germany writes none on the NBA's and one on every DFB-Pokal summary
+    (forge, 24 Dec 2026: 13 of 13, and 141 match pages shared it)."""
+    return THUMB_SCORE.get(f'{v.get("src")}/{league}', THUMB_SCORE.get(v.get("src"))) is False
+
+
+def share_candidates(videos: list[dict], league: str = "") -> list[dict]:
     """The videos whose thumbnail may be a shared link's picture: the one shown first when its source never writes
     the score, else every video of the game from such a source, else the one shown first as before (the user,
     20 Dec 2026, on what a shared link should show: « Sans le score »). A source not read yet counts as one that
@@ -959,13 +966,13 @@ def share_candidates(videos: list[dict]) -> list[dict]:
     top = best(videos) or (videos[0] if videos else None)
     if not top:
         return []
-    clean = [v for v in videos if THUMB_SCORE.get(v.get("src")) is False]
+    clean = [v for v in videos if scoreless(v, league)]
     return [top] if top in clean or not clean else clean
 
 
-def share_picture(videos: list[dict]) -> tuple[str, int, int] | None:
+def share_picture(videos: list[dict], league: str = "") -> tuple[str, int, int] | None:
     """The picture of a link to a game's page: among share_candidates, the largest thumbnail, then the most seen."""
-    cands = share_candidates(videos)
+    cands = share_candidates(videos, league)
     if not cands:
         return None
     return thumbnail(max(cands, key=lambda v: (thumbnail(v["id"])[1], v.get("views") or 0))["id"])
@@ -1435,7 +1442,7 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
     # Google's Events report wants a place and a date on every event (Search Console, 10 Dec 2026):
     # the game is described only where its stadium is known, and the league is no longer a second,
     # dateless event (superEvent). EventScheduled stays for played games: schema.org has no "played".
-    image = share_picture(m["videos"])  # a thumbnail without the score when one of the game's sources has one
+    image = share_picture(m["videos"], league)  # a thumbnail without the score when one of the game's sources has one
     event = None
     venue = m.get("stadium") or ({"name": NBA.arena(m)} if league == "nba" and NBA.arena(m) else None)
     if venue:
@@ -4126,7 +4133,7 @@ def mma_build(league: str, folder: Path, root: Path, urls: list) -> tuple[int, d
                               "videos": b["videos"], "checked": data.get("checked"), "mma": {"night": n, "bout": b}})
     if not any(mma_has(n) for n in nights):
         return 0, None
-    probe_thumbnails([v["id"] for m in games for v in share_candidates(m["videos"])])
+    probe_thumbnails([v["id"] for m in games for v in share_candidates(m["videos"], league)])
     (root / league).mkdir(parents=True, exist_ok=True)
     (root / league / "index.html").write_text(mma_league_page(league, nights), encoding="utf-8")
     urls.append((f"{SITE}{P()}/match/{league}/", data.get("checked")))
@@ -4212,7 +4219,7 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
                     print(f"  {league}/{g['slug']}: mis de côté (une seule version)", file=sys.stderr)
             games.sort(key=lambda gm: gm[1]["date"], reverse=True)
         listed = [g for g, _ in games]
-        probe_thumbnails([v["id"] for _, m in games for v in share_candidates(m["videos"])])
+        probe_thumbnails([v["id"] for _, m in games for v in share_candidates(m["videos"], league)])
         cur_file = folder / "current.json"
         current = [nations_named(x) for x in load(cur_file)] if cur_file.exists() else []
         sch_file = folder / "schedule.json"

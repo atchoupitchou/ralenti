@@ -2,6 +2,31 @@
  "_comment": "Ralenti's changelog: one entry per public version (x.y), newest first; its fixes (x.y.z) are listed in releases and told in its notes. The first paragraph is what the update screen shows. The feed workflow publishes it as ralenti.app/changelog.json and takes version.json's notes from it. A fix with something to tell has its own short notes under fixes (x.y.z → language → text): the update screen shows them instead of the x.y's.",
  "versions": [
   {
+   "version": "0.28",
+   "releases": [
+    "0.28.1",
+    "0.28.0"
+   ],
+   "date": "2026-12-24",
+   "notes": {
+    "fr": "Lecteur intégré : ▼ sous la chronologie pour changer la langue, les sous-titres, la définition ou la vitesse ; ▲ lance une autre version si la vidéo tarde. À la fin, les matchs à ne pas rater. Si l’image saccade, la définition baisse d’elle-même, et ta télé s’en souvient.",
+    "en": "Built-in player: ▼ under the timeline to change the language, subtitles, definition or speed; ▲ plays another version if the video is slow to start. At the end, the games not to miss. If the picture stutters, the definition drops by itself, and your TV remembers.",
+    "de": "Integrierter Player: ▼ unter der Zeitleiste für Sprache, Untertitel, Auflösung oder Tempo; ▲ startet eine andere Version, wenn das Video hängt. Am Ende: die Spiele, die man nicht verpassen sollte. Ruckelt das Bild, sinkt die Auflösung von selbst, und dein Fernseher merkt es sich.",
+    "es": "Reproductor integrado: ▼ bajo la línea de tiempo para cambiar el idioma, los subtítulos, la definición o la velocidad; ▲ reproduce otra versión si el vídeo tarda. Al final, los partidos que no hay que perderse. Si la imagen va a saltos, la definición baja sola y tu tele lo recuerda.",
+    "it": "Player integrato: ▼ sotto la timeline per cambiare lingua, sottotitoli, definizione o velocità; ▲ avvia un'altra versione se il video tarda. Alla fine, le partite da non perdere. Se l'immagine va a scatti, la definizione si abbassa da sola e la tua TV se lo ricorda.",
+    "pt": "Leitor integrado: ▼ sob a linha do tempo para mudar o idioma, as legendas, a definição ou a velocidade; ▲ reproduz outra versão se o vídeo demorar. No fim, os jogos a não perder. Se a imagem for aos soluços, a definição baixa sozinha e a tua TV lembra-se.",
+    "pt-BR": "Player integrado: ▼ sob a linha do tempo para mudar o idioma, as legendas, a definição ou a velocidade; ▲ reproduz outra versão se o vídeo demorar. No fim, os jogos imperdíveis. Se a imagem travar, a definição baixa sozinha e a sua TV se lembra.",
+    "nl": "Ingebouwde speler: ▼ onder de tijdlijn voor taal, ondertitels, resolutie of snelheid; ▲ start een andere versie als de video traag begint. Aan het eind: de wedstrijden die je niet mag missen. Hapert het beeld, dan daalt de resolutie vanzelf, en je tv onthoudt dat.",
+    "tr": "Dahili oynatıcı: dil, altyazı, çözünürlük veya hız için zaman çizgisinin altında ▼; video gecikirse ▲ başka bir sürümü oynatır. Sonunda kaçırılmayacak maçlar. Görüntü takılırsa çözünürlük kendiliğinden düşer ve TV'n bunu hatırlar.",
+    "el": "Ενσωματωμένη αναπαραγωγή: ▼ κάτω από τη γραμμή χρόνου για γλώσσα, υπότιτλους, ανάλυση ή ταχύτητα· το ▲ παίζει άλλη εκδοχή αν το βίντεο αργεί. Στο τέλος, οι αγώνες που δεν πρέπει να χάσεις. Αν η εικόνα κολλάει, η ανάλυση πέφτει μόνη της και η τηλεόρασή σου το θυμάται.",
+    "ja": "内蔵プレーヤー：シークバーの下の ▼ で言語、字幕、画質、再生速度を変更。動画の開始が遅いときは ▲ で別のバージョンを再生。終了後は見逃せない試合を表示。映像がカクつくと画質が自動で下がり、テレビがそれを記憶します。",
+    "th": "ตัวเล่นในแอป: กด ▼ ใต้ไทม์ไลน์เพื่อเปลี่ยนภาษา คำบรรยาย ความละเอียด หรือความเร็ว กด ▲ เพื่อเล่นเวอร์ชันอื่นหากวิดีโอเริ่มช้า ตอนจบ: แมตช์ห้ามพลาด หากภาพกระตุก ความละเอียดจะลดลงเอง และทีวีของคุณจะจำไว้",
+    "vi": "Trình phát tích hợp: ▼ dưới thanh thời gian để đổi ngôn ngữ, phụ đề, độ phân giải hoặc tốc độ; ▲ phát bản khác nếu video tải lâu. Khi hết video: các trận không thể bỏ lỡ. Nếu hình bị giật, độ phân giải tự giảm và TV của bạn sẽ ghi nhớ.",
+    "ar": "المشغّل المدمج: ▼ تحت شريط الوقت لتغيير اللغة أو الترجمة أو الدقة أو السرعة؛ ▲ يشغّل نسخة أخرى إذا تأخر الفيديو. في النهاية، المباريات التي لا تُفوَّت. إذا تقطعت الصورة تنخفض الدقة من تلقاء نفسها ويتذكر تلفازك ذلك.",
+    "zh-Hant": "內建播放器：按時間軸下方的 ▼ 切換語言、字幕、畫質或播放速度；影片載入較久時，按 ▲ 播放另一個版本。播放結束後顯示不容錯過的比賽。畫面卡頓時畫質會自動降低，電視也會記住。"
+   }
+  },
+  {
    "version": "0.27",
    "releases": [
     "0.27.0"

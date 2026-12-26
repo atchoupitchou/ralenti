@@ -7,7 +7,11 @@ The scope's texts and rhythm (perimetre/textes/reseaux.md, perimetre/proposition
 - only the official Threads API; no score, ever; the link goes to the match page, never to YouTube;
 - weeks 1 and 2: the big games only, at most 5 messages a day, 15 min apart at least, none at night (Paris);
 - no automatic interaction (no reply, like, follow, mention);
-- the first error from Threads stops the account for good (state « stopped »), until someone looks.
+- an error that says the account itself is refused (the token, a permission, the quota) stops it for good (state
+  « stopped »), until someone looks. An error on one message (Meta's « Fatal » at the publication, a container in
+  error) only sets that game aside: it is tried once more at a later run, then left; three games in a row that fail
+  stop the account (the user, 25 Dec 2026: « c'est un problème récurrent à régler »: two such errors in six
+  messages had each stopped everything, the second for five days, unseen).
 
 It posts only when the repository variable THREADS_ENABLED is 1; otherwise it prints what it would post.
 
@@ -38,14 +42,21 @@ LATE = {"uel", "uecl"}                                                      # fr
 LATE_STAGES = {"QUARTER_FINALS", "SEMI_FINALS", "FINAL"}
 PER_DAY = 5             # weeks 1 and 2; grouping by day and league comes before more (reseaux.md)
 GAP = 15 * 60           # between two messages
-NIGHT = (23, 8)         # no message from 23:00 to 8:00, Paris
+NIGHT = (1, 7)          # no message from 1:00 to 7:00, Paris (the user, 26 Dec 2026: « de 7h à 1h du matin »)
 WAIT = 5 * 3600         # without an official version: 3 h after the end (kick-off + ~2 h)
 WINDOW = 30 * 3600      # a game older than that is not announced any more
+TRIES = 2               # a game whose message Threads refused is tried once more, then left
+FIGURES = ("likes", "replies", "reposts", "quotes")  # what anyone sees under a message
+FIGURES_EVERY = 6 * 3600  # between two readings of them
+ROW = 3                 # that many games refused in a row: the account stops, someone must look
 RENEW = 30 * 86400
-# The NBA (the user, 16 Dec 2026: « post about spurs and top 4-seed game only »): the Spurs' games, and the games
-# between two teams in their conference's top 4, from ESPN's public standings. No match pages for the NBA: the
+# The NBA (the user, 16 Dec 2026: « post about spurs and top 4-seed game only »; 26 Dec 2026: « augmente la selection
+# des matchs NBA aux équipes actuellement qualifiées pour les playoffs »): the Spurs' games, and the games between
+# two teams qualified for the play-offs today, the first six of each conference (the seventh to the tenth only
+# reach the play-in), from ESPN's public standings. No match pages for the NBA: the
 # link opens the game in the web app. Posted in the morning like the rest (the night rule stays).
 SPURS = "SAS"
+QUALIFIED = 6  # a conference's seeds that go straight to the play-offs
 ESPN = {"SA": "SAS", "NO": "NOP", "NY": "NYK", "GS": "GSW", "UTAH": "UTA", "WSH": "WAS"}
 
 
@@ -66,8 +77,8 @@ def message(p: dict) -> str:
     return f"Résumé {name}\n{'#' + TAGS[p['league']] if p['league'] in TAGS else p['league_name']} · {p['round']}\n\n{count}\n{p['url']}"
 
 
-def nba_top4() -> set[str]:
-    """The teams in their conference's top 4 today; empty if ESPN does not answer (then the Spurs only)."""
+def nba_qualified() -> set[str]:
+    """The teams qualified for the play-offs today (their conference's first six); empty if ESPN does not answer (then the Spurs only)."""
     try:
         req = urllib.request.Request("https://site.api.espn.com/apis/v2/sports/basketball/nba/standings",
                                      headers={"User-Agent": "ralenti-feed-workflow"})
@@ -76,7 +87,7 @@ def nba_top4() -> set[str]:
         for conf in data["children"]:
             for e in conf["standings"]["entries"]:
                 seed = next(x["value"] for x in e["stats"] if x["name"] == "playoffSeed")
-                if seed and seed <= 4:
+                if seed and seed <= QUALIFIED:
                     a = e["team"]["abbreviation"]
                     top.add(ESPN.get(a, a))
         return top
@@ -87,7 +98,7 @@ def nba_top4() -> set[str]:
 
 def nba_posts(feed: dict) -> list[dict]:
     """The NBA games worth a message, in the shape of matches.py --posts."""
-    top, official = nba_top4(), {k for k, v in feed.get("sources", {}).items() if v.get("official")}
+    top, official = nba_qualified(), {k for k, v in feed.get("sources", {}).items() if v.get("official")}
     out = []
     for m in feed.get("matches", []):
         t = m.get("teams") or []
@@ -135,6 +146,13 @@ class ThreadsError(Exception):
     def __init__(self, status, code, text):
         super().__init__(f"HTTP {status}, code {code}: {text}")
         self.status = status
+        self.code = code
+
+
+def refused(e: "ThreadsError") -> bool:
+    """Meta refuses the account, not this message: the token (190), a permission (10, 200 to 299), too many calls
+    (4, 17, 32, 613), or a plain 401 or 403."""
+    return e.status in (401, 403) or e.code in (4, 10, 17, 32, 190, 613) or isinstance(e.code, int) and 200 <= e.code < 300
 
 
 def openssl(args: list[str], data: str, key: str) -> str:
@@ -177,7 +195,7 @@ def main() -> int:
     ap.add_argument("--sample", type=int, help="print this many messages of big games, send nothing")
     a = ap.parse_args()
     posts = json.loads(a.posts.read_text(encoding="utf-8"))
-    # The NBA comes from the feed only, with its rule (the Spurs, the top 4). Its match pages, live since
+    # The NBA comes from the feed only, with its rule (the Spurs, the qualified teams). Its match pages, live since
     # 17 Dec 2026, also arrive in --posts: every game of the league, and under another name than the feed's,
     # so a game would be announced twice. They are left out here.
     posts = [p for p in posts if p["league"] != "nba"]
@@ -202,6 +220,33 @@ def main() -> int:
             file.write_text(json.dumps(st, ensure_ascii=False, indent=1) + "\n")
         except (ThreadsError, urllib.error.URLError) as e:
             print(f"::warning title=Threads::the token does not work: {e}")
+    if live and "insights" not in st:
+        try:  # once, read-only: may this token read the account's figures (threads_manage_insights)? For the admin.
+            call("GET", "me/threads_insights", metric="views", access_token=token(a.state, st, now, live))
+            st["insights"] = True
+        except ThreadsError as e:
+            if refused(e):
+                st["insights"] = False
+            print(f"threads: the account's figures are not read: {e}")
+        except urllib.error.URLError:
+            pass
+        if "insights" in st:
+            file.write_text(json.dumps(st, ensure_ascii=False, indent=1) + "\n")
+    if live and st.get("insights") and st.get("ids") and now - st.get("figures_at", 0) > FIGURES_EVERY:
+        # What Threads shows to anyone under each of our messages, for the admin's « Réseaux » view (the user,
+        # 25 Dec 2026: « Q1) A »): likes, replies, reposts, quotes. Never the account's own figures (followers,
+        # views), nor the views of a message as long as nobody checked that Threads shows them to all.
+        tok, figures = token(a.state, st, now, live), st.setdefault("figures", {})
+        for key, tid in st["ids"].items():
+            try:
+                got = call("GET", f"{tid}/insights", metric=",".join(FIGURES), access_token=tok).get("data") or []
+                read = {m["name"]: (m.get("values") or [m.get("total_value") or {}])[0].get("value") for m in got}
+                figures[key] = {**{k: read[k] for k in FIGURES if isinstance(read.get(k), int)}, "t": int(now)}
+            except (ThreadsError, urllib.error.URLError, KeyError, IndexError, TypeError, AttributeError) as e:
+                print(f"threads: figures of {key} not read: {e}")
+        st["figures"] = {k: f for k, f in figures.items() if k in st["ids"]}
+        st["figures_at"] = now
+        file.write_text(json.dumps(st, ensure_ascii=False, indent=1) + "\n")
     # A stop someone has looked at: THREADS_RESTART (the workflow) holds a Paris date and hour, « 2026-12-20 14:00 »;
     # a stop older than it is lifted, once, since the next stop will be newer (the user, 20 Dec 2026: « relance
     # Threads pour un essai »).
@@ -209,6 +254,7 @@ def main() -> int:
     if st.get("stopped") and restart and st["stopped"][:16] < restart:
         print(f"threads: starting again (THREADS_RESTART {restart}); it had stopped at {st['stopped']}")
         st["stopped_before"] = st.pop("stopped")
+        file.write_text(json.dumps(st, ensure_ascii=False, indent=1) + "\n")  # said at once: the admin reads it
     if st.get("stopped"):
         print(f"::warning title=Threads::stopped since {st['stopped']}; nothing sent. Remove « stopped » from "
               "threads.json on the state branch to start again, slower.")
@@ -217,9 +263,11 @@ def main() -> int:
     hour = datetime.fromtimestamp(now, PARIS).hour
     today = datetime.fromtimestamp(now, PARIS).date().isoformat()
     sent_today = sum(1 for t in st["posted"].values() if datetime.fromtimestamp(t, PARIS).date().isoformat() == today)
+    failed = st.setdefault("failed", {})
     ready = [p for p in posts if big(p) and f"{p['league']}/{p['slug']}" not in st["posted"]
+             and failed.get(f"{p['league']}/{p['slug']}", {}).get("n", 0) < TRIES
              and now - WINDOW < kickoff(p) and (p["official"] or now > kickoff(p) + WAIT)]
-    why = ("night in Paris" if hour >= NIGHT[0] or hour < NIGHT[1] else
+    why = ("night in Paris" if NIGHT[0] <= hour < NIGHT[1] else
            f"{PER_DAY} messages today" if sent_today >= PER_DAY else
            "less than 15 min since the last one" if now - st.get("last", 0) < GAP else
            "nothing ready" if not ready else "")
@@ -233,21 +281,34 @@ def main() -> int:
         return 0
 
     tok = token(a.state, st, now, live)
+    key = f"{p['league']}/{p['slug']}"
     step = "limit"  # said with the error: which call Threads refused
     try:
         use = call("GET", "me/threads_publishing_limit", fields="quota_usage,config", access_token=tok)
         used = (use.get("data") or [{}])[0].get("quota_usage", 0)
         if used > 50:  # we send a handful a day: something else is posting
             raise ThreadsError(0, None, f"quota_usage {used} in 24 h")
+        if key in failed:  # a second try: Meta may have published the first while answering with an error
+            step = "look"
+            mine = call("GET", "me/threads", fields="text", limit=15, access_token=tok).get("data") or []
+            if any(p["url"] in (t.get("text") or "") for t in mine):
+                st["posted"][key] = failed.pop(key)["t"]
+                st["failed_row"] = 0
+                print(f"threads: {key} was published after all, nothing sent again")
+                return 0
         step = "create"
         made = call("POST", "me/threads", media_type="TEXT", text=text, link_attachment=p["url"], access_token=tok)
         step = "publish"
         for _ in range(6):  # wait for the container to be ready (up to 30 s); a failure to ask changes nothing
             time.sleep(5)
             try:
-                if call("GET", made["id"], fields="status", access_token=tok).get("status") != "IN_PROGRESS":
-                    break
+                box = call("GET", made["id"], fields="status,error_message", access_token=tok)
             except (ThreadsError, urllib.error.URLError):
+                break
+            if box.get("status") in ("ERROR", "EXPIRED"):  # publishing it would only answer « Fatal »
+                step = "container"
+                raise ThreadsError(400, -1, f"container {box['status']}: {box.get('error_message', '')}"[:200])
+            if box.get("status") != "IN_PROGRESS":
                 break
         for attempt in range(3):  # the container may need a few seconds
             time.sleep(5 * (attempt + 1))
@@ -257,18 +318,34 @@ def main() -> int:
             except ThreadsError as e:
                 if attempt == 2 or e.status < 500 and "not ready" not in str(e).lower():
                     raise
-        st["posted"][f"{p['league']}/{p['slug']}"] = now
+        st["posted"][key] = now
+        st.setdefault("ids", {})[key] = done.get("id")  # a message's figures are read by it
+        st.setdefault("names", {})[key] = text.split("\n", 1)[0].removeprefix("Résumé ")  # « Liverpool – Tottenham »
         st["last"] = now
+        st["failed_row"] = 0
+        failed.pop(key, None)
         print(f"threads: posted {done.get('id')}: {p['home']} – {p['away']}")
     except (ThreadsError, urllib.error.URLError, KeyError) as e:
         if isinstance(e, urllib.error.URLError) or getattr(e, "status", 0) >= 500:
             print(f"::warning title=Threads::network or server error, next run tries again: {e}")
+        elif isinstance(e, ThreadsError) and step in ("create", "container", "publish") and not refused(e) \
+                and st.get("failed_row", 0) + 1 < ROW:
+            # this message, not the account: the game waits for a later run, the others go on
+            n = failed.get(key, {}).get("n", 0) + 1
+            failed[key] = {"n": n, "t": now, "why": f"{step}: {e}"}
+            st["failed_row"] = st.get("failed_row", 0) + 1
+            st["last"] = now  # the next one waits its quarter of an hour all the same
+            print(f"::warning title=Threads::{key} not sent ({step}: {e}); "
+                  + ("it is tried once more later" if n < TRIES else "it is left") + ", the account goes on")
         else:
-            st["stopped"] = f"{datetime.fromtimestamp(now, PARIS):%Y-%m-%d %H:%M}: {e} ({step}: {p['league']}/{p['slug']})"
-            print(f"::warning title=Threads::stopped at {step}, {p['league']}/{p['slug']}: {e}")
+            st["stopped"] = f"{datetime.fromtimestamp(now, PARIS):%Y-%m-%d %H:%M}: {e} ({step}: {key})"
+            print(f"::warning title=Threads::stopped at {step}, {key}: {e}")
     finally:
         cutoff = now - 7 * 86400
         st["posted"] = {k: t for k, t in st["posted"].items() if t > cutoff}
+        st["failed"] = {k: f for k, f in failed.items() if f["t"] > cutoff}
+        st["ids"] = {k: i for k, i in st.get("ids", {}).items() if k in st["posted"]}
+        st["names"] = {k: n for k, n in st.get("names", {}).items() if k in st["posted"]}
         file.write_text(json.dumps(st, ensure_ascii=False, indent=1) + "\n")
     return 0
 

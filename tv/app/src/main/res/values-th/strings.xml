@@ -182,7 +182,7 @@
     <string name="update_downloading">กำลังดาวน์โหลด… %1$d %%</string>
     <string name="update_confirm">ยืนยันการติดตั้งบนหน้าจอที่เปิดขึ้น Ralenti จะปิดระหว่างติดตั้ง แล้วเปิดใหม่อีกครั้ง</string>
     <string name="update_failed">อัปเดตไม่สำเร็จ: %1$s</string>
-    <string name="update_permission">ครั้งแรก Android จะขอให้อนุญาต Ralenti ติดตั้งแอป เปิดสวิตช์แล้วกดย้อนกลับ การอัปเดตจะดำเนินต่อ</string>
+    <string name="update_permission">ครั้งแรก Android จะขอให้อนุญาต Ralenti ติดตั้งแอป เปิดสวิตช์แล้วการอัปเดตจะดำเนินต่อ หากไม่ดำเนินต่อ ให้กดย้อนกลับ</string>
     <string name="update_retry">ลองอีกครั้ง</string>
     <string name="update_install">ติดตั้งเลย</string>
     <string name="update_later">ไว้ทีหลัง</string>
@@ -260,7 +260,7 @@
     <string name="switch_to_intl">เปลี่ยนเป็นนานาชาติ: ทุกประเทศ</string>
     <string name="switch_to_local">เปลี่ยนเป็นในประเทศ: เฉพาะประเทศของคุณ</string>
     <string name="blocked_only">ดูได้เฉพาะจาก: %1$s</string>
-    <string name="update_reopen">หลังติดตั้ง ทีวีจะกลับไปที่แอปก่อนหน้า: เปิด Ralenti อีกครั้ง</string>
+    <string name="update_reopen">หลังติดตั้ง ให้เปิด Ralenti อีกครั้ง หากหน้าจอการตั้งค่ายังค้างอยู่ ให้กดย้อนกลับก่อน</string>
     <string name="vpn_auto">อัตโนมัติ</string>
     <string name="presets_t">ชุดที่ตั้งไว้</string>
     <string name="presets_h">กด OK ครั้งเดียวเพื่อเลือกลีก ติ๊กหรือเอาออกด้านล่างจะกลายเป็นรายการของคุณเอง</string>
@@ -378,6 +378,7 @@
     <string name="player_versions_title">เวอร์ชันของแมตช์นี้</string>
     <string name="player_keys_versions">OK เล่นเวอร์ชันนี้ตั้งแต่ต้น · ย้อนกลับ ปิด</string>
     <string name="player_slow">ใช้เวลานาน ▲ เวอร์ชันอื่น: %1$s</string>
+    <string name="player_slow_ok">OK: YouTube</string>
     <string name="end_done">%1$s · จบแล้ว</string>
     <string name="end_same_day">วันเดียวกัน</string>
     <string name="end_most_watched">ดูมากที่สุด</string>
@@ -388,6 +389,7 @@
     <string name="keep_youtube_yes">ใช่ ใช้ YouTube</string>
     <string name="keep_youtube_no">ไม่ ใช้ Ralenti ต่อ</string>
     <string name="player_stutter_leaves">ภาพกระตุกใช่ไหม ▲ ดูใน YouTube (ออกจาก Ralenti)</string>
+    <string name="player_smoothed">ภาพกระตุก: %1$s สำหรับวิดีโอนี้</string>
     <string name="player_slow_youtube">ใช้เวลานานใช่ไหม ▲ เปิดวิดีโอนี้ใน YouTube</string>
     <string name="player_slow_leaves">ใช้เวลานานใช่ไหม ▲ ดูใน YouTube (ออกจาก Ralenti)</string>
     <string name="end_not_to_miss">ห้ามพลาด</string>

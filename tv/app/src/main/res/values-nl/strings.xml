@@ -188,7 +188,7 @@
     <string name="update_downloading">Downloaden… %1$d %%</string>
     <string name="update_confirm">Bevestig de installatie op het scherm dat opent. Ralenti sluit tijdens de installatie, open het daarna opnieuw.</string>
     <string name="update_failed">Bijwerken mislukt: %1$s</string>
-    <string name="update_permission">De eerste keer vraagt Android of Ralenti apps mag installeren. Zet de schakelaar aan en kom terug met Terug, de update gaat verder.</string>
+    <string name="update_permission">De eerste keer vraagt Android of Ralenti apps mag installeren. Zet de schakelaar aan: de update gaat verder. Zo niet, kom terug met Terug.</string>
     <string name="update_retry">Opnieuw proberen</string>
     <string name="update_install">Nu installeren</string>
     <string name="update_later">Later</string>
@@ -266,7 +266,7 @@
     <string name="switch_to_intl">Naar internationaal: alle landen</string>
     <string name="switch_to_local">Naar lokaal: alleen je land</string>
     <string name="blocked_only">Alleen zichtbaar vanuit: %1$s</string>
-    <string name="update_reopen">Na de installatie gaat de tv terug naar de vorige app: open Ralenti opnieuw.</string>
+    <string name="update_reopen">Open Ralenti opnieuw na de installatie. Blijft er een instellingenscherm staan, druk dan eerst op Terug.</string>
     <string name="vpn_auto">Automatisch</string>
     <string name="presets_t">Voorkeuzes</string>
     <string name="presets_h">Eén OK kiest je competities. Aan- of uitvinken hieronder maakt de lijst van jou.</string>
@@ -386,6 +386,7 @@
     <string name="player_versions_title">Versies van deze wedstrijd</string>
     <string name="player_keys_versions">OK start deze versie vanaf het begin · Terug sluiten</string>
     <string name="player_slow">Dit duurt lang. ▲ andere versie: %1$s</string>
+    <string name="player_slow_ok">OK: YouTube</string>
     <string name="end_done">%1$s · afgelopen</string>
     <string name="end_same_day">Dezelfde dag</string>
     <string name="end_most_watched">Meest bekeken</string>
@@ -396,6 +397,7 @@
     <string name="keep_youtube_yes">Ja, YouTube</string>
     <string name="keep_youtube_no">Nee, in Ralenti blijven</string>
     <string name="player_stutter_leaves">Hapert het beeld? ▲ kijken in YouTube (verlaat Ralenti)</string>
+    <string name="player_smoothed">Het haperde: %1$s voor deze video</string>
     <string name="player_slow_youtube">Duurt het lang? ▲ opent deze video in YouTube</string>
     <string name="player_slow_leaves">Duurt het lang? ▲ kijken in YouTube (verlaat Ralenti)</string>
     <string name="end_not_to_miss">Niet te missen</string>

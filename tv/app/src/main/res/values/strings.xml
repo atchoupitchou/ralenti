@@ -190,7 +190,7 @@
     <string name="update_downloading">Downloading… %1$d %%</string>
     <string name="update_confirm">Confirm the installation on the screen that opens. Ralenti closes while it installs, open it again afterwards.</string>
     <string name="update_failed">Couldn’t update: %1$s</string>
-    <string name="update_permission">The first time, Android asks to let Ralenti install apps. Turn the switch on and come back with Back, the update carries on.</string>
+    <string name="update_permission">The first time, Android asks to let Ralenti install apps. Turn the switch on: the update carries on. If not, come back with Back.</string>
     <string name="update_retry">Try again</string>
     <string name="update_install">Install now</string>
     <string name="update_later">Later</string>
@@ -269,7 +269,7 @@
     <string name="switch_to_intl">Switch to international: every country</string>
     <string name="switch_to_local">Switch to local: only your country</string>
     <string name="blocked_only">Only visible from: %1$s</string>
-    <string name="update_reopen">After installing, the TV goes back to the previous app: open Ralenti again.</string>
+    <string name="update_reopen">After installing, open Ralenti again. If a settings screen stays up, press Back first.</string>
     <string name="vpn_auto">Automatic</string>
     <string name="presets_t">Presets</string>
     <string name="presets_h">One OK sets your leagues. Ticking or unticking below makes the list your own.</string>
@@ -390,6 +390,7 @@
     <string name="player_versions_title">This game\'s versions</string>
     <string name="player_keys_versions">OK plays this version from the start · Back close</string>
     <string name="player_slow">Taking a while. ▲ another version: %1$s</string>
+    <string name="player_slow_ok">OK: YouTube</string>
     <string name="end_done">%1$s · finished</string>
     <string name="end_same_day">The same day</string>
     <string name="end_most_watched">Most watched</string>
@@ -400,6 +401,7 @@
     <string name="keep_youtube_yes">Yes, YouTube</string>
     <string name="keep_youtube_no">No, stay in Ralenti</string>
     <string name="player_stutter_leaves">Stuttering? ▲ watch in YouTube (leaves Ralenti)</string>
+    <string name="player_smoothed">It was stuttering: %1$s for this video</string>
     <string name="player_slow_youtube">Taking a while? ▲ opens this video in YouTube</string>
     <string name="player_slow_leaves">Taking a while? ▲ watch in YouTube (leaves Ralenti)</string>
     <string name="end_not_to_miss">Not to be missed</string>

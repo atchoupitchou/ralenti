@@ -10,6 +10,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -71,7 +72,10 @@ fun PhoneApp(vm: AppViewModel) {
                 }
                 is PhoneScreen.Game -> {
                     val m = state.feed?.matches?.find { it.id == s.id }
-                    if (m == null) pop() else PhoneGame(m, state, vm, onBack = ::pop)
+                    if (m == null) pop() else key(m.id) {
+                        // The end screen's card: the next game takes this one's place, Back returns to the home.
+                        PhoneGame(m, state, vm, onBack = ::pop, onPick = { n -> stack = stack.dropLast(1) + PhoneScreen.Game(n.id) })
+                    }
                 }
                 is PhoneScreen.Clubs -> PhoneClubs(state, s.league, vm::updatePrefs, onBack = ::pop)
                 PhoneScreen.Settings, PhoneScreen.SpoilerSettings -> PhoneSettings(state, vm::updatePrefs, onBack = ::pop,

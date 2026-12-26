@@ -189,7 +189,7 @@
     <string name="update_downloading">Download… %1$d %%</string>
     <string name="update_confirm">Conferma l’installazione nella schermata che si apre. Ralenti si chiude durante l’installazione, riaprilo dopo.</string>
     <string name="update_failed">Aggiornamento non riuscito: %1$s</string>
-    <string name="update_permission">La prima volta Android chiede di permettere a Ralenti di installare app. Attiva l\'interruttore e torna con Indietro, l\'aggiornamento continua.</string>
+    <string name="update_permission">La prima volta Android chiede di permettere a Ralenti di installare app. Attiva l\'interruttore: l\'aggiornamento continua. Altrimenti, torna con Indietro.</string>
     <string name="update_retry">Riprova</string>
     <string name="update_install">Installa ora</string>
     <string name="update_later">Più tardi</string>
@@ -268,7 +268,7 @@
     <string name="switch_to_intl">Passa a internazionale: tutti i paesi</string>
     <string name="switch_to_local">Passa a locale: solo il tuo paese</string>
     <string name="blocked_only">Visibile solo da: %1$s</string>
-    <string name="update_reopen">Dopo l\'installazione la TV torna all\'app precedente: riapri Ralenti.</string>
+    <string name="update_reopen">Dopo l\'installazione, riapri Ralenti. Se resta una schermata di impostazioni, premi prima Indietro.</string>
     <string name="vpn_auto">Automatica</string>
     <string name="presets_t">Preimpostazioni</string>
     <string name="presets_h">Un OK sceglie le tue leghe. Spuntare o togliere qui sotto ne fa la tua lista.</string>
@@ -389,6 +389,7 @@
     <string name="player_versions_title">Versioni di questa partita</string>
     <string name="player_keys_versions">OK avvia questa versione dall\'inizio · Indietro chiudi</string>
     <string name="player_slow">Ci mette un po\'. ▲ un\'altra versione: %1$s</string>
+    <string name="player_slow_ok">OK: YouTube</string>
     <string name="end_done">%1$s · terminato</string>
     <string name="end_same_day">Lo stesso giorno</string>
     <string name="end_most_watched">I più visti</string>
@@ -399,6 +400,7 @@
     <string name="keep_youtube_yes">Sì, YouTube</string>
     <string name="keep_youtube_no">No, resto in Ralenti</string>
     <string name="player_stutter_leaves">Va a scatti? ▲ guarda su YouTube (esce da Ralenti)</string>
+    <string name="player_smoothed">Andava a scatti: %1$s per questo video</string>
     <string name="player_slow_youtube">Ci mette troppo? ▲ apre questo video in YouTube</string>
     <string name="player_slow_leaves">Ci mette troppo? ▲ guarda su YouTube (esce da Ralenti)</string>
     <string name="end_not_to_miss">Da non perdere</string>

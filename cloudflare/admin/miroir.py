@@ -45,17 +45,20 @@ def kept(key: str) -> bool:
     return "/notes/in/" not in key and not key.startswith(".") and ".." not in key
 
 
-def sync():
+def sync(listed: dict = None, fresh=()):
+    """`listed`: the bucket's listing when the caller already has it (passe.py lists once for every task); `fresh`: the
+    keys written since that listing, copied again whatever their mark says."""
     import carnet
     r2 = carnet.r2_cfg()
     DIR.mkdir(parents=True, exist_ok=True)
     DIR.chmod(0o700)
     old = json.loads(STATE.read_text()) if STATE.exists() else {}
-    now = {k: e for k, e in listing(carnet, r2).items() if kept(k)}
+    now = {k: e for k, e in (listing(carnet, r2) if listed is None else listed).items() if kept(k)}
+    now.update({k: None for k in fresh if kept(k)})  # no mark kept: the next pass reads its new one and copies it once more
     got = gone = 0
     for key, etag in now.items():
         f = DIR / key
-        if old.get(key) == etag and f.exists():
+        if etag is not None and old.get(key) == etag and f.exists():
             continue
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_bytes(carnet.s3(r2, "GET", key))

@@ -182,7 +182,7 @@
     <string name="update_downloading">Đang tải… %1$d %%</string>
     <string name="update_confirm">Xác nhận cài đặt trên màn hình hiện ra. Ralenti sẽ đóng trong lúc cài, sau đó hãy mở lại.</string>
     <string name="update_failed">Không cập nhật được: %1$s</string>
-    <string name="update_permission">Lần đầu, Android yêu cầu cho phép Ralenti cài ứng dụng. Bật công tắc rồi bấm Quay lại, việc cập nhật sẽ tiếp tục.</string>
+    <string name="update_permission">Lần đầu, Android yêu cầu cho phép Ralenti cài ứng dụng. Bật công tắc: việc cập nhật sẽ tiếp tục. Nếu không, hãy bấm Quay lại.</string>
     <string name="update_retry">Thử lại</string>
     <string name="update_install">Cài ngay</string>
     <string name="update_later">Để sau</string>
@@ -260,7 +260,7 @@
     <string name="switch_to_intl">Chuyển sang quốc tế: mọi quốc gia</string>
     <string name="switch_to_local">Chuyển sang trong nước: chỉ nước bạn</string>
     <string name="blocked_only">Chỉ xem được từ: %1$s</string>
-    <string name="update_reopen">Sau khi cài, TV quay về ứng dụng trước: hãy mở lại Ralenti.</string>
+    <string name="update_reopen">Sau khi cài, hãy mở lại Ralenti. Nếu màn hình cài đặt còn hiện, hãy bấm Quay lại trước.</string>
     <string name="vpn_auto">Tự động</string>
     <string name="presets_t">Gợi ý sẵn</string>
     <string name="presets_h">Một lần OK là chọn xong giải đấu. Đánh dấu hay bỏ bên dưới sẽ thành danh sách riêng của bạn.</string>
@@ -378,6 +378,7 @@
     <string name="player_versions_title">Các bản của trận này</string>
     <string name="player_keys_versions">OK phát bản này từ đầu · Quay lại để đóng</string>
     <string name="player_slow">Đang tải lâu. ▲ bản khác: %1$s</string>
+    <string name="player_slow_ok">OK: YouTube</string>
     <string name="end_done">%1$s · đã xem xong</string>
     <string name="end_same_day">Cùng ngày</string>
     <string name="end_most_watched">Xem nhiều nhất</string>
@@ -388,6 +389,7 @@
     <string name="keep_youtube_yes">Có, YouTube</string>
     <string name="keep_youtube_no">Không, ở lại Ralenti</string>
     <string name="player_stutter_leaves">Video bị giật? ▲ xem trong YouTube (thoát Ralenti)</string>
+    <string name="player_smoothed">Video bị giật: %1$s cho video này</string>
     <string name="player_slow_youtube">Tải lâu quá? ▲ mở video này trong YouTube</string>
     <string name="player_slow_leaves">Tải lâu quá? ▲ xem trong YouTube (thoát Ralenti)</string>
     <string name="end_not_to_miss">Không thể bỏ lỡ</string>
