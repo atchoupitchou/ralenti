@@ -941,6 +941,7 @@ document.querySelectorAll("button.player").forEach(function (b) {
 # videos; the others are 4:3 with black bands.
 THUMBS = [("maxresdefault", 1280, 720), ("sddefault", 640, 480), ("hqdefault", 480, 360)]
 _THUMB_CACHE: dict[str, tuple[str, int, int]] = {}
+_ASKED: set[str] = set()  # the videos whose thumbnail this build has asked for
 
 
 def probe_thumbnails(ids: list[str]) -> None:
@@ -975,8 +976,11 @@ def probe_thumbnails(ids: list[str]) -> None:
     import zlib
     slot = int(time.time() // 900) % 96
     again = lambda v: (_THUMB_CACHE[v][0].endswith("/hqdefault.jpg") or zlib.crc32(v.encode()) % 96 == slot)
+    # once a build: each language asks for the same videos (forge: 1,360 requests for 60 videos)
+    ask = [v for v in set(ids) if v not in _ASKED and (v not in _THUMB_CACHE or again(v))]
+    _ASKED.update(ask)
     with ThreadPoolExecutor(16) as pool:
-        list(pool.map(one, [v for v in set(ids) if v not in _THUMB_CACHE or again(v)]))
+        list(pool.map(one, ask))
 
 
 def thumbnail(vid: str) -> tuple[str, int, int]:
