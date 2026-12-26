@@ -54,6 +54,7 @@ T = {
     "ja": ("ライトテーマに切り替える", "ダークテーマに切り替える"), "th": ("เปลี่ยนเป็นธีมสว่าง", "เปลี่ยนเป็นธีมมืด"),
     "vi": ("Chuyển sang giao diện sáng", "Chuyển sang giao diện tối"), "ar": ("التبديل إلى المظهر الفاتح", "التبديل إلى المظهر الداكن"),
     "zh-Hant": ("切換為淺色主題", "切換為深色主題"),
+    "id": ("Ganti ke tema terang", "Ganti ke tema gelap"),
 }
 
 # The moon in the light theme (it leads to the dark), the sun in the dark one: both drawn, CSS shows one.

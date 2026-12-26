@@ -42,13 +42,15 @@ def res_folder(lang: str) -> str:
     """The Android folder of a language's texts: values-fr, values-pt-rBR, and values-b+zh+Hant for a script."""
     if lang == "en":
         return "values"
+    if lang == "id":
+        return "values-in"  # Android's own name for Indonesian (android, 24 Dec 2026); everywhere else the code is id
     return "values-b+" + lang.replace("-", "+") if len(lang.split("-")[-1]) == 4 else "values-" + lang.replace("-", "-r")
 
 
 # On the test channel only (--test) until the user says yes to it in public: Traditional Chinese (scope, 20 Dec 2026:
 # « ce oui vaut test seulement »). To open it: empty PENDING.
-PENDING = set()   # Traditional Chinese opened with 0.27.0 (the user, 21 Dec 2026: « oui, publie la 0.27.0 »)
-LANGS = [l for l in ["en", "fr", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "ja", "th", "vi", "ar", "zh-Hant"]
+PENDING = {"id"}  # Indonesian (scope, 24 Dec 2026): on the test channel until the grouped send of January 2027 and the user's yes
+LANGS = [l for l in ["en", "fr", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "ja", "th", "vi", "ar", "zh-Hant", "id"]
          if (RES / res_folder(l) / "strings.xml").exists() and (TEST or l not in PENDING)]
 
 # The Android texts the web uses.

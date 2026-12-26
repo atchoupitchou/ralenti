@@ -142,7 +142,7 @@ private val DEFAULT_LANGUAGES = listOf(
     "th" to "ไทย", "vi" to "Tiếng Việt", "el" to "Ελληνικά",
 )
 val LANG_FLAGS = mapOf("en" to "GB", "fr" to "FR", "es" to "ES", "de" to "DE", "it" to "IT",
-    "pt" to "PT", "nl" to "NL", "tr" to "TR", "ar" to "SA", "th" to "TH", "vi" to "VN", "el" to "GR", "ja" to "JP")
+    "pt" to "PT", "nl" to "NL", "tr" to "TR", "ar" to "SA", "th" to "TH", "vi" to "VN", "el" to "GR", "ja" to "JP", "id" to "ID")
 
 /** Chinese has no flag: Taiwan writes it and Hong Kong reads it too (the user, 20 Dec 2026: « tuile sans drapeau »). */
 const val ZH_MARK = "中"
@@ -151,13 +151,14 @@ const val ZH_MARK = "中"
 fun langMark(lang: String): String? = LANG_FLAGS[lang]?.let { flag(it) } ?: ZH_MARK.takeIf { lang == "zh" }
 
 /** Languages the app speaks that the feed may not have videos in yet, by their own name. */
-private val OWN_LANGUAGES = mapOf("ja" to "日本語", "nl" to "Nederlands", "tr" to "Türkçe", "el" to "Ελληνικά", "zh" to "中文")
+private val OWN_LANGUAGES = mapOf("ja" to "日本語", "nl" to "Nederlands", "tr" to "Türkçe", "el" to "Ελληνικά", "zh" to "中文",
+    "id" to "Bahasa Indonesia")
 
 internal fun leaguesOf(state: UiState) = state.feed?.leagues ?: DEFAULT_LEAGUES
 internal fun languagesOf(state: UiState): List<Pair<String, String>> {
     val all = state.feed?.languages?.toList() ?: DEFAULT_LANGUAGES
     // The app's own language is always offered, even before the feed has videos in it (Japanese, UX).
-    val ui = java.util.Locale.getDefault().language
+    val ui = AppLanguage.languageOf()
     val own = OWN_LANGUAGES[ui]
     return if (own != null && all.none { it.first == ui }) all + (ui to own) else all
 }
@@ -522,7 +523,7 @@ internal fun appLangChoices(): List<LangChoice> {
 /** « Résumés en premier dans »: the app's language, then the languages the feed has highlights in. */
 @Composable
 internal fun vidLangChoices(state: UiState): List<LangChoice> =
-    listOf(LangChoice(null, stringResource(R.string.vid_lang_app), java.util.Locale.getDefault().let { AppLanguage.codeOf(it) ?: it.language })) +
+    listOf(LangChoice(null, stringResource(R.string.vid_lang_app), java.util.Locale.getDefault().let { AppLanguage.codeOf(it) ?: AppLanguage.languageOf(it) })) +
         languagesOf(state).sortedBy { AppLanguage.order(it.first) }.map { (code, name) -> LangChoice(code, name, code) }
 
 /** A new app language: saved, then the screen drawn again in it. */

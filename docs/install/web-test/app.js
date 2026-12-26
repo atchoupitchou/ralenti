@@ -62,7 +62,8 @@
       if (/^pt-br/i.test(l[i]) && ALL["pt-BR"]) return "pt-BR";
       // Traditional Chinese for Taiwan, Hong Kong and Macau; a browser in Simplified Chinese (zh-CN) stays in English.
       if (/^zh-(hant|tw|hk|mo)/i.test(l[i]) && ALL["zh-Hant"]) return "zh-Hant";
-      var c = String(l[i]).slice(0, 2).toLowerCase(); if (ALL[c]) return c;
+      var c = String(l[i]).slice(0, 2).toLowerCase(); if (c === "in") c = "id";  // Indonesian's old code, still given by some Android browsers
+      if (ALL[c]) return c;
     }
     return "en";
   })();
@@ -516,11 +517,11 @@
    * The short form each country uses for a game's date. With the time only when the kick-off is known.
    *   fr  DIM 6/12 17h30     de  SO 6.12. 17:30    es, it  DOM 6/12 17:30
    *   pt, pt-BR  DOM 6/12 17h30   vi  CN 6/12 17h30, T4 2/12   th  อา. 6/12 17:30
-   *   ja  12/6(日) 17:30     zh-Hant  週日 12/6 17:30
+   *   ja  12/6(日) 17:30     zh-Hant  週日 12/6 17:30     id  MIN 6/12 17.30
    *   en-US  SUN 12/6 5:30 PM     other English  SUN 6/12 17:30 (also the fallback)
    */
   var KICK_US = UI === "en" && /^en-US/i.test(String(browserLangs()[0]));
-  var KICK_H = { fr: 1, pt: 1, "pt-BR": 1, vi: 1 };
+  var KICK_H = { fr: 1, pt: 1, "pt-BR": 1, vi: 1 }, KICK_DOT = { id: 1 };  // Indonesia writes the hour with a point, as the Android app
   function kickLabel(m) {
     var d = new Date((m.kickoff || m.date) * 1000), wd = "", day = d.getDate(), mon = d.getMonth() + 1;
     // Thai and Vietnamese have short forms browsers don't give: อา. จ. … and CN T2 … T7.
@@ -534,7 +535,7 @@
     if (m.kickoff && !isTennis(m) && !m.event) {  // a tennis day's or an MMA night's: no hour
       var h = d.getHours(), mm = ("0" + d.getMinutes()).slice(-2);
       s += " " + (KICK_US ? (h % 12 || 12) + ":" + mm + (h < 12 ? " AM" : " PM")
-        : ("0" + h).slice(-2) + (KICK_H[UI] ? "h" : ":") + mm);
+        : ("0" + h).slice(-2) + (KICK_H[UI] ? "h" : KICK_DOT[UI] ? "." : ":") + mm);
     }
     return s;
   }
@@ -2263,7 +2264,7 @@
   }
   /** A flag for a language: the channel's own country when it speaks it, else the usual one. */
   function langCountry(lang, srcCountry) {
-    var usual = { en: "GB", fr: "FR", es: "ES", de: "DE", it: "IT", pt: "PT", nl: "NL", tr: "TR", ar: "SA", th: "TH", vi: "VN", el: "GR", ja: "JP", ko: "KR", zh: "ZH" };
+    var usual = { en: "GB", fr: "FR", es: "ES", de: "DE", it: "IT", pt: "PT", nl: "NL", tr: "TR", ar: "SA", th: "TH", vi: "VN", el: "GR", ja: "JP", ko: "KR", zh: "ZH", id: "ID" };
     var same = { en: ["GB", "US", "AU", "IE", "CA"], fr: ["FR", "BE", "CH", "CA"], es: ["ES", "MX", "AR", "LATAM"],
       de: ["DE", "AT", "CH"], pt: ["PT", "BR"], ar: ["SA", "AE", "QA"] };
     return (same[lang] || []).indexOf(srcCountry) >= 0 ? srcCountry : (usual[lang] || "INT");
@@ -2600,7 +2601,7 @@
 
   /** The feed's commentary languages, and the app's own even with no video in it yet. */
   var OWN_NAMES = { en: "English", fr: "Français", de: "Deutsch", es: "Español", it: "Italiano", pt: "Português", nl: "Nederlands",
-    tr: "Türkçe", el: "Ελληνικά", ja: "日本語", th: "ไทย", vi: "Tiếng Việt", ar: "العربية", zh: "中文" };
+    tr: "Türkçe", el: "Ελληνικά", ja: "日本語", th: "ไทย", vi: "Tiếng Việt", ar: "العربية", zh: "中文", id: "Bahasa Indonesia" };
   function commentaryLanguages() {
     var langs = {}, from = feed && feed.languages ? feed.languages : { en: "English" }, own = UI.slice(0, 2);
     for (var k in from) langs[k] = from[k];
@@ -2611,7 +2612,7 @@
   var UI_NAMES = { pt: "Português (Portugal)", "pt-BR": "Português (Brasil)", "zh-Hant": "繁體中文" };
   function uiName(code) { return UI_NAMES[code] || OWN_NAMES[code] || code; }
   /** Both lists in one order (UX): by the name shown, Latin scripts first; others after. */
-  var LANG_ORDER = ["de", "en", "es", "fr", "it", "nl", "pt", "pt-BR", "vi", "tr", "el", "ar", "th", "ja", "zh-Hant", "zh"];
+  var LANG_ORDER = ["id", "de", "en", "es", "fr", "it", "nl", "pt", "pt-BR", "vi", "tr", "el", "ar", "th", "ja", "zh-Hant", "zh"];
   function byLangOrder(a, b) {
     var i = LANG_ORDER.indexOf(a), j = LANG_ORDER.indexOf(b);
     return (i < 0 ? 99 : i) - (j < 0 ? 99 : j) || (a < b ? -1 : a > b ? 1 : 0);
