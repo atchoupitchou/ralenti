@@ -2,7 +2,8 @@
 // 12 Dec 2026: « on peut passer à R2 aujourd'hui »). The feed workflow sends them (.github/r2_sync.py).
 //
 // Cloudflare's cache first (Cache API, 10 minutes, purged by r2_sync for the pages it sends), then the bucket;
-// a page the bucket lacks is asked of GitHub Pages, as before, which answers with the page or its 404.
+// a page the bucket lacks is asked of GitHub Pages, which no longer carries these pages (27 Dec 2026) and answers
+// with the site's 404.
 // The addresses do not change: « /match/ligue1 » is sent to « /match/ligue1/ » as GitHub Pages does.
 // Under /r2-test/ (before the routes are set), the bucket alone, to compare it with the live pages.
 
