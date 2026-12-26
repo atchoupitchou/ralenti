@@ -15,8 +15,8 @@ whole too, from current.json: its games to come say when, those played without a
 at each publication, never committed.
 
 Traditional Chinese (/zh-hant/match/) is online since 21 Dec 2026 (ZH_HANT_PAGES below; False takes it out again).
-Indonesian (/id/match/) is written but not online: ID_PAGES below keeps it out of the build; --id (or ID_PAGES=1 in
-the environment) builds it too, for a preview, once the site's shared tables know the language.
+Indonesian (/id/match/) is online since 26 Dec 2026 (ID_PAGES below; False takes it out again; --id or ID_PAGES=1 in
+the environment then builds it for a preview).
 """
 import argparse
 import html
@@ -64,11 +64,9 @@ TEXTS = match_texts.TEXTS
 # native reader yet. False closes it again: it is not built, and the other languages' pages do not name it (hreflang,
 # the bar's menu, the sitemaps); --zh-hant or ZH_HANT_PAGES=1 then builds it for a preview.
 ZH_HANT_PAGES = True
-# Indonesian (id, /id/) has its texts but its pages are not online (prepared 24 Dec 2026 for January): a public version
-# waits for the user's yes, and the build for web's tables (sitebar.T, suggest.T, build.T and build.GROUP_T have no
-# "id" until its branch is merged). While this is False it is not built and no other page names it: their output is
-# what it was. True, --id or ID_PAGES=1 builds it, for a preview.
-ID_PAGES = False
+# Indonesian (id, /id/) is online (the user, 26 Dec 2026: « site web, /match, /web et /tv en indonésien aujourd'hui »),
+# not read by a native reader yet. False closes it again, as for Chinese; --id or ID_PAGES=1 then builds it for a preview.
+ID_PAGES = True
 HELD = {"zh-hant", "id"}  # the languages TEXTS has that are not built
 
 

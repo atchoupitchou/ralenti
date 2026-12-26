@@ -60,7 +60,7 @@ def test_traditional_chinese_is_online_and_can_be_held_back():
         sys.path.remove(str(SITE))
     z = "zh-hant"
     assert z in matches.TEXTS and z in matches.LANGS and matches.ZH_HANT_PAGES
-    assert z not in matches.site_langs(False) and matches.site_langs(False) == matches.LANGS[:-1]
+    assert z not in matches.site_langs(False) and matches.site_langs(False, True) == tuple(l for l in matches.LANGS if l != z)
     for table in (matches.TEXTS, mma_texts.TEXTS, cup_texts.W, cup_texts.NAMES, cup_texts.STAGES, eta_texts.W, nba.W,
                   nba.CUP_STAGE, team_texts.TT):
         assert set(table["en"]) <= set(table[z]), set(table["en"]) - set(table[z])
@@ -74,10 +74,11 @@ def test_traditional_chinese_is_online_and_can_be_held_back():
     assert cup_texts.stage(z, "ROUND_7") != t["matchday"].format(n=7)
 
 
-def test_indonesian_is_written_and_held_back():
+def test_indonesian_is_written_and_online():
     """id has its entry in every table of the match pages' own (the site's shared ones are web's: sitebar, suggest,
-    build), with the keys, the tuple sizes and the placeholders of the other languages, and is not built until
-    matches.ID_PAGES (or --id) says so: no other language's page names it (hreflang, the bar's menu, the sitemaps)."""
+    build), with the keys, the tuple sizes and the placeholders of the other languages, and is built since 26 Dec 2026
+    (the user: « site web, /match, /web et /tv en indonésien aujourd'hui »); with matches.ID_PAGES False the other
+    languages' pages no longer name it (hreflang, the bar's menu, the sitemaps)."""
     import re
     import string
     sys.path.insert(0, str(SITE))
@@ -94,7 +95,7 @@ def test_indonesian_is_written_and_held_back():
     finally:
         sys.path.remove(str(SITE))
     i = "id"
-    assert i in matches.TEXTS and i in matches.HELD and i not in matches.LANGS and not matches.ID_PAGES
+    assert i in matches.TEXTS and i in matches.HELD and i in matches.LANGS and matches.ID_PAGES
     assert matches.site_langs(True, True) == matches.site_langs(True) + (i,)
     assert matches.site_langs(False, True) == matches.site_langs(False) + (i,)
     t = matches.TEXTS[i]
