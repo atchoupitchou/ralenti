@@ -374,6 +374,13 @@ SOURCES = [
     # UAE league (« دوري أدنوك ») or the « Full-Time » show never name it.
     Source("adsports", "AD Sports", "UCF8Fpc7bPHC8Jrflci-mUiQ", "ar", "AE", ("seriea",), score_titles=True,
            title_must=r"^(?!.*(المباراه كامله|مباشر)).*الدوري الايطالي"),
+    # beIN SPORTS MENA, Qatar: the Middle East and North Africa's rights holder, in Arabic, seen from its 23 countries
+    # only (scope's proposal, the user, 26 Dec 2026: « oui, crée une table de correspondance des noms des clubs et
+    # competitions dans différentes langues et alphabets »). Summaries are « ملخص مباراة A وB | competition - الجولة N »
+    # (« ملخص لقاء » at times); the rest is clips, shows (« الحصاد ») and other sports. Names: names.json.
+    Source("beinmena", "beIN SPORTS MENA", "UCJUCcJUeh0Cz2xyKwkw5Q1w", "ar", "QA",
+           ("epl", "laliga", "superlig", "ligue1", "ucl", "uel", "uecl", "unl", "cdf", "carabao"),
+           title_must=r"^ ملخص (مباراه|لقاء) "),
     # --- The Americas: the leagues' own channels, open everywhere; ge tv (Globo), Brazil only -------
     # Both descriptions open with boilerplate ("... y Liga BBVA Expansión MX") or the round
     # ("pasó a Cuartos"): the titles are enough.

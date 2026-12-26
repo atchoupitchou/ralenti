@@ -9,6 +9,8 @@ Lists include clubs that move between divisions, so promoted teams are found.
 Lower-division games are rejected by competition keywords (see classify.py).
 Update once a season.
 """
+import json
+import pathlib
 
 TEAMS = {
     "nba": {
@@ -794,6 +796,15 @@ for _lg, _names in list(_THAI.items()) + list(_ARABIC.items()) + list(_CHINESE.i
     _table = EUROPE if _lg == "europe" else TEAMS[_lg]
     for _key, _spellings in _names.items():
         _table[_key][1].extend(_spellings.split("|"))
+
+# The table of names in other languages and alphabets (names.json): a club's spellings join its aliases, whatever the
+# competition it was read in; the competitions' names are classify.py's to read.
+NAMES = json.loads((pathlib.Path(__file__).parent / "names.json").read_text(encoding="utf-8"))
+for _lang, _clubs in NAMES["teams"].items():
+    for _id, _spellings in _clubs.items():
+        _lg, _key = _id.split(":", 1)
+        _table = EUROPE if _lg == "europe" else NATIONS if _lg == "nations" else TEAMS[_lg]
+        _table[_key][1].extend(a for a in _spellings if a not in _table[_key][1])
 
 # --- European rugby cups (Investec Champions Cup, EPCR Challenge Cup) ----------------------
 # The Top 14, Premiership and URC clubs, plus the guests; clubs move between the two cups from one

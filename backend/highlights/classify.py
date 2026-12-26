@@ -17,7 +17,7 @@ from dataclasses import dataclass, replace
 from datetime import datetime
 
 from .catalog import LANGUAGES, LEAGUES, Source
-from .teams import EUROPE, NATIONS, TEAMS
+from .teams import EUROPE, NAMES, NATIONS, TEAMS
 
 
 _AR_FOLD = str.maketrans({"\u0649": "\u064a", "\u0629": "\u0647", "\u0671": "\u0627"})
@@ -102,6 +102,17 @@ LEAGUE_KEYWORDS = {
     "nationschamp": ["nations championship", "world rugby nations championship", "championnat des nations",
                      "campeonato de naciones", "campionato delle nazioni"],
 }
+
+
+def _named_too(table: dict) -> None:
+    """A competition's names in the table of other languages and alphabets (names.json) join its keywords."""
+    for names in NAMES["competitions"].values():
+        for comp, spellings in names.items():
+            if comp in table:
+                table[comp].extend(n for n in (normalize(x).strip() for x in spellings) if n not in table[comp])
+
+
+_named_too(LEAGUE_KEYWORDS)
 _LEAGUE_KW_RE = {lg: _phrase_re(kws) for lg, kws in LEAGUE_KEYWORDS.items()}
 
 # Their clubs share names with football clubs (Strasbourg, Real Madrid...): such a league counts
@@ -132,6 +143,7 @@ CUPS = {
                  "asean mitsubishi electric cup", "aff suzuki cup", "aff mitsubishi electric cup",
                  "อาเซียน คัพ", "ชิงแชมป์อาเซียน", "ฟุตบอลชิงแชมป์อาเซียน", "อาเซียน ฮุนได คัพ"],
 }
+_named_too(CUPS)
 NATIONAL_CUPS = {"unl", "aseancup"}
 _CUP_RE = {cup: _phrase_re(kws) for cup, kws in CUPS.items()}
 # Rejected in league games, fine in cup games: the cups' names and their rounds.
@@ -221,7 +233,9 @@ _REJECTS = [
 _REJECT_RE = _phrase_re(_REJECTS + _CUP_TERMS)
 # Rugby: "Nations Championship" is no EFL Championship, and its finals are played like league games.
 _RUGBY_REJECT_RE = _phrase_re([r for r in _REJECTS if r not in ("championship", "champions cup", "challenge cup")])
-_CUP_REJECT_RE = _phrase_re([r for r in _REJECTS if r not in set(_CUP_TERMS)] + _NOT_UEFA)
+# « دوري ابطال », « ابطال اوروبا » keep the Saudi league's channel clear of the cups; in a title that names the
+# Champions League whole (« دوري ابطال اوروبا », names.json) they are its own name.
+_CUP_REJECT_RE = _phrase_re([r for r in _REJECTS if r not in set(_CUP_TERMS) | {"دوري ابطال", "ابطال اوروبا"}] + _NOT_UEFA)
 
 # Checked on the title only: Brazilian channels name these in every description.
 _TITLE_REJECT_RE = _phrase_re(["copa do brasil", "libertadores", "sul americana", "carioca",
@@ -619,6 +633,7 @@ NATIONAL = {
     "pokal": ["dfb pokal", "dfbpokal", "dfb cup", "german cup", "coupe d allemagne", "copa de alemania", "copa alemana",
               "كاس المانيا", "κυπελλο γερμανιας", "almanya kupasi"],
 }
+_named_too(NATIONAL)
 _NATIONAL_RE = {cup: _phrase_re(kws) for cup, kws in NATIONAL.items()}
 _NATIONAL_TERMS = {kw for kws in NATIONAL.values() for kw in kws} | set(_CUP_TERMS) | {"efl", "more", "pokal", "كاس", "κυπελλο", "kupasi", "kupa"}
 # Other cups that share a name, the women's and youth cups, draws, shoot-outs shown whole, live shows.

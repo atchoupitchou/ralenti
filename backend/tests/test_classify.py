@@ -707,3 +707,29 @@ def test_fox_deportes_shoot_out_written_inside_the_score():
     g = classify("Rosario Central  3-(2)-(2)2 Barracas Central | Cuartos de Final | Argentina 2026 | HIGHLIGHTS",
                  S["foxdeportes"], duration=1037)
     assert g and g.league == "lpf" and set(g.teams) == {"ROS", "BAR"}
+
+
+def test_bein_mena_reads_arabic_names_from_the_table():
+    """beIN SPORTS MENA (the user, 26 Dec 2026: « crée une table de correspondance des noms des clubs et competitions
+    dans différentes langues et alphabets »): clubs and competitions are read in Arabic from names.json; only the
+    summaries of our competitions come in."""
+    b = S["beinmena"]
+    c = classify("ملخص مباراة تشلسي وأستون فيلا | الدوري الإنجليزي الممتاز - الجولة 16", b)
+    assert (c.league, c.teams, c.lang) == ("epl", ("CHE", "AVL"), "ar")
+    c = classify("ملخص مباراة أتلتيك بيلباو وريال بيتيس | الدوري الإسباني - الجولة 17#الدوري_الإسباني", b)
+    assert (c.league, c.teams) == ("laliga", ("ATH", "BET"))
+    # the Champions League's whole name is no reject, the Asian and African ones stay out
+    c = classify("ملخص مباراة شتوتغارت وليل | دوري أبطال أوروبا - الجولة السادسة", b)
+    assert (c.league, c.teams) == ("ucl", ("bundesliga:VFB", "ligue1:LOSC"))
+    c = classify("ملخص مباراة ألمانيا وهولندا | دوري الأمم الأوروبية - الجولة السادسة", b)
+    assert (c.league, c.teams) == ("unl", ("nations:GER", "nations:NED"))
+    assert classify("‫🎬 ملخص مباراة ليفربول وتشلسي | كأس الرابطة الإنجليزية - دور الـ16‬", b).league == "carabao"
+    for other in ("ملخص مباراة الهلال والعين | دوري أبطال آسيا للنخبة - الجولة السادسة",
+                  "ملخص مباراة الزمالك ويانغ أفريكانز | دوري أبطال أفريقيا - الجولة 3",
+                  "ملخص مباراة مصر ومالاوي | تصفيات كأس أمم إفريقيا 2027 - الجولة الثالثة",
+                  "ملخص مواجهة فرنسا وقطر - المباراة الأولى | كأس العالم للبادل قطر 2026",
+                  "آرسنال ينجو من فخ اليونايتد وليفربول يحسم قمة الأنفيلد! | وقت إضافي",
+                  "إيليا غرويف يسجل بالخطأ في مرمى فريقه ليدز يونايتد، مانحاً أستون فيلا هدفاً! ⚽️"):
+        assert classify(other, b) is None, other
+    # the Saudi league's channel still keeps the cups out
+    assert classify("ملخص مباراة الهلال والنصر | دوري أبطال آسيا", S["thmanyah"]) is None
