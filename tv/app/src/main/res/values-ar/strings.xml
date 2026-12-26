@@ -168,7 +168,7 @@
     <string name="update_downloading">جارٍ التنزيل… %1$d %%</string>
     <string name="update_confirm">أكِّد التثبيت في الشاشة التي تُفتح. يُغلق Ralenti أثناء التثبيت، ثم افتحه من جديد.</string>
     <string name="update_failed">تعذّر التحديث: %1$s</string>
-    <string name="update_permission">في المرة الأولى، يطلب Android السماح لـRalenti بتثبيت التطبيقات. فعّل المفتاح وعُد بزر Back، ويكمل التحديث.</string>
+    <string name="update_permission">في المرة الأولى، يطلب Android السماح لـRalenti بتثبيت التطبيقات. فعّل المفتاح فيكمل التحديث. وإلا فعُد بزر Back.</string>
     <string name="update_retry">حاول مجددًا</string>
     <string name="update_install">ثبّت الآن</string>
     <string name="update_later">لاحقًا</string>
@@ -242,7 +242,7 @@
     <string name="switch_to_intl">انتقل إلى الدولي: كل البلدان</string>
     <string name="switch_to_local">انتقل إلى المحلي: بلدك فقط</string>
     <string name="blocked_only">متاح فقط من: %1$s</string>
-    <string name="update_reopen">بعد التثبيت، يعود التلفزيون إلى التطبيق السابق: افتح Ralenti مجددًا.</string>
+    <string name="update_reopen">بعد التثبيت، افتح Ralenti مجددًا. إذا بقيت شاشة إعدادات ظاهرة، اضغط Back أولًا.</string>
     <string name="vpn_auto">تلقائي</string>
     <string name="presets_t">قوائم جاهزة</string>
     <string name="presets_h">ضغطة OK واحدة تحدد دورياتك. التحديد أو إلغاء التحديد أدناه يجعل القائمة خاصة بك.</string>
@@ -430,6 +430,7 @@
     <string name="player_versions_title">نسخ هذه المباراة</string>
     <string name="player_keys_versions">OK تشغيل هذه النسخة من البداية · Back إغلاق</string>
     <string name="player_slow">يتأخر التحميل. ▲ نسخة أخرى: %1$s</string>
+    <string name="player_slow_ok">OK: YouTube</string>
     <string name="end_done">%1$s · انتهى</string>
     <string name="end_same_day">في اليوم نفسه</string>
     <string name="end_most_watched">الأكثر مشاهدة</string>
@@ -440,6 +441,7 @@
     <string name="keep_youtube_yes">نعم، YouTube</string>
     <string name="keep_youtube_no">لا، البقاء في Ralenti</string>
     <string name="player_stutter_leaves">هل يتقطع العرض؟ ▲ المشاهدة في YouTube (يخرج من Ralenti)</string>
+    <string name="player_smoothed">كان العرض يتقطع: %1$s لهذا الفيديو</string>
     <string name="player_slow_youtube">هل يتأخر التحميل؟ ▲ يفتح هذا الفيديو في YouTube</string>
     <string name="player_slow_leaves">هل يتأخر التحميل؟ ▲ المشاهدة في YouTube (يخرج من Ralenti)</string>
     <string name="end_not_to_miss">لا تفوّتها</string>

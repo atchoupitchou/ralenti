@@ -189,7 +189,7 @@
     <string name="update_downloading">Wird geladen… %1$d %%</string>
     <string name="update_confirm">Bestätige die Installation auf dem Bildschirm, der sich öffnet. Ralenti schließt sich währenddessen, öffne es danach wieder.</string>
     <string name="update_failed">Update fehlgeschlagen: %1$s</string>
-    <string name="update_permission">Beim ersten Mal fragt Android, ob Ralenti Apps installieren darf. Schalter an, mit Zurück zurückkommen, das Update läuft weiter.</string>
+    <string name="update_permission">Beim ersten Mal fragt Android, ob Ralenti Apps installieren darf. Schalter an: Das Update läuft weiter. Sonst mit Zurück zurückkommen.</string>
     <string name="update_retry">Erneut versuchen</string>
     <string name="update_install">Jetzt installieren</string>
     <string name="update_later">Später</string>
@@ -268,7 +268,7 @@
     <string name="switch_to_intl">Zu international wechseln: alle Länder</string>
     <string name="switch_to_local">Zu lokal wechseln: nur dein Land</string>
     <string name="blocked_only">Nur sichtbar aus: %1$s</string>
-    <string name="update_reopen">Nach der Installation kehrt der Fernseher zur vorherigen App zurück: öffne Ralenti erneut.</string>
+    <string name="update_reopen">Nach der Installation Ralenti erneut öffnen (zuerst Zurück, falls eine Einstellung offen bleibt).</string>
     <string name="vpn_auto">Automatisch</string>
     <string name="presets_t">Voreinstellungen</string>
     <string name="presets_h">Ein OK wählt deine Ligen. Ein Haken unten mehr oder weniger macht daraus deine eigene Liste.</string>
@@ -389,6 +389,7 @@
     <string name="player_versions_title">Versionen dieses Spiels</string>
     <string name="player_keys_versions">OK startet diese Version von vorn · Zurück schließen</string>
     <string name="player_slow">Das dauert. ▲ andere Version: %1$s</string>
+    <string name="player_slow_ok">OK: YouTube</string>
     <string name="end_done">%1$s · beendet</string>
     <string name="end_same_day">Am selben Tag</string>
     <string name="end_most_watched">Meistgesehen</string>
@@ -399,6 +400,7 @@
     <string name="keep_youtube_yes">Ja, YouTube</string>
     <string name="keep_youtube_no">Nein, in Ralenti bleiben</string>
     <string name="player_stutter_leaves">Ruckelt das Bild? ▲ in YouTube ansehen (verlässt Ralenti)</string>
+    <string name="player_smoothed">Es ruckelte: %1$s für dieses Video</string>
     <string name="player_slow_youtube">Dauert es? ▲ öffnet dieses Video in YouTube</string>
     <string name="player_slow_leaves">Dauert es? ▲ in YouTube ansehen (verlässt Ralenti)</string>
     <string name="end_not_to_miss">Nicht verpassen</string>

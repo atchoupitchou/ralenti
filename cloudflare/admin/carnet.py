@@ -154,11 +154,21 @@ def index_of(store: dict) -> dict:
     return {"made": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "marks": marks, "notes": notes}
 
 
+def page_html() -> str:
+    """carnet.html with the admin's one bar (bar.py, beside the admin's other tools) written into it."""
+    for folder in (HERE, HOME / ".local/share/ralenti/admin/bin"):
+        if str(folder) not in sys.path:
+            sys.path.append(str(folder))
+    import bar
+    return ((HERE / "carnet.html").read_text(encoding="utf-8").replace("$BAR_CSS", bar.CSS).replace("$BAR_JS", bar.BADGES_JS)
+            .replace("$BAR", bar.html("carnet", "carnet")))
+
+
 def publish(store: dict, page: bool = False):
     r2 = r2_cfg()
     s3(r2, "PUT", "carnet/index.json", json.dumps(index_of(store), ensure_ascii=False).encode(), "application/json; charset=utf-8")
     if page:
-        s3(r2, "PUT", "carnet.html", (HERE / "carnet.html").read_bytes(), "text/html; charset=utf-8")
+        s3(r2, "PUT", "carnet.html", page_html().encode(), "text/html; charset=utf-8")
 
 
 # ---------- Captures ----------
@@ -275,12 +285,12 @@ def describe(store: dict, n: dict) -> str:
                SITE, n["mark"], n["shot"], n["id"], n["text"]))
 
 
-def collect():
+def collect(keys: list = None):
     """The user's new notes: from the bucket to the store, then to the orchestrator; one that could not be handed over
-    is tried again at the next run."""
+    is tried again at the next run. `keys`: the waiting notes, when the caller already listed the bucket (passe.py)."""
     r2, store, changed = r2_cfg(), load(), False
     known = {n["id"] for n in store["notes"]}
-    for key in sorted(keys_under(r2, "carnet/notes/in/")):
+    for key in sorted(keys_under(r2, "carnet/notes/in/") if keys is None else keys):
         try:
             n = json.loads(s3(r2, "GET", key))
         except (ValueError, urllib.error.URLError):

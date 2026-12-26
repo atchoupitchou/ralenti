@@ -183,7 +183,7 @@
     <string name="update_downloading">ダウンロード中… %1$d %%</string>
     <string name="update_confirm">開いた画面でインストールを確定してください。インストール中は Ralenti が閉じるので、終わったらもう一度開いてください。</string>
     <string name="update_failed">アップデートできませんでした：%1$s</string>
-    <string name="update_permission">初回は、Ralentiにアプリのインストールを許可するようAndroidが求めます。スイッチをオンにして「戻る」で戻ると、アップデートが続きます。</string>
+    <string name="update_permission">初回は、Ralentiにアプリのインストールを許可するようAndroidが求めます。スイッチをオンにするとアップデートが続きます。続かない場合は「戻る」で戻ってください。</string>
     <string name="update_retry">もう一度</string>
     <string name="update_install">今すぐインストール</string>
     <string name="update_later">あとで</string>
@@ -260,7 +260,7 @@
     <string name="switch_to_intl">海外に切り替え：すべての国</string>
     <string name="switch_to_local">国内に切り替え：あなたの国だけ</string>
     <string name="blocked_only">視聴できる国：%1$s</string>
-    <string name="update_reopen">インストール後、テレビは前のアプリに戻ります。Ralentiをもう一度開いてください。</string>
+    <string name="update_reopen">インストール後、Ralentiをもう一度開いてください。設定画面が残っている場合は、先に「戻る」を押してください。</string>
     <string name="vpn_auto">自動</string>
     <string name="presets_t">プリセット</string>
     <string name="presets_h">OKを1回押すとリーグが決まります。下でチェックを付けたり外したりすると、自分だけのリストになります。</string>
@@ -377,6 +377,7 @@
     <string name="player_versions_title">この試合のバージョン</string>
     <string name="player_keys_versions">OK このバージョンを最初から再生 · 戻る 閉じる</string>
     <string name="player_slow">時間がかかっています。▲ 別のバージョン：%1$s</string>
+    <string name="player_slow_ok">OK：YouTube</string>
     <string name="end_done">%1$s · 再生終了</string>
     <string name="end_same_day">同じ日</string>
     <string name="end_most_watched">よく見られている試合</string>
@@ -387,6 +388,7 @@
     <string name="keep_youtube_yes">はい、YouTube</string>
     <string name="keep_youtube_no">いいえ、Ralenti のまま</string>
     <string name="player_stutter_leaves">カクつきますか？▲ YouTube で見る（Ralenti を終了します）</string>
+    <string name="player_smoothed">カクついていました：この動画は %1$s</string>
     <string name="player_slow_youtube">時間がかかりますか？▲ でこの動画を YouTube で開く</string>
     <string name="player_slow_leaves">時間がかかりますか？▲ YouTube で見る（Ralenti を終了します）</string>
     <string name="end_not_to_miss">見逃せない</string>

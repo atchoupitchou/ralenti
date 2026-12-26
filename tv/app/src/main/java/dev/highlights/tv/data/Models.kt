@@ -92,6 +92,7 @@ data class Match(
     val short: List<String> = emptyList(),  // tennis: the players' surnames, in the draw's order (« Alcaraz », « Djokovic »)
     val draw: String? = null,  // tennis: "MS" (men's singles) or "WS" (women's)
     val event: Event? = null,  // MMA: the night, and for a bout its place on the card
+    val note: Int = 0,  // how lively the game was, 0 to 3, never its score: ranks the end screen's « À ne pas rater »
 ) {
     /** MMA: the night's own entry, its videos of the whole night (« La soirée »): one name, no opponent. */
     val isNight: Boolean get() = event?.night == true

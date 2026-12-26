@@ -184,7 +184,7 @@
     <string name="update_downloading">Mengunduh… %1$d %%</string>
     <string name="update_confirm">Konfirmasi pemasangan di layar yang terbuka. Ralenti tertutup selama pemasangan, buka lagi setelahnya.</string>
     <string name="update_failed">Pembaruan gagal: %1$s</string>
-    <string name="update_permission">Pertama kali, Android meminta izin agar Ralenti boleh memasang aplikasi. Nyalakan tombolnya lalu kembali dengan Kembali, pembaruan akan berlanjut.</string>
+    <string name="update_permission">Pertama kali, Android meminta izin agar Ralenti boleh memasang aplikasi. Nyalakan tombolnya: pembaruan akan berlanjut. Jika tidak, kembali dengan Kembali.</string>
     <string name="update_retry">Coba lagi</string>
     <string name="update_install">Pasang sekarang</string>
     <string name="update_later">Nanti</string>
@@ -262,7 +262,7 @@
     <string name="switch_to_intl">Pindah ke internasional: semua negara</string>
     <string name="switch_to_local">Pindah ke lokal: hanya negaramu</string>
     <string name="blocked_only">Hanya bisa ditonton dari: %1$s</string>
-    <string name="update_reopen">Setelah pemasangan, TV kembali ke aplikasi sebelumnya: buka lagi Ralenti.</string>
+    <string name="update_reopen">Setelah pemasangan, buka lagi Ralenti. Jika layar pengaturan masih tampil, tekan Kembali dulu.</string>
     <string name="vpn_auto">Otomatis</string>
     <string name="presets_t">Preset</string>
     <string name="presets_h">Sekali OK memilih ligamu. Ubah centang di bawah untuk membuat daftarmu sendiri.</string>
@@ -343,10 +343,10 @@
     <string name="sport_american_football">Sepak bola Amerika</string>
     <string name="stage_wild_card">Babak Wild Card</string>
     <string name="stage_divisional">Babak Divisional</string>
-    <string name="stage_conference">Final Konferensi</string>
+    <string name="stage_conference">Final wilayah</string>
     <string name="stage_super_bowl">Super Bowl</string>
-    <string name="fmt_full">Pertarungan penuh</string>
-    <string name="mma_night">Acara</string>
+    <string name="fmt_full">Pertarungan lengkap</string>
+    <string name="mma_night">Seluruh ajang</string>
     <string name="w_atomweight">Kelas atom</string>
     <string name="w_strawweight">Kelas jerami</string>
     <string name="w_flyweight">Kelas terbang</string>
@@ -378,6 +378,7 @@
     <string name="player_versions_title">Versi laga ini</string>
     <string name="player_keys_versions">OK memutar versi ini dari awal · Kembali tutup</string>
     <string name="player_slow">Agak lama. ▲ versi lain: %1$s</string>
+    <string name="player_slow_ok">OK: YouTube</string>
     <string name="end_done">%1$s · selesai</string>
     <string name="end_same_day">Di hari yang sama</string>
     <string name="end_most_watched">Paling banyak ditonton</string>
@@ -388,6 +389,7 @@
     <string name="keep_youtube_yes">Ya, YouTube</string>
     <string name="keep_youtube_no">Tidak, tetap di Ralenti</string>
     <string name="player_stutter_leaves">Tersendat? ▲ tonton di YouTube (keluar dari Ralenti)</string>
+    <string name="player_smoothed">Tadi tersendat: %1$s untuk video ini</string>
     <string name="player_slow_youtube">Agak lama? ▲ membuka video ini di YouTube</string>
     <string name="player_slow_leaves">Agak lama? ▲ tonton di YouTube (keluar dari Ralenti)</string>
     <string name="end_not_to_miss">Wajib tonton</string>

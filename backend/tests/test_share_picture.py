@@ -45,6 +45,14 @@ def test_no_clean_source_keeps_the_first_video(monkeypatch):
 def test_every_label_is_a_source_of_the_catalogue():
     from highlights import catalog
     known = {s.key if hasattr(s, "key") else s for s in catalog.SOURCES} if not isinstance(catalog.SOURCES, dict) else set(catalog.SOURCES)
-    labels = {k for k in matches.THUMB_SCORE if not k.startswith("_")}
+    labels = {k.split("/")[0] for k in matches.THUMB_SCORE if not k.startswith("_")}  # « source/league »: the source
     assert labels and all(v in (True, False, None) for k, v in matches.THUMB_SCORE.items() if not k.startswith("_"))
     assert not labels - known, sorted(labels - known)
+
+
+def test_a_source_may_write_the_score_in_one_competition_only(monkeypatch):
+    """Sky Germany: no score on the NBA's thumbnails, one on every DFB-Pokal summary (forge, 24 Dec 2026)."""
+    setup(monkeypatch, {"skyde": False, "skyde/pokal": True, "clean": False}, {"a": 1280, "b": 480})
+    vs = [video("a", "skyde", official=True), video("b", "clean", official=False)]
+    assert "/vi/b/" in matches.share_picture(vs, "pokal")[0]
+    assert "/vi/a/" in matches.share_picture(vs, "nba")[0]

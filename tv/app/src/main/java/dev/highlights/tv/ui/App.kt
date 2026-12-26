@@ -21,10 +21,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.highlights.tv.AppViewModel
 import dev.highlights.tv.Launcher
 import dev.highlights.tv.R
+import dev.highlights.tv.data.HomeRows
 import dev.highlights.tv.data.Match
 import dev.highlights.tv.data.Ranking
 import dev.highlights.tv.data.Video
 import dev.highlights.tv.data.availableIn
+import dev.highlights.tv.data.passes
 
 sealed interface Screen {
     data object Home : Screen
@@ -37,7 +39,8 @@ sealed interface Screen {
     data object Country : Screen     // where the TV watches from, and what you see
     data object Update : Screen
     data class Clubs(val league: String) : Screen
-    data class Player(val matchId: String, val videoId: String, val chained: Boolean = false) : Screen
+    /** [held]: opened in place of a version YouTube has just refused; its page loads a moment later (see PlayerScreen). */
+    data class Player(val matchId: String, val videoId: String, val chained: Boolean = false, val held: Boolean = false) : Screen
 }
 
 class Actions(
@@ -65,6 +68,8 @@ fun App(vm: AppViewModel) {
     // Back from a new app language: still in Settings › Language.
     var stack by remember { mutableStateOf(if (dev.highlights.tv.data.AppLanguage.reopen) listOf(Screen.Home, Screen.Settings) else listOf<Screen>(Screen.Home)) }
     var blocked by remember { mutableStateOf<Pair<Match, Video>?>(null) }
+    // The stutter offer just sent a video to the YouTube app: the question waits for the way back.
+    var keepYoutube by remember { mutableStateOf(false) }
     var lastMatchId by remember { mutableStateOf<String?>(null) }
     val holder = rememberSaveableStateHolder()
 
@@ -90,6 +95,13 @@ fun App(vm: AppViewModel) {
         } else Launcher.play(ctx, v.id, state.prefs.player, account = state.prefs.player == "youtube")
     }
 
+    /** The version of [n] the built-in player would show after [v]: the same channel and length when it has it. */
+    fun pickFor(n: Match, v: Video, stats: Map<Pair<String, String>, dev.highlights.tv.data.SourceStat>): Video? {
+        val ok = Ranking.rankedVideos(n, state.prefs.copy(format = v.fmt), state.country, stats)
+            .filter { it.availableIn(state.country) != false && vm.embed.shouldTry(it) }
+        return ok.firstOrNull { it.src == v.src && it.fmt == v.fmt } ?: ok.firstOrNull()
+    }
+
     /**
      * What plays after [m]: the previous game of the same league (the feed is newest first), in a
      * version the built-in player can show, so the evening goes on without leaving the app.
@@ -99,15 +111,21 @@ fun App(vm: AppViewModel) {
         val feed = state.feed ?: return null
         if (state.prefs.player != "auto") return null
         val stats = Ranking.statsIndex(feed)
-        val prefs = state.prefs.copy(format = v.fmt)
         val later = feed.matches.filter { it.league == m.league }.dropWhile { it.id != m.id }.drop(1)
-        for (n in later) {
-            val ok = Ranking.rankedVideos(n, prefs, state.country, stats)
-                .filter { it.availableIn(state.country) != false && vm.embed.shouldTry(it) }
-            val pick = ok.firstOrNull { it.src == v.src && it.fmt == v.fmt } ?: ok.firstOrNull() ?: continue
-            return n to pick
-        }
+        for (n in later) return n to (pickFor(n, v, stats) ?: continue)
         return null
+    }
+
+    /**
+     * The end of a video (scope's 2026-12-22-video-suivante.md): the games of the same day — the same league
+     * first, then the followed leagues, then the others — and « À ne pas rater », the week's games of the followed
+     * leagues in the order of the feed's note (how lively a game was; the views between equals). Nothing here
+     * tells how a game went: no score, and the rows stay as they are without spoilers.
+     */
+    fun endCards(m: Match, v: Video): Pair<List<EndCard>, List<EndCard>> {
+        val feed = state.feed ?: return emptyList<EndCard>() to emptyList()
+        val stats = Ranking.statsIndex(feed)
+        return endCards(feed, state.prefs, m, System.currentTimeMillis() / 1000) { pickFor(it, v, stats) }
     }
 
     val actions = Actions(
@@ -172,6 +190,13 @@ fun App(vm: AppViewModel) {
                     val v = m?.videos?.find { it.id == s.videoId }
                     if (m == null || v == null) pop() else key(v.id) {
                         val next = remember(v.id, state.feed) { nextAfter(m, v) }
+                        val end = remember(v.id, state.feed) { endCards(m, v) }
+                        // The game's versions that play here, in the order of its page; the first other one the
+                        // built-in player can show is what the bar offers when this one is slow to come.
+                        val ranked = remember(v.id, state.feed) {
+                            Ranking.rankedVideos(m, state.prefs, state.country, state.feed?.let { Ranking.statsIndex(it) }.orEmpty())
+                                .filter { it.id == v.id || it.availableIn(state.country) != false }
+                        }
                         // After a chain, the versions page of the first game means nothing: home, on the last one.
                         fun close() {
                             if (stack.last() != s) return
@@ -185,23 +210,30 @@ fun App(vm: AppViewModel) {
                         }
                         PlayerScreen(m, v, state.feed?.sources?.get(v.src),
                             quality = state.prefs.quality,
-                            // Stutter: offered three times at most, where YouTube's app can take over; taking it
-                            // makes YouTube the player from then on (Settings › Lecteur undoes it).
+                            // Stutter: offered three times at most, where YouTube's app can take over. Taking it opens
+                            // this video only in YouTube (the user, 22 Dec 2026: « oui, ▲ = cette vidéo seulement »);
+                            // a separate question, found on the way back, asks whether YouTube stays the player.
                             stutterOffer = !dev.highlights.tv.STORE && state.prefs.stutterOffers < 3 && Launcher.youtubeInstalled(ctx),
                             onStutter = { took ->
                                 if (took) {
-                                    vm.updatePrefs { it.copy(player = "youtube") }
+                                    // After a No, not asked again for 7 days (UX): ▲ still opens the video in YouTube.
+                                    keepYoutube = System.currentTimeMillis() - state.prefs.keepYoutubeNo > 7 * 86_400_000L
                                     pop()
                                     Launcher.play(ctx, v.id, "youtube", account = true)
                                 } else vm.updatePrefs { it.copy(stutterOffers = it.stutterOffers + 1) }
                             },
+                            smooth = state.prefs.smooth,
+                            onSmooth = { level -> vm.updatePrefs { it.copy(smooth = level) } },
                             subtitles = state.prefs.subtitles,
                             language = state.prefs.videoLang,
                             onSubtitles = { on -> vm.updatePrefs { it.copy(subtitles = on) } },
                             next = next?.let { (nm, nv) -> Triple(nm, nv, state.feed?.sources?.get(nv.src)) },
                             onPlaying = { vm.embed.worked(v) },
-                            onFailed = {
-                                vm.embed.failed(v)
+                            holdMs = if (s.held) 800 else 0,
+                            onFailed = { slow ->
+                                // A player that was only slow is not held against its channel: two such « failures »
+                                // sent every later video of the channel to YouTube (forge on the stick, 23 Dec 2026).
+                                if (!slow) vm.embed.failed(v)
                                 if (s.chained) {
                                     // Nobody asked for this one: skip it rather than leave the app.
                                     val n = nextAfter(m, v)
@@ -213,9 +245,12 @@ fun App(vm: AppViewModel) {
                                     val stats = state.feed?.let { Ranking.statsIndex(it) }.orEmpty()
                                     val other = Ranking.rankedVideos(m, state.prefs, state.country, stats)
                                         .firstOrNull { it.id != v.id && it.availableIn(state.country) != false && vm.embed.shouldTry(it) }
-                                    if (other != null) {
-                                        stack = stack.dropLast(1) + Screen.Player(m.id, other.id)
-                                        Toast.makeText(ctx, R.string.player_other_version, Toast.LENGTH_SHORT).show()
+                                    // After a slow start, no other version in our player (it would be as slow, and
+                                    // « ne joue pas ici » would be false): this video in YouTube, said as such.
+                                    if (other != null && !slow) {
+                                        stack = stack.dropLast(1) + Screen.Player(m.id, other.id, held = true)
+                                        Toast.makeText(ctx, otherVersionText(ctx, state.feed?.sources?.get(v.src),
+                                            state.feed?.sources?.get(other.src)), Toast.LENGTH_LONG).show()
                                     } else {
                                         pop()
                                         // The same words as the match pages and /web (UX, the user 14 Dec 2026)
@@ -226,11 +261,25 @@ fun App(vm: AppViewModel) {
                                     }
                                 }
                             },
+                            versions = ranked.map { Version(it, state.feed?.sources?.get(it.src), languageName(it.lang, state.feed?.languages?.get(it.lang))) },
+                            onVersion = { o -> if (stack.last() == s) stack = stack.dropLast(1) + Screen.Player(m.id, o.id, chained = s.chained) },
+                            slowOther = ranked.firstOrNull { it.id != v.id && it.embed && vm.embed.shouldTry(it) },
+                            // No other version: the YouTube app for this video, where it is there (not in the store edition).
+                            slowYoutube = !dev.highlights.tv.STORE && Launcher.youtubeInstalled(ctx),
+                            onSlowYoutube = { pop(); Launcher.play(ctx, v.id, "youtube", account = true) },
+                            sameDay = end.first, mostWatched = end.second,
+                            leagueName = { k -> state.feed?.leagues?.firstOrNull { it.key == k }?.name ?: "" },
+                            onPick = { nm, nv ->
+                                if (stack.last() == s) { lastMatchId = nm.id; stack = stack.dropLast(1) + Screen.Player(nm.id, nv.id, chained = true) }
+                            },
                             onNext = ::goNext,
                             onClose = ::close)
                     }
                 }
             }
+            if (keepYoutube) KeepYoutubeDialog(
+                onYes = { keepYoutube = false; vm.updatePrefs { it.copy(player = "youtube") } },
+                onNo = { keepYoutube = false; vm.updatePrefs { it.copy(keepYoutubeNo = System.currentTimeMillis()) } })
             blocked?.let { (m, v) ->
                 BlockedDialog(
                     video = v, country = state.country, vpnOn = state.vpnOn,
@@ -244,3 +293,61 @@ fun App(vm: AppViewModel) {
         }
     }
 }
+
+/**
+ * A highlight's language in the app's own (« Anglais », not « English »: UX's read of the player's list, 22 Dec 2026),
+ * else as the feed names it.
+ */
+/** What the two sources of a replaced version are called on screen: [refused, shown], or one name when both are the
+ *  same channel, or nothing when a name is missing. */
+internal fun otherVersionNames(from: dev.highlights.tv.data.SourceInfo?, to: dev.highlights.tv.data.SourceInfo?): List<String> {
+    val a = from?.let { it.short ?: it.name }?.takeIf { it.isNotBlank() } ?: return emptyList()
+    val b = to?.let { it.short ?: it.name }?.takeIf { it.isNotBlank() } ?: return emptyList()
+    return if (a == b) listOf(b) else listOf(a, b)
+}
+
+/** The version the viewer chose does not play here and another one starts: the message names both channels, so that
+ *  a change of language is no surprise (gold_standard and UX, 22 Dec 2026). */
+internal fun otherVersionText(ctx: android.content.Context, from: dev.highlights.tv.data.SourceInfo?,
+                              to: dev.highlights.tv.data.SourceInfo?): String {
+    val n = otherVersionNames(from, to)
+    return when (n.size) {
+        2 -> ctx.getString(R.string.player_other_version_named, n[0], n[1])
+        1 -> ctx.getString(R.string.player_other_version_same, n[0])
+        else -> ctx.getString(R.string.player_other_version)
+    }
+}
+
+internal fun languageName(code: String, fallback: String?): String {
+    val here = java.util.Locale.getDefault()
+    val name = java.util.Locale.forLanguageTag(code).getDisplayLanguage(here)
+    return if (name.isBlank() || name.equals(code, ignoreCase = true)) fallback ?: code.uppercase()
+    else name.replaceFirstChar { it.titlecase(here) }
+}
+
+/** The end's two lists for [m], before the rows keep four each: [pick] gives the version a card would play, or none. */
+internal fun endCards(feed: dev.highlights.tv.data.Feed, prefs: dev.highlights.tv.data.Prefs, m: Match, now: Long,
+                      pick: (Match) -> Video?): Pair<List<EndCard>, List<EndCard>> {
+    val names = feed.leagues.associate { it.key to it.name }
+    val zone = java.util.TimeZone.getDefault()
+    fun day(x: Match) = (x.date * 1000 + zone.getOffset(x.date * 1000)) / 86_400_000
+    fun followed(x: Match) = x.league in prefs.leagues && x.passes(prefs.clubs)
+    fun cards(l: List<Match>) = l.mapNotNull { n -> pick(n)?.let { EndCard(n, it, names[n.league] ?: "") } }
+    // Not the games already watched to their end since the app started: two games of one day would send the
+    // viewer from one to the other without end (seen on the phone, 23 Dec 2026).
+    val others = feed.matches.filter { it.id != m.id && it.id !in EndSeen.ids }
+    val same = cards(endSameDay(others.filter { day(it) == day(m) }, m.league, ::followed))
+    val week = cards(endNotToMiss(others.filter { followed(it) && it.date >= now - HomeRows.WEEK }).take(12))
+    return same to week
+}
+
+/** The same day's games: the league just watched first, then the followed leagues, then the others. */
+internal fun endSameDay(games: List<Match>, league: String, followed: (Match) -> Boolean): List<Match> =
+    games.sortedBy { if (it.league == league) 0 else if (followed(it)) 1 else 2 }
+
+/** « À ne pas rater »: by the feed's note, then by the views. */
+internal fun endNotToMiss(games: List<Match>): List<Match> =
+    games.sortedWith(compareByDescending<Match> { it.note }.thenByDescending { n -> n.videos.maxOfOrNull { it.views ?: 0L } ?: 0L })
+
+/** The games watched to their end since the app started: the end screen does not offer them again. */
+object EndSeen { val ids: MutableSet<String> = java.util.Collections.synchronizedSet(mutableSetOf()) }

@@ -20,6 +20,12 @@ The content file:
     groups  [{title, lead, ai, services: [{name, use, flow, cost, who, v, s}]}]
             v = what was verified (green), s = what is only supposed (grey); either may be empty
     gaps    [{t, x, risk}]        disagreements and holes, shown as they are; risk: true spans the row
+    keys    {lead, rows: [{name, kind, users, use, where, by, exp, until, never, bubbles, note}]}     the « Les clés » tab
+            (the user, 24 Dec 2026: « le schéma devrait aussi inclure les clés API (qui les utilise, pour quoi faire, où
+            elles sont stockées, qui les génère, quand est-ce qu'elles expirent) »). NAMES AND PLACES ONLY, never a value,
+            a beginning of one or a fingerprint: render() refuses a field that looks like one. until: an ISO day when the
+            end is known; never: true when it has none; neither: the end is unknown. kind "identifiant": not a secret.
+            bubbles: the drawing's bubbles that use it (their summary lists it).
 """
 import json
 import pathlib
@@ -28,6 +34,7 @@ import sys
 from html import escape as e
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import bar  # noqa: E402  the one bar of the admin's three pages
 
 CONTENT = pathlib.Path.home() / ".local/share/ralenti/schema-services/schema.json"
 
@@ -82,13 +89,101 @@ def render(c: dict) -> str:
         icons = page.ICONS
     except Exception:
         icons = ""
+    has_keys = bool(c.get("keys")) and bool(c.get("drawing"))  # the tabs' script comes with the drawing
     if c.get("drawing"):
         page_ = PAGE.replace("$DRAW_CSS", DRAW_CSS).replace("$DRAW_HTML", DRAW_HTML).replace("$DRAW_JS", DRAW_JS.replace("/*DATA*/", drawing(c)))
     else:  # no drawing in the content file: the cards alone, with no second tab
         page_ = PAGE.replace("$DRAW_CSS", ".tabs{display:none}").replace("$DRAW_HTML", "").replace("$DRAW_JS", "")
+    page_ = (page_.replace("$KEYS_TAB", KEYS_TAB if has_keys else "").replace("$KEYS_CSS", KEYS_CSS if has_keys else "")
+             .replace("$KEYS_HTML", keys_html(c["keys"]) if has_keys else ""))
+    page_ = page_.replace("$BAR_CSS", bar.CSS).replace("$BAR", bar.html("schema", "rouages", "schema")).replace("</body>", "<script>" + bar.BADGES_JS + "</script></body>")
     return (page_.replace("$ICONS", icons).replace("$MADE", e(c["made"])).replace("$BY", e(c["by"])).replace("$INTRO", e(c["intro"])).replace("$RISK", risk)
             .replace("$LANES", lanes).replace("$WORKSHOP", workshop).replace("$FLOWS", flows).replace("$NAV", nav)
             .replace("$GROUPS", groups).replace("$GAPS_N", str(len(c["gaps"]))).replace("$GAPS", gaps).replace("$TOTAL", str(total)))
+
+
+# ---------- « Les clés »: who uses each key, what for, where it is kept, who made it, when it ends ----------
+# The content file gives names and places; this page is the admin's, behind its door. A value has no business here:
+# a field holding a long run of letters and digits stops the build, whatever it is.
+SECRET_LIKE = re.compile(r"(?=[A-Za-z0-9_\-+/=]*[0-9])(?=[A-Za-z0-9_\-+/=]*[A-Za-z])[A-Za-z0-9_\-+/=]{24,}")
+MONTHS_FR = ("janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc.")
+SOON = 90  # days before an end that the card says so
+
+
+def key_end(r: dict, today=None) -> tuple:
+    """(bucket, short words, days left or None): "until" a known day, "never", or "unknown"."""
+    import datetime as dt
+    if r.get("until"):
+        d = dt.date.fromisoformat(r["until"])
+        left = (d - (today or dt.date.today())).days
+        return "until", f"expire le {d.day}{'er' if d.day == 1 else ''} {MONTHS_FR[d.month - 1]} {d.year}", left
+    return ("never", "n’expire pas", None) if r.get("never") else ("unknown", "fin inconnue", None)
+
+
+def keys_html(k: dict) -> str:
+    rows = k["rows"]
+    for r in rows:
+        for field, v in r.items():
+            for text in (v if isinstance(v, list) else [v]):
+                if isinstance(text, str) and SECRET_LIKE.search(text):
+                    raise SystemExit(f"keys: « {r.get('name')} », field {field}: this looks like a value. Names and places only.")
+
+    def card(r):
+        bucket, words, left = key_end(r)
+        cls = "kx" + (" soon" if left is not None and left <= SOON else "") + ("" if bucket == "until" else " no" if bucket == "never" else " un")
+        if left is not None and left <= SOON:
+            words += f" · dans {left} jours" if left >= 0 else " · dépassée"
+        # Labels without a gender: they fit a key, a token and a certificate alike (UX, 24 Dec 2026).
+        def dl(keys):
+            return "".join(f"<dt>{label}</dt><dd>{e(r[key])}</dd>" for key, label in keys if r.get(key))
+        # On a phone the card shows who uses it and what for; a touch opens the rest, as on the services' cards. An
+        # unknown end stays in sight: it is the thing to go and read.
+        top = (("users", "Qui s’en sert"), ("use", "Pour quoi faire")) + ((("exp", "Fin"),) if bucket == "unknown" else ())
+        rest = (("where", "Rangement"), ("by", "Origine")) + ((("exp", "Fin"),) if bucket != "unknown" else ()) + (("note", "À savoir"),)
+        kind = f'<i class="kk">{e(r["kind"])}</i>' if r.get("kind") else ""
+        return (f'<article class="sv ky"><h4><span>{e(r["name"])}{kind}</span><span class="{cls}">{words}</span></h4><dl>{dl(top)}</dl>'
+                f'<details class="mo"><summary>Le détail</summary><dl>{dl(rest)}</dl></details></article>')
+
+    secret = [r for r in rows if r.get("kind") != "identifiant"]
+    until = sorted((r for r in secret if r.get("until")), key=lambda r: r["until"])
+    never = [r for r in secret if not r.get("until") and r.get("never")]
+    unknown = [r for r in secret if not r.get("until") and not r.get("never")]
+    ident = [r for r in rows if r.get("kind") == "identifiant"]
+    first = f' · prochaine fin : {e(until[0]["name"])}, {key_end(until[0])[1].replace("expire ", "")}' if until else ""
+    out = [f'<div id="cles" hidden><p class="dl">{e(k.get("lead", ""))}</p>',
+           f'<p class="by">{len(secret)} clés, jetons et certificats{first} · {len(unknown)} dont la fin est inconnue · aucune valeur n’est écrite ici, seulement des noms et des emplacements</p>']
+    groups = [g for g in (("cles-inconnue", "Fin inconnue", "personne n’a su dire quand elles expirent : à lire dans la console de chaque service", unknown),
+                          ("cles-datees", "Avec une date de fin", "la plus proche d’abord", until),
+                          ("cles-sans-fin", "Sans date de fin", "valables jusqu’à ce qu’on les retire", never),
+                          ("cles-identifiants", "Des identifiants, pas des clés", "ils ne donnent aucun droit à qui les lit ; listés pour ne pas les confondre", ident)) if g[3]]
+    # One line of links to the groups, with their counts; the identifiers' group opens when its link is taken.
+    out.append('<nav class="jump">' + "".join(
+        f'<a href="#{i}"' + (' onclick="document.getElementById(\'cles-identifiants\').open=true"' if i == "cles-identifiants" else "")
+        + f'>{title} <b>{len(group)}</b></a>' for i, title, _, group in groups) + "</nav>")
+    for i, title, note, group in groups:
+        cards = f'<div class="svs">{"".join(card(r) for r in group)}</div>'
+        if i == "cles-identifiants":  # folded whole: they are here so nobody takes them for keys
+            out.append(f'<details class="kg" id="{i}"><summary><h2>{title} <span>{len(group)} · {note}</span></h2></summary>{cards}</details>')
+        else:
+            out.append(f'<h2 id="{i}">{title} <span>{len(group)} · {note}</span></h2>{cards}')
+    return "".join(out) + "</div>"
+
+
+KEYS_TAB = '<button class="tb" id="tb-cles" type="button" role="tab" aria-selected="false">Les clés</button>'
+KEYS_CSS = """
+#cles{scroll-margin-top:100vh}
+#cles .jump{margin-top:10px}
+.kg{scroll-margin-top:60px}.kg>summary{list-style:none;cursor:pointer}.kg>summary::-webkit-details-marker{display:none}
+.kg>summary h2{margin-bottom:6px}.kg>summary h2::after{content:"▸";color:var(--mut);font-size:16px}.kg[open]>summary h2::after{content:"▾"}
+.ky .mo>dl{margin-top:5px}
+.ky h4>span:first-child{overflow-wrap:anywhere}
+.kk{font:600 10.5px/1 Barlow,system-ui,sans-serif;font-style:normal;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line2);border-radius:6px;padding:2px 5px;margin-inline-start:7px;vertical-align:2px;white-space:nowrap}
+.kx{font:600 12px/1.2 Barlow,system-ui,sans-serif;color:var(--soft);border:1px solid var(--line2);border-radius:20px;padding:4px 9px;white-space:nowrap}
+.kx.no{color:var(--mut)}.kx.un{border-style:dashed;color:var(--warn);border-color:var(--warnline)}
+.kx.soon{color:var(--warn);border-color:var(--warnline);background:var(--warnbg)}
+#dessin .pk{margin-top:10px;border-top:1px solid var(--line);padding-top:8px;font-size:13px}
+#dessin .pk ul{margin:4px 0 8px;padding:0;list-style:none}#dessin .pk li{padding:2px 0;overflow-wrap:anywhere}#dessin .pk li span{color:var(--mut)}
+"""
 
 
 # ---------- « Le dessin »: bubbles and arrows (UX's mock-up of 23 Dec 2026, ux/maquettes/schema-graphique) ----------
@@ -112,7 +207,12 @@ def drawing(c: dict) -> str:
     def st(names):
         marks = {("v" if cards[x].get("v") and not cards[x].get("s") else "s" if cards[x].get("s") and not cards[x].get("v") else "vs") for x in names}
         return "v" if marks <= {"v"} else "s" if marks == {"s"} else "vs"
-    nodes = [dict(n, st=st(n["cards"]), ai=bool(n.get("ai")) or any(cards[x]["ai"] for x in n["cards"])) for n in d["nodes"]]
+    rows = (c.get("keys") or {}).get("rows", [])
+    lost = sorted({b for r in rows for b in r.get("bubbles", []) if b not in ids})
+    if lost:
+        raise SystemExit(f"keys: bubbles the drawing does not have {lost}")
+    nodes = [dict(n, st=st(n["cards"]), ai=bool(n.get("ai")) or any(cards[x]["ai"] for x in n["cards"]),
+                  keys=[{"n": r["name"], "x": key_end(r)[1]} for r in rows if n["id"] in r.get("bubbles", [])]) for n in d["nodes"]]
     payload = dict(nodes=nodes, edges=d["edges"], tour=d["tour"], zones=d["zones"], cards=cards, made=c["made"])
     return json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
 
@@ -339,10 +439,11 @@ function panel(){
  if(!sel){P.classList.remove('open');F.innerHTML='<h3>La carte d’un service</h3><p class="empty">Touche une bulle : un résumé s’ouvre à côté, et sa carte complète vient ici, sous le dessin. '+D.nodes.length+' bulles regroupent les '+Object.keys(D.cards).length+' services de l’onglet « Les cartes ». État du '+esc(D.made)+'.</p>';return}
  var n=byId[sel],es=D.edges.filter(function(e){return e.a===sel||e.b===sel});
  var st=n.st==='v'?'vérifié':n.st==='s'?'supposé':'vérifié en partie';
- P.innerHTML='<button class="btn x" type="button" id="px" aria-label="Fermer">✕</button><h3>'+esc(n.label)+(n.ai?'<span class="iat">IA</span>':'')+'</h3><div class="sub">'+esc(n.sub)+' · '+st+'</div><ul class="flows">'+es.map(flowLi).join('')+'</ul>'+(n.cards.length?'<button class="btn pmore" type="button" id="pm">'+(n.cards.length>1?'Les '+n.cards.length+' cartes':'La carte complète')+' ↓</button>':'');
+ P.innerHTML='<button class="btn x" type="button" id="px" aria-label="Fermer">✕</button><h3>'+esc(n.label)+(n.ai?'<span class="iat">IA</span>':'')+'</h3><div class="sub">'+esc(n.sub)+' · '+st+'</div><ul class="flows">'+es.map(flowLi).join('')+'</ul>'+(n.keys&&n.keys.length?'<div class="pk"><b>Ses clés</b><ul>'+n.keys.map(function(k){return'<li>'+esc(k.n)+' <span>· '+esc(k.x)+'</span></li>'}).join('')+'</ul><button class="btn" type="button" id="pkk">Toutes les clés →</button></div>':'')+(n.cards.length?'<button class="btn pmore" type="button" id="pm">'+(n.cards.length>1?'Les '+n.cards.length+' cartes':'La carte complète')+' ↓</button>':'');
  F.innerHTML='<h3>'+esc(n.label)+'</h3><div style="color:var(--mut)">'+esc(n.sub)+'</div><div class="fg">'+(n.cards.map(cardHTML).join('')||'<p class="empty">Pas de carte à part : ce sont les pages servies par GitHub Pages et R2.</p>')+'</div>';
  P.classList.add('open');document.getElementById('px').onclick=function(){pick(null)};
  var pm=document.getElementById('pm');if(pm)pm.onclick=function(){F.scrollIntoView({behavior:'smooth'})};
+ var pkk=document.getElementById('pkk');if(pkk)pkk.onclick=function(){show('cles',true);scrollTo(0,0)};
  place();
 }
 /* The summary sits where it hides the fewest lit bubbles and arrows, inside the drawing. */
@@ -377,15 +478,19 @@ document.getElementById('tq').onclick=function(){step=-1;tourUI();paint()};
 [].forEach.call(L.querySelectorAll('[data-c]'),function(b){b.onclick=function(){setF(b.dataset.c)}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.getElementById('dessin').hidden){if(D.nodes.some(function(n){return n.undo&&n.undo()}))return;sel=null;step=-1;filt='all';tourUI();panel();paint()}});
 if(mq.addEventListener)mq.addEventListener('change',function(){if(drawn){draw();panel()}});addEventListener('resize',place);
-/* The two tabs: the cards, the drawing. The last one opened is remembered; #dessin and #cartes open theirs. */
+/* The tabs: the cards, the drawing, the keys when the page has them. The last one opened is remembered; #dessin,
+   #cles and #cartes open theirs. */
 var tabs={cartes:document.getElementById('cartes'),dessin:document.getElementById('dessin')};
+if(document.getElementById('cles')){tabs.cles=document.getElementById('cles');document.getElementById('tb-cles').onclick=function(){show('cles',true)}}
 function show(name,keepIt){for(var k in tabs){tabs[k].hidden=k!==name;document.getElementById('tb-'+k).setAttribute('aria-selected',k===name)}
  if(name==='dessin'&&!drawn){draw();panel()}
  if(keepIt)try{localStorage.setItem('ralenti-schema-tab',name)}catch(e){}}
 document.getElementById('tb-cartes').onclick=function(){show('cartes',true)};document.getElementById('tb-dessin').onclick=function(){show('dessin',true)};
-var first=location.hash==='#dessin'?'dessin':location.hash&&location.hash!=='#cartes'?'cartes':null;
+var first=location.hash==='#dessin'?'dessin':location.hash.indexOf('#cles')===0?'cles':location.hash&&location.hash!=='#cartes'?'cartes':null;
 if(!first){try{first=localStorage.getItem('ralenti-schema-tab')}catch(e){}}
-show(first==='dessin'?'dessin':'cartes',false);
+show(tabs[first]?first:'cartes',false);
+if(location.hash==='#cles')setTimeout(function(){scrollTo(0,0)},0);
+if(first==='cles'&&location.hash.length>5){var kt=document.getElementById(location.hash.slice(1));if(kt){if(kt.tagName==='DETAILS')kt.open=true;kt.scrollIntoView()}}
 [].forEach.call(document.querySelectorAll('a[href^="#"]'),function(a){a.addEventListener('click',function(){if(a.closest('#cartes')||a.closest('.risk'))show('cartes',false)})});
 })();
 """
@@ -438,7 +543,7 @@ i.ia{font:700 10px/1 Barlow,system-ui,sans-serif;font-style:normal;letter-spacin
 .wsn{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.wsn .nd{margin-top:0}
 .fl{margin:12px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;color:var(--soft);font-size:14px}
 .fl li{padding-inline-start:14px;position:relative}.fl li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:2px;background:var(--mut)}
-.jump{display:flex;gap:6px;overflow:auto;padding:10px 0 6px;position:sticky;top:0;background:var(--bg);z-index:2;margin-top:22px}
+.jump{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 6px;margin-top:22px}
 .jump a{white-space:nowrap;text-decoration:none;color:var(--ink);border:1px solid var(--line2);border-radius:20px;padding:7px 12px;font-weight:600;font-size:13px;background:var(--card)}
 .jump a b{color:var(--mut);font-weight:600}.jump a.nia{border-color:var(--ia);color:var(--ia)}.jump a.gap b{color:var(--warn)}
 .svs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -462,17 +567,20 @@ i.ia{font:700 10px/1 Barlow,system-ui,sans-serif;font-style:normal;letter-spacin
 @media(max-width:700px){.mo>summary{display:block;list-style:none;cursor:pointer;margin-top:8px;padding:8px 10px;border:1px dashed var(--line2);border-radius:10px;color:var(--acc);font-weight:600;font-size:13px;text-align:center}
 .mo>summary::-webkit-details-marker{display:none}.mo[open]>summary{border-style:solid;color:var(--mut)}.mo[open]>summary::after{content:" · replier"}.mo>dl{margin-top:8px}}
 @media(max-width:520px){.wsn{grid-template-columns:1fr}.sv dl{grid-template-columns:1fr;gap:1px}.sv dd{margin-bottom:6px}.intro{font-size:16.5px}}
-$DRAW_CSS</style>
+$DRAW_CSS$KEYS_CSS$BAR_CSS
+.top{border-bottom:0;padding-bottom:6px}
+@media(max-width:700px){.jump a{white-space:normal}}</style>
 </head>
 <body>
 <div class="ad">
-<div class="top"><h1>Ralenti <small>schéma des services</small></h1><div class="right"><a class="back" href="./">← Admin</a>
+<div class="top"><h1>Ralenti <small>admin</small></h1><div class="right">
 <button class="tg" id="tg" type="button" aria-label="Changer de thème"><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></div>
 
+$BAR
 <p class="intro">$INTRO</p>
 $RISK
 <p class="by">$BY · État du $MADE · $TOTAL services</p>
-<div class="tabs" role="tablist"><button class="tb" id="tb-cartes" type="button" role="tab" aria-selected="true">Les cartes</button><button class="tb" id="tb-dessin" type="button" role="tab" aria-selected="false">Le dessin</button></div>
+<div class="tabs" role="tablist"><button class="tb" id="tb-cartes" type="button" role="tab" aria-selected="true">Les cartes</button><button class="tb" id="tb-dessin" type="button" role="tab" aria-selected="false">Le dessin</button>$KEYS_TAB</div>
 <div id="cartes">
 <div class="leg"><span><i class="v"></i>vérifié par l’agent qui s’en occupe</span><span><i class="s"></i>supposé, pas encore vérifié</span><span><i class="ia" style="margin:0">IA</i>un service d’intelligence artificielle</span></div>
 
@@ -489,6 +597,7 @@ $GROUPS
 <div class="gps">$GAPS</div>
 </div>
 $DRAW_HTML
+$KEYS_HTML
 </div>
 <script>
 (function(){var q=window.matchMedia("(max-width:700px)");function set(){var d=document.querySelectorAll("details.mo");for(var i=0;i<d.length;i++)d[i].open=!q.matches}set();if(q.addEventListener)q.addEventListener("change",set)})();

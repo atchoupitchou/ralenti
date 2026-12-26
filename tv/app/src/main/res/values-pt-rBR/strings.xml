@@ -188,7 +188,7 @@
     <string name="update_downloading">Baixando… %1$d %%</string>
     <string name="update_confirm">Confirme a instalação na tela que abrir. O Ralenti fecha durante a instalação; abra de novo depois.</string>
     <string name="update_failed">Não foi possível atualizar: %1$s</string>
-    <string name="update_permission">Na primeira vez, o Android pede para você permitir que o Ralenti instale apps. Ative a chave e volte com Voltar: a atualização continua.</string>
+    <string name="update_permission">Na primeira vez, o Android pede para você permitir que o Ralenti instale apps. Ative a chave: a atualização continua. Senão, volte com Voltar.</string>
     <string name="update_retry">Tentar de novo</string>
     <string name="update_install">Instalar agora</string>
     <string name="update_later">Depois</string>
@@ -266,7 +266,7 @@
     <string name="switch_to_intl">Mudar para internacional: todos os países</string>
     <string name="switch_to_local">Mudar para local: só o seu país</string>
     <string name="blocked_only">Visível só a partir de: %1$s</string>
-    <string name="update_reopen">Depois de instalar, a TV volta ao app anterior: abra o Ralenti de novo.</string>
+    <string name="update_reopen">Depois de instalar, abra o Ralenti de novo. Se ficar uma tela de configurações, aperte Voltar antes.</string>
     <string name="vpn_auto">Automático</string>
     <string name="presets_t">Predefinições</string>
     <string name="presets_h">Um OK escolhe suas ligas. Marcar ou desmarcar abaixo torna a lista sua.</string>
@@ -387,6 +387,7 @@
     <string name="player_versions_title">Versões deste jogo</string>
     <string name="player_keys_versions">OK reproduz esta versão desde o início · Voltar fechar</string>
     <string name="player_slow">Está demorando. ▲ outra versão: %1$s</string>
+    <string name="player_slow_ok">OK: YouTube</string>
     <string name="end_done">%1$s · terminado</string>
     <string name="end_same_day">No mesmo dia</string>
     <string name="end_most_watched">Os mais vistos</string>
@@ -397,6 +398,7 @@
     <string name="keep_youtube_yes">Sim, YouTube</string>
     <string name="keep_youtube_no">Não, ficar no Ralenti</string>
     <string name="player_stutter_leaves">Travando? ▲ assistir no YouTube (sai do Ralenti)</string>
+    <string name="player_smoothed">Estava travando: %1$s neste vídeo</string>
     <string name="player_slow_youtube">Demorando? ▲ abre este vídeo no YouTube</string>
     <string name="player_slow_leaves">Demorando? ▲ assistir no YouTube (sai do Ralenti)</string>
     <string name="end_not_to_miss">Imperdíveis</string>

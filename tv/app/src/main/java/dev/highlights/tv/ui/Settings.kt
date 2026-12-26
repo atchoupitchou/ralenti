@@ -782,7 +782,8 @@ private fun LazyListScope.playerTab(state: UiState, update: ((Prefs) -> Prefs) -
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 // 4K only where the chip decodes it.
                 listOfNotNull("auto", "hd2160".takeIf { VideoCodecs.vp9Uhd }, "hd1080", "hd720", "large").forEach { q ->
-                    Chip(selected = p.quality == q, onClick = { update { it.copy(quality = q) } },
+                    // Choosing a definition here forgets what a stutter taught this TV: it measures again.
+                    Chip(selected = p.quality == q, onClick = { update { it.copy(quality = q, smooth = 0) } },
                         label = if (q == "auto") stringResource(R.string.quality_auto) else qualityLabel(q))
                 }
             }
