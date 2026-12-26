@@ -967,8 +967,16 @@ def probe_thumbnails(ids: list[str]) -> None:
         if missing == len(THUMBS):
             _THUMB_CACHE[vid] = ("", 0, 0)
 
+    # Asked again though known: the smallest size, which is also what a failed reading leaves, at every build (a
+    # few dozen), and every video about once a day, a ninety-sixth of them at each quarter of an hour. A video
+    # removed since its picture was found kept it for good, and one marked gone stayed gone (forge, 26 Dec 2026:
+    # 58 pages shared a dead picture).
+    import time
+    import zlib
+    slot = int(time.time() // 900) % 96
+    again = lambda v: (_THUMB_CACHE[v][0].endswith("/hqdefault.jpg") or zlib.crc32(v.encode()) % 96 == slot)
     with ThreadPoolExecutor(16) as pool:
-        list(pool.map(one, [v for v in set(ids) if v not in _THUMB_CACHE]))
+        list(pool.map(one, [v for v in set(ids) if v not in _THUMB_CACHE or again(v)]))
 
 
 def thumbnail(vid: str) -> tuple[str, int, int]:
@@ -4267,8 +4275,9 @@ def build(data: Path, out: Path, preview: bool, min_channels: int = 1) -> int:
 def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> int:
     """The pages of one language (L): /match/ in French, /<lang>/match/ else, and its sitemap."""
     global SITE_IMAGE
-    img = f"/assets/og-{L}.jpg"
-    SITE_IMAGE = img if (out / img.lstrip("/")).exists() else None
+    # The site's poster in this language, else the English one: a language whose poster is not drawn yet shared
+    # no picture at all (forge, 26 Dec 2026: 175 Indonesian pages).
+    SITE_IMAGE = next((i for i in (f"/assets/og-{L}.jpg", "/assets/og-en.jpg") if (out / i.lstrip("/")).exists()), None)
     root = out / P().strip("/") / "match" if L != "fr" else out / "match"
     urls = []
     written = 0
