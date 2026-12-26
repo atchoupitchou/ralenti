@@ -134,3 +134,19 @@ def test_public_figures_of_each_message_are_read_every_six_hours(tmp_path, monke
     st = run(tmp_path, monkeypatch, threads(fatal), st)
     assert st["figures"]["epl/a"] == {"likes": 3, "replies": 1, "reposts": 0, "quotes": 2, "t": int(st["figures_at"])}
     assert not {"views", "followers"} & set(json.dumps(st).replace('"', " ").split())
+
+
+def test_messages_go_from_seven_to_one_in_paris(tmp_path, monkeypatch):
+    real = tp.datetime
+
+    def at(hour):
+        class Clock(real):
+            @classmethod
+            def fromtimestamp(cls, t, tz=None):
+                d = real.fromtimestamp(t, tz)
+                return d.replace(hour=hour) if tz is tp.PARIS else d
+        monkeypatch.setattr(tp, "datetime", Clock)
+        st = run(tmp_path, monkeypatch, threads(lambda: {"id": "1"}), {"posted": {}})
+        monkeypatch.setattr(tp, "datetime", real)
+        return bool(st["posted"])
+    assert [h for h in range(24) if not at(h)] == [1, 2, 3, 4, 5, 6]

@@ -42,7 +42,7 @@ LATE = {"uel", "uecl"}                                                      # fr
 LATE_STAGES = {"QUARTER_FINALS", "SEMI_FINALS", "FINAL"}
 PER_DAY = 5             # weeks 1 and 2; grouping by day and league comes before more (reseaux.md)
 GAP = 15 * 60           # between two messages
-NIGHT = (23, 8)         # no message from 23:00 to 8:00, Paris
+NIGHT = (1, 7)          # no message from 1:00 to 7:00, Paris (the user, 26 Dec 2026: « de 7h à 1h du matin »)
 WAIT = 5 * 3600         # without an official version: 3 h after the end (kick-off + ~2 h)
 WINDOW = 30 * 3600      # a game older than that is not announced any more
 TRIES = 2               # a game whose message Threads refused is tried once more, then left
@@ -267,7 +267,7 @@ def main() -> int:
     ready = [p for p in posts if big(p) and f"{p['league']}/{p['slug']}" not in st["posted"]
              and failed.get(f"{p['league']}/{p['slug']}", {}).get("n", 0) < TRIES
              and now - WINDOW < kickoff(p) and (p["official"] or now > kickoff(p) + WAIT)]
-    why = ("night in Paris" if hour >= NIGHT[0] or hour < NIGHT[1] else
+    why = ("night in Paris" if NIGHT[0] <= hour < NIGHT[1] else
            f"{PER_DAY} messages today" if sent_today >= PER_DAY else
            "less than 15 min since the last one" if now - st.get("last", 0) < GAP else
            "nothing ready" if not ready else "")
