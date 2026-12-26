@@ -677,14 +677,24 @@ def vlang() -> str:
     return L.split("-")[0]
 
 
+OTHER_SCRIPTS = {"ar", "el", "ja", "th", "zh"}
+
+
+def other_script(v: dict) -> bool:
+    """A version whose language is written in another alphabet than the page's: it never leads a page when one the
+    reader can at least read the title of exists (beIN SPORTS MENA's long Arabic summaries led German and Indonesian
+    pages, forge's measure of 26 Dec 2026)."""
+    return v["lang"] in OTHER_SCRIPTS and v["lang"] != vlang()
+
+
 def best(videos: list[dict]) -> dict | None:
     """The version to show first from France: one that plays here, official, French, the summary.
-    In another language: one in that language, then one that plays everywhere, official, the summary,
-    the longest."""
+    In another language: one in that language, then one that plays everywhere, one in the page's alphabet, official,
+    the summary, the longest."""
     rank = {"extended": 0, "condensed": 1, "short": 2}
     if L != "fr":
         vs = sorted(videos, key=lambda v: (not v.get("embed", True), v["lang"] != vlang(), not everywhere(v),
-                                           not v.get("official"), rank.get(v["fmt"], 3), -v["dur"]))
+                                           other_script(v), not v.get("official"), rank.get(v["fmt"], 3), -v["dur"]))
         return vs[0] if vs else None
     here = [v for v in videos if plays_here(v)]
     rank = {"extended": 0, "condensed": 1, "short": 2}

@@ -121,3 +121,17 @@ def test_a_video_without_any_thumbnail_is_never_a_page_s_picture():
         assert mm.share_picture([dead]) is None
     finally:
         mm._THUMB_CACHE.clear(); mm._THUMB_CACHE.update(old)
+
+
+def test_a_version_in_another_alphabet_never_leads_a_page_that_has_another(monkeypatch):
+    """beIN SPORTS MENA's long Arabic summaries, open in 23 countries, led German and Indonesian pages whose other
+    versions were each kept to a few countries (forge, 26 Dec 2026): Arabic leads the Arabic page only."""
+    mena = {"region": {"allowed": ["QA", "SA"]}}
+    ar = video("a", "beinmena", lang="ar", dur=550, official=False, **mena)
+    en = video("b", "stansport", lang="en", fmt="short", dur=180, official=False, region={"allowed": ["AU"]})
+    for page, first in (("de", "b"), ("id", "b"), ("ja", "b"), ("ar", "a")):
+        monkeypatch.setattr(matches, "L", page)
+        assert matches.best([ar, en])["id"] == first, page
+    monkeypatch.setattr(matches, "L", "de")
+    assert matches.best([ar])["id"] == "a"  # alone, it still plays
+    assert matches.best([ar, video("c", "x", lang="en", embed=False)])["id"] == "a"  # one that plays in the page first
