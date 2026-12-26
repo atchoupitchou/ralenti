@@ -26,8 +26,8 @@ NAMES = [("id", "Bahasa Indonesia"), ("de", "Deutsch"), ("en", "English"), ("es"
          ("nl", "Nederlands"), ("pt", "Português (Portugal)"), ("pt-BR", "Português (Brasil)"), ("vi", "Tiếng Việt"),
          ("tr", "Türkçe"), ("el", "Ελληνικά"), ("ar", "العربية"), ("th", "ไทย"), ("ja", "日本語"), ("zh-Hant", "繁體中文")]
 # In the tables, its pages not online yet: left out of the language menu until then (a caller's own pages decide otherwise).
-PENDING = set() if os.environ.get("RALENTI_PENDING") else {"id"}  # the same switch as build.LANGS; Indonesian waits for
-# the grouped send of January 2027 and the user's yes (scope, 24 Dec 2026)
+PENDING = set()  # the same switch as build.LANGS (a held-back language: set() if os.environ.get("RALENTI_PENDING")
+# else {"xx"}); Indonesian went online on 26 Dec 2026
 # A language without its own VPN pages reads another's (Indonesian: the English ones; scope, 24 Dec 2026: « pas de
 # traduction VPN au début »).
 VPN_FROM = {"id": "en"}

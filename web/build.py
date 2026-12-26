@@ -49,7 +49,7 @@ def res_folder(lang: str) -> str:
 
 # On the test channel only (--test) until the user says yes to it in public: Traditional Chinese (scope, 20 Dec 2026:
 # « ce oui vaut test seulement »). To open it: empty PENDING.
-PENDING = {"id"}  # Indonesian (scope, 24 Dec 2026): on the test channel until the grouped send of January 2027 and the user's yes
+PENDING = set()  # Indonesian opened on 26 Dec 2026 (the user, 26 Dec 2026: « site web, /match, /web et /tv en indonésien aujourd'hui »)
 LANGS = [l for l in ["en", "fr", "de", "es", "it", "pt", "pt-BR", "nl", "tr", "el", "ja", "th", "vi", "ar", "zh-Hant", "id"]
          if (RES / res_folder(l) / "strings.xml").exists() and (TEST or l not in PENDING)]
 
