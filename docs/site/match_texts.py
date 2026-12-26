@@ -1791,6 +1791,142 @@ ZH_HANT.update({
     "ordinal": lambda n: f"{n}",
 })
 
-# zh-hant is written here but built only when matches.py says so (ZH_HANT_PAGES): its pages are not online yet.
+# Indonesian (id, /id/), written for Indonesia, not Malaysia: « cuplikan » for highlights (never « sorotan »),
+# « klasemen », « jadwal », « pekan ke-17 », « channel » for a YouTube channel, the time with a dot (20.45), the reader
+# addressed as « kamu » (the words shared with the site and the app). The leagues by the names Indonesians search
+# (« Liga Inggris », « Liga Champions »); clubs, players and cities as they are. No plural forms: both slots of a
+# tuple say the same. Dates as Intl writes them (Sabtu, 13 Desember 2026). Its VPN links lead to the English pages
+# (sitebar.VPN_FROM, build.NO_VPN on web's side) until the Indonesian ones exist. No native review.
+ID = dict(EN)
+ID.update({
+    "find_any": 'Cari tim atau kompetisi', "find_any_ph": '⌕ Cari tim atau kompetisi: Man United, Real Madrid, Liga Inggris…', "home_tag": "negaramu", "this_week": "pekan ini", "big_clubs": "Klub besar", "updated": "diperbarui tiap 15 menit",  # /match/ as a table of contents (UX)
+    "find_short": "Tim atau kompetisi…", "yt_watch": "Tonton di YouTube", "yt_opens": "Dibuka di YouTube, atas permintaan {c}.",  # a version kept to YouTube (UX, the user 14 Dec 2026)
+    "near": 'Di dekatmu',  # /match/ in option B (UX, the user)
+    "find_none": 'Tidak ada klub atau kompetisi dengan nama itu',  # the finder found nothing (UX, the user, 13 Dec)
+    "comp_here": ('{n} kompetisi punya halaman di sini · aplikasi mengikuti {k}', '{n} kompetisi punya halaman di sini · aplikasi mengikuti {k}'),  # « 9 compétitions ont leurs pages ici · l’appli en suit 31 » (the user)
+    "html_lang": "id", "og_locale": "id_ID", "home": "/id/", "vpn": "/en/vpn/",
+    "keep_case": False,  # « (Sky Sports; tersedia di Inggris Raya) »
+    "cities": {**EN["cities"], "Athènes": "Athena", "La Haye": "Den Haag", "Séville": "Sevilla", "Venise": "Venesia",
+               "Rome": "Roma", "Naples": "Napoli"},
+    "days": ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"],
+    "days_short": ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"],
+    "months": ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September",
+               "Oktober", "November", "Desember"],
+    "months_short": ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],
+    "long_date": "{wd}, {d} {month} {y}",         # Sabtu, 13 Desember 2026
+    "date": "{d} {month} {y}",                    # 13 Desember 2026
+    "kickoff": "{date} pukul {hm} UTC", "hm_sep": ".",  # the time with a dot, as Indonesia writes it: pukul 20.45
+    "day_mon": "{d} {mon}", "wd_day_mon": "{wd}, {d} {mon}", "wd_day": "{wd}, {d}",  # 24 Des; Sab, 13 Des; Sabtu, 13
+    "span_month": "{a}–{b} {mon}", "span": "{a} – {b}",
+    "min": "{n} menit",
+    "about_hm": "sekitar {h} jam {m} menit", "about_h": "sekitar {h} jam", "about_m": "sekitar {m} menit",
+    "clock_midnight": "sekitar tengah malam UTC", "clock": "sekitar pukul {h:02d}.00 UTC",
+    "and": " dan ",
+    "fmt": {"short": "Gol", "extended": "Cuplikan", "condensed": "Pertandingan ringkas",
+            "hl_short": "Cuplikan singkat", "hl_long": "Cuplikan panjang"},
+    "video": "Video",
+    # « bahasa Inggris »: « Inggris » alone is the country too.
+    "lang": {"fr": "bahasa Prancis", "en": "bahasa Inggris", "es": "bahasa Spanyol", "pt": "bahasa Portugis",
+             "de": "bahasa Jerman", "it": "bahasa Italia", "nl": "bahasa Belanda", "tr": "bahasa Turki",
+             "ar": "bahasa Arab", "th": "bahasa Thai", "vi": "bahasa Vietnam", "el": "bahasa Yunani",
+             "ja": "bahasa Jepang", "zh": "bahasa Mandarin", "id": "bahasa Indonesia"},
+    # The leagues as Indonesia's sports pages name them and as people search them (« klasemen liga inggris »); the
+    # Conference League, the Nations League, MLS and the J1 League keep their names there too.
+    "leagues": {"ligue1": ("Liga Prancis", "Liga Prancis"), "epl": ("Liga Inggris", "Liga Inggris"),
+                "laliga": ("Liga Spanyol", "Liga Spanyol"), "seriea": ("Liga Italia", "Liga Italia"),
+                "bundesliga": ("Liga Jerman", "Liga Jerman"), "eredivisie": ("Liga Belanda", "Liga Belanda"),
+                "ligaportugal": ("Liga Portugal", "Liga Portugal"), "brasileirao": ("Liga Brasil", "Liga Brasil"),
+                "ucl": ("Liga Champions", "Liga Champions"), "uel": ("Liga Europa", "Liga Europa"),
+                "uecl": ("Conference League", "Conference League"),
+                "unl": ("Nations League", "Nations League"),
+                "superlig": ("Liga Turki", "Liga Turki"),
+                "mls": ("MLS", "MLS"),
+                "saudi": ("Liga Arab Saudi", "Liga Arab Saudi"),
+                "j1": ("J1 League", "J1 League")},
+    "countries": {"ligue1": "Prancis", "epl": "Inggris", "laliga": "Spanyol", "seriea": "Italia",
+                  "bundesliga": "Jerman", "eredivisie": "Belanda", "ligaportugal": "Portugal",
+                  "brasileirao": "Brasil", "ucl": "Eropa", "uel": "Eropa", "uecl": "Eropa", "unl": "Tim nasional", "superlig": "Turki", "mls": "Amerika Serikat", "saudi": "Arab Saudi", "j1": "Jepang"},
+    "everywhere": "Tersedia di mana saja", "plays_in": "Tersedia di {places}", "plays_in_n": "Tersedia di {n} negara",
+    "all_but": "Di mana saja kecuali {places}", "all_but_n": "Di mana saja kecuali {n} negara",
+    "more": "{list} dan {n} negara lain",
+    # Countries as Indonesia's press writes them, where ICU says otherwise (the others: country_names.json).
+    "country_fix": {"CD": "RD Kongo", "CG": "Kongo", "CI": "Pantai Gading", "CN": "China", "HK": "Hong Kong",
+                    "MO": "Makau", "MM": "Myanmar", "PS": "Palestina"},
+    "country_groups": [(["US"], ["GU", "MP", "PR", "VI", "AS", "UM"], "Amerika Serikat dan wilayahnya"),
+                       (["GB", "IE"], ["GG", "JE", "IM"], ["Inggris Raya", "Irlandia", "Kepulauan Channel"]),
+                       (["FR"], ["GF", "GP", "MQ", "RE", "YT", "PM", "BL", "MF", "NC", "PF", "WF", "TF"],
+                        "Prancis dan wilayah seberang lautnya")],
+    "tier": "Liga {t}",  # the Nations League's League A to D
+    "matchday": "Pekan ke-{n}", "md_short": "P{n}", "league_phase": "Fase liga · Pekan ke-{n}",
+    "week_of": "Pekan tanggal {date}",
+    "stages": {"PLAYOFFS": "Play-off", "LAST_16": "Babak 16 besar", "QUARTER_FINALS": "Perempat final",
+               "SEMI_FINALS": "Semifinal", "FINAL": "Final"},
+    "n_games": ("{n} pertandingan", "{n} pertandingan"), "n_goals": ("{n} gol", "{n} gol"),
+    "n_versions": ("{n} versi", "{n} versi"), "n_channels": ("{n} channel", "{n} channel"),
+    "n_competitions": ("{n} kompetisi", "{n} kompetisi"),
+    "soon": {"FINISHED": "segera", "IN_PLAY": "berlangsung", "PAUSED": "berlangsung", "POSTPONED": "ditunda",
+             "SUSPENDED": "dihentikan", "CANCELLED": "dibatalkan"},
+    "to_come": "akan datang", "under_way": "sedang berlangsung", "postponed_to": "ditunda ke {date}",
+    "versions_short": "{n} versi",
+    "title": "Cuplikan {name}{score}, {date} · {league}",
+    "title_official": "Cuplikan resmi {name}{score}, {date} · {league}",
+    "desc": "Semua video {name}, {league}, {date}: {n} versi, dengan bahasa, durasi, dan negara tempat tiap versi tersedia.",
+    "h1": "Cuplikan {name}",
+    "crumbs": "Jejak navigasi", "matches": "Pertandingan",
+    "watch": "Tonton", "official": "resmi",
+    "others": ("{n} versi lain ada di tabel di bawah.", "{n} versi lain ada di tabel di bawah."),
+    "nowhere_all": 'Tiap versi hanya tersedia di negara tertentu: tiap channel membatasi videonya untuk negaranya sendiri. '
+                   '<a href="{vpn}">Apa gunanya VPN?</a>',
+    "geo_some": ("{k} dari {n} versi tersedia di {c}.", "{k} dari {n} versi tersedia di {c}."),
+    "geo_none": 'Tak satu pun dari {n} versi tersedia di {c}. <a href="{vpn}">Apa gunanya VPN?</a>',
+    "geo_tag": "✓ Tersedia di {c}",
+    "all_versions": "Semua versi ({n})",
+    "th": ["Versi", "Bahasa", "Durasi", "Tersedia di"],
+    "summary": "Cuplikan {name} tersedia dalam {versions}, diunggah oleh {channels}, dalam {langs}. "
+               "Versi terpanjang berdurasi {dur} ({channel}; {where}). ",
+    "free": ("{n} di antaranya tersedia di mana saja.", "{n} di antaranya tersedia di mana saja."),
+    "free_none": "Tiap versi hanya tersedia di negara tertentu.",
+    "checked": "Negara diperiksa pada {date}. Channel bisa mengubah pembatasannya atau menghapus video.",
+    "cta_match": "Semua cuplikan {the} di TV-mu, tanpa mencari channel demi channel.",
+    "cta_list": "Semua cuplikan ini di TV-mu, sesuai urutan liga pilihanmu.",
+    "discover": "Kenali Ralenti",
+    "video_desc": "{name} ({league}): {fmt}, diunggah oleh {channel}.",
+    "the_game": "Pertandingan", "stadium": "Stadion", "referee": "Wasit", "halftime": "Babak pertama",
+    "scorers": "Pencetak gol", "table": "Klasemen", "next": "Pertandingan berikutnya", "rank": "peringkat {pos}, {pts} poin",
+    "goal_kind": {"PENALTY": " (pen.)", "OWN_GOAL": " (bunuh diri)"},
+    "dont_miss": "Jangan lewatkan:", "all_of": "Semua cuplikan {the}", "latest_games": "Pertandingan {l} terbaru",
+    "own_line": "cuplikan berbahasa Indonesia <em>{w}</em>",
+    "own_short": "Bahasa Indonesia: <em>{w}</em>",
+    "own_code": "ID",
+    "after_game": "{about} setelah pertandingan", "after_kickoff": "{about} setelah kick-off",
+    "next_day": "keesokan harinya", "days_game": "sekitar {d} hari setelah pertandingan", "days_kickoff": "sekitar {d} hari setelah kick-off",
+    "per_round": (", untuk {k} pertandingan per pekan", ", untuk {k} pertandingan per pekan"),
+    "eta_first": "Video pertama, dalam {lang}: {after}",
+    "eta_others": "Versi lainnya, dalam {lang}: {after}",
+    "schedule": "Jadwal",
+    "season": "Musim {y} · ",
+    "earlier": "Pekan sebelumnya", "rounds": "Pekan",
+    "league_h1": "Cuplikan {name}",
+    "league_title": "Cuplikan {name}: semua video tiap pertandingan · Ralenti",
+    "league_desc": "Cuplikan tiap pertandingan {name}, pekan demi pekan, dengan semua versinya dan negara tempat tiap versi tersedia.",
+    "filter": "Filter berdasarkan tim", "filter_ph": "⌕ Filter berdasarkan tim…", "all_teams": "Semua tim",
+    "pick_team": "Pilih tim",
+    "listed": "terdata · diperbarui tiap 15 menit",
+    "find": "Cari timmu", "find_ph": "⌕ Cari timmu: Man United, Real Madrid, Inter…",
+    "weekend": "Akhir pekan ini", "week": "Pekan ini", "week_sub": "Kapan cuplikan berbahasa Indonesia hadir",
+    "week_none": "Pekan ini cuplikan berbahasa Indonesia sedikit: halaman tiap pertandingan memuat semua versinya.",
+    "season_over": "Musim selesai",
+    "groups": ["Liga", "Kompetisi Eropa", "Musim selesai"],
+    "index_h1": "Cuplikan, laga demi laga",
+    "index_title": "Semua cuplikan, laga demi laga · Ralenti",
+    "index_desc": "Liga Inggris, Liga Spanyol, Liga Champions… tiap pertandingan dengan semua versi videonya, dan negara tempat tiap versi tersedia.",
+    "footer": 'Ralenti mengumpulkan video yang diunggah liga dan pemegang hak siar di YouTube; Ralenti tidak menyimpan satu pun. '
+              'Data: <a href="https://www.football-data.org/">Football-Data.org</a>. · '
+              '<a href="{home}">ralenti.app</a> · <a href="https://github.com/atchoupitchou/ralenti">kode sumber</a>',
+    "ordinal": lambda n: f"{n}",
+})
+
+# zh-hant and id are written here but built only when matches.py says so (ZH_HANT_PAGES, ID_PAGES): Indonesian's
+# pages are not online yet.
 TEXTS = {"en": EN, "es": ES, "pt": PT, "pt-br": PT_BR, "de": DE, "it": IT, "nl": NL, "tr": TR, "ja": JA, "th": TH, "vi": VI, "el": EL, "ar": AR,
-         "zh-hant": ZH_HANT}
+         "zh-hant": ZH_HANT, "id": ID}
