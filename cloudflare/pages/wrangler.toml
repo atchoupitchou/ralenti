@@ -3,37 +3,76 @@ main = "worker.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
 preview_urls = false
-# The match and team pages, in the 14 languages (the user, 13 Dec 2026: « oui, bascule sur R2 »); workers.dev
-# stays open to compare until its own agreement.
+# The match and team pages (the user, 13 Dec 2026: « oui, bascule sur R2 »); workers.dev stays open to compare.
+# One pair of routes per folder r2_sync.py sends (its prefixes(): the match and team pages of the sixteen languages):
+# « /x/* », and « /x » alone, which the Worker sends to « /x/ » as GitHub Pages did. Since 27 Dec 2026 GitHub Pages no
+# longer carries these pages (r2_sync.py --strip; the user, 26 Dec 2026: « oui, on retire les pages de match de GitHub
+# Pages »): a folder without its routes here would answer 404. backend/tests/test_r2_routes.py checks the two lists.
 routes = [
   { pattern = "ralenti.app/match/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/match", zone_name = "ralenti.app" },
   { pattern = "ralenti.app/equipe/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/equipe", zone_name = "ralenti.app" },
   { pattern = "ralenti.app/en/match/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/en/match", zone_name = "ralenti.app" },
   { pattern = "ralenti.app/en/team/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/en/team", zone_name = "ralenti.app" },
   { pattern = "ralenti.app/es/match/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/es/match", zone_name = "ralenti.app" },
   { pattern = "ralenti.app/es/equipo/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/es/equipo", zone_name = "ralenti.app" },
   { pattern = "ralenti.app/pt/match/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/pt/match", zone_name = "ralenti.app" },
   { pattern = "ralenti.app/pt/equipa/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/pt/equipa", zone_name = "ralenti.app" },
   { pattern = "ralenti.app/pt-br/match/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/pt-br/match", zone_name = "ralenti.app" },
   { pattern = "ralenti.app/pt-br/time/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/pt-br/time", zone_name = "ralenti.app" },
   { pattern = "ralenti.app/de/match/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/de/match", zone_name = "ralenti.app" },
   { pattern = "ralenti.app/de/team/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/de/team", zone_name = "ralenti.app" },
   { pattern = "ralenti.app/it/match/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/it/match", zone_name = "ralenti.app" },
   { pattern = "ralenti.app/it/squadra/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/it/squadra", zone_name = "ralenti.app" },
   { pattern = "ralenti.app/nl/match/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/nl/match", zone_name = "ralenti.app" },
   { pattern = "ralenti.app/nl/team/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/nl/team", zone_name = "ralenti.app" },
   { pattern = "ralenti.app/tr/match/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/tr/match", zone_name = "ralenti.app" },
   { pattern = "ralenti.app/tr/takim/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/tr/takim", zone_name = "ralenti.app" },
   { pattern = "ralenti.app/ja/match/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/ja/match", zone_name = "ralenti.app" },
   { pattern = "ralenti.app/ja/team/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/ja/team", zone_name = "ralenti.app" },
   { pattern = "ralenti.app/th/match/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/th/match", zone_name = "ralenti.app" },
   { pattern = "ralenti.app/th/team/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/th/team", zone_name = "ralenti.app" },
   { pattern = "ralenti.app/vi/match/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/vi/match", zone_name = "ralenti.app" },
   { pattern = "ralenti.app/vi/doi-bong/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/vi/doi-bong", zone_name = "ralenti.app" },
   { pattern = "ralenti.app/el/match/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/el/match", zone_name = "ralenti.app" },
   { pattern = "ralenti.app/el/omada/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/el/omada", zone_name = "ralenti.app" },
   { pattern = "ralenti.app/ar/match/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/ar/match", zone_name = "ralenti.app" },
   { pattern = "ralenti.app/ar/team/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/ar/team", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/zh-hant/match/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/zh-hant/match", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/zh-hant/team/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/zh-hant/team", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/id/match/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/id/match", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/id/tim/*", zone_name = "ralenti.app" },
+  { pattern = "ralenti.app/id/tim", zone_name = "ralenti.app" },
 ]
 [[r2_buckets]]
 binding = "PAGES"

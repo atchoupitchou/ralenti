@@ -96,9 +96,11 @@ jobs:
             python3 docs/site/indexnow.py --site site || echo "indexnow: failed"
           fi
           # The match and team pages on Cloudflare R2 as well (.github/r2_sync.py, only what changed), served by the
-          # Worker cloudflare/pages on their addresses. GitHub Pages keeps them too until the switch is sure.
+          # Worker cloudflare/pages on their addresses. Once sent they leave site/ (--strip): GitHub Pages no longer
+          # carries them (its 1 GB limit; the user, 26 Dec 2026: « oui, on retire les pages de match de GitHub Pages »).
+          # If the sending fails nothing is taken out, and this run's deployment carries them as before.
           if [ -n "$R2_ACCESS_KEY_ID" ]; then
-            python3 .github/r2_sync.py --site site --report /tmp/r2.json || echo "::warning title=R2::r2_sync failed: the R2 copy of the match pages is stale (expired R2 key? renew R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY)"
+            python3 .github/r2_sync.py --site site --strip --report /tmp/r2.json || echo "::warning title=R2::r2_sync failed: the R2 copy of the match pages is stale (expired R2 key? renew R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY)"
           fi
           # The run's figures learn how much of the pages it wrote again (pages_full, for the admin); never blocking.
           if [ -f /tmp/r2.json ] && [ -f /tmp/state/runs.json ]; then
