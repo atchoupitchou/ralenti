@@ -131,8 +131,9 @@ def site_bar(lang: str, up: str, pages: dict = None, split: bool = False, curren
     return html + f"<script>{script(hints)}</script>\n", css
 
 
-# The browser-language line's texts for every language, for the shared script.
-HINTS = {l: T[l][5:7] for l, _ in NAMES}
+# The browser-language line's texts for every language online, for the shared script: a held-back language (PENDING)
+# stays out, or the script changes and every match page is rewritten for nothing (forge's measure, 26 Dec 2026).
+HINTS = {l: T[l][5:7] for l, _ in NAMES if l not in PENDING}
 
 
 def script(hints: dict) -> str:
