@@ -23,7 +23,8 @@
     "th": "ตัวเล่นในแอป: กด ▼ ใต้ไทม์ไลน์เพื่อเปลี่ยนภาษา คำบรรยาย ความละเอียด หรือความเร็ว กด ▲ เพื่อเล่นเวอร์ชันอื่นหากวิดีโอเริ่มช้า ตอนจบ: แมตช์ห้ามพลาด หากภาพกระตุก ความละเอียดจะลดลงเอง และทีวีของคุณจะจำไว้",
     "vi": "Trình phát tích hợp: ▼ dưới thanh thời gian để đổi ngôn ngữ, phụ đề, độ phân giải hoặc tốc độ; ▲ phát bản khác nếu video tải lâu. Khi hết video: các trận không thể bỏ lỡ. Nếu hình bị giật, độ phân giải tự giảm và TV của bạn sẽ ghi nhớ.",
     "ar": "المشغّل المدمج: ▼ تحت شريط الوقت لتغيير اللغة أو الترجمة أو الدقة أو السرعة؛ ▲ يشغّل نسخة أخرى إذا تأخر الفيديو. في النهاية، المباريات التي لا تُفوَّت. إذا تقطعت الصورة تنخفض الدقة من تلقاء نفسها ويتذكر تلفازك ذلك.",
-    "zh-Hant": "內建播放器：按時間軸下方的 ▼ 切換語言、字幕、畫質或播放速度；影片載入較久時，按 ▲ 播放另一個版本。播放結束後顯示不容錯過的比賽。畫面卡頓時畫質會自動降低，電視也會記住。"
+    "zh-Hant": "內建播放器：按時間軸下方的 ▼ 切換語言、字幕、畫質或播放速度；影片載入較久時，按 ▲ 播放另一個版本。播放結束後顯示不容錯過的比賽。畫面卡頓時畫質會自動降低，電視也會記住。",
+    "id": "Pemutar bawaan: ▼ di bawah garis waktu untuk mengganti bahasa, subtitle, resolusi, atau kecepatan; ▲ memutar versi lain jika video lama dimulai. Di akhir, pertandingan yang tak boleh dilewatkan. Jika gambar tersendat, resolusi turun sendiri, dan TV-mu mengingatnya."
    }
   },
   {
