@@ -1414,7 +1414,7 @@
   }
   /** A league's short name on the cards (Home.kt leagueCode). */
   var LEAGUE_CODES = { nba: "NBA", nhl: "NHL", nfl: "NFL", mlb: "MLB", epl: "PL", laliga: "LL", seriea: "SA", bundesliga: "BL", ligue1: "L1",
-    eredivisie: "ED", ligaportugal: "LP", saudi: "SPL", superlig: "SL", proleague: "JPL", gsl: "GSL", championship: "CH", scotprem: "SCO", j1: "J1", betclicelite: "BE", euroleague: "EL",
+    eredivisie: "ED", ligaportugal: "LP", saudi: "SPL", superlig: "SL", proleague: "JPL", gsl: "GSL", championship: "CHA", scotprem: "SCO", j1: "J1", betclicelite: "BE", euroleague: "EL",
     top14: "T14", sixnations: "6N", nationschamp: "NC", ucl: "UCL", uel: "UEL", uecl: "ECL", unl: "UNL",
     thaileague: "T1", vleague: "VL", idsl: "BRI", aseancup: "AFF", ligamx: "MX", mls: "MLS", lpf: "LPF", brasileirao: "BR",
     championscup: "CC", challengecup: "ChC", ao: "AO", facup: "FA", carabao: "EFL", copadelrey: "CdR", coppaitalia: "CI", cdf: "CdF", pokal: "DFB", ufc: "UFC", pfl: "PFL", oktagon: "OKT", cagewarriors: "CW" };
