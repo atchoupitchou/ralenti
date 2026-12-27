@@ -2371,6 +2371,14 @@ def eta(games: list[dict], upcoming: list[dict], fr: dict | None, league: str = 
     return f'<p class="eta">{what} : {end_phrase(lag, league)}</p>'
 
 
+@functools.lru_cache(maxsize=None)
+def followed(league: str, lang: str) -> bool:
+    """Does the catalog follow a channel in this language for this league? One that posts in several languages
+    (« multi ») may be one."""
+    from highlights.catalog import LIVE_SOURCES
+    return any(league in s.leagues and s.lang in (lang, "multi") for s in LIVE_SOURCES)
+
+
 def current_box(league: str, current: list[dict], games: list[dict]) -> str:
     """The round to come, or being played, on one line ringed in green: its dates, its games, when
     the French highlights come; the programme (games by day, those played as thin lines) folded
@@ -2387,8 +2395,9 @@ def current_box(league: str, current: list[dict], games: list[dict]) -> str:
     n = len(current) - len(late)
     own = (ew("head", lang=lang_in(LANG.get(vlang(), vlang())), x=f'<em>{e(fr["line"])}</em>') if fr and to_come else "")
     # No channel in the page's language at all (the J1 in French, Indonesia's league anywhere but in Indonesian): the
-    # page says so, and not that nothing plays here — the videos do (UX, 27 Dec 2026).
-    none = to_come and not any(v["lang"] == vlang() for g in games for v in g["videos"])
+    # page says so, and not that nothing plays here — the videos do (UX, 27 Dec 2026). A channel the catalog follows
+    # in that language, without a video on these pages yet (Sky for the Bundesliga in German), is one: nothing is said.
+    none = to_come and not any(v["lang"] == vlang() for g in games for v in g["videos"]) and not followed(league, vlang())
     if L != "fr":
         what = own or (T("no_channel") if none else "")
         bits = [plural("n_games", n)] + ([T("under_way")] if started else []) + ([what] if what else [])

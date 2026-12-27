@@ -135,3 +135,10 @@ def test_a_version_in_another_alphabet_never_leads_a_page_that_has_another(monke
     monkeypatch.setattr(matches, "L", "de")
     assert matches.best([ar])["id"] == "a"  # alone, it still plays
     assert matches.best([ar, video("c", "x", lang="en", embed=False)])["id"] == "a"  # one that plays in the page first
+
+
+def test_a_hub_says_no_channel_only_when_the_catalog_follows_none_in_that_language():
+    # Sky follows the Bundesliga in German although none of its videos is on the pages today: nothing to say
+    assert matches.followed("bundesliga", "de") and matches.followed("idsl", "id")
+    assert not matches.followed("idsl", "fr") and not matches.followed("j1", "fr")
+    assert all("no_channel" in t for t in matches.TEXTS.values())
