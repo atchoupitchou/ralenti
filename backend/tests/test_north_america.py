@@ -466,14 +466,13 @@ def test_the_catalog_open():
 
 def test_a_video_posted_twice_by_its_channel_is_one_version():
     """The EFL posts some short summaries twice: same title, same length, two ids (forge, 27 Dec 2026)."""
-    from dataclasses import replace
-    league = replace(S["efl"], leagues=S["efl"].also)
+    posted = {}
     rows = [_row("JeP56J6DbRI", "efl", "Bolton Wanderers v Burnley Highlights", _ts(2026, 12, 26, 20), 150),
-            _row("tB-dlTd8RhQ", "efl", "Bolton Wanderers v Burnley Highlights", _ts(2026, 12, 26, 21), 150),
-            _row("long", "efl", "LATE DRAMA! | Bolton Wanderers v Burnley extended highlights", _ts(2026, 12, 26, 22), 620)]
-    items = [(r, classify(r["title"], league, duration=r["duration"])) for r in rows]
-    game, = build.group_matches(items)
-    assert [v["id"] for v in game["videos"]] == ["JeP56J6DbRI", "long"] and "_same" not in game
+            _row("tB-dlTd8RhQ", "efl", "Bolton Wanderers v Burnley Highlights", _ts(2026, 12, 26, 20) + 28, 150),
+            _row("long", "efl", "LATE DRAMA! | Bolton Wanderers v Burnley extended highlights", _ts(2026, 12, 26, 22), 620),
+            _row("return", "efl", "Bolton Wanderers v Burnley Highlights", _ts(2027, 3, 2, 22), 150),  # months later
+            _row("JeP56J6DbRI", "efl", "Bolton Wanderers v Burnley Highlights", _ts(2026, 12, 26, 20), 150)]
+    assert [build._copy(posted, r) for r in rows] == [False, True, False, False, False]
 
 
 def test_scotland_s_cups_are_not_its_league():

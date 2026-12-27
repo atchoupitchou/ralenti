@@ -48,11 +48,26 @@ SAME_MATCH_HOURS = 60    # versions of one game are published within this span
 LEAGUE_SAME_MATCH_HOURS = 10 * 24
 
 
+COPY_WITHIN = 3600
+
+
+def _copy(posted: dict, r) -> bool:
+    """A channel that posts one video twice (the EFL: same title, same length, two ids, seconds apart; forge,
+    27 Dec 2026): the first published stays — the same one at every run, whatever their views —, the copy is no
+    second version, in the feed or on the pages."""
+    if not r["duration"]:
+        return False
+    same = (r["source"], r["title"], r["duration"])
+    first, vid = posted.setdefault(same, (r["published"], r["id"]))
+    return vid != r["id"] and r["published"] - first <= COPY_WITHIN
+
+
 def _classified_videos(db: sqlite3.Connection, since: int):
     rows = db.execute(
         "SELECT * FROM videos WHERE published>=? AND (live IS NULL OR live='none') "
         "ORDER BY published", (since,))
     ties = cards = None
+    posted: dict = {}
     closed = catalog.closed_leagues()
     for r in rows:
         src = SOURCES_BY_KEY.get(r["source"])
@@ -89,7 +104,8 @@ def _classified_videos(db: sqlite3.Connection, since: int):
             if not found:
                 c = None
         if c:
-            yield r, c
+            if not _copy(posted, r):
+                yield r, c
 
 
 # Leagues whose play-offs bring the same two clubs back within days (Liga MX's two legs, MLS's
@@ -342,17 +358,10 @@ def group_matches(items, index: dict | None = None, rejected: list | None = None
             matches.append(m)
         if any(v["id"] == r["id"] for v in m["videos"]):
             continue
-        # A channel that posts one video twice (the EFL: same title, same length, two ids; forge, 27 Dec 2026):
-        # the first stays, the copy is not a second version.
-        same = (r["source"], r["title"], r["duration"])
-        if r["duration"] and same in m.setdefault("_same", set()):
-            continue
-        m.setdefault("_same", set()).add(same)
         m["videos"].append(_video(r, c))
         m.setdefault("_orders", []).append(c.teams)
     for m in matches:  # display the order most versions use (home team first)
         orders = m.pop("_orders")
-        m.pop("_same", None)
         if m["league"] in MMA:
             own, bill = m.pop("_league_orders", None), m.pop("_bill", None)
             if orders[0]:
