@@ -820,11 +820,15 @@ html.tv .tvsrc-row.focusable:focus { background: var(--panel2); box-shadow: 0 0 
 .tvp-ctl .pills .pill.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .tvp-ctl .pills .pill.on small { color: var(--on-accent); opacity: .7; }
 .tvp-ctl.dim .prog, .tvp-ctl.dim .time { opacity: .55; }
-.tvp-ctl .slow, .tvp-list { position: absolute; bottom: 100%; left: calc(48 * var(--dp)); margin-bottom: calc(-24 * var(--dp)); display: none;
+.tvp-list { position: absolute; bottom: 100%; left: calc(48 * var(--dp)); margin-bottom: calc(-24 * var(--dp)); display: none;
   background: rgba(21,34,27,.96); border-radius: calc(10 * var(--dp)); color: var(--ink); box-shadow: 0 calc(6 * var(--dp)) calc(20 * var(--dp)) rgba(0,0,0,.6); }
-html[dir="rtl"] .tvp-ctl .slow { left: auto; right: calc(48 * var(--dp)); }
-.tvp-ctl .slow { border: 1px solid var(--accent); padding: calc(9 * var(--dp)) calc(16 * var(--dp)); font-size: calc(17 * var(--dp)); }
+/* « Taking a while? »: a pill of our bar like « OK for sound », never a box over the picture (it reached YouTube's
+   play button). Narrow, at the bar's outer end: a long language wraps onto more lines inside the bar. */
+.tvp-ctl .slow { display: none; flex: 0 1 auto; min-width: 0; max-width: calc(236 * var(--dp));  /* its inner edge stays clear of the screen's centre, where YouTube puts its play button */ color: var(--ink); background: rgba(0,0,0,.6); border: 1px solid var(--accent);
+  border-radius: calc(18 * var(--dp)); font-size: calc(16 * var(--dp)); line-height: 1.25; padding: calc(4 * var(--dp)) calc(12 * var(--dp)); }
 .tvp-ctl.slow .slow { display: block; }
+.tvp-ctl.slow .snd { display: none; }
+.tvp-ctl.slow .ti { flex: 1 1 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tvp-ctl .slow::before { content: ""; display: inline-block; width: calc(14 * var(--dp)); height: calc(14 * var(--dp)); border-radius: 50%; vertical-align: calc(-2 * var(--dp));
   margin-inline-end: calc(10 * var(--dp)); border: calc(3 * var(--dp)) solid rgba(255,255,255,.3); border-top-color: var(--accent); animation: tvp-spin 1s linear infinite; }
 @keyframes tvp-spin { to { transform: rotate(360deg); } }
