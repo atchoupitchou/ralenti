@@ -462,3 +462,22 @@ def test_the_catalog_open():
     assert json.loads(out) == [["nba", "nhl", "nfl"], ["hockey", "american_football"], ["nfl", "nba", "nhl", "mls"],
                                ["nfl", "nba", "nhl", "mls"], ["nfl", "nhl"],
                                ["UCqFMzb-4AUf6WAIbl132QKA", "UCDVYQ4Zhbm3S2dlz7P1GBDg"]]
+
+
+def test_a_video_posted_twice_by_its_channel_is_one_version():
+    """The EFL posts some short summaries twice: same title, same length, two ids (forge, 27 Dec 2026)."""
+    from dataclasses import replace
+    league = replace(S["efl"], leagues=S["efl"].also)
+    rows = [_row("JeP56J6DbRI", "efl", "Bolton Wanderers v Burnley Highlights", _ts(2026, 12, 26, 20), 150),
+            _row("tB-dlTd8RhQ", "efl", "Bolton Wanderers v Burnley Highlights", _ts(2026, 12, 26, 21), 150),
+            _row("long", "efl", "LATE DRAMA! | Bolton Wanderers v Burnley extended highlights", _ts(2026, 12, 26, 22), 620)]
+    items = [(r, classify(r["title"], league, duration=r["duration"])) for r in rows]
+    game, = build.group_matches(items)
+    assert [v["id"] for v in game["videos"]] == ["JeP56J6DbRI", "long"] and "_same" not in game
+
+
+def test_scotland_s_cups_are_not_its_league():
+    for title in ("Hibernian v Rangers | Premier Sports Cup Final | Match Highlights",
+                  "Celtic v Rangers | Scottish Cup Final | Highlights"):
+        assert classify(title, S["beinau"], duration=300) is None, title
+    assert classify("Hibernian v Rangers | Scottish Premiership | Match Highlights", S["beinau"], duration=300).league == "scotprem"

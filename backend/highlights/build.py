@@ -342,10 +342,17 @@ def group_matches(items, index: dict | None = None, rejected: list | None = None
             matches.append(m)
         if any(v["id"] == r["id"] for v in m["videos"]):
             continue
+        # A channel that posts one video twice (the EFL: same title, same length, two ids; forge, 27 Dec 2026):
+        # the first stays, the copy is not a second version.
+        same = (r["source"], r["title"], r["duration"])
+        if r["duration"] and same in m.setdefault("_same", set()):
+            continue
+        m.setdefault("_same", set()).add(same)
         m["videos"].append(_video(r, c))
         m.setdefault("_orders", []).append(c.teams)
     for m in matches:  # display the order most versions use (home team first)
         orders = m.pop("_orders")
+        m.pop("_same", None)
         if m["league"] in MMA:
             own, bill = m.pop("_league_orders", None), m.pop("_bill", None)
             if orders[0]:

@@ -164,7 +164,8 @@ _NOT_UEFA = ["caf", "afc", "concacaf", "conmebol", "cev", "volley", "voleibol", 
 _REJECTS = [
     # other competitions
     "ligue 2", "2 bundesliga", "3 liga", "serie b", "serie c", "segunda", "hypermotion",
-    "laliga 2", "efl", "championship", "league one", "league two", "carabao", "fa cup",
+    "laliga 2", "efl", "championship", "league one", "league two", "carabao", "fa cup", "premier sports cup", "scottish cup",
+    "scottish league cup",
     "coupe de france", "copa del rey", "coppa italia", "dfb pokal", "pokal",
     # Turkish names of the cups (« Fransa Kupası », « İngiltere Lig Kupası »): no league games (Nice – Toulouse stood in
     # Ligue 1, 20 Dec 2026); the cups we follow are named in NATIONAL
