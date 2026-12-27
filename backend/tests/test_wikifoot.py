@@ -240,3 +240,28 @@ def test_a_league_whose_rounds_are_known_for_the_last_weeks_only_keeps_its_weeks
     feed = {"matches": [dict(g) for g in games]}
     build.trim(feed, now)
     assert len(feed["matches"]) == 6  # four weeks, not the three games of the two rounds known
+
+
+def test_indonesia_s_super_league_is_read_round_by_round_at_its_organiser():
+    page, calls = (HERE / "idsl-week17.html").read_text(), []
+
+    def get_page(url):
+        calls.append(url)
+        return page
+
+    got = {g[0]: g for g in schedules.idsl(NOW, False, None, get_page)}
+    # the round the site opens on is read once, its two neighbours each at their address
+    assert [u.rsplit("BRI_SUPER_LEAGUE_", 1)[1] for u in calls] == ["2026-27", "2026-27/16/0", "2026-27/18/0"]
+    assert len(got) == 27 and len([g for g in got.values() if g[2] == 17]) == 9  # the test's page stands for each round
+    assert None not in {schedules._key("idsl", g[k]) for g in got.values() for k in (4, 5)}
+    played = got["17-JAVA_UNITED_FC-DEWA_UNITED_BANTEN_FC"]  # « FT 0:5 » took the hour's place: the day alone
+    assert played[1:4] == (at(2026, 12, 25, 17, 0), 17, None) and played[6:] == ("FINISHED", 0, 5, {"day": True})
+    coming = got["17-AREMA_FC-PERSITA"]  # 15:30 in Jakarta, « PERSITA » is Persita Tangerang
+    assert coming[1] == at(2026, 12, 28, 8, 30) and coming[6:] == (None, None, None, None)
+    assert [schedules._key("idsl", coming[k]) for k in (4, 5)] == ["AFC", "PTR"]
+    assert schedules._key("idsl", got["17-PSS_SLEMAN-PERSIJA_JAKARTA"][4]) == "PSS"  # « PSS SLEMAN » with a space after
+    # once played, a game keeps the hour read before it was
+    kept = schedules.idsl(NOW, False, {"idsl:17-JAVA_UNITED_FC-DEWA_UNITED_BANTEN_FC": at(2026, 12, 26, 8, 30)}, get_page)
+    assert next(g for g in kept if g[0] == "17-JAVA_UNITED_FC-DEWA_UNITED_BANTEN_FC")[1::8] == (at(2026, 12, 26, 8, 30), None)
+    calls.clear()
+    assert len(schedules.idsl(NOW, True, None, get_page)) == 9 * 33 and len(calls) == 33

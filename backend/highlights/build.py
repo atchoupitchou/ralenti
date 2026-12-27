@@ -102,7 +102,7 @@ _FOOTBALL_LEAGUES = {lg["key"] for lg in LEAGUES
 # Rugby since 22 Dec 2026 (rugby.py: Wikipedia's pages of each edition; the user: « Mise en place du mode index pour
 # toutes les compétitions en cours »).
 INDEX_LEAGUES = {"uel", "uecl", "unl", "euroleague", "mls", "saudi", "j1", "superlig", "nba", "nfl", "ao", *cups.CUPS,
-                 *rugby.PAGES, "thaileague", "betclicelite", "proleague"}
+                 *rugby.PAGES, "thaileague", "idsl", "betclicelite", "proleague"}
 # Lists written by hand (Wikipedia's pages, rugby.PAGES): a round not dated yet, a final phase not drawn yet are not
 # in them. Past the list's last game a video is no ghost: the league makes its games from the titles again until
 # the page is written (fixtures()'s (league, PAST_END) -> the last kick-off).

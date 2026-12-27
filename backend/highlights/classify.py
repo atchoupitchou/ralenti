@@ -97,6 +97,7 @@ LEAGUE_KEYWORDS = {
     "thaileague": ["thai league", "thai league 1", "ไทยลีก", "ไทยลีก 1", "ลีกหนึ่ง", "ซิกส์ลีกหนึ่ง",
                    "ซีไลออน ซิกส์ลีกหนึ่ง", "sealion 6 league 1"],
     "vleague": ["v league", "v league 1", "vleague", "vleague 1", "lpbank v league", "lpbank vleague"],
+    "idsl": ["bri super league", "super league indonesia", "bri liga 1", "liga 1 indonesia"],
     "sixnations": ["six nations", "6 nations", "guinness six nations", "tournoi des six nations",
                    "tournoi des 6 nations", "sei nazioni", "6 nazioni", "seis naciones", "6 naciones"],
     "nationschamp": ["nations championship", "world rugby nations championship", "championnat des nations",
@@ -785,7 +786,8 @@ def _classify(title: str, source: Source, *, duration: int | None = None,
     # A league's own channel may title its highlights like a headline ("Höjbjerg FAIT CHAVIRER
     # l'OM ... | 13ème journée"): then its description says so and names the fixture.
     from_desc = False
-    if not _HIGHLIGHT_RE.search(norm) and not (source.score_titles and _SCORE_RE.search(title)):
+    if not _HIGHLIGHT_RE.search(norm) and not (source.score_titles and _SCORE_RE.search(title)) \
+            and not (source.summary_by_title and source.title_must and re.search(source.title_must, norm)):
         if not (source.official and _DESC_HIGHLIGHT_RE.search(first_line)):
             return None
         from_desc = True

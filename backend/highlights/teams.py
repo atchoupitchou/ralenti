@@ -619,6 +619,29 @@ TEAMS["vleague"] = {
     "CAS": ("Công An TP.HCM", ["cong an tp hcm", "cong an tp ho chi minh", "ca tp ho chi minh", "ca tp hcm",
                                "clb cong an tp hcm"]),
 }
+# Indonesia's Super League 2026/27 (18 clubs), keys as English Wikipedia's results grid; the names as ileague.id,
+# Liga1Match and Indosiar write them (« PERSIB », « Persib Bandung », « PSIM Jogja », « PERSITA »).
+TEAMS["idsl"] = {
+    "AFC": ("Arema FC", ["arema fc", "arema"]),
+    "BLI": ("Bali United", ["bali united fc", "bali united"]),
+    "BFC": ("Bhayangkara Lampung", ["bhayangkara lampung fc", "bhayangkara presisi lampung fc", "bhayangkara presisi lampung",
+                                    "bhayangkara lampung", "bhayangkara fc", "bhayangkara"]),
+    "BOR": ("Borneo FC Samarinda", ["borneo fc samarinda", "borneo samarinda", "borneo fc", "borneo"]),
+    "DUB": ("Dewa United Banten", ["dewa united banten fc", "dewa united banten", "dewa united fc", "dewa united"]),
+    "GFC": ("Garudayaksa FC", ["garudayaksa fc", "garudayaksa"]),
+    "KFC": ("Isenmulang Kalteng", ["isenmulang kalteng fc", "isenmulang kalteng", "kalteng fc", "kalteng"]),
+    "JVU": ("Java United", ["java united fc", "java united"]),
+    "MDR": ("Madura United", ["madura united fc", "madura united"]),
+    "PBY": ("Persebaya Surabaya", ["persebaya surabaya", "persebaya"]),
+    "SIB": ("Persib Bandung", ["persib bandung", "persib"]),
+    "PSJ": ("Persija Jakarta", ["persija jakarta", "persija"]),
+    "JAP": ("Persijap Jepara", ["persijap jepara", "persijap"]),
+    "KDR": ("Persik Kediri", ["persik kediri", "persik"]),
+    "PTR": ("Persita Tangerang", ["persita tangerang", "persita"]),
+    "JOG": ("PSIM Yogyakarta", ["psim yogyakarta", "psim jogja", "psim"]),
+    "PSM": ("PSM Makassar", ["psm makassar", "psm"]),
+    "PSS": ("PSS Sleman", ["pss sleman", "pss"]),
+}
 NATIONS.update({
     "VIE": ("Vietnam", ["vietnam", "viet nam", "เวียดนาม", "ทีมชาติเวียดนาม"]),
     "THA": ("Thailand", ["thailand", "thai lan", "thailande", "tailandia", "ไทย", "ทีมชาติไทย"]),

@@ -119,6 +119,7 @@ private val DEFAULT_LEAGUES = listOf(
     League("j1", "J1 League", "football", "#E60012"),
     League("thaileague", "Thai League 1", "football", "#1C2F6B"),
     League("vleague", "V.League 1", "football", "#C8102E"),
+    League("idsl", "BRI Super League", "football", "#C8102E"),
     League("ligamx", "Liga MX", "football", "#1B3A2F"),
     League("mls", "MLS", "football", "#001F5B"),
     League("lpf", "Liga Profesional", "football", "#6CACE4"),

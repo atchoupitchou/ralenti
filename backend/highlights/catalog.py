@@ -45,6 +45,9 @@ LEAGUES = [
     {"key": "j1", "name": "J1 League", "sport": "football", "color": "#E60012"},
     {"key": "thaileague", "name": "Thai League 1", "sport": "football", "color": "#1C2F6B"},
     {"key": "vleague", "name": "V.League 1", "sport": "football", "color": "#C8102E"},
+    # Indonesia's Super League (the user, 27 Dec 2026: « oui, allons-y »; scope's 2026-12-27-super-league-indonesie.md).
+    # Greece's is « Super League » already: this one keeps its sponsor's name, as its own channels write it.
+    {"key": "idsl", "name": "BRI Super League", "sport": "football", "color": "#C8102E"},
     # Basketball in Europe: only counted when the title names the league (classify.KEYWORD_ONLY).
     {"key": "betclicelite", "name": "Betclic Élite", "sport": "basketball", "color": "#1A2A5E"},
     {"key": "euroleague", "name": "EuroLeague", "sport": "basketball", "color": "#F05A22"},
@@ -108,7 +111,7 @@ _NA_HOME = [k for k in ("nfl", "nba", "nhl", "mls") if NORTH_AMERICA_OPEN or k n
 HOME_LEAGUES = {
     "GB": ["epl", "facup"], "ES": ["laliga", "copadelrey"], "IT": ["seriea", "coppaitalia"],
     "DE": ["bundesliga", "pokal"], "FR": ["ligue1", "cdf"],
-    "TH": ["thaileague"], "VN": ["vleague"], "MX": ["ligamx"],
+    "TH": ["thaileague"], "VN": ["vleague"], "ID": ["idsl"], "MX": ["ligamx"],
     # The NHL and the NFL as the NBA (the user, 20 Dec 2026, to UX's second question: « Oui. »), once they are open.
     "US": _NA_HOME,
     "CA": _NA_HOME,
@@ -117,6 +120,13 @@ HOME_LEAGUES = {
     "JP": ["j1"],
 }
 assert all(k in LEAGUE_KEYS for keys in [*PRESETS.values(), *HOME_LEAGUES.values()] for k in keys)
+
+
+# The Super League's games on its two channels, on the normalised title (see the sources): never the third division,
+# the women's league or the cup, whose rounds are « Matchweek » and « Gameweek ».
+_IDSL = r"^(?!.*(?:nusantara|women|\bcup\b)).*\bvs\b.*"
+_IDSL_OWN = _IDSL + r"(?:\b(?:pekan|week) ?\d|bri super league)"
+_IDSL_TV = _IDSL + r"\bhighlights?\b.*bri super league"
 
 
 @dataclass(frozen=True)
@@ -149,6 +159,9 @@ class Source:
     # The channel's name at the end of each title ("... - PAOK TV"), cut before reading the teams:
     # a club's name in it would pass for the opponent.
     tail: str = ""
+    # title_must alone says the video is a game's summary: the channel posts nothing else in that shape, and
+    # spells the word loosely or leaves it out (Liga1Match: « Higlight », « Mini Match », « A vs B | Pekan 15 »).
+    summary_by_title: bool = False
     # A channel posting each game in several languages: a word of the title gives the language,
     # before YouTube's audio language (often "en", whatever is spoken). {"samenvatting": "nl"}
     title_langs: dict = field(default_factory=dict)
@@ -422,6 +435,15 @@ SOURCES = [
     Source("fptbongda", "FPT Bóng Đá", "UC4LvrpNXujjbGOS4RDvr41g", "vi", "VN", ("epl",), check_description=False),
     Source("fptbongdaviet", "FPT Bóng Đá Việt", "UCljFFNaQoJWeP91Bz4m_3bw", "vi", "VN", ("vleague",), check_description=False),
     Source("vleague", "V.League", "UC8YdpweymfuTSjIeFrIg3_A", "vi", "VN", ("vleague",), True),
+    # --- Indonesian: the league's own channel and its broadcaster, both seen everywhere ---
+    # Liga1Match also posts the women's league (« … | Indonesia Womens League 2026/27 | Week 12 »): the men's
+    # summaries alone end with « | Highlight | Pekan 17 » (or « Higlight », « Week 13 », « Mini Match | Pekan 10 »
+    # for a longer cut); its third division and its cup are left out (scope's survey, 27 Dec 2026). Indosiar posts twenty videos a day, soap operas and
+    # talent shows, and three per game (« Line Up & Kick Off », « Hasil Akhir », « Highlights »).
+    Source("liga1match", "Liga1Match", "UCyJejTAHiCrIRqWmFrbgQfQ", "id", "ID", ("idsl",), True,
+           title_must=_IDSL_OWN, summary_by_title=True),
+    Source("indosiar", "Indosiar", "UCYqOeAXJm8yV9sJ8Ud3cR7A", "id", "ID", ("idsl",),
+           title_must=_IDSL_TV),
 ]
 
 SOURCES_BY_KEY = {s.key: s for s in SOURCES}
@@ -464,6 +486,7 @@ SHORT_NAMES = {
     "fptbongda": "FPT Bóng Đá",
     "fptbongdaviet": "FPT Bóng Đá Việt",
     "vleague": "V.League",
+    "liga1match": "Liga1Match",
     "nba": "NBA",
     "pl": "Premier League",
     "skyfootball": "Sky Sports",

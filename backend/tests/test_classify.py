@@ -733,3 +733,28 @@ def test_bein_mena_reads_arabic_names_from_the_table():
         assert classify(other, b) is None, other
     # the Saudi league's channel still keeps the cups out
     assert classify("ملخص مباراة الهلال والنصر | دوري أبطال آسيا", S["thmanyah"]) is None
+
+
+def test_indonesia_s_super_league_on_its_own_channel_and_its_broadcaster():
+    own, tv = S["liga1match"], S["indosiar"]
+    for title, teams in (
+            ("Persijap Jepara vs  PSM Makassar  | Highlight | Pekan 17", ("JAP", "PSM")),
+            ("PSS Sleman vs PERSIJAP Jepara | Higlight | Pekan 15", ("PSS", "JAP")),  # the channel's own typo
+            ("Isenmulang Kalteng FC vs PERSIJA Jakarta | Higahlight | Week 13", ("KFC", "PSJ")),
+            ("Bhayangkara Lampung FC vs Borneo FC Samarinda | Pekan 15", ("BFC", "BOR")),  # no word at all
+            ("Borneo Samarinda vs  Persita Tangerang  | Match Highlight | BRI SUper League | Week 6", ("BOR", "PTR")),
+            ("PSS Sleman vs  Arema FC | Mini Match | Pekan 10", ("PSS", "AFC"))):
+        got = classify(title, own, duration=180)
+        assert got and (got.league, got.teams) == ("idsl", teams), title
+    for title in ("PERSITA vs Garudayaksa FC | Indonesia Womens League 2026/27 | Week 12",  # the women's league
+                  "Persiba Bantul vs Persekabpas | Liga Nusantara 2026/27 | Week 9",  # the third division
+                  "Match Highlight | Garudayaksa FC vs PSS Sleman  | Round 1 Gameweek 2",  # the cup
+                  "PSIS Semarang vs Java United | I League Cup | Round 1 Matchweek 2",
+                  "I.League Cup Quarter Finals Official Draw"):
+        assert classify(title, own, duration=180) is None, title
+    got = classify("PSS Sleman vs Persija - Highlights | BRI Super League 2026/27", tv, duration=165)
+    assert got and (got.league, got.teams) == ("idsl", ("PSS", "PSJ"))
+    for title in ("PSS Sleman vs Persija - Hasil Akhir | BRI Super League 2026/27",
+                  "PSS Sleman vs Persija - Line Up & Kick Off | BRI Super League 2026/27",
+                  "Kenzo Selamatkan Mutiara dari Pernikahan Paksa?! | Merangkai Kisah Indah - Episode 528"):
+        assert classify(title, tv, duration=165) is None, title

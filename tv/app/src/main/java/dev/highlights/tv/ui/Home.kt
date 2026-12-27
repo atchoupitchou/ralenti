@@ -328,7 +328,7 @@ internal fun leagueCode(lg: League) = when (lg.key) {
     "betclicelite" -> "BE"; "euroleague" -> "EL"
     "top14" -> "T14"; "sixnations" -> "6N"; "nationschamp" -> "NC"
     "ucl" -> "UCL"; "uel" -> "UEL"; "uecl" -> "ECL"; "unl" -> "UNL"
-    "j1" -> "J1"; "thaileague" -> "T1"; "vleague" -> "VL"; "aseancup" -> "AFF"
+    "j1" -> "J1"; "thaileague" -> "T1"; "vleague" -> "VL"; "idsl" -> "ID"; "aseancup" -> "AFF"
     "ligamx" -> "MX"; "mls" -> "MLS"; "lpf" -> "LPF"; "brasileirao" -> "BR"
     "championscup" -> "CC"; "challengecup" -> "ChC"; "ao" -> "AO"
     else -> lg.name.take(3).uppercase()
