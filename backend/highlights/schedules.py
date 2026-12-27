@@ -202,22 +202,26 @@ def _page(url: str) -> str:
         return r.read().decode("utf-8", "replace")
 
 
-def idsl(now: datetime, whole: bool = True, known: dict | None = None, get=None) -> list[tuple]:
+def idsl(now: datetime, whole: bool = True, known: dict | None = None, get=None, hours: int | None = None) -> list[tuple]:
     """Indonesia's Super League at its organiser, ileague.id (robots.txt allows everyone; the facts only, as the
     Thai League's API): a page per round, each game with its day, its clubs and, before it is played, its hour in
-    Jakarta — then « FT 0:5 » takes the hour's place. A game read after it was played keeps the kick-off stored
-    before (known: id -> kickoff) when it is the same day's; else it is known by its day alone.
+    Jakarta, wherever it is played (Bali United's page: « Kick Off 15:30 WIB ») — then « FT 0:5 » takes the hour's
+    place. A game read after it was played keeps the kick-off stored before (known: id -> kickoff); one never read
+    before takes its hour from its own page (« Kick Off 15:30 WIB »), `hours` of them at most in one reading, the
+    latest first: all of them the first time, when nothing is known. Past that, or if its page does not say, it
+    is known by its day alone, at noon in Jakarta: the same day in UTC, so that its address never changes.
     whole: every round; else the round the site opens on and the two around it."""
     import html
     year = now.year if now.month >= 7 else now.year - 1
     base, get, known = f"{ILEAGUE}{year}-{str(year + 1)[2:]}", get or _page, known or {}
+    hours = (30 if known else 400) if hours is None else hours
     first = get(base)
     weeks = [int(w) for w in re.findall(r'<option value="(\d+)"', first)]
     here = re.search(r'<option value="(\d+)"\s+selected', first)
     if not weeks or not here:
         raise ValueError("idsl: no round on the page")
     here = int(here.group(1))
-    out = []
+    out, untimed = [], []
     for week in weeks if whole else [w for w in weeks if abs(w - here) <= 1]:
         page = first if week == here else get(f"{base}/{week}/0")
         for href, row in re.findall(r'<a class="table-row"\s+href="([^"]*)">(.*?)</a>', page, re.S):
@@ -227,19 +231,26 @@ def idsl(now: datetime, whole: bool = True, known: dict | None = None, get=None)
             if not day or len(names) != 2 or not badge:
                 continue
             said = re.sub(r"<[^>]+>|\s+", " ", badge.group(0))
-            hm, sc = re.search(r"\b(\d{1,2}):(\d\d)\b", said), re.search(r"\bFT\s+(\d+):(\d+)", said)
-            y, mo, d = (int(x) for x in day.groups()[:3])
+            sc = re.search(r"\bFT\s+(\d+):(\d+)", said)
+            hm = None if sc else re.search(r"\b(\d{1,2}):(\d\d)\b", said)
+            midnight = int(datetime(*(int(x) for x in day.groups()[:3]), tzinfo=_WIB).timestamp())
             gid = f"{week}-{day.group(4).strip('_')}-{day.group(5).strip('_')}"
-            at = int(datetime(y, mo, d, *((int(hm.group(1)), int(hm.group(2))) if hm and not sc else (0, 0)),
-                              tzinfo=_WIB).timestamp())
-            timed = bool(hm) and not sc
             before = known.get(f"idsl:{gid}")
-            if not timed and before and 0 < before - at < 86400:  # played: the hour read before it was
-                at, timed = before, True
-            out.append((gid, at, week, None, [names[0], names[0]], [names[1], names[1]], "FINISHED" if sc else None,
-                        int(sc.group(1)) if sc else None, int(sc.group(2)) if sc else None,
-                        None if timed else {"day": True}))
-    return out
+            at = midnight + int(hm.group(1)) * 3600 + int(hm.group(2)) * 60 if hm else \
+                before if before and midnight <= before < midnight + 86400 else None
+            if at is None:
+                untimed.append((midnight, len(out), href))
+            out.append([gid, at or midnight + 12 * 3600, week, None, [names[0], names[0]], [names[1], names[1]],
+                        "FINISHED" if sc else None, int(sc.group(1)) if sc else None, int(sc.group(2)) if sc else None,
+                        None if at else {"day": True}])
+    for midnight, i, href in sorted((u for u in untimed if u[2].startswith("https://ileague.id/")), reverse=True)[:hours]:
+        try:
+            hm = re.search(r"Kick\s*Off\s*(?:<[^>]*>|\s)*(\d{1,2}):(\d\d)\s*WIB", get(href))
+        except OSError:
+            break  # the site stops answering: the days alone, until the next reading
+        if hm:
+            out[i][1], out[i][9] = midnight + int(hm.group(1)) * 3600 + int(hm.group(2)) * 60, None
+    return [tuple(g) for g in out]
 
 
 def superlig(now: datetime) -> list[tuple]:

@@ -205,7 +205,7 @@ LEAGUES = {
     "ligaportugal": ("Liga Portugal", "la "), "brasileirao": ("Brasileirão", "le "),
     "ucl": ("Ligue des champions", "la "), "uel": ("Ligue Europa", "la "), "uecl": ("Ligue Conférence", "la "),
     "unl": ("Ligue des nations", "la "), "superlig": ("Süper Lig", "la "), "mls": ("MLS", "la "),
-    "saudi": ("Saudi Pro League", "la "), "j1": ("J1 League", "la "), "nba": ("NBA", "la "),
+    "saudi": ("Saudi Pro League", "la "), "j1": ("J1 League", "la "), "idsl": ("BRI Super League", "la "), "nba": ("NBA", "la "),
     **CUP.FR_NAMES,
 }
 # Where each competition's scores come from (backend/highlights/matches.py): a match is published only with one of these,
@@ -213,11 +213,12 @@ LEAGUES = {
 SCORE_SOURCES = {"football-data.org": ("Football-Data.org", "https://www.football-data.org/"),
                  "uefa.com": ("UEFA", "https://www.uefa.com/"), "mlssoccer.com": ("MLS", "https://www.mlssoccer.com/"),
                  "spl.com.sa": ("Saudi Pro League", "https://www.spl.com.sa/"),
-                 "j-league.or.jp": ("J.League", "https://data.j-league.or.jp/"), "tff.org": ("TFF", "https://www.tff.org/"),
+                 "j-league.or.jp": ("J.League", "https://data.j-league.or.jp/"),
+                 "ileague.id": ("I.League", "https://ileague.id/"), "tff.org": ("TFF", "https://www.tff.org/"),
                  "balldontlie.io": ("balldontlie", "https://www.balldontlie.io/"),
                  "wikipedia.org": ("Wikipedia (CC BY-SA)", "https://en.wikipedia.org/")}
 LEAGUE_SOURCE = {"uel": "uefa.com", "uecl": "uefa.com", "unl": "uefa.com", "mls": "mlssoccer.com", "saudi": "spl.com.sa",
-                 "j1": "j-league.or.jp", "superlig": "tff.org", "nba": "balldontlie.io",
+                 "j1": "j-league.or.jp", "idsl": "ileague.id", "superlig": "tff.org", "nba": "balldontlie.io",
                  **{cup: "wikipedia.org" for cup in CUP.CUPS}, **{lg: "wikipedia.org" for lg in MMA.LEAGUES}}  # else football-data.org
 CREDIT: list[str] = []  # the leagues of the page being written (none: every source, as on the hub and the team pages)
 
@@ -252,7 +253,7 @@ def league_names(league: str) -> tuple[str, str]:
 FMT_FR = {"short": "Les buts", "extended": "Le résumé", "condensed": "Le match condensé",
           "hl_short": "Le résumé court", "hl_long": "Le résumé long"}
 LANG_FR = {"fr": "français", "en": "anglais", "es": "espagnol", "pt": "portugais", "de": "allemand",
-           "it": "italien", "nl": "néerlandais", "tr": "turc", "ar": "arabe", "th": "thaï", "vi": "vietnamien", "el": "grec"}
+           "it": "italien", "nl": "néerlandais", "tr": "turc", "ar": "arabe", "th": "thaï", "vi": "vietnamien", "el": "grec", "id": "indonésien"}
 
 
 class _ByLang(dict):
@@ -477,7 +478,7 @@ def kickoff(iso: str) -> str:
 STADIUM_TZ = {"ligue1": "Europe/Paris", "epl": "Europe/London", "laliga": "Europe/Madrid", "seriea": "Europe/Rome",
               "bundesliga": "Europe/Berlin", "eredivisie": "Europe/Amsterdam", "ligaportugal": "Europe/Lisbon",
               "brasileirao": "America/Sao_Paulo", "proleague": "Europe/Brussels", "superlig": "Europe/Istanbul",
-              "gsl": "Europe/Athens", "saudi": "Asia/Riyadh", "j1": "Asia/Tokyo", "cdf": "Europe/Paris",
+              "gsl": "Europe/Athens", "saudi": "Asia/Riyadh", "j1": "Asia/Tokyo", "idsl": "Asia/Jakarta", "cdf": "Europe/Paris",
               "facup": "Europe/London", "carabao": "Europe/London", "copadelrey": "Europe/Madrid", "coppaitalia": "Europe/Rome",
               "pokal": "Europe/Berlin"}  # MLS: several zones, none
 TZ_TEXTS = {  # the time shown: the reader's, the stadium's; then the buttons' labels
@@ -3052,7 +3053,7 @@ BADGES = {"ligue1": ("L1", "#091C3E", "France"), "epl": ("PL", "#3D195B", "Angle
           "ucl": ("UCL", "#0A1F5C", "Europe"), "uel": ("UEL", "#F26B1D", "Europe"),
           "uecl": ("ECL", "#16A34A", "Europe"), "unl": ("UNL", "#1E3A8A", "Sélections"),
           "superlig": ("SL", "#E30A17", "Turquie"), "mls": ("MLS", "#001F5B", "États-Unis"),
-          "saudi": ("SPL", "#00843D", "Arabie saoudite"), "j1": ("J1", "#E60012", "Japon"),
+          "saudi": ("SPL", "#00843D", "Arabie saoudite"), "j1": ("J1", "#E60012", "Japon"), "idsl": ("ID", "#C8102E", "Indonésie"),
           "nba": ("NBA", "#1D428A", "États-Unis"),
           "ufc": ("UFC", "#D20A0A", "MMA"), "pfl": ("PFL", "#1565C0", "MMA"), "oktagon": ("OKT", "#F2A900", "MMA"),
           "cagewarriors": ("CW", "#8B1E2D", "MMA"),
@@ -3133,7 +3134,7 @@ BIG_CLUBS = ["epl:MCI", "epl:LIV", "epl:ARS", "epl:CHE", "laliga:RMA", "laliga:F
 # The league of each language's country, for « Près de chez toi » on /match/ (option B).
 NEAR = {"fr": ("ligue1",), "en": ("epl",), "es": ("laliga",), "pt": ("ligaportugal",), "pt-br": ("brasileirao",),
         "de": ("bundesliga",), "it": ("seriea",), "nl": ("eredivisie",), "tr": ("superlig",), "ar": ("saudi",),
-        "ja": ("j1",)}
+        "ja": ("j1",), "id": ("idsl",)}
 
 FIND_JS = """(function () {
   var box = document.querySelector(".find"), input = box.querySelector("input"), list = box.querySelector("ul"),
@@ -3413,10 +3414,10 @@ LEAGUE_ETA: dict[str, dict] = {}  # league -> the round to come's games and when
 DOTS = {"ligue1": "#DAE025", "epl": "#A35CFF", "laliga": "#FF4B44", "seriea": "#2FA4E7", "bundesliga": "#E8353F",
         "eredivisie": "#FF7A1A", "ligaportugal": "#3FA34D", "brasileirao": "#2BC46B", "ucl": "#5B7BFF",
         "uel": "#F68E1F", "uecl": "#22C55E", "unl": "#6F8CFF", "superlig": "#FF4A55", "mls": "#4F7DFF",
-        "saudi": "#2FBF71", "j1": "#FF4D5E", "nba": "#C9082A", "cdf": "#7FA2FF", "facup": "#FF6B7F",
+        "saudi": "#2FBF71", "j1": "#FF4D5E", "idsl": "#FF5A66", "nba": "#C9082A", "cdf": "#7FA2FF", "facup": "#FF6B7F",
         "carabao": "#39D98A", "copadelrey": "#FF8A7A", "coppaitalia": "#4FD1A5", "pokal": "#8FE06A"}
 ORDER = ["ligue1", "epl", "laliga", "seriea", "bundesliga", "eredivisie", "ligaportugal", "superlig", "brasileirao", "mls",
-         "saudi", "j1", "ucl", "uel", "uecl", "unl", "cdf", "facup", "carabao", "copadelrey", "coppaitalia", "pokal", "nba"]
+         "saudi", "j1", "idsl", "ucl", "uel", "uecl", "unl", "cdf", "facup", "carabao", "copadelrey", "coppaitalia", "pokal", "nba"]
 
 
 def team_id(league: str, key: str) -> str:

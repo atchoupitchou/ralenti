@@ -247,21 +247,28 @@ def test_indonesia_s_super_league_is_read_round_by_round_at_its_organiser():
 
     def get_page(url):
         calls.append(url)
-        return page
+        return "<center>Kick Off <b>15:30 WIB</b></center>" if "/result/detail/" in url else page
 
-    got = {g[0]: g for g in schedules.idsl(NOW, False, None, get_page)}
+    got = {g[0]: g for g in schedules.idsl(NOW, False, None, get_page, hours=0)}
     # the round the site opens on is read once, its two neighbours each at their address
     assert [u.rsplit("BRI_SUPER_LEAGUE_", 1)[1] for u in calls] == ["2026-27", "2026-27/16/0", "2026-27/18/0"]
     assert len(got) == 27 and len([g for g in got.values() if g[2] == 17]) == 9  # the test's page stands for each round
     assert None not in {schedules._key("idsl", g[k]) for g in got.values() for k in (4, 5)}
-    played = got["17-JAVA_UNITED_FC-DEWA_UNITED_BANTEN_FC"]  # « FT 0:5 » took the hour's place: the day alone
-    assert played[1:4] == (at(2026, 12, 25, 17, 0), 17, None) and played[6:] == ("FINISHED", 0, 5, {"day": True})
+    # « FT 0:5 » took the hour's place: the day alone, at noon in Jakarta — the 26th in UTC too, as its address says
+    played = got["17-JAVA_UNITED_FC-DEWA_UNITED_BANTEN_FC"]
+    assert played[1:4] == (at(2026, 12, 26, 5, 0), 17, None) and played[6:] == ("FINISHED", 0, 5, {"day": True})
     coming = got["17-AREMA_FC-PERSITA"]  # 15:30 in Jakarta, « PERSITA » is Persita Tangerang
     assert coming[1] == at(2026, 12, 28, 8, 30) and coming[6:] == (None, None, None, None)
     assert [schedules._key("idsl", coming[k]) for k in (4, 5)] == ["AFC", "PTR"]
     assert schedules._key("idsl", got["17-PSS_SLEMAN-PERSIJA_JAKARTA"][4]) == "PSS"  # « PSS SLEMAN » with a space after
     # once played, a game keeps the hour read before it was
-    kept = schedules.idsl(NOW, False, {"idsl:17-JAVA_UNITED_FC-DEWA_UNITED_BANTEN_FC": at(2026, 12, 26, 8, 30)}, get_page)
-    assert next(g for g in kept if g[0] == "17-JAVA_UNITED_FC-DEWA_UNITED_BANTEN_FC")[1::8] == (at(2026, 12, 26, 8, 30), None)
+    kept = schedules.idsl(NOW, False, {"idsl:17-JAVA_UNITED_FC-DEWA_UNITED_BANTEN_FC": at(2026, 12, 26, 12, 0)}, get_page, hours=0)
+    assert next(g for g in kept if g[0] == "17-JAVA_UNITED_FC-DEWA_UNITED_BANTEN_FC")[1::8] == (at(2026, 12, 26, 12, 0), None)
+    # never read before it was played: its own page gives the hour, the latest games first, a few at a time
     calls.clear()
-    assert len(schedules.idsl(NOW, True, None, get_page)) == 9 * 33 and len(calls) == 33
+    some = schedules.idsl(NOW, False, None, get_page, hours=2)
+    assert [u.split("/result/detail/")[1].split("/")[1] for u in calls[3:]] == ["2026-12-27", "2026-12-27"]
+    assert sorted(g[1] for g in some if not g[9] and g[6])[:1] == [at(2026, 12, 27, 8, 30)] and \
+        len([g for g in some if g[6] and not g[9]]) == 2
+    calls.clear()
+    assert len(schedules.idsl(NOW, True, None, get_page, hours=0)) == 9 * 33 and len(calls) == 33

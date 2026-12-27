@@ -470,7 +470,7 @@ def live_sources() -> list:
 LIVE_SOURCES = live_sources()
 LANGUAGES = {"en": "English", "fr": "Français", "es": "Español", "de": "Deutsch", "it": "Italiano",
              "pt": "Português", "nl": "Nederlands", "tr": "Türkçe", "ar": "العربية",
-             "th": "ไทย", "vi": "Tiếng Việt", "el": "Ελληνικά", "ja": "日本語", "zh": "中文"}
+             "th": "ไทย", "vi": "Tiếng Việt", "el": "Ελληνικά", "ja": "日本語", "zh": "中文", "id": "Bahasa Indonesia"}
 
 
 # Short names for the TV screen, where the flag and language are shown separately.
