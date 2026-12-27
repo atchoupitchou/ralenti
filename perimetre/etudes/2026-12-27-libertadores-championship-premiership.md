@@ -12,7 +12,7 @@ médianes.
 | Compétition | Chaîne | Résumés | Visibles | Saison | Calendrier gratuit |
 |---|---|---|---|---|---|
 | Championship (Angleterre, D2) | EFL (déjà lue pour la Carabao Cup) | ~86 en 5 semaines, ~2 min 30 (« Highlights » et « Extended Highlights ») [M] | partout, aussi au Royaume-Uni [M] | août–mai, en cours | football-data.org gratuit (`ELC`) [H, déjà utilisé pour d'autres ligues] |
-| Premiership (Écosse) | SPFL (officielle) + Premier Sports (déjà source) | SPFL 86 en 14 semaines, ~5 min 45 ; Premier Sports les mêmes matchs, ~3 min [M] | SPFL : partout sauf GB, IE le jour même, puis sauf RU ; Premier Sports : GB, IE seulement [M] : les deux se complètent | août–mai, en cours | à trouver (pas dans l'offre gratuite de football-data.org) |
+| Premiership (Écosse) | SPFL (officielle) + Premier Sports (déjà source) | SPFL 80 en 14 semaines (presque toutes les journées), ~5 min 45 ; Premier Sports seulement 4 matchs de Premiership en un mois, ~3 min [M] | SPFL : partout sauf GB, IE le jour même, puis sauf RU ; Premier Sports : GB, IE le plus souvent [M]. Correction du 27 déc. au soir : elles ne se complètent pas, le Royaume-Uni n'a que les quelques matchs de Premier Sports le jour même | août–mai, en cours | à trouver (pas dans l'offre gratuite de football-data.org) |
 | Copa Libertadores | CONMEBOL Libertadores (1,3 M, titres en espagnol/anglais) + sa chaîne en portugais (1,2 M) | ~3 min, intégrables [M] | partout [M] | 2027 : préliminaires en février, groupes en avril [S] | football-data.org gratuit (`CLI`) [H] |
 | Copa Sudamericana | CONMEBOL Sudamericana (es 460 k, pt 288 k) | ~4 min, intégrables [M] | partout [M] | 2027 : de mars à novembre [S] | Wikipédia [H] |
 | Leagues Cup (MLS + Liga MX) | Leagues Cup (22 k), et la chaîne MLS déjà source | ~10 min « Full Match Highlights » [M] | partout [M] | été (fin juillet–août) [S] | Wikipédia [H] |
@@ -46,3 +46,15 @@ médianes.
 Coût estimé : ~25–35 unités de quota par jour et par chaîne nouvelle (SPFL, 4 CONMEBOL, Leagues
 Cup, Concacaf), rien pour l'EFL et Premier Sports. Feed : le Championship et la Premiership
 ajoutent ~22 matchs par semaine, soit +40 à +60 Ko [H] : le feed passerait vers 1,85 Mo.
+
+## Correction (27 déc., soir), après la demande d'android
+
+- **Premier Sports** ne publie que quelques matchs écossais (4 de Premiership et la finale de la
+  Premier Sports Cup du 26 nov. au 26 déc.) et ne nomme jamais la ligue dans le titre :
+  « HIGHLIGHTS | Kilmarnock 1-4 Rangers | Four goals and four points clear for Rangers ».
+- **SPFL** sur 200 vidéos : 80 « | HIGHLIGHTS | William Hill Premiership », 3
+  « | HIGHLIGHTS | William Hill Championship » (D2 écossaise), 3 « | EXTENDED HIGHLIGHTS |
+  Premier Sports Cup » (coupe de la Ligue, ~15 min), 12 « Scottish Football Round-Up | <date> |
+  William Hill SPFL » (magazine de ~25 min), le reste des clips courts sans « | ».
+- Le blocage au Royaume-Uni et en Irlande du jour même est levé ensuite (les vidéos plus
+  anciennes ne sont bloquées qu'en Russie) : le Royaume-Uni a les résumés SPFL avec un jour de retard [H].
