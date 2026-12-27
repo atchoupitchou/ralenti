@@ -774,9 +774,9 @@ html.tv .tvsrc-row.focusable:focus { background: var(--panel2); box-shadow: 0 0 
 .tvp-next .prog { width: calc(320 * var(--dp)); height: calc(5 * var(--dp)); border-radius: 3px; background: rgba(255,255,255,.2); margin-top: calc(18 * var(--dp)); overflow: hidden; }
 .tvp-next .prog i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 1s linear; }
 /* The bar never rises above the foot of YouTube's play button (the screen's centre, y 504 to 576 at 1080: forge,
-   27 Dec 2026), its dark ground included: a dimmed button is a covered one (UX). So: lower (73 dp from the foot,
+   27 Dec 2026), its dark ground included: a dimmed button is a covered one (UX). So: lower (66 dp from the foot,
    still above YouTube's bottom row), a short top, and a height that does not grow with a prompt (see .slow). */
-.tvp-ctl { position: absolute; left: 0; right: 0; bottom: calc(73 * var(--dp)); z-index: 3; pointer-events: none; opacity: 0; transition: opacity .3s;
+.tvp-ctl { position: absolute; left: 0; right: 0; bottom: calc(66 * var(--dp)); z-index: 3; pointer-events: none; opacity: 0; transition: opacity .3s;
   /* Dark enough under the title, the pills and the help line for a white thumbnail (« MATCH HIGHLIGHTS »: UX, 27 Dec
      2026), down to the band's foot; our band only, nothing of YouTube's is touched. */
   background: linear-gradient(transparent, rgba(0,0,0,.86) calc(10 * var(--dp)), rgba(0,0,0,.86) calc(100% - 40 * var(--dp)), transparent); padding: calc(12 * var(--dp)) calc(48 * var(--dp)) calc(36 * var(--dp));
@@ -797,7 +797,7 @@ html.tv .tvsrc-row.focusable:focus { background: var(--panel2); box-shadow: 0 0 
   border-width: calc(9 * var(--dp)) 0 calc(9 * var(--dp)) calc(15 * var(--dp)); }
 .tvp-ctl .pp.on::before { left: calc(8 * var(--dp)); top: calc(7 * var(--dp)); width: calc(5 * var(--dp)); height: calc(16 * var(--dp)); border: 0; background: #fff;
   box-shadow: calc(9 * var(--dp)) 0 0 #fff; }
-.tvp .stage > .tvp-ctl { top: auto; height: auto; bottom: calc(73 * var(--dp)); }
+.tvp .stage > .tvp-ctl { top: auto; height: auto; bottom: calc(66 * var(--dp)); }
 .tvp-top { position: absolute; left: 0; right: 0; top: 0; height: calc(110 * var(--dp)); z-index: 2; pointer-events: none; opacity: 0; transition: opacity .2s;
   background: linear-gradient(rgba(0,0,0,.97) 55%, transparent); }
 .tvp-top.show { opacity: 1; }
@@ -823,7 +823,8 @@ html.tv .tvsrc-row.focusable:focus { background: var(--panel2); box-shadow: 0 0 
 .tvp-ctl .pills .pill.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .tvp-ctl .pills .pill.on small { color: var(--on-accent); opacity: .7; }
 .tvp-ctl.dim .prog, .tvp-ctl.dim .time { opacity: .55; }
-.tvp-list { position: absolute; bottom: 100%; left: calc(48 * var(--dp)); margin-bottom: calc(-24 * var(--dp)); display: none;
+/* The list ends above the bar: -24 dp went with the bar's old tall top, and cut our own title once the top was shortened (forge, 27 Dec 2026). */
+.tvp-list { position: absolute; bottom: 100%; left: calc(48 * var(--dp)); margin-bottom: calc(4 * var(--dp)); display: none;
   background: rgba(21,34,27,.96); border-radius: calc(10 * var(--dp)); color: var(--ink); box-shadow: 0 calc(6 * var(--dp)) calc(20 * var(--dp)) rgba(0,0,0,.6); }
 /* « Taking a while? »: a pill of our bar like « OK for sound », never a box over the picture (it reached YouTube's
    play button). Narrow, at the bar's outer end: a long language wraps onto more lines inside the bar. */
