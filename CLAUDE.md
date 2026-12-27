@@ -142,5 +142,5 @@ tab), and whoever restarts an agent updates the Address row.
 - Commits use the GitHub noreply identity. Internal notes in `docs/` are gitignored on purpose.
 - The Android package stays `dev.highlights.tv` (applicationId `app.ralenti.tv`); the Python
   module stays `highlights`.
-- The app speaks fifteen languages, as the site does: fr, en, de, es, it, pt (European Portuguese), pt-BR, nl, tr, el, ja, th, vi, ar, zh-Hant (Traditional Chinese, public since 0.27.0): every user-facing string exists in all fifteen (the user, 20 Dec 2026, asked for the correction: the line said eight; the user, 21 Dec 2026: « oui, corrige CLAUDE.md », fourteen → fifteen).
+- The app speaks sixteen languages, as the site does: fr, en, de, es, it, pt (European Portuguese), pt-BR, nl, tr, el, ja, th, vi, ar, zh-Hant (Traditional Chinese, public since 0.27.0), id (Indonesian, in the app since 0.31.0): every user-facing string exists in all sixteen (the user, 20 Dec 2026, asked for the correction: the line said eight; the user, 21 Dec 2026: « oui, corrige CLAUDE.md », fourteen → fifteen).
 - The site is generated: edit `docs/site/build.py`, then run it; never edit `docs/install/*.html`.
