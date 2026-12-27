@@ -117,7 +117,9 @@ fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, o
                 if (m.videos.isEmpty()) null else m to Ranking.rankedVideos(m, prefs, state.country, stats).first()
             }
             // All leagues: by day. One league: by matchday (cup round, NBA week or series).
-            .groupBy { if (leagueKey == null) "day-" + dayKey(it.first.date) else groupKey(it.first) }.toList()
+            .groupBy { if (leagueKey == null) "day-" + dayKey(it.first.playedAt) else groupKey(it.first) }.toList()
+            // The feed goes by the video's date: a day whose videos came after midnight must not pass before the next one.
+            .let { g -> if (leagueKey == null) g.sortedByDescending { it.first } else g }
             .map { (k, g) -> k to (if (leagueKey == null) g else byTier(g)) }
     }
     // A week of the feed, or a league's latest round, then more on demand.
@@ -224,7 +226,7 @@ fun PhoneHome(state: UiState, onOpen: (Match) -> Unit, onSettings: () -> Unit, o
         shown.forEach { (day, games) ->
             item(key = day) {
                 val first = games.first().first
-                Text((if (leagueKey == null) ctx.dayLabel(first.date) else ctx.roundLabel(first, leagues[first.league])).caps(), fontFamily = Condensed, fontWeight = FontWeight.ExtraBold,
+                Text((if (leagueKey == null) ctx.dayLabel(first.playedAt) else ctx.roundLabel(first, leagues[first.league])).caps(), fontFamily = Condensed, fontWeight = FontWeight.ExtraBold,
                     fontSize = 18.sp, color = Color.White, letterSpacing = 0.6.sp,
                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 18.dp, bottom = 6.dp))
             }

@@ -86,7 +86,7 @@ fun MatchScreen(m: Match, fmt: String?, state: UiState, actions: Actions) {
                     Text(
                         // MMA: the night's day, not the first video's.
                         listOfNotNull(LocalContext.current.gameLine(m),
-                            DateFormat.getDateInstance(DateFormat.FULL).format(Date((if (m.event != null) m.kickoff ?: m.date else m.date) * 1000))).joinToString(" · "),
+                            DateFormat.getDateInstance(DateFormat.FULL).format(Date(m.playedAt * 1000))).joinToString(" · "),
                         color = Muted, fontSize = 14.sp)
                 }
                 for (i in if (m.isNight) listOf(0) else sides(m))  // the NBA: the visitor first, as everywhere else in the app

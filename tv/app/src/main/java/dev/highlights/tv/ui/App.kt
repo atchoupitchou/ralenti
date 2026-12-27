@@ -197,10 +197,11 @@ fun App(vm: AppViewModel) {
                             Ranking.rankedVideos(m, state.prefs, state.country, state.feed?.let { Ranking.statsIndex(it) }.orEmpty())
                                 .filter { it.id == v.id || it.availableIn(state.country) != false }
                         }
-                        // After a chain, the versions page of the first game means nothing: home, on the last one.
+                        // After a chain, the versions page of the first game means nothing: Back leads to the page of the
+                        // game just watched (its other versions, its round), and home is one more Back, as on /tv.
                         fun close() {
                             if (stack.last() != s) return
-                            stack = stack.dropLast(1).let { if (s.chained && it.last() is Screen.MatchDetail) it.dropLast(1) else it }
+                            stack = afterPlayer(stack, s, m.id)
                         }
                         fun goNext() {
                             if (stack.last() != s) return     // a repeated OK, or the countdown, already went
@@ -325,12 +326,20 @@ internal fun languageName(code: String, fallback: String?): String {
     else name.replaceFirstChar { it.titlecase(here) }
 }
 
+/** The screens left when the player [s] of the game [matchId] closes: after a chain, the first game's page gives way to
+ *  the page of the game just watched. */
+internal fun afterPlayer(stack: List<Screen>, s: Screen.Player, matchId: String): List<Screen> {
+    val below = stack.dropLast(1)
+    if (!s.chained) return below
+    return (if (below.lastOrNull() is Screen.MatchDetail) below.dropLast(1) else below) + Screen.MatchDetail(matchId)
+}
+
 /** The end's two lists for [m], before the rows keep four each: [pick] gives the version a card would play, or none. */
 internal fun endCards(feed: dev.highlights.tv.data.Feed, prefs: dev.highlights.tv.data.Prefs, m: Match, now: Long,
                       pick: (Match) -> Video?): Pair<List<EndCard>, List<EndCard>> {
     val names = feed.leagues.associate { it.key to it.name }
     val zone = java.util.TimeZone.getDefault()
-    fun day(x: Match) = (x.date * 1000 + zone.getOffset(x.date * 1000)) / 86_400_000
+    fun day(x: Match) = (x.playedAt * 1000 + zone.getOffset(x.playedAt * 1000)) / 86_400_000
     fun followed(x: Match) = x.league in prefs.leagues && x.passes(prefs.clubs)
     fun cards(l: List<Match>) = l.mapNotNull { n -> pick(n)?.let { EndCard(n, it, names[n.league] ?: "") } }
     // Not the games already watched to their end since the app started: two games of one day would send the
