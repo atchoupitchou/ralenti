@@ -72,4 +72,22 @@ class PlayerEndTest {
         assertEquals(listOf("Serie A"), dev.highlights.tv.ui.otherVersionNames(serie, serie))
         assertEquals(emptyList<String>(), dev.highlights.tv.ui.otherVersionNames(null, dazn))
     }
+
+    @Test fun `a game is of the day of its kick-off, not of its video`() {
+        // The EFL posts about 1 a.m.: Saturday's game, Sunday's video.
+        val game = Match("g", "championship", "A", "B", 1_798_329_660L, emptyList(), kickoff = 1_798_288_200L)
+        assertEquals(1_798_288_200L, game.playedAt)
+        assertEquals(0L, match("m").playedAt)
+    }
+
+    @Test fun `back after a chain leads to the page of the game just watched`() {
+        val home = dev.highlights.tv.ui.Screen.Home
+        fun page(id: String) = dev.highlights.tv.ui.Screen.MatchDetail(id)
+        fun player(id: String, chained: Boolean) = dev.highlights.tv.ui.Screen.Player(id, "v", chained)
+        val first = player("a", false)
+        assertEquals(listOf(home, page("a")), dev.highlights.tv.ui.afterPlayer(listOf(home, page("a"), first), first, "a"))
+        val second = player("b", true)
+        assertEquals(listOf(home, page("b")), dev.highlights.tv.ui.afterPlayer(listOf(home, page("a"), second), second, "b"))
+        assertEquals(listOf(home, page("b")), dev.highlights.tv.ui.afterPlayer(listOf(home, second), second, "b"))
+    }
 }

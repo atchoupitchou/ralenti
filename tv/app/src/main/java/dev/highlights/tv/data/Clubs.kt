@@ -27,7 +27,7 @@ fun groupKey(m: Match): String {
         r?.cup != null -> "stage-${r.cup}-"  // a national cup's early round
         r?.week != null -> "week-${r.week}"
         r?.md != null -> "md-${r.md}"
-        else -> "from-${weekStart(m.date)}"
+        else -> "from-${weekStart(m.playedAt)}"
     }
 }
 

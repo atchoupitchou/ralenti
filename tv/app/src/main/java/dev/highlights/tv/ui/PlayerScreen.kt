@@ -731,7 +731,7 @@ internal fun EndScreen(match: Match, rows: List<EndRow>, row: Int, col: Int, cou
             Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(if (sameDay) R.string.end_same_day else R.string.end_not_to_miss).caps(), fontSize = 15.sp,
                     color = Accent, letterSpacing = 2.sp)
-                Text("· " + if (sameDay) ctx.dayLabel(match.date) else stringResource(R.string.end_most_watched_h), fontSize = 14.sp, color = Muted)
+                Text("· " + if (sameDay) ctx.dayLabel(match.playedAt) else stringResource(R.string.end_most_watched_h), fontSize = 14.sp, color = Muted)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 cards.forEachIndexed { c, card ->
