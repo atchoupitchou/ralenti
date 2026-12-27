@@ -2386,11 +2386,14 @@ def current_box(league: str, current: list[dict], games: list[dict]) -> str:
     fr = french(games, to_come, league)
     n = len(current) - len(late)
     own = (ew("head", lang=lang_in(LANG.get(vlang(), vlang())), x=f'<em>{e(fr["line"])}</em>') if fr and to_come else "")
+    # No channel in the page's language at all (the J1 in French, Indonesia's league anywhere but in Indonesian): the
+    # page says so, and not that nothing plays here — the videos do (UX, 27 Dec 2026).
+    none = to_come and not any(v["lang"] == vlang() for g in games for v in g["videos"])
     if L != "fr":
-        what = own
+        what = own or (T("no_channel") if none else "")
         bits = [plural("n_games", n)] + ([T("under_way")] if started else []) + ([what] if what else [])
     else:
-        what = own or ("" if not to_come else "pas de résumé visible en France")
+        what = own or ("" if not to_come else "pas de chaîne en français" if none else "pas de résumé visible en France")
         bits = [f"{n} match{'s' if n > 1 else ''}"] + (["en cours"] if started else []) + ([what] if what else [])
     if is_night(current[0]):  # « Nuit de mardi à mercredi 17 déc. · 9 matchs · de 01:00 à 04:30 · résumés… »
         ends = sorted(current, key=lambda c: c["date"])
@@ -3053,7 +3056,7 @@ BADGES = {"ligue1": ("L1", "#091C3E", "France"), "epl": ("PL", "#3D195B", "Angle
           "ucl": ("UCL", "#0A1F5C", "Europe"), "uel": ("UEL", "#F26B1D", "Europe"),
           "uecl": ("ECL", "#16A34A", "Europe"), "unl": ("UNL", "#1E3A8A", "Sélections"),
           "superlig": ("SL", "#E30A17", "Turquie"), "mls": ("MLS", "#001F5B", "États-Unis"),
-          "saudi": ("SPL", "#00843D", "Arabie saoudite"), "j1": ("J1", "#E60012", "Japon"), "idsl": ("ID", "#C8102E", "Indonésie"),
+          "saudi": ("SPL", "#00843D", "Arabie saoudite"), "j1": ("J1", "#E60012", "Japon"), "idsl": ("BRI", "#C8102E", "Indonésie"),
           "nba": ("NBA", "#1D428A", "États-Unis"),
           "ufc": ("UFC", "#D20A0A", "MMA"), "pfl": ("PFL", "#1565C0", "MMA"), "oktagon": ("OKT", "#F2A900", "MMA"),
           "cagewarriors": ("CW", "#8B1E2D", "MMA"),
