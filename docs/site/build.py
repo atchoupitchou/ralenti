@@ -2712,7 +2712,7 @@ FOOTBALL_GROUPS = [
     ("big5", ["epl", "laliga", "seriea", "bundesliga", "ligue1"]),
     ("natcups", ["cdf", "facup", "carabao", "copadelrey", "coppaitalia", "pokal"]),  # « Coupes nationales », as Explorer's group (cup_texts)
     ("cups", ["ucl", "uel", "uecl", "unl"]),
-    ("europe", ["eredivisie", "ligaportugal", "superlig", "proleague", "gsl"]),
+    ("europe", ["eredivisie", "ligaportugal", "superlig", "proleague", "gsl", "championship", "scotprem"]),
     ("americas", ["ligamx", "mls", "lpf", "brasileirao"]),
     ("asia", ["saudi", "j1", "thaileague", "vleague", "idsl", "aseancup"]),
 ]
@@ -2721,7 +2721,7 @@ FOOTBALL_GROUPS = [
 PLACES = {
     "cdf": ("europe", "fr"), "facup": ("europe", "gb-eng"), "carabao": ("europe", "gb-eng"), "copadelrey": ("europe", "es"),
     "coppaitalia": ("europe", "it"), "pokal": ("europe", "de"),
-    "epl": ("europe", "gb-eng"), "laliga": ("europe", "es"), "seriea": ("europe", "it"), "bundesliga": ("europe", "de"),
+    "epl": ("europe", "gb-eng"), "championship": ("europe", "gb-eng"), "scotprem": ("europe", "gb-sct"), "laliga": ("europe", "es"), "seriea": ("europe", "it"), "bundesliga": ("europe", "de"),
     "ligue1": ("europe", "fr"), "eredivisie": ("europe", "nl"), "ligaportugal": ("europe", "pt"),
     "superlig": ("europe", "tr"), "proleague": ("europe", "be"), "gsl": ("europe", "gr"),
     "ucl": ("europe", "eu"), "uel": ("europe", "eu"), "uecl": ("europe", "eu"), "unl": ("europe", "eu"),

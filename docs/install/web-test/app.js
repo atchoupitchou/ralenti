@@ -43,7 +43,7 @@
     return [lang, byCountry[geo], geo === "US" ? ["ligamx", "mls"] : null].filter(Boolean);
   }
   var HOME_FIRST = { US: 1, CA: 1 };
-  var BUILT_IN_HOME = { GB: ["epl", "facup"], ES: ["laliga", "copadelrey"], IT: ["seriea", "coppaitalia"], DE: ["bundesliga", "pokal"], FR: ["ligue1", "cdf"],
+  var BUILT_IN_HOME = { GB: ["epl", "facup", "championship", "scotprem"], ES: ["laliga", "copadelrey"], IT: ["seriea", "coppaitalia"], DE: ["bundesliga", "pokal"], FR: ["ligue1", "cdf"],
     TH: ["thaileague"], VN: ["vleague"], ID: ["idsl"], MX: ["ligamx"], US: ["nfl", "nba", "nhl", "mlb", "mls"], CA: ["nfl", "nba", "nhl", "mlb", "mls"], BR: ["brasileirao"], AR: ["lpf"],
     PT: ["ligaportugal"], NL: ["eredivisie"], TR: ["superlig"], SA: ["saudi"], BE: ["proleague"], GR: ["gsl"], JP: ["j1"] };
   var FEED_LANGS = ["en", "fr", "es", "de", "it", "pt", "nl", "tr", "ar", "th", "vi", "el"];
@@ -1414,7 +1414,7 @@
   }
   /** A league's short name on the cards (Home.kt leagueCode). */
   var LEAGUE_CODES = { nba: "NBA", nhl: "NHL", nfl: "NFL", mlb: "MLB", epl: "PL", laliga: "LL", seriea: "SA", bundesliga: "BL", ligue1: "L1",
-    eredivisie: "ED", ligaportugal: "LP", saudi: "SPL", superlig: "SL", proleague: "JPL", gsl: "GSL", j1: "J1", betclicelite: "BE", euroleague: "EL",
+    eredivisie: "ED", ligaportugal: "LP", saudi: "SPL", superlig: "SL", proleague: "JPL", gsl: "GSL", championship: "CHA", scotprem: "SCO", j1: "J1", betclicelite: "BE", euroleague: "EL",
     top14: "T14", sixnations: "6N", nationschamp: "NC", ucl: "UCL", uel: "UEL", uecl: "ECL", unl: "UNL",
     thaileague: "T1", vleague: "VL", idsl: "BRI", aseancup: "AFF", ligamx: "MX", mls: "MLS", lpf: "LPF", brasileirao: "BR",
     championscup: "CC", challengecup: "ChC", ao: "AO", facup: "FA", carabao: "EFL", copadelrey: "CdR", coppaitalia: "CI", cdf: "CdF", pokal: "DFB", ufc: "UFC", pfl: "PFL", oktagon: "OKT", cagewarriors: "CW" };
@@ -2459,7 +2459,7 @@
 
   /** Where a competition is played, for the league pickers (Places.kt): a continent, then a flag. */
   var PLACES = {
-    epl: ["europe", "GB-ENG"], laliga: ["europe", "ES"], seriea: ["europe", "IT"], bundesliga: ["europe", "DE"],
+    epl: ["europe", "GB-ENG"], championship: ["europe", "GB-ENG"], scotprem: ["europe", "GB-SCT"], laliga: ["europe", "ES"], seriea: ["europe", "IT"], bundesliga: ["europe", "DE"],
     ligue1: ["europe", "FR"], eredivisie: ["europe", "NL"], ligaportugal: ["europe", "PT"], superlig: ["europe", "TR"],
     proleague: ["europe", "BE"], gsl: ["europe", "GR"], ao: ["world", "AU"],
     facup: ["europe", "GB-ENG"], carabao: ["europe", "GB-ENG"], copadelrey: ["europe", "ES"], coppaitalia: ["europe", "IT"], cdf: ["europe", "FR"], pokal: ["europe", "DE"],
