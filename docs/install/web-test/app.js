@@ -1901,7 +1901,8 @@
       // 2026: it showed over a video about to start). Not loading: startWatch asks once more first, then says so.
       var st1 = p.getPlayerState ? p.getPlayerState() : -1;
       if (tvp.started && tvpPlaying()) tvp.stage.classList.remove("needs-ok");
-      else if (!tvp.started && !tvpPlaying() && Date.now() - tvp.at > 16000) tvp.stage.classList.add("needs-ok");
+      else if (!tvp.started && !tvp.okAt && !tvpPlaying() && tvp.pos === (tvp.pos0 || 0) && Date.now() - tvp.at > 16000) tvp.stage.classList.add("needs-ok");
+      tvp.pos0 = tvp.pos;
       // The cover only until YouTube shows its player for this video; then YouTube's player as it is.
       var st0 = p.getPlayerState ? p.getPlayerState() : -1;
       if (tvp.cover.parentNode && (tvp.started || st0 !== -1 || tvp.stage.classList.contains("needs-ok"))) tvp.cover.remove();
@@ -1942,8 +1943,11 @@
     var st = p && p.getPlayerState ? p.getPlayerState() : -1;
     // YouTube shows its title and a big sign while paused, buffering or seeking: covered by ours.
     var muted = !!(player.needsSound && tvp.started && st === 1 && !tvp.ended);
-    tvp.ctl.classList.toggle("snd", muted);
-    if (muted) tvp.ctl.classList.add("show");
+    // « OK to start » is the one thing to do then: the same pill, in our bar (UX, 27 Dec 2026).
+    var ask = !tvp.ended && tvp.stage.classList.contains("needs-ok"), pill = t(ask ? "web_ok_to_start" : "web_ok_for_sound");
+    if (tvp.snd.textContent !== pill) tvp.snd.textContent = pill;
+    tvp.ctl.classList.toggle("snd", muted || ask);
+    if (muted || ask) tvp.ctl.classList.add("show");
     // Muted 5 s with no key: only the pill stays, so the bar doesn't sit on the video's lower third (UX).
     if (!muted) tvp.mutedAt = 0; else if (!tvp.mutedAt) tvp.mutedAt = Date.now();
     var quiet = Date.now() - Math.max(tvp.mutedAt || 0, tvp.keyAt || 0);
@@ -2350,7 +2354,7 @@
             if (TV && e.data === -1 && tvRefusedQuietly(e.target)) return;
             if (e.data === 1) stage.classList.remove("needs-ok");
             if (TV) {
-              stage.classList.toggle("paused", e.data === 2 && !player.kicking);
+              stage.classList.toggle("paused", e.data === 2);
               if (e.data === 1 && tvHost && tvHost.contains(stage) && tvHolding()) { e.target.pauseVideo(); e.target.seekTo(0, true); return; }
               if (e.data === 1) { player.userPaused = false; noCaptions(e.target); soundBack(e.target, stage); }
             }
@@ -2432,30 +2436,34 @@
     }
     clearTimeout(player.watch);
     // Forge's Tizen passes (27 Dec 2026): 0.1 to 2.7 s after the OK the video element pauses while YouTube still
-    // reports state 3 (loading); the picture then waits for YouTube's own reload, 5 s after that pause. The state
-    // says nothing, so the watch goes by what moves, every second. A pause and a play in the same instruction at
-    // 2 s left no trace (third pass): so the kick comes at 3 s, on a video already paused, in two steps 0.3 s
-    // apart; play again at 6 s, and « OK to start » at 10 s, alone, unless the picture moves.
+    // reports state 3 (loading); the picture then comes with YouTube's own reload, 4.5 to 7 s after that pause.
+    // The state says nothing, so the watch goes by what moves, every second. A pause then play, together at 2 s or
+    // 0.3 s apart at 3 s, reached the player and changed nothing (fourth check): no kick, play is asked again at
+    // 6 s, and « OK to start » comes at 10 s, alone.
     var n = 0, mutedAt = 0, last = -1;
-    function kick() {
-      player.kicking = true;
-      try { p.pauseVideo(); } catch (e) { /* gone */ }
-      setTimeout(function () { player.kicking = false; if (player.yt === p && !tvOff() && !player.userPaused) try { p.playVideo(); } catch (e) { /* gone */ } }, 300);
-    }
+    function pos() { return p.getCurrentTime ? p.getCurrentTime() || 0 : 0; }
     (function check() {
       player.watch = setTimeout(function () {
         if (player.yt !== p || !p.getPlayerState || tvOff() || stage.querySelector(".poster")) return;  // a poster: refused, nothing to start
-        var st = p.getPlayerState(), at = p.getCurrentTime ? p.getCurrentTime() || 0 : 0, moves = last >= 0 && at > last + 0.1;
+        var st = p.getPlayerState(), at = pos(), moves = last >= 0 && at > last + 0.1;
         last = at;
         if (st === 0 || (st === 2 && player.userPaused)) return;
         if (st === 1 && (moves || at > 0.2)) { stage.classList.remove("needs-ok"); return; }
-        if (st === 1) { check(); return; }  // playing, its first picture not there yet: nothing to mute or kick
+        if (st === 1 || moves) { check(); return; }  // playing or advancing, its first picture on the way: nothing to mute or ask
         n++;
         var since = n - mutedAt;  // seconds since the video was asked to play muted
         if (p.isMuted && !p.isMuted()) { if (n >= 2 && !mutedAt) { mutedAt = n; muteToPlay(p, stage, true); } }
-        else if (since === 3) kick();
         else if (since === 6) { try { p.playVideo(); } catch (e) { /* gone */ } }
-        else if (since >= 10 && !moves) { stage.classList.add("needs-ok"); return; }  // never over a picture that moves
+        else if (since >= 10) {
+          // Never over a picture that moves: the position YouTube reports lags, so it is read twice, 0.8 s apart
+          // (forge: shown at 12.0 s over a picture that had started at 11.2 s).
+          player.watch = setTimeout(function () {
+            if (player.yt !== p || !p.getPlayerState || tvOff() || stage.querySelector(".poster")) return;
+            if (p.getPlayerState() === 1 || pos() > at + 0.05) { last = pos(); check(); return; }
+            if (!tvp || !tvp.okAt) stage.classList.add("needs-ok");
+          }, 800);
+          return;
+        }
         check();
       }, 1000);
     })();
