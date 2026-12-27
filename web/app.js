@@ -1937,7 +1937,8 @@
     if (late && !tvp.slowTo) {
       var other = tvp.started ? null : tvpVersions().filter(function (x) { return x !== tvp.v; })[0], os = other && source(other.src);
       tvp.slowTo = other || "yt";
-      tvp.slow.textContent = other ? t("player_slow", (os.short || os.name) + " · " + langOf(other)) : t(tvp.started ? "player_stutter_leaves" : "player_slow_leaves");
+      // ▲ never ends a line alone, apart from the word it goes with (seen in Arabic: forge, 27 Dec 2026).
+      tvp.slow.textContent = (other ? t("player_slow", (os.short || os.name) + " · " + langOf(other)) : t(tvp.started ? "player_stutter_leaves" : "player_slow_leaves")).replace(/▲ /g, "▲\u00A0");
       tvp.ctl.classList.add("slow");
     } else if (!late && tvp.slowTo) { tvp.slowTo = null; tvp.ctl.classList.remove("slow"); }
     // The keys always reach the app: the shield takes the focus back from wherever it went.
