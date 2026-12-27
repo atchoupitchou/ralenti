@@ -7,6 +7,7 @@ index.html is recomputed. Delete this file and public_only_id.py at the next ful
     python3 web/public_carry.py gb        the Championship's and the Scottish Premiership's
     python3 web/public_carry.py nom       a long league name on two lines in /tv's Settings
     python3 web/public_carry.py jour      the lists by day go by the kick-off
+    python3 web/public_carry.py page      the match page's date goes by the kick-off
 """
 import hashlib
 import re
@@ -55,6 +56,12 @@ EDITS = {
          "    var k = roundLabel(items[0][0]) || dayKey(playedAt(items[0][0]));\n"
          "    return items.filter(function (p) { return (roundLabel(p[0]) || dayKey(playedAt(p[0]))) === k; });"),
         ("var k = roundLabel(p[0]) || dayLabel(p[0].date);", "var k = roundLabel(p[0]) || dayLabel(playedAt(p[0]));"),
+    ],
+    # web-jour-page 55576df4 (forge, 27 Dec 2026): the match page's date and « week of » go by the kick-off too
+    "page": [
+        ("    var d = new Date(m.date * 1000);", "    var d = new Date(playedAt(m) * 1000);"),
+        ("var d = new Date((m.event && m.kickoff || m.date) * 1000), day;  // MMA: the night's day",
+         "var d = new Date(playedAt(m) * 1000), day;  // the day it was played, not the day its first video came out"),
     ],
 }
 
