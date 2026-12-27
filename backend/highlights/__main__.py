@@ -147,7 +147,8 @@ def main(argv=None):
             except Exception as exc:
                 logging.warning("organiser details: %s", exc)
             cur = matches.current_rounds(db)
-            matches.write_current(cur, Path(a.out) / "matches", matches.schedules(db, cur))
+            matches.write_current(cur, Path(a.out) / "matches", matches.schedules(db, cur),
+                                  matches.upcoming_rounds(db, cur))
             if matches.CUP_PAGES:
                 matches.write_cups(matches.cup_ties(db), Path(a.out) / "matches")
             if matches.MMA_PAGES and catalog.MMA_OPEN:

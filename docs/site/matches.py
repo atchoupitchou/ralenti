@@ -1754,13 +1754,16 @@ def with_schedule(games: list[dict], schedule: list[dict]) -> list[dict]:
     have: dict[int, int] = {}
     for g in games:
         have[md(g)] = have.get(md(g), 0) + 1
-    # A round kept has a page (backend kept_rounds): all its games. And a round played after the latest one with a
+    # A round kept has a page (backend kept_rounds): all its games. And a round played after a round with a
     # page is closed, not hidden (the user, 27 Dec 2026): its games are listed without a link while they wait
     # for a second version, the two-versions rule holding their pages back.
-    newest = max((m for m in have if isinstance(m, int)), default=None)
+    # From the oldest round with a page on (forge, 27 Dec 2026: the round listed must not go again when a game of
+    # the next one gets its page first). Not the NBA's nights, which are no rounds.
+    oldest = min((m for m in have if isinstance(m, int)), default=None)
     extra = [dict(g, videos=[]) for g in schedule
              if (md(g), frozenset((g["home"]["key"], g["away"]["key"]))) not in pairs
-             and (have.get(md(g), 0) >= 1 or (newest is not None and isinstance(md(g), int) and md(g) > newest))]
+             and (have.get(md(g), 0) >= 1 or (oldest is not None and isinstance(md(g), int) and md(g) > oldest
+                                              and not (g.get("round") or {}).get("night")))]
     return sorted(games + extra, key=lambda g: g["date"], reverse=True)
 
 
@@ -3779,7 +3782,7 @@ def club_slugs(data: Path) -> None:
     names: dict[str, dict[str, str]] = {}
     for folder in sorted(p for p in data.iterdir() if p.is_dir()):
         league = folder.name
-        for f in ("index.json", "current.json", "schedule.json"):
+        for f in ("index.json", "current.json", "upcoming.json", "schedule.json"):
             if (folder / f).exists():
                 for g in load(folder / f):
                     for side in ("home", "away"):
@@ -4367,6 +4370,10 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
         current = [nations_named(x) for x in load(cur_file)] if cur_file.exists() else []
         sch_file = folder / "schedule.json"
         schedule = [nations_named(x) for x in load(sch_file)] if sch_file.exists() else []
+        # The round after the current one: a round played out is held as current a day more, and each club's
+        # next game is then in the one after.
+        up_file = folder / "upcoming.json"
+        upcoming = [nations_named(x) for x in load(up_file)] if up_file.exists() else []
         has_page = bool((listed and whole_rounds([m for _, m in games])) or current)
         ties = load(folder / "cup.json") if league in CUP.CUPS and (folder / "cup.json").exists() else None
         if league in CUP.CUPS:
@@ -4374,7 +4381,7 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
         # Every game known, for each team's next one: the pages, the round to come, past rounds.
         pages = {m["slug"] for _, m in games}
         pool = {x["slug"]: {**x, "league": league, "page": x["slug"] in pages}
-                for x in [m for _, m in games] + current + schedule if x.get("home", {}).get("key")}
+                for x in [m for _, m in games] + current + upcoming + schedule if x.get("home", {}).get("key")}
         cup_rounds = cup_games([m for _, m in games], ties, league) if ties else {}
         for gs in cup_rounds.values():  # a cup: each club's next tie, drawn or not played yet
             for x in gs:

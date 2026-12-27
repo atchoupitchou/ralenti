@@ -164,3 +164,11 @@ def test_a_round_played_after_the_latest_page_is_listed_closed_not_hidden():
     assert all(x["videos"] == [] for x in listed if x["matchday"] == 23)
     assert not [x for x in listed if x["matchday"] == 21]
     assert list(matches.whole_rounds(listed))[0].endswith("23")
+    # ... and it stays listed when a game of the next round gets its page first (forge, 27 Dec 2026).
+    later = matches.with_schedule(pages + [g(24, "A", "C", [{"id": "p"}, {"id": "q"}])], schedule + [g(24, "A", "C"), g(24, "B", "D")])
+    assert sorted(x["slug"] for x in later if x["matchday"] == 23) == ["23-A-D", "23-B-C"]
+    # The NBA's nights are no rounds: a night without a page is not listed.
+    def night(md, h, a, videos=()):
+        return dict(g(md, h, a, videos), round={"md": md, "night": True})
+    nights = matches.with_schedule([night(22, "A", "B", [{"id": "x"}])], [night(22, "A", "B"), night(23, "C", "D")])
+    assert not [x for x in nights if x["matchday"] == 23]

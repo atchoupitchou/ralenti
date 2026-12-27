@@ -715,6 +715,9 @@ def current_rounds(db: sqlite3.Connection, now: int | None = None) -> dict[str, 
             f"SELECT kickoff FROM games WHERE league=? AND matchday=? {stages}", (league, last["matchday"])))
         usual = [k for k in ks if k - ks[len(ks) // 2] <= ROUND_SPAN]
         held = bool(usual) and now < (usual[-1] // 86400 + 2) * 86400
+        # ... unless the next round has kicked off (two rounds a week): it is the one being played.
+        held = held and not db.execute(f"SELECT 1 FROM games WHERE league=? AND matchday=? AND kickoff <= ? {stages} "
+                                       "LIMIT 1", (league, last["matchday"] + 1, now)).fetchone()
         # A game is left while football-data says so, unless it kicked off over 3 h ago: its status
         # can lag for hours (Wednesday's Champions League games still TIMED on Thursday night).
         left = db.execute(f"SELECT COUNT(*) FROM games WHERE league=? AND matchday=? AND status IN "
@@ -729,6 +732,23 @@ def current_rounds(db: sqlite3.Connection, now: int | None = None) -> dict[str, 
         rows = db.execute("SELECT * FROM games WHERE league=? AND matchday=? AND COALESCE(stage, '')=COALESCE(?, '') "
                           "ORDER BY kickoff, home_name", (league, nxt["matchday"], nxt["stage"])).fetchall()
         out[league] = [_game(league, g, sizes) for g in rows]
+    return out
+
+
+def upcoming_rounds(db: sqlite3.Connection, current: dict[str, list[dict]]) -> dict[str, list[dict]]:
+    """league -> the games of the round after the current one, for each team's next game: a round played out
+    stays the current one until the day after (current_rounds), and its clubs' next game is in the one after
+    (forge, 27 Dec 2026: Charlton and Derby lost their team page while the J23 was held)."""
+    sizes = tier_sizes(db)
+    out: dict[str, list[dict]] = {}
+    for league, games in current.items():
+        md = games[0].get("matchday") if games else None
+        if league == "nba" or not isinstance(md, int):  # the NBA's nights are no rounds
+            continue
+        rows = db.execute("SELECT * FROM games WHERE league=? AND matchday=? AND COALESCE(stage, 'REGULAR_SEASON') "
+                          "IN ('REGULAR_SEASON', 'LEAGUE_STAGE') ORDER BY kickoff, home_name", (league, md + 1)).fetchall()
+        if rows:
+            out[league] = [_game(league, g, sizes) for g in rows]
     return out
 
 
@@ -882,7 +902,8 @@ def write_cups(ties: dict[str, list[dict]], out: str | Path) -> None:
 
 
 def write_current(current: dict[str, list[dict]], out: str | Path,
-                  schedule: dict[str, list[dict]] | None = None) -> None:
+                  schedule: dict[str, list[dict]] | None = None,
+                  upcoming: dict[str, list[dict]] | None = None) -> None:
     """out/<league>/current.json: the round being played (see current_rounds); schedule.json: the
     rounds before it (see schedules)."""
     for league, games in current.items():
@@ -893,6 +914,10 @@ def write_current(current: dict[str, list[dict]], out: str | Path,
         d = Path(out) / league
         d.mkdir(parents=True, exist_ok=True)
         (d / "schedule.json").write_text(json.dumps(games, ensure_ascii=False, indent=1))
+    for league, games in (upcoming or {}).items():  # the round after (upcoming_rounds)
+        d = Path(out) / league
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "upcoming.json").write_text(json.dumps(games, ensure_ascii=False, indent=1))
 
 
 def write_pages(pages: dict[str, list[dict]], out: str | Path) -> int:
@@ -903,7 +928,7 @@ def write_pages(pages: dict[str, list[dict]], out: str | Path) -> int:
         d = out / league
         d.mkdir(parents=True, exist_ok=True)
         for old in d.glob("*.json"):  # a game whose videos all vanished loses its page
-            if old.name in ("current.json", "schedule.json", "cup.json", "mma.json"):
+            if old.name in ("current.json", "schedule.json", "upcoming.json", "cup.json", "mma.json"):
                 continue
             old.unlink()
         for p in items:

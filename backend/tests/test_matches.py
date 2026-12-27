@@ -105,6 +105,12 @@ def test_a_round_played_out_stays_current_until_the_day_after_its_last_game(tmp_
     assert day(sat + 23 * 3600) == {23}                 # Saturday night, all played
     assert day(sat + 86400 + 23 * 3600) == {23}         # Sunday: the day after
     assert day(sat + 2 * 86400 + 3600) == {24}          # Monday: closed, the game put off does not hold it
+    # The clubs' next game while the round is held: the round after, for the team pages.
+    cur = matches.current_rounds(db, sat + 86400 + 23 * 3600)
+    assert [g["matchday"] for g in matches.upcoming_rounds(db, {"championship": cur["championship"]})["championship"]] == [24]
+    # Two rounds a week: the next one kicks off the day after, and is the one being played.
+    db.execute("UPDATE fd_matches SET kickoff=? WHERE id=5", (sat + 86400 + 20 * 3600,))
+    assert day(sat + 86400 + 21 * 3600) == {24}
 
 
 def test_facts_only_what_is_sure(tmp_path):
