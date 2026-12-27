@@ -94,6 +94,9 @@ data class Match(
     val event: Event? = null,  // MMA: the night, and for a bout its place on the card
     val note: Int = 0,  // how lively the game was, 0 to 3, never its score: ranks the end screen's « À ne pas rater »
 ) {
+    /** When the game was played: its kick-off, or the first video's date when the feed has none. A channel that posts
+     *  after midnight (the EFL, about 1 a.m.) must not move a Saturday game to Sunday in the lists by day. */
+    val playedAt: Long get() = kickoff ?: date
     /** MMA: the night's own entry, its videos of the whole night (« La soirée »): one name, no opponent. */
     val isNight: Boolean get() = event?.night == true
 

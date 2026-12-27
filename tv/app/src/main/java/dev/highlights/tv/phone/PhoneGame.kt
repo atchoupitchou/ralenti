@@ -246,7 +246,7 @@ private fun PhoneEnd(m: Match, rows: List<dev.highlights.tv.ui.EndRow>, counting
             Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(stringResource(if (sameDay) R.string.end_same_day else R.string.end_not_to_miss).uppercase(), color = Accent,
                     fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                Text("· " + if (sameDay) ctx.dayLabel(m.date) else stringResource(R.string.end_most_watched_h), color = Muted, fontSize = 12.sp)
+                Text("· " + if (sameDay) ctx.dayLabel(m.playedAt) else stringResource(R.string.end_most_watched_h), color = Muted, fontSize = 12.sp)
             }
             LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 items(cards, key = { it.match.id }) { card ->
