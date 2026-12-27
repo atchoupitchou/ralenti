@@ -205,7 +205,7 @@ LEAGUES = {
     "ligaportugal": ("Liga Portugal", "la "), "brasileirao": ("Brasileirão", "le "),
     "ucl": ("Ligue des champions", "la "), "uel": ("Ligue Europa", "la "), "uecl": ("Ligue Conférence", "la "),
     "unl": ("Ligue des nations", "la "), "superlig": ("Süper Lig", "la "), "mls": ("MLS", "la "),
-    "saudi": ("Saudi Pro League", "la "), "j1": ("J1 League", "la "), "idsl": ("BRI Super League", "la "), "nba": ("NBA", "la "),
+    "saudi": ("Saudi Pro League", "la "), "j1": ("J1 League", "la "), "idsl": ("BRI Super League", "la "), "championship": ("Championship", "le "), "nba": ("NBA", "la "),
     **CUP.FR_NAMES,
 }
 # Where each competition's scores come from (backend/highlights/matches.py): a match is published only with one of these,
@@ -478,7 +478,7 @@ def kickoff(iso: str) -> str:
 STADIUM_TZ = {"ligue1": "Europe/Paris", "epl": "Europe/London", "laliga": "Europe/Madrid", "seriea": "Europe/Rome",
               "bundesliga": "Europe/Berlin", "eredivisie": "Europe/Amsterdam", "ligaportugal": "Europe/Lisbon",
               "brasileirao": "America/Sao_Paulo", "proleague": "Europe/Brussels", "superlig": "Europe/Istanbul",
-              "gsl": "Europe/Athens", "saudi": "Asia/Riyadh", "j1": "Asia/Tokyo", "idsl": "Asia/Jakarta", "cdf": "Europe/Paris",
+              "gsl": "Europe/Athens", "saudi": "Asia/Riyadh", "j1": "Asia/Tokyo", "idsl": "Asia/Jakarta", "championship": "Europe/London", "cdf": "Europe/Paris",
               "facup": "Europe/London", "carabao": "Europe/London", "copadelrey": "Europe/Madrid", "coppaitalia": "Europe/Rome",
               "pokal": "Europe/Berlin"}  # MLS: several zones, none
 TZ_TEXTS = {  # the time shown: the reader's, the stadium's; then the buttons' labels
@@ -3065,7 +3065,7 @@ BADGES = {"ligue1": ("L1", "#091C3E", "France"), "epl": ("PL", "#3D195B", "Angle
           "ucl": ("UCL", "#0A1F5C", "Europe"), "uel": ("UEL", "#F26B1D", "Europe"),
           "uecl": ("ECL", "#16A34A", "Europe"), "unl": ("UNL", "#1E3A8A", "Sélections"),
           "superlig": ("SL", "#E30A17", "Turquie"), "mls": ("MLS", "#001F5B", "États-Unis"),
-          "saudi": ("SPL", "#00843D", "Arabie saoudite"), "j1": ("J1", "#E60012", "Japon"), "idsl": ("BRI", "#C8102E", "Indonésie"),
+          "saudi": ("SPL", "#00843D", "Arabie saoudite"), "j1": ("J1", "#E60012", "Japon"), "idsl": ("BRI", "#C8102E", "Indonésie"), "championship": ("CHA", "#1F2A5C", "Angleterre"),
           "nba": ("NBA", "#1D428A", "États-Unis"),
           "ufc": ("UFC", "#D20A0A", "MMA"), "pfl": ("PFL", "#1565C0", "MMA"), "oktagon": ("OKT", "#F2A900", "MMA"),
           "cagewarriors": ("CW", "#8B1E2D", "MMA"),
@@ -3426,14 +3426,18 @@ LEAGUE_ETA: dict[str, dict] = {}  # league -> the round to come's games and when
 DOTS = {"ligue1": "#DAE025", "epl": "#A35CFF", "laliga": "#FF4B44", "seriea": "#2FA4E7", "bundesliga": "#E8353F",
         "eredivisie": "#FF7A1A", "ligaportugal": "#3FA34D", "brasileirao": "#2BC46B", "ucl": "#5B7BFF",
         "uel": "#F68E1F", "uecl": "#22C55E", "unl": "#6F8CFF", "superlig": "#FF4A55", "mls": "#4F7DFF",
-        "saudi": "#2FBF71", "j1": "#FF4D5E", "idsl": "#FF5A66", "nba": "#C9082A", "cdf": "#7FA2FF", "facup": "#FF6B7F",
+        "saudi": "#2FBF71", "j1": "#FF4D5E", "idsl": "#FF5A66", "championship": "#8C9BFF", "nba": "#C9082A", "cdf": "#7FA2FF", "facup": "#FF6B7F",
         "carabao": "#39D98A", "copadelrey": "#FF8A7A", "coppaitalia": "#4FD1A5", "pokal": "#8FE06A"}
-ORDER = ["ligue1", "epl", "laliga", "seriea", "bundesliga", "eredivisie", "ligaportugal", "superlig", "brasileirao", "mls",
+ORDER = ["ligue1", "epl", "championship", "laliga", "seriea", "bundesliga", "eredivisie", "ligaportugal", "superlig", "brasileirao", "mls",
          "saudi", "j1", "idsl", "ucl", "uel", "uecl", "unl", "cdf", "facup", "carabao", "copadelrey", "coppaitalia", "pokal", "nba"]
 
 
 def team_id(league: str, key: str) -> str:
-    """One key per club: « ligue1:OM » in Ligue 1 as in the European cups."""
+    """One key per club: « ligue1:OM » in Ligue 1 as in the European cups. A Championship club that the Premier
+    League's table holds too (the English cups name it « epl:BUR ») keeps that key: one page for its league
+    games and its cup ties."""
+    if league == "championship" and ":" not in key and key in SHARED_WITH_EPL:
+        return f"epl:{key}"
     return key if ":" in key else f"{league}:{key}"
 
 
@@ -3755,6 +3759,8 @@ def team_pages(out: Path, urls: list) -> int:
 
 
 TEAM_IMAGES: dict[str, tuple | None] = {}
+from highlights.teams import TEAMS as _APP_TEAMS  # noqa: E402
+SHARED_WITH_EPL = {k for k, v in _APP_TEAMS["championship"].items() if _APP_TEAMS["epl"].get(k, ("",))[0] == v[0]}
 CLUB_SLUG: dict[str, str] = {}  # club key (« ligue1:OM ») -> its page's slug, from every league's games (club_slugs)
 
 

@@ -142,3 +142,8 @@ def test_a_hub_says_no_channel_only_when_the_catalog_follows_none_in_that_langua
     assert matches.followed("bundesliga", "de") and matches.followed("idsl", "id")
     assert not matches.followed("idsl", "fr") and not matches.followed("j1", "fr")
     assert all("no_channel" in t for t in matches.TEXTS.values())
+
+
+def test_a_championship_club_of_the_premier_league_s_table_keeps_one_page():
+    assert matches.team_id("championship", "BUR") == "epl:BUR" == matches.team_id("carabao", "epl:BUR")
+    assert matches.team_id("championship", "BLA") == "championship:BLA"

@@ -16,7 +16,7 @@ import urllib.request
 from .crawl import UA
 
 # fixturedownload.com/feed/json/<slug>-<season's first year>: clubs, kickoff in UTC, score. Not the Brasileirão.
-FIXTUREDOWNLOAD = {"epl": "epl", "ligue1": "ligue-1", "laliga": "la-liga", "seriea": "serie-a", "bundesliga": "bundesliga",
+FIXTUREDOWNLOAD = {"epl": "epl", "championship": "championship", "ligue1": "ligue-1", "laliga": "la-liga", "seriea": "serie-a", "bundesliga": "bundesliga",
                    "eredivisie": "eredivisie", "ligaportugal": "primeira-liga", "ucl": "champions-league"}
 # The competitions read at UEFA (ext_matches) take the same second source (scope, 21 Dec 2026; the user keeps UEFA:
 # « on garde l'UEFA tant qu'on en fait un usage "fair" »): a crossing, and a fallback if UEFA closes

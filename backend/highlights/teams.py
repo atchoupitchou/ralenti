@@ -619,6 +619,27 @@ TEAMS["vleague"] = {
     "CAS": ("Công An TP.HCM", ["cong an tp hcm", "cong an tp ho chi minh", "ca tp ho chi minh", "ca tp hcm",
                                "clb cong an tp hcm"]),
 }
+# England's Championship 2026/27 (24 clubs). Ten of them are in the Premier League's table too, which the English
+# cups read (« epl:BUR »): same keys, same names, so that a club keeps one page (docs/site/matches.py, team_id).
+# The others carry Wikipedia's name, as the cups write them (« Blackburn Rovers »).
+TEAMS["championship"] = {
+    **{k: (TEAMS["epl"][k][0], [a for a in TEAMS["epl"][k][1] if a.isascii()])
+       for k in ("BUR", "WOL", "WHU", "NOR", "WBA", "SOU", "MID", "WAT", "SHU", "WRE")},
+    "BLA": ("Blackburn Rovers", ["blackburn rovers", "blackburn"]),
+    "BOL": ("Bolton Wanderers", ["bolton wanderers", "bolton"]),
+    "QPR": ("Queens Park Rangers", ["queens park rangers", "qpr"]),
+    "STK": ("Stoke City", ["stoke city", "stoke"]),
+    "SWA": ("Swansea City", ["swansea city", "swansea"]),
+    "POR": ("Portsmouth", ["portsmouth"]),
+    "BIR": ("Birmingham City", ["birmingham city", "birmingham"]),
+    "DER": ("Derby County", ["derby county"]),  # never « derby » alone: half the world's titles say it
+    "CHA": ("Charlton Athletic", ["charlton athletic", "charlton"]),
+    "MIL": ("Millwall", ["millwall"]),
+    "BRI": ("Bristol City", ["bristol city"]),
+    "CAR": ("Cardiff City", ["cardiff city", "cardiff"]),
+    "PNE": ("Preston North End", ["preston north end", "preston ne", "preston"]),
+    "LIN": ("Lincoln City", ["lincoln city", "lincoln"]),
+}
 # Indonesia's Super League 2026/27 (18 clubs), keys as English Wikipedia's results grid; the names as ileague.id,
 # Liga1Match and Indosiar write them (« PERSIB », « Persib Bandung », « PSIM Jogja », « PERSITA »).
 TEAMS["idsl"] = {

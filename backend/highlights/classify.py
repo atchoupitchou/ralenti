@@ -79,6 +79,7 @@ LEAGUE_KEYWORDS = {
     "bundesliga": ["bundesliga", "บุนเดสลีกา"],
     "ligue1": ["ligue 1", "ligue1", "ลีกเอิง", "ลีก เอิง"],
     "eredivisie": ["eredivisie", "เอเรดิวิซี"],
+    "championship": ["sky bet championship", "efl championship", "skybetchampionship"],
     "ligaportugal": ["liga portugal", "liga nos", "liga betclic", "i liga", "primeira liga"],
     "saudi": ["saudi pro league", "roshn saudi league", "spl", "دوري روشن", "الدوري السعودي"],
     "proleague": ["jupiler pro league"],  # not "pro league": the Saudi one too
@@ -119,7 +120,7 @@ _LEAGUE_KW_RE = {lg: _phrase_re(kws) for lg, kws in LEAGUE_KEYWORDS.items()}
 # Their clubs share names with football clubs (Strasbourg, Real Madrid...): such a league counts
 # only if the title names it, or on a channel dedicated to it. When the title names it, no
 # other league can claim the game ("Strasbourg - Lyon-Villeurbanne | Betclic Élite" is basket).
-KEYWORD_ONLY = {"brasileirao", "betclicelite", "euroleague", "top14", "sixnations", "nationschamp", "championscup", "challengecup"}
+KEYWORD_ONLY = {"championship", "brasileirao", "betclicelite", "euroleague", "top14", "sixnations", "nationschamp", "championscup", "challengecup"}
 SPORT = {lg["key"]: lg["sport"] for lg in LEAGUES}
 _BASKETBALL = {k for k, sp in SPORT.items() if sp == "basketball"}
 _RUGBY = {k for k, sp in SPORT.items() if sp == "rugby"}
@@ -236,6 +237,8 @@ _REJECT_RE = _phrase_re(_REJECTS + _CUP_TERMS)
 _RUGBY_REJECT_RE = _phrase_re([r for r in _REJECTS if r not in ("championship", "champions cup", "challenge cup")])
 # « دوري ابطال », « ابطال اوروبا » keep the Saudi league's channel clear of the cups; in a title that names the
 # Champions League whole (« دوري ابطال اوروبا », names.json) they are its own name.
+# The Championship read on the EFL's channel (Source.also): « EFL » and its own name are no other competition there
+_EFL_REJECT_RE = _phrase_re([r for r in _REJECTS + _CUP_TERMS if r not in ("efl", "championship", "skybetchampionship")])
 _CUP_REJECT_RE = _phrase_re([r for r in _REJECTS if r not in set(_CUP_TERMS) | {"دوري ابطال", "ابطال اوروبا"}] + _NOT_UEFA)
 
 # Checked on the title only: Brazilian channels name these in every description.
@@ -776,7 +779,8 @@ def _classify(title: str, source: Source, *, duration: int | None = None,
     rugby = any(_LEAGUE_KW_RE[lg].search(norm) for lg in _RUGBY) or \
         (len(source.leagues) == 1 and source.leagues[0] in _RUGBY)
     cup = None if rugby else detect_cup(norm)
-    reject = _RUGBY_REJECT_RE if rugby else _CUP_REJECT_RE if cup else _REJECT_RE
+    reject = _RUGBY_REJECT_RE if rugby else _CUP_REJECT_RE if cup else \
+        _EFL_REJECT_RE if source.leagues == ("championship",) else _REJECT_RE
     if reject.search(norm) or _TITLE_REJECT_RE.search(norm):
         return None
     # The first line of the description often names the competition.

@@ -758,3 +758,24 @@ def test_indonesia_s_super_league_on_its_own_channel_and_its_broadcaster():
                   "PSS Sleman vs Persija - Line Up & Kick Off | BRI Super League 2026/27",
                   "Kenzo Selamatkan Mutiara dari Pernikahan Paksa?! | Merangkai Kisah Indah - Episode 528"):
         assert classify(title, tv, duration=165) is None, title
+
+
+def test_the_championship_is_read_on_the_efl_s_channel_after_the_cup():
+    from dataclasses import replace
+    efl = S["efl"]
+    assert efl.also == ("championship",) and classify("Bolton Wanderers v Burnley Highlights", efl, duration=150).league == "carabao"
+    league = replace(efl, leagues=efl.also)  # build._classified_videos' second reading, when no tie of the cup fits
+    for title, teams in (("Bolton Wanderers v Burnley Highlights", ("BOL", "BUR")),
+                         ("TOP SCORING TEAMS! | West Ham v Norwich City extended highlights", ("WHU", "NOR")),
+                         ("Preston North End v QPR Highlights | Sky Bet Championship", ("PNE", "QPR"))):
+        got = classify(title, league, duration=150)
+        assert got and (got.league, got.teams) == ("championship", teams), title
+    for title in ("Wycombe Wanderers v Reading Highlights",  # League One: none of the 24
+                  "Luton Town v Stockport County Highlights | Sky Bet League One",
+                  "Fleetwood Town v Everton Highlights"):
+        assert classify(title, league, duration=150) is None, title
+    # two Premier League clubs in the cup: never a Championship game (build keeps the leagues of « also » only)
+    got = classify("Crystal Palace v Sunderland Highlights", league, duration=150)
+    assert got is None or got.league != "championship"
+    # « derby » alone names no club
+    assert classify("HIGHLIGHTS: CÔNG AN HÀ NỘI - HÀ NỘI | DERBY THỦ ĐÔ", S["fptbongdaviet"], duration=400).league == "vleague"

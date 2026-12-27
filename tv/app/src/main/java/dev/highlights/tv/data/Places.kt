@@ -9,6 +9,7 @@ private const val ENGLAND = "🏴󠁧󠁢󠁥󠁮󠁧󠁿"
 
 private val PLACES = mapOf(
     "epl" to Place(Continent.Europe, ENGLAND),
+    "championship" to Place(Continent.Europe, ENGLAND),
     "laliga" to Place(Continent.Europe, flag("ES")),
     "seriea" to Place(Continent.Europe, flag("IT")),
     "bundesliga" to Place(Continent.Europe, flag("DE")),

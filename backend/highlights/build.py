@@ -68,6 +68,11 @@ def _classified_videos(db: sqlite3.Connection, since: int):
                 ties = cups.index(db)
             teams = cups.resolve(ties.get(c.league, []), r["title"], r["published"], both=c.stage == "BOTH", cup=c.league)
             c = dataclasses.replace(c, teams=teams, stage=None) if teams else None
+            if c is None and src.also:  # no tie of the cup: a game of the channel's league (the EFL's Championship)
+                c = classify(r["title"], dataclasses.replace(src, leagues=src.also),
+                             duration=r["duration"] if r["enriched"] else None, audio_lang=r["audio_lang"],
+                             published=datetime.fromtimestamp(r["published"], timezone.utc), description=r["description"])
+                c = c if c and c.league in src.also else None
         elif c and c.league in mma.LEAGUES:
             # MMA: the cards say which bout the title names, or which night for a video of the whole night;
             # a channel that follows two leagues (RMC Sport: the UFC and the PFL) is tried on each.
@@ -115,7 +120,8 @@ BEFORE = "start"
 # match pages (fd_matches): the titles alone made 18 games that never were there — basketball's Liga Endesa taken
 # for LaLiga, Liga Portugal 2, archives of « 10 años de goles », a cup game filed in the league (scope's
 # 2026-12-20-bilan-mode-index.md; the user: « oui, publie »).
-FD_INDEX = {"ligue1", "epl", "laliga", "seriea", "bundesliga", "eredivisie", "ligaportugal", "brasileirao", "ucl"}
+FD_INDEX = {"ligue1", "epl", "laliga", "seriea", "bundesliga", "eredivisie", "ligaportugal", "brasileirao", "ucl",
+            "championship"}
 MMA = set(mma.LEAGUES)  # fighters and nights, from the cards (mma.py)
 MMA_DAYS = 45  # the nights the feed keeps (a league holds one to four a month)
 TENNIS = {"ao"}  # players, not clubs: the draws give their names (schedules.ao), the titles spell them their way

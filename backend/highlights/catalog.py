@@ -33,6 +33,9 @@ LEAGUES = [
     {"key": "bundesliga", "name": "Bundesliga", "sport": "football", "color": "#D20515"},
     {"key": "ligue1", "name": "Ligue 1", "sport": "football", "color": "#091C3E"},
     {"key": "eredivisie", "name": "Eredivisie", "sport": "football", "color": "#E4002B"},
+    # England's second division (the user, 27 Dec 2026, to scope: « 1. ok, c'est parti. »): the EFL's own channel,
+    # read for the Carabao Cup already; its games at football-data.org (ELC).
+    {"key": "championship", "name": "Championship", "sport": "football", "color": "#1F2A5C"},
     {"key": "ligaportugal", "name": "Liga Portugal", "sport": "football", "color": "#0A2240"},
     {"key": "saudi", "name": "Saudi Pro League", "sport": "football", "color": "#00843D"},
     {"key": "superlig", "name": "Süper Lig", "sport": "football", "color": "#E30A17"},
@@ -109,7 +112,7 @@ _NA_HOME = [k for k in ("nfl", "nba", "nhl", "mls") if NORTH_AMERICA_OPEN or k n
 # With it, the country's cup (the user, 19 Dec 2026: « oui pour l'arbre et la coupe de son pays par défaut »): the
 # other cups, and the Carabao Cup, stay in « + Ajouter des ligues ».
 HOME_LEAGUES = {
-    "GB": ["epl", "facup"], "ES": ["laliga", "copadelrey"], "IT": ["seriea", "coppaitalia"],
+    "GB": ["epl", "facup", "championship"], "ES": ["laliga", "copadelrey"], "IT": ["seriea", "coppaitalia"],
     "DE": ["bundesliga", "pokal"], "FR": ["ligue1", "cdf"],
     "TH": ["thaileague"], "VN": ["vleague"], "ID": ["idsl"], "MX": ["ligamx"],
     # The NHL and the NFL as the NBA (the user, 20 Dec 2026, to UX's second question: « Oui. »), once they are open.
@@ -162,6 +165,8 @@ class Source:
     # title_must alone says the video is a game's summary: the channel posts nothing else in that shape, and
     # spells the word loosely or leaves it out (Liga1Match: « Higlight », « Mini Match », « A vs B | Pekan 15 »).
     summary_by_title: bool = False
+    # Leagues tried when the video is nothing of the channel's own (the EFL: the cup first, then the Championship)
+    also: tuple = field(default_factory=tuple)
     # A channel posting each game in several languages: a word of the title gives the language,
     # before YouTube's audio language (often "en", whatever is spoken). {"samenvatting": "nl"}
     title_langs: dict = field(default_factory=dict)
@@ -234,7 +239,9 @@ SOURCES = [
     # The EFL's titles do not name the cup (« Fleetwood Town v Everton Highlights »), and it posts its three
     # leagues too: a video joins a Carabao Cup tie only when both its clubs play it that week.
     Source("facup", "The Emirates FA Cup", "UCChcWqwYXCEs657MQ00qVWA", "en", "INT", ("facup",), True),
-    Source("efl", "EFL", "UCCmo_NIuQR5eU4AvBa6sEQQ", "en", "INT", ("carabao",), True),
+    # A video that is no tie of the cup is then read as a Championship game (also): both clubs among its 24, and a
+    # fixture of the league that week (build.FD_INDEX) — League One's and League Two's games fit neither.
+    Source("efl", "EFL", "UCCmo_NIuQR5eU4AvBa6sEQQ", "en", "INT", ("carabao",), True, also=("championship",)),
     Source("rfef", "RFEF", "UCQBxzdEPXjy05MtpfbdtMxQ", "es", "INT", ("copadelrey",), True),
     # The cups' domestic and foreign broadcasters (the user, 19 Dec 2026: « de leur diffuseur domestique, mais
     # également des diffuseurs étrangers »; scope's table in perimetre/AJOUTS.md). The DFB's and France TV's
