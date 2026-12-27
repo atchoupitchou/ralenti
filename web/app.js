@@ -647,7 +647,7 @@
     if (cup) return cup;
     if (r.md) return mdLabel(m, r.md);
     if (r.week) return t("round_week", r.week);
-    var d = new Date(m.date * 1000);
+    var d = new Date(playedAt(m) * 1000);
     d.setDate(d.getDate() - (d.getDay() + 5) % 7);
     // "1er décembre" in French on the first of the month, as the Android app writes it.
     var dm = UI === "fr" && d.getDate() === 1 ? "1er " + d.toLocaleDateString(LOC, { month: "long" })
@@ -1531,7 +1531,7 @@
       bd.appendChild(img);
     }
     bd.appendChild(el("div", { class: "shade" }));
-    var d = new Date((m.event && m.kickoff || m.date) * 1000), day;  // MMA: the night's day
+    var d = new Date(playedAt(m) * 1000), day;  // the day it was played, not the day its first video came out
     try { day = d.toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long", year: "numeric" }); } catch (e) { day = d.toDateString(); }
     var head = el("div", { class: "tvm-head" }, bd,
       el("div", { class: "tvm-id" },
