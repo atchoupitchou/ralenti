@@ -774,7 +774,9 @@ html.tv .tvsrc-row.focusable:focus { background: var(--panel2); box-shadow: 0 0 
 .tvp-next .prog { width: calc(320 * var(--dp)); height: calc(5 * var(--dp)); border-radius: 3px; background: rgba(255,255,255,.2); margin-top: calc(18 * var(--dp)); overflow: hidden; }
 .tvp-next .prog i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 1s linear; }
 .tvp-ctl { position: absolute; left: 0; right: 0; bottom: calc(96 * var(--dp)); z-index: 3; pointer-events: none; opacity: 0; transition: opacity .3s;
-  background: linear-gradient(transparent, rgba(0,0,0,.7) 45%, rgba(0,0,0,.7) 80%, transparent); padding: calc(40 * var(--dp)) calc(48 * var(--dp)) calc(18 * var(--dp));
+  /* Dark enough under the title, the pills and the help line for a white thumbnail (« MATCH HIGHLIGHTS »: UX, 27 Dec
+     2026), down to the band's foot; our band only, nothing of YouTube's is touched. */
+  background: linear-gradient(transparent, rgba(0,0,0,.86) 30%, rgba(0,0,0,.86)); padding: calc(40 * var(--dp)) calc(48 * var(--dp)) calc(18 * var(--dp));
   display: flex; flex-direction: column; gap: calc(10 * var(--dp)); }
 .tvp-ctl.show { opacity: 1; }
 .tvp-ctl .row { display: flex; align-items: center; gap: calc(12 * var(--dp)); }
