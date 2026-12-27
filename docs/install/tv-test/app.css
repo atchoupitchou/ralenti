@@ -648,6 +648,8 @@ html.tv .tvs-leagues .glink.focusable:focus { box-shadow: 0 0 0 calc(3 * var(--d
 .tvs-leagues .ltile .rk { width: calc(15 * var(--dp)); height: calc(15 * var(--dp)); margin-top: calc(-7.5 * var(--dp)); right: calc(5 * var(--dp));
   font-size: calc(9 * var(--dp)); line-height: calc(15 * var(--dp)); }
 html.tv .tvs-leagues .ltile.focusable:focus { transform: scale(1.05); }
+/* A long name (« Scottish Premiership », « Nations Championship ») in a /tv tile: a little smaller, never cut. */
+.tvs-leagues .ltile .nm.long { font-size: .9em; letter-spacing: -.01em; }
 /* The home rows in order: chips; the held one green with its arrows. */
 .tvs-order { display: flex; flex-wrap: wrap; gap: calc(10 * var(--dp)); }
 .tvs-ord { display: flex; align-items: center; gap: calc(8 * var(--dp)); background: var(--panel); color: var(--ink); border: 0;
