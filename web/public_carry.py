@@ -4,6 +4,7 @@ two-line player, « version remplacée »; see public_only_id.py). Each edit mus
 index.html is recomputed. Delete this file and public_only_id.py at the next full public build.
 
     python3 web/public_carry.py idsl      the Indonesian Super League's place, short code and home country
+    python3 web/public_carry.py gb        the Championship's and the Scottish Premiership's
 """
 import hashlib
 import re
@@ -17,6 +18,12 @@ EDITS = {
         ('VN: ["vleague"], ', 'VN: ["vleague"], ID: ["idsl"], '),
         ('vleague: "VL", ', 'vleague: "VL", idsl: "BRI", '),
         ('vleague: ["asia", "VN"], ', 'vleague: ["asia", "VN"], idsl: ["asia", "ID"], '),
+    ],
+    # web-gb 327c6071 and 5aede0b6 (android's choices, 27 Dec 2026): the Championship and the Scottish Premiership
+    "gb": [
+        ('GB: ["epl", "facup"]', 'GB: ["epl", "facup", "championship", "scotprem"]'),
+        ('gsl: "GSL", ', 'gsl: "GSL", championship: "CHA", scotprem: "SCO", '),
+        ('epl: ["europe", "GB-ENG"], ', 'epl: ["europe", "GB-ENG"], championship: ["europe", "GB-ENG"], scotprem: ["europe", "GB-SCT"], '),
     ],
 }
 
