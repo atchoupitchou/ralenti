@@ -1829,8 +1829,11 @@
         tvp.list.appendChild(el("div", { class: (it.cur ? "cur" : "") + (from + i === tvp.sel ? " f" : "") }, (it.cur ? "✓ " : "") + it.text, it.side ? el("span", null, it.side) : null));
       });
       if (on) {
-        if (RTL) { tvp.list.style.left = "auto"; tvp.list.style.right = (tvp.ctl.clientWidth - on.offsetLeft - on.offsetWidth) + "px"; }
-        else tvp.list.style.left = on.offsetLeft + "px";
+        // Under its pill, but never near the screen's centre, where YouTube puts its play button: the list's inner edge
+        // stays 60 px (at 1920) short of it (UX, 27 Dec 2026: a wide first pill pushed the speed list onto the button).
+        var W = tvp.ctl.clientWidth, most = Math.max(0, W * 0.46875 - (tvp.list.offsetWidth || W * 0.27));
+        if (RTL) { tvp.list.style.left = "auto"; tvp.list.style.right = Math.min(W - on.offsetLeft - on.offsetWidth, most) + "px"; }
+        else tvp.list.style.left = Math.min(on.offsetLeft, most) + "px";
       }
     }
     tvpHelp();
