@@ -6,6 +6,7 @@ index.html is recomputed. Delete this file and public_only_id.py at the next ful
     python3 web/public_carry.py idsl      the Indonesian Super League's place, short code and home country
     python3 web/public_carry.py gb        the Championship's and the Scottish Premiership's
     python3 web/public_carry.py nom       a long league name on two lines in /tv's Settings
+    python3 web/public_carry.py jour      the lists by day go by the kick-off
 """
 import hashlib
 import re
@@ -35,6 +36,25 @@ EDITS = {
          '/* A long name (« Scottish Premiership », « Nations Championship ») in a /tv tile: on two lines at the same size, as in\n'
          "   /web's Settings, never cut (UX, 27 Dec 2026). */\n"
          '.tvs-leagues .ltile .nm.long { white-space: normal; line-height: 1; }\n'),
+    ],
+    # web-lecteur-depart 591867a0 (UX, 27 Dec 2026): the lists by day go by the kick-off, not by the first video's date
+    "jour": [
+        ("  function dayKey(epoch) {",
+         "  /** When a game was played: its kick-off, else the day its first video came out. The lists by day go by it: a channel\n"
+         "   *  that posts at 1 a.m. put Saturday's games under « Today » on Sunday (UX, 27 Dec 2026). */\n"
+         "  function playedAt(m) { return m.kickoff || m.date; }\n"
+         "  function dayKey(epoch) {"),
+        ("    feed.matches.slice().sort(function (a, b) { return b.date - a.date; }).forEach(function (m) {\n"
+         "      if (homeFilter.league ? m.league !== homeFilter.league : prefs.leagues.indexOf(m.league) < 0) return;",
+         "    feed.matches.slice().sort(function (a, b) { return playedAt(b) - playedAt(a); }).forEach(function (m) {\n"
+         "      if (homeFilter.league ? m.league !== homeFilter.league : prefs.leagues.indexOf(m.league) < 0) return;"),
+        ("var k = homeFilter.league ? roundLabel(m) : dayKey(m.date);", "var k = homeFilter.league ? roundLabel(m) : dayKey(playedAt(m));"),
+        ("homeFilter.league ? k : dayLabel(byDay[k][0][0].date)", "homeFilter.league ? k : dayLabel(playedAt(byDay[k][0][0]))"),
+        ("    var k = roundLabel(items[0][0]) || dayKey(items[0][0].date);\n"
+         "    return items.filter(function (p) { return (roundLabel(p[0]) || dayKey(p[0].date)) === k; });",
+         "    var k = roundLabel(items[0][0]) || dayKey(playedAt(items[0][0]));\n"
+         "    return items.filter(function (p) { return (roundLabel(p[0]) || dayKey(playedAt(p[0]))) === k; });"),
+        ("var k = roundLabel(p[0]) || dayLabel(p[0].date);", "var k = roundLabel(p[0]) || dayLabel(playedAt(p[0]));"),
     ],
 }
 
