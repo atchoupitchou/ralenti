@@ -2,6 +2,31 @@
  "_comment": "Ralenti's changelog: one entry per public version (x.y), newest first; its fixes (x.y.z) are listed in releases and told in its notes. The first paragraph is what the update screen shows. The feed workflow publishes it as ralenti.app/changelog.json and takes version.json's notes from it. A fix with something to tell has its own short notes under fixes (x.y.z → language → text): the update screen shows them instead of the x.y's.",
  "versions": [
   {
+   "version": "0.29",
+   "releases": [
+    "0.29.0"
+   ],
+   "date": "2026-12-26",
+   "notes": {
+    "fr": "Ralenti parle l’indonésien (Bahasa Indonesia) : l’appli, le site et les pages de match. La langue se choisit dans les Réglages.",
+    "en": "Ralenti now speaks Indonesian (Bahasa Indonesia): the app, the site and the match pages. Pick your language in Settings.",
+    "de": "Ralenti spricht jetzt Indonesisch (Bahasa Indonesia): die App, die Website und die Spielseiten. Die Sprache wählst du in den Einstellungen.",
+    "es": "Ralenti ya habla indonesio (Bahasa Indonesia): la app, el sitio y las páginas de partido. El idioma se elige en Ajustes.",
+    "it": "Ralenti ora parla l'indonesiano (Bahasa Indonesia): l'app, il sito e le pagine delle partite. La lingua si sceglie nelle Impostazioni.",
+    "pt": "O Ralenti já fala indonésio (Bahasa Indonesia): a app, o site e as páginas dos jogos. O idioma escolhe-se nas Definições.",
+    "pt-BR": "O Ralenti agora fala indonésio (Bahasa Indonesia): o app, o site e as páginas dos jogos. Escolha o idioma nas Configurações.",
+    "nl": "Ralenti spreekt nu Indonesisch (Bahasa Indonesia): de app, de site en de wedstrijdpagina's. Je kiest je taal in Instellingen.",
+    "tr": "Ralenti artık Endonezce konuşuyor (Bahasa Indonesia): uygulama, site ve maç sayfaları. Dili Ayarlar'dan seçebilirsin.",
+    "el": "Το Ralenti μιλά πλέον ινδονησιακά (Bahasa Indonesia): η εφαρμογή, ο ιστότοπος και οι σελίδες των αγώνων. Η γλώσσα επιλέγεται στις Ρυθμίσεις.",
+    "ja": "Ralentiがインドネシア語（Bahasa Indonesia）に対応しました。アプリ、サイト、試合ページで使えます。言語は設定で選べます。",
+    "th": "Ralenti รองรับภาษาอินโดนีเซียแล้ว (Bahasa Indonesia) ทั้งแอป เว็บไซต์ และหน้าแมตช์ เลือกภาษาได้ในการตั้งค่า",
+    "vi": "Ralenti đã có tiếng Indonesia (Bahasa Indonesia): ứng dụng, trang web và các trang trận đấu. Chọn ngôn ngữ trong Cài đặt.",
+    "ar": "‏Ralenti يتحدث الآن الإندونيسية (Bahasa Indonesia): التطبيق والموقع وصفحات المباريات. تُختار اللغة من الإعدادات.",
+    "zh-Hant": "Ralenti 現在支援印尼文（Bahasa Indonesia）：應用程式、網站與比賽頁面皆可使用。可在「設定」中選擇語言。",
+    "id": "Ralenti kini tersedia dalam bahasa Indonesia: aplikasi, situs, dan halaman pertandingan. Pilih bahasa di Setelan."
+   }
+  },
+  {
    "version": "0.28",
    "releases": [
     "0.28.1",
