@@ -2714,7 +2714,7 @@ FOOTBALL_GROUPS = [
     ("cups", ["ucl", "uel", "uecl", "unl"]),
     ("europe", ["eredivisie", "ligaportugal", "superlig", "proleague", "gsl"]),
     ("americas", ["ligamx", "mls", "lpf", "brasileirao"]),
-    ("asia", ["saudi", "j1", "thaileague", "vleague", "aseancup"]),
+    ("asia", ["saudi", "j1", "thaileague", "vleague", "idsl", "aseancup"]),
 ]
 # Where a competition is played, its flag (web/app.js PLACES, from the app's Places.kt): a country (assets/flags/,
 # flag-icons: Windows draws no emoji flags), EU, or a globe. The region places a league the groups don't name.
@@ -2729,7 +2729,7 @@ PLACES = {
     "championscup": ("europe", "eu"), "challengecup": ("europe", "eu"), "sixnations": ("europe", "🌍"),
     "nba": ("americas", "us"), "mls": ("americas", "us"), "ligamx": ("americas", "mx"), "lpf": ("americas", "ar"),
     "brasileirao": ("americas", "br"), "saudi": ("asia", "sa"), "thaileague": ("asia", "th"),
-    "vleague": ("asia", "vn"), "j1": ("asia", "jp"), "aseancup": ("asia", "🌏"), "nationschamp": ("world", "🌍"),
+    "vleague": ("asia", "vn"), "idsl": ("asia", "id"), "j1": ("asia", "jp"), "aseancup": ("asia", "🌏"), "nationschamp": ("world", "🌍"),
 }
 # The groups' names: the big five, European cups and national teams, rest of Europe, the Americas, Asia and Middle East.
 # « Coupes nationales » for a language the cups' pages (cup_texts.W) don't speak yet.
