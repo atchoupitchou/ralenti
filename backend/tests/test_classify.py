@@ -801,3 +801,16 @@ def test_scotland_s_premiership_on_the_league_s_own_channel():
     # the clubs once met in the European cups only keep their place there, under the league's name
     got = classify("Celtic v Bayern Munich | Highlights | UEFA Champions League", S["stansport"], duration=200)
     assert got.teams[0] == "scotprem:CEL"
+
+
+def test_the_efl_s_descriptions_would_set_its_championship_games_aside(tmp_path):
+    """forge, 27 Dec 2026: 359 of the EFL's 436 descriptions begin with this line, whose « more » sets a video aside:
+    the build's second reading (Source.also) leaves the description out."""
+    import inspect
+    from dataclasses import replace
+    from highlights import build
+    league = replace(S["efl"], leagues=S["efl"].also)
+    line = "Subscribe to the channel for more of the best Official EFL videos!"
+    assert classify("Bolton Wanderers v Burnley Highlights", league, duration=150, description=line) is None
+    assert classify("Bolton Wanderers v Burnley Highlights", league, duration=150, description="").league == "championship"
+    assert 'description="")' in inspect.getsource(build._classified_videos)

@@ -71,7 +71,9 @@ def _classified_videos(db: sqlite3.Connection, since: int):
             if c is None and src.also:  # no tie of the cup: a game of the channel's league (the EFL's Championship)
                 c = classify(r["title"], dataclasses.replace(src, leagues=src.also),
                              duration=r["duration"] if r["enriched"] else None, audio_lang=r["audio_lang"],
-                             published=datetime.fromtimestamp(r["published"], timezone.utc), description=r["description"])
+                             published=datetime.fromtimestamp(r["published"], timezone.utc), description="")
+                # ^ not the description: the EFL's all begin « Subscribe to the channel for more of the best… »,
+                # and « more » is a word that sets a video aside; the two clubs and the index are enough
                 c = c if c and c.league in src.also else None
         elif c and c.league in mma.LEAGUES:
             # MMA: the cards say which bout the title names, or which night for a video of the whole night;
