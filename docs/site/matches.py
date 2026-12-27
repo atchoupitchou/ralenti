@@ -2417,7 +2417,8 @@ def current_box(league: str, current: list[dict], games: list[dict]) -> str:
                           b=ttime(league, ends[-1], "hm", hm(when(ends[-1]["date"])))))
         top = e(label)
     else:
-        top = f"{e(short_label(label))} · {date_span(current)}"
+        # The label the round keeps once closed (« Journée 23 · 26 déc. »), not a second form (UX, 27 Dec 2026)
+        top = f"{e(phase_strip(label))} · {date_span(current)}"
     head = (f'<summary><b>{top}</b>'
             f'<span class="e">{" · ".join(bits)}</span><span class="more">{"Le programme" if L == "fr" else T("schedule")}</span></summary>')
     days: dict[str, list[dict]] = {}
