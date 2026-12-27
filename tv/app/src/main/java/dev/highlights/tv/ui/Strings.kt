@@ -250,7 +250,7 @@ fun Context.roundLabel(m: dev.highlights.tv.data.Match, league: dev.highlights.t
         stage != null -> listOfNotNull(stage, md, series).joinToString(" · ")
         r?.week != null -> getString(R.string.round_week, r.week)
         md != null -> md
-        else -> getString(R.string.round_week_of, dayMonth(dev.highlights.tv.data.weekStart(m.date)))
+        else -> getString(R.string.round_week_of, dayMonth(dev.highlights.tv.data.weekStart(m.playedAt)))
     }
 }
 
