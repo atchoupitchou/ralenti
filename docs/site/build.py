@@ -2712,16 +2712,16 @@ FOOTBALL_GROUPS = [
     ("big5", ["epl", "laliga", "seriea", "bundesliga", "ligue1"]),
     ("natcups", ["cdf", "facup", "carabao", "copadelrey", "coppaitalia", "pokal"]),  # « Coupes nationales », as Explorer's group (cup_texts)
     ("cups", ["ucl", "uel", "uecl", "unl"]),
-    ("europe", ["eredivisie", "ligaportugal", "superlig", "proleague", "gsl"]),
+    ("europe", ["eredivisie", "ligaportugal", "superlig", "proleague", "gsl", "championship", "scotprem"]),
     ("americas", ["ligamx", "mls", "lpf", "brasileirao"]),
-    ("asia", ["saudi", "j1", "thaileague", "vleague", "aseancup"]),
+    ("asia", ["saudi", "j1", "thaileague", "vleague", "idsl", "aseancup"]),
 ]
 # Where a competition is played, its flag (web/app.js PLACES, from the app's Places.kt): a country (assets/flags/,
 # flag-icons: Windows draws no emoji flags), EU, or a globe. The region places a league the groups don't name.
 PLACES = {
     "cdf": ("europe", "fr"), "facup": ("europe", "gb-eng"), "carabao": ("europe", "gb-eng"), "copadelrey": ("europe", "es"),
     "coppaitalia": ("europe", "it"), "pokal": ("europe", "de"),
-    "epl": ("europe", "gb-eng"), "laliga": ("europe", "es"), "seriea": ("europe", "it"), "bundesliga": ("europe", "de"),
+    "epl": ("europe", "gb-eng"), "championship": ("europe", "gb-eng"), "scotprem": ("europe", "gb-sct"), "laliga": ("europe", "es"), "seriea": ("europe", "it"), "bundesliga": ("europe", "de"),
     "ligue1": ("europe", "fr"), "eredivisie": ("europe", "nl"), "ligaportugal": ("europe", "pt"),
     "superlig": ("europe", "tr"), "proleague": ("europe", "be"), "gsl": ("europe", "gr"),
     "ucl": ("europe", "eu"), "uel": ("europe", "eu"), "uecl": ("europe", "eu"), "unl": ("europe", "eu"),
@@ -2729,7 +2729,7 @@ PLACES = {
     "championscup": ("europe", "eu"), "challengecup": ("europe", "eu"), "sixnations": ("europe", "🌍"),
     "nba": ("americas", "us"), "mls": ("americas", "us"), "ligamx": ("americas", "mx"), "lpf": ("americas", "ar"),
     "brasileirao": ("americas", "br"), "saudi": ("asia", "sa"), "thaileague": ("asia", "th"),
-    "vleague": ("asia", "vn"), "j1": ("asia", "jp"), "aseancup": ("asia", "🌏"), "nationschamp": ("world", "🌍"),
+    "vleague": ("asia", "vn"), "idsl": ("asia", "id"), "j1": ("asia", "jp"), "aseancup": ("asia", "🌏"), "nationschamp": ("world", "🌍"),
 }
 # The groups' names: the big five, European cups and national teams, rest of Europe, the Americas, Asia and Middle East.
 # « Coupes nationales » for a language the cups' pages (cup_texts.W) don't speak yet.

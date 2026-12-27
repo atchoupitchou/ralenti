@@ -2,6 +2,81 @@
  "_comment": "Ralenti's changelog: one entry per public version (x.y), newest first; its fixes (x.y.z) are listed in releases and told in its notes. The first paragraph is what the update screen shows. The feed workflow publishes it as ralenti.app/changelog.json and takes version.json's notes from it. A fix with something to tell has its own short notes under fixes (x.y.z → language → text): the update screen shows them instead of the x.y's.",
  "versions": [
   {
+   "version": "0.31",
+   "releases": [
+    "0.31.0"
+   ],
+   "date": "2026-12-27",
+   "notes": {
+    "fr": "Deux championnats britanniques arrivent : le Championship anglais et la Premiership écossaise. À ajouter dans les Réglages.",
+    "en": "Two British leagues are here: England’s Championship and the Scottish Premiership. Add them in Settings.",
+    "de": "Zwei britische Ligen sind da: die englische Championship und die Scottish Premiership. In den Einstellungen hinzufügen.",
+    "es": "Llegan dos ligas británicas: el Championship inglés y la Premiership escocesa. Añádelas en Ajustes.",
+    "it": "Arrivano due campionati britannici: la Championship inglese e la Premiership scozzese. Aggiungili nelle Impostazioni.",
+    "pt": "Chegam dois campeonatos britânicos: o Championship inglês e a Premiership escocesa. Adiciona-os nas Definições.",
+    "pt-BR": "Chegaram dois campeonatos britânicos: a Championship inglesa e a Premiership escocesa. Adicione nas Configurações.",
+    "nl": "Twee Britse competities zijn er: het Engelse Championship en de Scottish Premiership. Voeg ze toe in Instellingen.",
+    "tr": "İki Britanya ligi geldi: İngiltere Championship ve İskoçya Premiership. Ayarlar’dan ekleyin.",
+    "el": "Ήρθαν δύο βρετανικά πρωταθλήματα: η αγγλική Championship και η Scottish Premiership. Προσθέστε τα στις Ρυθμίσεις.",
+    "ja": "英国の2リーグが登場：イングランドのチャンピオンシップとスコティッシュ・プレミアシップ。設定で追加できます。",
+    "th": "ลีกอังกฤษ 2 รายการมาแล้ว: แชมเปี้ยนชิพอังกฤษและสกอตติชพรีเมียร์ชิป เพิ่มได้ในการตั้งค่า",
+    "vi": "Hai giải đấu của Anh quốc đã có: Championship của Anh và Scottish Premiership. Thêm trong Cài đặt.",
+    "ar": "وصل دوريان بريطانيان: دوري البطولة الإنجليزية والدوري الاسكتلندي الممتاز. أضفهما من الإعدادات.",
+    "zh-Hant": "兩項英國聯賽登場：英冠與蘇超。可在設定中加入。",
+    "id": "Dua liga Britania hadir: Championship Inggris dan Scottish Premiership. Tambahkan di Setelan."
+   }
+  },
+  {
+   "version": "0.30",
+   "releases": [
+    "0.30.0"
+   ],
+   "date": "2026-12-27",
+   "notes": {
+    "fr": "Le championnat d’Indonésie arrive : la BRI Super League, par la chaîne de la ligue et Indosiar. À ajouter dans les Réglages.",
+    "en": "Indonesia’s league is here: the BRI Super League, from the league’s own channel and Indosiar. Add it in Settings.",
+    "de": "Indonesiens Liga ist da: die BRI Super League, vom Kanal der Liga und von Indosiar. In den Einstellungen hinzufügen.",
+    "es": "Llega la liga de Indonesia: la BRI Super League, por el canal de la liga e Indosiar. Añádela en Ajustes.",
+    "it": "Arriva il campionato indonesiano: la BRI Super League, dal canale della lega e da Indosiar. Aggiungila nelle Impostazioni.",
+    "pt": "Chega o campeonato da Indonésia: a BRI Super League, pelo canal da liga e pela Indosiar. Adiciona-a nas Definições.",
+    "pt-BR": "Chegou o campeonato da Indonésia: a BRI Super League, pelo canal da liga e pela Indosiar. Adicione nas Configurações.",
+    "nl": "De Indonesische competitie is er: de BRI Super League, via het kanaal van de competitie en Indosiar. Voeg toe in Instellingen.",
+    "tr": "Endonezya ligi geldi: BRI Super League, ligin kendi kanalından ve Indosiar’dan. Ayarlar’dan ekleyebilirsin.",
+    "el": "Ήρθε το πρωτάθλημα της Ινδονησίας: η BRI Super League, από το κανάλι της λίγκας και το Indosiar. Πρόσθεσέ την στις Ρυθμίσεις.",
+    "ja": "インドネシアのリーグが登場：BRIスーパーリーグ。リーグ公式チャンネルとIndosiarの映像です。設定で追加できます。",
+    "th": "ลีกอินโดนีเซียมาแล้ว: BRI Super League จากช่องของลีกและ Indosiar เพิ่มได้ในการตั้งค่า",
+    "vi": "Giải vô địch Indonesia đã có: BRI Super League, từ kênh của giải và Indosiar. Thêm trong Cài đặt.",
+    "ar": "‏وصل الدوري الإندونيسي: BRI Super League، من قناة الدوري وقناة Indosiar. أضِفه من الإعدادات.",
+    "zh-Hant": "印尼聯賽來了：BRI Super League，來自聯賽官方頻道與 Indosiar。可在設定中加入。",
+    "id": "Liga Indonesia hadir: BRI Super League, dari kanal resmi liga dan Indosiar. Tambahkan di Setelan."
+   }
+  },
+  {
+   "version": "0.29",
+   "releases": [
+    "0.29.0"
+   ],
+   "date": "2026-12-26",
+   "notes": {
+    "fr": "Ralenti parle l’indonésien (Bahasa Indonesia) : l’appli, le site et les pages de match. La langue se choisit dans les Réglages.",
+    "en": "Ralenti now speaks Indonesian (Bahasa Indonesia): the app, the site and the match pages. Pick your language in Settings.",
+    "de": "Ralenti spricht jetzt Indonesisch (Bahasa Indonesia): die App, die Website und die Spielseiten. Die Sprache wählst du in den Einstellungen.",
+    "es": "Ralenti ya habla indonesio (Bahasa Indonesia): la app, el sitio y las páginas de partido. El idioma se elige en Ajustes.",
+    "it": "Ralenti ora parla l'indonesiano (Bahasa Indonesia): l'app, il sito e le pagine delle partite. La lingua si sceglie nelle Impostazioni.",
+    "pt": "O Ralenti já fala indonésio (Bahasa Indonesia): a app, o site e as páginas dos jogos. O idioma escolhe-se nas Definições.",
+    "pt-BR": "O Ralenti agora fala indonésio (Bahasa Indonesia): o app, o site e as páginas dos jogos. Escolha o idioma nas Configurações.",
+    "nl": "Ralenti spreekt nu Indonesisch (Bahasa Indonesia): de app, de site en de wedstrijdpagina's. Je kiest je taal in Instellingen.",
+    "tr": "Ralenti artık Endonezce konuşuyor (Bahasa Indonesia): uygulama, site ve maç sayfaları. Dili Ayarlar'dan seçebilirsin.",
+    "el": "Το Ralenti μιλά πλέον ινδονησιακά (Bahasa Indonesia): η εφαρμογή, ο ιστότοπος και οι σελίδες των αγώνων. Η γλώσσα επιλέγεται στις Ρυθμίσεις.",
+    "ja": "Ralentiがインドネシア語（Bahasa Indonesia）に対応しました。アプリ、サイト、試合ページで使えます。言語は設定で選べます。",
+    "th": "Ralenti รองรับภาษาอินโดนีเซียแล้ว (Bahasa Indonesia) ทั้งแอป เว็บไซต์ และหน้าแมตช์ เลือกภาษาได้ในการตั้งค่า",
+    "vi": "Ralenti đã có tiếng Indonesia (Bahasa Indonesia): ứng dụng, trang web và các trang trận đấu. Chọn ngôn ngữ trong Cài đặt.",
+    "ar": "‏Ralenti يتحدث الآن الإندونيسية (Bahasa Indonesia): التطبيق والموقع وصفحات المباريات. تُختار اللغة من الإعدادات.",
+    "zh-Hant": "Ralenti 現在支援印尼文（Bahasa Indonesia）：應用程式、網站與比賽頁面皆可使用。可在「設定」中選擇語言。",
+    "id": "Ralenti kini tersedia dalam bahasa Indonesia: aplikasi, situs, dan halaman pertandingan. Pilih bahasa di Setelan."
+   }
+  },
+  {
    "version": "0.28",
    "releases": [
     "0.28.1",

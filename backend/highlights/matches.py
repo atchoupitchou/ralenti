@@ -31,7 +31,8 @@ log = logging.getLogger(__name__)
 
 API = "https://api.football-data.org/v4"
 COMPETITIONS = {"ligue1": "FL1", "epl": "PL", "laliga": "PD", "seriea": "SA", "bundesliga": "BL1",
-                "eredivisie": "DED", "ligaportugal": "PPL", "brasileirao": "BSA", "ucl": "CL"}  # our league key -> football-data.org competition code
+                "eredivisie": "DED", "ligaportugal": "PPL", "brasileirao": "BSA", "ucl": "CL",
+                "championship": "ELC"}  # our league key -> football-data.org competition code
 FETCH_EVERY = 3600
 # Versions of a game come out from the final whistle to a few days later (weekly round-ups).
 VIDEOS_FROM = -3600
@@ -89,7 +90,7 @@ CREATE TABLE IF NOT EXISTS org_details (
 UEFA_GAMES = {"uel": 14, "uecl": 2019, "unl": 2014}
 UEFA_DETAILS = {"ucl": 1, **UEFA_GAMES}
 # Leagues whose pages come from ext_matches (schedules.py), with the source of their scores (14 Dec 2026, same step).
-EXT_PAGES = {"mls": "mlssoccer.com", "saudi": "spl.com.sa", "j1": "j-league.or.jp", "superlig": "tff.org",
+EXT_PAGES = {"mls": "mlssoccer.com", "saudi": "spl.com.sa", "j1": "j-league.or.jp", "superlig": "tff.org", "idsl": "ileague.id", "scotprem": "fixturedownload.com",
              "nba": "balldontlie.io"}  # the NBA: ux's pages, 16 Dec 2026 (ux/revues/2026-12-16-nba.md)
 NATIONAL_CUPS = ("facup", "carabao", "copadelrey", "coppaitalia", "cdf", "pokal")
 # The national cups' pages (ux/maquettes/coupes, the user's yes of 19 Dec 2026), from Wikipedia's season pages

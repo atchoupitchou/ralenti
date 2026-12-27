@@ -424,11 +424,6 @@ TEAMS = {
 # the title names a cup (see CUPS in classify.py), next to the clubs of the leagues above.
 # Original spellings (ø, æ, ł) are kept: normalize() turns them into the same text as the titles.
 EUROPE = {
-    "CEL": ("Celtic", ["celtic", "celtic glasgow"]),
-    "RAN": ("Rangers", ["rangers", "glasgow rangers"]),
-    "ABE": ("Aberdeen", ["aberdeen"]),
-    "HEA": ("Hearts", ["hearts", "heart of midlothian"]),
-    "HIB": ("Hibernian", ["hibernian", "hibs"]),
     "AEL": ("AEK Larnaca", ["aek larnaca", "aek larnaka"]),
     "SLA": ("Slavia Prague", ["slavia prague", "slavia praha", "slavia praga", "slavia prag", "slavia"]),
     "SPP": ("Sparta Prague", ["sparta prague", "sparta praha", "sparta praga", "sparta prag", "ac sparta"]),
@@ -619,6 +614,66 @@ TEAMS["vleague"] = {
     "CAS": ("Công An TP.HCM", ["cong an tp hcm", "cong an tp ho chi minh", "ca tp ho chi minh", "ca tp hcm",
                                "clb cong an tp hcm"]),
 }
+# England's Championship 2026/27 (24 clubs). Ten of them are in the Premier League's table too, which the English
+# cups read (« epl:BUR »): same keys, same names, so that a club keeps one page (docs/site/matches.py, team_id).
+# The others carry Wikipedia's name, as the cups write them (« Blackburn Rovers »).
+TEAMS["championship"] = {
+    **{k: (TEAMS["epl"][k][0], [a for a in TEAMS["epl"][k][1] if a.isascii()])
+       for k in ("BUR", "WOL", "WHU", "NOR", "WBA", "SOU", "MID", "WAT", "SHU", "WRE")},
+    "BLA": ("Blackburn Rovers", ["blackburn rovers", "blackburn"]),
+    "BOL": ("Bolton Wanderers", ["bolton wanderers", "bolton"]),
+    "QPR": ("Queens Park Rangers", ["queens park rangers", "qpr"]),
+    "STK": ("Stoke City", ["stoke city", "stoke"]),
+    "SWA": ("Swansea City", ["swansea city", "swansea"]),
+    "POR": ("Portsmouth", ["portsmouth"]),
+    "BIR": ("Birmingham City", ["birmingham city", "birmingham"]),
+    "DER": ("Derby County", ["derby county"]),  # never « derby » alone: half the world's titles say it
+    "CHA": ("Charlton Athletic", ["charlton athletic", "charlton"]),
+    "MIL": ("Millwall", ["millwall"]),
+    "BRI": ("Bristol City", ["bristol city"]),
+    "CAR": ("Cardiff City", ["cardiff city", "cardiff"]),
+    "PNE": ("Preston North End", ["preston north end", "preston ne", "preston"]),
+    "LIN": ("Lincoln City", ["lincoln city", "lincoln"]),
+}
+# Scotland's Premiership 2026/27 (12 clubs). Celtic, Rangers, Aberdeen, Hearts and Hibernian were met in the European
+# cups only (« europe:CEL »): they keep their keys and move here (rounds.MOVED).
+TEAMS["scotprem"] = {
+    "CEL": ("Celtic", ["celtic", "celtic glasgow"]),
+    "RAN": ("Rangers", ["rangers", "glasgow rangers"]),
+    "ABE": ("Aberdeen", ["aberdeen"]),
+    "HEA": ("Hearts", ["hearts", "heart of midlothian"]),
+    "HIB": ("Hibernian", ["hibernian", "hibs"]),
+    "DUN": ("Dundee", ["dundee fc", "dundee"]),
+    "DDU": ("Dundee United", ["dundee united", "dundee utd"]),
+    "FAL": ("Falkirk", ["falkirk"]),
+    "KIL": ("Kilmarnock", ["kilmarnock"]),
+    "MOT": ("Motherwell", ["motherwell"]),
+    "STJ": ("St Johnstone", ["st johnstone", "st. johnstone", "saint johnstone"]),
+    "STM": ("St Mirren", ["st mirren", "st. mirren", "saint mirren"]),
+}
+# Indonesia's Super League 2026/27 (18 clubs), keys as English Wikipedia's results grid; the names as ileague.id,
+# Liga1Match and Indosiar write them (« PERSIB », « Persib Bandung », « PSIM Jogja », « PERSITA »).
+TEAMS["idsl"] = {
+    "AFC": ("Arema FC", ["arema fc", "arema"]),
+    "BLI": ("Bali United", ["bali united fc", "bali united"]),
+    "BFC": ("Bhayangkara Lampung", ["bhayangkara lampung fc", "bhayangkara presisi lampung fc", "bhayangkara presisi lampung",
+                                    "bhayangkara lampung", "bhayangkara fc", "bhayangkara"]),
+    "BOR": ("Borneo FC Samarinda", ["borneo fc samarinda", "borneo samarinda", "borneo fc", "borneo"]),
+    "DUB": ("Dewa United Banten", ["dewa united banten fc", "dewa united banten", "dewa united fc", "dewa united"]),
+    "GFC": ("Garudayaksa FC", ["garudayaksa fc", "garudayaksa"]),
+    "KFC": ("Isenmulang Kalteng", ["isenmulang kalteng fc", "isenmulang kalteng", "kalteng fc", "kalteng"]),
+    "JVU": ("Java United", ["java united fc", "java united"]),
+    "MDR": ("Madura United", ["madura united fc", "madura united"]),
+    "PBY": ("Persebaya Surabaya", ["persebaya surabaya", "persebaya"]),
+    "SIB": ("Persib Bandung", ["persib bandung", "persib"]),
+    "PSJ": ("Persija Jakarta", ["persija jakarta", "persija"]),
+    "JAP": ("Persijap Jepara", ["persijap jepara", "persijap"]),
+    "KDR": ("Persik Kediri", ["persik kediri", "persik"]),
+    "PTR": ("Persita Tangerang", ["persita tangerang", "persita"]),
+    "JOG": ("PSIM Yogyakarta", ["psim yogyakarta", "psim jogja", "psim"]),
+    "PSM": ("PSM Makassar", ["psm makassar", "psm"]),
+    "PSS": ("PSS Sleman", ["pss sleman", "pss"]),
+}
 NATIONS.update({
     "VIE": ("Vietnam", ["vietnam", "viet nam", "เวียดนาม", "ทีมชาติเวียดนาม"]),
     "THA": ("Thailand", ["thailand", "thai lan", "thailande", "tailandia", "ไทย", "ทีมชาติไทย"]),
@@ -758,10 +813,11 @@ _THAI = {
                  "SAM": "ซัมซุนสปอร์"},
     "proleague": {"CLB": "คลับ บรูจจ์"},
     "gsl": {"AEK": "เออีเค เอเธนส์", "OLY": "โอลิมเปียกอส"},
+    "scotprem": {"CEL": "เซลติก", "RAN": "เรนเจอร์ส"},
     "europe": {"SHA": "ชัคห์ตาร์|ชัคตาร์ โดเนตส์ก", "SLA": "สลาเวีย ปราก",
                "SPP": "สปาร์ตา ปราก", "BOD": "โบโด กลิมท์", "VIK": "ไวกิง เอฟเค",
                "LASK": "ลาสค์ ลินซ์|ลาสค์", "SLO": "สโลวาน บราติสลาวา", "SAB": "ซาบาห์ เอฟเค",
-               "CEL": "เซลติก", "RAN": "เรนเจอร์ส", "SAL": "ซัลซ์บวร์ก",
+               "SAL": "ซัลซ์บวร์ก",
                "FCK": "โคเปนเฮเกน", "DZG": "ดินาโม ซาเกร็บ", "CZV": "เรดสตาร์ เบลเกรด", "YB": "ยัง บอยส์",
                "PAF": "ปาฟอส", "KAI": "ไคราต", "QAR": "คาราบัก"},
 }

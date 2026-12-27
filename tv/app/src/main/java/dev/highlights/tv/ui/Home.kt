@@ -322,13 +322,13 @@ private fun EmptyHome(state: UiState, actions: Actions, onRefresh: () -> Unit) {
 // ---------- League rail (left) ----------
 
 internal fun leagueCode(lg: League) = when (lg.key) {
-    "nba" -> "NBA"; "epl" -> "PL"; "laliga" -> "LL"; "seriea" -> "SA"; "bundesliga" -> "BL"; "ligue1" -> "L1"
+    "nba" -> "NBA"; "epl" -> "PL"; "championship" -> "CHA"; "scotprem" -> "SCO"; "laliga" -> "LL"; "seriea" -> "SA"; "bundesliga" -> "BL"; "ligue1" -> "L1"
     "eredivisie" -> "ED"; "ligaportugal" -> "LP"; "saudi" -> "SPL"; "superlig" -> "SL"
     "proleague" -> "JPL"; "gsl" -> "GSL"
     "betclicelite" -> "BE"; "euroleague" -> "EL"
     "top14" -> "T14"; "sixnations" -> "6N"; "nationschamp" -> "NC"
     "ucl" -> "UCL"; "uel" -> "UEL"; "uecl" -> "ECL"; "unl" -> "UNL"
-    "j1" -> "J1"; "thaileague" -> "T1"; "vleague" -> "VL"; "aseancup" -> "AFF"
+    "j1" -> "J1"; "thaileague" -> "T1"; "vleague" -> "VL"; "idsl" -> "BRI"; "aseancup" -> "AFF"
     "ligamx" -> "MX"; "mls" -> "MLS"; "lpf" -> "LPF"; "brasileirao" -> "BR"
     "championscup" -> "CC"; "challengecup" -> "ChC"; "ao" -> "AO"
     else -> lg.name.take(3).uppercase()

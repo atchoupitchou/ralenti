@@ -48,11 +48,26 @@ SAME_MATCH_HOURS = 60    # versions of one game are published within this span
 LEAGUE_SAME_MATCH_HOURS = 10 * 24
 
 
+COPY_WITHIN = 3600
+
+
+def _copy(posted: dict, r) -> bool:
+    """A channel that posts one video twice (the EFL: same title, same length, two ids, seconds apart; forge,
+    27 Dec 2026): the first published stays — the same one at every run, whatever their views —, the copy is no
+    second version, in the feed or on the pages."""
+    if not r["duration"]:
+        return False
+    same = (r["source"], r["title"], r["duration"])
+    first, vid = posted.setdefault(same, (r["published"], r["id"]))
+    return vid != r["id"] and r["published"] - first <= COPY_WITHIN
+
+
 def _classified_videos(db: sqlite3.Connection, since: int):
     rows = db.execute(
         "SELECT * FROM videos WHERE published>=? AND (live IS NULL OR live='none') "
         "ORDER BY published", (since,))
     ties = cards = None
+    posted: dict = {}
     closed = catalog.closed_leagues()
     for r in rows:
         src = SOURCES_BY_KEY.get(r["source"])
@@ -68,6 +83,13 @@ def _classified_videos(db: sqlite3.Connection, since: int):
                 ties = cups.index(db)
             teams = cups.resolve(ties.get(c.league, []), r["title"], r["published"], both=c.stage == "BOTH", cup=c.league)
             c = dataclasses.replace(c, teams=teams, stage=None) if teams else None
+            if c is None and src.also:  # no tie of the cup: a game of the channel's league (the EFL's Championship)
+                c = classify(r["title"], dataclasses.replace(src, leagues=src.also),
+                             duration=r["duration"] if r["enriched"] else None, audio_lang=r["audio_lang"],
+                             published=datetime.fromtimestamp(r["published"], timezone.utc), description="")
+                # ^ not the description: the EFL's all begin « Subscribe to the channel for more of the best… »,
+                # and « more » is a word that sets a video aside; the two clubs and the index are enough
+                c = c if c and c.league in src.also else None
         elif c and c.league in mma.LEAGUES:
             # MMA: the cards say which bout the title names, or which night for a video of the whole night;
             # a channel that follows two leagues (RMC Sport: the UFC and the PFL) is tried on each.
@@ -82,7 +104,8 @@ def _classified_videos(db: sqlite3.Connection, since: int):
             if not found:
                 c = None
         if c:
-            yield r, c
+            if not _copy(posted, r):
+                yield r, c
 
 
 # Leagues whose play-offs bring the same two clubs back within days (Liga MX's two legs, MLS's
@@ -102,7 +125,7 @@ _FOOTBALL_LEAGUES = {lg["key"] for lg in LEAGUES
 # Rugby since 22 Dec 2026 (rugby.py: Wikipedia's pages of each edition; the user: « Mise en place du mode index pour
 # toutes les compétitions en cours »).
 INDEX_LEAGUES = {"uel", "uecl", "unl", "euroleague", "mls", "saudi", "j1", "superlig", "nba", "nfl", "ao", *cups.CUPS,
-                 *rugby.PAGES, "thaileague", "betclicelite", "proleague"}
+                 *rugby.PAGES, "thaileague", "idsl", "scotprem", "betclicelite", "proleague"}
 # Lists written by hand (Wikipedia's pages, rugby.PAGES): a round not dated yet, a final phase not drawn yet are not
 # in them. Past the list's last game a video is no ghost: the league makes its games from the titles again until
 # the page is written (fixtures()'s (league, PAST_END) -> the last kick-off).
@@ -115,7 +138,8 @@ BEFORE = "start"
 # match pages (fd_matches): the titles alone made 18 games that never were there — basketball's Liga Endesa taken
 # for LaLiga, Liga Portugal 2, archives of « 10 años de goles », a cup game filed in the league (scope's
 # 2026-12-20-bilan-mode-index.md; the user: « oui, publie »).
-FD_INDEX = {"ligue1", "epl", "laliga", "seriea", "bundesliga", "eredivisie", "ligaportugal", "brasileirao", "ucl"}
+FD_INDEX = {"ligue1", "epl", "laliga", "seriea", "bundesliga", "eredivisie", "ligaportugal", "brasileirao", "ucl",
+            "championship"}
 MMA = set(mma.LEAGUES)  # fighters and nights, from the cards (mma.py)
 MMA_DAYS = 45  # the nights the feed keeps (a league holds one to four a month)
 TENNIS = {"ao"}  # players, not clubs: the draws give their names (schedules.ao), the titles spell them their way

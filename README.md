@@ -6,7 +6,7 @@
 </p>
 
 <p align="center"><b>Every sports highlight on YouTube, sorted for you.</b><br>
-40+ competitions (and counting) · 100+ official channels · 4 sports · 14 languages · no account, no algorithm</p>
+40+ competitions (and counting) · 100+ official channels · 4 sports · 16 languages · no account, no algorithm</p>
 
 <p align="center">
   <a href="https://ralenti.app/web/">Watch in your browser</a> ·
@@ -29,14 +29,14 @@ player. You pick your leagues, then press OK.
 
 | Sport | Competitions |
 |---|---|
-| ⚽ Football | Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, Süper Lig, Pro League, Super League, Saudi Pro League, MLS, Liga MX, Liga Profesional, Brasileirão, J1 League, Thai League 1, V.League 1, Coupe de France, FA Cup, Carabao Cup, Copa del Rey, Coppa Italia, DFB-Pokal, Champions League, Europa League, Conference League, Nations League, ASEAN Cup |
+| ⚽ Football | Premier League, Championship, Scottish Premiership, LaLiga, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, Süper Lig, Pro League, Super League, Saudi Pro League, MLS, Liga MX, Liga Profesional, Brasileirão, J1 League, Thai League 1, V.League 1, BRI Super League, Coupe de France, FA Cup, Carabao Cup, Copa del Rey, Coppa Italia, DFB-Pokal, Champions League, Europa League, Conference League, Nations League, ASEAN Cup |
 | 🏀 Basketball | NBA, EuroLeague, Betclic Élite |
 | 🏉 Rugby | Top 14, Champions Cup, Challenge Cup, Six Nations, Nations Championship |
 | 🥊 MMA | UFC, PFL, Oktagon, Cage Warriors |
 
 Highlights come from leagues, clubs and broadcasters in English, French, Spanish, German,
-Italian, Portuguese, Dutch, Turkish, Greek, Arabic, Japanese, Thai and Vietnamese. The apps
-and the site speak 14 languages.
+Italian, Portuguese, Dutch, Turkish, Greek, Arabic, Japanese, Thai, Vietnamese, Chinese and Indonesian. The apps
+and the site speak 16 languages.
 
 ## Where it runs
 
@@ -45,7 +45,7 @@ and the site speak 14 languages.
 | Android TV, Google TV, Fire TV | APK from ralenti.app (D-pad, remote-first) |
 | Android phones | the same APK (touch) |
 | Samsung, LG, iPhone, iPad, computers | ralenti.app/web/ in the browser |
-| Any browser, no app | ralenti.app/match/ : one page per game, cup brackets, club pages and MMA cards, in 14 languages |
+| Any browser, no app | ralenti.app/match/ : one page per game, cup brackets, club pages and MMA cards, in 16 languages |
 
 ## How it works
 
@@ -86,7 +86,7 @@ YouTube channels ──► crawler ──► feed.json ──► apps (Android T
 | `backend/` | The crawler (Python, no dependencies): channels, classifier, `feed.json`, match data |
 | `tv/` | The Android app, one APK for TV (D-pad) and phone (touch) — Kotlin, Compose |
 | `web/` | The web version at ralenti.app/web/ (and its TV copy at /tv/), for TVs without Android, iPhone, iPad and computers |
-| `docs/site/` | Builds the site: install pages and match pages in 14 languages |
+| `docs/site/` | Builds the site: install pages and match pages in 16 languages |
 | `.github/workflows/` | The publishing job: crawl, build, publish to ralenti.app |
 | `cloudflare/` | Small helpers: APK downloads (dl.ralenti.app), the 15-minute trigger, country lookup for the web |
 

@@ -179,7 +179,7 @@ ALT: dict[str, dict] = {
     "superlig:TRA": {"abbr": ["TS"], "nick": ["Trabzon"]},
     # --- The other clubs of the European cups ---
     "europe:BOD": {"nick": ["Bodø Glimt", "Bodo Glimt"]},
-    "europe:CEL": {"nick": ["Celtic FC"], "fr": ["Celtic Glasgow"], "de": ["Celtic Glasgow"]},
+    "scotprem:CEL": {"nick": ["Celtic FC"], "fr": ["Celtic Glasgow"], "de": ["Celtic Glasgow"]},
     "europe:CRA": {"nick": ["Universitatea Craiova", "Craiova"]},
     "europe:CSK": {"nick": ["CSKA"]},
     "europe:CZV": {"nick": ["Crvena Zvezda"], "fr": ["Étoile rouge de Belgrade"], "de": ["Roter Stern Belgrad"],
@@ -192,7 +192,7 @@ ALT: dict[str, dict] = {
     "europe:FCM": {"abbr": ["FCM"], "nick": ["FC Midtjylland"]},
     "europe:FTC": {"abbr": ["FTC"], "nick": ["Ferencvárosi TC", "Fradi"]},
     "europe:HAJ": {"nick": ["Hajduk"]},
-    "europe:HEA": {"nick": ["Heart of Midlothian"]},
+    "scotprem:HEA": {"nick": ["Heart of Midlothian"]},
     "europe:KAI": {"nick": ["Kairat Almaty"]},
     "europe:LPO": {"nick": ["Lech"]},
     "europe:PLZ": {"nick": ["Plzeň", "Viktoria"], "fr": ["Viktoria Pilsen"], "de": ["Viktoria Pilsen"]},

@@ -46,7 +46,7 @@ log = logging.getLogger(__name__)
 
 FETCH_EVERY = 3600
 # The J.League's site: once a day is plenty; Wikipedia's draws at each run; the NFL's season whole, four times a day
-EVERY = {"j1": 86400, "thaileague": 86400, "betclicelite": 3600, "proleague": proleague.EVERY, "ao": 900, "nfl": 6 * 3600, "nhl": nhl_pages.EVERY, **{lg: rugby.EVERY for lg in rugby.PAGES}}
+EVERY = {"j1": 86400, "thaileague": 86400, "idsl": 3 * 3600, "betclicelite": 3600, "proleague": proleague.EVERY, "ao": 900, "nfl": 6 * 3600, "nhl": nhl_pages.EVERY, **{lg: rugby.EVERY for lg in rugby.PAGES}}
 # Scores kept although the league has no match page yet (matches.EXT_PAGES): they wait for the pages (the feed has none).
 SCORES_KEPT = {"nhl", "nfl"}
 UA = "ralenti-crawler (+https://ralenti.app)"  # Wikipedia asks for a way to reach us
@@ -189,6 +189,91 @@ def thaileague(now: datetime, get=None) -> list[tuple]:
         url = page.get("next")
         if not url or not url.startswith(THAI_API):
             break
+    return out
+
+
+ILEAGUE = "https://ileague.id/fixtures/index/BRI_SUPER_LEAGUE_"
+_WIB = timezone(timedelta(hours=7))  # ileague.id's hours are Jakarta's, wherever the game is played
+
+
+def _page(url: str) -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def idsl(now: datetime, whole: bool = True, known: dict | None = None, get=None, hours: int | None = None) -> list[tuple]:
+    """Indonesia's Super League at its organiser, ileague.id (robots.txt allows everyone; the facts only, as the
+    Thai League's API): a page per round, each game with its day, its clubs and, before it is played, its hour in
+    Jakarta, wherever it is played (Bali United's page: « Kick Off 15:30 WIB ») — then « FT 0:5 » takes the hour's
+    place. A game read after it was played keeps the kick-off stored before (known: id -> kickoff); one never read
+    before takes its hour from its own page (« Kick Off 15:30 WIB »), `hours` of them at most in one reading, the
+    latest first: all of them the first time, when nothing is known. Past that, or if its page does not say, it
+    is known by its day alone, at noon in Jakarta: the same day in UTC, so that its address never changes.
+    whole: every round; else the round the site opens on and the two around it."""
+    import html
+    year = now.year if now.month >= 7 else now.year - 1
+    base, get, known = f"{ILEAGUE}{year}-{str(year + 1)[2:]}", get or _page, known or {}
+    hours = (30 if known else 400) if hours is None else hours
+    first = get(base)
+    weeks = [int(w) for w in re.findall(r'<option value="(\d+)"', first)]
+    here = re.search(r'<option value="(\d+)"\s+selected', first)
+    if not weeks or not here:
+        raise ValueError("idsl: no round on the page")
+    here = int(here.group(1))
+    out, untimed = [], []
+    for week in weeks if whole else [w for w in weeks if abs(w - here) <= 1]:
+        page = first if week == here else get(f"{base}/{week}/0")
+        for href, row in re.findall(r'<a class="table-row"\s+href="([^"]*)">(.*?)</a>', page, re.S):
+            day = re.search(r"/(\d{4})-(\d\d)-(\d\d)/([^/]+)/([^/]+)$", href)
+            names = [html.unescape(n).strip() for n in re.findall(r"<b>([^<]*)</b>", row)]
+            badge = re.search(r'<span class="badge.*?</td>', row, re.S)
+            if not day or len(names) != 2 or not badge:
+                continue
+            said = re.sub(r"<[^>]+>|\s+", " ", badge.group(0))
+            sc = re.search(r"\bFT\s+(\d+):(\d+)", said)
+            hm = None if sc else re.search(r"\b(\d{1,2}):(\d\d)\b", said)
+            midnight = int(datetime(*(int(x) for x in day.groups()[:3]), tzinfo=_WIB).timestamp())
+            gid = f"{week}-{day.group(4).strip('_')}-{day.group(5).strip('_')}"
+            before = known.get(f"idsl:{gid}")
+            at = midnight + int(hm.group(1)) * 3600 + int(hm.group(2)) * 60 if hm else \
+                before if before and midnight <= before < midnight + 86400 else None
+            if at is None:
+                untimed.append((midnight, len(out), href))
+            out.append([gid, at or midnight + 12 * 3600, week, None, [names[0], names[0]], [names[1], names[1]],
+                        "FINISHED" if sc else None, int(sc.group(1)) if sc else None, int(sc.group(2)) if sc else None,
+                        None if at else {"day": True}])
+    for midnight, i, href in sorted((u for u in untimed if u[2].startswith("https://ileague.id/")), reverse=True)[:hours]:
+        try:
+            hm = re.search(r"Kick\s*Off\s*(?:<[^>]*>|\s)*(\d{1,2}):(\d\d)\s*WIB", get(href))
+        except OSError:
+            break  # the site stops answering: the days alone, until the next reading
+        if hm:
+            out[i][1], out[i][9] = midnight + int(hm.group(1)) * 3600 + int(hm.group(2)) * 60, None
+    return [tuple(g) for g in out]
+
+
+SCOTPREM_SEASONS = {2026: "scottish-premiership-2026"}  # the season's name at fixturedownload.com, by its first year
+
+
+def scotprem(now: datetime, get=None) -> list[tuple]:
+    """Scotland's Premiership at fixturedownload.com (the second source of the leagues read at football-data.org,
+    which leaves Scotland out of its free plan; scope, 27 Dec 2026): the 33 rounds before the split, each game's
+    kick-off in UTC, its round and, once played, its score."""
+    import calendar
+    year = now.year if now.month >= 7 else now.year - 1
+    out = []
+    if year not in SCOTPREM_SEASONS:
+        return out
+    for g in (get or _get)(f"https://fixturedownload.com/feed/json/{SCOTPREM_SEASONS[year]}"):
+        try:
+            kickoff = calendar.timegm(time.strptime(g["DateUtc"], "%Y-%m-%d %H:%M:%SZ"))
+        except (KeyError, TypeError, ValueError):
+            continue
+        h, a, sh, sa = g.get("HomeTeam") or "", g.get("AwayTeam") or "", g.get("HomeTeamScore"), g.get("AwayTeamScore")
+        played = sh is not None and sa is not None
+        out.append((g.get("MatchNumber"), kickoff, g.get("RoundNumber"), None, [h, h], [a, a],
+                    "FINISHED" if played else None, sh if played else None, sa if played else None))
     return out
 
 
@@ -608,6 +693,12 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
     jobs["j1"] = lambda: j1(nowdt)
     jobs["superlig"] = lambda: superlig(nowdt)
     jobs["thaileague"] = lambda: thaileague(nowdt)
+    jobs["scotprem"] = lambda: scotprem(nowdt)
+    # ileague.id: the season's 33 pages once a day, the round of the day and its neighbours every three hours
+    idsl_read = db.execute("SELECT v FROM meta WHERE k='ext_whole:idsl'").fetchone()
+    idsl_whole = not idsl_read or now - int(idsl_read[0]) >= 86400
+    jobs["idsl"] = lambda: idsl(nowdt, idsl_whole, dict(db.execute(
+        "SELECT id, kickoff FROM ext_matches WHERE league='idsl' AND COALESCE(details, '') NOT LIKE '%\"day\"%'")))
     # proleague.be: its calendar page twice a day, the round's nine game pages once a day
     pages_read = db.execute("SELECT v FROM meta WHERE k='ext_pages:proleague'").fetchone()
     belgian_pages = not pages_read or now - int(pages_read[0]) >= proleague.PAGES_EVERY
@@ -696,6 +787,8 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
         db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (f"ext_fetched:{league}", str(now)))
         if league == "proleague" and belgian_pages:
             db.execute("INSERT OR REPLACE INTO meta VALUES ('ext_pages:proleague', ?)", (str(now),))
+        if league == "idsl" and idsl_whole:
+            db.execute("INSERT OR REPLACE INTO meta VALUES ('ext_whole:idsl', ?)", (str(now),))
         if league == "nba" and back >= 82:
             db.execute("INSERT OR REPLACE INTO meta VALUES ('ext_whole:nba', ?)", (str(now),))
         if league == "nba" and back > (nowdt - nba_season(nowdt)).days:

@@ -285,7 +285,7 @@ def test_shared_cities_and_nicknames_stay_in_their_league():
     assert not [a for a, teams in cl._ALIASES.items() if any(lg in cl.OWN_TITLES for lg, _ in teams)]
     for alias in ("giants", "jets", "panthers", "49ers", "new york giants", "golden knights", "wild", "stars"):
         assert alias not in cl._ALIASES
-    assert cl._ALIASES["rangers"] == [("europe", "RAN")] and cl._ALIASES["kings"] == [("nba", "SAC")]  # Glasgow's, Sacramento's
+    assert cl._ALIASES["rangers"] == [("scotprem", "RAN")] and cl._ALIASES["kings"] == [("nba", "SAC")]  # Glasgow's, Sacramento's
     assert c("Giants vs Jets | Highlights", "nba") is None
     assert c("Rangers vs Kings Highlights | Premier League", "skypl") is None
     assert cl.detect_cup_teams(cl.normalize("Rangers v Panthers | Europa League highlights"), "uel") is None
@@ -462,3 +462,21 @@ def test_the_catalog_open():
     assert json.loads(out) == [["nba", "nhl", "nfl"], ["hockey", "american_football"], ["nfl", "nba", "nhl", "mls"],
                                ["nfl", "nba", "nhl", "mls"], ["nfl", "nhl"],
                                ["UCqFMzb-4AUf6WAIbl132QKA", "UCDVYQ4Zhbm3S2dlz7P1GBDg"]]
+
+
+def test_a_video_posted_twice_by_its_channel_is_one_version():
+    """The EFL posts some short summaries twice: same title, same length, two ids (forge, 27 Dec 2026)."""
+    posted = {}
+    rows = [_row("JeP56J6DbRI", "efl", "Bolton Wanderers v Burnley Highlights", _ts(2026, 12, 26, 20), 150),
+            _row("tB-dlTd8RhQ", "efl", "Bolton Wanderers v Burnley Highlights", _ts(2026, 12, 26, 20) + 28, 150),
+            _row("long", "efl", "LATE DRAMA! | Bolton Wanderers v Burnley extended highlights", _ts(2026, 12, 26, 22), 620),
+            _row("return", "efl", "Bolton Wanderers v Burnley Highlights", _ts(2027, 3, 2, 22), 150),  # months later
+            _row("JeP56J6DbRI", "efl", "Bolton Wanderers v Burnley Highlights", _ts(2026, 12, 26, 20), 150)]
+    assert [build._copy(posted, r) for r in rows] == [False, True, False, False, False]
+
+
+def test_scotland_s_cups_are_not_its_league():
+    for title in ("Hibernian v Rangers | Premier Sports Cup Final | Match Highlights",
+                  "Celtic v Rangers | Scottish Cup Final | Highlights"):
+        assert classify(title, S["beinau"], duration=300) is None, title
+    assert classify("Hibernian v Rangers | Scottish Premiership | Match Highlights", S["beinau"], duration=300).league == "scotprem"

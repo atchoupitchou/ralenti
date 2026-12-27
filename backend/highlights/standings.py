@@ -38,8 +38,11 @@ TABLES = {
         "uecl": "2026–27 UEFA Conference League league phase",
         "thaileague": "Template:2026–27 Thai League 1 table",
         "vleague": "Template:2026–27 V.League 1 table",
+        "idsl": "Template:2026–27 Super League (Indonesia)",
         "proleague": "2026–27 Belgian Pro League",
         "gsl": "2026–27 Super League Greece",
+        "championship": "2026–27 EFL Championship",
+        "scotprem": "2026–27 Scottish Premiership",
     },
 }
 # What a zone of the table stands for, from the keys Wikipedia's editors give the rows (CLLS, EL, REL…): ours are

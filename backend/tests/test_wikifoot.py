@@ -240,3 +240,57 @@ def test_a_league_whose_rounds_are_known_for_the_last_weeks_only_keeps_its_weeks
     feed = {"matches": [dict(g) for g in games]}
     build.trim(feed, now)
     assert len(feed["matches"]) == 6  # four weeks, not the three games of the two rounds known
+
+
+def test_indonesia_s_super_league_is_read_round_by_round_at_its_organiser():
+    page, calls = (HERE / "idsl-week17.html").read_text(), []
+
+    def get_page(url):
+        calls.append(url)
+        return "<center>Kick Off <b>15:30 WIB</b></center>" if "/result/detail/" in url else page
+
+    got = {g[0]: g for g in schedules.idsl(NOW, False, None, get_page, hours=0)}
+    # the round the site opens on is read once, its two neighbours each at their address
+    assert [u.rsplit("BRI_SUPER_LEAGUE_", 1)[1] for u in calls] == ["2026-27", "2026-27/16/0", "2026-27/18/0"]
+    assert len(got) == 27 and len([g for g in got.values() if g[2] == 17]) == 9  # the test's page stands for each round
+    assert None not in {schedules._key("idsl", g[k]) for g in got.values() for k in (4, 5)}
+    # « FT 0:5 » took the hour's place: the day alone, at noon in Jakarta — the 26th in UTC too, as its address says
+    played = got["17-JAVA_UNITED_FC-DEWA_UNITED_BANTEN_FC"]
+    assert played[1:4] == (at(2026, 12, 26, 5, 0), 17, None) and played[6:] == ("FINISHED", 0, 5, {"day": True})
+    coming = got["17-AREMA_FC-PERSITA"]  # 15:30 in Jakarta, « PERSITA » is Persita Tangerang
+    assert coming[1] == at(2026, 12, 28, 8, 30) and coming[6:] == (None, None, None, None)
+    assert [schedules._key("idsl", coming[k]) for k in (4, 5)] == ["AFC", "PTR"]
+    assert schedules._key("idsl", got["17-PSS_SLEMAN-PERSIJA_JAKARTA"][4]) == "PSS"  # « PSS SLEMAN » with a space after
+    # once played, a game keeps the hour read before it was
+    kept = schedules.idsl(NOW, False, {"idsl:17-JAVA_UNITED_FC-DEWA_UNITED_BANTEN_FC": at(2026, 12, 26, 12, 0)}, get_page, hours=0)
+    assert next(g for g in kept if g[0] == "17-JAVA_UNITED_FC-DEWA_UNITED_BANTEN_FC")[1::8] == (at(2026, 12, 26, 12, 0), None)
+    # never read before it was played: its own page gives the hour, the latest games first, a few at a time
+    calls.clear()
+    some = schedules.idsl(NOW, False, None, get_page, hours=2)
+    assert [u.split("/result/detail/")[1].split("/")[1] for u in calls[3:]] == ["2026-12-27", "2026-12-27"]
+    assert sorted(g[1] for g in some if not g[9] and g[6])[:1] == [at(2026, 12, 27, 8, 30)] and \
+        len([g for g in some if g[6] and not g[9]]) == 2
+    calls.clear()
+    assert len(schedules.idsl(NOW, True, None, get_page, hours=0)) == 9 * 33 and len(calls) == 33
+
+
+def test_scotland_s_premiership_is_read_at_fixturedownload():
+    from datetime import datetime, timezone
+    from highlights import schedules
+    feed = [{"MatchNumber": 119, "RoundNumber": 20, "DateUtc": "2026-12-26 17:45:00Z", "HomeTeam": "Kilmarnock",
+             "AwayTeam": "Rangers", "HomeTeamScore": 1, "AwayTeamScore": 4},
+            {"MatchNumber": 67, "RoundNumber": 12, "DateUtc": "2027-01-12 19:45:00Z", "HomeTeam": "Dundee United",
+             "AwayTeam": "Heart of Midlothian", "HomeTeamScore": None, "AwayTeamScore": None},
+            {"MatchNumber": 3, "RoundNumber": 1, "DateUtc": "?", "HomeTeam": "St. Johnstone", "AwayTeam": "St. Mirren"}]
+    schedules.SCOTPREM_SEASONS = {2026: "scottish-premiership-2026"}
+    asked = []
+    rows = schedules.scotprem(datetime(2026, 12, 27, tzinfo=timezone.utc), get=lambda url: asked.append(url) or feed)
+    assert asked == ["https://fixturedownload.com/feed/json/scottish-premiership-2026"] and len(rows) == 2
+    played, to_come = rows
+    assert played[1] == 1798307100 and played[2] == 20 and played[6:] == ("FINISHED", 1, 4)
+    assert to_come[6:] == (None, None, None)
+    assert [schedules._key("scotprem", r[4]) for r in rows] == ["scotprem:KIL", "scotprem:DDU"] or \
+           [schedules._key("scotprem", r[4]) for r in rows] == ["KIL", "DDU"]
+    assert schedules._key("scotprem", to_come[5]) in ("HEA", "scotprem:HEA")
+    # a season fixturedownload has not named yet: nothing is asked
+    assert schedules.scotprem(datetime(2027, 8, 1, tzinfo=timezone.utc), get=lambda url: 1 / 0) == []

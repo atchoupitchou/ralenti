@@ -33,6 +33,12 @@ LEAGUES = [
     {"key": "bundesliga", "name": "Bundesliga", "sport": "football", "color": "#D20515"},
     {"key": "ligue1", "name": "Ligue 1", "sport": "football", "color": "#091C3E"},
     {"key": "eredivisie", "name": "Eredivisie", "sport": "football", "color": "#E4002B"},
+    # England's second division (the user, 27 Dec 2026, to scope: « 1. ok, c'est parti. »): the EFL's own channel,
+    # read for the Carabao Cup already; its games at football-data.org (ELC).
+    {"key": "championship", "name": "Championship", "sport": "football", "color": "#1F2A5C"},
+    # Scotland's first division, with it: the league's own channel (blocked at home the day of the game), and the few
+    # games Premier Sports shows the UK and Ireland; its games at fixturedownload.com (schedules.scotprem).
+    {"key": "scotprem", "name": "Scottish Premiership", "sport": "football", "color": "#0B2A6F"},
     {"key": "ligaportugal", "name": "Liga Portugal", "sport": "football", "color": "#0A2240"},
     {"key": "saudi", "name": "Saudi Pro League", "sport": "football", "color": "#00843D"},
     {"key": "superlig", "name": "Süper Lig", "sport": "football", "color": "#E30A17"},
@@ -45,6 +51,9 @@ LEAGUES = [
     {"key": "j1", "name": "J1 League", "sport": "football", "color": "#E60012"},
     {"key": "thaileague", "name": "Thai League 1", "sport": "football", "color": "#1C2F6B"},
     {"key": "vleague", "name": "V.League 1", "sport": "football", "color": "#C8102E"},
+    # Indonesia's Super League (the user, 27 Dec 2026: « oui, allons-y »; scope's 2026-12-27-super-league-indonesie.md).
+    # Greece's is « Super League » already: this one keeps its sponsor's name, as its own channels write it.
+    {"key": "idsl", "name": "BRI Super League", "sport": "football", "color": "#C8102E"},
     # Basketball in Europe: only counted when the title names the league (classify.KEYWORD_ONLY).
     {"key": "betclicelite", "name": "Betclic Élite", "sport": "basketball", "color": "#1A2A5E"},
     {"key": "euroleague", "name": "EuroLeague", "sport": "basketball", "color": "#F05A22"},
@@ -106,9 +115,9 @@ _NA_HOME = [k for k in ("nfl", "nba", "nhl", "mls") if NORTH_AMERICA_OPEN or k n
 # With it, the country's cup (the user, 19 Dec 2026: « oui pour l'arbre et la coupe de son pays par défaut »): the
 # other cups, and the Carabao Cup, stay in « + Ajouter des ligues ».
 HOME_LEAGUES = {
-    "GB": ["epl", "facup"], "ES": ["laliga", "copadelrey"], "IT": ["seriea", "coppaitalia"],
+    "GB": ["epl", "facup", "championship", "scotprem"], "ES": ["laliga", "copadelrey"], "IT": ["seriea", "coppaitalia"],
     "DE": ["bundesliga", "pokal"], "FR": ["ligue1", "cdf"],
-    "TH": ["thaileague"], "VN": ["vleague"], "MX": ["ligamx"],
+    "TH": ["thaileague"], "VN": ["vleague"], "ID": ["idsl"], "MX": ["ligamx"],
     # The NHL and the NFL as the NBA (the user, 20 Dec 2026, to UX's second question: « Oui. »), once they are open.
     "US": _NA_HOME,
     "CA": _NA_HOME,
@@ -117,6 +126,13 @@ HOME_LEAGUES = {
     "JP": ["j1"],
 }
 assert all(k in LEAGUE_KEYS for keys in [*PRESETS.values(), *HOME_LEAGUES.values()] for k in keys)
+
+
+# The Super League's games on its two channels, on the normalised title (see the sources): never the third division,
+# the women's league or the cup, whose rounds are « Matchweek » and « Gameweek ».
+_IDSL = r"^(?!.*(?:nusantara|women|\bcup\b)).*\bvs\b.*"
+_IDSL_OWN = _IDSL + r"(?:\b(?:pekan|week) ?\d|bri super league)"
+_IDSL_TV = _IDSL + r"\bhighlights?\b.*bri super league"
 
 
 @dataclass(frozen=True)
@@ -149,6 +165,11 @@ class Source:
     # The channel's name at the end of each title ("... - PAOK TV"), cut before reading the teams:
     # a club's name in it would pass for the opponent.
     tail: str = ""
+    # title_must alone says the video is a game's summary: the channel posts nothing else in that shape, and
+    # spells the word loosely or leaves it out (Liga1Match: « Higlight », « Mini Match », « A vs B | Pekan 15 »).
+    summary_by_title: bool = False
+    # Leagues tried when the video is nothing of the channel's own (the EFL: the cup first, then the Championship)
+    also: tuple = field(default_factory=tuple)
     # A channel posting each game in several languages: a word of the title gives the language,
     # before YouTube's audio language (often "en", whatever is spoken). {"samenvatting": "nl"}
     title_langs: dict = field(default_factory=dict)
@@ -197,8 +218,12 @@ SOURCES = [
     # Champions Cup, half of the Top 14 and the Coppa Italia, and LaLiga games readable in the UK and Ireland.
     # Only its « HIGHLIGHTS | … » titles: its interviews and reactions name clubs and scores too.
     Source("premiersports", "Premier Sports", "UCTj2CVogkBMbPejYWPh9GmA", "en", "GB",
-           ("laliga", "top14", "championscup", "challengecup", "copadelrey", "coppaitalia"),
+           ("laliga", "top14", "championscup", "challengecup", "copadelrey", "coppaitalia", "scotprem"),
            fixture_line=True, title_must=r"^ ?highlights "),
+    # The SPFL's own channel: « Celtic 1-1 Motherwell | HIGHLIGHTS | William Hill Premiership ». Its second division
+    # (« William Hill Championship »), its League Cup, its weekly round-up and its clips are left out.
+    Source("spfl", "SPFL", "UCakRszbIjjGYtFrDPeg5Ieg", "en", "GB", ("scotprem",), True,
+           title_must=r" highlights william hill premiership"),
     # Second versions from abroad (scope's proposals of 24 Dec 2026, the user's « oui, groupé avec premier sports » and
     # « Q1) oui puis envoi groupé »). FloRugby (US, CA): 5-minute summaries of both European cups, « X vs Y Highlights |
     # Round 2 Investec Champions Cup 2026-27 »; its plays in capitals of under 2 minutes and its Top 14 clips are not
@@ -221,7 +246,9 @@ SOURCES = [
     # The EFL's titles do not name the cup (« Fleetwood Town v Everton Highlights »), and it posts its three
     # leagues too: a video joins a Carabao Cup tie only when both its clubs play it that week.
     Source("facup", "The Emirates FA Cup", "UCChcWqwYXCEs657MQ00qVWA", "en", "INT", ("facup",), True),
-    Source("efl", "EFL", "UCCmo_NIuQR5eU4AvBa6sEQQ", "en", "INT", ("carabao",), True),
+    # A video that is no tie of the cup is then read as a Championship game (also): both clubs among its 24, and a
+    # fixture of the league that week (build.FD_INDEX) — League One's and League Two's games fit neither.
+    Source("efl", "EFL", "UCCmo_NIuQR5eU4AvBa6sEQQ", "en", "INT", ("carabao",), True, also=("championship",)),
     Source("rfef", "RFEF", "UCQBxzdEPXjy05MtpfbdtMxQ", "es", "INT", ("copadelrey",), True),
     # The cups' domestic and foreign broadcasters (the user, 19 Dec 2026: « de leur diffuseur domestique, mais
     # également des diffuseurs étrangers »; scope's table in perimetre/AJOUTS.md). The DFB's and France TV's
@@ -422,6 +449,15 @@ SOURCES = [
     Source("fptbongda", "FPT Bóng Đá", "UC4LvrpNXujjbGOS4RDvr41g", "vi", "VN", ("epl",), check_description=False),
     Source("fptbongdaviet", "FPT Bóng Đá Việt", "UCljFFNaQoJWeP91Bz4m_3bw", "vi", "VN", ("vleague",), check_description=False),
     Source("vleague", "V.League", "UC8YdpweymfuTSjIeFrIg3_A", "vi", "VN", ("vleague",), True),
+    # --- Indonesian: the league's own channel and its broadcaster, both seen everywhere ---
+    # Liga1Match also posts the women's league (« … | Indonesia Womens League 2026/27 | Week 12 »): the men's
+    # summaries alone end with « | Highlight | Pekan 17 » (or « Higlight », « Week 13 », « Mini Match | Pekan 10 »
+    # for a longer cut); its third division and its cup are left out (scope's survey, 27 Dec 2026). Indosiar posts twenty videos a day, soap operas and
+    # talent shows, and three per game (« Line Up & Kick Off », « Hasil Akhir », « Highlights »).
+    Source("liga1match", "Liga1Match", "UCyJejTAHiCrIRqWmFrbgQfQ", "id", "ID", ("idsl",), True,
+           title_must=_IDSL_OWN, summary_by_title=True),
+    Source("indosiar", "Indosiar", "UCYqOeAXJm8yV9sJ8Ud3cR7A", "id", "ID", ("idsl",),
+           title_must=_IDSL_TV),
 ]
 
 SOURCES_BY_KEY = {s.key: s for s in SOURCES}
@@ -448,7 +484,7 @@ def live_sources() -> list:
 LIVE_SOURCES = live_sources()
 LANGUAGES = {"en": "English", "fr": "Français", "es": "Español", "de": "Deutsch", "it": "Italiano",
              "pt": "Português", "nl": "Nederlands", "tr": "Türkçe", "ar": "العربية",
-             "th": "ไทย", "vi": "Tiếng Việt", "el": "Ελληνικά", "ja": "日本語", "zh": "中文"}
+             "th": "ไทย", "vi": "Tiếng Việt", "el": "Ελληνικά", "ja": "日本語", "zh": "中文", "id": "Bahasa Indonesia"}
 
 
 # Short names for the TV screen, where the flag and language are shown separately.
@@ -464,6 +500,7 @@ SHORT_NAMES = {
     "fptbongda": "FPT Bóng Đá",
     "fptbongdaviet": "FPT Bóng Đá Việt",
     "vleague": "V.League",
+    "liga1match": "Liga1Match",
     "nba": "NBA",
     "pl": "Premier League",
     "skyfootball": "Sky Sports",

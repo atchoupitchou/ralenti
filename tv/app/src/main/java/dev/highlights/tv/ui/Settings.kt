@@ -106,6 +106,8 @@ import dev.highlights.tv.data.placeOf
 private val DEFAULT_LEAGUES = listOf(
     League("nba", "NBA", "basketball", "#1D428A"),
     League("epl", "Premier League", "football", "#3D195B"),
+    League("championship", "Championship", "football", "#1F2A5C"),
+    League("scotprem", "Scottish Premiership", "football", "#0B2A6F"),
     League("laliga", "LaLiga", "football", "#FF4B44"),
     League("seriea", "Serie A", "football", "#008FD7"),
     League("bundesliga", "Bundesliga", "football", "#D20515"),
@@ -119,6 +121,7 @@ private val DEFAULT_LEAGUES = listOf(
     League("j1", "J1 League", "football", "#E60012"),
     League("thaileague", "Thai League 1", "football", "#1C2F6B"),
     League("vleague", "V.League 1", "football", "#C8102E"),
+    League("idsl", "BRI Super League", "football", "#C8102E"),
     League("ligamx", "Liga MX", "football", "#1B3A2F"),
     League("mls", "MLS", "football", "#001F5B"),
     League("lpf", "Liga Profesional", "football", "#6CACE4"),
@@ -136,6 +139,12 @@ private val DEFAULT_LEAGUES = listOf(
     League("sixnations", "Six Nations", "rugby", "#0E4C92"),
     League("nationschamp", "Nations Championship", "rugby", "#7A1E3A"),
 )
+/**
+ * A league's name on its chip, where a long one is cut once the chip is chosen (« BRI SUPER LE… »): Indonesia's
+ * league without its sponsor — the flag and the Asia group tell it from Greece's (UX, 27 Dec 2026).
+ */
+private fun chipName(lg: League) = if (lg.key == "idsl") "Super League" else lg.name
+
 private val DEFAULT_LANGUAGES = listOf(
     "en" to "English", "fr" to "Français", "es" to "Español", "de" to "Deutsch", "it" to "Italiano",
     "pt" to "Português", "nl" to "Nederlands", "tr" to "Türkçe", "ar" to "العربية",
@@ -308,7 +317,7 @@ private fun LeagueTile(lg: League, index: Int, width: Dp, onClick: () -> Unit, m
             Row(Modifier.fillMaxSize().padding(start = 9.dp, end = if (on) 22.dp else 6.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 Text(placeOf(lg.key).flag, fontSize = 11.sp)
-                Text(lg.name.uppercase(), fontFamily = Scoreboard, fontWeight = FontWeight.Bold, fontSize = 12.5.sp,
+                Text(chipName(lg).uppercase(), fontFamily = Scoreboard, fontWeight = FontWeight.Bold, fontSize = 12.5.sp,
                     color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             if (on) Box(Modifier.align(Alignment.CenterEnd).padding(end = 5.dp).size(15.dp).background(Accent, CircleShape),

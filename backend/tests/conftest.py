@@ -15,3 +15,5 @@ def no_network_for_the_calendars(monkeypatch, tmp_path):
     monkeypatch.setattr(standings, "wikitext", closed)  # nor the standings' tables
     monkeypatch.setattr(standings, "draw", closed)
     monkeypatch.setattr(schedules, "THAI_TOURNAMENTS", {})  # nor the Thai League's API: no season, no call
+    monkeypatch.setattr(schedules, "_page", closed)  # nor ileague.id (the Super League's rounds)
+    monkeypatch.setattr(schedules, "SCOTPREM_SEASONS", {})  # nor fixturedownload.com for Scotland: no season, no call
