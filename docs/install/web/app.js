@@ -44,7 +44,7 @@
   }
   var HOME_FIRST = { US: 1, CA: 1 };
   var BUILT_IN_HOME = { GB: ["epl", "facup"], ES: ["laliga", "copadelrey"], IT: ["seriea", "coppaitalia"], DE: ["bundesliga", "pokal"], FR: ["ligue1", "cdf"],
-    TH: ["thaileague"], VN: ["vleague"], MX: ["ligamx"], US: ["nfl", "nba", "nhl", "mlb", "mls"], CA: ["nfl", "nba", "nhl", "mlb", "mls"], BR: ["brasileirao"], AR: ["lpf"],
+    TH: ["thaileague"], VN: ["vleague"], ID: ["idsl"], MX: ["ligamx"], US: ["nfl", "nba", "nhl", "mlb", "mls"], CA: ["nfl", "nba", "nhl", "mlb", "mls"], BR: ["brasileirao"], AR: ["lpf"],
     PT: ["ligaportugal"], NL: ["eredivisie"], TR: ["superlig"], SA: ["saudi"], BE: ["proleague"], GR: ["gsl"], JP: ["j1"] };
   var FEED_LANGS = ["en", "fr", "es", "de", "it", "pt", "nl", "tr", "ar", "th", "vi", "el"];
   // Countries offered in Settings, besides those the feed's channels come from.
@@ -1416,7 +1416,7 @@
   var LEAGUE_CODES = { nba: "NBA", nhl: "NHL", nfl: "NFL", mlb: "MLB", epl: "PL", laliga: "LL", seriea: "SA", bundesliga: "BL", ligue1: "L1",
     eredivisie: "ED", ligaportugal: "LP", saudi: "SPL", superlig: "SL", proleague: "JPL", gsl: "GSL", j1: "J1", betclicelite: "BE", euroleague: "EL",
     top14: "T14", sixnations: "6N", nationschamp: "NC", ucl: "UCL", uel: "UEL", uecl: "ECL", unl: "UNL",
-    thaileague: "T1", vleague: "VL", aseancup: "AFF", ligamx: "MX", mls: "MLS", lpf: "LPF", brasileirao: "BR",
+    thaileague: "T1", vleague: "VL", idsl: "BRI", aseancup: "AFF", ligamx: "MX", mls: "MLS", lpf: "LPF", brasileirao: "BR",
     championscup: "CC", challengecup: "ChC", ao: "AO", facup: "FA", carabao: "EFL", copadelrey: "CdR", coppaitalia: "CI", cdf: "CdF", pokal: "DFB", ufc: "UFC", pfl: "PFL", oktagon: "OKT", cagewarriors: "CW" };
   function leagueCode(key, name) { return LEAGUE_CODES[key] || String(name || key).slice(0, 3).toUpperCase(); }
   /** Where "Open in YouTube" goes. A Samsung TV's browser gets YouTube's TV interface: the desktop site
@@ -2197,7 +2197,7 @@
     championscup: ["europe", "EU"], challengecup: ["europe", "EU"], sixnations: ["europe", "\uD83C\uDF0D"],
     ufc: ["americas", "US"], pfl: ["americas", "US"], oktagon: ["europe", "CZ"], cagewarriors: ["europe", "GB"],
     nba: ["americas", "US"], nhl: ["americas", "US"], nfl: ["americas", "US"], mlb: ["americas", "US"], mls: ["americas", "US"], ligamx: ["americas", "MX"], lpf: ["americas", "AR"],
-    brasileirao: ["americas", "BR"], saudi: ["middle_east", "SA"], thaileague: ["asia", "TH"], vleague: ["asia", "VN"], j1: ["asia", "JP"],
+    brasileirao: ["americas", "BR"], saudi: ["middle_east", "SA"], thaileague: ["asia", "TH"], vleague: ["asia", "VN"], idsl: ["asia", "ID"], j1: ["asia", "JP"],
     aseancup: ["asia", "\uD83C\uDF0F"], nationschamp: ["world", "\uD83C\uDF0D"] };
   function placeOf(key) {
     var p = PLACES[key] || ["world", "\uD83C\uDF0D"];
