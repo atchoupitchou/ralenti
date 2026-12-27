@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ralenti · Panneau Réseaux de l'admin (maquette)</title>
+<meta name="claude:search" content="Maquette d'un panneau « Réseaux » pour une page d'administration privée : état du compte Threads (arrêté ou actif) avec un bouton de relance, chiffres d'engagement par message et visites amenées sur le site, et des brouillons de messages pour X à ouvrir dans X par un lien pré-rempli, validés à la main.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FCFEFA,#0a1711);--card:light-dark(#fff,#131f1a);--line:light-dark(#E4E8E0,#22302a);--ink:light-dark(#0E1A14,#e8efe9);--mut:light-dark(#5d6b63,#9fb0a6);--acc:light-dark(#5b8a00,#b9f100);--accbg:light-dark(#eef6dc,#1d2b10);--red:light-dark(#c8323f,#f2575a);--redbg:light-dark(#fff3f1,#1c1513);--amb:light-dark(#a06a00,#e0a020)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 14px}
+h2{font-size:24px;line-height:1.15;margin:44px 0 10px}
+h3{font-size:17px;margin:0 0 6px}
+p{max-width:70ch}
+.lead{font-size:18px;color:var(--mut);max-width:72ch}
+.note{font-size:13px;color:var(--mut)}
+.verdict{background:var(--accbg);border-radius:12px;padding:14px 18px;margin:18px 0;max-width:900px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card p{margin:4px 0;font-size:15px}
+.bad{color:var(--red);font-weight:600}
+/* mock frames */
+.frames{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start;margin-top:14px}
+@media(max-width:900px){.frames{grid-template-columns:minmax(0,1fr)}.phone{justify-self:center}}
+.frame{border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
+.cap{font-size:13px;color:var(--mut);margin:0 0 6px}
+.d-head{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px}.tag{font-size:11px;border:1px solid var(--acc);color:var(--acc);border-radius:6px;padding:1px 6px;margin-left:6px}
+.upd{margin-left:auto;font-size:12px;color:var(--mut)}
+.tabs{display:flex;gap:2px;padding:0 12px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{all:unset;cursor:pointer;padding:11px 12px 9px;font-weight:600;font-size:14px;color:var(--mut);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+.tabs button:focus-visible,.bb button:focus-visible,.sub button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.b{display:inline-block;min-width:18px;padding:0 5px;margin-left:5px;border-radius:9px;font-size:11px;line-height:18px;text-align:center;background:var(--red);color:#fff}
+.sub{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px 0}
+.sub button{all:unset;cursor:pointer;font-size:13px;padding:5px 11px;border-radius:16px;border:1px solid var(--line)}
+.sub button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.view{padding:14px 18px 18px;min-height:360px}
+.vline{font-size:14px;margin:0 0 12px;padding:8px 12px;border-radius:8px;background:var(--accbg)}
+.vline.r{background:var(--redbg)}
+.blk{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:var(--card)}
+.blk h4{margin:0 0 6px;font-size:13px}
+.row{display:flex;gap:8px;align-items:center;font-size:13px;padding:4px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .go{margin-left:auto;font-size:12px;color:var(--acc);font-weight:600;white-space:nowrap}
+.bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.ph{height:10px;border-radius:5px;background:var(--line)}.ph.s{width:60%}.ph.m{width:80%}
+.gauge{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}.gauge i{display:block;height:100%;background:var(--acc)}
+.gauge.r i{background:var(--red)}
+.phone{width:300px}
+.phone .frame{height:620px;display:flex;flex-direction:column;border-radius:26px}
+.p-head{display:flex;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;gap:8px}
+.p-body{flex:1;overflow:auto}
+.p-body .view{min-height:0;padding:12px 14px}
+.p-body .sub{padding:10px 14px 0}
+.bb{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--card)}
+.bb button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 9px;font-size:10.5px;color:var(--mut);position:relative;min-height:44px;justify-content:center}
+.bb button[aria-selected=true]{color:var(--ink);font-weight:700}
+.bb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}
+.bb .b{position:absolute;top:3px;left:55%;margin:0;font-size:10px;line-height:15px;min-width:15px}
+/* tree */
+.tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:12px}
+.tree .card h3{display:flex;justify-content:space-between;gap:8px}
+.tree ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.from{font-size:12px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+ol li,ul li{margin:4px 0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}}
+@media(prefers-reduced-motion:no-preference){.view{animation:f .15s ease}@keyframes f{from{opacity:.4}}}
+
+.mock{font-size:12px;color:var(--amb);border:1px dashed var(--amb);border-radius:8px;padding:6px 10px;margin:10px 0;max-width:900px}
+.stop{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.stop p{margin:0;flex:1 1 260px}
+.btn{all:unset;cursor:pointer;font-size:13px;font-weight:700;padding:5px 12px;border-radius:16px;border:1px solid var(--acc);color:var(--acc);white-space:nowrap}
+.btn.f{background:var(--acc);color:var(--bg)}
+.btn.g{border-color:var(--line);color:var(--mut);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:6px 0 8px}
+.kpi{font-size:12px;color:var(--mut)}.kpi b{display:block;font-size:22px;color:var(--ink);line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi i{font-style:normal;font-size:11px}
+.net{display:flex;align-items:center;gap:8px;margin:0 0 4px}.net h4{margin:0;font-size:15px}
+.st{font-size:11px;font-weight:700;padding:1px 7px;border-radius:9px;background:var(--redbg);color:var(--red)}
+.st.ok{background:var(--accbg);color:var(--acc)}
+.st.n{background:var(--line);color:var(--mut)}
+.mini td,.mini th{padding:5px 6px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.mini td.n,.mini th.n{text-align:right}
+.draft{border-top:1px solid var(--line);padding:8px 0}
+.draft:first-of-type{border-top:0}
+.draft pre{white-space:pre-wrap;font:14px/1.45 system-ui,sans-serif;margin:0 0 6px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.draft .meta{font-size:12px;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.draft .meta .btns{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px}
+.p-body .kpi b{font-size:18px}
+.p-body .draft pre{font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>Un panneau « Réseaux » dans l'admin</h1>
+<p class="lead">Ta demande du 25 déc. : « un panneau admin pour les réseaux sociaux (pour suivre les métriques d'engagement) mais aussi pour pouvoir poster sur X à l'avenir. » Le problème qui l'a fait naître : Threads est arrêté depuis le 20 déc., 15 h 02, et personne ne l'a vu pendant cinq jours.</p>
+<div class="verdict"><b>Ce que je propose.</b> Une pastille <b>Réseaux</b> dans Chiffres (à côté d'Audience, Robot, Consommation, Porte). Un compte arrêté monte en rouge dans <b>Aujourd'hui</b>, avec un bouton pour le relancer. Pour X : pas de robot ni d'API. J'écris des brouillons dans ton style, tu les ouvres dans X d'un clic, déjà remplis, et c'est toi qui appuies sur « Poster ».</div>
+<p class="mock">Maquette : tous les chiffres sont inventés, pour la forme. Seuls le motif et l'heure de l'arrêt de Threads sont vrais (lus dans la branche state, publique).</p>
+
+<h2>La vue, à l'ordinateur et au téléphone</h2>
+<div class="frames">
+ <div>
+  <p class="cap">Ordinateur, Chiffres › Réseaux</p>
+  <div class="frame">
+   <div class="d-head"><span class="brand">Ralenti<span class="tag">ADMIN</span></span><span class="upd">Mis à jour il y a 3 min</span></div>
+   <div class="tabs"><button>Aujourd'hui<span class="b">2</span></button><button>Feuille de route</button><button aria-selected="true">Chiffres<span class="b">2</span></button><button>Rouages</button><button>Carnet</button></div>
+   <div class="sub"><button>Audience</button><button>Robot</button><button>Consommation</button><button>Porte</button><button aria-pressed="true">Réseaux</button></div>
+   <div class="view">
+    <h3>Réseaux</h3>
+    <p class="note" style="margin:-4px 0 10px">ce que nos messages font venir, et ce qui attend d'être publié</p>
+    <div class="vline r stop"><p><b>Threads est arrêté depuis le 20 déc., 15 h 02.</b> Meta a refusé le message sur Man City – Hull City (erreur « Fatal »). Rien n'est parti depuis : 11 matchs auraient eu leur message.</p><button class="btn f">Relancer Threads</button><button class="btn g">Voir le détail</button></div>
+    <div class="cols">
+     <div class="blk">
+      <div class="net"><h4>Threads · @ralenti.app</h4><span class="st">arrêté</span></div>
+      <div class="kpis">
+       <div class="kpi"><b>41</b>abonnés <i>+3 en 7 j</i></div>
+       <div class="kpi"><b>1 280</b>vues, 7 j</div>
+       <div class="kpi"><b>23</b>interactions, 7 j <i>j'aime, réponses, reposts</i></div>
+       <div class="kpi"><b>58</b>visites amenées, 7 j <i>1 pour 22 vues</i></div>
+      </div>
+      <table class="mini"><thead><tr><th>Message</th><th class="n">vues</th><th class="n">inter.</th><th class="n">visites</th></tr></thead><tbody>
+       <tr><td>19 déc. · Liverpool – Tottenham</td><td class="n">612</td><td class="n">11</td><td class="n">27</td></tr>
+       <tr><td>18 déc. · Lecce – Inter</td><td class="n">304</td><td class="n">5</td><td class="n">14</td></tr>
+       <tr><td>17 déc. · Trail Blazers @ Nuggets</td><td class="n">201</td><td class="n">4</td><td class="n">9</td></tr>
+       <tr><td>17 déc. · Cavaliers @ Spurs</td><td class="n">163</td><td class="n">3</td><td class="n">8</td></tr>
+      </tbody></table>
+      <p class="note">Vues et interactions : lues chez Threads, message par message. Visites : comptées chez nous, d'après la page d'où vient le visiteur.</p>
+     </div>
+     <div class="blk">
+      <div class="net"><h4>X</h4><span class="st n">à la main</span></div>
+      <div class="kpis">
+       <div class="kpi"><b>3</b>brouillons à voir</div>
+       <div class="kpi"><b>2</b>publiés, 7 j</div>
+       <div class="kpi"><b>19</b>visites amenées, 7 j</div>
+      </div>
+      <div class="draft"><pre>Liverpool – Tottenham : quatre versions du résumé, une seule passe en France. Les trois autres, il faut voyager. Ou presque.
+ralenti.app/match/epl/2026-12-19-liverpool-tottenham/</pre>
+       <div class="meta"><span>178 / 280</span><span>pour la page du match</span><span class="btns"><button class="btn f">Ouvrir dans X</button><button class="btn g">Modifier</button><button class="btn g">Écarter</button></span></div></div>
+      <div class="draft"><pre>Bayern – Werder : les résumés sont là, sans pub, sans compte. Même pas besoin de savoir où il passe. Gratuit, non ?
+ralenti.app/match/bundesliga/2026-12-18-bayern-werder-bremen/</pre>
+       <div class="meta"><span>141 / 280</span><span class="btns"><button class="btn f">Ouvrir dans X</button><button class="btn g">Modifier</button><button class="btn g">Écarter</button></span></div></div>
+      <p class="note">Après « Ouvrir dans X », le brouillon demande « Publié ? Oui / Non ». Les chiffres propres à X (vues, j'aime) n'y sont pas : il faudrait son API, payante. On compte seulement les visites qui arrivent depuis X.</p>
+     </div>
+    </div>
+   </div>
+  </div>
+  <p class="cap" style="margin-top:14px">Et dans Aujourd'hui, en tête des alertes, tant que l'arrêt dure :</p>
+  <div class="frame"><div class="view" style="min-height:0">
+   <div class="blk"><h4>Alertes</h4>
+    <div class="row"><span class="bad">Threads est arrêté depuis 5 jours</span><span class="go">Chiffres › Réseaux</span></div>
+    <div class="row">3 brouillons X à voir, le plus ancien d'hier<span class="go">Chiffres › Réseaux</span></div>
+    <div class="row">Taille du flux : 84 % de la limite<span class="go">Chiffres › Robot</span></div>
+   </div></div></div>
+ </div>
+ <div class="phone">
+  <p class="cap">Téléphone</p>
+  <div class="frame">
+   <div class="p-head"><b>Ralenti</b><span class="tag">ADMIN</span></div>
+   <div class="p-body">
+    <div class="sub"><button>Audience</button><button>Robot</button><button>Conso.</button><button>Porte</button><button aria-pressed="true">Réseaux</button></div>
+    <div class="view">
+     <div class="vline r"><b>Threads arrêté depuis le 20 déc.</b> Meta a refusé un message.<br><button class="btn f" style="margin-top:6px">Relancer Threads</button></div>
+     <div class="blk"><div class="net"><h4>Threads</h4><span class="st">arrêté</span></div>
+      <div class="kpis"><div class="kpi"><b>41</b>abonnés</div><div class="kpi"><b>1 280</b>vues, 7 j</div><div class="kpi"><b>23</b>interactions</div><div class="kpi"><b>58</b>visites</div></div></div>
+     <div class="blk"><div class="net"><h4>X</h4><span class="st n">à la main</span></div>
+      <div class="draft"><pre>Liverpool – Tottenham : quatre versions du résumé, une seule passe en France. Les trois autres, il faut voyager. Ou presque.
+ralenti.app/match/epl/…</pre>
+       <div class="meta"><span>178 / 280</span><span class="btns"><button class="btn f">Ouvrir dans X</button><button class="btn g">Écarter</button></span></div></div>
+      <p class="note">+ 2 autres brouillons</p></div>
+    </div>
+   </div>
+   <nav class="bb"><button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Aujourd'hui<span class="b">2</span></button><button><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></svg>Route</button><button aria-selected="true"><svg viewBox="0 0 24 24"><path d="M6 20V10M12 20V4M18 20v-7"/></svg>Chiffres<span class="b">2</span></button><button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2"/></svg>Rouages</button><button><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M20 16l-5-5-8 8"/></svg>Carnet</button></nav>
+  </div>
+ </div>
+</div>
+
+<h2>Comment ça marche, sans clé dans l'admin</h2>
+<div class="grid">
+ <div class="card"><h3>« Relancer Threads »</h3><p>Le bouton n'appelle ni GitHub ni Meta. Il envoie ta décision, mot pour mot, comme « Répondre » : « Relance Threads ». Android pose la date de reprise (THREADS_RESTART) au passage suivant. Avec sa nouvelle règle, ce bouton ne sert plus que si Meta refuse le compte lui-même ou trois matchs de suite : la ligne rouge dit alors lequel, avec le motif de Meta.</p></div>
+ <div class="card"><h3>« Ouvrir dans X »</h3><p>Le bouton ouvre X avec le texte et le lien déjà écrits (le lien de publication pré-remplie qu'X offre à tout le monde). Tu relis, tu changes un mot si tu veux, tu postes. Aucun compte X n'est relié à l'admin : c'est celui qui est ouvert dans ton navigateur.</p></div>
+ <div class="card"><h3>Les brouillons</h3><p>Je les écris dans ton style (court, direct, sans émoji ni dièse), toujours vers une page de match, jamais avec le score. Deux ou trois par semaine, sur les matchs qui ont fait venir du monde. Un brouillon pas ouvert en 3 jours s'efface tout seul.</p></div>
+ <div class="card"><h3>Les chiffres</h3><p><b>Threads</b> : vues et interactions par message, abonnés, lus chez Meta. C'est gratuit, si le jeton a la permission des statistiques : le robot le dira au premier passage après la correction d'android. Sans elle, il faudra refaire le jeton à la main, une fois. <b>Visites amenées</b> : comptées chez nous, pour Threads comme pour X, sans rien demander à personne.</p></div>
+</div>
+
+<h2>Ce que le panneau ne fait pas</h2>
+<ul>
+ <li>Aucun message parti tout seul sur X, et aucune réponse, aucun j'aime, aucun abonnement automatiques, sur aucun réseau.</li>
+ <li>Pas de vues ni de j'aime d'X : son API est payante, et on n'en prend pas tant qu'il y a si peu de monde.</li>
+ <li>Pas de clé, ni dans l'admin ni dans un message. Les chiffres de Threads sont lus par la machine qui fabrique l'admin, toutes les heures.</li>
+</ul>
+
+<h2>Qui ferait quoi, si tu dis oui</h2>
+<table class="stack"><thead><tr><th>Qui</th><th>Quoi</th></tr></thead><tbody>
+ <tr><td>android (t1q)</td><td>Déjà écrit, pas en service (branche threads-reprise) : un message refusé écarte ce match, le compte continue ; il ne s'arrête plus que si Meta refuse le compte lui-même ou après trois matchs refusés de suite ; le motif de Meta est gardé ; l'identifiant de chaque message et la permission des statistiques (« insights ») sont notés dans threads.json. La relance, sur ton oui.</td></tr>
+ <tr><td>web (t17)</td><td>La pastille Réseaux, la ligne dans Aujourd'hui, les deux boutons. Les chiffres de Threads, lus à chaque fabrication de l'admin.</td></tr>
+ <tr><td>ux (t1w)</td><td>Les brouillons X, dans un fichier privé que l'admin lit. Je relis le panneau construit.</td></tr>
+</tbody></table>
+<p class="note">Maquette ux, 25 déc. 2026. Rien n'est construit.</p>
+</main>
+</body>
+</html>

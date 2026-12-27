@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image de partage des pages de compétition · maquette UX</title>
+<style>
+:root{--bg:#f4f1ea;--ink:#13201a;--mute:#5b6660;--line:#d9d4c8;--lime:#b8f000;--wa:#dcf8c6;--dark:#0e1512}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:28px;line-height:1.2;margin:0 0 8px}
+h2{font-size:20px;margin:40px 0 4px}
+p.lead{max-width:760px;color:var(--mute);margin:0 0 8px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:16px}
+@media (max-width:900px){.row{grid-template-columns:1fr}}
+.opt h3{font-size:15px;margin:0 0 8px}
+.opt h3 span{display:inline-block;min-width:22px;padding:0 6px;margin-right:6px;border-radius:6px;background:var(--ink);color:#fff;text-align:center}
+.opt.reco h3 span{background:#3d6b00}
+.bubble{background:var(--wa);border-radius:14px;padding:6px;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.img{aspect-ratio:1200/630;border-radius:10px;overflow:hidden;position:relative;background:#222}
+.img>img{width:100%;height:100%;object-fit:cover;display:block}
+.meta{padding:8px 8px 4px}
+.meta b{display:block;font-size:14px}
+.meta small{display:block;color:#55605a;font-size:13px;line-height:1.35}
+.meta i{font-style:normal;font-size:12px;color:#55605a}
+.note{font-size:14px;color:var(--mute);margin:8px 2px 0}
+.note b{color:var(--ink)}
+/* current generic image, drawn */
+.gen{background:var(--dark);color:#fff;padding:7% 6%;height:100%;display:flex;flex-direction:column;justify-content:space-between}
+.gen .t{font:800 clamp(14px,3.1vw,26px)/1 "Big Shoulders Display","Barlow Condensed","Arial Narrow",Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.gen .t em{color:var(--lime);font-style:normal}
+.gen .f{font-size:clamp(8px,1.2vw,11px);color:#cfd8d2}
+.gen .f b{color:var(--lime)}
+.logo{display:flex;align-items:center;gap:6px;font:800 clamp(11px,1.6vw,15px)/1 "Big Shoulders Display","Barlow Condensed","Arial Narrow",Impact,sans-serif;letter-spacing:.04em}
+.logo svg{width:1.3em;height:1.3em}
+/* option B drawn card */
+.drawn{background:#fbfaf6;color:var(--ink);height:100%;padding:5.5% 6%;display:flex;flex-direction:column;gap:3%}
+.drawn .top{display:flex;justify-content:space-between;align-items:center}
+.drawn .comp{font:800 clamp(16px,3.4vw,30px)/1 "Big Shoulders Display","Barlow Condensed","Arial Narrow",Impact,sans-serif;text-transform:uppercase}
+.drawn .sub{font-size:clamp(8px,1.25vw,12px);color:var(--mute);margin-top:-1%}
+.drawn ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:6%;row-gap:2px;font-size:clamp(7px,1.15vw,11px)}
+.drawn li{display:flex;justify-content:center;gap:5px;border-bottom:1px solid #e6e2d8;padding:2px 0;white-space:nowrap}
+.drawn li .a{flex:1;text-align:right;overflow:hidden;text-overflow:ellipsis}
+.drawn li .b{flex:1;overflow:hidden;text-overflow:ellipsis}
+.drawn li .v{color:#9aa39d}
+.drawn.ufc li{grid-column:span 2}
+.drawn .bar{margin-top:auto;height:4px;border-radius:2px;background:var(--lime);width:22%}
+table{border-collapse:collapse;width:100%;margin-top:12px;font-size:14px;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#ece8de}
+.q{margin-top:32px;padding:16px 18px;border-left:4px solid #3d6b00;background:#fff;border-radius:0 8px 8px 0}
+.q p{margin:4px 0}
+code{font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>Une image de partage qui ressemble à la page partagée</h1>
+<p class="lead">Ce qui se passe aujourd'hui : une page de match se partage avec la vignette de sa meilleure version, prise sans le score (votre choix du 20 déc.). Les pages de compétition, de soirée UFC, d'équipe, ainsi qu'Explorer et l'accueil, montrent toutes la même affiche de l'appli. C'est elle que vous avez reçue pour l'UFC 335 : un écran d'Android TV avec la Coupe de France.</p>
+<p class="lead">Ci-dessous, deux façons de faire pour les pages de compétition, de soirée et d'équipe, montrées sur deux pages réelles. L'accueil, Explorer et /web gardent l'affiche de l'appli, puisqu'ils présentent bien l'appli.</p>
+
+<h2>Résumés de l'UFC 335 (12 déc.)</h2>
+<div class="row">
+  <div class="opt">
+    <h3><span>0</span>Aujourd'hui</h3>
+    <div class="bubble">
+      <div class="img"><div class="gen">
+        <div class="logo"><svg viewBox="0 0 24 24"><path d="M5 4l13 8-13 8z" fill="#b8f000"/></svg>RALENTI</div>
+        <div class="t">Tous les résumés<br>de tes matchs,<br><em>au même endroit</em></div>
+        <div class="f"><b>ralenti.app</b> · Android TV · Samsung · LG · iPhone</div>
+      </div></div>
+      <div class="meta"><b>Résumés de l'UFC 335 (12 déc.) · Ralenti</b><small>Gratuit. Dernier en date : UFC 335 (12 déc.)…</small><i>ralenti.app</i></div>
+    </div>
+    <p class="note">On croit partager l'appli et pas la soirée, et l'écran montré est un match de foot.</p>
+  </div>
+  <div class="opt reco">
+    <h3><span>A</span>La vignette du combat ou du match phare</h3>
+    <div class="bubble">
+      <div class="img"><img src="https://i.ytimg.com/vi/TT6kn1eZsCU/maxresdefault.jpg" alt="Vignette YouTube de Pereira contre Pavlovich"></div>
+      <div class="meta"><b>Résumés de l'UFC 335 (12 déc.) · Ralenti</b><small>Gratuit. Dernier en date : UFC 335 (12 déc.)…</small><i>ralenti.app</i></div>
+    </div>
+    <p class="note"><b>Même règle que les pages de match.</b> On prend la vignette du combat principal, ou du « résumé long » de la soirée s'il existe, sans le score. Aucune image à fabriquer ni à stocker.</p>
+  </div>
+  <div class="opt">
+    <h3><span>B</span>Une image dessinée comme la page</h3>
+    <div class="bubble">
+      <div class="img"><div class="drawn ufc">
+        <div class="top"><div class="logo" style="color:var(--ink)"><svg viewBox="0 0 24 24"><path d="M5 4l13 8-13 8z" fill="#6c9a00"/></svg>RALENTI</div><span class="sub">ralenti.app</span></div>
+        <div><div class="comp">UFC 335</div><div class="sub">12.12.2026 · Las Vegas · 9 combats · 22 versions</div></div>
+        <ul>
+          <li><span class="a">Alex Pereira</span><span class="v">vs</span><span class="b">Sergei Pavlovich</span></li>
+          <li><span class="a">Diego Lopes</span><span class="v">vs</span><span class="b">Charles Oliveira</span></li>
+          <li><span class="a">…</span><span class="v"></span><span class="b"></span></li>
+        </ul>
+        <div class="bar"></div>
+      </div></div>
+      <div class="meta"><b>Résumés de l'UFC 335 (12 déc.) · Ralenti</b><small>Gratuit. Dernier en date : UFC 335 (12 déc.)…</small><i>ralenti.app</i></div>
+    </div>
+    <p class="note">Les affiches de la soirée, sans les résultats. Ressemble à la page, mais l'image est petite dans une messagerie, et le texte y devient minuscule.</p>
+  </div>
+</div>
+
+<h2>Derniers résumés de la Ligue 1 · J14</h2>
+<div class="row">
+  <div class="opt">
+    <h3><span>0</span>Aujourd'hui</h3>
+    <div class="bubble">
+      <div class="img"><div class="gen">
+        <div class="logo"><svg viewBox="0 0 24 24"><path d="M5 4l13 8-13 8z" fill="#b8f000"/></svg>RALENTI</div>
+        <div class="t">Tous les résumés<br>de tes matchs,<br><em>au même endroit</em></div>
+        <div class="f"><b>ralenti.app</b> · Android TV · Samsung · LG · iPhone</div>
+      </div></div>
+      <div class="meta"><b>Derniers résumés de la Ligue 1 · J14 (13 déc.) · Ralenti</b><small>Gratuit…</small><i>ralenti.app</i></div>
+    </div>
+  </div>
+  <div class="opt reco">
+    <h3><span>A</span>La vignette du match « à ne pas rater »</h3>
+    <div class="bubble">
+      <div class="img"><img src="https://i.ytimg.com/vi/FY_NLBeR1s4/maxresdefault.jpg" alt="Vignette YouTube de Rennes contre Monaco"></div>
+      <div class="meta"><b>Derniers résumés de la Ligue 1 · J14 (13 déc.) · Ralenti</b><small>Gratuit…</small><i>ralenti.app</i></div>
+    </div>
+    <p class="note">La page dit déjà « À ne pas rater : Rennes – Monaco ». L'image vient de ce match. Sur une page d'équipe, c'est le dernier match de l'équipe.</p>
+  </div>
+  <div class="opt">
+    <h3><span>B</span>Une image dessinée comme la page</h3>
+    <div class="bubble">
+      <div class="img"><div class="drawn">
+        <div class="top"><div class="logo" style="color:var(--ink)"><svg viewBox="0 0 24 24"><path d="M5 4l13 8-13 8z" fill="#6c9a00"/></svg>RALENTI</div><span class="sub">ralenti.app</span></div>
+        <div><div class="comp">Ligue 1 · J14</div><div class="sub">11 – 13.12 · 9 matchs · 55 versions</div></div>
+        <ul>
+          <li><span class="a">Auxerre</span><span class="v">–</span><span class="b">Toulouse</span></li>
+          <li><span class="a">PSG</span><span class="v">–</span><span class="b">Paris FC</span></li>
+          <li><span class="a">Nice</span><span class="v">–</span><span class="b">Lens</span></li>
+          <li><span class="a">Angers</span><span class="v">–</span><span class="b">Strasbourg</span></li>
+          <li><span class="a">Brest</span><span class="v">–</span><span class="b">Troyes</span></li>
+          <li><span class="a">Le Havre</span><span class="v">–</span><span class="b">Le Mans</span></li>
+          <li><span class="a">Lorient</span><span class="v">–</span><span class="b">Lille</span></li>
+          <li><span class="a">Rennes</span><span class="v">–</span><span class="b">Monaco</span></li>
+          <li><span class="a">Lyon</span><span class="v">–</span><span class="b">Marseille</span></li>
+        </ul>
+        <div class="bar"></div>
+      </div></div>
+      <div class="meta"><b>Derniers résumés de la Ligue 1 · J14 (13 déc.) · Ralenti</b><small>Gratuit…</small><i>ralenti.app</i></div>
+    </div>
+  </div>
+</div>
+
+<h2>Ce que chacune coûte</h2>
+<table>
+  <tr><th></th><th>A · vignette du match phare</th><th>B · image dessinée</th></tr>
+  <tr><td>Cohérence avec la page</td><td>Bonne : on voit le sport et un match de la page, comme pour une page de match.</td><td>La meilleure sur un grand écran. Dans WhatsApp, l'image fait 300 px de large et neuf lignes de noms deviennent illisibles.</td></tr>
+  <tr><td>Résultats dévoilés</td><td>Non : on prend une version sans le score (la liste <code>thumb_score.json</code> existe déjà).</td><td>Non : les affiches seulement.</td></tr>
+  <tr><td>Fabrication</td><td>Rien : on change une ligne dans l'en-tête des pages.</td><td>Le robot doit dessiner une image par compétition à chaque journée (polices, Pillow), ce qui allonge son passage.</td></tr>
+  <tr><td>Écritures R2</td><td>Aucune en plus si le changement part avec la réécriture unique de l'indonésien. Les pages de compétition sont de toute façon réécrites à chaque journée.</td><td>Une image par compétition et par journée, plus une par langue si un mot y est écrit.</td></tr>
+  <tr><td>Images de chaînes</td><td>Comme aujourd'hui sur les pages de match : un lien vers la vignette chez YouTube.</td><td>Aucune.</td></tr>
+</table>
+
+<div class="q">
+<p><b>Ma recommandation : A.</b> Elle applique aux pages de compétition, de soirée et d'équipe la règle que vous avez déjà choisie pour les pages de match. Elle peut partir avec la réécriture unique qu'android prépare pour l'indonésien, donc sans coût R2 de plus.</p>
+<p>Si une page n'a encore aucune vidéo (une compétition qui commence), elle garde l'affiche de l'appli.</p>
+</div>
+</main>
+</body>
+</html>

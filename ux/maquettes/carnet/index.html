@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carnet de captures</title>
+<meta name="claude:search" content="Maquette d'un carnet de captures pour l'admin privé de Ralenti : chaque écran des télés est photographié à chaque version, rangé par repère, annoté de notes épinglées et comparable dans le temps. Ressemble à une galerie avec fil de commentaires, en thème sombre et clair, avec deux questions à trancher.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f5,#0d1511);--fg:light-dark(#0A1610,#eef2ee);--mut:light-dark(#56615a,#9aa69e);--card:light-dark(#fff,#16201b);--line:light-dark(#dfe3df,#26322b);--acc:light-dark(#4d6b00,#B6F000);--accbg:light-dark(#4d6b00,#B6F000);--accfg:light-dark(#fff,#0A1610);--red:light-dark(#a33,#ff8f8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 10px}
+h2{font-size:1.35rem;margin:40px 0 10px}
+p,li{max-width:72ch}.lead{color:var(--mut);font-size:1.05rem}
+.q{border-left:4px solid var(--acc);background:var(--card);padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0}
+.eg{font-size:13px;color:var(--mut)}
+/* app frame */
+.app{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden;margin:18px 0}
+.top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.top b{font-size:15px}.top a{color:var(--mut);text-decoration:none;padding:4px 0}.top a.on{color:var(--fg);border-bottom:2px solid var(--acc)}
+.top .r{margin-left:auto;color:var(--mut)}
+.cols{display:grid;grid-template-columns:260px minmax(0,1fr) 300px}
+@media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}.side{border-right:0!important;border-bottom:1px solid var(--line)}.notes{border-left:0!important;border-top:1px solid var(--line)}}
+.side{border-right:1px solid var(--line);padding:12px}
+.side h3,.notes h3{font-size:13px;color:var(--mut);font-weight:600;margin:6px 4px 8px}
+.flt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chip{border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:13px;color:var(--mut);background:none;font:inherit;font-size:13px;cursor:pointer;min-height:30px}
+.chip.on{background:var(--accbg);color:var(--accfg);border-color:var(--accbg)}
+.rep{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:9px 10px;color:var(--fg);font:inherit;cursor:pointer;margin:2px 0}
+.rep:hover{background:color-mix(in srgb,var(--acc) 8%,transparent)}.rep.on{background:color-mix(in srgb,var(--acc) 16%,transparent)}
+.rep b{display:block;font-size:14.5px}.rep span{font-size:13px;color:var(--mut)}
+.rep i{font-style:normal;float:right;font-size:12px;background:var(--red);color:var(--bg);border-radius:99px;padding:0 7px;margin-left:6px}
+.main{padding:14px 16px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--mut);margin:0 0 10px}.meta b{color:var(--fg)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.stage{display:grid;gap:10px}.stage.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:600px){.stage.two{grid-template-columns:minmax(0,1fr)}}
+.cap{position:relative}.cap small{display:block;font-size:12.5px;color:var(--mut);margin:4px 0 0}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;margin-top:6px;border-top:1px solid var(--line)}
+.strip button{flex:none;width:132px;background:none;border:2px solid transparent;border-radius:8px;padding:3px;cursor:pointer;color:var(--fg);font:inherit;text-align:left}
+.strip button.on{border-color:var(--acc)}.strip button span{display:block;font-size:12px;color:var(--mut);padding:3px 2px 0;line-height:1.3}
+.notes{border-left:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column}
+.n{border-radius:8px;padding:8px 10px;margin:0 0 8px;background:color-mix(in srgb,var(--fg) 4%,transparent);font-size:14px}
+.n.hi{outline:2px solid var(--acc)}
+.n header{font-size:12.5px;color:var(--mut);margin-bottom:2px}.n header b{color:var(--fg)}
+.pinno{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accbg);color:var(--accfg);font-size:12px;font-weight:700;margin-right:4px}
+.st{font-size:12px;border-radius:99px;padding:0 7px;border:1px solid var(--line);margin-left:4px}
+.st.todo{border-color:var(--red);color:var(--red)}
+.add{margin-top:auto;padding-top:8px}
+.add textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);padding:8px;min-height:64px;resize:vertical}
+.add .row{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.btn{background:var(--accbg);color:var(--accfg);border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;min-height:40px}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* drawn TV screen */
+.tv{container-type:inline-size;position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:linear-gradient(170deg,#1f4a2c,#0f2a17 60%,#0b1d10);font-family:system-ui,sans-serif;color:#fff}
+.tv .yt{position:absolute;right:3cqw;top:3cqw;border:1px dashed #ffffff80;border-radius:4px;font-size:2.1cqw;padding:.4cqw 1cqw;color:#ffffffb0}
+.tv .shade{position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(#0000,#000c)}
+.tv .t{position:absolute;left:5cqw;bottom:20cqw;font-weight:800;font-size:4.2cqw;letter-spacing:.02em;text-transform:uppercase}
+.tv .s{position:absolute;right:5cqw;bottom:20.5cqw;font-size:2.4cqw;color:#ddd}
+.tv .bar{position:absolute;left:5cqw;right:5cqw;bottom:16.5cqw;height:.7cqw;border-radius:1cqw;background:#ffffff40}
+.tv .bar b{display:block;height:100%;width:22%;background:#c6f432;border-radius:1cqw}
+.tv .pills{position:absolute;left:5cqw;bottom:8cqw;display:flex;gap:1.4cqw}
+.tv .p{border:.25cqw solid #ffffff60;border-radius:5cqw;padding:.8cqw 2cqw;font-size:2.3cqw;color:#eee}.tv .p.f{background:#c6f432;color:#0A1610;border-color:#c6f432}
+.tv .h{position:absolute;left:5cqw;bottom:3.5cqw;font-size:2cqw;color:#ccc}
+.tv .toast{position:absolute;left:5cqw;bottom:24cqw;background:#0A1610e6;border:.25cqw solid #c6f432;border-radius:1.4cqw;padding:1.2cqw 2.2cqw;font-size:2.5cqw}
+.tv.home{background:#0d1511}
+.tv .row{position:absolute;left:5cqw;right:0;display:flex;gap:2cqw}.tv .row i{flex:none;width:22cqw;height:12.5cqw;border-radius:1.2cqw;background:linear-gradient(135deg,#7a2333,#2a1430)}
+.tv .lbl{position:absolute;left:5cqw;font-weight:700;font-size:2.6cqw}
+.tv.ink .lbl,.tv.ink .t{color:#000}
+.pin{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:var(--accbg);color:var(--accfg);display:grid;place-items:center;font-weight:700;font-size:13px;border:2px solid #0A1610;cursor:pointer;padding:0}
+.pin.hi{box-shadow:0 0 0 4px #c6f43280}
+/* storage figure */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(max-width:800px){.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14.5px}
+.flow b{display:block;font-size:15px;margin-bottom:4px}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:14.5px;min-width:560px}td,th{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+code{overflow-wrap:anywhere;font-size:.9em}
+</style></head><body>
+<section class="band"><div class="wrap">
+<h1>Le carnet de captures, dans l'admin</h1>
+<p class="lead">Ta demande du 22 décembre, transmise par l'orchestre (t1z) : « une maquette de scratchpad (proche de ce qui ressemble à un artefact, qu'on ouvrirait dans l'admin de ralenti) double avantage : ça me permet de travail depuis l'admin. ça nous permet d'historiser les captures et d'avoir des points de référence dans le temps. »</p>
+<div class="q"><b>Ma recommandation.</b> Un onglet « Carnet » dans admin.ralenti.app, derrière la même porte. Chaque capture est rangée sous un <b>repère</b> : un même écran, sur un même appareil, dans une même édition (par exemple « Barre du lecteur · Fire TV Stick · Android TV »). Chaque nouvelle version ajoute une capture au repère, et on compare deux dates côte à côte. Tu y écris des notes épinglées sur l'image ; l'orchestre (t1z) les reçoit et les répartit. Les images vivent dans le stockage privé de l'admin, jamais dans le dépôt public.</div>
+<p>Ci-dessous, l'onglet tel qu'il serait, à essayer : choisis un repère à gauche, une date dans la bande du bas, « Comparer », ou écris une note. Les captures sont dessinées et les notes sont des exemples, sauf la première, qui reprend un vrai défaut.</p>
+
+<div class="app" id="app">
+ <div class="top"><b>Ralenti · admin</b><a href="#">À décider</a><a href="#">Feuille de route</a><a href="#">Audience</a><a href="#">Robot</a><a class="on" href="#">Carnet</a><span class="r">Mis à jour il y a 3 min</span></div>
+ <div class="cols">
+  <div class="side">
+   <div class="flt" id="flt"></div>
+   <h3>Repères</h3>
+   <div id="reps"></div>
+  </div>
+  <div class="main">
+   <div class="meta" id="meta"></div>
+   <div class="tools"><button class="chip" id="cmp">Comparer avec la précédente</button><button class="chip" id="pins">Masquer les épingles</button><button class="chip">Ouvrir l'original (3840 × 2160)</button></div>
+   <div class="stage" id="stage"></div>
+   <div class="strip" id="strip"></div>
+  </div>
+  <div class="notes">
+   <h3 id="nh">Notes</h3>
+   <div id="nl"></div>
+   <div class="add">
+    <textarea id="txt" placeholder="Écrire une note : clique d'abord sur l'image pour l'épingler à un endroit"></textarea>
+    <div class="row"><button class="btn" id="send">Envoyer à l'orchestre</button><span class="eg" id="pinhint">Sans épingle : note sur toute la capture</span></div>
+   </div>
+  </div>
+ </div>
+</div>
+<p class="eg">Exemples : repères, dates et notes inventés pour la maquette, sauf le texte noir de /tv (20–22 déc.).</p>
+
+<h2>Ce que fait l'onglet</h2>
+<ul>
+<li><b>Les repères, à gauche,</b> sont les points de référence dans le temps. Un repère garde toutes les captures du même écran, de version en version. On filtre par édition (Android TV, Play, la référence privée, /tv, /web) et par appareil. Un compteur rouge dit combien de notes attendent une suite.</li>
+<li><b>La capture, au centre,</b> montre en tête la date, l'appareil, l'édition, la version et qui l'a prise. La bande du bas déroule l'histoire du repère. « Comparer » met la capture choisie à côté de la précédente : c'est ce qui aurait montré, le 20 déc., que les textes de /tv étaient passés au noir.</li>
+<li><b>Les notes, à droite,</b> sont ta façon de travailler depuis l'admin. Un clic sur l'image pose une épingle numérotée, puis tu écris. La note part chez l'orchestre (t1z), qui la donne à l'agent concerné. Quand l'agent a fini, sa réponse s'affiche sous ta note et la note passe de « à faire » à « fait ».</li>
+<li><b>Sur téléphone,</b> les trois colonnes s'empilent : repères, capture, notes.</li>
+</ul>
+
+<h2>Où vivent les captures</h2>
+<div class="flow">
+ <div><b>1. La prise</b>Un agent capture une télé (adb) ou une page (navigateur sans écran) et la range avec son repère, son appareil, sa version.</div>
+ <div><b>2. L'original</b>Le PNG de 3840 × 2160 (4 Mo) reste sur ta machine, dans <code>~/.local/share/ralenti/carnet/</code>, hors de tout dépôt.</div>
+ <div><b>3. L'admin</b>Une copie en WebP de 1920 de large (environ 300 Ko) part dans le stockage privé de l'admin (le même que la page, sans adresse publique). L'original s'ouvre à la demande.</div>
+ <div><b>4. Tes notes</b>Elles sont enregistrées au même endroit. La machine les relève toutes les 5 minutes et les passe à l'orchestre (t1z).</div>
+</div>
+<ul>
+<li><b>Jamais dans le dépôt public,</b> comme demandé : la référence privée y apparaît. Le dépôt ne garde que cette maquette, et ses captures dessinées.</li>
+<li><b>Place :</b> le stockage gratuit de Cloudflare compte 10 Go, soit environ 30 000 copies de 300 Ko. À une trentaine de captures par jour, cela fait environ trois ans.</li>
+<li><b>Ce qui ne s'y met pas :</b> les vidéos, les écrans de NordVPN, et rien de ce qui montre ton compte YouTube. Les captures de l'appli YouTube restent dans l'admin, jamais au dehors.</li>
+<li><b>À construire,</b> une fois ton choix fait : un petit outil de capture commun aux agents (android, web, ux, orchestre, et l'agent de la référence privée) par web (t17), et l'onglet lui-même. Aucun coût.</li>
+</ul>
+
+<h2>Deux questions</h2>
+<div class="tw"><table>
+<tr><th>Question</th><th>Ma recommandation</th><th>L'autre choix</th></tr>
+<tr><td>1. Dans le carnet, tu écris ou tu regardes ?</td><td><b>Tu écris :</b> notes épinglées, qui partent chez l'orchestre (t1z) et reviennent avec la réponse de l'agent.</td><td>Galerie à lire seulement ; tes remarques continuent de passer par la conversation.</td></tr>
+<tr><td>2. Quand prendre une capture ?</td><td><b>À chaque version de test et à chaque ronde du soir,</b> pour chaque repère touché, plus toute capture que tu demandes.</td><td>Seulement quand tu le demandes : moins d'images, mais des trous dans l'histoire.</td></tr>
+</table></div>
+</div></section>
+
+<script>{
+const SHOTS={
+ barre:(o={})=>`<div class="tv${o.ink?' ink':''}"><span class="yt">éléments YouTube</span><div class="shade"></div><div class="t">Atalanta – Napoli</div><div class="s">DAZN FR · Français</div><div class="bar"><b></b></div>${o.pills?`<div class="pills">${o.pills.map((p,i)=>`<span class="p${i==0?' f':''}">${p}</span>`).join('')}</div>`:''}<div class="h">${o.help||'◀ ▶ avancer · OK pause'}</div>${o.toast?`<div class="toast">${o.toast}</div>`:''}</div>`,
+ home:(o={})=>`<div class="tv home${o.ink?' ink':''}"><div class="lbl" style="top:6cqw">${o.title||'LaLiga'}</div><div class="row" style="top:11cqw"><i></i><i></i><i></i><i></i></div><div class="lbl" style="top:30cqw">Serie A</div><div class="row" style="top:35cqw"><i style="background:linear-gradient(135deg,#1d4f8a,#13233f)"></i><i style="background:linear-gradient(135deg,#1d4f8a,#13233f)"></i><i style="background:linear-gradient(135deg,#1d4f8a,#13233f)"></i><i style="background:linear-gradient(135deg,#1d4f8a,#13233f)"></i></div></div>`
+};
+const R=[
+ {id:'tvhome',ed:'/tv',dev:'Samsung (navigateur)',name:'Accueil',caps:[
+  {d:'19 déc.',v:'0.26.0',by:'ux',s:SHOTS.home()},
+  {d:'21 déc.',v:'0.27.0',by:'ux',s:SHOTS.home({ink:true})},
+  {d:'22 déc.',v:'0.27.0 + correctif',by:'ux',s:SHOTS.home()}],
+  notes:[{c:1,pin:[22,15],who:'ux',d:'22 déc., 01:20',st:'fait',t:'Depuis le 20 déc., les noms de ligues et de clubs sont noirs sur fond sombre. Personne ne l\'a vu pendant deux jours.',re:'web (t17) : corrigé en ligne (3d3b41ae), textes blancs revérifiés.'}]},
+ {id:'barre-ft',ed:'Android TV',dev:'Fire TV Stick',name:'Barre du lecteur',caps:[
+  {d:'21 déc.',v:'0.27.0',by:'ux',s:SHOTS.barre()},
+  {d:'22 déc.',v:'0.28.0-test.2',by:'android',s:SHOTS.barre({pills:['Langue','Sous-titres','Définition','Vitesse'],help:'▼ réglages · ◀ ▶ avancer · OK pause'})},
+  {d:'22 déc.',v:'0.28.0-test.3',by:'android',s:SHOTS.barre({pills:['Langue','Sous-titres','Définition','Vitesse'],help:'▼ réglages · ◀ ▶ avancer · OK pause'})}],
+  notes:[{c:2,pin:[30,82],who:'toi',d:'22 déc., 10:05',st:'à faire',t:'Exemple : « Définition » est coupé sur le Fire TV, on ne lit que « Défin… ».'}]},
+ {id:'barre-tv',ed:'/tv',dev:'Samsung (navigateur)',name:'Barre du lecteur',caps:[
+  {d:'21 déc.',v:'0.27.0',by:'ux',s:SHOTS.barre({ink:true})},
+  {d:'22 déc.',v:'/tv-test be065c26',by:'web',s:SHOTS.barre({pills:['Langue','Vitesse'],help:'▼ réglages · ◀ ▶ avancer · OK pause'})}],
+  notes:[]},
+ {id:'tarde',ed:'la référence privée',dev:'Fire TV Stick',name:'Bouton ▲ « Ça tarde »',caps:[
+  {d:'22 déc.',v:'référence privée',by:'orchestre',s:SHOTS.barre({toast:'Ça tarde. ▲ une autre version',pills:['Langue','Sous-titres','Définition','Vitesse']})}],
+  notes:[{c:1,pin:[22,57],who:'toi',d:'22 déc., 01:48',st:'à faire',t:'Exemple : le ▲ devrait apparaître avant, à 6 s.'}]},
+ {id:'barre-ph',ed:'Android TV',dev:'Philips',name:'Barre du lecteur',caps:[
+  {d:'21 déc.',v:'0.27.0',by:'ux',s:SHOTS.barre()}],notes:[]},
+];
+const EDS=['Toutes','Android TV','Play','la référence privée','/tv','/web'];
+let ed='Toutes',cur='barre-ft',ix=null,cmp=false,showPins=true,pinSel=null,draft=null;
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+function rep(){return R.find(r=>r.id==cur)}
+function draw(){
+ $('flt').innerHTML=EDS.map(e=>`<button class="chip${e==ed?' on':''}" data-e="${esc(e)}">${esc(e)}</button>`).join('');
+ const vis=R.filter(r=>ed=='Toutes'||r.ed==ed);
+ if(!vis.find(r=>r.id==cur)&&vis[0]){cur=vis[0].id;ix=null}
+ $('reps').innerHTML=vis.map(r=>{const todo=r.notes.filter(n=>n.st=='à faire').length;return `<button class="rep${r.id==cur?' on':''}" data-r="${r.id}">${todo?`<i>${todo}</i>`:''}<b>${esc(r.name)}</b><span>${esc(r.dev)} · ${esc(r.ed)} · ${r.caps.length} capture${r.caps.length>1?'s':''}</span></button>`}).join('')||'<p class="eg">Aucun repère pour cette édition.</p>';
+ const r=rep();if(ix==null)ix=r.caps.length-1;const c=r.caps[ix];
+ $('meta').innerHTML=`<span><b>${esc(r.name)}</b></span><span>${esc(r.dev)}</span><span>${esc(r.ed)}</span><span>version <b>${esc(c.v)}</b></span><span>${esc(c.d)}</span><span>par ${esc(c.by)}</span>`;
+ const pins=(showPins&&ix==r.caps.length-1)?r.notes.map((n,i)=>n.pin?`<button class="pin${pinSel===i?' hi':''}" data-p="${i}" style="left:${n.pin[0]}%;top:${n.pin[1]}%">${i+1}</button>`:'').join(''):'';
+ const dr=draft?`<span class="pin hi" style="left:${draft[0]}%;top:${draft[1]}%">+</span>`:'';
+ const one=(cap,mine)=>`<div class="cap"${mine?' id="mine"':''}>${cap.s}${mine?pins+dr:''}<small>${esc(cap.d)} · ${esc(cap.v)}</small></div>`;
+ const prev=r.caps[ix-1];
+ $('stage').className='stage'+(cmp&&prev?' two':'');
+ $('stage').innerHTML=(cmp&&prev?one(prev,false):'')+one(c,true);
+ $('cmp').disabled=!prev;$('cmp').classList.toggle('on',cmp&&!!prev);$('cmp').textContent=prev?'Comparer avec la précédente':'Première capture du repère';
+ $('pins').textContent=showPins?'Masquer les épingles':'Montrer les épingles';
+ $('strip').innerHTML=r.caps.map((k,i)=>`<button class="${i==ix?'on':''}" data-i="${i}">${k.s}<span>${esc(k.d)}<br>${esc(k.v)}</span></button>`).join('');
+ $('nh').textContent=`Notes · ${r.notes.length}`;
+ $('nl').innerHTML=r.notes.map((n,i)=>`<div class="n${pinSel===i?' hi':''}" data-n="${i}"><header>${n.pin?`<span class="pinno">${i+1}</span>`:''}<b>${esc(n.who)}</b> · ${esc(n.d)}<span class="st${n.st=='à faire'?' todo':''}">${esc(n.st)}</span></header>${esc(n.t)}${n.re?`<div class="eg" style="margin-top:4px">↳ ${esc(n.re)}</div>`:''}</div>`).join('')||'<p class="eg">Pas encore de note sur ce repère.</p>';
+ $('pinhint').textContent=draft?'Épingle posée sur la capture':'Sans épingle : note sur toute la capture';
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-e],[data-r],[data-i],[data-p],[data-n],#mine');if(!t)return;
+ if(t.dataset.e){ed=t.dataset.e;ix=null;pinSel=null;draft=null}
+ else if(t.dataset.r){cur=t.dataset.r;ix=null;cmp=false;pinSel=null;draft=null}
+ else if(t.dataset.i){ix=+t.dataset.i}
+ else if(t.dataset.p){pinSel=+t.dataset.p}
+ else if(t.dataset.n){pinSel=+t.dataset.n}
+ else if(t.id=='mine'){const b=t.querySelector('.tv').getBoundingClientRect();if(e.clientY>b.bottom)return;draft=[Math.round((e.clientX-b.left)/b.width*100),Math.round((e.clientY-b.top)/b.height*100)];ix=rep().caps.length-1}
+ draw();
+});
+$('cmp').onclick=()=>{cmp=!cmp;draw()};
+$('pins').onclick=()=>{showPins=!showPins;draw()};
+$('send').onclick=()=>{const v=$('txt').value.trim();if(!v)return;const now=new Date();rep().notes.push({who:'toi',d:`${now.getDate()} déc., ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`,st:'à faire',t:v,pin:draft});$('txt').value='';draft=null;ix=rep().caps.length-1;draw()};
+draw();
+}</script>
+</body></html>

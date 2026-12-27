@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ralenti · Organisation de l'admin (maquette)</title>
+<meta name="claude:search" content="Maquette d'organisation d'une page d'administration : cinq onglets au lieu de dix pastilles, une vue « Aujourd'hui » qui rassemble ce qui demande une action, des sous-onglets par thème et une barre en bas sur téléphone. On touche les onglets des deux cadres, ordinateur et téléphone, pour voir chaque vue.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FCFEFA,#0a1711);--card:light-dark(#fff,#131f1a);--line:light-dark(#E4E8E0,#22302a);--ink:light-dark(#0E1A14,#e8efe9);--mut:light-dark(#5d6b63,#9fb0a6);--acc:light-dark(#5b8a00,#b9f100);--accbg:light-dark(#eef6dc,#1d2b10);--red:light-dark(#c8323f,#f2575a);--redbg:light-dark(#fff3f1,#1c1513);--amb:light-dark(#a06a00,#e0a020)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 14px}
+h2{font-size:24px;line-height:1.15;margin:44px 0 10px}
+h3{font-size:17px;margin:0 0 6px}
+p{max-width:70ch}
+.lead{font-size:18px;color:var(--mut);max-width:72ch}
+.note{font-size:13px;color:var(--mut)}
+.verdict{background:var(--accbg);border-radius:12px;padding:14px 18px;margin:18px 0;max-width:900px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card p{margin:4px 0;font-size:15px}
+.bad{color:var(--red);font-weight:600}
+/* mock frames */
+.frames{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start;margin-top:14px}
+@media(max-width:900px){.frames{grid-template-columns:minmax(0,1fr)}.phone{justify-self:center}}
+.frame{border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
+.cap{font-size:13px;color:var(--mut);margin:0 0 6px}
+.d-head{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px}.tag{font-size:11px;border:1px solid var(--acc);color:var(--acc);border-radius:6px;padding:1px 6px;margin-left:6px}
+.upd{margin-left:auto;font-size:12px;color:var(--mut)}
+.tabs{display:flex;gap:2px;padding:0 12px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{all:unset;cursor:pointer;padding:11px 12px 9px;font-weight:600;font-size:14px;color:var(--mut);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+.tabs button:focus-visible,.bb button:focus-visible,.sub button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.b{display:inline-block;min-width:18px;padding:0 5px;margin-left:5px;border-radius:9px;font-size:11px;line-height:18px;text-align:center;background:var(--red);color:#fff}
+.sub{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px 0}
+.sub button{all:unset;cursor:pointer;font-size:13px;padding:5px 11px;border-radius:16px;border:1px solid var(--line)}
+.sub button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.view{padding:14px 18px 18px;min-height:360px}
+.vline{font-size:14px;margin:0 0 12px;padding:8px 12px;border-radius:8px;background:var(--accbg)}
+.vline.r{background:var(--redbg)}
+.blk{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:var(--card)}
+.blk h4{margin:0 0 6px;font-size:13px}
+.row{display:flex;gap:8px;align-items:center;font-size:13px;padding:4px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .go{margin-left:auto;font-size:12px;color:var(--acc);font-weight:600;white-space:nowrap}
+.bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.ph{height:10px;border-radius:5px;background:var(--line)}.ph.s{width:60%}.ph.m{width:80%}
+.gauge{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}.gauge i{display:block;height:100%;background:var(--acc)}
+.gauge.r i{background:var(--red)}
+.phone{width:300px}
+.phone .frame{height:620px;display:flex;flex-direction:column;border-radius:26px}
+.p-head{display:flex;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;gap:8px}
+.p-body{flex:1;overflow:auto}
+.p-body .view{min-height:0;padding:12px 14px}
+.p-body .sub{padding:10px 14px 0}
+.bb{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--card)}
+.bb button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 9px;font-size:10.5px;color:var(--mut);position:relative;min-height:44px;justify-content:center}
+.bb button[aria-selected=true]{color:var(--ink);font-weight:700}
+.bb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}
+.bb .b{position:absolute;top:3px;left:55%;margin:0;font-size:10px;line-height:15px;min-width:15px}
+/* tree */
+.tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:12px}
+.tree .card h3{display:flex;justify-content:space-between;gap:8px}
+.tree ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.from{font-size:12px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+ol li,ul li{margin:4px 0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}}
+@media(prefers-reduced-motion:no-preference){.view{animation:f .15s ease}@keyframes f{from{opacity:.4}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<h1>L'admin en cinq onglets, avec ce qui t'attend en premier</h1>
+<p class="lead">Aujourd'hui, l'admin, c'est une longue page avec dix pastilles qui débordent, plus deux autres pages qui ont chacune leur propre en-tête. La proposition : une seule barre sur les trois pages, cinq onglets rangés selon ce que tu viens y faire, et sur le téléphone une barre en bas.</p>
+
+<div class="frames" aria-label="Maquette interactive">
+ <div>
+  <p class="cap">Ordinateur : touche un onglet ou un sous-onglet. Les chiffres sont remplacés par des formes grises.</p>
+  <div class="frame" id="desk">
+   <div class="d-head"><span class="brand">Ralenti<span class="tag">ADMIN</span></span><span class="upd">mis à jour il y a 25 min</span></div>
+   <div class="tabs" role="tablist" id="dtabs"></div>
+   <div id="dsub" class="sub"></div>
+   <div id="dview" class="view"></div>
+  </div>
+ </div>
+ <div class="phone">
+  <p class="cap">Téléphone, 390 px (réduit)</p>
+  <div class="frame" id="mob">
+   <div class="p-head"><b>Ralenti</b><span class="tag">ADMIN</span><span class="upd">il y a 25 min</span></div>
+   <div class="p-body"><div id="msub" class="sub"></div><div id="mview" class="view"></div></div>
+   <nav class="bb" role="tablist" id="mtabs"></nav>
+  </div>
+ </div>
+</div>
+
+<h2>Ce qui ne va pas aujourd'hui (mesuré le 24 déc., sur la copie de l'admin)</h2>
+<div class="grid">
+ <div class="card"><h3>Les pastilles débordent déjà à l'ordinateur</h3><p>Dix pastilles font 1 247 px pour 1 180 px de place : « Schéma » est coupé à 1 440 px. Au téléphone, on en voit deux sur dix, et rien ne dit que la rangée défile.</p></div>
+ <div class="card"><h3>Une seule page très longue</h3><p>4 736 px de haut à l'ordinateur, 9 847 px au téléphone : huit thèmes à la suite. Pour voir la consommation, on fait défiler tout ce qui est au-dessus.</p></div>
+ <div class="card"><h3>Trois pages, trois en-têtes</h3><p>L'accueil a ses pastilles, le schéma son lien « ← Admin » et sa propre rangée de 9 groupes (1 776 px), le carnet n'a pas de navigation. Les pastilles qui mènent sur la page même et celles qui ouvrent une autre page se ressemblent.</p></div>
+ <div class="card"><h3>L'urgent et le documentaire sont mélangés</h3><p>Ce qui demande une réponse (à décider, en retard, limite dépassée) se trouve à côté de ce qu'on consulte de temps en temps (études, index, schéma). Une limite dépassée se voit seulement si on descend jusqu'à « Consommation ».</p></div>
+ <div class="card"><h3>Au téléphone, la page déborde de 7 px</h3><p>À 390 px, la page est 7 px plus large que l'écran. Petit, mais la page bouge sous le doigt.</p></div>
+</div>
+
+<h2>L'organisation proposée</h2>
+<p>Chaque onglet répond à une question. Le badge rouge ne compte que ce qui demande quelque chose de toi. Chaque onglet s'ouvre sur une phrase qui dit si tout va bien.</p>
+<div class="tree" id="tree"></div>
+
+<h2>Les règles, pour que ça ne redéborde pas</h2>
+<ol>
+ <li><b>Cinq onglets au plus, et cinq sous-onglets au plus par onglet.</b> Quand un nouveau bloc arrive, on dit dans quel onglet il va. S'il en faudrait un sixième, on regroupe avant d'ajouter.</li>
+ <li><b>« Aujourd'hui » reprend, sans les recopier, les alertes des autres onglets</b> : une ligne par alerte, avec un lien vers l'endroit exact. Une jauge y monte dès 50 % de sa limite, comme la règle de surveillance de la consommation, et elle passe en rouge au-delà de 100 %.</li>
+ <li><b>Une adresse par vue</b> (#aujourdhui, #chiffres-conso, #rouages-schema…), pour qu'un lien envoyé par l'orchestre ouvre la bonne vue. Les anciennes ancres (#conso, #index, #decider…) mènent à leur nouvelle place.</li>
+ <li><b>Une même barre sur les trois pages</b> : accueil, schéma et carnet. Le lien « ← Admin » disparaît. Le carnet reste une page à part, avec ses trois colonnes, mais sous la même barre.</li>
+ <li><b>Onglets et filtres ne se ressemblent plus.</b> Les onglets sont soulignés, les filtres (sports, éditions, groupes du schéma) sont des pastilles.</li>
+ <li><b>Le dernier onglet ouvert est retenu</b> dans le navigateur, comme pour « Le dessin ». À la première visite du jour, l'admin s'ouvre sur « Aujourd'hui ».</li>
+ <li><b>Au téléphone</b>, les cinq onglets vont dans une barre en bas, avec une icône et un mot court. Les sous-onglets tiennent sur une rangée qui passe à la ligne. Les longs tableaux (index des matchs, vidéos écartées) montrent dix lignes et un bouton « Voir les N ».</li>
+</ol>
+
+<h2>Où va chaque bloc d'aujourd'hui</h2>
+<table class="stack">
+<thead><tr><th>Bloc actuel</th><th>Nouvelle place</th><th>Ce qui change</th></tr></thead>
+<tbody id="map"></tbody>
+</table>
+
+<h2>Pour le schéma en particulier</h2>
+<ul>
+ <li>« Les cartes » et « Le dessin » deviennent deux sous-onglets de « Rouages », à côté de l'index et des études.</li>
+ <li>La rangée des 9 groupes (1 776 px) passe à la ligne au lieu de défiler. Elle ne s'affiche que sur « Les cartes ».</li>
+</ul>
+
+<div class="verdict"><b>Ce que web aurait à faire :</b> une barre commune aux trois pages, l'affichage d'une vue à la fois selon l'adresse, le calcul des lignes de « Aujourd'hui » à partir des jauges existantes, et la barre du bas au téléphone. Aucun chiffre nouveau, aucune donnée de plus : seulement du rangement.</div>
+<p class="note">Maquette d'ux (t1w), 24 déc. 2026. Les textes des blocs sont des exemples ; les chiffres de l'admin n'y figurent pas, la maquette est dans le dépôt public.</p>
+</main>
+
+<script>
+{
+const ic={
+ jour:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>',
+ route:'<svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="18" cy="6" r="2"/></svg>',
+ chif:'<svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-7"/></svg>',
+ rou:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>',
+ car:'<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M5 17l5-4 4 3 2-2 3 3"/></svg>'
+};
+const ph=(n,c='')=>Array.from({length:n},(_,i)=>`<div class="ph ${['','m','s'][i%3]} ${c}" style="margin:7px 0"></div>`).join('');
+const rows=a=>a.map(([t,g])=>`<div class="row">${t}<span class="go">${g}</span></div>`).join('');
+const T=[
+ {id:'aujourdhui',l:'Aujourd’hui',s:'Aujourd’hui',i:'jour',b:3,q:'Qu’est-ce qui m’attend ?',
+  from:'À décider, les sujets en retard de la feuille de route, et une ligne par jauge au-dessus de 50 %',
+  subs:null,
+  v:()=>`<p class="vline r"><b>3 choses t’attendent.</b> Le reste va bien.</p>
+   <div class="blk"><h4>À décider</h4>${rows([['Sujet à trancher (exemple)','Répondre']])}</div>
+   <div class="blk"><h4>En retard</h4>${rows([['Sujet de la feuille de route, 3 jours','Répondre'],['Autre sujet, 2 jours','1 message']])}</div>
+   <div class="blk"><h4>Alertes des chiffres</h4>${rows([['<span class="bad">Une limite gratuite dépassée</span>','Chiffres › Consommation'],['Fantômes dans l’index','Rouages › Index']])}</div>
+   <p class="note">Rien d’autre ici : quand tout va bien, la page tient en une phrase.</p>`},
+ {id:'route',l:'Feuille de route',s:'Route',i:'route',b:0,q:'Où en est-on, et qu’est-ce qui vient ?',
+  from:'Feuille de route : prochains objectifs par mois, fils terminés',
+  subs:[['objectifs','Prochains objectifs'],['termines','Fils terminés']],
+  v:s=>s==='termines'?`<p class="vline">Gardés 30 jours.</p>${ph(5)}`:`<p class="vline">Les retards sont dans « Aujourd’hui ». Ici, la suite, mois par mois.</p><div class="bars"><div class="blk"><h4>Ce mois-ci</h4>${ph(4)}</div><div class="blk"><h4>Mois prochain</h4>${ph(4)}</div><div class="blk"><h4>Dans deux mois</h4>${ph(2)}</div></div>`},
+ {id:'chiffres',l:'Chiffres',s:'Chiffres',i:'chif',b:1,q:'Comment ça tourne, et combien ça coûte ?',
+  from:'Audience, Robot, Consommation, Porte',
+  subs:[['audience','Audience'],['robot','Robot'],['conso','Consommation'],['porte','Porte']],
+  v:s=>({audience:`<p class="vline">Une phrase : la moyenne des 7 jours et son sens.</p><div class="bars"><div class="blk"><h4>Appareils par jour</h4>${ph(3)}</div><div class="blk"><h4>Visites du site</h4>${ph(3)}</div><div class="blk"><h4>Google</h4>${ph(3)}</div></div>`,
+   robot:`<p class="vline">Les quatre limites des ajouts sont tenues.</p><div class="bars">${['Quota YouTube','Durée d’un passage','Taille du flux','Passages en échec'].map(t=>`<div class="blk"><h4>${t}</h4><div class="gauge"><i style="width:${20+t.length%5*12}%"></i></div></div>`).join('')}</div>`,
+   conso:`<p class="vline r"><b>Une limite gratuite dépassée.</b> Coût estimé en tête, puis les jauges.</p><div class="bars">${[['Workers',14,''],['R2 classe A',100,'r'],['R2 classe B',4,''],['Stockage',12,'']].map(([t,w,c])=>`<div class="blk"><h4>${t}</h4><div class="gauge ${c}"><i style="width:${w}%"></i></div></div>`).join('')}</div>`,
+   porte:`<p class="vline">Les tentatives sur l’admin, 7 jours.</p><div class="bars"><div class="blk"><h4>Arrivées sans session</h4>${ph(2)}</div><div class="blk"><h4>Refusées</h4>${ph(2)}</div></div>`})[s]},
+ {id:'rouages',l:'Rouages',s:'Rouages',i:'rou',b:0,q:'Comment c’est fait, et sur quoi on s’appuie ?',
+  from:'Index des matchs, Études, et la page Schéma (cartes et dessin)',
+  subs:[['index','Index des matchs'],['schema','Schéma'],['etudes','Études']],
+  v:s=>({index:`<p class="vline">Une phrase : fantômes et vidéos écartées, ou « rien à signaler ».</p><div class="blk"><h4>Mode index</h4>${ph(6)}<p class="note">10 lignes, puis « Voir les N ».</p></div>`,
+   schema:`<div class="sub" style="padding:0 0 10px"><button aria-pressed="true">Les cartes</button><button>Le dessin</button></div><p class="vline">Le schéma des services, tel qu’aujourd’hui.</p>${ph(5)}`,
+   etudes:`<p class="vline">Tenues par périmètre, tous les 2 jours.</p><div class="bars">${['Coût humain','Coût en tokens','Chances de réussite'].map(t=>`<div class="blk"><h4>${t}</h4>${ph(3)}</div>`).join('')}</div>`})[s]},
+ {id:'carnet',l:'Carnet',s:'Carnet',i:'car',b:0,q:'Qu’ont vu les agents ?',
+  from:'La page Carnet, sous la même barre',
+  subs:null,
+  v:()=>`<p class="vline">Les captures des agents et tes notes, comme aujourd’hui.</p><div class="bars"><div class="blk"><h4>Repères</h4>${ph(5)}</div><div class="blk"><h4>Capture</h4><div class="ph" style="height:80px;border-radius:8px"></div></div><div class="blk"><h4>Notes</h4>${ph(3)}</div></div>`}
+];
+let cur='aujourdhui',sub={route:'objectifs',chiffres:'conso',rouages:'index'};
+const badge=n=>n?`<span class="b">${n}</span>`:'';
+function render(){
+ const t=T.find(x=>x.id===cur);
+ document.getElementById('dtabs').innerHTML=T.map(x=>`<button role="tab" data-t="${x.id}" aria-selected="${x.id===cur}">${x.l}${badge(x.b)}</button>`).join('');
+ document.getElementById('mtabs').innerHTML=T.map(x=>`<button role="tab" data-t="${x.id}" aria-selected="${x.id===cur}">${ic[x.i]}${x.s}${badge(x.b)}</button>`).join('');
+ const sb=t.subs?t.subs.map(([k,l])=>`<button data-s="${k}" aria-pressed="${sub[cur]===k}">${l}</button>`).join(''):'';
+ for(const id of ['dsub','msub']){const e=document.getElementById(id);e.innerHTML=sb;e.style.display=sb?'':'none'}
+ const html=t.v(sub[cur]);
+ document.getElementById('dview').innerHTML=html;document.getElementById('mview').innerHTML=html;
+}
+document.addEventListener('click',e=>{
+ const tb=e.target.closest('[data-t]');if(tb){cur=tb.dataset.t;render();return}
+ const sb=e.target.closest('[data-s]');if(sb){sub[cur]=sb.dataset.s;render()}
+});
+document.getElementById('tree').innerHTML=T.map(x=>`<div class="card"><h3>${x.l}${badge(x.b)}</h3><p style="margin:2px 0 6px;font-size:14px"><i>${x.q}</i></p>${x.subs?`<ul>${x.subs.map(s=>`<li>${s[1]}</li>`).join('')}</ul>`:''}<p class="from">Reprend : ${x.from}</p></div>`).join('');
+const M=[['À décider','Aujourd’hui','Toujours en tête ; le badge rouge compte les sujets'],
+ ['Feuille de route : en retard','Aujourd’hui','Une ligne par sujet, avec son bouton Répondre'],
+ ['Feuille de route : objectifs, fils terminés','Feuille de route','Inchangés'],
+ ['Audience','Chiffres › Audience','Inchangé'],
+ ['Robot','Chiffres › Robot','Une jauge à 50 % ou plus monte dans Aujourd’hui'],
+ ['Consommation','Chiffres › Consommation','Idem ; le coût estimé reste en tête'],
+ ['Porte','Chiffres › Porte','Inchangé'],
+ ['Index des matchs','Rouages › Index','Les fantômes montent dans Aujourd’hui ; tableaux réduits à 10 lignes'],
+ ['Études','Rouages › Études','Inchangé'],
+ ['Page Schéma','Rouages › Schéma','Même barre que le reste ; « ← Admin » disparaît'],
+ ['Page Carnet','Carnet','Même barre que le reste']];
+document.getElementById('map').innerHTML=M.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+render();
+}
+</script>
+</body>
+</html>

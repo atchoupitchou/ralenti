@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vidéo suivante, fin de lecture</title>
+<meta name="claude:search" content="Maquettes de l'écran de fin de vidéo de Ralenti : deux rangées de cartes, les matchs du même jour et les matchs pleins de rebondissements, sur télé (Android TV et /tv), ordinateur (/web) et téléphone. Écussons sans score, compte à rebours sur la carte suivante, thème sombre, avec deux questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0A1610;--fg:#eef2ee;--mut:#9aa69e;--card:#16201b;--line:#26322b;--acc:#c6f432}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(32px,5vw,50px)/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:0 0 12px}
+h2{font:700 30px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:46px 0 10px}
+p,li{max-width:72ch}.lead{color:var(--mut);font-size:1.05rem}.eg{font-size:13px;color:var(--mut)}
+.q{border-left:4px solid var(--acc);background:var(--card);padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:15px;min-width:600px}td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+/* screens */
+.scr{container-type:inline-size;background:#0b1510;border-radius:10px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.tv{aspect-ratio:16/9}
+.tv .in{position:absolute;inset:0;padding:3.4cqw 5cqw}
+.ttl{font:700 3.4cqw/1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:0 0 2cqw;display:flex;gap:2cqw;align-items:baseline}
+.ttl small{font:500 1.8cqw Barlow,sans-serif;text-transform:none;color:var(--mut)}
+.rl{font-size:1.9cqw;margin:0 0 1cqw}.rl b{font-weight:600}.rl span{color:var(--mut)}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.8cqw;margin:0 0 2cqw}
+.c{background:#16201b;border-radius:1.2cqw;overflow:hidden;position:relative}
+.c .art{aspect-ratio:16/6.4;display:flex;align-items:center;justify-content:center;gap:1.6cqw}
+.c .cr{width:6cqw;height:6cqw;border-radius:50%;display:grid;place-items:center;font:700 2cqw "Barlow Condensed",sans-serif;border:.3cqw solid #fff}
+.c .vs{font:700 1.8cqw "Barlow Condensed";color:#ffffffa0}
+.c .tx{padding:1cqw 1.4cqw 1.3cqw}.c .tx b{display:block;font-weight:500;font-size:1.75cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.c .tx span{font-size:1.45cqw;color:var(--mut)}
+.c.f{outline:.45cqw solid var(--acc)}
+.cd{position:absolute;right:1cqw;bottom:1cqw;background:var(--acc);color:#0A1610;font-weight:600;border-radius:3cqw;padding:.2cqw 1.2cqw;font-size:1.6cqw}
+.help{margin:0;font-size:1.6cqw;color:var(--mut)}
+/* web desktop */
+.web{aspect-ratio:16/10}
+.web .bar{height:5.5cqw;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:3cqw;padding:0 3cqw;font-size:1.5cqw;color:var(--mut)}
+.web .bar b{color:var(--fg);font:700 2.2cqw "Barlow Condensed"}
+.web .pl{margin:2.4cqw 3cqw 0;aspect-ratio:16/9;width:64%;background:#0d1a13;border-radius:1cqw;position:relative;padding:2.4cqw 2.6cqw;container-type:inline-size}
+.web .side{position:absolute;right:3cqw;top:7.9cqw;width:27%;font-size:1.4cqw;color:var(--mut)}
+.web .side div{background:#16201b;border-radius:.8cqw;height:5.5cqw;margin:0 0 1cqw}
+.web .pl .ttl{font-size:4.6cqw;margin-bottom:2.4cqw}.web .pl .ttl small{font-size:2.2cqw}
+.web .pl .rl{font-size:2.5cqw}.web .pl .row{gap:2cqw;margin-bottom:2.6cqw}
+.web .pl .c .cr{width:7.6cqw;height:7.6cqw;font-size:2.6cqw}.web .pl .c .tx b{font-size:2.3cqw}.web .pl .c .tx span{font-size:1.9cqw}.web .pl .cd{font-size:2cqw}
+.rv{position:absolute;right:2.6cqw;top:2.6cqw;border:.25cqw solid #ffffff50;border-radius:4cqw;padding:.4cqw 1.6cqw;font-size:2.2cqw}
+/* phone */
+.ph{width:300px;max-width:100%;aspect-ratio:9/16;border-radius:28px;margin:0 auto;padding:0}
+.ph .vid{aspect-ratio:16/9;background:#0d1a13;display:grid;place-items:center;text-align:center;font-size:14px;color:var(--mut)}
+.ph .vid b{display:block;color:var(--fg);font:700 20px "Barlow Condensed";text-transform:uppercase}
+.ph .vid .rv2{display:inline-block;margin-top:6px;border:1px solid #ffffff50;border-radius:99px;padding:2px 12px;color:var(--fg)}
+.ph .sec{padding:12px 0 0 14px}.ph .rl{font-size:14px;margin-bottom:6px}
+.ph .hs{display:flex;gap:8px;overflow:hidden;padding-right:14px}
+.ph .hs .c{flex:none;width:118px;border-radius:9px}.ph .c .cr{width:30px;height:30px;font-size:11px;border-width:2px}.ph .c .vs{font-size:10px}.ph .c .tx{padding:5px 7px 7px}.ph .c .tx b{font-size:12.5px}.ph .c .tx span{font-size:11px}.ph .cd{font-size:11px;padding:0 7px;bottom:4px;right:4px}.ph .c.f{outline:2px solid var(--acc)}
+.ph .gm{padding:14px;font-size:13px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+</style></head><body>
+<section class="band"><div class="wrap">
+<h1>Vidéo suivante : la fin de lecture</h1>
+<p class="lead">Ton idée, étudiée par le périmètre (t1v) et tranchée le 22 déc. : « la ligne rebondissement dit juste que la vidéo suivante sera agréable, ça me convient » et « buts et retournements, sinon les vues ». Un seul écran pour toutes les éditions, adapté à la télé, à l'ordinateur et au téléphone.</p>
+<div class="q"><b>Ma recommandation.</b> L'écran existe déjà en test sur Android TV et /tv, avec « Le même jour » et « Les plus regardés » ; la deuxième rangée devient <b>« À ne pas rater »</b>, classée par la note du robot (buts et retournements, sinon les vues). <b>Aucune marque par carte</b> : ni flammes ni étoiles, seul le titre de la rangée promet un bon match. Ainsi un match ne paraît jamais « moins bien » qu'un autre, et rien du score ne fuit. Le même écran arrive sur /web et sur le téléphone.</div>
+
+<h2>Sur la télé : Android TV et /tv</h2>
+<figure><div class="scr tv"><div class="in" id="tv"></div></div>
+<figcaption>Après la fin, à la place de la vidéo terminée : rien ne couvre le lecteur YouTube, qui n'est plus là. La carte « À suivre » a le focus avec son compte à rebours de 8 s, arrêté à la première touche. OK lance la carte, Retour revient au match, ▼ passe à la deuxième rangée.</figcaption></figure>
+
+<h2>Sur ordinateur : /web</h2>
+<figure><div class="scr web"><div class="bar"><b>Ralenti</b><span>Explorer</span><span>Sur ma télé</span><span>Regarder</span></div><div class="pl" id="web"></div><div class="side"><p style="margin:0 0 8px">Les autres versions</p><div></div><div></div></div></div>
+<figcaption>Le cadre du lecteur devient l'écran de fin, à la même taille : la page ne saute pas. Clic sur une carte, ou flèches et Entrée. « ↻ Revoir » en haut à droite. Le compte à rebours s'arrête dès que la souris bouge sur l'écran.</figcaption></figure>
+
+<h2>Sur téléphone : Android et /web</h2>
+<div class="grid2">
+<figure><div class="scr ph" id="ph"></div><figcaption>La vidéo garde sa place en haut, avec « ↻ Revoir ». Dessous, deux rangées qui défilent du doigt. Même compte à rebours de 8 s sur la première carte, arrêté au premier geste.</figcaption></figure>
+<div>
+<h3 style="margin-top:0">Les règles communes</h3>
+<ul>
+<li><b>Rangée 1, « Le même jour » :</b> la même ligue en tête, puis tes ligues, puis le reste. La première carte est « À suivre ».</li>
+<li><b>Rangée 2, « À ne pas rater » :</b> cette semaine, dans tes ligues, classée par la note du robot. Le match qu'on vient de voir et ceux de la rangée 1 n'y sont pas.</li>
+<li><b>Quatre cartes par rangée</b> sur télé et ordinateur ; sur téléphone, deux et demie à l'écran, et on fait défiler.</li>
+<li><b>Écussons, jamais de vignette YouTube :</b> elles portent souvent le score.</li>
+<li><b>Même en mode sans spoilers,</b> les deux rangées restent, comme tu l'as décidé.</li>
+<li><b>Une rangée vide disparaît.</b> S'il n'en reste aucune, l'écran dit « C'est tout pour aujourd'hui » et Retour ramène au match.</li>
+<li><b>Seulement avec notre lecteur :</b> quand la vidéo part dans l'appli YouTube, Ralenti ne voit pas sa fin.</li>
+</ul>
+</div></div>
+<p class="eg">Matchs et ligues d'exemple ; l'ordre de la deuxième rangée est inventé.</p>
+
+<h2>Deux questions</h2>
+<div class="tw"><table>
+<tr><th>Question</th><th>Ma recommandation</th><th>L'autre choix</th></tr>
+<tr><td>1. Une marque par carte dans « À ne pas rater » ?</td><td><b>Non :</b> seul le titre de la rangée promet. Rien ne compare les matchs entre eux, rien ne laisse deviner un score.</td><td>Une à trois flammes par carte, selon la note : plus parlant, mais un match à une flamme paraît décevant, et cela dit déjà quelque chose du score.</td></tr>
+<tr><td>2. Sur téléphone, la carte suivante se lance seule au bout de 8 s ?</td><td><b>Oui, comme sur la télé,</b> arrêté au premier geste : la même conduite partout.</td><td>Pas de compte à rebours sur téléphone : on choisit soi-même. Moins de surprise si le téléphone est posé, mais une conduite de plus à retenir.</td></tr>
+</table></div>
+</div></section>
+<script>{
+const S=[['Venezia – Monza','Serie A','VEN','#f60','MON','#d10'],['Lecce – Como','Serie A','LEC','#e5c100','COM','#0b3a73'],['Sunderland – Crystal Palace','Premier League','SUN','#c00','CRY','#1b458f'],['Union Berlin – Hoffenheim','Bundesliga','FCU','#d4011d','TSG','#1961b5']];
+const B=[['Leverkusen – Leipzig','DFB-Pokal','B04','#e32221','RBL','#dd0741'],['Benfica – Braga','Liga Portugal','SLB','#e2001a','SCB','#c8102e'],['Rennes – Monaco','Ligue 1','SRF','#d81e05','ASM','#e3001b'],['Granada – Athletic','Copa del Rey','GRA','#c8102e','ATH','#ee2523']];
+const bg=['linear-gradient(160deg,#1a5aa0,#0d2a4d)','linear-gradient(160deg,#9a2a33,#3a1220)','linear-gradient(160deg,#6a2a7a,#25103a)','linear-gradient(160deg,#a03a1a,#3a1610)'];
+const card=(m,i,first)=>`<div class="c${first?' f':''}"><div class="art" style="background:${bg[i%4]}"><span class="cr" style="background:${m[3]}">${m[2]}</span><span class="vs">VS</span><span class="cr" style="background:${m[5]}">${m[4]}</span></div>${first?'<span class="cd">Dans 8 s</span>':''}<div class="tx"><b>${m[0]}</b><span>${m[1]}</span></div></div>`;
+const rows=n=>`<p class="rl"><b>Le même jour</b> <span>· samedi 20 décembre</span></p><div class="row">${S.slice(0,n).map((m,i)=>card(m,i,i==0)).join('')}</div><p class="rl"><b>À ne pas rater</b> <span>· cette semaine, dans tes ligues</span></p><div class="row">${B.slice(0,n).map((m,i)=>card(m,i+1)).join('')}</div>`;
+document.getElementById('tv').innerHTML=`<p class="ttl">Atalanta – Napoli · terminé</p>${rows(4)}<p class="help">OK regarder · ▼ rangée suivante · Retour revenir au match</p>`;
+document.getElementById('web').innerHTML=`<span class="rv">↻ Revoir</span><p class="ttl">Atalanta – Napoli · terminé</p>${rows(4)}`;
+const hs=a=>`<div class="hs">${a.map((m,i)=>card(m,i,a===S&&i==0)).join('')}</div>`;
+document.getElementById('ph').innerHTML=`<div class="vid"><div><b>Atalanta – Napoli</b>terminé<br><span class="rv2">↻ Revoir</span></div></div><div class="sec"><p class="rl"><b>Le même jour</b> <span>· sam. 20 déc.</span></p>${hs(S)}</div><div class="sec"><p class="rl"><b>À ne pas rater</b></p>${hs(B)}</div><p class="gm">Serie A · samedi 20 décembre · DAZN FR</p>`;
+}</script>
+</body></html>

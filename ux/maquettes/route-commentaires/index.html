@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin : répondre sur la feuille de route</title>
+<meta name="claude:search" content="Maquette d'un espace de réponses sur la feuille de route dans l'admin de Ralenti : un fil par sujet (en attente, en cours, prévu), panneau latéral, réponse marquée décision ou remarque, relevée toutes les 5 minutes et relayée mot pour mot par l'orchestre, avec deux questions.">
+<style>
+:root{color-scheme:light;--fg:#1c2420;--mut:#66706a;--line:#e1e4de;--card:#f7f8f4;--bg:#fcfcf9;--acc:#6f9a0c;--acc2:#4d6e00;--red:#c0392b;--redbg:#fdf0ef;--wait:#b86e00}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#eef0ea;color:var(--fg);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px)}
+h1{font-size:clamp(26px,4vw,36px);margin:0 0 8px}h2{font-size:22px;margin:46px 0 8px}p,li{max-width:74ch}.mut{color:var(--mut)}
+.q{border-left:4px solid var(--acc);background:#fff;padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0}
+.scr{background:var(--bg);border:1px solid #d6dad2;border-radius:12px;overflow:hidden;box-shadow:0 2px 14px #0000000d}
+.top{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}.top b{font-size:18px;color:var(--fg)}
+.jump{display:flex;gap:6px;flex-wrap:wrap;padding:10px 18px;font-size:12.5px}.jump span{border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-weight:600}.jump .on{border-color:var(--acc)}.jump i{font-style:normal;color:#fff;background:var(--acc);border-radius:99px;padding:0 6px;margin-left:4px}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 380px}
+.main{padding:8px 18px 18px}.sh{font-weight:700;font-size:18px;margin:10px 0 8px}.sh small{font-weight:400;color:var(--mut);font-size:12px;margin-left:6px}
+.lab{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--acc2);margin:14px 0 6px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-bottom:6px;font-size:13.5px}
+.it b{font-weight:600}.it .s{grid-column:1;color:var(--mut);font-size:12px}.it.sel{outline:2px solid var(--acc);background:#fff}
+.it.late{background:var(--redbg);border-color:#f2cfcb}
+.rp{grid-row:1/3;grid-column:2;align-self:center;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:3px 10px;white-space:nowrap;color:var(--acc2);font-weight:600}
+.rp.new{background:var(--acc);color:#fff;border-color:var(--acc)}.rp.wt{color:var(--wait);border-color:#f0d6aa;background:#fff8ec}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pane{border-left:1px solid var(--line);background:#fff;padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px;font-size:13.5px}
+.pane h3{margin:0;font-size:16px;line-height:1.3}.pane .x{float:right;color:var(--mut);font-size:18px;line-height:1}
+.pane .ctx{background:var(--card);border-radius:8px;padding:8px 10px;font-size:12.5px;color:var(--mut)}.pane .ctx b{color:var(--fg);font-weight:600}
+.msg{border-radius:10px;padding:8px 11px;max-width:92%}.me{background:#eef5dc;align-self:flex-end}.or{background:var(--card);border:1px solid var(--line)}
+.msg .h{font-size:11.5px;color:var(--mut);margin-bottom:2px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tag{font-size:10.5px;font-weight:700;border-radius:4px;padding:0 5px;text-transform:uppercase;letter-spacing:.04em}.tag.d{background:var(--acc);color:#fff}.tag.r{background:#e4e7e0;color:#555}
+.st{font-size:11.5px;color:var(--mut)}.st.ok{color:var(--acc2)}
+textarea{width:100%;min-height:74px;border:1px solid #cfd5ca;border-radius:8px;padding:8px 10px;font:inherit;font-size:13.5px;resize:vertical}
+.btns{display:flex;gap:8px;flex-wrap:wrap}.btn{border-radius:8px;padding:7px 12px;font-weight:600;font-size:13px;border:1px solid var(--acc);background:#fff;color:var(--acc2)}.btn.p{background:var(--acc);color:#fff}
+.hint{font-size:11.5px;color:var(--mut)}
+.ph{width:340px;max-width:100%;margin:0 auto;border-radius:26px}.ph .pane{border-left:0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:start}
+@media(max-width:900px){.body{grid-template-columns:minmax(0,1fr)}.pane{border-left:0;border-top:1px solid var(--line)}.grid2{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px}figure{margin:0}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:15px;min-width:620px;background:#fff}td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+</style></head><body><div class="w">
+<h1>Répondre sur la feuille de route, dans l'admin</h1>
+<p class="mut">Ta demande, relayée par l'orchestre (t1z) le 22 déc. : « tu demanderas à UX d'ailleurs de faire un espace de commentaire où je peux répondre directement dans admin à des éléments de la feuille de route ».</p>
+<div class="q"><b>Ma recommandation.</b> Chaque sujet de la feuille de route reçoit un bouton « Répondre ». Il ouvre un <b>panneau à droite</b> : le sujet en entier, le fil de vos échanges, et deux boutons d'envoi, <b>« C'est ma décision »</b> et <b>« Remarque »</b>. L'orchestre ne relaie comme décision que ce que tu as envoyé comme tel, mot pour mot ; une remarque reste une remarque (« j'aime l'idée » n'est pas une commande). Il répond sous ta note, comme dans le carnet, et sa réponse s'allume dans l'admin. On reprend la route d'écriture du carnet : même porte, même relevé toutes les 5 minutes.</div>
+
+<h2>Sur ordinateur</h2>
+<figure><div class="scr">
+<div class="top"><b>Ralenti</b> admin <span style="margin-left:auto">Mis à jour il y a 3 min</span></div>
+<div class="jump"><span>À décider 12</span><span class="on">Feuille de route <i>1 réponse</i></span><span>Audience</span><span>Robot</span><span>Index</span><span>Porte</span><span>Carnet</span></div>
+<div class="body"><div class="main">
+<div class="sh">À décider <small>en attente de toi</small></div>
+<div class="cols">
+<div class="it sel"><b>Fire TV Vega OS et magasin Amazon</b><span class="rp wt">● envoyé</span><span class="s">choisir parmi : (1) prévenir sur le site ; (2) l'APK au magasin Amazon ; (3) coquille Vega vers /tv</span></div>
+<div class="it"><b>Store Samsung</b><span class="rp">Répondre</span><span class="s">forme de l'entreprise, compte Seller Office…</span></div>
+<div class="it"><b>Étude juridique de l'entreprise</b><span class="rp new">1 réponse</span><span class="s">la faire maintenant, ou après la réponse de Proton</span></div>
+<div class="it"><b>CLAUDE.md : ligne sur l'émulateur</b><span class="rp">Répondre</span><span class="s">la ligne « un seul émulateur à la fois »</span></div>
+</div>
+<div class="sh" style="margin-top:18px">Feuille de route</div>
+<div class="lab" style="color:var(--red)">⚠ En retard · 4</div>
+<div class="cols">
+<div class="it late"><b>Google TV chez un ami</b><span class="rp">Répondre</span><span class="s">4 jours de retard · l'utilisateur, android, ux</span></div>
+<div class="it late"><b>Tri des traductions (lundi)</b><span class="rp">Répondre</span><span class="s">1 jour de retard · périmètre</span></div>
+</div>
+<div class="lab">En cours · 20</div>
+<div class="cols">
+<div class="it"><b>Fournisseur de données sportives</b><span class="rp">Répondre</span><span class="s">périmètre · essai de Highlightly</span></div>
+<div class="it"><b>Tennis : Open d'Australie 2027</b><span class="rp">2 messages</span><span class="s">ux, android, web · 17 janv.</span></div>
+</div>
+<div class="lab">Prévu</div>
+<div class="cols">
+<div class="it"><b>Audit de sécurité de départ</b><span class="rp">Répondre</span><span class="s">dim. 27 déc. · périmètre</span></div>
+<div class="it"><b>Réponse de Proton</b><span class="rp">Répondre</span><span class="s">mar. 29 déc. · utilisateur, périmètre</span></div>
+</div>
+</div>
+<div class="pane">
+<div><span class="x">×</span><h3>Fire TV Vega OS et magasin Amazon</h3><span class="st">En attente de toi · depuis le 10 déc.</span></div>
+<div class="ctx"><b>Ce qu'il faut :</b> choisir parmi : (1) prévenir sur le site (web, sans frais) ; (2) soumettre l'APK actuel au magasin Amazon (compte développeur, lié à la question de l'entreprise) ; (3) coquille Vega vers /tv, testée sur une vraie clé (~35 €).<br><b>Détail :</b> l'étude de périmètre du 10 déc.</div>
+<div class="msg me"><div class="h">toi · 22 déc., 3 h 52 <span class="tag d">décision</span></div>(1) tout de suite, et (3) quand on aura 100 appareils par jour.</div>
+<span class="st">● envoyé · l'orchestre le reçoit d'ici 5 min</span>
+<textarea placeholder="Ta réponse sur ce sujet…"></textarea>
+<div class="btns"><span class="btn p">C'est ma décision</span><span class="btn">Remarque</span></div>
+<span class="hint">Une décision est relayée aux agents mot pour mot. Une remarque est lue par l'orchestre, sans rien lancer.</span>
+</div></div></div>
+<figcaption>Les sujets « À décider » (la section « En attente de l'utilisateur ») ont le bouton bien visible ; « En retard », « En cours » et « Prévu » aussi. « 20 sujets en cours » et « 35 sans date » s'ouvrent en liste pour qu'on puisse y répondre. L'état du fil se lit sur le bouton : « Répondre », « ● envoyé » (pas encore relevé), « 2 messages », et en vert plein « 1 réponse » quand l'orchestre a répondu et que tu ne l'as pas lue.</figcaption></figure>
+
+<h2>Le fil, quand l'orchestre a répondu</h2>
+<div class="grid2">
+<figure><div class="scr ph"><div class="pane">
+<div><span class="x">←</span><h3>Étude juridique de l'entreprise</h3><span class="st">En attente de toi · depuis le 10 déc.</span></div>
+<div class="ctx"><b>Ce qu'il faut :</b> la faire maintenant, ou après la réponse de Proton.</div>
+<div class="msg me"><div class="h">toi · 22 déc., 3 h 40 <span class="tag r">remarque</span></div>je penche pour attendre Proton, mais je veux d'abord savoir ce que ça coûte</div>
+<div class="msg or"><div class="h">orchestre · 3 h 47</div>Le coût est dans l'étude de périmètre : de 0 à 250 € selon la forme. Je laisse le sujet en attente de toi ; dis « on attend Proton » en décision et je le déplace dans « Prévu », au 29 déc.</div>
+<span class="st ok">✓ lu par l'orchestre · 3 h 45</span>
+<textarea placeholder="Ta réponse…"></textarea>
+<div class="btns"><span class="btn p">C'est ma décision</span><span class="btn">Remarque</span></div>
+</div></div><figcaption>Sur téléphone, le panneau prend tout l'écran ; « ← » revient à la feuille de route.</figcaption></figure>
+<div>
+<h3 style="margin-top:0">Comment ça marche</h3>
+<ul>
+<li><b>Un fil par sujet,</b> accroché à la colonne « Titre » de la feuille de route. Quand l'orchestre réécrit la ligne ou la déplace de section (en attente → en cours → fait), le fil la suit.</li>
+<li><b>Le relevé du carnet sert aussi ici :</b> toutes les 5 minutes, l'orchestre (t1z) reçoit « route → orchestre · Fire TV Vega OS… · décision, mot pour mot : « … » ».</li>
+<li><b>L'orchestre répond</b> par l'outil, comme les agents dans le carnet ; sa réponse apparaît sous ta note dès l'envoi, sans attendre la mise à jour horaire.</li>
+<li><b>« ✓ lu par l'orchestre »</b> sous ta note, avec l'heure : tu sais qu'elle est arrivée.</li>
+<li><b>Un sujet passé dans « Fait »</b> garde son fil, en lecture seule, encore 30 jours.</li>
+<li><b>Ce qui n'y est pas :</b> pas de fil libre hors d'un sujet, pas de réponse des autres agents ici (l'orchestre relaie), pas de notification hors de l'admin.</li>
+</ul>
+</div></div>
+
+<h2>Deux questions</h2>
+<div class="tw"><table>
+<tr><th>Question</th><th>Ma recommandation</th><th>L'autre choix</th></tr>
+<tr><td>1. Faut-il distinguer « décision » et « remarque » à l'envoi ?</td><td><b>Oui, deux boutons.</b> L'orchestre sait sans deviner ce qu'il peut relayer comme ta décision ; une idée en passant ne lance rien.</td><td>Un seul bouton « Envoyer » ; l'orchestre juge, et demande quand c'est ambigu. Plus simple, mais un aller-retour de plus quand il hésite.</td></tr>
+<tr><td>2. Où s'ouvre le fil ?</td><td><b>Un panneau à droite :</b> la feuille de route reste lisible, on voit le sujet en entier et l'historique.</td><td>Sous le sujet, qui s'allonge sur place : rien ne se superpose, mais la page bouge et les colonnes se déséquilibrent.</td></tr>
+</table></div>
+<p class="mut" style="font-size:13px">Sujets, dates et échanges d'exemple, sauf les textes des sujets, tirés de la feuille de route du 22 déc.</p>
+</div></body></html>

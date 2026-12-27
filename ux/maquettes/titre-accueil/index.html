@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>« Ralenti » dans le titre de l'accueil</title>
+<style>
+:root{--bg:#0A1610;--card:#111f17;--fg:#f2f5ef;--mut:#9fb0a5;--acc:#c6f432;--line:#24362b}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:30px;margin:0 0 6px}h2{font-size:22px;margin:40px 0 8px}h3{font-size:15px;color:var(--mut);margin:18px 0 8px;font-weight:600}
+p{max-width:74ch;margin:8px 0}.mut{color:var(--mut)}b.a{color:var(--acc)}
+.opt{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--card);margin-top:16px}
+.opt.rec{border-color:var(--acc)}
+.tag{display:inline-block;background:var(--acc);color:#0A1610;font-weight:700;font-size:13px;border-radius:99px;padding:1px 10px;margin-left:8px;vertical-align:middle}
+.row{display:grid;grid-template-columns:3fr 1fr;gap:14px;align-items:start}
+.row img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+figure{margin:0}figcaption{font-size:13px;color:var(--mut);margin-top:4px}
+code{background:#1b2b21;padding:1px 5px;border-radius:4px}
+ul{margin:8px 0;padding-left:20px}
+@media(max-width:760px){.row{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>« Ralenti » dans le titre de l'accueil</h1>
+<p class="mut">ux · 23 déc. 2026 · demande du périmètre, étude « première page Google »</p>
+<p>Aujourd'hui, le titre de l'accueil dit « Tous les résumés de tes matchs, au même endroit », sans le nom. Google lit ce titre (le <code>h1</code>) pour savoir de quoi parle la page. En France, ralenti.app n'est pas dans les deux premières pages de Google sur « ralenti ». Mettre le nom dans ce titre fait partie des remèdes. Le titre de l'onglet le contient déjà.</p>
+<p>Deux façons de le faire, sur le site en ligne, en français, en arabe et en japonais, sur grand écran et sur téléphone. Le reste de l'accueil ne bouge pas.</p>
+
+<div class="opt rec"><h2 style="margin-top:0">A · Le nom au-dessus du titre <span class="tag">Recommandé</span></h2>
+<p>« RALENTI » en petit, couleur d'accent, sur sa propre ligne, à l'intérieur du titre. Pour Google, le titre devient « Ralenti Tous les résumés de tes matchs, au même endroit ». La phrase reste intacte, avec sa coupure en trois lignes et sa fin en vert.</p>
+<p class="mut">Le coût : sur téléphone, le nom apparaît deux fois de suite, dans la barre puis au-dessus du titre. C'est léger, parce que le surtitre est petit. Rien à traduire : le nom reste « Ralenti » dans toutes les langues.</p>
+<h3>Français</h3><div class="row"><figure><img src="img/fr-1440-A.png" alt=""><figcaption>1440 px</figcaption></figure><figure><img src="img/fr-390-A.png" alt=""><figcaption>téléphone</figcaption></figure></div>
+<h3>Arabe (de droite à gauche)</h3><div class="row"><figure><img src="img/ar-1440-A.png" alt=""></figure><figure><img src="img/ar-390-A.png" alt=""></figure></div>
+<h3>Japonais</h3><div class="row"><figure><img src="img/ja-1440-A.png" alt=""></figure><figure><img src="img/ja-390-A.png" alt=""></figure></div>
+</div>
+
+<div class="opt"><h2 style="margin-top:0">B · « Ralenti : » en tête de phrase</h2>
+<p>Le titre devient « Ralenti : tous les résumés de tes matchs, au même endroit ». C'est plus net pour Google, mais la phrase s'allonge d'une ligne sur grand écran et sur téléphone, et « au même endroit » se coupe au milieu (« … matchs, au / même endroit »). Chaque langue demande aussi sa ponctuation (« Ralenti: » en allemand, « Ralenti： » en japonais).</p>
+<h3>Français</h3><div class="row"><figure><img src="img/fr-1440-B.png" alt=""></figure><figure><img src="img/fr-390-B.png" alt=""></figure></div>
+<h3>Arabe</h3><div class="row"><figure><img src="img/ar-1440-B.png" alt=""></figure><figure><img src="img/ar-390-B.png" alt=""></figure></div>
+<h3>Japonais</h3><div class="row"><figure><img src="img/ja-1440-B.png" alt=""></figure><figure><img src="img/ja-390-B.png" alt=""></figure></div>
+</div>
+
+<h2>Pour comparer : aujourd'hui</h2>
+<div class="row"><figure><img src="img/fr-1440-actuel.png" alt=""></figure><figure><img src="img/fr-390-actuel.png" alt=""></figure></div>
+
+<h2>Pour web, quelle que soit l'option</h2>
+<ul><li>Le nom est dans le <code>h1</code> lui-même, pas dans un élément à côté.</li>
+<li>Toutes les langues de l'accueil, y compris de droite à gauche. En arabe, le nom reste en lettres latines.</li>
+<li>Rien d'autre ne change sur l'accueil : sous-titre, boutons et aperçu restent à leur place.</li></ul>
+</main></body></html>
