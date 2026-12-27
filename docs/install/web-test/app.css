@@ -1166,6 +1166,9 @@ html[data-theme="light"] { --lock: #C62828; --note: #F1F8DC; --note-line: #C9DE8
 html[data-theme="light"] :is(.dur, .lock, .ytmark, .crest, .stage, .poster, .nospoil, .hrow-arrow, .modal .shade, .tvp, .tvp-ph) {
   --ink: #fff; --muted: #cfd8d2; --accent-ink: #B6F000; --line: #26362D; color: #fff; }
 html[data-theme="light"] .crest.light { color: #000; }
+/* A club's roundel keeps its own letters: the rule above outweighs « .crest.pa » (its « .modal .shade » counts for two
+   classes), and Real Madrid, white ground, had white letters in the light theme (seen on the end screen, 27 Dec 2026). */
+html[data-theme="light"] .crest.pa { color: var(--t); }
 /* The end's screen is ours, not a picture: the light theme's own text (docs/site/theme.py LIGHT). */
 html[data-theme="light"] .web-end { --ink: #0E1A14; --muted: #55635B; --accent-ink: #4A6B00; --line: #E4E8E0; color: #0E1A14; }
 /* Cards and panels: a hairline, never a shadow (UX, L3). */
