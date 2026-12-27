@@ -664,6 +664,9 @@ def page_round(league: str, g: sqlite3.Row, sizes: dict[tuple, int] | None = Non
     return r
 
 
+ROUND_SPAN = 4 * 86400  # a game later than this after its round's usual day was put off (the site's `moved`)
+
+
 def current_rounds(db: sqlite3.Connection, now: int | None = None) -> dict[str, list[dict]]:
     """league -> every game of the round being played, or of the next one when the last is over.
 
@@ -704,12 +707,21 @@ def current_rounds(db: sqlite3.Connection, now: int | None = None) -> dict[str, 
                                       "ORDER BY kickoff, home_name", (league, nxt["stage"], now - 30 * 86400)).fetchall()
                     out[league] = [_game(league, g, sizes) for g in rows]
             continue
+        # Played out, the round stays the current one until the end of the day after its last game (the user,
+        # 27 Dec 2026: on a Saturday with games left on Sunday and Monday the round is « en cours », and the day
+        # after leaves the highlights time to come); then it is closed, whatever it still misses. A game put off
+        # far from the others (ROUND_SPAN after the round's usual day) holds nothing: it is late, of a closed round.
+        ks = sorted(r["kickoff"] for r in db.execute(
+            f"SELECT kickoff FROM games WHERE league=? AND matchday=? {stages}", (league, last["matchday"])))
+        usual = [k for k in ks if k - ks[len(ks) // 2] <= ROUND_SPAN]
+        held = bool(usual) and now < (usual[-1] // 86400 + 2) * 86400
         # A game is left while football-data says so, unless it kicked off over 3 h ago: its status
         # can lag for hours (Wednesday's Champions League games still TIMED on Thursday night).
         left = db.execute(f"SELECT COUNT(*) FROM games WHERE league=? AND matchday=? AND status IN "
-                          f"({','.join('?' * len(PLAYING))}) AND kickoff > ? {stages}",
-                          (league, last["matchday"], *PLAYING, now - 3 * 3600)).fetchone()[0]
-        md = last["matchday"] if left else last["matchday"] + 1
+                          f"({','.join('?' * len(PLAYING))}) AND kickoff > ? AND kickoff <= ? {stages}",
+                          (league, last["matchday"], *PLAYING, now - 3 * 3600,
+                           (usual[-1] if usual else now))).fetchone()[0]
+        md = last["matchday"] if left or held else last["matchday"] + 1
         nxt = db.execute(f"SELECT matchday, stage FROM games WHERE league=? AND matchday=? {stages} LIMIT 1",
                          (league, md)).fetchone()
         if not nxt:

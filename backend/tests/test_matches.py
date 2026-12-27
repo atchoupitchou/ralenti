@@ -78,10 +78,33 @@ def test_current_round_moves_on_when_statuses_lag(tmp_path):
     for i, ko, md, st in rows:
         db.execute("INSERT INTO fd_matches (id, league, kickoff, matchday, status, home_name, away_name, stage, updated) "
                    "VALUES (?, 'ucl', ?, ?, ?, 'A', 'B', 'LEAGUE_STAGE', 0)", (i, ko, md, st))
-    cur = matches.current_rounds(db, now)
+    # Once the day after the last game is over: the next round, whatever the status says.
+    cur = matches.current_rounds(db, now + 2 * 86400)
     assert [g["matchday"] for g in cur["ucl"]] == [7]
     # Within 3 h of kick-off, the round is still being played.
     assert [g["matchday"] for g in matches.current_rounds(db, now - 25 * 3600)["ucl"]] == [6, 6]
+
+
+def test_a_round_played_out_stays_current_until_the_day_after_its_last_game(tmp_path):
+    """The user, 27 Dec 2026: « en cours » while the round is being played, Friday to Monday, and the day after
+    for the highlights to come; then closed. A game put off to later holds nothing."""
+    import sqlite3
+    from highlights import matches
+    db = sqlite3.connect(tmp_path / "t.db")
+    db.row_factory = sqlite3.Row
+    matches.ensure_schema(db)
+    sat = 1_798_329_600  # Saturday 26 Dec 2026, 00:00 UTC
+    rows = [(1, sat + 13 * 3600, 23, "FINISHED"), (2, sat + 15 * 3600, 23, "FINISHED"),
+            (3, sat + 16 * 3600, 23, "FINISHED"), (4, sat + 20 * 86400, 23, "TIMED"),  # put off to mid-January
+            (5, sat + 3 * 86400 + 20 * 3600, 24, "TIMED")]
+    for i, ko, md, st in rows:
+        db.execute("INSERT INTO fd_matches (id, league, kickoff, matchday, status, home_name, away_name, stage, updated) "
+                   "VALUES (?, 'championship', ?, ?, ?, 'A', 'B', 'REGULAR_SEASON', 0)", (i, ko, md, st))
+    def day(at):
+        return {g["matchday"] for g in matches.current_rounds(db, at)["championship"]}
+    assert day(sat + 23 * 3600) == {23}                 # Saturday night, all played
+    assert day(sat + 86400 + 23 * 3600) == {23}         # Sunday: the day after
+    assert day(sat + 2 * 86400 + 3600) == {24}          # Monday: closed, the game put off does not hold it
 
 
 def test_facts_only_what_is_sure(tmp_path):

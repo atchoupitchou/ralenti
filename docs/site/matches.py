@@ -1754,9 +1754,13 @@ def with_schedule(games: list[dict], schedule: list[dict]) -> list[dict]:
     have: dict[int, int] = {}
     for g in games:
         have[md(g)] = have.get(md(g), 0) + 1
+    # A round kept has a page (backend kept_rounds): all its games. And a round played after the latest one with a
+    # page is closed, not hidden (the user, 27 Dec 2026): its games are listed without a link while they wait
+    # for a second version, the two-versions rule holding their pages back.
+    newest = max((m for m in have if isinstance(m, int)), default=None)
     extra = [dict(g, videos=[]) for g in schedule
              if (md(g), frozenset((g["home"]["key"], g["away"]["key"]))) not in pairs
-             and have.get(md(g), 0) >= 1]  # a round kept has a page (backend kept_rounds): all its games
+             and (have.get(md(g), 0) >= 1 or (newest is not None and isinstance(md(g), int) and md(g) > newest))]
     return sorted(games + extra, key=lambda g: g["date"], reverse=True)
 
 
@@ -2188,6 +2192,8 @@ def round_stats(gs: list[dict], versions: bool = True) -> str:
         if L != "fr":
             return " · ".join([plural("n_games", n)] + ([plural("n_versions", nv)] if versions else []))
         return " · ".join([f"{n} match{'s' if n > 1 else ''}"] + ([f"{nv} versions"] if versions else []))
+    # A round closed before any of its games has a page (two versions): nothing is said of versions, not « 0 ».
+    versions = versions and any(g.get("videos") for g in gs)
     if L != "fr":
         parts = [date_span(gs), plural("n_games", n), plural("n_goals", sum(goals(g) for g in gs))]
         if versions:
