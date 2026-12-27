@@ -1761,10 +1761,12 @@
     var src = source(v.src);
     // Two lines (the user, 22 Dec 2026): the timeline, then the pills (language, speed). All of it in our
     // bar, under the picture: nothing of YouTube's player is hidden or covered.
-    var slow = el("div", { class: "slow" }), pills = el("div", { class: "pills" }), list = el("div", { class: "tvp-list" });
+    // « Taking a while? » too is a pill of our bar, at the same place: as a box over the picture it reached the
+    // edge of YouTube's own play button (forge, 27 Dec 2026), and nothing of YouTube's is ever covered.
+    var slow = el("span", { class: "slow" }), pills = el("div", { class: "pills" }), list = el("div", { class: "tvp-list" });
     var ctl = el("div", { class: "tvp-ctl" },
-      el("div", { class: "row" }, icon, el("b", { class: "ti" }, fullSides(m)), sndEl, el("span", { class: "src" }, (src.short || src.name) + " · " + langOf(v))),
-      bar, el("div", { class: "row pl" }, pills, time), tvKeysEl = el("div", { class: "keys" }, t("player_keys")), slow, list);
+      el("div", { class: "row" }, icon, el("b", { class: "ti" }, fullSides(m)), sndEl, slow, el("span", { class: "src" }, (src.short || src.name) + " · " + langOf(v))),
+      bar, el("div", { class: "row pl" }, pills, time), tvKeysEl = el("div", { class: "keys" }, t("player_keys")), list);
     stage.appendChild(cover); stage.appendChild(ctl);
     tvp = { keys: tvKeysEl, snd: sndEl, m: m, v: v, stage: stage, ctl: ctl, bar: bar, fill: fill, time: time, icon: icon, cover: cover,
       slow: slow, pills: pills, list: list, zone: "time", pill: 0, items: null, sel: 0, rate: 1,
@@ -1837,7 +1839,8 @@
     var k = tvp.zone === "list" ? tvpPillList()[tvp.pill].k : "";
     var keys = tvp.zone === "pills" ? t("player_keys_pill")
       : k === "lang" ? t("player_keys_versions") : k ? t("player_keys_list")
-      : t(tvp.stage.classList.contains("needs-ok") ? "web_ok_to_start" : tvpPlaying() || !tvp.started ? "player_keys" : "player_keys_paused");
+      : tvp.stage.classList.contains("needs-ok") ? t("player_keys").split(" \u00B7 ").pop()  // « Back exit »: the pill says the rest
+      : t(tvpPlaying() || !tvp.started ? "player_keys" : "player_keys_paused");
     if (tvp.keys.textContent !== keys) tvp.keys.textContent = keys;
   }
   /** OK on a pill: its list, above the bar. */
