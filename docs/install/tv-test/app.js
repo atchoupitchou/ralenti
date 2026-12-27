@@ -500,6 +500,9 @@
     if (h < 24) return t("hours_ago", h);
     return tn("days_ago", Math.floor(h / 24));
   }
+  /** When a game was played: its kick-off, else the day its first video came out. The lists by day go by it: a channel
+   *  that posts at 1 a.m. put Saturday's games under « Today » on Sunday (UX, 27 Dec 2026). */
+  function playedAt(m) { return m.kickoff || m.date; }
   function dayKey(epoch) { var d = new Date(epoch * 1000); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
   function dayLabel(epoch) {
     var k = dayKey(epoch), now = Date.now() / 1000;
@@ -928,12 +931,12 @@
       return root;
     }
     var days = [], byDay = {}, hiddenBy = {}, hiddenAll = 0;
-    feed.matches.slice().sort(function (a, b) { return b.date - a.date; }).forEach(function (m) {
+    feed.matches.slice().sort(function (a, b) { return playedAt(b) - playedAt(a); }).forEach(function (m) {
       if (homeFilter.league ? m.league !== homeFilter.league : prefs.leagues.indexOf(m.league) < 0) return;
       if (!teamShown(m)) return;
       var vs = homeFilter.fmt ? m.videos.filter(function (v) { return v.fmt === homeFilter.fmt; }) : m.videos;
       if (!vs.length) return;
-      var k = homeFilter.league ? roundLabel(m) : dayKey(m.date);
+      var k = homeFilter.league ? roundLabel(m) : dayKey(playedAt(m));
       vs = vs.filter(visibleHere);
       if (!vs.length) { hiddenBy[k] = (hiddenBy[k] || 0) + 1; hiddenAll++; return; }
       var best = ranked({ league: m.league, videos: vs }, homeFilter.fmt)[0];
@@ -975,7 +978,7 @@
       el("span", null, tn("hidden_here", hiddenShown)),
       button({ class: "btn ghost", "data-key": "to-intl", onclick: function () { setLocal(false); } }, t("hidden_here_action"))));
     days.forEach(function (k) {
-      root.appendChild(el("h2", { class: "day" }, homeFilter.league ? k : dayLabel(byDay[k][0][0].date)));
+      root.appendChild(el("h2", { class: "day" }, homeFilter.league ? k : dayLabel(playedAt(byDay[k][0][0]))));
       root.appendChild(el("div", { class: "grid" }, byDay[k].map(function (p) { return card(p[0], p[1], !homeFilter.league); })));
     });
     if (nextFocus) root.appendChild(el("div", { class: "load-more" },
@@ -1071,8 +1074,8 @@
   /** The newest round of a league's games (Clubs.kt latestRound): its round label, else its day. */
   function latestRound(items) {
     if (!items.length) return items;
-    var k = roundLabel(items[0][0]) || dayKey(items[0][0].date);
-    return items.filter(function (p) { return (roundLabel(p[0]) || dayKey(p[0].date)) === k; });
+    var k = roundLabel(items[0][0]) || dayKey(playedAt(items[0][0]));
+    return items.filter(function (p) { return (roundLabel(p[0]) || dayKey(playedAt(p[0]))) === k; });
   }
   /** An MMA league's row (Clubs.kt): the latest night in the card's order, then the nights before, 15 cards at most. */
   function nightsRow(items) {
@@ -1196,7 +1199,7 @@
     } else {
       var groups = [], byKey = {};
       picked.forEach(function (p) {
-        var k = roundLabel(p[0]) || dayLabel(p[0].date);
+        var k = roundLabel(p[0]) || dayLabel(playedAt(p[0]));
         if (!byKey[k]) { byKey[k] = []; groups.push(k); }
         byKey[k].push(p);
       });
