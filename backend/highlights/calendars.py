@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo
 
 from .classify import _ALIAS_RE, _ALIASES, normalize
 
-TZ = {"superlig": "Europe/Istanbul", "j1": "Asia/Tokyo", "vleague": "Asia/Ho_Chi_Minh", "idsl": "Asia/Jakarta", "top14": "Europe/Paris",
+TZ = {"superlig": "Europe/Istanbul", "j1": "Asia/Tokyo", "vleague": "Asia/Ho_Chi_Minh", "idsl": "Asia/Jakarta", "scotprem": "Europe/London", "top14": "Europe/Paris",
       "championscup": "Europe/Paris", "challengecup": "Europe/Paris", "sixnations": "Europe/London",
       "lpf": "America/Argentina/Buenos_Aires", "ligamx": "America/Mexico_City"}
 LATE_DAYS = 3      # highlights published up to this many days after a round's last game

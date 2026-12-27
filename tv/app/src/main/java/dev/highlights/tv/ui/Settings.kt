@@ -107,6 +107,7 @@ private val DEFAULT_LEAGUES = listOf(
     League("nba", "NBA", "basketball", "#1D428A"),
     League("epl", "Premier League", "football", "#3D195B"),
     League("championship", "Championship", "football", "#1F2A5C"),
+    League("scotprem", "Scottish Premiership", "football", "#0B2A6F"),
     League("laliga", "LaLiga", "football", "#FF4B44"),
     League("seriea", "Serie A", "football", "#008FD7"),
     League("bundesliga", "Bundesliga", "football", "#D20515"),

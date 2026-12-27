@@ -90,7 +90,7 @@ CREATE TABLE IF NOT EXISTS org_details (
 UEFA_GAMES = {"uel": 14, "uecl": 2019, "unl": 2014}
 UEFA_DETAILS = {"ucl": 1, **UEFA_GAMES}
 # Leagues whose pages come from ext_matches (schedules.py), with the source of their scores (14 Dec 2026, same step).
-EXT_PAGES = {"mls": "mlssoccer.com", "saudi": "spl.com.sa", "j1": "j-league.or.jp", "superlig": "tff.org", "idsl": "ileague.id",
+EXT_PAGES = {"mls": "mlssoccer.com", "saudi": "spl.com.sa", "j1": "j-league.or.jp", "superlig": "tff.org", "idsl": "ileague.id", "scotprem": "fixturedownload.com",
              "nba": "balldontlie.io"}  # the NBA: ux's pages, 16 Dec 2026 (ux/revues/2026-12-16-nba.md)
 NATIONAL_CUPS = ("facup", "carabao", "copadelrey", "coppaitalia", "cdf", "pokal")
 # The national cups' pages (ux/maquettes/coupes, the user's yes of 19 Dec 2026), from Wikipedia's season pages

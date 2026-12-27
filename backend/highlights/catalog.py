@@ -36,6 +36,9 @@ LEAGUES = [
     # England's second division (the user, 27 Dec 2026, to scope: « 1. ok, c'est parti. »): the EFL's own channel,
     # read for the Carabao Cup already; its games at football-data.org (ELC).
     {"key": "championship", "name": "Championship", "sport": "football", "color": "#1F2A5C"},
+    # Scotland's first division, with it: the league's own channel (blocked at home the day of the game), and the few
+    # games Premier Sports shows the UK and Ireland; its games at fixturedownload.com (schedules.scotprem).
+    {"key": "scotprem", "name": "Scottish Premiership", "sport": "football", "color": "#0B2A6F"},
     {"key": "ligaportugal", "name": "Liga Portugal", "sport": "football", "color": "#0A2240"},
     {"key": "saudi", "name": "Saudi Pro League", "sport": "football", "color": "#00843D"},
     {"key": "superlig", "name": "Süper Lig", "sport": "football", "color": "#E30A17"},
@@ -112,7 +115,7 @@ _NA_HOME = [k for k in ("nfl", "nba", "nhl", "mls") if NORTH_AMERICA_OPEN or k n
 # With it, the country's cup (the user, 19 Dec 2026: « oui pour l'arbre et la coupe de son pays par défaut »): the
 # other cups, and the Carabao Cup, stay in « + Ajouter des ligues ».
 HOME_LEAGUES = {
-    "GB": ["epl", "facup", "championship"], "ES": ["laliga", "copadelrey"], "IT": ["seriea", "coppaitalia"],
+    "GB": ["epl", "facup", "championship", "scotprem"], "ES": ["laliga", "copadelrey"], "IT": ["seriea", "coppaitalia"],
     "DE": ["bundesliga", "pokal"], "FR": ["ligue1", "cdf"],
     "TH": ["thaileague"], "VN": ["vleague"], "ID": ["idsl"], "MX": ["ligamx"],
     # The NHL and the NFL as the NBA (the user, 20 Dec 2026, to UX's second question: « Oui. »), once they are open.
@@ -215,8 +218,12 @@ SOURCES = [
     # Champions Cup, half of the Top 14 and the Coppa Italia, and LaLiga games readable in the UK and Ireland.
     # Only its « HIGHLIGHTS | … » titles: its interviews and reactions name clubs and scores too.
     Source("premiersports", "Premier Sports", "UCTj2CVogkBMbPejYWPh9GmA", "en", "GB",
-           ("laliga", "top14", "championscup", "challengecup", "copadelrey", "coppaitalia"),
+           ("laliga", "top14", "championscup", "challengecup", "copadelrey", "coppaitalia", "scotprem"),
            fixture_line=True, title_must=r"^ ?highlights "),
+    # The SPFL's own channel: « Celtic 1-1 Motherwell | HIGHLIGHTS | William Hill Premiership ». Its second division
+    # (« William Hill Championship »), its League Cup, its weekly round-up and its clips are left out.
+    Source("spfl", "SPFL", "UCakRszbIjjGYtFrDPeg5Ieg", "en", "GB", ("scotprem",), True,
+           title_must=r" highlights william hill premiership"),
     # Second versions from abroad (scope's proposals of 24 Dec 2026, the user's « oui, groupé avec premier sports » and
     # « Q1) oui puis envoi groupé »). FloRugby (US, CA): 5-minute summaries of both European cups, « X vs Y Highlights |
     # Round 2 Investec Champions Cup 2026-27 »; its plays in capitals of under 2 minutes and its Top 14 clips are not

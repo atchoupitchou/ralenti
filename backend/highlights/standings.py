@@ -41,6 +41,8 @@ TABLES = {
         "idsl": "Template:2026–27 Super League (Indonesia)",
         "proleague": "2026–27 Belgian Pro League",
         "gsl": "2026–27 Super League Greece",
+        "championship": "2026–27 EFL Championship",
+        "scotprem": "2026–27 Scottish Premiership",
     },
 }
 # What a zone of the table stands for, from the keys Wikipedia's editors give the rows (CLLS, EL, REL…): ours are

@@ -6,10 +6,12 @@ enum class Continent { Europe, Americas, MiddleEast, Asia, World }
 class Place(val region: Continent, val flag: String)
 
 private const val ENGLAND = "🏴󠁧󠁢󠁥󠁮󠁧󠁿"
+private const val SCOTLAND = "🏴󠁧󠁢󠁳󠁣󠁴󠁿"
 
 private val PLACES = mapOf(
     "epl" to Place(Continent.Europe, ENGLAND),
     "championship" to Place(Continent.Europe, ENGLAND),
+    "scotprem" to Place(Continent.Europe, SCOTLAND),
     "laliga" to Place(Continent.Europe, flag("ES")),
     "seriea" to Place(Continent.Europe, flag("IT")),
     "bundesliga" to Place(Continent.Europe, flag("DE")),

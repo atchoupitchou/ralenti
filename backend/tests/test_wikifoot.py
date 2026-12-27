@@ -272,3 +272,25 @@ def test_indonesia_s_super_league_is_read_round_by_round_at_its_organiser():
         len([g for g in some if g[6] and not g[9]]) == 2
     calls.clear()
     assert len(schedules.idsl(NOW, True, None, get_page, hours=0)) == 9 * 33 and len(calls) == 33
+
+
+def test_scotland_s_premiership_is_read_at_fixturedownload():
+    from datetime import datetime, timezone
+    from highlights import schedules
+    feed = [{"MatchNumber": 119, "RoundNumber": 20, "DateUtc": "2026-12-26 17:45:00Z", "HomeTeam": "Kilmarnock",
+             "AwayTeam": "Rangers", "HomeTeamScore": 1, "AwayTeamScore": 4},
+            {"MatchNumber": 67, "RoundNumber": 12, "DateUtc": "2027-01-12 19:45:00Z", "HomeTeam": "Dundee United",
+             "AwayTeam": "Heart of Midlothian", "HomeTeamScore": None, "AwayTeamScore": None},
+            {"MatchNumber": 3, "RoundNumber": 1, "DateUtc": "?", "HomeTeam": "St. Johnstone", "AwayTeam": "St. Mirren"}]
+    schedules.SCOTPREM_SEASONS = {2026: "scottish-premiership-2026"}
+    asked = []
+    rows = schedules.scotprem(datetime(2026, 12, 27, tzinfo=timezone.utc), get=lambda url: asked.append(url) or feed)
+    assert asked == ["https://fixturedownload.com/feed/json/scottish-premiership-2026"] and len(rows) == 2
+    played, to_come = rows
+    assert played[1] == 1798307100 and played[2] == 20 and played[6:] == ("FINISHED", 1, 4)
+    assert to_come[6:] == (None, None, None)
+    assert [schedules._key("scotprem", r[4]) for r in rows] == ["scotprem:KIL", "scotprem:DDU"] or \
+           [schedules._key("scotprem", r[4]) for r in rows] == ["KIL", "DDU"]
+    assert schedules._key("scotprem", to_come[5]) in ("HEA", "scotprem:HEA")
+    # a season fixturedownload has not named yet: nothing is asked
+    assert schedules.scotprem(datetime(2027, 8, 1, tzinfo=timezone.utc), get=lambda url: 1 / 0) == []

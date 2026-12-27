@@ -424,11 +424,6 @@ TEAMS = {
 # the title names a cup (see CUPS in classify.py), next to the clubs of the leagues above.
 # Original spellings (ø, æ, ł) are kept: normalize() turns them into the same text as the titles.
 EUROPE = {
-    "CEL": ("Celtic", ["celtic", "celtic glasgow"]),
-    "RAN": ("Rangers", ["rangers", "glasgow rangers"]),
-    "ABE": ("Aberdeen", ["aberdeen"]),
-    "HEA": ("Hearts", ["hearts", "heart of midlothian"]),
-    "HIB": ("Hibernian", ["hibernian", "hibs"]),
     "AEL": ("AEK Larnaca", ["aek larnaca", "aek larnaka"]),
     "SLA": ("Slavia Prague", ["slavia prague", "slavia praha", "slavia praga", "slavia prag", "slavia"]),
     "SPP": ("Sparta Prague", ["sparta prague", "sparta praha", "sparta praga", "sparta prag", "ac sparta"]),
@@ -640,6 +635,22 @@ TEAMS["championship"] = {
     "PNE": ("Preston North End", ["preston north end", "preston ne", "preston"]),
     "LIN": ("Lincoln City", ["lincoln city", "lincoln"]),
 }
+# Scotland's Premiership 2026/27 (12 clubs). Celtic, Rangers, Aberdeen, Hearts and Hibernian were met in the European
+# cups only (« europe:CEL »): they keep their keys and move here (rounds.MOVED).
+TEAMS["scotprem"] = {
+    "CEL": ("Celtic", ["celtic", "celtic glasgow"]),
+    "RAN": ("Rangers", ["rangers", "glasgow rangers"]),
+    "ABE": ("Aberdeen", ["aberdeen"]),
+    "HEA": ("Hearts", ["hearts", "heart of midlothian"]),
+    "HIB": ("Hibernian", ["hibernian", "hibs"]),
+    "DUN": ("Dundee", ["dundee fc", "dundee"]),
+    "DDU": ("Dundee United", ["dundee united", "dundee utd"]),
+    "FAL": ("Falkirk", ["falkirk"]),
+    "KIL": ("Kilmarnock", ["kilmarnock"]),
+    "MOT": ("Motherwell", ["motherwell"]),
+    "STJ": ("St Johnstone", ["st johnstone", "st. johnstone", "saint johnstone"]),
+    "STM": ("St Mirren", ["st mirren", "st. mirren", "saint mirren"]),
+}
 # Indonesia's Super League 2026/27 (18 clubs), keys as English Wikipedia's results grid; the names as ileague.id,
 # Liga1Match and Indosiar write them (« PERSIB », « Persib Bandung », « PSIM Jogja », « PERSITA »).
 TEAMS["idsl"] = {
@@ -802,10 +813,11 @@ _THAI = {
                  "SAM": "ซัมซุนสปอร์"},
     "proleague": {"CLB": "คลับ บรูจจ์"},
     "gsl": {"AEK": "เออีเค เอเธนส์", "OLY": "โอลิมเปียกอส"},
+    "scotprem": {"CEL": "เซลติก", "RAN": "เรนเจอร์ส"},
     "europe": {"SHA": "ชัคห์ตาร์|ชัคตาร์ โดเนตส์ก", "SLA": "สลาเวีย ปราก",
                "SPP": "สปาร์ตา ปราก", "BOD": "โบโด กลิมท์", "VIK": "ไวกิง เอฟเค",
                "LASK": "ลาสค์ ลินซ์|ลาสค์", "SLO": "สโลวาน บราติสลาวา", "SAB": "ซาบาห์ เอฟเค",
-               "CEL": "เซลติก", "RAN": "เรนเจอร์ส", "SAL": "ซัลซ์บวร์ก",
+               "SAL": "ซัลซ์บวร์ก",
                "FCK": "โคเปนเฮเกน", "DZG": "ดินาโม ซาเกร็บ", "CZV": "เรดสตาร์ เบลเกรด", "YB": "ยัง บอยส์",
                "PAF": "ปาฟอส", "KAI": "ไคราต", "QAR": "คาราบัก"},
 }

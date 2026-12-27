@@ -89,7 +89,7 @@ def test_format():
     ("Gent v Crvena Zvezda | Highlights | UEFA Europa Conference League 2026/27", "stansport", "uecl",
      ("proleague:GNT", "europe:CZV")),
     ("Hearts v AS Monaco | Highlights | UEFA Europa Conference League 2026/27", "stansport", "uecl",
-     ("europe:HEA", "ligue1:ASM")),
+     ("scotprem:HEA", "ligue1:ASM")),
 ])
 def test_detects_uefa_cups(title, src, cup, teams):
     r = c(title, src)
@@ -662,8 +662,12 @@ def test_premier_sports_takes_the_competition_from_its_description():
              "Highlights from Inter 1-2 Lazio, Supercoppa Italiana, 22/12/2026") is None
     assert c("HIGHLIGHTS | River Plate 3-1 Lanús | Thiago Almada seals River's place",
              "Highlights from River Plate 3-1 Lanús, Liga Profesional de Fútbol, 30/11/2026") is None
-    assert c("HIGHLIGHTS | Celtic 2-0 Rangers | Old Firm joy",
-             "Highlights from Celtic 2-0 Rangers, William Hill Premiership, 30/11/2026") is None
+    assert c("HIGHLIGHTS | Dundee 2-0 Raith Rovers | Dundee through",
+             "Highlights from Dundee 2-0 Raith Rovers, Scottish Gas Scottish Cup, 30/11/2026") is None
+    # Scotland's Premiership, since 27 Dec 2026: the few games it shows the UK and Ireland
+    old_firm = c("HIGHLIGHTS | Celtic 2-0 Rangers | Old Firm joy",
+                 "Highlights from Celtic 2-0 Rangers, William Hill Premiership, 30/11/2026")
+    assert (old_firm.league, old_firm.teams) == ("scotprem", ("CEL", "RAN"))
     # its other videos name clubs and scores too
     assert c("All ELEVEN goals from Atlético de Madrid vs Real Betis in under two mimutes 😱",
              "Highlights from Atlético de Madrid 6-5 Real Betis, LALIGA EA Sports, 06/12/2026") is None
@@ -779,3 +783,21 @@ def test_the_championship_is_read_on_the_efl_s_channel_after_the_cup():
     assert got is None or got.league != "championship"
     # « derby » alone names no club
     assert classify("HIGHLIGHTS: CÔNG AN HÀ NỘI - HÀ NỘI | DERBY THỦ ĐÔ", S["fptbongdaviet"], duration=400).league == "vleague"
+
+
+def test_scotland_s_premiership_on_the_league_s_own_channel():
+    spfl = S["spfl"]
+    got = classify("Celtic 1-1 Motherwell | HIGHLIGHTS | William Hill Premiership", spfl, duration=345)
+    assert (got.league, got.teams) == ("scotprem", ("CEL", "MOT"))
+    got = classify("Dundee United 2-2 St. Johnstone | HIGHLIGHTS | William Hill Premiership", spfl, duration=345)
+    assert got.teams == ("DDU", "STJ")  # « Dundee United » is not Dundee
+    got = classify("Dundee 3-2 St. Mirren | HIGHLIGHTS | William Hill Premiership", spfl, duration=345)
+    assert got.teams == ("DUN", "STM")
+    for title in ("Partick Thistle 0-0 Livingston | HIGHLIGHTS | William Hill Championship",  # the second division
+                  "Celtic 1-3 Rangers | EXTENDED HIGHLIGHTS | Premier Sports Cup",
+                  "Scottish Football Round-Up | 21st Dec 2026 | William Hill SPFL",
+                  "GOAL of the WEEK: Celtic v Rangers"):
+        assert classify(title, spfl, duration=345) is None, title
+    # the clubs once met in the European cups only keep their place there, under the league's name
+    got = classify("Celtic v Bayern Munich | Highlights | UEFA Champions League", S["stansport"], duration=200)
+    assert got.teams[0] == "scotprem:CEL"

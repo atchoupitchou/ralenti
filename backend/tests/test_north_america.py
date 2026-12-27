@@ -285,7 +285,7 @@ def test_shared_cities_and_nicknames_stay_in_their_league():
     assert not [a for a, teams in cl._ALIASES.items() if any(lg in cl.OWN_TITLES for lg, _ in teams)]
     for alias in ("giants", "jets", "panthers", "49ers", "new york giants", "golden knights", "wild", "stars"):
         assert alias not in cl._ALIASES
-    assert cl._ALIASES["rangers"] == [("europe", "RAN")] and cl._ALIASES["kings"] == [("nba", "SAC")]  # Glasgow's, Sacramento's
+    assert cl._ALIASES["rangers"] == [("scotprem", "RAN")] and cl._ALIASES["kings"] == [("nba", "SAC")]  # Glasgow's, Sacramento's
     assert c("Giants vs Jets | Highlights", "nba") is None
     assert c("Rangers vs Kings Highlights | Premier League", "skypl") is None
     assert cl.detect_cup_teams(cl.normalize("Rangers v Panthers | Europa League highlights"), "uel") is None

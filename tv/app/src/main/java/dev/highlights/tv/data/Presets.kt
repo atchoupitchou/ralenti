@@ -18,7 +18,7 @@ private val BUILT_IN = mapOf(
 private val HOME_FIRST = setOf("US", "CA")
 
 private val BUILT_IN_HOME = mapOf(
-    "GB" to listOf("epl", "facup", "championship"), "ES" to listOf("laliga", "copadelrey"), "IT" to listOf("seriea", "coppaitalia"),
+    "GB" to listOf("epl", "facup", "championship", "scotprem"), "ES" to listOf("laliga", "copadelrey"), "IT" to listOf("seriea", "coppaitalia"),
     "DE" to listOf("bundesliga", "pokal"), "FR" to listOf("ligue1", "cdf"), "TH" to listOf("thaileague"), "VN" to listOf("vleague"), "ID" to listOf("idsl"),
     "MX" to listOf("ligamx"), "US" to listOf("nfl", "nba", "nhl", "mls"), "CA" to listOf("nfl", "nba", "nhl", "mls"),
     "BR" to listOf("brasileirao"),

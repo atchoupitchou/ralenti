@@ -2,6 +2,31 @@
  "_comment": "Ralenti's changelog: one entry per public version (x.y), newest first; its fixes (x.y.z) are listed in releases and told in its notes. The first paragraph is what the update screen shows. The feed workflow publishes it as ralenti.app/changelog.json and takes version.json's notes from it. A fix with something to tell has its own short notes under fixes (x.y.z → language → text): the update screen shows them instead of the x.y's.",
  "versions": [
   {
+   "version": "0.31",
+   "releases": [
+    "0.31.0"
+   ],
+   "date": "2026-12-27",
+   "notes": {
+    "fr": "Deux championnats britanniques arrivent : le Championship anglais et la Premiership écossaise. À ajouter dans les Réglages.",
+    "en": "Two British leagues are here: England’s Championship and the Scottish Premiership. Add them in Settings.",
+    "de": "Zwei britische Ligen sind da: die englische Championship und die Scottish Premiership. In den Einstellungen hinzufügen.",
+    "es": "Llegan dos ligas británicas: el Championship inglés y la Premiership escocesa. Añádelas en Ajustes.",
+    "it": "Arrivano due campionati britannici: la Championship inglese e la Premiership scozzese. Aggiungili nelle Impostazioni.",
+    "pt": "Chegam dois campeonatos britânicos: o Championship inglês e a Premiership escocesa. Adiciona-os nas Definições.",
+    "pt-BR": "Chegaram dois campeonatos britânicos: a Championship inglesa e a Premiership escocesa. Adicione nas Configurações.",
+    "nl": "Twee Britse competities zijn er: het Engelse Championship en de Scottish Premiership. Voeg ze toe in Instellingen.",
+    "tr": "İki Britanya ligi geldi: İngiltere Championship ve İskoçya Premiership. Ayarlar’dan ekleyin.",
+    "el": "Ήρθαν δύο βρετανικά πρωταθλήματα: η αγγλική Championship και η Scottish Premiership. Προσθέστε τα στις Ρυθμίσεις.",
+    "ja": "英国の2リーグが登場：イングランドのチャンピオンシップとスコティッシュ・プレミアシップ。設定で追加できます。",
+    "th": "ลีกอังกฤษ 2 รายการมาแล้ว: แชมเปี้ยนชิพอังกฤษและสกอตติชพรีเมียร์ชิป เพิ่มได้ในการตั้งค่า",
+    "vi": "Hai giải đấu của Anh quốc đã có: Championship của Anh và Scottish Premiership. Thêm trong Cài đặt.",
+    "ar": "وصل دوريان بريطانيان: دوري البطولة الإنجليزية والدوري الاسكتلندي الممتاز. أضفهما من الإعدادات.",
+    "zh-Hant": "兩項英國聯賽登場：英冠與蘇超。可在設定中加入。",
+    "id": "Dua liga Britania hadir: Championship Inggris dan Scottish Premiership. Tambahkan di Pengaturan."
+   }
+  },
+  {
    "version": "0.30",
    "releases": [
     "0.30.0"

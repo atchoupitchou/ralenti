@@ -80,6 +80,7 @@ LEAGUE_KEYWORDS = {
     "ligue1": ["ligue 1", "ligue1", "ลีกเอิง", "ลีก เอิง"],
     "eredivisie": ["eredivisie", "เอเรดิวิซี"],
     "championship": ["sky bet championship", "efl championship", "skybetchampionship"],
+    "scotprem": ["william hill premiership", "scottish premiership", "spfl premiership"],
     "ligaportugal": ["liga portugal", "liga nos", "liga betclic", "i liga", "primeira liga"],
     "saudi": ["saudi pro league", "roshn saudi league", "spl", "دوري روشن", "الدوري السعودي"],
     "proleague": ["jupiler pro league"],  # not "pro league": the Saudi one too

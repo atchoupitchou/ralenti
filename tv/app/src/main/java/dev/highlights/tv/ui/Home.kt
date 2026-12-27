@@ -322,7 +322,7 @@ private fun EmptyHome(state: UiState, actions: Actions, onRefresh: () -> Unit) {
 // ---------- League rail (left) ----------
 
 internal fun leagueCode(lg: League) = when (lg.key) {
-    "nba" -> "NBA"; "epl" -> "PL"; "championship" -> "CHA"; "laliga" -> "LL"; "seriea" -> "SA"; "bundesliga" -> "BL"; "ligue1" -> "L1"
+    "nba" -> "NBA"; "epl" -> "PL"; "championship" -> "CHA"; "scotprem" -> "SCO"; "laliga" -> "LL"; "seriea" -> "SA"; "bundesliga" -> "BL"; "ligue1" -> "L1"
     "eredivisie" -> "ED"; "ligaportugal" -> "LP"; "saudi" -> "SPL"; "superlig" -> "SL"
     "proleague" -> "JPL"; "gsl" -> "GSL"
     "betclicelite" -> "BE"; "euroleague" -> "EL"

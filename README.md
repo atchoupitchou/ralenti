@@ -29,7 +29,7 @@ player. You pick your leagues, then press OK.
 
 | Sport | Competitions |
 |---|---|
-| ⚽ Football | Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, Süper Lig, Pro League, Super League, Saudi Pro League, MLS, Liga MX, Liga Profesional, Brasileirão, J1 League, Thai League 1, V.League 1, BRI Super League, Coupe de France, FA Cup, Carabao Cup, Copa del Rey, Coppa Italia, DFB-Pokal, Champions League, Europa League, Conference League, Nations League, ASEAN Cup |
+| ⚽ Football | Premier League, Championship, Scottish Premiership, LaLiga, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, Süper Lig, Pro League, Super League, Saudi Pro League, MLS, Liga MX, Liga Profesional, Brasileirão, J1 League, Thai League 1, V.League 1, BRI Super League, Coupe de France, FA Cup, Carabao Cup, Copa del Rey, Coppa Italia, DFB-Pokal, Champions League, Europa League, Conference League, Nations League, ASEAN Cup |
 | 🏀 Basketball | NBA, EuroLeague, Betclic Élite |
 | 🏉 Rugby | Top 14, Champions Cup, Challenge Cup, Six Nations, Nations Championship |
 | 🥊 MMA | UFC, PFL, Oktagon, Cage Warriors |

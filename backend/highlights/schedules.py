@@ -253,6 +253,30 @@ def idsl(now: datetime, whole: bool = True, known: dict | None = None, get=None,
     return [tuple(g) for g in out]
 
 
+SCOTPREM_SEASONS = {2026: "scottish-premiership-2026"}  # the season's name at fixturedownload.com, by its first year
+
+
+def scotprem(now: datetime, get=None) -> list[tuple]:
+    """Scotland's Premiership at fixturedownload.com (the second source of the leagues read at football-data.org,
+    which leaves Scotland out of its free plan; scope, 27 Dec 2026): the 33 rounds before the split, each game's
+    kick-off in UTC, its round and, once played, its score."""
+    import calendar
+    year = now.year if now.month >= 7 else now.year - 1
+    out = []
+    if year not in SCOTPREM_SEASONS:
+        return out
+    for g in (get or _get)(f"https://fixturedownload.com/feed/json/{SCOTPREM_SEASONS[year]}"):
+        try:
+            kickoff = calendar.timegm(time.strptime(g["DateUtc"], "%Y-%m-%d %H:%M:%SZ"))
+        except (KeyError, TypeError, ValueError):
+            continue
+        h, a, sh, sa = g.get("HomeTeam") or "", g.get("AwayTeam") or "", g.get("HomeTeamScore"), g.get("AwayTeamScore")
+        played = sh is not None and sa is not None
+        out.append((g.get("MatchNumber"), kickoff, g.get("RoundNumber"), None, [h, h], [a, a],
+                    "FINISHED" if played else None, sh if played else None, sa if played else None))
+    return out
+
+
 def superlig(now: datetime) -> list[tuple]:
     """Turkish Wikipedia's template of the season's games (scope's fiche, perimetre/methodes/fiches/superlig.md):
     each game's date, time in Turkey, round, clubs and TFF match id. While the time is not set the date is the
@@ -669,6 +693,7 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
     jobs["j1"] = lambda: j1(nowdt)
     jobs["superlig"] = lambda: superlig(nowdt)
     jobs["thaileague"] = lambda: thaileague(nowdt)
+    jobs["scotprem"] = lambda: scotprem(nowdt)
     # ileague.id: the season's 33 pages once a day, the round of the day and its neighbours every three hours
     idsl_read = db.execute("SELECT v FROM meta WHERE k='ext_whole:idsl'").fetchone()
     idsl_whole = not idsl_read or now - int(idsl_read[0]) >= 86400
