@@ -721,15 +721,20 @@
     }
     if (view.name === "play" && tvChained) {
       tvChained = false;
-      // Over the list it came from, when that list was opened in the app; else home in place of the player.
-      if (tvListFromApp) history.go(-2); else location.replace("#/");
+      // Leaving the player always leads to the page of the game being watched (UX, 27 Dec 2026), here the chained one:
+      // it takes the place of the first game's page when that one was opened in the app (Back from it then goes
+      // home), else the player's place.
+      var to = "#/m/" + encodeURIComponent(view.id);
+      if (tvListFromApp) { tvBackTo = to; history.back(); } else location.replace(to);
       return true;
     }
     tvChained = false;
     if (history.length > 1 && view.cameFromApp) history.back(); else go("#/");
     return true;
   }
+  var tvBackTo = null;  // the page that replaces the one Back lands on (back(), after a chained video)
   window.addEventListener("hashchange", function () {
+    if (tvBackTo) { var to = tvBackTo; tvBackTo = null; if (location.hash !== to) { location.replace(to); return; } }
     scrollMemory[view.key] = window.scrollY;
     if (lastFocusKey) focusMemory[view.key] = lastFocusKey;
     var cameFromApp = true;
@@ -1652,7 +1657,10 @@
       try { p.setPlaybackRate(1); } catch (e) { /* not ready */ }
       if (player.cued === v.id && st !== 0 && st !== 1) p.playVideo(); else p.loadVideoById(v.id);
       player.cued = null;
-      if (gesture || tvSoundOk) p.unMute();
+      // Where the sound at the start was refused before (Tizen: the page's key press does not reach YouTube's frame),
+      // no new attempt: it cost 2 s and a second start (forge, 27 Dec 2026). Muted at once, OK gives the sound.
+      if (tvSoundOk || (gesture && !tvSoundNo())) p.unMute();
+      else if (tvSoundNo()) { player.needsSound = true; stage.classList.add("muted"); }
       startWatch(p, stage);
     } else {
       player.pending = v.id;  // played when the frame is ready
@@ -1765,9 +1773,10 @@
     tvpDraw();
     tvpShow();
   }
-  /** Without a picture after this long, the bar offers another version while the loading goes on. Provisional: to be
-   *  set just above a normal start once measured on the TVs (UX, 22 Dec 2026). */
-  var TVP_SLOW_MS = 6000;
+  /** Without a picture after this long, the bar offers another version while the loading goes on; it leaves as soon
+   *  as the video moves. 10 s (UX, 27 Dec 2026): starts measured from 0.9 to 8.4 s on the Samsung emulator (forge),
+   *  and at 6 s the line showed over videos about to start. */
+  var TVP_SLOW_MS = 10000;
   var langNames = null;
   /** A version's language, named in the app's language (« Anglais », not « English »: UX, 22 Dec 2026); the feed's
    *  own name where the browser cannot name languages (older TVs). */
@@ -1880,13 +1889,18 @@
   function tvpUpdate() {
     if (!tvp) return;
     var p = player.yt;
+    // Only once the player holds THIS video: after a refused version, it still gave that one's length (forge, 27 Dec 2026).
+    var vd = p && p.getVideoData ? p.getVideoData() : null, mine = !vd || !vd.video_id || vd.video_id === tvp.v.id;
     if (p && p.getCurrentTime) {
-      tvp.pos = p.getCurrentTime() || 0;
-      var d = p.getDuration && p.getDuration(); if (d > 0) tvp.dur = d;
+      tvp.pos = mine ? p.getCurrentTime() || 0 : 0;
+      var d = mine && p.getDuration && p.getDuration(); if (d > 0) tvp.dur = d;
       // The cover goes at the first frame; if the browser waits for an OK, the cover says so (UX:
       // YouTube's own start screen showed through).
       if (!tvp.started && tvpPlaying() && tvp.pos > 0) tvp.started = true;
-      if (!tvp.started && Date.now() - tvp.at > 2500 && !tvpPlaying()) tvp.stage.classList.add("needs-ok");
+      // Loading (state 3), the video starts by itself: no « OK to start » before the slow line's delay (forge, 27 Dec
+      // 2026: it showed over a video about to start). Not loading: startWatch asks once more first, then says so.
+      var st1 = p.getPlayerState ? p.getPlayerState() : -1;
+      if (!tvp.started && !tvpPlaying() && Date.now() - tvp.at > (st1 === 3 ? TVP_SLOW_MS : 5000)) tvp.stage.classList.add("needs-ok");
       // The cover only until YouTube shows its player for this video; then YouTube's player as it is.
       var st0 = p.getPlayerState ? p.getPlayerState() : -1;
       if (tvp.cover.parentNode && (tvp.started || st0 !== -1 || tvp.stage.classList.contains("needs-ok"))) tvp.cover.remove();
@@ -2319,7 +2333,12 @@
               // The kept TV player: a video was chosen before it was ready.
               clearTimeout(player.readyTimer);
               if (!player.pending && cue && tvOff()) tvPreload(cue.id);
-              if (player.pending) { var id = player.pending; player.pending = null; if (!tvSoundOk) e.target.mute(); e.target.loadVideoById(id); startWatch(e.target, stage); }
+              if (player.pending) {
+                var id = player.pending; player.pending = null;
+                if (!tvSoundOk) e.target.mute();
+                if (!tvSoundOk && tvSoundNo()) { player.needsSound = true; stage.classList.add("muted"); }
+                e.target.loadVideoById(id); startWatch(e.target, stage);
+              }
               return;
             }
             e.target.playVideo();
@@ -2411,19 +2430,32 @@
       return;
     }
     clearTimeout(player.watch);
-    var tries = 0;
+    var tries = 0, mutedOnce = false, asked = false;
     (function check() {
       player.watch = setTimeout(function () {
-        if (player.yt !== p || !p.getPlayerState || tvOff()) return;
+        if (player.yt !== p || !p.getPlayerState || tvOff() || stage.querySelector(".poster")) return;  // a poster: refused, nothing to start
         var st = p.getPlayerState();
         if (st === 1 || st === 0 || (st === 2 && player.userPaused)) return;
         tries++;
-        if (p.isMuted && !p.isMuted() && tries === 1) { muteToPlay(p, stage); check(); }
+        if (p.isMuted && !p.isMuted() && !mutedOnce) { mutedOnce = true; muteToPlay(p, stage, true); check(); }
+        // Muted and loading: it starts by itself, the cover says nothing for 10 s (forge, 27 Dec 2026).
+        else if (st === 3 && tries < 5) check();
+        // Muted and left unstarted or cued (a load at the player's birth, a replaced version): asked once more.
+        else if (!asked) { asked = true; try { p.playVideo(); } catch (e) { /* gone */ } check(); }
         else stage.classList.add("needs-ok");
       }, 2000);
     })();
   }
-  function muteToPlay(p, stage) {
+  /** The sound at the start was refused on this TV: remembered (this visit and the next), so that the next videos
+   *  start muted at once; forgotten the day a video starts with its sound. */
+  var tvSoundRefused = null;
+  function tvSoundNo(set) {
+    if (set !== undefined) { tvSoundRefused = !!set; try { if (set) localStorage.setItem("ralenti.tv.mutedStart", "1"); else localStorage.removeItem("ralenti.tv.mutedStart"); } catch (e) { /* no storage */ } }
+    if (tvSoundRefused === null) { try { tvSoundRefused = localStorage.getItem("ralenti.tv.mutedStart") === "1"; } catch (e) { tvSoundRefused = false; } }
+    return tvSoundRefused;
+  }
+  function muteToPlay(p, stage, refused) {
+    if (refused) tvSoundNo(true);
     tvSoundOk = false;
     player.needsSound = true;
     p.mute(); p.playVideo();
@@ -2437,7 +2469,7 @@
     stage.classList.remove("muted");
     setTimeout(function () {
       if (player.yt !== p || !p.getPlayerState || tvOff()) return;
-      if (p.getPlayerState() === 1) tvSoundOk = true; else if (!player.userPaused) muteToPlay(p, stage);
+      if (p.getPlayerState() === 1) { tvSoundOk = true; tvSoundNo(false); } else if (!player.userPaused) muteToPlay(p, stage, true);
     }, 1200);
   }
   function togglePlay() {
