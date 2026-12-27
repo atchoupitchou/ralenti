@@ -773,10 +773,13 @@ html.tv .tvsrc-row.focusable:focus { background: var(--panel2); box-shadow: 0 0 
 .tvp-next .in { color: var(--ink); font-size: calc(16 * var(--dp)); }
 .tvp-next .prog { width: calc(320 * var(--dp)); height: calc(5 * var(--dp)); border-radius: 3px; background: rgba(255,255,255,.2); margin-top: calc(18 * var(--dp)); overflow: hidden; }
 .tvp-next .prog i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 1s linear; }
-.tvp-ctl { position: absolute; left: 0; right: 0; bottom: calc(96 * var(--dp)); z-index: 3; pointer-events: none; opacity: 0; transition: opacity .3s;
+/* The bar never rises above the foot of YouTube's play button (the screen's centre, y 504 to 576 at 1080: forge,
+   27 Dec 2026), its dark ground included: a dimmed button is a covered one (UX). So: lower (73 dp from the foot,
+   still above YouTube's bottom row), a short top, and a height that does not grow with a prompt (see .slow). */
+.tvp-ctl { position: absolute; left: 0; right: 0; bottom: calc(73 * var(--dp)); z-index: 3; pointer-events: none; opacity: 0; transition: opacity .3s;
   /* Dark enough under the title, the pills and the help line for a white thumbnail (« MATCH HIGHLIGHTS »: UX, 27 Dec
      2026), down to the band's foot; our band only, nothing of YouTube's is touched. */
-  background: linear-gradient(transparent, rgba(0,0,0,.86) 30%, rgba(0,0,0,.86) calc(100% - 40 * var(--dp)), transparent); padding: calc(40 * var(--dp)) calc(48 * var(--dp)) calc(36 * var(--dp));
+  background: linear-gradient(transparent, rgba(0,0,0,.86) calc(10 * var(--dp)), rgba(0,0,0,.86) calc(100% - 40 * var(--dp)), transparent); padding: calc(12 * var(--dp)) calc(48 * var(--dp)) calc(36 * var(--dp));
   display: flex; flex-direction: column; gap: calc(10 * var(--dp)); }
 .tvp-ctl.show { opacity: 1; }
 .tvp-ctl .row { display: flex; align-items: center; gap: calc(12 * var(--dp)); }
@@ -794,7 +797,7 @@ html.tv .tvsrc-row.focusable:focus { background: var(--panel2); box-shadow: 0 0 
   border-width: calc(9 * var(--dp)) 0 calc(9 * var(--dp)) calc(15 * var(--dp)); }
 .tvp-ctl .pp.on::before { left: calc(8 * var(--dp)); top: calc(7 * var(--dp)); width: calc(5 * var(--dp)); height: calc(16 * var(--dp)); border: 0; background: #fff;
   box-shadow: calc(9 * var(--dp)) 0 0 #fff; }
-.tvp .stage > .tvp-ctl { top: auto; height: auto; bottom: calc(96 * var(--dp)); }
+.tvp .stage > .tvp-ctl { top: auto; height: auto; bottom: calc(73 * var(--dp)); }
 .tvp-top { position: absolute; left: 0; right: 0; top: 0; height: calc(110 * var(--dp)); z-index: 2; pointer-events: none; opacity: 0; transition: opacity .2s;
   background: linear-gradient(rgba(0,0,0,.97) 55%, transparent); }
 .tvp-top.show { opacity: 1; }
@@ -824,10 +827,13 @@ html.tv .tvsrc-row.focusable:focus { background: var(--panel2); box-shadow: 0 0 
   background: rgba(21,34,27,.96); border-radius: calc(10 * var(--dp)); color: var(--ink); box-shadow: 0 calc(6 * var(--dp)) calc(20 * var(--dp)) rgba(0,0,0,.6); }
 /* « Taking a while? »: a pill of our bar like « OK for sound », never a box over the picture (it reached YouTube's
    play button). Narrow, at the bar's outer end: a long language wraps onto more lines inside the bar. */
-.tvp-ctl .slow { display: none; flex: 0 1 auto; min-width: 0; max-width: calc(236 * var(--dp));  /* its inner edge stays clear of the screen's centre, where YouTube puts its play button */ color: var(--ink); background: rgba(0,0,0,.6); border: 1px solid var(--accent);
+.tvp-ctl .slow { display: none; flex: 0 1 auto; min-width: 0; max-width: calc(350 * var(--dp));  /* its inner edge stays clear of the screen's centre, where YouTube puts its play button */ color: var(--ink); background: rgba(0,0,0,.6); border: 1px solid var(--accent);
   border-radius: calc(18 * var(--dp)); font-size: calc(16 * var(--dp)); line-height: 1.25; padding: calc(4 * var(--dp)) calc(12 * var(--dp)); }
 .tvp-ctl.slow .slow { display: block; }
 .tvp-ctl.slow .snd { display: none; }
+/* The prompt takes the source's place and the help line's height (it says itself what the key does): the bar
+   keeps its height, and stays under YouTube's button. */
+.tvp-ctl.slow .src, .tvp-ctl.slow > .keys { display: none; }
 .tvp-ctl.slow .ti { flex: 1 1 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tvp-ctl .slow::before { content: ""; display: inline-block; width: calc(14 * var(--dp)); height: calc(14 * var(--dp)); border-radius: 50%; vertical-align: calc(-2 * var(--dp));
   margin-inline-end: calc(10 * var(--dp)); border: calc(3 * var(--dp)) solid rgba(255,255,255,.3); border-top-color: var(--accent); animation: tvp-spin 1s linear infinite; }
