@@ -2,6 +2,31 @@
  "_comment": "Ralenti's changelog: one entry per public version (x.y), newest first; its fixes (x.y.z) are listed in releases and told in its notes. The first paragraph is what the update screen shows. The feed workflow publishes it as ralenti.app/changelog.json and takes version.json's notes from it. A fix with something to tell has its own short notes under fixes (x.y.z → language → text): the update screen shows them instead of the x.y's.",
  "versions": [
   {
+   "version": "0.30",
+   "releases": [
+    "0.30.0"
+   ],
+   "date": "2026-12-27",
+   "notes": {
+    "fr": "Le championnat d’Indonésie arrive : la BRI Super League, par la chaîne de la ligue et Indosiar. À ajouter dans les Réglages.",
+    "en": "Indonesia’s league is here: the BRI Super League, from the league’s own channel and Indosiar. Add it in Settings.",
+    "de": "Indonesiens Liga ist da: die BRI Super League, vom Kanal der Liga und von Indosiar. In den Einstellungen hinzufügen.",
+    "es": "Llega la liga de Indonesia: la BRI Super League, por el canal de la liga e Indosiar. Añádela en Ajustes.",
+    "it": "Arriva il campionato indonesiano: la BRI Super League, dal canale della lega e da Indosiar. Aggiungila nelle Impostazioni.",
+    "pt": "Chega o campeonato da Indonésia: a BRI Super League, pelo canal da liga e pela Indosiar. Adiciona-a nas Definições.",
+    "pt-BR": "Chegou o campeonato da Indonésia: a BRI Super League, pelo canal da liga e pela Indosiar. Adicione nas Configurações.",
+    "nl": "De Indonesische competitie is er: de BRI Super League, via het kanaal van de competitie en Indosiar. Voeg toe in Instellingen.",
+    "tr": "Endonezya ligi geldi: BRI Super League, ligin kendi kanalından ve Indosiar’dan. Ayarlar’dan ekleyebilirsin.",
+    "el": "Ήρθε το πρωτάθλημα της Ινδονησίας: η BRI Super League, από το κανάλι της λίγκας και το Indosiar. Πρόσθεσέ την στις Ρυθμίσεις.",
+    "ja": "インドネシアのリーグが登場：BRIスーパーリーグ。リーグ公式チャンネルとIndosiarの映像です。設定で追加できます。",
+    "th": "ลีกอินโดนีเซียมาแล้ว: BRI Super League จากช่องของลีกและ Indosiar เพิ่มได้ในการตั้งค่า",
+    "vi": "Giải vô địch Indonesia đã có: BRI Super League, từ kênh của giải và Indosiar. Thêm trong Cài đặt.",
+    "ar": "‏وصل الدوري الإندونيسي: BRI Super League، من قناة الدوري وقناة Indosiar. أضِفه من الإعدادات.",
+    "zh-Hant": "印尼聯賽來了：BRI Super League，來自聯賽官方頻道與 Indosiar。可在設定中加入。",
+    "id": "Liga Indonesia hadir: BRI Super League, dari kanal resmi liga dan Indosiar. Tambahkan di Setelan."
+   }
+  },
+  {
    "version": "0.29",
    "releases": [
     "0.29.0"
