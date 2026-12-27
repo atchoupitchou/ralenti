@@ -144,6 +144,7 @@ def annotate(db: sqlite3.Connection, feed: dict, now: int) -> None:
     move_clubs(db)
     by_pair: dict[tuple, list[tuple[int, dict | None]]] = defaultdict(list)
     fd_leagues: dict[str, dict[str, str]] = defaultdict(dict)
+    day_only: set[tuple] = set()
     if _fd_table(db):
         season = {lg: season_start(lg, datetime.fromtimestamp(now, timezone.utc)) for lg in SIZES}
         query = ("SELECT league, kickoff, matchday, stage, home_key, away_key FROM fd_matches "
@@ -152,6 +153,13 @@ def annotate(db: sqlite3.Connection, feed: dict, now: int) -> None:
             # The organisers' own schedules (schedules.py), for what football-data.org leaves out.
             query += (" UNION ALL SELECT league, kickoff, matchday, stage, home_key, away_key FROM ext_matches "
                       "WHERE home_key IS NOT NULL AND away_key IS NOT NULL")
+        # The games whose schedule gives the day only (the Top 14, Greece: midnight where they play): no kick-off
+        # for the apps, whose lists by day would put them on the eve west of there (UX, 27 Dec 2026).
+        try:
+            day_only = {(r[0], frozenset((r[2], r[3])), r[1]) for r in db.execute(
+                "SELECT league, kickoff, home_key, away_key FROM ext_matches WHERE details LIKE '%\"day\"%'")}
+        except sqlite3.OperationalError:
+            day_only = set()
         from .build import MMA
         for r in db.execute(query):
             if r[0] in MMA:  # fighters are no clubs: no round, no list of teams
@@ -175,8 +183,10 @@ def annotate(db: sqlite3.Connection, feed: dict, now: int) -> None:
             games = [(k, r) for k, r in by_pair.get((m["league"], frozenset(m["teams"])), [])
                      if k + _FD_FROM <= m["date"] <= k + _FD_UNTIL]
             rnd = max(games, key=lambda g: g[0])[1] if games else None
-            if games:  # the organiser's kick-off time, for the apps' dates
-                m["kickoff"] = max(g[0] for g in games)
+            if games:  # the organiser's kick-off time, for the apps' dates (not a day without its hour)
+                at = max(g[0] for g in games)
+                if (m["league"], frozenset(m["teams"]), at) not in day_only:
+                    m["kickoff"] = at
         if not rnd:  # a calendar typed in by hand, for leagues no API numbers
             rnd = calendars.round_for(m["league"], m["teams"], m["date"])
         if rnd and (tier := calendars.tier(m["league"], m["teams"])):
