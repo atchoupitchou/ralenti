@@ -14,7 +14,7 @@ L'utilisateur l'a demandé le 20 déc. (« faisons un bilan du mode index »), p
     partir du titre.
   - Les plus visibles sont quatre « matchs » de LaLiga bâtis sur des archives, qui réunissent
     9 à 16 vidéos chacun.
-- **Ligues sans index :** 11 compétitions, 273 matchs. 5 fantômes sûrs dans le Nations
+- **Ligues sans index :** 11 compétitions, 273 matchs. 4 fantômes sûrs dans le Nations
   Championship, et 2 probables.
 - **Ce que je propose :**
   1. passer en mode index les 9 ligues de football-data.org, avec le calendrier que nous avons
@@ -86,10 +86,10 @@ Les onze suivantes font leurs matchs à partir des titres, et aucun de ces 273 m
 d'envoi : Top 14, Champions Cup, Challenge Cup, Nations Championship, Betclic Élite, Liga MX, Liga
 Profesional, Pro League, Super League grecque (`gsl`), Thai League, V.League.
 
-- **Nations Championship : 5 doublons fantômes sûrs.** La chaîne italienne publie le jour du match
+- **Nations Championship : 4 doublons fantômes sûrs** (« 5 » écrit à tort jusqu'au 22 déc. : la liste n'en nommait que quatre). La chaîne italienne publie le jour du match
   (« gli highlights »). La chaîne anglaise publie trois jours plus tard, et le robot en fait un
   second match.
-  - Les cinq : Ireland–Fiji, England–Japan, Wales–New Zealand, Italy–Argentina (14 et 15 nov.,
+  - Les quatre : Ireland–Fiji, England–Japan, Wales–New Zealand, Italy–Argentina (14 et 15 nov.,
     puis 17 nov.).
   - Deux autres doublons sont probables : England–New Zealand (21 et 28 nov.) et Italy–Fiji (21 et
     27 nov.).
@@ -154,3 +154,34 @@ bon ? »
     FRIBOURG revient à hauteur du BAYERN » se serait rattaché à Freiburg–Bayern.
   - À revoir seulement si une chaîne qui ne publie qu'en retard devient la seule source d'un pays.
 - `fantomes.json` est mis à jour : 0 dans les 9 ligues.
+
+## Relevé du 22 déc. (demandé par l'utilisateur, par l'orchestrateur)
+Lecture seule du flux (1 399 matchs) et de la base du robot (branche `state`, 22 déc. 16 h 27 UTC),
+sans quota.
+- **25 compétitions en mode index, 1 027 matchs : 0 match sans coup d'envoi**, donc aucun fantôme
+  de titre.
+- **Vidéos écartées depuis le 20 déc. au soir : 27**, toutes à juste titre :
+  - 24 viennent des chaînes de Taïwan ajoutées le 21 déc., qui ont remonté leurs archives : NBA de
+    pré-saison (8 au 17 oct.), LaLiga des journées 9, 12 et 23 (hors fenêtre de 7 jours ou saison
+    passée) ;
+  - un match de basket (Bilbao–Barça, Liga Endesa) pris pour LaLiga ;
+  - un résumé turc de Cleveland–Toronto, qui ne s'est pas joué ces jours-ci ;
+  - une émission saoudienne de plateau.
+  - Total depuis le début : 498.
+- **Croisement des sources (`index.json`, clé « cross ») : 91 matchs vus par deux sources, 91
+  identiques, 0 différence.** Premier League 20, Liga Portugal 13, Conférence 18, LaLiga 10,
+  Serie A 10, Bundesliga 9, Eredivisie 9, Coppa Italia 2 (Wikipédia et la Lega Serie A). Ligue 1,
+  Ligue des champions, Ligue Europa et Ligue des nations n'avaient aucun match dans la fenêtre.
+  Aucun club en double dans un tour de coupe.
+- **Compétitions en mode titres (13, 280 matchs) :** Nations Championship inchangé (4 fantômes
+  sûrs, 2 probables) ; les 7 paires de Liga MX sont les matchs aller-retour de la Liguilla.
+- **Pas mesuré :** un fantôme dont la paire d'équipes est unique dans une compétition sans index ;
+  le croisement ne porte que sur la fenêtre du jour, pas sur la saison entière ; les reports en
+  Süper Lig (aucun encore).
+
+## Correction et étape 1 (22 déc. au soir)
+Android a passé le Nations Championship 2026 en mode index (branche `calendriers`, 515bc3fe, pas
+publié), avec les pages d'en.wikipedia croisées avec fr.wikipedia : 42 matchs identiques à la
+minute. Simulation sur la base du robot : 28 matchs → 24 ; les **4** doublons disparaissent. Les
+deux paires « probables » (England–New Zealand, Italy–Fiji) sont deux vrais matchs chacune. Mon
+« 5 » était une erreur de compte.

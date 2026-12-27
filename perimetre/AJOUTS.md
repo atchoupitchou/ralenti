@@ -24,6 +24,10 @@ Exemple suivi : Thai League 1, V.League 1, ASEAN Cup (8 décembre 2026, une demi
 2. Officielle ou non ; doublons entre chaînes d'un même groupe.
 3. Volume : matchs par semaine, part couverte, saison (dates de début et de fin, trêves).
 4. Quota : environ 100 unités par jour et par chaîne ajoutée, sur 10 000.
+4 bis. **Calendrier (index)** (décision de l'utilisateur, 22 décembre 2026 : « s'applique également aux
+   compétitions à venir ») : dire quelle source gratuite donne ses matchs (Wikipédia, API libre,
+   organisateur qui le permet), si une deuxième peut la croiser, et ce qui reste en mode titres.
+   Pas d'API payante. Méthode : `perimetre/propositions/2026-12-22-calendriers-mode-titres.md`.
 5. Préréglages (décidés le 9 décembre 2026, détail dans `ux/etudes/2026-12-09-prereglages-ligues.md`) :
    dire dans lesquels elle entre. **L'essentiel** = les 5 grands championnats et la Ligue des
    champions ; **Scout** = tout le foot d'Europe et d'Amérique, plus l'Arabie saoudite, la
