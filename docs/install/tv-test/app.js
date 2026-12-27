@@ -1900,7 +1900,8 @@
       // Loading (state 3), the video starts by itself: no « OK to start » before the slow line's delay (forge, 27 Dec
       // 2026: it showed over a video about to start). Not loading: startWatch asks once more first, then says so.
       var st1 = p.getPlayerState ? p.getPlayerState() : -1;
-      if (!tvp.started && !tvpPlaying() && Date.now() - tvp.at > TVP_SLOW_MS + 2000) tvp.stage.classList.add("needs-ok");
+      if (tvp.started && tvpPlaying()) tvp.stage.classList.remove("needs-ok");
+      else if (!tvp.started && !tvpPlaying() && Date.now() - tvp.at > 16000) tvp.stage.classList.add("needs-ok");
       // The cover only until YouTube shows its player for this video; then YouTube's player as it is.
       var st0 = p.getPlayerState ? p.getPlayerState() : -1;
       if (tvp.cover.parentNode && (tvp.started || st0 !== -1 || tvp.stage.classList.contains("needs-ok"))) tvp.cover.remove();
@@ -1915,7 +1916,7 @@
     tvp.fill.style.width = (tvp.dur > 0 ? Math.max(0, Math.min(1, at / tvp.dur)) * 100 : 0) + "%";
     tvp.time.textContent = (duration(Math.floor(at)) || "0:00") + " / " + duration(Math.floor(tvp.dur));
     tvp.ctl.classList.toggle("seeking", tvp.scrub != null);
-    tvp.icon.className = "pp" + (tvpPlaying() ? " on" : "");
+    tvp.icon.className = "pp" + (tvpPlaying() || (!tvp.started && !tvp.stage.classList.contains("needs-ok")) ? " on" : "");
     // Paused, OK plays (Android TV, 0.16.0-test.2).
     tvpHelp();
     if (!tvpPlaying()) tvp.ctl.classList.add("show");
@@ -1928,7 +1929,7 @@
     var st3 = !!(p && p.getPlayerState && p.getPlayerState() === 3);
     tvp.bufAt = tvp.started && st3 ? tvp.bufAt || Date.now() : 0;
     var late = !tvp.ended && !tvp.stage.classList.contains("needs-ok")  // one prompt at a time: where an OK can start it, only « OK to start » (UX, 27 Dec 2026)
-      && (tvp.started ? !!tvp.bufAt && Date.now() - tvp.bufAt > TVP_SLOW_MS : Date.now() - tvp.at > TVP_SLOW_MS);
+      && (tvp.started ? !!tvp.bufAt && Date.now() - tvp.bufAt > TVP_SLOW_MS : !!tvp.okAt && Date.now() - tvp.okAt > TVP_SLOW_MS);
     if (late && !tvp.slowTo) {
       var other = tvp.started ? null : tvpVersions().filter(function (x) { return x !== tvp.v; })[0], os = other && source(other.src);
       tvp.slowTo = other || "yt";
@@ -2430,26 +2431,33 @@
       return;
     }
     clearTimeout(player.watch);
-    // Forge, second Tizen pass (27 Dec 2026): 0.1 to 2.7 s after the OK the video element pauses while YouTube
-    // still reports state 3 (loading), then nothing comes: the state says nothing, so the watch goes by what
-    // moves. Still: a pause then play at once (5.5 to 7.7 s in forge's trials, against 10 to 14 s), play again
-    // 4 s later (6.6 to 7.4 s), and only then « OK to start ».
-    var tries = 0, mutedOnce = false, kicks = 0, last = -1;
+    // Forge's Tizen passes (27 Dec 2026): 0.1 to 2.7 s after the OK the video element pauses while YouTube still
+    // reports state 3 (loading); the picture then waits for YouTube's own reload, 5 s after that pause. The state
+    // says nothing, so the watch goes by what moves, every second. A pause and a play in the same instruction at
+    // 2 s left no trace (third pass): so the kick comes at 3 s, on a video already paused, in two steps 0.3 s
+    // apart; play again at 6 s, and « OK to start » at 10 s, alone, unless the picture moves.
+    var n = 0, mutedAt = 0, last = -1;
+    function kick() {
+      player.kicking = true;
+      try { p.pauseVideo(); } catch (e) { /* gone */ }
+      setTimeout(function () { player.kicking = false; if (player.yt === p && !tvOff() && !player.userPaused) try { p.playVideo(); } catch (e) { /* gone */ } }, 300);
+    }
     (function check() {
       player.watch = setTimeout(function () {
         if (player.yt !== p || !p.getPlayerState || tvOff() || stage.querySelector(".poster")) return;  // a poster: refused, nothing to start
-        var st = p.getPlayerState(), at = p.getCurrentTime ? p.getCurrentTime() || 0 : 0, moves = last >= 0 && at > last + 0.2;
+        var st = p.getPlayerState(), at = p.getCurrentTime ? p.getCurrentTime() || 0 : 0, moves = last >= 0 && at > last + 0.1;
         last = at;
         if (st === 0 || (st === 2 && player.userPaused)) return;
-        if (st === 1 && (moves || at > 0.2)) return;
-        tries++;
-        if (p.isMuted && !p.isMuted() && !mutedOnce) { mutedOnce = true; muteToPlay(p, stage, true); check(); }
-        else if (kicks === 0) { kicks = 1; player.kicking = true; try { p.pauseVideo(); p.playVideo(); } catch (e) { /* gone */ } player.kicking = false; check(); }
-        else if (kicks === 1 && tries % 2 === 0) check();  // let it come: one check of grace after the pause and play
-        else if (kicks === 1) { kicks = 2; try { p.playVideo(); } catch (e) { /* gone */ } check(); }
-        else if (kicks === 2) { kicks = 3; check(); }
-        else stage.classList.add("needs-ok");
-      }, 2000);
+        if (st === 1 && (moves || at > 0.2)) { stage.classList.remove("needs-ok"); return; }
+        if (st === 1) { check(); return; }  // playing, its first picture not there yet: nothing to mute or kick
+        n++;
+        var since = n - mutedAt;  // seconds since the video was asked to play muted
+        if (p.isMuted && !p.isMuted()) { if (n >= 2 && !mutedAt) { mutedAt = n; muteToPlay(p, stage, true); } }
+        else if (since === 3) kick();
+        else if (since === 6) { try { p.playVideo(); } catch (e) { /* gone */ } }
+        else if (since >= 10 && !moves) { stage.classList.add("needs-ok"); return; }  // never over a picture that moves
+        check();
+      }, 1000);
     })();
   }
   /** The sound at the start was refused on this TV: remembered (this visit and the next), so that the next videos
@@ -2482,6 +2490,8 @@
     var p = player.yt;
     if (TV && tvHost && view.name === "play" && player.current && !(p && player.ready && p.getPlayerState)) { tvRebuild(player.current); return; }
     if (!p || !p.getPlayerState) return;
+    // An OK given to « OK to start »: « Taking a while? » counts from it (the two prompts never follow closely).
+    if (tvp && !tvp.started && player.stageEl && player.stageEl.classList.contains("needs-ok")) { tvp.okAt = Date.now(); player.stageEl.classList.remove("needs-ok"); }
     // Muted by the browser's rule: this OK is the gesture that brings the sound.
     if (player.needsSound && p.unMute) {
       player.needsSound = false; p.unMute(); player.stageEl && player.stageEl.classList.remove("muted");
@@ -2489,7 +2499,6 @@
       return;
     }
     if (player.stageEl) player.stageEl.classList.remove("needs-ok");
-    if (tvp && !tvp.started) tvp.at = Date.now();  // this OK starts it: « Taking a while? » counts from here
     if (p.getPlayerState() === 1) { player.userPaused = true; p.pauseVideo(); } else { player.userPaused = false; p.playVideo(); }
   }
   function seek(sec) {
