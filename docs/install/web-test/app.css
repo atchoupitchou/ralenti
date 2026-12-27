@@ -776,7 +776,7 @@ html.tv .tvsrc-row.focusable:focus { background: var(--panel2); box-shadow: 0 0 
 .tvp-ctl { position: absolute; left: 0; right: 0; bottom: calc(96 * var(--dp)); z-index: 3; pointer-events: none; opacity: 0; transition: opacity .3s;
   /* Dark enough under the title, the pills and the help line for a white thumbnail (« MATCH HIGHLIGHTS »: UX, 27 Dec
      2026), down to the band's foot; our band only, nothing of YouTube's is touched. */
-  background: linear-gradient(transparent, rgba(0,0,0,.86) 30%, rgba(0,0,0,.86)); padding: calc(40 * var(--dp)) calc(48 * var(--dp)) calc(18 * var(--dp));
+  background: linear-gradient(transparent, rgba(0,0,0,.86) 30%, rgba(0,0,0,.86) calc(100% - 40 * var(--dp)), transparent); padding: calc(40 * var(--dp)) calc(48 * var(--dp)) calc(36 * var(--dp));
   display: flex; flex-direction: column; gap: calc(10 * var(--dp)); }
 .tvp-ctl.show { opacity: 1; }
 .tvp-ctl .row { display: flex; align-items: center; gap: calc(12 * var(--dp)); }

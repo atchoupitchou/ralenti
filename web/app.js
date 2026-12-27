@@ -1900,7 +1900,7 @@
       // Loading (state 3), the video starts by itself: no « OK to start » before the slow line's delay (forge, 27 Dec
       // 2026: it showed over a video about to start). Not loading: startWatch asks once more first, then says so.
       var st1 = p.getPlayerState ? p.getPlayerState() : -1;
-      if (!tvp.started && !tvpPlaying() && Date.now() - tvp.at > (st1 === 3 ? TVP_SLOW_MS : 5000)) tvp.stage.classList.add("needs-ok");
+      if (!tvp.started && !tvpPlaying() && Date.now() - tvp.at > TVP_SLOW_MS + 2000) tvp.stage.classList.add("needs-ok");
       // The cover only until YouTube shows its player for this video; then YouTube's player as it is.
       var st0 = p.getPlayerState ? p.getPlayerState() : -1;
       if (tvp.cover.parentNode && (tvp.started || st0 !== -1 || tvp.stage.classList.contains("needs-ok"))) tvp.cover.remove();
@@ -1927,7 +1927,7 @@
     // setting, so nothing is asked afterwards (UX, 22 Dec 2026).
     var st3 = !!(p && p.getPlayerState && p.getPlayerState() === 3);
     tvp.bufAt = tvp.started && st3 ? tvp.bufAt || Date.now() : 0;
-    var late = !tvp.ended
+    var late = !tvp.ended && !tvp.stage.classList.contains("needs-ok")  // one prompt at a time: where an OK can start it, only « OK to start » (UX, 27 Dec 2026)
       && (tvp.started ? !!tvp.bufAt && Date.now() - tvp.bufAt > TVP_SLOW_MS : Date.now() - tvp.at > TVP_SLOW_MS);
     if (late && !tvp.slowTo) {
       var other = tvp.started ? null : tvpVersions().filter(function (x) { return x !== tvp.v; })[0], os = other && source(other.src);
@@ -2349,7 +2349,7 @@
             if (TV && e.data === -1 && tvRefusedQuietly(e.target)) return;
             if (e.data === 1) stage.classList.remove("needs-ok");
             if (TV) {
-              stage.classList.toggle("paused", e.data === 2);
+              stage.classList.toggle("paused", e.data === 2 && !player.kicking);
               if (e.data === 1 && tvHost && tvHost.contains(stage) && tvHolding()) { e.target.pauseVideo(); e.target.seekTo(0, true); return; }
               if (e.data === 1) { player.userPaused = false; noCaptions(e.target); soundBack(e.target, stage); }
             }
@@ -2430,18 +2430,24 @@
       return;
     }
     clearTimeout(player.watch);
-    var tries = 0, mutedOnce = false, asked = false;
+    // Forge, second Tizen pass (27 Dec 2026): 0.1 to 2.7 s after the OK the video element pauses while YouTube
+    // still reports state 3 (loading), then nothing comes: the state says nothing, so the watch goes by what
+    // moves. Still: a pause then play at once (5.5 to 7.7 s in forge's trials, against 10 to 14 s), play again
+    // 4 s later (6.6 to 7.4 s), and only then « OK to start ».
+    var tries = 0, mutedOnce = false, kicks = 0, last = -1;
     (function check() {
       player.watch = setTimeout(function () {
         if (player.yt !== p || !p.getPlayerState || tvOff() || stage.querySelector(".poster")) return;  // a poster: refused, nothing to start
-        var st = p.getPlayerState();
-        if (st === 1 || st === 0 || (st === 2 && player.userPaused)) return;
+        var st = p.getPlayerState(), at = p.getCurrentTime ? p.getCurrentTime() || 0 : 0, moves = last >= 0 && at > last + 0.2;
+        last = at;
+        if (st === 0 || (st === 2 && player.userPaused)) return;
+        if (st === 1 && (moves || at > 0.2)) return;
         tries++;
         if (p.isMuted && !p.isMuted() && !mutedOnce) { mutedOnce = true; muteToPlay(p, stage, true); check(); }
-        // Muted and loading: it starts by itself, the cover says nothing for 10 s (forge, 27 Dec 2026).
-        else if (st === 3 && tries < 5) check();
-        // Muted and left unstarted or cued (a load at the player's birth, a replaced version): asked once more.
-        else if (!asked) { asked = true; try { p.playVideo(); } catch (e) { /* gone */ } check(); }
+        else if (kicks === 0) { kicks = 1; player.kicking = true; try { p.pauseVideo(); p.playVideo(); } catch (e) { /* gone */ } player.kicking = false; check(); }
+        else if (kicks === 1 && tries % 2 === 0) check();  // let it come: one check of grace after the pause and play
+        else if (kicks === 1) { kicks = 2; try { p.playVideo(); } catch (e) { /* gone */ } check(); }
+        else if (kicks === 2) { kicks = 3; check(); }
         else stage.classList.add("needs-ok");
       }, 2000);
     })();
@@ -2483,6 +2489,7 @@
       return;
     }
     if (player.stageEl) player.stageEl.classList.remove("needs-ok");
+    if (tvp && !tvp.started) tvp.at = Date.now();  // this OK starts it: « Taking a while? » counts from here
     if (p.getPlayerState() === 1) { player.userPaused = true; p.pauseVideo(); } else { player.userPaused = false; p.playVideo(); }
   }
   function seek(sec) {
