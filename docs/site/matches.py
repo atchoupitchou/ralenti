@@ -2162,8 +2162,12 @@ def row(league: str, g: dict) -> str:
         inner += f'<span class="v">{len(g["videos"])} v.</span>' if L == "fr" else f'<span class="v">{T("versions_short", n=len(g["videos"]))}</span>'
         return f'<a class="r" data-t="{tkeys(g)}"{cup_attr(g)} href="{P()}/match/{league}/{g["slug"]}/">{inner}</a>'
     state = SOON.get(g.get("status"), "à venir") if L == "fr" else TEXTS[L]["soon"].get(g.get("status"), T("to_come"))
-    if g.get("status") == "FINISHED" and datetime.now(timezone.utc) - d > timedelta(days=4):
-        state = None  # no video (any more): the score only, no page (the user, 11 Dec 2026), paler (UX)
+    # « bientôt » until the end of the day after the game, then the score only, no page (the user, 11 Dec 2026),
+    # paler (UX). It was four days: a promise not kept where the second version never comes (UX, 27 Dec 2026;
+    # of 1,998 games with two versions, 80 got the second one later than that, mostly the Süper Lig's).
+    if g.get("status") == "FINISHED" and datetime.now(timezone.utc) >= (
+            d.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=2)):
+        state = None
     if g.get("moved") and g.get("status") not in ("FINISHED", "IN_PLAY", "PAUSED"):
         state = f"reporté au {day_mon(d)}" if L == "fr" else T("postponed_to", date=day_mon(d))
     if state is None:
