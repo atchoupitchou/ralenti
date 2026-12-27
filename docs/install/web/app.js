@@ -2266,7 +2266,7 @@
             var i = prefs.leagues.indexOf(l.key);
             if (i >= 0) prefs.leagues.splice(i, 1); else prefs.leagues.push(l.key);
             changed();
-          } }, el("span", { class: "fl", "aria-hidden": "true" }, placeOf(l.key).flag), el("span", { class: "nm" }, l.name),
+          } }, el("span", { class: "fl", "aria-hidden": "true" }, placeOf(l.key).flag), el("span", { class: "nm" + (l.name.length > 18 ? " long" : "") }, l.name),
             on ? el("span", { class: "rk", "aria-hidden": "true" }, ranks.indexOf(l.key) + 1) : null);
         }))];
     });
