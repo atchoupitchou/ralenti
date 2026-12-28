@@ -112,3 +112,21 @@ def test_a_super_lig_game_wikipedia_has_not_scored_takes_the_tff_report(monkeypa
     assert schedules._tff_result(db, "1", ko + 3 * 3600, [0]) == (1, 1, ko) and calls == ["1"]  # read once
     assert schedules._tff_result(db, "2", ko + 3 * 3600, [5]) is None  # not played
     assert schedules._tff_result(db, "3", ko + 3600, [5]) is None  # under way: no live score
+
+
+def test_a_day_without_its_hour_is_no_kick_off_for_the_apps():
+    """The Top 14's schedule gives a round's day, stored as midnight in Paris: the apps' lists by day would
+    put such a game on the eve in London (UX, 27 Dec 2026). A game with its hour keeps it."""
+    db = crawl.connect(":memory:")
+    matches.ensure_schema(db)
+    day, timed = _ts(2026, 12, 18, 23), _ts(2026, 12, 19, 20)
+    for gid, k, home, away, details in (("a", day, "R92", "SF", '{"day": true}'), ("b", timed, "ST", "RCT", None)):
+        db.execute("INSERT INTO ext_matches (id, league, kickoff, home_key, away_key, updated, details) "
+                   "VALUES (?, 'top14', ?, ?, ?, 0, ?)", (gid, k, home, away, details))
+    feed = {"leagues": [{"key": "top14", "name": "Top 14"}], "matches": [
+        {"id": "a", "league": "top14", "teams": ["R92", "SF"], "date": day + 22 * 3600},
+        {"id": "b", "league": "top14", "teams": ["ST", "RCT"], "date": timed + 3 * 3600},
+    ]}
+    rounds.annotate(db, feed, timed + 86400)
+    assert "kickoff" not in feed["matches"][0]
+    assert feed["matches"][1]["kickoff"] == timed

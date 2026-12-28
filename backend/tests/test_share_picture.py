@@ -147,3 +147,28 @@ def test_a_hub_says_no_channel_only_when_the_catalog_follows_none_in_that_langua
 def test_a_championship_club_of_the_premier_league_s_table_keeps_one_page():
     assert matches.team_id("championship", "BUR") == "epl:BUR" == matches.team_id("carabao", "epl:BUR")
     assert matches.team_id("championship", "BLA") == "championship:BLA"
+
+
+def test_a_round_played_after_the_latest_page_is_listed_closed_not_hidden():
+    """The user, 27 Dec 2026: a round over is closed, whatever it misses. Its games wait for a second version
+    without a page; the league page lists them all the same, without a link. An older round without a page
+    (dropped) stays out."""
+    def g(md, h, a, videos=()):
+        return {"slug": f"{md}-{h}-{a}", "date": f"2026-12-{md:02d}T15:00:00Z", "status": "FINISHED", "matchday": md,
+                "round": {"md": md}, "home": {"key": h, "name": h}, "away": {"key": a, "name": a},
+                "videos": list(videos)}
+    pages = [g(22, "A", "B", [{"id": "x"}, {"id": "y"}]), g(22, "C", "D", [{"id": "z"}, {"id": "w"}])]
+    schedule = [g(21, "A", "C"), g(21, "B", "D"), g(22, "A", "B"), g(22, "C", "D"), g(23, "A", "D"), g(23, "B", "C")]
+    listed = matches.with_schedule(pages, schedule)
+    assert sorted(x["slug"] for x in listed if x["matchday"] == 23) == ["23-A-D", "23-B-C"]
+    assert all(x["videos"] == [] for x in listed if x["matchday"] == 23)
+    assert not [x for x in listed if x["matchday"] == 21]
+    assert list(matches.whole_rounds(listed))[0].endswith("23")
+    # ... and it stays listed when a game of the next round gets its page first (forge, 27 Dec 2026).
+    later = matches.with_schedule(pages + [g(24, "A", "C", [{"id": "p"}, {"id": "q"}])], schedule + [g(24, "A", "C"), g(24, "B", "D")])
+    assert sorted(x["slug"] for x in later if x["matchday"] == 23) == ["23-A-D", "23-B-C"]
+    # The NBA's nights are no rounds: a night without a page is not listed.
+    def night(md, h, a, videos=()):
+        return dict(g(md, h, a, videos), round={"md": md, "night": True})
+    nights = matches.with_schedule([night(22, "A", "B", [{"id": "x"}])], [night(22, "A", "B"), night(23, "C", "D")])
+    assert not [x for x in nights if x["matchday"] == 23]
