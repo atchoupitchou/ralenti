@@ -1,4 +1,4 @@
-{"read": 1798348207, "games": [
+{"read": 1798434607, "games": [
 ["20261213-ASV-PAR", 1797184800, 11, null, ["ASV", "Lyon-Villeurbanne"], ["PAR", "Paris"]],
 ["20261217-NAN-MSB", 1797534000, 13, null, ["NAN", "Nanterre"], ["MSB", "Le Mans"]],
 ["20261218-ROA-SLU", 1797620400, 12, null, ["ROA", "Roanne"], ["SLU", "Nancy"]],
@@ -38,5 +38,16 @@
 ["20270116-SIG-JLB", 1800120600, 16, null, ["SIG", "Strasbourg"], ["JLB", "Bourg-en-Bresse"]],
 ["20270117-CSP-JDA", 1800208800, 16, null, ["CSP", "Limoges"], ["JDA", "Dijon"]],
 ["20270117-ROA-BOU", 1800199800, 16, null, ["ROA", "Roanne"], ["BOU", "Boulazac"]],
-["20270122-SQB-PAU", 1800644400, 17, null, ["SQB", "Saint-Quentin"], ["PAU", "Pau-Lacq-Orthez"]]
+["20270122-SQB-PAU", 1800644400, 17, null, ["SQB", "Saint-Quentin"], ["PAU", "Pau-Lacq-Orthez"]],
+["20270123-ASV-SIG", 1800732600, 17, null, ["ASV", "Lyon-Villeurbanne"], ["SIG", "Strasbourg"]],
+["20270123-JLB-CHO", 1800725400, 17, null, ["JLB", "Bourg-en-Bresse"], ["CHO", "Cholet"]],
+["20270123-MSB-BOU", 1800725400, 17, null, ["MSB", "Le Mans"], ["BOU", "Boulazac"]],
+["20270123-NAN-ROA", 1800723600, 17, null, ["NAN", "Nanterre"], ["ROA", "Roanne"]],
+["20270123-SLU-ECH", 1800723600, 17, null, ["SLU", "Nancy"], ["ECH", "Chalon/Saône"]],
+["20270124-BCM-CSP", 1800804600, 17, null, ["BCM", "Gravelines-Dunkerque"], ["CSP", "Limoges"]],
+["20270124-JDA-PAR", 1800813600, 17, null, ["JDA", "Dijon"], ["PAR", "Paris"]],
+["20270129-PAU-MSB", 1801249200, 18, null, ["PAU", "Pau-Lacq-Orthez"], ["MSB", "Le Mans"]],
+["20270130-CHO-BCM", 1801330200, 18, null, ["CHO", "Cholet"], ["BCM", "Gravelines-Dunkerque"]],
+["20270130-CSP-SLU", 1801328400, 18, null, ["CSP", "Limoges"], ["SLU", "Nancy"]],
+["20270130-ROA-JDA", 1801328400, 18, null, ["ROA", "Roanne"], ["JDA", "Dijon"]]
 ]}
