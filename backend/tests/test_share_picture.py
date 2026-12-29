@@ -172,3 +172,11 @@ def test_a_round_played_after_the_latest_page_is_listed_closed_not_hidden():
         return dict(g(md, h, a, videos), round={"md": md, "night": True})
     nights = matches.with_schedule([night(22, "A", "B", [{"id": "x"}])], [night(22, "A", "B"), night(23, "C", "D")])
     assert not [x for x in nights if x["matchday"] == 23]
+
+
+def test_a_sitemap_dates_a_page_by_its_latest_version_not_by_the_run():
+    game = {"date": "2026-10-03T19:00:00Z", "checked": 1798500000, "videos": [{"published": 1791060000}, {"published": 1791150000}]}
+    assert matches.changed(game) == 1791150000  # October's game keeps October's date at every run
+    assert matches.changed({"date": "2026-10-03T19:00:00Z", "videos": []}) == 1791054000  # no version yet: the game's own day
+    assert matches.changed({"videos": []}) is None
+    assert matches.changed({"videos": [{"published": 4102444800}]}) < 4102444800  # never a day to come
