@@ -1960,7 +1960,7 @@ details.nx .pg { padding: 0 1.1rem .8rem; } details.nx .eta { margin: 0 0 .7rem;
   .fr .bk { display: none; } .fc { flex-basis: 30%; }
   .cards { margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); scroll-padding-right: var(--gutter); }
   details.nx summary { gap: .25rem .7rem; } details.nx summary .more { margin-left: 0; }
-  .r { grid-template-columns: 2.4rem 1fr 2.6rem 1fr 2.2rem; gap: .35rem; font-size: .88rem; } details.old summary b { width: auto; } details.old summary .x { display: none; } }
+  .r { grid-template-columns: 2.4rem 1fr 2.6rem 1fr 2.2rem; gap: .35rem; font-size: .88rem; } .r.st { grid-template-columns: 2.4rem 1fr 2.6rem 1fr fit-content(4.6rem); } details.old summary b { width: auto; } details.old summary .x { display: none; } }
 """
 LEAGUE_CSS += NBA.CSS  # the sigles, the wider score column, the tabs, the standings
 
@@ -2231,9 +2231,10 @@ def row(league: str, g: dict) -> str:
         state = f"reporté au {day_mon(d)}" if L == "fr" else T("postponed_to", date=day_mon(d))
     if state is None:
         return f'<div class="r nv" data-t="{tkeys(g)}"{cup_attr(g)}>{inner}<span class="v"></span></div>'
+    # « st »: a word in the last column, which is as wide as « 4 v. » on a phone (« demnächst » ran out of the box)
     if g.get("moved") and g.get("status") not in ("FINISHED", "IN_PLAY", "PAUSED"):  # put off: greyed in its round (the user, 27 Dec 2026)
-        return f'<div class="r nv" data-t="{tkeys(g)}"{cup_attr(g)}>{inner}<span class="v">{state}</span></div>'
-    return f'<div class="r" data-t="{tkeys(g)}"{cup_attr(g)}>{inner}<span class="v">{state}</span></div>'
+        return f'<div class="r nv st" data-t="{tkeys(g)}"{cup_attr(g)}>{inner}<span class="v">{state}</span></div>'
+    return f'<div class="r st" data-t="{tkeys(g)}"{cup_attr(g)}>{inner}<span class="v">{state}</span></div>'
 
 
 def cup_tiers(tie: dict) -> tuple[str, str]:
@@ -4495,6 +4496,9 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
                 seen = {o["slug"] for o in near} | {m["slug"]}
                 near += [dict(c, videos=[]) for c in current if c["slug"] not in seen]
             near.sort(key=lambda o: o["date"])
+            for o in near:  # a game put off far from its round says so here as on the league page (forge, 29 Dec 2026)
+                if "moved" not in o and not is_night(m) and moved(o, [*near, m]):
+                    o["moved"] = True
             target = root / league / m["slug"] / "index.html"
             target.parent.mkdir(parents=True, exist_ok=True)
             nxt = {k: next_of(m[k]["key"], m["date"]) for k in ("home", "away")}
