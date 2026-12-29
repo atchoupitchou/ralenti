@@ -13,12 +13,12 @@ tp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(tp)
 
 
-def run(tmp_path, monkeypatch, answers, state=None, games=("a", "b")):
+def run(tmp_path, monkeypatch, answers, state=None, games=("a", "b"), here=1, ago=4):
     """One run at noon in Paris, with Threads answering by `answers(method, path, params)`."""
     now = datetime(2026, 12, 26, 11, 0, tzinfo=timezone.utc).timestamp()
     posts = [{"league": "epl", "slug": s, "home": "H" + s, "away": "A" + s, "league_name": "Premier League", "round": "J1",
-              "versions": 2, "here": 1, "url": f"https://ralenti.app/match/epl/{s}/", "official": True, "views": 100 - i,
-              "kickoff": datetime.fromtimestamp(now - 4 * 3600, timezone.utc).isoformat()} for i, s in enumerate(games)]
+              "versions": 2, "here": here, "url": f"https://ralenti.app/match/epl/{s}/", "official": True, "views": 100 - i,
+              "kickoff": datetime.fromtimestamp(now - ago * 3600, timezone.utc).isoformat()} for i, s in enumerate(games)]
     (tmp_path / "posts.json").write_text(json.dumps(posts))
     if state is not None:
         (tmp_path / "threads.json").write_text(json.dumps(state))
@@ -150,3 +150,19 @@ def test_messages_go_from_seven_to_one_in_paris(tmp_path, monkeypatch):
         monkeypatch.setattr(tp, "datetime", real)
         return bool(st["posted"])
     assert [h for h in range(24) if not at(h)] == [1, 2, 3, 4, 5, 6]
+
+
+def test_a_game_no_version_of_which_plays_in_france_waits_eight_hours(tmp_path, monkeypatch):
+    """A French version often comes a few hours later, and a message cannot be changed once sent: the game waits, then
+    its message says « pas encore », which stays true whatever comes."""
+    sent = []
+
+    def answers(method, path, params):
+        if path == "me/threads" and method != "GET":
+            sent.append(params["text"])
+        return threads(lambda: {"id": "1"})(method, path, params)
+    assert not run(tmp_path, monkeypatch, answers, {"posted": {}}, here=0, ago=7)["posted"] and not sent
+    assert run(tmp_path, monkeypatch, answers, {"posted": {}}, here=1, ago=3)["posted"]  # one plays here: at once
+    sent.clear()
+    assert run(tmp_path, monkeypatch, answers, {"posted": {}}, here=0, ago=9)["posted"]
+    assert "2 versions, aucune visible en France pour l'instant." in sent[0]

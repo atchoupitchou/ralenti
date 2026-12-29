@@ -44,6 +44,8 @@ PER_DAY = 5             # weeks 1 and 2; grouping by day and league comes before
 GAP = 15 * 60           # between two messages
 NIGHT = (1, 7)          # no message from 1:00 to 7:00, Paris (the user, 26 Dec 2026: « de 7h à 1h du matin »)
 WAIT = 5 * 3600         # without an official version: 3 h after the end (kick-off + ~2 h)
+HERE_WAIT = 8 * 3600    # with no version that plays in France: that long after the kick-off, a French one often comes
+                        # (the user, 29 Dec 2026: « Q2) oui »; three in four of the big six's games have one by then)
 WINDOW = 30 * 3600      # a game older than that is not announced any more
 TRIES = 2               # a game whose message Threads refused is tried once more, then left
 FIGURES = ("likes", "replies", "reposts", "quotes")  # what anyone sees under a message
@@ -68,9 +70,9 @@ TAGS = {"epl": "PremierLeague", "laliga": "LaLiga", "seriea": "SerieA", "bundesl
 def message(p: dict) -> str:
     n, m = p["versions"], p["here"]
     if n == 1:
-        count = "1 version, visible en France." if m else "1 version ; elle ne passe pas en France sans VPN."
+        count = "1 version, visible en France." if m else "1 version, pas visible en France pour l'instant."
     elif m == 0:
-        count = f"{n} versions ; aucune ne passe en France sans VPN."
+        count = f"{n} versions, aucune visible en France pour l'instant."
     else:
         count = f"{n} versions, dont {m} visible{'s' if m > 1 else ''} en France."
     name = f"{p['away']} @ {p['home']}" if p["league"] == "nba" else f"{p['home']} – {p['away']}"  # the NBA's own order
@@ -266,7 +268,8 @@ def main() -> int:
     failed = st.setdefault("failed", {})
     ready = [p for p in posts if big(p) and f"{p['league']}/{p['slug']}" not in st["posted"]
              and failed.get(f"{p['league']}/{p['slug']}", {}).get("n", 0) < TRIES
-             and now - WINDOW < kickoff(p) and (p["official"] or now > kickoff(p) + WAIT)]
+             and now - WINDOW < kickoff(p) and (p["official"] or now > kickoff(p) + WAIT)
+             and (p["here"] or now > kickoff(p) + HERE_WAIT)]
     why = ("night in Paris" if NIGHT[0] <= hour < NIGHT[1] else
            f"{PER_DAY} messages today" if sent_today >= PER_DAY else
            "less than 15 min since the last one" if now - st.get("last", 0) < GAP else
