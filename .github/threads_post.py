@@ -70,9 +70,9 @@ TAGS = {"epl": "PremierLeague", "laliga": "LaLiga", "seriea": "SerieA", "bundesl
 def message(p: dict) -> str:
     n, m = p["versions"], p["here"]
     if n == 1:
-        count = "1 version, visible en France." if m else "1 version ; pas encore visible en France sans VPN."
+        count = "1 version, visible en France." if m else "1 version, pas visible en France pour l'instant."
     elif m == 0:
-        count = f"{n} versions ; pas encore de version visible en France sans VPN."
+        count = f"{n} versions, aucune visible en France pour l'instant."
     else:
         count = f"{n} versions, dont {m} visible{'s' if m > 1 else ''} en France."
     name = f"{p['away']} @ {p['home']}" if p["league"] == "nba" else f"{p['home']} – {p['away']}"  # the NBA's own order

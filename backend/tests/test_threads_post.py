@@ -165,4 +165,4 @@ def test_a_game_no_version_of_which_plays_in_france_waits_eight_hours(tmp_path, 
     assert run(tmp_path, monkeypatch, answers, {"posted": {}}, here=1, ago=3)["posted"]  # one plays here: at once
     sent.clear()
     assert run(tmp_path, monkeypatch, answers, {"posted": {}}, here=0, ago=9)["posted"]
-    assert "2 versions ; pas encore de version visible en France sans VPN." in sent[0]
+    assert "2 versions, aucune visible en France pour l'instant." in sent[0]
