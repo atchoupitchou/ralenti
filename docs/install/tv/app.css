@@ -290,7 +290,7 @@ html.tv .offers { grid-template-columns: repeat(5, 1fr); }
 .offer .btn { width: 100%; }
 .offer .fine { color: var(--muted); font-size: .75rem; line-height: 1.35; }
 
-#toast { position: fixed; left: 50%; bottom: calc(24px + var(--safe-bottom)); transform: translateX(-50%) translateY(20px); background: var(--panel2); border: 1px solid var(--line); padding: 10px 18px; border-radius: 999px; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; z-index: 60; max-width: calc(100vw - 32px); text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+#toast { position: fixed; left: 50%; bottom: calc(24px + var(--safe-bottom)); transform: translateX(-50%) translateY(20px); background: var(--panel2); border: 1px solid var(--line); padding: 10px 18px; border-radius: 999px; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; z-index: 60; width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
 #toast.show { opacity: 1; transform: translateX(-50%); }
 
 /* Moving between pages: a short cross-fade where the browser has view transitions. */
@@ -433,6 +433,8 @@ img.flag { display: inline-block; width: auto; height: .8em; vertical-align: -.0
 .ltile .fl img.flag { height: .75em; vertical-align: 0; }
 /* The league on a card: its flag and short code. */
 .card .league .lcode { white-space: nowrap; font-weight: 600; letter-spacing: .03em; }
+/* A long date (« MON 12/21 9:00 PM », US English) on a 320 px phone: the league goes to the next line, never past the card. */
+html:not(.tv) .card .league { flex-wrap: wrap; row-gap: 0; }
 /* "Select all / none" of a group: a green word at the heading's height, framed only when focused. */
 .glink { background: none; border: 0; padding: 4px 8px; margin-left: -4px; border-radius: 8px; color: var(--accent-ink); font: inherit; font-weight: 600; cursor: pointer; }
 .glink:hover { text-decoration: underline; }
@@ -771,8 +773,13 @@ html.tv .tvsrc-row.focusable:focus { background: var(--panel2); box-shadow: 0 0 
 .tvp-next .in { color: var(--ink); font-size: calc(16 * var(--dp)); }
 .tvp-next .prog { width: calc(320 * var(--dp)); height: calc(5 * var(--dp)); border-radius: 3px; background: rgba(255,255,255,.2); margin-top: calc(18 * var(--dp)); overflow: hidden; }
 .tvp-next .prog i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 1s linear; }
-.tvp-ctl { position: absolute; left: 0; right: 0; bottom: calc(96 * var(--dp)); z-index: 3; pointer-events: none; opacity: 0; transition: opacity .3s;
-  background: linear-gradient(transparent, rgba(0,0,0,.7) 45%, rgba(0,0,0,.7) 80%, transparent); padding: calc(40 * var(--dp)) calc(48 * var(--dp)) calc(18 * var(--dp));
+/* The bar never rises above the foot of YouTube's play button (the screen's centre, y 504 to 576 at 1080: forge,
+   27 Dec 2026), its dark ground included: a dimmed button is a covered one (UX). So: lower (66 dp from the foot,
+   still above YouTube's bottom row), a short top, and a height that does not grow with a prompt (see .slow). */
+.tvp-ctl { position: absolute; left: 0; right: 0; bottom: calc(66 * var(--dp)); z-index: 3; pointer-events: none; opacity: 0; transition: opacity .3s;
+  /* Dark enough under the title, the pills and the help line for a white thumbnail (« MATCH HIGHLIGHTS »: UX, 27 Dec
+     2026), down to the band's foot; our band only, nothing of YouTube's is touched. */
+  background: linear-gradient(transparent, rgba(0,0,0,.86) calc(10 * var(--dp)), rgba(0,0,0,.86) calc(100% - 40 * var(--dp)), transparent); padding: calc(12 * var(--dp)) calc(48 * var(--dp)) calc(36 * var(--dp));
   display: flex; flex-direction: column; gap: calc(10 * var(--dp)); }
 .tvp-ctl.show { opacity: 1; }
 .tvp-ctl .row { display: flex; align-items: center; gap: calc(12 * var(--dp)); }
@@ -790,7 +797,7 @@ html.tv .tvsrc-row.focusable:focus { background: var(--panel2); box-shadow: 0 0 
   border-width: calc(9 * var(--dp)) 0 calc(9 * var(--dp)) calc(15 * var(--dp)); }
 .tvp-ctl .pp.on::before { left: calc(8 * var(--dp)); top: calc(7 * var(--dp)); width: calc(5 * var(--dp)); height: calc(16 * var(--dp)); border: 0; background: #fff;
   box-shadow: calc(9 * var(--dp)) 0 0 #fff; }
-.tvp .stage > .tvp-ctl { top: auto; height: auto; bottom: calc(96 * var(--dp)); }
+.tvp .stage > .tvp-ctl { top: auto; height: auto; bottom: calc(66 * var(--dp)); }
 .tvp-top { position: absolute; left: 0; right: 0; top: 0; height: calc(110 * var(--dp)); z-index: 2; pointer-events: none; opacity: 0; transition: opacity .2s;
   background: linear-gradient(rgba(0,0,0,.97) 55%, transparent); }
 .tvp-top.show { opacity: 1; }
@@ -805,6 +812,101 @@ html.tv .tvsrc-row.focusable:focus { background: var(--panel2); box-shadow: 0 0 
   background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: calc(20 * var(--dp)); }
 .tvp .stage > .tvp-top { bottom: auto; height: calc(110 * var(--dp)); }
 .tvp .stage > .tvp-mid { inset: auto; left: 50%; top: 50%; width: calc(130 * var(--dp)); height: calc(130 * var(--dp)); }
+/* The player's second line (the user, 22 Dec 2026): pills under the timeline, their list above the bar, the offer of
+   another version when the video is slow to start, and the two rows at the end. */
+.tvp-ctl > .keys { display: block; }
+.tvp-ctl .pills { display: flex; flex: 1; margin-top: calc(2 * var(--dp)); }
+.tvp-ctl .pl .time { flex: none; }
+.tvp-ctl .pills .pill { border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: calc(5 * var(--dp)) calc(14 * var(--dp)); margin-inline-end: calc(10 * var(--dp));
+  white-space: nowrap; color: var(--ink); font-size: calc(15 * var(--dp)); background: rgba(0,0,0,.35); }
+.tvp-ctl .pills .pill small { color: var(--muted); font-size: calc(13 * var(--dp)); margin-inline-end: calc(7 * var(--dp)); }
+.tvp-ctl .pills .pill.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.tvp-ctl .pills .pill.on small { color: var(--on-accent); opacity: .7; }
+.tvp-ctl.dim .prog, .tvp-ctl.dim .time { opacity: .55; }
+/* The list ends above the bar: -24 dp went with the bar's old tall top, and cut our own title once the top was shortened (forge, 27 Dec 2026). */
+.tvp-list { position: absolute; bottom: 100%; left: calc(48 * var(--dp)); margin-bottom: calc(4 * var(--dp)); display: none;
+  background: rgba(21,34,27,.96); border-radius: calc(10 * var(--dp)); color: var(--ink); box-shadow: 0 calc(6 * var(--dp)) calc(20 * var(--dp)) rgba(0,0,0,.6); }
+/* « Taking a while? »: a pill of our bar like « OK for sound », never a box over the picture (it reached YouTube's
+   play button). Narrow, at the bar's outer end: a long language wraps onto more lines inside the bar. */
+.tvp-ctl .slow { display: none; flex: 0 1 auto; min-width: 0; max-width: calc(350 * var(--dp));  /* its inner edge stays clear of the screen's centre, where YouTube puts its play button */ color: var(--ink); background: rgba(0,0,0,.6); border: 1px solid var(--accent);
+  border-radius: calc(18 * var(--dp)); font-size: calc(16 * var(--dp)); line-height: 1.25; padding: calc(4 * var(--dp)) calc(12 * var(--dp)); }
+.tvp-ctl.slow .slow { display: block; }
+.tvp-ctl.slow .snd { display: none; }
+/* The prompt takes the source's place and the help line's height (it says itself what the key does): the bar
+   keeps its height, and stays under YouTube's button. */
+.tvp-ctl.slow .src, .tvp-ctl.slow > .keys { display: none; }
+.tvp-ctl.slow .ti { flex: 1 1 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tvp-ctl .slow::before { content: ""; display: inline-block; width: calc(14 * var(--dp)); height: calc(14 * var(--dp)); border-radius: 50%; vertical-align: calc(-2 * var(--dp));
+  margin-inline-end: calc(10 * var(--dp)); border: calc(3 * var(--dp)) solid rgba(255,255,255,.3); border-top-color: var(--accent); animation: tvp-spin 1s linear infinite; }
+@keyframes tvp-spin { to { transform: rotate(360deg); } }
+.tvp-ctl.listing .slow { display: none; }
+.tvp-list { border: 1px solid var(--line); padding: calc(7 * var(--dp)); font-size: calc(16 * var(--dp)); min-width: calc(250 * var(--dp)); }
+.tvp-ctl.listing .tvp-list { display: block; }
+.tvp-list .h { display: block; font-size: calc(13 * var(--dp)); color: var(--muted); padding: calc(3 * var(--dp)) calc(10 * var(--dp)) calc(6 * var(--dp)); white-space: nowrap; }
+.tvp-list div { display: flex; justify-content: space-between; padding: calc(6 * var(--dp)) calc(10 * var(--dp)); border-radius: calc(7 * var(--dp)); white-space: nowrap; }
+.tvp-list div span { color: var(--muted); margin-inline-start: calc(18 * var(--dp)); }
+.tvp-list div.cur { color: var(--accent-ink); }
+.tvp-list div.f { background: var(--accent); color: var(--on-accent); }
+.tvp-list div.f span { color: var(--on-accent); opacity: .75; }
+.tvp-ctl.mini .pills, .tvp-ctl.mini > .keys { display: none; }
+.tvp-end { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 3; background: var(--bg); padding: calc(30 * var(--dp)) calc(48 * var(--dp)); display: flex; flex-direction: column; justify-content: center; }
+.tvp .stage > .tvp-end { width: auto; height: auto; }
+.tvp-end h4 { margin: 0; font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; text-transform: uppercase; font-size: calc(28 * var(--dp)); color: var(--ink); }
+.tvp-end .row { margin-top: calc(18 * var(--dp)); }
+.tvp-end .row p { margin: 0 0 calc(8 * var(--dp)); color: var(--muted); font-size: calc(16 * var(--dp)); }
+.tvp-end .row p b { color: var(--ink); }
+.tvp-end .cards { display: flex; }
+.tvp-end .cards .card { flex: 0 0 23%; margin-inline-end: 2%; border-radius: calc(9 * var(--dp)); overflow: hidden; background: var(--panel); border: calc(3 * var(--dp)) solid transparent; box-sizing: border-box; }
+.tvp-end .cards .card.f { border-color: var(--accent); transform: scale(1.04); }
+.tvp-end .cards .card { display: block; width: auto; margin: 0; margin-inline-end: 2%; padding: 0; }
+.tvp-end .card .th { position: relative; padding-top: 50%; overflow: hidden; background: #000; }
+.tvp-end .card .th > img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.tvp-end .cards .card { position: relative; }
+.tvp-end .card > .count { position: absolute; right: calc(9 * var(--dp)); bottom: calc(7 * var(--dp)); background: var(--accent); color: var(--on-accent); border-radius: 999px;
+  padding: calc(1 * var(--dp)) calc(10 * var(--dp)); font-size: calc(13 * var(--dp)); font-weight: 600; }
+html[dir="rtl"] .tvp-end .card > .count { right: auto; left: calc(9 * var(--dp)); }
+.tvp-end .card.next .tx span { margin-inline-end: 6em; }
+.tvp-end .again { display: inline-block; margin-top: calc(18 * var(--dp)); border: calc(3 * var(--dp)) solid var(--accent); border-radius: 999px; padding: calc(6 * var(--dp)) calc(22 * var(--dp)); font-size: calc(18 * var(--dp)); color: var(--ink); }
+.tvp-end .card .tx { padding: calc(7 * var(--dp)) calc(10 * var(--dp)); font-size: calc(15 * var(--dp)); line-height: 1.3; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tvp-end .card .tx span { display: block; color: var(--muted); font-size: calc(13 * var(--dp)); overflow: hidden; text-overflow: ellipsis; }
+.tvp-end .keys { margin-top: calc(18 * var(--dp)); color: var(--muted); font-size: calc(14 * var(--dp)); }
+.tvp-end .none { margin: calc(18 * var(--dp)) 0 0; color: var(--muted); font-size: calc(18 * var(--dp)); }
+/* /web: the end in the player's frame (the mock-up, 22 Dec 2026). A phone: the frame keeps its place, the rows scroll under it. */
+.stage.ended { aspect-ratio: auto; background: var(--bg); }
+.stage.ended > .web-end { position: static; width: auto; height: auto; }
+.web-end .head { aspect-ratio: 16 / 9; background: var(--panel); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 0 var(--pad); text-align: center; }
+.web-end h4 { margin: 0; font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; text-transform: uppercase; font-size: 1.35rem; line-height: 1.1; color: var(--ink); }
+.web-end .again { border: 1px solid var(--muted); border-radius: 999px; background: none; color: var(--ink); font: inherit; font-size: .9rem; padding: 5px 16px; cursor: pointer; white-space: nowrap; }
+.web-end .row { margin-top: 14px; }
+.web-end .row p { margin: 0 0 6px; padding: 0 var(--pad); color: var(--muted); font-size: .9rem; }
+.web-end .row p b { color: var(--ink); }
+.web-end .cards { display: flex; gap: 8px; overflow-x: auto; padding: 3px var(--pad); scrollbar-width: none; }
+.web-end .cards::-webkit-scrollbar { display: none; }
+.web-end .card { position: relative; display: block; flex: none; width: 38%; margin: 0; padding: 0; gap: 0; border-radius: 9px; overflow: hidden; background: var(--panel); color: var(--ink); text-decoration: none; outline-offset: 0; }
+.web-end .card:focus-visible { outline: 3px solid var(--accent); }
+.web-end .card .th { position: relative; aspect-ratio: 16 / 7; overflow: hidden; container-type: inline-size; }
+.web-end .card > .count { position: absolute; inset-inline-end: 6px; bottom: 6px; background: var(--accent); color: var(--on-accent); border-radius: 999px; padding: 0 7px; font-size: .7rem; line-height: 1.45; font-weight: 600; }
+.web-end .card.next .tx span { margin-inline-end: 5.6em; }
+.web-end .card .tx { padding: 5px 8px 7px; font-size: .85rem; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.web-end .card .tx span { display: block; color: var(--muted); font-size: .75rem; overflow: hidden; text-overflow: ellipsis; }
+.web-end .none { margin: 14px var(--pad) 0; color: var(--muted); }
+@media (min-width: 720px) {
+  .stage.ended { aspect-ratio: 16 / 9; background: var(--panel); container-type: inline-size; }
+  .stage.ended > .web-end { position: absolute; inset: 0; width: 100%; height: 100%; box-sizing: border-box; padding: 2.6cqw 3cqw; display: flex; flex-direction: column; justify-content: center; }
+  .web-end .head { aspect-ratio: auto; background: none; flex-direction: row; justify-content: space-between; padding: 0; text-align: start; }
+  .web-end h4 { font-size: 3.4cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .web-end .again { font-size: 1.9cqw; padding: .5cqw 1.8cqw; flex: none; }
+  .web-end .row { margin-top: 2cqw; }
+  .web-end .row p { padding: 0; font-size: 2cqw; margin-bottom: 1cqw; }
+  .web-end .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.8cqw; overflow: visible; padding: 0; }
+  .web-end .card { width: auto; background: var(--bg); border-radius: 1.1cqw; }
+  .web-end .card .th { aspect-ratio: 16 / 6.4; }
+  .web-end .card > .count { font-size: 1.5cqw; padding: 0 1cqw; inset-inline-end: 1cqw; bottom: .9cqw; }
+  .web-end .card .tx { font-size: 1.9cqw; padding: .8cqw 1.2cqw 1cqw; }
+  .web-end .card .tx span { font-size: 1.55cqw; }
+  .web-end .none { margin: 2cqw 0 0; font-size: 2cqw; }
+}
+@media (hover: hover) and (pointer: fine) { .web-end .card:hover { outline: 2px solid var(--accent-line); } .web-end .again:hover { border-color: var(--ink); } }
 #tvp-host { z-index: 50; }
 /* Waiting on screen but transparent: a hidden frame may never get ready (Tizen 10). */
 #tvp-host:not(.on) { opacity: 0; pointer-events: none; }
@@ -1064,6 +1166,11 @@ html[data-theme="light"] { --lock: #C62828; --note: #F1F8DC; --note-line: #C9DE8
 html[data-theme="light"] :is(.dur, .lock, .ytmark, .crest, .stage, .poster, .nospoil, .hrow-arrow, .modal .shade, .tvp, .tvp-ph) {
   --ink: #fff; --muted: #cfd8d2; --accent-ink: #B6F000; --line: #26362D; color: #fff; }
 html[data-theme="light"] .crest.light { color: #000; }
+/* A club's roundel keeps its own letters: the rule above outweighs « .crest.pa » (its « .modal .shade » counts for two
+   classes), and Real Madrid, white ground, had white letters in the light theme (seen on the end screen, 27 Dec 2026). */
+html[data-theme="light"] .crest.pa { color: var(--t); }
+/* The end's screen is ours, not a picture: the light theme's own text (docs/site/theme.py LIGHT). */
+html[data-theme="light"] .web-end { --ink: #0E1A14; --muted: #55635B; --accent-ink: #4A6B00; --line: #E4E8E0; color: #0E1A14; }
 /* Cards and panels: a hairline, never a shadow (UX, L3). */
 html[data-theme="light"] :is(.card, .ltile, .order .row, .news-card, .first-banner) { box-shadow: inset 0 0 0 1px var(--card-line); }
 html[data-theme="light"] html:not(.tv) .card:hover, html[data-theme="light"] .card:hover { box-shadow: 0 10px 24px rgba(14, 26, 20, .12), 0 0 0 2px var(--accent-line); }
