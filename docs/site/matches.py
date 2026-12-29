@@ -876,8 +876,9 @@ h1 a.tl:hover { text-decoration-color: var(--accent-line); }
 .cta ~ .rd { margin-top: 2.6rem; }
 .cta.invit { margin: 1rem 0 0; display: flex; align-items: center; gap: .9rem 1.2rem; flex-wrap: wrap; }
 .cta.invit .it { flex: 1 1 18rem; display: flex; flex-direction: column; gap: .25rem; }
-.cta.invit .it b { font-size: 1.15em; }
+.cta.invit .it b { font-size: 1.12em; }
 .cta.invit .btn { white-space: nowrap; }
+@media (max-width: 340px) { .cta.invit .btn { white-space: normal; } }
 .rd .more { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin: 1rem 0 0; }
 .rd .more a { color: var(--accent-ink); font-weight: 600; text-decoration: none; } .rd .more a:hover { text-decoration: underline; }
 """
@@ -2230,6 +2231,8 @@ def row(league: str, g: dict) -> str:
         state = f"reporté au {day_mon(d)}" if L == "fr" else T("postponed_to", date=day_mon(d))
     if state is None:
         return f'<div class="r nv" data-t="{tkeys(g)}"{cup_attr(g)}>{inner}<span class="v"></span></div>'
+    if g.get("moved") and g.get("status") not in ("FINISHED", "IN_PLAY", "PAUSED"):  # put off: greyed in its round (the user, 27 Dec 2026)
+        return f'<div class="r nv" data-t="{tkeys(g)}"{cup_attr(g)}>{inner}<span class="v">{state}</span></div>'
     return f'<div class="r" data-t="{tkeys(g)}"{cup_attr(g)}>{inner}<span class="v">{state}</span></div>'
 
 
@@ -2259,6 +2262,12 @@ def round_stats(gs: list[dict], versions: bool = True) -> str:
         return " · ".join([f"{n} match{'s' if n > 1 else ''}"] + ([f"{nv} versions"] if versions else []))
     # A round closed before any of its games has a page (two versions): nothing is said of versions, not « 0 ».
     versions = versions and any(g.get("videos") for g in gs)
+    # A league's round counts the games of its days: one put off far from them is listed with it, greyed, and
+    # counted apart (UX, 29 Dec 2026: « 7 matchs » under way must not become « 9 matchs » once closed).
+    r = (gs[0].get("round") or {}) if gs else {}
+    if (r.get("md") or (gs and gs[0].get("matchday"))) and r.get("stage") in (None, "REGULAR_SEASON", "LEAGUE_STAGE"):
+        gs = [g for g in gs if not moved(g, gs)] or gs
+        n = len(gs)
     if L != "fr":
         parts = [date_span(gs), plural("n_games", n), plural("n_goals", sum(goals(g) for g in gs))]
         if versions:
@@ -4476,9 +4485,16 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
         TEAM_POOL.extend({**x, "videos": next((m["videos"] for _, m in games if m["slug"] == x["slug"]), [])}
                          for x in pool.values())
         NBA_POOL[:] = list(pool.values()) if league == "nba" else []
+        # A game's page lists its whole round, as the league page does: the games without a page too, so that both
+        # count the same games (forge, 29 Dec 2026: « 2 matchs · 6 buts » under a hub that said « 7 matchs »).
+        whole = ([m for _, m in games] if league == "nba" or ties else with_schedule([m for _, m in games], schedule))
         for i, (g, m) in enumerate(games):
             here = round_label(m)
-            near = sorted((o for _, o in games if o is not m and round_label(o) == here), key=lambda o: o["date"])
+            near = [o for o in whole if o is not m and round_label(o) == here]
+            if current and round_label(current[0]) == here and not is_night(m):  # under way: the games to come too
+                seen = {o["slug"] for o in near} | {m["slug"]}
+                near += [dict(c, videos=[]) for c in current if c["slug"] not in seen]
+            near.sort(key=lambda o: o["date"])
             target = root / league / m["slug"] / "index.html"
             target.parent.mkdir(parents=True, exist_ok=True)
             nxt = {k: next_of(m[k]["key"], m["date"]) for k in ("home", "away")}
