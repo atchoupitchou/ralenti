@@ -61,6 +61,8 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;
 .add .on button{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;padding:0 0 0 6px;font-size:13px}
 .row{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap}
 button:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.go{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom));z-index:9;box-shadow:0 4px 18px rgba(0,0,0,.35);min-height:46px;padding:10px 20px;white-space:nowrap}
+@media(min-width:701px){.go{bottom:22px}}
 .empty{padding:40px 16px;color:var(--mut);max-width:60ch}
 [hidden]{display:none!important}
 $BAR_CSS
@@ -96,17 +98,18 @@ $BAR
   <div class="add">
    <div class="on" id="onq" hidden></div>
    <textarea id="note" placeholder="Ta remarque sur ce texte. Pour viser un passage, sélectionne-le d'abord dans le texte." maxlength="2000"></textarea>
-   <div class="row"><button class="btn" id="send">Annoter</button><span class="eg" id="nmsg">Relevée par la machine dans les 5 minutes.</span></div>
+   <div class="row"><button class="btn" id="send">Annoter</button><span class="eg" id="nmsg">contenu la reçoit dans les 5 minutes.</span></div>
   </div>
  </div>
 </div>
+<button class="btn go" id="go" hidden>Annoter ce passage</button>
 <div class="empty" id="empty" hidden></div>
 <script>
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var data = { texts: [], notes: [] }, cur = null, ver = 0, filter = "tous", showDiff = false, showMarks = true, sel = null, editing = false, hi = null;
-  var STATES = ["proposé", "réécrit", "annoté", "à réécrire", "ta version", "retenu"];
+  var STATES = ["proposé", "annoté", "à réécrire", "réécrit", "ta version", "retenu"], ALWAYS = { "proposé": 1, "à réécrire": 1, "retenu": 1 };
   var KIND = { annotation: "Annotation", version: "Ta version", reecrire: "À réécrire", retenu: "Retenu" };
   var WHO = { toi: "Toi", contenu: "contenu" };
   function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
@@ -127,12 +130,13 @@ $BAR
   // ---------- The list ----------
   function drawList() {
     var f = $("flt"); f.textContent = "";
-    ["tous"].concat(STATES.filter(function (s) { return data.texts.some(function (t) { return t.state === s; }); })).forEach(function (s) {
+    ["tous"].concat(STATES.filter(function (s) { return ALWAYS[s] || data.texts.some(function (t) { return t.state === s; }); })).forEach(function (s) {
       var b = el("button", "chip" + (filter === s ? " on" : ""), s === "tous" ? "Tous" : s.charAt(0).toUpperCase() + s.slice(1));
       b.onclick = function () { filter = s; drawList(); }; f.appendChild(b);
     });
-    var l = $("list"); l.textContent = "";
-    data.texts.filter(function (t) { return filter === "tous" || t.state === filter; }).forEach(function (t) {
+    var l = $("list"), shown = data.texts.filter(function (t) { return filter === "tous" || t.state === filter; }); l.textContent = "";
+    if (!shown.length) l.appendChild(el("p", "eg", filter === "à réécrire" ? "Aucun texte en attente de réécriture chez contenu." : "Aucun texte dans cet état."));
+    shown.forEach(function (t) {
       var b = el("button", "it" + (t.id === cur ? " on" : "")), n = todo(t);
       if (n) b.appendChild(el("i", "", String(n)));
       b.appendChild(el("b", "", t.title));
@@ -142,10 +146,11 @@ $BAR
     });
     drawFold();
   }
+  function count(n) { return n + (n > 1 ? " textes" : " texte"); }
   function drawFold() {
     var t = text(), b = $("fold"), shut = $("side").classList.contains("shut");
     b.textContent = ""; b.appendChild(document.createTextNode(shut && t ? t.title + " " : "Textes proposés "));
-    b.appendChild(el("span", "", "(" + data.texts.length + ")")); b.appendChild(el("i", "", shut ? "▾" : "▴"));
+    b.appendChild(el("span", "", shut && t ? "· " + count(data.texts.length) : "(" + data.texts.length + ")")); b.appendChild(el("i", "", shut ? "▾" : "▴"));
     b.setAttribute("aria-expanded", String(!shut));
   }
   $("fold").onclick = function () { $("side").classList.toggle("shut"); drawFold(); };
@@ -219,19 +224,20 @@ $BAR
       b.setAttribute("data-id", n.id);
       if (n.kind === "annotation") { no++; h.appendChild(el("span", "no", String(no))); }
       h.appendChild(el("b", "", KIND[n.kind] || n.kind));
-      h.appendChild(document.createTextNode(" · v" + n.v + " · " + day(n.at)));
-      var s = el("span", "st" + (n.wait || n.state !== "fait" ? " todo" : ""), n.wait ? "envoyée, pas encore relevée" : n.state);
+      var mine = n.kind === "version" ? versionOf(t, n) : 0;
+      h.appendChild(document.createTextNode((n.kind === "version" ? (mine ? " · v" + mine : "") : " · v" + n.v) + " · " + day(n.at)));
+      var s = el("span", "st" + (n.wait || n.state !== "fait" ? " todo" : ""), n.wait ? "envoyée, pas encore reçue" : n.state);
       if (n.kind === "annotation" || n.kind === "reecrire" || n.wait) h.appendChild(s);
       b.appendChild(h);
       if (n.quote) b.appendChild(el("q", "", n.quote));
-      if (n.kind === "version") b.appendChild(document.createTextNode("Version " + (versionOf(t, n) || "?") + " enregistrée (" + n.text.length + " caractères)."));
+      if (n.kind === "version") b.appendChild(document.createTextNode("Écrite à partir de la v" + n.v + " · " + n.text.length + " caractères."));
       else if (n.text) b.appendChild(document.createTextNode(n.text));
       (n.replies || []).forEach(function (r) { b.appendChild(el("div", "re", "↳ " + r.by + " : " + r.text)); });
       if (n.kind === "annotation" && n.quote) { b.setAttribute("data-m", "1"); b.onclick = function () { hi = n.id; if (n.v !== ver) { ver = n.v; drawAll(); } else { drawText(); drawNotes(); } var m = document.querySelector('mark[data-id="' + n.id + '"]'); if (m) m.scrollIntoView({ block: "center" }); }; }
       l.appendChild(b);
     });
   }
-  function versionOf(t, n) { var v = t.versions.filter(function (x) { return x.by === "toi" && x.text === n.text; })[0]; return v ? v.n : n.wait ? "à venir" : ""; }
+  function versionOf(t, n) { var v = t.versions.filter(function (x) { return x.by === "toi" && x.text === n.text; })[0]; return v ? v.n : 0; }
   function drawHead() {
     var t = text(); if (!t) return;
     $("title").textContent = t.title;
@@ -260,7 +266,11 @@ $BAR
   $("marks").onclick = function () { showMarks = !showMarks; drawAll(); };
 
   // ---------- A passage chosen in the text ----------
-  function clearSel() { sel = null; $("onq").hidden = true; $("send").textContent = "Annoter"; }
+  function clearSel() { sel = null; $("onq").hidden = true; $("send").textContent = "Annoter"; $("go").hidden = true; }
+  // The field may be two screens below the passage (a phone): the button brings it there, the passage already taken.
+  function far() { var r = $("note").getBoundingClientRect(); return r.top > innerHeight - 40 || r.bottom < 0; }
+  $("go").onclick = function () { $("go").hidden = true; $("note").scrollIntoView({ block: "center" }); $("note").focus({ preventScroll: true }); };
+  window.addEventListener("scroll", function () { if (sel && !$("go").hidden && !far()) $("go").hidden = true; }, { passive: true });
   function readSel() {
     if (editing || showDiff) return;
     var s = window.getSelection(), box = $("txt");
@@ -274,6 +284,7 @@ $BAR
     var o = $("onq"); o.textContent = "Sur le passage : « " + (sel.quote.length > 140 ? sel.quote.slice(0, 140) + "…" : sel.quote) + " »";
     var x = el("button", "", "tout le texte"); x.onclick = clearSel; o.appendChild(x); o.hidden = false;
     $("send").textContent = "Annoter ce passage";
+    $("go").hidden = !far();
   }
   document.addEventListener("selectionchange", function () { clearTimeout(readSel.t); readSel.t = setTimeout(readSel, 250); });
 
@@ -284,7 +295,7 @@ $BAR
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (j) {
         var p = pending(); p.push({ id: j.id, at: j.at, ref: body.ref, v: body.v, kind: body.kind, quote: body.quote || "", start: body.start, text: body.text || "", state: "à faire", replies: [] }); setPending(p);
-        msg.textContent = "Envoyé. La machine le relève dans les 5 minutes."; done(); drawAll();
+        msg.textContent = "Envoyé. contenu le reçoit dans les 5 minutes."; done(); drawAll();
       })
       .catch(function (e) { msg.className = "eg bad"; msg.textContent = "Pas envoyé (" + e.message + "). Ton texte est resté ici : réessaie."; });
   }
