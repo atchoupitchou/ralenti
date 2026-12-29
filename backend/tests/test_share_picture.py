@@ -180,7 +180,7 @@ def _cur(day, status, home="A", away="B", score=None):
             "away": {"key": away, "name": away, "slug": away.lower()}, "score": score}
 
 
-def test_a_round_under_way_is_named_in_the_title_only_while_games_remain_and_without_those_put_off():
+def test_a_round_under_way_is_named_in_the_title_while_it_is_current_and_counted_without_the_games_put_off():
     matches.set_lang("fr") if hasattr(matches, "set_lang") else setattr(matches, "L", "fr")
     played = [_cur(27, "FINISHED", "A", "B", {"home": 2, "away": 1}), _cur(28, "FINISHED", "C", "D", {"home": 0, "away": 0})]
     to_come = [_cur(30, "TIMED", "E", "F")]
@@ -188,5 +188,5 @@ def test_a_round_under_way_is_named_in_the_title_only_while_games_remain_and_wit
     done, usual = matches.under_way(played + to_come + put_off)
     assert (len(done), len(usual)) == (2, 3)  # « 2 matchs joués sur 3 », as the hub's box counts
     assert matches.live_names(played + to_come + put_off) == ["J16 en cours", "J16"]
-    assert matches.live_names(played + put_off) == []  # played out: current until its next day, no news for a title
+    assert matches.live_names(played + put_off) == ["J16 en cours", "J16"]  # played out: under way while it is the current round (to its day's end)
     assert matches.live_names(to_come) == [] and matches.live_names([]) == []

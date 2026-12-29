@@ -876,7 +876,7 @@ h1 a.tl:hover { text-decoration-color: var(--accent-line); }
 .cta ~ .rd { margin-top: 2.6rem; }
 .cta.invit { margin: 1rem 0 0; display: flex; align-items: center; gap: .9rem 1.2rem; flex-wrap: wrap; }
 .cta.invit .it { flex: 1 1 18rem; display: flex; flex-direction: column; gap: .25rem; }
-.cta.invit .it b { font-size: 1.05rem; }
+.cta.invit .it b { font-size: 1.15em; }
 .cta.invit .btn { white-space: nowrap; }
 .rd .more { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin: 1rem 0 0; }
 .rd .more a { color: var(--accent-ink); font-weight: 600; text-decoration: none; } .rd .more a:hover { text-decoration: underline; }
@@ -2071,12 +2071,11 @@ def latest_meta(lname: str, the: str, rounds: list[str], title: str, description
 
 def live_names(current: list[dict]) -> list[str]:
     """The names, for a title, of a league's round under way: « J23 en cours », « Matchday 23 under way », then the
-    round alone. Empty for a round not begun or played out, a cup's round or a night: their titles keep the last
-    round played."""
+    round alone. Empty for a round not begun, a cup's round or a night: their titles keep the last round played."""
     if not current or is_night(current[0]):
         return []
     done, usual = under_way(current)
-    if not 0 < len(done) < len(usual):  # not begun; or played out, and current only until its next day: no news for a title
+    if not done:  # not begun. Begun, it is under way for as long as the league page's box says so: one rule for both
         return []
     r = current[0].get("round") or {}
     md = r.get("md") or current[0].get("matchday")

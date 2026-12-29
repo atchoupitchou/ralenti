@@ -707,14 +707,14 @@ def current_rounds(db: sqlite3.Connection, now: int | None = None) -> dict[str, 
                                       "ORDER BY kickoff, home_name", (league, nxt["stage"], now - 30 * 86400)).fetchall()
                     out[league] = [_game(league, g, sizes) for g in rows]
             continue
-        # Played out, the round stays the current one until the end of the day after its last game (the user,
-        # 27 Dec 2026: on a Saturday with games left on Sunday and Monday the round is « en cours », and the day
-        # after leaves the highlights time to come); then it is closed, whatever it still misses. A game put off
+        # Played out, the round stays the current one until the end of its last game's day (the user, 27 Dec 2026:
+        # on a Saturday with games left on Sunday and Monday the round is « en cours »; UX, 29 Dec 2026: closed
+        # from the day after its last game, not a day later); then it is closed, whatever it still misses. A game put off
         # far from the others (ROUND_SPAN after the round's usual day) holds nothing: it is late, of a closed round.
         ks = sorted(r["kickoff"] for r in db.execute(
             f"SELECT kickoff FROM games WHERE league=? AND matchday=? {stages}", (league, last["matchday"])))
         usual = [k for k in ks if k - ks[len(ks) // 2] <= ROUND_SPAN]
-        held = bool(usual) and now < (usual[-1] // 86400 + 2) * 86400
+        held = bool(usual) and now < (usual[-1] // 86400 + 1) * 86400
         # ... unless the next round has kicked off (two rounds a week): it is the one being played.
         held = held and not db.execute(f"SELECT 1 FROM games WHERE league=? AND matchday=? AND kickoff <= ? {stages} "
                                        "LIMIT 1", (league, last["matchday"] + 1, now)).fetchone()
