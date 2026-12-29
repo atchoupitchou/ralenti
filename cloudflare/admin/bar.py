@@ -1,4 +1,4 @@
-"""The admin's one bar, on its three pages (the home, the schema, the notebook): five tabs, each with five views at
+"""The admin's one bar, on its four pages (the home, the schema, the notebook and the texts): five tabs, each with five views at
 most (the user, 25 Dec 2026: « ok en 5 parties. à l'usage, on verra comment améliorer l'ergonomie de l'admin. »; UX's
 mock-up ux/maquettes/admin-organisation).
 
@@ -21,7 +21,8 @@ TABS = [  # (key, word, short word, icon, views)
      [("audience", "Audience"), ("robot", "Robot"), ("conso", "Consommation"), ("porte", "Porte"), ("reseaux", "Réseaux")]),
     ("rouages", "Rouages", "Rouages", '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
      [("index", "Index des matchs"), ("schema", "Schéma"), ("etudes", "Études")]),
-    ("carnet", "Carnet", "Carnet", '<rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M5 17l5-4 4 3 2-2 3 3"/>', []),
+    ("carnet", "Carnet", "Carnet", '<rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M5 17l5-4 4 3 2-2 3 3"/>',
+     [("captures", "Captures"), ("textes", "Textes")]),
 ]
 FIRST = {"route": "objectifs", "chiffres": "audience", "rouages": "index"}
 OLD = {"decider": "aujourdhui", "audience": "chiffres-audience", "robot": "chiffres-robot", "conso": "chiffres-conso",
@@ -29,9 +30,9 @@ OLD = {"decider": "aujourdhui", "audience": "chiffres-audience", "robot": "chiff
 
 
 def href(page: str, tab: str, view: str = "") -> str:
-    """Where a tab or a view lives, seen from `page` (« home », « schema » or « carnet »)."""
+    """Where a tab or a view lives, seen from `page` (« home », « schema », « carnet » or « textes »)."""
     if tab == "carnet":
-        return "carnet.html"
+        return "textes.html" if view == "textes" else "carnet.html"
     if (tab, view) == ("rouages", "schema"):
         return "schema.html"
     return ("" if page == "home" else "./") + "#" + tab + ("-" + view if view else "")
@@ -50,7 +51,7 @@ def html(page: str, tab: str, view: str = "") -> str:
         f'<nav class="nb-s" data-for="{k}" aria-label="{e(word)}"{"" if k == tab else " hidden"}>' + "".join(
             f'<a href="{href(page, k, v)}" data-s="{k}-{v}"{HERE_V if (k, v) == (tab, view) else ''}>{e(label)}</a>' for v, label in views) + "</nav>"
         for k, word, _, _, views in TABS if views)
-    return f'<div class="nb{" sys" if page == "carnet" else ""}" id="nb"><nav class="nb-t" aria-label="Onglets de l’admin">{tabs}</nav>{subs}</div>'
+    return f'<div class="nb{" sys" if page in ("carnet", "textes") else ""}" id="nb"><nav class="nb-t" aria-label="Onglets de l’admin">{tabs}</nav>{subs}</div>'
 
 
 CSS = """

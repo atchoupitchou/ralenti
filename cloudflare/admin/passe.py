@@ -6,6 +6,8 @@ about 860 listings a day, counted by Cloudflare as writes; now 288.
     1. the user's notes on the captures      (carnet.collect)
     2. the user's notes on the roadmap       (route.collect_notes)
     2b. the orchestrator told, once          (route.remind: a note two hours without an answer, a row whose date passed)
+    2c. the texts proposed by the content agent (textes.gather: its drafts folder on the other machine, no listing;
+                                              textes.collect: what the user wrote on them)
     3. the roadmap, if its file changed, and the X drafts, if UX added one or the user answered one
                                              (collect.refresh_roadmap: one page written per change, no measure asked again)
     4. the local mirror                      (miroir.sync, with what 1 to 3 just wrote)
@@ -25,6 +27,7 @@ import carnet  # noqa: E402
 import collect  # noqa: E402
 import miroir  # noqa: E402
 import route  # noqa: E402
+import textes  # noqa: E402
 
 
 def main():
@@ -51,6 +54,8 @@ def main():
     attempt("carnet", lambda: carnet.collect(under("carnet/notes/in/")))
     attempt("route", lambda: route.collect_notes(under("route/notes/in/")))
     attempt("rappels", route.remind)
+    attempt("brouillons", textes.gather)
+    attempt("textes", lambda: textes.collect(under("textes/notes/in/")))
     if not carnet.TRIAL:
         if attempt("roadmap", collect.refresh_roadmap):
             wrote.add("index.html")

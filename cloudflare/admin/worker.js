@@ -5,8 +5,9 @@
  * Two locks. Cloudflare Access stands in front of the address and lets one e-mail in. This Worker does not take
  * that on trust: it checks the signed token Access adds to each request (Cf-Access-Jwt-Assertion) — signature,
  * audience, expiry, e-mail — and refuses everything else, so a mistake in the Access settings shows a 403, not
- * the numbers. Read only (GET and HEAD), but for two things: a note the user writes in the capture notebook
- * (POST /carnet/note, the user, 22 Dec 2026: « J'écris ») and an answer on a roadmap subject (POST /route/note). Each
+ * the numbers. Read only (GET and HEAD), but for three things: a note the user writes in the capture notebook
+ * (POST /carnet/note, the user, 22 Dec 2026: « J'écris »), an answer on a roadmap subject (POST /route/note) and what
+ * he writes on a proposed text (POST /textes/note, 29 Dec 2026). Each
  * goes to a key this Worker makes itself, bounded in size, stored as text and never read back as a page; our machine
  * collects it.
  */
@@ -110,7 +111,7 @@ async function routeNote(request, env, url) {
   if (!b || typeof b !== "object") return refuse(400, "Unreadable.");
   const text = typeof b.text === "string" ? b.text.trim() : "";
   if (!text || text.length > 2000) return refuse(400, "A note of 1 to 2,000 characters.");
-  if (!/^[a-z0-9-]{1,80}$/.test(b.topic || "")) return refuse(400, "Unknown subject.");
+  if (typeof b.topic !== "string" || !/^[a-z0-9-]{1,80}$/.test(b.topic)) return refuse(400, "Unknown subject.");
   if (b.kind !== "decision" && b.kind !== "remarque") return refuse(400, "A decision or a remark.");
   const title = typeof b.title === "string" ? b.title.trim().slice(0, 200) : "";
   const at = new Date().toISOString().replace(/\.\d+Z$/, "Z");
@@ -120,17 +121,51 @@ async function routeNote(request, env, url) {
   return new Response(JSON.stringify({ id, at }), { status: 201, headers: { ...HEADERS, "Content-Type": "application/json; charset=utf-8" } });
 }
 
+/** What the user writes on a text proposed by the content agent, from the admin's « Textes » page (the user, 29 Dec
+ * 2026: the proposals « annotées ou modifiées dans un volet spécifique de l'admin »). Same door and same rule as a
+ * notebook note. Four kinds: an annotation (a remark, on a quoted passage or on the whole text), his own version of
+ * the text, « à réécrire » (a remark may come with it) and « retenu ». The text's key is checked for its shape only:
+ * the machine that collects the notes knows the texts. */
+async function textNote(request, env, url) {
+  if (request.headers.get("Origin") !== url.origin) return refuse(403, "Another origin.");
+  if (!/^application\/json\b/.test(request.headers.get("Content-Type") || "")) return refuse(415, "JSON only.");
+  const raw = await request.text();
+  if (raw.length > 130000) return refuse(413, "Too long.");
+  let b;
+  try { b = JSON.parse(raw); } catch (e) { return refuse(400, "Unreadable."); }
+  if (!b || typeof b !== "object") return refuse(400, "Unreadable.");
+  if (typeof b.ref !== "string" || !/^[a-z0-9-]{1,60}$/.test(b.ref)) return refuse(400, "Unknown text.");
+  if (["annotation", "version", "reecrire", "retenu"].indexOf(b.kind) < 0) return refuse(400, "Unknown kind.");
+  const v = Number(b.v);
+  if (!Number.isInteger(v) || v < 1 || v > 999) return refuse(400, "Unknown version.");
+  const text = typeof b.text === "string" ? (b.kind === "version" ? b.text.replace(/\r\n?/g, "\n").replace(/^\n+|\s+$/g, "") : b.text.trim()) : "";
+  const most = b.kind === "version" ? 20000 : 2000;
+  if (text.length > most || (!text && (b.kind === "annotation" || b.kind === "version"))) return refuse(400, "A text of 1 to " + most + " characters.");
+  let quote = "", start = null;
+  if (b.kind === "annotation" && typeof b.quote === "string" && b.quote) {
+    quote = b.quote.slice(0, 600);
+    start = Number.isInteger(b.start) && b.start >= 0 && b.start <= 20000 ? b.start : null;
+  }
+  const at = new Date().toISOString().replace(/\.\d+Z$/, "Z");
+  const id = "t" + at.replace(/[-:TZ]/g, "") + "-" + [...crypto.getRandomValues(new Uint8Array(4))].map((x) => x.toString(16).padStart(2, "0")).join("");
+  await env.ADMIN.put("textes/notes/in/" + id + ".json", JSON.stringify({ id, at, ref: b.ref, v, kind: b.kind, quote, start, text }),
+    { httpMetadata: { contentType: "application/json; charset=utf-8" } });
+  return new Response(JSON.stringify({ id, at }), { status: 201, headers: { ...HEADERS, "Content-Type": "application/json; charset=utf-8" } });
+}
+
+const WRITERS = { "/carnet/note": note, "/route/note": routeNote, "/textes/note": textNote };
+
 export default {
   async fetch(request, env) {
     if (!env.ACCESS_TEAM || !env.ACCESS_AUD || !env.ACCESS_EMAIL) return refuse(403, "Closed.");
     const method = request.method, url = new URL(request.url);
-    const writing = method === "POST" && (url.pathname === "/carnet/note" || url.pathname === "/route/note");
+    const writing = method === "POST" && Object.prototype.hasOwnProperty.call(WRITERS, url.pathname);
     if (method !== "GET" && method !== "HEAD" && !writing) return refuse(405, "Read only.");
     let who = null;
     try { who = await signedIn(request, env); } catch (e) { return refuse(503, "The sign-in could not be checked."); }
     if (typeof who === "string") return refuse(403, "Sign in through Cloudflare Access. (" + who + ")");
 
-    if (writing) return url.pathname === "/route/note" ? routeNote(request, env, url) : note(request, env, url);
+    if (writing) return WRITERS[url.pathname](request, env, url);
     const path = url.pathname;
     const name = path === "/" ? "index.html" : decodeURIComponent(path.slice(1));
     if (!/^[\w.-]+(\/[\w.-]+)*$/.test(name) || name.indexOf("..") >= 0) return refuse(404, "Not found.");

@@ -161,7 +161,7 @@ def page_html() -> str:
             sys.path.append(str(folder))
     import bar
     return ((HERE / "carnet.html").read_text(encoding="utf-8").replace("$BAR_CSS", bar.CSS).replace("$BAR_JS", bar.BADGES_JS)
-            .replace("$BAR", bar.html("carnet", "carnet")))
+            .replace("$BAR", bar.html("carnet", "carnet", "captures")))
 
 
 def publish(store: dict, page: bool = False):
