@@ -81,7 +81,7 @@ def test_a_cup_game_keeps_paris_time():
     assert got["20261212-SAR-SR"][1] % 3600 in (0, 900, 1800) and got["20270110-SAL-ASM"][4] == ["SAL", "Sale Sharks"]
 
 
-def test_the_top_14_has_26_rounds_of_seven_games_on_their_first_day():
+def test_the_top_14_has_26_rounds_of_seven_games_on_their_first_day():  # without the LNR's hours (lnr.py)
     got = games("top14")
     assert len(got) == 182 and all(g[4][0] and g[5][0] and g[9] == {"day": True} for g in got.values())
     assert got["20260904-AB-RCT"][1] == at(2026, 9, 4, 22, 0)  # 5 September, midnight in Paris
@@ -180,3 +180,57 @@ def test_the_two_pages_are_crossed_whatever_side_comes_first():
     # 9 or 10 January: the admin is told which game the two pages do not date alike
     jan = cross.report(db, at(2027, 1, 8, 12, 0))["championscup"]
     assert [d["kind"] for d in jan["differences"]] == ["heure"] and jan["differences"][0]["game"] in ("LIO – SAR", "SAR – LIO")
+
+
+# top14.lnr.fr's pages as a browser draws them, cut to what the reader sees (29 Dec 2026)
+_HEAD = ('<title>Calendrier et résultats de la journée %d - 2026-2027 | Top 14 - Site Officiel</title>'
+         '<a href="https://top14.lnr.fr/feuille-de-match/2026-2027/j13/11907-pau-clermont"><span>27/12</span><span>30 - 26</span></a>'
+         '<li>Demi-finale</li><li>Finale</li><h2>Journée %d</h2>')
+
+
+def _lnr_game(home, mid, away, sheet):
+    return (f'<div>{home}\n   </div><span>10</span><sup>e</sup><div>{mid}</div><div>{away}\n  </div><span>1</span><sup>er</sup>'
+            f'<a href="https://top14.lnr.fr/feuille-de-match/2026-2027/{sheet}">Feuille de match\n </a><a>Billetterie</a>')
+
+
+def test_the_lnr_pages_give_a_coming_game_its_hour_and_a_played_one_on_its_sheet():
+    from highlights import lnr
+    coming = (_HEAD % (14, 14) + '<h3>samedi 02 janvier\n  </h3>' + _lnr_game("Stade Rochelais", "14h30", "Section Paloise", "j14/11910-la-rochelle-pau")
+              + '<h3>dimanche 03 janvier</h3>' + _lnr_game("RC Toulon", "21h05", "Montpellier Hérault Rugby", "j14/11916-toulon-montpellier"))
+    got = lnr.round_page(coming)
+    assert [(g["id"], g["md"], g["day"], g["hour"], g["score"]) for g in got] == [
+        (11910, 14, "2027-01-02", "14:30", None), (11916, 14, "2027-01-03", "21:05", None)]  # January: the season's second year
+    played = _HEAD % (12, 12) + '<h3>samedi 19 décembre</h3>' + _lnr_game("Racing 92", "<b>Bo</b> 44 - 34", "RC Vannes", "j12/11901-racing-92-vannes")
+    assert [(g["home"], g["day"], g["hour"], g["score"]) for g in lnr.round_page(played)] == [("Racing 92", "2026-12-19", None, [44, 34])]
+    unset = _HEAD % (16, 16) + '<h3>samedi 30 janvier – dimanche 31 janvier</h3>' + _lnr_game("USA Perpignan", "-", "Stade Français Paris", "j16/11924-perpignan-paris")
+    assert [(g["day"], g["hour"], g["score"]) for g in lnr.round_page(unset)] == [("2027-01-30", None, None)]
+    assert lnr.sheet_hour("<p>J13</p><p>27/12</p><div>Match terminé - J12 - 19/12/2026 - 16h35 </div>") == ("2026-12-19", "16:35")
+    assert lnr.sheet_hour("<div>Racing 92 - RC Vannes</div>") is None
+
+
+def test_one_reading_fills_what_is_missing_and_a_complete_file_is_not_read_again():
+    from highlights import lnr
+    now, asked = datetime(2026, 12, 29, 9, 0, tzinfo=timezone.utc), []
+    lnr.write([{"id": 11901, "md": 12, "sheet": "/feuille-de-match/2026-2027/j12/11901-racing-92-vannes", "home": "Racing 92",
+                "away": "RC Vannes", "day": "2026-12-19", "hour": None, "score": [44, 34]},
+               {"id": 11924, "md": 16, "sheet": "/feuille-de-match/2026-2027/j16/11924-perpignan-paris", "home": "USA Perpignan",
+                "away": "Stade Français Paris", "day": "2027-01-30", "hour": None, "score": None}], 0)
+
+    def page(url):
+        asked.append(url)
+        return "<div>Match terminé - J12 - 20/12/2026 - 21h05</div>"
+    assert lnr.refresh(now, page, 0, lambda line: None) == 1 and asked == [lnr.SITE + "/feuille-de-match/2026-2027/j12/11901-racing-92-vannes"]
+    assert lnr.hours() == {("R92", "RCV"): at(2026, 12, 20, 20, 5)}  # the sheet's day too: the round's page had the wrong one
+    assert lnr.refresh(now, page, 0, lambda line: None) == 0 and len(asked) == 1  # the round of 30 January is not set yet: a month away
+    later = datetime(2027, 1, 12, 9, 0, tzinfo=timezone.utc)  # within three weeks of it: its page is read, once
+    assert [g["md"] for g in lnr.missing(later)] == [16]
+
+
+def test_a_top_14_game_takes_the_lnr_hour_when_it_was_read(monkeypatch):
+    from highlights import lnr
+    lnr.write([{"id": 1, "md": 1, "sheet": "/x", "home": "Aviron Bayonnais", "away": "RC Toulon", "day": "2026-09-06", "hour": "21:05", "score": [27, 26]},
+               {"id": 2, "md": 1, "sheet": "/y", "home": "Stade Français Paris", "away": "USA Perpignan", "day": "2026-11-05", "hour": "21:05", "score": None}], 0)
+    got = games("top14")
+    assert got["20260906-AB-RCT"][1] == at(2026, 9, 6, 19, 5) and got["20260906-AB-RCT"][9] is None  # the day too: Sunday, not the round's first day
+    assert got["20260904-SF-USAP"][9] == {"day": True}  # two months from Wikipedia's day: not this game's hour
+    assert len(got) == 182 and sum(1 for g in got.values() if g[9] is None) == 1
