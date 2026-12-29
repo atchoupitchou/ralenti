@@ -1,6 +1,6 @@
 import pytest
 
-from highlights import lnb, proleague, rugby, schedules, standings
+from highlights import lnb, lnr, proleague, rugby, schedules, standings
 
 
 @pytest.fixture(autouse=True)
@@ -11,6 +11,7 @@ def no_network_for_the_calendars(monkeypatch, tmp_path):
         raise OSError("no network in a test")
     monkeypatch.setattr(rugby, "wikitext", closed)
     monkeypatch.setattr(lnb, "STORED", tmp_path / "lnb_games.json")  # nor the LNB's reading of the day
+    monkeypatch.setattr(lnr, "STORED", tmp_path / "lnr_games.json")  # nor the LNR's hours
     monkeypatch.setattr(proleague, "get", closed)  # nor proleague.be
     monkeypatch.setattr(standings, "wikitext", closed)  # nor the standings' tables
     monkeypatch.setattr(standings, "draw", closed)

@@ -9,7 +9,8 @@ sites and World Rugby's API forbid robots, Wikipedia's text is CC BY-SA and read
   and finals, in Paris time), crossed with English Wikipedia's pool stage page (the day only: its hours are the
   ground's, without their offset).
 - The Top 14: French Wikipedia's page of the season, round by round: the round's days and its seven games, no hour.
-  A game's day is then its round's first day, and it stays without a kick-off in the feed.
+  A game's day is then its round's first day, and it stays without a kick-off in the feed, unless the LNR's own
+  hour was read for it (lnr.py, lnr_games.json: a reading now and then at the user's home).
 
 The games land in ext_matches (schedules.fetch) with our team keys, no score and no round: build.py files a video
 under a game of this list only (index mode), nothing else changes on screen.
@@ -216,12 +217,19 @@ def games(league: str, now: datetime, get=None) -> list[tuple]:
     """schedules' rows: (id, kickoff, None, None, [home key, name], [away key, name], None, None, None, details).
     A side our tables do not know keeps a null key (schedules.fetch says so in the log) and its game is in no
     index. « day »: the hour is not known, the kick-off stays out of the feed."""
+    from . import lnr
     out = []
+    hours = lnr.hours() if league == "top14" else {}  # the LNR's own hours, read now and then (lnr.py)
     for g in read(PAGES, league, now, get):
         (hk, hn), (ak, an) = g["home"], g["away"]
-        day = datetime.fromtimestamp(g["kickoff"], timezone.utc).strftime("%Y%m%d")
-        out.append((f"{day}-{hk or hn}-{ak or an}", g["kickoff"], None, None, [hk, hn], [ak, an], None, None, None,
-                    None if g["timed"] else {"day": True}))
+        at, timed = g["kickoff"], g["timed"]
+        # Wikipedia files a game on its round's first day: the LNR's hour is this game's when it falls in the
+        # same ten days (a game put off to another month keeps Wikipedia's day until both agree).
+        if not timed and (hk, ak) in hours and abs(hours[hk, ak] - at) < 10 * 86400:
+            at, timed = hours[hk, ak], True
+        day = datetime.fromtimestamp(at, timezone.utc).strftime("%Y%m%d")
+        out.append((f"{day}-{hk or hn}-{ak or an}", at, None, None, [hk, hn], [ak, an], None, None, None,
+                    None if timed else {"day": True}))
     return out
 
 
