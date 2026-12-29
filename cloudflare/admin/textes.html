@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Textes · Ralenti admin</title>
+<!-- The texts the content agent proposes, in the private admin (the user, 29 Dec 2026: proposals « annotées ou modifiées
+     dans un volet spécifique de l'admin »). A static page: it reads textes/index.json from the same private bucket,
+     behind the same door, and writes through POST textes/note. Sent by textes.py (« textes publier »); it holds no data.
+     Every text is written as text, never as HTML. -->
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f5,#0d1511);--fg:light-dark(#0A1610,#eef2ee);--mut:light-dark(#56615a,#9aa69e);--card:light-dark(#fff,#16201b);--line:light-dark(#dfe3df,#26322b);--acc:light-dark(#4d6b00,#B6F000);--accbg:light-dark(#4d6b00,#B6F000);--accfg:light-dark(#fff,#0A1610);--red:light-dark(#a33,#ff8f8f);--hl:light-dark(#fff1a8,#5a4d00);--ins:light-dark(#d9f2c4,#1f4a18);--del:light-dark(#fbd5d5,#5a2020)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+.top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:10px max(3vw,14px);font-size:14px;background:var(--card)}
+.top b{font-size:15px}.top .r{margin-left:auto;color:var(--mut)}.top .r.old{color:var(--red)}
+.cols{display:grid;grid-template-columns:270px minmax(0,1fr) 330px;min-height:calc(100vh - 110px);border-top:1px solid var(--line)}
+@media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr);min-height:0}.side{border-right:0!important;border-bottom:1px solid var(--line)}.notes{border-left:0!important;border-top:1px solid var(--line)}}
+.side{border-right:1px solid var(--line);padding:12px;background:var(--card)}
+.side h3,.notes h3{font-size:13px;color:var(--mut);font-weight:600;margin:6px 4px 8px}
+.flt,.tools,.vers{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chip{border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:13px;color:var(--mut);background:none;cursor:pointer;min-height:32px}
+.chip.on{background:var(--accbg);color:var(--accfg);border-color:var(--accbg)}.chip:disabled{opacity:.5;cursor:default}
+.fold{display:none;width:100%;text-align:left;background:none;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:14.5px;font-weight:600;cursor:pointer;min-height:44px}
+.fold span{font-weight:400;color:var(--mut)}.fold i{font-style:normal;float:right;color:var(--mut)}
+@media(max-width:1000px){.fold{display:block}.side.shut .flt,.side.shut h3,.side.shut #list{display:none}.side:not(.shut) .fold{margin-bottom:10px}}
+.it{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:9px 10px;cursor:pointer;margin:2px 0}
+.it:hover{background:color-mix(in srgb,var(--acc) 8%,transparent)}.it.on{background:color-mix(in srgb,var(--acc) 16%,transparent)}
+.it b{display:block;font-size:14.5px}.it span{font-size:13px;color:var(--mut)}
+.it i{font-style:normal;float:right;font-size:12px;background:var(--red);color:var(--bg);border-radius:99px;padding:0 7px;margin-left:6px}
+.main{padding:14px 18px 40px}
+.main h1{font-size:20px;line-height:1.25;margin:0 0 4px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--mut);margin:0 0 12px}.meta b{color:var(--fg)}
+.st{white-space:nowrap;font-size:12px;border-radius:99px;padding:0 7px;border:1px solid var(--line);margin-left:4px}.st.todo{border-color:var(--red);color:var(--red)}
+.vers .chip small{font-size:11.5px;opacity:.85}
+.txt{max-width:68ch;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;font-size:17px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.txt mark{background:var(--hl);color:inherit;border-radius:3px;cursor:pointer;padding:1px 0}
+.txt mark::after{content:attr(data-n);font-size:11px;font-weight:700;vertical-align:super;margin-left:2px;color:var(--acc)}
+.txt mark.hi{outline:2px solid var(--acc)}
+.txt ins{background:var(--ins);text-decoration:none}.txt del{background:var(--del);text-decoration:line-through;color:var(--mut)}
+.txt.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;max-width:none}
+.txt.two small{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:8px;white-space:normal}
+.txt.two div:first-child{color:var(--mut)}
+@media(max-width:700px){.txt.two{grid-template-columns:minmax(0,1fr);gap:22px 0}}
+.vinfo{font-size:13px;color:var(--mut);margin:6px 0 12px;max-width:68ch}
+textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);padding:8px;resize:vertical}
+#edit{max-width:68ch;font-size:17px;line-height:1.6;min-height:320px;padding:18px 20px;background:var(--card)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0;max-width:68ch}
+.btn{background:var(--accbg);color:var(--accfg);border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;min-height:40px}.btn:disabled{opacity:.5;cursor:default}
+.btn.sec{background:none;color:var(--fg);border:1px solid var(--line)}
+.eg{font-size:13px;color:var(--mut)}.bad{color:var(--red)}
+.notes{border-left:1px solid var(--line);padding:12px 14px;background:var(--card)}
+@media(min-width:1001px){.notes,.side{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto}}
+.n{border-radius:8px;padding:8px 10px;margin:0 0 8px;background:color-mix(in srgb,var(--fg) 4%,transparent);font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap}
+.n.hi{outline:2px solid var(--acc)}.n.else{opacity:.7}.n[data-m]{cursor:pointer}
+.n header{font-size:12.5px;color:var(--mut);margin-bottom:2px;white-space:normal}.n header b{color:var(--fg)}
+.n q{display:block;font-size:13px;color:var(--mut);border-left:3px solid var(--hl);padding-left:8px;margin:2px 0 4px;quotes:"« " " »"}
+.no{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;background:var(--accbg);color:var(--accfg);font-size:12px;font-weight:700;margin-right:4px}
+.re{font-size:13px;color:var(--mut);margin-top:4px}
+.add{margin-top:10px}.add textarea{font-size:16px;min-height:104px}
+.add .on{font-size:13px;border-left:3px solid var(--hl);padding-left:8px;margin:0 0 6px;color:var(--mut)}
+.add .on button{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;padding:0 0 0 6px;font-size:13px}
+.row{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.empty{padding:40px 16px;color:var(--mut);max-width:60ch}
+[hidden]{display:none!important}
+$BAR_CSS
+.nb.sys{background:var(--card)}.nb.sys .nb-t{background:var(--card)}
+</style></head><body>
+<div class="top"><b>Ralenti · admin</b><span class="r" id="made"></span></div>
+$BAR
+<div class="cols" id="cols">
+ <div class="side shut" id="side"><button class="fold" id="fold" aria-expanded="false"></button><div class="flt" id="flt"></div><h3>Textes proposés</h3><div id="list"></div></div>
+ <div class="main" id="main">
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+  <div class="vers" id="vers" aria-label="Versions"></div>
+  <div class="tools"><button class="chip" id="diff">Montrer ce qui a changé</button><button class="chip" id="marks">Masquer les annotations</button></div>
+  <div class="vinfo" id="vinfo"></div>
+  <div class="txt" id="txt" lang="fr"></div>
+  <textarea id="edit" hidden aria-label="Ta version du texte"></textarea>
+  <div class="acts" id="acts">
+   <button class="btn" id="modify">Modifier le texte</button>
+   <button class="btn sec" id="redo">À réécrire</button>
+   <button class="btn sec" id="keep">Retenir cette version</button>
+   <span class="eg" id="actmsg"></span>
+  </div>
+  <div class="acts" id="eacts" hidden>
+   <button class="btn" id="savev">Enregistrer ma version</button>
+   <button class="btn sec" id="cancel">Annuler</button>
+   <span class="eg" id="emsg"></span>
+  </div>
+ </div>
+ <div class="notes">
+  <h3 id="nh">Annotations</h3>
+  <div id="nlist"></div>
+  <div class="add">
+   <div class="on" id="onq" hidden></div>
+   <textarea id="note" placeholder="Ta remarque sur ce texte. Pour viser un passage, sélectionne-le d'abord dans le texte." maxlength="2000"></textarea>
+   <div class="row"><button class="btn" id="send">Annoter</button><span class="eg" id="nmsg">Relevée par la machine dans les 5 minutes.</span></div>
+  </div>
+ </div>
+</div>
+<div class="empty" id="empty" hidden></div>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var data = { texts: [], notes: [] }, cur = null, ver = 0, filter = "tous", showDiff = false, showMarks = true, sel = null, editing = false, hi = null;
+  var STATES = ["proposé", "réécrit", "annoté", "à réécrire", "ta version", "retenu"];
+  var KIND = { annotation: "Annotation", version: "Ta version", reecrire: "À réécrire", retenu: "Retenu" };
+  var WHO = { toi: "Toi", contenu: "contenu" };
+  function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+  function day(at) { var d = new Date(at); return isNaN(d) ? "" : d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + " " + d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); }
+
+  // What was sent and is not yet in the index (the machine collects every five minutes): kept in the browser.
+  function pending() { try { return JSON.parse(localStorage.getItem("textes.pending") || "[]"); } catch (e) { return []; } }
+  function setPending(p) { try { localStorage.setItem("textes.pending", JSON.stringify(p)); } catch (e) { /* private mode */ } }
+  function allNotes() {
+    var known = {}; data.notes.forEach(function (n) { known[n.id] = 1; });
+    var wait = pending().filter(function (n) { return !known[n.id] && Date.now() - new Date(n.at) < 86400000; });
+    return data.notes.concat(wait.map(function (n) { n.wait = true; return n; }));
+  }
+  function text() { return data.texts.filter(function (t) { return t.id === cur; })[0]; }
+  function version(t) { return t.versions.filter(function (v) { return v.n === ver; })[0] || t.versions[t.versions.length - 1]; }
+  function todo(t) { return allNotes().filter(function (n) { return n.ref === t.id && n.state !== "fait"; }).length; }
+
+  // ---------- The list ----------
+  function drawList() {
+    var f = $("flt"); f.textContent = "";
+    ["tous"].concat(STATES.filter(function (s) { return data.texts.some(function (t) { return t.state === s; }); })).forEach(function (s) {
+      var b = el("button", "chip" + (filter === s ? " on" : ""), s === "tous" ? "Tous" : s.charAt(0).toUpperCase() + s.slice(1));
+      b.onclick = function () { filter = s; drawList(); }; f.appendChild(b);
+    });
+    var l = $("list"); l.textContent = "";
+    data.texts.filter(function (t) { return filter === "tous" || t.state === filter; }).forEach(function (t) {
+      var b = el("button", "it" + (t.id === cur ? " on" : "")), n = todo(t);
+      if (n) b.appendChild(el("i", "", String(n)));
+      b.appendChild(el("b", "", t.title));
+      b.appendChild(el("span", "", [t.lang, "v" + t.versions.length, t.state].filter(Boolean).join(" · ")));
+      b.onclick = function () { open(t.id); $("side").classList.add("shut"); drawFold(); };
+      l.appendChild(b);
+    });
+    drawFold();
+  }
+  function drawFold() {
+    var t = text(), b = $("fold"), shut = $("side").classList.contains("shut");
+    b.textContent = ""; b.appendChild(document.createTextNode(shut && t ? t.title + " " : "Textes proposés "));
+    b.appendChild(el("span", "", "(" + data.texts.length + ")")); b.appendChild(el("i", "", shut ? "▾" : "▴"));
+    b.setAttribute("aria-expanded", String(!shut));
+  }
+  $("fold").onclick = function () { $("side").classList.toggle("shut"); drawFold(); };
+
+  // ---------- The words that changed between two versions ----------
+  function words(s) { return s.match(/\s+|[^\s]+/g) || []; }
+  function changes(a, b) {
+    var A = words(a), B = words(b), n = A.length, m = B.length;
+    if (n * m > 6000000) return null;
+    var L = [], i, j;
+    for (i = 0; i <= n; i++) L.push(new Uint16Array(m + 1));
+    for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    var out = []; i = 0; j = 0;
+    function push(k, s) { var last = out[out.length - 1]; if (last && last[0] === k) last[1] += s; else out.push([k, s]); }
+    while (i < n && j < m) { if (A[i] === B[j]) { push("", A[i]); i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) push("del", A[i++]); else push("ins", B[j++]); }
+    while (i < n) push("del", A[i++]);
+    while (j < m) push("ins", B[j++]);
+    return out;
+  }
+
+  // ---------- One text ----------
+  function shownNotes(t) { return allNotes().filter(function (n) { return n.ref === t.id; }); }
+  function drawText() {
+    var t = text(), box = $("txt"); if (!t) return;
+    var v = version(t), prev = t.versions.filter(function (x) { return x.n === (v.from || v.n - 1); })[0];
+    box.textContent = ""; box.className = "txt"; box.lang = t.lang || "fr";
+    var info = "Version " + v.n + " · " + (v.by === "toi" ? "la tienne" : "proposée par " + (WHO[v.by] || v.by)) + " · " + day(v.at) + " · " + v.text.length + " caractères";
+    if (showDiff && prev) {
+      // A touch-up reads well word by word; a text written again does not: then the two versions go side by side.
+      var d = changes(prev.text, v.text), same = 0;
+      (d || []).forEach(function (p) { if (!p[0]) same += p[1].replace(/\s/g, "").length; });
+      if (d && same >= 0.5 * v.text.replace(/\s/g, "").length) {
+        d.forEach(function (p) { box.appendChild(p[0] ? el(p[0], "", p[1]) : document.createTextNode(p[1])); });
+        $("vinfo").textContent = info + " · comparée à la version " + prev.n + " : en vert ce qui est ajouté, barré ce qui est retiré.";
+        return;
+      }
+      box.className = "txt two";
+      [prev, v].forEach(function (x) { var c = el("div"); c.appendChild(el("small", "", "Version " + x.n + " · " + (x.by === "toi" ? "la tienne" : WHO[x.by] || x.by))); c.appendChild(document.createTextNode(x.text)); box.appendChild(c); });
+      $("vinfo").textContent = info + " · presque tout a changé depuis la version " + prev.n + " : les deux sont côte à côte.";
+      return;
+    }
+    $("vinfo").textContent = info;
+    // The annotated passages of this version, numbered as in the list; two that overlap: the first one is marked.
+    var marks = [], no = 0;
+    shownNotes(t).forEach(function (n) {
+      if (n.kind !== "annotation") return;
+      no++;
+      if (n.v !== v.n || !n.quote || !showMarks) return;
+      var at = typeof n.start === "number" && v.text.substr(n.start, n.quote.length) === n.quote ? n.start : v.text.indexOf(n.quote);
+      if (at >= 0) marks.push({ at: at, end: at + n.quote.length, no: no, id: n.id });
+    });
+    marks.sort(function (a, b) { return a.at - b.at; });
+    var pos = 0;
+    marks.forEach(function (m) {
+      if (m.at < pos) return;
+      box.appendChild(document.createTextNode(v.text.slice(pos, m.at)));
+      var k = el("mark", m.id === hi ? "hi" : "", v.text.slice(m.at, m.end)); k.setAttribute("data-n", m.no); k.setAttribute("data-id", m.id);
+      k.onclick = function () { hi = m.id; drawText(); drawNotes(); var x = document.querySelector('.n[data-id="' + m.id + '"]'); if (x) x.scrollIntoView({ block: "nearest" }); };
+      box.appendChild(k); pos = m.end;
+    });
+    box.appendChild(document.createTextNode(v.text.slice(pos)));
+  }
+  function drawNotes() {
+    var t = text(), l = $("nlist"); if (!t) return;
+    l.textContent = "";
+    var ns = shownNotes(t), no = 0;
+    $("nh").textContent = "Annotations et décisions" + (ns.length ? " (" + ns.length + ")" : "");
+    if (!ns.length) l.appendChild(el("p", "eg", "Rien encore. Sélectionne un passage du texte puis écris ta remarque, ou annote le texte entier."));
+    ns.forEach(function (n) {
+      var b = el("div", "n" + (n.v !== ver ? " else" : "") + (n.id === hi ? " hi" : "")), h = el("header");
+      b.setAttribute("data-id", n.id);
+      if (n.kind === "annotation") { no++; h.appendChild(el("span", "no", String(no))); }
+      h.appendChild(el("b", "", KIND[n.kind] || n.kind));
+      h.appendChild(document.createTextNode(" · v" + n.v + " · " + day(n.at)));
+      var s = el("span", "st" + (n.wait || n.state !== "fait" ? " todo" : ""), n.wait ? "envoyée, pas encore relevée" : n.state);
+      if (n.kind === "annotation" || n.kind === "reecrire" || n.wait) h.appendChild(s);
+      b.appendChild(h);
+      if (n.quote) b.appendChild(el("q", "", n.quote));
+      if (n.kind === "version") b.appendChild(document.createTextNode("Version " + (versionOf(t, n) || "?") + " enregistrée (" + n.text.length + " caractères)."));
+      else if (n.text) b.appendChild(document.createTextNode(n.text));
+      (n.replies || []).forEach(function (r) { b.appendChild(el("div", "re", "↳ " + r.by + " : " + r.text)); });
+      if (n.kind === "annotation" && n.quote) { b.setAttribute("data-m", "1"); b.onclick = function () { hi = n.id; if (n.v !== ver) { ver = n.v; drawAll(); } else { drawText(); drawNotes(); } var m = document.querySelector('mark[data-id="' + n.id + '"]'); if (m) m.scrollIntoView({ block: "center" }); }; }
+      l.appendChild(b);
+    });
+  }
+  function versionOf(t, n) { var v = t.versions.filter(function (x) { return x.by === "toi" && x.text === n.text; })[0]; return v ? v.n : n.wait ? "à venir" : ""; }
+  function drawHead() {
+    var t = text(); if (!t) return;
+    $("title").textContent = t.title;
+    var m = $("meta"); m.textContent = "";
+    [["Pour", t.for], ["Langue", t.lang], ["État", t.state]].forEach(function (p) { if (!p[1]) return; var s = el("span"); s.appendChild(document.createTextNode(p[0] + " : ")); s.appendChild(el("b", "", p[1])); m.appendChild(s); });
+    var vs = $("vers"); vs.textContent = "";
+    t.versions.forEach(function (v) {
+      var b = el("button", "chip" + (v.n === ver ? " on" : ""), "v" + v.n + " "); b.appendChild(el("small", "", v.by === "toi" ? "toi" : (WHO[v.by] || v.by)));
+      b.onclick = function () { ver = v.n; hi = null; clearSel(); drawAll(); }; vs.appendChild(b);
+    });
+    var v = version(t);
+    $("diff").disabled = !t.versions.some(function (x) { return x.n === (v.from || v.n - 1); });
+    $("diff").classList.toggle("on", showDiff && !$("diff").disabled);
+    $("marks").textContent = showMarks ? "Masquer les annotations" : "Montrer les annotations";
+    $("keep").disabled = t.state === "retenu" && t.versions.length === ver;
+  }
+  function drawAll() { drawHead(); drawText(); drawNotes(); drawList(); }
+  function open(id) {
+    var t = data.texts.filter(function (x) { return x.id === id; })[0]; if (!t) return;
+    if (editing) stopEdit();
+    cur = id; ver = t.versions[t.versions.length - 1].n; hi = null; clearSel();
+    try { history.replaceState(null, "", "#" + id); } catch (e) { /* file: */ }
+    drawAll();
+  }
+  $("diff").onclick = function () { showDiff = !showDiff; drawAll(); };
+  $("marks").onclick = function () { showMarks = !showMarks; drawAll(); };
+
+  // ---------- A passage chosen in the text ----------
+  function clearSel() { sel = null; $("onq").hidden = true; $("send").textContent = "Annoter"; }
+  function readSel() {
+    if (editing || showDiff) return;
+    var s = window.getSelection(), box = $("txt");
+    if (!s || s.isCollapsed || !s.rangeCount) return;
+    var r = s.getRangeAt(0);
+    if (!box.contains(r.startContainer) || !box.contains(r.endContainer)) return;
+    var before = document.createRange(); before.selectNodeContents(box); before.setEnd(r.startContainer, r.startOffset);
+    var quote = r.toString(), start = before.toString().length, lead = quote.length - quote.replace(/^\s+/, "").length;
+    quote = quote.trim(); if (!quote) return;
+    sel = { quote: quote.slice(0, 600), start: start + lead };
+    var o = $("onq"); o.textContent = "Sur le passage : « " + (sel.quote.length > 140 ? sel.quote.slice(0, 140) + "…" : sel.quote) + " »";
+    var x = el("button", "", "tout le texte"); x.onclick = clearSel; o.appendChild(x); o.hidden = false;
+    $("send").textContent = "Annoter ce passage";
+  }
+  document.addEventListener("selectionchange", function () { clearTimeout(readSel.t); readSel.t = setTimeout(readSel, 250); });
+
+  // ---------- Writing ----------
+  function post(body, msg, done) {
+    msg.className = "eg"; msg.textContent = "Envoi…";
+    fetch("textes/note", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) {
+        var p = pending(); p.push({ id: j.id, at: j.at, ref: body.ref, v: body.v, kind: body.kind, quote: body.quote || "", start: body.start, text: body.text || "", state: "à faire", replies: [] }); setPending(p);
+        msg.textContent = "Envoyé. La machine le relève dans les 5 minutes."; done(); drawAll();
+      })
+      .catch(function (e) { msg.className = "eg bad"; msg.textContent = "Pas envoyé (" + e.message + "). Ton texte est resté ici : réessaie."; });
+  }
+  $("send").onclick = function () {
+    var t = text(), v = $("note").value.trim(); if (!t || !v) { $("note").focus(); return; }
+    var body = { ref: t.id, v: ver, kind: "annotation", text: v };
+    if (sel) { body.quote = sel.quote; body.start = sel.start; }
+    post(body, $("nmsg"), function () { $("note").value = ""; clearSel(); });
+  };
+  $("redo").onclick = function () {
+    var t = text(); if (!t) return;
+    var why = $("note").value.trim();
+    if (!confirm("Demander à contenu de réécrire ce texte" + (why ? ", avec ta remarque en cours" : ", avec tes annotations") + " ?")) return;
+    post({ ref: t.id, v: ver, kind: "reecrire", text: why }, $("actmsg"), function () { $("note").value = ""; });
+  };
+  $("keep").onclick = function () {
+    var t = text(); if (!t) return;
+    if (!confirm("Retenir la version " + ver + " ? Rien n'est publié : le texte part ensuite chez l'agent qui tient l'endroit où il s'affiche.")) return;
+    post({ ref: t.id, v: ver, kind: "retenu", text: "" }, $("actmsg"), function () {});
+  };
+  function draftKey() { return "textes.draft." + cur; }
+  function stopEdit() { editing = false; $("edit").hidden = true; $("txt").hidden = false; $("eacts").hidden = true; $("acts").hidden = false; }
+  $("modify").onclick = function () {
+    var t = text(); if (!t) return;
+    var kept = null; try { kept = localStorage.getItem(draftKey()); } catch (e) { /* private mode */ }
+    editing = true; clearSel();
+    $("edit").value = kept != null ? kept : version(t).text;
+    $("emsg").className = "eg"; $("emsg").textContent = kept != null ? "Ton brouillon de la dernière fois a été repris." : "Tu pars de la version " + ver + ".";
+    $("edit").hidden = false; $("txt").hidden = true; $("eacts").hidden = false; $("acts").hidden = true; $("edit").focus();
+  };
+  $("edit").oninput = function () { try { localStorage.setItem(draftKey(), $("edit").value); } catch (e) { /* private mode */ } $("emsg").className = "eg"; $("emsg").textContent = $("edit").value.length + " / 20 000 caractères · brouillon gardé dans ce navigateur"; };
+  $("cancel").onclick = function () { if ($("edit").value !== version(text()).text && !confirm("Abandonner tes changements ?")) return; try { localStorage.removeItem(draftKey()); } catch (e) { /* private mode */ } stopEdit(); };
+  $("savev").onclick = function () {
+    var t = text(), v = $("edit").value.replace(/^\n+|\s+$/g, "");
+    if (!v) return; if (v.length > 20000) { $("emsg").className = "eg bad"; $("emsg").textContent = "20 000 caractères au plus."; return; }
+    if (v === version(t).text) { $("emsg").textContent = "Rien n'a changé."; return; }
+    post({ ref: t.id, v: ver, kind: "version", text: v }, $("emsg"), function () { try { localStorage.removeItem(draftKey()); } catch (e) { /* private mode */ } stopEdit(); $("actmsg").textContent = "Ta version est envoyée ; elle apparaîtra ici comme une nouvelle version dans les 5 minutes."; });
+  };
+
+  // ---------- Loading ----------
+  function load(first) {
+    fetch("textes/index.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+      data = d;
+      var age = (Date.now() - new Date(d.made)) / 3600000, m = $("made");
+      m.textContent = "Textes · à jour du " + day(d.made); m.className = "r" + (age > 48 ? " old" : "");
+      if (!d.texts.length) { $("cols").hidden = true; $("empty").hidden = false; $("empty").textContent = "Aucun texte proposé pour l'instant. Ceux de l'agent contenu arriveront ici dès qu'il en déposera un."; return; }
+      $("cols").hidden = false; $("empty").hidden = true;
+      var want = decodeURIComponent(location.hash.slice(1));
+      if (first || !text()) open(d.texts.some(function (t) { return t.id === want; }) ? want : d.texts[0].id);
+      else { var t = text(); if (!t.versions.some(function (v) { return v.n === ver; })) ver = t.versions[t.versions.length - 1].n; drawAll(); }
+    }).catch(function (e) { if (first) { $("cols").hidden = true; $("empty").hidden = false; $("empty").textContent = "Les textes n'ont pas pu être lus (" + e.message + ")."; } });
+  }
+  load(true);
+  setInterval(function () { if (!document.hidden && !editing && !$("note").value && !sel) load(false); }, 120000);
+  window.addEventListener("hashchange", function () { var id = decodeURIComponent(location.hash.slice(1)); if (id && id !== cur) open(id); });
+  $BAR_JS
+})();
+</script>
+</body></html>
