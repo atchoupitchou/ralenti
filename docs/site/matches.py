@@ -874,6 +874,10 @@ h1 a.tl { color: inherit; text-decoration: underline; text-decoration-color: col
 h1 a.tl:hover { text-decoration-color: var(--accent-line); }
 .rd .r.me { background: color-mix(in srgb, var(--ink) 7.84%, transparent); border-radius: 6px; }
 .cta ~ .rd { margin-top: 2.6rem; }
+.cta.invit { margin: 1rem 0 0; display: flex; align-items: center; gap: .9rem 1.2rem; flex-wrap: wrap; }
+.cta.invit .it { flex: 1 1 18rem; display: flex; flex-direction: column; gap: .25rem; }
+.cta.invit .it b { font-size: 1.05rem; }
+.cta.invit .btn { white-space: nowrap; }
 .rd .more { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin: 1rem 0 0; }
 .rd .more a { color: var(--accent-ink); font-weight: 600; text-decoration: none; } .rd .more a:hover { text-decoration: underline; }
 """
@@ -1385,7 +1389,19 @@ def round_box(m: dict, league: str, neighbours: list[dict], current: list[dict])
             links.append(f'<a href="{P()}/match/{league}/#{anchor(round_label(current[0]))}">{e(label)}'
                          f' · {state_word(started)} {date_span(current)} →</a>')
     links.append(f'<a href="{P()}/match/{league}/">{e("Tous les résumés " + de(the) if L == "fr" else T("all_of", the=the))} →</a>')
-    return (f'<section class="rd"><div class="rh"><h2>{e(round_heading(m))}</h2><span>{round_stats(gs, versions=False)}{tz_label()}</span></div>'
+    stats = round_stats(gs, versions=False)
+    # Its round still under way: the whole round's days, the games played of those it counts, their goals (UX, 29 Dec
+    # 2026: « 27 – 30 déc. · 7 matchs joués sur 12 · 18 buts »). Once every game is played, the usual line.
+    if current and round_label(current[0]) == round_label(m) and not is_night(m):
+        done = [c for c in current if c["status"] not in ("SCHEDULED", "TIMED", "POSTPONED")]
+        if 0 < len(done) < len(current):
+            n_goals = sum(goals(c) for c in done)
+            if L == "fr":
+                of = f"{len(done)} match{'s' if len(done) > 1 else ''} joué{'s' if len(done) > 1 else ''} sur {len(current)}"
+                stats = " · ".join([date_span(current), of, f"{n_goals} but{'s' if n_goals > 1 else ''}"])
+            else:
+                stats = " · ".join([date_span(current), T("played_of", p=len(done), n=len(current)), plural("n_goals", n_goals)])
+    return (f'<section class="rd"><div class="rh"><h2>{e(round_heading(m))}</h2><span>{stats}{tz_label()}</span></div>'
             f'{hl}<div class="g">{"".join(lines)}</div><p class="more">{"".join(links)}</p></section>')
 
 
@@ -1518,6 +1534,20 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
         checked_p = T("checked", date=long_date(checked_on)) if checked_on else ""
         cta, h1 = e(T("cta_match", the=the)), e(T("h1", name=name))
         all_v, disc = T("all_versions", n=len(vids)), T("discover")
+    # The invitation, right under the video (the content agent's proposal 01; the user, 29 Dec 2026: « Oui, essayer de
+    # grouper avec une mise à jour d'ici demain ou au 31. »): it opens /web/, which shows the latest highlights with
+    # nothing to install. French pages without a version that plays in France say what Ralenti would show there;
+    # the other languages know the reader's country in the script only, and keep the one text.
+    if fr and not any(plays_here(v) for v in vids):
+        inv = ("D’autres résumés passent chez toi.", "Ralenti te montre ceux que tu peux regarder sans VPN. Gratuit, sans compte.",
+               "Voir les résumés visibles ici")
+    elif fr:
+        inv = ("Envie d’en voir d’autres ?", "Ralenti rassemble les résumés officiels et te montre ceux qui passent dans ton pays. "
+               "Gratuit, sans compte.", "Voir les derniers résumés")
+    else:
+        inv = (T("invite_h"), T("invite_p"), T("invite_btn"))
+    invite = (f'<div class="cta invit"><div class="it"><b>{e(inv[0])}</b><span>{e(inv[1])}</span></div>'
+              f'<a class="btn" href="/web/">{e(inv[2])}</a></div>')
     linked = e(name) if fight else f'{team_link(league, m[first])}{" @ " if at else " – "}{team_link(league, m[second])}'
     h1 = h1.replace(e(name), linked, 1) if e(name) in h1 else h1
     body = f"""{crumbs_nav(crumbs)}
@@ -1527,13 +1557,13 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
 {f'<p class="res">{e(mma_result(fight["bout"], long=True))}</p>' if fight and mma_result(fight["bout"], long=True) else ''}
 <p class="sub">{when_line if fight else f"{e(lname)} · {when_line}"}</p>
 {here_html}
+{invite}
 {mma_facts(m) if fight else facts(m, league, nxt or {})}
 <h2>{all_v}</h2>
 <p>{summary(m, e(name))}</p>
 <table><thead><tr>{head}</tr></thead>
 <tbody>{''.join(rows)}</tbody></table>
 {f'<p class="muted" style="margin-top:.8rem;font-size:.85rem">{checked_p}</p>' if checked_p else ''}
-<div class="cta"><span>{cta}</span><a class="btn" href="{home_url()}">{disc}</a></div>
 <style>{LEAGUE_CSS}{ROUND_CSS}{MMA_CSS if fight else ""}</style>
 {mma_night_box(league, fight["night"], me=fight["bout"]) if fight else
  ('<div class="nba">' + round_box(m, league, neighbours, current or []) + "</div>") if league == "nba" else
@@ -2021,12 +2051,30 @@ def round_names(g: dict, d: datetime) -> list[str]:
     return title_names(full, short, d)
 
 
-def latest_meta(lname: str, the: str, rounds: list[str], title: str, description: str) -> tuple[str, str]:
+def latest_meta(lname: str, the: str, rounds: list[str], title: str, description: str,
+                live: list[str] | None = None) -> tuple[str, str]:
     """A league page's title and description with its last round played ([rounds]: its names, see round_names);
-    the plain ones, [title] and [description], while nothing has been played."""
-    if not rounds:
+    the plain ones, [title] and [description], while nothing has been played. While a round is under way the title
+    names it ([live], see live_names): « Derniers résumés du Championship · J23 en cours · Ralenti » (UX, 29 Dec
+    2026); the description keeps the last round played."""
+    if not rounds and not live:
         return title, TITLE.description(L, [], description)
-    return TITLE.title(L, title_head(lname, the), rounds), TITLE.description(L, rounds, description)
+    return TITLE.title(L, title_head(lname, the), live or rounds), TITLE.description(L, rounds, description)
+
+
+def live_names(current: list[dict]) -> list[str]:
+    """The names, for a title, of a league's round under way: « J23 en cours », « Matchday 23 under way », then the
+    round alone. Empty for a round not begun, a cup's round or a night: their titles keep the last round played."""
+    if not current or is_night(current[0]) or all(c["status"] in ("SCHEDULED", "TIMED", "POSTPONED") for c in current):
+        return []
+    r = current[0].get("round") or {}
+    md = r.get("md") or current[0].get("matchday")
+    if not md or r.get("stage") not in (None, "REGULAR_SEASON", "LEAGUE_STAGE"):
+        return []
+    if L == "fr":
+        return [f"J{md} en cours", f"J{md}"]
+    full, short, gap = T("matchday", n=md), T("md_short", n=md), "" if L in ("ja", "zh-hant") else " "
+    return list(dict.fromkeys([f"{full}{gap}{T('under_way')}", f"{short}{gap}{T('under_way')}", full, short]))
 
 
 def league_desc(league: str) -> str:
@@ -2556,7 +2604,8 @@ def league_page(league: str, games: list[dict], current: list[dict] | None = Non
     last = last_round(games, [*current, *(schedule or [])])
     # The link's picture: the round on top's game not to miss, then its other games, then the earlier rounds'.
     picture = page_picture([g for gs in strip.values() for g in (must_see(gs), *gs)] + current, league)
-    return page(*latest_meta(lname, the, round_names(*last) if last else [], title, desc), url, body, ld, image=picture)
+    return page(*latest_meta(lname, the, round_names(*last) if last else [], title, desc, live_names(current)),
+                url, body, ld, image=picture)
 
 
 CUP_STAGES = ["PRELIMINARY", *(f"ROUND_{n}" for n in range(1, 15)), "LAST_64", "LAST_32", "LAST_16", "QUARTER_FINALS",
