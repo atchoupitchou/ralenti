@@ -39,7 +39,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-from . import catalog, cups, lnb, mma, nhl as nhl_pages, proleague, rugby
+from . import catalog, cups, lnb, lnr, mma, nhl as nhl_pages, proleague, rugby
 from .matches import EXT_PAGES, ensure_schema, team_key
 
 log = logging.getLogger(__name__)
@@ -734,7 +734,9 @@ def fetch(db: sqlite3.Connection, now: int | None = None) -> int:
     stored = 0
     for league, job in jobs.items():
         last = db.execute("SELECT v FROM meta WHERE k=?", (f"ext_fetched:{league}",)).fetchone()
-        if last and now - int(last[0]) < EVERY.get(league, FETCH_EVERY):
+        # The LNR's hours read since the calendar's last reading (lnr.py) are not kept waiting a day
+        fresh = league == "top14" and last and lnr.read_at() > int(last[0])
+        if last and now - int(last[0]) < EVERY.get(league, FETCH_EVERY) and not fresh:
             continue
         try:
             games = job()

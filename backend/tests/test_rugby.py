@@ -234,3 +234,18 @@ def test_a_top_14_game_takes_the_lnr_hour_when_it_was_read(monkeypatch):
     assert got["20260906-AB-RCT"][1] == at(2026, 9, 6, 19, 5) and got["20260906-AB-RCT"][9] is None  # the day too: Sunday, not the round's first day
     assert got["20260904-SF-USAP"][9] == {"day": True}  # two months from Wikipedia's day: not this game's hour
     assert len(got) == 182 and sum(1 for g in got.values() if g[9] is None) == 1
+
+
+def test_hours_read_after_the_calendar_are_taken_at_the_next_run_not_a_day_later(only_rugby):
+    from highlights import lnr
+    db, now = _db(), int(NOW.timestamp())
+    schedules.fetch(db, now)
+    assert db.execute("SELECT COUNT(*) FROM ext_matches WHERE league='top14' AND details IS NULL").fetchone()[0] == 0
+    lnr.write([{"id": 1, "md": 1, "sheet": "/x", "home": "Aviron Bayonnais", "away": "RC Toulon", "day": "2026-09-06",
+                "hour": "21:05", "score": [27, 26]}], now + 600)
+    schedules.fetch(db, now + 900)
+    assert db.execute("SELECT kickoff, details FROM ext_matches WHERE id='top14:20260906-AB-RCT'").fetchone() == (at(2026, 9, 6, 19, 5), None)
+    assert db.execute("SELECT COUNT(*) FROM ext_matches WHERE league='top14'").fetchone()[0] == 182  # the row of the round's first day is gone
+    before = len(only_rugby)
+    schedules.fetch(db, now + 1800)  # read once: the day's rhythm is back
+    assert len(only_rugby) == before

@@ -83,6 +83,11 @@ def stored() -> list[dict]:
     return json.loads(STORED.read_text())["games"] if STORED.exists() else []
 
 
+def read_at() -> int:
+    """When the kept games were last read on the site (0: never)."""
+    return json.loads(STORED.read_text())["read"] if STORED.exists() else 0
+
+
 def hours() -> dict:
     """(home key, away key) -> the kick-off, for the games whose hour was read. A club receives another once a
     season in the Top 14's rounds; the final phase is not in this table (its sheets are in other pages)."""
