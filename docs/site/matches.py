@@ -1960,7 +1960,7 @@ details.nx .pg { padding: 0 1.1rem .8rem; } details.nx .eta { margin: 0 0 .7rem;
   .fr .bk { display: none; } .fc { flex-basis: 30%; }
   .cards { margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); scroll-padding-right: var(--gutter); }
   details.nx summary { gap: .25rem .7rem; } details.nx summary .more { margin-left: 0; }
-  .r { grid-template-columns: 2.4rem 1fr 2.6rem 1fr 2.2rem; gap: .35rem; font-size: .88rem; } .r.st { grid-template-columns: 2.4rem 1fr 2.6rem 1fr fit-content(4.6rem); } details.old summary b { width: auto; } details.old summary .x { display: none; } }
+  .r { grid-template-columns: 2.4rem 1fr 2.6rem 1fr 2.2rem; gap: .35rem; font-size: .88rem; } .r.etat { grid-template-columns: 2.4rem 1fr 2.6rem 1fr fit-content(4.6rem); } details.old summary b { width: auto; } details.old summary .x { display: none; } }
 """
 LEAGUE_CSS += NBA.CSS  # the sigles, the wider score column, the tabs, the standings
 
@@ -2231,10 +2231,11 @@ def row(league: str, g: dict) -> str:
         state = f"reporté au {day_mon(d)}" if L == "fr" else T("postponed_to", date=day_mon(d))
     if state is None:
         return f'<div class="r nv" data-t="{tkeys(g)}"{cup_attr(g)}>{inner}<span class="v"></span></div>'
-    # « st »: a word in the last column, which is as wide as « 4 v. » on a phone (« demnächst » ran out of the box)
+    # « etat »: a word in the last column, which is as wide as « 4 v. » on a phone (« demnächst » ran out of the
+    # box). Not « st », the NBA standings' grid (nba.py), which LEAGUE_CSS carries too (forge, 29 Dec 2026).
     if g.get("moved") and g.get("status") not in ("FINISHED", "IN_PLAY", "PAUSED"):  # put off: greyed in its round (the user, 27 Dec 2026)
-        return f'<div class="r nv st" data-t="{tkeys(g)}"{cup_attr(g)}>{inner}<span class="v">{state}</span></div>'
-    return f'<div class="r st" data-t="{tkeys(g)}"{cup_attr(g)}>{inner}<span class="v">{state}</span></div>'
+        return f'<div class="r nv etat" data-t="{tkeys(g)}"{cup_attr(g)}>{inner}<span class="v">{state}</span></div>'
+    return f'<div class="r etat" data-t="{tkeys(g)}"{cup_attr(g)}>{inner}<span class="v">{state}</span></div>'
 
 
 def cup_tiers(tie: dict) -> tuple[str, str]:
