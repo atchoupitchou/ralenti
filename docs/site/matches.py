@@ -1393,14 +1393,14 @@ def round_box(m: dict, league: str, neighbours: list[dict], current: list[dict])
     # Its round still under way: the whole round's days, the games played of those it counts, their goals (UX, 29 Dec
     # 2026: « 27 – 30 déc. · 7 matchs joués sur 12 · 18 buts »). Once every game is played, the usual line.
     if current and round_label(current[0]) == round_label(m) and not is_night(m):
-        done = [c for c in current if c["status"] not in ("SCHEDULED", "TIMED", "POSTPONED")]
-        if 0 < len(done) < len(current):
+        done, usual = under_way(current)
+        if 0 < len(done) < len(usual):
             n_goals = sum(goals(c) for c in done)
             if L == "fr":
-                of = f"{len(done)} match{'s' if len(done) > 1 else ''} joué{'s' if len(done) > 1 else ''} sur {len(current)}"
-                stats = " · ".join([date_span(current), of, f"{n_goals} but{'s' if n_goals > 1 else ''}"])
+                of = f"{len(done)} match{'s' if len(done) > 1 else ''} joué{'s' if len(done) > 1 else ''} sur {len(usual)}"
+                stats = " · ".join([date_span(usual), of, f"{n_goals} but{'s' if n_goals > 1 else ''}"])
             else:
-                stats = " · ".join([date_span(current), T("played_of", p=len(done), n=len(current)), plural("n_goals", n_goals)])
+                stats = " · ".join([date_span(usual), T("played_of", p=len(done), n=len(usual)), plural("n_goals", n_goals)])
     return (f'<section class="rd"><div class="rh"><h2>{e(round_heading(m))}</h2><span>{stats}{tz_label()}</span></div>'
             f'{hl}<div class="g">{"".join(lines)}</div><p class="more">{"".join(links)}</p></section>')
 
@@ -1797,6 +1797,13 @@ def with_schedule(games: list[dict], schedule: list[dict]) -> list[dict]:
     return sorted(games + extra, key=lambda g: g["date"], reverse=True)
 
 
+def under_way(current: list[dict]) -> tuple[list[dict], list[dict]]:
+    """A round's games played, and the games it counts: those put off far from the others are not of its days (the
+    league page's box leaves them out too: « 7 matchs », not 9, with two games moved to January)."""
+    usual = [c for c in current if not (c["status"] in ("SCHEDULED", "TIMED", "POSTPONED") and moved(c, current))]
+    return [c for c in usual if c["status"] not in ("SCHEDULED", "TIMED", "POSTPONED")], usual
+
+
 def moved(g: dict, gs: list[dict]) -> bool:
     """A game put off far from the rest of its round (more than four days after its usual day)."""
     ds = sorted(when(o["date"]) for o in gs)
@@ -2064,8 +2071,12 @@ def latest_meta(lname: str, the: str, rounds: list[str], title: str, description
 
 def live_names(current: list[dict]) -> list[str]:
     """The names, for a title, of a league's round under way: « J23 en cours », « Matchday 23 under way », then the
-    round alone. Empty for a round not begun, a cup's round or a night: their titles keep the last round played."""
-    if not current or is_night(current[0]) or all(c["status"] in ("SCHEDULED", "TIMED", "POSTPONED") for c in current):
+    round alone. Empty for a round not begun or played out, a cup's round or a night: their titles keep the last
+    round played."""
+    if not current or is_night(current[0]):
+        return []
+    done, usual = under_way(current)
+    if not 0 < len(done) < len(usual):  # not begun; or played out, and current only until its next day: no news for a title
         return []
     r = current[0].get("round") or {}
     md = r.get("md") or current[0].get("matchday")

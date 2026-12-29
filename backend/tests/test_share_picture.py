@@ -172,3 +172,21 @@ def test_a_round_played_after_the_latest_page_is_listed_closed_not_hidden():
         return dict(g(md, h, a, videos), round={"md": md, "night": True})
     nights = matches.with_schedule([night(22, "A", "B", [{"id": "x"}])], [night(22, "A", "B"), night(23, "C", "D")])
     assert not [x for x in nights if x["matchday"] == 23]
+
+
+def _cur(day, status, home="A", away="B", score=None):
+    return {"slug": f"2026-12-{day}-{home}-{away}".lower(), "date": f"2026-12-{day}T15:00:00Z" if day <= 31 else f"2027-01-{day - 31:02d}T15:00:00Z",
+            "status": status, "matchday": 16, "round": {"md": 16}, "home": {"key": home, "name": home, "slug": home.lower()},
+            "away": {"key": away, "name": away, "slug": away.lower()}, "score": score}
+
+
+def test_a_round_under_way_is_named_in_the_title_only_while_games_remain_and_without_those_put_off():
+    matches.set_lang("fr") if hasattr(matches, "set_lang") else setattr(matches, "L", "fr")
+    played = [_cur(27, "FINISHED", "A", "B", {"home": 2, "away": 1}), _cur(28, "FINISHED", "C", "D", {"home": 0, "away": 0})]
+    to_come = [_cur(30, "TIMED", "E", "F")]
+    put_off = [_cur(36, "POSTPONED", "G", "H")]  # 5 January: far from the round's days
+    done, usual = matches.under_way(played + to_come + put_off)
+    assert (len(done), len(usual)) == (2, 3)  # « 2 matchs joués sur 3 », as the hub's box counts
+    assert matches.live_names(played + to_come + put_off) == ["J16 en cours", "J16"]
+    assert matches.live_names(played + put_off) == []  # played out: current until its next day, no news for a title
+    assert matches.live_names(to_come) == [] and matches.live_names([]) == []
