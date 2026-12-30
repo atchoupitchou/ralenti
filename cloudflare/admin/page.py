@@ -85,20 +85,21 @@ def agent_of(*texts) -> str:
     return "orchestre"
 
 
-def answer(title: str, state: str, *context, to: str = "") -> str:
+def answer(title: str, state: str, *context, to: str = "", word: str = "") -> str:
     """The « Répondre » button of a subject (UX's mock-up, ux/maquettes/route-commentaires): it opens the panel, which
     shows the subject in full: its state and each (label, text) of the context. `to`: the agent the card names, so the
-    button says « Répondre à android » (the user, 30 Dec 2026, layout A)."""
+    button says « Répondre à android » (the user, 30 Dec 2026, layout A); `word`: its own word instead (« Voir la ligne »)."""
     ctx = "\n".join("%s\t%s" % (k, plain(v)) for k, v in context if plain(v or ""))
-    return ('<button class="rp" type="button" data-topic="%s" data-title="%s" data-state="%s" data-ctx="%s"%s>Répondre%s</button>'
-            % (topic(title), e(plain(title)), e(state), e(ctx), ' data-to="%s"' % e(to) if to else "", " à " + e(to) if to else ""))
+    word = word or "Répondre" + (" à " + to if to else "")
+    return ('<button class="rp" type="button" data-topic="%s" data-title="%s" data-state="%s" data-ctx="%s" data-word="%s">%s</button>'
+            % (topic(title), e(plain(title)), e(state), e(ctx), e(word), e(word)))
 
 
-def todo(agent: str, verb: str, title: str, act: str, more: str = "", order: int = 9, cls: str = "") -> str:
+def todo(agent: str, verb: str, title: str, act: str, more: str = "", order: int = 9, cls: str = "", q: str = "") -> str:  # q: « Q3@2026-12-29 », a question and its day
     """One card of « À toi »: the agent who asks, the verb (Décider, Arrêter un texte, Répondre, Regarder), what it is
     about, and the one gesture. The page's script writes the cards it finds in the browser's data the same way."""
     key = agent if agent in AGENTS else "autre"
-    return (f'<article class="card tc{" " + cls if cls else ""}" data-a="{e(agent)}" data-o="{order}"><span class="tc-a a-{AGENTS.index(key) if key in AGENTS else 9}">{e(agent)}</span>'
+    return (f'<article class="card tc{" " + cls if cls else ""}" data-a="{e(agent)}" data-o="{order}"{' data-q="%s" data-since="%s"' % (e(q.split("@")[0]), e(q.partition("@")[2])) if q else ""}><span class="tc-a a-{AGENTS.index(key) if key in AGENTS else 9}">{e(agent)}</span>'
             f'<div class="tc-b"><span class="tc-v">{e(verb)}</span><p class="tc-t">{title}</p>{more}</div><div class="tc-x">{act}</div></article>')
 
 
@@ -208,7 +209,8 @@ def decide(road: dict, today: dt.date) -> tuple:
         age = (today - d).days if d else None
         num = re.search(r"\(\*{0,2}([QS]\d{1,3})\*{0,2}\)", row.get("Sujet", ""))
         who = agent_of(row.get("Qui", ""), row.get("Détail", ""))  # the orchestrator's « Qui » column, else the first agent its detail names
-        items.append((age if age is not None else -1, subject_title(row), row.get("Ce qu'il faut", ""), row.get("Détail", ""), num.group(1) if num else "", who,
+        items.append((age if age is not None else -1, subject_title(row), row.get("Ce qu'il faut", ""), row.get("Détail", ""),
+                      (num.group(1) + ("@" + d.isoformat() if d else "")) if num else "", who,
                       answer(subject_title(row), "En attente de toi" + (" · depuis le " + day_s(d, False) if d else ""),
                              ("Le sujet", row.get("Sujet", "")), ("Ce qu’il faut", row.get("Ce qu'il faut", "")), ("Détail", row.get("Détail", "")), to=who)))
     items.sort(key=lambda x: -x[0])
@@ -222,8 +224,8 @@ def decide(road: dict, today: dt.date) -> tuple:
         hist = [x for x in (k["rest"], detail.replace("\\|", "|").strip()) if x]
         fold = (f'<details class="dc-h"><summary>Où en est-on</summary>{"<ul class=dc-f>%s</ul>" % facts if facts else ""}'
                 + "".join("<p>" + "<br>".join(md_inline(line) for line in x.split("\n")) + "</p>" for x in hist) + "</details>") if hist or facts else ""
-        head = f'{"<span class=dc-q>%s</span> " % num if num else ""}{e(plain(title))} {badge}'
-        return todo(who, "Décider", head, button, f'<p class="dc-ask">{md_inline(k["ask"])}</p>{advice}{fold}', 1, "dc")
+        head = f'{"<span class=dc-q>%s</span> " % num.split("@")[0] if num else ""}{e(plain(title))} {badge}'
+        return todo(who, "Décider", head, button, f'<p class="dc-ask">{md_inline(k["ask"])}</p>{advice}{fold}', 1, "dc", num)
     return "".join(card(i) for i in items), len(items)
 
 
@@ -236,8 +238,8 @@ def roadmap(road: dict, today: dt.date) -> tuple:
     for x in late:
         row, due = x["row"], dt.date.fromisoformat(x["due"])
         title, who = subject_title(row), agent_of(row.get("Qui", ""))
-        button = answer(title, f"En retard de {days_s((today - due).days)} · prévu {day_s(due)}", *context(row), to=who)
-        lh += todo(who, "Regarder", e(plain(title)), button,
+        button = answer(title, f"En retard de {days_s((today - due).days)} · prévu {day_s(due)}", *context(row), word="Voir la ligne")
+        lh += todo(who, "En retard", e(plain(title)), button,
                    f'<small class="tc-s"><b class="bad">{days_s((today - due).days)} de retard</b> · prévu {day_s(due)} · {e(plain(row.get("Qui", "")))} · Feuille de route</small>', 5)
     late_html = lh
     dated, undated, running = [], [], 0
@@ -1216,7 +1218,7 @@ button.more{width:100%;background:none;font:600 14px/1.3 inherit;font-family:inh
 .tf button:focus-visible,.tc-go:focus-visible{outline:2px solid #b9f100;outline-offset:2px}
 .tcs{display:grid;gap:10px;margin-top:12px}
 .tc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:13px 16px;margin:0}
-.tc.bad{border-color:#7a2b22}
+.tc[hidden]{display:none}.tc.bad{border-color:#7a2b22}
 .tc-a{font-size:12.5px;font-weight:700;line-height:1;padding:5px 9px;border-radius:6px;white-space:nowrap;align-self:start;margin-top:2px;background:#26322b;color:#e8efe9}
 .tc-a.a-0{background:#3a2f55;color:#e2d6ff}.tc-a.a-1{background:#1f3d4d;color:#c9ecff}.tc-a.a-2{background:#24452a;color:#c9f5cf}
 .tc-a.a-3{background:#17403f;color:#bff3ef}.tc-a.a-4{background:#4a3a12;color:#ffe3a1}.tc-a.a-5{background:#2c3531;color:#dfe8e2}
@@ -1431,12 +1433,15 @@ $ERRORS
   var box = document.getElementById("tcs"), tf = document.getElementById("tf"), none = document.getElementById("tnone");
   if (!box) return;
   var AG = $AGENTS, AS = { perimetre: "périmètre", scope: "périmètre", orchestrateur: "orchestre", main: "android" };
-  var only = "", src = { route: [], carnet: [], textes: [] }, WAIT = 72e5, WEEK = 6048e5;
+  var only = "", src = { route: [], carnet: [], textes: [] }, WAIT = 72e5;
   function store(k, v) {
     try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ }
     return null;
   }
-  var looked = store("atoi.vu") || {};  // per agent, when the user last opened its captures from here
+  var looked = store("atoi.vu") || {}, read = store("atoi.lu") || {};  // the captures opened from here, by mark; the answers read, by note
+  var NAMED = /(^|[^/\\w.-])(contenu|périmètre|perimetre|android|web|ux|orchestre|orchestrateur)(?![\\w-])/i;
+  function named(text) { var m = NAMED.exec(String(text || "")); return m ? who(m[2]) : "orchestre"; }  // who a note waits for
+  function asks(text) { return /\\?[\\s»"”)]*$/.test(String(text || "").split(String.fromCharCode(10)).join(" ")); }  // an answer that ends with a question
   function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
   function who(a) { a = String(a || "orchestre").toLowerCase(); return AS[a] || a; }
   function day(iso) { try { return new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }); } catch (e) { return ""; } }
@@ -1447,7 +1452,7 @@ $ERRORS
   function cut(text, k) { text = String(text || "").split(String.fromCharCode(10)).join(" ").replace(/ +/g, " ").trim(); return text.length > k ? text.slice(0, k - 1).trim() + "…" : text; }
   function card(c) {
     var x = el("article", "card tc" + (c.bad ? " bad" : "")), i = AG.indexOf(c.a), b = el("div", "tc-b"), act = el("div", "tc-x");
-    x.setAttribute("data-a", c.a); x.setAttribute("data-o", c.o); x.setAttribute("data-dyn", "1");
+    x.setAttribute("data-a", c.a); x.setAttribute("data-o", c.o); x.setAttribute("data-dyn", "1"); if (c.text) x.setAttribute("data-text", c.text);
     x.appendChild(el("span", "tc-a a-" + (i < 0 ? 9 : i), c.a));
     b.appendChild(el("span", "tc-v", c.v)); b.appendChild(el("p", "tc-t", c.t));
     if (c.q) b.appendChild(el("p", "tc-q", c.q));
@@ -1461,7 +1466,20 @@ $ERRORS
   function draw() {
     [].slice.call(box.querySelectorAll("[data-dyn]")).forEach(function (x) { x.remove(); });
     src.textes.concat(src.route, src.carnet).forEach(function (c) { box.appendChild(card(c)); });
-    var cards = [].slice.call(box.children), count = {}, names = [];
+    // A decision that names a text of the « Textes » page is the same gesture as settling that text: one card, the text's,
+    // with the question's number first (UX).
+    var decs = [].slice.call(box.querySelectorAll("article.dc"));
+    decs.forEach(function (d) { d.removeAttribute("data-merged"); });
+    [].slice.call(box.querySelectorAll("article[data-text]")).forEach(function (x) {
+      var id = x.getAttribute("data-text"), d = decs.filter(function (d) { var b = d.querySelector("button.rp"); return !d.hasAttribute("data-merged") && b && b.getAttribute("data-ctx").indexOf(id) >= 0; })[0];
+      if (!d) return;
+      d.setAttribute("data-merged", "1"); x.setAttribute("data-o", 1);
+      var t = x.querySelector(".tc-t"), ask = d.querySelector(".dc-ask");
+      if (d.getAttribute("data-q")) t.textContent = d.getAttribute("data-q") + " · " + t.textContent;
+      if (ask) x.querySelector(".tc-b").insertBefore(el("p", "tc-q", ask.textContent), t.nextSibling);
+    });
+    decs.forEach(function (d) { d.hidden = d.hasAttribute("data-merged"); });
+    var cards = [].slice.call(box.children).filter(function (c) { return !c.hasAttribute("data-merged"); }), count = {}, names = [];
     cards.map(function (c, i) { return [c, i]; }).sort(function (a, b) { return (a[0].getAttribute("data-o") - b[0].getAttribute("data-o")) || a[1] - b[1]; })
       .forEach(function (x) { box.appendChild(x[0]); });
     cards.forEach(function (c) { var a = c.getAttribute("data-a"); if (!count[a]) names.push(a); count[a] = (count[a] || 0) + 1; });
@@ -1491,18 +1509,19 @@ $ERRORS
         if (n.read && !(n.replies || []).length && Date.now() - Date.parse(n.read) > WAIT && !asleep) asleep = n;
       });
       var open = function () { if (window.adminThread) window.adminThread(topic); };
-      if (fresh) out.push({ a: "orchestre", v: "Répondre", t: t.title || topic, q: cut(fresh.text, 220), go: "Répondre à orchestre", fn: open, o: 3 });
-      else if (asleep) out.push({ a: "orchestre", v: "Regarder", t: "Ta note du " + day(asleep.at) + " sur « " + (t.title || topic) + " » attend une réponse depuis " + span(asleep.read),
+      if (fresh) out.push({ a: "orchestre", v: asks(fresh.text) ? "Répondre" : "Lire la réponse", t: t.title || topic, q: cut(fresh.text, 220), go: asks(fresh.text) ? "Répondre à orchestre" : "Lire", fn: open, o: 3 });
+      else if (asleep) out.push({ a: named(asleep.text), v: "Regarder", t: "Ta note du " + day(asleep.at) + " sur « " + (t.title || topic) + " » attend une réponse depuis " + span(asleep.read),
         go: "Voir la note", fn: open, o: 4 });
     });
     src.route = out; draw();
   };
-  function notes(list, title, href, out) {  // the notes of the notebook or of the texts: an agent's answer to read, or none after two hours
+  function notes(list, title, href, out) {  // the notes of the notebook or of the texts: an agent's answer to read (gone once opened), or none after two hours
     list.forEach(function (n) {
       if (n.state === "fait" || (n.who && n.who !== "toi")) return;
       var rep = n.replies || [], last = rep[rep.length - 1], name = title(n); if (name == null) return;
-      if (last) out.push({ a: who(last.by), v: "Répondre", t: "Ta note du " + day(n.at) + " sur « " + name + " »", q: cut(last.text, 220), go: "Répondre à " + who(last.by), href: href(n), o: 3 });
-      else if (Date.now() - Date.parse(n.at) > WAIT) out.push({ a: "orchestre", v: "Regarder", t: "Ta note du " + day(n.at) + " sur « " + name + " » attend une réponse depuis " + span(n.at),
+      if (last && read[n.id] !== last.at) out.push({ a: who(last.by), v: asks(last.text) ? "Répondre" : "Lire la réponse", t: "Ta note du " + day(n.at) + " sur « " + name + " »", q: cut(last.text, 220),
+        go: asks(last.text) ? "Répondre à " + who(last.by) : "Lire", href: href(n), o: 3, fn: function () { read[n.id] = last.at; store("atoi.lu", read); } });
+      else if (!last && Date.now() - Date.parse(n.at) > WAIT) out.push({ a: named(n.text), v: "Regarder", t: "Ta note du " + day(n.at) + " sur « " + name + " » attend une réponse depuis " + span(n.at),
         go: "Voir la note", href: href(n), o: 4 });
     });
   }
@@ -1515,29 +1534,25 @@ $ERRORS
         var v = t.versions[t.versions.length - 1];
         out.push({ a: who(v && v.by !== "toi" ? v.by : "contenu"), v: "Arrêter un texte", t: t.title,
           s: (t.state === "réécrit" ? "Réécrit, version " + v.n : "Proposé") + (v ? " le " + day(v.at) : "") + (t["for"] ? " · pour : " + cut(t["for"], 90) : ""),
-          go: "Ouvrir le texte", p: true, href: "#lire-textes/" + encodeURIComponent(t.id), o: 2 });
+          go: "Ouvrir le texte", p: true, href: "#lire-textes/" + encodeURIComponent(t.id), o: 2, text: t.id });
       });
       notes(d.notes || [], function (n) { return by[n.ref] ? by[n.ref].title : null; }, function (n) { return "#lire-textes/" + encodeURIComponent(n.ref); }, out);
       src.textes = out; draw();
     }).catch(function () { /* the list keeps what it had */ });
     fetch("carnet/index.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
-      var out = [], by = {}, lots = {}, names = [];
+      // A capture is a gesture only when it comes with an open question (its mark names « Q3 ») or when a card of the
+      // list cites its mark; the others stay in « Lire › Captures », with no card (UX). Gone once opened from here.
+      var out = [], by = {}, open = {}, lines = [].slice.call(box.querySelectorAll("article:not([data-dyn]) button.rp")).map(function (b) { return b.getAttribute("data-ctx") || ""; }).join(" ");
+      [].slice.call(box.querySelectorAll("article[data-q]")).forEach(function (x) { open[x.getAttribute("data-q")] = x.getAttribute("data-since") || "0"; });  // a number is used again: the question's day counts
       (d.marks || []).forEach(function (m) {
         by[m.id] = m;
-        m.shots.forEach(function (s) {
-          var a = who(s.by), t = Date.parse(s.at);
-          if (a === "toi" || !(Date.now() - t < WEEK) || t <= Date.parse(looked[a] || 0)) return;
-          if (!lots[a]) { lots[a] = { n: 0, at: 0 }; names.push(a); }
-          lots[a].n++; if (t > lots[a].at) { lots[a].at = t; lots[a].mark = m; lots[a].shot = s; }
-        });
+        var q = /(^|[^A-Za-z0-9])([QS][0-9]{1,3})(?![A-Za-z0-9])/.exec(m.name), s = m.shots[m.shots.length - 1];
+        if (!s || who(s.by) === "toi" || !((q && open[q[2]] && s.at.slice(0, 10) >= open[q[2]]) || lines.indexOf(m.id) >= 0) || looked[m.id] === s.id) return;
+        out.push({ a: who(s.by), v: "Regarder", t: (m.shots.length === 1 ? "1 capture : " : m.shots.length + " captures : ") + m.name, s: "Déposée le " + day(s.at),
+          go: m.shots.length === 1 ? "Voir la capture" : "Voir les captures", href: "#lire-captures/" + m.id + "/" + s.id, o: 4,
+          fn: function () { looked[m.id] = s.id; store("atoi.vu", looked); } });
       });
       notes(d.notes || [], function (n) { return by[n.mark] ? by[n.mark].name : null; }, function (n) { return "#lire-captures/" + n.mark + (n.shot ? "/" + n.shot : ""); }, out);
-      names.forEach(function (a) {
-        var l = lots[a];
-        out.push({ a: a, v: "Regarder", t: l.n === 1 ? "1 capture : " + l.mark.name : l.n + " captures, la dernière : " + l.mark.name, s: "Déposée" + (l.n > 1 ? "s" : "") + " depuis le " + day(Date.now() - WEEK > Date.parse(looked[a] || 0) ? Date.now() - WEEK : looked[a]),
-          go: l.n === 1 ? "Voir la capture" : "Voir les captures", href: "#lire-captures/" + l.mark.id + "/" + l.shot.id, o: 4,
-          fn: function () { looked[a] = new Date().toISOString(); store("atoi.vu", looked); src.carnet = src.carnet.filter(function (c) { return !(c.a === a && c.v === "Regarder" && c.fn); }); draw(); } });
-      });
       src.carnet = out; draw();
     }).catch(function () { /* the list keeps what it had */ });
   }
@@ -1633,7 +1648,7 @@ $ERRORS
     var topic = b.getAttribute("data-topic"), list = notes(topic), k = fresh(topic), total = list.length;
     list.forEach(function (n) { total += (n.replies || []).length; });
     var last = list[list.length - 1], cls = "rp";
-    if (!list.length) b.textContent = "Répondre" + (b.getAttribute("data-to") ? " à " + b.getAttribute("data-to") : "");
+    if (!list.length) b.textContent = b.getAttribute("data-word") || "Répondre";
     else if (k) { b.textContent = k + (k > 1 ? " réponses" : " réponse"); cls += " new"; }
     else {
       // a note the orchestrator has and did not answer: the card says so, so that the eye finds it (UX, 24 Dec 2026)
