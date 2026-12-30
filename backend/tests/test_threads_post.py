@@ -166,3 +166,20 @@ def test_a_game_no_version_of_which_plays_in_france_waits_eight_hours(tmp_path, 
     sent.clear()
     assert run(tmp_path, monkeypatch, answers, {"posted": {}}, here=0, ago=9)["posted"]
     assert "2 versions, aucune visible en France pour l'instant." in sent[0]
+
+
+def test_an_nba_game_waits_for_beins_video_and_links_its_page(monkeypatch):
+    """The user, 31 Dec 2026: « il faut faire pointer les posts NBA vers les pages de match. Et même attendre
+    l'arrivée du résumé sur BeIN pour envoyer le post sur Threads. »"""
+    monkeypatch.setattr(tp, "nba_qualified", lambda: set())
+    day = datetime(2026, 12, 30, 1, 0, tzinfo=timezone.utc)
+
+    def game(i, away, srcs):
+        return {"id": i, "league": "nba", "home": "Spurs", "away": away, "teams": ["SAS", "XXX"],
+                "date": day.timestamp() + 9000, "kickoff": day.timestamp(), "videos": [{"src": s, "id": s} for s in srcs]}
+    feed = {"sources": {}, "matches": [game("nba-1", "Heat", ["nbabrasil", "nbaextra"]), game("nba-2", "Nets", ["nba"]),
+                                       game("nba-3", "Bulls", ["nbaextra"])]}
+    pages = [{"league": "nba", "home": "Spurs", "away": a, "kickoff": "2026-12-30T01:00:00Z",
+              "url": f"https://ralenti.app/match/nba/2026-12-29-spurs-{a.lower()}/"} for a in ("Heat", "Nets")]
+    out = tp.nba_posts(feed, pages)
+    assert [(p["slug"], p["url"]) for p in out] == [("nba-1", "https://ralenti.app/match/nba/2026-12-29-spurs-heat/")]
