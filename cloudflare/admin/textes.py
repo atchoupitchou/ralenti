@@ -154,9 +154,8 @@ def index_of(store: dict) -> dict:
 
 
 def page_html() -> str:
-    import bar
-    return ((HERE / "textes.html").read_text(encoding="utf-8").replace("$BAR_CSS", bar.CSS).replace("$BAR_JS", bar.BADGES_JS)
-            .replace("$BAR", bar.html("textes", "carnet", "textes")))
+    """textes.html, as it is: the admin's home shows it in a frame, under its own bar."""
+    return (HERE / "textes.html").read_text(encoding="utf-8")
 
 
 def publish(store: dict, page: bool = False):

@@ -96,7 +96,7 @@ def render(c: dict) -> str:
         page_ = PAGE.replace("$DRAW_CSS", ".tabs{display:none}").replace("$DRAW_HTML", "").replace("$DRAW_JS", "")
     page_ = (page_.replace("$KEYS_TAB", KEYS_TAB if has_keys else "").replace("$KEYS_CSS", KEYS_CSS if has_keys else "")
              .replace("$KEYS_HTML", keys_html(c["keys"]) if has_keys else ""))
-    page_ = page_.replace("$BAR_CSS", bar.CSS).replace("$BAR", bar.html("schema", "rouages", "schema")).replace("</body>", "<script>" + bar.BADGES_JS + "</script></body>")
+    page_ = page_.replace("$BAR_CSS", bar.CSS).replace("$BAR", bar.html("schema", "coulisses", "schema")).replace("</body>", "<script>" + bar.BADGES_JS + "</script></body>")
     return (page_.replace("$ICONS", icons).replace("$MADE", e(c["made"])).replace("$BY", e(c["by"])).replace("$INTRO", e(c["intro"])).replace("$RISK", risk)
             .replace("$LANES", lanes).replace("$WORKSHOP", workshop).replace("$FLOWS", flows).replace("$NAV", nav)
             .replace("$GROUPS", groups).replace("$GAPS_N", str(len(c["gaps"]))).replace("$GAPS", gaps).replace("$TOTAL", str(total)))
