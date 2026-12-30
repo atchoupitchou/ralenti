@@ -6,6 +6,14 @@
      dans un volet spécifique de l'admin »). A static page: it reads textes/index.json from the same private bucket,
      behind the same door, and writes through POST textes/note. Sent by textes.py (« textes publier »); it holds no data.
      Every text is written as text, never as HTML. -->
+<!-- Shown inside the admin's home, in a frame of « Lire » (layout A, the user, 30 Dec 2026): opened alone, this address
+     leads there, with the same text; ?seul=1 keeps it alone (a trial). In the frame it takes the home's theme. -->
+<script>(function(){var q=location.search,root=document.documentElement,inn=/[?&]dans=1/.test(q)&&parent!==window;
+if(!inn){if(!/[?&]seul=1/.test(q))location.replace("./#lire-textes"+(location.hash.length>1?"/"+location.hash.slice(1):""));return}
+var t=null;try{t=localStorage.getItem("ralenti-theme")}catch(e){}
+if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";
+root.className="in "+t;
+addEventListener("storage",function(e){if(e.key==="ralenti-theme"&&(e.newValue==="light"||e.newValue==="dark"))root.className="in "+e.newValue})})();</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f7f5,#0d1511);--fg:light-dark(#0A1610,#eef2ee);--mut:light-dark(#56615a,#9aa69e);--card:light-dark(#fff,#16201b);--line:light-dark(#dfe3df,#26322b);--acc:light-dark(#4d6b00,#B6F000);--accbg:light-dark(#4d6b00,#B6F000);--accfg:light-dark(#fff,#0A1610);--red:light-dark(#a33,#ff8f8f);--hl:light-dark(#fff1a8,#5a4d00);--ins:light-dark(#d9f2c4,#1f4a18);--del:light-dark(#fbd5d5,#5a2020)}
 *{box-sizing:border-box;min-width:0}
@@ -65,11 +73,11 @@ button:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid va
 @media(min-width:701px){.go{bottom:22px}}
 .empty{padding:40px 16px;color:var(--mut);max-width:60ch}
 [hidden]{display:none!important}
-$BAR_CSS
-.nb.sys{background:var(--card)}.nb.sys .nb-t{background:var(--card)}
+html.in.light{color-scheme:light}html.in.dark{color-scheme:dark}html.in{--bg:light-dark(#FCFEFA,#0a1711)}
+html.in .top{border-bottom:0;padding-block:2px;background:none;font-size:13px}html.in .top b{display:none}
+html.in .go{bottom:16px}
 </style></head><body>
-<div class="top"><b>Ralenti · admin</b><span class="r" id="made"></span></div>
-$BAR
+<div class="top"><b>Ralenti · admin · Textes</b><span class="r" id="made"></span></div>
 <div class="cols" id="cols">
  <div class="side shut" id="side"><button class="fold" id="fold" aria-expanded="false"></button><div class="flt" id="flt"></div><h3>Textes proposés</h3><div id="list"></div></div>
  <div class="main" id="main">
@@ -108,6 +116,7 @@ $BAR
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
+  var IN = /(^| )in( |$)/.test(document.documentElement.className);  // in the home's frame
   var data = { texts: [], notes: [] }, cur = null, ver = 0, filter = "tous", showDiff = false, showMarks = true, sel = null, editing = false, hi = null;
   var STATES = ["proposé", "annoté", "à réécrire", "réécrit", "ta version", "retenu"], ALWAYS = { "proposé": 1, "à réécrire": 1, "retenu": 1 };
   var KIND = { annotation: "Annotation", version: "Ta version", reecrire: "À réécrire", retenu: "Retenu" };
@@ -260,6 +269,7 @@ $BAR
     if (editing) stopEdit();
     cur = id; ver = t.versions[t.versions.length - 1].n; hi = null; clearSel();
     try { history.replaceState(null, "", "#" + id); } catch (e) { /* file: */ }
+    if (IN) try { parent.adminFrame("textes", id); } catch (e) { /* the home's address stays */ }
     drawAll();
   }
   $("diff").onclick = function () { showDiff = !showDiff; drawAll(); };
@@ -344,6 +354,8 @@ $BAR
       if (!d.texts.length) { $("cols").hidden = true; $("empty").hidden = false; $("empty").textContent = "Aucun texte proposé pour l'instant. Ceux de l'agent contenu arriveront ici dès qu'il en déposera un."; return; }
       $("cols").hidden = false; $("empty").hidden = true;
       var want = decodeURIComponent(location.hash.slice(1));
+      // From « Lire », with no text asked for: the texts already settled first, the others wait in « À toi ».
+      if (first && IN && !want) { var kept = d.texts.filter(function (t) { return t.state === "retenu"; }); if (kept.length) { filter = "retenu"; want = kept[0].id; } }
       if (first || !text()) open(d.texts.some(function (t) { return t.id === want; }) ? want : d.texts[0].id);
       else { var t = text(); if (!t.versions.some(function (v) { return v.n === ver; })) ver = t.versions[t.versions.length - 1].n; drawAll(); }
     }).catch(function (e) { if (first) { $("cols").hidden = true; $("empty").hidden = false; $("empty").textContent = "Les textes n'ont pas pu être lus (" + e.message + ")."; } });
@@ -351,7 +363,6 @@ $BAR
   load(true);
   setInterval(function () { if (!document.hidden && !editing && !$("note").value && !sel) load(false); }, 120000);
   window.addEventListener("hashchange", function () { var id = decodeURIComponent(location.hash.slice(1)); if (id && id !== cur) open(id); });
-  $BAR_JS
 })();
 </script>
 </body></html>

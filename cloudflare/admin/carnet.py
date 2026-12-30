@@ -155,13 +155,8 @@ def index_of(store: dict) -> dict:
 
 
 def page_html() -> str:
-    """carnet.html with the admin's one bar (bar.py, beside the admin's other tools) written into it."""
-    for folder in (HERE, HOME / ".local/share/ralenti/admin/bin"):
-        if str(folder) not in sys.path:
-            sys.path.append(str(folder))
-    import bar
-    return ((HERE / "carnet.html").read_text(encoding="utf-8").replace("$BAR_CSS", bar.CSS).replace("$BAR_JS", bar.BADGES_JS)
-            .replace("$BAR", bar.html("carnet", "carnet", "captures")))
+    """carnet.html, as it is: the admin's home shows it in a frame, under its own bar."""
+    return (HERE / "carnet.html").read_text(encoding="utf-8")
 
 
 def publish(store: dict, page: bool = False):

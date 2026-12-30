@@ -1,10 +1,18 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Carnet · Ralenti admin</title>
+<title>Captures · Ralenti admin</title>
 <!-- The capture notebook of the private admin (UX's mock-up ux/maquettes/carnet, validated by the user on 22 Dec 2026).
      A static page: it reads carnet/index.json and the pictures from the same private bucket, behind the same door.
      Sent by carnet.py (« carnet publier »); it holds no data. -->
+<!-- Shown inside the admin's home, in a frame of « Lire » (layout A, the user, 30 Dec 2026): opened alone, this address
+     leads there, with the same capture; ?seul=1 keeps it alone (a trial). In the frame it takes the home's theme. -->
+<script>(function(){var q=location.search,root=document.documentElement,inn=/[?&]dans=1/.test(q)&&parent!==window;
+if(!inn){if(!/[?&]seul=1/.test(q))location.replace("./#lire-captures"+(location.hash.length>1?"/"+location.hash.slice(1):""));return}
+var t=null;try{t=localStorage.getItem("ralenti-theme")}catch(e){}
+if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";
+root.className="in "+t;
+addEventListener("storage",function(e){if(e.key==="ralenti-theme"&&(e.newValue==="light"||e.newValue==="dark"))root.className="in "+e.newValue})})();</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f7f5,#0d1511);--fg:light-dark(#0A1610,#eef2ee);--mut:light-dark(#56615a,#9aa69e);--card:light-dark(#fff,#16201b);--line:light-dark(#dfe3df,#26322b);--acc:light-dark(#4d6b00,#B6F000);--accbg:light-dark(#4d6b00,#B6F000);--accfg:light-dark(#fff,#0A1610);--red:light-dark(#a33,#ff8f8f)}
 *{box-sizing:border-box;min-width:0}
@@ -62,12 +70,11 @@ button:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid va
 .full{position:fixed;inset:0;z-index:9;background:#000e;display:grid;place-items:center;cursor:zoom-out}
 .full img{max-width:100vw;max-height:100vh;display:block}
 .empty{padding:40px 16px;color:var(--mut);max-width:60ch}
-$BAR_CSS
-.top{border-bottom:0}.nb.sys{background:var(--card)}.nb.sys .nb-t{background:var(--card)}
+html.in.light{color-scheme:light}html.in.dark{color-scheme:dark}html.in{--bg:light-dark(#FCFEFA,#0a1711)}
+html.in .top{border-bottom:0;padding-block:2px;background:none;font-size:13px}html.in .top b{display:none}
 @media(max-width:700px){.cols{min-height:0}}
 </style></head><body>
-<div class="top"><b>Ralenti · admin</b><span class="r" id="made"></span></div>
-$BAR
+<div class="top"><b>Ralenti · admin · Captures</b><span class="r" id="made"></span></div>
 <div class="cols" id="cols">
  <div class="side shut" id="side"><button class="fold" id="fold" aria-expanded="false"></button><div class="flt" id="flt"></div><h3>Repères</h3><div id="reps"></div></div>
  <div class="main">
@@ -90,6 +97,7 @@ $BAR
 (function () {
   var D = { marks: [], notes: [] }, ed = "Toutes", cur = null, ix = null, cmp = false, showPins = true, pinning = false, sel = null, draft = null, sending = false, fail = "";
   var $ = function (id) { return document.getElementById(id); };
+  var IN = /(^| )in( |$)/.test(document.documentElement.className), at = "";  // in the home's frame; the capture the address names
   var MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
   function el(tag, attrs) {
     var e = document.createElement(tag), k;
@@ -143,7 +151,9 @@ $BAR
     }
     if (ix == null || ix >= m.shots.length) ix = m.shots.length - 1;
     var s = m.shots[ix], prev = m.shots[ix - 1], notes = notesOf(m), here = notes.filter(function (n) { return n.shot === s.id; });
-    if (history.replaceState) history.replaceState(null, "", "#" + m.id + "/" + s.id);
+    at = m.id + "/" + s.id;
+    if (history.replaceState) history.replaceState(history.state, "", "#" + at);
+    if (IN) try { parent.adminFrame("captures", at); } catch (e) { /* the home's address stays */ }
     $("meta").textContent = "";
     [["b", m.name], [0, m.device], [0, m.edition], [0, "version ", s.version], [0, when(s.at, true)], [0, "par " + s.by]].forEach(function (p) {
       $("meta").appendChild(p[0] ? el("span", null, el("b", { text: p[1] })) : el("span", null, p[1], p[2] ? el("b", { text: p[2] }) : null));
@@ -239,6 +249,8 @@ $BAR
   }
   load(true);
   setInterval(function () { if (!document.hidden && !$("txt").value && !draft) load(false); }, 120000);
+  // The home asks for another capture (a card of « À toi », a link): the address changes under the page.
+  window.addEventListener("hashchange", function () { var h = decodeURIComponent(location.hash.slice(1)); if (h && h !== at) { h = h.split("/"); go(h[0], h[1]); } });
 })();
 </script>
-<script>$BAR_JS</script></body></html>
+</body></html>

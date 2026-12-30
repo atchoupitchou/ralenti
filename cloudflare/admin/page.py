@@ -2,11 +2,13 @@
 anciens d'abord 2. oui, la frise », and a light theme with a switch). Phone first, read only, in French (its one
 reader's language). render(data) takes what collect.py gathered and returns the whole page.
 
-Order: « Mis à jour il y a … » (red past 2 h) and four shortcuts; « À décider » (the three oldest subjects first, red
-past 7 days, the rest folded, oldest to newest); the roadmap (« En retard », then the frieze of the next dates, what
-has no date counted and folded); the audience (weeks before days: devices against 100 a day, visits, APK, Google,
-countries, origins, pages); the crawler's four limits (quota, a run's length, the feed's size, failures); the door (attempts on the admin's own
-address, counted a day at a time, with no address and no identity).
+Order (layout A, the user, 30 Dec 2026: « Q3) A »): « Mis à jour il y a … » (red past 2 h), then five tabs. « À toi »:
+one list of what waits for a gesture of the user, a card each with the agent who asks, the verb and the button, filtered
+by agent (decisions, texts to settle, answers to read, captures to look at, what is late, the alerts). « Feuille de
+route »: the frieze of the next dates, the subjects that ended. « Lire »: the studies, the captures and the texts (the
+last two are their own documents, shown in a frame). « Chiffres »: audience, consumption, networks. « Coulisses »: the
+crawler's limits, the index of games, the door (attempts on the admin's address, with no address and no identity), the
+schema (its own page).
 """
 import datetime as dt
 import zoneinfo
@@ -16,7 +18,7 @@ import unicodedata
 import urllib.parse
 from html import escape as e
 
-import bar  # the one bar of the admin's three pages
+import bar  # the one bar of the admin's pages
 
 PARIS = zoneinfo.ZoneInfo("Europe/Paris")
 MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
@@ -69,12 +71,36 @@ def topic(title: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:80] or "x"
 
 
-def answer(title: str, state: str, *context) -> str:
+AGENTS = ["contenu", "périmètre", "android", "web", "ux", "orchestre"]  # the order of the filters of « À toi »
+AGENT_AS = {"perimetre": "périmètre", "scope": "périmètre", "orchestrateur": "orchestre", "main": "android"}
+AGENT_RE = re.compile(r"(?<![/\w.-])(contenu|périmètre|perimetre|android|web|ux|orchestre|orchestrateur)(?![\w-])", re.I)
+
+
+def agent_of(*texts) -> str:
+    """The first agent named in these texts, in the order given; the orchestrator when none is."""
+    for text in texts:
+        m = AGENT_RE.search(plain(text or ""))
+        if m:
+            return AGENT_AS.get(m.group(1).lower(), m.group(1).lower())
+    return "orchestre"
+
+
+def answer(title: str, state: str, *context, to: str = "", word: str = "") -> str:
     """The « Répondre » button of a subject (UX's mock-up, ux/maquettes/route-commentaires): it opens the panel, which
-    shows the subject in full: its state and each (label, text) of the context."""
+    shows the subject in full: its state and each (label, text) of the context. `to`: the agent the card names, so the
+    button says « Répondre à android » (the user, 30 Dec 2026, layout A); `word`: its own word instead (« Voir la ligne »)."""
     ctx = "\n".join("%s\t%s" % (k, plain(v)) for k, v in context if plain(v or ""))
-    return ('<button class="rp" type="button" data-topic="%s" data-title="%s" data-state="%s" data-ctx="%s">Répondre</button>'
-            % (topic(title), e(plain(title)), e(state), e(ctx)))
+    word = word or "Répondre" + (" à " + to if to else "")
+    return ('<button class="rp" type="button" data-topic="%s" data-title="%s" data-state="%s" data-ctx="%s" data-word="%s">%s</button>'
+            % (topic(title), e(plain(title)), e(state), e(ctx), e(word), e(word)))
+
+
+def todo(agent: str, verb: str, title: str, act: str, more: str = "", order: int = 9, cls: str = "", q: str = "") -> str:  # q: « Q3@2026-12-29 », a question and its day
+    """One card of « À toi »: the agent who asks, the verb (Décider, Arrêter un texte, Répondre, Regarder), what it is
+    about, and the one gesture. The page's script writes the cards it finds in the browser's data the same way."""
+    key = agent if agent in AGENTS else "autre"
+    return (f'<article class="card tc{" " + cls if cls else ""}" data-a="{e(agent)}" data-o="{order}"{' data-q="%s" data-since="%s"' % (e(q.split("@")[0]), e(q.partition("@")[2])) if q else ""}><span class="tc-a a-{AGENTS.index(key) if key in AGENTS else 9}">{e(agent)}</span>'
+            f'<div class="tc-b"><span class="tc-v">{e(verb)}</span><p class="tc-t">{title}</p>{more}</div><div class="tc-x">{act}</div></article>')
 
 
 def since(text: str, today: dt.date):
@@ -169,12 +195,12 @@ def ask_parts(cell: str) -> dict:
 
 
 def decide(road: dict, today: dt.date) -> tuple:
-    """(html, count, oldest in days): what waits for the user, the oldest first. One card per subject, the full width,
-    read as a question and not as a journal: the number the user answers by (Q3), the question, where things stand,
-    the advice, the button; the history is folded beside it."""
+    """(cards, count): what waits for the user's decision, the oldest first. One card per subject, read as a question
+    and not as a journal: the agent who asks, the number the user answers by (Q3), the question, the advice, the
+    button; where things stand and the history are folded under it."""
     sec = next((s for s in road.get("sections", []) if s["title"].lower().startswith("en attente")), None)
     if not sec or not sec["rows"]:
-        return '<div class="card"><div class="note">Rien n’attend ta décision.</div></div>', 0, 0
+        return "", 0
     cols = sec["columns"]
     items = []
     for r in sec["rows"]:
@@ -182,43 +208,40 @@ def decide(road: dict, today: dt.date) -> tuple:
         d = since(row.get("Depuis", ""), today)
         age = (today - d).days if d else None
         num = re.search(r"\(\*{0,2}([QS]\d{1,3})\*{0,2}\)", row.get("Sujet", ""))
-        items.append((age if age is not None else -1, subject_title(row), row.get("Ce qu'il faut", ""), row.get("Détail", ""), num.group(1) if num else "",
+        who = agent_of(row.get("Qui", ""), row.get("Détail", ""))  # the orchestrator's « Qui » column, else the first agent its detail names
+        items.append((age if age is not None else -1, subject_title(row), row.get("Ce qu'il faut", ""), row.get("Détail", ""),
+                      (num.group(1) + ("@" + d.isoformat() if d else "")) if num else "", who,
                       answer(subject_title(row), "En attente de toi" + (" · depuis le " + day_s(d, False) if d else ""),
-                             ("Le sujet", row.get("Sujet", "")), ("Ce qu’il faut", row.get("Ce qu'il faut", "")), ("Détail", row.get("Détail", "")))))
+                             ("Le sujet", row.get("Sujet", "")), ("Ce qu’il faut", row.get("Ce qu'il faut", "")), ("Détail", row.get("Détail", "")), to=who)))
     items.sort(key=lambda x: -x[0])
 
     def card(it) -> str:
-        age, title, what, detail, num, button = it
+        age, title, what, detail, num, who, button = it
         badge = f'<span class="age{" old" if age > 7 else ""}">{days_s(age)}</span>' if age >= 0 else '<span class="age">sans date</span>'
         k = ask_parts(what)
         facts = "".join(f'<li><span class="{cls}">{sign}</span><span>{md_inline(text)}</span></li>' for cls, sign, text in k["facts"])
         advice = f'<p class="dc-adv"><b>{k["advice"][0]} :</b> {md_inline(k["advice"][1])}</p>' if k["advice"] and k["advice"][1] else ""
         hist = [x for x in (k["rest"], detail.replace("\\|", "|").strip()) if x]
-        size = sum(len(plain(x)) for x in hist)
-        fold = (f'<details class="dc-h"><summary>Tout l’historique ({n(size)} signe{"s" if size > 1 else ""})</summary>'
-                + "".join("<p>" + "<br>".join(md_inline(line) for line in x.split("\n")) + "</p>" for x in hist) + "</details>") if hist else ""
-        return (f'<article class="card dc"><div class="dc-t">{"<span class=dc-q>%s</span>" % num if num else ""}<span class="dc-n">{e(plain(title))}</span>{badge}</div>'
-                f'<p class="dc-ask">{md_inline(k["ask"])}</p>{"<ul class=dc-f>%s</ul>" % facts if facts else ""}{advice}<div class="dc-act">{button}{fold}</div></article>')
-    html = "".join(card(i) for i in items[:3])
-    if len(items) > 3:
-        html += (f'<details class="fold"><summary class="more">Voir les {len(items) - 3} autres, du plus ancien au plus récent</summary>'
-                 f'<div class="dec in">{"".join(card(i) for i in items[3:])}</div></details>')
-    return f'<div class="dec">{html}</div>', len(items), max(items[0][0], 0)
+        fold = (f'<details class="dc-h"><summary>Où en est-on</summary>{"<ul class=dc-f>%s</ul>" % facts if facts else ""}'
+                + "".join("<p>" + "<br>".join(md_inline(line) for line in x.split("\n")) + "</p>" for x in hist) + "</details>") if hist or facts else ""
+        head = f'{"<span class=dc-q>%s</span> " % num.split("@")[0] if num else ""}{e(plain(title))} {badge}'
+        return todo(who, "Décider", head, button, f'<p class="dc-ask">{md_inline(k["ask"])}</p>{advice}{fold}', 1, "dc", num)
+    return "".join(card(i) for i in items), len(items)
 
 
 def roadmap(road: dict, today: dt.date) -> tuple:
-    """(what is late, the frieze of the next dates, late count); what has no date is counted and folded. The late
-    part is shown in « Aujourd'hui », the frieze in « Feuille de route »."""
+    """(the cards of what is late, the frieze of the next dates, late count); what has no date is counted and folded.
+    The late cards are shown in « À toi », the frieze in « Feuille de route »."""
     context = lambda row: [(k, row.get(k, "")) for k in ("Sujet", "Qui", "Quand", "État", "Détail")]
     late = road.get("late", [])
     lh = ""
     for x in late:
         row, due = x["row"], dt.date.fromisoformat(x["due"])
-        title = subject_title(row)
-        button = answer(title, f"En retard de {days_s((today - due).days)} · prévu {day_s(due)}", *context(row))
-        lh += (f'<div class="l"><b>{e(title)}</b><em>{days_s((today - due).days)} de retard</em>'
-               f'<small>prévu {day_s(due)} · {e(plain(row.get("Qui", "")))}</small>{button}</div>')
-    late_html = f'<div class="card late"><h3>⚠ En retard · {len(late)}</h3><div class="lates">{lh}</div></div>' if late else '<div class="card"><h3 class="calm">Rien en retard</h3><div class="note">Aucune échéance passée dans « En cours » ni « Prévu ».</div></div>'
+        title, who = subject_title(row), agent_of(row.get("Qui", ""))
+        button = answer(title, f"En retard de {days_s((today - due).days)} · prévu {day_s(due)}", *context(row), word="Voir la ligne")
+        lh += todo(who, "En retard", e(plain(title)), button,
+                   f'<small class="tc-s"><b class="bad">{days_s((today - due).days)} de retard</b> · prévu {day_s(due)} · {e(plain(row.get("Qui", "")))} · Feuille de route</small>', 5)
+    late_html = lh
     dated, undated, running = [], [], 0
     for s in road.get("sections", []):
         if s["title"].startswith("Fait") or s["title"].lower().startswith("en attente") or "Sujet" not in s["columns"]:
@@ -703,7 +726,7 @@ LEAGUES = {"epl": "Premier League", "laliga": "La Liga", "seriea": "Serie A", "b
 
 
 def social(data: dict, today: dt.date) -> tuple:
-    """(the « Réseaux » view, Threads' stop as a line for « Aujourd'hui » or "", the X drafts to see): UX's mock-up
+    """(the « Réseaux » view, Threads' stop as a line for « À toi » or "", the X drafts to see): UX's mock-up
     ux/maquettes/reseaux (the user, 25 Dec 2026: « oui, ça me va »). Threads: its state, its figures when Meta gives
     them, the visits its messages bring. X: the drafts UX wrote, opened in X by a link; no figure of X's own."""
     so, days = data.get("social") or {}, data.get("days") or {}
@@ -862,7 +885,7 @@ def studies(data: dict, today: dt.date) -> tuple:
 
 
 def alerts(data: dict, today: dt.date, ghosts, doubles: int, studies_late: int, stopped: str = "") -> list:
-    """What « Aujourd'hui » borrows from the other tabs, one line each with the view it lives in: (text, red?, view,
+    """What « À toi » borrows from the other tabs, one card each with the view it lives in: (text, red?, view,
     its name). A free allowance or a robot's limit shows from half of it (the rule of the consumption watch), red past
     the whole; then the confused clubs and the late studies. The index's ghosts are a lasting state, not an alert:
     they stay in their view (UX, 25 Dec 2026). No new figure: only what the views already show."""
@@ -883,21 +906,21 @@ def alerts(data: dict, today: dt.date, ghosts, doubles: int, studies_late: int, 
             share("Stockage R2", sum(x["bytes"] for x in u["storage"].values()), lim.get("r2_bytes"), "chiffres-conso", "Chiffres › Consommation")
     except (KeyError, TypeError, AttributeError):
         pass  # the view itself says what could not be read
-    share("Quota YouTube du jour", (c.get("quota_today") or {}).get("units"), lim.get("quota"), "chiffres-robot", "Chiffres › Robot", "de la limite")
-    share("Taille du flux", c.get("feed_bytes"), lim.get("feed_bytes"), "chiffres-robot", "Chiffres › Robot", "de la limite")
+    share("Quota YouTube du jour", (c.get("quota_today") or {}).get("units"), lim.get("quota"), "coulisses-robot", "Coulisses › Robot", "de la limite")
+    share("Taille du flux", c.get("feed_bytes"), lim.get("feed_bytes"), "coulisses-robot", "Coulisses › Robot", "de la limite")
     runs = sorted(c.get("runs") or [], key=lambda r: r["at"])
     if runs:
         secs = sorted(r["seconds"] for r in runs[-24:])
         share("Durée d’un passage (médiane)", secs[len(secs) // 2] if len(secs) % 2 else (secs[len(secs) // 2 - 1] + secs[len(secs) // 2]) // 2,
-              lim.get("run_seconds"), "chiffres-robot", "Chiffres › Robot", "de la limite")
+              lim.get("run_seconds"), "coulisses-robot", "Coulisses › Robot", "de la limite")
         week_ago = (dt.datetime.combine(today, dt.time()) - dt.timedelta(days=6)).isoformat()
         fails = sum(1 for r in runs if r["at"] >= week_ago and not r["ok"])
         if fails:
-            out.append(("%d passage%s du robot en échec, 7 jours" % (fails, "s" if fails > 1 else ""), False, "chiffres-robot", "Chiffres › Robot"))
+            out.append(("%d passage%s du robot en échec, 7 jours" % (fails, "s" if fails > 1 else ""), False, "coulisses-robot", "Coulisses › Robot"))
     if doubles:
-        out.append(("%d club%s confondu%s dans une coupe" % (doubles, "s" if doubles > 1 else "", "s" if doubles > 1 else ""), True, "rouages-index", "Rouages › Index"))
+        out.append(("%d club%s confondu%s dans une coupe" % (doubles, "s" if doubles > 1 else "", "s" if doubles > 1 else ""), True, "coulisses-index", "Coulisses › Index des matchs"))
     if studies_late:
-        out.append(("%d étude%s en retard" % (studies_late, "s" if studies_late > 1 else ""), False, "rouages-etudes", "Rouages › Études"))
+        out.append(("%d étude%s en retard" % (studies_late, "s" if studies_late > 1 else ""), False, "lire-etudes", "Lire › Études"))
     return sorted(out, key=lambda x: not x[1])
 
 
@@ -905,7 +928,7 @@ def render(data: dict) -> str:
     made = dt.datetime.fromisoformat(data["made"])
     today = made.astimezone(PARIS).date()
     road = data.get("roadmap") or {}
-    dec_html, dec_n, oldest = decide(road, today)
+    dec_html, dec_n = decide(road, today)
     late_html, road_html, late_n = roadmap(road, today) if road.get("sections") else ("", '<div class="card"><div class="note">La feuille de route n’a pas pu être lue.</div></div>', 0)
     index_html, ghosts = index_block(data)
     gdate = (data.get("index") or {}).get("ghosts_date")
@@ -920,25 +943,22 @@ def render(data: dict) -> str:
     local = made.astimezone(PARIS)  # the script below writes the reader's own hour
     soc_html, soc_stop, soc_drafts = social(data, today)
     al = alerts(data, today, ghosts, dbl, stu_late, soc_stop)
-    # Only a decision waits for the user; what is late or flagged is named after it, lower on the page (UX, 25 Dec 2026).
-    rest = " et ".join(x for x in ("%d retard%s" % (late_n, "s" if late_n > 1 else "") if late_n else "",
-                                   "%d alerte%s" % (len(al), "s" if len(al) > 1 else "") if al else "") if x)
-    line = ('<p class="vline%s"><b>%s.</b> %s</p>' % (" r" if dec_n else "", ("Une décision t’attend" if dec_n == 1 else "%d décisions t’attendent" % dec_n) if dec_n else "Rien ne t’attend",
-                                                    rest[0].upper() + rest[1:] + " plus bas." if rest else ("Le reste va bien." if dec_n else "Tout va bien.")))
-    today_html = line + '<p hidden id="rt-wait-p"><a id="rt-wait" class="st" href="#aujourdhui"></a></p>'
-    if soc_drafts:  # a neutral line, never a red count (UX)
-        today_html += '<p><a class="st" href="#chiffres-reseaux">%d brouillon%s X à voir</a></p>' % (soc_drafts, "s" if soc_drafts > 1 else "")
-    if dec_n:
-        today_html += f'<h2 id="decider">À décider <span>{dec_n} sujet{"s" if dec_n > 1 else ""}, le plus ancien depuis {days_s(oldest)}</span></h2>{dec_html}'
-    if late_n:
-        today_html += f'<h2>En retard <span>dans la feuille de route</span></h2>{late_html}'
-    if al:
-        today_html += ('<h2>Alertes <span>ce que les autres onglets signalent</span></h2><div class="card als">'
-                       + "".join(f'<a class="al{" bad" if red else ""}" href="#{view}"><span>{e(text)}</span><b>{e(where)}</b></a>' for text, red, view, where in al) + "</div>")
-    badges = {"aujourdhui": dec_n, "chiffres": sum(1 for a in al if a[2].startswith("chiffres") and a[1]), "rouages": sum(1 for a in al if a[2].startswith("rouages") and a[1])}
+    # « À toi »: one list of everything that waits for a gesture of the user (layout A, 30 Dec 2026). The decisions, what
+    # is late and the alerts are written here; the page's script adds what the browser reads (texts to settle, answers
+    # not opened, captures not looked at), then the filters by agent and the count.
+    keeper = {"coulisses-robot": "android", "coulisses-index": "android", "chiffres-reseaux": "android", "lire-etudes": "périmètre"}
+    cards = dec_html + late_html
+    if soc_drafts:
+        cards += todo("ux", "Regarder", "%d brouillon%s X à voir" % (soc_drafts, "s" if soc_drafts > 1 else ""), '<a class="tc-go" href="#chiffres-reseaux">Voir les brouillons</a>',
+                      '<small class="tc-s">Chiffres › Réseaux</small>', 4)
+    for text, red, view, where in al:
+        cards += todo(keeper.get(view, "orchestre"), "Regarder", e(text), f'<a class="tc-go" href="#{view}">Voir {e(where.split(" › ")[-1])}</a>',
+                      f'<small class="tc-s">Alerte · {e(where)}</small>', 6, "bad" if red else "")
+    count = dec_n + late_n + len(al) + bool(soc_drafts)
+    today_html = (f'<div class="tf" id="tf" role="group" aria-label="Filtrer par agent" hidden></div><div class="tcs" id="tcs">{cards}</div>'
+                  f'<p class="tnone" id="tnone"{" hidden" if count else ""}>Rien ne t’attend.</p>')
     return PAGE.replace("$ICONS", ICONS).replace("$MADE_ISO", data["made"]).replace("$MADE", f"{day_s(local.date())}, {local.hour} h {local.minute:02d}") \
-        .replace("$DEC_N", str(dec_n)).replace("$OLDEST", days_s(oldest)).replace("$LATE", ("%d en retard" % late_n) if late_n else "à jour") \
-        .replace("$FIRST", json.dumps(bar.FIRST)).replace("$OLD", json.dumps(bar.OLD)).replace("$TODAY", today_html).replace("$BADGES", json.dumps(badges)).replace("$BAR_CSS", bar.CSS).replace("$BAR", bar.html("home", "aujourdhui")).replace("$ROADMAP", road_html).replace("$AUDIENCE", audience(data, today)).replace("$ROBOT", robot(data, today)).replace("$CONSO", consumption(data, today)).replace("$DOOR", door(data, today)).replace("$SOCIAL", soc_html).replace("$INDEX_SUB", index_sub).replace("$INDEX_NAV", index_nav).replace("$INDEX", index_html) \
+                .replace("$FIRST", json.dumps(bar.FIRST)).replace("$OLD", json.dumps(bar.OLD)).replace("$TODAY", today_html).replace("$AGENTS", json.dumps(AGENTS, ensure_ascii=False)).replace("$BAR_CSS", bar.CSS).replace("$BAR", bar.html("home", "atoi")).replace("$ROADMAP", road_html).replace("$AUDIENCE", audience(data, today)).replace("$ROBOT", robot(data, today)).replace("$CONSO", consumption(data, today)).replace("$DOOR", door(data, today)).replace("$SOCIAL", soc_html).replace("$INDEX_SUB", index_sub).replace("$INDEX_NAV", index_nav).replace("$INDEX", index_html) \
         .replace("$STUDIES", stu_html).replace("$STU_NAV", ("%d en retard" % stu_late) if stu_late else "") \
         .replace("$ERRORS", err).replace("$ROAD_AT", road_at(road))
 
@@ -1191,6 +1211,42 @@ button.more{width:100%;background:none;font:600 14px/1.3 inherit;font-family:inh
 .light .rt textarea{background:#fff;color:#0E1A14;border-color:#C9D2C6}
 .light .rt .btn{border-color:#6F9A0C;color:#4A6B00}.light .rt .btn.p{background:#6F9A0C;color:#fff}
 .light .rtdone h3{color:#55635B}
+/* « À toi » (layout A, 30 Dec 2026): one list, a card a gesture; the agent who asks, the verb, the subject, the button. */
+.tf{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 4px}
+.tf button{font:inherit;font-size:13px;font-weight:600;line-height:1.2;padding:7px 12px;border-radius:16px;border:1px solid #22302a;color:#e8efe9;background:#131f1a;cursor:pointer;min-height:34px}
+.tf button[aria-pressed=true]{background:#e8efe9;color:#0a1711;border-color:#e8efe9}
+.tf button:focus-visible,.tc-go:focus-visible{outline:2px solid #b9f100;outline-offset:2px}
+.tcs{display:grid;gap:10px;margin-top:12px}
+.tc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:13px 16px;margin:0}
+.tc[hidden]{display:none}.tc.bad{border-color:#7a2b22}
+.tc-a{font-size:12.5px;font-weight:700;line-height:1;padding:5px 9px;border-radius:6px;white-space:nowrap;align-self:start;margin-top:2px;background:#26322b;color:#e8efe9}
+.tc-a.a-0{background:#3a2f55;color:#e2d6ff}.tc-a.a-1{background:#1f3d4d;color:#c9ecff}.tc-a.a-2{background:#24452a;color:#c9f5cf}
+.tc-a.a-3{background:#17403f;color:#bff3ef}.tc-a.a-4{background:#4a3a12;color:#ffe3a1}.tc-a.a-5{background:#2c3531;color:#dfe8e2}
+.tc-v{display:block;font-size:12.5px;font-weight:700;color:#b9f100}
+.tc-t{margin:2px 0 0;font-size:15.5px;font-weight:600;overflow-wrap:anywhere}
+.tc-s{display:block;margin-top:3px;font-size:13px;color:#9fb0a6;overflow-wrap:anywhere}.tc-s .bad{color:#ff9d8a}
+.tc-q{margin:4px 0 0;font-size:13.5px;color:#9fb0a6;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tc-x{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.tc-go,.tc .rp{display:inline-block;margin:0;font:inherit;font-size:14px;font-weight:700;line-height:1.2;padding:9px 15px;border-radius:9px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.tc-go{border:1px solid #33443b;color:#e8efe9;background:none}
+.tc-go.p,.tc.dc .rp:not(.wt):not(.nr):not(.new){background:#b9f100;color:#0a1711;border-color:#b9f100}
+.tc.dc{padding:14px 16px}.tc.dc .dc-ask{font-size:16.5px;margin:6px 0 8px}.tc.dc .dc-adv{margin:0 0 6px;font-size:14px}
+.tc.dc .age{margin-left:6px;font-weight:500}
+.tnone{margin:28px 0;font-size:17px;font-weight:600;color:#9fb0a6;text-align:center}
+.light .tf button{border-color:#E4E8E0;color:#0E1A14;background:#fff}.light .tf button[aria-pressed=true]{background:#0E1A14;color:#FCFEFA;border-color:#0E1A14}
+.light .tc.bad{border-color:#E8B4AE}
+.light .tc-a{background:#E4E8E0;color:#0E1A14}
+.light .tc-a.a-0{background:#E9E1FA;color:#3B2A6B}.light .tc-a.a-1{background:#DCEEF8;color:#134A66}.light .tc-a.a-2{background:#DDF2DF;color:#1B5124}
+.light .tc-a.a-3{background:#D8F1EF;color:#0F4F4B}.light .tc-a.a-4{background:#FBEFC9;color:#6B4E00}.light .tc-a.a-5{background:#E4E8E0;color:#2A352F}
+.light .tc-v{color:#4A6B00}.light .tc-s,.light .tc-q,.light .tnone{color:#55635B}.light .tc-s .bad{color:#B3261E}
+.light .tc-go{border-color:#C9D2C6;color:#0E1A14}
+.light .tc-go.p,.light .tc.dc .rp:not(.wt):not(.nr):not(.new){background:#6F9A0C;color:#fff;border-color:#6F9A0C}
+.light .tf button:focus-visible,.light .tc-go:focus-visible{outline-color:#6F9A0C}
+@media(max-width:700px){.tc{grid-template-columns:minmax(0,1fr)}.tc-a{justify-self:start;margin:0}.tc-x{justify-content:stretch}.tc-x>*{flex:1;text-align:center;min-height:44px;padding-block:12px}}
+/* The notebook and the texts, shown in the page (« Lire »): their own documents in a frame that fills the screen under the bar. */
+.sv.fr iframe{display:block;border:0;width:calc(100% + 36px);margin:4px -18px 0;height:70vh;background:transparent}
+.framed .ad{max-width:none;padding-bottom:0}.framed .foot,.framed .note.bad{display:none}
+@media(max-width:700px){.framed body{padding-bottom:0}}
 </style>
 </head>
 <body>
@@ -1199,19 +1255,28 @@ button.more{width:100%;background:none;font:600 14px/1.3 inherit;font-family:inh
 <button class="tg" id="tg" type="button" aria-label="Passer au thème clair"><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></div>
 $BAR
 
-<section class="vw" data-v="aujourdhui">
+<section class="vw" data-v="atoi">
 $TODAY
 </section>
 
 <section class="vw" data-v="route" hidden>
-<p class="vline">Les retards sont dans « Aujourd’hui ». Ici, la suite, mois par mois. <span>Tenue par l’orchestrateur · $ROAD_AT</span></p>
+<p class="vline">Les retards sont dans « À toi ». Ici, la suite, mois par mois. <span>Tenue par l’orchestrateur · $ROAD_AT</span></p>
 <div class="sv" data-s="route-objectifs">
 $ROADMAP
 </div>
 <div class="sv" data-s="route-termines" hidden>
-<div class="card rtdone" id="rt-done" hidden><h3>Fils des sujets terminés · gardés 30 jours</h3></div>
-<p class="note none">Aucun fil terminé en ce moment : un fil reste lisible 30 jours après la fin de son sujet.</p>
+<div class="card rtdone" id="rt-done" hidden><h3>Sujets terminés · gardés 30 jours</h3></div>
+<p class="note none">Aucun sujet terminé en ce moment : ses messages restent lisibles 30 jours après sa fin.</p>
 </div>
+</section>
+
+<section class="vw" data-v="lire" hidden>
+<div class="sv" data-s="lire-etudes">
+<h2 id="etudes">Études <span>tenues par le périmètre, tous les 2 jours</span></h2>
+$STUDIES
+</div>
+<div class="sv fr" data-s="lire-captures" data-src="carnet.html" data-title="Captures" hidden></div>
+<div class="sv fr" data-s="lire-textes" data-src="textes.html" data-title="Textes" hidden></div>
 </section>
 
 <section class="vw" data-v="chiffres" hidden>
@@ -1219,17 +1284,9 @@ $ROADMAP
 <h2 id="audience">Audience <span>les semaines avant les jours</span></h2>
 $AUDIENCE
 </div>
-<div class="sv" data-s="chiffres-robot" hidden>
-<h2 id="robot">Robot <span>les quatre limites des ajouts</span></h2>
-$ROBOT
-</div>
 <div class="sv" data-s="chiffres-conso" hidden>
 <h2 id="conso">Consommation <span>ce qui peut coûter, face aux limites gratuites</span></h2>
 $CONSO
-</div>
-<div class="sv" data-s="chiffres-porte" hidden>
-<h2 id="porte">Porte <span>les tentatives sur admin.ralenti.app</span></h2>
-$DOOR
 </div>
 <div class="sv" data-s="chiffres-reseaux" hidden>
 <h2 id="reseaux">Réseaux <span>ce que nos messages font venir, et ce qui attend d’être publié</span></h2>
@@ -1237,18 +1294,22 @@ $SOCIAL
 </div>
 </section>
 
-<section class="vw" data-v="rouages" hidden>
-<div class="sv" data-s="rouages-index">
+<section class="vw" data-v="coulisses" hidden>
+<div class="sv" data-s="coulisses-robot">
+<h2 id="robot">Robot <span>les quatre limites des ajouts</span></h2>
+$ROBOT
+</div>
+<div class="sv" data-s="coulisses-index" hidden>
 <h2 id="index">Index des matchs <span>$INDEX_SUB</span></h2>
 $INDEX
 </div>
-<div class="sv" data-s="rouages-etudes" hidden>
-<h2 id="etudes">Études <span>tenues par le périmètre, tous les 2 jours</span></h2>
-$STUDIES
+<div class="sv" data-s="coulisses-porte" hidden>
+<h2 id="porte">Porte <span>les tentatives sur admin.ralenti.app</span></h2>
+$DOOR
 </div>
 </section>
 $ERRORS
-<p class="note" style="margin-top:18px">Page privée, en lecture seule, refaite toutes les heures sur notre machine.</p>
+<p class="note foot" style="margin-top:18px">Page privée, en lecture seule, refaite toutes les heures sur notre machine.</p>
 </div>
 <aside class="rt" id="rt" hidden aria-label="Répondre sur un sujet de la feuille de route"></aside>
 <script>
@@ -1297,33 +1358,60 @@ $ERRORS
   };
   name();
 })();
-// One view at a time, by the address (#aujourdhui, #chiffres-conso, #rouages-index…); the addresses of before lead to
-// their new place; the last tab is kept, and the first visit of a day opens « Aujourd’hui » (UX's mock-up).
+// One view at a time, by the address (#atoi, #chiffres-conso, #coulisses-index, #lire-captures/<a capture>…); the
+// addresses of before lead to their new place; with no address the page opens on « À toi » (layout A, 30 Dec 2026).
 (function () {
-  var FIRST = $FIRST, OLD = $OLD, KEY = "ralenti-admin-vue", kept = {};
+  var FIRST = $FIRST, OLD = $OLD, KEY = "ralenti-admin-vue", kept = {}, root = document.documentElement;
   try { kept = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { /* private mode */ }
-  var subs = kept.subs || {}, day = new Date().toDateString(), B = $BADGES;
-  try { localStorage.setItem("ralenti-admin-badges", JSON.stringify(B)); } catch (e) { /* the other pages show no count */ }
+  var subs = kept.subs || {};
   function all(q) { return [].slice.call(document.querySelectorAll(q)); }
-  all(".nb-b").forEach(function (x) { var k = B[x.getAttribute("data-b")]; if (k) { x.textContent = k; x.hidden = false; } });
-  function show(tab, view, keep) {
-    if (!document.querySelector('.vw[data-v="' + tab + '"]')) tab = "aujourdhui";
+  // A view with a frame: the notebook or the texts, their own document, loaded the first time it is shown. `rest` is
+  // the capture or the text asked for; without one the address takes back the one the frame is on.
+  function size() {
+    var f = document.querySelector(".vw:not([hidden]) .sv:not([hidden]) iframe"); if (!f) return;
+    var low = matchMedia("(max-width:700px)").matches ? document.querySelector(".nb-t").offsetHeight : 0;
+    f.style.height = Math.max(320, innerHeight - (f.getBoundingClientRect().top + scrollY) - low) + "px";
+  }
+  function frame(sv, rest) {
+    var f = sv.querySelector("iframe"), src = sv.getAttribute("data-src") + "?dans=1";
+    if (!f) {
+      f = document.createElement("iframe"); f.title = sv.getAttribute("data-title");
+      f.src = src + (rest ? "#" + encodeURI(rest) : ""); sv.appendChild(f);
+    } else try {
+      var at = decodeURIComponent(f.contentWindow.location.hash.slice(1));
+      if (rest && rest !== at) f.contentWindow.location.replace(src + "#" + encodeURI(rest));
+      else if (!rest && at) history.replaceState(null, "", "#" + sv.getAttribute("data-s") + "/" + at);
+    } catch (e) { /* the frame keeps its place */ }
+    size();
+  }
+  window.adminFrame = function (name, rest) {  // the frame says which capture or text it shows: the address follows
+    var sv = document.querySelector('.sv[data-s="lire-' + name + '"]');
+    if (sv && !sv.hidden && !sv.parentNode.hidden) try { history.replaceState(null, "", "#lire-" + name + (rest ? "/" + rest : "")); } catch (e) { /* the address stays */ }
+  };
+  addEventListener("resize", size);
+  function show(tab, view, keep, rest) {
+    if (!document.querySelector('.vw[data-v="' + tab + '"]')) tab = "atoi";
     if (FIRST[tab]) { view = view && document.querySelector('.sv[data-s="' + tab + "-" + view + '"]') ? view : subs[tab] || FIRST[tab]; subs[tab] = view; } else view = "";
     all(".vw").forEach(function (v) { v.hidden = v.getAttribute("data-v") !== tab; });
     all('.vw[data-v="' + tab + '"] .sv').forEach(function (v) { v.hidden = v.getAttribute("data-s") !== tab + "-" + view; });
     all(".nb-t a").forEach(function (a) { if (a.getAttribute("data-t") === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     all(".nb-s").forEach(function (n) { n.hidden = n.getAttribute("data-for") !== tab; });
     all(".nb-s a").forEach(function (a) { if (a.getAttribute("data-s") === tab + "-" + view) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
-    if (keep) try { localStorage.setItem(KEY, JSON.stringify({ tab: tab, subs: subs, day: day })); } catch (e) { /* lasts the page */ }
+    var sv = document.querySelector('.sv[data-s="' + tab + "-" + view + '"]'), framed = !!(sv && sv.getAttribute("data-src"));
+    if (framed) root.classList.add("framed"); else root.classList.remove("framed");
+    if (framed) frame(sv, rest || "");
+    if (keep) try { localStorage.setItem(KEY, JSON.stringify({ subs: subs })); } catch (e) { /* lasts the page */ }
   }
   function go(first) {
-    var h = decodeURIComponent(location.hash.slice(1)); h = OLD[h] || h;
-    if (!h) { if (first) show(kept.day === day && kept.tab ? kept.tab : "aujourdhui", "", false); return; }
+    var h = decodeURIComponent(location.hash.slice(1)), j = h.indexOf("/"), rest = j < 0 ? "" : h.slice(j + 1);
+    if (j >= 0) h = h.slice(0, j);
+    h = OLD[h] || h;
+    if (!h) { show("atoi", "", false); return; }
     var i = h.indexOf("-"), tab = i < 0 ? h : h.slice(0, i);
-    if (document.querySelector('.vw[data-v="' + tab + '"]')) { show(tab, i < 0 ? "" : h.slice(i + 1), true); if (!first) scrollTo(0, 0); return; }
+    if (document.querySelector('.vw[data-v="' + tab + '"]')) { show(tab, i < 0 ? "" : h.slice(i + 1), true, rest); if (!first) scrollTo(0, 0); return; }
     var el = document.getElementById(h), vw = el && el.closest(".vw"), sv = el && el.closest(".sv");  // an anchor inside a view: its view, then the anchor
     if (vw) { show(vw.getAttribute("data-v"), sv ? sv.getAttribute("data-s").split("-")[1] : "", true); el.scrollIntoView(); }
-    else if (first) show("aujourdhui", "", false);
+    else if (first) show("atoi", "", false);
   }
   addEventListener("hashchange", function () { go(false); });
   go(true);
@@ -1336,6 +1424,142 @@ $ERRORS
     b.onclick = function () { rows.forEach(function (r) { r.hidden = false; }); b.remove(); };
     (t.parentNode.className === "tw" ? t.parentNode : t).insertAdjacentElement("afterend", b);
   });
+})();
+// « À toi » (layout A, 30 Dec 2026): the one list of what waits for a gesture of the user. The decisions, what is late
+// and the alerts are in the page as our machine wrote it; here are added what the browser reads behind the same door:
+// the texts to settle, the answers not opened yet, the notes left without one, the captures not looked at. Then the
+// filters by agent and the count on the tab. Every text is written as text, never as HTML.
+(function () {
+  var box = document.getElementById("tcs"), tf = document.getElementById("tf"), none = document.getElementById("tnone");
+  if (!box) return;
+  var AG = $AGENTS, AS = { perimetre: "périmètre", scope: "périmètre", orchestrateur: "orchestre", main: "android" };
+  var only = "", src = { route: [], carnet: [], textes: [] }, WAIT = 72e5;
+  function store(k, v) {
+    try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ }
+    return null;
+  }
+  var looked = store("atoi.vu") || {}, read = store("atoi.lu") || {};  // the captures opened from here, by mark; the answers read, by note
+  var NAMED = /(^|[^/\\w.-])(contenu|périmètre|perimetre|android|web|ux|orchestre|orchestrateur)(?![\\w-])/i;
+  function named(text) { var m = NAMED.exec(String(text || "")); return m ? who(m[2]) : "orchestre"; }  // who a note waits for
+  function asks(text) { return /\\?[\\s»"”)]*$/.test(String(text || "").split(String.fromCharCode(10)).join(" ")); }  // an answer that ends with a question
+  function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+  function who(a) { a = String(a || "orchestre").toLowerCase(); return AS[a] || a; }
+  function day(iso) { try { return new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }); } catch (e) { return ""; } }
+  function span(iso) {
+    var min = Math.max(1, Math.round((Date.now() - Date.parse(iso)) / 60000));
+    return min < 120 ? min + " min" : min < 2880 ? Math.floor(min / 60) + " h" : Math.floor(min / 1440) + " jours";
+  }
+  function cut(text, k) { text = String(text || "").split(String.fromCharCode(10)).join(" ").replace(/ +/g, " ").trim(); return text.length > k ? text.slice(0, k - 1).trim() + "…" : text; }
+  function card(c) {
+    var x = el("article", "card tc" + (c.bad ? " bad" : "")), i = AG.indexOf(c.a), b = el("div", "tc-b"), act = el("div", "tc-x");
+    x.setAttribute("data-a", c.a); x.setAttribute("data-o", c.o); x.setAttribute("data-dyn", "1"); if (c.text) x.setAttribute("data-text", c.text);
+    x.appendChild(el("span", "tc-a a-" + (i < 0 ? 9 : i), c.a));
+    b.appendChild(el("span", "tc-v", c.v)); b.appendChild(el("p", "tc-t", c.t));
+    if (c.q) b.appendChild(el("p", "tc-q", c.q));
+    if (c.s) b.appendChild(el("small", "tc-s", c.s));
+    var g = el(c.href ? "a" : "button", "tc-go" + (c.p ? " p" : ""), c.go);
+    if (c.href) g.href = c.href; else g.type = "button";
+    if (c.fn) g.addEventListener("click", c.fn);
+    act.appendChild(g); x.appendChild(b); x.appendChild(act);
+    return x;
+  }
+  function draw() {
+    [].slice.call(box.querySelectorAll("[data-dyn]")).forEach(function (x) { x.remove(); });
+    src.textes.concat(src.route, src.carnet).forEach(function (c) { box.appendChild(card(c)); });
+    // A decision that names a text of the « Textes » page is the same gesture as settling that text: one card, the text's,
+    // with the question's number first (UX).
+    var decs = [].slice.call(box.querySelectorAll("article.dc"));
+    decs.forEach(function (d) { d.removeAttribute("data-merged"); });
+    [].slice.call(box.querySelectorAll("article[data-text]")).forEach(function (x) {
+      var id = x.getAttribute("data-text"), d = decs.filter(function (d) { var b = d.querySelector("button.rp"); return !d.hasAttribute("data-merged") && b && b.getAttribute("data-ctx").indexOf(id) >= 0; })[0];
+      if (!d) return;
+      d.setAttribute("data-merged", "1"); x.setAttribute("data-o", 1);
+      var t = x.querySelector(".tc-t"), ask = d.querySelector(".dc-ask");
+      if (d.getAttribute("data-q")) t.textContent = d.getAttribute("data-q") + " · " + t.textContent;
+      if (ask) x.querySelector(".tc-b").insertBefore(el("p", "tc-q", ask.textContent), t.nextSibling);
+    });
+    decs.forEach(function (d) { d.hidden = d.hasAttribute("data-merged"); });
+    var cards = [].slice.call(box.children).filter(function (c) { return !c.hasAttribute("data-merged"); }), count = {}, names = [];
+    cards.map(function (c, i) { return [c, i]; }).sort(function (a, b) { return (a[0].getAttribute("data-o") - b[0].getAttribute("data-o")) || a[1] - b[1]; })
+      .forEach(function (x) { box.appendChild(x[0]); });
+    cards.forEach(function (c) { var a = c.getAttribute("data-a"); if (!count[a]) names.push(a); count[a] = (count[a] || 0) + 1; });
+    names.sort(function (a, b) { return (AG.indexOf(a) < 0 ? 99 : AG.indexOf(a)) - (AG.indexOf(b) < 0 ? 99 : AG.indexOf(b)); });
+    if (only && !count[only]) only = "";
+    cards.forEach(function (c) { c.hidden = !!only && c.getAttribute("data-a") !== only; });
+    tf.textContent = ""; tf.hidden = !cards.length;
+    [""].concat(names).forEach(function (a) {
+      var b = el("button", "", (a || "Tout") + " " + (a ? count[a] : cards.length));
+      b.type = "button"; b.setAttribute("aria-pressed", String(only === a));
+      b.onclick = function () { only = a; draw(); };
+      tf.appendChild(b);
+    });
+    none.hidden = cards.length > 0;
+    var nb = document.querySelector('.nb-b[data-b="atoi"]');
+    if (nb) { nb.textContent = cards.length; nb.hidden = !cards.length; nb.title = cards.length + (cards.length > 1 ? " choses t’attendent" : " chose t’attend"); }
+    store("ralenti-admin-badges", { atoi: cards.length });
+  }
+  // The roadmap's messages, handed over by the panel below each time it reads them.
+  window.adminTodo = function (name, threads, seen) {
+    var out = [];
+    Object.keys(threads).forEach(function (topic) {
+      var t = threads[topic]; if (t.closed || box.querySelector('article:not([data-dyn]) button.rp[data-topic="' + topic + '"]')) return;  // its own card says it already
+      var last = seen[topic] || "", fresh = null, asleep = null;
+      t.notes.forEach(function (n) {
+        (n.replies || []).forEach(function (r) { if (r.at > last) fresh = r; });
+        if (n.read && !(n.replies || []).length && Date.now() - Date.parse(n.read) > WAIT && !asleep) asleep = n;
+      });
+      var open = function () { if (window.adminThread) window.adminThread(topic); };
+      if (fresh) out.push({ a: "orchestre", v: asks(fresh.text) ? "Répondre" : "Lire la réponse", t: t.title || topic, q: cut(fresh.text, 220), go: asks(fresh.text) ? "Répondre à orchestre" : "Lire", fn: open, o: 3 });
+      else if (asleep) out.push({ a: named(asleep.text), v: "Regarder", t: "Ta note du " + day(asleep.at) + " sur « " + (t.title || topic) + " » attend une réponse depuis " + span(asleep.read),
+        go: "Voir la note", fn: open, o: 4 });
+    });
+    src.route = out; draw();
+  };
+  function notes(list, title, href, out) {  // the notes of the notebook or of the texts: an agent's answer to read (gone once opened), or none after two hours
+    list.forEach(function (n) {
+      if (n.state === "fait" || (n.who && n.who !== "toi")) return;
+      var rep = n.replies || [], last = rep[rep.length - 1], name = title(n); if (name == null) return;
+      if (last && read[n.id] !== last.at) out.push({ a: who(last.by), v: asks(last.text) ? "Répondre" : "Lire la réponse", t: "Ta note du " + day(n.at) + " sur « " + name + " »", q: cut(last.text, 220),
+        go: asks(last.text) ? "Répondre à " + who(last.by) : "Lire", href: href(n), o: 3, fn: function () { read[n.id] = last.at; store("atoi.lu", read); } });
+      else if (!last && Date.now() - Date.parse(n.at) > WAIT) out.push({ a: named(n.text), v: "Regarder", t: "Ta note du " + day(n.at) + " sur « " + name + " » attend une réponse depuis " + span(n.at),
+        go: "Voir la note", href: href(n), o: 4 });
+    });
+  }
+  function load() {
+    fetch("textes/index.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+      var out = [], by = {};
+      (d.texts || []).forEach(function (t) {
+        by[t.id] = t;
+        if (t.state !== "proposé" && t.state !== "réécrit") return;
+        var v = t.versions[t.versions.length - 1];
+        out.push({ a: who(v && v.by !== "toi" ? v.by : "contenu"), v: "Arrêter un texte", t: t.title,
+          s: (t.state === "réécrit" ? "Réécrit, version " + v.n : "Proposé") + (v ? " le " + day(v.at) : "") + (t["for"] ? " · pour : " + cut(t["for"], 90) : ""),
+          go: "Ouvrir le texte", p: true, href: "#lire-textes/" + encodeURIComponent(t.id), o: 2, text: t.id });
+      });
+      notes(d.notes || [], function (n) { return by[n.ref] ? by[n.ref].title : null; }, function (n) { return "#lire-textes/" + encodeURIComponent(n.ref); }, out);
+      src.textes = out; draw();
+    }).catch(function () { /* the list keeps what it had */ });
+    fetch("carnet/index.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+      // A capture is a gesture only when it comes with an open question (its mark names « Q3 ») or when a card of the
+      // list cites its mark; the others stay in « Lire › Captures », with no card (UX). Gone once opened from here.
+      var out = [], by = {}, open = {}, lines = [].slice.call(box.querySelectorAll("article:not([data-dyn]) button.rp")).map(function (b) { return b.getAttribute("data-ctx") || ""; }).join(" ");
+      [].slice.call(box.querySelectorAll("article[data-q]")).forEach(function (x) { open[x.getAttribute("data-q")] = x.getAttribute("data-since") || "0"; });  // a number is used again: the question's day counts
+      (d.marks || []).forEach(function (m) {
+        by[m.id] = m;
+        var q = /(^|[^A-Za-z0-9])([QS][0-9]{1,3})(?![A-Za-z0-9])/.exec(m.name), s = m.shots[m.shots.length - 1];
+        if (!s || who(s.by) === "toi" || !((q && open[q[2]] && s.at.slice(0, 10) >= open[q[2]]) || lines.indexOf(m.id) >= 0) || looked[m.id] === s.id) return;
+        out.push({ a: who(s.by), v: "Regarder", t: (m.shots.length === 1 ? "1 capture : " : m.shots.length + " captures : ") + m.name, s: "Déposée le " + day(s.at),
+          go: m.shots.length === 1 ? "Voir la capture" : "Voir les captures", href: "#lire-captures/" + m.id + "/" + s.id, o: 4,
+          fn: function () { looked[m.id] = s.id; store("atoi.vu", looked); } });
+      });
+      notes(d.notes || [], function (n) { return by[n.mark] ? by[n.mark].name : null; }, function (n) { return "#lire-captures/" + n.mark + (n.shot ? "/" + n.shot : ""); }, out);
+      src.carnet = out; draw();
+    }).catch(function () { /* the list keeps what it had */ });
+  }
+  draw(); load();
+  setInterval(function () { if (!document.hidden) load(); }, 120000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) load(); });
+  addEventListener("hashchange", function () { if (/^#?(atoi)?$/.test(location.hash)) load(); });  // back from a text or a capture: the list is read again
 })();
 // The « Réseaux » view. What the user does with an X draft (opened, published, not published, set aside) and the ask to
 // start Threads again go through the same door as an answer on the roadmap (route/note); the browser keeps each tap so
@@ -1394,7 +1618,7 @@ $ERRORS
 (function () {
   var pane = document.getElementById("rt"), done = document.getElementById("rt-done"), nav = null;
   if (!pane) return;
-  var threads = {}, open = null, draft = {}, error = "", WAIT = 72e5, asleep = document.getElementById("rt-wait");
+  var threads = {}, open = null, draft = {}, error = "", WAIT = 72e5;
   function store(k, v) {
     try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ }
     return null;
@@ -1424,7 +1648,7 @@ $ERRORS
     var topic = b.getAttribute("data-topic"), list = notes(topic), k = fresh(topic), total = list.length;
     list.forEach(function (n) { total += (n.replies || []).length; });
     var last = list[list.length - 1], cls = "rp";
-    if (!list.length) b.textContent = "Répondre";
+    if (!list.length) b.textContent = b.getAttribute("data-word") || "Répondre";
     else if (k) { b.textContent = k + (k > 1 ? " réponses" : " réponse"); cls += " new"; }
     else {
       // a note the orchestrator has and did not answer: the card says so, so that the eye finds it (UX, 24 Dec 2026)
@@ -1457,20 +1681,11 @@ $ERRORS
     });
     var nb = document.querySelector('.nb-b[data-b="route"]');  // the orchestrator's answers not opened yet
     if (nb) { nb.textContent = k; nb.hidden = !k; nb.title = k + (k > 1 ? " réponses de l’orchestre" : " réponse de l’orchestre"); }
-    // What sleeps: the notes handed to the orchestrator that have no answer yet, the oldest first.
-    var wait = [];
-    Object.keys(threads).forEach(function (t) { if (!threads[t].closed) threads[t].notes.forEach(function (n) { if (n.read && !(n.replies || []).length) wait.push(n.at); }); });
-    wait.sort();
-    if (asleep) {
-      asleep.parentNode.hidden = !wait.length;
-      asleep.onclick = function (e) {  // down to the first card that waits
-        var b = document.querySelector("button.rp.nr:not([data-dup])"); e.preventDefault();
-        if (b) { var vw = b.closest(".vw"); if (vw && vw.hidden) location.hash = "#" + vw.getAttribute("data-v"); setTimeout(function () { b.scrollIntoView({ block: "center" }); b.focus(); }, 0); }
-      };
-      asleep.className = "st" + (wait.length && Date.now() - Date.parse(wait[0]) > WAIT ? " warn" : "");
-      asleep.textContent = wait.length ? (wait.length > 1 ? wait.length + " de tes notes sont sans réponse de l’orchestre, la plus ancienne écrite " : "Une de tes notes est sans réponse de l’orchestre, écrite ") + day(wait[0]) : "";
-    }
+    if (window.adminTodo) window.adminTodo("route", threads, seen);  // « À toi » lists the answers not opened and the notes left without one
   }
+  window.adminThread = function (topic) {  // a card of « À toi » opens a subject's messages
+    var b = document.querySelector('button.rp[data-topic="' + topic + '"]'); if (b) show(b);
+  };
   function render() {
     var b = open, topic = b.getAttribute("data-topic"), t = threads[topic], closed = !!(t && t.closed), list = notes(topic);
     var keep = pane.querySelector("textarea"), had = keep && document.activeElement === keep;
