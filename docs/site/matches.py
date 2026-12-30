@@ -4352,13 +4352,27 @@ def mma_build(league: str, folder: Path, root: Path, urls: list) -> tuple[int, d
            if scoreless(v, league)])))
     (root / league).mkdir(parents=True, exist_ok=True)
     (root / league / "index.html").write_text(mma_league_page(league, nights), encoding="utf-8")
-    urls.append((f"{SITE}{P()}/match/{league}/", data.get("checked")))
+    urls.append((f"{SITE}{P()}/match/{league}/", max((changed(m) or 0 for m in games), default=0) or None))
     for m in games:
         target = root / league / m["slug"] / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(match_page(m, league, [], True), encoding="utf-8")
-        urls.append((f"{SITE}{P()}/match/{league}/{m['slug']}/", m.get("checked")))
+        urls.append((f"{SITE}{P()}/match/{league}/{m['slug']}/", changed(m)))
     return len(games), {"league": league, "nights": nights, "games": games}
+
+
+def changed(m: dict) -> int | None:
+    """When a game's page last changed for a reader: its latest version's publication, or the game itself while it has
+    none. The sitemaps' <lastmod> (Google reads it only where it is true: the hour of the robot's run, written
+    there until 29 Dec 2026, gave every page the day's date)."""
+    at = [v["published"] for v in m.get("videos", []) if isinstance(v.get("published"), (int, float))]
+    if not at and m.get("date"):
+        try:
+            at = [datetime.fromisoformat(str(m["date"]).replace("Z", "+00:00")).timestamp()]
+        except ValueError:
+            at = []
+    now = datetime.now(timezone.utc).timestamp()
+    return int(min(max(at), now)) if at else None
 
 
 def build(data: Path, out: Path, preview: bool, min_channels: int = 1) -> int:
@@ -4504,7 +4518,7 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
             target.parent.mkdir(parents=True, exist_ok=True)
             nxt = {k: next_of(m[k]["key"], m["date"]) for k in ("home", "away")}
             target.write_text(match_page(m, league, near, has_page, nxt, current, shown_ids), encoding="utf-8")
-            urls.append((f"{SITE}{P()}/match/{league}/{m['slug']}/", m.get("checked")))
+            urls.append((f"{SITE}{P()}/match/{league}/{m['slug']}/", changed(m)))
             if L == "fr":  # what .github/threads_post.py may announce: the pages written, never the score
                 POSTS.append({"league": league, "league_name": league_names(league)[0], "slug": m["slug"],
                               "url": f"{SITE}/match/{league}/{m['slug']}/", "home": m["home"]["name"],
@@ -4519,7 +4533,7 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
             (root / league).mkdir(parents=True, exist_ok=True)
             (root / league / "index.html").write_text(lpage,
                                                                 encoding="utf-8")
-            urls.insert(0, (f"{SITE}{P()}/match/{league}/", max(((m.get("checked") or 0) for _, m in games), default=0) or None))
+            urls.insert(0, (f"{SITE}{P()}/match/{league}/", max(((changed(m) or 0) for _, m in games), default=0) or None))
             if ties:  # a cup on the hub: its next round with a tie to play
                 to_come = next((gs for gs in cup_rounds.values() if any(g["status"] in ("SCHEDULED", "TIMED") for g in gs)), [])
                 shown.append({"league": league, "games": [m for _, m in games], "current": to_come,

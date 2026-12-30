@@ -190,3 +190,11 @@ def test_a_round_under_way_is_named_in_the_title_while_it_is_current_and_counted
     assert matches.live_names(played + to_come + put_off) == ["J16 en cours", "J16"]
     assert matches.live_names(played + put_off) == ["J16 en cours", "J16"]  # played out: under way while it is the current round (to its day's end)
     assert matches.live_names(to_come) == [] and matches.live_names([]) == []
+
+
+def test_a_sitemap_dates_a_page_by_its_latest_version_not_by_the_run():
+    game = {"date": "2026-10-03T19:00:00Z", "checked": 1798500000, "videos": [{"published": 1791060000}, {"published": 1791150000}]}
+    assert matches.changed(game) == 1791150000  # October's game keeps October's date at every run
+    assert matches.changed({"date": "2026-10-03T19:00:00Z", "videos": []}) == 1791054000  # no version yet: the game's own day
+    assert matches.changed({"videos": []}) is None
+    assert matches.changed({"videos": [{"published": 4102444800}]}) < 4102444800  # never a day to come
