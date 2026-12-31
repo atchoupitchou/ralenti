@@ -49,9 +49,13 @@ WAIT = 5 * 3600         # without an official version: 3 h after the end (kick-o
 # « il faut toujours au moins un résumé visible en France (peu importe la langue) »): until then it waits, and it is
 # left when its window ends. The total stays in the message, as a teaser.
 # A game older than that is not announced any more (the user, 31 Dec 2026: « 72h pour la ligue 1 seulement. 24h pour
-# le reste. »; 30 h until then, 48 h for a few hours): Ligue 1's version that plays in France comes a day later.
+# le reste. », then « oui » to 48 h for the Champions League; 30 h until then, 48 h for a few hours): the version
+# that plays in France comes a day later for Ligue 1, and later than a day for four in ten Champions League games.
 WINDOW = 24 * 3600
-WINDOWS = {"ligue1": 72 * 3600}
+WINDOWS = {"ligue1": 72 * 3600, "ucl": 48 * 3600}
+# A game the feed notes 3 (the most to see) gets this line, alone above the versions' (the user, 31 Dec 2026: « oui »
+# to the content agent's draft, threads-match-spectaculaire v2). It tells neither the score nor the winner.
+MUST = "À ne pas rater."
 # Which game goes first: the one with the most points, the oldest kick-off among equals (the user, 31 Dec 2026: « je
 # valide ce système de points »; the most watched went first until then). Points: each club's standing, plus the
 # feed's « note » (0 to 3). A mark for the clubs' rank in their league is to come, once the user has set its scale.
@@ -89,7 +93,7 @@ def message(p: dict) -> str:
     else:
         count = f"{n} versions, dont {m} visible{'s' if m > 1 else ''} en France."
     name = f"{p['away']} @ {p['home']}" if p["league"] == "nba" else f"{p['home']} – {p['away']}"  # the NBA's own order
-    return f"Résumé {name}\n{'#' + TAGS[p['league']] if p['league'] in TAGS else p['league_name']} · {p['round']}\n\n{count}\n{p['url']}"
+    return f"Résumé {name}\n{'#' + TAGS[p['league']] if p['league'] in TAGS else p['league_name']} · {p['round']}\n\n{MUST + chr(10) if p.get('note') == 3 else ''}{count}\n{p['url']}"
 
 
 def window(p: dict) -> int:

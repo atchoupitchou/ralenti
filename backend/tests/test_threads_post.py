@@ -182,7 +182,17 @@ def test_an_nba_game_waits_for_beins_video_and_links_its_page(monkeypatch):
 def test_ligue_1_has_three_days_and_the_rest_one():
     """The user, 31 Dec 2026: « 72h pour la ligue 1 seulement. 24h pour le reste. »"""
     assert tp.window({"league": "ligue1"}) == 72 * 3600
-    assert {tp.window({"league": x}) for x in ("epl", "ucl", "nba", "bundesliga")} == {24 * 3600}
+    assert tp.window({"league": "ucl"}) == 48 * 3600  # the user, 31 Dec 2026: « oui » to the content agent's question
+    assert {tp.window({"league": x}) for x in ("epl", "laliga", "nba", "bundesliga")} == {24 * 3600}
+
+
+def test_a_game_noted_three_is_not_to_be_missed():
+    p = {"league": "epl", "home": "Brentford", "away": "Newcastle", "round": "18e journée", "versions": 12, "here": 4,
+         "url": "https://ralenti.app/match/epl/x/", "note": 3}
+    assert tp.message(p) == ("Résumé Brentford – Newcastle\n#PremierLeague · 18e journée\n\nÀ ne pas rater.\n"
+                             "12 versions, dont 4 visibles en France.\nhttps://ralenti.app/match/epl/x/")
+    assert "rater" not in tp.message({**p, "note": 2}) and "rater" not in tp.message({k: v for k, v in p.items() if k != "note"})
+    assert "À ne pas rater.\n" in tp.message({**p, "league": "nba"})
 
 
 def test_the_game_with_the_most_points_goes_first_then_the_oldest(tmp_path, monkeypatch):
