@@ -1548,13 +1548,16 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
     # and a button on one line, without the sentence between them (the user, 31 Dec 2026, to UX's mock-up: « C, on
     # peut mettre en place rapidement. »): 86 px high on a desktop instead of 148.
     if fr and not any(plays_here(v) for v in vids):
-        inv = ("D’autres résumés passent chez\u00a0toi.", "Ralenti te montre ceux que tu peux regarder sans VPN. Gratuit, sans compte.",
-               "Voir les résumés visibles ici")
+        # No title there, and what a VPN would open (the user, 31 Dec 2026, to the content agent's third draft:
+        # « ça me semble mieux oui. »).
+        inv = ("", "Ceci dit, il existe une version proposée par un diffuseur étranger, accessible grâce à un VPN commercial."
+               if len(vids) == 1 else f"Ceci dit, il existe {len(vids)} versions proposées par des diffuseurs étrangers, "
+               "accessibles grâce à un VPN commercial.", "Voir les résumés d’autres matchs")
     elif fr:
         inv = ("Envie d’en voir d’autres ?", "", "Voir les derniers résumés")
     else:
         inv = (T("invite_h"), "", T("invite_btn"))
-    invite = (f'<div class="cta invit{"" if inv[1] else " c"}"><div class="it"><b>{e(inv[0])}</b>'
+    invite = (f'<div class="cta invit{"" if inv[1] else " c"}"><div class="it">{f"<b>{e(inv[0])}</b>" if inv[0] else ""}'
               f'{f"<span>{e(inv[1])}</span>" if inv[1] else ""}</div>'
               f'<a class="btn" href="/web/">{e(inv[2])}</a></div>')
     linked = e(name) if fight else f'{team_link(league, m[first])}{" @ " if at else " – "}{team_link(league, m[second])}'
