@@ -157,6 +157,6 @@ def test_a_game_is_announced_only_once_a_version_plays_in_france(tmp_path, monke
     game waits for one, however long, and is left at the end of its window."""
     ok = threads(lambda: {"id": "1"})
     assert not run(tmp_path, monkeypatch, ok, {"posted": {}}, here=0, ago=9)["posted"]
-    assert not run(tmp_path, monkeypatch, ok, {"posted": {}}, here=0, ago=29)["posted"]
-    assert run(tmp_path, monkeypatch, ok, {"posted": {}}, here=1, ago=9)["posted"]
-    assert not run(tmp_path, monkeypatch, ok, {"posted": {}}, here=1, ago=31)["posted"]  # too old: left
+    assert not run(tmp_path, monkeypatch, ok, {"posted": {}}, here=0, ago=47)["posted"]
+    assert run(tmp_path, monkeypatch, ok, {"posted": {}}, here=1, ago=47)["posted"]
+    assert not run(tmp_path, monkeypatch, ok, {"posted": {}}, here=1, ago=49)["posted"]  # too old: left

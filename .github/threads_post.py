@@ -48,7 +48,7 @@ WAIT = 5 * 3600         # without an official version: 3 h after the end (kick-o
 # threads de ralenti.app poste en Français et s'adresse aux Français. Les résumés diffusés le sont donc en France. »,
 # « il faut toujours au moins un résumé visible en France (peu importe la langue) »): until then it waits, and it is
 # left when its window ends. The total stays in the message, as a teaser.
-WINDOW = 30 * 3600      # a game older than that is not announced any more
+WINDOW = 48 * 3600      # a game older than that is not announced any more (the user, 31 Dec 2026: « fenêtre de 48h »; 30 h before)
 TRIES = 2               # a game whose message Threads refused is tried once more, then left
 FIGURES = ("likes", "replies", "reposts", "quotes")  # what anyone sees under a message
 FIGURES_EVERY = 6 * 3600  # between two readings of them
