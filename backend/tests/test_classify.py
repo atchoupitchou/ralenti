@@ -814,3 +814,18 @@ def test_the_efl_s_descriptions_would_set_its_championship_games_aside(tmp_path)
     assert classify("Bolton Wanderers v Burnley Highlights", league, duration=150, description=line) is None
     assert classify("Bolton Wanderers v Burnley Highlights", league, duration=150, description="").league == "championship"
     assert 'description="")' in inspect.getsource(build._classified_videos)
+
+
+def test_canal_plus_summary_without_the_word():
+    """CANAL+ Sport titled its nine minutes of Aston Villa – Liverpool like a headline (30 Dec 2026): the shape and
+    the length say it is the game's summary; a short clip or a round's goals in the same words is not."""
+    src = S["canalsport"]
+    title = "Le DERNIER match de l'année, un RENVERSANT Aston Villa / Liverpool - Premier League 2026-27 (J18)"
+    found = classify(title, src, duration=563)
+    assert found and found.league == "epl" and set(found.teams) == {"AVL", "LIV"} and found.lang == "fr"
+    assert classify(title, src, duration=95) is None
+    assert classify(title, src) is None
+    assert classify("Tous les buts du Boxing Day et du weekend de Noël - Premier League 2026/27 (J17)",
+                             src, duration=908) is None
+    assert classify("CE QUE VOUS N'AVEZ PAS VU DE ASTON VILLA / LIVERPOOL - Premier League 2026-27 (J18)",
+                             src, duration=600) is None
