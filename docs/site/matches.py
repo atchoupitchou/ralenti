@@ -879,6 +879,9 @@ h1 a.tl:hover { text-decoration-color: var(--accent-line); }
 .cta.invit .it b { font-size: 1.12em; }
 .cta.invit .btn { white-space: nowrap; }
 @media (max-width: 340px) { .cta.invit .btn { white-space: normal; } }
+.cta.invit.c { padding: .75rem .875rem; gap: .6rem 1rem; }
+.cta.invit.c .it { flex: 1 1 auto; }
+.cta.invit.c .btn { min-height: 2.75rem; padding: .5rem .875rem; }
 .rd .more { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin: 1rem 0 0; }
 .rd .more a { color: var(--accent-ink); font-weight: 600; text-decoration: none; } .rd .more a:hover { text-decoration: underline; }
 """
@@ -1541,16 +1544,18 @@ def match_page(m: dict, league: str, neighbours: list[dict], listed: bool = True
     # The invitation, right under the video (the content agent's proposal 01; the user, 29 Dec 2026: « Oui, essayer de
     # grouper avec une mise à jour d'ici demain ou au 31. »): it opens /web/, which shows the latest highlights with
     # nothing to install. French pages without a version that plays in France say what Ralenti would show there;
-    # the other languages know the reader's country in the script only, and keep the one text.
+    # the other languages know the reader's country in the script only, and keep the one text. That text is a title
+    # and a button on one line, without the sentence between them (the user, 31 Dec 2026, to UX's mock-up: « C, on
+    # peut mettre en place rapidement. »): 86 px high on a desktop instead of 148.
     if fr and not any(plays_here(v) for v in vids):
-        inv = ("D’autres résumés passent chez toi.", "Ralenti te montre ceux que tu peux regarder sans VPN. Gratuit, sans compte.",
+        inv = ("D’autres résumés passent chez\u00a0toi.", "Ralenti te montre ceux que tu peux regarder sans VPN. Gratuit, sans compte.",
                "Voir les résumés visibles ici")
     elif fr:
-        inv = ("Envie d’en voir d’autres ?", "Ralenti rassemble les résumés officiels et te montre ceux qui passent dans ton pays. "
-               "Gratuit, sans compte.", "Voir les derniers résumés")
+        inv = ("Envie d’en voir d’autres ?", "", "Voir les derniers résumés")
     else:
-        inv = (T("invite_h"), T("invite_p"), T("invite_btn"))
-    invite = (f'<div class="cta invit"><div class="it"><b>{e(inv[0])}</b><span>{e(inv[1])}</span></div>'
+        inv = (T("invite_h"), "", T("invite_btn"))
+    invite = (f'<div class="cta invit{"" if inv[1] else " c"}"><div class="it"><b>{e(inv[0])}</b>'
+              f'{f"<span>{e(inv[1])}</span>" if inv[1] else ""}</div>'
               f'<a class="btn" href="/web/">{e(inv[2])}</a></div>')
     linked = e(name) if fight else f'{team_link(league, m[first])}{" @ " if at else " – "}{team_link(league, m[second])}'
     h1 = h1.replace(e(name), linked, 1) if e(name) in h1 else h1
