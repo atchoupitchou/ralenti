@@ -881,7 +881,7 @@ h1 a.tl:hover { text-decoration-color: var(--accent-line); }
 @media (max-width: 340px) { .cta.invit .btn { white-space: normal; } }
 .cta.invit.c { padding: .75rem .875rem; gap: .6rem 1rem; }
 .cta.invit.c .it { flex: 1 1 auto; }
-.cta.invit.c .btn { min-height: 0; padding: .5rem .875rem; }
+.cta.invit.c .btn { min-height: 2.75rem; padding: .5rem .875rem; }
 .rd .more { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin: 1rem 0 0; }
 .rd .more a { color: var(--accent-ink); font-weight: 600; text-decoration: none; } .rd .more a:hover { text-decoration: underline; }
 """
