@@ -47,6 +47,9 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 ROADMAP = [HOME / "git/youtube/.claude/worktrees/orchestre/orchestre/FEUILLE-DE-ROUTE.md",  # the orchestrator's own copy, to the minute
            HERE.parent.parent / "orchestre/FEUILLE-DE-ROUTE.md"]
+# The words the agents use in front of the user, kept by the orchestrator (the user, 31 Dec 2026: « maintenir une copie
+# accessible par les agents, afin que tous parlent le même argot. »); shown under « Lire », never on the public site.
+GLOSSARY = [p.with_name("GLOSSAIRE.md") for p in ROADMAP]
 REPO = "atchoupitchou/ralenti"
 SITE = "ralenti.app"
 ROBOT = re.compile(r"bot|crawl|spider|slurp|curl/|wget|python|go-http|headless|ralenti-feed-workflow|github|monitor|preview|scan|fetch/|axios|node", re.I)
@@ -586,7 +589,37 @@ def put(r2: dict, name: str, body: bytes, ctype: str):
     urllib.request.urlopen(urllib.request.Request("https://" + host + path, data=body, method="PUT", headers=headers), timeout=120)
 
 
+def glossary() -> dict:
+    """The glossary's table, row by row (« Mot | Ce qu'il désigne | Dit par », read by header name), and the file's hour."""
+    path = next((p for p in GLOSSARY if p.exists()), None)
+    if not path:
+        return {"error": "GLOSSAIRE.md not found"}
+    head, rows = None, []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.lstrip().startswith("|"):
+            continue
+        c = cells(line)
+        if all(re.fullmatch(r":?-{2,}:?", x) for x in c):
+            continue
+        if head is None:
+            head = [x.lower() for x in c]
+            continue
+        row = dict(zip(head, c))
+        word = row.get("mot") or c[0]
+        if word:
+            rows.append([word, row.get("ce qu'il désigne") or (c[1] if len(c) > 1 else ""), row.get("dit par") or ""])
+    return {"updated": dt.datetime.fromtimestamp(path.stat().st_mtime, dt.timezone.utc).isoformat(timespec="seconds"), "rows": rows}
+
+
 # ---------- The roadmap, as soon as it changes ----------
+
+def attempt_quiet(fn):
+    """A reading that may fail without stopping the pass: its result, or None."""
+    try:
+        return fn()
+    except Exception:  # a file half written: the next pass reads it
+        return None
+
 
 def refresh_roadmap() -> bool:
     """The page again with the last measures kept and the roadmap as it is now, when the orchestrator's file changed
@@ -611,6 +644,11 @@ def refresh_roadmap() -> bool:
     if x != (data.get("social") or {}).get("x"):
         data.setdefault("social", {})["x"] = x
         changed.append("X drafts changed")
+    gl = attempt_quiet(glossary)
+    if gl and "rows" in gl and gl != data.get("glossary"):
+        if gl["rows"] != (data.get("glossary") or {}).get("rows"):
+            changed.append("glossary changed")
+        data["glossary"], touched = gl, True
     if not changed:
         if touched:
             tmp.write_text(json.dumps(data, ensure_ascii=False))
@@ -687,6 +725,7 @@ def main(argv: list):
             "roadmap": attempt("roadmap", lambda: roadmap(today)),
             "index": attempt("index", index),
             "studies": attempt("studies", studies),
+            "glossary": attempt("glossary", glossary),
             "social": {"threads": attempt("threads", reseaux.threads), "x": attempt("x drafts", reseaux.x_drafts)},
             "usage": attempt("usage", lambda: usage(ids[1], today, int(cfg.get("billing_day", BILLING_DAY)))) if ids else None,
             "errors": errors}

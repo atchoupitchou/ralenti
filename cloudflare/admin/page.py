@@ -884,6 +884,22 @@ def studies(data: dict, today: dt.date) -> tuple:
     return '<div class="grid three etus">' + cards + '<div class="card etu-panel" id="etu-panel"></div></div>', late
 
 
+def glossary(data: dict) -> str:
+    """The words the agents use in front of the user (the orchestrator's GLOSSAIRE.md, read at each pass), in the
+    alphabet's order: the word, who says it, what it designates. A list, not a table: three columns do not fit a phone."""
+    got = data.get("glossary") or {}
+    rows = got.get("rows")
+    if not rows:
+        return '<div class="card"><div class="note">Le glossaire n’a pas pu être lu.</div></div>'
+    key = lambda r: unicodedata.normalize("NFKD", r[0]).encode("ascii", "ignore").decode().lower()
+    items = "".join(f'<div class="gl-i"><dt>{md_inline(w)}{("<span>" + e(by) + "</span>") if by else ""}</dt><dd>{md_inline(d)}</dd></div>'
+                    for w, d, by in sorted(rows, key=key))
+    at = dt.datetime.fromisoformat(got["updated"]).astimezone(PARIS) if got.get("updated") else None
+    when = f" · modifié le {day_s(at.date(), False)}" if at else ""
+    return (f'<div class="card"><dl class="gl">{items}</dl>'
+            f'<p class="note">{len(rows)} mot{"s" if len(rows) > 1 else ""}{when}. Un mot manque ou une définition est fausse : dis-le à l’orchestrateur, qui tient la liste.</p></div>')
+
+
 def alerts(data: dict, today: dt.date, ghosts, doubles: int, studies_late: int, stopped: str = "") -> list:
     """What « À toi » borrows from the other tabs, one card each with the view it lives in: (text, red?, view,
     its name). A free allowance or a robot's limit shows from half of it (the rule of the consumption watch), red past
@@ -959,7 +975,7 @@ def render(data: dict) -> str:
                   f'<p class="tnone" id="tnone"{" hidden" if count else ""}>Rien ne t’attend.</p>')
     return PAGE.replace("$ICONS", ICONS).replace("$MADE_ISO", data["made"]).replace("$MADE", f"{day_s(local.date())}, {local.hour} h {local.minute:02d}") \
                 .replace("$FIRST", json.dumps(bar.FIRST)).replace("$OLD", json.dumps(bar.OLD)).replace("$TODAY", today_html).replace("$AGENTS", json.dumps(AGENTS, ensure_ascii=False)).replace("$BAR_CSS", bar.CSS).replace("$BAR", bar.html("home", "atoi")).replace("$ROADMAP", road_html).replace("$AUDIENCE", audience(data, today)).replace("$ROBOT", robot(data, today)).replace("$CONSO", consumption(data, today)).replace("$DOOR", door(data, today)).replace("$SOCIAL", soc_html).replace("$INDEX_SUB", index_sub).replace("$INDEX_NAV", index_nav).replace("$INDEX", index_html) \
-        .replace("$STUDIES", stu_html).replace("$STU_NAV", ("%d en retard" % stu_late) if stu_late else "") \
+        .replace("$GLOSSARY", glossary(data)).replace("$STUDIES", stu_html).replace("$STU_NAV", ("%d en retard" % stu_late) if stu_late else "") \
         .replace("$ERRORS", err).replace("$ROAD_AT", road_at(road))
 
 
@@ -1244,6 +1260,10 @@ button.more{width:100%;background:none;font:600 14px/1.3 inherit;font-family:inh
 .light .tf button:focus-visible,.light .tc-go:focus-visible{outline-color:#6F9A0C}
 @media(max-width:700px){.tc{grid-template-columns:minmax(0,1fr)}.tc-a{justify-self:start;margin:0}.tc-x{justify-content:stretch}.tc-x>*{flex:1;text-align:center;min-height:44px;padding-block:12px}}
 /* The notebook and the texts, shown in the page (« Lire »): their own documents in a frame that fills the screen under the bar. */
+.gl{margin:0}.gl-i{padding:10px 0;border-top:1px solid #22302a}.gl-i:first-child{border-top:0;padding-top:0}
+.gl dt{font-weight:700;font-size:15px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.gl dt span{font-weight:400;font-size:12px;color:#8a9b91}
+.gl dd{margin:3px 0 0;font-size:14px;line-height:1.45;color:#c9d6cd;max-width:72ch;overflow-wrap:anywhere}
+.light .gl-i{border-top-color:#E4E8E0}.light .gl dt span{color:#55635B}.light .gl dd{color:#2A3830}
 .sv.fr iframe{display:block;border:0;width:calc(100% + 36px);margin:4px -18px 0;height:70vh;background:transparent}
 .framed .ad{max-width:none;padding-bottom:0}.framed .foot,.framed .note.bad{display:none}
 @media(max-width:700px){.framed body{padding-bottom:0}}
@@ -1277,6 +1297,10 @@ $STUDIES
 </div>
 <div class="sv fr" data-s="lire-captures" data-src="carnet.html" data-title="Captures" hidden></div>
 <div class="sv fr" data-s="lire-textes" data-src="textes.html" data-title="Textes" hidden></div>
+<div class="sv" data-s="lire-glossaire" hidden>
+<h2 id="glossaire">Glossaire <span>les mots des agents, tenus par l’orchestrateur</span></h2>
+$GLOSSARY
+</div>
 </section>
 
 <section class="vw" data-v="chiffres" hidden>
