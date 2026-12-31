@@ -152,17 +152,11 @@ def test_messages_go_from_seven_to_one_in_paris(tmp_path, monkeypatch):
     assert [h for h in range(24) if not at(h)] == [1, 2, 3, 4, 5, 6]
 
 
-def test_a_game_no_version_of_which_plays_in_france_waits_eight_hours(tmp_path, monkeypatch):
-    """A French version often comes a few hours later, and a message cannot be changed once sent: the game waits, then
-    its message says « pas encore », which stays true whatever comes."""
-    sent = []
-
-    def answers(method, path, params):
-        if path == "me/threads" and method != "GET":
-            sent.append(params["text"])
-        return threads(lambda: {"id": "1"})(method, path, params)
-    assert not run(tmp_path, monkeypatch, answers, {"posted": {}}, here=0, ago=7)["posted"] and not sent
-    assert run(tmp_path, monkeypatch, answers, {"posted": {}}, here=1, ago=3)["posted"]  # one plays here: at once
-    sent.clear()
-    assert run(tmp_path, monkeypatch, answers, {"posted": {}}, here=0, ago=9)["posted"]
-    assert "2 versions, aucune visible en France pour l'instant." in sent[0]
+def test_a_game_is_announced_only_once_a_version_plays_in_france(tmp_path, monkeypatch):
+    """The user, 31 Dec 2026: « il faut toujours au moins un résumé visible en France (peu importe la langue) »: the
+    game waits for one, however long, and is left at the end of its window."""
+    ok = threads(lambda: {"id": "1"})
+    assert not run(tmp_path, monkeypatch, ok, {"posted": {}}, here=0, ago=9)["posted"]
+    assert not run(tmp_path, monkeypatch, ok, {"posted": {}}, here=0, ago=47)["posted"]
+    assert run(tmp_path, monkeypatch, ok, {"posted": {}}, here=1, ago=47)["posted"]
+    assert not run(tmp_path, monkeypatch, ok, {"posted": {}}, here=1, ago=49)["posted"]  # too old: left
