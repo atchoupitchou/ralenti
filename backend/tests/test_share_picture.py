@@ -86,7 +86,16 @@ def test_a_source_may_write_the_score_in_one_competition_only(monkeypatch):
     setup(monkeypatch, {"skyde": False, "skyde/pokal": True, "clean": False}, {"a": 1280, "b": 480})
     vs = [video("a", "skyde", official=True), video("b", "clean", official=False)]
     assert "/vi/b/" in matches.share_picture(vs, "pokal")[0]
-    assert "/vi/a/" in matches.share_picture(vs, "nba")[0]
+    assert "/vi/a/" in matches.share_picture(vs, "bundesliga")[0]
+
+
+def test_an_nba_game_is_shared_with_beins_thumbnail_or_the_sites_poster(monkeypatch):
+    """The user, 31 Dec 2026: NBA Brasil's thumbnail was taken even with beIN's there, and one showed the score."""
+    setup(monkeypatch, {"nbabrasil": False, "nbaextra": False}, {"a": 1280, "b": 480})
+    vs = [video("a", "nbabrasil", official=True), video("b", "nbaextra", official=False)]
+    assert "/vi/b/" in matches.share_picture(vs, "nba")[0]
+    assert matches.share_picture(vs[:1], "nba") is None  # the site's poster
+    assert "/vi/a/" in matches.share_picture(vs, "epl")[0]  # the other competitions: as before
 
 
 def test_a_page_of_games_reads_the_label_of_its_competition(monkeypatch):

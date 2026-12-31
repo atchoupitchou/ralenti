@@ -1036,6 +1036,9 @@ def share_candidates(videos: list[dict], league: str = "") -> list[dict]:
 def share_picture(videos: list[dict], league: str = "") -> tuple[str, int, int] | None:
     """The picture of a link to a game's page: among share_candidates, the largest thumbnail, then the most seen."""
     cands = [v for v in share_candidates(videos, league) if pictured(v)]
+    if league == "nba":  # beIN's thumbnail or the site's poster (the user, 31 Dec 2026, to the content agent's
+        # proposal: NBA Brasil's was taken on 7 pages of 8, even with beIN's there, and one showed the score)
+        cands = [v for v in videos if v.get("src") == "nbaextra" and pictured(v)]
     if not cands:
         return None
     return thumbnail(max(cands, key=lambda v: (thumbnail(v["id"])[1], v.get("views") or 0))["id"])

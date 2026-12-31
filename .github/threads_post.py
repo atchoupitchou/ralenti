@@ -57,9 +57,12 @@ RENEW = 30 * 86400
 # The NBA (the user, 16 Dec 2026: « post about spurs and top 4-seed game only »; 26 Dec 2026: « augmente la selection
 # des matchs NBA aux équipes actuellement qualifiées pour les playoffs »): the Spurs' games, and the games between
 # two teams qualified for the play-offs today, the first six of each conference (the seventh to the tenth only
-# reach the play-in), from ESPN's public standings. No match pages for the NBA: the
-# link opens the game in the web app. Posted in the morning like the rest (the night rule stays).
+# reach the play-in), from ESPN's public standings. The link is the game's page, whose picture is the game's (the
+# user, 31 Dec 2026: « il faut faire pointer les posts NBA vers les pages de match. Et même attendre l'arrivée du
+# résumé sur BeIN pour envoyer le post sur Threads. »): a game waits for beIN's video, and one that never gets it
+# is not announced. Posted in the morning like the rest (the night rule stays).
 SPURS = "SAS"
+BEIN = "nbaextra"       # NBA Extra - beIN SPORTS France
 QUALIFIED = 6  # a conference's seeds that go straight to the play-offs
 ESPN = {"SA": "SAS", "NO": "NOP", "NY": "NYK", "GS": "GSW", "UTAH": "UTA", "WSH": "WAS"}
 
@@ -98,8 +101,10 @@ def nba_qualified() -> set[str]:
         return set()
 
 
-def nba_posts(feed: dict) -> list[dict]:
-    """The NBA games worth a message, in the shape of matches.py --posts."""
+def nba_posts(feed: dict, pages: list[dict] = ()) -> list[dict]:
+    """The NBA games worth a message, in the shape of matches.py --posts: those that have beIN's video and a page
+    ([pages]: the NBA's entries of --posts; the page is the one of the same two teams, a day apart at most). The
+    slug stays the feed's id: it is what the state remembers of a game already announced."""
     top, official = nba_qualified(), {k for k, v in feed.get("sources", {}).items() if v.get("official")}
     out = []
     for m in feed.get("matches", []):
@@ -107,11 +112,15 @@ def nba_posts(feed: dict) -> list[dict]:
         if m["league"] != "nba" or len(t) != 2 or not (SPURS in t or all(x in top for x in t)):
             continue
         vs = m["videos"]
+        ts = m.get("kickoff") or m["date"]
+        page = next((p for p in pages if (p["home"], p["away"]) == (m["home"], m["away"])
+                     and abs(kickoff(p) - ts) < 86400), None)
+        if not page or not any(v["src"] == BEIN for v in vs):
+            continue
         here = [v for v in vs if not v.get("region") or ("FR" in v["region"]["allowed"] if "allowed" in v["region"]
                                                           else "FR" not in v["region"].get("blocked", []))]
-        ts = m.get("kickoff") or m["date"]
         out.append({"league": "nba", "league_name": "NBA", "slug": m["id"], "home": m["home"], "away": m["away"],
-                    "url": f"https://ralenti.app/web/#/m/{m['id']}", "round": "Saison régulière", "stage": None,
+                    "url": page["url"], "round": "Saison régulière", "stage": None,
                     "kickoff": datetime.fromtimestamp(ts, timezone.utc).isoformat(), "versions": len(vs),
                     "here": len(here), "official": any(v["src"] in official for v in vs),
                     "views": sum(v.get("views") or 0 for v in vs)})
@@ -192,17 +201,18 @@ def token(folder: Path, st: dict, now: float, live: bool) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--posts", type=Path, required=True, help="matches.py --posts")
-    ap.add_argument("--feed", type=Path, help="feed.json, for the NBA (no match pages)")
+    ap.add_argument("--feed", type=Path, help="feed.json, for the NBA's choice of games")
     ap.add_argument("--state", type=Path, help="the state folder (threads.json, threads.enc)")
     ap.add_argument("--sample", type=int, help="print this many messages of big games, send nothing")
     a = ap.parse_args()
     posts = json.loads(a.posts.read_text(encoding="utf-8"))
     # The NBA comes from the feed only, with its rule (the Spurs, the qualified teams). Its match pages, live since
     # 17 Dec 2026, also arrive in --posts: every game of the league, and under another name than the feed's,
-    # so a game would be announced twice. They are left out here.
+    # so a game would be announced twice. They are left out here, and give the feed's games their page's address.
+    pages = [p for p in posts if p["league"] == "nba"]
     posts = [p for p in posts if p["league"] != "nba"]
     if a.feed and a.feed.exists():
-        posts += nba_posts(json.loads(a.feed.read_text(encoding="utf-8")))
+        posts += nba_posts(json.loads(a.feed.read_text(encoding="utf-8")), pages)
 
     if a.sample:
         for p in sorted(filter(big, posts), key=kickoff, reverse=True)[:a.sample]:
