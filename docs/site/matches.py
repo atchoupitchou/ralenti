@@ -4529,6 +4529,7 @@ def build_lang(data: Path, out: Path, preview: bool, min_channels: int = 1) -> i
                               "kickoff": m["date"], "versions": len(m["videos"]),
                               "here": sum(plays_here(v) for v in m["videos"]),
                               "official": any(v.get("official") for v in m["videos"]),
+                              "ids": [v["id"] for v in m["videos"]],  # to find the game in the feed (its note)
                               "views": sum(v.get("views") or 0 for v in m["videos"])})
             written += 1
         # A league page only once it has a whole round to show (see whole_rounds).
