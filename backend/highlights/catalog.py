@@ -168,6 +168,11 @@ class Source:
     # title_must alone says the video is a game's summary: the channel posts nothing else in that shape, and
     # spells the word loosely or leaves it out (Liga1Match: « Higlight », « Mini Match », « A vs B | Pekan 15 »).
     summary_by_title: bool = False
+    # A regex on the title as written: a video in that shape, [summary_min] seconds long at least, is a game's
+    # summary although no word says so (CANAL+ Sport: « Le DERNIER match de l'année, un RENVERSANT Aston Villa /
+    # Liverpool - Premier League 2026-27 (J18) », 9 min, where it mostly writes « Le résumé de … »).
+    summary_shape: str = ""
+    summary_min: int = 420
     # Leagues tried when the video is nothing of the channel's own (the EFL: the cup first, then the Championship)
     also: tuple = field(default_factory=tuple)
     # A channel posting each game in several languages: a word of the title gives the language,
@@ -340,7 +345,8 @@ SOURCES = [
     Source("beinfr", "beIN SPORTS France", "UCfj4kQ6_mYO5r4hzX5KloVw", "fr", "FR",
            ("bundesliga", "ligue1"), embed=False),
     Source("daznfr", "DAZN France", "UC3ABnxyYGryqn2bSLyQKkYQ", "fr", "FR", ("laliga", "seriea", "betclicelite")),
-    Source("canalsport", "CANAL+ Sport", "UC8ggH3zU61XO0nMskSQwZdA", "fr", "FR", ("epl",)),
+    Source("canalsport", "CANAL+ Sport", "UC8ggH3zU61XO0nMskSQwZdA", "fr", "FR", ("epl",),
+           summary_shape=r"(?i)^(?!.*ce que vous n.avez pas vu).* / .+ - Premier League 20\d\d[-/]\d\d \(J\d+\)\s*$"),
     Source("primefr", "Prime Video Sport France", "UCAbK-X3uoh2v9ytK4K0J3_Q", "fr", "FR", ("nba",)),
     Source("nbaextra", "NBA Extra - beIN SPORTS France", "UCcMGbm0EYWh1SZZ8MsM75tw", "fr", "FR", ("nba", "euroleague"), embed=False),
     # French-speaking Africa; its Premier League highlights are also open in France (not its Ligue 1).

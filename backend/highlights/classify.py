@@ -793,7 +793,9 @@ def _classify(title: str, source: Source, *, duration: int | None = None,
     # l'OM ... | 13ème journée"): then its description says so and names the fixture.
     from_desc = False
     if not _HIGHLIGHT_RE.search(norm) and not (source.score_titles and _SCORE_RE.search(title)) \
-            and not (source.summary_by_title and source.title_must and re.search(source.title_must, norm)):
+            and not (source.summary_by_title and source.title_must and re.search(source.title_must, norm)) \
+            and not (source.summary_shape and (duration or 0) >= source.summary_min
+                     and re.search(source.summary_shape, title)):
         if not (source.official and _DESC_HIGHLIGHT_RE.search(first_line)):
             return None
         from_desc = True
